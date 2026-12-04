@@ -1,0 +1,12 @@
+{
+  "name": "sanad-academy",
+  "private": true,
+  "packageManager": "pnpm@12.26.0",
+  "scripts": {
+    "dev": "pnpm --filter web dev",
+    "format": "pnpm --filter web format",
+    "lint": "pnpm --filter web lint",
+    "type-check": "pnpm --filter web type-check",
+    "build": "pnpm --filter web build"
+  }
+}

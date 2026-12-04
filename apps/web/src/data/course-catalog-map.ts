@@ -1,0 +1,602 @@
+export type CourseMapStatus = "available" | "inProgress" | "planned";
+
+export type CourseMapItem = {
+  slug: string;
+  code: string;
+  titleAr: string;
+  titleEn: string;
+  status: CourseMapStatus;
+  href?: string;
+};
+
+export type CourseDomain = {
+  slug: string;
+  titleAr: string;
+  titleEn: string;
+  descriptionAr: string;
+  descriptionEn: string;
+  courses: CourseMapItem[];
+};
+
+export const courseCatalogMap: CourseDomain[] = [
+  {
+    slug: "web-development",
+    titleAr: "تطوير الويب والتطبيقات",
+    titleEn: "Web and application development",
+    descriptionAr:
+      "مسارات بناء الواجهات ومواقع الويب وتطبيقات الهاتف وخدمات الويب.",
+    descriptionEn:
+      "Build user interfaces, websites, mobile applications, and web services.",
+    courses: [
+      {
+        slug: "html",
+        code: "HTML",
+        titleAr: "HTML",
+        titleEn: "HTML",
+        status: "available",
+        href: "/courses/html",
+      },
+      {
+        slug: "css",
+        code: "CSS",
+        titleAr: "CSS",
+        titleEn: "CSS",
+        status: "available",
+        href: "/courses/css",
+      },
+      {
+        slug: "javascript",
+        code: "JS",
+        titleAr: "JavaScript",
+        titleEn: "JavaScript",
+        status: "inProgress",
+        href: "/courses/javascript",
+      },
+      {
+        slug: "typescript",
+        code: "TS",
+        titleAr: "TypeScript",
+        titleEn: "TypeScript",
+        status: "planned",
+      },
+      {
+        slug: "react",
+        code: "React",
+        titleAr: "React",
+        titleEn: "React",
+        status: "inProgress",
+        href: "/courses/react",
+      },
+      {
+        slug: "angular",
+        code: "Ng",
+        titleAr: "Angular",
+        titleEn: "Angular",
+        status: "inProgress",
+        href: "/courses/angular",
+      },
+      {
+        slug: "vue",
+        code: "Vue",
+        titleAr: "Vue.js",
+        titleEn: "Vue.js",
+        status: "planned",
+      },
+      {
+        slug: "nextjs",
+        code: "Next",
+        titleAr: "Next.js",
+        titleEn: "Next.js",
+        status: "planned",
+      },
+      {
+        slug: "nodejs",
+        code: "Node",
+        titleAr: "Node.js",
+        titleEn: "Node.js",
+        status: "planned",
+      },
+      {
+        slug: "django",
+        code: "Django",
+        titleAr: "تطوير الويب بـDjango",
+        titleEn: "Web development with Django",
+        status: "planned",
+      },
+      {
+        slug: "rest-openapi",
+        code: "API",
+        titleAr: "واجهات REST وOpenAPI",
+        titleEn: "REST APIs and OpenAPI",
+        status: "planned",
+      },
+      {
+        slug: "flutter",
+        code: "Flutter",
+        titleAr: "تطوير تطبيقات الهاتف بـFlutter",
+        titleEn: "Mobile development with Flutter",
+        status: "planned",
+      },
+      {
+        slug: "react-native",
+        code: "RN",
+        titleAr: "تطوير تطبيقات الهاتف بـReact Native",
+        titleEn: "Mobile development with React Native",
+        status: "planned",
+      },
+      {
+        slug: "git-github",
+        code: "Git",
+        titleAr: "Git وGitHub",
+        titleEn: "Git and GitHub",
+        status: "planned",
+      },
+    ],
+  },
+  {
+    slug: "programming-languages",
+    titleAr: "لغات البرمجة",
+    titleEn: "Programming languages",
+    descriptionAr: "تعلم لغات متعددة وفهم أساسيات البرمجة وتطبيقاتها العملية.",
+    descriptionEn:
+      "Learn multiple languages, programming fundamentals, and practical applications.",
+    courses: [
+      {
+        slug: "python",
+        code: "PY",
+        titleAr: "Python",
+        titleEn: "Python",
+        status: "inProgress",
+        href: "/courses/python",
+      },
+      {
+        slug: "java",
+        code: "Java",
+        titleAr: "Java",
+        titleEn: "Java",
+        status: "inProgress",
+        href: "/courses/java",
+      },
+      {
+        slug: "cpp",
+        code: "C++",
+        titleAr: "C++",
+        titleEn: "C++",
+        status: "planned",
+      },
+      {
+        slug: "csharp",
+        code: "C#",
+        titleAr: "C# و.NET",
+        titleEn: "C# and .NET",
+        status: "planned",
+      },
+      {
+        slug: "go",
+        code: "Go",
+        titleAr: "Go",
+        titleEn: "Go",
+        status: "planned",
+      },
+      {
+        slug: "rust",
+        code: "Rust",
+        titleAr: "Rust",
+        titleEn: "Rust",
+        status: "planned",
+      },
+      {
+        slug: "php",
+        code: "PHP",
+        titleAr: "PHP",
+        titleEn: "PHP",
+        status: "planned",
+      },
+    ],
+  },
+  {
+    slug: "computer-science-mathematics",
+    titleAr: "علوم الحاسوب والرياضيات",
+    titleEn: "Computer science and mathematics",
+    descriptionAr:
+      "المفاهيم والرياضيات التي تساعد على فهم الحوسبة وحل المشكلات.",
+    descriptionEn:
+      "The concepts and mathematics behind computing and problem solving.",
+    courses: [
+      {
+        slug: "computer-science-foundations",
+        code: "CS",
+        titleAr: "مدخل إلى علوم الحاسوب",
+        titleEn: "Introduction to computer science",
+        status: "planned",
+      },
+      {
+        slug: "computational-thinking",
+        code: "CT",
+        titleAr: "التفكير الحاسوبي وحل المشكلات",
+        titleEn: "Computational thinking and problem solving",
+        status: "planned",
+      },
+      {
+        slug: "algorithms",
+        code: "ALG",
+        titleAr: "الخوارزميات",
+        titleEn: "Algorithms",
+        status: "planned",
+      },
+      {
+        slug: "data-structures",
+        code: "DS",
+        titleAr: "هياكل البيانات",
+        titleEn: "Data structures",
+        status: "planned",
+      },
+      {
+        slug: "discrete-math",
+        code: "MATH",
+        titleAr: "الرياضيات المتقطعة",
+        titleEn: "Discrete mathematics",
+        status: "planned",
+      },
+      {
+        slug: "logic",
+        code: "LOG",
+        titleAr: "المنطق الرياضي",
+        titleEn: "Mathematical logic",
+        status: "planned",
+      },
+      {
+        slug: "linear-algebra",
+        code: "LA",
+        titleAr: "الجبر الخطي",
+        titleEn: "Linear algebra",
+        status: "planned",
+      },
+      {
+        slug: "probability-statistics",
+        code: "STAT",
+        titleAr: "الاحتمالات والإحصاء",
+        titleEn: "Probability and statistics",
+        status: "planned",
+      },
+      {
+        slug: "calculus",
+        code: "CALC",
+        titleAr: "التفاضل والتكامل",
+        titleEn: "Calculus",
+        status: "planned",
+      },
+      {
+        slug: "computer-architecture",
+        code: "ARCH",
+        titleAr: "معمارية الحاسوب",
+        titleEn: "Computer architecture",
+        status: "planned",
+      },
+      {
+        slug: "operating-systems",
+        code: "OS",
+        titleAr: "أنظمة التشغيل",
+        titleEn: "Operating systems",
+        status: "planned",
+      },
+    ],
+  },
+  {
+    slug: "data-ai",
+    titleAr: "البيانات والذكاء الاصطناعي",
+    titleEn: "Data and artificial intelligence",
+    descriptionAr:
+      "من قواعد البيانات وتحليلها إلى تعلم الآلة والذكاء الاصطناعي الحديث.",
+    descriptionEn:
+      "From databases and analytics to machine learning and modern AI.",
+    courses: [
+      {
+        slug: "sql",
+        code: "SQL",
+        titleAr: "أساسيات SQL",
+        titleEn: "SQL fundamentals",
+        status: "planned",
+      },
+      {
+        slug: "database-fundamentals",
+        code: "DB",
+        titleAr: "أساسيات قواعد البيانات",
+        titleEn: "Database fundamentals",
+        status: "planned",
+      },
+      {
+        slug: "postgresql",
+        code: "Postgres",
+        titleAr: "PostgreSQL",
+        titleEn: "PostgreSQL",
+        status: "planned",
+      },
+      {
+        slug: "mongodb",
+        code: "MongoDB",
+        titleAr: "MongoDB وقواعد NoSQL",
+        titleEn: "MongoDB and NoSQL databases",
+        status: "planned",
+      },
+      {
+        slug: "data-analysis",
+        code: "DA",
+        titleAr: "تحليل البيانات",
+        titleEn: "Data analysis",
+        status: "planned",
+      },
+      {
+        slug: "data-visualization",
+        code: "Viz",
+        titleAr: "تصور البيانات",
+        titleEn: "Data visualization",
+        status: "planned",
+      },
+      {
+        slug: "data-science",
+        code: "DSci",
+        titleAr: "علوم البيانات",
+        titleEn: "Data science",
+        status: "planned",
+      },
+      {
+        slug: "data-engineering",
+        code: "DE",
+        titleAr: "هندسة البيانات",
+        titleEn: "Data engineering",
+        status: "planned",
+      },
+      {
+        slug: "machine-learning",
+        code: "ML",
+        titleAr: "تعلم الآلة",
+        titleEn: "Machine learning",
+        status: "planned",
+      },
+      {
+        slug: "deep-learning",
+        code: "DL",
+        titleAr: "التعلم العميق",
+        titleEn: "Deep learning",
+        status: "planned",
+      },
+      {
+        slug: "generative-ai",
+        code: "GenAI",
+        titleAr: "الذكاء الاصطناعي التوليدي",
+        titleEn: "Generative AI",
+        status: "planned",
+      },
+      {
+        slug: "natural-language-processing",
+        code: "NLP",
+        titleAr: "معالجة اللغة الطبيعية",
+        titleEn: "Natural language processing",
+        status: "planned",
+      },
+      {
+        slug: "computer-vision",
+        code: "CV",
+        titleAr: "الرؤية الحاسوبية",
+        titleEn: "Computer vision",
+        status: "planned",
+      },
+      {
+        slug: "business-intelligence",
+        code: "BI",
+        titleAr: "ذكاء الأعمال",
+        titleEn: "Business intelligence",
+        status: "planned",
+      },
+      {
+        slug: "mlops",
+        code: "MLOps",
+        titleAr: "MLOps ونشر نماذج تعلم الآلة",
+        titleEn: "MLOps and machine learning deployment",
+        status: "planned",
+      },
+    ],
+  },
+  {
+    slug: "cybersecurity-networks",
+    titleAr: "الأمن السيبراني والشبكات",
+    titleEn: "Cybersecurity and networking",
+    descriptionAr:
+      "أساسيات الشبكات والأنظمة وممارسات الدفاع والأمن ضمن بيئات تعليمية آمنة.",
+    descriptionEn:
+      "Networking, systems, and defensive security in safe learning environments.",
+    courses: [
+      {
+        slug: "networking-fundamentals",
+        code: "NET",
+        titleAr: "أساسيات الشبكات",
+        titleEn: "Networking fundamentals",
+        status: "planned",
+      },
+      {
+        slug: "linux",
+        code: "Linux",
+        titleAr: "Linux وسطر الأوامر",
+        titleEn: "Linux and the command line",
+        status: "planned",
+      },
+      {
+        slug: "cybersecurity-foundations",
+        code: "SEC",
+        titleAr: "مدخل إلى الأمن السيبراني",
+        titleEn: "Introduction to cybersecurity",
+        status: "planned",
+      },
+      {
+        slug: "web-security",
+        code: "AppSec",
+        titleAr: "أمن تطبيقات الويب",
+        titleEn: "Web application security",
+        status: "planned",
+      },
+      {
+        slug: "ethical-security-labs",
+        code: "Labs",
+        titleAr: "مختبرات الأمن الأخلاقي",
+        titleEn: "Ethical security labs",
+        status: "planned",
+      },
+      {
+        slug: "soc-incident-response",
+        code: "SOC",
+        titleAr: "مراقبة الأمن والاستجابة للحوادث",
+        titleEn: "Security operations and incident response",
+        status: "planned",
+      },
+      {
+        slug: "cryptography",
+        code: "CRYPTO",
+        titleAr: "مبادئ التشفير",
+        titleEn: "Cryptography fundamentals",
+        status: "planned",
+      },
+      {
+        slug: "cloud-security",
+        code: "CloudSec",
+        titleAr: "أمن الحوسبة السحابية",
+        titleEn: "Cloud security",
+        status: "planned",
+      },
+    ],
+  },
+  {
+    slug: "cloud-devops",
+    titleAr: "الحوسبة السحابية وDevOps",
+    titleEn: "Cloud computing and DevOps",
+    descriptionAr:
+      "تشغيل التطبيقات ونشرها وإدارتها عبر أدوات السحابة والبنية التحتية الحديثة.",
+    descriptionEn:
+      "Operate and deploy applications with cloud platforms and modern infrastructure.",
+    courses: [
+      {
+        slug: "cloud-fundamentals",
+        code: "Cloud",
+        titleAr: "أساسيات الحوسبة السحابية",
+        titleEn: "Cloud computing fundamentals",
+        status: "planned",
+      },
+      {
+        slug: "aws",
+        code: "AWS",
+        titleAr: "أساسيات AWS",
+        titleEn: "AWS fundamentals",
+        status: "planned",
+      },
+      {
+        slug: "azure",
+        code: "Azure",
+        titleAr: "أساسيات Microsoft Azure",
+        titleEn: "Microsoft Azure fundamentals",
+        status: "planned",
+      },
+      {
+        slug: "google-cloud",
+        code: "GCP",
+        titleAr: "أساسيات Google Cloud",
+        titleEn: "Google Cloud fundamentals",
+        status: "planned",
+      },
+      {
+        slug: "docker",
+        code: "Docker",
+        titleAr: "الحاويات وDocker",
+        titleEn: "Containers and Docker",
+        status: "planned",
+      },
+      {
+        slug: "ci-cd",
+        code: "CI/CD",
+        titleAr: "التكامل والنشر المستمران",
+        titleEn: "Continuous integration and delivery",
+        status: "planned",
+      },
+      {
+        slug: "kubernetes",
+        code: "K8s",
+        titleAr: "تنسيق الحاويات بـKubernetes",
+        titleEn: "Container orchestration with Kubernetes",
+        status: "planned",
+      },
+      {
+        slug: "terraform",
+        code: "IaC",
+        titleAr: "البنية التحتية ككود باستخدام Terraform",
+        titleEn: "Infrastructure as code with Terraform",
+        status: "planned",
+      },
+      {
+        slug: "site-reliability-engineering",
+        code: "SRE",
+        titleAr: "هندسة موثوقية المواقع",
+        titleEn: "Site reliability engineering",
+        status: "planned",
+      },
+    ],
+  },
+  {
+    slug: "software-engineering",
+    titleAr: "هندسة البرمجيات والاختبار",
+    titleEn: "Software engineering and testing",
+    descriptionAr:
+      "ممارسات تصميم البرمجيات وبنائها واختبارها والعمل ضمن فرق تطوير.",
+    descriptionEn:
+      "Design, build, and test software while working effectively in development teams.",
+    courses: [
+      {
+        slug: "object-oriented-programming",
+        code: "OOP",
+        titleAr: "البرمجة كائنية التوجه",
+        titleEn: "Object-oriented programming",
+        status: "planned",
+      },
+      {
+        slug: "design-patterns",
+        code: "Patterns",
+        titleAr: "أنماط التصميم",
+        titleEn: "Design patterns",
+        status: "planned",
+      },
+      {
+        slug: "software-architecture",
+        code: "Arch",
+        titleAr: "معمارية البرمجيات",
+        titleEn: "Software architecture",
+        status: "planned",
+      },
+      {
+        slug: "software-testing",
+        code: "QA",
+        titleAr: "اختبار البرمجيات وضمان الجودة",
+        titleEn: "Software testing and quality assurance",
+        status: "planned",
+      },
+      {
+        slug: "test-automation",
+        code: "Test",
+        titleAr: "أتمتة الاختبارات",
+        titleEn: "Test automation",
+        status: "planned",
+      },
+      {
+        slug: "system-design",
+        code: "SysDesign",
+        titleAr: "تصميم الأنظمة",
+        titleEn: "System design",
+        status: "planned",
+      },
+      {
+        slug: "agile",
+        code: "Agile",
+        titleAr: "Agile وScrum لفرق البرمجيات",
+        titleEn: "Agile and Scrum for software teams",
+        status: "planned",
+      },
+    ],
+  },
+];
