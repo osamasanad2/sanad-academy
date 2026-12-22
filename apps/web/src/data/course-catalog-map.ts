@@ -64,7 +64,7 @@ export const courseCatalogMap: CourseDomain[] = [
         code: "React",
         titleAr: "React",
         titleEn: "React",
-        status: "inProgress",
+        status: "available",
         href: "/courses/react",
       },
       {

@@ -9,6 +9,7 @@ import { jsUnit3Lessons } from "@/data/courses/javascript/unit-3-browser-securit
 import { jsUnit4Lessons } from "@/data/courses/javascript/unit-4-async-capstone";
 import { reactUnit1Lessons } from "@/data/courses/react/unit-1-foundations";
 import { reactUnit2Lessons } from "@/data/courses/react/unit-2-hooks";
+import { reactUnit3Lessons } from "@/data/courses/react/unit-3-architecture-capstone";
 
 export type { Course, CourseLesson };
 
@@ -85,22 +86,22 @@ export const courseCatalog: Course[] = [
     titleAr: "React للتطبيقات",
     titleEn: "React applications",
     descriptionAr:
-      "أتقن React 19 من النموذج الذهني وFiber وJSX والحالة غير القابلة للتغيير إلى الـHooks وخطافات Actions (`useActionState` و`useOptimistic` و`use()`).",
+      "مسار جامعي شامل في React 19 من Fiber وJSX والحالة والـHooks وActions إلى Server Components وSuspense والأداء والأمان والمشروع الختامي.",
     descriptionEn:
-      "Master React 19 from its mental model, Fiber, JSX, and immutable state through Hooks deep dive and Actions (`useActionState`, `useOptimistic`, `use()`).",
+      "Complete React 19 textbook track: Fiber & JSX, immutable state, Hooks & Actions, Server Components, Suspense, performance, security, and capstone.",
     levelAr: "متوسط إلى متقدم",
     levelEn: "Intermediate to advanced",
     roadmapAr: [
-      "النموذج الذهني وFiber وJSX وProps والقوائم والمفاتيح",
-      "الأحداث و`useState` والنماذج ومشروع الوحدة 1",
-      "قواعد الـHooks و`useEffect` و`useRef` و`useReducer`/`useContext` وCustom Hooks وخطافات React 19",
+      "النموذج الذهني وFiber وJSX وProps و`useState` والنماذج",
+      "قواعد الـHooks و`useEffect` و`useRef` و`useReducer`/`useContext` وReact 19 Actions",
+      "Server vs Client Components و`Suspense` والتوجيه والأداء والاختبار والأمان والمشروع الختامي",
     ],
     roadmapEn: [
-      "Mental model, Fiber, JSX, props, lists, and keys",
-      "Events, `useState`, forms, and Unit 1 project",
-      "Hooks rules, `useEffect`, `useRef`, `useReducer`/`useContext`, custom hooks, and React 19 Actions",
+      "Mental model, Fiber, JSX, props, `useState`, and forms",
+      "Rules of Hooks, `useEffect`, `useRef`, `useReducer`/`useContext`, and React 19 Actions",
+      "Server vs. Client Components, `Suspense`, routing, performance, testing, security, and capstone",
     ],
-    lessons: [...reactUnit1Lessons, ...reactUnit2Lessons],
+    lessons: [...reactUnit1Lessons, ...reactUnit2Lessons, ...reactUnit3Lessons],
   },
   {
     slug: "angular",
