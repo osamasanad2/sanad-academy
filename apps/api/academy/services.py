@@ -4,9 +4,24 @@ from datetime import datetime, timezone
 from django.contrib.auth.models import AbstractBaseUser
 from django.db import transaction
 
-from academy.models import FINAL_EXAM_KEY, Certificate, CourseProgress, ExamRecord
+from academy.models import (
+    FINAL_EXAM_KEY,
+    Certificate,
+    CourseProgress,
+    ExamRecord,
+    QuestionKey,
+)
 
 PASS_THRESHOLD = 60
+
+
+class ExamNotConfiguredError(Exception):
+    """Raised when no active server-side answer keys exist for an exam."""
+
+
+class InvalidSubmissionError(Exception):
+    """Raised when submitted answers contain duplicates or unknown question IDs."""
+
 
 COURSE_TITLES: dict[str, tuple[str, str]] = {
     "html": ("تعلم HTML", "Learn HTML"),
@@ -118,3 +133,44 @@ def record_graded_exam(
                 certificate.save(update_fields=["score"])
 
     return record, certificate
+
+
+def grade_exam_submission(
+    *,
+    course_slug: str,
+    module_id: str,
+    answers: list[tuple[str, int]],
+) -> tuple[int, int]:
+    """
+    Grade submitted (question_id, selected_option) pairs against authoritative
+    active QuestionKey records stored server-side. Omitted questions count as incorrect.
+    """
+    answer_keys = dict(
+        QuestionKey.objects.filter(
+            course_slug=course_slug,
+            module_id=module_id,
+            is_active=True,
+        ).values_list("question_id", "correct_option")
+    )
+    if not answer_keys:
+        raise ExamNotConfiguredError(
+            f"No active answer keys configured for {course_slug}/{module_id}."
+        )
+
+    seen_ids: set[str] = set()
+    correct = 0
+    for question_id, selected_option in answers:
+        if question_id in seen_ids:
+            raise InvalidSubmissionError(
+                f"Duplicate answer submitted for question '{question_id}'."
+            )
+        if question_id not in answer_keys:
+            raise InvalidSubmissionError(
+                f"Unknown question_id '{question_id}' for this exam."
+            )
+        seen_ids.add(question_id)
+        if selected_option == answer_keys[question_id]:
+            correct += 1
+
+    return correct, len(answer_keys)
+

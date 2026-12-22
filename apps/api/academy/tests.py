@@ -1,7 +1,9 @@
+import json
+
 from django.contrib.auth import get_user_model
 from django.test import TestCase
 
-from academy.models import FINAL_EXAM_KEY, Certificate
+from academy.models import FINAL_EXAM_KEY, Certificate, QuestionKey
 from academy.services import PASS_THRESHOLD, record_graded_exam
 
 User = get_user_model()
@@ -67,3 +69,115 @@ class ExamGradingAndCertificateTests(TestCase):
         response = self.client.get("/api/v1/health")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()["status"], "ok")
+
+    def test_module_exam_api_grades_server_side_and_prevents_cheating(self) -> None:
+        self.client.force_login(self.user)
+        for idx, correct_opt in enumerate([1, 2, 0, 3, 1], start=1):
+            QuestionKey.objects.create(
+                course_slug="html",
+                module_id="module-1",
+                question_id=f"html-m1-q{idx}",
+                correct_option=correct_opt,
+            )
+
+        # Unconfigured exam returns 404.
+        missing = self.client.post(
+            "/api/v1/courses/html/modules/module-99/exam/submit",
+            data=json.dumps({"answers": [{"question_id": "q1", "selected_option": 0}]}),
+            content_type="application/json",
+        )
+        self.assertEqual(missing.status_code, 404)
+
+        # Duplicate question_id returns 400.
+        dup = self.client.post(
+            "/api/v1/courses/html/modules/module-1/exam/submit",
+            data=json.dumps(
+                {
+                    "answers": [
+                        {"question_id": "html-m1-q1", "selected_option": 1},
+                        {"question_id": "html-m1-q1", "selected_option": 1},
+                    ]
+                }
+            ),
+            content_type="application/json",
+        )
+        self.assertEqual(dup.status_code, 400)
+
+        # Unknown question_id returns 400.
+        unknown = self.client.post(
+            "/api/v1/courses/html/modules/module-1/exam/submit",
+            data=json.dumps(
+                {"answers": [{"question_id": "not-in-exam", "selected_option": 0}]}
+            ),
+            content_type="application/json",
+        )
+        self.assertEqual(unknown.status_code, 400)
+
+        # Submitting only 2 correct answers out of 5 counts as 2/5 (40%) — omitted questions count wrong.
+        partial = self.client.post(
+            "/api/v1/courses/html/modules/module-1/exam/submit",
+            data=json.dumps(
+                {
+                    "answers": [
+                        {"question_id": "html-m1-q1", "selected_option": 1},
+                        {"question_id": "html-m1-q2", "selected_option": 2},
+                    ]
+                }
+            ),
+            content_type="application/json",
+        )
+        self.assertEqual(partial.status_code, 200)
+        self.assertFalse(partial.json()["passed"])
+        self.assertEqual(partial.json()["score"], 40)
+        self.assertEqual(partial.json()["total"], 5)
+
+        # Submitting 3/5 correct passes at exactly 60%.
+        passed = self.client.post(
+            "/api/v1/courses/html/modules/module-1/exam/submit",
+            data=json.dumps(
+                {
+                    "answers": [
+                        {"question_id": "html-m1-q1", "selected_option": 1},
+                        {"question_id": "html-m1-q2", "selected_option": 2},
+                        {"question_id": "html-m1-q3", "selected_option": 0},
+                        {"question_id": "html-m1-q4", "selected_option": 0},
+                        {"question_id": "html-m1-q5", "selected_option": 0},
+                    ]
+                }
+            ),
+            content_type="application/json",
+        )
+        self.assertEqual(passed.status_code, 200)
+        self.assertTrue(passed.json()["passed"])
+        self.assertEqual(passed.json()["score"], 60)
+        self.assertEqual(passed.json()["attempts"], 2)
+
+    def test_final_exam_api_issues_certificate_on_pass(self) -> None:
+        self.client.force_login(self.user)
+        for idx in range(1, 3):
+            QuestionKey.objects.create(
+                course_slug="python",
+                module_id=FINAL_EXAM_KEY,
+                question_id=f"py-final-q{idx}",
+                correct_option=2,
+            )
+
+        res = self.client.post(
+            "/api/v1/courses/python/final-exam/submit",
+            data=json.dumps(
+                {
+                    "answers": [
+                        {"question_id": "py-final-q1", "selected_option": 2},
+                        {"question_id": "py-final-q2", "selected_option": 2},
+                    ]
+                }
+            ),
+            content_type="application/json",
+        )
+        self.assertEqual(res.status_code, 200)
+        body = res.json()
+        self.assertTrue(body["passed"])
+        self.assertEqual(body["score"], 100)
+        self.assertIsNotNone(body["certificate"])
+        self.assertTrue(body["certificate"]["code"].startswith("SA-PYTHON-"))
+
