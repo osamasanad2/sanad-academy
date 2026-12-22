@@ -68,3 +68,45 @@ export type GlossaryTerm = {
   term: string;
   definition: LocalizedText;
 };
+
+export type CourseLesson = {
+  slug: string;
+  titleAr: string;
+  titleEn: string;
+  summaryAr: string;
+  summaryEn: string;
+  duration: string;
+  source: string;
+  prerequisitesAr?: string[];
+  prerequisitesEn?: string[];
+  objectivesAr?: string[];
+  objectivesEn?: string[];
+  explanationAr: string[];
+  explanationEn: string[];
+  sections?: LessonSection[];
+  tables?: LessonTable[];
+  pitfalls?: LessonCallout[];
+  exercises?: LessonExercise[];
+  takeawaysAr?: string[];
+  takeawaysEn?: string[];
+  glossary?: GlossaryTerm[];
+  playgroundMode?: PlaygroundMode;
+  code: string;
+  quiz: LessonQuizQuestion[];
+};
+
+export type Course = {
+  slug: string;
+  code: string;
+  titleAr: string;
+  titleEn: string;
+  descriptionAr: string;
+  descriptionEn: string;
+  levelAr: string;
+  levelEn: string;
+  playgroundMode?: PlaygroundMode;
+  languageLabel?: string;
+  roadmapAr: string[];
+  roadmapEn: string[];
+  lessons: CourseLesson[];
+};
