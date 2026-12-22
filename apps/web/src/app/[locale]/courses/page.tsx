@@ -113,9 +113,9 @@ export default async function CoursesPage() {
         <header className="grid gap-8 rounded-md border border-border bg-surface p-6 shadow-sm md:grid-cols-[1fr_18rem] md:p-10">
           <div>
             <p className="text-sm font-bold text-primary">{t("eyebrow")}</p>
-            <h1 className="mt-3 text-4xl font-black text-foreground sm:text-5xl">
+            <h2 className="mt-3 text-4xl font-black text-foreground sm:text-5xl">
               {t("htmlTitle")}
-            </h1>
+            </h2>
             <p className="mt-5 max-w-2xl text-lg leading-9 text-foreground-subtle">
               {t("htmlDescription")}
             </p>

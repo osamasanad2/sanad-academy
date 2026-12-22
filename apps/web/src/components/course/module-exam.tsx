@@ -269,6 +269,14 @@ export function ModuleExam({
               </p>
 
               <div className="mt-5 flex flex-wrap justify-center gap-3">
+                {submittedScore.passed && mode === "final" ? (
+                  <Link
+                    className="rounded-md bg-success px-5 py-2.5 text-sm font-black text-white hover:opacity-90"
+                    href={`/courses/${courseSlug}/certificate`}
+                  >
+                    {ar ? "عرض وطباعة الشهادة" : "View & print certificate"}
+                  </Link>
+                ) : null}
                 {submittedScore.passed && nextHref ? (
                   <Link
                     className="rounded-md bg-primary px-5 py-2.5 text-sm font-black text-primary-foreground hover:opacity-90"

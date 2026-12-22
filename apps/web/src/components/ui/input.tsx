@@ -40,7 +40,7 @@ export function Input({
         </p>
       )}
       {errorMessage && (
-        <p className="text-sm text-red-700" id={`${id}-error`} role="alert">
+        <p className="text-sm text-error" id={`${id}-error`} role="alert">
           {errorMessage}
         </p>
       )}

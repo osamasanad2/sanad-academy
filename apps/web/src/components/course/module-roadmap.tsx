@@ -329,20 +329,32 @@ export function ModuleRoadmap({
               </p>
             </div>
           </div>
-          <Link
-            className={
-              finalUnlocked
-                ? "rounded-md bg-primary px-5 py-2.5 text-sm font-black text-primary-foreground hover:opacity-90"
-                : "rounded-md border border-border bg-surface px-5 py-2.5 text-sm font-bold text-muted"
-            }
-            href={`/courses/${courseSlug}/final-exam`}
-          >
-            {finalPassed
-              ? t("retakeExam")
-              : finalUnlocked
-                ? t("takeFinalExam")
-                : t("lockedBadge")}
-          </Link>
+          <div className="flex flex-wrap gap-2">
+            {finalPassed && (
+              <Link
+                className="rounded-md bg-success px-5 py-2.5 text-sm font-black text-white hover:opacity-90"
+                href={`/courses/${courseSlug}/certificate`}
+              >
+                {ar ? "عرض الشهادة" : "View certificate"}
+              </Link>
+            )}
+            <Link
+              className={
+                finalUnlocked
+                  ? finalPassed
+                    ? "rounded-md border border-border bg-surface px-4 py-2.5 text-sm font-bold text-foreground hover:bg-surface-soft"
+                    : "rounded-md bg-primary px-5 py-2.5 text-sm font-black text-primary-foreground hover:opacity-90"
+                  : "rounded-md border border-border bg-surface px-5 py-2.5 text-sm font-bold text-muted"
+              }
+              href={`/courses/${courseSlug}/final-exam`}
+            >
+              {finalPassed
+                ? t("retakeExam")
+                : finalUnlocked
+                  ? t("takeFinalExam")
+                  : t("lockedBadge")}
+            </Link>
+          </div>
         </div>
       </section>
     </div>
