@@ -181,3 +181,61 @@ class ExamGradingAndCertificateTests(TestCase):
         self.assertIsNotNone(body["certificate"])
         self.assertTrue(body["certificate"]["code"].startswith("SA-PYTHON-"))
 
+    def test_seed_question_keys_command_is_idempotent_and_validates(self) -> None:
+        import tempfile
+        from io import StringIO
+
+        from django.core.management import call_command
+        from django.core.management.base import CommandError
+
+        sample = [
+            {
+                "course_slug": "java",
+                "module_id": "module-1",
+                "question_id": "java-m1-q1",
+                "correct_option": 2,
+            },
+            {
+                "course_slug": "java",
+                "module_id": "module-1",
+                "question_id": "java-m1-q2",
+                "correct_option": 0,
+            },
+        ]
+
+        with tempfile.NamedTemporaryFile(
+            mode="w", suffix=".json", encoding="utf-8"
+        ) as handle:
+            json.dump(sample, handle)
+            handle.flush()
+
+            # Dry run writes nothing.
+            out = StringIO()
+            call_command("seed_question_keys", handle.name, "--dry-run", stdout=out)
+            self.assertEqual(QuestionKey.objects.filter(course_slug="java").count(), 0)
+
+            # First seed creates 2 rows.
+            call_command("seed_question_keys", handle.name, stdout=out)
+            self.assertEqual(QuestionKey.objects.filter(course_slug="java").count(), 2)
+
+            # Second seed is idempotent (updates rather than duplicates).
+            sample[0]["correct_option"] = 1
+            handle.seek(0)
+            handle.truncate()
+            json.dump(sample, handle)
+            handle.flush()
+            call_command("seed_question_keys", handle.name, stdout=out)
+            self.assertEqual(QuestionKey.objects.filter(course_slug="java").count(), 2)
+            self.assertEqual(
+                QuestionKey.objects.get(question_id="java-m1-q1").correct_option, 1
+            )
+
+        with tempfile.NamedTemporaryFile(
+            mode="w", suffix=".json", encoding="utf-8"
+        ) as dup_handle:
+            json.dump([sample[0], sample[0]], dup_handle)
+            dup_handle.flush()
+            with self.assertRaises(CommandError):
+                call_command("seed_question_keys", dup_handle.name, stdout=StringIO())
+
+
