@@ -14,6 +14,7 @@ import { pythonUnit1Lessons } from "@/data/courses/python/unit-1-foundations";
 import { pythonUnit2Lessons } from "@/data/courses/python/unit-2-oop-stdlib";
 import { pythonUnit3Lessons } from "@/data/courses/python/unit-3-advanced-capstone";
 import { angularUnit1Lessons } from "@/data/courses/angular/unit-1-foundations";
+import { angularUnit2Lessons } from "@/data/courses/angular/unit-2-di-forms-http";
 
 export type { Course, CourseLesson };
 
@@ -115,14 +116,20 @@ export const courseCatalog: Course[] = [
     titleAr: "Angular للمؤسسات",
     titleEn: "Angular for applications",
     descriptionAr:
-      "أتقن Angular 19 من TypeScript الصارمة والمكوّنات المستقلة (Standalone) والقوالب الحديثة إلى Signals والأنابيب والتوجيهات ومشروع الوحدة 1.",
+      "أتقن Angular 19 من TypeScript والمكوّنات المستقلة وSignals إلى حقن التبعيات (DI) والنماذج التفاعلية والتوجيه وRxJS و`HttpClient`.",
     descriptionEn:
-      "Master Angular 19 from strict TypeScript, standalone components, and built-in control flow to Signals, pipes, directives, and Unit 1 project.",
+      "Master Angular 19 from TypeScript, standalone components, and Signals to DI, Reactive Forms, routing, RxJS interop, and `HttpClient`.",
     levelAr: "متوسط إلى متقدم",
     levelEn: "Intermediate to advanced",
-    roadmapAr: ["TypeScript والمكوّنات المستقلة وControl Flow وSignals"],
-    roadmapEn: ["TypeScript, standalone components, control flow, and Signals"],
-    lessons: [...angularUnit1Lessons],
+    roadmapAr: [
+      "TypeScript والمكوّنات المستقلة وControl Flow وSignals",
+      "الخدمات وDI وReactive Forms والتوجيه وRxJS و`HttpClient`",
+    ],
+    roadmapEn: [
+      "TypeScript, standalone components, control flow, and Signals",
+      "Services & DI, Reactive Forms, routing, RxJS interop, and `HttpClient`",
+    ],
+    lessons: [...angularUnit1Lessons, ...angularUnit2Lessons],
   },
   {
     slug: "python",
