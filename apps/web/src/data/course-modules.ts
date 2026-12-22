@@ -18,6 +18,7 @@ import { reactUnit2Lessons } from "@/data/courses/react/unit-2-hooks";
 import { reactUnit3Lessons } from "@/data/courses/react/unit-3-architecture-capstone";
 import { pythonUnit1Lessons } from "@/data/courses/python/unit-1-foundations";
 import { pythonUnit2Lessons } from "@/data/courses/python/unit-2-oop-stdlib";
+import { pythonUnit3Lessons } from "@/data/courses/python/unit-3-advanced-capstone";
 
 /** Minimum percentage required to pass any module exam or final course exam. */
 export const PASS_SCORE_THRESHOLD = 60;
@@ -226,6 +227,17 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Classes, `dataclass`, inheritance, `pathlib`, exceptions, generators, and decorators.",
       lessonSlugs: pythonUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr: "الأنواع والاختبار والتزامن والأمن والمشروع الختامي",
+      titleEn: "Typing, Testing, Asyncio, Security & Capstone",
+      descriptionAr:
+        "`typing`، `pytest`، `asyncio`، `sqlite3` والأمن، الأداء، ومعمارية APIs والمشروع الختامي.",
+      descriptionEn:
+        "Modern typing, `pytest`, `asyncio`, `sqlite3`/security, profiling, APIs, and capstone.",
+      lessonSlugs: pythonUnit3Lessons.map((l) => l.slug),
     },
   ],
 };

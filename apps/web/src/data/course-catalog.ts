@@ -12,6 +12,7 @@ import { reactUnit2Lessons } from "@/data/courses/react/unit-2-hooks";
 import { reactUnit3Lessons } from "@/data/courses/react/unit-3-architecture-capstone";
 import { pythonUnit1Lessons } from "@/data/courses/python/unit-1-foundations";
 import { pythonUnit2Lessons } from "@/data/courses/python/unit-2-oop-stdlib";
+import { pythonUnit3Lessons } from "@/data/courses/python/unit-3-advanced-capstone";
 
 export type { Course, CourseLesson };
 
@@ -176,20 +177,26 @@ export const courseCatalog: Course[] = [
     titleAr: "Python للمبتدئين",
     titleEn: "Python fundamentals",
     descriptionAr:
-      "أتقن Python 3.12+ من نموذج التنفيذ والأنواع وهياكل البيانات إلى البرمجة الكائنية (OOP) والملفات والاستثناءات والمولّدات والمزخرفات.",
+      "مسار جامعي شامل في Python 3.12+ من الأساسيات وهياكل البيانات وOOP والمولّدات إلى `typing` و`pytest` و`asyncio` و`sqlite3` والأمن والمشروع الختامي.",
     descriptionEn:
-      "Master Python 3.12+ from execution model and data structures to OOP, files, exceptions, generators, and decorators.",
+      "Complete Python 3.12+ textbook track: foundations, data structures, OOP, generators, modern typing, `pytest`, `asyncio`, `sqlite3`, security, and capstone.",
     levelAr: "مبتدئ إلى متقدم",
     levelEn: "Beginner to advanced",
     roadmapAr: [
       "نموذج التنفيذ والأنواع والتحكم بالتدفّق والدوال وهياكل البيانات",
       "البرمجة الكائنية والوحدات والملفات والاستثناءات والمولّدات والمزخرفات",
+      "`typing` الحديث و`pytest` و`asyncio` و`sqlite3` والأمن والأداء والمشروع الختامي",
     ],
     roadmapEn: [
       "Execution model, types, control flow, functions, and data structures",
       "OOP, modules, files, exceptions, generators, and decorators",
+      "Modern typing, `pytest`, `asyncio`, `sqlite3`, security, performance, and capstone",
     ],
-    lessons: [...pythonUnit1Lessons, ...pythonUnit2Lessons],
+    lessons: [
+      ...pythonUnit1Lessons,
+      ...pythonUnit2Lessons,
+      ...pythonUnit3Lessons,
+    ],
   },
   {
     slug: "java",
