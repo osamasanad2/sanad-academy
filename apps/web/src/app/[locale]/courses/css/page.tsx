@@ -1,7 +1,12 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/ui/container";
+import { ModuleRoadmap } from "@/components/course/module-roadmap";
 import { courseCatalog } from "@/data/course-catalog";
+import {
+  getCourseLessonsSummary,
+  getCourseModules,
+} from "@/data/course-modules";
 
 export default async function CssRoadmapPage() {
   const locale = await getLocale();
@@ -11,7 +16,8 @@ export default async function CssRoadmapPage() {
 
   if (!course) return null;
 
-  const stages = ar ? course.roadmapAr : course.roadmapEn;
+  const modules = getCourseModules("css");
+  const lessonsSummary = getCourseLessonsSummary("css");
 
   return (
     <div className="bg-background py-10 sm:py-14">
@@ -20,7 +26,7 @@ export default async function CssRoadmapPage() {
           <div className="absolute -start-20 -top-28 size-72 rounded-full bg-primary-soft blur-3xl" />
           <div className="relative max-w-3xl">
             <p className="text-sm font-bold text-primary">
-              CSS · {course.levelAr}
+              CSS · {ar ? course.levelAr : course.levelEn}
             </p>
             <h1 className="mt-3 text-4xl font-black text-foreground sm:text-5xl">
               {ar
@@ -43,13 +49,10 @@ export default async function CssRoadmapPage() {
 
         <section className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            [ar ? "الوحدات" : "Units", String(stages.length)],
+            [ar ? "الوحدات (Modules)" : "Modules", String(modules.length)],
             [ar ? "الدروس" : "Lessons", String(course.lessons.length)],
-            [ar ? "المختبرات" : "Playgrounds", String(course.lessons.length)],
-            [
-              ar ? "اختبارات الفهم" : "Knowledge checks",
-              String(course.lessons.length),
-            ],
+            [ar ? "اختبارات الوحدات" : "Module exams", String(modules.length)],
+            [ar ? "درجة النجاح" : "Pass score", "60%"],
           ].map(([label, value]) => (
             <article
               className="rounded-md border border-border bg-surface p-5"
@@ -66,84 +69,19 @@ export default async function CssRoadmapPage() {
         <section className="mt-10">
           <p className="text-sm font-bold text-primary">{t("roadmap")}</p>
           <h2 className="mt-2 text-3xl font-black text-foreground">
-            {ar ? "رودماب لغة CSS" : "CSS learning roadmap"}
+            {ar ? "وحدات مسار CSS" : "CSS course modules"}
           </h2>
-          <div
-            className="mt-6 overflow-x-auto rounded-md border border-border bg-surface p-5"
-            dir="ltr"
-          >
-            <ol className="grid min-w-[62rem] grid-cols-5 items-start gap-4">
-              {stages.map((stage, stageIndex) => {
-                const start = Math.floor(
-                  (stageIndex * course.lessons.length) / stages.length,
-                );
-                const end = Math.floor(
-                  ((stageIndex + 1) * course.lessons.length) / stages.length,
-                );
-                return (
-                  <li className="relative" key={stage}>
-                    {stageIndex < stages.length - 1 && (
-                      <span
-                        className="absolute left-full top-6 z-10 h-px w-4 bg-primary/50"
-                        aria-hidden="true"
-                      />
-                    )}
-                    <div
-                      className="min-h-24 rounded-md border-2 border-primary/30 bg-primary-soft p-4"
-                      dir={ar ? "rtl" : "ltr"}
-                    >
-                      <span className="font-mono text-xs font-bold text-primary">
-                        0{stageIndex + 1}
-                      </span>
-                      <h3 className="mt-2 text-sm font-black leading-6 text-foreground">
-                        {stage}
-                      </h3>
-                    </div>
-                    <div className="mt-3 grid gap-2">
-                      {course.lessons.slice(start, end).map((lesson) => (
-                        <Link
-                          className="rounded-md border border-border bg-background px-3 py-2.5 text-xs font-bold leading-5 text-foreground-subtle hover:border-primary/40 hover:text-primary"
-                          href={`/courses/css/${lesson.slug}`}
-                          key={lesson.slug}
-                          dir={ar ? "rtl" : "ltr"}
-                        >
-                          {ar ? lesson.titleAr : lesson.titleEn}
-                        </Link>
-                      ))}
-                    </div>
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
-        </section>
-
-        <section className="mt-10">
-          <p className="text-sm font-bold text-primary">
-            {ar ? "الوحدات والدروس" : "Units and lessons"}
-          </p>
-          <ol className="mt-5 grid gap-3 md:grid-cols-2">
-            {course.lessons.map((lesson, index) => (
-              <li key={lesson.slug}>
-                <Link
-                  className="grid min-h-28 grid-cols-[3rem_1fr] gap-4 rounded-md border border-border bg-surface p-4 hover:border-primary/40"
-                  href={`/courses/css/${lesson.slug}`}
-                >
-                  <span className="grid size-11 place-items-center rounded-md bg-primary-soft font-mono text-xs font-bold text-primary">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span>
-                    <span className="block font-black text-foreground">
-                      {ar ? lesson.titleAr : lesson.titleEn}
-                    </span>
-                    <span className="mt-1 block text-xs leading-6 text-muted">
-                      {ar ? lesson.summaryAr : lesson.summaryEn}
-                    </span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ol>
+          <ModuleRoadmap
+            courseSlug="css"
+            lessons={lessonsSummary.map((l) => ({
+              slug: l.slug,
+              titleAr: l.titleAr,
+              titleEn: l.titleEn,
+              duration: l.duration,
+            }))}
+            locale={locale}
+            modules={modules}
+          />
         </section>
       </Container>
     </div>
