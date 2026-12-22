@@ -1,0 +1,260 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
+import type { CourseModule } from "@/data/course-modules";
+import {
+  getPassedModulesCount,
+  isFinalExamUnlocked,
+  useCourseProgress,
+} from "@/lib/course-progress";
+
+export type DashboardCourseSummary = {
+  slug: string;
+  code: string;
+  titleAr: string;
+  titleEn: string;
+  totalLessons: number;
+  modules: CourseModule[];
+};
+
+type DashboardClientProps = {
+  locale: string;
+  courses: DashboardCourseSummary[];
+};
+
+function CourseProgressCard({
+  course,
+  locale,
+}: {
+  course: DashboardCourseSummary;
+  locale: string;
+}) {
+  const ar = locale === "ar";
+  const t = useTranslations("Dashboard");
+  const tMod = useTranslations("CourseModules");
+  const progress = useCourseProgress(course.slug);
+
+  const passedModules = getPassedModulesCount(progress, course.modules);
+  const totalModules = course.modules.length;
+  const percent =
+    totalModules > 0 ? Math.round((passedModules / totalModules) * 100) : 0;
+  const finalUnlocked = isFinalExamUnlocked(progress, course.modules);
+  const finalPassed = Boolean(progress.finalExam?.passed);
+  const completedLessonsCount = progress.completedLessons.length;
+
+  return (
+    <article className="flex flex-col rounded-md border border-border bg-surface p-5">
+      <div className="flex items-center justify-between gap-3">
+        <span className="rounded-md bg-primary-soft px-2.5 py-1 font-mono text-xs font-bold text-primary">
+          {course.code}
+        </span>
+        <span
+          className={
+            finalPassed
+              ? "rounded-full bg-success/15 px-2.5 py-0.5 text-xs font-bold text-success"
+              : "text-xs font-bold text-primary"
+          }
+          dir="ltr"
+        >
+          {finalPassed ? `${progress.finalExam?.bestScore}% ★` : `${percent}%`}
+        </span>
+      </div>
+
+      <h3 className="mt-4 text-xl font-black text-foreground">
+        {ar ? course.titleAr : course.titleEn}
+      </h3>
+
+      <p className="mt-1 text-xs font-semibold text-muted">
+        {tMod("courseProgress", { passed: passedModules, total: totalModules })}
+        {" · "}
+        {ar
+          ? `${completedLessonsCount} / ${course.totalLessons} درس`
+          : `${completedLessonsCount} / ${course.totalLessons} lessons`}
+      </p>
+
+      <div className="mt-4 h-2 overflow-hidden rounded-full bg-surface-strong">
+        <div
+          className={
+            finalPassed
+              ? "h-full rounded-full bg-success transition-all"
+              : "h-full rounded-full bg-primary transition-all"
+          }
+          style={{ width: `${percent}%` }}
+        />
+      </div>
+
+      <div className="mt-5 flex flex-wrap gap-2">
+        <Link
+          className="inline-flex rounded-md border border-primary px-4 py-2 text-sm font-bold text-primary hover:bg-primary-soft"
+          href={`/courses/${course.slug}`}
+        >
+          {t("continue")}
+        </Link>
+        {finalUnlocked && (
+          <Link
+            className="inline-flex rounded-md bg-primary px-4 py-2 text-sm font-bold text-primary-foreground hover:opacity-90"
+            href={`/courses/${course.slug}/final-exam`}
+          >
+            {finalPassed ? tMod("retakeExam") : tMod("takeFinalExam")}
+          </Link>
+        )}
+      </div>
+    </article>
+  );
+}
+
+function DashboardStatsAndCertificates({
+  courses,
+  locale,
+}: DashboardClientProps) {
+  const ar = locale === "ar";
+  const t = useTranslations("Dashboard");
+
+  // Hooks are called in a stable order over the fixed courses list.
+  const htmlProgress = useCourseProgress(courses[0]?.slug ?? "html");
+  const cssProgress = useCourseProgress(courses[1]?.slug ?? "css");
+  const jsProgress = useCourseProgress(courses[2]?.slug ?? "javascript");
+  const reactProgress = useCourseProgress(courses[3]?.slug ?? "react");
+  const progressList = [htmlProgress, cssProgress, jsProgress, reactProgress];
+
+  let completedLessons = 0;
+  let passedModules = 0;
+  let totalModules = 0;
+  const scores: number[] = [];
+  const earnedCertificates: {
+    code: string;
+    title: string;
+    score: number;
+    slug: string;
+  }[] = [];
+
+  courses.forEach((course, idx) => {
+    const p = progressList[idx];
+    if (!p) return;
+    completedLessons += p.completedLessons.length;
+    totalModules += course.modules.length;
+    passedModules += getPassedModulesCount(p, course.modules);
+
+    for (const exam of Object.values(p.moduleExams)) {
+      if (exam.attempts > 0) scores.push(exam.bestScore);
+    }
+    if (p.finalExam && p.finalExam.attempts > 0) {
+      scores.push(p.finalExam.bestScore);
+    }
+    if (p.finalExam?.passed) {
+      earnedCertificates.push({
+        code: course.code,
+        title: ar ? course.titleAr : course.titleEn,
+        score: p.finalExam.bestScore,
+        slug: course.slug,
+      });
+    }
+  });
+
+  const avgGrade =
+    scores.length > 0
+      ? `${Math.round(scores.reduce((sum, s) => sum + s, 0) / scores.length)}%`
+      : "—";
+
+  return (
+    <>
+      <section className="mt-6 grid gap-4 sm:grid-cols-3">
+        <article className="rounded-md border border-border bg-surface p-5">
+          <p className="text-sm text-muted">{t("completedLessons")}</p>
+          <p className="mt-2 text-3xl font-black text-foreground" dir="ltr">
+            {completedLessons}
+          </p>
+        </article>
+        <article className="rounded-md border border-border bg-surface p-5">
+          <p className="text-sm text-muted">
+            {ar ? "الوحدات المجتازة" : "Passed modules"}
+          </p>
+          <p className="mt-2 text-3xl font-black text-foreground" dir="ltr">
+            {passedModules}{" "}
+            <span className="text-sm font-bold text-muted">
+              / {totalModules}
+            </span>
+          </p>
+        </article>
+        <article className="rounded-md border border-border bg-surface p-5">
+          <p className="text-sm text-muted">{t("averageGrade")}</p>
+          <p className="mt-2 text-3xl font-black text-foreground" dir="ltr">
+            {avgGrade}
+          </p>
+        </article>
+      </section>
+
+      <section className="mt-8">
+        <div className="mb-4 flex items-end justify-between gap-4">
+          <div>
+            <p className="text-sm font-bold text-primary">{t("active")}</p>
+            <h2 className="mt-1 text-2xl font-black text-foreground">
+              {t("learningPlan")}
+            </h2>
+          </div>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2">
+          {courses.map((course) => (
+            <CourseProgressCard
+              course={course}
+              key={course.slug}
+              locale={locale}
+            />
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-8 grid gap-4 lg:grid-cols-[1fr_20rem]">
+        <article className="rounded-md border border-border bg-surface p-5">
+          <p className="text-sm font-bold text-primary">{t("thisWeek")}</p>
+          <div className="mt-4 grid gap-3">
+            {[t("taskOne"), t("taskTwo"), t("taskThree")].map((task) => (
+              <div
+                className="flex items-center justify-between gap-3 rounded-md bg-surface-soft px-4 py-3"
+                key={task}
+              >
+                <span className="text-sm font-bold text-foreground">
+                  {task}
+                </span>
+                <span className="size-5 shrink-0 rounded-full border-2 border-primary/40" />
+              </div>
+            ))}
+          </div>
+        </article>
+
+        <aside className="rounded-md border border-accent/30 bg-accent-soft p-5">
+          <p className="text-sm font-bold text-foreground">
+            {t("certificate")}
+          </p>
+          {earnedCertificates.length > 0 ? (
+            <div className="mt-3 grid gap-2.5">
+              {earnedCertificates.map((cert) => (
+                <Link
+                  className="block rounded-md border border-success/40 bg-surface p-3 hover:border-success"
+                  href={`/courses/${cert.slug}/final-exam`}
+                  key={cert.slug}
+                >
+                  <p className="font-mono text-xs font-bold text-success">
+                    {cert.code} · {cert.score}% ★
+                  </p>
+                  <p className="mt-1 text-sm font-black text-foreground">
+                    {cert.title}
+                  </p>
+                </Link>
+              ))}
+            </div>
+          ) : (
+            <p className="mt-2 text-sm leading-7 text-foreground-subtle">
+              {t("certificateHint")}
+            </p>
+          )}
+        </aside>
+      </section>
+    </>
+  );
+}
+
+export function DashboardClient({ locale, courses }: DashboardClientProps) {
+  return <DashboardStatsAndCertificates courses={courses} locale={locale} />;
+}
