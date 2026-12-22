@@ -5,6 +5,7 @@ import { Container } from "@/components/ui/container";
 import { courseCatalog } from "@/data/course-catalog";
 import { CodePlayground } from "@/components/course/code-playground";
 import { CourseQuiz } from "@/components/course/course-quiz";
+import { LessonGateGuard } from "@/components/course/lesson-gate-guard";
 import { LessonSidebar } from "@/components/course/lesson-sidebar";
 import { RichText } from "@/components/course/rich-text";
 import {
@@ -12,6 +13,7 @@ import {
   TextbookPracticeAndSummary,
   TextbookSections,
 } from "@/components/course/textbook-sections";
+import { getCourseModules, getModuleForLesson } from "@/data/course-modules";
 
 type CourseLessonProps = {
   params: Promise<{ course: string; lesson: string }>;
@@ -35,20 +37,29 @@ export default async function CourseLessonPage({ params }: CourseLessonProps) {
   if (!course || !lesson) notFound();
 
   const t = await getTranslations("CourseRoadmap");
+  const tMod = await getTranslations("CourseModules");
   const lessonLinks = course.lessons.map((item) => ({
     slug: item.slug,
     title: ar ? item.titleAr : item.titleEn,
   }));
-  const unitTitles = ar ? course.roadmapAr : course.roadmapEn;
-  const units = unitTitles.map((title, unitIndex) => {
-    const start = Math.floor(
-      (unitIndex * course.lessons.length) / unitTitles.length,
-    );
-    const end = Math.floor(
-      ((unitIndex + 1) * course.lessons.length) / unitTitles.length,
-    );
-    return { title, lessons: lessonLinks.slice(start, end) };
-  });
+  const linkBySlug = new Map(lessonLinks.map((item) => [item.slug, item]));
+  const modules = getCourseModules(course.slug);
+  const currentModuleInfo = getModuleForLesson(course.slug, lessonSlug);
+  const activeModule = currentModuleInfo?.module ?? modules[0];
+  const activeModuleIndex = currentModuleInfo?.moduleIndex ?? 0;
+  const isLastInModule = Boolean(
+    activeModule &&
+    activeModule.lessonSlugs[activeModule.lessonSlugs.length - 1] ===
+      lessonSlug,
+  );
+  const units = modules.map((mod) => ({
+    id: mod.id,
+    order: mod.order,
+    title: ar ? mod.titleAr : mod.titleEn,
+    lessons: mod.lessonSlugs
+      .map((slug) => linkBySlug.get(slug))
+      .filter((item): item is { slug: string; title: string } => Boolean(item)),
+  }));
   const lessonIndex = course.lessons.findIndex(
     (item) => item.slug === lessonSlug,
   );
@@ -73,7 +84,9 @@ export default async function CourseLessonPage({ params }: CourseLessonProps) {
           </Link>
           <div className="hidden items-center gap-3 text-xs text-muted sm:flex">
             <span>
-              {t("lesson")} {lessonIndex + 1} / {course.lessons.length}
+              {tMod("moduleLabel", { order: activeModule?.order ?? 1 })} ·{" "}
+              {activeModule?.order ?? 1}.
+              {currentModuleInfo?.lessonOrderInModule ?? lessonIndex + 1}
             </span>
             <div className="h-1.5 w-24 overflow-hidden rounded-full bg-surface-strong">
               <div
@@ -95,147 +108,170 @@ export default async function CourseLessonPage({ params }: CourseLessonProps) {
           courseSlug={course.slug}
           courseTitle={ar ? course.titleAr : course.titleEn}
           lessons={lessonLinks}
+          locale={locale}
+          modules={modules}
           openLabel={t("openSidebar")}
           units={units}
         />
         <article className="min-w-0 flex-1">
-          <div className="mx-auto max-w-5xl px-4 py-8 sm:px-8 sm:py-10">
-            <header>
-              <p className="text-sm font-bold text-primary">
-                {t("lesson")} {lessonIndex + 1} / {course.lessons.length}
-              </p>
-              <h1 className="mt-2 text-3xl font-black text-foreground sm:text-5xl">
-                {ar ? lesson.titleAr : lesson.titleEn}
-              </h1>
-              <p className="mt-5 text-lg leading-9 text-foreground-subtle">
-                <RichText text={ar ? lesson.summaryAr : lesson.summaryEn} />
-              </p>
-            </header>
+          <LessonGateGuard
+            courseSlug={course.slug}
+            lessonSlug={lessonSlug}
+            moduleIndex={activeModuleIndex}
+            modules={modules}
+          >
+            <div className="mx-auto max-w-5xl px-4 py-8 sm:px-8 sm:py-10">
+              <header>
+                <p className="text-sm font-bold text-primary">
+                  {tMod("moduleLabel", { order: activeModule?.order ?? 1 })} ·{" "}
+                  {activeModule?.order ?? 1}.
+                  {currentModuleInfo?.lessonOrderInModule ?? lessonIndex + 1}
+                </p>
+                <h1 className="mt-2 text-3xl font-black text-foreground sm:text-5xl">
+                  {ar ? lesson.titleAr : lesson.titleEn}
+                </h1>
+                <p className="mt-5 text-lg leading-9 text-foreground-subtle">
+                  <RichText text={ar ? lesson.summaryAr : lesson.summaryEn} />
+                </p>
+              </header>
 
-            <TextbookOverview
-              objectives={ar ? lesson.objectivesAr : lesson.objectivesEn}
-              prerequisites={
-                ar ? lesson.prerequisitesAr : lesson.prerequisitesEn
-              }
-            />
-
-            <TextbookSections
-              locale={locale}
-              pitfalls={lesson.pitfalls}
-              sections={lesson.sections}
-              tables={lesson.tables}
-            />
-
-            {(!lesson.sections || lesson.sections.length === 0) &&
-              explanations.length > 0 && (
-                <section className="mt-8 rounded-md border border-border bg-surface p-5 sm:p-7">
-                  {explanations.map((text, index) => (
-                    <div
-                      className="grid gap-3 border-b border-border py-4 first:pt-0 last:border-b-0 last:pb-0 sm:grid-cols-[3rem_1fr]"
-                      key={`${index}-${text.slice(0, 24)}`}
-                    >
-                      <span className="grid size-10 place-items-center rounded-md bg-primary-soft font-mono text-xs font-bold text-primary">
-                        {index + 1}
-                      </span>
-                      <p className="leading-9 text-foreground-subtle">
-                        <RichText text={text} />
-                      </p>
-                    </div>
-                  ))}
-                </section>
-              )}
-
-            <section className="mt-8">
-              <h2 className="mb-4 text-xl font-black text-foreground">
-                {t("playground")}
-              </h2>
-              <CodePlayground
-                autoRunLabel={t("autoRun")}
-                collapseLabel={t("collapseEditor")}
-                consoleEmptyLabel={t("consoleEmpty")}
-                consoleLabel={t("console")}
-                copiedLabel={t("copied")}
-                copyLabel={t("copy")}
-                editorAriaLabel={t("editorAriaLabel")}
-                expandLabel={t("expandEditor")}
-                initialCode={lesson.code}
-                key={lesson.slug}
-                languageLabel={course.languageLabel ?? course.code}
-                linesLabel={t("lines")}
-                locale={locale}
-                mode={playgroundMode}
-                previewLabel={t("preview")}
-                readonlyNotice={t("readonlyNotice")}
-                resetLabel={t("reset")}
-                runLabel={t("run")}
+              <TextbookOverview
+                objectives={ar ? lesson.objectivesAr : lesson.objectivesEn}
+                prerequisites={
+                  ar ? lesson.prerequisitesAr : lesson.prerequisitesEn
+                }
               />
-            </section>
 
-            <TextbookPracticeAndSummary
-              exercises={lesson.exercises}
-              glossary={lesson.glossary}
-              locale={locale}
-              takeaways={ar ? lesson.takeawaysAr : lesson.takeawaysEn}
-            />
+              <TextbookSections
+                locale={locale}
+                pitfalls={lesson.pitfalls}
+                sections={lesson.sections}
+                tables={lesson.tables}
+              />
 
-            <CourseQuiz
-              correctLabel={t("correct")}
-              explanationLabel={t("explanation")}
-              incorrectLabel={t("incorrect")}
-              key={lesson.slug}
-              locale={locale}
-              nextLabel={t("nextQuestion")}
-              previousLabel={t("previousQuestion")}
-              questionProgressLabel={t("question")}
-              quiz={lesson.quiz}
-              resetLabel={t("resetQuiz")}
-              submitLabel={t("submitAnswers")}
-              title={t("quiz")}
-            />
+              {(!lesson.sections || lesson.sections.length === 0) &&
+                explanations.length > 0 && (
+                  <section className="mt-8 rounded-md border border-border bg-surface p-5 sm:p-7">
+                    {explanations.map((text, index) => (
+                      <div
+                        className="grid gap-3 border-b border-border py-4 first:pt-0 last:border-b-0 last:pb-0 sm:grid-cols-[3rem_1fr]"
+                        key={`${index}-${text.slice(0, 24)}`}
+                      >
+                        <span className="grid size-10 place-items-center rounded-md bg-primary-soft font-mono text-xs font-bold text-primary">
+                          {index + 1}
+                        </span>
+                        <p className="leading-9 text-foreground-subtle">
+                          <RichText text={text} />
+                        </p>
+                      </div>
+                    ))}
+                  </section>
+                )}
 
-            <nav
-              aria-label={t("lessonNavigation")}
-              className="mt-8 grid gap-3 sm:grid-cols-2"
-            >
-              {previousLesson ? (
-                <Link
-                  className="rounded-md border border-border bg-surface p-4 transition-colors hover:border-primary/40"
-                  href={`/courses/${course.slug}/${previousLesson.slug}`}
-                >
-                  <span className="block text-xs font-bold text-muted">
-                    {t("previousLesson")}
-                  </span>
-                  <span className="mt-1 block font-black text-foreground">
-                    {ar ? previousLesson.titleAr : previousLesson.titleEn}
-                  </span>
-                </Link>
-              ) : (
-                <span />
-              )}
-              {nextLesson ? (
-                <Link
-                  className="rounded-md border border-border bg-surface p-4 text-start transition-colors hover:border-primary/40"
-                  href={`/courses/${course.slug}/${nextLesson.slug}`}
-                >
-                  <span className="block text-xs font-bold text-muted">
-                    {t("nextLesson")}
-                  </span>
-                  <span className="mt-1 block font-black text-foreground">
-                    {ar ? nextLesson.titleAr : nextLesson.titleEn}
-                  </span>
-                </Link>
-              ) : null}
-            </nav>
+              <section className="mt-8">
+                <h2 className="mb-4 text-xl font-black text-foreground">
+                  {t("playground")}
+                </h2>
+                <CodePlayground
+                  autoRunLabel={t("autoRun")}
+                  collapseLabel={t("collapseEditor")}
+                  consoleEmptyLabel={t("consoleEmpty")}
+                  consoleLabel={t("console")}
+                  copiedLabel={t("copied")}
+                  copyLabel={t("copy")}
+                  editorAriaLabel={t("editorAriaLabel")}
+                  expandLabel={t("expandEditor")}
+                  initialCode={lesson.code}
+                  key={lesson.slug}
+                  languageLabel={course.languageLabel ?? course.code}
+                  linesLabel={t("lines")}
+                  locale={locale}
+                  mode={playgroundMode}
+                  previewLabel={t("preview")}
+                  readonlyNotice={t("readonlyNotice")}
+                  resetLabel={t("reset")}
+                  runLabel={t("run")}
+                />
+              </section>
 
-            <a
-              className="mt-6 inline-flex text-sm font-bold text-primary hover:underline"
-              href={lesson.source}
-              rel="noreferrer"
-              target="_blank"
-            >
-              {t("officialSource")} ↗
-            </a>
-          </div>
+              <TextbookPracticeAndSummary
+                exercises={lesson.exercises}
+                glossary={lesson.glossary}
+                locale={locale}
+                takeaways={ar ? lesson.takeawaysAr : lesson.takeawaysEn}
+              />
+
+              <CourseQuiz
+                correctLabel={t("correct")}
+                explanationLabel={t("explanation")}
+                incorrectLabel={t("incorrect")}
+                key={lesson.slug}
+                locale={locale}
+                nextLabel={t("nextQuestion")}
+                previousLabel={t("previousQuestion")}
+                questionProgressLabel={t("question")}
+                quiz={lesson.quiz}
+                resetLabel={t("resetQuiz")}
+                submitLabel={t("submitAnswers")}
+                title={t("quiz")}
+              />
+
+              <nav
+                aria-label={t("lessonNavigation")}
+                className="mt-8 grid gap-3 sm:grid-cols-2"
+              >
+                {previousLesson ? (
+                  <Link
+                    className="rounded-md border border-border bg-surface p-4 transition-colors hover:border-primary/40"
+                    href={`/courses/${course.slug}/${previousLesson.slug}`}
+                  >
+                    <span className="block text-xs font-bold text-muted">
+                      {t("previousLesson")}
+                    </span>
+                    <span className="mt-1 block font-black text-foreground">
+                      {ar ? previousLesson.titleAr : previousLesson.titleEn}
+                    </span>
+                  </Link>
+                ) : (
+                  <span />
+                )}
+                {isLastInModule && activeModule ? (
+                  <Link
+                    className="rounded-md border-2 border-primary bg-primary-soft p-4 text-start transition-colors hover:bg-primary/15"
+                    href={`/courses/${course.slug}/module/${activeModule.id}/exam`}
+                  >
+                    <span className="block text-xs font-bold text-primary">
+                      {tMod("takeModuleExam")}
+                    </span>
+                    <span className="mt-1 block font-black text-foreground">
+                      {tMod("moduleExamTitle", { order: activeModule.order })}
+                    </span>
+                  </Link>
+                ) : nextLesson ? (
+                  <Link
+                    className="rounded-md border border-border bg-surface p-4 text-start transition-colors hover:border-primary/40"
+                    href={`/courses/${course.slug}/${nextLesson.slug}`}
+                  >
+                    <span className="block text-xs font-bold text-muted">
+                      {t("nextLesson")}
+                    </span>
+                    <span className="mt-1 block font-black text-foreground">
+                      {ar ? nextLesson.titleAr : nextLesson.titleEn}
+                    </span>
+                  </Link>
+                ) : null}
+              </nav>
+
+              <a
+                className="mt-6 inline-flex text-sm font-bold text-primary hover:underline"
+                href={lesson.source}
+                rel="noreferrer"
+                target="_blank"
+              >
+                {t("officialSource")} ↗
+              </a>
+            </div>
+          </LessonGateGuard>
         </article>
       </div>
     </div>
