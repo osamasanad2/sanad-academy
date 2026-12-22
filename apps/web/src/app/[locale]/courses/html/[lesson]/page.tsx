@@ -205,12 +205,23 @@ export default async function HtmlLessonPage({ params }: LessonPageProps) {
                 {tRoadmap("playground")}
               </h2>
               <CodePlayground
+                autoRunLabel={tRoadmap("autoRun")}
+                collapseLabel={tRoadmap("collapseEditor")}
+                consoleEmptyLabel={tRoadmap("consoleEmpty")}
+                consoleLabel={tRoadmap("console")}
+                copiedLabel={tRoadmap("copied")}
+                copyLabel={tRoadmap("copy")}
+                editorAriaLabel={tRoadmap("editorAriaLabel")}
+                expandLabel={tRoadmap("expandEditor")}
                 initialCode={
+                  lesson.playgroundCode ??
                   lesson.sections.find((section) => section.code)?.code ??
                   "<h1>مشروعي الأول بـHTML</h1>\n<p>أنشئ صفحة مفيدة ودلالية.</p>"
                 }
                 key={lesson.slug}
                 languageLabel="HTML"
+                linesLabel={tRoadmap("lines")}
+                locale={locale}
                 mode="html"
                 previewLabel={tRoadmap("preview")}
                 resetLabel={tRoadmap("reset")}

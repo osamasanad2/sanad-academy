@@ -561,7 +561,7 @@ export const htmlUnit1Part1: HtmlLesson[] = [
             "`UTF-8` encodes Arabic (including diacritics), Latin scripts, mathematical notation, and emoji in a single universal encoding and is the mandatory standard for modern web documents.",
           ],
         },
-        code: '<!doctype html>\n<html lang="ar" dir="rtl">\n  <head>\n    <meta charset="utf-8">\n    <title>أساسيات الترميز — أكاديمية سند</title>\n  </head>\n  <body>...</body>\n</html>',
+        code: '<!doctype html>\n<html lang="ar" dir="rtl">\n  <head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1">\n    <title>أساسيات الترميز — أكاديمية سند</title>\n  </head>\n  <body>\n    <h1>مرحبًا بك في درس البيانات الوصفية</h1>\n    <p>يضمن ترميز UTF-8 ظهور النصوص العربية بوضوح داخل العنوان والصفحة.</p>\n  </body>\n</html>',
       },
       {
         title: {
