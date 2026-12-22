@@ -20,6 +20,7 @@ import { javaUnit1Lessons } from "@/data/courses/java/unit-1-foundations";
 import { javaUnit2Lessons } from "@/data/courses/java/unit-2-core-apis";
 import { javaUnit3Lessons } from "@/data/courses/java/unit-3-advanced-capstone";
 import { tsUnit1Lessons } from "@/data/courses/typescript/unit-1-foundations";
+import { tsUnit2Lessons } from "@/data/courses/typescript/unit-2-type-system";
 
 export type { Course, CourseLesson };
 
@@ -223,16 +224,20 @@ export const courseCatalog: Course[] = [
       "`tsconfig.json` والأنواع الأساسية و`unknown`",
       "الاتحادات وتضييق النوع والواجهات",
       "الدوال والأصناف وحقول `#private` وGenerics",
-      "الأنواع الشرطية وMapped وUtility Types (قريبًا)",
-      "الاختبارات والأمن وتصميم الأنظمة والمشروع الختامي (قريبًا)",
+      "الأنواع المساعدة وMapped والشرطية و`infer`",
+      "القوالب النصية والوحدات و`.d.ts` و`as const`",
+      "التحقق وقت التشغيل وأمن الأنواع",
+      "الاختبارات وتصميم الأنظمة والمشروع الختامي (قريبًا)",
     ],
     roadmapEn: [
       "`tsconfig.json`, primitives, and `unknown`",
       "Unions, narrowing, and interfaces",
       "Functions, classes, `#private` fields, and generics",
-      "Conditional, mapped, and utility types (coming soon)",
-      "Testing, security, architecture, and capstone (coming soon)",
+      "Utility, mapped, conditional types, and `infer`",
+      "Template literals, modules, `.d.ts`, and `as const`",
+      "Runtime validation and type security",
+      "Testing, architecture, and capstone (coming soon)",
     ],
-    lessons: [...tsUnit1Lessons],
+    lessons: [...tsUnit1Lessons, ...tsUnit2Lessons],
   },
 ];
