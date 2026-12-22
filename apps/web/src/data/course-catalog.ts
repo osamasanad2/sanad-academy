@@ -2,6 +2,7 @@ import type { Course, CourseLesson } from "@/data/course-types";
 import { cssUnit1Lessons } from "@/data/courses/css/unit-1-foundations";
 import { cssUnit2Lessons } from "@/data/courses/css/unit-2-cascade-sizing";
 import { cssUnit3Lessons } from "@/data/courses/css/unit-3-architecture-layout";
+import { cssUnit4Lessons } from "@/data/courses/css/unit-4-modern-capstone";
 
 export type { Course, CourseLesson };
 
@@ -17,270 +18,25 @@ export const courseCatalog: Course[] = [
       "أتقن تنسيق الصفحات والتخطيط والاستجابة من الأساسيات إلى الأنماط المتقدمة.",
     descriptionEn:
       "Master styling, layout, and responsive design from fundamentals to advanced patterns.",
-    levelAr: "مبتدئ إلى متوسط",
-    levelEn: "Beginner to intermediate",
+    levelAr: "مبتدئ إلى متقدم",
+    levelEn: "Beginner to advanced",
     roadmapAr: [
-      "أساسيات CSS",
-      "المحددات والمجموعات",
-      "الصندوق والتخطيط",
-      "Flexbox وGrid",
-      "الاستجابة والتجربة",
+      "أساسيات CSS والمحددات والصندوق",
+      "التتالي والأحجام والخلفيات والجداول",
+      "الطبقات والاتجاهات والطباعة والسمات",
+      "الحاويات والحركة والأداء والإتاحة والمشروع الختامي",
     ],
     roadmapEn: [
-      "CSS fundamentals",
-      "Selectors",
-      "Box model and layout",
-      "Flexbox and Grid",
-      "Responsive design",
+      "CSS fundamentals, selectors, and box model",
+      "Cascade, sizing, backgrounds, and tables",
+      "Layers, writing modes, typography, and themes",
+      "Containers, motion, performance, a11y, and capstone",
     ],
     lessons: [
       ...cssUnit1Lessons,
       ...cssUnit2Lessons,
       ...cssUnit3Lessons,
-      {
-        slug: "container-queries",
-        titleAr: "Container Queries",
-        titleEn: "Container queries",
-        summaryAr: "جعْل المكونات تستجيب لحجم حاويتها لا viewport فقط.",
-        summaryEn: "Make components respond to container size.",
-        duration: "26 دقيقة",
-        source:
-          "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries",
-        explanationAr: [
-          "تعرّف الحاوية بـcontainer-type، ويستجيب `@container` إلى عرضها أو نمطها.",
-          "هذا يفصل المكوّن عن مكانه في الصفحة ويعزز reuse.",
-          "تحتاج container queries لfallback أو قواعد مساحة عامة في المتصفحات القديمة.",
-        ],
-        explanationEn: [
-          "Container queries use `container-type` and `@container` rules.",
-          "They make components reusable across layouts.",
-          "Provide fallbacks for unsupported environments.",
-        ],
-        code: ".card-shell { container-type: inline-size; }\n@container (min-width: 40rem) { .card { grid-template-columns: 12rem 1fr; } }",
-        quiz: [
-          {
-            questionAr: "ما الذي يقاس في container query؟",
-            questionEn: "What does a container query measure?",
-            optionsAr: [
-              "حجم الحاوية المعلنة",
-              "حجم الشاشة دائمًا",
-              "عدد الأحرف",
-            ],
-            optionsEn: [
-              "Declared container size",
-              "always viewport",
-              "character count",
-            ],
-            answer: 0,
-          },
-        ],
-      },
-      {
-        slug: "css-animations",
-        titleAr: "الانتقالات والحركات",
-        titleEn: "Transitions and animations",
-        summaryAr:
-          "إنشاء transitions و@keyframes وحركة تسير وفق reduced motion.",
-        summaryEn: "Create transitions, keyframes, and accessible motion.",
-        duration: "30 دقيقة",
-        source:
-          "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Animations/Using",
-        explanationAr: [
-          "الـtransition ينشط تغيرًا تلقائيًا بين حالتين مثل hover، أما animation يحدد تسلسلًا بـ@keyframes.",
-          "تستخدم transform وopacity للحركة البصرية الأكثر أداءً، وتقلل Layout thrashing.",
-          "احترم prefers-reduced-motion وأوقف الحركة الزائدة.",
-          "تستخدم WAI guidance للحركة والحمل الحسي.",
-        ],
-        explanationEn: [
-          "Transitions animate state changes; animations use keyframes.",
-          "Use transform and opacity for performance.",
-          "Respect prefers-reduced-motion.",
-          "Keep motion purposeful and brief.",
-        ],
-        code: ".card { transition: transform 180ms ease, box-shadow 180ms ease; }\n.card:hover { transform: translateY(-4px); }\n@media (prefers-reduced-motion: reduce) { .card { transition: none; } }",
-        quiz: [
-          {
-            questionAr: "أي Media query يحترم تقليل الحركة؟",
-            questionEn: "Which media query detects reduced motion?",
-            optionsAr: [
-              "prefers-reduced-motion",
-              "prefers-dark-mode",
-              "prefers-animation",
-            ],
-            optionsEn: [
-              "prefers-reduced-motion",
-              "prefers-dark-mode",
-              "prefers-animation",
-            ],
-            answer: 0,
-          },
-        ],
-      },
-      {
-        slug: "css-transforms",
-        titleAr: "Transforms وPerspective",
-        titleEn: "Transforms",
-        summaryAr: "تحويل العناصر بمقياس ودوران وتمدد ومنظور دون تغيير تدفقها.",
-        summaryEn: "Translate, scale, rotate, and add 3D perspective.",
-        duration: "20 دقيقة",
-        source:
-          "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Transforms/Using",
-        explanationAr: [
-          "Transform لا يغير normal flow، بل يغير صورة العنصر البصرية.",
-          "ترتيب الدوال يهم لأن التحولات تُطبق من اليمين لليسار في المصفوفة التنفيذية.",
-          "تستخدم transform-origin لتحديد نقطة الدوران.",
-          "يدعم 3D transform وperspective وتحتاج stacking وclipping واضح.",
-        ],
-        explanationEn: [
-          "Transform changes visual rendering without normal-flow size.",
-          "Function order matters.",
-          "transform-origin sets the transform pivot.",
-          "3D transforms require careful perspective and overflow.",
-        ],
-        code: ".tile { transform: rotate(-2deg) scale(1.02); transform-origin: center; }\n.stage { perspective: 800px; }",
-        quiz: [
-          {
-            questionAr: "هل transform يغير مساحة التدفق؟",
-            questionEn: "Does transform change normal-flow space?",
-            optionsAr: [
-              "نعم دائمًا",
-              "لا، غالبًا لا يغير التدفق",
-              "يغير HTML فقط",
-            ],
-            optionsEn: ["always", "generally not", "changes HTML"],
-            answer: 1,
-          },
-        ],
-      },
-      {
-        slug: "css-architecture-bem",
-        titleAr: "BEM وArchitecture",
-        titleEn: "CSS architecture",
-        summaryAr: "تسمية المكونات والحالات والأجزاء بصورة قابلة للصيانة.",
-        summaryEn:
-          "Name components, elements, and modifiers with maintainable architecture.",
-        duration: "24 دقيقة",
-        source: "https://getbem.com/introduction/",
-        explanationAr: [
-          "Block هو مكوّن مستقل مثل card، Element مثل card__title، Modifier مثل card--featured.",
-          "لا يستخدم nesting عميقًا في CSS لتنفيذ الهيكلية كبديل عن BEM.",
-          "تتبنى CSS Modules أو Scoped components لتقليل التسرب العالمي.",
-          "توحد الأدوات داخل واحد من النمطين بدلاً من خلط BEM وutility عشوائي.",
-        ],
-        explanationEn: [
-          "Block is independent, element belongs to it, and modifier describes state.",
-          "Avoid deep nesting as the architecture mechanism.",
-          "CSS Modules or scoped components reduce global leaks.",
-          "Choose one consistent naming strategy.",
-        ],
-        code: ".course-card { } .course-card__title { } .course-card--featured { }",
-        quiz: [
-          {
-            questionAr: "ما يميز modifier في BEM؟",
-            questionEn: "What marks a BEM modifier?",
-            optionsAr: ["__element", "--modifier", "_variant"],
-            optionsEn: ["__element", "--modifier", "_variant"],
-            answer: 1,
-          },
-        ],
-      },
-      {
-        slug: "css-performance",
-        titleAr: "أداء CSS",
-        titleEn: "CSS performance",
-        summaryAr: "تقليل ملفات CSS والتخفيضات وLayout shift وanimations.",
-        summaryEn: "Reduce CSS cost, layout shift, and animation work.",
-        duration: "24 دقيقة",
-        source:
-          "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Performance/CSS",
-        explanationAr: [
-          "قلل CSS غير المستخدم وقسمه على routes أو components.",
-          "تتطلب animation transform وopacity عملاً أقل من width وtop وleft.",
-          "استخدم font-display وpreload بحذر لتقليل shift.",
-          "لا تجعل selectors عميقة أو متغيرة؛ فهي تقلل قابلية الصيانة.",
-        ],
-        explanationEn: [
-          "Remove unused CSS and split by route/components.",
-          "Animate transform and opacity rather than layout properties.",
-          "Use font loading carefully to reduce shifts.",
-          "Avoid deep, expensive selectors.",
-        ],
-        code: "@media (prefers-reduced-motion: no-preference) {\n  .card { transition: transform 180ms, box-shadow 180ms; }\n}",
-        quiz: [
-          {
-            questionAr: "أي خاصية أفضل للحركة المعادة؟",
-            questionEn: "Which property is generally better for animation?",
-            optionsAr: ["left", "transform", "width"],
-            optionsEn: ["left", "transform", "width"],
-            answer: 1,
-          },
-        ],
-      },
-      {
-        slug: "css-accessibility",
-        titleAr: "CSS وإتاحة الوصول",
-        titleEn: "CSS and accessibility",
-        summaryAr: "ألوان متباينة ووضوح focus وrelative text وreduced motion.",
-        summaryEn: "Use contrast, focus, fluid text, and reduced motion.",
-        duration: "26 دقيقة",
-        source: "https://developer.mozilla.org/en-US/docs/Web/Accessibility",
-        explanationAr: [
-          "نسبة التباين للنص العادي 4.5:1 والنص الكبير 3:1 وفق WCAG.",
-          "لا تعتمد على اللون وحده لنقل الحالة؛ أضف نصًا أو أيقونة أو pattern.",
-          "لا تزيل outline؛ استخدم focus-visible بأسلوب واضح.",
-          "نصوص zoom وrem وlayout لا تنقطع عند التكبير 200%.",
-        ],
-        explanationEn: [
-          "Normal text needs 4.5:1 contrast and large text 3:1.",
-          "Do not communicate state by color alone.",
-          "Preserve visible focus.",
-          "Test 200% zoom and reflow.",
-        ],
-        code: ":focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }\n.error { color: #991b1b; border-inline-start: 3px solid currentColor; }",
-        quiz: [
-          {
-            questionAr: "ما الحد الأدنى القياسي للنص العادي؟",
-            questionEn:
-              "What is the standard contrast minimum for normal text?",
-            optionsAr: ["3:1", "4.5:1", "7:1"],
-            optionsEn: ["3:1", "4.5:1", "7:1"],
-            answer: 1,
-          },
-        ],
-      },
-      {
-        slug: "css-responsive-project",
-        titleAr: "مشروع CSS متجاوب",
-        titleEn: "Responsive CSS project",
-        summaryAr: "بناء بطاقة أكاديمية متجاوبة بـGrid وContainer وDark theme.",
-        summaryEn:
-          "Build a responsive academy card with Grid, containers, and themes.",
-        duration: "60 دقيقة",
-        source:
-          "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design",
-        explanationAr: [
-          "ابدأ بتخطيط mobile أولًا، ثم وسع بالعناصر المرنة وmedia/container queries.",
-          "استخدم semantic HTML وCSS logical properties وfocus and contrast.",
-          "أنشئ theme tokens ودعم dark/light بدلاً من تعديل المكونات.",
-          "اختبر العرض الضيق والعربي والإنجليزي والتكبير والحركة.",
-        ],
-        explanationEn: [
-          "Start mobile-first, then add Grid/Flex and container/media queries.",
-          "Use semantic HTML, logical properties, focus, and contrast.",
-          "Use theme tokens instead of component-specific theme styles.",
-          "Test narrow screens, languages, zoom, and motion.",
-        ],
-        code: ".course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: 1rem; }\n.course-card { background: var(--surface); border: 1px solid var(--border); }",
-        quiz: [
-          {
-            questionAr: "ما أسلوب التصميم الذي يبدأ بالشاشات الصغيرة؟",
-            questionEn: "Which approach starts from small screens?",
-            optionsAr: ["desktop-first", "mobile-first", "print-first"],
-            optionsEn: ["desktop-first", "mobile-first", "print-first"],
-            answer: 1,
-          },
-        ],
-      },
+      ...cssUnit4Lessons,
     ],
   },
   {
