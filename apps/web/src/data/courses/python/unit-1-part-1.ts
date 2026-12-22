@@ -1,0 +1,1397 @@
+import type { CourseLesson } from "@/data/course-types";
+
+export const pythonUnit1Part1: CourseLesson[] = [
+  {
+    slug: "python-basics",
+    titleAr:
+      "أساسيات Python 3.12: نموذج تنفيذ CPython، الكائنات والمراجع، المسافات البادئة، وf-strings",
+    titleEn:
+      "Python 3.12 Basics: CPython execution model, objects & references, indentation, and f-strings",
+    summaryAr:
+      "كيف ينفّذ CPython شيفرتك عبر تحويل المصدر إلى bytecode ثم تشغيله على الآلة الافتراضية (PVM)، والفرق بين الأنواع الديناميكية والقوية (Dynamic vs Strong Typing)، ومفهوم أن كل قيمة في Python كائن له هوية `id()` ونوع `type()`، وقواعد المسافات البادئة ومعيار PEP 8، والمتغيرات كإشارات (References)، ودالتَي `print()` و`input()` مع تنبيه أمني حول تحويل المدخلات، وتنسيق النصوص عبر f-strings، والتعليقات وسلاسل التوثيق (Docstrings).",
+    summaryEn:
+      "How CPython executes source code by compiling to bytecode and running it on the Python Virtual Machine (PVM), dynamic vs strong typing, how every value is an object with `id()` and `type()`, indentation rules and PEP 8, variables as object references, `print()` and `input()` with an input-validation security note, modern f-strings (PEP 701 in Python 3.12), and comments vs docstrings.",
+    duration: "50 دقيقة",
+    source: "https://docs.python.org/3.12/tutorial/introduction.html",
+    prerequisitesAr: [
+      "إلمام أساسي بمفهوم البرمجة واستخدام الطرفية (Terminal) لتشغيل الأوامر.",
+      "تثبيت Python 3.12 أو أحدث للتحقّق من الأمثلة عمليًا.",
+    ],
+    prerequisitesEn: [
+      "Basic familiarity with programming concepts and running commands in a terminal.",
+      "Python 3.12 or newer installed to try the examples locally.",
+    ],
+    objectivesAr: [
+      "تفسير نموذج تنفيذ CPython من ملف المصدر `.py` إلى bytecode داخل `__pycache__` ثم التنفيذ على الآلة الافتراضية.",
+      "التمييز بين التنميط الديناميكي والقوي في Python وشرح كيف تُربَط أسماء المتغيرات بالكائنات عبر المراجع (`id()` و`type()`).",
+      "كتابة شيفرة Python متوافقة مع معيار PEP 8 باستخدام المسافات البادئة (4 مسافات) والتعليقات وسلاسل التوثيق.",
+      "استخدام `print()` و`input()` وf-strings الحديثة في Python 3.12 بأمان ووضوح مع التحقق من مدخلات المستخدم.",
+    ],
+    objectivesEn: [
+      "Explain CPython's execution pipeline from `.py` source to bytecode in `__pycache__` and execution on the virtual machine.",
+      "Distinguish dynamic vs strong typing in Python and explain variables as references to objects using `id()` and `type()`.",
+      "Write PEP 8–compliant Python using 4-space indentation, purposeful comments, and docstrings.",
+      "Use `print()`, `input()`, and modern Python 3.12 f-strings cleanly while validating untrusted user input.",
+    ],
+    explanationAr: [],
+    explanationEn: [],
+    sections: [
+      {
+        title: {
+          ar: "نموذج تنفيذ CPython: من الشيفرة المصدرية إلى bytecode ثم الآلة الافتراضية",
+          en: "The CPython execution model: source code to bytecode to virtual machine",
+        },
+        paragraphs: {
+          ar: [
+            "يُقال عادةً إن **Python** لغة مُفسَّرة (Interpreted)، لكن الدقّة الهندسية في المفسّر الرسمي **CPython** أن التنفيذ يمرّ بمرحلتَين متكاملتَين: أوّلًا يترجم المفسّر شيفرة المصدر (`.py`) إلى **شيفرة بايت (Bytecode)** مستقلة عن المنصّة ويُخزّنها مؤقتًا للوحدات المستوردة داخل المجلد **`__pycache__`** بامتداد `.pyc`. ثانيًا، تقوم **آلة Python الافتراضية (PVM)** بتنفيذ تعليمات الـ bytecode خطوةً بخطوة داخل حلقة التقييم الرئيسية.",
+            "بفضل هذه المعمارية، تتجنّب Python إعادة تحليل وترجمة الوحدات المستوردة في كل تشغيل، مع احتفاظها بسهولة التجربة والتطوير السريع. يمكنك فحص تعليمات الـ bytecode لأي دالة باستخدام الوحدة القياسية **`dis`**.",
+          ],
+          en: [
+            "Python is commonly called an interpreted language, but in the reference **CPython** implementation execution actually happens in two steps: first, source code (`.py`) is compiled into platform-independent **bytecode** (cached for imported modules under **`__pycache__`** as `.pyc` files). Second, the **Python Virtual Machine (PVM)** executes those bytecode instructions one by one inside its evaluation loop.",
+            "This design avoids re-parsing imported modules on every run while preserving Python's rapid edit-run workflow. You can inspect the bytecode generated for any function with the standard-library **`dis`** module.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: `import dis
+
+
+def greet(name: str) -> str:
+    return f"Hello, {name}!"
+
+
+# Inspect the bytecode executed by the CPython VM
+dis.dis(greet)`,
+          explanation: {
+            ar: "تُظهر الدالة `dis.dis()` تعليمات الـ bytecode الفعلية التي ينفّذها CPython مثل `LOAD_FAST` و`FORMAT_VALUE` و`BUILD_STRING` و`RETURN_VALUE`.",
+            en: "`dis.dis()` prints the exact bytecode instructions CPython executes, such as `LOAD_FAST`, `FORMAT_VALUE`, `BUILD_STRING`, and `RETURN_VALUE`.",
+          },
+        },
+      },
+      {
+        title: {
+          ar: "التنميط الديناميكي والقوي، والكائنات والمراجع (`id()` و`type()`)",
+          en: "Dynamic vs strong typing, objects, and references (`id()` & `type()`)",
+        },
+        paragraphs: {
+          ar: [
+            'تمتلك Python نظام أنواع **ديناميكيًا (Dynamic)** و**قويًا (Strong)** في آنٍ واحد. يعني **ديناميكيًا** أن النوع يرتبط بالقيمة (الكائن) نفسه في وقت التشغيل لا باسم المتغير، لذا يمكنك إعادة إسناد اسم المتغير إلى قيمة من نوع مختلف. أما **قويًا** فيعني أن Python لا تُجري تحويلات ضمنية خطرة بين أنواع غير متوافقة: التعبير `"5" + 3` يرفع خطأ `TypeError` مباشرةً بدل أن ينتج `"53"` أو `8`.',
+            "في Python، **كل قيمة هي كائن (Object)** يملك ثلاث صفات أساسية وفق نموذج البيانات الرسمي: **هوية** فريدة طوال عمره يُرجعها `id(obj)` (تمثّل عنوان الذاكرة في CPython)، و**نوع** ثابت يُرجعه `type(obj)`، و**قيمة** قد تكون قابلة للتغيير (Mutable) أو غير قابلة للتغيير (Immutable). فكّر في اسم المتغير كبطاقة (Label / Reference) تشير إلى الكائن لا كصندوق يحتوي عليه؛ فعند كتابة `b = a` يشير الاسمان إلى الكائن نفسه تمامًا.",
+          ],
+          en: [
+            'Python is both **dynamically typed** and **strongly typed**. **Dynamic** means types belong to runtime objects rather than variable names, so a name can later be rebound to an object of another type. **Strong** means Python refuses unsafe implicit coercions between incompatible types: `"5" + 3` raises `TypeError` instead of silently producing `"53"` or `8`.',
+            "According to Python's data model, **every value is an object** with three attributes: an **identity** returned by `id(obj)` (its memory address in CPython while alive), a fixed **type** returned by `type(obj)`, and a **value** (mutable or immutable). Treat variables as **labels referencing objects**, not boxes storing bytes: `b = a` binds a second name to the exact same object.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: `x = 42
+y = x  # Both names reference the same int object
+
+print(type(x))        # <class 'int'>
+print(id(x) == id(y)) # True: identical object identity
+
+# Rebinding x points the label to a new object; y stays untouched
+x = "forty-two"
+print(type(x), type(y))  # <class 'str'> <class 'int'>
+
+# Strong typing: Python forbids implicit str + int concatenation
+# print("Age: " + 25)  -> TypeError: can only concatenate str (not "int") to str`,
+          explanation: {
+            ar: "عند إعادة إسناد `x` إلى نص، ينتقل الملصق `x` إلى كائن `str` جديد بينما يبقى `y` مشيرًا إلى الكائن `42` دون أي تعديل.",
+            en: "Rebinding `x` to a string moves only the `x` label to a new `str` object; `y` still references the original `42` integer.",
+          },
+          expectedOutput: `<class 'int'>
+True
+<class 'str'> <class 'int'>`,
+        },
+        table: {
+          title: {
+            ar: "تصنيف أنظمة الأنواع: مقارنة Python مع لغات أخرى",
+            en: "Type system matrix: dynamic/static vs strong/weak",
+          },
+          headers: {
+            ar: ["الخاصية", "المعنى", "مثال سلوكي في Python"],
+            en: ["Property", "Meaning", "Behavior in Python"],
+          },
+          rows: [
+            {
+              cellsAr: [
+                "ديناميكي (Dynamic)",
+                "فحص الأنواع يتم وقت التشغيل وعلى مستوى الكائن",
+                '`x = 10; x = "hi"` مسموح',
+              ],
+              cellsEn: [
+                "Dynamic",
+                "Types live on objects and are checked at runtime",
+                '`x = 10; x = "hi"` is valid',
+              ],
+            },
+            {
+              cellsAr: [
+                "قوي (Strong)",
+                "لا تحويلات ضمنية غير آمنة بين أنواع مختلفة",
+                '`"10" + 5` يرفع `TypeError`',
+              ],
+              cellsEn: [
+                "Strong",
+                "No unsafe implicit coercion across incompatible types",
+                '`"10" + 5` raises `TypeError`',
+              ],
+            },
+            {
+              cellsAr: [
+                "تلميحات الأنواع (Type Hints)",
+                "اختيارية وتُفحص بأدوات خارجية مثل mypy",
+                "`count: int = 0` لا يمنع الإسناد وقت التشغيل",
+              ],
+              cellsEn: [
+                "Type hints",
+                "Optional annotations checked by static tools like mypy",
+                "`count: int = 0` is not enforced at runtime",
+              ],
+            },
+          ],
+        },
+      },
+      {
+        title: {
+          ar: "المسافات البادئة (Indentation) ومعيار PEP 8 والتعليقات وDocstrings",
+          en: "Indentation, PEP 8 conventions, comments, and docstrings",
+        },
+        paragraphs: {
+          ar: [
+            "على عكس اللغات التي تستخدم الأقواس `{}` لتحديد الكتل البرمجية، تعتمد Python على **المسافات البادئة (Indentation)** كجزء جوهري من قواعد اللغة. يؤدي خلط المسافات (Spaces) مع علامات الجدولة (Tabs) داخل الكتلة نفسها إلى رفع `TabError`. يوصي الدليل الرسمي للأسلوب **PEP 8** باستخدام **4 مسافات** لكل مستوى إزاحة، وتسمية المتغيرات والدوال بنمط **`snake_case`**، والأصناف بنمط **`PascalCase`**، والثوابت بأحرف كبيرة **`UPPER_SNAKE_CASE`**، وحصر طول السطر عند 79–88 حرفًا.",
+            'للتوثيق داخل الشيفرة، استخدم **التعليقات** (`#`) لشرح **لماذا** اتُّخذ قرار غير بديهي لا ما يفعله السطر حرفيًا. أما **سلاسل التوثيق (Docstrings)** فتُكتب كنص ثلاثي علامات الاقتباس `"""..."""` كأوّل عبارة داخل وحدة أو دالة أو صنف، وتُحفَظ في السمة `__doc__` لتستخدمها أدوات التوثيق ودالة `help()`.',
+          ],
+          en: [
+            "Instead of curly braces `{}`, Python uses **indentation** as syntactic block structure. Mixing tabs and spaces inside the same block raises `TabError`. **PEP 8**, Python's official style guide, standardizes **4 spaces** per indentation level, **`snake_case`** for functions and variables, **`PascalCase`** for classes, **`UPPER_SNAKE_CASE`** for module-level constants, and readable line lengths (79 chars in PEP 8; commonly 88 with formatters).",
+            'Use **comments** (`#`) sparingly to explain **why** a non-obvious decision was made. Use **docstrings** (`"""..."""`) as the first statement of a module, class, or function to describe its contract; Python stores them in `__doc__` and exposes them via `help()`.',
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: `MAX_RETRIES = 3  # Module constant in UPPER_SNAKE_CASE
+
+
+def calculate_discount(price: float, rate: float) -> float:
+    """Return the discounted price for a non-negative base price."""
+    # Guard against negative totals when a promo exceeds 100%
+    if rate >= 1.0:
+        return 0.0
+    return price * (1.0 - rate)
+
+
+print(calculate_discount.__doc__)`,
+          explanation: {
+            ar: "لاحظ استخدام `UPPER_SNAKE_CASE` للثابت، و`snake_case` للدالة، و4 مسافات للإزاحة، وDocstring من سطر واحد متاحة عبر `__doc__`.",
+            en: "Notice `UPPER_SNAKE_CASE` for the constant, `snake_case` for the function, 4-space indentation, and a concise docstring accessible via `__doc__`.",
+          },
+          expectedOutput: `Return the discounted price for a non-negative base price.`,
+        },
+      },
+      {
+        title: {
+          ar: "الإدخال والإخراج (`print()` / `input()`) وتنسيق النصوص عبر f-strings",
+          en: "I/O (`print()` / `input()`) and modern f-strings (PEP 701)",
+        },
+        paragraphs: {
+          ar: [
+            "تُعد دالة **`print(*objects, sep=' ', end='\\n')`** الأداة الأساسية للطباعة، وتدعم تخصيص الفاصل `sep` ونهاية السطر `end` أو التوجيه إلى ملف عبر `file=`. في المقابل، تقرأ **`input(prompt)`** سطرًا من الإدخال القياسي وتُعيد دائمًا قيمة من نوع **`str`** حتى لو كتب المستخدم أرقامًا، لذا يجب تحويلها صراحةً باستخدام `int()` أو `float()` مع معالجة الأخطاء.",
+            "أما **f-strings** (السلاسل النصية المنسَّقة بدءًا من Python 3.6)، فهي الطريقة الأسرع والأوضح لدمج التعبيرات داخل النصوص، كما تدعم مُحدِّدات التنسيق مثل `:.2f` ومُصحِّح الطباعة السريع `=`. وفي **Python 3.12 (PEP 701)** أُعيد تصميم محلّل f-strings ليسمح بإعادة استخدام علامات الاقتباس نفسها داخل `{}`، وكتابة تعبيرات متعددة الأسطر مع تعليقات، واستخدام الشرطات المائلة العكسية `\\` داخل التعبيرات.",
+          ],
+          en: [
+            "**`print(*objects, sep=' ', end='\\n')`** is Python's built-in output helper, accepting custom separators (`sep`), line endings (`end`), and output streams (`file=`). Conversely, **`input(prompt)`** reads a line from standard input and **always returns a `str`**, even if the user types digits — so convert explicitly with `int()` or `float()` and handle invalid input.",
+            "**f-strings** are Python's fastest, clearest string interpolation syntax, supporting format specifiers like `:.2f` and debug formatting with `=`. In **Python 3.12 (PEP 701)**, f-strings became even more flexible: you can reuse the same quote character inside `{}`, write multi-line expressions with comments, and include backslashes `\\` inside expressions.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: `user_name = "Nadia"
+score = 94.678
+items = ["math", "python"]
+
+# Format specifier and self-documenting debug expression (=)
+print(f"Student: {user_name} | Score: {score:.1f}%")
+print(f"{score = :.2f}")
+
+# Python 3.12 (PEP 701): reusing double quotes inside a double-quoted f-string
+print(f"Courses: {", ".join(items)}")`,
+          explanation: {
+            ar: 'في Python 3.12 فقط يسمح PEP 701 بكتابة `", ".join(items)` داخل f-string محاطة بعلامتَي اقتباس مزدوجتَين دون خطأ نحوي.',
+            en: 'Thanks to PEP 701 in Python 3.12, reusing double quotes inside a double-quoted f-string (`", ".join(items)`) is completely valid.',
+          },
+          expectedOutput: `Student: Nadia | Score: 94.7%
+score = 94.68
+Courses: math, python`,
+        },
+        callout: {
+          kind: "security",
+          title: {
+            ar: "تحذير أمني: لا تمرّر ناتج `input()` إلى `eval()` أو `exec()`",
+            en: "Security warning: never pass `input()` to `eval()` or `exec()`",
+          },
+          body: {
+            ar: "تتعامل مع `input()` كبيانات غير موثوقة دائمًا. استخدام `eval(input())` لقراءة رقم يفتح ثغرة تنفيذ شيفرة عن بُعد (Remote Code Execution) كاملة. بدلاً من ذلك استخدم `int(raw)` أو `float(raw)` أو `ast.literal_eval()` للبيانات الحرفية فقط، وتحقق من النطاق المسموح.",
+            en: "Always treat `input()` as untrusted data. Calling `eval(input())` to parse numbers introduces an immediate arbitrary code execution vulnerability. Use `int(raw)`, `float(raw)`, or `json.loads()` instead, and validate expected bounds.",
+          },
+        },
+      },
+    ],
+    pitfalls: [
+      {
+        kind: "warning",
+        title: {
+          ar: "الاعتقاد بأن تلميحات الأنواع تُمنَع تلقائيًا وقت التشغيل",
+          en: "Assuming type hints are enforced at runtime",
+        },
+        body: {
+          ar: 'الصيغة `age: int = "twenty"` لا ترفع خطأ في CPython؛ التلميحات مخصّصة للتوثيق وأدوات التحليل الساكن مثل `mypy` و`pyright` ومحرّرات الشيفرة.',
+          en: '`age: int = "twenty"` does not raise a runtime error in CPython; type annotations are metadata for editors and static checkers such as `mypy` or `pyright`.',
+        },
+      },
+      {
+        kind: "warning",
+        title: {
+          ar: "نسيان أن `input()` تُعيد نصًا دائمًا",
+          en: "Forgetting that `input()` always returns a `str`",
+        },
+        body: {
+          ar: 'كتابة `a = input(); b = input(); print(a + b)` تدمج النصّين (`"2" + "3" -> "23"`) بدل جمعهما عدديًا. حوّل القيم باستخدام `int()` أو `float()` قبل الحساب.',
+          en: 'Running `a = input(); b = input(); print(a + b)` concatenates strings (`"2" + "3" -> "23"`) instead of adding numbers. Convert explicitly with `int()` or `float()`.',
+        },
+      },
+    ],
+    exercises: [
+      {
+        title: {
+          ar: "تمرين 1: حاسبة فاتورة آمنة ومنسّقة بـ f-string",
+          en: "Exercise 1: Safe formatted receipt using f-strings",
+        },
+        prompt: {
+          ar: "اكتب دالة `format_receipt(item_name: str, unit_price: float, quantity: int) -> str` تعيد سطرًا منسّقًا يظهر اسم الصنف، الكمية، والإجمالي بدقتَين عشريتَين، مع docstring واضحة والتحقق من أن الكمية والسعر غير سالبَين.",
+          en: "Write a function `format_receipt(item_name: str, unit_price: float, quantity: int) -> str` that returns a formatted line showing the item name, quantity, and total to two decimal places, with a clear docstring and checks that price and quantity are non-negative.",
+        },
+        hint: {
+          ar: "ارفع `ValueError` إذا كان `unit_price < 0` أو `quantity < 0`، واستخدم `:.2f` داخل f-string.",
+          en: "Raise `ValueError` if `unit_price < 0` or `quantity < 0`, and format the total with `:.2f` inside an f-string.",
+        },
+        solution: {
+          language: "python",
+          code: `def format_receipt(item_name: str, unit_price: float, quantity: int) -> str:
+    """Return a formatted receipt line for a non-negative purchase."""
+    if unit_price < 0 or quantity < 0:
+        raise ValueError("Price and quantity must be non-negative.")
+    total = unit_price * quantity
+    return f"{item_name} x{quantity} -> \${total:.2f}"
+
+
+print(format_receipt("Python Handbook", 19.5, 2))`,
+          explanation: {
+            ar: "يتحقق التابع من صحة المدخلات قبل الحساب، ويستخدم f-string لتنسيق المبلغ بدقة عشريّتَين.",
+            en: "The function validates inputs before computing the total and uses an f-string to format currency to two decimals.",
+          },
+        },
+      },
+      {
+        title: {
+          ar: "تمرين 2: تتبّع مراجع الكائنات وهوية المتغيرات",
+          en: "Exercise 2: Trace object references and identities",
+        },
+        prompt: {
+          ar: "أنشئ متغيرَين يشيران إلى القائمة نفسها `a = [1, 2]` و`b = a`، ثم أضف العنصر `3` عبر `b.append(3)`. اطبع `a` و`b` وقارن `id(a) == id(b)` لتفسير النتيجة.",
+          en: "Create two variables referencing the same list (`a = [1, 2]`, `b = a`), then append `3` via `b.append(3)`. Print `a`, `b`, and `id(a) == id(b)` and explain why both changed.",
+        },
+        hint: {
+          ar: "القائمة كائن قابل للتغيير (Mutable)، وإسناد `b = a` ينسخ المرجع لا الكائن نفسه.",
+          en: "Lists are mutable objects, and `b = a` copies the reference rather than cloning the list.",
+        },
+        solution: {
+          language: "python",
+          code: `a = [1, 2]
+b = a
+b.append(3)
+
+print(a, b)             # [1, 2, 3] [1, 2, 3]
+print(id(a) == id(b))   # True: same underlying list object`,
+          explanation: {
+            ar: "لأن `a` و`b` يشيران إلى كائن القائمة نفسه، فإن التعديل الموضعي عبر `append()` يظهر عبر كلا الاسمين.",
+            en: "Because `a` and `b` point to the exact same list object, in-place mutation via `append()` is visible through both names.",
+          },
+        },
+      },
+    ],
+    takeawaysAr: [
+      "يحوّل CPython ملفات `.py` إلى bytecode (يُخزَّن للوحدات المستوردة في `__pycache__`) ثم تنفّذه آلة Python الافتراضية.",
+      "Python لغة ذات تنميط ديناميكي وقوي: الأنواع ترتبط بالكائنات لا بالأسماء، ولا توجد تحويلات ضمنية غير آمنة.",
+      "المتغيرات مراجع (Labels) تشير إلى كائنات لها `id()` و`type()` وقيمة.",
+      "التزم بـ PEP 8 (4 مسافات، `snake_case`)، واستخدم f-strings في Python 3.12، ولا تمرّر مدخلات المستخدم إلى `eval()`.",
+    ],
+    takeawaysEn: [
+      "CPython compiles `.py` source to bytecode (cached under `__pycache__` for imports) and runs it on the PVM.",
+      "Python is dynamically and strongly typed: types belong to objects, and unsafe implicit coercions raise `TypeError`.",
+      "Variables are references (labels) to objects that carry an identity (`id()`), a `type()`, and a value.",
+      "Follow PEP 8 (4 spaces, `snake_case`), prefer Python 3.12 f-strings, and never pass user input to `eval()`.",
+    ],
+    glossary: [
+      {
+        term: "Bytecode",
+        definition: {
+          ar: "تمثيل وسيط منخفض المستوى يولّده CPython من الشيفرة المصدرية لتنفّذه آلة Python الافتراضية (PVM).",
+          en: "Intermediate low-level instructions compiled from Python source and executed by the CPython virtual machine.",
+        },
+      },
+      {
+        term: "PEP 8",
+        definition: {
+          ar: "دليل الأسلوب الرسمي لكتابة شيفرة Python واضحة ومتسقة (4 مسافات، تسمية `snake_case`، إلخ).",
+          en: "Python's official style guide covering indentation, naming conventions, and readability standards.",
+        },
+      },
+      {
+        term: "Docstring",
+        definition: {
+          ar: "سلسلة نصية تُكتب كأول عبارة في وحدة أو دالة أو صنف لتوثيق غرضها وتُخزَّن في `__doc__`.",
+          en: "A string literal placed as the first statement of a module, class, or function, stored in `__doc__`.",
+        },
+      },
+    ],
+    playgroundMode: "readonly",
+    code: `"""Python 3.12 basics demonstration."""
+
+APP_NAME = "Sanad Python Lab"
+
+
+def summarize_user(name: str, completed_lessons: int) -> str:
+    """Return a clean summary line using Python 3.12 f-strings."""
+    label = "lesson" if completed_lessons == 1 else "lessons"
+    return f"[{APP_NAME}] {name} finished {completed_lessons} {label}."
+
+
+def main() -> None:
+    sample_count = 3
+    alias_count = sample_count
+    print(f"type={type(sample_count).__name__}, same_id={id(sample_count) == id(alias_count)}")
+    print(summarize_user("Tariq", sample_count))
+
+
+if __name__ == "__main__":
+    main()`,
+    quiz: [
+      {
+        questionAr: "ما الترتيب الصحيح لمراحل تنفيذ ملف Python في CPython؟",
+        questionEn:
+          "What is the accurate execution pipeline for a Python file in CPython?",
+        optionsAr: [
+          "تحويل مباشر إلى شيفرة آلة أصلية (Native Binary) قبل التشغيل",
+          "تنفيذ النص حرفًا بحرف دون أي مرحلة تحليل أو ترجمة",
+          "تحويل المصدر إلى bytecode ثم تنفيذه على آلة Python الافتراضية (PVM)",
+          "تحويله إلى JavaScript ثم تشغيله داخل المتصفح",
+        ],
+        optionsEn: [
+          "Direct ahead-of-time compilation to a native machine binary",
+          "Character-by-character interpretation with no parsing or compilation step",
+          "Compiling source to bytecode, then executing it on the Python Virtual Machine (PVM)",
+          "Transpiling to JavaScript for execution inside a browser",
+        ],
+        answer: 2,
+        explanationAr:
+          "يترجم CPython الشيفرة المصدرية أوّلًا إلى bytecode (وتُحفَظ للوحدات المستوردة في `__pycache__`) ثم تنفّذها الآلة الافتراضية.",
+        explanationEn:
+          "CPython compiles source code into bytecode (cached in `__pycache__` for imported modules) and then executes it on the PVM.",
+      },
+      {
+        questionAr: 'ماذا يحدث عند تنفيذ التعبير `"10" + 5` في Python ولماذا؟',
+        questionEn:
+          'What happens when you evaluate `"10" + 5` in Python, and why?',
+        optionsAr: [
+          "يرفع `TypeError` لأن Python قوية التنميط ولا تدمج `str` مع `int` ضمنيًا",
+          'يُرجع `"105"` لأنها تحوّل الرقم إلى نص تلقائيًا',
+          "يُرجع `15` لأنها تحوّل النص إلى عدد صحيح تلقائيًا",
+          "يُرجع `None` بصمت",
+        ],
+        optionsEn: [
+          "Raises `TypeError` because Python is strongly typed and rejects implicit `str + int` coercion",
+          'Returns `"105"` by automatically converting the integer to a string',
+          "Returns `15` by automatically parsing the string as an integer",
+          "Silently returns `None`",
+        ],
+        answer: 0,
+        explanationAr:
+          "التنميط القوي في Python يمنع التحويلات الضمنية غير الآمنة بين أنواع غير متوافقة ويرفع `TypeError`.",
+        explanationEn:
+          "Strong typing prevents unsafe implicit coercions between incompatible types, immediately raising `TypeError`.",
+      },
+      {
+        questionAr: "أي خيار يصف الدالة `id(obj)` في Python بدقة؟",
+        questionEn: "Which statement accurately describes `id(obj)` in Python?",
+        optionsAr: [
+          "تُرجع قيمة النص العشوائي لتسمية المتغير",
+          'تُرجع نوع الكائن كنص مثل `"int"`',
+          "تُرجع نسخة جديدة من الكائن في الذاكرة",
+          "تُرجع عددًا صحيحًا يمثّل الهوية الفريدة للكائن طوال فترة بقائه حيًا",
+        ],
+        optionsEn: [
+          "Returns the hash of the variable's identifier name",
+          'Returns the object\'s type name as a string such as `"int"`',
+          "Returns a deep copy of the object in memory",
+          "Returns an integer representing the object's unique identity for its lifetime",
+        ],
+        answer: 3,
+        explanationAr:
+          "`id(obj)` يُرجع هوية الكائن الفريدة (عنوانه في الذاكرة في CPython طوال عمره)، بينما `type(obj)` يُرجع نوعه.",
+        explanationEn:
+          "`id(obj)` returns a unique integer identity for the object while it exists (its memory address in CPython), whereas `type(obj)` returns its type.",
+      },
+      {
+        questionAr:
+          "أيّ من التالي يتوافق مع معيار PEP 8 وأمان التعامل مع `input()`؟",
+        questionEn: "Which option follows PEP 8 and handles `input()` safely?",
+        optionsAr: [
+          "استخدام `eval(input())` لقراءة عدد صحيح بسرعة",
+          "استخدام 4 مسافات للإزاحة وتحويل ناتج `input()` عبر `int()` مع معالجة الأخطاء",
+          "خلط tabs مع مسافات داخل الكتلة نفسها لمرونة العرض",
+          "تسمية الدوال بنمط `PascalCase` والثوابت بنمط `camelCase`",
+        ],
+        optionsEn: [
+          "Using `eval(input())` as a shortcut to read integers",
+          "Using 4-space indentation and parsing `input()` explicitly with `int()` plus error handling",
+          "Mixing tabs and spaces inside the same block for visual flexibility",
+          "Naming functions in `PascalCase` and constants in `camelCase`",
+        ],
+        answer: 1,
+        explanationAr:
+          "يوصي PEP 8 بـ 4 مسافات للإزاحة، وتجنّب `eval(input())` ضروري أمنيًا لمنع تنفيذ شيفرة عشوائية.",
+        explanationEn:
+          "PEP 8 standardizes 4-space indentation, and avoiding `eval(input())` prevents arbitrary code execution vulnerabilities.",
+      },
+    ],
+  },
+  {
+    slug: "python-types-and-operators",
+    titleAr:
+      "الأنواع الأساسية والمعاملات: `int` و`float` و`bool` و`str` و`None` و`==` مقابل `is`",
+    titleEn:
+      "Core Types & Operators: `int`, `float`, `bool`, `str`, `None`, `==` vs `is`, and `:=`",
+    summaryAr:
+      "تفصيل الأنواع الأساسية في Python 3.12: الأعداد الصحيحة بدقة غير محدودة (`int`)، والأعداد العشرية بنظام IEEE 754 ولماذا يعطي `0.1 + 0.2` ناتجًا تقريبيًا ومتى نستخدم `Decimal`، وكون `bool` صنفًا فرعيًا من `int`، والسلاسل النصية غير القابلة للتغيير (`str`) وتقطيعها (Slicing) ودعم Unicode، والقيمة المفردة `None`، والفرق الدقيق بين `==` و`is` وفخ الاستقطاب (Interning)، وقواعد الصدق (Truthiness)، والمعاملات، والتقييم المختصر (Short-circuiting)، ومعامل الإسناد التعبيري Walrus `:=`.",
+    summaryEn:
+      "Deep dive into Python 3.12 built-in scalar and text types: arbitrary-precision `int`, IEEE 754 `float` (`0.1 + 0.2` and `Decimal`), `bool` as a subclass of `int`, immutable Unicode `str` and slicing, `None`, `==` vs `is` (and the interning trap), truthiness rules, arithmetic/comparison operators, short-circuiting `and`/`or`, and the walrus operator `:=`.",
+    duration: "55 دقيقة",
+    source: "https://docs.python.org/3.12/library/stdtypes.html",
+    prerequisitesAr: [
+      "الدرس السابق: أساسيات Python 3.12 والكائنات والمراجع (`id()` و`type()`).",
+      "فهم أساسي للنظام العشري والثنائي في الحوسبة.",
+    ],
+    prerequisitesEn: [
+      "Previous lesson: Python 3.12 basics, objects, and references (`id()` & `type()`).",
+      "Basic awareness of decimal vs binary number representation.",
+    ],
+    objectivesAr: [
+      "التعامل بثقة مع `int` غير محدود الدقة و`float` (IEEE 754) واختيار `Decimal` أو `math.isclose()` عند الحاجة لدقة مالية أو تقريبية.",
+      "شرح لماذا يُعدّ `bool` صنفًا فرعيًا من `int` واستغلال عدم قابلية تغيير `str` وتقطيعها (Slicing).",
+      "التمييز بين المساواة القيمية (`==`) والمطابقة الهوية (`is`) وتجنّب فخ الاستقطاب (Interning).",
+      "تطبيق قواعد الصدق (Truthiness) والتقييم المختصر ومعامل Walrus `:=` لكتابة شيفرة موجزة وواضحة.",
+    ],
+    objectivesEn: [
+      "Work accurately with arbitrary-precision `int` and IEEE 754 `float`, choosing `Decimal` or `math.isclose()` when precision matters.",
+      "Explain why `bool` subclasses `int` and use immutable Unicode `str` slicing idioms.",
+      "Distinguish value equality (`==`) from object identity (`is`) and avoid the interning trap.",
+      "Apply truthiness, short-circuit evaluation, and the walrus operator `:=` to write concise, safe expressions.",
+    ],
+    explanationAr: [],
+    explanationEn: [],
+    sections: [
+      {
+        title: {
+          ar: "الأعداد: `int` بدقة غير محدودة و`float` (IEEE 754) و`Decimal`",
+          en: "Numbers: arbitrary-precision `int`, IEEE 754 `float`, and `Decimal`",
+        },
+        paragraphs: {
+          ar: [
+            "يمتاز النوع **`int`** في Python بدقّة **غير محدودة (Arbitrary Precision)**: لا يتعرض لفيض عددي (Integer Overflow) كما في C أو Java، بل يتوسّع في الذاكرة طالما توفّرت مساحة (ويمكنك استخدام الشرطة السفلية `1_000_000` لتحسين القراءة). لاحظ أمنيًا أن Python 3.11+ تفرض حدًا افتراضيًا (`4300` رقمًا) عند تحويل `int` ضخم إلى `str` أو العكس للحماية من هجمات حجب الخدمة (DoS).",
+            'أما **`float`** فيمثَّل داخليًا بمعيار **IEEE 754** ثنائي بدقة مزدوجة (64 بت). ولأن بعض الكسور العشرية مثل `0.1` و`0.2` لا تُكتَب بتمثيل ثنائي منتهٍ، فإن **`0.1 + 0.2 == 0.3`** يُرجع **`False`** (`0.30000000000000004`). لذلك، استخدم **`math.isclose()`** لمقارنة القياسات العلمية، واستخدم **`decimal.Decimal`** مع **نصوص** (مثل `Decimal("0.1")`) للحسابات المالية الدقيقة.',
+          ],
+          en: [
+            "Python's **`int`** has **arbitrary precision**: it never overflows a 32- or 64-bit register, growing dynamically with available memory (and supports underscore separators like `1_000_000`). For DoS safety, Python 3.11+ limits string-to-int and int-to-string conversions to 4,300 digits by default (`sys.get_int_max_str_digits()`).",
+            'Python\'s **`float`** follows IEEE 754 64-bit binary floating point. Because base-10 fractions like `0.1` and `0.2` repeat infinitely in binary, **`0.1 + 0.2 == 0.3`** evaluates to **`False`** (`0.30000000000000004`). Use **`math.isclose()`** for approximate comparisons, and **`decimal.Decimal`** initialized from **strings** (`Decimal("0.1")`) for exact monetary math.',
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: `import math
+from decimal import Decimal
+
+# Arbitrary-precision integer with readable underscores
+huge = 10_000_000 ** 10
+print(huge > 10**60)  # True
+
+# IEEE 754 floating-point nuance
+print(0.1 + 0.2)                          # 0.30000000000000004
+print(0.1 + 0.2 == 0.3)                   # False
+print(math.isclose(0.1 + 0.2, 0.3))       # True
+
+# Exact base-10 arithmetic for finance (pass strings, not floats!)
+price = Decimal("0.1") + Decimal("0.2")
+print(price == Decimal("0.3"))            # True`,
+          explanation: {
+            ar: 'تمرير `Decimal(0.1)` (كـ float) يحفظ خطأ التقريب الثنائي مسبقًا؛ لذا مرّر القيمة كنص `Decimal("0.1")` دائمًا.',
+            en: 'Passing a float literal like `Decimal(0.1)` imports the binary rounding error; always construct exact decimals from strings (`Decimal("0.1")`).',
+          },
+          expectedOutput: `True
+0.30000000000000004
+False
+True
+True`,
+        },
+      },
+      {
+        title: {
+          ar: "`bool` كصنف فرعي من `int`، و`str` غير القابل للتغيير وUnicode، و`None`",
+          en: "`bool` as an `int` subclass, immutable Unicode `str`, and `None`",
+        },
+        paragraphs: {
+          ar: [
+            "لأسباب تاريخية، يرث النوع **`bool`** مباشرةً من **`int`**: **`True == 1`** و**`False == 0`** و`isinstance(True, int)` يُرجع `True`، لذا يمكنك كتابة `sum(flags)` لعدّ القيم الصائبة في قائمة! لكن يُفضَّل دائمًا عدم خلط البولياني مع الحسابات العامة إلّا في أنماط واضحة مثل عدّ الشروط.",
+            "النوع **`str`** هو تسلسل **غير قابل للتغيير (Immutable)** من نقاط ترميز **Unicode**؛ كل عملية مثل `.upper()` أو `.replace()` تُنشئ سلسلةً جديدة دون تعديل الأصلية. يدعم **التقطيع (Slicing)** بالصيغة `s[start:stop:step]` (مثل `s[::-1]` لعكس السلسلة). أما **`None`** فهو كائن مفرد (Singleton) من نوع **`NoneType`** يمثّل غياب القيمة، وتُختَبَر قيمته دائمًا بـ **`is None`** أو **`is not None`**.",
+          ],
+          en: [
+            "For historical compatibility, **`bool`** is a direct subclass of **`int`**: **`True == 1`**, **`False == 0`**, and `isinstance(True, int)` is `True`. That makes idioms like `sum(x > 0 for x in nums)` work cleanly, though you should avoid obscure boolean arithmetic.",
+            "Python's **`str`** is an **immutable** sequence of **Unicode** code points (ideal for Arabic, emoji, and multilingual text). Methods like `.upper()` return a new string rather than mutating in place, and slicing uses `s[start:stop:step]` (`s[::-1]` reverses a string). **`None`** is the sole singleton instance of **`NoneType`** representing absence of a value; always compare against it with **`is None`** or **`is not None`**.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: `print(isinstance(True, int), True + True)  # True 2
+
+word = "Python"
+print(word[0:3], word[-2:], word[::-1])    # Pyt on nohtyP
+
+# Arabic Unicode works natively in str
+greeting = "مرحبا"
+print(len(greeting), greeting.encode("utf-8"))
+
+result = None
+print(result is None)                      # True (idiomatic check)`,
+          explanation: {
+            ar: 'لاحظ أن `len("مرحبا")` يُرجع `5` (عدد نقاط Unicode) بينما `encode("utf-8")` يمثّلها بـ 10 بايتات (2 بايت لكل حرف عربي).',
+            en: '`len("مرحبا")` counts 5 Unicode code points, whereas UTF-8 encoding takes 10 bytes (2 bytes per Arabic letter).',
+          },
+          expectedOutput: `True 2
+Pyt on nohtyP
+5 b'\\xd9\\x85\\xd8\\xb1\\xd8\\xad\\xd8\\xa8\\xd8\\xa7'
+True`,
+        },
+      },
+      {
+        title: {
+          ar: "`==` مقابل `is` وفخ الاستقطاب (Interning Trap)",
+          en: "`==` vs `is` and the interning trap",
+        },
+        paragraphs: {
+          ar: [
+            "يقارن المعامل **`==`** **المساواة في القيمة** (باستدعاء `__eq__`)، بينما يقارن المعامل **`is`** **المطابقة في الهوية** (`id(a) == id(b)` — هل هما نفس الكائن بالضبط في الذاكرة؟).",
+            "يقع الكثير من المطورين في **فخ الاستقطاب (Interning Trap)**: يحتفظ CPython بنسخ مُخبّأة للأعداد الصحيحة الصغيرة من **`-5` إلى `256`** وبعض السلاسل النصية التي تشبه المعرّفات، لذا قد يُرجع `a is b` القيمة `True` للعدد `100` و`False` للعدد `1000` (خصوصًا عند إنشائهما ديناميكيًا)! القاعدة الذهبية: استخدم **`is`** فقط مع **`None`** والكائنات المفردة (Sentinels)، واستخدم **`==`** لمقارنة كل القيم الأخرى.",
+          ],
+          en: [
+            "**`==`** checks **value equality** (calling `__eq__`), whereas **`is`** checks **object identity** (`id(a) == id(b)` — whether both names reference the exact same object in memory).",
+            "This causes the notorious **interning trap**: CPython caches small integers (**`-5` through `256`**) and certain identifier-like strings as an implementation optimization. So `a is b` may accidentally return `True` for `100` and `False` for `1000` computed at runtime! Rule of thumb: reserve **`is`** for **`None`** and intentional singletons; always use **`==`** for values.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: `small_a, small_b = 100, int("100")
+big_a, big_b = 1000, int("1000")
+
+print(small_a == small_b, small_a is small_b)  # True True  (cached small int)
+print(big_a == big_b, big_a is big_b)          # True False (different objects!)
+
+list_a = [1, 2]
+list_b = [1, 2]
+print(list_a == list_b, list_a is list_b)      # True False`,
+          explanation: {
+            ar: 'تُظهر مقارنة `1000` مع `int("1000")` أن `==` يظل موثوقًا دائمًا بينما `is` يعتمد على تفاصيل تحسين الذاكرة في CPython.',
+            en: 'Comparing `1000` with `int("1000")` proves why `==` is reliable for values while `is` exposes CPython caching details.',
+          },
+          expectedOutput: `True True
+True False
+True False`,
+        },
+      },
+      {
+        title: {
+          ar: "قواعد الصدق (Truthiness)، والمعاملات، والتقييم المختصر، وWalrus `:=`",
+          en: "Truthiness, operators, short-circuiting, and the walrus operator `:=`",
+        },
+        paragraphs: {
+          ar: [
+            'يمكن اختبار أي كائن في سياق منطقي في Python (مثل `if x:`). القيم الخاطئة (**Falsy**) المحدّدة قياسيًا هي: `None`، و`False`، والأصفار (`0`, `0.0`, `0j`, `Decimal(0)`), والمجموعات والنصوص الفارغة (`""`, `[]`, `{}`, `set()`, `()`, `range(0)`). كل ما عدا ذلك يُعَدّ صادقًا (**Truthy**).',
+            "المعاملات الحسابية تشمل القسمة الحقيقية `/` (تُعيد دائمًا `float`)، والقسمة الصحيحة `//` (نحو الأسفل نحو −∞)، والباقي `%`، والأس `**`. كما تدعم Python **سلسلة المقارنات** الطبيعية مثل `0 <= score <= 100`. أمّا **`and`** و**`or`** فتعملان بـ **التقييم المختصر (Short-Circuiting)** وتُعيدان **أحد المُعاملَين الفعليَّين** وليس بالضرورة `bool`! وأخيرًا يتيح **معامل Walrus (`:=`)** (PEP 572) إسناد قيمة لمتغير وإعادتها داخل تعبير واحد مثل شرط `if` أو حلقة `while`.",
+          ],
+          en: [
+            'Any Python object can be tested for truthiness. Standard **falsy** values are `None`, `False`, zero numbers (`0`, `0.0`, `0j`, `Decimal(0)`), and empty sequences/collections (`""`, `[]`, `{}`, `set()`, `()`, `range(0)`). Everything else is **truthy** unless its class customizes `__bool__` or `__len__`.',
+            "Arithmetic operators distinguish true division `/` (always returns `float`), floor division `//` (rounds toward negative infinity), modulo `%`, and exponentiation `**`. Comparisons can be **chained** naturally (`0 <= score <= 100`). **`and`** and **`or`** **short-circuit** and return the deciding **operand itself** (not always a `bool`). Finally, the **walrus operator `:=`** (PEP 572) assigns and returns a value inside an expression, avoiding duplicate computation.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: `print(7 / 2, 7 // 2, -7 // 2, 7 % 2, 2 ** 3)  # 3.5 3 -4 1 8
+
+# Short-circuiting returns the actual operand value
+raw_name = ""
+display_name = raw_name or "Guest"
+print(display_name)  # Guest
+
+# Chained comparison
+score = 85
+print(0 <= score <= 100)  # True
+
+# Walrus operator := (assign and test in one expression)
+text = "Python 3.12"
+if (n := len(text)) > 8:
+    print(f"Length is {n}")`,
+          explanation: {
+            ar: 'لاحظ أن `-7 // 2` يساوي `-4` (وليس `-3`) لأن `//` يقرّب نحو سالب ما لا نهاية، وأن `raw_name or "Guest"` أعاد النص `"Guest"` مباشرةً.',
+            en: '`-7 // 2` evaluates to `-4` (not `-3`) because Python\'s floor division rounds toward −∞, and `raw_name or "Guest"` returns the fallback string directly.',
+          },
+          expectedOutput: `3.5 3 -4 1 8
+Guest
+True
+Length is 11`,
+        },
+        table: {
+          title: {
+            ar: "ملخص المعاملات وسلوكها الدقيق في Python",
+            en: "Quick reference of key Python operators",
+          },
+          headers: {
+            ar: ["المعامل", "الوظيفة", "ملاحظة مهمة"],
+            en: ["Operator", "Purpose", "Key nuance"],
+          },
+          rows: [
+            {
+              cellsAr: [
+                "`/` مقابل `//`",
+                "قسمة حقيقية / صحيحة",
+                "`/` تُعيد `float` دائمًا؛ `//` تقرّب نحو −∞",
+              ],
+              cellsEn: [
+                "`/` vs `//`",
+                "True / floor division",
+                "`/` always yields `float`; `//` floors toward −∞",
+              ],
+            },
+            {
+              cellsAr: [
+                "`==` مقابل `is`",
+                "مساواة قيمة / هوية",
+                "استخدم `is` فقط مع `None` والكائنات المفردة",
+              ],
+              cellsEn: [
+                "`==` vs `is`",
+                "Value / identity equality",
+                "Reserve `is` for `None` and singletons",
+              ],
+            },
+            {
+              cellsAr: [
+                "`and` / `or`",
+                "منطق مختصر",
+                "يُرجع المُعامل الفعلي لا `bool` فقط",
+              ],
+              cellsEn: [
+                "`and` / `or`",
+                "Short-circuit logic",
+                "Returns the actual operand, not just `bool`",
+              ],
+            },
+            {
+              cellsAr: [
+                "`:=`",
+                "إسناد تعبيري (Walrus)",
+                "يُحاط بأقواس عند الحاجة مثل `if (n := len(x)):`",
+              ],
+              cellsEn: [
+                "`:=`",
+                "Assignment expression (Walrus)",
+                "Parenthesize inside comparisons like `if (n := len(x)) > 5:`",
+              ],
+            },
+          ],
+        },
+      },
+    ],
+    pitfalls: [
+      {
+        kind: "warning",
+        title: {
+          ar: "مقارنة `float` مباشرةً عبر `==` في العمليات المالية",
+          en: "Comparing floats with `==` for monetary calculations",
+        },
+        body: {
+          ar: 'بسبب أخطاء التقريب الثنائي في IEEE 754 (`0.1 + 0.2 != 0.3`)، لا تستخدم `float` أبدًا للمبالغ المالية؛ استخدم `Decimal("...")` أو خزّن المبالغ كأعداد صحيحة بأصغر وحدة (مثل القروش أو السنتات).',
+          en: 'Binary rounding (`0.1 + 0.2 != 0.3`) makes `float` unsafe for currency. Use `Decimal("...")` or store integer minor units (e.g., cents).',
+        },
+      },
+      {
+        kind: "warning",
+        title: {
+          ar: "الاعتماد على `if value:` عندما تكون القيمة `0` صالحة",
+          en: 'Using `if value:` when `0` or `""` is a valid value',
+        },
+        body: {
+          ar: "العدد `0` قيمة خاطئة (Falsy)، لذا `if count:` يتجاهل الصفر! للتمييز بين الصفر وغياب القيمة استخدم `if count is not None:`.",
+          en: "`0` is falsy, so `if count:` treats a valid zero as missing. When distinguishing `0` from absent data, write `if count is not None:`.",
+        },
+      },
+    ],
+    exercises: [
+      {
+        title: {
+          ar: "تمرين 1: حاسبة فاتورة دقيقة بـ `Decimal`",
+          en: "Exercise 1: Exact tax calculation with `Decimal`",
+        },
+        prompt: {
+          ar: "اكتب دالة `total_with_tax(subtotal: str, tax_rate: str) -> Decimal` تحسب الإجمالي بدقة عشرية كاملة وتقرّبه لمنزلتَين عشريتَين باستخدام `ROUND_HALF_UP`.",
+          en: "Write `total_with_tax(subtotal: str, tax_rate: str) -> Decimal` to compute the exact total rounded to two decimal places using `ROUND_HALF_UP`.",
+        },
+        hint: {
+          ar: 'استخدم `total.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)`.',
+          en: 'Use `total.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)`.',
+        },
+        solution: {
+          language: "python",
+          code: `from decimal import Decimal, ROUND_HALF_UP
+
+
+def total_with_tax(subtotal: str, tax_rate: str) -> Decimal:
+    """Calculate exact subtotal + tax rounded to 2 decimal places."""
+    base = Decimal(subtotal)
+    rate = Decimal(tax_rate)
+    total = base * (Decimal("1") + rate)
+    return total.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+
+print(total_with_tax("19.99", "0.15"))  # 22.99`,
+          explanation: {
+            ar: "تحافظ `Decimal` على الدقة العشرية التامة وتُقرّب النتيجة النهائية وفق قاعدة محاسبية صريحة.",
+            en: "`Decimal` keeps exact base-10 precision throughout and applies explicit monetary rounding at the end.",
+          },
+        },
+      },
+    ],
+    takeawaysAr: [
+      '`int` في Python بدقة غير محدودة، بينما `float` يخضع لـ IEEE 754 — استخدم `Decimal("...")` للأموال و`math.isclose()` للقياسات.',
+      "`bool` يرث من `int` (`True == 1`)، و`str` غير قابل للتغيير ويدعم Unicode والتقطيع `s[start:stop:step]`.",
+      "استخدم `is` فقط مع `None` والكائنات المفردة، و`==` لقيم الأعداد والنصوص لتفادي فخ الاستقطاب (Interning).",
+      "معاملات `and`/`or` تُعيد أحد المُعاملَين الفعليَّين بالتقييم المختصر، و`:=` يجمع الإسناد والتقييم في تعبير واحد.",
+    ],
+    takeawaysEn: [
+      'Python `int` has arbitrary precision; `float` follows IEEE 754 — prefer `Decimal("...")` for money and `math.isclose()` for floats.',
+      "`bool` subclasses `int` (`True == 1`), and `str` is an immutable Unicode sequence supporting slicing.",
+      "Reserve `is` for `None` and singletons; use `==` for values to avoid the CPython interning trap.",
+      "`and`/`or` short-circuit returning actual operands, while `:=` binds and returns a value inside an expression.",
+    ],
+    glossary: [
+      {
+        term: "IEEE 754",
+        definition: {
+          ar: "المعيار القياسي لتمثيل الأعداد العشرية الثنائية في الحاسوب، وهو سبب عدم تمثيل `0.1` بدقة تامة في `float`.",
+          en: "The standard binary floating-point representation where base-10 fractions like `0.1` cannot be stored exactly.",
+        },
+      },
+      {
+        term: "Interning",
+        definition: {
+          ar: "تحسين في CPython يعيد استخدام الكائن نفسه لبعض الأعداد الصغيرة (`-5..256`) وبعض النصوص، مما يجعل `is` مضلِّلًا للقيم.",
+          en: "A CPython optimization that reuses objects for small ints (`-5..256`) and certain strings, making `is` misleading for value comparisons.",
+        },
+      },
+      {
+        term: "Truthiness",
+        definition: {
+          ar: "قاعدة تقييم أي كائن في سياق منطقي مثل `if x:` إلى صادق أو خاطئ.",
+          en: "Python's rules for evaluating any object as true or false in a boolean context.",
+        },
+      },
+    ],
+    playgroundMode: "readonly",
+    code: `"""Core types, operators, and precision demo in Python 3.12."""
+
+import math
+from decimal import Decimal
+
+
+def summarize_order(unit_price: str, count: int, coupon: str = "") -> str:
+    """Compute exact order total and display label cleanly."""
+    total = Decimal(unit_price) * count
+    label = coupon or "No coupon"
+    in_range = 1 <= count <= 100
+    if (length := len(label)) > 0 and in_range:
+        return f"Items: {count} | Total: \${total:.2f} | Tag: {label} ({length} chars)"
+    return "Invalid order parameters."
+
+
+print(summarize_order("12.30", 3))
+print(f"float trap: {0.1 + 0.2}, isclose={math.isclose(0.1 + 0.2, 0.3)}")
+print(f"bool subclass of int: {isinstance(True, int)}, sum={sum([True, False, True])}")`,
+    quiz: [
+      {
+        questionAr:
+          "لماذا يُرجع التعبير `0.1 + 0.2 == 0.3` القيمة `False` في Python؟",
+        questionEn:
+          "Why does `0.1 + 0.2 == 0.3` evaluate to `False` in Python?",
+        optionsAr: [
+          "لأن Python تقرّب كل الأعداد إلى أقرب عدد صحيح قبل المقارنة",
+          "لأن `float` يتبع معيار IEEE 754 الثنائي الذي لا يمثّل `0.1` و`0.2` بدقة تامة",
+          "لأن `==` يقارن هوية الكائنات بدل قيمتها",
+          "لأن `0.3` يُعامَل كسلسلة نصية تلقائيًا",
+        ],
+        optionsEn: [
+          "Because Python truncates floats to integers before comparing them",
+          "Because `float` uses IEEE 754 binary representation where `0.1` and `0.2` are repeating fractions",
+          "Because `==` compares object identity rather than numeric value",
+          "Because `0.3` is implicitly parsed as a string literal",
+        ],
+        answer: 1,
+        explanationAr:
+          "الأعداد العشرية `float` ثنائية التمثيل (IEEE 754)، لذا `0.1 + 0.2` ينتج `0.30000000000000004`. استخدم `Decimal` أو `math.isclose()`.",
+        explanationEn:
+          "Binary IEEE 754 floats produce `0.30000000000000004` for `0.1 + 0.2`. Use `Decimal` for exact decimal math or `math.isclose()` for tolerances.",
+      },
+      {
+        questionAr:
+          "ما النتيجة المتوقعة للتعبير `isinstance(True, int)` و`True + 4`؟",
+        questionEn:
+          "What do `isinstance(True, int)` and `True + 4` evaluate to?",
+        optionsAr: [
+          "`False` ثم `TypeError`",
+          "`True` ثم `TypeError`",
+          "`False` ثم `4`",
+          "`True` ثم `5`",
+        ],
+        optionsEn: [
+          "`False`, then `TypeError`",
+          "`True`, then `TypeError`",
+          "`False`, then `4`",
+          "`True`, then `5`",
+        ],
+        answer: 3,
+        explanationAr:
+          "النوع `bool` صنف فرعي مباشر من `int` في Python، حيث `True` يساوي `1` و`False` يساوي `0`.",
+        explanationEn:
+          "`bool` subclasses `int` in Python, with `True` equal to `1` and `False` equal to `0`.",
+      },
+      {
+        questionAr:
+          "متى يجب استخدام المعامل `is` بدلًا من `==` في شيفرة Python؟",
+        questionEn:
+          "When should you prefer the `is` operator over `==` in Python?",
+        optionsAr: [
+          "عند المقارنة مع الكائنات المفردة مثل `None` أو التحقّق من الهوية نفسه",
+          "عند مقارنة الأعداد الصحيحة الصغيرة بين `-5` و`256`",
+          "عند مقارنة سلسلتَين نصيتَين قادمَتين من المستخدم",
+          "عند مقارنة قائمتَين تحتويان على القيم نفسها",
+        ],
+        optionsEn: [
+          "When checking against singletons like `None` or explicitly testing object identity",
+          "When comparing small integers between `-5` and `256`",
+          "When comparing two strings received from user input",
+          "When comparing two lists containing identical elements",
+        ],
+        answer: 0,
+        explanationAr:
+          "المقارنة بـ `is` تختبر الهوية (`id`) فقط وقد تتأثر بالاستقطاب (Interning) للأعداد والنصوص؛ لذا تُخصَّص لـ `None` والكائنات المفردة.",
+        explanationEn:
+          "`is` checks object identity and is affected by interning for ints and strings, so it should be reserved for `None` and singletons.",
+      },
+      {
+        questionAr: 'ما ناتج التعبير `"" or "default"` في Python؟',
+        questionEn:
+          'What does the expression `"" or "default"` evaluate to in Python?',
+        optionsAr: ["`True`", "`False`", '`"default"`', '`""`'],
+        optionsEn: ["`True`", "`False`", '`"default"`', '`""`'],
+        answer: 2,
+        explanationAr:
+          'المعامل `or` يعمل بالتقييم المختصر ويُعيد أوّل قيمة صادقة (Truthy) فعليًا وهي `"default"`، لا القيمة البوليانية `True`.',
+        explanationEn:
+          'The `or` operator short-circuits and returns the first truthy operand itself (`"default"`), not the boolean `True`.',
+      },
+    ],
+  },
+  {
+    slug: "python-control-flow",
+    titleAr:
+      "التحكّم بالتدفق: `if/elif/else`، مطابقة الأنماط `match/case`، الحلقات، وجملة `else` للحلقات",
+    titleEn:
+      "Control Flow: `if/elif/else`, `match/case` structural pattern matching, loops, and loop `else`",
+    summaryAr:
+      "كيف تتحكّم بمسار التنفيذ في Python 3.12 بأسلوب Pythonic: عبارات `if/elif/else`، والتعبير الشرطي المختصر، ومطابقة الأنماط الهيكلية `match/case` (مع الحراس `if` وأنماط القوائم والقواميس وفخ التقاط الأسماء)، وحلقة `for` عبر الكائنات القابلة للتكرار (Iterables)، وأدوات التكرار النظيفة `range()` و`enumerate()` و`zip(..., strict=True)`، وحلقة `while`، وتعليمات `break` و`continue` و`pass`، والدلالة الحقيقية لجملة `else` بعد الحلقات.",
+    summaryEn:
+      "Writing Pythonic control flow in Python 3.12: `if/elif/else`, conditional expressions, structural pattern matching with `match/case` (PEP 634 guards, OR/sequence/mapping patterns, capture-name pitfall), `for` over iterables, `range()`, `enumerate()`, `zip(..., strict=True)`, `while`, `break`/`continue`/`pass`, and the loop `else` ('no-break') clause.",
+    duration: "55 دقيقة",
+    source: "https://docs.python.org/3.12/tutorial/controlflow.html",
+    prerequisitesAr: [
+      "الدرس السابق: الأنواع الأساسية، قواعد الصدق (Truthiness)، والمعاملات المنطقية.",
+      "فهم مفهوم القوائم (Lists) والصفوف (Tuples) والقواميس (Dicts) بشكل أولي.",
+    ],
+    prerequisitesEn: [
+      "Previous lesson: core types, truthiness, and logical operators.",
+      "Introductory familiarity with lists, tuples, and dictionaries.",
+    ],
+    objectivesAr: [
+      "كتابة تفرّعات واضحة باستخدام `if/elif/else` والتعبير الشرطي الثلاثي دون تعقيد متداخل.",
+      "تطبيق مطابقة الأنماط الهيكلية `match/case` (بما فيها الحراس `if` وأنماط التسلسلات والقواميس) مع تفادي فخ التقاط المتغيرات.",
+      "استخدام `for` مع `range()` و`enumerate()` و`zip(..., strict=True)` بأسلوب Pythonic بدل الفهارس اليدوية.",
+      "التحكم بالحلقات عبر `break` و`continue` و`pass` وشرح معنى جملة `else` المرفقة بالحلقة (لم يُنفَّذ `break`).",
+    ],
+    objectivesEn: [
+      "Write flat, readable branches with `if/elif/else` and ternary conditional expressions.",
+      "Apply structural pattern matching via `match/case` (guards, sequence/mapping patterns) while avoiding the capture-variable pitfall.",
+      "Iterate idiomatically with `for`, `range()`, `enumerate()`, and `zip(..., strict=True)` instead of manual index counters.",
+      "Control loops using `break`, `continue`, `pass`, and the loop `else` ('no-break') clause.",
+    ],
+    explanationAr: [],
+    explanationEn: [],
+    sections: [
+      {
+        title: {
+          ar: "عبارات `if/elif/else` والتعبير الشرطي المختصر",
+          en: "`if/elif/else` statements and conditional expressions",
+        },
+        paragraphs: {
+          ar: [
+            "تُقيَّم سلسلة **`if / elif / else`** من الأعلى إلى الأسفل وتنفّذ **أوّل فرع صادق فقط** ثم تتخطى الباقي. في الدوال، يُنصح بنمط **العودة المبكرة (Guard Clauses)** لتقليل تداخل المسافات البادئة وجعل المسار الأساسي واضحًا للقارئ.",
+            "لاختيار قيمة واحدة من شرط بسيط، توفّر Python **التعبير الشرطي (Conditional Expression)**: **`a if condition else b`**. لاحظ ترتيبها القريب من اللغة الطبيعية، ولا تُسرف في تداخل تعبيرين شرطيين في سطر واحد حتى لا يضعف الوضوح.",
+          ],
+          en: [
+            "An **`if / elif / else`** chain evaluates conditions top-to-bottom, executing **only the first truthy branch**. Inside functions, prefer **guard clauses** (early `return`) to keep nesting shallow and the main path easy to read.",
+            "For selecting between two values inline, Python provides the **conditional expression**: **`a if condition else b`**. Avoid nesting multiple conditional expressions on a single line — fall back to a regular `if/elif/else` block whenever readability drops.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: `def grade_label(score: int) -> str:
+    """Map a 0-100 score to a concise letter grade."""
+    if not (0 <= score <= 100):
+        raise ValueError("Score must be between 0 and 100.")
+    if score >= 90:
+        return "A"
+    elif score >= 80:
+        return "B"
+    elif score >= 70:
+        return "C"
+    return "D"
+
+
+status = "Pass" if 85 >= 70 else "Review"
+print(grade_label(92), status)`,
+          explanation: {
+            ar: "تحقّق `not (0 <= score <= 100)` يعالج الإدخال الخاطئ مبكرًا (Guard Clause)، والتعبير الثلاثي يحدّد `status` في سطر واحد مقروء.",
+            en: "The guard clause rejects out-of-range scores up front, and the conditional expression picks `status` cleanly inline.",
+          },
+          expectedOutput: `A Pass`,
+        },
+      },
+      {
+        title: {
+          ar: "مطابقة الأنماط الهيكلية `match/case` (PEP 634)",
+          en: "Structural pattern matching with `match/case` (PEP 634)",
+        },
+        paragraphs: {
+          ar: [
+            "أضافت Python 3.10 عبارة **`match/case`**، وهي ليست مجرّد `switch` تقليدية بل **مطابقة أنماط هيكلية (Structural Pattern Matching)**: تفحص شكل البيانات (قائمة، قاموس، كائن، صف) وتفكّك قيمها إلى متغيرات في آنٍ واحد. يدعم كل `case` نمط البديل **`|`** (OR)، وحارسًا شرطيًا إضافيًا **`if ...`** (Guard)، وحرف البدل **`_`** لمطابقة أي حالة متبقية.",
+            "**انتبه لفخ مهم:** الاسم المجرّد داخل `case` (مثل `case target:`) يعمل كـ **نمط التقاط (Capture Pattern)** يقبل أي قيمة ويُسندها إلى متغير محلي، **ولا يقارن** بقيمة متغير موجود مسبقًا! لمقارنة قيمة ثابتة، استخدم اسمًا منقوطًا (مثل `Status.OK` أو `Color.RED`).",
+          ],
+          en: [
+            "Introduced in Python 3.10, **`match/case`** is far more powerful than a C-style `switch`: it performs **structural pattern matching**, checking the shape of sequences, mappings, tuples, and objects while unpacking their fields directly. Cases support **`|`** OR-patterns, conditional **guards** (`if ...`), and the wildcard **`_`** catch-all.",
+            "**Important pitfall:** a bare variable name in a `case` (like `case expected:`) is a **capture pattern** — it matches *anything* and binds it to `expected`, rather than comparing against an existing variable! To match a constant value, use a dotted attribute lookup (like `HTTPStatus.OK` or an `Enum` member).",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: `def handle_event(event: dict[str, object]) -> str:
+    """Dispatch structured API-like events using match/case."""
+    match event:
+        case {"type": "login", "user": str(name)}:
+            return f"User logged in: {name}"
+        case {"type": "purchase", "amount": amount} if isinstance(amount, (int, float)) and amount > 0:
+            return f"Charged \${amount:.2f}"
+        case {"type": "logout" | "timeout"}:
+            return "Session ended"
+        case _:
+            return "Ignored unknown event"
+
+
+print(handle_event({"type": "login", "user": "Sami"}))
+print(handle_event({"type": "purchase", "amount": 49.5}))
+print(handle_event({"type": "timeout"}))`,
+          explanation: {
+            ar: "تحقّق الأنماط من بنية القاموس ونوع `user` وقيمة `amount` عبر الحارس `if` في صيغة تصريحية واضحة تمامًا.",
+            en: "Each `case` matches the dictionary structure, checks types (`str(name)`), or applies an `if` guard cleanly without nested lookups.",
+          },
+          expectedOutput: `User logged in: Sami
+Charged $49.50
+Session ended`,
+        },
+      },
+      {
+        title: {
+          ar: "حلقات `for` عبر الكائنات القابلة للتكرار و`range()` و`enumerate()` و`zip()`",
+          en: "`for` over iterables with `range()`, `enumerate()`, and `zip()`",
+        },
+        paragraphs: {
+          ar: [
+            "لا تُشبه حلقة **`for`** في Python حلقة `for (i = 0; i < n; i++)` التقليدية؛ بل تمرّ مباشرةً عبر عناصر أي **كائن قابل للتكرار (Iterable)** مثل قائمة أو نص أو قاموس أو ملف. تجنّب كتابة `for i in range(len(items)):` متى أمكنك التكرار مباشرةً أو استخدام الأدوات القياسية.",
+            "للتكرار العددي، تُنتج **`range(start, stop, step)`** كائنًا كسولًا (Lazy) لا يحجز قائمة كاملة في الذاكرة (الحد الأعلى `stop` **غير مُضمَّن**). وعند الحاجة للفهرس مع العنصر استخدم **`enumerate(items, start=1)`**. أمّا للمرور بالتوازي على أكثر من تسلسل، فاستخدم **`zip(a, b, strict=True)`** (المضافة في Python 3.10) التي ترفع `ValueError` بدل بتر العناصر الصامت إذا اختلفت الأطوال.",
+          ],
+          en: [
+            "Python's **`for`** loop iterates directly over elements of any **iterable** (lists, strings, dicts, generators, files). Prefer direct iteration over `for i in range(len(items)):` for clearer, safer code.",
+            "**`range(start, stop, step)`** generates numbers lazily without allocating a list in memory (`stop` is **exclusive**). Use **`enumerate(items, start=1)`** whenever you need both index and value. When iterating multiple sequences in parallel, pass **`strict=True`** to **`zip(a, b, strict=True)`** so mismatched lengths raise `ValueError` instead of silently truncating.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: `students = ["Amina", "Youssef", "Lina"]
+scores = [95, 88, 91]
+
+# Idiomatic paired iteration with strict length checking
+for rank, (name, score) in enumerate(zip(students, scores, strict=True), start=1):
+    print(f"{rank}. {name}: {score}")
+
+# Lazy range with step (stop is exclusive)
+evens = list(range(0, 10, 2))
+print("Evens:", evens)`,
+          explanation: {
+            ar: "الجمع بين `enumerate(..., start=1)` و`zip(..., strict=True)` يلغي الحاجة لمتغيرات فهرسة يدوية ويحمي من اختلاف أطوال القوائم.",
+            en: "Combining `enumerate(..., start=1)` with `zip(..., strict=True)` removes manual index counters and catches mismatched list lengths immediately.",
+          },
+          expectedOutput: `1. Amina: 95
+2. Youssef: 88
+3. Lina: 91
+Evens: [0, 2, 4, 6, 8]`,
+        },
+      },
+      {
+        title: {
+          ar: "حلقة `while`، وتعليمات `break` و`continue` و`pass`، وجملة `else` للحلقات",
+          en: "`while`, `break`/`continue`/`pass`, and the loop `else` clause",
+        },
+        paragraphs: {
+          ar: [
+            "استخدم **`while`** عندما لا يكون عدد التكرارات معروفًا مسبقًا ويعتمد على شرط ديناميكي (مع التأكد من تحديث حالة الشرط لتجنّب الحلقات اللانهائية). داخل أي حلقة: توقف **`break`** الحلقة فورًا، وتنتقل **`continue`** مباشرةً إلى الدورة التالية، أما **`pass`** فتعليمة فارغة لا تفعل شيئًا (تُستخدم كعنصر نائب نحوي).",
+            "توفّر Python ميزة فريدة يُساء فهمها كثيرًا: **جملة `else` بعد `for` أو `while`**. تُنفَّذ كتلة `else` **فقط إذا انتهت الحلقة طبيعيًا دون أن تُقطع عبر `break`** (أي يمكنك قراءتها ذهنيًا كـ *«إن لم نكسر الحلقة» / no-break*). وهذا يجعلها أنيقة جدًا لحالات البحث عن عنصر.",
+          ],
+          en: [
+            "Use **`while`** when the number of iterations isn't known up front and depends on a changing condition (always guarantee progress toward termination). Inside any loop, **`break`** exits immediately, **`continue`** skips to the next iteration, and **`pass`** is a syntactic no-op placeholder.",
+            "Python also supports a distinctive **`else` clause on `for` and `while` loops**. It runs **only if the loop finishes normally without hitting `break`** (mentally read it as *'no-break'*). That makes search loops clean without needing an extra `found = False` flag.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: `def find_first_even(numbers: list[int]) -> int | None:
+    """Return the first even number, or None if none exists."""
+    for num in numbers:
+        if num % 2 != 0:
+            continue
+        print(f"Found even: {num}")
+        return num
+    return None
+
+
+# Loop else clause: executes only when 'break' is NEVER hit
+def is_prime(n: int) -> bool:
+    if n < 2:
+        return False
+    for divisor in range(2, int(n ** 0.5) + 1):
+        if n % divisor == 0:
+            break
+    else:
+        return True  # No divisor broke the loop -> prime!
+    return False
+
+
+print(find_first_even([1, 3, 5, 8, 9]))
+print(is_prime(13), is_prime(15))`,
+          explanation: {
+            ar: "في `is_prime(13)` لم يتحقق `n % divisor == 0` لذا لم يُنفَّذ `break`، فدخل التنفيذ كتلة `else` وأعاد `True`.",
+            en: "In `is_prime(13)`, no divisor triggers `break`, so control flows into the loop's `else` block and returns `True`.",
+          },
+          expectedOutput: `Found even: 8
+8
+True False`,
+        },
+        table: {
+          title: {
+            ar: "مقارنة أدوات التحكم داخل الحلقات",
+            en: "Summary of loop control statements",
+          },
+          headers: {
+            ar: ["التعليمة", "التأثير", "هل تُنفَّذ `else` للحلقة؟"],
+            en: ["Statement", "Effect", "Does loop `else` run?"],
+          },
+          rows: [
+            {
+              cellsAr: [
+                "انتهاء طبيعي",
+                "استنفاد جميع العناصر أو زوال شرط `while`",
+                "نعم",
+              ],
+              cellsEn: [
+                "Normal exhaustion",
+                "All items visited or `while` becomes false",
+                "Yes",
+              ],
+            },
+            {
+              cellsAr: ["`break`", "إنهاء الحلقة فورًا", "لا"],
+              cellsEn: [
+                "`break`",
+                "Exits the innermost loop immediately",
+                "No",
+              ],
+            },
+            {
+              cellsAr: [
+                "`continue`",
+                "تخطي بقية الدورة الحالية والانتقال للتالية",
+                "نعم (إذا انتهت الحلقة بلا `break`)",
+              ],
+              cellsEn: [
+                "`continue`",
+                "Skips to the next iteration",
+                "Yes (if no `break` runs later)",
+              ],
+            },
+            {
+              cellsAr: [
+                "`pass`",
+                "لا شيء (عنصر نائب نحوي)",
+                "لا يؤثر على التدفق",
+              ],
+              cellsEn: ["`pass`", "No-op syntactic placeholder", "Unchanged"],
+            },
+          ],
+        },
+      },
+    ],
+    pitfalls: [
+      {
+        kind: "warning",
+        title: {
+          ar: "تعديل القائمة أثناء التكرار عليها مباشرةً",
+          en: "Mutating a list while iterating over it",
+        },
+        body: {
+          ar: "حذف عناصر من قائمة `items` داخل `for x in items:` يربك المؤشر الداخلي ويتخطّى عناصر! كرّر على نسخة `items.copy()` أو ابنِ قائمة جديدة عبر list comprehension.",
+          en: "Removing items from `items` inside `for x in items:` shifts indices and silently skips elements. Iterate over `items.copy()` or build a filtered list instead.",
+        },
+      },
+      {
+        kind: "warning",
+        title: {
+          ar: "استخدام متغير مجرّد في `case` ظنًا أنه مقارنة ثابت",
+          en: "Using a bare variable in `match/case` expecting equality comparison",
+        },
+        body: {
+          ar: "كتابة `EXPECTED = 200` ثم `case EXPECTED:` لا تقارن بـ `200`؛ بل تعيد إسناد أي قيمة إلى `EXPECTED` وتطابق كل شيء! استخدم `Enum` أو قيمة حرفية أو حارس `if x == EXPECTED`.",
+          en: "Writing `EXPECTED = 200` followed by `case EXPECTED:` does *not* compare against `200` — it matches anything and overwrites `EXPECTED`! Use a dotted `Enum` member, literal, or guard.",
+        },
+      },
+    ],
+    exercises: [
+      {
+        title: {
+          ar: "تمرين 1: محلّل أوامر مبسّط عبر `match/case`",
+          en: "Exercise 1: Mini command parser with `match/case`",
+        },
+        prompt: {
+          ar: 'اكتب دالة `parse_command(raw: str) -> str` تقسّم النص إلى كلمات (`raw.split()`) وتطابقه عبر `match/case`: أمر `["quit"]`، أو `["move", direction]` حيث `direction` ضمن الاتجاهات الأربعة (`north`, `south`, `east`, `west`)، أو أي أمر غير معروف.',
+          en: 'Write `parse_command(raw: str) -> str` that splits input (`raw.split()`) and dispatches it via `match/case`: `["quit"]`, `["move", direction]` where `direction` is one of `north`/`south`/`east`/`west`, and a fallback for unknown commands.',
+        },
+        hint: {
+          ar: 'استخدم نمط البديل `"north" | "south" | "east" | "west"` مع التقاط القيمة عبر `as direction`.',
+          en: 'Combine an OR pattern `"north" | "south" | "east" | "west"` with `as direction`.',
+        },
+        solution: {
+          language: "python",
+          code: `def parse_command(raw: str) -> str:
+    """Parse simple text commands using structural pattern matching."""
+    match raw.lower().split():
+        case ["quit" | "exit"]:
+            return "Goodbye!"
+        case ["move", ("north" | "south" | "east" | "west") as direction]:
+            return f"Moving {direction}."
+        case ["move", other]:
+            return f"Unknown direction: {other}"
+        case _:
+            return "Unrecognized command."
+
+
+print(parse_command("move north"))
+print(parse_command("move up"))
+print(parse_command("QUIT"))`,
+          explanation: {
+            ar: "يتيح `as direction` التحقّق من صحة الاتجاه والتقاطه في خطوة واحدة واضحة وقابلة للتوسيع.",
+            en: "The `as direction` pattern validates allowed directions and captures the matched string cleanly in one case.",
+          },
+        },
+      },
+    ],
+    takeawaysAr: [
+      "استخدم `if/elif/else` مع العودة المبكرة (Guard Clauses)، واحصر `a if cond else b` في الحالات البسيطة.",
+      "`match/case` يطابق بنية البيانات ويدعم الحراس `if`، وتذكّر أن الاسم المجرّد داخل `case` يلتقط القيمة ولا يقارنها.",
+      "فضّل `for` المباشر مع `enumerate()` و`zip(..., strict=True)` و`range()` الكسول على الفهارس اليدوية.",
+      "جملة `else` بعد `for`/`while` تُنفَّذ فقط إذا لم يُنفَّذ `break` داخل الحلقة.",
+    ],
+    takeawaysEn: [
+      "Use `if/elif/else` with early guard clauses, keeping `a if cond else b` for simple single-line selections.",
+      "`match/case` matches data structure and supports guards; remember bare names capture values instead of comparing them.",
+      "Prefer direct `for` iteration with `enumerate()`, `zip(..., strict=True)`, and lazy `range()` over manual index loops.",
+      "A loop's `else` clause runs only when the loop terminates naturally without executing `break`.",
+    ],
+    glossary: [
+      {
+        term: "Structural Pattern Matching",
+        definition: {
+          ar: "ميزة `match/case` (Python 3.10+) التي تفحص شكل البيانات وتستخرج قيمها بأسلوب تصريحي.",
+          en: "Python's `match/case` feature (3.10+) for matching the shape of data and binding extracted values declaratively.",
+        },
+      },
+      {
+        term: "Iterable",
+        definition: {
+          ar: "أي كائن يمكن المرور على عناصره في حلقة `for` مثل `list` و`str` و`dict` و`range`.",
+          en: "Any Python object capable of returning its members one at a time in a `for` loop (e.g., `list`, `str`, `dict`, `range`).",
+        },
+      },
+      {
+        term: "Guard Clause",
+        definition: {
+          ar: "شرط مبكر في بداية دالة يوقف التنفيذ أو يعود فورًا لتقليل تداخل `if/else`.",
+          en: "An early check that returns or raises immediately to keep the rest of a function flat and readable.",
+        },
+      },
+    ],
+    playgroundMode: "readonly",
+    code: `"""Control flow & structural pattern matching in Python 3.12."""
+
+
+def analyze_scores(names: list[str], scores: list[int]) -> None:
+    """Print ranked results and highlight whether all students passed."""
+    for rank, (name, score) in enumerate(zip(names, scores, strict=True), start=1):
+        match score:
+            case s if s >= 90:
+                tier = "Excellent"
+            case s if s >= 75:
+                tier = "Good"
+            case s if s >= 60:
+                tier = "Pass"
+            case _:
+                tier = "Needs Review"
+        print(f"{rank}. {name:<8} -> {score:>3} ({tier})")
+
+    # Loop else: check if any student scored below 60
+    for score in scores:
+        if score < 60:
+            print("Result: At least one student needs review.")
+            break
+    else:
+        print("Result: Every student passed!")
+
+
+analyze_scores(["Omar", "Huda", "Ziad"], [94, 78, 86])`,
+    quiz: [
+      {
+        questionAr:
+          "في Python، متى تُنفَّذ كتلة `else` المرفقة بحلقة `for` أو `while`؟",
+        questionEn:
+          "When does the `else` clause attached to a `for` or `while` loop execute?",
+        optionsAr: [
+          "دائمًا بعد انتهاء الحلقة بغض النظر عن `break`",
+          "فقط عندما تنقطع الحلقة باستخدام `break`",
+          "فقط إذا كانت الحلقة تحتوي على `continue`",
+          "فقط عندما تنتهي الحلقة طبيعيًا دون أن تُقطع عبر `break`",
+        ],
+        optionsEn: [
+          "Always after the loop finishes, whether or not `break` ran",
+          "Only when the loop is exited early via `break`",
+          "Only if `continue` was executed at least once",
+          "Only when the loop completes normally without encountering `break`",
+        ],
+        answer: 3,
+        explanationAr:
+          "كتلة `else` للحلقات تعني «لم يُنفَّذ `break`»، وهي مفيدة جدًا عند البحث عن عنصر دون الحاجة لمتغير منطقي إضافي.",
+        explanationEn:
+          "A loop `else` clause means 'no break occurred', making search loops clean without extra flag variables.",
+      },
+      {
+        questionAr:
+          "ماذا يفعل السطر `case status:` إذا كان `status = 200` معرَّفًا مسبقًا خارج جملة `match`؟",
+        questionEn:
+          "What does `case status:` do if `status = 200` was already defined before the `match` statement?",
+        optionsAr: [
+          "يقارن القيمة المطابَقة مع `200` فقط",
+          "يطابق أي قيمة ويعيد إسنادها للمتغير `status` (نمط التقاط)",
+          "يرفع خطأ `NameError` دائمًا",
+          "يتجاهل هذا الفرع وينتقل إلى `case _:`",
+        ],
+        optionsEn: [
+          "Compares the subject strictly against the value `200`",
+          "Matches *any* value and rebinds it to `status` (a capture pattern)",
+          "Always raises a `NameError`",
+          "Skips the branch and falls through to `case _:`",
+        ],
+        answer: 1,
+        explanationAr:
+          "في `match/case` يُعامَل أي اسم مجرّد كنمط التقاط يطابق أي قيمة. للمقارنة بثابت استخدم سمة منقوطة مثل `Enum` أو حارس `if`.",
+        explanationEn:
+          "In `match/case`, bare names act as capture patterns that match anything. Use a dotted `Enum` attribute or guard to compare constants.",
+      },
+      {
+        questionAr:
+          "ما الفائدة العملية من تمرير `strict=True` إلى دالة `zip(a, b, strict=True)`؟",
+        questionEn:
+          "What is the practical benefit of passing `strict=True` to `zip(a, b, strict=True)`?",
+        optionsAr: [
+          "فرز عناصر القائمتَين أبجديًا قبل الدمج",
+          "تسريع التنفيذ عن طريق إلغاء فحص الأنواع",
+          "رفع `ValueError` إذا اختلف طول التسلسلَين بدل بتر العناصر بصمت",
+          "إرجاع قائمة جاهزة بدل مكرّر كسول",
+        ],
+        optionsEn: [
+          "Sorting both sequences alphabetically before pairing them",
+          "Speeding up execution by skipping type checks",
+          "Raising `ValueError` on mismatched lengths instead of silently truncating",
+          "Returning an eager `list` instead of a lazy iterator",
+        ],
+        answer: 2,
+        explanationAr:
+          "بشكل افتراضي تتوقف `zip` عند أقصر تسلسل دون تحذير؛ إضافة `strict=True` تكشف عدم تطابق الأطوال فورًا.",
+        explanationEn:
+          "By default `zip` stops at the shortest iterable silently; `strict=True` catches length mismatches immediately with a `ValueError`.",
+      },
+      {
+        questionAr: "ما العناصر التي تُنتجها `list(range(2, 9, 3))`؟",
+        questionEn: "What does `list(range(2, 9, 3))` produce?",
+        optionsAr: [
+          "`[2, 5, 8]`",
+          "`[2, 5, 8, 9]`",
+          "`[2, 4, 6, 8]`",
+          "`[0, 3, 6]`",
+        ],
+        optionsEn: [
+          "`[2, 5, 8]`",
+          "`[2, 5, 8, 9]`",
+          "`[2, 4, 6, 8]`",
+          "`[0, 3, 6]`",
+        ],
+        answer: 0,
+        explanationAr:
+          "تبدأ `range(2, 9, 3)` من `2` وتزيد بمقدار `3` وتتوقف قبل `9` لأن `stop` غير مضمَّن، فتنتج `[2, 5, 8]`.",
+        explanationEn:
+          "`range(2, 9, 3)` starts at `2`, steps by `3`, and stops before the exclusive upper bound `9`, yielding `[2, 5, 8]`.",
+      },
+    ],
+  },
+];

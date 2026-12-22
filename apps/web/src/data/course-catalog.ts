@@ -10,6 +10,7 @@ import { jsUnit4Lessons } from "@/data/courses/javascript/unit-4-async-capstone"
 import { reactUnit1Lessons } from "@/data/courses/react/unit-1-foundations";
 import { reactUnit2Lessons } from "@/data/courses/react/unit-2-hooks";
 import { reactUnit3Lessons } from "@/data/courses/react/unit-3-architecture-capstone";
+import { pythonUnit1Lessons } from "@/data/courses/python/unit-1-foundations";
 
 export type { Course, CourseLesson };
 
@@ -173,60 +174,19 @@ export const courseCatalog: Course[] = [
     languageLabel: "Python 3",
     titleAr: "Python للمبتدئين",
     titleEn: "Python fundamentals",
-    descriptionAr: "تعلم المتغيرات والهياكل والدوال ومكتبات Python.",
+    descriptionAr:
+      "أتقن Python 3.12+ من نموذج التنفيذ والأنواع والتحكم بالتدفّق إلى الدوال وهياكل البيانات (`list`/`tuple`/`dict`/`set`) ومشروع متتبّع المصاريف.",
     descriptionEn:
-      "Learn variables, structures, functions, and Python libraries.",
-    levelAr: "مبتدئ إلى متوسط",
-    levelEn: "Beginner to intermediate",
+      "Master Python 3.12+ from execution model, types, and control flow to functions, core data structures (`list`/`tuple`/`dict`/`set`), and a CLI project.",
+    levelAr: "مبتدئ إلى متقدم",
+    levelEn: "Beginner to advanced",
     roadmapAr: [
-      "Python syntax",
-      "أنواع البيانات",
-      "الدوال",
-      "الوحدات والمكتبات",
-      "مشروع عملي",
+      "نموذج التنفيذ والأنواع والتحكم بالتدفّق والدوال وهياكل البيانات",
     ],
     roadmapEn: [
-      "Python syntax",
-      "Data types",
-      "Functions",
-      "Modules and libraries",
-      "Practical project",
+      "Execution model, types, control flow, functions, and data structures",
     ],
-    lessons: [
-      {
-        slug: "python-basics",
-        titleAr: "أساسيات Python",
-        titleEn: "Python basics",
-        summaryAr: "كتابة أول برنامج والمتغيرات والجمل الشرطية.",
-        summaryEn: "Write your first program, variables, and conditions.",
-        duration: "20 دقيقة",
-        source: "https://docs.python.org/3/tutorial/",
-        explanationAr: [
-          "Python تعتمد `indentation` لتحديد كتل الدوال والجمل الشرطية والحلقات.",
-          "تستند المتغيرات إلى مراجع Objects، ولا يلزم إعلان النوع صراحةً.",
-          "أنواع القيم الأساسية تشمل `str` و`int` و`float` و`bool` و`list` و`dict`.",
-          "يُعرّف الشرط بـ`if` ويُكمل بـ`elif` و`else` مع شرط منطقي.",
-          "تُستورد المكتبات بـ`import` وتُستخدم الدوال والأنواع الموجودة في Module المحدد.",
-        ],
-        explanationEn: [
-          "Python uses indentation to define blocks for functions, conditions, and loops.",
-          "Variables reference objects, and explicit type declarations are normally unnecessary.",
-          "Core types include `str`, `int`, `float`, `bool`, `list`, and `dict`.",
-          "Conditions use `if`, `elif`, and `else` with Boolean expressions.",
-          "Use `import` to load modules and reuse their functions or types.",
-        ],
-        code: 'name = "سند"\nif name:\n    print(f"أهلاً {name}")',
-        quiz: [
-          {
-            questionAr: "ما الدالة لطباعة النص؟",
-            questionEn: "Which function prints text?",
-            optionsAr: ["echo()", "print()", "write()"],
-            optionsEn: ["echo()", "print()", "write()"],
-            answer: 1,
-          },
-        ],
-      },
-    ],
+    lessons: [...pythonUnit1Lessons],
   },
   {
     slug: "java",
