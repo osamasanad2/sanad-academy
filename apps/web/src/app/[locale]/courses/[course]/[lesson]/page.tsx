@@ -102,6 +102,10 @@ export default async function CourseLessonPage({ params }: CourseLessonProps) {
 
       <div className="lg:flex">
         <LessonSidebar
+          activeSections={(lesson.sections ?? []).map((sec, idx) => ({
+            id: `section-${idx + 1}`,
+            title: ar ? sec.title.ar : sec.title.en,
+          }))}
           activeSlug={lessonSlug}
           closeLabel={t("closeSidebar")}
           courseCode={course.code}
