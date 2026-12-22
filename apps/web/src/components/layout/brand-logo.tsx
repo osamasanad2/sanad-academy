@@ -13,7 +13,7 @@ export function BrandLogo({ compact = false, brand }: BrandLogoProps) {
         aria-hidden="true"
         className="size-16 shrink-0 object-contain"
         height={64}
-        src="/sanad-logo.png"
+        src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/sanad-logo.png`}
         width={64}
       />
       {!compact && (
