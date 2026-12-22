@@ -200,7 +200,7 @@ export function LessonSidebar({
 
   const sidebarContent = (
     <div className="flex h-full flex-col bg-surface">
-      {/* Top utility header (NetAcad-style: Knowledge Check / Progress + Refresh) */}
+      {/* Top utility header (progress summary and reset) */}
       <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-3">
         <div className="min-w-0">
           <p className="text-[0.65rem] font-bold uppercase tracking-wider text-success">
@@ -315,7 +315,7 @@ export function LessonSidebar({
         </label>
       </div>
 
-      {/* NetAcad-style module accordion list with per-module progress bars */}
+      {/* Module accordion list with per-module progress bars */}
       <nav
         aria-label={courseTitle}
         className="flex-1 divide-y divide-border overflow-y-auto"
@@ -386,7 +386,7 @@ export function LessonSidebar({
                   <ChevronBox expanded={isExpanded} />
                 </div>
 
-                {/* Thin Cisco-style progress bar + percentage */}
+                {/* Module progress bar + percentage */}
                 <div className="mt-2.5 flex items-center gap-2.5">
                   <div className="h-1 flex-1 overflow-hidden rounded-full bg-surface-strong">
                     <div
@@ -479,7 +479,7 @@ export function LessonSidebar({
                           </Link>
                         )}
 
-                        {/* Cisco-style vertical stepper / timeline for active lesson sections */}
+                        {/* Vertical timeline stepper for active lesson sections */}
                         {showSubSections && (
                           <ul className="border-s-[3px] border-success/25 bg-success/[0.05] py-2 pe-4 ps-6">
                             {activeSections.map((section, sectionIdx) => {
@@ -581,7 +581,7 @@ export function LessonSidebar({
           );
         })}
 
-        {/* Final Course Exam card row (matches Cisco's bottom exam item) */}
+        {/* Final Course Exam card row */}
         {hasModules && !normalizedSearch && (
           <Link
             className={
@@ -616,7 +616,7 @@ export function LessonSidebar({
 
   return (
     <>
-      {/* Mobile outline bar button (matches Cisco's compact mobile switcher) */}
+      {/* Mobile outline bar button */}
       <div className="flex items-center justify-between gap-3 border-b border-border bg-surface px-4 py-2.5 lg:hidden">
         <button
           aria-expanded={mobileOpen}
@@ -658,7 +658,7 @@ export function LessonSidebar({
         </div>
       )}
 
-      {/* Desktop persistent Cisco-style sidebar */}
+      {/* Desktop persistent course outline sidebar */}
       <aside
         className={
           collapsed
