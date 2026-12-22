@@ -241,7 +241,7 @@ function DashboardStatsAndCertificates({
               {earnedCertificates.map((cert) => (
                 <Link
                   className="block rounded-md border border-success/40 bg-surface p-3 hover:border-success"
-                  href={`/courses/${cert.slug}/final-exam`}
+                  href={`/courses/${cert.slug}/certificate`}
                   key={cert.slug}
                 >
                   <p className="font-mono text-xs font-bold text-success">
