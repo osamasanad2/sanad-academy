@@ -6,6 +6,7 @@ import { cssUnit4Lessons } from "@/data/courses/css/unit-4-modern-capstone";
 import { jsUnit1Lessons } from "@/data/courses/javascript/unit-1-foundations";
 import { jsUnit2Lessons } from "@/data/courses/javascript/unit-2-data-structures";
 import { jsUnit3Lessons } from "@/data/courses/javascript/unit-3-browser-security";
+import { jsUnit4Lessons } from "@/data/courses/javascript/unit-4-async-capstone";
 
 export type { Course, CourseLesson };
 
@@ -50,26 +51,29 @@ export const courseCatalog: Course[] = [
     titleAr: "تعلم JavaScript",
     titleEn: "Learn JavaScript",
     descriptionAr:
-      "أتقن لغة الويب من محرك التنفيذ والأنواع والدوال والإغلاقات والنماذج الأولية إلى المصفوفات والكائنات و`Map`/`Set` والمولّدات ومعالجة الأخطاء.",
+      "مسار جامعي شامل في JavaScript من محرك التنفيذ والأنواع والإغلاقات إلى هياكل البيانات وDOM والأمان والتزامن والأداء والمشروع الختامي.",
     descriptionEn:
-      "Master JavaScript from execution model, types, closures, and prototypes to arrays, objects, `Map`/`Set`, generators, immutability, and error handling.",
+      "Complete JavaScript textbook track: execution model, closures, data structures, DOM & security, async concurrency, ES modules, performance, and capstone.",
     levelAr: "مبتدئ إلى متقدم",
     levelEn: "Beginner to advanced",
     roadmapAr: [
-      "نموذج التنفيذ والأنواع والتحويل والعوامل",
-      "الدوال والنطاق والإغلاقات و`this`",
-      "النماذج الأولية والأصناف ومشروع الوحدة 1",
-      "المصفوفات والكائنات و`Map`/`Set` والمولّدات والأخطاء ومشروع الوحدة 2",
-      "DOM والأحداث والنماذج والتخزين و`fetch` وأمن الواجهة ومشروع الوحدة 3",
+      "الأساسيات ومحرك التنفيذ والدوال والإغلاقات والنماذج الأولية",
+      "المصفوفات والكائنات و`Map`/`Set` والمولّدات ومعالجة الأخطاء",
+      "DOM وتفويض الأحداث والنماذج والتخزين و`fetch` وأمن الواجهة",
+      "حلقة الأحداث والوعود و`async/await` ووحدات ES والأداء والمشروع الختامي",
     ],
     roadmapEn: [
-      "Execution model, types, coercion, and operators",
-      "Functions, scope, closures, and `this`",
-      "Prototypes, classes, and Unit 1 project",
-      "Arrays, objects, `Map`/`Set`, generators, errors, and Unit 2 project",
-      "DOM, events, forms, storage, `fetch`, security, and Unit 3 project",
+      "Execution model, types, closures, `this`, and prototypes",
+      "Arrays, objects, `Map`/`Set`, generators, and error handling",
+      "DOM, events, forms, storage, `fetch`, and frontend security",
+      "Event loop, Promises, `async/await`, ES modules, performance, and capstone",
     ],
-    lessons: [...jsUnit1Lessons, ...jsUnit2Lessons, ...jsUnit3Lessons],
+    lessons: [
+      ...jsUnit1Lessons,
+      ...jsUnit2Lessons,
+      ...jsUnit3Lessons,
+      ...jsUnit4Lessons,
+    ],
   },
   {
     slug: "react",

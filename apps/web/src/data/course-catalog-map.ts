@@ -49,7 +49,7 @@ export const courseCatalogMap: CourseDomain[] = [
         code: "JS",
         titleAr: "JavaScript",
         titleEn: "JavaScript",
-        status: "inProgress",
+        status: "available",
         href: "/courses/javascript",
       },
       {
