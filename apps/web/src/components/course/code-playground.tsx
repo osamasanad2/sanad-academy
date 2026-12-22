@@ -472,42 +472,96 @@ export function CodePlayground({
         : "HTML / CSS");
 
   if (mode === "readonly") {
-    const readonlyLines = Math.max(initialCode.split("\n").length, 1);
+    const draftLines = Math.max(code.split("\n").length, 1);
+    const heightClass = expanded ? "h-[30rem]" : "h-80";
+
+    function handleReadonlyKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
+      if (event.key !== "Tab") return;
+      event.preventDefault();
+      const target = event.currentTarget;
+      const start = target.selectionStart;
+      const end = target.selectionEnd;
+      const nextValue = `${code.slice(0, start)}  ${code.slice(end)}`;
+      setCode(nextValue);
+      requestAnimationFrame(() => {
+        target.selectionStart = start + 2;
+        target.selectionEnd = start + 2;
+      });
+    }
+
     return (
-      <div className="overflow-hidden rounded-md border border-border bg-surface">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3">
-          <span className="font-mono text-xs font-bold text-foreground">
-            {badge}
-          </span>
-          <button
-            className="rounded-md border border-border px-2.5 py-1.5 text-xs font-bold text-foreground-subtle hover:bg-surface-soft"
-            onClick={handleCopy}
-            type="button"
-          >
-            {copied ? copiedLabel : copyLabel}
-          </button>
+      <div
+        className={
+          expanded
+            ? "overflow-hidden rounded-md border-2 border-primary/40 bg-surface shadow-xl"
+            : "overflow-hidden rounded-md border border-border bg-surface"
+        }
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-surface-soft/50 px-3 py-2.5 sm:px-4">
+          <div className="flex items-center gap-2">
+            <span className="rounded-sm bg-primary-soft px-2 py-0.5 font-mono text-xs font-bold text-primary">
+              {badge}
+            </span>
+            <span className="text-[0.7rem] font-semibold text-muted">
+              {draftLines} {linesLabel}
+            </span>
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              className="rounded-md border border-border bg-background px-2.5 py-1.5 text-xs font-bold text-foreground-subtle hover:bg-surface-soft"
+              onClick={handleCopy}
+              type="button"
+            >
+              {copied ? copiedLabel : copyLabel}
+            </button>
+            <button
+              className="rounded-md border border-border bg-background px-2.5 py-1.5 text-xs font-bold text-foreground-subtle hover:bg-surface-soft"
+              onClick={() => setCode(initialCode)}
+              type="button"
+            >
+              {resetLabel}
+            </button>
+            <button
+              className="rounded-md border border-border bg-background px-2.5 py-1.5 text-xs font-bold text-foreground-subtle hover:bg-surface-soft"
+              onClick={() => setExpanded((current) => !current)}
+              type="button"
+            >
+              {expanded ? collapseLabel : expandLabel}
+            </button>
+          </div>
         </div>
         <div
-          className="grid grid-cols-[2.75rem_1fr] overflow-x-auto bg-[#0b1220] font-mono text-sm leading-7"
+          className={`grid ${heightClass} grid-cols-[2.75rem_1fr] bg-[#0b1220] font-mono text-sm leading-7`}
           dir="ltr"
         >
           <div
             aria-hidden="true"
-            className="select-none border-e border-white/10 px-2 py-4 text-end text-xs leading-7 text-[#64748b]"
+            className="select-none overflow-hidden border-e border-white/10 px-2 py-4 text-end text-xs leading-7 text-[#64748b]"
           >
-            {Array.from({ length: readonlyLines }, (_, index) => (
+            {Array.from({ length: draftLines }, (_, index) => (
               <div key={index}>{index + 1}</div>
             ))}
           </div>
-          <pre className="overflow-x-auto p-4 text-[#e8eef8]">
-            <code>{initialCode}</code>
-          </pre>
+          <textarea
+            aria-label={editorAriaLabel ?? `${badge} editor`}
+            className="h-full w-full resize-none bg-transparent p-4 font-mono text-sm leading-7 text-[#e8eef8] outline-none"
+            onChange={(event) => setCode(event.target.value)}
+            onKeyDown={handleReadonlyKeyDown}
+            spellCheck={false}
+            value={code}
+          />
         </div>
-        {readonlyNotice && (
-          <p className="border-t border-border bg-surface-soft px-4 py-3 text-xs leading-6 text-foreground-subtle">
-            {readonlyNotice}
-          </p>
-        )}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-surface-soft px-4 py-2.5 text-xs leading-6 text-foreground-subtle">
+          <span>
+            {readonlyNotice ??
+              (locale === "ar"
+                ? "محرر تفاعلي جاهز للتعديل والنسخ — لتنفيذ شيفرات هذه اللغة شغّلها محليًا في بيئتها الرسمية."
+                : "Interactive scratchpad ready to edit and copy — run this language locally in its official runtime.")}
+          </span>
+          <span className="font-mono text-[0.65rem] text-muted">
+            {shortcutsHint}
+          </span>
+        </div>
       </div>
     );
   }
