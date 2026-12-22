@@ -72,7 +72,7 @@ export const courseCatalogMap: CourseDomain[] = [
         code: "Ng",
         titleAr: "Angular",
         titleEn: "Angular",
-        status: "inProgress",
+        status: "available",
         href: "/courses/angular",
       },
       {

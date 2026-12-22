@@ -15,6 +15,7 @@ import { pythonUnit2Lessons } from "@/data/courses/python/unit-2-oop-stdlib";
 import { pythonUnit3Lessons } from "@/data/courses/python/unit-3-advanced-capstone";
 import { angularUnit1Lessons } from "@/data/courses/angular/unit-1-foundations";
 import { angularUnit2Lessons } from "@/data/courses/angular/unit-2-di-forms-http";
+import { angularUnit3Lessons } from "@/data/courses/angular/unit-3-architecture-capstone";
 
 export type { Course, CourseLesson };
 
@@ -116,20 +117,26 @@ export const courseCatalog: Course[] = [
     titleAr: "Angular للمؤسسات",
     titleEn: "Angular for applications",
     descriptionAr:
-      "أتقن Angular 19 من TypeScript والمكوّنات المستقلة وSignals إلى حقن التبعيات (DI) والنماذج التفاعلية والتوجيه وRxJS و`HttpClient`.",
+      "مسار جامعي شامل في Angular 19 من TypeScript والمكوّنات المستقلة وSignals إلى DI والنماذج التفاعلية والتوجيه وRxJS و`@defer` وSSR والاختبار والأمان والمشروع الختامي.",
     descriptionEn:
-      "Master Angular 19 from TypeScript, standalone components, and Signals to DI, Reactive Forms, routing, RxJS interop, and `HttpClient`.",
+      "Complete Angular 19 textbook track: TypeScript, standalone components, Signals, DI, Reactive Forms, routing, RxJS, `@defer`, SSR, testing, security, and capstone.",
     levelAr: "متوسط إلى متقدم",
     levelEn: "Intermediate to advanced",
     roadmapAr: [
       "TypeScript والمكوّنات المستقلة وControl Flow وSignals",
       "الخدمات وDI وReactive Forms والتوجيه وRxJS و`HttpClient`",
+      "الأداء و`@defer` وSSR والاختبار والأمان ومعمارية التطبيق والمشروع الختامي",
     ],
     roadmapEn: [
       "TypeScript, standalone components, control flow, and Signals",
       "Services & DI, Reactive Forms, routing, RxJS interop, and `HttpClient`",
+      "Performance, `@defer`, SSR, testing, security, architecture, and capstone",
     ],
-    lessons: [...angularUnit1Lessons, ...angularUnit2Lessons],
+    lessons: [
+      ...angularUnit1Lessons,
+      ...angularUnit2Lessons,
+      ...angularUnit3Lessons,
+    ],
   },
   {
     slug: "python",
