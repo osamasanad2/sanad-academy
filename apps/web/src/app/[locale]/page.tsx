@@ -1,11 +1,30 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
+import { buttonClassName } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
+import { courseCatalog } from "@/data/course-catalog";
+import { courseCatalogMap } from "@/data/course-catalog-map";
+import { htmlLessons } from "@/data/html-course";
 
 export default async function FoundationPreviewPage() {
   const t = await getTranslations("HomePage");
+
+  // Stats are computed from published data so the homepage never overstates
+  // what the platform currently offers.
+  const mapCourses = courseCatalogMap.flatMap((domain) => domain.courses);
+  const publishedLessons =
+    htmlLessons.length +
+    courseCatalog.reduce((total, course) => total + course.lessons.length, 0);
+  const stats = [
+    [t("statDomains"), courseCatalogMap.length],
+    [t("statCourses"), mapCourses.length],
+    [t("statLessons"), publishedLessons],
+    [
+      t("statAvailable"),
+      mapCourses.filter((course) => course.status === "available").length,
+    ],
+  ] as const;
 
   return (
     <div className="overflow-hidden">
@@ -23,11 +42,14 @@ export default async function FoundationPreviewPage() {
               {t("description")}
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href="/courses">
-                <Button variant="primary">{t("primaryAction")}</Button>
+              <Link className={buttonClassName("primary")} href="/courses/html">
+                {t("primaryAction")}
               </Link>
-              <Link href="/tracks">
-                <Button variant="secondary">{t("secondaryAction")}</Button>
+              <Link
+                className={buttonClassName("secondary")}
+                href="/courses#course-catalog"
+              >
+                {t("secondaryAction")}
               </Link>
             </div>
             <div className="mt-10 flex flex-wrap gap-x-8 gap-y-4 text-sm text-muted">
@@ -82,12 +104,7 @@ export default async function FoundationPreviewPage() {
       <section className="border-b border-border bg-surface py-10">
         <Container>
           <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
-            {[
-              [t("statCourses"), "50+"],
-              [t("statChallenges"), "260+"],
-              [t("statLearners"), "10K+"],
-              [t("statCertificates"), "870+"],
-            ].map(([label, value]) => (
+            {stats.map(([label, value]) => (
               <div className="text-center" key={label}>
                 <p
                   className="text-2xl font-black text-foreground sm:text-3xl"
