@@ -22,6 +22,9 @@ import { pythonUnit3Lessons } from "@/data/courses/python/unit-3-advanced-capsto
 import { angularUnit1Lessons } from "@/data/courses/angular/unit-1-foundations";
 import { angularUnit2Lessons } from "@/data/courses/angular/unit-2-di-forms-http";
 import { angularUnit3Lessons } from "@/data/courses/angular/unit-3-architecture-capstone";
+import { javaUnit1Lessons } from "@/data/courses/java/unit-1-foundations";
+import { javaUnit2Lessons } from "@/data/courses/java/unit-2-core-apis";
+import { javaUnit3Lessons } from "@/data/courses/java/unit-3-advanced-capstone";
 
 /** Minimum percentage required to pass any module exam or final course exam. */
 export const PASS_SCORE_THRESHOLD = 60;
@@ -276,6 +279,41 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "`@defer`, SSR, testing, a11y, security, state architecture, and capstone.",
       lessonSlugs: angularUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  java: [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr: "الأساسيات وJVM والبرمجة الكائنية الحديثة",
+      titleEn: "JVM Foundations, Control Flow & Modern OOP",
+      descriptionAr:
+        "بنية JVM، الأنواع، `switch` ومطابقة الأنماط، النصوص، التغليف، الأنواع المختومة، السجلات، والاستثناءات.",
+      descriptionEn:
+        "JVM internals, types, pattern `switch`, strings, encapsulation, sealed types, records, and exceptions.",
+      lessonSlugs: javaUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr: "المجموعات وGenerics وStreams والواجهات الأساسية",
+      titleEn: "Collections, Generics, Streams & Core APIs",
+      descriptionAr:
+        "إطار عمل المجموعات، `Generics` وPECS، `Lambdas`، `Streams`، `Optional`، `NIO.2` وأمن الملفات، و`java.time`.",
+      descriptionEn:
+        "Collections, Generics & PECS, lambdas, Streams, `Optional`, NIO.2 file security, and `java.time`.",
+      lessonSlugs: javaUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr: "التزامن والخيوط الافتراضية وJVM والأمن والمشروع الختامي",
+      titleEn: "Concurrency, Virtual Threads, JVM, Security & Capstone",
+      descriptionAr:
+        "الأقفال و`CompletableFuture`، الخيوط الافتراضية، GC، `HttpClient`، `JDBC` الآمن، `JUnit 5`، والمشروع الختامي.",
+      descriptionEn:
+        "Locks, `CompletableFuture`, virtual threads, GC, `HttpClient`, secure JDBC, JUnit 5, and capstone.",
+      lessonSlugs: javaUnit3Lessons.map((l) => l.slug),
     },
   ],
 };
