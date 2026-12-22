@@ -1,0 +1,365 @@
+import type { LessonQuizQuestion } from "@/data/course-types";
+import { courseCatalog } from "@/data/course-catalog";
+import { htmlLessons } from "@/data/html-course";
+import { htmlUnit1Lessons } from "@/data/courses/html/unit-1-foundations";
+import { htmlUnit2Lessons } from "@/data/courses/html/unit-2-structure-media";
+import { htmlUnit3Lessons } from "@/data/courses/html/unit-3-advanced-projects";
+import { htmlUnit4Lessons } from "@/data/courses/html/unit-4-mastery-capstone";
+import { cssUnit1Lessons } from "@/data/courses/css/unit-1-foundations";
+import { cssUnit2Lessons } from "@/data/courses/css/unit-2-cascade-sizing";
+import { cssUnit3Lessons } from "@/data/courses/css/unit-3-architecture-layout";
+import { cssUnit4Lessons } from "@/data/courses/css/unit-4-modern-capstone";
+import { jsUnit1Lessons } from "@/data/courses/javascript/unit-1-foundations";
+import { jsUnit2Lessons } from "@/data/courses/javascript/unit-2-data-structures";
+import { jsUnit3Lessons } from "@/data/courses/javascript/unit-3-browser-security";
+import { jsUnit4Lessons } from "@/data/courses/javascript/unit-4-async-capstone";
+import { reactUnit1Lessons } from "@/data/courses/react/unit-1-foundations";
+import { reactUnit2Lessons } from "@/data/courses/react/unit-2-hooks";
+import { reactUnit3Lessons } from "@/data/courses/react/unit-3-architecture-capstone";
+
+/** Minimum percentage required to pass any module exam or final course exam. */
+export const PASS_SCORE_THRESHOLD = 60;
+
+export type CourseModule = {
+  id: string;
+  order: number;
+  titleAr: string;
+  titleEn: string;
+  descriptionAr: string;
+  descriptionEn: string;
+  lessonSlugs: string[];
+};
+
+export type CourseLessonSummary = {
+  slug: string;
+  titleAr: string;
+  titleEn: string;
+  duration: string;
+  quiz: LessonQuizQuestion[];
+};
+
+const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
+  html: [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr: "أساسيات HTML وبنية المستند",
+      titleEn: "HTML Fundamentals & Document Structure",
+      descriptionAr:
+        "بنية الصفحة، البيانات الوصفية، العناوين، الروابط، والقوائم.",
+      descriptionEn: "Syntax, metadata, headings, links, and lists.",
+      lessonSlugs: htmlUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr: "الوسائط والجداول والدلالة",
+      titleEn: "Media, Tables & Semantic HTML",
+      descriptionAr:
+        "الصور المتجاوبة، الصوت والفيديو، الجداول المتاحة، والوسوم الدلالية.",
+      descriptionEn:
+        "Responsive images, audio/video, accessible tables, and semantics.",
+      lessonSlugs: htmlUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr: "النماذج المتقدمة والتفاعل والمشاريع",
+      titleEn: "Advanced Forms, Interaction & Projects",
+      descriptionAr: "التحقق من النماذج، الحوارات، وإتاحة عناصر التحكم.",
+      descriptionEn:
+        "Form validation, dialogs, and accessible interactive controls.",
+      lessonSlugs: htmlUnit3Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-4",
+      order: 4,
+      titleAr: "الإتقان والمشروع الختامي",
+      titleEn: "Mastery, Security & Capstone",
+      descriptionAr: "تحسين الأداء وSEO والأمن والمشروع الختامي الكامل.",
+      descriptionEn:
+        "Performance, SEO, security hygiene, and the final capstone.",
+      lessonSlugs: htmlUnit4Lessons.map((l) => l.slug),
+    },
+  ],
+  css: [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr: "أساسيات CSS والمحددات والصندوق",
+      titleEn: "CSS Fundamentals, Selectors & Box Model",
+      descriptionAr: "تركيب CSS، المحددات، الألوان، والخطوط، ونموذج الصندوق.",
+      descriptionEn: "Syntax, selectors, colors, typography, and box model.",
+      lessonSlugs: cssUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr: "التتالي والأحجام والخلفيات والجداول",
+      titleEn: "Cascade, Sizing, Backgrounds & Tables",
+      descriptionAr: "الأسبقية، الوحدات الحديثة، Flexbox، وCSS Grid.",
+      descriptionEn: "Specificity, modern units, Flexbox, and CSS Grid.",
+      lessonSlugs: cssUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr: "الطبقات والاتجاهات والطباعة والسمات",
+      titleEn: "Layers, Writing Modes, Typography & Themes",
+      descriptionAr:
+        "`@layer`، الخصائص المنطقية (RTL/LTR)، الدوال، والمتغيرات.",
+      descriptionEn:
+        "`@layer`, logical properties (RTL/LTR), functions, and custom properties.",
+      lessonSlugs: cssUnit3Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-4",
+      order: 4,
+      titleAr: "الحاويات والحركة والأداء والمشروع الختامي",
+      titleEn: "Containers, Motion, Performance & Capstone",
+      descriptionAr:
+        "`@container`، الحركة، التحويلات، إتاحة WCAG، والمشروع الختامي.",
+      descriptionEn:
+        "`@container`, animations, transforms, WCAG a11y, and capstone.",
+      lessonSlugs: cssUnit4Lessons.map((l) => l.slug),
+    },
+  ],
+  javascript: [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr: "نموذج التنفيذ والأنواع والدوال والإغلاقات",
+      titleEn: "Execution Model, Types, Functions & Closures",
+      descriptionAr:
+        "الأنواع، التحويل الضمني، العوامل، النطاق، `this`، والأصناف.",
+      descriptionEn:
+        "Types, coercion, operators, scope, closures, `this`, and classes.",
+      lessonSlugs: jsUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr: "هياكل البيانات والمولّدات ومعالجة الأخطاء",
+      titleEn: "Data Structures, Generators & Error Handling",
+      descriptionAr:
+        "المصفوفات، الدوال الوظيفية، الكائنات، `Map`/`Set`، والأخطاء.",
+      descriptionEn:
+        "Arrays, functional pipelines, objects, `Map`/`Set`, and errors.",
+      lessonSlugs: jsUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr: "المتصفح وDOM و`fetch` وأمن الواجهة",
+      titleEn: "Browser, DOM, `fetch` & Frontend Security",
+      descriptionAr: "شجرة DOM، تفويض الأحداث، النماذج، التخزين، وحماية XSS.",
+      descriptionEn:
+        "DOM traversal, event delegation, forms, storage, and XSS defense.",
+      lessonSlugs: jsUnit3Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-4",
+      order: 4,
+      titleAr: "التزامن ووحدات ES والأداء والمشروع الختامي",
+      titleEn: "Async, ES Modules, Performance & Capstone",
+      descriptionAr:
+        "حلقة الأحداث، الوعود، `async/await`، الاختبار، والمشروع الختامي.",
+      descriptionEn:
+        "Event loop, Promises, `async/await`, testing, and capstone.",
+      lessonSlugs: jsUnit4Lessons.map((l) => l.slug),
+    },
+  ],
+  react: [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr: "النموذج الذهني وJSX والحالة والنماذج",
+      titleEn: "Mental Model, JSX, State & Forms",
+      descriptionAr: "Fiber، المكوّنات وProps، المفاتيح، الأحداث، و`useState`.",
+      descriptionEn: "Fiber, components & props, keys, events, and `useState`.",
+      lessonSlugs: reactUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr: "الغوص العميق في Hooks وReact 19 Actions",
+      titleEn: "Hooks Deep Dive & React 19 Actions",
+      descriptionAr:
+        "`useEffect`، `useRef`، `useReducer`/`Context`، وخطافات Actions.",
+      descriptionEn:
+        "`useEffect`, `useRef`, `useReducer`/`Context`, and Action hooks.",
+      lessonSlugs: reactUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr: "المعمارية ومكوّنات الخادم والأداء والمشروع الختامي",
+      titleEn: "Architecture, Server Components, Performance & Capstone",
+      descriptionAr:
+        "RSC، `Suspense`، التوجيه، الاختبار، الأمان، والمشروع الختامي.",
+      descriptionEn:
+        "RSC, `Suspense`, routing, testing, security, and capstone.",
+      lessonSlugs: reactUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+};
+
+export function getCourseLessonsSummary(
+  courseSlug: string,
+): CourseLessonSummary[] {
+  if (courseSlug === "html") {
+    return htmlLessons.map((lesson) => ({
+      slug: lesson.slug,
+      titleAr: lesson.title.ar,
+      titleEn: lesson.title.en,
+      duration: lesson.duration,
+      quiz: lesson.quiz ?? [],
+    }));
+  }
+
+  const course = courseCatalog.find((item) => item.slug === courseSlug);
+  if (!course) return [];
+
+  return course.lessons.map((lesson) => ({
+    slug: lesson.slug,
+    titleAr: lesson.titleAr,
+    titleEn: lesson.titleEn,
+    duration: lesson.duration,
+    quiz: lesson.quiz,
+  }));
+}
+
+export function getCourseModules(courseSlug: string): CourseModule[] {
+  const predefined = MODULES_BY_COURSE[courseSlug];
+  if (predefined) return predefined;
+
+  const course = courseCatalog.find((item) => item.slug === courseSlug);
+  if (!course) return [];
+
+  return [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr: course.titleAr,
+      titleEn: course.titleEn,
+      descriptionAr: course.descriptionAr,
+      descriptionEn: course.descriptionEn,
+      lessonSlugs: course.lessons.map((lesson) => lesson.slug),
+    },
+  ];
+}
+
+export function getModuleForLesson(
+  courseSlug: string,
+  lessonSlug: string,
+): {
+  module: CourseModule;
+  moduleIndex: number;
+  lessonOrderInModule: number;
+} | null {
+  const modules = getCourseModules(courseSlug);
+  for (let i = 0; i < modules.length; i += 1) {
+    const mod = modules[i];
+    const idx = mod.lessonSlugs.indexOf(lessonSlug);
+    if (idx !== -1) {
+      return { module: mod, moduleIndex: i, lessonOrderInModule: idx + 1 };
+    }
+  }
+  return null;
+}
+
+/**
+ * Picks quiz questions in round-robin order across a set of lessons
+ * so every lesson in the module is fairly represented in the exam.
+ */
+function sampleRoundRobin(
+  lessons: CourseLessonSummary[],
+  maxQuestions: number,
+): LessonQuizQuestion[] {
+  const selected: LessonQuizQuestion[] = [];
+  const maxDepth = Math.max(0, ...lessons.map((l) => l.quiz.length));
+
+  for (
+    let depth = 0;
+    depth < maxDepth && selected.length < maxQuestions;
+    depth += 1
+  ) {
+    for (const lesson of lessons) {
+      const q = lesson.quiz[depth];
+      if (q) {
+        selected.push(q);
+        if (selected.length >= maxQuestions) break;
+      }
+    }
+  }
+
+  return selected;
+}
+
+export function buildModuleExamQuestions(
+  courseSlug: string,
+  moduleId: string,
+  maxQuestions = 12,
+): LessonQuizQuestion[] {
+  const modules = getCourseModules(courseSlug);
+  const mod = modules.find((item) => item.id === moduleId);
+  if (!mod) return [];
+
+  const allLessons = getCourseLessonsSummary(courseSlug);
+  const bySlug = new Map(allLessons.map((lesson) => [lesson.slug, lesson]));
+  const moduleLessons = mod.lessonSlugs
+    .map((slug) => bySlug.get(slug))
+    .filter((lesson): lesson is CourseLessonSummary => Boolean(lesson));
+
+  return sampleRoundRobin(moduleLessons, maxQuestions);
+}
+
+export function buildFinalExamQuestions(
+  courseSlug: string,
+  maxQuestions = 20,
+): LessonQuizQuestion[] {
+  const modules = getCourseModules(courseSlug);
+  const allLessons = getCourseLessonsSummary(courseSlug);
+  const bySlug = new Map(allLessons.map((lesson) => [lesson.slug, lesson]));
+
+  const perModuleTarget = Math.max(
+    1,
+    Math.ceil(maxQuestions / Math.max(1, modules.length)),
+  );
+  const pool: LessonQuizQuestion[] = [];
+
+  for (const mod of modules) {
+    const modLessons = mod.lessonSlugs
+      .map((slug) => bySlug.get(slug))
+      .filter((lesson): lesson is CourseLessonSummary => Boolean(lesson));
+    pool.push(...sampleRoundRobin(modLessons, perModuleTarget));
+  }
+
+  return pool.slice(0, maxQuestions);
+}
+
+export function getCourseMeta(courseSlug: string): {
+  slug: string;
+  code: string;
+  titleAr: string;
+  titleEn: string;
+} | null {
+  if (courseSlug === "html") {
+    return {
+      slug: "html",
+      code: "HTML",
+      titleAr: "تعلم HTML",
+      titleEn: "Learn HTML",
+    };
+  }
+
+  const course = courseCatalog.find((item) => item.slug === courseSlug);
+  if (!course) return null;
+
+  return {
+    slug: course.slug,
+    code: course.code,
+    titleAr: course.titleAr,
+    titleEn: course.titleEn,
+  };
+}
