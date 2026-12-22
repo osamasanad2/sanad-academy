@@ -19,6 +19,7 @@ import { angularUnit3Lessons } from "@/data/courses/angular/unit-3-architecture-
 import { javaUnit1Lessons } from "@/data/courses/java/unit-1-foundations";
 import { javaUnit2Lessons } from "@/data/courses/java/unit-2-core-apis";
 import { javaUnit3Lessons } from "@/data/courses/java/unit-3-advanced-capstone";
+import { tsUnit1Lessons } from "@/data/courses/typescript/unit-1-foundations";
 
 export type { Course, CourseLesson };
 
@@ -204,5 +205,34 @@ export const courseCatalog: Course[] = [
       "HttpClient, JDBC security, JUnit 5, and capstone",
     ],
     lessons: [...javaUnit1Lessons, ...javaUnit2Lessons, ...javaUnit3Lessons],
+  },
+  {
+    slug: "typescript",
+    code: "TS",
+    playgroundMode: "readonly",
+    languageLabel: "TypeScript",
+    titleAr: "TypeScript 5 للتطبيقات الحديثة",
+    titleEn: "TypeScript 5 for modern apps",
+    descriptionAr:
+      "مسار جامعي شامل في TypeScript 5 من `tsconfig.json` والأنواع الأساسية وتضييق النوع والواجهات والأصناف وGenerics إلى الأنواع الشرطية وUtility Types والمشروع الختامي.",
+    descriptionEn:
+      "A comprehensive university-level TypeScript 5 track from `tsconfig.json`, core types, narrowing, interfaces, classes, and generics to conditional types, utility types, and a capstone.",
+    levelAr: "مبتدئ إلى متقدم",
+    levelEn: "Beginner to advanced",
+    roadmapAr: [
+      "`tsconfig.json` والأنواع الأساسية و`unknown`",
+      "الاتحادات وتضييق النوع والواجهات",
+      "الدوال والأصناف وحقول `#private` وGenerics",
+      "الأنواع الشرطية وMapped وUtility Types (قريبًا)",
+      "الاختبارات والأمن وتصميم الأنظمة والمشروع الختامي (قريبًا)",
+    ],
+    roadmapEn: [
+      "`tsconfig.json`, primitives, and `unknown`",
+      "Unions, narrowing, and interfaces",
+      "Functions, classes, `#private` fields, and generics",
+      "Conditional, mapped, and utility types (coming soon)",
+      "Testing, security, architecture, and capstone (coming soon)",
+    ],
+    lessons: [...tsUnit1Lessons],
   },
 ];
