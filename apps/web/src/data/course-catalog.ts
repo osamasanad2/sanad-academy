@@ -16,6 +16,7 @@ import { pythonUnit3Lessons } from "@/data/courses/python/unit-3-advanced-capsto
 import { angularUnit1Lessons } from "@/data/courses/angular/unit-1-foundations";
 import { angularUnit2Lessons } from "@/data/courses/angular/unit-2-di-forms-http";
 import { angularUnit3Lessons } from "@/data/courses/angular/unit-3-architecture-capstone";
+import { javaUnit1Lessons } from "@/data/courses/java/unit-1-foundations";
 
 export type { Course, CourseLesson };
 
@@ -172,60 +173,30 @@ export const courseCatalog: Course[] = [
     code: "JAVA",
     playgroundMode: "readonly",
     languageLabel: "Java",
-    titleAr: "Java للمطورين",
-    titleEn: "Java development",
-    descriptionAr: "اتقن Type System والكائنات والمجموعات وواجهات Java.",
-    descriptionEn: "Master types, objects, collections, and Java APIs.",
-    levelAr: "مبتدئ إلى متوسط",
-    levelEn: "Beginner to intermediate",
+    titleAr: "Java 21 للأنظمة والتطبيقات",
+    titleEn: "Java 21 for systems & apps",
+    descriptionAr:
+      "مسار جامعي شامل في Java 21 LTS من بنية JVM والأنواع ومطابقة الأنماط والبرمجة الكائنية والسجلات إلى المجموعات وStreams والتزامن والاختبارات.",
+    descriptionEn:
+      "A comprehensive university-level Java 21 LTS track from JVM internals, types, pattern matching, OOP, and records to collections, streams, concurrency, and testing.",
+    levelAr: "مبتدئ إلى متقدم",
+    levelEn: "Beginner to advanced",
     roadmapAr: [
-      "Java syntax",
-      "الأنواع والمتغيرات",
-      "OOP",
-      "Collections",
-      "الاستثناءات والمشاريع",
+      "JVM والأنواع والتحكم في التدفق",
+      "الدوال والمصفوفات ونظام النصوص",
+      "البرمجة الكائنية والوراثة والأنواع المختومة",
+      "السجلات والتعدادات والاستثناءات",
+      "Collections وGenerics وStreams (قريبًا)",
+      "التزامن والاختبارات والمشروع الختامي (قريبًا)",
     ],
     roadmapEn: [
-      "Java syntax",
-      "Types and variables",
-      "OOP",
-      "Collections",
-      "Exceptions and projects",
+      "JVM, types, and control flow",
+      "Methods, arrays, and String internals",
+      "OOP, inheritance, and sealed types",
+      "Records, enums, and exceptions",
+      "Collections, Generics, and Streams (coming soon)",
+      "Concurrency, testing, and capstone (coming soon)",
     ],
-    lessons: [
-      {
-        slug: "java-basics",
-        titleAr: "أول برنامج Java",
-        titleEn: "First Java program",
-        summaryAr: "فهم Class وMethod وmain.",
-        summaryEn: "Understand classes, methods, and main.",
-        duration: "22 دقيقة",
-        source: "https://docs.oracle.com/javase/tutorial/java/",
-        explanationAr: [
-          "كل برنامج Java يبدأ بـ`Class` يحتوي method باسم `main` ويستقبل مصفوفة arguments.",
-          "تتحدد الأنواع صراحةً؛ وتشمل الأنواع البدائية `int` و`double` و`boolean` والكائنات مثل `String`.",
-          "تستخدم `System.out.println` لطباعة سطر، ويجب أن تتطابق الطريقة مع اسمها وSignature.",
-          "يدعم Java البرمجة الكائنية عبر Encapsulation وInheritance وPolymorphism وAbstraction.",
-          "تجمع واجهات Java الأساسية مثل Collections الكائنات وتوفر أنواعًا مثل `List` و`Set` و`Map`.",
-        ],
-        explanationEn: [
-          "A Java program starts with a class containing `main`, which receives a string array.",
-          "Types are explicit: primitives include `int`, `double`, and `boolean`, while `String` is an object.",
-          "`System.out.println` prints a line and must match the declared method signature.",
-          "Java supports encapsulation, inheritance, polymorphism, and abstraction.",
-          "Collections APIs provide types such as `List`, `Set`, and `Map`.",
-        ],
-        code: 'public class Hello {\n  public static void main(String[] args) {\n    System.out.println("أهلاً Java");\n  }\n}',
-        quiz: [
-          {
-            questionAr: "ما توقيع نقطة البداية?",
-            questionEn: "What is the entry method signature?",
-            optionsAr: ["start()", "main()", "run()"],
-            optionsEn: ["start()", "main()", "run()"],
-            answer: 1,
-          },
-        ],
-      },
-    ],
+    lessons: [...javaUnit1Lessons],
   },
 ];
