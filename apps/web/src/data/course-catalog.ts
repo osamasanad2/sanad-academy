@@ -8,6 +8,7 @@ import { jsUnit2Lessons } from "@/data/courses/javascript/unit-2-data-structures
 import { jsUnit3Lessons } from "@/data/courses/javascript/unit-3-browser-security";
 import { jsUnit4Lessons } from "@/data/courses/javascript/unit-4-async-capstone";
 import { reactUnit1Lessons } from "@/data/courses/react/unit-1-foundations";
+import { reactUnit2Lessons } from "@/data/courses/react/unit-2-hooks";
 
 export type { Course, CourseLesson };
 
@@ -84,20 +85,22 @@ export const courseCatalog: Course[] = [
     titleAr: "React للتطبيقات",
     titleEn: "React applications",
     descriptionAr:
-      "أتقن React 19 من النموذج الذهني وFiber وJSX إلى الحالة وعدم القابلية للتغيير والنماذج ومشروع Thinking in React.",
+      "أتقن React 19 من النموذج الذهني وFiber وJSX والحالة غير القابلة للتغيير إلى الـHooks وخطافات Actions (`useActionState` و`useOptimistic` و`use()`).",
     descriptionEn:
-      "Master React 19 from its mental model, Fiber, and JSX to immutable state, forms, and the Thinking in React project.",
+      "Master React 19 from its mental model, Fiber, JSX, and immutable state through Hooks deep dive and Actions (`useActionState`, `useOptimistic`, `use()`).",
     levelAr: "متوسط إلى متقدم",
     levelEn: "Intermediate to advanced",
     roadmapAr: [
       "النموذج الذهني وFiber وJSX وProps والقوائم والمفاتيح",
       "الأحداث و`useState` والنماذج ومشروع الوحدة 1",
+      "قواعد الـHooks و`useEffect` و`useRef` و`useReducer`/`useContext` وCustom Hooks وخطافات React 19",
     ],
     roadmapEn: [
       "Mental model, Fiber, JSX, props, lists, and keys",
       "Events, `useState`, forms, and Unit 1 project",
+      "Hooks rules, `useEffect`, `useRef`, `useReducer`/`useContext`, custom hooks, and React 19 Actions",
     ],
-    lessons: [...reactUnit1Lessons],
+    lessons: [...reactUnit1Lessons, ...reactUnit2Lessons],
   },
   {
     slug: "angular",
