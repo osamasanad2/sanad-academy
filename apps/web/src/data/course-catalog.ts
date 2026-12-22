@@ -5,6 +5,7 @@ import { cssUnit3Lessons } from "@/data/courses/css/unit-3-architecture-layout";
 import { cssUnit4Lessons } from "@/data/courses/css/unit-4-modern-capstone";
 import { jsUnit1Lessons } from "@/data/courses/javascript/unit-1-foundations";
 import { jsUnit2Lessons } from "@/data/courses/javascript/unit-2-data-structures";
+import { jsUnit3Lessons } from "@/data/courses/javascript/unit-3-browser-security";
 
 export type { Course, CourseLesson };
 
@@ -59,14 +60,16 @@ export const courseCatalog: Course[] = [
       "الدوال والنطاق والإغلاقات و`this`",
       "النماذج الأولية والأصناف ومشروع الوحدة 1",
       "المصفوفات والكائنات و`Map`/`Set` والمولّدات والأخطاء ومشروع الوحدة 2",
+      "DOM والأحداث والنماذج والتخزين و`fetch` وأمن الواجهة ومشروع الوحدة 3",
     ],
     roadmapEn: [
       "Execution model, types, coercion, and operators",
       "Functions, scope, closures, and `this`",
       "Prototypes, classes, and Unit 1 project",
       "Arrays, objects, `Map`/`Set`, generators, errors, and Unit 2 project",
+      "DOM, events, forms, storage, `fetch`, security, and Unit 3 project",
     ],
-    lessons: [...jsUnit1Lessons, ...jsUnit2Lessons],
+    lessons: [...jsUnit1Lessons, ...jsUnit2Lessons, ...jsUnit3Lessons],
   },
   {
     slug: "react",
