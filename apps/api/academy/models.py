@@ -81,3 +81,24 @@ class Certificate(models.Model):
 
     def __str__(self) -> str:
         return f"{self.code} ({self.course_slug})"
+
+
+class QuestionKey(models.Model):
+    course_slug = models.SlugField(max_length=64, db_index=True)
+    module_id = models.CharField(max_length=32, db_index=True)
+    question_id = models.CharField(max_length=120)
+    correct_option = models.PositiveSmallIntegerField()
+    is_active = models.BooleanField(default=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["course_slug", "module_id", "question_id"],
+                name="unique_course_module_question_key",
+            )
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.course_slug}:{self.module_id}:{self.question_id}"
+

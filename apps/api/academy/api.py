@@ -21,6 +21,9 @@ from academy.schemas import (
 )
 from academy.services import (
     PASS_THRESHOLD,
+    ExamNotConfiguredError,
+    InvalidSubmissionError,
+    grade_exam_submission,
     record_graded_exam,
     serialize_course_progress,
 )
@@ -164,31 +167,31 @@ def complete_lesson(request, course_slug: str, lesson_slug: str):
     return serialize_course_progress(request.user, course_slug)
 
 
-def _placeholder_grade(payload: ExamSubmissionIn) -> tuple[int, int]:
-    """
-    Placeholder scorer until authoritative server-side answer keys are loaded.
-    Grades strictly on the server so clients can never submit raw scores.
-    """
-    total = len(payload.answers)
-    # Placeholder rejects grading until QuestionBank answer keys are seeded.
-    raise NotImplementedError(
-        f"Server answer key store is not yet seeded ({total} answers received)."
+def _grade_payload(
+    course_slug: str, module_id: str, payload: ExamSubmissionIn
+) -> tuple[int, int]:
+    return grade_exam_submission(
+        course_slug=course_slug,
+        module_id=module_id,
+        answers=[(item.question_id, item.selected_option) for item in payload.answers],
     )
 
 
 @exams_router.post(
     "/{course_slug}/modules/{module_id}/exam/submit",
     auth=django_auth,
-    response={200: ExamResultOut, 501: ErrorResponse},
+    response={200: ExamResultOut, 400: ErrorResponse, 404: ErrorResponse},
     operation_id="submitModuleExam",
 )
 def submit_module_exam(
     request, course_slug: str, module_id: str, payload: ExamSubmissionIn
 ):
     try:
-        correct, total = _placeholder_grade(payload)
-    except NotImplementedError as exc:
-        return 501, {"code": "ANSWER_KEYS_NOT_SEEDED", "message": str(exc)}
+        correct, total = _grade_payload(course_slug, module_id, payload)
+    except ExamNotConfiguredError as exc:
+        return 404, {"code": "EXAM_NOT_FOUND", "message": str(exc)}
+    except InvalidSubmissionError as exc:
+        return 400, {"code": "INVALID_SUBMISSION", "message": str(exc)}
 
     record, _ = record_graded_exam(
         user=request.user,
@@ -213,14 +216,16 @@ def submit_module_exam(
 @exams_router.post(
     "/{course_slug}/final-exam/submit",
     auth=django_auth,
-    response={200: FinalExamResultOut, 501: ErrorResponse},
+    response={200: FinalExamResultOut, 400: ErrorResponse, 404: ErrorResponse},
     operation_id="submitFinalExam",
 )
 def submit_final_exam(request, course_slug: str, payload: ExamSubmissionIn):
     try:
-        correct, total = _placeholder_grade(payload)
-    except NotImplementedError as exc:
-        return 501, {"code": "ANSWER_KEYS_NOT_SEEDED", "message": str(exc)}
+        correct, total = _grade_payload(course_slug, FINAL_EXAM_KEY, payload)
+    except ExamNotConfiguredError as exc:
+        return 404, {"code": "EXAM_NOT_FOUND", "message": str(exc)}
+    except InvalidSubmissionError as exc:
+        return 400, {"code": "INVALID_SUBMISSION", "message": str(exc)}
 
     record, certificate = record_graded_exam(
         user=request.user,
