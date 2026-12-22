@@ -13,6 +13,7 @@ import { reactUnit3Lessons } from "@/data/courses/react/unit-3-architecture-caps
 import { pythonUnit1Lessons } from "@/data/courses/python/unit-1-foundations";
 import { pythonUnit2Lessons } from "@/data/courses/python/unit-2-oop-stdlib";
 import { pythonUnit3Lessons } from "@/data/courses/python/unit-3-advanced-capstone";
+import { angularUnit1Lessons } from "@/data/courses/angular/unit-1-foundations";
 
 export type { Course, CourseLesson };
 
@@ -114,60 +115,14 @@ export const courseCatalog: Course[] = [
     titleAr: "Angular للمؤسسات",
     titleEn: "Angular for applications",
     descriptionAr:
-      "بناء تطبيقات ذات TypeScript وComponents وServices وRouting.",
+      "أتقن Angular 19 من TypeScript الصارمة والمكوّنات المستقلة (Standalone) والقوالب الحديثة إلى Signals والأنابيب والتوجيهات ومشروع الوحدة 1.",
     descriptionEn:
-      "Build applications with TypeScript, components, services, and routing.",
+      "Master Angular 19 from strict TypeScript, standalone components, and built-in control flow to Signals, pipes, directives, and Unit 1 project.",
     levelAr: "متوسط إلى متقدم",
     levelEn: "Intermediate to advanced",
-    roadmapAr: [
-      "TypeScript وAngular",
-      "Components",
-      "Templates وData binding",
-      "Services وDI",
-      "Routing وForms",
-    ],
-    roadmapEn: [
-      "TypeScript and Angular",
-      "Components",
-      "Templates and binding",
-      "Services and DI",
-      "Routing and forms",
-    ],
-    lessons: [
-      {
-        slug: "angular-component",
-        titleAr: "أول Component",
-        titleEn: "First Angular component",
-        summaryAr: "تعرف على Template والمكونات والبيانات.",
-        summaryEn: "Learn templates, components, and data.",
-        duration: "30 دقيقة",
-        source: "https://angular.dev/overview",
-        explanationAr: [
-          "Angular Component يجمع Selector وTemplate والـStyles والـClass المنطقي.",
-          "يكتب قالب HTML ويوجه البيانات بـInterpolation وProperty Binding وEvent Binding.",
-          "تُستخدم الخدمات مع Dependency Injection لمشاركة المنطق والبيانات بين المكونات.",
-          "ينظم Module أو Standalone Component اعتماداته ضمن بنية واضحة.",
-          "تُفحص القيم وTypeScript Compiler يساعدك على اكتشاف الأخطاء قبل التشغيل.",
-        ],
-        explanationEn: [
-          "An Angular component combines a selector, template, styles, and a logic class.",
-          "Templates use interpolation, property binding, and event binding.",
-          "Services with dependency injection share logic and data across components.",
-          "Modules or standalone components organize application dependencies.",
-          "Template and TypeScript checks help catch errors before runtime.",
-        ],
-        code: "@Component({\n  selector: 'app-welcome',\n  template: '<h1>أهلاً {{ name }}</h1>'\n})\nexport class WelcomeComponent { name = 'سند'; }",
-        quiz: [
-          {
-            questionAr: "ما decorator المستخدم لتعريف المكون؟",
-            questionEn: "Which decorator defines a component?",
-            optionsAr: ["@Component", "@Module", "@Route"],
-            optionsEn: ["@Component", "@Module", "@Route"],
-            answer: 0,
-          },
-        ],
-      },
-    ],
+    roadmapAr: ["TypeScript والمكوّنات المستقلة وControl Flow وSignals"],
+    roadmapEn: ["TypeScript, standalone components, control flow, and Signals"],
+    lessons: [...angularUnit1Lessons],
   },
   {
     slug: "python",

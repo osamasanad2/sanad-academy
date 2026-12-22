@@ -19,6 +19,7 @@ import { reactUnit3Lessons } from "@/data/courses/react/unit-3-architecture-caps
 import { pythonUnit1Lessons } from "@/data/courses/python/unit-1-foundations";
 import { pythonUnit2Lessons } from "@/data/courses/python/unit-2-oop-stdlib";
 import { pythonUnit3Lessons } from "@/data/courses/python/unit-3-advanced-capstone";
+import { angularUnit1Lessons } from "@/data/courses/angular/unit-1-foundations";
 
 /** Minimum percentage required to pass any module exam or final course exam. */
 export const PASS_SCORE_THRESHOLD = 60;
@@ -238,6 +239,19 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Modern typing, `pytest`, `asyncio`, `sqlite3`/security, profiling, APIs, and capstone.",
       lessonSlugs: pythonUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  angular: [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr: "TypeScript والمكوّنات المستقلة وSignals",
+      titleEn: "TypeScript, Standalone Components & Signals",
+      descriptionAr:
+        "المكوّنات المستقلة، `@if`/`@for`، Signals، `input()`/`output()`، والأنابيب والتوجيهات.",
+      descriptionEn:
+        "Standalone components, `@if`/`@for`, Signals, `input()`/`output()`, pipes, and directives.",
+      lessonSlugs: angularUnit1Lessons.map((l) => l.slug),
     },
   ],
 };
