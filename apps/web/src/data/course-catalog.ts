@@ -3,6 +3,7 @@ import { cssUnit1Lessons } from "@/data/courses/css/unit-1-foundations";
 import { cssUnit2Lessons } from "@/data/courses/css/unit-2-cascade-sizing";
 import { cssUnit3Lessons } from "@/data/courses/css/unit-3-architecture-layout";
 import { cssUnit4Lessons } from "@/data/courses/css/unit-4-modern-capstone";
+import { jsUnit1Lessons } from "@/data/courses/javascript/unit-1-foundations";
 
 export type { Course, CourseLesson };
 
@@ -46,95 +47,23 @@ export const courseCatalog: Course[] = [
     languageLabel: "JavaScript",
     titleAr: "تعلم JavaScript",
     titleEn: "Learn JavaScript",
-    descriptionAr: "ابنِ منطق الويب بمتغيرات الدوال وDOM والتزامن.",
+    descriptionAr:
+      "أتقن لغة الويب من محرك التنفيذ والأنواع والدوال والإغلاقات إلى النماذج الأولية (prototypes) والأصناف.",
     descriptionEn:
-      "Build web logic with variables, functions, DOM, and asynchronous code.",
+      "Master the language of the web: execution model, types, functions, closures, prototypes, and classes.",
     levelAr: "مبتدئ إلى متقدم",
     levelEn: "Beginner to advanced",
     roadmapAr: [
-      "أساسيات Syntax",
-      "الدوال والنطاق",
-      "المصفوفات والكائنات",
-      "DOM والأحداث",
-      "Async وAPIs",
+      "نموذج التنفيذ والأنواع والتحويل والعوامل",
+      "الدوال والنطاق والإغلاقات و`this`",
+      "النماذج الأولية والأصناف ومشروع الوحدة",
     ],
     roadmapEn: [
-      "Syntax fundamentals",
-      "Functions and scope",
-      "Arrays and objects",
-      "DOM and events",
-      "Async and APIs",
+      "Execution model, types, coercion, and operators",
+      "Functions, scope, closures, and `this`",
+      "Prototypes, classes, and the unit project",
     ],
-    lessons: [
-      {
-        slug: "js-basics",
-        titleAr: "أساسيات JavaScript",
-        titleEn: "JavaScript basics",
-        summaryAr: "المتغيرات وأنواع القيم والتعاملات.",
-        summaryEn: "Variables, values, and operations.",
-        duration: "22 دقيقة",
-        source:
-          "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Variables",
-        explanationAr: [
-          "تُعلَن القيم بـ`const` و`let`؛ فـ`const` يمنع إعادة ربط المتغير بينما لا تمنع الكائنات التعديل الداخلي.",
-          "تملك JavaScript أنواعًا ديناميكية، وتشمل الأمثلة الأكثر شيوعًا string وnumber وboolean وnull وundefined.",
-          "تستخدم المقارنة الصارمة `===` لمقارنة النوع والقيمة معًا وتتجنب تحويل الأنواع غير المقصود.",
-          "يمكن دمج النصوص بـtemplate literals التي تستخدم backticks وتدعم interpolation عبر `${}`.",
-          "يتيح console.log كتابة القيم في Console أثناء التطوير ولا يُعد واجهة للمستخدم النهائي.",
-        ],
-        explanationEn: [
-          "Declare values with `const` and `let`; `const` prevents reassignment but objects can still mutate.",
-          "JavaScript has dynamic types, including string, number, boolean, null, and undefined.",
-          "Use strict equality `===` to compare both type and value and avoid implicit coercion.",
-          "Template literals use backticks and support interpolation with `${}`.",
-          "`console.log` writes values to the developer console and is not a user-facing interface.",
-        ],
-        code: 'const name = "سند";\nlet points = 10;\npoints += 5;\nconsole.log(name, points);',
-        quiz: [
-          {
-            questionAr: "أي إعلان مناسب لقيمة لن تتغير؟",
-            questionEn: "Which declaration fits a constant value?",
-            optionsAr: ["let", "const", "value"],
-            optionsEn: ["let", "const", "value"],
-            answer: 1,
-          },
-        ],
-      },
-      {
-        slug: "functions",
-        titleAr: "الدوال والنطاق",
-        titleEn: "Functions and scope",
-        summaryAr: "تعريف الدوال وإعادة القيم وتمرير المعاملات.",
-        summaryEn: "Define functions, return values, and pass arguments.",
-        duration: "24 دقيقة",
-        source:
-          "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Functions",
-        explanationAr: [
-          "تغلف الدالة مجموعة خطوات قابلة للاستدعاء وتقلل تكرار المنطق.",
-          "تستقبل الدالة parameters وتعالج arguments المرسلة عند الاستدعاء.",
-          "تعيد الدالة قيمة بـ`return`؛ وإذا حذفتها تعود النتيجة إلى `undefined`.",
-          "تختلف Arrow Functions في صياغتها وتعاملها مع `this`، ولا تستبدل Function Declaration في كل سياق.",
-          "لكل دالة نطاق يحدد الرؤية؛ متغيرات كتلة الكود لا تظهر خارجها ما لم تُعرّف خارج النطاق.",
-        ],
-        explanationEn: [
-          "A function encapsulates steps that can be invoked repeatedly and reduces duplicated logic.",
-          "Parameters receive arguments passed by the caller.",
-          "`return` sends a value back; omitting it produces `undefined`.",
-          "Arrow functions differ in syntax and `this` behavior and do not replace every function declaration.",
-          "Scope controls visibility: block variables are inaccessible outside their block.",
-        ],
-        code: "function multiply(a, b) {\n  return a * b;\n}\nconsole.log(multiply(5, 20));",
-        quiz: [
-          {
-            questionAr: "أي كلمة تعيد قيمة من الدالة؟",
-            questionEn: "Which keyword returns a value?",
-            optionsAr: ["return", "send", "output"],
-            optionsEn: ["return", "send", "output"],
-            answer: 0,
-          },
-        ],
-      },
-    ],
+    lessons: [...jsUnit1Lessons],
   },
   {
     slug: "react",
