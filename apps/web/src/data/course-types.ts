@@ -8,7 +8,7 @@ export type LocalizedList = {
   en: string[];
 };
 
-export type PlaygroundMode = "html" | "javascript" | "readonly";
+export type PlaygroundMode = "html" | "css" | "javascript" | "readonly";
 
 export type LessonCalloutKind = "note" | "tip" | "warning" | "security";
 

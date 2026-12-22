@@ -31,5 +31,6 @@ export type HtmlLesson = {
   exercises?: LessonExercise[];
   takeaways?: LocalizedList;
   glossary?: GlossaryTerm[];
+  playgroundCode?: string;
   quiz?: LessonQuizQuestion[];
 };

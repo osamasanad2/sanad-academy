@@ -150,13 +150,19 @@ export default async function CourseLessonPage({ params }: CourseLessonProps) {
                 {t("playground")}
               </h2>
               <CodePlayground
+                autoRunLabel={t("autoRun")}
+                collapseLabel={t("collapseEditor")}
                 consoleEmptyLabel={t("consoleEmpty")}
                 consoleLabel={t("console")}
                 copiedLabel={t("copied")}
                 copyLabel={t("copy")}
+                editorAriaLabel={t("editorAriaLabel")}
+                expandLabel={t("expandEditor")}
                 initialCode={lesson.code}
                 key={lesson.slug}
                 languageLabel={course.languageLabel ?? course.code}
+                linesLabel={t("lines")}
+                locale={locale}
                 mode={playgroundMode}
                 previewLabel={t("preview")}
                 readonlyNotice={t("readonlyNotice")}

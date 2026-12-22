@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { KeyboardEvent } from "react";
 import type { PlaygroundMode } from "@/data/course-types";
 
 type ConsoleEntry = {
@@ -11,6 +12,7 @@ type ConsoleEntry = {
 type CodePlaygroundProps = {
   initialCode: string;
   mode?: PlaygroundMode;
+  locale?: string;
   languageLabel?: string;
   runLabel: string;
   resetLabel: string;
@@ -20,75 +22,242 @@ type CodePlaygroundProps = {
   readonlyNotice?: string;
   copyLabel?: string;
   copiedLabel?: string;
+  autoRunLabel?: string;
+  expandLabel?: string;
+  collapseLabel?: string;
+  htmlTabLabel?: string;
+  cssTabLabel?: string;
+  linesLabel?: string;
+  shortcutsHint?: string;
+  editorAriaLabel?: string;
 };
 
-// Builds an isolated srcDoc HTML runner that executes JS inside a null-origin
-// sandboxed iframe (no allow-same-origin) and posts capped console output back.
+function isPureCssSnippet(code: string): boolean {
+  return !/<[a-zA-Z!]/.test(code);
+}
+
+// Provides a realistic semantic HTML canvas covering common selectors used across
+// CSS lessons (.card, .panel, .container, .course-grid, nav, table, forms, etc.)
+// so CSS-only lessons render visually instead of displaying raw CSS text.
+function buildDefaultCssCanvas(locale: string): string {
+  if (locale === "ar") {
+    return `<header class="navbar">
+  <nav>
+    <ul>
+      <li><a href="https://sanad.academy">أكاديمية سند</a></li>
+      <li><a href="#lessons">الدروس</a></li>
+    </ul>
+  </nav>
+  <span class="badge">جديد</span>
+</header>
+
+<main class="container">
+  <section class="card-shell">
+    <article class="card featured course-card course-card--featured">
+      <div class="avatar">س</div>
+      <h1 class="heading course-card__title">معاينة تنسيق CSS</h1>
+      <h2>عنوان فرعي للتجربة</h2>
+      <p>عدّل قواعد CSS في المحرر وشاهد النتيجة مباشرةً على هذه العناصر.</p>
+      <div class="panel">
+        <label for="demo-email">البريد الإلكتروني</label>
+        <input id="demo-email" type="email" required placeholder="learner@sanad.academy">
+        <p class="error">مثال رسالة تنبيه.</p>
+        <button id="submit" class="primary" type="button">زر رئيسي</button>
+      </div>
+    </article>
+  </section>
+
+  <section class="course-grid stage">
+    <div class="tile card">بطاقة 1</div>
+    <div class="tile card">بطاقة 2</div>
+    <div class="tile card">بطاقة 3</div>
+  </section>
+
+  <article class="article">
+    <p>فقرة نصية طويلة لاختبار التخطيط متعدد الأعمدة وتنسيق الخطوط والاتجاه المنطقي في CSS الحديثة.</p>
+    <pre class="code"><code>.card { padding-inline: 1.5rem; }</code></pre>
+  </article>
+
+  <table>
+    <thead>
+      <tr><th>العنصر</th><th>الحالة</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>HTML</td><td>متاح</td></tr>
+      <tr><td>CSS</td><td>متاح</td></tr>
+    </tbody>
+  </table>
+</main>`;
+  }
+
+  return `<header class="navbar">
+  <nav>
+    <ul>
+      <li><a href="https://sanad.academy">Sanad Academy</a></li>
+      <li><a href="#lessons">Lessons</a></li>
+    </ul>
+  </nav>
+  <span class="badge">New</span>
+</header>
+
+<main class="container">
+  <section class="card-shell">
+    <article class="card featured course-card course-card--featured">
+      <div class="avatar">S</div>
+      <h1 class="heading course-card__title">CSS Live Preview</h1>
+      <h2>Sample Subheading</h2>
+      <p>Edit CSS rules in the editor and watch these semantic elements update live.</p>
+      <div class="panel">
+        <label for="demo-email">Email address</label>
+        <input id="demo-email" type="email" required placeholder="learner@sanad.academy">
+        <p class="error">Sample validation message.</p>
+        <button id="submit" class="primary" type="button">Primary button</button>
+      </div>
+    </article>
+  </section>
+
+  <section class="course-grid stage">
+    <div class="tile card">Card 1</div>
+    <div class="tile card">Card 2</div>
+    <div class="tile card">Card 3</div>
+  </section>
+
+  <article class="article">
+    <p>Sample article paragraph to test typography, logical properties, overflow, and multi-column layouts.</p>
+    <pre class="code"><code>.card { padding-inline: 1.5rem; }</code></pre>
+  </article>
+
+  <table>
+    <thead>
+      <tr><th>Course</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>HTML</td><td>Available</td></tr>
+      <tr><td>CSS</td><td>Available</td></tr>
+    </tbody>
+  </table>
+</main>`;
+}
+
+// Inline console bridge injected into sandboxed null-origin srcDoc iframes.
+function buildConsoleBridgeScript(nonce: string): string {
+  const serializedNonce = JSON.stringify(nonce);
+  return `<script>
+(function () {
+  var MAX_ENTRIES = 100;
+  var entries = [];
+  var nonce = ${serializedNonce};
+  function formatArg(value) {
+    if (typeof value === "string") return value;
+    if (value instanceof Error) return value.name + ": " + value.message;
+    try { return JSON.stringify(value, null, 2); } catch (e) { return String(value); }
+  }
+  function push(level, args) {
+    if (entries.length >= MAX_ENTRIES) return;
+    var parts = [];
+    for (var i = 0; i < args.length; i++) parts.push(formatArg(args[i]));
+    entries.push({ level: level, text: parts.join(" ") });
+  }
+  function flush() {
+    window.parent.postMessage({ type: "sanad-playground-output", nonce: nonce, entries: entries.slice() }, "*");
+  }
+  console.log = function () { push("log", arguments); flush(); };
+  console.info = function () { push("log", arguments); flush(); };
+  console.warn = function () { push("warn", arguments); flush(); };
+  console.error = function () { push("error", arguments); flush(); };
+  window.addEventListener("error", function (event) {
+    push("error", [event.message || "Runtime error"]);
+    flush();
+  });
+  window.addEventListener("unhandledrejection", function (event) {
+    push("error", [event.reason || "Unhandled promise rejection"]);
+    flush();
+  });
+  window.__sanadFlush = flush;
+})();
+</script>`;
+}
+
 function buildJsRunnerDoc(code: string, nonce: string): string {
   const serializedCode = JSON.stringify(code).replace(/<\//g, "<\\/");
-  const serializedNonce = JSON.stringify(nonce);
-
   return `<!doctype html>
 <html>
-  <head><meta charset="utf-8"></head>
+  <head>
+    <meta charset="utf-8">
+    ${buildConsoleBridgeScript(nonce)}
+  </head>
   <body>
     <script>
-      (function () {
-        var MAX_ENTRIES = 100;
-        var entries = [];
-        var nonce = ${serializedNonce};
-
-        function formatArg(value) {
-          if (typeof value === "string") return value;
-          if (value instanceof Error) return value.name + ": " + value.message;
-          try {
-            return JSON.stringify(value, null, 2);
-          } catch (err) {
-            return String(value);
-          }
-        }
-
-        function push(level, args) {
-          if (entries.length >= MAX_ENTRIES) return;
-          var parts = [];
-          for (var i = 0; i < args.length; i++) {
-            parts.push(formatArg(args[i]));
-          }
-          entries.push({ level: level, text: parts.join(" ") });
-        }
-
-        function flush() {
-          window.parent.postMessage(
-            { type: "sanad-js-output", nonce: nonce, entries: entries.slice() },
-            "*"
-          );
-        }
-
-        console.log = function () { push("log", arguments); flush(); };
-        console.info = function () { push("log", arguments); flush(); };
-        console.warn = function () { push("warn", arguments); flush(); };
-        console.error = function () { push("error", arguments); flush(); };
-
-        window.addEventListener("error", function (event) {
-          push("error", [event.message || "Runtime error"]);
-          flush();
-        });
-
-        window.addEventListener("unhandledrejection", function (event) {
-          push("error", [event.reason || "Unhandled promise rejection"]);
-          flush();
-        });
-
-        try {
-          var runner = new Function(${serializedCode});
-          runner();
-        } catch (err) {
-          push("error", [err instanceof Error ? err.name + ": " + err.message : String(err)]);
-        }
-
-        flush();
-      })();
+      try {
+        var runner = new Function(${serializedCode});
+        runner();
+      } catch (err) {
+        console.error(err instanceof Error ? err.name + ": " + err.message : String(err));
+      }
+      if (window.__sanadFlush) window.__sanadFlush();
     </script>
+  </body>
+</html>`;
+}
+
+function buildHtmlPreviewDoc(
+  htmlCode: string,
+  cssCode: string | null,
+  locale: string,
+  nonce: string,
+): string {
+  const dir = locale === "ar" ? "rtl" : "ltr";
+  const bridge = buildConsoleBridgeScript(nonce);
+  const safeCss = cssCode ? cssCode.replace(/<\/style/gi, "<\\/style") : "";
+  const baseStyles = `<style>
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 1rem;
+  font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+  line-height: 1.7;
+  color: #0f172a;
+  background: #ffffff;
+}
+</style>`;
+
+  if (cssCode !== null) {
+    return `<!doctype html>
+<html lang="${locale}" dir="${dir}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    ${baseStyles}
+    <style>${safeCss}</style>
+    ${bridge}
+  </head>
+  <body>
+    ${htmlCode}
+  </body>
+</html>`;
+  }
+
+  const trimmed = htmlCode.trim();
+  const isFullDoc =
+    /^<!doctype\s+html/i.test(trimmed) || /^<html[\s>]/i.test(trimmed);
+
+  if (isFullDoc) {
+    if (/<head[\s>]/i.test(htmlCode)) {
+      return htmlCode.replace(/<head([\s>])/i, `<head$1${bridge}`);
+    }
+    return `${bridge}\n${htmlCode}`;
+  }
+
+  return `<!doctype html>
+<html lang="${locale}" dir="${dir}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    ${baseStyles}
+    ${bridge}
+  </head>
+  <body>
+    ${htmlCode}
   </body>
 </html>`;
 }
@@ -96,6 +265,7 @@ function buildJsRunnerDoc(code: string, nonce: string): string {
 export function CodePlayground({
   initialCode,
   mode = "html",
+  locale = "ar",
   languageLabel,
   runLabel,
   resetLabel,
@@ -105,26 +275,95 @@ export function CodePlayground({
   readonlyNotice,
   copyLabel = "Copy",
   copiedLabel = "Copied",
+  autoRunLabel = "Auto-run",
+  expandLabel = "Expand",
+  collapseLabel = "Collapse",
+  htmlTabLabel = "HTML",
+  cssTabLabel = "CSS",
+  linesLabel = "lines",
+  shortcutsHint = "Tab · Ctrl+Enter · Esc",
+  editorAriaLabel,
 }: CodePlaygroundProps) {
-  const [code, setCode] = useState(initialCode);
-  const [previewCode, setPreviewCode] = useState(initialCode);
+  const isCssDualMode =
+    mode === "css" || (mode === "html" && isPureCssSnippet(initialCode));
+  const defaultCssCanvas = useMemo(
+    () => buildDefaultCssCanvas(locale),
+    [locale],
+  );
+
+  const [activeTab, setActiveTab] = useState<"css" | "html">(
+    isCssDualMode ? "css" : "html",
+  );
+  const [code, setCode] = useState(
+    isCssDualMode ? defaultCssCanvas : initialCode,
+  );
+  const [cssCode, setCssCode] = useState(isCssDualMode ? initialCode : "");
+  const [previewHtml, setPreviewHtml] = useState(
+    isCssDualMode ? defaultCssCanvas : initialCode,
+  );
+  const [previewCss, setPreviewCss] = useState<string | null>(
+    isCssDualMode ? initialCode : null,
+  );
+
+  // Default Auto-run ON for HTML/CSS (instant visual feedback), OFF for JS
+  // so half-typed loops never hang the sandbox while typing.
+  const [autoRun, setAutoRun] = useState(mode !== "javascript");
+  const [expanded, setExpanded] = useState(false);
   const [runCounter, setRunCounter] = useState(1);
   const [consoleEntries, setConsoleEntries] = useState<ConsoleEntry[]>([]);
   const [copied, setCopied] = useState(false);
+
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+  const gutterRef = useRef<HTMLDivElement | null>(null);
 
-  const badge =
-    languageLabel ?? (mode === "javascript" ? "JavaScript" : "HTML / CSS");
-
-  const runNonce = `run-${runCounter}`;
-  const jsRunnerDoc = useMemo(
-    () =>
-      mode === "javascript" ? buildJsRunnerDoc(previewCode, runNonce) : "",
-    [mode, previewCode, runNonce],
+  const activeValue = isCssDualMode && activeTab === "css" ? cssCode : code;
+  const lineCount = useMemo(
+    () => Math.max(activeValue.split("\n").length, 1),
+    [activeValue],
   );
 
+  const triggerRun = useCallback((nextHtml: string, nextCss: string | null) => {
+    setPreviewHtml(nextHtml);
+    setPreviewCss(nextCss);
+    setConsoleEntries([]);
+    setRunCounter((count) => count + 1);
+  }, []);
+
+  // Debounced auto-run for live preview editing.
   useEffect(() => {
-    if (mode !== "javascript") return;
+    if (!autoRun || mode === "readonly") return;
+    if (
+      previewHtml === code &&
+      previewCss === (isCssDualMode ? cssCode : null)
+    ) {
+      return;
+    }
+
+    const timer = window.setTimeout(() => {
+      triggerRun(code, isCssDualMode ? cssCode : null);
+    }, 350);
+    return () => window.clearTimeout(timer);
+  }, [
+    autoRun,
+    code,
+    cssCode,
+    isCssDualMode,
+    mode,
+    previewCss,
+    previewHtml,
+    triggerRun,
+  ]);
+
+  const runNonce = `run-${runCounter}`;
+  const iframeDoc = useMemo(() => {
+    if (mode === "readonly") return "";
+    if (mode === "javascript") return buildJsRunnerDoc(previewHtml, runNonce);
+    return buildHtmlPreviewDoc(previewHtml, previewCss, locale, runNonce);
+  }, [locale, mode, previewCss, previewHtml, runNonce]);
+
+  useEffect(() => {
+    if (mode === "readonly") return;
 
     function handleMessage(event: MessageEvent) {
       if (event.source !== iframeRef.current?.contentWindow) return;
@@ -133,7 +372,11 @@ export function CodePlayground({
         nonce?: string;
         entries?: ConsoleEntry[];
       } | null;
-      if (!data || data.type !== "sanad-js-output" || data.nonce !== runNonce) {
+      if (
+        !data ||
+        data.type !== "sanad-playground-output" ||
+        data.nonce !== runNonce
+      ) {
         return;
       }
       if (Array.isArray(data.entries)) {
@@ -145,9 +388,66 @@ export function CodePlayground({
     return () => window.removeEventListener("message", handleMessage);
   }, [mode, runNonce]);
 
+  function setActiveValue(next: string) {
+    if (isCssDualMode && activeTab === "css") {
+      setCssCode(next);
+    } else {
+      setCode(next);
+    }
+  }
+
+  function handleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
+    if (event.key === "Escape") {
+      event.currentTarget.blur();
+      return;
+    }
+
+    if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+      event.preventDefault();
+      triggerRun(code, isCssDualMode ? cssCode : null);
+      return;
+    }
+
+    if (event.key === "Tab") {
+      event.preventDefault();
+      const target = event.currentTarget;
+      const start = target.selectionStart;
+      const end = target.selectionEnd;
+      const value = activeValue;
+
+      if (event.shiftKey) {
+        // Outdent current line by up to 2 leading spaces.
+        const lineStart = value.lastIndexOf("\n", start - 1) + 1;
+        const linePrefix = value.slice(lineStart, lineStart + 2);
+        const removeCount = linePrefix.startsWith("  ")
+          ? 2
+          : linePrefix.startsWith(" ")
+            ? 1
+            : 0;
+        if (removeCount === 0) return;
+
+        const updated =
+          value.slice(0, lineStart) + value.slice(lineStart + removeCount);
+        setActiveValue(updated);
+        window.requestAnimationFrame(() => {
+          const nextStart = Math.max(lineStart, start - removeCount);
+          const nextEnd = Math.max(lineStart, end - removeCount);
+          target.setSelectionRange(nextStart, nextEnd);
+        });
+        return;
+      }
+
+      const updated = `${value.slice(0, start)}  ${value.slice(end)}`;
+      setActiveValue(updated);
+      window.requestAnimationFrame(() => {
+        target.setSelectionRange(start + 2, start + 2);
+      });
+    }
+  }
+
   async function handleCopy() {
     try {
-      await navigator.clipboard.writeText(code);
+      await navigator.clipboard.writeText(activeValue);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
@@ -155,7 +455,24 @@ export function CodePlayground({
     }
   }
 
+  function handleReset() {
+    const nextHtml = isCssDualMode ? defaultCssCanvas : initialCode;
+    const nextCss = isCssDualMode ? initialCode : "";
+    setCode(nextHtml);
+    setCssCode(nextCss);
+    triggerRun(nextHtml, isCssDualMode ? nextCss : null);
+  }
+
+  const badge =
+    languageLabel ??
+    (mode === "javascript"
+      ? "JavaScript"
+      : isCssDualMode
+        ? "CSS + HTML"
+        : "HTML / CSS");
+
   if (mode === "readonly") {
+    const readonlyLines = Math.max(initialCode.split("\n").length, 1);
     return (
       <div className="overflow-hidden rounded-md border border-border bg-surface">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3">
@@ -170,12 +487,22 @@ export function CodePlayground({
             {copied ? copiedLabel : copyLabel}
           </button>
         </div>
-        <pre
-          className="overflow-x-auto bg-[#0b1220] p-4 font-mono text-sm leading-7 text-[#e8eef8]"
+        <div
+          className="grid grid-cols-[2.75rem_1fr] overflow-x-auto bg-[#0b1220] font-mono text-sm leading-7"
           dir="ltr"
         >
-          <code>{initialCode}</code>
-        </pre>
+          <div
+            aria-hidden="true"
+            className="select-none border-e border-white/10 px-2 py-4 text-end text-xs leading-7 text-[#64748b]"
+          >
+            {Array.from({ length: readonlyLines }, (_, index) => (
+              <div key={index}>{index + 1}</div>
+            ))}
+          </div>
+          <pre className="overflow-x-auto p-4 text-[#e8eef8]">
+            <code>{initialCode}</code>
+          </pre>
+        </div>
         {readonlyNotice && (
           <p className="border-t border-border bg-surface-soft px-4 py-3 text-xs leading-6 text-foreground-subtle">
             {readonlyNotice}
@@ -185,105 +512,220 @@ export function CodePlayground({
     );
   }
 
+  const paneHeightClass = expanded ? "h-[32rem]" : "h-80";
+
   return (
-    <div className="grid overflow-hidden rounded-md border border-border bg-surface md:grid-cols-2">
-      <div className="border-b border-border md:border-b-0 md:border-e">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3">
-          <span className="font-mono text-xs font-bold text-foreground">
-            {badge}
-          </span>
-          <div className="flex items-center gap-2">
-            <button
-              className="rounded-md border border-border px-2.5 py-1.5 text-xs font-bold text-foreground-subtle hover:bg-surface-soft"
-              onClick={() => {
-                setCode(initialCode);
-                setPreviewCode(initialCode);
-                setConsoleEntries([]);
-                setRunCounter((count) => count + 1);
-              }}
-              type="button"
-            >
-              {resetLabel}
-            </button>
-            <button
-              className="rounded-md bg-primary px-3 py-1.5 text-xs font-bold text-white hover:bg-primary-hover"
-              onClick={() => {
-                setPreviewCode(code);
-                setConsoleEntries([]);
-                setRunCounter((count) => count + 1);
-              }}
-              type="button"
-            >
-              {runLabel}
-            </button>
-          </div>
+    <div
+      className={
+        expanded
+          ? "overflow-hidden rounded-md border-2 border-primary/40 bg-surface shadow-xl"
+          : "overflow-hidden rounded-md border border-border bg-surface"
+      }
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-surface-soft/50 px-3 py-2.5 sm:px-4">
+        <div className="flex flex-wrap items-center gap-2">
+          {isCssDualMode ? (
+            <div className="inline-flex rounded-md border border-border bg-background p-0.5">
+              <button
+                aria-pressed={activeTab === "css"}
+                className={
+                  activeTab === "css"
+                    ? "rounded-sm bg-primary px-2.5 py-1 font-mono text-xs font-bold text-white"
+                    : "rounded-sm px-2.5 py-1 font-mono text-xs font-bold text-foreground-subtle hover:bg-surface-soft"
+                }
+                onClick={() => setActiveTab("css")}
+                type="button"
+              >
+                {cssTabLabel}
+              </button>
+              <button
+                aria-pressed={activeTab === "html"}
+                className={
+                  activeTab === "html"
+                    ? "rounded-sm bg-primary px-2.5 py-1 font-mono text-xs font-bold text-white"
+                    : "rounded-sm px-2.5 py-1 font-mono text-xs font-bold text-foreground-subtle hover:bg-surface-soft"
+                }
+                onClick={() => setActiveTab("html")}
+                type="button"
+              >
+                {htmlTabLabel}
+              </button>
+            </div>
+          ) : (
+            <span className="rounded-sm bg-surface-strong px-2 py-1 font-mono text-xs font-bold text-foreground">
+              {badge}
+            </span>
+          )}
+
+          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-border bg-surface px-2.5 py-1 text-xs font-semibold text-foreground-subtle">
+            <input
+              checked={autoRun}
+              onChange={(event) => setAutoRun(event.target.checked)}
+              type="checkbox"
+            />
+            <span>{autoRunLabel}</span>
+          </label>
         </div>
-        <textarea
-          aria-label={runLabel}
-          className="min-h-72 w-full resize-y bg-[#0b1220] p-4 font-mono text-sm leading-7 text-[#e8eef8] outline-none"
-          dir="ltr"
-          onChange={(event) => setCode(event.target.value)}
-          spellCheck={false}
-          value={code}
-        />
+
+        <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            className="rounded-md border border-border bg-surface px-2.5 py-1.5 text-xs font-bold text-foreground-subtle hover:bg-surface-soft"
+            onClick={handleCopy}
+            type="button"
+          >
+            {copied ? copiedLabel : copyLabel}
+          </button>
+          <button
+            className="rounded-md border border-border bg-surface px-2.5 py-1.5 text-xs font-bold text-foreground-subtle hover:bg-surface-soft"
+            onClick={() => setExpanded((current) => !current)}
+            type="button"
+          >
+            {expanded ? collapseLabel : expandLabel}
+          </button>
+          <button
+            className="rounded-md border border-border bg-surface px-2.5 py-1.5 text-xs font-bold text-foreground-subtle hover:bg-surface-soft"
+            onClick={handleReset}
+            type="button"
+          >
+            {resetLabel}
+          </button>
+          <button
+            className="rounded-md bg-primary px-3 py-1.5 text-xs font-bold text-white hover:bg-primary-hover"
+            onClick={() => triggerRun(code, isCssDualMode ? cssCode : null)}
+            type="button"
+          >
+            {runLabel}
+          </button>
+        </div>
       </div>
 
-      {mode === "javascript" ? (
-        <div className="flex flex-col">
-          <div className="border-b border-border px-4 py-3 text-xs font-bold text-foreground">
-            {consoleLabel}
-          </div>
+      <div className="grid md:grid-cols-2">
+        <div className="flex flex-col border-b border-border md:border-b-0 md:border-e">
           <div
-            aria-live="polite"
-            className="min-h-72 flex-1 overflow-auto bg-[#0b1220] p-4 font-mono text-sm leading-7 text-[#e8eef8]"
+            className={`grid ${paneHeightClass} grid-cols-[2.75rem_1fr] bg-[#0b1220] font-mono text-sm leading-7`}
             dir="ltr"
           >
-            {consoleEntries.length === 0 ? (
-              <p className="text-xs text-[#9ca3af]">{consoleEmptyLabel}</p>
-            ) : (
-              <ul className="space-y-2">
-                {consoleEntries.map((entry, index) => (
-                  <li
-                    className={
-                      entry.level === "error"
-                        ? "rounded-sm bg-error-soft/20 px-2 py-1 text-[#fca5a5]"
-                        : entry.level === "warn"
-                          ? "rounded-sm bg-warning-soft/20 px-2 py-1 text-[#fcd34d]"
-                          : "border-b border-white/10 pb-1.5 text-[#86efac] last:border-b-0"
-                    }
-                    key={`${runNonce}-${index}`}
-                  >
-                    <pre className="whitespace-pre-wrap break-words font-mono">
-                      {entry.text}
-                    </pre>
-                  </li>
-                ))}
-              </ul>
+            <div
+              aria-hidden="true"
+              className="select-none overflow-hidden border-e border-white/10 px-2 py-4 text-end text-xs leading-7 text-[#64748b]"
+              ref={gutterRef}
+            >
+              {Array.from({ length: lineCount }, (_, index) => (
+                <div key={index}>{index + 1}</div>
+              ))}
+            </div>
+            <textarea
+              aria-label={editorAriaLabel ?? runLabel}
+              className="h-full w-full resize-none overflow-auto bg-transparent px-3 py-4 font-mono text-sm leading-7 text-[#e8eef8] outline-none"
+              dir="ltr"
+              onChange={(event) => setActiveValue(event.target.value)}
+              onKeyDown={handleKeyDown}
+              onScroll={(event) => {
+                if (gutterRef.current) {
+                  gutterRef.current.scrollTop = event.currentTarget.scrollTop;
+                }
+              }}
+              ref={textareaRef}
+              spellCheck={false}
+              value={activeValue}
+              wrap="off"
+            />
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-[#080d18] px-3 py-1.5 font-mono text-[11px] text-[#9ca3af]">
+            <span dir="ltr">
+              {lineCount} {linesLabel}
+            </span>
+            <span dir="ltr">{shortcutsHint}</span>
+          </div>
+        </div>
+
+        {mode === "javascript" ? (
+          <div className="flex flex-col">
+            <div className="border-b border-border px-4 py-2 text-xs font-bold text-foreground">
+              {consoleLabel}
+            </div>
+            <div
+              aria-live="polite"
+              className={`${paneHeightClass} flex-1 overflow-auto bg-[#0b1220] p-4 font-mono text-sm leading-7 text-[#e8eef8]`}
+              dir="ltr"
+            >
+              {consoleEntries.length === 0 ? (
+                <p className="text-xs text-[#9ca3af]">{consoleEmptyLabel}</p>
+              ) : (
+                <ul className="space-y-2">
+                  {consoleEntries.map((entry, index) => (
+                    <li
+                      className={
+                        entry.level === "error"
+                          ? "rounded-sm bg-error-soft/20 px-2 py-1 text-[#fca5a5]"
+                          : entry.level === "warn"
+                            ? "rounded-sm bg-warning-soft/20 px-2 py-1 text-[#fcd34d]"
+                            : "border-b border-white/10 pb-1.5 text-[#86efac] last:border-b-0"
+                      }
+                      key={`${runNonce}-${index}`}
+                    >
+                      <pre className="whitespace-pre-wrap break-words font-mono">
+                        {entry.text}
+                      </pre>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            <iframe
+              className="hidden"
+              key={runNonce}
+              ref={iframeRef}
+              sandbox="allow-scripts"
+              srcDoc={iframeDoc}
+              title={consoleLabel}
+            />
+          </div>
+        ) : (
+          <div className="flex flex-col">
+            <div className="border-b border-border px-4 py-2 text-xs font-bold text-foreground">
+              {previewLabel}
+            </div>
+            <iframe
+              className={`${paneHeightClass} w-full flex-1 bg-white`}
+              key={runNonce}
+              ref={iframeRef}
+              sandbox="allow-scripts"
+              srcDoc={iframeDoc}
+              title={previewLabel}
+            />
+            {consoleEntries.length > 0 && (
+              <div
+                aria-live="polite"
+                className="max-h-32 overflow-auto border-t border-border bg-[#0b1220] px-4 py-2.5 font-mono text-xs leading-6"
+                dir="ltr"
+              >
+                <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-[#9ca3af]">
+                  {consoleLabel}
+                </p>
+                <ul className="space-y-1">
+                  {consoleEntries.map((entry, index) => (
+                    <li
+                      className={
+                        entry.level === "error"
+                          ? "text-[#fca5a5]"
+                          : entry.level === "warn"
+                            ? "text-[#fcd34d]"
+                            : "text-[#86efac]"
+                      }
+                      key={`${runNonce}-html-${index}`}
+                    >
+                      <pre className="whitespace-pre-wrap break-words font-mono">
+                        {entry.text}
+                      </pre>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
           </div>
-          <iframe
-            className="hidden"
-            key={runNonce}
-            ref={iframeRef}
-            sandbox="allow-scripts"
-            srcDoc={jsRunnerDoc}
-            title={consoleLabel}
-          />
-        </div>
-      ) : (
-        <div>
-          <div className="border-b border-border px-4 py-3 text-xs font-bold text-foreground">
-            {previewLabel}
-          </div>
-          <iframe
-            className="h-72 w-full bg-white"
-            key={runNonce}
-            sandbox="allow-scripts"
-            srcDoc={previewCode}
-            title={previewLabel}
-          />
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }
