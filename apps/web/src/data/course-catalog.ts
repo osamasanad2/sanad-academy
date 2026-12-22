@@ -4,6 +4,7 @@ import { cssUnit2Lessons } from "@/data/courses/css/unit-2-cascade-sizing";
 import { cssUnit3Lessons } from "@/data/courses/css/unit-3-architecture-layout";
 import { cssUnit4Lessons } from "@/data/courses/css/unit-4-modern-capstone";
 import { jsUnit1Lessons } from "@/data/courses/javascript/unit-1-foundations";
+import { jsUnit2Lessons } from "@/data/courses/javascript/unit-2-data-structures";
 
 export type { Course, CourseLesson };
 
@@ -48,22 +49,24 @@ export const courseCatalog: Course[] = [
     titleAr: "تعلم JavaScript",
     titleEn: "Learn JavaScript",
     descriptionAr:
-      "أتقن لغة الويب من محرك التنفيذ والأنواع والدوال والإغلاقات إلى النماذج الأولية (prototypes) والأصناف.",
+      "أتقن لغة الويب من محرك التنفيذ والأنواع والدوال والإغلاقات والنماذج الأولية إلى المصفوفات والكائنات و`Map`/`Set` والمولّدات ومعالجة الأخطاء.",
     descriptionEn:
-      "Master the language of the web: execution model, types, functions, closures, prototypes, and classes.",
+      "Master JavaScript from execution model, types, closures, and prototypes to arrays, objects, `Map`/`Set`, generators, immutability, and error handling.",
     levelAr: "مبتدئ إلى متقدم",
     levelEn: "Beginner to advanced",
     roadmapAr: [
       "نموذج التنفيذ والأنواع والتحويل والعوامل",
       "الدوال والنطاق والإغلاقات و`this`",
-      "النماذج الأولية والأصناف ومشروع الوحدة",
+      "النماذج الأولية والأصناف ومشروع الوحدة 1",
+      "المصفوفات والكائنات و`Map`/`Set` والمولّدات والأخطاء ومشروع الوحدة 2",
     ],
     roadmapEn: [
       "Execution model, types, coercion, and operators",
       "Functions, scope, closures, and `this`",
-      "Prototypes, classes, and the unit project",
+      "Prototypes, classes, and Unit 1 project",
+      "Arrays, objects, `Map`/`Set`, generators, errors, and Unit 2 project",
     ],
-    lessons: [...jsUnit1Lessons],
+    lessons: [...jsUnit1Lessons, ...jsUnit2Lessons],
   },
   {
     slug: "react",
