@@ -18,6 +18,7 @@ import { angularUnit2Lessons } from "@/data/courses/angular/unit-2-di-forms-http
 import { angularUnit3Lessons } from "@/data/courses/angular/unit-3-architecture-capstone";
 import { javaUnit1Lessons } from "@/data/courses/java/unit-1-foundations";
 import { javaUnit2Lessons } from "@/data/courses/java/unit-2-core-apis";
+import { javaUnit3Lessons } from "@/data/courses/java/unit-3-advanced-capstone";
 
 export type { Course, CourseLesson };
 
@@ -189,7 +190,8 @@ export const courseCatalog: Course[] = [
       "السجلات والتعدادات والاستثناءات",
       "Collections وGenerics وStreams",
       "Optional وNIO.2 والتاريخ والوقت",
-      "التزامن والاختبارات والمشروع الختامي (قريبًا)",
+      "التزامن والخيوط الافتراضية وJVM والأداء",
+      "HTTP Client وJDBC والأمن وJUnit 5 والمشروع الختامي",
     ],
     roadmapEn: [
       "JVM, types, and control flow",
@@ -198,8 +200,9 @@ export const courseCatalog: Course[] = [
       "Records, enums, and exceptions",
       "Collections, Generics, and Streams",
       "Optional, NIO.2, and java.time",
-      "Concurrency, testing, and capstone (coming soon)",
+      "Concurrency, virtual threads, JVM, and profiling",
+      "HttpClient, JDBC security, JUnit 5, and capstone",
     ],
-    lessons: [...javaUnit1Lessons, ...javaUnit2Lessons],
+    lessons: [...javaUnit1Lessons, ...javaUnit2Lessons, ...javaUnit3Lessons],
   },
 ];

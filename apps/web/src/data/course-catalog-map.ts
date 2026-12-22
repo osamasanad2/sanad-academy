@@ -154,7 +154,7 @@ export const courseCatalogMap: CourseDomain[] = [
         code: "Java",
         titleAr: "Java",
         titleEn: "Java",
-        status: "inProgress",
+        status: "available",
         href: "/courses/java",
       },
       {
