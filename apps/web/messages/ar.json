@@ -233,6 +233,36 @@
     "courseProgress": "تقدّم المسار: {passed} / {total} وحدات مجتازة",
     "resetProgress": "إعادة ضبط التقدّم"
   },
+  "Auth": {
+    "loginTitle": "تسجيل الدخول",
+    "loginSubtitle": "سجّل دخولك لمزامنة تقدّمك ونتائج اختباراتك وشهاداتك.",
+    "registerTitle": "إنشاء حساب جديد",
+    "registerSubtitle": "أنشئ حسابك لحفظ مسارك التعليمي عبر الأجهزة.",
+    "fullNameLabel": "الاسم الكامل",
+    "fullNamePlaceholder": "مثال: أمينة الحسن",
+    "emailLabel": "البريد الإلكتروني",
+    "emailPlaceholder": "you@example.com",
+    "passwordLabel": "كلمة المرور",
+    "passwordHint": "استخدم 10 أحرف على الأقل تتضمن أحرفًا وأرقامًا.",
+    "loginSubmit": "دخول",
+    "registerSubmit": "إنشاء الحساب",
+    "submitting": "جاري المعالجة...",
+    "switchToRegister": "ليس لديك حساب؟",
+    "registerLink": "أنشئ حسابًا",
+    "switchToLogin": "لديك حساب بالفعل؟",
+    "loginLink": "سجّل الدخول",
+    "localModeTitle": "الوضع المحلي مفعّل حاليًا",
+    "localModeBody": "تعمل هذه النسخة بدون خادم مصادقة متصل (مثل النسخة الثابتة على GitHub Pages). يُحفظ تقدّمك ونتائج اختباراتك محليًا في متصفحك تلقائيًا.",
+    "backToDashboard": "العودة إلى لوحة التحكم",
+    "invalidNameError": "يرجى إدخال الاسم الكامل (حرفان على الأقل).",
+    "invalidEmailError": "يرجى إدخال بريد إلكتروني صحيح.",
+    "invalidPasswordError": "يجب ألا تقل كلمة المرور عن 10 أحرف.",
+    "missingPasswordError": "يرجى إدخال كلمة المرور.",
+    "invalidCredentialsError": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+    "emailTakenError": "هذا البريد الإلكتروني مستخدم مسبقًا.",
+    "weakPasswordError": "كلمة المرور لا تستوفي متطلبات الأمان.",
+    "genericError": "تعذّر إتمام الطلب. حاول مرة أخرى لاحقًا."
+  },
   "Footer": {
     "tagline": "نتعلّم البرمجة خطوة بخطوة."
   }
