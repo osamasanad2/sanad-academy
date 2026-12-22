@@ -17,6 +17,7 @@ import { angularUnit1Lessons } from "@/data/courses/angular/unit-1-foundations";
 import { angularUnit2Lessons } from "@/data/courses/angular/unit-2-di-forms-http";
 import { angularUnit3Lessons } from "@/data/courses/angular/unit-3-architecture-capstone";
 import { javaUnit1Lessons } from "@/data/courses/java/unit-1-foundations";
+import { javaUnit2Lessons } from "@/data/courses/java/unit-2-core-apis";
 
 export type { Course, CourseLesson };
 
@@ -186,7 +187,8 @@ export const courseCatalog: Course[] = [
       "الدوال والمصفوفات ونظام النصوص",
       "البرمجة الكائنية والوراثة والأنواع المختومة",
       "السجلات والتعدادات والاستثناءات",
-      "Collections وGenerics وStreams (قريبًا)",
+      "Collections وGenerics وStreams",
+      "Optional وNIO.2 والتاريخ والوقت",
       "التزامن والاختبارات والمشروع الختامي (قريبًا)",
     ],
     roadmapEn: [
@@ -194,9 +196,10 @@ export const courseCatalog: Course[] = [
       "Methods, arrays, and String internals",
       "OOP, inheritance, and sealed types",
       "Records, enums, and exceptions",
-      "Collections, Generics, and Streams (coming soon)",
+      "Collections, Generics, and Streams",
+      "Optional, NIO.2, and java.time",
       "Concurrency, testing, and capstone (coming soon)",
     ],
-    lessons: [...javaUnit1Lessons],
+    lessons: [...javaUnit1Lessons, ...javaUnit2Lessons],
   },
 ];
