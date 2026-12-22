@@ -8,6 +8,7 @@ import type {
   LessonTable,
 } from "@/data/course-types";
 import { RichText } from "@/components/course/rich-text";
+import { CopyCodeButton } from "@/components/course/copy-code-button";
 
 type TextbookContentProps = {
   locale: string;
@@ -239,13 +240,19 @@ export async function TextbookSections({
 
                 {section.code && (
                   <div className="mt-5 overflow-hidden rounded-md border border-border">
-                    <div className="flex items-center justify-between border-b border-border bg-surface-soft px-4 py-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-surface-soft px-4 py-2">
                       <span className="font-mono text-xs font-bold text-foreground-subtle">
                         {section.code.language}
                       </span>
-                      <span className="text-xs font-semibold text-muted">
-                        {t("codeExample")}
-                      </span>
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs font-semibold text-muted">
+                          {t("codeExample")}
+                        </span>
+                        <CopyCodeButton
+                          locale={locale}
+                          text={section.code.snippet}
+                        />
+                      </div>
                     </div>
                     <pre
                       className="overflow-x-auto bg-[#0b1220] p-4 font-mono text-sm leading-7 text-[#e8eef8]"
@@ -395,8 +402,17 @@ export async function TextbookPracticeAndSummary({
                       <summary className="cursor-pointer text-xs font-black text-success">
                         {t("showSolution")}
                       </summary>
+                      <div className="mt-3 flex items-center justify-between gap-2">
+                        <span className="font-mono text-[0.7rem] font-bold text-muted">
+                          {exercise.solution.language}
+                        </span>
+                        <CopyCodeButton
+                          locale={locale}
+                          text={exercise.solution.code}
+                        />
+                      </div>
                       <pre
-                        className="mt-3 overflow-x-auto rounded-md bg-[#0b1220] p-4 font-mono text-xs leading-6 text-[#e8eef8]"
+                        className="mt-2 overflow-x-auto rounded-md bg-[#0b1220] p-4 font-mono text-xs leading-6 text-[#e8eef8]"
                         dir="ltr"
                       >
                         <code>{exercise.solution.code}</code>
