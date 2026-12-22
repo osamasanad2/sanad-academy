@@ -16,6 +16,7 @@ import { jsUnit4Lessons } from "@/data/courses/javascript/unit-4-async-capstone"
 import { reactUnit1Lessons } from "@/data/courses/react/unit-1-foundations";
 import { reactUnit2Lessons } from "@/data/courses/react/unit-2-hooks";
 import { reactUnit3Lessons } from "@/data/courses/react/unit-3-architecture-capstone";
+import { pythonUnit1Lessons } from "@/data/courses/python/unit-1-foundations";
 
 /** Minimum percentage required to pass any module exam or final course exam. */
 export const PASS_SCORE_THRESHOLD = 60;
@@ -200,6 +201,19 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "RSC, `Suspense`, routing, testing, security, and capstone.",
       lessonSlugs: reactUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  python: [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr: "الأساسيات والتحكم بالتدفّق والدوال وهياكل البيانات",
+      titleEn: "Foundations, Control Flow, Functions & Data Structures",
+      descriptionAr:
+        "الأنواع، العوامل، `match/case`، الدوال، والقوائم والقواميس والمجموعات.",
+      descriptionEn:
+        "Types, operators, `match/case`, functions, lists, tuples, dicts, and sets.",
+      lessonSlugs: pythonUnit1Lessons.map((l) => l.slug),
     },
   ],
 };
