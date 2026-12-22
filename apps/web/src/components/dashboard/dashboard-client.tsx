@@ -116,7 +116,14 @@ function DashboardStatsAndCertificates({
   const cssProgress = useCourseProgress(courses[1]?.slug ?? "css");
   const jsProgress = useCourseProgress(courses[2]?.slug ?? "javascript");
   const reactProgress = useCourseProgress(courses[3]?.slug ?? "react");
-  const progressList = [htmlProgress, cssProgress, jsProgress, reactProgress];
+  const pythonProgress = useCourseProgress(courses[4]?.slug ?? "python");
+  const progressList = [
+    htmlProgress,
+    cssProgress,
+    jsProgress,
+    reactProgress,
+    pythonProgress,
+  ];
 
   let completedLessons = 0;
   let passedModules = 0;

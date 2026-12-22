@@ -146,7 +146,7 @@ export const courseCatalogMap: CourseDomain[] = [
         code: "PY",
         titleAr: "Python",
         titleEn: "Python",
-        status: "inProgress",
+        status: "available",
         href: "/courses/python",
       },
       {
