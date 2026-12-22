@@ -11,6 +11,7 @@ import { reactUnit1Lessons } from "@/data/courses/react/unit-1-foundations";
 import { reactUnit2Lessons } from "@/data/courses/react/unit-2-hooks";
 import { reactUnit3Lessons } from "@/data/courses/react/unit-3-architecture-capstone";
 import { pythonUnit1Lessons } from "@/data/courses/python/unit-1-foundations";
+import { pythonUnit2Lessons } from "@/data/courses/python/unit-2-oop-stdlib";
 
 export type { Course, CourseLesson };
 
@@ -175,18 +176,20 @@ export const courseCatalog: Course[] = [
     titleAr: "Python للمبتدئين",
     titleEn: "Python fundamentals",
     descriptionAr:
-      "أتقن Python 3.12+ من نموذج التنفيذ والأنواع والتحكم بالتدفّق إلى الدوال وهياكل البيانات (`list`/`tuple`/`dict`/`set`) ومشروع متتبّع المصاريف.",
+      "أتقن Python 3.12+ من نموذج التنفيذ والأنواع وهياكل البيانات إلى البرمجة الكائنية (OOP) والملفات والاستثناءات والمولّدات والمزخرفات.",
     descriptionEn:
-      "Master Python 3.12+ from execution model, types, and control flow to functions, core data structures (`list`/`tuple`/`dict`/`set`), and a CLI project.",
+      "Master Python 3.12+ from execution model and data structures to OOP, files, exceptions, generators, and decorators.",
     levelAr: "مبتدئ إلى متقدم",
     levelEn: "Beginner to advanced",
     roadmapAr: [
       "نموذج التنفيذ والأنواع والتحكم بالتدفّق والدوال وهياكل البيانات",
+      "البرمجة الكائنية والوحدات والملفات والاستثناءات والمولّدات والمزخرفات",
     ],
     roadmapEn: [
       "Execution model, types, control flow, functions, and data structures",
+      "OOP, modules, files, exceptions, generators, and decorators",
     ],
-    lessons: [...pythonUnit1Lessons],
+    lessons: [...pythonUnit1Lessons, ...pythonUnit2Lessons],
   },
   {
     slug: "java",

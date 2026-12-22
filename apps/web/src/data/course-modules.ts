@@ -17,6 +17,7 @@ import { reactUnit1Lessons } from "@/data/courses/react/unit-1-foundations";
 import { reactUnit2Lessons } from "@/data/courses/react/unit-2-hooks";
 import { reactUnit3Lessons } from "@/data/courses/react/unit-3-architecture-capstone";
 import { pythonUnit1Lessons } from "@/data/courses/python/unit-1-foundations";
+import { pythonUnit2Lessons } from "@/data/courses/python/unit-2-oop-stdlib";
 
 /** Minimum percentage required to pass any module exam or final course exam. */
 export const PASS_SCORE_THRESHOLD = 60;
@@ -214,6 +215,17 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Types, operators, `match/case`, functions, lists, tuples, dicts, and sets.",
       lessonSlugs: pythonUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr: "البرمجة الكائنية والوحدات والملفات والمولّدات",
+      titleEn: "OOP, Modules, Files, Exceptions & Generators",
+      descriptionAr:
+        "الأصناف و`dataclass` والوراثة والملفات (`pathlib`) والاستثناءات والمولّدات والمزخرفات.",
+      descriptionEn:
+        "Classes, `dataclass`, inheritance, `pathlib`, exceptions, generators, and decorators.",
+      lessonSlugs: pythonUnit2Lessons.map((l) => l.slug),
     },
   ],
 };
