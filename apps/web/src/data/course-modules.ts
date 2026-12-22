@@ -20,6 +20,7 @@ import { pythonUnit1Lessons } from "@/data/courses/python/unit-1-foundations";
 import { pythonUnit2Lessons } from "@/data/courses/python/unit-2-oop-stdlib";
 import { pythonUnit3Lessons } from "@/data/courses/python/unit-3-advanced-capstone";
 import { angularUnit1Lessons } from "@/data/courses/angular/unit-1-foundations";
+import { angularUnit2Lessons } from "@/data/courses/angular/unit-2-di-forms-http";
 
 /** Minimum percentage required to pass any module exam or final course exam. */
 export const PASS_SCORE_THRESHOLD = 60;
@@ -252,6 +253,17 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Standalone components, `@if`/`@for`, Signals, `input()`/`output()`, pipes, and directives.",
       lessonSlugs: angularUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr: "الخدمات والنماذج التفاعلية والتوجيه و`HttpClient`",
+      titleEn: "Services, DI, Forms, Routing, RxJS & HTTP",
+      descriptionAr:
+        "`inject()`، Reactive Forms، التوجيه وGuards، RxJS + Signals، و`HttpClient`.",
+      descriptionEn:
+        "`inject()`, Reactive Forms, routing & guards, RxJS interop, and `HttpClient`.",
+      lessonSlugs: angularUnit2Lessons.map((l) => l.slug),
     },
   ],
 };
