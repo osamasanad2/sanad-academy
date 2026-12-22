@@ -7,6 +7,7 @@ import { jsUnit1Lessons } from "@/data/courses/javascript/unit-1-foundations";
 import { jsUnit2Lessons } from "@/data/courses/javascript/unit-2-data-structures";
 import { jsUnit3Lessons } from "@/data/courses/javascript/unit-3-browser-security";
 import { jsUnit4Lessons } from "@/data/courses/javascript/unit-4-async-capstone";
+import { reactUnit1Lessons } from "@/data/courses/react/unit-1-foundations";
 
 export type { Course, CourseLesson };
 
@@ -83,60 +84,20 @@ export const courseCatalog: Course[] = [
     titleAr: "React للتطبيقات",
     titleEn: "React applications",
     descriptionAr:
-      "ابنِ واجهات قابلة لإعادة الاستخدام من Components وHooks وState.",
+      "أتقن React 19 من النموذج الذهني وFiber وJSX إلى الحالة وعدم القابلية للتغيير والنماذج ومشروع Thinking in React.",
     descriptionEn:
-      "Build reusable interfaces with components, hooks, and state.",
-    levelAr: "متوسط",
-    levelEn: "Intermediate",
+      "Master React 19 from its mental model, Fiber, and JSX to immutable state, forms, and the Thinking in React project.",
+    levelAr: "متوسط إلى متقدم",
+    levelEn: "Intermediate to advanced",
     roadmapAr: [
-      "Components وJSX",
-      "Props وState",
-      "Hooks",
-      "الأحداث والنماذج",
-      "Routing وData",
+      "النموذج الذهني وFiber وJSX وProps والقوائم والمفاتيح",
+      "الأحداث و`useState` والنماذج ومشروع الوحدة 1",
     ],
     roadmapEn: [
-      "Components and JSX",
-      "Props and state",
-      "Hooks",
-      "Events and forms",
-      "Routing and data",
+      "Mental model, Fiber, JSX, props, lists, and keys",
+      "Events, `useState`, forms, and Unit 1 project",
     ],
-    lessons: [
-      {
-        slug: "react-components",
-        titleAr: "Components وJSX",
-        titleEn: "Components and JSX",
-        summaryAr: "إنشاء أول component وتمرير البيانات بـprops.",
-        summaryEn: "Create your first component and pass props.",
-        duration: "28 دقيقة",
-        source: "https://react.dev/learn",
-        explanationAr: [
-          "المكون دالة أو كائن يقبل props ويعيد JSX يصف واجهة قابلة للتحديث.",
-          "JSX يشبه HTML لكنه يعبر عنه داخل JavaScript ويتحول إلى calls لبناء React Elements.",
-          "يجب أن يعيد المكون عنصرًا واحدًا جذريًا أو Fragment أو مصفوفة من العناصر.",
-          "تتدفق props من المكوّن الأب إلى الابن ولا تعدلها المكونات الابنة مباشرة.",
-          "تُقسم واجهة التفاعل إلى Components صغيرة بمسؤوليات واضحة؛ وهذا يسهل الاختبار وإعادة الاستخدام.",
-        ],
-        explanationEn: [
-          "A component accepts props and returns JSX that describes an updatable interface.",
-          "JSX resembles HTML but lives inside JavaScript and is compiled into React element calls.",
-          "A component must return one root element, Fragment, or array of elements.",
-          "Props flow from parent to child and should not be mutated by the child.",
-          "Break interactions into small components with clear responsibilities to improve reuse and testing.",
-        ],
-        code: "function Welcome({ name }) {\n  return <h1>أهلاً {name}</h1>;\n}",
-        quiz: [
-          {
-            questionAr: "ما اسم المكون؟",
-            questionEn: "What is the component name?",
-            optionsAr: ["Welcome", "name", "h1"],
-            optionsEn: ["Welcome", "name", "h1"],
-            answer: 0,
-          },
-        ],
-      },
-    ],
+    lessons: [...reactUnit1Lessons],
   },
   {
     slug: "angular",
