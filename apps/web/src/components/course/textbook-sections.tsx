@@ -213,7 +213,8 @@ export async function TextbookSections({
 
             return (
               <section
-                className="rounded-md border border-border bg-surface p-5 sm:p-7"
+                className="scroll-mt-24 rounded-md border border-border bg-surface p-5 sm:p-7"
+                id={`section-${sectionIndex + 1}`}
                 key={`${sectionIndex}-${section.title.en}`}
               >
                 <div className="flex items-center gap-3">

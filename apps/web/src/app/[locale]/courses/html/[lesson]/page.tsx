@@ -145,6 +145,10 @@ export default async function HtmlLessonPage({ params }: LessonPageProps) {
 
       <div className="lg:flex">
         <LessonSidebar
+          activeSections={lesson.sections.map((sec, idx) => ({
+            id: `section-${idx + 1}`,
+            title: ar ? sec.title.ar : sec.title.en,
+          }))}
           activeSlug={slug}
           closeLabel={tRoadmap("closeSidebar")}
           courseCode="HTML 2201"
