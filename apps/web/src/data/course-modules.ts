@@ -21,6 +21,7 @@ import { pythonUnit2Lessons } from "@/data/courses/python/unit-2-oop-stdlib";
 import { pythonUnit3Lessons } from "@/data/courses/python/unit-3-advanced-capstone";
 import { angularUnit1Lessons } from "@/data/courses/angular/unit-1-foundations";
 import { angularUnit2Lessons } from "@/data/courses/angular/unit-2-di-forms-http";
+import { angularUnit3Lessons } from "@/data/courses/angular/unit-3-architecture-capstone";
 
 /** Minimum percentage required to pass any module exam or final course exam. */
 export const PASS_SCORE_THRESHOLD = 60;
@@ -264,6 +265,17 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "`inject()`, Reactive Forms, routing & guards, RxJS interop, and `HttpClient`.",
       lessonSlugs: angularUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr: "الأداء وSSR والاختبار والأمان والمشروع الختامي",
+      titleEn: "Performance, SSR, Testing, Security & Capstone",
+      descriptionAr:
+        "`@defer`، SSR، الاختبار، الإتاحة، الأمن، معمارية الحالة، والمشروع الختامي.",
+      descriptionEn:
+        "`@defer`, SSR, testing, a11y, security, state architecture, and capstone.",
+      lessonSlugs: angularUnit3Lessons.map((l) => l.slug),
     },
   ],
 };

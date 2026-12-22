@@ -14,7 +14,14 @@ export default async function DashboardPage() {
   const locale = await getLocale();
   const t = await getTranslations("Dashboard");
 
-  const coreSlugs = ["html", "css", "javascript", "react", "python"] as const;
+  const coreSlugs = [
+    "html",
+    "css",
+    "javascript",
+    "react",
+    "python",
+    "angular",
+  ] as const;
   const courses: DashboardCourseSummary[] = coreSlugs.map((slug) => {
     const modules = getCourseModules(slug);
     const lessons = getCourseLessonsSummary(slug);
