@@ -233,6 +233,36 @@
     "courseProgress": "Course progress: {passed} / {total} modules passed",
     "resetProgress": "Reset progress"
   },
+  "Auth": {
+    "loginTitle": "Sign in",
+    "loginSubtitle": "Sign in to sync your course progress, exam results, and certificates.",
+    "registerTitle": "Create an account",
+    "registerSubtitle": "Create an account to save your learning journey across devices.",
+    "fullNameLabel": "Full name",
+    "fullNamePlaceholder": "e.g. Amina Al-Hassan",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "you@example.com",
+    "passwordLabel": "Password",
+    "passwordHint": "Use at least 10 characters mixing letters and numbers.",
+    "loginSubmit": "Sign in",
+    "registerSubmit": "Create account",
+    "submitting": "Submitting...",
+    "switchToRegister": "Don't have an account?",
+    "registerLink": "Create one",
+    "switchToLogin": "Already have an account?",
+    "loginLink": "Sign in",
+    "localModeTitle": "Local-only mode is active",
+    "localModeBody": "This deployment is running without a connected authentication API (such as static GitHub Pages). Your progress and exam scores are saved locally in your browser.",
+    "backToDashboard": "Back to dashboard",
+    "invalidNameError": "Please enter your full name (at least 2 characters).",
+    "invalidEmailError": "Please enter a valid email address.",
+    "invalidPasswordError": "Password must be at least 10 characters long.",
+    "missingPasswordError": "Please enter your password.",
+    "invalidCredentialsError": "Invalid email or password.",
+    "emailTakenError": "An account with this email already exists.",
+    "weakPasswordError": "Password does not meet security requirements.",
+    "genericError": "Could not complete your request. Please try again."
+  },
   "Footer": {
     "tagline": "Learn programming one step at a time."
   }
