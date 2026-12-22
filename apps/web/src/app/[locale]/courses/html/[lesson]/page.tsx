@@ -6,6 +6,13 @@ import { htmlLessons } from "@/data/html-course";
 import { CodePlayground } from "@/components/course/code-playground";
 import { CourseQuiz } from "@/components/course/course-quiz";
 import { LessonSidebar } from "@/components/course/lesson-sidebar";
+import { RichText } from "@/components/course/rich-text";
+import {
+  TextbookOverview,
+  TextbookPracticeAndSummary,
+  TextbookSections,
+} from "@/components/course/textbook-sections";
+import type { LessonSection } from "@/data/course-types";
 
 type LessonPageProps = {
   params: Promise<{ lesson: string }>;
@@ -19,6 +26,7 @@ export default async function HtmlLessonPage({ params }: LessonPageProps) {
   const { lesson: slug } = await params;
   const locale = await getLocale();
   const t = await getTranslations("Courses");
+  const tRoadmap = await getTranslations("CourseRoadmap");
   const lesson = htmlLessons.find((item) => item.slug === slug);
   if (!lesson) notFound();
 
@@ -55,15 +63,69 @@ export default async function HtmlLessonPage({ params }: LessonPageProps) {
     return { title, lessons: lessonLinks.slice(start, end) };
   });
 
+  // Adapt HtmlLesson sections into the shared textbook section renderer so
+  // HTML lessons get identical academic presentation, inline code, tables, and callouts.
+  const textbookSections: LessonSection[] = lesson.sections.map((section) => ({
+    title: section.title,
+    paragraphs: section.paragraphs ?? {
+      ar: [section.body.ar],
+      en: [section.body.en],
+    },
+    code: section.code
+      ? {
+          language: "HTML",
+          snippet: section.code,
+          explanation: section.codeExplanation,
+        }
+      : undefined,
+    table: section.table,
+    callout: section.callout,
+  }));
+
+  const quizQuestions =
+    lesson.quiz && lesson.quiz.length > 0
+      ? lesson.quiz
+      : [
+          {
+            questionAr: `ما الهدف الأساسي للدرس الحالي: ${lesson.title.ar}؟`,
+            questionEn: `What is the main purpose of ${lesson.title.en}?`,
+            optionsAr: [
+              lesson.objectives.ar[0],
+              "تزيين الصفحة باستخدام JavaScript",
+              "تشغيل قاعدة بيانات",
+            ],
+            optionsEn: [
+              lesson.objectives.en[0],
+              "Style the page with JavaScript",
+              "Run a database",
+            ],
+            answer: 0,
+          },
+          {
+            questionAr: "ما العنصر الأساسي الذي يدعم معنى ودلالة المحتوى؟",
+            questionEn: "Which type of element supports semantic meaning?",
+            optionsAr: ["HTML الدلالي", "تعليقات JavaScript", "صور CSS فقط"],
+            optionsEn: [
+              "Semantic HTML",
+              "JavaScript comments",
+              "CSS images only",
+            ],
+            answer: 0,
+          },
+        ];
+
   return (
     <div className="min-h-[calc(100vh-5rem)] bg-background">
       <div className="border-b border-border bg-surface">
         <Container className="flex h-14 items-center justify-between gap-4">
           <Link
-            className="text-sm font-black text-foreground"
+            className="inline-flex items-center gap-1.5 text-sm font-black text-foreground hover:text-primary"
             href="/courses/html"
           >
-            ← {ar ? "مسار HTML" : "HTML track"}
+            <span aria-hidden="true" className="inline-block rtl:rotate-180">
+              ←
+            </span>
+            <span>{t("backToHtml")}</span>
           </Link>
           <div className="hidden items-center gap-3 text-xs text-muted sm:flex">
             <span>
@@ -86,14 +148,14 @@ export default async function HtmlLessonPage({ params }: LessonPageProps) {
       <div className="lg:flex">
         <LessonSidebar
           activeSlug={slug}
-          closeLabel={ar ? "طي القائمة" : "Collapse course menu"}
+          closeLabel={tRoadmap("closeSidebar")}
           courseCode="HTML 2201"
           courseSlug="html"
           courseTitle={
             ar ? "HTML من الصفر إلى الاحتراف" : "HTML from zero to professional"
           }
           lessons={lessonLinks}
-          openLabel={ar ? "فتح القائمة" : "Open course menu"}
+          openLabel={tRoadmap("openSidebar")}
           units={units}
         />
         <article className="min-w-0 flex-1">
@@ -106,7 +168,9 @@ export default async function HtmlLessonPage({ params }: LessonPageProps) {
                 {ar ? lesson.title.ar : lesson.title.en}
               </h1>
               <p className="mt-5 text-lg leading-9 text-foreground-subtle">
-                {ar ? lesson.description.ar : lesson.description.en}
+                <RichText
+                  text={ar ? lesson.description.ar : lesson.description.en}
+                />
               </p>
               <a
                 className="mt-4 inline-flex text-sm font-bold text-primary hover:underline"
@@ -118,113 +182,94 @@ export default async function HtmlLessonPage({ params }: LessonPageProps) {
               </a>
             </header>
 
-            <section className="mt-8 rounded-md border border-border bg-surface p-5 sm:p-7">
-              <h2 className="text-xl font-black text-foreground">
-                {t("objectives")}
-              </h2>
-              <ul className="mt-4 grid gap-3">
-                {(ar ? lesson.objectives.ar : lesson.objectives.en).map(
-                  (objective) => (
-                    <li
-                      className="flex gap-3 leading-7 text-foreground-subtle"
-                      key={objective}
-                    >
-                      <span className="mt-2 size-2 shrink-0 rounded-full bg-primary" />
-                      {objective}
-                    </li>
-                  ),
-                )}
-              </ul>
-            </section>
+            <TextbookOverview
+              objectives={ar ? lesson.objectives.ar : lesson.objectives.en}
+              prerequisites={
+                lesson.prerequisites
+                  ? ar
+                    ? lesson.prerequisites.ar
+                    : lesson.prerequisites.en
+                  : undefined
+              }
+            />
 
-            <div className="mt-8 space-y-8">
-              {lesson.sections.map((section) => (
-                <section
-                  className="rounded-md border border-border bg-surface p-5 sm:p-7"
-                  key={section.title.ar}
-                >
-                  <h2 className="text-2xl font-black text-foreground">
-                    {ar ? section.title.ar : section.title.en}
-                  </h2>
-                  <p className="mt-4 text-base leading-9 text-foreground-subtle">
-                    {ar ? section.body.ar : section.body.en}
-                  </p>
-                  {section.code && (
-                    <pre
-                      className="mt-5 overflow-x-auto rounded-md border border-border bg-[#0b1220] p-5 font-mono text-sm leading-7 text-[#e8eef8]"
-                      dir="ltr"
-                    >
-                      <code>{section.code}</code>
-                    </pre>
-                  )}
-                </section>
-              ))}
-            </div>
+            <TextbookSections
+              locale={locale}
+              pitfalls={lesson.pitfalls}
+              sections={textbookSections}
+              tables={lesson.tables}
+            />
 
             <section className="mt-8">
               <h2 className="mb-4 text-xl font-black text-foreground">
-                {ar ? "مختبر الكود" : "Code playground"}
+                {tRoadmap("playground")}
               </h2>
               <CodePlayground
                 initialCode={
                   lesson.sections.find((section) => section.code)?.code ??
                   "<h1>مشروعي الأول بـHTML</h1>\n<p>أنشئ صفحة مفيدة ودلالية.</p>"
                 }
-                previewLabel={ar ? "معاينة الكود" : "Code preview"}
-                resetLabel={ar ? "إعادة الكود" : "Reset code"}
-                runLabel={ar ? "تشغيل الكود" : "Run code"}
+                key={lesson.slug}
+                languageLabel="HTML"
+                mode="html"
+                previewLabel={tRoadmap("preview")}
+                resetLabel={tRoadmap("reset")}
+                runLabel={tRoadmap("run")}
               />
             </section>
 
-            <section className="mt-8 rounded-md border border-accent/30 bg-accent-soft p-5 sm:p-7">
-              <h2 className="text-xl font-black text-foreground">
-                {t("exercise")}
-              </h2>
-              <p className="mt-3 leading-8 text-foreground-subtle">
-                {ar ? lesson.exercise.ar : lesson.exercise.en}
-              </p>
-            </section>
+            {lesson.exercises && lesson.exercises.length > 0 ? (
+              <TextbookPracticeAndSummary
+                exercises={lesson.exercises}
+                glossary={lesson.glossary}
+                locale={locale}
+                takeaways={
+                  lesson.takeaways
+                    ? ar
+                      ? lesson.takeaways.ar
+                      : lesson.takeaways.en
+                    : undefined
+                }
+              />
+            ) : (
+              <>
+                <section className="mt-8 rounded-md border border-accent/30 bg-accent-soft p-5 sm:p-7">
+                  <h2 className="text-xl font-black text-foreground">
+                    {t("exercise")}
+                  </h2>
+                  <p className="mt-3 leading-8 text-foreground-subtle">
+                    <RichText
+                      text={ar ? lesson.exercise.ar : lesson.exercise.en}
+                    />
+                  </p>
+                </section>
+                <TextbookPracticeAndSummary
+                  glossary={lesson.glossary}
+                  locale={locale}
+                  takeaways={
+                    lesson.takeaways
+                      ? ar
+                        ? lesson.takeaways.ar
+                        : lesson.takeaways.en
+                      : undefined
+                  }
+                />
+              </>
+            )}
 
             <CourseQuiz
-              correctLabel={ar ? "إجابة صحيحة" : "Correct answer"}
-              incorrectLabel={ar ? "إجابة غير صحيحة" : "Incorrect answer"}
+              correctLabel={tRoadmap("correct")}
+              explanationLabel={tRoadmap("explanation")}
+              incorrectLabel={tRoadmap("incorrect")}
+              key={lesson.slug}
               locale={locale}
-              quiz={[
-                {
-                  questionAr: `ما الهدف الأساسي للدرس الحالي: ${lesson.title.ar}؟`,
-                  questionEn: `What is the main purpose of ${lesson.title.en}?`,
-                  optionsAr: [
-                    lesson.objectives.ar[0],
-                    "تزيين الصفحة باستخدام JavaScript",
-                    "تشغيل قاعدة بيانات",
-                  ],
-                  optionsEn: [
-                    lesson.objectives.en[0],
-                    "Style the page with JavaScript",
-                    "Run a database",
-                  ],
-                  answer: 0,
-                },
-                {
-                  questionAr:
-                    "ما العنصر الأساسي الذي يدعم معنى ودلالة المحتوى؟",
-                  questionEn:
-                    "Which type of element supports semantic meaning?",
-                  optionsAr: [
-                    "HTML الدلالي",
-                    "تعليقات JavaScript",
-                    "صور CSS فقط",
-                  ],
-                  optionsEn: [
-                    "Semantic HTML",
-                    "JavaScript comments",
-                    "CSS images only",
-                  ],
-                  answer: 0,
-                },
-              ]}
-              resetLabel={ar ? "إعادة الاختبار" : "Reset quiz"}
-              title={ar ? "تحقق من فهمك" : "Check your understanding"}
+              nextLabel={tRoadmap("nextQuestion")}
+              previousLabel={tRoadmap("previousQuestion")}
+              questionProgressLabel={tRoadmap("question")}
+              quiz={quizQuestions}
+              resetLabel={tRoadmap("resetQuiz")}
+              submitLabel={tRoadmap("submitAnswers")}
+              title={tRoadmap("quiz")}
             />
 
             <nav

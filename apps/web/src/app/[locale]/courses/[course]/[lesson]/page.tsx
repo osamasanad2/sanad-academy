@@ -6,6 +6,12 @@ import { courseCatalog } from "@/data/course-catalog";
 import { CodePlayground } from "@/components/course/code-playground";
 import { CourseQuiz } from "@/components/course/course-quiz";
 import { LessonSidebar } from "@/components/course/lesson-sidebar";
+import { RichText } from "@/components/course/rich-text";
+import {
+  TextbookOverview,
+  TextbookPracticeAndSummary,
+  TextbookSections,
+} from "@/components/course/textbook-sections";
 
 type CourseLessonProps = {
   params: Promise<{ course: string; lesson: string }>;
@@ -27,6 +33,7 @@ export default async function CourseLessonPage({ params }: CourseLessonProps) {
   const course = courseCatalog.find((item) => item.slug === courseSlug);
   const lesson = course?.lessons.find((item) => item.slug === lessonSlug);
   if (!course || !lesson) notFound();
+
   const t = await getTranslations("CourseRoadmap");
   const lessonLinks = course.lessons.map((item) => ({
     slug: item.slug,
@@ -47,16 +54,22 @@ export default async function CourseLessonPage({ params }: CourseLessonProps) {
   );
   const previousLesson = course.lessons[lessonIndex - 1];
   const nextLesson = course.lessons[lessonIndex + 1];
+  const playgroundMode =
+    lesson.playgroundMode ?? course.playgroundMode ?? "html";
+  const explanations = ar ? lesson.explanationAr : lesson.explanationEn;
 
   return (
     <div className="min-h-[calc(100vh-5rem)] bg-background">
       <div className="border-b border-border bg-surface">
         <Container className="flex h-14 items-center justify-between gap-4">
           <Link
-            className="text-sm font-black text-foreground"
+            className="inline-flex items-center gap-1.5 text-sm font-black text-foreground hover:text-primary"
             href={`/courses/${course.slug}`}
           >
-            ← {t("backToRoadmap")}
+            <span aria-hidden="true" className="inline-block rtl:rotate-180">
+              ←
+            </span>
+            <span>{t("backToRoadmap")}</span>
           </Link>
           <div className="hidden items-center gap-3 text-xs text-muted sm:flex">
             <span>
@@ -77,122 +90,105 @@ export default async function CourseLessonPage({ params }: CourseLessonProps) {
       <div className="lg:flex">
         <LessonSidebar
           activeSlug={lessonSlug}
-          closeLabel={ar ? "طي القائمة" : "Collapse course menu"}
+          closeLabel={t("closeSidebar")}
           courseCode={course.code}
           courseSlug={course.slug}
           courseTitle={ar ? course.titleAr : course.titleEn}
           lessons={lessonLinks}
-          openLabel={ar ? "فتح القائمة" : "Open course menu"}
+          openLabel={t("openSidebar")}
           units={units}
         />
         <article className="min-w-0 flex-1">
           <div className="mx-auto max-w-5xl px-4 py-8 sm:px-8 sm:py-10">
-            <h1 className="text-3xl font-black text-foreground sm:text-5xl">
-              {ar ? lesson.titleAr : lesson.titleEn}
-            </h1>
-            <p className="mt-5 text-lg leading-9 text-foreground-subtle">
-              {ar ? lesson.summaryAr : lesson.summaryEn}
-            </p>
+            <header>
+              <p className="text-sm font-bold text-primary">
+                {t("lesson")} {lessonIndex + 1} / {course.lessons.length}
+              </p>
+              <h1 className="mt-2 text-3xl font-black text-foreground sm:text-5xl">
+                {ar ? lesson.titleAr : lesson.titleEn}
+              </h1>
+              <p className="mt-5 text-lg leading-9 text-foreground-subtle">
+                <RichText text={ar ? lesson.summaryAr : lesson.summaryEn} />
+              </p>
+            </header>
 
-            {course.slug === "css" && lesson.slug === "selectors" && (
-              <section className="mt-8 overflow-hidden rounded-md border border-border bg-surface">
-                <div className="border-b border-border px-5 py-4">
-                  <h2 className="text-xl font-black text-foreground">
-                    {ar ? "أنواع محددات CSS" : "Types of CSS selectors"}
-                  </h2>
-                </div>
-                <div className="grid divide-y divide-border">
-                  {[
-                    {
-                      arTitle: "محدد العنصر",
-                      enTitle: "Element selector",
-                      syntax: "p",
-                      arUse: "يستهدف كل عناصر العنصر المحدد.",
-                      enUse: "Targets all elements of the given type.",
-                    },
-                    {
-                      arTitle: "محدد الفئة",
-                      enTitle: "Class selector",
-                      syntax: ".card",
-                      arUse: "يستهدف العناصر التي لها class بنفس الاسم.",
-                      enUse: "Targets elements sharing a class name.",
-                    },
-                    {
-                      arTitle: "محدد المعرف",
-                      enTitle: "ID selector",
-                      syntax: "#title",
-                      arUse: "يستهدف العنصر الذي له ID فريد.",
-                      enUse: "Targets one uniquely identified element.",
-                    },
-                    {
-                      arTitle: "محدد السمات",
-                      enTitle: "Attribute selector",
-                      syntax: '[type="email"]',
-                      arUse: "يستهدف العناصر بناءً على السمات والقيم.",
-                      enUse: "Targets elements based on attributes and values.",
-                    },
-                  ].map((item) => (
+            <TextbookOverview
+              objectives={ar ? lesson.objectivesAr : lesson.objectivesEn}
+              prerequisites={
+                ar ? lesson.prerequisitesAr : lesson.prerequisitesEn
+              }
+            />
+
+            <TextbookSections
+              locale={locale}
+              pitfalls={lesson.pitfalls}
+              sections={lesson.sections}
+              tables={lesson.tables}
+            />
+
+            {(!lesson.sections || lesson.sections.length === 0) &&
+              explanations.length > 0 && (
+                <section className="mt-8 rounded-md border border-border bg-surface p-5 sm:p-7">
+                  {explanations.map((text, index) => (
                     <div
-                      className="grid gap-3 px-5 py-4 sm:grid-cols-[1fr_10rem_1.5fr]"
-                      key={item.syntax}
+                      className="grid gap-3 border-b border-border py-4 first:pt-0 last:border-b-0 last:pb-0 sm:grid-cols-[3rem_1fr]"
+                      key={`${index}-${text.slice(0, 24)}`}
                     >
-                      <p className="font-bold text-foreground">
-                        {ar ? item.arTitle : item.enTitle}
-                      </p>
-                      <code
-                        className="font-mono text-sm text-primary"
-                        dir="ltr"
-                      >
-                        {item.syntax}
-                      </code>
-                      <p className="text-sm leading-7 text-muted">
-                        {ar ? item.arUse : item.enUse}
+                      <span className="grid size-10 place-items-center rounded-md bg-primary-soft font-mono text-xs font-bold text-primary">
+                        {index + 1}
+                      </span>
+                      <p className="leading-9 text-foreground-subtle">
+                        <RichText text={text} />
                       </p>
                     </div>
                   ))}
-                </div>
-              </section>
-            )}
-
-            <section className="mt-8 rounded-md border border-border bg-surface p-5 sm:p-7">
-              {(ar ? lesson.explanationAr : lesson.explanationEn).map(
-                (text, index) => (
-                  <div
-                    className="grid gap-3 border-b border-border py-4 first:pt-0 last:border-b-0 last:pb-0 sm:grid-cols-[3rem_1fr]"
-                    key={text}
-                  >
-                    <span className="grid size-10 place-items-center rounded-md bg-primary-soft font-mono text-xs font-bold text-primary">
-                      {index + 1}
-                    </span>
-                    <p className="leading-9 text-foreground-subtle">{text}</p>
-                  </div>
-                ),
+                </section>
               )}
-            </section>
 
             <section className="mt-8">
               <h2 className="mb-4 text-xl font-black text-foreground">
                 {t("playground")}
               </h2>
               <CodePlayground
+                consoleEmptyLabel={t("consoleEmpty")}
+                consoleLabel={t("console")}
+                copiedLabel={t("copied")}
+                copyLabel={t("copy")}
                 initialCode={lesson.code}
+                key={lesson.slug}
+                languageLabel={course.languageLabel ?? course.code}
+                mode={playgroundMode}
                 previewLabel={t("preview")}
+                readonlyNotice={t("readonlyNotice")}
                 resetLabel={t("reset")}
                 runLabel={t("run")}
               />
             </section>
 
+            <TextbookPracticeAndSummary
+              exercises={lesson.exercises}
+              glossary={lesson.glossary}
+              locale={locale}
+              takeaways={ar ? lesson.takeawaysAr : lesson.takeawaysEn}
+            />
+
             <CourseQuiz
               correctLabel={t("correct")}
+              explanationLabel={t("explanation")}
               incorrectLabel={t("incorrect")}
+              key={lesson.slug}
               locale={locale}
+              nextLabel={t("nextQuestion")}
+              previousLabel={t("previousQuestion")}
+              questionProgressLabel={t("question")}
               quiz={lesson.quiz}
               resetLabel={t("resetQuiz")}
+              submitLabel={t("submitAnswers")}
               title={t("quiz")}
             />
 
             <nav
-              aria-label={ar ? "تنقل الدروس" : "Lesson navigation"}
+              aria-label={t("lessonNavigation")}
               className="mt-8 grid gap-3 sm:grid-cols-2"
             >
               {previousLesson ? (
@@ -201,7 +197,7 @@ export default async function CourseLessonPage({ params }: CourseLessonProps) {
                   href={`/courses/${course.slug}/${previousLesson.slug}`}
                 >
                   <span className="block text-xs font-bold text-muted">
-                    {ar ? "الدرس السابق" : "Previous lesson"}
+                    {t("previousLesson")}
                   </span>
                   <span className="mt-1 block font-black text-foreground">
                     {ar ? previousLesson.titleAr : previousLesson.titleEn}
@@ -216,7 +212,7 @@ export default async function CourseLessonPage({ params }: CourseLessonProps) {
                   href={`/courses/${course.slug}/${nextLesson.slug}`}
                 >
                   <span className="block text-xs font-bold text-muted">
-                    {ar ? "الدرس التالي" : "Next lesson"}
+                    {t("nextLesson")}
                   </span>
                   <span className="mt-1 block font-black text-foreground">
                     {ar ? nextLesson.titleAr : nextLesson.titleEn}

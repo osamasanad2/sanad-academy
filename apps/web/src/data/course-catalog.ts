@@ -1,3 +1,13 @@
+import type {
+  GlossaryTerm,
+  LessonCallout,
+  LessonExercise,
+  LessonQuizQuestion,
+  LessonSection,
+  LessonTable,
+  PlaygroundMode,
+} from "@/data/course-types";
+
 export type CourseLesson = {
   slug: string;
   titleAr: string;
@@ -6,16 +16,22 @@ export type CourseLesson = {
   summaryEn: string;
   duration: string;
   source: string;
+  prerequisitesAr?: string[];
+  prerequisitesEn?: string[];
+  objectivesAr?: string[];
+  objectivesEn?: string[];
   explanationAr: string[];
   explanationEn: string[];
+  sections?: LessonSection[];
+  tables?: LessonTable[];
+  pitfalls?: LessonCallout[];
+  exercises?: LessonExercise[];
+  takeawaysAr?: string[];
+  takeawaysEn?: string[];
+  glossary?: GlossaryTerm[];
+  playgroundMode?: PlaygroundMode;
   code: string;
-  quiz: {
-    questionAr: string;
-    questionEn: string;
-    optionsAr: string[];
-    optionsEn: string[];
-    answer: number;
-  }[];
+  quiz: LessonQuizQuestion[];
 };
 
 export type Course = {
@@ -27,6 +43,8 @@ export type Course = {
   descriptionEn: string;
   levelAr: string;
   levelEn: string;
+  playgroundMode?: PlaygroundMode;
+  languageLabel?: string;
   roadmapAr: string[];
   roadmapEn: string[];
   lessons: CourseLesson[];
@@ -36,6 +54,8 @@ export const courseCatalog: Course[] = [
   {
     slug: "css",
     code: "CSS",
+    playgroundMode: "html",
+    languageLabel: "HTML / CSS",
     titleAr: "تعلم CSS",
     titleEn: "Learn CSS",
     descriptionAr:
@@ -103,6 +123,68 @@ export const courseCatalog: Course[] = [
         duration: "35 دقيقة",
         source:
           "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Basic_selectors",
+        tables: [
+          {
+            title: {
+              ar: "أنواع محددات CSS الأساسية",
+              en: "Types of core CSS selectors",
+            },
+            headers: {
+              ar: ["النوع", "الصيغة", "الاستخدام"],
+              en: ["Type", "Syntax", "Usage"],
+            },
+            rows: [
+              {
+                cellsAr: [
+                  "محدد العنصر",
+                  "`p`",
+                  "يستهدف كل عناصر العنصر المحدد.",
+                ],
+                cellsEn: [
+                  "Element selector",
+                  "`p`",
+                  "Targets all elements of the given type.",
+                ],
+              },
+              {
+                cellsAr: [
+                  "محدد الفئة",
+                  "`.card`",
+                  "يستهدف العناصر التي لها `class` بنفس الاسم.",
+                ],
+                cellsEn: [
+                  "Class selector",
+                  "`.card`",
+                  "Targets elements sharing a `class` name.",
+                ],
+              },
+              {
+                cellsAr: [
+                  "محدد المعرف",
+                  "`#title`",
+                  "يستهدف العنصر الذي له `id` فريد.",
+                ],
+                cellsEn: [
+                  "ID selector",
+                  "`#title`",
+                  "Targets one uniquely identified element.",
+                ],
+              },
+              {
+                cellsAr: [
+                  "محدد السمات",
+                  '`[type="email"]`',
+                  "يستهدف العناصر بناءً على السمات والقيم.",
+                ],
+                cellsEn: [
+                  "Attribute selector",
+                  '`[type="email"]`',
+                  "Targets elements based on attributes and values.",
+                ],
+              },
+            ],
+          },
+        ],
         explanationAr: [
           "محدد CSS يربط قاعدة النمط بعنصر أو مجموعة عناصر في DOM؛ وصيغة القاعدة هي `selector { property: value; }`.",
           "محدد العنصر `p` يطابق كل فقرات الصفحة، بينما يطابق `*` كل العناصر. تجنب المحدد العام العريض في قواعد لا تحتاجه.",
@@ -1133,6 +1215,8 @@ export const courseCatalog: Course[] = [
   {
     slug: "javascript",
     code: "JS",
+    playgroundMode: "javascript",
+    languageLabel: "JavaScript",
     titleAr: "تعلم JavaScript",
     titleEn: "Learn JavaScript",
     descriptionAr: "ابنِ منطق الويب بمتغيرات الدوال وDOM والتزامن.",
@@ -1228,6 +1312,8 @@ export const courseCatalog: Course[] = [
   {
     slug: "react",
     code: "React",
+    playgroundMode: "readonly",
+    languageLabel: "React (JSX)",
     titleAr: "React للتطبيقات",
     titleEn: "React applications",
     descriptionAr:
@@ -1289,6 +1375,8 @@ export const courseCatalog: Course[] = [
   {
     slug: "angular",
     code: "Ng",
+    playgroundMode: "readonly",
+    languageLabel: "Angular (TypeScript)",
     titleAr: "Angular للمؤسسات",
     titleEn: "Angular for applications",
     descriptionAr:
@@ -1350,6 +1438,8 @@ export const courseCatalog: Course[] = [
   {
     slug: "python",
     code: "PY",
+    playgroundMode: "readonly",
+    languageLabel: "Python 3",
     titleAr: "Python للمبتدئين",
     titleEn: "Python fundamentals",
     descriptionAr: "تعلم المتغيرات والهياكل والدوال ومكتبات Python.",
@@ -1410,6 +1500,8 @@ export const courseCatalog: Course[] = [
   {
     slug: "java",
     code: "JAVA",
+    playgroundMode: "readonly",
+    languageLabel: "Java",
     titleAr: "Java للمطورين",
     titleEn: "Java development",
     descriptionAr: "اتقن Type System والكائنات والمجموعات وواجهات Java.",
