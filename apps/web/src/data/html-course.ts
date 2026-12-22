@@ -1,16 +1,37 @@
+import type {
+  GlossaryTerm,
+  LessonCallout,
+  LessonExercise,
+  LessonQuizQuestion,
+  LessonTable,
+  LocalizedList,
+  LocalizedText,
+} from "@/data/course-types";
+
 export type HtmlLesson = {
   slug: string;
-  title: { ar: string; en: string };
-  description: { ar: string; en: string };
+  title: LocalizedText;
+  description: LocalizedText;
   duration: string;
   source: string;
-  objectives: { ar: string[]; en: string[] };
+  prerequisites?: LocalizedList;
+  objectives: LocalizedList;
   sections: {
-    title: { ar: string; en: string };
-    body: { ar: string; en: string };
+    title: LocalizedText;
+    body: LocalizedText;
+    paragraphs?: LocalizedList;
     code?: string;
+    codeExplanation?: LocalizedText;
+    table?: LessonTable;
+    callout?: LessonCallout;
   }[];
-  exercise: { ar: string; en: string };
+  tables?: LessonTable[];
+  pitfalls?: LessonCallout[];
+  exercise: LocalizedText;
+  exercises?: LessonExercise[];
+  takeaways?: LocalizedList;
+  glossary?: GlossaryTerm[];
+  quiz?: LessonQuizQuestion[];
 };
 
 export const htmlLessons: HtmlLesson[] = [

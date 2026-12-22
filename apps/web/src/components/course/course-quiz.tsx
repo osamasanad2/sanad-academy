@@ -1,22 +1,21 @@
 "use client";
 
 import { useState } from "react";
-
-type QuizItem = {
-  questionAr: string;
-  questionEn: string;
-  optionsAr: string[];
-  optionsEn: string[];
-  answer: number;
-};
+import type { LessonQuizQuestion } from "@/data/course-types";
+import { RichText } from "@/components/course/rich-text";
 
 type CourseQuizProps = {
-  quiz: QuizItem[];
+  quiz: LessonQuizQuestion[];
   locale: string;
   title: string;
   resetLabel: string;
   correctLabel: string;
   incorrectLabel: string;
+  previousLabel?: string;
+  nextLabel?: string;
+  submitLabel?: string;
+  explanationLabel?: string;
+  questionProgressLabel?: string;
 };
 
 export function CourseQuiz({
@@ -26,6 +25,11 @@ export function CourseQuiz({
   resetLabel,
   correctLabel,
   incorrectLabel,
+  previousLabel,
+  nextLabel,
+  submitLabel,
+  explanationLabel,
+  questionProgressLabel,
 }: CourseQuizProps) {
   const [answers, setAnswers] = useState<(number | null)[]>(
     quiz.map(() => null),
@@ -33,7 +37,19 @@ export function CourseQuiz({
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [submitted, setSubmitted] = useState(false);
 
+  if (quiz.length === 0) return null;
+
   const ar = locale === "ar";
+  const resolvedPrevious =
+    previousLabel ?? (ar ? "السؤال السابق" : "Previous question");
+  const resolvedNext = nextLabel ?? (ar ? "السؤال التالي" : "Next question");
+  const resolvedSubmit =
+    submitLabel ?? (ar ? "إرسال الإجابات" : "Submit answers");
+  const resolvedExplanation =
+    explanationLabel ?? (ar ? "التفسير" : "Explanation");
+  const resolvedQuestionWord =
+    questionProgressLabel ?? (ar ? "السؤال" : "Question");
+
   const correctCount = answers.filter(
     (answer, index) => answer === quiz[index]?.answer,
   ).length;
@@ -46,16 +62,24 @@ export function CourseQuiz({
 
   return (
     <section className="mt-8 rounded-md border border-border bg-surface p-5 sm:p-7">
-      <div className="flex items-center justify-between gap-4">
-        <h2 className="text-xl font-black text-foreground">{title}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 className="text-xl font-black text-foreground">{title}</h2>
+          {!submitted && (
+            <p className="mt-1 text-xs font-semibold text-muted">
+              {resolvedQuestionWord} {currentQuestion + 1} / {quiz.length}
+            </p>
+          )}
+        </div>
         <button
-          className="text-xs font-bold text-primary"
+          className="text-xs font-bold text-primary hover:underline"
           onClick={resetQuiz}
           type="button"
         >
           {resetLabel}
         </button>
       </div>
+
       {submitted ? (
         <div className="mt-5">
           <div className="rounded-md bg-primary-soft p-5 text-center">
@@ -63,33 +87,60 @@ export function CourseQuiz({
             <p className="mt-2 text-4xl font-black text-foreground" dir="ltr">
               {Math.round((correctCount / quiz.length) * 100)}%
             </p>
+            <p
+              className="mt-1 text-xs font-semibold text-foreground-subtle"
+              dir="ltr"
+            >
+              {correctCount} / {quiz.length}
+            </p>
           </div>
           <div className="mt-5 grid gap-3">
-            {quiz.map((item, index) => (
-              <div
-                className="rounded-md border border-border px-4 py-3"
-                key={ar ? item.questionAr : item.questionEn}
-              >
-                <p className="font-bold text-foreground">
-                  {index + 1}. {ar ? item.questionAr : item.questionEn}
-                </p>
-                <p
-                  className={
-                    answers[index] === item.answer
-                      ? "mt-2 text-sm font-bold text-success"
-                      : "mt-2 text-sm font-bold text-error"
-                  }
+            {quiz.map((item, index) => {
+              const isCorrect = answers[index] === item.answer;
+              const explanation = ar ? item.explanationAr : item.explanationEn;
+
+              return (
+                <div
+                  className="rounded-md border border-border px-4 py-3"
+                  key={`${index}-${ar ? item.questionAr : item.questionEn}`}
                 >
-                  {answers[index] === item.answer
-                    ? correctLabel
-                    : `${incorrectLabel} — ${
-                        ar
-                          ? item.optionsAr[item.answer]
-                          : item.optionsEn[item.answer]
-                      }`}
-                </p>
-              </div>
-            ))}
+                  <p className="font-bold text-foreground">
+                    {index + 1}.{" "}
+                    <RichText text={ar ? item.questionAr : item.questionEn} />
+                  </p>
+                  <p
+                    className={
+                      isCorrect
+                        ? "mt-2 text-sm font-bold text-success"
+                        : "mt-2 text-sm font-bold text-error"
+                    }
+                  >
+                    {isCorrect ? (
+                      correctLabel
+                    ) : (
+                      <>
+                        {incorrectLabel} —{" "}
+                        <RichText
+                          text={
+                            ar
+                              ? item.optionsAr[item.answer]
+                              : item.optionsEn[item.answer]
+                          }
+                        />
+                      </>
+                    )}
+                  </p>
+                  {explanation && (
+                    <p className="mt-2 rounded-sm bg-surface-soft px-3 py-2 text-sm leading-7 text-foreground-subtle">
+                      <span className="font-bold text-foreground">
+                        {resolvedExplanation}:{" "}
+                      </span>
+                      <RichText text={explanation} />
+                    </p>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       ) : (
@@ -97,16 +148,17 @@ export function CourseQuiz({
           questionIndex === currentQuestion ? (
             <fieldset
               className="mt-5 grid gap-3"
-              key={ar ? item.questionAr : item.questionEn}
+              key={`${questionIndex}-${ar ? item.questionAr : item.questionEn}`}
             >
               <legend className="mb-2 font-bold text-foreground">
-                {questionIndex + 1}. {ar ? item.questionAr : item.questionEn}
+                {questionIndex + 1}.{" "}
+                <RichText text={ar ? item.questionAr : item.questionEn} />
               </legend>
               {(ar ? item.optionsAr : item.optionsEn).map(
                 (option, optionIndex) => (
                   <label
                     className="flex cursor-pointer items-center gap-3 rounded-md border border-border px-3 py-2.5 text-sm text-foreground-subtle hover:bg-surface-soft"
-                    key={option}
+                    key={`${questionIndex}-${optionIndex}`}
                   >
                     <input
                       checked={answers[questionIndex] === optionIndex}
@@ -120,11 +172,26 @@ export function CourseQuiz({
                       }
                       type="radio"
                     />
-                    {option}
+                    <span>
+                      <RichText text={option} />
+                    </span>
                   </label>
                 ),
               )}
-              <div className="mt-3 flex justify-end">
+              <div className="mt-3 flex items-center justify-between gap-3">
+                {currentQuestion > 0 ? (
+                  <button
+                    className="rounded-md border border-border px-4 py-2 text-sm font-bold text-foreground-subtle hover:bg-surface-soft"
+                    onClick={() =>
+                      setCurrentQuestion((current) => Math.max(current - 1, 0))
+                    }
+                    type="button"
+                  >
+                    {resolvedPrevious}
+                  </button>
+                ) : (
+                  <span />
+                )}
                 {currentQuestion < quiz.length - 1 ? (
                   <button
                     className="rounded-md bg-primary px-4 py-2 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-50"
@@ -132,7 +199,7 @@ export function CourseQuiz({
                     onClick={() => setCurrentQuestion((current) => current + 1)}
                     type="button"
                   >
-                    {ar ? "السؤال التالي" : "Next question"}
+                    {resolvedNext}
                   </button>
                 ) : (
                   <button
@@ -141,7 +208,7 @@ export function CourseQuiz({
                     onClick={() => setSubmitted(true)}
                     type="button"
                   >
-                    {ar ? "إرسال الإجابات" : "Submit answers"}
+                    {resolvedSubmit}
                   </button>
                 )}
               </div>
