@@ -29,6 +29,7 @@
     "angularCourseDescription": "Components, Services, Routing, and TypeScript.",
     "pythonCourseDescription": "Core syntax and practical projects.",
     "javaCourseDescription": "Objects, collections, and Java applications.",
+    "typescriptCourseDescription": "Strict typing, generics, and type-safe APIs.",
     "challenges": "Challenges",
     "learn": "Learn",
     "lab": "Code lab",
