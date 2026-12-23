@@ -25,6 +25,9 @@ import { angularUnit3Lessons } from "@/data/courses/angular/unit-3-architecture-
 import { javaUnit1Lessons } from "@/data/courses/java/unit-1-foundations";
 import { javaUnit2Lessons } from "@/data/courses/java/unit-2-core-apis";
 import { javaUnit3Lessons } from "@/data/courses/java/unit-3-advanced-capstone";
+import { tsUnit1Lessons } from "@/data/courses/typescript/unit-1-foundations";
+import { tsUnit2Lessons } from "@/data/courses/typescript/unit-2-type-system";
+import { tsUnit3Lessons } from "@/data/courses/typescript/unit-3-architecture-capstone";
 
 /** Minimum percentage required to pass any module exam or final course exam. */
 export const PASS_SCORE_THRESHOLD = 60;
@@ -314,6 +317,41 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Locks, `CompletableFuture`, virtual threads, GC, `HttpClient`, secure JDBC, JUnit 5, and capstone.",
       lessonSlugs: javaUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  typescript: [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr: "الأساسيات ونظام الأنواع وGenerics",
+      titleEn: "Foundations, Narrowing & Generics",
+      descriptionAr:
+        "`tsconfig.json`، الأنواع الأساسية، `unknown`، تضييق النوع، الواجهات، الأصناف و`#private`، و`Generics`.",
+      descriptionEn:
+        "`tsconfig.json`, primitives, `unknown`, narrowing, interfaces, `#private` classes, and generics.",
+      lessonSlugs: tsUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr: "الأنواع المتقدمة والتحقق وقت التشغيل",
+      titleEn: "Advanced Types & Runtime Validation",
+      descriptionAr:
+        "`Utility Types`، `Mapped Types`، الأنواع الشرطية و`infer`، القوالب النصية، `.d.ts`، `as const`، وأمن الأنواع.",
+      descriptionEn:
+        "Utility, mapped, conditional (`infer`), template literal types, `.d.ts`, `as const`, and runtime validation.",
+      lessonSlugs: tsUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr: "التطبيقات وعقود OpenAPI والاختبار والمشروع الختامي",
+      titleEn: "Apps, OpenAPI Contracts, Testing & Capstone",
+      descriptionAr:
+        "React وNext.js، Node.js، توليد أنواع OpenAPI، معالجة الأخطاء غير المتزامنة، Vitest، Project References، والمشروع الختامي.",
+      descriptionEn:
+        "React/Next.js, Node.js, OpenAPI type generation, async errors, Vitest, Project References, and capstone.",
+      lessonSlugs: tsUnit3Lessons.map((l) => l.slug),
     },
   ],
 };

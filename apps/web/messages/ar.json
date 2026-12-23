@@ -29,6 +29,7 @@
     "angularCourseDescription": "Components وServices وRouting وTypeScript.",
     "pythonCourseDescription": "البنية الأساسية والبرمجة والمشاريع العملية.",
     "javaCourseDescription": "الكائنات والمجموعات وتطبيقات Java.",
+    "typescriptCourseDescription": "الأنواع الصارمة وGenerics وعقود OpenAPI الآمنة.",
     "challenges": "التحديات",
     "learn": "التعلم",
     "lab": "مختبر الكود",

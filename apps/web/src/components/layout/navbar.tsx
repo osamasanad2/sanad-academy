@@ -57,6 +57,11 @@ export function Navbar() {
       description: t("javascriptCourseDescription"),
     },
     {
+      href: "/courses/typescript",
+      label: "TypeScript 5",
+      description: t("typescriptCourseDescription"),
+    },
+    {
       href: "/courses/react",
       label: "React 19",
       description: t("reactCourseDescription"),

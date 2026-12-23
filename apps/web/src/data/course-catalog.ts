@@ -21,6 +21,7 @@ import { javaUnit2Lessons } from "@/data/courses/java/unit-2-core-apis";
 import { javaUnit3Lessons } from "@/data/courses/java/unit-3-advanced-capstone";
 import { tsUnit1Lessons } from "@/data/courses/typescript/unit-1-foundations";
 import { tsUnit2Lessons } from "@/data/courses/typescript/unit-2-type-system";
+import { tsUnit3Lessons } from "@/data/courses/typescript/unit-3-architecture-capstone";
 
 export type { Course, CourseLesson };
 
@@ -227,7 +228,8 @@ export const courseCatalog: Course[] = [
       "الأنواع المساعدة وMapped والشرطية و`infer`",
       "القوالب النصية والوحدات و`.d.ts` و`as const`",
       "التحقق وقت التشغيل وأمن الأنواع",
-      "الاختبارات وتصميم الأنظمة والمشروع الختامي (قريبًا)",
+      "React وNext.js وNode.js وعقود OpenAPI",
+      "Vitest وProject References والمشروع الختامي",
     ],
     roadmapEn: [
       "`tsconfig.json`, primitives, and `unknown`",
@@ -236,8 +238,9 @@ export const courseCatalog: Course[] = [
       "Utility, mapped, conditional types, and `infer`",
       "Template literals, modules, `.d.ts`, and `as const`",
       "Runtime validation and type security",
-      "Testing, architecture, and capstone (coming soon)",
+      "React, Next.js, Node.js, and OpenAPI contracts",
+      "Vitest, Project References, and capstone",
     ],
-    lessons: [...tsUnit1Lessons, ...tsUnit2Lessons],
+    lessons: [...tsUnit1Lessons, ...tsUnit2Lessons, ...tsUnit3Lessons],
   },
 ];
