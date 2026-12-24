@@ -23,6 +23,7 @@ export default async function DashboardPage() {
     "angular",
     "java",
     "typescript",
+    "vue",
   ] as const;
   const courses: DashboardCourseSummary[] = coreSlugs.map((slug) => {
     const modules = getCourseModules(slug);

@@ -72,6 +72,11 @@ export function Navbar() {
       description: t("angularCourseDescription"),
     },
     {
+      href: "/courses/vue",
+      label: "Vue 3",
+      description: t("vueCourseDescription"),
+    },
+    {
       href: "/courses/python",
       label: "Python 3.12+",
       description: t("pythonCourseDescription"),
