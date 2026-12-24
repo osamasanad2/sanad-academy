@@ -30,6 +30,7 @@
     "pythonCourseDescription": "البنية الأساسية والبرمجة والمشاريع العملية.",
     "javaCourseDescription": "الكائنات والمجموعات وتطبيقات Java.",
     "typescriptCourseDescription": "الأنواع الصارمة وGenerics وعقود OpenAPI الآمنة.",
+    "vueCourseDescription": "Composition API وPinia وVue Router وSSR.",
     "challenges": "التحديات",
     "learn": "التعلم",
     "lab": "مختبر الكود",

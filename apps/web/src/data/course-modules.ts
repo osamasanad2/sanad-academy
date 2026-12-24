@@ -28,6 +28,9 @@ import { javaUnit3Lessons } from "@/data/courses/java/unit-3-advanced-capstone";
 import { tsUnit1Lessons } from "@/data/courses/typescript/unit-1-foundations";
 import { tsUnit2Lessons } from "@/data/courses/typescript/unit-2-type-system";
 import { tsUnit3Lessons } from "@/data/courses/typescript/unit-3-architecture-capstone";
+import { vueUnit1Lessons } from "@/data/courses/vue/unit-1-foundations";
+import { vueUnit2Lessons } from "@/data/courses/vue/unit-2-routing-state";
+import { vueUnit3Lessons } from "@/data/courses/vue/unit-3-production-capstone";
 
 /** Minimum percentage required to pass any module exam or final course exam. */
 export const PASS_SCORE_THRESHOLD = 60;
@@ -352,6 +355,41 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "React/Next.js, Node.js, OpenAPI type generation, async errors, Vitest, Project References, and capstone.",
       lessonSlugs: tsUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  vue: [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr: "الأساسيات والتفاعلية والمكوّنات وComposables",
+      titleEn: "Foundations, Reactivity, Components & Composables",
+      descriptionAr:
+        "`SFC` و`<script setup>`، `ref`/`reactive`، التوجيهات و`v-model`، `computed`/`watch`، `Slots`، دورة الحياة، و`Composables`.",
+      descriptionEn:
+        "`SFC` & `<script setup>`, `ref`/`reactive`, directives & `v-model`, `computed`/`watch`, slots, lifecycle, and composables.",
+      lessonSlugs: vueUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr: "التوجيه وPinia والنماذج وHTTP والإتاحة",
+      titleEn: "Vue Router, Pinia, Forms, HTTP & Accessibility",
+      descriptionAr:
+        "`Vue Router 4` وحراس التنقل، `Pinia`، النماذج الميسّرة، `fetch` و`<Suspense>`، `Teleport`، والتدويل `i18n` و`RTL`.",
+      descriptionEn:
+        "`Vue Router 4` guards, `Pinia`, accessible forms, `fetch` & `<Suspense>`, `Teleport`, and `i18n` + `RTL`.",
+      lessonSlugs: vueUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr: "الأداء وSSR وVitest والأمان والمشروع الختامي",
+      titleEn: "Performance, SSR, Vitest, Security & Capstone",
+      descriptionAr:
+        "`v-memo` و`shallowRef`، التصيير الخادمي `SSR`، الاختبار بـ`Vitest`، أمن `XSS`/`CSP`/`CSRF`، معمارية المزايا، والمشروع الختامي.",
+      descriptionEn:
+        "`v-memo` & `shallowRef`, `SSR`/hydration, `Vitest`, `XSS`/`CSP`/`CSRF` security, architecture, and capstone.",
+      lessonSlugs: vueUnit3Lessons.map((l) => l.slug),
     },
   ],
 };

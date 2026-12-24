@@ -24,6 +24,7 @@ import { tsUnit2Lessons } from "@/data/courses/typescript/unit-2-type-system";
 import { tsUnit3Lessons } from "@/data/courses/typescript/unit-3-architecture-capstone";
 import { vueUnit1Lessons } from "@/data/courses/vue/unit-1-foundations";
 import { vueUnit2Lessons } from "@/data/courses/vue/unit-2-routing-state";
+import { vueUnit3Lessons } from "@/data/courses/vue/unit-3-production-capstone";
 
 export type { Course, CourseLesson };
 
@@ -264,7 +265,8 @@ export const courseCatalog: Course[] = [
       "المكوّنات و`Slots` ودورة الحياة و`Composables`",
       "Vue Router وPinia وإدارة الحالة",
       "النماذج وHTTP و`Teleport` و`i18n` و`RTL`",
-      "الأداء وSSR وVitest والأمان والمشروع الختامي (قريبًا)",
+      "الأداء وSSR وVitest والأمان",
+      "معمارية المشاريع وVite والمشروع الختامي",
     ],
     roadmapEn: [
       "Vue 3 setup, SFCs, and `ref`/`reactive` reactivity",
@@ -272,8 +274,9 @@ export const courseCatalog: Course[] = [
       "Components, slots, lifecycle, and composables",
       "Vue Router and Pinia state management",
       "Forms, HTTP, `Teleport`, `i18n`, and `RTL`",
-      "Performance, SSR, Vitest, security, and capstone (coming soon)",
+      "Performance, SSR, Vitest, and security",
+      "Feature architecture, Vite builds, and capstone",
     ],
-    lessons: [...vueUnit1Lessons, ...vueUnit2Lessons],
+    lessons: [...vueUnit1Lessons, ...vueUnit2Lessons, ...vueUnit3Lessons],
   },
 ];
