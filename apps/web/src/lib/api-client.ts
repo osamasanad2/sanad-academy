@@ -27,6 +27,15 @@ export function isApiConfigured(): boolean {
   return getApiBaseUrl().length > 0;
 }
 
+export function getGoogleAuthStartUrl(locale: string): string | null {
+  const baseUrl = getApiBaseUrl();
+  if (!baseUrl) {
+    return null;
+  }
+  const safeLocale = locale === "en" ? "en" : "ar";
+  return `${baseUrl}/api/v1/auth/google/start?locale=${safeLocale}`;
+}
+
 export class ApiError extends Error {
   readonly status: number;
   readonly code: string;

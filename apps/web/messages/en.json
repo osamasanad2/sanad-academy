@@ -265,6 +265,9 @@
     "invalidCredentialsError": "Invalid email or password.",
     "emailTakenError": "An account with this email already exists.",
     "weakPasswordError": "Password does not meet security requirements.",
+    "continueWithGoogle": "Continue with Google",
+    "orContinueWithEmail": "or continue with email",
+    "googleAuthFailedError": "Could not sign in with Google. Please try again or use your email.",
     "genericError": "Could not complete your request. Please try again."
   },
   "Footer": {

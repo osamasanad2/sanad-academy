@@ -1,6 +1,10 @@
+import secrets
+
+from django.conf import settings
 from django.contrib.auth import authenticate, get_user_model, login, logout
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
+from django.http import HttpResponseRedirect
 from django.middleware.csrf import get_token
 from ninja import Router
 from ninja.security import django_auth
@@ -22,7 +26,10 @@ from academy.schemas import (
 from academy.services import (
     PASS_THRESHOLD,
     ExamNotConfiguredError,
+    GoogleOAuthError,
     InvalidSubmissionError,
+    build_google_authorize_url,
+    exchange_google_code_for_profile,
     grade_exam_submission,
     record_graded_exam,
     serialize_course_progress,
@@ -123,6 +130,119 @@ def logout_user(request):
 )
 def get_current_user(request):
     return _user_out(request.user)
+
+
+def _google_oauth_configured() -> bool:
+    return bool(
+        settings.GOOGLE_OAUTH_CLIENT_ID
+        and settings.GOOGLE_OAUTH_CLIENT_SECRET
+        and settings.GOOGLE_OAUTH_REDIRECT_URI
+    )
+
+
+def _safe_locale(raw: str | None) -> str:
+    return raw if raw in {"ar", "en"} else "ar"
+
+
+@auth_router.get(
+    "/google/start",
+    response={302: None, 503: ErrorResponse},
+    operation_id="startGoogleAuth",
+)
+def start_google_auth(request, locale: str = "ar"):
+    if not _google_oauth_configured():
+        return 503, {
+            "code": "GOOGLE_AUTH_NOT_CONFIGURED",
+            "message": "Google OAuth is not configured on this server.",
+        }
+
+    state = secrets.token_urlsafe(32)
+    request.session["google_oauth_state"] = state
+    request.session["google_oauth_locale"] = _safe_locale(locale)
+
+    authorize_url = build_google_authorize_url(
+        client_id=settings.GOOGLE_OAUTH_CLIENT_ID,
+        redirect_uri=settings.GOOGLE_OAUTH_REDIRECT_URI,
+        state=state,
+    )
+    return HttpResponseRedirect(authorize_url)
+
+
+@auth_router.get(
+    "/google/callback",
+    response={302: None, 400: ErrorResponse, 403: ErrorResponse, 503: ErrorResponse},
+    operation_id="googleAuthCallback",
+)
+def google_auth_callback(
+    request,
+    code: str | None = None,
+    state: str | None = None,
+    error: str | None = None,
+):
+    if not _google_oauth_configured():
+        return 503, {
+            "code": "GOOGLE_AUTH_NOT_CONFIGURED",
+            "message": "Google OAuth is not configured on this server.",
+        }
+
+    expected_state = request.session.pop("google_oauth_state", None)
+    locale = _safe_locale(request.session.pop("google_oauth_locale", "ar"))
+
+    if error:
+        return HttpResponseRedirect(
+            f"{settings.FRONTEND_ORIGIN}/{locale}/auth/login?error=google_auth_failed"
+        )
+
+    if (
+        not state
+        or not isinstance(expected_state, str)
+        or not secrets.compare_digest(state, expected_state)
+    ):
+        return 400, {
+            "code": "INVALID_OAUTH_STATE",
+            "message": "Invalid or expired OAuth state token.",
+        }
+
+    if not code:
+        return 400, {
+            "code": "MISSING_OAUTH_CODE",
+            "message": "Missing authorization code.",
+        }
+
+    try:
+        profile = exchange_google_code_for_profile(
+            code=code,
+            client_id=settings.GOOGLE_OAUTH_CLIENT_ID,
+            client_secret=settings.GOOGLE_OAUTH_CLIENT_SECRET,
+            redirect_uri=settings.GOOGLE_OAUTH_REDIRECT_URI,
+        )
+    except GoogleOAuthError:
+        return HttpResponseRedirect(
+            f"{settings.FRONTEND_ORIGIN}/{locale}/auth/login?error=google_auth_failed"
+        )
+
+    email = str(profile.get("email", "")).strip().lower()
+    email_verified = profile.get("email_verified") is True
+    if not email or not email_verified:
+        return 403, {
+            "code": "UNVERIFIED_GOOGLE_EMAIL",
+            "message": "A verified Google email address is required.",
+        }
+
+    full_name = str(profile.get("name") or "").strip()[:150]
+    user = User.objects.filter(email=email).first()
+    if user is None:
+        user = User(
+            username=email,
+            email=email,
+            first_name=full_name,
+        )
+        # Google-only accounts have no local password until explicitly set.
+        user.set_unusable_password()
+        user.save()
+
+    login(request, user, backend="django.contrib.auth.backends.ModelBackend")
+    return HttpResponseRedirect(f"{settings.FRONTEND_ORIGIN}/{locale}/dashboard")
 
 
 @progress_router.get(
