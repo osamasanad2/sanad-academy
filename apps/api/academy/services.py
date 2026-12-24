@@ -174,3 +174,92 @@ def grade_exam_submission(
 
     return correct, len(answer_keys)
 
+
+GOOGLE_AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth"
+GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token"
+GOOGLE_USERINFO_URL = "https://openidconnect.googleapis.com/v1/userinfo"
+
+
+class GoogleOAuthError(Exception):
+    """Raised when Google OAuth code exchange or userinfo lookup fails."""
+
+
+def build_google_authorize_url(
+    *,
+    client_id: str,
+    redirect_uri: str,
+    state: str,
+) -> str:
+    from urllib.parse import urlencode
+
+    params = urlencode(
+        {
+            "client_id": client_id,
+            "redirect_uri": redirect_uri,
+            "response_type": "code",
+            "scope": "openid email profile",
+            "state": state,
+            "prompt": "select_account",
+        }
+    )
+    return f"{GOOGLE_AUTH_URL}?{params}"
+
+
+def exchange_google_code_for_profile(
+    *,
+    code: str,
+    client_id: str,
+    client_secret: str,
+    redirect_uri: str,
+) -> dict:
+    """
+    Exchange an authorization code server-side for a Google OIDC user profile.
+    Never logs or exposes access tokens.
+    """
+    import json
+    from urllib.error import URLError
+    from urllib.parse import urlencode
+    from urllib.request import Request, urlopen
+
+    token_body = urlencode(
+        {
+            "code": code,
+            "client_id": client_id,
+            "client_secret": client_secret,
+            "redirect_uri": redirect_uri,
+            "grant_type": "authorization_code",
+        }
+    ).encode("utf-8")
+
+    token_req = Request(
+        GOOGLE_TOKEN_URL,
+        data=token_body,
+        headers={"Content-Type": "application/x-www-form-urlencoded"},
+        method="POST",
+    )
+    try:
+        with urlopen(token_req, timeout=10) as resp:
+            token_data = json.loads(resp.read().decode("utf-8"))
+    except (URLError, ValueError) as exc:
+        raise GoogleOAuthError("Failed to exchange Google authorization code.") from exc
+
+    access_token = token_data.get("access_token")
+    if not isinstance(access_token, str) or not access_token:
+        raise GoogleOAuthError("Google token response did not include an access token.")
+
+    profile_req = Request(
+        GOOGLE_USERINFO_URL,
+        headers={"Authorization": f"Bearer {access_token}"},
+        method="GET",
+    )
+    try:
+        with urlopen(profile_req, timeout=10) as resp:
+            profile = json.loads(resp.read().decode("utf-8"))
+    except (URLError, ValueError) as exc:
+        raise GoogleOAuthError("Failed to fetch Google user profile.") from exc
+
+    if not isinstance(profile, dict):
+        raise GoogleOAuthError("Unexpected Google userinfo payload.")
+    return profile
+
+

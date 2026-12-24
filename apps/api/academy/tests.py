@@ -239,3 +239,83 @@ class ExamGradingAndCertificateTests(TestCase):
                 call_command("seed_question_keys", dup_handle.name, stdout=StringIO())
 
 
+class GoogleOAuthTests(TestCase):
+    def test_google_start_returns_503_when_unconfigured(self) -> None:
+        from django.test import override_settings
+
+        with override_settings(
+            GOOGLE_OAUTH_CLIENT_ID="",
+            GOOGLE_OAUTH_CLIENT_SECRET="",
+            GOOGLE_OAUTH_REDIRECT_URI="",
+        ):
+            res = self.client.get("/api/v1/auth/google/start")
+            self.assertEqual(res.status_code, 503)
+            self.assertEqual(res.json()["code"], "GOOGLE_AUTH_NOT_CONFIGURED")
+
+    def test_google_start_and_callback_flow_with_state_protection(self) -> None:
+        from unittest.mock import patch
+        from urllib.parse import parse_qs, urlparse
+
+        from django.test import override_settings
+
+        oauth_settings = dict(
+            FRONTEND_ORIGIN="http://localhost:3000",
+            GOOGLE_OAUTH_CLIENT_ID="test-client-id",
+            GOOGLE_OAUTH_CLIENT_SECRET="test-client-secret",
+            GOOGLE_OAUTH_REDIRECT_URI="http://127.0.0.1:8000/api/v1/auth/google/callback",
+        )
+
+        with override_settings(**oauth_settings):
+            start_res = self.client.get("/api/v1/auth/google/start?locale=ar")
+            self.assertEqual(start_res.status_code, 302)
+            location = start_res["Location"]
+            parsed = urlparse(location)
+            self.assertEqual(parsed.netloc, "accounts.google.com")
+            state = parse_qs(parsed.query)["state"][0]
+
+            # Wrong state is rejected with 400 (CSRF protection).
+            bad_state = self.client.get(
+                "/api/v1/auth/google/callback?code=abc&state=tampered"
+            )
+            self.assertEqual(bad_state.status_code, 400)
+            self.assertEqual(bad_state.json()["code"], "INVALID_OAUTH_STATE")
+
+            # Re-start and test unverified email rejection (403).
+            start_res_2 = self.client.get("/api/v1/auth/google/start?locale=en")
+            state_2 = parse_qs(urlparse(start_res_2["Location"]).query)["state"][0]
+            with patch(
+                "academy.api.exchange_google_code_for_profile",
+                return_value={"email": "unverified@example.com", "email_verified": False},
+            ):
+                unverified = self.client.get(
+                    f"/api/v1/auth/google/callback?code=abc&state={state_2}"
+                )
+                self.assertEqual(unverified.status_code, 403)
+                self.assertEqual(unverified.json()["code"], "UNVERIFIED_GOOGLE_EMAIL")
+
+            # Re-start and complete verified Google login.
+            start_res_3 = self.client.get("/api/v1/auth/google/start?locale=ar")
+            state_3 = parse_qs(urlparse(start_res_3["Location"]).query)["state"][0]
+            with patch(
+                "academy.api.exchange_google_code_for_profile",
+                return_value={
+                    "email": "sara.google@example.com",
+                    "email_verified": True,
+                    "name": "Sara Al-Mansoor",
+                },
+            ):
+                cb = self.client.get(
+                    f"/api/v1/auth/google/callback?code=valid-code&state={state_3}"
+                )
+                self.assertEqual(cb.status_code, 302)
+                self.assertEqual(cb["Location"], "http://localhost:3000/ar/dashboard")
+
+            me = self.client.get("/api/v1/auth/me")
+            self.assertEqual(me.status_code, 200)
+            self.assertEqual(me.json()["email"], "sara.google@example.com")
+            self.assertEqual(me.json()["full_name"], "Sara Al-Mansoor")
+            created_user = User.objects.get(email="sara.google@example.com")
+            self.assertFalse(created_user.has_usable_password())
+
+
+

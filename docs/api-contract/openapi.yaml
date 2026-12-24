@@ -134,6 +134,64 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
 
+  /auth/google/start:
+    get:
+      tags: [Auth]
+      operationId: startGoogleAuth
+      summary: Redirect the browser to Google OAuth 2.0 consent screen
+      parameters:
+        - name: locale
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [ar, en]
+            default: ar
+      responses:
+        "302":
+          description: Redirect to Google OAuth authorization endpoint with CSRF state stored in session.
+        "503":
+          description: Google OAuth credentials are not configured on this server.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /auth/google/callback:
+    get:
+      tags: [Auth]
+      operationId: googleAuthCallback
+      summary: Complete Google OAuth 2.0 sign-in and create an HttpOnly session
+      parameters:
+        - name: code
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: state
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: error
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "302":
+          description: Authenticated successfully and redirected to the learner dashboard (or back to login with error query parameter).
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "503":
+          description: Google OAuth credentials are not configured on this server.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
   /progress:
     get:
       tags: [Progress]

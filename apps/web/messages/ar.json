@@ -265,6 +265,9 @@
     "invalidCredentialsError": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
     "emailTakenError": "هذا البريد الإلكتروني مستخدم مسبقًا.",
     "weakPasswordError": "كلمة المرور لا تستوفي متطلبات الأمان.",
+    "continueWithGoogle": "المتابعة عبر حساب قوقل",
+    "orContinueWithEmail": "أو بالبريد الإلكتروني",
+    "googleAuthFailedError": "تعذّرت المتابعة عبر حساب قوقل. حاول مرة أخرى أو استخدم البريد الإلكتروني.",
     "genericError": "تعذّر إتمام الطلب. حاول مرة أخرى لاحقًا."
   },
   "Footer": {
