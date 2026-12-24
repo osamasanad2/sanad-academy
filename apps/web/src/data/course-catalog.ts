@@ -22,6 +22,7 @@ import { javaUnit3Lessons } from "@/data/courses/java/unit-3-advanced-capstone";
 import { tsUnit1Lessons } from "@/data/courses/typescript/unit-1-foundations";
 import { tsUnit2Lessons } from "@/data/courses/typescript/unit-2-type-system";
 import { tsUnit3Lessons } from "@/data/courses/typescript/unit-3-architecture-capstone";
+import { vueUnit1Lessons } from "@/data/courses/vue/unit-1-foundations";
 
 export type { Course, CourseLesson };
 
@@ -242,5 +243,34 @@ export const courseCatalog: Course[] = [
       "Vitest, Project References, and capstone",
     ],
     lessons: [...tsUnit1Lessons, ...tsUnit2Lessons, ...tsUnit3Lessons],
+  },
+  {
+    slug: "vue",
+    code: "VUE",
+    playgroundMode: "readonly",
+    languageLabel: "Vue 3",
+    titleAr: "Vue 3 لبناء التطبيقات الحديثة",
+    titleEn: "Vue 3 for modern web apps",
+    descriptionAr:
+      "مسار جامعي شامل في Vue 3.5+ بـComposition API وTypeScript من ملفات SFC ونظام التفاعلية والتوجيهات والمكوّنات وComposables إلى Vue Router وPinia والاختبار والأمان والمشروع الختامي.",
+    descriptionEn:
+      "A comprehensive university-level Vue 3.5+ track with Composition API and TypeScript, from SFCs, reactivity, directives, components, and composables to Vue Router, Pinia, testing, security, and a capstone.",
+    levelAr: "مبتدئ إلى متقدم",
+    levelEn: "Beginner to advanced",
+    roadmapAr: [
+      "إعداد Vue 3 وSFC ونظام التفاعلية `ref`/`reactive`",
+      "القوالب والتوجيهات و`v-model` و`computed`/`watch`",
+      "المكوّنات و`Slots` ودورة الحياة و`Composables`",
+      "Vue Router وPinia وإدارة الحالة وHTTP (قريبًا)",
+      "الأداء وSSR وVitest والأمان والمشروع الختامي (قريبًا)",
+    ],
+    roadmapEn: [
+      "Vue 3 setup, SFCs, and `ref`/`reactive` reactivity",
+      "Templates, directives, `v-model`, and `computed`/`watch`",
+      "Components, slots, lifecycle, and composables",
+      "Vue Router, Pinia state, and HTTP (coming soon)",
+      "Performance, SSR, Vitest, security, and capstone (coming soon)",
+    ],
+    lessons: [...vueUnit1Lessons],
   },
 ];
