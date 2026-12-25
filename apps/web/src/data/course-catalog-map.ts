@@ -89,7 +89,8 @@ export const courseCatalogMap: CourseDomain[] = [
         code: "Next",
         titleAr: "Next.js",
         titleEn: "Next.js",
-        status: "planned",
+        status: "inProgress",
+        href: "/courses/nextjs",
       },
       {
         slug: "nodejs",
