@@ -27,6 +27,7 @@ import { vueUnit2Lessons } from "@/data/courses/vue/unit-2-routing-state";
 import { vueUnit3Lessons } from "@/data/courses/vue/unit-3-production-capstone";
 import { nextjsUnit1Lessons } from "@/data/courses/nextjs/unit-1-app-router";
 import { nextjsUnit2Lessons } from "@/data/courses/nextjs/unit-2-fullstack-patterns";
+import { nextjsUnit3Lessons } from "@/data/courses/nextjs/unit-3-production-capstone";
 
 export type { Course, CourseLesson };
 
@@ -300,7 +301,8 @@ export const courseCatalog: Course[] = [
       "جلب البيانات والتخزين المؤقت وMetadata وRoute Handlers",
       "Server Actions وMiddleware وDAL والمصادقة",
       "التدويل i18n وParallel Routes وSSG/ISR وقواعد البيانات",
-      "الأداء والاختبار والأمان والنشر والمشروع الختامي (قريبًا)",
+      "الأداء وCSP والأمن والاختبار والمراقبة",
+      "Monorepo وDocker وGitHub Pages والمشروع الختامي",
     ],
     roadmapEn: [
       "App Router architecture and Server/Client Components",
@@ -308,8 +310,13 @@ export const courseCatalog: Course[] = [
       "Data fetching, caching, Metadata, and Route Handlers",
       "Server Actions, Middleware, DAL, and authentication",
       "i18n/RTL, parallel routes, SSG/ISR, and databases",
-      "Performance, testing, security, deployment, and capstone (coming soon)",
+      "Performance, CSP security, testing, and observability",
+      "Monorepo, Docker/GitHub Pages deployment, and capstone",
     ],
-    lessons: [...nextjsUnit1Lessons, ...nextjsUnit2Lessons],
+    lessons: [
+      ...nextjsUnit1Lessons,
+      ...nextjsUnit2Lessons,
+      ...nextjsUnit3Lessons,
+    ],
   },
 ];

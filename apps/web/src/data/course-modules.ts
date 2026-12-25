@@ -31,6 +31,9 @@ import { tsUnit3Lessons } from "@/data/courses/typescript/unit-3-architecture-ca
 import { vueUnit1Lessons } from "@/data/courses/vue/unit-1-foundations";
 import { vueUnit2Lessons } from "@/data/courses/vue/unit-2-routing-state";
 import { vueUnit3Lessons } from "@/data/courses/vue/unit-3-production-capstone";
+import { nextjsUnit1Lessons } from "@/data/courses/nextjs/unit-1-app-router";
+import { nextjsUnit2Lessons } from "@/data/courses/nextjs/unit-2-fullstack-patterns";
+import { nextjsUnit3Lessons } from "@/data/courses/nextjs/unit-3-production-capstone";
 
 /** Minimum percentage required to pass any module exam or final course exam. */
 export const PASS_SCORE_THRESHOLD = 60;
@@ -390,6 +393,41 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "`v-memo` & `shallowRef`, `SSR`/hydration, `Vitest`, `XSS`/`CSP`/`CSRF` security, architecture, and capstone.",
       lessonSlugs: vueUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  nextjs: [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr: "معمارية App Router ومكوّنات الخادم وRoute Handlers",
+      titleEn: "App Router, Server Components & Route Handlers",
+      descriptionAr:
+        "بنية `app/`، مكوّنات الخادم والعميل، التوجيه الديناميكي، `loading`/`error`، التخزين المؤقت، `Metadata`، و`route.ts`.",
+      descriptionEn:
+        "`app/` conventions, RSC vs Client Components, dynamic routes, streaming/error boundaries, caching, Metadata, and Route Handlers.",
+      lessonSlugs: nextjsUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr: "Server Actions والمصادقة وDAL والتدويل واستراتيجيات التصيير",
+      titleEn: "Server Actions, Auth DAL, i18n & Rendering Strategies",
+      descriptionAr:
+        "`Server Actions`، `Middleware`/`Proxy`، الجلسات و`DAL`، التدويل و`RTL`، المسارات المتوازية، `SSG`/`ISR`، وقواعد البيانات.",
+      descriptionEn:
+        "Server Actions, Proxy/Middleware, HttpOnly sessions & DAL, i18n/RTL, parallel routes, SSG/ISR, and DB transactions.",
+      lessonSlugs: nextjsUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr: "الأداء والأمن والاختبار والمراقبة والنشر والمشروع الختامي",
+      titleEn: "Performance, Security, Testing, Deployment & Capstone",
+      descriptionAr:
+        "`Core Web Vitals`، أمن `CSP`/`CSRF`/`SSRF`، `Vitest` و`Playwright`، `Instrumentation`، `Monorepo`، Docker/Pages، والمشروع الختامي.",
+      descriptionEn:
+        "Core Web Vitals, CSP/CSRF/SSRF hardening, Vitest/Playwright, instrumentation, pnpm monorepo, Docker/Pages, and capstone.",
+      lessonSlugs: nextjsUnit3Lessons.map((l) => l.slug),
     },
   ],
 };
