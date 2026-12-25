@@ -25,6 +25,7 @@ import { tsUnit3Lessons } from "@/data/courses/typescript/unit-3-architecture-ca
 import { vueUnit1Lessons } from "@/data/courses/vue/unit-1-foundations";
 import { vueUnit2Lessons } from "@/data/courses/vue/unit-2-routing-state";
 import { vueUnit3Lessons } from "@/data/courses/vue/unit-3-production-capstone";
+import { nextjsUnit1Lessons } from "@/data/courses/nextjs/unit-1-app-router";
 
 export type { Course, CourseLesson };
 
@@ -278,5 +279,34 @@ export const courseCatalog: Course[] = [
       "Feature architecture, Vite builds, and capstone",
     ],
     lessons: [...vueUnit1Lessons, ...vueUnit2Lessons, ...vueUnit3Lessons],
+  },
+  {
+    slug: "nextjs",
+    code: "NEXT",
+    playgroundMode: "readonly",
+    languageLabel: "Next.js",
+    titleAr: "Next.js App Router للإنتاج",
+    titleEn: "Next.js App Router for production",
+    descriptionAr:
+      "مسار جامعي شامل في Next.js 15/16 App Router من Server/Client Components والتوجيه والتخزين المؤقت وRoute Handlers إلى Server Actions والمصادقة والتدويل والأداء والمشروع الختامي.",
+    descriptionEn:
+      "A comprehensive university-level Next.js 15/16 App Router track from Server/Client Components, routing, caching, and Route Handlers to Server Actions, auth, i18n, performance, and a capstone.",
+    levelAr: "متوسط إلى متقدم",
+    levelEn: "Intermediate to advanced",
+    roadmapAr: [
+      "معمارية App Router وServer/Client Components",
+      "التوجيه الديناميكي وLayouts وStreaming",
+      "جلب البيانات والتخزين المؤقت وMetadata وRoute Handlers",
+      "Server Actions والنماذج وMiddleware والمصادقة (قريبًا)",
+      "التدويل i18n والأداء والاختبار والنشر والمشروع الختامي (قريبًا)",
+    ],
+    roadmapEn: [
+      "App Router architecture and Server/Client Components",
+      "Dynamic routes, layouts, and streaming boundaries",
+      "Data fetching, caching, Metadata, and Route Handlers",
+      "Server Actions, forms, Middleware, and auth (coming soon)",
+      "i18n, performance, testing, deployment, and capstone (coming soon)",
+    ],
+    lessons: [...nextjsUnit1Lessons],
   },
 ];
