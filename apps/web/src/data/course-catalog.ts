@@ -26,6 +26,7 @@ import { vueUnit1Lessons } from "@/data/courses/vue/unit-1-foundations";
 import { vueUnit2Lessons } from "@/data/courses/vue/unit-2-routing-state";
 import { vueUnit3Lessons } from "@/data/courses/vue/unit-3-production-capstone";
 import { nextjsUnit1Lessons } from "@/data/courses/nextjs/unit-1-app-router";
+import { nextjsUnit2Lessons } from "@/data/courses/nextjs/unit-2-fullstack-patterns";
 
 export type { Course, CourseLesson };
 
@@ -297,16 +298,18 @@ export const courseCatalog: Course[] = [
       "معمارية App Router وServer/Client Components",
       "التوجيه الديناميكي وLayouts وStreaming",
       "جلب البيانات والتخزين المؤقت وMetadata وRoute Handlers",
-      "Server Actions والنماذج وMiddleware والمصادقة (قريبًا)",
-      "التدويل i18n والأداء والاختبار والنشر والمشروع الختامي (قريبًا)",
+      "Server Actions وMiddleware وDAL والمصادقة",
+      "التدويل i18n وParallel Routes وSSG/ISR وقواعد البيانات",
+      "الأداء والاختبار والأمان والنشر والمشروع الختامي (قريبًا)",
     ],
     roadmapEn: [
       "App Router architecture and Server/Client Components",
       "Dynamic routes, layouts, and streaming boundaries",
       "Data fetching, caching, Metadata, and Route Handlers",
-      "Server Actions, forms, Middleware, and auth (coming soon)",
-      "i18n, performance, testing, deployment, and capstone (coming soon)",
+      "Server Actions, Middleware, DAL, and authentication",
+      "i18n/RTL, parallel routes, SSG/ISR, and databases",
+      "Performance, testing, security, deployment, and capstone (coming soon)",
     ],
-    lessons: [...nextjsUnit1Lessons],
+    lessons: [...nextjsUnit1Lessons, ...nextjsUnit2Lessons],
   },
 ];
