@@ -43,6 +43,9 @@ import { flutterUnit3Lessons } from "@/data/courses/flutter/unit-3-production-ca
 import { reactNativeUnit1Lessons } from "@/data/courses/react-native/unit-1-foundations";
 import { reactNativeUnit2Lessons } from "@/data/courses/react-native/unit-2-state-data";
 import { reactNativeUnit3Lessons } from "@/data/courses/react-native/unit-3-production-capstone";
+import { gitGithubUnit1Lessons } from "@/data/courses/git-github/unit-1-foundations";
+import { gitGithubUnit2Lessons } from "@/data/courses/git-github/unit-2-collaboration";
+import { gitGithubUnit3Lessons } from "@/data/courses/git-github/unit-3-professional";
 
 export type { Course, CourseLesson };
 
@@ -521,6 +524,45 @@ export const courseCatalog: Course[] = [
       ...reactNativeUnit1Lessons,
       ...reactNativeUnit2Lessons,
       ...reactNativeUnit3Lessons,
+    ],
+  },
+  {
+    slug: "git-github",
+    code: "Git",
+    playgroundMode: "readonly",
+    languageLabel: "Git / GitHub",
+    titleAr: "Git وGitHub: التحكم بالإصدارات والعمل الجماعي الاحترافي",
+    titleEn: "Git and GitHub: Version Control and Professional Teamwork",
+    descriptionAr:
+      "مسار جامعي في Git وGitHub من النموذج الذهني إلى الإنتاج: الكائنات واللقطات والمناطق الثلاث، الإعداد و.gitignore، منطقة التجهيز والكوميتات الذرية، فحص التاريخ، التفرع والدمج، التراجع الآمن، ثم الريموتات وطلبات السحب والمراجعات وحل التعارضات وإعادة الأساس وGitHub Actions والقضايا والإصدارات، وصولًا إلى استرداد reflog والمستودعات الكبيرة والأمن والأسرار والتوقيع وسير العمل والمساهمة مفتوحة المصدر والأتمتة ومشروع ختامي لمستودع فريق بمعايير إنتاجية. موقعه في المسار الموجّه: مهارة أساسية مبكرة بعد أساسيات HTML وCSS وJavaScript وقبل أي مشروع جماعي، وترافق كل كورس لاحق في المنصة.",
+    descriptionEn:
+      "A university-level track in Git and GitHub from the mental model to production: objects, snapshots and the three areas, setup and .gitignore, the staging area and atomic commits, history inspection, branching and merging, safe undoing, then remotes, pull requests and reviews, conflict resolution, rebasing, GitHub Actions, issues and releases, through to reflog recovery, large repositories, security, secrets and signing, workflows, open-source contribution, automation, and a production-grade team-repository capstone. Guided-path placement: an early core skill after HTML, CSS and JavaScript basics and before any team project, accompanying every later course on the platform.",
+    levelAr: "مبتدئ إلى متقدم",
+    levelEn: "Beginner to advanced",
+    roadmapAr: [
+      "النموذج الذهني: لقطات وكائنات والمناطق الثلاث",
+      "الإعداد وأول مستودع و.gitignore ومنطقة التجهيز والكوميتات الذرية",
+      "فحص التاريخ والتفرع والدمج والتراجع الآمن ومشروع الوحدة",
+      "الريموتات وGitHub وطلبات السحب والمراجعات وحماية الفروع",
+      "حل التعارضات وإعادة الأساس وإعادة كتابة التاريخ بأمان",
+      "GitHub Actions والقضايا والمشاريع والإصدارات ومشروع الوحدة",
+      "استرداد reflog والمستودعات الكبيرة والأمن والأسرار والتوقيع",
+      "سير العمل والمساهمة مفتوحة المصدر والأتمتة والمشروع الختامي",
+    ],
+    roadmapEn: [
+      "The mental model: snapshots, objects, and the three areas",
+      "Setup, first repository, .gitignore, staging, and atomic commits",
+      "History inspection, branching and merging, safe undoing, and the unit project",
+      "Remotes and GitHub, pull requests, reviews, and branch protection",
+      "Conflict resolution, rebasing, and safe history rewriting",
+      "GitHub Actions, issues, projects, releases, and the unit project",
+      "Reflog recovery, large repositories, security, secrets, and signing",
+      "Workflows, open-source contribution, automation, and the capstone",
+    ],
+    lessons: [
+      ...gitGithubUnit1Lessons,
+      ...gitGithubUnit2Lessons,
+      ...gitGithubUnit3Lessons,
     ],
   },
 ];

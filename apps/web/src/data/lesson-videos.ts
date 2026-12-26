@@ -1,0 +1,24 @@
+// YouTube video IDs for lesson explainer videos, keyed by
+// course slug -> lesson slug -> YouTube video ID.
+// Adding a video is one line: add the lesson slug and its ID under its course.
+// Videos are produced per lesson and uploaded to the Sanad Academy channel
+// (https://www.youtube.com/@SanadAcademyCode); embedding uses
+// youtube-nocookie so no tracking cookies are set before playback.
+export const lessonVideos: Record<string, Record<string, string>> = {
+  html: {
+    "basic-html-syntax": "2fNawCDNUQQ",
+    "document-metadata": "Cq4PFMfXxYw",
+    "headings-paragraphs": "kGodNT9k3Fc",
+    "emphasis-importance": "veqNKrVVJQc",
+    lists: "XZnBeFd5gRM",
+    links: "FmCuEUP9Z9M",
+    images: "u9OXYZkhWvo",
+  },
+};
+
+export function getLessonVideoId(
+  courseSlug: string,
+  lessonSlug: string,
+): string | undefined {
+  return lessonVideos[courseSlug]?.[lessonSlug];
+}

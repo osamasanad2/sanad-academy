@@ -7,6 +7,8 @@ import { CodePlayground } from "@/components/course/code-playground";
 import { CourseQuiz } from "@/components/course/course-quiz";
 import { LessonGateGuard } from "@/components/course/lesson-gate-guard";
 import { LessonSidebar } from "@/components/course/lesson-sidebar";
+import { LessonVideo } from "@/components/course/lesson-video";
+import { getLessonVideoId } from "@/data/lesson-videos";
 import { RichText } from "@/components/course/rich-text";
 import {
   TextbookOverview,
@@ -34,6 +36,7 @@ export default async function HtmlLessonPage({ params }: LessonPageProps) {
   if (!lesson) notFound();
 
   const ar = locale === "ar";
+  const videoId = getLessonVideoId("html", slug);
   const lessonIndex = htmlLessons.findIndex((item) => item.slug === slug);
   const previousLesson = htmlLessons[lessonIndex - 1];
   const nextLesson = htmlLessons[lessonIndex + 1];
@@ -193,6 +196,15 @@ export default async function HtmlLessonPage({ params }: LessonPageProps) {
                   {t("officialSource")} ↗
                 </a>
               </header>
+
+              {videoId ? (
+                <LessonVideo
+                  heading={t("videoTitle")}
+                  title={ar ? lesson.title.ar : lesson.title.en}
+                  videoId={videoId}
+                  watchLabel={t("watchOnYoutube")}
+                />
+              ) : null}
 
               <TextbookOverview
                 objectives={ar ? lesson.objectives.ar : lesson.objectives.en}

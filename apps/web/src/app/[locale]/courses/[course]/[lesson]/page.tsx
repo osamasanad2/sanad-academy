@@ -7,6 +7,8 @@ import { CodePlayground } from "@/components/course/code-playground";
 import { CourseQuiz } from "@/components/course/course-quiz";
 import { LessonGateGuard } from "@/components/course/lesson-gate-guard";
 import { LessonSidebar } from "@/components/course/lesson-sidebar";
+import { LessonVideo } from "@/components/course/lesson-video";
+import { getLessonVideoId } from "@/data/lesson-videos";
 import { RichText } from "@/components/course/rich-text";
 import {
   TextbookOverview,
@@ -65,6 +67,7 @@ export default async function CourseLessonPage({ params }: CourseLessonProps) {
   );
   const previousLesson = course.lessons[lessonIndex - 1];
   const nextLesson = course.lessons[lessonIndex + 1];
+  const videoId = getLessonVideoId(course.slug, lesson.slug);
   const playgroundMode =
     lesson.playgroundMode ?? course.playgroundMode ?? "html";
   const explanations = ar ? lesson.explanationAr : lesson.explanationEn;
@@ -138,6 +141,15 @@ export default async function CourseLessonPage({ params }: CourseLessonProps) {
                   <RichText text={ar ? lesson.summaryAr : lesson.summaryEn} />
                 </p>
               </header>
+
+              {videoId ? (
+                <LessonVideo
+                  heading={t("videoTitle")}
+                  title={ar ? lesson.titleAr : lesson.titleEn}
+                  videoId={videoId}
+                  watchLabel={t("watchOnYoutube")}
+                />
+              ) : null}
 
               <TextbookOverview
                 objectives={ar ? lesson.objectivesAr : lesson.objectivesEn}
