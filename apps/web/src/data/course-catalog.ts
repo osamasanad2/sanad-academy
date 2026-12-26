@@ -37,6 +37,9 @@ import { djangoUnit3Lessons } from "@/data/courses/django/unit-3-api-production-
 import { restOpenapiUnit1Lessons } from "@/data/courses/rest-openapi/unit-1-rest-foundations";
 import { restOpenapiUnit2Lessons } from "@/data/courses/rest-openapi/unit-2-openapi-contract";
 import { restOpenapiUnit3Lessons } from "@/data/courses/rest-openapi/unit-3-production-capstone";
+import { flutterUnit1Lessons } from "@/data/courses/flutter/unit-1-foundations";
+import { flutterUnit2Lessons } from "@/data/courses/flutter/unit-2-state-data";
+import { flutterUnit3Lessons } from "@/data/courses/flutter/unit-3-production-capstone";
 
 export type { Course, CourseLesson };
 
@@ -437,6 +440,45 @@ export const courseCatalog: Course[] = [
       ...restOpenapiUnit1Lessons,
       ...restOpenapiUnit2Lessons,
       ...restOpenapiUnit3Lessons,
+    ],
+  },
+  {
+    slug: "flutter",
+    code: "Flutter",
+    playgroundMode: "readonly",
+    languageLabel: "Flutter / Dart",
+    titleAr: "تطوير تطبيقات الهاتف بـFlutter وDart",
+    titleEn: "Mobile development with Flutter and Dart",
+    descriptionAr:
+      "مسار جامعي في تطوير تطبيقات الهاتف بـFlutter وDart من الأساس إلى الإنتاج: لغة Dart وشجرة الودجت والتخطيط والقيود وMaterial 3 والقوائم والنماذج والتنقل، ثم إدارة الحالة والبرمجة غير المتزامنة وHTTP وJSON والتخزين المحلي وFirebase والاختبارات، وصولًا إلى الرسوم المتحركة والقنوات الأصلية والأداء والنكهات وCI/CD والنشر على المتاجر والإتاحة وRTL ومشروع ختامي إنتاجي. موقعه في المسار الموجّه: تخصص تطبيقات هاتف بعد كورس برمجة أول مثل JavaScript أو Python، ويُفضّل كورس REST/OpenAPI قبل وحدة البيانات.",
+    descriptionEn:
+      "A university-level track in mobile development with Flutter and Dart, from foundations to production: the Dart language, the widget tree, layout and constraints, Material 3, lists and forms, and navigation, then state management, async programming, HTTP and JSON, local persistence, Firebase, and testing, through to animations, platform channels, performance, flavors, CI/CD and store release, accessibility and RTL, and a production capstone. Guided-path placement: a mobile specialization after a first programming course such as JavaScript or Python, with the REST/OpenAPI course recommended before the data unit.",
+    levelAr: "مبتدئ إلى متقدم",
+    levelEn: "Beginner to advanced",
+    roadmapAr: [
+      "أساسيات Dart: الأمان من null والثوابت والمجموعات والأصناف والأنماط",
+      "شجرة الودجت ودورة حياة الحالة والتخطيط والقيود والفيض",
+      "Material 3 والسمات والقوائم والنماذج والتنقل والتوجيه",
+      "إدارة الحالة: Provider وRiverpod وBloc وقرار الاختيار",
+      "البرمجة غير المتزامنة وHTTP وJSON والنماذج والتخزين المحلي",
+      "Firebase والاختبارات الوحدوية والودجت ومشروع الوحدة",
+      "الرسوم المتحركة والرسم المخصص والقنوات الأصلية والأذونات",
+      "الأداء والنكهات وCI/CD والنشر على المتاجر والإتاحة وRTL والمشروع الختامي",
+    ],
+    roadmapEn: [
+      "Dart essentials: null safety, constants, collections, classes, and patterns",
+      "The widget tree, state lifecycle, layout, constraints, and overflow",
+      "Material 3 theming, lists, forms, navigation, and routing",
+      "State management: Provider, Riverpod, Bloc, and the decision",
+      "Async programming, HTTP and JSON models, and local persistence",
+      "Firebase, unit and widget testing, and the unit project",
+      "Animations, custom painters, platform channels, and permissions",
+      "Performance, flavors, CI/CD, store release, accessibility, RTL, and the capstone",
+    ],
+    lessons: [
+      ...flutterUnit1Lessons,
+      ...flutterUnit2Lessons,
+      ...flutterUnit3Lessons,
     ],
   },
 ];

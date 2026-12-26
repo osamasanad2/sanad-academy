@@ -97,6 +97,11 @@ export function Navbar() {
       description: t("restOpenapiCourseDescription"),
     },
     {
+      href: "/courses/flutter",
+      label: "Flutter",
+      description: t("flutterCourseDescription"),
+    },
+    {
       href: "/courses/python",
       label: "Python 3.12+",
       description: t("pythonCourseDescription"),
