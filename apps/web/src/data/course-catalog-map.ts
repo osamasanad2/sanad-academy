@@ -129,7 +129,8 @@ export const courseCatalogMap: CourseDomain[] = [
         code: "RN",
         titleAr: "تطوير تطبيقات الهاتف بـReact Native",
         titleEn: "Mobile development with React Native",
-        status: "planned",
+        status: "available",
+        href: "/courses/react-native",
       },
       {
         slug: "git-github",

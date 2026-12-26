@@ -36,6 +36,7 @@
     "djangoCourseDescription": "Django and Django Ninja backends: auth, security, APIs, and deployment.",
     "restOpenapiCourseDescription": "REST API design, OpenAPI 3.1 contracts, and production API security.",
     "flutterCourseDescription": "Mobile apps with Flutter and Dart: state, data, testing, and store release.",
+    "reactNativeCourseDescription": "Mobile apps with React Native and Expo: state, data, performance, and store release.",
     "challenges": "Challenges",
     "learn": "Learn",
     "lab": "Code lab",

@@ -102,6 +102,11 @@ export function Navbar() {
       description: t("flutterCourseDescription"),
     },
     {
+      href: "/courses/react-native",
+      label: "React Native",
+      description: t("reactNativeCourseDescription"),
+    },
+    {
       href: "/courses/python",
       label: "Python 3.12+",
       description: t("pythonCourseDescription"),

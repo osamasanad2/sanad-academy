@@ -46,6 +46,9 @@ import { restOpenapiUnit3Lessons } from "@/data/courses/rest-openapi/unit-3-prod
 import { flutterUnit1Lessons } from "@/data/courses/flutter/unit-1-foundations";
 import { flutterUnit2Lessons } from "@/data/courses/flutter/unit-2-state-data";
 import { flutterUnit3Lessons } from "@/data/courses/flutter/unit-3-production-capstone";
+import { reactNativeUnit1Lessons } from "@/data/courses/react-native/unit-1-foundations";
+import { reactNativeUnit2Lessons } from "@/data/courses/react-native/unit-2-state-data";
+import { reactNativeUnit3Lessons } from "@/data/courses/react-native/unit-3-production-capstone";
 
 /** Minimum percentage required to pass any module exam or final course exam. */
 export const PASS_SCORE_THRESHOLD = 60;
@@ -583,6 +586,43 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Animations and custom painters, platform channels and permissions, performance and profiling, flavors and environments, CI/CD and store release, accessibility, i18n and RTL, and the production capstone.",
       lessonSlugs: flutterUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  "react-native": [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr: "الأساسيات: النموذج الذهني وExpo والمكونات والتخطيط والتنقل",
+      titleEn:
+        "Foundations: Mental Model, Expo, Components, Layout & Navigation",
+      descriptionAr:
+        "النموذج الذهني والمعمارية الجديدة، قرار Expo مقابل bare، المكونات الأساسية، StyleSheet وFlexbox، القوائم، النماذج ولوحة المفاتيح، التنقل، ومشروع الوحدة.",
+      descriptionEn:
+        "The mental model and New Architecture, the Expo-versus-bare decision, core components, StyleSheet and Flexbox, lists, forms and keyboard, navigation, and the unit project.",
+      lessonSlugs: reactNativeUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr: "الحالة والبيانات والمصادقة والاختبارات والمزامنة",
+      titleEn: "State, Data, Authentication, Testing & Sync",
+      descriptionAr:
+        "قرار إدارة الحالة، الشبكات وجلب البيانات، التخزين MMKV وSQLite، تدفقات المصادقة الآمنة، الوحدات الأصلية، الاختبارات، والمزامنة دون اتصال ومشروع الوحدة.",
+      descriptionEn:
+        "The state-management decision, networking and data fetching, MMKV and SQLite storage, secure authentication flows, native modules, testing, and offline sync with the unit project.",
+      lessonSlugs: reactNativeUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr: "الإنتاج: حركة وأداء وEAS ونشر وإتاحة ومشروع ختامي",
+      titleEn:
+        "Production: Animation, Performance, EAS, Release, Accessibility & Capstone",
+      descriptionAr:
+        "الرسوم المتحركة والإيماءات، الأذونات والكاميرا والموقع، الأداء وHermes، بناء EAS والتحديثات الهوائية، النشر على المتاجر، الإتاحة وi18n وRTL، والمشروع الختامي الإنتاجي.",
+      descriptionEn:
+        "Animations and gestures, permissions, camera and location, performance and Hermes, EAS builds and over-the-air updates, store release, accessibility, i18n and RTL, and the production capstone.",
+      lessonSlugs: reactNativeUnit3Lessons.map((l) => l.slug),
     },
   ],
 };
