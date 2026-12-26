@@ -37,6 +37,7 @@
     "restOpenapiCourseDescription": "تصميم واجهات REST وعقود OpenAPI 3.1 وأمان الواجهات الإنتاجية.",
     "flutterCourseDescription": "تطبيقات هاتف بـFlutter وDart: حالة وبيانات واختبارات ونشر على المتاجر.",
     "reactNativeCourseDescription": "تطبيقات هاتف بـReact Native وExpo: حالة وبيانات وأداء ونشر على المتاجر.",
+    "gitGithubCourseDescription": "التحكم بالإصدارات والعمل الجماعي: تفرع وطلبات سحب وCI وأمن ومشروع فريق.",
     "challenges": "التحديات",
     "learn": "التعلم",
     "lab": "مختبر الكود",
@@ -103,6 +104,8 @@
     "lessonNavigation": "تنقل الدروس",
     "previousLesson": "الدرس السابق",
     "nextLesson": "الدرس التالي",
+    "videoTitle": "فيديو الدرس",
+    "watchOnYoutube": "شاهد على يوتيوب",
     "officialSource": "المصدر الرسمي",
     "sourceHint": "الدروس مبنية على المفاهيم الرسمية في MDN، مع شرح وأمثلة عربية مبسطة."
   },
@@ -140,6 +143,8 @@
     "lessonNavigation": "تنقل الدروس",
     "openSidebar": "فتح قائمة المقرر",
     "closeSidebar": "طي قائمة المقرر",
+    "videoTitle": "فيديو الدرس",
+    "watchOnYoutube": "شاهد على يوتيوب",
     "officialSource": "المصدر الرسمي"
   },
   "LessonTextbook": {

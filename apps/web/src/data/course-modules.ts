@@ -49,6 +49,9 @@ import { flutterUnit3Lessons } from "@/data/courses/flutter/unit-3-production-ca
 import { reactNativeUnit1Lessons } from "@/data/courses/react-native/unit-1-foundations";
 import { reactNativeUnit2Lessons } from "@/data/courses/react-native/unit-2-state-data";
 import { reactNativeUnit3Lessons } from "@/data/courses/react-native/unit-3-production-capstone";
+import { gitGithubUnit1Lessons } from "@/data/courses/git-github/unit-1-foundations";
+import { gitGithubUnit2Lessons } from "@/data/courses/git-github/unit-2-collaboration";
+import { gitGithubUnit3Lessons } from "@/data/courses/git-github/unit-3-professional";
 
 /** Minimum percentage required to pass any module exam or final course exam. */
 export const PASS_SCORE_THRESHOLD = 60;
@@ -623,6 +626,42 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Animations and gestures, permissions, camera and location, performance and Hermes, EAS builds and over-the-air updates, store release, accessibility, i18n and RTL, and the production capstone.",
       lessonSlugs: reactNativeUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  "git-github": [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr: "الأساسيات: النموذج الذهني والتجهيز والتفرع والتراجع الآمن",
+      titleEn: "Foundations: Mental Model, Staging, Branching & Safe Undoing",
+      descriptionAr:
+        "النموذج الذهني والكائنات، الإعداد وأول مستودع، منطقة التجهيز والكوميتات، فحص التاريخ، التفرع والدمج، التراجع الآمن، ومشروع الوحدة.",
+      descriptionEn:
+        "The mental model and objects, setup and first repository, staging and commits, history inspection, branching and merging, safe undoing, and the unit project.",
+      lessonSlugs: gitGithubUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr: "التعاون: الريموتات وطلبات السحب والتعارضات وCI والإصدارات",
+      titleEn:
+        "Collaboration: Remotes, Pull Requests, Conflicts, CI & Releases",
+      descriptionAr:
+        "الريموتات وGitHub، طلبات السحب والمراجعات، حل التعارضات، إعادة الأساس، GitHub Actions، القضايا والمشاريع والإصدارات، ومشروع الوحدة.",
+      descriptionEn:
+        "Remotes and GitHub, pull requests and reviews, conflict resolution, rebasing, GitHub Actions, issues, projects and releases, and the unit project.",
+      lessonSlugs: gitGithubUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr: "الاحتراف: الاسترداد والأمن وسير العمل والمشروع الختامي",
+      titleEn: "Professional: Recovery, Security, Workflows & Capstone",
+      descriptionAr:
+        "استرداد reflog، المستودعات الكبيرة، الأمن والأسرار والتوقيع، سير العمل، المساهمة مفتوحة المصدر، الأتمتة والخطافات، والمشروع الختامي.",
+      descriptionEn:
+        "Reflog recovery, large repositories, security, secrets and signing, workflows, open-source contribution, automation and hooks, and the capstone.",
+      lessonSlugs: gitGithubUnit3Lessons.map((l) => l.slug),
     },
   ],
 };

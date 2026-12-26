@@ -37,6 +37,7 @@
     "restOpenapiCourseDescription": "REST API design, OpenAPI 3.1 contracts, and production API security.",
     "flutterCourseDescription": "Mobile apps with Flutter and Dart: state, data, testing, and store release.",
     "reactNativeCourseDescription": "Mobile apps with React Native and Expo: state, data, performance, and store release.",
+    "gitGithubCourseDescription": "Version control and teamwork: branching, pull requests, CI, security, and a team project.",
     "challenges": "Challenges",
     "learn": "Learn",
     "lab": "Code lab",
@@ -103,6 +104,8 @@
     "lessonNavigation": "Lesson navigation",
     "previousLesson": "Previous lesson",
     "nextLesson": "Next lesson",
+    "videoTitle": "Lesson video",
+    "watchOnYoutube": "Watch on YouTube",
     "officialSource": "Official source",
     "sourceHint": "Lessons are based on official MDN concepts, with simplified Arabic explanations and examples."
   },
@@ -140,6 +143,8 @@
     "lessonNavigation": "Lesson navigation",
     "openSidebar": "Open course menu",
     "closeSidebar": "Collapse course menu",
+    "videoTitle": "Lesson video",
+    "watchOnYoutube": "Watch on YouTube",
     "officialSource": "Official source"
   },
   "LessonTextbook": {

@@ -107,6 +107,11 @@ export function Navbar() {
       description: t("reactNativeCourseDescription"),
     },
     {
+      href: "/courses/git-github",
+      label: "Git & GitHub",
+      description: t("gitGithubCourseDescription"),
+    },
+    {
       href: "/courses/python",
       label: "Python 3.12+",
       description: t("pythonCourseDescription"),

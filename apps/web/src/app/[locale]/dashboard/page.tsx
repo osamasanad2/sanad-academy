@@ -30,6 +30,7 @@ export default async function DashboardPage() {
     "rest-openapi",
     "flutter",
     "react-native",
+    "git-github",
   ] as const;
   const courses: DashboardCourseSummary[] = coreSlugs.map((slug) => {
     const modules = getCourseModules(slug);
