@@ -29,6 +29,7 @@ import { nextjsUnit1Lessons } from "@/data/courses/nextjs/unit-1-app-router";
 import { nextjsUnit2Lessons } from "@/data/courses/nextjs/unit-2-fullstack-patterns";
 import { nextjsUnit3Lessons } from "@/data/courses/nextjs/unit-3-production-capstone";
 import { nodejsUnit1Lessons } from "@/data/courses/nodejs/unit-1-runtime-core";
+import { nodejsUnit2Lessons } from "@/data/courses/nodejs/unit-2-apis-data-security";
 
 export type { Course, CourseLesson };
 
@@ -337,16 +338,18 @@ export const courseCatalog: Course[] = [
       "معمارية Node.js وحلقة الأحداث وESM",
       "نظام الملفات و`Buffer` والتدفقات `Streams` و`pipeline`",
       "`EventEmitter` وخادم `node:http` والعمليات الفرعية الآمنة",
-      "واجهات REST وقواعد البيانات والمصادقة والأمن (قريبًا)",
+      "واجهات REST وPostgreSQL والمصادقة والتشفير `node:crypto`",
+      "التخزين المؤقت بـRedis والمهام الخلفية وتحصين الخوادم",
       "الاختبار والمراقبة وWorker Threads والمشروع الختامي (قريبًا)",
     ],
     roadmapEn: [
       "Node.js architecture, Event Loop, and ESM modules",
       "File system, `Buffer`, Streams, and `pipeline`",
       "`EventEmitter`, `node:http` servers, and safe child processes",
-      "REST APIs, PostgreSQL, authentication, and security (coming soon)",
+      "REST APIs, PostgreSQL, sessions/CSRF, and `node:crypto`",
+      "Redis caching/rate limiting, background jobs, and hardening",
       "Testing, observability, Worker Threads, and capstone (coming soon)",
     ],
-    lessons: [...nodejsUnit1Lessons],
+    lessons: [...nodejsUnit1Lessons, ...nodejsUnit2Lessons],
   },
 ];
