@@ -87,6 +87,11 @@ export function Navbar() {
       description: t("nodejsCourseDescription"),
     },
     {
+      href: "/courses/django",
+      label: "Django 5",
+      description: t("djangoCourseDescription"),
+    },
+    {
       href: "/courses/python",
       label: "Python 3.12+",
       description: t("pythonCourseDescription"),
