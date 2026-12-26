@@ -128,6 +128,9 @@ function DashboardStatsAndCertificates({
     courses[12]?.slug ?? "rest-openapi",
   );
   const flutterProgress = useCourseProgress(courses[13]?.slug ?? "flutter");
+  const reactNativeProgress = useCourseProgress(
+    courses[14]?.slug ?? "react-native",
+  );
   const progressList = [
     htmlProgress,
     cssProgress,
@@ -143,6 +146,7 @@ function DashboardStatsAndCertificates({
     djangoProgress,
     restOpenapiProgress,
     flutterProgress,
+    reactNativeProgress,
   ];
 
   let completedLessons = 0;

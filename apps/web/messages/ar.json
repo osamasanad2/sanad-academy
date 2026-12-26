@@ -36,6 +36,7 @@
     "djangoCourseDescription": "أنظمة خلفية بـDjango وDjango Ninja: مصادقة وأمان وواجهات API ونشر.",
     "restOpenapiCourseDescription": "تصميم واجهات REST وعقود OpenAPI 3.1 وأمان الواجهات الإنتاجية.",
     "flutterCourseDescription": "تطبيقات هاتف بـFlutter وDart: حالة وبيانات واختبارات ونشر على المتاجر.",
+    "reactNativeCourseDescription": "تطبيقات هاتف بـReact Native وExpo: حالة وبيانات وأداء ونشر على المتاجر.",
     "challenges": "التحديات",
     "learn": "التعلم",
     "lab": "مختبر الكود",

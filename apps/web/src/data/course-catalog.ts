@@ -40,6 +40,9 @@ import { restOpenapiUnit3Lessons } from "@/data/courses/rest-openapi/unit-3-prod
 import { flutterUnit1Lessons } from "@/data/courses/flutter/unit-1-foundations";
 import { flutterUnit2Lessons } from "@/data/courses/flutter/unit-2-state-data";
 import { flutterUnit3Lessons } from "@/data/courses/flutter/unit-3-production-capstone";
+import { reactNativeUnit1Lessons } from "@/data/courses/react-native/unit-1-foundations";
+import { reactNativeUnit2Lessons } from "@/data/courses/react-native/unit-2-state-data";
+import { reactNativeUnit3Lessons } from "@/data/courses/react-native/unit-3-production-capstone";
 
 export type { Course, CourseLesson };
 
@@ -479,6 +482,45 @@ export const courseCatalog: Course[] = [
       ...flutterUnit1Lessons,
       ...flutterUnit2Lessons,
       ...flutterUnit3Lessons,
+    ],
+  },
+  {
+    slug: "react-native",
+    code: "React Native",
+    playgroundMode: "readonly",
+    languageLabel: "React Native / Expo / TypeScript",
+    titleAr: "تطوير تطبيقات الهاتف بـReact Native وExpo",
+    titleEn: "Mobile development with React Native and Expo",
+    descriptionAr:
+      "مسار جامعي في تطوير تطبيقات الهاتف بـReact Native وExpo وTypeScript من الأساس إلى الإنتاج: النموذج الذهني والمعمارية الجديدة (Fabric وTurboModules وHermes)، قرار Expo مقابل bare، المكونات الأساسية وStyleSheet وFlexbox والقوائم والنماذج والتنقل، ثم إدارة الحالة والشبكات والتخزين والمصادقة والوحدات الأصلية والاختبارات والمزامنة دون اتصال، وصولًا إلى الرسوم المتحركة والأذونات والأداء وEAS والتحديثات الهوائية والنشر على المتاجر والإتاحة وRTL ومشروع ختامي إنتاجي. موقعه في المسار الموجّه: تخصص تطبيقات هاتف بعد كورسَي React وTypeScript، مع مقارنة صادقة بمسار Flutter دون تكراره، ويُفضّل كورس REST/OpenAPI قبل وحدة البيانات.",
+    descriptionEn:
+      "A university-level track in mobile development with React Native, Expo, and TypeScript, from foundations to production: the mental model and New Architecture (Fabric, TurboModules, Hermes), the Expo-versus-bare decision, core components, StyleSheet and Flexbox, lists, forms, and navigation, then state management, networking, storage, authentication, native modules, testing, and offline sync, through to animations, permissions, performance, EAS and over-the-air updates, store release, accessibility and RTL, and a production capstone. Guided-path placement: a mobile specialization after the React and TypeScript courses, with an honest comparison to the Flutter track without duplicating it, and the REST/OpenAPI course recommended before the data unit.",
+    levelAr: "متوسط إلى متقدم",
+    levelEn: "Intermediate to advanced",
+    roadmapAr: [
+      "النموذج الذهني: لا DOM، عروض أصلية، والمعمارية الجديدة وHermes",
+      "قرار Expo مقابل bare والمكونات الأساسية وStyleSheet وFlexbox",
+      "القوائم الافتراضية والنماذج ولوحة المفاتيح والتنقل ومشروع الوحدة",
+      "إدارة الحالة: Context وZustand وRedux Toolkit وTanStack Query",
+      "الشبكات والتخزين MMKV وSQLite والمصادقة الآمنة والوحدات الأصلية",
+      "الاختبارات Jest وRNTL والمزامنة دون اتصال ومشروع الوحدة",
+      "الرسوم المتحركة Reanimated والأذونات والأداء والتنميط",
+      "EAS والتحديثات الهوائية والنشر على المتاجر والإتاحة وRTL والمشروع الختامي",
+    ],
+    roadmapEn: [
+      "The mental model: no DOM, native views, the New Architecture, and Hermes",
+      "The Expo-versus-bare decision, core components, StyleSheet, and Flexbox",
+      "Virtualized lists, forms and keyboard, navigation, and the unit project",
+      "State management: Context, Zustand, Redux Toolkit, and TanStack Query",
+      "Networking, MMKV and SQLite storage, secure authentication, and native modules",
+      "Jest and RNTL testing, offline sync, and the unit project",
+      "Reanimated animations, permissions, performance, and profiling",
+      "EAS, over-the-air updates, store release, accessibility, RTL, and the capstone",
+    ],
+    lessons: [
+      ...reactNativeUnit1Lessons,
+      ...reactNativeUnit2Lessons,
+      ...reactNativeUnit3Lessons,
     ],
   },
 ];
