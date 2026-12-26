@@ -52,6 +52,9 @@ import { reactNativeUnit3Lessons } from "@/data/courses/react-native/unit-3-prod
 import { gitGithubUnit1Lessons } from "@/data/courses/git-github/unit-1-foundations";
 import { gitGithubUnit2Lessons } from "@/data/courses/git-github/unit-2-collaboration";
 import { gitGithubUnit3Lessons } from "@/data/courses/git-github/unit-3-professional";
+import { cppUnit1Lessons } from "@/data/courses/cpp/unit-1-foundations";
+import { cppUnit2Lessons } from "@/data/courses/cpp/unit-2-ownership-stl";
+import { cppUnit3Lessons } from "@/data/courses/cpp/unit-3-production-capstone";
 
 /** Minimum percentage required to pass any module exam or final course exam. */
 export const PASS_SCORE_THRESHOLD = 60;
@@ -662,6 +665,42 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Reflog recovery, large repositories, security, secrets and signing, workflows, open-source contribution, automation and hooks, and the capstone.",
       lessonSlugs: gitGithubUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  cpp: [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr: "الأساسيات: النموذج الذهني والأدوات والأنواع وRAII",
+      titleEn: "Foundations: Mental Model, Toolchain, Types & RAII",
+      descriptionAr:
+        "النموذج الذهني وخط التجميع، سلسلة الأدوات وCMake، الأنواع وconst، التحكم والدوال، النصوص والحاويات، الأصناف وRAII، ومشروع الوحدة.",
+      descriptionEn:
+        "The mental model and compilation pipeline, toolchain and CMake, types and const, control flow and functions, strings and containers, classes and RAII, and the unit project.",
+      lessonSlugs: cppUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr: "الملكية وSTL: المؤشرات الذكية والنقل والقوالب والأخطاء",
+      titleEn: "Ownership & STL: Smart Pointers, Move, Templates & Errors",
+      descriptionAr:
+        "الملكية والمؤشرات الذكية، دلالات النقل، حاويات STL، الخوارزميات ولامبدا، القوالب والمفاهيم، معالجة الأخطاء، ومشروع الوحدة.",
+      descriptionEn:
+        "Ownership and smart pointers, move semantics, STL containers, algorithms and lambdas, templates and concepts, error handling, and the unit project.",
+      lessonSlugs: cppUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr: "الأنظمة والإنتاج: أداء وتزامن واختبار وبناء ومشروع ختامي",
+      titleEn:
+        "Systems & Production: Performance, Concurrency, Testing, Builds & Capstone",
+      descriptionAr:
+        "الأداء والذاكرة المؤقتة، التزامن والخيوط، الملفات والتسلسل، الاختبار والمعقّمات، CMake والحزم، C++ الحديثة والأمان، والمشروع الختامي.",
+      descriptionEn:
+        "Performance and cache locality, concurrency and threads, files and serialization, testing and sanitizers, CMake and packages, modern C++ and safety, and the capstone.",
+      lessonSlugs: cppUnit3Lessons.map((l) => l.slug),
     },
   ],
 };

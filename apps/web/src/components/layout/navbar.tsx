@@ -121,6 +121,11 @@ export function Navbar() {
       label: "Java 21 LTS",
       description: t("javaCourseDescription"),
     },
+    {
+      href: "/courses/cpp",
+      label: "C++20/23",
+      description: t("cppCourseDescription"),
+    },
   ];
 
   // Hash targets match domain slugs in data/course-catalog-map.ts.

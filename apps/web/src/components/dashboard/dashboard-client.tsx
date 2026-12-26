@@ -134,6 +134,7 @@ function DashboardStatsAndCertificates({
   const gitGithubProgress = useCourseProgress(
     courses[15]?.slug ?? "git-github",
   );
+  const cppProgress = useCourseProgress(courses[16]?.slug ?? "cpp");
   const progressList = [
     htmlProgress,
     cssProgress,
@@ -151,6 +152,7 @@ function DashboardStatsAndCertificates({
     flutterProgress,
     reactNativeProgress,
     gitGithubProgress,
+    cppProgress,
   ];
 
   let completedLessons = 0;
