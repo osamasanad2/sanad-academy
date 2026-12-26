@@ -38,6 +38,7 @@
     "flutterCourseDescription": "Mobile apps with Flutter and Dart: state, data, testing, and store release.",
     "reactNativeCourseDescription": "Mobile apps with React Native and Expo: state, data, performance, and store release.",
     "gitGithubCourseDescription": "Version control and teamwork: branching, pull requests, CI, security, and a team project.",
+    "cppCourseDescription": "Modern C++: ownership, STL, performance, concurrency, and a production systems project.",
     "challenges": "Challenges",
     "learn": "Learn",
     "lab": "Code lab",

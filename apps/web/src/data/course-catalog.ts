@@ -46,6 +46,9 @@ import { reactNativeUnit3Lessons } from "@/data/courses/react-native/unit-3-prod
 import { gitGithubUnit1Lessons } from "@/data/courses/git-github/unit-1-foundations";
 import { gitGithubUnit2Lessons } from "@/data/courses/git-github/unit-2-collaboration";
 import { gitGithubUnit3Lessons } from "@/data/courses/git-github/unit-3-professional";
+import { cppUnit1Lessons } from "@/data/courses/cpp/unit-1-foundations";
+import { cppUnit2Lessons } from "@/data/courses/cpp/unit-2-ownership-stl";
+import { cppUnit3Lessons } from "@/data/courses/cpp/unit-3-production-capstone";
 
 export type { Course, CourseLesson };
 
@@ -564,5 +567,40 @@ export const courseCatalog: Course[] = [
       ...gitGithubUnit2Lessons,
       ...gitGithubUnit3Lessons,
     ],
+  },
+  {
+    slug: "cpp",
+    code: "C++",
+    playgroundMode: "readonly",
+    languageLabel: "C++20/23",
+    titleAr: "C++ الحديثة: من النموذج الذهني إلى أنظمة الإنتاج",
+    titleEn: "Modern C++: From the Mental Model to Production Systems",
+    descriptionAr:
+      "مسار جامعي في C++ الحديثة (C++20/23) من النموذج الذهني إلى الإنتاج: التجريد بلا كلفة ودلالات القيمة وخط التجميع، سلسلة الأدوات وCMake، الأنواع وconst، التحكم والدوال، النصوص والحاويات، الأصناف وRAII، ثم الملكية والمؤشرات الذكية ودلالات النقل وSTL والخوارزميات والقوالب والمفاهيم ومعالجة الأخطاء، وصولًا إلى الأداء والذاكرة المؤقتة والتزامن والملفات والاختبار والمعقّمات والبناء والحزم والأمان الحديث ومشروع ختامي لأنظمة إنتاجية بمعايير قابلة للقياس. موقعه في المسار الموجّه: مجال لغات البرمجة بعد Python وJava، ومسار الأنظمة والأداء والألعاب والأنظمة المدمجة، مع مقارنة صادقة بـRust للعمل الجديد.",
+    descriptionEn:
+      "A university-level track in modern C++ (C++20/23) from the mental model to production: zero-overhead abstraction, value semantics and the compilation pipeline, toolchain and CMake, types and const, control flow and functions, strings and containers, classes and RAII, then ownership and smart pointers, move semantics, the STL, algorithms, templates and concepts, and error handling, through to performance and cache locality, concurrency, files and serialization, testing and sanitizers, builds and packages, modern safety, and a production systems capstone with measurable acceptance criteria. Guided-path placement: the programming-languages domain after Python and Java, the systems, performance, games and embedded path, with an honest comparison to Rust for new work.",
+    levelAr: "متوسط إلى متقدم",
+    levelEn: "Intermediate to advanced",
+    roadmapAr: [
+      "النموذج الذهني: تجريد بلا كلفة ودلالات قيمة وخط تجميع وسلوك غير معرّف",
+      "سلسلة الأدوات وCMake وأول برنامج والأنواع وconst والتحكم والدوال",
+      "النصوص وvector وarray والأصناف وRAII ومشروع الوحدة",
+      "الملكية والمؤشرات الذكية ودلالات النقل وقاعدة الصفر/الخمسة",
+      "حاويات STL والخوارزميات ولامبدا والقوالب والمفاهيم ومعالجة الأخطاء",
+      "الأداء والذاكرة المؤقتة والتزامن والخيوط والملفات والتسلسل",
+      "الاختبار والمعقّمات وCMake والحزم وC++ الحديثة والأمان",
+      "المشروع الختامي: تطبيق أنظمة إنتاجي بسلّم تقييم موزون",
+    ],
+    roadmapEn: [
+      "The mental model: zero-overhead abstraction, value semantics, compilation, undefined behavior",
+      "Toolchain, CMake, first program, types and const, control flow and functions",
+      "Strings, vector and array, classes and RAII, and the unit project",
+      "Ownership, smart pointers, move semantics, and the Rule of Zero/Five",
+      "STL containers, algorithms and lambdas, templates and concepts, error handling",
+      "Performance and cache locality, concurrency and threads, files and serialization",
+      "Testing and sanitizers, CMake and packages, modern C++ and safety",
+      "Capstone: a production systems application with a weighted rubric",
+    ],
+    lessons: [...cppUnit1Lessons, ...cppUnit2Lessons, ...cppUnit3Lessons],
   },
 ];

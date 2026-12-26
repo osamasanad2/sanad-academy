@@ -171,7 +171,8 @@ export const courseCatalogMap: CourseDomain[] = [
         code: "C++",
         titleAr: "C++",
         titleEn: "C++",
-        status: "planned",
+        status: "available",
+        href: "/courses/cpp",
       },
       {
         slug: "csharp",
