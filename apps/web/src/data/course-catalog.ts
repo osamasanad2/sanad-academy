@@ -28,6 +28,7 @@ import { vueUnit3Lessons } from "@/data/courses/vue/unit-3-production-capstone";
 import { nextjsUnit1Lessons } from "@/data/courses/nextjs/unit-1-app-router";
 import { nextjsUnit2Lessons } from "@/data/courses/nextjs/unit-2-fullstack-patterns";
 import { nextjsUnit3Lessons } from "@/data/courses/nextjs/unit-3-production-capstone";
+import { nodejsUnit1Lessons } from "@/data/courses/nodejs/unit-1-runtime-core";
 
 export type { Course, CourseLesson };
 
@@ -318,5 +319,34 @@ export const courseCatalog: Course[] = [
       ...nextjsUnit2Lessons,
       ...nextjsUnit3Lessons,
     ],
+  },
+  {
+    slug: "nodejs",
+    code: "NODE",
+    playgroundMode: "readonly",
+    languageLabel: "Node.js",
+    titleAr: "Node.js 22 LTS للأنظمة الخلفية",
+    titleEn: "Node.js 22 LTS backend engineering",
+    descriptionAr:
+      "مسار جامعي شامل في Node.js 22 LTS من حلقة الأحداث وlibuv وESM ونظام الملفات وStreams وخوادم HTTP إلى REST APIs وقواعد البيانات والمصادقة والأمان والأداء والمشروع الختامي.",
+    descriptionEn:
+      "A comprehensive university-level Node.js 22 LTS track from the Event Loop, libuv, ESM, fs/promises, Streams, and HTTP servers to REST APIs, databases, auth, security, performance, and a capstone.",
+    levelAr: "متوسط إلى متقدم",
+    levelEn: "Intermediate to advanced",
+    roadmapAr: [
+      "معمارية Node.js وحلقة الأحداث وESM",
+      "نظام الملفات و`Buffer` والتدفقات `Streams` و`pipeline`",
+      "`EventEmitter` وخادم `node:http` والعمليات الفرعية الآمنة",
+      "واجهات REST وقواعد البيانات والمصادقة والأمن (قريبًا)",
+      "الاختبار والمراقبة وWorker Threads والمشروع الختامي (قريبًا)",
+    ],
+    roadmapEn: [
+      "Node.js architecture, Event Loop, and ESM modules",
+      "File system, `Buffer`, Streams, and `pipeline`",
+      "`EventEmitter`, `node:http` servers, and safe child processes",
+      "REST APIs, PostgreSQL, authentication, and security (coming soon)",
+      "Testing, observability, Worker Threads, and capstone (coming soon)",
+    ],
+    lessons: [...nodejsUnit1Lessons],
   },
 ];
