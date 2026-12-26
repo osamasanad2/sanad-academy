@@ -34,6 +34,9 @@ import { nodejsUnit3Lessons } from "@/data/courses/nodejs/unit-3-production-caps
 import { djangoUnit1Lessons } from "@/data/courses/django/unit-1-mvt-foundations";
 import { djangoUnit2Lessons } from "@/data/courses/django/unit-2-auth-security";
 import { djangoUnit3Lessons } from "@/data/courses/django/unit-3-api-production-capstone";
+import { restOpenapiUnit1Lessons } from "@/data/courses/rest-openapi/unit-1-rest-foundations";
+import { restOpenapiUnit2Lessons } from "@/data/courses/rest-openapi/unit-2-openapi-contract";
+import { restOpenapiUnit3Lessons } from "@/data/courses/rest-openapi/unit-3-production-capstone";
 
 export type { Course, CourseLesson };
 
@@ -395,6 +398,45 @@ export const courseCatalog: Course[] = [
       ...djangoUnit1Lessons,
       ...djangoUnit2Lessons,
       ...djangoUnit3Lessons,
+    ],
+  },
+  {
+    slug: "rest-openapi",
+    code: "API",
+    playgroundMode: "readonly",
+    languageLabel: "REST / OpenAPI 3.1",
+    titleAr: "واجهات REST وعقود OpenAPI 3.1",
+    titleEn: "REST APIs and OpenAPI 3.1 contracts",
+    descriptionAr:
+      "مسار جامعي في حرفة تصميم واجهات REST وعقود OpenAPI 3.1 بمعزل عن أي إطار: دلالات HTTP والموارد والروابط والمناهج ورموز الحالة والترويسات ونموذج الأخطاء RFC 9457، ثم كتابة العقد والمخططات والمكونات والمصادقة والتحقق وتوليد الشيفرة واختبار العقد، وصولًا إلى واجهات إنتاجية آمنة بمصادقة OAuth2 وتحديد معدل وتخزين مؤقت وعدم تكرار وWebhooks ومراقبة ومشروع ختامي. موقعه في المسار الموجّه: تخصص واجهات برمجية بعد JavaScript أو TypeScript وكورس خلفي مثل Node.js أو Django.",
+    descriptionEn:
+      "A university-level track in the craft of REST API design and OpenAPI 3.1 contracts, framework-agnostically: HTTP semantics, resources and URIs, methods and status codes, headers, and the RFC 9457 error model, then contract writing, schemas and components, security schemes, validation, code generation, and contract testing, through to secure production APIs with OAuth2, rate limiting, caching, idempotency, webhooks, observability, and a capstone. Guided-path placement: an API specialization after JavaScript or TypeScript and a backend course such as Node.js or Django.",
+    levelAr: "متوسط إلى متقدم",
+    levelEn: "Intermediate to advanced",
+    roadmapAr: [
+      "دلالات HTTP وأسلوب REST المعماري وتصميم الموارد والروابط",
+      "المناهج ورموز الحالة والترويسات والتفاوض على المحتوى وتصميم الطلب والاستجابة",
+      "نموذج الأخطاء RFC 9457 والإصدارات والترقيم والترشيح والفرز",
+      "تشريح مستند OpenAPI 3.1 والمخططات والمكونات وإعادة الاستخدام",
+      "المعاملات وأجسام الطلب والاستجابات وأنواع الوسائط ومخططات الأمان",
+      "الأمثلة والتحقق والفحص وتوليد الشيفرة واختبار العقد والمحاكاة",
+      "المصادقة OAuth2 وJWT وتحديد المعدل والتخزين المؤقت وعدم التكرار وWebhooks",
+      "المراقبة ودورة حياة الواجهة وإهمال الإصدارات وتحصين OWASP والمشروع الختامي",
+    ],
+    roadmapEn: [
+      "HTTP semantics, the REST architectural style, and resource/URI design",
+      "Methods, status codes, headers, content negotiation, and request/response design",
+      "The RFC 9457 error model, versioning, pagination, filtering, and sorting",
+      "OpenAPI 3.1 document anatomy, schemas, components, and reuse",
+      "Parameters, request bodies, responses, media types, and security schemes",
+      "Examples, validation, linting, code generation, contract testing, and mocking",
+      "OAuth2/JWT authentication, rate limiting, caching, idempotency, and webhooks",
+      "Observability, API lifecycle and deprecation, OWASP hardening, and the capstone",
+    ],
+    lessons: [
+      ...restOpenapiUnit1Lessons,
+      ...restOpenapiUnit2Lessons,
+      ...restOpenapiUnit3Lessons,
     ],
   },
 ];

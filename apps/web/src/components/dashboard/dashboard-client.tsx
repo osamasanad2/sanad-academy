@@ -124,6 +124,9 @@ function DashboardStatsAndCertificates({
   const nextjsProgress = useCourseProgress(courses[9]?.slug ?? "nextjs");
   const nodejsProgress = useCourseProgress(courses[10]?.slug ?? "nodejs");
   const djangoProgress = useCourseProgress(courses[11]?.slug ?? "django");
+  const restOpenapiProgress = useCourseProgress(
+    courses[12]?.slug ?? "rest-openapi",
+  );
   const progressList = [
     htmlProgress,
     cssProgress,
@@ -137,6 +140,7 @@ function DashboardStatsAndCertificates({
     nextjsProgress,
     nodejsProgress,
     djangoProgress,
+    restOpenapiProgress,
   ];
 
   let completedLessons = 0;

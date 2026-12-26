@@ -92,6 +92,11 @@ export function Navbar() {
       description: t("djangoCourseDescription"),
     },
     {
+      href: "/courses/rest-openapi",
+      label: "REST / OpenAPI",
+      description: t("restOpenapiCourseDescription"),
+    },
+    {
       href: "/courses/python",
       label: "Python 3.12+",
       description: t("pythonCourseDescription"),

@@ -113,7 +113,8 @@ export const courseCatalogMap: CourseDomain[] = [
         code: "API",
         titleAr: "واجهات REST وOpenAPI",
         titleEn: "REST APIs and OpenAPI",
-        status: "planned",
+        status: "available",
+        href: "/courses/rest-openapi",
       },
       {
         slug: "flutter",

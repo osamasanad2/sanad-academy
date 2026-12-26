@@ -40,6 +40,9 @@ import { nodejsUnit3Lessons } from "@/data/courses/nodejs/unit-3-production-caps
 import { djangoUnit1Lessons } from "@/data/courses/django/unit-1-mvt-foundations";
 import { djangoUnit2Lessons } from "@/data/courses/django/unit-2-auth-security";
 import { djangoUnit3Lessons } from "@/data/courses/django/unit-3-api-production-capstone";
+import { restOpenapiUnit1Lessons } from "@/data/courses/rest-openapi/unit-1-rest-foundations";
+import { restOpenapiUnit2Lessons } from "@/data/courses/rest-openapi/unit-2-openapi-contract";
+import { restOpenapiUnit3Lessons } from "@/data/courses/rest-openapi/unit-3-production-capstone";
 
 /** Minimum percentage required to pass any module exam or final course exam. */
 export const PASS_SCORE_THRESHOLD = 60;
@@ -506,6 +509,41 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Django Ninja foundations, API auth/CSRF/OpenAPI, Django testing and coverage, background tasks and email, production deployment with Gunicorn and HTTPS, observability and API hardening, and the capstone.",
       lessonSlugs: djangoUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  "rest-openapi": [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr: "أساسيات REST ودلالات HTTP وتصميم الموارد والأخطاء",
+      titleEn: "REST Foundations, HTTP Semantics, Resources & Errors",
+      descriptionAr:
+        "دلالات HTTP وأسلوب REST، نمذجة الموارد وتصميم الروابط، المناهج ورموز الحالة، الترويسات والتفاوض على المحتوى، تصميم الطلب والاستجابة، نموذج الأخطاء RFC 9457، والإصدارات والترقيم والترشيح.",
+      descriptionEn:
+        "HTTP semantics and the REST style, resource modeling and URI design, methods and status codes, headers and content negotiation, request/response design, the RFC 9457 error model, and versioning, pagination, and filtering.",
+      lessonSlugs: restOpenapiUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr: "حرفة عقد OpenAPI 3.1 والمخططات والأمان والتحقق",
+      titleEn: "OpenAPI 3.1 Contract Craft, Schemas, Security & Validation",
+      descriptionAr:
+        "تشريح مستند OpenAPI 3.1، المخططات والمكونات وإعادة الاستخدام، المعاملات وأجسام الطلب، الاستجابات وأنواع الوسائط، مخططات الأمان، الأمثلة والتحقق والفحص، وتوليد الشيفرة واختبار العقد والمحاكاة.",
+      descriptionEn:
+        "OpenAPI 3.1 document anatomy, schemas, components and reuse, parameters and request bodies, responses and media types, security schemes, examples, validation and linting, and code generation, contract testing, and mocking.",
+      lessonSlugs: restOpenapiUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr: "واجهات إنتاجية: مصادقة وحدود وتخزين وأمان ومشروع ختامي",
+      titleEn: "Production APIs: Auth, Limits, Caching, Security & Capstone",
+      descriptionAr:
+        "أنماط المصادقة OAuth2 وJWT ومفاتيح API، تحديد المعدل والحصص، التخزين المؤقت وETag، عدم التكرار وWebhooks، المراقبة ودورة الحياة والإهمال، تحصين OWASP، والمشروع الختامي.",
+      descriptionEn:
+        "OAuth2, JWT, and API-key authentication patterns, rate limiting and quotas, caching and ETag, idempotency and webhooks, observability, lifecycle and deprecation, OWASP hardening, and the capstone.",
+      lessonSlugs: restOpenapiUnit3Lessons.map((l) => l.slug),
     },
   ],
 };
