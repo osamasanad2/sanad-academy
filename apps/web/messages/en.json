@@ -34,6 +34,7 @@
     "nextjsCourseDescription": "App Router, Server Components, Server Actions, and deployment.",
     "nodejsCourseDescription": "Node.js backends: APIs, databases, security, testing, and deployment.",
     "djangoCourseDescription": "Django and Django Ninja backends: auth, security, APIs, and deployment.",
+    "restOpenapiCourseDescription": "REST API design, OpenAPI 3.1 contracts, and production API security.",
     "challenges": "Challenges",
     "learn": "Learn",
     "lab": "Code lab",
