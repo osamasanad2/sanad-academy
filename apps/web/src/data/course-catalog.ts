@@ -31,6 +31,9 @@ import { nextjsUnit3Lessons } from "@/data/courses/nextjs/unit-3-production-caps
 import { nodejsUnit1Lessons } from "@/data/courses/nodejs/unit-1-runtime-core";
 import { nodejsUnit2Lessons } from "@/data/courses/nodejs/unit-2-apis-data-security";
 import { nodejsUnit3Lessons } from "@/data/courses/nodejs/unit-3-production-capstone";
+import { djangoUnit1Lessons } from "@/data/courses/django/unit-1-mvt-foundations";
+import { djangoUnit2Lessons } from "@/data/courses/django/unit-2-auth-security";
+import { djangoUnit3Lessons } from "@/data/courses/django/unit-3-api-production-capstone";
 
 export type { Course, CourseLesson };
 
@@ -357,6 +360,41 @@ export const courseCatalog: Course[] = [
       ...nodejsUnit1Lessons,
       ...nodejsUnit2Lessons,
       ...nodejsUnit3Lessons,
+    ],
+  },
+  {
+    slug: "django",
+    code: "DJANGO",
+    playgroundMode: "readonly",
+    languageLabel: "Django 5 / Python",
+    titleAr: "Django 5.x لتطوير الويب الخلفي",
+    titleEn: "Django 5.x backend web development",
+    descriptionAr:
+      "مسار جامعي شامل في Django 5.x من معمارية `MVT` والإعدادات والبيئات والروابط والعروض والقوالب إلى النماذج والهجرات و`ORM` والإدارة والنماذج والتحقق، ثم المصادقة والجلسات وواجهات Django Ninja البرمجية و`OpenAPI` والاختبار والأمان والنشر والمشروع الختامي.",
+    descriptionEn:
+      "A comprehensive university-level Django 5.x track from MVT architecture, settings, environments, URLs, views, and templates to models, migrations, the ORM, admin, forms, and validation, then authentication, sessions, Django Ninja APIs, OpenAPI, testing, security, deployment, and a capstone.",
+    levelAr: "متوسط إلى متقدم",
+    levelEn: "Intermediate to advanced",
+    roadmapAr: [
+      "معمارية `MVT` والإعدادات والبيئات وبنية التطبيقات",
+      "الروابط والعروض والقوالب والملفات الثابتة",
+      "النماذج والهجرات واستعلامات `ORM` والإدارة والنماذج والتحقق",
+      "المصادقة والجلسات والصلاحيات والعروض الأصنافية وORM المتقدم وتحصين الأمان",
+      "واجهات Django Ninja و`OpenAPI` والاختبار والمهام الخلفية والنشر الإنتاجي والمراقبة",
+      "المشروع الختامي: باك إند إنتاجي متكامل بـDjango وDjango Ninja",
+    ],
+    roadmapEn: [
+      "MVT architecture, settings, environments, and app structure",
+      "URL routing, views, templates, and static files",
+      "Models, migrations, ORM queries, admin, forms, and validation",
+      "Authentication, sessions, permissions, class-based views, advanced ORM, and security hardening",
+      "Django Ninja APIs, OpenAPI, testing, background tasks, production deployment, and observability",
+      "Capstone: a production-grade Django and Django Ninja backend",
+    ],
+    lessons: [
+      ...djangoUnit1Lessons,
+      ...djangoUnit2Lessons,
+      ...djangoUnit3Lessons,
     ],
   },
 ];

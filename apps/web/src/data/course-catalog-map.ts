@@ -105,7 +105,8 @@ export const courseCatalogMap: CourseDomain[] = [
         code: "Django",
         titleAr: "تطوير الويب بـDjango",
         titleEn: "Web development with Django",
-        status: "planned",
+        status: "available",
+        href: "/courses/django",
       },
       {
         slug: "rest-openapi",

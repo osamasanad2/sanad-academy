@@ -37,6 +37,9 @@ import { nextjsUnit3Lessons } from "@/data/courses/nextjs/unit-3-production-caps
 import { nodejsUnit1Lessons } from "@/data/courses/nodejs/unit-1-runtime-core";
 import { nodejsUnit2Lessons } from "@/data/courses/nodejs/unit-2-apis-data-security";
 import { nodejsUnit3Lessons } from "@/data/courses/nodejs/unit-3-production-capstone";
+import { djangoUnit1Lessons } from "@/data/courses/django/unit-1-mvt-foundations";
+import { djangoUnit2Lessons } from "@/data/courses/django/unit-2-auth-security";
+import { djangoUnit3Lessons } from "@/data/courses/django/unit-3-api-production-capstone";
 
 /** Minimum percentage required to pass any module exam or final course exam. */
 export const PASS_SCORE_THRESHOLD = 60;
@@ -467,6 +470,42 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "node:test, integration testing and CI, structured logging/metrics/tracing, profiling and memory leaks, Worker Threads and cluster scaling, production deployment with graceful shutdown, and the capstone.",
       lessonSlugs: nodejsUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  django: [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "معمارية MVT والإعدادات والروابط والقوالب والنماذج والنماذج التفاعلية",
+      titleEn: "MVT Architecture, Settings, URLs, Templates, Models & Forms",
+      descriptionAr:
+        "معمارية `MVT` وإنشاء المشروع، الإعدادات والبيئات وبنية التطبيقات، توجيه الروابط والعروض، القوالب والملفات الثابتة، النماذج والهجرات، استعلامات `ORM` والإدارة، والنماذج والتحقق.",
+      descriptionEn:
+        "MVT architecture and project setup, settings/environments/apps, URL routing and views, templates and static files, models and migrations, ORM queries and admin, and forms with validation.",
+      lessonSlugs: djangoUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr: "المصادقة والجلسات والصلاحيات وORM المتقدم وتحصين الأمان",
+      titleEn: "Authentication, Sessions, Permissions, Advanced ORM & Security",
+      descriptionAr:
+        "المستخدمون وتجزئة كلمات المرور، الجلسات وتدفقات الدخول والتسجيل، الصلاحيات والمجموعات، العروض الأصنافية والخلائط، `ORM` المتقدم وأداء الاستعلامات، الوسائط والإشارات والتخزين المؤقت، والتحصين الأمني.",
+      descriptionEn:
+        "Users and password hashing, sessions and login/registration flows, permissions and groups, class-based views and mixins, advanced ORM and query performance, middleware/signals/caching, and security hardening.",
+      lessonSlugs: djangoUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr: "واجهات Django Ninja والاختبار والنشر الإنتاجي والمشروع الختامي",
+      titleEn: "Django Ninja APIs, Testing, Production Deployment & Capstone",
+      descriptionAr:
+        "أساسيات Django Ninja والمصادقة و`CSRF` و`OpenAPI`، اختبار Django والتغطية، المهام الخلفية والبريد، النشر الإنتاجي بـ`Gunicorn` و`HTTPS`، المراقبة وتصليب الواجهة، والمشروع الختامي.",
+      descriptionEn:
+        "Django Ninja foundations, API auth/CSRF/OpenAPI, Django testing and coverage, background tasks and email, production deployment with Gunicorn and HTTPS, observability and API hardening, and the capstone.",
+      lessonSlugs: djangoUnit3Lessons.map((l) => l.slug),
     },
   ],
 };
