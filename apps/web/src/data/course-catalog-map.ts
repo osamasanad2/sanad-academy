@@ -121,7 +121,8 @@ export const courseCatalogMap: CourseDomain[] = [
         code: "Flutter",
         titleAr: "تطوير تطبيقات الهاتف بـFlutter",
         titleEn: "Mobile development with Flutter",
-        status: "planned",
+        status: "available",
+        href: "/courses/flutter",
       },
       {
         slug: "react-native",

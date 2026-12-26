@@ -43,6 +43,9 @@ import { djangoUnit3Lessons } from "@/data/courses/django/unit-3-api-production-
 import { restOpenapiUnit1Lessons } from "@/data/courses/rest-openapi/unit-1-rest-foundations";
 import { restOpenapiUnit2Lessons } from "@/data/courses/rest-openapi/unit-2-openapi-contract";
 import { restOpenapiUnit3Lessons } from "@/data/courses/rest-openapi/unit-3-production-capstone";
+import { flutterUnit1Lessons } from "@/data/courses/flutter/unit-1-foundations";
+import { flutterUnit2Lessons } from "@/data/courses/flutter/unit-2-state-data";
+import { flutterUnit3Lessons } from "@/data/courses/flutter/unit-3-production-capstone";
 
 /** Minimum percentage required to pass any module exam or final course exam. */
 export const PASS_SCORE_THRESHOLD = 60;
@@ -544,6 +547,42 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "OAuth2, JWT, and API-key authentication patterns, rate limiting and quotas, caching and ETag, idempotency and webhooks, observability, lifecycle and deprecation, OWASP hardening, and the capstone.",
       lessonSlugs: restOpenapiUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  flutter: [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr: "أساسيات Dart وشجرة الودجت والتخطيط وMaterial والتنقل",
+      titleEn: "Dart Essentials, Widget Tree, Layout, Material & Navigation",
+      descriptionAr:
+        "لغة Dart للمطورين، شجرة الودجت ودورة حياة الحالة، التخطيط والقيود، سمات Material 3، القوائم والنماذج والإدخال، التنقل والتوجيه، ومشروع الوحدة.",
+      descriptionEn:
+        "Dart for Flutter developers, the widget tree and state lifecycle, layout and constraints, Material 3 theming, lists, forms and input, navigation and routing, and the unit project.",
+      lessonSlugs: flutterUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr: "إدارة الحالة والبيانات وFirebase والاختبارات",
+      titleEn: "State Management, Data, Firebase & Testing",
+      descriptionAr:
+        "قرار إدارة الحالة بين Provider وRiverpod وBloc، البرمجة غير المتزامنة، HTTP وJSON والنماذج، التخزين المحلي، تكامل Firebase، الاختبارات، ومشروع الوحدة.",
+      descriptionEn:
+        "The state-management decision across Provider, Riverpod, and Bloc, async programming, HTTP, JSON and models, local persistence, Firebase integration, testing, and the unit project.",
+      lessonSlugs: flutterUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr: "الإنتاج: حركة وأداء ونشر وإتاحة ومشروع ختامي",
+      titleEn:
+        "Production: Animation, Performance, Release, Accessibility & Capstone",
+      descriptionAr:
+        "الرسوم المتحركة والرسم المخصص، القنوات الأصلية والأذونات، الأداء والتنميط، النكهات والبيئات، CI/CD والنشر على المتاجر، الإتاحة وi18n وRTL، والمشروع الختامي الإنتاجي.",
+      descriptionEn:
+        "Animations and custom painters, platform channels and permissions, performance and profiling, flavors and environments, CI/CD and store release, accessibility, i18n and RTL, and the production capstone.",
+      lessonSlugs: flutterUnit3Lessons.map((l) => l.slug),
     },
   ],
 };
