@@ -82,6 +82,11 @@ export function Navbar() {
       description: t("nextjsCourseDescription"),
     },
     {
+      href: "/courses/nodejs",
+      label: "Node.js 22",
+      description: t("nodejsCourseDescription"),
+    },
+    {
       href: "/courses/python",
       label: "Python 3.12+",
       description: t("pythonCourseDescription"),

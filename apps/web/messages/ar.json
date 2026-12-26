@@ -32,6 +32,7 @@
     "typescriptCourseDescription": "الأنواع الصارمة وGenerics وعقود OpenAPI الآمنة.",
     "vueCourseDescription": "Composition API وPinia وVue Router وSSR.",
     "nextjsCourseDescription": "App Router وServer Components وServer Actions والنشر.",
+    "nodejsCourseDescription": "أنظمة خلفية بـNode.js: APIs وقواعد بيانات وأمان واختبار ونشر.",
     "challenges": "التحديات",
     "learn": "التعلم",
     "lab": "مختبر الكود",

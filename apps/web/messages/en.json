@@ -32,6 +32,7 @@
     "typescriptCourseDescription": "Strict typing, generics, and type-safe APIs.",
     "vueCourseDescription": "Composition API, Pinia, Vue Router, and SSR.",
     "nextjsCourseDescription": "App Router, Server Components, Server Actions, and deployment.",
+    "nodejsCourseDescription": "Node.js backends: APIs, databases, security, testing, and deployment.",
     "challenges": "Challenges",
     "learn": "Learn",
     "lab": "Code lab",

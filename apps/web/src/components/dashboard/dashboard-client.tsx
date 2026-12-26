@@ -122,6 +122,7 @@ function DashboardStatsAndCertificates({
   const tsProgress = useCourseProgress(courses[7]?.slug ?? "typescript");
   const vueProgress = useCourseProgress(courses[8]?.slug ?? "vue");
   const nextjsProgress = useCourseProgress(courses[9]?.slug ?? "nextjs");
+  const nodejsProgress = useCourseProgress(courses[10]?.slug ?? "nodejs");
   const progressList = [
     htmlProgress,
     cssProgress,
@@ -133,6 +134,7 @@ function DashboardStatsAndCertificates({
     tsProgress,
     vueProgress,
     nextjsProgress,
+    nodejsProgress,
   ];
 
   let completedLessons = 0;

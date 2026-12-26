@@ -34,6 +34,9 @@ import { vueUnit3Lessons } from "@/data/courses/vue/unit-3-production-capstone";
 import { nextjsUnit1Lessons } from "@/data/courses/nextjs/unit-1-app-router";
 import { nextjsUnit2Lessons } from "@/data/courses/nextjs/unit-2-fullstack-patterns";
 import { nextjsUnit3Lessons } from "@/data/courses/nextjs/unit-3-production-capstone";
+import { nodejsUnit1Lessons } from "@/data/courses/nodejs/unit-1-runtime-core";
+import { nodejsUnit2Lessons } from "@/data/courses/nodejs/unit-2-apis-data-security";
+import { nodejsUnit3Lessons } from "@/data/courses/nodejs/unit-3-production-capstone";
 
 /** Minimum percentage required to pass any module exam or final course exam. */
 export const PASS_SCORE_THRESHOLD = 60;
@@ -428,6 +431,42 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Core Web Vitals, CSP/CSRF/SSRF hardening, Vitest/Playwright, instrumentation, pnpm monorepo, Docker/Pages, and capstone.",
       lessonSlugs: nextjsUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  nodejs: [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr: "المعمارية وحلقة الأحداث والملفات والتدفقات وخوادم HTTP",
+      titleEn: "Architecture, Event Loop, Files, Streams & HTTP Servers",
+      descriptionAr:
+        "معمارية `Node.js` و`libuv`، وحدات `ESM`/`CommonJS`، `fs/promises` و`Buffer`، `Streams` و`pipeline`، `EventEmitter`، خادم `node:http`، والإعدادات والعمليات الفرعية الآمنة.",
+      descriptionEn:
+        "Node.js/libuv architecture, ESM vs CommonJS, fs/promises and Buffer, Streams and pipeline, EventEmitter, node:http servers, and safe configuration/child processes.",
+      lessonSlugs: nodejsUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr: "واجهات REST وقواعد البيانات والمصادقة والتشفير وRedis والتحصين",
+      titleEn: "REST APIs, Databases, Auth, Crypto, Redis & Hardening",
+      descriptionAr:
+        "تصميم `REST` والتحقق من المدخلات، `PostgreSQL` والمعاملات، الجلسات و`CSRF`، `node:crypto`، التخزين المؤقت وتحديد المعدل بـ`Redis`، المهام الخلفية، وتحصين الخوادم.",
+      descriptionEn:
+        "REST design and validation, PostgreSQL pools/transactions, sessions and CSRF, node:crypto, Redis caching/rate limiting, background jobs, and backend hardening.",
+      lessonSlugs: nodejsUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr: "الاختبار والمراقبة والأداء والتوسّع والنشر والمشروع الختامي",
+      titleEn:
+        "Testing, Observability, Performance, Scaling, Deployment & Capstone",
+      descriptionAr:
+        "`node:test` واختبار التكامل و`CI`، السجلات المنظّمة والمقاييس والتتبع، التنميط وتسربات الذاكرة، `Worker Threads` و`Cluster`، النشر الإنتاجي والإيقاف الرشيق، والمشروع الختامي.",
+      descriptionEn:
+        "node:test, integration testing and CI, structured logging/metrics/tracing, profiling and memory leaks, Worker Threads and cluster scaling, production deployment with graceful shutdown, and the capstone.",
+      lessonSlugs: nodejsUnit3Lessons.map((l) => l.slug),
     },
   ],
 };
