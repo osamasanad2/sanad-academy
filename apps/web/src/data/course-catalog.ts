@@ -30,6 +30,7 @@ import { nextjsUnit2Lessons } from "@/data/courses/nextjs/unit-2-fullstack-patte
 import { nextjsUnit3Lessons } from "@/data/courses/nextjs/unit-3-production-capstone";
 import { nodejsUnit1Lessons } from "@/data/courses/nodejs/unit-1-runtime-core";
 import { nodejsUnit2Lessons } from "@/data/courses/nodejs/unit-2-apis-data-security";
+import { nodejsUnit3Lessons } from "@/data/courses/nodejs/unit-3-production-capstone";
 
 export type { Course, CourseLesson };
 
@@ -340,7 +341,8 @@ export const courseCatalog: Course[] = [
       "`EventEmitter` وخادم `node:http` والعمليات الفرعية الآمنة",
       "واجهات REST وPostgreSQL والمصادقة والتشفير `node:crypto`",
       "التخزين المؤقت بـRedis والمهام الخلفية وتحصين الخوادم",
-      "الاختبار والمراقبة وWorker Threads والمشروع الختامي (قريبًا)",
+      "الاختبار بـ`node:test` واختبار التكامل وقابلية المراقبة وقياس الأداء",
+      "`Worker Threads` والتوسّع والنشر الإنتاجي والمشروع الختامي",
     ],
     roadmapEn: [
       "Node.js architecture, Event Loop, and ESM modules",
@@ -348,8 +350,13 @@ export const courseCatalog: Course[] = [
       "`EventEmitter`, `node:http` servers, and safe child processes",
       "REST APIs, PostgreSQL, sessions/CSRF, and `node:crypto`",
       "Redis caching/rate limiting, background jobs, and hardening",
-      "Testing, observability, Worker Threads, and capstone (coming soon)",
+      "Testing with `node:test`, integration tests, observability, and profiling",
+      "Worker Threads, scaling, production deployment, and capstone",
     ],
-    lessons: [...nodejsUnit1Lessons, ...nodejsUnit2Lessons],
+    lessons: [
+      ...nodejsUnit1Lessons,
+      ...nodejsUnit2Lessons,
+      ...nodejsUnit3Lessons,
+    ],
   },
 ];
