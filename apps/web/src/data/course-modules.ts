@@ -55,6 +55,9 @@ import { gitGithubUnit3Lessons } from "@/data/courses/git-github/unit-3-professi
 import { cppUnit1Lessons } from "@/data/courses/cpp/unit-1-foundations";
 import { cppUnit2Lessons } from "@/data/courses/cpp/unit-2-ownership-stl";
 import { cppUnit3Lessons } from "@/data/courses/cpp/unit-3-production-capstone";
+import { csharpUnit1Lessons } from "@/data/courses/csharp/unit-1-foundations";
+import { csharpUnit2Lessons } from "@/data/courses/csharp/unit-2-oop-linq-async";
+import { csharpUnit3Lessons } from "@/data/courses/csharp/unit-3-production-capstone";
 
 /** Minimum percentage required to pass any module exam or final course exam. */
 export const PASS_SCORE_THRESHOLD = 60;
@@ -701,6 +704,42 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Performance and cache locality, concurrency and threads, files and serialization, testing and sanitizers, CMake and packages, modern C++ and safety, and the capstone.",
       lessonSlugs: cppUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  csharp: [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr: "الأساسيات: النموذج الذهني والأدوات والأنواع والمجموعات",
+      titleEn: "Foundations: Mental Model, Toolchain, Types & Collections",
+      descriptionAr:
+        "النموذج الذهني لـ.NET وCLR وJIT وجمع القمامة، سلسلة أدوات dotnet وNuGet، الأنواع القابلة للخلوّ والنصوص، التحكم ومطابقة الأنماط، الدوال والصفوف، المجموعات، ومشروع الوحدة.",
+      descriptionEn:
+        "The .NET mental model with CLR, JIT and garbage collection, the dotnet toolchain and NuGet, nullable types and strings, control flow and pattern matching, methods and tuples, collections, and the unit project.",
+      lessonSlugs: csharpUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr: "الكائنات وLINQ وasync: سجلات وواجهات وعموميات وتزامن",
+      titleEn: "OOP, LINQ & Async: Records, Interfaces, Generics & Concurrency",
+      descriptionAr:
+        "الأصناف والسجلات والهياكل، الوراثة والواجهات وتعدد الأشكال، العموميات والمفوضات والأحداث، LINQ العميق، الاستثناءات والتخلص، async/await، ومشروع الوحدة.",
+      descriptionEn:
+        "Classes, records and structs, inheritance, interfaces and polymorphism, generics, delegates and events, deep LINQ, exceptions and disposal, async/await, and the unit project.",
+      lessonSlugs: csharpUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr: "خدمات الإنتاج: ASP.NET Core وEF Core وأمان واختبار ونشر",
+      titleEn:
+        "Production Services: ASP.NET Core, EF Core, Security, Testing & Deployment",
+      descriptionAr:
+        "ASP.NET Core وحقن التبعيات، EF Core والبيانات، المصادقة والأمان، اختبار xUnit، الأداء والذاكرة، النشر بـDocker وCI، والمشروع الختامي بسلّم 100 نقطة.",
+      descriptionEn:
+        "ASP.NET Core and dependency injection, EF Core data access, authentication and security, xUnit testing, performance and memory, Docker and CI deployment, and the 100-point capstone.",
+      lessonSlugs: csharpUnit3Lessons.map((l) => l.slug),
     },
   ],
 };

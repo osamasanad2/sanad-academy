@@ -135,6 +135,7 @@ function DashboardStatsAndCertificates({
     courses[15]?.slug ?? "git-github",
   );
   const cppProgress = useCourseProgress(courses[16]?.slug ?? "cpp");
+  const csharpProgress = useCourseProgress(courses[17]?.slug ?? "csharp");
   const progressList = [
     htmlProgress,
     cssProgress,
@@ -153,6 +154,7 @@ function DashboardStatsAndCertificates({
     reactNativeProgress,
     gitGithubProgress,
     cppProgress,
+    csharpProgress,
   ];
 
   let completedLessons = 0;

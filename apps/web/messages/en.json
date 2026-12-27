@@ -39,6 +39,7 @@
     "reactNativeCourseDescription": "Mobile apps with React Native and Expo: state, data, performance, and store release.",
     "gitGithubCourseDescription": "Version control and teamwork: branching, pull requests, CI, security, and a team project.",
     "cppCourseDescription": "Modern C++: ownership, STL, performance, concurrency, and a production systems project.",
+    "csharpCourseDescription": "C# and .NET: LINQ, async, ASP.NET Core, EF Core, and a production service.",
     "challenges": "Challenges",
     "learn": "Learn",
     "lab": "Code lab",
