@@ -138,6 +138,7 @@ function DashboardStatsAndCertificates({
   const csharpProgress = useCourseProgress(courses[17]?.slug ?? "csharp");
   const goProgress = useCourseProgress(courses[18]?.slug ?? "go");
   const rustProgress = useCourseProgress(courses[19]?.slug ?? "rust");
+  const tauriProgress = useCourseProgress(courses[20]?.slug ?? "tauri");
   const progressList = [
     htmlProgress,
     cssProgress,
@@ -159,6 +160,7 @@ function DashboardStatsAndCertificates({
     csharpProgress,
     goProgress,
     rustProgress,
+    tauriProgress,
   ];
 
   let completedLessons = 0;

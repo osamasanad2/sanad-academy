@@ -140,6 +140,14 @@ export const courseCatalogMap: CourseDomain[] = [
         status: "available",
         href: "/courses/git-github",
       },
+      {
+        slug: "tauri",
+        code: "Tauri",
+        titleAr: "Tauri: تطبيقات سطح مكتب وجوال بـRust وواجهة ويب",
+        titleEn: "Tauri: desktop and mobile apps with Rust and a web UI",
+        status: "available",
+        href: "/courses/tauri",
+      },
     ],
   },
   {

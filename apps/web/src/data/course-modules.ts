@@ -64,6 +64,9 @@ import { goUnit3Lessons } from "@/data/courses/go/unit-3-production-capstone";
 import { rustUnit1Lessons } from "@/data/courses/rust/unit-1-foundations";
 import { rustUnit2Lessons } from "@/data/courses/rust/unit-2-modeling-errors";
 import { rustUnit3Lessons } from "@/data/courses/rust/unit-3-production-capstone";
+import { tauriUnit1Lessons } from "@/data/courses/tauri/unit-1-foundations";
+import { tauriUnit2Lessons } from "@/data/courses/tauri/unit-2-core-power";
+import { tauriUnit3Lessons } from "@/data/courses/tauri/unit-3-production-capstone";
 
 /** Minimum percentage required to pass any module exam or final course exam. */
 export const PASS_SCORE_THRESHOLD = 60;
@@ -818,6 +821,42 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Smart pointers and interior mutability, threads, channels, Send and Sync, async, Tokio and timeouts, modules, testing and documentation, conscious unsafe and measured performance, WebAssembly and CLI tools, and the 100-point capstone.",
       lessonSlugs: rustUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  tauri: [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr: "الأساسيات: النموذج الذهني والإعداد والأوامر والحالة والنوافذ",
+      titleEn: "Foundations: Mental Model, Setup, Commands, State & Windows",
+      descriptionAr:
+        "معمارية نواة Rust وWebView نظام مقابل Electron، إعداد المشروع وCLI، تكامل الواجهة وCSP، أوامر وinvoke مكتوبة، حالة مدارة آمنة، نوافذ وقوائم وصينية، ومشروع تطبيق ملاحظات محلي.",
+      descriptionEn:
+        "Rust-core and system-WebView architecture versus Electron, project setup and CLI, frontend integration and CSP, typed commands and invoke, safe managed state, windows, menus and tray, and the local notes app project.",
+      lessonSlugs: tauriUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr: "قوة النواة: أحداث وإضافات وصلاحيات وتخزين",
+      titleEn: "Core Power: Events, Plugins, Permissions & Storage",
+      descriptionAr:
+        "أحداث وقنوات، إضافات رسمية ملفات وحوارات وإشعارات، صلاحيات Capabilities وأمان أقل امتياز، عمق IPC، إضافات مخصصة وSidecar، تخزين دائم وSQLite، ومشروع مدير ملفات مدقق الصلاحيات.",
+      descriptionEn:
+        "Events and channels, official file/dialog/notification plugins, capabilities permissions and least-privilege security, IPC in depth, custom plugins and sidecars, durable storage and SQLite, and the permission-audited file manager project.",
+      lessonSlugs: tauriUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr: "الإنتاج: تغليف وتوقيع وتحديثات وجوال وختامي مشحون",
+      titleEn:
+        "Production: Bundling, Signing, Updates, Mobile & Shipped Capstone",
+      descriptionAr:
+        "مثبّتات Windows وmacOS وLinux، توقيع كود وتوثيق، تحديثات موقعة وCI بمصفوفة منصات، جوال iOS وAndroid، أداء وحجم مقاسان، اختبار هرمي، والمشروع الختامي منتج مشحون بروبرك 100 نقطة وشهادة.",
+      descriptionEn:
+        "Windows, macOS and Linux installers, code signing and notarization, signed updates and platform-matrix CI, iOS and Android mobile, measured performance and size, pyramid testing, and the shipped-product capstone with a 100-point rubric and certificate.",
+      lessonSlugs: tauriUnit3Lessons.map((l) => l.slug),
     },
   ],
 };
