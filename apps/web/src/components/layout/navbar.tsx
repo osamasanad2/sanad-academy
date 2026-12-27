@@ -156,6 +156,11 @@ export function Navbar() {
       label: "Laravel",
       description: t("laravelCourseDescription"),
     },
+    {
+      href: "/courses/networking-fundamentals",
+      label: "Networking",
+      description: t("networkingCourseDescription"),
+    },
   ];
 
   // Hash targets match domain slugs in data/course-catalog-map.ts.

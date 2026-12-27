@@ -73,6 +73,9 @@ import { phpUnit3Lessons } from "@/data/courses/php/unit-3-production-capstone";
 import { laravelUnit1Lessons } from "@/data/courses/laravel/unit-1-foundations";
 import { laravelUnit2Lessons } from "@/data/courses/laravel/unit-2-auth-api-async";
 import { laravelUnit3Lessons } from "@/data/courses/laravel/unit-3-production-capstone";
+import { networkingUnit1Lessons } from "@/data/courses/networking-fundamentals/unit-1-foundations";
+import { networkingUnit2Lessons } from "@/data/courses/networking-fundamentals/unit-2-protocols-services";
+import { networkingUnit3Lessons } from "@/data/courses/networking-fundamentals/unit-3-operations-capstone";
 
 /** Minimum percentage required to pass any module exam or final course exam. */
 export const PASS_SCORE_THRESHOLD = 60;
@@ -938,6 +941,44 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Pest/PHPUnit testing with fakes and an isolated database, a Livewire/Inertia overview and frontend decision, service container and architecture without excess, measured performance and Octane with state discipline, deep CSRF/XSS/injection/encryption security, CI/CD deployment with monitoring, backups and rollback, and the 100-point capstone with certificate.",
       lessonSlugs: laravelUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  "networking-fundamentals": [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "الأساسيات والعنونة: طبقات وEthernet وIPv4 وتقسيم وVLSM وتصميم مكتب",
+      titleEn:
+        "Foundations & Addressing: Layers, Ethernet, IPv4, Subnetting, VLSM & Office Design",
+      descriptionAr:
+        "رحلة حزمة ونموذج ذهني، طبقات OSI وTCP/IP والتغليف، Ethernet وعناوين MAC وبروتوكول ARP، عنونة IPv4 والثنائي والخاص والعام، تقسيم فرعي Subnetting وCIDR بحسابات متحقق منها، VLSM وتخطيط عنونة موثق، ومشروع تصميم شبكة مكتب بفصل وظيفي وسياسات وروبرك 100 نقطة.",
+      descriptionEn:
+        "Packet journey and mental model, OSI and TCP/IP layers with encapsulation, Ethernet, MAC addresses and ARP, IPv4 addressing with binary and private/public ranges, subnetting and CIDR with verified calculations, VLSM and documented address planning, and an office network design project with functional separation, policies, and a 100-point rubric.",
+      lessonSlugs: networkingUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr: "البروتوكولات والخدمات: TCP وDNS وDHCP وHTTP وتوجيه وNAT ومختبر",
+      titleEn: "Protocols & Services: TCP, DNS, DHCP, HTTP, Routing, NAT & Lab",
+      descriptionAr:
+        "TCP وUDP والمنافذ والمقابس ومصافحة ثلاثية، DNS بعمق بسجلات وTTL وأمن، DHCP برقصة DORA وإيجارات وخيارات، HTTP وHTTPS وTLS وشهادات ورموز حالة، توجيه وتبديل وVLAN وحلقات STP، NAT وPAT وإعادة توجيه منافذ بوعي أمني، ومشروع مختبر خدمات وتشخيص أعطال مزروعة.",
+      descriptionEn:
+        "TCP, UDP, ports, sockets and the three-way handshake; DNS in depth with records, TTL and security; DHCP with DORA dance, leases and options; HTTP, HTTPS, TLS, certificates and status codes; routing, switching, VLANs and STP loops; NAT, PAT and security-aware port forwarding; and a services lab project with planted-fault diagnosis.",
+      lessonSlugs: networkingUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr: "التشغيل والختامي: Wi-Fi وVPN وIPv6 وتشخيص وWireshark وسحابة",
+      titleEn:
+        "Operations & Capstone: Wi-Fi, VPN, IPv6, Diagnosis, Wireshark & Cloud",
+      descriptionAr:
+        "Wi-Fi بنطاقات وقنوات وأمن WPA3 وتغطية، VPN بأنفاق وبروتوكولات وحدود ثقة ووصول موظفين آمن، IPv6 بأنواع عناوين وSLAAC وNDP وأمن بلا NAT، أدوات تشخيص ping وtraceroute وdig وss بمنهج طبقات، Wireshark وتحليل حزم بأخلاقياته، شبكات سحابية VPC ومجموعات أمن وموازنات وCDN، والمشروع الختامي المتكامل بروبرك 100 نقطة وشهادة.",
+      descriptionEn:
+        "Wi-Fi bands, channels, WPA3 security and coverage; VPN tunnels, protocols, trust limits and secure employee access; IPv6 address types, SLAAC, NDP and NAT-free security; diagnostic tools ping, traceroute, dig and ss by layer method; Wireshark packet analysis with its ethics; cloud networking with VPC, security groups, load balancers and CDN; and the integrated capstone with a 100-point rubric and certificate.",
+      lessonSlugs: networkingUnit3Lessons.map((l) => l.slug),
     },
   ],
 };

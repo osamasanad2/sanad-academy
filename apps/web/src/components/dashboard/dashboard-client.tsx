@@ -141,6 +141,9 @@ function DashboardStatsAndCertificates({
   const tauriProgress = useCourseProgress(courses[20]?.slug ?? "tauri");
   const phpProgress = useCourseProgress(courses[21]?.slug ?? "php");
   const laravelProgress = useCourseProgress(courses[22]?.slug ?? "laravel");
+  const networkingProgress = useCourseProgress(
+    courses[23]?.slug ?? "networking-fundamentals",
+  );
   const progressList = [
     htmlProgress,
     cssProgress,
@@ -165,6 +168,7 @@ function DashboardStatsAndCertificates({
     tauriProgress,
     phpProgress,
     laravelProgress,
+    networkingProgress,
   ];
 
   let completedLessons = 0;

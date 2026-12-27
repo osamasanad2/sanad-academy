@@ -440,9 +440,11 @@ export const courseCatalogMap: CourseDomain[] = [
       {
         slug: "networking-fundamentals",
         code: "NET",
-        titleAr: "أساسيات الشبكات",
-        titleEn: "Networking fundamentals",
-        status: "planned",
+        titleAr: "أساسيات الشبكات: عنونة وبروتوكولات وتشخيص ومختبر متكامل",
+        titleEn:
+          "Networking fundamentals: addressing, protocols, diagnosis and integrated lab",
+        status: "available",
+        href: "/courses/networking-fundamentals",
       },
       {
         slug: "linux",
