@@ -70,6 +70,9 @@ import { tauriUnit3Lessons } from "@/data/courses/tauri/unit-3-production-capsto
 import { phpUnit1Lessons } from "@/data/courses/php/unit-1-foundations";
 import { phpUnit2Lessons } from "@/data/courses/php/unit-2-web-data-security";
 import { phpUnit3Lessons } from "@/data/courses/php/unit-3-production-capstone";
+import { laravelUnit1Lessons } from "@/data/courses/laravel/unit-1-foundations";
+import { laravelUnit2Lessons } from "@/data/courses/laravel/unit-2-auth-api-async";
+import { laravelUnit3Lessons } from "@/data/courses/laravel/unit-3-production-capstone";
 
 /** Minimum percentage required to pass any module exam or final course exam. */
 export const PASS_SCORE_THRESHOLD = 60;
@@ -896,6 +899,45 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Composer packages, PSR standards and Laravel/Symfony frameworks, PHPUnit testing, static analysis and DI containers, OPcache performance and caching without N+1, job queues, scheduling and fibers, Nginx/PHP-FPM/Docker deployment with CI/CD and monitoring, and the 100-point capstone with certificate.",
       lessonSlugs: phpUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  laravel: [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr: "الأساسيات: نموذج ذهني وتوجيه وBlade وEloquent وتحقق ومدونة",
+      titleEn:
+        "Foundations: Mental Model, Routing, Blade, Eloquent, Validation & Blog",
+      descriptionAr:
+        "نموذج Laravel 11/12 وبنية نحيفة وArtisan بعد PHP، توجيه ومتحكمات موارد وربط نماذج، قوالب Blade ومكونات وVite، هجرات وEloquent وعلاقات وتحميل مسبق بلا N+1، تحقق وطلبات نموذج عربية، ومشروع مدونة CRUD كاملة.",
+      descriptionEn:
+        "The Laravel 11/12 model, slim structure, and Artisan after PHP, routing, resource controllers and model binding, Blade templates, components and Vite, migrations, Eloquent, relations and eager loading without N+1, Arabic validation and form requests, and a complete CRUD blog project.",
+      lessonSlugs: laravelUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "المصادقة وAPI والعمل الخلفي: سياسات وSanctum وطوابير وكاش وتخزين",
+      titleEn:
+        "Auth, API & Background Work: Policies, Sanctum, Queues, Cache & Storage",
+      descriptionAr:
+        "مصادقة Breeze/Fortify وتأكيد بريد، وسطاء وسياسات ملكية وبوابات، واجهات API بـSanctum وموارد وعقود JSON، طوابير مهام وأحداث وإشعارات، كاش وجدولة وتحديد معدل، تخزين ورفع وسائط وروابط مؤقتة، ومشروع منصة محتوى.",
+      descriptionEn:
+        "Breeze/Fortify authentication and email verification, middleware, ownership policies and gates, Sanctum APIs with resources and JSON contracts, job queues, events and notifications, caching, scheduling and rate limiting, storage, media uploads and temporary URLs, and a content-platform project.",
+      lessonSlugs: laravelUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr: "الإنتاج: اختبار وتفاعلية وحاوية وأداء وأمان ونشر وختامي",
+      titleEn:
+        "Production: Testing, Interactivity, Container, Performance, Security, Deployment & Capstone",
+      descriptionAr:
+        "اختبار Pest/PHPUnit بوهميات وقاعدة معزولة، لمحة Livewire/Inertia وقرار واجهة، حاوية خدمات ومعمارية بلا إفراط، أداء مقاس وOctane بانضباط حالة، أمان عميق CSRF/XSS وحقن وتشفير، نشر CI/CD ومراقبة ونسخ وتراجع، والمشروع الختامي بروبرك 100 نقطة وشهادة.",
+      descriptionEn:
+        "Pest/PHPUnit testing with fakes and an isolated database, a Livewire/Inertia overview and frontend decision, service container and architecture without excess, measured performance and Octane with state discipline, deep CSRF/XSS/injection/encryption security, CI/CD deployment with monitoring, backups and rollback, and the 100-point capstone with certificate.",
+      lessonSlugs: laravelUnit3Lessons.map((l) => l.slug),
     },
   ],
 };

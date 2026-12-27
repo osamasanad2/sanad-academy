@@ -44,6 +44,7 @@
     "rustCourseDescription": "Rust: ownership, borrowing, memory safety, fearless concurrency, and production systems.",
     "tauriCourseDescription": "Tauri 2: lightweight, secure desktop and mobile apps with a Rust core and web UI.",
     "phpCourseDescription": "Modern PHP 8.3+: strict types, safe PDO, authentication, frameworks, and production deployment.",
+    "laravelCourseDescription": "Laravel 11/12: Eloquent, authentication, Sanctum, queues, testing, and production deployment.",
     "challenges": "Challenges",
     "learn": "Learn",
     "lab": "Code lab",

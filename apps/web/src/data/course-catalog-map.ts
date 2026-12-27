@@ -148,6 +148,14 @@ export const courseCatalogMap: CourseDomain[] = [
         status: "available",
         href: "/courses/tauri",
       },
+      {
+        slug: "laravel",
+        code: "Laravel",
+        titleAr: "Laravel: تطبيقات ويب وAPIs إنتاجية بـPHP الحديثة",
+        titleEn: "Laravel: production web apps and APIs with modern PHP",
+        status: "available",
+        href: "/courses/laravel",
+      },
     ],
   },
   {
