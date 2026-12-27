@@ -7,6 +7,7 @@ import {
   courseCatalogMap,
   type CourseMapStatus,
 } from "@/data/course-catalog-map";
+import { MiniCoursesSection } from "@/components/course/mini-courses-section";
 
 export default async function CoursesPage() {
   const locale = await getLocale();
@@ -27,8 +28,9 @@ export default async function CoursesPage() {
   };
 
   return (
-    <div className="bg-background py-12 sm:py-16">
-      <Container>
+    <div className="bg-background">
+      <MiniCoursesSection />
+      <Container className="py-12 sm:py-16">
         <section className="mb-10" id="course-catalog">
           <p className="text-sm font-bold text-primary">
             {t("catalogEyebrow")}

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { courseCatalog } from "@/data/course-catalog";
 import { htmlLessons } from "@/data/html-course";
+import { miniCourses } from "@/data/mini-courses";
 
 export const dynamic = "force-static";
 
@@ -23,6 +24,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
         url: `${SITE_URL}/${locale}/courses/html/${lesson.slug}/`,
         priority: 0.7,
       });
+    }
+
+    for (const course of miniCourses) {
+      entries.push({
+        url: `${SITE_URL}/${locale}/courses/mini/${course.slug}/`,
+        priority: 0.9,
+      });
+      for (const lesson of course.lessons) {
+        entries.push({
+          url: `${SITE_URL}/${locale}/courses/mini/${course.slug}/${lesson.slug}/`,
+          priority: 0.7,
+        });
+      }
     }
 
     for (const course of courseCatalog) {

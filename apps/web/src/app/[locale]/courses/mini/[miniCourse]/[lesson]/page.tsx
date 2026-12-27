@@ -1,0 +1,138 @@
+import { notFound } from "next/navigation";
+import { getLocale, getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import { Container } from "@/components/ui/container";
+import { LessonVideo } from "@/components/course/lesson-video";
+import { getMiniCourse, miniCourses } from "@/data/mini-courses";
+import { getLessonVideoId } from "@/data/lesson-videos";
+
+type MiniLessonPageProps = {
+  params: Promise<{ miniCourse: string; lesson: string }>;
+};
+
+export function generateStaticParams() {
+  return miniCourses.flatMap((course) =>
+    course.lessons.map((lesson) => ({
+      miniCourse: course.slug,
+      lesson: lesson.slug,
+    })),
+  );
+}
+
+export default async function MiniLessonPage({ params }: MiniLessonPageProps) {
+  const { miniCourse: courseSlug, lesson: lessonSlug } = await params;
+  const course = getMiniCourse(courseSlug);
+  const lessonIndex =
+    course?.lessons.findIndex((lesson) => lesson.slug === lessonSlug) ?? -1;
+  if (!course || lessonIndex < 0) notFound();
+  const lesson = course.lessons[lessonIndex];
+  const previous = course.lessons[lessonIndex - 1];
+  const next = course.lessons[lessonIndex + 1];
+
+  const locale = await getLocale();
+  const t = await getTranslations("MiniCourses");
+  const ar = locale === "ar";
+  // Video slot: filled from lesson-videos.ts ("mini-<slug>" key) once the
+  // produced video is uploaded to YouTube.
+  const videoId = getLessonVideoId(`mini-${course.slug}`, lesson.slug);
+
+  return (
+    <div className="bg-background py-12 sm:py-16">
+      <Container>
+        <Link
+          className="text-sm font-bold text-primary hover:underline"
+          href={`/courses/mini/${course.slug}`}
+        >
+          {ar ? course.titleAr : course.titleEn}
+        </Link>
+        <h1 className="mt-3 max-w-3xl text-3xl font-black leading-tight text-foreground sm:text-4xl">
+          {ar ? lesson.titleAr : lesson.titleEn}
+        </h1>
+        <p className="mt-4 max-w-3xl text-lg leading-9 text-foreground-subtle">
+          {ar ? lesson.summaryAr : lesson.summaryEn}
+        </p>
+
+        {videoId ? (
+          <LessonVideo
+            heading={t("videoTitle")}
+            title={ar ? lesson.titleAr : lesson.titleEn}
+            videoId={videoId}
+            watchLabel={t("watchOnYoutube")}
+          />
+        ) : (
+          <section className="mt-8">
+            <h2 className="mb-4 text-xl font-black text-foreground">
+              {t("videoTitle")}
+            </h2>
+            <div className="grid aspect-video w-full place-items-center rounded-md border border-dashed border-border bg-surface p-6 text-center">
+              <p className="max-w-md leading-7 text-muted">{t("videoSoon")}</p>
+            </div>
+          </section>
+        )}
+
+        <section className="mt-10 grid gap-5 md:grid-cols-2">
+          <article className="rounded-md border border-border bg-surface p-6">
+            <h2 className="text-xl font-black text-foreground">
+              {t("objectives")}
+            </h2>
+            <ul className="mt-4 grid gap-2.5 leading-7 text-foreground-subtle">
+              {(ar ? lesson.objectivesAr : lesson.objectivesEn).map((item) => (
+                <li className="flex gap-2" key={item}>
+                  <span aria-hidden="true" className="font-bold text-primary">
+                    ✓
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </article>
+          <article className="rounded-md border border-border bg-surface p-6">
+            <h2 className="text-xl font-black text-foreground">
+              {t("keyPoints")}
+            </h2>
+            <ul className="mt-4 grid gap-2.5 leading-7 text-foreground-subtle">
+              {(ar ? lesson.keyPointsAr : lesson.keyPointsEn).map((item) => (
+                <li className="flex gap-2" key={item}>
+                  <span aria-hidden="true" className="font-bold text-primary">
+                    •
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </article>
+        </section>
+
+        <section className="mt-5 rounded-md border border-primary/15 bg-primary-soft p-6">
+          <h2 className="text-xl font-black text-foreground">
+            {t("exercise")}
+          </h2>
+          <p className="mt-3 leading-8 text-foreground-subtle">
+            {ar ? lesson.exerciseAr : lesson.exerciseEn}
+          </p>
+        </section>
+
+        <nav className="mt-10 flex flex-wrap justify-between gap-3">
+          {previous ? (
+            <Link
+              className="rounded-md border border-border bg-surface px-4 py-2.5 text-sm font-bold text-foreground hover:border-primary/40"
+              href={`/courses/mini/${course.slug}/${previous.slug}`}
+            >
+              {t("previousLesson")}: {ar ? previous.titleAr : previous.titleEn}
+            </Link>
+          ) : (
+            <span />
+          )}
+          {next && (
+            <Link
+              className="rounded-md bg-primary px-4 py-2.5 text-sm font-bold text-white hover:bg-primary-hover"
+              href={`/courses/mini/${course.slug}/${next.slug}`}
+            >
+              {t("nextLesson")}: {ar ? next.titleAr : next.titleEn}
+            </Link>
+          )}
+        </nav>
+      </Container>
+    </div>
+  );
+}

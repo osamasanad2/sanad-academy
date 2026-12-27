@@ -286,5 +286,25 @@
   },
   "Footer": {
     "tagline": "Learn programming one step at a time."
+  },
+  "MiniCourses": {
+    "eyebrow": "Start fast",
+    "title": "Quick Mini Courses",
+    "description": "Short, focused courses on AI, automation, and design. Every lesson takes minutes and ends with an instant exercise. Start them after HTML or anytime.",
+    "lessons": "lessons",
+    "openCourse": "Open mini course",
+    "free": "Free",
+    "introLesson": "Intro video",
+    "backToMini": "Back to mini courses",
+    "objectives": "What you will learn",
+    "keyPoints": "Key points",
+    "exercise": "Your exercise today",
+    "videoTitle": "Lesson video",
+    "watchOnYoutube": "Watch on YouTube",
+    "videoSoon": "The video is ready and will be uploaded to YouTube soon; it will appear here once published.",
+    "previousLesson": "Previous lesson",
+    "nextLesson": "Next lesson",
+    "startFirst": "Start with the intro",
+    "allMini": "All mini courses"
   }
 }
