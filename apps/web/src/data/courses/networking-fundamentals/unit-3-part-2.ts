@@ -957,13 +957,13 @@ export const networkingUnit3Part2Lessons: CourseLesson[] = [
       "السيناريو الختامي: مكتب 30 شخصًا بفريق هندسة ومبيعات وإدارة، خوادم ملفات وتطبيق داخلي، ضيوف وكاميرات، Wi-Fi عمل وضيوف، موظفون عن بُعد، وموقع عام صغير قد يستضيف سحابيًا. تصميمك يدمج كل قرارات الكورس: كتلة عنونة فريدة من 10/8 وخطة IPv6 موازية إن أمكن، VLANs وظيفية بسياسات، DHCP ببرك وحجوزات وDNS محلي، خادم داخلي باسم محجوز، VPN بمفاتيح فردية وMFA وأقل امتياز، Wi-Fi بقنوات مدروسة وWPA3 وشبكة ضيوف معزولة، ولا منفذ مفتوح بلا مبرر موثق وتاريخ مراجعة.",
       "التنفيذ بمراحل تحقق لا دفعة واحدة: عنونة وVLANs واختبر فصلًا، خدمات DHCP/DNS واختبر اسمًا وعنوانًا، خادم واختبر بالاسم من قسم آخر، Wi-Fi واختبر إشارة وقناة وعزل ضيوف، VPN واختبر من خارج فعلي وصلاحيات مقيدة واختبارًا سلبيًا لما لا يجب الوصول إليه. كل مرحلة دليل أمر أو قياس محفوظ في وثيقتك، وكل فشل يشخّص بطبقته قبل الانتقال لمرحلة تالية تبنى عليه.",
       "الأعطال المزروعة الختامية خمسة عبر الطبقات: قناة Wi-Fi متداخلة تخنق قسمًا، سجل DNS محلي خاطئ يوجه اسمًا لعنوان قديم، خيار بوابة DHCP خاطئ لشبكة واحدة، مجموعة أمن أو سياسة VLAN تحجب تطبيقًا عن قاعدته، وشهادة منتهية على خدمة داخلية HTTPS. تشخّص كلًا بمنهج طبقات وأداة مناسبة والتقاط عند غموض، وتوثّق بصمة ودليلًا وسببًا وإصلاحًا واختبار ما بعد الإصلاح — ملف أعطال يثبت مهنة لا حفظًا.",
-      "وثيقة التشغيل تسليمك الأخير: مخطط شبكة وجداول عنونة وVLANs وخدمات وسياسات وأبواب مفتوحة بمبرراتها وخطوط أساس ping وtraceroute وإجراءات أعطال شائعة ببصماتها وجدول مراجعة دورية تحديثات وشهادات ومفاتيح VPN. مهندس غريب يعيد بناء شبكتك ويصونها من وثيقتك وحدها، وروبركك الذاتي الصادق يحدد ما تتقنه وما تراجعه قبل كورس Linux والأمن التالي في مسار Dam.",
+      "وثيقة التشغيل تسليمك الأخير: مخطط شبكة وجداول عنونة وVLANs وخدمات وسياسات وأبواب مفتوحة بمبرراتها وخطوط أساس ping وtraceroute وإجراءات أعطال شائعة ببصماتها وجدول مراجعة دورية تحديثات وشهادات ومفاتيح VPN. مهندس غريب يعيد بناء شبكتك ويصونها من وثيقتك وحدها، وروبركك الذاتي الصادق يحدد ما تتقنه وما تراجعه قبل كورس Linux والأمن التالي في المسار الموجّه.",
     ],
     explanationEn: [
       "Capstone scenario: a 30-person office with engineering, sales, and management teams, file and internal app servers, guests and cameras, work and guest Wi-Fi, remote employees, and a small public site possibly cloud-hosted. Your design integrates every course decision: unique addressing block from 10/8 with parallel IPv6 plan if possible, functional VLANs with policies, DHCP pools and reservations with local DNS, internal server with reserved name, VPN with per-user keys, MFA, and least privilege, Wi-Fi with studied channels, WPA3, and isolated guest network, and no forwarded port without documented justification and review date.",
       "Implementation in verification stages, not one dump: addressing and VLANs, test separation; DHCP/DNS services, test name and address; server, test by name from another department; Wi-Fi, test signal, channel, and guest isolation; VPN, test from truly outside with restricted permissions and a negative test for what must not be reachable. Each stage has command or measurement evidence saved in your document, and each failure is diagnosed by layer before moving to a next stage built upon it.",
       "Five capstone planted faults across layers: an overlapping Wi-Fi channel choking a department, a wrong local DNS record pointing a name to an old address, a wrong DHCP gateway option for one network, a security group or VLAN policy blocking an app from its database, and an expired certificate on an internal HTTPS service. Diagnose each by layer method with apt tool and capture when ambiguous, documenting fingerprint, evidence, cause, fix, and post-fix test—a fault file proving profession, not memorization.",
-      "The operations document is your final delivery: network diagram, addressing and VLAN tables, services and policies, open doors with justifications, ping and traceroute baselines, common-fault procedures with fingerprints, and a periodic review schedule for updates, certificates, and VPN keys. A stranger engineer rebuilds and maintains your network from your document alone, and your honest self-rubric identifies what you master and what to review before the next Linux and security courses in Dam's path.",
+      "The operations document is your final delivery: network diagram, addressing and VLAN tables, services and policies, open doors with justifications, ping and traceroute baselines, common-fault procedures with fingerprints, and a periodic review schedule for updates, certificates, and VPN keys. A stranger engineer rebuilds and maintains your network from your document alone, and your honest self-rubric identifies what you master and what to review before the next Linux and security courses in the guided path.",
     ],
     sections: [
       {
@@ -1106,18 +1106,18 @@ export const networkingUnit3Part2Lessons: CourseLesson[] = [
         },
         paragraphs: {
           ar: [
-            "أتقنت لغة الشبكات التي يقوم عليها كل ما بعدها في مسار Dam: Linux وسطر أوامره يدير خوادم شبكية بوعي منافذ وخدمات وجدر نارية، ومدخل الأمن السيبراني يبني على فصل وسياسات وVPN وDNS وTLS التي تعرفها الآن من الداخل، وأمن تطبيقات الويب يعمق HTTP وشهاداته. شبكة فهمتها طبقة طبقة لا تعود صندوقًا أسود في أي كورس قادم.",
+            "أتقنت لغة الشبكات التي يقوم عليها كل ما بعدها في المسار الموجّه: Linux وسطر أوامره يدير خوادم شبكية بوعي منافذ وخدمات وجدر نارية، ومدخل الأمن السيبراني يبني على فصل وسياسات وVPN وDNS وTLS التي تعرفها الآن من الداخل، وأمن تطبيقات الويب يعمق HTTP وشهاداته. شبكة فهمتها طبقة طبقة لا تعود صندوقًا أسود في أي كورس قادم.",
             "قبل الانتقال، راجع بنود روبركك الأضعف بتمرين مركز واحد لكل منها، وحدّث وثيقة مختبرك بما تعلمته. إتقان متراكم موثق هو رأس مالك المهني الحقيقي من هذا الكورس.",
           ],
           en: [
-            "You have mastered the networking language everything after it in Dam's path stands on: Linux and its command line administer network servers with conscious ports, services, and firewalls; Introduction to Cybersecurity builds on separation, policies, VPN, DNS, and TLS you now know from inside; Web Application Security deepens HTTP and its certificates. A network understood layer by layer never returns to black box in any coming course.",
+            "You have mastered the networking language everything after it in the guided path stands on: Linux and its command line administer network servers with conscious ports, services, and firewalls; Introduction to Cybersecurity builds on separation, policies, VPN, DNS, and TLS you now know from inside; Web Application Security deepens HTTP and its certificates. A network understood layer by layer never returns to black box in any coming course.",
             "Before moving on, review your weakest rubric items with one focused exercise each, and update your lab document with what you learned. Documented accumulated mastery is your real professional capital from this course.",
           ],
         },
         code: {
           language: "bash",
           snippet:
-            "# Your networking toolkit, now permanent:\n# ip addr/route/link | ping trio | traceroute | dig | ss\n# curl -v stages | tcpdump narrow capture | openssl s_client\n# Method: define fault -> climb layers -> evidence -> one fix\n# Next in Dam's path: Linux, then cybersecurity foundations",
+            "# Your networking toolkit, now permanent:\n# ip addr/route/link | ping trio | traceroute | dig | ss\n# curl -v stages | tcpdump narrow capture | openssl s_client\n# Method: define fault -> climb layers -> evidence -> one fix\n# Next in the guided path: Linux, then cybersecurity foundations",
           explanation: {
             ar: "عدة شبكاتك الدائمة ومنهجها وخطوتك التالية في المسار.",
             en: "Your permanent networking toolkit, its method, and next path step.",
@@ -1359,9 +1359,9 @@ export const networkingUnit3Part2Lessons: CourseLesson[] = [
       },
       {
         questionAr:
-          "بعد إتمام الشبكات ببواباتها ومشروعها، ما التالي في مسار Dam ولماذا يناسبه أساسك؟",
+          "بعد إتمام الشبكات ببواباتها ومشروعها، ما التالي في المسار الموجّه ولماذا يناسبه أساسك؟",
         questionEn:
-          "After completing networking with its gates and project, what is next in Dam's path and why does your foundation suit it?",
+          "After completing networking with its gates and project, what is next in the guided path and why does your foundation suit it?",
         optionsAr: [
           "لا شيء، انتهى المسار",
           "تصميم جرافيك بلا علاقة",

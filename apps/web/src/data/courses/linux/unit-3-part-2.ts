@@ -930,13 +930,13 @@ export const linuxUnit3Part2Lessons: CourseLesson[] = [
       "الخادم المتكامل طبقات مترابطة: Ubuntu/Debian LTS محدث، مستخدم deploy بـsudo ومفاتيح SSH ومنع root وكلمات، جدار رفض افتراضي يفتح SSH مقيدًا و80/443، تطبيق systemd بمستخدم مقيد وقيود حماية وإعادة فشل، nginx وكيل عكسي وTLS مجددة، قاعدة محلية خاصة. كل طبقة تعلمتها منفردة تصبح هنا منظومة واحدة بأدلة.",
       "بيانات محمية: نسخ ملفات وقاعدة وإعدادات مشفر خارج موقع 3-2-1، احتفاظ وسياسة، اختبار استعادة موثق بزمن وبصمات. مراقبة قرص وذاكرة وخدمة وشهادة ونسخ بتنبيه فشل، سجلات journal وnginx مقروءة، خط أساس أداء. خادم بلا استعادة ومراقبة نصف مشروع مهما جمل موقعه.",
       "توثيق إعادة بناء: وثيقة خادم بمواصفات وقرارات وإعدادات وخطوات من صفر وروابط ملفات إعداد في Git خاص بلا أسرار. اختبارها محاكاة قرص فارغ: هل تعيد بناء في زمن RTO معلن من وثيقة ونسخ فقط؟ فجوات توثيق تكتشف بمحاكاة لا بكارثة.",
-      "روبرك 100: نظام وهوية وSSH وجدار 25، خدمة وويب وTLS 25، نسخ واستعادة 20، مراقبة وسجلات وأداء 15، توثيق وأمان وتدقيق 15. كل بند دليل أمر أو ملف أو اختبار؛ ادعاء بلا دليل صفر. بوابات وحدات 60% شرط شهادة مع مشروع، وتقييم صادق يحدد أضعف بندين لخطة تحسين قبل كورس أمن سيبراني قادم في ترتيب Dam.",
+      "روبرك 100: نظام وهوية وSSH وجدار 25، خدمة وويب وTLS 25، نسخ واستعادة 20، مراقبة وسجلات وأداء 15، توثيق وأمان وتدقيق 15. كل بند دليل أمر أو ملف أو اختبار؛ ادعاء بلا دليل صفر. بوابات وحدات 60% شرط شهادة مع مشروع، وتقييم صادق يحدد أضعف بندين لخطة تحسين قبل كورس أمن سيبراني قادم في المسار الموجّه.",
     ],
     explanationEn: [
       "The integrated server is connected layers: updated Ubuntu/Debian LTS, deploy user with sudo and SSH keys, root/passwords disabled, default-deny firewall opening restricted SSH and 80/443, systemd app with restricted user, sandboxing, failure restart, nginx reverse proxy and renewing TLS, private local database. Each layer learned alone becomes one system with evidence.",
       "Protected data: encrypted offsite 3-2-1 backup of files, database, configs; retention policy; documented restore test with time and checksums. Monitoring disk, memory, service, certificate, backup with failure alert; journal and nginx logs read; performance baseline. A server without restore and monitoring is half a project however pretty its site.",
       "Rebuild documentation: server document with specs, decisions, configs, from-zero steps, config files in private Git without secrets. Its test is blank-disk simulation: can you rebuild within declared RTO from document and backup only? Documentation gaps are discovered by simulation, not disaster.",
-      "100-point rubric: system/identity/SSH/firewall 25, service/web/TLS 25, backup/restore 20, monitoring/logs/performance 15, documentation/security/audit 15. Each item command, file, or test evidence; claim without evidence is zero. 60% unit gates are a certificate condition with the project; honest grading identifies weakest two items for an improvement plan before the coming cybersecurity course in Dam's order.",
+      "100-point rubric: system/identity/SSH/firewall 25, service/web/TLS 25, backup/restore 20, monitoring/logs/performance 15, documentation/security/audit 15. Each item command, file, or test evidence; claim without evidence is zero. 60% unit gates are a certificate condition with the project; honest grading identifies weakest two items for an improvement plan before the coming cybersecurity course in the guided path.",
     ],
     sections: [
       {
@@ -1077,11 +1077,11 @@ export const linuxUnit3Part2Lessons: CourseLesson[] = [
         paragraphs: {
           ar: [
             "وثيقة خادم نهائية: مواصفات وطبقات وقرارات وخطوات إعادة بناء وروبرك مقيم بأدلة وأضعف بندين وخطة تحسين بمواعيد. مشروع بلا خطة تحسين لقطة، ومعها مسار نضج.",
-            "بعد مشروع وشهادة، كورس مدخل أمن سيبراني التالي في ترتيب Dam يبني على خادمك المحصن: تهديدات وكشف واستجابة بعمق.",
+            "بعد مشروع وشهادة، كورس مدخل أمن سيبراني التالي في المسار الموجّه يبني على خادمك المحصن: تهديدات وكشف واستجابة بعمق.",
           ],
           en: [
             "Final server document: specs, layers, decisions, rebuild steps, rubric graded with evidence, weakest two items, improvement plan with dates. A project without improvement plan is a snapshot; with it, a maturity path.",
-            "After project and certificate, the next Introduction to Cybersecurity course in Dam's order builds on your hardened server: threats, detection, response in depth.",
+            "After project and certificate, the next Introduction to Cybersecurity course in the guided path builds on your hardened server: threats, detection, response in depth.",
           ],
         },
         code: {
@@ -1317,9 +1317,9 @@ export const linuxUnit3Part2Lessons: CourseLesson[] = [
         explanationEn: "Simulation exposes memory dependence before real need.",
       },
       {
-        questionAr: "بعد مشروع خادم محصن، الخطوة التالية في ترتيب Dam؟",
+        questionAr: "بعد مشروع خادم محصن، الخطوة التالية في المسار الموجّه؟",
         questionEn:
-          "After a hardened server project, next step in Dam's order?",
+          "After a hardened server project, next step in the guided path?",
         optionsAr: [
           "ترك لينكس نهائيًا",
           "حذف نسخ احتياطي",

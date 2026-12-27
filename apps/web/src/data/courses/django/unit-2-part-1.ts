@@ -112,8 +112,8 @@ Migrations for 'accounts':
 $ python manage.py migrate
   Applying accounts.0001_initial... OK
 $ python manage.py createsuperuser
-Username: dam
-Email address: dam@sanad.example
+Username: sara
+Email address: sara@sanad.example
 Password: ********
 Superuser created successfully.`,
         },
@@ -1939,7 +1939,7 @@ GROUP_PERMISSIONS = {
 
 editor = User("layla", groups=["Editors"])
 support = User("omar", groups=["Support"])
-admin = User("dam", is_superuser=True)
+admin = User("sara", is_superuser=True)
 
 print("editor can publish:", editor.has_perm("courses.publish_course"))
 print("editor can delete: ", editor.has_perm("courses.delete_course"))

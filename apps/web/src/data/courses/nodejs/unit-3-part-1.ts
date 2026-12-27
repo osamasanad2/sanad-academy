@@ -191,21 +191,21 @@ describe("registerUser", () => {
     // Spy: records calls while doing nothing real
     const sendWelcome = t.mock.fn(async () => {});
 
-    const user = await registerUser("dam@example.com", {
+    const user = await registerUser("sara@example.com", {
       users,
       mailer: { sendWelcome },
     });
 
-    assert.equal(user.email, "dam@example.com");
+    assert.equal(user.email, "sara@example.com");
     assert.equal(store.size, 1);
     assert.equal(sendWelcome.mock.callCount(), 1);
-    assert.deepEqual(sendWelcome.mock.calls[0].arguments, ["dam@example.com"]);
+    assert.deepEqual(sendWelcome.mock.calls[0].arguments, ["sara@example.com"]);
   });
 
   it("rejects duplicates and never sends an email", async (t) => {
     // Stub: pre-arranged answer, no state at all
     const users = {
-      findByEmail: async () => ({ email: "dam@example.com" }),
+      findByEmail: async () => ({ email: "sara@example.com" }),
       insert: t.mock.fn(async () => {
         throw new Error("insert must not be called");
       }),
@@ -213,7 +213,7 @@ describe("registerUser", () => {
     const sendWelcome = t.mock.fn(async () => {});
 
     await assert.rejects(
-      () => registerUser("dam@example.com", { users, mailer: { sendWelcome } }),
+      () => registerUser("sara@example.com", { users, mailer: { sendWelcome } }),
       /already registered/,
     );
     assert.equal(sendWelcome.mock.callCount(), 0);
@@ -432,8 +432,8 @@ describe("checkQuota", () => {
           en: "Leaking secrets or real data inside test files",
         },
         body: {
-          ar: "لا تضع مفاتيح API حقيقية أو بيانات مستخدمين فعلية في الاختبارات أو لقطاتها؛ فهي تُحفظ في Git وتُنسخ إلى CI. استخدم قيمًا وهمية واضحة مثل `dam@example.com` ومتغيرات بيئة مخصصة للاختبار منفصلة تمامًا عن الإنتاج.",
-          en: "Never place real API keys or actual user data in tests or their fixtures; they are committed to Git and copied into CI. Use clearly fake values such as `dam@example.com` and test-only environment variables fully separate from production.",
+          ar: "لا تضع مفاتيح API حقيقية أو بيانات مستخدمين فعلية في الاختبارات أو لقطاتها؛ فهي تُحفظ في Git وتُنسخ إلى CI. استخدم قيمًا وهمية واضحة مثل `sara@example.com` ومتغيرات بيئة مخصصة للاختبار منفصلة تمامًا عن الإنتاج.",
+          en: "Never place real API keys or actual user data in tests or their fixtures; they are committed to Git and copied into CI. Use clearly fake values such as `sara@example.com` and test-only environment variables fully separate from production.",
         },
       },
     ],
@@ -1359,7 +1359,7 @@ describe("POST /login (integration)", () => {
   let server;
   let baseUrl;
   const users = new Map([
-    ["dam@example.com", { id: "u_1", password: "correct-horse" }],
+    ["sara@example.com", { id: "u_1", password: "correct-horse" }],
   ]);
 
   before(async () => {
@@ -1382,14 +1382,14 @@ describe("POST /login (integration)", () => {
     });
 
   it("returns 200 and a session token for valid credentials", async () => {
-    const res = await login({ email: "dam@example.com", password: "correct-horse" });
+    const res = await login({ email: "sara@example.com", password: "correct-horse" });
     assert.equal(res.status, 200);
     assert.match(res.headers.get("content-type"), /application\\/json/);
     assert.deepEqual(await res.json(), { sessionToken: "sess_u_1" });
   });
 
   it("returns identical 401 bodies for wrong password and unknown email", async () => {
-    const wrongPassword = await login({ email: "dam@example.com", password: "nope" });
+    const wrongPassword = await login({ email: "sara@example.com", password: "nope" });
     const unknownEmail = await login({ email: "ghost@example.com", password: "nope" });
     assert.equal(wrongPassword.status, 401);
     assert.equal(unknownEmail.status, 401);
@@ -1397,7 +1397,7 @@ describe("POST /login (integration)", () => {
   });
 
   it("returns 400 when a required field is missing", async () => {
-    const res = await login({ email: "dam@example.com" });
+    const res = await login({ email: "sara@example.com" });
     assert.equal(res.status, 400);
     assert.deepEqual(await res.json(), { error: "email-and-password-required" });
   });
@@ -1893,7 +1893,7 @@ export function setContextUser(userId) {
             en: "The logger layers three mechanisms: request context propagating via `AsyncLocalStorage` with no manual passing, automatic redaction of sensitive keys at any depth, and one-JSON-object-per-line output filtered by level. Note the validated acceptance of an incoming correlation ID and its return in the response.",
           },
           expectedOutput: `{"ts":"2026-12-26T19:00:00.000Z","level":"info","msg":"request completed","requestId":"9f2c...","userId":"u_42","method":"POST","path":"/login","statusCode":200,"durationMs":38}
-{"ts":"2026-12-26T19:00:01.000Z","level":"warn","msg":"login failed","requestId":"b71a...","email":"dam@example.com","password":"[REDACTED]"}`,
+{"ts":"2026-12-26T19:00:01.000Z","level":"warn","msg":"login failed","requestId":"b71a...","email":"sara@example.com","password":"[REDACTED]"}`,
         },
         callout: {
           kind: "security",
@@ -2520,7 +2520,7 @@ async function handleLogin(email, password) {
 
 for (let i = 0; i < 20; i += 1) {
   await als.run({ requestId: randomUUID(), userId: "u_42" }, () =>
-    handleLogin("dam@example.com", i === 19 ? "wrong" : "correct-horse"),
+    handleLogin("sara@example.com", i === 19 ? "wrong" : "correct-horse"),
   );
 }
 
