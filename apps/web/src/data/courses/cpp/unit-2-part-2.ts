@@ -786,7 +786,7 @@ std::expected<int, std::string> parsePort(const std::string& text) {
   }
 }
 int main() {
-  std::unordered_map<int, std::string> users{{1, "dam"}};
+  std::unordered_map<int, std::string> users{{1, "sara"}};
   std::cout << findName(users, 1).value_or("guest") << ' '
             << findName(users, 9).value_or("guest") << '\\n';
   auto good = parsePort("8080");
@@ -797,7 +797,7 @@ int main() {
             ar: "غياب متوقع بـ`optional` وافتراضي آمن، وفشل موصوف السبب بـ`expected` يفحصه المتصل فورًا دون فك مكدس.",
             en: "Expected absence via optional with a safe default, and cause-described failure via expected checked immediately by the caller with no unwinding.",
           },
-          expectedOutput: "dam guest\n8080 port out of range",
+          expectedOutput: "sara guest\n8080 port out of range",
         },
         table: {
           title: {
@@ -1110,7 +1110,7 @@ std::expected<int, std::string> parseAge(const std::string& text) {
   }
 }
 int main() {
-  std::unordered_map<int, std::string> users{{1, "dam"}};
+  std::unordered_map<int, std::string> users{{1, "sara"}};
   std::cout << findUser(users, 2).value_or("guest") << '\\n';
   auto age = parseAge("abc");
   if (!age) std::cout << "rejected: " << age.error() << '\\n';
@@ -1208,7 +1208,7 @@ function parsePort(text) {
   if (port < 1 || port > 65535) return { error: "port out of range" };
   return { value: port };
 }
-console.log("guest fallback:", findUser({ 1: "dam" }, 9) || "guest");
+console.log("guest fallback:", findUser({ 1: "sara" }, 9) || "guest");
 console.log("port ok:", parsePort("8080").value,
             "| port bad:", parsePort("99999").error);
 console.log("rule: rare+distant=exception, expected=value in signature");`,

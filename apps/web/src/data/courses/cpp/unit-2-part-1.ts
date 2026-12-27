@@ -309,7 +309,7 @@ class Buffer {
   std::size_t size_;
 };
 int main() {
-  Session s{"dam", {}};
+  Session s{"sara", {}};
   s.notes.push_back(std::make_unique<std::string>("first"));
   Session moved = std::move(s);
   Buffer b(1024);
@@ -321,7 +321,7 @@ int main() {
             ar: "صنف بقاعدة الصفر آمن بأعضائه، وغلاف صغير واحد بقاعدة الخمسة يدير المورد الخام وينقل ملكيته تاركًا المصدر فارغًا آمنًا للتدمير.",
             en: "A Rule-of-Zero class safe through its members, and one small Rule-of-Five wrapper managing the raw resource, moving ownership and leaving the source empty but safely destructible.",
           },
-          expectedOutput: "dam notes=1 buffer=1024 old=0",
+          expectedOutput: "sara notes=1 buffer=1024 old=0",
         },
         callout: {
           kind: "note",
@@ -466,7 +466,7 @@ struct Book {
 };
 int main() {
   auto author = std::make_shared<Author>();
-  author->name = "Dam";
+  author->name = "Sara";
   auto book = std::make_shared<Book>();
   book->title = "Modern C++";
   book->author = author;
@@ -800,7 +800,7 @@ int main() {
 #include <vector>
 std::vector<std::string> loadNames() {
   std::vector<std::string> result;      // named local
-  result.emplace_back("dam");
+  result.emplace_back("sara");
   result.emplace_back("sanad");
   return result;                        // NRVO / move: no copy, no std::move
 }
@@ -1225,7 +1225,7 @@ console.log("after move, a data:", a.data, "| c size:", c.data.length);
 console.log("moves:", moves, "| cost was O(1), not O(size)");
 // Returning a named local: elision means neither copy nor move.
 function loadNames() {
-  const result = ["dam", "sanad"];
+  const result = ["sara", "sanad"];
   return result; // NRVO: built in the caller's place
 }
 console.log("returned:", loadNames().join(","),
@@ -1622,7 +1622,7 @@ int main() {
 #include <vector>
 int main() {
   std::map<std::string, int> scores{
-      {"dam", 90}, {"nour", 40}, {"sanad", 75}, {"omar", 30}};
+      {"sara", 90}, {"nour", 40}, {"sanad", 75}, {"omar", 30}};
   // Safe manual pattern: erase returns the next iterator.
   for (auto it = scores.begin(); it != scores.end();) {
     if (it->second < 50) it = scores.erase(it);
@@ -1639,7 +1639,7 @@ int main() {
             ar: "حذف أثناء مرور بمكرر معاد من `erase` في خريطة مرتبة، وأداة `erase_if` الجاهزة في متجه؛ لا مكرر مبطل يُستخدم أبدًا.",
             en: "Erase-while-iterating with the iterator returned by erase in an ordered map, and the ready erase_if tool on a vector; no invalidated iterator is ever used.",
           },
-          expectedOutput: "dam:90 sanad:75 \nkept 2 ids",
+          expectedOutput: "sanad:75 sara:90 \nkept 2 ids",
         },
         callout: {
           kind: "note",
@@ -1730,11 +1730,11 @@ int main() {
   // Sessions: dense point lookup by id -> unordered_map.
   std::unordered_map<std::string, std::string> sessions;
   sessions.reserve(1024);
-  sessions["s-1"] = "dam";
+  sessions["s-1"] = "sara";
   std::cout << sessions.at("s-1") << '\\n';
   // Leaderboard: order + ranges -> map keyed by score.
   std::map<int, std::string, std::greater<int>> board{
-      {90, "dam"}, {75, "sanad"}, {60, "nour"}};
+      {90, "sara"}, {75, "sanad"}, {60, "nour"}};
   for (const auto& [score, name] : board)
     std::cout << name << ':' << score << ' ';
   std::cout << "\\ntasks left " << tasks.size() << '\\n';
@@ -2055,7 +2055,7 @@ console.log("rule: vector by default, map for order, hash for lookup");`,
 #include <vector>
 struct Student { std::string name; int score; };
 int main() {
-  std::vector<Student> cls{{"dam", 90}, {"nour", 55}, {"sanad", 75}};
+  std::vector<Student> cls{{"sara", 90}, {"nour", 55}, {"sanad", 75}};
   std::ranges::sort(cls, [](const Student& a, const Student& b) {
     return a.score > b.score;              // strict: never <= or >=
   });
@@ -2074,7 +2074,7 @@ int main() {
             ar: "فرز تنازلي بمقارن صارم، وبحث شرطي يفحص `end`، وتحويل لوجهة محجوزة، وتجميع بقيمة ابتدائية صحيحة النوع؛ لا حلقة يدوية واحدة.",
             en: "Descending sort with a strict comparator, predicate search checking end, transform into a sized destination, and accumulation with a correctly typed initial value; not one hand loop.",
           },
-          expectedOutput: "needs help: nour\ntop=dam total=220",
+          expectedOutput: "needs help: nour\ntop=sara total=220",
         },
         callout: {
           kind: "warning",
@@ -2116,7 +2116,7 @@ std::function<bool(const Student&)> atLeast(int threshold) {
   return [threshold](const Student& s) { return s.score >= threshold; };
 }
 int main() {
-  std::vector<Student> cls{{"dam", 90}, {"nour", 90}, {"sanad", 75}};
+  std::vector<Student> cls{{"sara", 90}, {"nour", 90}, {"sanad", 75}};
   auto passing = atLeast(80);              // threshold copied, lives inside
   std::cout << "passing: "
             << std::ranges::count_if(cls, passing) << '\\n';
@@ -2131,7 +2131,7 @@ int main() {
             ar: "لامدا معادة تلتقط عتبتها بالنسخ فتعيش آمنة بعد موت إطار منشئها، ومقارن صارم بمفتاح ثانٍ حاسم عند تساوي النقاط.",
             en: "A returned lambda captures its threshold by copy, living safely after its creator frame dies, and a strict comparator with a decisive second key on score ties.",
           },
-          expectedOutput: "passing: 2\ndam:90 nour:90 sanad:75 ",
+          expectedOutput: "passing: 2\nnour:90 sara:90 sanad:75 ",
         },
         table: {
           title: {
@@ -2264,7 +2264,7 @@ int main() {
 #include <vector>
 struct Student { std::string name; int score; };
 int main() {
-  std::vector<Student> cls{{"dam", 90}, {"nour", 55},
+  std::vector<Student> cls{{"sara", 90}, {"nour", 55},
                            {"sanad", 75}, {"omar", 95}, {"laila", 88}};
   // Lazy pipeline: nothing computed until traversal, take stops early.
   auto topNames = cls
@@ -2284,7 +2284,7 @@ int main() {
             ar: "خط كسول يصفّي ويحوّل ويأخذ أول اثنين دون نسخ وسيطة، وتجسيد صريح في حاوية حين يجب أن يعيش الناتج مستقلًا.",
             en: "A lazy pipeline filters, transforms and takes two with no intermediate copies, plus explicit materialization into a container when the result must live independently.",
           },
-          expectedOutput: "dam omar \nstored passing: 3",
+          expectedOutput: "sara omar \nstored passing: 3",
         },
         callout: {
           kind: "note",
@@ -2434,7 +2434,7 @@ std::function<bool(const Student&)> atLeast(int threshold) {
   };
 }
 int main() {
-  std::vector<Student> cls{{"nour", 90}, {"dam", 90}, {"sanad", 70}};
+  std::vector<Student> cls{{"nour", 90}, {"sara", 90}, {"sanad", 70}};
   std::ranges::sort(cls, [](const Student& a, const Student& b) {
     if (a.score != b.score) return a.score > b.score;  // strict
     return a.name < b.name;                            // tie-break
@@ -2507,7 +2507,7 @@ int main() {
 // Simulates STL algorithms with lambdas and a lazy view pipeline.
 // Run: node cpp-algorithms-lambdas-demo.js
 const students = [
-  { name: "dam", score: 90 },
+  { name: "sara", score: 90 },
   { name: "nour", score: 55 },
   { name: "sanad", score: 75 },
   { name: "omar", score: 95 },

@@ -1059,8 +1059,8 @@ git status              # silent about debug.log: now truly ignored`,
 // --- Config levels: local overrides global overrides system ---
 const config = {
   system: { "core.autocrlf": "true" },
-  global: { "user.name": "Dam", "user.email": "dam@example.com", "init.defaultBranch": "main" },
-  local: { "user.email": "dam@client.example" },
+  global: { "user.name": "Sara", "user.email": "sara@example.com", "init.defaultBranch": "main" },
+  local: { "user.email": "sara@client.example" },
 };
 function effective(key) {
   for (const level of ["local", "global", "system"]) {

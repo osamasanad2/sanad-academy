@@ -589,13 +589,13 @@ class Enrollment:
 
 django = Course("Django Basics", "django-basics", Decimal("49.99"))
 print("created:", django, "| price:", django.price)
-Enrollment("dam", django)
-print("enrolled: dam ->", django.slug)
+Enrollment("sara", django)
+print("enrolled: sara ->", django.slug)
 
 for label, action in [
     ("negative price", lambda: Course("Bad", "bad", Decimal("-1"))),
     ("duplicate slug", lambda: Course("Copy", "django-basics", Decimal("0"))),
-    ("duplicate enrollment", lambda: Enrollment("dam", django)),
+    ("duplicate enrollment", lambda: Enrollment("sara", django)),
 ]:
     try:
         action()
@@ -605,7 +605,7 @@ for label, action in [
 
 # Output:
 # created: Django Basics | price: 49.99
-# enrolled: dam -> django-basics
+# enrolled: sara -> django-basics
 # negative price -> rejected: price must be >= 0
 # duplicate slug -> rejected: duplicate slug: django-basics
 # duplicate enrollment -> rejected: student already enrolled in this course`,
