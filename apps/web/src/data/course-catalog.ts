@@ -55,6 +55,9 @@ import { csharpUnit3Lessons } from "@/data/courses/csharp/unit-3-production-caps
 import { goUnit1Lessons } from "@/data/courses/go/unit-1-foundations";
 import { goUnit2Lessons } from "@/data/courses/go/unit-2-interfaces-concurrency";
 import { goUnit3Lessons } from "@/data/courses/go/unit-3-production-capstone";
+import { rustUnit1Lessons } from "@/data/courses/rust/unit-1-foundations";
+import { rustUnit2Lessons } from "@/data/courses/rust/unit-2-modeling-errors";
+import { rustUnit3Lessons } from "@/data/courses/rust/unit-3-production-capstone";
 
 export type { Course, CourseLesson };
 
@@ -682,5 +685,42 @@ export const courseCatalog: Course[] = [
       "Capstone: a production API service with a 100-point rubric",
     ],
     lessons: [...goUnit1Lessons, ...goUnit2Lessons, ...goUnit3Lessons],
+  },
+  {
+    slug: "rust",
+    code: "Rust",
+    playgroundMode: "readonly",
+    languageLabel: "Rust 2021",
+    titleAr: "Rust: من الملكية والاستعارة إلى أنظمة إنتاجية آمنة",
+    titleEn: "Rust: From Ownership and Borrowing to Safe Production Systems",
+    descriptionAr:
+      "مسار جامعي في Rust الحديثة (Edition 2021) من النموذج الذهني إلى الإنتاج: سلامة ذاكرة بلا جامع قمامة، سلسلة أدوات Cargo، أنواع وثبات افتراضي، ملكية ونقل ونسخ، استعارة وشرائح، ثم بنى وتعدادات غنية ومطابقة شاملة، Option وResult وأخطاء مكتوبة، مجموعات ومكرِّرات وإغلاقات، سمات وعموميات وإرسال ثابت وديناميكي، أعمار، وصولًا إلى مؤشرات ذكية وتزامن Send وSync وقنوات، async وTokio، وحدات واختبار وتوثيق، unsafe بوعي وأداء مقاس، WebAssembly وأدوات سطر أوامر، ومشروع ختامي إنتاجي بمعايير قبول وروبرك 100 نقطة وبوابات وحدات 60% وشهادة. موقعه في المسار الموجّه: مجال لغات البرمجة بعد Go، لمسارات الأنظمة والأدوات عالية الأداء وWASM والبنية الحساسة للأمان، بمقارنة صادقة مع Go وC++.",
+    descriptionEn:
+      "A university-level track in modern Rust (Edition 2021) from the mental model to production: memory safety without a garbage collector, the Cargo toolchain, types and default immutability, ownership, move and copy, borrowing and slices, then structs, rich enums and exhaustive matching, Option, Result and typed errors, collections, iterators and closures, traits, generics and static/dynamic dispatch, lifetimes, through to smart pointers, Send/Sync concurrency and channels, async and Tokio, modules, testing and documentation, conscious unsafe and measured performance, WebAssembly and command-line tools, and a production capstone with acceptance criteria, a 100-point rubric, 60% unit gates, and a certificate. Guided-path placement: the programming-languages domain after Go, serving systems, high-performance tools, WASM, and security-sensitive infrastructure paths, with an honest comparison to Go and C++.",
+    levelAr: "متوسط إلى متقدم",
+    levelEn: "Intermediate to advanced",
+    roadmapAr: [
+      "النموذج الذهني: سلامة ذاكرة بلا جامع قمامة وملكية تحكم كل شيء",
+      "Cargo والأنواع والتحكم والدوال والملكية والاستعارة والشرائح",
+      "مشروع محلل نصوص سطر أوامر بالملكية والاستعارة",
+      "بنى وتعدادات ومطابقة شاملة وOption وResult وأخطاء مكتوبة",
+      "مجموعات ومكرِّرات وإغلاقات وسمات وعموميات وأعمار",
+      "مشروع محرك مهام بتعدادات وسمات وأخطاء مكتوبة",
+      "مؤشرات ذكية وتزامن وقنوات وasync وTokio واختبار وتوثيق",
+      "unsafe بوعي وأداء مقاس وWebAssembly وأدوات سطر أوامر",
+      "المشروع الختامي الإنتاجي بروبرك 100 نقطة وشهادة",
+    ],
+    roadmapEn: [
+      "The mental model: memory safety without a GC, ownership governing everything",
+      "Cargo, types, control flow, functions, ownership, borrowing, and slices",
+      "Command-line text analyzer project with ownership and borrowing",
+      "Structs, enums, exhaustive matching, Option, Result, and typed errors",
+      "Collections, iterators, closures, traits, generics, and lifetimes",
+      "Task engine project with enums, traits, and typed errors",
+      "Smart pointers, concurrency, channels, async, Tokio, testing, and documentation",
+      "Conscious unsafe, measured performance, WebAssembly, and CLI tools",
+      "Production capstone with a 100-point rubric and certificate",
+    ],
+    lessons: [...rustUnit1Lessons, ...rustUnit2Lessons, ...rustUnit3Lessons],
   },
 ];

@@ -61,6 +61,9 @@ import { csharpUnit3Lessons } from "@/data/courses/csharp/unit-3-production-caps
 import { goUnit1Lessons } from "@/data/courses/go/unit-1-foundations";
 import { goUnit2Lessons } from "@/data/courses/go/unit-2-interfaces-concurrency";
 import { goUnit3Lessons } from "@/data/courses/go/unit-3-production-capstone";
+import { rustUnit1Lessons } from "@/data/courses/rust/unit-1-foundations";
+import { rustUnit2Lessons } from "@/data/courses/rust/unit-2-modeling-errors";
+import { rustUnit3Lessons } from "@/data/courses/rust/unit-3-production-capstone";
 
 /** Minimum percentage required to pass any module exam or final course exam. */
 export const PASS_SCORE_THRESHOLD = 60;
@@ -780,6 +783,41 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Modern HTTP servers with middleware and timeouts, JSON, databases and transactions, testing and fuzzing, performance and profiling, observability and security, container and CI deployment, and the 100-point capstone.",
       lessonSlugs: goUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  rust: [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr: "الأساسيات: النموذج الذهني وCargo والملكية والاستعارة",
+      titleEn: "Foundations: Mental Model, Cargo, Ownership & Borrowing",
+      descriptionAr:
+        "النموذج الذهني وسلامة ذاكرة بلا جامع، سلسلة أدوات Cargo وإصدارات، أنواع وثبات، تحكم ودوال، ملكية ونقل ونسخ، استعارة وشرائح، ومشروع محلل نصوص.",
+      descriptionEn:
+        "The mental model and GC-free memory safety, Cargo toolchain and editions, types and immutability, control flow and functions, ownership, move and copy, borrowing and slices, and the text analyzer project.",
+      lessonSlugs: rustUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr: "النمذجة والأخطاء: تعدادات ومجموعات وسمات وأعمار",
+      titleEn: "Modeling & Errors: Enums, Collections, Traits & Lifetimes",
+      descriptionAr:
+        "بنى وتعدادات غنية ومطابقة شاملة، Option وResult وأخطاء مكتوبة، مجموعات ومكرِّرات وإغلاقات، سمات وعموميات وإرسال، أعمار، ومشروع محرك مهام.",
+      descriptionEn:
+        "Structs, rich enums and exhaustive matching, Option, Result and typed errors, collections, iterators and closures, traits, generics and dispatch, lifetimes, and the task engine project.",
+      lessonSlugs: rustUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr: "أنظمة الإنتاج: مؤشرات ذكية وتزامن وasync وWASM",
+      titleEn: "Production Systems: Smart Pointers, Concurrency, Async & WASM",
+      descriptionAr:
+        "مؤشرات ذكية وخلايا داخلية، خيوط وقنوات وSend وSync، async وTokio ومهلات، وحدات واختبار وتوثيق، unsafe بوعي وأداء مقاس، WebAssembly وأدوات سطر أوامر، والمشروع الختامي بروبرك 100 نقطة.",
+      descriptionEn:
+        "Smart pointers and interior mutability, threads, channels, Send and Sync, async, Tokio and timeouts, modules, testing and documentation, conscious unsafe and measured performance, WebAssembly and CLI tools, and the 100-point capstone.",
+      lessonSlugs: rustUnit3Lessons.map((l) => l.slug),
     },
   ],
 };

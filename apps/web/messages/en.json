@@ -41,6 +41,7 @@
     "cppCourseDescription": "Modern C++: ownership, STL, performance, concurrency, and a production systems project.",
     "csharpCourseDescription": "C# and .NET: LINQ, async, ASP.NET Core, EF Core, and a production service.",
     "goCourseDescription": "Go: concurrency, channels, context, HTTP servers, and production cloud services.",
+    "rustCourseDescription": "Rust: ownership, borrowing, memory safety, fearless concurrency, and production systems.",
     "challenges": "Challenges",
     "learn": "Learn",
     "lab": "Code lab",
