@@ -288,14 +288,14 @@
     "tagline": "Learn programming one step at a time."
   },
   "MiniCourses": {
-    "eyebrow": "Start fast",
-    "title": "Quick Mini Courses",
-    "description": "Short, focused courses on AI, automation, and design. Every lesson takes minutes and ends with an instant exercise. Start them after HTML or anytime.",
+    "eyebrow": "Intensive academic tracks",
+    "title": "Intensive Programs",
+    "description": "Focused intensive academic programs on AI, automation, and design. Every lesson takes minutes and ends with an instant exercise. Start them after HTML or anytime.",
     "lessons": "lessons",
-    "openCourse": "Open mini course",
+    "openCourse": "Open program",
     "free": "Free",
     "introLesson": "Intro video",
-    "backToMini": "Back to mini courses",
+    "backToMini": "Back to intensive programs",
     "objectives": "What you will learn",
     "keyPoints": "Key points",
     "exercise": "Your exercise today",
@@ -305,6 +305,6 @@
     "previousLesson": "Previous lesson",
     "nextLesson": "Next lesson",
     "startFirst": "Start with the intro",
-    "allMini": "All mini courses"
+    "allMini": "All intensive programs"
   }
 }

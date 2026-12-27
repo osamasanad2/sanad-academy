@@ -30,8 +30,8 @@ export type MiniCourse = {
 export const miniCourses: MiniCourse[] = [
   {
     slug: "vibe-coding",
-    titleAr: "فايب كودينج المصغر",
-    titleEn: "Vibe Coding Mini Course",
+    titleAr: "فايب كودينج",
+    titleEn: "Vibe Coding",
     descriptionAr:
       "برمج بالمحادثة من جوالك: ابنِ موقعًا وانشره وأتمته دون لابتوب.",
     descriptionEn:
@@ -180,8 +180,8 @@ export const miniCourses: MiniCourse[] = [
   },
   {
     slug: "antigravity",
-    titleAr: "Google Antigravity المصغر",
-    titleEn: "Google Antigravity Mini Course",
+    titleAr: "Google Antigravity",
+    titleEn: "Google Antigravity",
     descriptionAr:
       "بيئة جوجل للبرمجة بالوكلاء: خطط وراجع من جوالك ونفّذ على الحاسوب.",
     descriptionEn:
@@ -329,7 +329,7 @@ export const miniCourses: MiniCourse[] = [
   {
     slug: "ai-website",
     titleAr: "موقع بالذكاء الاصطناعي",
-    titleEn: "AI Website Mini Course",
+    titleEn: "AI Website",
     descriptionAr:
       "موقع كامل من جوالك دون لابتوب: فكرة وأدوات مجانية وبناء ونشر.",
     descriptionEn:
@@ -477,7 +477,7 @@ export const miniCourses: MiniCourse[] = [
   {
     slug: "ai-income",
     titleAr: "أول دخل بالذكاء الاصطناعي",
-    titleEn: "First Income with AI Mini Course",
+    titleEn: "First Income with AI",
     descriptionAr:
       "طريق واقعي لأول دخل من خدمات برمجية بالذكاء الاصطناعي، بلا وعود زائفة.",
     descriptionEn:
@@ -626,8 +626,8 @@ export const miniCourses: MiniCourse[] = [
   },
   {
     slug: "claude-code",
-    titleAr: "Claude Code المصغر",
-    titleEn: "Claude Code Mini Course",
+    titleAr: "Claude Code",
+    titleEn: "Claude Code",
     descriptionAr:
       "الفرق بين Claude وClaude Code، الاستخدام من الجوال، GitHub والأتمتة.",
     descriptionEn: "Claude vs. Claude Code, phone use, GitHub, and automation.",
@@ -810,8 +810,8 @@ export const miniCourses: MiniCourse[] = [
   },
   {
     slug: "automation",
-    titleAr: "الأتمتة المصغر",
-    titleEn: "Automation Mini Course",
+    titleAr: "الأتمتة",
+    titleEn: "Automation",
     descriptionAr:
       "الأتمتة بالأدوات العملية: n8n وMake وZapier وIFTTT بسير عمل حقيقي وآمن.",
     descriptionEn:
@@ -998,7 +998,7 @@ export const miniCourses: MiniCourse[] = [
   {
     slug: "ai-design",
     titleAr: "التصميم بالذكاء الاصطناعي",
-    titleEn: "AI Design Mini Course",
+    titleEn: "AI Design",
     descriptionAr:
       "تصميم جرافيكي وفيديو بالذكاء الاصطناعي بأدوات مجانية وحيل عملية.",
     descriptionEn:
