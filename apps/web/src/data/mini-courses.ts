@@ -3,6 +3,18 @@
 // sanad-academy-video (videos/mini-*); each lesson has an intro video first.
 // YouTube IDs are added in lesson-videos.ts under the "mini-<slug>" key when
 // uploaded; until then the lesson page shows a "video coming soon" slot.
+// Full written explanations live in mini-content/ and attach below.
+
+import type { MiniLessonBody } from "./mini-content/types";
+import { aiDesignBodies } from "./mini-content/ai-design";
+import { aiIncomeBodies } from "./mini-content/ai-income";
+import { aiWebsiteBodies } from "./mini-content/ai-website";
+import { antigravityBodies } from "./mini-content/antigravity";
+import { automationBodies } from "./mini-content/automation";
+import { claudeCodeBodies } from "./mini-content/claude-code";
+import { vibeCodingBodies } from "./mini-content/vibe-coding";
+
+export type { MiniLessonBody } from "./mini-content/types";
 
 export type MiniLesson = {
   slug: string;
@@ -16,6 +28,7 @@ export type MiniLesson = {
   keyPointsEn: string[];
   exerciseAr: string;
   exerciseEn: string;
+  body?: MiniLessonBody;
 };
 
 export type MiniCourse = {
@@ -1180,6 +1193,22 @@ export const miniCourses: MiniCourse[] = [
     ],
   },
 ];
+
+const lessonBodies: Record<string, Record<string, MiniLessonBody>> = {
+  "vibe-coding": vibeCodingBodies,
+  antigravity: antigravityBodies,
+  "ai-website": aiWebsiteBodies,
+  "ai-income": aiIncomeBodies,
+  "claude-code": claudeCodeBodies,
+  automation: automationBodies,
+  "ai-design": aiDesignBodies,
+};
+
+for (const course of miniCourses) {
+  for (const lesson of course.lessons) {
+    lesson.body = lessonBodies[course.slug]?.[lesson.slug];
+  }
+}
 
 export function getMiniCourse(slug: string): MiniCourse | undefined {
   return miniCourses.find((course) => course.slug === slug);

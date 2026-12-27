@@ -103,6 +103,127 @@ export default async function MiniLessonPage({ params }: MiniLessonPageProps) {
           </article>
         </section>
 
+        {lesson.body && (
+          <section className="mt-10 max-w-3xl">
+            <h2 className="text-2xl font-black text-foreground">
+              {t("explanation")}
+            </h2>
+            {(ar ? lesson.body.explanationAr : lesson.body.explanationEn).map(
+              (paragraph) => (
+                <p
+                  className="mt-4 leading-9 text-foreground-subtle"
+                  key={paragraph}
+                >
+                  {paragraph}
+                </p>
+              ),
+            )}
+            {lesson.body.sections.map((section) => (
+              <article className="mt-8" key={section.headingEn}>
+                <h3 className="text-xl font-black text-foreground">
+                  {ar ? section.headingAr : section.headingEn}
+                </h3>
+                {(ar ? section.paragraphsAr : section.paragraphsEn).map(
+                  (paragraph) => (
+                    <p
+                      className="mt-3 leading-9 text-foreground-subtle"
+                      key={paragraph}
+                    >
+                      {paragraph}
+                    </p>
+                  ),
+                )}
+                {(ar ? section.stepsAr : section.stepsEn) && (
+                  <ol className="mt-4 grid gap-2.5 leading-8 text-foreground-subtle">
+                    {(ar ? section.stepsAr : section.stepsEn)?.map(
+                      (step, index) => (
+                        <li className="flex gap-3" key={step}>
+                          <span className="grid size-7 shrink-0 place-items-center rounded-full bg-primary-soft text-sm font-black text-primary">
+                            {index + 1}
+                          </span>
+                          {step}
+                        </li>
+                      ),
+                    )}
+                  </ol>
+                )}
+                {section.table && (
+                  <div className="mt-5 overflow-x-auto rounded-md border border-border">
+                    <table className="w-full min-w-[32rem] border-collapse bg-surface text-start text-sm leading-7">
+                      <thead>
+                        <tr className="bg-primary-soft">
+                          {(ar
+                            ? section.table.headersAr
+                            : section.table.headersEn
+                          ).map((header) => (
+                            <th
+                              className="border-b border-border px-4 py-3 text-start font-black text-foreground"
+                              key={header}
+                            >
+                              {header}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {(ar
+                          ? section.table.rowsAr
+                          : section.table.rowsEn
+                        ).map((row) => (
+                          <tr key={row.join("|")}>
+                            {row.map((cell) => (
+                              <td
+                                className="border-b border-border px-4 py-3 align-top text-foreground-subtle"
+                                key={cell}
+                              >
+                                {cell}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </article>
+            ))}
+            <article className="mt-10 rounded-md border border-border bg-surface p-6">
+              <h3 className="text-xl font-black text-foreground">
+                {t("pitfalls")}
+              </h3>
+              <ul className="mt-4 grid gap-2.5 leading-8 text-foreground-subtle">
+                {(ar ? lesson.body.pitfallsAr : lesson.body.pitfallsEn).map(
+                  (item) => (
+                    <li className="flex gap-2" key={item}>
+                      <span aria-hidden="true" className="font-bold text-primary">
+                        •
+                      </span>
+                      {item}
+                    </li>
+                  ),
+                )}
+              </ul>
+            </article>
+            <article className="mt-5 rounded-md border border-border bg-surface p-6">
+              <h3 className="text-xl font-black text-foreground">
+                {t("takeaways")}
+              </h3>
+              <ul className="mt-4 grid gap-2.5 leading-8 text-foreground-subtle">
+                {(ar ? lesson.body.takeawaysAr : lesson.body.takeawaysEn).map(
+                  (item) => (
+                    <li className="flex gap-2" key={item}>
+                      <span aria-hidden="true" className="font-bold text-primary">
+                        ✓
+                      </span>
+                      {item}
+                    </li>
+                  ),
+                )}
+              </ul>
+            </article>
+          </section>
+        )}
+
         <section className="mt-5 rounded-md border border-primary/15 bg-primary-soft p-6">
           <h2 className="text-xl font-black text-foreground">
             {t("exercise")}
