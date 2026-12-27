@@ -47,6 +47,7 @@
     "laravelCourseDescription": "Laravel 11/12: Eloquent ومصادقة وSanctum وطوابير واختبار ونشر إنتاجي.",
     "networkingCourseDescription": "أساسيات الشبكات: عنونة وتقسيم وبروتوكولات وتشخيص وWi-Fi وVPN وIPv6 وسحابة.",
     "linuxCourseDescription": "Linux وسطر الأوامر: توزيعات وصلاحيات وbash وsystemd وSSH وأمان وخادم إنتاجي.",
+    "cybersecurityCourseDescription": "مدخل إلى الأمن السيبراني: CIA وهوية وتشفير وتصيد وشبكات وثغرات ونسخ واستجابة حوادث.",
     "challenges": "التحديات",
     "learn": "التعلم",
     "lab": "مختبر الكود",

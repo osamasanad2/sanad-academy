@@ -79,6 +79,9 @@ import { networkingUnit3Lessons } from "@/data/courses/networking-fundamentals/u
 import { linuxUnit1Lessons } from "@/data/courses/linux/unit-1-foundations";
 import { linuxUnit2Lessons } from "@/data/courses/linux/unit-2-administration-scripting";
 import { linuxUnit3Lessons } from "@/data/courses/linux/unit-3-operations-capstone";
+import { cybersecurityUnit1Lessons } from "@/data/courses/cybersecurity-foundations/unit-1-foundations";
+import { cybersecurityUnit2Lessons } from "@/data/courses/cybersecurity-foundations/unit-2-defensive-controls";
+import { cybersecurityUnit3Lessons } from "@/data/courses/cybersecurity-foundations/unit-3-operations-career";
 
 /** Minimum percentage required to pass any module exam or final course exam. */
 export const PASS_SCORE_THRESHOLD = 60;
@@ -1021,6 +1024,46 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Disks, filesystems, mounts, UUID fstab; rsync and tar backup, 3-2-1 rule, tested restore; basic security, layered hardening, attack-surface audit; troubleshooting from symptom to root cause; performance and capacity by bottleneck measurement; nginx deployment with reverse proxy and auto-renewing TLS; and the integrated production-server capstone with a 100-point rubric and certificate.",
       lessonSlugs: linuxUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  "cybersecurity-foundations": [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "الأساسيات والتهديدات: CIA ومهاجمون وبرمجيات خبيثة وهوية وتشفير وتصيد",
+      titleEn:
+        "Foundations & Threats: CIA, Attackers, Malware, Identity, Cryptography & Phishing",
+      descriptionAr:
+        "ثلاثية CIA ومخاطر ودفاع بطبقات وانعدام ثقة، فاعلو تهديد وسطح هجوم وسلسلة هجوم وMITRE ATT&CK دفاعيًا، برمجيات خبيثة وفدية وعلامات إصابة واستجابة أولى، هوية وكلمات مرور وMFA ومفاتيح مرور واستعادة حساب، تشفير تطبيقي وتجزئة كلمات مرور وTLS وشهادات، وتصيد وهندسة اجتماعية وتحقق بقناة ثانية وثقافة إبلاغ بلا لوم.",
+      descriptionEn:
+        "CIA triad, risk, defense in depth, and Zero Trust; threat actors, attack surface, attack chain, and defensive MITRE ATT&CK; malware, ransomware, infection signs, and first response; identity, passwords, MFA, passkeys, and account recovery; applied cryptography, password hashing, TLS, and certificates; and phishing, social engineering, second-channel verification, and blame-free reporting.",
+      lessonSlugs: cybersecurityUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr: "الضوابط الدفاعية: شبكات ونقاط نهاية وويب وثغرات وبيانات وكشف",
+      titleEn:
+        "Defensive Controls: Networks, Endpoints, Web, Vulnerabilities, Data & Detection",
+      descriptionAr:
+        "أمن شبكات وتجزئة وجدار رفض افتراضي وVPN وDNS مفلتر وWi-Fi محصن، تحصين نقاط نهاية وتحديث وEDR وأقل امتياز وتشفير قرص، أمن ويب وOWASP وتحكم وصول وحقن وXSS وقائيًا، إدارة ثغرات CVE وCVSS وKEV وأولويات تصحيح، حماية بيانات وتصنيف ونسخ 3-2-1 وخصوصية، وسجلات ومراقبة وتنبيهات حاسمة وSIEM.",
+      descriptionEn:
+        "Network security, segmentation, default-deny firewall, VPN, filtered DNS, and hardened Wi-Fi; endpoint hardening, patching, EDR, least privilege, and disk encryption; web security, OWASP, access control, and preventive injection/XSS; vulnerability management with CVE, CVSS, KEV, and patch priorities; data protection, classification, 3-2-1 backup, and privacy; and logging, monitoring, decisive alerts, and SIEM.",
+      lessonSlugs: cybersecurityUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "العمليات والختامي: حوادث وحوكمة ومختبر وتقييم ومنظمة آمنة ومهنة",
+      titleEn:
+        "Operations & Capstone: Incidents, Governance, Lab, Assessment, Secure Org & Career",
+      descriptionAr:
+        "استجابة حوادث وبلاي بوك وتمارين طاولة واتصالات أزمة، حوكمة NIST CSF وISO 27001 وسياسات وسجل مخاطر وموردون، مختبر آمن معزول وقواعد اشتباك وإفصاح مسؤول، تقييم وتدقيق عملي بأدلة وأولويات، مشروع ختامي تأمين منظمة صغيرة بخطة 90 يومًا وروبرك 100 نقطة، ومسار مهني بأدوار وشهادات ومعرض أعمال وخطة تعلم.",
+      descriptionEn:
+        "Incident response, playbooks, tabletop exercises, and crisis communications; NIST CSF and ISO 27001 governance, policies, risk register, and suppliers; a safe isolated lab, rules of engagement, and responsible disclosure; practical assessment and audit with evidence and priorities; a small-organization capstone with a 90-day plan and 100-point rubric; and a career path with roles, certifications, portfolio, and learning plan.",
+      lessonSlugs: cybersecurityUnit3Lessons.map((l) => l.slug),
     },
   ],
 };
