@@ -458,9 +458,12 @@ export const courseCatalogMap: CourseDomain[] = [
       {
         slug: "cybersecurity-foundations",
         code: "SEC",
-        titleAr: "مدخل إلى الأمن السيبراني",
-        titleEn: "Introduction to cybersecurity",
-        status: "planned",
+        titleAr:
+          "مدخل إلى الأمن السيبراني: من ثلاثية CIA إلى تأمين منظمة صغيرة",
+        titleEn:
+          "Introduction to cybersecurity: from the CIA triad to securing a small organization",
+        status: "available",
+        href: "/courses/cybersecurity-foundations",
       },
       {
         slug: "web-security",

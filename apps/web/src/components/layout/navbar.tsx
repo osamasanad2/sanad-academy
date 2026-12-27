@@ -166,6 +166,11 @@ export function Navbar() {
       label: "Linux",
       description: t("linuxCourseDescription"),
     },
+    {
+      href: "/courses/cybersecurity-foundations",
+      label: "Cybersecurity",
+      description: t("cybersecurityCourseDescription"),
+    },
   ];
 
   // Hash targets match domain slugs in data/course-catalog-map.ts.

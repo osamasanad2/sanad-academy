@@ -145,6 +145,9 @@ function DashboardStatsAndCertificates({
     courses[23]?.slug ?? "networking-fundamentals",
   );
   const linuxProgress = useCourseProgress(courses[24]?.slug ?? "linux");
+  const cybersecurityProgress = useCourseProgress(
+    courses[25]?.slug ?? "cybersecurity-foundations",
+  );
   const progressList = [
     htmlProgress,
     cssProgress,
@@ -171,6 +174,7 @@ function DashboardStatsAndCertificates({
     laravelProgress,
     networkingProgress,
     linuxProgress,
+    cybersecurityProgress,
   ];
 
   let completedLessons = 0;

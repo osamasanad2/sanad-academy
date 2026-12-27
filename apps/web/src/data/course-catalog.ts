@@ -73,6 +73,9 @@ import { networkingUnit3Lessons } from "@/data/courses/networking-fundamentals/u
 import { linuxUnit1Lessons } from "@/data/courses/linux/unit-1-foundations";
 import { linuxUnit2Lessons } from "@/data/courses/linux/unit-2-administration-scripting";
 import { linuxUnit3Lessons } from "@/data/courses/linux/unit-3-operations-capstone";
+import { cybersecurityUnit1Lessons } from "@/data/courses/cybersecurity-foundations/unit-1-foundations";
+import { cybersecurityUnit2Lessons } from "@/data/courses/cybersecurity-foundations/unit-2-defensive-controls";
+import { cybersecurityUnit3Lessons } from "@/data/courses/cybersecurity-foundations/unit-3-operations-career";
 
 export type { Course, CourseLesson };
 
@@ -926,5 +929,45 @@ export const courseCatalog: Course[] = [
       "Production-server capstone with 100-point rubric and certificate",
     ],
     lessons: [...linuxUnit1Lessons, ...linuxUnit2Lessons, ...linuxUnit3Lessons],
+  },
+  {
+    slug: "cybersecurity-foundations",
+    code: "SEC",
+    playgroundMode: "readonly",
+    languageLabel: "Cybersecurity / Python & Bash",
+    titleAr: "مدخل إلى الأمن السيبراني: من ثلاثية CIA إلى تأمين منظمة صغيرة",
+    titleEn:
+      "Introduction to Cybersecurity: From the CIA Triad to Securing a Small Organization",
+    descriptionAr:
+      "مسار جامعي تأسيسي في الأمن السيبراني ثالث كورسات مجال الأمن السيبراني والشبكات بعد أساسيات الشبكات وLinux، دفاعي أخلاقي بالكامل: ثلاثية CIA وعقلية مخاطر ودفاع بطبقات، فاعلو تهديد وسطح هجوم وسلسلة هجوم وMITRE ATT&CK، برمجيات خبيثة وفدية واستجابة أولى، هوية وكلمات مرور وMFA ومفاتيح مرور، تشفير تطبيقي وتجزئة وTLS، تصيد وهندسة اجتماعية وتحقق بقناة ثانية، ثم أمن شبكات وتجزئة وVPN وDNS، تحصين نقاط نهاية وEDR وتشفير قرص، أمن ويب وOWASP، إدارة ثغرات CVE وCVSS وKEV، حماية بيانات ونسخ 3-2-1 وخصوصية، سجلات ومراقبة وكشف، وصولًا إلى استجابة حوادث وبلاي بوك، حوكمة NIST وISO وسجل مخاطر، مختبر آمن معزول وقواعد اشتباك، تقييم وتدقيق عملي، مشروع ختامي تأمين منظمة صغيرة بروبرك 100 نقطة، ومسار مهني وشهادات ومعرض أعمال، ببوابات وحدات 60% وشهادة.",
+    descriptionEn:
+      "A university-level defensive, ethical cybersecurity foundations track, third in the cybersecurity and networking domain after Networking Fundamentals and Linux: CIA triad, risk mindset, and defense in depth; threat actors, attack surface, attack chain, and MITRE ATT&CK; malware, ransomware, and first response; identity, passwords, MFA, and passkeys; applied cryptography, hashing, and TLS; phishing, social engineering, and second-channel verification; then network security, segmentation, VPN, and DNS; endpoint hardening, EDR, and disk encryption; web security and OWASP; vulnerability management with CVE, CVSS, and KEV; data protection, 3-2-1 backup, and privacy; logging, monitoring, and detection; through incident response and playbooks, NIST and ISO governance with a risk register, a safe isolated lab with rules of engagement, practical assessment and audit, a small-organization capstone with a 100-point rubric, and a career path with certifications and portfolio, with 60% unit gates and a certificate.",
+    levelAr: "مبتدئ إلى متوسط",
+    levelEn: "Beginner to intermediate",
+    roadmapAr: [
+      "CIA ومخاطر وفاعلو تهديد وسطح هجوم",
+      "برمجيات خبيثة وفدية وهوية وMFA وPasskeys",
+      "تشفير تطبيقي وTLS وتصيد وهندسة اجتماعية",
+      "أمن شبكات وتحصين نقاط نهاية وأمن ويب OWASP",
+      "ثغرات CVE/CVSS/KEV وبيانات ونسخ 3-2-1 وكشف",
+      "استجابة حوادث وحوكمة NIST/ISO ومختبر آمن",
+      "تقييم عملي ومشروع منظمة صغيرة بروبرك 100 نقطة",
+      "مسار مهني وشهادات ومعرض أعمال وشهادة إتمام",
+    ],
+    roadmapEn: [
+      "CIA, risk, threat actors, and attack surface",
+      "Malware, ransomware, identity, MFA, and passkeys",
+      "Applied cryptography, TLS, phishing, and social engineering",
+      "Network security, endpoint hardening, and OWASP web security",
+      "CVE/CVSS/KEV vulnerabilities, data, 3-2-1 backup, and detection",
+      "Incident response, NIST/ISO governance, and a safe lab",
+      "Practical assessment and small-organization capstone with 100-point rubric",
+      "Career path, certifications, portfolio, and completion certificate",
+    ],
+    lessons: [
+      ...cybersecurityUnit1Lessons,
+      ...cybersecurityUnit2Lessons,
+      ...cybersecurityUnit3Lessons,
+    ],
   },
 ];
