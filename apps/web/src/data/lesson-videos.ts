@@ -13,6 +13,9 @@ export const lessonVideos: Record<string, Record<string, string>> = {
     lists: "XZnBeFd5gRM",
     links: "FmCuEUP9Z9M",
     images: "u9OXYZkhWvo",
+    tables: "w5MW4Tyag5k",
+    "forms-buttons": "lRFvxBELQBM",
+    "document-semantics": "3VyikVqCAXY",
   },
 };
 
