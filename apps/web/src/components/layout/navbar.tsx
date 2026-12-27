@@ -141,6 +141,11 @@ export function Navbar() {
       label: "Rust",
       description: t("rustCourseDescription"),
     },
+    {
+      href: "/courses/tauri",
+      label: "Tauri",
+      description: t("tauriCourseDescription"),
+    },
   ];
 
   // Hash targets match domain slugs in data/course-catalog-map.ts.

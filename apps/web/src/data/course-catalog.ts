@@ -58,6 +58,9 @@ import { goUnit3Lessons } from "@/data/courses/go/unit-3-production-capstone";
 import { rustUnit1Lessons } from "@/data/courses/rust/unit-1-foundations";
 import { rustUnit2Lessons } from "@/data/courses/rust/unit-2-modeling-errors";
 import { rustUnit3Lessons } from "@/data/courses/rust/unit-3-production-capstone";
+import { tauriUnit1Lessons } from "@/data/courses/tauri/unit-1-foundations";
+import { tauriUnit2Lessons } from "@/data/courses/tauri/unit-2-core-power";
+import { tauriUnit3Lessons } from "@/data/courses/tauri/unit-3-production-capstone";
 
 export type { Course, CourseLesson };
 
@@ -722,5 +725,42 @@ export const courseCatalog: Course[] = [
       "Production capstone with a 100-point rubric and certificate",
     ],
     lessons: [...rustUnit1Lessons, ...rustUnit2Lessons, ...rustUnit3Lessons],
+  },
+  {
+    slug: "tauri",
+    code: "Tauri",
+    playgroundMode: "readonly",
+    languageLabel: "Tauri 2 · Rust + TypeScript",
+    titleAr: "Tauri 2: تطبيقات سطح مكتب وجوال بنواة Rust وواجهة ويب",
+    titleEn: "Tauri 2: Desktop and Mobile Apps with a Rust Core and Web UI",
+    descriptionAr:
+      "مسار جامعي في Tauri 2 من النموذج الذهني إلى الشحن: معمارية نواة Rust وWebView نظام مقابل Electron، إعداد المشروع وCLI وتكامل أي إطار واجهة وCSP، أوامر وinvoke مكتوبة الأنواع وحالة مدارة آمنة ونوافذ وقوائم وصينية، ثم أحداث وقنوات وإضافات رسمية (ملفات وحوارات وإشعارات) وصلاحيات Capabilities وأمان أقل امتياز وعمق IPC وإضافات مخصصة وSidecar وتخزين دائم بملفات ذرية وSQLite، وصولًا إلى تغليف مثبّتات Windows وmacOS وLinux وتوقيع وتوثيق وتحديثات موقعة وCI بمصفوفة منصات وجوال iOS وAndroid وأداء وحجم مقاسين واختبار هرمي، ومشروع ختامي منتج مشحون بروبرك 100 نقطة وبوابات وحدات 60% وشهادة. موقعه في المسار الموجّه: مجال تطوير الويب والتطبيقات بعد Rust مباشرة، بمتطلبات Rust وHTML/CSS/JavaScript، لمسارات تطبيقات سطح المكتب والجوال خفيفة الحجم آمنة التصميم.",
+    descriptionEn:
+      "A university-level track in Tauri 2 from the mental model to shipping: Rust-core and system-WebView architecture versus Electron, project setup, CLI, any-frontend integration and CSP, typed commands and invoke, safe managed state, windows, menus and tray, then events and channels, official plugins (files, dialogs, notifications), capabilities permissions and least-privilege security, IPC in depth, custom plugins and sidecars, and durable storage with atomic files and SQLite, through to Windows, macOS and Linux installer bundling, signing and notarization, signed updates, platform-matrix CI, iOS and Android mobile, measured performance and size, and pyramid testing, with a shipped-product capstone, a 100-point rubric, 60% unit gates, and a certificate. Guided-path placement: the web and application development domain right after Rust, requiring Rust plus HTML/CSS/JavaScript, serving lightweight, securely designed desktop and mobile application paths.",
+    levelAr: "متوسط إلى متقدم",
+    levelEn: "Intermediate to advanced",
+    roadmapAr: [
+      "النموذج الذهني: نواة Rust وWebView نظام وحدّ ثقة مقابل Electron",
+      "إعداد وCLI وواجهة أي إطار وCSP وأوامر invoke وحالة ونوافذ",
+      "مشروع تطبيق ملاحظات محلي بأوامر ضيقة وصلاحيات ضيقة",
+      "أحداث وقنوات وإضافات رسمية وصلاحيات Capabilities وأمان",
+      "عمق IPC وإضافات مخصصة وSidecar وتخزين دائم وSQLite",
+      "مشروع مدير ملفات بصلاحيات مدققة ووثيقة سطح هجوم",
+      "تغليف مثبّتات وتوقيع وتوثيق وتحديثات موقعة وCI مصفوفة",
+      "جوال iOS وAndroid وأداء وحجم مقاسان واختبار هرمي",
+      "المشروع الختامي منتج مشحون بروبرك 100 نقطة وشهادة",
+    ],
+    roadmapEn: [
+      "The mental model: Rust core, system WebView, trust boundary vs Electron",
+      "Setup, CLI, any-framework UI, CSP, invoke commands, state, windows",
+      "Local notes app project with narrow commands and permissions",
+      "Events, channels, official plugins, capabilities permissions, security",
+      "IPC in depth, custom plugins, sidecars, durable storage, SQLite",
+      "File manager project with audited permissions and attack-surface doc",
+      "Installer bundling, signing, notarization, signed updates, matrix CI",
+      "iOS and Android mobile, measured performance and size, pyramid testing",
+      "Shipped-product capstone with a 100-point rubric and certificate",
+    ],
+    lessons: [...tauriUnit1Lessons, ...tauriUnit2Lessons, ...tauriUnit3Lessons],
   },
 ];

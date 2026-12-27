@@ -42,6 +42,7 @@
     "csharpCourseDescription": "C# و.NET: LINQ وasync وASP.NET Core وEF Core وخدمة إنتاجية.",
     "goCourseDescription": "Go: تزامن وقنوات وسياق وخوادم HTTP وخدمات سحابية إنتاجية.",
     "rustCourseDescription": "Rust: ملكية واستعارة وسلامة ذاكرة وتزامن آمن وأنظمة إنتاجية.",
+    "tauriCourseDescription": "Tauri 2: تطبيقات سطح مكتب وجوال بنواة Rust وواجهة ويب خفيفة آمنة.",
     "challenges": "التحديات",
     "learn": "التعلم",
     "lab": "مختبر الكود",
