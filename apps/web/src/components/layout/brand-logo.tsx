@@ -11,10 +11,10 @@ export function BrandLogo({ compact = false, brand }: BrandLogoProps) {
       <Image
         alt=""
         aria-hidden="true"
-        className="size-16 shrink-0 object-contain"
-        height={64}
+        className="size-14 shrink-0 rounded-lg object-cover"
+        height={56}
         src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/sanad-logo.png`}
-        width={64}
+        width={56}
       />
       {!compact && (
         <span className="hidden text-[1.05rem] font-black leading-tight text-foreground sm:inline">
