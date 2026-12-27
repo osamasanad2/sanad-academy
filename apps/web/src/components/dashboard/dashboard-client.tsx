@@ -136,6 +136,7 @@ function DashboardStatsAndCertificates({
   );
   const cppProgress = useCourseProgress(courses[16]?.slug ?? "cpp");
   const csharpProgress = useCourseProgress(courses[17]?.slug ?? "csharp");
+  const goProgress = useCourseProgress(courses[18]?.slug ?? "go");
   const progressList = [
     htmlProgress,
     cssProgress,
@@ -155,6 +156,7 @@ function DashboardStatsAndCertificates({
     gitGithubProgress,
     cppProgress,
     csharpProgress,
+    goProgress,
   ];
 
   let completedLessons = 0;

@@ -58,6 +58,9 @@ import { cppUnit3Lessons } from "@/data/courses/cpp/unit-3-production-capstone";
 import { csharpUnit1Lessons } from "@/data/courses/csharp/unit-1-foundations";
 import { csharpUnit2Lessons } from "@/data/courses/csharp/unit-2-oop-linq-async";
 import { csharpUnit3Lessons } from "@/data/courses/csharp/unit-3-production-capstone";
+import { goUnit1Lessons } from "@/data/courses/go/unit-1-foundations";
+import { goUnit2Lessons } from "@/data/courses/go/unit-2-interfaces-concurrency";
+import { goUnit3Lessons } from "@/data/courses/go/unit-3-production-capstone";
 
 /** Minimum percentage required to pass any module exam or final course exam. */
 export const PASS_SCORE_THRESHOLD = 60;
@@ -740,6 +743,43 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "ASP.NET Core and dependency injection, EF Core data access, authentication and security, xUnit testing, performance and memory, Docker and CI deployment, and the 100-point capstone.",
       lessonSlugs: csharpUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  go: [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr: "الأساسيات: النموذج الذهني والأدوات والأنواع والشرائح والخرائط",
+      titleEn: "Foundations: Mental Model, Toolchain, Types, Slices & Maps",
+      descriptionAr:
+        "النموذج الذهني وبساطة متعمدة وثنائي واحد، سلسلة أدوات ووحدات، أنواع وقيم صفرية، تحكم ودوال وdefer وإغلاقات، شرائح وخرائط، ومشروع محلل سجلات.",
+      descriptionEn:
+        "The mental model with deliberate simplicity and a single binary, toolchain and modules, types and zero values, control flow, functions, defer and closures, slices and maps, and the log analyzer project.",
+      lessonSlugs: goUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr: "الواجهات والتزامن: تراكيب وأخطاء وعموميات وgoroutines وسياق",
+      titleEn:
+        "Interfaces & Concurrency: Structs, Errors, Generics, Goroutines & Context",
+      descriptionAr:
+        "تراكيب ومؤشرات وتضمين، واجهات ضمنية، أخطاء مغلفة، عموميات وقيود، goroutines وقنوات وselect، سياق إلغاء وتجميعات عمال، ومشروع فاحص متزامن.",
+      descriptionEn:
+        "Structs, pointers and embedding, implicit interfaces, wrapped errors, generics and constraints, goroutines, channels and select, cancellation context and worker pools, and the concurrent checker project.",
+      lessonSlugs: goUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr: "خدمات الإنتاج: HTTP وبيانات واختبار وأداء وأمان ونشر",
+      titleEn:
+        "Production Services: HTTP, Data, Testing, Performance, Security & Deployment",
+      descriptionAr:
+        "خوادم HTTP حديثة ووسطاء ومهلات، JSON وقواعد ومعاملات، اختبار وضبابي، أداء وتنميط، مراقبة وأمان، نشر بحاويات وCI، والمشروع الختامي بسلّم 100 نقطة.",
+      descriptionEn:
+        "Modern HTTP servers with middleware and timeouts, JSON, databases and transactions, testing and fuzzing, performance and profiling, observability and security, container and CI deployment, and the 100-point capstone.",
+      lessonSlugs: goUnit3Lessons.map((l) => l.slug),
     },
   ],
 };

@@ -131,6 +131,11 @@ export function Navbar() {
       label: "C# · .NET",
       description: t("csharpCourseDescription"),
     },
+    {
+      href: "/courses/go",
+      label: "Go",
+      description: t("goCourseDescription"),
+    },
   ];
 
   // Hash targets match domain slugs in data/course-catalog-map.ts.
