@@ -1,0 +1,58 @@
+import { getLocale, getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import { Container } from "@/components/ui/container";
+import { miniCourses } from "@/data/mini-courses";
+
+// Fast-watch mini courses, shown near the start of the platform (after the
+// HTML entry point) so new learners get a quick practical win first.
+export async function MiniCoursesSection() {
+  const locale = await getLocale();
+  const t = await getTranslations("MiniCourses");
+  const ar = locale === "ar";
+
+  return (
+    <section
+      className="border-b border-border bg-surface py-14"
+      id="mini-courses"
+    >
+      <Container>
+        <p className="text-sm font-bold text-primary">{t("eyebrow")}</p>
+        <h2 className="mt-2 text-3xl font-black text-foreground sm:text-4xl">
+          {t("title")}
+        </h2>
+        <p className="mt-3 max-w-3xl leading-7 text-muted">
+          {t("description")}
+        </p>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {miniCourses.map((course) => (
+            <article
+              className="flex flex-col rounded-md border border-border bg-background p-5"
+              key={course.slug}
+            >
+              <div className="flex items-center justify-between gap-3">
+                <span className="rounded-md bg-primary-soft px-2.5 py-1 text-xs font-bold text-primary">
+                  {t("free")}
+                </span>
+                <span className="text-sm font-semibold text-muted">
+                  {course.lessons.length} {t("lessons")}
+                </span>
+              </div>
+              <h3 className="mt-4 text-lg font-black text-foreground">
+                {ar ? course.titleAr : course.titleEn}
+              </h3>
+              <p className="mt-2 flex-1 text-sm leading-7 text-muted">
+                {ar ? course.descriptionAr : course.descriptionEn}
+              </p>
+              <Link
+                className="mt-4 inline-flex self-start rounded-md border border-primary px-3 py-2 text-sm font-bold text-primary hover:bg-primary-soft"
+                href={`/courses/mini/${course.slug}`}
+              >
+                {t("openCourse")}
+              </Link>
+            </article>
+          ))}
+        </div>
+      </Container>
+    </section>
+  );
+}

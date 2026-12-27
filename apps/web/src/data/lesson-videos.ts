@@ -5,6 +5,15 @@
 // (https://www.youtube.com/@SanadAcademyCode); embedding uses
 // youtube-nocookie so no tracking cookies are set before playback.
 export const lessonVideos: Record<string, Record<string, string>> = {
+  // Mini courses: add each YouTube ID here when its video is uploaded
+  // (keys are the lesson slugs in mini-courses.ts, "intro" first).
+  "mini-vibe-coding": {},
+  "mini-antigravity": {},
+  "mini-ai-website": {},
+  "mini-ai-income": {},
+  "mini-claude-code": {},
+  "mini-automation": {},
+  "mini-ai-design": {},
   html: {
     "basic-html-syntax": "2fNawCDNUQQ",
     "document-metadata": "Cq4PFMfXxYw",

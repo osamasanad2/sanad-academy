@@ -6,6 +6,7 @@ import { Container } from "@/components/ui/container";
 import { courseCatalog } from "@/data/course-catalog";
 import { courseCatalogMap } from "@/data/course-catalog-map";
 import { htmlLessons } from "@/data/html-course";
+import { MiniCoursesSection } from "@/components/course/mini-courses-section";
 
 export default async function FoundationPreviewPage() {
   const t = await getTranslations("HomePage");
@@ -118,6 +119,8 @@ export default async function FoundationPreviewPage() {
           </div>
         </Container>
       </section>
+
+      <MiniCoursesSection />
 
       <section className="py-16 sm:py-24">
         <Container>
