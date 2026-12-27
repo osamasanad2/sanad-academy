@@ -76,6 +76,9 @@ import { laravelUnit3Lessons } from "@/data/courses/laravel/unit-3-production-ca
 import { networkingUnit1Lessons } from "@/data/courses/networking-fundamentals/unit-1-foundations";
 import { networkingUnit2Lessons } from "@/data/courses/networking-fundamentals/unit-2-protocols-services";
 import { networkingUnit3Lessons } from "@/data/courses/networking-fundamentals/unit-3-operations-capstone";
+import { linuxUnit1Lessons } from "@/data/courses/linux/unit-1-foundations";
+import { linuxUnit2Lessons } from "@/data/courses/linux/unit-2-administration-scripting";
+import { linuxUnit3Lessons } from "@/data/courses/linux/unit-3-operations-capstone";
 
 /** Minimum percentage required to pass any module exam or final course exam. */
 export const PASS_SCORE_THRESHOLD = 60;
@@ -979,6 +982,45 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Wi-Fi bands, channels, WPA3 security and coverage; VPN tunnels, protocols, trust limits and secure employee access; IPv6 address types, SLAAC, NDP and NAT-free security; diagnostic tools ping, traceroute, dig and ss by layer method; Wireshark packet analysis with its ethics; cloud networking with VPC, security groups, load balancers and CDN; and the integrated capstone with a 100-point rubric and certificate.",
       lessonSlugs: networkingUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  linux: [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "الأساسيات: توزيعات وشجرة ملفات وأوامر ونصوص وصلاحيات وعمليات ومحطة عمل",
+      titleEn:
+        "Foundations: Distributions, Filesystem, Commands, Text, Permissions, Processes & Workstation",
+      descriptionAr:
+        "نموذج ذهني ونواة وتوزيعات، شجرة FHS و/proc و/dev، أوامر أساسية ومساعدة ذاتية، معالجة نصوص وأنابيب grep وsed وawk، صلاحيات ومستخدمون وsudo بأقل امتياز، عمليات وإشارات ووظائف، ومشروع محطة عمل مهيأة موثقة بروبرك 100 نقطة.",
+      descriptionEn:
+        "Mental model, kernel and distributions; FHS tree with /proc and /dev; essential commands and self-help; text processing and pipes with grep, sed, awk; permissions, users, least-privilege sudo; processes, signals, jobs; and a configured documented workstation project with a 100-point rubric.",
+      lessonSlugs: linuxUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr: "الإدارة والبرمجة: Bash وcron وحزم وsystemd وشبكات وSSH وسجلات",
+      titleEn:
+        "Administration & Scripting: Bash, cron, Packages, systemd, Networking, SSH & Logs",
+      descriptionAr:
+        "Bash بمتغيرات وشروط وحلقات ووسائط، دوال ومعالجة أخطاء وtrap وcron بقفل، حزم apt وdnf ومستودعات موقعة وتحديث آمن، خدمات systemd ووحدات مقيدة وjournal، شبكات لينكس ip وss وdig وجدار رفض افتراضي، SSH بمفاتيح Ed25519 وتحصين بلا قفل ذاتي، وسجلات ومراقبة عتبات وتنبيه.",
+      descriptionEn:
+        "Bash variables, conditions, loops, arguments; functions, error handling, trap, and locked cron; apt and dnf packages, signed repositories, safe updates; systemd services, restricted units, journal; Linux networking with ip, ss, dig, default-deny firewall; SSH Ed25519 keys and lockout-proof hardening; logs and threshold monitoring with alerting.",
+      lessonSlugs: linuxUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr: "التشغيل والختامي: أقراص ونسخ وأمان وتشخيص وأداء وخادم ويب",
+      titleEn:
+        "Operations & Capstone: Disks, Backup, Security, Troubleshooting, Performance & Web Server",
+      descriptionAr:
+        "أقراص وأنظمة ملفات وتركيب وfstab بـUUID، نسخ احتياطي rsync وtar وقاعدة 3-2-1 واستعادة مختبرة، أمان أساسي وتحصين طبقات وتدقيق سطح هجوم، منهج استكشاف أخطاء من عرض لسبب جذري، أداء وسعة بقياس عنق زجاجة، نشر nginx ووكيل عكسي وTLS بتجديد تلقائي، والمشروع الختامي خادم إنتاجي متكامل بروبرك 100 نقطة وشهادة.",
+      descriptionEn:
+        "Disks, filesystems, mounts, UUID fstab; rsync and tar backup, 3-2-1 rule, tested restore; basic security, layered hardening, attack-surface audit; troubleshooting from symptom to root cause; performance and capacity by bottleneck measurement; nginx deployment with reverse proxy and auto-renewing TLS; and the integrated production-server capstone with a 100-point rubric and certificate.",
+      lessonSlugs: linuxUnit3Lessons.map((l) => l.slug),
     },
   ],
 };

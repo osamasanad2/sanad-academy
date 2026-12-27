@@ -70,6 +70,9 @@ import { laravelUnit3Lessons } from "@/data/courses/laravel/unit-3-production-ca
 import { networkingUnit1Lessons } from "@/data/courses/networking-fundamentals/unit-1-foundations";
 import { networkingUnit2Lessons } from "@/data/courses/networking-fundamentals/unit-2-protocols-services";
 import { networkingUnit3Lessons } from "@/data/courses/networking-fundamentals/unit-3-operations-capstone";
+import { linuxUnit1Lessons } from "@/data/courses/linux/unit-1-foundations";
+import { linuxUnit2Lessons } from "@/data/courses/linux/unit-2-administration-scripting";
+import { linuxUnit3Lessons } from "@/data/courses/linux/unit-3-operations-capstone";
 
 export type { Course, CourseLesson };
 
@@ -887,5 +890,41 @@ export const courseCatalog: Course[] = [
       ...networkingUnit2Lessons,
       ...networkingUnit3Lessons,
     ],
+  },
+  {
+    slug: "linux",
+    code: "Linux",
+    playgroundMode: "readonly",
+    languageLabel: "Linux / Bash",
+    titleAr: "Linux وسطر الأوامر: من توزيعة أولى إلى خادم إنتاجي محصن",
+    titleEn:
+      "Linux and the Command Line: From First Distribution to a Hardened Production Server",
+    descriptionAr:
+      "مسار جامعي في Linux وسطر الأوامر ثاني كورسات مجال الأمن السيبراني والشبكات بقرار Dam بعد أساسيات الشبكات وبوابة الأمن والسحابة: نموذج ذهني ونواة وتوزيعات، شجرة FHS وكل شيء ملف، أوامر أساسية ونصوص وأنابيب grep وsed وawk، صلاحيات ومستخدمون وsudo بأقل امتياز، عمليات وإشارات ووظائف، مشروع محطة عمل موثقة، ثم Bash scripting بمتغيرات وشروط وحلقات ودوال ومعالجة أخطاء وcron، حزم apt وdnf بمستودعات موقعة، خدمات systemd وسجلات journal، شبكات لينكس ip وss وdig وجدار ناري، SSH بمفاتيح Ed25519 وتحصين بلا قفل ذاتي، سجلات ومراقبة عتبات، وصولًا إلى أقراص وتركيب وfstab، نسخ احتياطي rsync وtar وقاعدة 3-2-1 واستعادة مختبرة، أمان أساسي وتحصين طبقات، منهج استكشاف أخطاء، أداء وسعة بقياس عنق زجاجة، نشر خادم ويب nginx ووكيل عكسي وTLS، ومشروع ختامي خادم إنتاجي متكامل بروبرك 100 نقطة وبوابات وحدات 60% وشهادة.",
+    descriptionEn:
+      "A university-level track in Linux and the command line, second in the cybersecurity and networking domain by Dam's decision after Networking Fundamentals and the gateway to security and cloud: mental model, kernel and distributions; FHS tree and everything-is-a-file; essential commands and text pipelines with grep, sed, awk; permissions, users, and least-privilege sudo; processes, signals, and jobs; a documented workstation project; then Bash scripting with variables, conditions, loops, functions, error handling, and cron; apt and dnf packages with signed repositories; systemd services and journal logs; Linux networking with ip, ss, dig, and firewall; SSH with Ed25519 keys and lockout-proof hardening; logs and threshold monitoring; through disks, mounts, and fstab; rsync and tar backup with the 3-2-1 rule and tested restore; basic security and layered hardening; troubleshooting methodology; performance and capacity by bottleneck measurement; nginx web-server deployment with reverse proxy and TLS; and an integrated production-server capstone with a 100-point rubric, 60% unit gates, and a certificate.",
+    levelAr: "مبتدئ إلى متقدم",
+    levelEn: "Beginner to advanced",
+    roadmapAr: [
+      "نواة وتوزيعات وشجرة FHS وكل شيء ملف",
+      "أوامر ونصوص وأنابيب وصلاحيات وعمليات",
+      "مشروع محطة عمل موثقة وسكربت صحة",
+      "Bash ودوال وcron وحزم apt وdnf",
+      "systemd وشبكات لينكس وSSH وسجلات",
+      "أقراص ونسخ احتياطي وأمان وتشخيص",
+      "أداء وسعة وخادم ويب nginx وTLS",
+      "المشروع الختامي خادم إنتاجي بروبرك 100 نقطة وشهادة",
+    ],
+    roadmapEn: [
+      "Kernel, distributions, FHS tree, everything is a file",
+      "Commands, text pipelines, permissions, processes",
+      "Documented workstation project and health script",
+      "Bash, functions, cron, apt and dnf packages",
+      "systemd, Linux networking, SSH, logs",
+      "Disks, backup, security, troubleshooting",
+      "Performance, capacity, nginx web server and TLS",
+      "Production-server capstone with 100-point rubric and certificate",
+    ],
+    lessons: [...linuxUnit1Lessons, ...linuxUnit2Lessons, ...linuxUnit3Lessons],
   },
 ];
