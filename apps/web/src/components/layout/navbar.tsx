@@ -126,6 +126,11 @@ export function Navbar() {
       label: "C++20/23",
       description: t("cppCourseDescription"),
     },
+    {
+      href: "/courses/csharp",
+      label: "C# · .NET",
+      description: t("csharpCourseDescription"),
+    },
   ];
 
   // Hash targets match domain slugs in data/course-catalog-map.ts.

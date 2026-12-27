@@ -32,6 +32,7 @@ export default async function DashboardPage() {
     "react-native",
     "git-github",
     "cpp",
+    "csharp",
   ] as const;
   const courses: DashboardCourseSummary[] = coreSlugs.map((slug) => {
     const modules = getCourseModules(slug);

@@ -179,7 +179,8 @@ export const courseCatalogMap: CourseDomain[] = [
         code: "C#",
         titleAr: "C# و.NET",
         titleEn: "C# and .NET",
-        status: "planned",
+        status: "available",
+        href: "/courses/csharp",
       },
       {
         slug: "go",

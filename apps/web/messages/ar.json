@@ -39,6 +39,7 @@
     "reactNativeCourseDescription": "تطبيقات هاتف بـReact Native وExpo: حالة وبيانات وأداء ونشر على المتاجر.",
     "gitGithubCourseDescription": "التحكم بالإصدارات والعمل الجماعي: تفرع وطلبات سحب وCI وأمن ومشروع فريق.",
     "cppCourseDescription": "C++ الحديثة: ملكية وSTL وأداء وتزامن ومشروع أنظمة إنتاجي.",
+    "csharpCourseDescription": "C# و.NET: LINQ وasync وASP.NET Core وEF Core وخدمة إنتاجية.",
     "challenges": "التحديات",
     "learn": "التعلم",
     "lab": "مختبر الكود",

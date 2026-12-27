@@ -49,6 +49,9 @@ import { gitGithubUnit3Lessons } from "@/data/courses/git-github/unit-3-professi
 import { cppUnit1Lessons } from "@/data/courses/cpp/unit-1-foundations";
 import { cppUnit2Lessons } from "@/data/courses/cpp/unit-2-ownership-stl";
 import { cppUnit3Lessons } from "@/data/courses/cpp/unit-3-production-capstone";
+import { csharpUnit1Lessons } from "@/data/courses/csharp/unit-1-foundations";
+import { csharpUnit2Lessons } from "@/data/courses/csharp/unit-2-oop-linq-async";
+import { csharpUnit3Lessons } from "@/data/courses/csharp/unit-3-production-capstone";
 
 export type { Course, CourseLesson };
 
@@ -602,5 +605,44 @@ export const courseCatalog: Course[] = [
       "Capstone: a production systems application with a weighted rubric",
     ],
     lessons: [...cppUnit1Lessons, ...cppUnit2Lessons, ...cppUnit3Lessons],
+  },
+  {
+    slug: "csharp",
+    code: "C#",
+    playgroundMode: "readonly",
+    languageLabel: "C# 12/13 · .NET 8/9",
+    titleAr: "C# و.NET: من النموذج الذهني إلى خدمات الإنتاج",
+    titleEn: "C# and .NET: From the Mental Model to Production Services",
+    descriptionAr:
+      "مسار جامعي في C# الحديثة و.NET (C# 12/13، .NET 8/9 LTS) من النموذج الذهني إلى الإنتاج: CLR وIL وJIT وجمع القمامة وأنواع القيمة والمرجع، سلسلة أدوات dotnet وNuGet، الأنواع القابلة للخلوّ والنصوص، التحكم ومطابقة الأنماط، الدوال والصفوف، المجموعات، ثم الأصناف والسجلات والوراثة والواجهات والعموميات والمفوضات والأحداث وLINQ العميق والاستثناءات والتخلص وasync/await، وصولًا إلى ASP.NET Core وحقن التبعيات وEF Core والمصادقة والأمان واختبار xUnit والأداء والذاكرة والنشر بـDocker وCI ومشروع ختامي لخدمة إنتاجية بمعايير قابلة للقياس وسلّم 100 نقطة. موقعه في المسار الموجّه: مجال لغات البرمجة بعد Java وC++، ومسارات .NET والمؤسسات والألعاب Unity، مع مقارنة صادقة بـJava.",
+    descriptionEn:
+      "A university-level track in modern C# and .NET (C# 12/13, .NET 8/9 LTS) from the mental model to production: the CLR, IL, JIT, garbage collection, and value vs reference types, the dotnet toolchain and NuGet, nullable types and strings, control flow and pattern matching, methods and tuples, collections, then classes and records, inheritance and interfaces, generics, delegates and events, deep LINQ, exceptions and disposal, and async/await, through to ASP.NET Core and dependency injection, EF Core, authentication and security, xUnit testing, performance and memory, Docker and CI deployment, and a production service capstone with measurable acceptance criteria and a 100-point rubric. Guided-path placement: the programming-languages domain after Java and C++, serving the .NET, enterprise, and Unity game paths, with an honest comparison to Java.",
+    levelAr: "متوسط إلى متقدم",
+    levelEn: "Intermediate to advanced",
+    roadmapAr: [
+      "النموذج الذهني: CLR وJIT وجمع القمامة وأنواع القيمة والمرجع",
+      "سلسلة أدوات dotnet وNuGet والأنواع القابلة للخلوّ والنصوص والتحكم ومطابقة الأنماط",
+      "الدوال والصفوف والمجموعات ومشروع وحدة وحدة التحكم",
+      "الأصناف والسجلات والوراثة والواجهات والعموميات والمفوضات والأحداث",
+      "LINQ العميق والاستثناءات والتخلص وasync/await ومشروع مكتبة البيانات",
+      "ASP.NET Core وحقن التبعيات وEF Core والمصادقة والأمان",
+      "اختبار xUnit والأداء والذاكرة والنشر بـDocker وCI",
+      "المشروع الختامي: خدمة API إنتاجية بسلّم تقييم 100 نقطة",
+    ],
+    roadmapEn: [
+      "The mental model: CLR, JIT, garbage collection, value vs reference types",
+      "The dotnet toolchain, NuGet, nullable types, strings, control flow, pattern matching",
+      "Methods, tuples, collections, and the console unit project",
+      "Classes, records, inheritance, interfaces, generics, delegates, and events",
+      "Deep LINQ, exceptions and disposal, async/await, and the data library project",
+      "ASP.NET Core, dependency injection, EF Core, authentication, and security",
+      "xUnit testing, performance and memory, Docker and CI deployment",
+      "Capstone: a production API service with a 100-point rubric",
+    ],
+    lessons: [
+      ...csharpUnit1Lessons,
+      ...csharpUnit2Lessons,
+      ...csharpUnit3Lessons,
+    ],
   },
 ];
