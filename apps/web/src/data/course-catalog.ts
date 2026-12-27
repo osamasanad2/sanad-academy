@@ -61,6 +61,9 @@ import { rustUnit3Lessons } from "@/data/courses/rust/unit-3-production-capstone
 import { tauriUnit1Lessons } from "@/data/courses/tauri/unit-1-foundations";
 import { tauriUnit2Lessons } from "@/data/courses/tauri/unit-2-core-power";
 import { tauriUnit3Lessons } from "@/data/courses/tauri/unit-3-production-capstone";
+import { phpUnit1Lessons } from "@/data/courses/php/unit-1-foundations";
+import { phpUnit2Lessons } from "@/data/courses/php/unit-2-web-data-security";
+import { phpUnit3Lessons } from "@/data/courses/php/unit-3-production-capstone";
 
 export type { Course, CourseLesson };
 
@@ -762,5 +765,41 @@ export const courseCatalog: Course[] = [
       "Shipped-product capstone with a 100-point rubric and certificate",
     ],
     lessons: [...tauriUnit1Lessons, ...tauriUnit2Lessons, ...tauriUnit3Lessons],
+  },
+  {
+    slug: "php",
+    code: "PHP",
+    playgroundMode: "readonly",
+    languageLabel: "PHP 8.3+",
+    titleAr: "PHP الحديثة: من الأساسيات الصارمة إلى تطبيقات ويب إنتاجية آمنة",
+    titleEn:
+      "Modern PHP: From Strict Foundations to Secure Production Web Apps",
+    descriptionAr:
+      "مسار جامعي في PHP 8.3+ الحديثة من النموذج الذهني إلى الإنتاج: نموذج لا شيء مشترك ودورة طلب، سلسلة أدوات Composer وبنية PSR-4، أنواع صارمة ومصفوفات ونصوص عربية آمنة، تحكم match ودوال وإغلاقات ومولدات، برمجة كائنية وواجهات وحقن وتعدادات، استثناءات وتواريخ وملفات، ثم HTTP ونماذج وتحقق وتوجيه MVC ووسطاء وقواعد PDO بعبارات مهيأة ومعاملات وجلسات ومصادقة وCSRF وأمن ويب شامل وواجهات JSON وREST، وصولًا إلى حزم ومعايير PSR وأطر Laravel وSymfony واختبار PHPUnit وتحليل ثابت وحاويات حقن وأداء OPcache وكاش وطوابير عمال ونشر Nginx وPHP-FPM وDocker وCI/CD ومراقبة، ومشروع ختامي إنتاجي بروبرك 100 نقطة وبوابات وحدات 60% وشهادة. موقعه في المسار الموجّه: آخر لغات البرمجة بعد Rust، يكمل صورة الويب الخلفي بعد Node.js وDjango لمسارات منتجات ويب وتجارة إلكترونية وأنظمة محتوى.",
+    descriptionEn:
+      "A university-level track in modern PHP 8.3+ from the mental model to production: the shared-nothing model and request lifecycle, Composer toolchain and PSR-4 layout, strict types, arrays and Arabic-safe strings, match control flow, functions, closures and generators, OOP with interfaces, injection and enums, exceptions, dates and files, then HTTP, forms and validation, MVC routing and middleware, PDO databases with prepared statements and transactions, sessions, authentication and CSRF, comprehensive web security, and JSON/REST APIs, through to packages and PSR standards, Laravel and Symfony frameworks, PHPUnit testing, static analysis and DI containers, OPcache performance and caching, job queues and workers, and Nginx/PHP-FPM/Docker deployment with CI/CD and monitoring, with a production capstone, a 100-point rubric, 60% unit gates, and a certificate. Guided-path placement: the last programming language after Rust, completing the backend-web picture after Node.js and Django for web product, e-commerce, and content-system paths.",
+    levelAr: "مبتدئ إلى متقدم",
+    levelEn: "Beginner to advanced",
+    roadmapAr: [
+      "النموذج الذهني: طلب قصير ولا شيء مشترك وPHP حديثة صارمة",
+      "Composer وPSR-4 وأنواع ومصفوفات وتحكم وكائنات واستثناءات",
+      "مشروع مكتبة مصروفات CLI بأنواع صارمة وحفظ ذري",
+      "HTTP ونماذج وتوجيه MVC وPDO مهيأ وجلسات وأمان وAPIs",
+      "مشروع مدونة MVC بمصادقة وملكية وحماية كاملة",
+      "حزم وPSR وأطر وPHPUnit وتحليل ثابت وحاويات حقن",
+      "أداء OPcache وكاش وطوابير عمال ونشر FPM وDocker ومراقبة",
+      "المشروع الختامي الإنتاجي بروبرك 100 نقطة وشهادة",
+    ],
+    roadmapEn: [
+      "The mental model: short requests, shared-nothing, strict modern PHP",
+      "Composer, PSR-4, types, arrays, control flow, OOP, exceptions",
+      "CLI expense-tracker library project with strict types and atomic saving",
+      "HTTP, forms, MVC routing, prepared PDO, sessions, security, APIs",
+      "MVC blog project with authentication, ownership, complete protection",
+      "Packages, PSR, frameworks, PHPUnit, static analysis, DI containers",
+      "OPcache performance, caching, job queues, FPM/Docker deployment, monitoring",
+      "Production capstone with a 100-point rubric and certificate",
+    ],
+    lessons: [...phpUnit1Lessons, ...phpUnit2Lessons, ...phpUnit3Lessons],
   },
 ];

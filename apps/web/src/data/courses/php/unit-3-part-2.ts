@@ -1,0 +1,1382 @@
+import type { CourseLesson } from "@/data/course-types";
+
+export const phpUnit3Part2Lessons: CourseLesson[] = [
+  {
+    slug: "php-queues-workers-async",
+    titleAr: "طوابير وعمال و`Async`: عمل خلفي ومهام مجدولة وألياف بلا حجب طلب",
+    titleEn:
+      "Queues, workers, and async: background work, scheduled tasks, and fibers without blocking requests",
+    summaryAr:
+      "تجاوز حدود طلب قصير بوعي: طوابير مهام (`Queues`) تنقل بريدًا ومعالجة ملفات لعمال `CLI` طويلين، وإعادة محاولة بتراجع ومهام ميتة، وجدولة (`Cron`) دورية، وألياف (`Fibers`) وتزامن تعاوني داخل عملية، وخوادم طويلة (`Swoole`/`RoadRunner`) متى تغير نموذج فعلًا. طلب سريع يستجيب وعمل بطيء يكمل خلفيًا بموثوقية قابلة مراقبة.",
+    summaryEn:
+      "Consciously exceeding short-request limits: job queues moving mail and file processing to long-running CLI workers, retry with backoff and dead-letter handling, periodic cron scheduling, fibers and cooperative concurrency inside a process, and long-running servers (Swoole/RoadRunner) when the model truly changes. A fast request responds while slow work completes in the background with monitorable reliability.",
+    duration: "70 دقيقة",
+    source: "https://www.php.net/manual/en/",
+    prerequisitesAr: [
+      "أداء وكاش ونموذج طلب قصير.",
+      "استثناءات ومعاملات و`PDO` وحقن حدود.",
+      "طرفية وعمليات `CLI` طويلة.",
+    ],
+    prerequisitesEn: [
+      "Performance, cache, and the short-request model.",
+      "Exceptions, transactions, PDO, and boundary injection.",
+      "Terminal and long-running CLI processes.",
+    ],
+    objectivesAr: [
+      "دفع عمل بطيء لطابور مهام بدل حجب طلب مستخدم.",
+      "بناء عامل `CLI` يستهلك مهام بموثوقية وإقرار إتمام.",
+      "إعادة محاولة بتراجع أسي ومهام ميتة وتنبيه فشل.",
+      "جدولة دورية `Cron` بقفل منع تداخل ومهام ذرية.",
+      "فهم ألياف وخوادم طويلة ومتى تغير نموذج تنفيذ.",
+    ],
+    objectivesEn: [
+      "Push slow work to a job queue instead of blocking a user request.",
+      "Build a CLI worker consuming jobs reliably with completion acknowledgement.",
+      "Retry with exponential backoff, dead-letter handling, and failure alerts.",
+      "Periodic cron scheduling with overlap locks and atomic tasks.",
+      "Understand fibers and long-running servers and when they change the execution model.",
+    ],
+    explanationAr: [
+      "عمل بطيء داخل طلب — بريد وصور وتقارير ونداءات خارجية — يجعل مستخدمًا ينتظر وعامل `FPM` محجوزًا. طابور مهام يفصل: طلب يحفظ مهمة صغيرة موصوفة (`SendWelcomeEmail` بمعرّف مستخدم) ويستجيب فورًا، وعامل `CLI` طويل يستهلك وينفذ ويسجل. مخزن طابور قاعدة بيانات بداية بسيطة أو `Redis` إنتاجيًا، ومهمة قابلة تسلسل ببيانات لا إغلاقات حية.",
+      "موثوقية عامل تصميم: إقرار إتمام بعد نجاح فقط، فانهيار منتصف مهمة يعيدها لاستهلاك آخر؛ ومن هنا مهام ذرية التكرار (`Idempotent`) تنفذ مرتين بأثر مرة — مفتاح فريد أو فحص حالة قبل إرسال. إعادة محاولة بتراجع أسي (`Backoff`) لفشل عابر، وحد محاولات ينقل لمهام ميتة (`Dead Letter`) بتنبيه وفحص يدوي، لا حلقة فشل لا نهائية تخنق طابورًا.",
+      "جدولة دورية (`Cron`) تشغل مهام زمنية: تقارير ليلية وتنظيف جلسات وتذكيرات. قفل منع تداخل يمنع نسختين متزامنتين عند بطء تشغيل، ومهام ذرية تكرار تحمي إعادة تشغيل، وسجلات بداية ونهاية وفشل تنبه غياب تشغيل متوقع. مجدول إطار يوحد تعريفًا في كود، ونظام تشغيل يشغل نابضًا دقيقًا واحدًا.",
+      "ألياف (`Fibers`) في `PHP 8.1+` تزامن تعاوني: وحدات تنفيذ تتوقف وتستأنف عند انتظار إدخال وإخراج داخل عملية واحدة، أساس مكتبات `async` حديثة. خوادم طويلة (`Swoole` و`RoadRunner` و`FrankenPHP`) تبقي تطبيقًا محملًا بين طلبات فتلغي تهيئة متكررة وتدعم زمنًا حقيقيًا، مقابل حالة مشتركة يجب حذرها وتسرب ذاكرة يراقب. تغيير نموذج قرار قياس وحاجة، لا موضة.",
+    ],
+    explanationEn: [
+      "Slow work inside a request—mail, images, reports, external calls—makes the user wait and blocks an FPM worker. A job queue separates: the request stores a small described job (SendWelcomeEmail with a user id) and responds immediately; a long-running CLI worker consumes, executes, and logs. Queue storage is a database for a simple start or Redis in production, and a job is serializable data, not live closures.",
+      "Worker reliability is design: acknowledgement only after success, so a mid-job crash returns it for another consumption; hence idempotent jobs executing twice with once effect—a unique key or state check before sending. Retry with exponential backoff for transient failure, and an attempt limit moving to dead-letter with alert and manual inspection, not an infinite failure loop choking the queue.",
+      "Periodic cron scheduling runs time-based tasks: nightly reports, session cleanup, reminders. An overlap lock prevents two concurrent instances when a run is slow, idempotent tasks protect reruns, and start/end/failure logs alert on missing expected runs. A framework scheduler unifies definition in code; the operating system runs one minute heartbeat.",
+      "Fibers in PHP 8.1+ are cooperative concurrency: execution units suspending and resuming at I/O waits inside one process, the basis of modern async libraries. Long-running servers (Swoole, RoadRunner, FrankenPHP) keep the app loaded between requests, eliminating repeated bootstrap and supporting real-time, in exchange for shared state to guard and memory leaks to monitor. Changing the model is a measurement and need decision, not fashion.",
+    ],
+    sections: [
+      {
+        title: {
+          ar: "طابور مهام وعامل موثوق",
+          en: "A job queue and a reliable worker",
+        },
+        paragraphs: {
+          ar: [
+            "طابور مصغر بمهام موصوفة وعامل يستهلك ويقر بعد نجاح؛ فشل يعيد محاولة بحد ثم مهام ميتة. إنتاجيًا مخزن `Redis` أو قاعدة وعامل مشرف يعيد تشغيل عند انهيار.",
+            "مهمة بيانات صغيرة بمعرفات، لا كائنات حية أو أسرار زائدة تنتظر في طابور.",
+          ],
+          en: [
+            "A miniature queue with described jobs and a worker consuming and acknowledging after success; failure retries to a limit then dead-letters. In production, Redis or database storage and a supervisor restarting on crash.",
+            "A job is small data with ids, not live objects or excess secrets waiting in a queue.",
+          ],
+        },
+        code: {
+          language: "php",
+          snippet:
+            "<?php\ndeclare(strict_types=1);\n\nfinal class JobQueue\n{\n    /** @var array<array{type: string, payload: array, attempts: int}> */\n    private array $jobs = [];\n    /** @var array<array{type: string, payload: array, attempts: int}> */\n    public array $deadLetter = [];\n\n    public function push(string $type, array $payload): void\n    {\n        $this->jobs[] = ['type' => $type, 'payload' => $payload, 'attempts' => 0];\n    }\n\n    public function work(callable $handler, int $maxAttempts = 3): void\n    {\n        while ($this->jobs !== []) {\n            $job = array_shift($this->jobs);\n            try {\n                $handler($job['type'], $job['payload']);\n                echo \"Done: {$job['type']}\", PHP_EOL;\n            } catch (Throwable) {\n                $job['attempts']++;\n                if ($job['attempts'] >= $maxAttempts) {\n                    $this->deadLetter[] = $job;\n                    echo \"Dead-lettered: {$job['type']} after {$job['attempts']} attempts\", PHP_EOL;\n                } else {\n                    echo \"Retry {$job['attempts']}: {$job['type']}\", PHP_EOL;\n                    $this->jobs[] = $job;\n                }\n            }\n        }\n    }\n}\n\n$queue = new JobQueue();\n$queue->push('send_welcome_email', ['user_id' => 42]);\n$queue->push('resize_image', ['image_id' => 7]);\n\n$queue->work(function (string $type, array $payload): void {\n    if ($type === 'resize_image') {\n        throw new RuntimeException('Simulated transient failure.');\n    }\n});\n\necho 'Dead letter count: ', count($queue->deadLetter), PHP_EOL;",
+          explanation: {
+            ar: "إقرار بعد نجاح وإعادة محدودة ومهام ميتة منبهة.",
+            en: "Acknowledgement after success, bounded retry, alerted dead letters.",
+          },
+          expectedOutput:
+            "Done: send_welcome_email\nRetry 1: resize_image\nRetry 2: resize_image\nDead-lettered: resize_image after 3 attempts\nDead letter count: 1",
+        },
+        table: {
+          title: {
+            ar: "قرار: عمل داخل طلب أم طابور؟",
+            en: "Decision: work in request or queue?",
+          },
+          headers: {
+            ar: ["العمل", "المكان", "السبب"],
+            en: ["Work", "Place", "Why"],
+          },
+          rows: [
+            {
+              cellsAr: [
+                "حفظ أساسي وتأكيد فوري",
+                "داخل طلب بمعاملة",
+                "مستخدم يحتاج نتيجة حاسمة",
+              ],
+              cellsEn: [
+                "Essential save and immediate confirmation",
+                "In request with transaction",
+                "User needs a decisive result",
+              ],
+            },
+            {
+              cellsAr: [
+                "بريد وإشعارات وصور وتقارير",
+                "طابور خلفي",
+                "بطيء ولا يحتاج انتظارًا",
+              ],
+              cellsEn: [
+                "Mail, notifications, images, reports",
+                "Background queue",
+                "Slow and needs no waiting",
+              ],
+            },
+            {
+              cellsAr: [
+                "تنظيف وتذكير دوري",
+                "جدولة `Cron`",
+                "زمني لا مرتبط طلبًا",
+              ],
+              cellsEn: [
+                "Periodic cleanup and reminders",
+                "Cron scheduling",
+                "Time-based, not request-bound",
+              ],
+            },
+            {
+              cellsAr: [
+                "زمن حقيقي واتصالات مستمرة",
+                "خادم طويل أو خدمة منفصلة",
+                "نموذج طلب قصير لا يحمله",
+              ],
+              cellsEn: [
+                "Real-time and persistent connections",
+                "Long server or separate service",
+                "Short-request model cannot carry it",
+              ],
+            },
+          ],
+        },
+        callout: {
+          kind: "warning",
+          title: {
+            ar: "تحذير: مهمة غير ذرية تكرار ترسل مرتين",
+            en: "Warning: a non-idempotent job sends twice",
+          },
+          body: {
+            ar: "انهيار بعد إرسال قبل إقرار يعيد مهمة؛ مفتاح فريد أو فحص حالة يجعل تكرارًا بلا أثر مضاعف.",
+            en: "A crash after sending before acknowledgement repeats the job; a unique key or state check makes repetition without double effect.",
+          },
+        },
+      },
+      {
+        title: {
+          ar: "جدولة بقفل منع تداخل",
+          en: "Scheduling with an overlap lock",
+        },
+        paragraphs: {
+          ar: [
+            "مهمة دورية تقتني قفلًا قبل عمل وتحرره بعده؛ تشغيل متداخل ينسحب بهدوء بدل إفساد بيانات بعمل مزدوج. إنتاجيًا قفل ملف أو `Redis` موزع بحسب عدد خوادم.",
+            "سجل بداية ونهاية وفشل وغياب تشغيل متوقع تنبيهات تشغيل أساسية.",
+          ],
+          en: [
+            "A periodic task acquiring a lock before work and releasing after; an overlapping run withdraws quietly instead of corrupting data with double work. In production, a file lock or distributed Redis lock by server count.",
+            "Start, end, failure, and missing-expected-run logs are essential operational alerts.",
+          ],
+        },
+        code: {
+          language: "php",
+          snippet:
+            "<?php\ndeclare(strict_types=1);\n\nfunction runScheduled(string $name, callable $task, array &$locks): string\n{\n    if (isset($locks[$name])) {\n        return \"{$name}: skipped (already running)\";\n    }\n    $locks[$name] = true;\n    try {\n        $task();\n        return \"{$name}: completed\";\n    } finally {\n        unset($locks[$name]);\n    }\n}\n\n$locks = [];\necho runScheduled('nightly-report', fn() => null, $locks), PHP_EOL;\n\n$locks['cleanup'] = true; // simulate a slow previous run still holding the lock\necho runScheduled('cleanup', fn() => null, $locks), PHP_EOL;\n\necho 'Backoff seconds for attempts 1..4: ';\nforeach ([1, 2, 3, 4] as $attempt) {\n    echo (2 ** $attempt), $attempt < 4 ? ', ' : PHP_EOL;\n}",
+          explanation: {
+            ar: "قفل تداخل وتراجع أسي: جدولة وإعادة بلا فوضى.",
+            en: "Overlap lock and exponential backoff: scheduling and retry without chaos.",
+          },
+          expectedOutput:
+            "nightly-report: completed\ncleanup: skipped (already running)\nBackoff seconds for attempts 1..4: 2, 4, 8, 16",
+        },
+        callout: {
+          kind: "tip",
+          title: {
+            ar: "نصيحة: مهمة مجدولة ذرية تكرار دائمًا",
+            en: "Tip: scheduled tasks are always idempotent",
+          },
+          body: {
+            ar: "إعادة تشغيل يدوية بعد فشل يجب ألا تضاعف أثرًا؛ فحص حالة ومفاتيح فريدة تصميم أساسي.",
+            en: "Manual rerun after failure must not double effect; state checks and unique keys are basic design.",
+          },
+        },
+      },
+      {
+        title: {
+          ar: "ألياف تزامن تعاوني",
+          en: "Fibers: cooperative concurrency",
+        },
+        paragraphs: {
+          ar: [
+            "ليف يتوقف عند انتظار ويستأنف بقيمة، فيتداخل عملان في عملية واحدة دون خيوط. مكتبات `async` تبني حلقات أحداث فوق ألياف لطلبات شبكة متزامنة.",
+            "تزامن تعاوني لا توازي معالجات؛ حساب مكثف يحجب حلقة ويحتاج عملية أو عاملًا منفصلًا.",
+          ],
+          en: [
+            "A fiber suspends at a wait and resumes with a value, interleaving two works in one process without threads. Async libraries build event loops over fibers for concurrent network requests.",
+            "Cooperative concurrency is not CPU parallelism; intensive computation blocks the loop and needs a separate process or worker.",
+          ],
+        },
+        code: {
+          language: "php",
+          snippet:
+            "<?php\ndeclare(strict_types=1);\n\n$fiber = new Fiber(function (): void {\n    $received = Fiber::suspend('waiting for data');\n    echo \"Fiber resumed with: {$received}\", PHP_EOL;\n    Fiber::suspend('waiting again');\n    echo 'Fiber finished.', PHP_EOL;\n});\n\necho 'Main: ', $fiber->start(), PHP_EOL;\necho 'Main doing other work...', PHP_EOL;\necho 'Main: ', $fiber->resume('payload-1'), PHP_EOL;\n$fiber->resume();\necho 'Fiber terminated: ', $fiber->isTerminated() ? 'yes' : 'no', PHP_EOL;",
+          explanation: {
+            ar: "توقف واستئناف تعاوني داخل عملية واحدة بلا خيوط.",
+            en: "Cooperative suspend and resume inside one process without threads.",
+          },
+          expectedOutput:
+            "Main: waiting for data\nMain doing other work...\nMain: Fiber resumed with: payload-1\nwaiting again\nFiber finished.\nFiber terminated: yes",
+        },
+        callout: {
+          kind: "note",
+          title: {
+            ar: "ملاحظة: خادم طويل قرار قياس",
+            en: "Note: a long-running server is a measurement decision",
+          },
+          body: {
+            ar: "`Swoole` و`RoadRunner` يلغيان تهيئة متكررة ويدعمان زمنًا حقيقيًا مقابل حالة مشتركة وتسرب يراقب؛ حاجة مقاسة تبرر تغيير نموذج.",
+            en: "Swoole and RoadRunner eliminate repeated bootstrap and support real-time in exchange for shared state and monitored leaks; measured need justifies changing the model.",
+          },
+        },
+      },
+    ],
+    pitfalls: [
+      {
+        kind: "warning",
+        title: {
+          ar: "خطأ: عمل بطيء داخل طلب",
+          en: "Mistake: slow work inside a request",
+        },
+        body: {
+          ar: "مستخدم ينتظر وعامل محجوز؛ طابور خلفي لبريد وصور وتقارير.",
+          en: "User waits and a worker blocks; background queue for mail, images, reports.",
+        },
+      },
+      {
+        kind: "warning",
+        title: {
+          ar: "خطأ: إعادة محاولة لا نهائية",
+          en: "Mistake: infinite retry",
+        },
+        body: {
+          ar: "مهمة فاسدة تخنق طابورًا؛ تراجع أسي وحد ومهام ميتة منبهة.",
+          en: "A corrupt job chokes the queue; exponential backoff, limit, alerted dead letters.",
+        },
+      },
+      {
+        kind: "warning",
+        title: {
+          ar: "خطأ: مهمة غير ذرية تكرار",
+          en: "Mistake: a non-idempotent job",
+        },
+        body: {
+          ar: "تكرار بعد انهيار يضاعف أثرًا؛ مفاتيح فريدة وفحص حالة.",
+          en: "Repetition after a crash doubles effect; unique keys and state checks.",
+        },
+      },
+    ],
+    exercises: [
+      {
+        title: {
+          ar: "تمرين: مهمة بريد ذرية تكرار",
+          en: "Exercise: an idempotent mail job",
+        },
+        prompt: {
+          ar: "حاكِ مهمة بريد بمفتاح فريد في مجموعة مرسلة: تنفيذان بالمفتاح نفسه يرسلان مرة واحدة فقط.",
+          en: "Simulate a mail job with a unique key in a sent set: two executions with the same key send only once.",
+        },
+        requirements: {
+          ar: ["فحص مفتاح قبل إرسال وتسجيل بعده."],
+          en: ["Key check before sending and recording after."],
+        },
+        hint: {
+          ar: "مجموعة مفاتيح مرسلة تحاكي قيدًا فريدًا في قاعدة.",
+          en: "A sent-keys set simulates a unique database constraint.",
+        },
+        solution: {
+          language: "php",
+          code: "<?php\ndeclare(strict_types=1);\n\n$sentKeys = [];\n\nfunction sendWelcomeOnce(array &$sentKeys, string $key, string $email): string\n{\n    if (isset($sentKeys[$key])) {\n        return \"Skipped duplicate for {$email}\";\n    }\n    $sentKeys[$key] = true;\n    return \"Welcome sent to {$email}\";\n}\n\necho sendWelcomeOnce($sentKeys, 'welcome-user-42', 'sara@example.com'), PHP_EOL;\necho sendWelcomeOnce($sentKeys, 'welcome-user-42', 'sara@example.com'), PHP_EOL;",
+          explanation: {
+            ar: "مفتاح فريد يجعل تكرار مهمة بلا أثر مضاعف.",
+            en: "A unique key makes job repetition without double effect.",
+          },
+        },
+      },
+      {
+        title: {
+          ar: "تمرين: تراجع أسي مع سقف",
+          en: "Exercise: exponential backoff with a cap",
+        },
+        prompt: {
+          ar: "اكتب دالة تأخير إعادة محاولة أسي بسقف أقصى واطبع محاولات 1 إلى 6.",
+          en: "Write an exponential retry-delay function with a maximum cap and print attempts 1 to 6.",
+        },
+        requirements: {
+          ar: ["سقف يمنع تأخيرًا عبثيًا طويلًا."],
+          en: ["A cap preventing absurdly long delay."],
+        },
+        hint: {
+          ar: "`min(cap, base * 2^attempt)` صيغة مباشرة.",
+          en: "min(cap, base * 2^attempt) is the direct formula.",
+        },
+        solution: {
+          language: "php",
+          code: "<?php\ndeclare(strict_types=1);\n\nfunction backoffSeconds(int $attempt, int $base = 2, int $cap = 60): int\n{\n    return min($cap, $base * (2 ** $attempt));\n}\n\nforeach (range(1, 6) as $attempt) {\n    echo \"Attempt {$attempt}: wait \", backoffSeconds($attempt), 's', PHP_EOL;\n}",
+          explanation: {
+            ar: "تراجع متصاعد بسقف يوازن تعافي خدمة وسرعة إنجاز.",
+            en: "Rising backoff with a cap balancing service recovery and completion speed.",
+          },
+        },
+      },
+    ],
+    takeawaysAr: [
+      "عمل بطيء لطابور وعامل `CLI` لا حجب طلب.",
+      "إقرار بعد نجاح ومهام ذرية تكرار بمفاتيح فريدة.",
+      "تراجع أسي وحد محاولات ومهام ميتة منبهة.",
+      "جدولة بقفل تداخل وذرية وسجلات غياب.",
+      "ألياف تعاون وخادم طويل قرار حاجة مقاسة.",
+    ],
+    takeawaysEn: [
+      "Slow work to a queue and CLI worker, not request blocking.",
+      "Acknowledgement after success and idempotent jobs with unique keys.",
+      "Exponential backoff, attempt limits, alerted dead letters.",
+      "Scheduling with overlap locks, idempotence, absence logs.",
+      "Fibers are cooperation; a long server is a measured-need decision.",
+    ],
+    glossary: [
+      {
+        term: "Job Queue",
+        definition: {
+          ar: "طابور مهام موصوفة يستهلكها عمال خلفيون بموثوقية.",
+          en: "A queue of described jobs consumed reliably by background workers.",
+        },
+      },
+      {
+        term: "Idempotent",
+        definition: {
+          ar: "عملية تكرارها بأثر مرة واحدة بفضل مفتاح أو فحص حالة.",
+          en: "An operation whose repetition has once effect via key or state check.",
+        },
+      },
+      {
+        term: "Dead Letter",
+        definition: {
+          ar: "مهام استنفدت محاولات تنتظر فحصًا وتنبيهًا يدويًا.",
+          en: "Jobs exhausting attempts awaiting manual inspection and alert.",
+        },
+      },
+      {
+        term: "Backoff",
+        definition: {
+          ar: "تأخير إعادة محاولة متصاعد يمنح خدمة فاشلة تعافيًا.",
+          en: "Rising retry delay granting a failing service recovery.",
+        },
+      },
+      {
+        term: "Fiber",
+        definition: {
+          ar: "وحدة تنفيذ تعاونية تتوقف وتستأنف داخل عملية.",
+          en: "A cooperative execution unit suspending and resuming inside a process.",
+        },
+      },
+    ],
+    playgroundMode: "readonly",
+    code: "<?php\ndeclare(strict_types=1);\n\n// Sanad Academy — PHP course demo: fast request, background work.\n$jobs = ['send_welcome_email', 'resize_avatar', 'generate_report'];\n\necho 'Request responded in 40 ms; queued jobs:', PHP_EOL;\nforeach ($jobs as $job) {\n    echo \" - {$job}\", PHP_EOL;\n}\necho 'Worker processes them reliably in the background.', PHP_EOL;",
+    quiz: [
+      {
+        questionAr:
+          "تسجيل مستخدم ينتظر إرسال بريد ومعالجة صورة داخل طلب فيتأخر ثواني. إعادة تصميم؟",
+        questionEn:
+          "User registration waits for mail sending and image processing inside the request, delaying seconds. The redesign?",
+        optionsAr: [
+          "خادم أضخم فقط",
+          "حذف بريد ترحيب",
+          "حفظ أساسي واستجابة فورية ودفع بريد وصورة لطابور خلفي",
+          "تنفيذ متوازٍ داخل طلب بلا طابور",
+        ],
+        optionsEn: [
+          "Only a bigger server",
+          "Deleting the welcome mail",
+          "Essential save and immediate response, pushing mail and image to a background queue",
+          "Parallel execution inside the request without a queue",
+        ],
+        answer: 2,
+        explanationAr: "طلب يحسم أساسيًا وعمل بطيء يكمل خلفيًا بموثوقية.",
+        explanationEn:
+          "The request settles essentials; slow work completes reliably in background.",
+      },
+      {
+        questionAr:
+          "عامل انهار بعد إرسال بريد قبل إقرار فأعيدت مهمة وأرسل ثانية. الوقاية؟",
+        questionEn:
+          "A worker crashed after sending mail before acknowledgement, the job repeated and sent again. The prevention?",
+        optionsAr: [
+          "إقرار قبل تنفيذ دائمًا",
+          "حذف إعادة محاولة نهائيًا",
+          "بريد بلا محتوى",
+          "مهمة ذرية تكرار بمفتاح فريد أو فحص حالة قبل إرسال",
+        ],
+        optionsEn: [
+          "Always acknowledge before executing",
+          "Deleting retry entirely",
+          "Mail with no content",
+          "Idempotent job with a unique key or state check before sending",
+        ],
+        answer: 3,
+        explanationAr: "تكرار حتمي في أنظمة موثوقة؛ أثر مرة واحدة تصميم مهمة.",
+        explanationEn:
+          "Repetition is inevitable in reliable systems; once-effect is job design.",
+      },
+      {
+        questionAr:
+          "مهمة فاسدة تعاد فورًا بلا حد فتخنق طابورًا وتمنع مهام سليمة. الضبط؟",
+        questionEn:
+          "A corrupt job retries immediately without limit, choking the queue and blocking healthy jobs. The control?",
+        optionsAr: [
+          "تراجع أسي وحد محاولات ومهام ميتة بتنبيه وفحص",
+          "إعادة أسرع لتجاوزها",
+          "حذف طابور كامل",
+          "عامل واحد فقط دائمًا",
+        ],
+        optionsEn: [
+          "Exponential backoff, attempt limit, dead-letter with alert and inspection",
+          "Faster retry to pass it",
+          "Deleting the whole queue",
+          "Always only one worker",
+        ],
+        answer: 0,
+        explanationAr: "فشل دائم يعزل منبهًا لا يدور لا نهائيًا.",
+        explanationEn:
+          "Permanent failure is isolated with alert, not looping infinitely.",
+      },
+      {
+        questionAr:
+          "مهمة ليلية بطيئة تداخلت نسختان فحسبتا تقريرًا مزدوجًا. الحماية؟",
+        questionEn:
+          "A slow nightly task overlapped two instances computing a double report. The protection?",
+        optionsAr: [
+          "جدولة أبكر ساعة",
+          "قفل منع تداخل وذرية تكرار وسجل تشغيل منبه غياب",
+          "تشغيل يدوي فقط",
+          "حذف تقرير ليلي",
+        ],
+        optionsEn: [
+          "Scheduling an hour earlier",
+          "Overlap lock, idempotence, and run logs alerting absence",
+          "Manual running only",
+          "Deleting the nightly report",
+        ],
+        answer: 1,
+        explanationAr: "جدولة موثوقة تمنع تداخلًا وتكرار أثر وغيابًا صامتًا.",
+        explanationEn:
+          "Reliable scheduling prevents overlap, double effect, and silent absence.",
+      },
+    ],
+  },
+  {
+    slug: "php-deployment-fpm-docker-ci",
+    titleAr:
+      "النشر الإنتاجي: `Nginx` و`PHP-FPM` و`Docker` وبيئات و`CI/CD` ومراقبة",
+    titleEn:
+      "Production deployment: Nginx, PHP-FPM, Docker, environments, CI/CD, and monitoring",
+    summaryAr:
+      "من جهازك لعالم حقيقي بأمان: `Nginx` أمام `PHP-FPM` بجذر `public/`، وحاويات `Docker` قابلة تكرار، وبيئات منفصلة وأسرار خارج كود، ونشر ذري بلا توقف وتراجع سريع، و`CI/CD` بوابات جودة قبل إنتاج، ومراقبة سجلات وأخطاء وصحة وتنبيهات. نشر يدوي متوتر يتحول عملية آلية مملة موثوقة.",
+    summaryEn:
+      "From your machine to the real world safely: Nginx in front of PHP-FPM with a public/ root, reproducible Docker containers, separate environments with secrets outside code, atomic zero-downtime deployment with fast rollback, CI/CD quality gates before production, and monitoring of logs, errors, health, and alerts. Tense manual deployment becomes a boring, reliable automated process.",
+    duration: "70 دقيقة",
+    source: "https://www.php.net/manual/en/",
+    prerequisitesAr: [
+      "تطبيق مدونة وطوابير وكاش وأداء.",
+      "`Composer` قفل وحزم إنتاج بلا تطوير.",
+      "أسرار بيئة وترويسات أمان و`HTTPS`.",
+    ],
+    prerequisitesEn: [
+      "Blog app, queues, cache, and performance.",
+      "Composer lock and production packages without dev.",
+      "Environment secrets, security headers, and HTTPS.",
+    ],
+    objectivesAr: [
+      "تهيئة `Nginx` و`FPM` بجذر `public/` وحدود موارد آمنة.",
+      "بناء صورة `Docker` قابلة تكرار بمراحل وبلا أسرار.",
+      "فصل بيئات وأسرار وإعدادات عن كود منشور.",
+      "نشر ذري بلا توقف وتراجع سريع ومهاجرات آمنة.",
+      "`CI/CD` بوابات ومراقبة صحة وأخطاء وتنبيهات.",
+    ],
+    objectivesEn: [
+      "Configure Nginx and FPM with a public/ root and safe resource limits.",
+      "Build a reproducible staged Docker image without secrets.",
+      "Separate environments, secrets, and configuration from deployed code.",
+      "Atomic zero-downtime deployment, fast rollback, and safe migrations.",
+      "CI/CD gates and health, error, and alert monitoring.",
+    ],
+    explanationAr: [
+      "معمارية إنتاج كلاسيكية: `Nginx` يستقبل `HTTPS` ويقدم أصولًا ثابتة ويمرر `PHP` إلى `PHP-FPM` مقبسًا، وجذر ويب `public/` وحده، وحدود حجم رفع وزمن تنفيذ وذاكرة واعية، وعمال `FPM` بعدد يناسب معالج وذاكرة وقياس حمل. شهادة `TLS` تلقائية التجديد وترويسات أمان من طبقة مناسبة. خادم تطوير مدمج لا يلمس إنتاجًا أبدًا.",
+      "`Docker` يجعل بيئة قابلة تكرار: صورة بمراحل تبني اعتماديات `Composer` إنتاجية فقط، ونسخ كود، ومستخدم غير جذر، وبلا أسرار في طبقات صورة — أسرار بيئة وقت تشغيل — وفحص صحة. صورة واحدة مختبرة تروج بيئات بدل بناء مختلف كل خادم. حاويات عامل طابور ومجدول من صورة نفسها بأمر مختلف، واتساق يقلل مفاجآت «يعمل عندي».",
+      "بيئات منفصلة تطوير واختبار وإنتاج ببيانات وأسرار مستقلة؛ إعداد من متغيرات بيئة يتحقق عند بدء ويرفض غيابًا. نشر ذري: إصدار جديد مجلد أو صورة كاملة ثم تبديل رابط أو حركة، وتراجع إعادة تبديل فوري عند فشل صحة. مهاجرات قاعدة متوافقة رجعيًا خطوات توسع ثم تقليص حتى لا يكسر تراجع كود مخططًا جديدًا.",
+      "`CI` عند كل دفع: تنسيق وتحليل واختبار وتدقيق وبناء صورة، و`CD` نشر اختبار ثم إنتاج بموافقة أو آليًا عند خضراء كاملة. مراقبة: سجلات منظمة بلا أسرار، وتتبع أخطاء بتنبيه، وفحص صحة نقطة نهاية، ومقاييس زمن وأخطاء وطابور، ونسخ احتياطي مختبر استعادة — نسخة لم تختبر استعادتها أمل لا خطة. نشر ممل متكرر علامة نضج.",
+    ],
+    explanationEn: [
+      "Classic production architecture: Nginx receives HTTPS, serves static assets, and passes PHP to PHP-FPM over a socket; web root is public/ alone; conscious upload-size, execution-time, and memory limits; FPM workers sized to CPU, memory, and load measurement. Automatically renewed TLS certificates and security headers from the appropriate layer. The built-in dev server never touches production.",
+      "Docker makes the environment reproducible: a staged image building production-only Composer dependencies, copying code, a non-root user, no secrets in image layers—runtime environment secrets—and a health check. One tested image promoted across environments instead of different builds per server. Queue-worker and scheduler containers from the same image with different commands, consistency reducing 'works on my machine' surprises.",
+      "Separate development, staging, and production environments with independent data and secrets; configuration from environment variables validated at startup, refusing absence. Atomic deployment: a new release as a complete folder or image, then switching a link or traffic, rollback an instant switch back on health failure. Backward-compatible database migrations in expand-then-contract steps so code rollback does not break on a new schema.",
+      "CI on every push: formatting, analysis, tests, audit, image build; CD deploying to staging then production with approval or automatically on full green. Monitoring: structured logs without secrets, error tracking with alerts, a health endpoint check, latency, error, and queue metrics, and backups with tested restore—an untested backup is hope, not a plan. Boring repeated deployment is a maturity sign.",
+    ],
+    sections: [
+      {
+        title: {
+          ar: "`Nginx` و`FPM` بجذر آمن",
+          en: "Nginx and FPM with a safe root",
+        },
+        paragraphs: {
+          ar: [
+            "تهيئة خادم مصغرة: جذر `public/` وتحويل غير ثابت لنقطة دخول وتمرير `PHP` لـ`FPM` وحدود رفع. إنتاجيًا `TLS` وترويسات أمان وسجلات وحدود معدل عند طبقات مناسبة.",
+            "ملفات حساسة خارج جذر لا تصلها طلبات أصلًا، أقوى من قواعد حجب.",
+          ],
+          en: [
+            "A miniature server configuration: public/ root, non-static rewrite to the entry point, PHP passed to FPM, upload limits. In production, TLS, security headers, logs, and rate limits at appropriate layers.",
+            "Sensitive files outside the root are unreachable by requests at all, stronger than deny rules.",
+          ],
+        },
+        code: {
+          language: "nginx",
+          snippet:
+            "server {\n    listen 443 ssl;\n    server_name academy.example;\n    root /var/www/sanad/public;\n\n    index index.php;\n    client_max_body_size 10m;\n\n    location / {\n        try_files $uri $uri/ /index.php?$query_string;\n    }\n\n    location ~ \\.php$ {\n        include fastcgi_params;\n        fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;\n        fastcgi_pass unix:/run/php/php8.3-fpm.sock;\n    }\n\n    location ~ /\\.(?!well-known).* {\n        deny all;\n    }\n}",
+          explanation: {
+            ar: "جذر عام فقط ونقطة دخول وحيدة وتمرير `FPM` وحدود واعية.",
+            en: "Public root only, single entry point, FPM passing, conscious limits.",
+          },
+          expectedOutput:
+            "Nginx serves static files; PHP requests go to PHP-FPM workers.",
+        },
+        table: {
+          title: {
+            ar: "قرار: طبقة نشر ومسؤوليتها",
+            en: "Decision: deployment layer and its responsibility",
+          },
+          headers: {
+            ar: ["الطبقة", "المسؤولية", "فحص"],
+            en: ["Layer", "Responsibility", "Check"],
+          },
+          rows: [
+            {
+              cellsAr: [
+                "`Nginx`",
+                "`TLS` وأصول ثابتة وحدود وتمرير",
+                "جذر `public/` فقط",
+              ],
+              cellsEn: [
+                "Nginx",
+                "TLS, static assets, limits, passing",
+                "public/ root only",
+              ],
+            },
+            {
+              cellsAr: [
+                "`PHP-FPM`",
+                "عمال تنفيذ وذاكرة وزمن",
+                "عدد عمال بقياس حمل",
+              ],
+              cellsEn: [
+                "PHP-FPM",
+                "Execution workers, memory, time",
+                "Worker count by load measurement",
+              ],
+            },
+            {
+              cellsAr: [
+                "حاوية `Docker`",
+                "بيئة قابلة تكرار بلا أسرار",
+                "مستخدم غير جذر وصحة",
+              ],
+              cellsEn: [
+                "Docker container",
+                "Reproducible environment without secrets",
+                "Non-root user and health",
+              ],
+            },
+            {
+              cellsAr: [
+                "`CI/CD`",
+                "بوابات جودة ونشر وتراجع",
+                "خضراء كاملة قبل إنتاج",
+              ],
+              cellsEn: [
+                "CI/CD",
+                "Quality gates, deploy, rollback",
+                "Full green before production",
+              ],
+            },
+          ],
+        },
+        callout: {
+          kind: "security",
+          title: {
+            ar: "أمان: جذر ويب خطأ يكشف كل شيء",
+            en: "Security: a wrong web root exposes everything",
+          },
+          body: {
+            ar: "جذر مشروع كامل يعرض أسرارًا وكودًا ونسخًا؛ `public/` وحده قاعدة نشر لا تُكسر بلا استثناء.",
+            en: "A whole-project root exposes secrets, code, and backups; public/ alone is a deployment rule broken by no exception.",
+          },
+        },
+      },
+      {
+        title: {
+          ar: "صورة `Docker` بمراحل وبلا أسرار",
+          en: "A staged Docker image without secrets",
+        },
+        paragraphs: {
+          ar: [
+            "بناء مرحلتين: اعتماديات `Composer` إنتاجية ثم صورة تشغيل نحيفة بمستخدم غير جذر وفحص صحة. أسرار وقت تشغيل بيئة لا طبقات صورة تنشر وتسرب.",
+            "صورة واحدة مختبرة تروج اختبارًا وإنتاجًا، وعامل طابور من صورة نفسها بأمر مختلف.",
+          ],
+          en: [
+            "Two-stage build: production Composer dependencies, then a slim runtime image with non-root user and health check. Runtime environment secrets, not image layers that publish and leak.",
+            "One tested image promoted to staging and production; a queue worker from the same image with a different command.",
+          ],
+        },
+        code: {
+          language: "dockerfile",
+          snippet:
+            'FROM php:8.3-fpm AS vendor\nWORKDIR /app\nCOPY composer.json composer.lock ./\nRUN composer install --no-dev --no-interaction --prefer-dist\n\nFROM php:8.3-fpm\nWORKDIR /var/www/sanad\nRUN docker-php-ext-install pdo_mysql opcache\nCOPY --from=vendor /app/vendor ./vendor\nCOPY . .\nRUN chown -R www-data:www-data /var/www/sanad\nUSER www-data\nHEALTHCHECK --interval=30s --timeout=3s CMD php -r "exit(0);"\nCMD ["php-fpm"]',
+          explanation: {
+            ar: "اعتماديات إنتاجية ومستخدم غير جذر وبلا أسرار في صورة.",
+            en: "Production dependencies, non-root user, no secrets in the image.",
+          },
+          expectedOutput:
+            "One tested image promoted across environments; secrets injected at runtime.",
+        },
+        callout: {
+          kind: "warning",
+          title: {
+            ar: "تحذير: سر في صورة سر منشور",
+            en: "Warning: a secret in an image is a published secret",
+          },
+          body: {
+            ar: "طبقات صورة تستخرج وتشارك؛ أسرار بيئة وقت تشغيل فقط وتدوير عند أي اشتباه.",
+            en: "Image layers are extracted and shared; runtime environment secrets only, rotation on any suspicion.",
+          },
+        },
+      },
+      {
+        title: {
+          ar: "نشر ذري وتراجع ومراقبة صحة",
+          en: "Atomic deployment, rollback, and health monitoring",
+        },
+        paragraphs: {
+          ar: [
+            "إصدار جديد كامل يفحص صحة ثم تبدل حركة إليه؛ فشل يعيد تراجعًا فوريًا لإصدار سابق سليم. مهاجرات متوافقة رجعيًا تحمي تراجع كود من مخطط جديد.",
+            "مراقبة أخطاء وزمن وطابور وصحة بتنبيهات قبل شكاوى مستخدمين، ونسخ احتياطي مختبر استعادة دوريًا.",
+          ],
+          en: [
+            "A complete new release health-checked, then traffic switched to it; failure instantly rolls back to the previous healthy release. Backward-compatible migrations protect code rollback from a new schema.",
+            "Error, latency, queue, and health monitoring with alerts before user complaints, and backups with periodically tested restore.",
+          ],
+        },
+        code: {
+          language: "php",
+          snippet:
+            "<?php\ndeclare(strict_types=1);\n\n// Health endpoint logic (production: routed at /health, no secrets exposed).\nfunction healthStatus(bool $databaseOk, bool $queueOk): array\n{\n    $ok = $databaseOk && $queueOk;\n    return [\n        'status' => $ok ? 200 : 503,\n        'body' => json_encode([\n            'status' => $ok ? 'ok' : 'degraded',\n            'database' => $databaseOk ? 'ok' : 'down',\n            'queue' => $queueOk ? 'ok' : 'down',\n        ], JSON_THROW_ON_ERROR),\n    ];\n}\n\nforeach ([[true, true], [true, false]] as [$db, $queue]) {\n    $health = healthStatus($db, $queue);\n    echo \"{$health['status']} {$health['body']}\", PHP_EOL;\n}\n\necho 'Deploy: new release -> health check -> switch traffic -> rollback on failure.', PHP_EOL;",
+          explanation: {
+            ar: "صحة صادقة بحالة `503` عند تدهور وتراجع آلي عند فشل نشر.",
+            en: "Honest health with 503 on degradation and automatic rollback on deploy failure.",
+          },
+          expectedOutput:
+            '200 {"status":"ok","database":"ok","queue":"ok"}\n503 {"status":"degraded","database":"ok","queue":"down"}\nDeploy: new release -> health check -> switch traffic -> rollback on failure.',
+        },
+        callout: {
+          kind: "tip",
+          title: {
+            ar: "نصيحة: نشر ممل علامة نضج",
+            en: "Tip: boring deployment is a maturity sign",
+          },
+          body: {
+            ar: "عملية آلية متكررة ببوابات وتراجع تلغي بطولة يدوية متوترة عند كل إصدار.",
+            en: "A repeated automated process with gates and rollback eliminates tense manual heroics at every release.",
+          },
+        },
+      },
+    ],
+    pitfalls: [
+      {
+        kind: "security",
+        title: {
+          ar: "خطأ: جذر ويب مشروع كامل",
+          en: "Mistake: whole-project web root",
+        },
+        body: {
+          ar: "أسرار وكود مكشوفان؛ `public/` وحده جذرًا دائمًا.",
+          en: "Secrets and code exposed; public/ alone as root always.",
+        },
+      },
+      {
+        kind: "security",
+        title: {
+          ar: "خطأ: أسرار في صورة أو كود",
+          en: "Mistake: secrets in image or code",
+        },
+        body: {
+          ar: "طبقات وسجل ينشرهما؛ بيئة وقت تشغيل وتدوير عند اشتباه.",
+          en: "Layers and history publish them; runtime environment and rotation on suspicion.",
+        },
+      },
+      {
+        kind: "warning",
+        title: {
+          ar: "خطأ: نسخ احتياطي غير مختبر استعادة",
+          en: "Mistake: a backup with untested restore",
+        },
+        body: {
+          ar: "أمل لا خطة عند كارثة؛ استعادة دورية مجربة وموثقة زمنًا.",
+          en: "Hope, not a plan, at disaster; periodic tested restore with documented time.",
+        },
+      },
+    ],
+    exercises: [
+      {
+        title: {
+          ar: "تمرين: فحص إعداد بيئة إنتاج",
+          en: "Exercise: a production environment check",
+        },
+        prompt: {
+          ar: "اكتب فاحصًا يتحقق متغيرات بيئة مطلوبة و`OPcache` ووضع أخطاء إنتاجي، ويطبع تقريرًا بلا كشف قيم سرية.",
+          en: "Write a checker verifying required environment variables, OPcache, and production error mode, printing a report without exposing secret values.",
+        },
+        requirements: {
+          ar: ["وجود فقط لا قيم في تقرير."],
+          en: ["Presence only, no values in the report."],
+        },
+        hint: {
+          ar: "طول قيمة أو وجودها يكفي تشخيصًا آمنًا.",
+          en: "Value length or presence suffices for safe diagnosis.",
+        },
+        solution: {
+          language: "php",
+          code: "<?php\ndeclare(strict_types=1);\n\nputenv('APP_ENV=production');\nputenv('DB_PASSWORD=demo-secret-value');\n\n$checks = [\n    'APP_ENV present' => getenv('APP_ENV') !== false,\n    'DB_PASSWORD present' => getenv('DB_PASSWORD') !== false && getenv('DB_PASSWORD') !== '',\n    'display_errors off in production' => ini_get('display_errors') !== '1' || getenv('APP_ENV') !== 'production',\n];\n\nforeach ($checks as $label => $ok) {\n    printf(\"[%s] %s%s\", $ok ? 'OK' : 'CHECK', $label, PHP_EOL);\n}\necho 'No secret values printed.', PHP_EOL;",
+          explanation: {
+            ar: "تشخيص بيئة آمن بلا تسريب قيم حساسة.",
+            en: "Safe environment diagnosis without leaking sensitive values.",
+          },
+        },
+      },
+      {
+        title: {
+          ar: "تمرين: خطة تراجع نشر",
+          en: "Exercise: a deployment rollback plan",
+        },
+        prompt: {
+          ar: "اكتب منطق قرار نشر: صحة إصدار جديد تنجح تبدل حركة، وتفشل تراجع فوري وتنبيه، واطبع سيناريوهين.",
+          en: "Write deployment decision logic: new-release health success switches traffic; failure rolls back instantly with alert; print both scenarios.",
+        },
+        requirements: {
+          ar: ["قرار آلي بحالة صحة لا حدس يدوي."],
+          en: ["An automated decision by health status, not manual intuition."],
+        },
+        hint: {
+          ar: "دالة نقية بحالة صحة تعيد إجراءً واضحًا.",
+          en: "A pure function of health status returning a clear action.",
+        },
+        solution: {
+          language: "php",
+          code: "<?php\ndeclare(strict_types=1);\n\nfunction deployDecision(bool $healthOk): string\n{\n    return $healthOk\n        ? 'Switch traffic to new release'\n        : 'Rollback to previous release and alert on-call';\n}\n\necho 'Healthy: ', deployDecision(true), PHP_EOL;\necho 'Unhealthy: ', deployDecision(false), PHP_EOL;",
+          explanation: {
+            ar: "تراجع قرار آلي بصحة مقاسة لا بطولة متوترة.",
+            en: "Rollback as an automated measured-health decision, not tense heroics.",
+          },
+        },
+      },
+    ],
+    takeawaysAr: [
+      "`Nginx` و`FPM` بجذر `public/` وحدود و`TLS` آمن.",
+      "صورة قابلة تكرار بلا أسرار ومستخدم غير جذر.",
+      "بيئات وأسرار منفصلة ونشر ذري وتراجع فوري.",
+      "مهاجرات متوافقة رجعيًا تحمي تراجعًا.",
+      "`CI/CD` بوابات ومراقبة ونسخ مختبر استعادة.",
+    ],
+    takeawaysEn: [
+      "Nginx and FPM with public/ root, limits, and safe TLS.",
+      "Reproducible image without secrets, non-root user.",
+      "Separate environments and secrets, atomic deploy, instant rollback.",
+      "Backward-compatible migrations protecting rollback.",
+      "CI/CD gates, monitoring, and restore-tested backups.",
+    ],
+    glossary: [
+      {
+        term: "PHP-FPM",
+        definition: {
+          ar: "مدير عمال `PHP` خلف خادم ويب في إنتاج.",
+          en: "PHP worker manager behind a web server in production.",
+        },
+      },
+      {
+        term: "Atomic Deployment",
+        definition: {
+          ar: "تبديل إصدار كامل دفعة واحدة بلا حالة نصف منشورة.",
+          en: "Switching a complete release at once with no half-deployed state.",
+        },
+      },
+      {
+        term: "Rollback",
+        definition: {
+          ar: "عودة فورية لإصدار سابق سليم عند فشل نشر.",
+          en: "Instant return to a previous healthy release on deploy failure.",
+        },
+      },
+      {
+        term: "CI/CD",
+        definition: {
+          ar: "تكامل ونشر مستمران ببوابات جودة آلية قبل إنتاج.",
+          en: "Continuous integration and delivery with automated quality gates before production.",
+        },
+      },
+      {
+        term: "Health Check",
+        definition: {
+          ar: "فحص صحة نقطة نهاية بحالة صادقة لمراقبة وتراجع.",
+          en: "Endpoint health check with honest status for monitoring and rollback.",
+        },
+      },
+    ],
+    playgroundMode: "readonly",
+    code: "<?php\ndeclare(strict_types=1);\n\n// Sanad Academy — PHP course demo: production stack layers.\n$stack = [\n    'Nginx (TLS, static, public/ root)',\n    'PHP-FPM workers (OPcache on)',\n    'Docker image (no secrets, non-root)',\n    'CI gates -> staging -> production',\n    'Monitoring, alerts, tested backups',\n];\n\nforeach ($stack as $i => $layer) {\n    printf(\"%d. %s%s\", $i + 1, $layer, PHP_EOL);\n}",
+    quiz: [
+      {
+        questionAr:
+          "نشر جعل جذر ويب مجلد مشروع فصار `.env` قابل تنزيل. الإصلاح الجذري؟",
+        questionEn:
+          "A deploy made the project folder the web root, making .env downloadable. The root fix?",
+        optionsAr: [
+          "تسمية `.env` باسم غامض",
+          "قاعدة حجب واحدة ونسيانها",
+          "نقل أسرار لكود",
+          "جذر `public/` وحده وبقاء أسرار وكود خارجه وتدوير أسرار مكشوفة",
+        ],
+        optionsEn: [
+          "Renaming .env obscurely",
+          "One deny rule and forgetting it",
+          "Moving secrets into code",
+          "public/ root alone with secrets and code outside it, rotating exposed secrets",
+        ],
+        answer: 3,
+        explanationAr: "ما خارج جذر لا يطلب أصلًا، ومكشوف يدور فورًا.",
+        explanationEn:
+          "What is outside the root cannot be requested; exposed secrets rotate immediately.",
+      },
+      {
+        questionAr:
+          "صورة `Docker` فيها كلمة مرور قاعدة بطبقة بناء وشاركت مستودعًا. الحكم؟",
+        questionEn:
+          "A Docker image contains a database password in a build layer and was shared to a registry. The verdict?",
+        optionsAr: [
+          "سر منشور؛ تدوير فوري وأسرار بيئة وقت تشغيل فقط",
+          "آمنة إن مستودع خاص اليوم",
+          "حذف طبقة أخيرة يكفي",
+          "تشفير صورة بكلمة مرورها نفسها",
+        ],
+        optionsEn: [
+          "Published secret; immediate rotation and runtime environment secrets only",
+          "Safe if the registry is private today",
+          "Deleting the last layer suffices",
+          "Encrypting the image with its own password",
+        ],
+        answer: 0,
+        explanationAr: "طبقات تستخرج وتشارك؛ سر وقت تشغيل وحده آمن نسبيًا.",
+        explanationEn:
+          "Layers are extracted and shared; runtime-only secrets are relatively safe.",
+      },
+      {
+        questionAr:
+          "نشر جديد كسر صحة ومهاجرة حذفت عمودًا يحتاجه كود سابق فتعذر تراجع. درسان؟",
+        questionEn:
+          "A new deploy broke health and a migration deleted a column the previous code needs, blocking rollback. Two lessons?",
+        optionsAr: [
+          "نشر يدوي أبطأ فقط",
+          "نشر ذري بفحص صحة وتراجع فوري ومهاجرات متوافقة رجعيًا توسع ثم تقليص",
+          "حذف مهاجرات نهائيًا",
+          "نسخة احتياطية بلا استعادة مختبرة",
+        ],
+        optionsEn: [
+          "Only slower manual deployment",
+          "Atomic deploy with health check and instant rollback; backward-compatible expand-then-contract migrations",
+          "Deleting migrations permanently",
+          "Backup without tested restore",
+        ],
+        answer: 1,
+        explanationAr: "تراجع ممكن تصميم نشر ومخطط معًا قبل حادث.",
+        explanationEn:
+          "Possible rollback is deploy and schema design together before an incident.",
+      },
+      {
+        questionAr:
+          "نسخ احتياطي يومي لم تختبر استعادته قط وفسدت قاعدة فاكتشف نسخ ناقصة. القاعدة؟",
+        questionEn:
+          "Daily backups never restore-tested; the database corrupted and backups proved incomplete. The rule?",
+        optionsAr: [
+          "نسخ أكثر تكرارًا فقط",
+          "حفظ نسخ على خادم نفسه",
+          "استعادة دورية مجربة موثقة زمنًا؛ غير مختبر أمل لا خطة",
+          "تشفير نسخ فقط",
+        ],
+        optionsEn: [
+          "Only more frequent backups",
+          "Storing backups on the same server",
+          "Periodic tested restore with documented time; untested is hope, not a plan",
+          "Only encrypting backups",
+        ],
+        answer: 2,
+        explanationAr: "قيمة نسخ في استعادة مثبتة عند كارثة لا في جدول إنشاء.",
+        explanationEn:
+          "Backup value is proven restore at disaster, not a creation schedule.",
+      },
+    ],
+  },
+  {
+    slug: "php-capstone-project",
+    titleAr:
+      "المشروع الختامي: تطبيق `PHP` إنتاجي بمعايير قبول وروبرك 100 وشهادة",
+    titleEn:
+      "Capstone project: a production PHP application with acceptance criteria, a 100-point rubric, and certificate",
+    summaryAr:
+      "مشروع ختامي يجمع كورس `PHP` كاملًا في منتج إنتاجي قابل عرض ونشر: تطبيق ويب أو `API` بمجال حقيقي، وأنواع صارمة و`OOP` وحقن، و`Composer` ومعايير، وبيانات `PDO` آمنة، ومصادقة وأمان شامل، واختبارات وتحليل ثابت، وأداء مقاس وطوابير، ونشر `FPM`/`Docker` ومراقبة. روبرك 100 نقطة ومعايير قبول وبوابات وحدات 60% طريق شهادة ومعرض أعمال مهني.",
+    summaryEn:
+      "A capstone gathering the whole PHP course into a presentable, deployable production product: a web app or API in a real domain, strict types, OOP and injection, Composer and standards, safe PDO data, authentication and comprehensive security, tests and static analysis, measured performance and queues, and FPM/Docker deployment with monitoring. A 100-point rubric, acceptance criteria, and 60% unit gates are the path to the certificate and a professional portfolio.",
+    duration: "70 دقيقة",
+    source: "https://www.php.net/manual/en/",
+    prerequisitesAr: [
+      "إتمام وحدات ثلاث وبواباتها ومشروعي وحدتين.",
+      "قدرة بناء ونشر تطبيق بلا إرشاد خطوة خطوة.",
+      "اختيار منتج واقعي نطاق قابل إكمال وعرض.",
+    ],
+    prerequisitesEn: [
+      "Completing three units, their gates, and two unit projects.",
+      "Ability to build and deploy an app without step-by-step guidance.",
+      "Choosing a realistic product scope completable and presentable.",
+    ],
+    objectivesAr: [
+      "اختيار منتج ونطاق ومعايير قبول قابلة قياس قبل كود.",
+      "بناء تطبيق إنتاجي بطبقات وأمان واختبارات وتحليل كاملة.",
+      "قياس أداء وطوابير ونشر ومراقبة ببيئة حقيقية أو محاكاة صادقة.",
+      "توثيق معمارية وقرارات وتشغيل لمراجع مهني.",
+      "تقييم ذاتي بروبرك 100 وبوابات وشهادة ومعرض أعمال.",
+    ],
+    objectivesEn: [
+      "Choose a product, scope, and measurable acceptance criteria before code.",
+      "Build a production app with complete layers, security, tests, and analysis.",
+      "Measured performance, queues, deployment, and monitoring in a real or honestly simulated environment.",
+      "Document architecture, decisions, and operations for a professional reviewer.",
+      "Self-assess with the 100-point rubric, gates, certificate, and portfolio.",
+    ],
+    explanationAr: [
+      "اختر منتجًا يثبت كفاءة لا قائمة مزايا: حجز مواعيد أو متجر صغير أو إدارة مهام فرق أو منصة محتوى متخصصة، بنطاق يكمل بجودة في أسابيع. معايير قبول قبل كود: مستخدمون وأدوار وعمليات أساسية وأمان وأداء ونشر، كلها قابلة قياس وفحص. نطاق ضيق مكتمل إنتاجيًا يتفوق واسعًا نصف مكسور في مراجعة مهنية وتوظيف.",
+      "بنية تجمع الكورس: أنواع صارمة وكائنات قيمة وتعدادات، و`Composer` ومعايير `PSR` وإطار مبرر اختيار أو بلا إطار واعٍ، وتوجيه ووسطاء ومتحكمات رفيعة وخدمات مجال ومستودعات `PDO` مهيأة ومعاملات، ومصادقة جلسات أو رموز وملكية و`CSRF` و`XSS` وحقن دفاع بعمق. كل قرار موثق بسبب وبديل مرفوض، لا تجميع تقنيات استعراضية.",
+      "جودة وإنتاج: اختبارات وحدة وتكامل حدود وأمان، وتحليل ثابت مستوى معلن، وأداء مقاس `OPcache` وكاش وبلا `N+1`، وطابور عمل بطيء وجدولة، ونشر `Nginx`/`FPM` أو `Docker` ببيئات وأسرار وتراجع ومراقبة ونسخ مختبر. `CI` بوابات خضراء قبل دمج ونشر، وتوثيق تشغيل يمكّن غيرك من بناء ونشر واستعادة.",
+      "روبرك 100: صحة ووظائف 25، وأمان 20، وتصميم وطبقات 15، واختبار وتحليل 15، وأداء وطوابير 10، ونشر ومراقبة 10، وتوثيق وعرض 5. بوابات وحدات 60% ومشروع بمستوى روبرك معلن طريق شهادة. عرض معرض أعمال: مشكلة ومنتج حي أو فيديو ومعمارية وقرارات أمان وأداء مقاس ودروس مستفادة، بصدق حدود وما تالي.",
+    ],
+    explanationEn: [
+      "Choose a product proving competence, not a feature list: appointment booking, a small store, team task management, or a specialized content platform, scoped to complete with quality in weeks. Acceptance criteria before code: users, roles, core operations, security, performance, and deployment, all measurable and checkable. A narrow scope completed production-grade beats a broad half-broken one in professional and hiring review.",
+      "Architecture gathering the course: strict types, value objects, and enums; Composer, PSR standards, and a justified framework choice or conscious no-framework; routing, middleware, thin controllers, domain services, prepared PDO repositories and transactions; session or token authentication, ownership, CSRF, XSS, and injection defense in depth. Every decision documented with a reason and rejected alternative, not a showcase technology pile.",
+      "Quality and production: unit and integration tests for boundaries and security, static analysis at a declared level, measured performance with OPcache, cache, and no N+1, a slow-work queue and scheduling, Nginx/FPM or Docker deployment with environments, secrets, rollback, monitoring, and tested backups. CI green gates before merge and deploy, and operations documentation enabling someone else to build, deploy, and restore.",
+      "A 100-point rubric: correctness and function 25, security 20, design and layers 15, testing and analysis 15, performance and queues 10, deployment and monitoring 10, documentation and presentation 5. Unit gates at 60% and a capstone at a declared rubric level are the certificate path. Portfolio presentation: problem, live product or video, architecture, security decisions, measured performance, and lessons learned, with honest limits and next steps.",
+    ],
+    sections: [
+      {
+        title: {
+          ar: "نطاق ومعايير قبول قبل كود",
+          en: "Scope and acceptance criteria before code",
+        },
+        paragraphs: {
+          ar: [
+            "وثيقة نطاق صفحة: منتج ومستخدمون وعمليات وأمان وأداء ونشر بمعايير قياس. ما خارج نطاق يعلن صراحة حتى لا يزحف مشروع بلا نهاية.",
+            "معيار قبول يفحص بسيناريو واضح: مالك فقط يعدل، وطلب بلا رمز يرفض، وصفحة تحت زمن هدف عند حمل معلن.",
+          ],
+          en: [
+            "A one-page scope document: product, users, operations, security, performance, and deployment with measurement criteria. Out-of-scope is declared explicitly so the project does not creep endlessly.",
+            "An acceptance criterion is checked by a clear scenario: only the owner edits, a tokenless request is rejected, a page under a target time at declared load.",
+          ],
+        },
+        code: {
+          language: "php",
+          snippet:
+            "<?php\ndeclare(strict_types=1);\n\n$acceptance = [\n    ['area' => 'Function', 'criterion' => 'Owner CRUD complete; guest read-only', 'check' => 'scenario tests pass'],\n    ['area' => 'Security', 'criterion' => 'IDOR, CSRF, XSS, injection rejected', 'check' => 'threat checklist verified'],\n    ['area' => 'Quality', 'criterion' => 'Tests and static analysis green in CI', 'check' => 'pipeline badge green'],\n    ['area' => 'Performance', 'criterion' => 'p95 page under 300 ms at declared load', 'check' => 'measured report'],\n    ['area' => 'Deployment', 'criterion' => 'Atomic deploy, rollback, tested backup', 'check' => 'restore drill timed'],\n];\n\nforeach ($acceptance as $item) {\n    echo \"{$item['area']}: {$item['criterion']} [{$item['check']}]\", PHP_EOL;\n}",
+          explanation: {
+            ar: "معايير قابلة فحص تحكم نطاقًا وقبولًا قبل حماس مزايا.",
+            en: "Checkable criteria governing scope and acceptance before feature enthusiasm.",
+          },
+          expectedOutput:
+            "Function: Owner CRUD complete; guest read-only [scenario tests pass]\nSecurity: IDOR, CSRF, XSS, injection rejected [threat checklist verified]\nQuality: Tests and static analysis green in CI [pipeline badge green]\nPerformance: p95 page under 300 ms at declared load [measured report]\nDeployment: Atomic deploy, rollback, tested backup [restore drill timed]",
+        },
+        table: {
+          title: {
+            ar: "روبرك المشروع الختامي 100 نقطة",
+            en: "Capstone rubric: 100 points",
+          },
+          headers: {
+            ar: ["البند", "النقاط", "دليل قبول"],
+            en: ["Item", "Points", "Acceptance evidence"],
+          },
+          rows: [
+            {
+              cellsAr: ["صحة ووظائف", "25", "سيناريوهات قبول ناجحة"],
+              cellsEn: [
+                "Correctness and function",
+                "25",
+                "Passing acceptance scenarios",
+              ],
+            },
+            {
+              cellsAr: ["أمان", "20", "قائمة تهديد مفحوصة وملكية و`CSRF`"],
+              cellsEn: [
+                "Security",
+                "20",
+                "Checked threat list, ownership, CSRF",
+              ],
+            },
+            {
+              cellsAr: ["تصميم وطبقات", "15", "مجال ومتحكمات رفيعة وحقن"],
+              cellsEn: [
+                "Design and layers",
+                "15",
+                "Domain, thin controllers, injection",
+              ],
+            },
+            {
+              cellsAr: [
+                "اختبار وتحليل",
+                "15",
+                "مجموعة خضراء ومستوى تحليل معلن",
+              ],
+              cellsEn: [
+                "Testing and analysis",
+                "15",
+                "Green suite, declared analysis level",
+              ],
+            },
+            {
+              cellsAr: ["أداء وطوابير", "10", "قياس قبل وبعد وبلا `N+1`"],
+              cellsEn: [
+                "Performance and queues",
+                "10",
+                "Before/after measurement, no N+1",
+              ],
+            },
+            {
+              cellsAr: [
+                "نشر ومراقبة وتوثيق",
+                "15",
+                "نشر وتراجع ونسخ وعرض مهني",
+              ],
+              cellsEn: [
+                "Deployment, monitoring, docs",
+                "15",
+                "Deploy, rollback, backup, professional presentation",
+              ],
+            },
+          ],
+        },
+        callout: {
+          kind: "tip",
+          title: {
+            ar: "نصيحة: ضيق مكتمل يتفوق واسعًا مكسورًا",
+            en: "Tip: narrow and complete beats broad and broken",
+          },
+          body: {
+            ar: "نطاق يكمل بأمان واختبار ونشر يثبت كفاءة مهنية أكثر من مزايا كثيرة نصف عاملة.",
+            en: "A scope completing with security, tests, and deployment proves professional competence more than many half-working features.",
+          },
+        },
+      },
+      {
+        title: {
+          ar: "معمارية تجمع الكورس كله",
+          en: "Architecture gathering the whole course",
+        },
+        paragraphs: {
+          ar: [
+            "خريطة طبقات من طلب لنشر: كل درس كورس في موضعه، وقرارات موثقة بأسباب وبدائل. مراجع يرى منظومة لا ملفات متناثرة.",
+            "إطار مختار بمعايير أو بلا إطار واعٍ، ومعايير `PSR` تحفظ حرية تبديل مكتبات.",
+          ],
+          en: [
+            "A layer map from request to deployment: every course lesson in its place, decisions documented with reasons and alternatives. A reviewer sees a system, not scattered files.",
+            "A framework chosen by criteria or conscious no-framework, PSR standards preserving library-swap freedom.",
+          ],
+        },
+        code: {
+          language: "php",
+          snippet:
+            "<?php\ndeclare(strict_types=1);\n\n$architecture = [\n    'HTTP' => 'Nginx + PHP-FPM, public/ root, security headers',\n    'Routing' => 'Router + middleware (auth, CSRF, rate limit)',\n    'Application' => 'Thin controllers + domain services + value objects',\n    'Data' => 'PDO repositories, prepared statements, transactions',\n    'Async' => 'Job queue workers + cron scheduler',\n    'Quality' => 'PHPUnit + PHPStan + composer audit in CI',\n    'Operations' => 'Docker/FPM deploy, rollback, monitoring, tested backups',\n];\n\nforeach ($architecture as $layer => $choice) {\n    printf(\"%-12s %s%s\", $layer, $choice, PHP_EOL);\n}",
+          explanation: {
+            ar: "طبقات إنتاجية كاملة بقرارات قابلة مراجعة وتبرير.",
+            en: "Complete production layers with reviewable, justifiable decisions.",
+          },
+          expectedOutput:
+            "HTTP         Nginx + PHP-FPM, public/ root, security headers\nRouting      Router + middleware (auth, CSRF, rate limit)\nApplication  Thin controllers + domain services + value objects\nData         PDO repositories, prepared statements, transactions\nAsync        Job queue workers + cron scheduler\nQuality      PHPUnit + PHPStan + composer audit in CI\nOperations   Docker/FPM deploy, rollback, monitoring, tested backups",
+        },
+        callout: {
+          kind: "note",
+          title: {
+            ar: "ملاحظة: وثّق قرارًا وبديلًا مرفوضًا",
+            en: "Note: document a decision and a rejected alternative",
+          },
+          body: {
+            ar: "سجل قرارات معمارية قصير يثبت تفكيرًا مهنيًا ويسهل مراجعة مستقبلية عند تغير قيود.",
+            en: "A short architecture-decision record proves professional thinking and eases future review when constraints change.",
+          },
+        },
+      },
+      {
+        title: {
+          ar: "عرض وشهادة ومعرض أعمال",
+          en: "Presentation, certificate, and portfolio",
+        },
+        paragraphs: {
+          ar: [
+            "عرض نهائي: مشكلة ومنتج ومعمارية وأمان وأداء مقاس ونشر ودروس وحدود وتالٍ. صدق حدود يبني ثقة أكثر من ادعاء كمال.",
+            "بوابات وحدات وروبرك مشروع طريق شهادة؛ معرض أعمال يربط كودًا ومنتجًا وتوثيقًا قابل فحص مراجع.",
+          ],
+          en: [
+            "Final presentation: problem, product, architecture, security, measured performance, deployment, lessons, limits, and next steps. Honest limits build more trust than claimed perfection.",
+            "Unit gates and project rubric are the certificate path; a portfolio links code, product, and documentation a reviewer can inspect.",
+          ],
+        },
+        code: {
+          language: "php",
+          snippet:
+            "<?php\ndeclare(strict_types=1);\n\n$rubric = [\n    'Correctness and function' => 25,\n    'Security' => 20,\n    'Design and layers' => 15,\n    'Testing and analysis' => 15,\n    'Performance and queues' => 10,\n    'Deployment, monitoring, docs' => 15,\n];\n\n$total = array_sum($rubric);\nforeach ($rubric as $item => $points) {\n    printf(\"%-34s %d%s\", $item, $points, PHP_EOL);\n}\necho \"Rubric total: {$total} points\", PHP_EOL;\necho 'Certificate path: unit gates >= 60% + capstone at declared rubric level.', PHP_EOL;",
+          explanation: {
+            ar: "روبرك متوازن يجعل قبولًا شفافًا وقابل قياس.",
+            en: "A balanced rubric making acceptance transparent and measurable.",
+          },
+          expectedOutput:
+            "Correctness and function           25\nSecurity                           20\nDesign and layers                  15\nTesting and analysis               15\nPerformance and queues             10\nDeployment, monitoring, docs       15\nRubric total: 100 points\nCertificate path: unit gates >= 60% + capstone at declared rubric level.",
+        },
+        callout: {
+          kind: "tip",
+          title: {
+            ar: "نصيحة: اعرض دليلًا لا ادعاء",
+            en: "Tip: present evidence, not claims",
+          },
+          body: {
+            ar: "منتج حي واختبارات خضراء وقياس أداء وقائمة تهديد مفحوصة أقنع من وصف حماسي.",
+            en: "A live product, green tests, performance measurement, and a checked threat list convince more than enthusiastic description.",
+          },
+        },
+      },
+    ],
+    pitfalls: [
+      {
+        kind: "warning",
+        title: {
+          ar: "خطأ: نطاق واسع نصف مكسور",
+          en: "Mistake: a broad half-broken scope",
+        },
+        body: {
+          ar: "مزايا بلا أمان واختبار ونشر لا تثبت كفاءة؛ ضيق مكتمل إنتاجيًا.",
+          en: "Features without security, tests, and deployment prove no competence; narrow and production-complete.",
+        },
+      },
+      {
+        kind: "security",
+        title: {
+          ar: "خطأ: أمان مؤجل لنهاية مشروع",
+          en: "Mistake: security deferred to project end",
+        },
+        body: {
+          ar: "ملكية و`CSRF` وحقن بنية من بداية لا طلاء أخير.",
+          en: "Ownership, CSRF, and injection are structure from the start, not final paint.",
+        },
+      },
+      {
+        kind: "warning",
+        title: {
+          ar: "خطأ: عرض بلا دليل قياس",
+          en: "Mistake: presentation without measurement evidence",
+        },
+        body: {
+          ar: "ادعاء سرعة وجودة بلا أرقام واختبارات لا يقنع مراجعًا مهنيًا.",
+          en: "Speed and quality claims without numbers and tests convince no professional reviewer.",
+        },
+      },
+    ],
+    exercises: [
+      {
+        title: {
+          ar: "تمرين: وثيقة نطاق صفحة",
+          en: "Exercise: a one-page scope document",
+        },
+        prompt: {
+          ar: "اكتب بنية بيانات نطاق مشروعك: منتج ومستخدمون وعمليات وخارج نطاق ومعايير قبول، واطبعها منظمة.",
+          en: "Write your project scope as a data structure: product, users, operations, out-of-scope, and acceptance criteria; print it organized.",
+        },
+        requirements: {
+          ar: ["خارج نطاق صريح ومعايير قابلة فحص."],
+          en: ["Explicit out-of-scope and checkable criteria."],
+        },
+        hint: {
+          ar: "نطاق ضيق يكمل بجودة في أسابيع معلنة.",
+          en: "A narrow scope completing with quality in declared weeks.",
+        },
+        solution: {
+          language: "php",
+          code: "<?php\ndeclare(strict_types=1);\n\n$scope = [\n    'product' => 'Clinic appointment booking',\n    'users' => ['patient', 'doctor', 'admin'],\n    'operations' => ['book', 'cancel own booking', 'doctor schedule'],\n    'outOfScope' => ['payments', 'video calls', 'insurance'],\n    'acceptance' => ['ownership enforced', 'CSRF on POST', 'p95 under 300 ms', 'atomic deploy'],\n];\n\necho 'Product: ', $scope['product'], PHP_EOL;\necho 'Users: ', implode(', ', $scope['users']), PHP_EOL;\necho 'Out of scope: ', implode(', ', $scope['outOfScope']), PHP_EOL;\necho 'Acceptance: ', implode('; ', $scope['acceptance']), PHP_EOL;",
+          explanation: {
+            ar: "نطاق معلن يحمي إكمالًا وجودة من زحف مزايا.",
+            en: "Declared scope protecting completion and quality from feature creep.",
+          },
+        },
+      },
+      {
+        title: {
+          ar: "تمرين: تقييم ذاتي بروبرك",
+          en: "Exercise: rubric self-assessment",
+        },
+        prompt: {
+          ar: "قيّم مشروعًا افتراضيًا ببنود روبرك ودرجات مبررة بدليل، واحسب مجموعًا وحكم قبول.",
+          en: "Assess a hypothetical project by rubric items with evidence-justified scores; compute total and acceptance verdict.",
+        },
+        requirements: {
+          ar: ["درجة بلا دليل لا تقبل في تقييم."],
+          en: ["No score without evidence in the assessment."],
+        },
+        hint: {
+          ar: "دليل لكل بند: اختبار أو قياس أو قائمة مفحوصة.",
+          en: "Evidence per item: a test, measurement, or checked list.",
+        },
+        solution: {
+          language: "php",
+          code: "<?php\ndeclare(strict_types=1);\n\n$assessment = [\n    ['Correctness', 22, 25, 'acceptance scenarios pass'],\n    ['Security', 18, 20, 'threat checklist verified'],\n    ['Design', 13, 15, 'layered architecture documented'],\n    ['Testing', 12, 15, 'green suite, analysis level declared'],\n    ['Performance', 8, 10, 'p95 measured, no N+1'],\n    ['Deployment/docs', 12, 15, 'rollback and restore drilled'],\n];\n\n$total = 0;\nforeach ($assessment as [$item, $score, $max, $evidence]) {\n    $total += $score;\n    echo \"{$item}: {$score}/{$max} ({$evidence})\", PHP_EOL;\n}\necho \"Total: {$total}/100 — \", $total >= 70 ? 'accepted' : 'revise and resubmit', PHP_EOL;",
+          explanation: {
+            ar: "تقييم بدليل يجعل قبولًا شفافًا قابل مراجعة.",
+            en: "Evidence-based assessment making acceptance transparent and reviewable.",
+          },
+        },
+      },
+    ],
+    takeawaysAr: [
+      "منتج ضيق مكتمل إنتاجيًا بمعايير قبول قبل كود.",
+      "معمارية تجمع أنواعًا وأمانًا وبيانات وطوابير ونشرًا.",
+      "اختبار وتحليل وأداء مقاس أدلة لا ادعاءات.",
+      "روبرك 100 وبوابات 60% طريق شهادة ومعرض.",
+      "عرض صادق حدود ودروس وتالٍ يبني ثقة مهنية.",
+    ],
+    takeawaysEn: [
+      "A narrow production-complete product with acceptance criteria before code.",
+      "Architecture gathering types, security, data, queues, and deployment.",
+      "Tests, analysis, and measured performance as evidence, not claims.",
+      "100-point rubric and 60% gates as certificate and portfolio path.",
+      "Honest presentation of limits, lessons, and next steps builds professional trust.",
+    ],
+    glossary: [
+      {
+        term: "Capstone",
+        definition: {
+          ar: "مشروع ختامي يجمع كورسًا كاملًا في منتج قابل عرض ونشر.",
+          en: "A final project gathering a whole course into a presentable, deployable product.",
+        },
+      },
+      {
+        term: "Rubric",
+        definition: {
+          ar: "سلّم تقييم بنقاط موزعة على بنود ودليل قبول.",
+          en: "An assessment scale distributing points across items with acceptance evidence.",
+        },
+      },
+      {
+        term: "Acceptance Criteria",
+        definition: {
+          ar: "شروط قابلة قياس تحدد قبول منتج أو رفضه.",
+          en: "Measurable conditions defining product acceptance or rejection.",
+        },
+      },
+      {
+        term: "Portfolio",
+        definition: {
+          ar: "معرض أعمال يربط منتجًا وكودًا وتوثيقًا قابل فحص.",
+          en: "A work showcase linking product, code, and inspectable documentation.",
+        },
+      },
+      {
+        term: "Certificate",
+        definition: {
+          ar: "شهادة إتمام ببوابات وحدات ومشروع بمستوى روبرك معلن.",
+          en: "Completion certificate via unit gates and a capstone at a declared rubric level.",
+        },
+      },
+    ],
+    playgroundMode: "readonly",
+    code: "<?php\ndeclare(strict_types=1);\n\n// Sanad Academy — PHP course demo: capstone completion checklist.\n$checklist = [\n    'Scope and acceptance criteria documented',\n    'Security threat checklist verified',\n    'Tests and static analysis green in CI',\n    'Performance measured, queues reliable',\n    'Deployed with rollback, monitoring, tested backup',\n    'Portfolio presentation with honest limits',\n];\n\nforeach ($checklist as $item) {\n    echo \"[ ] {$item}\", PHP_EOL;\n}\necho 'Complete all items for the PHP certificate.', PHP_EOL;",
+    quiz: [
+      {
+        questionAr:
+          "مشروع ختامي بمزايا كثيرة نصف عاملة بلا اختبار أو نشر يقارن نطاقًا ضيقًا مكتملًا آمنًا منشورًا. حكم مهني؟",
+        questionEn:
+          "A capstone with many half-working features, no tests or deployment, versus a narrow complete secure deployed scope. The professional verdict?",
+        optionsAr: [
+          "ضيق مكتمل إنتاجيًا يثبت كفاءة أكثر بكثير",
+          "مزايا أكثر تفوز دائمًا",
+          "نشر واختبار تجميل لاحق",
+          "أمان يضاف بعد قبول",
+        ],
+        optionsEn: [
+          "Narrow production-complete proves far more competence",
+          "More features always win",
+          "Deployment and tests are later polish",
+          "Security added after acceptance",
+        ],
+        answer: 0,
+        explanationAr: "اكتمال آمن مختبر منشور دليل كفاءة؛ اتساع مكسور ادعاء.",
+        explanationEn:
+          "Secure, tested, deployed completeness is competence evidence; broken breadth is a claim.",
+      },
+      {
+        questionAr:
+          "أمان مشروع ختامي أجل لنهاية فاكتشفت ملكية و`CSRF` غائبين بنيويًا. درس تصميم؟",
+        questionEn:
+          "Capstone security deferred to the end discovered ownership and CSRF structurally absent. The design lesson?",
+        optionsAr: [
+          "طلاء أمان أخير يكفي عادة",
+          "أمان بنية من بداية: ملكية ورموز ومعلمات وهروب في كل طبقة",
+          "اختبار وحده يصلح بنية",
+          "إطار يضمن أمانًا تلقائيًا كاملًا",
+        ],
+        optionsEn: [
+          "Final security paint usually suffices",
+          "Security is structure from the start: ownership, tokens, parameters, escaping in every layer",
+          "Tests alone fix structure",
+          "A framework guarantees complete automatic security",
+        ],
+        answer: 1,
+        explanationAr: "حماية معمارية لا تضاف سطحيًا لمنتج مكتمل.",
+        explanationEn:
+          "Architectural protection is not added superficially to a finished product.",
+      },
+      {
+        questionAr:
+          "عرض مشروع يدعي سرعة وأمانًا بلا أرقام أو اختبارات أو قائمة تهديد. ما ينقص إقناعًا؟",
+        questionEn:
+          "A project presentation claims speed and security with no numbers, tests, or threat list. What is missing for conviction?",
+        optionsAr: [
+          "شرائح أكثر حماسًا",
+          "شعار أكبر",
+          "دليل: قياس أداء ومجموعة خضراء وقائمة تهديد مفحوصة ومنتج قابل فحص",
+          "مزايا مستقبلية أطول",
+        ],
+        optionsEn: [
+          "More enthusiastic slides",
+          "A bigger logo",
+          "Evidence: performance measurement, green suite, checked threat list, inspectable product",
+          "Longer future features",
+        ],
+        answer: 2,
+        explanationAr: "مراجع مهني يصدق دليلًا قابل فحص لا ادعاء.",
+        explanationEn:
+          "A professional reviewer believes inspectable evidence, not claims.",
+      },
+      {
+        questionAr:
+          "طالب بوابات وحداته فوق 60% ومشروعه بروبرك مقبول موثق. النتيجة؟",
+        questionEn:
+          "A student's unit gates exceed 60% and capstone meets the documented rubric. The outcome?",
+        optionsAr: [
+          "إعادة كورس كاملًا",
+          "مشروع ثانٍ إلزامي قبل شهادة",
+          "شهادة بلا عرض أو توثيق",
+          "شهادة إتمام ومعرض أعمال جاهز عرض مهني بحدود صادقة وتالٍ واضح",
+        ],
+        optionsEn: [
+          "Repeating the whole course",
+          "A mandatory second project before the certificate",
+          "Certificate with no presentation or documentation",
+          "Completion certificate and a portfolio ready for professional presentation with honest limits and clear next steps",
+        ],
+        answer: 3,
+        explanationAr: "إتقان مقاس ومنتج موثق ختام مسار وبداية ممارسة مهنية.",
+        explanationEn:
+          "Measured mastery and a documented product conclude the path and begin professional practice.",
+      },
+    ],
+  },
+];

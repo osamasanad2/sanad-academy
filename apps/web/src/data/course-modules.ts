@@ -67,6 +67,9 @@ import { rustUnit3Lessons } from "@/data/courses/rust/unit-3-production-capstone
 import { tauriUnit1Lessons } from "@/data/courses/tauri/unit-1-foundations";
 import { tauriUnit2Lessons } from "@/data/courses/tauri/unit-2-core-power";
 import { tauriUnit3Lessons } from "@/data/courses/tauri/unit-3-production-capstone";
+import { phpUnit1Lessons } from "@/data/courses/php/unit-1-foundations";
+import { phpUnit2Lessons } from "@/data/courses/php/unit-2-web-data-security";
+import { phpUnit3Lessons } from "@/data/courses/php/unit-3-production-capstone";
 
 /** Minimum percentage required to pass any module exam or final course exam. */
 export const PASS_SCORE_THRESHOLD = 60;
@@ -857,6 +860,42 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Windows, macOS and Linux installers, code signing and notarization, signed updates and platform-matrix CI, iOS and Android mobile, measured performance and size, pyramid testing, and the shipped-product capstone with a 100-point rubric and certificate.",
       lessonSlugs: tauriUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  php: [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr: "الأساسيات: النموذج الذهني وComposer والأنواع والكائنات",
+      titleEn: "Foundations: Mental Model, Composer, Types & OOP",
+      descriptionAr:
+        "نموذج لا شيء مشترك ودورة طلب، سلسلة أدوات Composer وبنية PSR-4، أنواع صارمة ومصفوفات ونصوص عربية، تحكم match ودوال ومولدات، كائنات وواجهات وحقن وتعدادات، استثناءات وتواريخ وملفات، ومشروع مكتبة مصروفات CLI.",
+      descriptionEn:
+        "The shared-nothing model and request lifecycle, Composer toolchain and PSR-4 layout, strict types, arrays and Arabic strings, match control flow, functions and generators, OOP with interfaces, injection and enums, exceptions, dates and files, and the CLI expense-tracker project.",
+      lessonSlugs: phpUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr: "الويب والبيانات والأمان: HTTP وMVC وPDO وجلسات وAPIs",
+      titleEn: "Web, Data & Security: HTTP, MVC, PDO, Sessions & APIs",
+      descriptionAr:
+        "HTTP ونماذج وتحقق خادمي، توجيه MVC ووسطاء، قواعد PDO بعبارات مهيأة ومعاملات ومستودعات، جلسات ومصادقة وCSRF، أمن ويب شامل XSS وحقن ورفع ملفات، واجهات JSON وREST، ومشروع مدونة MVC محمية.",
+      descriptionEn:
+        "HTTP, forms and server validation, MVC routing and middleware, PDO databases with prepared statements, transactions and repositories, sessions, authentication and CSRF, comprehensive web security against XSS, injection and uploads, JSON/REST APIs, and the protected MVC blog project.",
+      lessonSlugs: phpUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr: "الإنتاج: حزم وأطر واختبار وأداء وطوابير ونشر وختامي",
+      titleEn:
+        "Production: Packages, Frameworks, Testing, Performance, Queues, Deployment & Capstone",
+      descriptionAr:
+        "حزم Composer ومعايير PSR وأطر Laravel وSymfony، اختبار PHPUnit وتحليل ثابت وحاويات حقن، أداء OPcache وكاش وبلا N+1، طوابير عمال وجدولة وألياف، نشر Nginx وPHP-FPM وDocker وCI/CD ومراقبة، والمشروع الختامي بروبرك 100 نقطة وشهادة.",
+      descriptionEn:
+        "Composer packages, PSR standards and Laravel/Symfony frameworks, PHPUnit testing, static analysis and DI containers, OPcache performance and caching without N+1, job queues, scheduling and fibers, Nginx/PHP-FPM/Docker deployment with CI/CD and monitoring, and the 100-point capstone with certificate.",
+      lessonSlugs: phpUnit3Lessons.map((l) => l.slug),
     },
   ],
 };
