@@ -187,7 +187,8 @@ export const courseCatalogMap: CourseDomain[] = [
         code: "Go",
         titleAr: "Go",
         titleEn: "Go",
-        status: "planned",
+        status: "available",
+        href: "/courses/go",
       },
       {
         slug: "rust",

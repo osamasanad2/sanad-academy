@@ -52,6 +52,9 @@ import { cppUnit3Lessons } from "@/data/courses/cpp/unit-3-production-capstone";
 import { csharpUnit1Lessons } from "@/data/courses/csharp/unit-1-foundations";
 import { csharpUnit2Lessons } from "@/data/courses/csharp/unit-2-oop-linq-async";
 import { csharpUnit3Lessons } from "@/data/courses/csharp/unit-3-production-capstone";
+import { goUnit1Lessons } from "@/data/courses/go/unit-1-foundations";
+import { goUnit2Lessons } from "@/data/courses/go/unit-2-interfaces-concurrency";
+import { goUnit3Lessons } from "@/data/courses/go/unit-3-production-capstone";
 
 export type { Course, CourseLesson };
 
@@ -644,5 +647,40 @@ export const courseCatalog: Course[] = [
       ...csharpUnit2Lessons,
       ...csharpUnit3Lessons,
     ],
+  },
+  {
+    slug: "go",
+    code: "Go",
+    playgroundMode: "readonly",
+    languageLabel: "Go 1.23+",
+    titleAr: "Go: من النموذج الذهني إلى خدمات سحابية إنتاجية",
+    titleEn: "Go: From the Mental Model to Production Cloud Services",
+    descriptionAr:
+      "مسار جامعي في Go الحديثة (1.23+) من النموذج الذهني إلى الإنتاج: بساطة متعمدة وثنائي تنفيذي واحد وجمع قمامة، سلسلة أدوات ووحدات، أنواع وقيم صفرية، تحكم ودوال وشرائح وخرائط، ثم تراكيب ومؤشرات وواجهات ضمنية وأخطاء مغلفة وعموميات وتزامن بـgoroutines وقنوات وسياق إلغاء وتجميعات عمال، وصولًا إلى خوادم HTTP حديثة وبيانات JSON وقواعد واختبار وضبابي وأداء وتنميط ومراقبة وأمان ونشر بحاويات وCI ومشروع ختامي لخدمة API إنتاجية بمعايير قابلة للقياس وسلّم 100 نقطة. موقعه في المسار الموجّه: مجال لغات البرمجة بعد C# و.NET، ومسارات الخلفيات والأنظمة السحابية وأدوات DevOps، مع مقارنة صادقة بـJava وC# وRust.",
+    descriptionEn:
+      "A university-level track in modern Go (1.23+) from the mental model to production: deliberate simplicity, a single binary, and garbage collection, toolchain and modules, types and zero values, control flow, functions, slices and maps, then structs and pointers, implicit interfaces, wrapped errors, generics, and concurrency with goroutines, channels, cancellation context, and worker pools, through to modern HTTP servers, JSON data and databases, testing and fuzzing, performance and profiling, observability and security, container and CI deployment, and a production API capstone with measurable acceptance criteria and a 100-point rubric. Guided-path placement: the programming-languages domain after C# and .NET, serving backend, cloud systems, and DevOps tool paths, with an honest comparison to Java, C#, and Rust.",
+    levelAr: "متوسط إلى متقدم",
+    levelEn: "Intermediate to advanced",
+    roadmapAr: [
+      "النموذج الذهني: بساطة متعمدة وثنائي واحد وجمع قمامة وواجهات ضمنية",
+      "سلسلة الأدوات والوحدات والأنواع والقيم الصفرية والتحكم والدوال",
+      "الشرائح والخرائط ومشروع محلل سجلات سطر أوامر",
+      "التراكيب والمؤشرات والواجهات والأخطاء المغلفة والعموميات",
+      "التزامن: goroutines وقنوات وسياق إلغاء وتجميعات عمال ومشروع فاحص متزامن",
+      "خوادم HTTP وبيانات JSON وقواعد واختبار وأداء وتنميط",
+      "مراقبة وأمان ونشر بحاويات وCI وإصدارات دلالية",
+      "المشروع الختامي: خدمة API إنتاجية بسلّم تقييم 100 نقطة",
+    ],
+    roadmapEn: [
+      "The mental model: deliberate simplicity, single binary, garbage collection, implicit interfaces",
+      "Toolchain, modules, types, zero values, control flow, and functions",
+      "Slices, maps, and the command-line log analyzer project",
+      "Structs, pointers, interfaces, wrapped errors, and generics",
+      "Concurrency: goroutines, channels, cancellation context, worker pools, and the concurrent checker project",
+      "HTTP servers, JSON data and databases, testing, performance, and profiling",
+      "Observability, security, container and CI deployment, and semantic releases",
+      "Capstone: a production API service with a 100-point rubric",
+    ],
+    lessons: [...goUnit1Lessons, ...goUnit2Lessons, ...goUnit3Lessons],
   },
 ];

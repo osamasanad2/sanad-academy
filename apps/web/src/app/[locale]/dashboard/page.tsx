@@ -33,6 +33,7 @@ export default async function DashboardPage() {
     "git-github",
     "cpp",
     "csharp",
+    "go",
   ] as const;
   const courses: DashboardCourseSummary[] = coreSlugs.map((slug) => {
     const modules = getCourseModules(slug);

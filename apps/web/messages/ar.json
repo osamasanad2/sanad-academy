@@ -40,6 +40,7 @@
     "gitGithubCourseDescription": "التحكم بالإصدارات والعمل الجماعي: تفرع وطلبات سحب وCI وأمن ومشروع فريق.",
     "cppCourseDescription": "C++ الحديثة: ملكية وSTL وأداء وتزامن ومشروع أنظمة إنتاجي.",
     "csharpCourseDescription": "C# و.NET: LINQ وasync وASP.NET Core وEF Core وخدمة إنتاجية.",
+    "goCourseDescription": "Go: تزامن وقنوات وسياق وخوادم HTTP وخدمات سحابية إنتاجية.",
     "challenges": "التحديات",
     "learn": "التعلم",
     "lab": "مختبر الكود",
