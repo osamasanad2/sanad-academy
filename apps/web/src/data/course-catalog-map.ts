@@ -195,7 +195,8 @@ export const courseCatalogMap: CourseDomain[] = [
         code: "Rust",
         titleAr: "Rust",
         titleEn: "Rust",
-        status: "planned",
+        status: "available",
+        href: "/courses/rust",
       },
       {
         slug: "php",
