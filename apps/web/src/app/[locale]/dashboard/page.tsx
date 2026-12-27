@@ -37,6 +37,7 @@ export default async function DashboardPage() {
     "rust",
     "tauri",
     "php",
+    "laravel",
   ] as const;
   const courses: DashboardCourseSummary[] = coreSlugs.map((slug) => {
     const modules = getCourseModules(slug);

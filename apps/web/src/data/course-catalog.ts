@@ -64,6 +64,9 @@ import { tauriUnit3Lessons } from "@/data/courses/tauri/unit-3-production-capsto
 import { phpUnit1Lessons } from "@/data/courses/php/unit-1-foundations";
 import { phpUnit2Lessons } from "@/data/courses/php/unit-2-web-data-security";
 import { phpUnit3Lessons } from "@/data/courses/php/unit-3-production-capstone";
+import { laravelUnit1Lessons } from "@/data/courses/laravel/unit-1-foundations";
+import { laravelUnit2Lessons } from "@/data/courses/laravel/unit-2-auth-api-async";
+import { laravelUnit3Lessons } from "@/data/courses/laravel/unit-3-production-capstone";
 
 export type { Course, CourseLesson };
 
@@ -801,5 +804,45 @@ export const courseCatalog: Course[] = [
       "Production capstone with a 100-point rubric and certificate",
     ],
     lessons: [...phpUnit1Lessons, ...phpUnit2Lessons, ...phpUnit3Lessons],
+  },
+  {
+    slug: "laravel",
+    code: "Laravel",
+    playgroundMode: "readonly",
+    languageLabel: "Laravel 11/12",
+    titleAr: "Laravel: من أساسيات الإطار إلى منصة ويب وAPI إنتاجية آمنة",
+    titleEn:
+      "Laravel: From Framework Foundations to a Secure Production Web and API Platform",
+    descriptionAr:
+      "مسار جامعي في Laravel 11/12 الحديث بعد كورس PHP كمتطلب سابق صريح، أُضيف كورسًا جديدًا بقرار Dam في مجال تطوير الويب والتطبيقات: نموذج ذهني وبنية نحيفة وArtisan، توجيه ومتحكمات موارد وربط نماذج، قوالب Blade ومكونات وVite، هجرات وEloquent وعلاقات وتحميل مسبق بلا N+1، تحقق وطلبات نموذج عربية، ومشروع مدونة، ثم مصادقة Breeze/Fortify وتأكيد بريد، وسطاء وسياسات ملكية وبوابات، واجهات API بـSanctum وموارد وعقود JSON، طوابير مهام وأحداث وإشعارات، كاش وجدولة وتحديد معدل، تخزين ورفع وسائط وروابط مؤقتة، ومشروع منصة محتوى، وصولًا إلى اختبار Pest/PHPUnit، لمحة Livewire/Inertia، حاوية خدمات ومعمارية، أداء وOctane، أمان عميق CSRF/XSS وحقن وتشفير، نشر CI/CD ومراقبة ونسخ وتراجع، ومشروع ختامي إنتاجي بروبرك 100 نقطة وبوابات وحدات 60% وشهادة.",
+    descriptionEn:
+      "A university-level track in modern Laravel 11/12 after the PHP course as an explicit prerequisite, added as a new course by Dam's decision in the web and application development domain: mental model, slim structure and Artisan, routing, resource controllers and model binding, Blade templates, components and Vite, migrations, Eloquent, relations and eager loading without N+1, Arabic validation and form requests, and a blog project, then Breeze/Fortify authentication and email verification, middleware, ownership policies and gates, Sanctum APIs with resources and JSON contracts, job queues, events and notifications, caching, scheduling and rate limiting, storage, media uploads and temporary URLs, and a content-platform project, through to Pest/PHPUnit testing, a Livewire/Inertia overview, service container and architecture, performance and Octane, deep CSRF/XSS/injection/encryption security, CI/CD deployment with monitoring, backups and rollback, and a production capstone with a 100-point rubric, 60% unit gates, and a certificate.",
+    levelAr: "مبتدئ إلى متقدم",
+    levelEn: "Beginner to advanced",
+    roadmapAr: [
+      "النموذج الذهني وبنية نحيفة وArtisan بعد PHP",
+      "توجيه وBlade وهجرات وEloquent وعلاقات وتحقق",
+      "مشروع مدونة CRUD بلا N+1 وتحقق عربي",
+      "مصادقة وسياسات وSanctum وطوابير وكاش وتخزين",
+      "مشروع منصة محتوى ويب وAPI بقانون صلاحيات واحد",
+      "اختبار Pest وLivewire/Inertia وحاوية وأداء Octane",
+      "أمان عميق ونشر CI/CD ومراقبة ونسخ وتراجع",
+      "المشروع الختامي الإنتاجي بروبرك 100 نقطة وشهادة",
+    ],
+    roadmapEn: [
+      "Mental model, slim structure, and Artisan after PHP",
+      "Routing, Blade, migrations, Eloquent, relations, validation",
+      "CRUD blog project without N+1, Arabic validation",
+      "Auth, policies, Sanctum, queues, cache, storage",
+      "Web and API content platform, one permission law",
+      "Pest testing, Livewire/Inertia, container, Octane performance",
+      "Deep security, CI/CD deployment, monitoring, backups, rollback",
+      "Production capstone with a 100-point rubric and certificate",
+    ],
+    lessons: [
+      ...laravelUnit1Lessons,
+      ...laravelUnit2Lessons,
+      ...laravelUnit3Lessons,
+    ],
   },
 ];
