@@ -1,13 +1,13 @@
 # تتبّع اكتمال الكورسات — Course Completion Tracker
 
-> آخر تحديث: 2026-12-27 — Laravel اكتمل وأصبح متاحًا (21 درسًا، 84 اختبارًا، بوابات وحدات 60%، داشبورد وNavbar) كورسًا جديدًا أُضيف بقرار Dam في مجال تطوير الويب والتطبيقات بعد PHP ومتطلبه السابق PHP، فأصبح الكتالوج 73 كورسًا ومجال الويب 16/16 — الكورس التالي في ترتيب الكتالوج: computer-science-foundations (مدخل إلى علوم الحاسوب). كما أُضيفت بنية تضمين فيديوهات الدروس (خريطة YouTube ID + مشغّل) ودروس HTML 1–7 مضمّنة.
+> آخر تحديث: 2026-12-27 — أساسيات الشبكات (networking-fundamentals) اكتملت وأصبحت متاحة (21 درسًا، 84 اختبارًا متوازنًا، بوابات وحدات 60%، داشبورد وNavbar) أول كورسات مجال الأمن السيبراني والشبكات، مقدمة بقرار Dam بعد PHP/Laravel. **ترتيب Dam الجديد للاستئناف: (1) إكمال الشبكات والأمن السيبراني (Linux ثم مدخل الأمن السيبراني ثم أمن الويب ثم المختبرات الأخلاقية ثم SOC ثم التشفير ثم أمن السحابة)، (2) ثم الذكاء الاصطناعي والبيانات بالتوازي، (3) ثم بقية الكتالوج (علوم الحاسوب والرياضيات، السحابة وDevOps، هندسة البرمجيات والاختبار).** الكورس التالي: linux (Linux وسطر الأوامر).
 > هذا الملف هو نقطة الاستئناف لخط تعبئة جميع كورسات الموقع: حدّثه بعد كل وحدة/كورس، وابدأ دائمًا من أول كورس غير مكتمل بترتيب الكتالوج.
 
-**التقدم: 23 متاحًا من 73 كورسًا في خريطة الكتالوج** (50 مخططًا متبقيًا).
+**التقدم: 24 متاحًا من 73 كورسًا في خريطة الكتالوج** (49 مخططًا متبقيًا).
 
 ## كيف نكمل (How to continue)
 
-1. **الترتيب**: ترتيب الكتالوج في `apps/web/src/data/course-catalog-map.ts` مجالًا بعد مجال. أُضيف `laravel` كورسًا جديدًا بقرار Dam في مجال الويب بعد PHP ومتطلبه السابق PHP، والكورس التالي في ترتيب الكتالوج هو `computer-science-foundations` (مدخل إلى علوم الحاسوب)، وهكذا حتى آخر كورس في هندسة البرمجيات.
+1. **الترتيب (قرار Dam الجديد 2026-12-27)**: الشبكات والأمن السيبراني مقدمة بعد PHP/Laravel — اكتملت أساسيات الشبكات، ويُكمل مجال الأمن السيبراني والشبكات بترتيب الكتالوج (`linux` ثم `cybersecurity-foundations` ثم `web-security` ثم `ethical-security-labs` ثم `soc-incident-response` ثم `cryptography` ثم `cloud-security`)، ثم الذكاء الاصطناعي والبيانات بالتوازي، ثم بقية الكتالوج (علوم الحاسوب والرياضيات، الحوسبة السحابية وDevOps، هندسة البرمجيات والاختبار). الكورس التالي: `linux`.
 2. **نمط الكورس**: 3 وحدات × 7 دروس = 21 درسًا، 28 اختبارًا لكل وحدة (4 لكل درس)، دروس ثنائية اللغة (عربي أولًا بمصطلحات إنجليزية دقيقة + مقابل إنجليزي كامل) بنفس مخطط الدروس الحالي في `apps/web/src/data/courses/<course>/`.
 3. **معيار الجودة (تعليمات Dam)**: المحتوى مثل الكورسات السابقة وأفضل — 5 أهداف تعلم، جدول إرشاد لاتخاذ القرار، 3 أخطاء شائعة، تمرينان بحلول كاملة، خلاصات ومصطلحات، مثال قابل للتشغيل، وأسئلة اختبار سيناريو/تطبيق/تشخيص لا حفظ. لا تخفض الجودة للسرعة.
 4. **الدمج عند اكتمال الكورس**: كتالوج (`course-catalog.ts`: الدروس = الوحدات الثلاث، إزالة «قريبًا»)، حالة الخريطة `available` + `href`، ثلاث وحدات ببوابة اجتياز 60% في `course-modules.ts`، لوحة التحكم، شريط التنقل + نصوص i18n (عربي/إنجليزي)، تحديث أعداد README، وتحديث هذا المتتبّع.
@@ -84,18 +84,18 @@
 | ⏳ مخطط (planned) | ذكاء الأعمال (Business intelligence)                                | `business-intelligence`       |
 | ⏳ مخطط (planned) | MLOps ونشر نماذج تعلم الآلة (MLOps and machine learning deployment) | `mlops`                       |
 
-## الأمن السيبراني والشبكات — Cybersecurity and networking (0/8)
+## الأمن السيبراني والشبكات — Cybersecurity and networking (1/8)
 
-| الحالة            | الكورس                                                                      | Slug                        |
-| ----------------- | --------------------------------------------------------------------------- | --------------------------- |
-| ⏳ مخطط (planned) | أساسيات الشبكات (Networking fundamentals)                                   | `networking-fundamentals`   |
-| ⏳ مخطط (planned) | Linux وسطر الأوامر (Linux and the command line)                             | `linux`                     |
-| ⏳ مخطط (planned) | مدخل إلى الأمن السيبراني (Introduction to cybersecurity)                    | `cybersecurity-foundations` |
-| ⏳ مخطط (planned) | أمن تطبيقات الويب (Web application security)                                | `web-security`              |
-| ⏳ مخطط (planned) | مختبرات الأمن الأخلاقي (Ethical security labs)                              | `ethical-security-labs`     |
-| ⏳ مخطط (planned) | مراقبة الأمن والاستجابة للحوادث (Security operations and incident response) | `soc-incident-response`     |
-| ⏳ مخطط (planned) | مبادئ التشفير (Cryptography fundamentals)                                   | `cryptography`              |
-| ⏳ مخطط (planned) | أمن الحوسبة السحابية (Cloud security)                                       | `cloud-security`            |
+| الحالة              | الكورس                                                                      | Slug                        |
+| ------------------- | --------------------------------------------------------------------------- | --------------------------- |
+| ✅ متاح (available) | أساسيات الشبكات (Networking fundamentals)                                   | `networking-fundamentals`   |
+| ⏳ مخطط (planned)   | Linux وسطر الأوامر (Linux and the command line)                             | `linux`                     |
+| ⏳ مخطط (planned)   | مدخل إلى الأمن السيبراني (Introduction to cybersecurity)                    | `cybersecurity-foundations` |
+| ⏳ مخطط (planned)   | أمن تطبيقات الويب (Web application security)                                | `web-security`              |
+| ⏳ مخطط (planned)   | مختبرات الأمن الأخلاقي (Ethical security labs)                              | `ethical-security-labs`     |
+| ⏳ مخطط (planned)   | مراقبة الأمن والاستجابة للحوادث (Security operations and incident response) | `soc-incident-response`     |
+| ⏳ مخطط (planned)   | مبادئ التشفير (Cryptography fundamentals)                                   | `cryptography`              |
+| ⏳ مخطط (planned)   | أمن الحوسبة السحابية (Cloud security)                                       | `cloud-security`            |
 
 ## الحوسبة السحابية وDevOps — Cloud computing and DevOps (0/9)
 

@@ -45,6 +45,7 @@
     "tauriCourseDescription": "Tauri 2: lightweight, secure desktop and mobile apps with a Rust core and web UI.",
     "phpCourseDescription": "Modern PHP 8.3+: strict types, safe PDO, authentication, frameworks, and production deployment.",
     "laravelCourseDescription": "Laravel 11/12: Eloquent, authentication, Sanctum, queues, testing, and production deployment.",
+    "networkingCourseDescription": "Networking fundamentals: addressing, subnetting, protocols, diagnosis, Wi-Fi, VPN, IPv6, and cloud.",
     "challenges": "Challenges",
     "learn": "Learn",
     "lab": "Code lab",

@@ -67,6 +67,9 @@ import { phpUnit3Lessons } from "@/data/courses/php/unit-3-production-capstone";
 import { laravelUnit1Lessons } from "@/data/courses/laravel/unit-1-foundations";
 import { laravelUnit2Lessons } from "@/data/courses/laravel/unit-2-auth-api-async";
 import { laravelUnit3Lessons } from "@/data/courses/laravel/unit-3-production-capstone";
+import { networkingUnit1Lessons } from "@/data/courses/networking-fundamentals/unit-1-foundations";
+import { networkingUnit2Lessons } from "@/data/courses/networking-fundamentals/unit-2-protocols-services";
+import { networkingUnit3Lessons } from "@/data/courses/networking-fundamentals/unit-3-operations-capstone";
 
 export type { Course, CourseLesson };
 
@@ -843,6 +846,46 @@ export const courseCatalog: Course[] = [
       ...laravelUnit1Lessons,
       ...laravelUnit2Lessons,
       ...laravelUnit3Lessons,
+    ],
+  },
+  {
+    slug: "networking-fundamentals",
+    code: "NET",
+    playgroundMode: "readonly",
+    languageLabel: "Networking",
+    titleAr: "أساسيات الشبكات: من رحلة حزمة واحدة إلى مختبر شبكة متكامل",
+    titleEn:
+      "Networking Fundamentals: From One Packet's Journey to an Integrated Network Lab",
+    descriptionAr:
+      "مسار جامعي في أساسيات الشبكات قُدّم بقرار Dam بعد PHP وLaravel ليفتتح مجال الأمن السيبراني والشبكات: نموذج ذهني ورحلة حزمة، طبقات OSI وTCP/IP والتغليف، Ethernet وعناوين MAC وبروتوكول ARP، عنونة IPv4 والثنائي والخاص والعام، تقسيم فرعي Subnetting وCIDR بحسابات يدوية متحقق منها، VLSM وتخطيط عنونة موثق، ومشروع تصميم شبكة مكتب، ثم TCP وUDP والمنافذ والمقابس، DNS بعمق بسجلاته وTTL، DHCP برقصة DORA وإيجاراته، HTTP وHTTPS وTLS وشهاداته، توجيه وتبديل وVLAN، NAT وPAT وإعادة توجيه منافذ بوعي أمني، ومشروع مختبر خدمات وتشخيص أعطال، وصولًا إلى Wi-Fi بنطاقاته وقنواته وأمنه، VPN وأنفاقه وحدود ثقته، IPv6 وSLAAC وNDP، أدوات تشخيص ping وtraceroute وdig وss بمنهج طبقات، Wireshark وتحليل حزم بأخلاقياته، شبكات سحابية VPC ومجموعات أمن وموازنات وCDN، ومشروع ختامي متكامل بروبرك 100 نقطة وبوابات وحدات 60% وشهادة.",
+    descriptionEn:
+      "A university-level track in networking fundamentals, brought forward by Dam's decision after PHP and Laravel to open the cybersecurity and networking domain: mental model and packet journey, OSI and TCP/IP layers with encapsulation, Ethernet, MAC addresses and ARP, IPv4 addressing with binary and private/public ranges, subnetting and CIDR with verified hand calculations, VLSM and documented address planning, and an office network design project, then TCP, UDP, ports and sockets, DNS in depth with records and TTL, DHCP with its DORA dance and leases, HTTP, HTTPS, TLS and certificates, routing, switching and VLANs, NAT, PAT and security-aware port forwarding, and a services lab with fault diagnosis, through to Wi-Fi bands, channels and security, VPN tunnels and trust limits, IPv6 with SLAAC and NDP, diagnostic tools ping, traceroute, dig and ss by layer method, Wireshark packet analysis with its ethics, cloud networking with VPC, security groups, load balancers and CDN, and an integrated capstone with a 100-point rubric, 60% unit gates, and a certificate.",
+    levelAr: "مبتدئ إلى متقدم",
+    levelEn: "Beginner to advanced",
+    roadmapAr: [
+      "رحلة حزمة وطبقات OSI وEthernet وARP",
+      "عنونة IPv4 وتقسيم فرعي وVLSM موثق",
+      "مشروع تصميم شبكة مكتب بفصل وظيفي وسياسات",
+      "TCP وUDP وDNS وDHCP وHTTP وTLS",
+      "توجيه وVLAN وNAT ومختبر خدمات وتشخيص",
+      "Wi-Fi وVPN وIPv6 بلا NAT",
+      "تشخيص بمنهج طبقات وWireshark وشبكات سحابية",
+      "المشروع الختامي المتكامل بروبرك 100 نقطة وشهادة",
+    ],
+    roadmapEn: [
+      "Packet journey, OSI layers, Ethernet and ARP",
+      "IPv4 addressing, subnetting, and documented VLSM",
+      "Office network design project with functional separation and policy",
+      "TCP, UDP, DNS, DHCP, HTTP and TLS",
+      "Routing, VLANs, NAT, services lab and diagnosis",
+      "Wi-Fi, VPN, and IPv6 without NAT",
+      "Layer-method diagnosis, Wireshark, and cloud networking",
+      "Integrated capstone with a 100-point rubric and certificate",
+    ],
+    lessons: [
+      ...networkingUnit1Lessons,
+      ...networkingUnit2Lessons,
+      ...networkingUnit3Lessons,
     ],
   },
 ];
