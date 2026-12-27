@@ -449,9 +449,11 @@ export const courseCatalogMap: CourseDomain[] = [
       {
         slug: "linux",
         code: "Linux",
-        titleAr: "Linux وسطر الأوامر",
-        titleEn: "Linux and the command line",
-        status: "planned",
+        titleAr: "Linux وسطر الأوامر: من توزيعة أولى إلى خادم إنتاجي محصن",
+        titleEn:
+          "Linux and the command line: from first distribution to hardened production server",
+        status: "available",
+        href: "/courses/linux",
       },
       {
         slug: "cybersecurity-foundations",

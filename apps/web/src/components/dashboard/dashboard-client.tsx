@@ -144,6 +144,7 @@ function DashboardStatsAndCertificates({
   const networkingProgress = useCourseProgress(
     courses[23]?.slug ?? "networking-fundamentals",
   );
+  const linuxProgress = useCourseProgress(courses[24]?.slug ?? "linux");
   const progressList = [
     htmlProgress,
     cssProgress,
@@ -169,6 +170,7 @@ function DashboardStatsAndCertificates({
     phpProgress,
     laravelProgress,
     networkingProgress,
+    linuxProgress,
   ];
 
   let completedLessons = 0;

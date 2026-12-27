@@ -161,6 +161,11 @@ export function Navbar() {
       label: "Networking",
       description: t("networkingCourseDescription"),
     },
+    {
+      href: "/courses/linux",
+      label: "Linux",
+      description: t("linuxCourseDescription"),
+    },
   ];
 
   // Hash targets match domain slugs in data/course-catalog-map.ts.
