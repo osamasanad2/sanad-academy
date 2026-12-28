@@ -10,7 +10,7 @@ export const cybersecurityUnit2Part2Lessons: CourseLesson[] = [
       "الثغرات لا تنتهي؛ إدارتها دورة: جرد أصول، مسح واكتشاف، تقييم خطورة بسياقك لا برقم وحده، تصحيح أو تخفيف بمواعيد، وتحقق وإعادة مسح. CVE يسمي الثغرة وCVSS يقدر خطورتها وKEV يخبرك ما يستغل فعلًا — بثلاثتها ترتب عملك بدل مطاردة كل تنبيه.",
     summaryEn:
       "Vulnerabilities never end; managing them is a cycle: asset inventory, scanning and discovery, severity judged in your context not by number alone, patching or mitigation on deadlines, verification and rescanning. CVE names the flaw, CVSS estimates severity, and KEV tells what is actually exploited—together they order your work instead of chasing every alert.",
-    duration: "65 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
     prerequisitesAr: [
       "الدروس السابقة: سطح هجوم وتحديث نقاط نهاية.",
@@ -470,7 +470,7 @@ CVE-B internal tool CVSS 9.8 `,
       "البيانات هي الغنيمة والمسؤولية: صنّفها بحساسيتها، قلّل جمعها، شفّرها راحة وحركة، وانسخها بقاعدة 3-2-1 مع عزل واختبار استعادة، واحترم خصوصية أصحابها بحقوق وصول وحذف. النسخ الجيد يحول فدية وكارثة وحذفًا خاطئًا من نهاية إلى إزعاج مؤقت.",
     summaryEn:
       "Data is both prize and responsibility: classify by sensitivity, collect less, encrypt at rest and in transit, back up by the 3-2-1 rule with isolation and tested restores, and respect owners' privacy with access and deletion rights. Good backup turns ransomware, disaster, and accidental deletion from an ending into a temporary annoyance.",
-    duration: "65 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.cisa.gov/stopransomware",
     prerequisitesAr: [
       "دروس الفدية والتشفير وتصنيف الأصول السابقة.",
@@ -919,7 +919,7 @@ contract.pdf -> named: legal@ | ok, expires 30d`,
       "ما لا تراه لا توقفه: سجلات دخول وصلاحيات وشبكة وتطبيقات تجمع مركزيًا وتراقب بتنبيهات ذات معنى، وSIEM يربط الأحداث، وخط أساس طبيعي يكشف الشاذ. الكشف المبكر يحول اختراقًا كاملًا إلى حادثة محصورة، والسجلات المحمية من العبث ذاكرة الحقيقة وقت التحقيق.",
     summaryEn:
       "What you cannot see you cannot stop: login, permission, network, and application logs collected centrally and monitored with meaningful alerts, a SIEM correlating events, and a normal baseline revealing anomalies. Early detection turns a full breach into a contained incident, and tamper-protected logs are truth's memory during investigation.",
-    duration: "65 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.nist.gov/cybersecurity",
     prerequisitesAr: [
       "دروس سلسلة الهجوم وATT&CK والاستجابة الأولى.",

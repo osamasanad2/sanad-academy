@@ -11,7 +11,7 @@ export const cssUnit2Part2: CourseLesson[] = [
       "فهم فلسفة CSS في منع فقدان البيانات (`visible`)، الفرق الهندسي الحاسم بين `overflow: hidden` و`overflow: clip` وتأثيرهما على `position: sticky`، سياق التنسيق الكتلي (`BFC` و`display: flow-root`)، التفاف الكلمات الطويلة والقص النصي، وتثبيت حافة التمرير (`scrollbar-gutter`) ومنع سلسلة التمرير (`overscroll-behavior`).",
     summaryEn:
       "Understand CSS's data-loss prevention default (`visible`), the crucial difference between `overflow: hidden` and `overflow: clip` for `position: sticky`, Block Formatting Contexts (`display: flow-root`), text wrapping/clamping, `scrollbar-gutter`, and `overscroll-behavior`.",
-    duration: "32 دقيقة",
+    duration: "75 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Overflow",
     prerequisitesAr: [
@@ -194,6 +194,7 @@ export const cssUnit2Part2: CourseLesson[] = [
 .float-container {
   display: flow-root;
 }`,
+          expectedOutput: "قائمة جانبية بارتفاع أقصى 18rem تمرّر داخليًا دون تسريب للصفحة،\nومكان شريط التمرير محجوز فلا يقفز المحتوى",
           explanation: {
             ar: "ثلاث خصائص حديثة تحل مشكلات حقيقية في الإنتاج: `overscroll-behavior: contain`، و`overflow-x: clip` للحفاظ على `sticky`، و`display: flow-root` بدل `overflow: hidden`.",
             en: "Three modern production fixes: `overscroll-behavior: contain`, `overflow-x: clip` preserving `sticky`, and `display: flow-root` replacing `overflow: hidden` hacks.",
@@ -473,7 +474,7 @@ export const cssUnit2Part2: CourseLesson[] = [
       "فهم طبيعة العناصر الاستبدالية (`<img>`, `<video>`, `<iframe>`) وحل فراغ خط الأساس السفلي، إتقان `object-fit` و`object-position`، تنسيق عناصر النماذج عبر `font: inherit` و`accent-color` و`color-scheme` و`:user-invalid`، ومحاذير `appearance: none` والأمان على الخادم.",
     summaryEn:
       "Master replaced elements (`<img>`, `<video>`, `<iframe>`), fixing the inline baseline gap, `object-fit`/`object-position`, safe form styling (`font: inherit`, `accent-color`, `color-scheme`, `:user-invalid`), `appearance: none` accessibility pitfalls, and server-side validation boundaries.",
-    duration: "34 دقيقة",
+    duration: "75 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Images_media_forms",
     prerequisitesAr: [
@@ -559,6 +560,7 @@ input:user-invalid {
 input:user-valid {
   border-color: #15803d;
 }`,
+          expectedOutput: "حقول بخط الصفحة نفسه، checkbox/radio بلون #1d4ed8\nحقل خاطئ بعد التفاعل ← حد #dc2626 وخلفية #fef2f2\nحقل صحيح بعد التفاعل ← حد #15803d",
           explanation: {
             ar: "نجمع إعادة ضبط نظيفة للوسائط والنماذج مع `accent-color` و`:user-invalid` لتجربة إدخال محترفة دون كسر ضوابط المتصفح الأصلية.",
             en: "Combines a clean media/form baseline with `accent-color` and `:user-invalid` for respectful, accessible form UX.",
@@ -873,7 +875,7 @@ input:user-valid {
       "بناء جداول بيانية واضحة وسريعة القراءة: `border-collapse` مقابل `separate` مع `border-spacing`، خوارزمية `table-layout: fixed`، الأرقام الجدولية `tabular-nums` والمحاذاة المنطقية، الرؤوس الملتصقة `thead th { position: sticky }`، والتجاوب على الهواتف دون تدمير دلالات قارئات الشاشة.",
     summaryEn:
       "Design crisp, scannable data tables: `border-collapse` vs. `separate` + `border-spacing`, deterministic `table-layout: fixed`, `tabular-nums` alignment, sticky headers, and mobile scrolling without breaking screen-reader table semantics.",
-    duration: "30 دقيقة",
+    duration: "70 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Tables",
     prerequisitesAr: [
@@ -961,6 +963,7 @@ input:user-valid {
   text-align: end;
   font-variant-numeric: tabular-nums;
 }`,
+          expectedOutput: "جدول بعرض 100%، رأسه ملتصق بالأعلى أثناء التمرير،\nالأرقام محاذاة للنهاية بأرقام ثابتة العرض (tabular-nums)",
           explanation: {
             ar: "تُبقي `border-collapse: separate; border-spacing: 0;` حدّ الرأس الملتصق ظاهرًا أثناء التمرير، بينما تضمن `tabular-nums` اصطفاف الأرقام بدقة.",
             en: "`border-collapse: separate; border-spacing: 0;` keeps sticky header borders attached while `tabular-nums` aligns numeric columns.",
@@ -1248,7 +1251,7 @@ input:user-valid {
       "استبدال التخمين العشوائي وإضافة `!important` بمنهجية تشخيص علمية من 5 خطوات: قراءة لوحات `Styles` و`Computed` و`Layout` (طبقات Grid/Flex)، رصد CSS غير النشط (`Inactive CSS`)، محاكاة الحالات والوضع الداكن والتباين العالي، وكشف التجاوز الأفقي دون `Reflow` باستخدام `outline`.",
     summaryEn:
       "Replace guesswork and `!important` trial-and-error with a scientific 5-step debugging methodology: reading DevTools `Styles`, `Computed`, and `Layout` overlays, spotting Inactive CSS, forcing states and media features, and diagnosing horizontal overflow via `outline`.",
-    duration: "32 دقيقة",
+    duration: "75 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Debugging_CSS",
     prerequisitesAr: [
@@ -1384,6 +1387,7 @@ input:user-valid {
   position: relative;
   z-index: 20;
 }`,
+          expectedOutput: ".buggy-badge ← width وmargin-top وz-index بلا أي أثر (inline)\n.fixed-badge ← عرض أدنى 10rem وهامش علوي 0.5rem وz-index:20 فعّالة",
           explanation: {
             ar: "تُظهر DevTools (خاصة Firefox وChrome الحديثة) تلميحًا واضحًا لكل خاصية غير نشطة وتخبرك بالخاصية الناقصة لتفعيلها.",
             en: "Modern DevTools dim inactive declarations and show an info tooltip explaining which `display` or `position` property is missing.",

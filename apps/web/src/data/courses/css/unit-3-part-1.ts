@@ -10,7 +10,7 @@ export const cssUnit3Part1: CourseLesson[] = [
       "إتقان أقوى آلية معمارية في CSS الحديثة للسيطرة الكاملة على التتالي: إعلان ترتيب الطبقات مسبقًا، لماذا تفوز الطبقة اللاحقة حتى بأولوية محدد أقل، تفوّق القواعد غير المُطبّقة (`Unlayered`)، عكس الترتيب مع `!important`، استيراد المكتبات داخل طبقات `@import ... layer()`، الطبقات المتداخلة، وكلمة `revert-layer`.",
     summaryEn:
       "Master CSS's most powerful architectural feature for deterministic precedence: upfront layer ordering, why later layers beat higher specificity, unlayered rules outranking layered ones, `!important` layer reversal, `@import ... layer()`, nested layers, and `revert-layer`.",
-    duration: "34 دقيقة",
+    duration: "70 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Cascade_layers",
     prerequisitesAr: [
@@ -70,6 +70,7 @@ export const cssUnit3Part1: CourseLesson[] = [
     background: #1d4ed8;
   }
 }`,
+          expectedOutput: "زر داخل #promo-card وبصنف .bg-brand ← خلفية #1d4ed8\n(طبقة utilities تفوز رغم وزنها الأقل)",
           explanation: {
             ar: "تنتصر `.bg-brand` ذات الوزن `(0, 1, 0)` على `#promo-card .cta-btn` ذات الوزن `(1, 1, 0)` دون `!important` لأن المتصفح يحسم التتالي بترتيب الطبقة قبل النظر إلى `Specificity`.",
             en: "`.bg-brand` `(0, 1, 0)` beats `#promo-card .cta-btn` `(1, 1, 0)` with zero `!important` because layer rank is evaluated before selector specificity.",
@@ -407,7 +408,7 @@ export const cssUnit3Part1: CourseLesson[] = [
       "بناء واجهات عالمية حقيقية تعمل بأناقة تامة في العربية (`RTL`) والإنجليزية (`LTR`) واللغات العمودية دون تكرار ملفات CSS: الفارق بين سمة HTML `dir` وCSS `writing-mode`، الخريطة الكاملة للخصائص المنطقية، وعزل النصوص المختلطة (`unicode-bidi: isolate` و`<bdi>`).",
     summaryEn:
       "Build truly international UIs that adapt natively to Arabic (`RTL`), English (`LTR`), and vertical scripts without duplicate stylesheets: HTML `dir` vs. CSS `writing-mode`, the full physical-to-logical property map, and bidirectional text isolation (`unicode-bidi: isolate` & `<bdi>`).",
-    duration: "34 دقيقة",
+    duration: "70 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Handling_different_text_directions",
     prerequisitesAr: [
@@ -589,6 +590,7 @@ code, .phone-number, .url-text {
 :dir(rtl) .icon-arrow {
   scale: -1 1;
 }`,
+          expectedOutput: "الشيفرة ورقم الهاتف يظهران LTR معزولين داخل النص العربي\nبطاقة تنبيه بحد بداية 4px يتبدل جهته مع الاتجاه تلقائيًا\nأيقونة السهم تنعكس أفقيًا في RTL",
           explanation: {
             ar: 'الفئة الزائفة `:dir(rtl)` تقرأ الاتجاه الحقيقي المحسوب للعنصر (حتى لو ورثه من `<html>` أو حُسب بـ`dir="auto"`)؛ وهو أدق بكثير من `[dir="rtl"]` الذي يطابق السمة المباشرة فقط.',
             en: '`:dir(rtl)` matches the element\'s resolved directionality (including inherited or `dir="auto"` values), making it far more reliable than `[dir="rtl"]`.',
@@ -846,7 +848,7 @@ code, .phone-number, .url-text {
       "كيف تصمّم معمارية CSS قابلة للنمو لسنوات وفِرق متعددة دون تآكل أو تسرّب أنماط: مثلث ITCSS المقلوب، منهجية التسمية BEM، طبقات الرموز التصميمية الثلاث (Primitive → Semantic → Component Tokens)، والمقارنة الهندسية بين CSS Modules وTailwind و`@scope` الأصلي.",
     summaryEn:
       "Architect scalable, maintainable CSS for multi-developer codebases: the ITCSS inverted triangle, BEM naming discipline, 3-tier Design Tokens (Primitive → Semantic → Component), and trade-offs across CSS Modules, Utility-First (Tailwind), and native `@scope`.",
-    duration: "32 دقيقة",
+    duration: "65 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Organizing",
     prerequisitesAr: ["فهم التتالي والأولوية وطبقات `@layer`."],
@@ -1223,7 +1225,7 @@ code, .phone-number, .url-text {
       "هندسة القراءة الاحترافية على الويب: تشريح الخط العربي مقابل اللاتيني وارتفاع السطر المثالي (`1.85` للعربية مقابل `1.6` للاتينية)، تحميل الخطوط بأداء عالٍ (`font-display: swap` و`size-adjust` لمنع CLS)، الخطوط المتغيرة (`Variable Fonts`)، `text-wrap: balance` و`pretty`، وتحقيق معيار الإتاحة `WCAG 1.4.12 Text Spacing`.",
     summaryEn:
       "Engineer legible web typography: Arabic vs. Latin line-height metrics, zero-CLS font loading (`font-display: swap`, `size-adjust`), Variable Fonts, `text-wrap: balance` and `pretty`, crisp underlines, and `WCAG 1.4.12 Text Spacing` compliance.",
-    duration: "34 دقيقة",
+    duration: "65 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Text_styling",
     prerequisitesAr: [
@@ -1307,6 +1309,7 @@ a {
   text-decoration-thickness: 1.5px;
   text-decoration-skip-ink: auto;
 }`,
+          expectedOutput: "نص عربي بخط AcademySans المتغير (100–900)، ارتفاع سطر 1.9\nيظهر النص فورًا بخط بديل ثم يتبدل عند وصول woff2 (swap)",
           explanation: {
             ar: 'تكوين طباعي جامعي يراعي لغة المستند `html[lang="ar"]`، ويمنع كسر الحروف العربية، ويبعد التسطير عن نقاط الحروف، ويحمّل الخطوط بكفاءة.',
             en: "Production bilingual typography tuning Arabic `line-height` and zero `letter-spacing`, balanced headings, clean link underlines, and subsetted variable fonts.",

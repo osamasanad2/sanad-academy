@@ -9,7 +9,7 @@ export const cssUnit2Part1: CourseLesson[] = [
       "فهم الخوارزمية الرياضية الكاملة التي يحسم بها المتصفح تعارضات CSS: الأصل والأهمية (`!important`)، سياق التغليف، طبقات التتالي (`@layer`)، حساب متجه الأولوية (`Specificity`)، ترتيب المصدر، والإرث والكلمات المفتاحية الشاملة الخمس.",
     summaryEn:
       "Master the exact W3C algorithm browsers run to resolve conflicting CSS rules: origin and importance (`!important`), encapsulation context, cascade layers, specificity tuple math, source order, inheritance, and all five CSS-wide keywords.",
-    duration: "38 دقيقة",
+    duration: "85 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Handling_conflicts",
     prerequisitesAr: [
@@ -184,6 +184,7 @@ export const cssUnit2Part1: CourseLesson[] = [
 :is(.btn-secondary, #hero-cta) {
   background: #0f766e;
 }`,
+          expectedOutput: "زر عادي ← خلفية #e2e8f0 ونص #0f172a\n.btn-primary ← خلفية #1d4ed8 ونص أبيض (يفوز على :where)\n#hero-cta ← خلفية #0f766e",
           explanation: {
             ar: "استخدم `:where()` لتغليف أنماط المكوّن الافتراضية بحيث يستطيع المستهلك تجاوزها بفئة بسيطة واحدة دون اللجوء إلى `!important` أو تضخيم المحددات.",
             en: "Wrap default component rules in `:where()` so consumers can override them with a single class instead of escalating selectors or reaching for `!important`.",
@@ -542,7 +543,7 @@ export const cssUnit2Part1: CourseLesson[] = [
       "فهم البكسل المرجعي في CSS، الفارق الرياضي بين `em` و`rem` و`ch` و`lh`، حل قفز شريط المتصفح عبر `svh`/`lvh`/`dvh`، قواعد النسبة المئوية، والانتقال إلى الفضاء اللوني الإدراكي `oklch()` ودالة `color-mix()`.",
     summaryEn:
       "Understand the CSS reference pixel, `em` compounding vs. `rem`/`ch`/`lh`, mobile viewport units (`svh`/`lvh`/`dvh`), percentage resolution contexts, perceptually uniform `oklch()` colors, and `color-mix()`.",
-    duration: "36 دقيقة",
+    duration: "80 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Values_and_units",
     prerequisitesAr: [
@@ -705,6 +706,7 @@ export const cssUnit2Part1: CourseLesson[] = [
   line-height: 1.65;                 /* بلا وحدة: يُحسب لكل ابن حسب خطه */
   max-inline-size: 65ch;             /* طول سطر قرائي مثالي */
 }`,
+          expectedOutput: "--brand = oklch(48% 0.21 262)\n--brand-hover = أغمق بنسبة 15% | --brand-soft = 12% لون + أبيض\nنص المقال: خط 1rem، سطر 1.65، عرض أقصى 65ch",
           explanation: {
             ar: "نجمع بين Fallback صريح بـHex ثم `oklch()` و`color-mix()`، مع `line-height` بلا وحدة و`max-inline-size: 65ch` لراحة القراءة.",
             en: "Combines a Hex fallback with `oklch()` and `color-mix()`, plus unitless `line-height` and `65ch` measure for optimal legibility.",
@@ -965,7 +967,7 @@ export const cssUnit2Part1: CourseLesson[] = [
       "الانتقال من الأبعاد الصلبة الهشة إلى التخطيط الجوهري المرن: كلمات `min-content` و`max-content` و`fit-content()`، الخصائص المنطقية `inline-size`/`block-size`، دوال `min()`/`max()`/`clamp()` الآمنة للتكبير، `aspect-ratio`، وحل مشكلة `min-inline-size: 0` في Flex وGrid.",
     summaryEn:
       "Move from fragile fixed dimensions to intrinsic, fluid sizing: `min-content`, `max-content`, `fit-content()`, logical `inline-size`/`block-size`, zoom-safe `min()`/`max()`/`clamp()`, `aspect-ratio`, and the `min-inline-size: 0` Flex/Grid overflow fix.",
-    duration: "34 دقيقة",
+    duration: "75 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Sizing",
     prerequisitesAr: [
@@ -1088,6 +1090,7 @@ export const cssUnit2Part1: CourseLesson[] = [
   inline-size: calc(100% - 2rem); /* صحيح */
   /* calc(100%-2rem) ← خطأ نحوي يُهمل بالكامل! */
 }`,
+          expectedOutput: "حاوية بعرض min(100%-2rem, 70rem) متمركزة\nعنوان بخط clamp: بين 1.35rem و2.6rem حسب عرض الشاشة",
           explanation: {
             ar: "لاحِظ اشتراط المسافة حول علامتي `+` و`-` داخل `calc()` و`min()` و`clamp()` لأن `-2rem` بلا مسافة تُفسّر كقيمة سالبة واحدة.",
             en: "Always include spaces around `+` and `-` in `calc()`, `min()`, and `clamp()`; without spaces, `-2rem` parses as a negative token rather than subtraction.",
@@ -1385,7 +1388,7 @@ export const cssUnit2Part1: CourseLesson[] = [
       "ترتيب تكديس الخلفيات المتعددة، `background-size` (`cover` مقابل `contain`)، التدرجات الخطية والشعاعية والمخروطية (`linear`/`radial`/`conic-gradient`) في فضاء `oklch`، الحدود المنطقية لـRTL، والفرق الجوهري بين `border` و`outline` و`box-shadow` في التخطيط ووضع التباين العالي.",
     summaryEn:
       "Master multi-layer background stacking, `cover` vs. `contain`, `linear`/`radial`/`conic` gradients in `oklch`, logical RTL borders, and the critical layout and High Contrast Mode differences between `border`, `outline`, and `box-shadow`.",
-    duration: "34 دقيقة",
+    duration: "75 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Backgrounds_and_borders",
     prerequisitesAr: [
@@ -1461,6 +1464,7 @@ export const cssUnit2Part1: CourseLesson[] = [
   border-inline-start: 4px solid #1d4ed8;
   border-radius: 0.5rem;
 }`,
+          expectedOutput: "[يظهر] حلقة دائرية 5.5rem ممتلئة 75% بالأزرق #1d4ed8\nوالباقي #e2e8f0، ووسطها أبيض مجوّف",
           explanation: {
             ar: "في `.progress-ring` رُسم `radial-gradient` الأبيض أولًا ليظهر فوق `conic-gradient` ويصنع حلقة مجوّفة مثالية، واستُخدم `border-inline-start` ليتحول الحد البارز إلى اليمين في العربية واليسار في الإنجليزية تلقائيًا.",
             en: "`.progress-ring` stacks a white radial center above the conic sweep; `.callout-box` uses `border-inline-start` so the accent stripe flips automatically between RTL and LTR.",

@@ -10,7 +10,7 @@ export const cybersecurityUnit3Part1Lessons: CourseLesson[] = [
       "حادثة أمنية ليست نهاية العالم إن وجدت خطة: تحضير وكشف وتحليل واحتواء واستئصال واستعادة ودروس مستفادة. بلاي بوك مكتوب لكل سيناريو نمطي، وأدوار واتصالات واضحة، وتمارين طاولة تكشف فجوات قبل مهاجم حقيقي — هكذا تستجيب فرق ناضجة بهدوء وسرعة معًا.",
     summaryEn:
       "A security incident is not the end of the world if a plan exists: preparation, detection, analysis, containment, eradication, recovery, and lessons learned. A written playbook per typical scenario, clear roles and communications, and tabletop exercises exposing gaps before a real attacker—that is how mature teams respond with calm and speed together.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.nist.gov/cyberframework",
     prerequisitesAr: [
       "دروس كشف وفدية وهوية سابقة.",
@@ -466,7 +466,7 @@ Inject 4: Backups: last restore test 8 months ago`,
       "الأمن بلا حوكمة مجهودات متناثرة: إطار NIST CSF ينظم وظائف الحماية، وISO 27001 نظام إدارة، وسياسات قصيرة قابلة للتنفيذ، وسجل مخاطر بمالكين ومواعيد، وتدقيق يتحقق لا يزخرف. الامتثال أرضية لا سقف؛ الهدف خفض خطر حقيقي يفهمه مجلس إدارة وموظف معًا.",
     summaryEn:
       "Security without governance is scattered effort: the NIST CSF organizes protection functions, ISO 27001 is a management system, short executable policies, a risk register with owners and deadlines, and auditing that verifies rather than decorates. Compliance is a floor, not a ceiling; the goal is reducing real risk that board and employee both understand.",
-    duration: "65 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.nist.gov/cyberframework",
     prerequisitesAr: [
       "دروس مخاطر وضوابط واستجابة سابقة.",
@@ -930,7 +930,7 @@ single person knows all risk 15 -> document+deputy manager 1m`,
       "تعلم الأمن عمليًا يحتاج ميدانًا آمنًا: آلات افتراضية معزولة، لقطات قبل تجارب، شبكة مختبر منفصلة، بيانات وهمية، وقواعد اشتباك مكتوبة تحدد ما تملكه وما يسمح به. الأخلاقيات والقانون ليسا زينة؛ إذن صريح ونطاق محدد يفصلان باحث أمن عن مخترق مجرم.",
     summaryEn:
       "Learning security practically needs a safe field: isolated virtual machines, snapshots before experiments, a separate lab network, dummy data, and written rules of engagement defining what you own and what is allowed. Ethics and law are not decoration; explicit permission and defined scope separate a security researcher from a criminal intruder.",
-    duration: "65 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.cisa.gov/cybersecurity",
     prerequisitesAr: [
       "دروس Linux وشبكات وتحصين سابقة.",

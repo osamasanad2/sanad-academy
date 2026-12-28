@@ -10,7 +10,7 @@ export const cybersecurityUnit3Part2Lessons: CourseLesson[] = [
       "قبل مشروع ختامي نجمع مهارات الكورس في تقييم دفاعي منظم لأصولك أو مكتب صغير بإذن: جرد، حسابات وMFA، تحديثات وثغرات، شبكة وWi-Fi، نسخ واستعادة، مشاركات وصلاحيات، سجلات وتنبيهات — ثم تقرير أولويات بمالك وموعد لا قائمة رعب.",
     summaryEn:
       "Before the capstone we combine course skills into an organized defensive assessment of your assets or a small office with permission: inventory, accounts and MFA, updates and flaws, network and Wi-Fi, backup and restore, shares and permissions, logs and alerts—then a prioritized report with owner and deadline, not a fear list.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.cisa.gov/cyber-hygiene",
     prerequisitesAr: [
       "كل دروس الكورس السابقة تقريبًا.",
@@ -927,7 +927,7 @@ docs/ethics 5`,
       "ختام الكورس بداية مهنة: أدوار SOC ومحلل أمن وGRC ومهندس أمن ومختبر اختراق أخلاقي بإذن، شهادات تفتح أبوابًا لا تصنع مهارة وحدها، معرض أعمال مختبر موثق، وخطة تعلم تالية في كورسات أمن الويب والمختبرات وSOC والتشفير والسحابة بترتيب واعٍ.",
     summaryEn:
       "The course's end is a career's start: SOC, security analyst, GRC, security engineer, and authorized ethical-testing roles; certifications opening doors but not making skill alone; a documented lab portfolio; and a next learning plan across web security, labs, SOC, cryptography, and cloud in conscious order.",
-    duration: "60 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.nist.gov/cybersecurity",
     prerequisitesAr: [
       "إتمام دروس الكورس ومشروعه الختامي أو قرب ذلك.",

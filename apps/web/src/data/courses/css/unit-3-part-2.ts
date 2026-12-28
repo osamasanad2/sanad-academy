@@ -11,7 +11,7 @@ export const cssUnit3Part2: CourseLesson[] = [
       "فهم خوارزمية التموضع الكاملة في CSS: القيم الخمس (`static`, `relative`, `absolute`, `fixed`, `sticky`)، قواعد الكتلة الحاوية (`Containing Block`) وفخ `transform`/`filter` مع `position: fixed`، خصائص `inset` المنطقية، سياقات التكديس و`isolation: isolate`، والوظيفة التحريرية الوحيدة الباقية لـ`float` و`shape-outside`.",
     summaryEn:
       "Master CSS positioning mechanics: all five `position` modes (`static`, `relative`, `absolute`, `fixed`, `sticky`), Containing Block rules and the `transform`/`filter` trap on `position: fixed`, logical `inset`, Stacking Contexts & `isolation: isolate`, and the modern editorial use of `float` + `shape-outside`.",
-    duration: "36 دقيقة",
+    duration: "70 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Positioning",
     prerequisitesAr: [
@@ -184,6 +184,7 @@ export const cssUnit3Part2: CourseLesson[] = [
   margin-inline-end: 1rem;
   margin-block-end: 0.5rem;
 }`,
+          expectedOutput: "شارة في زاوية البطاقة العليا (نهاية الاتجاه) فوق المحتوى\nصورة دائرية 6rem يلتف النص حولها على شكل دائرة",
           explanation: {
             ar: "`isolation: isolate` يحمي الصفحة من صراعات `z-index`، بينما `float: inline-start` مع `shape-outside` يقدّم التفافًا تحريريًا متوافقًا مع RTL وLTR.",
             en: "`isolation: isolate` encapsulates component `z-index` stacks cleanly, while `float: inline-start` + `shape-outside` enables editorial wrapping in both RTL and LTR.",
@@ -424,7 +425,7 @@ export const cssUnit3Part2: CourseLesson[] = [
       "توزيع المقالات الطويلة وفهارس المصطلحات وقوائم الروابط في أعمدة متدفقة تلقائيًا: الفرق بين `column-width` الاستجابية و`column-count`، الخطوط الفاصلة `column-rule`، العناوين الممتدة عبر كل الأعمدة `column-span: all`، حماية الكتل من الانشطار عبر `break-inside: avoid`، وقواعد الإتاحة وتجربة القراءة.",
     summaryEn:
       "Flow long prose, glossaries, and index lists smoothly across balanced columns: responsive `column-width` vs. `column-count`, `column-rule` dividers, full-span headings (`column-span: all`), fragmentation guards (`break-inside: avoid`), and reading UX limits.",
-    duration: "24 دقيقة",
+    duration: "65 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Multicol_layout",
     prerequisitesAr: ["فهم التدفق الطبيعي والوحدات النسبية (`rem`, `ch`)."],
@@ -698,7 +699,7 @@ export const cssUnit3Part2: CourseLesson[] = [
       "نظرة شاملة على القوة الحوسبية المدمجة في CSS الحديثة بلا JavaScript: دوال الرياضيات (`calc`, `min`, `max`, `clamp`, `round`, `sin`/`cos`)، دوال الألوان المتقدمة (`color-mix()`, `light-dark()`, وصيغة الألوان النسبية `oklch(from ...)`), فلاتر `drop-shadow()` مقابل `box-shadow` و`backdrop-filter`، والوعي الأمني حول `url()` و`attr()`.",
     summaryEn:
       "Unlock CSS's built-in computational engine without JavaScript: math (`calc`, `min`, `max`, `clamp`, `round`, `sin`/`cos`), modern color functions (`color-mix()`, `light-dark()`, relative color syntax `oklch(from ...)`), `drop-shadow()` vs. `box-shadow`, `backdrop-filter`, and security notes on `url()`/`attr()`.",
-    duration: "32 دقيقة",
+    duration: "65 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/Functions",
     prerequisitesAr: [
@@ -764,6 +765,7 @@ export const cssUnit3Part2: CourseLesson[] = [
   --brand-hover: oklch(from var(--brand) calc(l - 0.08) c h);
   --brand-tint: color-mix(in oklch, var(--brand) 14%, var(--surface));
 }`,
+          expectedOutput: "وضع فاتح ← سطح #ffffff ونص #0f172a\nوضع داكن ← سطح #0f172a ونص #f8fafc\nhover أغمق من #1d4ed8 بمقدار 0.08 إضاءة",
           explanation: {
             ar: "`light-dark()` تعمل فورًا مع `color-scheme`، بينما تشتق `oklch(from ...)` و`color-mix()` جميع حالات الزر من لون أساسي واحد.",
             en: "`light-dark()` adapts seamlessly with `color-scheme`, while `oklch(from ...)` and `color-mix()` derive interactive states from a single brand token.",
@@ -1038,7 +1040,7 @@ export const cssUnit3Part2: CourseLesson[] = [
       "فهم العمق الحقيقي لمتغيرات CSS الحيّة (`--*`): لماذا تتفوّق على متغيرات Sass وقت التشغيل، سلاسل التراجع الآمن، فخ القيمة غير الصالحة وقت الحساب (**IACVT**)، تعريف متغيرات مُنمّطة قابلة للتحريك عبر **`@property`** (تحريك التدرجات والأرقام بسلاسة!)، وبناء نظام سمات متكامل بلا وميض (`FOUT`).",
     summaryEn:
       "Master live DOM-inherited CSS Custom Properties (`--*`): runtime power vs. Sass build-time variables, fallback chains, the Invalid at Computed-Value Time (**IACVT**) trap, typed animatable **`@property`** variables (smooth gradient transitions!), and flicker-free dark/light theme architecture.",
-    duration: "36 دقيقة",
+    duration: "70 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables",
     prerequisitesAr: [
@@ -1129,6 +1131,7 @@ export const cssUnit3Part2: CourseLesson[] = [
   --surface: #0f172a;
   --ink: #f8fafc;
 }`,
+          expectedOutput: "مقياس ممتلئ 35% ← عند hover يتحرك بسلاسة إلى 92% خلال 450ms\nسمة داكنة عند تفضيل النظام أو data-theme=\"dark\"",
           explanation: {
             ar: 'تلاحظ دقة الشرط `:root:not([data-theme="light"])` داخل `@media (prefers-color-scheme: dark)`: يحترم تفضيل نظام التشغيل تلقائيًا، لكنه يسمح للمستخدم باختيار الوضع الفاتح يدويًا دون تعارض!',
             en: '`:root:not([data-theme="light"])` respects OS dark mode automatically while still honoring an explicit manual light-mode toggle.',

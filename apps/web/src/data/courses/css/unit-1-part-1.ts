@@ -9,7 +9,7 @@ export const cssUnit1Part1: CourseLesson[] = [
       "فهم لغة أوراق الأنماط المتتالية (CSS) من الداخل: بنية القاعدة والتصريحات، طرق الربط الثلاث، وكيف يدمج المتصفح شجرة DOM مع CSSOM لبناء Render Tree ورسم البكسلات على الشاشة.",
     summaryEn:
       "Understand Cascading Style Sheets from the inside out: rule and declaration anatomy, linking methods, and how browsers combine DOM and CSSOM into the Render Tree, Layout, and Paint stages.",
-    duration: "32 دقيقة",
+    duration: "60 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/What_is_CSS",
     prerequisitesAr: [
@@ -53,6 +53,7 @@ export const cssUnit1Part1: CourseLesson[] = [
         code: {
           language: "CSS",
           snippet: `/* قواعد CSS مع تراجع آمن (Graceful Fallback) */\n.hero-title {\n  color: #1d4ed8;                /* Fallback عام */\n  color: oklch(48% 0.2 260);     /* لون حديث يتجاهله المتصفح القديم بأمان */\n  line-height: 1.3;\n  text-wrap: balance;\n}`,
+          expectedOutput: "[يظهر] عنوان بلون oklch(48% 0.2 260) في المتصفح الحديث،\nوبلون #1d4ed8 في القديم؛ ارتفاع السطر 1.3 وأسطر متوازنة",
           explanation: {
             ar: "المتصفحات الحديثة تعتمد السطر الثاني `oklch(...)`، بينما تتجاهله المتصفحات القديمة وتبقى على اللون `#1d4ed8` في السطر الأول.",
             en: "Modern browsers adopt `oklch(...)`, while older engines ignore the unknown function and safely keep `#1d4ed8`.",
@@ -299,7 +300,7 @@ export const cssUnit1Part1: CourseLesson[] = [
       "دليل مرجعي لمحددات CSS الأساسية والمركّبة وقوائم المحددات، مع خوارزمية حساب الأولوية الثلاثية `(A, B, C)` وكيفية إبقاء الأولوية منخفضة وقابلة للصيانة.",
     summaryEn:
       "A comprehensive guide to basic, compound, and grouped CSS selectors alongside the exact `(A, B, C)` specificity weight model for maintainable stylesheets.",
-    duration: "35 دقيقة",
+    duration: "60 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Basic_selectors",
     prerequisitesAr: [
@@ -427,6 +428,7 @@ export const cssUnit1Part1: CourseLesson[] = [
         code: {
           language: "CSS",
           snippet: `/* (0, 0, 1) */  p { color: #334155; }\n/* (0, 1, 0) */  .card { border: 1px solid #cbd5e1; }\n/* (0, 2, 0) */  .card.featured { border-color: #2563eb; }\n/* (0, 0, 0) */  :where(.card) p { margin: 0; }`,
+          expectedOutput: "[المحسوب] p ← color:#334155 | .card ← حد 1px #cbd5e1\n.card.featured ← لون الحد #2563eb (0,2,0 يفوز)\nفقرة داخل .card ← margin:0",
         },
       },
     ],
@@ -567,7 +569,7 @@ export const cssUnit1Part1: CourseLesson[] = [
       "النموذج الهندسي لحساب أبعاد كل عنصر على الويب: طبقات الصندوق الأربع، الفارق الحسابي بين `content-box` و`border-box`، ظاهرة انهيار الهوامش العمودية، والخصائص المنطقية الصديقة لـRTL.",
     summaryEn:
       "The geometric engine behind every web element: the four box layers, `content-box` vs. `border-box` math, vertical `Margin Collapsing`, and RTL-ready logical box properties.",
-    duration: "32 دقيقة",
+    duration: "55 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model",
     prerequisitesAr: ["إتقان محددات CSS الأساسية."],
@@ -685,6 +687,7 @@ export const cssUnit1Part1: CourseLesson[] = [
         code: {
           language: "CSS",
           snippet: `*, *::before, *::after { box-sizing: border-box; }\n.callout {\n  inline-size: min(100%, 36rem);\n  padding-block: 1rem;\n  padding-inline: 1.25rem;\n  border-inline-start: 4px solid #2563eb;\n  background: #eef4ff;\n}`,
+          expectedOutput: "[يظهر] صندوق بعرض min(100%,36rem)، حشوة 1rem×1.25rem،\nحد بداية 4px #2563eb (يمين في RTL، يسار في LTR)، خلفية #eef4ff",
         },
       },
     ],
@@ -839,7 +842,7 @@ export const cssUnit1Part1: CourseLesson[] = [
       "هندسة التخطيطات الاحترافية دون Hacks قديمة: محاور Flexbox وخصائص المرونة (`flex: grow shrink basis`)، وبناء شبكات متجاوبة تلقائية بـCSS Grid عبر `fr` و`repeat(auto-fit, minmax(...))` و`gap`.",
     summaryEn:
       "Architect modern responsive layouts cleanly: Flexbox axes and `flex: grow shrink basis`, plus two-dimensional CSS Grid with `fr`, `repeat(auto-fit, minmax(...))`, `grid-template-areas`, and `gap`.",
-    duration: "38 دقيقة",
+    duration: "65 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout",
     prerequisitesAr: ["إتقان نموذج الصندوق (`Box Model`) و`border-box`."],

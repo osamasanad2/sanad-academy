@@ -10,7 +10,7 @@ export const cssUnit1Part2: CourseLesson[] = [
       "كيف تكتب أوراق أنماط عملية منضبطة: فخاخ الخصائص المختصرة (`background`, `font`, `margin`), قواعد `@media` و`@supports` و`@layer`، وتصحيح الأنماط لحظيًا في لوحة `Styles` و`Computed` بـ`DevTools`.",
     summaryEn:
       "Write disciplined production stylesheets: shorthand reset traps (`background`, `font`, `margin`), `@media`/`@supports`/`@layer` at-rules, and live inspection in DevTools `Styles` and `Computed` panes.",
-    duration: "28 دقيقة",
+    duration: "60 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Getting_started",
     prerequisitesAr: ["إتقان أساسيات CSS ونموذج الصندوق."],
@@ -46,6 +46,7 @@ export const cssUnit1Part2: CourseLesson[] = [
         code: {
           language: "CSS",
           snippet: `/* جيد: استخدام خصائص منطقية دقيقة دون مسح غير مقصود */\n.card {\n  background-color: #eef4ff;\n  padding-block: 1rem;\n  padding-inline: 1.5rem;\n  border: 1px solid #bfdbfe;\n}\n/* ميزة Feature Query عبر @supports */\n@supports (display: grid) {\n  .course-grid { display: grid; gap: 1rem; }\n}`,
+          expectedOutput: "[يظهر] بطاقة خلفية #eef4ff وحشوة 1rem×1.5rem وحد #bfdbfe\nشبكة .course-grid: display:grid وgap:1rem (إن دعمها المتصفح)",
         },
       },
       {
@@ -215,7 +216,7 @@ export const cssUnit1Part2: CourseLesson[] = [
       "استهداف العناصر بدقة بالغة من سمات HTML وحدها دون إغراق الشيفرة بفئات إضافية: معاملات المطابقة السبعة (`=`, `~=`, `|=`, `^=`, `$=`, `*=`), ومُعدّلات حساسية الأحرف `i` و`s`، وربطها بحالات `ARIA` و`data-*`.",
     summaryEn:
       "Target elements purely from HTML semantics and state without extra classes: all seven matching operators (`=`, `~=`, `|=`, `^=`, `$=`, `*=`), case flags `i`/`s`, and `ARIA`/`data-*` state styling.",
-    duration: "26 دقيقة",
+    duration: "55 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Attribute_selectors",
     prerequisitesAr: [
@@ -490,7 +491,7 @@ export const cssUnit1Part2: CourseLesson[] = [
       "تنسيق الحالات التفاعلية والهيكلية دون JavaScript: `:hover` و`:focus-visible` و`:nth-child()` و`:not()` والمحدد الأبوي الثوري `:has()`، مقابل العناصر المولّدة `::before` و`::after` و`::marker` و`::selection`.",
     summaryEn:
       "Style interactive and structural states in pure CSS: `:hover`, `:focus-visible`, `:nth-child()`, `:not()`, and the parent-matching `:has()` selector, vs. generated `::before`, `::after`, `::marker`, and `::selection`.",
-    duration: "32 دقيقة",
+    duration: "60 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Pseudo_classes_and_elements",
     prerequisitesAr: [
@@ -753,7 +754,7 @@ export const cssUnit1Part2: CourseLesson[] = [
       "استهداف العلاقات الهيكلية في شجرة DOM بدقة: روابط النسل (` `)، والابن المباشر (`>`)، والأخ المجاور (`+`)، والأخوة اللاحقة (`~`)، وفهم لماذا تقرأ محركات المتصفح المحددات من اليمين إلى اليسار وتجنب السلاسل الهشة.",
     summaryEn:
       "Target exact DOM relationships with descendant (` `), direct child (`>`), next-sibling (`+`), and subsequent-sibling (`~`) combinators, understand why browsers match right-to-left, and avoid brittle deep selector chains.",
-    duration: "24 دقيقة",
+    duration: "60 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Combinators",
     prerequisitesAr: [

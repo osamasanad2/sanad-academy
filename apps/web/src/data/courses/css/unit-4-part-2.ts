@@ -11,7 +11,7 @@ export const cssUnit4Part2: CourseLesson[] = [
       "كيف تؤثّر CSS مباشرة في مؤشرات الأداء العالمية (`FCP`, `LCP`, `CLS`, `INP`): تقليل CSS الحاجب للتصيير، تكلفة المراحل الثلاث (`Layout` vs `Paint` vs `Composite`)، تسريع الصفحات الضخمة عبر **`content-visibility: auto` و`contain-intrinsic-size`**، فخ استنزاف ذاكرة GPU مع `will-change`، وحقيقة أداء المحددات الحديثة.",
     summaryEn:
       "Understand how CSS drives `FCP`, `LCP`, `CLS`, and `INP`: trimming render-blocking CSS, `Layout` vs. `Paint` vs. `Composite` cost tiers, skipping off-screen rendering with **`content-visibility: auto` + `contain-intrinsic-size`**, `will-change` VRAM traps, and modern selector matching reality.",
-    duration: "32 دقيقة",
+    duration: "70 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Performance/CSS",
     prerequisitesAr: [
@@ -130,6 +130,7 @@ export const cssUnit4Part2: CourseLesson[] = [
 .interactive-tile:hover {
   transform: translateY(-3px);
 }`,
+          expectedOutput: "أقسام خارج الشاشة لا تُرسم حتى تقترب (ارتفاع تقديري 26rem)\nبلاطة عند hover ترتفع 3px خلال 180ms",
           explanation: {
             ar: "`content-visibility: auto` مع `contain-intrinsic-size: auto 26rem` قد يخفض وقت التصيير الأولي لصفحة طويلة جدًا بأكثر من 60%.",
             en: "`content-visibility: auto` paired with `contain-intrinsic-size: auto 26rem` can cut initial rendering work on long pages by over 60%.",
@@ -364,7 +365,7 @@ export const cssUnit4Part2: CourseLesson[] = [
       "الدليل الجامعي الهندسي لإتاحة الوصول في CSS وفق معيار `WCAG 2.2 AA`: نسب التباين (`4.5:1` و`3:1`) وعدم الاعتماد على اللون وحده، التركيز غير المحجوب (`scroll-margin-block-start` لـ`WCAG 2.4.11`)، وصفة `.sr-only` القياسية مقابل `display: none`، مخاطر إعادة الترتيب البصري بـ`order`/`grid`، وتفضيلات المستخدم (`forced-colors`, `prefers-contrast`, `prefers-reduced-motion`).",
     summaryEn:
       "The comprehensive `WCAG 2.2 AA` CSS accessibility manual: contrast thresholds (`4.5:1` / `3:1`), non-color indicators, Focus Not Obscured (`scroll-margin-block-start` for `WCAG 2.4.11`), the gold-standard `.sr-only` utility vs. `display: none`, visual vs. DOM reading-order hazards (`order`/Grid), and user preference media queries.",
-    duration: "36 دقيقة",
+    duration: "70 دقيقة",
     source: "https://developer.mozilla.org/en-US/docs/Web/Accessibility",
     prerequisitesAr: [
       "فهم `:focus-visible`، `outline`، `forced-colors`، و`prefers-reduced-motion`.",
@@ -525,6 +526,7 @@ html {
 @media (prefers-contrast: more) {
   .card { border-width: 2px; border-color: CanvasText; }
 }`,
+          expectedOutput: "ضغط Tab ← يظهر رابط التخطي بإطار تركيز 3px #1d4ed8\nوالعنصر المركّز لا يختفي تحت الشريط الملتصق (5rem)",
           explanation: {
             ar: "تُظهر `.sr-only:not(:focus-visible)` رابط «تخطي إلى المحتوى» فور ضغط `Tab` وتخفيه بصريًا دون حذفه من قارئ الشاشة.",
             en: "`.sr-only:not(:focus-visible)` keeps skip links hidden visually until keyboard `Tab` focus reveals them.",
@@ -792,7 +794,7 @@ html {
       "مشروع تخرج تطبيقي يجمع جميع ركائز مسار CSS الـ30 في تطبيق واحد متكامل قابل للتشغيل والاختبار: طبقات `@layer`، نظام رموز ثلاثي الطبقات مع سمة داكنة/فاتحة، شبكة Mobile-First متجاوبة بـ`auto-fit` و`minmax(min(16rem, 100%), 1fr)`، بطاقات ذكية بـ`@container`، خطوط سائلة آمنة للتكبير، حلقة تقدم بـ`conic-gradient`، خصائص منطقية لـRTL/LTR، وإتاحة `WCAG 2.2 AA`.",
     summaryEn:
       "A full university capstone uniting all 30 CSS lessons into one runnable production interface: `@layer` architecture, 3-tier Design Tokens with dark/light theming, Mobile-First intrinsic CSS Grid (`auto-fit` + `minmax(min(16rem, 100%), 1fr)`), `@container`-adaptive cards, zoom-safe `clamp()` typography, `conic-gradient` progress donut, full RTL/LTR logical properties, and `WCAG 2.2 AA` compliance.",
-    duration: "60 دقيقة",
+    duration: "90 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design",
     prerequisitesAr: [

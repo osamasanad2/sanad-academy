@@ -10,7 +10,7 @@ export const cybersecurityUnit2Part1Lessons: CourseLesson[] = [
       "الشبكة ساحة المعركة والطريق معًا: تجزئة تحصر الاختراق، جدار ناري برفض افتراضي يغلق الأبواب، VPN يحمي الطريق لا الوجهة، DNS مفلتر يقطع النطاقات الخبيثة، وWi-Fi بإعدادات حديثة. نبني هنا دفاع شبكة منزل ومكتب صغير بفهم لا بمنتجات غالية.",
     summaryEn:
       "The network is both battlefield and road: segmentation contains breaches, a default-deny firewall closes doors, VPN protects the road not the destination, filtered DNS cuts malicious domains, and Wi-Fi with modern settings. Here we build home and small-office network defense by understanding, not expensive products.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.cisa.gov/secure-our-world",
     prerequisitesAr: [
       "أساسيات الشبكات: IP ومنافذ وDNS وWi-Fi، ودروس الكورس السابقة.",
@@ -468,7 +468,7 @@ export const cybersecurityUnit2Part1Lessons: CourseLesson[] = [
       "نقطة النهاية — لابتوبك وهاتفك — حيث يعيش المستخدم والبيانات والاختراق. تحصينها منهج: تحديث تلقائي سريع، حماية EDR حديثة، حساب بلا مدير، تشفير قرص كامل، قفل شاشة، تطبيقات من مصادر رسمية، وإزالة ما لا يحتاج. أغلبها إعدادات مجانية بأثر مؤسسي.",
     summaryEn:
       "The endpoint—your laptop and phone—is where user, data, and breach live. Hardening it is a method: fast automatic updates, modern EDR protection, non-admin account, full-disk encryption, screen lock, apps from official sources, and removing the unneeded. Most are free settings with enterprise-grade impact.",
-    duration: "65 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.cisa.gov/secure-our-world",
     prerequisitesAr: [
       "الدروس السابقة: برمجيات خبيثة وهوية وأقل امتياز.",
@@ -933,7 +933,7 @@ export const cybersecurityUnit2Part1Lessons: CourseLesson[] = [
       "كل تطبيق ويب باب وبيانات: حقن SQL وXSS وتحكم وصول مكسور وإعدادات خاطئة تتصدر مخاطر OWASP. هذا الدرس مدخل دفاعي للمستخدم الذي يختار خدمات آمنة وللمطور الذي يبنيها: تحقق مدخلات، ترميز مخرجات، مصادقة وصلاحيات صارمة، وأسرار خارج الكود — تمهيدًا لكورس أمن الويب المتخصص.",
     summaryEn:
       "Every web app is a door plus data: SQL injection, XSS, broken access control, and misconfiguration top OWASP risks. This lesson is a defensive entry for users choosing safe services and developers building them: validate input, encode output, strict authentication and authorization, secrets out of code—preparing for the specialized web-security course.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://owasp.org/www-project-top-ten/",
     prerequisitesAr: [
       "دروس الهوية والتشفير السابقة، وأساسيات ويب عامة.",
