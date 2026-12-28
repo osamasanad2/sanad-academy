@@ -172,6 +172,11 @@ export function Navbar() {
       description: t("cybersecurityCourseDescription"),
     },
     {
+      href: "/courses/ccna",
+      label: "CCNA",
+      description: t("ccnaCourseDescription"),
+    },
+    {
       href: "/courses/sql",
       label: "SQL",
       description: t("sqlCourseDescription"),

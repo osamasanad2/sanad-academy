@@ -365,6 +365,25 @@ export const courseCatalogMap: CourseDomain[] = [
         status: "available",
         href: "/courses/networking-fundamentals",
       },
+      {
+        slug: "ccna",
+        code: "CCNA",
+        titleAr:
+          "تأهيل CCNA 200-301: من أساسيات الشبكات إلى الأتمتة ومشروع شركة كامل",
+        titleEn:
+          "CCNA 200-301 preparation: from network fundamentals to automation and a full company capstone",
+        status: "available",
+        href: "/courses/ccna",
+      },
+      {
+        slug: "ccnp",
+        code: "CCNP",
+        titleAr:
+          "تأهيل CCNP Enterprise: توجيه وتبديل متقدم وأتمتة شبكات مؤسسات",
+        titleEn:
+          "CCNP Enterprise preparation: advanced routing, switching, and enterprise network automation",
+        status: "planned",
+      },
     ],
   },
   {

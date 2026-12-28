@@ -76,6 +76,12 @@ import { linuxUnit3Lessons } from "@/data/courses/linux/unit-3-operations-capsto
 import { cybersecurityUnit1Lessons } from "@/data/courses/cybersecurity-foundations/unit-1-foundations";
 import { cybersecurityUnit2Lessons } from "@/data/courses/cybersecurity-foundations/unit-2-defensive-controls";
 import { cybersecurityUnit3Lessons } from "@/data/courses/cybersecurity-foundations/unit-3-operations-career";
+import { ccnaUnit1Lessons } from "@/data/courses/ccna/unit-1-network-fundamentals";
+import { ccnaUnit2Lessons } from "@/data/courses/ccna/unit-2-network-access";
+import { ccnaUnit3Lessons } from "@/data/courses/ccna/unit-3-ip-connectivity";
+import { ccnaUnit4Lessons } from "@/data/courses/ccna/unit-4-ip-services";
+import { ccnaUnit5Lessons } from "@/data/courses/ccna/unit-5-security-fundamentals";
+import { ccnaUnit6Lessons } from "@/data/courses/ccna/unit-6-automation-capstone";
 import { sqlUnit1Lessons } from "@/data/courses/sql/unit-1-querying-foundations";
 import { sqlUnit2Lessons } from "@/data/courses/sql/unit-2-advanced-querying";
 import { sqlUnit3Lessons } from "@/data/courses/sql/unit-3-design-operations";
@@ -977,6 +983,50 @@ export const courseCatalog: Course[] = [
       ...cybersecurityUnit1Lessons,
       ...cybersecurityUnit2Lessons,
       ...cybersecurityUnit3Lessons,
+    ],
+  },
+  {
+    slug: "ccna",
+    code: "CCNA",
+    playgroundMode: "readonly",
+    languageLabel: "Cisco IOS CLI / Networking",
+    titleAr:
+      "تأهيل CCNA 200-301 (CCNA Preparation): من أساسيات الشبكات إلى الأتمتة ومشروع شركة كامل",
+    titleEn:
+      "CCNA 200-301 Preparation: From Network Fundamentals to Automation and a Full Company Capstone",
+    descriptionAr:
+      "مسار جامعي تأهيلي لامتحان Cisco CCNA 200-301 رابع كورسات مجال الأمن السيبراني والشبكات بعد أساسيات الشبكات وLinux ومدخل الأمن السيبراني، 36 درسًا في ست وحدات تحاكي مجالات الامتحان الرسمية بوزنها: أساسيات شبكات بمكونات وطوبولوجيا وتغليف وكابلات وواجهات وCLI نظام IOS وتقسيم IPv4 وVLSM وعنونة IPv6 وSLAAC، وصول شبكة بVLANs وجذوع 802.1Q وتوجيه بين VLANs وEtherChannel وSTP وRSTP ولاسلكي ووحدات تحكم، اتصال IP بجدول توجيه وتوجيه ثابت وعائم وOSPF منطقة واحدة وتشخيص جوار وبوابات HSRP وOSPFv3، خدمات IP بNAT وPAT وDHCP وDNS وNTP وSNMP وSyslog وQoS وSSH، أساسيات أمن بتهديدات وتحصين وAAA وقوائم ACL وأمن طبقة ثانية ولاسلكي وVPN ومختبر عمليات، وأتمتة وبرمجة بSDN وواجهات REST وصيغ JSON وYAML وAnsible وPython ومشروع ختامي شركة كاملة بروبرك 100 نقطة وخطة استعداد امتحان، بمحاكاة تفاعلية لكل درس وأمثلة CLI وحسابات متحقق منها وبوابات وحدات 60% وشهادة إتمام سند. تنبيه: شهادة سند إتمام مسار تحضيري ولا تحل محل شهادة Cisco الرسمية التي تتطلب اجتياز امتحان 200-301 لدى Cisco.",
+    descriptionEn:
+      "A university-level preparation track for the Cisco CCNA 200-301 exam, fourth in the cybersecurity and networking domain after Networking Fundamentals, Linux, and Introduction to Cybersecurity: 36 lessons in six units mirroring the official exam domains — network fundamentals with components, topologies, encapsulation, cabling, interfaces, IOS CLI, IPv4 subnetting, VLSM, and IPv6/SLAAC; network access with VLANs, 802.1Q trunks, inter-VLAN routing, EtherChannel, STP/RSTP, and wireless controllers; IP connectivity with the routing table, static/floating routes, single-area OSPF, adjacency troubleshooting, HSRP gateways, and OSPFv3; IP services with NAT/PAT, DHCP, DNS, NTP, SNMP, Syslog, QoS, and SSH; security fundamentals with threats, hardening, AAA, ACLs, Layer-2 security, wireless security, VPN, and an operations lab; and automation with SDN, REST APIs, JSON/YAML, Ansible, Python, and a full-company capstone with a 100-point rubric and exam-readiness plan — with an interactive simulation in every lesson, verified CLI examples and calculations, 60% unit gates, and a Sanad completion certificate. Note: the Sanad certificate attests preparatory-track completion and does not replace Cisco's official certification, which requires passing exam 200-301 with Cisco.",
+    levelAr: "متوسط إلى متقدم",
+    levelEn: "Intermediate to advanced",
+    roadmapAr: [
+      "أساسيات: مكونات وتغليف وكابلات وIOS وتقسيم IPv4 وVLSM وIPv6",
+      "وصول: VLANs وجذوع وتوجيه بين VLANs وEtherChannel وSTP ولاسلكي",
+      "اتصال IP: جدول توجيه وثابت وOSPF وبوابات HSRP وOSPFv3",
+      "خدمات: NAT/PAT وDHCP وDNS وNTP وSNMP وQoS وSSH",
+      "أمن: تهديدات وتحصين وAAA وACLs وطبقة ثانية ولاسلكي وVPN",
+      "أتمتة: SDN وREST وJSON/YAML وAnsible وPython",
+      "مشروع شركة كاملة بروبرك 100 نقطة واختبار أعطال",
+      "خطة استعداد 200-301 وشهادة إتمام سند",
+    ],
+    roadmapEn: [
+      "Fundamentals: components, encapsulation, cabling, IOS, IPv4 subnetting, VLSM, IPv6",
+      "Access: VLANs, trunks, inter-VLAN routing, EtherChannel, STP, wireless",
+      "IP connectivity: routing table, static routes, OSPF, HSRP gateways, OSPFv3",
+      "Services: NAT/PAT, DHCP, DNS, NTP, SNMP, QoS, SSH",
+      "Security: threats, hardening, AAA, ACLs, Layer 2, wireless, VPN",
+      "Automation: SDN, REST, JSON/YAML, Ansible, Python",
+      "Full-company capstone with 100-point rubric and fault testing",
+      "200-301 readiness plan and Sanad completion certificate",
+    ],
+    lessons: [
+      ...ccnaUnit1Lessons,
+      ...ccnaUnit2Lessons,
+      ...ccnaUnit3Lessons,
+      ...ccnaUnit4Lessons,
+      ...ccnaUnit5Lessons,
+      ...ccnaUnit6Lessons,
     ],
   },
   {

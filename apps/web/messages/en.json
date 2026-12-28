@@ -48,6 +48,7 @@
     "networkingCourseDescription": "Networking fundamentals: addressing, subnetting, protocols, diagnosis, Wi-Fi, VPN, IPv6, and cloud.",
     "linuxCourseDescription": "Linux and the command line: distributions, permissions, bash, systemd, SSH, security, and a production server.",
     "cybersecurityCourseDescription": "Introduction to cybersecurity: CIA, identity, cryptography, phishing, networks, vulnerabilities, backup, and incident response.",
+    "ccnaCourseDescription": "CCNA 200-301 preparation: fundamentals, access, IP connectivity, services, security, and automation with interactive simulations and a company capstone.",
     "sqlCourseDescription": "SQL fundamentals: querying, joins, aggregation, windows, design, indexes, transactions, and injection security.",
     "webSecurityCourseDescription": "Web application security: OWASP, injection, XSS, CSRF, authentication, authorization, CSP, SSRF, security testing, and a safe lab.",
     "computerScienceCourseDescription": "Introduction to computer science: data representation, logic, algorithms, architecture, operating systems, networks, languages, compilers, security, and computing history.",
