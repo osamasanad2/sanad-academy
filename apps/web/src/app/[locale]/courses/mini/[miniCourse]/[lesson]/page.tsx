@@ -131,6 +131,16 @@ export default async function MiniLessonPage({ params }: MiniLessonPageProps) {
                 </p>
               ),
             )}
+            {lesson.body.prompt && (
+              <article className="mt-8 rounded-md border border-primary/30 bg-primary-soft/60 p-6">
+                <h3 className="text-xl font-black text-foreground">
+                  {ar ? lesson.body.prompt.titleAr : lesson.body.prompt.titleEn}
+                </h3>
+                <pre className="mt-4 overflow-x-auto whitespace-pre-wrap rounded-md border border-border bg-background p-4 font-mono text-sm leading-7 text-foreground">
+                  {ar ? lesson.body.prompt.textAr : lesson.body.prompt.textEn}
+                </pre>
+              </article>
+            )}
             {lesson.body.sections.map((section) => (
               <article className="mt-8" key={section.headingEn}>
                 <h3 className="text-xl font-black text-foreground">
