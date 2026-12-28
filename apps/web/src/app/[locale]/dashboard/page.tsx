@@ -50,6 +50,7 @@ export default async function DashboardPage() {
     "cloud-security",
     "ccnp",
     "database-fundamentals",
+    "postgresql",
   ] as const;
   const courses: DashboardCourseSummary[] = coreSlugs.map((slug) => {
     const modules = getCourseModules(slug);
