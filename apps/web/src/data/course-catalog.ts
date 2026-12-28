@@ -105,6 +105,9 @@ import { socUnit3Lessons } from "@/data/courses/soc-incident-response/unit-3-rec
 import { cloudSecurityUnit1Lessons } from "@/data/courses/cloud-security/unit-1-foundations-identity";
 import { cloudSecurityUnit2Lessons } from "@/data/courses/cloud-security/unit-2-platform-devsecops";
 import { cloudSecurityUnit3Lessons } from "@/data/courses/cloud-security/unit-3-operations-governance";
+import { databaseUnit1Lessons } from "@/data/courses/database-fundamentals/unit-1-modeling-relational-theory";
+import { databaseUnit2Lessons } from "@/data/courses/database-fundamentals/unit-2-storage-query-transactions";
+import { databaseUnit3Lessons } from "@/data/courses/database-fundamentals/unit-3-distributed-nosql-operations-capstone";
 
 export type { Course, CourseLesson };
 
@@ -1321,6 +1324,45 @@ export const courseCatalog: Course[] = [
       ...cloudSecurityUnit1Lessons,
       ...cloudSecurityUnit2Lessons,
       ...cloudSecurityUnit3Lessons,
+    ],
+  },
+  {
+    slug: "database-fundamentals",
+    code: "DB",
+    playgroundMode: "readonly",
+    languageLabel: "Database / SQL & Systems",
+    titleAr:
+      "أساسيات قواعد البيانات (Database Fundamentals): من النمذجة والتطبيع إلى التوزيع والتشغيل الآمن",
+    titleEn:
+      "Database Fundamentals: From Modeling and Normalization to Distribution and Safe Operations",
+    descriptionAr:
+      "مسار جامعي في أساسيات قواعد البيانات على نظام عيادة وحجوزات يرافقك طوال الكورس: لماذا نظام إدارة قواعد البيانات ومعماريته، نماذج البيانات العلائقية والمستندية والرسمية، نمذجة الكيانات والعلاقات وتحويلها لجداول، جبر علائقي وتبعيات وظيفية وإغلاق ومفاتيح، تطبيع حتى بويس-كود، ثم تخزين وصفحات وذاكرة مؤقتة وفهارس شجرية ومركبة وتحسين استعلام ومعاملات ACID وقابلية تسلسل وتزامن وأقفال وMVCC واسترجاع بسجل كتابة مسبقة وسلامة بقيود وعروض ومحفزات، وصولًا إلى أمن أدوار وصفوف وحقن وتوزيع ونسخ وتجزئة وCAP ونمذجة NoSQL ومستودعات OLAP وتشغيل بتوافر عالٍ وترحيلات ومراقبة واختيار قاعدة بمعايير، ومشروع ختامي قاعدة عيادة متكاملة بروبرك 100 نقطة وبوابات وحدات 60% وشهادة، مع محاكاة تفاعلية في كل درس.",
+    descriptionEn:
+      "A university-level database fundamentals track on a clinic appointment system accompanying you throughout: why a DBMS and its architecture, relational, document, and graph data models, entity-relationship modeling and mapping to tables, relational algebra, functional dependencies, closure and keys, normalization to Boyce-Codd, then storage, pages, buffer pool, tree and composite indexes, query optimization, ACID transactions and serializability, concurrency, locking and MVCC, write-ahead-log recovery, integrity with constraints, views, and triggers, through role and row security and injection prevention, distribution, replication, sharding and CAP, NoSQL modeling, OLAP warehousing, high-availability operations, migrations and monitoring, and criteria-based database choice, ending in a complete clinic database capstone with a 100-point rubric, 60% unit gates, a certificate, and an interactive simulation in every lesson.",
+    levelAr: "مبتدئ إلى متوسط",
+    levelEn: "Beginner to intermediate",
+    roadmapAr: [
+      "نظام إدارة ونماذج بيانات ونمذجة كيانات وعلاقات",
+      "تحويل لجداول وجبر علائقي وتبعيات وتطبيع",
+      "تخزين وصفحات وفهارس وتحسين استعلام",
+      "معاملات وتزامن واسترجاع وسلامة قيود",
+      "أمن أدوار وصفوف وتوزيع وCAP وNoSQL",
+      "مستودعات OLAP وتشغيل واختيار قاعدة",
+      "مشروع عيادة متكامل بروبرك 100 وشهادة",
+    ],
+    roadmapEn: [
+      "DBMS, data models, entity-relationship modeling",
+      "Mapping to tables, relational algebra, dependencies, normalization",
+      "Storage, pages, indexes, query optimization",
+      "Transactions, concurrency, recovery, constraint integrity",
+      "Role and row security, distribution, CAP, NoSQL",
+      "OLAP warehousing, operations, database choice",
+      "Complete clinic capstone, 100-point rubric, certificate",
+    ],
+    lessons: [
+      ...databaseUnit1Lessons,
+      ...databaseUnit2Lessons,
+      ...databaseUnit3Lessons,
     ],
   },
 ];

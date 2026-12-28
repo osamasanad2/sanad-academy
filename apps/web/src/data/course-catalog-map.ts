@@ -476,9 +476,12 @@ export const courseCatalogMap: CourseDomain[] = [
       {
         slug: "database-fundamentals",
         code: "DB",
-        titleAr: "أساسيات قواعد البيانات",
-        titleEn: "Database fundamentals",
-        status: "planned",
+        titleAr:
+          "أساسيات قواعد البيانات (Database Fundamentals): من النمذجة والتطبيع إلى التوزيع والتشغيل الآمن",
+        titleEn:
+          "Database fundamentals: from modeling and normalization to distribution and safe operations",
+        status: "available",
+        href: "/courses/database-fundamentals",
       },
       {
         slug: "postgresql",

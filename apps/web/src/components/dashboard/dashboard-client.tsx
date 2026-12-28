@@ -168,6 +168,9 @@ function DashboardStatsAndCertificates({
   const ccnpProgress = useCourseProgress(
     courses[33]?.slug ?? "ccnp",
   );
+  const databaseProgress = useCourseProgress(
+    courses[34]?.slug ?? "database-fundamentals",
+  );
   const progressList = [
     htmlProgress,
     cssProgress,
@@ -203,6 +206,7 @@ function DashboardStatsAndCertificates({
     socProgress,
     cloudSecurityProgress,
     ccnpProgress,
+    databaseProgress,
   ];
 
   let completedLessons = 0;
