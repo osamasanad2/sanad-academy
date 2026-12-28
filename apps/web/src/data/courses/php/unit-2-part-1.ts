@@ -68,7 +68,7 @@ export const phpUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "php",
           snippet:
-            "<?php\ndeclare(strict_types=1);\n\n// Simulated request data (in production: $_GET / $_SERVER).\n$query = ['page' => '3', 'sort' => 'price; DROP TABLE products'];\n$method = 'GET';\n\n$page = filter_var($query['page'] ?? '1', FILTER_VALIDATE_INT, [\n    'options' => ['min_range' => 1, 'max_range' => 1000],\n]);\n$page = $page === false ? 1 : $page;\n\n$allowedSorts = ['name', 'price', 'newest'];\n$sort = in_array($query['sort'] ?? '', $allowedSorts, true) ? $query['sort'] : 'newest';\n\necho \"Method: {$method}\", PHP_EOL;\necho \"Page: {$page}\", PHP_EOL;\necho \"Sort: {$sort}\", PHP_EOL;",
+            "<?php\ndeclare(strict_types=1);\n\n// بيانات طلب محاكاة (في إنتاج: $_GET / $_SERVER).\n$query = ['page' => '3', 'sort' => 'price; DROP TABLE products'];\n$method = 'GET';\n\n$page = filter_var($query['page'] ?? '1', FILTER_VALIDATE_INT, [\n    'options' => ['min_range' => 1, 'max_range' => 1000],\n]);\n$page = $page === false ? 1 : $page;\n\n$allowedSorts = ['name', 'price', 'newest'];\n$sort = in_array($query['sort'] ?? '', $allowedSorts, true) ? $query['sort'] : 'newest';\n\necho \"Method: {$method}\", PHP_EOL;\necho \"Page: {$page}\", PHP_EOL;\necho \"Sort: {$sort}\", PHP_EOL;",
           explanation: {
             ar: "تحقق نطاق وقائمة مسموحة يحوّلان مدخلًا مشبوهًا لقيم آمنة.",
             en: "Range validation and an allowlist turn suspect input into safe values.",
@@ -199,7 +199,7 @@ export const phpUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "php",
           snippet:
-            "<?php\ndeclare(strict_types=1);\n\n// Simulated PRG flow (in production: header('Location: ...'); exit;).\nfunction validateRegistration(array $input): array\n{\n    $errors = [];\n    if (trim((string) ($input['name'] ?? '')) === '') {\n        $errors['name'] = 'Name is required.';\n    }\n    if (filter_var($input['email'] ?? '', FILTER_VALIDATE_EMAIL) === false) {\n        $errors['email'] = 'A valid email is required.';\n    }\n    return $errors;\n}\n\nfunction handlePost(array $input): array\n{\n    $errors = validateRegistration($input);\n    if ($errors !== []) {\n        return ['status' => 422, 'action' => 'redisplay form', 'errors' => $errors];\n    }\n    return ['status' => 302, 'action' => 'redirect to /welcome', 'flash' => 'Welcome!'];\n}\n\n$bad = handlePost(['name' => '', 'email' => 'x', 'age' => '9']);\necho \"Invalid: {$bad['status']} {$bad['action']}\", PHP_EOL;\n\n$good = handlePost(['name' => 'Sara', 'email' => 'sara@example.com', 'age' => '30']);\necho \"Valid: {$good['status']} {$good['action']} ({$good['flash']})\", PHP_EOL;",
+            "<?php\ndeclare(strict_types=1);\n\n// تدفق PRG محاكى (في إنتاج: header('Location: ...'); exit;).\nfunction validateRegistration(array $input): array\n{\n    $errors = [];\n    if (trim((string) ($input['name'] ?? '')) === '') {\n        $errors['name'] = 'Name is required.';\n    }\n    if (filter_var($input['email'] ?? '', FILTER_VALIDATE_EMAIL) === false) {\n        $errors['email'] = 'A valid email is required.';\n    }\n    return $errors;\n}\n\nfunction handlePost(array $input): array\n{\n    $errors = validateRegistration($input);\n    if ($errors !== []) {\n        return ['status' => 422, 'action' => 'redisplay form', 'errors' => $errors];\n    }\n    return ['status' => 302, 'action' => 'redirect to /welcome', 'flash' => 'Welcome!'];\n}\n\n$bad = handlePost(['name' => '', 'email' => 'x', 'age' => '9']);\necho \"Invalid: {$bad['status']} {$bad['action']}\", PHP_EOL;\n\n$good = handlePost(['name' => 'Sara', 'email' => 'sara@example.com', 'age' => '30']);\necho \"Valid: {$good['status']} {$good['action']} ({$good['flash']})\", PHP_EOL;",
           explanation: {
             ar: "فشل يعيد عرضًا بـ`422` ونجاح يعيد توجيهًا بـ`302`: نمط `PRG` كاملًا.",
             en: "Failure redisplays with 422, success redirects with 302: the full PRG pattern.",
@@ -361,7 +361,7 @@ export const phpUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "<?php\ndeclare(strict_types=1);\n\n// Sanad Academy — PHP course demo: honest statuses and safe input.\nfunction respond(int $status, string $body): string\n{\n    return \"HTTP {$status} — {$body}\";\n}\n\necho respond(200, 'Course catalog'), PHP_EOL;\necho respond(422, 'Validation failed: email is invalid'), PHP_EOL;\necho respond(302, 'Redirect to /welcome'), PHP_EOL;\necho 'Escaped: ', htmlspecialchars('<b>سلام</b>', ENT_QUOTES, 'UTF-8'), PHP_EOL;",
+    code: "<?php\ndeclare(strict_types=1);\n\n// أكاديمية سند — عرض كورس PHP: حالات صادقة ومدخل آمن.\nfunction respond(int $status, string $body): string\n{\n    return \"HTTP {$status} — {$body}\";\n}\n\necho respond(200, 'Course catalog'), PHP_EOL;\necho respond(422, 'Validation failed: email is invalid'), PHP_EOL;\necho respond(302, 'Redirect to /welcome'), PHP_EOL;\necho 'Escaped: ', htmlspecialchars('<b>سلام</b>', ENT_QUOTES, 'UTF-8'), PHP_EOL;",
     quiz: [
       {
         questionAr:
@@ -656,7 +656,7 @@ export const phpUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "php",
           snippet:
-            "<?php\ndeclare(strict_types=1);\n\n// Request as array for simulation; frameworks use PSR-7 objects.\nfunction authMiddleware(array $request, callable $next): array\n{\n    if (($request['user'] ?? null) === null) {\n        return ['status' => 401, 'body' => 'Login required'];\n    }\n    return $next($request);\n}\n\nfunction loggingMiddleware(array $request, callable $next): array\n{\n    $result = $next($request);\n    $result['body'] .= ' [logged]';\n    return $result;\n}\n\n$handler = fn(array $request): array => ['status' => 200, 'body' => 'Dashboard for ' . $request['user']];\n$pipeline = fn(array $request): array => loggingMiddleware(\n    $request,\n    fn(array $r): array => authMiddleware($r, $handler),\n);\n\nforeach ([['user' => null], ['user' => 'Sara']] as $request) {\n    $result = $pipeline($request);\n    echo \"{$result['status']} {$result['body']}\", PHP_EOL;\n}",
+            "<?php\ndeclare(strict_types=1);\n\n// طلب كمصفوفة لمحاكاة؛ أطر تستخدم كائنات PSR-7.\nfunction authMiddleware(array $request, callable $next): array\n{\n    if (($request['user'] ?? null) === null) {\n        return ['status' => 401, 'body' => 'Login required'];\n    }\n    return $next($request);\n}\n\nfunction loggingMiddleware(array $request, callable $next): array\n{\n    $result = $next($request);\n    $result['body'] .= ' [logged]';\n    return $result;\n}\n\n$handler = fn(array $request): array => ['status' => 200, 'body' => 'Dashboard for ' . $request['user']];\n$pipeline = fn(array $request): array => loggingMiddleware(\n    $request,\n    fn(array $r): array => authMiddleware($r, $handler),\n);\n\nforeach ([['user' => null], ['user' => 'Sara']] as $request) {\n    $result = $pipeline($request);\n    echo \"{$result['status']} {$result['body']}\", PHP_EOL;\n}",
           explanation: {
             ar: "اعتراض متسلسل: رفض مبكر للضيف ومرور مسجل للمسجل.",
             en: "Chained interception: early guest rejection and logged pass for the authenticated.",
@@ -818,7 +818,7 @@ export const phpUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "<?php\ndeclare(strict_types=1);\n\n// Sanad Academy — PHP course demo: routing table in miniature.\n$routes = [\n    'GET /' => 'Home',\n    'GET /courses' => 'Catalog',\n    'GET /courses/php' => 'PHP course',\n];\n\nforeach (['GET /', 'GET /courses/php', 'GET /missing'] as $key) {\n    printf(\"%-18s -> %s%s\", $key, $routes[$key] ?? '404 Not Found', PHP_EOL);\n}",
+    code: "<?php\ndeclare(strict_types=1);\n\n// أكاديمية سند — عرض كورس PHP: جدول توجيه مصغر.\n$routes = [\n    'GET /' => 'Home',\n    'GET /courses' => 'Catalog',\n    'GET /courses/php' => 'PHP course',\n];\n\nforeach (['GET /', 'GET /courses/php', 'GET /missing'] as $key) {\n    printf(\"%-18s -> %s%s\", $key, $routes[$key] ?? '404 Not Found', PHP_EOL);\n}",
     quiz: [
       {
         questionAr:
@@ -1269,7 +1269,7 @@ export const phpUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "<?php\ndeclare(strict_types=1);\n\n// Sanad Academy — PHP course demo: prepared statements in miniature.\n$pdo = new PDO('sqlite::memory:', options: [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);\n$pdo->exec('CREATE TABLE courses (slug TEXT PRIMARY KEY, lessons INTEGER)');\n$insert = $pdo->prepare('INSERT INTO courses (slug, lessons) VALUES (:slug, :lessons)');\n$insert->execute(['slug' => 'php', 'lessons' => 21]);\n\n$stmt = $pdo->prepare('SELECT lessons FROM courses WHERE slug = :slug');\n$stmt->execute(['slug' => 'php']);\necho 'PHP lessons: ', $stmt->fetchColumn(), PHP_EOL;",
+    code: "<?php\ndeclare(strict_types=1);\n\n// أكاديمية سند — عرض كورس PHP: عبارات محضرة مصغرة.\n$pdo = new PDO('sqlite::memory:', options: [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);\n$pdo->exec('CREATE TABLE courses (slug TEXT PRIMARY KEY, lessons INTEGER)');\n$insert = $pdo->prepare('INSERT INTO courses (slug, lessons) VALUES (:slug, :lessons)');\n$insert->execute(['slug' => 'php', 'lessons' => 21]);\n\n$stmt = $pdo->prepare('SELECT lessons FROM courses WHERE slug = :slug');\n$stmt->execute(['slug' => 'php']);\necho 'PHP lessons: ', $stmt->fetchColumn(), PHP_EOL;",
     quiz: [
       {
         questionAr:
@@ -1526,7 +1526,7 @@ export const phpUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "php",
           snippet:
-            "<?php\ndeclare(strict_types=1);\n\nsession_start([\n    'cookie_httponly' => true,\n    'cookie_samesite' => 'Lax',\n    // 'cookie_secure' => true, // enable behind HTTPS in production\n]);\n\n$beforeLogin = session_id();\n$_SESSION['user_id'] = 42;\nsession_regenerate_id(true);\n$afterLogin = session_id();\n\necho 'Session id regenerated at login: ', $beforeLogin !== $afterLogin ? 'yes' : 'no', PHP_EOL;\necho 'User id in session: ', $_SESSION['user_id'], PHP_EOL;\n\n$_SESSION = [];\nsession_destroy();\necho 'Session destroyed at logout.', PHP_EOL;",
+            "<?php\ndeclare(strict_types=1);\n\nsession_start([\n    'cookie_httponly' => true,\n    'cookie_samesite' => 'Lax',\n    // 'cookie_secure' => true, // فعّل خلف HTTPS في إنتاج\n]);\n\n$beforeLogin = session_id();\n$_SESSION['user_id'] = 42;\nsession_regenerate_id(true);\n$afterLogin = session_id();\n\necho 'Session id regenerated at login: ', $beforeLogin !== $afterLogin ? 'yes' : 'no', PHP_EOL;\necho 'User id in session: ', $_SESSION['user_id'], PHP_EOL;\n\n$_SESSION = [];\nsession_destroy();\necho 'Session destroyed at logout.', PHP_EOL;",
           explanation: {
             ar: "تجديد معرّف عند تصعيد امتياز وإتلاف كامل عند خروج.",
             en: "Id regeneration at privilege escalation and full destruction at logout.",
@@ -1725,7 +1725,7 @@ export const phpUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "<?php\ndeclare(strict_types=1);\n\n// Sanad Academy — PHP course demo: password hashing done right.\n$hash = password_hash('demo-password', PASSWORD_DEFAULT);\nprintf(\"Stored: %s...%s\", substr($hash, 0, 20), PHP_EOL);\nprintf(\"Correct password: %s%s\", password_verify('demo-password', $hash) ? 'accepted' : 'rejected', PHP_EOL);\nprintf(\"Wrong password:   %s%s\", password_verify('guess', $hash) ? 'accepted' : 'rejected', PHP_EOL);",
+    code: "<?php\ndeclare(strict_types=1);\n\n// أكاديمية سند — عرض كورس PHP: تجزئة كلمة مرور بصحيح.\n$hash = password_hash('demo-password', PASSWORD_DEFAULT);\nprintf(\"Stored: %s...%s\", substr($hash, 0, 20), PHP_EOL);\nprintf(\"Correct password: %s%s\", password_verify('demo-password', $hash) ? 'accepted' : 'rejected', PHP_EOL);\nprintf(\"Wrong password:   %s%s\", password_verify('guess', $hash) ? 'accepted' : 'rejected', PHP_EOL);",
     quiz: [
       {
         questionAr:

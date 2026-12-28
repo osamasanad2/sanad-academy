@@ -165,7 +165,7 @@ export const phpUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "php",
           snippet:
-            "<?php\ndeclare(strict_types=1);\n\nfunction runScheduled(string $name, callable $task, array &$locks): string\n{\n    if (isset($locks[$name])) {\n        return \"{$name}: skipped (already running)\";\n    }\n    $locks[$name] = true;\n    try {\n        $task();\n        return \"{$name}: completed\";\n    } finally {\n        unset($locks[$name]);\n    }\n}\n\n$locks = [];\necho runScheduled('nightly-report', fn() => null, $locks), PHP_EOL;\n\n$locks['cleanup'] = true; // simulate a slow previous run still holding the lock\necho runScheduled('cleanup', fn() => null, $locks), PHP_EOL;\n\necho 'Backoff seconds for attempts 1..4: ';\nforeach ([1, 2, 3, 4] as $attempt) {\n    echo (2 ** $attempt), $attempt < 4 ? ', ' : PHP_EOL;\n}",
+            "<?php\ndeclare(strict_types=1);\n\nfunction runScheduled(string $name, callable $task, array &$locks): string\n{\n    if (isset($locks[$name])) {\n        return \"{$name}: skipped (already running)\";\n    }\n    $locks[$name] = true;\n    try {\n        $task();\n        return \"{$name}: completed\";\n    } finally {\n        unset($locks[$name]);\n    }\n}\n\n$locks = [];\necho runScheduled('nightly-report', fn() => null, $locks), PHP_EOL;\n\n$locks['cleanup'] = true; // حاكِ تشغيلًا سابقًا بطيئًا ما زال يحتجز قفلًا\necho runScheduled('cleanup', fn() => null, $locks), PHP_EOL;\n\necho 'Backoff seconds for attempts 1..4: ';\nforeach ([1, 2, 3, 4] as $attempt) {\n    echo (2 ** $attempt), $attempt < 4 ? ', ' : PHP_EOL;\n}",
           explanation: {
             ar: "قفل تداخل وتراجع أسي: جدولة وإعادة بلا فوضى.",
             en: "Overlap lock and exponential backoff: scheduling and retry without chaos.",
@@ -365,7 +365,7 @@ export const phpUnit3Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "<?php\ndeclare(strict_types=1);\n\n// Sanad Academy — PHP course demo: fast request, background work.\n$jobs = ['send_welcome_email', 'resize_avatar', 'generate_report'];\n\necho 'Request responded in 40 ms; queued jobs:', PHP_EOL;\nforeach ($jobs as $job) {\n    echo \" - {$job}\", PHP_EOL;\n}\necho 'Worker processes them reliably in the background.', PHP_EOL;",
+    code: "<?php\ndeclare(strict_types=1);\n\n// أكاديمية سند — عرض كورس PHP: طلب سريع، عمل خلفية.\n$jobs = ['send_welcome_email', 'resize_avatar', 'generate_report'];\n\necho 'Request responded in 40 ms; queued jobs:', PHP_EOL;\nforeach ($jobs as $job) {\n    echo \" - {$job}\", PHP_EOL;\n}\necho 'Worker processes them reliably in the background.', PHP_EOL;",
     quiz: [
       {
         questionAr:
@@ -660,7 +660,7 @@ export const phpUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "php",
           snippet:
-            "<?php\ndeclare(strict_types=1);\n\n// Health endpoint logic (production: routed at /health, no secrets exposed).\nfunction healthStatus(bool $databaseOk, bool $queueOk): array\n{\n    $ok = $databaseOk && $queueOk;\n    return [\n        'status' => $ok ? 200 : 503,\n        'body' => json_encode([\n            'status' => $ok ? 'ok' : 'degraded',\n            'database' => $databaseOk ? 'ok' : 'down',\n            'queue' => $queueOk ? 'ok' : 'down',\n        ], JSON_THROW_ON_ERROR),\n    ];\n}\n\nforeach ([[true, true], [true, false]] as [$db, $queue]) {\n    $health = healthStatus($db, $queue);\n    echo \"{$health['status']} {$health['body']}\", PHP_EOL;\n}\n\necho 'Deploy: new release -> health check -> switch traffic -> rollback on failure.', PHP_EOL;",
+            "<?php\ndeclare(strict_types=1);\n\n// منطق نقطة صحة (إنتاج: موجه عند /health، بلا أسرار مكشوفة).\nfunction healthStatus(bool $databaseOk, bool $queueOk): array\n{\n    $ok = $databaseOk && $queueOk;\n    return [\n        'status' => $ok ? 200 : 503,\n        'body' => json_encode([\n            'status' => $ok ? 'ok' : 'degraded',\n            'database' => $databaseOk ? 'ok' : 'down',\n            'queue' => $queueOk ? 'ok' : 'down',\n        ], JSON_THROW_ON_ERROR),\n    ];\n}\n\nforeach ([[true, true], [true, false]] as [$db, $queue]) {\n    $health = healthStatus($db, $queue);\n    echo \"{$health['status']} {$health['body']}\", PHP_EOL;\n}\n\necho 'Deploy: new release -> health check -> switch traffic -> rollback on failure.', PHP_EOL;",
           explanation: {
             ar: "صحة صادقة بحالة `503` عند تدهور وتراجع آلي عند فشل نشر.",
             en: "Honest health with 503 on degradation and automatic rollback on deploy failure.",
@@ -822,7 +822,7 @@ export const phpUnit3Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "<?php\ndeclare(strict_types=1);\n\n// Sanad Academy — PHP course demo: production stack layers.\n$stack = [\n    'Nginx (TLS, static, public/ root)',\n    'PHP-FPM workers (OPcache on)',\n    'Docker image (no secrets, non-root)',\n    'CI gates -> staging -> production',\n    'Monitoring, alerts, tested backups',\n];\n\nforeach ($stack as $i => $layer) {\n    printf(\"%d. %s%s\", $i + 1, $layer, PHP_EOL);\n}",
+    code: "<?php\ndeclare(strict_types=1);\n\n// أكاديمية سند — عرض كورس PHP: طبقات مكدس إنتاج.\n$stack = [\n    'Nginx (TLS, static, public/ root)',\n    'PHP-FPM workers (OPcache on)',\n    'Docker image (no secrets, non-root)',\n    'CI gates -> staging -> production',\n    'Monitoring, alerts, tested backups',\n];\n\nforeach ($stack as $i => $layer) {\n    printf(\"%d. %s%s\", $i + 1, $layer, PHP_EOL);\n}",
     quiz: [
       {
         questionAr:
@@ -1287,7 +1287,7 @@ export const phpUnit3Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "<?php\ndeclare(strict_types=1);\n\n// Sanad Academy — PHP course demo: capstone completion checklist.\n$checklist = [\n    'Scope and acceptance criteria documented',\n    'Security threat checklist verified',\n    'Tests and static analysis green in CI',\n    'Performance measured, queues reliable',\n    'Deployed with rollback, monitoring, tested backup',\n    'Portfolio presentation with honest limits',\n];\n\nforeach ($checklist as $item) {\n    echo \"[ ] {$item}\", PHP_EOL;\n}\necho 'Complete all items for the PHP certificate.', PHP_EOL;",
+    code: "<?php\ndeclare(strict_types=1);\n\n// أكاديمية سند — عرض كورس PHP: قائمة إكمال مشروع ختامي.\n$checklist = [\n    'Scope and acceptance criteria documented',\n    'Security threat checklist verified',\n    'Tests and static analysis green in CI',\n    'Performance measured, queues reliable',\n    'Deployed with rollback, monitoring, tested backup',\n    'Portfolio presentation with honest limits',\n];\n\nforeach ($checklist as $item) {\n    echo \"[ ] {$item}\", PHP_EOL;\n}\necho 'Complete all items for the PHP certificate.', PHP_EOL;",
     quiz: [
       {
         questionAr:

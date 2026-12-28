@@ -166,7 +166,7 @@ export const phpUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "php",
           snippet:
-            "<?php\ndeclare(strict_types=1);\n\n// PSR-3-shaped logger contract (production: use psr/log package).\ninterface Logger\n{\n    public function info(string $message, array $context = []): void;\n    public function error(string $message, array $context = []): void;\n}\n\nfinal class ArrayLogger implements Logger\n{\n    /** @var array<string> */\n    public array $records = [];\n\n    public function info(string $message, array $context = []): void\n    {\n        $this->records[] = 'INFO ' . $message;\n    }\n\n    public function error(string $message, array $context = []): void\n    {\n        $this->records[] = 'ERROR ' . $message;\n    }\n}\n\nfunction checkout(Logger $logger, int $orderId): void\n{\n    $logger->info('Order placed', ['order_id' => $orderId]);\n}\n\n$logger = new ArrayLogger();\ncheckout($logger, 7);\necho implode(PHP_EOL, $logger->records), PHP_EOL;",
+            "<?php\ndeclare(strict_types=1);\n\n// عقد مسجل بشكل PSR-3 (إنتاج: استخدم حزمة psr/log).\ninterface Logger\n{\n    public function info(string $message, array $context = []): void;\n    public function error(string $message, array $context = []): void;\n}\n\nfinal class ArrayLogger implements Logger\n{\n    /** @var array<string> */\n    public array $records = [];\n\n    public function info(string $message, array $context = []): void\n    {\n        $this->records[] = 'INFO ' . $message;\n    }\n\n    public function error(string $message, array $context = []): void\n    {\n        $this->records[] = 'ERROR ' . $message;\n    }\n}\n\nfunction checkout(Logger $logger, int $orderId): void\n{\n    $logger->info('Order placed', ['order_id' => $orderId]);\n}\n\n$logger = new ArrayLogger();\ncheckout($logger, 7);\necho implode(PHP_EOL, $logger->records), PHP_EOL;",
           explanation: {
             ar: "عقد سجل معياري الشكل يبدل منفذه بلا لمس منطق.",
             en: "A standard-shaped log contract swapping implementation without touching logic.",
@@ -281,7 +281,7 @@ export const phpUnit3Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "php",
-          code: '<?php\ndeclare(strict_types=1);\n\n// Decision: adopt Library A; B is abandoned with a known vulnerability.\nfunction scoreLibrary(bool $maintained, bool $tested, bool $safe, bool $license, bool $docs): int\n{\n    return ($maintained ? 25 : 0) + ($tested ? 25 : 0) + ($safe ? 25 : 0)\n        + ($license ? 15 : 0) + ($docs ? 10 : 0);\n}\n\n$a = scoreLibrary(true, true, true, true, true);\n$b = scoreLibrary(false, false, false, true, false);\necho "Library A: {$a} adopt", PHP_EOL;\necho "Library B: {$b} reject", PHP_EOL;',
+          code: '<?php\ndeclare(strict_types=1);\n\n// قرار: تبنَّ مكتبة A؛ B مهجورة بثغرة معروفة.\nfunction scoreLibrary(bool $maintained, bool $tested, bool $safe, bool $license, bool $docs): int\n{\n    return ($maintained ? 25 : 0) + ($tested ? 25 : 0) + ($safe ? 25 : 0)\n        + ($license ? 15 : 0) + ($docs ? 10 : 0);\n}\n\n$a = scoreLibrary(true, true, true, true, true);\n$b = scoreLibrary(false, false, false, true, false);\necho "Library A: {$a} adopt", PHP_EOL;\necho "Library B: {$b} reject", PHP_EOL;',
           explanation: {
             ar: "قرار موثق بمعايير لا انطباع شهرة.",
             en: "A criteria-documented decision, not a fame impression.",
@@ -307,7 +307,7 @@ export const phpUnit3Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "php",
-          code: "<?php\ndeclare(strict_types=1);\n\ninterface SimpleLogger\n{\n    public function log(string $level, string $message): void;\n}\n\nfinal class ConsoleLogger implements SimpleLogger\n{\n    public function log(string $level, string $message): void\n    {\n        printf(\"[%s] %s%s\", strtoupper($level), $message, PHP_EOL);\n    }\n}\n\nfinal class NullLogger implements SimpleLogger\n{\n    public function log(string $level, string $message): void\n    {\n        // Intentionally silent for tests.\n    }\n}\n\nfunction placeOrder(SimpleLogger $logger): void\n{\n    $logger->log('info', 'Order placed');\n}\n\nplaceOrder(new ConsoleLogger());\nplaceOrder(new NullLogger());\necho 'Same function, swapped logger.', PHP_EOL;",
+          code: "<?php\ndeclare(strict_types=1);\n\ninterface SimpleLogger\n{\n    public function log(string $level, string $message): void;\n}\n\nfinal class ConsoleLogger implements SimpleLogger\n{\n    public function log(string $level, string $message): void\n    {\n        printf(\"[%s] %s%s\", strtoupper($level), $message, PHP_EOL);\n    }\n}\n\nfinal class NullLogger implements SimpleLogger\n{\n    public function log(string $level, string $message): void\n    {\n        // صامت بقصد لاختبارات.\n    }\n}\n\nfunction placeOrder(SimpleLogger $logger): void\n{\n    $logger->log('info', 'Order placed');\n}\n\nplaceOrder(new ConsoleLogger());\nplaceOrder(new NullLogger());\necho 'Same function, swapped logger.', PHP_EOL;",
           explanation: {
             ar: "عقد واحد ومنفذان يثبتان حرية تبديل معيارية.",
             en: "One contract and two implementations prove standards interchangeability.",
@@ -367,7 +367,7 @@ export const phpUnit3Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "<?php\ndeclare(strict_types=1);\n\n// Sanad Academy — PHP course demo: framework map by product need.\n$choices = [\n    'Fast comprehensive web product' => 'Laravel',\n    'Long complex strict project' => 'Symfony',\n    'Lightweight API service' => 'Slim',\n    'Small library or tool' => 'No framework',\n];\n\nforeach ($choices as $need => $choice) {\n    printf(\"%-34s -> %s%s\", $need, $choice, PHP_EOL);\n}",
+    code: "<?php\ndeclare(strict_types=1);\n\n// أكاديمية سند — عرض كورس PHP: خريطة إطار بحاجة منتج.\n$choices = [\n    'Fast comprehensive web product' => 'Laravel',\n    'Long complex strict project' => 'Symfony',\n    'Lightweight API service' => 'Slim',\n    'Small library or tool' => 'No framework',\n];\n\nforeach ($choices as $need => $choice) {\n    printf(\"%-34s -> %s%s\", $need, $choice, PHP_EOL);\n}",
     quiz: [
       {
         questionAr:
@@ -524,7 +524,7 @@ export const phpUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "php",
           snippet:
-            "<?php\ndeclare(strict_types=1);\n\nfunction discountedCents(int $cents, int $percent): int\n{\n    if ($cents < 0 || $percent < 0 || $percent > 100) {\n        throw new InvalidArgumentException('Invalid discount input.');\n    }\n    return $cents - intdiv($cents * $percent, 100);\n}\n\n// Miniature assertions (production: PHPUnit TestCase with assertSame).\n$cases = [\n    // [cents, percent, expected]\n    [10000, 0, 10000],\n    [10000, 10, 9000],\n    [10000, 100, 0],\n    [999, 50, 500],\n];\n\nforeach ($cases as [$cents, $percent, $expected]) {\n    $actual = discountedCents($cents, $percent);\n    printf(\"[%s] %d at %d%% = %d%s\", $actual === $expected ? 'PASS' : 'FAIL', $cents, $percent, $actual, PHP_EOL);\n}\n\ntry {\n    discountedCents(1000, 101);\n    echo \"[FAIL] exception expected\", PHP_EOL;\n} catch (InvalidArgumentException) {\n    echo \"[PASS] invalid percent throws\", PHP_EOL;\n}",
+            "<?php\ndeclare(strict_types=1);\n\nfunction discountedCents(int $cents, int $percent): int\n{\n    if ($cents < 0 || $percent < 0 || $percent > 100) {\n        throw new InvalidArgumentException('Invalid discount input.');\n    }\n    return $cents - intdiv($cents * $percent, 100);\n}\n\n// تأكيدات مصغرة (إنتاج: PHPUnit TestCase بـassertSame).\n$cases = [\n    // [cents, percent, expected]\n    [10000, 0, 10000],\n    [10000, 10, 9000],\n    [10000, 100, 0],\n    [999, 50, 500],\n];\n\nforeach ($cases as [$cents, $percent, $expected]) {\n    $actual = discountedCents($cents, $percent);\n    printf(\"[%s] %d at %d%% = %d%s\", $actual === $expected ? 'PASS' : 'FAIL', $cents, $percent, $actual, PHP_EOL);\n}\n\ntry {\n    discountedCents(1000, 101);\n    echo \"[FAIL] exception expected\", PHP_EOL;\n} catch (InvalidArgumentException) {\n    echo \"[PASS] invalid percent throws\", PHP_EOL;\n}",
           explanation: {
             ar: "حدود صفر وكامل وتقريب واستثناء: اختبار يمنع فشلًا حقيقيًا.",
             en: "Zero, full, rounding, and exception boundaries: a test preventing real failure.",
@@ -614,7 +614,7 @@ export const phpUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "php",
           snippet:
-            "<?php\ndeclare(strict_types=1);\n\ninterface Mailer\n{\n    public function send(string $to, string $subject): void;\n}\n\nfinal class FakeMailer implements Mailer\n{\n    /** @var array<string> */\n    public array $sent = [];\n\n    public function send(string $to, string $subject): void\n    {\n        $this->sent[] = \"{$to}|{$subject}\";\n    }\n}\n\nfinal class Notifier\n{\n    public function __construct(private readonly Mailer $mailer) {}\n\n    public function articlePublished(string $authorEmail, string $title): void\n    {\n        $this->mailer->send($authorEmail, \"Published: {$title}\");\n    }\n}\n\n// Test: arrange fake, act, assert recorded interaction.\n$mailer = new FakeMailer();\n(new Notifier($mailer))->articlePublished('sara@example.com', 'Modern PHP');\n\n$expected = ['sara@example.com|Published: Modern PHP'];\nprintf(\"[%s] mail recorded exactly once%s\", $mailer->sent === $expected ? 'PASS' : 'FAIL', PHP_EOL);",
+            "<?php\ndeclare(strict_types=1);\n\ninterface Mailer\n{\n    public function send(string $to, string $subject): void;\n}\n\nfinal class FakeMailer implements Mailer\n{\n    /** @var array<string> */\n    public array $sent = [];\n\n    public function send(string $to, string $subject): void\n    {\n        $this->sent[] = \"{$to}|{$subject}\";\n    }\n}\n\nfinal class Notifier\n{\n    public function __construct(private readonly Mailer $mailer) {}\n\n    public function articlePublished(string $authorEmail, string $title): void\n    {\n        $this->mailer->send($authorEmail, \"Published: {$title}\");\n    }\n}\n\n// اختبار: رتب وهميًا وافعل وأكّد تفاعلًا مسجلًا.\n$mailer = new FakeMailer();\n(new Notifier($mailer))->articlePublished('sara@example.com', 'Modern PHP');\n\n$expected = ['sara@example.com|Published: Modern PHP'];\nprintf(\"[%s] mail recorded exactly once%s\", $mailer->sent === $expected ? 'PASS' : 'FAIL', PHP_EOL);",
           explanation: {
             ar: "حد خارجي وهمي ومنطق حقيقي: اختبار سريع حتمي.",
             en: "External boundary faked, real logic: a fast deterministic test.",
@@ -651,7 +651,7 @@ export const phpUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "php",
           snippet:
-            "<?php\ndeclare(strict_types=1);\n\n// Integration test: real SQL, isolated in-memory database.\n$pdo = new PDO('sqlite::memory:', options: [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);\n$pdo->exec('CREATE TABLE articles (id INTEGER PRIMARY KEY, owner_id INTEGER, title TEXT)');\n$pdo->exec(\"INSERT INTO articles (id, owner_id, title) VALUES (1, 1, 'Mine')\");\n\nfunction deleteOwned(PDO $pdo, int $id, int $owner): bool\n{\n    $stmt = $pdo->prepare('DELETE FROM articles WHERE id = :id AND owner_id = :owner');\n    $stmt->execute(['id' => $id, 'owner' => $owner]);\n    return $stmt->rowCount() === 1;\n}\n\nprintf(\"[%s] non-owner cannot delete%s\", deleteOwned($pdo, 1, 2) === false ? 'PASS' : 'FAIL', PHP_EOL);\nprintf(\"[%s] owner can delete%s\", deleteOwned($pdo, 1, 1) === true ? 'PASS' : 'FAIL', PHP_EOL);\nprintf(\"[%s] second delete is no-op%s\", deleteOwned($pdo, 1, 1) === false ? 'PASS' : 'FAIL', PHP_EOL);",
+            "<?php\ndeclare(strict_types=1);\n\n// اختبار تكامل: SQL حقيقي، قاعدة ذاكرة معزولة.\n$pdo = new PDO('sqlite::memory:', options: [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);\n$pdo->exec('CREATE TABLE articles (id INTEGER PRIMARY KEY, owner_id INTEGER, title TEXT)');\n$pdo->exec(\"INSERT INTO articles (id, owner_id, title) VALUES (1, 1, 'Mine')\");\n\nfunction deleteOwned(PDO $pdo, int $id, int $owner): bool\n{\n    $stmt = $pdo->prepare('DELETE FROM articles WHERE id = :id AND owner_id = :owner');\n    $stmt->execute(['id' => $id, 'owner' => $owner]);\n    return $stmt->rowCount() === 1;\n}\n\nprintf(\"[%s] non-owner cannot delete%s\", deleteOwned($pdo, 1, 2) === false ? 'PASS' : 'FAIL', PHP_EOL);\nprintf(\"[%s] owner can delete%s\", deleteOwned($pdo, 1, 1) === true ? 'PASS' : 'FAIL', PHP_EOL);\nprintf(\"[%s] second delete is no-op%s\", deleteOwned($pdo, 1, 1) === false ? 'PASS' : 'FAIL', PHP_EOL);",
           explanation: {
             ar: "`SQL` حقيقي معزول يثبت ملكية لا تحاكيها وحدة.",
             en: "Real isolated SQL proving ownership a unit cannot simulate.",
@@ -813,7 +813,7 @@ export const phpUnit3Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "<?php\ndeclare(strict_types=1);\n\n// Sanad Academy — PHP course demo: arrange, act, assert.\nfunction addCents(int $a, int $b): int\n{\n    return $a + $b;\n}\n\n// Arrange\n$price = 4999;\n$shipping = 500;\n\n// Act\n$total = addCents($price, $shipping);\n\n// Assert\nprintf(\"[%s] total is 5499 (got %d)%s\", $total === 5499 ? 'PASS' : 'FAIL', $total, PHP_EOL);",
+    code: "<?php\ndeclare(strict_types=1);\n\n// أكاديمية سند — عرض كورس PHP: ترتيب وفعل وتأكيد.\nfunction addCents(int $a, int $b): int\n{\n    return $a + $b;\n}\n\n// Arrange\n$price = 4999;\n$shipping = 500;\n\n// Act\n$total = addCents($price, $shipping);\n\n// Assert\nprintf(\"[%s] total is 5499 (got %d)%s\", $total === 5499 ? 'PASS' : 'FAIL', $total, PHP_EOL);",
     quiz: [
       {
         questionAr:
@@ -970,7 +970,7 @@ export const phpUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "php",
           snippet:
-            "<?php\ndeclare(strict_types=1);\n\nfinal class Course\n{\n    public function __construct(public readonly string $title) {}\n}\n\n/** @param array<int, Course> $courses */\nfunction findCourse(array $courses, int $id): ?Course\n{\n    return $courses[$id] ?? null;\n}\n\n$courses = [1 => new Course('PHP'), 2 => new Course('Rust')];\n\n// Analyzer-safe: null checked before use.\n$course = findCourse($courses, 3);\necho $course?->title ?? 'Course not found', PHP_EOL;\n\n$found = findCourse($courses, 1);\necho $found?->title ?? 'Course not found', PHP_EOL;",
+            "<?php\ndeclare(strict_types=1);\n\nfinal class Course\n{\n    public function __construct(public readonly string $title) {}\n}\n\n/** @param array<int, Course> $courses */\nfunction findCourse(array $courses, int $id): ?Course\n{\n    return $courses[$id] ?? null;\n}\n\n$courses = [1 => new Course('PHP'), 2 => new Course('Rust')];\n\n// آمن محلل: null مفحوص قبل استخدام.\n$course = findCourse($courses, 3);\necho $course?->title ?? 'Course not found', PHP_EOL;\n\n$found = findCourse($courses, 1);\necho $found?->title ?? 'Course not found', PHP_EOL;",
           explanation: {
             ar: "نوع قابل خلو معلن وفحص صريح يرضيان محللًا ومستخدمًا.",
             en: "Declared nullable type and explicit check satisfying analyzer and user.",
@@ -1067,7 +1067,7 @@ export const phpUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "php",
           snippet:
-            "<?php\ndeclare(strict_types=1);\n\ninterface Clock\n{\n    public function now(): DateTimeImmutable;\n}\n\nfinal class SystemClock implements Clock\n{\n    public function now(): DateTimeImmutable\n    {\n        return new DateTimeImmutable('now', new DateTimeZone('UTC'));\n    }\n}\n\nfinal class FixedClock implements Clock\n{\n    public function __construct(private readonly DateTimeImmutable $fixed) {}\n\n    public function now(): DateTimeImmutable\n    {\n        return $this->fixed;\n    }\n}\n\nfinal class ExamScheduler\n{\n    public function __construct(private readonly Clock $clock) {}\n\n    public function examDate(): string\n    {\n        return $this->clock->now()->add(new DateInterval('P14D'))->format('Y-m-d');\n    }\n}\n\n// Bootstrap edge wires implementations; logic receives interfaces.\n$testScheduler = new ExamScheduler(new FixedClock(new DateTimeImmutable('2026-12-27', new DateTimeZone('UTC'))));\necho 'Exam date (fixed clock): ', $testScheduler->examDate(), PHP_EOL;",
+            "<?php\ndeclare(strict_types=1);\n\ninterface Clock\n{\n    public function now(): DateTimeImmutable;\n}\n\nfinal class SystemClock implements Clock\n{\n    public function now(): DateTimeImmutable\n    {\n        return new DateTimeImmutable('now', new DateTimeZone('UTC'));\n    }\n}\n\nfinal class FixedClock implements Clock\n{\n    public function __construct(private readonly DateTimeImmutable $fixed) {}\n\n    public function now(): DateTimeImmutable\n    {\n        return $this->fixed;\n    }\n}\n\nfinal class ExamScheduler\n{\n    public function __construct(private readonly Clock $clock) {}\n\n    public function examDate(): string\n    {\n        return $this->clock->now()->add(new DateInterval('P14D'))->format('Y-m-d');\n    }\n}\n\n// حافة بدء توصل تنفيذات؛ منطق يستقبل واجهات.\n$testScheduler = new ExamScheduler(new FixedClock(new DateTimeImmutable('2026-12-27', new DateTimeZone('UTC'))));\necho 'Exam date (fixed clock): ', $testScheduler->examDate(), PHP_EOL;",
           explanation: {
             ar: "وقت محقون بواجهة يجعل اختبار تواريخ حتميًا بلا انتظار.",
             en: "Injected clock interface making date tests deterministic without waiting.",
@@ -1104,7 +1104,7 @@ export const phpUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "php",
           snippet:
-            "<?php\ndeclare(strict_types=1);\n\n// Before: pricing logic buried in a controller.\n// After: extracted domain service, behavior unchanged, now unit-testable.\nfinal class PricingService\n{\n    public function totalWithShipping(int $subtotalCents): int\n    {\n        $shipping = $subtotalCents >= 10000 ? 0 : 500;\n        return $subtotalCents + $shipping;\n    }\n}\n\n$pricing = new PricingService();\nforeach ([5000, 10000, 15000] as $subtotal) {\n    printf(\"Subtotal %d -> total %d%s\", $subtotal, $pricing->totalWithShipping($subtotal), PHP_EOL);\n}\necho 'Behavior preserved; logic now testable without HTTP.', PHP_EOL;",
+            "<?php\ndeclare(strict_types=1);\n\n// قبل: منطق تسعير مدفون في متحكم.\n// بعد: خدمة مجال مستخرجة، سلوك بلا تغيير، الآن قابلة اختبار وحدة.\nfinal class PricingService\n{\n    public function totalWithShipping(int $subtotalCents): int\n    {\n        $shipping = $subtotalCents >= 10000 ? 0 : 500;\n        return $subtotalCents + $shipping;\n    }\n}\n\n$pricing = new PricingService();\nforeach ([5000, 10000, 15000] as $subtotal) {\n    printf(\"Subtotal %d -> total %d%s\", $subtotal, $pricing->totalWithShipping($subtotal), PHP_EOL);\n}\necho 'Behavior preserved; logic now testable without HTTP.', PHP_EOL;",
           explanation: {
             ar: "استخراج خدمة بسلوك ثابت وحد شحن مجاني مختبر حدوديًا.",
             en: "Extracting a service with fixed behavior and a boundary-tested free-shipping threshold.",
@@ -1266,7 +1266,7 @@ export const phpUnit3Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "<?php\ndeclare(strict_types=1);\n\n// Sanad Academy — PHP course demo: quality gates in order.\n$gates = ['format', 'static analysis', 'unit tests', 'integration tests', 'dependency audit'];\n\nforeach ($gates as $i => $gate) {\n    printf(\"%d. %s%s\", $i + 1, $gate, PHP_EOL);\n}\necho 'All gates green before merge.', PHP_EOL;",
+    code: "<?php\ndeclare(strict_types=1);\n\n// أكاديمية سند — عرض كورس PHP: بوابات جودة بترتيب.\n$gates = ['format', 'static analysis', 'unit tests', 'integration tests', 'dependency audit'];\n\nforeach ($gates as $i => $gate) {\n    printf(\"%d. %s%s\", $i + 1, $gate, PHP_EOL);\n}\necho 'All gates green before merge.', PHP_EOL;",
     quiz: [
       {
         questionAr:
@@ -1522,7 +1522,7 @@ export const phpUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "php",
           snippet:
-            "<?php\ndeclare(strict_types=1);\n\nfinal class ArrayCache\n{\n    /** @var array<string, array{value: mixed, expires: int}> */\n    private array $store = [];\n\n    public function get(string $key): mixed\n    {\n        $entry = $this->store[$key] ?? null;\n        if ($entry === null || $entry['expires'] < time()) {\n            unset($this->store[$key]);\n            return null;\n        }\n        return $entry['value'];\n    }\n\n    public function set(string $key, mixed $value, int $ttlSeconds): void\n    {\n        $this->store[$key] = ['value' => $value, 'expires' => time() + $ttlSeconds];\n    }\n\n    public function delete(string $key): void\n    {\n        unset($this->store[$key]);\n    }\n}\n\n$cache = new ArrayCache();\n$computations = 0;\n$expensive = function () use ($cache, &$computations): string {\n    $cached = $cache->get('catalog:v1');\n    if ($cached !== null) {\n        return $cached . ' (cache hit)';\n    }\n    $computations++;\n    $value = 'Catalog computed';\n    $cache->set('catalog:v1', $value, 60);\n    return $value . ' (computed)';\n};\n\necho $expensive(), PHP_EOL;\necho $expensive(), PHP_EOL;\n$cache->delete('catalog:v1'); // data changed: invalidate\necho $expensive(), PHP_EOL;\necho \"Computations: {$computations}\", PHP_EOL;",
+            "<?php\ndeclare(strict_types=1);\n\nfinal class ArrayCache\n{\n    /** @var array<string, array{value: mixed, expires: int}> */\n    private array $store = [];\n\n    public function get(string $key): mixed\n    {\n        $entry = $this->store[$key] ?? null;\n        if ($entry === null || $entry['expires'] < time()) {\n            unset($this->store[$key]);\n            return null;\n        }\n        return $entry['value'];\n    }\n\n    public function set(string $key, mixed $value, int $ttlSeconds): void\n    {\n        $this->store[$key] = ['value' => $value, 'expires' => time() + $ttlSeconds];\n    }\n\n    public function delete(string $key): void\n    {\n        unset($this->store[$key]);\n    }\n}\n\n$cache = new ArrayCache();\n$computations = 0;\n$expensive = function () use ($cache, &$computations): string {\n    $cached = $cache->get('catalog:v1');\n    if ($cached !== null) {\n        return $cached . ' (cache hit)';\n    }\n    $computations++;\n    $value = 'Catalog computed';\n    $cache->set('catalog:v1', $value, 60);\n    return $value . ' (computed)';\n};\n\necho $expensive(), PHP_EOL;\necho $expensive(), PHP_EOL;\n$cache->delete('catalog:v1'); // بيانات تغيرت: أبطل\necho $expensive(), PHP_EOL;\necho \"Computations: {$computations}\", PHP_EOL;",
           explanation: {
             ar: "إصابة كاش وإبطال عند تغيير: سرعة بلا ماضٍ معروض.",
             en: "Cache hit and invalidation on change: speed without displaying the past.",
@@ -1722,7 +1722,7 @@ export const phpUnit3Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "<?php\ndeclare(strict_types=1);\n\n// Sanad Academy — PHP course demo: measure, then optimize.\n$start = microtime(true);\n$total = 0;\nfor ($i = 1; $i <= 100000; $i++) {\n    $total += $i;\n}\nprintf(\"Sum %d in %.2f ms%s\", $total, (microtime(true) - $start) * 1000, PHP_EOL);\necho 'Rule: profile first, optimize the measured bottleneck.', PHP_EOL;",
+    code: "<?php\ndeclare(strict_types=1);\n\n// أكاديمية سند — عرض كورس PHP: قس، ثم حسّن.\n$start = microtime(true);\n$total = 0;\nfor ($i = 1; $i <= 100000; $i++) {\n    $total += $i;\n}\nprintf(\"Sum %d in %.2f ms%s\", $total, (microtime(true) - $start) * 1000, PHP_EOL);\necho 'Rule: profile first, optimize the measured bottleneck.', PHP_EOL;",
     quiz: [
       {
         questionAr:

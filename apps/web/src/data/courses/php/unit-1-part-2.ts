@@ -371,7 +371,7 @@ export const phpUnit1Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "<?php\ndeclare(strict_types=1);\n\n// Sanad Academy — PHP course demo: match, named arguments, generators.\nfunction grade(int $score): string\n{\n    return match (true) {\n        $score >= 90 => 'A',\n        $score >= 75 => 'B',\n        $score >= 60 => 'C',\n        default => 'F',\n    };\n}\n\nforeach ([95, 82, 61, 40] as $score) {\n    printf(\"%d -> %s%s\", $score, grade($score), PHP_EOL);\n}",
+    code: "<?php\ndeclare(strict_types=1);\n\n// أكاديمية سند — عرض كورس PHP: match ووسائط مسماة ومولدات.\nfunction grade(int $score): string\n{\n    return match (true) {\n        $score >= 90 => 'A',\n        $score >= 75 => 'B',\n        $score >= 60 => 'C',\n        default => 'F',\n    };\n}\n\nforeach ([95, 82, 61, 40] as $score) {\n    printf(\"%d -> %s%s\", $score, grade($score), PHP_EOL);\n}",
     quiz: [
       {
         questionAr:
@@ -828,7 +828,7 @@ export const phpUnit1Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "<?php\ndeclare(strict_types=1);\n\n// Sanad Academy — PHP course demo: enum state machine with behavior.\nenum LessonState: string\n{\n    case Locked = 'locked';\n    case Available = 'available';\n    case Completed = 'completed';\n\n    public function canOpen(): bool\n    {\n        return $this !== self::Locked;\n    }\n}\n\nforeach (LessonState::cases() as $state) {\n    printf(\"%-10s can open: %s%s\", $state->value, $state->canOpen() ? 'yes' : 'no', PHP_EOL);\n}",
+    code: "<?php\ndeclare(strict_types=1);\n\n// أكاديمية سند — عرض كورس PHP: آلة حالة enum بسلوك.\nenum LessonState: string\n{\n    case Locked = 'locked';\n    case Available = 'available';\n    case Completed = 'completed';\n\n    public function canOpen(): bool\n    {\n        return $this !== self::Locked;\n    }\n}\n\nforeach (LessonState::cases() as $state) {\n    printf(\"%-10s can open: %s%s\", $state->value, $state->canOpen() ? 'yes' : 'no', PHP_EOL);\n}",
     quiz: [
       {
         questionAr:
@@ -1284,7 +1284,7 @@ export const phpUnit1Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "<?php\ndeclare(strict_types=1);\n\n// Sanad Academy — PHP course demo: typed errors and immutable dates.\n$now = new DateTimeImmutable('2026-12-27 20:00:00', new DateTimeZone('UTC'));\n$exam = $now->add(new DateInterval('P14D'));\n\nprintf(\"Course starts %s UTC%s\", $now->format('Y-m-d H:i'), PHP_EOL);\nprintf(\"Final exam   %s UTC (%d days later)%s\", $exam->format('Y-m-d H:i'), $now->diff($exam)->days, PHP_EOL);",
+    code: "<?php\ndeclare(strict_types=1);\n\n// أكاديمية سند — عرض كورس PHP: أخطاء مكتوبة النوع وتواريخ ثابتة.\n$now = new DateTimeImmutable('2026-12-27 20:00:00', new DateTimeZone('UTC'));\n$exam = $now->add(new DateInterval('P14D'));\n\nprintf(\"Course starts %s UTC%s\", $now->format('Y-m-d H:i'), PHP_EOL);\nprintf(\"Final exam   %s UTC (%d days later)%s\", $exam->format('Y-m-d H:i'), $now->diff($exam)->days, PHP_EOL);",
     quiz: [
       {
         questionAr:
@@ -1580,7 +1580,7 @@ export const phpUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "php",
           snippet:
-            "<?php\ndeclare(strict_types=1);\n\nenum Category: string\n{\n    case Food = 'food';\n    case Transport = 'transport';\n    case Books = 'books';\n    case Other = 'other';\n}\n\n// Minimal criteria check: each returns bool, failures exit non-zero.\n$checks = [\n    'positive amount accepted' => fn(): bool => (new class {\n        public function __construct(public readonly int $cents = 100) {}\n    })->cents === 100,\n    'json round-trip keeps Arabic' => function (): bool {\n        $json = json_encode(['d' => 'بقالة'], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);\n        return json_decode($json, true, flags: JSON_THROW_ON_ERROR)['d'] === 'بقالة';\n    },\n    'category enum is backed' => fn(): bool => Category::from('food') === Category::Food,\n];\n\n$failed = 0;\nforeach ($checks as $label => $check) {\n    $ok = $check();\n    printf(\"[%s] %s%s\", $ok ? 'PASS' : 'FAIL', $label, PHP_EOL);\n    $failed += $ok ? 0 : 1;\n}\n\necho $failed === 0 ? 'All criteria passed.' . PHP_EOL : \"{$failed} criteria failed.\" . PHP_EOL;\nexit($failed === 0 ? 0 : 1);",
+            "<?php\ndeclare(strict_types=1);\n\nenum Category: string\n{\n    case Food = 'food';\n    case Transport = 'transport';\n    case Books = 'books';\n    case Other = 'other';\n}\n\n// فحص معايير أدنى: كل يعيد bool، فشل يخرج غير صفر.\n$checks = [\n    'positive amount accepted' => fn(): bool => (new class {\n        public function __construct(public readonly int $cents = 100) {}\n    })->cents === 100,\n    'json round-trip keeps Arabic' => function (): bool {\n        $json = json_encode(['d' => 'بقالة'], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);\n        return json_decode($json, true, flags: JSON_THROW_ON_ERROR)['d'] === 'بقالة';\n    },\n    'category enum is backed' => fn(): bool => Category::from('food') === Category::Food,\n];\n\n$failed = 0;\nforeach ($checks as $label => $check) {\n    $ok = $check();\n    printf(\"[%s] %s%s\", $ok ? 'PASS' : 'FAIL', $label, PHP_EOL);\n    $failed += $ok ? 0 : 1;\n}\n\necho $failed === 0 ? 'All criteria passed.' . PHP_EOL : \"{$failed} criteria failed.\" . PHP_EOL;\nexit($failed === 0 ? 0 : 1);",
           explanation: {
             ar: "تحقق منظم بمعايير ورمز خروج: بذرة اختبارات آلية قادمة.",
             en: "Organized criteria verification with an exit code: the seed of coming automated tests.",
@@ -1742,7 +1742,7 @@ export const phpUnit1Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "<?php\ndeclare(strict_types=1);\n\n// Sanad Academy — PHP course demo: unit 1 project in miniature.\nenum Category: string\n{\n    case Food = 'food';\n    case Books = 'books';\n}\n\n$expenses = [\n    ['cents' => 2500, 'category' => Category::Food],\n    ['cents' => 4999, 'category' => Category::Books],\n];\n\n$total = array_reduce($expenses, fn(int $s, array $e): int => $s + $e['cents'], 0);\nprintf(\"Expenses: %d, total %.2f%s\", count($expenses), $total / 100, PHP_EOL);\necho 'Unit 1 gate: score >= 60% to advance.', PHP_EOL;",
+    code: "<?php\ndeclare(strict_types=1);\n\n// أكاديمية سند — عرض كورس PHP: مشروع وحدة 1 مصغر.\nenum Category: string\n{\n    case Food = 'food';\n    case Books = 'books';\n}\n\n$expenses = [\n    ['cents' => 2500, 'category' => Category::Food],\n    ['cents' => 4999, 'category' => Category::Books],\n];\n\n$total = array_reduce($expenses, fn(int $s, array $e): int => $s + $e['cents'], 0);\nprintf(\"Expenses: %d, total %.2f%s\", count($expenses), $total / 100, PHP_EOL);\necho 'Unit 1 gate: score >= 60% to advance.', PHP_EOL;",
     quiz: [
       {
         questionAr:
