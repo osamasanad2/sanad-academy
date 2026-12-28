@@ -19,6 +19,8 @@ export type InteractiveNode = {
   examples: string[];
   /** Accent hue used for the node gradient. */
   hue: number;
+  /** Device pictogram for topology layouts. */
+  icon?: "pc" | "switch" | "router" | "cloud" | "server";
 };
 
 export type InteractiveStep = {
@@ -34,7 +36,7 @@ export type LessonInteractive = {
   title: LocalizedText;
   intro: LocalizedText;
   /** "stack" = layered model, "flow" = left-to-right journey, "tree" = hierarchy. */
-  layout: "stack" | "flow" | "tree";
+  layout: "stack" | "flow" | "tree" | "topology";
   nodes: InteractiveNode[];
   steps: InteractiveStep[];
 };
@@ -204,10 +206,11 @@ const packetJourney: LessonInteractive = {
     ar: "شغّل المحاكاة وتتبّع حزمة واحدة من جهازك حتى الخادم: كل محطة تضيف غلافها أو تقرأه، وهذا هو جوهر عمل الشبكات.",
     en: "Play the simulation and follow one packet from your device to the server: each station adds or reads its wrapper — the heart of how networks work.",
   },
-  layout: "flow",
+  layout: "topology",
   nodes: [
     {
       id: "device",
+      icon: "pc",
       label: { ar: "جهازك (Your Device)", en: "Your Device" },
       role: { ar: "حيث تولد البيانات", en: "Where data is born" },
       detail: {
@@ -219,6 +222,7 @@ const packetJourney: LessonInteractive = {
     },
     {
       id: "switch",
+      icon: "switch",
       label: { ar: "المحوّل (Switch)", en: "Switch" },
       role: { ar: "يوزّع داخل الشبكة المحلية", en: "Distributes inside the LAN" },
       detail: {
@@ -230,6 +234,7 @@ const packetJourney: LessonInteractive = {
     },
     {
       id: "router",
+      icon: "router",
       label: { ar: "الموجّه (Router)", en: "Router" },
       role: { ar: "بوابتك إلى الإنترنت", en: "Your gateway to the internet" },
       detail: {
@@ -241,6 +246,7 @@ const packetJourney: LessonInteractive = {
     },
     {
       id: "isp",
+      icon: "cloud",
       label: { ar: "مزود الخدمة (ISP)", en: "ISP" },
       role: { ar: "شبكات وسيطة متسلسلة", en: "A chain of transit networks" },
       detail: {
@@ -252,6 +258,7 @@ const packetJourney: LessonInteractive = {
     },
     {
       id: "server",
+      icon: "server",
       label: { ar: "الخادم (Server)", en: "Server" },
       role: { ar: "يفك الأغلفة ويرد", en: "Unwraps and replies" },
       detail: {
