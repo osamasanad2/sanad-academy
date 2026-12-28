@@ -207,7 +207,10 @@ export const webSecurityUnit3Part1Lessons: CourseLesson[] = [
             ar: "حدود متناسبة مع كلفة وخطر كل عملية.",
             en: "Limits proportionate to each operation's cost and risk.",
           },
-          expectedOutput: "login 5/15min per account",
+          expectedOutput: `login {'per_account': '5/15min', 'per_ip': '20/15min'}
+coupon_guess {'per_account': '10/hour'}
+export {'per_user': '5/day', 'max_rows': 10000}
+search {'per_user': '60/min'}`,
         },
         callout: {
           kind: "tip",
@@ -631,7 +634,13 @@ export const webSecurityUnit3Part1Lessons: CourseLesson[] = [
             ar: "حدود عمق وكلفة وصلاحيات حقول قبل تنفيذ استعلام.",
             en: "Depth, cost, and field-permission limits before query execution.",
           },
-          expectedOutput: "maxDepth 8, maxComplexity 1000",
+          expectedOutput: `{
+  maxDepth: 8,
+  maxComplexity: 1000,
+  introspectionInProduction: false,
+  fieldPermissions: 'check per sensitive field and object',
+  timeoutMs: 5000
+}`,
         },
         callout: {
           kind: "warning",

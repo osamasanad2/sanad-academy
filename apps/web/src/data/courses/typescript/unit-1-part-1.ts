@@ -45,6 +45,42 @@ export const tsUnit1Part1Lessons: CourseLesson[] = [
     ],
     sections: [
       {
+        "title": {
+          "ar": "ابدأ عمليًا أولًا: أول نوع يمسك أول خطأ",
+          "en": "Start hands-on: your first type catches your first error"
+        },
+        "paragraphs": {
+          "ar": [
+            "قبل ملف الإعدادات، جرّب جوهر TypeScript في دقيقة: ثبّت Node.js (LTS) ثم الحزمة بأمر npm install -g typescript، واكتب الملف أدناه باسم hello.ts، ثم ترجمه وشغّله بالأمرين في التعليق. سترى أن النوع : number بعد اسم المتغير عقدٌ يفحصه المترجم قبل التشغيل.",
+            "ثم احذف التعليق عن السطر الأخير وحاول الترجمة مجددًا: سيرفض المترجم إسناد نص إلى متغير رقمي ويخبرك بالسطر والسبب، قبل أن يصل الخطأ إلى مستخدم. هذا الرفض المبكر هو ما تشتريه من TypeScript، وكل ما بعده في الدرس شرح لكيفية ضبطه."
+          ],
+          "en": [
+            "Before the config file, taste the essence of TypeScript in a minute: install Node.js (LTS), then the package with npm install -g typescript, write the file below as hello.ts, and compile and run it with the two commands in the comment. The : number after the variable name is a contract the compiler checks before anything runs.",
+            "Then uncomment the last line and compile again: the compiler refuses to assign text to a numeric variable and tells you the line and the reason, before the error ever reaches a user. That early refusal is what you buy from TypeScript; everything after it in this lesson is how to tune it."
+          ]
+        },
+        "code": {
+          "language": "typescript",
+          "snippet": "// الترجمة والتشغيل: npx tsc hello.ts && node hello.js\nconst lessonsDone: number = 3;\nconst learner: string = \"سارة\";\nconsole.log(`${learner} أكملت ${lessonsDone} دروس`);\n\n// جرّب إلغاء التعليق عن السطر التالي ولاحظ رفض المترجم:\n// lessonsDone = \"ثلاثة\"; // خطأ: نص لا يُسند إلى number",
+          "explanation": {
+            "ar": "نوعان صريحان وطباعة واحدة؛ والسطر المعلّق هو التجربة الأهم: فعّله لترى الخطأ وقت الترجمة لا وقت التشغيل.",
+            "en": "Two explicit types and one print; the commented line is the real experiment—enable it to see a compile-time error instead of a runtime one."
+          },
+          "expectedOutput": "سارة أكملت 3 دروس"
+        },
+        "callout": {
+          "kind": "tip",
+          "title": {
+            "ar": "نصيحة: أول نجاح قبل الخريطة",
+            "en": "Tip: first success before the map"
+          },
+          "body": {
+            "ar": "إذا ظهر خطأ عند تفعيل السطر الأخير فأنت نجحت، لا فشلت: المترجم أمسك خطأك قبل التشغيل، وهذا هو الدرس كله في سطر.",
+            "en": "If enabling the last line produces an error, you succeeded, not failed: the compiler caught your mistake before runtime, and that is the whole lesson in one line."
+          }
+        }
+      },
+      {
         title: {
           ar: "1. التصنيف البنيوي ومحو الأنواع وقت الترجمة",
           en: "1. Structural Typing and Compile-Time Type Erasure",

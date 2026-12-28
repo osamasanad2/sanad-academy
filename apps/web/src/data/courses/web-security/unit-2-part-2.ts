@@ -171,7 +171,7 @@ export const webSecurityUnit2Part2Lessons: CourseLesson[] = [
             ar: "حدود صريحة لكل طلب صادر يطلبه مستخدم.",
             en: "Explicit bounds for every user-requested outbound fetch.",
           },
-          expectedOutput: "max_redirects 3, timeout 5s, size cap",
+          expectedOutput: `{'max_redirects': 3, 'recheck_each_redirect': True, 'timeout_seconds': 5, 'max_response_bytes': 2000000, 'allowed_content_types': {'image/webp', 'image/jpeg', 'image/png'}, 'generic_errors_to_user': True}`,
         },
         callout: {
           kind: "note",

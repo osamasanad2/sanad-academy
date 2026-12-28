@@ -37,7 +37,7 @@ export const vueUnit1Part1Lessons: CourseLesson[] = [
     ],
     explanationAr: [
       "يُعدّ **Vue 3** إطار عمل تقدّميًا (Progressive Framework) لبناء واجهات المستخدم التصريحية؛ يجمع بين بساطة القوالب المستندة إلى HTML وقوة **Composition API** المكتوبة بـ TypeScript. عند بدء مشروع جديد في بيئة إنتاجية حديثة، تعتمد منظومة Vue الرسمية على **Vite** عبر الأداة `create-vue` التي تولّد بنية منظّمة تدعم التحديث اللحظي (HMR) وفحص الأنواع عبر `vue-tsc` دون تعقيد إعدادات التجميع اليدوي.",
-      "ينطلق كل تطبيق Vue 3 من استدعاء الدالة `createApp(App)` التي تُنشئ نسخة تطبيق معزولة (Application Instance) يمكن تسجيل المكوّنات العامة والموجّهات (Plugins) عليها دون تلويث الحالة العامة لنسخ أخرى في الصفحة نفسها. بعد ذلك، تُستدعى `app.mount('#app')` لربط المكوّن الجذري بعنصر حاوٍ في ملف `index.html` وتحويل شجرة المكوّنات إلى عقد DOM فعلية.",
+      "ينطلق كل تطبيق Vue 3 من استدعاء الدالة `createApp(App)` التي تُنشئ نسخة تطبيق معزولة (Application Instance) يمكن تسجيل المكوّنات العامة والإضافات (Plugins) عليها دون تلويث الحالة العامة لنسخ أخرى في الصفحة نفسها. بعد ذلك، تُستدعى `app.mount('#app')` لربط المكوّن الجذري بعنصر حاوٍ في ملف `index.html` وتحويل شجرة المكوّنات إلى عقد DOM فعلية.",
       "يعتمد التطوير القياسي في Vue 3 على **ملف المكوّن الواحد (Single-File Component — SFC)** بامتداد `.vue`، حيث يجمع في مكان واحد منطق TypeScript داخل `<script setup lang=\"ts\">` وهيكل الواجهة داخل `<template>` والتنسيقات المعزولة داخل `<style scoped>`. هذا التجميع يحقق مبدأ «التماسك الوظيفي» (Separation of Concerns by feature) بدل تفريق ملفات HTML وCSS وJS لنفس الميزة في مجلدات متباعدة.",
       "على مستوى الأداء، يختلف Vue 3 عن الأطر التي تقارن كامل شجرة DOM الافتراضية في كل تحديث؛ إذ يحلّل مُصرّف القوالب ملف `.vue` وقت البناء ليفرّق بين الأجزاء الثابتة والديناميكية. يرفع المُصرّف العقد الثابتة خارج دالة التصيير (**Static Hoisting**) ويُرفق بالعقد الديناميكية أعلامًا بتّية (**Patch Flags**) تخبر وقت التشغيل بأن يفحص النص أو الصنف المتغيّر فقط، مع الحفاظ على التهريب التلقائي للنصوص ضد هجمات حقن الشيفرة (XSS).",
     ],
@@ -48,6 +48,42 @@ export const vueUnit1Part1Lessons: CourseLesson[] = [
       "Under the hood, Vue 3 uses a **compiler-informed Virtual DOM**. Because templates follow a constrained, statically analyzable syntax, Vue's compiler hoists static subtrees out of the render function (**Static Hoisting**) and tags dynamic nodes with bitmask **Patch Flags** (`TEXT`, `CLASS`, `PROPS`). At runtime, Vue skips unchanged subtrees and patches only the exact dynamic bindings—while automatically HTML-escaping interpolations to prevent XSS.",
     ],
     sections: [
+      {
+        "title": {
+          "ar": "ابدأ عمليًا أولًا: أنشئ مشروع Vue وعدّادك الأول",
+          "en": "Start hands-on: create a Vue project and your first counter"
+        },
+        "paragraphs": {
+          "ar": [
+            "أنشئ مشروعك بالأداة الرسمية create-vue كما في الأوامر أدناه (اختر TypeScript عند السؤال)، ثم شغّل خادم التطوير وافتح العنوان المطبوع. بعدها استبدل محتوى src/App.vue بالعدّاد الصغير في التعليق واحفظ.",
+            "لاحظ الفكرة الجوهرية فورًا: الرقم متغير تفاعلي (ref)، والزر يغيّره، والواجهة تتحدث وحدها دون أن تلمس DOM بنفسك. هذه هي التفاعلية (Reactivity) التي يشرحها الدرس من الداخل بعد أن رأيتها تعمل بيدك."
+          ],
+          "en": [
+            "Scaffold your project with the official create-vue tool as below (choose TypeScript when asked), start the dev server, and open the printed address. Then replace src/App.vue with the small counter in the comment and save.",
+            "Notice the core idea immediately: the number is a reactive variable (ref), the button changes it, and the UI updates by itself without you touching the DOM. That is the reactivity this lesson explains from the inside, after you have seen it work in your hands."
+          ]
+        },
+        "code": {
+          "language": "bash",
+          "snippet": "# إنشاء مشروع Vue رسمي وتشغيله\nnpm create vue@latest sanad-vue\ncd sanad-vue\nnpm install\nnpm run dev\n# افتح العنوان المطبوع (غالبًا http://localhost:5173)\n# ثم ضع في src/App.vue:\n#   <script setup lang=\"ts\">\n#   import { ref } from 'vue'\n#   const count = ref(0) // عدّاد تفاعلي\n#   </script>\n#   <template>\n#     <button @click=\"count++\">ضغطات: {{ count }}</button>\n#   </template>",
+          "explanation": {
+            "ar": "إنشاء رسمي ثم تشغيل؛ والعدّاد في التعليق يريك التفاعلية كاملة في خمسة أسطر: حالة، وحدث، وعرض يتحدث وحده.",
+            "en": "Official scaffolding, then run; the counter in the comment shows reactivity whole in five lines: state, event, and a view that updates itself."
+          },
+          "expectedOutput": "VITE ready in 300 ms\n➜  Local:   http://localhost:5173/\n(ثم يظهر زر: ضغطات: 0، ويزيد مع كل ضغطة)"
+        },
+        "callout": {
+          "kind": "tip",
+          "title": {
+            "ar": "نصيحة: أول نجاح قبل الخريطة",
+            "en": "Tip: first success before the map"
+          },
+          "body": {
+            "ar": "اضغط الزر عشر مرات وغيّر الرقم الابتدائي؛ إحساسك بأن الواجهة تتبع الحالة هو أساس كل دروس Vue القادمة.",
+            "en": "Click the button ten times and change the starting number; feeling the UI follow the state is the foundation of every Vue lesson ahead."
+          }
+        }
+      },
       {
         title: {
           ar: "تهيئة المشروع مع Vite ونقطة الدخول `createApp`",
