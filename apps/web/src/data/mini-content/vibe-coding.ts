@@ -13,6 +13,12 @@ export const vibeCodingBodies: Record<string, MiniLessonBody> = {
       "This intensive program is your practical entry into a new way of building digital projects: you describe what you want in clear natural language, an AI model writes the code and organizes the files, and you handle direction, review, testing, and decisions. That does not mean programming no longer requires understanding; it means the starting point has changed. Instead of waiting through months of syntax before your first result, you start with a small real project, learn the concepts while building it, and discover for yourself where you need to go deeper later. All of this is possible from your phone, because chatting, reviewing, publishing, and monitoring automation do not necessarily require a laptop or a complex development environment on your device.",
       "The program consists of three hands-on lessons after this introduction, and each lesson ends with a tangible result rather than theory alone. In the first lesson you understand what vibe coding means, where the term came from, and how to write your first successful request to build a page. In the second you turn your idea into a section plan, build a site in stages, push it to GitHub, and publish it with a real link you can share. In the third you connect your project to GitHub and enable automatic deployment and scheduled tasks, so a single change is enough to update your site without repeated manual steps. This is an intensive launchpad, not a complete substitute for learning programming in depth; its value is a quick result and a sound foundation that makes it easier to choose your path in Sanad Academy's full courses afterward.",
     ],
+    prompt: {
+      titleAr: "برومبت حرفي جاهز للنسخ",
+      titleEn: "A literal copy-ready prompt",
+      textAr: "أريد بناء [وصف التطبيق في سطر] وأنا مبتدئ. قبل كتابة أي كود: اسألني ٥ أسئلة فقط لتحديد النطاق، ثم اعرض خطة من ٥ خطوات صغيرة قابلة للمراجعة، وانتظر موافقتي قبل التنفيذ.",
+      textEn: "I want to build [one-line app description] and I am a beginner. Before writing any code: ask me only 5 questions to fix the scope, then show a plan of 5 small reviewable steps, and wait for my approval before implementing.",
+    },
     sections: [
       {
         headingAr: "لماذا تغيرت نقطة البداية الآن؟",
@@ -111,6 +117,12 @@ export const vibeCodingBodies: Record<string, MiniLessonBody> = {
       "Vibe coding is a way of building software in which you describe what you want in natural language, an AI model writes the code, organizes the files, and suggests changes, while your role centers on defining the goal, reviewing the result, requesting specific improvements, and repeating the cycle until you reach what you want. The term became famous in February 2025 when Andrej Karpathy — the well-known AI researcher, a co-founder of OpenAI, and former head of AI at Tesla — wrote about it, describing his experience of almost giving in to the model's suggestions on small side projects, accepting code and trying it without reading every line. The expression spread quickly because it captured a real feeling among many developers and beginners as modern models grew strong at writing code.",
       "But note an important difference: what Karpathy described was a lighthearted experiment on side projects where it hardly mattered if something broke, whereas in this program we learn the responsible version of the same idea. Yes, you describe in plain language and build quickly from your phone, but you review what was built, test it, ask for explanations, and gradually understand how your project works. Understanding does not disappear in vibe coding; it moves from writing every line to steering, reviewing, spotting errors, and making design and product decisions. Practiced with that discipline, you build fast and learn at the same time, instead of accumulating code you do not understand that collapses at the first major change.",
     ],
+    prompt: {
+      titleAr: "برومبت حرفي جاهز للنسخ",
+      titleEn: "A literal copy-ready prompt",
+      textAr: "حوّل هذه الفكرة إلى مواصفة قصيرة: [الفكرة]. اكتب: الهدف، المستخدم، ٣ ميزات فقط للإصدار الأول، وما لن نبنيه الآن. ثم اقترح أول خطوة تنفيذ واحدة صغيرة.",
+      textEn: "Turn this idea into a short spec: [the idea]. Write: the goal, the user, only 3 features for version one, and what we will NOT build now. Then propose one small first implementation step.",
+    },
     sections: [
       {
         headingAr: "كيف يتغير دورك: من كاتب أسطر إلى مدير مشروع؟",
@@ -213,6 +225,12 @@ export const vibeCodingBodies: Record<string, MiniLessonBody> = {
       "In the previous lesson you built your first page and reviewed it inside the chat. Today we complete the most important leg of the journey: turning that version into a published site with a real link anyone can open from anywhere, all from your phone. The difference between a page inside a chat and a published site is large in both feeling and responsibility; a public link means your work can be shared, truly tested, and receive feedback, and it needs closer review before people see it. This step is what turns an experiment into a project, and it gives you strong motivation to continue because your result has become visible to the world.",
       "The road passes through four ordered stations: turning the idea into a clear section plan before any request, then building by chatting in small reviewable stages, then pushing the project to GitHub so the code and all its changes are saved somewhere safe, then publishing for free and sharing the link after testing it yourself. Each station protects the next; the plan prevents scatter, the stages prevent errors from piling up, saving to GitHub protects you from losing your work, and testing before sharing protects the visitor's first impression. Follow the order and you will find that publishing, which looks intimidating to a beginner, is a sequence of simple steps.",
     ],
+    prompt: {
+      titleAr: "برومبت حرفي جاهز للنسخ",
+      titleEn: "A literal copy-ready prompt",
+      textAr: "ابنِ صفحة هبوط عربية RTL لخدمة [الخدمة]: عنوان رئيسي، ٣ فوائد، زر واتساب، وقسم أسئلة شائعة. اجعلها ملفًا واحدًا جاهزًا للنشر، واشرح لي أين أغيّر النصوص والروابط.",
+      textEn: "Build an Arabic RTL landing page for [the service]: a headline, 3 benefits, a WhatsApp button, and an FAQ section. Make it one publish-ready file, and show me where to change the texts and links.",
+    },
     sections: [
       {
         headingAr: "حوّل الفكرة إلى خطة أقسام قبل أي طلب",
@@ -297,6 +315,12 @@ export const vibeCodingBodies: Record<string, MiniLessonBody> = {
       "The most powerful part of vibe coding is not only the speed of building, but what comes after it: automation. Your site deploys itself automatically on every approved change, scheduled tasks run on their own at their set time, and an alert reaches you when an error occurs instead of you discovering it late from a visitor. Automation at its core is a simple rule: if this happens, do that. You change the code and the site deploys; the time arrives and the task runs; a failure occurs and a notification reaches you. You design the rule once, carefully, and the system then executes it many times with a precision that never forgets or tires, shifting your energy from repeated manual steps to developing the project itself.",
       "In this lesson you connect your project to GitHub securely, enable automatic deployment so your site updates with every change you approve without manually uploading files or repeating publishing steps, then create one simple scheduled task and monitor it before expanding automation. All of that from your phone. But automation is a power that needs discipline: limited rather than broad permissions, alerts and review rather than blind operation, and gradual steps starting with what truly consumes your time. Whoever follows these rules gains an assistant working in the background; whoever neglects them may automate a mistake that repeats in silence. That is why we learn automation here as a responsibility, not merely a convenience.",
     ],
+    prompt: {
+      titleAr: "برومبت حرفي جاهز للنسخ",
+      titleEn: "A literal copy-ready prompt",
+      textAr: "راجع تغييراتي الأخيرة كأنك مراجع كود صارم: لخّص ما تغيّر، اذكر أي خطر أمني أو كسر محتمل، واقترح رسالة commit واضحة. لا تدمج شيئًا قبل موافقتي الصريحة.",
+      textEn: "Review my latest changes like a strict code reviewer: summarize what changed, name any security risk or likely breakage, and suggest a clear commit message. Do not merge anything before my explicit approval.",
+    },
     sections: [
       {
         headingAr: "ما الأتمتة؟ حدث يطلق سلسلة إجراءات",

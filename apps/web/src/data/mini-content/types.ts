@@ -22,6 +22,13 @@ export type MiniLessonSection = {
 export type MiniLessonBody = {
   explanationAr: string[];
   explanationEn: string[];
+  /** برومبت حرفي جاهز للنسخ يطبّق مهارة الدرس فورًا */
+  prompt?: {
+    titleAr: string;
+    titleEn: string;
+    textAr: string;
+    textEn: string;
+  };
   sections: MiniLessonSection[];
   pitfallsAr: string[];
   pitfallsEn: string[];

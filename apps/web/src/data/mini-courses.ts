@@ -46,7 +46,7 @@ export const miniCourses: MiniCourse[] = [
     titleAr: "فايب كودينج",
     titleEn: "Vibe Coding",
     descriptionAr:
-      "برمج بالمحادثة من جوالك: ابنِ موقعًا وانشره وأتمته دون لابتوب.",
+      "المنهج العام للبرمجة بالمحادثة بأي أداة ذكاء اصطناعي: من الفكرة إلى موقع منشور وأتمتة، من جوالك ودون لابتوب. (لبناء موقعك الشخصي خطوة بخطوة راجع برنامج «موقع بالذكاء الاصطناعي».)",
     descriptionEn:
       "Code by chatting from your phone: build a site, publish it, and automate it without a laptop.",
     lessons: [
@@ -196,7 +196,7 @@ export const miniCourses: MiniCourse[] = [
     titleAr: "Google Antigravity",
     titleEn: "Google Antigravity",
     descriptionAr:
-      "بيئة جوجل للبرمجة بالوكلاء: خطط وراجع من جوالك ونفّذ على الحاسوب.",
+      "بيئة Google متعددة الوكلاء تحديدًا: تخطيط ومراجعة من جوالك وتنفيذ على الحاسوب. (لوكيل Anthropic داخل مشروعك راجع برنامج Claude Code.)",
     descriptionEn:
       "Google's agent-first coding environment: plan and review from your phone, execute on your computer.",
     lessons: [
@@ -344,7 +344,7 @@ export const miniCourses: MiniCourse[] = [
     titleAr: "موقع بالذكاء الاصطناعي",
     titleEn: "AI Website",
     descriptionAr:
-      "موقع كامل من جوالك دون لابتوب: فكرة وأدوات مجانية وبناء ونشر.",
+      "تطبيق محدد واحد من الصفر إلى النشر: موقعك الشخصي أو التجاري من جوالك بأدوات مجانية. (لمنهج البرمجة بالمحادثة عمومًا راجع برنامج «فايب كودينج».)",
     descriptionEn:
       "A complete website from your phone without a laptop: idea, free tools, build, publish.",
     lessons: [
@@ -642,7 +642,7 @@ export const miniCourses: MiniCourse[] = [
     titleAr: "Claude Code",
     titleEn: "Claude Code",
     descriptionAr:
-      "الفرق بين Claude وClaude Code، الاستخدام من الجوال، GitHub والأتمتة.",
+      "أداتا Anthropic تحديدًا: الفرق بين Claude وClaude Code داخل مشروعك، الاستخدام من الجوال، GitHub والأتمتة. (لبيئة وكلاء Google راجع برنامج Antigravity.)",
     descriptionEn: "Claude vs. Claude Code, phone use, GitHub, and automation.",
     lessons: [
       {

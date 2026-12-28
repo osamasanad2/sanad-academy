@@ -14,6 +14,12 @@ export const aiWebsiteBodies: Record<string, MiniLessonBody> = {
       "Only a few years ago, building a website required a computer, paid software, or a professional developer. Today the equation has changed completely: an AI assistant writes the code from your plain-language description, and hosting platforms publish your site for free with a real link that works on any device — all of it doable from your phone alone. This intensive program takes you through three focused stops: choosing a viable idea and free tools that genuinely suffice, building the site by chatting stage by stage, then publishing it for free and sharing it to attract your first real visitors. By the end you will not hold forgettable theory; you will hold a live website with a link you can send to anyone in the world.",
       "Enter this program with the right expectations: AI saves you from writing code from scratch, but it does not replace your decisions. You choose the idea and the audience, you supply the real content, and you review the result, judge its quality, and request changes. The sites we build here are essentially static sites — pages presenting content such as services, products, a portfolio, or a local guide — which is the ideal starting point because it is fast, secure, and completely free to host. Large stores with payment systems, user accounts, and complex databases are a later stage requiring deeper study, and you will find that path in Sanad Academy's full courses once you master this program's foundations.",
     ],
+    prompt: {
+      titleAr: "برومبت حرفي جاهز للنسخ",
+      titleEn: "A literal copy-ready prompt",
+      textAr: "ساعدني أختار فكرة موقع واحد أبنيه هذا الأسبوع من جوالي: اسألني عن مهارتي وجمهوري، ثم اقترح ٣ أفكار مرتبة من الأسهل، مع أول صفحة أبنيها في كل فكرة.",
+      textEn: "Help me pick one website idea to build this week from my phone: ask about my skill and audience, then suggest 3 ideas ranked easiest-first, with the first page to build for each.",
+    },
     sections: [
       {
         headingAr: "لماذا يكفي هاتفك وحده للبداية؟",
@@ -97,6 +103,12 @@ export const aiWebsiteBodies: Record<string, MiniLessonBody> = {
       "The most consequential decision in your website project is not the tool you use but the idea you choose and the audience you serve; today's free tools are strong enough to build almost any static site, but no tool rescues an idea nobody needs. A viable idea has three traits: it serves an audience you know well and know how to reach, it solves one clear problem a visitor understands in seconds, and it starts as a small version publishable within days, not months. A site for a café in your neighborhood showing the menu, hours, and an order button, a services page for you as a technician, designer, or private tutor, or a guide to your city's best places — all look narrow yet are strong because their audience is specific, their need is real, and the path to reach them is known.",
       "Your toolkit is entirely free to start: an AI assistant that builds with you by chatting and writes the code, a GitHub account to store your project files and versions, free hosting that publishes the site with a real link, and image sources free for commercial use. Every tool has limits in its free plan — daily request counts, monthly visitor ceilings, or a subdomain carrying the platform's name — but these limits are designed to suffice for small projects at the start, and we will learn to work within them smartly. The golden rule: never pay for any tool before real visitors prove the idea deserves investment; early money goes to learning and experimenting, not subscriptions.",
     ],
+    prompt: {
+      titleAr: "برومبت حرفي جاهز للنسخ",
+      titleEn: "A literal copy-ready prompt",
+      textAr: "موقعي عن [الموضوع] لجمهور [الجمهور]. اقترح اسمًا قصيرًا، ٥ صفحات أساسية، وأدوات مجانية للبناء والنشر، مع حدود الخطة المجانية لكل أداة بصراحة.",
+      textEn: "My site is about [topic] for [audience]. Suggest a short name, 5 core pages, and free tools for building and publishing, honestly stating each free plan's limits.",
+    },
     sections: [
       {
         headingAr: "اختيار فكرة تخدم جمهورًا تعرفه",
@@ -252,6 +264,12 @@ export const aiWebsiteBodies: Record<string, MiniLessonBody> = {
       "Today the one-page plan becomes a live website through an organized conversation with AI, and the key word is 'organized': successful conversational building is not one giant request saying 'make me a beautiful website,' but four separate stages stacking on each other — section structure first, then real content, then design and responsiveness, then quality and speed review. Separating the stages makes each request clear to the model and lets you review each stage's result and catch errors the moment they appear, instead of hunting them inside a huge output you do not know how to start fixing. This is how professionals work too: small, checkable steps, not one blind leap.",
       "Your core skill in this lesson is precision of description: the more specific your request — what you want, where, with which colors, spacing, and phone behavior — the closer the result to what you imagined and the fewer wasted revision rounds burning your free credits. Compare 'make it prettier,' which means nothing executable, with 'make the main heading larger, the contact button green and fixed at the bottom of the screen on phones, and the spacing between sections wider,' which the model can execute literally. This precision is a skill built by practice, not a talent you are born with, and it will improve with every revision round on your real site.",
     ],
+    prompt: {
+      titleAr: "برومبت حرفي جاهز للنسخ",
+      titleEn: "A literal copy-ready prompt",
+      textAr: "ابنِ الصفحة الرئيسية لموقعي عن [الموضوع] بالعربية RTL: عنوان، فقرة تعريف، ٣ خدمات، وزر تواصل. خطوة واحدة في كل رد، واسألني قبل إضافة أي قسم جديد.",
+      textEn: "Build the homepage of my site about [topic] in Arabic RTL: a headline, an intro paragraph, 3 services, and a contact button. One step per reply, and ask me before adding any new section.",
+    },
     sections: [
       {
         headingAr: "إيقاع البناء: أربع مراحل منفصلة",
@@ -387,6 +405,12 @@ export const aiWebsiteBodies: Record<string, MiniLessonBody> = {
       "Your site is ready on your phone, but it is worth nothing until people can reach it through a real link that works from any device in the world; free publishing today is reliable and mature because major companies offer it in free plans serving millions of small sites. Your main options for static sites: GitHub Pages, connected directly to your code repository, and deployment services such as Netlify, Vercel, and Cloudflare Pages, which link the repository and publish automatically with every update you push — all granting a free subdomain and an HTTPS security certificate with no complex setup. You start with that subdomain paying nothing, and buy your own domain later only when the project proves itself with real visitors who deserve an independent name.",
       "Publishing is not the end of the work but its true beginning: a published link nobody visits is no different from a file sleeping on your phone. So this lesson covers three integrated steps: correct publishing on free hosting, complete testing of the link yourself before sharing it with anyone, then smart sharing that wins your first visitors — an honest story, clear value, and one call for candid opinion — followed by collecting real feedback and improving the site weekly. Your first ten real visitors who interact and speak up are worth more to your project than a thousand silent views, because they turn your site from your guesses into a product shaped by actual audience demand.",
     ],
+    prompt: {
+      titleAr: "برومبت حرفي جاهز للنسخ",
+      titleEn: "A literal copy-ready prompt",
+      textAr: "راجع موقعي قبل النشر المجاني: قائمة فحص للروابط المكسورة، سرعة الصور، عنوان الصفحة ووصفها لمحركات البحث، وزر التواصل. أعطني الإصلاحات مرتبة بالأهمية.",
+      textEn: "Review my site before free publishing: a checklist for broken links, image speed, page title and search description, and the contact button. Give me fixes ranked by importance.",
+    },
     sections: [
       {
         headingAr: "اختيار الاستضافة المجانية المناسبة",

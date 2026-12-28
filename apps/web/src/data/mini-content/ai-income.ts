@@ -12,6 +12,12 @@ export const aiIncomeBodies: Record<string, MiniLessonBody> = {
       "This intensive program maps a realistic path from a small programming skill to a first client and first income, helped by AI tools, with no get-rich-quick promises and no tricks. The core idea is simple: small businesses do not buy “AI” itself; they pay for a clear result that solves a problem they have: a page that brings orders, faster replies to customers, regular content, or a report that shortens follow-up time. AI speeds up execution, but your real value is understanding the problem, choosing the right solution, delivering reliably on time, and being honest with the client about what you can and cannot do.",
       "After this introduction, the program has three practical lessons: choosing an in-demand service you can sell today, building its samples and pricing it; then automating your social accounts to market it with a regular presence; then turning interest into a first client through an honest conversation, a written agreement, and delivery that builds reputation and referrals. Every lesson ends with an exercise you apply immediately, because income does not come from collecting information but from a real offer seen by a real client. Remember from the start: this program is a fast, focused beginning, and afterwards you continue in Sanad Academy's full courses to deepen the skill to a professional level, because deep skill is what makes income sustainable rather than a passing accident.",
     ],
+    prompt: {
+      titleAr: "برومبت حرفي جاهز للنسخ",
+      titleEn: "A literal copy-ready prompt",
+      textAr: "أريد أول دخل من خدمة برمجية بالذكاء الاصطناعي دون وعود زائفة. اسألني عن مهارتي ووقتي، ثم اقترح خدمة واحدة صغيرة أبيعها هذا الشهر وسعرًا تجريبيًا مبررًا.",
+      textEn: "I want my first income from an AI-assisted programming service, with no false promises. Ask about my skill and time, then suggest one small service to sell this month and a justified trial price.",
+    },
     sections: [
       {
         headingAr: "ما الذي يبيعه المبتدئ فعلًا؟",
@@ -94,6 +100,12 @@ export const aiIncomeBodies: Record<string, MiniLessonBody> = {
       "Honestly from the start: there is no quick wealth here, but a realistic path to first income from AI-assisted programming that begins by choosing one clear service you can sell with your current skills. Small businesses pay for clear solutions: a landing page that brings orders or bookings, reply and booking automation that saves time every day, regular content scheduling that keeps the business visible, and simple reports and dashboards that cut through chaos. With AI you deliver these services faster, but your value is understanding the client's problem and delivering reliably, not the tool alone.",
       "In this lesson you learn which services are truly in demand, pick one matching your level, price your first service smartly, and build portfolio samples that prove your ability before anyone asks. The golden rule: a narrow, clear specialty sells faster than promises to do everything, because a client trusts whoever offers a defined result they have seen working, and hesitates before whoever claims everything without proof. A successful service offer contains a defined result, a timeline, included revisions, and a previous sample; the client buys clarity and trust before buying code.",
     ],
+    prompt: {
+      titleAr: "برومبت حرفي جاهز للنسخ",
+      titleEn: "A literal copy-ready prompt",
+      textAr: "حوّل مهارتي في [المهارة] إلى ٣ عروض خدمة محددة: ماذا يستلم العميل بالضبط، المدة، والسعر، وما لا يشمله العرض. اجعلها قابلة للنسخ في منشور بيع.",
+      textEn: "Turn my skill in [the skill] into 3 concrete service offers: exactly what the client receives, the duration, the price, and what the offer excludes. Make them copy-ready for a sales post.",
+    },
     sections: [
       {
         headingAr: "خدمات مطلوبة فعلًا عند الأعمال الصغيرة",
@@ -192,6 +204,12 @@ export const aiIncomeBodies: Record<string, MiniLessonBody> = {
       "Your service is ready and your samples are complete, but who will know about it? Marketing for a beginner needs no advertising budget and no exhausting presence every hour, but a simple regular system: content prepared in one weekly session and published on schedule across your accounts, while you focus on delivery, learning, and personally replying to whoever shows interest. Automation here is for publishing and organization, not for faking humanity; audiences trust whoever shows up regularly and replies themselves, and they turn away from a cold automated account that sells in every post.",
       "In this lesson you build a simple weekly content plan, produce it with AI assistance plus your personal touch and review, schedule publishing across platforms at times that suit your audience, and measure what actually brings clients rather than mere views and likes. Always remember: one serious message from a potential client is worth more than hundreds of silent likes, and content's goal is to introduce your service, prove your ability, and open conversations, not to chase numbers that never turn into work.",
     ],
+    prompt: {
+      titleAr: "برومبت حرفي جاهز للنسخ",
+      titleEn: "A literal copy-ready prompt",
+      textAr: "صمّم سير أتمتة تسويقيًا بسيطًا لحسابي عن [الموضوع]: فكرة منشور أسبوعية، صياغة، وجدولة، مع مراجعتي قبل النشر دائمًا. اذكر الأداة والخطوات.",
+      textEn: "Design a simple marketing automation flow for my account about [topic]: a weekly post idea, drafting, and scheduling, always with my review before publishing. Name the tool and the steps.",
+    },
     sections: [
       {
         headingAr: "ثلاثة أنواع محتوى ثابتة",
@@ -274,6 +292,12 @@ export const aiIncomeBodies: Record<string, MiniLessonBody> = {
       "We have reached the decisive moment: the first client and first income, with no false promises and no tricks, but practical steps from the first message to a delivery that opens the next door. Many beginners search for the first client in distant places and crowded platforms, while the first client is usually near: a business in your neighborhood or city, a contact who needs a site or automation, or a group and community in your field. Closeness is an advantage here: you can see the business's problem yourself, present your sample face to face, and build a strong local reputation that expands through referrals faster than you imagine.",
       "In this lesson you learn where to actually find a first client, how to run an honest and clear sales conversation, how to agree and get paid safely for both sides, and how to deliver professionally in a way that creates a repeat client and new referrals. Professionalism from day one is not complication: listen to the problem, agree in writing on scope, price, and timeline, take a deposit, deliver in stages, then ask for written feedback and a referral. Every documented step protects you and your client, and a small first income with great delivery is better than a large income with a burned reputation.",
     ],
+    prompt: {
+      titleAr: "برومبت حرفي جاهز للنسخ",
+      titleEn: "A literal copy-ready prompt",
+      textAr: "اكتب رسالة تواصل قصيرة لعميل محتمل يحتاج [الخدمة]: مشكلته، حلي في سطرين، مثال أو نتيجة، وخطوة تالية واحدة. بلا مبالغة وبلا وعود دخل.",
+      textEn: "Write a short outreach message to a prospect who needs [the service]: their problem, my solution in two lines, an example or result, and one next step. No exaggeration and no income promises.",
+    },
     sections: [
       {
         headingAr: "أين تجد أول عميل فعلًا؟",

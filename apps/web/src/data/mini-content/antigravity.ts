@@ -15,6 +15,12 @@ export const antigravityBodies: Record<string, MiniLessonBody> = {
       "This intensive program is your fast, practical entry into Google Antigravity, the development environment Google launched in late 2025 around a different idea from the usual editors: instead of an assistant that suggests how to complete the line you are typing, you work with AI agents that receive a complete task, plan it, execute it across the editor, the terminal, and the browser, and then present evidence of what they did. Your role does not disappear in this environment; it changes. You become the supervisor who sets the goal and the limits, reviews the plan before execution, and verifies the evidence before approving. That shift in role is the heart of the whole program, and whoever grasps it early benefits from agents without losing control of their project.",
       "The program consists of three focused lessons after this introduction: the first explains what Antigravity is, how the agent idea differs from a traditional assistant, and where it honestly runs; the second trains you on the four-step loop from writing the task to verifying with evidence; and the third connects all of it to GitHub as the safety net that records every change and lets you review it from your phone. And honestly from the start: Antigravity is a desktop application for Windows, macOS, and Linux, not an official phone app. Your phone's real role is planning, drafting requests, and reviewing code and pull requests from anywhere, while the heavy execution stays on the computer. Every lesson ends with an exercise you apply immediately, because leading agents is a skill built by practice, not by watching.",
     ],
+    prompt: {
+      titleAr: "برومبت حرفي جاهز للنسخ",
+      titleEn: "A literal copy-ready prompt",
+      textAr: "أنت وكيل تخطيط في Antigravity. مهمتي: [المهمة]. اعرض خطة تنفيذ مرقّمة مع الملفات التي ستلمسها والمخاطر، ولا تبدأ التنفيذ حتى أوافق على الخطة.",
+      textEn: "You are a planning agent in Antigravity. My task: [the task]. Show a numbered execution plan with the files you will touch and the risks, and do not start implementing until I approve the plan.",
+    },
     sections: [
       {
         headingAr: "لماذا يهمك هذا التحول الآن؟",
@@ -99,6 +105,12 @@ export const antigravityBodies: Record<string, MiniLessonBody> = {
       "In late 2025, Google launched Google Antigravity, a new development environment built on an agent-first idea and powered by Google's Gemini models. The essential difference from a traditional editor with an AI assistant is the unit of work: a traditional assistant deals with the line or function you are writing right now, whereas an agent receives a complete task in natural language, makes a plan to carry it out, and then works across the editor, the terminal, and the browser: creating and editing files, running commands and tests, and opening the result to check its appearance and behavior, before presenting you with verification evidence such as screenshots, test results, and a summary of what changed. In this model you are not the writer of every line; you are the supervisor who defines the task, reviews the plan, and judges the evidence.",
       "And with full honesty about where it runs: Antigravity is a desktop application for Windows, macOS, and Linux, and it has no official phone app as of this lesson. That does not leave your phone without a role; it has a real and important one in planning, drafting requests, and reviewing code and pull requests on GitHub from anywhere, while the actual execution of the task stays on the computer where the agent works. Anyone promising you will build a complete project from the phone alone inside Antigravity is exaggerating, and whoever understands this division of roles plans their day smartly: preparing ideas and tasks from the phone, executing and reviewing evidence on the computer, and following up review and approval from the phone wherever they are.",
     ],
+    prompt: {
+      titleAr: "برومبت حرفي جاهز للنسخ",
+      titleEn: "A literal copy-ready prompt",
+      textAr: "اشرح لي الفرق بين وضع التخطيط ووضع التنفيذ السريع في Antigravity بمثال عملي واحد على مشروعي [وصف المشروع]، ومتى أختار كل وضع.",
+      textEn: "Explain the difference between planning mode and fast execution mode in Antigravity with one practical example on my project [project description], and when I should choose each mode.",
+    },
     sections: [
       {
         headingAr: "الوكيل مقابل المساعد التقليدي",
@@ -203,6 +215,12 @@ export const antigravityBodies: Record<string, MiniLessonBody> = {
       "Coding with agents in Antigravity is not throwing a vague request and waiting for a miracle; it is a disciplined four-step loop: a clear task you write, then a plan the agent proposes that you review and adjust before any execution, then execution you monitor and intervene in when needed, then verification with evidence and tests before approval. Your real power in this loop is concentrated at its two ends: the task stage, where you define the goal, the limits, and the success criteria, and the verification stage, where you judge evidence rather than impressions. Whoever masters both ends gets far better results from the very same agent than someone who writes a quick request and approves the first outcome, because the agent executes what it understood, and the quality of understanding starts with the quality of the task.",
       "With this rhythm you complete multi-file tasks that used to take days in hours, without losing control or understanding of what happened in your project. The secret is not the agent's speed alone, but that each stage has a cheap review gate: adjusting the plan on paper is cheaper than repairing a wrong execution, and catching a gap in the evidence is cheaper than catching it at the user. In this lesson you learn to write a professional task, review the plan with specific questions, verify with evidence and tests, and correct course with feedback that describes the problem, the requirement, and the retest criterion. You can draft the task wording and review result summaries from your phone, while the execution session itself runs on the computer where the agent works.",
     ],
+    prompt: {
+      titleAr: "برومبت حرفي جاهز للنسخ",
+      titleEn: "A literal copy-ready prompt",
+      textAr: "نفّذ هذه الميزة الصغيرة فقط: [الميزة]. اعمل في خطوات صغيرة، شغّل الاختبارات بعد كل خطوة، واعرض لي ملخص التغييرات قبل أن تعتبر المهمة منتهية.",
+      textEn: "Implement only this small feature: [the feature]. Work in small steps, run the tests after each step, and show me a summary of the changes before considering the task done.",
+    },
     sections: [
       {
         headingAr: "كتابة مهمة وكيل احترافية",
@@ -287,6 +305,12 @@ export const antigravityBodies: Record<string, MiniLessonBody> = {
       "The agent in Antigravity builds fast, but speed without memory or review is a risk. This is where GitHub comes in as your complete safety net: every change is saved with its history and reason in a clear log, every agent task runs on a separate branch that does not touch the stable version of your project, the pull request presents all changes for your review before they become part of the project, and if the agent errs or the result is poor, you roll back to a previous sound version instead of repairing the mess by hand. With an assistant suggesting a line you might temporarily skip this discipline, but with an agent editing many files and running commands, GitHub is not a luxury; it is a safety requirement.",
       "Best of all, GitHub is the bridge that makes your phone a real partner in the work even though execution is on the computer: you open the pull request from the GitHub app on your phone wherever you are, read the change summary and the modified files, comment on a specific line, request an adjustment, or approve the merge with confidence. This completes the honest division of roles the program is built on: you plan, review, and approve from the phone, the agent executes on the computer, and GitHub keeps the history and connects both sides. In this lesson you learn to connect the project to a repository, the branch-per-task rule, reviewing a pull request consciously, and the working rules you set once for the agent to always follow.",
     ],
+    prompt: {
+      titleAr: "برومبت حرفي جاهز للنسخ",
+      titleEn: "A literal copy-ready prompt",
+      textAr: "جهّز طلب دمج لتغييراتي: عنوان واضح، وصف بما تغيّر ولماذا، قائمة تحقق للاختبار، وأي خطوة نشر مطلوبة. لا تدمج بنفسك.",
+      textEn: "Prepare a pull request for my changes: a clear title, a description of what changed and why, a testing checklist, and any required deployment step. Do not merge it yourself.",
+    },
     sections: [
       {
         headingAr: "لماذا GitHub مع الوكلاء ضرورة؟",
