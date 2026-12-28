@@ -11,6 +11,7 @@ import {
 } from "@/data/lesson-interactives-web1";
 import { firstLessonInteractives } from "@/data/lesson-interactives-first-lessons";
 import { legacyLessonInteractives } from "@/data/lesson-interactives-legacy";
+import { langLessonInteractives } from "@/data/lesson-interactives-lang";
 
 /**
  * Interactive lesson visuals registry.
@@ -4290,7 +4291,9 @@ export function getLessonInteractive(
   const key = `${courseSlug}/${lessonSlug}`;
   return (
     lessonInteractives[key] ??
+    webFrameworkInteractives[key] ??
     firstLessonInteractives[key] ??
+    langLessonInteractives[key] ??
     legacyLessonInteractives[key]
   );
 }
