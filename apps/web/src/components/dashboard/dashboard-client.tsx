@@ -156,6 +156,9 @@ function DashboardStatsAndCertificates({
   const computerScienceProgress = useCourseProgress(
     courses[29]?.slug ?? "computer-science-foundations",
   );
+  const ethicalLabsProgress = useCourseProgress(
+    courses[30]?.slug ?? "ethical-security-labs",
+  );
   const progressList = [
     htmlProgress,
     cssProgress,
@@ -187,6 +190,7 @@ function DashboardStatsAndCertificates({
     sqlProgress,
     webSecurityProgress,
     computerScienceProgress,
+    ethicalLabsProgress,
   ];
 
   let completedLessons = 0;

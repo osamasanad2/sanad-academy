@@ -94,6 +94,10 @@ import { sqlUnit3Lessons } from "@/data/courses/sql/unit-3-design-operations";
 import { webSecurityUnit1Lessons } from "@/data/courses/web-security/unit-1-foundations-injection";
 import { webSecurityUnit2Lessons } from "@/data/courses/web-security/unit-2-identity-browser-server";
 import { webSecurityUnit3Lessons } from "@/data/courses/web-security/unit-3-secure-sdlc-capstone";
+import { ethicalUnit1Lessons } from "@/data/courses/ethical-security-labs/unit-1-ethics-lab-foundations";
+import { ethicalUnit2Lessons } from "@/data/courses/ethical-security-labs/unit-2-hands-on-lab-skills";
+import { ethicalUnit3Lessons } from "@/data/courses/ethical-security-labs/unit-3-hardening-reporting-capstone";
+import { ethicalUnit4Lessons } from "@/data/courses/ethical-security-labs/unit-4-kali-social-engineering";
 import { csFoundationsUnit1Lessons } from "@/data/courses/computer-science-foundations/unit-1-data-logic";
 import { csFoundationsUnit2Lessons } from "@/data/courses/computer-science-foundations/unit-2-machine-software";
 import { csFoundationsUnit3Lessons } from "@/data/courses/computer-science-foundations/unit-3-theory-society-capstone";
@@ -1278,6 +1282,60 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Theory of computation, Turing machine, halting problem, P versus NP, and quantum computing; databases, tables, SQL, indexes, ACID transactions, and NoSQL; history of computing from al-Khwarizmi and Ada Lovelace to web and AI; ethics of privacy, bias, accessibility, sustainability, and responsibility; a mini-computer capstone with a 100-point rubric; and a career roadmap with a 90-day plan and portfolio.",
       lessonSlugs: csFoundationsUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  "ethical-security-labs": [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "أخلاقيات وبناء المختبر (Ethics & Lab Building): تفويض وعزل وأهداف محلية ومنهجية وأدوات وحركة",
+      titleEn:
+        "Ethics & Lab Building: Authorization, Isolation, Local Targets, Methodology, Tools & Traffic",
+      descriptionAr:
+        "أخلاقيات وتفويض وقواعد اشتباك ونطاق مكتوب وخطة إيقاف وإفصاح مسؤول، معمارية مختبر معزول بشبكة مضيف فقط ولقطات واختبار عزل سلبي وإيجابي، أهداف تدريبية ضعيفة عمدًا بربط محلي وإعادة بناء نظيف، منهجية اختبار واستطلاع وتوثيق أدلة قابلة لإعادة الإنتاج، محطة أدوات من مصادر رسمية بتحقق بصمة وسجل أدوات، ومراقبة حركة ووكيل اعتراض مضبوط النطاق على هدفك المحلي.",
+      descriptionEn:
+        "Ethics, authorization, rules of engagement, written scope, stop plan, and responsible disclosure; isolated lab architecture with host-only networking, snapshots, and negative-positive isolation testing; deliberately weak training targets with local binding and clean rebuild; testing methodology, reconnaissance, and reproducible evidence; a tooling workstation from official sources with checksum verification and a tool log; and traffic observation with a scope-configured intercepting proxy against your local target.",
+      lessonSlugs: ethicalUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "مهارات مختبر عملية (Hands-On Lab Skills): جرد وويب ومدخلات وكلمات مرور وسجلات وفحص ثغرات",
+      titleEn:
+        "Hands-On Lab Skills: Inventory, Web, Inputs, Passwords, Logs & Vulnerability Scanning",
+      descriptionAr:
+        "اكتشاف شبكة وجرد خدمات وتقليص سطح هجوم، مختبر ويب مصادقة وجلسات وتفويض كائنات ووظائف بحسابَي اختبار وكشف IDOR، تحقق مدخلات بعلامات آمنة وإصلاح حقن وXSS بفصل بنيوي، كلمات مرور وتجزئة بملح وبطء وسياسات حديثة وعامل ثانٍ ومفاتيح مرور، سجلات وكشف أزرق وخط زمني وضبط تنبيهات، وفحص ثغرات وتحقق يدوي وفرز CVSS بسياق محلي وخطة إصلاح.",
+      descriptionEn:
+        "Network discovery, service inventory, and attack-surface shrinking; a web lab for authentication, sessions, and object and function authorization with two test accounts detecting IDOR; input validation with safe markers and structural injection and XSS fixes; passwords with salted slow hashing, modern policies, second factors, and passkeys; logs, blue-team detection, timelines, and alert tuning; and vulnerability scanning with manual verification, local-context CVSS triage, and a fix plan.",
+      lessonSlugs: ethicalUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "Kali والهندسة الاجتماعية عمليًا (Kali & Social Engineering in Practice): تثبيت واستطلاع وNmap وWireshark وMetasploit وأدوات ومحاكاة أخلاقية",
+      titleEn:
+        "Kali & Social Engineering in Practice: Installation, Recon, Nmap, Wireshark, Metasploit, Tools & Ethical Simulation",
+      descriptionAr:
+        "تثبيت Kali Linux في آلة افتراضية معزولة بتحقق بصمة SHA-256 ولقطة نظيفة، استطلاع Recon وOSINT سلبي ونشط بحدود مصرحة وبلا بيانات أفراد، Nmap لاكتشاف مضيفين ومنافذ وخدمات وقراءة حالات وإغلاق سطح، Wireshark لالتقاط مختبرك وفلاتر عرض وتتبع محادثات واكتشاف نص صريح وفحص، Metasploit بتحقق آمن check وإثبات أثر محدود وإصلاح وإعادة تحقق على هدف ضعيف عمدًا، أدوات ويب وكلمات مرور Burp وGobuster وNikto وJohn وHashcat وHydra ضد أهدافك المحلية وتجزئاتك المولدة، وهندسة اجتماعية بأنواعها ومبادئها النفسية ودفاع تحقق بقناة ثانية ومحاكاة أخلاقية وتمارين طاولة بلا خداع حقيقي ولا جمع أسرار ولا إحراج.",
+      descriptionEn:
+        "Installing Kali Linux in an isolated VM with SHA-256 verification and a clean snapshot; passive and active Recon and OSINT within authorized limits and without individuals' data; Nmap for host, port, and service discovery, state reading, and surface closing; Wireshark for lab capture, display filters, conversation following, and cleartext and scan spotting; Metasploit with safe check verification, limited impact proof, remediation, and re-verification on a deliberately weak target; web and password tools Burp, Gobuster, Nikto, John, Hashcat, and Hydra against your local targets and self-generated hashes; and social engineering types and psychological principles with second-channel verification defense, ethical simulation, and tabletop exercises without real deception, secret collection, or embarrassment.",
+      lessonSlugs: ethicalUnit4Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-4",
+      order: 4,
+      titleAr:
+        "تحصين وتقارير وختامي (Hardening, Reporting & Capstone): معايير وتوعية وسحابة وإفصاح وتقييم مصرح",
+      titleEn:
+        "Hardening, Reporting & Capstone: Benchmarks, Awareness, Cloud, Disclosure & Authorized Assessment",
+      descriptionAr:
+        "تحصين بمعايير مرجعية وأقل امتياز وترقيع مجدول وقياس قبل وبعد، محاكاة توعية وتصيد أخلاقية بإذن وبلا جمع أسرار وقياس إبلاغ جماعي مجهول، سلامة مختبر سحابي بحساب منفصل وحواجز وميزانية وسجلات تدقيق، تقارير بملخص تنفيذي وملاحظات كاملة وأدلة نظيفة وإعادة اختبار، مكافآت ثغرات وملاذ آمن وإفصاح مسؤول، ومشروع ختامي تقييم مختبر مصرح وتحصينه بروبرك 100 نقطة وشهادة.",
+      descriptionEn:
+        "Benchmark hardening with least privilege, scheduled patching, and before-after measurement; ethical awareness and phishing simulation with permission, no secret collection, and anonymous aggregate reporting measurement; cloud lab safety with a separate account, guardrails, budget, and audit logs; reporting with executive summary, complete findings, clean evidence, and retesting; bug bounty, safe harbor, and responsible disclosure; and a capstone authorized lab assessment and hardening with a 100-point rubric and certificate.",
+      lessonSlugs: ethicalUnit3Lessons.map((l) => l.slug),
     },
   ],
 };

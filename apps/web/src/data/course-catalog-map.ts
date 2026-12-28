@@ -418,9 +418,12 @@ export const courseCatalogMap: CourseDomain[] = [
       {
         slug: "ethical-security-labs",
         code: "Labs",
-        titleAr: "مختبرات الأمن الأخلاقي",
-        titleEn: "Ethical security labs",
-        status: "planned",
+        titleAr:
+          "مختبرات الأمن الأخلاقي (Ethical Security Labs): من التفويض والعزل إلى تقييم مصرح وتحصين موثق",
+        titleEn:
+          "Ethical security labs: from authorization and isolation to an authorized assessment and documented hardening",
+        status: "available",
+        href: "/courses/ethical-security-labs",
       },
       {
         slug: "soc-incident-response",
