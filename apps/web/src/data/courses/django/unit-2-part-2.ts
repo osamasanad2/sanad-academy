@@ -501,8 +501,8 @@ class CourseListView(ListView):
 
 
 # قِيس بـconnection.queries / assertNumQueries:
-#   before: 1 + 20 instructors + 20 tags + 20 counts = 61 queries
-#   after:  1 count + 1 list + 1 tags prefetch       = 3 queries
+#   قبل: 1 + 20 مدربًا + 20 وسمًا + 20 عددًا = 61 استعلامًا
+#   بعد: 1 عدد + 1 قائمة + 1 جلب وسوم مسبق = 3 استعلامات
 #
 # courses/tests.py
 #   def test_list_queries_constant(self):
@@ -603,9 +603,9 @@ run_query("SELECT COUNT(*), AVG(price) FROM courses WHERE is_published")
 print(f"aggregate summary: {queries} query for the whole dashboard")
 
 # Output:
-# N+1 pattern:       21 queries for 20 courses
-# select+prefetch:   2 queries for 20 courses
-# aggregate summary: 1 query for the whole dashboard`,
+# نمط N+1: 21 استعلامًا لـ20 كورسًا
+# select+prefetch: استعلامان لـ20 كورسًا
+# ملخص تجميع: استعلام واحد للوحة كاملة`,
     quiz: [
       {
         questionAr:
@@ -1351,9 +1351,9 @@ print(popular_courses(), "computations after invalidation:", computations)
 
 # Output:
 # 302
-# 200 hello layla timed: True
-# ['Django', 'Python'] ['Django', 'Python'] computations: 1
-# ['Django', 'Python'] computations after invalidation: 2`,
+# 200 hello layla موقّت: True
+# ['Django', 'Python'] ['Django', 'Python'] حسابات: 1
+# ['Django', 'Python'] حسابات بعد إبطال: 2`,
     quiz: [
       {
         questionAr:
@@ -1616,7 +1616,7 @@ SECURE_REFERRER_POLICY = "same-origin"
 
 # تحقق قبل كل نشر:
 #   python manage.py check --deploy
-#   -> System check identified no issues (0 silenced).`,
+#   -> فحص نظام حدد لا مشاكل (0 مسكتة).`,
           explanation: {
             ar: "قائمة تحصين إنتاج كاملة من البيئة مع فحص رسمي يتحقق منها؛ كل تحذير متبقٍّ قرار موثّق لا إهمال صامت.",
             en: "A complete production hardening list from the environment with an official check verifying it; every remaining warning is a documented decision, not silent neglect.",
@@ -1662,17 +1662,17 @@ System check identified no issues (0 silenced).`,
           language: "python",
           snippet: `# مخطط مشروع الوحدة 2 - كل طبقات هذه الوحدة في تطبيق واحد
 #
-# accounts/   custom User (AbstractUser) + display_name
+# accounts/ مستخدم مخصص (AbstractUser) + display_name
 #             نموذج تسجيل وعرض تسجيل (دخول فوري)
 #             روابط المصادقة موصولة: الدخول/الخروج/إعادة التعيين جاهزة
 #             إشارات: ملف عند الإنشاء وتدقيق الدخول/الفشل
 #             أمر الأدوار: مجموعات المحررين/المشرفين/الدعم
 #
-# courses/    Course + Lesson + Enrollment + Review models
+# courses/ نماذج Course + Lesson + Enrollment + Review
 #             Meta.permissions: publish_course, approve_comment
 #             عروض أصناف عامة: قائمة (select+prefetch بلا N+1)،
 #               وتفاصيل (أعداد معلّقة) وإنشاء/تحديث/حذف
-#               (LoginRequiredMixin + owner-scoped get_queryset)
+#               (LoginRequiredMixin + get_queryset بنطاق مالك)
 #             PublishView: PermissionRequiredMixin
 #             عرض إحصاءات: تجميع وتعليق في استعلامين
 #             قائمة شعبية مخزنة 300 ثانية وتُبطل بإشارة post_save
@@ -1681,14 +1681,14 @@ System check identified no issues (0 silenced).`,
 #             إعدادات إنتاج من البيئة وفحص --deploy نظيف
 #
 # قائمة اختبارات عدائية (كلها يجب أن تنجح):
-#   guest -> protected page            302 to login with next
-#   student -> publish course          403 Forbidden
-#   instructor -> edit other's course  404 Not Found
-#   forged POST without CSRF token     403 Forbidden
-#   comment "<script>...</script>"     rendered as inert text
-#   search "' OR '1'='1"               literal search, no bypass
-#   course list query count            constant (assertNumQueries)
-#   python manage.py check --deploy    no issues`,
+#   ضيف -> صفحة محمية 302 لدخول بـnext
+#   طالب -> نشر كورس 403 Forbidden
+#   مدرب -> تعديل كورس آخر 404 Not Found
+#   POST مزوّر بلا رمز CSRF 403 Forbidden
+#   تعليق "<script>...</script>" صُيّر نصًا خاملًا
+#   بحث "' OR '1'='1" بحث حرفي، بلا تجاوز
+#   عدد استعلام قائمة كورس ثابت (assertNumQueries)
+#   python manage.py check --deploy لا مشاكل`,
           explanation: {
             ar: "مخطط مشروع يجمع طبقات الوحدة كلها مع قائمة اختبارات عدائية تثبت أن الحماية والأداء يعملان فعلًا لا ادعاءً.",
             en: "A project blueprint gathering every unit layer with an adversarial test checklist proving protection and performance actually work, not merely claimed.",
@@ -1859,11 +1859,11 @@ DJANGO_SETTINGS_MODULE=config.settings_prod \\
 # أصلح كل تحذير أو وثّق قبوله بسبب.
 
 # 3) اختبارات عدائية تُكتب (واحد لكل طبقة):
-#   - POST without CSRF token            -> 403
-#   - comment with <script> payload      -> rendered inert
-#   - search with ' OR '1'='1            -> literal, no bypass
-#   - response carries X-Frame-Options   -> DENY or SAMEORIGIN
-#   - guest/student/other-owner matrix   -> 302 / 403 / 404
+#   - POST بلا رمز CSRF -> 403
+#   - تعليق بحمولة <script> -> صُيّر خاملًا
+#   - بحث بـ' OR '1'='1 -> حرفي، بلا تجاوز
+#   - استجابة تحمل X-Frame-Options -> DENY أو SAMEORIGIN
+#   - مصفوفة ضيف/طالب/مالك آخر -> 302 / 403 / 404
 python manage.py test`,
           explanation: {
             ar: "تدقيق ببحث نصي وفحص رسمي واختبارات عدائية؛ ثلاث أدوات رخيصة تكشف معظم ثغرات الإعدادات والكود الشائعة.",
@@ -1918,12 +1918,12 @@ python manage.py test`,
 #                       وHSTS وفحص --deploy نظيف.
 #
 # اختبارات قبول عدائية:
-#   guest->protected 302 | student->publish 403 | other-owner 404
-#   forged POST 403 | script comment inert | SQLi search literal
-#   list queries constant | check --deploy: no issues
+#   ضيف->محمي 302 | طالب->نشر 403 | مالك آخر 404
+#   POST مزوّر 403 | تعليق script خامل | بحث SQLi حرفي
+#   استعلامات قائمة ثابتة | check --deploy: لا مشاكل
 #
 # $ python manage.py test && python manage.py check --deploy
-# Ran 24 tests OK / System check identified no issues (0 silenced).`,
+# شُغّلت 24 اختبارًا سليم / فحص نظام حدد لا مشاكل (0 مسكتة).`,
           explanation: {
             ar: "بناء طبقي مختبر يحوّل وحدة كاملة من المفاهيم إلى منصة تعمل وتقاوم؛ هذا الأساس الذي تبنى عليه وحدتا الواجهات البرمجية والنشر لاحقًا.",
             en: "Layered, tested construction turning a whole unit of concepts into a platform that works and resists; the foundation later API and deployment units build on.",
@@ -2022,12 +2022,12 @@ rows = db.execute(
 print("legit search rows:    ", rows)
 
 # Output:
-# legit form POST:   200
-# forged POST:       403
-# guessed token:     403
-# rendered comment:  &lt;script&gt;alert(&#x27;stolen&#x27;)&lt;/script&gt;
-# injection attempt rows: []
-# legit search rows:     [('Django',)]`,
+# POST نموذج شرعي: 200
+# POST مزوّر: 403
+# رمز مخمّن: 403
+# تعليق مصيَّر: &lt;script&gt;alert(&#x27;stolen&#x27;)&lt;/script&gt;
+# صفوف محاولة حقن: []
+# صفوف بحث شرعي: [('Django',)]`,
     quiz: [
       {
         questionAr:

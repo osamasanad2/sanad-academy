@@ -106,11 +106,11 @@ function distanceFromOrigin(p: Point): number {
   return Math.hypot(p.x, p.y);
 }
 
-// Structural compatibility: no explicit "implements Point" needed
+// توافق هيكلي: لا "implements Point" صريح لازم
 const gpsCoordinate = { x: 3, y: 4, altitude: 120 };
 console.log(distanceFromOrigin(gpsCoordinate));
 
-// After type erasure, emitted JavaScript is simply:
+// بعد محو أنواع، JavaScript مصدر ببساطة:
 // function distanceFromOrigin(p) {
 //   return Math.hypot(p.x, p.y);
 // }`,
@@ -138,7 +138,7 @@ console.log(distanceFromOrigin(gpsCoordinate));
         },
         code: {
           language: "typescript",
-          snippet: `// Recommended TypeScript 5.x tsconfig.json (application with bundler)
+          snippet: `// tsconfig.json موصى TypeScript 5.x (تطبيق بمجمّع)
 const tsconfig = {
   compilerOptions: {
     target: "ES2022",
@@ -253,16 +253,16 @@ console.log(tsconfig.compilerOptions.target, tsconfig.compilerOptions.strict);`,
         },
         code: {
           language: "typescript",
-          snippet: `// With strict: true and noUncheckedIndexedAccess: true
+          snippet: `// بـstrict: true وnoUncheckedIndexedAccess: true
 function firstUpper(names: readonly string[]): string {
-  const first = names[0]; // inferred as string | undefined
+  const first = names[0]; // مستنتج string | undefined
   if (first === undefined) {
     return "EMPTY";
   }
   return first.toUpperCase();
 }
 
-// Explicit parameter types prevent noImplicitAny errors
+// أنواع وسائط صريحة تمنع أخطاء noImplicitAny
 function formatScore(score: number | null): string {
   if (score === null) {
     return "N/A";
@@ -300,13 +300,13 @@ console.log(firstUpper(["sara", "omar"]), formatScore(null));`,
             "بعد ذلك، استخدم أوراق العقد (حزم @types/*) للمكتبات الخارجية، وحوّل الوحدات الطرفية (الأدوات المساعدة ونماذج البيانات) أولًا قبل طبقة الواجهة والخدمات المعقدة.",
           ],
           en: [
-            "Adopting TypeScript does not require rewriting an entire repository overnight. Start with allowJs: true so .js and .ts files coexist cleanly, then add // @ts-check comments to critical JavaScript modules to gain immediate JSDoc-based type checking.",
+            "Adopting TypeScript does not require rewriting an entire repository overnight. Start with allowJs: true so .js and .ts files coexist cleanly, then add // تعليقات @ts-check لوحدات JavaScript حرجة لكسب فحص نوع بأساس JSDoc فورًا.",
             "Install @types/* declaration packages for third-party dependencies, and migrate leaf modules—pure utilities and domain models—before tackling complex orchestration layers or UI trees.",
           ],
         },
         code: {
           language: "typescript",
-          snippet: `// Step 1: Pure JS file with JSDoc + // @ts-check
+          snippet: `// خطوة 1: ملف JS نقي بـJSDoc + // @ts-check
 // @ts-check
 /**
  * @param {number} subtotal
@@ -317,7 +317,7 @@ export function calculateTotalJs(subtotal, taxRate) {
   return Number((subtotal * (1 + taxRate)).toFixed(2));
 }
 
-// Step 2: Migrated to .ts with strict types
+// خطوة 2: رُحّل لـ.ts بأنواع صارمة
 export function calculateTotalTs(subtotal: number, taxRate: number): number {
   return Number((subtotal * (1 + taxRate)).toFixed(2));
 }
@@ -517,7 +517,7 @@ function describeConfig(cfg: { code: string; strict: boolean }): string {
   return \`\${cfg.code} (strict=\${cfg.strict})\`;
 }
 
-// Structural typing accepts CourseConfig because it exposes code and strict
+// كتابة هيكلية تقبل CourseConfig لأنه يعرض code وstrict
 console.log(describeConfig(config));`,
     quiz: [
       {
@@ -651,7 +651,7 @@ const credits: number = 3;
 const isPublished: boolean = true;
 
 const tags: readonly string[] = ["typescript", "strict", "web"];
-// tags.push("extra"); // Compile error: Property 'push' does not exist on readonly string[]
+// tags.push("extra"); // خطأ ترجمة: خاصية 'push' غير موجودة على readonly string[]
 
 type Coordinate = readonly [lat: number, lng: number];
 const sanaa: Coordinate = [15.3694, 44.1910];
@@ -789,8 +789,8 @@ const theme = {
   accent: [234, 88, 12],
 } satisfies Palette;
 
-// Because of satisfies, TypeScript still knows theme.primary is string
-// and theme.accent is [number, number, number]
+// بسبب satisfies، TypeScript ما زال يعرف theme.primary string
+// وtheme.accent [number, number, number]
 console.log(theme.primary.toUpperCase(), theme.accent[0], ROLES.length);`,
           explanation: {
             ar: "لو كتبنا theme: Palette لفقد المترجم معرفة أن theme.primary هو string بالتحديد، لكن satisfies احتفظت بالدقة وتحققَت من العقد معًا.",
@@ -1114,7 +1114,7 @@ console.log(formatLevel("advanced"), formatLevel(123));`,
           snippet: `type Id = string | number;
 
 function formatId(id: Id): string {
-  // Common method on both string and number works, or narrow with typeof:
+  // دالة مشتركة على string وnumber تعمل، أو ضيّق بـtypeof:
   return typeof id === "number" ? \`#\${id.toString().padStart(4, "0")}\` : id.toUpperCase();
 }
 
@@ -1621,7 +1621,7 @@ const profile: Readonly<UserProfile> = {
   name: "Tariq",
 };
 
-// profile.name = "Ali"; // Compile error: Cannot assign to 'name' because it is a read-only property
+// profile.name = "Ali"; // خطأ ترجمة: لا يمكن إسناد لـ'name' لأنها خاصية للقراءة فقط
 console.log(profile.id, profile.name, profile.bio ?? "No bio");`,
           explanation: {
             ar: "منع Readonly<UserProfile> تعديل name رغم عدم وسمها بـ readonly داخل الواجهة الأصلية.",

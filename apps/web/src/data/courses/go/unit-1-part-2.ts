@@ -551,9 +551,9 @@ search:
     ],
     playgroundMode: "readonly",
     code: `// go-control-flow-demo.js
-// Simulates init-if scoping, valueless switch, range copies, labels.
+// يحاكي نطاق init-if وswitch بلا قيمة ونسخ range ووسوم.
 function grade(score) {
-  const pct = score; // trapped in this scope, like if-init
+  const pct = score; // محاصر في هذا نطاق، مثل if-init
   if (pct >= 90) return "A";
   if (pct >= 80) return "B";
   if (pct >= 60) return "D";
@@ -561,7 +561,7 @@ function grade(score) {
 }
 for (const s of [95, 82, 61, 40]) console.log("score=" + s + " grade=" + grade(s));
 const items = [{ done: false }, { done: false }];
-for (const copy of items) copy.done = true; // mutates copies only in Go range
+for (const copy of items) copy.done = true; // يعدّل نسخًا فقط في range Go
 console.log("range copy trap: originals unchanged in Go, use index to mutate");
 let found = "";
 outer: for (let i = 0; i < 3; i++) {
@@ -1210,7 +1210,7 @@ func main() {
     ],
     playgroundMode: "readonly",
     code: `// go-functions-defer-closures-demo.js
-// Simulates multiple returns, defer LIFO, closure counters.
+// يحاكي إرجاعات متعددة وdefer LIFO وعدّادات إغلاق.
 function divide(a, b) {
   if (b === 0) return [0, "division by zero"];
   return [a / b, null];
@@ -1223,7 +1223,7 @@ const deferred = [];
 deferred.push(() => console.log("deferred 1"));
 deferred.push(() => console.log("deferred 2"));
 console.log("body");
-while (deferred.length) deferred.pop()(); // LIFO like Go defer
+while (deferred.length) deferred.pop()(); // LIFO مثل defer Go
 function counter(start) { let n = start; return () => ++n; }
 const next = counter(10);
 console.log("counter:", next(), next(), next());
@@ -1841,7 +1841,7 @@ func main() {
     ],
     playgroundMode: "readonly",
     code: `// go-slices-maps-demo.js
-// Simulates slice aliasing, full-capacity safety, map counting.
+// يحاكي تسمية slice مستعارة وأمان سعة كاملة وعدّ map.
 const base = [1, 2, 3, 4, 5];
 const window = base.slice(0, 2);
 console.log("Go window shares backing array: append may overwrite base[2]");
@@ -2550,7 +2550,7 @@ func main() {
     ],
     playgroundMode: "readonly",
     code: `// go-unit-1-project-demo.js
-// Simulates the log analyzer: guards, counting, deterministic report.
+// يحاكي محلل سجل: حراس وعدّ وتقرير حتمي.
 const lines = ["INFO server started","INFO request ok","WARN slow query",
   "ERROR db timeout","INFO request ok","BROKENLINE","ERROR db timeout","DEBUG noisy"];
 const valid = new Set(["INFO","WARN","ERROR"]);

@@ -127,7 +127,7 @@ class _BookCardState extends State<BookCard> {
             ar: "لا متحكم ولا مستمعون: الحالة تعلن الهدف فقط، و`AnimatedContainer` و`AnimatedSwitcher` يستوفيان الحجم واللون والحشو والنص، ويعيدان الاستهداف بسلاسة عند نقر سريع متكرر.",
             en: "No controller and no listeners: state declares only the target, while AnimatedContainer and AnimatedSwitcher interpolate size, color, padding, and text, retargeting smoothly under rapid repeated taps.",
           },
-          expectedOutput: `// Tap: card grows 96 -> 148 over 280ms with easeOutCubic; rapid double-tap retargets with no jump.`,
+          expectedOutput: `// نقر: بطاقة تنمو 96 -> 148 عبر 280ms بـeaseOutCubic؛ نقر مزدوج سريع يعيد هدف بلا قفز.`,
         },
         callout: {
           kind: "tip",
@@ -461,7 +461,7 @@ class ProgressRing extends StatelessWidget {
             ar: "وسم `Hero` معرّف مورد فريد، ورسام يقارن مدخلاته في `shouldRepaint` ويرسم فقط بلا حساب ثقيل، معزول بحد إعادة رسم وموصوف لقارئ الشاشة بـ`Semantics`.",
             en: "The Hero tag is a unique resource id, and the painter compares inputs in shouldRepaint and only draws with no heavy computation, isolated by a repaint boundary and described to screen readers via Semantics.",
           },
-          expectedOutput: `// Cover flies list -> detail; ring at 0.65 draws a 234-degree arc; same fraction does not repaint.`,
+          expectedOutput: `// غلاف يطير قائمة -> تفصيل؛ حلقة عند 0.65 ترسم قوس 234 درجة؛ نفس كسر لا يعيد رسم.`,
         },
         callout: {
           kind: "note",
@@ -756,7 +756,7 @@ class Waveform extends StatelessWidget {
     playgroundMode: "readonly",
     code: `// flutter-animations-custom-painters-demo.dart
 // محاكاة Dart نقية: أخذ عينات منحنى تخفيف واستيفاء،
-// Run: dart run flutter-animations-custom-painters-demo.dart
+// شغّل: dart run flutter-animations-custom-painters-demo.dart
 
 double linear(double t) => t;
 
@@ -963,7 +963,7 @@ void main() {
           snippet: `// battery_service.dart
 // عقد القناة: com.example.reader/battery
 //   getBatteryLevel() -> int 0..100
-//   errors: UNAVAILABLE (no battery API), UNKNOWN
+//   أخطاء: UNAVAILABLE (لا API بطارية)، UNKNOWN
 import 'package:flutter/services.dart';
 
 sealed class BatteryResult {
@@ -1080,7 +1080,7 @@ class BatteryService {
           language: "dart",
           snippet: `// battery_events.dart
 // Eventعقد القناة: com.example.reader/battery_events
-//   events: Map {level: int, charging: bool}
+//   أحداث: Map {level: int, charging: bool}
 import 'dart:async';
 import 'package:flutter/services.dart';
 
@@ -1260,7 +1260,7 @@ class BatteryBadgeState {
 //       "android.permission.CAMERA" />
 //   Info.plist:
 //     NSCameraUsageDescription =
-//       "Camera is used only to scan book codes you choose."
+//       "كاميرا تُستخدم فقط لمسح أكواد كتب تختارها."
 import 'package:permission_handler/permission_handler.dart';
 
 enum ScanAccess { granted, deniedWithFallback, openSettings }
@@ -1389,8 +1389,8 @@ Future<void> openSettingsForUser() => openAppSettings();`,
           language: "dart",
           code: `// storage_service.dart
 // العقد: com.example.reader/storage
-//   freeBytes() -> int bytes available
-//   errors: UNAVAILABLE
+//   freeBytes() -> بايتات int متاحة
+//   أخطاء: UNAVAILABLE
 import 'package:flutter/services.dart';
 
 class StorageService {
@@ -1566,7 +1566,7 @@ Future<LocationAccess> ensureLocationForWeather({
     code: `// flutter-platform-channels-permissions-demo.dart
 // محاكاة Dart نقية: محاكاة ترميز رسائل وآلة حالة إذن،
 // تحاكي عقود القنوات دون Flutter.
-// Run: dart run flutter-platform-channels-permissions-demo.dart
+// شغّل: dart run flutter-platform-channels-permissions-demo.dart
 
 // --- محاكاة ترميز: الأنواع القياسية فقط تعبر القناة. ---
 bool isStandardType(Object? value) {
@@ -1821,13 +1821,13 @@ void main() {
 //    الجهاز نفسه. قارن أرقامًا لا مشاعر.
 //
 // 4. سجّل خط الأساس والنتيجة في طلب الدمج:
-//      "List scroll: 214 frames, 31 over budget -> 4 over,
-//       worst 48ms -> 19ms, Pixel-class mid device, profile."
+//      "تمرير قائمة: 214 إطارًا، 31 فوق ميزانية -> 4 فوق،
+//       أسوأ 48ms -> 19ms، جهاز متوسط فئة Pixel، ملف تعريف."
 //
 // ميزانيات إطار تذكّرها:
-//   60Hz  -> 16.7ms per frame
-//   90Hz  -> 11.1ms per frame
-//   120Hz ->  8.3ms per frame
+//   60Hz -> 16.7ms لكل إطار
+//   90Hz -> 11.1ms لكل إطار
+//   120Hz -> 8.3ms لكل إطار
 // نظام التشغيل والتركيب النهائي يأخذان جزء الميزانية،
 // فأبقِ عمل التطبيق أسفل الخط براحة.
 
@@ -1846,8 +1846,8 @@ bool isJank(double frameMs, int refreshHz) {
             en: "A re-runnable measurement protocol: profile mode, real device, defined scenario, recorded baseline, one change at a time, and comparing numbers rather than impressions.",
           },
           expectedOutput: `// ملاحظة أداء طلب دمج بأرقام حقيقية:
-// "List scroll, profile, mid device: 214 frames,
-//  31 over budget -> 4 over; worst 48ms -> 19ms."
+// "تمرير قائمة، ملف تعريف، جهاز متوسط: 214 إطارًا،
+//  31 فوق ميزانية -> 4 فوق؛ أسوأ 48ms -> 19ms."
 // انطباعات وضع debug لا تُبلَّغ نتائج أبدًا.`,
         },
         callout: {
@@ -2441,7 +2441,7 @@ class _PageCounterState extends State<PageCounter> {
     code: `// flutter-performance-profiling-demo.dart
 // محاكاة Dart نقية: تحليل ميزانية زمن الإطار، الحساب
 // نفسه الذي تصوّره رسوم إطارات DevTools.
-// Run: dart run flutter-performance-profiling-demo.dart
+// شغّل: dart run flutter-performance-profiling-demo.dart
 
 class FrameSample {
   const FrameSample(this.uiMs, this.rasterMs);
@@ -2745,7 +2745,7 @@ class AppConfig {
 // المفاتيح (عقد موثق مع خط البناء):
 //   API_BASE_URL   e.g. https://api.example.com
 //   ENVIRONMENT    dev | staging | prod
-//   NEW_READER     true | false (default feature flag)
+//   NEW_READER true | false (علم ميزة افتراضي)
 class BuildConfig {
   static const apiBaseUrl = String.fromEnvironment(
     'API_BASE_URL',
@@ -2930,11 +2930,11 @@ class FeatureFlags {
 }
 
 // سجل أعلام (أبقه بجوار الشيفرة وراجعه ربعيًا):
-//   new_reader        owner: reader-team  expires: 2027-03
+//   new_reader مالك: reader-team ينتهي: 2027-03
 //     طرح: 5% -> 25% -> 100% وإطفاء إن ارتفع معدل الانهيار
 //     فوق خط الأساس؛ واحذف العلم والقارئ القديم بعد
 //     أسبوعين مستقرين عند 100%.
-//   offline_downloads owner: platform     expires: stable
+//   offline_downloads مالك: platform ينتهي: مستقر
 //     إطفاء طارئ إن ظهرت أخطاء تخزين بالإنتاج.
 //
 // Rules:
@@ -3035,13 +3035,13 @@ class FeatureFlags {
 // |---------|---------|---------------|-------------|
 // | dev     | dev     | .dev          | Reader Dev  |
 // | staging | staging | .staging      | Reader Stg  |
-// | prod    | prod    | (none)        | Reader      |
+// | prod | prod | (لا شيء) | Reader |
 //
 // | Env     | API server              | Data        |
 // |---------|-------------------------|-------------|
-// | dev     | dev-api.example.com     | disposable  |
-// | staging | staging-api.example.com | fake, seeded|
-// | prod    | api.example.com         | REAL USERS  |
+// | dev | dev-api.example.com | قابل تخلص |
+// | staging | staging-api.example.com | مزيف، مبذور |
+// | prod | api.example.com | مستخدمون حقيقيون |
 //
 // نقاط دخول: main_dev.dart وmain_staging.dart
 // وmain_prod.dart -> bootstrap(AppConfig.x) مشترك.
@@ -3198,7 +3198,7 @@ class TranslationClient {
     code: `// flutter-flavors-environments-demo.dart
 // محاكاة Dart نقية: حل إعداد بيئة وتدقيق
 // موضع أسرار.
-// Run: dart run flutter-flavors-environments-demo.dart
+// شغّل: dart run flutter-flavors-environments-demo.dart
 
 class EnvConfig {
   const EnvConfig(this.name, this.apiBaseUrl, this.newReader);

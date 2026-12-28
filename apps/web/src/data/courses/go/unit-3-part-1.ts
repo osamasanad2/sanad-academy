@@ -637,7 +637,7 @@ func main() {
     ],
     playgroundMode: "readonly",
     code: `// go-http-servers-demo.js
-// Simulates modern routing, middleware order, graceful shutdown.
+// يحاكي توجيهًا حديثًا وترتيب وسيط وإغلاقًا رشيقًا.
 const routes = new Map([
   ["GET /users/1", [200, '{"id":"1","name":"Sara"}']],
   ["GET /health", [200, '{"status":"ok"}']],
@@ -1399,7 +1399,7 @@ func main() {
     ],
     playgroundMode: "readonly",
     code: `// go-json-data-demo.js
-// Simulates strict JSON decoding and a fixed output contract.
+// يحاكي فك JSON صارمًا وعقد مخرج ثابت.
 const user = { id: 1, name: "Sara", email: "sara@example.com" };
 console.log("encoded:", JSON.stringify(user));
 function decodeStrict(text, allowed) {
@@ -2031,9 +2031,9 @@ import (
 	"time"
 )
 
-// Binary search wins on large sorted data searched repeatedly.
-// For tiny slices or one-off searches, linear simplicity wins;
-// sorting cost must also be paid before binary search helps.
+// بحث ثنائي يفوز على بيانات مرتبة كبيرة مبحوثة متكررًا.
+// لشرائح صغيرة أو بحثات مرة واحدة، بساطة خطية تفوز؛
+// كلفة فرز يجب تُدفع أيضًا قبل مساعدة بحث ثنائي.
 func main() {
 	data := make([]int, 100000)
 	for i := range data {
@@ -2113,7 +2113,7 @@ func main() {
     ],
     playgroundMode: "readonly",
     code: `// go-testing-demo.js
-// Simulates a table-driven test with named cases.
+// يحاكي اختبارًا مدفوع جدول بحالات مسماة.
 function discountedPrice(price, percent) {
   if (price < 0 || percent < 0 || percent > 100) throw new Error("invalid amount");
   return price - Math.floor(price * percent / 100);
@@ -2714,16 +2714,16 @@ import (
 )
 
 func main() {
-	huge := make([]byte, 1<<20) // 1 MiB simulated request buffer
+	huge := make([]byte, 1<<20) // مخزن طلب محاكى 1 MiB
 	for i := range huge {
 		huge[i] = 'x'
 	}
-	retained := huge[:8] // keeps whole 1 MiB alive
+	retained := huge[:8] // يبقي 1 MiB كاملًا حيًا
 	fmt.Println("sliced len/cap:", len(retained), cap(retained))
 	copied := slices.Clone(retained)
 	fmt.Println("copied len/cap:", len(copied), cap(copied))
 	fmt.Println("copied content:", string(copied))
-	// After copying, huge can be collected once no slice references it.
+	// بعد نسخ، ضخم يمكن جمعه مرة لا slice يشيره.
 }`,
           explanation: {
             ar: "مقطوعة بسعة ميغابايت تحتجز مخزنًا كاملًا لثمانية بايتات، ونسخة بسعة ثمانية تحرره لجمع القمامة.",
@@ -2785,7 +2785,7 @@ func main() {
     ],
     playgroundMode: "readonly",
     code: `// go-performance-profiling-demo.js
-// Simulates allocation-aware building and retention awareness.
+// يحاكي بناء واعي تخصيص ووعي احتفاظ.
 const parts = Array(2000).fill("item");
 let start = Date.now();
 let slow = "";

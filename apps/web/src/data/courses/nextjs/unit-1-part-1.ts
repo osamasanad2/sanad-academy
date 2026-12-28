@@ -552,7 +552,7 @@ export default function CoursesTemplate({ children }: CoursesTemplateProps) {
     ],
     playgroundMode: "readonly",
     code: `// مرجع كامل لمعمارية جذر App Router ومجموعة مسارات
-// File: app/layout.tsx
+// ملف: app/layout.tsx
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
@@ -1993,7 +1993,7 @@ export default async function SubmissionPage({ params }: SubmissionPageProps) {
     ],
     playgroundMode: "readonly",
     code: `// مرجع مسار ديناميكي كامل Next.js 15/16
-// File: app/tracks/[trackSlug]/page.tsx
+// ملف: app/tracks/[trackSlug]/page.tsx
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -2779,7 +2779,7 @@ export default function BillingError({ error, reset }: BillingErrorProps) {
     ],
     playgroundMode: "readonly",
     code: `// نمط مقطع مرن كامل: Suspense دقيق وحد خطأ آمن
-// File: app/courses/[slug]/error.tsx
+// ملف: app/courses/[slug]/error.tsx
 "use client";
 
 import { useEffect } from "react";

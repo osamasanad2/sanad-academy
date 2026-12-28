@@ -66,7 +66,7 @@ export const restOpenapiUnit3Part2Lessons: CourseLesson[] = [
         },
         code: {
           language: "http",
-          snippet: `# Client sends (optionally) its own id; server always returns one
+          snippet: `# عميل يرسل (اختياريًا) معرّفه؛ خادم يعيد واحدًا دائمًا
 POST /api/v1/orders HTTP/1.1
 Host: api.example.com
 Authorization: Bearer PLACEHOLDER_TOKEN
@@ -76,7 +76,7 @@ Content-Type: application/json
 
 {"course_id": 7, "amount_cents": 4900}
 
-# Error response carries the same identifiers for support correlation
+# استجابة خطأ تحمل نفس معرّفات لارتباط دعم
 HTTP/1.1 502 Bad Gateway
 Content-Type: application/problem+json
 X-Request-Id: req_01JPLACEHOLDER
@@ -90,16 +90,16 @@ traceparent: 00-4bf92f3577b34da6a3ce929d0e0e4736-7a1b2c3d4e5f6071-01
   "request_id": "req_01JPLACEHOLDER"
 }
 
-# One search by request_id / trace_id now reconstructs the story:
-# gateway log -> API log -> payment call span -> timeout -> 502,
-# with durations per span showing exactly where time went.`,
+# بحث واحد بـrequest_id / trace_id الآن يعيد بناء قصة:
+# سجل بوابة -> سجل API -> مدى استدعاء دفع -> مهلة -> 502،
+# بمدد لكل مدى تعرض بالضبط أين ذهب زمن.`,
           explanation: {
             ar: "معرف طلب وسياق تتبع يرافقان الطلب والرد والخطأ والخدمات التالية، فيتحول بلاغ عميل غامض إلى قصة قابلة للبحث بمعرف واحد.",
             en: "A request ID and trace context accompanying request, response, error, and downstream services, turning a vague client report into a one-ID searchable story.",
           },
-          expectedOutput: `# Support ticket with request_id -> full log/trace story in minutes
-# Slow request -> span timeline shows the slow hop, not a guess
-# No tokens, bodies, or personal data appear in any log or span`,
+          expectedOutput: `# تذكرة دعم بـrequest_id -> قصة سجل/تتبع كاملة في دقائق
+# طلب بطيء -> خط زمني مدى يعرض قفزة بطيئة، لا تخمين
+# لا رموز أو أجسام أو بيانات شخصية تظهر في أي سجل أو مدى`,
         },
         callout: {
           kind: "tip",
@@ -157,9 +157,9 @@ traceparent: 00-4bf92f3577b34da6a3ce929d0e0e4736-7a1b2c3d4e5f6071-01
             ar: "سجل منظم بحقول ثابتة قابلة للتجميع والتنبيه، ومعرفات مجزّأة وغياب مقصود لأي سر أو محتوى حساس، ومقاييس و`SLO` مشتقة من الحقول نفسها.",
             en: "A structured log with fixed aggregatable, alertable fields, hashed identifiers and deliberate absence of any secret or sensitive content, with metrics and SLO derived from the same fields.",
           },
-          expectedOutput: `# Search request_id -> this log + gateway + upstream span, one story
-# Dashboard per route: rate, error %, p50/p95/p99 duration
-# Alert fires on error-budget burn with runbook link, not on noise`,
+          expectedOutput: `# ابحث request_id -> هذا سجل + بوابة + مدى أعلى، قصة واحدة
+# لوحة لكل مسار: معدل، % خطأ، مدة p50/p95/p99
+# تنبيه ينطلق على حرق ميزانية خطأ برابط دليل تشغيل، لا على ضجيج`,
         },
         callout: {
           kind: "security",
@@ -190,7 +190,7 @@ traceparent: 00-4bf92f3577b34da6a3ce929d0e0e4736-7a1b2c3d4e5f6071-01
         },
         code: {
           language: "http",
-          snippet: `# Deprecated operation still works, but announces its end honestly
+          snippet: `# عملية مهملة ما زالت تعمل، لكن تعلن نهايتها بصدق
 GET /api/v1/courses/legacy-list HTTP/1.1
 Host: api.example.com
 
@@ -203,36 +203,36 @@ X-Request-Id: req_01JPLACEHOLDER
 
 {"data": [{"id": 7, "title": "REST basics"}]}
 
-# Changelog entry (dated, with migration path) published the same day:
-# ## 2026-12-26 - Deprecation notice
-# GET /v1/courses/legacy-list is deprecated; use GET /v1/courses
-# (cursor pagination). Sunset: 2027-07-01. After sunset: 410 Gone.
-# Migration guide: /docs/migrations/legacy-list (before/after examples).
-# Top consumers contacted directly; traffic reviewed weekly until ~0.
+# مدخل سجل تغييرات (مؤرخ، بمسار ترحيل) منشور نفس يوم:
+# ## 2026-12-26 - إشعار إهمال
+# GET /v1/courses/legacy-list مهمل؛ استخدم GET /v1/courses
+# (تقسيم مؤشر). غروب: 2027-07-01. بعد غروب: 410 Gone.
+# دليل ترحيل: /docs/migrations/legacy-list (أمثلة قبل/بعد).
+# أعلى مستهلكين اتُّصل بهم مباشرة؛ حركة تُراجع أسبوعيًا حتى ~0.
 
-# After sunset, a clear terminal response instead of a mysterious 404:
+# بعد غروب، استجابة نهائية واضحة بدل 404 غامض:
 HTTP/1.1 410 Gone
 Content-Type: application/problem+json
 
 {"type": "https://example.com/problems/sunset",
  "title": "This API version has been sunset", "status": 410,
  "code": "API_SUNSET", "detail": "Use GET /api/v1/courses instead."}
-# Lifecycle operations attached to every deprecation:
-# - Weekly traffic report per deprecated operation and top client,
-#   reviewed until traffic is ~0 or sunset date arrives.
-# - Reminder at T-3 months and T-1 month to clients still calling,
-#   with migration guide and a named contact, not a generic notice.
-# - Announced brownout window before final shutdown when risk is
-#   high, with instant rollback and status-page notice.
-# - After sunset: code path removed only after 410 traffic confirms
-#   stragglers have migrated or accepted the break knowingly.`,
+# عمليات دورة حياة مرفقة بكل إهمال:
+# - تقرير حركة أسبوعي لكل عملية مهملة وأعلى عميل،
+#   يُراجع حتى حركة ~0 أو تاريخ غروب يصل.
+# - تذكير عند T-3 أشهر وT-1 شهر لعملاء ما زالوا ينادون،
+#   بدليل ترحيل وجهة اتصال مسماة، لا إشعار عام.
+# - نافذة تعتيم معلنة قبل إغلاق أخير حين خطر
+#   عالٍ، بتراجع فوري وإشعار صفحة حالة.
+# - بعد غروب: مسار كود يزال فقط بعد حركة 410 تؤكد
+#   متخلفين رحّلوا أو قبلوا كسر بمعرفة.`,
           explanation: {
             ar: "إهمال معلن بترويستي `Deprecation` و`Sunset` ورابط توثيق وسجل تغييرات وبديل عامل، وإيقاف نهائي يرد `410` واضحًا لا `404` غامضًا.",
             en: "Deprecation announced via Deprecation and Sunset headers, a documentation link, changelog, and a working alternative, with final shutdown answering a clear 410, not a mysterious 404.",
           },
-          expectedOutput: `# Clients see deprecation in responses, docs, and direct outreach
-# Deprecated traffic dashboard trends to ~0 before the sunset date
-# After sunset: 410 API_SUNSET pointing at the replacement operation`,
+          expectedOutput: `# عملاء يرون إهمالًا في استجابات ومستندات وتواصل مباشر
+# لوحة حركة مهملة تتجه ~0 قبل تاريخ غروب
+# بعد غروب: 410 API_SUNSET يشير لعملية بديلة`,
         },
         table: {
           title: {
@@ -530,9 +530,9 @@ T+1 month: remove code path after traffic confirmed zero; archive
       },
     ],
     playgroundMode: "readonly",
-    code: `// request-id-structured-log-demo.js - run: node <file>
-// Simulates request-id propagation, structured logging with redaction,
-// and RED-style metric aggregation per route template.
+    code: `// request-id-structured-log-demo.js - شغّل: node <file>
+// يحاكي انتشار معرّف طلب وتسجيلًا مهيكلًا بتنقيح،
+// وتجميع مقاييس بأسلوب RED لكل قالب مسار.
 const crypto = require("node:crypto");
 
 const REDACTED = new Set(["authorization", "token", "password", "api_key"]);
@@ -554,7 +554,7 @@ function handleRequest(route, status, durationMs, extra = {}) {
     level: status >= 500 ? "error" : "info",
     service: "api",
     request_id: requestId,
-    route, // template like "POST /api/v1/orders", never raw ids
+    route, // قالب مثل "POST /api/v1/orders"، أبدًا معرّفات خام
     status,
     duration_ms: durationMs,
     ...extra,
@@ -568,7 +568,7 @@ function handleRequest(route, status, durationMs, extra = {}) {
   return { status, headers: { "X-Request-Id": requestId } };
 }
 
-// A developer mistakenly passes a token: redaction must catch it.
+// مطور يمرر رمزًا خطأ: تنقيح يجب يمسكه.
 handleRequest("GET /api/v1/courses", 200, 42);
 handleRequest("POST /api/v1/orders", 201, 180, { token: "PLACEHOLDER" });
 const failed = handleRequest("POST /api/v1/orders", 502, 3012, {
@@ -585,7 +585,7 @@ for (const [route, m] of metrics) {
 }
 
 
-// --- SLO error-budget burn: alert on user pain, not noise ---
+// --- حرق ميزانية خطأ SLO: تنبيه على ألم مستخدم، لا ضجيج ---
 function sloReport(totalRequests, failedRequests, targetAvailability) {
   const availability = 1 - failedRequests / totalRequests;
   const allowedFailures = totalRequests * (1 - targetAvailability);
@@ -603,7 +603,7 @@ function sloReport(totalRequests, failedRequests, targetAvailability) {
 console.log("SLO:", JSON.stringify(sloReport(100000, 40, 0.999)));
 console.log("SLO:", JSON.stringify(sloReport(100000, 160, 0.999)));
 
-// --- Deprecation headers: clients can detect and schedule migration ---
+// --- ترويسات إهمال: عملاء يستطيعون كشف وجدولة ترحيل ---
 function deprecationStatus(headers, todayIso) {
   if (!headers.Sunset) return "not deprecated";
   const daysLeft = Math.round(
@@ -615,10 +615,10 @@ console.log(deprecationStatus(
   { Sunset: "2027-07-01T00:00:00Z", Link: "/docs/deprecations" },
   "2026-12-26T00:00:00Z"));
 
-// Output (ids/timestamps vary):
+// مخرج (معرّفات/طوابع زمنية تتغير):
 // failed response header: {"X-Request-Id":"req_..."}
 // {...,"route":"GET /api/v1/courses","status":200,...}
-// {...,"token":"[REDACTED]",...}   <- secret never reaches the log
+// {...,"token":"[REDACTED]",...} <- سر أبدًا يصل سجل
 // {...,"status":502,"error_code":"UPSTREAM_UNAVAILABLE"}
 // GET /api/v1/courses count=1 errors=0 p95_ms=42
 // POST /api/v1/orders count=2 errors=1 p95_ms=3012`,
@@ -776,20 +776,20 @@ console.log(deprecationStatus(
           ],
           en: [
             "Write a rule with no exceptions: no object is read, modified, or deleted by its identifier alone; the query itself is scoped by owner or permission (WHERE id = ? AND owner_id = current_user) or an explicit post-fetch check in the service layer covers sub-operations and nested paths (/courses/{id}/lessons/{lesson_id} checks lesson-belongs-to-course and requester permission together). Unguessable UUIDs reduce discovery but never replace authorization; an attacker obtaining one leaked identifier must hit the ownership check, not instant success. Unify the non-owner response: 404 hiding existence for sensitive objects or documented 403 where existence is known, testing both consistently so no information leaks via response or timing differences.",
-            "For functions, a declared permission table per operation in contract and code: required role or scope, default deny for anything undeclared, and server-side enforcement in middleware or service layer unbypassable by direct call. Test systematically with a role-by-operation matrix: every sensitive operation as guest, ordinary user, admin, and missing-scope token; every object as owner, non-owner, and admin. These negative tests are worth more than many success tests because they prove doors are actually closed, not only that the happy path works.",
+            "For functions, a declared permission table per operation in contract and code: required role or scope, رفض افتراضي for anything undeclared, and server-side enforcement in middleware or service layer unbypassable by direct call. Test systematically with a role-by-operation matrix: every sensitive operation as guest, ordinary user, admin, and missing-scope token; every object as owner, non-owner, and admin. These negative tests are worth more than many success tests because they prove doors are actually closed, not only that the happy path works.",
           ],
         },
         code: {
           language: "javascript",
-          snippet: `// BOLA defense: every object access is owner-scoped in the query itself,
-// and every operation declares its required scope (default deny).
+          snippet: `// دفاع BOLA: كل وصول كائن بنطاق مالك في استعلام نفسه،
+// وكل عملية تعلن نطاقها مطلوب (رفض افتراضي).
 const orders = [
   { id: "ord_1", ownerId: "user-a", total_cents: 4900 },
   { id: "ord_2", ownerId: "user-b", total_cents: 9900 },
 ];
 
 function getOrder(currentUser, orderId) {
-  // Scoped lookup: a non-owner simply finds nothing (uniform 404).
+  // بحث بنطاق: غير مالك ببساطة لا يجد شيئًا (404 موحد).
   const order = orders.find(
     (o) => o.id === orderId && o.ownerId === currentUser.id,
   );
@@ -805,7 +805,7 @@ const OPERATION_SCOPES = {
 
 function authorizeOperation(operation, tokenScopes) {
   const required = OPERATION_SCOPES[operation];
-  if (!required) return { status: 403, code: "FORBIDDEN" }; // default deny
+  if (!required) return { status: 403, code: "FORBIDDEN" }; // رفض افتراضي
   if (!tokenScopes.includes(required)) {
     return { status: 403, code: "INSUFFICIENT_SCOPE", required };
   }
@@ -813,12 +813,12 @@ function authorizeOperation(operation, tokenScopes) {
 }
 
 console.log(getOrder({ id: "user-a" }, "ord_1")); // owner: 200
-console.log(getOrder({ id: "user-a" }, "ord_2")); // BOLA attempt: 404
+console.log(getOrder({ id: "user-a" }, "ord_2")); // محاولة BOLA: 404
 console.log(authorizeOperation("DELETE /admin/users/{id}", ["orders:read"]));
 console.log(authorizeOperation("GET /unknown", ["admin:users"])); // deny`,
           explanation: {
             ar: "استعلام مقيد بالمالك يرد `404` موحدًا لغير المالك، وجدول نطاقات لكل عملية برفض افتراضي لما لا إعلان له.",
-            en: "An owner-scoped query answering uniform 404 to non-owners, and a per-operation scope table with default deny for anything undeclared.",
+            en: "An owner-scoped query answering uniform 404 to non-owners, and a per-operation scope table with رفض افتراضي for anything undeclared.",
           },
           expectedOutput: `{ status: 200, body: { id: 'ord_1', total_cents: 4900 } }
 { status: 404, code: 'NOT_FOUND' }
@@ -854,8 +854,8 @@ console.log(authorizeOperation("GET /unknown", ["admin:users"])); // deny`,
         },
         code: {
           language: "yaml",
-          snippet: `# Allowlist schemas: output publishes chosen fields only, input accepts
-# chosen fields only. Server-computed fields are absent from input.
+          snippet: `# مخططات قائمة سماح: مخرج ينشر حقول مختارة فقط، مدخل يقبل
+# حقول مختارة فقط. حقول محسوبة خادم غائبة من مدخل.
 components:
   schemas:
     LearnerPublicOut:
@@ -865,17 +865,17 @@ components:
         id: { type: integer }
         display_name: { type: string }
         avatar_url: { type: [string, "null"] }
-        # Absent on purpose: email, password_hash, internal_notes,
-        # fraud_flags, cost_data. What is not declared cannot leak.
+        # غائب بقصد: email وpassword_hash وinternal_notes،
+        # fraud_flags وcost_data. ما غير معلن لا يستطيع تسرب.
     CourseUpdateIn:
       type: object
-      additionalProperties: false   # unknown fields rejected, not saved
+      additionalProperties: false   # حقول مجهولة مرفوضة، لا محفوظة
       properties:
         title: { type: string, minLength: 3, maxLength: 140 }
         summary: { type: string, maxLength: 500 }
         level: { type: string, enum: [beginner, intermediate, advanced] }
-        # Absent on purpose: owner_id, is_published, price_cents,
-        # is_admin. Sending them is a 422, never a silent save.
+        # غائب بقصد: owner_id وis_published وprice_cents،
+        # is_admin. إرسالها 422، أبدًا حفظ صامت.
     Problem:
       type: object
       properties:
@@ -885,26 +885,26 @@ components:
         code: { type: string }
         request_id: { type: string }
 
-# Negative tests that must stay green:
-# POST update {is_admin: true}        -> 422, role unchanged in DB
-# GET learner list                    -> no email/hash/internal fields
-# 11th login attempt in 15 min        -> 429, alert on stuffing pattern
-# Reused password-reset code          -> 400, sessions revoked on reset
-# Additional negative tests in the same matrix:
-# GET /learners list as learner       -> only public fields, no email
-# POST /imports/image internal URL    -> 422 SSRF_BLOCKED, no egress
-# GET /courses?sort=<injection>       -> 422, treated as bad enum
-# GET /v0/* shadow version            -> 410 or full controls enforced
-# Token with wrong aud/iss/alg        -> 401, security event logged
-# Oversized body / list payload       -> 413/422, no partial save`,
+# اختبارات سلبية يجب تبقى خضراء:
+# POST update {is_admin: true} -> 422، دور بلا تغيير في قاعدة
+# GET قائمة متعلم -> بلا حقول بريد/تجزئة/داخلية
+# محاولة دخول 11 في 15 دقيقة -> 429، تنبيه على نمط حشو
+# كود إعادة تعيين كلمة مرور معاد استخدام -> 400، جلسات مبطلة عند إعادة
+# اختبارات سلبية إضافية في نفس مصفوفة:
+# GET /learners قائمة كمتعلم -> حقول عامة فقط، بلا بريد
+# POST /imports/image URL داخلي -> 422 SSRF_BLOCKED، بلا خروج
+# GET /courses?sort=<injection> -> 422، يعامل كenum سيئ
+# GET /v0/* نسخة ظل -> 410 أو ضوابط كاملة مفروضة
+# رمز بـaud/iss/alg خاطئ -> 401، حدث أمان مسجل
+# جسم ضخم / حمولة قائمة -> 413/422، بلا حفظ جزئي`,
           explanation: {
             ar: "مخططات قوائم سماح تمنع التسرب والإسناد الجماعي بنيويًا، واختبارات سلبية موثقة للمصادقة والاسترداد وحدود المحاولات.",
             en: "Allowlist schemas structurally preventing leaks and mass assignment, with documented negative tests for authentication, recovery, and attempt limits.",
           },
-          expectedOutput: `# Mass-assignment attempt   -> 422, privileged fields never saved
-# Learner list response     -> only id, display_name, avatar_url
-# Credential stuffing       -> 429 after limit + security alert
-# Reset code reuse          -> rejected; prior sessions revoked`,
+          expectedOutput: `# محاولة إسناد جماعي -> 422، حقول مميزة أبدًا محفوظة
+# استجابة قائمة متعلم -> id وdisplay_name وavatar_url فقط
+# حشو اعتماديات -> 429 بعد حد + تنبيه أمان
+# إعادة استخدام كود إعادة -> مرفوض؛ جلسات سابقة مبطلة`,
         },
         callout: {
           kind: "warning",
@@ -935,9 +935,9 @@ components:
         },
         code: {
           language: "javascript",
-          snippet: `// SSRF guard sketch for client-supplied URLs the server must fetch.
-// Production code also resolves DNS and checks every resolved address,
-// re-checks after redirects, and runs on a restricted outbound network.
+          snippet: `// رسم حارس SSRF لـURLs مقدمة عميل يجب خادم يجلبها.
+// كود إنتاج يحل DNS أيضًا ويفحص كل عنوان محلول،
+// يعيد فحص بعد إعادات توجيه، ويعمل على شبكة صادرة مقيدة.
 const dns = require("node:dns").promises;
 const net = require("node:net");
 
@@ -949,7 +949,7 @@ function isPrivateIp(ip) {
     return a === 10 || a === 127 || a === 0 ||
       (a === 172 && b >= 16 && b <= 31) ||
       (a === 192 && b === 168) ||
-      (a === 169 && b === 254); // link-local incl. cloud metadata
+      (a === 169 && b === 254); // رابط محلي شامل بيانات وصفية سحابية
   }
   const lower = ip.toLowerCase();
   return lower === "::1" || lower.startsWith("fe80:") ||
@@ -957,7 +957,7 @@ function isPrivateIp(ip) {
 }
 
 async function assertFetchableUrl(rawUrl) {
-  const url = new URL(rawUrl); // throws on malformed input
+  const url = new URL(rawUrl); // يرمي على مدخل مشوّه
   if (url.protocol !== "https:") throw new Error("scheme not allowed");
   if (url.port && url.port !== "443") throw new Error("port not allowed");
   if (!ALLOWED_HOSTS.has(url.hostname)) throw new Error("host not allowlisted");
@@ -965,23 +965,23 @@ async function assertFetchableUrl(rawUrl) {
   for (const { address } of addresses) {
     if (isPrivateIp(address)) throw new Error("resolves to private address");
   }
-  return url; // fetch with timeout, size cap, redirect re-checks
+  return url; // اجلب بمهلة وسقف حجم وإعادة فحص توجيه
 }
 
 // assertFetchableUrl("https://images.example.com/a.png")  -> ok
 // assertFetchableUrl("https://169.254.169.254/latest/")   -> host rejected
 // assertFetchableUrl("http://localhost/admin")            -> scheme/host rejected
-// Injection companion rule: parameterized queries only, e.g.
+// قاعدة رفيقة حقن: استعلامات مُعامَلة فقط، مثل
 //   db.query("SELECT * FROM courses WHERE id = $1", [id])
-// sort columns/directions chosen from an allowlist, never interpolated.`,
+// أعمدة/اتجاهات فرز مختارة من قائمة سماح، أبدًا مستوفاة.`,
           explanation: {
             ar: "حارس `SSRF` بقوائم سماح مخطط ومضيف ومنفذ وفحص عناوين محللة خاصة، وقاعدة حقن مرافقة: استعلامات معلمية وقوائم سماح لقيم الترتيب.",
             en: "An SSRF guard with scheme/host/port allowlists and resolved-private-address checks, plus the companion injection rule: parameterized queries and allowlists for sort values.",
           },
-          expectedOutput: `# Allowlisted https image URL        -> fetch proceeds with caps
-# Cloud metadata / localhost / admin -> rejected before any connection
-# Public host redirecting inward     -> rejected at redirect re-check
-# Sort input outside allowlist       -> 422, never reaches SQL text`,
+          expectedOutput: `# URL صورة https مسموح -> جلب يتقدم بسقوف
+# بيانات وصفية سحابية / localhost / إدارة -> مرفوض قبل أي اتصال
+# مضيف عام يعيد توجيه داخليًا -> مرفوض عند إعادة فحص توجيه
+# مدخل فرز خارج قائمة سماح -> 422، أبدًا يصل نص SQL`,
         },
         table: {
           title: {
@@ -1037,7 +1037,7 @@ async function assertFetchableUrl(rawUrl) {
               ],
               cellsEn: [
                 "Mass assignment and broken function auth",
-                "Narrow input rejecting server fields; per-operation scopes, default deny",
+                "Narrow input rejecting server fields; per-operation scopes, رفض افتراضي",
                 "is_admin=true answers 422; admin operation as ordinary role answers 403",
               ],
             },
@@ -1144,7 +1144,7 @@ async function assertFetchableUrl(rawUrl) {
         solution: {
           language: "text",
           code: `Negative-test matrix (attacker = ordinary logged-in learner)
-#  Operation / attack                         Expected        State evidence
+#  عملية / هجوم متوقع دليل حالة
 -  -----------------------------------------  --------------  ------------------
 1  GET /orders/{other_id}        (BOLA)       404 NOT_FOUND   no order data in body
 2  PATCH /me/progress {user_id: other}         422             other progress row
@@ -1285,9 +1285,9 @@ to the same dashboard as RED metrics and deprecation traffic.`,
       },
     ],
     playgroundMode: "readonly",
-    code: `// owasp-negative-tests-demo.js - run: node <file>
-// Miniature attacker matrix: BOLA, function auth, mass assignment,
-// injection-shaped input. Each attack must be refused with no state change.
+    code: `// owasp-negative-tests-demo.js - شغّل: node <file>
+// مصفوفة مهاجم مصغرة: BOLA وتفويض دالة وإسناد جماعي،
+// مدخل بشكل حقن. كل هجوم يجب يُرفض بلا تغيير حالة.
 
 const db = {
   orders: [
@@ -1301,7 +1301,7 @@ function getOrder(user, orderId) {
   const order = db.orders.find((o) => o.id === orderId && o.ownerId === user.id);
   return order
     ? { status: 200, body: { id: order.id, total_cents: order.total_cents } }
-    : { status: 404, code: "NOT_FOUND" }; // uniform: existence not revealed
+    : { status: 404, code: "NOT_FOUND" }; // موحد: وجود غير مكشوف
 }
 
 const ALLOWED_UPDATE_FIELDS = new Set(["display_name", "avatar_url"]);
@@ -1317,7 +1317,7 @@ function updateProfile(user, payload) {
 const SORT_ALLOWLIST = new Set(["title", "created_at", "-created_at"]);
 function listCourses(sort) {
   if (!SORT_ALLOWLIST.has(sort)) return { status: 422, code: "BAD_SORT" };
-  return { status: 200, sort }; // value never interpolated into SQL text
+  return { status: 200, sort }; // قيمة أبدًا مستوفاة في نص SQL
 }
 
 const learner = { id: "user-a", scopes: ["orders:read"] };
@@ -1332,14 +1332,14 @@ console.log("state intact: is_admin =", db.users[0].is_admin,
   "| orders =", db.orders.length);
 
 
-// --- Inventory reconciliation: contract vs gateway vs traffic ---
+// --- مصالحة جرد: عقد مقابل بوابة مقابل حركة ---
 const declared = new Set(["GET /courses", "POST /orders", "GET /me/progress"]);
 const routed = new Set(["GET /courses", "POST /orders", "GET /me/progress",
   "GET /v0/courses", "POST /debug/echo"]);
 const shadow = [...routed].filter((op) => !declared.has(op));
 console.log("shadow operations (routed, undeclared):", shadow.join(", "));
 
-// --- Auth attempt limiting: credential stuffing defense ---
+// --- تحديد محاولة مصادقة: دفاع حشو اعتماديات ---
 const attempts = new Map(); // account+ip -> { count, windowStart }
 function loginAttempt(accountKey, nowMin) {
   const rec = attempts.get(accountKey) || { count: 0, windowStart: nowMin };
@@ -1518,14 +1518,14 @@ console.log("after window ->", loginAttempt("learner@example.com|203.0.113.9", 1
             "ابدأ بشريحة عمودية واحدة كاملة قبل أي توسع: عملية تسليم امتحان مثلًا بعقدها الكامل ومخططاتها وردود أخطائها ومصادقتها وحد معدلها ومفتاح عدم تكرارها ومحاكاتها وثلاثة اختبارات عقد لها على الأقل (نجاح وملكية غيرك وإعادة بمفتاح نفسه). شريحة تثبت كل الطبقات مبكرًا تكشف صعوبات العقد والمحاكاة والاختبار وهي رخيصة، بينما عشر عمليات هيكلية بلا ضوابط تنهار عند أول مراجعة أمن. والجدول التالي حدود طبقات قابلة للفحص في مراجعة شيفرة وعقد معًا.",
           ],
           en: [
-            "Fix the specification before the contract: domain resources, relationships, and ownership (course, lessons, progress, exam, certificate), each resource's operations and permissions, at least one multi-step transactional operation (exam submission graded server-side, saving an attempt, firing a certificate event on pass), and at least one signed webhook event. Draw layer boundaries: the OpenAPI contract as source of truth, a mock generated from or validated against it, contract tests calling the mock as a real client would, and decision docs beside the contract, not in team members' heads. Every inventoried operation has an owner, security scheme, rate-limit layer, and caching policy or a reason for its absence; an operation without declared decisions is a shadow surface from day one.",
+            "Fix the specification before the contract: domain resources, relationships, and ownership (course, lessons, progress, exam, certificate), each resource's operations and permissions, at least one multi-step transactional operation (exam submission مصحح جانب خادم, saving an attempt, firing a certificate event on pass), and at least one signed webhook event. Draw layer boundaries: the OpenAPI contract as source of truth, a mock generated from or validated against it, contract tests calling the mock as a real client would, and decision docs beside the contract, not in team members' heads. Every inventoried operation has an owner, security scheme, rate-limit layer, and caching policy or a reason for its absence; an operation without declared decisions is a shadow surface from day one.",
             "Start with one complete vertical slice before any expansion: exam submission, say, with its full contract, schemas, error responses, authentication, rate limit, idempotency key, mock, and at least three contract tests (success, another user's ownership, same-key retry). A slice proving every layer early exposes contract, mock, and testing difficulties while cheap, whereas ten skeletal operations without controls collapse at the first security review. The table below gives layer boundaries inspectable in code and contract review together.",
           ],
         },
         code: {
           language: "yaml",
-          snippet: `# openapi.yaml (excerpt): contract as source of truth, lint-clean.
-# Full file declares every operation, schema, error, and security scheme.
+          snippet: `# openapi.yaml (مقتطف): عقد كمصدر حقيقة، نظيف تدقيق.
+# ملف كامل يعلن كل عملية ومخطط وخطأ ومخطط أمان.
 openapi: 3.1.0
 info:
   title: Sanad Learning API
@@ -1556,7 +1556,7 @@ paths:
         content:
           application/json:
             schema: { $ref: "#/components/schemas/ExamSubmissionIn" }
-            # NOTE: no score field exists in input. Server grades.
+            # ملاحظة: لا حقل درجة موجود في مدخل. خادم يصحح.
       responses:
         "201":
           description: Graded attempt created (or replayed for same key)
@@ -1576,9 +1576,9 @@ paths:
             ar: "عملية واحدة بعقد كامل: أمان ونطاق ومفتاح عدم تكرار ومخطط بلا درجة وردود خطأ معلنة كلها وترويسات مراقبة وحدود، قابلة للتلنيت وتوليد محاكاة.",
             en: "One operation with a complete contract: security and scope, idempotency key, score-less schema, every error response declared, observability and limit headers, ready to lint and generate a mock.",
           },
-          expectedOutput: `# Contract lint: 0 errors, 0 warnings under declared rules
-# Mock generated from contract serves submitExam with example responses
-# Client generator emits typed submitExam with required Idempotency-Key`,
+          expectedOutput: `# تدقيق عقد: 0 أخطاء، 0 تحذيرات تحت قواعد معلنة
+# وهمي مولّد من عقد يقدم submitExam باستجابات مثال
+# مولّد عميل يصدر submitExam مكتوب النوع بـIdempotency-Key مطلوب`,
         },
         table: {
           title: {
@@ -1681,9 +1681,9 @@ paths:
         },
         code: {
           language: "javascript",
-          snippet: `// contract-tests.test.js - at least 12 tests against the mock,
-// runnable by one command. Sketch with node:test + assert; the mock
-// base URL comes from the contract-generated mock server.
+          snippet: `// contract-tests.test.js - 12 اختبارًا على الأقل مقابل وهمي،
+// قابلة تشغيل بأمر واحد. رسم بـnode:test + assert؛ وهمي
+// URL أساس يأتي من خادم وهمي مولّد عقد.
 const { test } = require("node:test");
 const assert = require("node:assert");
 
@@ -1730,22 +1730,22 @@ test("6. exam submit grades server-side; client score field rejected", async () 
   const r = await call("POST", "/exams/1/submissions", {
     headers: { ...learner, "Idempotency-Key": crypto.randomUUID() },
     body: { answers: [{ question_id: 1, choice: "b" }], score: 100 } });
-  assert.equal(r.status, 422); // score is not an accepted input field
+  assert.equal(r.status, 422); // درجة ليست حقل مدخل مقبول
 });
-// Tests 7-12 (same style, all must exist and pass):
-// 7. same idempotency key + same body replays identical 201 attempt id
-// 8. same key + different body is 422 IDEMPOTENCY_KEY_REUSED
-// 9. rate limit exceeded is 429 with Retry-After + RateLimit headers
-// 10. validation error lists fields in RFC 9457 problem shape
-// 11. admin operation with learner scope is 403 INSUFFICIENT_SCOPE
-// 12. deprecated operation carries Deprecation + Sunset headers`,
+// اختبارات 7-12 (نفس أسلوب، كلها يجب توجد وتنجح):
+// 7. نفس مفتاح عدم تكرار + نفس جسم يعيد تشغيل معرّف محاولة 201 متطابق
+// 8. نفس مفتاح + جسم مختلف 422 IDEMPOTENCY_KEY_REUSED
+// 9. حد معدل متجاوز 429 بـRetry-After + ترويسات RateLimit
+// 10. خطأ تحقق يسرد حقولًا بشكل مشكلة RFC 9457
+// 11. عملية إدارة بنطاق متعلم 403 INSUFFICIENT_SCOPE
+// 12. عملية مهملة تحمل ترويسات Deprecation + Sunset`,
           explanation: {
             ar: "اختبارات عقد ضد محاكاة تغطي ترقيمًا وتخزينًا شرطيًا ومصادقة وملكية وعدم تكرار وتقييمًا خادميًا، وتكمل لاثني عشر بحدود وصلاحيات وإهمال.",
             en: "Contract tests against a mock covering pagination, conditional caching, authentication, ownership, idempotency, and server-side grading, completing to twelve with limits, permissions, and deprecation.",
           },
           expectedOutput: `$ MOCK_BASE_URL=http://127.0.0.1:4010/api/v1 node --test contract-tests.test.js
-# tests 12  pass 12  fail 0
-# Every failure response asserted as RFC 9457 problem with code + request_id`,
+# اختبارات 12 نجاح 12 فشل 0
+# كل استجابة فشل مؤكدة كمشكلة RFC 9457 بكود + request_id`,
         },
         table: {
           title: {
@@ -1860,8 +1860,8 @@ test("6. exam submit grades server-side; client score field rejected", async () 
         },
         code: {
           language: "bash",
-          snippet: `# verify.sh - one command re-checks every automatable criterion.
-# A reviewer runs this from a clean copy; claims become evidence.
+          snippet: `# verify.sh - أمر واحد يعيد فحص كل معيار قابل أتمتة.
+# مراجع يشغّل هذا من نسخة نظيفة؛ ادعاءات تصبح دليلًا.
 set -euo pipefail
 
 echo "== 1. Contract lint (declared rules, zero warnings tolerated) =="
@@ -1874,7 +1874,7 @@ python3 -c "import yaml,sys; d=yaml.safe_load(open('openapi.yaml')); \\
   print('paths:', len(d['paths']))"
 
 echo "== 3. No secrets in contract, examples, or docs =="
-# Placeholder-only policy: fail on credential-shaped strings.
+# سياسة عنصر نائب فقط: افشل على سلاسل بشكل اعتماد.
 if grep -RInE "(sk_live_[A-Za-z0-9]{16,}|AKIA[0-9A-Z]{16}|BEGIN (RSA|EC) PRIVATE KEY)" \\
      openapi.yaml docs/ examples/; then
   echo "SECRET-LIKE STRING FOUND - rotate and remove"; exit 1
@@ -1882,7 +1882,7 @@ fi
 echo "secret scan clean"
 
 echo "== 4. Mock from contract + contract tests (at least 12) =="
-# Start your contract mock (tool of choice), then:
+# ابدأ وهمي عقدك (أداة اختيار)، ثم:
 # MOCK_BASE_URL=http://127.0.0.1:4010/api/v1 node --test contract-tests.test.js
 node --test contract-tests.test.js
 
@@ -1901,7 +1901,7 @@ echo "ALL CHECKS PASSED"`,
 == 1. Contract lint ==  ... no problems found
 == 2. Contract parses == paths: 8
 == 3. No secrets == secret scan clean
-== 4. Mock + tests == tests 12  pass 12  fail 0
+== 4. Mock + tests == اختبارات 12 نجاح 12 فشل 0
 == 5. Decision docs present == ALL CHECKS PASSED`,
         },
         table: {
@@ -2087,7 +2087,7 @@ Expansion order after the slice (each with contract + mock + tests):
   1. Course catalog reads (pagination, caching, ETag revalidation)
   2. Learner progress (private caching, BOLA matrix rows)
   3. Certificate issuance (signed webhook, delivery log, replay)
-  4. Admin operations (scope table, default deny, audit log)
+  4. Admin operations (scope table, رفض افتراضي, audit log)
 Each expansion re-runs the full verification script; the slice tests
 stay green throughout, proving expansion did not break the foundation.
 Definition of done per expansion operation:
@@ -2205,13 +2205,13 @@ and planned fix date honestly instead of hiding behind a demo.`,
       },
     ],
     playgroundMode: "readonly",
-    code: `// capstone-contract-harness-demo.js - run: node <file>
-// A miniature mock + 12 contract tests in one file, proving the
-// acceptance pattern: success, errors, auth, ownership, limits,
-// idempotency, caching, pagination, deprecation. No server needed.
+    code: `// capstone-contract-harness-demo.js - شغّل: node <file>
+// وهمي مصغر + 12 اختبار عقد في ملف واحد، يثبت
+// نمط قبول: نجاح، أخطاء، مصادقة، ملكية، حدود،
+// عدم تكرار، تخزين، تقسيم، إهمال. بلا خادم لازم.
 const assert = require("node:assert");
 
-// --- Mock implementing the declared contract (subset) ---
+// --- وهمي ينفذ عقدًا معلنًا (مجموعة فرعية) ---
 const attempts = new Map(); // idempotency key -> attempt
 let requestSeq = 0;
 function problem(status, code) {
@@ -2231,7 +2231,7 @@ function mock(method, path, { token, scopes = [], key, body, etag } = {}) {
     return { status: 200, body: { completed_lessons: 23 } };
   }
   if (method === "GET" && path === "/learners/other/progress") {
-    return problem(404, "NOT_FOUND"); // BOLA: uniform, existence hidden
+    return problem(404, "NOT_FOUND"); // BOLA: موحد، وجود مخفي
   }
   if (method === "DELETE" && path.startsWith("/admin/")) {
     if (!scopes.includes("admin:users")) return problem(403, "INSUFFICIENT_SCOPE");
@@ -2246,7 +2246,7 @@ function mock(method, path, { token, scopes = [], key, body, etag } = {}) {
       }
       return { status: 201, body: { ...prior.attempt, replayed: true } };
     }
-    const attempt = { id: "att_1", score: 80 }; // graded server-side
+    const attempt = { id: "att_1", score: 80 }; // مصحح جانب خادم
     attempts.set(key, { fingerprint: JSON.stringify(body), attempt });
     return { status: 201, body: attempt };
   }
@@ -2257,7 +2257,7 @@ function mock(method, path, { token, scopes = [], key, body, etag } = {}) {
   return problem(404, "NOT_FOUND");
 }
 
-// --- 12 contract tests ---
+// --- 12 اختبار عقد ---
 let passed = 0;
 function check(name, fn) { fn(); passed += 1; console.log("ok " + passed + " - " + name); }
 
@@ -2312,7 +2312,7 @@ check("deprecated op carries Deprecation + Sunset", () => {
 console.log("contract tests: " + passed + "/12 passed");
 
 
-// --- Rubric calculator: weighted axes minus declared deductions ---
+// --- حاسبة سلّم: محاور موزونة ناقص خصومات معلنة ---
 const rubric = [
   { axis: "contract", weight: 25, earned: 25 },
   { axis: "security", weight: 20, earned: 20 },
@@ -2331,7 +2331,7 @@ for (const a of rubric) console.log(a.axis + ": " + a.earned + "/" + a.weight);
 console.log("deductions:", deductionTotal, "| final score:", finalScore + "/100");
 assert.equal(rubric.reduce((s, a) => s + a.weight, 0), 100);
 
-// Output: ok 1..12 lines, then "contract tests: 12/12 passed"`,
+// مخرج: أسطر ok 1..12، ثم "contract tests: 12/12 passed"`,
     quiz: [
       {
         questionAr:

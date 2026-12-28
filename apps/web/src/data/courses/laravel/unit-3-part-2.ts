@@ -68,7 +68,7 @@ export const laravelUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "php",
           snippet:
-            "<?php\n// Server-side sanitization with a trusted purifier (e.g. HTMLPurifier via package)\n// before storing rich body; plain fields always escaped in Blade {{ }}.\n$cleanBody = $purifier->purify($request->validated('body'));\n\n// SecurityHeaders middleware adds CSP (tune sources to your assets):\n$response->headers->set('Content-Security-Policy',\n    \"default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'\");",
+            "<?php\n// تعقيم جانب خادم بمنقٍ موثوق (مثل HTMLPurifier عبر حزمة)\n// قبل تخزين جسم غني؛ حقول عادية دائمًا مهربة في Blade {{ }}.\n$cleanBody = $purifier->purify($request->validated('body'));\n\n// وسيط SecurityHeaders يضيف CSP (اضبط مصادر لأصولك):\n$response->headers->set('Content-Security-Policy',\n    \"default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'\");",
           explanation: {
             ar: "مثال عملي: محتوى غني مطهّر وسياسة محتوى",
             en: "Practical example: Sanitized rich content and content policy",
@@ -166,7 +166,7 @@ export const laravelUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "php",
           snippet:
-            "<?php\nprotected function casts(): array\n{\n    return [\n        'password' => 'hashed',          // one-way, never decrypt\n        'national_id' => 'encrypted',    // reversible with APP_KEY, by design\n        'email_verified_at' => 'datetime',\n    ];\n}\n\n// Tokens: stored hashed by Sanctum; plain shown once at issuance.",
+            "<?php\nprotected function casts(): array\n{\n    return [\n        'password' => 'hashed',          // اتجاه واحد، أبدًا فك تشفير\n        'national_id' => 'encrypted',    // قابل عكس بـAPP_KEY، بتصميم\n        'email_verified_at' => 'datetime',\n    ];\n}\n\n// Tokens: stored hashed by Sanctum; plain shown once at issuance.",
           explanation: {
             ar: "مثال عملي: تشفير حقول حساسة وتدوير مفتاح",
             en: "Practical example: Encrypting sensitive fields and key rotation",
@@ -204,7 +204,7 @@ export const laravelUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "composer audit\ngrep -rn '{!!' resources/views/ || true        # each justified + sanitized\ngrep -rn 'guarded = \\[\\]' app/Models/ || true  # expect none sensitive\ngrep -rn 'whereRaw' app/ || true               # each parameterized, reviewed\n# Production: APP_DEBUG=false, HTTPS forced, headers verified",
+            "composer audit\ngrep -rn '{!!' resources/views/ || true        # كل مبرر + معقم\ngrep -rn 'guarded = \\[\\]' app/Models/ || true  # توقع لا حساس\ngrep -rn 'whereRaw' app/ || true               # كل مُعامَل، مراجع\n# Production: APP_DEBUG=false, HTTPS forced, headers verified",
           explanation: {
             ar: "مثال عملي: تدقيق تبعيات ومراجعة قبل إطلاق",
             en: "Practical example: Dependency audit and pre-launch review",
@@ -375,7 +375,7 @@ export const laravelUnit3Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "<?php\ndeclare(strict_types=1);\n\n// Pure-PHP miniature: escaping, prepared binding, CSRF token check.\nfunction e(string $v): string\n{\n    return htmlspecialchars($v, ENT_QUOTES, 'UTF-8');\n}\n\n$comment = '<script>alert(1)</script>';\necho 'escaped: ', e($comment), PHP_EOL;\n\n// Prepared statement: value bound, never glued into SQL text.\n$pdo = new PDO('sqlite::memory:');\n$pdo->exec('CREATE TABLE users (id INTEGER PRIMARY KEY, email TEXT)');\n$pdo->exec(\"INSERT INTO users (email) VALUES ('a@example.com')\");\n$stmt = $pdo->prepare('SELECT COUNT(*) FROM users WHERE email = ?');\n$stmt->execute([\"' OR '1'='1\"]); // injection attempt as data\necho 'injection matches: ', $stmt->fetchColumn(), PHP_EOL;\n\n$sessionToken = bin2hex(random_bytes(16));\nvar_dump(hash_equals($sessionToken, $sessionToken)); // CSRF check, constant time\nvar_dump(hash_equals($sessionToken, 'forged'));",
+    code: "<?php\ndeclare(strict_types=1);\n\n// مصغر PHP نقي: هروب وربط محضر وفحص رمز CSRF.\nfunction e(string $v): string\n{\n    return htmlspecialchars($v, ENT_QUOTES, 'UTF-8');\n}\n\n$comment = '<script>alert(1)</script>';\necho 'escaped: ', e($comment), PHP_EOL;\n\n// عبارة محضرة: قيمة مربوطة، أبدًا ملصقة في نص SQL.\n$pdo = new PDO('sqlite::memory:');\n$pdo->exec('CREATE TABLE users (id INTEGER PRIMARY KEY, email TEXT)');\n$pdo->exec(\"INSERT INTO users (email) VALUES ('a@example.com')\");\n$stmt = $pdo->prepare('SELECT COUNT(*) FROM users WHERE email = ?');\n$stmt->execute([\"' OR '1'='1\"]); // محاولة حقن كبيانات\necho 'injection matches: ', $stmt->fetchColumn(), PHP_EOL;\n\n$sessionToken = bin2hex(random_bytes(16));\nvar_dump(hash_equals($sessionToken, $sessionToken)); // فحص CSRF، زمن ثابت\nvar_dump(hash_equals($sessionToken, 'forged'));",
     quiz: [
       {
         questionAr:
@@ -625,7 +625,7 @@ export const laravelUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Deploy script outline (Forge/Envoyer/manual atomic)\ngit pull origin main\ncomposer install --no-dev --optimize-autoloader\nnpm ci && npm run build\nphp artisan migrate --force\nphp artisan config:cache && php artisan route:cache && php artisan view:cache\nphp artisan queue:restart\nphp artisan octane:reload   # if Octane\ncurl -fs https://example.com/up",
+            "# مخطط سكربت نشر (Forge/Envoyer/ذرّي يدوي)\ngit pull origin main\ncomposer install --no-dev --optimize-autoloader\nnpm ci && npm run build\nphp artisan migrate --force\nphp artisan config:cache && php artisan route:cache && php artisan view:cache\nphp artisan queue:restart\nphp artisan octane:reload   # إن Octane\ncurl -fs https://example.com/up",
           explanation: {
             ar: "مثال عملي: نشر ذري بهجرات آمنة وعمال",
             en: "Practical example: Atomic deployment with safe migrations and workers",
@@ -662,7 +662,7 @@ export const laravelUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Health + backup discipline\ncurl -fs https://example.com/up\nphp artisan queue:failed\n# Scheduled encrypted backups off-server; quarterly restore drill timed\n# Rollback: switch release symlink back + queue:restart + health check",
+            "# انضباط صحة + نسخ احتياطي\ncurl -fs https://example.com/up\nphp artisan queue:failed\n# نسخ احتياطية مشفرة مجدولة خارج خادم؛ تمرين استعادة ربع سنوي موقّت\n# Rollback: switch release symlink back + queue:restart + health check",
           explanation: {
             ar: "مثال عملي: مراقبة ونسخ وتراجع مجرب",
             en: "Practical example: Monitoring, backups, and rehearsed rollback",
@@ -744,7 +744,7 @@ export const laravelUnit3Part2Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "# Verify locally what CI runs:\nphp artisan test --parallel\nvendor/bin/phpstan analyse\ncomposer audit\nnpm run build",
+          code: "# تحقق محليًا ما يشغّله CI:\nphp artisan test --parallel\nvendor/bin/phpstan analyse\ncomposer audit\nnpm run build",
           explanation: {
             ar: "رئيسي أخضر دائمًا عقد فريق لا أمنية.",
             en: "Always-green main as a team contract, not a wish.",
@@ -836,7 +836,7 @@ export const laravelUnit3Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "<?php\ndeclare(strict_types=1);\n\n// Pure-PHP miniature: deploy pipeline stages with rollback on failure.\n$stages = ['tests', 'analysis', 'audit', 'build', 'migrate', 'cache', 'workers', 'health'];\n$failAt = null; // set a stage name to simulate failure\n\n$live = 'v41';\nforeach ($stages as $stage) {\n    if ($stage === $failAt) {\n        echo \"FAIL {$stage}: keeping {$live} live (rollback)\\n\";\n        exit(0);\n    }\n    echo \"ok   {$stage}\\n\";\n}\n$live = 'v42';\necho \"deployed {$live}, health green\\n\";",
+    code: "<?php\ndeclare(strict_types=1);\n\n// مصغر PHP نقي: مراحل خط نشر بتراجع عند فشل.\n$stages = ['tests', 'analysis', 'audit', 'build', 'migrate', 'cache', 'workers', 'health'];\n$failAt = null; // عيّن اسم مرحلة لمحاكاة فشل\n\n$live = 'v41';\nforeach ($stages as $stage) {\n    if ($stage === $failAt) {\n        echo \"FAIL {$stage}: keeping {$live} live (rollback)\\n\";\n        exit(0);\n    }\n    echo \"ok   {$stage}\\n\";\n}\n$live = 'v42';\necho \"deployed {$live}, health green\\n\";",
     quiz: [
       {
         questionAr:
@@ -992,7 +992,7 @@ export const laravelUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "markdown",
           snippet:
-            "# Capstone: Community Bookings Platform\nUsers: members, space owners, admin.\nCore journeys: discover+book, owner manages spaces/bookings, admin moderates.\nDeferred: payments (structural only), mobile app, multi-language UI.\nLayers: Blade+Livewire, policies, Sanctum API for partners,\nqueues (reminders), cache (availability), private contracts storage.",
+            "# مشروع ختامي: منصة حجوزات مجتمع\nUsers: members, space owners, admin.\nCore journeys: discover+book, owner manages spaces/bookings, admin moderates.\nDeferred: payments (structural only), mobile app, multi-language UI.\nLayers: Blade+Livewire, policies, Sanctum API for partners,\nqueues (reminders), cache (availability), private contracts storage.",
           explanation: {
             ar: "مثال عملي: نطاق مجال ورحلات أساسية",
             en: "Practical example: Domain scope and core journeys",
@@ -1162,7 +1162,7 @@ export const laravelUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "markdown",
           snippet:
-            "## Demo script (5 minutes)\n1. Problem + user (30s)  2. Core journey live (2m)\n3. Architecture layers (1m)  4. Security + performance numbers (1m)\n5. Tests/CI/deploy/monitoring (30s)  6. Limits + next steps (30s)",
+            "## سكربت عرض (5 دقائق)\n1. Problem + user (30s)  2. Core journey live (2m)\n3. Architecture layers (1m)  4. Security + performance numbers (1m)\n5. Tests/CI/deploy/monitoring (30s)  6. Limits + next steps (30s)",
           explanation: {
             ar: "مثال عملي: عرض معرض أعمال وقرارات",
             en: "Practical example: Portfolio presentation and decisions",
@@ -1335,7 +1335,7 @@ export const laravelUnit3Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "<?php\ndeclare(strict_types=1);\n\n// Pure-PHP miniature: capstone rubric scoring with evidence checks.\n$rubric = [\n    'function' => [25, 22, true],\n    'security' => [20, 18, true],\n    'data_performance' => [15, 13, true],\n    'testing' => [15, 12, true],\n    'queues_cache_storage' => [10, 9, true],\n    'deploy_monitor_backup' => [10, 8, true],\n    'docs_presentation' => [5, 5, true],\n];\n\n$total = 0;\n$max = 0;\nforeach ($rubric as $item => [$itemMax, $score, $hasEvidence]) {\n    if (!$hasEvidence) {\n        $score = 0; // no evidence, no points\n    }\n    printf(\"%-24s %2d/%2d %s\\n\", $item, $score, $itemMax,\n        $hasEvidence ? '(evidence)' : '(NO EVIDENCE)');\n    $total += $score;\n    $max += $itemMax;\n}\nprintf(\"Capstone: %d/%d\\n\", $total, $max);",
+    code: "<?php\ndeclare(strict_types=1);\n\n// مصغر PHP نقي: تقييم سلّم مشروع ختامي بفحوص دليل.\n$rubric = [\n    'function' => [25, 22, true],\n    'security' => [20, 18, true],\n    'data_performance' => [15, 13, true],\n    'testing' => [15, 12, true],\n    'queues_cache_storage' => [10, 9, true],\n    'deploy_monitor_backup' => [10, 8, true],\n    'docs_presentation' => [5, 5, true],\n];\n\n$total = 0;\n$max = 0;\nforeach ($rubric as $item => [$itemMax, $score, $hasEvidence]) {\n    if (!$hasEvidence) {\n        $score = 0; // لا دليل، لا نقاط\n    }\n    printf(\"%-24s %2d/%2d %s\\n\", $item, $score, $itemMax,\n        $hasEvidence ? '(evidence)' : '(NO EVIDENCE)');\n    $total += $score;\n    $max += $itemMax;\n}\nprintf(\"Capstone: %d/%d\\n\", $total, $max);",
     quiz: [
       {
         questionAr:

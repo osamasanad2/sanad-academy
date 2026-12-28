@@ -66,7 +66,7 @@ export const restOpenapiUnit3Part1Lessons: CourseLesson[] = [
         },
         code: {
           language: "http",
-          snippet: `# Login response: strict session cookie + CSRF token for the SPA/forms
+          snippet: `# استجابة دخول: كوكي جلسة صارم + رمز CSRF لـSPA/نماذج
 HTTP/1.1 200 OK
 Content-Type: application/json
 Set-Cookie: sessionid=PLACEHOLDER_RANDOM_32_BYTES; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=1209600
@@ -74,7 +74,7 @@ Set-Cookie: csrftoken=PLACEHOLDER_CSRF_VALUE; Path=/; Secure; SameSite=Lax
 
 {"user": {"id": 42, "display_name": "Learner"}}
 
-# State-changing request from the browser app (cookie attached automatically)
+# طلب مغير حالة من تطبيق متصفح (كوكي مرفق تلقائيًا)
 POST /api/v1/progress/ HTTP/1.1
 Host: api.example.com
 Cookie: sessionid=PLACEHOLDER_RANDOM_32_BYTES; csrftoken=PLACEHOLDER_CSRF_VALUE
@@ -83,8 +83,8 @@ Content-Type: application/json
 
 {"lesson_id": 7, "completed": true}
 
-# A cross-site forged form POST carries the cookie but cannot read or
-# set X-CSRF-Token, so the server rejects it:
+# نموذج POST مزوّر عبر موقع يحمل كوكي لكن لا يستطيع قراءة أو
+# تعيين X-CSRF-Token، فيرفضه خادم:
 HTTP/1.1 403 Forbidden
 Content-Type: application/problem+json
 
@@ -94,9 +94,9 @@ Content-Type: application/problem+json
             ar: "ملف جلسة `HttpOnly` لا تقرأه الشيفرة، وملف `CSRF` مقروء عمدًا لتنسخه الواجهة في ترويسة مخصصة يتحقق منها الخادم في كل كتابة.",
             en: "An HttpOnly session cookie code cannot read, and a deliberately readable CSRF cookie the frontend copies into a custom header the server verifies on every write.",
           },
-          expectedOutput: `# Legitimate write with matching X-CSRF-Token  -> 201 Created
-# Forged cross-site POST without the header     -> 403 CSRF_FAILED
-# JavaScript reading document.cookie            -> sessionid is absent (HttpOnly)`,
+          expectedOutput: `# كتابة شرعية برمز X-CSRF-Token مطابق -> 201 Created
+# POST عبر موقع مزوّر بلا ترويسة -> 403 CSRF_FAILED
+# JavaScript يقرأ document.cookie -> sessionid غائب (HttpOnly)`,
         },
         callout: {
           kind: "security",
@@ -127,7 +127,7 @@ Content-Type: application/problem+json
         },
         code: {
           language: "yaml",
-          snippet: `# OpenAPI 3.1: declare every auth pattern as a security scheme
+          snippet: `# OpenAPI 3.1: أعلن كل نمط مصادقة كمخطط أمان
 components:
   securitySchemes:
     sessionCookie:
@@ -173,9 +173,9 @@ paths:
             ar: "إعلان مخططات الأمان في العقد يجعل كل عملية توضح أي نمط تقبل وبأي نطاق، ويميز `401` (لا هوية صالحة) عن `403` (هوية بلا صلاحية).",
             en: "Declaring security schemes in the contract makes each operation state which pattern it accepts and with which scope, distinguishing 401 (no valid identity) from 403 (identity without permission).",
           },
-          expectedOutput: `# Contract lint: securitySchemes resolve, scopes referenced exist
-# Client generator emits: cookie auth, X-API-Key header, Bearer JWT, OAuth2 flows
-# POST /progress without credentials -> 401; with read-only scope -> 403`,
+          expectedOutput: `# تدقيق عقد: securitySchemes تُحل، نطاقات مرجعية موجودة
+# مولّد عميل يصدر: مصادقة كوكي، ترويسة X-API-Key، Bearer، تدفقات OAuth2
+# POST /progress بلا اعتماديات -> 401؛ بنطاق قراءة فقط -> 403`,
         },
         callout: {
           kind: "warning",
@@ -206,7 +206,7 @@ paths:
         },
         code: {
           language: "http",
-          snippet: `# 1) Authorization request (browser redirect), PKCE + state + exact redirect
+          snippet: `# 1) طلب تفويض (إعادة توجيه متصفح)، PKCE + state + إعادة دقيقة
 GET /oauth/authorize?response_type=code
   &client_id=PLACEHOLDER_CLIENT_ID
   &redirect_uri=https%3A%2F%2Fapp.example.com%2Fcallback
@@ -216,7 +216,7 @@ GET /oauth/authorize?response_type=code
   &code_challenge_method=S256 HTTP/1.1
 Host: auth.example.com
 
-# 2) Code exchange: prove possession of the original verifier
+# 2) تبادل كود: أثبت امتلاك محقق أصلي
 POST /oauth/token HTTP/1.1
 Host: auth.example.com
 Content-Type: application/x-www-form-urlencoded
@@ -226,7 +226,7 @@ grant_type=authorization_code&code=PLACEHOLDER_ONE_TIME_CODE
 &client_id=PLACEHOLDER_CLIENT_ID
 &code_verifier=PLACEHOLDER_ORIGINAL_VERIFIER
 
-# 3) Token response: short access token + rotating refresh token
+# 3) استجابة رمز: رمز وصول قصير + رمز تحديث دوّار
 HTTP/1.1 200 OK
 Content-Type: application/json
 Cache-Control: no-store
@@ -235,31 +235,31 @@ Cache-Control: no-store
  "expires_in": 600, "refresh_token": "PLACEHOLDER_ROTATING_REFRESH",
  "scope": "progress:read progress:write"}
 
-# Service-to-service instead: grant_type=client_credentials with
-# client authentication and service-only scopes (no user involved).
+# خدمة لخدمة بدلًا: grant_type=client_credentials بـ
+# مصادقة عميل ونطاقات خدمة فقط (بلا مستخدم معني).
 #
-# Refresh rotation exchange (public client, no secret):
+# تبادل تدوير تحديث (عميل عام، بلا سر):
 # POST /oauth/token
 # grant_type=refresh_token&refresh_token=PLACEHOLDER_CURRENT_REFRESH
 # &client_id=PLACEHOLDER_CLIENT_ID
-# -> 200 with a NEW access+refresh pair; the presented refresh token
-#    is invalid from this instant. Presenting it again revokes the
-#    whole family and forces re-login (theft signal, logged as a
-#    security event with subject, client, and timestamp).
+# -> 200 بزوج وصول+تحديث جديد؛ رمز تحديث مقدم
+#    غير صالح من هذه لحظة. تقديمه مجددًا يبطل
+#    عائلة كاملة ويفرض إعادة دخول (إشارة سرقة، مسجلة
+#    حدث أمان بموضوع وعميل وطابع زمني).
 #
-# Error shapes stay uniform and leak nothing about which part failed:
-# 400 {"error": "invalid_grant"} for bad/expired/reused code or refresh
-# 401 {"error": "invalid_client"} for failed client authentication
-# 403 problem+json INSUFFICIENT_SCOPE at the resource server
-# client authentication and service-only scopes (no user involved).`,
+# أشكال خطأ تبقى موحدة ولا تسرب أي جزء فشل:
+# 400 {"error": "invalid_grant"} لكود/تحديث سيئ/منتهٍ/معاد استخدام
+# 401 {"error": "invalid_client"} لمصادقة عميل فاشلة
+# 403 problem+json INSUFFICIENT_SCOPE عند خادم مورد
+# مصادقة عميل ونطاقات خدمة فقط (بلا مستخدم معني).`,
           explanation: {
             ar: "تدفق شيفرة التفويض مع `PKCE` و`state` وعنوان إعادة توجيه مطابق حرفيًا، ورمز وصول لعشر دقائق ورمز تحديث دوّار، و`no-store` حتى لا تُخزَّن الرموز في ذاكرات وسيطة.",
             en: "Authorization Code flow with PKCE, state, and an exactly matched redirect URI, a ten-minute access token with rotating refresh token, and no-store so tokens are never cached by intermediaries.",
           },
-          expectedOutput: `# Intercepted code without code_verifier        -> 400 invalid_grant
-# Reused authorization code                       -> 400 invalid_grant (+ revoke tokens)
-# Access token after 10 minutes                   -> 401; refresh rotates to a new pair
-# Replayed old refresh token                      -> family revoked, re-login required`,
+          expectedOutput: `# كود معترض بلا code_verifier -> 400 invalid_grant
+# كود تفويض معاد استخدام -> 400 invalid_grant (+ إبطال رموز)
+# رمز وصول بعد 10 دقائق -> 401؛ تحديث يدور لزوج جديد
+# رمز تحديث قديم معاد تشغيل -> عائلة مبطلة، إعادة دخول مطلوبة`,
         },
         table: {
           title: {
@@ -564,17 +564,17 @@ event with subject, client, and timestamp (never the token itself).`,
       },
     ],
     playgroundMode: "readonly",
-    code: `// jwt-structure-and-refresh-rotation-demo.js - run: node <file>
-// Decodes a JWT structure WITHOUT trusting it, then simulates rotating
-// refresh tokens with reuse detection. No real secrets anywhere.
+    code: `// jwt-structure-and-refresh-rotation-demo.js - شغّل: node <file>
+// يفك هيكل JWT دون ثقة به، ثم يحاكي تدوير
+// رموز تحديث بكشف إعادة استخدام. بلا أسرار حقيقية في أي مكان.
 
 function base64urlDecode(part) {
   const padded = part.replace(/-/g, "+").replace(/_/g, "/");
   return Buffer.from(padded, "base64").toString("utf8");
 }
 
-// A placeholder token shape (header.payload.signature). The signature
-// here is fake on purpose: decoding is NOT verification.
+// شكل رمز عنصر نائب (header.payload.signature). توقيع
+// هنا مزيف بقصد: فك ليس تحققًا.
 const header = { alg: "RS256", typ: "JWT", kid: "key-2026-01" };
 const payload = {
   iss: "https://auth.example.com",
@@ -593,7 +593,7 @@ console.log("payload:", JSON.parse(base64urlDecode(p)));
 console.log("WARNING: decoded claims are untrusted until the signature,");
 console.log("iss, aud, exp, and scope are verified by a mature library.");
 
-// --- Refresh-token rotation with reuse detection (simulation) ---
+// --- تدوير رمز تحديث بكشف إعادة استخدام (محاكاة) ---
 const families = new Map(); // familyId -> { current, revoked }
 
 function issueFamily(id) {
@@ -605,8 +605,8 @@ function refresh(id, presented) {
   const fam = families.get(id);
   if (!fam || fam.revoked) return "REJECTED: family revoked, re-login";
   if (presented !== fam.current) {
-    fam.revoked = true; // an old token reappeared: probable theft
-    return "REUSE DETECTED: whole family revoked, security event logged";
+    fam.revoked = true; // رمز قديم عاد ظهر: سرقة محتملة
+    return "إعادة استخدام مكتشفة: عائلة كاملة مبطلة، حدث أمان مسجل";
   }
   fam.generation += 1;
   fam.current = id + "-refresh-" + fam.generation;
@@ -614,12 +614,12 @@ function refresh(id, presented) {
 }
 
 const first = issueFamily("family-A");
-console.log(refresh("family-A", first));        // legitimate rotation
-console.log(refresh("family-A", first));        // attacker replays old token
-console.log(refresh("family-A", "family-A-refresh-2")); // even current is dead
+console.log(refresh("family-A", first));        // تدوير شرعي
+console.log(refresh("family-A", first));        // مهاجم يعيد تشغيل رمز قديم
+console.log(refresh("family-A", "family-A-refresh-2")); // حتى حالي ميت
 
 
-// --- Scope enforcement: a valid token still needs the right scope ---
+// --- فرض نطاق: رمز صالح ما زال يحتاج نطاقًا صحيحًا ---
 function requireScope(tokenPayload, needed) {
   const granted = new Set((tokenPayload.scope || "").split(" ").filter(Boolean));
   return granted.has(needed)
@@ -629,7 +629,7 @@ function requireScope(tokenPayload, needed) {
 console.log(requireScope(payload, "progress:write"));
 console.log(requireScope(payload, "admin:users"));
 
-// --- API key storage: keep only a hash + display prefix, never plaintext ---
+// --- تخزين مفتاح API: احتفظ بتجزئة + بادئة عرض فقط، أبدًا نص عادي ---
 const crypto = require("node:crypto");
 function hashApiKey(presentedKey) {
   return crypto.createHash("sha256").update(presentedKey).digest("hex");
@@ -657,10 +657,10 @@ console.log("stored record has no plaintext key:",
 // Output:
 // header : { alg: 'RS256', typ: 'JWT', kid: 'key-2026-01' }
 // payload: { iss: ..., aud: ..., sub: 'user-42', scope: ..., exp: ... }
-// WARNING: decoded claims are untrusted until ...
-// OK: rotated to family-A-refresh-2
-// REUSE DETECTED: whole family revoked, security event logged
-// REJECTED: family revoked, re-login`,
+// تحذير: مطالبات مفكوكة غير موثوقة حتى ...
+// سليم: دُوّر لـfamily-A-refresh-2
+// إعادة استخدام مكتشفة: عائلة كاملة مبطلة، حدث أمان مسجل
+// مرفوض: عائلة مبطلة، إعادة دخول`,
     quiz: [
       {
         questionAr:
@@ -821,13 +821,13 @@ console.log("stored record has no plaintext key:",
         },
         code: {
           language: "javascript",
-          snippet: `// Token bucket per API key: burst capacity + steady refill + cost weights.
-// In production the state lives in Redis with atomic updates; the math
-// below is identical. Time is injected so behavior is testable.
+          snippet: `// دلو رمز لكل مفتاح API: سعة انفجار + إعادة ملء ثابتة + أوزان كلفة.
+// في إنتاج حالة تعيش في Redis بتحديثات ذرّية؛ رياضيات
+// أدناه متطابقة. زمن محقون فسلوك قابل اختبار.
 class TokenBucket {
   constructor({ capacity, refillPerSecond }) {
-    this.capacity = capacity;           // max burst, e.g. 120
-    this.refillPerSecond = refillPerSecond; // steady rate, e.g. 2/sec
+    this.capacity = capacity;           // انفجار أقصى، مثل 120
+    this.refillPerSecond = refillPerSecond; // معدل ثابت، مثل 2/ثانية
     this.tokens = capacity;
     this.updatedAtMs = null;
   }
@@ -861,7 +861,7 @@ function limitFor(apiKeyId, operation) {
 }
 
 // limitFor("key-7", "read")   -> { allowed: true,  remaining: 119 }
-// ...after the bucket empties:
+// ...بعد إفراغ دلو:
 // limitFor("key-7", "report") -> { allowed: false, remaining: 0, retryAfterSec: 13 }`,
           explanation: {
             ar: "دلو رموز بسعة دفعة ومعدل تعبئة ثابت وأوزان كلفة بحسب العملية، يحسب `Retry-After` من العجز ومعدل التعبئة بدل رقم اعتباطي.",
@@ -901,7 +901,7 @@ After 60 quiet seconds            -> bucket refilled to full 120`,
         },
         code: {
           language: "http",
-          snippet: `# Successful response already advertises the allowance
+          snippet: `# استجابة ناجحة تعلن بدل أصلًا
 HTTP/1.1 200 OK
 Content-Type: application/json
 RateLimit-Limit: 120
@@ -910,7 +910,7 @@ RateLimit-Reset: 41
 
 {"data": [{"id": 7, "title": "REST foundations"}]}
 
-# Rejection: 429 + Retry-After + fixed problem body (RFC 9457 style)
+# رفض: 429 + Retry-After + جسم مشكلة ثابت (بأسلوب RFC 9457)
 HTTP/1.1 429 Too Many Requests
 Content-Type: application/problem+json
 Retry-After: 13
@@ -927,16 +927,16 @@ RateLimit-Reset: 13
   "retry_after_seconds": 13
 }
 
-# Quota exhaustion is a different code and remedy (upgrade / next cycle):
-# 429 with code QUOTA_EXCEEDED and Retry-After until the cycle resets,
-# documented distinctly so clients do not busy-retry for a month.`,
+# استنفاد حصة كود وعلاج مختلفان (ترقية / دورة تالية):
+# 429 بكود QUOTA_EXCEEDED وRetry-After حتى تعيد دورة تعيين،
+# موثق مميزًا فعملاء لا يعيدون محاولة مشغولة شهرًا.`,
           explanation: {
             ar: "ترويسات حدّ مع كل رد ناجح للضبط الاستباقي، و`429` مع `Retry-After` وجسم مشكلة ثابت يميز حد المعدل عن انتهاء الحصة.",
             en: "Limit headers on every successful response for proactive pacing, and a 429 with Retry-After and a fixed problem body distinguishing rate limits from quota exhaustion.",
           },
-          expectedOutput: `# Well-behaved client: sees Remaining falling, slows before any 429
-# Rejected client: waits Retry-After + jitter, then succeeds
-# Quota-exhausted client: stops retrying, surfaces upgrade path to its user`,
+          expectedOutput: `# عميل حسن سلوك: يرى Remaining ينخفض، يبطئ قبل أي 429
+# عميل مرفوض: ينتظر Retry-After + اهتزاز، ثم ينجح
+# عميل مستنفد حصة: يتوقف إعادة، يعرض مسار ترقية لمستخدمه`,
         },
         callout: {
           kind: "warning",
@@ -967,26 +967,26 @@ RateLimit-Reset: 13
         },
         code: {
           language: "yaml",
-          snippet: `# Rate-limit policy as reviewed configuration (values illustrative;
-# calibrate from your own legitimate-usage distribution before enabling)
+          snippet: `# سياسة حد معدل كإعدادات مراجعة (قيم توضيحية؛
+# عاير من توزيع استخدامك الشرعي قبل تفعيل)
 rate_limits:
-  shadow_mode_days: 7          # log would-reject decisions first
+  shadow_mode_days: 7          # سجّل قرارات كانت سترفض أولًا
   layers:
-    - key: api_key             # primary fairness identity
+    - key: api_key             # هوية عدالة أساسية
       algorithm: token_bucket
-      capacity: 120            # burst allowance
-      refill_per_second: 2     # 120/min steady state
+      capacity: 120            # بدل انفجار
+      refill_per_second: 2     # 120/دقيقة حالة ثابتة
       cost_weights: { read: 1, search: 5, report: 25 }
-    - key: user_within_project # one member cannot starve the team
+    - key: user_within_project # عضو واحد لا يستطيع تجويع فريق
       algorithm: token_bucket
       capacity: 60
       refill_per_second: 1
-    - key: ip                  # coarse safety net, NAT-aware
+    - key: ip                  # شبكة أمان خشنة، واعية NAT
       algorithm: sliding_window
       limit: 600
       window_seconds: 60
-      trust_forwarded_for_hops: 1   # only our own proxy
-    - key: ip_and_account      # credential-stuffing defense
+      trust_forwarded_for_hops: 1   # وكيلنا الخاص فقط
+    - key: ip_and_account      # دفاع حشو اعتماديات
       endpoints: ["/auth/login", "/auth/password-reset"]
       algorithm: fixed_window
       limit: 10
@@ -1010,9 +1010,9 @@ rate_limits:
             ar: "سياسة حدود متطبقة بهويات عدّ مختلفة وأوزان كلفة وحصص خطط ووضع مراقبة قبل التفعيل، موثقة كإعداد قابل للمراجعة لا أرقام مبعثرة في الشيفرة.",
             en: "A layered limit policy with distinct counting identities, cost weights, plan quotas, and shadow mode before enforcement, documented as reviewable configuration rather than numbers scattered in code.",
           },
-          expectedOutput: `# Shadow week report: who would be rejected, per layer and operation
-# After calibration: 429s concentrate on abusive keys, ~zero on top clients
-# Docs page and OpenAPI publish limits, headers, and retry guidance`,
+          expectedOutput: `# تقرير أسبوع ظل: من كان سيُرفض، لكل طبقة وعملية
+# بعد معايرة: 429s تتركز على مفاتيح مسيئة، ~صفر على عملاء أعلى
+# صفحة مستندات وOpenAPI تنشران حدودًا وترويسات وإرشاد إعادة`,
         },
         table: {
           title: {
@@ -1233,7 +1233,7 @@ Alerting and review attached to the policy:
         },
         solution: {
           language: "javascript",
-          code: `// Disciplined client: pace by headers, honor Retry-After, cap attempts.
+          code: `// عميل منضبط: إيقاع بترويسات، احترم Retry-After، حدد محاولات.
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function fetchWithLimitDiscipline(url, options = {}) {
@@ -1251,12 +1251,12 @@ async function fetchWithLimitDiscipline(url, options = {}) {
       attempt += 1;
       if (attempt > 5) throw new Error("Rate limited: attempts exhausted.");
       const retryAfter = Number(res.headers.get("Retry-After")) || 2 ** attempt;
-      const jitterMs = Math.random() * 1000;      // desynchronize clients
+      const jitterMs = Math.random() * 1000;      // فك تزامن عملاء
       await sleep(retryAfter * 1000 + jitterMs);
       continue;
     }
 
-    // Proactive pacing: nearly out of allowance -> brief pause.
+    // إيقاع استباقي: شبه نفد بدل -> توقف قصير.
     if (Number.isFinite(remaining) && remaining <= 2 && resetSec > 0) {
       await sleep(Math.min(resetSec, 5) * 200);
     }
@@ -1264,8 +1264,8 @@ async function fetchWithLimitDiscipline(url, options = {}) {
   }
 }
 
-// Notes: never retry non-idempotent writes without an Idempotency-Key;
-// log 429s client-side so integrators see their own pacing problems.`,
+// ملاحظات: أبدًا تعيد كتابات غير عدم تكرار بلا Idempotency-Key؛
+// سجّل 429s جانب عميل ليرى مدمجون مشاكل إيقاعهم.`,
           explanation: {
             ar: "عميل يقرأ إشارات الحد فيبطئ قبل الرفض، ويحترم موعد الإعادة مع اهتزاز وسقف، ويعامل انتهاء الحصة كحالة منتج لا عطل شبكة.",
             en: "A client reading limit signals to slow before rejection, honoring retry timing with jitter and a cap, and treating quota exhaustion as a product state, not a network fault.",
@@ -1325,8 +1325,8 @@ async function fetchWithLimitDiscipline(url, options = {}) {
       },
     ],
     playgroundMode: "readonly",
-    code: `// token-bucket-rate-limiter-demo.js - run: node <file>
-// Deterministic token bucket: injected clock, cost weights, Retry-After.
+    code: `// token-bucket-rate-limiter-demo.js - شغّل: node <file>
+// دلو رمز حتمي: ساعة محقونة، أوزان كلفة، Retry-After.
 
 class TokenBucket {
   constructor(capacity, refillPerSecond) {
@@ -1351,24 +1351,24 @@ class TokenBucket {
   }
 }
 
-// One API key: burst 5, refill 1/sec. Reads cost 1, reports cost 5.
+// مفتاح API واحد: انفجار 5، إعادة ملء 1/ثانية. قراءات تكلف 1، تقارير 5.
 const bucket = new TokenBucket(5, 1);
 let now = 0;
 for (let i = 1; i <= 6; i++) {
   console.log("t=0 read #" + i + " -> " + bucket.tryConsume(1, now));
 }
-now = 3000; // three quiet seconds refill three tokens
+now = 3000; // ثلاث ثوانٍ هادئة تعيد ملء ثلاثة رموز
 console.log("t=3 read    -> " + bucket.tryConsume(1, now));
-console.log("t=3 report  -> " + bucket.tryConsume(5, now)); // too costly yet
-now = 8000; // five more seconds: bucket full again
+console.log("t=3 report  -> " + bucket.tryConsume(5, now)); // مكلف جدًا بعد
+now = 8000; // خمس ثوانٍ أخرى: دلو ممتلئ مجددًا
 console.log("t=8 report  -> " + bucket.tryConsume(5, now));
 
-// A second key has its own bucket: fairness is per identity.
+// مفتاح ثانٍ له دلوه: عدالة لكل هوية.
 const other = new TokenBucket(5, 1);
 console.log("other key   -> " + other.tryConsume(1, now));
 
 
-// --- Monthly quota is a different limit from instantaneous rate ---
+// --- حصة شهرية حد مختلف عن معدل لحظي ---
 class MonthlyQuota {
   constructor(unitsPerMonth) { this.limit = unitsPerMonth; this.used = 0; }
   consume(units) {
@@ -1381,9 +1381,9 @@ class MonthlyQuota {
 }
 const quota = new MonthlyQuota(10);
 console.log(quota.consume(6));
-console.log(quota.consume(6)); // rate may allow it; quota does not
+console.log(quota.consume(6)); // معدل قد يسمح؛ حصة لا تسمح
 
-// --- Concurrency limit: parallel slow requests per key ---
+// --- حد تزامن: طلبات بطيئة متوازية لكل مفتاح ---
 class ConcurrencyGate {
   constructor(maxInFlight) { this.max = maxInFlight; this.inFlight = 0; }
   enter() {
@@ -1563,7 +1563,7 @@ console.log("after one finishes:", gate.enter());
         },
         code: {
           language: "http",
-          snippet: `# 1) Public catalog: shared-cache friendly, brief staleness tolerated
+          snippet: `# 1) كتالوج عام: صديق ذاكرة مشتركة، قدم قصير محتمل
 GET /api/v1/courses?level=beginner HTTP/1.1
 Accept-Language: ar
 
@@ -1575,7 +1575,7 @@ Vary: Accept-Language, Accept-Encoding
 
 {"data": [{"id": 7, "title": "أساسيات REST"}]}
 
-# 2) Private progress: browser may store, intermediaries must not
+# 2) تقدم خاص: متصفح قد يخزن، وسطاء يجب لا
 HTTP/1.1 200 OK
 Content-Type: application/json
 Cache-Control: private, no-cache
@@ -1583,14 +1583,14 @@ ETag: "progress-user42-v17"
 
 {"completed_lessons": 23, "current_streak_days": 5}
 
-# 3) Token response: never stored anywhere
+# 3) استجابة رمز: أبدًا مخزنة في أي مكان
 HTTP/1.1 200 OK
 Content-Type: application/json
 Cache-Control: no-store
 
 {"access_token": "PLACEHOLDER_JWT", "expires_in": 600}
 
-# 4) Versioned static asset: effectively permanent
+# 4) أصل ثابت مُصدَّر: دائم فعليًا
 HTTP/1.1 200 OK
 Cache-Control: public, max-age=31536000, immutable
 ETag: "app-v42-js"`,
@@ -1598,10 +1598,10 @@ ETag: "app-v42-js"`,
             ar: "أربعة أنواع ردود بأربع سياسات: عام مشترك، وخاص يعاد التحقق منه، وحساس ممنوع الحفظ، وثابت مُصدَّر دائم — والافتراضي الآمن يمنع تسرب الخاص عبر ذاكرة مشتركة.",
             en: "Four response types with four policies: public shared, private revalidated, sensitive never-stored, and versioned permanent—with a safe default preventing private leaks through shared caches.",
           },
-          expectedOutput: `# Catalog: CDN serves most reads; origin sees revalidations only
-# Progress: browser revalidates with ETag; CDN stores nothing
-# Token: no cache anywhere retains it after the response
-# Asset v42: fetched once per client until the URL version changes`,
+          expectedOutput: `# كتالوج: CDN يقدم أغلب قراءات؛ أصل يرى إعادة تحققات فقط
+# تقدم: متصفح يعيد تحقق بـETag؛ CDN لا يخزن شيئًا
+# رمز: لا ذاكرة في أي مكان تحتفظ به بعد استجابة
+# أصل v42: جُلب مرة لكل عميل حتى تتغير نسخة URL`,
         },
         callout: {
           kind: "security",
@@ -1632,7 +1632,7 @@ ETag: "app-v42-js"`,
         },
         code: {
           language: "http",
-          snippet: `# First fetch: server sends body + validator + freshness policy
+          snippet: `# جلب أول: خادم يرسل جسمًا + مدققًا + سياسة طزاجة
 GET /api/v1/courses/7 HTTP/1.1
 Accept-Language: ar
 
@@ -1644,7 +1644,7 @@ Vary: Accept-Language
 
 {"id": 7, "title": "أساسيات REST", "lessons": 21}
 
-# After max-age expires, client revalidates instead of refetching blindly
+# بعد انتهاء max-age، عميل يعيد تحقق بدل إعادة جلب أعمى
 GET /api/v1/courses/7 HTTP/1.1
 Accept-Language: ar
 If-None-Match: "course-7-ar-v128"
@@ -1652,9 +1652,9 @@ If-None-Match: "course-7-ar-v128"
 HTTP/1.1 304 Not Modified
 Cache-Control: public, max-age=60, stale-while-revalidate=600
 ETag: "course-7-ar-v128"
-# (no body: client reuses its stored copy, freshness renewed)
+# (بلا جسم: عميل يعيد استخدام نسخته مخزنة، طزاجة مجددة)
 
-# Course edited meanwhile (version 129): full response again
+# كورس عُدّل في أثناء (نسخة 129): استجابة كاملة مجددًا
 GET /api/v1/courses/7 HTTP/1.1
 If-None-Match: "course-7-ar-v128"
 
@@ -1664,20 +1664,20 @@ Cache-Control: public, max-age=60, stale-while-revalidate=600
 
 {"id": 7, "title": "أساسيات REST وOpenAPI", "lessons": 22}
 
-# Safe concurrent write: only if nobody changed it since I read v129
+# كتابة متزامنة آمنة: فقط إن لا أحد غيّره منذ قرأت v129
 PATCH /api/v1/courses/7 HTTP/1.1
 If-Match: "course-7-ar-v129"
 Content-Type: application/json
 
 {"lessons": 23}
-# -> 200 on match; 412 Precondition Failed if someone else saved first`,
+# -> 200 عند تطابق؛ 412 Precondition Failed إن شخص آخر حفظ أولًا`,
           explanation: {
             ar: "دورة حياة كاملة: جلب أول ببصمة، وإعادة تحقق ترد `304` بلا جسم، وتغيّر يرد `200` ببصمة جديدة، وكتابة شرطية بـ`If-Match` تمنع التحديث المفقود.",
             en: "A full lifecycle: first fetch with fingerprint, revalidation answering bodyless 304, a change answering 200 with a new fingerprint, and an If-Match conditional write preventing lost updates.",
           },
-          expectedOutput: `# Unchanged revalidation: 304, zero body bytes transferred
-# Changed revalidation:   200 with new ETag, client replaces its copy
-# Concurrent edit race:   second writer gets 412 and re-reads before retry`,
+          expectedOutput: `# إعادة تحقق بلا تغيير: 304، صفر بايت جسم منقول
+# إعادة تحقق متغيرة: 200 بـETag جديد، عميل يستبدل نسخته
+# سباق تعديل متزامن: كاتب ثانٍ يحصل 412 ويعيد قراءة قبل إعادة`,
         },
         callout: {
           kind: "tip",
@@ -1708,31 +1708,31 @@ Content-Type: application/json
         },
         code: {
           language: "yaml",
-          snippet: `# Caching policy per operation, documented in the contract (OpenAPI
-# responses carry these headers; values calibrated per data change rate)
+          snippet: `# سياسة تخزين لكل عملية، موثقة في عقد (OpenAPI
+# استجابات تحمل هذه ترويسات؛ قيم معايرة لكل معدل تغير بيانات)
 caching_policy:
-  - operation: GET /courses            # public catalog, same for all
+  - operation: GET /courses            # كتالوج عام، نفسه للكل
     cache_control: "public, max-age=300, s-maxage=600, stale-while-revalidate=3600"
     etag: '"courses-{filters}-{lang}-v{catalog_version}"'
     vary: [Accept-Language, Accept-Encoding]
-    max_staleness_seconds: 3900        # documented honestly to clients
-  - operation: GET /courses/{id}       # public detail
+    max_staleness_seconds: 3900        # موثق بصدق لعملاء
+  - operation: GET /courses/{id}       # تفصيل عام
     cache_control: "public, max-age=60, stale-while-revalidate=600"
     etag: '"course-{id}-{lang}-v{resource_version}"'
-    conditional_write: If-Match        # 412 on concurrent edit
-  - operation: GET /me/progress        # private to the learner
+    conditional_write: If-Match        # 412 عند تعديل متزامن
+  - operation: GET /me/progress        # خاص بمتعلم
     cache_control: "private, no-cache"
     etag: '"progress-{user_id}-v{progress_version}"'
-    shared_cache: forbidden            # intermediaries store nothing
-  - operation: POST /auth/token        # credentials in, tokens out
+    shared_cache: forbidden            # وسطاء لا يخزنون شيئًا
+  - operation: POST /auth/token        # اعتماديات داخل، رموز خارج
     cache_control: "no-store"
-  - operation: GET /assets/app.v42.js  # versioned, never changes
+  - operation: GET /assets/app.v42.js  # مُصدَّر، أبدًا يتغير
     cache_control: "public, max-age=31536000, immutable"
-  - operation: GET /reports/summary    # costly, permission-shaped
+  - operation: GET /reports/summary    # مكلف، بشكل إذن
     cache_control: "private, max-age=30"
     note: "Permissions change content, so no shared caching; server-side
            memoization keyed by (user, scope, filters) instead."
-  - operation: GET /exams/{id}/result   # private, changes once graded
+  - operation: GET /exams/{id}/result   # خاص، يتغير مرة يُصحح
     cache_control: "private, no-cache"
     etag: '"result-{user_id}-{exam_id}-v{attempt_version}"'
     note: "Revalidation is cheap; shared caching is forbidden even
@@ -1745,9 +1745,9 @@ monitoring:
             ar: "سياسة تخزين موثقة لكل عملية بمفتاح بصمة يشمل المرشحات واللغة والإصدار، وحد أقصى للقِدم معلن بصدق، ومنع صريح للمشاركة حيث تؤثر الصلاحيات.",
             en: "A documented per-operation caching policy with fingerprint keys covering filters, language, and version, honestly declared maximum staleness, and explicit sharing bans where permissions shape content.",
           },
-          expectedOutput: `# Contract review: every GET declares Cache-Control, ETag, Vary, 304
-# Two-user test: shared cache never serves user A's progress to user B
-# Metrics: hit ratio and 304 rate visible per operation on a dashboard`,
+          expectedOutput: `# مراجعة عقد: كل GET يعلن Cache-Control وETag وVary و304
+# اختبار مستخدمين: ذاكرة مشتركة أبدًا تقدم تقدم مستخدم A لمستخدم B
+# مقاييس: نسبة إصابة ومعدل 304 ظاهران لكل عملية على لوحة`,
         },
         table: {
           title: {
@@ -1970,18 +1970,18 @@ request rate per operation before and after enabling the policy.`,
         },
         solution: {
           language: "http",
-          code: `# 1) Read: capture validator alongside the data being edited
+          code: `# 1) قراءة: التقط مدققًا بجانب بيانات تُعدّل
 GET /api/v1/courses/7 HTTP/1.1
 -> 200 OK, ETag: "course-7-v128", Cache-Control: public, max-age=60
    {"id": 7, "title": "REST basics", "lessons": 21}
 
-# 2) Copy went stale before editing: revalidate cheaply
+# 2) نسخة قدمت قبل تعديل: أعد تحقق برخيص
 GET /api/v1/courses/7 HTTP/1.1
 If-None-Match: "course-7-v128"
 -> 304 Not Modified (unchanged; edit confidently on v128)
    or 200 with ETag "course-7-v129" (changed; show new base first)
 
-# 3) Conditional write: apply only on the version I based my edit on
+# 3) كتابة شرطية: طبّق فقط على نسخة أسست تعديلي عليها
 PATCH /api/v1/courses/7 HTTP/1.1
 If-Match: "course-7-v128"
 Content-Type: application/json
@@ -1989,8 +1989,8 @@ Content-Type: application/json
 -> 200 OK, ETag: "course-7-v130"          (nobody raced me)
 -> 412 Precondition Failed               (a colleague saved v129 first)
 
-# 4) On 412: re-read, diff colleague title vs mine, let the user merge;
-#    never retry the same PATCH blindly (that is the lost update).`,
+# 4) على 412: أعد قراءة، فرّق عنوان زميل مقابل عنواني، دع مستخدم يدمج؛
+#    أبدًا تعيد نفس PATCH أعمى (ذلك تحديث مفقود).`,
           explanation: {
             ar: "بصمة القراءة شرط للكتابة، و`412` إشارة تعارض تعالج بإعادة قراءة ودمج واعٍ لا بإعادة كتابة عمياء تدهس عمل زميل.",
             en: "The read fingerprint conditions the write, and 412 signals a conflict handled by re-reading and conscious merging, not blind rewriting over a colleague's work.",
@@ -2050,17 +2050,17 @@ Content-Type: application/json
       },
     ],
     playgroundMode: "readonly",
-    code: `// etag-conditional-request-demo.js - run: node <file>
-// Simulates a resource with a version-based ETag, a client cache,
-// conditional revalidation (304), and If-Match conditional writes (412).
+    code: `// etag-conditional-request-demo.js - شغّل: node <file>
+// يحاكي موردًا بـETag بأساس نسخة، ذاكرة عميل،
+// إعادة تحقق شرطية (304)، وكتابات If-Match شرطية (412).
 
 const resource = { id: 7, title: "REST basics", lessons: 21, version: 128 };
 const etagOf = (r) => '"course-' + r.id + '-v' + r.version + '"';
 
 function getCourse(ifNoneMatch) {
-  const etag = etagOf(resource); // cheap: from version, no body built yet
+  const etag = etagOf(resource); // رخيص: من نسخة، بلا جسم مبني بعد
   if (ifNoneMatch === etag) {
-    return { status: 304, etag, body: null }; // reuse client copy
+    return { status: 304, etag, body: null }; // أعد استخدام نسخة عميل
   }
   return {
     status: 200,
@@ -2072,33 +2072,33 @@ function getCourse(ifNoneMatch) {
 
 function patchCourse(ifMatch, changes) {
   if (ifMatch !== etagOf(resource)) {
-    return { status: 412, code: "PRECONDITION_FAILED" }; // someone raced you
+    return { status: 412, code: "PRECONDITION_FAILED" }; // شخص سابقك
   }
   Object.assign(resource, changes);
   resource.version += 1;
   return { status: 200, etag: etagOf(resource) };
 }
 
-// 1) First fetch fills the client cache.
+// 1) جلب أول يملأ ذاكرة عميل.
 let res = getCourse(null);
 console.log("GET            ->", res.status, res.etag, JSON.stringify(res.body));
 const clientEtag = res.etag;
 
-// 2) Stale copy revalidates: unchanged, so 304 with no body bytes.
+// 2) نسخة قديمة تعيد تحقق: بلا تغيير، فـ304 بلا بايت جسم.
 res = getCourse(clientEtag);
 console.log("GET If-None-Match ->", res.status, "body:", res.body);
 
-// 3) A colleague edits first (version moves), my conditional write fails.
+// 3) زميل يعدّل أولًا (نسخة تتحرك)، كتابتي شرطية تفشل.
 console.log("colleague PATCH ->", JSON.stringify(patchCourse(clientEtag, { lessons: 22 })));
 console.log("my PATCH (stale) ->", JSON.stringify(patchCourse(clientEtag, { title: "Mine" })));
 
-// 4) Re-read to get the new base, then write against it successfully.
+// 4) أعد قراءة للحصول قاعدة جديدة، ثم اكتب مقابلها بنجاح.
 res = getCourse(clientEtag);
 console.log("GET revalidate ->", res.status, res.etag);
 console.log("my PATCH (fresh) ->", JSON.stringify(patchCourse(res.etag, { title: "REST and OpenAPI" })));
 
 
-// --- Vary: one URL, one stored variant per language ---
+// --- Vary: URL واحد، متغير مخزن واحد لكل لغة ---
 const sharedCache = new Map(); // key: url + "|" + language
 function cachedCatalog(lang) {
   const key = "/courses|" + lang;
@@ -2108,10 +2108,10 @@ function cachedCatalog(lang) {
   return "MISS " + key + " -> stored variant";
 }
 console.log(cachedCatalog("ar"));
-console.log(cachedCatalog("en")); // different variant, never mixed
-console.log(cachedCatalog("ar")); // hit on the Arabic variant only
+console.log(cachedCatalog("en")); // متغير مختلف، أبدًا مختلط
+console.log(cachedCatalog("ar")); // إصابة على متغير عربي فقط
 
-// --- Private responses never enter the shared cache ---
+// --- استجابات خاصة أبدًا تدخل ذاكرة مشتركة ---
 function storeResponse(cacheControl, url, body) {
   if (cacheControl.includes("no-store")) return "NOT STORED (no-store)";
   if (cacheControl.includes("private")) return "BROWSER ONLY (private)";
@@ -2268,7 +2268,7 @@ console.log(storeResponse("public, max-age=300", "/courses", "..."));
       "The network lies by silence: a client sends a create-order request, the server executes and saves it, then the connection drops before the response arrives. The client faces a question impossible from its viewpoint alone: did it execute or not? Retry unprotected and it creates two orders and charges twice; do not retry and a legitimate operation is lost. This is not a rare edge case but the nature of any network, and production API design starts by assuming it. GET and HEAD are safe with no intended side effect, so retrying is free; PUT and DELETE are naturally idempotent because repeating the same final state changes nothing further; POST creates are the danger zone needing an explicit mechanism.",
       "The emerging standard mechanism is the Idempotency-Key (an IETF HTTPAPI draft adopted by major payment gateways): the client generates a unique identifier per logical operation—not per attempt—and sends it in a header with every retry of the same request. The server stores the key with its scope (client and operation), a request fingerprint (method, path, body), execution state, and final response, inside a transaction or unique constraint preventing a race between concurrent attempts. A retry with the same key and fingerprint returns the stored response without new execution; the same key with a different body is a conflict answered 422 or 409 because it is a serious client error; an attempt during the first's execution gets 409 with wait guidance or waits for completion, per your documented design. Retain keys for a declared period (24 hours typically), then delete, documenting all of it in the contract.",
       "Why not promise exactly-once? Because proving a message arrived needs an acknowledgment that may itself be lost, endlessly, over an unreliable network; honest systems promise at-least-once delivery with deduplication at the receiver making the effect once in practice. Deduplication tools: idempotency keys for requests, unique event IDs for webhooks stored at processing time, database unique constraints as a last defense not depending on application logic alone, and transactions making 'record that I processed' and 'apply the effect' atomic together so neither happens without the other in a crash between them.",
-      "A webhook is a reverse API: your server is a client POSTing an event to a consumer-owned URL when something happens—payment completed, certificate issued, subscription cancelled. Because anyone can POST to the consumer's URL claiming to be you, the sender signs the raw body with a shared secret via HMAC-SHA256, sending signature and timestamp in headers; the receiver verifies by computing over the raw bytes as received—not re-serialized JSON—comparing in constant time and rejecting timestamps older than a short window (5 minutes typically) against replay of a captured request. Delivery itself guarantees neither arrival nor order: retry with exponential backoff and jitter for hours or days by event importance, then a dead-letter queue and a delivery log the consumer can inspect and replay from a dashboard, make receiver processing idempotent via unique event IDs, and never assume a cancellation event always arrives after the creation event.",
+      "A webhook is a reverse API: your server is a client POSTing an event to a consumer-owned URL when something happens—payment completed, certificate issued, subscription cancelled. Because anyone can POST to the consumer's URL claiming to be you, the sender signs the raw body with a shared secret via HMAC-SHA256, sending signature and timestamp in headers; the receiver verifies by computing over the raw بايتات كما استُلمت—not re-serialized JSON—comparing in constant time and rejecting timestamps older than a short window (5 minutes typically) against replay of a captured request. Delivery itself guarantees neither arrival nor order: retry with exponential backoff and jitter for hours or days by event importance, then a dead-letter queue and a delivery log the consumer can inspect and replay from a dashboard, make receiver processing idempotent via unique event IDs, and never assume a cancellation event always arrives after the creation event.",
     ],
     sections: [
       {
@@ -2288,7 +2288,7 @@ console.log(storeResponse("public, max-age=300", "/courses", "..."));
         },
         code: {
           language: "http",
-          snippet: `# First attempt: client-generated key per logical operation
+          snippet: `# محاولة أولى: مفتاح مولّد عميل لكل عملية منطقية
 POST /api/v1/orders HTTP/1.1
 Host: api.example.com
 Authorization: Bearer PLACEHOLDER_TOKEN
@@ -2303,7 +2303,7 @@ Location: /api/v1/orders/ord_123
 
 {"id": "ord_123", "status": "paid", "amount_cents": 4900}
 
-# Network dropped before the client saw 201. Retry: SAME key, SAME body.
+# شبكة سقطت قبل رؤية عميل 201. إعادة: نفس مفتاح، نفس جسم.
 POST /api/v1/orders HTTP/1.1
 Idempotency-Key: 7f3a9c2e-PLACEHOLDER-UUID
 Content-Type: application/json
@@ -2315,19 +2315,19 @@ Idempotency-Replayed: true
 Location: /api/v1/orders/ord_123
 
 {"id": "ord_123", "status": "paid", "amount_cents": 4900}
-# No second order, no second charge: stored response replayed.
+# لا طلب ثانٍ، لا خصم ثانٍ: استجابة مخزنة معاد تشغيلها.
 
-# Same key, DIFFERENT body = serious client bug, fail loudly:
+# نفس مفتاح، جسم مختلف = خطأ عميل خطير، افشل بصوت عالٍ:
 # -> 422 {"code": "IDEMPOTENCY_KEY_REUSED", ...}
-# Same key while first attempt still executing:
+# نفس مفتاح بينما محاولة أولى ما زالت تنفذ:
 # -> 409 {"code": "IDEMPOTENCY_IN_PROGRESS"} with Retry-After: 2`,
           explanation: {
             ar: "مفتاح واحد لعملية منطقية واحدة يعيد الرد المخزّن عند إعادة المحاولة، ويفشل بصوت عالٍ عند إعادة استعماله لجسم مختلف أو أثناء التنفيذ.",
             en: "One key per logical operation replays the stored response on retry, and fails loudly when reused with a different body or during execution.",
           },
-          expectedOutput: `# Retry after lost response  -> same 201, same order id, no double charge
-# Key reused, body changed   -> 422 IDEMPOTENCY_KEY_REUSED
-# Concurrent duplicate       -> 409 IDEMPOTENCY_IN_PROGRESS + Retry-After`,
+          expectedOutput: `# إعادة بعد استجابة مفقودة -> نفس 201، نفس معرّف طلب، بلا خصم مزدوج
+# مفتاح معاد استخدام، جسم متغير -> 422 IDEMPOTENCY_KEY_REUSED
+# مكرر متزامن -> 409 IDEMPOTENCY_IN_PROGRESS + Retry-After`,
         },
         callout: {
           kind: "warning",
@@ -2358,8 +2358,8 @@ Location: /api/v1/orders/ord_123
         },
         code: {
           language: "javascript",
-          snippet: `// Webhook receiver: raw-body HMAC verification, replay window,
-// constant-time compare, idempotent processing by event id.
+          snippet: `// مستقبل Webhook: تحقق HMAC جسم خام، نافذة إعادة تشغيل،
+// مقارنة زمن ثابت، معالجة عدم تكرار بمعرّف حدث.
 const crypto = require("node:crypto");
 
 function verifyWebhook(rawBody, signatureHeader, secret, nowSec) {
@@ -2371,7 +2371,7 @@ function verifyWebhook(rawBody, signatureHeader, secret, nowSec) {
   if (!Number.isFinite(timestamp) || Math.abs(nowSec - timestamp) > 300) {
     return { ok: false, reason: "timestamp outside 5-minute window" };
   }
-  const signedContent = parts.t + "." + rawBody; // raw bytes, never re-serialized
+  const signedContent = parts.t + "." + rawBody; // بايتات خام، أبدًا معاد تسلسلها
   const expected = crypto
     .createHmac("sha256", secret)
     .update(signedContent, "utf8")
@@ -2384,25 +2384,25 @@ function verifyWebhook(rawBody, signatureHeader, secret, nowSec) {
   return { ok: true };
 }
 
-const processedEventIds = new Set(); // in production: UNIQUE constraint in DB
+const processedEventIds = new Set(); // في إنتاج: قيد UNIQUE في قاعدة
 function handleEvent(event) {
   if (processedEventIds.has(event.id)) {
     return { status: 200, note: "duplicate delivery ignored" };
   }
-  processedEventIds.add(event.id); // same transaction as the effect, in real code
+  processedEventIds.add(event.id); // نفس معاملة كأثر، في كود حقيقي
   return { status: 200, note: "processed " + event.type };
 }
 
-// Sender side (for reference): sign timestamp + "." + raw JSON body.
-// Receiver: verify first, parse second, enqueue, answer 2xx fast.`,
+// جانب مرسل (لمرجع): وقّع طابعًا زمنيًا + "." + جسم JSON خام.
+// مستقبل: تحقق أولًا، حلّل ثانيًا، ضع قائمة، أجب 2xx بسرعة.`,
           explanation: {
             ar: "تحقق بترتيب صارم: جسم خام وطابع ضمن نافذة و`HMAC` بمقارنة زمن ثابت، ثم معالجة عديمة تكرار بمعرف حدث فريد.",
             en: "Strict-order verification: raw body, in-window timestamp, HMAC with constant-time comparison, then idempotent processing by unique event ID.",
           },
-          expectedOutput: `# Valid signature, fresh timestamp   -> processed, 200
-# Same event redelivered             -> 200, duplicate ignored, no 2nd effect
-# Captured request replayed an hour later -> rejected: timestamp window
-# Body tampered after signing        -> rejected: signature mismatch`,
+          expectedOutput: `# توقيع صالح، طابع زمني طازج -> عولج، 200
+# نفس حدث معاد تسليم -> 200، مكرر متجاهل، بلا أثر ثانٍ
+# طلب ملتقط معاد تشغيل بعد ساعة -> مرفوض: نافذة طابع زمني
+# جسم عُبث به بعد توقيع -> مرفوض: عدم تطابق توقيع`,
         },
         callout: {
           kind: "security",
@@ -2433,9 +2433,9 @@ function handleEvent(event) {
         },
         code: {
           language: "yaml",
-          snippet: `# Idempotency + webhook contract, documented like any public API
+          snippet: `# عقد عدم تكرار + webhook، موثق كأي API عام
 idempotency:
-  header: Idempotency-Key            # client-generated per logical operation
+  header: Idempotency-Key            # مولّد عميل لكل عملية منطقية
   required_on: [POST /orders, POST /payments, POST /messages]
   scope: authenticated_client + operation
   fingerprint: method + path + normalized_body_hash
@@ -2449,13 +2449,13 @@ webhooks:
   signature:
     header: "Webhook-Signature: t=<unix>,v1=<hex>"
     signed_content: "<timestamp>.<raw_body_bytes>"
-    algorithm: HMAC-SHA256           # per-endpoint secret, rotatable
+    algorithm: HMAC-SHA256           # سر لكل نقطة نهاية، قابل تدوير
     timestamp_tolerance_seconds: 300
     compare: constant_time
   event_envelope:
     fields: [id, type, created_at, api_version, data]
     deduplication: receiver stores event id under UNIQUE constraint
-    ordering: NOT guaranteed         # design order-tolerant handlers
+    ordering: NOT guaranteed         # صمم معالجات متسامحة ترتيب
   delivery:
     timeout_seconds: 10
     retry_schedule: [immediate, 1m, 5m, 30m, 2h, 6h, 24h]  # + jitter
@@ -2476,10 +2476,10 @@ webhooks:
             ar: "عقد موثق كامل لعدم التكرار والخطافات: نطاق وبصمة واحتفاظ وردود تعارض، وتوقيع وجدول إعادة وطابور ميت وترتيب غير مضمون صراحة.",
             en: "A complete documented contract for idempotency and webhooks: scope, fingerprint, retention, conflict responses, signature, retry schedule, dead-letter, and explicitly unguaranteed ordering.",
           },
-          expectedOutput: `# Client retry after lost response: one order, replayed 201
-# Webhook receiver down 3 hours: backoff delivery succeeds on recovery
-# Endpoint dead past schedule: dead-letter + alert + manual replay path
-# Events out of order: handler converges by state check, not arrival order`,
+          expectedOutput: `# إعادة عميل بعد استجابة مفقودة: طلب واحد، 201 معاد تشغيل
+# مستقبل Webhook متعطل 3 ساعات: تسليم تراجع ينجح عند استعادة
+# نقطة نهاية ميتة بعد جدول: رسالة ميتة + تنبيه + مسار إعادة يدوي
+# أحداث خارج ترتيب: معالج يتقارب بفحص حالة، لا ترتيب وصول`,
         },
         table: {
           title: {
@@ -2704,36 +2704,36 @@ Operational requirements attached to the contract:
         },
         solution: {
           language: "javascript",
-          code: `// Payment webhook receiver sketch (framework-agnostic pseudocode
-// with real verification order). Raw body middleware runs first.
+          code: `// رسم مستقبل webhook دفع (شبه كود لا يعتمد إطارًا
+// بترتيب تحقق حقيقي). وسيط جسم خام يعمل أولًا.
 const crypto = require("node:crypto");
 
 async function receivePaymentWebhook(req, res, deps) {
-  const rawBody = req.rawBody;                 // bytes as received
+  const rawBody = req.rawBody;                 // بايتات كما استُلمت
   const header = req.headers["webhook-signature"] || "";
   const parts = Object.fromEntries(header.split(",").map((kv) => kv.split("=")));
   const ts = Number(parts.t);
 
   if (!Number.isFinite(ts) || Math.abs(Date.now() / 1000 - ts) > 300) {
-    return res.status(400).json({ code: "STALE_TIMESTAMP" });   // replay guard
+    return res.status(400).json({ code: "STALE_TIMESTAMP" });   // حارس إعادة تشغيل
   }
   const expected = crypto.createHmac("sha256", deps.endpointSecret)
     .update(parts.t + "." + rawBody, "utf8").digest("hex");
   const given = Buffer.from(parts.v1 || "");
   const want = Buffer.from(expected);
   if (given.length !== want.length || !crypto.timingSafeEqual(given, want)) {
-    return res.status(401).json({ code: "BAD_SIGNATURE" });     // no parsing yet
+    return res.status(401).json({ code: "BAD_SIGNATURE" });     // لا تحليل بعد
   }
 
-  const event = JSON.parse(rawBody);           // parse only after verification
-  await deps.enqueue(event);                   // fast accept, heavy work later
+  const event = JSON.parse(rawBody);           // حلّل فقط بعد تحقق
+  await deps.enqueue(event);                   // قبول سريع، عمل ثقيل لاحقًا
   return res.status(200).json({ received: true });
 }
 
-// Background worker: UNIQUE(event_id) insert + effect in ONE transaction.
-// Duplicate delivery -> constraint hit -> ack, no second effect.
-// Refund-before-completion -> fetch current payment state from source
-// and converge to it, instead of assuming arrival order tells the story.`,
+// عامل خلفية: إدخال UNIQUE(event_id) + أثر في معاملة واحدة.
+// تسليم مكرر -> إصابة قيد -> إقرار، بلا أثر ثانٍ.
+// استرداد قبل إكمال -> اجلب حالة دفع حالية من مصدر
+// وتقارب لها، بدل افتراض ترتيب وصول يحكي قصة.`,
           explanation: {
             ar: "ترتيب تحقق صارم قبل التحليل، وقبول سريع بمعالجة خلفية، وإزالة تكرار ذرية مع الأثر، وحسم ترتيب معكوس بحالة المصدر.",
             en: "Strict verification order before parsing, fast acceptance with background processing, atomic deduplication with the effect, and reversed-order resolution by source state.",
@@ -2793,12 +2793,12 @@ async function receivePaymentWebhook(req, res, deps) {
       },
     ],
     playgroundMode: "readonly",
-    code: `// idempotency-and-webhook-hmac-demo.js - run: node <file>
-// 1) Idempotency-Key store with fingerprint + replay/conflict rules.
-// 2) Webhook HMAC sign/verify with timestamp window, using node:crypto.
+    code: `// idempotency-and-webhook-hmac-demo.js - شغّل: node <file>
+// 1) مخزن Idempotency-Key ببصمة + قواعد إعادة/تعارض.
+// 2) توقيع/تحقق HMAC webhook بنافذة طابع زمني، بـnode:crypto.
 const crypto = require("node:crypto");
 
-// --- Part 1: idempotency store (simulation of the server contract) ---
+// --- جزء 1: مخزن عدم تكرار (محاكاة عقد خادم) ---
 const store = new Map(); // scope+key -> { fingerprint, response }
 let chargeCount = 0;
 
@@ -2811,9 +2811,9 @@ function createOrder(clientId, key, body) {
     if (existing.fingerprint !== fingerprint) {
       return { status: 422, code: "IDEMPOTENCY_KEY_REUSED" };
     }
-    return { ...existing.response, replayed: true }; // no new execution
+    return { ...existing.response, replayed: true }; // لا تنفيذ جديد
   }
-  chargeCount += 1; // the dangerous effect happens exactly here, once
+  chargeCount += 1; // أثر خطير يحدث هنا تمامًا، مرة
   const response = { status: 201, id: "ord_123", amount_cents: body.amount_cents };
   store.set(scopeKey, { fingerprint, response });
   return response;
@@ -2823,9 +2823,9 @@ const body = { course_id: 7, amount_cents: 4900 };
 console.log("first attempt :", JSON.stringify(createOrder("client-1", "key-A", body)));
 console.log("retry same key:", JSON.stringify(createOrder("client-1", "key-A", body)));
 console.log("key, new body :", JSON.stringify(createOrder("client-1", "key-A", { course_id: 7, amount_cents: 9900 })));
-console.log("charges executed:", chargeCount); // must stay 1
+console.log("charges executed:", chargeCount); // يجب يبقى 1
 
-// --- Part 2: webhook HMAC sign + verify (placeholder secret only) ---
+// --- جزء 2: توقيع + تحقق HMAC webhook (سر عنصر نائب فقط) ---
 const secret = "PLACEHOLDER_ENDPOINT_SECRET";
 const eventBody = JSON.stringify({ id: "evt_1", type: "payment.completed" });
 const timestamp = Math.floor(Date.now() / 1000);
@@ -2847,7 +2847,7 @@ console.log("tampered body :", verify(timestamp, eventBody.replace("evt_1", "evt
 console.log("replayed later:", verify(timestamp, eventBody, signature, timestamp + 3600));
 
 
-// --- Webhook delivery: backoff schedule + dead-letter after exhaustion ---
+// --- تسليم Webhook: جدول تراجع + رسالة ميتة بعد استنفاد ---
 function deliveryPlan(maxAttempts) {
   const delaysSec = [0, 60, 300, 1800, 7200, 21600, 86400];
   return delaysSec.slice(0, maxAttempts).map((d, i) =>
@@ -2856,7 +2856,7 @@ function deliveryPlan(maxAttempts) {
 for (const line of deliveryPlan(4)) console.log(line);
 console.log("after final attempt -> dead-letter queue + owner alert");
 
-// --- Order-tolerant handler: converge by current state, not arrival ---
+// --- معالج متسامح ترتيب: تقارب بحالة حالية، لا وصول ---
 const subscription = { status: "unknown", version: 0 };
 function applyEvent(event) {
   if (event.version <= subscription.version) {
@@ -2866,18 +2866,18 @@ function applyEvent(event) {
   subscription.version = event.version;
   return "applied v" + event.version + " -> " + event.status;
 }
-console.log(applyEvent({ version: 2, status: "cancelled" })); // arrives first
-console.log(applyEvent({ version: 1, status: "active" }));    // stale, ignored
+console.log(applyEvent({ version: 2, status: "cancelled" })); // يصل أولًا
+console.log(applyEvent({ version: 1, status: "active" }));    // قديم، متجاهل
 console.log("final state:", subscription.status);
 
 // Output:
 // first attempt : {"status":201,"id":"ord_123","amount_cents":4900}
 // retry same key: {"status":201,...,"replayed":true}
 // key, new body : {"status":422,"code":"IDEMPOTENCY_KEY_REUSED"}
-// charges executed: 1
-// valid webhook : VERIFIED
-// tampered body : REJECTED: signature mismatch
-// replayed later: REJECTED: stale timestamp (replay?)`,
+// خصومات منفذة: 1
+// webhook صالح : موثّق
+// جسم معبث : مرفوض: عدم تطابق توقيع
+// معاد تشغيل لاحقًا: مرفوض: طابع زمني قديم (إعادة؟)`,
     quiz: [
       {
         questionAr:

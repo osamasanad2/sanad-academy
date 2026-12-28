@@ -420,7 +420,7 @@ type Service struct{ ID string }
 func (u User) Name() string    { return u.FullName }
 func (s Service) Name() string { return "svc:" + s.ID }
 
-// Consumer-side interface; both structs satisfy it implicitly.
+// واجهة جانب مستهلك؛ كلا هيكلين يحققها ضمنيًا.
 type Namer interface{ Name() string }
 
 func lookup(id int) (Namer, error) {
@@ -485,9 +485,9 @@ import (
 )
 
 // Decisions:
-// 1. Infrastructure CLI -> Go: one static binary, easy cross-compilation.
-// 2. Enterprise billing -> C#: expressive language, deep business libraries.
-// 3. Real-time audio -> Rust: no GC pauses, full memory control.
+// 1. CLI بنية تحتية -> Go: ثنائي ساكن واحد، ترجمة متقاطعة سهلة.
+// 2. فوترة مؤسسات -> C#: لغة تعبيرية، مكتبات عمل عميقة.
+// 3. صوت زمن حقيقي -> Rust: بلا توقفات GC، تحكم ذاكرة كامل.
 func main() {
 	decisions := []struct{ product, lang, why string }{
 		{"infra CLI", "Go", "single static binary, instant startup"},
@@ -560,10 +560,10 @@ func main() {
     ],
     playgroundMode: "readonly",
     code: `// go-mental-model-demo.js
-// Simulates Go's compile-to-binary pipeline, implicit interfaces,
-// explicit errors, and low-pause garbage collection.
+// يحاكي خط ترجمة Go لثنائي وواجهات ضمنية،
+// أخطاء صريحة، وجمع قمامة منخفض توقف.
 
-// Compilation pipeline: source -> native binary, no VM, no JIT warm-up.
+// خط ترجمة: مصدر -> ثنائي أصلي، بلا VM، بلا إحماء JIT.
 const pipeline = [
   ["Go source", "compiler checks types, explicit dependencies"],
   ["go build", "fast native compilation, seconds for huge projects"],
@@ -574,14 +574,14 @@ for (const stage of pipeline) {
   console.log(stage[0] + ": " + stage[1]);
 }
 
-// Implicit interface: any shape with Name() satisfies Namer.
+// واجهة ضمنية: أي شكل بـName() يحقق Namer.
 const user = { fullName: "Sara Ahmed", name() { return this.fullName; } };
 const service = { id: "billing", name() { return "svc:" + this.id; } };
 for (const n of [user, service]) {
   console.log("namer: " + n.name() + " (satisfied implicitly)");
 }
 
-// Explicit error value instead of an exception.
+// قيمة خطأ صريحة بدل استثناء.
 function lookup(id) {
   if (id === 1) return { value: user, error: null };
   return { value: null, error: "unknown id" };
@@ -595,7 +595,7 @@ for (const id of [1, 99]) {
   }
 }
 
-// Concurrent GC: short-lived allocations reclaimed with tiny pauses.
+// GC متزامن: تخصيصات قصيرة عمر تُسترد بتوقفات صغيرة.
 let allocated = 0;
 let kept = 0;
 const survivors = [];
@@ -836,7 +836,7 @@ func main() {
 //
 // require github.com/google/uuid v1.6.0
 //
-// require golang.org/x/sys v0.28.0 // indirect
+// require golang.org/x/sys v0.28.0 // غير مباشر
 
 package main
 
@@ -990,7 +990,7 @@ package main
 import "fmt"
 
 // أداة vet تلتقط ما يفوته المترجم، مثل عدم تطابق Printf:
-// fmt.Printf("%d items\\n", "three") // vet: %d with string argument
+// fmt.Printf("%d items\n", "three") // vet: %d بوسيط سلسلة
 
 func main() {
 	items := 3
@@ -1143,12 +1143,12 @@ func main() {
         },
         solution: {
           language: "go",
-          code: `// money/money.go — module github.com/example/money
+          code: `// money/money.go — وحدة github.com/example/money
 package money
 
 import "fmt"
 
-// Format renders an amount in minor units as a decimal string.
+// Format يصيّر مبلغًا بوحدات صغرى كسلسلة عشرية.
 func Format(minor int64, currency string) string {
 	sign := ""
 	if minor < 0 {
@@ -1158,7 +1158,7 @@ func Format(minor int64, currency string) string {
 	return fmt.Sprintf("%s%d.%02d %s", sign, minor/100, minor%100, currency)
 }
 
-// app/main.go — module github.com/example/app
+// app/main.go — وحدة github.com/example/app
 // package main
 //
 // import (
@@ -1171,7 +1171,7 @@ func Format(minor int64, currency string) string {
 //     fmt.Println(money.Format(-500, "EGP"))  // -5.00 EGP
 // }
 //
-// go.work in the parent folder links both modules locally:
+// go.work في مجلد أب يربط وحدتين محليًا:
 // go 1.23
 //
 // use (
@@ -1238,9 +1238,9 @@ func Format(minor int64, currency string) string {
     ],
     playgroundMode: "readonly",
     code: `// go-toolchain-modules-demo.js
-// Simulates the go CLI loop, module files, workspaces, and quality tools.
+// يحاكي حلقة go CLI وملفات وحدة ومساحات عمل وأدوات جودة.
 
-// The unified toolchain: one tool, clear verbs.
+// سلسلة أدوات موحدة: أداة واحدة، أفعال واضحة.
 const commands = [
   ["go run .", "temporary build and immediate run for development"],
   ["go build -o app .", "one static native binary ready to ship"],
@@ -1254,14 +1254,14 @@ for (const entry of commands) {
   console.log(entry[0] + ": " + entry[1]);
 }
 
-// Minimal version selection: newest required, not newest published.
+// اختيار نسخة أدنى: أحدث مطلوب، لا أحدث منشور.
 const required = { uuid: ["v1.3.0", "v1.6.0"], sys: ["v0.20.0", "v0.28.0"] };
 for (const name of Object.keys(required)) {
   const versions = required[name].slice().sort();
   console.log("MVS picks " + name + " " + versions[versions.length - 1]);
 }
 
-// Workspace links local modules without touching go.mod files.
+// مساحة عمل تربط وحدات محلية دون لمس ملفات go.mod.
 const workspace = ["./money", "./app"];
 console.log("go.work use: " + workspace.join(" "));
 console.log("local edits reflect instantly; publish before CI builds.");
@@ -1878,7 +1878,7 @@ const (
 	PermCancel
 )
 
-const taxPercent = 14 // untyped constant adapts to int64 arithmetic
+const taxPercent = 14 // ثابت بلا نوع يتكيف لحساب int64
 
 func main() {
 	var forgotten InvoiceStatus
@@ -1886,11 +1886,11 @@ func main() {
 
 	status := InvoiceIssued
 	perms := PermRead | PermIssue | PermCancel
-	perms &^= PermCancel // clear cancel permission
+	perms &^= PermCancel // إذن إلغاء واضح
 	fmt.Printf("status=%s valid=%v canCancel=%v canIssue=%v\\n",
 		status, status.Valid(), perms&PermCancel != 0, perms&PermIssue != 0)
 
-	amountMinor := int64(14950) // 149.50 EGP in piasters
+	amountMinor := int64(14950) // 149.50 EGP بقروش
 	taxMinor := amountMinor * taxPercent / 100
 	fmt.Printf("amount=%.2f tax=%.2f total=%.2f EGP\\n",
 		float64(amountMinor)/100, float64(taxMinor)/100,
@@ -1956,34 +1956,34 @@ func main() {
     ],
     playgroundMode: "readonly",
     code: `// go-types-variables-demo.js
-// Simulates zero values, byte vs rune text handling, explicit
-// conversions, and iota enums and bit flags.
+// يحاكي قيم صفر ومعالجة نص byte مقابل rune وتحويلات
+// صريحة وenums iota وأعلام بت.
 
-// Zero values: every variable valid from declaration.
+// قيم صفر: كل متغير صالح من تصريح.
 const zero = { count: 0, name: "", active: false, scores: null };
 console.log("zero: count=" + zero.count + " name=\\"" + zero.name +
   "\\" active=" + zero.active + " scores=" + zero.scores);
 
-// Money as integer minor units, never floats.
+// مال كوحدات صغرى صحيحة، أبدًا عائمات.
 const priceMinor = 14950;
 const quantity = 3;
 console.log("total minor=" + priceMinor * quantity +
   " EGP=" + (priceMinor * quantity / 100).toFixed(2));
 
-// Float trap that integer money avoids.
+// فخ عائم يتجنبه مال صحيح.
 console.log("0.1 + 0.2 === 0.3 is " + (0.1 + 0.2 === 0.3));
 
-// Arabic text: bytes vs runes.
+// نص عربي: بايتات مقابل runes.
 const word = "سلام";
 const byteCount = new TextEncoder().encode(word).length;
 const runeCount = Array.from(word).length;
 console.log("word bytes=" + byteCount + " runes=" + runeCount);
 console.log("first two runes: " + Array.from(word).slice(0, 2).join(""));
 
-// Explicit lossy conversions are visible in Go code.
+// تحويلات فاقدة صريحة ظاهرة في كود Go.
 console.log("int8(300)=" + ((300 + 128) % 256 - 128) + " int(9.99)=" + Math.trunc(9.99));
 
-// iota enum with screaming zero, and bit flags.
+// enum iota بصفر صارخ، وأعلام بت.
 const statusNames = ["unspecified", "pending", "paid", "shipped"];
 console.log("zero status=" + statusNames[0] + " valid=false");
 const PermRead = 1, PermWrite = 2, PermExecute = 4;

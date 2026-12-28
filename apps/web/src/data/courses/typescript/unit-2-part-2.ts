@@ -65,12 +65,12 @@ export const tsUnit2Part2Lessons: CourseLesson[] = [
         },
         code: {
           language: "typescript",
-          snippet: `// Under moduleResolution: "NodeNext"
-// Note: import path ends with .js because Node.js resolves the emitted file.
+          snippet: `// تحت moduleResolution: "NodeNext"
+// ملاحظة: مسار استيراد ينتهي بـ.js لأن Node.js يحل ملفًا مصدرًا.
 import { formatCourseCode } from "./course-utils.js";
 
-// Consuming a CommonJS package with esModuleInterop: true
-// If a CJS module uses "export = createLogger", default import works safely.
+// استهلاك حزمة CommonJS بـesModuleInterop: true
+// إن وحدة CJS تستخدم "export = createLogger"، استيراد افتراضي يعمل بأمان.
 export interface Logger {
   info(message: string): void;
   error(message: string): void;
@@ -82,7 +82,7 @@ export function bootService(logger: Logger, code: string): string {
   return formatted;
 }
 
-// Type-only re-export for clean ESM output
+// إعادة تصدير نوع فقط لمخرج ESM نظيف
 export type { Logger as ServiceLogger };`,
           explanation: {
             ar: "يوضح المثال سبب كتابة الامتداد .js في استيرادات NodeNext النسبية، وكيفية فصل تصدير الواجهة Logger كنوع فقط للحفاظ على نظافة مخرج ESM.",
@@ -164,14 +164,14 @@ export type { Logger as ServiceLogger };`,
         },
         code: {
           language: "typescript",
-          snippet: `// Runtime value + inline type modifier in one statement
+          snippet: `// قيمة تشغيل + معدِّل نوع مضمّن في عبارة واحدة
 import { verifySignature, type VerificationResult } from "./crypto.js";
 
-// Pure type import — completely erased at emit time
+// استيراد نوع نقي — ممحاة كاملًا وقت إصدار
 import type { CourseLesson } from "@/data/course-types";
 
-// Under verbatimModuleSyntax: true, forgetting "type" for CourseLesson
-// produces TS1484: 'CourseLesson' is a type and must be imported using a type-only import.
+// تحت verbatimModuleSyntax: true، نسيان "type" لـCourseLesson
+// ينتج TS1484: 'CourseLesson' نوع ويجب استيراده باستيراد نوع فقط.
 export function summarizeVerification(
   lesson: CourseLesson,
   payload: string,
@@ -181,7 +181,7 @@ export function summarizeVerification(
   return { slug: lesson.slug, status: result.status };
 }
 
-// Re-exporting types explicitly
+// إعادة تصدير أنواع صراحة
 export type { VerificationResult };`,
           explanation: {
             ar: "مع تفعيل verbatimModuleSyntax، يُجبرك المترجم على التمييز الصريح بين القيم التنفيذية والأنواع في جمل الاستيراد والتصدير.",
@@ -207,7 +207,7 @@ export type { VerificationResult };`,
         },
         code: {
           language: "typescript",
-          snippet: `// Example tsconfig.build.json snippet for a publishable package:
+          snippet: `// مثال مقتطف tsconfig.build.json لحزمة قابلة نشر:
 // {
 //   "compilerOptions": {
 //     "declaration": true,
@@ -219,7 +219,7 @@ export type { VerificationResult };`,
 //   }
 // }
 
-// Source file: src/slugify.ts
+// ملف مصدر: src/slugify.ts
 export function slugifyTitle(input: string): string {
   return input
     .trim()
@@ -228,7 +228,7 @@ export function slugifyTitle(input: string): string {
     .replace(/^-|-$/g, "");
 }
 
-// Emitted declaration: dist/slugify.d.ts
+// تصريح مصدر: dist/slugify.d.ts
 // export declare function slugifyTitle(input: string): string;
 // //# sourceMappingURL=slugify.d.ts.map`,
           explanation: {
@@ -255,7 +255,7 @@ export function slugifyTitle(input: string): string {
         },
         code: {
           language: "typescript",
-          snippet: `// 1) Ambient .d.ts shim for an untyped internal JS package
+          snippet: `// 1) حشوة .d.ts محيطة لحزمة JS داخلية بلا أنواع
 declare module "legacy-grade-calc" {
   export interface GradeInput {
     readonly score: number;
@@ -267,7 +267,7 @@ declare module "legacy-grade-calc" {
   export function computeLetterGrade(input: GradeInput): LetterGrade;
 }
 
-// 2) Module augmentation for a hypothetical framework request context
+// 2) زيادة وحدة لسياق طلب إطار افتراضي
 import "http-context-lib";
 
 declare module "http-context-lib" {
@@ -461,7 +461,7 @@ export type { SessionPayload };`,
       },
     ],
     playgroundMode: "readonly",
-    code: `// Demonstrates clean type-only module authoring and augmentation concepts
+    code: `// يعرض تأليف وحدة نوع فقط نظيفًا ومفاهيم زيادة
 export interface ModuleManifest {
   readonly name: string;
   readonly format: "esm" | "cjs";
@@ -642,7 +642,7 @@ console.log(validateManifest(sample));`,
   Archived = 2,
 }
 
-// Surprise: reverse mapping doubles Object.keys() length!
+// مفاجأة: تعيين عكسي يضاعف طول Object.keys()!
 console.log(Object.keys(NumericStatus));
 // ["0", "1", "2", "Draft", "Published", "Archived"]
 console.log(NumericStatus[1]); // "Published"
@@ -653,16 +653,16 @@ enum StringRole {
   Admin = "admin",
 }
 
-// No reverse mapping for string enums
+// لا تعيين عكسي لـenums سلسلة
 console.log(Object.keys(StringRole));
 // ["Student", "Instructor", "Admin"]
 
-// Nominal restriction:
+// تقييد اسمي:
 function requireRole(role: StringRole): string {
   return \`Granted: \${role}\`;
 }
 console.log(requireRole(StringRole.Instructor));
-// requireRole("instructor"); // Error TS2345: not assignable to StringRole`,
+// requireRole("instructor"); // خطأ TS2345: غير قابل إسناد لـStringRole`,
           explanation: {
             ar: "يوضح المثال تضاعف مفاتيح NumericStatus بسبب الخريطة العكسية، وقيد التصنيف الاسمي في StringRole الذي يرفض السلسلة الحرفية المباشرة.",
             en: "Demonstrates how reverse mapping doubles NumericStatus keys and how nominal typing in StringRole rejects a raw string literal.",
@@ -687,15 +687,15 @@ console.log(requireRole(StringRole.Instructor));
         },
         code: {
           language: "typescript",
-          snippet: `// Risky pattern in libraries or isolatedModules / SWC / esbuild setups:
+          snippet: `// نمط خطر في مكتبات أو إعدادات isolatedModules / SWC / esbuild:
 const enum Direction {
   North = "N",
   South = "S",
 }
 
-// Under plain tsc, this emits: const heading = "N" /* Direction.North */;
-// Under single-file transpilers or external .d.ts consumers,
-// const enum can fail with TS2748 or emit invalid runtime lookups.
+// تحت tsc عادي، هذا يصدر: const heading = "N" /* Direction.North */;
+// تحت محولات ملف واحد أو مستهلكي .d.ts خارجيين،
+// const enum قد يفشل بـTS2748 أو يصدر بحثات تشغيل غير صالحة.
 const heading = Direction.North;
 console.log(heading);`,
           explanation: {
@@ -798,14 +798,14 @@ console.log(heading);`,
 } as const;
 
 export type CourseStatus = (typeof CourseStatus)[keyof typeof CourseStatus];
-// Inferred as: "draft" | "review" | "published" | "archived"
+// مستنتج: "draft" | "review" | "published" | "archived"
 
 export function canEnroll(status: CourseStatus): boolean {
   return status === CourseStatus.Published;
 }
 
 console.log(canEnroll(CourseStatus.Published)); // true
-console.log(canEnroll("draft")); // true compiles cleanly — no nominal friction!
+console.log(canEnroll("draft")); // true يترجم نظيفًا — بلا احتكاك اسمي!
 console.log(Object.values(CourseStatus)); // ["draft", "review", "published", "archived"]`,
           explanation: {
             ar: "لاحظ تطابق اسم الكائن CourseStatus واسم النوع المشتق في فضاءي القيم والأنواع، مما يتيح كتابة CourseStatus.Published ووضع CourseStatus في تعليقات الأنواع بانسجام تام.",
@@ -857,7 +857,7 @@ const ROLE_CONFIG = {
   },
 } as const satisfies Record<string, RoleConfig>;
 
-// Narrow literal inference is preserved!
+// استنتاج حرفي ضيق محفوظ!
 const adminLabel = ROLE_CONFIG.admin.label; // type: "Administrator"
 const studentMax = ROLE_CONFIG.student.maxUploadMb; // type: 10
 console.log(\`\${adminLabel} | student max: \${studentMax}MB\`);`,
@@ -1214,20 +1214,20 @@ console.log(describeLesson(LessonState.InProgress));`,
         },
         code: {
           language: "typescript",
-          snippet: `// UNSAFE: compiles cleanly, crashes or misbehaves on bad payloads
+          snippet: `// غير آمن: يترجم نظيفًا، ينهار أو يسيء سلوك على حمولات سيئة
 // const user = JSON.parse(raw) as { id: string; age: number };
 
-// SAFE baseline: force unknown at the trust boundary
+// أساس آمن: افرض unknown عند حد ثقة
 export function parseJsonUnknown(raw: string): unknown {
   return JSON.parse(raw) as unknown;
 }
 
 const payload = parseJsonUnknown('{"id":"u_1","age":"not-a-number"}');
 
-// TypeScript blocks direct access here:
-// console.log(payload.age.toFixed(2)); // Error TS18046: 'payload' is of type 'unknown'.
+// TypeScript يحظر وصولًا مباشرًا هنا:
+// console.log(payload.age.toFixed(2)); // خطأ TS18046: 'payload' نوعه 'unknown'.
 
-console.log(typeof payload); // "object" — still requires structural validation`,
+console.log(typeof payload); // "object" — ما زال يتطلب تحققًا هيكليًا`,
           explanation: {
             ar: "تحويل مخرج JSON.parse إلى unknown يغلق ثغرة any ويفرض التحقق الفعلي قبل استخدام أي حقل.",
             en: "Typing JSON.parse output as unknown closes the any escape hatch and forces runtime checks before property access.",
@@ -1342,8 +1342,8 @@ export function parseSafeHttpsUrl(input: unknown): SafeHttpsUrl {
 
 const uid = parseUserId("usr_abc12345");
 const url = parseSafeHttpsUrl("https://sanad.academy/docs");
-// const wrong: UserId = "usr_abc12345"; // Error TS2322: missing brand!
-// const badLink: SafeHttpsUrl = "javascript:alert(1)"; // Error TS2322!
+// const wrong: UserId = "usr_abc12345"; // خطأ TS2322: علامة مفقودة!
+// const badLink: SafeHttpsUrl = "javascript:alert(1)"; // خطأ TS2322!
 
 console.log(uid, url);`,
           explanation: {

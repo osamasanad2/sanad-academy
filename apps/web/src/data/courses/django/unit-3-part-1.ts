@@ -511,7 +511,7 @@ def list_courses(request, filters: CourseFilter = Query(...)):
 
 # GET /api/v1/courses/?level=expert      -> 422 (pattern)
 # GET /api/v1/courses/?limit=500         -> 422 (le=100)
-# GET /api/v1/courses/?search=django     -> 200, at most 20 rows`,
+# GET /api/v1/courses/?search=django -> 200، 20 صفًا كحد أقصى`,
           explanation: {
             ar: "مخطط معاملات استعلام واحد يجمع القيود والافتراضيات والتوثيق، وترتيب حتمي بمفتاحين، وحد نتائج يحمي قاعدة البيانات من طلبات غير محدودة.",
             en: "One query-parameter schema gathering constraints, defaults, and documentation, deterministic two-key ordering, and a result limit protecting the database from unbounded requests.",
@@ -963,7 +963,7 @@ def list_courses(request, search: str = ""):
     return qs
 
 # GET /api/v1/courses/?page=2
-# -> {"items": [ ...20 courses... ], "count": 137}
+# -> {"items": [ ...20 كورسًا... ], "count": 137}
 # العميل يبني واجهة الترقيم من العدد؛ والخادم لا يعيد 137 صفًا دفعة أبدًا.`,
           explanation: {
             ar: "ترقيم صريح بحد صفحة محافظ وعدد كلي لبناء واجهة الترقيم، وترتيب حتمي بمفتاح فريد أخير يمنع تذبذب العناصر بين الصفحات.",
@@ -2034,7 +2034,7 @@ jobs:
     ],
     playgroundMode: "readonly",
     code: `# complete-django-testing-demo.py - اختبارات عقد مصغرة
-# (pure-Python simulation labelled as such: no Django install needed)
+# (محاكاة Python نقية موسومة هكذا: بلا تثبيت Django لازم)
 from dataclasses import dataclass
 
 
@@ -2784,8 +2784,8 @@ def register_user(user_id: int, commit: bool) -> str:
     # مكافئ transaction.on_commit: أدرج فقط إن نجح الالتزام
     if commit:
         broker.enqueue("send_welcome_email", {"user_id": user_id})
-        return "registered, task enqueued after commit"
-    return "rolled back, nothing enqueued"
+        return "سُجّل، مهمة في قائمة بعد التزام"
+    return "تُراجع، لا شيء في قائمة"
 
 
 def run_worker() -> None:
@@ -2801,11 +2801,11 @@ run_worker()                                  # مرة واحدة على الأ�
 print("emails actually sent:", OUTBOX)
 
 # Output:
-# registered, task enqueued after commit
-# rolled back, nothing enqueued
+# سُجّل، مهمة في قائمة بعد التزام
+# تُراجع، لا شيء في قائمة
 # send_welcome_email {'user_id': 10} -> sent
 # send_welcome_email {'user_id': 10} -> already-sent
-# emails actually sent: ['welcome -> user 10']`,
+# بريد مرسل فعليًا: ['welcome -> user 10']`,
     quiz: [
       {
         questionAr:

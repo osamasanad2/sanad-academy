@@ -210,7 +210,7 @@ export const tauriUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "typescript",
           snippet:
-            'import { listen } from "@tauri-apps/api/event";\nimport { useEffect } from "react";\n\nexport function useThemeEvents(onTheme: (theme: string) => void) {\n  useEffect(() => {\n    let unlisten: (() => void) | undefined;\n    listen<{ theme: string }>("settings:theme-changed", (event) => {\n      onTheme(event.payload.theme);\n    }).then((fn) => { unlisten = fn; });\n    return () => { unlisten?.(); }; // cleanup: no leaked listener\n  }, [onTheme]);\n}',
+            'import { listen } from "@tauri-apps/api/event";\nimport { useEffect } from "react";\n\nexport function useThemeEvents(onTheme: (theme: string) => void) {\n  useEffect(() => {\n    let unlisten: (() => void) | undefined;\n    listen<{ theme: string }>("settings:theme-changed", (event) => {\n      onTheme(event.payload.theme);\n    }).then((fn) => { unlisten = fn; });\n    return () => { unlisten?.(); }; // تنظيف: بلا مستمع مسرب\n  }, [onTheme]);\n}',
           expectedOutput: "عند بث settings:theme-changed ← onTheme(قيمة السمة الجديدة)\nإزالة المكوّن ← يُلغى الاستماع فلا يتكرر المعالج",
           explanation: {
             ar: "تسجيل وإلغاء مقترنان في دورة حياة المكوّن؛ لا مستمع يعيش بعد شاشته.",
@@ -380,7 +380,7 @@ export const tauriUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// tauri-events-demo.js\n// Simulates events (general) vs channels (one call\'s progress).\nconst listeners = new Map();\nfunction listen(name, fn) {\n  listeners.set(name, [...(listeners.get(name) || []), fn]);\n  return () => listeners.set(name, listeners.get(name).filter((f) => f !== fn));\n}\nfunction emit(name, payload) {\n  (listeners.get(name) || []).forEach((fn) => fn(payload));\n}\nconst unlisten = listen("settings:theme-changed", (p) =>\n  console.log("theme ->", p.theme));\nemit("settings:theme-changed", { theme: "dark" });\nunlisten();\nemit("settings:theme-changed", { theme: "light" }); // nobody hears\n// Channel: progress bound to one call.\nfor (const pct of [0, 45, 100]) console.log(`download ${pct}%`);',
+    code: '// tauri-events-demo.js\n// يحاكي أحداثًا (عامة) مقابل قنوات (تقدم استدعاء واحد).\nconst listeners = new Map();\nfunction listen(name, fn) {\n  listeners.set(name, [...(listeners.get(name) || []), fn]);\n  return () => listeners.set(name, listeners.get(name).filter((f) => f !== fn));\n}\nfunction emit(name, payload) {\n  (listeners.get(name) || []).forEach((fn) => fn(payload));\n}\nconst unlisten = listen("settings:theme-changed", (p) =>\n  console.log("theme ->", p.theme));\nemit("settings:theme-changed", { theme: "dark" });\nunlisten();\nemit("settings:theme-changed", { theme: "light" }); // لا أحد يسمع\n// قناة: تقدم مربوط باستدعاء واحد.\nfor (const pct of [0, 45, 100]) console.log(`download ${pct}%`);',
     quiz: [
       {
         questionAr:
@@ -684,7 +684,7 @@ export const tauriUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "typescript",
           snippet:
-            'import {\n  isPermissionGranted, requestPermission, sendNotification,\n} from "@tauri-apps/plugin-notification";\n\nlet granted = await isPermissionGranted();\nif (!granted) {\n  // Ask at a meaningful moment, with context shown in the UI first.\n  granted = (await requestPermission()) === "granted";\n}\nif (granted) {\n  sendNotification({ title: "Sync complete", body: "12 notes backed up." });\n}',
+            'import {\n  isPermissionGranted, requestPermission, sendNotification,\n} from "@tauri-apps/plugin-notification";\n\nlet granted = await isPermissionGranted();\nif (!granted) {\n  // اسأل عند لحظة ذات معنى، بسياق معروض في واجهة أولًا.\n  granted = (await requestPermission()) === "granted";\n}\nif (granted) {\n  sendNotification({ title: "Sync complete", body: "12 notes backed up." });\n}',
           explanation: {
             ar: "فحص إذن ثم طلب بتوقيت مفهوم ثم إرسال مهم فقط؛ احترام كامل لرفض المستخدم.",
             en: "Check permission, request at an understandable moment, then send only the important; full respect for refusal.",
@@ -747,7 +747,7 @@ export const tauriUnit2Part1Lessons: CourseLesson[] = [
         },
         prompt: {
           ar: "أضف لتطبيق الملاحظات زر استيراد يفتح حوار اختيار `md/txt`، يقرأ الملف، وينشئ ملاحظة بعنوان اسم الملف ومحتواه، مع معالجة إلغاء هادئة.",
-          en: "Add an import button to the notes app opening an md/txt picker dialog, reading the file, and creating a note titled by filename with its content, with calm cancellation handling.",
+          en: "Add an import button to the notes app opening an md/txt picker dialog, reading the file, and creating a note titled by filename with its content, with إلغاء هادئ handling.",
         },
         requirements: {
           ar: [
@@ -767,7 +767,7 @@ export const tauriUnit2Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "typescript",
-          code: 'const selected = await open({\n  filters: [{ name: "Notes", extensions: ["md", "txt"] }],\n});\nif (!selected) return; // calm cancellation\nconst body = await readTextFile(selected);\nconst title = selected.split(/[\\\\/]/).pop() ?? "Imported note";\nawait api.createNote(title, body); // core validation still applies',
+          code: 'const selected = await open({\n  filters: [{ name: "Notes", extensions: ["md", "txt"] }],\n});\nif (!selected) return; // إلغاء هادئ\nconst body = await readTextFile(selected);\nconst title = selected.split(/[\\\\/]/).pop() ?? "Imported note";\nawait api.createNote(title, body); // core validation still applies',
           explanation: {
             ar: "حوار وقراءة ثم أمر نواة مُتحقق منه؛ الإضافة تخدم العقد لا تتجاوزه.",
             en: "Dialog and read, then a validated core command; the plugin serves the contract, never bypasses it.",
@@ -854,7 +854,7 @@ export const tauriUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// tauri-plugins-demo.js\n// Simulates dialog choice as narrow permission + notification respect.\nfunction pickFile(userChoice) {\n  if (!userChoice) return { cancelled: true };\n  return { path: userChoice, permission: "this path only" };\n}\nconsole.log(pickFile(null));\nconsole.log(pickFile("/home/sara/notes/ideas.md"));\nlet notificationPermission = "denied";\nconsole.log(notificationPermission === "granted"\n  ? "notify: export complete"\n  : "respect refusal: no notification, no nagging");',
+    code: '// tauri-plugins-demo.js\n// يحاكي اختيار حوار كإذن ضيق + احترام إشعار.\nfunction pickFile(userChoice) {\n  if (!userChoice) return { cancelled: true };\n  return { path: userChoice, permission: "this path only" };\n}\nconsole.log(pickFile(null));\nconsole.log(pickFile("/home/sara/notes/ideas.md"));\nlet notificationPermission = "denied";\nconsole.log(notificationPermission === "granted"\n  ? "notify: export complete"\n  : "respect refusal: no notification, no nagging");',
     quiz: [
       {
         questionAr:
@@ -1054,7 +1054,7 @@ export const tauriUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Attacker-eye audit checklist\n# 1. List every command in generate_handler! — narrow? validated?\n# 2. Read capabilities/*.json — each permission justified? scopes narrow?\n# 3. Read CSP — any * or blanket unsafe-inline for scripts?\n# 4. Remote content in privileged windows? External links via opener?\n# 5. Worst case if UI compromised = ? Acceptable? Document it.",
+            "# قائمة تدقيق بعين مهاجم\n# 1. List every command in generate_handler! — narrow? validated?\n# 2. Read capabilities/*.json — each permission justified? scopes narrow?\n# 3. Read CSP — any * or blanket unsafe-inline for scripts?\n# 4. Remote content in privileged windows? External links via opener?\n# 5. Worst case if UI compromised = ? Acceptable? Document it.",
           expectedOutput: "نتيجة التدقيق وثيقة تجيب: كل أمر مبرر ومحقّق؟ كل صلاحية ضيقة؟\nCSP بلا *؟ لا محتوى بعيد في نافذة مميزة؟\nأسوأ أثر عند اختراق الواجهة مكتوب ومقبول صراحة",
           explanation: {
             ar: "خمسة أسئلة تدقيق تحوّل الأمان من شعور إلى وثيقة قابلة للمراجعة والإثبات.",
@@ -1164,7 +1164,7 @@ export const tauriUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "typescript",
           snippet:
-            'import { readTextFile } from "@tauri-apps/plugin-fs";\n\ntry {\n  // Outside the declared scope -> ACL denial, by design.\n  await readTextFile("/home/sara/Documents/secret.txt");\n} catch (error) {\n  // Show a calm message; log the denial for your audit trail.\n  console.warn("permission denied (expected outside scope):", error);\n}',
+            'import { readTextFile } from "@tauri-apps/plugin-fs";\n\ntry {\n  // خارج نطاق معلن -> رفض ACL، بتصميم.\n  await readTextFile("/home/sara/Documents/secret.txt");\n} catch (error) {\n  // اعرض رسالة هادئة؛ سجّل رفضًا لمسار تدقيقك.\n  console.warn("permission denied (expected outside scope):", error);\n}',
           explanation: {
             ar: "رفض خارج النطاق سلوك صحيح يُعرض بلطف ويُسجَّل للتدقيق، لا يُسكَت بتوسيع الصلاحية.",
             en: "Denial outside scope is correct behavior, shown gracefully and logged for audit, never silenced by widening permission.",
@@ -1334,7 +1334,7 @@ export const tauriUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// tauri-permissions-demo.js\n// Simulates ACL enforcement: declared + in-scope = allow, else deny.\nconst capability = {\n  windows: ["main"],\n  permissions: [\n    { id: "fs:allow-read-text-file", scope: "$APPDATA/notes/" },\n    { id: "dialog:allow-open" },\n  ],\n};\nfunction check(windowLabel, permission, path = "") {\n  if (!capability.windows.includes(windowLabel)) return "deny: window";\n  const grant = capability.permissions.find((p) => p.id === permission);\n  if (!grant) return "deny: not declared";\n  if (grant.scope && !path.startsWith(grant.scope)) return "deny: scope";\n  return "allow";\n}\nconsole.log(check("main", "fs:allow-read-text-file", "$APPDATA/notes/a.md"));\nconsole.log(check("main", "fs:allow-read-text-file", "/home/sara/secret.txt"));\nconsole.log(check("preview", "dialog:allow-open"));',
+    code: '// tauri-permissions-demo.js\n// يحاكي فرض ACL: معلن + داخل نطاق = سماح، وإلا رفض.\nconst capability = {\n  windows: ["main"],\n  permissions: [\n    { id: "fs:allow-read-text-file", scope: "$APPDATA/notes/" },\n    { id: "dialog:allow-open" },\n  ],\n};\nfunction check(windowLabel, permission, path = "") {\n  if (!capability.windows.includes(windowLabel)) return "deny: window";\n  const grant = capability.permissions.find((p) => p.id === permission);\n  if (!grant) return "deny: not declared";\n  if (grant.scope && !path.startsWith(grant.scope)) return "deny: scope";\n  return "allow";\n}\nconsole.log(check("main", "fs:allow-read-text-file", "$APPDATA/notes/a.md"));\nconsole.log(check("main", "fs:allow-read-text-file", "/home/sara/secret.txt"));\nconsole.log(check("preview", "dialog:allow-open"));',
     quiz: [
       {
         questionAr:

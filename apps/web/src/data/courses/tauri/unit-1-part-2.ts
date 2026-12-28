@@ -210,7 +210,7 @@ export const tauriUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "typescript",
           snippet:
-            '// src/api.ts — one typed wrapper module for the whole contract\nimport { invoke } from "@tauri-apps/api/core";\n\nexport interface NoteSummary { id: number; title: string; words: number }\n\nexport async function getNote(id: number): Promise<NoteSummary> {\n  try {\n    return await invoke<NoteSummary>("get_note", { id });\n  } catch (error) {\n    // Typed error from Rust: { kind: "NotFound" | "InvalidInput", message }\n    throw new Error(`Could not load note ${id}`);\n  }\n}',
+            '// src/api.ts — وحدة غلاف مكتوبة النوع واحدة لعقد كامل\nimport { invoke } from "@tauri-apps/api/core";\n\nexport interface NoteSummary { id: number; title: string; words: number }\n\nexport async function getNote(id: number): Promise<NoteSummary> {\n  try {\n    return await invoke<NoteSummary>("get_note", { id });\n  } catch (error) {\n    // خطأ مكتوب النوع من Rust: { kind: "NotFound" | "InvalidInput", message }\n    throw new Error(`Could not load note ${id}`);\n  }\n}',
           explanation: {
             ar: "غلاف مكتوب واحد يخفي اسم الأمر النصي ومعالجة الخطأ عن بقية الواجهة.",
             en: "One typed wrapper hides the string command name and error handling from the rest of the UI.",
@@ -327,7 +327,7 @@ export const tauriUnit1Part2Lessons: CourseLesson[] = [
         },
         solution: {
           language: "rust",
-          code: "#[tauri::command]\nasync fn file_fingerprint(path: String) -> Result<u64, String> {\n    // Heavy CPU + blocking IO belong on a blocking thread.\n    tauri::async_runtime::spawn_blocking(move || {\n        let bytes = std::fs::read(&path).map_err(|e| e.to_string())?;\n        Ok(bytes.iter().fold(0u64, |acc, b| acc.wrapping_add(*b as u64)))\n    })\n    .await\n    .map_err(|e| e.to_string())?\n}",
+          code: "#[tauri::command]\nasync fn file_fingerprint(path: String) -> Result<u64, String> {\n    // CPU ثقيل + إدخال/إخراج حاظر ينتميان لخيط حاظر.\n    tauri::async_runtime::spawn_blocking(move || {\n        let bytes = std::fs::read(&path).map_err(|e| e.to_string())?;\n        Ok(bytes.iter().fold(0u64, |acc, b| acc.wrapping_add(*b as u64)))\n    })\n    .await\n    .map_err(|e| e.to_string())?\n}",
           explanation: {
             ar: "الخيط الرئيسي حر، ومجمّع المهام حر، والعمل الثقيل على خيطه المخصص.",
             en: "The main thread is free, the task pool is free, and heavy work sits on its dedicated thread.",
@@ -380,7 +380,7 @@ export const tauriUnit1Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// tauri-commands-demo.js\n// Simulates invoke: typed contract + typed errors over the bridge.\nconst commands = {\n  greet: ({ userName }) => `Hello, ${userName}!`,\n  count_words: ({ text }) => {\n    if (!text.trim()) throw { kind: "InvalidInput", message: "text is empty" };\n    return { words: text.split(/\\s+/).length, chars: text.length };\n  },\n};\nasync function invoke(name, args) {\n  const cmd = commands[name];\n  if (!cmd) throw new Error(`command \'${name}\' not registered`);\n  return cmd(args);\n}\nconsole.log(await invoke("greet", { userName: "Sara" }));\nconsole.log(await invoke("count_words", { text: "small core, typed contract" }));\ntry { await invoke("count_words", { text: "  " }); }\ncatch (e) { console.log("typed error:", e.kind, "-", e.message); }',
+    code: '// tauri-commands-demo.js\n// يحاكي invoke: عقد مكتوب النوع + أخطاء مكتوبة النوع عبر جسر.\nconst commands = {\n  greet: ({ userName }) => `Hello, ${userName}!`,\n  count_words: ({ text }) => {\n    if (!text.trim()) throw { kind: "InvalidInput", message: "text is empty" };\n    return { words: text.split(/\\s+/).length, chars: text.length };\n  },\n};\nasync function invoke(name, args) {\n  const cmd = commands[name];\n  if (!cmd) throw new Error(`command \'${name}\' not registered`);\n  return cmd(args);\n}\nconsole.log(await invoke("greet", { userName: "Sara" }));\nconsole.log(await invoke("count_words", { text: "small core, typed contract" }));\ntry { await invoke("count_words", { text: "  " }); }\ncatch (e) { console.log("typed error:", e.kind, "-", e.message); }',
     quiz: [
       {
         questionAr:
@@ -579,7 +579,7 @@ export const tauriUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "rust",
           snippet:
-            '#[tauri::command]\nasync fn refresh_profile(state: State<\'_, AppState>) -> Result<String, String> {\n    // Phase 1: short lock, copy what we need, release.\n    let user = state.user.lock().unwrap().clone()\n        .ok_or("not signed in")?;\n    // Phase 2: slow work with NO lock held.\n    let profile = fetch_profile(&user).await?;\n    // Phase 3: short lock to store the result.\n    *state.user.lock().unwrap() = Some(profile.clone());\n    Ok(profile)\n}',
+            '#[tauri::command]\nasync fn refresh_profile(state: State<\'_, AppState>) -> Result<String, String> {\n    // مرحلة 1: قفل قصير، انسخ ما نحتاج، حرر.\n    let user = state.user.lock().unwrap().clone()\n        .ok_or("not signed in")?;\n    // مرحلة 2: عمل بطيء بلا قفل محتجز.\n    let profile = fetch_profile(&user).await?;\n    // مرحلة 3: قفل قصير لتخزين نتيجة.\n    *state.user.lock().unwrap() = Some(profile.clone());\n    Ok(profile)\n}',
           explanation: {
             ar: "ثلاث مراحل: نسخ بقفل قصير، عمل بطيء بلا قفل، حفظ بقفل قصير؛ لا جمود ولا تجميد.",
             en: "Three phases: copy under a short lock, slow work unlocked, store under a short lock; no deadlock, no freeze.",
@@ -684,7 +684,7 @@ export const tauriUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "rust",
           snippet:
-            'use tauri::Manager;\n\npub fn run() {\n    tauri::Builder::default()\n        .manage(AppState {\n            counter: Mutex::new(0),\n            user: Mutex::new(None),\n        })\n        .setup(|app| {\n            // Reach state outside commands via AppHandle.\n            let state = app.state::<AppState>();\n            println!("boot counter: {}", state.counter.lock().unwrap());\n            Ok(())\n        })\n        .invoke_handler(tauri::generate_handler![increment, current_user])\n        .run(tauri::generate_context!())\n        .expect("error while running tauri application");\n}',
+            'use tauri::Manager;\n\npub fn run() {\n    tauri::Builder::default()\n        .manage(AppState {\n            counter: Mutex::new(0),\n            user: Mutex::new(None),\n        })\n        .setup(|app| {\n            // صل حالة خارج أوامر عبر AppHandle.\n            let state = app.state::<AppState>();\n            println!("boot counter: {}", state.counter.lock().unwrap());\n            Ok(())\n        })\n        .invoke_handler(tauri::generate_handler![increment, current_user])\n        .run(tauri::generate_context!())\n        .expect("error while running tauri application");\n}',
           explanation: {
             ar: "`manage` عند البناء و`app.state` عند الحاجة خارج الأوامر؛ دورة حياة واحدة واضحة.",
             en: "manage at build time and app.state when needed outside commands; one clear lifecycle.",
@@ -801,7 +801,7 @@ export const tauriUnit1Part2Lessons: CourseLesson[] = [
         },
         solution: {
           language: "rust",
-          code: '#[tauri::command]\nasync fn sync_now(state: State<\'_, AppState>) -> Result<(), String> {\n    let user = state.user.lock().unwrap().clone()\n        .ok_or("not signed in")?;          // lock released here\n    let fresh = fetch_profile(&user).await?; // no lock held\n    *state.user.lock().unwrap() = Some(fresh);\n    Ok(())\n}',
+          code: '#[tauri::command]\nasync fn sync_now(state: State<\'_, AppState>) -> Result<(), String> {\n    let user = state.user.lock().unwrap().clone()\n        .ok_or("not signed in")?;          // قفل محرر هنا\n    let fresh = fetch_profile(&user).await?; // لا قفل محتجز\n    *state.user.lock().unwrap() = Some(fresh);\n    Ok(())\n}',
           explanation: {
             ar: "القفل لا يعبر الانتظار أبدًا؛ الأوامر الأخرى تعمل أثناء طلب الشبكة.",
             en: "The lock never crosses the wait; other commands work during the network request.",
@@ -854,7 +854,7 @@ export const tauriUnit1Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// tauri-state-demo.js\n// Simulates managed state: commands share one governed memory.\nconst state = { counter: 0, user: null };\nconst commands = {\n  increment: () => ++state.counter,\n  sign_in: ({ name }) => { state.user = name; return `welcome ${name}`; },\n  current_user: () => state.user,\n};\nconsole.log(commands.increment(), commands.increment());\nconsole.log(commands.sign_in({ name: "Sara" }));\nconsole.log("user:", commands.current_user());\n// The UI never touches state directly — only narrow commands do.',
+    code: '// tauri-state-demo.js\n// يحاكي حالة مدارة: أوامر تتشارك ذاكرة محكومة واحدة.\nconst state = { counter: 0, user: null };\nconst commands = {\n  increment: () => ++state.counter,\n  sign_in: ({ name }) => { state.user = name; return `welcome ${name}`; },\n  current_user: () => state.user,\n};\nconsole.log(commands.increment(), commands.increment());\nconsole.log(commands.sign_in({ name: "Sara" }));\nconsole.log("user:", commands.current_user());\n// The UI never touches state directly — only narrow commands do.',
     quiz: [
       {
         questionAr:
@@ -1052,7 +1052,7 @@ export const tauriUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "rust",
           snippet:
-            'use tauri::menu::{Menu, MenuItem, PredefinedMenuItem};\n\nfn build_menu(app: &tauri::AppHandle) -> tauri::Result<Menu<tauri::Wry>> {\n    let new_note = MenuItem::with_id(app, "new-note", "New Note", true, Some("CmdOrCtrl+N"))?;\n    let quit = PredefinedMenuItem::quit(app, None)?;\n    Menu::with_items(app, &[&new_note, &quit])\n}\n\n// Handle events centrally:\n// app.on_menu_event(|app, event| match event.id().as_ref() {\n//     "new-note" => { /* same function the UI button calls */ }\n//     _ => {}\n// });',
+            'use tauri::menu::{Menu, MenuItem, PredefinedMenuItem};\n\nfn build_menu(app: &tauri::AppHandle) -> tauri::Result<Menu<tauri::Wry>> {\n    let new_note = MenuItem::with_id(app, "new-note", "New Note", true, Some("CmdOrCtrl+N"))?;\n    let quit = PredefinedMenuItem::quit(app, None)?;\n    Menu::with_items(app, &[&new_note, &quit])\n}\n\n// عالج أحداث مركزيًا:\n// app.on_menu_event(|app, event| match event.id().as_ref() {\n//     "new-note" => { /* same function the UI button calls */ }\n//     _ => {}\n// });',
           expectedOutput: "[تظهر] قائمة أصلية فيها New Note (CmdOrCtrl+N) وQuit\nاختيار New Note ← حدث قائمة بمعرّف new-note",
           explanation: {
             ar: "عناصر بمعرّفات واختصار يحترم المنصة (`CmdOrCtrl`) وعنصر إنهاء قياسي؛ حدث واحد مركزي.",
@@ -1274,7 +1274,7 @@ export const tauriUnit1Part2Lessons: CourseLesson[] = [
         },
         solution: {
           language: "rust",
-          code: "// In setup(): intercept close once to save, then really close.\nfn guard_close(window: &tauri::WebviewWindow) {\n    let win = window.clone();\n    window.on_window_event(move |event| {\n        if let tauri::WindowEvent::CloseRequested { api, .. } = event {\n            api.prevent_close();\n            // save draft synchronously (small) or spawn + then close;\n            // on failure, ask the user instead of trapping them.\n            let _ = win.close(); // after successful save\n        }\n    });\n}",
+          code: "// في setup(): اعترض إغلاق مرة لحفظ، ثم أغلق حقًا.\nfn guard_close(window: &tauri::WebviewWindow) {\n    let win = window.clone();\n    window.on_window_event(move |event| {\n        if let tauri::WindowEvent::CloseRequested { api, .. } = event {\n            api.prevent_close();\n            // احفظ مسودة تزامنيًا (صغيرة) أو ولّد + ثم أغلق؛\n            // عند فشل، اسأل مستخدمًا بدل حبسه.\n            let _ = win.close(); // بعد حفظ ناجح\n        }\n    });\n}",
           explanation: {
             ar: "اعتراض لغرض واضح ومرة واحدة؛ الحفظ يخدم المستخدم لا يحبسه.",
             en: "Interception for a clear purpose, once; saving serves the user, never traps them.",
@@ -1327,7 +1327,7 @@ export const tauriUnit1Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// tauri-windows-demo.js\n// Simulates one-window-per-role + tray show/quit.\nconst windows = new Map();\nfunction openWindow(label, route) {\n  if (windows.has(label)) { console.log(`focus existing \'${label}\'`); return; }\n  windows.set(label, { route, visible: true });\n  console.log(`created \'${label}\' -> ${route}`);\n}\nopenWindow("main", "/");\nopenWindow("settings", "/settings");\nopenWindow("settings", "/settings"); // focuses, no duplicate\nconsole.log("tray menu: [Show] [Quit] — quit always reachable");',
+    code: '// tauri-windows-demo.js\n// يحاكي نافذة واحدة لكل دور + عرض/خروج صينية.\nconst windows = new Map();\nfunction openWindow(label, route) {\n  if (windows.has(label)) { console.log(`focus existing \'${label}\'`); return; }\n  windows.set(label, { route, visible: true });\n  console.log(`created \'${label}\' -> ${route}`);\n}\nopenWindow("main", "/");\nopenWindow("settings", "/settings");\nopenWindow("settings", "/settings"); // يركز، بلا مكرر\nconsole.log("tray menu: [Show] [Quit] — quit always reachable");',
     quiz: [
       {
         questionAr:
@@ -1527,7 +1527,7 @@ export const tauriUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "typescript",
           snippet:
-            '// src/api.ts\nimport { invoke } from "@tauri-apps/api/core";\n\nexport interface Note { id: number; title: string; body: string }\n\nexport const api = {\n  listNotes: () => invoke<Note[]>("list_notes"),\n  createNote: (title: string, body: string) =>\n    invoke<Note>("create_note", { title, body }),\n  deleteNote: (id: number) => invoke<void>("delete_note", { id }),\n};\n\n// In the component: loading / empty / error states are explicit,\n// and every failure shows the core\'s typed message to the user.',
+            '// src/api.ts\nimport { invoke } from "@tauri-apps/api/core";\n\nexport interface Note { id: number; title: string; body: string }\n\nexport const api = {\n  listNotes: () => invoke<Note[]>("list_notes"),\n  createNote: (title: string, body: string) =>\n    invoke<Note>("create_note", { title, body }),\n  deleteNote: (id: number) => invoke<void>("delete_note", { id }),\n};\n\n// في مكوّن: حالات تحميل / فارغ / خطأ صريحة,\n// and every failure shows the core\'s typed message to the user.',
           explanation: {
             ar: "غلاف واحد مكتوب يخفي الجسر، وحالات واجهة صادقة تعرض الحقيقة دائمًا.",
             en: "One typed wrapper hides the bridge, and honest UI states always show the truth.",
@@ -1637,7 +1637,7 @@ export const tauriUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Self-review checklist before unit 2\npnpm tauri dev        # full manual run: create/list/delete/settings/menu\n# Adversarial inputs: empty title, 200KB body, delete id 9999\n# Read: generate_handler! list + capabilities/*.json (least privilege?)\n# Document in README: works / not yet (disk persistence) / why",
+            "# قائمة مراجعة ذاتية قبل وحدة 2\npnpm tauri dev        # تشغيل يدوي كامل: إنشاء/قائمة/حذف/إعدادات/قائمة\n# مداخل عدائية: عنوان فارغ، جسم 200KB، حذف معرّف 9999\n# اقرأ: قائمة generate_handler! + capabilities/*.json (أقل امتياز؟)\n# Document in README: works / not yet (disk persistence) / why",
           expectedOutput: "$ pnpm tauri dev\nالتطبيق يعمل: إنشاء/قائمة/حذف/إعدادات/قائمة\nعنوان فارغ أو جسم 200KB أو حذف id=9999 ← رفض آمن بلا انهيار",
           explanation: {
             ar: "مراجعة بمدخلات عدائية وقراءة عقد الأوامر والصلاحيات وتوثيق حدود؛ بوابة حقيقية لا شكلية.",
@@ -1720,7 +1720,7 @@ export const tauriUnit1Part2Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "pnpm tauri dev\n# Verify: create appears / delete confirms / empty title rejected\n#         settings window single / CmdOrCtrl+N creates\n# Document each result + known limit (memory-only) in README",
+          code: "pnpm tauri dev\n# تحقق: إنشاء يظهر / حذف يؤكد / عنوان فارغ مرفوض\n#         نافذة إعدادات وحيدة / CmdOrCtrl+N ينشئ\n# Document each result + known limit (memory-only) in README",
           explanation: {
             ar: "معايير محققة وموثقة وحدّ معلن؛ مشروع وحدة يصلح أساسًا للوحدة الثانية.",
             en: "Criteria met and documented with a declared limit; a unit project fit as unit 2's foundation.",
@@ -1807,7 +1807,7 @@ export const tauriUnit1Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// tauri-unit-1-project-demo.js\n// Simulates the notes core: narrow commands + managed state.\nconst state = { notes: [], nextId: 1 };\nconst api = {\n  createNote(title, body) {\n    if (!title.trim()) throw new Error("title is required");\n    const note = { id: state.nextId++, title, body };\n    state.notes.push(note);\n    return note;\n  },\n  listNotes: () => [...state.notes],\n  deleteNote(id) {\n    const before = state.notes.length;\n    state.notes = state.notes.filter((n) => n.id !== id);\n    if (state.notes.length === before) throw new Error("note not found");\n  },\n};\nconsole.log(api.createNote("Ideas", "small core, typed contract"));\nconsole.log(api.listNotes());\napi.deleteNote(1);\nconsole.log("after delete:", api.listNotes());\ntry { api.deleteNote(9999); } catch (e) { console.log("error:", e.message); }',
+    code: '// tauri-unit-1-project-demo.js\n// يحاكي قلب ملاحظات: أوامر ضيقة + حالة مدارة.\nconst state = { notes: [], nextId: 1 };\nconst api = {\n  createNote(title, body) {\n    if (!title.trim()) throw new Error("title is required");\n    const note = { id: state.nextId++, title, body };\n    state.notes.push(note);\n    return note;\n  },\n  listNotes: () => [...state.notes],\n  deleteNote(id) {\n    const before = state.notes.length;\n    state.notes = state.notes.filter((n) => n.id !== id);\n    if (state.notes.length === before) throw new Error("note not found");\n  },\n};\nconsole.log(api.createNote("Ideas", "small core, typed contract"));\nconsole.log(api.listNotes());\napi.deleteNote(1);\nconsole.log("after delete:", api.listNotes());\ntry { api.deleteNote(9999); } catch (e) { console.log("error:", e.message); }',
     quiz: [
       {
         questionAr:

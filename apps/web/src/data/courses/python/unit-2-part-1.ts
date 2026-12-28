@@ -79,7 +79,7 @@ export const pythonUnit2Part1: CourseLesson[] = [
 python_101 = Course("PY101", "Python Foundations", 2)
 print(python_101.enroll("Lina"))   # True
 print(python_101.enroll("Omar"))   # True
-print(python_101.enroll("Zaid"))   # False (at capacity)
+print(python_101.enroll("Zaid"))   # False (عند سعة)
 print(python_101.enrolled)`,
           explanation: {
             ar: "تستقبل كل طريقة مثل `enroll(self, student)` الكائن `python_101` عبر `self` فتعدّل قائمته الخاصة `self.enrolled` فقط.",
@@ -108,7 +108,7 @@ False
         },
         code: {
           language: "python",
-          snippet: `# BAD: mutable class attribute shared by every instance
+          snippet: `# سيئ: سمة صنف قابلة تعديل مشتركة بكل نسخة
 class BrokenCart:
     items: list[str] = []
 
@@ -116,12 +116,12 @@ class BrokenCart:
 a = BrokenCart()
 b = BrokenCart()
 a.items.append("book")
-print("Broken:", a.items, b.items)  # Both show ['book']!
+print("Broken:", a.items, b.items)  # كلاهما يعرض ['book']!
 
 
-# GOOD: initialize mutable state per instance inside __init__
+# جيد: هيّئ حالة قابلة تعديل لكل نسخة داخل __init__
 class Cart:
-    currency: str = "USD"  # Safe: immutable shared class attribute
+    currency: str = "USD"  # آمن: سمة صنف مشتركة ثابتة
 
     def __init__(self) -> None:
         self.items: list[str] = []
@@ -172,7 +172,7 @@ Fixed: ['book'] []`,
 
     def __init__(self, name: str, price: float) -> None:
         self.name = name
-        self.price = price  # Routes through the setter for validation!
+        self.price = price  # يوجّه عبر واضع لتحقق!
 
     @property
     def price(self) -> float:
@@ -342,9 +342,9 @@ print(s.name, s.email, Student.is_valid_email("bad-email"))`,
 p1, p2 = Point(3, 4), Point(3, 4)
 print(repr(p1))       # Point(x=3, y=4)
 print(str(p1))        # (3, 4)
-print(p1 == p2)       # True (value equality)
-print(p1 is p2)       # False (distinct objects)
-print(p1 == (3, 4))   # False (via NotImplemented fallback)`,
+print(p1 == p2)       # True (تساوي قيمة)
+print(p1 is p2)       # False (كائنات مميزة)
+print(p1 == (3, 4))   # False (عبر بديل NotImplemented)`,
           explanation: {
             ar: "استخدام `type(self).__name__` داخل `__repr__` يضمن دقّة المخرجات حتى مع الأصناف الفرعية، وإرجاع `NotImplemented` يحترم بروتوكول المقارنة الثنائية في Python.",
             en: "Using `type(self).__name__` inside `__repr__` keeps subclass output accurate, and returning `NotImplemented` preserves Python's binary comparison protocol.",
@@ -396,7 +396,7 @@ price_a = Money(1500, "USD")
 price_b = Money(1500, "USD")
 print(price_a)                       # Money(amount_cents=1500, currency='USD')
 print(price_a == price_b)            # True
-print(len({price_a, price_b}))       # 1 (hashable because frozen=True)
+print(len({price_a, price_b}))       # 1 (قابل تجزئة لأن frozen=True)
 
 pl = Playlist("Focus")
 pl.tracks.append("Track 1")
@@ -902,7 +902,7 @@ class EmailNotifier(Notifier):
         print(f"Email -> {recipient}: {message}")
 
 
-# Notifier()  -> TypeError: Can't instantiate abstract class Notifier
+# Notifier() -> TypeError: لا يمكن إنشاء صنف مجرد Notifier
 EmailNotifier().send("team@example.org", "Build passed")`,
           explanation: {
             ar: "محاولة تنفيذ `Notifier()` أو إنشاء صنف فرعي بلا دالة `send` ترفع `TypeError` فورًا، مما يكتشف الأخطاء مبكرًا.",
@@ -1436,11 +1436,11 @@ if __name__ == "__main__":
           snippet: `import sys
 from pathlib import Path
 
-# Inspect the module search order used by import
+# افحص ترتيب بحث وحدة مستخدم بـimport
 for index, entry in enumerate(sys.path[:5]):
     print(f"{index}: {entry or '<cwd>'}")
 
-# Check whether 'pathlib' is cached in sys.modules
+# افحص إن 'pathlib' مخزّنة في sys.modules
 print("pathlib cached:", "pathlib" in sys.modules)
 print("pathlib file:", Path(sys.modules["pathlib"].__file__ or "").name)`,
           expectedOutput: "0: <cwd>\n1: /usr/lib/python3.12\n...\npathlib cached: True\npathlib file: pathlib.py\n(المسارات تختلف حسب جهازك؛ المهم ترتيب البحث)",
@@ -1568,19 +1568,19 @@ if __name__ == "__main__":
         },
         code: {
           language: "python",
-          snippet: `# Example package layout:
+          snippet: `# مثال تخطيط حزمة:
 # src/
 #   academy/
 #     __init__.py
 #     models.py
 #     services.py
 
-# Preferred (PEP 8): absolute import
+# مفضّل (PEP 8): استيراد مطلق
 from academy.models import Course
 
-# Valid inside academy/services.py ONLY when run as part of the package:
+# صالح داخل academy/services.py فقط حين يعمل كجزء حزمة:
 # from .models import Course
-# Run via: python -m academy.services`,
+# شغّل عبر: python -m academy.services`,
           expectedOutput: "لا خرج عند الاستيراد الناجح؛ يصبح Course متاحًا:\n>>> Course\n<class 'academy.models.Course'>",
           explanation: {
             ar: "شغّل دائمًا الوحدات الداخلية في حزمتك عبر `python -m package.module` حتى يتعرّف Python على الحزمة الأب.",
@@ -1605,16 +1605,16 @@ from academy.models import Course
         },
         code: {
           language: "bash",
-          snippet: `# Create an isolated virtual environment inside .venv
+          snippet: `# أنشئ بيئة افتراضية معزولة داخل .venv
 python3 -m venv .venv
 
-# Activate on Linux / macOS
+# فعّل على Linux / macOS
 source .venv/bin/activate
 
-# Activate on Windows (PowerShell)
+# فعّل على Windows (PowerShell)
 # .venv\\Scripts\\Activate.ps1
 
-# Upgrade pip inside the active venv using python -m pip
+# رقِّ pip داخل venv نشط بـpython -m pip
 python -m pip install --upgrade pip`,
           expectedOutput: "$ python3 -m venv .venv\n$ source .venv/bin/activate\n(.venv) $ python -m pip install --upgrade pip\nSuccessfully installed pip-<version>\n(يظهر (.venv) في بداية الموجّه دليلًا على التفعيل)",
           explanation: {

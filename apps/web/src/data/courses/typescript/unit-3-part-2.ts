@@ -113,7 +113,7 @@ describe("calculateProgressPercent", () => {
     // Arrange
     const invalid = makeEnrollment({ completedLessons: 0, totalLessons: 0 });
 
-    // Act & Assert
+    // فعل وتأكيد
     expect(() => calculateProgressPercent(invalid)).toThrow(RangeError);
   });
 });`,
@@ -334,7 +334,7 @@ describe("AuthService with typed mocks", () => {
         },
         code: {
           language: "typescript",
-          snippet: `// Conceptual representation of paired configs validated in CI:
+          snippet: `// تمثيل مفاهيمي لإعدادات مقترنة موثّقة في CI:
 interface TsConfigSummary {
   readonly extends?: string;
   readonly compilerOptions: {
@@ -357,7 +357,7 @@ export const testTsConfig: TsConfigSummary = {
   include: ["src/**/*.ts", "src/**/*.test.ts", "src/**/*.test-d.ts"],
 };
 
-// CI command order:
+// ترتيب أوامر CI:
 // 1. pnpm exec tsc -p tsconfig.test.json --noEmit
 // 2. pnpm exec vitest run --typecheck`,
           explanation: {
@@ -444,7 +444,7 @@ describe("formatBadge", () => {
   it("enforces role union and return type", () => {
     expectTypeOf(formatBadge).returns.toEqualTypeOf<string>();
 
-    // @ts-expect-error "admin" is not assignable to Role
+    // @ts-expect-error "admin" غير قابل إسناد لـRole
     formatBadge("admin");
   });
 });`,
@@ -558,7 +558,7 @@ describe("welcomeStudent", () => {
       },
     ],
     playgroundMode: "readonly",
-    code: `// Type-safe test helper pattern (Vitest + compile-time checks)
+    code: `// نمط مساعد اختبار آمن نوع (Vitest + فحوص وقت ترجمة)
 type Grade = "A" | "B" | "C" | "F";
 
 interface Submission {
@@ -740,7 +740,7 @@ assertEqual("score 65 maps to grade F", toGrade(65), "F");`,
         },
         code: {
           language: "typescript",
-          snippet: `// Root solution tsconfig.json (references-only, files: [])
+          snippet: `// tsconfig.json حل جذر (مراجع فقط، files: [])
 export const solutionConfig = {
   files: [] as const,
   references: [
@@ -776,8 +776,8 @@ export const apiClientConfig = {
   include: ["src/**/*.ts"],
 };
 
-// Build command: pnpm exec tsc -b --verbose
-// Clean rebuild: pnpm exec tsc -b --clean`,
+// أمر بناء: pnpm exec tsc -b --verbose
+// إعادة بناء نظيفة: pnpm exec tsc -b --clean`,
           explanation: {
             ar: "يُبقي ملف الحل الجذري files: [] ليكون نقطة تنسيق فقط، بينما تفعّل كل حزمة فرعية composite: true وتعلن اعتمادياتها الصريحة.",
             en: "The root solution config uses files: [] to act purely as a build orchestrator while each sub-package enables composite: true and declares explicit references.",
@@ -803,21 +803,21 @@ export const apiClientConfig = {
         },
         code: {
           language: "typescript",
-          snippet: `// Internal library package: catch invalid .d.ts definitions early
+          snippet: `// حزمة مكتبة داخلية: امسك تعريفات .d.ts غير صالحة مبكرًا
 export const libraryBuildPolicy = {
   skipLibCheck: false,
   strict: true,
   declaration: true,
 } as const;
 
-// Large web app consuming pre-validated libraries & third-party @types/*
+// تطبيق ويب كبير يستهلك مكتبات موثّقة مسبقًا و@types/* طرف ثالث
 export const appBuildPolicy = {
   skipLibCheck: true,
   strict: true,
   incremental: true,
 } as const;
 
-// Note: skipLibCheck NEVER disables checking of your .ts / .tsx source files.
+// ملاحظة: skipLibCheck أبدًا يعطّل فحص ملفات مصدرك .ts / .tsx.
 export function greet(name: string): string {
   return \`Hello, \${name}\`;
 }`,
@@ -914,12 +914,12 @@ export function greet(name: string): string {
         },
         code: {
           language: "typescript",
-          snippet: `// Costly pattern: unbounded recursive deep-readonly on arbitrary graphs
+          snippet: `// نمط مكلف: قراءة فقط عميقة عودية غير محدودة على رسوم عشوائية
 type SlowDeepReadonly<T> = {
   readonly [K in keyof T]: T[K] extends object ? SlowDeepReadonly<T[K]> : T[K];
 };
 
-// Safer pattern: shallow + explicit depth cap avoids runaway instantiations
+// نمط آمن: سطحي + سقف عمق صريح يتجنب إنشاءات هاربة
 type Depth = [never, 0, 1, 2, 3];
 type BoundedReadonly<T, D extends number = 2> = [D] extends [never]
   ? T
@@ -929,7 +929,7 @@ type BoundedReadonly<T, D extends number = 2> = [D] extends [never]
       ? { readonly [K in keyof T]: BoundedReadonly<T[K], Depth[D]> }
       : T;
 
-// Explicit interface inheritance caches better than chained "&" intersections
+// وراثة واجهة صريحة تخزّن أفضل من تقاطعات "&" متسلسلة
 interface BaseEntity {
   readonly id: string;
   readonly createdAt: string;
@@ -977,7 +977,7 @@ export type FrozenCourse = BoundedReadonly<CourseEntity>;`,
         },
         code: {
           language: "typescript",
-          snippet: `// Representing a parsed --extendedDiagnostics snapshot for CI regression guards
+          snippet: `// تمثيل لقطة --extendedDiagnostics محللة لحراس انحدار CI
 interface CompilerDiagnostics {
   readonly parseTimeSec: number;
   readonly bindTimeSec: number;
@@ -1205,7 +1205,7 @@ console.log(summary);`,
       },
     ],
     playgroundMode: "readonly",
-    code: `// Monorepo dependency graph validator (topological check)
+    code: `// مدقق رسم اعتماديات مستودع أحادي (فحص طوبولوجي)
 interface ProjectNode {
   readonly name: string;
   readonly references: readonly string[];
@@ -1393,7 +1393,7 @@ console.log("tsc -b order:", computeBuildOrder(workspace).join(" -> "));`,
         },
         code: {
           language: "typescript",
-          snippet: `// Layer 1: OpenAPI-aligned DTOs (raw transport shapes)
+          snippet: `// طبقة 1: DTOs متوافقة OpenAPI (أشكال نقل خام)
 export interface CourseDto {
   readonly id: string;
   readonly code: string;
@@ -1401,7 +1401,7 @@ export interface CourseDto {
   readonly published: boolean;
 }
 
-// Layer 2: Branded domain IDs (zero runtime overhead)
+// طبقة 2: معرّفات مجال موسومة (صفر عبء تشغيل)
 declare const CourseIdBrand: unique symbol;
 declare const EnrollmentIdBrand: unique symbol;
 
@@ -1754,7 +1754,7 @@ describe("LmsApiClient", () => {
       getCsrfToken: () => null,
     });
 
-    // @ts-expect-error raw string must be validated via parseCourseId first
+    // @ts-expect-error سلسلة خام يجب توثّق عبر parseCourseId أولًا
     void client.getCourse("crs_ts501");
   });
 });`,
@@ -1956,7 +1956,7 @@ console.log(validateCourseList([{ id: "crs_1", title: "TypeScript 5" }]));`,
       },
     ],
     playgroundMode: "readonly",
-    code: `// Complete runnable mini-simulation of the layered LMS API client
+    code: `// محاكاة مصغرة قابلة تشغيل كاملة لعميل API LMS طبقي
 type CourseId = string & { readonly __brand: "CourseId" };
 type ApiErrorCode = "FORBIDDEN" | "NOT_FOUND" | "VALIDATION_ERROR";
 type ApiError = { readonly code: ApiErrorCode; readonly message: string };

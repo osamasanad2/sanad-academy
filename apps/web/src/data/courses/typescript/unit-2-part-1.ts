@@ -315,11 +315,11 @@ loadSummary("stu_1", "ts-201").then((msg) => console.log(msg));`,
   mfaSecret?: string;
 }
 
-// Allowlist DTO: future sensitive columns are NOT leaked automatically
+// DTO قائمة سماح: أعمدة حساسة مستقبلية لا تُسرب تلقائيًا
 type PublicUserDTO = Readonly<Pick<UserEntity, "id" | "fullName" | "role">>;
 type UpdateProfileDTO = Partial<Pick<UserEntity, "fullName">>;
 
-// Runtime projection: actually strips sensitive fields before serialization
+// إسقاط تشغيل: يجرد حقولًا حساسة فعليًا قبل تسلسل
 function toPublicUser(user: UserEntity): PublicUserDTO {
   return {
     id: user.id,
@@ -1074,7 +1074,7 @@ interface InternalDoc {
 }
 
 type SafeDoc = PublicFields<InternalDoc>;
-// Result: { id: string; title: string }`,
+// نتيجة: { id: string; title: string }`,
           explanation: {
             ar: "أي مفتاح يطابق النمط `_${string}` يُعيَّن إلى `never` فيُستبعَد تلقائيًا من النوع الناتج (مع تذكّر ضرورة الحذف الفعلي وقت التشغيل).",
             en: "Any key matching `_${string}` remaps to `never` and is dropped from the resulting type (remember to strip it at runtime as well).",
@@ -1478,13 +1478,13 @@ console.log(greet(user, payload.ok), tag, status);`,
         },
         code: {
           language: "typescript",
-          snippet: `// Tail-recursive tuple reversal (scales far better than naive recursion)
+          snippet: `// عكس tuple عودي ذيلي (يتوسع أفضل بكثير من عودة ساذجة)
 type Reverse<T extends readonly unknown[], Acc extends unknown[] = []> =
   T extends readonly [infer Head, ...infer Tail]
     ? Reverse<Tail, [Head, ...Acc]>
     : Acc;
 
-// Deep promise unwrap similar to built-in Awaited
+// فك وعد عميق شبيه Awaited مدمج
 type DeepUnwrap<T> = T extends PromiseLike<infer Inner>
   ? DeepUnwrap<Inner>
   : T;
@@ -2022,7 +2022,7 @@ type ColorFamily = "slate" | "blue" | "emerald";
 type ColorShade = 100 | 300 | 500 | 700;
 type ColorToken = \`var(--color-\${ColorFamily}-\${ColorShade})\`;
 
-// Safe finite union: 3 * 4 = 12 members (fast compiler performance)
+// اتحاد منتهٍ آمن: 3 * 4 = 12 عضوًا (أداء مترجم سريع)
 interface BadgeStyle {
   padding: SpacingValue;
   background: ColorToken;

@@ -90,12 +90,12 @@ Content-Language: ar
             ar: "طلب مكتمل ذاتيًا: منهج آمن، مورد محدد بمسار، هوية في الترويسة، وبصمة نسخة لطلب شرطي؛ ورد يعلن نوعه وقابلية تخزينه وبصمته لأي وسيط.",
             en: "A self-complete request: safe method, resource identified by path, identity in a header, version fingerprint for a conditional request; and a response declaring its type, storability, and fingerprint to any intermediary.",
           },
-          expectedOutput: `# Reading the exchange:
-# - GET + path        -> safe read of one identified resource
-# - Authorization     -> identity travels with the request (stateless)
-# - If-None-Match     -> conditional request; a match would yield 304
-# - Cache-Control     -> intermediaries may store for 300 seconds
-# - ETag              -> version fingerprint for future revalidation`,
+          expectedOutput: `# قراءة التبادل:
+# - GET + مسار -> قراءة آمنة لمورد محدد واحد
+# - Authorization -> هوية تسافر مع الطلب (بلا حالة)
+# - If-None-Match -> طلب شرطي؛ تطابق كان سيعطي 304
+# - Cache-Control -> وسطاء قد يخزنون 300 ثانية
+# - ETag -> بصمة نسخة لإعادة تحقق مستقبلية`,
         },
         callout: {
           kind: "note",
@@ -126,17 +126,17 @@ Content-Language: ar
         },
         code: {
           language: "javascript",
-          snippet: `// Two designs for "who is asking and what page are they on?"
-// A) Stateful: meaning lives in server memory between requests.
+          snippet: `// تصميمان لـ"من يسأل وأي صفحة هم عليها؟"
+// A) بحالة: معنى يعيش في ذاكرة خادم بين طلبات.
 const sessionStore = new Map();
 function handleStateful(req) {
   const session = sessionStore.get(req.cookies.sessionId);
   if (!session) return { status: 401, body: "unknown session" };
-  session.page += 1; // hidden mutation: same request, new meaning
+  session.page += 1; // تعديل مخفي: نفس طلب، معنى جديد
   return { status: 200, body: "page " + session.page };
 }
 
-// B) Stateless: identity and context travel inside the request.
+// B) بلا حالة: هوية وسياق يسافران داخل الطلب.
 function handleStateless(req) {
   const user = verifyToken(req.headers.authorization);
   if (!user) return { status: 401, body: "bad token" };
@@ -154,9 +154,9 @@ const req = {
   query: { page: "3" },
 };
 sessionStore.set("s-1", { page: 2 });
-console.log(handleStateful(req));  // depends on prior requests
-console.log(handleStateless(req)); // fully determined by this request
-console.log(handleStateless(req)); // identical input, identical output`,
+console.log(handleStateful(req));  // يعتمد على طلبات سابقة
+console.log(handleStateless(req)); // محدد كاملًا بهذا الطلب
+console.log(handleStateless(req)); // مدخل متطابق، مخرج متطابق`,
           explanation: {
             ar: "التصميم الأول يخفي الحالة في ذاكرة الخادم فيتغير معنى الطلب نفسه؛ الثاني يحمل الهوية والصفحة داخل الطلب فيصبح قابلًا للتكرار على أي نسخة.",
             en: "The first design hides state in server memory so the same request changes meaning; the second carries identity and page inside the request, repeatable on any instance.",
@@ -194,27 +194,27 @@ console.log(handleStateless(req)); // identical input, identical output`,
         },
         code: {
           language: "http",
-          snippet: `# The same domain, three design centers:
+          snippet: `# نفس المجال، ثلاثة مراكز تصميم:
 
-# REST: resources + uniform methods (cacheable, guessable)
+# REST: موارد + دوال موحدة (قابلة تخزين، قابلة تخمين)
 GET    /api/v1/courses/django-basics
 POST   /api/v1/courses/django-basics/enrollments
 DELETE /api/v1/enrollments/9182
 
-# RPC: verbs + generated contract (dense internal calls)
+# RPC: أفعال + عقد مولّد (استدعاءات داخلية كثيفة)
 POST /rpc  {"method": "EnrollStudent",
             "params": {"course": "django-basics", "learner": 7}}
 
-# GraphQL: client-shaped graph query (one endpoint)
+# GraphQL: استعلام رسم بشكل عميل (نقطة واحدة)
 POST /graphql
 {"query": "{ course(slug: \\"django-basics\\") { title lessons { id } } }"}`,
           explanation: {
             ar: "المجال نفسه بثلاثة مراكز تصميم: موارد ومناهج موحدة، أو أفعال بعقد مولّد، أو استعلام رسم يختار فيه العميل الحقول.",
             en: "The same domain with three design centers: resources with uniform methods, verbs with a generated contract, or a graph query where the client picks fields.",
           },
-          expectedOutput: `# REST    -> intermediaries can cache GET; 404/201 mean the same everywhere
-# RPC     -> tight internal contract; caching and HTTP semantics forfeited
-# GraphQL -> exact client shape; field authz + query cost move server-side`,
+          expectedOutput: `# REST -> وسطاء يستطيعون تخزين GET؛ 404/201 تعني نفس الشيء في كل مكان
+# RPC -> عقد داخلي محكم؛ تخزين ودلالات HTTP متنازل عنها
+# GraphQL -> شكل عميل دقيق؛ تفويض حقول + كلفة استعلام ينتقلان جانب خادم`,
         },
         table: {
           title: {
@@ -376,19 +376,19 @@ POST /graphql
         },
         solution: {
           language: "http",
-          code: `# Diagnosis: all-POST verb paths break the uniform interface.
-# Lost: safe/cacheable reads, guessable semantics, intermediary help.
-# Session memory (if any) would also break statelessness.
+          code: `# تشخيص: مسارات أفعال كلها POST تكسر الواجهة الموحدة.
+# مفقود: قراءات آمنة/قابلة تخزين، دلالات قابلة تخمين، مساعدة وسطاء.
+# ذاكرة جلسة (إن وجدت) كانت ستكسر عدم الحالة أيضًا.
 
-# Redesign around resources:
-GET    /api/v1/courses                      # safe, cacheable list
-POST   /api/v1/courses                      # create -> 201 + Location
-POST   /api/v1/courses/{slug}/enrollments   # enrollment is a resource
-DELETE /api/v1/enrollments/{id}             # cancel = delete enrollment
-# Alternative when history must persist:
+# أعد تصميم حول موارد:
+GET    /api/v1/courses                      # قائمة آمنة قابلة تخزين
+POST   /api/v1/courses                      # إنشاء -> 201 + Location
+POST   /api/v1/courses/{slug}/enrollments   # تسجيل مورد
+DELETE /api/v1/enrollments/{id}             # إلغاء = حذف تسجيل
+# بديل حين سجل يجب أن يستمر:
 PATCH  /api/v1/enrollments/{id}             # {"status": "cancelled"}
 
-# Every request carries Authorization + full context: stateless.`,
+# كل طلب يحمل Authorization + سياق كامل: بلا حالة.`,
           explanation: {
             ar: "الأفعال الأربعة اختزلت في موردين — الدورات والتسجيلات — ومناهج موحدة تستعيد الأمان والتخزين المؤقت وقابلية التخمين، مع بديل انتقال حالة حين يجب حفظ التاريخ.",
             en: "The four verbs reduce to two resources—courses and enrollments—and uniform methods restoring safety, caching, and guessability, with a state-transition alternative when history must persist.",
@@ -524,8 +524,8 @@ console.log(isSelfComplete(parseRequest(
     ],
     playgroundMode: "readonly",
     code: `// rest-http-semantics-foundations-demo.js
-// Build, parse, and audit HTTP messages against REST constraints.
-// Framework-agnostic: plain Node.js, no dependencies.
+// ابنِ وحلّل ودقّق رسائل HTTP مقابل قيود REST.
+// لا يعتمد إطارًا: Node.js عادي، بلا اعتماديات.
 
 function buildRequest(method, path, headers, body) {
   const lines = [method + " " + path + " HTTP/1.1"];
@@ -759,28 +759,28 @@ console.log("parsed body:", JSON.parse(parsed.body));`,
           ],
           en: [
             "Start from domain sentences: 'a learner enrolls in a course, completes lessons, passes quizzes, and earns a certificate.' Candidate resource nouns: learner, course, lesson, quiz, certificate—and notice the verb 'enrolls' hides a resource, the **enrollment**, with status, dates, and completion degree, while 'completes' hides **progress** that may deserve its own resource. The rule: every concept with identity, lifecycle, and state changing over time is a resource candidate; every verb producing later-queryable state is a hidden-resource candidate. Conversely, simple values without identity—course level, lesson language—stay fields in their resource's representation, unless they grow a lifecycle of their own.",
-            "Then test each candidate with craft questions: will clients link to it directly? Does it have different permissions from its parent? Does it change at a different rate? Does it need history and audit? One strong yes justifies an independent resource with a flat path; the rest stays a field or nested collection. This exercise before any code prevents the twin errors: a giant API with one resource carrying everything in a huge representation, and a fragmented API with a resource per field forcing dozens of requests to assemble one screen. The result is a short domain-language resource list fit to ground an OpenAPI contract and a full team review before implementation.",
+            "Then test each candidate with craft questions: will clients link to it directly? Does it have different permissions from its parent? Does it change at a different rate? Does it need history and audit? One strong yes justifies an independent resource with a flat path; the rest stays a field or مجموعة متداخلة. This exercise before any code prevents the twin errors: a giant API with one resource carrying everything in a huge representation, and a fragmented API with a resource per field forcing dozens of requests to assemble one screen. The result is a short domain-language resource list fit to ground an OpenAPI contract and a full team review before implementation.",
           ],
         },
         code: {
           language: "http",
-          snippet: `# Domain sentence -> resources (nouns + hidden resources)
-# "A learner enrolls in a course, completes lessons, earns a certificate"
+          snippet: `# جملة مجال -> موارد (أسماء + موارد مخفية)
+# "متعلم يسجل في كورس، يكمل دروسًا، يكسب شهادة"
 
 GET    /api/v1/courses                      # collection
-GET    /api/v1/courses/django-basics        # item by readable slug
-GET    /api/v1/courses/django-basics/lessons  # nested collection
-GET    /api/v1/lessons/4821                 # flat item path
-POST   /api/v1/courses/django-basics/enrollments  # hidden resource
-GET    /api/v1/enrollments/9182             # enrollment has own life
-GET    /api/v1/learners/me/progress         # progress as a resource
-GET    /api/v1/certificates/7f3a-91bc       # unguessable id, private`,
+GET    /api/v1/courses/django-basics        # عنصر بـslug مقروء
+GET    /api/v1/courses/django-basics/lessons  # مجموعة متداخلة
+GET    /api/v1/lessons/4821                 # مسار عنصر مسطح
+POST   /api/v1/courses/django-basics/enrollments  # مورد مخفي
+GET    /api/v1/enrollments/9182             # تسجيل له حياة خاصة
+GET    /api/v1/learners/me/progress         # تقدم كمورد
+GET    /api/v1/certificates/7f3a-91bc       # معرّف غير قابل تخمين، خاص`,
           explanation: {
             ar: "أسماء المجال والأفعال المنتجة لحالة تتحول إلى موارد بمسارات جمع متسقة، والتسجيل والتقدم موارد مستقلة لا مجرد أفعال عابرة.",
             en: "Domain nouns and state-producing verbs become resources with consistent plural paths; enrollment and progress are independent resources, not passing verbs.",
           },
-          expectedOutput: `# Every path is guessable from the first one:
-# plural nouns, no verbs, identity in path, context by nesting`,
+          expectedOutput: `# كل مسار قابل تخمين من الأول:
+# أسماء جمع، بلا أفعال، هوية في مسار، سياق بتداخل`,
         },
         callout: {
           kind: "tip",
@@ -805,13 +805,13 @@ GET    /api/v1/certificates/7f3a-91bc       # unguessable id, private`,
             "انتبه أيضًا لدلالة الغياب في المسارات المتداخلة: `GET /courses/nope/lessons` — هل الدورة غائبة أم قائمة دروسها فارغة؟ الرد الصحيح `404` لأن مورد السياق نفسه غير موجود، بينما دورة موجودة بلا دروس تعيد `200` وقائمة فارغة. هذا التمييز يبدو صغيرًا لكن العملاء يبنون عليه منطق واجهات كاملًا. وكل مستوى تداخل إضافي يضيف فحص وجود وصلاحيات لكل أب في السلسلة؛ فإذا لم يكن الأب جزءًا حقيقيًا من هوية الابن وصلاحياته، فالتداخل كلفة بلا مكسب. القاعدة المختصرة: تداخل لمستوى واحد غالبًا، ومستويين نادرًا، وأكثر من ذلك علامة إعادة تصميم.",
           ],
           en: [
-            "Good nesting expresses **containment and creation context**: listing a course's lessons and creating a lesson inside it naturally belong under the course. It spoils when it becomes a mandatory ownership chain for reaching an item of known identity; a client knowing a lesson id should not need its course and unit to fetch it, nor should links break if the lesson moves between units. The answer is two layers: a nested collection for listing and creating in parent context, and a flat path for the item itself for read, update, and delete, with a reference field in the representation linking it to its current parent. You get comfortable context without imprisoning identity inside the hierarchy.",
+            "Good nesting expresses **containment and creation context**: listing a course's lessons and creating a lesson inside it naturally belong under the course. It spoils when it becomes a mandatory ownership chain for reaching an item of known identity; a client knowing a lesson id should not need its course and unit to fetch it, nor should links break if the lesson moves between units. The answer is two layers: a مجموعة متداخلة for listing and creating in parent context, and a flat path for the item itself for read, update, and delete, with a reference field in the representation linking it to its current parent. You get comfortable context without imprisoning identity inside the hierarchy.",
             "Mind absence semantics in nested paths too: `GET /courses/nope/lessons`—is the course missing or its lesson list empty? The correct reply is 404 because the context resource itself does not exist, while an existing course with no lessons returns 200 and an empty list. This distinction looks small but clients build whole interface logic on it. Each extra nesting level also adds existence and permission checks for every ancestor; if the parent is not truly part of the child's identity and permissions, nesting is cost without gain. The short rule: one level usually, two rarely, more than that is a redesign signal.",
           ],
         },
         code: {
           language: "javascript",
-          snippet: `// A tiny router showing nested collection + flat item design.
+          snippet: `// موجه صغير يعرض تصميم مجموعة متداخلة + عنصر مسطح.
 const routes = [
   { method: "GET", pattern: "/courses/:slug/lessons",
     handler: (p) => "lessons of " + p.slug },
@@ -846,7 +846,7 @@ console.log(match("DELETE", "/lessons/4821"));
 console.log(match("GET", "/courses/a/units/b/lessons/c"));`,
           explanation: {
             ar: "موجّه مصغر يجسد الطبقتين: مجموعة متداخلة لسياق الأب، ومسار مسطح للعنصر بهويته وحدها، ورفض للسلاسل العميقة.",
-            en: "A miniature router embodying the two layers: nested collection for parent context, flat path for the item by its identity alone, and refusal of deep chains.",
+            en: "A miniature router embodying the two layers: مجموعة متداخلة for parent context, flat path for the item by its identity alone, and refusal of deep chains.",
           },
           expectedOutput: `lessons of django-basics
 lesson 4821 (flat, no ancestors needed)
@@ -882,7 +882,7 @@ delete lesson 4821
         },
         code: {
           language: "javascript",
-          snippet: `// Slug generation with collision handling + path/query split demo.
+          snippet: `// توليد slug بمعالجة تصادم + عرض تقسيم مسار/استعلام.
 function slugify(title) {
   return title
     .toLowerCase()
@@ -905,7 +905,7 @@ const taken = new Set(["django-basics", "django-basics-2"]);
 console.log(uniqueSlug("Django Basics!", taken));
 console.log(uniqueSlug("REST & OpenAPI: Design First", taken));
 
-// Path = identity, query = subset/view selection.
+// مسار = هوية، استعلام = اختيار مجموعة فرعية/عرض.
 function describe(url) {
   const u = new URL(url, "https://api.sanad-academy.example");
   const query = Object.fromEntries(u.searchParams.entries());
@@ -1045,7 +1045,7 @@ rest-openapi-design-first
         },
         body: {
           ar: "سلسلة آباء طويلة للوصول إلى عنصر معروف تجعل الروابط هشة أمام نقل العناصر وتضاعف فحوص الوجود والصلاحيات. مجموعة متداخلة لسياق الأب ومسار مسطح للعنصر نفسه هو التوازن العملي المجرّب.",
-          en: "A long ancestor chain to reach a known item makes links fragile against item moves and multiplies existence and permission checks. A nested collection for parent context plus a flat path for the item is the proven practical balance.",
+          en: "A long ancestor chain to reach a known item makes links fragile against item moves and multiplies existence and permission checks. A مجموعة متداخلة for parent context plus a flat path for the item is the proven practical balance.",
         },
       },
       {
@@ -1068,7 +1068,7 @@ rest-openapi-design-first
         },
         prompt: {
           ar: "من الجمل: «المدرّب ينشر دورة فيها وحدات ودروس، المتعلم يسجّل ويتقدم ويجتاز اختبارات، الإدارة تصدر شهادات وتراجع بلاغات». استخرج الموارد والموارد المختبئة وصمّم مساراتها مع قرار معرّف وتداخل لكل مورد.",
-          en: "From the sentences: 'an instructor publishes a course with units and lessons, a learner enrolls, progresses, and passes quizzes, administration issues certificates and reviews reports'—extract resources and hidden resources and design their paths with an identifier and nesting decision per resource.",
+          en: "From the sentences: 'an instructor publishes a course with units and lessons, a learner enrolls, progresses, and passes quizzes, administration issues certificates and reviews reports'—extract resources and مورد مخفيs and design their paths with an identifier and nesting decision per resource.",
         },
         requirements: {
           ar: [
@@ -1078,7 +1078,7 @@ rest-openapi-design-first
             "تصفية وترتيب في الاستعلام لا في المسار، مع مثالين.",
           ],
           en: [
-            "A domain-language resource list distinguishing hidden resources behind verbs.",
+            "A domain-language resource list distinguishing مورد مخفيs behind verbs.",
             "Plural verb-free paths with nesting depth at most two justified levels.",
             "An identifier decision per resource by publicity and sensitivity.",
             "Filtering and sorting in query, not path, with two examples.",
@@ -1090,18 +1090,18 @@ rest-openapi-design-first
         },
         solution: {
           language: "http",
-          code: `# Resources: courses, units, lessons, enrollments (hidden),
-# progress (hidden), quiz-attempts (hidden), certificates, reports
+          code: `# موارد: كورسات، وحدات، دروس، تسجيلات (مخفية)،
+# تقدم (مخفي)، محاولات اختبار (مخفية)، شهادات، تقارير
 GET    /api/v1/courses?level=beginner&sort=-created_at
-GET    /api/v1/courses/{slug}                 # public slug, frozen
-GET    /api/v1/courses/{slug}/lessons         # nested collection
-GET    /api/v1/lessons/{id}                   # flat item
-POST   /api/v1/courses/{slug}/enrollments     # hidden resource
+GET    /api/v1/courses/{slug}                 # slug عام، مجمّد
+GET    /api/v1/courses/{slug}/lessons         # مجموعة متداخلة
+GET    /api/v1/lessons/{id}                   # عنصر مسطح
+POST   /api/v1/courses/{slug}/enrollments     # مورد مخفي
 GET    /api/v1/enrollments/{unguessable-id}   # private
-GET    /api/v1/learners/me/progress           # hidden resource
-POST   /api/v1/lessons/{id}/quiz-attempts     # hidden resource
-GET    /api/v1/certificates/{unguessable-id}  # private, shareable link
-GET    /api/v1/reports?status=open            # admin filtering in query`,
+GET    /api/v1/learners/me/progress           # مورد مخفي
+POST   /api/v1/lessons/{id}/quiz-attempts     # مورد مخفي
+GET    /api/v1/certificates/{unguessable-id}  # خاص، رابط قابل مشاركة
+GET    /api/v1/reports?status=open            # ترشيح إدارة في استعلام`,
           explanation: {
             ar: "الأفعال المنتجة لحالة أصبحت موارد مستقلة، والتداخل مستوى واحد لسياق الإنشاء والعرض، والمعرّفات بحسب العمومية والحساسية، والتصفية في الاستعلام.",
             en: "State-producing verbs became independent resources, nesting is one level for creation/listing context, identifiers follow publicity and sensitivity, and filtering lives in the query.",
@@ -1233,8 +1233,8 @@ for (const path of paths) {
     ],
     playgroundMode: "readonly",
     code: `// rest-resources-uri-design-demo.js
-// Slug generation, route matching, and path-convention linting.
-// Framework-agnostic: plain Node.js, no dependencies.
+// توليد slug ومطابقة مسار وتدقيق اتفاق مسار.
+// لا يعتمد إطارًا: Node.js عادي، بلا اعتماديات.
 
 function slugify(title) {
   return title
@@ -1312,7 +1312,7 @@ console.log(splitPathQuery(
         optionsEn: [
           "Add a fourth nesting level for the semester",
           "Replace ids with full course and unit names",
-          "A flat `/lessons/{id}` path for the item, with a nested collection for listing and creating course lessons",
+          "A flat `/lessons/{id}` path for the item, with a مجموعة متداخلة for listing and creating course lessons",
           "Make everything POST with the chain passed in the body",
         ],
         answer: 2,
@@ -1458,7 +1458,7 @@ console.log(splitPathQuery(
         },
         code: {
           language: "javascript",
-          snippet: `// Method properties drive automatic retry decisions.
+          snippet: `// خصائص دالة تقود قرارات إعادة محاولة تلقائية.
 const METHODS = {
   GET:     { safe: true,  idempotent: true },
   HEAD:    { safe: true,  idempotent: true },
@@ -1466,7 +1466,7 @@ const METHODS = {
   PUT:     { safe: false, idempotent: true },
   DELETE:  { safe: false, idempotent: true },
   POST:    { safe: false, idempotent: false },
-  PATCH:   { safe: false, idempotent: false }, // unless designed so
+  PATCH:   { safe: false, idempotent: false }, // ما لم تُصمم هكذا
 };
 
 function retryAdvice(method, hasIdempotencyKey) {
@@ -1539,18 +1539,18 @@ Content-Type: application/json; charset=utf-8
 
 {"id": 9182, "course_slug": "django-basics", "status": "active"}
 
-# Long operation: accepted, poll the job resource
+# عملية طويلة: مقبولة، استعلم مورد مهمة
 HTTP/1.1 202 Accepted
 Location: /api/v1/jobs/certificates-batch-55
 
-# Deletion: success, deliberately no body
+# حذف: نجاح، بلا جسم بقصد
 HTTP/1.1 204 No Content`,
           explanation: {
             ar: "ثلاثة نجاحات متميزة دلاليًا: إنشاء بمسار معلن، قبول مؤجل برابط متابعة، ونجاح صامت بلا جسم؛ كل منها يقود تصرف العميل التالي آليًا.",
             en: "Three semantically distinct successes: creation with declared path, deferred acceptance with a follow-up link, and silent success without a body; each drives the client's next action automatically.",
           },
-          expectedOutput: `# Client logic: follow Location on 201, poll job on 202,
-# expect no body on 204. No prose reading required.`,
+          expectedOutput: `# منطق عميل: اتبع Location على 201، استعلم مهمة على 202،
+# توقع لا جسم على 204. بلا قراءة نثر لازمة.`,
         },
         callout: {
           kind: "tip",
@@ -1581,7 +1581,7 @@ HTTP/1.1 204 No Content`,
         },
         code: {
           language: "javascript",
-          snippet: `// A status-code decision function encoding the question order.
+          snippet: `// دالة قرار أكواد حالة ترمّز ترتيب أسئلة.
 function decideStatus(ctx) {
   if (!ctx.parseable) return [400, "malformed request"];
   if (!ctx.authenticated) return [401, "identity missing/invalid"];
@@ -1811,14 +1811,14 @@ Content-Type: application/json
 
 # Outcomes:
 # 201 Created        + Location: /api/v1/enrollments/9182
-# 400 Bad Request    malformed JSON body
-# 401 Unauthorized   + WWW-Authenticate: Bearer (expired token)
-# 403 Forbidden      learner barred from enrolling others
-# 404 Not Found      course slug does not exist
-# 409 Conflict       already enrolled, or seats full
-# 422 Unprocessable  learner_id missing/not an integer
-# Retry safety: same Idempotency-Key returns the first 201
-# instead of creating a duplicate enrollment.`,
+# 400 Bad Request جسم JSON مشوّه
+# 401 Unauthorized + WWW-Authenticate: Bearer (رمز منتهٍ)
+# 403 Forbidden متعلم ممنوع من تسجيل آخرين
+# 404 Not Found slug كورس غير موجود
+# 409 Conflict مسجل أصلًا، أو مقاعد ممتلئة
+# 422 Unprocessable learner_id مفقود/ليس عددًا صحيحًا
+# أمان إعادة: نفس Idempotency-Key يعيد أول 201
+# بدل إنشاء تسجيل مكرر.`,
           explanation: {
             ar: "كل نتيجة برمزها الدقيق وترويستها المرافقة، ومفتاح عدم التكرار يجعل إعادة محاولة `POST` آمنة الأثر رغم أن المنهج وحده لا يضمن ذلك.",
             en: "Every outcome with its precise code and companion header, and the idempotency key makes POST retry effect-safe although the method alone does not guarantee it.",
@@ -1957,8 +1957,8 @@ console.log("store size:", store.size);`,
     ],
     playgroundMode: "readonly",
     code: `// rest-methods-status-codes-demo.js
-// Method properties, retry advice, and status decision logic.
-// Framework-agnostic: plain Node.js, no dependencies.
+// خصائص دالة ونصيحة إعادة ومنطق قرار حالة.
+// لا يعتمد إطارًا: Node.js عادي، بلا اعتماديات.
 
 const METHODS = {
   GET:     { safe: true,  idempotent: true },
@@ -2184,7 +2184,7 @@ for (const [name, patch] of scenarios) {
         },
         code: {
           language: "javascript",
-          snippet: `// Content negotiation: parse Accept, choose best available type.
+          snippet: `// تفاوض محتوى: حلّل Accept، اختر أفضل نوع متاح.
 function parseAccept(header) {
   return header.split(",").map((part) => {
     const pieces = part.trim().split(";");
@@ -2285,14 +2285,14 @@ Vary: Accept, Accept-Language, Accept-Encoding
 Cache-Control: private, max-age=60
 ETag: "course-django-basics-ar-v42"
 
-# Same resource, English representation chosen by negotiation:
-# Accept-Language: en  ->  Content-Language: en, different ETag`,
+# نفس مورد، تمثيل إنجليزي مختار بتفاوض:
+# Accept-Language: en -> Content-Language: en، ETag مختلف`,
           explanation: {
             ar: "مورد واحد وتمثيل عربي مختار بالتفاوض مع إعلان اللغة والترميز والضغط و`Vary` كاملة، وبصمة خاصة بهذا التمثيل.",
             en: "One resource and an Arabic representation chosen by negotiation, with language, charset, and compression declared, complete `Vary`, and a fingerprint specific to this representation.",
           },
-          expectedOutput: `# Intermediaries key cached copies by Accept + language + encoding;
-# an English request never receives the Arabic cached body.`,
+          expectedOutput: `# وسطاء يفتحون نسخًا مخزنة بـAccept + لغة + ترميز؛
+# طلب إنجليزي أبدًا يستقبل جسمًا عربيًا مخزنًا.`,
         },
         callout: {
           kind: "note",
@@ -2323,7 +2323,7 @@ ETag: "course-django-basics-ar-v42"
         },
         code: {
           language: "javascript",
-          snippet: `// Conditional requests: revalidation (304) and guarded writes (412).
+          snippet: `// طلبات شرطية: إعادة تحقق (304) وكتابات محروسة (412).
 function fingerprint(body) {
   let hash = 0;
   for (const ch of JSON.stringify(body)) {
@@ -2561,12 +2561,12 @@ Vary: Accept, Accept-Language
 ETag: "progress-learner7-json-ar-v9"
 Cache-Control: private, max-age=60
 
-# Download variant: Accept: text/csv + Accept-Language: ar
+# متغير تنزيل: Accept: text/csv + Accept-Language: ar
 # -> Content-Type: text/csv; charset=utf-8
 # -> Content-Disposition: attachment; filename="progress.csv"
 # -> ETag: "progress-learner7-csv-ar-v9"
-# No acceptable type  -> 406 + {"available": [...]}
-# Bad incoming body type on POST variant -> 415`,
+# لا نوع مقبول -> 406 + {"available": [...]}
+# نوع جسم وارد سيئ على متغير POST -> 415`,
           explanation: {
             ar: "أربعة تمثيلات مميزة البصمات يختار بينها تفاوض حتمي، مع إعلان واقع و`Vary` وردود رفض دقيقة بدل صيغ مفاجئة.",
             en: "Four distinctly fingerprinted representations chosen by deterministic negotiation, with reality declaration, `Vary`, and precise refusal responses instead of surprise formats.",
@@ -2700,8 +2700,8 @@ console.log(negotiateLanguage(null, langs, "ar"));`,
     ],
     playgroundMode: "readonly",
     code: `// rest-headers-content-negotiation-demo.js
-// Media-type + language negotiation and conditional requests.
-// Framework-agnostic: plain Node.js, no dependencies.
+// تفاوض نوع وسائط + لغة وطلبات شرطية.
+// لا يعتمد إطارًا: Node.js عادي، بلا اعتماديات.
 
 function parseWeighted(header) {
   return header.split(",").map((part, index) => {

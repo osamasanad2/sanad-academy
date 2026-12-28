@@ -65,28 +65,28 @@ export const nodejsUnit3Part2Lessons: CourseLesson[] = [
         },
         code: {
           language: "typescript",
-          snippet: `// checksum-worker.mjs — runs inside the worker thread
+          snippet: `// checksum-worker.mjs — يعمل داخل خيط عامل
 import { parentPort, workerData } from "node:worker_threads";
 
 if (!parentPort) throw new Error("checksum-worker must run as a worker thread");
 
-// Shared progress counter created by the main thread and passed via workerData.
+// عدّاد تقدم مشترك أنشأه خيط رئيسي ومرر عبر workerData.
 const completed = new Int32Array(workerData.sharedCounter);
 
 parentPort.on("message", ({ id, buffer }: { id: number; buffer: ArrayBuffer }) => {
-  // \`buffer\` was transferred, not copied: this thread now owns it exclusively.
+  // buffer نُقل، لا نُسخ: هذا خيط الآن يملكه حصريًا.
   const bytes = new Uint8Array(buffer);
   let checksum = 0;
   for (let round = 0; round < 2000; round += 1) {
     for (const byte of bytes) {
-      checksum = (checksum * 31 + byte) >>> 0; // deliberately CPU-bound
+      checksum = (checksum * 31 + byte) >>> 0; // مقيد CPU بقصد
     }
   }
-  Atomics.add(completed, 0, 1); // atomic increment, safe across threads
+  Atomics.add(completed, 0, 1); // زيادة ذرّية، آمنة عبر خيوط
   parentPort.postMessage({ id, checksum, byteLength: bytes.byteLength });
 });
 
-// ---- main thread (server.ts) ----
+// ---- خيط رئيسي (server.ts) ----
 import { Worker } from "node:worker_threads";
 
 const sharedCounter = new SharedArrayBuffer(Int32Array.BYTES_PER_ELEMENT);
@@ -102,8 +102,8 @@ worker.on("exit", (code) => {
 const payload = new ArrayBuffer(64 * 1024);
 new Uint8Array(payload).fill(7);
 
-// transferList: zero-copy handoff. After this call payload.byteLength === 0
-// in the main thread, because ownership moved to the worker.
+// transferList: تسليم صفر نسخ. بعد هذا استدعاء payload.byteLength === 0
+// في خيط رئيسي، لأن ملكية انتقلت لعامل.
 worker.postMessage({ id: 1, buffer: payload }, [payload]);
 console.log("after transfer, main-thread byteLength:", payload.byteLength);
 
@@ -207,14 +207,14 @@ completed tasks: 1`,
         },
         code: {
           language: "typescript",
-          snippet: `// worker-pool.ts — bounded pool with backpressure and crash recovery
+          snippet: `// worker-pool.ts — تجمع محدود بضغط خلفي واستعادة انهيار
 import { Worker } from "node:worker_threads";
 import { availableParallelism } from "node:os";
 
 export class PoolSaturatedError extends Error {
   constructor() {
     super("Worker pool queue is full");
-    this.name = "PoolSaturatedError"; // map to HTTP 503 + Retry-After upstream
+    this.name = "PoolSaturatedError"; // عيّن لـHTTP 503 + Retry-After أعلى
   }
 }
 
@@ -234,7 +234,7 @@ export class ChecksumPool {
   constructor(
     private readonly workerUrl: URL,
     private readonly maxQueue = 64,
-    size = Math.max(1, availableParallelism() - 1), // leave a core for I/O
+    size = Math.max(1, availableParallelism() - 1), // اترك نواة لإدخال/إخراج
   ) {
     for (let i = 0; i < size; i += 1) this.spawn();
   }
@@ -255,8 +255,8 @@ export class ChecksumPool {
   }
 
   private replaceWorker(dead: Worker, err: Error): void {
-    // Reject only the task that was running on the dead worker, then respawn
-    // so pool capacity is restored instead of silently shrinking.
+    // ارفض مهمة كانت تعمل على عامل ميت فقط، ثم أعد توليد
+    // فتُستعاد سعة تجمع بدل انكماش صامت.
     for (const [id, task] of this.pending) {
       task.reject(err);
       this.pending.delete(id);
@@ -286,7 +286,7 @@ export class ChecksumPool {
       } else if (this.queue.length < this.maxQueue) {
         this.queue.push(task);
       } else {
-        reject(new PoolSaturatedError()); // shed load, do not grow memory
+        reject(new PoolSaturatedError()); // أسقط حملًا، لا تنمِ ذاكرة
       }
     });
   }
@@ -332,7 +332,7 @@ worker crash -> its task rejects, a replacement worker is spawned`,
         },
         code: {
           language: "typescript",
-          snippet: `// cluster-server.ts — primary supervises, workers serve HTTP
+          snippet: `// cluster-server.ts — أساسي يشرف، عمال يقدمون HTTP
 import cluster from "node:cluster";
 import { availableParallelism } from "node:os";
 import { createServer } from "node:http";
@@ -350,8 +350,8 @@ if (cluster.isPrimary) {
     console.error(
       \`[primary] worker \${worker.process.pid} died (code=\${code} signal=\${signal})\`,
     );
-    // Restart crashed workers, but cap restarts to avoid a crash loop
-    // burning CPU when the bug is deterministic (e.g. bad config).
+    // أعد تشغيل عمال منهارين، لكن حدد إعادات لتجنب حلقة انهيار
+    // تحرق CPU حين خطأ حتمي (مثل إعدادات سيئة).
     const now = Date.now();
     recentRestarts = recentRestarts.filter((t) => now - t < 60_000);
     if (recentRestarts.length < 10) {
@@ -362,14 +362,14 @@ if (cluster.isPrimary) {
     }
   });
 } else {
-  // Stateless handler: sessions/cache live in Redis, data in PostgreSQL,
-  // so any worker (or replica) can serve any request.
+  // معالج بلا حالة: جلسات/ذاكرة تعيش في Redis، بيانات في PostgreSQL،
+  // فأي عامل (أو نسخة) يستطيع خدمة أي طلب.
   const server = createServer((req, res) => {
     res.writeHead(200, { "content-type": "application/json" });
     res.end(JSON.stringify({ ok: true, pid: process.pid, path: req.url }));
   });
 
-  // All workers listen on the SAME port; the OS balances connections.
+  // كل عمال يستمعون نفس منفذ؛ نظام تشغيل يوازن اتصالات.
   server.listen(port, () => {
     console.log(\`[worker \${process.pid}] listening on :\${port} (shared)\`);
   });
@@ -475,7 +475,7 @@ export async function checksumInWorker(buffer: ArrayBuffer): Promise<number> {
       worker.once("exit", (code) => {
         if (code !== 0) reject(new Error(\`worker exited with code \${code}\`));
       });
-      // transferList moves ownership: no copy of the bytes is made.
+      // transferList ينقل ملكية: لا نسخ بايتات يصنع.
       worker.postMessage({ id: 1, buffer }, [buffer]);
     });
     return checksum;
@@ -484,7 +484,7 @@ export async function checksumInWorker(buffer: ArrayBuffer): Promise<number> {
   }
 }
 
-// Usage / verification:
+// استخدام / تحقق:
 const payload = new ArrayBuffer(1024 * 1024);
 new Uint8Array(payload).fill(3);
 const pending = checksumInWorker(payload);
@@ -524,8 +524,8 @@ console.log("checksum:", await pending);`,
         solution: {
           language: "typescript",
           code: `export interface ScalingMetrics {
-  appCpuPercent: number;      // per-replica CPU at peak
-  dbCpuPercent: number;       // PostgreSQL CPU at peak
+  appCpuPercent: number;      // CPU لكل نسخة عند ذروة
+  dbCpuPercent: number;       // CPU PostgreSQL عند ذروة
   dbConnectionsUsed: number;
   dbConnectionsLimit: number;
   p95LatencyMs: number;
@@ -535,8 +535,8 @@ console.log("checksum:", await pending);`,
 export function diagnoseScaling(m: ScalingMetrics): string {
   const dbConnRatio = m.dbConnectionsUsed / m.dbConnectionsLimit;
 
-  // 1) Deepest bottleneck first: a saturated database gets WORSE with
-  //    more app replicas (more pools, more queries, more contention).
+  // 1) أعمق عنق زجاجة أولًا: قاعدة مشبعة تسوء بـ
+  //    نسخ تطبيق أكثر (تجمعات أكثر، استعلامات أكثر، تنافس أكثر).
   if (m.dbCpuPercent > 85 || dbConnRatio > 0.9) {
     return [
       "FIX_DATABASE_FIRST:",
@@ -546,15 +546,15 @@ export function diagnoseScaling(m: ScalingMetrics): string {
     ].join(" ");
   }
 
-  // 2) App CPU saturated while the database has headroom:
-  //    horizontal scaling (or cluster workers per machine) will help.
+  // 2) CPU تطبيق مشبع بينما قاعدة لها فسحة:
+  //    توسع أفقي (أو عمال عنقود لكل آلة) سيساعد.
   if (m.appCpuPercent > 80) {
     return "SCALE_APP: add stateless replicas behind the load balancer " +
       "or cluster workers per machine; re-check DB headroom after.";
   }
 
-  // 3) Nothing is saturated but latency tripled: the time is spent
-  //    WAITING (slow downstream I/O) or BLOCKED (event-loop stalls).
+  // 3) لا شيء مشبع لكن كمون تضاعف ثلاثًا: زمن يُقضى
+  //    انتظارًا (إدخال/إخراج أسفل بطيء) أو محظورًا (توقفات حلقة حدث).
   if (m.p95LatencyMs > m.baselineP95Ms * 3) {
     return "INVESTIGATE_WAITING: profile event-loop lag and downstream " +
       "latency (DB query time, Redis, third-party APIs) before scaling.";
@@ -563,13 +563,13 @@ export function diagnoseScaling(m: ScalingMetrics): string {
   return "HEALTHY: no scaling action justified by current metrics.";
 }
 
-// The scenario from the prompt:
+// سيناريو من برومبت:
 console.log(diagnoseScaling({
   appCpuPercent: 35, dbCpuPercent: 96,
   dbConnectionsUsed: 190, dbConnectionsLimit: 200,
   p95LatencyMs: 900, baselineP95Ms: 120,
 }));
-// -> FIX_DATABASE_FIRST: ... (adding replicas would worsen contention)`,
+// -> FIX_DATABASE_FIRST: ... (إضافة نسخ كانت ستسوء تنافسًا)`,
           explanation: {
             ar: "فحصنا قاعدة البيانات أولًا لأنها عنق الزجاجة الأعمق: معالجها عند 96% واتصالاتها شبه ممتلئة، فإضافة نسخ تطبيق ستضيف تجمّعات اتصالات واستعلامات فوقها وتزيد الازدحام. لا يصبح التوسّع التطبيقي قرارًا صحيحًا إلا عندما يتشبع معالج التطبيق مع بقاء هامش مريح في قاعدة البيانات.",
             en: "The database is checked first because it is the deepest bottleneck: at 96% CPU with connections nearly exhausted, extra app replicas would add pools and queries on top and worsen contention. App scaling becomes correct only when app CPU saturates while the database still has comfortable headroom.",
@@ -630,25 +630,25 @@ console.log(diagnoseScaling({
     ],
     playgroundMode: "readonly",
     code: `// worker-pool-demo.mjs (Node.js 22 LTS ESM)
-// Bounded worker pool: CPU-bound checksum tasks run off the main thread.
-// In production the worker code lives in its own file loaded via
+// تجمع عامل محدود: مهام مجموع اختباري مقيدة CPU تعمل بعيدًا عن خيط رئيسي.
+// في إنتاج كود عامل يعيش في ملفه محمّلًا عبر
 // new Worker(new URL("./checksum-worker.mjs", import.meta.url));
-// { eval: true } keeps this demo self-contained in a single file.
+// { eval: true } يبقي هذا عرض مكتملًا ذاتيًا في ملف واحد.
 import { Worker } from "node:worker_threads";
 import { availableParallelism } from "node:os";
 
 const workerSource = \`
 const { parentPort, workerData } = require("node:worker_threads");
-// Shared counter incremented atomically by every worker (demo of Atomics).
+// عدّاد مشترك يزاد ذرّيًا بكل عامل (عرض Atomics).
 const counter = new Int32Array(workerData.sharedCounter);
 
 parentPort.on("message", ({ id, buffer }) => {
-  // The ArrayBuffer was transferred (zero-copy); this worker now owns it.
+  // ArrayBuffer نُقل (صفر نسخ)؛ هذا عامل الآن يملكه.
   const bytes = new Uint8Array(buffer);
   let checksum = 0;
   for (let round = 0; round < 2000; round += 1) {
     for (const byte of bytes) {
-      checksum = (checksum * 31 + byte) >>> 0; // CPU-bound busy work
+      checksum = (checksum * 31 + byte) >>> 0; // عمل مشغول مقيد CPU
     }
   }
   Atomics.add(counter, 0, 1);
@@ -696,11 +696,11 @@ class BoundedWorkerPool {
       const worker = this.#idle.pop();
       if (worker) {
         this.#pending.set(task.id, task);
-        // transferList moves ownership of the ArrayBuffer: no copy is made,
-        // and the main thread can no longer use \`buffer\` afterwards.
+        // transferList ينقل ملكية ArrayBuffer: لا نسخ يصنع،
+        // وخيط رئيسي لم يعد يستطيع استخدام buffer بعدها.
         worker.postMessage({ id: task.id, buffer }, [buffer]);
       } else if (this.#queue.length < this.maxQueue) {
-        this.#queue.push(task); // bounded queue = backpressure, not memory growth
+        this.#queue.push(task); // قائمة محدودة = ضغط خلفي، لا نمو ذاكرة
       } else {
         reject(new Error("Pool queue full: shed load with 503 + Retry-After"));
       }
@@ -718,8 +718,8 @@ const pool = new BoundedWorkerPool(poolSize, 8, sharedCounter);
 
 console.log(\`availableParallelism=\${availableParallelism()} poolSize=\${poolSize}\`);
 
-// The event loop stays responsive while workers crunch: this timer fires
-// on time even though 6 CPU-bound tasks are running in parallel.
+// حلقة حدث تبقى مستجيبة بينما عمال يطحنون: هذا مؤقت ينطلق
+// في وقت رغم 6 مهام مقيدة CPU تعمل متوازيًا.
 const startedAt = Date.now();
 setTimeout(() => {
   console.log(\`main thread timer fired after \${Date.now() - startedAt}ms (not blocked)\`);
@@ -901,12 +901,12 @@ console.log("pool terminated cleanly");`,
         code: {
           language: "dockerfile",
           snippet: `# syntax=docker/dockerfile:1
-# ---- Build stage: install everything and compile TypeScript ----
+# ---- مرحلة بناء: ثبّت كل شيء وترجم TypeScript ----
 FROM node:22-slim AS build
 WORKDIR /app
 
-# Copy manifests first so the dependency layer is cached
-# unless package.json / package-lock.json actually change.
+# انسخ بيانات أولًا فطبقة اعتماديات مخزنة
+# ما لم package.json / package-lock.json يتغيران فعليًا.
 COPY package.json package-lock.json ./
 RUN npm ci
 
@@ -914,36 +914,36 @@ COPY tsconfig.json ./
 COPY src ./src
 RUN npm run build && npm prune --omit=dev
 
-# ---- Runtime stage: small, clean, non-root ----
+# ---- مرحلة تشغيل: صغيرة، نظيفة، غير جذرية ----
 FROM node:22-slim AS runtime
 ENV NODE_ENV=production
 WORKDIR /app
 
-# Only production artifacts cross into the final image:
-# no devDependencies, no TypeScript sources, no build tools.
+# آثار إنتاج فقط تعبر لصورة أخيرة:
+# لا devDependencies، لا مصادر TypeScript، لا أدوات بناء.
 COPY --from=build --chown=node:node /app/node_modules ./node_modules
 COPY --from=build --chown=node:node /app/dist ./dist
 COPY --chown=node:node package.json ./
 
-# Drop root privileges: a compromised process cannot rewrite
-# the image filesystem or act as container root.
+# أسقط امتيازات جذر: عملية مخترقة لا تستطيع إعادة كتابة
+# نظام ملفات صورة أو تصرف كجذر حاوية.
 USER node
 
 EXPOSE 3000
 
-# Liveness only: is the process itself responsive?
-# (Readiness, which also checks DB/Redis, belongs to the orchestrator.)
+# حيوية فقط: هل عملية نفسها مستجيبة؟
+# (جاهزية، تفحص قاعدة/Redis أيضًا، تخص منسقًا.)
 HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \\
   CMD node -e "fetch('http://127.0.0.1:3000/health/live').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
 
-# Exec form so Node.js is PID 1 and receives SIGTERM directly.
-# A shell wrapper would swallow the signal and break graceful shutdown.
+# شكل exec فـNode.js PID 1 ويستقبل SIGTERM مباشرة.
+# غلاف صدفة كان سيبتلع إشارة ويكسر إغلاقًا رشيقًا.
 CMD ["node", "dist/server.js"]`,
           explanation: {
             ar: "تبني المرحلة الأولى المشروع وتقلّم اعتماديات التطوير، وتنسخ مرحلة التشغيل الناتج فقط وتعمل بمستخدم `node` غير الجذري مع `NODE_ENV=production` وفحص حيوية خفيف. صيغة التنفيذ (`Exec Form`) في `CMD` تجعل Node.js العملية رقم 1 فيستلم `SIGTERM` مباشرة بدل أن يبتلعه غلاف صدفة.",
             en: "The build stage compiles the project and prunes dev dependencies; the runtime stage copies only the output, runs as the non-root `node` user with `NODE_ENV=production`, and defines a lightweight liveness healthcheck. Exec-form `CMD` makes Node.js PID 1 so it receives `SIGTERM` directly instead of a shell wrapper swallowing it.",
           },
-          expectedOutput: `# .dockerignore (companion file, prevents secret/context leaks)
+          expectedOutput: `# .dockerignore (ملف رفيق، يمنع تسرب سر/سياق)
 node_modules
 .git
 .env
@@ -985,7 +985,7 @@ docker run --rm -e PORT=3000 -e DATABASE_URL=... -e REDIS_URL=... \\
         },
         code: {
           language: "typescript",
-          snippet: `// graceful-shutdown.ts — ordered drain with a forced-exit deadline
+          snippet: `// graceful-shutdown.ts — تصريف مرتب بموعد خروج قسري
 import type { Server } from "node:http";
 
 export interface ShutdownDeps {
@@ -994,38 +994,38 @@ export interface ShutdownDeps {
   closeDbPool: () => Promise<void>;
   closeRedis: () => Promise<void>;
   inFlightCount: () => number;
-  deadlineMs?: number; // must be SHORTER than the orchestrator grace period
+  deadlineMs?: number; // يجب يكون أقصر من فترة سماح منسق
 }
 
 export function installGracefulShutdown(deps: ShutdownDeps): void {
   let shuttingDown = false;
 
   async function shutdown(signal: string): Promise<void> {
-    if (shuttingDown) return; // second signal must not restart the sequence
+    if (shuttingDown) return; // إشارة ثانية يجب لا تعيد بدء تسلسل
     shuttingDown = true;
     const deadlineMs = deps.deadlineMs ?? 25_000;
     console.log(JSON.stringify({
       event: "shutdown_started", signal, inFlight: deps.inFlightCount(),
     }));
 
-    // 1) Readiness off FIRST: load balancer stops sending new requests
-    //    while this replica still serves the ones it already has.
+    // 1) جاهزية مطفأة أولًا: موازن حمل يتوقف إرسال طلبات جديدة
+    //    بينما هذه نسخة ما زالت تخدم ما لديها أصلًا.
     deps.setReady(false);
 
-    // 2) Refuse new connections; keep existing ones until they finish.
+    // 2) ارفض اتصالات جديدة؛ احتفظ موجودة حتى تنتهي.
     const drained = new Promise<void>((resolve) =>
       deps.server.close(() => resolve()),
     );
 
-    // 3) Drop idle keep-alive sockets now AND repeatedly: a busy socket
-    //    becomes idle the moment its response ends and would otherwise
-    //    hold server.close() open until keepAliveTimeout.
+    // 3) أسقط مقابس keep-alive خاملة الآن ومتكررًا: مقبس مشغول
+    //    يصبح خاملًا لحظة انتهاء استجابته وكان سيحتفظ
+    //    server.close() مفتوحًا حتى keepAliveTimeout.
     deps.server.closeIdleConnections();
     const sweeper = setInterval(() => deps.server.closeIdleConnections(), 250);
     sweeper.unref();
 
-    // 4) Hard deadline: destroy whatever remains and exit non-zero
-    //    rather than being SIGKILLed mid-cleanup by the orchestrator.
+    // 4) موعد صلب: دمّر ما يبقى واخرج غير صفر
+    //    بدل SIGKILL منتصف تنظيف بمنسق.
     const forceTimer = setTimeout(() => {
       console.error(JSON.stringify({
         event: "shutdown_force_exit", inFlight: deps.inFlightCount(),
@@ -1039,7 +1039,7 @@ export function installGracefulShutdown(deps: ShutdownDeps): void {
     clearInterval(sweeper);
     console.log(JSON.stringify({ event: "http_drained" }));
 
-    // 5) Pools close LAST: no handler can still be using them now.
+    // 5) تجمعات تغلق أخيرًا: لا معالج يستطيع استخدامها الآن.
     await deps.closeDbPool();
     await deps.closeRedis();
     clearTimeout(forceTimer);
@@ -1057,8 +1057,8 @@ export function installGracefulShutdown(deps: ShutdownDeps): void {
           expectedOutput: `{"event":"shutdown_started","signal":"SIGTERM","inFlight":3}
 {"event":"http_drained"}
 {"event":"shutdown_complete"}
-# process exits 0; the 3 in-flight requests completed normally,
-# no new requests arrived after readiness flipped`,
+# عملية تخرج 0؛ 3 طلبات جارية أكملت عاديًا،
+# لا طلبات جديدة وصلت بعد قلب جاهزية`,
         },
         table: {
           title: {
@@ -1132,12 +1132,12 @@ export function installGracefulShutdown(deps: ShutdownDeps): void {
         },
         code: {
           language: "typescript",
-          snippet: `// health-and-fatal.ts — probe endpoints + log-then-exit fatal policy
+          snippet: `// health-and-fatal.ts — نقاط مجس + سياسة قاتلة سجّل-ثم-اخرج
 import type { IncomingMessage, Server, ServerResponse } from "node:http";
 
 export interface HealthState {
-  ready: boolean;               // flipped by graceful shutdown / startup
-  checkDependencies: () => Promise<boolean>; // DB + Redis ping, short timeout
+  ready: boolean;               // مقلوب بإغلاق رشيق / بدء
+  checkDependencies: () => Promise<boolean>; // ping قاعدة + Redis، مهلة قصيرة
 }
 
 export async function handleHealth(
@@ -1146,14 +1146,14 @@ export async function handleHealth(
   state: HealthState,
 ): Promise<boolean> {
   if (req.url === "/health/live") {
-    // Liveness: the process and its event loop are responsive.
-    // Deliberately NO dependency checks here.
+    // حيوية: عملية وحلقة حدثها مستجيبتان.
+    // بقصد لا فحوص اعتماديات هنا.
     res.writeHead(200, { "content-type": "application/json" });
     res.end(JSON.stringify({ status: "alive" }));
     return true;
   }
   if (req.url === "/health/ready") {
-    // Readiness: safe to send this replica new traffic right now?
+    // جاهزية: آمن إرسال هذه نسخة حركة جديدة الآن؟
     const depsOk = state.ready && (await state.checkDependencies());
     res.writeHead(depsOk ? 200 : 503, { "content-type": "application/json" });
     res.end(JSON.stringify({ status: depsOk ? "ready" : "not_ready" }));
@@ -1162,9 +1162,9 @@ export async function handleHealth(
   return false;
 }
 
-// Fatal policy: unknown state -> log with context, stop accepting
-// requests, exit non-zero, let the supervisor restart a clean process.
-// Never "recover and continue" after an uncaught error.
+// سياسة قاتلة: حالة مجهولة -> سجّل بسياق، توقف قبول
+// طلبات، اخرج غير صفر، دع مشرفًا يعيد تشغيل عملية نظيفة.
+// أبدًا "تعافَ وتابع" بعد خطأ غير ملتقط.
 export function installFatalHandlers(server: Server): void {
   let exiting = false;
   const fatal = (kind: string, err: unknown): void => {
@@ -1176,9 +1176,9 @@ export function installFatalHandlers(server: Server): void {
       message: err instanceof Error ? err.message : String(err),
       stack: err instanceof Error ? err.stack : undefined,
     }));
-    server.close();               // stop accepting new connections
+    server.close();               // توقف قبول اتصالات جديدة
     server.closeIdleConnections();
-    // Brief window for the log line to flush, then exit non-zero.
+    // نافذة قصيرة لسطر سجل ليفرّغ، ثم اخرج غير صفر.
     setTimeout(() => process.exit(1), 250).unref();
   };
 
@@ -1356,7 +1356,7 @@ export function loadConfig(env: NodeJS.ProcessEnv): Readonly<AppConfig> {
     problems.push("REDIS_URL must start with redis:// or rediss://");
   }
 
-  // Never echo the secret itself; report only its shape problem.
+  // أبدًا تردد سرًا نفسه؛ بلّغ مشكلة شكله فقط.
   const sessionSecret = env.SESSION_SECRET ?? "";
   if (sessionSecret.length < 32) {
     problems.push("SESSION_SECRET must be at least 32 characters");
@@ -1368,8 +1368,8 @@ export function loadConfig(env: NodeJS.ProcessEnv): Readonly<AppConfig> {
   }
 
   if (problems.length > 0) {
-    // Fail fast at startup with EVERY problem listed, so the operator
-    // fixes the environment in one pass instead of crash-looping.
+    // افشل سريعًا عند بدء بكل مشكلة مدرجة، فيصلح مشغّل
+    // بيئة في مرور واحد بدل حلقة انهيار.
     throw new Error(
       \`Invalid configuration:\\n- \${problems.join("\\n- ")}\`,
     );
@@ -1432,7 +1432,7 @@ test("graceful shutdown drains in-flight requests", async () => {
     }
     inFlight += 1;
     try {
-      await delay(300); // slow business handler
+      await delay(300); // معالج عمل بطيء
       res.writeHead(200, { "content-type": "application/json" });
       res.end(JSON.stringify({ ok: true }));
     } finally {
@@ -1447,12 +1447,12 @@ test("graceful shutdown drains in-flight requests", async () => {
   assert(address && typeof address === "object");
   const base = \`http://127.0.0.1:\${address.port}\`;
 
-  // Start a slow request and make sure it is genuinely in flight.
+  // ابدأ طلبًا بطيئًا وتأكد أنه جارٍ حقًا.
   const slowRequest = fetch(\`\${base}/api/report\`);
   await delay(50);
   assert.equal(inFlight, 1);
 
-  // Begin graceful shutdown mid-request (what SIGTERM triggers in prod).
+  // ابدأ إغلاقًا رشيقًا منتصف طلب (ما يطلقه SIGTERM في إنتاج).
   ready = false;
   const drained = new Promise<void>((resolve) =>
     server.close(() => resolve()),
@@ -1461,13 +1461,13 @@ test("graceful shutdown drains in-flight requests", async () => {
   const sweeper = setInterval(() => server.closeIdleConnections(), 50);
   sweeper.unref();
 
-  // Readiness already reports not-ready while draining.
-  // (Checked via the flag the handler reads; new connections are refused
-  // by server.close(), which is exactly the production behavior.)
+  // جاهزية تبلّغ غير جاهز أصلًا أثناء تصريف.
+  // (مفحوص عبر علم يقرأه معالج؛ اتصالات جديدة مرفوضة
+  // بـserver.close()، وهو بالضبط سلوك إنتاج.)
   assert.equal(ready, false);
 
   const response = await slowRequest;
-  assert.equal(response.status, 200); // in-flight request NOT dropped
+  assert.equal(response.status, 200); // طلب جارٍ لم يُسقط
   assert.deepEqual(await response.json(), { ok: true });
 
   await drained;
@@ -1534,20 +1534,20 @@ test("graceful shutdown drains in-flight requests", async () => {
     ],
     playgroundMode: "readonly",
     code: `// graceful-shutdown-demo.mjs (Node.js 22 LTS ESM)
-// A production-style shutdown sequence, triggered here programmatically so
-// the demo can run to completion; in production the same function is wired
-// to SIGTERM/SIGINT (see the signal handlers at the bottom).
+// تسلسل إغلاق بأسلوب إنتاج، مطلق هنا برمجيًا فـ
+// عرض يستطيع عمل إكمالًا؛ في إنتاج نفس دالة موصلة
+// بـSIGTERM/SIGINT (انظر معالجات إشارة في أسفل).
 import { createServer } from "node:http";
 import { setTimeout as delay } from "node:timers/promises";
 
 const log = (event, fields = {}) =>
   console.log(JSON.stringify({ ts: new Date().toISOString(), event, ...fields }));
 
-// Fake connection pools standing in for PostgreSQL / Redis clients.
+// تجمعات اتصال وهمية تقف مكان عملاء PostgreSQL / Redis.
 const dbPool = { async end() { log("db_pool_closed"); } };
 const redis = { async quit() { log("redis_closed"); } };
 
-let ready = true; // readiness flag: flipped to false the moment shutdown starts
+let ready = true; // علم جاهزية: مقلوب false لحظة بدء إغلاق
 let inFlight = 0;
 
 const server = createServer(async (req, res) => {
@@ -1561,7 +1561,7 @@ const server = createServer(async (req, res) => {
   }
   inFlight += 1;
   try {
-    await delay(300); // simulated slow database-backed request
+    await delay(300); // طلب مدعوم قاعدة بطيء محاكى
     res.writeHead(200, { "content-type": "application/json" });
     res.end(JSON.stringify({ ok: true, path: req.url }));
   } finally {
@@ -1571,26 +1571,26 @@ const server = createServer(async (req, res) => {
 
 let shuttingDown = false;
 async function gracefulShutdown(signal) {
-  if (shuttingDown) return; // a second SIGTERM must not restart the sequence
+  if (shuttingDown) return; // SIGTERM ثانٍ يجب لا يعيد بدء تسلسل
   shuttingDown = true;
   log("shutdown_started", { signal, inFlight });
 
-  // 1) Fail readiness first so the load balancer stops sending new traffic
-  //    while existing requests are still being served.
+  // 1) أفشل جاهزية أولًا فيتوقف موازن حمل إرسال حركة جديدة
+  //    بينما طلبات موجودة ما زالت تُخدم.
   ready = false;
 
-  // 2) Stop accepting new connections; drop idle keep-alive sockets so
-  //    server.close() is not held open by clients that are doing nothing.
+  // 2) توقف قبول اتصالات جديدة؛ أسقط مقابس keep-alive خاملة فـ
+  //    server.close() لا يحتفظ به عملاء لا يفعلون شيئًا.
   const drained = new Promise((resolve) => server.close(resolve));
   server.closeIdleConnections();
-  // Repeat it: a connection that is busy now becomes an idle keep-alive
-  // socket the moment its response finishes, and would otherwise hold
-  // server.close() open until keepAliveTimeout expires.
+  // كرره: اتصال مشغول الآن يصبح مقبس keep-alive خاملًا
+  // لحظة انتهاء استجابته، وكان سيحتفظ
+  // server.close() مفتوحًا حتى ينتهي keepAliveTimeout.
   const idleSweeper = setInterval(() => server.closeIdleConnections(), 100);
   idleSweeper.unref();
 
-  // 3) Hard deadline: if draining stalls, destroy remaining sockets and
-  //    exit non-zero instead of hanging until the orchestrator SIGKILLs us.
+  // 3) موعد صلب: إن تصريف توقف، دمّر مقابس باقية و
+  //    اخرج غير صفر بدل تعليق حتى SIGKILL منسق لنا.
   const forceTimer = setTimeout(() => {
     log("shutdown_force_exit", { inFlight });
     server.closeAllConnections();
@@ -1598,19 +1598,19 @@ async function gracefulShutdown(signal) {
   }, 5_000);
   forceTimer.unref();
 
-  await drained; // resolves when the last in-flight response has finished
+  await drained; // يُحل حين آخر استجابة جارية انتهت
   clearInterval(idleSweeper);
   log("http_drained", { inFlight });
 
-  // 4) Close downstream pools only after no handler can use them any more.
+  // 4) أغلق تجمعات أسفل فقط بعد لا معالج يستطيع استخدامها بعد.
   await dbPool.end();
   await redis.quit();
   clearTimeout(forceTimer);
   log("shutdown_complete");
 }
 
-// In production these two lines are the whole trigger. The demo calls the
-// same function directly below instead of signalling itself.
+// في إنتاج هذان سطران مطلق كامل. عرض ينادي
+// نفس دالة مباشرة أدناه بدل إشارة نفسه.
 process.on("SIGTERM", () => void gracefulShutdown("SIGTERM"));
 process.on("SIGINT", () => void gracefulShutdown("SIGINT"));
 
@@ -1620,7 +1620,7 @@ const base = \`http://127.0.0.1:\${port}\`;
 log("listening", { port, nodeEnv: process.env.NODE_ENV ?? "development" });
 
 const slowRequest = fetch(\`\${base}/api/report\`).then((r) => r.json());
-await delay(50); // let the slow request get in flight
+await delay(50); // دع طلبًا بطيئًا يدخل جريان
 console.log("readiness before shutdown:", (await fetch(\`\${base}/health/ready\`)).status);
 
 await gracefulShutdown("SIGTERM (simulated)");
@@ -1764,7 +1764,7 @@ console.log("demo finished: exit code would be 0 in production");`,
     explanationEn: [
       "The capstone is not a bigger exercise; it is a miniature simulation of production backend engineering: one system where every decision from the track must cohere, where a happy path working once on your machine is not enough, and where the system must withstand hostile input, faltering dependencies, a deploy during real traffic, and a reviewer reading the code asking why. The suggested domain is a notes-and-mini-lessons platform for registered users—or any equivalent domain you agree on—with `CRUD` over user-owned resources, search or paginated listing, at least one operation requiring a multi-step database transaction, and at least one event firing a background job (welcome email, notification, or indexing). A familiar domain is deliberate: grading targets engineering quality, not novelty of the idea.",
       "The required architecture is layered with boundaries a code review can inspect. The **routes** layer is thin: parse the request, check session and `CSRF`, call a service, map the result or error to an HTTP response—no business logic, no `SQL`. The **services** layer carries business rules, semantic validation, and coordination of transactions, cache, and queue, knowing nothing about `req`/`res` or status codes, so it unit-tests without a server. The **repositories** layer alone speaks to `PostgreSQL` through a connection pool and parameterized queries, hiding table details behind domain-language interfaces. Around them sit infrastructure adapters for `Redis` (cache, rate limiting, sessions) and the job queue, injected at a single composition root at startup; that injection is exactly what makes this lesson's runnable skeleton with labelled in-memory adapters possible, and what makes swapping in real `PostgreSQL` and `Redis` in your submission a wiring change rather than a rewrite.",
-      "Within a single request, every protection layer built across the track must appear coherently, not piled up randomly: cheap early rate limiting before expensive work, session authentication with `HttpOnly` and `SameSite` cookies, constant-time `CSRF` verification (`timingSafeEqual`) on every state-changing request, strict input validation with size, type, and length bounds before touching the database, ownership checks inside the service so no user reads another's resources by guessing identifiers, structured errors in a fixed envelope (`{ error: { code, message, requestId } }`) leaking no internals, and at least one structured log per request carrying the `requestId` that ties logs to responses. Hot reads flow through `Redis` cache with user-scoped keys, explicit `TTL`s, and invalidation on write; writes that trigger slow work enqueue a job and respond immediately instead of holding the request; multi-step operations are wrapped in one transaction that commits entirely or rolls back entirely.",
+      "Within a single request, every protection layer built across the track must appear coherently, not piled up randomly: cheap early rate limiting before expensive work, session authentication with `HttpOnly` and `SameSite` cookies, constant-time `CSRF` verification (`timingSafeEqual`) on every state-changing request, strict input validation with size, type, and length bounds before touching the database, ownership checks inside the service so no user reads another's resources by guessing identifiers, structured errors in a fixed envelope (`{ error: { code, message, requestId } }`) leaking no internals, and at least one structured log per request carrying the `requestId` that ties logs to responses. Hot reads flow through `Redis` cache with مفتاح بنطاق مستخدمs, explicit `TTL`s, and invalidation on write; writes that trigger slow work enqueue a job and respond immediately instead of holding the request; multi-step operations are wrapped in one transaction that commits entirely or rolls back entirely.",
       "Proving all of this works is not a screenshot but a re-runnable verification system: unit tests for business services and validation, integration tests with `node:test` that raise the server on an ephemeral port and hit the real HTTP interface (login, create without `CSRF` rejected, valid create succeeds, list served from cache, another user's resource hidden), and automated runs in `CI` as in this unit's testing lesson. Operationally: environment configuration with fail-fast validation, a multi-stage non-root Docker image, liveness and readiness probes with their correct distinct meanings, graceful shutdown on `SIGTERM` draining requests and closing pools, and a fatal-error policy that logs and exits. All of it is bound by the measurable acceptance criteria and rubric in the third section: numbers, thresholds, and evidence, not impressions—production engineers define success before claiming it.",
     ],
     sections: [
@@ -1785,9 +1785,9 @@ console.log("demo finished: exit code would be 0 in production");`,
         },
         code: {
           language: "typescript",
-          snippet: `// composition-root.ts — the ONLY place that knows concrete adapters.
-// Routes and services depend on interfaces, so tests inject in-memory
-// fakes and production injects PostgreSQL/Redis without code changes.
+          snippet: `// composition-root.ts — مكان وحيد يعرف محولات ملموسة.
+// مسارات وخدمات تعتمد واجهات، فاختبارات تحقن ذاكرة
+// وهميات وإنتاج يحقن PostgreSQL/Redis دون تغييرات كود.
 import { createServer } from "node:http";
 import { loadConfig } from "./config.js";
 import { createPgPool } from "./infra/postgres.js";
@@ -1801,23 +1801,23 @@ import { installGracefulShutdown } from "./infra/graceful-shutdown.js";
 import { installFatalHandlers } from "./infra/fatal-handlers.js";
 
 export async function start(): Promise<void> {
-  // 1) Configuration: environment only, validated, fail fast.
+  // 1) إعدادات: بيئة فقط، موثّقة، افشل سريعًا.
   const config = loadConfig(process.env);
 
-  // 2) Infrastructure adapters (real PostgreSQL / Redis in production;
-  //    the lesson skeleton swaps in labelled in-memory versions here).
+  // 2) محولات بنية تحتية (PostgreSQL / Redis حقيقيان في إنتاج؛
+  //    هيكل درس يبدل نسخ ذاكرة موسومة هنا).
   const pgPool = createPgPool(config.databaseUrl, { max: 10 });
   const redis = createRedisClient(config.redisUrl);
   await redis.connect();
 
-  // 3) Repositories hide SQL; services hold business rules and receive
-  //    every dependency explicitly through their constructors.
+  // 3) مستودعات تخفي SQL؛ خدمات تحمل قواعد عمل وتستقبل
+  //    كل اعتمادية صراحة عبر بانياتها.
   const notesRepository = new PgNotesRepository(pgPool);
   const cache = new RedisCache(redis);
   const jobQueue = new RedisJobQueue(redis);
   const notesService = new NotesService(notesRepository, cache, jobQueue);
 
-  // 4) Thin HTTP layer: routing, session/CSRF checks, error envelope.
+  // 4) طبقة HTTP رشيقة: توجيه، فحوص جلسة/CSRF، مظروف خطأ.
   let ready = false;
   const router = createRouter({
     notesService,
@@ -1847,7 +1847,7 @@ export async function start(): Promise<void> {
   await new Promise<void>((resolve) =>
     server.listen(config.port, resolve),
   );
-  ready = true; // readiness flips only AFTER dependencies are verified
+  ready = true; // جاهزية تنقلب فقط بعد تحقق اعتماديات
   console.log(JSON.stringify({
     event: "listening", port: config.port, nodeEnv: config.nodeEnv,
   }));
@@ -1951,7 +1951,7 @@ SIGTERM -> readiness 503 -> drain -> pools closed -> exit 0`,
         },
         code: {
           language: "typescript",
-          snippet: `// notes-service.ts — business layer: no req/res, no SQL, fully testable
+          snippet: `// notes-service.ts — طبقة عمل: لا req/res، لا SQL، قابلة اختبار كاملًا
 import { randomUUID } from "node:crypto";
 
 export class AppError extends Error {
@@ -1972,7 +1972,7 @@ export interface Note {
 }
 
 export interface NotesRepository {
-  insertWithAudit(note: Note): Promise<Note>; // one DB transaction inside
+  insertWithAudit(note: Note): Promise<Note>; // معاملة قاعدة واحدة داخليًا
   listByOwner(ownerId: string, limit: number, offset: number): Promise<Note[]>;
   findById(id: string): Promise<Note | null>;
 }
@@ -1998,7 +1998,7 @@ export class NotesService {
     ownerId: string,
     input: { title?: unknown; body?: unknown },
   ): Promise<Note> {
-    // Strict validation BEFORE touching the database.
+    // تحقق صارم قبل لمس قاعدة.
     if (typeof input.title !== "string" ||
         input.title.trim().length < 3 || input.title.length > 120) {
       throw new AppError(422, "VALIDATION_ERROR", "title must be 3-120 chars");
@@ -2014,32 +2014,32 @@ export class NotesService {
       body: input.body,
     };
 
-    // Repository wraps note + audit row in ONE PostgreSQL transaction:
-    // both commit or both roll back. The service never sees SQL.
+    // مستودع يغلّف ملاحظة + صف تدقيق في معاملة PostgreSQL واحدة:
+    // كلاهما يلتزم أو كلاهما يتراجع. خدمة أبدًا ترى SQL.
     const saved = await this.repo.insertWithAudit(note);
 
-    // Invalidate the owner's cached lists, then defer slow work
-    // (notification/indexing) to the background queue.
+    // أبطل قوائم مالك مخزنة، ثم أجّل عملًا بطيئًا
+    // (إشعار/فهرسة) لقائمة خلفية.
     await this.cache.delete(\`notes:\${ownerId}:list\`);
     await this.queue.enqueue("note.created", { noteId: saved.id, ownerId });
     return saved;
   }
 
   async listNotes(ownerId: string): Promise<{ notes: Note[]; cache: string }> {
-    // User-scoped key: another user's list can never be served here.
+    // مفتاح بنطاق مستخدم: قائمة مستخدم آخر أبدًا تُخدم هنا.
     const key = \`notes:\${ownerId}:list\`;
     const cached = await this.cache.get<Note[]>(key);
     if (cached) return { notes: cached, cache: "hit" };
 
     const notes = await this.repo.listByOwner(ownerId, 50, 0);
-    await this.cache.set(key, notes, 30); // explicit short TTL, always
+    await this.cache.set(key, notes, 30); // TTL قصير صريح، دائمًا
     return { notes, cache: "miss" };
   }
 
   async getOwnedNote(ownerId: string, noteId: string): Promise<Note> {
     const note = await this.repo.findById(noteId);
-    // Ownership failure looks exactly like absence: no existence oracle
-    // for attackers guessing identifiers.
+    // فشل ملكية يبدو تمامًا كغياب: لا أوراكل وجود
+    // لمهاجمين يخمنون معرّفات.
     if (!note || note.ownerId !== ownerId) {
       throw new AppError(404, "NOT_FOUND", "note not found");
     }
@@ -2085,9 +2085,9 @@ GET  /api/notes/{otherUserNoteId}       -> 404 { error: { code: "NOT_FOUND" } }`
         },
         code: {
           language: "javascript",
-          snippet: `// capstone.integration.test.mjs — node:test against the REAL HTTP API.
-// The server under test is composed with in-memory adapters here;
-// the same suite runs against PostgreSQL/Redis adapters in CI.
+          snippet: `// capstone.integration.test.mjs — node:test مقابل API HTTP حقيقي.
+// خادم قيد اختبار مركب بمحولات ذاكرة هنا؛
+// نفس حزمة تعمل مقابل محولات PostgreSQL/Redis في CI.
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { createCapstoneServer } from "../src/composition-root.mjs";
@@ -2331,7 +2331,7 @@ test("health endpoints keep liveness and readiness distinct", async () => {
         },
         solution: {
           language: "typescript",
-          code: `// notes-repository.ts (transaction excerpt)
+          code: `// notes-repository.ts (مقتطف معاملة)
 import type { Pool } from "pg";
 
 export class PgNotesRepository {
@@ -2342,8 +2342,8 @@ export class PgNotesRepository {
     fromUserId: string,
     toUserId: string,
   ): Promise<void> {
-    // ONE client for the whole transaction: pool.query() calls could
-    // land on different connections and silently break atomicity.
+    // عميل واحد لمعاملة كاملة: استدعاءات pool.query() قد
+    // تهبط على اتصالات مختلفة وتكسر ذرّية صامتًا.
     const client = await this.pool.connect();
     try {
       await client.query("BEGIN");
@@ -2364,21 +2364,21 @@ export class PgNotesRepository {
         [noteId, fromUserId, toUserId],
       );
 
-      await client.query("COMMIT"); // both writes land together
+      await client.query("COMMIT"); // كتابتان تهبطان معًا
     } catch (err) {
-      await client.query("ROLLBACK"); // neither write survives a failure
+      await client.query("ROLLBACK"); // لا كتابة تنجو فشلًا
       throw err;
     } finally {
-      client.release(); // always return the client to the pool
+      client.release(); // أعد عميلًا لتجمع دائمًا
     }
   }
 }
 
-// Rollback test sketch (node:test + test PostgreSQL):
-// 1) create note owned by user A
-// 2) force audit insert to fail (e.g. toUserId violates a FK/constraint)
-// 3) assert transferOwnership rejects
-// 4) assert note.owner_id is still A and audit_log has no new row`,
+// رسم اختبار تراجع (node:test + PostgreSQL اختبار):
+// 1) أنشئ ملاحظة يملكها مستخدم A
+// 2) افرض إدخال تدقيق يفشل (مثل toUserId ينتهك FK/قيدًا)
+// 3) أكّد transferOwnership يرفض
+// 4) أكّد note.owner_id ما زال A وaudit_log بلا صف جديد`,
           explanation: {
             ar: "أبقينا المعاملة على عميل واحد من التجمّع مع استعلامات معلمية وفحص `rowCount` للملكية، فإما يثبت تحديث المالك وسجل التدقيق معًا عند `COMMIT` أو يتراجعان معًا عند أي فشل، ويُحرَّر العميل دائمًا في `finally`.",
             en: "The transaction stays on one pooled client with parameterized queries and a `rowCount` ownership check, so the owner update and audit row commit together or roll back together on any failure, with the client always released in `finally`.",
@@ -2412,7 +2412,7 @@ export class PgNotesRepository {
         },
         solution: {
           language: "javascript",
-          code: `// verify-delivery.mjs — automates the checkable acceptance criteria.
+          code: `// verify-delivery.mjs — يؤتمت معايير قبول قابلة فحص.
 import { execFile } from "node:child_process";
 import { readFile, readdir } from "node:fs/promises";
 import { promisify } from "node:util";
@@ -2422,7 +2422,7 @@ const results = [];
 const check = (name, ok, detail = "") =>
   results.push({ name, ok, detail });
 
-// 1) Tests: one documented command, all green.
+// 1) اختبارات: أمر موثق واحد، كلها خضراء.
 try {
   const { stdout } = await run("node", ["--test"], { timeout: 120_000 });
   const passMatch = stdout.match(/pass (\\d+)/);
@@ -2432,14 +2432,14 @@ try {
   check("tests pass (>=10)", false, String(err.stdout ?? err.message));
 }
 
-// 2) Dockerfile: non-root user + exec-form CMD (SIGTERM reaches Node).
+// 2) Dockerfile: مستخدم غير جذري + CMD شكل exec (SIGTERM يصل Node).
 const dockerfile = await readFile("Dockerfile", "utf8");
 check("docker non-root USER", /^USER\\s+(?!root\\b)\\S+/m.test(dockerfile));
 check("docker exec-form CMD", /^CMD\\s+\\["node"/m.test(dockerfile));
 check("docker NODE_ENV=production",
   /NODE_ENV=production/.test(dockerfile));
 
-// 3) No obvious secrets committed in source (tests/examples excluded).
+// 3) لا أسرار واضحة ملتزمة في مصدر (اختبارات/أمثلة مستثناة).
 const secretPattern =
   /(SESSION_SECRET|DATABASE_URL)\\s*=\\s*["'][^"']{8,}["']/;
 let secretHits = 0;
@@ -2517,21 +2517,21 @@ process.exit(allOk ? 0 : 1);`,
     ],
     playgroundMode: "readonly",
     code: `// capstone-backend-skeleton.mjs (Node.js 22 LTS ESM)
-// Compact wiring skeleton for the capstone. Storage, cache, sessions, and
-// the job queue use in-memory adapters, clearly labelled below; in the real
-// submission each adapter is swapped for PostgreSQL / Redis behind the same
-// interface, and no route or service code changes.
+// هيكل توصيل مضغوط لمشروع ختامي. تخزين وذاكرة وجلسات و
+// قائمة مهام تستخدم محولات ذاكرة، موسومة بوضوح أدناه؛ في حقيقي
+// تقديم كل محول يُبدل بـPostgreSQL / Redis خلف نفس
+// واجهة، ولا كود مسار أو خدمة يتغير.
 import { createServer } from "node:http";
 import { randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
 
-// ---------- config: twelve-factor, from the environment only ----------
+// ---------- إعدادات: اثنا عشر عاملًا، من بيئة فقط ----------
 const config = {
-  port: Number(process.env.PORT ?? 0), // 0 = ephemeral port for the demo
+  port: Number(process.env.PORT ?? 0), // 0 = منفذ زائل لعرض
   nodeEnv: process.env.NODE_ENV ?? "development",
   sessionSecret: process.env.SESSION_SECRET ?? "dev-only-secret-change-me",
 };
 
-// ---------- structured logging + structured errors ----------
+// ---------- تسجيل مهيكل + أخطاء مهيكلة ----------
 const log = (level, event, fields = {}) =>
   console.log(JSON.stringify({ ts: new Date().toISOString(), level, event, ...fields }));
 
@@ -2543,7 +2543,7 @@ class AppError extends Error {
   }
 }
 
-// ---------- repository layer (in-memory adapter; PostgreSQL in prod) ----------
+// ---------- طبقة مستودع (محول ذاكرة؛ PostgreSQL في إنتاج) ----------
 class NotesRepository {
   #rows = new Map();
   async insert(note) { this.#rows.set(note.id, note); return note; }
@@ -2552,7 +2552,7 @@ class NotesRepository {
   }
 }
 
-// ---------- cache adapter (in-memory Map with TTL; Redis in prod) ----------
+// ---------- محول ذاكرة (Map ذاكرة بـTTL؛ Redis في إنتاج) ----------
 class TtlCache {
   #entries = new Map();
   get(key) {
@@ -2563,7 +2563,7 @@ class TtlCache {
   delete(key) { this.#entries.delete(key); }
 }
 
-// ---------- background job queue (in-process; Redis-backed in prod) ----------
+// ---------- قائمة مهام خلفية (داخل عملية؛ مدعومة Redis في إنتاج) ----------
 class JobQueue {
   #jobs = [];
   #running = false;
@@ -2579,7 +2579,7 @@ class JobQueue {
   }
 }
 
-// ---------- service layer: business rules, no HTTP objects ----------
+// ---------- طبقة خدمة: قواعد عمل، بلا كائنات HTTP ----------
 class NotesService {
   constructor(repo, cache, queue) { this.repo = repo; this.cache = cache; this.queue = queue; }
   async createNote(ownerId, { title, body }) {
@@ -2590,21 +2590,21 @@ class NotesService {
       throw new AppError(422, "VALIDATION_ERROR", "body must be a string up to 5000 chars");
     }
     const note = { id: randomUUID(), ownerId, title: title.trim(), body };
-    await this.repo.insert(note); // transactional insert+audit in prod
-    this.cache.delete(\`notes:\${ownerId}\`); // invalidate on write
+    await this.repo.insert(note); // إدخال+تدقيق معاملي في إنتاج
+    this.cache.delete(\`notes:\${ownerId}\`); // أبطل عند كتابة
     this.queue.enqueue("note.created", { noteId: note.id, ownerId });
     return note;
   }
   async listNotes(ownerId) {
-    const cached = this.cache.get(\`notes:\${ownerId}\`); // user-scoped key
+    const cached = this.cache.get(\`notes:\${ownerId}\`); // مفتاح بنطاق مستخدم
     if (cached) return { notes: cached, cache: "hit" };
     const notes = await this.repo.listByOwner(ownerId);
-    this.cache.set(\`notes:\${ownerId}\`, notes, 30_000); // explicit TTL
+    this.cache.set(\`notes:\${ownerId}\`, notes, 30_000); // TTL صريح
     return { notes, cache: "miss" };
   }
 }
 
-// ---------- sessions + CSRF (in-memory store; Redis/DB in prod) ----------
+// ---------- جلسات + CSRF (مخزن ذاكرة؛ Redis/قاعدة في إنتاج) ----------
 const sessions = new Map(); // sessionId -> { userId, csrfToken }
 function createSession(userId) {
   const sessionId = randomBytes(32).toString("hex");
@@ -2628,7 +2628,7 @@ function requireCsrf(req, session) {
   }
 }
 
-// ---------- rate limiting (fixed window per IP; Redis Lua in prod) ----------
+// ---------- تحديد معدل (نافذة ثابتة لكل IP؛ Redis Lua في إنتاج) ----------
 const rateBuckets = new Map();
 function rateLimit(req, limit = 100, windowMs = 60_000) {
   const key = req.socket.remoteAddress ?? "unknown";
@@ -2642,7 +2642,7 @@ function rateLimit(req, limit = 100, windowMs = 60_000) {
   if (bucket.count > limit) throw new AppError(429, "RATE_LIMITED", "too many requests");
 }
 
-// ---------- HTTP layer: routing, JSON envelope, error mapping ----------
+// ---------- طبقة HTTP: توجيه، مظروف JSON، تعيين خطأ ----------
 const service = new NotesService(new NotesRepository(), new TtlCache(), new JobQueue());
 let ready = true;
 function sendJson(res, status, payload, headers = {}) {
@@ -2673,7 +2673,7 @@ const server = createServer(async (req, res) => {
       return sendJson(res, ready ? 200 : 503, { status: ready ? "ready" : "draining" });
     }
     if (req.method === "POST" && url.pathname === "/api/login") {
-      const { userId } = await readJsonBody(req); // demo login; verify password hash in prod
+      const { userId } = await readJsonBody(req); // دخول عرض؛ تحقق تجزئة كلمة مرور في إنتاج
       if (typeof userId !== "string" || !userId) {
         throw new AppError(422, "VALIDATION_ERROR", "userId is required");
       }
@@ -2684,7 +2684,7 @@ const server = createServer(async (req, res) => {
     }
     if (req.method === "POST" && url.pathname === "/api/notes") {
       const session = requireSession(req);
-      requireCsrf(req, session); // state-changing request: CSRF token mandatory
+      requireCsrf(req, session); // طلب مغير حالة: رمز CSRF إلزامي
       const note = await service.createNote(session.userId, await readJsonBody(req));
       return sendJson(res, 201, { data: note });
     }
@@ -2702,7 +2702,7 @@ const server = createServer(async (req, res) => {
   }
 });
 
-// ---------- graceful shutdown (wired to SIGTERM/SIGINT in prod) ----------
+// ---------- إغلاق رشيق (موصل بـSIGTERM/SIGINT في إنتاج) ----------
 async function shutdown(signal) {
   ready = false;
   log("info", "shutdown_started", { signal });
@@ -2717,7 +2717,7 @@ async function shutdown(signal) {
 process.on("SIGTERM", () => void shutdown("SIGTERM"));
 process.on("SIGINT", () => void shutdown("SIGINT"));
 
-// ---------- self-check: exercise the wiring end to end ----------
+// ---------- فحص ذاتي: مارس توصيلًا طرفًا لطرف ----------
 await new Promise((resolve) => server.listen(config.port, "127.0.0.1", resolve));
 const base = \`http://127.0.0.1:\${server.address().port}\`;
 log("info", "listening", { port: server.address().port, nodeEnv: config.nodeEnv });

@@ -103,9 +103,9 @@ tags:
             ar: "رأس وثيقة حقيقي الأسلوب: مواصفة 3.1.0 منفصلة عن إصدار الواجهة `0.1.0`، ووصف متعدد الأسطر، وخادمان أحدهما بمتغير إصدار مقيد بقائمة، ووسوم معرّفة جذريًا بوصف لكل مجموعة.",
             en: "A realistic document head: specification 3.1.0 kept separate from API version `0.1.0`, a multi-line description, two servers (one with an enum-constrained version variable), and root-defined tags with a description per group.",
           },
-          expectedOutput: `# Tools read this head to build: package names, docs title,
-# environment picker (Local / Production v1 / Production v2),
-# and five navigation groups: Health, Auth, Progress, Exams, Certificates.`,
+          expectedOutput: `# أدوات تقرأ هذا الرأس لبناء: أسماء حزم، عنوان مستندات،
+# منتقي بيئة (محلي / إنتاج v1 / إنتاج v2)،
+# وخمس مجموعات تنقل: صحة، مصادقة، تقدم، امتحانات، شهادات.`,
         },
         callout: {
           kind: "warning",
@@ -136,7 +136,7 @@ tags:
         },
         code: {
           language: "yaml",
-          snippet: `# The same operation, contract-first: reviewed before any server exists
+          snippet: `# نفس عملية، عقد أولًا: مراجعة قبل وجود أي خادم
 paths:
   /progress/{course_slug}:
     get:
@@ -160,9 +160,9 @@ paths:
             ar: "عملية مكتملة العقد قبل تنفيذها: معامل وردود ومخططات كلها مراجع إلى `components`، فيستطيع فريق الواجهة بناء شاشته ضد خادم وهمي وفريق الخادم تنفيذها دون انتظار أحدهما الآخر.",
             en: "A fully contracted operation before implementation: parameter, responses, and schemas all referencing `components`, so the frontend can build its screen against a mock and the backend can implement it without either waiting for the other.",
           },
-          expectedOutput: `# Review happens here, in the pull request:
-# - Frontend: "CourseProgress needs completed_lessons count" -> amend now, cheap.
-# - Backend: implements later; contract tests will hold it to this shape.`,
+          expectedOutput: `# مراجعة تحدث هنا، في طلب سحب:
+# - واجهة أمامية: "CourseProgress يحتاج عدد completed_lessons" -> عدّل الآن، رخيص.
+# - خلفية: تنفذ لاحقًا؛ اختبارات عقد ستحملها على هذا الشكل.`,
         },
         table: {
           title: {
@@ -265,7 +265,7 @@ paths:
         },
         code: {
           language: "yaml",
-          snippet: `# openapi.yaml (root) - skeleton + paths, components by reference
+          snippet: `# openapi.yaml (جذر) - هيكل + مسارات، مكوّنات بمرجع
 openapi: 3.1.0
 info:
   title: Sanad Academy API
@@ -310,9 +310,9 @@ components:
             ar: "مراجع داخلية (`#/components/...`) ومرجع ملف خارجي نسبي (`./schemas/exams.yaml#/ExamResult`) في وثيقة واحدة؛ خطوة التجميع تحوّلها لملف واحد للأدوات التي تطلبه دون لمس المصدر.",
             en: "Internal references (`#/components/...`) and a relative external-file reference (`./schemas/exams.yaml#/ExamResult`) in one document; a bundling step converts it to a single file for tools that require one, without touching the source.",
           },
-          expectedOutput: `# Bundler output: one self-contained openapi.bundled.yaml
+          expectedOutput: `# مخرج مجمّع: openapi.bundled.yaml واحد مكتمل ذاتيًا
 # - ./schemas/exams.yaml#/ExamResult  ->  #/components/schemas/ExamResult
-# - every $ref resolves; a broken path fails CI, not production.`,
+# - كل $ref يُحل؛ مسار مكسور يفشل CI، لا إنتاج.`,
         },
         callout: {
           kind: "note",
@@ -503,7 +503,7 @@ components:
           language: "yaml",
           code: `# Layout:
 #   docs/api-contract/
-#     openapi.yaml            root: info, servers, tags, paths, security
+#     openapi.yaml جذر: معلومات، خوادم، وسوم، مسارات، أمان
 #     schemas/auth.yaml       User, RegisterRequest, LoginRequest
 #     schemas/progress.yaml   CourseProgress, ExamResult, Certificate
 #     schemas/common.yaml     ErrorResponse, HealthStatus
@@ -511,7 +511,7 @@ components:
 #     components/security.yaml    sessionCookie, csrfToken
 #     components/parameters.yaml  CourseSlug, LessonSlug, ModuleId
 #
-# In openapi.yaml, references stay relative and explicit:
+# في openapi.yaml، مراجع تبقى نسبية وصريحة:
 paths:
   /progress:
     get:
@@ -532,8 +532,8 @@ components:
   securitySchemes:
     sessionCookie:
       $ref: "./components/security.yaml#/sessionCookie"
-# CI: bundle to one file + lint; any broken $ref fails the pull request.
-# Tools that need a single file consume openapi.bundled.yaml, never the tree.`,
+# CI: جمّع لملف واحد + تدقيق؛ أي $ref مكسور يفشل طلب سحب.
+# أدوات تحتاج ملفًا واحدًا تستهلك openapi.bundled.yaml، أبدًا شجرة.`,
           explanation: {
             ar: "تقسيم بحسب المجال والملكية مع مراجع نسبية صريحة، وخطوة تجميع وتدقيق في `CI` تحوّل الشجرة إلى ملف واحد للأدوات وتفشل مبكرًا عند أي مرجع مكسور.",
             en: "A split by domain and ownership with explicit relative references, and a CI bundling-plus-linting step that turns the tree into one file for tools and fails early on any broken reference.",
@@ -593,8 +593,8 @@ components:
       },
     ],
     playgroundMode: "readonly",
-    code: `// operation-inventory.js - inventory an embedded OpenAPI document
-// Run: node operation-inventory.js
+    code: `// operation-inventory.js - جرد مستند OpenAPI مضمّن
+// شغّل: node operation-inventory.js
 const doc = {
   openapi: "3.1.0",
   info: { title: "Sanad Academy API", version: "0.1.0" },
@@ -605,7 +605,7 @@ const doc = {
     "/progress": { get: { operationId: "listAllProgress", tags: ["Progress"] } },
     "/progress/{course_slug}": {
       get: { operationId: "getCourseProgress", tags: ["Progress"] },
-      put: { tags: ["Progress"] }, // missing operationId on purpose
+      put: { tags: ["Progress"] }, // operationId مفقود بقصد
     },
     "/certificates/{certificate_code}": {
       get: { operationId: "verifyCertificate", tags: ["Certificates"] },
@@ -648,7 +648,7 @@ console.log(problems.length ? "problems:\\n  " + problems.join("\\n  ") : "no pr
 //   tag Health: 1 operation(s)
 //   tag Progress: 3 operation(s)
 // problems:
-//   PUT /progress/{course_slug}: missing operationId`,
+//   PUT /progress/{course_slug}: operationId مفقود`,
     quiz: [
       {
         questionAr:
@@ -831,12 +831,12 @@ console.log(problems.length ? "problems:\\n  " + problems.join("\\n  ") : "no pr
           type: string
           enum: [ar, en]
         avatar_url:
-          type: [string, "null"]   # 3.1 nullability: type array
+          type: [string, "null"]   # قابلية null في 3.1: مصفوفة نوع
           format: uri
         bio:
           type: string
           maxLength: 280
-          # not in required: may be ABSENT, but never null when present
+          # ليس في مطلوب: قد يكون غائبًا، لكن أبدًا null عند حضور
         created_at:
           type: string
           format: date-time
@@ -846,7 +846,7 @@ console.log(problems.length ? "problems:\\n  " + problems.join("\\n  ") : "no pr
       properties:
         status:
           type: string
-          const: ok          # exactly one legal value
+          const: ok          # قيمة قانونية واحدة تمامًا
         version:
           type: string
           examples: ["0.1.0"]`,
@@ -854,10 +854,10 @@ console.log(problems.length ? "problems:\\n  " + problems.join("\\n  ") : "no pr
             ar: "ثلاث حالات مميزة بدقة: حقول إلزامية في `required`، وحقل حاضر دائمًا لكنه قابل للعدم بمصفوفة أنواع، وحقل اختياري قد يغيب ولا يكون `null` أبدًا، وقيمة وحيدة مشروعة بـ`const` بدل `enum` من عنصر واحد.",
             en: "Three precisely distinguished states: required fields in `required`, an always-present but nullable field via type array, an optional field that may be absent but never `null`, and a single legal value via `const` instead of a one-item `enum`.",
           },
-          expectedOutput: `# Generated TypeScript (openapi-typescript style):
-#   avatar_url: string | null;   // present, maybe null
-#   bio?: string;                // maybe absent, never null
-#   status: "ok";                // const becomes a literal type`,
+          expectedOutput: `# TypeScript مولّد (بأسلوب openapi-typescript):
+#   avatar_url: string | null; // حاضر، ربما null
+#   bio?: string; // ربما غائب، أبدًا null
+#   status: "ok"; // const يصبح نوعًا حرفيًا`,
         },
         callout: {
           kind: "warning",
@@ -963,8 +963,8 @@ console.log(problems.length ? "problems:\\n  " + problems.join("\\n  ") : "no pr
             en: "`allOf` extends the exam-result base with certificate fields without copying, and `oneOf` with `discriminator` plus explicit `mapping` makes lesson content a discriminated union that tools generate as precise types in every language.",
           },
           expectedOutput: `# {"kind": "video", "url": "https://cdn.example/l1.mp4", "duration_seconds": 236}
-#   -> matches VideoContent only; generator emits a tagged union type.
-# {"kind": "video", "body": "..."} -> invalid: VideoContent requires url.`,
+#   -> يطابق VideoContent فقط؛ مولّد يصدر نوع اتحاد موسوم.
+# {"kind": "video", "body": "..."} -> غير صالح: VideoContent يتطلب url.`,
         },
         table: {
           title: {
@@ -1113,15 +1113,15 @@ console.log(problems.length ? "problems:\\n  " + problems.join("\\n  ") : "no pr
           format: date-time
         valid:
           type: boolean
-      # Allowlist on purpose: no email, no internal ids, nothing else.`,
+      # قائمة سماح بقصد: لا بريد، لا معرّفات داخلية، لا شيء آخر.`,
           explanation: {
             ar: "ثلاثة أنماط إعادة استخدام: مخطط خطأ واحد لكل الواجهة، ومخطط إدخال مغلق بـ`additionalProperties: false` وكلمة مرور `writeOnly`، ومخطط عرض عام صريح قائمةَ سماح بدل نسخة معدّلة من مخطط داخلي.",
             en: "Three reuse patterns: one error schema for the whole API, a closed input schema with `additionalProperties: false` and a `writeOnly` password, and an explicit public-view schema as an allowlist instead of an edited copy of an internal schema.",
           },
-          expectedOutput: `# POST /auth/register with {"is_admin": true, ...}
-#   -> rejected: additionalProperties false (mass assignment blocked).
+          expectedOutput: `# POST /auth/register بـ{"is_admin": true, ...}
+#   -> مرفوض: additionalProperties false (إسناد جماعي محظور).
 # GET /certificates/SA-HTML-2026-95A3F1
-#   -> only code, course, date, validity. No email can leak: it is not declared.`,
+#   -> كود وكورس وتاريخ وصلاحية فقط. لا بريد يستطيع تسرب: غير معلن.`,
         },
         callout: {
           kind: "security",
@@ -1220,7 +1220,7 @@ console.log(problems.length ? "problems:\\n  " + problems.join("\\n  ") : "no pr
         description:
           type: string
           maxLength: 500
-          # optional: may be absent, never null
+          # اختياري: قد يكون غائبًا، أبدًا null
     Lesson:
       type: object
       required: [id, title, duration_minutes, level, published_at, created_at]
@@ -1389,8 +1389,8 @@ console.log(problems.length ? "problems:\\n  " + problems.join("\\n  ") : "no pr
       },
     ],
     playgroundMode: "readonly",
-    code: `// mini-validator.js - a tiny JSON-Schema-style validator
-// Run: node mini-validator.js
+    code: `// mini-validator.js - مدقق صغير بأسلوب JSON Schema
+// شغّل: node mini-validator.js
 function typeOf(value) {
   if (value === null) return "null";
   if (Array.isArray(value)) return "array";
@@ -1473,13 +1473,13 @@ cases.forEach((data, i) => {
 });
 
 // Output:
-// case 1: valid
-// case 2: INVALID
+// حالة 1: صالح
+// حالة 2: غير صالح
 //   $.title: shorter than minLength 3
 //   $.duration_minutes: below minimum 1
 //   $.level: "expert" not in enum
 //   $: additional property is_admin not allowed
-// case 3: INVALID
+// حالة 3: غير صالح
 //   $: missing required title`,
     quiz: [
       {
@@ -1693,7 +1693,7 @@ components:
           },
           expectedOutput: `# GET /api/v1/progress/django?include=modules&include=exams
 # Accept-Language: en
-# GET /api/v1/progress/Django_Course!  -> rejected: pattern mismatch.`,
+# GET /api/v1/progress/Django_Course! -> مرفوض: عدم تطابق نمط.`,
         },
         callout: {
           kind: "security",
@@ -1788,7 +1788,7 @@ components:
             en: "Three explicitly declared serialization styles, each with a textual example in its description: repeated keys, comma-joined values, and a deep object—so neither client nor server guesses the agreed shape.",
           },
           expectedOutput: `# GET /courses?level=beginner&level=advanced&tag=api,rest&filter[lang]=ar&limit=20
-# Every part of this URL is determined by the contract above, not by convention.`,
+# كل جزء من هذا URL يحدده عقد أعلاه، لا اتفاق.`,
         },
         table: {
           title: {
@@ -1977,7 +1977,7 @@ components:
           },
           expectedOutput: `# curl -F file=@avatar.png -F alt_text="Portrait" /api/v1/profile/avatar
 # curl -H "Content-Type: text/plain" -d "hi" /api/v1/auth/register
-#   -> 415 with ErrorResponse body, exactly as contracted.`,
+#   -> 415 بجسم ErrorResponse، تمامًا كما متعاقد.`,
         },
         callout: {
           kind: "tip",
@@ -2282,8 +2282,8 @@ components:
       },
     ],
     playgroundMode: "readonly",
-    code: `// serialize-params.js - OpenAPI parameter serialization, made concrete
-// Run: node serialize-params.js
+    code: `// serialize-params.js - تسلسل وسائط OpenAPI، مجسّد
+// شغّل: node serialize-params.js
 function serializeQuery(name, value, style, explode) {
   style = style || "form";
   if (explode === undefined) explode = style === "form";
@@ -2306,7 +2306,7 @@ function serializeQuery(name, value, style, explode) {
 }
 
 function serializeSimple(value, explode) {
-  // header/path default style: comma-joined
+  // افتراضي ترويسة/مسار: مضموم بفواصل
   if (Array.isArray(value)) return value.join(",");
   if (value !== null && typeof value === "object") {
     if (explode)
@@ -2331,7 +2331,7 @@ console.log("encoded search    : ?" + serializeQuery("search", "openapi 3.1 & re
 // form object       : ?lang=ar&free=true
 // simple header     : ar,en
 // simple object     : lang=ar,free=true
-// encoded search    : ?search=openapi%203.1%20%26%20rest`,
+// بحث مرمّز : ?search=openapi%203.1%20%26%20rest`,
     quiz: [
       {
         questionAr:
@@ -2563,9 +2563,9 @@ components:
             ar: "تغطية صادقة بلا اختراع: إنشاء بـ`201` وترويسة `Location`، وحذف بـ`204` بلا محتوى، وأخطاء مشتركة مرجعية منها `429` بترويسة `Retry-After` معلنة بمخططها.",
             en: "Honest coverage without invention: creation with 201 and a `Location` header, deletion with 204 and no content, and referenced shared errors including 429 with a schema-declared `Retry-After` header.",
           },
-          expectedOutput: `# POST /auth/register (new email)      -> 201 + Location: /api/v1/auth/me
-# POST /auth/register (existing email) -> 409 {"code": "CONFLICT", ...}
-# DELETE /progress/django              -> 204, empty body, as contracted.`,
+          expectedOutput: `# POST /auth/register (بريد جديد) -> 201 + Location: /api/v1/auth/me
+# POST /auth/register (بريد موجود) -> 409 {"code": "CONFLICT", ...}
+# DELETE /progress/django -> 204، جسم فارغ، كما متعاقد.`,
         },
         callout: {
           kind: "warning",
@@ -2653,7 +2653,7 @@ components:
           expectedOutput: `# GET /progress            Accept: application/json -> 200 JSON + ETag
 # GET /progress            Accept: text/csv         -> 200 CSV export
 # GET /progress            Accept: application/xml  -> 406 ErrorResponse
-# GET /progress            If-None-Match: "abc123"  -> 304, empty body`,
+# GET /progress If-None-Match: "abc123" -> 304، جسم فارغ`,
         },
         table: {
           title: {
@@ -2841,9 +2841,9 @@ components:
             ar: "رابط يعلن الخطوة التالية بعد الإنشاء، ورد `202` لعمل غير متزامن مع رد اتصال يصف إشعار اكتمال التصحيح إلى عنوان العميل بمخطط النتيجة نفسه.",
             en: "A link declaring the next step after creation, and a 202 for asynchronous work with a callback describing the grading-complete notification to the client's URL under the result schema itself.",
           },
-          expectedOutput: `# POST /auth/register -> 201; docs show link: GetCurrentUser (next step).
+          expectedOutput: `# POST /auth/register -> 201؛ مستندات تعرض رابط: GetCurrentUser (خطوة تالية).
 # POST /exams/final/submit -> 202 {"status": "grading", ...}
-# Later: server POSTs FinalExamResult to the client's callback_url.`,
+# لاحقًا: خادم POSTs FinalExamResult لـcallback_url عميل.`,
         },
         callout: {
           kind: "security",
@@ -3107,8 +3107,8 @@ components:
       },
     ],
     playgroundMode: "readonly",
-    code: `// response-coverage.js - check declared responses against contract rules
-// Run: node response-coverage.js
+    code: `// response-coverage.js - افحص استجابات معلنة مقابل قواعد عقد
+// شغّل: node response-coverage.js
 const doc = {
   paths: {
     "/auth/register": {
@@ -3135,7 +3135,7 @@ const doc = {
       delete: {
         operationId: "resetCourseProgress",
         responses: {
-          "204": { description: "Reset", content: ["application/json"] }, // bug: 204 with body
+          "204": { description: "Reset", content: ["application/json"] }, // خطأ: 204 بجسم
           "404": { description: "Not found", content: ["application/json"] },
         },
       },
@@ -3144,7 +3144,7 @@ const doc = {
       post: {
         operationId: "submitFinalExam",
         responses: {
-          "200": { description: "Graded", content: ["application/json"] }, // async work, should be 202
+          "200": { description: "Graded", content: ["application/json"] }, // عمل async، يجب أن يكون 202
         },
       },
     },
@@ -3178,18 +3178,18 @@ for (const [path, item] of Object.entries(doc.paths)) {
 console.log("operations checked: " +
   Object.values(doc.paths).reduce((n, item) => n + Object.keys(item).length, 0));
 if (problems.length) {
-  console.log("coverage problems:");
+  console.log("مشاكل تغطية:");
   problems.forEach((p) => console.log("  " + p));
 } else {
   console.log("all response contracts look complete");
 }
 
 // Output:
-// operations checked: 4
-// coverage problems:
-//   GET /progress: multiple media types but no 406 declared
-//   DELETE /progress/{course_slug} 204: must not declare content
-//   POST /exams/final/submit: mutating operation declares no 4xx error`,
+// عمليات مفحوصة: 4
+// مشاكل تغطية:
+//   GET /progress: أنواع وسائط متعددة لكن لا 406 معلن
+//   DELETE /progress/{course_slug} 204: يجب ألا يعلن محتوى
+//   POST /exams/final/submit: عملية معدِّلة لا تعلن خطأ 4xx`,
     quiz: [
       {
         questionAr:

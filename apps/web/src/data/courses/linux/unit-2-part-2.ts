@@ -66,7 +66,7 @@ export const linuxUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Network identity\nip -brief addr\nip route show default\ncat /etc/resolv.conf 2>/dev/null | grep nameserver || resolvectl status 2>/dev/null | head -5\nip route get 1.1.1.1 2>/dev/null | head -2",
+            "# هوية شبكة\nip -brief addr\nip route show default\ncat /etc/resolv.conf 2>/dev/null | grep nameserver || resolvectl status 2>/dev/null | head -5\nip route get 1.1.1.1 2>/dev/null | head -2",
           explanation: {
             ar: "عنوان وبوابة وDNS ومسار وجهة في صورة واحدة.",
             en: "Address, gateway, DNS, destination route in one picture.",
@@ -144,7 +144,7 @@ export const linuxUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Listening ports and connections\nss -tln | head -10\necho ---; ss -tan state established | head -5\necho ---; ss -s",
+            "# منافذ مستمعة واتصالات\nss -tln | head -10\necho ---; ss -tan state established | head -5\necho ---; ss -s",
           explanation: {
             ar: "مستمعون واتصالات قائمة وملخص مقابس.",
             en: "Listeners, established connections, socket summary.",
@@ -182,7 +182,7 @@ export const linuxUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# DNS + HTTP + firewall state (read-only)\ndig +short example.com 2>/dev/null || getent hosts example.com\ncurl -sI --max-time 5 https://example.com 2>/dev/null | head -3 || echo 'no external HTTP in this environment'\ncommand -v ufw >/dev/null && sudo -n ufw status 2>/dev/null | head -5 || echo 'ufw not available or needs sudo'",
+            "# DNS + HTTP + حالة جدار ناري (قراءة فقط)\ndig +short example.com 2>/dev/null || getent hosts example.com\ncurl -sI --max-time 5 https://example.com 2>/dev/null | head -3 || echo 'no external HTTP in this environment'\ncommand -v ufw >/dev/null && sudo -n ufw status 2>/dev/null | head -5 || echo 'ufw not available or needs sudo'",
           explanation: {
             ar: "اسم يحل، HTTP يرد، جدار يعرض حالته — أو حدود بيئة معلنة.",
             en: "Name resolves, HTTP replies, firewall shows state—or declared environment limits.",
@@ -346,7 +346,7 @@ export const linuxUnit2Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Sanad Academy — Linux demo: networking\nip -brief addr; ip route show default\nss -tln | head -6\ndig +short example.com 2>/dev/null || getent hosts example.com",
+    code: "# أكاديمية سند — عرض Linux: شبكات\nip -brief addr; ip route show default\nss -tln | head -6\ndig +short example.com 2>/dev/null || getent hosts example.com",
     quiz: [
       {
         questionAr:
@@ -503,7 +503,7 @@ export const linuxUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Practice key in the lab (not your real identity key)\nmkdir -p ~/linux-lab/ssh && chmod 700 ~/linux-lab/ssh\nssh-keygen -t ed25519 -f ~/linux-lab/ssh/id_practice -N '' -C 'sanad-practice' >/dev/null\nstat -c '%a %n' ~/linux-lab/ssh ~/linux-lab/ssh/id_practice\nssh-keygen -lf ~/linux-lab/ssh/id_practice.pub",
+            "# مفتاح تدريب في مختبر (لا مفتاح هويتك حقيقي)\nmkdir -p ~/linux-lab/ssh && chmod 700 ~/linux-lab/ssh\nssh-keygen -t ed25519 -f ~/linux-lab/ssh/id_practice -N '' -C 'sanad-practice' >/dev/null\nstat -c '%a %n' ~/linux-lab/ssh ~/linux-lab/ssh/id_practice\nssh-keygen -lf ~/linux-lab/ssh/id_practice.pub",
           explanation: {
             ar: "زوج Ed25519 تدريبي بصلاحيات وبصمة معروضة.",
             en: "Practice Ed25519 pair with permissions and fingerprint shown.",
@@ -581,7 +581,7 @@ export const linuxUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Client config example (lab copy)\ncat > ~/linux-lab/ssh/config <<'EOF'\nHost prod\n    HostName 203.0.113.10\n    User deploy\n    Port 22\n    IdentityFile ~/.ssh/id_ed25519\n    ServerAliveInterval 60\n\nHost db-private\n    HostName 10.0.0.20\n    User deploy\n    ProxyJump prod\nEOF\nchmod 600 ~/linux-lab/ssh/config\ncat ~/linux-lab/ssh/config",
+            "# مثال إعدادات عميل (نسخة مختبر)\ncat > ~/linux-lab/ssh/config <<'EOF'\nHost prod\n    HostName 203.0.113.10\n    User deploy\n    Port 22\n    IdentityFile ~/.ssh/id_ed25519\n    ServerAliveInterval 60\n\nHost db-private\n    HostName 10.0.0.20\n    User deploy\n    ProxyJump prod\nEOF\nchmod 600 ~/linux-lab/ssh/config\ncat ~/linux-lab/ssh/config",
           explanation: {
             ar: "ssh prod وssh db-private بدل أوامر طويلة خطرة النسخ.",
             en: "ssh prod and ssh db-private instead of long copy-dangerous commands.",
@@ -618,7 +618,7 @@ export const linuxUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Hardening snippet to review (not applied here)\ncat > ~/linux-lab/sshd-hardening.conf <<'EOF'\nPasswordAuthentication no\nPermitRootLogin no\nMaxAuthTries 3\nAllowUsers deploy\nEOF\ncat ~/linux-lab/sshd-hardening.conf\necho 'Apply only after key login works in a second session; test with: sudo sshd -t'",
+            "# مقتطف تقوية لمراجعة (غير مطبق هنا)\ncat > ~/linux-lab/sshd-hardening.conf <<'EOF'\nPasswordAuthentication no\nPermitRootLogin no\nMaxAuthTries 3\nAllowUsers deploy\nEOF\ncat ~/linux-lab/sshd-hardening.conf\necho 'Apply only after key login works in a second session; test with: sudo sshd -t'",
           explanation: {
             ar: "تحصين مكتوب ومراجع قبل أي تطبيق حقيقي.",
             en: "Hardening written and reviewed before any real application.",
@@ -788,7 +788,7 @@ export const linuxUnit2Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Sanad Academy — Linux demo: SSH practice identity\nssh-keygen -lf ~/linux-lab/ssh/id_practice.pub\nstat -c '%a %n' ~/linux-lab/ssh/id_practice ~/linux-lab/ssh/config\nssh -V",
+    code: "# أكاديمية سند — عرض Linux: هوية تدريب SSH\nssh-keygen -lf ~/linux-lab/ssh/id_practice.pub\nstat -c '%a %n' ~/linux-lab/ssh/id_practice ~/linux-lab/ssh/config\nssh -V",
     quiz: [
       {
         questionAr: "تريد منع كلمات سر SSH على خادم بعيد. الترتيب الآمن؟",
@@ -942,7 +942,7 @@ export const linuxUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Log triage, read-only\njournalctl -p err --since today -n 10 --no-pager 2>/dev/null | tail -10\necho ---; ls -lh /var/log/*.log 2>/dev/null | head -5\njournalctl --disk-usage 2>/dev/null || true",
+            "# فرز سجل، قراءة فقط\njournalctl -p err --since today -n 10 --no-pager 2>/dev/null | tail -10\necho ---; ls -lh /var/log/*.log 2>/dev/null | head -5\njournalctl --disk-usage 2>/dev/null || true",
           explanation: {
             ar: "أخطاء اليوم وحجم سجلات وملفات تقليدية.",
             en: "Today's errors, log size, traditional files.",
@@ -1023,7 +1023,7 @@ export const linuxUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            '# Resources with context\nfree -h\nuptime; echo "cores $(nproc)"\nvmstat 1 3 2>/dev/null | tail -3 || cat /proc/loadavg\nps -o pid,%mem,rss,comm --sort=-%mem | head -4',
+            '# موارد بسياق\nfree -h\nuptime; echo "cores $(nproc)"\nvmstat 1 3 2>/dev/null | tail -3 || cat /proc/loadavg\nps -o pid,%mem,rss,comm --sort=-%mem | head -4',
           explanation: {
             ar: "ذاكرة متاحة وحمل بأنوية وأكبر مستهلكين.",
             en: "Available memory, load with cores, top consumers.",
@@ -1061,7 +1061,7 @@ export const linuxUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Disk investigation\n\ndf -h / /var 2>/dev/null | head -5\ndf -i / | tail -1\ndu -sh ~/linux-lab/* 2>/dev/null | sort -hr | head -5",
+            "# تحقيق قرص\n\ndf -h / /var 2>/dev/null | head -5\ndf -i / | tail -1\ndu -sh ~/linux-lab/* 2>/dev/null | sort -hr | head -5",
           explanation: {
             ar: "نسبة قرص وinode وأكبر مجلدات تدريبك.",
             en: "Disk percentage, inodes, your lab's biggest directories.",
@@ -1228,7 +1228,7 @@ export const linuxUnit2Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Sanad Academy — Linux demo: monitoring\nfree -h | head -2; df -h / | tail -1\nuptime; echo "cores $(nproc)"\nsystemctl list-units --failed --no-legend | head -3',
+    code: '# أكاديمية سند — عرض Linux: مراقبة\nfree -h | head -2; df -h / | tail -1\nuptime; echo "cores $(nproc)"\nsystemctl list-units --failed --no-legend | head -3',
     quiz: [
       {
         questionAr: "free يظهر used عاليًا وavailable وفيرة. الحكم؟",

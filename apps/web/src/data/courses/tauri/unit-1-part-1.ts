@@ -68,7 +68,7 @@ export const tauriUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "rust",
           snippet:
-            '// src-tauri/src/lib.rs — the core owns system capabilities.\n#[tauri::command]\nfn save_note(title: &str, body: &str) -> Result<String, String> {\n    // The core validates; the UI is never trusted with paths.\n    if title.contains(\'/\') || title.contains("..") {\n        return Err("invalid title".into());\n    }\n    Ok(format!("saved \'{title}\' ({} bytes)", body.len()))\n}\n\npub fn run() {\n    tauri::Builder::default()\n        .invoke_handler(tauri::generate_handler![save_note])\n        .run(tauri::generate_context!())\n        .expect("error while running tauri application");\n}',
+            '// src-tauri/src/lib.rs — قلب يملك قدرات نظام.\n#[tauri::command]\nfn save_note(title: &str, body: &str) -> Result<String, String> {\n    // قلب يتحقق؛ واجهة أبدًا موثوقة بمسارات.\n    if title.contains(\'/\') || title.contains("..") {\n        return Err("invalid title".into());\n    }\n    Ok(format!("saved \'{title}\' ({} bytes)", body.len()))\n}\n\npub fn run() {\n    tauri::Builder::default()\n        .invoke_handler(tauri::generate_handler![save_note])\n        .run(tauri::generate_context!())\n        .expect("error while running tauri application");\n}',
           explanation: {
             ar: "أمر واحد مسجّل صراحة في `generate_handler!` هو كل ما تستطيع الواجهة طلبه من هذا التطبيق؛ ما لم يُسجَّل لا يوجد بالنسبة للواجهة.",
             en: "One command explicitly registered in generate_handler! is everything the UI may ask of this app; what is not registered does not exist for the UI.",
@@ -105,7 +105,7 @@ export const tauriUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "typescript",
           snippet:
-            '// The UI side: no Node.js, no fs — only the bridge.\nimport { invoke } from "@tauri-apps/api/core";\n\nconst message = await invoke<string>("save_note", {\n  title: "ideas",\n  body: "Ship the small core first.",\n});\nconsole.log(message); // the core validated and saved',
+            '// جانب واجهة: بلا Node.js، بلا fs — جسر فقط.\nimport { invoke } from "@tauri-apps/api/core";\n\nconst message = await invoke<string>("save_note", {\n  title: "ideas",\n  body: "Ship the small core first.",\n});\nconsole.log(message); // the core validated and saved',
           explanation: {
             ar: "`invoke` هي بوابة الواجهة الوحيدة نحو النواة؛ لا `require('fs')` ولا وصول نظام مباشر، وهذا هو حدّ الثقة في سطرين.",
             en: "invoke is the UI's only gate to the core; no require('fs'), no direct system access—this is the trust boundary in two lines.",
@@ -298,7 +298,7 @@ export const tauriUnit1Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "rust",
-          code: '// Example boundary for a music player core:\n#[tauri::command]\nfn play_track(track_id: u64) -> Result<(), String> {\n    // UI sends an ID, never a free file path.\n    if track_id == 0 { return Err("unknown track".into()); }\n    Ok(())\n}\n#[tauri::command]\nfn list_library() -> Vec<String> { vec!["track-1".into()] }\n// Never exposed: read_any_file(path), run_shell(cmd), get_secret()',
+          code: '// مثال حد لقلب مشغل موسيقى:\n#[tauri::command]\nfn play_track(track_id: u64) -> Result<(), String> {\n    // واجهة ترسل معرّفًا، أبدًا مسار ملف حر.\n    if track_id == 0 { return Err("unknown track".into()); }\n    Ok(())\n}\n#[tauri::command]\nfn list_library() -> Vec<String> { vec!["track-1".into()] }\n// Never exposed: read_any_file(path), run_shell(cmd), get_secret()',
           explanation: {
             ar: "الواجهة تتعامل بمعرّفات وأفعال محددة، والنواة وحدها تعرف المسارات والأسرار؛ هذا هو حدّ الثقة عمليًا.",
             en: "The UI deals in IDs and specific actions; only the core knows paths and secrets—that is the trust boundary in practice.",
@@ -385,7 +385,7 @@ export const tauriUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// tauri-mental-model-demo.js\n// Simulates the trust boundary: UI requests, core decides.\nconst core = {\n  commands: {\n    save_note: ({ title, body }) =>\n      title.includes("..") ? { error: "invalid title" }\n        : { ok: `saved \'${title}\' (${body.length} bytes)` },\n  },\n  invoke(name, args) {\n    const cmd = this.commands[name];\n    if (!cmd) return { error: `command \'${name}\' not registered` };\n    return cmd(args);\n  },\n};\nconsole.log(core.invoke("save_note", { title: "ideas", body: "small core" }));\nconsole.log(core.invoke("save_note", { title: "../etc/passwd", body: "x" }));\nconsole.log(core.invoke("read_any_file", { path: "/etc/passwd" }));\n// Size intuition: system WebView vs bundled Chromium.\nconsole.log("tauri installer ~ a few MB; electron ~ 100MB+");',
+    code: '// tauri-mental-model-demo.js\n// يحاكي حد ثقة: واجهة تطلب، قلب يقرر.\nconst core = {\n  commands: {\n    save_note: ({ title, body }) =>\n      title.includes("..") ? { error: "invalid title" }\n        : { ok: `saved \'${title}\' (${body.length} bytes)` },\n  },\n  invoke(name, args) {\n    const cmd = this.commands[name];\n    if (!cmd) return { error: `command \'${name}\' not registered` };\n    return cmd(args);\n  },\n};\nconsole.log(core.invoke("save_note", { title: "ideas", body: "small core" }));\nconsole.log(core.invoke("save_note", { title: "../etc/passwd", body: "x" }));\nconsole.log(core.invoke("read_any_file", { path: "/etc/passwd" }));\n// حدس حجم: WebView نظام مقابل Chromium مجمع.\nconsole.log("tauri installer ~ a few MB; electron ~ 100MB+");',
     quiz: [
       {
         questionAr:
@@ -526,7 +526,7 @@ export const tauriUnit1Part1Lessons: CourseLesson[] = [
     explanationEn: [
       "System prerequisites are where beginners stumble, because Tauri builds a native binary, not a web page: on Windows you need Microsoft C++ Build Tools and WebView2 (usually present on modern Windows 10/11) plus Rust via rustup; on macOS, Xcode Command Line Tools; on Linux, system packages such as libwebkit2gtk-4.1-dev, build-essential, libssl-dev, and friends per distribution. On top, Node.js for UI tooling and the CLI. Do not memorize lists: the official per-platform prerequisites docs are the reference, and tauri info inspects your environment and tells you exactly what is missing.",
       "Project creation uses create-tauri-app interactively: you choose the project name, package manager (pnpm, say), UI framework (React, Vue, Svelte, Vanilla…), and TypeScript. The result is two cooperating projects in one folder: an ordinary web UI with its tooling (usually Vite) at the root and src, and a Rust core in src-tauri. This duality is deliberate: each side with its standard tools, and the CLI is the coordinator that runs them together in development and joins them into one installer in production.",
-      "The src-tauri anatomy is worth memorizing: Cargo.toml declares core dependencies (tauri and plugins) and their features; src/main.rs is a thin entry point calling lib.rs, where the Builder and commands live (a split that serves mobile later); tauri.conf.json is the identity, windows, build, and bundling contract; the capabilities folder holds per-window permission files; and icons holds every platform's icons. When something breaks, ask: which of these files owns this decision? You will almost always find the answer.",
+      "The src-tauri anatomy is worth memorizing: Cargo.toml declares core dependencies (tauri and plugins) and their features; src/main.rs is a thin entry point calling lib.rs, where the Builder and commands live (a split that serves mobile later); tauri.conf.json is the identity, windows, build, and bundling contract; the capabilities folder holds ملفات إذن لكل نافذة; and icons holds every platform's icons. When something breaks, ask: which of these files owns this decision? You will almost always find the answer.",
       "The daily loop is a few commands: pnpm tauri dev runs the UI dev server, builds the core, and opens the window with live UI reload and core rebuilds on Rust changes; pnpm tauri build produces your platform's installer under src-tauri/target/release/bundle; pnpm tauri info diagnoses the environment; pnpm tauri add <plugin> installs a plugin on both sides (Rust and JavaScript) and wires it; and pnpm tauri icon generates all icon sizes from one image. Master these five and you cover ninety percent of your day.",
     ],
     sections: [
@@ -586,7 +586,7 @@ export const tauriUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "sanad-notes/\n├─ src/                  # web UI (React + TypeScript)\n├─ package.json          # UI deps + @tauri-apps/api + CLI\n├─ vite.config.ts        # dev server (fixed port for Tauri)\n└─ src-tauri/\n   ├─ Cargo.toml         # Rust deps: tauri + plugins + features\n   ├─ tauri.conf.json    # identity, windows, build, bundle\n   ├─ capabilities/      # per-window permission files\n   ├─ icons/             # generated platform icons\n   └─ src/\n      ├─ main.rs         # thin entry: calls lib::run()\n      └─ lib.rs          # Builder, commands, plugins",
+            "sanad-notes/\n├─ src/                  # واجهة ويب (React + TypeScript)\n├─ package.json          # اعتماديات واجهة + @tauri-apps/api + CLI\n├─ vite.config.ts        # خادم تطوير (منفذ ثابت لـTauri)\n└─ src-tauri/\n   ├─ Cargo.toml         # اعتماديات Rust: tauri + إضافات + ميزات\n   ├─ tauri.conf.json    # هوية، نوافذ، بناء، حزمة\n   ├─ capabilities/      # ملفات إذن لكل نافذة\n   ├─ icons/             # أيقونات منصة مولّدة\n   └─ src/\n      ├─ main.rs         # دخول رشيق: ينادي lib::run()\n      └─ lib.rs          # Builder, commands, plugins",
           expectedOutput: "بنية المشروع: src/ للواجهة وsrc-tauri/ لنواة Rust\n(Cargo.toml وtauri.conf.json وcapabilities/ وicons/ وsrc/main.rs وlib.rs)",
           explanation: {
             ar: "مجلدان وعالمان: واجهة ويب قياسية ونواة `Rust` قياسية، و`CLI` ينسّق بينهما.",
@@ -774,7 +774,7 @@ export const tauriUnit1Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "pnpm create tauri-app@latest my-app   # pick framework + TypeScript\ncd my-app && pnpm install\npnpm tauri info    # fix anything it flags first\npnpm tauri dev     # window opens with live reload\n# edit tauri.conf.json: app.windows[0].title / width / height\npnpm tauri dev     # prove the config owns the window",
+          code: "pnpm create tauri-app@latest my-app   # اختر إطارًا + TypeScript\ncd my-app && pnpm install\npnpm tauri info    # أصلح أي شيء يعلّمه أولًا\npnpm tauri dev     # نافذة تفتح بإعادة تحميل حية\n# عدّل tauri.conf.json: app.windows[0].title / width / height\npnpm tauri dev     # prove the config owns the window",
           explanation: {
             ar: "الإنشاء والتشخيص والتشغيل ثم تعديل إعداد واحد وإثبات أثره: دورة تعلم كاملة في دقائق.",
             en: "Create, diagnose, run, then change one setting and prove its effect: a full learning loop in minutes.",
@@ -861,7 +861,7 @@ export const tauriUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// tauri-setup-demo.js\n// Simulates the CLI coordinating UI dev server + Rust core.\nconst steps = [\n  "check prerequisites (tauri info)",\n  "start UI dev server on http://localhost:1420",\n  "build Rust core (cargo)",\n  "open WebView window -> devUrl",\n  "watch: UI hot-reloads, Rust changes rebuild core",\n];\nsteps.forEach((s, i) => console.log(`${i + 1}. ${s}`));\nconst config = { productName: "Sanad Notes", identifier: "com.sanad.notes" };\nconsole.log("identity:", config.productName, config.identifier);',
+    code: '// tauri-setup-demo.js\n// يحاكي CLI ينسق خادم تطوير واجهة + قلب Rust.\nconst steps = [\n  "check prerequisites (tauri info)",\n  "start UI dev server on http://localhost:1420",\n  "build Rust core (cargo)",\n  "open WebView window -> devUrl",\n  "watch: UI hot-reloads, Rust changes rebuild core",\n];\nsteps.forEach((s, i) => console.log(`${i + 1}. ${s}`));\nconst config = { productName: "Sanad Notes", identifier: "com.sanad.notes" };\nconsole.log("identity:", config.productName, config.identifier);',
     quiz: [
       {
         questionAr:
@@ -1022,7 +1022,7 @@ export const tauriUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "typescript",
           snippet:
-            '// vite.config.ts — the Tauri-aware parts\nimport { defineConfig } from "vite";\nimport react from "@vitejs/plugin-react";\n\nconst host = process.env.TAURI_DEV_HOST;\n\nexport default defineConfig({\n  plugins: [react()],\n  clearScreen: false, // keep Rust errors visible\n  server: {\n    port: 1420,\n    strictPort: true, // must match devUrl in tauri.conf.json\n    host: host || false,\n  },\n  envPrefix: ["VITE_", "TAURI_ENV_"],\n});',
+            '// vite.config.ts — أجزاء واعية Tauri\nimport { defineConfig } from "vite";\nimport react from "@vitejs/plugin-react";\n\nconst host = process.env.TAURI_DEV_HOST;\n\nexport default defineConfig({\n  plugins: [react()],\n  clearScreen: false, // أبقِ أخطاء Rust ظاهرة\n  server: {\n    port: 1420,\n    strictPort: true, // يجب يطابق devUrl في tauri.conf.json\n    host: host || false,\n  },\n  envPrefix: ["VITE_", "TAURI_ENV_"],\n});',
           expectedOutput: "$ pnpm dev\nVITE ready at http://localhost:1420/ (منفذ صارم لا يتغير)\nوأخطاء Rust تبقى ظاهرة في الطرفية (clearScreen: false)",
           explanation: {
             ar: "منفذ صارم وشاشة لا تُمسح ومتغيرات منصة: ضبطات صغيرة تمنع أعطالًا صامتة كبيرة.",
@@ -1059,7 +1059,7 @@ export const tauriUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "typescript",
           snippet:
-            'import { convertFileSrc } from "@tauri-apps/api/core";\n\n// Only works if the asset protocol is enabled with a scope\n// covering this path in tauri.conf.json (app.security.assetProtocol).\nconst src = convertFileSrc("/Users/sara/Pictures/cat.png");\nimgElement.src = src; // served by Tauri, scope-checked',
+            'import { convertFileSrc } from "@tauri-apps/api/core";\n\n// يعمل فقط إن بروتوكول أصل مفعّل بنطاق\n// يغطي هذا مسار في tauri.conf.json (app.security.assetProtocol).\nconst src = convertFileSrc("/Users/sara/Pictures/cat.png");\nimgElement.src = src; // served by Tauri, scope-checked',
           expectedOutput: "src → asset://localhost/Users/sara/Pictures/cat.png\n(على Windows: http://asset.localhost/...)\nتُعرض الصورة إن كان المسار داخل النطاق المسموح، وإلا تُحظر",
           explanation: {
             ar: "`convertFileSrc` يحوّل مسارًا محليًا إلى عنوان بروتوكول الأصول، والنطاق المعلن في الإعداد هو الحارس.",
@@ -1334,7 +1334,7 @@ export const tauriUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// tauri-frontend-demo.js\n// Simulates CSP checks + external link routing.\nconst csp = { "script-src": ["\'self\'"], "connect-src": ["\'self\'", "https://api.sanad.example"] };\nfunction allowed(directive, url) {\n  const sources = csp[directive] || [];\n  return sources.some((s) => s === "\'self\'" ? url.startsWith("/") : url.startsWith(s));\n}\nconsole.log("own script:", allowed("script-src", "/assets/app.js"));\nconsole.log("evil script:", allowed("script-src", "https://evil.example/x.js"));\nconsole.log("api call:", allowed("connect-src", "https://api.sanad.example/notes"));\nconsole.log("external link -> system browser via opener plugin");',
+    code: '// tauri-frontend-demo.js\n// يحاكي فحوص CSP + توجيه رابط خارجي.\nconst csp = { "script-src": ["\'self\'"], "connect-src": ["\'self\'", "https://api.sanad.example"] };\nfunction allowed(directive, url) {\n  const sources = csp[directive] || [];\n  return sources.some((s) => s === "\'self\'" ? url.startsWith("/") : url.startsWith(s));\n}\nconsole.log("own script:", allowed("script-src", "/assets/app.js"));\nconsole.log("evil script:", allowed("script-src", "https://evil.example/x.js"));\nconsole.log("api call:", allowed("connect-src", "https://api.sanad.example/notes"));\nconsole.log("external link -> system browser via opener plugin");',
     quiz: [
       {
         questionAr: "في الإنتاج، من أين تُخدم ملفات واجهتك للـ`WebView`؟",

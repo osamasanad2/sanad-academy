@@ -576,7 +576,7 @@ func main() {
     ],
     playgroundMode: "readonly",
     code: `// go-goroutines-channels-demo.js
-// Simulates a pipeline: generate -> square -> sum, with close signaling.
+// يحاكي خطًا: توليد -> تربيع -> جمع، بإشارة إغلاق.
 function* generate(...nums) { for (const n of nums) yield n; }
 function* square(input) { for (const n of input) yield n * n; }
 let sum = 0;
@@ -1300,7 +1300,7 @@ func main() {
     ],
     playgroundMode: "readonly",
     code: `// go-context-sync-patterns-demo.js
-// Simulates deadline cancellation and a safe shared counter.
+// يحاكي إلغاء موعد وعدّاد مشترك آمن.
 async function stages(n, deadlineMs) {
   const start = Date.now();
   for (let i = 1; i <= n; i++) {
@@ -2071,7 +2071,7 @@ func main() {
     ],
     playgroundMode: "readonly",
     code: `// go-unit-2-project-demo.js
-// Simulates a bounded concurrent checker with sorted report.
+// يحاكي فاحصًا متزامنًا محدودًا بتقرير مرتب.
 const resources = [
   { name: "queue", ok: true }, { name: "api", ok: true },
   { name: "db", ok: false }, { name: "cache", ok: true },

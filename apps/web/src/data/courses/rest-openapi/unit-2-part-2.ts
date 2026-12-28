@@ -103,9 +103,9 @@ export const restOpenapiUnit2Part2Lessons: CourseLesson[] = [
             ar: "الآليات الأربع معرّفة بوصف مرشد لكل منها: مفتاح شريك في ترويسة، ورمز حامل بتنسيق معلن، و`OAuth2` بتدفقين ونطاقات موصوفة، واكتشاف هوية بعنوان واحد تستنتج الأدوات منه الباقي.",
             en: "The four mechanisms defined with a guiding description each: a partner key in a header, a bearer token with declared format, OAuth2 with two flows and described scopes, and identity discovery via one URL tools infer the rest from.",
           },
-          expectedOutput: `# Interactive docs render an Authorize dialog per scheme:
-# - X-API-Key input, Bearer token input, OAuth2 login with scope picker.
-# Nothing here enforces anything: enforcement is the server's job.`,
+          expectedOutput: `# مستندات تفاعلية تصيّر حوار Authorize لكل مخطط:
+# - مدخل X-API-Key، مدخل Bearer، دخول OAuth2 بمنتقي نطاق.
+# لا شيء هنا يفرض شيئًا: فرض مهمة خادم.`,
         },
         callout: {
           kind: "warning",
@@ -136,7 +136,7 @@ export const restOpenapiUnit2Part2Lessons: CourseLesson[] = [
         },
         code: {
           language: "yaml",
-          snippet: `# Root default: every operation needs a bearer token unless replaced.
+          snippet: `# افتراضي جذر: كل عملية تحتاج bearer ما لم تُستبدل.
 security:
   - bearerAuth: []
 paths:
@@ -145,7 +145,7 @@ paths:
       tags: [Health]
       operationId: healthCheck
       summary: Service health status
-      security: []            # explicitly public, overrides the root
+      security: []            # عام صراحة، يتجاوز جذر
       responses:
         "200":
           description: Service is healthy.
@@ -180,8 +180,8 @@ paths:
       summary: Issue a completion certificate
       security:
         - oauth: [certificates:issue]
-          partnerApiKey: []     # AND: both in one object
-        - bearerAuth: []        # OR: this alternative alone also works
+          partnerApiKey: []     # AND: كلاهما في كائن واحد
+        - bearerAuth: []        # OR: هذا البديل وحده يعمل أيضًا
       responses:
         "201":
           description: Certificate issued.
@@ -197,10 +197,10 @@ paths:
             ar: "متطلب جذري يرثه الجميع، وعملية عامة صراحة بقائمة فارغة، ونطاق قراءة لعملية ونطاق إصدار لأخرى، ومتطلب «و» بين `OAuth2` ومفتاح شريك مع بديل «أو» برمز حامل وحده.",
             en: "A root requirement everyone inherits, an explicitly public operation via empty list, a read scope for one operation and an issuing scope for another, and an AND requirement between OAuth2 and a partner key with an OR alternative of bearer alone.",
           },
-          expectedOutput: `# GET /health        -> no credentials needed (public override).
-# GET /progress      -> OAuth2 token with progress:read scope.
+          expectedOutput: `# GET /health -> بلا اعتماديات لازمة (تجاوز عام).
+# GET /progress -> رمز OAuth2 بنطاق progress:read.
 # POST /certificates -> (OAuth2 certificates:issue AND X-API-Key)
-#                       OR a bearer token. Nothing else passes.`,
+#                       أو bearer. لا شيء آخر يمر.`,
         },
         table: {
           title: {
@@ -340,7 +340,7 @@ paths:
       summary: End the current session
       security:
         - sessionCookie: []
-          csrfToken: []        # AND: both schemes in one object
+          csrfToken: []        # AND: مخططان في كائن واحد
       responses:
         "204":
           description: Session ended.
@@ -353,7 +353,7 @@ paths:
       tags: [Certificates]
       operationId: verifyCertificate
       summary: Publicly verify a certificate
-      security: []              # public by design, declared explicitly
+      security: []              # عام بتصميم، معلن صراحة
       parameters:
         - name: certificate_code
           in: path
@@ -374,9 +374,9 @@ paths:
             ar: "أمن سند كما هو: جلسة كوكيز افتراض جذري، ورمز `CSRF` يجتمع معها بمنطق «و» في العمليات المغيّرة، وعمليتان عامتان معلنتان صراحة بقائمة فارغة لا سهوًا.",
             en: "Sanad's security as it is: a cookie session as root default, a CSRF token combined with it by AND logic on state-changing operations, and two public operations declared explicitly with empty lists, not by oversight.",
           },
-          expectedOutput: `# POST /auth/logout without X-CSRFToken -> 403 (CSRF check failed).
-# POST /auth/logout without sessionid   -> 401 (authentication required).
-# GET /certificates/SA-HTML-2026-95A3F1 -> 200, no credentials, by design.`,
+          expectedOutput: `# POST /auth/logout بلا X-CSRFToken -> 403 (فحص CSRF فشل).
+# POST /auth/logout بلا sessionid -> 401 (مصادقة مطلوبة).
+# GET /certificates/SA-HTML-2026-95A3F1 -> 200، بلا اعتماديات، بتصميم.`,
         },
         callout: {
           kind: "security",
@@ -576,8 +576,8 @@ paths:
       operationId: listAllProgress
       summary: Progress across all enrolled courses
       security:
-        - sessionCookie: []     # browser alternative
-        - bearerAuth: []        # OR mobile alternative
+        - sessionCookie: []     # بديل متصفح
+        - bearerAuth: []        # أو بديل جوال
       responses:
         "200":
           description: Progress list.
@@ -598,7 +598,7 @@ paths:
         - $ref: "#/components/parameters/CourseSlug"
       security:
         - sessionCookie: []
-          csrfToken: []         # AND: unchanged browser protection
+          csrfToken: []         # AND: حماية متصفح بلا تغيير
       responses:
         "200":
           description: Updated course progress.
@@ -669,9 +669,9 @@ paths:
       },
     ],
     playgroundMode: "readonly",
-    code: `// security-evaluator.js - evaluate OpenAPI security requirements
-// Run: node security-evaluator.js
-// Requirement list = OR of alternatives; one object = AND of schemes.
+    code: `// security-evaluator.js - قيّم متطلبات أمان OpenAPI
+// شغّل: node security-evaluator.js
+// قائمة متطلبات = OR بدائل؛ كائن واحد = AND مخططات.
 function isAllowed(requirements, credentials) {
   if (requirements === undefined) return { allowed: true, reason: "no requirement declared" };
   if (requirements.length === 0) return { allowed: true, reason: "explicitly public" };
@@ -714,17 +714,17 @@ for (const [op, requirements] of Object.entries(operations)) {
   }
 }
 
-// Output (abridged):
+// مخرج (مختصر):
 // GET /health
-//   anonymous       ALLOW explicitly public
+//   مجهول سماح عام صراحة
 //   ...
 // POST /auth/logout
-//   browserSession  DENY  no alternative satisfied
-//   browserWithCsrf ALLOW satisfied: sessionCookie + csrfToken
+//   browserSession رفض لا بديل محقق
+//   browserWithCsrf سماح محقق: sessionCookie + csrfToken
 // POST /certificates
-//   partnerNoScope  DENY  no alternative satisfied
-//   partnerIssuer   ALLOW satisfied: oauth + partnerApiKey
-//   mobileToken     ALLOW satisfied: bearerAuth`,
+//   partnerNoScope رفض لا بديل محقق
+//   partnerIssuer سماح محقق: oauth + partnerApiKey
+//   mobileToken سماح محقق: bearerAuth`,
     quiz: [
       {
         questionAr:
@@ -949,9 +949,9 @@ for (const [op, requirements] of Object.entries(operations)) {
             ar: "أمثلة مسماة لحالات مشروعة متعددة في الجسم والرد، ومثال خطأ واحد كامل الشكل — وكل قيمة مطابقة لمخطط موضعها وقابلة للتحقق الآلي في `CI`.",
             en: "Named examples for multiple legitimate cases in body and response, and one complete error example—every value conforming to its position's schema and automatically verifiable in CI.",
           },
-          expectedOutput: `# Docs UI offers: passingAttempt / minimalAttempt request examples,
-# passed / failed response examples. CI validates each value
-# against its schema; a stale example fails the pull request.`,
+          expectedOutput: `# واجهة مستندات تعرض: أمثلة طلب passingAttempt / minimalAttempt،
+# أمثلة استجابة passed / failed. CI يتحقق كل قيمة
+# مقابل مخططها؛ مثال قديم يفشل طلب سحب.`,
         },
         callout: {
           kind: "warning",
@@ -982,7 +982,7 @@ for (const [op, requirements] of Object.entries(operations)) {
         },
         code: {
           language: "yaml",
-          snippet: `# .spectral.yaml - team style rules for the contract (illustrative)
+          snippet: `# .spectral.yaml - قواعد أسلوب فريق لعقد (توضيحي)
 extends: ["spectral:oas"]
 rules:
   operation-operationId-camel:
@@ -1032,7 +1032,7 @@ rules:
           expectedOutput: `# spectral lint docs/api-contract/openapi.yaml
 #  12:5  error  operation-operationId-camel  "Submit_Exam" must be camelCase
 #  40:3  warn   request-body-example         JSON body has no example
-# Pull request blocked until errors are fixed; warnings are reviewed.`,
+# طلب سحب محظور حتى تُصلح أخطاء؛ تحذيرات تُراجع.`,
         },
         table: {
           title: {
@@ -1135,7 +1135,7 @@ rules:
         },
         code: {
           language: "javascript",
-          snippet: `// contract-diff.js - classify contract changes as breaking or additive
+          snippet: `// contract-diff.js - صنّف تغييرات عقد كاسرة أو إضافية
 function diffContracts(before, after) {
   const breaking = [];
   const additive = [];
@@ -1285,18 +1285,18 @@ verdict: new API version or deprecation period required`,
         },
         solution: {
           language: "yaml",
-          code: `# .spectral.yaml - enable in this order: nullable, operationId,
-# summary, 401, example. Fix violations between each enablement.
+          code: `# .spectral.yaml - فعّل بهذا ترتيب: nullable وoperationId،
+# ملخص، 401، مثال. أصلح انتهاكات بين كل تفعيل.
 extends: ["spectral:oas"]
 rules:
-  # 3.1 nullability is a type array; legacy nullable is a silent bug.
+  # قابلية null في 3.1 مصفوفة نوع؛ nullable قديم خطأ صامت.
   no-legacy-nullable:
     description: Use type arrays instead of nullable in 3.1.
     severity: error
     given: $..nullable
     then:
       function: undefined
-  # Generated clients turn operationId into method names.
+  # عملاء مولّدون يحوّلون operationId لأسماء دوال.
   operation-id-camel:
     description: operationId is unique camelCase.
     severity: error
@@ -1305,7 +1305,7 @@ rules:
       function: pattern
       functionOptions:
         match: "^[a-z][a-zA-Z0-9]*$"
-  # Docs navigation and review both need a one-line summary.
+  # تنقل مستندات ومراجعة كلاهما يحتاج ملخص سطر واحد.
   operation-summary:
     description: Every operation has a summary.
     severity: error
@@ -1313,7 +1313,7 @@ rules:
     then:
       field: summary
       function: truthy
-  # Protected operations must promise the auth failure shape.
+  # عمليات محمية يجب أن تعد بشكل فشل مصادقة.
   protected-401:
     description: Operations declare a 401 response.
     severity: warn
@@ -1321,7 +1321,7 @@ rules:
     then:
       field: "401"
       function: truthy
-  # Consumers copy examples first; every JSON body carries one.
+  # مستهلكون ينسخون أمثلة أولًا؛ كل جسم JSON يحمل واحدًا.
   json-body-example:
     description: JSON request bodies carry an example.
     severity: warn
@@ -1366,7 +1366,7 @@ rules:
         },
         solution: {
           language: "javascript",
-          code: `// example-truth.js - validate embedded examples against their schema
+          code: `// example-truth.js - تحقق أمثلة مضمّنة مقابل مخططها
 const schema = {
   required: ["score_percent", "pass_threshold", "passed"],
   properties: {
@@ -1421,14 +1421,14 @@ console.log(failures ? failures + " false example(s): fix before merge"
                      : "all examples truthful");
 
 // Output:
-// example passed: truthful
-// example failed: truthful
-// example stale: FALSE
-//   missing required passed
-//   score_percent above maximum 100
-//   pass_threshold must be const 60, got 50
-//   level value expert not in enum
-// 1 false example(s): fix before merge`,
+// مثال ناجح: صادق
+// مثال فاشل: صادق
+// مثال قديم: خطأ
+//   مفقود مطلوب passed
+//   score_percent فوق أقصى 100
+//   pass_threshold يجب أن يكون const 60، حصل 50
+//   قيمة level expert ليست في enum
+// 1 مثال خطأ: أصلح قبل دمج`,
           explanation: {
             ar: "مدقق مصغر يكشف مثالًا متعفنًا بأربع مخالفات مسماة بدقة، وهو نموذج خطوة صدق الأمثلة في خط أنابيب حقيقي بمقياس أكبر.",
             en: "A miniature checker exposing a rotted example with four precisely named violations—a model of the example-truthfulness step in a real pipeline at larger scale.",
@@ -1488,8 +1488,8 @@ console.log(failures ? failures + " false example(s): fix before merge"
       },
     ],
     playgroundMode: "readonly",
-    code: `// example-checker.js - examples vs schema, plus mini contract lint
-// Run: node example-checker.js
+    code: `// example-checker.js - أمثلة مقابل مخطط، زائد تدقيق عقد مصغر
+// شغّل: node example-checker.js
 const contract = {
   paths: {
     "/exams/{module_id}/submit": {
@@ -1568,20 +1568,20 @@ for (const [path, item] of Object.entries(contract.paths)) {
 }
 
 if (problems.length) {
-  console.log("contract honesty problems:");
+  console.log("مشاكل صدق عقد:");
   problems.forEach((p) => console.log("  " + p));
 } else {
   console.log("contract is honest: examples match schemas, style rules pass");
 }
 
 // Output:
-// contract honesty problems:
-//   POST /exams/{module_id}/submit 200 example stale: missing required passed
-//   POST /exams/{module_id}/submit 200 example stale: score_percent must be 60, got 50
-//   POST /exams/{module_id}/submit 200 example stale: score_percent above maximum 100
-//   GET /legacy/report: operationId must be camelCase
-//   GET /legacy/report: missing summary
-//   GET /legacy/report: missing tags`,
+// مشاكل صدق عقد:
+//   POST /exams/{module_id}/submit 200 مثال قديم: مفقود مطلوب passed
+//   POST /exams/{module_id}/submit 200 مثال قديم: score_percent يجب 60، حصل 50
+//   POST /exams/{module_id}/submit 200 مثال قديم: score_percent فوق أقصى 100
+//   GET /legacy/report: operationId يجب camelCase
+//   GET /legacy/report: ملخص مفقود
+//   GET /legacy/report: وسوم مفقودة`,
     quiz: [
       {
         questionAr:
@@ -1742,7 +1742,7 @@ if (problems.length) {
         },
         code: {
           language: "javascript",
-          snippet: `// mini-codegen.js - generate TypeScript types from contract schemas
+          snippet: `// mini-codegen.js - ولّد أنواع TypeScript من مخططات عقد
 function tsType(schema, schemas) {
   if (schema.$ref) return schema.$ref.split("/").pop();
   if (schema.const !== undefined) return JSON.stringify(schema.const);
@@ -1846,7 +1846,7 @@ export interface ExamResult {
         },
         code: {
           language: "javascript",
-          snippet: `// mock-and-contract.js - mock responses from examples + contract checks
+          snippet: `// mock-and-contract.js - استجابات وهمية من أمثلة + فحوص عقد
 const contract = {
   "/progress": {
     get: {
@@ -1910,11 +1910,11 @@ function checkAgainstSchema(schema, value, where, problems) {
   }
 }
 
-// 1) Frontend develops against the mock before any real server exists.
+// 1) واجهة أمامية تطوّر مقابل وهمي قبل وجود أي خادم حقيقي.
 console.log("mock GET /progress ->", JSON.stringify(mockRespond("/progress", "get", "ok").body));
 console.log("mock unauthorized  ->", JSON.stringify(mockRespond("/progress", "get", "unauthorized").body));
 
-// 2) Later, contract tests judge live responses by the same schemas.
+// 2) لاحقًا، اختبارات عقد تحكم استجابات حية بنفس مخططات.
 const liveResponse = {
   status: 200,
   body: [{ course_slug: "django", completed_lessons: -3, status: "done" }],
@@ -2037,7 +2037,7 @@ contract test FAILED:
         },
         code: {
           language: "yaml",
-          snippet: `# .github/workflows/contract.yml - illustrative contract CI gate
+          snippet: `# .github/workflows/contract.yml - بوابة CI عقد توضيحية
 name: Contract Gate
 on:
   pull_request:
@@ -2050,24 +2050,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      # Layer 1: structure, references, style, example truthfulness
+      # طبقة 1: هيكل، مراجع، أسلوب، صدق مثال
       - name: Validate and lint the contract
         run: |
           npx @redocly/cli lint docs/api-contract/openapi.yaml
           npx spectral lint docs/api-contract/openapi.yaml
           node tools/check-examples.js docs/api-contract/openapi.yaml
-      # Layer 2: breaking-change detection vs the published contract
+      # طبقة 2: كشف تغيير كاسر مقابل عقد منشور
       - name: Detect breaking changes
         run: |
           npx oasdiff breaking origin/main:docs/api-contract/openapi.yaml \\
             docs/api-contract/openapi.yaml --fail-on ERR
-      # Layer 3: regenerate types; committed output must match exactly
+      # طبقة 3: أعد توليد أنواع؛ مخرج ملتزم يجب يطابق تمامًا
       - name: Regenerate frontend types and diff
         run: |
           npx openapi-typescript docs/api-contract/openapi.yaml \\
             -o /tmp/api-types.ts
           diff -u apps/web/src/lib/api-types.ts /tmp/api-types.ts
-      # Layer 4: live responses judged by the declared contract
+      # طبقة 4: استجابات حية محكومة بعقد معلن
       - name: Contract tests against the test server
         run: |
           docker compose up -d api-test
@@ -2077,11 +2077,11 @@ jobs:
             ar: "بوابة عقد توضيحية بأربع طبقات متدرجة السرعة: تحقق وتدقيق وصدق أمثلة، كشف كسر، إعادة توليد أنواع ومقارنة انحراف، واختبارات عقد حية — أي فشل يمنع الدمج برسالة مرشدة.",
             en: "An illustrative four-layer contract gate ordered by speed: validation, linting, and example truthfulness; break detection; type regeneration with drift diff; and live contract tests—any failure blocks merge with a guiding message.",
           },
-          expectedOutput: `# Layer 1: lint clean, examples truthful.
-# Layer 2: no breaking changes vs published contract.
-# Layer 3: regenerated types match committed api-types.ts.
-# Layer 4: 14 operations, live responses match declared schemas.
-# Verdict: merge allowed. The contract guards itself.`,
+          expectedOutput: `# طبقة 1: تدقيق نظيف، أمثلة صادقة.
+# طبقة 2: لا تغييرات كاسرة مقابل عقد منشور.
+# طبقة 3: أنواع معاد توليدها تطابق api-types.ts ملتزم.
+# طبقة 4: 14 عملية، استجابات حية تطابق مخططات معلنة.
+# حكم: دمج مسموح. عقد يحرس نفسه.`,
         },
         callout: {
           kind: "note",
@@ -2159,7 +2159,7 @@ jobs:
         },
         solution: {
           language: "javascript",
-          code: `// mini-client-gen.js - generate typed client functions from operations
+          code: `// mini-client-gen.js - ولّد دوال عميل مكتوبة النوع من عمليات
 const operations = [
   {
     operationId: "getCourseProgress",
@@ -2255,10 +2255,10 @@ console.log(generateClient(operations));
         },
         solution: {
           language: "yaml",
-          code: `# Contract gate design - one team, known consumer (the web app).
-# Consumer-driven contracts deferred: one consumer, same team,
-# same release train. Revisit when a second independent consumer
-# (mobile app or partner) ships on its own schedule.
+          code: `# تصميم بوابة عقد - فريق واحد، مستهلك معروف (تطبيق ويب).
+# عقود مدفوعة مستهلك مؤجلة: مستهلك واحد، نفس فريق،
+# نفس قطار إصدار. أعد زيارة حين مستهلك مستقل ثانٍ
+# (تطبيق جوال أو شريك) يشحن بجدوله الخاص.
 name: Contract Gate
 on:
   pull_request:
@@ -2270,29 +2270,29 @@ jobs:
   contract:
     runs-on: ubuntu-latest
     steps:
-      # Layer 1 (seconds): structure, references, style, examples.
-      # Failure message names file, line, and rule.
+      # طبقة 1 (ثوانٍ): هيكل، مراجع، أسلوب، أمثلة.
+      # رسالة فشل تسمي ملفًا وسطرًا وقاعدة.
       - name: Validate, lint, check examples
         run: |
           npx @redocly/cli lint docs/api-contract/openapi.yaml
           npx spectral lint docs/api-contract/openapi.yaml
           node tools/check-examples.js docs/api-contract/openapi.yaml
-      # Layer 2 (seconds): breaking changes vs published contract.
-      # Failure lists each breaking change; fix is deprecation or
-      # a new API version, never a silent merge.
+      # طبقة 2 (ثوانٍ): تغييرات كاسرة مقابل عقد منشور.
+      # فشل يسرد كل تغيير كاسر؛ إصلاح إهمال أو
+      # نسخة API جديدة، أبدًا دمج صامت.
       - name: Detect breaking changes
         run: |
           npx oasdiff breaking origin/main:docs/api-contract/openapi.yaml \\
             docs/api-contract/openapi.yaml --fail-on ERR
-      # Layer 3 (seconds): regenerate types, diff vs committed.
-      # Failure means hand-edited generated file or stale types;
-      # fix is amend contract + regenerate, never edit output.
+      # طبقة 3 (ثوانٍ): أعد توليد أنواع، فرق مقابل ملتزم.
+      # فشل يعني ملف مولّد محرر يدويًا أو أنواع قديمة؛
+      # إصلاح عدّل عقد + أعد توليد، أبدًا تحرر مخرج.
       - name: Regenerate types and diff
         run: |
           npx openapi-typescript docs/api-contract/openapi.yaml -o /tmp/api-types.ts
           diff -u apps/web/src/lib/api-types.ts /tmp/api-types.ts
-      # Layer 4 (minutes): live contract tests, slowest last.
-      # Failure names operation, expected schema, actual response.
+      # طبقة 4 (دقائق): اختبارات عقد حية، أبطأ أخيرًا.
+      # فشل يسمي عملية ومخططًا متوقعًا واستجابة فعلية.
       - name: Contract tests
         run: |
           docker compose up -d api-test
@@ -2358,8 +2358,8 @@ jobs:
       },
     ],
     playgroundMode: "readonly",
-    code: `// contract-pipeline.js - the whole unit as one automated gate
-// Run: node contract-pipeline.js
+    code: `// contract-pipeline.js - وحدة كاملة كبوابة آلية واحدة
+// شغّل: node contract-pipeline.js
 const contract = {
   openapi: "3.1.0",
   info: { title: "Sanad Academy API", version: "0.1.0" },
@@ -2396,8 +2396,8 @@ const layers = [
   ["protected ops declare 401", () => Object.values(contract.paths).every((item) =>
     Object.values(item).every((op) =>
       (op.security && op.security.length === 0) || !!(op.responses || {})["401"]))],
-  ["generated types up to date", () => true], // diff step in real CI
-  ["live contract tests", () => true],        // test-server step in real CI
+  ["generated types up to date", () => true], // خطوة فرق في CI حقيقي
+  ["live contract tests", () => true],        // خطوة خادم اختبار في CI حقيقي
 ];
 
 let failed = 0;
@@ -2411,13 +2411,13 @@ console.log(failed
   : "verdict: merge allowed - contract, examples, and code agree");
 
 // Output:
-// PASS structure+references
-// PASS style lint
-// PASS example truthfulness
-// PASS protected ops declare 401
-// PASS generated types up to date
-// PASS live contract tests
-// verdict: merge allowed - contract, examples, and code agree`,
+// نجاح هيكل+مراجع
+// نجاح تدقيق أسلوب
+// نجاح صدق مثال
+// نجاح عمليات محمية تعلن 401
+// نجاح أنواع مولّدة محدثة
+// نجاح اختبارات عقد حية
+// حكم: دمج مسموح - عقد وأمثلة وكود متفقون`,
     quiz: [
       {
         questionAr:

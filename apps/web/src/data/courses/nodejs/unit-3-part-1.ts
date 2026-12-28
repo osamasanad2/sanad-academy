@@ -65,11 +65,11 @@ export const nodejsUnit3Part1Lessons: CourseLesson[] = [
         },
         code: {
           language: "javascript",
-          snippet: `// pricing.test.mjs — run with: node --test
+          snippet: `// pricing.test.mjs — شغّل بـ: node --test
 import { describe, it, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 
-// Pure business logic under test (normally imported from ./pricing.mjs)
+// منطق عمل نقي قيد اختبار (عادة مستورد من ./pricing.mjs)
 function applyDiscount(priceCents, percent) {
   if (!Number.isInteger(priceCents) || priceCents < 0) {
     throw new TypeError("priceCents must be a non-negative integer");
@@ -89,7 +89,7 @@ async function fetchCoupon(code, lookup) {
 describe("applyDiscount", () => {
   let basePrice;
   beforeEach(() => {
-    basePrice = 10_000; // fresh state before every test
+    basePrice = 10_000; // حالة جديدة قبل كل اختبار
   });
 
   it("applies a percentage discount and rounds to whole cents", () => {
@@ -164,11 +164,11 @@ describe("fetchCoupon", () => {
         },
         code: {
           language: "javascript",
-          snippet: `// registration.test.mjs — run with: node --test
+          snippet: `// registration.test.mjs — شغّل بـ: node --test
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 
-// Dependencies arrive as parameters: the function is testable by design.
+// اعتماديات تصل وسائط: دالة قابلة اختبار بتصميم.
 async function registerUser(email, { users, mailer }) {
   const existing = await users.findByEmail(email);
   if (existing) throw new Error("Email already registered");
@@ -179,7 +179,7 @@ async function registerUser(email, { users, mailer }) {
 
 describe("registerUser", () => {
   it("inserts the user and sends exactly one welcome email", async (t) => {
-    // Fake: a working in-memory replacement for the users repository
+    // وهمي: بديل ذاكرة عامل لمستودع مستخدمين
     const store = new Map();
     const users = {
       findByEmail: async (email) => store.get(email) ?? null,
@@ -188,7 +188,7 @@ describe("registerUser", () => {
         return record;
       },
     };
-    // Spy: records calls while doing nothing real
+    // جاسوس: يسجل استدعاءات بينما لا يفعل شيئًا حقيقيًا
     const sendWelcome = t.mock.fn(async () => {});
 
     const user = await registerUser("sara@example.com", {
@@ -203,7 +203,7 @@ describe("registerUser", () => {
   });
 
   it("rejects duplicates and never sends an email", async (t) => {
-    // Stub: pre-arranged answer, no state at all
+    // بديل: إجابة مرتبة مسبقًا، بلا حالة إطلاقًا
     const users = {
       findByEmail: async () => ({ email: "sara@example.com" }),
       insert: t.mock.fn(async () => {
@@ -231,7 +231,7 @@ describe("registerUser", () => {
     assert.equal(expired, false);
     t.mock.timers.tick(60 * 1000);
     assert.equal(expired, true);
-    // Timers are restored automatically when the test finishes.
+    // مؤقتات تُستعاد تلقائيًا حين اختبار ينتهي.
   });
 });`,
           explanation: {
@@ -337,7 +337,7 @@ describe("registerUser", () => {
         },
         code: {
           language: "javascript",
-          snippet: `// package.json — test scripts for a Node.js 22 service
+          snippet: `// package.json — سكربتات اختبار لخدمة Node.js 22
 // {
 //   "type": "module",
 //   "scripts": {
@@ -347,7 +347,7 @@ describe("registerUser", () => {
 //   }
 // }
 
-// quota.mjs — logic whose branches coverage will audit
+// quota.mjs — منطق فروعه ستُدقق تغطية
 export function checkQuota(used, limit) {
   if (limit <= 0) return { allowed: false, reason: "no-plan" };
   if (used >= limit) return { allowed: false, reason: "exhausted" };
@@ -355,10 +355,10 @@ export function checkQuota(used, limit) {
   return { allowed: true, reason: "ok" };
 }
 
-// quota.test.mjs — one test per branch, including the error paths
+// quota.test.mjs — اختبار لكل فرع، شامل مسارات خطأ
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-// (separate test file) import { checkQuota } from "./quota.mjs";
+// (ملف اختبار منفصل) import { checkQuota } from "./quota.mjs";
 
 describe("checkQuota", () => {
   it("denies access when the plan has no quota", () => {
@@ -477,10 +477,10 @@ export function validatePassword(password) {
   return { valid: errors.length === 0, errors };
 }
 
-// password.test.mjs — run with: node --test
+// password.test.mjs — شغّل بـ: node --test
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-// (separate test file) import { validatePassword } from "./password.mjs";
+// (ملف اختبار منفصل) import { validatePassword } from "./password.mjs";
 
 describe("validatePassword", () => {
   it("accepts a strong password", () => {
@@ -554,10 +554,10 @@ export async function fetchWithRetry(fn, { retries = 3, delayMs = 100 } = {}) {
   throw lastError;
 }
 
-// retry.test.mjs — run with: node --test
+// retry.test.mjs — شغّل بـ: node --test
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-// (separate test file) import { fetchWithRetry } from "./retry.mjs";
+// (ملف اختبار منفصل) import { fetchWithRetry } from "./retry.mjs";
 
 describe("fetchWithRetry", () => {
   it("returns immediately when the first attempt succeeds", async (t) => {
@@ -586,7 +586,7 @@ describe("fetchWithRetry", () => {
       () => fetchWithRetry(fn, { retries: 2, delayMs: 0 }),
       /permanent failure/,
     );
-    assert.equal(fn.mock.callCount(), 3); // 1 initial + 2 retries
+    assert.equal(fn.mock.callCount(), 3); // 1 أولي + إعادتان
   });
 });`,
           explanation: {
@@ -649,10 +649,10 @@ describe("fetchWithRetry", () => {
     ],
     playgroundMode: "readonly",
     code: `// complete-testing-demo.mjs (Node.js 22 LTS ESM)
-// A self-contained tour: pure logic + doubles + frozen timers, no test runner needed.
+// جولة مكتملة ذاتيًا: منطق نقي + بدائل + مؤقتات مجمدة، بلا مشغّل اختبار لازم.
 import assert from "node:assert/strict";
 
-// --- Logic under test: dependencies injected, never constructed inside ---
+// --- منطق قيد اختبار: اعتماديات محقونة، أبدًا منشأة داخليًا ---
 async function enrollStudent(studentId, courseId, { enrollments, mailer, now }) {
   const existing = await enrollments.find(studentId, courseId);
   if (existing) throw new Error("Already enrolled");
@@ -668,7 +668,7 @@ function discountForPlan(plan, priceCents) {
   return Math.round(priceCents * (1 - rates[plan] / 100));
 }
 
-// --- Fake repository with real state ---
+// --- مستودع وهمي بحالة حقيقية ---
 const store = new Map();
 const enrollments = {
   find: async (s, c) => store.get(\`\${s}:\${c}\`) ?? null,
@@ -678,7 +678,7 @@ const enrollments = {
   },
 };
 
-// --- Spy mailer recording its calls ---
+// --- بريد جاسوس يسجل استدعاءاته ---
 const sentMail = [];
 const mailer = {
   sendConfirmation: async (studentId, courseId) => {
@@ -686,7 +686,7 @@ const mailer = {
   },
 };
 
-// --- Frozen clock: deterministic timestamps ---
+// --- ساعة مجمدة: طوابع زمنية حتمية ---
 const fixedNow = () => new Date("2026-12-26T10:00:00.000Z");
 
 const record = await enrollStudent("u_42", "nodejs-101", {
@@ -869,12 +869,12 @@ console.log("All demo assertions passed.");`,
         },
         code: {
           language: "javascript",
-          snippet: `// courses-api.test.mjs — run with: node --test
+          snippet: `// courses-api.test.mjs — شغّل بـ: node --test
 import { describe, it, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 
-// Factory pattern: build the app without listening (normally in ./app.mjs)
+// نمط مصنع: ابنِ تطبيقًا دون استماع (عادة في ./app.mjs)
 function createApp({ store }) {
   return createServer(async (req, res) => {
     const send = (status, payload, headers = {}) => {
@@ -925,7 +925,7 @@ describe("courses API (integration)", () => {
   });
 
   after(async () => {
-    server.closeAllConnections(); // drop keep-alive sockets first
+    server.closeAllConnections(); // أسقط مقابس keep-alive أولًا
     await new Promise((resolve) => server.close(resolve));
   });
 
@@ -1079,10 +1079,10 @@ describe("courses API (integration)", () => {
         },
         code: {
           language: "javascript",
-          snippet: `// test-db.mjs — helpers shared by integration tests (Node.js 22 ESM)
+          snippet: `// test-db.mjs — مساعدات مشتركة باختبارات تكامل (Node.js 22 ESM)
 import { randomUUID } from "node:crypto";
 
-// Guard rail: refuse to seed or truncate anything that is not a test DB.
+// حاجز: ارفض بذر أو اقتطاع أي شيء ليس قاعدة اختبار.
 export function assertTestDatabase(url) {
   const { pathname } = new URL(url);
   const dbName = pathname.replace(/^\\//, "");
@@ -1095,12 +1095,12 @@ export function assertTestDatabase(url) {
   return dbName;
 }
 
-// Unique identity per test: parallel-safe without any truncation.
+// هوية فريدة لكل اختبار: آمن متوازيًا دون أي اقتطاع.
 export function uniqueEmail(prefix = "user") {
   return \`\${prefix}-\${randomUUID()}@example.com\`;
 }
 
-// Seed helper: insert exactly what this test needs, return the rows.
+// مساعد بذر: أدخل بالضبط ما يحتاجه هذا اختبار، أعد صفوف.
 export async function seedUser(pool, overrides = {}) {
   const email = overrides.email ?? uniqueEmail();
   const { rows } = await pool.query(
@@ -1110,20 +1110,20 @@ export async function seedUser(pool, overrides = {}) {
   return rows[0];
 }
 
-// Teardown helper: delete only what this test created (by id).
+// مساعد هدم: احذف فقط ما أنشأه هذا اختبار (بمعرّف).
 export async function deleteUsers(pool, ids) {
   if (ids.length === 0) return;
   await pool.query("DELETE FROM users WHERE id = ANY($1::uuid[])", [ids]);
 }
 
-// Full reset for suites that truly need a clean slate (serial only).
+// إعادة تعيين كاملة لحزم تحتاج حقًا لوحًا نظيفًا (تسلسلي فقط).
 export async function resetDatabase(pool) {
   await pool.query(
     "TRUNCATE TABLE enrollments, courses, users RESTART IDENTITY CASCADE",
   );
 }
 
-// Redis: always a dedicated test database index, flushed between suites.
+// Redis: دائمًا فهرس قاعدة اختبار مخصص، يُفرّغ بين حزم.
 export async function resetTestRedis(redis) {
   const dbIndex = Number(process.env.TEST_REDIS_DB ?? "15");
   if (dbIndex === 0) {
@@ -1169,14 +1169,14 @@ uniqueEmail() -> "user-3f9c1e2a-...@example.com" (different every call)`,
         },
         code: {
           language: "yaml",
-          snippet: `# .github/workflows/ci.yml — deterministic CI for a Node.js 22 service
+          snippet: `# .github/workflows/ci.yml — CI حتمي لخدمة Node.js 22
 name: CI
 on:
   push:
     branches: [main]
   pull_request:
 
-# Least privilege: the pipeline only needs to read the repository.
+# أقل امتياز: خط يحتاج قراءة مستودع فقط.
 permissions:
   contents: read
 
@@ -1232,8 +1232,8 @@ jobs:
           --test-coverage-lines=85
           --test-coverage-branches=75
           --test
-      # Secrets come from the CI secret store, never from the repository,
-      # and are only exposed to the steps that truly need them.`,
+      # أسرار تأتي من مخزن أسرار CI، أبدًا من مستودع،
+      # وتُكشف فقط لخطوات تحتاجها حقًا.`,
           explanation: {
             ar: "يُظهر خط CI التسلسل الحتمي كاملًا: خدمات PostgreSQL وRedis عابرة بفحوص صحة قبل بدء الاختبارات، تثبيت بملف قفل مجمّد يفشل عند أي انحراف عن `pnpm-lock.yaml`، فحص تنسيق وأنواع قبل الاختبارات الأبطأ، وبوابة تغطية، وصلاحيات قراءة فقط للوظيفة كلها.",
             en: "The pipeline shows the full deterministic sequence: ephemeral PostgreSQL and Redis services with health checks before tests start, a frozen-lockfile install that fails on any drift from `pnpm-lock.yaml`, lint and type-check before the slower tests, a coverage gate, and read-only permissions for the whole job.",
@@ -1321,7 +1321,7 @@ jobs:
         },
         solution: {
           language: "javascript",
-          code: `// login-api.test.mjs — run with: node --test
+          code: `// login-api.test.mjs — شغّل بـ: node --test
 import { describe, it, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
@@ -1347,7 +1347,7 @@ function createLoginApp({ users }) {
       return send(400, { error: "email-and-password-required" });
     }
     const user = users.get(body.email);
-    // One identical error for unknown email AND wrong password.
+    // خطأ متطابق واحد لبريد مجهول وكلمة مرور خاطئة.
     if (!user || user.password !== body.password) {
       return send(401, { error: "invalid-credentials" });
     }
@@ -1435,14 +1435,14 @@ describe("POST /login (integration)", () => {
         },
         solution: {
           language: "javascript",
-          code: `// registration.integration.test.mjs — run with: node --test
-// Requires TEST_DATABASE_URL pointing at an ephemeral test database.
+          code: `// registration.integration.test.mjs — شغّل بـ: node --test
+// يتطلب TEST_DATABASE_URL يشير لقاعدة اختبار زائلة.
 import { describe, it, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
-// import { Pool } from "pg"; // real driver in the project
+// import { Pool } from "pg"; // محرك حقيقي في مشروع
 
-// Stand-in pool illustrating the exact query shapes used below.
+// تجمع بديل يوضح أشكال استعلام دقيقة مستخدمة أدناه.
 function createFakePool() {
   const rows = new Map();
   return {
@@ -1482,14 +1482,14 @@ async function registerUser(pool, email) {
 describe("registerUser (integration)", () => {
   let pool;
   before(() => {
-    pool = createFakePool(); // in CI: new Pool({ connectionString: TEST_DATABASE_URL })
+    pool = createFakePool(); // في CI: new Pool({ connectionString: TEST_DATABASE_URL })
   });
   after(async () => {
     await pool.end();
   });
 
   it("registers a new user and reads it back by id", async () => {
-    // Unique per run: no collision with parallel tests or previous runs.
+    // فريد لكل تشغيل: بلا تصادم مع اختبارات متوازية أو تشغيلات سابقة.
     const email = \`user-\${randomUUID()}@example.com\`;
     const created = await registerUser(pool, email);
     assert.equal(created.email, email);
@@ -1570,12 +1570,12 @@ describe("registerUser (integration)", () => {
     ],
     playgroundMode: "readonly",
     code: `// complete-integration-demo.mjs (Node.js 22 LTS ESM)
-// Boots a real HTTP server on an ephemeral port and tests it with fetch.
+// يبدأ خادم HTTP حقيقيًا على منفذ زائل ويختبره بـfetch.
 import { createServer } from "node:http";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 
-// --- App factory: dependencies injected, not yet listening ---
+// --- مصنع تطبيق: اعتماديات محقونة، لم يستمع بعد ---
 function createApp({ store }) {
   return createServer(async (req, res) => {
     const send = (status, payload, headers = {}) => {
@@ -1615,7 +1615,7 @@ function createApp({ store }) {
   });
 }
 
-// --- Boot on an ephemeral port: the OS picks a free one ---
+// --- ابدأ على منفذ زائل: نظام تشغيل يختار حرًا ---
 const server = createApp({ store: new Map() });
 await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const baseUrl = \`http://127.0.0.1:\${server.address().port}\`;
@@ -1625,7 +1625,7 @@ const request = (path, options = {}) =>
   fetch(\`\${baseUrl}\${path}\`, { ...options, signal: AbortSignal.timeout(2_000) });
 
 try {
-  // Unique data per run: parallel-safe by construction.
+  // بيانات فريدة لكل تشغيل: آمن متوازيًا ببناء.
   const email = \`student-\${randomUUID()}@example.com\`;
 
   const created = await request("/enrollments", {
@@ -1824,7 +1824,7 @@ try {
         },
         code: {
           language: "javascript",
-          snippet: `// logger.mjs — structured JSON logging with correlation IDs (Node.js 22)
+          snippet: `// logger.mjs — تسجيل JSON مهيكل بمعرّفات ارتباط (Node.js 22)
 import { AsyncLocalStorage } from "node:async_hooks";
 import { randomUUID } from "node:crypto";
 
@@ -1860,7 +1860,7 @@ function write(level, msg, fields = {}) {
     userId: context.userId,
     ...redact(fields),
   };
-  // One JSON object per line: machines parse it, humans grep it.
+  // كائن JSON واحد لكل سطر: آلات تحلّله، بشر يبحثون فيه.
   const line = JSON.stringify(entry);
   if (level === "error") console.error(line);
   else console.log(line);
@@ -1873,7 +1873,7 @@ export const logger = {
   error: (msg, fields) => write("error", msg, fields),
 };
 
-// Wrap each HTTP request: context flows through every await automatically.
+// غلّف كل طلب HTTP: سياق يتدفق عبر كل await تلقائيًا.
 export function withRequestContext(req, res, handler) {
   const incoming = req.headers["x-request-id"];
   const requestId =
@@ -1924,9 +1924,9 @@ export function setContextUser(userId) {
         },
         code: {
           language: "javascript",
-          snippet: `// metrics.mjs — RED metrics with a latency histogram (Node.js 22 ESM)
-// In production, export these via your metrics library / OpenTelemetry;
-// the shapes below are the concepts every such library implements.
+          snippet: `// metrics.mjs — مقاييس RED بمدرج زمن كمون (Node.js 22 ESM)
+// في إنتاج، صدّر هذه عبر مكتبة مقاييسك / OpenTelemetry؛
+// أشكال أدناه مفاهيم تنفذها كل مكتبة كهذه.
 
 const BUCKETS_MS = [5, 10, 25, 50, 100, 250, 500, 1000, 2500, 5000];
 
@@ -1942,7 +1942,7 @@ class Histogram {
     this.#counts[index === -1 ? BUCKETS_MS.length : index] += 1;
   }
 
-  // Approximate percentile from bucket counts (upper bound of the bucket).
+  // نسبة مئوية تقريبية من أعداد دلاء (حد أعلى دلو).
   percentile(p) {
     if (this.#total === 0) return 0;
     const target = Math.ceil((p / 100) * this.#total);
@@ -1964,7 +1964,7 @@ class Histogram {
   }
 }
 
-// RED per route template (low-cardinality label: "/courses/:id", never raw ids)
+// RED لكل قالب مسار (وسم منخفض عدد: "/courses/:id"، أبدًا معرّفات خام)
 const routes = new Map();
 function routeMetrics(route) {
   if (!routes.has(route)) {
@@ -1975,9 +1975,9 @@ function routeMetrics(route) {
 
 export function recordRequest(route, statusCode, durationMs) {
   const m = routeMetrics(route);
-  m.requests += 1; // Rate (counter)
-  if (statusCode >= 500) m.errors += 1; // Errors (counter)
-  m.latency.observe(durationMs); // Duration (histogram)
+  m.requests += 1; // معدل (عدّاد)
+  if (statusCode >= 500) m.errors += 1; // أخطاء (عدّاد)
+  m.latency.observe(durationMs); // مدة (مدرج)
 }
 
 export function snapshot() {
@@ -1995,7 +1995,7 @@ export function snapshot() {
   return out;
 }
 
-// USE gauges for process resources, sampled on an interval:
+// مقاييس USE لموارد عملية، معيّنة على فاصل:
 export function resourceGauges() {
   const memory = process.memoryUsage();
   return {
@@ -2014,7 +2014,7 @@ export function resourceGauges() {
     "meanMs": 118, "p50Ms": 50, "p95Ms": 250, "p99Ms": 2500
   }
 }
-// Mean looks fine (118ms) while p99 exposes a 2.5s tail.`,
+// متوسط يبدو سليمًا (118ms) بينما p99 يكشف ذيل 2.5s.`,
         },
         table: {
           title: {
@@ -2115,7 +2115,7 @@ export function resourceGauges() {
           snippet: `// health-and-diagnostics.mjs (Node.js 22 ESM)
 import diagnosticsChannel from "node:diagnostics_channel";
 
-// --- diagnostics_channel: publish only when someone is listening ---
+// --- diagnostics_channel: انشر فقط حين شخص يستمع ---
 const queryChannel = diagnosticsChannel.channel("sanad:db:query");
 
 export async function timedQuery(name, run) {
@@ -2136,32 +2136,32 @@ export async function timedQuery(name, run) {
         name,
         durationMs: Math.round(performance.now() - startedAt),
         ok: false,
-        errorName: err.name, // never publish secrets or raw SQL with values
+        errorName: err.name, // أبدًا تنشر أسرارًا أو SQL خامًا بقيم
       });
     }
     throw err;
   }
 }
 
-// A monitoring tool subscribes without the app importing it:
+// أداة مراقبة تشترك دون استيراد تطبيق لها:
 diagnosticsChannel.subscribe("sanad:db:query", (message) => {
   if (message.durationMs > 500) {
     console.warn(JSON.stringify({ level: "warn", msg: "slow query", ...message }));
   }
 });
 
-// --- Health endpoints: liveness is dependency-free, readiness is not ---
+// --- نقاط صحة: حيوية بلا اعتماديات، جاهزية ليست ---
 export function createHealthHandlers({ checkDatabase, checkRedis }) {
   return {
-    // Liveness: the process can answer at all. No dependency checks here,
-    // or a database outage would restart every replica simultaneously.
+    // حيوية: عملية تستطيع رد إطلاقًا. بلا فحوص اعتماديات هنا،
+    // أو انقطاع قاعدة كان سيعيد تشغيل كل نسخة تزامنيًا.
     healthz(req, res) {
       res.writeHead(200, { "content-type": "application/json" });
       res.end(JSON.stringify({ status: "alive", uptimeSec: Math.round(process.uptime()) }));
     },
 
-    // Readiness: dependencies reachable within a short deadline?
-    // Failure removes this replica from the balancer; it is NOT killed.
+    // جاهزية: اعتماديات قابلة وصول داخل موعد قصير؟
+    // فشل يزيل هذه نسخة من موازن؛ لا تُقتل.
     async readyz(req, res) {
       const checks = {};
       const probe = async (name, fn) => {
@@ -2194,7 +2194,7 @@ export function createHealthHandlers({ checkDatabase, checkRedis }) {
           expectedOutput: `GET /healthz -> 200 {"status":"alive","uptimeSec":3600}
 GET /readyz  -> 200 {"status":"ready","checks":{"database":"ok","redis":"ok"}}
 GET /readyz  -> 503 {"status":"not-ready","checks":{"database":"failed","redis":"ok"}}
-// Replica leaves the balancer but keeps running until the DB recovers.`,
+// نسخة تغادر موازنًا لكن تبقى عاملة حتى تتعافى قاعدة.`,
         },
         callout: {
           kind: "warning",
@@ -2282,7 +2282,7 @@ export function getRequestId() {
   return als.getStore()?.requestId;
 }
 
-// routeTemplate: e.g. "/courses/:id" — passed by the router, never raw ids.
+// routeTemplate: مثل "/courses/:id" — يمرره موجه، أبدًا معرّفات خام.
 export function requestLogger(routeTemplate, handler) {
   return (req, res) => {
     const incoming = req.headers["x-request-id"];
@@ -2303,7 +2303,7 @@ export function requestLogger(routeTemplate, handler) {
         route: routeTemplate,
         statusCode: res.statusCode,
         durationMs: Math.round(performance.now() - startedAt),
-        // Deliberately absent: headers, body, query string, cookies.
+        // غائب بقصد: ترويسات، جسم، سلسلة استعلام، كوكيز.
       };
       console.log(JSON.stringify(entry));
     });
@@ -2312,7 +2312,7 @@ export function requestLogger(routeTemplate, handler) {
   };
 }
 
-// Usage with node:http:
+// استخدام مع node:http:
 // const server = createServer(requestLogger("/courses/:id", handler));`,
           explanation: {
             ar: "يلتقط الوسيط معرّف الارتباط أو يولّده، وينشره بـ`AsyncLocalStorage` لبقية السلسلة، ويكتب عند `finish` سطرًا واحدًا بالحقول الآمنة فقط، فيستحيل هيكليًا تسرب الترويسات أو الجسم.",
@@ -2347,7 +2347,7 @@ export function requestLogger(routeTemplate, handler) {
         },
         solution: {
           language: "javascript",
-          code: `// health.mjs (Node.js 22 ESM) — pool and redis are injected dependencies.
+          code: `// health.mjs (Node.js 22 ESM) — تجمع وredis اعتماديات محقونة.
 
 function withDeadline(promise, ms) {
   return Promise.race([
@@ -2365,12 +2365,12 @@ export function createHealthHandlers({ pool, redis }) {
   };
 
   return {
-    // Liveness: process alive? No dependencies, ever.
+    // حيوية: عملية حية؟ بلا اعتماديات، أبدًا.
     healthz(req, res) {
       sendJson(res, 200, { status: "alive" });
     },
 
-    // Readiness: can this replica serve traffic right now?
+    // جاهزية: هل تستطيع هذه نسخة خدمة حركة الآن؟
     async readyz(req, res) {
       const checks = { database: "ok", redis: "ok" };
       const probes = [
@@ -2395,9 +2395,9 @@ export function createHealthHandlers({ pool, redis }) {
   };
 }
 
-// Wire into the router before auth middleware: health checks must stay
-// reachable by the load balancer without credentials, and must reveal
-// nothing beyond ok/failed (no versions, no connection strings).`,
+// صِل في موجه قبل وسيط مصادقة: فحوص صحة يجب تبقى
+// قابلة وصول بموازن حمل دون اعتماديات، ويجب تكشف
+// لا شيء عدا ok/failed (لا نسخ، لا سلاسل اتصال).`,
           explanation: {
             ar: "يفصل الحل الفحصين فصلًا كاملًا: حياة فورية بلا تبعيات تمنع عاصفة إعادة التشغيل، وجاهزية بمهلة ثانية لكل تبعية تعيد تفاصيل آمنة و`503` تُخرج النسخة من الموازن دون قتلها.",
             en: "The solution separates the checks completely: instant dependency-free liveness preventing restart storms, and readiness with a one-second deadline per dependency returning safe detail and `503` that removes the replica from the balancer without killing it.",
@@ -2458,7 +2458,7 @@ export function createHealthHandlers({ pool, redis }) {
     ],
     playgroundMode: "readonly",
     code: `// complete-observability-demo.mjs (Node.js 22 LTS ESM)
-// Structured logs + correlation IDs + RED metrics + health semantics.
+// سجلات مهيكلة + معرّفات ارتباط + مقاييس RED + دلالات صحة.
 import { AsyncLocalStorage } from "node:async_hooks";
 import { randomUUID } from "node:crypto";
 import assert from "node:assert/strict";
@@ -2488,7 +2488,7 @@ function log(level, msg, fields = {}) {
   );
 }
 
-// --- RED metrics: counters + latency samples per route template ---
+// --- مقاييس RED: عدّادات + عينات كمون لكل قالب مسار ---
 const metrics = new Map();
 function record(route, statusCode, durationMs) {
   if (!metrics.has(route)) {
@@ -2505,10 +2505,10 @@ function percentile(samples, p) {
   return sorted[index];
 }
 
-// --- Simulated request handling inside a correlation context ---
+// --- معالجة طلب محاكاة داخل سياق ارتباط ---
 async function handleLogin(email, password) {
   const startedAt = performance.now();
-  log("info", "login attempt", { email, password }); // password redacted
+  log("info", "login attempt", { email, password }); // كلمة مرور منقحة
   await new Promise((resolve) => setTimeout(resolve, 5));
   const ok = password === "correct-horse";
   const statusCode = ok ? 200 : 401;
@@ -2524,7 +2524,7 @@ for (let i = 0; i < 20; i += 1) {
   );
 }
 
-// One slow outlier to expose why the average lies:
+// قيمة شاذة بطيئة واحدة لكشف لماذا متوسط يكذب:
 record("POST /login", 200, 4_000);
 const login = metrics.get("POST /login");
 const mean = login.samples.reduce((a, b) => a + b, 0) / login.samples.length;
@@ -2539,7 +2539,7 @@ console.log({
 });
 assert.ok(percentile(login.samples, 99) > mean * 5, "p99 exposes the tail");
 
-// --- Health semantics in miniature ---
+// --- دلالات صحة مصغرة ---
 const dependencies = { database: true, redis: false };
 const healthz = () => ({ status: 200, body: { status: "alive" } });
 const readyz = () => {
@@ -2717,7 +2717,7 @@ console.log("Observability demo assertions passed.");`,
           snippet: `// event-loop-monitor.mjs (Node.js 22 ESM)
 import { monitorEventLoopDelay, performance } from "node:perf_hooks";
 
-// resolution: sample the loop every 20ms
+// دقة: عيّن حلقة كل 20ms
 const lagHistogram = monitorEventLoopDelay({ resolution: 20 });
 lagHistogram.enable();
 
@@ -2730,11 +2730,11 @@ export function eventLoopLagSnapshot() {
     p99Ms: toMs(lagHistogram.percentile(99)),
     maxMs: toMs(lagHistogram.max),
   };
-  lagHistogram.reset(); // start a fresh measurement window
+  lagHistogram.reset(); // ابدأ نافذة قياس جديدة
   return snapshot;
 }
 
-// Time a candidate operation with the monotonic clock.
+// وقّت عملية مرشحة بساعة أحادية.
 export async function timed(name, operation) {
   const startedAt = performance.now();
   try {
@@ -2745,7 +2745,7 @@ export async function timed(name, operation) {
   }
 }
 
-// --- Demonstration: blocking vs yielding the same total work ---
+// --- عرض: حظر مقابل تنازل نفس عمل كلي ---
 function blockingSum(limit) {
   let total = 0;
   for (let i = 0; i < limit; i += 1) total += Math.sqrt(i);
@@ -2757,7 +2757,7 @@ async function yieldingSum(limit, chunkSize = 200_000) {
   for (let start = 0; start < limit; start += chunkSize) {
     const end = Math.min(limit, start + chunkSize);
     for (let i = start; i < end; i += 1) total += Math.sqrt(i);
-    // Yield: let timers, I/O callbacks, and health checks run.
+    // تنازل: دع مؤقتات وردود إدخال/إخراج وفحوص صحة تعمل.
     await new Promise((resolve) => setImmediate(resolve));
   }
   return total;
@@ -2765,21 +2765,21 @@ async function yieldingSum(limit, chunkSize = 200_000) {
 
 const LIMIT = 60_000_000;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-// Let the histogram collect baseline samples before measuring either run;
-// resetting immediately before blocking work would hide the delayed sample.
+// دع مدرجًا يجمع عينات أساس قبل قياس أي تشغيل؛
+// إعادة تعيين فورًا قبل عمل حاظر كانت ستخفي عينة مؤجلة.
 await sleep(100);
 lagHistogram.reset();
 await sleep(100);
 await timed("blockingSum", () => blockingSum(LIMIT));
-await sleep(60); // let the delayed sample land in the histogram
+await sleep(60); // دع عينة مؤجلة تهبط في مدرج
 console.log("Lag after blocking work:", eventLoopLagSnapshot());
 
 await sleep(100);
 await timed("yieldingSum", () => yieldingSum(LIMIT));
 await sleep(60);
 console.log("Lag after yielding work:", eventLoopLagSnapshot());
-// Same arithmetic, same total time roughly — but the yielding version
-// never starves other requests, timers, or /healthz.`,
+// نفس حساب، نفس زمن كلي تقريبًا — لكن نسخة متنازلة
+// أبدًا تجوّع طلبات أخرى أو مؤقتات أو /healthz.`,
           explanation: {
             ar: "يقيس المثال العمل الحسابي نفسه بطريقتين: حاجبة تحتكر حلقة الأحداث فيرتفع تأخرها إلى مئات المللي ثوانٍ، ومقسّمة تتنازل بـ`setImmediate` بين الدفعات فيبقى التأخر منخفضًا، مع توقيت رتيب بـ`performance.now` لا يتأثر بساعة النظام.",
             en: "The example measures identical arithmetic two ways: blocking, monopolizing the event loop and pushing lag to hundreds of milliseconds, and chunked, yielding via `setImmediate` between batches so lag stays low—with monotonic `performance.now` timing immune to system-clock changes.",
@@ -2788,8 +2788,8 @@ console.log("Lag after yielding work:", eventLoopLagSnapshot());
 Lag after blocking work: { meanMs: 48.3, p50Ms: 20.1, p95Ms: 332.4, p99Ms: 332.4, maxMs: 332.4 }
 {"level":"info","msg":"operation timed","name":"yieldingSum","durationMs":328.1}
 Lag after yielding work: { meanMs: 20.6, p50Ms: 20.1, p95Ms: 24.8, p99Ms: 25.1, maxMs: 25.1 }
-// Values vary by machine; the pattern is what matters: max lag tracks
-// the blocking duration, while yielding keeps max near the resolution.`,
+// قيم تتغير بآلة؛ نمط ما يهم: تأخر أقصى يتتبع
+// مدة حظر، بينما تنازل يبقي أقصى قرب دقة.`,
         },
         table: {
           title: {
@@ -2887,14 +2887,14 @@ Lag after yielding work: { meanMs: 20.6, p50Ms: 20.1, p95Ms: 24.8, p99Ms: 25.1, 
         },
         code: {
           language: "javascript",
-          snippet: `// profile-target.mjs — a deliberately mixed workload to profile.
-// Run:  node --cpu-prof --cpu-prof-dir=./profiles profile-target.mjs
-//   or: node --prof profile-target.mjs
+          snippet: `// profile-target.mjs — عبء مختلط بقصد لملف تعريف.
+// شغّل: node --cpu-prof --cpu-prof-dir=./profiles profile-target.mjs
+//   أو: node --prof profile-target.mjs
 //       node --prof-process isolate-*.log > profile.txt
 
 import { performance } from "node:perf_hooks";
 
-// Hot path A: repeated JSON serialization of a large payload.
+// مسار ساخن A: تسلسل JSON متكرر لحمولة كبيرة.
 function serializeCatalog(courses) {
   let bytes = 0;
   for (let i = 0; i < 200; i += 1) {
@@ -2903,7 +2903,7 @@ function serializeCatalog(courses) {
   return bytes;
 }
 
-// Hot path B: quadratic duplicate scan (the real bug to find).
+// مسار ساخن B: مسح تكرار تربيعي (خطأ حقيقي لتجده).
 function findDuplicatesQuadratic(ids) {
   const duplicates = [];
   for (let i = 0; i < ids.length; i += 1) {
@@ -2914,7 +2914,7 @@ function findDuplicatesQuadratic(ids) {
   return duplicates;
 }
 
-// The linear fix the profile should lead you to:
+// إصلاح خطي يجب ملف تعريف يقودك له:
 function findDuplicatesLinear(ids) {
   const seen = new Set();
   const duplicates = new Set();
@@ -2943,8 +2943,8 @@ console.log("quadratic ms:", Math.round(performance.now() - startedAt));
 startedAt = performance.now();
 console.log("Duplicates (linear):", findDuplicatesLinear(ids).length);
 console.log("linear ms:", Math.round(performance.now() - startedAt));
-// Profile first, then fix the hottest self-time function, then re-profile.
-// Guessing would likely have optimized JSON; measuring finds the O(n^2).`,
+// ملف تعريف أولًا، ثم أصلح أسخن دالة زمن ذاتي، ثم أعد ملف.
+// تخمين كان سيحسّن JSON غالبًا؛ قياس يجد O(n^2).`,
           explanation: {
             ar: "يخلط السكربت عملين مكلفين — تسلسل JSON متكرر وفحص تكرار تربيعي — فيكشف التنميط أيهما يهيمن على الزمن الذاتي بدل تخمين المطوّر، ويعرض الإصلاح الخطي بـ`Set` الذي يثبته إعادة القياس.",
             en: "The script mixes two expensive workloads—repeated JSON serialization and a quadratic duplicate scan—so profiling reveals which dominates self time instead of developer guessing, and shows the linear `Set` fix that re-measurement then proves.",
@@ -2955,7 +2955,7 @@ Duplicates (quadratic): 100
 quadratic ms: 640
 Duplicates (linear): 100
 linear ms: 2
-// --cpu-prof flame graph: findDuplicatesQuadratic owns ~75% self time.`,
+// رسم لهب --cpu-prof: findDuplicatesQuadratic يملك ~75% زمن ذاتي.`,
         },
         callout: {
           kind: "tip",
@@ -2987,8 +2987,8 @@ linear ms: 2
         code: {
           language: "javascript",
           snippet: `// memory-diagnostics.mjs (Node.js 22 ESM)
-// Production snapshot on demand: node --heapsnapshot-signal=SIGUSR2 app.mjs
-// then: kill -SIGUSR2 <pid>  (writes a .heapsnapshot file)
+// لقطة إنتاج عند طلب: node --heapsnapshot-signal=SIGUSR2 app.mjs
+// ثم: kill -SIGUSR2 <pid> (يكتب ملف .heapsnapshot)
 import v8 from "node:v8";
 
 export function memorySnapshot(label) {
@@ -2996,10 +2996,10 @@ export function memorySnapshot(label) {
   const toMb = (bytes) => Math.round((bytes / 1024 / 1024) * 10) / 10;
   const snapshot = {
     label,
-    rssMb: toMb(usage.rss), // total process memory held from the OS
-    heapTotalMb: toMb(usage.heapTotal), // V8 heap reserved
-    heapUsedMb: toMb(usage.heapUsed), // live JS objects (watch this trend)
-    externalMb: toMb(usage.external), // Buffers and other off-heap memory
+    rssMb: toMb(usage.rss), // ذاكرة عملية كلية محتجزة من نظام تشغيل
+    heapTotalMb: toMb(usage.heapTotal), // heap V8 محجوز
+    heapUsedMb: toMb(usage.heapUsed), // كائنات JS حية (راقب هذا اتجاه)
+    externalMb: toMb(usage.external), // مخازن وذاكرة خارج heap أخرى
     arrayBuffersMb: toMb(usage.arrayBuffers),
   };
   console.log(JSON.stringify({ level: "info", msg: "memory", ...snapshot }));
@@ -3007,16 +3007,16 @@ export function memorySnapshot(label) {
 }
 
 export function takeHeapSnapshot(tag) {
-  // Returns the file name; compare two snapshots in Chrome DevTools
-  // (Memory tab) to find objects that grew with the applied load.
+  // يعيد اسم ملف؛ قارن لقطتين في Chrome DevTools
+  // (تبويب Memory) لإيجاد كائنات نمت بحمل مطبق.
   const fileName = v8.writeHeapSnapshot(\`heap-\${tag}.heapsnapshot\`);
   console.log(\`Heap snapshot written: \${fileName}\`);
   return fileName;
 }
 
-// --- The three classic leak shapes, and their fixes ---
+// --- أشكال تسرب كلاسيكية ثلاثة، وإصلاحاتها ---
 
-// 1) Unbounded cache: grows forever. Fix: cap size + TTL eviction.
+// 1) ذاكرة غير محدودة: تنمو أبدًا. إصلاح: حدد حجم + إخلاء TTL.
 class BoundedCache {
   #map = new Map();
   constructor(maxEntries = 1_000) {
@@ -3024,7 +3024,7 @@ class BoundedCache {
   }
   set(key, value) {
     if (this.#map.size >= this.maxEntries) {
-      // Evict the oldest entry (Map preserves insertion order).
+      // أخلِ أقدم مدخل (Map يحفظ ترتيب إدخال).
       this.#map.delete(this.#map.keys().next().value);
     }
     this.#map.set(key, value);
@@ -3037,18 +3037,18 @@ class BoundedCache {
   }
 }
 
-// 2) Listener accumulation: emitter.on(...) per request without removal.
-//    Fix: register once, or remove with emitter.off / { once: true }.
-// 3) Closure retention: a small callback capturing a huge array.
-//    Fix: extract the needed fields before creating the closure.
+// 2) تراكم مستمع: emitter.on(...) لكل طلب دون إزالة.
+//    إصلاح: سجّل مرة، أو أزل بـemitter.off / { once: true }.
+// 3) احتفاظ إغلاق: رد صغير يلتقط مصفوفة ضخمة.
+//    إصلاح: استخرج حقول لازمة قبل إنشاء إغلاق.
 
 const cache = new BoundedCache(3);
 for (let i = 0; i < 10; i += 1) cache.set(\`key-\${i}\`, { payload: i });
 console.log("Bounded cache size after 10 inserts (cap 3):", cache.size);
 memorySnapshot("after-demo");
-// Load-test the fixed service, for example:
+// اختبر حمل خدمة مصلحة، مثلًا:
 //   npx autocannon -c 50 -d 30 http://127.0.0.1:3000/courses
-// Read p95/p99 and the error count together — never the average alone.`,
+// اقرأ p95/p99 وعدد خطأ معًا — أبدًا متوسط وحده.`,
           explanation: {
             ar: "يجمع المثال مؤشرات `process.memoryUsage` الخمسة مع تفسير كل منها، وأخذ لقطة كومة برمجيًا للمقارنة، وإصلاح الذاكرة المؤقتة غير المحدودة بسقف وإخلاء الأقدم، مع تذكير بشكلَي التسرب الآخرين وأمر اختبار حمل عملي.",
             en: "The example combines all five `process.memoryUsage` indicators with their meanings, programmatic heap-snapshot capture for comparison, and the bounded-cache fix with oldest-first eviction, plus reminders of the other two leak shapes and a practical load-test command.",
@@ -3132,7 +3132,7 @@ memorySnapshot("after-demo");
         },
         solution: {
           language: "javascript",
-          code: `// report-lag.mjs (Node.js 22 ESM) — run: node report-lag.mjs
+          code: `// report-lag.mjs (Node.js 22 ESM) — شغّل: node report-lag.mjs
 import { monitorEventLoopDelay } from "node:perf_hooks";
 import assert from "node:assert/strict";
 
@@ -3149,11 +3149,11 @@ const rows = Array.from({ length: 400_000 }, (_, i) => ({
   amountCents: (i * 37) % 10_000,
 }));
 
-// Blocking version: one synchronous pass monopolizes the loop.
+// نسخة حاظرة: مرور تزامني واحد يحتكر حلقة.
 function buildReportBlocking(input) {
   const totals = new Map();
   for (const row of input) {
-    // Simulate per-row work (validation, formatting, tax math).
+    // حاكِ عملًا لكل صف (تحقق، تنسيق، حساب ضريبة).
     let acc = 0;
     for (let k = 0; k < 200; k += 1) acc += Math.sqrt(k + row.amountCents);
     totals.set(row.courseId, (totals.get(row.courseId) ?? 0) + row.amountCents);
@@ -3162,7 +3162,7 @@ function buildReportBlocking(input) {
   return totals;
 }
 
-// Chunked version: identical math, yields between bounded chunks.
+// نسخة مقسمة: حساب متطابق، تتنازل بين قطع محدودة.
 async function buildReportChunked(input, chunkSize = 5_000) {
   const totals = new Map();
   for (let start = 0; start < input.length; start += chunkSize) {
@@ -3179,8 +3179,8 @@ async function buildReportChunked(input, chunkSize = 5_000) {
   return totals;
 }
 
-// Warm up sampling first: resetting immediately before blocking work
-// would hide the delayed sample from the histogram.
+// أحمِ عينات أولًا: إعادة تعيين فورًا قبل عمل حاظر
+// كانت ستخفي عينة مؤجلة من مدرج.
 await new Promise((resolve) => setTimeout(resolve, 100));
 lag.reset();
 await new Promise((resolve) => setTimeout(resolve, 100));
@@ -3232,7 +3232,7 @@ console.log("Results identical; only responsiveness changed.");`,
 import { EventEmitter } from "node:events";
 import v8 from "node:v8";
 
-// --- Fix 1: bounded cache with TTL instead of an ever-growing Map ---
+// --- إصلاح 1: ذاكرة محدودة بـTTL بدل Map نامية أبدًا ---
 class TtlBoundedCache {
   #entries = new Map(); // key -> { value, expiresAt }
   constructor({ maxEntries = 500, ttlMs = 60_000 } = {}) {
@@ -3250,7 +3250,7 @@ class TtlBoundedCache {
   }
   set(key, value) {
     if (this.#entries.size >= this.maxEntries) {
-      this.#entries.delete(this.#entries.keys().next().value); // evict oldest
+      this.#entries.delete(this.#entries.keys().next().value); // أخلِ أقدم
     }
     this.#entries.set(key, { value, expiresAt: Date.now() + this.ttlMs });
   }
@@ -3259,19 +3259,19 @@ class TtlBoundedCache {
   }
 }
 
-// --- Fix 2: listener removed when its connection closes ---
+// --- إصلاح 2: مستمع مزال حين اتصاله يغلق ---
 const bus = new EventEmitter();
-bus.setMaxListeners(0); // we manage cleanup explicitly below
+bus.setMaxListeners(0); // ندير تنظيفًا صراحة أدناه
 
 function attachConnection(connection) {
   const onUpdate = (payload) => connection.send(payload);
   bus.on("update", onUpdate);
   connection.once("close", () => {
-    bus.off("update", onUpdate); // no retention after disconnect
+    bus.off("update", onUpdate); // لا احتفاظ بعد قطع اتصال
   });
 }
 
-// Simulate many short-lived connections:
+// حاكِ اتصالات قصيرة عمر كثيرة:
 for (let i = 0; i < 1_000; i += 1) {
   const connection = new EventEmitter();
   connection.send = () => {};
@@ -3284,13 +3284,13 @@ const cache = new TtlBoundedCache({ maxEntries: 100, ttlMs: 5_000 });
 for (let i = 0; i < 10_000; i += 1) cache.set(\`q-\${i}\`, { results: [i] });
 console.log("Cache size after 10000 inserts (cap 100):", cache.size);
 
-// --- Proving it with heap snapshots ---
-// 1) Warm up, then: v8.writeHeapSnapshot("before.heapsnapshot")
-// 2) Apply known load (e.g. 10k searches + 1k connections).
+// --- إثباته بلقطات heap ---
+// 1) أحمِ، ثم: v8.writeHeapSnapshot("before.heapsnapshot")
+// 2) طبّق حملًا معروفًا (مثل 10k بحث + 1k اتصال).
 // 3) v8.writeHeapSnapshot("after.heapsnapshot")
-// 4) Compare in Chrome DevTools > Memory: with the fixes, Map entries
-//    and listener closures no longer grow proportionally to load, and
-//    heapUsed returns near baseline after garbage collection.
+// 4) قارن في Chrome DevTools > Memory: بإصلاحات، مداخل Map
+//    وإغلاقات مستمع لم تعد تنمو تناسبيًا لحمل، و
+//    heapUsed يعود قرب أساس بعد جمع قمامة.
 console.log("Snapshot helper ready:", typeof v8.writeHeapSnapshot === "function");`,
           explanation: {
             ar: "يعالج الحل سببي الاحتجاز معًا: سقف وصلاحية للذاكرة المؤقتة فلا تنمو بلا حد، وإزالة مستمع كل اتصال عند إغلاقه فلا تتراكم الإغلاقات، مع إجراء لقطتين يثبت استقرار النمو بعد حمل معروف.",
@@ -3352,7 +3352,7 @@ console.log("Snapshot helper ready:", typeof v8.writeHeapSnapshot === "function"
     ],
     playgroundMode: "readonly",
     code: `// complete-performance-demo.mjs (Node.js 22 LTS ESM)
-// Measure first: lag histogram + timing + memory + a bounded cache.
+// قس أولًا: مدرج تأخر + توقيت + ذاكرة + ذاكرة محدودة.
 import { monitorEventLoopDelay, performance } from "node:perf_hooks";
 import assert from "node:assert/strict";
 
@@ -3379,7 +3379,7 @@ function memoryMb() {
   return { rssMb: toMb(usage.rss), heapUsedMb: toMb(usage.heapUsed) };
 }
 
-// --- Baseline: identical work, blocking vs yielding ---
+// --- أساس: عمل متطابق، حظر مقابل تنازل ---
 function blockingWork(limit) {
   let total = 0;
   for (let i = 0; i < limit; i += 1) total += Math.sqrt(i);
@@ -3397,8 +3397,8 @@ async function yieldingWork(limit, chunkSize = 250_000) {
 
 const LIMIT = 60_000_000;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-// Warm up sampling first: resetting immediately before blocking work
-// would hide the delayed sample from the histogram.
+// أحمِ عينات أولًا: إعادة تعيين فورًا قبل عمل حاظر
+// كانت ستخفي عينة مؤجلة من مدرج.
 await sleep(100);
 lag.reset();
 await sleep(100);
@@ -3423,7 +3423,7 @@ assert.ok(
 );
 console.log("Same result, far lower lag: responsiveness fixed by chunking.");
 
-// --- Bounded cache: memory stabilizes instead of leaking ---
+// --- ذاكرة محدودة: ذاكرة تستقر بدل تسرب ---
 class BoundedCache {
   #map = new Map();
   constructor(maxEntries) {

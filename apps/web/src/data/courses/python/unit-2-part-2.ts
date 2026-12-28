@@ -652,7 +652,7 @@ def resolve_safe_path(base_dir: Path, filename: str) -> Path:
 with tempfile.TemporaryDirectory() as tmp:
     workspace = Path(tmp)
 
-    # 1. Safe JSON write and read
+    # 1. كتابة وقراءة JSON آمنة
     meta_path = resolve_safe_path(workspace, "course.json")
     meta = {"title": "أكاديمية سند", "unit": 2, "topics": ["pathlib", "json", "csv"]}
     with meta_path.open("w", encoding="utf-8") as fh:
@@ -672,7 +672,7 @@ with tempfile.TemporaryDirectory() as tmp:
         for row in csv.DictReader(fh):
             print(f"CSV row: {row['name']} = {int(row['score'])}")
 
-    # 3. Line-by-line streaming
+    # 3. تدفق سطر بسطر
     with meta_path.open("r", encoding="utf-8") as fh:
         line_count = sum(1 for _ in fh)
     print("Streamed JSON lines:", line_count)`,
@@ -1098,7 +1098,7 @@ class StepLogger:
     def __exit__(self, exc_type: object, exc_val: object, exc_tb: object) -> bool:
         status = "ERROR" if exc_type is not None else "OK"
         print(f"[EXIT]  {self.label} ({status})")
-        return False  # Do not suppress exceptions
+        return False  # لا تكبت استثناءات
 
 
 @contextmanager

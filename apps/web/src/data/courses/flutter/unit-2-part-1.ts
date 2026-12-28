@@ -103,8 +103,8 @@ class ResultsList extends StatelessWidget {
             ar: "الحالة المشتركة محليًا تعيش في الأب المشترك الأقرب: قيمة تنزل ورد نداء يصعد، دون مكتبة ودون مخزن عالمي.",
             en: "Locally shared state lives in the nearest common parent: value flows down, callback flows up, with no library and no global store.",
           },
-          expectedOutput: `// Typing "dart" rebuilds SearchScreen; ResultsList shows:
-// Results for: dart
+          expectedOutput: `// كتابة "dart" تعيد بناء SearchScreen؛ ResultsList يعرض:
+// نتائج لـ: dart
 // الاستعلام لا يغادر هذه الشاشة أبدًا: ليست حالة تطبيق بصواب.`,
         },
         callout: {
@@ -566,7 +566,7 @@ void main() {
     code: `// flutter-state-management-decision-demo.dart
 // حاوية حالة مصغرة بـDart نقية: مصدر حقيقة واحد،
 // وأفعال مسماة ومستمعون يُبلَّغون عند تغير حقيقي فقط.
-// Run: dart run flutter-state-management-decision-demo.dart
+// شغّل: dart run flutter-state-management-decision-demo.dart
 
 class Store<S> {
   Store(this._state);
@@ -820,8 +820,8 @@ Future<void> loadScreen() async {
   }
 }
 
-// Sequential would take 300+200+400 = 900ms.
-// Parallel takes about max(300, 200, 400) = 400ms.`,
+// تسلسلي كان سيأخذ 300+200+400 = 900ms.
+// متوازٍ يأخذ تقريبًا max(300, 200, 400) = 400ms.`,
           explanation: {
             ar: "طلبات مستقلة تُطلق معًا بـ`Future.wait` تحت مهلة شاملة، والخطأ يصنف ويعرض حالة قابلة لإعادة المحاولة بدل تعليق أو ابتلاع صامت.",
             en: "Independent requests launch together via Future.wait under an overall timeout, and errors are classified into a retryable state instead of hanging or silent swallowing.",
@@ -914,10 +914,10 @@ class _CoursesScreenState extends State<CoursesScreen> {
             ar: "المستقبل يُنشأ مرة في `initState` لا في `build`، ودالة البناء تعرض الحالات الأربع بترتيب صريح مع إعادة محاولة حقيقية تنشئ مستقبلًا جديدًا.",
             en: "The future is created once in initState, not build, and the builder renders the four states in explicit order with a real retry creating a new future.",
           },
-          expectedOutput: `// Slow network  -> spinner (loading)
-// Server down   -> message + Retry button (error)
-// Zero courses  -> "No courses yet." (empty, not an error)
-// Courses exist -> the list (data)`,
+          expectedOutput: `// شبكة بطيئة -> دوّار (تحميل)
+// خادم متعطل -> رسالة + زر إعادة (خطأ)
+// صفر كورسات -> "لا كورسات بعد." (فارغ، لا خطأ)
+// كورسات موجودة -> قائمة (بيانات)`,
         },
         table: {
           title: {
@@ -1332,7 +1332,7 @@ Future<void> main() async {
     code: `// flutter-async-future-stream-demo.dart
 // Dart نقية: مستقبلات متوازية وخط تدفق والحالات الأربع
 // وسباق عولج بختم التسلسل.
-// Run: dart run flutter-async-future-stream-demo.dart
+// شغّل: dart run flutter-async-future-stream-demo.dart
 
 import 'dart:async';
 
@@ -1654,11 +1654,11 @@ class CourseRepository {
             ar: "مستودع بحدود واضحة: عميل محقون قابل للاستبدال في الاختبار، ترويسات معلنة ومهلة، فحص رمز الحالة ورسمه قبل فك الترميز أخيرًا إلى نماذج.",
             en: "A repository with clear boundaries: injected client replaceable in tests, declared headers and timeout, status checked and mapped before decoding last into models.",
           },
-          expectedOutput: `// 200 -> List<Course> models for the UI
-// 401 -> AuthError (redirect to sign-in)
-// 404 -> NotFoundError (empty state)
-// 500 -> ServerError (retry state)
-// No network -> NetworkError (offline message)`,
+          expectedOutput: `// 200 -> نماذج List<Course> لواجهة
+// 401 -> AuthError (إعادة توجيه لدخول)
+// 404 -> NotFoundError (حالة فارغة)
+// 500 -> ServerError (حالة إعادة)
+// لا شبكة -> NetworkError (رسالة دون اتصال)`,
         },
         callout: {
           kind: "warning",
@@ -1883,10 +1883,10 @@ Future<T> withRetry<T>(
             ar: "إعادة محاولة محدودة للعمليات الآمنة والأخطاء العابرة فقط، بتأخير متزايد وعشوائية ومهلة لكل محاولة؛ أخطاء المصادقة والغياب لا تعاد.",
             en: "Limited retry for safe operations and transient errors only, with exponential backoff, jitter, and a per-attempt timeout; auth and absence errors are not retried.",
           },
-          expectedOutput: `// Attempt 1: network drop -> wait ~500ms + jitter
-// Attempt 2: network drop -> wait ~1000ms + jitter
-// Attempt 3: success -> courses reach the UI once
-// A 401 at any point: AuthError immediately, no retry`,
+          expectedOutput: `// محاولة 1: سقوط شبكة -> انتظر ~500ms + اهتزاز
+// محاولة 2: سقوط شبكة -> انتظر ~1000ms + اهتزاز
+// محاولة 3: نجاح -> كورسات تصل واجهة مرة
+// 401 عند أي نقطة: AuthError فورًا، بلا إعادة`,
         },
         callout: {
           kind: "security",
@@ -2198,7 +2198,7 @@ void main() {
 // Dart نقية: رحلة نموذج JSON ذهابًا وإيابًا وربط أخطاء
 // رموز الحالة وإعادة بتراجع أسي مقابل
 // نقل وهمي. لا شبكة ومخرجات حتمية.
-// Run: dart run flutter-http-json-models-demo.dart
+// شغّل: dart run flutter-http-json-models-demo.dart
 
 import 'dart:async';
 import 'dart:convert';
@@ -3034,7 +3034,7 @@ Future<void> main() async {
 // Dart نقية: تخزين TTL ببديل قديم وصندوق صادر
 // غير متصل يمسح الكتابات المؤكدة فقط.
 // حتمي: ساعة محقونة ومرسل وهمي.
-// Run: dart run flutter-local-persistence-demo.dart
+// شغّل: dart run flutter-local-persistence-demo.dart
 
 class TtlCache<V> {
   TtlCache({DateTime Function()? clock})

@@ -105,7 +105,7 @@ export const tauriUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "pnpm tauri build\n# Installers appear under:\n# src-tauri/target/release/bundle/\n# Test protocol: clean machine -> install -> first run ->\n# create data -> restart (data persists) -> upgrade over old\n# version (data still there) -> uninstall (clean, respectful)",
+            "pnpm tauri build\n# مثبتات تظهر تحت:\n# src-tauri/target/release/bundle/\n# بروتوكول اختبار: آلة نظيفة -> تثبيت -> تشغيل أول ->\n# إنشاء بيانات -> إعادة تشغيل (بيانات تستمر) -> ترقية فوق قديم\n# version (data still there) -> uninstall (clean, respectful)",
           explanation: {
             ar: "بناء ثم بروتوكول اختبار غريب كامل؛ المثبّت منتج يُختبر لا ناتج يُفترض.",
             en: "Build, then a full stranger test protocol; the installer is a tested product, not an assumed output.",
@@ -210,7 +210,7 @@ export const tauriUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "rust",
           snippet:
-            'use tauri::Manager;\n\n#[tauri::command]\nfn load_template(app: tauri::AppHandle, name: String)\n    -> Result<String, String> {\n    // Resolve via official resource dir, never dev-relative paths.\n    let path = app.path().resource_dir()\n        .map_err(|e| e.to_string())?\n        .join("resources/templates").join(&name);\n    std::fs::read_to_string(path).map_err(|e| e.to_string())\n}',
+            'use tauri::Manager;\n\n#[tauri::command]\nfn load_template(app: tauri::AppHandle, name: String)\n    -> Result<String, String> {\n    // حل عبر مجلد موارد رسمي، أبدًا مسارات نسبية تطوير.\n    let path = app.path().resource_dir()\n        .map_err(|e| e.to_string())?\n        .join("resources/templates").join(&name);\n    std::fs::read_to_string(path).map_err(|e| e.to_string())\n}',
           expectedOutput: "load_template('welcome.txt') ← محتوى resources/templates/welcome.txt\nمن مجلد موارد التطبيق المثبّت (لا من مسار تطوير)\nملف غير موجود ← Err برسالة نظام التشغيل",
           explanation: {
             ar: "مسار موارد رسمي يحلّه الإطار لكل منصة؛ يعمل في المثبّت كما في التطوير.",
@@ -293,7 +293,7 @@ export const tauriUnit3Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "pnpm tauri icon ./app-icon.png\npnpm tauri build\n# Clean machine: install -> run -> create data -> restart ->\n# upgrade over previous -> data intact -> uninstall cleanly",
+          code: "pnpm tauri icon ./app-icon.png\npnpm tauri build\n# آلة نظيفة: تثبيت -> تشغيل -> إنشاء بيانات -> إعادة تشغيل ->\n# upgrade over previous -> data intact -> uninstall cleanly",
           explanation: {
             ar: "مثبّت مختبر كمنتج غريب؛ أساس توقيع وتحديث ونشر لاحقًا.",
             en: "An installer tested as a stranger product; the foundation for later signing, updating, and publishing.",
@@ -380,7 +380,7 @@ export const tauriUnit3Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// tauri-bundling-demo.js\n// Simulates bundle targets per platform + stranger test protocol.\nconst targets = {\n  windows: ["nsis", "msi"],\n  macos: ["dmg"],\n  linux: ["deb", "rpm", "appimage"],\n};\nfor (const [os, formats] of Object.entries(targets)) {\n  console.log(os, "->", formats.join(", "));\n}\nconsole.log("protocol: clean install -> run -> data -> restart -> upgrade");',
+    code: '// tauri-bundling-demo.js\n// يحاكي أهداف حزمة لكل منصة + بروتوكول اختبار غريب.\nconst targets = {\n  windows: ["nsis", "msi"],\n  macos: ["dmg"],\n  linux: ["deb", "rpm", "appimage"],\n};\nfor (const [os, formats] of Object.entries(targets)) {\n  console.log(os, "->", formats.join(", "));\n}\nconsole.log("protocol: clean install -> run -> data -> restart -> upgrade");',
     quiz: [
       {
         questionAr:
@@ -543,7 +543,7 @@ export const tauriUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "json",
           snippet:
-            '{\n  "bundle": {\n    "windows": {\n      "certificateThumbprint": "YOUR_CERT_THUMBPRINT",\n      "digestAlgorithm": "sha256",\n      "timestampUrl": "http://timestamp.digicert.com"\n    }\n  }\n}\n// Certificate + private key live in the build environment /\n// cloud signing service — NEVER in the repository.',
+            '{\n  "bundle": {\n    "windows": {\n      "certificateThumbprint": "YOUR_CERT_THUMBPRINT",\n      "digestAlgorithm": "sha256",\n      "timestampUrl": "http://timestamp.digicert.com"\n    }\n  }\n}\n// شهادة + مفتاح خاص يعيشان في بيئة بناء /\n// cloud signing service — NEVER in the repository.',
           expectedOutput: "مثبّت Windows موقّع بـSHA-256 ومختوم زمنيًا من DigiCert\nخصائص الملف ← تبويب التوقيعات الرقمية يظهر الشهادة",
           explanation: {
             ar: "بصمة شهادة وختم زمني في الإعداد، ومفتاح خاص خارج المستودع دائمًا.",
@@ -580,7 +580,7 @@ export const tauriUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Environment (protected CI secrets, never in repo):\n# APPLE_CERTIFICATE, APPLE_CERTIFICATE_PASSWORD,\n# APPLE_SIGNING_IDENTITY, APPLE_ID, APPLE_PASSWORD, APPLE_TEAM_ID\npnpm tauri build\n# Signs with Developer ID -> submits for notarization ->\n# staples ticket into the .app/DMG for offline Gatekeeper checks.",
+            "# بيئة (أسرار CI محمية، أبدًا في مستودع):\n# APPLE_CERTIFICATE, APPLE_CERTIFICATE_PASSWORD,\n# APPLE_SIGNING_IDENTITY, APPLE_ID, APPLE_PASSWORD, APPLE_TEAM_ID\npnpm tauri build\n# يوقّع بـDeveloper ID -> يقدم لتوثيق ->\n# staples ticket into the .app/DMG for offline Gatekeeper checks.",
           explanation: {
             ar: "هوية وتوثيق وتدبيس آلي بأسرار محمية؛ بوابة `macOS` تُعبر بخطة لا بمفاجأة.",
             en: "Identity, notarization, and stapling automated with protected secrets; the macOS gate is crossed by plan, not surprise.",
@@ -685,7 +685,7 @@ export const tauriUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# CI signing discipline:\n# - Secrets only in protected CI secret store, least-privilege access\n# - Sign app + every sidecar binary in the same pipeline\n# - Verify signature after build; fail release if verification fails\n# - Test downloaded installer on clean machine (real user path)\n# - Written revocation/rotation plan before first release",
+            "# انضباط توقيع CI:\n# - Secrets only in protected CI secret store, least-privilege access\n# - Sign app + every sidecar binary in the same pipeline\n# - Verify signature after build; fail release if verification fails\n# - Test downloaded installer on clean machine (real user path)\n# - Written revocation/rotation plan before first release",
           expectedOutput: "خط CI يوقّع التطبيق وكل جانبي، ثم يتحقق من التوقيع\nفشل التحقق ← يفشل الإصدار ولا يُنشر\nوالمثبّت المنزَّل يُختبر على جهاز نظيف",
           explanation: {
             ar: "انضباط توقيع مؤتمت وموثق ومتحقق منه؛ ثقة تُبنى بنظام لا بجهد فردي.",
@@ -855,7 +855,7 @@ export const tauriUnit3Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// tauri-signing-demo.js\n// Simulates OS trust gates for signed vs unsigned installers.\nfunction gatekeeper({ signed, notarized }) {\n  if (!signed) return "blocked: unsigned";\n  if (!notarized) return "blocked: not notarized";\n  return "allowed: Developer ID + notarized + stapled";\n}\nfunction smartScreen({ signed, reputation }) {\n  if (!signed) return "warning: unknown publisher";\n  return reputation > 1000 ? "allowed silently" : "warning: new publisher reputation";\n}\nconsole.log(gatekeeper({ signed: true, notarized: true }));\nconsole.log(gatekeeper({ signed: true, notarized: false }));\nconsole.log(smartScreen({ signed: true, reputation: 50 }));',
+    code: '// tauri-signing-demo.js\n// يحاكي بوابات ثقة نظام لمثبتات موقعة مقابل غير موقعة.\nfunction gatekeeper({ signed, notarized }) {\n  if (!signed) return "blocked: unsigned";\n  if (!notarized) return "blocked: not notarized";\n  return "allowed: Developer ID + notarized + stapled";\n}\nfunction smartScreen({ signed, reputation }) {\n  if (!signed) return "warning: unknown publisher";\n  return reputation > 1000 ? "allowed silently" : "warning: new publisher reputation";\n}\nconsole.log(gatekeeper({ signed: true, notarized: true }));\nconsole.log(gatekeeper({ signed: true, notarized: false }));\nconsole.log(smartScreen({ signed: true, reputation: 50 }));',
     quiz: [
       {
         questionAr:
@@ -1054,7 +1054,7 @@ export const tauriUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "typescript",
           snippet:
-            'import { check } from "@tauri-apps/plugin-updater";\nimport { relaunch } from "@tauri-apps/plugin-process";\n\nconst update = await check();\nif (update) {\n  console.log(`update ${update.version} available: ${update.body}`);\n  // Ask the user, save drafts, then:\n  await update.downloadAndInstall();\n  await relaunch();\n}',
+            'import { check } from "@tauri-apps/plugin-updater";\nimport { relaunch } from "@tauri-apps/plugin-process";\n\nconst update = await check();\nif (update) {\n  console.log(`update ${update.version} available: ${update.body}`);\n  // اسأل مستخدمًا، احفظ مسودات، ثم:\n  await update.downloadAndInstall();\n  await relaunch();\n}',
           explanation: {
             ar: "فحص وعرض وتثبيت وإعادة تشغيل بإذن وحفظ؛ تحديث يحترم عمل المستخدم.",
             en: "Check, offer, install, and relaunch with permission and saving; an update respecting user work.",
@@ -1242,7 +1242,7 @@ export const tauriUnit3Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "pnpm tauri signer generate -w ~/.tauri/myapp.key\n# pubkey -> tauri.conf.json plugins.updater\n# private key -> protected CI secret TAURI_SIGNING_PRIVATE_KEY\n# Publish v0.1.0, install it, publish v0.1.1, verify update flow",
+          code: "pnpm tauri signer generate -w ~/.tauri/myapp.key\n# pubkey -> tauri.conf.json plugins.updater\n# مفتاح خاص -> سر CI محمي TAURI_SIGNING_PRIVATE_KEY\n# Publish v0.1.0, install it, publish v0.1.1, verify update flow",
           explanation: {
             ar: "مفاتيح مولدة ومحمية وتدفق تحديث مثبت بين إصدارين حقيقيين.",
             en: "Generated protected keys and an update flow proven between two real releases.",
@@ -1276,7 +1276,7 @@ export const tauriUnit3Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "git tag v0.2.0 && git push origin v0.2.0\n# CI matrix builds Windows/macOS/Linux, signs, bundles,\n# creates DRAFT release with installers + latest.json.\n# Review draft -> test installers -> publish consciously.",
+          code: "git tag v0.2.0 && git push origin v0.2.0\n# مصفوفة CI تبني Windows/macOS/Linux وتوقّع وتحزم,\n# تنشئ إصدار مسودة بمثبتات + latest.json.\n# Review draft -> test installers -> publish consciously.",
           explanation: {
             ar: "وسم ومصفوفة ومسودة مراجعة؛ إصدار متكرر قابل للتدقيق لا حدث يدوي.",
             en: "Tag, matrix, and reviewed draft; a repeatable auditable release, not a manual event.",
@@ -1329,7 +1329,7 @@ export const tauriUnit3Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// tauri-updater-demo.js\n// Simulates signed update check: version compare + signature verify.\nfunction checkUpdate(current, latest) {\n  if (latest.version <= current) return "up to date";\n  if (!latest.signatureValid) return "rejected: bad signature";\n  return `update ${latest.version} available — ask user, save drafts`;\n}\nconsole.log(checkUpdate("1.0.0", { version: "1.1.0", signatureValid: true }));\nconsole.log(checkUpdate("1.0.0", { version: "1.1.0", signatureValid: false }));\nconsole.log(checkUpdate("1.1.0", { version: "1.1.0", signatureValid: true }));',
+    code: '// tauri-updater-demo.js\n// يحاكي فحص تحديث موقّع: مقارنة نسخة + تحقق توقيع.\nfunction checkUpdate(current, latest) {\n  if (latest.version <= current) return "up to date";\n  if (!latest.signatureValid) return "rejected: bad signature";\n  return `update ${latest.version} available — ask user, save drafts`;\n}\nconsole.log(checkUpdate("1.0.0", { version: "1.1.0", signatureValid: true }));\nconsole.log(checkUpdate("1.0.0", { version: "1.1.0", signatureValid: false }));\nconsole.log(checkUpdate("1.1.0", { version: "1.1.0", signatureValid: true }));',
     quiz: [
       {
         questionAr:

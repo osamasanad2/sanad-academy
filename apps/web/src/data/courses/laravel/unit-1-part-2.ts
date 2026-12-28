@@ -162,7 +162,7 @@ export const laravelUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "php",
           snippet:
-            "<?php\n// Controller: one page, few queries regardless of size\n$posts = Post::published()\n    ->with([\n        'author:id,name',\n        'tags:id,name,slug',\n        'comments' => fn ($q) => $q->latest()->limit(2),\n    ])\n    ->withCount('comments')\n    ->latest('published_at')\n    ->paginate(10);\n\n// In Blade: $post->author->name, $post->comments_count — no extra queries",
+            "<?php\n// متحكم: صفحة واحدة، استعلامات قليلة بغض نظر حجم\n$posts = Post::published()\n    ->with([\n        'author:id,name',\n        'tags:id,name,slug',\n        'comments' => fn ($q) => $q->latest()->limit(2),\n    ])\n    ->withCount('comments')\n    ->latest('published_at')\n    ->paginate(10);\n\n// In Blade: $post->author->name, $post->comments_count — no extra queries",
           explanation: {
             ar: "مثال عملي: قتل `N+1` بالتحميل المسبق والعدّادات",
             en: "Practical example: Killing N+1 with eager loading and counters",
@@ -294,7 +294,7 @@ export const laravelUnit1Part2Lessons: CourseLesson[] = [
         },
         prompt: {
           ar: "فعّل منع التحميل الكسول، وافتح قائمة مقالات، وأصلح كل استثناء بتحميل مسبق حتى تصمت الصفحة.",
-          en: "Enable lazy-loading prevention, open a posts list, and fix each exception with eager loading until the page is silent.",
+          en: "Enable lazy-loading prevention, open a قائمة منشورات, and fix each exception with eager loading until the page is silent.",
         },
         requirements: {
           ar: [
@@ -372,7 +372,7 @@ export const laravelUnit1Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '<?php\ndeclare(strict_types=1);\n\n// Pure-PHP simulation: N+1 vs eager loading query counts.\n$posts = range(1, 20);\n\n$lazyQueries = 1;                 // posts list\nforeach ($posts as $post) {\n    $lazyQueries++;               // author per post\n}\n\n$eagerQueries = 2;                // posts + authors batched with IN (...)\n\necho "Lazy loading : {$lazyQueries} queries for 20 posts", PHP_EOL;\necho "Eager loading: {$eagerQueries} queries for 20 posts", PHP_EOL;\necho \'withCount adds 1 aggregate query, not 20 loads.\', PHP_EOL;',
+    code: '<?php\ndeclare(strict_types=1);\n\n// محاكاة PHP نقية: أعداد استعلام N+1 مقابل تحميل متلهف.\n$posts = range(1, 20);\n\n$lazyQueries = 1;                 // قائمة منشورات\nforeach ($posts as $post) {\n    $lazyQueries++;               // مؤلف لكل منشور\n}\n\n$eagerQueries = 2;                // منشورات + مؤلفون مجمعون بـIN (...)\n\necho "Lazy loading : {$lazyQueries} queries for 20 posts", PHP_EOL;\necho "Eager loading: {$eagerQueries} queries for 20 posts", PHP_EOL;\necho \'withCount adds 1 aggregate query, not 20 loads.\', PHP_EOL;',
     quiz: [
       {
         questionAr:
@@ -832,7 +832,7 @@ export const laravelUnit1Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "<?php\ndeclare(strict_types=1);\n\n// Pure-PHP miniature of Laravel validation rules.\nfunction validate(array $data, array $rules): array\n{\n    $errors = [];\n    foreach ($rules as $field => $checks) {\n        foreach ($checks as $check) {\n            $value = $data[$field] ?? null;\n            if ($check === 'required' && ($value === null || $value === '')) {\n                $errors[$field][] = \"{$field} is required\";\n            }\n            if (str_starts_with($check, 'max:') && is_string($value)\n                && mb_strlen($value) > (int) substr($check, 4)) {\n                $errors[$field][] = \"{$field} is too long\";\n            }\n            if ($check === 'email' && $value !== null\n                && filter_var($value, FILTER_VALIDATE_EMAIL) === false) {\n                $errors[$field][] = \"{$field} must be a valid email\";\n            }\n        }\n    }\n    return $errors;\n}\n\n$errors = validate(\n    ['title' => '', 'email' => 'not-an-email'],\n    ['title' => ['required', 'max:255'], 'email' => ['required', 'email']],\n);\nforeach ($errors as $field => $messages) {\n    echo $field, ': ', implode('; ', $messages), PHP_EOL;\n}",
+    code: "<?php\ndeclare(strict_types=1);\n\n// مصغر PHP نقي لقواعد تحقق Laravel.\nfunction validate(array $data, array $rules): array\n{\n    $errors = [];\n    foreach ($rules as $field => $checks) {\n        foreach ($checks as $check) {\n            $value = $data[$field] ?? null;\n            if ($check === 'required' && ($value === null || $value === '')) {\n                $errors[$field][] = \"{$field} is required\";\n            }\n            if (str_starts_with($check, 'max:') && is_string($value)\n                && mb_strlen($value) > (int) substr($check, 4)) {\n                $errors[$field][] = \"{$field} is too long\";\n            }\n            if ($check === 'email' && $value !== null\n                && filter_var($value, FILTER_VALIDATE_EMAIL) === false) {\n                $errors[$field][] = \"{$field} must be a valid email\";\n            }\n        }\n    }\n    return $errors;\n}\n\n$errors = validate(\n    ['title' => '', 'email' => 'not-an-email'],\n    ['title' => ['required', 'max:255'], 'email' => ['required', 'email']],\n);\nforeach ($errors as $field => $messages) {\n    echo $field, ': ', implode('; ', $messages), PHP_EOL;\n}",
     quiz: [
       {
         questionAr:
@@ -965,7 +965,7 @@ export const laravelUnit1Part2Lessons: CourseLesson[] = [
     ],
     explanationEn: [
       "The blog is the classic foundations lab because it touches every layer: schema and relations, routing and controllers, templates and forms, validation and messages. Build in layer order: migrations, models, relations, and factories first so you have data, then routes, controllers, and form requests, then templates and components, finally demo seeders and query inspection. Each step works and is checked before the next; a project built in one lump is hard to debug.",
-      "Acceptance criteria are explicit: a paginated published-posts list with author, tags, and comment counts without N+1, a post page by slug with its comments, create/edit/soft-delete with Arabic validation and old input, title search, and a seeder generating an author, ten posts, and tags. No authentication in this unit deliberately; the author is fixed from seed, and unit two replaces it with a logged-in user and ownership policies.",
+      "Acceptance criteria are explicit: a paginated published-قائمة منشورات with author, tags, and comment counts without N+1, a post page by slug with its comments, create/edit/soft-delete with Arabic validation and old input, title search, and a seeder generating an author, ten posts, and tags. No authentication in this unit deliberately; the author is fixed from seed, and unit two replaces it with a logged-in user and ownership policies.",
       "Project quality is measured by what does not show: list query count constant as data grows, every link name-generated, every output escaped, every assignment from validated(), reversible migrations, and a seeder rebuilding the demo from zero. These habits are the difference between an exercise and a product, and the 60% unit gate verifies understanding them before building on top.",
       "Presenting the project is part of it: a README with setup, seeding, screenshots, architectural decisions, and explicit limits (no auth yet). Your portfolio starts here; a small polished documented project is professionally stronger than a huge half-broken one.",
     ],
@@ -988,7 +988,7 @@ export const laravelUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "php artisan make:model Post -mfsc   # model, factory, seeder, controller\nphp artisan make:model Comment -mf\nphp artisan make:model Tag -mf\nphp artisan make:request StorePostRequest\nphp artisan make:component Layout\nphp artisan migrate:fresh --seed",
+            "php artisan make:model Post -mfsc   # نموذج ومصنع وباذر ومتحكم\nphp artisan make:model Comment -mf\nphp artisan make:model Tag -mf\nphp artisan make:request StorePostRequest\nphp artisan make:component Layout\nphp artisan migrate:fresh --seed",
           explanation: {
             ar: "مثال عملي: هيكل المشروع بطبقات",
             en: "Practical example: The project structure in layers",
@@ -1123,7 +1123,7 @@ export const laravelUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "php",
           snippet:
-            "<?php\npublic function store(StorePostRequest $request): RedirectResponse\n{\n    $post = DB::transaction(function () use ($request) {\n        $post = Post::create([\n            ...$request->safe()->except('tag_ids'),\n            'author_id' => User::firstOrFail()->id, // seeded author, unit 2 replaces\n        ]);\n        $post->tags()->sync($request->validated('tag_ids', []));\n        return $post;\n    });\n\n    return redirect()->route('posts.show', $post)\n        ->with('status', 'تم نشر المقال بنجاح.');\n}",
+            "<?php\npublic function store(StorePostRequest $request): RedirectResponse\n{\n    $post = DB::transaction(function () use ($request) {\n        $post = Post::create([\n            ...$request->safe()->except('tag_ids'),\n            'author_id' => User::firstOrFail()->id, // مؤلف مبذور، وحدة 2 تستبدل\n        ]);\n        $post->tags()->sync($request->validated('tag_ids', []));\n        return $post;\n    });\n\n    return redirect()->route('posts.show', $post)\n        ->with('status', 'تم نشر المقال بنجاح.');\n}",
           explanation: {
             ar: "مثال عملي: إنشاء بمعاملة ووسوم",
             en: "Practical example: Creation with transaction and tags",
@@ -1236,7 +1236,7 @@ export const laravelUnit1Part2Lessons: CourseLesson[] = [
         },
         solution: {
           language: "markdown",
-          code: "# Sanad Blog (Laravel Unit 1 Project)\nSetup: composer install && cp .env.example .env && php artisan key:generate\n       php artisan migrate:fresh --seed && php artisan serve\nDecisions: slug binding, eager loading (no N+1), form requests, Arabic validation.\nLimits: no authentication yet (unit 2), fixed seeded author.",
+          code: "# مدونة سند (مشروع وحدة Laravel 1)\nSetup: composer install && cp .env.example .env && php artisan key:generate\n       php artisan migrate:fresh --seed && php artisan serve\nDecisions: slug binding, eager loading (no N+1), form requests, Arabic validation.\nLimits: no authentication yet (unit 2), fixed seeded author.",
           explanation: {
             ar: "مشروع يُشغّل ويُقيّم في دقائق من أي قارئ.",
             en: "A project any reader runs and evaluates in minutes.",
@@ -1296,7 +1296,7 @@ export const laravelUnit1Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "<?php\ndeclare(strict_types=1);\n\n// Pure-PHP acceptance checklist simulation for the blog project.\n$checks = [\n    'paginated published list, no N+1' => true,\n    'CRUD with Arabic validation + old input' => true,\n    'slug links generated by name' => true,\n    'drafts hidden from direct links' => true,\n    'seeder rebuilds demo from zero' => true,\n];\n\n$passed = count(array_filter($checks));\nforeach ($checks as $name => $ok) {\n    echo ($ok ? '[x] ' : '[ ] '), $name, PHP_EOL;\n}\nprintf(\"Acceptance: %d/%d (%.0f%%) — unit gate is 60%%\\n\",\n    $passed, count($checks), $passed / count($checks) * 100);",
+    code: "<?php\ndeclare(strict_types=1);\n\n// محاكاة قائمة قبول PHP نقية لمشروع مدونة.\n$checks = [\n    'paginated published list, no N+1' => true,\n    'CRUD with Arabic validation + old input' => true,\n    'slug links generated by name' => true,\n    'drafts hidden from direct links' => true,\n    'seeder rebuilds demo from zero' => true,\n];\n\n$passed = count(array_filter($checks));\nforeach ($checks as $name => $ok) {\n    echo ($ok ? '[x] ' : '[ ] '), $name, PHP_EOL;\n}\nprintf(\"Acceptance: %d/%d (%.0f%%) — unit gate is 60%%\\n\",\n    $passed, count($checks), $passed / count($checks) * 100);",
     quiz: [
       {
         questionAr:

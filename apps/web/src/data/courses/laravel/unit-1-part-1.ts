@@ -148,7 +148,7 @@ export const laravelUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "php",
           snippet:
-            "<?php\n// bootstrap/app.php — Laravel 11/12 slim configuration\nuse Illuminate\\Foundation\\Application;\nuse Illuminate\\Foundation\\Configuration\\Exceptions;\nuse Illuminate\\Foundation\\Configuration\\Middleware;\n\nreturn Application::configure(basePath: dirname(__DIR__))\n    ->withRouting(\n        web: __DIR__.'/../routes/web.php',\n        api: __DIR__.'/../routes/api.php',\n        commands: __DIR__.'/../routes/console.php',\n        health: '/up',\n    )\n    ->withMiddleware(function (Middleware $middleware) {\n        // $middleware->append(...); // global middleware\n    })\n    ->withExceptions(function (Exceptions $exceptions) {\n        // custom exception reporting/rendering\n    })->create();",
+            "<?php\n// bootstrap/app.php — إعدادات Laravel 11/12 رشيقة\nuse Illuminate\\Foundation\\Application;\nuse Illuminate\\Foundation\\Configuration\\Exceptions;\nuse Illuminate\\Foundation\\Configuration\\Middleware;\n\nreturn Application::configure(basePath: dirname(__DIR__))\n    ->withRouting(\n        web: __DIR__.'/../routes/web.php',\n        api: __DIR__.'/../routes/api.php',\n        commands: __DIR__.'/../routes/console.php',\n        health: '/up',\n    )\n    ->withMiddleware(function (Middleware $middleware) {\n        // $middleware->append(...); // وسيط عام\n    })\n    ->withExceptions(function (Exceptions $exceptions) {\n        // تقارير/تصيير استثناء مخصص\n    })->create();",
           explanation: {
             ar: "مثال عملي: قراءة `bootstrap/app.php` النحيف",
             en: "Practical example: Reading the slim bootstrap/app.php",
@@ -359,7 +359,7 @@ export const laravelUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "<?php\ndeclare(strict_types=1);\n\n// Pure-PHP miniature of a Laravel request pipeline:\n// middleware wrap a handler like onion layers.\n$handler = fn(array $req): string => '200 OK: ' . $req['path'];\n\n$pipeline = array_reduce(\n    array_reverse(['auth', 'throttle', 'log']),\n    fn(callable $next, string $mw): callable =>\n        function (array $req) use ($next, $mw): string {\n            echo \"-> {$mw}\\n\";\n            $res = $next($req);\n            echo \"<- {$mw}\\n\";\n            return $res;\n        },\n    $handler,\n);\n\necho $pipeline(['path' => '/posts']), PHP_EOL;",
+    code: "<?php\ndeclare(strict_types=1);\n\n// مصغر PHP نقي لخط طلب Laravel:\n// وسيط يغلّف معالجًا كطبقات بصل.\n$handler = fn(array $req): string => '200 OK: ' . $req['path'];\n\n$pipeline = array_reduce(\n    array_reverse(['auth', 'throttle', 'log']),\n    fn(callable $next, string $mw): callable =>\n        function (array $req) use ($next, $mw): string {\n            echo \"-> {$mw}\\n\";\n            $res = $next($req);\n            echo \"<- {$mw}\\n\";\n            return $res;\n        },\n    $handler,\n);\n\necho $pipeline(['path' => '/posts']), PHP_EOL;",
     quiz: [
       {
         questionAr:
@@ -516,7 +516,7 @@ export const laravelUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "php",
           snippet:
-            "<?php\n// routes/web.php\nuse App\\Http\\Controllers\\Admin\\DashboardController;\nuse App\\Http\\Controllers\\PostController;\nuse Illuminate\\Support\\Facades\\Route;\n\nRoute::get('/', fn () => view('home'))->name('home');\nRoute::get('/posts/archive', [PostController::class, 'archive'])\n    ->name('posts.archive'); // static before {post}\nRoute::resource('posts', PostController::class);\n\nRoute::middleware(['auth', 'can:admin'])\n    ->prefix('admin')->name('admin.')\n    ->group(function () {\n        Route::get('/dashboard', DashboardController::class)\n            ->name('dashboard');\n    });",
+            "<?php\n// routes/web.php\nuse App\\Http\\Controllers\\Admin\\DashboardController;\nuse App\\Http\\Controllers\\PostController;\nuse Illuminate\\Support\\Facades\\Route;\n\nRoute::get('/', fn () => view('home'))->name('home');\nRoute::get('/posts/archive', [PostController::class, 'archive'])\n    ->name('posts.archive'); // ساكن قبل {post}\nRoute::resource('posts', PostController::class);\n\nRoute::middleware(['auth', 'can:admin'])\n    ->prefix('admin')->name('admin.')\n    ->group(function () {\n        Route::get('/dashboard', DashboardController::class)\n            ->name('dashboard');\n    });",
           explanation: {
             ar: "مثال عملي: مسارات معبّرة بأسماء وقيود ومجموعات",
             en: "Practical example: Expressive routes with names, constraints, and groups",
@@ -614,7 +614,7 @@ export const laravelUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "php",
           snippet:
-            "<?php\ndeclare(strict_types=1);\n\nnamespace App\\Http\\Controllers;\n\nuse App\\Http\\Requests\\StorePostRequest;\nuse App\\Models\\Post;\nuse Illuminate\\Http\\RedirectResponse;\nuse Illuminate\\View\\View;\n\nfinal class PostController extends Controller\n{\n    public function index(): View\n    {\n        return view('posts.index', [\n            'posts' => Post::with('author')->latest()->paginate(10),\n        ]);\n    }\n\n    public function store(StorePostRequest $request): RedirectResponse\n    {\n        $post = $request->user()->posts()->create($request->validated());\n\n        return redirect()->route('posts.show', $post)\n            ->with('status', 'Post published.');\n    }\n\n    public function show(Post $post): View // binding: fetch or 404\n    {\n        return view('posts.show', ['post' => $post->load('author')]);\n    }\n}",
+            "<?php\ndeclare(strict_types=1);\n\nnamespace App\\Http\\Controllers;\n\nuse App\\Http\\Requests\\StorePostRequest;\nuse App\\Models\\Post;\nuse Illuminate\\Http\\RedirectResponse;\nuse Illuminate\\View\\View;\n\nfinal class PostController extends Controller\n{\n    public function index(): View\n    {\n        return view('posts.index', [\n            'posts' => Post::with('author')->latest()->paginate(10),\n        ]);\n    }\n\n    public function store(StorePostRequest $request): RedirectResponse\n    {\n        $post = $request->user()->posts()->create($request->validated());\n\n        return redirect()->route('posts.show', $post)\n            ->with('status', 'Post published.');\n    }\n\n    public function show(Post $post): View // ربط: اجلب أو 404\n    {\n        return view('posts.show', ['post' => $post->load('author')]);\n    }\n}",
           explanation: {
             ar: "مثال عملي: متحكم مورد رشيق بربط نماذج",
             en: "Practical example: A slim resource controller with model binding",
@@ -651,7 +651,7 @@ export const laravelUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "php",
           snippet:
-            "<?php\nuse Illuminate\\Support\\Facades\\Route;\nuse Illuminate\\Support\\Facades\\URL;\n\n// Generate a temporary signed download link (30 minutes)\n$url = URL::temporarySignedRoute(\n    'files.download', now()->addMinutes(30), ['file' => $file->id]\n);\n\nRoute::get('/files/{file}/download', DownloadController::class)\n    ->middleware(['signed', 'throttle:10,1'])\n    ->name('files.download');",
+            "<?php\nuse Illuminate\\Support\\Facades\\Route;\nuse Illuminate\\Support\\Facades\\URL;\n\n// ولّد رابط تنزيل موقّع مؤقت (30 دقيقة)\n$url = URL::temporarySignedRoute(\n    'files.download', now()->addMinutes(30), ['file' => $file->id]\n);\n\nRoute::get('/files/{file}/download', DownloadController::class)\n    ->middleware(['signed', 'throttle:10,1'])\n    ->name('files.download');",
           explanation: {
             ar: "مثال عملي: مسارات موقّعة ومحدودة المعدل",
             en: "Practical example: Signed and rate-limited routes",
@@ -764,7 +764,7 @@ export const laravelUnit1Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "php",
-          code: "<?php\n// routes/web.php\nRoute::get('/posts/{post:slug}', [PostController::class, 'show'])\n    ->name('posts.show');\n\n// In templates, unchanged:\nroute('posts.show', $post); // /posts/my-first-post",
+          code: "<?php\n// routes/web.php\nRoute::get('/posts/{post:slug}', [PostController::class, 'show'])\n    ->name('posts.show');\n\n// في قوالب، بلا تغيير:\nroute('posts.show', $post); // /posts/my-first-post",
           explanation: {
             ar: "روابط مقروءة و`SEO` أفضل دون كسر توليد الروابط.",
             en: "Readable, SEO-friendly URLs without breaking link generation.",
@@ -824,7 +824,7 @@ export const laravelUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "<?php\ndeclare(strict_types=1);\n\n// Pure-PHP miniature of Laravel routing + model binding.\n$posts = [1 => 'Hello Laravel', 2 => 'Eloquent Basics'];\n$routes = [\n    ['GET', '/posts', fn(): string => '200 ' . implode(', ', $posts)],\n    ['GET', '/posts/{id}', function (string $id) use ($posts): string {\n        return isset($posts[(int) $id])\n            ? '200 ' . $posts[(int) $id]\n            : '404 Not Found'; // binding failure\n    }],\n];\n\nfunction dispatch(array $routes, string $method, string $path): string\n{\n    foreach ($routes as [$verb, $pattern, $handler]) {\n        $regex = '#^' . preg_replace('/\\{[^}]+\\}/', '([^/]+)', $pattern) . '$#';\n        if ($verb === $method && preg_match($regex, $path, $m)) {\n            return $handler(...array_slice($m, 1));\n        }\n    }\n    return '404 Not Found';\n}\n\necho dispatch($routes, 'GET', '/posts'), PHP_EOL;\necho dispatch($routes, 'GET', '/posts/2'), PHP_EOL;\necho dispatch($routes, 'GET', '/posts/99'), PHP_EOL;",
+    code: "<?php\ndeclare(strict_types=1);\n\n// مصغر PHP نقي لتوجيه Laravel + ربط نموذج.\n$posts = [1 => 'Hello Laravel', 2 => 'Eloquent Basics'];\n$routes = [\n    ['GET', '/posts', fn(): string => '200 ' . implode(', ', $posts)],\n    ['GET', '/posts/{id}', function (string $id) use ($posts): string {\n        return isset($posts[(int) $id])\n            ? '200 ' . $posts[(int) $id]\n            : '404 Not Found'; // فشل ربط\n    }],\n];\n\nfunction dispatch(array $routes, string $method, string $path): string\n{\n    foreach ($routes as [$verb, $pattern, $handler]) {\n        $regex = '#^' . preg_replace('/\\{[^}]+\\}/', '([^/]+)', $pattern) . '$#';\n        if ($verb === $method && preg_match($regex, $path, $m)) {\n            return $handler(...array_slice($m, 1));\n        }\n    }\n    return '404 Not Found';\n}\n\necho dispatch($routes, 'GET', '/posts'), PHP_EOL;\necho dispatch($routes, 'GET', '/posts/2'), PHP_EOL;\necho dispatch($routes, 'GET', '/posts/99'), PHP_EOL;",
     quiz: [
       {
         questionAr:
@@ -1118,7 +1118,7 @@ export const laravelUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "npm install\nnpm run dev    # hot reload while developing\nnpm run build  # production assets with hashed filenames\n\n# vite.config.js registers the Laravel plugin:\n# laravel({ input: ['resources/css/app.css', 'resources/js/app.js'], refresh: true })",
+            "npm install\nnpm run dev    # إعادة تحميل ساخنة أثناء تطوير\nnpm run build  # أصول إنتاج بأسماء ملفات مجزّأة\n\n# vite.config.js يسجل إضافة Laravel:\n# laravel({ input: ['resources/css/app.css', 'resources/js/app.js'], refresh: true })",
           explanation: {
             ar: "مثال عملي: `Vite` في التطوير والإنتاج",
             en: "Practical example: Vite in development and production",
@@ -1289,7 +1289,7 @@ export const laravelUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "<?php\ndeclare(strict_types=1);\n\n// Pure-PHP miniature of Blade escaping: {{ }} vs {!! !!}\nfunction e(string $value): string\n{\n    return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');\n}\n\n$comment = '<script>alert(\"xss\")</script> Nice post!';\necho 'Escaped: ', e($comment), PHP_EOL;\necho 'Raw    : ', $comment, PHP_EOL; // never with user input\n\n$posts = [['title' => 'Hello <b>Laravel</b>'], ['title' => 'Blade & Vite']];\nforeach ($posts as $post) {\n    echo '<h2>', e($post['title']), '</h2>', PHP_EOL;\n}",
+    code: "<?php\ndeclare(strict_types=1);\n\n// مصغر PHP نقي لهروب Blade: {{ }} مقابل {!! !!}\nfunction e(string $value): string\n{\n    return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');\n}\n\n$comment = '<script>alert(\"xss\")</script> Nice post!';\necho 'Escaped: ', e($comment), PHP_EOL;\necho 'Raw    : ', $comment, PHP_EOL; // أبدًا بمدخل مستخدم\n\n$posts = [['title' => 'Hello <b>Laravel</b>'], ['title' => 'Blade & Vite']];\nforeach ($posts as $post) {\n    echo '<h2>', e($post['title']), '</h2>', PHP_EOL;\n}",
     quiz: [
       {
         questionAr:
@@ -1754,7 +1754,7 @@ export const laravelUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "<?php\ndeclare(strict_types=1);\n\n// Pure-PHP miniature of Eloquent-style chained querying.\nfinal class Query\n{\n    public function __construct(private array $rows) {}\n\n    public function where(string $key, mixed $value): static\n    {\n        return new static(array_values(array_filter(\n            $this->rows, fn(array $r): bool => $r[$key] === $value\n        )));\n    }\n\n    public function latest(string $key): static\n    {\n        $rows = $this->rows;\n        usort($rows, fn(array $a, array $b): int => $b[$key] <=> $a[$key]);\n        return new static($rows);\n    }\n\n    public function titles(): array\n    {\n        return array_column($this->rows, 'title');\n    }\n}\n\n$posts = new Query([\n    ['title' => 'Draft One', 'status' => 'draft', 'at' => 3],\n    ['title' => 'Hello Laravel', 'status' => 'published', 'at' => 2],\n    ['title' => 'Eloquent Basics', 'status' => 'published', 'at' => 5],\n]);\n\necho implode(', ', $posts->where('status', 'published')->latest('at')->titles()), PHP_EOL;",
+    code: "<?php\ndeclare(strict_types=1);\n\n// مصغر PHP نقي لاستعلام متسلسل بأسلوب Eloquent.\nfinal class Query\n{\n    public function __construct(private array $rows) {}\n\n    public function where(string $key, mixed $value): static\n    {\n        return new static(array_values(array_filter(\n            $this->rows, fn(array $r): bool => $r[$key] === $value\n        )));\n    }\n\n    public function latest(string $key): static\n    {\n        $rows = $this->rows;\n        usort($rows, fn(array $a, array $b): int => $b[$key] <=> $a[$key]);\n        return new static($rows);\n    }\n\n    public function titles(): array\n    {\n        return array_column($this->rows, 'title');\n    }\n}\n\n$posts = new Query([\n    ['title' => 'Draft One', 'status' => 'draft', 'at' => 3],\n    ['title' => 'Hello Laravel', 'status' => 'published', 'at' => 2],\n    ['title' => 'Eloquent Basics', 'status' => 'published', 'at' => 5],\n]);\n\necho implode(', ', $posts->where('status', 'published')->latest('at')->titles()), PHP_EOL;",
     quiz: [
       {
         questionAr:

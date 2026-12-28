@@ -1277,8 +1277,8 @@ print("all healthy -> live:", liveness(True), "ready:", readiness(True, True))
 
 # Output:
 # [401, 401, 401, 401, 401, 429, 429]
-# db down -> live: 200 ready: 503
-# all healthy -> live: 200 ready: 200`,
+# قاعدة متعطلة -> حي: 200 جاهز: 503
+# كل سليم -> حي: 200 جاهز: 200`,
     quiz: [
       {
         questionAr:
@@ -1479,7 +1479,7 @@ def submit_exam(user, course_slug: str, answers: dict) -> ExamAttempt:
 -> 201 {"score": 100, "passed": true}
 # سجل العامل بعد الالتزام:
 [INFO] Task exams.tasks.issue_certificate[...] succeeded: 'issued'
-# Forged {"answers": {}, "score": 100} -> score computed as 0.`,
+# مزوّر {"answers": {}, "score": 100} -> درجة محسوبة 0.`,
         },
         table: {
           title: {
@@ -2067,7 +2067,7 @@ echo "Self-review complete: findings fixed or documented with evidence."`,
     ],
     playgroundMode: "readonly",
     code: `# complete-capstone-demo.py - محاكاة تدفق طلب متكامل
-# (pure-Python simulation labelled as such: no Django/Ninja needed)
+# (محاكاة Python نقية موسومة هكذا: بلا Django/Ninja لازم)
 from dataclasses import dataclass, field
 
 

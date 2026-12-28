@@ -573,18 +573,18 @@ func main() {
     ],
     playgroundMode: "readonly",
     code: `// go-structs-methods-pointers-demo.js
-// Simulates value copy, pointer mutation, embedding promotion.
+// يحاكي نسخ قيمة وتعديل مؤشر وترقية تضمين.
 const acc = { owner: "Sara", balance: 100 };
-function deposit(account, n) { account.balance += n; } // pointer-like mutation
+function deposit(account, n) { account.balance += n; } // تعديل شبيه مؤشر
 deposit(acc, 50);
 console.log(acc.owner, "balance:", acc.balance);
-const clone = { ...acc }; // struct copy: independent
+const clone = { ...acc }; // نسخ هيكل: مستقل
 deposit(clone, 1000);
 console.log("original:", acc.balance, "clone:", clone.balance);
 const server = {
   prefix: "[srv]", requests: 0,
-  log(m) { console.log(this.prefix, m); },   // promoted Logger.Log
-  inc() { this.requests++; }                  // promoted Counter.Inc
+  log(m) { console.log(this.prefix, m); },   // Logger.Log مرقاة
+  inc() { this.requests++; }                  // Counter.Inc مرقاة
 };
 server.log("starting on :8080");
 server.inc(); server.inc();
@@ -1118,7 +1118,7 @@ func (u UpperWriter) Write(p []byte) (int, error) {
 	if _, err := io.WriteString(u.w, strings.ToUpper(string(p))); err != nil {
 		return 0, err
 	}
-	return len(p), nil // report input consumed, per contract
+	return len(p), nil // مدخل تقرير مستهلك، بحسب عقد
 }
 func main() {
 	var buf bytes.Buffer
@@ -1128,7 +1128,7 @@ func main() {
 	io.WriteString(upper, "interfaces compose.")
 	fmt.Println("buffer:", buf.String())
 	fmt.Printf("bytes=%d words=%d\\n", counter.Bytes, counter.Words)
-	// Same composition, different destination: zero changes.
+	// نفس تركيب، وجهة مختلفة: صفر تغييرات.
 	stdoutCounter := &CountingWriter{w: os.Stdout}
 	io.WriteString(UpperWriter{w: stdoutCounter}, "to stdout too\\n")
 	fmt.Printf("stdout bytes=%d words=%d\\n",
@@ -1147,7 +1147,7 @@ func main() {
         },
         prompt: {
           ar: "تصلك إعدادات كـ`map[string]any` من `JSON` مفكوك: منفذ قد يكون `float64`، واسم مضيف سلسلة، ووسوم قائمة واجهات. اكتب دالة تحوّلها إلى بنية مكتوبة النوع `Config`، ترفض أي نوع غير متوقع بخطأ يسمّي المفتاح والنوع الفعلي، وتعامل غياب المفتاح بقيم افتراضية موثقة.",
-          en: "Configuration arrives as map[string]any from decoded JSON: a port that may be float64, a host string, and tags as a list of interfaces. Write a function converting it to a typed Config struct, rejecting any unexpected type with an error naming the key and actual type, and handling missing keys with documented defaults.",
+          en: "Configuration arrives as map[string]any from decoded JSON: a port that may be float64, a host string, and tags as a list of interfaces. Write a function converting it to a typed Config struct, rejecting any unexpected type with an error naming the key and actual type, and handling missing keys with افتراضيات موثقة.",
         },
         requirements: {
           ar: [
@@ -1173,7 +1173,7 @@ func main() {
 	Tags []string
 }
 func parseConfig(m map[string]any) (Config, error) {
-	cfg := Config{Host: "localhost", Port: 8080} // documented defaults
+	cfg := Config{Host: "localhost", Port: 8080} // افتراضيات موثقة
 	for key, v := range m {
 		switch key {
 		case "host":
@@ -1214,7 +1214,7 @@ func main() {
 	}
 	cfg, err := parseConfig(good)
 	fmt.Println(cfg, err)
-	bad := map[string]any{"port": "9090"} // string, not number
+	bad := map[string]any{"port": "9090"} // سلسلة، لا رقم
 	_, err = parseConfig(bad)
 	fmt.Println("rejected:", err)
 	empty, err := parseConfig(map[string]any{})
@@ -1280,8 +1280,8 @@ func main() {
     ],
     playgroundMode: "readonly",
     code: `// go-interfaces-demo.js
-// Simulates implicit satisfaction, io pipelines, and typed nil.
-// A consumer defines what it needs; implementers never declare it.
+// يحاكي تحقيقًا ضمنيًا وخطوط io وnil مكتوب النوع.
+// مستهلك يعرّف ما يحتاجه؛ منفذون أبدًا يعلنونه.
 function alertAll(notifiers, msg) {
   for (const n of notifiers) {
     if (typeof n.notify !== "function") throw new Error("missing notify");
@@ -1292,7 +1292,7 @@ const email = { sent: 0, notify(m) { this.sent++; console.log("email #" + this.s
 const sms = { number: "+201000000000", notify(m) { console.log("sms to " + this.number + ": " + m); } };
 alertAll([email, sms], "deploy finished");
 console.log("emails sent:", email.sent);
-// io pipeline: counting reader -> copy -> compressing writer.
+// خط io: قارئ عدّاد -> نسخ -> كاتب ضاغط.
 function countingReader(text) {
   return { text: text, pos: 0, n: 0,
     read(size) {
@@ -1305,11 +1305,11 @@ function countingReader(text) {
 const src = countingReader("sanad academy ".repeat(100));
 let compressed = 0, chunk = src.read(64);
 while (chunk.length > 0) {
-  compressed += Math.ceil(chunk.length / 20); // pretend gzip ratio
+  compressed += Math.ceil(chunk.length / 20); // تظاهر بنسبة gzip
   chunk = src.read(64);
 }
 console.log("read=" + src.n + " compressed~=" + compressed);
-// Type switch over any, with a rejecting default.
+// مفتاح نوع على any، بافتراضي رافض.
 function describe(v) {
   if (v === null) return "nil value";
   if (typeof v === "string") return "string of " + v.length + " bytes";
@@ -1318,7 +1318,7 @@ function describe(v) {
   return "unexpected type " + typeof v;
 }
 for (const v of ["sanad", 21, ["go", "interfaces"], null, 3.5]) console.log(describe(v));
-// Typed nil: interface pair (type, value) is not empty.
+// nil مكتوب النوع: زوج واجهة (نوع، قيمة) ليس فارغًا.
 const buggy = { type: "*MyError", value: null };
 const fixed = null;
 console.log("buggy err == nil?", buggy === null);
@@ -1464,7 +1464,7 @@ console.log("fixed err == nil?", fixed === null);`,
       "Go's error interface is one method, Error() string, and any type having it is a valid error, from a simple errors.New string to a rich struct carrying a code and fields. The governing pattern: a function returns (value, error), and the caller checks if err != nil immediately before touching the value, so the failure path is written beside the success path, not hidden in a distant catch block. Critics call the pattern repetition; defenders call it **forced clarity**: no error crosses a layer without a visible decision, and no surprise exception from a function that never declared one. The real price is your own discipline: an error you ignore with _ or check late after using the value turns clarity into a trap, and static analysis tools (errcheck, staticcheck) exist to catch that ignoring automatically in code review.",
       "When an error crosses an architectural layer, do not pass it bare and do not replace it with a new message erasing its origin; **wrap** it with context adding the layer's information: fmt.Errorf(\"load user %d: %w\", id, err). The %w verb specifically—not %v—links the original error into a cause chain inspectable programmatically, while %v prints its text and cuts the chain. Then the top caller can ask errors.Is(err, sql.ErrNoRows) and find the sentinel at any depth, or errors.As(err, &target) to extract the first typed error with its data, such as a status code or retry delay. This is Go's equation for Java's chained exceptions, but with explicit values and optional checking instead of forced leaps. The message rule: each layer adds its context once—the operation and identifier—without repeating 'failed to' at every layer until the message becomes a novel.",
       'Sentinel errors are public variables declared as a contract: var ErrNotFound = errors.New("not found"), tested by callers with errors.Is, never by text comparison. Their strength is a stable contract surviving wrapping; their danger is a permanent public commitment: every sentinel you publish binds your callers to a detail you may want to change, so publish sparingly—cases callers genuinely act on, like not-found, conflict, and timeout—not every internal failure. When the caller needs data, not just identity, the error is typed: a struct with fields and an Error() method, extracted by errors.As. Between them stands a boundary rule: the storage layer returns its sentinel or typed error, the service layer translates it into its domain sentinel, so sql.ErrNoRows never leaks into the HTTP interface binding your clients to your database library. Translation at boundaries is what keeps contracts clean.',
-      "Panic, meanwhile, is not a big error but a declaration that the program is in a programmer-impossible state: a nil pointer that should never be nil, a broken internal invariant, an out-of-range index from a logic bug. The panic unwinds the stack running deferred functions, then kills the process if unrecovered—and that is correct behavior for a programmer bug: loud death beats continuing in corrupt state. The recover function inside a defer stops the panic and returns its value, and its legitimate place is system boundaries: an HTTP request handler converting one request's crash into a logged 500 without dropping the whole server, or a task boundary in a worker pool. Using panic and recover as disguised exceptions inside business logic—throwing on validation failure, catching above—recreates the worst of exceptions without their benefits: hidden paths and undeclared types. The rule: the expected is a returned error; the impossible is a panic recovered only at the boundary.",
+      "Panic, meanwhile, is not a big error but a declaration that the program is in a programmer-impossible state: a nil pointer that should never be nil, a broken internal invariant, an out-of-range index from a logic bug. The panic unwinds the stack running deferred functions, then kills the process if unrecovered—and that is correct behavior for a خطأ مبرمج: loud death beats continuing in corrupt state. The recover function inside a defer stops the panic and returns its value, and its legitimate place is system boundaries: an HTTP request handler converting one request's crash into a logged 500 without dropping the whole server, or a task boundary in a worker pool. Using panic and recover as disguised exceptions inside business logic—throwing on validation failure, catching above—recreates the worst of exceptions without their benefits: hidden paths and undeclared types. The rule: the expected is a returned error; the impossible is a panic recovered only at the boundary.",
     ],
     sections: [
       {
@@ -1704,8 +1704,8 @@ func main() {
             "وفي المقابل، داخل منطق العمل لا مكان للانهيار إلا الثوابت المستحيلة: دالة تحقق ترجع خطأً، ودالة قسمة على صفر متوقع من إدخال مستخدم ترجع خطأً، ولا ينهار إلا ما يعني أن كودك نفسه مكسور. مكتبات `Go` القياسية تلتزم هذا: `regexp.MustCompile` تنهار لأن نمطًا ثابتًا في الكود إن فسد فهو عيب برمجي يُكتشف عند الإقلاع، بينما `regexp.Compile` ترجع خطأً للأنماط القادمة من الخارج. اسأل نفسك عند كل `panic`: هل هذه حالة يصنعها مستخدم أو شبكة أو قرص؟ إن نعم فهي خطأ يُرجَع، وإن كانت مستحيلة إلا بعيب في كودي فالانهيار أمانة.",
           ],
           en: [
-            "Middleware wrapping HTTP handlers is the canonical legitimate home of recover: a deferred function recovers the panic, logs it with a stack trace (debug.Stack), and converts it to a 500 error, so the server survives and only the sick request dies. Note the details: recover works only directly inside a deferred function, its value is what was passed to panic, and re-panicking (panic(r)) is a legitimate choice when you cannot recover safely—corrupted shared state—because loud death and process restart are cleaner than poisoned continuation. Every recovered panic must be logged and alerted, because it is a programmer bug disguised as an operational incident.",
-            "Inside business logic, by contrast, panic has no place except impossible invariants: a validation function returns an error, a division by a user-supplied zero returns an error, and only what means your own code is broken may panic. The standard library obeys this: regexp.MustCompile panics because a constant pattern in code, if broken, is a programmer bug caught at startup, while regexp.Compile returns an error for externally supplied patterns. Ask at every panic: is this a state a user, network, or disk can create? If yes, it is a returned error; if impossible except through a bug in my code, panic is honesty.",
+            "Middleware wrapping HTTP handlers is the canonical legitimate home of recover: a deferred function recovers the panic, logs it with a stack trace (debug.Stack), and converts it to a 500 error, so the server survives and only the sick request dies. Note the details: recover works only directly inside a deferred function, its value is what was passed to panic, and re-panicking (panic(r)) is a legitimate choice when you cannot recover safely—corrupted shared state—because loud death and process restart are cleaner than poisoned continuation. Every recovered panic must be logged and alerted, because it is a خطأ مبرمج disguised as an operational incident.",
+            "Inside business logic, by contrast, panic has no place except impossible invariants: a validation function returns an error, a division by a user-supplied zero returns an error, and only what means your own code is broken may panic. The standard library obeys this: regexp.MustCompile panics because a constant pattern in code, if broken, is a خطأ مبرمج caught at startup, while regexp.Compile returns an error for externally supplied patterns. Ask at every panic: is this a state a user, network, or disk can create? If yes, it is a returned error; if impossible except through a bug in my code, panic is honesty.",
           ],
         },
         code: {
@@ -1743,7 +1743,7 @@ func main() {
 }`,
           explanation: {
             ar: "الاسترداد عند حد الطلب يحوّل عيبًا برمجيًا إلى خطأ آمن مسجل بتتبع مكدّس، بينما فشل التحقق المتوقع يبقى خطأً مرجعًا لا يمر بالانهيار أصلًا.",
-            en: "Recovery at the request boundary converts a programmer bug into a safe logged error with stack trace, while expected validation failure stays a returned error never touching panic.",
+            en: "Recovery at the request boundary converts a خطأ مبرمج into a safe logged error with stack trace, while expected validation failure stays a returned error never touching panic.",
           },
           expectedOutput:
             "a log line with the recovered panic and stack trace, then buggy request -> internal error, invalid request -> validation: email is required, server still alive.",
@@ -1752,7 +1752,7 @@ func main() {
           kind: "warning",
           title: {
             ar: "تحذير: كل `recover` صامت يخفي عيبًا برمجيًا",
-            en: "Warning: every silent recover hides a programmer bug",
+            en: "Warning: every silent recover hides a خطأ مبرمج",
           },
           body: {
             ar: "استرداد بلا تسجيل وتنبيه يحوّل عيوبًا حقيقية إلى سلوك غامض متقطع يستحيل تشخيصه. سجّل القيمة وتتبع المكدّس دائمًا، وراقب معدل الاستردادات كمؤشر صحة، وإن فسدت حالة مشتركة فأعد الانهيار ودع العملية تموت نظيفة.",
@@ -1846,7 +1846,7 @@ func serviceRead(path string) ([]byte, error) {
 	case err == nil:
 		return data, nil
 	case errors.Is(err, ErrPermission):
-		// Translate and cut: clients must not learn storage detail.
+		// ترجم واقطع: عملاء يجب لا يتعلموا تفصيل تخزين.
 		return nil, fmt.Errorf("read %s: %w", path, ErrForbidden)
 	default:
 		return nil, fmt.Errorf("read %s: %w", path, err)
@@ -1915,13 +1915,13 @@ func callService(mode string) error {
 	case "limited":
 		return &RateLimitError{RetryAfter: 2 * time.Second}
 	case "crash":
-		panic("unexpected nil in service client") // programmer bug
+		panic("unexpected nil in service client") // خطأ مبرمج
 	default:
 		return nil
 	}
 }
 func fetch(mode string) (err error) {
-	defer func() { // boundary: panic becomes a logged error
+	defer func() { // حد: panic يصبح خطأ مسجلًا
 		if r := recover(); r != nil {
 			log.Printf("recovered panic: %v", r)
 			err = fmt.Errorf("fetch: internal error")
@@ -1949,7 +1949,7 @@ func main() {
 }`,
           explanation: {
             ar: "حد المعدل خطأ متوقع يحمل بيانات قرار، والانهيار عيب برمجي يُسترد عند الحد ويُسجَّل، والمستدعي يفرّع على العقد لا على النص.",
-            en: "Rate limiting is an expected error carrying decision data, the panic is a programmer bug recovered and logged at the boundary, and the caller branches on contract, not text.",
+            en: "Rate limiting is an expected error carrying decision data, the panic is a خطأ مبرمج recovered and logged at the boundary, and the caller branches on contract, not text.",
           },
         },
       },
@@ -2007,9 +2007,9 @@ func main() {
     ],
     playgroundMode: "readonly",
     code: `// go-errors-demo.js
-// Simulates error values, %w wrapping chains, Is/As, and recover.
+// يحاكي قيم خطأ وسلاسل تغليف %w وIs/As وrecover.
 
-// Sentinels are identity objects, tested by reference, not text.
+// حراس كائنات هوية، مختبرة بمرجع، لا نص.
 const ErrNotFound = { message: "not found" };
 const ErrForbidden = { message: "forbidden" };
 
@@ -2025,21 +2025,21 @@ function as(err, typeName) {
   return null;
 }
 
-// Three layers: store -> service -> handler, each adding context.
+// ثلاث طبقات: مخزن -> خدمة -> معالج، كل تضيف سياقًا.
 let err = wrap("load user 42", ErrNotFound);
 err = wrap("GET /users/42", err);
 console.log("message:", err.message);
 console.log("is not-found?", is(err, ErrNotFound));
 console.log("is forbidden?", is(err, ErrForbidden));
 
-// Typed error carrying decision data, extracted by type.
+// خطأ مكتوب النوع يحمل بيانات قرار، مستخرج بنوع.
 const limited = wrap("fetch feed", {
   type: "RateLimitError", message: "rate limited", retryAfter: 2,
 });
 const rl = as(limited, "RateLimitError");
 console.log("wait " + rl.retryAfter + "s then retry");
 
-// Boundary recover: a panic becomes a logged error, server survives.
+// recover حد: panic يصبح خطأ مسجلًا، خادم ينجو.
 function fetchWithRecover(mode) {
   try {
     if (mode === "crash") throw new Error("nil dereference (bug)");
@@ -2632,7 +2632,7 @@ import (
 	"strings"
 )
 
-// Generics: the predicate's type must match the slice element type.
+// Generics: نوع مسند يجب يطابق نوع عنصر slice.
 func Count[T any](items []T, keep func(T) bool) int {
 	n := 0
 	for _, v := range items {
@@ -2643,7 +2643,7 @@ func Count[T any](items []T, keep func(T) bool) int {
 	return n
 }
 
-// Interface: writing is behavior; any future destination can satisfy it.
+// واجهة: كتابة سلوك؛ أي وجهة مستقبلية تستطيع تحقيقه.
 type Writer interface{ WriteString(string) (int, error) }
 
 func announce(w Writer, msg string) {
@@ -2717,7 +2717,7 @@ func main() {
     ],
     playgroundMode: "readonly",
     code: `// go-generics-demo.js
-// Simulates generic map/filter/reduce and a type-safe stack.
+// يحاكي map/filter/reduce عامة ومكدس آمن نوع.
 const nums = [1, 2, 3, 4, 5, 6];
 const evens = nums.filter(n => n % 2 === 0);
 const labels = evens.map(n => "n=" + n);

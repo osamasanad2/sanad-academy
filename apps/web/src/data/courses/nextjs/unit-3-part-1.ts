@@ -3224,7 +3224,7 @@ export default function RouteErrorBoundary({ error, reset }: RouteErrorProps) {
     ],
     playgroundMode: "readonly",
     code: `// مخطط مراقبة طرف لطرف: instrumentation.ts ومسجل JSON محجوب وفحص جاهزية
-// File: src/instrumentation.ts
+// ملف: src/instrumentation.ts
 import type { Instrumentation } from "next";
 
 const REDACTED = "[REDACTED]";

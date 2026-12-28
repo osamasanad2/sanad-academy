@@ -76,10 +76,10 @@ export const nextjsUnit3Part2Lessons: CourseLesson[] = [
 // ├── docs/api-contract/openapi.yaml
 // ├── apps/
 // │   ├── web/                -> @sanad/web (Next.js 15/16 App Router)
-// │   └── api/                -> Django / REST backend (Python)
+// │   └── api/                -> خلفية Django / REST (Python)
 // └── packages/
-//     ├── api-contract/       -> @sanad/api-contract (Generated OpenAPI TS types)
-//     └── ui/                 -> @sanad/ui (Shared RTL/LTR UI primitives)
+//     ├── api-contract/       -> @sanad/api-contract (أنواع TS مولّدة OpenAPI)
+//     └── ui/                 -> @sanad/ui (بدائيات واجهة RTL/LTR مشتركة)
 
 // apps/web/next.config.ts
 import path from "node:path";

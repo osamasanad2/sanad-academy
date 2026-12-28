@@ -740,7 +740,7 @@ export function ProfileNameForm({ currentName }: { currentName: string }) {
     ],
     playgroundMode: "readonly",
     code: `// نمط إجراء خادم من الطرف للطرف (Next.js 15/16 وReact 19)
-// File 1: app/bookmarks/actions.ts
+// ملف 1: app/bookmarks/actions.ts
 "use server";
 
 import { revalidateTag } from "next/cache";
@@ -1925,7 +1925,7 @@ export async function requireSession(loginPath = "/en/login"): Promise<VerifiedS
         },
         code: {
           language: "typescript",
-          snippet: `// src/lib/dal.ts (continued)
+          snippet: `// src/lib/dal.ts (تابع)
 import "server-only";
 import { db } from "@/lib/db";
 import { verifySession } from "@/lib/dal";
@@ -2919,7 +2919,7 @@ export function LocaleSwitcher({ currentLocale }: { currentLocale: Locale }) {
     ],
     playgroundMode: "readonly",
     code: `// مرجع تخطيط جذر وبيانات وصفية ثنائي RTL/LTR كامل (Next.js 15/16)
-// File: src/app/[locale]/layout.tsx
+// ملف: src/app/[locale]/layout.tsx
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";

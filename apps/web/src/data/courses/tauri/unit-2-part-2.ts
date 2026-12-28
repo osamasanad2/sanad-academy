@@ -105,7 +105,7 @@ export const tauriUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "rust",
           snippet:
-            "use tauri::ipc::Response;\n\n#[tauri::command]\nfn note_thumbnail(id: u64) -> Result<Response, String> {\n    // Raw bytes cross as a binary body, not Base64-in-JSON.\n    let png_bytes: Vec<u8> = render_thumbnail(id)?;\n    Ok(Response::new(png_bytes))\n}\n// UI receives an ArrayBuffer and builds a Blob URL for <img>.",
+            "use tauri::ipc::Response;\n\n#[tauri::command]\nfn note_thumbnail(id: u64) -> Result<Response, String> {\n    // بايتات خام تعبر كجسم ثنائي، لا Base64 في JSON.\n    let png_bytes: Vec<u8> = render_thumbnail(id)?;\n    Ok(Response::new(png_bytes))\n}\n// UI receives an ArrayBuffer and builds a Blob URL for <img>.",
           explanation: {
             ar: "جسم ثنائي خام يعبر الجسر بلا انتفاخ تسلسل؛ للصور والملفات الصغيرة المتكررة.",
             en: "A raw binary body crossing the bridge without serialization bloat; for repeated small images and files.",
@@ -142,7 +142,7 @@ export const tauriUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "rust",
           snippet:
-            "use std::sync::atomic::{AtomicBool, Ordering};\n\nstruct JobsState { cancel: AtomicBool }\n\n#[tauri::command]\nfn cancel_job(state: State<'_, JobsState>) {\n    state.cancel.store(true, Ordering::SeqCst);\n}\n\n#[tauri::command]\nasync fn process_batch(state: State<'_, JobsState>) -> Result<usize, String> {\n    state.cancel.store(false, Ordering::SeqCst);\n    let mut done = 0;\n    for item in 0..10_000 {\n        if state.cancel.load(Ordering::SeqCst) {\n            return Err(\"cancelled\".into()); // distinct, honest outcome\n        }\n        process_one(item);\n        done += 1;\n    }\n    Ok(done)\n}",
+            "use std::sync::atomic::{AtomicBool, Ordering};\n\nstruct JobsState { cancel: AtomicBool }\n\n#[tauri::command]\nfn cancel_job(state: State<'_, JobsState>) {\n    state.cancel.store(true, Ordering::SeqCst);\n}\n\n#[tauri::command]\nasync fn process_batch(state: State<'_, JobsState>) -> Result<usize, String> {\n    state.cancel.store(false, Ordering::SeqCst);\n    let mut done = 0;\n    for item in 0..10_000 {\n        if state.cancel.load(Ordering::SeqCst) {\n            return Err(\"cancelled\".into()); // نتيجة مميزة صادقة\n        }\n        process_one(item);\n        done += 1;\n    }\n    Ok(done)\n}",
           explanation: {
             ar: "إلغاء تعاوني بعلم يفحصه العمل دوريًا ونتيجة مميزة صادقة للواجهة.",
             en: "Cooperative cancellation with a periodically checked flag and a distinct honest outcome for the UI.",
@@ -293,7 +293,7 @@ export const tauriUnit2Part2Lessons: CourseLesson[] = [
         },
         solution: {
           language: "typescript",
-          code: 'const start = performance.now();\nconst page = await api.listNotesPage(0, 50); // ONE bridge journey\nconsole.log(`page of ${page.items.length}/${page.total} in`,\n  Math.round(performance.now() - start), "ms");\n// Before: 1 + 50 calls. After: 1 call. Measure, don\'t guess.',
+          code: 'const start = performance.now();\nconst page = await api.listNotesPage(0, 50); // رحلة جسر واحدة\nconsole.log(`page of ${page.items.length}/${page.total} in`,\n  Math.round(performance.now() - start), "ms");\n// Before: 1 + 50 calls. After: 1 call. Measure, don\'t guess.',
           explanation: {
             ar: "رحلة واحدة بدل إحدى وخمسين، وقياس موثق يثبت الفرق لا انطباع.",
             en: "One journey instead of fifty-one, with documented measurement proving the difference, not impression.",
@@ -327,7 +327,7 @@ export const tauriUnit2Part2Lessons: CourseLesson[] = [
         },
         solution: {
           language: "rust",
-          code: '// Sketch: channel progress (send only when % changes),\n// cancel flag checked per batch, deadline checked per batch.\nfn process_items(items: &[u64], cancelled: &AtomicBool,\n                 on_progress: &Channel<usize>) -> Result<(), String> {\n    let deadline = std::time::Instant::now()\n        + std::time::Duration::from_secs(60);\n    let mut last_pct = usize::MAX;\n    for (i, item) in items.iter().enumerate() {\n        if cancelled.load(Ordering::SeqCst) {\n            return Err("cancelled".into());\n        }\n        if std::time::Instant::now() > deadline {\n            return Err("timed out".into());\n        }\n        let _ = item; // process(item)\n        let pct = i * 100 / items.len().max(1);\n        if pct != last_pct {\n            let _ = on_progress.send(pct);\n            last_pct = pct;\n        }\n    }\n    Ok(())\n}',
+          code: '// رسم: تقدم قناة (أرسل فقط حين % يتغير),\n// علم إلغاء مفحوص لكل دفعة، موعد مفحوص لكل دفعة.\nfn process_items(items: &[u64], cancelled: &AtomicBool,\n                 on_progress: &Channel<usize>) -> Result<(), String> {\n    let deadline = std::time::Instant::now()\n        + std::time::Duration::from_secs(60);\n    let mut last_pct = usize::MAX;\n    for (i, item) in items.iter().enumerate() {\n        if cancelled.load(Ordering::SeqCst) {\n            return Err("cancelled".into());\n        }\n        if std::time::Instant::now() > deadline {\n            return Err("timed out".into());\n        }\n        let _ = item; // process(item)\n        let pct = i * 100 / items.len().max(1);\n        if pct != last_pct {\n            let _ = on_progress.send(pct);\n            last_pct = pct;\n        }\n    }\n    Ok(())\n}',
           explanation: {
             ar: "ثلاث حمايات في حلقة واحدة: تقدم مخنوق وإلغاء تعاوني ومهلة صريحة.",
             en: "Three protections in one loop: throttled progress, cooperative cancellation, and an explicit timeout.",
@@ -380,7 +380,7 @@ export const tauriUnit2Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "// tauri-ipc-demo.js\n// Simulates bridge cost: many small calls vs one batched page call.\nfunction bridgeCall(payloadBytes) {\n  return 0.2 + payloadBytes / 1_000_000; // ms, illustrative\n}\nconst itemByItem = 51 * bridgeCall(200);\nconst batched = bridgeCall(50 * 200);\nconsole.log(`item-by-item: ${itemByItem.toFixed(1)}ms (51 journeys)`);\nconsole.log(`batched page: ${batched.toFixed(1)}ms (1 journey)`);\nconst base64 = 3_000_000 * 1.33;\nconsole.log(`3MB image as Base64 JSON: ${(base64 / 1e6).toFixed(2)}MB crossing`);",
+    code: "// tauri-ipc-demo.js\n// يحاكي كلفة جسر: استدعاءات صغيرة كثيرة مقابل استدعاء صفحة مجمع واحد.\nfunction bridgeCall(payloadBytes) {\n  return 0.2 + payloadBytes / 1_000_000; // ms، توضيحي\n}\nconst itemByItem = 51 * bridgeCall(200);\nconst batched = bridgeCall(50 * 200);\nconsole.log(`item-by-item: ${itemByItem.toFixed(1)}ms (51 journeys)`);\nconsole.log(`batched page: ${batched.toFixed(1)}ms (1 journey)`);\nconst base64 = 3_000_000 * 1.33;\nconsole.log(`3MB image as Base64 JSON: ${(base64 / 1e6).toFixed(2)}MB crossing`);",
     quiz: [
       {
         questionAr:
@@ -541,7 +541,7 @@ export const tauriUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "rust",
           snippet:
-            '// Cargo.toml: sha2 = "0.10"  (audited, maintained, pinned)\nuse sha2::{Digest, Sha256};\n\n#[tauri::command]\nasync fn file_sha256(path: String) -> Result<String, String> {\n    // Narrow action, validated input, library hidden behind command.\n    let bytes = tokio::fs::read(&path).await.map_err(|e| e.to_string())?;\n    let digest = Sha256::digest(&bytes);\n    Ok(format!("{digest:x}"))\n}',
+            '// Cargo.toml: sha2 = "0.10" (مدقق، مصان، مثبّت)\nuse sha2::{Digest, Sha256};\n\n#[tauri::command]\nasync fn file_sha256(path: String) -> Result<String, String> {\n    // إجراء ضيق، مدخل موثّق، مكتبة مخفية خلف أمر.\n    let bytes = tokio::fs::read(&path).await.map_err(|e| e.to_string())?;\n    let digest = Sha256::digest(&bytes);\n    Ok(format!("{digest:x}"))\n}',
           explanation: {
             ar: "مكتبة مدققة خلف أمر فعل محدد؛ الواجهة ترى العقد لا الاعتماد.",
             en: "An audited library behind a specific-action command; the UI sees the contract, not the dependency.",
@@ -578,7 +578,7 @@ export const tauriUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "json",
           snippet:
-            '{\n  "bundle": {\n    "externalBin": ["binaries/media-tool"]\n  }\n}\n// Binaries beside it, one per target:\n// binaries/media-tool-x86_64-pc-windows-msvc.exe\n// binaries/media-tool-aarch64-apple-darwin\n// binaries/media-tool-x86_64-unknown-linux-gnu',
+            '{\n  "bundle": {\n    "externalBin": ["binaries/media-tool"]\n  }\n}\n// ثنائيات بجانبه، واحد لكل هدف:\n// binaries/media-tool-x86_64-pc-windows-msvc.exe\n// binaries/media-tool-aarch64-apple-darwin\n// binaries/media-tool-x86_64-unknown-linux-gnu',
           expectedOutput: "عند التغليف يُضمَّن الثنائي المناسب لمنصة البناء:\nmedia-tool-x86_64-pc-windows-msvc.exe (Windows) وهكذا لبقية الأهداف",
           explanation: {
             ar: "جانبي معلن بثنائي لكل هدف؛ التغليف والتوقيع يشملانه كجزء من تطبيقك.",
@@ -683,7 +683,7 @@ export const tauriUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "rust",
           snippet:
-            '// Custom plugin skeleton (Rust side)\nuse tauri::{plugin::{Builder, TauriPlugin}, Runtime};\n\n#[tauri::command]\nfn compress_text(text: String) -> Result<String, String> {\n    if text.len() > 1_000_000 { return Err("text too large".into()); }\n    Ok(format!("compressed {} bytes", text.len()))\n}\n\npub fn init<R: Runtime>() -> TauriPlugin<R> {\n    Builder::new("compress")\n        .invoke_handler(tauri::generate_handler![compress_text])\n        .build()\n}\n// Plus: permissions/*.toml declaring "allow-compress-text",\n// and a JS package wrapping invoke(\'plugin:compress|compress_text\').',
+            '// هيكل إضافة مخصصة (جانب Rust)\nuse tauri::{plugin::{Builder, TauriPlugin}, Runtime};\n\n#[tauri::command]\nfn compress_text(text: String) -> Result<String, String> {\n    if text.len() > 1_000_000 { return Err("text too large".into()); }\n    Ok(format!("compressed {} bytes", text.len()))\n}\n\npub fn init<R: Runtime>() -> TauriPlugin<R> {\n    Builder::new("compress")\n        .invoke_handler(tauri::generate_handler![compress_text])\n        .build()\n}\n// Plus: permissions/*.toml declaring "allow-compress-text",\n// and a JS package wrapping invoke(\'plugin:compress|compress_text\').',
           expectedOutput: "invoke('plugin:compress|compress_text', { text: 'hello' })\n→ \"compressed 5 bytes\"\nنص أكبر من 1,000,000 بايت ← Err(\"text too large\")",
           explanation: {
             ar: "هيكل إضافة: أوامر وتهيئة وصلاحيات معلنة وجانب واجهة مكتوب؛ بنية تُبنى لإعادة استخدام حقيقية.",
@@ -766,7 +766,7 @@ export const tauriUnit2Part2Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "# Audit notes (in repo): last release, maintenance, deps, advisories\n# Cargo.toml: sha2 pinned; command wraps it narrowly.\npnpm tauri dev\n# Verify: fingerprint of known file matches; missing file -> typed error",
+          code: "# ملاحظات تدقيق (في مستودع): آخر إصدار، صيانة، اعتماديات، تنبيهات\n# Cargo.toml: sha2 مثبّت؛ أمر يغلّفه بضيق.\npnpm tauri dev\n# Verify: fingerprint of known file matches; missing file -> typed error",
           explanation: {
             ar: "تدقيق موثق وتغليف ضيّق؛ توسيع مسؤول قابل للمراجعة.",
             en: "Documented audit and narrow wrapping; responsible, reviewable extension.",
@@ -853,7 +853,7 @@ export const tauriUnit2Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// tauri-sidecar-demo.js\n// Simulates governed sidecar execution: named program, fixed args.\nconst allowedSidecars = {\n  "media-tool": (args) =>\n    args.every((a) => /^[a-z0-9._-]+$/i.test(a))\n      ? `ran media-tool ${args.join(" ")}`\n      : "denied: argument pattern violation",\n};\nfunction runSidecar(name, args) {\n  const fn = allowedSidecars[name];\n  return fn ? fn(args) : `denied: \'${name}\' is not a declared sidecar`;\n}\nconsole.log(runSidecar("media-tool", ["convert", "in.wav", "out.mp3"]));\nconsole.log(runSidecar("media-tool", ["convert; rm -rf /"]));\nconsole.log(runSidecar("anything-else", ["--help"]));',
+    code: '// tauri-sidecar-demo.js\n// يحاكي تنفيذ sidecar محكوم: برنامج مسمى، وسائط ثابتة.\nconst allowedSidecars = {\n  "media-tool": (args) =>\n    args.every((a) => /^[a-z0-9._-]+$/i.test(a))\n      ? `ran media-tool ${args.join(" ")}`\n      : "denied: argument pattern violation",\n};\nfunction runSidecar(name, args) {\n  const fn = allowedSidecars[name];\n  return fn ? fn(args) : `denied: \'${name}\' is not a declared sidecar`;\n}\nconsole.log(runSidecar("media-tool", ["convert", "in.wav", "out.mp3"]));\nconsole.log(runSidecar("media-tool", ["convert; rm -rf /"]));\nconsole.log(runSidecar("anything-else", ["--help"]));',
     quiz: [
       {
         questionAr:
@@ -992,7 +992,7 @@ export const tauriUnit2Part2Lessons: CourseLesson[] = [
       "حين تكبر البيانات وتحتاج استعلامات وعلاقات وفهارس، `SQLite` بإضافة `sql` هو الجواب الناضج: قاعدة ملف واحد في مجلد التطبيق، وترحيلات (`Migrations`) مرقمة تُطبق بالترتيب عند الإقلاع فتتطور البنية بلا كسر بيانات قائمة. صمّم الترحيلات كعقود لا تُعدَّل بعد نشرها؛ ترحيل جديد لكل تغيير، واختبار ترقية من إصدار سابق ببيانات حقيقية الشكل قبل كل إصدار. قاعدة بيانات بلا انضباط ترحيلات قنبلة موقوتة في أجهزة المستخدمين.",
     ],
     explanationEn: [
-      "Every OS has known app folders differing in names and locations, and Tauri's path APIs (appDataDir, appConfigDir, appCacheDir in the UI, app.path() in the core) reach them without manual path guessing breaking across platforms. The rule: durable user data in appData, settings in appConfig, deletable temporary files in appCache. Writing beside the binary or in the current working directory is an old habit breaking under modern OS permissions and stores.",
+      "Every OS has known app folders differing in names and locations, and Tauri's path APIs (appDataDir, appConfigDir, appCacheDir in the UI, app.path() in the core) reach them without manual path guessing breaking across platforms. The rule: بيانات مستخدم دائمة in appData, settings in appConfig, deletable temporary files in appCache. Writing beside the binary or in the current working directory is an old habit breaking under modern OS permissions and stores.",
       "The store plugin is the simplest saving for settings and small state: a key-value store in a file in the app folder, saved automatically or explicitly and read at boot. It suits theme, language, last opened file, and window size. Its limits are clear: not a database, unfit for thousands of records, complex queries, or heavy concurrent writes. Choosing it for what it suits is comfort; forcing it beyond is debt appearing as slowness and corruption.",
       "JSON files for medium app data need atomic writing: write to a temporary file beside the target, then rename over it, so readers always see a complete old or new version, never a torn half-file on crash or power loss. Add a rotating backup of the last sound save, and read-integrity checking with defaults or recovery on corruption. User data lost to one crash is a betrayal of trust, not a passing fault.",
       "When data grows and needs queries, relations, and indexes, SQLite via the sql plugin is the mature answer: a single-file database in the app folder, with numbered migrations applied in order at boot so structure evolves without breaking existing data. Design migrations as contracts never edited after release; a new migration per change, and upgrade testing from a previous version with realistically shaped data before every release. A database without migration discipline is a time bomb on users' devices.",
@@ -1016,7 +1016,7 @@ export const tauriUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "typescript",
           snippet:
-            'import { appDataDir, appConfigDir, appCacheDir, join } from "@tauri-apps/api/path";\n\nconst dataDir = await appDataDir();     // durable user data\nconst configDir = await appConfigDir(); // settings\nconst cacheDir = await appCacheDir();   // deletable temporaries\nconst notesFile = await join(dataDir, "notes.json");\nconsole.log(notesFile);',
+            'import { appDataDir, appConfigDir, appCacheDir, join } from "@tauri-apps/api/path";\n\nconst dataDir = await appDataDir();     // بيانات مستخدم دائمة\nconst configDir = await appConfigDir(); // settings\nconst cacheDir = await appCacheDir();   // مؤقتات قابلة حذف\nconst notesFile = await join(dataDir, "notes.json");\nconsole.log(notesFile);',
           explanation: {
             ar: "مسارات رسمية لكل نوع بيانات على كل منصة، بلا تخمين يدوي ينكسر بين الأنظمة.",
             en: "Official paths per data type on every platform, with no manual guessing breaking across systems.",
@@ -1053,7 +1053,7 @@ export const tauriUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "typescript",
           snippet:
-            'import { load } from "@tauri-apps/plugin-store";\n\nconst store = await load("settings.json", { autoSave: true });\nconst theme = (await store.get<string>("theme")) ?? "light";\nawait store.set("theme", "dark"); // auto-saved on change\nconsole.log("theme:", theme);',
+            'import { load } from "@tauri-apps/plugin-store";\n\nconst store = await load("settings.json", { autoSave: true });\nconst theme = (await store.get<string>("theme")) ?? "light";\nawait store.set("theme", "dark"); // محفوظ تلقائيًا عند تغيير\nconsole.log("theme:", theme);',
           explanation: {
             ar: "مخزن مفتاح-قيمة بحفظ تلقائي وافتراضي آمن عند غياب القيمة.",
             en: "A key-value store with auto-save and a safe default when the value is absent.",
@@ -1158,7 +1158,7 @@ export const tauriUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "rust",
           snippet:
-            'use std::path::Path;\n\nfn save_atomic(path: &Path, contents: &str) -> std::io::Result<()> {\n    let tmp = path.with_extension("tmp");\n    std::fs::write(&tmp, contents)?;\n    // Rename over the target: readers see old-complete or new-complete,\n    // never a torn half-file after a crash.\n    std::fs::rename(&tmp, path)\n}',
+            'use std::path::Path;\n\nfn save_atomic(path: &Path, contents: &str) -> std::io::Result<()> {\n    let tmp = path.with_extension("tmp");\n    std::fs::write(&tmp, contents)?;\n    // أعد تسمية فوق هدف: قراء يرون قديمًا كاملًا أو جديدًا كاملًا,\n    // أبدًا ملف نصف ممزق بعد انهيار.\n    std::fs::rename(&tmp, path)\n}',
           expectedOutput: "بعد save_atomic: الملف إما النسخة القديمة كاملة أو الجديدة كاملة\nولا يبقى ملف .tmp بعد نجاح إعادة التسمية",
           explanation: {
             ar: "مؤقت ثم إعادة تسمية: انهيار أثناء الحفظ يترك النسخة القديمة سليمة كاملة.",
@@ -1241,7 +1241,7 @@ export const tauriUnit2Part2Lessons: CourseLesson[] = [
         },
         solution: {
           language: "rust",
-          code: '// After each successful mutation in commands:\nfn persist(state: &NotesState, dir: &Path) -> Result<(), String> {\n    let notes = state.notes.lock().unwrap().clone();\n    let json = serde_json::to_string_pretty(&notes)\n        .map_err(|e| e.to_string())?;\n    save_atomic(&dir.join("notes.json"), &json)\n        .map_err(|e| e.to_string())\n}',
+          code: '// بعد كل تعديل ناجح في أوامر:\nfn persist(state: &NotesState, dir: &Path) -> Result<(), String> {\n    let notes = state.notes.lock().unwrap().clone();\n    let json = serde_json::to_string_pretty(&notes)\n        .map_err(|e| e.to_string())?;\n    save_atomic(&dir.join("notes.json"), &json)\n        .map_err(|e| e.to_string())\n}',
           explanation: {
             ar: "حفظ ذري بعد كل تعديل؛ إعادة تشغيل بلا فقدان وانهيار بلا تمزيق ملف.",
             en: "Atomic saving after every mutation; restart without loss and crash without a torn file.",
@@ -1328,7 +1328,7 @@ export const tauriUnit2Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// tauri-persistence-demo.js\n// Simulates atomic save: temp + rename, crash leaves old intact.\nlet disk = { "notes.json": \'["old note"]\' };\nfunction saveAtomic(contents, crashMidway = false) {\n  disk["notes.tmp"] = contents;\n  if (crashMidway) { console.log("crash! main file still:", disk["notes.json"]); return; }\n  disk["notes.json"] = disk["notes.tmp"];\n  delete disk["notes.tmp"];\n  console.log("saved:", disk["notes.json"]);\n}\nsaveAtomic(\'["old note", "new note"]\');\nsaveAtomic(\'["torn..."]\', true);\nconsole.log("final:", disk["notes.json"]);',
+    code: '// tauri-persistence-demo.js\n// يحاكي حفظًا ذرّيًا: مؤقت + إعادة تسمية، انهيار يترك قديمًا سليمًا.\nlet disk = { "notes.json": \'["old note"]\' };\nfunction saveAtomic(contents, crashMidway = false) {\n  disk["notes.tmp"] = contents;\n  if (crashMidway) { console.log("crash! main file still:", disk["notes.json"]); return; }\n  disk["notes.json"] = disk["notes.tmp"];\n  delete disk["notes.tmp"];\n  console.log("saved:", disk["notes.json"]);\n}\nsaveAtomic(\'["old note", "new note"]\');\nsaveAtomic(\'["torn..."]\', true);\nconsole.log("final:", disk["notes.json"]);',
     quiz: [
       {
         questionAr:
@@ -1526,7 +1526,7 @@ export const tauriUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "typescript",
           snippet:
-            'import { listen } from "@tauri-apps/api/event";\n\n// Core emits after real changes; UI refetches one page.\nconst unlisten = await listen("folder:changed", async () => {\n  await refreshFileList(); // one paginated command, no polling\n});\n// On folder change / unmount: unlisten() + stop watcher command.',
+            'import { listen } from "@tauri-apps/api/event";\n\n// قلب يصدر بعد تغييرات حقيقية؛ واجهة تعيد جلب صفحة واحدة.\nconst unlisten = await listen("folder:changed", async () => {\n  await refreshFileList(); // أمر مقسم واحد، بلا استطلاع\n});\n// On folder change / unmount: unlisten() + stop watcher command.',
           explanation: {
             ar: "حدث عند التغيّر الفعلي وإعادة جلب واحدة؛ حيوية بلا استطلاع ولا تسريب مستمع.",
             en: "An event on actual change and one refetch; liveness without polling or listener leakage.",
@@ -1631,7 +1631,7 @@ export const tauriUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "text",
           snippet:
-            "# Attack Surface — Sanad Files\nCommands: pick_folder, list_folder, search_names, toggle_favorite\nPermissions: dialog:allow-open; fs read scoped to chosen folder flow\nScopes: user-chosen folder only; metadata by default\nWorst case if UI compromised: list chosen folder metadata,\n  read favorites/settings. No documents-wide access, no execution.\nKnown limits: no content reading by default; no path escape.",
+            "# سطح هجوم — ملفات سند\nCommands: pick_folder, list_folder, search_names, toggle_favorite\nPermissions: dialog:allow-open; fs read scoped to chosen folder flow\nScopes: user-chosen folder only; metadata by default\nWorst case if UI compromised: list chosen folder metadata,\n  read favorites/settings. No documents-wide access, no execution.\nKnown limits: no content reading by default; no path escape.",
           expectedOutput: "وثيقة سطح الهجوم: 4 أوامر مسماة، صلاحية فتح حوار،\nقراءة مقيدة بالمجلد المختار، وأسوأ حالة محصورة ببياناته الوصفية",
           explanation: {
             ar: "وثيقة سطح هجوم صريحة الحدود والأسوأ المحصور؛ تسليم أمني لا ملحق تجميلي.",
@@ -1714,7 +1714,7 @@ export const tauriUnit2Part2Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "pnpm tauri dev   # test folder only\n# Verify: browse/search/favorites/watch-refresh\n# Adversarial: sub = ../../Documents -> typed rejection\n# Document criteria results + attack-surface doc in repo",
+          code: "pnpm tauri dev   # مجلد اختبار فقط\n# تحقق: تصفح/بحث/مفضلة/تحديث مراقبة\n# عدائي: sub = ../../Documents -> رفض مكتوب النوع\n# Document criteria results + attack-surface doc in repo",
           explanation: {
             ar: "معايير محققة وهجوم مرفوض موثق؛ مشروع ملفات يصلح أساس إنتاج.",
             en: "Criteria met and a documented rejected attack; a file project fit as a production foundation.",
@@ -1801,7 +1801,7 @@ export const tauriUnit2Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// tauri-unit-2-project-demo.js\n// Simulates containment validation + watch events.\nfunction ensureInside(root, requested) {\n  const parts = [];\n  for (const part of requested.split("/")) {\n    if (part === "..") parts.pop();\n    else if (part && part !== ".") parts.push(part);\n  }\n  const normalized = "/" + parts.join("/");\n  return normalized.startsWith(root)\n    ? { ok: normalized }\n    : { error: "path escapes the chosen folder" };\n}\nconsole.log(ensureInside("/home/sara/chosen", "/home/sara/chosen/notes.md"));\nconsole.log(ensureInside("/home/sara/chosen", "/home/sara/chosen/../../Documents/secret.txt"));\nconsole.log("watcher: folder:changed -> refresh one page");',
+    code: '// tauri-unit-2-project-demo.js\n// يحاكي تحقق احتواء + أحداث مراقبة.\nfunction ensureInside(root, requested) {\n  const parts = [];\n  for (const part of requested.split("/")) {\n    if (part === "..") parts.pop();\n    else if (part && part !== ".") parts.push(part);\n  }\n  const normalized = "/" + parts.join("/");\n  return normalized.startsWith(root)\n    ? { ok: normalized }\n    : { error: "path escapes the chosen folder" };\n}\nconsole.log(ensureInside("/home/sara/chosen", "/home/sara/chosen/notes.md"));\nconsole.log(ensureInside("/home/sara/chosen", "/home/sara/chosen/../../Documents/secret.txt"));\nconsole.log("watcher: folder:changed -> refresh one page");',
     quiz: [
       {
         questionAr:

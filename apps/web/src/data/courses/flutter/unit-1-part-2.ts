@@ -1040,7 +1040,7 @@ final router = GoRouter(
       builder: (context, state) => const LessonListScreen(),
       routes: [
         GoRoute(
-          path: ':id', // /lessons/nav-1, deep-linkable
+          path: ':id', // /lessons/nav-1، قابل رابط عميق
           builder: (context, state) => LessonDetailsScreen(
             lessonId: state.pathParameters['id']!,
           ),

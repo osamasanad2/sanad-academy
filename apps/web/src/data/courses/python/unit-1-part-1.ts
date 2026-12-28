@@ -66,7 +66,7 @@ def greet(name: str) -> str:
     return f"Hello, {name}!"
 
 
-# Inspect the bytecode executed by the CPython VM
+# افحص بايت كود منفذ بـCPython VM
 dis.dis(greet)`,
           expectedOutput: "RESUME 0\nLOAD_CONST 1 ('Hello, ')\nLOAD_FAST 0 (name)\nFORMAT_VALUE 0\nLOAD_CONST 2 ('!')\nBUILD_STRING 3\nRETURN_VALUE\n(تختلف الإزاحات باختلاف إصدار CPython)",
           explanation: {
@@ -93,16 +93,16 @@ dis.dis(greet)`,
         code: {
           language: "python",
           snippet: `x = 42
-y = x  # Both names reference the same int object
+y = x  # اسمان يشيران نفس كائن int
 
 print(type(x))        # <class 'int'>
-print(id(x) == id(y)) # True: identical object identity
+print(id(x) == id(y)) # True: هوية كائن متطابقة
 
-# Rebinding x points the label to a new object; y stays untouched
+# إعادة ربط x تشير وسمًا لكائن جديد؛ y يبقى بلا لمس
 x = "forty-two"
 print(type(x), type(y))  # <class 'str'> <class 'int'>
 
-# Strong typing: Python forbids implicit str + int concatenation
+# كتابة قوية: Python يحظر دمج str + int ضمنيًا
 # print("Age: " + 25)  -> TypeError: can only concatenate str (not "int") to str`,
           explanation: {
             ar: "عند إعادة إسناد `x` إلى نص، ينتقل الملصق `x` إلى كائن `str` جديد بينما يبقى `y` مشيرًا إلى الكائن `42` دون أي تعديل.",
@@ -178,12 +178,12 @@ True
         },
         code: {
           language: "python",
-          snippet: `MAX_RETRIES = 3  # Module constant in UPPER_SNAKE_CASE
+          snippet: `MAX_RETRIES = 3  # ثابت وحدة بـUPPER_SNAKE_CASE
 
 
 def calculate_discount(price: float, rate: float) -> float:
     """Return the discounted price for a non-negative base price."""
-    # Guard against negative totals when a promo exceeds 100%
+    # احرس مجاميع سالبة حين ترويج يتجاوز 100%
     if rate >= 1.0:
         return 0.0
     return price * (1.0 - rate)
@@ -218,11 +218,11 @@ print(calculate_discount.__doc__)`,
 score = 94.678
 items = ["math", "python"]
 
-# Format specifier and self-documenting debug expression (=)
+# محدد تنسيق وتعبير تصحيح موثّق ذاتيًا (=)
 print(f"Student: {user_name} | Score: {score:.1f}%")
 print(f"{score = :.2f}")
 
-# Python 3.12 (PEP 701): reusing double quotes inside a double-quoted f-string
+# Python 3.12 (PEP 701): إعادة استخدام اقتباسات مزدوجة داخل f-string مزدوج اقتباس
 print(f"Courses: {", ".join(items)}")`,
           explanation: {
             ar: 'في Python 3.12 فقط يسمح PEP 701 بكتابة `", ".join(items)` داخل f-string محاطة بعلامتَي اقتباس مزدوجتَين دون خطأ نحوي.',
@@ -320,7 +320,7 @@ b = a
 b.append(3)
 
 print(a, b)             # [1, 2, 3] [1, 2, 3]
-print(id(a) == id(b))   # True: same underlying list object`,
+print(id(a) == id(b))   # True: نفس كائن قائمة أساسي`,
           explanation: {
             ar: "لأن `a` و`b` يشيران إلى كائن القائمة نفسه، فإن التعديل الموضعي عبر `append()` يظهر عبر كلا الاسمين.",
             en: "Because `a` and `b` point to the exact same list object, in-place mutation via `append()` is visible through both names.",
@@ -535,16 +535,16 @@ if __name__ == "__main__":
           snippet: `import math
 from decimal import Decimal
 
-# Arbitrary-precision integer with readable underscores
+# عدد صحيح دقة عشوائية بشرطات سفلية مقروءة
 huge = 10_000_000 ** 10
 print(huge > 10**60)  # True
 
-# IEEE 754 floating-point nuance
+# دقة نقطة عائمة IEEE 754
 print(0.1 + 0.2)                          # 0.30000000000000004
 print(0.1 + 0.2 == 0.3)                   # False
 print(math.isclose(0.1 + 0.2, 0.3))       # True
 
-# Exact base-10 arithmetic for finance (pass strings, not floats!)
+# حساب قاعدة 10 دقيق لمالية (مرّر سلاسل، لا عائمات!)
 price = Decimal("0.1") + Decimal("0.2")
 print(price == Decimal("0.3"))            # True`,
           explanation: {
@@ -580,12 +580,12 @@ True`,
 word = "Python"
 print(word[0:3], word[-2:], word[::-1])    # Pyt on nohtyP
 
-# Arabic Unicode works natively in str
+# Unicode عربي يعمل أصليًا في str
 greeting = "مرحبا"
 print(len(greeting), greeting.encode("utf-8"))
 
 result = None
-print(result is None)                      # True (idiomatic check)`,
+print(result is None)                      # True (فحص اصطلاحي)`,
           explanation: {
             ar: 'لاحظ أن `len("مرحبا")` يُرجع `5` (عدد نقاط Unicode) بينما `encode("utf-8")` يمثّلها بـ 10 بايتات (2 بايت لكل حرف عربي).',
             en: '`len("مرحبا")` counts 5 Unicode code points, whereas UTF-8 encoding takes 10 bytes (2 bytes per Arabic letter).',
@@ -616,8 +616,8 @@ True`,
           snippet: `small_a, small_b = 100, int("100")
 big_a, big_b = 1000, int("1000")
 
-print(small_a == small_b, small_a is small_b)  # True True  (cached small int)
-print(big_a == big_b, big_a is big_b)          # True False (different objects!)
+print(small_a == small_b, small_a is small_b)  # True True (int صغير مخزّن)
+print(big_a == big_b, big_a is big_b)          # True False (كائنات مختلفة!)
 
 list_a = [1, 2]
 list_b = [1, 2]
@@ -650,16 +650,16 @@ True False`,
           language: "python",
           snippet: `print(7 / 2, 7 // 2, -7 // 2, 7 % 2, 2 ** 3)  # 3.5 3 -4 1 8
 
-# Short-circuiting returns the actual operand value
+# قصر دائرة يعيد قيمة معامل فعلية
 raw_name = ""
 display_name = raw_name or "Guest"
 print(display_name)  # Guest
 
-# Chained comparison
+# مقارنة متسلسلة
 score = 85
 print(0 <= score <= 100)  # True
 
-# Walrus operator := (assign and test in one expression)
+# عامل walrus := (أسند واختبر في تعبير واحد)
 text = "Python 3.12"
 if (n := len(text)) > 8:
     print(f"Length is {n}")`,
@@ -1074,11 +1074,11 @@ Session ended`,
           snippet: `students = ["Amina", "Youssef", "Lina"]
 scores = [95, 88, 91]
 
-# Idiomatic paired iteration with strict length checking
+# تكرار مقترن اصطلاحي بفحص طول صارم
 for rank, (name, score) in enumerate(zip(students, scores, strict=True), start=1):
     print(f"{rank}. {name}: {score}")
 
-# Lazy range with step (stop is exclusive)
+# range كسول بخطوة (توقف حصري)
 evens = list(range(0, 10, 2))
 print("Evens:", evens)`,
           explanation: {
@@ -1118,7 +1118,7 @@ Evens: [0, 2, 4, 6, 8]`,
     return None
 
 
-# Loop else clause: executes only when 'break' is NEVER hit
+# عبارة else حلقة: تنفذ فقط حين 'break' لا يُضرب أبدًا
 def is_prime(n: int) -> bool:
     if n < 2:
         return False
@@ -1126,7 +1126,7 @@ def is_prime(n: int) -> bool:
         if n % divisor == 0:
             break
     else:
-        return True  # No divisor broke the loop -> prime!
+        return True  # لا قاسم كسر حلقة -> أولي!
     return False
 
 
@@ -1310,7 +1310,7 @@ def analyze_scores(names: list[str], scores: list[int]) -> None:
                 tier = "Needs Review"
         print(f"{rank}. {name:<8} -> {score:>3} ({tier})")
 
-    # Loop else: check if any student scored below 60
+    # else حلقة: افحص إن أي طالب سجل تحت 60
     for score in scores:
         if score < 60:
             print("Result: At least one student needs review.")

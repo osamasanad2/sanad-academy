@@ -458,11 +458,11 @@ Future<void> registerForNotifications(
 // }
 //
 // خطة اختبار محاكي قبل النشر:
-// 1. Owner reads/writes own progress      -> allowed
-// 2. Stranger reads another user's path   -> denied
-// 3. Signed-out request                   -> denied
-// 4. Extra field or wrong type            -> denied
-// 5. Owner attempts delete                -> denied
+// 1. مالك يقرأ/يكتب تقدمه -> مسموح
+// 2. غريب يقرأ مسار مستخدم آخر -> مرفوض
+// 3. طلب مسجل خروج -> مرفوض
+// 4. حقل إضافي أو نوع خاطئ -> مرفوض
+// 5. مالك يحاول حذف -> مرفوض
 // القواعد شيفرة أمان: راجع كل تغير.`,
           explanation: {
             ar: "قواعد تربط المسار بمالكه المسجل وتتحقق من شكل الحقول وتمنع الحذف بقرار مبرر، مع خطة اختبار محاكي تغطي النجاح والرفض بأنواعه قبل النشر.",
@@ -505,7 +505,7 @@ Future<void> registerForNotifications(
 // - الكلفة: تسعير استخدام مراقب بتنبيهات ميزانية
 //   من اليوم الأول؛ واستعلامات محدودة ومقسمة.
 // - الاحتجاز مخفف: كل استدعاءات Firebase خلف
-//   AuthRepository / ChatRepository interfaces in
+//   واجهات AuthRepository / ChatRepository في
 //   بلغة النطاق؛ والواجهة والمنطق يبقيان قابلين للنقل،
 //   فالهجرة تبدّل تنفيذات المستودع فقط.
 //
@@ -584,7 +584,7 @@ Future<void> registerForNotifications(
 // محاكاة Dart نقية: آلة حالة مصادقة وفحوص قواعد
 // أمان للمالك فقط وتدفق تقدم لحظي.
 // لا Firebase ومخرجات حتمية.
-// Run: dart run flutter-firebase-integration-demo.dart
+// شغّل: dart run flutter-firebase-integration-demo.dart
 
 import 'dart:async';
 
@@ -1485,7 +1485,7 @@ void main() {
     code: `// flutter-testing-unit-widget-demo.dart
 // Dart نقية: هيكل تأكيد صغير يختبر منطق سلة
 // عند حدوده ويطبع تقريرًا حتميًا.
-// Run: dart run flutter-testing-unit-widget-demo.dart
+// شغّل: dart run flutter-testing-unit-widget-demo.dart
 
 class Cart {
   final List<({String name, double price})> _items = [];
@@ -2254,7 +2254,7 @@ Future<void> main() async {
 // هيكل ختامي Dart نقية: نموذج ومستودع بربط
 // أخطاء وتخزين TTL وحالات شاشة أربع و
 // فحوص مضمنة تثبت كل مسار قبول.
-// Run: dart run flutter-unit-2-project-demo.dart
+// شغّل: dart run flutter-unit-2-project-demo.dart
 
 import 'dart:convert';
 
