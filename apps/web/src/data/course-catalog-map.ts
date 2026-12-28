@@ -124,6 +124,14 @@ export const courseCatalogMap: CourseDomain[] = [
         status: "available",
         href: "/courses/laravel",
       },
+      {
+        slug: "web-performance",
+        code: "Perf",
+        titleAr: "أداء الويب وتحسينه (Web Performance and Optimization)",
+        titleEn: "Web Performance and Optimization",
+        status: "available",
+        href: "/courses/web-performance",
+      },
     ],
   },
   {

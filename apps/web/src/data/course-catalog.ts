@@ -246,6 +246,9 @@ import { archUnit3Lessons as swArchUnit3Lessons } from "@/data/courses/software-
 import { systemDesignUnit1Lessons } from "@/data/courses/system-design/unit-1-foundations-scaling";
 import { systemDesignUnit2Lessons } from "@/data/courses/system-design/unit-2-distributed-core";
 import { systemDesignUnit3Lessons } from "@/data/courses/system-design/unit-3-design-practice-capstone";
+import { webPerformanceUnit1Lessons } from "@/data/courses/web-performance/unit-1-measure-foundations";
+import { webPerformanceUnit2Lessons } from "@/data/courses/web-performance/unit-2-frontend-optimization";
+import { webPerformanceUnit3Lessons } from "@/data/courses/web-performance/unit-3-delivery-production-capstone";
 
 export type { Course, CourseLesson };
 
@@ -3267,6 +3270,44 @@ export const courseCatalog: Course[] = [
       ...systemDesignUnit1Lessons,
       ...systemDesignUnit2Lessons,
       ...systemDesignUnit3Lessons,
+    ],
+  },
+  {
+    slug: "web-performance",
+    code: "Perf",
+    playgroundMode: "readonly",
+    languageLabel:
+      "Web Performance / Core Web Vitals · Lighthouse · DevTools · WebPageTest · k6",
+    titleAr:
+      "أداء الويب وتحسينه (Web Performance and Optimization): من أول قياس إلى تدقيق إنتاجي وميزانية أداء",
+    titleEn:
+      "Web Performance and Optimization: From Your First Measurement to a Production Audit and Performance Budget",
+    descriptionAr:
+      "مسار متخصص في أداء الويب وتحسينه ضمن عائلة تطوير الويب، بعد HTML وCSS وJavaScript وأساسيات HTTP: لماذا الأداء وكلفته على العمل والمستخدم بلا أرقام مخترعة، خط أنابيب العرض والمسار الحرج، مقاييس Core Web Vitals ‏LCP وINP وCLS بحدودها وتفكيك مراحلها، قياس ميداني ومخبري ونسب مئوية وCrUX وweb-vitals، Lighthouse ولوحة Performance في DevTools وWebPageTest وقراءة شلال، ثم تحليل حزمة وتقسيم كود وتحميل كسول وهز شجرة، صور حديثة متجاوبة وخطوط وتلميحات موارد، مهام JavaScript طويلة وخيط رئيسي وعمال ويب، تخزين HTTP وCDN وحافة وعمال خدمة، ضغط وبروتوكولات HTTP/2 وHTTP/3، أداء API وقاعدة بيانات من N+1 وفهارس وتجميع اتصالات، اختبار حمل k6 بعتبات، مراقبة مستخدم حقيقي RUM وبروفايل إنتاجي، ميزانيات أداء وبوابات CI، ومشروع ختامي تدقيق أداء موقع حقيقي البنية بسلّم تقييم مئة نقطة، بمحاكاة تفاعلية في دروس مفتاحية وبوابات وحدات 60% وشهادة. فيديو مقدمة الكورس مطلوب قبل دروسه في خط إنتاج الفيديو.",
+    descriptionEn:
+      "A specialized Web Performance and Optimization track in the web development family, after HTML, CSS, JavaScript, and HTTP basics: why performance matters and its business and user cost without invented numbers, the rendering pipeline and critical rendering path, Core Web Vitals LCP, INP, and CLS with thresholds and phase decomposition, field versus lab measurement with percentiles, CrUX, and web-vitals, Lighthouse, the DevTools Performance panel, WebPageTest, and waterfall reading; then bundle analysis, code splitting, lazy loading, and tree shaking, modern responsive images, fonts, and resource hints, long JavaScript tasks, the main thread, and web workers, HTTP caching, CDN edge, and service workers, compression and HTTP/2 and HTTP/3, API and database performance from N+1, indexes, and connection pooling, k6 load testing with thresholds, real-user monitoring and production profiling, performance budgets and CI gates, and a capstone audit of a real-structured site with a 100-point rubric, interactive simulations in key lessons, 60% unit gates, and a certificate. A course intro video is required before its lessons in the video pipeline.",
+    levelAr: "متوسط إلى متقدم · بعد HTML وCSS وJavaScript",
+    levelEn: "Intermediate to advanced · after HTML, CSS, and JavaScript",
+    roadmapAr: [
+      "لماذا الأداء وكلفته ومسار حرج ومقاييس Core Web Vitals",
+      "قياس ميداني ومخبري وLighthouse وDevTools وWebPageTest",
+      "حزمة وتقسيم كود وكسل وهز شجرة وصور وخطوط",
+      "مهام طويلة وخيط رئيسي وعمال ويب وكاش HTTP",
+      "CDN وعمال خدمة وضغط وHTTP/2-3 وأداء API وقاعدة",
+      "حمل k6 ومراقبة RUM وميزانيات وبوابات CI وتدقيق ختامي",
+    ],
+    roadmapEn: [
+      "Why performance, its cost, critical path, and Core Web Vitals",
+      "Field and lab measurement, Lighthouse, DevTools, WebPageTest",
+      "Bundle, code splitting, laziness, tree shaking, images, fonts",
+      "Long tasks, main thread, web workers, and HTTP caching",
+      "CDN, service workers, compression, HTTP/2-3, API and database",
+      "k6 load, RUM monitoring, budgets, CI gates, capstone audit",
+    ],
+    lessons: [
+      ...webPerformanceUnit1Lessons,
+      ...webPerformanceUnit2Lessons,
+      ...webPerformanceUnit3Lessons,
     ],
   },
 ];

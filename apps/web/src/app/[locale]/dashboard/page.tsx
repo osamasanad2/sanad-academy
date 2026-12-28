@@ -82,6 +82,7 @@ export default async function DashboardPage() {
     "compilers",
     "software-engineering",
     "ui-ux-design",
+    "web-performance",
     "computer-architecture",
     "logic",
     "probability-statistics",
