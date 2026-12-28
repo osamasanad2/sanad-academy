@@ -460,7 +460,7 @@ class ReleaseChecklist {
           code: `# سيرا عمل منفصلان بالامتياز:
 #
 # ci.yml (كل طلب دمج وبلا أسرار):
-#   format check -> flutter analyze -> flutter test
+#   فحص تنسيق -> flutter analyze -> flutter test
 #   -> بناء تحقق. وحماية الفرع تحجب
 #   الدمج وهو أحمر.
 #
@@ -643,7 +643,7 @@ jobs:
     code: `// flutter-ci-cd-store-release-demo.dart
 // محاكاة Dart نقية: منطق رفع إصدار وقرار بوابة
 // طرح مرحلي.
-// Run: dart run flutter-ci-cd-store-release-demo.dart
+// شغّل: dart run flutter-ci-cd-store-release-demo.dart
 
 class AppVersion {
   const AppVersion(this.major, this.minor, this.patch, this.build);
@@ -1151,7 +1151,7 @@ class ReadingActions extends StatelessWidget {
           snippet: `// app_ar.arb (مقتطف): صيغ جمع عربية عبر ICU.
 // }
 //
-// app_en.arb (excerpt):
+// app_en.arb (مقتطف):
 // {
 //   "booksCount": "{count, plural, =0{No books yet} "
 //     "=1{One book} other{{count} books}}",
@@ -1442,7 +1442,7 @@ class LibraryCount extends StatelessWidget {
 
 // توقعات اختبار أعداد حدية:
 // ar: 0 فارغة, 1 كتاب واحد, 2 كتابان, 5 كتب, 20 كتابًا
-// en: 0 empty, 1 book, 2 books, 5 books, 20 books
+// en: 0 فارغ، 1 كتاب، 2 كتب، 5 كتب، 20 كتب
 // التخطيط ينعكس بـDirectionality بلا شروط.`,
           explanation: {
             ar: "رسالة كاملة بصيغ جمع عربية غنية ومتغير داخلي وتخطيط اتجاهي، فتصح القواعد والترتيب والاتجاه في اللغتين دون منطق لغة في الشيفرة.",
@@ -1507,7 +1507,7 @@ class LibraryCount extends StatelessWidget {
 // محاكاة Dart نقية: اختيار جمع عربي وحل اتجاه RTL
 // يحاكي ARB/ICU وسلوك
 // Directionality.
-// Run: dart run flutter-accessibility-i18n-rtl-demo.dart
+// شغّل: dart run flutter-accessibility-i18n-rtl-demo.dart
 
 String arabicBooks(int count) {
   if (count == 0) return 'مكتبتك فارغة بعد';
@@ -2398,7 +2398,7 @@ class _LibraryHarness extends StatelessWidget {
     code: `// flutter-capstone-production-app-demo.dart
 // محاكاة Dart نقية: مقيّم قائمة جاهزية ختامية
 // بمحاور سلّم موزونة وخصومات معلنة.
-// Run: dart run flutter-capstone-production-app-demo.dart
+// شغّل: dart run flutter-capstone-production-app-demo.dart
 
 class AxisScore {
   const AxisScore(this.axis, this.weight, this.earned);
