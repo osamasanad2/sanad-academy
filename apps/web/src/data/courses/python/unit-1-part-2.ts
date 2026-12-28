@@ -802,15 +802,15 @@ Reversed: [50, 40, 30, 20, 10]`,
           language: "Python",
           snippet: `from collections import namedtuple
 
-# Single-element tuple needs a trailing comma
+# tuple عنصر واحد يحتاج فاصلة لاحقة
 singleton = (42,)
 print("Type:", type(singleton).__name__)
 
-# Starred unpacking captures middle elements in a list
+# فك نجمي يلتقط عناصر وسطى في قائمة
 first, *middle, last = (10, 20, 30, 40, 50)
 print(first, middle, last)
 
-# Lightweight structured record with namedtuple
+# سجل مهيكل خفيف بـnamedtuple
 Point = namedtuple("Point", ["x", "y"])
 origin = Point(x=0, y=0)
 px, py = origin
@@ -847,10 +847,10 @@ Point x=0, y=0, unpacked=(0, 0)`,
 short_upper = [w.upper() for w in words if len(w) <= 3]
 print("Filtered:", short_upper)
 
-# Non-mutating sort using key= (case-insensitive)
+# فرز غير معدِّل بـkey= (بلا حساسية حالة)
 print("Sorted:", sorted(words, key=str.casefold))
 
-# Stability demo: sort by name first, then descending score
+# عرض استقرار: افرز باسم أولًا، ثم درجة تنازليًا
 students = [("Zain", 90), ("Amira", 90), ("Lina", 85)]
 students.sort(key=lambda s: s[0])
 students.sort(key=lambda s: s[1], reverse=True)
@@ -1027,20 +1027,20 @@ raw_rows = [
     ScoreRow("Noor", 72),
 ]
 
-# Extended unpacking on a tuple sequence
+# فك موسع على تسلسل tuple
 top_raw, *others, last_raw = raw_rows
 print("First unpacked:", top_raw.name, "| Middle count:", len(others))
 
-# List comprehension for honor roll (points >= 85)
+# فهم قائمة للوحة شرف (نقاط >= 85)
 honor_names = [row.name for row in raw_rows if row.points >= 85]
 print("Honor roll:", honor_names)
 
-# Stable multi-key sort: name ascending, then points descending
+# فرز متعدد مفتاح مستقر: اسم تصاعديًا، ثم نقاط تنازليًا
 by_name = sorted(raw_rows, key=lambda r: r.name.casefold())
 leaderboard = sorted(by_name, key=lambda r: r.points, reverse=True)
 print("Leaderboard:", leaderboard)
 
-# Independent 2D matrix (safe pattern)
+# مصفوفة 2D مستقلة (نمط آمن)
 matrix = [[r * 3 + c for c in range(3)] for r in range(2)]
 print("Matrix:", matrix)`,
     quiz: [

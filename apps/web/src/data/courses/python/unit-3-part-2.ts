@@ -135,13 +135,13 @@ ALLOWED_SORT_COLUMNS = {"username", "role"}
 
 
 def find_user_insecure(conn: sqlite3.Connection, username: str) -> list[sqlite3.Row]:
-    # VULNERABLE: never interpolate untrusted input into SQL!
+    # قابل استغلال: أبدًا تستوفي مدخلًا غير موثوق في SQL!
     query = f"SELECT id, username, role FROM users WHERE username = '{username}'"
     return conn.execute(query).fetchall()
 
 
 def find_user_safe(conn: sqlite3.Connection, username: str) -> list[sqlite3.Row]:
-    # SAFE: placeholder binds username strictly as a value
+    # آمن: عنصر نائب يربط username صارمًا كقيمة
     return conn.execute(
         "SELECT id, username, role FROM users WHERE username = ?",
         (username,),
@@ -151,7 +151,7 @@ def find_user_safe(conn: sqlite3.Connection, username: str) -> list[sqlite3.Row]
 def list_users_sorted(conn: sqlite3.Connection, sort_by: str) -> list[sqlite3.Row]:
     if sort_by not in ALLOWED_SORT_COLUMNS:
         raise ValueError(f"Unsupported sort column: {sort_by!r}")
-    # Safe only because sort_by came from an explicit allowlist
+    # آمن فقط لأن sort_by جاء من قائمة سماح صريحة
     return conn.execute(
         f"SELECT id, username, role FROM users ORDER BY {sort_by}"
     ).fetchall()
@@ -255,11 +255,11 @@ Safe rows: 0`,
           language: "python",
           snippet: `import secrets
 
-# 32 random bytes -> ~43 URL-safe Base64 characters (256 bits of entropy)
+# 32 بايت عشوائيًا -> ~43 حرف Base64 آمن URL (256 بت إنتروبيا)
 reset_token = secrets.token_urlsafe(32)
 api_key = secrets.token_hex(32)
 
-# Constant-time comparison prevents timing side-channel leaks
+# مقارنة زمن ثابت تمنع تسرب قناة جانبية توقيت
 user_submitted = reset_token
 is_valid = secrets.compare_digest(reset_token, user_submitted)
 
@@ -294,7 +294,7 @@ print("Valid:", is_valid)`,
 import hmac
 import secrets
 
-# Educational illustration only — prefer framework hashers (Argon2id/bcrypt) in apps
+# توضيح تعليمي فقط — فضّل مجزّئات إطار (Argon2id/bcrypt) في تطبيقات
 ITERATIONS = 600_000
 
 
@@ -414,7 +414,7 @@ Matches wrong password: False`,
           snippet: `import subprocess
 import sys
 
-# SAFE: argument list with shell=False — metacharacters are passed literally
+# آمن: قائمة وسائط بـshell=False — محارف وصفية تمرر حرفيًا
 user_text = "hello; echo INJECTED"
 result = subprocess.run(
     [sys.executable, "-c", "import sys; print(sys.argv[1])", user_text],
@@ -643,7 +643,7 @@ from contextlib import closing
 
 
 def run_security_demo() -> None:
-    # 1. Safe SQLite CRUD with closing() + transaction context + parameters
+    # 1. CRUD SQLite آمن بـclosing() + سياق معاملة + وسائط
     with closing(sqlite3.connect(":memory:")) as conn:
         conn.row_factory = sqlite3.Row
         with conn:
@@ -659,15 +659,15 @@ def run_security_demo() -> None:
         ).fetchall()
         print("SQLi payload matched rows:", len(rows))
 
-    # 2. Cryptographic token generation and constant-time comparison
+    # 2. توليد رمز تشفيري ومقارنة زمن ثابت
     token = secrets.token_urlsafe(32)
     print("Token verified:", secrets.compare_digest(token, token))
 
-    # 3. Safe deserialization with JSON instead of pickle/eval
+    # 3. إلغاء تسلسل آمن بـJSON بدل pickle/eval
     config = json.loads('{"env": "production", "debug": false}')
     print("Config env:", config["env"])
 
-    # 4. Safe subprocess call using argument list and shell=False
+    # 4. استدعاء عملية فرعية آمن بقائمة وسائط وshell=False
     proc = subprocess.run(
         [sys.executable, "-c", "import sys; print(sys.argv[1])", "ok; echo safe"],
         shell=False,
@@ -844,17 +844,17 @@ def sum_squares(n: int) -> int:
     return sum(i * i for i in range(n))
 
 
-# 1. Quick wall-clock timing with monotonic perf_counter()
+# 1. توقيت ساعة حائط سريع بـperf_counter() أحادي
 start = time.perf_counter()
 total = sum_squares(100_000)
 elapsed_ms = (time.perf_counter() - start) * 1000
 print(f"Total={total}, perf_counter={elapsed_ms:.2f} ms")
 
-# 2. Microbenchmark with timeit
+# 2. قياس مصغر بـtimeit
 bench = timeit.timeit("sum_squares(10_000)", globals=globals(), number=100)
 print(f"timeit (100 runs): {bench:.4f} s")
 
-# 3. Function-level profiling with cProfile
+# 3. ملف تعريف مستوى دالة بـcProfile
 profiler = cProfile.Profile()
 profiler.enable()
 sum_squares(200_000)
@@ -972,7 +972,7 @@ set_ms = (time.perf_counter() - t0) * 1000
 print(f"list lookup: {list_ms:.2f} ms (hits={hits_list})")
 print(f"set  lookup: {set_ms:.2f} ms (hits={hits_set})")
 
-# Idiomatic string assembly
+# تجميع سلسلة اصطلاحي
 parts = [f"item-{i}" for i in range(5_000)]
 joined = ",".join(parts)
 print("Joined length:", len(joined))`,
@@ -1068,7 +1068,7 @@ def fibonacci(n: int) -> int:
 print("fib(35):", fibonacci(35))
 print("cache_info:", fibonacci.cache_info())
 
-# Bounded deque keeps only the most recent 3 events in O(1) per push
+# deque محدود يبقي أحدث 3 أحداث فقط في O(1) لكل دفع
 recent_events: deque[str] = deque(maxlen=3)
 for event in ["login", "open", "edit", "save"]:
     recent_events.append(event)
@@ -1273,7 +1273,7 @@ def fib(n: int) -> int:
 
 
 def run_perf_demo() -> None:
-    # 1. O(1) set lookup vs O(n) list lookup
+    # 1. بحث مجموعة O(1) مقابل بحث قائمة O(n)
     data = list(range(10_000))
     data_set = set(data)
     targets = range(5_000, 10_000, 5)
@@ -1287,15 +1287,15 @@ def run_perf_demo() -> None:
     set_ms = (time.perf_counter() - t0) * 1000
     print(f"list={list_ms:.2f}ms ({list_hits}) | set={set_ms:.2f}ms ({set_hits})")
 
-    # 2. Efficient string join
+    # 2. ضم سلسلة فعال
     joined = "-".join(str(i) for i in range(5))
     print("Joined:", joined)
 
-    # 3. Slotted dataclass + memoized recursion
+    # 3. dataclass مشقوق + عودة مذكّرة
     sample = Metric("fib30", fib(30))
     print(sample, "| cache:", fib.cache_info())
 
-    # 4. O(1) left pop with deque
+    # 4. إخراج يسار O(1) بـdeque
     queue: deque[str] = deque(["first", "second", "third"], maxlen=3)
     print("popleft:", queue.popleft(), "| rest:", list(queue))
 

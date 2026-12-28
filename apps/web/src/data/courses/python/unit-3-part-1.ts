@@ -144,7 +144,7 @@ print(sort_usernames(records, order="desc"))`,
         },
         code: {
           language: "python",
-          snippet: `# PEP 695 (Python 3.12+): lazy type alias (even recursive)
+          snippet: `# PEP 695 (Python 3.12+): اسم مستعار نوع كسول (حتى عودي)
 type JSONValue = str | int | float | bool | None | list[JSONValue] | dict[str, JSONValue]
 
 
@@ -155,12 +155,12 @@ def first[T](items: list[T]) -> T:
     return items[0]
 
 
-# Compatible pre-3.12 alternative for reference:
+# بديل متوافق قبل 3.12 لمرجع:
 # from typing import TypeAlias
 # LegacyUserId: TypeAlias = int | str
 
-head_number = first([10, 20, 30])  # inferred as int
-head_name = first(["sara", "ali"])  # inferred as str
+head_number = first([10, 20, 30])  # مستنتج int
+head_name = first(["sara", "ali"])  # مستنتج str
 print(head_number, head_name)`,
           explanation: {
             ar: "تُقيِّم تعليمة `type JSONValue = ...` التعبير بشكل كسول (Lazy)، لذا تقبل الإشارة الذاتية دون علامات اقتباس ودون `from __future__ import annotations`.",
@@ -194,7 +194,7 @@ class Notifier(Protocol):
 
 
 class EmailNotifier:
-    # Does NOT inherit from Notifier, yet satisfies it structurally
+    # لا يرث من Notifier، لكن يحققه هيكليًا
     def send(self, recipient: str, message: str) -> None:
         print(f"Email to {recipient}: {message}")
 
@@ -672,7 +672,7 @@ def test_calculate_discount_applies_percentage() -> None:
 def sample_cart() -> list[dict[str, float]]:
     items = [{"price": 10.0, "qty": 2}, {"price": 5.0, "qty": 1}]
     yield items
-    items.clear()  # Teardown runs after the test completes
+    items.clear()  # هدم يعمل بعد إكمال اختبار
 
 
 @pytest.mark.parametrize(
@@ -1255,7 +1255,7 @@ async def run_with_task_group() -> list[str]:
             tg.create_task(fetch_item(2, 0.02)),
             tg.create_task(fetch_item(3, 0.03)),
         ]
-    # All tasks are guaranteed finished once exiting the async with block
+    # كل مهام مضمونة منتهية مرة خروج كتلة async with
     return [t.result() for t in tasks]
 
 
@@ -1303,7 +1303,7 @@ async def bounded_fetch(sem: asyncio.Semaphore, url_id: int) -> str:
 
 
 async def main() -> list[str]:
-    sem = asyncio.Semaphore(2)  # At most 2 concurrent fetches
+    sem = asyncio.Semaphore(2)  # جلبان متزامنان كحد أقصى
     async with asyncio.TaskGroup() as tg:
         tasks = [tg.create_task(bounded_fetch(sem, i)) for i in range(4)]
     return [t.result() for t in tasks]
@@ -1339,12 +1339,12 @@ import time
 
 
 def blocking_work(label: str) -> str:
-    time.sleep(0.05)  # Legacy synchronous call
+    time.sleep(0.05)  # استدعاء تزامني قديم
     return f"done:{label}"
 
 
 async def main() -> None:
-    # Offload blocking call to a worker thread so the event loop stays responsive
+    # فرّغ استدعاء حاظرًا لخيط عامل فتبقى حلقة حدث مستجيبة
     async with asyncio.TaskGroup() as tg:
         t1 = tg.create_task(asyncio.to_thread(blocking_work, "A"))
         t2 = tg.create_task(asyncio.to_thread(blocking_work, "B"))
