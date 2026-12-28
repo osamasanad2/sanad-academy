@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { LessonQuizQuestion } from "@/data/course-types";
 import { RichText } from "@/components/course/rich-text";
+import { shuffledOptionOrder } from "@/lib/quiz-options";
 
 type CourseQuizProps = {
   quiz: LessonQuizQuestion[];
@@ -154,30 +155,31 @@ export function CourseQuiz({
                 {questionIndex + 1}.{" "}
                 <RichText text={ar ? item.questionAr : item.questionEn} />
               </legend>
-              {(ar ? item.optionsAr : item.optionsEn).map(
-                (option, optionIndex) => (
-                  <label
-                    className="flex cursor-pointer items-center gap-3 rounded-md border border-border px-3 py-2.5 text-sm text-foreground-subtle hover:bg-surface-soft"
-                    key={`${questionIndex}-${optionIndex}`}
-                  >
-                    <input
-                      checked={answers[questionIndex] === optionIndex}
-                      name={`question-${questionIndex}`}
-                      onChange={() =>
-                        setAnswers((current) =>
-                          current.map((answer, index) =>
-                            index === questionIndex ? optionIndex : answer,
-                          ),
-                        )
-                      }
-                      type="radio"
+              {shuffledOptionOrder(item, questionIndex).map((optionIndex) => (
+                // optionIndex is the original data index; display order is shuffled.
+                <label
+                  className="flex cursor-pointer items-center gap-3 rounded-md border border-border px-3 py-2.5 text-sm text-foreground-subtle hover:bg-surface-soft"
+                  key={`${questionIndex}-${optionIndex}`}
+                >
+                  <input
+                    checked={answers[questionIndex] === optionIndex}
+                    name={`question-${questionIndex}`}
+                    onChange={() =>
+                      setAnswers((current) =>
+                        current.map((answer, index) =>
+                          index === questionIndex ? optionIndex : answer,
+                        ),
+                      )
+                    }
+                    type="radio"
+                  />
+                  <span>
+                    <RichText
+                      text={(ar ? item.optionsAr : item.optionsEn)[optionIndex]}
                     />
-                    <span>
-                      <RichText text={option} />
-                    </span>
-                  </label>
-                ),
-              )}
+                  </span>
+                </label>
+              ))}
               <div className="mt-3 flex items-center justify-between gap-3">
                 {currentQuestion > 0 ? (
                   <button

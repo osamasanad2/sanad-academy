@@ -96,7 +96,13 @@ int main() {
             en: "The copy is independent so the original is unaffected, and destructors run the moment scope exits in reverse order; this is the value-semantics determinism contract modern ownership builds on.",
           },
           expectedOutput:
-            "sanad | sanad-academy, then constructed outer, constructed inner, inside inner scope, destroyed inner, back in main, destroyed outer.",
+            `sanad | sanad-academy
+constructed: outer
+constructed: inner
+inside inner scope
+destroyed:   inner
+back in main
+destroyed:   outer`,
         },
         callout: {
           kind: "note",
@@ -284,7 +290,8 @@ int main() {
             ar: "فرز وعدّ بتعبير عالٍ، وشيفرة متخصصة مولّدة وقت الترجمة لنوع `int` بالضبط؛ لا فحص أنواع وقت التشغيل ولا ضريبة تجريد.",
             en: "Sorting and counting in high-level expression, with code specialized at compile time for exactly int; no runtime type checks and no abstraction tax.",
           },
-          expectedOutput: "95 95 88 72 61 40, then scores >= 90: 2",
+          expectedOutput: `95 95 88 72 61 40 
+scores >= 90: 2`,
         },
         callout: {
           kind: "tip",
@@ -923,7 +930,9 @@ int main() {
     // No using namespace std; anywhere: qualification is the default.
     // Modules preview (C++20, tool support varies):
     //   import std;            // where supported
-    //   auto s = std::string{"modules"};`,
+    //   auto s = std::string{"modules"};
+    return 0;
+}`,
           explanation: {
             ar: "فضاء مشروعك يحمي أسماءك، والتأهيل الكامل هو الأصل، و`using` المفرد الضيق استثناء محسوب؛ والوحدات اتجاه قادم لا اعتماد أعمى بعد.",
             en: "Your project namespace protects your names, full qualification is the default, a narrow single using is a calculated exception; modules are the coming direction, not yet a blind dependency.",
@@ -1423,7 +1432,9 @@ int main() {
             en: "Reference for guaranteed-existence mutation, pointer for 'maybe nothing' meaning with an explicit null check before dereferencing; each tool in its correct situation.",
           },
           expectedOutput:
-            "new-name, then label: found, then absent: nullptr handled explicitly",
+            `new-name
+label: found
+absent: nullptr handled explicitly`,
         },
         table: {
           title: {
@@ -1562,7 +1573,11 @@ int main() {
             en: "Unsigned wraparound is defined but surprising, wider range prevents overflow, floating comparison uses tolerance, and money uses integer units; four numeric lessons in one program.",
           },
           expectedOutput:
-            "unsigned 0 - 1 = 4294967295, long long holds 4000000000 with int max 2147483647, equality 0, close 1, price cents=1999",
+            `unsigned 0 - 1 = 4294967295 (defined wraparound)
+long long holds 4000000000, int max is 2147483647
+0.1 + 0.2 == 0.3 ? 0
+close within 1e-9 ? 1
+price cents=1999`,
         },
         callout: {
           kind: "security",
@@ -2011,7 +2026,8 @@ int main() {
             ar: "تهيئة شرط تحصر مكرر البحث في فرعه، و`switch` على `enum class` بإرجاع لكل حالة فلا سقوط ولا حالة منسية بلا تحذير مترجم.",
             en: "An init statement confines the search iterator to its branch, and switch over enum class returns per case so no fallthrough and no forgotten case without a compiler warning.",
           },
-          expectedOutput: "Sara score: 95, then level: intermediate",
+          expectedOutput: `Sara score: 95
+level: intermediate`,
         },
         callout: {
           kind: "tip",
@@ -2068,7 +2084,8 @@ int main() {
             ar: "مرجع ثابت للقراءة الكبيرة، ومرجع للتعديل، وقيمة للصغير، وتجوال بمرجع ثابت أو مرجع بحسب النية؛ التوقيعات والحلقات تعلن عقودها بنفسها.",
             en: "Const reference for large reading, reference for mutation, value for the small, and iteration by const reference or reference according to intent; signatures and loops declare their own contracts.",
           },
-          expectedOutput: "average: 80, then 75 85 95",
+          expectedOutput: `average: 80
+75 85 95 `,
         },
         table: {
           title: {
@@ -2211,7 +2228,11 @@ int main() {
             en: "Overloading for one printing meaning with different types, a documented default value, and recursion with base case and progress, with an explicit warning about stack-overflowing depth.",
           },
           expectedOutput:
-            "int: 42, text: sanad, [C++] width=20, [C++] width=40, 5! = 120",
+            `int: 42
+text: sanad
+[C++] width=20
+[C++] width=40
+5! = 120`,
         },
         callout: {
           kind: "warning",

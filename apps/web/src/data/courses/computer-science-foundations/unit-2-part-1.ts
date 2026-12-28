@@ -74,7 +74,10 @@ export const csFoundationsUnit2Part1Lessons: CourseLesson[] = [
             ar: "معالج مصغر: جلب وفك وتنفيذ بسجل تراكم.",
             en: "Tiny CPU: fetch, decode, execute with accumulator.",
           },
-          expectedOutput: "LOAD 0 acc = 10",
+          expectedOutput: `LOAD 0 acc = 10
+ADD 1 acc = 42
+STORE 2 acc = 42
+memory: [10, 32, 42]`,
         },
         table: {
           title: {
@@ -139,7 +142,8 @@ export const csFoundationsUnit2Part1Lessons: CourseLesson[] = [
             ar: "وصول متتابع يستغل كاش وجلبا مسبقا.",
             en: "Sequential access exploits cache and prefetching.",
           },
-          expectedOutput: "sum: 499500",
+          expectedOutput: `sum: 499500
+sequential access lets cache prefetch neighbors`,
         },
         callout: {
           kind: "tip",
@@ -176,7 +180,10 @@ export const csFoundationsUnit2Part1Lessons: CourseLesson[] = [
             ar: "قانون أمدال: الجزء المتسلسل سقف التسريع.",
             en: "Amdahl's law: serial part caps speedup.",
           },
-          expectedOutput: "serial 0.5 max speedup 2.0 x",
+          expectedOutput: `serial 0.5 max speedup 2.0 x
+serial 0.1 max speedup 10.0 x
+serial 0.01 max speedup 100.0 x
+serial part caps parallel gain (Amdahl)`,
         },
         callout: {
           kind: "warning",
@@ -477,7 +484,17 @@ export const csFoundationsUnit2Part1Lessons: CourseLesson[] = [
             ar: "جدولة دورية بشرائح زمنية متساوية.",
             en: "Round-robin scheduling with equal time slices.",
           },
-          expectedOutput: "t 1 running editor",
+          expectedOutput: `t 1 running editor
+t 2 running browser
+t 3 running music
+t 4 running editor
+t 5 running browser
+t 6 running music
+t 7 running editor
+t 8 running browser
+t 9 running browser
+t 10 running browser
+all done at 10`,
         },
         table: {
           title: {
@@ -558,7 +575,9 @@ export const csFoundationsUnit2Part1Lessons: CourseLesson[] = [
             ar: "جدول صفحات يترجم افتراضيا لفعلي أو قرص.",
             en: "Page table translating virtual to physical or disk.",
           },
-          expectedOutput: "virtual page 0 -> RAM frame 5",
+          expectedOutput: `virtual page 0 -> RAM frame 5
+virtual page 1 -> RAM frame 2
+virtual page 2 -> on disk (swap)`,
         },
         callout: {
           kind: "warning",
@@ -911,7 +930,8 @@ export const csFoundationsUnit2Part1Lessons: CourseLesson[] = [
             ar: "نفس الحل إجرائيا ووظيفيا بنتيجة واحدة.",
             en: "Same solution procedurally and functionally, one result.",
           },
-          expectedOutput: "procedural: 220",
+          expectedOutput: `procedural: 220
+functional: 220`,
         },
         table: {
           title: {
@@ -996,7 +1016,8 @@ export const csFoundationsUnit2Part1Lessons: CourseLesson[] = [
             ar: "تلميحات أنواع وفحص ديناميكي وقت تشغيل.",
             en: "Type hints and dynamic runtime checking.",
           },
-          expectedOutput: "hello Sara hello Sara",
+          expectedOutput: `hello Sara hello Sara
+dynamic check at runtime: unsupported operand type(s) for +: 'int' and 'str'`,
         },
         callout: {
           kind: "note",
@@ -1033,7 +1054,12 @@ export const csFoundationsUnit2Part1Lessons: CourseLesson[] = [
             ar: "معايير اختيار لغة مرتبة للقرار.",
             en: "Language-choice criteria ordered for decision.",
           },
-          expectedOutput: "1 domain fit",
+          expectedOutput: `1 domain fit
+2 ecosystem
+3 team skill
+4 performance needs
+5 job market
+best language = best for a context`,
         },
         callout: {
           kind: "warning",

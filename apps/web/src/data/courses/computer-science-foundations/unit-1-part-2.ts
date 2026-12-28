@@ -73,7 +73,11 @@ export const csFoundationsUnit1Part2Lessons: CourseLesson[] = [
             ar: "جدول حقيقة البوابات الأساسية مولدا برمجيا.",
             en: "Truth table of basic gates generated in code.",
           },
-          expectedOutput: "A B | AND OR XOR",
+          expectedOutput: `A B | AND OR XOR
+0 0 | 0   0   0
+0 1 | 0   1   1
+1 0 | 0   1   1
+1 1 | 1   1   0`,
         },
         table: {
           title: {
@@ -142,7 +146,10 @@ export const csFoundationsUnit1Part2Lessons: CourseLesson[] = [
             ar: "إثبات تكافؤ دي مورغان بكل الحالات.",
             en: "Proving De Morgan equivalence over all cases.",
           },
-          expectedOutput: "True True False False True",
+          expectedOutput: `True True False False True
+True False True True True
+False True True True True
+False False True True True`,
         },
         callout: {
           kind: "warning",
@@ -179,7 +186,10 @@ export const csFoundationsUnit1Part2Lessons: CourseLesson[] = [
             ar: "نصف جامع: XOR للناتج وAND للحمل.",
             en: "Half adder: XOR for sum, AND for carry.",
           },
-          expectedOutput: "0 + 0 = sum 0 carry 0",
+          expectedOutput: `0 + 0 = sum 0 carry 0
+0 + 1 = sum 1 carry 0
+1 + 0 = sum 1 carry 0
+1 + 1 = sum 0 carry 1`,
         },
         callout: {
           kind: "note",
@@ -479,7 +489,10 @@ export const csFoundationsUnit1Part2Lessons: CourseLesson[] = [
             ar: "خطوات بحث عند أحجام متزايدة تقارن النمو.",
             en: "Search steps at growing sizes compare growth.",
           },
-          expectedOutput: "10 linear worst 10 binary 4",
+          expectedOutput: `10 linear worst 10 binary 4
+100 linear worst 100 binary 7
+1000 linear worst 1000 binary 10
+100000 linear worst 100000 binary 17`,
         },
         table: {
           title: {
@@ -572,7 +585,9 @@ export const csFoundationsUnit1Part2Lessons: CourseLesson[] = [
             ar: "نمو فئات Big-O عند أحجام متزايدة.",
             en: "Growth of Big-O classes at increasing sizes.",
           },
-          expectedOutput: "10 log 3.3 linear 10 n log n 33 quadratic 100",
+          expectedOutput: `10 log 3.3 linear 10 n log n 33 quadratic 100
+100 log 6.6 linear 100 n log n 664 quadratic 10000
+1000 log 10.0 linear 1000 n log n 9966 quadratic 1000000`,
         },
         callout: {
           kind: "tip",
@@ -609,7 +624,8 @@ export const csFoundationsUnit1Part2Lessons: CourseLesson[] = [
             ar: "تكرار بحالة أساس وفحص حالة فارغة.",
             en: "Recursion with base case and empty-case check.",
           },
-          expectedOutput: "[1, 1, 2, 6, 24, 120]",
+          expectedOutput: `[1, 1, 2, 6, 24, 120]
+None 7 9`,
         },
         callout: {
           kind: "warning",
@@ -929,7 +945,8 @@ export const csFoundationsUnit1Part2Lessons: CourseLesson[] = [
             ar: "تجزئة للبحث بمفتاح وطابور لخدمة بالترتيب.",
             en: "Hashing for key lookup, queue for ordered service.",
           },
-          expectedOutput: "Omar",
+          expectedOutput: `Omar
+first served first`,
         },
         table: {
           title: {
@@ -994,7 +1011,8 @@ export const csFoundationsUnit1Part2Lessons: CourseLesson[] = [
             ar: "مكدس تراجع وشجرة مجلدات بسيطة.",
             en: "Undo stack and a simple folder tree.",
           },
-          expectedOutput: "undo: delete",
+          expectedOutput: `undo: delete
+children of root: ['docs', 'photos']`,
         },
         callout: {
           kind: "note",

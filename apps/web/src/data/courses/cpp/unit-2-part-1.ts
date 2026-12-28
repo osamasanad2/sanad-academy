@@ -2131,7 +2131,8 @@ int main() {
             ar: "لامدا معادة تلتقط عتبتها بالنسخ فتعيش آمنة بعد موت إطار منشئها، ومقارن صارم بمفتاح ثانٍ حاسم عند تساوي النقاط.",
             en: "A returned lambda captures its threshold by copy, living safely after its creator frame dies, and a strict comparator with a decisive second key on score ties.",
           },
-          expectedOutput: "passing: 2\nnour:90 sara:90 sanad:75 ",
+          expectedOutput: `passing: 2
+nour:90 sara:90 sanad:75 `,
         },
         table: {
           title: {
