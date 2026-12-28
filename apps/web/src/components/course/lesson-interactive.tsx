@@ -42,6 +42,200 @@ const TOPOLOGY_POS = [
 ];
 
 
+type DiagramProps = {
+  interactive: LessonInteractive;
+  ar: boolean;
+  selected: number;
+  step: number;
+  currentStep?: LessonInteractive["steps"][number];
+  onSelect: (index: number) => void;
+};
+
+/** Version-control graph: commits on a main lane and a feature lane. */
+function BranchDiagram({
+  interactive,
+  ar,
+  selected,
+  currentStep,
+  onSelect,
+}: DiagramProps) {
+  const nodes = interactive.nodes;
+  const pos = nodes.map((node, i) => ({
+    x: nodes.length > 1 ? 9 + (i * 82) / (nodes.length - 1) : 50,
+    y: (node.lane ?? 0) === 0 ? 70 : 28,
+  }));
+  const edges: Array<[number, number]> = nodes
+    .slice(1)
+    .map((_, i) => [i, i + 1]);
+  nodes.forEach((node, i) => {
+    if ((node.lane ?? 0) === 0 && i > 0 && (nodes[i - 1].lane ?? 0) === 1) {
+      for (let j = i - 1; j >= 0; j -= 1) {
+        if ((nodes[j].lane ?? 0) === 0) {
+          edges.push([j, i]);
+          break;
+        }
+      }
+    }
+  });
+  const reached = currentStep?.nodeIndex ?? -1;
+  return (
+    <div
+      aria-label={ar ? interactive.title.ar : interactive.title.en}
+      className="relative min-h-72 overflow-hidden rounded-md border border-border bg-[radial-gradient(circle_at_1px_1px,rgba(100,116,139,0.35)_1px,transparent_0)] [background-size:22px_22px] sm:min-h-80"
+      dir="ltr"
+      role="listbox"
+    >
+      <span className="absolute start-3 top-[62%] rounded bg-slate-900/85 px-2 py-0.5 font-mono text-[11px] font-bold text-white">
+        main
+      </span>
+      <span className="absolute start-3 top-[20%] rounded bg-teal-700 px-2 py-0.5 font-mono text-[11px] font-bold text-white">
+        feature
+      </span>
+      <svg
+        aria-hidden="true"
+        className="absolute inset-0 h-full w-full"
+        preserveAspectRatio="none"
+        viewBox="0 0 100 100"
+      >
+        {edges.map(([a, b]) => {
+          const lit = reached >= b;
+          return (
+            <line
+              key={`${a}-${b}`}
+              stroke={lit ? "#0d9488" : "#94a3b8"}
+              strokeDasharray={lit ? "0" : "2 1.6"}
+              strokeWidth={lit ? 1.2 : 0.7}
+              x1={pos[a].x}
+              x2={pos[b].x}
+              y1={pos[a].y}
+              y2={pos[b].y}
+            />
+          );
+        })}
+      </svg>
+      {currentStep?.payload ? (
+        <span
+          aria-hidden="true"
+          className="absolute z-20 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-slate-900 px-2.5 py-1 font-mono text-[11px] font-bold text-white shadow-lg transition-all duration-1000 ease-in-out"
+          style={{
+            left: `${pos[currentStep.nodeIndex]?.x ?? 50}%`,
+            top: `${(pos[currentStep.nodeIndex]?.y ?? 50) - 16}%`,
+          }}
+        >
+          {currentStep.payload}
+        </span>
+      ) : null}
+      {nodes.map((item, index) => {
+        const active = index === selected;
+        const done = reached >= index;
+        return (
+          <button
+            aria-selected={active}
+            className="absolute z-10 flex w-20 -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1 rounded-md px-1 py-1 text-center transition-all duration-500 focus-visible:outline-2 focus-visible:outline-primary sm:w-24"
+            key={item.id}
+            onClick={() => onSelect(index)}
+            role="option"
+            style={{ left: `${pos[index].x}%`, top: `${pos[index].y}%` }}
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              className={`grid size-11 place-items-center rounded-full border-4 font-mono text-sm font-black text-white shadow transition-all duration-500 ${active ? "scale-125 shadow-xl" : "hover:scale-110"}`}
+              style={{
+                borderColor: active ? `hsl(${item.hue} 85% 40%)` : "#e2e8f0",
+                background: `linear-gradient(135deg, hsl(${item.hue} 85% ${done ? 45 : 62}%), hsl(${(item.hue + 40) % 360} 85% ${done ? 38 : 55}%))`,
+              }}
+            >
+              {item.id.slice(0, 2).toUpperCase()}
+            </span>
+            <span className="rounded bg-white/85 px-1.5 py-0.5 text-[11px] font-black leading-tight text-slate-900 shadow-sm dark:bg-slate-900/85 dark:text-white">
+              {ar ? item.label.ar : item.label.en}
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+/** Two source tables joining into result tables, row by row. */
+function JoinDiagram({
+  interactive,
+  ar,
+  selected,
+  currentStep,
+  onSelect,
+}: DiagramProps) {
+  const [left, right, ...results] = interactive.nodes;
+  const renderTable = (
+    item: LessonInteractive["nodes"][number],
+    index: number,
+  ) => {
+    const active = index === selected;
+    const rows = item.rows ?? item.examples;
+    return (
+      <button
+        aria-selected={active}
+        className={`overflow-hidden rounded-md border-2 text-start shadow transition-all duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${active ? "scale-[1.02] shadow-xl" : "hover:scale-[1.01]"}`}
+        key={item.id}
+        onClick={() => onSelect(index)}
+        role="option"
+        style={{ borderColor: active ? `hsl(${item.hue} 80% 42%)` : "#cbd5e1" }}
+        type="button"
+      >
+        <span
+          className="block px-3 py-2 text-sm font-black text-white"
+          style={{
+            background: `linear-gradient(120deg, hsl(${item.hue} 80% 42%), hsl(${(item.hue + 40) % 360} 80% 36%))`,
+          }}
+        >
+          {ar ? item.label.ar : item.label.en}
+        </span>
+        <span className="block bg-white dark:bg-slate-900" dir="ltr">
+          {rows.map((row, rowIndex) => (
+            <span
+              className={`block whitespace-nowrap px-3 py-1.5 font-mono text-xs ${
+                rowIndex === 0
+                  ? "border-b border-slate-200 bg-slate-100 font-black text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                  : row.includes("NULL")
+                    ? "bg-amber-100 font-bold text-amber-900 dark:bg-amber-900/40 dark:text-amber-200"
+                    : active
+                      ? "bg-teal-50 font-semibold text-slate-800 dark:bg-teal-900/30 dark:text-slate-100"
+                      : "text-slate-700 dark:text-slate-300"
+              }`}
+              key={row}
+            >
+              {row}
+            </span>
+          ))}
+        </span>
+      </button>
+    );
+  };
+  return (
+    <div
+      aria-label={ar ? interactive.title.ar : interactive.title.en}
+      className="flex flex-col gap-3"
+      role="listbox"
+    >
+      <div className="grid items-start gap-3 sm:grid-cols-2">
+        {left ? renderTable(left, 0) : null}
+        {right ? renderTable(right, 1) : null}
+      </div>
+      <div aria-hidden="true" className="flex items-center gap-3">
+        <span className="h-0.5 flex-1 rounded bg-gradient-to-l from-primary/60 to-accent/60" />
+        <span className="rounded-full bg-slate-900 px-3 py-1 font-mono text-[11px] font-bold text-white shadow">
+          {currentStep?.payload ?? "⋈ JOIN"}
+        </span>
+        <span className="h-0.5 flex-1 rounded bg-gradient-to-r from-primary/60 to-accent/60" />
+      </div>
+      <div className="grid items-start gap-3 sm:grid-cols-2">
+        {results.map((item, i) => renderTable(item, i + 2))}
+      </div>
+    </div>
+  );
+}
+
 export function LessonInteractiveVisual({ interactive, locale }: Props) {
   const ar = locale === "ar";
   const [selected, setSelected] = useState(0);
@@ -132,7 +326,25 @@ export function LessonInteractiveVisual({ interactive, locale }: Props) {
       </div>
 
       <div className="grid gap-5 p-5 sm:p-7 lg:grid-cols-[1.15fr_1fr]">
-        {interactive.layout === "topology" ? (
+        {interactive.layout === "branch" ? (
+          <BranchDiagram
+            ar={ar}
+            currentStep={currentStep}
+            interactive={interactive}
+            onSelect={(index) => { stop(); setSelected(index); }}
+            selected={selected}
+            step={step}
+          />
+        ) : interactive.layout === "join" ? (
+          <JoinDiagram
+            ar={ar}
+            currentStep={currentStep}
+            interactive={interactive}
+            onSelect={(index) => { stop(); setSelected(index); }}
+            selected={selected}
+            step={step}
+          />
+        ) : interactive.layout === "topology" ? (
           <div
             aria-label={ar ? interactive.title.ar : interactive.title.en}
             className="relative min-h-72 overflow-hidden rounded-md border border-border bg-[radial-gradient(circle_at_1px_1px,rgba(100,116,139,0.35)_1px,transparent_0)] [background-size:22px_22px] sm:min-h-80"
