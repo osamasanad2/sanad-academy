@@ -60,14 +60,14 @@ export const laravelUnit2Part2Lessons: CourseLesson[] = [
             "مفتاح بإصدار يتيح تغيير شكل بيانات مخزنة بنشر شيفرة دون مسح يدوي شامل.",
           ],
           en: [
-            "Latest-posts list stored tagged, a publish-event listener invalidates the tag, short TTL as safety net. Sensitive or personal data never enters shared cache.",
+            "Latest-قائمة منشورات stored tagged, a publish-event listener invalidates the tag, short TTL as safety net. Sensitive or personal data never enters shared cache.",
             "A versioned key lets cached data shape change on deploy without manual full flush.",
           ],
         },
         code: {
           language: "php",
           snippet:
-            "<?php\nuse Illuminate\\Support\\Facades\\Cache;\n\n$posts = Cache::tags(['posts'])->remember(\n    'posts.latest.v1', now()->addMinutes(10),\n    fn () => Post::published()->with('author')->latest('published_at')->take(10)->get()\n);\n\n// Listener on PostPublished / PostUpdated / PostDeleted:\nCache::tags(['posts'])->flush();",
+            "<?php\nuse Illuminate\\Support\\Facades\\Cache;\n\n$posts = Cache::tags(['posts'])->remember(\n    'posts.latest.v1', now()->addMinutes(10),\n    fn () => Post::published()->with('author')->latest('published_at')->take(10)->get()\n);\n\n// مستمع على PostPublished / PostUpdated / PostDeleted:\nCache::tags(['posts'])->flush();",
           explanation: {
             ar: "مثال عملي: كاش قائمة بإبطال حدثي",
             en: "Practical example: List cache with event invalidation",
@@ -165,7 +165,7 @@ export const laravelUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "php",
           snippet:
-            "<?php\n$lock = Cache::lock('generate:report:daily', 30);\n\nif ($lock->acquire()) {\n    try {\n        $report = $generator->build(); // heavy, once\n        Cache::put('report:daily', $report, now()->addHour());\n    } finally {\n        $lock->release();\n    }\n}",
+            "<?php\n$lock = Cache::lock('generate:report:daily', 30);\n\nif ($lock->acquire()) {\n    try {\n        $report = $generator->build(); // ثقيل، مرة\n        Cache::put('report:daily', $report, now()->addHour());\n    } finally {\n        $lock->release();\n    }\n}",
           explanation: {
             ar: "مثال عملي: قفل ضد تدافع توليد",
             en: "Practical example: A lock against generation stampede",
@@ -373,13 +373,13 @@ export const laravelUnit2Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "<?php\ndeclare(strict_types=1);\n\n// Pure-PHP miniature: remember cache with TTL and invalidation.\nfinal class MiniCache\n{\n    private array $store = [];\n    public function remember(string $key, int $ttl, callable $generate): mixed\n    {\n        if (isset($this->store[$key]) && $this->store[$key][1] > time()) {\n            echo \"hit  {$key}\\n\";\n            return $this->store[$key][0];\n        }\n        echo \"miss {$key} (generating)\\n\";\n        $value = $generate();\n        $this->store[$key] = [$value, time() + $ttl];\n        return $value;\n    }\n    public function forget(string $key): void\n    {\n        unset($this->store[$key]);\n        echo \"invalidated {$key}\\n\";\n    }\n}\n\n$cache = new MiniCache();\n$load = fn(): array => ['Hello Laravel', 'Eloquent Basics'];\nprint_r($cache->remember('posts.latest', 600, $load));\nprint_r($cache->remember('posts.latest', 600, $load));\n$cache->forget('posts.latest'); // post published\nprint_r($cache->remember('posts.latest', 600, $load));",
+    code: "<?php\ndeclare(strict_types=1);\n\n// مصغر PHP نقي: ذاكرة remember بـTTL وإبطال.\nfinal class MiniCache\n{\n    private array $store = [];\n    public function remember(string $key, int $ttl, callable $generate): mixed\n    {\n        if (isset($this->store[$key]) && $this->store[$key][1] > time()) {\n            echo \"hit  {$key}\\n\";\n            return $this->store[$key][0];\n        }\n        echo \"miss {$key} (generating)\\n\";\n        $value = $generate();\n        $this->store[$key] = [$value, time() + $ttl];\n        return $value;\n    }\n    public function forget(string $key): void\n    {\n        unset($this->store[$key]);\n        echo \"invalidated {$key}\\n\";\n    }\n}\n\n$cache = new MiniCache();\n$load = fn(): array => ['Hello Laravel', 'Eloquent Basics'];\nprint_r($cache->remember('posts.latest', 600, $load));\nprint_r($cache->remember('posts.latest', 600, $load));\n$cache->forget('posts.latest'); // منشور نُشر\nprint_r($cache->remember('posts.latest', 600, $load));",
     quiz: [
       {
         questionAr:
           "قائمة مقالات مخزنة لا تظهر فيها مقالات جديدة لساعات. الخلل التصميمي؟",
         questionEn:
-          "A cached posts list shows no new posts for hours. The design flaw?",
+          "A cached قائمة منشورات shows no new posts for hours. The design flaw?",
         optionsAr: [
           "قاعدة بيانات بطيئة",
           "قالب قديم",
@@ -527,7 +527,7 @@ export const laravelUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "php",
           snippet:
-            "<?php\n// StorePostRequest rules:\n'cover' => ['nullable', 'image', 'mimes:jpg,png,webp', 'max:4096'],\n\n// Controller:\nif ($request->hasFile('cover')) {\n    $path = $request->file('cover')->store('covers', 'public');\n    $post->update(['cover_path' => $path, 'cover_status' => 'processing']);\n    ProcessCoverImage::dispatch($post->id)->afterCommit();\n}\n\n// View: <img src=\"{{ Storage::disk('public')->url($post->cover_path) }}\">",
+            "<?php\n// قواعد StorePostRequest:\n'cover' => ['nullable', 'image', 'mimes:jpg,png,webp', 'max:4096'],\n\n// Controller:\nif ($request->hasFile('cover')) {\n    $path = $request->file('cover')->store('covers', 'public');\n    $post->update(['cover_path' => $path, 'cover_status' => 'processing']);\n    ProcessCoverImage::dispatch($post->id)->afterCommit();\n}\n\n// View: <img src=\"{{ Storage::disk('public')->url($post->cover_path) }}\">",
           explanation: {
             ar: "مثال عملي: رفع صورة غلاف آمن",
             en: "Practical example: Safe cover-image upload",
@@ -625,7 +625,7 @@ export const laravelUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "php",
           snippet:
-            "<?php\npublic function download(Request $request, Attachment $attachment): RedirectResponse\n{\n    $this->authorize('view', $attachment); // owner only\n\n    $url = Storage::disk('s3')->temporaryUrl(\n        $attachment->path, now()->addMinutes(5)\n    );\n\n    return redirect()->away($url);\n}",
+            "<?php\npublic function download(Request $request, Attachment $attachment): RedirectResponse\n{\n    $this->authorize('view', $attachment); // مالك فقط\n\n    $url = Storage::disk('s3')->temporaryUrl(\n        $attachment->path, now()->addMinutes(5)\n    );\n\n    return redirect()->away($url);\n}",
           explanation: {
             ar: "مثال عملي: مرفق خاص برابط مؤقت وتخويل",
             en: "Practical example: Private attachment with temporary URL and authorization",
@@ -663,7 +663,7 @@ export const laravelUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "php",
           snippet:
-            "<?php\n// Post model:\nprotected static function booted(): void\n{\n    static::forceDeleted(function (Post $post) {\n        if ($post->cover_path) {\n            Storage::disk('public')->delete($post->cover_path);\n        }\n    });\n}",
+            "<?php\n// نموذج Post:\nprotected static function booted(): void\n{\n    static::forceDeleted(function (Post $post) {\n        if ($post->cover_path) {\n            Storage::disk('public')->delete($post->cover_path);\n        }\n    });\n}",
           explanation: {
             ar: "مثال عملي: تنظيف ملفات عند حذف نموذج",
             en: "Practical example: Cleaning files on model deletion",
@@ -833,7 +833,7 @@ export const laravelUnit2Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "<?php\ndeclare(strict_types=1);\n\n// Pure-PHP miniature: safe upload naming + temporary signed URL.\nfunction safeStoredName(string $original, string $mime): ?string\n{\n    $allowed = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];\n    if (!isset($allowed[$mime])) {\n        return null; // disguised executable rejected by real type\n    }\n    return bin2hex(random_bytes(16)) . '.' . $allowed[$mime];\n}\n\nfunction temporaryUrl(string $path, int $expiresAt, string $key): string\n{\n    $signature = hash_hmac('sha256', \"{$path}|{$expiresAt}\", $key);\n    return \"/files/{$path}?expires={$expiresAt}&signature={$signature}\";\n}\n\nvar_dump(safeStoredName('cover.jpg', 'image/jpeg') !== null);\nvar_dump(safeStoredName('shell.jpg', 'application/x-php'));\necho temporaryUrl('attachments/42.pdf', time() + 300, 'app-key'), PHP_EOL;",
+    code: "<?php\ndeclare(strict_types=1);\n\n// مصغر PHP نقي: تسمية رفع آمنة + URL موقّع مؤقت.\nfunction safeStoredName(string $original, string $mime): ?string\n{\n    $allowed = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];\n    if (!isset($allowed[$mime])) {\n        return null; // تنفيذي متنكر مرفوض بنوع حقيقي\n    }\n    return bin2hex(random_bytes(16)) . '.' . $allowed[$mime];\n}\n\nfunction temporaryUrl(string $path, int $expiresAt, string $key): string\n{\n    $signature = hash_hmac('sha256', \"{$path}|{$expiresAt}\", $key);\n    return \"/files/{$path}?expires={$expiresAt}&signature={$signature}\";\n}\n\nvar_dump(safeStoredName('cover.jpg', 'image/jpeg') !== null);\nvar_dump(safeStoredName('shell.jpg', 'application/x-php'));\necho temporaryUrl('attachments/42.pdf', time() + 300, 'app-key'), PHP_EOL;",
     quiz: [
       {
         questionAr:
@@ -987,7 +987,7 @@ export const laravelUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Run the full platform locally:\nphp artisan serve\nphp artisan queue:work --queue=high,default,media\nphp artisan schedule:work\nnpm run dev\n# Mailpit for dev mail; seed demo users/posts/tags",
+            "# شغّل منصة كاملة محليًا:\nphp artisan serve\nphp artisan queue:work --queue=high,default,media\nphp artisan schedule:work\nnpm run dev\n# Mailpit for dev mail; seed demo users/posts/tags",
           explanation: {
             ar: "مثال عملي: خريطة منصة بطبقات حماية",
             en: "Practical example: A platform map with protection layers",
@@ -1085,7 +1085,7 @@ export const laravelUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            '# Acceptance spot checks\ncurl -s http://localhost:8000/api/v1/posts | head -c 400\ncurl -s -o /dev/null -w "%{http_code}\\n" -X POST \\\n  -H "Authorization: Bearer READ_TOKEN" -H "Accept: application/json" \\\n  http://localhost:8000/api/v1/posts   # expect 403\nphp artisan queue:failed              # expect empty\nphp artisan route:list --path=api     # contract map',
+            '# فحوص قبول موضعية\ncurl -s http://localhost:8000/api/v1/posts | head -c 400\ncurl -s -o /dev/null -w "%{http_code}\\n" -X POST \\\n  -H "Authorization: Bearer READ_TOKEN" -H "Accept: application/json" \\\n  http://localhost:8000/api/v1/posts # توقع 403\nphp artisan queue:failed              # توقع فارغًا\nphp artisan route:list --path=api     # contract map',
           explanation: {
             ar: "مثال عملي: فحص قبول يدوي منهجي",
             en: "Practical example: Systematic manual acceptance checking",
@@ -1296,7 +1296,7 @@ export const laravelUnit2Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "<?php\ndeclare(strict_types=1);\n\n// Pure-PHP miniature: five-actor acceptance matrix.\nfunction can(array $actor, string $action, ?array $post = null): string\n{\n    if ($action === 'write-api' && ($actor['token'] ?? null) === 'read') {\n        return '403 ability';\n    }\n    if ($actor['role'] === 'guest') {\n        return 'login redirect';\n    }\n    if ($actor['role'] === 'admin') {\n        return 'allow';\n    }\n    if ($action === 'update' && $post && $actor['id'] !== $post['author_id']) {\n        return '403 policy';\n    }\n    return 'allow';\n}\n\n$post = ['author_id' => 1];\n$actors = [\n    'guest' => ['id' => 0, 'role' => 'guest'],\n    'owner' => ['id' => 1, 'role' => 'user'],\n    'non-owner' => ['id' => 2, 'role' => 'user'],\n    'admin' => ['id' => 3, 'role' => 'admin'],\n    'read-token' => ['id' => 1, 'role' => 'user', 'token' => 'read'],\n];\nforeach ($actors as $name => $actor) {\n    echo $name, ' update: ', can($actor, 'update', $post),\n        ' | write-api: ', can($actor, 'write-api', $post), PHP_EOL;\n}",
+    code: "<?php\ndeclare(strict_types=1);\n\n// مصغر PHP نقي: مصفوفة قبول خمسة فاعلين.\nfunction can(array $actor, string $action, ?array $post = null): string\n{\n    if ($action === 'write-api' && ($actor['token'] ?? null) === 'read') {\n        return '403 ability';\n    }\n    if ($actor['role'] === 'guest') {\n        return 'login redirect';\n    }\n    if ($actor['role'] === 'admin') {\n        return 'allow';\n    }\n    if ($action === 'update' && $post && $actor['id'] !== $post['author_id']) {\n        return '403 policy';\n    }\n    return 'allow';\n}\n\n$post = ['author_id' => 1];\n$actors = [\n    'guest' => ['id' => 0, 'role' => 'guest'],\n    'owner' => ['id' => 1, 'role' => 'user'],\n    'non-owner' => ['id' => 2, 'role' => 'user'],\n    'admin' => ['id' => 3, 'role' => 'admin'],\n    'read-token' => ['id' => 1, 'role' => 'user', 'token' => 'read'],\n];\nforeach ($actors as $name => $actor) {\n    echo $name, ' update: ', can($actor, 'update', $post),\n        ' | write-api: ', can($actor, 'write-api', $post), PHP_EOL;\n}",
     quiz: [
       {
         questionAr:

@@ -375,7 +375,7 @@ export const laravelUnit3Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "<?php\ndeclare(strict_types=1);\n\n// Pure-PHP miniature: a tiny assertion runner like Pest/PHPUnit.\n$tests = [];\nfunction it(string $name, callable $fn): void\n{\n    global $tests;\n    $tests[] = [$name, $fn];\n}\nfunction expect(mixed $actual): object\n{\n    return new class($actual) {\n        public function __construct(private mixed $actual) {}\n        public function toBe(mixed $expected): void\n        {\n            if ($this->actual !== $expected) {\n                throw new RuntimeException(\n                    'Expected ' . var_export($expected, true)\n                    . ', got ' . var_export($this->actual, true));\n            }\n        }\n    };\n}\n\nit('owner can update own post', fn() => expect(1 === 1)->toBe(true));\nit('stranger is forbidden', fn() => expect(2 === 1)->toBe(false));\n\n$passed = 0;\nforeach ($tests as [$name, $fn]) {\n    try {\n        $fn();\n        echo \"PASS {$name}\\n\";\n        $passed++;\n    } catch (Throwable $e) {\n        echo \"FAIL {$name}: {$e->getMessage()}\\n\";\n    }\n}\necho \"{$passed}/\" . count($tests) . \" passed\\n\";",
+    code: "<?php\ndeclare(strict_types=1);\n\n// مصغر PHP نقي: مشغّل تأكيد صغير مثل Pest/PHPUnit.\n$tests = [];\nfunction it(string $name, callable $fn): void\n{\n    global $tests;\n    $tests[] = [$name, $fn];\n}\nfunction expect(mixed $actual): object\n{\n    return new class($actual) {\n        public function __construct(private mixed $actual) {}\n        public function toBe(mixed $expected): void\n        {\n            if ($this->actual !== $expected) {\n                throw new RuntimeException(\n                    'Expected ' . var_export($expected, true)\n                    . ', got ' . var_export($this->actual, true));\n            }\n        }\n    };\n}\n\nit('owner can update own post', fn() => expect(1 === 1)->toBe(true));\nit('stranger is forbidden', fn() => expect(2 === 1)->toBe(false));\n\n$passed = 0;\nforeach ($tests as [$name, $fn]) {\n    try {\n        $fn();\n        echo \"PASS {$name}\\n\";\n        $passed++;\n    } catch (Throwable $e) {\n        echo \"FAIL {$name}: {$e->getMessage()}\\n\";\n    }\n}\necho \"{$passed}/\" . count($tests) . \" passed\\n\";",
     quiz: [
       {
         questionAr:
@@ -625,7 +625,7 @@ export const laravelUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "php",
           snippet:
-            "<?php\n// Controller\npublic function index(Request $request): Response\n{\n    return Inertia::render('Posts/Index', [\n        'posts' => PostResource::collection(\n            Post::published()->with('author')->latest()->paginate(10)\n        ),\n        'filters' => $request->only('q'),\n    ]);\n}\n\n// resources/js/Pages/Posts/Index.vue receives props.posts,\n// renders list, router.get for search without full reload.",
+            "<?php\n// Controller\npublic function index(Request $request): Response\n{\n    return Inertia::render('Posts/Index', [\n        'posts' => PostResource::collection(\n            Post::published()->with('author')->latest()->paginate(10)\n        ),\n        'filters' => $request->only('q'),\n    ]);\n}\n\n// resources/js/Pages/Posts/Index.vue يستقبل props.posts,\n// renders list, router.get for search without full reload.",
           explanation: {
             ar: "مثال عملي: صفحة `Inertia` بمتحكم وخصائص",
             en: "Practical example: An Inertia page with controller and props",
@@ -660,7 +660,7 @@ export const laravelUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Starter kits make the choice concrete:\nlaravel new app --breeze        # Blade / Livewire / Inertia options\nphp artisan breeze:install livewire\nphp artisan breeze:install react   # Inertia + React\nphp artisan breeze:install vue     # Inertia + Vue",
+            "# حزم بدء تجعل اختيارًا ملموسًا:\nlaravel new app --breeze        # خيارات Blade / Livewire / Inertia\nphp artisan breeze:install livewire\nphp artisan breeze:install react   # Inertia + React\nphp artisan breeze:install vue     # Inertia + Vue",
           explanation: {
             ar: "مثال عملي: حدود كل خيار بصدق",
             en: "Practical example: Each option's limits honestly",
@@ -831,7 +831,7 @@ export const laravelUnit3Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "<?php\ndeclare(strict_types=1);\n\n// Pure-PHP miniature: choosing a frontend by measured criteria.\nfunction chooseFrontend(array $needs): string\n{\n    if ($needs['multiple_clients']) {\n        return 'Separate API (Sanctum)';\n    }\n    if ($needs['rich_client_state'] && $needs['js_team']) {\n        return 'Inertia + Vue/React';\n    }\n    if ($needs['instant_interactions'] && $needs['php_team']) {\n        return 'Livewire';\n    }\n    return 'Blade + Alpine';\n}\n\n$cases = [\n    'blog' => ['multiple_clients' => false, 'rich_client_state' => false,\n        'js_team' => false, 'instant_interactions' => false, 'php_team' => true],\n    'dashboard' => ['multiple_clients' => false, 'rich_client_state' => false,\n        'js_team' => false, 'instant_interactions' => true, 'php_team' => true],\n    'saas' => ['multiple_clients' => false, 'rich_client_state' => true,\n        'js_team' => true, 'instant_interactions' => true, 'php_team' => true],\n    'platform' => ['multiple_clients' => true, 'rich_client_state' => true,\n        'js_team' => true, 'instant_interactions' => true, 'php_team' => true],\n];\nforeach ($cases as $name => $needs) {\n    echo $name, ': ', chooseFrontend($needs), PHP_EOL;\n}",
+    code: "<?php\ndeclare(strict_types=1);\n\n// مصغر PHP نقي: اختيار واجهة أمامية بمعايير مقاسة.\nfunction chooseFrontend(array $needs): string\n{\n    if ($needs['multiple_clients']) {\n        return 'Separate API (Sanctum)';\n    }\n    if ($needs['rich_client_state'] && $needs['js_team']) {\n        return 'Inertia + Vue/React';\n    }\n    if ($needs['instant_interactions'] && $needs['php_team']) {\n        return 'Livewire';\n    }\n    return 'Blade + Alpine';\n}\n\n$cases = [\n    'blog' => ['multiple_clients' => false, 'rich_client_state' => false,\n        'js_team' => false, 'instant_interactions' => false, 'php_team' => true],\n    'dashboard' => ['multiple_clients' => false, 'rich_client_state' => false,\n        'js_team' => false, 'instant_interactions' => true, 'php_team' => true],\n    'saas' => ['multiple_clients' => false, 'rich_client_state' => true,\n        'js_team' => true, 'instant_interactions' => true, 'php_team' => true],\n    'platform' => ['multiple_clients' => true, 'rich_client_state' => true,\n        'js_team' => true, 'instant_interactions' => true, 'php_team' => true],\n];\nforeach ($cases as $name => $needs) {\n    echo $name, ': ', chooseFrontend($needs), PHP_EOL;\n}",
     quiz: [
       {
         questionAr:
@@ -1123,7 +1123,7 @@ export const laravelUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "php",
           snippet:
-            "<?php\n// Controller boundary: facades acceptable, coordination only\npublic function store(StorePostRequest $request, PublishPost $publish): RedirectResponse\n{\n    $post = $publish->handle(\n        $request->user(),\n        $request->safe()->except('tag_ids'),\n        $request->validated('tag_ids', []),\n    );\n    return redirect()->route('posts.show', $post)\n        ->with('status', 'تم نشر المقال بنجاح.');\n}",
+            "<?php\n// حد متحكم: واجهات مقبولة، تنسيق فقط\npublic function store(StorePostRequest $request, PublishPost $publish): RedirectResponse\n{\n    $post = $publish->handle(\n        $request->user(),\n        $request->safe()->except('tag_ids'),\n        $request->validated('tag_ids', []),\n    );\n    return redirect()->route('posts.show', $post)\n        ->with('status', 'تم نشر المقال بنجاح.');\n}",
           explanation: {
             ar: "مثال عملي: حدود واجهات وطبقات بلا إفراط",
             en: "Practical example: Facade and layer boundaries without excess",
@@ -1205,7 +1205,7 @@ export const laravelUnit3Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "php",
-          code: "<?php\ninterface PaymentGateway\n{\n    public function charge(int $amountCents, string $token): string; // charge id\n}\n\nfinal class FakeGateway implements PaymentGateway\n{\n    public array $charges = [];\n    public function charge(int $amountCents, string $token): string\n    {\n        $this->charges[] = [$amountCents, $token];\n        return 'fake_'.count($this->charges);\n    }\n}",
+          code: "<?php\ninterface PaymentGateway\n{\n    public function charge(int $amountCents, string $token): string; // معرّف خصم\n}\n\nfinal class FakeGateway implements PaymentGateway\n{\n    public array $charges = [];\n    public function charge(int $amountCents, string $token): string\n    {\n        $this->charges[] = [$amountCents, $token];\n        return 'fake_'.count($this->charges);\n    }\n}",
           explanation: {
             ar: "دفع قابل اختبار وتبديل مزوّد بلا لمس مجال.",
             en: "Payment testable and provider-swappable without touching domain.",
@@ -1237,7 +1237,7 @@ export const laravelUnit3Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "php",
-          code: "<?php\n// Before: 80-line store() with transaction, tags, event, mail.\n// After: controller delegates to PublishPost service (see lesson),\n// feature tests unchanged and green — behavior preserved.",
+          code: "<?php\n// قبل: store() 80 سطرًا بمعاملة ووسوم وحدث وبريد.\n// بعد: متحكم يفوّض لخدمة PublishPost (انظر درس),\n// feature tests unchanged and green — behavior preserved.",
           explanation: {
             ar: "إعادة هيكلة آمنة بلا تغير سلوك مستخدم.",
             en: "Safe refactoring with no user behavior change.",
@@ -1297,7 +1297,7 @@ export const laravelUnit3Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "<?php\ndeclare(strict_types=1);\n\n// Pure-PHP miniature: a DI container binding interface to implementation.\ninterface Notifier\n{\n    public function send(string $message): void;\n}\nfinal class LogNotifier implements Notifier\n{\n    public function send(string $message): void\n    {\n        echo \"[log] {$message}\\n\";\n    }\n}\nfinal class PublishPost\n{\n    public function __construct(private Notifier $notifier) {}\n    public function handle(string $title): void\n    {\n        echo \"published: {$title}\\n\";\n        $this->notifier->send(\"Post published: {$title}\");\n    }\n}\n\n$bindings = [Notifier::class => fn(): Notifier => new LogNotifier()];\n$make = function (string $class) use ($bindings): object {\n    if (isset($bindings[$class])) {\n        return $bindings[$class]();\n    }\n    $ref = new ReflectionClass($class);\n    $args = array_map(\n        fn(ReflectionParameter $p): object => $GLOBALS['make']($p->getType()->getName()),\n        $ref->getConstructor()?->getParameters() ?? []\n    );\n    return $ref->newInstanceArgs($args);\n};\n$GLOBALS['make'] = $make;\n\n$make(PublishPost::class)->handle('Hello Laravel');",
+    code: "<?php\ndeclare(strict_types=1);\n\n// مصغر PHP نقي: حاوية DI تربط واجهة بتنفيذ.\ninterface Notifier\n{\n    public function send(string $message): void;\n}\nfinal class LogNotifier implements Notifier\n{\n    public function send(string $message): void\n    {\n        echo \"[log] {$message}\\n\";\n    }\n}\nfinal class PublishPost\n{\n    public function __construct(private Notifier $notifier) {}\n    public function handle(string $title): void\n    {\n        echo \"published: {$title}\\n\";\n        $this->notifier->send(\"Post published: {$title}\");\n    }\n}\n\n$bindings = [Notifier::class => fn(): Notifier => new LogNotifier()];\n$make = function (string $class) use ($bindings): object {\n    if (isset($bindings[$class])) {\n        return $bindings[$class]();\n    }\n    $ref = new ReflectionClass($class);\n    $args = array_map(\n        fn(ReflectionParameter $p): object => $GLOBALS['make']($p->getType()->getName()),\n        $ref->getConstructor()?->getParameters() ?? []\n    );\n    return $ref->newInstanceArgs($args);\n};\n$GLOBALS['make'] = $make;\n\n$make(PublishPost::class)->handle('Hello Laravel');",
     quiz: [
       {
         questionAr:
@@ -1452,7 +1452,7 @@ export const laravelUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "php artisan route:cache && php artisan config:cache && php artisan view:cache\n# Measure: Telescope / debugbar query count + page time, before and after\n# Migration: index posts(status, published_at), posts(slug) unique already",
+            "php artisan route:cache && php artisan config:cache && php artisan view:cache\n# قس: عدد استعلام Telescope / debugbar + زمن صفحة، قبل وبعد\n# Migration: index posts(status, published_at), posts(slug) unique already",
           explanation: {
             ar: "مثال عملي: قياس أساس وإصلاح `N+1` وفهرس",
             en: "Practical example: Baseline measurement and N+1/index fixes",
@@ -1550,7 +1550,7 @@ export const laravelUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "php artisan queue:work redis --queue=high,default,media --tries=3 --timeout=90\n# Supervisor/systemd keeps workers alive; alert on failed_jobs + backlog depth\n# PHP-FPM: pm.max_children sized by RAM / average worker memory, measured",
+            "php artisan queue:work redis --queue=high,default,media --tries=3 --timeout=90\n# Supervisor/systemd يبقي عمالًا أحياء؛ تنبيه على failed_jobs + عمق متأخر\n# PHP-FPM: pm.max_children sized by RAM / average worker memory, measured",
           explanation: {
             ar: "مثال عملي: ضبط عمال `FPM` وطوابير إنتاج",
             en: "Practical example: Tuning FPM and queue workers in production",
@@ -1762,7 +1762,7 @@ export const laravelUnit3Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "<?php\ndeclare(strict_types=1);\n\n// Pure-PHP miniature: baseline vs fixed query counts and worker sizing.\n$scenarios = [\n    'posts list' => ['queries_before' => 61, 'queries_after' => 5,\n        'ms_before' => 480, 'ms_after' => 90],\n    'search' => ['queries_before' => 1, 'queries_after' => 1,\n        'ms_before' => 900, 'ms_after' => 60],\n];\nforeach ($scenarios as $name => $m) {\n    printf(\"%s: queries %d -> %d, time %dms -> %dms (%.1fx faster)\\n\",\n        $name, $m['queries_before'], $m['queries_after'],\n        $m['ms_before'], $m['ms_after'], $m['ms_before'] / $m['ms_after']);\n}\n\n$ramMb = 4096;\n$workerMb = 128;\n$reservedMb = 1024;\nprintf(\"FPM workers by memory: %d\\n\", intdiv($ramMb - $reservedMb, $workerMb));",
+    code: "<?php\ndeclare(strict_types=1);\n\n// مصغر PHP نقي: أعداد استعلام أساس مقابل مصلحة وحجم عمال.\n$scenarios = [\n    'posts list' => ['queries_before' => 61, 'queries_after' => 5,\n        'ms_before' => 480, 'ms_after' => 90],\n    'search' => ['queries_before' => 1, 'queries_after' => 1,\n        'ms_before' => 900, 'ms_after' => 60],\n];\nforeach ($scenarios as $name => $m) {\n    printf(\"%s: queries %d -> %d, time %dms -> %dms (%.1fx faster)\\n\",\n        $name, $m['queries_before'], $m['queries_after'],\n        $m['ms_before'], $m['ms_after'], $m['ms_before'] / $m['ms_after']);\n}\n\n$ramMb = 4096;\n$workerMb = 128;\n$reservedMb = 1024;\nprintf(\"FPM workers by memory: %d\\n\", intdiv($ramMb - $reservedMb, $workerMb));",
     quiz: [
       {
         questionAr:
