@@ -66,7 +66,7 @@ export const socUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Balanced SOC scorecard (synthetic month)\nscorecard = {"MTTD hours": 26, "triage median min": 18,\n             "containment median hours": 3.5, "rule precision": 0.34,\n             "priority coverage": 0.78, "source health": 0.97}\nfor name, value in scorecard.items():\n    print(f"{name:28s} {value}")',
+            '# بطاقة نتيجة SOC متوازنة (شهر اصطناعي)\nscorecard = {"MTTD hours": 26, "triage median min": 18,\n             "containment median hours": 3.5, "rule precision": 0.34,\n             "priority coverage": 0.78, "source health": 0.97}\nfor name, value in scorecard.items():\n    print(f"{name:28s} {value}")',
           explanation: {
             ar: "بطاقة مقاييس متوازنة زمنًا وجودة وتغطية وصحة معًا.",
             en: "Balanced scorecard of time, quality, coverage, health together.",
@@ -204,7 +204,7 @@ export const socUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Burnout warning signals (synthetic quarter)\nsignals = {"chronic overtime weeks": 9, "decision precision trend": -0.12,\n           "team turnover": 0.35, "noisy rule share": 0.58}\nfor name, value in signals.items():\n    print(f"{name:30s} {value}")',
+            '# إشارات تحذير احتراق (ربع اصطناعي)\nsignals = {"chronic overtime weeks": 9, "decision precision trend": -0.12,\n           "team turnover": 0.35, "noisy rule share": 0.58}\nfor name, value in signals.items():\n    print(f"{name:30s} {value}")',
           explanation: {
             ar: "إشارات إرهاق فريق تقاس وتعالج تنظيميًا قبل أخطاء واستقالات.",
             en: "Team burnout signals measured and treated organizationally before errors and resignations.",
@@ -377,7 +377,7 @@ export const socUnit3Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Metric definition discipline (synthetic)\ndefinitions = {"MTTD": "harmful start -> alert",\n               "triage": "alert -> first decision",\n               "containment": "confirmed -> harm stopped"}\nfor name, definition in definitions.items():\n    print(f"{name:12s} {definition}")',
+    code: '# انضباط تعريف مقياس (اصطناعي)\ndefinitions = {"MTTD": "harmful start -> alert",\n               "triage": "alert -> first decision",\n               "containment": "confirmed -> harm stopped"}\nfor name, definition in definitions.items():\n    print(f"{name:12s} {definition}")',
     quiz: [
       {
         questionAr:
@@ -664,7 +664,7 @@ export const socUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Career skill accumulation plan (synthetic quarters)\nplan = [("Q1", "lab + triage drills + 4 reports"),\n        ("Q2", "detection rules with precision + playbook"),\n        ("Q3", "hunting hypotheses + tabletop design"),\n        ("Q4", "portfolio polish + interview stories")]\nfor quarter, focus in plan:\n    print(quarter, focus)',
+            '# خطة تراكم مهارة مهنية (أرباع اصطناعية)\nplan = [("Q1", "lab + triage drills + 4 reports"),\n        ("Q2", "detection rules with precision + playbook"),\n        ("Q3", "hunting hypotheses + tabletop design"),\n        ("Q4", "portfolio polish + interview stories")]\nfor quarter, focus in plan:\n    print(quarter, focus)',
           explanation: {
             ar: "خطة تراكم مهارة ومعرض أعمال عبر أربعة أرباع.",
             en: "Skill and portfolio accumulation plan across four quarters.",
@@ -834,7 +834,7 @@ export const socUnit3Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Weekly practice cadence (synthetic plan)\nweeks = ["triage drill", "detection rule", "investigation report",\n         "playbook update"]\nfor i, focus in enumerate(weeks, 1):\n    print(f"week {i}: {focus}")',
+    code: '# إيقاع تدريب أسبوعي (خطة اصطناعية)\nweeks = ["triage drill", "detection rule", "investigation report",\n         "playbook update"]\nfor i, focus in enumerate(weeks, 1):\n    print(f"week {i}: {focus}")',
     quiz: [
       {
         questionAr:
@@ -982,7 +982,7 @@ export const socUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Capstone rubric total check (100 points)\nrubric = {"investigation_scope": 25, "containment_recovery": 25,\n          "communication_legal": 20, "detection_improvement": 15,\n          "documentation_professionalism": 15}\nprint("total", sum(rubric.values()), "pass >= 60, no zero axis")',
+            '# فحص مجموع سلّم مشروع ختامي (100 نقطة)\nrubric = {"investigation_scope": 25, "containment_recovery": 25,\n          "communication_legal": 20, "detection_improvement": 15,\n          "documentation_professionalism": 15}\nprint("total", sum(rubric.values()), "pass >= 60, no zero axis")',
           explanation: {
             ar: "روبرك خمسة محاور مجموعها 100 وقبول بستين بلا صفر محور.",
             en: "Five-axis rubric totaling 100, acceptance at sixty with no zero axis.",
@@ -1128,7 +1128,7 @@ export const socUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Self-assessment against rubric (synthetic example)\nself_scores = {"investigation_scope": 21, "containment_recovery": 22,\n               "communication_legal": 17, "detection_improvement": 12,\n               "documentation_professionalism": 13}\ntotal = sum(self_scores.values())\nprint("self total", total, "pass" if total >= 60 and min(self_scores.values()) > 0 else "revise")',
+            '# تقييم ذاتي مقابل سلّم (مثال اصطناعي)\nself_scores = {"investigation_scope": 21, "containment_recovery": 22,\n               "communication_legal": 17, "detection_improvement": 12,\n               "documentation_professionalism": 13}\ntotal = sum(self_scores.values())\nprint("self total", total, "pass" if total >= 60 and min(self_scores.values()) > 0 else "revise")',
           explanation: {
             ar: "تقييم ذاتي بالروبرك قبل تسليم نهائي يكشف فجوات قابلة للإصلاح.",
             en: "Rubric self-assessment before final submission reveals fixable gaps.",
@@ -1301,7 +1301,7 @@ export const socUnit3Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Capstone deliverables checklist (5 deliverables)\ndeliverables = ["investigation report", "decision log",\n                "communication plan", "tuned detection rule",\n                "post-incident review"]\nfor i, item in enumerate(deliverables, 1):\n    print(i, item)',
+    code: '# قائمة تسليمات مشروع ختامي (5 تسليمات)\ndeliverables = ["investigation report", "decision log",\n                "communication plan", "tuned detection rule",\n                "post-incident review"]\nfor i, item in enumerate(deliverables, 1):\n    print(i, item)',
     quiz: [
       {
         questionAr:

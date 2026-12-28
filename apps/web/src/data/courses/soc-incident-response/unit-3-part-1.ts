@@ -66,7 +66,7 @@ export const socUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Containment plan: short vs long term with expiry (synthetic)\nplan = [("isolate file server", "short", "now"),\n        ("clean replacement + monitoring", "long", "review 7d"),\n        ("rebuild original from trusted image", "eradication", "after scope")]\nfor action, kind, when in plan:\n    print(f"{kind:12s} {action} ({when})")',
+            '# خطة احتواء: قصير مقابل طويل أجل بانتهاء (اصطناعي)\nplan = [("isolate file server", "short", "now"),\n        ("clean replacement + monitoring", "long", "review 7d"),\n        ("rebuild original from trusted image", "eradication", "after scope")]\nfor action, kind, when in plan:\n    print(f"{kind:12s} {action} ({when})")',
           explanation: {
             ar: "احتواء قصير وطويل واستئصال بمراجعات زمنية معلنة.",
             en: "Short/long containment and eradication with declared time reviews.",
@@ -200,7 +200,7 @@ export const socUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Decision log line with trade-off (synthetic)\nlog = [("14:05", "isolate fs2", "service down vs spread", "commander"),\n       ("15:20", "clean replacement live", "speed vs full scope", "ops lead")]\nfor time, decision, tradeoff, authority in log:\n    print(time, decision, "|", tradeoff, "|", authority)',
+            '# سطر سجل قرار بمقايضة (اصطناعي)\nlog = [("14:05", "isolate fs2", "service down vs spread", "commander"),\n       ("15:20", "clean replacement live", "speed vs full scope", "ops lead")]\nfor time, decision, tradeoff, authority in log:\n    print(time, decision, "|", tradeoff, "|", authority)',
           explanation: {
             ar: "سجل قرارات بمقايضة وصلاحية لكل قرار مصيري.",
             en: "Decision log with trade-off and authority per fateful decision.",
@@ -374,7 +374,7 @@ export const socUnit3Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Phase gate check (synthetic)\ngates = {"harm stopped": True, "scope stable": True,\n         "evidence preserved": True, "monitoring ready": False}\nready = all(gates.values())\nprint("transition ready:", ready,\n      "| missing:", [k for k, v in gates.items() if not v])',
+    code: '# فحص بوابة مرحلة (اصطناعي)\ngates = {"harm stopped": True, "scope stable": True,\n         "evidence preserved": True, "monitoring ready": False}\nready = all(gates.values())\nprint("transition ready:", ready,\n      "| missing:", [k for k, v in gates.items() if not v])',
     quiz: [
       {
         questionAr:
@@ -525,7 +525,7 @@ export const socUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Volatility-ordered collection checklist (synthetic)\nsteps = ["live connections", "running processes", "memory",\n         "sessions", "disk logs", "disk image", "cloud exports"]\nfor i, step in enumerate(steps, 1):\n    print(f"{i}. collect {step} - document tool/time/executor")',
+            '# قائمة جمع مرتبة تقلب (اصطناعية)\nsteps = ["live connections", "running processes", "memory",\n         "sessions", "disk logs", "disk image", "cloud exports"]\nfor i, step in enumerate(steps, 1):\n    print(f"{i}. collect {step} - document tool/time/executor")',
           explanation: {
             ar: "جمع بترتيب تطاير وتوثيق أداة ووقت ومنفذ لكل خطوة.",
             en: "Volatility-ordered collection documenting tool, time, executor per step.",
@@ -623,7 +623,7 @@ export const socUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Hash verification of an evidence copy (synthetic bytes)\nimport hashlib\noriginal = b"synthetic evidence bytes"\ncopy = b"synthetic evidence bytes"\nh = lambda data: hashlib.sha256(data).hexdigest()[:16]\nprint("original", h(original), "copy", h(copy), "match", h(original) == h(copy))',
+            '# تحقق تجزئة نسخة دليل (بايتات اصطناعية)\nimport hashlib\noriginal = b"synthetic evidence bytes"\ncopy = b"synthetic evidence bytes"\nh = lambda data: hashlib.sha256(data).hexdigest()[:16]\nprint("original", h(original), "copy", h(copy), "match", h(original) == h(copy))',
           explanation: {
             ar: "بصمة SHA-256 تثبت تطابق نسخة الدليل مع أصلها.",
             en: "SHA-256 hash proves evidence copy matches its original.",
@@ -834,7 +834,7 @@ export const socUnit3Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Custody completeness check (synthetic)\nfields = {"id": True, "source": True, "collector": True, "time": True,\n          "tool": True, "hash": True, "storage": True, "transfers": False}\nprint("missing:", [k for k, v in fields.items() if not v] or "complete")',
+    code: '# فحص اكتمال حضانة (اصطناعي)\nfields = {"id": True, "source": True, "collector": True, "time": True,\n          "tool": True, "hash": True, "storage": True, "transfers": False}\nprint("missing:", [k for k, v in fields.items() if not v] or "complete")',
     quiz: [
       {
         questionAr: "جهاز مشتبه وحيد قد يكون دليل نزاع. قاعدة التحليل؟",
@@ -987,7 +987,7 @@ export const socUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Communication cadence by audience (synthetic plan)\nplan = {"technical team": "hourly", "management": "at decisions + 4h",\n        "employees": "action instructions as needed",\n        "customers": "on confirmed impact", "regulator": "legal deadline"}\nfor audience, cadence in plan.items():\n    print(f"{audience:16s} {cadence}")',
+            '# إيقاع تواصل بجمهور (خطة اصطناعية)\nplan = {"technical team": "hourly", "management": "at decisions + 4h",\n        "employees": "action instructions as needed",\n        "customers": "on confirmed impact", "regulator": "legal deadline"}\nfor audience, cadence in plan.items():\n    print(f"{audience:16s} {cadence}")',
           explanation: {
             ar: "إيقاع تواصل لكل جمهور بحسب حاجته والتزامه.",
             en: "Communication cadence per audience by need and obligation.",
@@ -1122,7 +1122,7 @@ export const socUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Ransomware governance inputs (synthetic readiness)\ninputs = {"tested isolated backups": True, "restore time known": True,\n          "legal counsel engaged": True, "insurer notified": False,\n          "decision owner declared": True}\nmissing = [k for k, v in inputs.items() if not v]\nprint("governance gaps:", missing or "ready")',
+            '# مداخل حوكمة برامج فدية (جاهزية اصطناعية)\ninputs = {"tested isolated backups": True, "restore time known": True,\n          "legal counsel engaged": True, "insurer notified": False,\n          "decision owner declared": True}\nmissing = [k for k, v in inputs.items() if not v]\nprint("governance gaps:", missing or "ready")',
           explanation: {
             ar: "مدخلات حوكمة فدية معدة قبل أي عد تنازلي مهاجم.",
             en: "Ransomware governance inputs ready before any attacker countdown.",
@@ -1295,7 +1295,7 @@ export const socUnit3Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Update structure completeness (synthetic)\nupdate = {"facts": True, "unknowns": True, "actions": True,\n          "next_update_time": True, "absolute_reassurance": False}\nprint("ready:", all([update["facts"], update["unknowns"],\n                     update["actions"], update["next_update_time"]])\n      and not update["absolute_reassurance"])',
+    code: '# اكتمال هيكل تحديث (اصطناعي)\nupdate = {"facts": True, "unknowns": True, "actions": True,\n          "next_update_time": True, "absolute_reassurance": False}\nprint("ready:", all([update["facts"], update["unknowns"],\n                     update["actions"], update["next_update_time"]])\n      and not update["absolute_reassurance"])',
     quiz: [
       {
         questionAr:
@@ -1546,7 +1546,7 @@ export const socUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Tabletop inject timeline (synthetic exercise)\ninjects = [("00:00", "phishing report, 1 mailbox"),\n           ("00:20", "campaign in 214 mailboxes, 2 submitters"),\n           ("00:45", "customer asks: was our data taken?"),\n           ("01:10", "regulator deadline in 24h, scope incomplete"),\n           ("01:30", "media inquiry with partial leaked facts")]\nfor time, inject in injects:\n    print(time, inject)',
+            '# خط زمني حقن طاولة (تمرين اصطناعي)\ninjects = [("00:00", "phishing report, 1 mailbox"),\n           ("00:20", "campaign in 214 mailboxes, 2 submitters"),\n           ("00:45", "customer asks: was our data taken?"),\n           ("01:10", "regulator deadline in 24h, scope incomplete"),\n           ("01:30", "media inquiry with partial leaked facts")]\nfor time, inject in injects:\n    print(time, inject)',
           explanation: {
             ar: "حقنات متدرجة تجبر قرارات صلاحيات وتواصل وقانون معًا.",
             en: "Graduated injects forcing authority, communication, and legal decisions together.",
@@ -1583,7 +1583,7 @@ export const socUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Exercise scorecard (synthetic)\nmetrics = {"containment decision (min)": 18, "severity declared (min)": 25,\n           "ownerless questions": 4, "message inconsistencies": 2}\nfor name, value in metrics.items():\n    print(f"{name:34s} {value}")',
+            '# بطاقة نتيجة تمرين (اصطناعية)\nmetrics = {"containment decision (min)": 18, "severity declared (min)": 25,\n           "ownerless questions": 4, "message inconsistencies": 2}\nfor name, value in metrics.items():\n    print(f"{name:34s} {value}")',
           explanation: {
             ar: "بطاقة قياس تمرين بأزمنة قرار وفجوات معدودة لا انطباعات.",
             en: "Exercise scorecard with decision times and counted gaps, not impressions.",
@@ -1756,7 +1756,7 @@ export const socUnit3Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Playbook freshness check (synthetic)\nplaybooks = [("account compromise", 20), ("phishing", 45),\n             ("ransomware", 200), ("cloud key leak", 90)]\nfor name, days_since_review in playbooks:\n    print(f"{name:20s} reviewed {days_since_review}d ago",\n          "STALE" if days_since_review > 120 else "ok")',
+    code: '# فحص طزاجة دليل (اصطناعي)\nplaybooks = [("account compromise", 20), ("phishing", 45),\n             ("ransomware", 200), ("cloud key leak", 90)]\nfor name, days_since_review in playbooks:\n    print(f"{name:20s} reviewed {days_since_review}d ago",\n          "STALE" if days_since_review > 120 else "ok")',
     quiz: [
       {
         questionAr:

@@ -65,7 +65,7 @@ export const socUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Incident phase tracker with exit criteria (synthetic)\nphases = [("preparation", True), ("detection/analysis", True),\n          ("containment", True), ("eradication", False), ("recovery", False)]\nfor name, done in phases:\n    print(f"{\'[x]\' if done else \'[ ]\'} {name}")',
+            '# متتبع مرحلة حادث بمعايير خروج (اصطناعي)\nphases = [("preparation", True), ("detection/analysis", True),\n          ("containment", True), ("eradication", False), ("recovery", False)]\nfor name, done in phases:\n    print(f"{\'[x]\' if done else \'[ ]\'} {name}")',
           explanation: {
             ar: "تتبع مرحلة الحادثة ومخرج كل مرحلة يمنع خلط الأسئلة.",
             en: "Tracking incident phase and each exit prevents mixing questions.",
@@ -199,7 +199,7 @@ export const socUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Post-incident improvements with owners and dates (synthetic)\nactions = [("new persistence rule", "detection eng", "2027-01-15"),\n           ("isolated backup test", "platform", "2027-01-20"),\n           ("authority matrix update", "soc lead", "2027-01-10")]\nfor action, owner, due in sorted(actions, key=lambda a: a[2]):\n    print(due, owner, "-", action)',
+            '# تحسينات بعد حادث بمالكين وتواريخ (اصطناعي)\nactions = [("new persistence rule", "detection eng", "2027-01-15"),\n           ("isolated backup test", "platform", "2027-01-20"),\n           ("authority matrix update", "soc lead", "2027-01-10")]\nfor action, owner, due in sorted(actions, key=lambda a: a[2]):\n    print(due, owner, "-", action)',
           explanation: {
             ar: "تحسينات بمالك وموعد تُتابع حتى الإنجاز.",
             en: "Improvements with owner and date tracked to completion.",
@@ -369,7 +369,7 @@ export const socUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Severity declaration drives cadence (synthetic)\nseverity = "SEV1"\ncadence = {"SEV1": "update every 30m", "SEV2": "update every 2h",\n           "SEV3": "daily update"}\nprint(severity, "->", cadence[severity])',
+    code: '# إعلان خطورة يقود إيقاعًا (اصطناعي)\nseverity = "SEV1"\ncadence = {"SEV1": "update every 30m", "SEV2": "update every 2h",\n           "SEV3": "daily update"}\nprint(severity, "->", cadence[severity])',
     quiz: [
       {
         questionAr: "عزلت جهازًا مخترقًا عن الشبكة دون تنظيفه بعد. أي مرحلة؟",
@@ -518,7 +518,7 @@ export const socUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Hypothesis ledger: status from evidence (synthetic)\nhypotheses = [("entry via phishing", "refuted: no mail/click found"),\n              ("stolen credentials reused", "supported: impossible travel"),\n              ("data exported", "unknown: app logs gap 2 days")]\nfor name, status in hypotheses:\n    print(f"{name:28s} {status}")',
+            '# دفتر فرضيات: حالة من دليل (اصطناعي)\nhypotheses = [("entry via phishing", "refuted: no mail/click found"),\n              ("stolen credentials reused", "supported: impossible travel"),\n              ("data exported", "unknown: app logs gap 2 days")]\nfor name, status in hypotheses:\n    print(f"{name:28s} {status}")',
           explanation: {
             ar: "سجل فرضيات بحالة كل منها يمنع إعادة كتابة القصة بالذاكرة.",
             en: "A hypothesis ledger with statuses prevents memory rewriting the story.",
@@ -616,7 +616,7 @@ export const socUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Merge multi-source events into one UTC timeline (synthetic)\nevents = [("03:15", "dns", "new domain query"), ("03:12", "identity", "odd login"),\n          ("03:20", "endpoint", "persistence task"), ("02:58", "mail", "phishing delivered")]\nfor time, source, event in sorted(events):\n    print(time, "UTC", f"{source:9s}", event)',
+            '# ادمج أحداث متعددة مصادر لخط زمني UTC واحد (اصطناعي)\nevents = [("03:15", "dns", "new domain query"), ("03:12", "identity", "odd login"),\n          ("03:20", "endpoint", "persistence task"), ("02:58", "mail", "phishing delivered")]\nfor time, source, event in sorted(events):\n    print(time, "UTC", f"{source:9s}", event)',
           explanation: {
             ar: "دمج مصادر متعددة في خط زمني واحد مرتب بالوقت الموحد.",
             en: "Merging multiple sources into one unified-time timeline.",
@@ -653,7 +653,7 @@ export const socUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Pivot expansion until scope stabilizes (synthetic graph)\ngraph = {"acct:sara": ["host:ws12", "ip:ext1"], "host:ws12": ["acct:svc"],\n         "ip:ext1": [], "acct:svc": ["host:fs2"], "host:fs2": []}\nseen, frontier = set(), ["acct:sara"]\nwhile frontier:\n    node = frontier.pop()\n    if node in seen: continue\n    seen.add(node); frontier += graph.get(node, [])\nprint("known scope:", sorted(seen))',
+            '# توسع محور حتى يستقر نطاق (رسم اصطناعي)\ngraph = {"acct:sara": ["host:ws12", "ip:ext1"], "host:ws12": ["acct:svc"],\n         "ip:ext1": [], "acct:svc": ["host:fs2"], "host:fs2": []}\nseen, frontier = set(), ["acct:sara"]\nwhile frontier:\n    node = frontier.pop()\n    if node in seen: continue\n    seen.add(node); frontier += graph.get(node, [])\nprint("known scope:", sorted(seen))',
           explanation: {
             ar: "توسيع محاور البحث حتى لا تظهر بذور جديدة يستقر النطاق.",
             en: "Expanding pivots until no new seeds appear stabilizes scope.",
@@ -824,7 +824,7 @@ export const socUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Scope stability: new seeds per pivot round (synthetic)\nrounds = [4, 3, 1, 0]\nfor i, new in enumerate(rounds, 1):\n    print(f"round {i}: {new} new seeds", "-> stable" if new == 0 else "")',
+    code: '# استقرار نطاق: بذور جديدة لكل جولة محور (اصطناعي)\nrounds = [4, 3, 1, 0]\nfor i, new in enumerate(rounds, 1):\n    print(f"round {i}: {new} new seeds", "-> stable" if new == 0 else "")',
     quiz: [
       {
         questionAr:
@@ -975,7 +975,7 @@ export const socUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Impossible travel check (synthetic logins)\nlogins = [("sara", "Cairo", 9.0), ("sara", "Frankfurt", 9.4),\n          ("omar", "Cairo", 9.0), ("omar", "Alexandria", 13.0)]\n# crude: different city within 1 hour is suspicious\nfrom collections import defaultdict\nby_user = defaultdict(list)\nfor user, city, hour in logins: by_user[user].append((city, hour))\nfor user, entries in by_user.items():\n    entries.sort(key=lambda e: e[1])\n    for (c1, h1), (c2, h2) in zip(entries, entries[1:]):\n        if c1 != c2 and h2 - h1 < 1:\n            print(user, "IMPOSSIBLE TRAVEL", c1, "->", c2)',
+            '# فحص سفر مستحيل (دخولات اصطناعية)\nlogins = [("sara", "Cairo", 9.0), ("sara", "Frankfurt", 9.4),\n          ("omar", "Cairo", 9.0), ("omar", "Alexandria", 13.0)]\n# خشن: مدينة مختلفة خلال ساعة مشبوه\nfrom collections import defaultdict\nby_user = defaultdict(list)\nfor user, city, hour in logins: by_user[user].append((city, hour))\nfor user, entries in by_user.items():\n    entries.sort(key=lambda e: e[1])\n    for (c1, h1), (c2, h2) in zip(entries, entries[1:]):\n        if c1 != c2 and h2 - h1 < 1:\n            print(user, "IMPOSSIBLE TRAVEL", c1, "->", c2)',
           explanation: {
             ar: "سفر مستحيل بين موقعين في زمن لا يسمح بالتنقل إشارة اختراق قوية.",
             en: "Impossible travel between locations in unallowable time is a strong compromise signal.",
@@ -1109,7 +1109,7 @@ export const socUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Account scope checklist across linked services (synthetic)\nservices = ["mail", "files", "chat", "cloud console", "business apps"]\nchecked = {"mail": True, "files": True, "chat": False,\n           "cloud console": True, "business apps": False}\nfor svc in services:\n    print(f"{svc:16s} {\'searched\' if checked[svc] else \'NOT searched yet\'}")',
+            '# قائمة نطاق حساب عبر خدمات مرتبطة (اصطناعي)\nservices = ["mail", "files", "chat", "cloud console", "business apps"]\nchecked = {"mail": True, "files": True, "chat": False,\n           "cloud console": True, "business apps": False}\nfor svc in services:\n    print(f"{svc:16s} {\'searched\' if checked[svc] else \'NOT searched yet\'}")',
           explanation: {
             ar: "قائمة خدمات مرتبطة تمنع إعلان نطاق ناقص.",
             en: "A linked-services checklist prevents declaring incomplete scope.",
@@ -1282,7 +1282,7 @@ export const socUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Identity containment completeness check (synthetic)\ndone = {"sessions revoked": True, "password reset": True,\n        "mfa reviewed": True, "mail rules checked": False,\n        "oauth consents checked": True}\nmissing = [k for k, v in done.items() if not v]\nprint("missing:", missing or "complete")',
+    code: '# فحص اكتمال احتواء هوية (اصطناعي)\ndone = {"sessions revoked": True, "password reset": True,\n        "mfa reviewed": True, "mail rules checked": False,\n        "oauth consents checked": True}\nmissing = [k for k, v in done.items() if not v]\nprint("missing:", missing or "complete")',
     quiz: [
       {
         questionAr:
@@ -1437,7 +1437,7 @@ export const socUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Isolation decision by ongoing harm vs evidence need (synthetic)\ndef decide(encrypting_now, spreading, evidence_critical):\n    if encrypting_now: return "power off now, document"\n    if spreading: return "EDR network isolate, keep alive"\n    if evidence_critical: return "isolate, capture volatile evidence first"\n    return "isolate and investigate"\nprint(decide(False, True, True))',
+            '# قرار عزل بضرر مستمر مقابل حاجة دليل (اصطناعي)\ndef decide(encrypting_now, spreading, evidence_critical):\n    if encrypting_now: return "power off now, document"\n    if spreading: return "EDR network isolate, keep alive"\n    if evidence_critical: return "isolate, capture volatile evidence first"\n    return "isolate and investigate"\nprint(decide(False, True, True))',
           explanation: {
             ar: "قرار عزل يوازن ضررًا جاريًا وقيمة أدلة وحاجة خدمة.",
             en: "Isolation decision balancing ongoing harm, evidence value, service need.",
@@ -1534,7 +1534,7 @@ export const socUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Scope: accounts on machine + machines it reached (synthetic)\naccounts_on_host = ["sara", "svc-backup"]\nhosts_reached = ["fs2", "ws19"]\nprint("reset passwords for:", ", ".join(accounts_on_host))\nprint("hunt indicators on:", ", ".join(hosts_reached))',
+            '# نطاق: حسابات على آلة + آلات وصلتها (اصطناعي)\naccounts_on_host = ["sara", "svc-backup"]\nhosts_reached = ["fs2", "ws19"]\nprint("reset passwords for:", ", ".join(accounts_on_host))\nprint("hunt indicators on:", ", ".join(hosts_reached))',
           explanation: {
             ar: "اتجاها نطاق: حسابات دخلت وأجهزة وصلها الجهاز المصاب.",
             en: "Two scope directions: accounts that entered, machines it reached.",
@@ -1742,7 +1742,7 @@ export const socUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Evidence collection order by volatility (synthetic checklist)\norder = ["live connections", "running processes", "memory capture",\n         "disk logs", "disk image", "external backups"]\nfor i, item in enumerate(order, 1):\n    print(i, item)',
+    code: '# ترتيب جمع دليل بتقلب (قائمة اصطناعية)\norder = ["live connections", "running processes", "memory capture",\n         "disk logs", "disk image", "external backups"]\nfor i, item in enumerate(order, 1):\n    print(i, item)',
     quiz: [
       {
         questionAr:

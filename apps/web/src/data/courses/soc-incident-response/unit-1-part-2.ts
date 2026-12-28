@@ -66,7 +66,7 @@ export const socUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Rule quality from a silent-mode week (synthetic)\nalerts, true_hits, triage_min = 140, 6, 9\nprecision = true_hits / alerts\nprint(f"precision={precision:.1%}  weekly triage cost={alerts*triage_min/60:.1f}h")',
+            '# جودة قاعدة من أسبوع وضع صامت (اصطناعي)\nalerts, true_hits, triage_min = 140, 6, 9\nprecision = true_hits / alerts\nprint(f"precision={precision:.1%}  weekly triage cost={alerts*triage_min/60:.1f}h")',
           explanation: {
             ar: "دقة القاعدة وكلفة فرزها الأسبوعية تقرران مصيرها.",
             en: "Rule precision and weekly triage cost decide its fate.",
@@ -200,7 +200,7 @@ export const socUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Decide rule fate from monthly stats (synthetic)\nrules = [("protection disabled", 12, 5), ("odd hour login", 900, 2),\n         ("new admin account", 3, 1)]\nfor name, alerts, true_hits in rules:\n    precision = true_hits / alerts if alerts else 0\n    verdict = "keep" if precision >= 0.1 else "tune or retire"\n    print(f"{name:22s} precision={precision:.1%} -> {verdict}")',
+            '# قرّر مصير قاعدة من إحصاءات شهرية (اصطناعي)\nrules = [("protection disabled", 12, 5), ("odd hour login", 900, 2),\n         ("new admin account", 3, 1)]\nfor name, alerts, true_hits in rules:\n    precision = true_hits / alerts if alerts else 0\n    verdict = "keep" if precision >= 0.1 else "tune or retire"\n    print(f"{name:22s} precision={precision:.1%} -> {verdict}")',
           explanation: {
             ar: "دقة كل قاعدة تقرر بقاءها أو ضبطها أو تقاعدها.",
             en: "Each rule's precision decides keep, tune, or retire.",
@@ -367,7 +367,7 @@ export const socUnit1Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Precision at three thresholds (synthetic silent-week data)\nfor threshold, alerts, true_hits in [(3, 900, 8), (5, 220, 7), (8, 60, 4)]:\n    print(f"threshold={threshold} precision={true_hits/alerts:.1%} "\n          f"missed={8-true_hits}")',
+    code: '# دقة عند ثلاث عتبات (بيانات أسبوع صامت اصطناعية)\nfor threshold, alerts, true_hits in [(3, 900, 8), (5, 220, 7), (8, 60, 4)]:\n    print(f"threshold={threshold} precision={true_hits/alerts:.1%} "\n          f"missed={8-true_hits}")',
     quiz: [
       {
         questionAr: "قاعدة تطلق 900 تنبيه شهريًا بدقة 0.2%. الحكم المهني؟",
@@ -516,7 +516,7 @@ export const socUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Priority score: severity x asset x confidence + bonus (synthetic)\nalerts = [("odd login, test box", 3, 1, 0.6, 0),\n          ("export spike, payments", 2, 4, 0.9, 3),\n          ("AV disabled, file server", 4, 3, 0.95, 2)]\nranked = sorted(alerts, key=lambda a: -(a[1]*a[2]*a[3] + a[4]))\nfor name, sev, asset, conf, bonus in ranked:\n    print(f"{name:26s} score={sev*asset*conf+bonus:.1f}")',
+            '# درجة أولوية: خطورة x أصل x ثقة + مكافأة (اصطناعي)\nalerts = [("odd login, test box", 3, 1, 0.6, 0),\n          ("export spike, payments", 2, 4, 0.9, 3),\n          ("AV disabled, file server", 4, 3, 0.95, 2)]\nranked = sorted(alerts, key=lambda a: -(a[1]*a[2]*a[3] + a[4]))\nfor name, sev, asset, conf, bonus in ranked:\n    print(f"{name:26s} score={sev*asset*conf+bonus:.1f}")',
           explanation: {
             ar: "تنبيه متوسط على أصل حساس يتقدم عاليًا على جهاز اختبار.",
             en: "A medium alert on a sensitive asset outranks high on a test box.",
@@ -613,7 +613,7 @@ export const socUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Triage note template rendered from fields (synthetic)\nnote = {"saw": "AV disabled file-server-2 14:03 UTC",\n        "verified": "change ticket CHG-118 approved window",\n        "decision": "close benign",\n        "reopen_if": "recurs outside window or on other hosts"}\nfor key, value in note.items():\n    print(f"{key:10s}: {value}")',
+            '# قالب مذكرة فرز مصيَّر من حقول (اصطناعي)\nnote = {"saw": "AV disabled file-server-2 14:03 UTC",\n        "verified": "change ticket CHG-118 approved window",\n        "decision": "close benign",\n        "reopen_if": "recurs outside window or on other hosts"}\nfor key, value in note.items():\n    print(f"{key:10s}: {value}")',
           explanation: {
             ar: "قالب توثيق قصير بحقول ثابتة يصمد تحت ضغط المناوبة.",
             en: "A short fixed-field documentation template survives shift pressure.",
@@ -650,7 +650,7 @@ export const socUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Group surge alerts into cases by rule+asset (synthetic)\nfrom collections import Counter\nalerts = [("scan", "fw")] * 800 + [("av_off", "fs2")] * 3 + [("login", "idp")] * 40\nfor (rule, asset), n in Counter(alerts).most_common():\n    print(f"{rule} on {asset}: {n} alerts -> 1 case")',
+            '# جمّع تنبيهات طفرة لقضايا بقاعدة+أصل (اصطناعي)\nfrom collections import Counter\nalerts = [("scan", "fw")] * 800 + [("av_off", "fs2")] * 3 + [("login", "idp")] * 40\nfor (rule, asset), n in Counter(alerts).most_common():\n    print(f"{rule} on {asset}: {n} alerts -> 1 case")',
           explanation: {
             ar: "تجميع النسخ المتكررة في قضية واحدة ينقذ المناوبة من الغرق.",
             en: "Grouping repeated copies into one case saves the shift from drowning.",
@@ -817,7 +817,7 @@ export const socUnit1Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# SLA clock: minutes left per priority (synthetic)\nsla = {"critical": 15, "high": 60, "medium": 480, "low": 4320}\nwaiting = {"critical": 6, "high": 20, "medium": 300, "low": 1000}\nfor level in sla:\n    print(level, "left", sla[level] - waiting[level], "min")',
+    code: '# ساعة SLA: دقائق متبقية لكل أولوية (اصطناعي)\nsla = {"critical": 15, "high": 60, "medium": 480, "low": 4320}\nwaiting = {"critical": 6, "high": 20, "medium": 300, "low": 1000}\nfor level in sla:\n    print(level, "left", sla[level] - waiting[level], "min")',
     quiz: [
       {
         questionAr:
@@ -968,7 +968,7 @@ export const socUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Score indicators by relevance, freshness, confidence (synthetic)\nindicators = [("domain-a", 5, 2, 0.9), ("ip-old", 2, 400, 0.5),\n              ("hash-b", 4, 10, 0.8)]\nfor name, relevance, age_days, conf in indicators:\n    score = relevance * conf / (1 + age_days / 30)\n    action = "retro-hunt now" if score > 2 else "watch or discard"\n    print(f"{name:10s} score={score:.1f} -> {action}")',
+            '# قيّم مؤشرات بملاءمة وطزاجة وثقة (اصطناعي)\nindicators = [("domain-a", 5, 2, 0.9), ("ip-old", 2, 400, 0.5),\n              ("hash-b", 4, 10, 0.8)]\nfor name, relevance, age_days, conf in indicators:\n    score = relevance * conf / (1 + age_days / 30)\n    action = "retro-hunt now" if score > 2 else "watch or discard"\n    print(f"{name:10s} score={score:.1f} -> {action}")',
           explanation: {
             ar: "صلة وحداثة وثقة ترتب المؤشرات قبل أي حظر.",
             en: "Relevance, freshness, and confidence rank indicators before any block.",
@@ -1065,7 +1065,7 @@ export const socUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Hunt: admin accounts created outside change windows (synthetic)\ncreations = [("svc-backup", True), ("temp-admin", False), ("svc-report", True)]\nsuspicious = [name for name, in_window in creations if not in_window]\nprint("outside window:", suspicious or "none - hypothesis holds")',
+            '# اصطد: حسابات إدارة منشأة خارج نوافذ تغيير (اصطناعي)\ncreations = [("svc-backup", True), ("temp-admin", False), ("svc-report", True)]\nsuspicious = [name for name, in_window in creations if not in_window]\nprint("outside window:", suspicious or "none - hypothesis holds")',
           explanation: {
             ar: "بحث فرضية واحد يحسم سؤالًا أمنيًا محددًا.",
             en: "One hypothesis search settles a specific security question.",
@@ -1102,7 +1102,7 @@ export const socUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# SOAR playbook steps: auto vs human-approved (synthetic)\nsteps = [("enrich alert context", "auto"), ("open ticket", "auto"),\n         ("purge phishing copies", "auto"), ("isolate prod server", "approve"),\n         ("disable admin account", "approve")]\nfor step, mode in steps:\n    print(f"{mode:8s} {step}")',
+            '# خطوات دليل SOAR: تلقائي مقابل معتمد بشريًا (اصطناعي)\nsteps = [("enrich alert context", "auto"), ("open ticket", "auto"),\n         ("purge phishing copies", "auto"), ("isolate prod server", "approve"),\n         ("disable admin account", "approve")]\nfor step, mode in steps:\n    print(f"{mode:8s} {step}")',
           explanation: {
             ar: "حد الأتمتة يرسمه أثر الخطأ لا سرعة التنفيذ.",
             en: "Automation's limit is drawn by error impact, not execution speed.",
@@ -1275,7 +1275,7 @@ export const socUnit1Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Hunt outcomes become permanent value (synthetic quarter)\nhunts = {"documented negative": 7, "new rule built": 3,\n         "silent compromise found": 1, "visibility gap closed": 2}\nfor outcome, count in hunts.items():\n    print(f"{outcome:28s} {count}")',
+    code: '# نتائج صيد تصبح قيمة دائمة (ربع اصطناعي)\nhunts = {"documented negative": 7, "new rule built": 3,\n         "silent compromise found": 1, "visibility gap closed": 2}\nfor outcome, count in hunts.items():\n    print(f"{outcome:28s} {count}")',
     quiz: [
       {
         questionAr:

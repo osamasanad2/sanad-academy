@@ -66,7 +66,7 @@ export const socUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Parse key header signals from a synthetic message\nheaders = {"From": "IT Support <help@it-secure-login.example>",\n           "Reply-To": "support@other-domain.example",\n           "SPF": "fail", "DKIM": "none", "DMARC": "fail"}\nflags = [k for k in ("SPF", "DKIM", "DMARC") if headers[k] != "pass"]\nprint("auth failures:", flags)\nprint("reply-to differs:", "other-domain" in headers["Reply-To"])',
+            '# حلّل إشارات ترويسة مفتاحية من رسالة اصطناعية\nheaders = {"From": "IT Support <help@it-secure-login.example>",\n           "Reply-To": "support@other-domain.example",\n           "SPF": "fail", "DKIM": "none", "DMARC": "fail"}\nflags = [k for k in ("SPF", "DKIM", "DMARC") if headers[k] != "pass"]\nprint("auth failures:", flags)\nprint("reply-to differs:", "other-domain" in headers["Reply-To"])',
           explanation: {
             ar: "فشل مصادقة البريد واختلاف عنوان الرد إشارتا انتحال قويتان.",
             en: "Mail authentication failures and differing reply-to are strong impersonation signals.",
@@ -163,7 +163,7 @@ export const socUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Campaign scope from gateway search (synthetic)\ncampaign = {"delivered": 214, "purged": 198, "clicked": 9,\n            "submitted_credentials": 2, "opened_attachment": 1}\nfor stage, count in campaign.items():\n    print(f"{stage:24s} {count}")',
+            '# نطاق حملة من بحث بوابة (اصطناعي)\ncampaign = {"delivered": 214, "purged": 198, "clicked": 9,\n            "submitted_credentials": 2, "opened_attachment": 1}\nfor stage, count in campaign.items():\n    print(f"{stage:24s} {count}")',
           explanation: {
             ar: "أرقام الحملة من التسليم إلى إدخال البيانات ترسم خطة الاحتواء.",
             en: "Campaign numbers from delivery to credential submission draw the containment plan.",
@@ -373,7 +373,7 @@ export const socUnit2Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Funnel: delivered -> clicked -> submitted (synthetic campaign)\ndelivered, clicked, submitted = 214, 9, 2\nprint(f"click rate={clicked/delivered:.1%} submit rate={submitted/delivered:.1%}")',
+    code: '# قمع: مسلّم -> منقور -> مقدم (حملة اصطناعية)\ndelivered, clicked, submitted = 214, 9, 2\nprint(f"click rate={clicked/delivered:.1%} submit rate={submitted/delivered:.1%}")',
     quiz: [
       {
         questionAr: "أبلغ موظف عن تصيد ولم ينقر. أول بحث واجب؟",
@@ -524,7 +524,7 @@ export const socUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Beaconing regularity check (synthetic connection intervals, seconds)\nintervals = [301, 298, 302, 300, 299, 301, 300]\navg = sum(intervals) / len(intervals)\nspread = max(intervals) - min(intervals)\nprint(f"avg interval={avg:.0f}s spread={spread}s",\n      "-> beacon-like" if spread < 10 else "-> human-like")',
+            '# فحص انتظام إشارة (فواصل اتصال اصطناعية، ثوانٍ)\nintervals = [301, 298, 302, 300, 299, 301, 300]\navg = sum(intervals) / len(intervals)\nspread = max(intervals) - min(intervals)\nprint(f"avg interval={avg:.0f}s spread={spread}s",\n      "-> beacon-like" if spread < 10 else "-> human-like")',
           explanation: {
             ar: "انتظام فواصل الاتصال بصمة إيقاع آلي تستحق التحقيق.",
             en: "Regular connection intervals are a machine-rhythm fingerprint worth investigating.",
@@ -621,7 +621,7 @@ export const socUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Upload deviation from asset baseline (synthetic GB/day)\nbaseline = {"ws-accountant": 0.2, "backup-server": 800, "file-server": 5}\ntoday = {"ws-accountant": 12, "backup-server": 810, "file-server": 6}\nfor asset, base in baseline.items():\n    ratio = today[asset] / base\n    print(f"{asset:16s} {ratio:.0f}x baseline",\n          "ALERT" if ratio > 10 else "ok")',
+            '# انحراف رفع عن أساس أصل (GB/يوم اصطناعي)\nbaseline = {"ws-accountant": 0.2, "backup-server": 800, "file-server": 5}\ntoday = {"ws-accountant": 12, "backup-server": 810, "file-server": 6}\nfor asset, base in baseline.items():\n    ratio = today[asset] / base\n    print(f"{asset:16s} {ratio:.0f}x baseline",\n          "ALERT" if ratio > 10 else "ok")',
           explanation: {
             ar: "انحراف الرفع عن خط أساس الأصل ينبه لا الرقم المطلق.",
             en: "Upload deviation from asset baseline alerts, not the absolute number.",
@@ -828,7 +828,7 @@ export const socUnit2Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Rare destination talked to by multiple hosts (synthetic)\ntalkers = {"rare-dest.example": ["ws12", "ws19"], "update.vendor.example": ["ws12", "ws19", "ws22"]}\nfor dest, hosts in talkers.items():\n    print(dest, len(hosts), "hosts")',
+    code: '# وجهة نادرة تحدثت لها مضيفات متعددة (اصطناعي)\ntalkers = {"rare-dest.example": ["ws12", "ws19"], "update.vendor.example": ["ws12", "ws19", "ws22"]}\nfor dest, hosts in talkers.items():\n    print(dest, len(hosts), "hosts")',
     quiz: [
       {
         questionAr:
@@ -979,7 +979,7 @@ export const socUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Audit log pivot: sensitive actions by actor (synthetic)\nevents = [("key-7", "CreateUser"), ("key-7", "AttachAdminPolicy"),\n          ("sara", "ListBuckets"), ("key-7", "OpenSecurityGroup")]\nsensitive = {"CreateUser", "AttachAdminPolicy", "OpenSecurityGroup"}\nfor actor, action in events:\n    if action in sensitive:\n        print(actor, "SENSITIVE", action)',
+            '# محور سجل تدقيق: إجراءات حساسة بفاعل (اصطناعي)\nevents = [("key-7", "CreateUser"), ("key-7", "AttachAdminPolicy"),\n          ("sara", "ListBuckets"), ("key-7", "OpenSecurityGroup")]\nsensitive = {"CreateUser", "AttachAdminPolicy", "OpenSecurityGroup"}\nfor actor, action in events:\n    if action in sensitive:\n        print(actor, "SENSITIVE", action)',
           explanation: {
             ar: "محور إجراءات حساسة في سجل التدقيق يكشف انفجار الصلاحيات.",
             en: "Sensitive-action pivot in the audit log reveals permission explosion.",
@@ -1113,7 +1113,7 @@ export const socUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# SaaS linked-app review (synthetic)\napps = [("notes-helper", "mail.read"), ("unknown-sync", "mail.read files.all"),\n        ("calendar-tool", "calendar.read")]\nfor name, scope in apps:\n    flag = "REVIEW" if "all" in scope or "unknown" in name else "ok"\n    print(f"{name:16s} {scope:22s} {flag}")',
+            '# مراجعة تطبيق SaaS مرتبط (اصطناعي)\napps = [("notes-helper", "mail.read"), ("unknown-sync", "mail.read files.all"),\n        ("calendar-tool", "calendar.read")]\nfor name, scope in apps:\n    flag = "REVIEW" if "all" in scope or "unknown" in name else "ok"\n    print(f"{name:16s} {scope:22s} {flag}")',
           explanation: {
             ar: "مراجعة تطبيقات مرتبطة بصلاحيات واسعة تكشف ثباتًا صامتًا.",
             en: "Reviewing widely-permissioned linked apps reveals silent persistence.",
@@ -1286,7 +1286,7 @@ export const socUnit2Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Key age and privilege blast radius (synthetic)\nkeys = [("deploy-key", 180, "admin"), ("report-key", 7, "read-only"),\n        ("backup-key", 90, "storage-write")]\nfor name, age_days, scope in keys:\n    risk = "HIGH" if age_days > 90 and scope == "admin" else "review"\n    print(f"{name:12s} age={age_days}d scope={scope:14s} {risk}")',
+    code: '# عمر مفتاح ونصف قطر انفجار امتياز (اصطناعي)\nkeys = [("deploy-key", 180, "admin"), ("report-key", 7, "read-only"),\n        ("backup-key", 90, "storage-write")]\nfor name, age_days, scope in keys:\n    risk = "HIGH" if age_days > 90 and scope == "admin" else "review"\n    print(f"{name:12s} age={age_days}d scope={scope:14s} {risk}")',
     quiz: [
       {
         questionAr:

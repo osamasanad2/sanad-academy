@@ -68,7 +68,7 @@ export const socUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Classify raw events: event -> alert (synthetic data)\nevents = [\n    {"user": "sara", "action": "login_ok", "fails_before": 0},\n    {"user": "omar", "action": "login_ok", "fails_before": 5},\n    {"user": "sara", "action": "file_read", "fails_before": 0},\n]\nfor e in events:\n    alert = e["action"] == "login_ok" and e["fails_before"] >= 3\n    print(e["user"], "ALERT: investigate" if alert else "event: normal")',
+            '# صنّف أحداثًا خامًا: حدث -> تنبيه (بيانات اصطناعية)\nevents = [\n    {"user": "sara", "action": "login_ok", "fails_before": 0},\n    {"user": "omar", "action": "login_ok", "fails_before": 5},\n    {"user": "sara", "action": "file_read", "fails_before": 0},\n]\nfor e in events:\n    alert = e["action"] == "login_ok" and e["fails_before"] >= 3\n    print(e["user"], "ALERT: investigate" if alert else "event: normal")',
           explanation: {
             ar: "قاعدة كشف بسيطة تحوّل حدثًا واحدًا من ثلاثة إلى تنبيه يستحق التحقيق.",
             en: "A simple detection rule turns one event of three into an alert worth investigating.",
@@ -165,7 +165,7 @@ export const socUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Route alerts to tiers by severity and confidence (synthetic)\nalerts = [("low", 0.9), ("high", 0.4), ("critical", 0.95), ("medium", 0.6)]\nfor severity, confidence in alerts:\n    if severity in ("high", "critical") and confidence >= 0.5:\n        route = "Tier 2 now"\n    elif severity == "low" and confidence >= 0.8:\n        route = "Tier 1 close with note"\n    else:\n        route = "Tier 1 triage"\n    print(severity, confidence, "->", route)',
+            '# وجّه تنبيهات لطبقات بخطورة وثقة (اصطناعي)\nalerts = [("low", 0.9), ("high", 0.4), ("critical", 0.95), ("medium", 0.6)]\nfor severity, confidence in alerts:\n    if severity in ("high", "critical") and confidence >= 0.5:\n        route = "Tier 2 now"\n    elif severity == "low" and confidence >= 0.8:\n        route = "Tier 1 close with note"\n    else:\n        route = "Tier 1 triage"\n    print(severity, confidence, "->", route)',
           explanation: {
             ar: "توجيه التنبيهات بحسب الخطورة والثقة يحمي وقت المحققين الأعمق.",
             en: "Routing alerts by severity and confidence protects deeper investigators' time.",
@@ -202,7 +202,7 @@ export const socUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# MTTD / MTTR from synthetic incident timestamps (minutes)\nincidents = [(40, 25), (120, 60), (15, 10), (300, 90)]\nmttd = sum(d for d, _ in incidents) / len(incidents)\nmttr = sum(c for _, c in incidents) / len(incidents)\nprint(f"MTTD={mttd:.0f} min  MTTR={mttr:.0f} min")',
+            '# MTTD / MTTR من طوابع زمنية حادث اصطناعية (دقائق)\nincidents = [(40, 25), (120, 60), (15, 10), (300, 90)]\nmttd = sum(d for d, _ in incidents) / len(incidents)\nmttr = sum(c for _, c in incidents) / len(incidents)\nprint(f"MTTD={mttd:.0f} min  MTTR={mttr:.0f} min")',
           explanation: {
             ar: "متوسطا زمن الاكتشاف والاحتواء يلخصان فعالية العملية كلها.",
             en: "Mean detection and containment times summarize the whole process.",
@@ -375,7 +375,7 @@ export const socUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Alert funnel: how many events become incidents? (synthetic day)\nevents, alerts, incidents = 2_400_000, 380, 6\nprint(f"alert rate   = {alerts/events:.4%}")\nprint(f"incident rate= {incidents/alerts:.2%} of alerts")',
+    code: '# قمع تنبيه: كم حدثًا يصبح حوادث؟ (يوم اصطناعي)\nevents, alerts, incidents = 2_400_000, 380, 6\nprint(f"alert rate   = {alerts/events:.4%}")\nprint(f"incident rate= {incidents/alerts:.2%} of alerts")',
     quiz: [
       {
         questionAr:
@@ -532,7 +532,7 @@ export const socUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Coverage map sketch: tactic -> detection present? (synthetic)\ncoverage = {"Initial Access": True, "Execution": True, "Persistence": False,\n            "Lateral Movement": False, "Exfiltration": True, "Impact": True}\nblind = [t for t, seen in coverage.items() if not seen]\nprint("blind spots:", ", ".join(blind))',
+            '# رسم خريطة تغطية: تكتيك -> كشف حاضر؟ (اصطناعي)\ncoverage = {"Initial Access": True, "Execution": True, "Persistence": False,\n            "Lateral Movement": False, "Exfiltration": True, "Impact": True}\nblind = [t for t, seen in coverage.items() if not seen]\nprint("blind spots:", ", ".join(blind))',
           explanation: {
             ar: "خريطة تغطية بسيطة تعلن أين نرى وأين نحن عميان.",
             en: "A simple coverage map declares where we see and where we are blind.",
@@ -629,7 +629,7 @@ export const socUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Where was this synthetic attack first breakable?\nstages = ["delivery", "exploitation", "installation", "c2", "impact"]\ncontrols = {"delivery": "mail gateway", "exploitation": "patching",\n            "installation": "endpoint protection", "c2": "DNS monitoring",\n            "impact": "isolated backups"}\nfor stage in stages:\n    print(stage, "-> break with", controls[stage])',
+            '# أين كان هذا هجوم اصطناعي قابل كسر أولًا؟\nstages = ["delivery", "exploitation", "installation", "c2", "impact"]\ncontrols = {"delivery": "mail gateway", "exploitation": "patching",\n            "installation": "endpoint protection", "c2": "DNS monitoring",\n            "impact": "isolated backups"}\nfor stage in stages:\n    print(stage, "-> break with", controls[stage])',
           explanation: {
             ar: "كل مرحلة تقابلها طبقة دفاع تكسر السلسلة.",
             en: "Each stage maps to a defensive layer breaking the chain.",
@@ -666,7 +666,7 @@ export const socUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Prioritize coverage gaps: risk score vs cost (synthetic)\ngaps = [("persistence via new accounts", 5, 2), ("rare firmware technique", 2, 5),\n        ("lateral movement auth logs", 5, 3)]\nfor name, risk, cost in sorted(gaps, key=lambda g: -(g[1] / g[2])):\n    print(f"{name:34s} value={risk/cost:.1f}")',
+            '# أولوية فجوات تغطية: درجة خطر مقابل كلفة (اصطناعي)\ngaps = [("persistence via new accounts", 5, 2), ("rare firmware technique", 2, 5),\n        ("lateral movement auth logs", 5, 3)]\nfor name, risk, cost in sorted(gaps, key=lambda g: -(g[1] / g[2])):\n    print(f"{name:34s} value={risk/cost:.1f}")',
           explanation: {
             ar: "ترتيب الفجوات بقيمة الخطر مقابل كلفة السد.",
             en: "Ranking gaps by risk value against closing cost.",
@@ -836,7 +836,7 @@ export const socUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Tactic order story: what must precede lateral movement?\nstory = ["Initial Access", "Execution", "Persistence",\n         "Credential Access", "Lateral Movement", "Exfiltration"]\nfor i, tactic in enumerate(story, 1):\n    print(i, tactic)',
+    code: '# قصة ترتيب تكتيك: ما يجب يسبق حركة جانبية؟\nstory = ["Initial Access", "Execution", "Persistence",\n         "Credential Access", "Lateral Movement", "Exfiltration"]\nfor i, tactic in enumerate(story, 1):\n    print(i, tactic)',
     quiz: [
       {
         questionAr: "في ATT&CK، «التصيد» مثال على ماذا؟",
@@ -989,7 +989,7 @@ export const socUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Log source inventory health check (synthetic)\nsources = {"identity": 12, "endpoint": 45, "dns": 0, "mail": 8, "cloud": 3}\nfor name, minutes_since_last in sources.items():\n    status = "SILENT - investigate" if minutes_since_last > 30 else "ok"\n    print(f"{name:10s} last event {minutes_since_last:3d} min ago -> {status}")',
+            '# فحص صحة جرد مصدر سجل (اصطناعي)\nsources = {"identity": 12, "endpoint": 45, "dns": 0, "mail": 8, "cloud": 3}\nfor name, minutes_since_last in sources.items():\n    status = "SILENT - investigate" if minutes_since_last > 30 else "ok"\n    print(f"{name:10s} last event {minutes_since_last:3d} min ago -> {status}")',
           explanation: {
             ar: "مراقبة صحة المصادر تكشف العمى الصامت قبل الحادثة.",
             en: "Source health monitoring reveals silent blindness before an incident.",
@@ -1086,7 +1086,7 @@ export const socUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Detect clock skew between sources (synthetic, seconds)\nskew = {"identity": 2, "endpoint-441": 612, "dns": 1, "cloud": 0}\nfor host, seconds in skew.items():\n    flag = "SKEWED - fix NTP" if abs(seconds) > 60 else "ok"\n    print(f"{host:14s} skew={seconds:4d}s {flag}")',
+            '# اكشف انحراف ساعة بين مصادر (اصطناعي، ثوانٍ)\nskew = {"identity": 2, "endpoint-441": 612, "dns": 1, "cloud": 0}\nfor host, seconds in skew.items():\n    flag = "SKEWED - fix NTP" if abs(seconds) > 60 else "ok"\n    print(f"{host:14s} skew={seconds:4d}s {flag}")',
           explanation: {
             ar: "انحراف ساعة واحد يفسد الخط الزمني كله إن لم يُكشف.",
             en: "One skewed clock corrupts the whole timeline if undetected.",
@@ -1123,7 +1123,7 @@ export const socUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Rank sources by investigative value per GB/day (synthetic)\nsources = [("identity", 9, 2), ("full packets", 6, 400), ("dns metadata", 8, 5),\n           ("endpoint", 9, 30), ("mail gateway", 8, 3)]\nfor name, value, gb in sorted(sources, key=lambda s: -(s[1] / s[2])):\n    print(f"{name:14s} value/GB={value/gb:.2f}")',
+            '# رتّب مصادر بقيمة تحقيقية لكل GB/يوم (اصطناعي)\nsources = [("identity", 9, 2), ("full packets", 6, 400), ("dns metadata", 8, 5),\n           ("endpoint", 9, 30), ("mail gateway", 8, 3)]\nfor name, value, gb in sorted(sources, key=lambda s: -(s[1] / s[2])):\n    print(f"{name:14s} value/GB={value/gb:.2f}")',
           explanation: {
             ar: "القيمة التحقيقية لكل غيغابايت ترشد أولويات الجمع.",
             en: "Investigative value per gigabyte guides collection priorities.",
@@ -1293,7 +1293,7 @@ export const socUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Which sources answer "who, what, where" for an incident?\nquestions = {"who logged in": "identity", "what ran": "endpoint",\n             "where sent": "dns/proxy", "who changed cloud": "cloud audit"}\nfor q, source in questions.items():\n    print(f"{q:18s} -> {source}")',
+    code: '# أي مصادر تجيب "من وماذا وأين" لحادث؟\nquestions = {"who logged in": "identity", "what ran": "endpoint",\n             "where sent": "dns/proxy", "who changed cloud": "cloud audit"}\nfor q, source in questions.items():\n    print(f"{q:18s} -> {source}")',
     quiz: [
       {
         questionAr:
@@ -1441,7 +1441,7 @@ export const socUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Normalize vendor fields into one schema (synthetic)\nraw = [{"user_name": "sara", "src_ip": "10.0.0.5"},\n       {"actor": "omar", "sourceAddress": "10.0.0.9"}]\ndef normalize(e):\n    return {"user": e.get("user_name") or e.get("actor"),\n            "src": e.get("src_ip") or e.get("sourceAddress")}\nfor event in raw:\n    print(normalize(event))',
+            '# طبّع حقول بائع لمخطط واحد (اصطناعي)\nraw = [{"user_name": "sara", "src_ip": "10.0.0.5"},\n       {"actor": "omar", "sourceAddress": "10.0.0.9"}]\ndef normalize(e):\n    return {"user": e.get("user_name") or e.get("actor"),\n            "src": e.get("src_ip") or e.get("sourceAddress")}\nfor event in raw:\n    print(normalize(event))',
           explanation: {
             ar: "ترجمة حقول منتجين مختلفين إلى مخطط موحد واحد.",
             en: "Translating two vendors' fields into one unified schema.",
@@ -1538,7 +1538,7 @@ export const socUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Correlate weak signals for one account within an hour (synthetic)\nsignals = [("sara", "login_fail x5"), ("sara", "odd process"),\n           ("sara", "new DNS"), ("omar", "login_ok")]\nfrom collections import Counter\ncounts = Counter(user for user, _ in signals)\nfor user, n in counts.items():\n    print(user, n, "signals", "-> ALERT" if n >= 3 else "")',
+            '# اربط إشارات ضعيفة لحساب واحد خلال ساعة (اصطناعي)\nsignals = [("sara", "login_fail x5"), ("sara", "odd process"),\n           ("sara", "new DNS"), ("omar", "login_ok")]\nfrom collections import Counter\ncounts = Counter(user for user, _ in signals)\nfor user, n in counts.items():\n    print(user, n, "signals", "-> ALERT" if n >= 3 else "")',
           explanation: {
             ar: "ثلاث إشارات ضعيفة لحساب واحد تصنع تنبيهًا قويًا.",
             en: "Three weak signals for one account make a strong alert.",
@@ -1575,7 +1575,7 @@ export const socUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Pipeline health: latency and field completeness (synthetic)\nsources = {"identity": (45, 0.99), "endpoint": (900, 0.72), "dns": (30, 1.0)}\nfor name, (latency_s, complete) in sources.items():\n    ok = latency_s < 300 and complete > 0.95\n    print(f"{name:10s} latency={latency_s}s complete={complete:.0%} {\'ok\' if ok else \'FIX\'}")',
+            '# صحة خط: كمون واكتمال حقل (اصطناعي)\nsources = {"identity": (45, 0.99), "endpoint": (900, 0.72), "dns": (30, 1.0)}\nfor name, (latency_s, complete) in sources.items():\n    ok = latency_s < 300 and complete > 0.95\n    print(f"{name:10s} latency={latency_s}s complete={complete:.0%} {\'ok\' if ok else \'FIX\'}")',
           explanation: {
             ar: "مقياسا التأخر واكتمال الحقول يكشفان أعطال الأنابيب مبكرًا.",
             en: "Latency and completeness metrics reveal pipeline faults early.",
@@ -1745,7 +1745,7 @@ export const socUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# SIEM pipeline stages with synthetic volumes (events/sec)\nstages = [("collect", 5200), ("parse", 5150), ("normalize", 5140),\n          ("correlate", 5140), ("alerts out", 3)]\nfor name, rate in stages:\n    print(f"{name:12s} {rate} ev/s")',
+    code: '# مراحل خط SIEM بأحجام اصطناعية (أحداث/ثانية)\nstages = [("collect", 5200), ("parse", 5150), ("normalize", 5140),\n          ("correlate", 5140), ("alerts out", 3)]\nfor name, rate in stages:\n    print(f"{name:12s} {rate} ev/s")',
     quiz: [
       {
         questionAr: "ما وظيفة التطبيع (Normalization) الأساسية؟",
