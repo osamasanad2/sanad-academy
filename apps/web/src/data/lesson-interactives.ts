@@ -1,4 +1,13 @@
 import type { LocalizedText } from "@/data/course-types";
+import {
+  boxModel,
+  domTree,
+  eventLoop,
+  flexGrid,
+  promises,
+  tsNarrowing,
+  tsTypes,
+} from "@/data/lesson-interactives-web1";
 import { firstLessonInteractives } from "@/data/lesson-interactives-first-lessons";
 import { legacyLessonInteractives } from "@/data/lesson-interactives-legacy";
 
@@ -4224,6 +4233,15 @@ export const lessonInteractives: Record<string, LessonInteractive> = {
   "networking-fundamentals/networking-mental-model": packetJourney,
   "linux/filesystem-hierarchy": fhs,
   "linux/text-processing-pipes": pipes,
+  "html/basic-html-syntax": domTree,
+  "javascript/dom-architecture-traversal": domTree,
+  "css/box-model": boxModel,
+  "css/flexbox-grid": flexGrid,
+  "javascript/event-loop-microtasks": eventLoop,
+  "javascript/promises-internals": promises,
+  "javascript/async-await-concurrency": promises,
+  "typescript/typescript-primitives-inference": tsTypes,
+  "typescript/typescript-unions-narrowing": tsNarrowing,
   "ccna/ccna-roadmap-components-topologies":
     ccnaCcnaRoadmapComponentsTopologies,
   "ccna/osi-tcpip-encapsulation-transport": ccnaOsiTcpipEncapsulationTransport,
