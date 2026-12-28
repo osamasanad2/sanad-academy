@@ -79,6 +79,9 @@ import { cybersecurityUnit3Lessons } from "@/data/courses/cybersecurity-foundati
 import { sqlUnit1Lessons } from "@/data/courses/sql/unit-1-querying-foundations";
 import { sqlUnit2Lessons } from "@/data/courses/sql/unit-2-advanced-querying";
 import { sqlUnit3Lessons } from "@/data/courses/sql/unit-3-design-operations";
+import { webSecurityUnit1Lessons } from "@/data/courses/web-security/unit-1-foundations-injection";
+import { webSecurityUnit2Lessons } from "@/data/courses/web-security/unit-2-identity-browser-server";
+import { webSecurityUnit3Lessons } from "@/data/courses/web-security/unit-3-secure-sdlc-capstone";
 
 export type { Course, CourseLesson };
 
@@ -1009,5 +1012,46 @@ export const courseCatalog: Course[] = [
       "Production store capstone, injection security, certificate",
     ],
     lessons: [...sqlUnit1Lessons, ...sqlUnit2Lessons, ...sqlUnit3Lessons],
+  },
+  {
+    slug: "web-security",
+    code: "AppSec",
+    playgroundMode: "readonly",
+    languageLabel: "Web Security / JavaScript & Python",
+    titleAr:
+      "أمن تطبيقات الويب (Web Application Security): من OWASP Top 10 إلى تدقيق تطبيق آمن",
+    titleEn:
+      "Web Application Security: From the OWASP Top 10 to Auditing a Secure App",
+    descriptionAr:
+      "مسار جامعي متخصص في أمن تطبيقات الويب رابع كورسات مجال الأمن السيبراني والشبكات بعد أساسيات الشبكات وLinux ومدخل إلى الأمن السيبراني، دفاعي أخلاقي بالكامل: عقلية أمن ونمذجة تهديدات وحدود ثقة، خريطة OWASP Top 10، HTTP وكوكيز ونفس أصل وCORS، تحقق مدخلات وترميز مخرجات، وقاية حقن SQL وXSS وCSRF وخطف نقر، ثم مصادقة وكلمات مرور وMFA ومفاتيح مرور، جلسات ورموز وJWT وOAuth، تفويض وكسر تحكم وصول وIDOR، ترويسات أمان وCSP وTLS، SSRF وطلبات صادرة، رفع ملفات واجتياز مسارات، أسرار وتشفير وحماية بيانات، وصولًا إلى تصميم آمن ومنطق أعمال وسباقات معاملات، أمن API وGraphQL، تبعيات وسلسلة إمداد وإعدادات، تسجيل ومراقبة واستجابة حوادث، اختبار أمني SAST وDAST وSCA وفازينغ، مختبر آمن معزول وإفصاح مسؤول، ومشروع ختامي تدقيق وتحصين تطبيق كامل بروبرك 100 نقطة، ببوابات وحدات 60% وشهادة.",
+    descriptionEn:
+      "A university-level specialized web application security track, fourth in the cybersecurity and networking domain after Networking Fundamentals, Linux, and Introduction to Cybersecurity, fully defensive and ethical: security mindset, threat modeling, and trust boundaries; the OWASP Top 10 map; HTTP, cookies, same-origin policy, and CORS; input validation and output encoding; SQL injection, XSS, CSRF, and clickjacking prevention; then authentication, passwords, MFA, and passkeys; sessions, tokens, JWT, and OAuth; authorization, broken access control, and IDOR; security headers, CSP, and TLS; SSRF and outbound requests; file upload and path traversal; secrets, cryptography, and data protection; through secure design, business logic, and transaction races; API and GraphQL security; dependencies, supply chain, and configuration; logging, monitoring, and incident response; SAST, DAST, SCA, and fuzzing security testing; a safe isolated lab and responsible disclosure; and a capstone auditing and hardening a complete app with a 100-point rubric, with 60% unit gates and a certificate.",
+    levelAr: "متوسط إلى متقدم",
+    levelEn: "Intermediate to advanced",
+    roadmapAr: [
+      "عقلية أمن ونمذجة تهديدات وخريطة OWASP Top 10",
+      "HTTP وكوكيز وCORS وتحقق مدخلات وترميز مخرجات",
+      "وقاية حقن SQL وXSS وCSRF وخطف نقر",
+      "مصادقة وMFA وجلسات وJWT وOAuth وتفويض IDOR",
+      "ترويسات وCSP وTLS وSSRF ورفع ملفات وأسرار وتشفير",
+      "تصميم آمن ومنطق أعمال وأمن API وسلسلة إمداد",
+      "تسجيل ومراقبة واستجابة واختبار أمني ومختبر آمن",
+      "مشروع ختامي تدقيق تطبيق بروبرك 100 نقطة وشهادة",
+    ],
+    roadmapEn: [
+      "Security mindset, threat modeling, and the OWASP Top 10 map",
+      "HTTP, cookies, CORS, input validation, and output encoding",
+      "SQL injection, XSS, CSRF, and clickjacking prevention",
+      "Authentication, MFA, sessions, JWT, OAuth, and IDOR authorization",
+      "Headers, CSP, TLS, SSRF, file upload, secrets, and cryptography",
+      "Secure design, business logic, API security, and supply chain",
+      "Logging, monitoring, response, security testing, and a safe lab",
+      "Capstone app audit with a 100-point rubric and certificate",
+    ],
+    lessons: [
+      ...webSecurityUnit1Lessons,
+      ...webSecurityUnit2Lessons,
+      ...webSecurityUnit3Lessons,
+    ],
   },
 ];

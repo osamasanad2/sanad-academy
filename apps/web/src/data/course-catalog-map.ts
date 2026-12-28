@@ -471,9 +471,12 @@ export const courseCatalogMap: CourseDomain[] = [
       {
         slug: "web-security",
         code: "AppSec",
-        titleAr: "أمن تطبيقات الويب",
-        titleEn: "Web application security",
-        status: "planned",
+        titleAr:
+          "أمن تطبيقات الويب (Web Application Security): من OWASP Top 10 إلى تدقيق تطبيق آمن",
+        titleEn:
+          "Web application security: from the OWASP Top 10 to auditing a secure app",
+        status: "available",
+        href: "/courses/web-security",
       },
       {
         slug: "ethical-security-labs",

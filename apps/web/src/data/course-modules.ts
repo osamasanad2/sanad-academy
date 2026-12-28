@@ -85,6 +85,9 @@ import { cybersecurityUnit3Lessons } from "@/data/courses/cybersecurity-foundati
 import { sqlUnit1Lessons } from "@/data/courses/sql/unit-1-querying-foundations";
 import { sqlUnit2Lessons } from "@/data/courses/sql/unit-2-advanced-querying";
 import { sqlUnit3Lessons } from "@/data/courses/sql/unit-3-design-operations";
+import { webSecurityUnit1Lessons } from "@/data/courses/web-security/unit-1-foundations-injection";
+import { webSecurityUnit2Lessons } from "@/data/courses/web-security/unit-2-identity-browser-server";
+import { webSecurityUnit3Lessons } from "@/data/courses/web-security/unit-3-secure-sdlc-capstone";
 
 /** Minimum percentage required to pass any module exam or final course exam. */
 export const PASS_SCORE_THRESHOLD = 60;
@@ -1108,6 +1111,46 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "DDL types, integrity constraints, composite keys, delete behavior, and safe migrations; guarded DML insert, update, delete, UPSERT, and RETURNING; normalization 1NF to 3NF and schema design from requirements; indexes, EXPLAIN plans, and index-killing patterns; ACID transactions, isolation levels, deadlocks, and retry; and a production store capstone with bound-parameter injection security, least privilege, tested backup, 100-point rubric, and certificate.",
       lessonSlugs: sqlUnit3Lessons.map((l) => l.slug),
+    },
+  ],  "web-security": [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "الأساسيات والحقن (Foundations & Injection): تهديدات وOWASP وكوكيز وتحقق وSQLi وXSS وCSRF",
+      titleEn:
+        "Foundations & Injection: Threats, OWASP, Cookies, Validation, SQLi, XSS & CSRF",
+      descriptionAr:
+        "عقلية أمن ويب ونمذجة تهديدات وحدود ثقة وSTRIDE، خريطة OWASP Top 10 وASVS وCheat Sheets، HTTP وكوكيز وسياسة نفس الأصل وCORS آمن، تحقق مدخلات بقوائم سماح وترميز مخرجات بحسب السياق، وقاية حقن SQL باستعلامات مُعامَلة وأقل امتياز، وقاية XSS بترميز وتعقيم وCSP، ووقاية CSRF وخطف نقر برموز وSameSite وفحص أصل وframe-ancestors.",
+      descriptionEn:
+        "Web security mindset, threat modeling, trust boundaries, and STRIDE; the OWASP Top 10 map with ASVS and Cheat Sheets; HTTP, cookies, same-origin policy, and safe CORS; input validation with allowlists and contextual output encoding; SQL injection prevention with parameterized queries and least privilege; XSS prevention with encoding, sanitization, and CSP; and CSRF and clickjacking prevention with tokens, SameSite, Origin checks, and frame-ancestors.",
+      lessonSlugs: webSecurityUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "الهوية والمتصفح والخادم (Identity, Browser & Server): مصادقة وجلسات وتفويض وترويسات وSSRF ورفع وأسرار",
+      titleEn:
+        "Identity, Browser & Server: Authentication, Sessions, Authorization, Headers, SSRF, Upload & Secrets",
+      descriptionAr:
+        "مصادقة وكلمات مرور وArgon2id وحد معدل وMFA ومفاتيح مرور واستعادة آمنة، جلسات ورموز وJWT وOAuth وOIDC بدورة حياة وإلغاء، تفويض وكسر تحكم وصول وIDOR وRBAC وABAC واختبارات حسابين، ترويسات أمان وCSP وHSTS وTLS، SSRF وقوائم سماح وعزل شبكي وبيانات وصفية، رفع ملفات واجتياز مسارات وتخزين معزول، وأسرار وتشفير وحماية بيانات وسجلات نظيفة.",
+      descriptionEn:
+        "Authentication, passwords, Argon2id, rate limiting, MFA, passkeys, and secure recovery; sessions, tokens, JWT, OAuth, and OIDC with lifecycle and revocation; authorization, broken access control, IDOR, RBAC, ABAC, and two-account tests; security headers, CSP, HSTS, and TLS; SSRF with allowlists, network isolation, and metadata protection; file upload, path traversal, and isolated storage; and secrets, cryptography, data protection, and clean logs.",
+      lessonSlugs: webSecurityUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "دورة تطوير آمنة وختامي (Secure SDLC & Capstone): تصميم وAPI وسلسلة إمداد وكشف واختبار ومختبر وتدقيق",
+      titleEn:
+        "Secure SDLC & Capstone: Design, API, Supply Chain, Detection, Testing, Lab & Audit",
+      descriptionAr:
+        "تصميم آمن ومنطق أعمال وحالات إساءة وسباقات معاملات وIdempotency وحدود معدل، أمن API وGraphQL بتفويض كائن وحدود وعقود، تبعيات وسلسلة إمداد وSBOM وSCA وبناء موثوق وإعدادات مقواة، تسجيل ومراقبة وكشف واستجابة حوادث ببلاي بوك، اختبار أمني SAST وDAST وSCA وفازينغ واختبار اختراق مصرح، مختبر آمن معزول وإفصاح مسؤول، ومشروع ختامي تدقيق وتحصين تطبيق كامل بروبرك 100 نقطة وشهادة.",
+      descriptionEn:
+        "Secure design, business logic, abuse cases, transaction races, idempotency, and rate limits; API and GraphQL security with object authorization, limits, and contracts; dependencies, supply chain, SBOM, SCA, trusted builds, and hardened configuration; logging, monitoring, detection, and incident response with playbooks; SAST, DAST, SCA, fuzzing, and authorized penetration testing; a safe isolated lab and responsible disclosure; and a capstone auditing and hardening a complete app with a 100-point rubric and certificate.",
+      lessonSlugs: webSecurityUnit3Lessons.map((l) => l.slug),
     },
   ],
 };
