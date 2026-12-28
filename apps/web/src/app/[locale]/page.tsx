@@ -46,7 +46,13 @@ const PATHS = [
   {
     titleKey: "pathThreeTitle",
     descriptionKey: "pathThreeDescription",
-    steps: ["computer-science-foundations", "python", "git-github", "sql"],
+    steps: [
+      "computer-science-foundations",
+      "computational-thinking",
+      "python",
+      "git-github",
+      "sql",
+    ],
   },
   {
     titleKey: "pathFourTitle",
