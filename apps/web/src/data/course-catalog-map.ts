@@ -262,6 +262,14 @@ export const courseCatalogMap: CourseDomain[] = [
         status: "available",
         href: "/courses/php",
       },
+      {
+        slug: "dart",
+        code: "Dart",
+        titleAr: "لغة Dart من الصفر (Dart from Zero)",
+        titleEn: "Dart from Zero",
+        status: "available",
+        href: "/courses/dart",
+      },
     ],
   },
   {

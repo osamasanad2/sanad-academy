@@ -35,6 +35,7 @@
     "nodejsCourseDescription": "أنظمة خلفية بـNode.js: APIs وقواعد بيانات وأمان واختبار ونشر.",
     "djangoCourseDescription": "أنظمة خلفية بـDjango وDjango Ninja: مصادقة وأمان وواجهات API ونشر.",
     "restOpenapiCourseDescription": "تصميم واجهات REST وعقود OpenAPI 3.1 وأمان الواجهات الإنتاجية.",
+    "dartCourseDescription": "لغة Dart من الصفر قبل Flutter: أمان null ودوال ومجموعات وOOP وasync وJSON واختبار ومشروع ختامي.",
     "flutterCourseDescription": "تطبيقات هاتف بـFlutter وDart: حالة وبيانات واختبارات ونشر على المتاجر.",
     "reactNativeCourseDescription": "تطبيقات هاتف بـReact Native وExpo: حالة وبيانات وأداء ونشر على المتاجر.",
     "gitGithubCourseDescription": "التحكم بالإصدارات والعمل الجماعي: تفرع وطلبات سحب وCI وأمن ومشروع فريق.",

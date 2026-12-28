@@ -246,6 +246,9 @@ import { archUnit3Lessons as swArchUnit3Lessons } from "@/data/courses/software-
 import { systemDesignUnit1Lessons } from "@/data/courses/system-design/unit-1-foundations-scaling";
 import { systemDesignUnit2Lessons } from "@/data/courses/system-design/unit-2-distributed-core";
 import { systemDesignUnit3Lessons } from "@/data/courses/system-design/unit-3-design-practice-capstone";
+import { dartUnit1Lessons } from "@/data/courses/dart/unit-1-foundations";
+import { dartUnit2Lessons } from "@/data/courses/dart/unit-2-oop-modern-dart";
+import { dartUnit3Lessons } from "@/data/courses/dart/unit-3-production-flutter-bridge";
 
 export type { Course, CourseLesson };
 
@@ -2155,7 +2158,8 @@ export const courseCatalog: Course[] = [
     descriptionEn:
       "A specialized MLOps track in the AI and machine learning domain starting from zero: what a model and deployment are in plain words, Python, Git, and Docker tools, a first served model with scikit-learn and FastAPI, data contracts, validation, and leakage, DVC data versioning and feature stores, repeatable training pipelines, MLflow experiment tracking and a governed model registry with rollback, container packaging, online, batch, and streaming serving and Kubernetes scaling, CI/CD/CT with quality gates, behavior and slice testing, shadow, canary, and A/B deployment, then four-layer monitoring, drift and feedback loops, scheduled retraining, security, privacy, and supply chain, governance, model cards, and fairness, cost, reliability, and incident runbooks, and a complete production-system capstone with a 100-point rubric, an interactive simulation in every lesson, 60% unit gates, and a certificate.",
     levelAr: "مبتدئ من الصفر إلى متقدم · Python أساسية تشرح عند الحاجة",
-    levelEn: "Beginner from zero to advanced · basic Python explained as needed",
+    levelEn:
+      "Beginner from zero to advanced · basic Python explained as needed",
     roadmapAr: [
       "ما النموذج والنشر وأدوات Python وGit وDocker من الصفر",
       "أول نموذج مخدوم وعقود بيانات وإصدار DVC ومخزن ميزات",
@@ -2176,11 +2180,7 @@ export const courseCatalog: Course[] = [
       "Security, privacy, governance, model cards, fairness",
       "Cost, reliability, production capstone rubric 100, certificate",
     ],
-    lessons: [
-      ...mlopsUnit1Lessons,
-      ...mlopsUnit2Lessons,
-      ...mlopsUnit3Lessons,
-    ],
+    lessons: [...mlopsUnit1Lessons, ...mlopsUnit2Lessons, ...mlopsUnit3Lessons],
   },
   {
     slug: "cloud-fundamentals",
@@ -3226,7 +3226,11 @@ export const courseCatalog: Course[] = [
       "Reliability, security, observability, deployment, cloud, CI/CD",
       "ADR, C4, review, strangling, commerce capstone rubric 100, certificate",
     ],
-    lessons: [...swArchUnit1Lessons, ...swArchUnit2Lessons, ...swArchUnit3Lessons],
+    lessons: [
+      ...swArchUnit1Lessons,
+      ...swArchUnit2Lessons,
+      ...swArchUnit3Lessons,
+    ],
   },
   {
     slug: "system-design",
@@ -3268,5 +3272,38 @@ export const courseCatalog: Course[] = [
       ...systemDesignUnit2Lessons,
       ...systemDesignUnit3Lessons,
     ],
+  },
+  {
+    slug: "dart",
+    code: "Dart",
+    playgroundMode: "readonly",
+    languageLabel: "Dart 3",
+    titleAr: "لغة Dart من الصفر (Dart from Zero)",
+    titleEn: "Dart from Zero",
+    descriptionAr:
+      "كورس مستقل كامل في لغة Dart 3 من الصفر قبل Flutter: لماذا Dart ومتى تُستخدم وعلاقتها بـFlutter وإعداد DartPad وSDK، متغيرات وأنواع واستنتاج، أمان من null بعمق (late وrequired و! و?. و??)، تحكم وحلقات وتعبير switch، دوال وإغلاقات ومعاملات مسماة واختيارية، مجموعات list وset وmap وعملياتها الوظيفية، برمجة كائنية classes وconstructors ووراثة وabstract وinterfaces وmixins وextensions، enums وrecords وpatterns حديثة، generics، معالجة أخطاء، async وfutures وstreams وawait، ملفات وJSON، حزم pub وإدارة تبعيات، اختبار بـpackage:test، أدوات تحليل وتنسيق، جسر صريح إلى Flutter يفرّق اللغة عن الإطار، ومشروع ختامي وحدة تحكم مدير مهام بسلّم تقييم 100 نقطة، بمحاكاة تفاعلية في الدرس الأول وبوابات وحدات 60% وشهادة.",
+    descriptionEn:
+      "A complete standalone Dart 3 course from zero before Flutter: why Dart, when to use it, its relationship to Flutter, DartPad and SDK setup, variables, types and inference, deep null safety (late, required, !, ?. and ??), control flow, loops and switch expressions, functions, closures and named/optional parameters, list/set/map collections and functional operations, OOP with classes, constructors, inheritance, abstract classes, interfaces, mixins and extensions, modern enums, records and patterns, generics, error handling, async, futures, streams and await, files and JSON, pub packages and dependency management, testing with package:test, analysis and formatting tools, an explicit bridge to Flutter separating language from framework, and a console task-manager capstone with a 100-point rubric, with a first-lesson interactive simulation, 60% unit gates and a certificate.",
+    levelAr: "من الصفر إلى متقدم · قبل Flutter",
+    levelEn: "Zero to advanced · before Flutter",
+    roadmapAr: [
+      "لماذا Dart وإعداد DartPad ومتغيرات وأنواع واستنتاج",
+      "أمان null بعمق وتحكم وحلقات ودوال وإغلاقات ومعاملات",
+      "مجموعات list وset وmap وعمليات وظيفية",
+      "OOP: classes ووراثة وinterfaces وmixins وextensions",
+      "enums وrecords وpatterns وgenerics وأخطاء وasync",
+      "streams وملفات JSON وحزم pub واختبار وتحليل وتنسيق",
+      "جسر Flutter ومشروع وحدة تحكم ختامي بسلّم 100",
+    ],
+    roadmapEn: [
+      "Why Dart, DartPad setup, variables, types, inference",
+      "Deep null safety, control flow, loops, functions, closures",
+      "list/set/map collections and functional operations",
+      "OOP: classes, inheritance, interfaces, mixins, extensions",
+      "Enums, records, patterns, generics, errors, async",
+      "Streams, files/JSON, pub packages, testing, analysis tools",
+      "Flutter bridge and console capstone with 100-point rubric",
+    ],
+    lessons: [...dartUnit1Lessons, ...dartUnit2Lessons, ...dartUnit3Lessons],
   },
 ];

@@ -252,6 +252,9 @@ import { archUnit3Lessons as swArchUnit3Lessons } from "@/data/courses/software-
 import { systemDesignUnit1Lessons } from "@/data/courses/system-design/unit-1-foundations-scaling";
 import { systemDesignUnit2Lessons } from "@/data/courses/system-design/unit-2-distributed-core";
 import { systemDesignUnit3Lessons } from "@/data/courses/system-design/unit-3-design-practice-capstone";
+import { dartUnit1Lessons } from "@/data/courses/dart/unit-1-foundations";
+import { dartUnit2Lessons } from "@/data/courses/dart/unit-2-oop-modern-dart";
+import { dartUnit3Lessons } from "@/data/courses/dart/unit-3-production-flutter-bridge";
 
 /** Minimum percentage required to pass any module exam or final course exam. */
 export const PASS_SCORE_THRESHOLD = 60;
@@ -2892,7 +2895,7 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       lessonSlugs: iosUnit3Lessons.map((l) => l.slug),
     },
   ],
-  "compilers": [
+  compilers: [
     {
       id: "module-1",
       order: 1,
@@ -3546,6 +3549,47 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Complete design method on a URL shortener with estimation, base-62 keys, and 301/302 redirects; instant chat with persistent connections, sequence ordering, reliable delivery, and presence; hybrid social feed with follow graph, relevance ranking, and spam defense; e-commerce and payments with atomic stock reservation, payment gateway, idempotency keys, and ledger; video streaming and file sharing with chunked upload, parallel processing, adaptive chunks, and permissions; layered security, cost per thousand users, justified trade-offs, and interview method; and a capstone designing a complete Arabic learning platform with design document, architecture diagram, 100-point rubric, defense, and certificate.",
       lessonSlugs: systemDesignUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  dart: [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "الأساسيات (Foundations): لماذا Dart ومتغيرات وأمان null وتحكم ودوال ومجموعات",
+      titleEn:
+        "Foundations: Why Dart, Variables, Null Safety, Control Flow, Functions & Collections",
+      descriptionAr:
+        "لماذا Dart ومتى وعلاقتها بـFlutter وإعداد DartPad وSDK وأول برنامج، متغيرات وأنواع واستنتاج وfinal وconst، أمان من null بعمق late وrequired و! و?. و??، تحكم وحلقات وتعبير switch، دوال وإغلاقات ومعاملات مسماة واختيارية، مجموعات list وset وmap وانتشار وcollection-if/for، وعمليات وظيفية map وwhere وfold وsort. محاكاة تفاعلية في الدرس الأول وبوابة وحدة 60%.",
+      descriptionEn:
+        "Why Dart, when to use it, its Flutter relationship, DartPad/SDK setup and a first program; variables, types, inference, final and const; deep null safety with late, required, !, ?. and ??; control flow, loops and switch expressions; functions, closures and named/optional parameters; list/set/map collections with spread and collection-if/for; and functional map/where/fold/sort operations. First-lesson interactive simulation and a 60% unit gate.",
+      lessonSlugs: dartUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "الكائنية وDart الحديثة (OOP & Modern Dart): classes ووراثة وmixins وpatterns وgenerics وasync",
+      titleEn:
+        "OOP & Modern Dart: Classes, Inheritance, Mixins, Patterns, Generics & Async",
+      descriptionAr:
+        "classes وconstructors بأنواعها وfactory وconst وخصوصية، وراثة وabstract وinterfaces وتعدد أشكال، mixins وextensions، enums محسّنة وrecords وpatterns وتفكيك، generics وحدودها، معالجة أخطاء try وon وrethrow واستثناءات مخصصة، وasync وfutures وawait وFuture.wait ومهلات. بوابة وحدة 60%.",
+      descriptionEn:
+        "Classes and every constructor kind including factory and const, plus privacy; inheritance, abstract classes, interfaces and polymorphism; mixins and extensions; enhanced enums, records, patterns and destructuring; generics and bounds; error handling with try/on/rethrow and custom exceptions; and async, futures, await, Future.wait and timeouts. 60% unit gate.",
+      lessonSlugs: dartUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "الإنتاج وجسر Flutter (Production & Flutter Bridge): streams وJSON وحزم واختبار ومشروع ختامي",
+      titleEn:
+        "Production & Flutter Bridge: Streams, JSON, Packages, Testing & Capstone",
+      descriptionAr:
+        "streams وStreamController وإلغاء اشتراك وبث متعدد، ملفات وJSON ونماذج fromJson وtoJson آمنة الأنواع، حزم pub وpubspec وإصدارات دلالية وhttp، اختبار package:test ومجموعات وتجهيز، محلل ومنسق وتوثيق dart doc، جسر صريح إلى Flutter يفرّق اللغة عن الإطار وwidgets وStatefulWidget، ومشروع ختامي وحدة تحكم مدير مهام بحفظ JSON واختبارات وسلّم تقييم 100 نقطة وشهادة. بوابة وحدة 60%.",
+      descriptionEn:
+        "Streams, StreamController, subscription cancellation and broadcast; files, JSON and type-safe fromJson/toJson models; pub packages, pubspec, semantic versioning and http; package:test testing with groups and setup; analyzer, formatter and dart doc; an explicit Flutter bridge separating language from framework with widgets and StatefulWidget; and a console task-manager capstone with JSON persistence, tests, a 100-point rubric and a certificate. 60% unit gate.",
+      lessonSlugs: dartUnit3Lessons.map((l) => l.slug),
     },
   ],
 };
