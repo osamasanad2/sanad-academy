@@ -11,7 +11,7 @@ export const tauriUnit3Part1Lessons: CourseLesson[] = [
       "تطبيق يعمل بـ`tauri dev` ليس منتجًا؛ المنتج مثبّت يصل مستخدمًا غريبًا فيعمل. نتعلم قسم `bundle` في الإعداد: أهداف كل منصة (`NSIS/MSI` و`DMG/.app` و`DEB/RPM/AppImage`)، أيقونات وموارد مضمّنة، إصدار وبيانات وصفية، وحقيقة أن البناء لكل منصة يتم على نظامها عادة في مصفوفة `CI`. تغليف منضبط من أول إصدار يمنع مثبّتات مكسورة وترقيات فاشلة تصل مستخدمين حقيقيين.",
     summaryEn:
       "An app running under tauri dev is not a product; a product is an installer reaching a stranger and working. We learn the bundle config section: each platform's targets (NSIS/MSI, DMG/.app, DEB/RPM/AppImage), icons and embedded resources, version and metadata, and the truth that building per platform normally happens on that OS in a CI matrix. Disciplined bundling from the first release prevents broken installers and failed upgrades reaching real users.",
-    duration: "70 دقيقة",
+    duration: "95 دقيقة",
     source: "https://v2.tauri.app/distribute/",
     prerequisitesAr: [
       "تطبيق وحدة ثانية مدقق يعمل؛ وفهم أن الإنتاج يبدأ من مثبّت لا من أمر تطوير.",
@@ -69,6 +69,7 @@ export const tauriUnit3Part1Lessons: CourseLesson[] = [
           language: "json",
           snippet:
             '{\n  "productName": "Sanad Files",\n  "version": "1.0.0",\n  "identifier": "com.sanad.files",\n  "bundle": {\n    "active": true,\n    "targets": ["nsis", "dmg", "deb", "appimage"],\n    "icon": [\n      "icons/32x32.png", "icons/128x128.png",\n      "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"\n    ],\n    "resources": ["resources/templates/*"],\n    "publisher": "Sanad Academy",\n    "shortDescription": "A narrow-permission file manager"\n  }\n}',
+          expectedOutput: "$ pnpm tauri build\nمخرجات: مثبّت NSIS وDMG وحزمة deb وAppImage\nبأيقونات وموارد templates واسم ناشر Sanad Academy",
           explanation: {
             ar: "أهداف مقصودة وأيقونات وموارد وبيانات ناشر؛ عقد توزيع يُختبر مثبّتًا لا يُفترض.",
             en: "Intended targets, icons, resources, and publisher data; a distribution contract tested as an installer, not assumed.",
@@ -210,6 +211,7 @@ export const tauriUnit3Part1Lessons: CourseLesson[] = [
           language: "rust",
           snippet:
             'use tauri::Manager;\n\n#[tauri::command]\nfn load_template(app: tauri::AppHandle, name: String)\n    -> Result<String, String> {\n    // Resolve via official resource dir, never dev-relative paths.\n    let path = app.path().resource_dir()\n        .map_err(|e| e.to_string())?\n        .join("resources/templates").join(&name);\n    std::fs::read_to_string(path).map_err(|e| e.to_string())\n}',
+          expectedOutput: "load_template('welcome.txt') ← محتوى resources/templates/welcome.txt\nمن مجلد موارد التطبيق المثبّت (لا من مسار تطوير)\nملف غير موجود ← Err برسالة نظام التشغيل",
           explanation: {
             ar: "مسار موارد رسمي يحلّه الإطار لكل منصة؛ يعمل في المثبّت كما في التطوير.",
             en: "An official resource path resolved by the framework per platform; works in the installer as in development.",
@@ -484,7 +486,7 @@ export const tauriUnit3Part1Lessons: CourseLesson[] = [
       "مثبّت غير موقّع يستقبل مستخدمك بتحذيرات مرعبة أو حظر كامل، خاصة على `macOS` حيث التوثيق (`Notarization`) بوابة عملية إلزامية. نتعلم توقيع `Windows` بشهاداته وخياراته الحديثة، وتوقيع `macOS` بهوية مطور وتوثيق آلي، وحماية مفاتيح التوقيع كأخطر أسرار مشروعك، وأتمتة كل ذلك في `CI` بأسرار محمية. التوقيع ليس زخرفة إصدار؛ هو هوية ناشر يثق بها النظام والمستخدم معًا.",
     summaryEn:
       "An unsigned installer greets your user with terrifying warnings or complete blocking, especially on macOS where notarization is a practically mandatory gate. We learn Windows signing with its certificates and modern options, macOS signing with a developer identity and automated notarization, protecting signing keys as your project's most dangerous secrets, and automating it all in CI with protected secrets. Signing is not release decoration; it is a publisher identity the OS and user trust together.",
-    duration: "70 دقيقة",
+    duration: "95 دقيقة",
     source: "https://v2.tauri.app/distribute/sign/",
     prerequisitesAr: [
       "مثبّت منصتك يبنى ويُختبر من الدرس السابق؛ وفهم أن التوقيع خطوة توزيع لا تطوير.",
@@ -542,6 +544,7 @@ export const tauriUnit3Part1Lessons: CourseLesson[] = [
           language: "json",
           snippet:
             '{\n  "bundle": {\n    "windows": {\n      "certificateThumbprint": "YOUR_CERT_THUMBPRINT",\n      "digestAlgorithm": "sha256",\n      "timestampUrl": "http://timestamp.digicert.com"\n    }\n  }\n}\n// Certificate + private key live in the build environment /\n// cloud signing service — NEVER in the repository.',
+          expectedOutput: "مثبّت Windows موقّع بـSHA-256 ومختوم زمنيًا من DigiCert\nخصائص الملف ← تبويب التوقيعات الرقمية يظهر الشهادة",
           explanation: {
             ar: "بصمة شهادة وختم زمني في الإعداد، ومفتاح خاص خارج المستودع دائمًا.",
             en: "Certificate thumbprint and timestamp in config, private key always outside the repo.",
@@ -683,6 +686,7 @@ export const tauriUnit3Part1Lessons: CourseLesson[] = [
           language: "bash",
           snippet:
             "# CI signing discipline:\n# - Secrets only in protected CI secret store, least-privilege access\n# - Sign app + every sidecar binary in the same pipeline\n# - Verify signature after build; fail release if verification fails\n# - Test downloaded installer on clean machine (real user path)\n# - Written revocation/rotation plan before first release",
+          expectedOutput: "خط CI يوقّع التطبيق وكل جانبي، ثم يتحقق من التوقيع\nفشل التحقق ← يفشل الإصدار ولا يُنشر\nوالمثبّت المنزَّل يُختبر على جهاز نظيف",
           explanation: {
             ar: "انضباط توقيع مؤتمت وموثق ومتحقق منه؛ ثقة تُبنى بنظام لا بجهد فردي.",
             en: "Automated, documented, verified signing discipline; trust built by system, not individual effort.",
@@ -956,7 +960,7 @@ export const tauriUnit3Part1Lessons: CourseLesson[] = [
       "إصدار أول بلا طريق تحديث آمن يعني مستخدمين عالقين على أخطاء وثغرات. نبني تحديثات موقعة بإضافة `updater`: مفاتيح توقيع تحديث، ملف `latest.json`، فحص وتثبيت وإعادة تشغيل باحترام، وخط `CI` بمصفوفة أنظمة ثلاثة يبني ويوقّع وينشر من وسم إصدار واحد عبر `tauri-action`. إصدار منضبط قابل للتكرار هو الفرق بين منتج يعيش ومثبّت يُنسى.",
     summaryEn:
       "A first release with no safe update path means users stuck on bugs and vulnerabilities. We build signed updates with the updater plugin: update signing keys, a latest.json file, respectful check/install/relaunch, and a three-OS matrix CI pipeline building, signing, and publishing from one release tag via tauri-action. A disciplined repeatable release is the difference between a living product and a forgotten installer.",
-    duration: "75 دقيقة",
+    duration: "95 دقيقة",
     source: "https://v2.tauri.app/plugin/updater/",
     prerequisitesAr: [
       "مثبّتات موقعة من الدرسين السابقين؛ وفهم أن التحديث قناة ثقة أخطر من التثبيت الأول.",
@@ -1014,6 +1018,7 @@ export const tauriUnit3Part1Lessons: CourseLesson[] = [
           language: "json",
           snippet:
             '{\n  "bundle": { "createUpdaterArtifacts": true },\n  "plugins": {\n    "updater": {\n      "pubkey": "YOUR_UPDATE_PUBLIC_KEY",\n      "endpoints": [\n        "https://github.com/you/your-app/releases/latest/download/latest.json"\n      ]\n    }\n  }\n}\n// Private key: TAURI_SIGNING_PRIVATE_KEY in protected CI secrets only.',
+          expectedOutput: "عند إصدار أحدث: التطبيق يكتشف latest.json ويعرض التحديث\nولا يُثبَّت تحديث توقيعه لا يطابق المفتاح العام",
           explanation: {
             ar: "مفتاح عام ونقطة نهاية ومصنوعات تحديث؛ خاص التوقيع سر بناء محمي دائمًا.",
             en: "Public key, endpoint, and update artifacts; the signing private key always a protected build secret.",
@@ -1087,6 +1092,7 @@ export const tauriUnit3Part1Lessons: CourseLesson[] = [
           language: "yaml",
           snippet:
             '# .github/workflows/release.yml (sketch)\nname: Release\non:\n  push:\n    tags: ["v*"]\njobs:\n  build:\n    strategy:\n      matrix:\n        platform: [windows-latest, macos-latest, ubuntu-22.04]\n    runs-on: ${{ matrix.platform }}\n    steps:\n      - uses: actions/checkout@v4\n      - uses: tauri-apps/tauri-action@v0\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}\n        with:\n          tagName: ${{ github.ref_name }}\n          releaseName: "Sanad Files ${{ github.ref_name }}"\n          releaseDraft: true',
+          expectedOutput: "دفع وسم v1.0.0 ← ثلاث وظائف بناء (Windows/macOS/Ubuntu)\nوإصدار GitHub مسودة بمثبّتات الأنظمة الثلاثة للمراجعة قبل النشر",
           explanation: {
             ar: "وسم واحد ومصفوفة أنظمة وإجراء رسمي وأسرار محمية؛ إصدار مسودة يُراجَع قبل نشر.",
             en: "One tag, a system matrix, the official action, and protected secrets; a draft release reviewed before publishing.",

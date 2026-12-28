@@ -9,7 +9,7 @@ export const tsUnit3Part2Lessons: CourseLesson[] = [
       "كتابة اختبارات وحدة وتكامل موثوقة باستخدام Vitest مع التحقق من الأنواع في وقت الترجمة عبر expectTypeOf وتعليق @ts-expect-error، وتصميم محاكيات (Mocks) آمنة للواجهات، وتطبيق نمط AAA مع إبقاء إعداد tsconfig للاختبارات صارمًا.",
     summaryEn:
       "Write reliable unit and integration tests with Vitest alongside compile-time type assertions via expectTypeOf and @ts-expect-error, craft type-safe interface mocks, apply the AAA pattern, and keep test tsconfig files strictly typed.",
-    duration: "60 min",
+    duration: "95 دقيقة",
     source:
       "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-9.html",
     prerequisitesAr: [
@@ -684,7 +684,7 @@ assertEqual("score 65 maps to grade F", toGrade(65), "F");`,
       "فهم آلية عمل Project References عبر خياري composite وreferences والبناء التزايدي (Incremental Builds)، وموازنة skipLibCheck، وتجنب الأنواع الشرطية أو العودية المرهقة للمترجم، وقياس الأداء باستخدام tsc --extendedDiagnostics.",
     summaryEn:
       "Master TypeScript Project References with composite and references, incremental builds, skipLibCheck trade-offs, avoiding pathological conditional/recursive types, and profiling compilation with tsc --extendedDiagnostics.",
-    duration: "55 min",
+    duration: "95 دقيقة",
     source: "https://www.typescriptlang.org/docs/handbook/project-references.html",
     prerequisitesAr: [
       "خبرة في تقسيم تطبيقات TypeScript إلى حزم متعددة أو وحدات مستقلة.",
@@ -1337,7 +1337,7 @@ console.log("tsc -b order:", computeBuildOrder(workspace).join(" -> "));`,
       "بناء عميل API متعدد الطبقات لمنصة إدارة تعلم (LMS) يجمع بين عقود OpenAPI، والمعرّفات الموسومة (Branded IDs)، والتحقق الصارم في وقت التشغيل، ونمط Result<T, ApiError>، وغلاف fetch داعم لحماية CSRF، واختبارات Vitest والأنواع مع قائمة تحقق أمنية.",
     summaryEn:
       "Architect a layered LMS API client combining OpenAPI-aligned DTOs, branded IDs, strict runtime validators, Result<T, ApiError>, a CSRF-aware fetch wrapper, Vitest and type-level tests, and a production security checklist.",
-    duration: "75 min",
+    duration: "120 دقيقة",
     source: "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
     prerequisitesAr: [
       "إتقان جميع دروس الوحدة الثالثة بما فيها تضييق الأنواع، والأنواع العامة، واختبارات Vitest واختبارات الأنواع.",

@@ -11,7 +11,7 @@ export const tauriUnit2Part2Lessons: CourseLesson[] = [
       "الجسر بين الواجهة والنواة ليس استدعاء دالة عاديًا: كل عبور تسلسل ونسخ وجدولة، وكل حمولة ضخمة أو استدعاءات متلاطمة تظهر بطئًا وتجميدًا. نفهم هنا كلفة `IPC` الحقيقية، ونقل البيانات الثنائية بكفاءة، وتجميع الاستدعاءات، ومهلات وإلغاء العمليات الطويلة، ومتى يكون الحل إعادة تصميم العقد لا تحسين الجسر. من يفهم حدود الجسر يصمم أوامر قليلة غنية بدل آلاف الاستدعاءات الفقيرة.",
     summaryEn:
       "The bridge between UI and core is not an ordinary function call: every crossing serializes, copies, and schedules, and every huge payload or storm of calls appears as slowness and freezing. We understand IPC's real cost here, efficient binary data transfer, call batching, timeouts and cancelling long operations, and when the solution is redesigning the contract, not optimizing the bridge. Whoever understands bridge limits designs few rich commands instead of thousands of poor calls.",
-    duration: "65 دقيقة",
+    duration: "95 دقيقة",
     source: "https://v2.tauri.app/concept/inter-process-communication/",
     prerequisitesAr: [
       "أوامر وأحداث وقنوات من الدروس السابقة؛ وتجربة بطء أو حمولة كبيرة واجهتها أو تتوقعها.",
@@ -484,7 +484,7 @@ export const tauriUnit2Part2Lessons: CourseLesson[] = [
       "حين لا تكفي الإضافات الرسمية، توسّع النواة بنفسك: أوامر تستدعي مكتبات `Rust` من `crates.io`، أو إضافة مخصصة قابلة لإعادة الاستخدام بصلاحياتها، أو برنامج جانبي (`Sidecar`) مدمج مع تطبيقك لأداة بلغة أخرى. كل توسيع قرار أمني وصيانة: اعتماديات تُدقَّق، وبرامج جانبية تُوقَّع وتُحدَّث، وصلاحيات تنفيذ لا تُمنح إلا بضيق شديد. نتعلم الطرق الثلاث ومتى تختار كلًا منها بصدق.",
     summaryEn:
       "When official plugins do not suffice, you extend the core yourself: commands calling Rust libraries from crates.io, a reusable custom plugin with its own permissions, or a sidecar program bundled with your app for a tool in another language. Every extension is a security and maintenance decision: dependencies to audit, sidecars to sign and update, and execution permissions granted only with extreme narrowness. We learn the three paths and honestly when to choose each.",
-    duration: "70 دقيقة",
+    duration: "95 دقيقة",
     source: "https://v2.tauri.app/develop/plugins/",
     prerequisitesAr: [
       "أوامر وإضافات رسمية وصلاحيات من الدروس السابقة؛ واعتماديات `Cargo` من كورس `Rust`.",
@@ -579,6 +579,7 @@ export const tauriUnit2Part2Lessons: CourseLesson[] = [
           language: "json",
           snippet:
             '{\n  "bundle": {\n    "externalBin": ["binaries/media-tool"]\n  }\n}\n// Binaries beside it, one per target:\n// binaries/media-tool-x86_64-pc-windows-msvc.exe\n// binaries/media-tool-aarch64-apple-darwin\n// binaries/media-tool-x86_64-unknown-linux-gnu',
+          expectedOutput: "عند التغليف يُضمَّن الثنائي المناسب لمنصة البناء:\nmedia-tool-x86_64-pc-windows-msvc.exe (Windows) وهكذا لبقية الأهداف",
           explanation: {
             ar: "جانبي معلن بثنائي لكل هدف؛ التغليف والتوقيع يشملانه كجزء من تطبيقك.",
             en: "A declared sidecar with a binary per target; bundling and signing include it as part of your app.",
@@ -683,6 +684,7 @@ export const tauriUnit2Part2Lessons: CourseLesson[] = [
           language: "rust",
           snippet:
             '// Custom plugin skeleton (Rust side)\nuse tauri::{plugin::{Builder, TauriPlugin}, Runtime};\n\n#[tauri::command]\nfn compress_text(text: String) -> Result<String, String> {\n    if text.len() > 1_000_000 { return Err("text too large".into()); }\n    Ok(format!("compressed {} bytes", text.len()))\n}\n\npub fn init<R: Runtime>() -> TauriPlugin<R> {\n    Builder::new("compress")\n        .invoke_handler(tauri::generate_handler![compress_text])\n        .build()\n}\n// Plus: permissions/*.toml declaring "allow-compress-text",\n// and a JS package wrapping invoke(\'plugin:compress|compress_text\').',
+          expectedOutput: "invoke('plugin:compress|compress_text', { text: 'hello' })\n→ \"compressed 5 bytes\"\nنص أكبر من 1,000,000 بايت ← Err(\"text too large\")",
           explanation: {
             ar: "هيكل إضافة: أوامر وتهيئة وصلاحيات معلنة وجانب واجهة مكتوب؛ بنية تُبنى لإعادة استخدام حقيقية.",
             en: "Plugin skeleton: commands, initialization, declared permissions, typed UI side; structure built for real reuse.",
@@ -957,7 +959,7 @@ export const tauriUnit2Part2Lessons: CourseLesson[] = [
       "ملاحظات مشروعك تموت مع العملية حتى الآن؛ حان حفظها فعلًا. نتعلم مجلدات التطبيق الصحيحة لكل نظام (`appData` و`appConfig` و`appCache`)، وحفظ إعدادات بإضافة `store`، وملفات `JSON` بكتابة ذرية لا تفسد عند الانهيار، و`SQLite` بإضافة `sql` لبيانات علاقية حقيقية مع ترحيلات (`Migrations`) منضبطة. اختيار التخزين قرار معماري: حجم البيانات واستعلاماتها وتزامنها يفرضون الأداة، لا العادة.",
     summaryEn:
       "Your project notes die with the process until now; time to truly persist them. We learn the correct app folders per OS (appData, appConfig, appCache), settings saving with the store plugin, JSON files with atomic writing that does not corrupt on crash, and SQLite via the sql plugin for real relational data with disciplined migrations. Storage choice is an architectural decision: data size, queries, and concurrency dictate the tool, not habit.",
-    duration: "75 دقيقة",
+    duration: "95 دقيقة",
     source: "https://v2.tauri.app/plugin/store/",
     prerequisitesAr: [
       "مشروع ملاحظات بذاكرة فقط من الوحدة الأولى؛ وأوامر وحالة وصلاحيات جاهزة للحفظ.",
@@ -1157,6 +1159,7 @@ export const tauriUnit2Part2Lessons: CourseLesson[] = [
           language: "rust",
           snippet:
             'use std::path::Path;\n\nfn save_atomic(path: &Path, contents: &str) -> std::io::Result<()> {\n    let tmp = path.with_extension("tmp");\n    std::fs::write(&tmp, contents)?;\n    // Rename over the target: readers see old-complete or new-complete,\n    // never a torn half-file after a crash.\n    std::fs::rename(&tmp, path)\n}',
+          expectedOutput: "بعد save_atomic: الملف إما النسخة القديمة كاملة أو الجديدة كاملة\nولا يبقى ملف .tmp بعد نجاح إعادة التسمية",
           explanation: {
             ar: "مؤقت ثم إعادة تسمية: انهيار أثناء الحفظ يترك النسخة القديمة سليمة كاملة.",
             en: "Temporary then rename: a crash during saving leaves the old version complete and sound.",
@@ -1629,6 +1632,7 @@ export const tauriUnit2Part2Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "# Attack Surface — Sanad Files\nCommands: pick_folder, list_folder, search_names, toggle_favorite\nPermissions: dialog:allow-open; fs read scoped to chosen folder flow\nScopes: user-chosen folder only; metadata by default\nWorst case if UI compromised: list chosen folder metadata,\n  read favorites/settings. No documents-wide access, no execution.\nKnown limits: no content reading by default; no path escape.",
+          expectedOutput: "وثيقة سطح الهجوم: 4 أوامر مسماة، صلاحية فتح حوار،\nقراءة مقيدة بالمجلد المختار، وأسوأ حالة محصورة ببياناته الوصفية",
           explanation: {
             ar: "وثيقة سطح هجوم صريحة الحدود والأسوأ المحصور؛ تسليم أمني لا ملحق تجميلي.",
             en: "An attack-surface document with explicit limits and confined worst case; a security delivery, not a cosmetic appendix.",

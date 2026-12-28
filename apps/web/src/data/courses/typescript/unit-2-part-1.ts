@@ -9,7 +9,7 @@ export const tsUnit2Part1Lessons: CourseLesson[] = [
       "إتقان تحويلات الأنواع الجاهزة في TypeScript 5.x مثل Partial وRequired وReadonly وPick وOmit وRecord وExclude وExtract وNonNullable وReturnType وParameters وAwaited وتأليفها في نماذج DTO والنماذج التفاعلية.",
     summaryEn:
       "Master TypeScript 5.x built-in type transformations including Partial, Required, Readonly, Pick, Omit, Record, Exclude, Extract, NonNullable, ReturnType, Parameters, and Awaited, and compose them for real-world DTOs and forms.",
-    duration: "55 min",
+    duration: "95 دقيقة",
     source: "https://www.typescriptlang.org/docs/handbook/utility-types.html",
     prerequisitesAr: [
       "فهم متين للأنواع البدائية والكائنات والواجهات (Interfaces) والأنواع البديلة (Type Aliases).",
@@ -652,7 +652,7 @@ loadAccount("u-10").then((acc) => {
       "فهم آلية عمل الأنواع المُعيَّنة `[K in keyof T]` والتحكم في معدّلات `+readonly`/`-readonly` و`+?`/`-?` وإعادة تعيين المفاتيح عبر `as` وتصفيتها باستخدام `never` لبناء محوّلات Getters وValidators.",
     summaryEn:
       "Understand mapped types `[K in keyof T]`, modifier flags `+readonly`/`-readonly` and `+?`/`-?`, key remapping with `as`, key filtering via `never`, and building typed getter and validator transforms.",
-    duration: "60 min",
+    duration: "90 دقيقة",
     source: "https://www.typescriptlang.org/docs/handbook/2/mapped-types.html",
     prerequisitesAr: [
       "إتقان الأنواع المساعدة المدمجة من الدرس السابق (`Partial`, `Readonly`, `Record`).",
@@ -1256,7 +1256,7 @@ console.log(api.getCode(), api.getCredits(), texts.title);`,
       "فهم المنطق الشرطي على مستوى الأنواع `T extends U ? X : Y` والتوزيع التلقائي على الاتحادات وكيفية منعه بقوسَي المصفوفة `[T]` واستخراج الأنواع الداخلية بـ`infer` للوعود والمصفوفات والدوال مع حدود العودية.",
     summaryEn:
       "Master type-level branching with `T extends U ? X : Y`, distributive conditional behavior and the `[T]` tuple guard, type extraction with `infer` for promises, arrays, and functions, and recursion depth limits.",
-    duration: "65 min",
+    duration: "90 دقيقة",
     source: "https://www.typescriptlang.org/docs/handbook/2/conditional-types.html",
     prerequisitesAr: [
       "إلمام قوي بالأنواع العامة (Generics) وقيود `extends`.",
@@ -1786,7 +1786,7 @@ Promise.resolve<Resolved>("ready").then((res) => {
       "بناء سلاسل نصية مصنّفة بقوة عبر دمج الاتحادات النصية، واستخدام المحوّلات الجوهرية Uppercase وLowercase وCapitalize وUncapitalize، وتمثيل أسماء الأحداث ومعلمات المسارات ورموز التصميم (CSS Design Tokens) مع تجنب فخ الانفجار التوافقي.",
     summaryEn:
       "Build strongly typed string patterns by combining string literal unions, applying intrinsic helpers (`Uppercase`, `Lowercase`, `Capitalize`, `Uncapitalize`), typing event names, route parameters, and CSS design tokens, while avoiding combinatorial explosion.",
-    duration: "55 min",
+    duration: "85 دقيقة",
     source:
       "https://www.typescriptlang.org/docs/handbook/2/template-literal-types.html",
     prerequisitesAr: [

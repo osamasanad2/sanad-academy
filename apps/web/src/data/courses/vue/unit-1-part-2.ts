@@ -9,7 +9,7 @@ export const vueUnit1Part2Lessons: CourseLesson[] = [
       "بناء واجهات Vue 3.5 المعيارية عبر تدفق البيانات أحادي الاتجاه (`One-Way Data Flow`): تعريف الخصائص المطبّعة بـ`defineProps<Props>()` مع التفكيك التفاعلي للقيم الافتراضية في Vue 3.5، إطلاق الأحداث المطبّعة بـ`defineEmits<Emits>()`، تصميم القوالب المرنة بالمنافذ الافتراضية والمسمّاة ومحدودة النطاق (`Scoped Slots`) مع `defineSlots()`، وتبسيط الإدخالات المخصّصة عبر `defineModel()`.",
     summaryEn:
       "Building modular Vue 3.5 interfaces with one-way data flow: typing props via `defineProps<Props>()` with Vue 3.5 Reactive Props Destructure defaults, emitting type-checked events via `defineEmits<Emits>()`, composing flexible layouts with default, named, and scoped slots plus `defineSlots()`, and building custom two-way inputs cleanly with `defineModel()`.",
-    duration: "55 دقيقة",
+    duration: "110 دقيقة",
     source: "https://vuejs.org/guide/components/props.html",
     prerequisitesAr: [
       "إتقان أساسيات Vue 3 بـ`<script setup lang=\"ts\">` و`ref()` و`computed()` و`watch()`.",
@@ -806,7 +806,7 @@ function handleReset() {
       "إتقان دورة حياة مكوّن Vue 3.5 من الإنشاء والتركيب (`onMounted`) والتحديث (`onUpdated`) وحتى التفكيك (`onUnmounted`) والتقاط الأخطاء (`onErrorCaptured`)، والتعامل الآمن مع عناصر DOM عبر `useTemplateRef()` الجديدة في Vue 3.5، وتنسيق قياسات الواجهة بعد تحديثات DOM غير المتزامنة باستخدام `nextTick()`، وتنظيف المستمعين والمؤقّتات وطلبات الشبكة عبر `AbortController` لمنع تسرب الذاكرة.",
     summaryEn:
       "Mastering the Vue 3.5 component lifecycle from mounting (`onMounted`), updates (`onUpdated`), and teardown (`onUnmounted`) to error boundaries (`onErrorCaptured`); accessing DOM nodes cleanly with Vue 3.5's `useTemplateRef()`; coordinating post-patch measurements with `nextTick()`; and cleaning up event listeners, intervals, and `AbortController` requests to prevent leaks.",
-    duration: "55 دقيقة",
+    duration: "110 دقيقة",
     source: "https://vuejs.org/guide/essentials/lifecycle.html",
     prerequisitesAr: [
       "إتقان `<script setup lang=\"ts\">` و`ref()` و`watch()` وبناء المكوّنات بـ`defineProps` و`defineEmits`.",
@@ -1700,7 +1700,7 @@ watch(
       "هندسة إعادة استخدام المنطق التفاعلي وتقاسم الحالة في Vue 3.5: تصميم دوال `use*` القابلة لإعادة الاستخدام مع الحفاظ على التفاعلية عند التفكيك، قبول المدخلات المرنة (قيم عادية و`ref` و`getters`) باستخدام `MaybeRefOrGetter<T>` و`toValue()`، حل مشكلة تمرير الخصائص العميق (`Prop Drilling`) بحقن التبعية المطبّع عبر `InjectionKey<T>`، حماية الثوابت الأمنية والمعمارية بتغليف الحالة بـ`readonly()` مع دوال تعديل صريحة، ومقارنة `Composables` بنمط `Mixins` القديم.",
     summaryEn:
       "Architecting reusable stateful logic and scoped dependency sharing in Vue 3.5: designing `use*` composables that remain reactive when destructured, accepting plain values, refs, or getters seamlessly with `MaybeRefOrGetter<T>` and `toValue()`, eliminating prop drilling via typed `provide`/`inject` and `InjectionKey<T>`, protecting invariants with `readonly()` state plus explicit mutators, and comparing composables against legacy mixins.",
-    duration: "60 دقيقة",
+    duration: "110 دقيقة",
     source: "https://vuejs.org/guide/reusability/composables.html",
     prerequisitesAr: [
       "فهم التفاعلية (`ref`, `computed`, `watch`, `watchEffect`) وخطافات دورة الحياة (`onMounted`, `onUnmounted`).",

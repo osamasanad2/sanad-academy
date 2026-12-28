@@ -11,7 +11,7 @@ export const tauriUnit1Part2Lessons: CourseLesson[] = [
       "الأوامر (`Commands`) هي قلب `Tauri`: دوال `Rust` موسومة بـ`#[tauri::command]` ومسجّلة صراحة، تستدعيها الواجهة بـ`invoke` من `@tauri-apps/api/core` مع وسائط `JSON` وردود مكتوبة الأنواع. نتقن هنا التوقيع الكامل: وسائط بأسماء `camelCase` في الواجهة و`snake_case` في `Rust`، قيم اختيارية، بنى قابلة للتسلسل بـ`serde`، أوامر غير متزامنة (`async`) لا تجمّد الواجهة، وأخطاء `Result` تصل الواجهة رسائل مفهومة لا انهيارات. هذا العقد إن صُمم جيدًا صار أمانًا وتوثيقًا واختبارًا في آن واحد.",
     summaryEn:
       "Commands are Tauri's heart: Rust functions marked #[tauri::command] and explicitly registered, called from the UI with invoke from @tauri-apps/api/core, with JSON arguments and typed replies. We master the full signature here: camelCase argument names in the UI and snake_case in Rust, optional values, serde-serializable structs, async commands that never freeze the UI, and Result errors reaching the UI as understandable messages, not crashes. Designed well, this contract becomes security, documentation, and testability at once.",
-    duration: "75 دقيقة",
+    duration: "100 دقيقة",
     source: "https://v2.tauri.app/develop/calling-rust/",
     prerequisitesAr: [
       "مشروع يعمل وواجهة مضبوطة من الدرسين السابقين؛ و`Result` والبنى والتعدادات من كورس `Rust`.",
@@ -485,7 +485,7 @@ export const tauriUnit1Part2Lessons: CourseLesson[] = [
       "الأوامر بلا ذاكرة لا تبني تطبيقًا: تحتاج حالة مشتركة — جلسة مستخدم، ذاكرة مؤقتة، اتصال قاعدة بيانات، إعدادات محمّلة. `Tauri` يدير الحالة عبر `.manage()` وحقن `State<'_, T>` في الأوامر، ومهمتك جعلها آمنة خيوطيًا بـ`Mutex` أو `RwLock` أو قنوات، بلا متغيرات عالمية سائبة. نتعلم دورة حياة الحالة، وقفلًا قصيرًا لا يُحتجز عبر `await`، والفرق بين حالة النواة وحالة الواجهة، ومتى تكون الحالة في النواة أصلًا ومتى تبقى في الواجهة.",
     summaryEn:
       "Stateless commands do not build an app: you need shared state—a user session, a cache, a database connection, loaded settings. Tauri manages state via .manage() and injecting State<'_, T> into commands, and your job is making it thread-safe with Mutex, RwLock, or channels, without loose globals. We learn the state lifecycle, short locking never held across await, the difference between core state and UI state, and when state belongs in the core at all versus staying in the UI.",
-    duration: "65 دقيقة",
+    duration: "100 دقيقة",
     source: "https://v2.tauri.app/develop/state-management/",
     prerequisitesAr: [
       "الأوامر و`invoke` من الدرس السابق؛ و`Mutex` والملكية المشتركة من كورس `Rust`.",
@@ -958,7 +958,7 @@ export const tauriUnit1Part2Lessons: CourseLesson[] = [
       "تطبيق سطح مكتب حقيقي أكثر من نافذة واحدة: نوافذ متعددة بأدوار مختلفة، قوائم أصلية، أيقونة صينية (`Tray`)، اختصارات لوحة مفاتيح، وإغلاق يخفي بدل أن ينهي أحيانًا. نبني هنا إدارة نوافذ برمجية بـ`WebviewWindowBuilder`، وقوائم وأحداثها، وصينية بلا إزعاج، مع قاعدة أمنية صارمة: كل نافذة بصلاحياتها الخاصة في `capabilities`، ونافذة المحتوى الأقل ثقة تأخذ الأقل صلاحية دائمًا.",
     summaryEn:
       "A real desktop app is more than one window: multiple windows with different roles, native menus, a tray icon, keyboard shortcuts, and closing that sometimes hides instead of quitting. We build programmatic window management with WebviewWindowBuilder, menus and their events, and an unobtrusive tray, with a strict security rule: every window has its own permissions in capabilities, and the least-trusted content window always gets the least privilege.",
-    duration: "65 دقيقة",
+    duration: "95 دقيقة",
     source: "https://v2.tauri.app/learn/window-customization/",
     prerequisitesAr: [
       "الأوامر والحالة من الدرسين السابقين؛ ونافذة رئيسية واحدة تعمل من مشروعك.",
@@ -1053,6 +1053,7 @@ export const tauriUnit1Part2Lessons: CourseLesson[] = [
           language: "rust",
           snippet:
             'use tauri::menu::{Menu, MenuItem, PredefinedMenuItem};\n\nfn build_menu(app: &tauri::AppHandle) -> tauri::Result<Menu<tauri::Wry>> {\n    let new_note = MenuItem::with_id(app, "new-note", "New Note", true, Some("CmdOrCtrl+N"))?;\n    let quit = PredefinedMenuItem::quit(app, None)?;\n    Menu::with_items(app, &[&new_note, &quit])\n}\n\n// Handle events centrally:\n// app.on_menu_event(|app, event| match event.id().as_ref() {\n//     "new-note" => { /* same function the UI button calls */ }\n//     _ => {}\n// });',
+          expectedOutput: "[تظهر] قائمة أصلية فيها New Note (CmdOrCtrl+N) وQuit\nاختيار New Note ← حدث قائمة بمعرّف new-note",
           explanation: {
             ar: "عناصر بمعرّفات واختصار يحترم المنصة (`CmdOrCtrl`) وعنصر إنهاء قياسي؛ حدث واحد مركزي.",
             en: "ID'd items, a platform-respecting accelerator (CmdOrCtrl), and a predefined quit; one central event handler.",
@@ -1157,6 +1158,7 @@ export const tauriUnit1Part2Lessons: CourseLesson[] = [
           language: "rust",
           snippet:
             'use tauri::tray::TrayIconBuilder;\nuse tauri::menu::{Menu, MenuItem};\n\n// Cargo.toml: tauri = { version = "2", features = ["tray-icon"] }\nfn build_tray(app: &tauri::AppHandle) -> tauri::Result<()> {\n    let show = MenuItem::with_id(app, "show", "Show", true, None::<&str>)?;\n    let quit = MenuItem::with_id(app, "quit", "Quit", true, None::<&str>)?;\n    let menu = Menu::with_items(app, &[&show, &quit])?;\n    TrayIconBuilder::new()\n        .menu(&menu)\n        .on_menu_event(|app, event| match event.id().as_ref() {\n            "show" => { /* show + focus main window */ }\n            "quit" => app.exit(0),\n            _ => {}\n        })\n        .build(app)?;\n    Ok(())\n}',
+          expectedOutput: "[تظهر] أيقونة في صينية النظام بقائمة Show / Quit\nShow ← إظهار النافذة وتركيزها | Quit ← إنهاء التطبيق (exit 0)",
           explanation: {
             ar: "صينية بقائمة إظهار وإنهاء صريحين؛ لا اختفاء بلا مخرج أبدًا.",
             en: "A tray with explicit Show and Quit; never a disappearance without an exit.",
@@ -1636,6 +1638,7 @@ export const tauriUnit1Part2Lessons: CourseLesson[] = [
           language: "bash",
           snippet:
             "# Self-review checklist before unit 2\npnpm tauri dev        # full manual run: create/list/delete/settings/menu\n# Adversarial inputs: empty title, 200KB body, delete id 9999\n# Read: generate_handler! list + capabilities/*.json (least privilege?)\n# Document in README: works / not yet (disk persistence) / why",
+          expectedOutput: "$ pnpm tauri dev\nالتطبيق يعمل: إنشاء/قائمة/حذف/إعدادات/قائمة\nعنوان فارغ أو جسم 200KB أو حذف id=9999 ← رفض آمن بلا انهيار",
           explanation: {
             ar: "مراجعة بمدخلات عدائية وقراءة عقد الأوامر والصلاحيات وتوثيق حدود؛ بوابة حقيقية لا شكلية.",
             en: "Review with adversarial inputs, read the command and permission contract, document limits; a real gate, not a formality.",

@@ -9,7 +9,7 @@ export const vueUnit2Part1Lessons: CourseLesson[] = [
       "بناء نظام توجيه متكامل لتطبيقات الصفحة الواحدة (SPA) باستخدام Vue Router 4: تهيئة `createRouter` و`createWebHistory`، المسارات الديناميكية مع `props: true`، المسارات المتداخلة والتحميل الكسول (Lazy Route Imports)، وحراس التنقل مثل `beforeEach` مع `RouteMeta` المُنمّطة، مع تطبيق قاعدتَين أمنيتين أساسيتين: التحقق من الصلاحيات على الخادم دائمًا ومنع ثغرات التحويل المفتوح (Open Redirect) في معامل `?redirect=`.",
     summaryEn:
       "Designing production SPA routing with Vue Router 4: configuring `createRouter` and `createWebHistory`, decoupling dynamic route params via `props: true`, composing nested layouts and lazy-loaded route chunks, authoring typed `beforeEach` navigation guards with `RouteMeta`, and enforcing two non-negotiable security rules—never relying on client-only guards for authorization and preventing open-redirect vulnerabilities on `?redirect=`.",
-    duration: "55 دقيقة",
+    duration: "105 دقيقة",
     source: "https://router.vuejs.org/guide/advanced/navigation-guards.html",
     prerequisitesAr: [
       "إتقان أساسيات Vue 3 و`<script setup lang=\"ts\">` وتمرير الخصائص (`defineProps`) والمراقبين (`watch`).",
@@ -747,7 +747,7 @@ router.beforeEach((to) => {
       "إدارة الحالة المشتركة على مستوى التطبيق باستخدام مكتبة Pinia الرسمية في Vue 3: بناء متاجر Setup Stores عبر `defineStore` بدمج `ref` و`computed` والدوال، الحفاظ على التفاعلية عند التفكيك باستخدام `storeToRefs()`، تركيب المتاجر المتعاونة بأمان، وتصميم إضافات Pinia وحدود حفظ الحالة مع قاعدة أمنية صارمة بعدم تخزين الرموز الحساسة في `localStorage`.",
     summaryEn:
       "Scalable application-wide state management with Pinia, Vue 3's official store library: authoring Setup Stores with `defineStore` (`ref` state, `computed` getters, action functions), preserving reactivity on destructuring via `storeToRefs()`, composing collaborating stores without circular traps, configuring Pinia plugins and persistence boundaries, and never storing sensitive authentication tokens in `localStorage`.",
-    duration: "55 دقيقة",
+    duration: "100 دقيقة",
     source: "https://pinia.vuejs.org/core-concepts/",
     prerequisitesAr: [
       "إتقان أساسيات التفاعلية في Vue 3 (`ref` و`computed` و`watch`) والـ Composables.",
@@ -1482,7 +1482,7 @@ export const usePreferencesStore = defineStore("preferences", () => {
       "تصميم نماذج ويب احترافية وسهلة الوصول في Vue 3.5+: ربط التسميات بـ `useId()` وسمات `aria-invalid` و`aria-describedby` و`role=\"alert\"`، وبناء Composable مُنمّط لإدارة حقول النموذج والتحقق التدريجي، ومنع الإرسال المزدوج، ومعالجة أخطاء الحقول الواردة من الـ API (`field_errors`)، مع التمييز الحاسم بين تحقق الواجهة لتجربة المستخدم والتحقق الإلزامي على الخادم للأمان.",
     summaryEn:
       "Engineering accessible, resilient forms in Vue 3.5+: binding deterministic IDs with `useId()`, wiring `aria-invalid`, `aria-describedby`, and `role=\"alert\"` announcements, authoring a typed `useForm` composable for blur/submit validation, preventing double submissions, mapping backend `field_errors` responses back onto inputs, and upholding the boundary between client-side UX validation and mandatory server-side security validation.",
-    duration: "55 دقيقة",
+    duration: "110 دقيقة",
     source: "https://vuejs.org/guide/essentials/forms.html",
     prerequisitesAr: [
       "إتقان الربط ثنائي الاتجاه `v-model` و`defineModel()` ومعالجة الأحداث في Vue 3.",
@@ -2361,7 +2361,7 @@ async function handleSubmit(): Promise<void> {
       "بناء طبقة جلب بيانات غير متزامنة موثوقة وآمنة في Vue 3.5+: تصميم Composable مُنمّط فوق `fetch` بحالات التحميل والخطأ وإعادة المحاولة (`retry`)، وإلغاء الطلبات المتداخلة بـ `AbortController` و`onWatcherCleanup` لمنع حالات السباق (Race Conditions)، وفهم `<Suspense>` و`onErrorCaptured`، مع تأمين الطلبات بـ `credentials: \"include\"` وترويسة CSRF والتحقق من بنية الاستجابة وقت التشغيل.",
     summaryEn:
       "Building a resilient, type-safe async data layer in Vue 3.5+: crafting a typed `fetch` composable with explicit loading/error/retry states, cancelling stale in-flight requests via `AbortController` and `onWatcherCleanup` to eliminate race conditions, coordinating async components with `<Suspense>` and `onErrorCaptured`, sending authenticated `HttpOnly`-cookie requests with `credentials: \"include\"` and CSRF headers, and validating API responses at runtime.",
-    duration: "60 دقيقة",
+    duration: "100 دقيقة",
     source: "https://vuejs.org/guide/built-ins/suspense.html",
     prerequisitesAr: [
       "إتقان `async`/`await` والوعود (Promises) وواجهة `fetch` القياسية في JavaScript.",

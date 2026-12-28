@@ -9,7 +9,7 @@ export const tsUnit2Part2Lessons: CourseLesson[] = [
       "فهم التوافق بين ESM وCommonJS، واستخدام import type وverbatimModuleSyntax، وتوليد ملفات .d.ts و.d.ts.map، وكتابة تصاريح لحزم JavaScript غير المصنّفة وتوسيع الوحدات.",
     summaryEn:
       "Master ESM vs CommonJS interop, import type and verbatimModuleSyntax, declaration and declarationMap generation, ambient .d.ts shims for untyped JS packages, @types/* packages, and module augmentation.",
-    duration: "55 min",
+    duration: "100 دقيقة",
     source: "https://www.typescriptlang.org/docs/handbook/2/modules.html",
     prerequisitesAr: [
       "إتقان أساسيات نظام الأنواع في TypeScript بما يشمل الواجهات (Interfaces) ومستعارت الأنواع (Type Aliases).",
@@ -584,7 +584,7 @@ console.log(validateManifest(sample));`,
       "مقارنة علمية بين numeric وstring enums، وفهم مفاجآت الخريطة العكسية ومخاطر const enum مع أدوات التحزيم، وإتقان نمط as const ومشغل satisfies لجداول الإعدادات.",
     summaryEn:
       "Compare numeric and string enums, diagnose reverse mapping surprises and const enum bundler pitfalls, and master the as const object pattern with satisfies for configuration tables.",
-    duration: "50 min",
+    duration: "95 دقيقة",
     source: "https://www.typescriptlang.org/docs/handbook/enums.html",
     prerequisitesAr: [
       "فهم الأنواع الحرفية (Literal Types) وأنواع الاتحاد (Union Types) في TypeScript.",
@@ -1160,7 +1160,7 @@ console.log(describeLesson(LessonState.InProgress));`,
       "فهم سبب اختفاء الأنواع الساكنة وقت التشغيل، وبناء حُرّاس أنواع صارمين لبيانات JSON غير الموثوقة، ومفاهيم التحقق بالمخطط (Schema Validation)، والأنواع الموسومة (Branded Types) ومنع تلوث النموذج الأولي.",
     summaryEn:
       "Understand why static types vanish at runtime, write strict type guards for untrusted API JSON, apply schema validation principles, design branded nominal types for security invariants, and prevent prototype pollution.",
-    duration: "60 min",
+    duration: "95 دقيقة",
     source: "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
     prerequisitesAr: [
       "إلمام بالأنواع الخاصة unknown وnever وany في TypeScript.",
