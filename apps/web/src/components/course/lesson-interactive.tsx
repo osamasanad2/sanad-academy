@@ -85,8 +85,9 @@ export function LessonInteractiveVisual({ interactive, locale }: Props) {
 
   return (
     <section
+      id="interactive"
       aria-label={ar ? interactive.title.ar : interactive.title.en}
-      className="mt-8 overflow-hidden rounded-xl border border-border bg-surface shadow-sm"
+      className="mt-8 scroll-mt-24 overflow-hidden rounded-xl border border-border bg-surface shadow-sm"
     >
       <div className="bg-gradient-to-l from-primary/15 via-surface-soft to-accent/15 p-5 sm:p-7">
         <h2 className="text-xl font-black text-foreground sm:text-2xl">
