@@ -626,6 +626,44 @@ export const linuxUnit2Part1Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        "title": {
+          "ar": "سيناريو سهل أولًا: Bash وPowerShell بمدخل أمني — سكربت يُراجع ويُسجَّل (Bash & PowerShell, Security-First)",
+          "en": "Easy scenario first: Bash and PowerShell with a security entry — scripts reviewed and logged"
+        },
+        "paragraphs": {
+          "ar": [
+            "سكربت صغير في مختبرك يعدّ محاولات دخول فاشلة. في Bash: grep وawk. وفي PowerShell (يعمل على Linux باسم pwsh وتديره فرق Windows يوميًا): Get-Content وWhere-Object بأسلوب كائنات لا نصوص. الفكرة الأمنية واحدة في الاثنين: سكربت الإدارة قوة تنفيذ، فيُعامل ككود إنتاج — مراجعة، أقل امتياز، تسجيل تنفيذ، ولا أسرار مكتوبة داخله.",
+            "شرح سطرًا سطرًا: (1) set -euo pipefail يجعل سكربت Bash يفشل بصوت عند أول خطأ أو متغير غير معرف. (2) grep -c يعدّ أسطر الفشل. (3) في pwsh: Get-Content يقرأ السجل وSelect-String يرشّح وMeasure-Object يعدّ. (4) $ErrorActionPreference='Stop' هو مقابل set -e في PowerShell. شغّل الاثنين على سجل مختبرك وقارن النتيجة نفسها بأسلوبين.",
+            "ثم توسّع: وقّع سكربتات PowerShell وفعّل تسجيل ScriptBlock في بيئات Windows، واجعل سكربتات Bash في Git بمراجعة قبل cron بامتياز root. أخطر سطر في أي مؤسسة سكربت قديم يعمل كـroot ولا يعرف أحد محتواه."
+          ],
+          "en": [
+            "A small script in your lab counts failed logins. In Bash: grep and awk. In PowerShell (runs on Linux as pwsh and Windows teams live in it): Get-Content and Where-Object in object style, not text. The security idea is one in both: an admin script is execution power, treated as production code — reviewed, least privilege, execution logged, no secrets written inside.",
+            "Line by line: (1) set -euo pipefail makes a Bash script fail loudly at the first error or unset variable. (2) grep -c counts failure lines. (3) In pwsh: Get-Content reads the log, Select-String filters, Measure-Object counts. (4) $ErrorActionPreference='Stop' is PowerShell's set -e counterpart. Run both on your lab log and compare the same result in two styles.",
+            "Then expand: sign PowerShell scripts and enable ScriptBlock logging in Windows environments, and keep Bash scripts in Git with review before root cron runs them. The most dangerous line in any organization is an old root script nobody has read."
+          ]
+        },
+        "code": {
+          "language": "bash",
+          "snippet": "# Bash: فشل بصوت عند أول خطأ\nset -euo pipefail\ngrep -c 'Failed password' /var/log/auth.log\n# PowerShell (pwsh) على Linux: النتيجة نفسها بأسلوب كائنات\npwsh -NoProfile -Command \"$ErrorActionPreference='Stop'; (Select-String -Path /var/log/auth.log -Pattern 'Failed password').Count\"",
+          "explanation": {
+            "ar": "الرقم نفسه من أداتين؛ اختر لغة بيئتك وطبّق عليها انضباط الأمن نفسه.",
+            "en": "The same number from two tools; pick your environment's language and apply the same security discipline."
+          },
+          "expectedOutput": "17\n17"
+        },
+        "callout": {
+          "kind": "security",
+          "title": {
+            "ar": "زاوية الأمن — مختبرك أو خادمك المصرح فقط (Security Angle — Your Lab or Authorized Server Only)",
+            "en": "Security angle — your lab or authorized server only"
+          },
+          "body": {
+            "ar": "سطح الهجوم: سكربتات إدارية بلا مراجعة أو أسرار مضمّنة أو تنفيذ عن بُعد أعمى. الدفاع: مراجعة وتوقيع وتسجيل وأقل امتياز وأسرار من مخزن أسرار. جرّب على سجلاتك المصرحة فقط.",
+            "en": "Attack surface: unreviewed admin scripts, embedded secrets, blind remote execution. Defense: review, signing, logging, least privilege, secrets from a vault. Practice on your authorized logs only."
+          }
+        }
+      },
     ],
     pitfalls: [
       {
@@ -1056,6 +1094,44 @@ export const linuxUnit2Part1Lessons: CourseLesson[] = [
             en: "A script can change on the server between reading and running; download, read, verify checksum, then run.",
           },
         },
+      },
+      {
+        "title": {
+          "ar": "سيناريو سهل أولًا: تحديثات أمنية بلا مفاجآت — CVE وunattended-upgrades وneedrestart (Security Updates)",
+          "en": "Easy scenario first: security updates without surprises — CVE, unattended-upgrades, needrestart"
+        },
+        "paragraphs": {
+          "ar": [
+            "خادم واحد في مختبرك عليه تحديث أمني واحد معلّق لثغرة معروفة CVE (Common Vulnerabilities and Exposures). الأسئلة المهنية ثلاثة: ما الذي سيتغير؟ هل يحتاج إعادة تشغيل خدمة أو نظام؟ ومتى؟ apt list --upgradable يجيب الأول، وneedrestart يخبرك بالخدمات التي تستخدم مكتبات قديمة بعد التحديث، وملف /var/run/reboot-required يعلن حاجة إعادة إقلاع النواة.",
+            "شرح سطرًا سطرًا: (1) apt update يحدّث الفهارس فقط ولا يثبّت شيئًا. (2) apt list --upgradable يعرض المعلّق. (3) unattended-upgrades --dry-run يحاكي التحديث الأمني التلقائي دون تنفيذ. (4) needrestart -b يعرض الخدمات المحتاجة إعادة تشغيل بصيغة قابلة للبرمجة. في مختبرك فعّل التحديثات الأمنية التلقائية واترك تحديثات الميزات لقرارك المجدول.",
+            "ثم توسّع: تابع إعلانات أمن توزيعتك (USN لأوبونتو وDSA لديبيان)، واختبر التحديثات على نسخة مختبر قبل الإنتاج، وجدول إعادة الإقلاع في نافذة صيانة. خادم محدّث بلا خطة إعادة تشغيل نصف محدّث."
+          ],
+          "en": [
+            "One lab server has one pending security update for a known CVE. Three professional questions: what will change, does a service or the system need restart, and when? apt list --upgradable answers the first, needrestart tells which services still use old libraries after updating, and /var/run/reboot-required announces a kernel reboot need.",
+            "Line by line: (1) apt update refreshes indexes only, installs nothing. (2) apt list --upgradable shows pending updates. (3) unattended-upgrades --dry-run simulates automatic security updates without applying. (4) needrestart -b lists services needing restart in scriptable form. In your lab, enable automatic security updates and leave feature updates to your scheduled decision.",
+            "Then expand: follow your distribution's security announcements (USN for Ubuntu, DSA for Debian), test updates on a lab copy before production, and schedule reboots in a maintenance window. An updated server with no restart plan is half updated."
+          ]
+        },
+        "code": {
+          "language": "bash",
+          "snippet": "sudo apt update\napt list --upgradable 2>/dev/null\n# محاكاة تحديث أمني تلقائي دون تنفيذ\nsudo unattended-upgrades --dry-run --debug 2>&1 | head -n 5\n# ما الذي يحتاج إعادة تشغيل بعد التحديث؟\nneedrestart -b\ntest -f /var/run/reboot-required && echo REBOOT-REQUIRED || echo no-reboot",
+          "explanation": {
+            "ar": "تحديث أمني واحد معلّق، وخدمتان تحتاجان إعادة تشغيل بعده، ولا إعادة إقلاع نظام.",
+            "en": "One pending security update, two services to restart after it, and no system reboot."
+          },
+          "expectedOutput": "Listing... Done\nopenssl/noble-security 3.0.13-0ubuntu3.4 amd64 [upgradable from: 3.0.13-0ubuntu3.3]\nNEEDRESTART-SVC: nginx.service\nNEEDRESTART-SVC: ssh.service\nno-reboot"
+        },
+        "callout": {
+          "kind": "security",
+          "title": {
+            "ar": "زاوية الأمن — مختبرك أو خادمك المصرح فقط (Security Angle — Your Lab or Authorized Server Only)",
+            "en": "Security angle — your lab or authorized server only"
+          },
+          "body": {
+            "ar": "سطح الهجوم: ثغرة معروفة بلا تصحيح دعوة مفتوحة، وتحديث بلا إعادة تشغيل خدمة يبقي الكود القديم حيًا في الذاكرة. الدفاع: تحديث أمني تلقائي وneedrestart ونوافذ صيانة موثقة على أنظمتك المصرحة.",
+            "en": "Attack surface: a known unpatched vulnerability is an open invitation, and updating without restarting services keeps old code alive in memory. Defense: automatic security updates, needrestart, documented maintenance windows on your authorized systems."
+          }
+        }
       },
     ],
     pitfalls: [

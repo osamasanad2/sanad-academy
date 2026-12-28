@@ -201,6 +201,44 @@ export const linuxUnit2Part2Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        "title": {
+          "ar": "سيناريو سهل أولًا: tcpdump — حزمة واحدة على خادمك تحت المجهر (tcpdump Packet Capture)",
+          "en": "Easy scenario first: tcpdump — one packet on your server under the microscope"
+        },
+        "paragraphs": {
+          "ar": [
+            "خادمك في مختبرك لا يرد على منفذ 443. سؤال واحد: هل تصل الحزمة أصلًا؟ ss يريك هل الخدمة تستمع، وtcpdump يريك الحركة نفسها على الواجهة. ابدأ بمرشح ضيق — مضيف واحد ومنفذ واحد وعدد قليل — حتى لا تغرق ولا ترى حركة لا تخصك.",
+            "شرح سطرًا سطرًا: (1) ss -tlnp يعرض المنافذ المستمعة والعمليات. (2) sudo tcpdump -i any -nn host ... and port 443 يلتقط فقط حركة ذلك المضيف والمنفذ بلا حل أسماء. (3) -c 10 يوقف بعد عشر حزم. (4) -w cap.pcap يحفظ لتحليل Wireshark لاحقًا. أوقف خدمة الويب في مختبرك والتقط: سترى SYN يقابله RST — الخادم حي والخدمة ميتة.",
+            "ثم توسّع: قارن الالتقاط على العميل والخادم لتعزل أين تموت الحزمة، واستخدم مرشحات tcp[tcpflags] للأعلام. الالتقاط على شبكة لا تملكها يحتاج تصريحًا مكتوبًا؛ محتوى الحزم خصوصية الآخرين."
+          ],
+          "en": [
+            "Your lab server does not answer on port 443. One question: does the packet even arrive? ss shows whether the service listens; tcpdump shows the traffic itself on the interface. Start with a narrow filter — one host, one port, few packets — so you neither drown nor see traffic that is not yours.",
+            "Line by line: (1) ss -tlnp lists listening ports and processes. (2) sudo tcpdump -i any -nn host ... and port 443 captures only that host and port without name resolution. (3) -c 10 stops after ten packets. (4) -w cap.pcap saves for later Wireshark analysis. Stop the web service in your lab and capture: you will see SYN answered by RST — server alive, service dead.",
+            "Then expand: compare captures on client and server to isolate where the packet dies, and use tcp[tcpflags] filters for flags. Capturing on a network you do not own needs written authorization; packet contents are other people's privacy."
+          ]
+        },
+        "code": {
+          "language": "bash",
+          "snippet": "ss -tlnp | grep 443\n# التقاط ضيق مصرح على خادمك: مضيف واحد ومنفذ واحد\nsudo tcpdump -i any -nn -c 10 host 10.0.0.50 and port 443\n# حفظ لتحليل لاحق\nsudo tcpdump -i any -nn -w /tmp/cap.pcap host 10.0.0.50 and port 443",
+          "explanation": {
+            "ar": "SYN يقابله SYN-ACK يعني أن الشبكة والخدمة حيتان؛ المشكلة أعلى — تطبيق أو TLS أو جدار تطبيق.",
+            "en": "SYN answered by SYN-ACK means network and service are alive; the problem is higher — application, TLS, or app firewall."
+          },
+          "expectedOutput": "LISTEN 0 511 0.0.0.0:443 0.0.0.0:* users:((\"nginx\",pid=812,fd=7))\n21:04:01.120 IP 10.0.0.50.52341 > 10.0.0.10.443: Flags [S], seq 3819204711\n21:04:01.121 IP 10.0.0.10.443 > 10.0.0.50.52341: Flags [S.], seq 1192837465, ack 3819204712"
+        },
+        "callout": {
+          "kind": "security",
+          "title": {
+            "ar": "زاوية الأمن — مختبرك أو خادمك المصرح فقط (Security Angle — Your Lab or Authorized Server Only)",
+            "en": "Security angle — your lab or authorized server only"
+          },
+          "body": {
+            "ar": "سطح الهجوم والدفاع: tcpdump أداة تشخيص وكشف، لكنه يقرأ محتوى غير مشفر؛ التقط على أنظمتك المصرحة فقط بمرشحات ضيقة واحذف الالتقاط بعد التحقيق.",
+            "en": "Attack surface and defense: tcpdump is a diagnostic and detection tool, but it reads unencrypted content; capture only on your authorized systems with narrow filters and delete captures after investigation."
+          }
+        }
+      },
     ],
     pitfalls: [
       {
@@ -1079,6 +1117,44 @@ export const linuxUnit2Part2Lessons: CourseLesson[] = [
             en: "Alert at 80%, escalate 90%; waiting for full is management by disaster.",
           },
         },
+      },
+      {
+        "title": {
+          "ar": "سيناريو سهل أولًا: كشف شذوذ الدخول من سجلاتك — خط أساس ثم عتبة (Login Anomaly Detection)",
+          "en": "Easy scenario first: detecting login anomalies from your logs — baseline, then threshold"
+        },
+        "paragraphs": {
+          "ar": [
+            "خادمك في مختبرك عادته خمس محاولات SSH فاشلة يوميًا من نسيان كلمات مرور. اليوم مئتان من عنوان واحد في ساعة. كشف الشذوذ (Anomaly Detection) بمدخله البسيط: عدّ، قارن بخط الأساس (Baseline)، أنذر عند تجاوز عتبة، ثم حقّق في نجاحات المصدر نفسه — فشل كثير ثم نجاح واحد هو القصة الأخطر.",
+            "شرح سطرًا سطرًا: (1) grep 'Failed password' يرشّح الفشل. (2) awk يستخرج عنوان المصدر. (3) sort | uniq -c | sort -nr يعدّ ويرتّب تنازليًا. (4) lastb يعرض محاولات الدخول الفاشلة المسجلة وlast يعرض الناجحة للمقارنة. (5) journalctl -u ssh --since يقيّد بزمن. شغّلها على سجل مختبرك واكتب خط أساس خادمك قبل أن تحتاجه.",
+            "ثم توسّع: اجعل السجلات دائمة (persistent journald) ومرسلة لجامع مركزي عبر rsyslog، وأتمت العدّ بتنبيه، واربط fail2ban بالحظر المؤقت. سجل يمحوه المهاجم محليًا لا يحمي أحدًا؛ النسخة المركزية هي الشاهد."
+          ],
+          "en": [
+            "Your lab server normally sees five failed SSH attempts a day from forgotten passwords. Today: two hundred from one address in an hour. Anomaly detection at its simple entry: count, compare to baseline, alert past a threshold, then investigate that source's successes — many failures then one success is the most dangerous story.",
+            "Line by line: (1) grep 'Failed password' filters failures. (2) awk extracts the source address. (3) sort | uniq -c | sort -nr counts and ranks descending. (4) lastb shows recorded failed logins and last shows successes for comparison. (5) journalctl -u ssh --since bounds by time. Run them on your lab log and write your server's baseline before you need it.",
+            "Then expand: make logs persistent (persistent journald) and shipped to a central collector via rsyslog, automate counting with alerts, and tie fail2ban to temporary blocking. A log an attacker erases locally protects no one; the central copy is the witness."
+          ]
+        },
+        "code": {
+          "language": "bash",
+          "snippet": "# عدّ فشل SSH لكل مصدر في سجلك أنت\ngrep 'Failed password' /var/log/auth.log | awk '{print $(NF-3)}' | sort | uniq -c | sort -nr | head\n# فشل وناجح للمقارنة\nsudo lastb -n 5\nlast -n 5\n# آخر ساعة فقط من journald\njournalctl -u ssh --since '1 hour ago' --no-pager | grep -c 'Failed password'",
+          "explanation": {
+            "ar": "مصدر واحد بـ212 فشلًا مقابل عادة خمسة يوميًا: شذوذ يستحق تحقيقًا فوريًا في نجاحاته.",
+            "en": "One source with 212 failures against a baseline of five a day: an anomaly demanding immediate investigation of its successes."
+          },
+          "expectedOutput": "    212 203.0.113.77\n      4 10.0.0.50\nbtmp begins Mon Dec 28 00:00:00 2026\nsanad    pts/0        10.0.0.50        Mon Dec 28 20:41   still logged in\n208"
+        },
+        "callout": {
+          "kind": "security",
+          "title": {
+            "ar": "زاوية الأمن — مختبرك أو خادمك المصرح فقط (Security Angle — Your Lab or Authorized Server Only)",
+            "en": "Security angle — your lab or authorized server only"
+          },
+          "body": {
+            "ar": "سطح الهجوم: تخمين كلمات مرور واختراق صامت يختبئ في ضجيج السجلات. الدفاع: خط أساس وعتبات وfail2ban وسجلات مركزية دائمة. حلّل سجلات أنظمتك المصرحة فقط.",
+            "en": "Attack surface: password guessing and quiet compromise hiding in log noise. Defense: baselines, thresholds, fail2ban, persistent central logs. Analyze only your authorized systems' logs."
+          }
+        }
       },
     ],
     pitfalls: [
