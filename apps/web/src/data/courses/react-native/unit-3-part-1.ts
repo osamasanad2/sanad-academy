@@ -313,8 +313,8 @@ import { FlatList, Text } from "react-native";
 
 type Lesson = { id: string; title: string };
 
-// Layout animations explain list changes; transform/opacity
-// only, so the UI thread composites instead of re-laying out.
+// حركات تخطيط تشرح تغييرات قائمة؛ transform/opacity
+// فقط، فيركّب خيط الواجهة بدل إعادة التخطيط.
 export function LessonList({ lessons }: { lessons: Lesson[] }) {
   return (
     <FlatList
@@ -334,12 +334,12 @@ export function LessonList({ lessons }: { lessons: Lesson[] }) {
   );
 }
 
-// Frame-budget checklist before shipping any animation:
-// 1. Only transform/opacity animated? No width/height/top.
-// 2. Worklet is small pure math, no JS-thread calls per frame.
-// 3. Images sized to display box, decoded before motion.
-// 4. Measured on a mid-range device, release build,
-//    UI + JS thread rates recorded before/after.`,
+// قائمة ميزانية إطار قبل شحن أي حركة:
+// 1. transform/opacity فقط متحركة؟ لا width/height/top.
+// 2. Worklet رياضيات نقية صغيرة، بلا استدعاءات خيط JS لكل إطار.
+// 3. صور بحجم صندوق عرض، مفكوكة قبل حركة.
+// 4. مقاس على جهاز متوسط، بناء إصدار،
+//    معدلات خيطي واجهة وJS مسجلة قبل/بعد.`,
           explanation: {
             ar: "حركات دخول متدرجة بسقف تأخير حتى لا تنتظر القائمة الطويلة، وخروج سريع، وانتقال تخطيط نابضي، وقائمة فحص ميزانية إطار مكتوبة بجانب الشيفرة.",
             en: "Staggered entering with a delay cap so long lists never wait, fast exiting, a springy layout transition, and a frame-budget checklist written beside the code.",
@@ -511,7 +511,7 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 
-const SNAPS = [520, 280, 60]; // closed, half, full (translateY)
+const SNAPS = [520, 280, 60]; // مغلق، نصف، كامل (translateY)
 
 export function BottomSheet() {
   const y = useSharedValue(SNAPS[1]);
@@ -638,9 +638,9 @@ export function TaskList() {
     </View>
   );
 }
-// Measurement report template (fill on a real device):
-// device: ____  build: release  UI fps: __  JS fps: __
-// worst stutter during: add/remove x10, observed: ____`,
+// قالب تقرير قياس (املأ على جهاز حقيقي):
+// جهاز: ____ بناء: إصدار UI fps: __ JS fps: __
+// أسوأ تقطع أثناء: إضافة/إزالة x10، ملاحظ: ____`,
           explanation: {
             ar: "هوية ثابتة لكل مهمة تجعل حركات التخطيط تتبع العنصر لا موضعه، وقالب تقرير القياس يجعل «ناعم» رقمًا قابلًا للمقارنة.",
             en: "Stable identity per task makes layout animations track the item, not its position, and the measurement template turns 'smooth' into a comparable number.",
@@ -701,8 +701,8 @@ export function TaskList() {
     ],
     playgroundMode: "readonly",
     code: `// react-native-animations-reanimated-gestures-demo.js
-// Plain-JS simulation of a spring integrator like withSpring:
-// semi-implicit Euler at 60fps toward a target, with velocity.
+// محاكاة JS عادية لمكامل نابض مثل withSpring:
+// أويلر شبه ضمني عند 60fps نحو هدف، بسرعة.
 
 function simulateSpring(options) {
   const stiffness = options.stiffness;
@@ -917,7 +917,7 @@ export function permissionUi(state: PermissionState): PermissionUi {
     case "granted":
       return { screen: "feature" };
     case "denied-askable":
-      // After two refusals stop pushing; keep the alternative.
+      // بعد رفضين توقف عن الدفع؛ احتفظ بالبديل.
       return { screen: "re-explain", showRetry: state.refusals < 2 };
     case "blocked":
       return {
@@ -1129,8 +1129,8 @@ export function ScanLessonCode({ onCode }: { onCode: (code: string) => void }) {
         },
         code: {
           language: "ts",
-          snippet: `// app.config.ts (excerpt): specific purpose strings,
-// unused library permissions explicitly blocked.
+          snippet: `// app.config.ts (مقتطف): سلاسل غرض محددة،
+// أذونات مكتبة غير مستخدمة محظورة صراحة.
 export default {
   expo: {
     name: "Sanad Academy",
@@ -1157,12 +1157,12 @@ export default {
     ],
   },
 };
-// Review checklist before submission:
-// 1. Manifest permissions == declared privacy forms, item by item.
-// 2. Every purpose string specific, honest, user-language.
-// 3. No background location, no precise location, no audio:
-//    blocked explicitly so libraries cannot re-add them.
-// 4. Denial alternatives tested for camera/location/notifications.`,
+// قائمة مراجعة قبل تقديم:
+// 1. أذونات بيان == نماذج خصوصية معلنة، بندًا بندًا.
+// 2. كل سلسلة غرض محددة، صادقة، بلغة مستخدم.
+// 3. لا موقع خلفية، لا موقع دقيق، لا صوت:
+//    محظورة صراحة فلا تستطيع مكتبات إعادة إضافتها.
+// 4. بدائل رفض مختبرة لكاميرا/موقع/إشعارات.`,
           explanation: {
             ar: "نصوص أغراض محددة بلغة المستخدم، وأذونات دنيا معلنة، وحظر صريح لما قد تضيفه المكتبات، وقائمة مطابقة قبل التقديم.",
             en: "Specific user-language purpose strings, minimal declared permissions, explicit blocking of what libraries might add, and a matching checklist before submission.",
@@ -1422,8 +1422,8 @@ export function NearbyGroups({ onCity }: { onCity: (city: string) => void }) {
         },
         solution: {
           language: "ts",
-          code: `// docs/permission-inventory.ts — living inventory, reviewed
-// before every store submission against the release build.
+          code: `// docs/permission-inventory.ts — جرد حي، يُراجع
+// قبل كل تقديم متجر مقابل بناء إصدار.
 export const permissionInventory = [
   {
     permission: "CAMERA",
@@ -1462,8 +1462,8 @@ export const permissionInventory = [
   },
 ] as const;
 
-// Submission gate: build fails review prep if any entry
-// lacks justification or declaration mapping.
+// بوابة تقديم: بناء يفشل تحضير مراجعة إن أي مدخل
+// يفتقر تبريرًا أو تعيين إعلان.
 export function inventoryProblems(): string[] {
   return permissionInventory
     .filter((entry) => !entry.justification || !entry.declaration)
@@ -1529,8 +1529,8 @@ export function inventoryProblems(): string[] {
     ],
     playgroundMode: "readonly",
     code: `// react-native-permissions-camera-location-demo.js
-// Plain-JS simulation of the permission state machine and
-// the honest UI decision for each state.
+// محاكاة JS عادية لآلة حالة إذن و
+// قرار واجهة صادق لكل حالة.
 
 function nextState(state, event) {
   if (state === "undetermined" && event === "grant") return "granted";
@@ -1725,14 +1725,14 @@ console.log("restricted -> " + uiFor("restricted"));`,
           snippet: `import { lazy, Suspense, useEffect } from "react";
 import { ActivityIndicator, InteractionManager, View } from "react-native";
 
-// Heavy rare screens load lazily, never in the entry path.
+// شاشات ثقيلة نادرة تُحمّل كسولًا، أبدًا في مسار دخول.
 const MapScreen = lazy(() => import("./MapScreen"));
 const EditorScreen = lazy(() => import("./EditorScreen"));
 
 export function DeferredInit() {
   useEffect(() => {
-    // Non-critical init waits until after first interaction,
-    // so it never taxes time-to-interactive.
+    // تهيئة غير حرجة تنتظر حتى بعد أول تفاعل،
+    // فلا تفرض ضريبة على زمن التفاعل أبدًا.
     const task = InteractionManager.runAfterInteractions(() => {
       void import("./analytics").then((m) => m.initAnalytics());
       void import("./remoteConfig").then((m) => m.refreshConfig());
@@ -1755,10 +1755,10 @@ export function HeavyRoute({ route }: { route: "map" | "editor" }) {
     </Suspense>
   );
 }
-// Startup budget (write yours, measure cold, median of 5):
-// reference device: mid-range Android, release build, Hermes on
-// time-to-interactive budget: <= 2000ms; splash hides on
-// real content ready, never on a fixed timer.`,
+// ميزانية بدء (اكتب خاصتك، قس باردًا، وسيط 5):
+// جهاز مرجع: Android متوسط، بناء إصدار، Hermes يعمل
+// ميزانية زمن تفاعل: <= 2000ms؛ بداية تخفي على
+// محتوى حقيقي جاهز، أبدًا على مؤقت ثابت.`,
           explanation: {
             ar: "شاشات ثقيلة كسولة الاستيراد، وتهيئات غير حرجة بعد أول تفاعل، وميزانية إقلاع مكتوبة بجهاز مرجعي وقياس بارد وسيطي.",
             en: "Heavy screens lazily imported, non-critical init after first interaction, and a written startup budget with reference device and cold median measurement.",
@@ -1882,7 +1882,7 @@ import { FlatList, Pressable, Text, TextInput, View } from "react-native";
 
 type Lesson = { id: string; title: string; minutes: number };
 
-// Expensive pure row: memo pays only with stable props.
+// صف نقي مكلف: memo يدفع فقط بخصائص مستقرة.
 const LessonRow = memo(function LessonRow({
   lesson,
   onOpen,
@@ -1898,8 +1898,8 @@ const LessonRow = memo(function LessonRow({
   );
 });
 
-// Search text state lives in its own small tree, so typing
-// never re-renders the list below it.
+// حالة نص بحث تعيش في شجرتها الصغيرة، فالكتابة
+// أبدًا تعيد تصيير القائمة أسفلها.
 function SearchBox({ onQuery }: { onQuery: (q: string) => void }) {
   const [text, setText] = useState("");
   return (
@@ -1975,8 +1975,8 @@ type CourseCard = { id: string; title: string; coverUrl: string };
 
 const ROW_HEIGHT = 96;
 
-// Server/CDN serves cover sized to display box x density,
-// never the original multi-megapixel upload.
+// خادم/CDN يقدم غلافًا بحجم صندوق عرض x كثافة،
+// أبدًا رفع ميغابكسل متعدد أصلي.
 function coverUri(url: string): string {
   return url + "?w=240&h=180&fit=crop&format=webp";
 }
@@ -2010,11 +2010,11 @@ export function CourseList({ courses }: { courses: CourseCard[] }) {
     />
   );
 }
-// Bundle discipline, checked per release:
-// - analyze bundle, list top 10 contributors by size
-// - delete libraries used for one function; write the function
-// - fonts: only weights actually rendered
-// - download-size budget documented beside startup budget`,
+// انضباط حزمة، مفحوص لكل إصدار:
+// - حلّل حزمة، اسرد أعلى 10 مساهمين بالحجم
+// - احذف مكتبات مستخدمة لدالة واحدة؛ اكتب الدالة
+// - خطوط: أوزان مصيَّرة فعليًا فقط
+// - ميزانية حجم تنزيل موثقة بجانب ميزانية بدء`,
           explanation: {
             ar: "ارتفاع ثابت مع `getItemLayout`، ونوافذ عرض مضبوطة، وصور بحجم عرضها مخزنة مؤقتًا، وانضباط حزمة موثق بجانب الشيفرة.",
             en: "Fixed height with getItemLayout, tuned render windows, display-sized cached images, and bundle discipline documented beside the code.",
@@ -2185,8 +2185,8 @@ export function CourseList({ courses }: { courses: CourseCard[] }) {
         },
         solution: {
           language: "ts",
-          code: `// startup-timing.ts — stage marks, reported in dev and
-// sampled in production builds for budget tracking.
+          code: `// startup-timing.ts — علامات مرحلة، مُبلّغة في تطوير و
+// معيّنة في بناءات إنتاج لتتبع ميزانية.
 const marks = new Map<string, number>();
 const origin = Date.now();
 
@@ -2204,19 +2204,19 @@ export function startupReport(): string {
   return lines.join("\\n");
 }
 
-// Usage in entry path:
+// استخدام في مسار دخول:
 //   mark("entry-start");
-//   ...light root render only...
+//   ...تصيير جذر خفيف فقط...
 //   mark("first-frame");
 //   InteractionManager.runAfterInteractions(() => {
 //     mark("deferred-init-start");
 //     void initAnalyticsAndConfig().then(() => mark("deferred-init-done"));
 //   });
 //
-// Report template (cold, median of 5, release build):
-// device: ____  Hermes: on
-// before: TTI ____ms  heaviest stages: ____
-// after deferral: TTI ____ms  budget: <= 2000ms  verdict: ____`,
+// قالب تقرير (بارد، وسيط 5، بناء إصدار):
+// جهاز: ____ Hermes: يعمل
+// قبل: TTI ____ms أثقل مراحل: ____
+// بعد تأجيل: TTI ____ms ميزانية: <= 2000ms حكم: ____`,
           explanation: {
             ar: "علامات مراحل بسيطة تكشف أثقل خطوة إقلاع، وقالب تقرير بارد وسيطي يجعل التأجيل نتيجة مقاسة لا ادعاء.",
             en: "Simple stage marks reveal the heaviest startup step, and a cold median report template makes deferral a measured result, not a claim.",
@@ -2257,12 +2257,12 @@ import { Image } from "expo-image";
 type Item = { id: string; title: string; thumbUrl: string };
 const ROW = 72;
 
-// Diagnosis record (fill before touching code):
-// scenario: fast scroll 500 items, release build, device ____
-// before: UI fps __  JS fps __  worst symptom: ____
-// verdict: image decode (UI) / row render (JS) / both
-// fix applied (one only): display-sized thumbs + light row
-// after:  UI fps __  JS fps __  difference: ____
+// سجل تشخيص (املأ قبل لمس كود):
+// سيناريو: تمرير سريع 500 عنصر، بناء إصدار، جهاز ____
+// قبل: UI fps __ JS fps __ أسوأ عرض: ____
+// حكم: فك صورة (واجهة) / تصيير صف (JS) / كلاهما
+// إصلاح مطبق (واحد فقط): مصغرات بحجم عرض + صف خفيف
+// بعد: UI fps __ JS fps __ فرق: ____
 
 const Row = memo(function Row({ item }: { item: Item }) {
   return (
@@ -2359,8 +2359,8 @@ export function FastList({ items }: { items: Item[] }) {
     ],
     playgroundMode: "readonly",
     code: `// react-native-performance-hermes-profiling-demo.js
-// Plain-JS frame-budget profiler simulation: given per-frame
-// JS-thread and UI-thread work, report dropped frames at 60Hz.
+// محاكاة محلل ميزانية إطار JS عادية: بعمل إطار
+// خيط JS وخيط واجهة، بلّغ إطارات مسقطة عند 60Hz.
 
 const FRAME_BUDGET_MS = 1000 / 60;
 
@@ -2564,7 +2564,7 @@ console.log("frame budget at 60Hz: " + FRAME_BUDGET_MS.toFixed(1) + "ms per thre
         },
         code: {
           language: "ts",
-          snippet: `// eas.json — three profiles, separated environments/channels.
+          snippet: `// eas.json — ثلاثة ملفات، بيئات/قنوات منفصلة.
 export const easProfiles = {
   cli: { version: ">= 12.0.0", appVersionSource: "remote" },
   build: {
@@ -2591,13 +2591,13 @@ export const easProfiles = {
     production: {},
   },
 };
-// Environment values (API URLs, public keys) live in secure
-// EAS environment configuration per APP_ENV, injected at
-// build time. No secrets in repo, no manual switching.
-// Release gate before production build:
-// 1. APP_ENV=production verified in build log.
-// 2. Version bumped, code tagged, release notes written.
-// 3. Preview build of same commit tested on real devices.`,
+// قيم بيئة (URLs API، مفاتيح عامة) تعيش في إعدادات
+// بيئة EAS آمنة لكل APP_ENV، محقونة وقت
+// بناء. بلا أسرار في مستودع، بلا تبديل يدوي.
+// بوابة إصدار قبل بناء إنتاج:
+// 1. APP_ENV=production موثّق في سجل بناء.
+// 2. نسخة رُفعت، كود وُسم، ملاحظات إصدار مكتوبة.
+// 3. بناء معاينة لنفس التزام مختبر على أجهزة حقيقية.`,
           explanation: {
             ar: "ثلاث وصفات بناء ببيئات وقنوات منفصلة وزيادة بناء تلقائية للإنتاج، وبوابة تحقق قبل بناء المتجر تمنع تسرب بيئة خاطئة.",
             en: "Three build recipes with separated environments and channels and automatic production increment, plus a pre-store verification gate preventing wrong-environment leakage.",
@@ -2707,8 +2707,8 @@ export const easProfiles = {
         },
         code: {
           language: "ts",
-          snippet: `// app.config.ts (excerpt): fingerprint runtime version so
-// any native change automatically starts a new OTA line.
+          snippet: `// app.config.ts (مقتطف): نسخة تشغيل بصمة فأي
+// تغيير أصلي يبدأ خط OTA جديدًا تلقائيًا.
 export default {
   expo: {
     name: "Sanad Academy",
@@ -2717,8 +2717,8 @@ export default {
     runtimeVersion: { policy: "fingerprint" },
     updates: {
       url: "https://u.expo.dev/PROJECT_ID",
-      // Check on launch, apply on next restart by default:
-      // never yank a running session into new code mid-task.
+      // افحص عند إطلاق، طبّق عند إعادة تشغيل تالية افتراضيًا:
+      // أبدًا تنتزع جلسة عاملة لكود جديد منتصف مهمة.
       checkAutomatically: "ON_LOAD",
       fallbackToCacheTimeout: 0,
     },
@@ -2727,13 +2727,13 @@ export default {
     },
   },
 };
-// Publishing discipline (documented, reviewed):
+// انضباط نشر (موثق، مراجع):
 // 1. eas update --branch preview --message "fix: ..."
-// 2. Test on preview builds (current + one old runtime).
-// 3. Promote same update to production branch gradually.
-// 4. Monitor crashes; rollback = republish previous update
-//    or repoint channel to the last known-good branch.
-// Native change? New runtime version + store build. Always.`,
+// 2. اختبر على بناءات معاينة (حالي + تشغيل قديم واحد).
+// 3. رقِّ نفس تحديث لفرع إنتاج تدريجيًا.
+// 4. راقب انهيارات؛ تراجع = إعادة نشر تحديث سابق
+//    أو إعادة توجيه قناة لآخر فرع سليم معروف.
+// تغيير أصلي؟ نسخة تشغيل جديدة + بناء متجر. دائمًا.`,
           explanation: {
             ar: "بصمة إصدار تشغيل تلقائية، وتحديث يطبق عند إعادة تشغيل لا وسط مهمة، وانضباط نشر معاينة قبل إنتاج مع خطة تراجع مكتوبة.",
             en: "Automatic fingerprint runtime version, updates applying on restart not mid-task, and preview-before-production publishing discipline with a written rollback plan.",
@@ -2803,12 +2803,12 @@ export function shipDecision(change: ChangeKind): ShipDecision {
   }
 }
 
-// Rollout gate example:
-// stage 1: preview channel, team devices, 1 day
-// stage 2: production 10%, crash rate watched 24h
-// stage 3: 50%, then 100% only while crash-free rate holds
-// rollback trigger: crash-free drop > 0.5pt or core-flow break
-// rollback action: republish last known-good update immediately`,
+// مثال بوابة إطلاق:
+// مرحلة 1: قناة معاينة، أجهزة فريق، يوم واحد
+// مرحلة 2: إنتاج 10%، معدل انهيار مراقب 24 ساعة
+// مرحلة 3: 50%، ثم 100% فقط بينما معدل خالٍ من انهيار يصمد
+// مطلق تراجع: انخفاض خالٍ من انهيار > 0.5 نقطة أو كسر تدفق أساسي
+// إجراء تراجع: إعادة نشر آخر تحديث سليم معروف فورًا`,
           explanation: {
             ar: "دالة قرار شحن شاملة تفصل هوائيًا عن بناء متجر بلا منطقة رمادية، وبوابة طرح تدريجي بمحفز تراجع رقمي معلن مسبقًا.",
             en: "An exhaustive shipping-decision function separating OTA from store build with no gray zone, and a gradual-rollout gate with a pre-declared numeric rollback trigger.",
@@ -2974,7 +2974,7 @@ export function shipDecision(change: ChangeKind): ShipDecision {
         },
         solution: {
           language: "ts",
-          code: `// release-gate.ts — checked and signed before production build.
+          code: `// release-gate.ts — مفحوص وموقّع قبل بناء إنتاج.
 export type ReleaseGate = {
   environmentConfirmedProduction: boolean;
   versionBumped: boolean;
@@ -3000,8 +3000,8 @@ export function gateProblems(gate: ReleaseGate): string[] {
     .map((key) => labels[key]);
 }
 
-// Rule: production build command runs only when
-// gateProblems(gate) is empty and a second person reviewed it.`,
+// قاعدة: أمر بناء إنتاج يعمل فقط حين
+// gateProblems(gate) فارغ وشخص ثانٍ راجعه.`,
           explanation: {
             ar: "بوابة إصدار مكتوبة قابلة للفحص تمنع أخطاء بيئة ورقم ووسم وخصوصية قبل أن تصل بناء متجر، بمراجعة شخص ثانٍ.",
             en: "A written checkable release gate preventing environment, number, tag, and privacy errors before they reach a store build, with second-person review.",
@@ -3035,7 +3035,7 @@ export function gateProblems(gate: ReleaseGate): string[] {
         },
         solution: {
           language: "ts",
-          code: `// docs/ota-incident-runbook.ts — tested on preview channel.
+          code: `// docs/ota-incident-runbook.ts — مختبر على قناة معاينة.
 export const otaRunbook = {
   trigger:
     "Crash-free rate drops > 0.5pt within rollout window, " +
@@ -3055,13 +3055,13 @@ export const otaRunbook = {
     "Real-device check + crash dashboard recovery, never " +
     "publish-command success alone.",
   rehearsal: {
-    previewRollbackMinutes: 0, // fill from actual rehearsal
-    lastRehearsedOn: "", // date; repeat quarterly
+    previewRollbackMinutes: 0, // املأ من تمرين فعلي
+    lastRehearsedOn: "", // تاريخ؛ كرر ربع سنويًا
   },
 } as const;
 
-// Rule: an untested rollback plan is hope, not a plan.
-// Rehearse on preview quarterly and after team changes.`,
+// قاعدة: خطة تراجع غير مختبرة أمل، لا خطة.
+// تمرّن على معاينة ربع سنويًا وبعد تغييرات فريق.`,
           explanation: {
             ar: "دليل حادث بمحفز رقمي وخطوات وصلاحيات وتأكيد جهاز حقيقي، وتدريب معاينة دوري بزمن مقاس لا افتراض جاهزية.",
             en: "An incident runbook with numeric trigger, steps, permissions, and real-device confirmation, plus periodic preview rehearsal with measured time, not assumed readiness.",
@@ -3122,8 +3122,8 @@ export const otaRunbook = {
     ],
     playgroundMode: "readonly",
     code: `// react-native-eas-build-ota-updates-demo.js
-// Plain-JS simulation of the OTA shipping decision:
-// compatibility first, then gradual rollout gate.
+// محاكاة JS عادية لقرار شحن OTA:
+// توافق أولًا، ثم بوابة إطلاق تدريجي.
 
 function decideUpdate(update, build) {
   if (update.runtimeVersion !== build.runtimeVersion) {

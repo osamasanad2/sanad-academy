@@ -160,8 +160,8 @@ import { Pressable, Text, View } from "react-native";
 
 type Lesson = { id: string; title: string; minutes: number };
 
-// Heavy work is chunked off the tap handler so the JS thread
-// stays free to answer touches between chunks.
+// عمل ثقيل يُقسّم بعيدًا عن معالج النقر فيبقى خيط JS
+// حرًا للرد على اللمسات بين القطع.
 async function totalMinutesChunked(lessons: Lesson[]): Promise<number> {
   let total = 0;
   for (let i = 0; i < lessons.length; i += 500) {
@@ -226,11 +226,11 @@ export function CourseStats({ lessons }: { lessons: Lesson[] }) {
         },
         code: {
           language: "ts",
-          snippet: `// Checking at runtime which architecture a build is running,
-// useful when a library behaves differently across builds.
+          snippet: `// فحص وقت التشغيل أي معمارية يعمل بها بناء،
+// مفيد حين مكتبة تتصرف مختلفًا عبر البناءات.
 import { Platform } from "react-native";
 
-// Fabric exposes a global marker on the New Architecture.
+// Fabric يعرض علامة عامة على المعمارية الجديدة.
 declare const global: { nativeFabricUIManager?: unknown };
 
 export function architectureLabel(): string {
@@ -242,7 +242,7 @@ export function architectureLabel(): string {
   );
 }
 
-// Example use in a diagnostics screen:
+// مثال استخدام في شاشة تشخيص:
 // architectureLabel() -> "ios / New Architecture (Fabric)"`,
           explanation: {
             ar: "فحص بسيط لوجود مدير `Fabric` يخبرك أي بنية يعمل عليها البناء الحالي، مفيد عند تشخيص اختلاف سلوك مكتبة بين بناءين.",
@@ -490,10 +490,10 @@ import { InteractionManager, Text, View } from "react-native";
 
 type Report = { title: string; score: number };
 
-// Diagnosis: Perf Monitor shows UI fps healthy, JS fps collapsed
-// at open -> synchronous report building blocks the JS thread.
-// Fix: defer heavy work until interactions settle, chunk it,
-// and show an honest placeholder meanwhile.
+// تشخيص: مراقب الأداء يعرض UI fps سليمًا، JS fps منهارًا
+// عند الفتح -> بناء تقرير تزامني يحظر خيط JS.
+// إصلاح: أجّل العمل الثقيل حتى تستقر التفاعلات، قسّمه،
+// واعرض عنصرًا نائبًا صادقًا في الأثناء.
 export function ReportScreen({ raw }: { raw: string }) {
   const [report, setReport] = useState<Report | null>(null);
 
@@ -579,7 +579,7 @@ export function ReportScreen({ raw }: { raw: string }) {
     ],
     playgroundMode: "readonly",
     code: `// react-native-mental-model-new-architecture-demo.js
-// Simulates reconciliation: React diffs descriptions, only host-view changes cross to native.
+// يحاكي المصالحة: React يفرّق الأوصاف، تغييرات عرض مضيف فقط تعبر للأصلي.
 
 const hostTypes = new Set(["View", "Text", "Image", "Pressable"]);
 
@@ -607,7 +607,7 @@ function diff(prev, next) {
 }
 
 const card = (done) => ({
-  type: "LessonCard", // intermediate component: no native existence
+  type: "LessonCard", // مكوّن وسيط: بلا وجود أصلي
   children: [
     { type: "View", props: { padding: 16 }, children: [
       { type: "Text", props: { text: "Mental model" } },
@@ -783,7 +783,7 @@ console.log("No DOM was involved: leaves are native View/Text/Pressable objects.
         },
         code: {
           language: "ts",
-          snippet: `// app.config.ts - the single source of native identity.
+          snippet: `// app.config.ts - مصدر وحيد للهوية الأصلية.
 import type { ExpoConfig } from "expo/config";
 
 const isDev = process.env.APP_VARIANT === "development";
@@ -853,24 +853,24 @@ export default config;`,
         },
         code: {
           language: "ts",
-          snippet: `// eas.json (shown as typed data) - build profiles per purpose.
+          snippet: `// eas.json (معروض كبيانات مكتوبة النوع) - ملفات بناء لكل غرض.
 export const easProfiles = {
   development: {
-    developmentClient: true, // your own dev build, live JS
+    developmentClient: true, // بناء تطويرك الخاص، JS حي
     distribution: "internal",
     android: { buildType: "apk" },
   },
   preview: {
-    distribution: "internal", // testers, production-like
+    distribution: "internal", // مختبرون، شبيه إنتاج
     channel: "preview",
   },
   production: {
     autoIncrement: true,
-    channel: "production", // EAS Update target channel
+    channel: "production", // قناة هدف EAS Update
   },
 } as const;
 
-// Commands this enables:
+// أوامر يمكّنها هذا:
 //   eas build --profile development --platform android
 //   eas build --profile production --platform all
 //   eas update --channel production --message "Fix lesson count"`,
@@ -910,7 +910,7 @@ export const easProfiles = {
         },
         code: {
           language: "ts",
-          snippet: `// A written-criteria decision, encoded so the team can revisit it.
+          snippet: `// قرار معايير مكتوبة، مرمّز ليستطيع الفريق إعادة زيارته.
 type ProjectFacts = {
   needsCustomNativeCode: boolean;
   hasNativeTeam: boolean;
@@ -1080,10 +1080,10 @@ export function recommendWorkflow(facts: ProjectFacts): string {
         },
         solution: {
           language: "ts",
-          code: `// ADR: workflow decision for the homework app.
-// Facts: notifications + camera + secure storage are all in
-// Expo SDK with config plugins. Team: 2 React devs, no Mac.
-// Deadline: 3 months. No custom native code identified.
+          code: `// ADR: قرار سير عمل لتطبيق الواجبات.
+// حقائق: إشعارات + كاميرا + تخزين آمن كلها في
+// Expo SDK بإضافات إعدادات. فريق: مطورا React، بلا Mac.
+// موعد: 3 أشهر. لا كود أصلي مخصص محدد.
 export const decision = {
   workflow: "Managed + development build + EAS Build/Update",
   reasons: [
@@ -1154,8 +1154,8 @@ export const plan: Change[] = [
 ];
 
 // plan.map(releaseChannel) ->
-// [OTA, build+store, OTA]; OTA code using the scanner ships
-// only after the new runtimeVersion build reaches users.`,
+// [OTA, build+store, OTA]؛ كود OTA يستخدم الماسح يُشحن
+// فقط بعد وصول بناء runtimeVersion الجديد للمستخدمين.`,
           explanation: {
             ar: "تصنيف بسؤال واحد حاسم عن الشيفرة الأصلية والأذونات، مع فصل نسخ التشغيل حتى لا تنهار أبنية قديمة بتحديث يحتاج مكتبة لم تصلها.",
             en: "Classification by one decisive question about native code and permissions, with runtime versions separated so old builds never crash on an update needing a library they lack.",
@@ -1216,7 +1216,7 @@ export const plan: Change[] = [
     ],
     playgroundMode: "readonly",
     code: `// react-native-expo-vs-bare-workflow-demo.js
-// Scores a project against written criteria and recommends a workflow.
+// يقيّم مشروعًا مقابل معايير مكتوبة ويوصي بسير عمل.
 
 function recommend(facts) {
   const reasons = [];
@@ -1608,7 +1608,7 @@ export function SettingsScreen({ sections }: { sections: SettingsSection[] }) {
     setRefreshing(false);
   }
 
-  // Known, small count: ScrollView is the right tool here.
+  // عدد معروف صغير: ScrollView الأداة الصحيحة هنا.
   return (
     <ScrollView
       style={styles.screen}
@@ -2024,7 +2024,7 @@ const styles = StyleSheet.create({
     ],
     playgroundMode: "readonly",
     code: `// react-native-core-components-demo.js
-// Audits a screen description for accessibility and layout rules.
+// يدقّق وصف شاشة لقواعد إمكانية وصول وتخطيط.
 
 const MIN_TOUCH = 48;
 
@@ -2715,7 +2715,7 @@ const styles = StyleSheet.create({
 
 type PlaceCardProps = {
   name: string;
-  // Map placeholder stands in for a native map view.
+  // عنصر نائب خريطة يقف مكان عرض خريطة أصلي.
 };
 
 export function PlaceCard({ name }: PlaceCardProps) {
@@ -2742,11 +2742,11 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   headerRow: { flexDirection: "row", alignItems: "center", gap: 10 },
-  // Title owns the flexible space and truncates; pin stays fixed.
+  // العنوان يملك المساحة المرنة ويقتطع؛ الدبوس يبقى ثابتًا.
   title: { flex: 1, fontSize: 17, fontWeight: "700", color: "#14213d" },
   pin: { fontSize: 18 },
-  // Inside ScrollView there is no remaining height to flex into,
-  // so the map owns an explicit aspect ratio instead.
+  // داخل ScrollView لا ارتفاع متبقٍ للانثناء فيه،
+  // فالخريطة تملك نسبة أبعاد صريحة بدلًا.
   map: {
     width: "100%",
     aspectRatio: 16 / 9,
@@ -2817,7 +2817,7 @@ const styles = StyleSheet.create({
     ],
     playgroundMode: "readonly",
     code: `// react-native-stylesheet-flexbox-layout-demo.js
-// Simulates a flex column/row solver plus RTL start/end mirroring.
+// يحاكي حلّال عمود/صف flex زائد عكس بداية/نهاية RTL.
 
 function solveColumn(containerHeight, children) {
   const fixed = children.filter((c) => !c.flex).reduce((s, c) => s + c.height, 0);

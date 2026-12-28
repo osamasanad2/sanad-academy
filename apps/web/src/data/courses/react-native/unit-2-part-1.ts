@@ -76,7 +76,7 @@ type PreferencesState = {
   setLocale: (locale: "ar" | "en") => void;
 };
 
-// Global client state only: no server data, no form text.
+// حالة عميل عامة فقط: بلا بيانات خادم، بلا نص نموذج.
 export const usePreferences = create<PreferencesState>()((set) => ({
   theme: "light",
   locale: "ar",
@@ -85,8 +85,8 @@ export const usePreferences = create<PreferencesState>()((set) => ({
   setLocale: (locale) => set({ locale }),
 }));
 
-// Narrow selectors: this header re-renders only when theme changes,
-// not when locale changes.
+// محددات ضيقة: هذه الترويسة تعيد التصيير فقط عند تغير السمة،
+// لا عند تغير المحلية.
 export function useTheme() {
   return usePreferences((s) => s.theme);
 }`,
@@ -130,7 +130,7 @@ export function useTheme() {
 type SessionState = { userId: string | null; role: "learner" | "admin" | null };
 const initialState: SessionState = { userId: null, role: null };
 
-// Every change is a named, auditable action through a pure reducer.
+// كل تغيير إجراء مسمى قابل للتدقيق عبر مخفّض نقي.
 export const sessionSlice = createSlice({
   name: "session",
   initialState,
@@ -283,7 +283,7 @@ export const useCart = create<CartState>()((set) => ({
   clear: () => set({ items: [] }),
 }));
 
-// Derived, never stored: one source of truth (items).
+// مشتق، أبدًا مخزن: مصدر حقيقة واحد (items).
 export function useCartTotalCents() {
   return useCart((s) => s.items.reduce((sum, i) => sum + i.priceCents, 0));
 }`,
@@ -369,10 +369,10 @@ export function useCartTotalCents() {
         },
         solution: {
           language: "tsx",
-          code: `// search text: local (dies with screen)
-// restaurant list, order status: server (API owns, cache+invalidate)
-// cart items, theme, selected address id: global client
-// open tab: local. cart total: derived, never stored.
+          code: `// نص بحث: محلي (يموت مع الشاشة)
+// قائمة مطاعم، حالة طلب: خادم (API يملك، ذاكرة+إبطال)
+// عناصر سلة، سمة، معرّف عنوان مختار: عميل عام
+// تبويب مفتوح: محلي. مجموع سلة: مشتق، أبدًا مخزن.
 import { create } from "zustand";
 
 type Item = { dishId: string; priceCents: number };
@@ -426,17 +426,17 @@ export const useTotal = () =>
           code: `import { useState } from "react";
 import { create } from "zustand";
 
-// Typing: local to the search screen.
+// كتابة: محلية لشاشة البحث.
 export function SearchScreen() {
   const [query, setQuery] = useState("");
-  return null; // render list filtered by query (server data via query cache)
+  return null; // صيّر قائمة مرشحة بالاستعلام (بيانات خادم عبر ذاكرة استعلام)
 }
 
-// Theme + session identity: small global store, narrow selectors.
+// سمة + هوية جلسة: مخزن عام صغير، محددات ضيقة.
 type AppState = { theme: "light" | "dark"; userId: string | null };
 export const useApp = create<AppState>()(() => ({ theme: "light", userId: null }));
 export const useTheme = () => useApp((s) => s.theme);
-// Tokens never enter this store: SecureStore owns them.`,
+// رموز أبدًا تدخل هذا المخزن: SecureStore يملكها.`,
           explanation: {
             ar: "فصل معدل التغير يوقف إعادة التصيير الشاملة، وفصل الملكية يبقي الرموز خارج المخزن العادي.",
             en: "Separating change rates stops app-wide re-renders, and separating ownership keeps tokens out of the ordinary store.",
@@ -497,8 +497,8 @@ export const useTheme = () => useApp((s) => s.theme);
     ],
     playgroundMode: "readonly",
     code: `// react-native-state-management-decision-demo.js
-// Plain JS simulation: a tiny selector store + derived values.
-// Shows that subscribers wake only when their slice changes.
+// محاكاة JS عادية: مخزن محدد صغير + قيم مشتقة.
+// يعرض أن المشتركين يستيقظون فقط عند تغير شريحتهم.
 
 function createStore(initial) {
   let state = { ...initial };
@@ -716,14 +716,14 @@ export async function apiGet<T>(path: string, signal?: AbortSignal): Promise<T> 
       headers: { Accept: "application/json" },
     });
   } catch (e) {
-    if (e instanceof Error && e.name === "AbortError") throw e; // caller cancelled
+    if (e instanceof Error && e.name === "AbortError") throw e; // المنادي ألغى
     throw { kind: "network", message: "No connection" } satisfies ApiError;
   }
   if (!response.ok) {
     throw { kind: "http", status: response.status, message: response.statusText } satisfies ApiError;
   }
   try {
-    return (await response.json()) as T; // validate shape here in real code
+    return (await response.json()) as T; // تحقق من الشكل هنا في كود حقيقي
   } catch {
     throw { kind: "parse", message: "Malformed response" } satisfies ApiError;
   }
@@ -758,7 +758,7 @@ export async function apiGet<T>(path: string, signal?: AbortSignal): Promise<T> 
           ],
           en: [
             "The query key is the data identity in cache, and its design decides invalidation precision later. Make it a hierarchical array: resource type, then id, then filters as a stable object. Every variable changing the result belongs in the key: course id, search text, page, and language if the response varies by it. Omitting a variable means confidently showing another query data, a bug hard to trace because it appears 'sometimes' depending on visit order. Invalidation after a mutation uses the key or its prefix: after completing a lesson invalidate that course progress and list, not the whole app cache; refetching everything is a network and battery punishment for the user.",
-            "Stale time and retries are per-resource decisions. A near-static catalog: minutes of staleness, two retries. Live data like order status: seconds of staleness, refetch when the screen regains focus. Default three retries with exponential backoff suits the transient, but delays showing a real error; for an interactive request the user awaits you may reduce it, for background fetch increase it. Most importantly: never retry 4xx errors; a rejected request will be rejected again. Pass a retry function inspecting your client classified error kind, so classification integrates with policy. The table summarizes tuning by data nature.",
+            "Stale time and retries are per-resource decisions. A near-static catalog: minutes of staleness, two retries. Live data like order status: seconds of staleness, refetch when the screen regains focus. Default three retries with exponential backoff suits the transient, but delays showing a real error; for an interactive request the user awaits you may reduce it, for background fetch increase it. Most importantly: أبدًا تعيد محاولة 4xx errors; a rejected request will be rejected again. Pass a retry function inspecting your client classified error kind, so classification integrates with policy. The table summarizes tuning by data nature.",
           ],
         },
         code: {
@@ -770,14 +770,14 @@ type Lesson = { id: string; title: string; minutes: number };
 
 export function useLessons(courseId: string, query: string) {
   return useQuery<Lesson[], ApiError>({
-    // Hierarchical key: every result-changing variable included.
+    // مفتاح هرمي: كل متغير مغير للنتيجة مشمول.
     queryKey: ["lessons", courseId, { query }],
     queryFn: ({ signal }) =>
       apiGet<Lesson[]>(\`/courses/\${courseId}/lessons?q=\${encodeURIComponent(query)}\`, signal),
-    staleTime: 5 * 60_000, // catalog changes slowly: 5 minutes fresh
+    staleTime: 5 * 60_000, // كتالوج يتغير ببطء: 5 دقائق طازج
     retry: (failureCount, error) => {
-      if (error.kind === "http" && error.status < 500) return false; // never retry 4xx
-      return failureCount < 3; // transient only, exponential backoff by default
+      if (error.kind === "http" && error.status < 500) return false; // أبدًا تعيد محاولة 4xx
+      return failureCount < 3; // عابر فقط، تراجع أسي افتراضيًا
     },
   });
 }`,
@@ -923,7 +923,7 @@ export function useLessonFeed(courseId: string) {
 }
 
 // In the screen: onEndReached={() => { if (hasNextPage && !isFetchingNextPage) fetchNextPage(); }}
-// Footer: isFetchingNextPage -> loading more; !hasNextPage -> end; error -> retry page.`,
+// تذييل: isFetchingNextPage -> تحميل المزيد؛ !hasNextPage -> نهاية؛ خطأ -> إعادة صفحة.`,
           explanation: {
             ar: "صفحات بمؤشر ثابت، ونهاية معلنة بغياب المؤشر، وحارس يمنع طلبات مكررة أثناء الجلب أو بعد النهاية.",
             en: "Cursor-anchored pages, end declared by absent cursor, and a guard preventing duplicate requests during fetch or after the end.",
@@ -1145,10 +1145,10 @@ export function LessonListState(p: Props) {
     ],
     playgroundMode: "readonly",
     code: `// react-native-async-networking-data-fetching-demo.js
-// Plain JS simulation: query cache staleness + retry with backoff.
+// محاكاة JS عادية: قدم ذاكرة استعلام + إعادة بتراجع.
 
 const cache = new Map();
-let clock = 0; // seconds, simulated
+let clock = 0; // ثوانٍ، محاكاة
 let serverCalls = 0;
 
 async function fakeFetch(key, failTimes) {
@@ -1352,7 +1352,7 @@ console.log("lesson: fresh cache skips network; stale refetches; transient error
 
 const storage = new MMKV({ id: "preferences" });
 
-// Typed wrapper: keys declared once, defaults explicit.
+// غلاف مكتوب النوع: مفاتيح معلنة مرة، افتراضيات صريحة.
 export const preferences = {
   getTheme(): "light" | "dark" {
     return storage.getString("theme") === "dark" ? "dark" : "light";
@@ -1367,11 +1367,11 @@ export const preferences = {
     storage.set("locale", locale);
   },
   clearAccountData() {
-    storage.delete("lastCourseId"); // on logout: account-scoped keys go
+    storage.delete("lastCourseId"); // عند تسجيل خروج: مفاتيح نطاق حساب تذهب
   },
 };
 
-// Synchronous: first render already knows the theme, no flash.
+// تزامني: أول تصيير يعرف السمة أصلًا، بلا وميض.
 const initialTheme = preferences.getTheme();`,
           explanation: {
             ar: "مفاتيح معلنة مرة واحدة وقيم افتراضية صريحة وقراءة متزامنة تمنع وميض المظهر، ومسح بيانات الحساب عند الخروج.",
@@ -1427,7 +1427,7 @@ export async function initNotes() {
 }
 
 export async function notesForCourse(courseId: string) {
-  // Parameterized: user input never becomes SQL text.
+  // مُعامَل: مدخل مستخدم أبدًا يصبح نص SQL.
   return db.getAllAsync<{ id: string; body: string }>(
     "SELECT id, body FROM notes WHERE course_id = ? ORDER BY updated_at DESC",
     [courseId],
@@ -1666,11 +1666,11 @@ export async function migrate() {
         },
         solution: {
           language: "ts",
-          code: `// theme -> MMKV (small, synchronous at startup, no flash)
-// downloaded lessons -> SQLite (records, search, sort, indexes)
-// refresh token -> SecureStore (Keychain/Keystore, never plaintext)
-// last position -> MMKV or AsyncStorage (small client value)
-// password -> never stored anywhere on device
+          code: `// سمة -> MMKV (صغير، تزامني عند البدء، بلا وميض)
+// دروس منزلة -> SQLite (سجلات، بحث، فرز، فهارس)
+// رمز تحديث -> SecureStore (Keychain/Keystore، أبدًا نص عادي)
+// موضع أخير -> MMKV أو AsyncStorage (قيمة عميل صغيرة)
+// كلمة مرور -> أبدًا مخزنة في أي مكان على الجهاز
 import { MMKV } from "react-native-mmkv";
 const prefs = new MMKV({ id: "preferences" });
 export const savePosition = (lessonId: string, seconds: number) =>
@@ -1788,13 +1788,13 @@ export async function migrateToV2() {
     ],
     playgroundMode: "readonly",
     code: `// react-native-storage-mmkv-sqlite-demo.js
-// Plain JS simulation: key-value preferences + indexed record lookup + migration.
+// محاكاة JS عادية: تفضيلات مفتاح-قيمة + بحث سجل مفهرس + ترحيل.
 
-const prefs = new Map(); // MMKV-like: synchronous small values
+const prefs = new Map(); // شبيه MMKV: قيم صغيرة تزامنية
 prefs.set("theme", "dark");
 console.log("startup theme (sync, no flash):", prefs.get("theme") ?? "light");
 
-// SQLite-like: records with an index by courseId.
+// شبيه SQLite: سجلات بفهرس بحسب courseId.
 let notes = [
   { id: "n1", courseId: "rn", body: "selectors", updatedAt: 3 },
   { id: "n2", courseId: "flutter", body: "widgets", updatedAt: 2 },
@@ -1808,7 +1808,7 @@ for (const n of notes) {
 const rnNotes = [...index.get("rn")].sort((a, b) => b.updatedAt - a.updatedAt);
 console.log("indexed lookup rn:", rnNotes.map((n) => n.body).join(", "));
 
-// Migration v1 -> v2: add favorite with default, verify row count.
+// ترحيل v1 -> v2: أضف favorite بافتراضي، تحقق عدد الصفوف.
 const before = notes.length;
 notes = notes.map((n) => ({ favorite: 0, ...n }));
 console.log("migration rows before/after:", before, notes.length, "preserved:", before === notes.length);
@@ -1953,7 +1953,7 @@ console.log("secret check: refresh token -> SecureStore, never this plaintext st
     explanationEn: [
       "Two tokens, not one, are the heart of modern mobile auth. The **access token** is short-lived in minutes, accompanies every request, and its theft is damage limited by its short life. The **refresh token** is long-lived in days or weeks, sent only to one refresh endpoint, and its theft is a full session, so its place is secure storage alone, treated like a password. **Refresh rotation** makes each refresh issue a new refresh token and invalidate the old; if the old appears again that signals theft or copying, so the server invalidates the whole token family and forces fresh login. Lifetimes balance security and comfort: minutes of access and weeks of rotating refresh is a common pattern, while finance apps shorten both and demand re-authentication before sensitive operations.",
       "Secure storage in Expo is expo-secure-store backed by Keychain on iOS and Keystore on Android: small values encrypted with system keys no other app or ordinary backup reads. Its limits are part of the design: small value size (around two kilobytes historically on some platforms) so it is for tokens not data, and reinstall behavior differs by platform—Keychain values may survive app deletion on iOS—so verify session validity at startup rather than assuming it. Never store the password under any home-invented encryption; after first login the token alone suffices. And never log tokens in logs or error reports; a leaked log is a leaked session.",
-      "The most dangerous technical moment is the concurrent 401 wave: the access token expires and five requests fail together, and if each refreshes independently rotation invalidates their tokens mutually and the user is force-logged-out. The solution is **single-flight refresh**: the first failure starts one shared refresh promise, other requests await the same promise then retry once with the new token. If refresh itself fails the session truly ended: clear tokens and go to login with an honest message, not an infinite retry loop. Retry the original request once only; a request returning 401 after successful refresh is a permission problem, not token validity. This pattern is built once in the central network client, not per screen.",
+      "The most dangerous technical moment is the concurrent 401 wave: the access token expires and five requests fail together, and if each refreshes independently rotation invalidates their tokens mutually and the user is force-logged-out. The solution is **single-flight refresh**: the first failure starts one shared refresh promise, other requests await the same promise then retry once with the new token. If refresh itself fails the جلسة انتهت حقًا: clear tokens and go to login with an honest message, not an infinite retry loop. Retry the original request once only; a request returning 401 after successful refresh is a permission problem, not token validity. This pattern is built once in the central network client, not per screen.",
       "Biometric unlock is local convenience, not server authentication: fingerprint or face releases access to a token held in biometrics-gated secure storage, so the user does not type a password each startup. It proves nothing to the server, does not replace a valid session, needs a fallback when biometrics fail or change, and caution when a new fingerprint is added to the device possibly meaning another hand. Protected navigation uses explicit session states: checking, signed in, signed out; during checking a neutral waiting screen, not a flash of a private screen then a jump to login. Clean logout is a complete operation: server revocation if possible, clearing secure tokens, clearing the account query cache, clearing local account keys, and resetting navigation to the login root so back-button cannot return to private screens.",
     ],
     sections: [
@@ -1995,7 +1995,7 @@ export async function loadTokens(): Promise<TokenPair | null> {
     if (!accessToken || !refreshToken) return null;
     return { accessToken, refreshToken };
   } catch {
-    return null; // system failure = no session, go to login quietly
+    return null; // فشل نظام = لا جلسة، اذهب لتسجيل دخول بهدوء
   }
 }
 
@@ -2051,15 +2051,15 @@ async function refreshAccessToken(): Promise<string> {
     body: JSON.stringify({ refreshToken: tokens.refreshToken }),
   });
   if (!res.ok) {
-    await clearTokens(); // session truly ended
+    await clearTokens(); // جلسة انتهت حقًا
     throw new Error("session-expired");
   }
   const pair = (await res.json()) as { accessToken: string; refreshToken: string };
-  await saveTokens(pair); // rotation: old refresh token is now invalid
+  await saveTokens(pair); // تدوير: رمز تحديث قديم الآن غير صالح
   return pair.accessToken;
 }
 
-// Single-flight: concurrent 401s share ONE refresh promise.
+// طيران واحد: 401s متزامنة تتشارك وعد تحديث واحدًا.
 export function refreshOnce(): Promise<string> {
   if (!refreshPromise) {
     refreshPromise = refreshAccessToken().finally(() => {
@@ -2190,18 +2190,18 @@ export function refreshOnce(): Promise<string> {
 export async function unlockWithBiometrics(): Promise<boolean> {
   const hasHardware = await LocalAuthentication.hasHardwareAsync();
   const enrolled = await LocalAuthentication.isEnrolledAsync();
-  if (!hasHardware || !enrolled) return false; // fall back to password login
+  if (!hasHardware || !enrolled) return false; // ارجع لتسجيل دخول بكلمة مرور
   const result = await LocalAuthentication.authenticateAsync({
     promptMessage: "Unlock Sanad Academy",
     fallbackLabel: "Use password",
     cancelLabel: "Cancel",
   });
-  return result.success; // local unlock only; server session must still be valid
+  return result.success; // فتح محلي فقط؛ جلسة خادم يجب أن تبقى صالحة
 }
 
-// Session states drive navigation roots, never hidden private screens:
-// "checking" -> neutral splash, "signedIn" -> app root, "signedOut" -> login root.
-// Logout: revoke -> clearTokens -> queryClient.clear() -> clear account keys -> reset nav.`,
+// حالات جلسة تقود جذور تنقل، أبدًا شاشات خاصة مخفية:
+// "checking" -> بداية محايدة، "signedIn" -> جذر تطبيق، "signedOut" -> جذر دخول.
+// تسجيل خروج: إبطال -> clearTokens -> queryClient.clear() -> مسح مفاتيح حساب -> إعادة تعيين تنقل.`,
           explanation: {
             ar: "فحص عتاد وتسجيل قبل الطلب، وبديل كلمة مرور دائم، وحالات جلسة تقود جذور التنقل لا إخفاء شاشات.",
             en: "Hardware and enrollment checked before prompting, password fallback always, session states driving navigation roots rather than hiding screens.",
@@ -2294,8 +2294,8 @@ export async function authedFetch(path: string, init: RequestInit, accessToken: 
     });
   let res = await send(accessToken);
   if (res.status === 401 && !path.startsWith("/auth/login")) {
-    const fresh = await refreshOnce(); // shared across concurrent 401s
-    res = await send(fresh); // retry original exactly once
+    const fresh = await refreshOnce(); // مشترك عبر 401s متزامنة
+    res = await send(fresh); // أعد الأصلي مرة تمامًا
   }
   return res;
 }`,
@@ -2350,12 +2350,12 @@ export async function logout(deps: Deps) {
       });
     }
   } catch {
-    // Network failure must not block local cleanup.
+    // فشل شبكة يجب ألا يحظر تنظيفًا محليًا.
   }
   await clearTokens();
   deps.queryClient.clear();
   deps.clearAccountKeys();
-  deps.setSession("signedOut"); // navigation root resets to login
+  deps.setSession("signedOut"); // جذر تنقل يعيد تعيين لدخول
 }`,
           explanation: {
             ar: "المسح المحلي مضمون رغم فشل الشبكة، وحالة الجلسة تعيد التنقل لجذر الدخول فلا عودة لشاشات خاصة.",
@@ -2417,7 +2417,7 @@ export async function logout(deps: Deps) {
     ],
     playgroundMode: "readonly",
     code: `// react-native-auth-flows-secure-storage-demo.js
-// Plain JS simulation: single-flight refresh under a 401 wave + rotation.
+// محاكاة JS عادية: تحديث طيران واحد تحت موجة 401 + تدوير.
 
 let refreshToken = "refresh-v1";
 let accessToken = "access-expired";
@@ -2432,7 +2432,7 @@ async function doRefresh(presented) {
     refreshToken = null;
     throw new Error("family-revoked");
   }
-  refreshToken = "refresh-v2"; // rotation: v1 now invalid
+  refreshToken = "refresh-v2"; // تدوير: v1 الآن غير صالح
   accessToken = "access-fresh";
   return accessToken;
 }
@@ -2456,7 +2456,7 @@ async function request(name) {
 await Promise.all([request("lessons"), request("profile"), request("orders"), request("notes"), request("feed")]);
 console.log("refresh calls for 5 concurrent 401s:", refreshCalls);
 try {
-  await doRefresh("refresh-v1"); // stolen old token replayed
+  await doRefresh("refresh-v1"); // رمز قديم مسروق أُعيد تشغيله
 } catch (e) {
   console.log("replay result:", e.message);
 }

@@ -67,7 +67,7 @@ export const reactNativeUnit3Part2Lessons: CourseLesson[] = [
         },
         code: {
           language: "ts",
-          snippet: `// docs/store-listing-checklist.ts — signed before submission.
+          snippet: `// docs/store-listing-checklist.ts — موقّعة قبل تقديم.
 export const listingChecklist = {
   screenshotsFromActualBuild: false,
   descriptionOnlyExistingFeatures: false,
@@ -90,9 +90,9 @@ export function listingProblems(
     .map(([item]) => item);
 }
 
-// Rule: submission runs only when listingProblems is empty.
-// A dead privacy link or fantasy screenshot is a rejection
-// you scheduled yourself; the checklist unschedules it.`,
+// قاعدة: تقديم يعمل فقط حين listingProblems فارغ.
+// رابط خصوصية ميت أو لقطة خيالية رفض
+// جدولته بنفسك؛ القائمة تلغي جدولته.`,
           explanation: {
             ar: "قائمة فحص قائمة متجر وتصريحات موقعة قبل تقديم، تمنع أسباب رفض تافهة كرابط ميت أو لقطة خيالية أو تصريح لا يطابق بناءً.",
             en: "A signed store-listing and declarations checklist before submission, preventing trivial rejection causes like dead links, fantasy screenshots, or declarations mismatching the build.",
@@ -216,7 +216,7 @@ export function listingProblems(
         },
         code: {
           language: "ts",
-          snippet: `// docs/reviewer-notes.ts — template filled per submission.
+          snippet: `// docs/reviewer-notes.ts — قالب يُملأ لكل تقديم.
 export const reviewerNotesTemplate = [
   "What changed: [honest summary of this release]",
   "Demo account: [email] / [password] (populated data)",
@@ -231,12 +231,12 @@ export const reviewerNotesTemplate = [
   "  queue reviewed daily.",
 ].join("\\n");
 
-// Pre-submission gate (production build, real device):
-// [ ] No dead buttons or coming-soon in core paths
-// [ ] Demo sign-in tested by someone other than its creator
-// [ ] Every permission justified in context and notes
-// [ ] Privacy/support links live; declarations matched
-// [ ] Crash-free smoke test: core tasks on oldest supported OS`,
+// بوابة قبل تقديم (بناء إنتاج، جهاز حقيقي):
+// [ ] لا أزرار ميتة أو قريبًا في مسارات أساسية
+// [ ] دخول عرض مختبر بشخص غير منشئه
+// [ ] كل إذن مبرر في سياق وملاحظات
+// [ ] روابط خصوصية/دعم حية؛ إعلانات مطابقة
+// [ ] اختبار دخان خالٍ من انهيار: مهام أساسية على أقدم نظام مدعوم`,
           explanation: {
             ar: "قالب ملاحظات مراجع يشرح حسابًا وميزات وأذونات وحذفًا وإشرافًا، وبوابة فحص بناء إنتاج قبل تقديم تمنع رفضًا متوقعًا.",
             en: "A reviewer-notes template explaining account, features, permissions, deletion, and moderation, plus a production-build checking gate before submission preventing predictable rejection.",
@@ -278,12 +278,12 @@ export const reviewerNotesTemplate = [
 Sentry.init({
   dsn: process.env.EXPO_PUBLIC_SENTRY_DSN,
   environment: process.env.APP_ENV ?? "production",
-  // Release tag binds crashes to exact build + source maps
-  // uploaded during the EAS production build.
+  // وسم إصدار يربط انهيارات ببناء دقيق + خرائط مصدر
+  // مرفوعة أثناء بناء إنتاج EAS.
   release: "sanad-academy@1.4.0+128",
   tracesSampleRate: 0.2,
   beforeSend(event) {
-    // Never send sensitive user data in crash context.
+    // أبدًا ترسل بيانات مستخدم حساسة في سياق انهيار.
     if (event.user) {
       delete event.user.email;
       delete event.user.ip_address;
@@ -293,15 +293,15 @@ Sentry.init({
 });
 
 export default Sentry.wrap(function App() {
-  return null; // real root component here
+  return null; // مكوّن جذر حقيقي هنا
 });
 
-// Rollout gate (declared before release):
-// stage 1: 5% Play / phased day 1, watch crash-free 24h
-// halt trigger: crash-free drop > 0.5pt OR core task broken
-// expand: 25% -> 50% -> 100% only while gate holds
-// alert: new crash spike pages the named on-call person
-// test: trial crash in preview build verified end to end`,
+// بوابة إطلاق (معلنة قبل إصدار):
+// مرحلة 1: 5% Play / مرحلي يوم 1، راقب خاليًا من انهيار 24 ساعة
+// مطلق إيقاف: انخفاض خالٍ من انهيار > 0.5 نقطة أو مهمة أساسية مكسورة
+// وسّع: 25% -> 50% -> 100% فقط بينما بوابة تصمد
+// تنبيه: طفرة انهيار جديدة تنادي شخص مناوب مسمى
+// اختبار: انهيار تجريبي في بناء معاينة موثّق طرفًا لطرف`,
           explanation: {
             ar: "مراقبة أعطال موسومة بإصدار وبيئة مع تنقية بيانات حساسة وخرائط مصدر، وبوابة طرح مرحلي بمحفز إيقاف رقمي وتنبيه مناوب.",
             en: "Crash monitoring tagged by release and environment with sensitive-data scrubbing and source maps, plus a staged-rollout gate with numeric halt trigger and on-call alert.",
@@ -453,7 +453,7 @@ export default Sentry.wrap(function App() {
         },
         solution: {
           language: "ts",
-          code: `// docs/submission-package.ts — one package, two stores.
+          code: `// docs/submission-package.ts — حزمة واحدة، متجران.
 export const submissionPackage = {
   version: "1.4.0",
   buildNumber: 128,
@@ -475,14 +475,14 @@ export const submissionPackage = {
     notes: "changes, core flow, permission justifications",
   },
   gate: {
-    checkedBy: "", // name, not the package creator
+    checkedBy: "", // اسم، لا منشئ الحزمة
     problemsFound: [] as string[],
     signedOn: "",
   },
 } as const;
 
-// Rule: no submission while gate.problemsFound is non-empty
-// or gate.checkedBy is the package creator.`,
+// قاعدة: لا تقديم بينما gate.problemsFound غير فارغ
+// أو gate.checkedBy منشئ الحزمة.`,
           explanation: {
             ar: "حزمة تقديم واحدة تربط إصدارًا وقائمة وخصوصية ومراجعًا وبوابة فحص مستقلة، فلا يتسلل رفض متوقع إلى دورة مراجعة.",
             en: "One submission package binding version, listing, privacy, reviewer, and an independent checking gate, so no predictable rejection slips into a review cycle.",
@@ -516,8 +516,8 @@ export const submissionPackage = {
         },
         solution: {
           language: "ts",
-          code: `// docs/rollout-plan.ts — declared before release, not
-// negotiated during an incident.
+          code: `// docs/rollout-plan.ts — معلنة قبل إصدار، لا
+// مفاوض عليها أثناء حادث.
 export const rolloutPlan = {
   stages: [
     { scope: "5% Play / phased day 1", watchHours: 24 },
@@ -543,7 +543,7 @@ export const rolloutPlan = {
 } as const;`,
           explanation: {
             ar: "خطة طرح بمراحل ومحفزات رقمية ومراقبة مختبرة وتنقية خصوصية، معلنة قبل إصدار فلا تُفاوض أثناء حادث.",
-            en: "A rollout plan with stages, numeric triggers, tested monitoring, and privacy scrubbing, declared before release so it is never negotiated during an incident.",
+            en: "A rollout plan with stages, numeric triggers, tested monitoring, and privacy scrubbing, declared before release so it is never مفاوض عليها أثناء حادث.",
           },
         },
       },
@@ -601,8 +601,8 @@ export const rolloutPlan = {
     ],
     playgroundMode: "readonly",
     code: `// react-native-store-release-demo.js
-// Plain-JS simulation of a staged-rollout release gate:
-// expand only while crash-free rate holds.
+// محاكاة JS عادية لبوابة إصدار إطلاق مرحلي:
+// وسّع فقط بينما معدل خالٍ من انهيار يصمد.
 
 function rolloutDecision(stage, crashFreeRate, baseline, coreTaskBroken) {
   const drop = baseline - crashFreeRate;
@@ -956,8 +956,8 @@ export function ReminderToggle({ enabled, onChange }: {
         },
         code: {
           language: "ts",
-          snippet: `// messages.ts — semantic keys, full-sentence messages,
-// Arabic plural categories handled by the message format.
+          snippet: `// messages.ts — مفاتيح دلالية، رسائل جملة كاملة،
+// فئات جمع عربية تعالجها صيغة رسالة.
 export const messages = {
   ar: {
     "home.welcome": "أهلًا {name}، لديك {count, plural, =0 {لا دروس اليوم} one {درس واحد اليوم} two {درسان اليوم} few {# دروس اليوم} many {# درسًا اليوم} other {# درس اليوم}}",
@@ -986,9 +986,9 @@ export function formatLessonDate(date: Date, locale: "ar-EG" | "en-US"): string 
     month: "long",
   }).format(date);
 }
-// Rules: no embedded UI text in components; every string is
-// a key. Variables live inside full messages, never assembled
-// fragments. Numeral system fixed per product decision.`,
+// قواعد: لا نص واجهة مضمّن في مكوّنات؛ كل سلسلة
+// مفتاح. متغيرات تعيش داخل رسائل كاملة، أبدًا أجزاء مجمعة.
+// نظام أرقام ثابت بقرار منتج.`,
           explanation: {
             ar: "مفاتيح دلالية ورسائل جمل كاملة بفئات جمع عربية ست، وتنسيق أرقام وتواريخ محلي، وقاعدة منع نصوص مضمّنة في مكونات.",
             en: "Semantic keys and full-sentence messages with six Arabic plural categories, localized number and date formatting, and a no-embedded-text rule for components.",
@@ -1027,14 +1027,14 @@ export function formatLessonDate(date: Date, locale: "ar-EG" | "en-US"): string 
           language: "tsx",
           snippet: `import { I18nManager, Pressable, Text, View } from "react-native";
 
-// Direction follows chosen language; switching language
-// restarts the app where the platform requires it.
+// اتجاه يتبع لغة مختارة؛ تبديل لغة
+// يعيد تشغيل تطبيق حيث منصة تتطلب.
 export function applyLanguage(language: "ar" | "en"): boolean {
   const shouldBeRTL = language === "ar";
   if (I18nManager.isRTL !== shouldBeRTL) {
     I18nManager.allowRTL(true);
     I18nManager.forceRTL(shouldBeRTL);
-    return true; // caller restarts the app now
+    return true; // المنادي يعيد تشغيل تطبيق الآن
   }
   return false;
 }
@@ -1070,8 +1070,8 @@ export function DirectionalRow({ title, onBack }: {
     </View>
   );
 }
-// Gate: every layout change ships with ar + en screenshots,
-// largest font scale, and a screen-reader task pass.`,
+// بوابة: كل تغيير تخطيط يُشحن بلقطات ar + en،
+// أكبر مقياس خط، ومرور مهمة قارئ شاشة.`,
           explanation: {
             ar: "اتجاه من لغة مختارة، وخصائص بداية ونهاية منطقية، وسهم اتجاهي ينعكس بينما شعارات وساعات لا تنعكس، وبوابة لقطات اتجاهين.",
             en: "Direction from chosen language, logical start/end properties, a directional arrow mirroring while logos and clocks never do, and a two-direction screenshot gate.",
@@ -1239,8 +1239,8 @@ export function DirectionalRow({ title, onBack }: {
           language: "tsx",
           code: `import { AccessibilityInfo, Pressable, Text, View } from "react-native";
 
-// Announce dynamic outcomes so screen-reader users hear
-// success/failure that sighted users merely see.
+// أعلن نتائج ديناميكية ليسمع مستخدمو قارئ شاشة
+// نجاحًا/فشلًا يراه مبصرون مجرد رؤية.
 export function announceOutcome(message: string): void {
   AccessibilityInfo.announceForAccessibility(message);
 }
@@ -1271,11 +1271,11 @@ export function QuizResult({ score, total, onRetry }: {
     </View>
   );
 }
-// Task-test record template:
-// task: ____  platform: VoiceOver / TalkBack
-// silences/ambiguities found: ____
-// semantic fixes applied: ____
-// retest: task completed unaided? yes/no, time ____`,
+// قالب سجل اختبار مهمة:
+// مهمة: ____ منصة: VoiceOver / TalkBack
+// صمت/غموض وُجد: ____
+// إصلاحات دلالية مطبقة: ____
+// إعادة اختبار: مهمة أُكملت دون مساعدة؟ نعم/لا، زمن ____`,
           explanation: {
             ar: "إعلان نتائج ديناميكية ودور عنوان وتسمية فعل، وقالب سجل مهمة منصتين يجعل وصولًا إثبات مهمة لا ادعاء خصائص.",
             en: "Dynamic-outcome announcement, header role, and action label, plus a two-platform task record template making accessibility task proof, not property claims.",
@@ -1311,11 +1311,11 @@ export function QuizResult({ score, total, onRetry }: {
           language: "tsx",
           code: `import { I18nManager, Pressable, Text, View } from "react-native";
 
-// Arabic-first row: logical start/end everywhere, flexible
-// height for enlarged fonts, specific accessibility label.
+// صف عربي أولًا: بداية/نهاية منطقية في كل مكان، ارتفاع مرن
+// لخطوط مكبرة، وسم إمكانية وصول محدد.
 export function CourseRow({ title, lessonsLabel, onOpen }: {
   title: string;
-  lessonsLabel: string; // already plural-formatted message
+  lessonsLabel: string; // رسالة جمع منسقة أصلًا
   onOpen: () => void;
 }) {
   return (
@@ -1349,9 +1349,9 @@ export function CourseRow({ title, lessonsLabel, onOpen }: {
     </Pressable>
   );
 }
-// Verification record: ar screenshot, en screenshot,
-// largest font both, screen-reader task both,
-// plural counts 0/1/2/5/20 checked, icon decisions noted.`,
+// سجل تحقق: لقطة ar، لقطة en،
+// أكبر خط كليهما، مهمة قارئ شاشة كليهما،
+// أعداد جمع 0/1/2/5/20 مفحوصة، قرارات أيقونات ملاحظة.`,
           explanation: {
             ar: "صف منطقي الاتجاه مرن الارتفاع بتسمية مركبة وسهم زخرفي مخفي عن قارئ شاشة، وسجل تحقق اتجاهين وخط وجمع.",
             en: "A logical-direction flexible-height row with composite label and decorative arrow hidden from screen readers, plus a two-direction, font, and plural verification record.",
@@ -1412,8 +1412,8 @@ export function CourseRow({ title, lessonsLabel, onOpen }: {
     ],
     playgroundMode: "readonly",
     code: `// react-native-accessibility-i18n-rtl-demo.js
-// Plain-JS simulation of RTL mirroring decisions and
-// Arabic plural-category selection.
+// محاكاة JS عادية لقرارات عكس RTL و
+// اختيار فئة جمع عربية.
 
 function mirrorDecision(icon) {
   const directional = ["back-arrow", "forward-arrow", "drawer-open", "send"];
@@ -1605,7 +1605,7 @@ console.log("marginStart lands on: " + startEdge(true) + " / " + startEdge(false
         },
         code: {
           language: "ts",
-          snippet: `// docs/capstone-spec.ts — fixed before code, graded as written.
+          snippet: `// docs/capstone-spec.ts — ثابتة قبل كود، مقيّمة كما مكتوبة.
 export const capstoneSpec = {
   domain: "personal learning library (or agreed equivalent)",
   coreTasks: [
@@ -1624,15 +1624,15 @@ export const capstoneSpec = {
   ],
 } as const;
 
-// Acceptance thresholds (evidence re-checked by reviewer):
-// tests: critical logic coverage >= 80%, core screens tested
-//   in 4 states, >= 1 integration task, pipeline green
-// performance: TTI <= 2000ms cold median, reference device;
-//   scroll/motion UI+JS threads at refresh rate; size budget met
-// accessibility: core task by VoiceOver AND TalkBack unaided;
-//   largest font, reduced motion, 48pt targets pass
-// release: signed EAS production build, staged rollout plan,
-//   crash monitoring rehearsed, listing/declarations matched`,
+// عتبات قبول (دليل يعاد فحصه بمراجع):
+// اختبارات: تغطية منطق حرج >= 80%، شاشات أساسية مختبرة
+//   في 4 حالات، >= 1 مهمة تكامل، خط أخضر
+// أداء: TTI <= 2000ms وسيط بارد، جهاز مرجع؛
+//   تمرير/حركة خيطا واجهة+JS عند معدل تحديث؛ ميزانية حجم محققة
+// إمكانية وصول: مهمة أساسية بـVoiceOver وTalkBack دون مساعدة؛
+//   أكبر خط، حركة مخفضة، أهداف 48pt ناجحة
+// إصدار: بناء إنتاج EAS موقّع، خطة إطلاق مرحلي،
+//   مراقبة انهيار متمرنة، قائمة/إعلانات مطابقة`,
           explanation: {
             ar: "مواصفة مثبتة بمهام وطبقات وشريحة عمودية وحالات أربع، وعتبات قبول رقمية لتغطية وأداء ووصول وإصدار يعيد مراجع فحصها.",
             en: "A fixed specification with tasks, layers, vertical slice, and four states, plus numeric acceptance thresholds for coverage, performance, accessibility, and release a reviewer re-checks.",
@@ -1770,8 +1770,8 @@ export const capstoneSpec = {
         },
         code: {
           language: "ts",
-          snippet: `// Self-review checklist (rubric order, largest
-// deductions first). Attach results to the submission.
+          snippet: `// قائمة مراجعة ذاتية (ترتيب سلّم، أكبر
+// خصومات أولًا). أرفق نتائج بالتقديم.
 export const selfReview = [
   "scan unpacked release bundle for secrets: none found",
   "confirm production environment in build log + info screen",
@@ -1787,9 +1787,9 @@ export const selfReview = [
   "version, build number, code tag, release notes bound",
 ] as const;
 
-// Scoring rule: axis points require attached evidence.
-// A claim without a command, build, report, or task
-// recording earns zero for that axis, however polished.`,
+// قاعدة تقييم: نقاط محور تتطلب دليلًا مرفقًا.
+// ادعاء بلا أمر أو بناء أو تقرير أو تسجيل مهمة
+// يكسب صفرًا لذلك المحور، مهما كان مصقولًا.`,
           explanation: {
             ar: "مراجعة خصم ذاتية بترتيب أكبر خصومات أولًا وأدلة قابلة إعادة تشغيل، فتحول مفاجآت تقييم إلى إصلاحات هادئة قبل تسليم.",
             en: "Hostile self-review ordered by largest deductions first with re-runnable evidence, turning grading surprises into quiet pre-submission fixes.",
@@ -1931,7 +1931,7 @@ export const selfReview = [
   teamStartsFromZeroMobile: boolean;
   needsPixelIdenticalUi: boolean;
   needsVastJsEcosystem: boolean;
-  localMarketRnDemand: number; // 0..10 from real postings
+  localMarketRnDemand: number; // 0..10 من إعلانات حقيقية
   localMarketFlutterDemand: number;
 };
 
@@ -1950,9 +1950,9 @@ export function frameworkGuidance(ctx: CareerContext): string {
     ? "React Native fits this context; revisit if context changes."
     : "Flutter fits this context; revisit if context changes.";
 }
-// Honest rule: both frameworks ship production apps at scale.
-// Decide by team, market, product, and ecosystem evidence,
-// never by tribal enthusiasm or a single benchmark post.`,
+// قاعدة صادقة: الإطاران يشحنان تطبيقات إنتاج على نطاق.
+// قرّر بدليل فريق وسوق ومنتج ونظام بيئي،
+// أبدًا بحماس قبلي أو منشور قياس واحد.`,
           explanation: {
             ar: "دالة إرشاد سياقية توزن فريقًا وسوقًا ومنتجًا ونظامًا بيئيًا، وتوصي بشريحة مقارنة عند تقارب بدل حسم قبلي.",
             en: "A contextual guidance function weighing team, market, product, and ecosystem, recommending a comparison slice when close instead of tribal verdict.",
@@ -2118,12 +2118,12 @@ export function frameworkGuidance(ctx: CareerContext): string {
         },
         solution: {
           language: "ts",
-          code: `// docs/self-review.ts — hostile review, evidence attached.
+          code: `// docs/self-review.ts — مراجعة عدائية، دليل مرفق.
 export type AxisScore = {
   axis: string;
   weight: number;
   earned: number;
-  evidence: string; // command, build, report, or task record
+  evidence: string; // أمر أو بناء أو تقرير أو سجل مهمة
 };
 
 export const rubricAxes: AxisScore[] = [
@@ -2138,13 +2138,13 @@ export const rubricAxes: AxisScore[] = [
 
 export function totalScore(axes: AxisScore[]): number {
   return axes.reduce((sum, axis) => {
-    // No evidence, no points: the rubric's first rule.
+    // لا دليل، لا نقاط: قاعدة السلّم الأولى.
     return sum + (axis.evidence ? Math.min(axis.earned, axis.weight) : 0);
   }, 0);
 }
 
 export function weightCheck(axes: AxisScore[]): number {
-  return axes.reduce((sum, axis) => sum + axis.weight, 0); // must be 100
+  return axes.reduce((sum, axis) => sum + axis.weight, 0); // يجب أن يكون 100
 }`,
           explanation: {
             ar: "سلّم قابل حساب بأوزان مئة وقاعدة لا دليل لا نقاط مبرمجة، فيراجع طالب نفسه كخصم قبل مراجع خارجي.",
@@ -2179,11 +2179,11 @@ export function weightCheck(axes: AxisScore[]): number {
         },
         solution: {
           language: "ts",
-          code: `// docs/framework-decision.ts — context evidence, not loyalty.
+          code: `// docs/framework-decision.ts — دليل سياق، لا ولاء.
 export const frameworkDecision = {
   marketEvidence: {
     source: "real postings, city + remote, dated",
-    reactNativeDemand: 0, // fill 0..10 from counted postings
+    reactNativeDemand: 0, // املأ 0..10 من إعلانات معدودة
     flutterDemand: 0,
     salarySignals: "documented ranges, not enthusiasm posts",
   },
@@ -2203,8 +2203,8 @@ export const frameworkDecision = {
     "production discipline evidence for any framework interview",
 } as const;
 
-// Rule: both frameworks ship at scale. A decision without
-// market and team evidence is tribal, however confident.`,
+// قاعدة: الإطاران يشحنان على نطاق. قرار بلا
+// دليل سوق وفريق قبلي، مهما كان واثقًا.`,
           explanation: {
             ar: "وثيقة قرار بسوق وفريق ومنتج ومحفظة، مشروطة بتغير سياق، فتحول اختيار إطار من ولاء إلى هندسة مهنية قابلة مراجعة.",
             en: "A decision document with market, team, product, and portfolio, conditional on context change, turning framework choice from loyalty into reviewable career engineering.",
@@ -2265,8 +2265,8 @@ export const frameworkDecision = {
     ],
     playgroundMode: "readonly",
     code: `// react-native-capstone-production-app-demo.js
-// Plain-JS capstone rubric calculator: weighted axes,
-// no-evidence-no-points, explicit structural deductions.
+// حاسبة سلّم مشروع ختامي JS عادية: محاور موزونة،
+// لا دليل لا نقاط، خصومات هيكلية صريحة.
 
 const axes = [
   { name: "architecture-navigation-state", weight: 15, earned: 13, evidence: true },
