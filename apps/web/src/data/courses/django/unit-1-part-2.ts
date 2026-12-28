@@ -65,7 +65,7 @@ export const djangoUnit1Part2Lessons: CourseLesson[] = [
         },
         code: {
           language: "python",
-          snippet: `# courses/models.py - precise fields, readable model, integrity in Meta
+          snippet: `# courses/models.py - حقول دقيقة ونموذج مقروء وسلامة في Meta
 from django.db import models
 from django.db.models import Q
 
@@ -74,7 +74,7 @@ class Course(models.Model):
     title = models.CharField(max_length=160)
     slug = models.SlugField(max_length=180, unique=True)
     summary = models.TextField(blank=True, default="")
-    # Money is Decimal, never float: float cannot represent 0.1 exactly.
+    # المال Decimal لا float أبدًا: float لا يمثّل 0.1 بدقة.
     price = models.DecimalField(max_digits=8, decimal_places=2, default=0)
     is_published = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -141,13 +141,13 @@ $ python manage.py migrate
         },
         code: {
           language: "python",
-          snippet: `# courses/models.py (continued) - relationships as integrity decisions
+          snippet: `# courses/models.py (تابع) - العلاقات قرارات سلامة
 from django.conf import settings
 from django.db import models
 
 
 class Lesson(models.Model):
-    # Lessons are meaningless without their course: CASCADE is right here.
+    # الدروس بلا معنى دون كورسها: CASCADE صحيح هنا.
     course = models.ForeignKey(
         "Course", on_delete=models.CASCADE, related_name="lessons",
     )
@@ -168,10 +168,10 @@ class Lesson(models.Model):
 
 
 class Enrollment(models.Model):
-    # Explicit intermediate: the relationship itself has data.
+    # وسيط صريح: العلاقة نفسها تحمل بيانات.
     student = models.ForeignKey(
         settings.AUTH_USER_MODEL,
-        on_delete=models.PROTECT,  # never erase enrollment history by cascade
+        on_delete=models.PROTECT,  # لا تمحُ تاريخ التسجيل بالحذف المتسلسل أبدًا
         related_name="enrollments",
     )
     course = models.ForeignKey(
@@ -231,22 +231,22 @@ Migrations for 'courses':
         },
         code: {
           language: "bash",
-          snippet: `# The migrations cycle - three steps, never skip the review
-# 1) Change the model in courses/models.py
-# 2) Generate the migration file
+          snippet: `# دورة الهجرات - ثلاث خطوات، لا تتخطَّ المراجعة أبدًا
+# 1) غيّر النموذج في courses/models.py
+# 2) ولّد ملف الهجرة
 python manage.py makemigrations courses --name add_course_price
-# 3) REVIEW courses/migrations/0003_add_course_price.py before applying
-#    - new required field without default on a populated table?
-#    - a removed field destroying data?
-#    - a rename misread as remove + add?
-# 4) Apply it
+# 3) راجع courses/migrations/0003_add_course_price.py قبل التطبيق
+#    - حقل مطلوب جديد بلا افتراضي على جدول ممتلئ؟
+#    - حقل محذوف يدمّر بيانات؟
+#    - إعادة تسمية قُرئت حذفًا وإضافة؟
+# 4) طبّقها
 python manage.py migrate courses
 
-# Inspect state at any time:
+# افحص الحالة في أي وقت:
 python manage.py showmigrations courses
-python manage.py sqlmigrate courses 0003   # see the actual SQL
+python manage.py sqlmigrate courses 0003   # اعرض SQL الفعلي
 
-# Parallel-branch conflict? Merge the chains, never delete applied files:
+# تعارض فروع متوازية؟ ادمج السلسلتين، ولا تحذف ملفات مطبقة أبدًا:
 python manage.py makemigrations --merge`,
           explanation: {
             ar: "دورة الهجرات كاملة مع خطوة مراجعة إلزامية وأدوات فحص الحالة و`SQL` الفعلي قبل التطبيق الإنتاجي.",
@@ -325,7 +325,7 @@ python manage.py makemigrations --merge`,
           },
           body: {
             ar: "ملف الهجرة شيفرة ستنفّذ على بيانات حقيقية؛ دقيقتا مراجعة تكشفان حذف عمود غير مقصود أو قيمة افتراضية خاطئة قبل أن تصبحا حادث إنتاج. واستخدم `sqlmigrate` لترى `SQL` الفعلي عند الشك.",
-            en: "A migration file is code that will run on real data; two minutes of review reveal an unintended column drop or wrong default before they become a production incident. Use `sqlmigrate` to see the actual SQL when in doubt.",
+            en: "A migration file is code that will run on real data; two minutes of review reveal an unintended column drop or wrong default before they become a production incident. Use `sqlmigrate` to اعرض SQL الفعلي when in doubt.",
           },
         },
       },
@@ -433,7 +433,7 @@ class Lesson(models.Model):
     def __str__(self) -> str:
         return f"{self.course.title} - {self.title}"
 
-# Then: makemigrations -> review the file -> migrate -> showmigrations`,
+# ثم: makemigrations -> راجع الملف -> migrate -> showmigrations`,
           explanation: {
             ar: "سلامة البيانات مفروضة في قاعدة البيانات نفسها: سعر غير سالب وترتيب دروس فريد وسlug لا يتكرر.",
             en: "Integrity enforced in the database itself: non-negative price, unique lesson ordering, and a non-repeating slug.",
@@ -473,8 +473,8 @@ from django.db import models
 
 
 class Enrollment(models.Model):
-    # PROTECT: deleting a user/course must never silently erase the
-    # enrollment (and billing) history. Archive/deactivate instead.
+    # PROTECT: حذف مستخدم/كورس يجب ألا يمحو بصمت
+    # تاريخ التسجيل (والفوترة). أرشف/عطّل بدلًا من ذلك.
     student = models.ForeignKey(settings.AUTH_USER_MODEL,
                                 on_delete=models.PROTECT,
                                 related_name="enrollments")
@@ -485,8 +485,8 @@ class Enrollment(models.Model):
 
     class Meta:
         constraints = [
-            # Database-level guard: two concurrent requests can both
-            # pass an application check, but only one can pass this.
+            # حارس على مستوى قاعدة البيانات: طلبان متزامنان قد يجتازان معًا
+            # فحص التطبيق، لكن واحدًا فقط يجتاز هذا.
             models.UniqueConstraint(fields=["student", "course"],
                                     name="unique_enrollment_per_student_course"),
         ]
@@ -552,8 +552,8 @@ class Enrollment(models.Model):
       },
     ],
     playgroundMode: "readonly",
-    code: `# complete-models-demo.py - integrity rules as executable checks
-# (pure Python simulation of model constraints before any database)
+    code: `# complete-models-demo.py - قواعد السلامة فحوصًا قابلة للتنفيذ
+# (محاكاة Python نقية لقيود النموذج قبل أي قاعدة بيانات)
 from decimal import Decimal
 
 
@@ -746,7 +746,7 @@ for label, action in [
     ],
     explanationEn: [
       'The heart of the ORM is the **QuerySet**: a composable query description, not an executed result. When you write `Course.objects.filter(is_published=True).order_by("-created_at")` you have not touched the database yet; you are building a description translated to SQL only at evaluation: iteration in a loop or template, conversion to a list, `len()`, or truthiness checks. This **lazy evaluation** is enormous power: you can pass a QuerySet between functions, add filters conditionally, and build one final query instead of executing wasteful intermediate ones. But it is also a trap: re-evaluating the same QuerySet in two loops executes the query twice unless you cache results in a list, and `if queryset:` fetches every row while `exists()` asks the database a cheap existence question. Understand when your query executes as well as what it returns.',
-      "Filtering is a precise language: `filter` for simultaneous conditions (AND), `exclude` for negation, and `Q` objects for compound logic (OR, negated groups) that parameters alone cannot express. Field lookups after double underscores tune comparison: `__icontains` for case-insensitive text search, `__gte` and `__lte` for ranges, `__in` for value lists, `__isnull` for emptiness, and relationship traversal with `course__slug` to filter lessons by their course's slug in one query with an automatic JOIN. Every value passing through the ORM is treated as a bound parameter, never text glued into SQL, structurally closing SQL injection as long as you do not hand-write raw SQL with string concatenation.",
+      "Filtering is a precise language: `filter` for simultaneous conditions (AND), `exclude` for negation, and `Q` objects for compound logic (OR, negated groups) that parameters alone cannot express. Field lookups after double underscores tune comparison: `__icontains` for case-insensitive text search, `__gte` and `__lte` for ranges, `__in` for value lists, `__isnull` for emptiness, and relationship traversal with `course__slug` to filter lessons by their course's slug in one query with an automatic JOIN. Every value passing through the ORM is treated as a معامل مربوط, never text glued into SQL, structurally closing SQL injection as long as you do not hand-write raw SQL with string concatenation.",
       "The most famous performance disease in Django apps is the **N+1 problem**: one query fetching a hundred courses, then an extra query per course when its relationship (lessons or author) is touched in the template, totaling a hundred and one. The cure depends on relationship shape: **`select_related`** for single relations (`ForeignKey`, `OneToOne`) fetches the related object with a JOIN in the same query, while **`prefetch_related`** for many relations (`ManyToMany`, reverse relations) runs one extra batched query and stitches results in Python. The rule: every relationship you will touch in view or template must be fetched deliberately with one of the two tools, and query count must stay constant as rows grow. Measure before optimizing: the debug toolbar or `connection.queries` in development reveals the disease immediately.",
       "For calculations, push work into the database: `annotate` adds a computed value per row (lesson count per course with `Count`), and `aggregate` computes one value for the whole set (revenue total with `Sum`, average with `Avg`), returning a single number instead of fetching thousands of rows to compute in Python. The admin site is an internal interface generated from your models giving your team instant search, filtering, and editing by registering the model and customizing `ModelAdmin` (`list_display`, `search_fields`, `list_filter`); its value is internal operational speed, and its limit is that it is not a public user interface nor a substitute for pages designed for your customers, with permissions kept to a trusted team.",
     ],
@@ -768,7 +768,7 @@ for label, action in [
         },
         code: {
           language: "python",
-          snippet: `# courses/services.py - composable, lazy, one final SQL query
+          snippet: `# courses/services.py - قابل للتركيب وكسول واستعلام SQL أخير واحد
 from decimal import Decimal
 
 from django.db.models import Q, QuerySet
@@ -787,14 +787,14 @@ def search_courses(query: str = "", max_price: Decimal | None = None,
         courses = courses.filter(price=0)
     elif max_price is not None:
         courses = courses.filter(price__lte=max_price)
-    # Still lazy here: no SQL has run. Ordering + slice become
-    # ORDER BY ... LIMIT 20 in the single executed query.
+    # ما زال كسولًا هنا: لم يعمل SQL بعد. الترتيب والشريحة يصبحان
+    # ORDER BY ... LIMIT 20 في الاستعلام المنفذ الوحيد.
     return courses.order_by("-created_at")[:20]
 
 
 def course_exists(slug: str) -> bool:
-    # exists() asks a cheap existence question; bool(queryset) would
-    # fetch every matching row just to answer yes/no.
+    # exists() تسأل سؤال وجود رخيصًا؛ أما bool(queryset) فستجلب
+    # كل صف مطابق لمجرد الإجابة بنعم/لا.
     return Course.objects.filter(slug=slug, is_published=True).exists()
 
 
@@ -806,7 +806,7 @@ def published_count() -> int:
           },
           expectedOutput: `>>> search_courses(query="django", max_price=Decimal("50"))
 <QuerySet [<Course: Django Basics>, <Course: Django APIs>]>
-# Exactly one SQL query ran, with WHERE + ORDER BY + LIMIT 20.`,
+# عمل استعلام SQL واحد بالضبط، بـWHERE وORDER BY وLIMIT 20.`,
         },
         callout: {
           kind: "warning",
@@ -837,7 +837,7 @@ def published_count() -> int:
         },
         code: {
           language: "python",
-          snippet: `# courses/views.py - relationships fetched deliberately, constant queries
+          snippet: `# courses/views.py - علاقات تُجلب بقصد واستعلامات ثابتة العدد
 from django.db.models import Count, Prefetch
 from django.shortcuts import get_object_or_404, render
 
@@ -845,8 +845,8 @@ from .models import Course, Lesson
 
 
 def course_list(request):
-    # annotate: lesson count computed in SQL, not by touching relations.
-    # prefetch_related: lessons for ALL courses in ONE extra query.
+    # annotate: عدد الدروس يُحسب في SQL، لا بلمس العلاقات.
+    # prefetch_related: دروس كل الكورسات في استعلام إضافي واحد.
     courses = (
         Course.objects.filter(is_published=True)
         .annotate(lessons_count=Count("lessons"))
@@ -856,13 +856,13 @@ def course_list(request):
         )
         .order_by("-created_at")
     )
-    # Template may now use course.lessons_count and course.lessons.all
-    # with zero extra queries per course. Total: 2 queries, always.
+    # القالب يستطيع الآن استخدام course.lessons_count وcourse.lessons.all
+    # بصفر استعلامات إضافية لكل كورس. المجموع: استعلامان دائمًا.
     return render(request, "courses/list.html", {"courses": courses})
 
 
 def lesson_detail(request, course_slug: str, lesson_id: int):
-    # select_related: lesson + its course in ONE query via JOIN.
+    # select_related: الدرس وكورسه في استعلام واحد عبر JOIN.
     lesson = get_object_or_404(
         Lesson.objects.select_related("course"),
         id=lesson_id, course__slug=course_slug,
@@ -872,8 +872,8 @@ def lesson_detail(request, course_slug: str, lesson_id: int):
             ar: "علاقات متعددة تُجلب مجمعة ومفردة تُضم، وعدّ محسوب في `SQL`، فيثبت عدد الاستعلامات مهما نمت الصفوف.",
             en: "Many-relations batched, single relations joined, counts computed in SQL, so query count stays constant as rows grow.",
           },
-          expectedOutput: `# Before: 1 + 100 queries for 100 courses (N+1)
-# After:  2 queries total, for 10 courses or 1,000 alike`,
+          expectedOutput: `# قبل: 1 + 100 استعلام لمئة كورس (N+1)
+# بعد: استعلامان إجمالًا، لعشرة كورسات أو ألف على السواء`,
         },
         callout: {
           kind: "tip",
@@ -904,14 +904,14 @@ def lesson_detail(request, course_slug: str, lesson_id: int):
         },
         code: {
           language: "python",
-          snippet: `# courses/services.py - business answers computed in the database
+          snippet: `# courses/services.py - إجابات العمل تُحسب في قاعدة البيانات
 from django.db.models import Avg, Count, Sum
 
 from .models import Course, Enrollment
 
 
 def catalog_stats() -> dict:
-    # One aggregate query returns every headline number.
+    # استعلام تجميعي واحد يعيد كل رقم رئيسي.
     return Course.objects.filter(is_published=True).aggregate(
         published=Count("id"),
         average_price=Avg("price"),
@@ -920,7 +920,7 @@ def catalog_stats() -> dict:
 
 
 def top_courses(limit: int = 5):
-    # Per-row annotation: active enrollments counted in SQL.
+    # تعليق لكل صف: التسجيلات النشطة تُعدّ في SQL.
     return (
         Course.objects.filter(is_published=True)
         .annotate(active_enrollments=Count(
@@ -934,7 +934,7 @@ def models_q_active():
     return Q(enrollments__is_active=True)
 
 
-# courses/admin.py - internal operations tool, trusted team only
+# courses/admin.py - أداة عمليات داخلية لفريق موثوق فقط
 from django.contrib import admin
 
 from .models import Course, Enrollment, Lesson
@@ -952,7 +952,7 @@ class CourseAdmin(admin.ModelAdmin):
 @admin.register(Lesson)
 class LessonAdmin(admin.ModelAdmin):
     list_display = ["title", "course", "position"]
-    list_select_related = ["course"]  # admin lists suffer N+1 too
+    list_select_related = ["course"]  # قوائم الإدارة تعاني N+1 أيضًا
     ordering = ["course", "position"]
 
 
@@ -1084,7 +1084,7 @@ class EnrollmentAdmin(admin.ModelAdmin):
         },
         body: {
           ar: "دمج إدخال المستخدم في نص `SQL` يفتح حقن `SQL` الذي يغلقه `ORM` بنيويًا بالمعاملات المربوطة. ابقَ داخل `ORM`، وإن اضطررت لخام فبمعاملات مربوطة دائمًا لا بدمج أبدًا.",
-          en: "Concatenating user input into SQL text opens the SQL injection the ORM structurally closes with bound parameters. Stay inside the ORM, and if raw is unavoidable, always use bound parameters, never concatenation.",
+          en: "Concatenating user input into SQL text opens the SQL injection the ORM structurally closes with معامل مربوطs. Stay inside the ORM, and if raw is unavoidable, always use معامل مربوطs, never concatenation.",
         },
       },
     ],
@@ -1126,18 +1126,18 @@ from .models import Course, Lesson
 def course_list(request):
     courses = (
         Course.objects.filter(is_published=True)
-        # Count computed in SQL: template reads course.lessons_count
-        # without touching the relation per course.
+        # العدد يُحسب في SQL: القالب يقرأ course.lessons_count
+        # دون لمس العلاقة لكل كورس.
         .annotate(lessons_count=Count("lessons"))
-        # Reverse many-relation: one batched query for every course's
-        # lessons, ordered by position, stitched in Python.
+        # علاقة عكسية متعددة: استعلام مجمّع واحد لدروس كل كورس،
+        # مرتبة بالموضع ومخيطة في Python.
         .prefetch_related(
             Prefetch("lessons",
                      queryset=Lesson.objects.order_by("position"))
         )
         .order_by("-created_at")
     )
-    # Total: 2 queries whether there are 10 courses or 1,000.
+    # المجموع: استعلامان سواء أكانت الكورسات 10 أم 1000.
     return render(request, "courses/list.html", {"courses": courses})`,
           explanation: {
             ar: "عدد استعلامات ثابت بنيويًا: واحد للدورات مع العد وواحد مجمع للدروس كلها.",
@@ -1192,8 +1192,8 @@ class EnrollmentAdmin(admin.ModelAdmin):
     list_display = ["student", "course", "enrolled_at", "is_active"]
     list_filter = ["is_active", "enrolled_at"]
     search_fields = ["student__username", "course__title"]
-    # Student and course are single relations shown per row:
-    # join them in the list query instead of querying per row.
+    # الطالب والكورس علاقتان مفردتان تظهران لكل صف:
+    # اربطهما في استعلام القائمة بدل الاستعلام لكل صف.
     list_select_related = ["student", "course"]
     readonly_fields = ["enrolled_at"]`,
           explanation: {
@@ -1212,7 +1212,7 @@ class EnrollmentAdmin(admin.ModelAdmin):
     ],
     takeawaysEn: [
       "A QuerySet is a lazy, composable description executing only at consumption; understand when your query runs.",
-      "Precise filtering with `filter`, `exclude`, `Q`, and lookups, with bound parameters structurally closing SQL injection.",
+      "Precise filtering with `filter`, `exclude`, `Q`, and lookups, with معامل مربوطs structurally closing SQL injection.",
       "N+1 is cured by relationship shape: `select_related` for single, `prefetch_related` for many, with constant count pinned by a test.",
       "Computation in the database via `annotate` and `aggregate`; existence and counting via `exists` and `count`.",
       "The admin is a trusted-team tool generated from models, not a customer interface or a substitute for designed pages.",
@@ -1255,8 +1255,8 @@ class EnrollmentAdmin(admin.ModelAdmin):
       },
     ],
     playgroundMode: "readonly",
-    code: `# complete-orm-demo.py - lazy composition + N+1 cure, simulated
-# (pure Python: counts "queries" the way an ORM would issue them)
+    code: `# complete-orm-demo.py - التركيب الكسول وعلاج N+1، بمحاكاة
+# (Python نقية: تعدّ «الاستعلامات» كما يصدرها ORM)
 from dataclasses import dataclass
 
 
@@ -1278,23 +1278,23 @@ queries = 0
 
 def fetch_courses() -> list[Course]:
     global queries
-    queries += 1  # ONE query for all courses (lessons prefetched)
+    queries += 1  # استعلام واحد لكل الكورسات (الدروس جُلبت مسبقًا)
     return [c for c in DB if c.published]
 
 
 def fetch_lessons_naive(course: Course) -> list[str]:
     global queries
-    queries += 1  # one query PER course: the N+1 disease
+    queries += 1  # استعلام لكل كورس: مرض N+1
     return course.lessons
 
 
-# Naive: 1 + N queries
+# الساذج: 1 + N استعلام
 queries = 0
 for course in fetch_courses():
     print(course.title, "->", len(fetch_lessons_naive(course)), "lessons")
 print("naive total queries:", queries)
 
-# Prefetched: lessons arrived with the courses, zero extra queries
+# المجلوب مسبقًا: الدروس وصلت مع الكورسات بصفر استعلامات إضافية
 queries = 0
 for course in fetch_courses():
     print(course.title, "->", len(course.lessons), "lessons")
@@ -1368,7 +1368,7 @@ assert queries == 1
         ],
         optionsEn: [
           "Yes; any user input in a query means injection",
-          "No; the ORM passes values as bound parameters, not text glued into SQL, so they are treated as data, not code; danger begins with string-concatenated raw SQL",
+          "No; the ORM passes values as معامل مربوطs, not text glued into SQL, so they are treated as data, not code; danger begins with string-concatenated raw SQL",
           "Protection depends only on search-text length",
           "Injection is possible only in SQLite",
         ],
@@ -1446,7 +1446,7 @@ assert queries == 1
     explanationEn: [
       "A Django form is not merely drawing HTML fields; it is an **input contract** defining fields, types, and constraints, converting raw request text into correctly typed Python values, validating them, displaying errors, and refilling user input on failure so their work is not lost. When the form maps directly to a data model, `ModelForm` generates fields from the model itself, keeping the data definition a single source of truth, with explicit control of exposed fields (`fields`) rather than opening everything with `__all__`, which can leak sensitive fields added to the model later unnoticed. When input maps to no model (search, contact, confirmation), the plain `Form` is the right tool.",
       "Validation is successive layers: first type conversion and field constraints (length, email format, minimum value), then `clean_<field>()` for a rule specific to one field based on its cleaned value, then form-wide `clean()` for cross-field rules (end date after start, matching passwords), then model and database constraints as the last line. Each layer raises `ValidationError` with a user-comprehensible message, not an exception traceback. The decisive security rule: **browser validation is user experience; server validation is security**. Any HTML or JavaScript constraint can be bypassed with a crafted request, so the server never trusts data it has not validated itself, nor hidden form identifiers a user can edit to reach someone else's data.",
-      "Form handling in a view is a fixed four-step dance: a GET request displays a blank form (or one with initial values), a POST binds the form to request data (`Form(request.POST)`), then `is_valid()` runs all validation layers; on success you save or perform the action then **redirect** to a result page (the Post/Redirect/Get pattern from the routing lesson), and on failure you re-render the same template with the bound form carrying errors and user input. Every POST form carries `{% csrf_token %}` or middleware rejects it with 403; protection is not optional and is never disabled to 'fix' an error—the missing token's cause is fixed instead. Displaying errors beside their fields with accessibility wiring (`aria-describedby`, focusing the first error) is product quality, not decoration.",
+      "Form handling in a view is a fixed four-step dance: a GET request displays a blank form (or one with initial values), a POST binds the form to request data (`Form(request.POST)`), then `is_valid()` runs كل طبقات التحقق; on success you save or perform the action then **redirect** to a result page (the Post/Redirect/Get pattern from the routing lesson), and on failure you re-render the same template with the bound form carrying errors and user input. Every POST form carries `{% csrf_token %}` or middleware rejects it with 403; protection is not optional and is never disabled to 'fix' an error—the missing token's cause is fixed instead. Displaying errors beside their fields with accessibility wiring (`aria-describedby`, focusing the first error) is product quality, not decoration.",
       "This unit's project gathers all layers into a small but realistically structured courses application: a project with safe environment settings, a registered `courses` app, named namespaced routes with precise converters, templates with inheritance, RTL, and safe escaping, models with constraints, indexes, and reviewed migrations, queries without N+1, a customized team admin, and a course-creation or enrollment form with complete validation and CSRF protection. Its value is not its size but proving you can build a complete vertical slice from database to browser with discipline in every layer—exactly what the next two units deepen with authentication, sessions, Django Ninja APIs, testing, security, and deployment.",
     ],
     sections: [
@@ -1467,7 +1467,7 @@ assert queries == 1
         },
         code: {
           language: "python",
-          snippet: `# courses/forms.py - explicit fields, layered validation, clear messages
+          snippet: `# courses/forms.py - حقول صريحة وتحقق طبقي ورسائل واضحة
 from django import forms
 
 from .models import Course
@@ -1478,8 +1478,8 @@ RESERVED_SLUGS = {"new", "admin", "api", "login"}
 class CourseForm(forms.ModelForm):
     class Meta:
         model = Course
-        # Explicit allow-list. "__all__" would auto-expose any future
-        # sensitive model field to user editing.
+        # قائمة سماح صريحة. "__all__" ستكشف تلقائيًا أي حقل نموذج
+        # حساس مستقبلي لتحرير المستخدم.
         fields = ["title", "slug", "summary", "price", "is_published"]
         labels = {"title": "عنوان الدورة", "price": "السعر"}
         help_texts = {"slug": "معرّف الرابط: حروف صغيرة وشرطات فقط."}
@@ -1494,7 +1494,7 @@ class CourseForm(forms.ModelForm):
         cleaned = super().clean()
         price = cleaned.get("price")
         is_published = cleaned.get("is_published")
-        # Cross-field rule: a published course needs a real summary.
+        # قاعدة عبر الحقول: الكورس المنشور يحتاج ملخصًا حقيقيًا.
         if is_published and not (cleaned.get("summary") or "").strip():
             self.add_error("summary",
                            "الدورة المنشورة تحتاج ملخصًا يعرّف بها.")
@@ -1518,7 +1518,7 @@ POST /courses/new/ with valid data
           },
           body: {
             ar: "حقل صلاحية أو حالة اعتماد يضاف غدًا إلى النموذج سيظهر تلقائيًا في نموذج المستخدم فيعدّله بنفسه. اعلن الحقول المعروضة صراحة دائمًا، وراجع القائمة عند كل تعديل نموذج.",
-            en: "A permission or approval-state field added tomorrow to the model would automatically appear in the user form for self-editing. Always declare exposed fields explicitly, and review the list at every model change.",
+            en: "A permission or approval-state field added tomorrow to the model would automatically appear in the user form for self-editing. Always declare exposed fields explicitly, and review القائمة at every model change.",
           },
         },
       },
@@ -1539,7 +1539,7 @@ POST /courses/new/ with valid data
         },
         code: {
           language: "python",
-          snippet: `# courses/views.py - the four-step form dance
+          snippet: `# courses/views.py - رقصة النموذج ذات الخطوات الأربع
 from django.contrib import messages
 from django.shortcuts import redirect, render
 from django.urls import reverse
@@ -1549,20 +1549,20 @@ from .forms import CourseForm
 
 def course_create(request):
     if request.method == "POST":
-        form = CourseForm(request.POST)          # bind submitted data
-        if form.is_valid():                       # all validation layers
-            course = form.save()                  # cleaned, typed values
+        form = CourseForm(request.POST)          # اربط البيانات المرسلة
+        if form.is_valid():                       # كل طبقات التحقق
+            course = form.save()                  # قيم منظفة ومنمّطة
             messages.success(request, "تم إنشاء الدورة بنجاح.")
-            # Post/Redirect/Get: refresh will not resubmit.
+            # Post/Redirect/Get: التحديث لن يعيد الإرسال.
             return redirect(reverse("courses:detail",
                                     kwargs={"course_slug": course.slug}))
-        # Invalid: fall through and re-render WITH errors + user input.
+        # غير صالح: تابع وأعد العرض مع الأخطاء ومدخلات المستخدم.
     else:
-        form = CourseForm()                       # blank form for GET
+        form = CourseForm()                       # نموذج فارغ لـGET
     return render(request, "courses/form.html", {"form": form})
 
 
-# courses/templates/courses/form.html (essence):
+# courses/templates/courses/form.html (الجوهر):
 #   <form method="post" novalidate>
 #     {% csrf_token %}
 #     {% if form.non_field_errors %}{{ form.non_field_errors }}{% endif %}
@@ -1585,7 +1585,7 @@ def course_create(request):
           expectedOutput: `GET  /courses/new/ -> 200 blank form
 POST /courses/new/ (invalid) -> 200 same form, errors shown, input kept
 POST /courses/new/ (valid)   -> 302 to detail page, success message shown
-POST /courses/new/ (no CSRF token) -> 403 Forbidden`,
+POST /courses/new/ (لا رمز CSRF) -> 403 Forbidden`,
         },
         callout: {
           kind: "warning",
@@ -1611,21 +1611,21 @@ POST /courses/new/ (no CSRF token) -> 403 Forbidden`,
           ],
           en: [
             "Gather the layers into one complete courses application: settings reading secrets from the environment, a registered app with clear structure, named namespaced routes with precise converters and specific-before-general ordering, an Arabic RTL base template with inheritance, includes, and static files, course/lesson/enrollment models with constraints, indexes, and reviewed migrations, a list without N+1 and SQL-computed counts, a customized team admin, and a creation form with multi-level validation, CSRF protection, and redirect after success. Every layer applies its lesson's rule, and the whole project works from database to browser.",
-            "Document the project as a product, not an exercise: a README with from-scratch run commands (virtual environment, install, migrations, run), a secret-free `.env.example`, and a manual checklist (create a course, enroll, search, admin, form error). Test the slice yourself: an unknown path returns a clean 404, a form without a CSRF token returns 403, duplicate enrollment is rejected by the constraint, and the list keeps a constant query count. The table below maps the project layer by layer to each lesson.",
+            "Document the project as a product, not an exercise: a README with from-scratch run commands (virtual environment, install, migrations, run), a secret-free `.env.example`, and a manual checklist (create a course, enroll, search, admin, form error). Test the slice yourself: an unknown path returns a clean 404, a form without a CSRF token returns 403, duplicate enrollment is rejected by the constraint, and القائمة keeps a constant query count. The table below maps the project layer by layer to each lesson.",
           ],
         },
         code: {
           language: "bash",
-          snippet: `# Unit 1 project - from-scratch runbook (README essence)
+          snippet: `# مشروع الوحدة 1 - دليل تشغيل من الصفر (جوهر README)
 python3 -m venv .venv && source .venv/bin/activate
 python -m pip install "Django>=5.1,<6.0"
-cp .env.example .env        # fill DJANGO_SECRET_KEY locally, never commit .env
+cp .env.example .env        # املأ DJANGO_SECRET_KEY محليًا، ولا ترفع .env أبدًا
 python manage.py migrate
 python manage.py createsuperuser
 python manage.py check
 python manage.py runserver  # http://127.0.0.1:8000/courses/
 
-# Manual acceptance checklist:
+# قائمة قبول يدوية:
 # [ ] GET /courses/ lists published courses, constant query count
 # [ ] GET /courses/unknown/ -> clean 404
 # [ ] POST /courses/new/ valid -> 302 to detail + success message
@@ -1640,7 +1640,7 @@ python manage.py runserver  # http://127.0.0.1:8000/courses/
           expectedOutput: `System check identified no issues (0 silenced).
 Starting development server at http://127.0.0.1:8000/
 GET /courses/ -> 200 | GET /courses/unknown/ -> 404
-POST /courses/new/ (valid) -> 302 | (no CSRF token) -> 403`,
+POST /courses/new/ (valid) -> 302 | (لا رمز CSRF) -> 403`,
         },
         table: {
           title: {
@@ -1880,17 +1880,17 @@ def course_create(request):
         },
         solution: {
           language: "bash",
-          code: `# README.md - Sanad Django Unit 1 project
-# Run from scratch:
+          code: `# README.md - مشروع وحدة Django الأولى في سند
+# التشغيل من الصفر:
 python3 -m venv .venv && source .venv/bin/activate
 python -m pip install "Django>=5.1,<6.0"
-cp .env.example .env   # set DJANGO_SECRET_KEY locally; never commit .env
+cp .env.example .env   # عيّن DJANGO_SECRET_KEY محليًا؛ ولا ترفع .env أبدًا
 python manage.py migrate
 python manage.py createsuperuser
 python manage.py check
 python manage.py runserver
 
-# Acceptance checklist (record actual results):
+# قائمة القبول (سجّل النتائج الفعلية):
 # [x] GET /courses/ -> 200, published courses, 2 queries total
 # [x] GET /courses/unknown/ -> 404 clean page
 # [x] POST /courses/new/ valid -> 302 detail + success message
@@ -1958,8 +1958,8 @@ python manage.py runserver
       },
     ],
     playgroundMode: "readonly",
-    code: `# complete-forms-demo.py - layered validation, simulated end to end
-# (pure Python: mirrors Form field -> clean_field -> clean -> save)
+    code: `# complete-forms-demo.py - التحقق الطبقي، محاكاة من الطرف إلى الطرف
+# (Python نقية: تحاكي حقل النموذج -> clean_field -> clean -> save)
 from decimal import Decimal, InvalidOperation
 
 RESERVED_SLUGS = {"new", "admin", "api", "login"}
@@ -1975,7 +1975,7 @@ class CourseForm:
         self.errors.setdefault(field, []).append(message)
 
     def is_valid(self) -> bool:
-        # Layer 1: field conversion + constraints
+        # الطبقة 1: تحويل الحقل وقيوده
         title = (self.data.get("title") or "").strip()
         if not title:
             self.add_error("title", "العنوان مطلوب.")
@@ -1987,10 +1987,10 @@ class CourseForm:
         except InvalidOperation:
             price = Decimal("0")
             self.add_error("price", "أدخل سعرًا رقميًا صحيحًا.")
-        # Layer 2: clean_slug
+        # الطبقة 2: clean_slug
         if slug in RESERVED_SLUGS:
             self.add_error("slug", "هذا المعرّف محجوز، اختر معرّفًا آخر.")
-        # Layer 3: form-wide clean (cross-field rule)
+        # الطبقة 3: تنظيف النموذج كله (قاعدة عبر الحقول)
         summary = (self.data.get("summary") or "").strip()
         if self.data.get("is_published") and not summary:
             self.add_error("summary", "الدورة المنشورة تحتاج ملخصًا.")

@@ -67,34 +67,34 @@ export const djangoUnit2Part2Lessons: CourseLesson[] = [
         },
         code: {
           language: "python",
-          snippet: `# courses/queries.py - relation traversal, Q logic, F atomics
+          snippet: `# courses/queries.py - اجتياز العلاقات ومنطق Q وذرّية F
 from django.db.models import F, Q
 
 from .models import Course
 
-# Forward traversal: JOIN generated for you, no hand-written SQL.
+# اجتياز أمامي: JOIN يُولّد لك، بلا SQL يدوي.
 laylas = Course.objects.filter(instructor__username="layla")
 
-# Reverse traversal: courses having at least one enrollment by this user.
+# اجتياز عكسي: كورسات لها تسجيل واحد على الأقل لهذا المستخدم.
 mine = Course.objects.filter(enrollments__student__username="omar")
 
-# Courses with zero enrollments (reverse relation is empty).
+# كورسات بصفر تسجيلات (العلاقة العكسية فارغة).
 empty = Course.objects.filter(enrollments__isnull=True)
 
-# Q objects: OR + negation, mixed with plain AND arguments.
+# كائنات Q: OR ونفي، مخلوطة بوسائط AND عادية.
 def search_courses(term: str):
     return (
         Course.objects.filter(is_published=True)
         .filter(Q(title__icontains=term) | Q(description__icontains=term))
         .exclude(Q(title__istartswith="draft") | Q(instructor__is_active=False))
-        .distinct()  # cross-relation matches can duplicate rows
+        .distinct()  # المطابقات عبر العلاقات قد تكرر الصفوف
         .order_by("-created_at")
     )
 
-# F objects: compare two fields inside the database...
+# كائنات F: قارن حقلين داخل قاعدة البيانات...
 full_courses = Course.objects.filter(enrolled_count__gte=F("capacity"))
 
-# ...and increment atomically: no read-modify-save race in Python.
+# ...وزد ذرّيًا: بلا سباق قراءة-تعديل-حفظ في Python.
 Course.objects.filter(pk=5).update(views=F("views") + 1)`,
           explanation: {
             ar: "أسئلة منتج عبر جداول مرتبطة ومنطق مركب وتحديث ذري، كلها في استعلامات مقروءة تولّد `SQL` صحيحًا عنك.",
@@ -106,7 +106,7 @@ Course.objects.filter(pk=5).update(views=F("views") + 1)`,
 ['Legacy PHP Basics']
 >>> full_courses.values_list("title", flat=True)
 <QuerySet ['Django Foundations']>
->>> Course.objects.get(pk=5).views  # incremented in the database
+>>> Course.objects.get(pk=5).views  # زِيد في قاعدة البيانات
 128`,
         },
         callout: {
@@ -138,12 +138,12 @@ Course.objects.filter(pk=5).update(views=F("views") + 1)`,
         },
         code: {
           language: "python",
-          snippet: `# courses/stats.py - aggregation & annotation: answers in 2 queries
+          snippet: `# courses/stats.py - التجميع والتعليق: إجابات في استعلامين
 from django.db.models import Avg, Count, Q, Sum
 
 from .models import Course
 
-# aggregate: fold the whole set into one dict of single values.
+# aggregate: اطوِ المجموعة كلها في قاموس قيم مفردة واحد.
 summary = Course.objects.filter(is_published=True).aggregate(
     total_courses=Count("id"),
     avg_price=Avg("price"),
@@ -151,7 +151,7 @@ summary = Course.objects.filter(is_published=True).aggregate(
 )
 # {'total_courses': 42, 'avg_price': Decimal('199.50'), 'total_views': 98123}
 
-# annotate: attach computed values to EACH course, then filter/order by them.
+# annotate: أرفق قيمًا محسوبة بكل كورس، ثم صفِّ ورتّب بها.
 popular = (
     Course.objects.filter(is_published=True)
     .annotate(
@@ -167,12 +167,12 @@ popular = (
     .order_by("-student_count")[:5]
 )
 
-for course in popular:  # values already computed: zero extra queries
+for course in popular:  # القيم محسوبة أصلًا: صفر استعلامات إضافية
     print(course.title, course.student_count, course.avg_rating)
 
-# The anti-pattern this replaces:
+# النمط المضاد الذي يستبدله هذا:
 #   for course in Course.objects.all():
-#       n = course.enrollments.count()   # one query PER course -> N+1`,
+#       n = course.enrollments.count()   # استعلام لكل كورس -> N+1`,
           explanation: {
             ar: "إحصاءات لوحة كاملة باستعلامين؛ لاحظ العدّ المشروط بـ`filter=Q` وحماية `distinct` من تضاعف الصفوف عبر علاقتين.",
             en: "A full dashboard's statistics in two queries; note conditional counting via `filter=Q` and `distinct` guarding against row multiplication across two relations.",
@@ -206,13 +206,13 @@ for course in popular:  # values already computed: zero extra queries
             "بعد العلاج قس ثانية وتأكد أن العدد صار ثابتًا لا ينمو مع حجم القائمة، ثم احرسه باختبار `assertNumQueries` يفشل إن عاد الانفجار بتعديل مستقبلي بريء في قالب أو عرض. وتذكّر حدود العلاج: `select_related` على علاقة كثيرة لا معنى له وسيتجاهله Django أو يرفضه بحسب الاتجاه، والجلب المسبق لعلاقة لن تستخدمها إهدار، وجلب أعمدة لا تحتاجها يعالجه `only()` و`defer()` بحذر شديد لأنهما قد يولّدان استعلامات كسولة لاحقة. الأداء هندسة قياس لا طقوس: قس، عالج السبب، قس، احرس باختبار.",
           ],
           en: [
-            'Diagnosing N+1 starts by counting queries, not guessing: in development, `len(connection.queries)` before and after running a view reveals the explosion, and the `django-debug-toolbar` package shows every query and its repetition visually. The sick pattern is familiar: a list of objects, and inside the loop or template an access to each object\'s relation—the course\'s instructor, its lessons, its student count—firing one query per object. The cure follows direction: `select_related("instructor")` JOINs the instructor into the list query itself because it is a forward relation, and `prefetch_related("lessons")` fetches all courses\' lessons in one extra query distributed to their owners because it is reverse; prefetching can be customized with `Prefetch` carrying a filtered, ordered, or even annotated queryset.',
+            'Diagnosing N+1 starts by counting queries, not guessing: in development, `len(connection.queries)` before and after running a view reveals the explosion, and the `django-debug-toolbar` package shows every query and its repetition visually. The sick pattern is familiar: a list of objects, and inside the loop or template an access to each object\'s relation—the course\'s instructor, its lessons, its student count—firing one query per object. The cure follows direction: `select_related("instructor")` JOINs the instructor into القائمة query itself because it is a forward relation, and `prefetch_related("lessons")` fetches all courses\' lessons in one extra query distributed to their owners because it is reverse; prefetching can be customized with `Prefetch` carrying a filtered, ordered, or even annotated queryset.',
             "After the cure, measure again and confirm the count is now constant, not growing with list size, then guard it with an `assertNumQueries` test that fails if the explosion returns via an innocent future template or view change. Remember the cure's limits: `select_related` on a many relation is meaningless and Django ignores or rejects it by direction, prefetching a relation you will not use is waste, and fetching unneeded columns is addressed by `only()` and `defer()` with great care since they can spawn later lazy queries. Performance is measurement engineering, not ritual: measure, cure the cause, measure, guard with a test.",
           ],
         },
         code: {
           language: "python",
-          snippet: `# courses/views.py - curing N+1 by relation direction
+          snippet: `# courses/views.py - علاج N+1 بحسب اتجاه العلاقة
 from django.db.models import Prefetch
 from django.views.generic import ListView
 
@@ -227,38 +227,38 @@ class CourseListView(ListView):
     def get_queryset(self):
         return (
             Course.objects.filter(is_published=True)
-            # Forward FK: JOIN in the same query (1 query total).
+            # مفتاح خارجي أمامي: JOIN في الاستعلام نفسه (استعلام واحد إجمالًا).
             .select_related("instructor")
-            # Reverse relation: one extra query for ALL lessons,
-            # customized to published lessons in order.
+            # علاقة عكسية: استعلام إضافي واحد لكل الدروس،
+            # مخصص للدروس المنشورة مرتبة.
             .prefetch_related(
                 Prefetch(
                     "lessons",
                     queryset=Lesson.objects.filter(
                         is_published=True).order_by("position"),
                 ),
-                "tags",  # many-to-many: also one extra query
+                "tags",  # متعدد لمتعدد: استعلام إضافي واحد أيضًا
             )
             .order_by("-created_at")
         )
 
 
-# Template can now use course.instructor, course.lessons.all,
-# course.tags.all for every course with ZERO extra queries.
+# القالب يستطيع الآن استخدام course.instructor وcourse.lessons.all
+# وcourse.tags.all لكل كورس بصفر استعلامات إضافية.
 #
-# Guard it forever with a query-count test:
+# احرسه للأبد باختبار عدد استعلامات:
 #   from django.test import TestCase
 #   class CourseListQueryTests(TestCase):
 #       def test_list_query_count_is_constant(self):
-#           with self.assertNumQueries(4):  # count + list + 2 prefetches
+#           with self.assertNumQueries(4):  # العدّ + القائمة + جلبان مسبقان
 #               self.client.get("/courses/")
 #
-# Diagnose in development:
+# شخّص في التطوير:
 #   from django.db import connection
-#   len(connection.queries)  # before/after; or django-debug-toolbar`,
+#   len(connection.queries)  # قبل/بعد؛ أو django-debug-toolbar`,
           explanation: {
             ar: "علاج بحسب اتجاه العلاقة وحراسة باختبار عدد استعلامات؛ القائمة مهما كبرت تبقى استعلاماتها ثابتة العدد.",
-            en: "Cure by relation direction and guard with a query-count test; however large the list grows, its query count stays constant.",
+            en: "Cure by relation direction and guard with a query-count test; however large القائمة grows, its query count stays constant.",
           },
           expectedOutput: `Before (20 courses, template touches instructor + lessons):
   1 list query + 20 instructor queries + 20 lesson queries = 41 queries
@@ -478,7 +478,7 @@ def stats_dashboard(request):
         },
         solution: {
           language: "python",
-          code: `# courses/views.py - measured cure, one tool per relation direction
+          code: `# courses/views.py - علاج مقاس، أداة لكل اتجاه علاقة
 from django.db.models import Count
 from django.views.generic import ListView
 
@@ -493,14 +493,14 @@ class CourseListView(ListView):
     def get_queryset(self):
         return (
             Course.objects.filter(is_published=True)
-            .select_related("instructor")     # forward FK: JOIN
-            .prefetch_related("tags")         # M2M: one extra query
-            .annotate(lesson_count=Count("lessons"))  # count, not objects
+            .select_related("instructor")     # مفتاح أمامي: JOIN
+            .prefetch_related("tags")         # متعدد لمتعدد: استعلام إضافي واحد
+            .annotate(lesson_count=Count("lessons"))  # عدّ لا كائنات
             .order_by("-created_at")
         )
 
 
-# Measured with connection.queries / assertNumQueries:
+# قِيس بـconnection.queries / assertNumQueries:
 #   before: 1 + 20 instructors + 20 tags + 20 counts = 61 queries
 #   after:  1 count + 1 list + 1 tags prefetch       = 3 queries
 #
@@ -534,7 +534,7 @@ class CourseListView(ListView):
         term: "N+1 Problem",
         definition: {
           ar: "انفجار استعلامات: استعلام للقائمة ثم استعلام لكل كائن عن علاقته، فينمو العدد مع حجم البيانات.",
-          en: "Query explosion: one query for the list, then one per object for its relation, growing with data size.",
+          en: "Query explosion: one query for القائمة, then one per object for its relation, growing with data size.",
         },
       },
       {
@@ -567,8 +567,8 @@ class CourseListView(ListView):
       },
     ],
     playgroundMode: "readonly",
-    code: `# n-plus-one-demo.py - counting queries: sick pattern vs cured pattern
-# (pure-Python simulation with a query counter; no Django needed)
+    code: `# n-plus-one-demo.py - عدّ الاستعلامات: نمط مريض مقابل معالَج
+# (محاكاة Python نقية بعدّاد استعلامات؛ لا حاجة لـDjango)
 
 queries = 0
 
@@ -580,24 +580,24 @@ def run_query(description: str):
 
 
 courses = [{"title": f"Course {i}", "instructor_id": i}
-           for i in range(1, 21)]  # 20 courses on the page
+           for i in range(1, 21)]  # 20 كورسًا في الصفحة
 
-# SICK pattern: 1 list query + 1 instructor query per course.
+# النمط المريض: استعلام قائمة + استعلام مدرّب لكل كورس.
 queries = 0
-run_query("SELECT * FROM courses")                    # the list
+run_query("SELECT * FROM courses")                    # القائمة
 for course in courses:
     run_query(f"SELECT * FROM users WHERE id={course['instructor_id']}")
 print(f"N+1 pattern:       {queries} queries for {len(courses)} courses")
 
-# CURED pattern: select_related JOINs instructors into the list query;
-# prefetch_related adds ONE query for all tags. Count stays constant.
+# CURED pattern: select_related JOINs instructors into القائمة query;
+# وprefetch_related يضيف استعلامًا واحدًا لكل الوسوم. العدد ثابت.
 queries = 0
 run_query("SELECT courses.*, users.* FROM courses "
           "JOIN users ON courses.instructor_id = users.id")
 run_query("SELECT * FROM tags WHERE course_id IN (1..20)")
 print(f"select+prefetch:   {queries} queries for {len(courses)} courses")
 
-# Aggregation: one query folds the whole set into answers.
+# التجميع: استعلام واحد يطوي المجموعة كلها إجابات.
 queries = 0
 run_query("SELECT COUNT(*), AVG(price) FROM courses WHERE is_published")
 print(f"aggregate summary: {queries} query for the whole dashboard")
@@ -619,7 +619,7 @@ print(f"aggregate summary: {queries} query for the whole dashboard")
           "الترقيم معطّل؛ العلاج إلغاء ترقيم الصفحات",
         ],
         optionsEn: [
-          'An N+1 problem on a forward relation; the cure is `select_related("instructor")` JOINing the instructor into the list query so the count becomes constant',
+          'An N+1 problem on a forward relation; the cure is `select_related("instructor")` JOINing the instructor into القائمة query so the count becomes constant',
           "The database is slow; the cure is upgrading the server",
           'An N+1 problem; the cure is `prefetch_related("instructor")` because it is always stronger',
           "Pagination is broken; the cure is removing pagination",
@@ -746,7 +746,7 @@ print(f"aggregate summary: {queries} query for the whole dashboard")
       "**Middleware** layers intercept every request and response for cross-cutting concerns belonging to no single view: the sessions, authentication, CSRF protection, and security headers you already know from the default list. Writing your own uses the modern factory style: a function receiving `get_response` and returning a middleware callable that receives the request, runs logic before passing it to the next layer, then logic on the returning response before returning it, and may short-circuit the request with a ready response that never reaches the view. Legitimate examples: timing and logging responses, adding a tracing header, enforcing scheduled maintenance, or rejecting requests from blocked ranges. Order in the `MIDDLEWARE` list is behavior, not decoration: requests pass top to bottom and responses return in reverse, some layers depend on predecessors—authentication needs the session before it—and your middleware needing `request.user` must come after `AuthenticationMiddleware` or find no user defined.",
       "**Signals** are a decoupled notification mechanism: a sender announces an event occurred, and registered receivers act, neither knowing the other. Useful built-in signals: `post_save` and `pre_save` around model saving, `post_delete` after deletion, `user_logged_in`, `user_logged_out`, and `user_login_failed` from auth, and `request_started`/`request_finished`. Correct registration happens in your app config's `ready()` method so receivers register once at Django startup, with `dispatch_uid` preventing duplicate registration on reload. Typical uses: auto-creating a profile when a user is created, invalidating cache when a model changes, or recording a login event in an audit log.",
       "But signals are double-edged, and judging their use marks engineering maturity: logic happening 'magically' at save time without appearing in the saving code is hard to trace, test, and order; a failing receiver can break the whole original operation; and signal chains triggering signals become a maze. The practical rule: if the logic is an essential part of your own model's operation and you control its call sites, an explicit call, a `save()` override, or a service layer is clearer and easier to test; if you react to an event from code you do not own—Django's user model, a third-party app—or want to decouple two apps that should not know each other, a signal is legitimate. Always ask: if a new developer reads the saving code, would they expect this side effect? If not, make it explicit.",
-      "**Caching** trades cheap memory for repeated computation or fetching time: a relatively stable result computed once and served from memory to many requests. Django's levels are graduated: the programmatic `cache` API (`cache.get` and `cache.set` with a timeout) for any computed value, template fragment caching with the `{% cache %}` tag for an expensive page piece, the `cache_page` decorator for a whole view response, and site-wide caching via two middleware wrapping the list. The backend in development is local memory or a dummy for tests; in production usually Redis via the built-in `django.core.cache.backends.redis.RedisCache` since Django 4. The hardest part is not storing but **invalidation**: stale data served confidently is more dangerous than honest slowness, so design descriptive keys including the object id and its version or language, timeouts matching data change rates, and explicit invalidation on edit—where signals legitimately meet caching—and measure impact before and after instead of guessing.",
+      "**Caching** trades cheap memory for repeated computation or fetching time: a relatively stable result computed once and served from memory to many requests. Django's levels are graduated: the programmatic `cache` API (`cache.get` and `cache.set` with a timeout) for any computed value, template fragment caching with the `{% cache %}` tag for an expensive page piece, the `cache_page` decorator for a whole view response, and site-wide caching via two middleware wrapping القائمة. The backend in development is local memory or a dummy for tests; in production usually Redis via the built-in `django.core.cache.backends.redis.RedisCache` since Django 4. The hardest part is not storing but **invalidation**: stale data served confidently is more dangerous than honest slowness, so design descriptive keys including the object id and its version or language, timeouts matching data change rates, and explicit invalidation on edit—where signals legitimately meet caching—and measure impact before and after instead of guessing.",
     ],
     sections: [
       {
@@ -761,12 +761,12 @@ print(f"aggregate summary: {queries} query for the whole dashboard")
           ],
           en: [
             "A timing middleware is a complete teaching example: capture the request's arrival moment, pass it through the remaining layers and view via `get_response`, then compute duration, add it as an `X-Response-Time` header, and log it if it exceeds a threshold. Note the structure: logic before passing and logic after, with view exceptions flowing through naturally if unintercepted. If you need to intercept exceptions themselves there is the optional `process_exception` hook in class-based middleware, and `process_view` to intercept before the view runs, but always start with the simplest structure covering the need.",
-            "Your middleware's position in the list is a design decision: timing that includes all layers goes first, middleware needing the authenticated user goes after `AuthenticationMiddleware`, and maintenance middleware rejecting requests early goes before expensive layers. Test your middleware like any code: test-client requests asserting the header and behavior, and a short-circuit case asserting the view was never called. Remember middleware runs on every request without exception, so its cost is paid on every page; keep it light and never query the database in it without measured necessity.",
+            "Your middleware's position in القائمة is a design decision: timing that includes all layers goes first, middleware needing the authenticated user goes after `AuthenticationMiddleware`, and maintenance middleware rejecting requests early goes before expensive layers. Test your middleware like any code: test-client requests asserting the header and behavior, and a short-circuit case asserting the view was never called. Remember middleware runs on every request without exception, so its cost is paid on every page; keep it light and never query the database in it without measured necessity.",
           ],
         },
         code: {
           language: "python",
-          snippet: `# config/middleware.py - modern factory-style middleware
+          snippet: `# config/middleware.py - برمجيات وسيطة حديثة بأسلوب المصنع
 import logging
 import time
 
@@ -778,7 +778,7 @@ def timing_middleware(get_response):
 
     def middleware(request):
         started = time.perf_counter()
-        response = get_response(request)  # next layers + the view
+        response = get_response(request)  # الطبقات التالية والعرض
         duration_ms = (time.perf_counter() - started) * 1000
         response["X-Response-Time-Ms"] = f"{duration_ms:.1f}"
         if duration_ms > 500:
@@ -805,15 +805,15 @@ def maintenance_middleware(get_response):
     return middleware
 
 
-# config/settings.py - order is behavior:
+# config/settings.py - الترتيب سلوك:
 # MIDDLEWARE = [
-#     "config.middleware.timing_middleware",       # outermost: times all
+#     "config.middleware.timing_middleware",       # الأخارجي: يوقّت الكل
 #     "django.middleware.security.SecurityMiddleware",
 #     "django.contrib.sessions.middleware.SessionMiddleware",
 #     "django.middleware.common.CommonMiddleware",
 #     "django.middleware.csrf.CsrfViewMiddleware",
 #     "django.contrib.auth.middleware.AuthenticationMiddleware",
-#     # middleware needing request.user goes AFTER the line above
+#     # البرمجيات الوسيطة المحتاجة request.user تأتي بعد السطر أعلاه
 #     ...
 # ]`,
           explanation: {
@@ -824,9 +824,9 @@ def maintenance_middleware(get_response):
 HTTP/1.1 200 OK
 X-Response-Time-Ms: 42.7
 ...
-# Slow page in logs:
+# صفحة بطيئة في السجلات:
 WARNING Slow response GET /courses/stats/ took 812ms
-# With MAINTENANCE_MODE=True:
+# مع MAINTENANCE_MODE=True:
 $ curl -i http://127.0.0.1:8000/courses/
 HTTP/1.1 503 Service Unavailable
 Scheduled maintenance, back soon.`,
@@ -860,7 +860,7 @@ Scheduled maintenance, back soon.`,
         },
         code: {
           language: "python",
-          snippet: `# accounts/signals.py - react to events from code we do not own
+          snippet: `# accounts/signals.py - تفاعل مع أحداث شيفرة لا نملكها
 import logging
 
 from django.conf import settings
@@ -876,7 +876,7 @@ logger = logging.getLogger(__name__)
 @receiver(post_save, sender=settings.AUTH_USER_MODEL,
           dispatch_uid="accounts.create_profile")
 def create_profile(sender, instance, created, **kwargs):
-    if created:  # only on creation, not on every later save
+    if created:  # عند الإنشاء فقط، لا عند كل حفظ لاحق
         Profile.objects.get_or_create(user=instance)
 
 
@@ -888,28 +888,28 @@ def audit_login(sender, request, user, **kwargs):
 
 @receiver(user_login_failed, dispatch_uid="accounts.audit_login_failed")
 def audit_login_failed(sender, credentials, request, **kwargs):
-    # Never log the attempted password - username only.
+    # لا تسجل كلمة المرور المحاولة أبدًا - اسم المستخدم فقط.
     logger.warning("failed login username=%s",
                    credentials.get("username"))
 
 
-# accounts/apps.py - register once at startup
+# accounts/apps.py - سجّل مرة عند البدء
 #   class AccountsConfig(AppConfig):
 #       name = "accounts"
 #       def ready(self):
-#           from . import signals  # noqa: F401  (registration side effect)
-# And in settings: INSTALLED_APPS = ["accounts.apps.AccountsConfig", ...]`,
+#           from . import signals  # noqa: F401  (أثر التسجيل الجانبي)
+# وفي الإعدادات: INSTALLED_APPS = ["accounts.apps.AccountsConfig", ...]`,
           explanation: {
             ar: "مستقبِلات مسجلة مرة واحدة في `ready()` مع `dispatch_uid`، وتسجيل تدقيق لا يلمس كلمات المرور أبدًا.",
             en: "Receivers registered once in `ready()` with `dispatch_uid`, and audit logging that never touches passwords.",
           },
           expectedOutput: `>>> user = User.objects.create_user(username="sara", password="...")
->>> user.profile  # auto-created by the signal
+>>> user.profile  # أُنشئ تلقائيًا بالإشارة
 <Profile: sara>
->>> user.save()   # later save: created=False, no duplicate profile
+>>> user.save()   # حفظ لاحق: created=False، لا ملف مكرر
 >>> Profile.objects.filter(user=user).count()
 1
-# Audit log after a login and a failed attempt:
+# سجل تدقيق بعد دخول ومحاولة فاشلة:
 INFO login user=7 ip=127.0.0.1
 WARNING failed login username=sara`,
         },
@@ -942,7 +942,7 @@ WARNING failed login username=sara`,
         },
         code: {
           language: "python",
-          snippet: `# config/settings.py - Redis cache in production, memory in dev
+          snippet: `# config/settings.py - تخزين Redis المؤقت في الإنتاج والذاكرة في التطوير
 # CACHES = {
 #     "default": {
 #         "BACKEND": "django.core.cache.backends.redis.RedisCache",
@@ -950,19 +950,19 @@ WARNING failed login username=sara`,
 #     }
 # }
 
-# courses/services.py - programmatic cache: get, else compute + store
+# courses/services.py - تخزين مؤقت برمجي: اجلب وإلا احسب وخزّن
 from django.core.cache import cache
 from django.db.models import Count
 
 from .models import Course
 
-POPULAR_KEY = "courses:popular:v1"  # versioned, descriptive key
+POPULAR_KEY = "courses:popular:v1"  # مفتاح موصوف ومُصدَّر
 
 
 def popular_courses(limit: int = 5):
     cached = cache.get(POPULAR_KEY)
     if cached is not None:
-        return cached  # served from memory: zero queries
+        return cached  # يُخدم من الذاكرة: صفر استعلامات
     result = list(
         Course.objects.filter(is_published=True)
         .annotate(student_count=Count("enrollments"))
@@ -974,17 +974,17 @@ def popular_courses(limit: int = 5):
 
 
 def invalidate_popular() -> None:
-    cache.delete(POPULAR_KEY)  # call on course/enrollment changes
+    cache.delete(POPULAR_KEY)  # استدعِ عند تغير كورس/تسجيل
 
 
-# Public page caching - ONLY for content identical for every visitor:
+# تخزين الصفحات العامة مؤقتًا - لمحتوى متماثل لكل زائر فقط:
 #   from django.views.decorators.cache import cache_page
 #   @cache_page(60 * 15)
-#   def course_catalog(request): ...   # no per-user data inside!
+#   def course_catalog(request): ...   # لا بيانات لكل مستخدم بالداخل!
 #
-# Template fragment caching:
+# تخزين أجزاء القالب مؤقتًا:
 #   {% load cache %}
-#   {% cache 600 sidebar_popular %} ... expensive fragment ... {% endcache %}`,
+#   {% cache 600 sidebar_popular %} ... جزء مكلف ... {% endcache %}`,
           explanation: {
             ar: "تخزين قيمة محسوبة بمفتاح موصوف مُصدَّر ومهلة وإبطال صريح؛ وتخزين صفحة كاملة للعام الثابت فقط لا لبيانات مستخدم.",
             en: "Caching a computed value with a descriptive versioned key, timeout, and explicit invalidation; full-page caching for public static content only, never user data.",
@@ -1110,7 +1110,7 @@ After a course is published + invalidate_popular():
         },
         prompt: {
           ar: "اكتب وسيطًا يضيف ترويسة معرّف طلب فريد (`X-Request-ID`) لكل استجابة ويسجّل المنهج والمسار والحالة والمدة، وضعه في موضعه الصحيح من القائمة، واختبره بطلبات ناجحة ومرفوضة.",
-          en: "Write middleware adding a unique request-id header (`X-Request-ID`) to every response and logging method, path, status, and duration; place it correctly in the list and test it with successful and rejected requests.",
+          en: "Write middleware adding a unique request-id header (`X-Request-ID`) to every response and logging method, path, status, and duration; place it correctly in القائمة and test it with successful and rejected requests.",
         },
         requirements: {
           ar: [
@@ -1149,19 +1149,19 @@ def request_id_middleware(get_response):
             "id=%s %s %s -> %s in %.0fms",
             request.request_id, request.method, request.path,
             response.status_code, duration_ms,
-        )  # method/path/status only: never bodies, cookies, or passwords
+        )  # المنهج/المسار/الحالة فقط: لا أجساد ولا كوكيز ولا كلمات مرور أبدًا
         return response
 
     return middleware
 
 
-# settings.MIDDLEWARE: place first so it wraps (and times) everything.
+# settings.MIDDLEWARE: ضعه أولًا ليغلّف (ويوقّت) كل شيء.
 # Tests:
 #   response = client.get("/courses/")
 #   assert response.headers["X-Request-ID"]
 #   response = client.get("/no-such-page/")
 #   assert response.status_code == 404
-#   assert response.headers["X-Request-ID"]  # present on errors too`,
+#   assert response.headers["X-Request-ID"]  # حاضر على الأخطاء أيضًا`,
           explanation: {
             ar: "معرّف تتبّع واحد يربط الاستجابة بسجلها، وموضع أول في القائمة ليشمل كل الطبقات، وتسجيل خالٍ من الحساسيات.",
             en: "One tracing id linking response to its log line, first position wrapping all layers, and logging free of sensitive data.",
@@ -1218,8 +1218,8 @@ def popular_courses(limit: int = 5):
     return result
 
 
-# courses/signals.py - legitimate signal use: cache invalidation
-# reacting to model changes from anywhere in the codebase.
+# courses/signals.py - استخدام مشروع للإشارة: إبطال التخزين المؤقت
+# تفاعلًا مع تغيرات النموذج من أي مكان بالشيفرة.
 from django.db.models.signals import post_save
 from django.dispatch import receiver
 
@@ -1235,8 +1235,8 @@ def invalidate_popular(sender, **kwargs):
     cache.delete(POPULAR_KEY)
 
 
-# Measured: first call 1 query, cached calls 0 queries,
-# and after any course/enrollment save the next call is fresh.`,
+# مقاس: أول استدعاء استعلام واحد، والمخزنة صفر،
+# وبعد أي حفظ كورس/تسجيل الاستدعاء التالي طازج.`,
           explanation: {
             ar: "إشارة في موضعها المشروع: إبطال ذاكرة عند تغيّر بيانات من أي موضع، فتجتمع السرعة والحداثة دون انتظار المهلة.",
             en: "A signal in its legitimate place: invalidating cache when data changes from anywhere, combining speed and freshness without waiting out the timeout.",
@@ -1296,8 +1296,8 @@ def invalidate_popular(sender, **kwargs):
       },
     ],
     playgroundMode: "readonly",
-    code: `# middleware-cache-demo.py - onion layers + cache get-or-compute
-# (pure-Python simulation; no Django needed to run this file)
+    code: `# middleware-cache-demo.py - طبقات بصلة وتخزين اجلب-أو-احسب
+# (محاكاة Python نقية؛ لا حاجة لـDjango لتشغيل هذا الملف)
 import time
 
 
@@ -1324,7 +1324,7 @@ def view(request):
             "headers": {}}
 
 
-# Layers wrap like an onion: timing outermost, then auth, then view.
+# الطبقات تغلّف كبصلة: التوقيت أخارجي ثم المصادقة ثم العرض.
 handler = timing_middleware(auth_middleware(view))
 print(handler({"path": "/my/courses/", "user": None})["status"])
 response = handler({"path": "/my/courses/", "user": "layla"})
@@ -1332,7 +1332,7 @@ print(response["status"], response["body"],
       "timed:", "X-Response-Time-Ms" in response["headers"])
 
 
-# Cache: get-or-compute with explicit invalidation.
+# التخزين المؤقت: اجلب-أو-احسب بإبطال صريح.
 cache = {}
 computations = 0
 
@@ -1341,12 +1341,12 @@ def popular_courses():
     global computations
     if "popular" not in cache:
         computations += 1
-        cache["popular"] = ["Django", "Python"]  # expensive query stand-in
+        cache["popular"] = ["Django", "Python"]  # بديل استعلام مكلف
     return cache["popular"]
 
 
 print(popular_courses(), popular_courses(), "computations:", computations)
-cache.pop("popular")  # invalidation on data change
+cache.pop("popular")  # إبطال عند تغير البيانات
 print(popular_courses(), "computations after invalidation:", computations)
 
 # Output:
@@ -1439,7 +1439,7 @@ print(popular_courses(), "computations after invalidation:", computations)
           "Removing caching from the project entirely",
           "A one-second timeout combining speed and freshness",
           "Telling editors to always wait an hour",
-          "Explicit invalidation on data change: deleting the list key in the service layer or via a `post_save` signal on the course, with a reasonable timeout as safety net, not the sole freshness mechanism",
+          "Explicit إبطال عند تغير البيانات: deleting القائمة key in the service layer or via a `post_save` signal on the course, with a reasonable timeout as safety net, not the sole freshness mechanism",
         ],
         answer: 3,
         explanationAr:
@@ -1481,7 +1481,7 @@ print(popular_courses(), "computations after invalidation:", computations)
     objectivesEn: [
       "Explain the CSRF attack and Django's token, cookie, and origin-check defense, plus the safe limits of `csrf_exempt`.",
       "Prevent XSS via autoescaping, understand when `|safe` becomes a hole, and how rich content is sanitized when needed.",
-      "Prevent SQL injection via ORM parameterization and use `raw` with bound parameters, never string interpolation.",
+      "Prevent SQL injection via ORM parameterization and use `raw` with معامل مربوطs, never string interpolation.",
       "Enable clickjacking protection and security headers via built-in middleware and settings.",
       "Configure secure production settings verified by `check --deploy`, and assemble everything in the unit project.",
     ],
@@ -1494,7 +1494,7 @@ print(popular_courses(), "computations after invalidation:", computations)
     explanationEn: [
       "Django security is not an external add-on but built-in layers working by default unless you disable them, and understanding each layer stops you demolishing it with good intentions. **Cross-Site Request Forgery (CSRF)**: a malicious site makes a victim's browser, logged in at your site, send a POST request to your site—transferring money or changing an email—exploiting that the browser attaches session cookies automatically. Django's defense: every POST form carries a secret random token via `{% csrf_token %}` bound to the user's session, and `CsrfViewMiddleware` rejects any POST without a matching token with 403, because the malicious site cannot read the token from your page thanks to the same-origin policy, with an additional origin-header check on HTTPS. The `csrf_exempt` exception is legitimate only for APIs authenticating by another mechanism such as API tokens rather than cookies, and every use must be documented and reviewed; disabling the middleware entirely demolishes the whole layer.",
       "**Cross-Site Scripting (XSS)**: an attacker injects JavaScript into content your site displays—a comment or username—so it runs in victims' browsers with their session's privileges, stealing data or acting in their name. Django's core defense is **autoescaping** in templates: every variable renders escaped from dangerous HTML characters, turning an entered `<script>` into visible, non-executing text. The hole opens manually when you use the `|safe` filter or `mark_safe` on user-supplied content imagining it is 'intended HTML'; the rule: no `safe` except on content you produced yourself or sanitized with a specialized library such as `bleach` with a narrow allowed-tags list. The defense is completed by the `HttpOnly` session cookie preventing JavaScript from reading the session key even if some injection succeeds, and a Content Security Policy as an extra layer when the project matures.",
-      "**SQL injection**: user input interpolated textually into a query changes the query's own logic—bypassing login or extracting whole tables. Django's defense is that the ORM builds queries with bound parameters: values travel separately from the query text and cannot break its structure whatever quotes or reserved words they contain, which is why every `filter`, `exclude`, and double-underscore lookup is safe by default. Danger returns when you write SQL manually: `Course.objects.raw(...)`, `extra(where=[...])`, and `connection.cursor()` are safe only if you pass values as bound parameters with `%s` placeholders and separate arguments, and catastrophic if you interpolate them with string formatting like `f\"...{user_input}...\"`. The exceptionless rule: never string-interpolate user input into SQL, and if manual SQL is unavoidable, bound parameters plus security review.",
+      "**SQL injection**: user input interpolated textually into a query changes the query's own logic—bypassing login or extracting whole tables. Django's defense is that the ORM builds queries with معامل مربوطs: values travel separately from the query text and cannot break its structure whatever quotes or reserved words they contain, which is why every `filter`, `exclude`, and double-underscore lookup is safe by default. Danger returns when you write SQL manually: `Course.objects.raw(...)`, `extra(where=[...])`, and `connection.cursor()` are safe only if you pass values as معامل مربوطs with `%s` placeholders and separate arguments, and catastrophic if you interpolate them with string formatting like `f\"...{user_input}...\"`. The exceptionless rule: never string-interpolate user input into SQL, and if manual SQL is unavoidable, معامل مربوطs plus security review.",
       "Final layers complete the hardening: **clickjacking** places your site inside a transparent iframe on a malicious page so the victim clicks your buttons believing they click something else; its defense is the `X-Frame-Options: DENY` or `SAMEORIGIN` header added by the built-in `XFrameOptionsMiddleware` by default. And **secure production settings**: `DEBUG=False` without exception, explicit `ALLOWED_HOSTS`, a strong `SECRET_KEY` from the environment, forcing HTTPS with `SECURE_SSL_REDIRECT`, `SESSION_COOKIE_SECURE` and `CSRF_COOKIE_SECURE` cookies, the `Strict-Transport-Security` header via `SECURE_HSTS_SECONDS` after confirming HTTPS works, `SECURE_CONTENT_TYPE_NOSNIFF`, and a conservative referrer policy. The ready verification tool `python manage.py check --deploy` audits your settings against an official security-warning list; make it clean before every deployment, and treat any remaining warning as a documented decision, not neglect. The unit project in the final section gathers all the unit's threads into one hardened application.",
     ],
     sections: [
@@ -1509,45 +1509,45 @@ print(popular_courses(), "computations after invalidation:", computations)
             "وإن احتجت محتوى غنيًا من المستخدم — تنسيق دروس بعناوين وروابط — فالطريق تعقيم بمكتبة متخصصة بقائمة بيضاء ضيقة للوسوم والسمات، ثم `mark_safe` على الناتج المعقّم فقط، مع اختبارات تحاول الحقن وتؤكد التعطيل. وإن احتجت استعلامًا يدويًا لأداء أو تعقيد، فالمعاملات المرتبطة دائمًا ومراجعة ثانية من عين أخرى. الأمان هنا ليس خوفًا بل انضباط حدود: كل مدخل مستخدم عدو محتمل حتى يعبر طبقة الدفاع المخصصة له.",
           ],
           en: [
-            "Three paired examples summarize the defense philosophy: a POST form with a CSRF token rejecting forged requests, an autoescaped template variable neutralizing script injection, and an ORM query with bound parameters neutralizing SQL injection. Note the shared pattern: protection is default and effortless, and holes open through explicit manual acts—removing the token, adding `|safe`, string-interpolating a query—which is why security code review searches for these three acts first in any change. AJAX requests from your own code send the token as an `X-CSRFToken` header read from the cookie, so protection works with interactive frontends without disabling it.",
-            "If you need rich user content—lesson formatting with headings and links—the path is sanitizing with a specialized library under a narrow whitelist of tags and attributes, then `mark_safe` on the sanitized output only, with tests attempting injection and asserting neutralization. If you need a manual query for performance or complexity, bound parameters always and a second pair of eyes. Security here is not fear but boundary discipline: every user input is a potential enemy until it crosses its dedicated defense layer.",
+            "Three paired examples summarize the defense philosophy: a POST form with a CSRF token rejecting forged requests, an autoescaped template variable neutralizing script injection, and an ORM query with معامل مربوطs neutralizing SQL injection. Note the shared pattern: protection is default and effortless, and holes open through explicit manual acts—removing the token, adding `|safe`, string-interpolating a query—which is why security code review searches for these three acts first in any change. AJAX requests from your own code send the token as an `X-CSRFToken` header read from the cookie, so protection works with interactive frontends without disabling it.",
+            "If you need rich user content—lesson formatting with headings and links—the path is sanitizing with a specialized library under a narrow whitelist of tags and attributes, then `mark_safe` on the sanitized output only, with tests attempting injection and asserting neutralization. If you need a manual query for performance or complexity, معامل مربوطs always and a second pair of eyes. Security here is not fear but boundary discipline: every user input is a potential enemy until it crosses its dedicated defense layer.",
           ],
         },
         code: {
           language: "python",
-          snippet: `# 1) CSRF: every POST form carries the token; middleware rejects forgeries.
+          snippet: `# 1) CSRF: كل نموذج POST يحمل الرمز؛ والبرمجيات الوسيطة ترفض التزوير.
 # templates/courses/enroll.html
 #   <form method="post" action="{% url 'course-enroll' course.pk %}">
 #     {% csrf_token %}
 #     <button type="submit">Enroll</button>
 #   </form>
-# A cross-site forged POST has no valid token -> 403 Forbidden.
-# AJAX from your own JS sends it as a header instead:
+# POST مزوّر عبر المواقع بلا رمز صالح -> 403 محظور.
+# AJAX من JS الخاصة بك يرسله ترويسة بدلًا من ذلك:
 #   fetch(url, {method: "POST",
 #               headers: {"X-CSRFToken": getCookie("csrftoken")}})
 
-# 2) XSS: autoescaping neutralizes injected markup by default.
+# 2) XSS: التهريب التلقائي يعطّل الترميز المحقون افتراضيًا.
 # templates/courses/detail.html
-#   <h1>{{ course.title }}</h1>            {# escaped: always safe #}
-#   <div>{{ course.description }}</div>    {# escaped: always safe #}
-#   <div>{{ comment.body|safe }}</div>     {# DANGER: user HTML executes! #}
-# Rich text path: sanitize with a whitelist library first, then mark safe.
+#   <h1>{{ course.title }}</h1>            {# مهرّب: آمن دائمًا #}
+#   <div>{{ course.description }}</div>    {# مهرّب: آمن دائمًا #}
+#   <div>{{ comment.body|safe }}</div>     {# خطر: HTML المستخدم يُنفَّذ! #}
+# مسار النص الغني: عقّم بمكتبة قائمة سماح أولًا ثم علّم آمنًا.
 #   import bleach
 #   clean = bleach.clean(raw, tags=["p", "strong", "a"],
 #                        attributes={"a": ["href"]})
 
-# 3) SQL injection: ORM parameters are bound, never interpolated.
+# 3) حقن SQL: معاملات ORM مربوطة لا مُدخلة نصيًا أبدًا.
 from .models import Course
 
 term = request.GET.get("q", "")
-safe = Course.objects.filter(title__icontains=term)  # bound parameter
+safe = Course.objects.filter(title__icontains=term)  # معامل مربوط
 
-# Manual SQL only with bound parameters - NEVER string formatting:
+# Manual SQL only with معامل مربوطs - NEVER string formatting:
 #   Course.objects.raw(
 #       "SELECT * FROM courses_course WHERE title LIKE %s",
-#       [f"%{term}%"],            # value travels separately from SQL text
+#       [f"%{term}%"],            # القيمة تسافر منفصلة عن نص SQL
 #   )
-#   # CATASTROPHIC, never write this:
+#   # كارثي، لا تكتب هذا أبدًا:
 #   # Course.objects.raw(f"SELECT * FROM courses WHERE title = '{term}'")`,
           explanation: {
             ar: "ثلاث طبقات دفاع افتراضية وثلاثة أفعال يدوية تفتحها؛ مراجعة الأمان تبدأ بالبحث عن حذف الرمز و`|safe` والدمج النصي.",
@@ -1582,53 +1582,53 @@ Search term "' OR '1'='1" via ORM filter:
             "أداة التحقق الرسمية `python manage.py check --deploy` تفحص هذه الإعدادات وغيرها وتصدر تحذيرات مرقمة (`security.W001` وما بعدها) لكل نقص. اجعلها جزءًا من خطوات النشر: تشغيلها بإعدادات الإنتاج الفعلية، ومعالجة كل تحذير أو توثيق سبب قبوله، وعدم النشر بتحذيرات مجهولة. وتذكّر أن الفحص يراجع الإعدادات لا منطق تطبيقك؛ صلاحياتك وعزل بياناتك ومراجعة الأفعال الثلاثة مسؤوليات تبقى عليك مهما نظف الفحص.",
           ],
           en: [
-            "Secure production settings are a short decisive list read from the environment and enabled all together: debug off, explicit allowed hosts, forcing HTTPS and redirecting unencrypted traffic to it, session and CSRF cookies over encrypted transport only, the Strict Transport Security header after confirming the HTTPS certificate is sound because it binds browsers to encrypted connections thereafter, content-type sniffing prevention, and a conservative referrer policy leaking no internal paths to external sites. `SecurityMiddleware` at the list's front applies many of these headers and redirects, and the clickjacking middleware adds the framing header; verify both exist and their order.",
+            "Secure production settings are a short decisive list read from the environment and enabled all together: debug off, explicit allowed hosts, forcing HTTPS and redirecting unencrypted traffic to it, session and CSRF cookies over encrypted transport only, the Strict Transport Security header after confirming the HTTPS certificate is sound because it binds browsers to encrypted connections thereafter, content-type sniffing prevention, and a conservative referrer policy leaking no internal paths to external sites. `SecurityMiddleware` at القائمة's front applies many of these headers and redirects, and the clickjacking middleware adds the framing header; verify both exist and their order.",
             "The official verification tool `python manage.py check --deploy` audits these settings and more, issuing numbered warnings (`security.W001` onwards) for each gap. Make it part of deployment steps: run it with actual production settings, fix every warning or document why it is accepted, and never deploy with unknown warnings. Remember the check reviews settings, not your application logic; your permissions, data isolation, and three-act review remain your responsibilities however clean the check.",
           ],
         },
         code: {
           language: "python",
-          snippet: `# config/settings.py - production hardening (values from environment)
+          snippet: `# config/settings.py - تحصين الإنتاج (القيم من البيئة)
 import os
 
-DEBUG = False  # never True in production: error pages leak internals
+DEBUG = False  # لا True في الإنتاج أبدًا: صفحات الخطأ تسرّب الداخليات
 ALLOWED_HOSTS = os.environ["DJANGO_ALLOWED_HOSTS"].split(",")
-SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]  # long, random, per-env
+SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]  # طويل وعشوائي ولكل بيئة
 
-# Force encrypted transport everywhere.
+# افرض النقل المشفر في كل مكان.
 SECURE_SSL_REDIRECT = True
-SESSION_COOKIE_SECURE = True   # session cookie only over HTTPS
-CSRF_COOKIE_SECURE = True      # CSRF cookie only over HTTPS
-SECURE_HSTS_SECONDS = 31536000  # 1 year; enable after HTTPS proven
+SESSION_COOKIE_SECURE = True   # كوكي الجلسة عبر HTTPS فقط
+CSRF_COOKIE_SECURE = True      # كوكي CSRF عبر HTTPS فقط
+SECURE_HSTS_SECONDS = 31536000  # سنة؛ فعّل بعد إثبات HTTPS
 SECURE_HSTS_INCLUDE_SUBDOMAINS = True
 SECURE_HSTS_PRELOAD = True
 
-# Browser hardening headers (applied by SecurityMiddleware).
+# ترويسات تحصين المتصفح (تطبقها SecurityMiddleware).
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_REFERRER_POLICY = "same-origin"
-# Clickjacking: XFrameOptionsMiddleware sends X-Frame-Options: DENY
-# by default; relax only deliberately:
+# الاختطاف بالنقر: XFrameOptionsMiddleware ترسل X-Frame-Options: DENY
+# افتراضيًا؛ خفّف بقصد فقط:
 # X_FRAME_OPTIONS = "SAMEORIGIN"
 
-# Behind a TLS-terminating reverse proxy, tell Django the original
-# scheme was HTTPS (only when the proxy is trusted and strips spoofing):
+# خلف وكيل عكسي منهي TLS، أخبر Django أن المخطط الأصلي
+# كان HTTPS (فقط عندما الوكيل موثوق ويزيل الانتحال):
 # SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
-# Verify before every deploy:
+# تحقق قبل كل نشر:
 #   python manage.py check --deploy
 #   -> System check identified no issues (0 silenced).`,
           explanation: {
             ar: "قائمة تحصين إنتاج كاملة من البيئة مع فحص رسمي يتحقق منها؛ كل تحذير متبقٍّ قرار موثّق لا إهمال صامت.",
             en: "A complete production hardening list from the environment with an official check verifying it; every remaining warning is a documented decision, not silent neglect.",
           },
-          expectedOutput: `$ python manage.py check --deploy   # with weak settings
+          expectedOutput: `$ python manage.py check --deploy   # بإعدادات ضعيفة
 WARNINGS:
 ?: (security.W004) You have not set a value for SECURE_HSTS_SECONDS...
 ?: (security.W008) Your SECURE_SSL_REDIRECT setting is not set to True...
 ?: (security.W012) SESSION_COOKIE_SECURE is not set to True...
 ?: (security.W018) You should not have DEBUG set to True in deployment.
 
-$ python manage.py check --deploy   # after hardening above
+$ python manage.py check --deploy   # بعد التحصين أعلاه
 System check identified no issues (0 silenced).`,
         },
         callout: {
@@ -1660,27 +1660,27 @@ System check identified no issues (0 silenced).`,
         },
         code: {
           language: "python",
-          snippet: `# Unit 2 project blueprint - every layer from this unit, one app
+          snippet: `# مخطط مشروع الوحدة 2 - كل طبقات هذه الوحدة في تطبيق واحد
 #
 # accounts/   custom User (AbstractUser) + display_name
-#             RegistrationForm + register view (immediate login)
-#             auth urls wired: login/logout/password_reset ready-made
-#             signals: profile on create, audit login/failure
-#             roles command: Editors / Moderators / Support groups
+#             نموذج تسجيل وعرض تسجيل (دخول فوري)
+#             روابط المصادقة موصولة: الدخول/الخروج/إعادة التعيين جاهزة
+#             إشارات: ملف عند الإنشاء وتدقيق الدخول/الفشل
+#             أمر الأدوار: مجموعات المحررين/المشرفين/الدعم
 #
 # courses/    Course + Lesson + Enrollment + Review models
 #             Meta.permissions: publish_course, approve_comment
-#             generic CBVs: List (select+prefetch, no N+1),
-#               Detail (annotated counts), Create/Update/Delete
+#             عروض أصناف عامة: قائمة (select+prefetch بلا N+1)،
+#               وتفاصيل (أعداد معلّقة) وإنشاء/تحديث/حذف
 #               (LoginRequiredMixin + owner-scoped get_queryset)
 #             PublishView: PermissionRequiredMixin
-#             stats view: aggregate + annotate in 2 queries
-#             popular list cached 300s, invalidated by post_save signal
+#             عرض إحصاءات: تجميع وتعليق في استعلامين
+#             قائمة شعبية مخزنة 300 ثانية وتُبطل بإشارة post_save
 #
-# config/     timing + request-id middleware first in the list
-#             production settings from env, check --deploy clean
+# config/     timing + request-id middleware first in القائمة
+#             إعدادات إنتاج من البيئة وفحص --deploy نظيف
 #
-# Adversarial test checklist (all must pass):
+# قائمة اختبارات عدائية (كلها يجب أن تنجح):
 #   guest -> protected page            302 to login with next
 #   student -> publish course          403 Forbidden
 #   instructor -> edit other's course  404 Not Found
@@ -1741,7 +1741,7 @@ System check identified no issues (0 silenced).`,
               ],
               cellsEn: [
                 "SQL injection",
-                "ORM bound parameters separate from query text",
+                "ORM معامل مربوطs separate from query text",
                 "String-interpolating user input into `raw` or `extra`",
               ],
             },
@@ -1847,18 +1847,18 @@ System check identified no issues (0 silenced).`,
         },
         solution: {
           language: "bash",
-          code: `# 1) Hunt the three hole-opening acts across code and templates.
+          code: `# 1) اصطد الأفعال الثلاثة فاتحة الثغرات عبر الشيفرة والقوالب.
 grep -rn "csrf_exempt\\||safe\\|mark_safe\\|\\.raw(\\|\\.extra(" \\
     --include="*.py" --include="*.html" .
-# Every hit needs: documented justification + adversarial test,
-# or removal. No justification -> remove it.
+# كل نتيجة تحتاج: تبريرًا موثقًا واختبارًا عدائيًا،
+# أو إزالة. لا تبرير -> أزلها.
 
-# 2) Audit production settings with the official check.
+# 2) دقق إعدادات الإنتاج بالفحص الرسمي.
 DJANGO_SETTINGS_MODULE=config.settings_prod \\
     python manage.py check --deploy
-# Fix every warning, or document acceptance with a reason.
+# أصلح كل تحذير أو وثّق قبوله بسبب.
 
-# 3) Adversarial tests to write (one per layer):
+# 3) اختبارات عدائية تُكتب (واحد لكل طبقة):
 #   - POST without CSRF token            -> 403
 #   - comment with <script> payload      -> rendered inert
 #   - search with ' OR '1'='1            -> literal, no bypass
@@ -1898,26 +1898,26 @@ python manage.py test`,
         },
         solution: {
           language: "python",
-          code: `# Build order (test each layer before stacking the next):
+          code: `# ترتيب البناء (اختبر كل طبقة قبل تكديس التالية):
 #
-# Layer 1 - Identity:   custom User + AUTH_USER_MODEL before migrate,
-#                       create_user hashing, password validators on.
-# Layer 2 - Sessions:   auth urls wired, branded templates,
-#                       registration with immediate login, reset flow
-#                       verified via console email backend.
-# Layer 3 - Roles:      publish_course permission, Editors /
-#                       Moderators / Support groups via setup command.
-# Layer 4 - Views:      generic CBVs + mixins, owner-scoped
-#                       get_queryset, PublishView permission-gated.
-# Layer 5 - Performance: list select+prefetch (assertNumQueries),
-#                       stats aggregate+annotate in 2 queries,
-#                       popular list cached + signal invalidation.
-# Layer 6 - Cross-cutting: request-id/timing middleware first,
-#                       profile + audit signals in ready().
-# Layer 7 - Hardening:  DEBUG=False, ALLOWED_HOSTS, HTTPS + secure
-#                       cookies + HSTS, check --deploy clean.
+# الطبقة 1 - الهوية: مستخدم مخصص وAUTH_USER_MODEL قبل migrate،
+#                       وتجزئة create_user ومحققو كلمات المرور مفعّلون.
+# الطبقة 2 - الجلسات: روابط مصادقة موصولة وقوالب بهوية،
+#                       وتسجيل بدخول فوري وتدفق إعادة تعيين
+#                       متحقق عبر خلفية بريد وحدة التحكم.
+# الطبقة 3 - الأدوار: صلاحية publish_course ومجموعات المحررين/
+#                       المشرفين/الدعم عبر أمر إعداد.
+# الطبقة 4 - العروض: عروض أصناف عامة وخلطات ومقيدة بالمالك
+#                       get_queryset وعرض نشر بوابة صلاحية.
+# الطبقة 5 - الأداء: قائمة select+prefetch (assertNumQueries)،
+#                       وإحصاءات تجميع+تعليق في استعلامين،
+#                       وقائمة شعبية مخزنة وإبطال بإشارة.
+# الطبقة 6 - العرضية: برمجيات معرّف الطلب/التوقيت أولًا،
+#                       وإشارات الملف والتدقيق في ready().
+# الطبقة 7 - التحصين: DEBUG=False وALLOWED_HOSTS وHTTPS وكوكيز آمنة
+#                       وHSTS وفحص --deploy نظيف.
 #
-# Adversarial acceptance tests:
+# اختبارات قبول عدائية:
 #   guest->protected 302 | student->publish 403 | other-owner 404
 #   forged POST 403 | script comment inert | SQLi search literal
 #   list queries constant | check --deploy: no issues
@@ -1941,7 +1941,7 @@ python manage.py test`,
     takeawaysEn: [
       "Django security is default layers: CSRF tokens, template escaping, ORM parameters, framing headers—and holes open manually.",
       "Search every review for `csrf_exempt`, `|safe`, and SQL string interpolation; every occurrence needs justification and a test.",
-      "Rich user content is whitelist-sanitized before any `mark_safe`, and manual queries use bound parameters only.",
+      "Rich user content is whitelist-sanitized before any `mark_safe`, and manual queries use معامل مربوطs only.",
       "Secure production means `DEBUG=False`, explicit hosts, HTTPS, secure cookies, and HSTS after proving the certificate.",
       "Clean `check --deploy` before every deployment, and adversarial tests proving layers work, not merely exist.",
     ],
@@ -1964,7 +1964,7 @@ python manage.py test`,
         term: "SQL Injection",
         definition: {
           ar: "دمج مدخل مستخدم نصيًا داخل استعلام فيغيّر منطق الاستعلام نفسه؛ يمنعه ربط المعاملات.",
-          en: "Interpolating user input textually into a query, changing the query's own logic; prevented by bound parameters.",
+          en: "Interpolating user input textually into a query, changing the query's own logic; prevented by معامل مربوطs.",
         },
       },
       {
@@ -1983,20 +1983,20 @@ python manage.py test`,
       },
     ],
     playgroundMode: "readonly",
-    code: `# security-layers-demo.py - CSRF token, escaping, bound parameters
-# (pure-Python simulation of Django's defenses; no Django needed)
+    code: `# security-layers-demo.py - CSRF token, escaping, معامل مربوطs
+# (محاكاة Python نقية لدفاعات Django؛ لا حاجة لـDjango)
 import html
 import secrets
 import sqlite3
 
-# 1) CSRF: form carries a secret token; forged cross-site POST lacks it.
+# 1) CSRF: النموذج يحمل رمزًا سريًا؛ وPOST المزوّر عبر المواقع يفتقده.
 session_token = secrets.token_urlsafe(32)
 
 
 def handle_post(submitted_token: str | None) -> int:
     if submitted_token is None or not secrets.compare_digest(
             submitted_token, session_token):
-        return 403  # CsrfViewMiddleware rejects the forgery
+        return 403  # CsrfViewMiddleware ترفض التزوير
     return 200
 
 
@@ -2004,11 +2004,11 @@ print("legit form POST:  ", handle_post(session_token))
 print("forged POST:      ", handle_post(None))
 print("guessed token:    ", handle_post("attacker-guess"))
 
-# 2) XSS: autoescaping turns injected markup into inert visible text.
+# 2) XSS: التهريب التلقائي يحوّل الترميز المحقون نصًا مرئيًا خاملًا.
 comment = "<script>alert('stolen')</script>"
 print("rendered comment: ", html.escape(comment))
 
-# 3) SQL injection: bound parameters keep values out of query structure.
+# 3) SQL injection: معامل مربوطs keep values out of query structure.
 db = sqlite3.connect(":memory:")
 db.execute("CREATE TABLE courses (title TEXT)")
 db.executemany("INSERT INTO courses VALUES (?)",
@@ -2016,7 +2016,7 @@ db.executemany("INSERT INTO courses VALUES (?)",
 attack = "' OR '1'='1"
 rows = db.execute(
     "SELECT title FROM courses WHERE title = ?", (attack,)).fetchall()
-print("injection attempt rows:", rows)  # literal search: no bypass
+print("injection attempt rows:", rows)  # بحث حرفي: لا تجاوز
 rows = db.execute(
     "SELECT title FROM courses WHERE title = ?", ("Django",)).fetchall()
 print("legit search rows:    ", rows)
@@ -2087,7 +2087,7 @@ print("legit search rows:    ", rows)
           "المستخدم يجب أن يسجل الدخول قبل البحث",
         ],
         optionsEn: [
-          "SQL injection via string-interpolating user input into the query; the cure is ORM bound parameters via `filter(title__icontains=term)` or `raw` with `%s` placeholders and separate arguments, never interpolation",
+          "SQL injection via string-interpolating user input into the query; the cure is ORM معامل مربوطs via `filter(title__icontains=term)` or `raw` with `%s` placeholders and separate arguments, never interpolation",
           "Data is duplicated in the table; the cure is deleting duplicates",
           "Search needs an index; the cure is indexing the title",
           "The user must log in before searching",
@@ -2096,7 +2096,7 @@ print("legit search rows:    ", rows)
         explanationAr:
           "المدخل كسر بنية الاستعلام وغيّر منطقه لأن القيمة دُمجت نصًا؛ المعاملات المرتبطة تفصل القيمة عن بنية الاستعلام فيستحيل كسرها، والفهرس والدخول لا علاقة لهما.",
         explanationEn:
-          "The input broke the query's structure and changed its logic because the value was interpolated as text; bound parameters separate value from query structure making breakage impossible, and indexes or login are irrelevant.",
+          "The input broke the query's structure and changed its logic because the value was interpolated as text; معامل مربوطs separate value from query structure making breakage impossible, and indexes or login are irrelevant.",
       },
       {
         questionAr:

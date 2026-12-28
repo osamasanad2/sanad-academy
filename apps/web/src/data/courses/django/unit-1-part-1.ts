@@ -9,7 +9,7 @@ export const djangoUnit1Part1Lessons: CourseLesson[] = [
     summaryAr:
       "مدخل هندسي إلى Django 5.x: لماذا يوصف بأنه إطار «بطاريات مضمّنة» (`Batteries Included`)، وكيف يوزّع نمط `Model-View-Template` المسؤوليات بين البيانات ومنطق الطلب والعرض، وكيف تسافر دورة الطلب والاستجابة (`Request/Response Cycle`) عبر `Middleware` وموجّه الروابط (`URL Resolver`) والعرض (`View`) والقالب (`Template`)، ثم إنشاء مشروع حقيقي ببيئة افتراضية (`Virtual Environment`) وتثبيت مضبوط الإصدار وتشغيل خادم التطوير والتحقق من سلامة الإعداد بأوامر `manage.py`.",
     summaryEn:
-      "An engineering introduction to Django 5.x: why it is called a batteries-included framework, how the Model-View-Template pattern divides responsibility between data, request logic, and presentation, how the request/response cycle travels through middleware, the URL resolver, the view, and the template, then creating a real project with a virtual environment, a version-pinned install, the development server, and `manage.py` health checks.",
+      "An engineering introduction to Django 5.x: why it is called a batteries-included framework, how the Model-View-Template pattern divides responsibility between data, request logic, and presentation, how the request/response cycle travels through middleware, the موجّه الروابط, the view, and the template, then creating a real project with a virtual environment, a version-pinned install, the development server, and `manage.py` health checks.",
     duration: "120 دقيقة",
     source: "https://docs.djangoproject.com/en/5.2/intro/overview/",
     prerequisitesAr: [
@@ -31,7 +31,7 @@ export const djangoUnit1Part1Lessons: CourseLesson[] = [
     ],
     objectivesEn: [
       "Explain Django's batteries-included philosophy and distinguish what the framework ships (auth, admin, ORM, forms) from what remains your job.",
-      "Trace a complete request cycle from middleware to the URL resolver to the view to the template and back as a response.",
+      "Trace a complete request cycle from middleware to the موجّه الروابط to the view to the template and back as a response.",
       "Distinguish precisely between a project and an app, and why one project is split into reusable apps.",
       "Create a virtual environment, install a pinned Django 5.x, and generate a project with `django-admin startproject`.",
       "Run the development server and verify the setup with `check` and `migrate`, understanding the role of `manage.py`.",
@@ -45,7 +45,7 @@ export const djangoUnit1Part1Lessons: CourseLesson[] = [
     explanationEn: [
       "Django is a Python web framework born in newspaper newsrooms, and it still carries that origin's fingerprint: speed at building content- and data-rich sites without sacrificing engineering discipline. It is called **batteries included** because it ships most of what a real web application needs, ready and battle-tested: an object-relational mapper (`ORM`) for databases, authentication and permissions, an admin site generated automatically from your models, a template engine, forms and validation, and built-in protection against common attacks such as CSRF, SQL injection, and XSS. The trade-off is explicit: you gain speed, consistency, and secure defaults in exchange for following the framework's conventions instead of inventing your own structure from scratch. That trade wins in most business projects, which is why Sanad Academy chose Django (with Django Ninja) for its API.",
       "Django divides responsibility using the **Model-View-Template (MVT)** pattern, a close cousin of the famous MVC pattern with different names that confuse newcomers from other frameworks. The **Model** is the data layer defining tables, relationships, and data-integrity rules. The **View** in Django is not the presentation layer; it is the request-handling logic that receives an `HttpRequest` and returns an `HttpResponse`—what MVC calls the controller. The **Template** is the presentation file mixing HTML with variables and deliberately limited logic tags. This separation is not cosmetic: when business logic lives in models and services, views stay thin coordinators between request and data, and templates contain no queries or complex decisions, the code becomes testable and reusable, and a designer can edit templates without touching data logic.",
-      "To understand any web framework, trace one request end to end. When the browser requests `/courses/`, the request reaches the development server (or a WSGI/ASGI server in production), Django builds an `HttpRequest` object and passes it through the **middleware** chain: components that intercept every request and response for cross-cutting concerns such as sessions, CSRF protection, authentication, and content compression. Next, the **URL resolver** checks `urlpatterns` in order until it finds a match, then calls the associated view, passing any parameters captured from the path. The view queries models through the ORM, prepares a **context** of data, and renders a template into HTML inside an `HttpResponse`, which travels back through the middleware in reverse to the browser. Every lesson in this unit deepens one link of that chain.",
+      "To understand any web framework, trace one request end to end. When the browser requests `/courses/`, the request reaches the development server (or a WSGI/ASGI server in production), Django builds an `HttpRequest` object and passes it through the **middleware** chain: components that intercept every request and response for cross-cutting concerns such as sessions, CSRF protection, authentication, and content compression. Next, the **موجّه الروابط** checks `urlpatterns` in order until it finds a match, then calls the associated view, passing any parameters captured from the path. The view queries models through the ORM, prepares a **context** of data, and renders a template into HTML inside an `HttpResponse`, which travels back through the middleware in reverse to the browser. Every lesson in this unit deepens one link of that chain.",
       "Finally, distinguish two concepts every beginner confuses: a **project** is the container of site-wide configuration (`settings.py`, the root URLconf, and the WSGI/ASGI entry points), while an **app** is a self-contained functional unit inside the project (such as `courses` or `accounts`) holding its own models, views, templates, and tests, theoretically portable to another project. One project contains many apps, and a good app focuses on a single domain. Practically, never install Django globally on your machine; create a virtual environment per project and install a pinned version range (`Django>=5.1,<6.0`, as in the Academy project) so the same code runs identically on your machine, a teammate's machine, and production, with no version surprises.",
     ],
     sections: [
@@ -66,22 +66,22 @@ export const djangoUnit1Part1Lessons: CourseLesson[] = [
         },
         code: {
           language: "bash",
-          snippet: `# 1) Create and enter the project folder
+          snippet: `# 1) أنشئ مجلد المشروع وادخله
 mkdir sanad-django && cd sanad-django
 
-# 2) Isolated environment (Python 3.12+)
+# 2) بيئة معزولة (Python 3.12+)
 python3 -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 
-# 3) Pinned install: any Django 5.x, never an automatic jump to 6.0
+# 3) تثبيت مضبوط الإصدار: أي Django 5.x، ولا قفزة تلقائية إلى 6.0 أبدًا
 python -m pip install --upgrade pip
 python -m pip install "Django>=5.1,<6.0"
 python -m pip freeze > requirements.txt
 
-# 4) Generate the project skeleton in the current directory
+# 4) ولّد هيكل المشروع في المجلد الحالي
 django-admin startproject config .
 
-# 5) Create built-in tables, verify settings, run the dev server
+# 5) أنشئ الجداول المدمجة، تحقق من الإعدادات، شغّل خادم التطوير
 python manage.py migrate
 python manage.py check
 python manage.py runserver        # http://127.0.0.1:8000/`,
@@ -129,20 +129,20 @@ Starting development server at http://127.0.0.1:8000/`,
         },
         code: {
           language: "python",
-          snippet: `# Project skeleton after: django-admin startproject config .
+          snippet: `# هيكل المشروع بعد: django-admin startproject config .
 # sanad-django/
-#   manage.py            <- CLI entry point for every project task
-#   requirements.txt     <- pinned dependencies
+#   manage.py            <- نقطة دخول سطر الأوامر لكل مهام المشروع
+#   requirements.txt     <- التبعيات مضبوطة الإصدار
 #   config/
 #     __init__.py
-#     settings.py        <- all project configuration
-#     urls.py            <- root URLconf
-#     wsgi.py            <- sync production entry point
-#     asgi.py            <- async production entry point
-#   courses/             <- created by: python manage.py startapp courses
+#     settings.py        <- كل إعدادات المشروع
+#     urls.py            <- موجّه الروابط الجذري
+#     wsgi.py            <- نقطة دخول الإنتاج المتزامنة
+#     asgi.py            <- نقطة دخول الإنتاج غير المتزامنة
+#   courses/             <- يُنشأ بـ: python manage.py startapp courses
 #     models.py  views.py  admin.py  apps.py  migrations/
 
-# config/settings.py (excerpt) - register your app or Django ignores it
+# config/settings.py (مقتطف) - register your app or Django ignores it
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
@@ -150,10 +150,10 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    "courses",  # <-- your app: without this line it does not exist
+    "courses",  # <-- تطبيقك: دون هذا السطر لا وجود له
 ]
 
-# What manage.py does before running any command:
+# ما يفعله manage.py قبل تشغيل أي أمر:
 #   os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")`,
           explanation: {
             ar: "الهيكل المولّد كاملًا مع خطوة التسجيل الحاسمة في `INSTALLED_APPS`؛ تطبيقاتك وتطبيقات Django المدمجة تمر بالآلية نفسها.",
@@ -186,22 +186,22 @@ System check identified no issues (0 silenced).`,
             "فهم هذه الدورة هو أداة التشخيص الأولى عند أي عطل: صفحة `404` تعني أن الموجّه لم يجد نمطًا مطابقًا (أو أن العرض رفع `Http404`)، وخطأ `403` على نموذج يعني غالبًا أن وسيط `CSRF` رفض الطلب، وصفحة خطأ خادم `500` مع تتبّع (`Traceback`) في وضع التطوير تشير إلى استثناء داخل العرض أو النموذج أو القالب. وبدل التخمين العشوائي، اسأل دائمًا: في أي مرحلة من السلسلة توقّف الطلب؟ الجدول التالي يلخّص المراحل ومسؤولية كل منها وخطأها النموذجي، واحفظه مرجعًا طوال الوحدة.",
           ],
           en: [
-            "When a `GET /courses/` request arrives, Django builds an `HttpRequest` carrying the method, path, headers, cookies, and (after authentication) the user, then passes it through middleware in the order defined in settings: `SecurityMiddleware`, `SessionMiddleware`, `CommonMiddleware`, `CsrfViewMiddleware`, `AuthenticationMiddleware`, and more. Each middleware may modify the request or short-circuit it with a ready response (such as rejecting a POST without a CSRF token). After middleware, the URL resolver matches the path against `urlpatterns` top to bottom and stops at the first match, calling the associated view. The view queries, decides, and renders; then the response travels back through middleware in reverse order to gain security headers, compression, or logging.",
+            "When a `GET /courses/` request arrives, Django builds an `HttpRequest` carrying the method, path, headers, cookies, and (after authentication) the user, then passes it through middleware in the order defined in settings: `SecurityMiddleware`, `SessionMiddleware`, `CommonMiddleware`, `CsrfViewMiddleware`, `AuthenticationMiddleware`, and more. Each middleware may modify the request or short-circuit it with a ready response (such as rejecting a POST without a CSRF token). After middleware, the موجّه الروابط matches the path against `urlpatterns` top to bottom and stops at the first match, calling the associated view. The view queries, decides, and renders; then the response travels back through middleware in reverse order to gain security headers, compression, or logging.",
             "Understanding this cycle is your first diagnostic tool for any failure: a 404 means the resolver found no matching pattern (or the view raised `Http404`), a 403 on a form usually means the CSRF middleware rejected the request, and a 500 with a traceback in development points to an exception inside the view, model, or template. Instead of random guessing, always ask: at which stage of the chain did the request stop? The table below summarizes each stage, its responsibility, and its typical failure—keep it as a reference throughout the unit.",
           ],
         },
         code: {
           language: "python",
-          snippet: `# courses/views.py - the thinnest possible view: request in, response out
+          snippet: `# courses/views.py - أنحف عرض ممكن: طلب يدخل واستجابة تخرج
 from django.http import HttpRequest, HttpResponse
 
 
 def course_list(request: HttpRequest) -> HttpResponse:
-    # Later lessons replace this string with a template + ORM query.
+    # دروس لاحقة تستبدل هذا النص بقالب واستعلام ORM.
     return HttpResponse("<h1>Sanad Academy courses</h1>")
 
 
-# config/urls.py - root URLconf: first matching pattern wins
+# config/urls.py - موجّه الروابط الجذري: أول نمط مطابق يفوز
 from django.contrib import admin
 from django.urls import path
 
@@ -212,9 +212,9 @@ urlpatterns = [
     path("courses/", course_list, name="course-list"),
 ]
 
-# Request journey for GET /courses/ :
-#   browser -> middleware chain -> URL resolver -> course_list()
-#           -> HttpResponse -> middleware (reverse) -> browser`,
+# رحلة الطلب لـ GET /courses/ :
+#   browser -> middleware chain -> موجّه الروابط -> course_list()
+#           -> HttpResponse -> البرمجيات الوسيطة (عكسيًا) -> المتصفح`,
           explanation: {
             ar: "أبسط عرض ممكن وربطه في الروابط الجذرية؛ كل درس لاحق يستبدل جزءًا من هذه الصورة البسيطة بطبقة حقيقية (قالب، نموذج، نموذج إدخال).",
             en: "The simplest possible view wired into the root URLconf; each later lesson replaces part of this simple picture with a real layer (template, model, form).",
@@ -254,7 +254,7 @@ Content-Type: text/html; charset=utf-8
                 "`404 Not Found` رغم وجود العرض",
               ],
               cellsEn: [
-                "URL resolver",
+                "موجّه الروابط",
                 "Match the path against `urlpatterns` in order and pick the view",
                 "404 Not Found despite the view existing",
               ],
@@ -379,7 +379,7 @@ python -m pip install "Django>=5.1,<6.0"
 python -m pip freeze > requirements.txt
 django-admin startproject config .
 python manage.py startapp courses
-# Edit config/settings.py: add "courses" to INSTALLED_APPS
+# حرّر config/settings.py: أضف "courses" إلى INSTALLED_APPS
 python manage.py migrate
 python manage.py check
 python manage.py runserver`,
@@ -457,7 +457,7 @@ urlpatterns = [
     takeawaysEn: [
       "Django is batteries included: auth, admin, ORM, templates, forms, and built-in protection in exchange for following its conventions.",
       "The MVT pattern: model for data, view for request logic (MVC's controller), template for presentation only with no business logic.",
-      "The request cycle: middleware, then URL resolver, then view, then template, then the response back through middleware in reverse.",
+      "The request cycle: middleware, then موجّه الروابط, then view, then template, then the response back through middleware in reverse.",
       "A project is a configuration container; an app is a functional unit registered in `INSTALLED_APPS`, otherwise it effectively does not exist.",
       "Always start with a virtual environment, a range-pinned install, and a dependency file, and never use `runserver` in production.",
     ],
@@ -499,8 +499,8 @@ urlpatterns = [
       },
     ],
     playgroundMode: "readonly",
-    code: `# complete-mvt-demo.py - trace one request through Django's layers
-# (conceptual simulation: no Django install needed to run this file)
+    code: `# complete-mvt-demo.py - تتبّع طلبًا واحدًا عبر طبقات Django
+# (محاكاة مفاهيمية: لا حاجة لتثبيت Django لتشغيل هذا الملف)
 from dataclasses import dataclass, field
 
 
@@ -522,11 +522,11 @@ class Response:
 def security_middleware(request: Request) -> Response | None:
     if request.path.startswith("/admin") and request.user == "anonymous":
         return Response(403, "Login required")
-    return None  # continue down the chain
+    return None  # تابع النزول في السلسلة
 
 
 def course_list_view(request: Request) -> Response:
-    courses = ["Django", "Node.js", "Python"]  # later: ORM query
+    courses = ["Django", "Node.js", "Python"]  # لاحقًا: استعلام ORM
     items = "".join(f"<li>{name}</li>" for name in courses)
     return Response(200, f"<h1>Courses</h1><ul>{items}</ul>")
 
@@ -535,12 +535,12 @@ ROUTES = {"/courses/": course_list_view}
 
 
 def handle(request: Request) -> Response:
-    blocked = security_middleware(request)          # middleware (in)
+    blocked = security_middleware(request)          # البرمجيات الوسيطة (دخول)
     if blocked:
         return blocked
-    view = ROUTES.get(request.path)                 # URL resolver
+    view = ROUTES.get(request.path)                 # موجّه الروابط
     response = view(request) if view else Response(404, "Not Found")
-    response.headers["X-Content-Type-Options"] = "nosniff"  # middleware (out)
+    response.headers["X-Content-Type-Options"] = "nosniff"  # البرمجيات الوسيطة (خروج)
     return response
 
 
@@ -635,7 +635,7 @@ for req in [Request("GET", "/courses/"), Request("GET", "/nope/"),
           "في خادم التطوير لأنه لا يدعم منهج `POST`",
         ],
         optionsEn: [
-          "In the URL resolver because the path does not exist",
+          "In the موجّه الروابط because the path does not exist",
           "In the template because a missing variable causes a 403",
           "In `CsrfViewMiddleware` because the form lacks a `{% csrf_token %}`, so middleware rejected the request before it reached the view",
           "In the development server because it does not support the POST method",
@@ -689,7 +689,7 @@ for req in [Request("GET", "/courses/"), Request("GET", "/nope/"),
       "أخيرًا، بنية التطبيق: يولّد `startapp` ملفات قياسية (`models.py` و`views.py` و`admin.py` و`tests.py`) تكفي للبداية، لكن حين يكبر التطبيق قسّم بحسب المسؤولية لا بحسب الحجم وحده: نماذج للبيانات وقواعدها، عروض رقيقة للتنسيق، طبقة خدمات (`services.py`) لمنطق الأعمال القابل للاختبار وإعادة الاستخدام، واختبارات بجانب ما تختبره. وبالنسبة لقاعدة البيانات، `SQLite` ممتازة للتطوير والتعلم لأنها ملف واحد بلا خادم، لكن الإنتاج الجاد يستخدم `PostgreSQL` كما في مشروع الأكاديمية؛ والسر في سهولة التبديل أن كودك يتعامل مع `ORM` لا مع لهجة SQL بعينها، فتغيّر الإعدادات فقط. ومع `USE_TZ=True` يخزّن Django الأوقات واعية بالمنطقة الزمنية (`Timezone-Aware`) في قاعدة البيانات ويعرضها بمنطقة المستخدم، متجنبًا فوضى الأوقات الساذجة.",
     ],
     explanationEn: [
-      "`settings.py` is not a casual config file; it is the operating contract of the whole project: from it Django learns its apps, middleware, database, templates, language, timezone, and secret keys. Three values deserve special attention from day one. **`SECRET_KEY`** is the cryptographic signing key behind sessions, password-reset tokens, and signed cookies; leaking it lets an attacker forge signed data, so it must be long, random, different per environment, and entirely outside Git. **`DEBUG`** enables error pages exposing settings and code—a treasure during development and a disaster in production. **`ALLOWED_HOSTS`** lists the domain names the site may serve and protects against forged Host-header attacks; when `DEBUG=False` and the list stays empty, Django rejects every request, an intentional fail-safe that forces you to configure it explicitly.",
+      "`settings.py` is not a casual config file; it is the operating contract of the whole project: from it Django learns its apps, middleware, database, templates, language, timezone, and secret keys. Three values deserve special attention from day one. **`SECRET_KEY`** is the cryptographic signing key behind sessions, password-reset tokens, and signed cookies; leaking it lets an attacker forge signed data, so it must be long, random, different per environment, and entirely outside Git. **`DEBUG`** enables error pages exposing settings and code—a treasure during development and a disaster in production. **`ALLOWED_HOSTS`** lists the domain names the site may serve and protects against forged Host-header attacks; when `DEBUG=False` and القائمة stays empty, Django rejects every request, an intentional fail-safe that forces you to configure it explicitly.",
       'The golden rule for secrets: **code in Git, secrets in the environment**. Read sensitive values from environment variables with `os.environ`, provide safe defaults for local development only where acceptable, and make a missing production secret fail loudly at startup instead of running with a known key. In practice that means a local `.env` file (never committed, listed in `.gitignore`), a documented `.env.example` with variable names but no real values, and real variables on the deployment platform. Watch a classic trap: environment values are always strings, so convert `DEBUG` from the text `"False"` to a boolean deliberately; the non-empty string `"False"` evaluates as `True` in Python, a classic security bug that has run production sites in debug mode.',
       "The `INSTALLED_APPS` and `MIDDLEWARE` lists are not mere enumerations; **their order is behavior**. In `INSTALLED_APPS`, when two apps provide templates or management commands with the same name, the earlier app wins, which is why your apps are placed after or before Django's built-ins depending on override intent. In `MIDDLEWARE` the order works like onion layers: requests pass top to bottom and responses return in reverse, and some middleware depend on others—`AuthenticationMiddleware` needs the session from `SessionMiddleware` before it, and `CsrfViewMiddleware` must precede anything that might process POSTs. Reordering carelessly can silently break authentication or protection, so treat both lists as code, not data.",
       "Finally, app structure: `startapp` generates standard files (`models.py`, `views.py`, `admin.py`, `tests.py`) that suffice at first, but as an app grows, split by responsibility rather than size alone: models for data and its rules, thin views for coordination, a services layer (`services.py`) for testable, reusable business logic, and tests beside what they test. For the database, SQLite is excellent for development and learning because it is a single file with no server, but serious production uses PostgreSQL, as in the Academy project; the secret to easy switching is that your code talks to the ORM, not to a specific SQL dialect, so only settings change. With `USE_TZ=True`, Django stores timezone-aware datetimes in the database and displays them in the user's timezone, avoiding naive-datetime chaos.",
@@ -712,7 +712,7 @@ for req in [Request("GET", "/courses/"), Request("GET", "/nope/"),
         },
         code: {
           language: "python",
-          snippet: `# config/settings.py - secrets and per-environment values from the env
+          snippet: `# config/settings.py - الأسرار وقيم كل بيئة من متغيرات البيئة
 import os
 from pathlib import Path
 
@@ -735,17 +735,17 @@ def env_bool(name: str, default: bool = False) -> bool:
     return raw.strip().lower() in {"1", "true", "yes", "on"}
 
 
-# Never commit a real key. Generate one per environment, e.g.:
+# لا ترفع مفتاحًا حقيقيًا أبدًا. ولّد واحدًا لكل بيئة، مثلًا:
 #   python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
 SECRET_KEY = env("DJANGO_SECRET_KEY")
 DEBUG = env_bool("DJANGO_DEBUG", default=False)
 ALLOWED_HOSTS = [h.strip() for h in env("DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost").split(",") if h.strip()]
 
-# .env.example (committed, no real values):
+# .env.example (يُرفع إلى Git، بلا قيم حقيقية):
 #   DJANGO_SECRET_KEY=change-me-generate-a-long-random-value
 #   DJANGO_DEBUG=true
 #   DJANGO_ALLOWED_HOSTS=127.0.0.1,localhost
-# .gitignore must contain: .env`,
+# .gitignore يجب أن يحتوي: .env`,
           explanation: {
             ar: 'قراءة مضبوطة الأنواع من البيئة مع فشل صريح عند غياب السر، وتحويل منطقي آمن لا يقع في فخ النص `"False"`.',
             en: 'Type-safe environment reading with explicit failure on a missing secret, and safe boolean conversion that avoids the `"False"` string trap.',
@@ -785,7 +785,7 @@ django.core.exceptions.ImproperlyConfigured: Missing required environment variab
         },
         code: {
           language: "python",
-          snippet: `# config/settings.py - order is behavior in both lists
+          snippet: `# config/settings.py - الترتيب سلوك في القائمتين
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
@@ -793,7 +793,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    "courses",   # your apps after the built-ins (default behavior)
+    "courses",   # تطبيقاتك بعد المدمجة (السلوك الافتراضي)
     "accounts",
 ]
 
@@ -802,13 +802,13 @@ MIDDLEWARE = [
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
-    "django.contrib.auth.middleware.AuthenticationMiddleware",  # needs session
+    "django.contrib.auth.middleware.AuthenticationMiddleware",  # يحتاج الجلسة
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
-# Request:  top -> bottom.   Response: bottom -> top (onion model).
-# Moving AuthenticationMiddleware above SessionMiddleware breaks
-# request.user, because the session it reads does not exist yet.`,
+# الطلب: من الأعلى إلى الأسفل. الاستجابة: من الأسفل إلى الأعلى (نموذج البصلة).
+# نقل AuthenticationMiddleware فوق SessionMiddleware يكسر
+# request.user، لأن الجلسة التي يقرأها غير موجودة بعد.`,
           explanation: {
             ar: "الترتيب الافتراضي المدروس مع تعليقات تشرح الاعتماديات؛ أي تغيير يجب أن يكون مقصودًا وموثّقًا.",
             en: "The deliberate default order with comments explaining dependencies; any change must be intentional and documented.",
@@ -845,7 +845,7 @@ System check identified no issues (0 silenced).`,
         },
         code: {
           language: "python",
-          snippet: `# config/settings.py - database switches by environment, code does not
+          snippet: `# config/settings.py - قاعدة البيانات تتبدل بحسب البيئة، لا الشيفرة
 import os
 from pathlib import Path
 
@@ -873,16 +873,16 @@ else:
 LANGUAGE_CODE = "ar"
 TIME_ZONE = "Africa/Cairo"
 USE_I18N = True
-USE_TZ = True  # store aware UTC, display in TIME_ZONE
+USE_TZ = True  # خزّن UTC واعيًا بالمنطقة، واعرض بحسب TIME_ZONE
 
-# App layout that scales:
+# تخطيط تطبيق قابل للتوسع:
 #   courses/
-#     models.py    data + integrity rules
-#     services.py  business logic (testable, reusable)
-#     views.py     thin request/response coordination
-#     urls.py      this app's routes
-#     admin.py     admin registration
-#     tests/       tests beside the code they verify`,
+#     models.py    البيانات وقواعد السلامة
+#     services.py  منطق العمل (قابل للاختبار وإعادة الاستخدام)
+#     views.py     تنسيق نحيف للطلب والاستجابة
+#     urls.py      مسارات هذا التطبيق
+#     admin.py     تسجيل الإدارة
+#     tests/       اختبارات بجوار الشيفرة التي تتحقق منها`,
           explanation: {
             ar: "تبديل قاعدة البيانات بمتغير بيئة واحد دون لمس كود التطبيق، مع إعدادات لغة وزمن واعية وبنية تطبيق واضحة المسؤوليات.",
             en: "Switching the database with one environment variable without touching app code, plus aware language/time settings and a clear-responsibility app layout.",
@@ -1028,7 +1028,7 @@ System check identified no issues (0 silenced).`,
         },
         solution: {
           language: "python",
-          code: `# config/settings.py (excerpt)
+          code: `# config/settings.py (مقتطف)
 import os
 
 from django.core.exceptions import ImproperlyConfigured
@@ -1087,15 +1087,15 @@ ALLOWED_HOSTS = [h.strip() for h in env("DJANGO_ALLOWED_HOSTS", "localhost").spl
         },
         solution: {
           language: "python",
-          code: `# config/settings.py (excerpt)
+          code: `# config/settings.py (مقتطف)
 import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# SQLite is lenient (flexible types, weaker constraints) and can hide
-# data errors that PostgreSQL would reject, so integration tests must
-# run on PostgreSQL before launch even though local dev uses SQLite.
+# SQLite متساهلة (أنواع مرنة وقيود أضعف) وقد تخفي
+# أخطاء بيانات ترفضها PostgreSQL، لذا يجب أن تعمل اختبارات التكامل
+# على PostgreSQL قبل الإطلاق وإن كان التطوير المحلي يستخدم SQLite.
 if os.environ.get("POSTGRES_DB"):
     DATABASES = {"default": {
         "ENGINE": "django.db.backends.postgresql",
@@ -1169,8 +1169,8 @@ else:
       },
     ],
     playgroundMode: "readonly",
-    code: `# complete-settings-demo.py - env-driven settings, simulated safely
-# (pure Python: shows the conversion traps without a Django install)
+    code: `# complete-settings-demo.py - إعدادات تقودها البيئة، بمحاكاة آمنة
+# (Python نقية: تعرض فخاخ التحويل دون تثبيت Django)
 import os
 
 
@@ -1181,8 +1181,8 @@ def env_bool(name: str, default: bool = False) -> bool:
     return raw.strip().lower() in {"1", "true", "yes", "on"}
 
 
-# The classic trap: bool("False") is True in Python.
-print("bool('False') =", bool("False"))          # True  <- dangerous
+# الفخ الكلاسيكي: bool("False") قيمته True في Python.
+print("bool('False') =", bool("False"))          # True  <- خطير
 
 for value in ["true", "false", "1", "0", "yes", "off"]:
     os.environ["DJANGO_DEBUG"] = value
@@ -1221,7 +1221,7 @@ print("ALLOWED_HOSTS =", hosts)
           "The server does not support `DEBUG=False`, so debug must be re-enabled",
           "The database is empty, so only `migrate` is needed",
           "The browser rejects the site because `SECRET_KEY` is missing",
-          "Django rejects all hosts when debug is off and the list is empty, protecting against forged Host headers; the fix is adding the real site domain to `ALLOWED_HOSTS`",
+          "Django rejects all hosts when debug is off and القائمة is empty, protecting against forged Host headers; the fix is adding the real site domain to `ALLOWED_HOSTS`",
         ],
         answer: 3,
         explanationAr:
@@ -1316,7 +1316,7 @@ print("ALLOWED_HOSTS =", hosts)
       "مناهج `HTTP` الأساسية `GET` و`POST` ورموز الحالة `200` و`302` و`404`.",
     ],
     prerequisitesEn: [
-      "The request/response cycle and the roles of the URL resolver and view from lesson one.",
+      "The request/response cycle and the roles of the موجّه الروابط and view from lesson one.",
       "Python functions, parameters, and return values, plus dictionaries and `get` with defaults.",
       "Basic HTTP methods `GET` and `POST` and status codes 200, 302, and 404.",
     ],
@@ -1364,7 +1364,7 @@ print("ALLOWED_HOSTS =", hosts)
         },
         code: {
           language: "python",
-          snippet: `# courses/urls.py - typed patterns, specific before general, all named
+          snippet: `# courses/urls.py - أنماط منمّطة، المحدد قبل العام، وكلها مسماة
 from django.urls import path
 
 from . import views
@@ -1373,14 +1373,14 @@ app_name = "courses"  # namespace: reverse("courses:detail", ...)
 
 urlpatterns = [
     path("", views.course_list, name="list"),
-    path("new/", views.course_create, name="create"),       # specific first
+    path("new/", views.course_create, name="create"),       # المحدد أولًا
     path("<slug:course_slug>/", views.course_detail, name="detail"),
     path("<slug:course_slug>/lessons/<int:lesson_id>/",
          views.lesson_detail, name="lesson-detail"),
     path("invite/<uuid:token>/", views.accept_invite, name="invite"),
 ]
 
-# Matching examples:
+# أمثلة المطابقة:
 #   /courses/                              -> course_list
 #   /courses/new/                          -> course_create (not detail!)
 #   /courses/django-basics/                -> course_detail("django-basics")
@@ -1424,7 +1424,7 @@ GET /courses/new/                       -> 200 (create view, not detail)`,
         },
         code: {
           language: "python",
-          snippet: `# config/urls.py - root dispatcher: one prefix per app, with namespaces
+          snippet: `# config/urls.py - الموزّع الجذري: بادئة لكل تطبيق مع فضاءات أسماء
 from django.contrib import admin
 from django.urls import include, path
 
@@ -1434,7 +1434,7 @@ urlpatterns = [
     path("accounts/", include("accounts.urls")),  # namespace: accounts
 ]
 
-# Generating URLs anywhere in Python - never hard-code paths:
+# توليد الروابط في أي مكان بـPython - لا تكتب المسارات حرفيًا أبدًا:
 from django.urls import reverse
 
 list_url = reverse("courses:list")
@@ -1447,7 +1447,7 @@ print(list_url)    # /courses/
 print(detail_url)  # /courses/django-basics/
 print(lesson_url)  # /courses/django-basics/lessons/3/
 
-# In templates the same mechanism wears different clothes:
+# في القوالب الآلية نفسها بثوب مختلف:
 #   <a href="{% url 'courses:detail' course.slug %}">{{ course.title }}</a>`,
           explanation: {
             ar: "موزّع جذري رقيق ومساحات أسماء وتوليد روابط بالاسم؛ تغيير البادئة أو المسار يحدّث كل شيء تلقائيًا.",
@@ -1486,7 +1486,7 @@ print(lesson_url)  # /courses/django-basics/lessons/3/
         },
         code: {
           language: "python",
-          snippet: `# courses/views.py - thin views: read, delegate, respond
+          snippet: `# courses/views.py - عروض نحيفة: اقرأ، فوّض، استجب
 from django.http import Http404, HttpRequest, JsonResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
@@ -1504,7 +1504,7 @@ def course_list(request: HttpRequest):
     try:
         page = max(1, int(request.GET.get("page", "1")))
     except ValueError:
-        page = 1  # bad input gets a safe default, not a 500
+        page = 1  # المدخل السيئ يحصل على افتراضي آمن، لا خطأ 500
     results = [c for slug, c in COURSES.items() if query in slug]
     return render(request, "courses/list.html",
                   {"courses": results, "query": query, "page": page})
@@ -1514,7 +1514,7 @@ def course_list(request: HttpRequest):
 def course_detail(request: HttpRequest, course_slug: str):
     course = COURSES.get(course_slug)
     if course is None:
-        raise Http404("Course not found")  # clean 404, not a crash
+        raise Http404("Course not found")  # 404 نظيف، لا انهيار
     return render(request, "courses/detail.html", {"course": course})
 
 
@@ -1522,8 +1522,8 @@ def course_detail(request: HttpRequest, course_slug: str):
 def enroll(request: HttpRequest, course_slug: str):
     if course_slug not in COURSES:
         raise Http404("Course not found")
-    # ... enrollment service call goes here (later lessons) ...
-    # Post/Redirect/Get: refresh will not resubmit this POST.
+    # ... استدعاء خدمة التسجيل هنا (دروس لاحقة) ...
+    # Post/Redirect/Get: التحديث لن يعيد إرسال هذا POST.
     return redirect(reverse("courses:detail", kwargs={"course_slug": course_slug}))
 
 
@@ -1710,7 +1710,7 @@ urlpatterns = [
     path("courses/", include("courses.urls")),
 ]
 
-# Verification (python manage.py shell):
+# التحقق (python manage.py shell):
 from django.urls import reverse
 
 print(reverse("courses:list"))                                        # /courses/
@@ -1776,7 +1776,7 @@ def course_list(request: HttpRequest):
 def enroll(request: HttpRequest, course_slug: str):
     if course_slug not in COURSES:
         raise Http404("Course not found")
-    # Enrollment service call belongs here in later lessons.
+    # استدعاء خدمة التسجيل مكانه هنا في دروس لاحقة.
     return redirect(reverse("courses:detail",
                             kwargs={"course_slug": course_slug}))`,
           explanation: {
@@ -1838,8 +1838,8 @@ def enroll(request: HttpRequest, course_slug: str):
       },
     ],
     playgroundMode: "readonly",
-    code: `# complete-routing-demo.py - a miniature URL resolver
-# (pure Python: the same first-match + converter logic Django uses)
+    code: `# complete-routing-demo.py - a miniature موجّه الروابط
+# (Python نقية: منطق أول مطابقة والمحوّلات نفسه الذي يستخدمه Django)
 import re
 
 CONVERTERS = {
@@ -1872,7 +1872,7 @@ COMPILED = [(compile_pattern(p), name, types) for p, name, types in ROUTES]
 
 
 def resolve(path: str):
-    for regex, name, types in COMPILED:      # first match wins
+    for regex, name, types in COMPILED:      # أول مطابقة تفوز
         match = regex.match(path)
         if match:
             kwargs = {k: types[k](v) for k, v in match.groupdict().items()}
@@ -2118,7 +2118,7 @@ for path in ["/courses/", "/courses/new/", "/courses/django-basics/",
         },
         code: {
           language: "html",
-          snippet: `{# templates/base.html - structure once, blocks for children #}
+          snippet: `{# templates/base.html - البنية مرة واحدة وكتل للأبناء #}
 {% load static %}
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -2145,13 +2145,13 @@ for path in ["/courses/", "/courses/new/", "/courses/django-basics/",
 </body>
 </html>
 
-{# courses/templates/courses/_card.html - reusable partial #}
+{# courses/templates/courses/_card.html - جزء قابل لإعادة الاستخدام #}
 <article class="course-card">
   <a href="{% url 'courses:detail' course.slug %}">{{ course.title }}</a>
   <p>{{ course.summary|truncatewords:14 }}</p>
 </article>
 
-{# usage inside a list template:
+{# الاستخدام داخل قالب قائمة:
    {% include "courses/_card.html" with course=course only %} #}`,
           explanation: {
             ar: "هيكل واحد بوراثة وكتل واتجاه `RTL` وروابط مولّدة، ومكوّن بطاقة قابل لإعادة الاستخدام بسياق معزول صريح.",
@@ -2193,26 +2193,26 @@ for path in ["/courses/", "/courses/new/", "/courses/django-basics/",
         },
         code: {
           language: "python",
-          snippet: `# config/settings.py - static files: sources vs destination vs uploads
+          snippet: `# config/settings.py - الملفات الثابتة: المصادر مقابل الوجهة مقابل الرفوعات
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-STATIC_URL = "static/"  # URL prefix templates generate via {% static %}
+STATIC_URL = "static/"  # بادئة الرابط التي تولّدها القوالب عبر {% static %}
 
-# Sources in development: app static/ folders are found automatically;
-# add project-level source folders here if you have them.
+# المصادر في التطوير: مجلدات static/ في التطبيقات تُوجد تلقائيًا؛
+# أضف مجلدات مصادر على مستوى المشروع هنا إن وجدت.
 STATICFILES_DIRS = [BASE_DIR / "static"]
 
-# Destination for collectstatic in production (served by proxy/CDN).
-# Never point this at a source folder, and never commit its contents.
+# وجهة collectstatic في الإنتاج (يخدمها الوكيل/CDN).
+# لا توجّه هذا إلى مجلد مصدر أبدًا، ولا ترفع محتوياته أبدًا.
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
-# User uploads are a different world entirely:
+# رفوعات المستخدم عالم مختلف تمامًا:
 MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
-# Production fingerprinting (cache-busting) - Django 5.x:
+# بصمة الإنتاج (كسر التخزين المؤقت) - Django 5.x:
 STORAGES = {
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
     "staticfiles": {
@@ -2220,9 +2220,9 @@ STORAGES = {
     },
 }
 
-# Deploy sequence:
+# تسلسل النشر:
 #   python manage.py collectstatic --noinput
-#   # reverse proxy serves /static/ from STATIC_ROOT, Django serves pages`,
+#   # الوكيل العكسي يخدم /static/ من STATIC_ROOT، وDjango يخدم الصفحات`,
           explanation: {
             ar: "فصل واضح بين مصادر الملفات الثابتة ووجهة تجميعها وملفات المستخدمين، مع بصمات إنتاج تكسر التخزين المؤقت بأمان.",
             en: "Clear separation between static sources, their collection destination, and user uploads, with production fingerprints busting caches safely.",
@@ -2432,7 +2432,7 @@ STORAGES = {
         },
         solution: {
           language: "html",
-          code: `{# comments.html - user input is ALWAYS rendered escaped here.
+          code: `{# comments.html - مدخل المستخدم يُعرض مهرّبًا دائمًا هنا.
    |safe would execute injected scripts in visitors' browsers (XSS).
    It is legitimate only for content we produced or passed through a
    trusted HTML sanitizer first - never for raw user input. #}
@@ -2444,7 +2444,7 @@ STORAGES = {
         <strong>{{ comment.author_name }}</strong>
         <time>{{ comment.created_at|date:"Y-m-d H:i" }}</time>
       </header>
-      {# Autoescaping turns <script>...</script> into visible text. #}
+      {# التهريب التلقائي يحوّل <script>...</script> إلى نص مرئي. #}
       <p>{{ comment.body|linebreaksbr }}</p>
     </article>
   {% empty %}
@@ -2510,8 +2510,8 @@ STORAGES = {
       },
     ],
     playgroundMode: "readonly",
-    code: `# complete-template-demo.py - inheritance + autoescaping, simulated
-# (pure Python: mirrors DTL block inheritance and HTML escaping)
+    code: `# complete-template-demo.py - الوراثة والتهريب التلقائي، بمحاكاة
+# (Python نقية: تحاكي وراثة كتل DTL وتهريب HTML)
 import html
 
 
@@ -2522,7 +2522,7 @@ def render_base(title: str, content: str) -> str:
 
 
 def render_course_card(course: dict) -> str:
-    # Autoescaping: user-controlled title/summary can never inject HTML.
+    # التهريب التلقائي: عنوان/ملخص يتحكم فيه المستخدم لا يحقن HTML أبدًا.
     title = html.escape(course["title"])
     summary = html.escape(course["summary"])
     return f'<article><h2>{title}</h2><p>{summary}</p></article>'
@@ -2537,8 +2537,8 @@ cards = "".join(render_course_card(c) for c in courses)
 page = render_base("الدورات", f"<h1>الدورات</h1>{cards}")
 print(page)
 
-assert "<script>alert" not in page          # injected tag neutralized
-assert "&lt;script&gt;" in page             # shown as harmless text
+assert "<script>alert" not in page          # الوسم المحقون عُطّل
+assert "&lt;script&gt;" in page             # يظهر كنص غير مؤذٍ
 print("autoescaping verified: injected markup rendered as text")
 
 # Output:
