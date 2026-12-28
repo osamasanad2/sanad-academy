@@ -847,7 +847,7 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       titleAr: "أنظمة الإنتاج: مؤشرات ذكية وتزامن وasync وWASM",
       titleEn: "Production Systems: Smart Pointers, Concurrency, Async & WASM",
       descriptionAr:
-        "مؤشرات ذكية وخلايا داخلية، خيوط وقنوات وSend وSync، async وTokio ومهلات، وحدات واختبار وتوثيق، unsafe بوعي وأداء مقاس، WebAssembly وأدوات سطر أوامر، والمشروع الختامي بروبرك 100 نقطة.",
+        "مؤشرات ذكية وخلايا داخلية، خيوط وقنوات وSend وSync، async وTokio ومهلات، وحدات واختبار وتوثيق، unsafe بوعي وأداء مقاس، WebAssembly وأدوات سطر أوامر، والمشروع الختامي بسلّم التقييم 100 نقطة.",
       descriptionEn:
         "Smart pointers and interior mutability, threads, channels, Send and Sync, async, Tokio and timeouts, modules, testing and documentation, conscious unsafe and measured performance, WebAssembly and CLI tools, and the 100-point capstone.",
       lessonSlugs: rustUnit3Lessons.map((l) => l.slug),
@@ -883,7 +883,7 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       titleEn:
         "Production: Bundling, Signing, Updates, Mobile & Shipped Capstone",
       descriptionAr:
-        "مثبّتات Windows وmacOS وLinux، توقيع كود وتوثيق، تحديثات موقعة وCI بمصفوفة منصات، جوال iOS وAndroid، أداء وحجم مقاسان، اختبار هرمي، والمشروع الختامي منتج مشحون بروبرك 100 نقطة وشهادة.",
+        "مثبّتات Windows وmacOS وLinux، توقيع كود وتوثيق، تحديثات موقعة وCI بمصفوفة منصات، جوال iOS وAndroid، أداء وحجم مقاسان، اختبار هرمي، والمشروع الختامي منتج مشحون بسلّم التقييم 100 نقطة وشهادة.",
       descriptionEn:
         "Windows, macOS and Linux installers, code signing and notarization, signed updates and platform-matrix CI, iOS and Android mobile, measured performance and size, pyramid testing, and the shipped-product capstone with a 100-point rubric and certificate.",
       lessonSlugs: tauriUnit3Lessons.map((l) => l.slug),
@@ -919,7 +919,7 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       titleEn:
         "Production: Packages, Frameworks, Testing, Performance, Queues, Deployment & Capstone",
       descriptionAr:
-        "حزم Composer ومعايير PSR وأطر Laravel وSymfony، اختبار PHPUnit وتحليل ثابت وحاويات حقن، أداء OPcache وكاش وبلا N+1، طوابير عمال وجدولة وألياف، نشر Nginx وPHP-FPM وDocker وCI/CD ومراقبة، والمشروع الختامي بروبرك 100 نقطة وشهادة.",
+        "حزم Composer ومعايير PSR وأطر Laravel وSymfony، اختبار PHPUnit وتحليل ثابت وحاويات حقن، أداء OPcache وكاش وبلا N+1، طوابير عمال وجدولة وألياف، نشر Nginx وPHP-FPM وDocker وCI/CD ومراقبة، والمشروع الختامي بسلّم التقييم 100 نقطة وشهادة.",
       descriptionEn:
         "Composer packages, PSR standards and Laravel/Symfony frameworks, PHPUnit testing, static analysis and DI containers, OPcache performance and caching without N+1, job queues, scheduling and fibers, Nginx/PHP-FPM/Docker deployment with CI/CD and monitoring, and the 100-point capstone with certificate.",
       lessonSlugs: phpUnit3Lessons.map((l) => l.slug),
@@ -958,7 +958,7 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       titleEn:
         "Production: Testing, Interactivity, Container, Performance, Security, Deployment & Capstone",
       descriptionAr:
-        "اختبار Pest/PHPUnit بوهميات وقاعدة معزولة، لمحة Livewire/Inertia وقرار واجهة، حاوية خدمات ومعمارية بلا إفراط، أداء مقاس وOctane بانضباط حالة، أمان عميق CSRF/XSS وحقن وتشفير، نشر CI/CD ومراقبة ونسخ وتراجع، والمشروع الختامي بروبرك 100 نقطة وشهادة.",
+        "اختبار Pest/PHPUnit بوهميات وقاعدة معزولة، لمحة Livewire/Inertia وقرار واجهة، حاوية خدمات ومعمارية بلا إفراط، أداء مقاس وOctane بانضباط حالة، أمان عميق CSRF/XSS وحقن وتشفير، نشر CI/CD ومراقبة ونسخ وتراجع، والمشروع الختامي بسلّم التقييم 100 نقطة وشهادة.",
       descriptionEn:
         "Pest/PHPUnit testing with fakes and an isolated database, a Livewire/Inertia overview and frontend decision, service container and architecture without excess, measured performance and Octane with state discipline, deep CSRF/XSS/injection/encryption security, CI/CD deployment with monitoring, backups and rollback, and the 100-point capstone with certificate.",
       lessonSlugs: laravelUnit3Lessons.map((l) => l.slug),
@@ -973,7 +973,7 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       titleEn:
         "Foundations & Addressing: Layers, Ethernet, IPv4, Subnetting, VLSM & Office Design",
       descriptionAr:
-        "رحلة حزمة ونموذج ذهني، طبقات OSI وTCP/IP والتغليف، Ethernet وعناوين MAC وبروتوكول ARP، عنونة IPv4 والثنائي والخاص والعام، تقسيم فرعي Subnetting وCIDR بحسابات متحقق منها، VLSM وتخطيط عنونة موثق، ومشروع تصميم شبكة مكتب بفصل وظيفي وسياسات وروبرك 100 نقطة.",
+        "رحلة حزمة ونموذج ذهني، طبقات OSI وTCP/IP والتغليف، Ethernet وعناوين MAC وبروتوكول ARP، عنونة IPv4 والثنائي والخاص والعام، تقسيم فرعي Subnetting وCIDR بحسابات متحقق منها، VLSM وتخطيط عنونة موثق، ومشروع تصميم شبكة مكتب بفصل وظيفي وسياسات وسلّم التقييم 100 نقطة.",
       descriptionEn:
         "Packet journey and mental model, OSI and TCP/IP layers with encapsulation, Ethernet, MAC addresses and ARP, IPv4 addressing with binary and private/public ranges, subnetting and CIDR with verified calculations, VLSM and documented address planning, and an office network design project with functional separation, policies, and a 100-point rubric.",
       lessonSlugs: networkingUnit1Lessons.map((l) => l.slug),
@@ -996,7 +996,7 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       titleEn:
         "Operations & Capstone: Wi-Fi, VPN, IPv6, Diagnosis, Wireshark & Cloud",
       descriptionAr:
-        "Wi-Fi بنطاقات وقنوات وأمن WPA3 وتغطية، VPN بأنفاق وبروتوكولات وحدود ثقة ووصول موظفين آمن، IPv6 بأنواع عناوين وSLAAC وNDP وأمن بلا NAT، أدوات تشخيص ping وtraceroute وdig وss بمنهج طبقات، Wireshark وتحليل حزم بأخلاقياته، شبكات سحابية VPC ومجموعات أمن وموازنات وCDN، والمشروع الختامي المتكامل بروبرك 100 نقطة وشهادة.",
+        "Wi-Fi بنطاقات وقنوات وأمن WPA3 وتغطية، VPN بأنفاق وبروتوكولات وحدود ثقة ووصول موظفين آمن، IPv6 بأنواع عناوين وSLAAC وNDP وأمن بلا NAT، أدوات تشخيص ping وtraceroute وdig وss بمنهج طبقات، Wireshark وتحليل حزم بأخلاقياته، شبكات سحابية VPC ومجموعات أمن وموازنات وCDN، والمشروع الختامي المتكامل بسلّم التقييم 100 نقطة وشهادة.",
       descriptionEn:
         "Wi-Fi bands, channels, WPA3 security and coverage; VPN tunnels, protocols, trust limits and secure employee access; IPv6 address types, SLAAC, NDP and NAT-free security; diagnostic tools ping, traceroute, dig and ss by layer method; Wireshark packet analysis with its ethics; cloud networking with VPC, security groups, load balancers and CDN; and the integrated capstone with a 100-point rubric and certificate.",
       lessonSlugs: networkingUnit3Lessons.map((l) => l.slug),
@@ -1011,7 +1011,7 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       titleEn:
         "Foundations: Distributions, Filesystem, Commands, Text, Permissions, Processes & Workstation",
       descriptionAr:
-        "نموذج ذهني ونواة وتوزيعات، شجرة FHS و/proc و/dev، أوامر أساسية ومساعدة ذاتية، معالجة نصوص وأنابيب grep وsed وawk، صلاحيات ومستخدمون وsudo بأقل امتياز، عمليات وإشارات ووظائف، ومشروع محطة عمل مهيأة موثقة بروبرك 100 نقطة.",
+        "نموذج ذهني ونواة وتوزيعات، شجرة FHS و/proc و/dev، أوامر أساسية ومساعدة ذاتية، معالجة نصوص وأنابيب grep وsed وawk، صلاحيات ومستخدمون وsudo بأقل امتياز، عمليات وإشارات ووظائف، ومشروع محطة عمل مهيأة موثقة بسلّم التقييم 100 نقطة.",
       descriptionEn:
         "Mental model, kernel and distributions; FHS tree with /proc and /dev; essential commands and self-help; text processing and pipes with grep, sed, awk; permissions, users, least-privilege sudo; processes, signals, jobs; and a configured documented workstation project with a 100-point rubric.",
       lessonSlugs: linuxUnit1Lessons.map((l) => l.slug),
@@ -1035,7 +1035,7 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       titleEn:
         "Operations & Capstone: Disks, Backup, Security, Troubleshooting, Performance & Web Server",
       descriptionAr:
-        "أقراص وأنظمة ملفات وتركيب وfstab بـUUID، نسخ احتياطي rsync وtar وقاعدة 3-2-1 واستعادة مختبرة، أمان أساسي وتحصين طبقات وتدقيق سطح هجوم، منهج استكشاف أخطاء من عرض لسبب جذري، أداء وسعة بقياس عنق زجاجة، نشر nginx ووكيل عكسي وTLS بتجديد تلقائي، والمشروع الختامي خادم إنتاجي متكامل بروبرك 100 نقطة وشهادة.",
+        "أقراص وأنظمة ملفات وتركيب وfstab بـUUID، نسخ احتياطي rsync وtar وقاعدة 3-2-1 واستعادة مختبرة، أمان أساسي وتحصين طبقات وتدقيق سطح هجوم، منهج استكشاف أخطاء من عرض لسبب جذري، أداء وسعة بقياس عنق زجاجة، نشر nginx ووكيل عكسي وTLS بتجديد تلقائي، والمشروع الختامي خادم إنتاجي متكامل بسلّم التقييم 100 نقطة وشهادة.",
       descriptionEn:
         "Disks, filesystems, mounts, UUID fstab; rsync and tar backup, 3-2-1 rule, tested restore; basic security, layered hardening, attack-surface audit; troubleshooting from symptom to root cause; performance and capacity by bottleneck measurement; nginx deployment with reverse proxy and auto-renewing TLS; and the integrated production-server capstone with a 100-point rubric and certificate.",
       lessonSlugs: linuxUnit3Lessons.map((l) => l.slug),
@@ -1075,7 +1075,7 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       titleEn:
         "Operations & Capstone: Incidents, Governance, Lab, Assessment, Secure Org & Career",
       descriptionAr:
-        "استجابة حوادث وبلاي بوك وتمارين طاولة واتصالات أزمة، حوكمة NIST CSF وISO 27001 وسياسات وسجل مخاطر وموردون، مختبر آمن معزول وقواعد اشتباك وإفصاح مسؤول، تقييم وتدقيق عملي بأدلة وأولويات، مشروع ختامي تأمين منظمة صغيرة بخطة 90 يومًا وروبرك 100 نقطة، ومسار مهني بأدوار وشهادات ومعرض أعمال وخطة تعلم.",
+        "استجابة حوادث وبلاي بوك وتمارين طاولة واتصالات أزمة، حوكمة NIST CSF وISO 27001 وسياسات وسجل مخاطر وموردون، مختبر آمن معزول وقواعد اشتباك وإفصاح مسؤول، تقييم وتدقيق عملي بأدلة وأولويات، مشروع ختامي تأمين منظمة صغيرة بخطة 90 يومًا وسلّم التقييم 100 نقطة، ومسار مهني بأدوار وشهادات ومعرض أعمال وخطة تعلم.",
       descriptionEn:
         "Incident response, playbooks, tabletop exercises, and crisis communications; NIST CSF and ISO 27001 governance, policies, risk register, and suppliers; a safe isolated lab, rules of engagement, and responsible disclosure; practical assessment and audit with evidence and priorities; a small-organization capstone with a 90-day plan and 100-point rubric; and a career path with roles, certifications, portfolio, and learning plan.",
       lessonSlugs: cybersecurityUnit3Lessons.map((l) => l.slug),
@@ -1151,7 +1151,7 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       titleEn:
         "Automation & Capstone: SDN, REST, Data Formats, Ansible, Python & Company Project",
       descriptionAr:
-        "أتمتة وSDN ووحدات تحكم ومستويات تحكم وبيانات، واجهات REST وCRUD ورموز حالة ومصادقة، صيغ JSON وYAML وXML وتحقق مخططات، إدارة تهيئة Ansible وحالة مرغوبة وقوالب Jinja2، أتمتة Python بNetmiko وrequests، ومشروع ختامي شركة كاملة بروبرك 100 نقطة وخطة استعداد امتحان 200-301.",
+        "أتمتة وSDN ووحدات تحكم ومستويات تحكم وبيانات، واجهات REST وCRUD ورموز حالة ومصادقة، صيغ JSON وYAML وXML وتحقق مخططات، إدارة تهيئة Ansible وحالة مرغوبة وقوالب Jinja2، أتمتة Python بNetmiko وrequests، ومشروع ختامي شركة كاملة بسلّم التقييم 100 نقطة وخطة استعداد امتحان 200-301.",
       descriptionEn:
         "Automation, SDN controllers, and control/data planes; REST APIs, CRUD, status codes, and authentication; JSON/YAML/XML formats and schema validation; Ansible configuration management, desired state, and Jinja2 templates; Python automation with Netmiko/requests; and a full-company capstone with 100-point rubric and 200-301 readiness plan.",
       lessonSlugs: ccnaUnit6Lessons.map((l) => l.slug),
@@ -1179,7 +1179,7 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       titleEn:
         "Advanced Querying: Advanced Joins, Subqueries, CTEs, Windows & Reports",
       descriptionAr:
-        "ربط ذاتي لشجرة مديرين وضدّي بـNOT EXISTS ومتقاطع وكامل، استعلامات فرعية قياسية ومشتقة ومرتبطة، CTE بخطوات مسماة وتكرارية لسلاسل وتقويمات وشجرات، دوال نافذة ترتيب ومجموع جارٍ وLAG، عمليات مجموعات وتجميع شرطي محوري، ومشروع تقارير تحليلية متسقة الإجماليات بروبرك.",
+        "ربط ذاتي لشجرة مديرين وضدّي بـNOT EXISTS ومتقاطع وكامل، استعلامات فرعية قياسية ومشتقة ومرتبطة، CTE بخطوات مسماة وتكرارية لسلاسل وتقويمات وشجرات، دوال نافذة ترتيب ومجموع جارٍ وLAG، عمليات مجموعات وتجميع شرطي محوري، ومشروع تقارير تحليلية متسقة الإجماليات بسلّم التقييم.",
       descriptionEn:
         "Self-join manager trees, anti-join with NOT EXISTS, cross and full joins; scalar, derived, and correlated subqueries; named-step and recursive CTEs for series, calendars, and trees; window ranking, running totals, and LAG; set operations and pivot conditional aggregation; and an analytics report project with consistent totals and a rubric.",
       lessonSlugs: sqlUnit2Lessons.map((l) => l.slug),
@@ -1192,7 +1192,7 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       titleEn:
         "Design & Operations: DDL, DML, Normalization, Indexes, Transactions & Capstone",
       descriptionAr:
-        "DDL بأنواع وقيود سلامة ومفاتيح مركبة وسلوك حذف وترحيلات آمنة، DML إدخال وتعديل وحذف محروس وUPSERT وRETURNING، تطبيع 1NF إلى 3NF وتصميم مخطط من متطلبات، فهارس وخطط EXPLAIN وأنماط تقتل الفهرس، معاملات ACID ومستويات عزل وجمود وإعادة محاولة، ومشروع ختامي قاعدة متجر إنتاجية بأمن معاملات مربوطة ضد الحقن وأقل امتياز ونسخ مجرب وروبرك 100 نقطة وشهادة.",
+        "DDL بأنواع وقيود سلامة ومفاتيح مركبة وسلوك حذف وترحيلات آمنة، DML إدخال وتعديل وحذف محروس وUPSERT وRETURNING، تطبيع 1NF إلى 3NF وتصميم مخطط من متطلبات، فهارس وخطط EXPLAIN وأنماط تقتل الفهرس، معاملات ACID ومستويات عزل وجمود وإعادة محاولة، ومشروع ختامي قاعدة متجر إنتاجية بأمن معاملات مربوطة ضد الحقن وأقل امتياز ونسخ مجرب وسلّم التقييم 100 نقطة وشهادة.",
       descriptionEn:
         "DDL types, integrity constraints, composite keys, delete behavior, and safe migrations; guarded DML insert, update, delete, UPSERT, and RETURNING; normalization 1NF to 3NF and schema design from requirements; indexes, EXPLAIN plans, and index-killing patterns; ACID transactions, isolation levels, deadlocks, and retry; and a production store capstone with bound-parameter injection security, least privilege, tested backup, 100-point rubric, and certificate.",
       lessonSlugs: sqlUnit3Lessons.map((l) => l.slug),
@@ -1233,7 +1233,7 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       titleEn:
         "Secure SDLC & Capstone: Design, API, Supply Chain, Detection, Testing, Lab & Audit",
       descriptionAr:
-        "تصميم آمن ومنطق أعمال وحالات إساءة وسباقات معاملات وIdempotency وحدود معدل، أمن API وGraphQL بتفويض كائن وحدود وعقود، تبعيات وسلسلة إمداد وSBOM وSCA وبناء موثوق وإعدادات مقواة، تسجيل ومراقبة وكشف واستجابة حوادث ببلاي بوك، اختبار أمني SAST وDAST وSCA وفازينغ واختبار اختراق مصرح، مختبر آمن معزول وإفصاح مسؤول، ومشروع ختامي تدقيق وتحصين تطبيق كامل بروبرك 100 نقطة وشهادة.",
+        "تصميم آمن ومنطق أعمال وحالات إساءة وسباقات معاملات وIdempotency وحدود معدل، أمن API وGraphQL بتفويض كائن وحدود وعقود، تبعيات وسلسلة إمداد وSBOM وSCA وبناء موثوق وإعدادات مقواة، تسجيل ومراقبة وكشف واستجابة حوادث ببلاي بوك، اختبار أمني SAST وDAST وSCA وفازينغ واختبار اختراق مصرح، مختبر آمن معزول وإفصاح مسؤول، ومشروع ختامي تدقيق وتحصين تطبيق كامل بسلّم التقييم 100 نقطة وشهادة.",
       descriptionEn:
         "Secure design, business logic, abuse cases, transaction races, idempotency, and rate limits; API and GraphQL security with object authorization, limits, and contracts; dependencies, supply chain, SBOM, SCA, trusted builds, and hardened configuration; logging, monitoring, detection, and incident response with playbooks; SAST, DAST, SCA, fuzzing, and authorized penetration testing; a safe isolated lab and responsible disclosure; and a capstone auditing and hardening a complete app with a 100-point rubric and certificate.",
       lessonSlugs: webSecurityUnit3Lessons.map((l) => l.slug),
@@ -1274,7 +1274,7 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       titleEn:
         "Theory, Society & Capstone: Turing, Databases, History, Ethics, Mini Computer & Career",
       descriptionAr:
-        "نظرية حوسبة وآلة تورينغ ومشكلة توقف وP مقابل NP وحوسبة كمومية، قواعد بيانات وجداول وSQL وفهارس ومعاملات ACID وNoSQL، تاريخ حوسبة من الخوارزمي وآدا لوفلايس إلى ويب وذكاء اصطناعي، أخلاقيات خصوصية وتحيز وإتاحة واستدامة ومسؤولية، مشروع ختامي محاكاة حاسوب مصغر بروبرك 100 نقطة، وخارطة طريق مهنية وخطة 90 يومًا ومعرض أعمال.",
+        "نظرية حوسبة وآلة تورينغ ومشكلة توقف وP مقابل NP وحوسبة كمومية، قواعد بيانات وجداول وSQL وفهارس ومعاملات ACID وNoSQL، تاريخ حوسبة من الخوارزمي وآدا لوفلايس إلى ويب وذكاء اصطناعي، أخلاقيات خصوصية وتحيز وإتاحة واستدامة ومسؤولية، مشروع ختامي محاكاة حاسوب مصغر بسلّم التقييم 100 نقطة، وخارطة طريق مهنية وخطة 90 يومًا ومعرض أعمال.",
       descriptionEn:
         "Theory of computation, Turing machine, halting problem, P versus NP, and quantum computing; databases, tables, SQL, indexes, ACID transactions, and NoSQL; history of computing from al-Khwarizmi and Ada Lovelace to web and AI; ethics of privacy, bias, accessibility, sustainability, and responsibility; a mini-computer capstone with a 100-point rubric; and a career roadmap with a 90-day plan and portfolio.",
       lessonSlugs: csFoundationsUnit3Lessons.map((l) => l.slug),

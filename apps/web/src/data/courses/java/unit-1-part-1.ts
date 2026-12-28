@@ -46,6 +46,42 @@ export const javaUnit1Part1Lessons: CourseLesson[] = [
     ],
     sections: [
       {
+        "title": {
+          "ar": "ابدأ عمليًا أولًا: ثبّت JDK وشغّل أول برنامج",
+          "en": "Start hands-on: install the JDK and run your first program"
+        },
+        "paragraphs": {
+          "ar": [
+            "تحتاج عدّة تطوير Java المسماة JDK (الإصدار 21 LTS أو أحدث) من adoptium.net، وبعد التثبيت تحقق في الطرفية بأمر java -version. ثم اكتب الملف أدناه باسم Main.java وشغّله مباشرة بأمر java Main.java؛ منذ Java 11 تستطيع تشغيل ملف مصدري واحد دون خطوة ترجمة منفصلة.",
+            "لاحظ البنية الإلزامية: كل شيء داخل صنف (class) اسمه يطابق اسم الملف، ونقطة البداية دالة main. غيّر الرسالة والرقم وأعد التشغيل؛ هذه الحلقة الصغيرة هي بيئة عملك طوال الكورس."
+          ],
+          "en": [
+            "You need the Java Development Kit, the JDK (version 21 LTS or newer) from adoptium.net; after installing, verify in your terminal with java -version. Then write the file below as Main.java and run it directly with java Main.java; since Java 11 a single source file runs without a separate compile step.",
+            "Notice the mandatory structure: everything lives inside a class whose name matches the file, and the entry point is the main method. Change the message and number and run again; this small loop is your workspace for the whole course."
+          ]
+        },
+        "code": {
+          "language": "java",
+          "snippet": "// التشغيل: java Main.java\npublic class Main {\n    public static void main(String[] args) {\n        // أول طباعة: رسالة ثم حساب بسيط\n        System.out.println(\"أهلًا من Java\");\n        int lessonsDone = 3;\n        System.out.println(\"دروس مكتملة: \" + lessonsDone);\n    }\n}",
+          "explanation": {
+            "ar": "صنف واحد ودالة main واحدة وسطرا طباعة؛ كل برنامج Java مهما كبر يبدأ من هذه النقطة نفسها.",
+            "en": "One class, one main method, two print lines; every Java program, however large, starts from this same point."
+          },
+          "expectedOutput": "أهلًا من Java\nدروس مكتملة: 3"
+        },
+        "callout": {
+          "kind": "tip",
+          "title": {
+            "ar": "نصيحة: أول نجاح قبل الخريطة",
+            "en": "Tip: first success before the map"
+          },
+          "body": {
+            "ar": "إذا ظهر خطأ أن اسم الصنف لا يطابق الملف، فهذا أول درس عملي: في Java اسم الملف والصنف العام توأمان لا ينفصلان.",
+            "en": "If you get an error that the class name does not match the file, that is your first practical lesson: in Java the file name and the public class are inseparable twins."
+          }
+        }
+      },
+      {
         title: {
           ar: "مسار التنفيذ: من ملف .java إلى JVM",
           en: "The execution pipeline: from .java source to the JVM",

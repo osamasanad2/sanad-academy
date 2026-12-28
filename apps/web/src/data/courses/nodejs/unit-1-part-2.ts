@@ -2450,7 +2450,7 @@ function loadConfig(env = process.env) {
   if (!Number.isInteger(port) || port < 1 || port > 65535) {
     throw new Error("Invalid PORT environment variable");
   }
-  const secret = env.APP_SECRET ?? "development-only-placeholder-secret-32ch";
+  const secret = env.APP_SECRET;\n  if (!secret) throw new Error("APP_SECRET is required (no default secret, ever)");
   if (secret.length < 32) {
     throw new Error("APP_SECRET must be at least 32 characters");
   }

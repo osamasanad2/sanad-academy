@@ -425,7 +425,7 @@ export const ccnaUnit6Part2Lessons: CourseLesson[] = [
     titleEn:
       "Capstone and exam readiness: complete company network and 200-301 simulation",
     summaryAr:
-      "تتويج CCNA شبكة شركة مقر وفرع كاملة تصميمًا وتهيئة وتحققًا وأمنًا وأتمتة بروبرك 100 نقطة، وخطة مراجعة امتحان 200-301 مجالات وأسئلة سيناريو ومختبرات ووقت، وخطوة تالية CCNP ومهنة شبكات.",
+      "تتويج CCNA شبكة شركة مقر وفرع كاملة تصميمًا وتهيئة وتحققًا وأمنًا وأتمتة بسلّم التقييم 100 نقطة، وخطة مراجعة امتحان 200-301 مجالات وأسئلة سيناريو ومختبرات ووقت، وخطوة تالية CCNP ومهنة شبكات.",
     summaryEn:
       "CCNA culmination complete HQ/branch company network design/config/verification/security/automation 100-point rubric, 200-301 exam review plan domains/scenario questions/labs/time, next CCNP/network career step.",
     duration: "90 دقيقة",
@@ -449,7 +449,7 @@ export const ccnaUnit6Part2Lessons: CourseLesson[] = [
     ],
     explanationAr: [
       "مشروع ختامي يجمع: عنونة VLSM وIPv6 وVLANs وجذوع وEtherChannel وSTP وSVI وOSPF وHSRP وNAT وDHCP/DNS/NTP وSSH وACL وSnooping/DAI وWLAN وQoS ومراقبة وأتمتة تحقق. نجاحه شبكة تعمل وتوثق وتتحمل سقوط رابط/جهاز وتقاوم هجمات محاكاة.",
-      "روبرك 100: تصميم وعنونة 15، وصول VLAN/STP/EtherChannel ‏15، توجيه OSPF/HSRP/IPv6 ‏20، خدمات NAT/DHCP/DNS/NTP/QoS ‏15، أمن ACL/SSH/AAA/L2/WLAN ‏20، تشغيل مراقبة/نسخ/أتمتة 10، توثيق وعرض 5. بوابات وحدات 60% وشهادة إتمام كورس سند لا شهادة Cisco الرسمية؛ امتحان رسمي خطوة مستقلة.",
+      "سلّم التقييم 100: تصميم وعنونة 15، وصول VLAN/STP/EtherChannel ‏15، توجيه OSPF/HSRP/IPv6 ‏20، خدمات NAT/DHCP/DNS/NTP/QoS ‏15، أمن ACL/SSH/AAA/L2/WLAN ‏20، تشغيل مراقبة/نسخ/أتمتة 10، توثيق وعرض 5. بوابات وحدات 60% وشهادة إتمام كورس سند لا شهادة Cisco الرسمية؛ امتحان رسمي خطوة مستقلة.",
       "جاهزية امتحان تقاس محاكاة موقوتة وأخطاء مصنفة مجالًا ومهارة: حساب عنونة وقراءة جدول وتهيئة CLI وتشخيص سيناريو. مراجعة أضعف مجال وزنًا وأثرًا لا إعادة كورس كامل عشوائيًا، ومختبرات كسر وإصلاح يومية قصيرة.",
       "بعد CCNA مسارات: CCNP Enterprise تعمق توجيه وتبديل وأتمتة، أو أمن/سحابة/لاسلكي تخصصًا، ومهنة دعم شبكات ومشغل NOC ومهندس مبتدئ بمحفظة مختبرات موثقة. شهادة باب ومحفظة دليل عمل.",
     ],
@@ -485,7 +485,7 @@ export const ccnaUnit6Part2Lessons: CourseLesson[] = [
           },
         },
         table: {
-          title: { ar: "روبرك مشروع ختامي 100", en: "Capstone rubric 100" },
+          title: { ar: "سلّم التقييم مشروع ختامي 100", en: "Capstone rubric 100" },
           headers: {
             ar: ["معيار", "نقاط", "دليل"],
             en: ["Criterion", "Points", "Evidence"],
@@ -670,11 +670,11 @@ export const ccnaUnit6Part2Lessons: CourseLesson[] = [
     exercises: [
       {
         title: {
-          ar: "تمرين: نفذ روبرك ختاميًا",
+          ar: "تمرين: نفذ سلّم التقييم ختاميًا",
           en: "Exercise: execute capstone rubric",
         },
         prompt: {
-          ar: "قدم خطة مشروعك: طوبولوجيا وعنونة وVLAN وسياسات ومراحل تنفيذ واختبارات فشل/هجوم وأدلة روبرك 100. وثيقة مختصرة قابلة تنفيذ مختبر.",
+          ar: "قدم خطة مشروعك: طوبولوجيا وعنونة وVLAN وسياسات ومراحل تنفيذ واختبارات فشل/هجوم وأدلة سلّم التقييم 100. وثيقة مختصرة قابلة تنفيذ مختبر.",
           en: "Present project plan topology/addressing/VLAN/policies/implementation stages/failure-attack tests/100-rubric evidence. Concise lab-executable document.",
         },
         requirements: {
@@ -685,7 +685,7 @@ export const ccnaUnit6Part2Lessons: CourseLesson[] = [
           ],
         },
         hint: {
-          ar: "روبرك درس خريطة خطة حرفيًا.",
+          ar: "سلّم التقييم درس خريطة خطة حرفيًا.",
           en: "Lesson rubric literal plan map.",
         },
         solution: {
@@ -728,7 +728,7 @@ export const ccnaUnit6Part2Lessons: CourseLesson[] = [
       },
     ],
     takeawaysAr: [
-      "ختامي شبكة كاملة تكرار أمن خدمات أتمتة روبرك.",
+      "ختامي شبكة كاملة تكرار أمن خدمات أتمتة سلّم التقييم.",
       "اختبار فشل وهجوم إثبات تصميم لا أمل.",
       "جاهزية محاكاة موقوتة أخطاء مصنفة مجالات.",
       "منهج عطل أثر طبقة فرضية فحص إصلاح تحقق.",
@@ -745,14 +745,14 @@ export const ccnaUnit6Part2Lessons: CourseLesson[] = [
       {
         term: "Capstone",
         definition: {
-          ar: "مشروع ختامي متكامل روبرك تقييم.",
+          ar: "مشروع ختامي متكامل سلّم التقييم تقييم.",
           en: "Integrated capstone assessment rubric.",
         },
       },
       {
         term: "Rubric",
         definition: {
-          ar: "روبرك معايير نقاط أدلة تقييم.",
+          ar: "سلّم التقييم معايير نقاط أدلة تقييم.",
           en: "Criteria points evidence assessment rubric.",
         },
       },
@@ -782,7 +782,7 @@ export const ccnaUnit6Part2Lessons: CourseLesson[] = [
     code: "! Sanad Academy — CCNA capstone\n! Design -> staged build -> verify -> fail/attack tests -> rubric\nshow ip route\nshow spanning-tree\nshow standby brief",
     quiz: [
       {
-        questionAr: "روبرك ختامي أثقل معيارين غالبًا:",
+        questionAr: "سلّم التقييم ختامي أثقل معيارين غالبًا:",
         questionEn: "Capstone heaviest two criteria usually:",
         optionsAr: ["توجيه وأمن", "توثيق فقط", "لون طوبولوجيا", "سرعة كتابة"],
         optionsEn: [

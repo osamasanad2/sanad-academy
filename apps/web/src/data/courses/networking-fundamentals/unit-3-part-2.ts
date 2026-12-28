@@ -552,7 +552,13 @@ export const networkingUnit3Part2Lessons: CourseLesson[] = [
             en: "Six-subnet VPC blueprint mechanically verified for containment and overlap.",
           },
           expectedOutput:
-            "Public-A 10.60.1.0/24 in VPC: True\n...\noverlaps: none",
+            `Public-A 10.60.1.0/24 in VPC: True
+Public-B 10.60.2.0/24 in VPC: True
+App-A 10.60.11.0/24 in VPC: True
+App-B 10.60.12.0/24 in VPC: True
+Data-A 10.60.21.0/24 in VPC: True
+Data-B 10.60.22.0/24 in VPC: True
+overlaps: none`,
         },
         table: {
           title: {
@@ -924,7 +930,7 @@ export const networkingUnit3Part2Lessons: CourseLesson[] = [
     titleEn:
       "Capstone: an integrated network lab from design to diagnosis and documentation",
     summaryAr:
-      "مشروع ختامي يجمع الكورس كله في مختبر واحد متكامل: صمّم شبكة مكتب صغير بعنونة موثقة وفصل VLANs وخدمات DHCP وDNS وخادم داخلي ووصول VPN آمن وWi-Fi مضبوط القنوات والأمن، ثم نفّذ أو حاكِ، وازرع أعطالًا وشخّصها بمنهج الطبقات وأدوات ping وdig وss والتقاط حزم، وسلّم وثيقة تشغيل يستطيع مهندس آخر إعادة بناء شبكتك وصيانتها منها. روبرك 100 نقطة يوزع تصميمًا وتنفيذًا وأمنًا وتشخيصًا وتوثيقًا، وشهادة إتمام عند اجتياز بوابات الوحدات والمشروع — من رحلة حزمة واحدة في الدرس الأول إلى شبكة كاملة بيدك.",
+      "مشروع ختامي يجمع الكورس كله في مختبر واحد متكامل: صمّم شبكة مكتب صغير بعنونة موثقة وفصل VLANs وخدمات DHCP وDNS وخادم داخلي ووصول VPN آمن وWi-Fi مضبوط القنوات والأمن، ثم نفّذ أو حاكِ، وازرع أعطالًا وشخّصها بمنهج الطبقات وأدوات ping وdig وss والتقاط حزم، وسلّم وثيقة تشغيل يستطيع مهندس آخر إعادة بناء شبكتك وصيانتها منها. سلّم التقييم 100 نقطة يوزع تصميمًا وتنفيذًا وأمنًا وتشخيصًا وتوثيقًا، وشهادة إتمام عند اجتياز بوابات الوحدات والمشروع — من رحلة حزمة واحدة في الدرس الأول إلى شبكة كاملة بيدك.",
     summaryEn:
       "A capstone gathering the whole course in one integrated lab: design a small-office network with documented addressing, VLAN separation, DHCP and DNS services, an internal server, secure VPN access, and tuned Wi-Fi channels and security; then implement or simulate, plant faults and diagnose them by layer method with ping, dig, ss, and packet capture; and deliver an operations document from which another engineer can rebuild and maintain your network. A 100-point rubric distributes design, implementation, security, diagnosis, and documentation, with a completion certificate on passing unit gates and project—from one packet's journey in lesson one to a complete network by your hand.",
     duration: "70 دقيقة",
@@ -944,7 +950,7 @@ export const networkingUnit3Part2Lessons: CourseLesson[] = [
       "تنفيذ أو محاكاة التصميم والتحقق طبقة طبقة بأدلة أوامر.",
       "تأمين الشبكة: فصل وأقل امتياز وMFA وتحديثات ومراجعة أبواب مفتوحة.",
       "زرع أعطال متعددة الطبقات وتشخيصها بمنهج وأدوات والتقاط عند الحاجة.",
-      "تسليم وثيقة تشغيل وروبرك 100 وشهادة إتمام ببوابات وحدات 60%.",
+      "تسليم وثيقة تشغيل وسلّم التقييم 100 وشهادة إتمام ببوابات وحدات 60%.",
     ],
     objectivesEn: [
       "Design an integrated network: addressing, VLANs, services, Wi-Fi, and VPN with documented policies.",
@@ -957,7 +963,7 @@ export const networkingUnit3Part2Lessons: CourseLesson[] = [
       "السيناريو الختامي: مكتب 30 شخصًا بفريق هندسة ومبيعات وإدارة، خوادم ملفات وتطبيق داخلي، ضيوف وكاميرات، Wi-Fi عمل وضيوف، موظفون عن بُعد، وموقع عام صغير قد يستضيف سحابيًا. تصميمك يدمج كل قرارات الكورس: كتلة عنونة فريدة من 10/8 وخطة IPv6 موازية إن أمكن، VLANs وظيفية بسياسات، DHCP ببرك وحجوزات وDNS محلي، خادم داخلي باسم محجوز، VPN بمفاتيح فردية وMFA وأقل امتياز، Wi-Fi بقنوات مدروسة وWPA3 وشبكة ضيوف معزولة، ولا منفذ مفتوح بلا مبرر موثق وتاريخ مراجعة.",
       "التنفيذ بمراحل تحقق لا دفعة واحدة: عنونة وVLANs واختبر فصلًا، خدمات DHCP/DNS واختبر اسمًا وعنوانًا، خادم واختبر بالاسم من قسم آخر، Wi-Fi واختبر إشارة وقناة وعزل ضيوف، VPN واختبر من خارج فعلي وصلاحيات مقيدة واختبارًا سلبيًا لما لا يجب الوصول إليه. كل مرحلة دليل أمر أو قياس محفوظ في وثيقتك، وكل فشل يشخّص بطبقته قبل الانتقال لمرحلة تالية تبنى عليه.",
       "الأعطال المزروعة الختامية خمسة عبر الطبقات: قناة Wi-Fi متداخلة تخنق قسمًا، سجل DNS محلي خاطئ يوجه اسمًا لعنوان قديم، خيار بوابة DHCP خاطئ لشبكة واحدة، مجموعة أمن أو سياسة VLAN تحجب تطبيقًا عن قاعدته، وشهادة منتهية على خدمة داخلية HTTPS. تشخّص كلًا بمنهج طبقات وأداة مناسبة والتقاط عند غموض، وتوثّق بصمة ودليلًا وسببًا وإصلاحًا واختبار ما بعد الإصلاح — ملف أعطال يثبت مهنة لا حفظًا.",
-      "وثيقة التشغيل تسليمك الأخير: مخطط شبكة وجداول عنونة وVLANs وخدمات وسياسات وأبواب مفتوحة بمبرراتها وخطوط أساس ping وtraceroute وإجراءات أعطال شائعة ببصماتها وجدول مراجعة دورية تحديثات وشهادات ومفاتيح VPN. مهندس غريب يعيد بناء شبكتك ويصونها من وثيقتك وحدها، وروبركك الذاتي الصادق يحدد ما تتقنه وما تراجعه قبل كورس Linux والأمن التالي في المسار الموجّه.",
+      "وثيقة التشغيل تسليمك الأخير: مخطط شبكة وجداول عنونة وVLANs وخدمات وسياسات وأبواب مفتوحة بمبرراتها وخطوط أساس ping وtraceroute وإجراءات أعطال شائعة ببصماتها وجدول مراجعة دورية تحديثات وشهادات ومفاتيح VPN. مهندس غريب يعيد بناء شبكتك ويصونها من وثيقتك وحدها، وسلّم تقييمك الذاتي الصادق يحدد ما تتقنه وما تراجعه قبل كورس Linux والأمن التالي في المسار الموجّه.",
     ],
     explanationEn: [
       "Capstone scenario: a 30-person office with engineering, sales, and management teams, file and internal app servers, guests and cameras, work and guest Wi-Fi, remote employees, and a small public site possibly cloud-hosted. Your design integrates every course decision: unique addressing block from 10/8 with parallel IPv6 plan if possible, functional VLANs with policies, DHCP pools and reservations with local DNS, internal server with reserved name, VPN with per-user keys, MFA, and least privilege, Wi-Fi with studied channels, WPA3, and isolated guest network, and no forwarded port without documented justification and review date.",
@@ -968,12 +974,12 @@ export const networkingUnit3Part2Lessons: CourseLesson[] = [
     sections: [
       {
         title: {
-          ar: "روبرك ختامي من 100 وشهادة",
+          ar: "سلّم التقييم ختامي من 100 وشهادة",
           en: "Capstone rubric out of 100 and certificate",
         },
         paragraphs: {
           ar: [
-            "توزيع الروبرك: تصميم وعنونة وفصل 25، تنفيذ وخدمات وتحقق مرحلي 25، أمن وسياسات وأبواب موثقة 20، تشخيص أعطال خمسة بأدلة 20، وثيقة تشغيل قابلة لإعادة بناء 10. اجتياز بوابات وحدات الكورس الثلاث بحد 60% لكل وحدة شرط شهادة المنصة، والمشروع الختامي دليل إتقان تطبيقي فوقها لا بديل عنها.",
+            "توزيع السلّم التقييم: تصميم وعنونة وفصل 25، تنفيذ وخدمات وتحقق مرحلي 25، أمن وسياسات وأبواب موثقة 20، تشخيص أعطال خمسة بأدلة 20، وثيقة تشغيل قابلة لإعادة بناء 10. اجتياز بوابات وحدات الكورس الثلاث بحد 60% لكل وحدة شرط شهادة المنصة، والمشروع الختامي دليل إتقان تطبيقي فوقها لا بديل عنها.",
             "قيّم نفسك بصدق قاسٍ: بند بلا دليل أمر أو قياس أو جدول لا يأخذ نقاطه كاملة مهما حسنت نيتك. الإتقان هنا أدلة متراكمة لا انطباع ختامي.",
           ],
           en: [
@@ -986,14 +992,14 @@ export const networkingUnit3Part2Lessons: CourseLesson[] = [
           snippet:
             "# Capstone evidence checklist (attach outputs to your document)\n# [ ] Addressing/VLAN tables + overlap verification script\n# [ ] DHCP lease + DNS name + server-by-name curl evidence\n# [ ] Wi-Fi scan, channel choice, RSSI map, guest isolation test\n# [ ] VPN external test + negative permission test\n# [ ] Five faults: fingerprint, tool, cause, fix, retest each",
           explanation: {
-            ar: "قائمة أدلة ختامية تربط كل بند روبرك بدليل ملموس.",
+            ar: "قائمة أدلة ختامية تربط كل بند سلّم التقييم بدليل ملموس.",
             en: "Capstone evidence list tying every rubric item to tangible proof.",
           },
           expectedOutput:
             "Evidence attached per rubric item, no claim without output",
         },
         table: {
-          title: { ar: "روبرك المشروع الختامي", en: "Capstone rubric" },
+          title: { ar: "سلّم التقييم المشروع الختامي", en: "Capstone rubric" },
           headers: {
             ar: ["البند", "النقاط", "دليل الإتقان"],
             en: ["Item", "Points", "Mastery evidence"],
@@ -1107,7 +1113,7 @@ export const networkingUnit3Part2Lessons: CourseLesson[] = [
         paragraphs: {
           ar: [
             "أتقنت لغة الشبكات التي يقوم عليها كل ما بعدها في المسار الموجّه: Linux وسطر أوامره يدير خوادم شبكية بوعي منافذ وخدمات وجدر نارية، ومدخل الأمن السيبراني يبني على فصل وسياسات وVPN وDNS وTLS التي تعرفها الآن من الداخل، وأمن تطبيقات الويب يعمق HTTP وشهاداته. شبكة فهمتها طبقة طبقة لا تعود صندوقًا أسود في أي كورس قادم.",
-            "قبل الانتقال، راجع بنود روبركك الأضعف بتمرين مركز واحد لكل منها، وحدّث وثيقة مختبرك بما تعلمته. إتقان متراكم موثق هو رأس مالك المهني الحقيقي من هذا الكورس.",
+            "قبل الانتقال، راجع بنود سلّم تقييمك الأضعف بتمرين مركز واحد لكل منها، وحدّث وثيقة مختبرك بما تعلمته. إتقان متراكم موثق هو رأس مالك المهني الحقيقي من هذا الكورس.",
           ],
           en: [
             "You have mastered the networking language everything after it in the guided path stands on: Linux and its command line administer network servers with conscious ports, services, and firewalls; Introduction to Cybersecurity builds on separation, policies, VPN, DNS, and TLS you now know from inside; Web Application Security deepens HTTP and its certificates. A network understood layer by layer never returns to black box in any coming course.",
@@ -1145,7 +1151,7 @@ export const networkingUnit3Part2Lessons: CourseLesson[] = [
           en: "Mistake: a project without command and measurement evidence",
         },
         body: {
-          ar: "ادعاءات بلا مخرجات لا تثبت إتقانًا؛ كل بند روبرك بدليل ملموس مرفق.",
+          ar: "ادعاءات بلا مخرجات لا تثبت إتقانًا؛ كل بند سلّم التقييم بدليل ملموس مرفق.",
           en: "Claims without outputs prove no mastery; every rubric item with attached tangible evidence.",
         },
       },
@@ -1179,12 +1185,12 @@ export const networkingUnit3Part2Lessons: CourseLesson[] = [
           en: "Capstone exercise: execute and deliver",
         },
         prompt: {
-          ar: "نفّذ المشروع الختامي كاملًا بتصميم وتنفيذ أو محاكاة صادقة وأمن وخمسة أعطال ووثيقة تشغيل، وقيّم نفسك بالروبرك من 100 بندًا بندًا بدليل لكل نقطة.",
+          ar: "نفّذ المشروع الختامي كاملًا بتصميم وتنفيذ أو محاكاة صادقة وأمن وخمسة أعطال ووثيقة تشغيل، وقيّم نفسك بالسلّم التقييم من 100 بندًا بندًا بدليل لكل نقطة.",
           en: "Execute the full capstone with design, implementation or honest simulation, security, five faults, and operations document; self-score by the 100-point rubric item by item with evidence per point.",
         },
         requirements: {
           ar: [
-            "أدلة أوامر وقياسات لكل بند روبرك.",
+            "أدلة أوامر وقياسات لكل بند سلّم التقييم.",
             "وثيقة تشغيل يعيد مهندس غريب البناء منها.",
           ],
           en: [
@@ -1207,17 +1213,17 @@ export const networkingUnit3Part2Lessons: CourseLesson[] = [
       },
       {
         title: {
-          ar: "تمرين: مراجعة أضعف بند روبرك",
+          ar: "تمرين: مراجعة أضعف بند سلّم التقييم",
           en: "Exercise: review your weakest rubric item",
         },
         prompt: {
-          ar: "حدد أضعف بند في تقييمك الذاتي ونفّذ تمرينًا مركزًا واحدًا يرفعه، وحدّث وثيقتك وروبركك بالنتيجة والأدلة الجديدة.",
+          ar: "حدد أضعف بند في تقييمك الذاتي ونفّذ تمرينًا مركزًا واحدًا يرفعه، وحدّث وثيقتك وسلّم تقييمك بالنتيجة والأدلة الجديدة.",
           en: "Identify your weakest self-rubric item and execute one focused exercise raising it, updating your document and rubric with the result and new evidence.",
         },
         requirements: {
           ar: [
             "تمرين واحد مركز لا إعادة مشروع كامل.",
-            "روبرك محدث بدليل جديد لا انطباع.",
+            "سلّم التقييم محدث بدليل جديد لا انطباع.",
           ],
           en: [
             "One focused exercise, not redoing the whole project.",
@@ -1232,7 +1238,7 @@ export const networkingUnit3Part2Lessons: CourseLesson[] = [
           language: "bash",
           code: "# Weakest-item focused drill examples:\n# Diagnosis weak -> plant 1 fault, layer-log to cause\n# Security weak  -> audit doors, close/document every entry\n# Design weak    -> redraw tables, overlap-verify by script\n# Update rubric only with attached new evidence",
           explanation: {
-            ar: "تمرين مركز لكل ضعف محتمل وروبرك لا يرتفع إلا بدليل.",
+            ar: "تمرين مركز لكل ضعف محتمل وسلّم التقييم لا يرتفع إلا بدليل.",
             en: "A focused drill per possible weakness; rubric rises only with evidence.",
           },
         },
@@ -1240,7 +1246,7 @@ export const networkingUnit3Part2Lessons: CourseLesson[] = [
     ],
     takeawaysAr: [
       "شبكة متكاملة بيدك: تصميم وتنفيذ وأمن وتشخيص وتوثيق في مختبر واحد.",
-      "روبرك 100: تصميم 25 وتنفيذ 25 وأمن 20 وتشخيص 20 ووثيقة 10.",
+      "سلّم التقييم 100: تصميم 25 وتنفيذ 25 وأمن 20 وتشخيص 20 ووثيقة 10.",
       "بوابات وحدات 60% شرط شهادة، ومشروع ختامي إتقان تطبيقي فوقها.",
       "وثيقة تشغيل حية يعيد مهندس غريب بناء شبكتك وصيانتها منها.",
       "التالي Linux ثم أمن سيبراني على أساس شبكي لا يعود صندوقًا أسود.",
@@ -1294,7 +1300,7 @@ export const networkingUnit3Part2Lessons: CourseLesson[] = [
     quiz: [
       {
         questionAr:
-          "بند روبرك بلا دليل أمر أو قياس أو جدول مرفق. نقاطه المستحقة بمعيار المشروع؟",
+          "بند سلّم التقييم بلا دليل أمر أو قياس أو جدول مرفق. نقاطه المستحقة بمعيار المشروع؟",
         questionEn:
           "A rubric item with no attached command, measurement, or table evidence. Its deserved points by project bar?",
         optionsAr: [

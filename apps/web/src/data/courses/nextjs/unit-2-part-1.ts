@@ -914,7 +914,7 @@ export async function addBookmarkAction(
       "تعمل **الطبقة الوسيطة للطلبات**—المعروفة باسم `middleware.ts` في Next.js 15 والتي أُعيدت تسميتها وتوضيح دورها المعماري إلى **`proxy.ts`** في Next.js 16—كخط اعتراض خفيف وسريع يعمل قبل مطابقة المسار وتصيير الصفحات أو نقاط نهاية API. جاء هذا التطور في التسمية ليعكس الغرض الحقيقي لهذه الطبقة بدقة: فهي تعمل كـ «وكيل توجيه» (Network Boundary Proxy) مخصّص للمهام السريعة التي لا تتطلب استعلامات ثقيلة من قاعدة البيانات، مثل إعادة التوجيه المبكر، والتفاوض على اللغة، وتجارب A/B، وحقن ترويسات HTTP الأمنية.",
       "ولأن هذه الدالة تُستدعى على كل طلب يطابقها قبل وصوله إلى App Router، فإن ضبط الخاصية **`config.matcher`** يمثّل ضرورة أداء وصحة في آنٍ واحد. بدون `matcher` محكم، ستُشغّل الطبقة الوسيطة على كل ملف JavaScript وCSS وصورة وأيقونة داخل `/_next/static` و`/_next/image`، مما يهدر الموارد وقد يكسر تحميل الأصول الثابتة إذا قمت بتحويلها خطأً إلى `/ar/_next/static/...`. باستخدام تعبير قياسي سلبي (Negative Lookahead) أو قائمة مسارات صريحة، نضمن تشغيل الشيفرة على مسارات المستندات المطلوبة فقط.",
       "داخل دالة `proxy` (أو `middleware`)، توفّر `NextResponse` ثلاث عمليات أساسية: **`NextResponse.next()`** لتمرير الطلب إلى وجهته مع إمكانية إضافة ترويسات استجابة أو تمرير ترويسات طلب معدّلة (مثل `x-nonce` لسياسة CSP)، و**`NextResponse.redirect(url)`** لإصدار تحويل صريح يغيّر عنوان URL في شريط المتصفح (مفيد لتوجيه `/` إلى `/ar` أو `/en`)، و**`NextResponse.rewrite(url)`** لتقديم محتوى مسار داخلي آخر بشفافية تامة مع إبقاء عنوان URL الأصلي ظاهرًا للمستخدم (مفيد لتوجيه النطاقات الفرعية أو اختبارات الإصدارات).",
-      "الدرس المعماري الأهم في Next.js 15/16 هو أن **الطبقة الوسيطة ليست حدود أمان مكتملة أبدًا**. تاريخيًا، أثبتت ثغرات تجاوز الطبقة الوسيطة (مثل أخطاء ترويسات التوجيه الداخلية أو تغيّر أنماط `matcher` أو الوصول المباشر عبر Server Actions) أن الاعتماد على Middleware/Proxy وحدها لحماية البيانات الخاصة يُشكّل نقطة فشل واحدة (Single Point of Failure). لذلك يُعدّ استخدامها للتحقق السريع من وجود كعكة الجلسة وتوجيه المستخدم غير المسجّل إلى `/login` مجرد **فحص تفاؤلي (Optimistic Check)** لتحسين التجربة، بينما تبقى المصادقة الكاملة والتفويض التزامًا غير قابل للتفاوض داخل **طبقة الوصول للبيانات (DAL)** وكل Server Action وكل Route Handler.",
+      "الدرس المعماري الأهم في Next.js 15/16 هو أن **الطبقة الوسيطة ليست حدود أمان مكتملة أبدًا**. تاريخيًا، أثبتت ثغرات تجاوز الطبقة الوسيطة (مثل أخطاء ترويسات التوجيه الداخلية أو تغيّر أنماط `matcher` أو الوصول المباشر عبر Server Actions) أن الاعتماد على Middleware/Proxy وحدها لحماية البيانات الخاصة يُشكّل نقطة فشل واحدة (Single Point of Failure). لذلك يُعدّ استخدامها للتحقق السريع من وجود ملف تعريف ارتباط الجلسة (Cookie) وتوجيه المستخدم غير المسجّل إلى `/login` مجرد **فحص تفاؤلي (Optimistic Check)** لتحسين التجربة، بينما تبقى المصادقة الكاملة والتفويض التزامًا غير قابل للتفاوض داخل **طبقة الوصول للبيانات (DAL)** وكل Server Action وكل Route Handler.",
     ],
     explanationEn: [
       "The **request-interception layer**—named `middleware.ts` in Next.js 15 and renamed in Next.js 16 to **`proxy.ts`** to clarify its architectural boundary—executes in front of route matching, rendering, and Route Handlers. The rename reflects its intended role: a lightweight network boundary proxy focused on fast, stateless routing decisions such as early redirects, locale negotiation, A/B bucket routing, and response header injection rather than heavy database queries.",
@@ -988,7 +988,7 @@ export const config = {
         },
         paragraphs: {
           ar: [
-            "عند بناء منصة ثنائية اللغة (`ar` و`en`) تحت مسار ديناميكي `/[locale]`, يحتاج الزائر الذي يدخل على `/` أو `/courses` إلى توجيه سلس نحو لغته المفضلة. ترتيب الأولوية المعياري هو: (1) وجود بادئة لغة صالحة في المسار بالفعل (تمرير مباشر بلا تحويل)، (2) كعكة تفضيل صريحة اختارها المستخدم سابقًا مثل `NEXT_LOCALE`، (3) تحليل ترويسة المتصفح `Accept-Language` ومقارنتها بقائمة اللغات المدعومة فقط، (4) اللغة الافتراضية للتطبيق (`ar`).",
+            "عند بناء منصة ثنائية اللغة (`ar` و`en`) تحت مسار ديناميكي `/[locale]`, يحتاج الزائر الذي يدخل على `/` أو `/courses` إلى توجيه سلس نحو لغته المفضلة. ترتيب الأولوية المعياري هو: (1) وجود بادئة لغة صالحة في المسار بالفعل (تمرير مباشر بلا تحويل)، (2) ملف تعريف ارتباط تفضيل صريحة اختارها المستخدم سابقًا مثل `NEXT_LOCALE`، (3) تحليل ترويسة المتصفح `Accept-Language` ومقارنتها بقائمة اللغات المدعومة فقط، (4) اللغة الافتراضية للتطبيق (`ar`).",
             "انتبه إلى ضرورة فحص المسار مقابل قائمة بيضاء صارمة (`SUPPORTED_LOCALES`) قبل التحويل حتى لا تدخل في حلقة تحويل لا نهائية (Infinite Redirect Loop) أو تحوّل مسارات خاطئة. كما أن الاحتفاظ بسلسلة الاستعلام `request.nextUrl.search` يضمن عدم ضياع معاملات التصفية أو البحث أثناء التوجيه.",
           ],
           en: [
@@ -1040,7 +1040,7 @@ export function applyLocaleRouting(request: NextRequest): NextResponse | null {
   return NextResponse.redirect(localizedUrl, 307);
 }`,
           explanation: {
-            ar: "تحترم الدالة اختيار المستخدم المحفوظ في الكعكة أولًا، ثم ترويسة `Accept-Language`، ثم تعود إلى `ar` مع الحفاظ على معاملات الاستعلام ومنع حلقات التحويل.",
+            ar: "تحترم الدالة اختيار المستخدم المحفوظ في ملف تعريف الارتباط أولًا، ثم ترويسة `Accept-Language`، ثم تعود إلى `ar` مع الحفاظ على معاملات الاستعلام ومنع حلقات التحويل.",
             en: "Prioritizes the explicit `NEXT_LOCALE` cookie, falls back to `Accept-Language` parsing against an allowlist, and preserves query parameters while avoiding redirect loops.",
           },
           expectedOutput:
@@ -1171,7 +1171,7 @@ export function applySecurityHeaders(request: NextRequest): NextResponse {
         },
         paragraphs: {
           ar: [
-            "يُغري وجود ملف واحد مركزي مثل `proxy.ts` أو `middleware.ts` بكتابة شرط `if (pathname.startsWith(\"/admin\") && !hasCookie) redirect(\"/login\")` والاعتقاد بأن قسم الإدارة بأكمله محمي. لكن هذا التصميم هش لعدة أسباب هندسية وأمنية: أولًا، قد يستدعي المهاجم Server Action أو Route Handler خارج المسارات المشمولة في `matcher`. ثانيًا، الفحص السطحي لوجود الكعكة لا يتحقق من صلاحيتها في قاعدة البيانات ولا من سحب الجلسة (Revocation) ولا من امتلاك المستخدم لصلاحية هذا المورد بالذات (Object-Level Authorization). ثالثًا، أي خطأ بسيط في تعبير `matcher` المنتظم قد يُسقط الحماية عن مسار جديد بالكامل دون إنذار.",
+            "يُغري وجود ملف واحد مركزي مثل `proxy.ts` أو `middleware.ts` بكتابة شرط `if (pathname.startsWith(\"/admin\") && !hasCookie) redirect(\"/login\")` والاعتقاد بأن قسم الإدارة بأكمله محمي. لكن هذا التصميم هش لعدة أسباب هندسية وأمنية: أولًا، قد يستدعي المهاجم Server Action أو Route Handler خارج المسارات المشمولة في `matcher`. ثانيًا، الفحص السطحي لوجود ملف تعريف الارتباط لا يتحقق من صلاحيتها في قاعدة البيانات ولا من سحب الجلسة (Revocation) ولا من امتلاك المستخدم لصلاحية هذا المورد بالذات (Object-Level Authorization). ثالثًا، أي خطأ بسيط في تعبير `matcher` المنتظم قد يُسقط الحماية عن مسار جديد بالكامل دون إنذار.",
             "الحل المعماري المعتمد في توثيق Next.js الرسمي هو **الدفاع بالعمق (Defense in Depth)**: استخدم الطبقة الوسيطة لفحص تفاؤلي سريع يمنع وميض الصفحات المحمية ويوجّه الزائر مبكرًا، ثم اجعل **طبقة الوصول للبيانات (Data Access Layer - DAL)** وكل Server Action وكل Route Handler تتحقق فعليًا من الجلسة والصلاحيات قبل قراءة أو تعديل أي بايت من البيانات.",
           ],
           en: [
@@ -1244,7 +1244,7 @@ export function optimisticAuthRedirect(
       {
         kind: "security",
         title: {
-          ar: "إجراء استعلامات قاعدة بيانات ثقيلة أو اعتبار فحص الكعكة تفويضًا كاملًا داخل `proxy.ts`",
+          ar: "إجراء استعلامات قاعدة بيانات ثقيلة أو اعتبار فحص ملف تعريف الارتباط تفويضًا كاملًا داخل `proxy.ts`",
           en: "Running heavy database queries or treating cookie checks as full authorization in `proxy.ts`",
         },
         body: {
@@ -1530,7 +1530,7 @@ export const config = {
       },
       {
         questionAr:
-          "لماذا لا يُعدّ التحقق من وجود كعكة الجلسة في `proxy.ts` أو `middleware.ts` كافيًا لتأمين بيانات التطبيق؟",
+          "لماذا لا يُعدّ التحقق من وجود ملف تعريف ارتباط الجلسة (Cookie) في `proxy.ts` أو `middleware.ts` كافيًا لتأمين بيانات التطبيق؟",
         questionEn:
           "Why is checking for a session cookie in `proxy.ts` or `middleware.ts` insufficient as a complete security boundary?",
         optionsAr: [
@@ -1619,7 +1619,7 @@ export const config = {
     ],
     objectivesAr: [
       "تهيئة ملفات تعريف ارتباط الجلسات بالسمات الأمنية الصحيحة (`HttpOnly` و`Secure` و`SameSite=Lax` و`Path=/`) وتفسير دور كل سمة.",
-      "تأمين تدفق تسجيل الدخول بـ OAuth ضد هجمات CSRF واختطاف الجلسة باستخدام معامل `state` عشوائي مشفّر ومخزّن في كعكة `HttpOnly` قصيرة العمر.",
+      "تأمين تدفق تسجيل الدخول بـ OAuth ضد هجمات CSRF واختطاف الجلسة باستخدام معامل `state` عشوائي مشفّر ومخزّن في ملف تعريف ارتباط `HttpOnly` قصيرة العمر.",
       "بناء طبقة وصول للبيانات (`DAL`) محمية بـ `import \"server-only\"` مع توحيد التحقق لكل طلب باستخدام `cache(verifySession)`.",
       "تطبيق إسقاط DTO الصريح (Explicit DTO Projection) لمنع تسرب الحقول السرية (مثل `passwordHash` و`email` و`stripeCustomerId`) إلى حزمة RSC أو مكوّنات العميل.",
     ],
@@ -1630,8 +1630,8 @@ export const config = {
       "Enforce explicit DTO projection so sensitive database columns (such as `passwordHash`, `resetToken`, or private PII) never cross the RSC-to-Client boundary.",
     ],
     explanationAr: [
-      "تختلف معمارية المصادقة في **Next.js App Router** جذريًا عن تطبيقات الصفحة الواحدة التقليدية (SPAs) التي كانت تخزّن رمز JWT في `localStorage` وتُرفقه في ترويسة `Authorization` من JavaScript. تخزين أي رمز جلسة في `localStorage` يجعله مكشوفًا تمامًا لأي ثغرة XSS (أو حزمة طرف ثالث مخترقة) يمكنها قراءة الرمز وسرقة الحساب فورًا. لذلك يعتمد النمط الآمن في Next.js على تخزين رمز الجلسة (سواء كان معرّف جلسة عشوائي في قاعدة البيانات أو رمزًا مشفّرًا/موقّعًا) داخل **كعكة خادم (`Cookie`) مضبوطة بسمات `HttpOnly` و`Secure` و`SameSite=Lax`**؛ فتمنع `HttpOnly` وصول JavaScript للرمز، وتضمن `Secure` نقله عبر HTTPS فقط، وتصدّ `SameSite=Lax` معظم هجمات CSRF عبر المواقع.",
-      "عند دمج مزوّدي الهوية الخارجيين عبر **OAuth 2.0 / OIDC** (مثل GitHub أو Google)، لا يكفي التحقق من رمز الاستجابة `code` القادم إلى مسار العودة `/api/auth/callback`. بدون التحقق من معامل **`state`**، يستطيع مهاجم تنفيذ هجوم **Login CSRF** لإجبار متصفح الضحية على تسجيل الدخول إلى حساب يملكه المهاجم. الحل القياسي هو توليد قيمة `state` عشوائية قوية بـ `crypto.randomBytes(32)` قبل التوجيه لمزوّد الهوية، وحفظها في كعكة `HttpOnly` قصيرة العمر، ثم مقارنتها بمقارنة ثابتة الزمن (`crypto.timingSafeEqual`) عند العودة وإبطالها فور الاستخدام.",
+      "تختلف معمارية المصادقة في **Next.js App Router** جذريًا عن تطبيقات الصفحة الواحدة التقليدية (SPAs) التي كانت تخزّن رمز JWT في `localStorage` وتُرفقه في ترويسة `Authorization` من JavaScript. تخزين أي رمز جلسة في `localStorage` يجعله مكشوفًا تمامًا لأي ثغرة XSS (أو حزمة طرف ثالث مخترقة) يمكنها قراءة الرمز وسرقة الحساب فورًا. لذلك يعتمد النمط الآمن في Next.js على تخزين رمز الجلسة (سواء كان معرّف جلسة عشوائي في قاعدة البيانات أو رمزًا مشفّرًا/موقّعًا) داخل **ملف تعريف ارتباط خادم (`Cookie`) مضبوطة بسمات `HttpOnly` و`Secure` و`SameSite=Lax`**؛ فتمنع `HttpOnly` وصول JavaScript للرمز، وتضمن `Secure` نقله عبر HTTPS فقط، وتصدّ `SameSite=Lax` معظم هجمات CSRF عبر المواقع.",
+      "عند دمج مزوّدي الهوية الخارجيين عبر **OAuth 2.0 / OIDC** (مثل GitHub أو Google)، لا يكفي التحقق من رمز الاستجابة `code` القادم إلى مسار العودة `/api/auth/callback`. بدون التحقق من معامل **`state`**، يستطيع مهاجم تنفيذ هجوم **Login CSRF** لإجبار متصفح الضحية على تسجيل الدخول إلى حساب يملكه المهاجم. الحل القياسي هو توليد قيمة `state` عشوائية قوية بـ `crypto.randomBytes(32)` قبل التوجيه لمزوّد الهوية، وحفظها في ملف تعريف ارتباط `HttpOnly` قصيرة العمر، ثم مقارنتها بمقارنة ثابتة الزمن (`crypto.timingSafeEqual`) عند العودة وإبطالها فور الاستخدام.",
       "داخل شجرة مكوّنات الخادم المتداخلة في App Router، تحتاج عدة مكوّنات مستقلة (مثل الشريط العلوي والصفحة الرئيسية وبطاقة التقدم) إلى معرفة هوية المستخدم الحالي في نفس الطلب. بدلًا من تمرير كائن الجلسة يدويًا كخاصية من `layout.tsx` (والذي لا يُعاد تصييره دائمًا عند التنقل بين الصفحات الشقيقة)، نُنشئ **طبقة وصول للبيانات (Data Access Layer - DAL)** مركزية في ملف محمي بـ `import \"server-only\"`، ونغلف دالة `verifySession()` بدالة React **`cache()`**. تضمن `cache()` تنفيذ التحقق من الجلسة مرة واحدة فقط لكل طلب HTTP مهما تكرر استدعاء `verifySession()` عبر المكوّنات، مع عزل تام بين طلبات المستخدمين المختلفين.",
       "الركيزة الرابعة في طبقة DAL هي **إسقاط كائن نقل البيانات الصريح (Explicit DTO Projection)**. عند تمرير كائن من Server Component إلى Client Component، يقوم Next.js بتسلسل كافة خصائصه وإرسالها ضمن حمولة RSC إلى المتصفح، حيث تصبح مقروءة تمامًا في أدوات المطور. تمرير نتيجة `db.user.findUnique(...)` الخام مباشرة إلى مكوّن عميل قد يسرّب `passwordHash` أو `sessionSecret` أو بيانات مالية خاصة حتى لو لم يعرضها المكوّن على الشاشة! لذلك يجب أن يُرجع كل استعلام في DAL كائن DTO مضبوط الحقول (`select` صريح أو دالة تحويل `toPublicUserDto`) يحتوي فقط على الحد الأدنى الضروري للواجهة.",
     ],
@@ -1649,8 +1649,8 @@ export const config = {
         },
         paragraphs: {
           ar: [
-            "في Next.js 15/16 أصبحت الدالة `cookies()` غير متزامنة (`await cookies()`). عند إنشاء جلسة جديدة بعد التحقق من بيانات الدخول عبر خوارزمية تجزئة قوية (مثل Argon2id أو scrypt/bcrypt في مكتبة موثوقة، دون كتابة تشفير مخصص أبدًا)، نولّد معرّف جلسة عشوائيًا طويلًا أو رمزًا موقّعًا ونحفظه في كعكة تحمل السمات الأمنية الكاملة وتاريخ انتهاء واضح (`expires`).",
-            "عند تسجيل الخروج، لا تكتفِ بحذف الكعكة من المتصفح فقط؛ إذا كنت تستخدم جلسات محفوظة في قاعدة البيانات (Stateful Sessions)، احذف صف الجلسة أو أبطله في الخادم أولًا حتى يصبح أي رمز مسروق سابقًا عديم القيمة فورًا.",
+            "في Next.js 15/16 أصبحت الدالة `cookies()` غير متزامنة (`await cookies()`). عند إنشاء جلسة جديدة بعد التحقق من بيانات الدخول عبر خوارزمية تجزئة قوية (مثل Argon2id أو scrypt/bcrypt في مكتبة موثوقة، دون كتابة تشفير مخصص أبدًا)، نولّد معرّف جلسة عشوائيًا طويلًا أو رمزًا موقّعًا ونحفظه في ملف تعريف ارتباط تحمل السمات الأمنية الكاملة وتاريخ انتهاء واضح (`expires`).",
+            "عند تسجيل الخروج، لا تكتفِ بحذف ملف تعريف الارتباط من المتصفح فقط؛ إذا كنت تستخدم جلسات محفوظة في قاعدة البيانات (Stateful Sessions)، احذف صف الجلسة أو أبطله في الخادم أولًا حتى يصبح أي رمز مسروق سابقًا عديم القيمة فورًا.",
           ],
           en: [
             "In Next.js 15/16, `cookies()` is asynchronous (`await cookies()`). After authenticating credentials using a battle-tested password hashing algorithm (such as Argon2id or bcrypt—never custom cryptography), create a server-side session record or signed token and store it in a cookie with strict security flags and an explicit expiration timestamp.",
@@ -1705,7 +1705,7 @@ export async function destroySession(): Promise<void> {
   cookieStore.delete(SESSION_COOKIE_NAME);
 }`,
           explanation: {
-            ar: "تولّد الدالة رمزًا عشوائيًا من 256 بت، وتحفظ بصمته (Hash) فقط في قاعدة البيانات، وتضبط الكعكة بسمات `httpOnly` و`secure` و`sameSite: \"lax\"`، وتبطل السجل عند تسجيل الخروج.",
+            ar: "تولّد الدالة رمزًا عشوائيًا من 256 بت، وتحفظ بصمته (Hash) فقط في قاعدة البيانات، وتضبط ملف تعريف الارتباط بسمات `httpOnly` و`secure` و`sameSite: \"lax\"`، وتبطل السجل عند تسجيل الخروج.",
             en: "Generates a 256-bit random session token, stores only its SHA-256 hash in the database, writes an `HttpOnly`/`Secure`/`SameSite=Lax` cookie, and revokes the DB record on logout.",
           },
           expectedOutput:
@@ -1719,8 +1719,8 @@ export async function destroySession(): Promise<void> {
         },
         paragraphs: {
           ar: [
-            "في تدفق تفويض OAuth 2.0، يبدأ المستخدم بتوجيهه من `/api/auth/oauth/start` إلى مزوّد الهوية. قبل التوجيه، ينشئ الخادم قيمة `state` عشوائية غير قابلة للتخمين، ويضعها في كعكة مؤقتة (`maxAge: 600` ثانية) تحمل `httpOnly: true` و`sameSite: \"lax\"`، ويُرفق نفس القيمة كمعامل استعلام `state` في رابط مزوّد الهوية.",
-            "عندما يعيد مزوّد الهوية المتصفح إلى `/api/auth/oauth/callback?code=...&state=...`، يتحقق الخادم من وجود القيمتين ويقارن `state` القادم من الرابط بـ `state` المحفوظ في الكعكة باستخدام `crypto.timingSafeEqual` لمنع هجمات التوقيت الجانبية (Timing Attacks)، ثم يحذف كعكة `state` فورًا لمنع إعادة الاستخدام (Replay).",
+            "في تدفق تفويض OAuth 2.0، يبدأ المستخدم بتوجيهه من `/api/auth/oauth/start` إلى مزوّد الهوية. قبل التوجيه، ينشئ الخادم قيمة `state` عشوائية غير قابلة للتخمين، ويضعها في ملف تعريف ارتباط مؤقتة (`maxAge: 600` ثانية) تحمل `httpOnly: true` و`sameSite: \"lax\"`، ويُرفق نفس القيمة كمعامل استعلام `state` في رابط مزوّد الهوية.",
+            "عندما يعيد مزوّد الهوية المتصفح إلى `/api/auth/oauth/callback?code=...&state=...`، يتحقق الخادم من وجود القيمتين ويقارن `state` القادم من الرابط بـ `state` المحفوظ في ملف تعريف الارتباط باستخدام `crypto.timingSafeEqual` لمنع هجمات التوقيت الجانبية (Timing Attacks)، ثم يحذف ملف تعريف ارتباط `state` فورًا لمنع إعادة الاستخدام (Replay).",
           ],
           en: [
             "During an OAuth 2.0 Authorization Code flow, the `/api/auth/oauth/start` handler generates an unguessable `state` token, stores it in a short-lived `HttpOnly` + `SameSite=Lax` cookie (`maxAge: 600`), and passes that exact `state` to the identity provider's authorization URL.",
@@ -1768,7 +1768,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
   return NextResponse.redirect(new URL("/en/dashboard", request.url));
 }`,
           explanation: {
-            ar: "يتحقق المسار من تطابق `state` بمقارنة ثابتة الزمن ويمسح الكعكة المؤقتة فورًا قبل تبادل رمز التفويض `code`.",
+            ar: "يتحقق المسار من تطابق `state` بمقارنة ثابتة الزمن ويمسح ملف تعريف الارتباط المؤقتة فورًا قبل تبادل رمز التفويض `code`.",
             en: "Verifies the OAuth `state` parameter in constant time and deletes the one-time cookie immediately before exchanging the authorization `code`.",
           },
           expectedOutput:
@@ -1800,7 +1800,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
               cellsAr: [
                 "`Secure`",
                 "`true` (في الإنتاج / HTTPS)",
-                "التنصّت الشبكي واعتراض الكعكة عبر اتصالات HTTP غير المشفّرة",
+                "التنصّت الشبكي واعتراض ملف تعريف الارتباط عبر اتصالات HTTP غير المشفّرة",
               ],
               cellsEn: [
                 "`Secure`",
@@ -1973,7 +1973,7 @@ export async function getCurrentUserDto(): Promise<UserProfileDto | null> {
             en: "Security mandate: `HttpOnly` session cookies and explicit DTO projection",
           },
           body: {
-            ar: "لا تخزّن رموز الجلسة أبدًا في `localStorage` أو في كعكة بلا `HttpOnly`، ولا تمرّر سجلات قاعدة البيانات الخام مباشرة إلى مكوّنات العميل (`\"use client\"`). احمِ ملفات `DAL` بـ `import \"server-only\"`، وتجنّب تسجيل كلمات المرور أو رموز الجلسة أو ترويسات `Cookie` في سجلات التطبيق (`console.log` / logs).",
+            ar: "لا تخزّن رموز الجلسة أبدًا في `localStorage` أو في ملف تعريف ارتباط بلا `HttpOnly`، ولا تمرّر سجلات قاعدة البيانات الخام مباشرة إلى مكوّنات العميل (`\"use client\"`). احمِ ملفات `DAL` بـ `import \"server-only\"`، وتجنّب تسجيل كلمات المرور أو رموز الجلسة أو ترويسات `Cookie` في سجلات التطبيق (`console.log` / logs).",
             en: "Never store session tokens in `localStorage` or non-`HttpOnly` cookies, and never pass raw ORM rows directly to Client Components. Guard every DAL module with `import \"server-only\"`, project narrow DTOs explicitly, and never log passwords, session tokens, or raw `Cookie` headers.",
           },
         },
@@ -2006,18 +2006,18 @@ export async function getCurrentUserDto(): Promise<UserProfileDto | null> {
     exercises: [
       {
         title: {
-          ar: "تمرين 1: إنشاء نقطة بدء OAuth تولّد `state` مشفّرًا وتضبط كعكة `HttpOnly`",
+          ar: "تمرين 1: إنشاء نقطة بدء OAuth تولّد `state` مشفّرًا وتضبط ملف تعريف ارتباط `HttpOnly`",
           en: "Exercise 1: Author an OAuth start Route Handler generating a cryptographic `state` cookie",
         },
         prompt: {
-          ar: "اكتب ملف `src/app/api/auth/oauth/start/route.ts` يولّد قيمة `state` عشوائية بطول 32 بايت (`base64url`)، ويحفظها في كعكة `HttpOnly` + `Secure` + `SameSite=Lax` صالحة لمدة 10 دقائق، ثم يوجّه المتصفح إلى رابط مزوّد الهوية.",
+          ar: "اكتب ملف `src/app/api/auth/oauth/start/route.ts` يولّد قيمة `state` عشوائية بطول 32 بايت (`base64url`)، ويحفظها في ملف تعريف ارتباط `HttpOnly` + `Secure` + `SameSite=Lax` صالحة لمدة 10 دقائق، ثم يوجّه المتصفح إلى رابط مزوّد الهوية.",
           en: "Write `src/app/api/auth/oauth/start/route.ts` that generates a 32-byte `base64url` `state` token, stores it in a 10-minute `HttpOnly`/`Secure`/`SameSite=Lax` cookie, and redirects the browser to the OAuth provider authorization endpoint.",
         },
         requirements: {
           ar: [
             "استخدم `crypto.randomBytes(32).toString(\"base64url\")` لتوليد `state`.",
             "اقرأ `OAUTH_CLIENT_ID` و`OAUTH_REDIRECT_URI` من `process.env` دون تضمين أي سر في الشيفرة.",
-            "اضبط الكعكة بـ `httpOnly: true` و`sameSite: \"lax\"` و`maxAge: 600` و`path: \"/api/auth/oauth/callback\"`.",
+            "اضبط ملف تعريف الارتباط بـ `httpOnly: true` و`sameSite: \"lax\"` و`maxAge: 600` و`path: \"/api/auth/oauth/callback\"`.",
           ],
           en: [
             "Generate `state` using `crypto.randomBytes(32).toString(\"base64url\")`.",
@@ -2026,7 +2026,7 @@ export async function getCurrentUserDto(): Promise<UserProfileDto | null> {
           ],
         },
         hint: {
-          ar: "تقييد `path` على مسار العودة `/api/auth/oauth/callback` يقلّص تعرض الكعكة المؤقتة لبقية مسارات التطبيق.",
+          ar: "تقييد `path` على مسار العودة `/api/auth/oauth/callback` يقلّص تعرض ملف تعريف الارتباط المؤقتة لبقية مسارات التطبيق.",
           en: "Scoping the cookie `path` strictly to `/api/auth/oauth/callback` minimizes unnecessary cookie transmission across other routes.",
         },
         solution: {
@@ -2067,7 +2067,7 @@ export async function GET(): Promise<NextResponse> {
   return response;
 }`,
           explanation: {
-            ar: "يربط المسار قيمة `state` العشوائية بكعكة `HttpOnly` محصورة في مسار العودة لمدة 10 دقائق، ويمنع تضمين أي أسرار في الشيفرة.",
+            ar: "يربط المسار قيمة `state` العشوائية بملف تعريف ارتباط `HttpOnly` محصورة في مسار العودة لمدة 10 دقائق، ويمنع تضمين أي أسرار في الشيفرة.",
             en: "Binds the cryptographic `state` nonce to a 10-minute callback-scoped `HttpOnly` cookie and reads provider configuration strictly from environment variables.",
           },
         },
@@ -2163,7 +2163,7 @@ export async function getMyEnrollmentsDto(): Promise<EnrollmentDto[] | null> {
       {
         term: "`HttpOnly` Cookie",
         definition: {
-          ar: "كعكة HTTP لا يمكن لشيفرة JavaScript في المتصفح (`document.cookie`) قراءتها أو تعديلها، مما يحمي رموز الجلسة من السرقة عبر XSS.",
+          ar: "ملف تعريف ارتباط HTTP لا يمكن لشيفرة JavaScript في المتصفح (`document.cookie`) قراءتها أو تعديلها، مما يحمي رموز الجلسة من السرقة عبر XSS.",
           en: "An HTTP cookie inaccessible to browser JavaScript (`document.cookie`), protecting session tokens from XSS exfiltration.",
         },
       },
@@ -2245,7 +2245,7 @@ export default async function DashboardPage({ params }: DashboardPageProps) {
       },
       {
         questionAr:
-          "ما الهجوم الذي يمنعه التحقق من معامل `state` المحفوظ في كعكة `HttpOnly` أثناء مسار عودة OAuth؟",
+          "ما الهجوم الذي يمنعه التحقق من معامل `state` المحفوظ في ملف تعريف ارتباط `HttpOnly` أثناء مسار عودة OAuth؟",
         questionEn:
           "Which attack is mitigated by validating an `HttpOnly`-cookie-bound `state` parameter in an OAuth callback?",
         optionsAr: [
@@ -2684,7 +2684,7 @@ export function buildSafeLocaleSwitchPath(
             en: "Security rule: never pass raw `[locale]` input into redirects or file paths",
           },
           body: {
-            ar: "تحقق دائمًا من `[locale]` وكعكة `NEXT_LOCALE` مقابل قائمة بيضاء صريحة (`[\"ar\", \"en\"]`)، واستخدم خريطة استيراد ثابتة للقواميس بدل بناء مسار ملف نصي، وتأكد من أن أي مسار عودة في مبدّل اللغة هو مسار نسبي آمن يبدأ بـ `/` واحدة فقط لمنع هجمات Open Redirect وPath Traversal.",
+            ar: "تحقق دائمًا من `[locale]` وملف تعريف ارتباط `NEXT_LOCALE` مقابل قائمة بيضاء صريحة (`[\"ar\", \"en\"]`)، واستخدم خريطة استيراد ثابتة للقواميس بدل بناء مسار ملف نصي، وتأكد من أن أي مسار عودة في مبدّل اللغة هو مسار نسبي آمن يبدأ بـ `/` واحدة فقط لمنع هجمات Open Redirect وPath Traversal.",
             en: "Always validate `[locale]` and `NEXT_LOCALE` cookies against a strict allowlist (`[\"ar\", \"en\"]`), load dictionaries via a static import map rather than dynamic file paths, and verify that locale-switch redirects resolve strictly to safe single-slash relative paths to block open redirects and path traversal.",
           },
         },
@@ -3059,7 +3059,7 @@ export default async function LocaleRootLayout({
         optionsAr: [
           "تغيير اتجاه الخط في Tailwind CSS تلقائيًا",
           "توليد وسوم `<link rel=\"alternate\" hreflang=\"...\">` لربط النسخ اللغوية البديلة للصفحة في محركات البحث",
-          "تخزين كعكة `NEXT_LOCALE` في المتصفح",
+          "تخزين ملف تعريف ارتباط `NEXT_LOCALE` في المتصفح",
           "منع تحميل الصور في النسخة الإنجليزية",
         ],
         optionsEn: [

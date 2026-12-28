@@ -1068,6 +1068,10 @@ console.log(timer.arrowInside()); // ['T1']
 console.log(timer.arrowMethod()); // not the timer object
 
 console.log(typeof globalThis); // object`,
+          expectedOutput: `[ true ]
+[ 'T1' ]
+undefined
+object`,
           explanation: {
             ar: "`map` تستدعي الدالة العادية بلا `this` فتفقده، أما السهمية فترثه. والطريقة السهمية على كائن حرفي لا تحصل على `timer`.",
             en: "`map` calls the regular function without a `this` so it is lost, while the arrow inherits it. The arrow method on an object literal does not get `timer`.",

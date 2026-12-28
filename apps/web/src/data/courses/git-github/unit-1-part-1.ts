@@ -51,6 +51,42 @@ export const gitGithubUnit1Part1Lessons: CourseLesson[] = [
     ],
     sections: [
       {
+        "title": {
+          "ar": "ابدأ عمليًا أولًا: ثبّت Git وعرّف هويتك",
+          "en": "Start hands-on: install Git and set your identity"
+        },
+        "paragraphs": {
+          "ar": [
+            "قبل نموذج Git الداخلي، جهّز عدّتك: ثبّت Git من git-scm.com، ثم عرّف اسمك وبريدك بالأمرين أدناه؛ كل التزام (Commit) ستحفظه سيحمل هذه الهوية، وبدونها يرفض Git أول التزام لك. استخدم بريد حسابك في GitHub نفسه لترتبط التزاماتك بحسابك لاحقًا.",
+            "ثم أنشئ مجلدًا تجريبيًا وحوّله إلى مستودع بأمر git init، واصنع ملفًا صغيرًا واعرض حالته بأمر git status. حين ترى ملفك مذكورًا كغير متعقَّب فقد بدأت فعليًا، وبقية الدرس تشرح ما يحدث خلف هذه الأوامر."
+          ],
+          "en": [
+            "Before Git's internal model, prepare your kit: install Git from git-scm.com, then set your name and email with the two commands below; every commit you save carries this identity, and without it Git refuses your first commit. Use the same email as your GitHub account so commits link to it later.",
+            "Then create a scratch folder, turn it into a repository with git init, make a small file, and show its state with git status. When you see your file listed as untracked you have truly started, and the rest of the lesson explains what happens behind these commands."
+          ]
+        },
+        "code": {
+          "language": "bash",
+          "snippet": "# تثبيت الهوية مرة واحدة على جهازك\ngit config --global user.name \"Your Name\"\ngit config --global user.email \"you@example.com\"\n\n# أول مستودع تجريبي\nmkdir sanad-git && cd sanad-git\ngit init\necho \"أول ملف\" > hello.txt\ngit status",
+          "explanation": {
+            "ar": "أمرا هوية مرة واحدة، ثم إنشاء مستودع وملف وعرض الحالة؛ هذه هي نقطة الصفر التي يفترضها كل درس قادم.",
+            "en": "Two identity commands once, then create a repository and a file and show status; this is the ground zero every coming lesson assumes."
+          },
+          "expectedOutput": "Initialized empty Git repository in .../sanad-git/.git/\nOn branch main\nUntracked files:\n  hello.txt"
+        },
+        "callout": {
+          "kind": "tip",
+          "title": {
+            "ar": "نصيحة: أول نجاح قبل الخريطة",
+            "en": "Tip: first success before the map"
+          },
+          "body": {
+            "ar": "لا تستخدم بريدًا وهميًا في مشاريعك الحقيقية؛ الهوية التي تضبطها اليوم ستظهر في سجل كل مشروع تنشره.",
+            "en": "Do not use a fake email in real projects; the identity you set today appears in the history of every project you publish."
+          }
+        }
+      },
+      {
         title: {
           ar: "الكائنات الأربعة بيدك: `hash-object` و`cat-file` يكشفان القاعدة",
           en: "The four objects in your hands: hash-object and cat-file expose the database",

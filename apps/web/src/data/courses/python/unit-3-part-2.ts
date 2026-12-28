@@ -1013,6 +1013,9 @@ slotted = PointSlotted(1.0, 2.0)
 print("Regular size + __dict__:", sys.getsizeof(reg) + sys.getsizeof(reg.__dict__))
 print("Slotted size:", sys.getsizeof(slotted))
 print("First 4 even squares:", list(zip(range(4), even_squares(10))))`,
+          expectedOutput: `Regular size + __dict__: 344
+Slotted size: 48
+First 4 even squares: [(0, 0), (1, 4), (2, 16), (3, 36)]`,
           explanation: {
             ar: "الكائن `PointRegular` يدفع تكلفة الكائن نفسه إضافةً إلى قاموس `__dict__`، بينما `PointSlotted` يخزّن قيمتَي `x` و`y` في مساحة ثابتة مدمجة.",
             en: "`PointRegular` pays for both the instance header and its `__dict__`, while `PointSlotted` stores `x` and `y` in fixed compact slots.",

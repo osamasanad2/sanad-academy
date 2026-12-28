@@ -928,11 +928,11 @@ export const laravelUnit3Part2Lessons: CourseLesson[] = [
   {
     slug: "laravel-capstone-project",
     titleAr:
-      "المشروع الختامي: منصة `Laravel` إنتاجية بروبرك 100 وشهادة ومعرض أعمال",
+      "المشروع الختامي: منصة `Laravel` إنتاجية بسلّم التقييم 100 وشهادة ومعرض أعمال",
     titleEn:
       "Capstone project: a production Laravel platform with a 100-point rubric, certificate, and portfolio",
     summaryAr:
-      "مشروع ختامي يجمع كورس `Laravel` كاملًا في منصة إنتاجية قابلة عرض ونشر: مجال حقيقي، ومسارات وقوالب أو واجهة حديثة، وبيانات وعلاقات، ومصادقة وصلاحيات، و`API` أو تفاعلية، وطوابير وإشعارات وكاش، واختبار وأداء مقاس وأمان مراجع، ونشر مراقب ونسخ وتراجع. روبرك 100 نقطة ومعايير قبول وبوابات وحدات 60% طريق شهادة ومعرض أعمال مهني يثبت مهارة لا شهادة حضور.",
+      "مشروع ختامي يجمع كورس `Laravel` كاملًا في منصة إنتاجية قابلة عرض ونشر: مجال حقيقي، ومسارات وقوالب أو واجهة حديثة، وبيانات وعلاقات، ومصادقة وصلاحيات، و`API` أو تفاعلية، وطوابير وإشعارات وكاش، واختبار وأداء مقاس وأمان مراجع، ونشر مراقب ونسخ وتراجع. سلّم التقييم 100 نقطة ومعايير قبول وبوابات وحدات 60% طريق شهادة ومعرض أعمال مهني يثبت مهارة لا شهادة حضور.",
     summaryEn:
       "A capstone gathering the whole Laravel course into a presentable, deployable production platform: a real domain, routes with templates or a modern frontend, data and relations, authentication and authorization, an API or interactivity, queues, notifications, and caching, testing, measured performance, reviewed security, and monitored deployment with backups and rollback. A 100-point rubric, acceptance criteria, and 60% unit gates are the path to a certificate and a professional portfolio proving skill, not attendance.",
     duration: "240 دقيقة",
@@ -949,7 +949,7 @@ export const laravelUnit3Part2Lessons: CourseLesson[] = [
     ],
     objectivesAr: [
       "منصة مجال حقيقي بطبقات كورس كاملة متكاملة.",
-      "معايير قبول وروبرك 100 بتقييم ذاتي صادق ودليل.",
+      "معايير قبول وسلّم التقييم 100 بتقييم ذاتي صادق ودليل.",
       "اختبار وأداء مقاس وأمان مراجع قبل إطلاق.",
       "نشر مراقب ونسخ وتراجع أو خطة موثقة مجربة محليًا.",
       "عرض معرض أعمال: مشكلة ومنتج ومعمارية وقرارات ودروس.",
@@ -963,8 +963,8 @@ export const laravelUnit3Part2Lessons: CourseLesson[] = [
     ],
     explanationAr: [
       "اختر مجالًا حقيقيًا يهمك ويتسع لطبقات الكورس بلا حشو: منصة محتوى مجتمع، متجر صغير بطلبات ودفع هيكلي، حجوزات عيادة أو مساحات، إدارة مهام فرق. نطاق ضيق متقن يهزم واسعًا نصف مكسور: رحلات مستخدم أساسية كاملة أمانًا واختبارًا ونشرًا، وميزات إضافية بعد قبول أساس. وثّق مجالًا ومستخدمين ورحلات قبل شيفرة.",
-      "روبرك 100: صحة ووظائف 25، وأمان وصلاحيات 20، وبيانات وعلاقات وأداء مقاس 15، واختبار 15، وطوابير وكاش وتخزين 10، ونشر ومراقبة ونسخ 10، وتوثيق وعرض 5. كل بند بدليل: اختبار أخضر، وقياس قبل/بعد، وقائمة أمان، ورابط حي أو فيديو، و`README` تشغيل. تقييم ذاتي صادق بلا تضخيم؛ فجوة معلنة بخطة أفضل مهنيًا من كمال مدعى.",
-      "بوابات وحدات 60% ومشروع بمستوى روبرك معلن طريق شهادة؛ شهادة بلا مشروع مثبت ورقة، ومشروع بلا فهم أساسيات هش. راجع أخطاء بواباتك في سياق مشروعك: سياسة نسيتها، و`N+1` تسلل، ورمز بلا قدرة، فتتحول أخطاء اختبار لدروس منتج حقيقي.",
+      "سلّم التقييم 100: صحة ووظائف 25، وأمان وصلاحيات 20، وبيانات وعلاقات وأداء مقاس 15، واختبار 15، وطوابير وكاش وتخزين 10، ونشر ومراقبة ونسخ 10، وتوثيق وعرض 5. كل بند بدليل: اختبار أخضر، وقياس قبل/بعد، وقائمة أمان، ورابط حي أو فيديو، و`README` تشغيل. تقييم ذاتي صادق بلا تضخيم؛ فجوة معلنة بخطة أفضل مهنيًا من كمال مدعى.",
+      "بوابات وحدات 60% ومشروع بمستوى سلّم التقييم معلن طريق شهادة؛ شهادة بلا مشروع مثبت ورقة، ومشروع بلا فهم أساسيات هش. راجع أخطاء بواباتك في سياق مشروعك: سياسة نسيتها، و`N+1` تسلل، ورمز بلا قدرة، فتتحول أخطاء اختبار لدروس منتج حقيقي.",
       "عرض معرض أعمال: مشكلة ومستخدم، ومنتج حي أو فيديو قصير، ومعمارية طبقات، وقرارات أمان وأداء مقاس، واختبار ونشر ومراقبة، وحدود صادقة وخطوات تالية. صاحب عمل يقرأ قرارات ومفاضلات لا قائمة تقنيات. مشروع ختامي بداية منتج ومهنة، لا نهاية تعلم؛ خطط تاليًا: تعمق مجال أو مساهمة مفتوحة أو منتج عميل حقيقي.",
     ],
     explanationEn: [
@@ -1001,7 +1001,7 @@ export const laravelUnit3Part2Lessons: CourseLesson[] = [
         },
         table: {
           title: {
-            ar: "روبرك المشروع الختامي 100 نقطة",
+            ar: "سلّم التقييم المشروع الختامي 100 نقطة",
             en: "Capstone rubric: 100 points",
           },
           headers: {
@@ -1109,12 +1109,12 @@ export const laravelUnit3Part2Lessons: CourseLesson[] = [
       },
       {
         title: {
-          ar: "تقييم روبرك بدليل لكل بند",
+          ar: "تقييم سلّم التقييم بدليل لكل بند",
           en: "Rubric assessment with evidence per item",
         },
         paragraphs: {
           ar: [
-            "جدول روبرك بنقاط ودليل رابط أو أمر أو قياس لكل بند، وفجوات معلنة بخطة إغلاق وتاريخ. صدق تقييم مهارة مهنية بحد ذاته.",
+            "جدول سلّم التقييم بنقاط ودليل رابط أو أمر أو قياس لكل بند، وفجوات معلنة بخطة إغلاق وتاريخ. صدق تقييم مهارة مهنية بحد ذاته.",
             "مراجعة أخطاء بوابات وحدات في سياق مشروع قبل تقييم نهائي.",
           ],
           en: [
@@ -1127,7 +1127,7 @@ export const laravelUnit3Part2Lessons: CourseLesson[] = [
           snippet:
             "| Rubric item | Max | Self | Evidence |\n| Function | 25 | 22 | live link, actor acceptance log |\n| Security | 20 | 18 | checklist + security tests green |\n| Data/performance | 15 | 13 | queries 61->5, 480ms->90ms |\n| Testing | 15 | 12 | CI green, feature+unit+fakes |\n| Queues/cache/storage | 10 | 9 | worker supervised, invalidation, temp URLs |\n| Deploy/monitor/backup | 10 | 8 | live, alerts, restore drill 18m |\n| Docs/presentation | 5 | 5 | README + demo video |\n| Total | 100 | 87 | gaps: payment real integration deferred |",
           explanation: {
-            ar: "مثال عملي: تقييم روبرك بدليل لكل بند",
+            ar: "مثال عملي: تقييم سلّم التقييم بدليل لكل بند",
             en: "Practical example: Rubric assessment with evidence per item",
           },
           expectedOutput: "87/100 honest, evidence-backed, gaps declared",
@@ -1197,7 +1197,7 @@ export const laravelUnit3Part2Lessons: CourseLesson[] = [
       {
         kind: "warning",
         title: {
-          ar: "خطأ: روبرك مضخم بلا دليل",
+          ar: "خطأ: سلّم التقييم مضخم بلا دليل",
           en: "Mistake: an inflated rubric without evidence",
         },
         body: {
@@ -1285,7 +1285,7 @@ export const laravelUnit3Part2Lessons: CourseLesson[] = [
     ],
     takeawaysAr: [
       "مجال حقيقي ونطاق ضيق متقن يطلق ويتوسع.",
-      "روبرك 100 بدليل لكل بند وفجوات معلنة بخطة.",
+      "سلّم التقييم 100 بدليل لكل بند وفجوات معلنة بخطة.",
       "بوابات 60% ومشروع مثبت طريق شهادة ذات معنى.",
       "عرض قرارات ومفاضلات وأرقام لا قائمة تقنيات.",
       "ختامي بداية منتج ومهنة وخطوة تالية مخططة.",
@@ -1359,7 +1359,7 @@ export const laravelUnit3Part2Lessons: CourseLesson[] = [
         explanationEn: "Polished launch beats broken breadth professionally.",
       },
       {
-        questionAr: "روبرك ذاتي 100/100 بلا اختبارات وقياسات وروابط. قيمته؟",
+        questionAr: "سلّم التقييم ذاتي 100/100 بلا اختبارات وقياسات وروابط. قيمته؟",
         questionEn:
           "A self-rubric of 100/100 without tests, measurements, or links. Its value?",
         optionsAr: [

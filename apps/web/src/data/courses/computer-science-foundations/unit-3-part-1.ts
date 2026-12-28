@@ -199,7 +199,8 @@ export const csFoundationsUnit3Part1Lessons: CourseLesson[] = [
             ar: "تحقق حل مقترح سريع وإيجاده قد يصعب.",
             en: "Verifying proposed solution fast; finding may be hard.",
           },
-          expectedOutput: "verify sum: 26 target 26: True",
+          expectedOutput: `verify sum: 26 target 26: True
+checking a proposed solution is easy; finding one may be hard`,
         },
         callout: {
           kind: "warning",
@@ -514,7 +515,8 @@ export const csFoundationsUnit3Part1Lessons: CourseLesson[] = [
             ar: "مفتاح أجنبي يربط طلبا بعميل بلا تكرار اسم.",
             en: "Foreign key links order to customer without name duplication.",
           },
-          expectedOutput: "10 Sara 250",
+          expectedOutput: `10 Sara 250
+11 Omar 90`,
         },
         table: {
           title: {
@@ -595,7 +597,8 @@ export const csFoundationsUnit3Part1Lessons: CourseLesson[] = [
             ar: "SQL حقيقي بتجميع وترتيب ومعلمات آمنة.",
             en: "Real SQL with aggregation, ordering, safe parameters.",
           },
-          expectedOutput: "('Sara', 400)",
+          expectedOutput: `('Sara', 400)
+('Omar', 90)`,
         },
         callout: {
           kind: "warning",
@@ -956,7 +959,12 @@ export const csFoundationsUnit3Part1Lessons: CourseLesson[] = [
             ar: "خط زمني محوري من خوارزمية لهاتف ذكي.",
             en: "Pivotal timeline from algorithm to smartphone.",
           },
-          expectedOutput: "825 al-Khwarizmi: algebra and algorithms",
+          expectedOutput: `825 al-Khwarizmi: algebra and algorithms
+1843 Ada Lovelace: first published algorithm
+1936 Turing: computability model
+1947 transistor
+1989 Berners-Lee: the web
+2007 smartphone era`,
         },
         table: {
           title: {
@@ -1053,7 +1061,12 @@ export const csFoundationsUnit3Part1Lessons: CourseLesson[] = [
             ar: "عصور عتاد وبرمجيات متعاقبة.",
             en: "Successive hardware and software eras.",
           },
-          expectedOutput: "1945 ENIAC room",
+          expectedOutput: `1945 ENIAC room
+1960 mainframe
+1981 personal computer
+1989 web
+2007 smartphone
+2020 cloud + AI`,
         },
         callout: {
           kind: "tip",
@@ -1090,7 +1103,13 @@ export const csFoundationsUnit3Part1Lessons: CourseLesson[] = [
             ar: "موجات حوسبة متعاقبة تبني على سابقتها.",
             en: "Successive computing waves building on previous.",
           },
-          expectedOutput: "1 mainframe",
+          expectedOutput: `1 mainframe
+2 personal computer
+3 web
+4 mobile
+5 cloud
+6 AI
+each wave built on open standards and abstraction`,
         },
         callout: {
           kind: "warning",

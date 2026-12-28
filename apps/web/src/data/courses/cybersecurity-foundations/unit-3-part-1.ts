@@ -169,7 +169,10 @@ export const cybersecurityUnit3Part1Lessons: CourseLesson[] = [
             ar: "حقن سيناريو متدرجة لتمرين طاولة.",
             en: "Escalating scenario injects for a tabletop.",
           },
-          expectedOutput: "Inject 1: EDR alert: mass encryption on file server",
+          expectedOutput: `Inject 1: EDR alert: mass encryption on file server
+Inject 2: Ransom note + leak threat with customer data sample
+Inject 3: Journalist asks for comment in 1 hour
+Inject 4: Backups: last restore test 8 months ago`,
         },
         callout: {
           kind: "tip",
@@ -526,7 +529,9 @@ export const cybersecurityUnit3Part1Lessons: CourseLesson[] = [
             en: "Risk register with owner, deadline, treatment—not a fear list.",
           },
           expectedOutput:
-            "ransomware, no isolated backup risk 20 -> isolated backup+test IT 2w",
+            `ransomware, no isolated backup risk 20 -> isolated backup+test IT 2w
+email without MFA risk 16 -> enforce MFA/passkeys IT 1w
+single person knows all risk 15 -> document+deputy manager 1m`,
         },
         table: {
           title: {

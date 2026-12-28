@@ -73,7 +73,10 @@ export const csFoundationsUnit3Part2Lessons: CourseLesson[] = [
             ar: "صلاحيات زائدة خطر بلا وظيفة.",
             en: "Excess permissions are risk without function.",
           },
-          expectedOutput: "location needed? False",
+          expectedOutput: `location needed? False
+contacts needed? False
+microphone needed? False
+least data, least risk`,
         },
         table: {
           title: {
@@ -170,7 +173,10 @@ export const csFoundationsUnit3Part2Lessons: CourseLesson[] = [
             ar: "دقة إجمالية تخفي ضرر فئة صغيرة.",
             en: "Overall accuracy hides small-group harm.",
           },
-          expectedOutput: "overall 95%",
+          expectedOutput: `overall 95%
+group A 97%
+group B 62%
+average hides group harm: measure by group`,
         },
         callout: {
           kind: "note",
@@ -207,7 +213,12 @@ export const csFoundationsUnit3Part2Lessons: CourseLesson[] = [
             ar: "فحص إتاحة أساسي قبل إطلاق واجهة.",
             en: "Basic accessibility check before interface launch.",
           },
-          expectedOutput: "accessibility: keyboard navigation",
+          expectedOutput: `accessibility: keyboard navigation
+accessibility: contrast ratio
+accessibility: alt text
+accessibility: captions
+accessibility: clear language
+design for everyone from the start`,
         },
         callout: {
           kind: "tip",
@@ -454,11 +465,11 @@ export const csFoundationsUnit3Part2Lessons: CourseLesson[] = [
   {
     slug: "cs-foundations-capstone",
     titleAr:
-      "المشروع الختامي: محاكاة حاسوب مصغر ونظام متكامل بروبرك 100 نقطة (Capstone project)",
+      "المشروع الختامي: محاكاة حاسوب مصغر ونظام متكامل بسلّم التقييم 100 نقطة (Capstone project)",
     titleEn:
       "Capstone project: simulate a mini computer and integrated system with 100-point rubric",
     summaryAr:
-      "مشروع ختامي يجمع الكورس كله: ابن محاكاة حاسوب مصغر بتمثيل ثنائي وبوابات منطق وخوارزمية بحث وفرز وهيكل بيانات وذاكرة وتعليمات وملف بيانات وفحص أمن وخصوصية، ووثق قرارات ومقايضات واختبر حدودا، بروبرك تقييم 100 نقطة.",
+      "مشروع ختامي يجمع الكورس كله: ابن محاكاة حاسوب مصغر بتمثيل ثنائي وبوابات منطق وخوارزمية بحث وفرز وهيكل بيانات وذاكرة وتعليمات وملف بيانات وفحص أمن وخصوصية، ووثق قرارات ومقايضات واختبر حدودا، بسلّم التقييم تقييم 100 نقطة.",
     summaryEn:
       "Capstone integrating the whole course: build a mini-computer simulation with binary representation, logic gates, search and sort algorithms, data structure, memory and instructions, data file, and security/privacy check; document decisions and trade-offs and test edges, with a 100-point rubric.",
     duration: "180 دقيقة",
@@ -479,7 +490,7 @@ export const csFoundationsUnit3Part2Lessons: CourseLesson[] = [
       "تنفيذ ذاكرة وتعليمات مصغرة بدورة جلب وتنفيذ.",
       "حفظ بيانات واسترجاعها بترميز UTF-8 وفحص سلامة.",
       "تطبيق فحص أمن وخصوصية وإتاحة أساسي.",
-      "توثيق مقايضات واختبار حدود وتقييم بروبرك.",
+      "توثيق مقايضات واختبار حدود وتقييم بسلّم التقييم.",
     ],
     objectivesEn: [
       "Build simulation combining representation, logic, algorithm, structure.",
@@ -492,7 +503,7 @@ export const csFoundationsUnit3Part2Lessons: CourseLesson[] = [
       "مشروعك نظام صغير كامل الطبقات: مدخلات نصية عربية ترمز UTF-8 وبايتات، وبوابات منطق تقرر صلاحية، وهيكل بيانات ينظم سجلات، وخوارزمية فرز وبحث بتعقيد مقاس، وذاكرة وتعليمات مصغرة تنفذ برنامجا، وحفظ ملف ببصمة سلامة، وواجهة نصية واضحة ميسرة. ليس منتجا تجاريا بل إثبات فهم طبقات متصلة.",
       "ابدأ بمتطلبات وتصميم مكتوب: مستخدم ومشكلة وعمليات متكررة وهيكل مختار ومقايضات. نفذ وحدات صغيرة مختبرة: تمثيل، منطق، هيكل، خوارزمية، معالج مصغر، حفظ. ادمج تدريجيا ولا تكتب كل شيء دفعة واحدة. كل وحدة اختبار حدود: فارغ وقصوى ومكرر ومدخل خاطئ.",
       "أمن وخصوصية وإتاحة ليست زينة ختامية: أقل بيانات، لا أسرار بشيفرة، تحقق مدخلات، بصمة سلامة ملف، رسائل خطأ واضحة، تنقل نصي بسيط وتباين إن واجهة رسومية. وثق ما لم تنفذه وحدود نظامك بصدق؛ مهندس يعرف حدود عمله.",
-      "روبرك 100 نقطة: تمثيل ومنطق 20، خوارزمية وهيكل وتعقيد 20، معالج وذاكرة 20، حفظ وسلامة 15، أمن وخصوصية وإتاحة 15، توثيق واختبار وعرض 10. اجتياز وحدات 60% بوابة كورس، ومشروع قوي 85 فأعلى بتوثيق قرارات وقياسات لا شيفرة فقط.",
+      "سلّم التقييم 100 نقطة: تمثيل ومنطق 20، خوارزمية وهيكل وتعقيد 20، معالج وذاكرة 20، حفظ وسلامة 15، أمن وخصوصية وإتاحة 15، توثيق واختبار وعرض 10. اجتياز وحدات 60% بوابة كورس، ومشروع قوي 85 فأعلى بتوثيق قرارات وقياسات لا شيفرة فقط.",
     ],
     explanationEn: [
       "Your project is a small full-layer system: Arabic text input encoded UTF-8 bytes, logic gates deciding permission, data structure organizing records, sort and search algorithm with measured complexity, mini memory and instructions executing a program, file storage with integrity fingerprint, and clear accessible text interface. Not a commercial product but proof of connected-layer understanding.",
@@ -524,11 +535,14 @@ export const csFoundationsUnit3Part2Lessons: CourseLesson[] = [
             ar: "تصميم مكتوب قبل شيفرة بقرارات مبررة.",
             en: "Written design before code with justified decisions.",
           },
-          expectedOutput: "context -> study task manager",
+          expectedOutput: `context -> study task manager
+structure -> dict by id + sorted list
+algorithm -> binary search on sorted titles
+storage -> JSON UTF-8 + SHA-256 fingerprint`,
         },
         table: {
           title: {
-            ar: "قرار: روبرك مشروعك 100 نقطة (Decision: your project rubric, 100 points)",
+            ar: "قرار: سلّم التقييم مشروعك 100 نقطة (Decision: your project rubric, 100 points)",
             en: "Decision: your project rubric, 100 points",
           },
           headers: {
@@ -613,7 +627,9 @@ export const csFoundationsUnit3Part2Lessons: CourseLesson[] = [
             ar: "نواة نظام: هيكل ومنطق وترتيب بحث.",
             en: "System core: structure, logic, sorted search.",
           },
-          expectedOutput: "can edit: True",
+          expectedOutput: `can edit: True
+sorted titles: ['algorithms', 'logic', 'networks']
+binary search ready: True`,
         },
         callout: {
           kind: "note",
@@ -635,7 +651,7 @@ export const csFoundationsUnit3Part2Lessons: CourseLesson[] = [
         paragraphs: {
           ar: [
             "احفظ سجلات JSON بترميز UTF-8 صريح، واحسب بصمة SHA-256 عند حفظ وتحقق عند تحميل لكشف تعديل أو فساد. لا أسرار بشيفرة، تحقق مدخلات وحدود، أقل بيانات شخصية، رسائل خطأ مفهومة. عرض ختامي: مشكلة وتصميم وقياس تعقيد واختبار حدود وحدود نظام وخطوة تالية.",
-            "قيم نفسك بروبرك بصدق وحدد أضعف معيار لتحسين واحد مركز. مشروع تعليمي قيمته تعلم موثق لا ادعاء كمال.",
+            "قيم نفسك بسلّم التقييم بصدق وحدد أضعف معيار لتحسين واحد مركز. مشروع تعليمي قيمته تعلم موثق لا ادعاء كمال.",
           ],
           en: [
             "Store records as JSON with explicit UTF-8 encoding; compute SHA-256 fingerprint on save and verify on load detecting tampering or corruption. No secrets in code, validate inputs and bounds, least personal data, understandable errors. Final presentation: problem, design, complexity measurement, edge tests, system limits, next step.",
@@ -650,7 +666,9 @@ export const csFoundationsUnit3Part2Lessons: CourseLesson[] = [
             ar: "حفظ عربي UTF-8 وبصمة سلامة متحقق منها.",
             en: "Arabic UTF-8 storage with verified integrity fingerprint.",
           },
-          expectedOutput: "bytes:",
+          expectedOutput: `bytes: 76
+fingerprint: 87cab39105ef4e22 ...
+verify: True`,
         },
         callout: {
           kind: "warning",
@@ -735,11 +753,11 @@ export const csFoundationsUnit3Part2Lessons: CourseLesson[] = [
       },
       {
         title: {
-          ar: "تمرين: تقييم روبرك وخطة تحسين (Exercise: rubric scoring and improvement plan)",
+          ar: "تمرين: تقييم سلّم التقييم وخطة تحسين (Exercise: rubric scoring and improvement plan)",
           en: "Exercise: rubric scoring and improvement plan",
         },
         prompt: {
-          ar: "قيم مشروعك بروبرك 100 بصدق لكل معيار ودليل، واختر أضعف معيار وخطة تحسين واحدة قابلة قياس.",
+          ar: "قيم مشروعك بسلّم التقييم 100 بصدق لكل معيار ودليل، واختر أضعف معيار وخطة تحسين واحدة قابلة قياس.",
           en: "Score your project by 100-point rubric honestly per criterion with evidence; choose weakest criterion and one measurable improvement plan.",
         },
         requirements: {
@@ -760,7 +778,7 @@ export const csFoundationsUnit3Part2Lessons: CourseLesson[] = [
           language: "python",
           code: 'rubric = {"representation_logic": 18, "algorithm_structure": 17,\n          "cpu_memory": 16, "storage_security_docs": 34}\nprint("total:", sum(rubric.values()), "/ 100")\nprint("weakest:", min(rubric, key=rubric.get))',
           explanation: {
-            ar: "روبرك بأدلة يحول انطباعا لخطة.",
+            ar: "سلّم التقييم بأدلة يحول انطباعا لخطة.",
             en: "Evidence rubric turns impression into plan.",
           },
         },
@@ -770,7 +788,7 @@ export const csFoundationsUnit3Part2Lessons: CourseLesson[] = [
       "نظام مصغر كامل طبقات إثبات فهم متصل.",
       "تصميم مكتوب ونطاق صغير ودمج تدريجي واختبار حدود.",
       "أمن وخصوصية وإتاحة من تصميم لا زينة ختامية.",
-      "روبرك 100 يقيس أدلة وقياسات لا شيفرة فقط.",
+      "سلّم التقييم 100 يقيس أدلة وقياسات لا شيفرة فقط.",
       "حدود صادقة وخطوة تالية علامة مهندس ناضج.",
     ],
     takeawaysEn: [
@@ -789,9 +807,9 @@ export const csFoundationsUnit3Part2Lessons: CourseLesson[] = [
         },
       },
       {
-        term: "روبرك (Rubric)",
+        term: "سلّم التقييم (Rubric)",
         definition: {
-          ar: "روبرك: معايير تقييم بنقاط وأدلة.",
+          ar: "سلّم التقييم: معايير تقييم بنقاط وأدلة.",
           en: "Scoring criteria with points and evidence.",
         },
       },
@@ -973,7 +991,11 @@ export const csFoundationsUnit3Part2Lessons: CourseLesson[] = [
             ar: "خريطة تخصصات من أساس كورس واحد.",
             en: "Specialization map from one course foundation.",
           },
-          expectedOutput: "algorithms/math -> depth and problem solving",
+          expectedOutput: `algorithms/math -> depth and problem solving
+systems/networks/security -> infrastructure and defense
+data/AI -> analysis and models
+cloud/DevOps -> operate and scale
+software engineering -> team products and quality`,
         },
         table: {
           title: {
@@ -1070,7 +1092,9 @@ export const csFoundationsUnit3Part2Lessons: CourseLesson[] = [
             ar: "خطة 90 يوما بمراحل ومخرجات واضحة.",
             en: "90-day plan with clear phases and outputs.",
           },
-          expectedOutput: "days 1-30 : specialized course + small project",
+          expectedOutput: `days 1-30 : specialized course + small project
+days 31-60 : deeper project + skill practice
+days 61-90 : portfolio + review + next step`,
         },
         callout: {
           kind: "note",
@@ -1107,7 +1131,10 @@ export const csFoundationsUnit3Part2Lessons: CourseLesson[] = [
             ar: "عناصر معرض أعمال يثبت مهارة فعلية.",
             en: "Portfolio elements proving real skill.",
           },
-          expectedOutput: "portfolio: working project link",
+          expectedOutput: `portfolio: working project link
+portfolio: problem and decisions
+portfolio: tests and measurements
+portfolio: limits and next step`,
         },
         callout: {
           kind: "warning",

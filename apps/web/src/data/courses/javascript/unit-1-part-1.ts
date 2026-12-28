@@ -36,6 +36,42 @@ export const jsUnit1Part1: CourseLesson[] = [
     explanationEn: [],
     sections: [
       {
+        "title": {
+          "ar": "ابدأ عمليًا أولًا: شغّل أول سطر قبل أي نظرية",
+          "en": "Start hands-on: run your first line before any theory"
+        },
+        "paragraphs": {
+          "ar": [
+            "قبل الغوص في كيفية عمل المحرك من الداخل، حقّق أول نجاح بيدك: افتح أي متصفح واضغط F12 ثم تبويب Console واكتب السطر الأول أدناه، أو ثبّت Node.js من nodejs.org (إصدار LTS) وشغّل الملف من الطرفية. الطريقتان تنفّذان JavaScript نفسها؛ المتصفح لصفحات الويب، وNode للملفات والخوادم.",
+            "أنشئ ملفًا اسمه hello.js وضع فيه الشيفرة أدناه ثم شغّله بأمر node hello.js. إذا رأيت المخرجات كما هي مكتوبة حرفيًا فقد نجحت بيئتك، وبقية الدرس خريطة طريق تقرأها وأنت تعرف أن يدك تستطيع التنفيذ."
+          ],
+          "en": [
+            "Before diving into how the engine works inside, score a first hands-on win: open any browser, press F12, choose the Console tab, and type the first line below—or install Node.js (the LTS release) from nodejs.org and run the file from your terminal. Both run the same JavaScript; the browser for web pages, Node for files and servers.",
+            "Create a file named hello.js with the code below and run it with node hello.js. If you see the output exactly as written, your environment works, and the rest of this lesson is a road map you read knowing your hands can already execute."
+          ]
+        },
+        "code": {
+          "language": "javascript",
+          "snippet": "// أول سطر JavaScript في حياتك: اطبع رسالة\nconsole.log(\"أهلًا من JavaScript\");\n\n// المتغيرات تخزن قيمًا، وconst تعني: لن يتغير هذا الربط\nconst name = \"سارة\";\nconst lessonsDone = 3;\nconsole.log(`${name} أكملت ${lessonsDone} دروس`);",
+          "explanation": {
+            "ar": "سطرا طباعة فقط: الأول رسالة ثابتة، والثاني يدمج متغيرين داخل نص بقالب حرفي (Template Literal) بين علامتين مائلتين.",
+            "en": "Just two print lines: a fixed message, then two variables interpolated into a template literal between backticks."
+          },
+          "expectedOutput": "أهلًا من JavaScript\nسارة أكملت 3 دروس"
+        },
+        "callout": {
+          "kind": "tip",
+          "title": {
+            "ar": "نصيحة: أول نجاح قبل الخريطة",
+            "en": "Tip: first success before the map"
+          },
+          "body": {
+            "ar": "لا تحفظ شيئًا الآن. غيّر الاسم والرقم وشغّل مجددًا؛ التعديل والتشغيل ورؤية النتيجة هي حلقة التعلم كلها.",
+            "en": "Memorize nothing yet. Change the name and number and run again; edit, run, see the result—that loop is the whole of learning."
+          }
+        }
+      },
+      {
         title: {
           ar: "كيف يشغّل المحرّك شيفرتك: من النص إلى التنفيذ",
           en: "How an engine runs your code: from text to execution",
@@ -723,6 +759,19 @@ console.log([] + {}, [] + []); // "[object Object]" ""`,
 for (const v of samples) {
   console.log(typeof v, String(v).padEnd(9), Boolean(v));
 }`,
+          expectedOutput: `number 0         false
+number 0         false
+bigint 0         false
+number NaN       false
+string           false
+object null      false
+undefined undefined false
+string 0         true
+string false     true
+object           true
+object [object Object] true
+number -1        true
+number Infinity  true`,
           explanation: {
             ar: "طباعة `Boolean(v)` لكل قيمة تؤكد أن `'0'` و`[]` و`{}` truthy.",
             en: "Printing `Boolean(v)` for each value confirms `'0'`, `[]` and `{}` are truthy.",

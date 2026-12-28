@@ -765,7 +765,7 @@ int main() {
         },
         code: {
           language: "cpp",
-          snippet: `#include <expected>
+          snippet: `#include <expected>  // C++23: build with -std=c++23 (not c++20)
 #include <iostream>
 #include <optional>
 #include <string>
@@ -1089,7 +1089,7 @@ int main() {
         },
         solution: {
           language: "cpp",
-          code: `#include <expected>
+          code: `#include <expected>  // C++23: build with -std=c++23 (not c++20)
 #include <iostream>
 #include <optional>
 #include <string>
@@ -1372,7 +1372,7 @@ console.log("rule: rare+distant=exception, expected=value in signature");`,
         },
         code: {
           language: "cpp",
-          snippet: `#include <expected>
+          snippet: `#include <expected>  // C++23: build with -std=c++23 (not c++20)
 #include <iostream>
 #include <sstream>
 #include <string>
@@ -1477,7 +1477,8 @@ int main() {
             ar: "قالب عدّ مقيد بمستخرج مفتاح يخدم أي حقل، وفرز صارم بمفتاح حاسم، وتصفية عرض كسولة للطباعة الفورية.",
             en: "A key-extractor-constrained counting template serving any field, strict sorting with a decisive key, and lazy view filtering for immediate printing.",
           },
-          expectedOutput: "ERROR:2 INFO:2 \napi:timeout db:timeout ",
+          expectedOutput: `ERROR:2 INFO:2 
+api:timeout db:timeout `,
         },
         table: {
           title: {
@@ -1698,7 +1699,7 @@ int main() {
           language: "cpp",
           code: `// log-analyzer: stage-accepted skeleton of the full project.
 // Build: g++ -std=c++23 -Wall -Wextra -O2 main.cpp -o log-analyzer
-#include <expected>
+#include <expected>  // C++23: build with -std=c++23 (not c++20)
 #include <fstream>
 #include <iostream>
 #include <string>

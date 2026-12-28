@@ -73,7 +73,15 @@ export const csFoundationsUnit2Part2Lessons: CourseLesson[] = [
             ar: "شجرة تعبير Python تكشف أولوية ضرب.",
             en: "Python expression tree reveals multiplication precedence.",
           },
-          expectedOutput: "Expression(",
+          expectedOutput: `Expression(
+ body=BinOp(
+  left=Constant(value=2),
+  op=Add(),
+  right=BinOp(
+   left=Constant(value=3),
+   op=Mult(),
+   right=Constant(value=4))))
+value: 14`,
         },
         table: {
           title: {
@@ -162,7 +170,9 @@ export const csFoundationsUnit2Part2Lessons: CourseLesson[] = [
             ar: "بايت كود Python وتحسين ثوابت ظاهران.",
             en: "Python bytecode and constant optimization visible.",
           },
-          expectedOutput: "x = 24",
+          expectedOutput: `x = 24
+  5           0 RESUME                   0
+              2 RETURN_CONST             1 (14)`,
         },
         callout: {
           kind: "tip",
@@ -199,7 +209,8 @@ export const csFoundationsUnit2Part2Lessons: CourseLesson[] = [
             ar: "خطأ تشغيل يمسك ويشخص بسببه.",
             en: "Runtime error caught and diagnosed by cause.",
           },
-          expectedOutput: "caught: ZeroDivisionError - division by zero",
+          expectedOutput: `caught: ZeroDivisionError - division by zero
+fix the cause: check b != 0 before dividing`,
         },
         callout: {
           kind: "warning",
@@ -515,7 +526,11 @@ export const csFoundationsUnit2Part2Lessons: CourseLesson[] = [
             ar: "تقسيم رسالة حزما مرقمة وإعادة تجميع.",
             en: "Splitting a message into numbered packets and reassembling.",
           },
-          expectedOutput: "packet 0 'hell'",
+          expectedOutput: `packet 0 'hell'
+packet 4 'o in'
+packet 8 'tern'
+packet 12 'et'
+reassembled: hello internet`,
         },
         table: {
           title: {
@@ -645,7 +660,10 @@ export const csFoundationsUnit2Part2Lessons: CourseLesson[] = [
             ar: "طلب ورد HTTP وحالات شائعة.",
             en: "HTTP request, response, and common statuses.",
           },
-          expectedOutput: "GET /courses/cs -> 200",
+          expectedOutput: `GET /courses/cs -> 200
+200 OK
+404 Not Found
+500 Server Error`,
         },
         callout: {
           kind: "warning",
@@ -957,7 +975,9 @@ export const csFoundationsUnit2Part2Lessons: CourseLesson[] = [
             ar: "تجزئة بصمة أحادية لا تعكس لكلمة مرور.",
             en: "Hashing one-way fingerprint, irreversible to password.",
           },
-          expectedOutput: "hash:",
+          expectedOutput: `hash: c4bbcb1fbec99d65bf59d85c8cb62ee2 ...
+same input same hash: True
+hash cannot be reversed to password`,
         },
         table: {
           title: {
@@ -1050,7 +1070,8 @@ export const csFoundationsUnit2Part2Lessons: CourseLesson[] = [
             ar: "تدقيق حسابات: كلمة فريدة وMFA يخفضان خطرا.",
             en: "Account audit: unique password and MFA lower risk.",
           },
-          expectedOutput: "email -> LOW",
+          expectedOutput: `email -> LOW
+old forum -> HIGH: fix now`,
         },
         callout: {
           kind: "tip",
@@ -1087,7 +1108,8 @@ export const csFoundationsUnit2Part2Lessons: CourseLesson[] = [
             ar: "نسخ 3-2-1 مختبر استعادة يهزم فدية.",
             en: "Tested 3-2-1 backup defeats ransomware.",
           },
-          expectedOutput: "3-2-1 backup:",
+          expectedOutput: `3-2-1 backup: {'copies': 3, 'media': 2, 'offsite': 1, 'tested_restore': True}
+untested backup is a hope, not a backup`,
         },
         callout: {
           kind: "note",

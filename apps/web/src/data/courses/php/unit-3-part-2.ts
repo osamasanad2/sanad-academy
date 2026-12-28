@@ -917,11 +917,11 @@ export const phpUnit3Part2Lessons: CourseLesson[] = [
   {
     slug: "php-capstone-project",
     titleAr:
-      "المشروع الختامي: تطبيق `PHP` إنتاجي بمعايير قبول وروبرك 100 وشهادة",
+      "المشروع الختامي: تطبيق `PHP` إنتاجي بمعايير قبول وسلّم التقييم 100 وشهادة",
     titleEn:
       "Capstone project: a production PHP application with acceptance criteria, a 100-point rubric, and certificate",
     summaryAr:
-      "مشروع ختامي يجمع كورس `PHP` كاملًا في منتج إنتاجي قابل عرض ونشر: تطبيق ويب أو `API` بمجال حقيقي، وأنواع صارمة و`OOP` وحقن، و`Composer` ومعايير، وبيانات `PDO` آمنة، ومصادقة وأمان شامل، واختبارات وتحليل ثابت، وأداء مقاس وطوابير، ونشر `FPM`/`Docker` ومراقبة. روبرك 100 نقطة ومعايير قبول وبوابات وحدات 60% طريق شهادة ومعرض أعمال مهني.",
+      "مشروع ختامي يجمع كورس `PHP` كاملًا في منتج إنتاجي قابل عرض ونشر: تطبيق ويب أو `API` بمجال حقيقي، وأنواع صارمة و`OOP` وحقن، و`Composer` ومعايير، وبيانات `PDO` آمنة، ومصادقة وأمان شامل، واختبارات وتحليل ثابت، وأداء مقاس وطوابير، ونشر `FPM`/`Docker` ومراقبة. سلّم التقييم 100 نقطة ومعايير قبول وبوابات وحدات 60% طريق شهادة ومعرض أعمال مهني.",
     summaryEn:
       "A capstone gathering the whole PHP course into a presentable, deployable production product: a web app or API in a real domain, strict types, OOP and injection, Composer and standards, safe PDO data, authentication and comprehensive security, tests and static analysis, measured performance and queues, and FPM/Docker deployment with monitoring. A 100-point rubric, acceptance criteria, and 60% unit gates are the path to the certificate and a professional portfolio.",
     duration: "70 دقيقة",
@@ -941,7 +941,7 @@ export const phpUnit3Part2Lessons: CourseLesson[] = [
       "بناء تطبيق إنتاجي بطبقات وأمان واختبارات وتحليل كاملة.",
       "قياس أداء وطوابير ونشر ومراقبة ببيئة حقيقية أو محاكاة صادقة.",
       "توثيق معمارية وقرارات وتشغيل لمراجع مهني.",
-      "تقييم ذاتي بروبرك 100 وبوابات وشهادة ومعرض أعمال.",
+      "تقييم ذاتي بسلّم التقييم 100 وبوابات وشهادة ومعرض أعمال.",
     ],
     objectivesEn: [
       "Choose a product, scope, and measurable acceptance criteria before code.",
@@ -954,7 +954,7 @@ export const phpUnit3Part2Lessons: CourseLesson[] = [
       "اختر منتجًا يثبت كفاءة لا قائمة مزايا: حجز مواعيد أو متجر صغير أو إدارة مهام فرق أو منصة محتوى متخصصة، بنطاق يكمل بجودة في أسابيع. معايير قبول قبل كود: مستخدمون وأدوار وعمليات أساسية وأمان وأداء ونشر، كلها قابلة قياس وفحص. نطاق ضيق مكتمل إنتاجيًا يتفوق واسعًا نصف مكسور في مراجعة مهنية وتوظيف.",
       "بنية تجمع الكورس: أنواع صارمة وكائنات قيمة وتعدادات، و`Composer` ومعايير `PSR` وإطار مبرر اختيار أو بلا إطار واعٍ، وتوجيه ووسطاء ومتحكمات رفيعة وخدمات مجال ومستودعات `PDO` مهيأة ومعاملات، ومصادقة جلسات أو رموز وملكية و`CSRF` و`XSS` وحقن دفاع بعمق. كل قرار موثق بسبب وبديل مرفوض، لا تجميع تقنيات استعراضية.",
       "جودة وإنتاج: اختبارات وحدة وتكامل حدود وأمان، وتحليل ثابت مستوى معلن، وأداء مقاس `OPcache` وكاش وبلا `N+1`، وطابور عمل بطيء وجدولة، ونشر `Nginx`/`FPM` أو `Docker` ببيئات وأسرار وتراجع ومراقبة ونسخ مختبر. `CI` بوابات خضراء قبل دمج ونشر، وتوثيق تشغيل يمكّن غيرك من بناء ونشر واستعادة.",
-      "روبرك 100: صحة ووظائف 25، وأمان 20، وتصميم وطبقات 15، واختبار وتحليل 15، وأداء وطوابير 10، ونشر ومراقبة 10، وتوثيق وعرض 5. بوابات وحدات 60% ومشروع بمستوى روبرك معلن طريق شهادة. عرض معرض أعمال: مشكلة ومنتج حي أو فيديو ومعمارية وقرارات أمان وأداء مقاس ودروس مستفادة، بصدق حدود وما تالي.",
+      "سلّم التقييم 100: صحة ووظائف 25، وأمان 20، وتصميم وطبقات 15، واختبار وتحليل 15، وأداء وطوابير 10، ونشر ومراقبة 10، وتوثيق وعرض 5. بوابات وحدات 60% ومشروع بمستوى سلّم التقييم معلن طريق شهادة. عرض معرض أعمال: مشكلة ومنتج حي أو فيديو ومعمارية وقرارات أمان وأداء مقاس ودروس مستفادة، بصدق حدود وما تالي.",
     ],
     explanationEn: [
       "Choose a product proving competence, not a feature list: appointment booking, a small store, team task management, or a specialized content platform, scoped to complete with quality in weeks. Acceptance criteria before code: users, roles, core operations, security, performance, and deployment, all measurable and checkable. A narrow scope completed production-grade beats a broad half-broken one in professional and hiring review.",
@@ -991,7 +991,7 @@ export const phpUnit3Part2Lessons: CourseLesson[] = [
         },
         table: {
           title: {
-            ar: "روبرك المشروع الختامي 100 نقطة",
+            ar: "سلّم التقييم المشروع الختامي 100 نقطة",
             en: "Capstone rubric: 100 points",
           },
           headers: {
@@ -1115,7 +1115,7 @@ export const phpUnit3Part2Lessons: CourseLesson[] = [
         paragraphs: {
           ar: [
             "عرض نهائي: مشكلة ومنتج ومعمارية وأمان وأداء مقاس ونشر ودروس وحدود وتالٍ. صدق حدود يبني ثقة أكثر من ادعاء كمال.",
-            "بوابات وحدات وروبرك مشروع طريق شهادة؛ معرض أعمال يربط كودًا ومنتجًا وتوثيقًا قابل فحص مراجع.",
+            "بوابات وحدات وسلّم التقييم مشروع طريق شهادة؛ معرض أعمال يربط كودًا ومنتجًا وتوثيقًا قابل فحص مراجع.",
           ],
           en: [
             "Final presentation: problem, product, architecture, security, measured performance, deployment, lessons, limits, and next steps. Honest limits build more trust than claimed perfection.",
@@ -1127,7 +1127,7 @@ export const phpUnit3Part2Lessons: CourseLesson[] = [
           snippet:
             "<?php\ndeclare(strict_types=1);\n\n$rubric = [\n    'Correctness and function' => 25,\n    'Security' => 20,\n    'Design and layers' => 15,\n    'Testing and analysis' => 15,\n    'Performance and queues' => 10,\n    'Deployment, monitoring, docs' => 15,\n];\n\n$total = array_sum($rubric);\nforeach ($rubric as $item => $points) {\n    printf(\"%-34s %d%s\", $item, $points, PHP_EOL);\n}\necho \"Rubric total: {$total} points\", PHP_EOL;\necho 'Certificate path: unit gates >= 60% + capstone at declared rubric level.', PHP_EOL;",
           explanation: {
-            ar: "روبرك متوازن يجعل قبولًا شفافًا وقابل قياس.",
+            ar: "سلّم التقييم متوازن يجعل قبولًا شفافًا وقابل قياس.",
             en: "A balanced rubric making acceptance transparent and measurable.",
           },
           expectedOutput:
@@ -1210,11 +1210,11 @@ export const phpUnit3Part2Lessons: CourseLesson[] = [
       },
       {
         title: {
-          ar: "تمرين: تقييم ذاتي بروبرك",
+          ar: "تمرين: تقييم ذاتي بسلّم التقييم",
           en: "Exercise: rubric self-assessment",
         },
         prompt: {
-          ar: "قيّم مشروعًا افتراضيًا ببنود روبرك ودرجات مبررة بدليل، واحسب مجموعًا وحكم قبول.",
+          ar: "قيّم مشروعًا افتراضيًا ببنود سلّم التقييم ودرجات مبررة بدليل، واحسب مجموعًا وحكم قبول.",
           en: "Assess a hypothetical project by rubric items with evidence-justified scores; compute total and acceptance verdict.",
         },
         requirements: {
@@ -1239,7 +1239,7 @@ export const phpUnit3Part2Lessons: CourseLesson[] = [
       "منتج ضيق مكتمل إنتاجيًا بمعايير قبول قبل كود.",
       "معمارية تجمع أنواعًا وأمانًا وبيانات وطوابير ونشرًا.",
       "اختبار وتحليل وأداء مقاس أدلة لا ادعاءات.",
-      "روبرك 100 وبوابات 60% طريق شهادة ومعرض.",
+      "سلّم التقييم 100 وبوابات 60% طريق شهادة ومعرض.",
       "عرض صادق حدود ودروس وتالٍ يبني ثقة مهنية.",
     ],
     takeawaysEn: [
@@ -1281,7 +1281,7 @@ export const phpUnit3Part2Lessons: CourseLesson[] = [
       {
         term: "Certificate",
         definition: {
-          ar: "شهادة إتمام ببوابات وحدات ومشروع بمستوى روبرك معلن.",
+          ar: "شهادة إتمام ببوابات وحدات ومشروع بمستوى سلّم التقييم معلن.",
           en: "Completion certificate via unit gates and a capstone at a declared rubric level.",
         },
       },
@@ -1357,7 +1357,7 @@ export const phpUnit3Part2Lessons: CourseLesson[] = [
       },
       {
         questionAr:
-          "طالب بوابات وحداته فوق 60% ومشروعه بروبرك مقبول موثق. النتيجة؟",
+          "طالب بوابات وحداته فوق 60% ومشروعه بسلّم التقييم مقبول موثق. النتيجة؟",
         questionEn:
           "A student's unit gates exceed 60% and capstone meets the documented rubric. The outcome?",
         optionsAr: [

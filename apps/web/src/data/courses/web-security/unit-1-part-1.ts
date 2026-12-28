@@ -170,7 +170,9 @@ export const webSecurityUnit1Part1Lessons: CourseLesson[] = [
             ar: "ترتيب التهديدات يقرر أي ضابط يُبنى أولًا.",
             en: "Ranking threats decides which control is built first.",
           },
-          expectedOutput: "reset token never expires              risk=15",
+          expectedOutput: `reset token never expires              risk=15
+response reveals account exists        risk=12
+no rate limit on reset requests        risk=8`,
         },
         callout: {
           kind: "tip",
@@ -208,7 +210,9 @@ export const webSecurityUnit1Part1Lessons: CourseLesson[] = [
             en: "Each threat maps to preventive, containing, and detective controls.",
           },
           expectedOutput:
-            "injection -> parameterized queries + least-privilege DB user + error logging",
+            `injection -> parameterized queries + least-privilege DB user + error logging
+account takeover -> MFA + rate limiting + login alerts
+data leak -> authorization per object + encryption at rest + audit log`,
         },
         callout: {
           kind: "warning",
@@ -538,7 +542,11 @@ export const webSecurityUnit1Part1Lessons: CourseLesson[] = [
             en: "A checklist with evidence, not impressions.",
           },
           expectedOutput:
-            "[ ] A01 broken access      evidence: object-level authz tests pass",
+            `[ ] A01 broken access      evidence: object-level authz tests pass
+[ ] A03 injection          evidence: parameterized queries everywhere
+[ ] A05 misconfig          evidence: headers + no defaults + no verbose errors
+[ ] A07 auth failures      evidence: rate limit + MFA + session expiry
+[ ] A10 SSRF               evidence: outbound allowlist enforced`,
         },
         table: {
           title: {

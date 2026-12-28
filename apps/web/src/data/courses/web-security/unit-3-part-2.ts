@@ -931,11 +931,11 @@ export const webSecurityUnit3Part2Lessons: CourseLesson[] = [
   {
     slug: "web-security-capstone-audit",
     titleAr:
-      "المشروع الختامي (Capstone Security Audit): تدقيق وتحصين تطبيق ويب كامل بروبرك 100 نقطة",
+      "المشروع الختامي (Capstone Security Audit): تدقيق وتحصين تطبيق ويب كامل بسلّم التقييم 100 نقطة",
     titleEn:
       "Capstone: auditing and hardening a complete web application with a 100-point rubric",
     summaryAr:
-      "مشروع ختامي يجمع الكورس كله: تطبيق ويب حقيقي النمط أو مختبرك تختاره، نموذج تهديدات وخريطة OWASP، تدقيق مصادقة وتفويض وحقن وXSS وCSRF وترويسات وSSRF ورفع وأسرار وAPI وتبعيات، خطة إصلاح مرتبة بأثر، اختبارات رجوع وبلاي بوك استجابة، وتقرير تنفيذي بروبرك 100 نقطة وشهادة إتمام وخطة تعلم تالية نحو مختبرات أخلاقية وSOC وتشفير وسحابة.",
+      "مشروع ختامي يجمع الكورس كله: تطبيق ويب حقيقي النمط أو مختبرك تختاره، نموذج تهديدات وخريطة OWASP، تدقيق مصادقة وتفويض وحقن وXSS وCSRF وترويسات وSSRF ورفع وأسرار وAPI وتبعيات، خطة إصلاح مرتبة بأثر، اختبارات رجوع وبلاي بوك استجابة، وتقرير تنفيذي بسلّم التقييم 100 نقطة وشهادة إتمام وخطة تعلم تالية نحو مختبرات أخلاقية وSOC وتشفير وسحابة.",
     summaryEn:
       "A capstone combining the whole course: a realistic-pattern web app or your lab of choice, threat model and OWASP map, audit of authentication, authorization, injection, XSS, CSRF, headers, SSRF, upload, secrets, API, and dependencies, an impact-ordered remediation plan, regression tests and a response playbook, and an executive report with a 100-point rubric, completion certificate, and next learning plan toward ethical labs, SOC, cryptography, and cloud.",
     duration: "90 دقيقة",
@@ -955,7 +955,7 @@ export const webSecurityUnit3Part2Lessons: CourseLesson[] = [
       "بناء نموذج تهديدات وخريطة OWASP لتطبيق ختامي محدد النطاق.",
       "تدقيق منهجي بقائمة ASVS الروح عبر عائلات الكورس كلها.",
       "ترتيب إصلاحات بأثر واستغلال وكلفة مع اختبارات رجوع لكل إصلاح.",
-      "كتابة تقرير تنفيذي وتقني بأدلة وروبرك 100 نقطة صادق.",
+      "كتابة تقرير تنفيذي وتقني بأدلة وسلّم التقييم 100 نقطة صادق.",
       "رسم خطة تعلم ومهنة تالية بمختبرات وشهادات ومعرض أعمال.",
     ],
     objectivesEn: [
@@ -968,7 +968,7 @@ export const webSecurityUnit3Part2Lessons: CourseLesson[] = [
     explanationAr: [
       "نطاق ختامي واضح قبل تدقيق: تطبيق واحد بميزات معدودة — حسابات وملفات وطلبات ورفع وAPI وإدارة مثلًا — في مختبر أو نسخة اختبار ببيانات افتراضية وحسابات أدوار مختلفة. نموذج تهديدات بصفحة: أصول وحدود ثقة وأسطح دخول وحالات إساءة، وخريطة OWASP تربط كل عائلة بمسارات تطبيقك وضوابط متوقعة. تدقيق بلا نطاق وخريطة جولة انطباعات لا عمل مهندس.",
       "تدقيق منهجي بعائلات: مصادقة وجلسات واستعادة، تفويض كائن ووظيفة بحسابين، حقن وXSS وCSRF بأشكال مختبرية آمنة ومراجعة كود، كوكيز وCORS وترويسات وCSP وTLS، SSRF وجهات صادرة، رفع ومسارات وتنزيل، أسرار وتشفير وسجلات، API وGraphQL وحدود، تبعيات وإعدادات وسلسلة إمداد، منطق أعمال وسباقات وحدود معدل. كل نتيجة بدليل قابل إعادة إنتاج آمن وخطورة وأثر وإصلاح مقترح.",
-      "إصلاح مرتب بأثر واستغلال وكلفة: كسر تفويض وحقن ومصادقة ضعيفة أولًا، ترويسات وإعدادات رخيصة سريعة بالتوازي، إعادة تصميم منطق أعمال مخططة باختبارات. كل إصلاح باختبار رجوع يفشل قبل وينجح بعد، وإعادة تدقيق مسارات متأثرة، وبلاي بوك استجابة وتنبيهات حاسمة لما قد يحدث رغم إصلاح. روبرك 100 نقطة صادق بفجوات معلنة وخطة تحسين أفضل من كمال مزيف.",
+      "إصلاح مرتب بأثر واستغلال وكلفة: كسر تفويض وحقن ومصادقة ضعيفة أولًا، ترويسات وإعدادات رخيصة سريعة بالتوازي، إعادة تصميم منطق أعمال مخططة باختبارات. كل إصلاح باختبار رجوع يفشل قبل وينجح بعد، وإعادة تدقيق مسارات متأثرة، وبلاي بوك استجابة وتنبيهات حاسمة لما قد يحدث رغم إصلاح. سلّم التقييم 100 نقطة صادق بفجوات معلنة وخطة تحسين أفضل من كمال مزيف.",
       "تقرير ختامي بطبقتين: تنفيذي بصفحة — نطاق وخطر كلي وأهم نتائج وخطة ومواعيد — وتقني بأدلة وخطوات آمنة وإصلاحات واختبارات. معرض أعمالك يضم نموذج تهديدات ودفتر مختبر وتقريرًا منقّى بلا أسرار واختبارات ضوابط، وخطة تالية نحو مختبرات أمن أخلاقي أعمق وSOC واستجابة وتشفير وسحابة بحسب دور مستهدف، وممارسة أسبوعية موثقة لا مشاهدة سلبية.",
     ],
     explanationEn: [
@@ -986,7 +986,7 @@ export const webSecurityUnit3Part2Lessons: CourseLesson[] = [
         paragraphs: {
           ar: [
             "وثيقة نطاق: تطبيق وبيئة وحسابات أدوار وبيانات افتراضية ومسارات داخل وخارج نطاق وأوقات وقواعد اشتباك. نموذج تهديدات يرتب أسطحًا بأصول وحالات إساءة، وخريطة عائلات OWASP لمسارات وضوابط متوقعة واختبارات مخططة لكل عائلة.",
-            "معايير نجاح معلنة قبل تدقيق بروبرك وحدود زمن، حتى لا يتحول مشروع مفتوحًا بلا نهاية أو انطباعًا بلا قياس.",
+            "معايير نجاح معلنة قبل تدقيق بسلّم التقييم وحدود زمن، حتى لا يتحول مشروع مفتوحًا بلا نهاية أو انطباعًا بلا قياس.",
           ],
           en: [
             "A scope document: app, environment, role accounts, fictional data, in- and out-of-scope paths, times, and rules of engagement. A threat model ordering surfaces by assets and abuse cases, and an OWASP-family map to paths, expected controls, and planned tests per family.",
@@ -1005,7 +1005,7 @@ export const webSecurityUnit3Part2Lessons: CourseLesson[] = [
         },
         table: {
           title: {
-            ar: "قرار: بند روبرك ونقاطه ودليل إنجازه",
+            ar: "قرار: بند سلّم التقييم ونقاطه ودليل إنجازه",
             en: "Decision: rubric item, points, and completion evidence",
           },
           headers: {
@@ -1078,7 +1078,7 @@ export const webSecurityUnit3Part2Lessons: CourseLesson[] = [
         callout: {
           kind: "note",
           title: {
-            ar: "ملاحظة: روبرك 100 نقطة يقيم عملًا لا ادعاء كمال",
+            ar: "ملاحظة: سلّم التقييم 100 نقطة يقيم عملًا لا ادعاء كمال",
             en: "Note: the 100-point rubric grades work, not perfection claims",
           },
           body: {
@@ -1131,7 +1131,7 @@ export const webSecurityUnit3Part2Lessons: CourseLesson[] = [
         },
         paragraphs: {
           ar: [
-            "تقرير تنفيذي بصفحة لغير تقني: ماذا دققنا، أخطر ما وجدنا بلغة أثر، ما أصلح وما تبقى بمواعيد ومالكين، وخطر متبقٍّ مقبول بوعي. ملحق تقني بأدلة وإصلاحات واختبارات وروبرك صادق وفجوات معلنة.",
+            "تقرير تنفيذي بصفحة لغير تقني: ماذا دققنا، أخطر ما وجدنا بلغة أثر، ما أصلح وما تبقى بمواعيد ومالكين، وخطر متبقٍّ مقبول بوعي. ملحق تقني بأدلة وإصلاحات واختبارات وسلّم التقييم صادق وفجوات معلنة.",
             "خطة تالية بحسب دور: مطور آمن يعمق تصميمًا واختبارًا، مختبر أخلاقي يتجه مختبرات مصرحة وشهادات، مدافع عمليات يتجه SOC واستجابة، وكلها بممارسة أسبوعية موثقة ومعرض أعمال منقّى. شهادة إتمام الكورس بداية ممارسة لا نهايتها.",
           ],
           en: [
@@ -1144,7 +1144,7 @@ export const webSecurityUnit3Part2Lessons: CourseLesson[] = [
           snippet:
             "cat > capstone-report-outline.txt <<'EOF'\nExecutive: scope, overall risk, top findings, fix plan + dates\nTechnical: evidence, severity rationale, remediation, regression tests\nRubric: model15 identity/authz20 injection/browser20 server/data15\n        api/logic/deps15 testing/response/report15 = 100\nNext: weekly lab notebook, target-role course, portfolio sanitized\nEOF\ncat capstone-report-outline.txt",
           explanation: {
-            ar: "تقرير طبقتين وروبرك وخطة تالية في هيكل واحد.",
+            ar: "تقرير طبقتين وسلّم التقييم وخطة تالية في هيكل واحد.",
             en: "Two-layer report, rubric, and next plan in one structure.",
           },
           expectedOutput: "rubric total 100",
@@ -1166,7 +1166,7 @@ export const webSecurityUnit3Part2Lessons: CourseLesson[] = [
       {
         kind: "warning",
         title: {
-          ar: "خطأ: تدقيق انطباعي بلا نطاق وخريطة وروبرك",
+          ar: "خطأ: تدقيق انطباعي بلا نطاق وخريطة وسلّم التقييم",
           en: "Mistake: impressionistic auditing without scope, map, and rubric",
         },
         body: {
@@ -1200,18 +1200,18 @@ export const webSecurityUnit3Part2Lessons: CourseLesson[] = [
     exercises: [
       {
         title: {
-          ar: "تمرين: تدقيق ختامي كامل بتقرير وروبرك",
+          ar: "تمرين: تدقيق ختامي كامل بتقرير وسلّم التقييم",
           en: "Exercise: complete capstone audit with report and rubric",
         },
         prompt: {
-          ar: "نفذ تدقيق تطبيق مختبرك بنطاق ونموذج وخريطة وعائلات كاملة وإصلاحات مرتبة واختبارات رجوع وتقرير طبقتين وروبرك صادق.",
+          ar: "نفذ تدقيق تطبيق مختبرك بنطاق ونموذج وخريطة وعائلات كاملة وإصلاحات مرتبة واختبارات رجوع وتقرير طبقتين وسلّم التقييم صادق.",
           en: "Audit your lab app with scope, model, map, full families, ordered remediations, regression tests, two-layer report, and honest rubric.",
         },
         requirements: {
           ar: [
             "نطاق وبيانات افتراضية وحسابات أدوار موثقة.",
             "نتائج بأدلة آمنة وخطورة وإصلاح واختبار لكل.",
-            "روبرك 100 نقطة بفجوات معلنة وخطة تحسين.",
+            "سلّم التقييم 100 نقطة بفجوات معلنة وخطة تحسين.",
           ],
           en: [
             "Documented scope, fictional data, and role accounts.",
@@ -1269,7 +1269,7 @@ export const webSecurityUnit3Part2Lessons: CourseLesson[] = [
       "تدقيق بنطاق ونموذج وخريطة عمل مهندس لا جولة انطباعات.",
       "نتائج بأدلة آمنة وخطورة سياقية وإصلاح واختبار رجوع.",
       "إصلاح مرتب بأثر واستغلال وكلفة وإعادة تدقيق متأثر.",
-      "روبرك صادق بفجوات معلنة أفضل من كمال مزيف.",
+      "سلّم التقييم صادق بفجوات معلنة أفضل من كمال مزيف.",
       "شهادة إتمام بداية ممارسة أسبوعية موثقة ومعرض أعمال.",
     ],
     takeawaysEn: [
@@ -1288,9 +1288,9 @@ export const webSecurityUnit3Part2Lessons: CourseLesson[] = [
         },
       },
       {
-        term: "روبرك التقييم (Rubric)",
+        term: "سلّم التقييم (Rubric)",
         definition: {
-          ar: "روبرك تقييم بنقاط ومعايير معلنة.",
+          ar: "سلّم التقييم تقييم بنقاط ومعايير معلنة.",
           en: "Scoring rubric with declared points and criteria.",
         },
       },
@@ -1327,7 +1327,7 @@ export const webSecurityUnit3Part2Lessons: CourseLesson[] = [
         optionsAr: [
           "سرعة زائدة فقط",
           "غياب شعار",
-          "عمل غير قابل قياس أو ترتيب إصلاح؛ نطاق وخريطة وروبرك أولًا",
+          "عمل غير قابل قياس أو ترتيب إصلاح؛ نطاق وخريطة وسلّم التقييم أولًا",
           "كثرة حسابات",
         ],
         optionsEn: [
@@ -1363,14 +1363,14 @@ export const webSecurityUnit3Part2Lessons: CourseLesson[] = [
         explanationEn: "Regression tests guard controls against silent return.",
       },
       {
-        questionAr: "روبرك ذاتي 100/100 بلا فجوات أو أدلة. الحكم المهني؟",
+        questionAr: "سلّم التقييم ذاتي 100/100 بلا فجوات أو أدلة. الحكم المهني؟",
         questionEn:
           "Self-rubric 100/100 with no gaps or evidence. Professional verdict?",
         optionsAr: [
           "تميز مؤكد",
           "يحتاج نقاطًا أكثر",
           "شهادة فورية",
-          "كمال مزيف؛ روبرك صادق بأدلة وفجوات وخطة تحسين",
+          "كمال مزيف؛ سلّم التقييم صادق بأدلة وفجوات وخطة تحسين",
         ],
         optionsEn: [
           "Confirmed excellence",

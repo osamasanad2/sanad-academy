@@ -860,6 +860,42 @@ export const cssUnit1Part1: CourseLesson[] = [
     explanationEn: [],
     sections: [
       {
+        "title": {
+          "ar": "أساس التجاوب أولًا: @media قبل التخطيطات الكبيرة",
+          "en": "Responsive basics first: @media before big layouts"
+        },
+        "paragraphs": {
+          "ar": [
+            "قبل Flexbox وGrid، امتلك أداة التجاوب الأصلية: قاعدة @media تطبّق تنسيقات مختلفة بحسب عرض الشاشة، فتقرأ الصفحة جيدًا على الهاتف والحاسوب معًا. ابدأ دائمًا بتنسيق الهاتف أولًا (Mobile First)، ثم أضف قواعد للشاشات الأوسع عند نقاط تحوّل (Breakpoints) تختارها حيث يبدأ التصميم بالانكسار، لا حيث تنتهي أسماء الأجهزة.",
+            "جرّب المثال أدناه ثم صغّر نافذة المتصفح وكبّرها ببطء: عند عرض 700 بكسل فأقل تصغر الحروف وتتكدس البطاقات، وفوقه تتسع. هذه القاعدة الواحدة هي أساس كل تصميم متجاوب، وما يأتي بعدها في الدرس يبني التخطيط داخل كل حجم."
+          ],
+          "en": [
+            "Before Flexbox and Grid, own the original responsive tool: an @media rule applies different styles by screen width, so the page reads well on phone and computer alike. Always start with the phone layout first (mobile first), then add rules for wider screens at breakpoints chosen where the design starts to break, not where device names end.",
+            "Try the example below, then slowly shrink and grow your browser window: at 700 pixels and below the text shrinks and cards stack; above it they spread out. This single rule is the foundation of all responsive design, and what follows in the lesson builds layout inside each size."
+          ]
+        },
+        "code": {
+          "language": "css",
+          "snippet": "/* الأساس: تنسيق الهاتف أولًا */\n.cards { display: grid; gap: 12px; }\nh1 { font-size: 24px; }\n\n/* الشاشات الأوسع من 700px: بطاقات متجاورة وحروف أكبر */\n@media (min-width: 700px) {\n  .cards { grid-template-columns: repeat(3, 1fr); }\n  h1 { font-size: 40px; }\n}",
+          "explanation": {
+            "ar": "قاعدة واحدة بنقطة تحوّل واحدة تغيّر التخطيط وحجم الحروف معًا؛ صغّر النافذة وكبّرها لترى لحظة التحوّل بعينك.",
+            "en": "One rule with one breakpoint changes layout and type size together; resize the window to see the exact moment of change."
+          },
+          "expectedOutput": "(عرض ضيق: بطاقات متكدسة وعنوان صغير؛ عرض واسع: ثلاث بطاقات متجاورة وعنوان كبير)"
+        },
+        "callout": {
+          "kind": "tip",
+          "title": {
+            "ar": "نصيحة: أول نجاح قبل الخريطة",
+            "en": "Tip: first success before the map"
+          },
+          "body": {
+            "ar": "اختر نقطة التحوّل حيث ينكسر محتواك أنت، لا من قائمة أجهزة جاهزة؛ المحتوى هو من يقرر، والأجهزة تتغير كل عام.",
+            "en": "Choose the breakpoint where your own content breaks, not from a ready-made device list; content decides, and devices change every year."
+          }
+        }
+      },
+      {
         title: {
           ar: "محاور `Flexbox` وقوة الخاصية المختصرة `flex`",
           en: "Flexbox axes and the `flex` shorthand",

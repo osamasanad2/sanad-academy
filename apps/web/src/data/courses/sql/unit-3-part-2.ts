@@ -917,7 +917,7 @@ export const sqlUnit3Part2Lessons: CourseLesson[] = [
       "المشروع الختامي (Capstone): قاعدة متجر إنتاجية وأمن الاستعلامات (Query Security)",
     titleEn: "Capstone: a production store database and query security",
     summaryAr:
-      "مشروع ختامي للكورس يجمع كل شيء: مخطط مطبّع بقيود ومفاتيح، بيانات بذرة، تقارير تحليلية، فهارس مبررة بخطط، معاملات ذرية، وأمن استعلامات بمعاملات مربوطة ضد الحقن وأقل امتياز ونسخ احتياطي مجرب. روبرك 100 نقطة وبوابة 60% وشهادة، وخارطة طريق نحو قواعد البيانات وPostgreSQL.",
+      "مشروع ختامي للكورس يجمع كل شيء: مخطط مطبّع بقيود ومفاتيح، بيانات بذرة، تقارير تحليلية، فهارس مبررة بخطط، معاملات ذرية، وأمن استعلامات بمعاملات مربوطة ضد الحقن وأقل امتياز ونسخ احتياطي مجرب. سلّم التقييم 100 نقطة وبوابة 60% وشهادة، وخارطة طريق نحو قواعد البيانات وPostgreSQL.",
     summaryEn:
       "A course capstone combining everything: normalized schema with constraints and keys, seed data, analytics reports, plan-justified indexes, atomic transactions, and query security with bound parameters against injection, least privilege, and tested backup. A 100-point rubric, 60% gate, certificate, and roadmap toward Database Fundamentals and PostgreSQL.",
     duration: "120 دقيقة",
@@ -948,7 +948,7 @@ export const sqlUnit3Part2Lessons: CourseLesson[] = [
       "المشروع يبني من الصفر ما استعلمنا عنه طوال الكورس: ستة جداول مطبّعة حتى 3NF، قيود NOT NULL وUNIQUE وCHECK وDEFAULT، مفاتيح أساسية وخارجية بسلوك حذف معلن لكل علاقة، وبذرة بيانات UPSERT تعاد بلا تكرار. كل قرار مخطط يبرر بسؤال عمل أو خطر سلامة، لا بعشوائية أسماء وأنواع.",
       "فوق المخطط حزمة تقارير الوحدة الثانية متسقة: إيراد شهري بنمو وحصة، تركيز منتجات، عملاء قيمة وخمول، صحة مخزون — بإجمالي واحد 510 يتطابق عبرها وتعريفات موثقة. وفهارس مفاتيح خارجية ومركبة تبررها خطط EXPLAIN قبل وبعد، لا فهرس لكل عمود. وإنشاء طلب معاملة ذرية بحارس مخزون وتراجع عند فشل.",
       "أمن الاستعلامات خط أحمر: حقن SQL ‏(SQL Injection) يدمج مدخل مستخدم في نص الاستعلام فيغير معناه — بريد مثل ‎' OR '1'='1‎ يفتح كل الصفوف. الدفاع الوحيد الموثوق معاملات مربوطة (Parameterized Queries) بعلامات ؟ أو $1 ترسل القيم منفصلة عن نص الاستعلام فلا تصبح شيفرة أبدًا، في كل لغة وإطار. يضاف أقل امتياز (Least Privilege) لحساب التطبيق — لا حذف جداول بصلاحية قراءة تقارير — ونسخ احتياطي (Backup) مجرب الاستعادة (Restore-Tested) دوريًا.",
-      "روبرك 100: مخطط وقيود ومفاتيح 25، بذرة وتقارير متسقة موثقة 25، فهارس بخطط ومعاملات ذرية 20، أمن معاملات مربوطة وأقل امتياز ونسخ 20، توثيق قرارات وعرض 10. بوابة 60% وشهادة إتمام. الطريق التالي: أساسيات قواعد البيانات لعمق النظرية، وPostgreSQL لمحرك إنتاجي كامل، وتحليل البيانات فوق أساس SQL صلب بنيته هنا.",
+      "سلّم التقييم 100: مخطط وقيود ومفاتيح 25، بذرة وتقارير متسقة موثقة 25، فهارس بخطط ومعاملات ذرية 20، أمن معاملات مربوطة وأقل امتياز ونسخ 20، توثيق قرارات وعرض 10. بوابة 60% وشهادة إتمام. الطريق التالي: أساسيات قواعد البيانات لعمق النظرية، وPostgreSQL لمحرك إنتاجي كامل، وتحليل البيانات فوق أساس SQL صلب بنيته هنا.",
     ],
     explanationEn: [
       "The project builds from scratch what we queried all course: six tables normalized to 3NF, NOT NULL, UNIQUE, CHECK, and DEFAULT constraints, primary and foreign keys with declared delete behavior per relation, and UPSERT seed data re-runnable without duplication. Every schema decision is justified by a business question or integrity risk, not random names and types.",
@@ -983,7 +983,7 @@ export const sqlUnit3Part2Lessons: CourseLesson[] = [
           expectedOutput: "3",
         },
         table: {
-          title: { ar: "روبرك المشروع الختامي", en: "Capstone rubric" },
+          title: { ar: "سلّم التقييم المشروع الختامي", en: "Capstone rubric" },
           headers: {
             ar: ["المعيار", "النقاط", "دليل الإنجاز"],
             en: ["Criterion", "Points", "Evidence"],

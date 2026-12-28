@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { RichText } from "@/components/course/rich-text";
+import { shuffledOptionOrder } from "@/lib/quiz-options";
 import { PASS_SCORE_THRESHOLD, type CourseModule } from "@/data/course-modules";
 import type { LessonQuizQuestion } from "@/data/course-types";
 import {
@@ -412,7 +413,8 @@ export function ModuleExam({
                 <RichText text={ar ? current.questionAr : current.questionEn} />
               </legend>
               <div className="mt-4 grid gap-2.5">
-                {options.map((option, optionIdx) => {
+                {shuffledOptionOrder(current, attemptSeed).map((optionIdx) => {
+                  const option = options[optionIdx];
                   const selected = answers[currentIndex] === optionIdx;
                   return (
                     <label

@@ -93,7 +93,10 @@ int main() {
             en: "Concatenation, content comparison, search with npos, and safe slicing, all on an owning object knowing its length; no scanning to zero, no buffer overflow, no deceiving address comparison.",
           },
           expectedOutput:
-            "C++20 course size=12, content comparison works, found at 6: course, Rust absent, npos handled",
+            `C++20 course size=12
+content comparison works
+found at 6: course
+Rust absent, npos handled`,
         },
         callout: {
           kind: "note",
@@ -152,7 +155,10 @@ int main() {
             en: "Reserving ahead prevents reallocation, fast and checked access side by side, and a fixed array with no heap; three safe memory tools with clear contracts.",
           },
           expectedOutput:
-            "size=4 capacity=4, values[1]=20 values.at(2)=30, at(99) safely rejected, array size=3 first=7",
+            `size=4 capacity=4
+values[1]=20 values.at(2)=30
+at(99) safely rejected
+array size=3 first=7`,
         },
         table: {
           title: {
@@ -301,7 +307,10 @@ int main() {
             en: "Descending sort, iterator search, predicate counting, maximum element, and string sorting, all library algorithms over iterator ranges with not one manual bounds loop.",
           },
           expectedOutput:
-            "95 95 88 72 61 40, found 88 at index 2, excellent=2 top=95, Lina Omar Sara",
+            `95 95 88 72 61 40 
+found 88 at index 2
+excellent=2 top=95
+Lina Omar Sara `,
         },
         callout: {
           kind: "tip",
@@ -770,7 +779,9 @@ int main() {
             en: "A non-negative balance invariant protected by constructor and methods, member initialization by list, and const readers working on a const reference; a class born valid and staying valid.",
           },
           expectedOutput:
-            "withdraw 3000: 1, withdraw 99999: 0, Sara: 9500 cents",
+            `withdraw 3000: 1
+withdraw 99999: 0
+Sara: 9500 cents`,
         },
         callout: {
           kind: "tip",
@@ -838,7 +849,14 @@ int main() {
             en: "Acquisition in the constructor, release in the destructor, owner copying deleted, and release happening on both normal return and exception with no manual close.",
           },
           expectedOutput:
-            "acquire, working, finished, release; then acquire, working, release, caught: simulated failure",
+            `acquire: open report.txt
+working with the file
+work finished normally
+release: close report.txt
+acquire: open report.txt
+working with the file
+release: close report.txt
+caught: simulated failure`,
         },
         table: {
           title: {
@@ -988,7 +1006,8 @@ int main() {
             en: "Composing self-owning members gives deep independent copying and correct destruction generated automatically; zero hand-written special functions and zero manual memory management.",
           },
           expectedOutput:
-            "Sara avg=94.3333, then Sara avg=80.75 for the mutated copy",
+            `Sara avg=94.3333
+Sara avg=80.75`,
         },
         callout: {
           kind: "tip",
@@ -1493,7 +1512,8 @@ int main() {
             en: "Name and grade invariants enforced by constructor and addition, const readers, and complete Rule of Zero; a first layer tested alone before building an interface above it.",
           },
           expectedOutput:
-            "Sara avg=94.3333 grades=3, then rejected: student name cannot be empty",
+            `Sara avg=94.3333 grades=3
+rejected: student name cannot be empty`,
         },
         callout: {
           kind: "tip",

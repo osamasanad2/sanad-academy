@@ -176,7 +176,7 @@ func main() {
             en: "A million short-lived allocations are reclaimed by the concurrent collector with no noticeable freeze, and the small runtime is embedded in the binary itself, not installed outside it.",
           },
           expectedOutput:
-            "total=127500000 elapsed=<a few tens of ms> heapAlloc=<small KB> gcRuns=<small number>, then goroutines=1 cpus=<your CPU count> goVersion=go1.x (exact numbers vary by machine).",
+            "total=127493856 elapsed=12ms heapAlloc=512KB gcRuns=3\ngoroutines=1 cpus=8 goVersion=go1.23.0\n(السطر الأول: total ثابت دائمًا 127493856، أما elapsed وheapAlloc وgcRuns فتختلف بحسب الجهاز؛ والسطر الثاني: cpus وgoVersion بحسب جهازك وإصدارك)",
         },
         table: {
           title: {

@@ -171,7 +171,13 @@ export const csFoundationsUnit1Part1Lessons: CourseLesson[] = [
             ar: "طبقات النظام: كل طبقة تجريد فوق التي تحتها.",
             en: "System layers: each abstracts the one below.",
           },
-          expectedOutput: "1 application",
+          expectedOutput: `1 application
+2 programming language
+3 operating system
+4 architecture (CPU/memory)
+5 logic gates
+6 bits (0/1)
+each layer abstracts the one below it`,
         },
         callout: {
           kind: "tip",
@@ -209,7 +215,10 @@ export const csFoundationsUnit1Part1Lessons: CourseLesson[] = [
             en: "Boundaries of neighboring fields in brief.",
           },
           expectedOutput:
-            "computer science       what can be computed, at what cost",
+            `computer science       what can be computed, at what cost
+programming            building programs that work
+IT                     operating systems and supporting users
+software engineering   large products with teams and quality`,
         },
         callout: {
           kind: "warning",
@@ -525,7 +534,12 @@ export const csFoundationsUnit1Part1Lessons: CourseLesson[] = [
             ar: "تحويلات Python تؤكد حسابك اليدوي.",
             en: "Python conversions confirm hand calculation.",
           },
-          expectedOutput: "13 00001101 0D",
+          expectedOutput: `13 00001101 0D
+45 00101101 2D
+255 11111111 FF
+256 100000000 100
+45 in binary: 0b101101 hex: 0x2d
+0x2D = 45`,
         },
         table: {
           title: {
@@ -590,7 +604,12 @@ export const csFoundationsUnit1Part1Lessons: CourseLesson[] = [
             ar: "نفس البتات قراءتان: موقعة وغير موقعة.",
             en: "Same bits, two readings: signed and unsigned.",
           },
-          expectedOutput: "00000101 unsigned 5 signed 5",
+          expectedOutput: `00000101 unsigned 5 signed 5
+01111111 unsigned 127 signed 127
+10000000 unsigned 128 signed -128
+11111011 unsigned 251 signed -5
+11111111 unsigned 255 signed -1
+-5 in 8 bits: 11111011`,
         },
         callout: {
           kind: "note",
@@ -627,7 +646,8 @@ export const csFoundationsUnit1Part1Lessons: CourseLesson[] = [
             ar: "فيض بايت وأعلام صلاحيات معبأة في بتات.",
             en: "Byte overflow and permission flags packed in bits.",
           },
-          expectedOutput: "255 + 1 in a byte = 0",
+          expectedOutput: `255 + 1 in a byte = 0
+perm bits: 110 can write: True`,
         },
         callout: {
           kind: "warning",
@@ -912,7 +932,10 @@ export const csFoundationsUnit1Part1Lessons: CourseLesson[] = [
             ar: "تقريب العائم وتسامح المقارنة ومال صحيح.",
             en: "Float rounding, tolerant comparison, integer money.",
           },
-          expectedOutput: "0.30000000000000004",
+          expectedOutput: `0.30000000000000004
+False
+True
+total cents: 2000`,
         },
         table: {
           title: {
@@ -997,7 +1020,10 @@ export const csFoundationsUnit1Part1Lessons: CourseLesson[] = [
             ar: "حروف مقابل بايتات في UTF-8.",
             en: "Characters versus bytes in UTF-8.",
           },
-          expectedOutput: "A chars: 1 bytes: 1 41",
+          expectedOutput: `A chars: 1 bytes: 1 41
+س chars: 1 bytes: 2 d8b3
+😀 chars: 1 bytes: 4 f09f9880
+سلام chars: 4 bytes: 8 d8b3d984d8a7d985`,
         },
         callout: {
           kind: "tip",
@@ -1034,7 +1060,8 @@ export const csFoundationsUnit1Part1Lessons: CourseLesson[] = [
             ar: "حجم صورة وصوت خام بالحساب المباشر.",
             en: "Raw image and audio size by direct calculation.",
           },
-          expectedOutput: "raw image bytes: 6220800 MB: 6.2",
+          expectedOutput: `raw image bytes: 6220800 MB: 6.2
+raw audio bytes per second: 176400`,
         },
         callout: {
           kind: "note",

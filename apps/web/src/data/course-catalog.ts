@@ -727,7 +727,7 @@ export const courseCatalog: Course[] = [
     titleAr: "Rust: من الملكية والاستعارة إلى أنظمة إنتاجية آمنة",
     titleEn: "Rust: From Ownership and Borrowing to Safe Production Systems",
     descriptionAr:
-      "مسار جامعي في Rust الحديثة (Edition 2021) من النموذج الذهني إلى الإنتاج: سلامة ذاكرة بلا جامع قمامة، سلسلة أدوات Cargo، أنواع وثبات افتراضي، ملكية ونقل ونسخ، استعارة وشرائح، ثم بنى وتعدادات غنية ومطابقة شاملة، Option وResult وأخطاء مكتوبة، مجموعات ومكرِّرات وإغلاقات، سمات وعموميات وإرسال ثابت وديناميكي، أعمار، وصولًا إلى مؤشرات ذكية وتزامن Send وSync وقنوات، async وTokio، وحدات واختبار وتوثيق، unsafe بوعي وأداء مقاس، WebAssembly وأدوات سطر أوامر، ومشروع ختامي إنتاجي بمعايير قبول وروبرك 100 نقطة وبوابات وحدات 60% وشهادة. موقعه في المسار الموجّه: مجال لغات البرمجة، لمسارات الأنظمة والأدوات عالية الأداء وWASM والبنية الحساسة للأمان، بمقارنة صادقة مع Go وC++.",
+      "مسار جامعي في Rust الحديثة (Edition 2021) من النموذج الذهني إلى الإنتاج: سلامة ذاكرة بلا جامع قمامة، سلسلة أدوات Cargo، أنواع وثبات افتراضي، ملكية ونقل ونسخ، استعارة وشرائح، ثم بنى وتعدادات غنية ومطابقة شاملة، Option وResult وأخطاء مكتوبة، مجموعات ومكرِّرات وإغلاقات، سمات وعموميات وإرسال ثابت وديناميكي، أعمار، وصولًا إلى مؤشرات ذكية وتزامن Send وSync وقنوات، async وTokio، وحدات واختبار وتوثيق، unsafe بوعي وأداء مقاس، WebAssembly وأدوات سطر أوامر، ومشروع ختامي إنتاجي بمعايير قبول وسلّم التقييم 100 نقطة وبوابات وحدات 60% وشهادة. موقعه في المسار الموجّه: مجال لغات البرمجة، لمسارات الأنظمة والأدوات عالية الأداء وWASM والبنية الحساسة للأمان، بمقارنة صادقة مع Go وC++.",
     descriptionEn:
       "A university-level track in modern Rust (Edition 2021) from the mental model to production: memory safety without a garbage collector, the Cargo toolchain, types and default immutability, ownership, move and copy, borrowing and slices, then structs, rich enums and exhaustive matching, Option, Result and typed errors, collections, iterators and closures, traits, generics and static/dynamic dispatch, lifetimes, through to smart pointers, Send/Sync concurrency and channels, async and Tokio, modules, testing and documentation, conscious unsafe and measured performance, WebAssembly and command-line tools, and a production capstone with acceptance criteria, a 100-point rubric, 60% unit gates, and a certificate. Guided-path placement: the programming-languages domain, serving systems, high-performance tools, WASM, and security-sensitive infrastructure paths, with an honest comparison to Go and C++.",
     levelAr: "متوسط إلى متقدم",
@@ -741,7 +741,7 @@ export const courseCatalog: Course[] = [
       "مشروع محرك مهام بتعدادات وسمات وأخطاء مكتوبة",
       "مؤشرات ذكية وتزامن وقنوات وasync وTokio واختبار وتوثيق",
       "unsafe بوعي وأداء مقاس وWebAssembly وأدوات سطر أوامر",
-      "المشروع الختامي الإنتاجي بروبرك 100 نقطة وشهادة",
+      "المشروع الختامي الإنتاجي بسلّم التقييم 100 نقطة وشهادة",
     ],
     roadmapEn: [
       "The mental model: memory safety without a GC, ownership governing everything",
@@ -764,7 +764,7 @@ export const courseCatalog: Course[] = [
     titleAr: "Tauri 2: تطبيقات سطح مكتب وجوال بنواة Rust وواجهة ويب",
     titleEn: "Tauri 2: Desktop and Mobile Apps with a Rust Core and Web UI",
     descriptionAr:
-      "مسار جامعي في Tauri 2 من النموذج الذهني إلى الشحن: معمارية نواة Rust وWebView نظام مقابل Electron، إعداد المشروع وCLI وتكامل أي إطار واجهة وCSP، أوامر وinvoke مكتوبة الأنواع وحالة مدارة آمنة ونوافذ وقوائم وصينية، ثم أحداث وقنوات وإضافات رسمية (ملفات وحوارات وإشعارات) وصلاحيات Capabilities وأمان أقل امتياز وعمق IPC وإضافات مخصصة وSidecar وتخزين دائم بملفات ذرية وSQLite، وصولًا إلى تغليف مثبّتات Windows وmacOS وLinux وتوقيع وتوثيق وتحديثات موقعة وCI بمصفوفة منصات وجوال iOS وAndroid وأداء وحجم مقاسين واختبار هرمي، ومشروع ختامي منتج مشحون بروبرك 100 نقطة وبوابات وحدات 60% وشهادة. موقعه في المسار الموجّه: مجال تطوير الويب والتطبيقات، بمتطلبات Rust وHTML/CSS/JavaScript، لمسارات تطبيقات سطح المكتب والجوال خفيفة الحجم آمنة التصميم.",
+      "مسار جامعي في Tauri 2 من النموذج الذهني إلى الشحن: معمارية نواة Rust وWebView نظام مقابل Electron، إعداد المشروع وCLI وتكامل أي إطار واجهة وCSP، أوامر وinvoke مكتوبة الأنواع وحالة مدارة آمنة ونوافذ وقوائم وصينية، ثم أحداث وقنوات وإضافات رسمية (ملفات وحوارات وإشعارات) وصلاحيات Capabilities وأمان أقل امتياز وعمق IPC وإضافات مخصصة وSidecar وتخزين دائم بملفات ذرية وSQLite، وصولًا إلى تغليف مثبّتات Windows وmacOS وLinux وتوقيع وتوثيق وتحديثات موقعة وCI بمصفوفة منصات وجوال iOS وAndroid وأداء وحجم مقاسين واختبار هرمي، ومشروع ختامي منتج مشحون بسلّم التقييم 100 نقطة وبوابات وحدات 60% وشهادة. موقعه في المسار الموجّه: مجال تطوير الويب والتطبيقات، بمتطلبات Rust وHTML/CSS/JavaScript، لمسارات تطبيقات سطح المكتب والجوال خفيفة الحجم آمنة التصميم.",
     descriptionEn:
       "A university-level track in Tauri 2 from the mental model to shipping: Rust-core and system-WebView architecture versus Electron, project setup, CLI, any-frontend integration and CSP, typed commands and invoke, safe managed state, windows, menus and tray, then events and channels, official plugins (files, dialogs, notifications), capabilities permissions and least-privilege security, IPC in depth, custom plugins and sidecars, and durable storage with atomic files and SQLite, through to Windows, macOS and Linux installer bundling, signing and notarization, signed updates, platform-matrix CI, iOS and Android mobile, measured performance and size, and pyramid testing, with a shipped-product capstone, a 100-point rubric, 60% unit gates, and a certificate. Guided-path placement: the web and application development domain, requiring Rust plus HTML/CSS/JavaScript, serving lightweight, securely designed desktop and mobile application paths.",
     levelAr: "متوسط إلى متقدم",
@@ -778,7 +778,7 @@ export const courseCatalog: Course[] = [
       "مشروع مدير ملفات بصلاحيات مدققة ووثيقة سطح هجوم",
       "تغليف مثبّتات وتوقيع وتوثيق وتحديثات موقعة وCI مصفوفة",
       "جوال iOS وAndroid وأداء وحجم مقاسان واختبار هرمي",
-      "المشروع الختامي منتج مشحون بروبرك 100 نقطة وشهادة",
+      "المشروع الختامي منتج مشحون بسلّم التقييم 100 نقطة وشهادة",
     ],
     roadmapEn: [
       "The mental model: Rust core, system WebView, trust boundary vs Electron",
@@ -802,7 +802,7 @@ export const courseCatalog: Course[] = [
     titleEn:
       "Modern PHP: From Strict Foundations to Secure Production Web Apps",
     descriptionAr:
-      "مسار جامعي في PHP 8.3+ الحديثة من النموذج الذهني إلى الإنتاج: نموذج لا شيء مشترك ودورة طلب، سلسلة أدوات Composer وبنية PSR-4، أنواع صارمة ومصفوفات ونصوص عربية آمنة، تحكم match ودوال وإغلاقات ومولدات، برمجة كائنية وواجهات وحقن وتعدادات، استثناءات وتواريخ وملفات، ثم HTTP ونماذج وتحقق وتوجيه MVC ووسطاء وقواعد PDO بعبارات مهيأة ومعاملات وجلسات ومصادقة وCSRF وأمن ويب شامل وواجهات JSON وREST، وصولًا إلى حزم ومعايير PSR وأطر Laravel وSymfony واختبار PHPUnit وتحليل ثابت وحاويات حقن وأداء OPcache وكاش وطوابير عمال ونشر Nginx وPHP-FPM وDocker وCI/CD ومراقبة، ومشروع ختامي إنتاجي بروبرك 100 نقطة وبوابات وحدات 60% وشهادة. موقعه في المسار الموجّه: مجال لغات البرمجة، ويكمل صورة الويب الخلفي لمسارات منتجات ويب وتجارة إلكترونية وأنظمة محتوى.",
+      "مسار جامعي في PHP 8.3+ الحديثة من النموذج الذهني إلى الإنتاج: نموذج لا شيء مشترك ودورة طلب، سلسلة أدوات Composer وبنية PSR-4، أنواع صارمة ومصفوفات ونصوص عربية آمنة، تحكم match ودوال وإغلاقات ومولدات، برمجة كائنية وواجهات وحقن وتعدادات، استثناءات وتواريخ وملفات، ثم HTTP ونماذج وتحقق وتوجيه MVC ووسطاء وقواعد PDO بعبارات مهيأة ومعاملات وجلسات ومصادقة وCSRF وأمن ويب شامل وواجهات JSON وREST، وصولًا إلى حزم ومعايير PSR وأطر Laravel وSymfony واختبار PHPUnit وتحليل ثابت وحاويات حقن وأداء OPcache وكاش وطوابير عمال ونشر Nginx وPHP-FPM وDocker وCI/CD ومراقبة، ومشروع ختامي إنتاجي بسلّم التقييم 100 نقطة وبوابات وحدات 60% وشهادة. موقعه في المسار الموجّه: مجال لغات البرمجة، ويكمل صورة الويب الخلفي لمسارات منتجات ويب وتجارة إلكترونية وأنظمة محتوى.",
     descriptionEn:
       "A university-level track in modern PHP 8.3+ from the mental model to production: the shared-nothing model and request lifecycle, Composer toolchain and PSR-4 layout, strict types, arrays and Arabic-safe strings, match control flow, functions, closures and generators, OOP with interfaces, injection and enums, exceptions, dates and files, then HTTP, forms and validation, MVC routing and middleware, PDO databases with prepared statements and transactions, sessions, authentication and CSRF, comprehensive web security, and JSON/REST APIs, through to packages and PSR standards, Laravel and Symfony frameworks, PHPUnit testing, static analysis and DI containers, OPcache performance and caching, job queues and workers, and Nginx/PHP-FPM/Docker deployment with CI/CD and monitoring, with a production capstone, a 100-point rubric, 60% unit gates, and a certificate. Guided-path placement: the programming-languages domain, completing the backend-web picture for web product, e-commerce, and content-system paths.",
     levelAr: "مبتدئ إلى متقدم",
@@ -815,7 +815,7 @@ export const courseCatalog: Course[] = [
       "مشروع مدونة MVC بمصادقة وملكية وحماية كاملة",
       "حزم وPSR وأطر وPHPUnit وتحليل ثابت وحاويات حقن",
       "أداء OPcache وكاش وطوابير عمال ونشر FPM وDocker ومراقبة",
-      "المشروع الختامي الإنتاجي بروبرك 100 نقطة وشهادة",
+      "المشروع الختامي الإنتاجي بسلّم التقييم 100 نقطة وشهادة",
     ],
     roadmapEn: [
       "The mental model: short requests, shared-nothing, strict modern PHP",
@@ -838,7 +838,7 @@ export const courseCatalog: Course[] = [
     titleEn:
       "Laravel: From Framework Foundations to a Secure Production Web and API Platform",
     descriptionAr:
-      "مسار جامعي في Laravel 11/12 الحديث في مجال تطوير الويب والتطبيقات، بمتطلب سابق صريح هو كورس PHP: نموذج ذهني وبنية نحيفة وArtisan، توجيه ومتحكمات موارد وربط نماذج، قوالب Blade ومكونات وVite، هجرات وEloquent وعلاقات وتحميل مسبق بلا N+1، تحقق وطلبات نموذج عربية، ومشروع مدونة، ثم مصادقة Breeze/Fortify وتأكيد بريد، وسطاء وسياسات ملكية وبوابات، واجهات API بـSanctum وموارد وعقود JSON، طوابير مهام وأحداث وإشعارات، كاش وجدولة وتحديد معدل، تخزين ورفع وسائط وروابط مؤقتة، ومشروع منصة محتوى، وصولًا إلى اختبار Pest/PHPUnit، لمحة Livewire/Inertia، حاوية خدمات ومعمارية، أداء وOctane، أمان عميق CSRF/XSS وحقن وتشفير، نشر CI/CD ومراقبة ونسخ وتراجع، ومشروع ختامي إنتاجي بروبرك 100 نقطة وبوابات وحدات 60% وشهادة.",
+      "مسار جامعي في Laravel 11/12 الحديث في مجال تطوير الويب والتطبيقات، بمتطلب سابق صريح هو كورس PHP: نموذج ذهني وبنية نحيفة وArtisan، توجيه ومتحكمات موارد وربط نماذج، قوالب Blade ومكونات وVite، هجرات وEloquent وعلاقات وتحميل مسبق بلا N+1، تحقق وطلبات نموذج عربية، ومشروع مدونة، ثم مصادقة Breeze/Fortify وتأكيد بريد، وسطاء وسياسات ملكية وبوابات، واجهات API بـSanctum وموارد وعقود JSON، طوابير مهام وأحداث وإشعارات، كاش وجدولة وتحديد معدل، تخزين ورفع وسائط وروابط مؤقتة، ومشروع منصة محتوى، وصولًا إلى اختبار Pest/PHPUnit، لمحة Livewire/Inertia، حاوية خدمات ومعمارية، أداء وOctane، أمان عميق CSRF/XSS وحقن وتشفير، نشر CI/CD ومراقبة ونسخ وتراجع، ومشروع ختامي إنتاجي بسلّم التقييم 100 نقطة وبوابات وحدات 60% وشهادة.",
     descriptionEn:
       "A university-level track in modern Laravel 11/12 in the web and application development domain, with the PHP course as an explicit prerequisite: mental model, slim structure and Artisan, routing, resource controllers and model binding, Blade templates, components and Vite, migrations, Eloquent, relations and eager loading without N+1, Arabic validation and form requests, and a blog project, then Breeze/Fortify authentication and email verification, middleware, ownership policies and gates, Sanctum APIs with resources and JSON contracts, job queues, events and notifications, caching, scheduling and rate limiting, storage, media uploads and temporary URLs, and a content-platform project, through to Pest/PHPUnit testing, a Livewire/Inertia overview, service container and architecture, performance and Octane, deep CSRF/XSS/injection/encryption security, CI/CD deployment with monitoring, backups and rollback, and a production capstone with a 100-point rubric, 60% unit gates, and a certificate.",
     levelAr: "مبتدئ إلى متقدم",
@@ -851,7 +851,7 @@ export const courseCatalog: Course[] = [
       "مشروع منصة محتوى ويب وAPI بقانون صلاحيات واحد",
       "اختبار Pest وLivewire/Inertia وحاوية وأداء Octane",
       "أمان عميق ونشر CI/CD ومراقبة ونسخ وتراجع",
-      "المشروع الختامي الإنتاجي بروبرك 100 نقطة وشهادة",
+      "المشروع الختامي الإنتاجي بسلّم التقييم 100 نقطة وشهادة",
     ],
     roadmapEn: [
       "Mental model, slim structure, and Artisan building on PHP",
@@ -878,7 +878,7 @@ export const courseCatalog: Course[] = [
     titleEn:
       "Networking Fundamentals: From One Packet's Journey to an Integrated Network Lab",
     descriptionAr:
-      "مسار جامعي في أساسيات الشبكات يفتتح مجال الأمن السيبراني والشبكات: نموذج ذهني ورحلة حزمة، طبقات OSI وTCP/IP والتغليف، Ethernet وعناوين MAC وبروتوكول ARP، عنونة IPv4 والثنائي والخاص والعام، تقسيم فرعي Subnetting وCIDR بحسابات يدوية متحقق منها، VLSM وتخطيط عنونة موثق، ومشروع تصميم شبكة مكتب، ثم TCP وUDP والمنافذ والمقابس، DNS بعمق بسجلاته وTTL، DHCP برقصة DORA وإيجاراته، HTTP وHTTPS وTLS وشهاداته، توجيه وتبديل وVLAN، NAT وPAT وإعادة توجيه منافذ بوعي أمني، ومشروع مختبر خدمات وتشخيص أعطال، وصولًا إلى Wi-Fi بنطاقاته وقنواته وأمنه، VPN وأنفاقه وحدود ثقته، IPv6 وSLAAC وNDP، أدوات تشخيص ping وtraceroute وdig وss بمنهج طبقات، Wireshark وتحليل حزم بأخلاقياته، شبكات سحابية VPC ومجموعات أمن وموازنات وCDN، ومشروع ختامي متكامل بروبرك 100 نقطة وبوابات وحدات 60% وشهادة.",
+      "مسار جامعي في أساسيات الشبكات يفتتح مجال الأمن السيبراني والشبكات: نموذج ذهني ورحلة حزمة، طبقات OSI وTCP/IP والتغليف، Ethernet وعناوين MAC وبروتوكول ARP، عنونة IPv4 والثنائي والخاص والعام، تقسيم فرعي Subnetting وCIDR بحسابات يدوية متحقق منها، VLSM وتخطيط عنونة موثق، ومشروع تصميم شبكة مكتب، ثم TCP وUDP والمنافذ والمقابس، DNS بعمق بسجلاته وTTL، DHCP برقصة DORA وإيجاراته، HTTP وHTTPS وTLS وشهاداته، توجيه وتبديل وVLAN، NAT وPAT وإعادة توجيه منافذ بوعي أمني، ومشروع مختبر خدمات وتشخيص أعطال، وصولًا إلى Wi-Fi بنطاقاته وقنواته وأمنه، VPN وأنفاقه وحدود ثقته، IPv6 وSLAAC وNDP، أدوات تشخيص ping وtraceroute وdig وss بمنهج طبقات، Wireshark وتحليل حزم بأخلاقياته، شبكات سحابية VPC ومجموعات أمن وموازنات وCDN، ومشروع ختامي متكامل بسلّم التقييم 100 نقطة وبوابات وحدات 60% وشهادة.",
     descriptionEn:
       "A university-level track in networking fundamentals, opening the cybersecurity and networking domain: mental model and packet journey, OSI and TCP/IP layers with encapsulation, Ethernet, MAC addresses and ARP, IPv4 addressing with binary and private/public ranges, subnetting and CIDR with verified hand calculations, VLSM and documented address planning, and an office network design project, then TCP, UDP, ports and sockets, DNS in depth with records and TTL, DHCP with its DORA dance and leases, HTTP, HTTPS, TLS and certificates, routing, switching and VLANs, NAT, PAT and security-aware port forwarding, and a services lab with fault diagnosis, through to Wi-Fi bands, channels and security, VPN tunnels and trust limits, IPv6 with SLAAC and NDP, diagnostic tools ping, traceroute, dig and ss by layer method, Wireshark packet analysis with its ethics, cloud networking with VPC, security groups, load balancers and CDN, and an integrated capstone with a 100-point rubric, 60% unit gates, and a certificate.",
     levelAr: "مبتدئ إلى متقدم",
@@ -891,7 +891,7 @@ export const courseCatalog: Course[] = [
       "توجيه وVLAN وNAT ومختبر خدمات وتشخيص",
       "Wi-Fi وVPN وIPv6 بلا NAT",
       "تشخيص بمنهج طبقات وWireshark وشبكات سحابية",
-      "المشروع الختامي المتكامل بروبرك 100 نقطة وشهادة",
+      "المشروع الختامي المتكامل بسلّم التقييم 100 نقطة وشهادة",
     ],
     roadmapEn: [
       "Packet journey, OSI layers, Ethernet and ARP",
@@ -918,7 +918,7 @@ export const courseCatalog: Course[] = [
     titleEn:
       "Linux and the Command Line: From First Distribution to a Hardened Production Server",
     descriptionAr:
-      "مسار جامعي في Linux وسطر الأوامر ثاني كورسات مجال الأمن السيبراني والشبكات بعد أساسيات الشبكات وبوابة الأمن والسحابة: نموذج ذهني ونواة وتوزيعات، شجرة FHS وكل شيء ملف، أوامر أساسية ونصوص وأنابيب grep وsed وawk، صلاحيات ومستخدمون وsudo بأقل امتياز، عمليات وإشارات ووظائف، مشروع محطة عمل موثقة، ثم Bash scripting بمتغيرات وشروط وحلقات ودوال ومعالجة أخطاء وcron، حزم apt وdnf بمستودعات موقعة، خدمات systemd وسجلات journal، شبكات لينكس ip وss وdig وجدار ناري، SSH بمفاتيح Ed25519 وتحصين بلا قفل ذاتي، سجلات ومراقبة عتبات، وصولًا إلى أقراص وتركيب وfstab، نسخ احتياطي rsync وtar وقاعدة 3-2-1 واستعادة مختبرة، أمان أساسي وتحصين طبقات، منهج استكشاف أخطاء، أداء وسعة بقياس عنق زجاجة، نشر خادم ويب nginx ووكيل عكسي وTLS، ومشروع ختامي خادم إنتاجي متكامل بروبرك 100 نقطة وبوابات وحدات 60% وشهادة.",
+      "مسار جامعي في Linux وسطر الأوامر ثاني كورسات مجال الأمن السيبراني والشبكات بعد أساسيات الشبكات وبوابة الأمن والسحابة: نموذج ذهني ونواة وتوزيعات، شجرة FHS وكل شيء ملف، أوامر أساسية ونصوص وأنابيب grep وsed وawk، صلاحيات ومستخدمون وsudo بأقل امتياز، عمليات وإشارات ووظائف، مشروع محطة عمل موثقة، ثم Bash scripting بمتغيرات وشروط وحلقات ودوال ومعالجة أخطاء وcron، حزم apt وdnf بمستودعات موقعة، خدمات systemd وسجلات journal، شبكات لينكس ip وss وdig وجدار ناري، SSH بمفاتيح Ed25519 وتحصين بلا قفل ذاتي، سجلات ومراقبة عتبات، وصولًا إلى أقراص وتركيب وfstab، نسخ احتياطي rsync وtar وقاعدة 3-2-1 واستعادة مختبرة، أمان أساسي وتحصين طبقات، منهج استكشاف أخطاء، أداء وسعة بقياس عنق زجاجة، نشر خادم ويب nginx ووكيل عكسي وTLS، ومشروع ختامي خادم إنتاجي متكامل بسلّم التقييم 100 نقطة وبوابات وحدات 60% وشهادة.",
     descriptionEn:
       "A university-level track in Linux and the command line, second in the cybersecurity and networking domain after Networking Fundamentals and the gateway to security and cloud: mental model, kernel and distributions; FHS tree and everything-is-a-file; essential commands and text pipelines with grep, sed, awk; permissions, users, and least-privilege sudo; processes, signals, and jobs; a documented workstation project; then Bash scripting with variables, conditions, loops, functions, error handling, and cron; apt and dnf packages with signed repositories; systemd services and journal logs; Linux networking with ip, ss, dig, and firewall; SSH with Ed25519 keys and lockout-proof hardening; logs and threshold monitoring; through disks, mounts, and fstab; rsync and tar backup with the 3-2-1 rule and tested restore; basic security and layered hardening; troubleshooting methodology; performance and capacity by bottleneck measurement; nginx web-server deployment with reverse proxy and TLS; and an integrated production-server capstone with a 100-point rubric, 60% unit gates, and a certificate.",
     levelAr: "مبتدئ إلى متقدم",
@@ -931,7 +931,7 @@ export const courseCatalog: Course[] = [
       "systemd وشبكات لينكس وSSH وسجلات",
       "أقراص ونسخ احتياطي وأمان وتشخيص",
       "أداء وسعة وخادم ويب nginx وTLS",
-      "المشروع الختامي خادم إنتاجي بروبرك 100 نقطة وشهادة",
+      "المشروع الختامي خادم إنتاجي بسلّم التقييم 100 نقطة وشهادة",
     ],
     roadmapEn: [
       "Kernel, distributions, FHS tree, everything is a file",
@@ -954,7 +954,7 @@ export const courseCatalog: Course[] = [
     titleEn:
       "Introduction to Cybersecurity: From the CIA Triad to Securing a Small Organization",
     descriptionAr:
-      "مسار جامعي تأسيسي في الأمن السيبراني ثالث كورسات مجال الأمن السيبراني والشبكات بعد أساسيات الشبكات وLinux، دفاعي أخلاقي بالكامل: ثلاثية CIA وعقلية مخاطر ودفاع بطبقات، فاعلو تهديد وسطح هجوم وسلسلة هجوم وMITRE ATT&CK، برمجيات خبيثة وفدية واستجابة أولى، هوية وكلمات مرور وMFA ومفاتيح مرور، تشفير تطبيقي وتجزئة وTLS، تصيد وهندسة اجتماعية وتحقق بقناة ثانية، ثم أمن شبكات وتجزئة وVPN وDNS، تحصين نقاط نهاية وEDR وتشفير قرص، أمن ويب وOWASP، إدارة ثغرات CVE وCVSS وKEV، حماية بيانات ونسخ 3-2-1 وخصوصية، سجلات ومراقبة وكشف، وصولًا إلى استجابة حوادث وبلاي بوك، حوكمة NIST وISO وسجل مخاطر، مختبر آمن معزول وقواعد اشتباك، تقييم وتدقيق عملي، مشروع ختامي تأمين منظمة صغيرة بروبرك 100 نقطة، ومسار مهني وشهادات ومعرض أعمال، ببوابات وحدات 60% وشهادة.",
+      "مسار جامعي تأسيسي في الأمن السيبراني ثالث كورسات مجال الأمن السيبراني والشبكات بعد أساسيات الشبكات وLinux، دفاعي أخلاقي بالكامل: ثلاثية CIA وعقلية مخاطر ودفاع بطبقات، فاعلو تهديد وسطح هجوم وسلسلة هجوم وMITRE ATT&CK، برمجيات خبيثة وفدية واستجابة أولى، هوية وكلمات مرور وMFA ومفاتيح مرور، تشفير تطبيقي وتجزئة وTLS، تصيد وهندسة اجتماعية وتحقق بقناة ثانية، ثم أمن شبكات وتجزئة وVPN وDNS، تحصين نقاط نهاية وEDR وتشفير قرص، أمن ويب وOWASP، إدارة ثغرات CVE وCVSS وKEV، حماية بيانات ونسخ 3-2-1 وخصوصية، سجلات ومراقبة وكشف، وصولًا إلى استجابة حوادث وبلاي بوك، حوكمة NIST وISO وسجل مخاطر، مختبر آمن معزول وقواعد اشتباك، تقييم وتدقيق عملي، مشروع ختامي تأمين منظمة صغيرة بسلّم التقييم 100 نقطة، ومسار مهني وشهادات ومعرض أعمال، ببوابات وحدات 60% وشهادة.",
     descriptionEn:
       "A university-level defensive, ethical cybersecurity foundations track, third in the cybersecurity and networking domain after Networking Fundamentals and Linux: CIA triad, risk mindset, and defense in depth; threat actors, attack surface, attack chain, and MITRE ATT&CK; malware, ransomware, and first response; identity, passwords, MFA, and passkeys; applied cryptography, hashing, and TLS; phishing, social engineering, and second-channel verification; then network security, segmentation, VPN, and DNS; endpoint hardening, EDR, and disk encryption; web security and OWASP; vulnerability management with CVE, CVSS, and KEV; data protection, 3-2-1 backup, and privacy; logging, monitoring, and detection; through incident response and playbooks, NIST and ISO governance with a risk register, a safe isolated lab with rules of engagement, practical assessment and audit, a small-organization capstone with a 100-point rubric, and a career path with certifications and portfolio, with 60% unit gates and a certificate.",
     levelAr: "مبتدئ إلى متوسط",
@@ -966,7 +966,7 @@ export const courseCatalog: Course[] = [
       "أمن شبكات وتحصين نقاط نهاية وأمن ويب OWASP",
       "ثغرات CVE/CVSS/KEV وبيانات ونسخ 3-2-1 وكشف",
       "استجابة حوادث وحوكمة NIST/ISO ومختبر آمن",
-      "تقييم عملي ومشروع منظمة صغيرة بروبرك 100 نقطة",
+      "تقييم عملي ومشروع منظمة صغيرة بسلّم التقييم 100 نقطة",
       "مسار مهني وشهادات ومعرض أعمال وشهادة إتمام",
     ],
     roadmapEn: [
@@ -995,7 +995,7 @@ export const courseCatalog: Course[] = [
     titleEn:
       "CCNA 200-301 Preparation: From Network Fundamentals to Automation and a Full Company Capstone",
     descriptionAr:
-      "مسار جامعي تأهيلي لامتحان Cisco CCNA 200-301 رابع كورسات مجال الأمن السيبراني والشبكات بعد أساسيات الشبكات وLinux ومدخل الأمن السيبراني، 36 درسًا في ست وحدات تحاكي مجالات الامتحان الرسمية بوزنها: أساسيات شبكات بمكونات وطوبولوجيا وتغليف وكابلات وواجهات وCLI نظام IOS وتقسيم IPv4 وVLSM وعنونة IPv6 وSLAAC، وصول شبكة بVLANs وجذوع 802.1Q وتوجيه بين VLANs وEtherChannel وSTP وRSTP ولاسلكي ووحدات تحكم، اتصال IP بجدول توجيه وتوجيه ثابت وعائم وOSPF منطقة واحدة وتشخيص جوار وبوابات HSRP وOSPFv3، خدمات IP بNAT وPAT وDHCP وDNS وNTP وSNMP وSyslog وQoS وSSH، أساسيات أمن بتهديدات وتحصين وAAA وقوائم ACL وأمن طبقة ثانية ولاسلكي وVPN ومختبر عمليات، وأتمتة وبرمجة بSDN وواجهات REST وصيغ JSON وYAML وAnsible وPython ومشروع ختامي شركة كاملة بروبرك 100 نقطة وخطة استعداد امتحان، بمحاكاة تفاعلية لكل درس وأمثلة CLI وحسابات متحقق منها وبوابات وحدات 60% وشهادة إتمام سند. تنبيه: شهادة سند إتمام مسار تحضيري ولا تحل محل شهادة Cisco الرسمية التي تتطلب اجتياز امتحان 200-301 لدى Cisco.",
+      "مسار جامعي تأهيلي لامتحان Cisco CCNA 200-301 رابع كورسات مجال الأمن السيبراني والشبكات بعد أساسيات الشبكات وLinux ومدخل الأمن السيبراني، 36 درسًا في ست وحدات تحاكي مجالات الامتحان الرسمية بوزنها: أساسيات شبكات بمكونات وطوبولوجيا وتغليف وكابلات وواجهات وCLI نظام IOS وتقسيم IPv4 وVLSM وعنونة IPv6 وSLAAC، وصول شبكة بVLANs وجذوع 802.1Q وتوجيه بين VLANs وEtherChannel وSTP وRSTP ولاسلكي ووحدات تحكم، اتصال IP بجدول توجيه وتوجيه ثابت وعائم وOSPF منطقة واحدة وتشخيص جوار وبوابات HSRP وOSPFv3، خدمات IP بNAT وPAT وDHCP وDNS وNTP وSNMP وSyslog وQoS وSSH، أساسيات أمن بتهديدات وتحصين وAAA وقوائم ACL وأمن طبقة ثانية ولاسلكي وVPN ومختبر عمليات، وأتمتة وبرمجة بSDN وواجهات REST وصيغ JSON وYAML وAnsible وPython ومشروع ختامي شركة كاملة بسلّم التقييم 100 نقطة وخطة استعداد امتحان، بمحاكاة تفاعلية لكل درس وأمثلة CLI وحسابات متحقق منها وبوابات وحدات 60% وشهادة إتمام سند. تنبيه: شهادة سند إتمام مسار تحضيري ولا تحل محل شهادة Cisco الرسمية التي تتطلب اجتياز امتحان 200-301 لدى Cisco.",
     descriptionEn:
       "A university-level preparation track for the Cisco CCNA 200-301 exam, fourth in the cybersecurity and networking domain after Networking Fundamentals, Linux, and Introduction to Cybersecurity: 36 lessons in six units mirroring the official exam domains — network fundamentals with components, topologies, encapsulation, cabling, interfaces, IOS CLI, IPv4 subnetting, VLSM, and IPv6/SLAAC; network access with VLANs, 802.1Q trunks, inter-VLAN routing, EtherChannel, STP/RSTP, and wireless controllers; IP connectivity with the routing table, static/floating routes, single-area OSPF, adjacency troubleshooting, HSRP gateways, and OSPFv3; IP services with NAT/PAT, DHCP, DNS, NTP, SNMP, Syslog, QoS, and SSH; security fundamentals with threats, hardening, AAA, ACLs, Layer-2 security, wireless security, VPN, and an operations lab; and automation with SDN, REST APIs, JSON/YAML, Ansible, Python, and a full-company capstone with a 100-point rubric and exam-readiness plan — with an interactive simulation in every lesson, verified CLI examples and calculations, 60% unit gates, and a Sanad completion certificate. Note: the Sanad certificate attests preparatory-track completion and does not replace Cisco's official certification, which requires passing exam 200-301 with Cisco.",
     levelAr: "متوسط إلى متقدم",
@@ -1007,7 +1007,7 @@ export const courseCatalog: Course[] = [
       "خدمات: NAT/PAT وDHCP وDNS وNTP وSNMP وQoS وSSH",
       "أمن: تهديدات وتحصين وAAA وACLs وطبقة ثانية ولاسلكي وVPN",
       "أتمتة: SDN وREST وJSON/YAML وAnsible وPython",
-      "مشروع شركة كاملة بروبرك 100 نقطة واختبار أعطال",
+      "مشروع شركة كاملة بسلّم التقييم 100 نقطة واختبار أعطال",
       "خطة استعداد 200-301 وشهادة إتمام سند",
     ],
     roadmapEn: [
@@ -1039,7 +1039,7 @@ export const courseCatalog: Course[] = [
     titleEn:
       "SQL Fundamentals: From First Query to a Secure Production Store Database",
     descriptionAr:
-      "مسار جامعي تأسيسي في SQL أول كورسات مجال البيانات والذكاء الاصطناعي، يمهّد لأساسيات قواعد البيانات وPostgreSQL وتحليل البيانات، على قاعدة متجر حقيقية بـSQLite ترافقك طوال الكورس: النموذج العلائقي والمفاتيح، SELECT وWHERE ومنطق التصفية، فرز وحد وNULL، تعابير ودوال وCASE، تجميع GROUP BY وHAVING، ربط JOIN بأنواعه ذاتي وضدّي، ثم استعلامات فرعية وCTE تكرارية ودوال نافذة وعمليات مجموعات وتقارير محورية ومشروع تقارير تحليلية، وصولًا إلى DDL بأنواع وقيود ومفاتيح، DML وUPSERT بأمان، تطبيع وتصميم مخطط، فهارس وأداء بـEXPLAIN، معاملات ACID وعزل، ومشروع ختامي قاعدة متجر إنتاجية بأمن معاملات مربوطة ضد الحقن وأقل امتياز ونسخ مجرب وروبرك 100 نقطة، ببوابات وحدات 60% وشهادة.",
+      "مسار جامعي تأسيسي في SQL أول كورسات مجال البيانات والذكاء الاصطناعي، يمهّد لأساسيات قواعد البيانات وPostgreSQL وتحليل البيانات، على قاعدة متجر حقيقية بـSQLite ترافقك طوال الكورس: النموذج العلائقي والمفاتيح، SELECT وWHERE ومنطق التصفية، فرز وحد وNULL، تعابير ودوال وCASE، تجميع GROUP BY وHAVING، ربط JOIN بأنواعه ذاتي وضدّي، ثم استعلامات فرعية وCTE تكرارية ودوال نافذة وعمليات مجموعات وتقارير محورية ومشروع تقارير تحليلية، وصولًا إلى DDL بأنواع وقيود ومفاتيح، DML وUPSERT بأمان، تطبيع وتصميم مخطط، فهارس وأداء بـEXPLAIN، معاملات ACID وعزل، ومشروع ختامي قاعدة متجر إنتاجية بأمن معاملات مربوطة ضد الحقن وأقل امتياز ونسخ مجرب وسلّم التقييم 100 نقطة، ببوابات وحدات 60% وشهادة.",
     descriptionEn:
       "A university-level SQL foundations track, first in the data and AI domain, paving the way for Database Fundamentals, PostgreSQL, and data analysis, on a real SQLite store database that accompanies you throughout: the relational model and keys, SELECT and WHERE filtering logic, sorting, limits, and NULL, expressions, functions, and CASE, GROUP BY aggregation and HAVING, JOIN types including self and anti joins, then subqueries, recursive CTEs, window functions, set operations, pivot reports, and an analytics project, through DDL types, constraints, and keys, safe DML and UPSERT, normalization and schema design, indexes and EXPLAIN performance, ACID transactions and isolation, and a production store capstone with bound-parameter security against injection, least privilege, tested backup, and a 100-point rubric, with 60% unit gates and a certificate.",
     levelAr: "مبتدئ إلى متوسط",
@@ -1076,7 +1076,7 @@ export const courseCatalog: Course[] = [
     titleEn:
       "Web Application Security: From the OWASP Top 10 to Auditing a Secure App",
     descriptionAr:
-      "مسار جامعي متخصص في أمن تطبيقات الويب رابع كورسات مجال الأمن السيبراني والشبكات بعد أساسيات الشبكات وLinux ومدخل إلى الأمن السيبراني، دفاعي أخلاقي بالكامل: عقلية أمن ونمذجة تهديدات وحدود ثقة، خريطة OWASP Top 10، HTTP وكوكيز ونفس أصل وCORS، تحقق مدخلات وترميز مخرجات، وقاية حقن SQL وXSS وCSRF وخطف نقر، ثم مصادقة وكلمات مرور وMFA ومفاتيح مرور، جلسات ورموز وJWT وOAuth، تفويض وكسر تحكم وصول وIDOR، ترويسات أمان وCSP وTLS، SSRF وطلبات صادرة، رفع ملفات واجتياز مسارات، أسرار وتشفير وحماية بيانات، وصولًا إلى تصميم آمن ومنطق أعمال وسباقات معاملات، أمن API وGraphQL، تبعيات وسلسلة إمداد وإعدادات، تسجيل ومراقبة واستجابة حوادث، اختبار أمني SAST وDAST وSCA وفازينغ، مختبر آمن معزول وإفصاح مسؤول، ومشروع ختامي تدقيق وتحصين تطبيق كامل بروبرك 100 نقطة، ببوابات وحدات 60% وشهادة.",
+      "مسار جامعي متخصص في أمن تطبيقات الويب رابع كورسات مجال الأمن السيبراني والشبكات بعد أساسيات الشبكات وLinux ومدخل إلى الأمن السيبراني، دفاعي أخلاقي بالكامل: عقلية أمن ونمذجة تهديدات وحدود ثقة، خريطة OWASP Top 10، HTTP وكوكيز ونفس أصل وCORS، تحقق مدخلات وترميز مخرجات، وقاية حقن SQL وXSS وCSRF وخطف نقر، ثم مصادقة وكلمات مرور وMFA ومفاتيح مرور، جلسات ورموز وJWT وOAuth، تفويض وكسر تحكم وصول وIDOR، ترويسات أمان وCSP وTLS، SSRF وطلبات صادرة، رفع ملفات واجتياز مسارات، أسرار وتشفير وحماية بيانات، وصولًا إلى تصميم آمن ومنطق أعمال وسباقات معاملات، أمن API وGraphQL، تبعيات وسلسلة إمداد وإعدادات، تسجيل ومراقبة واستجابة حوادث، اختبار أمني SAST وDAST وSCA وفازينغ، مختبر آمن معزول وإفصاح مسؤول، ومشروع ختامي تدقيق وتحصين تطبيق كامل بسلّم التقييم 100 نقطة، ببوابات وحدات 60% وشهادة.",
     descriptionEn:
       "A university-level specialized web application security track, fourth in the cybersecurity and networking domain after Networking Fundamentals, Linux, and Introduction to Cybersecurity, fully defensive and ethical: security mindset, threat modeling, and trust boundaries; the OWASP Top 10 map; HTTP, cookies, same-origin policy, and CORS; input validation and output encoding; SQL injection, XSS, CSRF, and clickjacking prevention; then authentication, passwords, MFA, and passkeys; sessions, tokens, JWT, and OAuth; authorization, broken access control, and IDOR; security headers, CSP, and TLS; SSRF and outbound requests; file upload and path traversal; secrets, cryptography, and data protection; through secure design, business logic, and transaction races; API and GraphQL security; dependencies, supply chain, and configuration; logging, monitoring, and incident response; SAST, DAST, SCA, and fuzzing security testing; a safe isolated lab and responsible disclosure; and a capstone auditing and hardening a complete app with a 100-point rubric, with 60% unit gates and a certificate.",
     levelAr: "متوسط إلى متقدم",
@@ -1089,7 +1089,7 @@ export const courseCatalog: Course[] = [
       "ترويسات وCSP وTLS وSSRF ورفع ملفات وأسرار وتشفير",
       "تصميم آمن ومنطق أعمال وأمن API وسلسلة إمداد",
       "تسجيل ومراقبة واستجابة واختبار أمني ومختبر آمن",
-      "مشروع ختامي تدقيق تطبيق بروبرك 100 نقطة وشهادة",
+      "مشروع ختامي تدقيق تطبيق بسلّم التقييم 100 نقطة وشهادة",
     ],
     roadmapEn: [
       "Security mindset, threat modeling, and the OWASP Top 10 map",
@@ -1117,7 +1117,7 @@ export const courseCatalog: Course[] = [
     titleEn:
       "Introduction to Computer Science: From Bits and Logic to Theory and Career",
     descriptionAr:
-      "مسار جامعي تأسيسي يفتتح مجال علوم الحاسوب والرياضيات وخريطة المجال كله بعمق مدخل قبل كورساته المتخصصة: ما علوم الحاسوب والحوسبة والتجريد وطبقات النظام، تمثيل بيانات بالبت والبايت والثنائي والسداسي عشر والمكمل الثنائي والفيض، أعداد عائمة IEEE 754 ونصوص Unicode وUTF-8 ووسائط وضغط، منطق بوليني وبوابات وجداول حقيقة ودي مورغان ودائرة جمع، خوارزميات بحث وفرز وBig-O وتكرار وصحة، هياكل بيانات ومكدسات وطوابير وأشجار وتجزئة وأنواع مجردة، ثم معمارية حاسوب ومعالج وهرم ذاكرة وكاش ونوى، أنظمة تشغيل ونواة وعمليات وجدولة وذاكرة افتراضية وملفات، لغات برمجة وأنماط وأنواع وإدارة ذاكرة واختيار لغة، مترجمات ومفسرات وAST وآلات افتراضية وJIT ورسائل أخطاء، شبكات وإنترنت وحزم وDNS وTCP وUDP وHTTP وHTTPS، أمن وخصوصية وتشفير وتجزئة ومصادقة وأقل امتياز، وصولًا إلى نظرية حوسبة وتورينغ ومشكلة توقف وP مقابل NP وحوسبة كمومية، قواعد بيانات وSQL وفهارس ومعاملات ACID، تاريخ حوسبة من الخوارزمي وآدا لوفلايس إلى ويب وذكاء اصطناعي، أخلاقيات خصوصية وتحيز وإتاحة واستدامة، مشروع ختامي محاكاة حاسوب مصغر بروبرك 100 نقطة، وخارطة طريق مهنية وخطة 90 يومًا، ببوابات وحدات 60% وشهادة.",
+      "مسار جامعي تأسيسي يفتتح مجال علوم الحاسوب والرياضيات وخريطة المجال كله بعمق مدخل قبل كورساته المتخصصة: ما علوم الحاسوب والحوسبة والتجريد وطبقات النظام، تمثيل بيانات بالبت والبايت والثنائي والسداسي عشر والمكمل الثنائي والفيض، أعداد عائمة IEEE 754 ونصوص Unicode وUTF-8 ووسائط وضغط، منطق بوليني وبوابات وجداول حقيقة ودي مورغان ودائرة جمع، خوارزميات بحث وفرز وBig-O وتكرار وصحة، هياكل بيانات ومكدسات وطوابير وأشجار وتجزئة وأنواع مجردة، ثم معمارية حاسوب ومعالج وهرم ذاكرة وكاش ونوى، أنظمة تشغيل ونواة وعمليات وجدولة وذاكرة افتراضية وملفات، لغات برمجة وأنماط وأنواع وإدارة ذاكرة واختيار لغة، مترجمات ومفسرات وAST وآلات افتراضية وJIT ورسائل أخطاء، شبكات وإنترنت وحزم وDNS وTCP وUDP وHTTP وHTTPS، أمن وخصوصية وتشفير وتجزئة ومصادقة وأقل امتياز، وصولًا إلى نظرية حوسبة وتورينغ ومشكلة توقف وP مقابل NP وحوسبة كمومية، قواعد بيانات وSQL وفهارس ومعاملات ACID، تاريخ حوسبة من الخوارزمي وآدا لوفلايس إلى ويب وذكاء اصطناعي، أخلاقيات خصوصية وتحيز وإتاحة واستدامة، مشروع ختامي محاكاة حاسوب مصغر بسلّم التقييم 100 نقطة، وخارطة طريق مهنية وخطة 90 يومًا، ببوابات وحدات 60% وشهادة.",
     descriptionEn:
       "A university-level foundations track opening the computer science and mathematics domain and mapping the whole field at entry depth before its specialized courses: what computer science, computation, abstraction, and system layers are; data representation with bits, bytes, binary, hex, two's complement, and overflow; IEEE 754 floating point, Unicode and UTF-8 text, media, and compression; Boolean logic, gates, truth tables, De Morgan, and an adder circuit; search and sort algorithms, Big-O, recursion, and correctness; data structures, stacks, queues, trees, hashing, and abstract types; then computer architecture, CPU, memory hierarchy, cache, and cores; operating systems, kernel, processes, scheduling, virtual memory, and files; programming languages, paradigms, types, memory management, and language choice; compilers, interpreters, AST, virtual machines, JIT, and error messages; networks and internet, packets, DNS, TCP, UDP, HTTP, and HTTPS; security and privacy, encryption, hashing, authentication, and least privilege; through theory of computation, Turing, halting problem, P versus NP, and quantum computing; databases, SQL, indexes, and ACID transactions; history of computing from al-Khwarizmi and Ada Lovelace to web and AI; ethics of privacy, bias, accessibility, and sustainability; a mini-computer capstone with a 100-point rubric; and a career roadmap with a 90-day plan, with 60% unit gates and a certificate.",
     levelAr: "مبتدئ إلى متوسط",

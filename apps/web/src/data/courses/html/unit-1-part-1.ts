@@ -42,6 +42,38 @@ export const htmlUnit1Part1: HtmlLesson[] = [
     },
     sections: [
       {
+        "title": {
+          "ar": "أساسيات مبكرة: class وid والكتلة مقابل السطر",
+          "en": "Early essentials: class, id, and block vs inline"
+        },
+        "paragraphs": {
+          "ar": [
+            "ثلاثة مفاهيم ستحتاجها من أول صفحة، نقدّمها الآن باختصار ونعمّقها لاحقًا في دروسها: السمة class تصنّف عناصر كثيرة لتنسيقها معًا، والسمة id تسمّي عنصرًا واحدًا فريدًا في الصفحة، وبعض العناصر كتلية (Block) تبدأ سطرًا جديدًا وتأخذ العرض كله مثل p وdiv، وبعضها سطري (Inline) يجري داخل النص مثل a وstrong.",
+            "جرّب المثال أدناه في ملف index.html وافتحه في المتصفح: ستلاحظ أن الفقرتين تتكدسان عموديًا لأنهما كتليتان، بينما الرابط والنص العريض يجريان داخل السطر. تذكّر القاعدة العملية: class للتنسيق المتكرر، وid لعنصر وحيد تريد الوصول إليه بعينه."
+          ],
+          "en": [
+            "Three ideas you need from your first page, introduced briefly now and deepened in their own lessons later: the class attribute groups many elements to style together, the id attribute names one unique element on the page, and some elements are block-level—starting a new line and taking the full width, like p and div—while others are inline, flowing inside text, like a and strong.",
+            "Try the example below in index.html and open it in your browser: the two paragraphs stack vertically because they are block-level, while the link and bold text flow within the line. Keep the practical rule: class for repeated styling, id for one element you want to reach specifically."
+          ]
+        },
+        "body": {
+          "ar": "صنف واحد مكرر على فقرتين، ومعرّف فريد واحد، وعناصر كتلية وسطرية في مثال واحد صغير تراه بعينك في المتصفح: فقرتان متكدستان، وداخلهما نص عريض ورابط يجريان في السطر، ثم عنوان البداية.",
+          "en": "One class repeated on two paragraphs, one unique id, and block and inline elements in a single small example you can see in the browser: two stacked paragraphs with bold text and a link flowing inline, then the start heading."
+        },
+        "code": "<!-- فقرة كتلية تحمل صنفًا للتنسيق المتكرر -->\n<p class=\"intro\">أهلًا بك في <strong>أكاديمية سند</strong></p>\n<!-- فقرة ثانية تبدأ سطرًا جديدًا لأنها كتلية -->\n<p class=\"intro\">تعلّم <a href=\"#start\">من هنا</a> خطوة خطوة</p>\n<!-- عنوان وحيد بمعرّف فريد يصل إليه الرابط أعلاه -->\n<h2 id=\"start\">البداية</h2>",
+        "callout": {
+          "kind": "tip",
+          "title": {
+            "ar": "نصيحة: أول نجاح قبل الخريطة",
+            "en": "Tip: first success before the map"
+          },
+          "body": {
+            "ar": "لا تكرر id نفسه مرتين في صفحة واحدة أبدًا؛ المتصفح قد يتسامح، لكن الروابط والتنسيق سيتصرفان بغرابة.",
+            "en": "Never repeat the same id twice on one page; the browser may tolerate it, but links and styling will behave strangely."
+          }
+        }
+      },
+      {
         title: {
           ar: "ما هو HTML؟ ولماذا هو لغة توصيف وليس لغة برمجة؟",
           en: "What is HTML, and why is it a markup language?",
