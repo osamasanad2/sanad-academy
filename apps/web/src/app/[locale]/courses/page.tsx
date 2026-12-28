@@ -1,7 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/ui/container";
-import { htmlLessons } from "@/data/html-course";
 import { courseCatalog } from "@/data/course-catalog";
 import {
   courseCatalogMap,
@@ -121,79 +120,6 @@ export default async function CoursesPage() {
           </div>
         </section>
 
-        <header className="grid gap-8 rounded-md border border-border bg-surface p-6 shadow-sm md:grid-cols-[1fr_18rem] md:p-10">
-          <div>
-            <p className="text-sm font-bold text-primary">{t("eyebrow")}</p>
-            <h2 className="mt-3 text-4xl font-black text-foreground sm:text-5xl">
-              {t("htmlTitle")}
-            </h2>
-            <p className="mt-5 max-w-2xl text-lg leading-9 text-foreground-subtle">
-              {t("htmlDescription")}
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3 text-sm">
-              <span className="rounded-md bg-primary-soft px-3 py-2 font-bold text-primary">
-                {t("beginner")}
-              </span>
-              <span className="rounded-md bg-surface-soft px-3 py-2 text-muted">
-                {htmlLessons.length} {t("lessons")}
-              </span>
-              <span className="rounded-md bg-surface-soft px-3 py-2 text-muted">
-                {t("mdnSource")}
-              </span>
-            </div>
-          </div>
-          <aside className="rounded-md border border-primary/15 bg-primary-soft p-5">
-            <p className="text-sm font-bold text-primary">{t("progress")}</p>
-            <div className="mt-4 h-2 overflow-hidden rounded-full bg-surface">
-              <div className="h-full w-[8%] rounded-full bg-primary" />
-            </div>
-            <p className="mt-3 text-sm leading-7 text-foreground-subtle">
-              {t("progressHint")}
-            </p>
-          </aside>
-        </header>
-
-        <section className="mt-10">
-          <div className="mb-5 flex items-end justify-between gap-4">
-            <div>
-              <p className="text-sm font-bold text-primary">
-                {t("curriculum")}
-              </p>
-              <h2 className="mt-2 text-3xl font-black text-foreground">
-                {t("lessonList")}
-              </h2>
-            </div>
-          </div>
-          <ol className="grid gap-4">
-            {htmlLessons.map((lesson, index) => (
-              <li key={lesson.slug}>
-                <Link
-                  className="group grid items-center gap-4 rounded-md border border-border bg-surface p-5 transition-colors hover:border-primary/40 hover:bg-surface-soft sm:grid-cols-[3.25rem_1fr_auto]"
-                  href={`/courses/html/${lesson.slug}`}
-                >
-                  <span className="grid size-12 place-items-center rounded-md bg-primary-soft font-mono text-sm font-bold text-primary">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span>
-                    <span className="block text-lg font-black text-foreground">
-                      <BilingualTitle
-                        locale={locale}
-                        titleAr={lesson.title.ar}
-                        titleEn={lesson.title.en}
-                      />
-                    </span>
-                    <span className="mt-1 block text-sm leading-7 text-muted">
-                      {ar ? lesson.description.ar : lesson.description.en}
-                    </span>
-                  </span>
-                  <span className="text-sm font-semibold text-muted" dir="ltr">
-                    {lesson.duration}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ol>
-        </section>
       </Container>
     </div>
   );
