@@ -11,7 +11,7 @@ export const ccnaUnit1Part2Lessons: CourseLesson[] = [
       "قلب أساسيات الشبكات حسابيًا: بنية عنوان IPv4 والثنائي السريع، فئات تاريخية وخاص وعام، قناع الشبكة الفرعية وCIDR، حساب الشبكة والبث ونطاق المضيفين لأي بادئة، تقسيم شبكة لأقسام الشركة، وأخطاء عنونة تشخصها بعينك قبل أي أمر.",
     summaryEn:
       "The computational heart of network fundamentals: IPv4 structure and fast binary, historical classes and private/public ranges, subnet masks and CIDR, computing network, broadcast, and host range for any prefix, subnetting a network for company departments, and addressing errors you spot by eye before any command.",
-    duration: "70 دقيقة",
+    duration: "75 دقيقة",
     source:
       "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
     prerequisitesAr: ["دروس الوحدة السابقة؛ يفيد درس عنونة أساسيات الشبكات."],
@@ -64,6 +64,7 @@ export const ccnaUnit1Part2Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "192.168.10.0/24  ->  four /26 subnets (62 hosts each)\nSales:       192.168.10.0/26    gw .1    hosts .2-.62    bcast .63\nEngineering: 192.168.10.64/26   gw .65   hosts .66-.126  bcast .127\nServers:     192.168.10.128/26  gw .129  hosts .130-.190 bcast .191\nMgmt/Guest:  192.168.10.192/26  gw .193  hosts .194-.254 bcast .255",
+          expectedOutput: "أربع شبكات /26 بكل منها 62 مضيفًا:\nSales .0–.63 | Engineering .64–.127\nServers .128–.191 | Mgmt/Guest .192–.255",
           explanation: {
             ar: "تقسيم متحقق منه حسابيًا: كتلة 64 وبث قبل الشبكة التالية.",
             en: "Verified split: block 64, broadcast just before next network.",
@@ -133,6 +134,7 @@ export const ccnaUnit1Part2Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "10.20.30.200/27  mask 255.255.255.224  block 32\nNetworks: ...160, 192, 224...  -> network 10.20.30.192\nBroadcast 10.20.30.223   Hosts 10.20.30.193 - 10.20.30.222",
+          expectedOutput: "الشبكة: 10.20.30.192/27\nالمضيفون: 10.20.30.193 – 10.20.30.222\nالبث: 10.20.30.223",
           explanation: {
             ar: "مثال كامل بطريقة الكتلة.",
             en: "Full block-size example.",
@@ -169,6 +171,7 @@ export const ccnaUnit1Part2Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-R1# show ip route connected\nC 192.168.10.0/26 is directly connected, GigabitEthernet0/0\nC 192.168.10.64/26 is directly connected, GigabitEthernet0/1",
+          expectedOutput: "C 192.168.10.0/26 is directly connected, GigabitEthernet0/0\nC 192.168.10.64/26 is directly connected, GigabitEthernet0/1",
           explanation: {
             ar: "شبكات متصلة مباشرة تظهر تلقائيًا عند تفعيل الواجهات.",
             en: "Directly connected networks appear automatically when interfaces rise.",
@@ -410,7 +413,7 @@ export const ccnaUnit1Part2Lessons: CourseLesson[] = [
       "من التقسيم المتساوي المهدر إلى VLSM الاقتصادي: ترتيب الاحتياجات تنازليًا، تقسيم شبكة واحدة لأقسام مختلفة الأحجام وروابط نقطة لنقطة بلا تداخل، توثيق خطة عنونة كاملة للشركة، وملخص المسارات (Route Summarization) الذي يمهّد للتوجيه.",
     summaryEn:
       "From wasteful equal subnetting to economical VLSM: sorting needs descending, carving one network for differently sized departments and point-to-point links without overlap, documenting a complete company address plan, and route summarization that prepares for routing.",
-    duration: "60 دقيقة",
+    duration: "75 دقيقة",
     source:
       "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
     prerequisitesAr: ["درس عنونة IPv4 والتقسيم الفرعي السابق إلزامي."],
@@ -458,6 +461,7 @@ export const ccnaUnit1Part2Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "10.40.0.0/24 VLSM plan (largest first)\nSales 50       10.40.0.0/26    gw .1    bcast .63   (62 hosts)\nEngineering 25 10.40.0.64/27   gw .65   bcast .95   (30 hosts)\nServers 10     10.40.0.96/28   gw .97   bcast .111  (14 hosts)\nMgmt 6         10.40.0.112/29  gw .113  bcast .119  (6 hosts)\nWAN link 2     10.40.0.120/30  .121/.122 bcast .123 (2 hosts)\nReserve        10.40.0.124 - 10.40.0.255",
+          expectedOutput: "Sales /26 (62) | Engineering /27 (30) | Servers /28 (14)\nMgmt /29 (6) | WAN /30 (2) | احتياطي .124–.255",
           explanation: {
             ar: "خطة VLSM متحقق منها بمحاذاة كتل صحيحة.",
             en: "Verified VLSM plan with correct block alignment.",
@@ -520,6 +524,7 @@ export const ccnaUnit1Part2Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-R1(config-if)# ip address 192.168.10.65 255.255.255.192\n% 192.168.10.64 overlaps with GigabitEthernet0/0\n! IOS refuses overlapping interface subnets",
+          expectedOutput: "% 192.168.10.64 overlaps with GigabitEthernet0/0\nيرفض IOS العنوان ولا يُطبَّق على الواجهة",
           explanation: {
             ar: "رسالة رفض التداخل في IOS.",
             en: "IOS overlap rejection message.",
@@ -553,6 +558,7 @@ export const ccnaUnit1Part2Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Branch subnets: 10.40.0.0/26, .64/27, .96/28, .112/29, .120/30\nSummary to HQ:  10.40.0.0/24  (one route instead of five)",
+          expectedOutput: "مسار واحد 10.40.0.0/24 يلخّص شبكات الفرع الخمس\nبدل خمسة مسارات منفصلة نحو HQ",
           explanation: {
             ar: "تلخيص أقسام الفرع في مسار واحد.",
             en: "Summarizing branch departments into one route.",
@@ -789,7 +795,7 @@ export const ccnaUnit1Part2Lessons: CourseLesson[] = [
       "الجيل الجديد بلا NAT: بنية 128 بت واختصارات الكتابة، عناوين عالمية أحادية (Global Unicast) وربط محلي (Link-Local) وفريدة محلية (Unique Local) ومتعددة البث (Multicast)، EUI-64، التهيئة الذاتية SLAAC مع DHCPv6، وبروتوكول اكتشاف الجيران بديل ARP وإعلانات الموجّه.",
     summaryEn:
       "The new generation without NAT: 128-bit structure and notation shortcuts, global unicast, link-local, unique local, and multicast addresses, EUI-64, SLAAC self-configuration with DHCPv6, and Neighbor Discovery replacing ARP with router advertisements.",
-    duration: "65 دقيقة",
+    duration: "75 دقيقة",
     source:
       "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
     prerequisitesAr: ["دروس عنونة IPv4 وVLSM السابقة."],
@@ -837,6 +843,7 @@ export const ccnaUnit1Part2Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "MAC 00:1A:2B:3C:4D:5E\nInsert FFFE:   001A:2BFF:FE3C:4D5E\nFlip bit 7:    021A:2BFF:FE3C:4D5E  (interface ID)\nLink-local:    fe80::21a:2bff:fe3c:4d5e\nGlobal /64:    2001:db8:10:1:21a:2bff:fe3c:4d5e",
+          expectedOutput: "معرّف الواجهة: 021A:2BFF:FE3C:4D5E\nLink-local: fe80::21a:2bff:fe3c:4d5e\nالعالمي: 2001:db8:10:1:21a:2bff:fe3c:4d5e",
           explanation: {
             ar: "اشتقاق EUI-64 متحقق منه خطوة بخطوة.",
             en: "Verified EUI-64 derivation step by step.",
@@ -902,6 +909,7 @@ export const ccnaUnit1Part2Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-R1(config)# ipv6 unicast-routing\nHQ-R1(config)# interface gigabitEthernet0/0\nHQ-R1(config-if)# ipv6 address 2001:db8:10:1::1/64\nHQ-R1(config-if)# ipv6 address fe80::1 link-local\nHQ-R1(config-if)# no shutdown\nHQ-R1# show ipv6 interface brief\nHQ-R1# ping fe80::2%GigabitEthernet0/0",
+          expectedOutput: "Gi0/0 [up/up]\n  FE80::1\n  2001:DB8:10:1::1\nping fe80::2%GigabitEthernet0/0 ← !!!!! (نجاح 100%)",
           explanation: {
             ar: "تهيئة IPv6 كاملة مع رابط محلي يدوي سهل التذكر للبوابة.",
             en: "Full IPv6 config with a memorable manual link-local gateway.",
@@ -935,6 +943,7 @@ export const ccnaUnit1Part2Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "RA flags:  M=0 O=0 -> SLAAC only\n           M=0 O=1 -> SLAAC + stateless DHCPv6 (DNS)\n           M=1     -> stateful DHCPv6 addresses (+ RA gateway)",
+          expectedOutput: "M=0 O=0 ← SLAAC فقط\nM=0 O=1 ← SLAAC + DNS من DHCPv6 عديم الحالة\nM=1 ← عناوين DHCPv6 ذات حالة + بوابة من RA",
           explanation: {
             ar: "أعلام الإعلان تقرر طريقة التهيئة.",
             en: "RA flags decide the configuration method.",

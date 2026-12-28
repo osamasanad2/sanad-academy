@@ -11,7 +11,7 @@ export const csFoundationsUnit3Part1Lessons: CourseLesson[] = [
       "أسئلة عميقة تحدد حدود الحوسبة ذاتها: آلة تورينغ ونموذج حساب عام، ومشاكل لا خوارزمية لها أصلا كمشكلة التوقف، وفئات تعقيد P وNP وسؤال المليون دولار، وحوسبة كمومية بلا مبالغة، قبل رياضيات ومنطق متخصصين.",
     summaryEn:
       "Deep questions defining computation's own limits: Turing machine and universal computation model, problems with no algorithm at all like halting, complexity classes P and NP and the million-dollar question, and quantum computing without hype, before specialized mathematics and logic.",
-    duration: "65 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.claymath.org/millennium/p-vs-np/",
     prerequisitesAr: [
       "خوارزميات وBig-O ومنطق بوليني.",
@@ -453,7 +453,7 @@ checking a proposed solution is easy; finding one may be hard`,
       "بيانات تطبيقك أثمن من شيفرته: نموذج علائقي وجداول ومفاتيح وSQL استعلاما، وفهارس تسرع بحثا، ومعاملات ACID تحفظ سلامة مال وطلبات، وNoSQL واختيار مخزن حسب شكل بيانات وعمليات، قبل كورسات SQL وقواعد البيانات المتخصصة.",
     summaryEn:
       "Your application's data is more valuable than its code: relational model, tables, keys, and SQL querying, indexes speeding search, ACID transactions preserving money and order integrity, and NoSQL and store choice by data shape and operations, before specialized SQL and database courses.",
-    duration: "65 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.postgresql.org/docs/current/tutorial.html",
     prerequisitesAr: [
       "هياكل بيانات وتجزئة وشجرة بحث لمحة.",
@@ -897,7 +897,7 @@ checking a proposed solution is easy; finding one may be hard`,
       "رحلة أفكار وبشر صنعت مجالك: خوارزميات خوارزمي وآلة باباج وبرمجة آدا لوفلايس وتورينغ وترانزستور ودوائر متكاملة وحاسوب شخصي وويب ومصدر مفتوح وهواتف وسحابة وذكاء اصطناعي، دروس تاريخ لمهندس يبني مستقبلا.",
     summaryEn:
       "A journey of ideas and people who made your field: al-Khwarizmi algorithms, Babbage engine, Ada Lovelace programming, Turing, transistor, integrated circuits, personal computer, web, open source, phones, cloud, and artificial intelligence—history lessons for an engineer building the future.",
-    duration: "60 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.computerhistory.org/timeline/",
     prerequisitesAr: [
       "دروس كورس كاملة تقريبا خريطة مجال.",

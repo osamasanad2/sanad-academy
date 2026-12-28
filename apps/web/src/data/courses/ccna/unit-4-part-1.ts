@@ -11,7 +11,7 @@ export const ccnaUnit4Part1Lessons: CourseLesson[] = [
       "كيف تخرج شبكة خاصة كاملة بعنوان عام واحد: داخل محلي وعالمي وخارج، NAT ثابت لخادم منشور، وديناميكي بمجموعة عناوين، وPAT بمنافذ لآلاف الجلسات، قراءة جدول الترجمة، ومخاطر كسر التطبيقات والأمن الوهمي.",
     summaryEn:
       "How a whole private network exits through one public address: inside local/global and outside, static NAT for a published server, dynamic pools, PAT with ports for thousands of sessions, reading the translation table, and application-breaking and false-security risks.",
-    duration: "60 دقيقة",
+    duration: "75 دقيقة",
     source:
       "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
     prerequisitesAr: ["دروس العنونة الخاصة والتوجيه والافتراضي السابقة."],
@@ -64,6 +64,7 @@ export const ccnaUnit4Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-R1(config)# access-list 1 permit 192.168.10.0 0.0.0.255\nHQ-R1(config)# ip nat inside source list 1 interface gigabitEthernet0/2 overload\nHQ-R1(config)# interface gigabitEthernet0/0\nHQ-R1(config-if)# ip nat inside\nHQ-R1(config)# interface gigabitEthernet0/2\nHQ-R1(config-if)# ip nat outside\nHQ-R1# show ip nat translations\ntcp 203.0.113.2:51024 192.168.10.50:51024 198.51.100.80:443 198.51.100.80:443",
+          expectedOutput: "tcp 203.0.113.2:51024  192.168.10.50:51024\n    198.51.100.80:443  198.51.100.80:443\n(جلسة HTTPS من الداخل بعنوان عام واحد ومنفذ مميز)",
           explanation: {
             ar: "PAT كامل وجدول ترجمة جلسة حية.",
             en: "Complete PAT and live session table.",
@@ -148,6 +149,7 @@ export const ccnaUnit4Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-R1(config)# ip nat inside source static 192.168.10.130 203.0.113.10\n! Firewall inbound: permit tcp any host 203.0.113.10 eq 443, deny rest\nHQ-R1# show ip nat translations | include 203.0.113.10",
+          expectedOutput: "--- 203.0.113.10  192.168.10.130  ---  ---\nمن الخارج: https://203.0.113.10 يصل للخادم، وبقية المنافذ محظورة",
           explanation: {
             ar: "نشر ثابت مقترن بسياسة منفذ واحد.",
             en: "Static publishing paired with single-port policy.",
@@ -181,6 +183,7 @@ export const ccnaUnit4Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-R1# show ip nat statistics\nHQ-R1# show ip nat translations\nHQ-R1# show access-lists 1",
+          expectedOutput: "show ip nat statistics ← ترجمات نشطة وعدادات hits/misses\nshow ip nat translations ← جلسات حية بعناوين داخلية/خارجية\nshow access-lists 1 ← سطر permit بعدّاد مطابقات متزايد",
           explanation: {
             ar: "إحصاءات وجدول وقائمة بترتيب تشخيص.",
             en: "Statistics, table, ACL in diagnosis order.",
@@ -419,7 +422,7 @@ export const ccnaUnit4Part1Lessons: CourseLesson[] = [
       "ثلاث خدمات لا تعمل شبكة بدونها: DHCP برقصة DORA وخيارات وحجوزات وترحيل عبر موجّه، DNS بسجلات وحل أسماء، NTP بمزامنة وقت وساعات سجلات وشهادات، وتهيئتها على موجّه الشركة وتشخيص أعطالها المترابطة.",
     summaryEn:
       "Three services no network runs without: DHCP DORA, options, reservations, router relay; DNS records and resolution; NTP synchronization for logs/certificates; configuring on the company router and diagnosing interlinked faults.",
-    duration: "65 دقيقة",
+    duration: "70 دقيقة",
     source:
       "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
     prerequisitesAr: ["دروس عنونة وVLAN وSVI سابقة."],
@@ -470,6 +473,7 @@ export const ccnaUnit4Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-R1(config)# ip dhcp excluded-address 192.168.10.1 192.168.10.10\nHQ-R1(config)# ip dhcp pool SALES\nHQ-R1(dhcp-config)# network 192.168.10.0 255.255.255.192\nHQ-R1(dhcp-config)# default-router 192.168.10.1\nHQ-R1(dhcp-config)# dns-server 192.168.10.140\nHQ-R1(dhcp-config)# lease 7\nHQ-R1(config)# interface vlan20\nHQ-R1(config-if)# ip helper-address 192.168.10.140\nHQ-R1# show ip dhcp binding",
+          expectedOutput: "show ip dhcp binding ←\n192.168.10.11  <MAC العميل>  <انتهاء بعد 7 أيام>  Automatic\nالعميل يستلم بوابة 192.168.10.1 وDNS ‏192.168.10.140",
           explanation: {
             ar: "مجموعة ببوابة وDNS واستثناء وترحيل قسم لمركزي.",
             en: "Pool gateway/DNS/exclusions; department relayed centrally.",
@@ -528,6 +532,7 @@ export const ccnaUnit4Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-R1(config)# ip domain name sanad.local\nHQ-R1(config)# ip name-server 192.168.10.140 8.8.8.8\nHQ-R1(config)# ntp server pool.ntp.org prefer\nHQ-R1(config)# clock timezone EET 2\nHQ-R1# show ntp status\nHQ-R1# show clock",
+          expectedOutput: "show ntp status ← Clock is synchronized\nshow clock ← الوقت المحلي EET (UTC+2) متزامنًا",
           explanation: {
             ar: "DNS وNTP ومنطقة زمنية بتحقق حالة.",
             en: "DNS, NTP, timezone with status verification.",
@@ -561,6 +566,7 @@ export const ccnaUnit4Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-R1# show ip dhcp pool\nHQ-R1# show ip dhcp binding\nHQ-R1# ping server1.sanad.local\nHQ-R1# show ntp associations",
+          expectedOutput: "show ip dhcp pool ← عناوين مستخدمة/متاحة في SALES\nping server1.sanad.local ← يُحلّ الاسم ويرد الخادم\nshow ntp associations ← خادم NTP بعلامة * (المختار)",
           explanation: {
             ar: "مجموعة وربط واسم ومزامنة بترتيب بصمات.",
             en: "Pool, bindings, name, sync in fingerprint order.",
@@ -773,7 +779,7 @@ export const ccnaUnit4Part1Lessons: CourseLesson[] = [
       "عيون الشبكة وذاكرتها: SNMP بإصداراته ومجتمعاته وMIB ومصائد، Syslog بمستويات خطورة وخادم مركزي، نقل تهيئات وصور IOS بـTFTP وFTP وSCP آمنًا، ونسخ احتياطي مجدول وموثق لأجهزة الشركة.",
     summaryEn:
       "Network eyes and memory: SNMP versions/communities/MIB/traps; Syslog severity and central server; config/IOS transfer via TFTP, FTP, secure SCP; scheduled documented device backups.",
-    duration: "55 دقيقة",
+    duration: "75 دقيقة",
     source:
       "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
     prerequisitesAr: ["دروس CLI وNTP سابقة وSSH تالٍ يكمل إدارة آمنة."],
@@ -821,6 +827,7 @@ export const ccnaUnit4Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-R1(config)# service timestamps log datetime msec localtime show-timezone\nHQ-R1(config)# logging host 192.168.10.140\nHQ-R1(config)# logging trap informational\nHQ-R1(config)# logging source-interface loopback0\nHQ-R1(config)# snmp-server group SANAD-RO v3 priv read SANAD-VIEW\nHQ-R1(config)# snmp-server user monitor SANAD-RO v3 auth sha **** priv aes 128 ****\nHQ-R1(config)# snmp-server host 192.168.10.140 version 3 priv monitor\nHQ-R1# show logging",
+          expectedOutput: "show logging ← سجلات مختومة بالوقت المحلي والمنطقة\nوتُرسل إلى 192.168.10.140 من مصدر Loopback0\nمصائد SNMPv3 مشفرة (priv) إلى الخادم نفسه",
           explanation: {
             ar: "سجلات مركزية وSNMPv3 مشفر قراءة فقط ومصائد إدارة.",
             en: "Central logging, encrypted read-only SNMPv3, management traps.",
@@ -902,6 +909,7 @@ export const ccnaUnit4Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "%LINK-3-UPDOWN: Interface GigabitEthernet0/2, changed state to down\n%SYS-5-CONFIG_I: Configured from console by admin on vty0\n%SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: admin] [Source: 192.168.10.99]",
+          expectedOutput: "%LINK-3-UPDOWN ← واجهة Gi0/2 سقطت (خطأ مستوى 3)\n%SYS-5-CONFIG_I ← تهيئة من admin عبر vty0 (إشعار 5)\n%SEC_LOGIN-4-LOGIN_FAILED ← دخول فاشل من 192.168.10.99 (تحذير 4)",
           explanation: {
             ar: "ثلاث رسائل مستويات ومعانٍ فورية.",
             en: "Three messages levels/immediate meanings.",
@@ -935,6 +943,7 @@ export const ccnaUnit4Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-R1# copy running-config scp://backup@192.168.10.140/HQ-R1-2026-12-28.cfg\nHQ-R1# verify /md5 flash:ios-image.bin\nHQ-R1# show archive",
+          expectedOutput: "copy ... scp://backup@192.168.10.140/HQ-R1-2026-12-28.cfg ← نُسخ مشفرًا\nverify /md5 flash:ios-image.bin ← بصمة MD5 للتحقق من سلامة الصورة",
           explanation: {
             ar: "نسخ مشفر مؤرخ وتحقق صورة بصمة.",
             en: "Encrypted dated copy, image hash verification.",
@@ -1157,7 +1166,7 @@ export const ccnaUnit4Part1Lessons: CourseLesson[] = [
       "عند ازدحام رابط لا تتساوى حركة: صوت حساس تأخير واهتزاز، فيديو حساس فقدان، بيانات تتحمل. نصنف ونوسم DSCP ونطابق طوابير وأولويات وشرطة حركة وتشكيلها، ونصمم QoS رابط فرع بلا تجويع بيانات.",
     summaryEn:
       "Congested-link traffic unequal: voice delay/jitter sensitive, video loss sensitive, data tolerant. Classify/mark DSCP, queue/prioritize, police/shape, design branch QoS without starving data.",
-    duration: "55 دقيقة",
+    duration: "75 دقيقة",
     source:
       "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
     prerequisitesAr: ["دروس VLAN صوتية وروابط وتوجيه سابقة."],
@@ -1205,6 +1214,7 @@ export const ccnaUnit4Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Branch-R1(config)# class-map match-any VOICE\nBranch-R1(config-cmap)# match dscp ef\nBranch-R1(config)# class-map match-any VIDEO\nBranch-R1(config-cmap)# match dscp af41\nBranch-R1(config)# policy-map WAN-OUT\nBranch-R1(config-pmap)# class VOICE\nBranch-R1(config-pmap-c)# priority 2000\nBranch-R1(config-pmap)# class VIDEO\nBranch-R1(config-pmap-c)# bandwidth percent 30\nBranch-R1(config-pmap)# class class-default\nBranch-R1(config-pmap-c)# fair-queue\nBranch-R1(config)# interface gigabitEthernet0/2\nBranch-R1(config-if)# service-policy output WAN-OUT",
+          expectedOutput: "الصوت (DSCP EF) أولوية حتى 2000 kbps\nالفيديو (AF41) ضمان 30% من الرابط\nالباقي fair-queue بعدالة بين التدفقات",
           explanation: {
             ar: "خروج صوت أولوية محدود وفيديو مضمون وعدالة افتراضية.",
             en: "Egress capped voice priority, guaranteed video, fair default.",
@@ -1267,6 +1277,7 @@ export const ccnaUnit4Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-R1# show policy-map interface gigabitEthernet0/2\n  Class-map: VOICE (match-any)\n    Priority: 2000 kbps\n  Class-map: class-default\n    fair-queue, drops under congestion",
+          expectedOutput: "Class-map: VOICE (match-any) Priority: 2000 kbps\nClass-map: class-default fair-queue\nوعند الازدحام تظهر drops في الافتراضية لا في الصوت",
           explanation: {
             ar: "عدادات سياسة أولوية وإسقاط افتراضي ازدحامًا.",
             en: "Policy counters priority/default drops congestion.",
@@ -1303,6 +1314,7 @@ export const ccnaUnit4Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "policy-map WAN-SHAPE\n class class-default\n  shape average 19000000\n  service-policy WAN-OUT",
+          expectedOutput: "الخروج يُشكَّل إلى 19 Mbps قبل حد المزوّد 20 Mbps\nفيُسقَط الفائض داخليًا بذكاء بدل إسقاط عشوائي عند المزوّد",
           explanation: {
             ar: "تشكيل 19M قبل شرطة مزوّد 20M قرار إسقاط داخلي ذكي.",
             en: "Shaping 19M before 20M provider policer smart internal drops.",

@@ -10,7 +10,7 @@ export const ccnaUnit6Part1Lessons: CourseLesson[] = [
       "من تهيئة جهاز جهاز إلى شبكة تدار مركزيًا: أثر أتمتة على تشغيل، طائرة تحكم وبيانات وإدارة، SDN ووحدة تحكم وواجهات شمالية وجنوبية، DNA Center وSD-WAN وACI تعرفًا، ومتى أتمتة تنفع ومتى تعقّد.",
     summaryEn:
       "From device-by-device config to centrally managed network: automation operational impact, control/data/management planes, SDN controller northbound/southbound interfaces, DNA Center/SD-WAN/ACI recognition, when automation helps versus complicates.",
-    duration: "55 دقيقة",
+    duration: "75 دقيقة",
     source:
       "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
     prerequisitesAr: ["وحدات سابقة كاملة خصوصًا إدارة ومراقبة."],
@@ -61,6 +61,7 @@ export const ccnaUnit6Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Manual: SSH x10 switches, copy/paste, hope consistency\nAutomated: intent/data -> template -> test lab -> staged push -> verify -> log\nPlanes: Data forwards | Control decides | Management configures/monitors",
+          expectedOutput: "يدوي: SSH لعشرة مبدّلات ولصق وأمل بالاتساق\nمؤتمت: نية/بيانات ← قالب ← مختبر ← دفع مرحلي ← تحقق ← سجل",
           explanation: {
             ar: "يدوي مقابل مؤتمت وطائرات شبكة ثلاث.",
             en: "Manual vs automated three network planes.",
@@ -153,6 +154,7 @@ export const ccnaUnit6Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Apps/Policy --Northbound API--> Controller --Southbound--> Switches/Routers/APs\nIntent: Sales -> AppServer:443 only | Controller renders ACL/VLAN/QoS + verifies",
+          expectedOutput: "نية «Sales ← AppServer:443 فقط» تدخل شمالًا عبر API\nووحدة التحكم تترجمها جنوبًا ACL/VLAN/QoS وتتحقق من الحالة",
           explanation: {
             ar: "نية شمالية ترجمة جنوبية تحقق حالة.",
             en: "Northbound intent southbound rendering state verification.",
@@ -186,6 +188,7 @@ export const ccnaUnit6Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Safe automation: lab test -> peer review -> 1 device -> group -> all\n                verify each stage, rollback ready, audit log",
+          expectedOutput: "مختبر ← مراجعة زميل ← جهاز واحد ← مجموعة ← الكل\nتحقق عند كل مرحلة وتراجع جاهز وسجل تدقيق",
           explanation: {
             ar: "نشر مرحلي تحقق وتراجع وسجل تدقيق.",
             en: "Staged rollout verification rollback audit log.",
@@ -434,7 +437,7 @@ export const ccnaUnit6Part1Lessons: CourseLesson[] = [
       "شبكة تُدار بطلبات ويب منظمة: REST وموارد وعناوين URL، أفعال GET وPOST وPUT وPATCH وDELETE وCRUD، رموز حالة، ترويسات ومصادقة رموز، وطلبات وحدة تحكم شبكة أمثلة قراءة وتعديل آمن.",
     summaryEn:
       "Network managed structured web requests: REST resources/URLs, GET/POST/PUT/PATCH/DELETE CRUD verbs, status codes, headers/token authentication, network-controller read/safe-modify request examples.",
-    duration: "60 دقيقة",
+    duration: "75 دقيقة",
     source:
       "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
     prerequisitesAr: ["درس أتمتة وSDN سابق ومعرفة HTTP أساسيات شبكات."],
@@ -485,6 +488,7 @@ export const ccnaUnit6Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             'GET /api/v1/network-device HTTP/1.1\nHost: controller.sanad.local\nAccept: application/json\nAuthorization: Bearer ****\n\nHTTP/1.1 200 OK\nContent-Type: application/json\n{"response":[{"hostname":"HQ-ASW1","reachabilityStatus":"Reachable"}]}',
+          expectedOutput: "HTTP/1.1 200 OK\nContent-Type: application/json\n{\"response\":[{\"hostname\":\"HQ-ASW1\",\"reachabilityStatus\":\"Reachable\"}]}",
           explanation: {
             ar: "طلب قراءة أجهزة واستجابة JSON ناجحة.",
             en: "Device read request successful JSON response.",
@@ -547,6 +551,7 @@ export const ccnaUnit6Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             'PATCH /api/v1/network-device/{id}\nAuthorization: Bearer ****\nContent-Type: application/json\n{"description":"HQ access switch floor 1"}\n-> 200 OK, then GET same resource to verify',
+          expectedOutput: "PATCH ← 200 OK\nGET للمورد نفسه ← description: \"HQ access switch floor 1\"",
           explanation: {
             ar: "تعديل جزئي وصف وتحقق قراءة بعده.",
             en: "Partial description modify read verify after.",
@@ -580,6 +585,7 @@ export const ccnaUnit6Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "401 token expired -> refresh/re-auth\n403 permission -> role/scope review\n404 resource -> URL/ID check\n429 rate -> backoff + pagination\n500 server -> controller health/logs, retry cautiously",
+          expectedOutput: "401 رمز منتهٍ ← تجديد | 403 صلاحية ← مراجعة دور\n404 مورد ← فحص URL/ID | 429 معدل ← تراجع وترقيم\n500 خادم ← صحة وحدة التحكم وسجلاتها",
           explanation: {
             ar: "رمز حالة إلى سبب وخطوة تالية.",
             en: "Status code cause next step.",
@@ -797,7 +803,7 @@ export const ccnaUnit6Part1Lessons: CourseLesson[] = [
       "لغة أتمتة المشتركة بيانات منظمة: JSON كائنات وقوائم وأنواع، YAML مسافة بادئة وقوائم خرائط، XML وسوم سمات، تحويل وتحقق مخطط وأخطاء صياغة، وبيانات شبكة أجهزة وVLAN وسياسات أمثلة عملية.",
     summaryEn:
       "Automation common language structured data: JSON objects/arrays/types, YAML indentation/lists/maps, XML tags/attributes, conversion/schema validation/syntax errors, network device/VLAN/policy data practical examples.",
-    duration: "55 دقيقة",
+    duration: "75 دقيقة",
     source:
       "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
     prerequisitesAr: ["درس REST APIs سابق."],
@@ -845,6 +851,7 @@ export const ccnaUnit6Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             '{"vlan":{"id":15,"name":"MARKETING","gateway":"192.168.11.1","active":true,"ports":["Gi0/5","Gi0/6"]}}\n\nvlan:\n  id: 15\n  name: MARKETING\n  gateway: 192.168.11.1\n  active: true\n  ports:\n    - Gi0/5\n    - Gi0/6\n\n<vlan id="15"><name>MARKETING</name><gateway>192.168.11.1</gateway></vlan>',
+          expectedOutput: "بيانات واحدة بثلاث صيغ: VLAN 15 MARKETING\nبوابة 192.168.11.1 نشطة على Gi0/5 وGi0/6",
           explanation: {
             ar: "بيانات VLAN واحدة JSON وYAML وXML.",
             en: "Same VLAN data JSON/YAML/XML.",
@@ -922,6 +929,7 @@ export const ccnaUnit6Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "# YAML correct indentation (spaces, not tabs)\ndevices:\n  - hostname: HQ-ASW1\n    vlans: [10, 20, 50]\n  - hostname: HQ-ASW2\n    vlans: [10, 20, 50]",
+          expectedOutput: "YAML صالح بمسافات لا Tab:\nجهازان HQ-ASW1 وHQ-ASW2 لكل منهما VLANs ‏[10, 20, 50]",
           explanation: {
             ar: "YAML أجهزة مسافة صحيحة قوائم متداخلة.",
             en: "YAML devices correct indentation nested lists.",
@@ -958,6 +966,7 @@ export const ccnaUnit6Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "devices:\n  - hostname: HQ-ASW1\n    role: access\n    vlans: [10, 20, 50]\n  - hostname: HQ-DSW1\n    role: distribution\n    vlans: [10, 20, 30, 40, 50]",
+          expectedOutput: "مصدر حقيقة: HQ-ASW1 وصول بـVLANs ‏10,20,50\nHQ-DSW1 توزيع بـ10,20,30,40,50 (يراجَع في Git)",
           explanation: {
             ar: "مصدر حقيقة أجهزة أدوار وVLANs مراجعة Git.",
             en: "Source truth devices roles/VLANs Git reviewed.",
@@ -1187,7 +1196,7 @@ export const ccnaUnit6Part1Lessons: CourseLesson[] = [
       "تهيئة شبكة ككود قابل مراجعة وتكرار: Ansible بلا وكيل SSH ووحدات شبكة ومخزون وقوالب Jinja2 ومتغيرات، حالة مطلوبة وIdempotency بلا تغيير عند تكرار، مقارنة Puppet وChef وTerraform أدوارًا، ونشر مرحلي آمن.",
     summaryEn:
       "Network config as reviewable repeatable code: agentless Ansible SSH network modules/inventory/Jinja2 templates/variables, desired state/idempotency no change on repeat, Puppet/Chef/Terraform role comparison, safe staged rollout.",
-    duration: "65 دقيقة",
+    duration: "75 دقيقة",
     source:
       "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
     prerequisitesAr: ["دروس YAML وأتمتة وSSH سابقة."],
@@ -1235,6 +1244,7 @@ export const ccnaUnit6Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             '# inventory.yml\naccess_switches:\n  hosts:\n    HQ-ASW1:\n    HQ-ASW2:\n  vars:\n    marketing_vlan: 15\n\n# playbook.yml\n- hosts: access_switches\n  gather_facts: false\n  tasks:\n    - name: Ensure marketing VLAN\n      cisco.ios.ios_vlans:\n        config:\n          - vlan_id: "{{ marketing_vlan }}"\n            name: MARKETING\n            state: active\n        state: merged',
+          expectedOutput: "$ ansible-playbook playbook.yml\nTASK [Ensure marketing VLAN] ← changed على HQ-ASW1 وHQ-ASW2\nإعادة التشغيل ← ok بلا changed (حالة مطلوبة محققة)",
           explanation: {
             ar: "مخزون وPlaybook حالة مطلوبة VLAN بلا أوامر عمياء.",
             en: "Inventory/desired-state VLAN playbook no blind commands.",
@@ -1331,6 +1341,7 @@ export const ccnaUnit6Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "{# Jinja2 template #}\nvlan {{ marketing_vlan }}\n name MARKETING\ninterface {{ marketing_port }}\n switchport mode access\n switchport access vlan {{ marketing_vlan }}\n description Marketing access",
+          expectedOutput: "بعد التصيير بقيم marketing_vlan=15 ومنفذ Gi0/5:\nvlan 15 / name MARKETING\ninterface Gi0/5 / switchport access vlan 15",
           explanation: {
             ar: "قالب Jinja2 متغيرات VLAN ومنفذ تهيئة متسقة.",
             en: "Jinja2 template VLAN/port variables consistent config.",
@@ -1364,6 +1375,7 @@ export const ccnaUnit6Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Rollout: lab -> check/diff -> 1 switch -> verify -> group -> verify -> all\nRollback trigger pre-agreed; previous Git version + config backup ready",
+          expectedOutput: "مختبر ← فحص diff ← مبدّل واحد وتحقق ← مجموعة وتحقق ← الكل\nعند محفّز التراجع: نسخة Git السابقة ونسخة الإعداد جاهزتان",
           explanation: {
             ar: "نشر مرحلي تحقق معيار تراجع مسبق.",
             en: "Staged rollout verification pre-agreed rollback criteria.",

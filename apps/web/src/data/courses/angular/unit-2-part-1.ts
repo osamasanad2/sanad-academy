@@ -11,7 +11,7 @@ export const angularUnit2Part1: CourseLesson[] = [
       "كيف يعمل نظام حقن التبعيات (Dependency Injection) في Angular 19، ومتى تستخدم `@Injectable({ providedIn: 'root' })` لإنشاء خدمات Singleton قابلة للتقليم (Tree-shakable)، وكيف تتفاعل المحاقن الهرمية (`root` و`route` و`component`) مع دورة حياة الكائنات، والفرق بين الدالة الحديثة `inject()` والحقن عبر المنشئ (Constructor)، وكيفية تعريف `InjectionToken` للإعدادات والتجريدات، واستبدال المزوّدات في الاختبارات.",
     summaryEn:
       "How Angular 19 Dependency Injection works, when to use `@Injectable({ providedIn: 'root' })` for tree-shakable singletons, how hierarchical injectors (`root`, route, and component) scope instance lifetimes, functional `inject()` vs constructor injection, defining `InjectionToken` for configuration and abstractions, and overriding providers in unit tests.",
-    duration: "55 دقيقة",
+    duration: "90 دقيقة",
     source: "https://angular.dev/guide/di",
     prerequisitesAr: [
       "إتقان المكوّنات المستقلة (Standalone Components) والبيانات الوصفية لـ `@Component` في Angular 19.",
@@ -80,6 +80,7 @@ export class CartService {
     this.itemsState.set([]);
   }
 }`,
+          expectedOutput: "ابتداءً items() → [] وtotalCents() → 0\nadd({priceCents:1500,...}) ← totalCents() → 1500\nclear() ← items() → [] وtotalCents() → 0",
           explanation: {
             ar: "تحفظ `CartService` حالة السلة عبر `signal` خاص وتُصدِر قراءة فقط (`asReadonly()`) مع مجموع محسوب (`computed`)، وتبقى Singleton قابلة للتقليم بفضل `providedIn: 'root'`.",
             en: "`CartService` encapsulates state inside a private `signal`, exposes read-only access plus a `computed` total, and remains a tree-shakable singleton via `providedIn: 'root'`.",
@@ -192,7 +193,7 @@ export class CartService {
           snippet: `import { Component, inject } from "@angular/core";
 import { CartService } from "./cart.service";
 
-// Reusable helper function — only works inside an injection context
+// دالة مساعدة قابلة لإعادة الاستخدام — تعمل داخل سياق الحقن فقط
 export function useCartCount(): () => number {
   const cart = inject(CartService);
   return () => cart.items().length;
@@ -207,7 +208,7 @@ export function useCartCount(): () => number {
   \`,
 })
 export class CartBadgeComponent {
-  // Optional dependency using options object instead of @Optional()
+  // تبعية اختيارية بكائن خيارات بدل @Optional()
   private readonly parentCart = inject(CartService, { optional: true, skipSelf: true });
   protected readonly itemCount = useCartCount();
 
@@ -215,6 +216,7 @@ export class CartBadgeComponent {
     return this.parentCart !== null;
   }
 }`,
+          expectedOutput: "[يظهر] Cart: 0 ← يزيد مع كل إضافة للسلة\n(العدد يأتي من useCartCount دون تمرير خصائص)",
           explanation: {
             ar: "لاحظ أن `inject()` يجب استدعاؤها أثناء تهيئة الحقول أو داخل `constructor`، ولا يصح استدعاؤها داخل `ngOnInit` أو معالجات الأحداث مثل `(click)` لأن سياق الحقن يكون قد انتهى.",
             en: "Notice that `inject()` must execute during field initialization or construction—calling it inside `ngOnInit` or a `(click)` handler throws `NG0203` because no injection context is active.",
@@ -261,6 +263,7 @@ export class CoursesApiService {
     return \`\${this.config.baseUrl}/courses\`;
   }
 }`,
+          expectedOutput: "buildCoursesUrl() → \"/api/v1/courses\"",
           explanation: {
             ar: "يمكن استبدال قيمة `API_CONFIG` في `app.config.ts` باستخدام `{ provide: API_CONFIG, useValue: { baseUrl: 'https://api.example.com', timeoutMs: 5000 } }` أو في الاختبارات.",
             en: "You can override `API_CONFIG` in `app.config.ts` or in tests using `{ provide: API_CONFIG, useValue: { baseUrl: 'https://api.example.com', timeoutMs: 5000 } }`.",
@@ -302,6 +305,7 @@ describe("CoursesApiService", () => {
     expect(service.buildCoursesUrl()).toBe("https://mock.local/api/courses");
   });
 });`,
+          expectedOutput: "$ ng test\n✓ uses overridden API_CONFIG value\n(buildCoursesUrl أعادت https://mock.local/api/courses)",
           explanation: {
             ar: "`TestBed.inject(...)` يحصل على الخدمة من محقن الاختبار مع حقن القيمة الوهمية لـ `API_CONFIG` تلقائيًا.",
             en: "`TestBed.inject(...)` resolves the service from the test injector, automatically wiring the fake `API_CONFIG` value.",
@@ -593,7 +597,7 @@ export class DiDemoComponent {
       'بناء نماذج قابلة للصيانة ومضبوطة الأنواع باستخدام `FormGroup` و`FormControl` و`FormArray` و`NonNullableFormBuilder`، وكتابة محقِّقات (Validators) مخصّصة متزامنة وغير متزامنة، وعرض الأخطاء بطريقة متاحة لقارئات الشاشة (`aria-invalid`, `aria-describedby`, `role="alert"`)، ومراقبة `valueChanges` و`statusChanges`، وفهم لماذا يظل التحقق على العميل لتحسين التجربة فقط.',
     summaryEn:
       'Building strongly typed, maintainable forms with `FormGroup`, `FormControl`, `FormArray`, and `NonNullableFormBuilder`, writing built-in and custom sync/async validators, rendering accessible error messages (`aria-invalid`, `aria-describedby`, `role="alert"`), observing `valueChanges`/`statusChanges`, and remembering client validation is UX only.',
-    duration: "60 دقيقة",
+    duration: "90 دقيقة",
     source: "https://angular.dev/guide/forms/reactive-forms",
     prerequisitesAr: [
       "إتقان المكوّنات المستقلة والتحكم في القالب (`@if`, `@for`).",
@@ -685,6 +689,7 @@ export class CourseEditorComponent {
     void payload;
   }
 }`,
+          expectedOutput: "[يظهر] Title [حقل] ووسم angular [Remove] [Add tag] [Save]\nAdd tag ← حقل وسم فارغ جديد | Remove ← يحذف الوسم\nإرسال صالح ← payload = { title, tags: [...] }",
           explanation: {
             ar: "`getRawValue()` يُرجع `{ title: string; tags: string[] }` بدون `null` ويشمل أيضًا أي حقول معطّلة (disabled) بخلاف `form.value` التي تتجاهلها.",
             en: "`getRawValue()` returns `{ title: string; tags: string[] }` with no `null` widening, and also includes disabled controls unlike `form.value`.",
@@ -711,14 +716,14 @@ export class CourseEditorComponent {
           snippet: `import { AbstractControl, AsyncValidatorFn, ValidationErrors, ValidatorFn } from "@angular/forms";
 import { Observable, map, of, timer } from "rxjs";
 
-// Synchronous validator: forbid whitespace-only values
+// محقّق متزامن: منع القيم المكوّنة من مسافات فقط
 export const noBlankOnly: ValidatorFn = (
   control: AbstractControl<string>,
 ): ValidationErrors | null => {
   return control.value.trim().length === 0 ? { blankOnly: true } : null;
 };
 
-// Async validator: simulate checking slug availability on the server
+// محقّق غير متزامن: محاكاة فحص توفر المعرف على الخادم
 export function uniqueSlugValidator(takenSlugs: readonly string[]): AsyncValidatorFn {
   return (control: AbstractControl<string>): Observable<ValidationErrors | null> => {
     const candidate = control.value.trim().toLowerCase();
@@ -730,6 +735,7 @@ export function uniqueSlugValidator(takenSlugs: readonly string[]): AsyncValidat
     );
   };
 }`,
+          expectedOutput: "noBlankOnly('   ') → { blankOnly: true } | noBlankOnly('angular') → null\nslug محجوز ← بعد 250ms: { slugTaken: true } | متاح ← null",
           explanation: {
             ar: "المحقِّق الجاهز للتصريف يرجع `null` عندما ينجح الفحص؛ وتخصيص مفتاح خطأ واضح مثل `slugTaken` يسهّل عرض الرسالة المناسبة عبر طبقة الترجمة.",
             en: "Validators return `null` on success; returning descriptive error keys like `slugTaken` makes rendering localized UI messages straightforward.",
@@ -816,6 +822,7 @@ export function uniqueSlugValidator(takenSlugs: readonly string[]): AsyncValidat
     </p>
   }
 </div>`,
+          expectedOutput: "بريد خاطئ بعد اللمس ← Please enter a valid email address.\nوaria-invalid=true وaria-describedby=user-email-error\nبريد صحيح ← تختفي الرسالة والسِّمتان معًا",
           explanation: {
             ar: "إرجاع `null` لسمتَي `aria-invalid` و`aria-describedby` عند عدم وجود خطأ يزيل السمة بالكامل من DOM بدلًا من ربط الحقل بمعرّف غير موجود.",
             en: "Binding `null` removes `aria-invalid` and `aria-describedby` from the DOM when no error is rendered, avoiding dangling ID references.",
@@ -1140,7 +1147,7 @@ export class SignupFormDemoComponent {
       "إعداد الموجّه الحديث عبر `provideRouter` في `app.config.ts`، وتصميم المسارات المتداخلة باستخدام `<router-outlet>`، وقراءة معلمات المسار والاستعلام مباشرةً كمدخلات مكوّن عبر `withComponentInputBinding()`، وتقسيم الحزم عبر `loadComponent` و`loadChildren`، وكتابة الحراس الوظيفية (`CanActivateFn`) والمحوِّلات (`ResolveFn`)، وتنسيق الروابط النشطة بـ `routerLinkActive` وإدارة عناوين الصفحات بـ `TitleStrategy`.",
     summaryEn:
       "Configuring the standalone router with `provideRouter` in `app.config.ts`, structuring nested routes with `<router-outlet>`, binding route/query params directly to component inputs via `withComponentInputBinding()`, lazy loading with `loadComponent`/`loadChildren`, writing functional guards (`CanActivateFn`) and resolvers (`ResolveFn`), styling active links with `routerLinkActive`, and customizing page titles with `TitleStrategy`.",
-    duration: "60 دقيقة",
+    duration: "85 دقيقة",
     source: "https://angular.dev/guide/routing",
     prerequisitesAr: [
       "إتقان المكوّنات المستقلة واستخدام `input()` (Signal Inputs) في Angular 19.",
@@ -1218,6 +1225,7 @@ export const routes: Routes = [
 export const appConfig: ApplicationConfig = {
   providers: [provideRouter(routes, withComponentInputBinding())],
 };`,
+          expectedOutput: "/ ← تحويل إلى /courses (قائمة الدورات، عنوان التبويب Courses)\n/dashboard ← تحويل إلى /dashboard/overview\nأي مسار مجهول ← صفحة Not Found",
           explanation: {
             ar: "`provideRouter` يضبط شجرة المسارات مع تفعيل ربط المعلمات بمدخلات المكوّن تلقائيًا، كما يستخدم كل مسار `loadComponent` لتحميله عند الطلب فقط.",
             en: "`provideRouter` wires the route tree with automatic input binding, and every route uses `loadComponent` so it downloads only when navigated to.",
@@ -1253,11 +1261,12 @@ export const appConfig: ApplicationConfig = {
   \`,
 })
 export class CourseDetailComponent {
-  // Bound automatically from route param ":slug"
+  // يُربط تلقائيًا من معامل المسار :slug
   readonly slug = input.required<string>();
-  // Bound automatically from query param "?tab=..."
+  // يُربط تلقائيًا من معامل الاستعلام ?tab=...
   readonly tab = input<string>("overview");
 }`,
+          expectedOutput: "/courses/angular-basics?tab=quiz ←\nCourse: angular-basics\nActive tab: quiz",
           explanation: {
             ar: "عند الانتقال إلى `/courses/angular-basics?tab=quiz`، تصبح قيمة `slug()` هي `'angular-basics'` وقيمة `tab()` هي `'quiz'` وتتحدثان تلقائيًا إذا تغيّر الرابط دون إعادة إنشاء المكوّن.",
             en: "Navigating to `/courses/angular-basics?tab=quiz` sets `slug()` to `'angular-basics'` and `tab()` to `'quiz'`, updating reactively on same-component navigations.",
@@ -1297,6 +1306,7 @@ export const courseResolver: ResolveFn<CourseSummary> = (route) => {
   const slug = route.paramMap.get("slug") ?? "";
   return courses.getBySlug(slug);
 };`,
+          expectedOutput: "غير مسجّل ← تحويل إلى /login دون تفعيل المسار\nمسجّل ← يُفعَّل المسار بعد جلب ملخص الدورة بالـresolver",
           explanation: {
             ar: "`authGuard` يسمح بالدخول أو يحوّل المسار بسلاسة إلى `/login`، بينما يجلب `courseResolver` البيانات المطلوبة قبل تفعيل المكوّن.",
             en: "`authGuard` either allows activation or cleanly redirects via `UrlTree`, while `courseResolver` prefetches required data before activating the route.",
@@ -1404,6 +1414,7 @@ export class AppTitleStrategy extends TitleStrategy {
     this.title.setTitle(pageTitle ? \`\${pageTitle} | Angular App\` : "Angular App");
   }
 }`,
+          expectedOutput: "مسار عنوانه Courses ← عنوان التبويب: Courses | Angular App\nمسار بلا عنوان ← Angular App",
           explanation: {
             ar: "`this.buildTitle(snapshot)` يجمع قيمة `title` من أعمق مسار نشط، ثم تضيف الاستراتيجية اللاحقة الموحّدة لكل صفحات التطبيق.",
             en: "`this.buildTitle(snapshot)` extracts the active route's `title`, and the strategy appends a consistent suffix across every page.",

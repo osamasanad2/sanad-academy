@@ -10,7 +10,7 @@ export const csFoundationsUnit1Part2Lessons: CourseLesson[] = [
       "المنطق لغة الحاسوب الأم: AND وOR وNOT وXOR تحكم الشروط في برامجك والبوابات في معالجك واستعلامات بحثك وصلاحيات أنظمتك. جداول حقيقة وقوانين دي مورغان وتبسيط تعبيرات وبناء نصف جامع من بوابات، حتى ترى كيف تولد الحسابات من قرارات ثنائية بسيطة.",
     summaryEn:
       "Logic is the computer's mother tongue: AND, OR, NOT, and XOR govern conditions in your programs, gates in your processor, search queries, and system permissions. Truth tables, De Morgan's laws, expression simplification, and building a half adder from gates, until you see how arithmetic is born from simple binary decisions.",
-    duration: "65 دقيقة",
+    duration: "85 دقيقة",
     source:
       "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/",
     prerequisitesAr: [
@@ -426,7 +426,7 @@ False False True True True`,
       "قلب علوم الحاسوب النابض: خوارزميات بحث وفرز وتكرار، وقياس كلفتها بـBig-O دون تشغيل، ولماذا ينهار حل تربيعي عند مليون عنصر بينما يطير لوغاريتمي، وصحة الخوارزمية وحالاتها الحدية، قبل كورس الخوارزميات المتخصص.",
     summaryEn:
       "The beating heart of computer science: search, sort, and recursion algorithms, measuring cost with Big-O without running, why a quadratic solution collapses at a million items while a logarithmic one flies, and algorithm correctness with edge cases, before the specialized algorithms course.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source:
       "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/",
     prerequisitesAr: [
@@ -882,7 +882,7 @@ None 7 9`,
       "الخوارزمية نصف الحل وهيكل البيانات نصفه الآخر: مصفوفة وقائمة مرتبطة ومكدس وطابور وشجرة ورسم وتجزئة، وعمليات كل منها وكلفتها، ونوع بيانات مجرد يفصل الواجهة عن التنفيذ، ولمحة قواعد بيانات، قبل كورسي هياكل البيانات وقواعد البيانات.",
     summaryEn:
       "The algorithm is half the solution and the data structure the other half: array, linked list, stack, queue, tree, graph, and hash table, each one's operations and costs, abstract data types separating interface from implementation, and a database glimpse, before the data structures and databases courses.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source:
       "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/",
     prerequisitesAr: [

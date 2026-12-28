@@ -11,7 +11,7 @@ export const ccnaUnit3Part1Lessons: CourseLesson[] = [
       "كيف يقرر الموجّه مصير كل حزمة: قراءة جدول التوجيه سطرًا سطرًا، رموز المصادر C وS وO، أطول بادئة مطابقة أولًا، المسافة الإدارية بين المصادر، المقياس داخل البروتوكول، والقفزة التالية والواجهة الخارجة، مع تتبع حزم عبر شبكة الشركة.",
     summaryEn:
       "How a router decides every packet's fate: reading the routing table line by line, source codes C, S, O, longest prefix match first, administrative distance between sources, metric within a protocol, next hop and exit interface, tracing packets across the company network.",
-    duration: "60 دقيقة",
+    duration: "75 دقيقة",
     source:
       "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
     prerequisitesAr: ["وحدتا الأساسيات والوصول، خصوصًا العنونة وSVI."],
@@ -61,6 +61,7 @@ export const ccnaUnit3Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-R1# show ip route\nCodes: C - connected, S - static, O - OSPF, * - candidate default\nGateway of last resort is 203.0.113.1 to network 0.0.0.0\nC    192.168.10.0/26 is directly connected, GigabitEthernet0/0\nC    192.168.10.64/26 is directly connected, GigabitEthernet0/1\nO    10.40.0.0/24 [110/20] via 10.255.0.2, Serial0/0/0\nS*   0.0.0.0/0 [1/0] via 203.0.113.1\nHQ-R1# show ip route 192.168.10.70",
+          expectedOutput: "Gateway of last resort is 203.0.113.1\nC 192.168.10.0/26 وC 192.168.10.64/26\nO 10.40.0.0/24 [110/20] via 10.255.0.2\nS* 0.0.0.0/0 [1/0] via 203.0.113.1",
           explanation: {
             ar: "جدول بمسارات متصلة وOSPF وافتراضي ثابت.",
             en: "Table with connected, OSPF, and static default routes.",
@@ -129,6 +130,7 @@ export const ccnaUnit3Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "! OSPF route installed; floating static waits\nO    10.40.0.0/24 [110/20] via 10.255.0.2\n! configured but not installed: ip route 10.40.0.0 255.255.255.0 10.255.0.6 130",
+          expectedOutput: "المثبت في الجدول: O 10.40.0.0/24 [110/20]\nالثابت العائم بمسافة 130 مهيأ لكن غير مثبت\nعند سقوط OSPF يظهر الثابت مكانه",
           explanation: {
             ar: "عائمة بمسافة 130 تنتظر سقوط OSPF.",
             en: "Floating AD 130 waiting for OSPF to fall.",
@@ -165,6 +167,7 @@ export const ccnaUnit3Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             'HQ-R1# show ip route 198.51.100.25\nRouting entry for 0.0.0.0/0, supernet\n  Known via "static", distance 1, metric 0, candidate default path\n  Routing Descriptor Blocks:\n  * 203.0.113.1, via GigabitEthernet0/2',
+          expectedOutput: "Routing entry for 0.0.0.0/0, supernet\nKnown via \"static\", distance 1, metric 0\n* 203.0.113.1, via GigabitEthernet0/2",
           explanation: {
             ar: "وجهة مجهولة يلتقطها الافتراضي نحو المزوّد.",
             en: "Unknown destination caught by default toward provider.",
@@ -381,7 +384,7 @@ export const ccnaUnit3Part1Lessons: CourseLesson[] = [
       "تحكم يدوي كامل حيث يناسب: مسارات شبكة وافتراضية ومضيف /32، قفزة تالية مقابل واجهة خارجة، ثابتة عائمة للاحتياط، ملخص ثابت، ومتى الثابت أفضل من الديناميكي ومتى يصبح عبئًا، مع بناء توجيه فرع الشركة كاملًا بلا بروتوكول.",
     summaryEn:
       "Full manual control where it fits: network, default, and /32 host routes, next hop versus exit interface, floating backup statics, summary statics, when static beats dynamic and when it becomes burden, building complete branch routing with no protocol.",
-    duration: "60 دقيقة",
+    duration: "80 دقيقة",
     source:
       "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
     prerequisitesAr: ["درس جدول التوجيه وقرار التمرير السابق."],
@@ -432,6 +435,7 @@ export const ccnaUnit3Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Branch-R1(config)# ip route 0.0.0.0 0.0.0.0 10.255.0.1 name TO-HQ-DEFAULT\nHQ-R1(config)# ip route 10.40.0.0 255.255.255.0 10.255.0.2 name BRANCH-SUMMARY\nHQ-R1(config)# ip route 0.0.0.0 0.0.0.0 203.0.113.1 name TO-ISP-DEFAULT\nHQ-R1# show ip route static",
+          expectedOutput: "show ip route static ←\nS 10.40.0.0/24 via 10.255.0.2 (BRANCH-SUMMARY)\nS* 0.0.0.0/0 via 203.0.113.1 (TO-ISP-DEFAULT)",
           explanation: {
             ar: "افتراضي فرع وملخص عودة وافتراضي مزوّد موثقة بالأسماء.",
             en: "Branch default, return summary, provider default—named and documented.",
@@ -516,6 +520,7 @@ export const ccnaUnit3Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-R1(config)# ip route 10.40.0.10 255.255.255.255 10.255.0.6 name BACKUP-SERVER-HOST\nHQ-R1(config)# ip route 10.40.0.0 255.255.255.0 10.255.0.6 130 name BRANCH-FLOATING-BACKUP",
+          expectedOutput: "S 10.40.0.10/32 via 10.255.0.6 (BACKUP-SERVER-HOST) مثبت دائمًا\nالعائم /24 بمسافة 130 ينتظر غياب المسار الأفضل",
           explanation: {
             ar: "مضيف /32 مقصود وعائم احتياطي موثقان.",
             en: "Deliberate /32 host and documented floating backup.",
@@ -549,6 +554,7 @@ export const ccnaUnit3Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-R1# show ip route static\nHQ-R1# show running-config | include ip route\nHQ-R1# ping 10.255.0.2\nHQ-R1# traceroute 10.40.0.10",
+          expectedOutput: "ping 10.255.0.2 ← !!!!! (القفزة التالية حية)\ntraceroute 10.40.0.10 ← قفزات متتالية حتى الوجهة\nإن غاب المسار من show ip route static فهو غير مثبت رغم تهيئته",
           explanation: {
             ar: "مقارنة مثبت بمهيأ وفحص قفزة ووجهة.",
             en: "Comparing installed versus configured; probing hop and destination.",
@@ -790,7 +796,7 @@ export const ccnaUnit3Part1Lessons: CourseLesson[] = [
       "توجيه ديناميكي قياسي مفتوح: فكرة حالة الرابط وخريطة الشبكة الكاملة، معرف موجّه، تهيئة OSPFv2 بمنطقة 0 وواجهات نشطة وسلبية، تكلفة بعكس عرض النطاق، وجداول جيران وطوبولوجيا وتوجيه، مع بناء OSPF بين مقر وفرع الشركة.",
     summaryEn:
       "Open-standard dynamic routing: link-state idea and full network map, router ID, OSPFv2 configuration with area 0 and active/passive interfaces, bandwidth-inverse cost, neighbor/topology/routing tables, building OSPF between company HQ and branch.",
-    duration: "70 دقيقة",
+    duration: "75 دقيقة",
     source:
       "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
     prerequisitesAr: ["درسا جدول التوجيه والثابت السابقان."],
@@ -841,6 +847,7 @@ export const ccnaUnit3Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-R1(config)# router ospf 1\nHQ-R1(config-router)# router-id 1.1.1.1\nHQ-R1(config-router)# auto-cost reference-bandwidth 10000\nHQ-R1(config-router)# passive-interface default\nHQ-R1(config-router)# no passive-interface gigabitEthernet0/2\nHQ-R1(config-router)# network 192.168.10.0 0.0.0.255 area 0\nHQ-R1(config-router)# network 10.255.0.0 0.0.0.3 area 0\nHQ-R1# show ip ospf neighbor\nHQ-R1# show ip route ospf",
+          expectedOutput: "show ip ospf neighbor ← 2.2.2.2 FULL عبر Gi0/2\nshow ip route ospf ← مسارات O نحو شبكات الفرع",
           explanation: {
             ar: "OSPF بمعرف مقصود وسلبية افتراضية ونشاط رابط فقط.",
             en: "OSPF with deliberate ID, default passive, link-only activity.",
@@ -896,6 +903,7 @@ export const ccnaUnit3Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-R1# show ip ospf neighbor\nNeighbor ID  Pri  State    Dead Time  Address      Interface\n2.2.2.2      1    FULL/  - 00:00:35   10.255.0.2   GigabitEthernet0/2\nHQ-R1# show ip ospf interface brief\nHQ-R1# show ip route ospf",
+          expectedOutput: "2.2.2.2  1  FULL/  -  00:00:35  10.255.0.2  GigabitEthernet0/2\nواجهات OSPF نشطة على رابط الفرع فقط (الباقي passive)",
           explanation: {
             ar: "جار كامل FULL وفحص واجهات ومسارات OSPF.",
             en: "Full neighbor plus interface and route checks.",
@@ -932,6 +940,7 @@ export const ccnaUnit3Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-R1(config)# interface gigabitEthernet0/3\nHQ-R1(config-if)# description Backup link to Branch (higher cost)\nHQ-R1(config-if)# ip ospf cost 100\nHQ-R1# show ip route 10.40.0.0",
+          expectedOutput: "O 10.40.0.0/24 عبر الرابط الأساسي بتكلفة أقل\nالرابط الاحتياطي بتكلفة 100 لا يُستخدم إلا عند سقوط الأساسي",
           explanation: {
             ar: "رفع تكلفة احتياطي ليبقى ثانويًا مقصودًا.",
             en: "Raising backup cost to keep it deliberately secondary.",
@@ -1161,7 +1170,7 @@ export const ccnaUnit3Part1Lessons: CourseLesson[] = [
       "لماذا لا يصبح الجاران جارين كاملين: حالات Down إلى Full، انتخاب DR وBDR على شبكات متعددة الوصول، شروط تطابق Hello من منطقة وقناع ومؤقتات ومصادقة وMTU، وأنواع شبكات OSPF، ومنهج تشخيص تجاور عالق خطوة بخطوة.",
     summaryEn:
       "Why neighbors never reach Full: Down-to-Full states, DR/BDR election on multi-access networks, Hello matching conditions—area, mask, timers, authentication, MTU—OSPF network types, and a step-by-step stuck-adjacency diagnosis method.",
-    duration: "65 دقيقة",
+    duration: "80 دقيقة",
     source:
       "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
     prerequisitesAr: ["درس OSPF أحادي المنطقة السابق إلزامي."],
@@ -1212,6 +1221,7 @@ export const ccnaUnit3Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-R1# show ip ospf neighbor\nNeighbor ID  Pri  State      Dead Time  Address      Interface\n2.2.2.2      1    FULL/DR    00:00:35   10.255.0.2   Gi0/2\n3.3.3.3      1    2-WAY/DROTHER 00:00:38 10.255.0.3 Gi0/2\n! 2-WAY with DROTHER is normal; FULL expected with DR/BDR",
+          expectedOutput: "2.2.2.2 FULL/DR (طبيعي)\n3.3.3.3 2-WAY/DROTHER (طبيعي أيضًا على مقطع متعدد الوصول)",
           explanation: {
             ar: "Full مع DR و2-Way طبيعي مع غيره على متعددة الوصول.",
             en: "Full with DR, normal 2-Way with DROTHER on multi-access.",
@@ -1297,6 +1307,7 @@ export const ccnaUnit3Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-R1(config)# interface gigabitEthernet0/2\nHQ-R1(config-if)# ip ospf network point-to-point\nHQ-R1(config-if)# description OSPF link to Branch - no DR election\n! Multi-access alternative: ip ospf priority 100 (DR) / 50 (BDR) / 0 (never)",
+          expectedOutput: "show ip ospf neighbor ← الحالة FULL/  - بلا DR/BDR\nلأن الرابط point-to-point بين موجّهين فقط",
           explanation: {
             ar: "نقطة لنقطة لرابط موجّهين وأولويات لمقطع متعدد.",
             en: "Point-to-point for two-router link; priorities for multi-access.",
@@ -1330,6 +1341,7 @@ export const ccnaUnit3Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-R1# show ip ospf interface gigabitEthernet0/2\n  Network Type POINT_TO_POINT, Cost: 10\n  Timer intervals configured, Hello 10, Dead 40, Wait 40\n  Neighbor Count is 1, Adjacent neighbor count is 1",
+          expectedOutput: "Network Type POINT_TO_POINT, Cost: 10\nHello 10, Dead 40, Wait 40\nNeighbor Count is 1, Adjacent neighbor count is 1",
           explanation: {
             ar: "نوع شبكة ومؤقتات وجيران في عرض واحد.",
             en: "Network type, timers, neighbors in one view.",

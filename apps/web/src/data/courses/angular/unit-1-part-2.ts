@@ -11,7 +11,7 @@ export const angularUnit1Part2: CourseLesson[] = [
       "فهم نموذج التفاعلية الدقيقة في Angular 19 باستخدام الإشارات (`Signals`): إنشاء الحالة القابلة للكتابة عبر `signal()` وتحديثها بـ`set()` و`update()`، بناء القيم المشتقّة الكسولة والمحفوظة مؤقتًا بـ`computed()`، استخدام `effect()` للآثار الجانبية بأمان وتجنّب مزامنة الحالة كنمط مضاد، التعرف على `linkedSignal()` الجديدة في Angular 19، وكيف تمهّد الإشارات الطريق إلى اكتشاف التغييرات دون `zone.js` (`zoneless`).",
     summaryEn:
       "Understanding fine-grained reactivity in Angular 19 with Signals: creating writable state via `signal()` and updating it with `set()` and `update()`, deriving lazy memoized values with `computed()`, using `effect()` safely for side effects while avoiding state-sync antipatterns, adopting Angular 19's `linkedSignal()`, and how Signals pave the way toward zoneless change detection.",
-    duration: "60 دقيقة",
+    duration: "100 دقيقة",
     source: "https://angular.dev/guide/signals",
     prerequisitesAr: [
       "أساسيات Angular 19: المكوّنات المستقلة (`standalone components`) وبنية القوالب الحديثة (`@if` و`@for`).",
@@ -63,7 +63,7 @@ export interface LessonFilter {
 }
 
 const _count = signal(0);
-// Expose read-only view outside the owning class/service
+// عرض للقراءة فقط خارج الصنف أو الخدمة المالكة
 export const count = _count.asReadonly();
 
 _count.set(1);
@@ -74,11 +74,12 @@ const filter = signal<LessonFilter>({
   onlyBookmarked: false,
 });
 
-// Always return a new object reference so Object.is detects the change
+// أعد دائمًا مرجع كائن جديد ليلتقط Object.is التغيير
 filter.update((current) => ({
   ...current,
   query: "signals",
 }));`,
+          expectedOutput: "count() → 2\nfilter() → { query: \"signals\", onlyBookmarked: false }",
           explanation: {
             ar: "نستدعي الإشارة كدالة `count()` لقراءتها، ونمرّر مرجع كائن جديد داخل `update()` لتنبيه المستهلكين، ونستخدم `asReadonly()` لحماية الحالة من التعديل الخارجي.",
             en: "Call the signal as a function (`count()`) to read it, return a fresh object reference in `update()` so consumers are notified, and expose `asReadonly()` to prevent external mutation.",
@@ -182,16 +183,17 @@ const quantity = signal(2);
 const applyDiscount = signal(false);
 const discountRate = signal(0.15);
 
-// Dynamic tracking: discountRate is only tracked when applyDiscount() is true
+// تتبع ديناميكي: لا يُتتبع discountRate إلا عند تفعيل الخصم
 const total = computed(() => {
   const subtotal = price() * quantity();
   return applyDiscount() ? subtotal * (1 - discountRate()) : subtotal;
 });
 
-console.log(total()); // 240 (discountRate changes won't trigger recompute yet)
-discountRate.set(0.2); // total stays cached at 240
+console.log(total()); // 240 (تغيير discountRate لن يعيد الحساب بعد)
+discountRate.set(0.2); // يبقى المجموع مخزّنًا عند 240
 applyDiscount.set(true);
-console.log(total()); // 192 (now discountRate is actively tracked)`,
+console.log(total()); // 192 (الآن يُتتبع discountRate فعليًا)`,
+          expectedOutput: "240\n192",
           explanation: {
             ar: "بفضل التتبّع الديناميكي، لا يؤدي تغيير `discountRate` إلى إعادة حساب `total` طالما أن `applyDiscount()` تساوي `false`.",
             en: "Thanks to dynamic dependency tracking, changing `discountRate` does not recompute `total` while `applyDiscount()` is `false`.",
@@ -249,7 +251,7 @@ export class SearchBoxComponent {
         localStorage.setItem("last-search", value);
       }, 300);
 
-      // Cancel pending timer if query changes again or component is destroyed
+      // إلغاء المؤقّت المعلّق عند تغيّر البحث مجددًا أو إزالة المكوّن
       onCleanup(() => clearTimeout(timer));
     });
   }
@@ -259,6 +261,7 @@ export class SearchBoxComponent {
     this.query.set(input.value);
   }
 }`,
+          expectedOutput: "[يظهر] حقل بحث «ابحث في الدروس...»\nبعد 300ms من التوقف عن الكتابة يُحفظ النص في localStorage بمفتاح last-search",
           explanation: {
             ar: "نستخدم `effect()` هنا لأثر جانبي حقيقي (الحفظ في `localStorage`)، مع `onCleanup` لإلغاء المؤقّت السابق قبل كل تنفيذ جديد أو عند إزالة المكوّن.",
             en: "Here `effect()` handles a legitimate side effect (persisting to `localStorage`), and `onCleanup` cancels the previous timer before each re-run or component teardown.",
@@ -286,7 +289,7 @@ export class SearchBoxComponent {
 
 const courses = signal(["Angular", "React", "Django"]);
 
-// Writable signal that keeps the previous selection if it still exists
+// إشارة قابلة للكتابة تحتفظ بالاختيار السابق إن بقي موجودًا
 const selectedCourse = linkedSignal<string[], string>({
   source: courses,
   computation: (newList, previous) => {
@@ -299,9 +302,10 @@ const selectedCourse = linkedSignal<string[], string>({
 });
 
 console.log(selectedCourse()); // "Angular"
-selectedCourse.set("React");   // User overrides manually -> "React"
-courses.set(["React", "TypeScript"]); // "React" is still in list -> stays "React"
-courses.set(["PostgreSQL", "Docker"]); // "React" gone -> resets to "PostgreSQL"`,
+selectedCourse.set("React");   // المستخدم يغيّر يدويًا ← React
+courses.set(["React", "TypeScript"]); // React ما زالت في القائمة ← تبقى React
+courses.set(["PostgreSQL", "Docker"]); // اختفت React ← تعود إلى PostgreSQL`,
+          expectedOutput: "\"Angular\"\n(بعد الاختيار اليدوي وتغيّر القائمة مع بقاء React) \"React\"\n(بعد اختفاء React من القائمة) \"PostgreSQL\"",
           explanation: {
             ar: "`linkedSignal()` تلغي الحاجة إلى `effect()` لمزامنة الاختيار الافتراضي مع القائمة المصدرية، وتدعم التعديل المباشر عبر `.set()` و`.update()`.",
             en: "`linkedSignal()` eliminates `effect()` for syncing a default selection with a source list while remaining fully writable with `.set()` and `.update()`.",
@@ -751,7 +755,7 @@ export class StudyTrackerComponent {
       "إتقان واجهات المكوّنات الحديثة في Angular 19: تمرير البيانات عبر `input()` و`input.required()` والتحويلات (`transforms`)، إطلاق الأحداث الآمنة نوعيًا بـ`output()`، الربط ثنائي الاتجاه `[(value)]` عبر `model()`، إسقاط المحتوى أحادي ومتعدد الفتحات باستخدام `<ng-content>` والمحتوى البديل (`fallback`)، والاستعلام عن القالب بـ`viewChild()` و`viewChildren()`.",
     summaryEn:
       "Mastering modern Angular 19 component APIs: signal inputs with `input()`, `input.required()`, and transforms, type-safe events with `output()`, two-way binding `[(value)]` via `model()`, single- and multi-slot content projection with `<ng-content>` and fallback content, and signal-based template queries with `viewChild()` and `viewChildren()`.",
-    duration: "55 دقيقة",
+    duration: "90 دقيقة",
     source: "https://angular.dev/guide/components/inputs",
     prerequisitesAr: [
       "أساسيات الإشارات (`signal()` و`computed()`) من الدرس السابق.",
@@ -815,6 +819,7 @@ export class LessonBadgeComponent {
 
   readonly heading = computed(() => \`الوحدة \${this.unitNumber()}: \${this.title()}\`);
 }`,
+          expectedOutput: "مثال title='الإشارات' وunitNumber=2 ← [يظهر] الوحدة 2: الإشارات\nغياب title الإلزامي ← خطأ ترجمة",
           explanation: {
             ar: '`input.required<string>()` يفرض تمرير العنوان وقت الترجمة، و`booleanAttribute` يحوّل السمة `<app-lesson-badge title="Signals" featured />` إلى `true` تلقائيًا.',
             en: '`input.required<string>()` enforces the title at compile time, and `booleanAttribute` coerces `<app-lesson-badge title="Signals" featured />` into `true`.',
@@ -899,6 +904,7 @@ export class ConfirmBarComponent {
   readonly confirmed = output<void>();
   readonly cancelled = output<string>();
 }`,
+          expectedOutput: "[يظهر] [تأكيد] [إلغاء]\nتأكيد ← حدث confirmed | إلغاء ← حدث cancelled بقيمة 'user-click'",
           explanation: {
             ar: "`output<void>()` و`output<string>()` يُغنيان عن استيراد `EventEmitter`، وتُقرأ الأسماء في الأب بشكل طبيعي: `(confirmed)` و`(cancelled)`.",
             en: "`output<void>()` and `output<string>()` remove the `EventEmitter` boilerplate and bind naturally in parent templates as `(confirmed)` and `(cancelled)`.",
@@ -938,13 +944,14 @@ export class ConfirmBarComponent {
   \`,
 })
 export class ToggleChipComponent {
-  // Automatically supports [(active)] two-way binding in parent templates
+  // يدعم تلقائيًا الربط ثنائي الاتجاه [(active)] في قوالب الأب
   readonly active = model<boolean>(false);
 
   toggle(): void {
     this.active.update((current) => !current);
   }
 }`,
+          expectedOutput: "[يظهر] معطّل وaria-pressed=false\nالنقر ← مفعّل وaria-pressed=true (ويتحدث [(active)] عند الأب)",
           explanation: {
             ar: 'المكوّن الأب يكتب `<app-toggle-chip [(active)]="showHints" />` حيث `showHints` إشارة `signal(false)`، فيُحدِّث النقر قيمة الإشارة في الأب مباشرةً.',
             en: 'A parent writes `<app-toggle-chip [(active)]="showHints" />` with a `signal(false)`, and clicking the button updates the parent\'s signal directly.',
@@ -979,7 +986,7 @@ export class ToggleChipComponent {
         },
         code: {
           language: "HTML",
-          snippet: `<!-- app-info-card template -->
+          snippet: `<!-- قالب app-info-card -->
 <article class="card">
   <header>
     <ng-content select="[card-title]">عنوان افتراضي</ng-content>
@@ -992,12 +999,13 @@ export class ToggleChipComponent {
   </footer>
 </article>
 
-<!-- Usage in parent template -->
+<!-- الاستخدام في قالب الأب -->
 <app-info-card>
   <h3 card-title>ملخّص الوحدة</h3>
   <p>هذا المحتوى يُسقط داخل الفتحة الافتراضية.</p>
   <button card-actions type="button">ابدأ</button>
 </app-info-card>`,
+          expectedOutput: "[يظهر]\nملخّص الوحدة\nهذا المحتوى يُسقط داخل الفتحة الافتراضية.\n[ابدأ]\n(وبلا عنوان مسقط يظهر: عنوان افتراضي)",
           explanation: {
             ar: "المحتوى الذي يحمل `card-title` يذهب إلى الترويسة، و`card-actions` إلى التذييل، وبقية العناصر إلى الفتحة الافتراضية `<ng-content />`. وإن غاب العنوان يظهر النص البديل.",
             en: "Elements marked `card-title` route to the header, `card-actions` to the footer, and everything else falls into the default `<ng-content />` slot. Missing titles display the fallback.",
@@ -1052,6 +1060,7 @@ export class FocusListComponent {
     });
   }
 }`,
+          expectedOutput: "[يظهر] حقل بحث «بحث...» وقائمة: Angular 19 / Signals\nالتركيز تلقائيًا في حقل البحث\nوحدة التحكم: Rendered items: 2",
           explanation: {
             ar: "`afterNextRender()` تضمن قراءة `viewChild.required()` بعد أن يُنشئ Angular عقدة `<input>` في DOM فعليًا، ما يتيح التركيز عليها بأمان.",
             en: "`afterNextRender()` guarantees that `viewChild.required()` is read after Angular creates the `<input>` DOM node, making `.focus()` completely safe.",

@@ -10,7 +10,7 @@ export const ccnaUnit2Part1Lessons: CourseLesson[] = [
       "نحوّل محوّلًا واحدًا إلى شبكات منطقية منفصلة: لماذا VLAN أمنيًا وأدائيًا، نطاقات البث (Broadcast Domains)، إنشاء VLAN وتسميتها وإسناد منافذ الوصول، VLAN الصوتية (Voice VLAN)، والتحقق بجداول VLAN وMAC، مع خطة VLANs لأقسام الشركة.",
     summaryEn:
       "Turning one switch into separate logical networks: why VLANs for security and performance, broadcast domains, creating and naming VLANs and assigning access ports, voice VLANs, verifying with VLAN and MAC tables, and a VLAN plan for company departments.",
-    duration: "55 دقيقة",
+    duration: "75 دقيقة",
     source:
       "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
     prerequisitesAr: ["وحدة أساسيات الشبكات كاملة، خصوصًا العنونة وCLI."],
@@ -63,6 +63,7 @@ export const ccnaUnit2Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-ASW1(config)# vlan 10\nHQ-ASW1(config-vlan)# name SALES\nHQ-ASW1(config-vlan)# vlan 20\nHQ-ASW1(config-vlan)# name ENGINEERING\nHQ-ASW1(config-vlan)# vlan 50\nHQ-ASW1(config-vlan)# name VOICE\nHQ-ASW1(config)# interface gigabitEthernet0/1\nHQ-ASW1(config-if)# switchport mode access\nHQ-ASW1(config-if)# switchport access vlan 10\nHQ-ASW1(config-if)# switchport voice vlan 50\nHQ-ASW1(config-if)# description PC-Sales-1 + Phone\nHQ-ASW1(config)# interface range gigabitEthernet0/20-24\nHQ-ASW1(config-if-range)# switchport mode access\nHQ-ASW1(config-if-range)# switchport access vlan 999\nHQ-ASW1(config-if-range)# shutdown",
+          expectedOutput: "show vlan brief ← 10 SALES و20 ENGINEERING و50 VOICE (active)\nGi0/1 في VLAN 10 وصوت 50\nالمنافذ Gi0/20-24 في VLAN 999 ومغلقة shutdown",
           explanation: {
             ar: "إنشاء VLANs وإسناد وصول وصوت وعزل منافذ خاملة.",
             en: "Creating VLANs, access/voice assignment, isolating idle ports.",
@@ -122,6 +123,7 @@ export const ccnaUnit2Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-ASW1# show vlan brief\nVLAN Name        Status  Ports\n10   SALES       active  Gi0/1, Gi0/2\n20   ENGINEERING active  Gi0/3, Gi0/4\n50   VOICE       active  Gi0/1, Gi0/2\nHQ-ASW1# show mac address-table vlan 10",
+          expectedOutput: "10 SALES active Gi0/1, Gi0/2\n20 ENGINEERING active Gi0/3, Gi0/4\n50 VOICE active Gi0/1, Gi0/2\nجدول MAC لـVLAN 10 يظهر عناوين أجهزتها ومنافذها",
           explanation: {
             ar: "VLANs ومنافذها وجدول MAC مقيد بـVLAN.",
             en: "VLANs, ports, and VLAN-scoped MAC table.",
@@ -155,6 +157,7 @@ export const ccnaUnit2Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-ASW1# show interfaces gigabitEthernet0/1 switchport\nAdministrative Mode: static access\nAccess Mode VLAN: 10 (SALES)\nVoice VLAN: 50 (VOICE)",
+          expectedOutput: "Administrative Mode: static access\nAccess Mode VLAN: 10 (SALES)\nVoice VLAN: 50 (VOICE)",
           explanation: {
             ar: "تفاصيل منفذ وصول مضبوط صراحة.",
             en: "Explicitly configured access port details.",
@@ -406,7 +409,7 @@ export const ccnaUnit2Part1Lessons: CourseLesson[] = [
       "نحمل VLANs كثيرة على رابط واحد بين المحوّلات: وسم 802.1Q وبنية الوسم، VLAN الأصلية غير الموسومة ومخاطر عدم تطابقها، التفاوض DTP ولماذا نعطّله، قائمة VLANs المسموحة تقليمًا وأمنًا، والتحقق من الجذوع وتشخيص أعطالها.",
     summaryEn:
       "Carrying many VLANs on one inter-switch link: 802.1Q tagging and tag structure, the untagged native VLAN and mismatch risks, DTP negotiation and why we disable it, allowed-VLAN lists for pruning and security, and verifying and troubleshooting trunks.",
-    duration: "60 دقيقة",
+    duration: "80 دقيقة",
     source:
       "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
     prerequisitesAr: ["درس VLANs السابق إلزامي."],
@@ -457,6 +460,7 @@ export const ccnaUnit2Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-ASW1(config)# interface gigabitEthernet0/24\nHQ-ASW1(config-if)# description Trunk to HQ-DSW1 Gi0/1\nHQ-ASW1(config-if)# switchport trunk encapsulation dot1q\nHQ-ASW1(config-if)# switchport mode trunk\nHQ-ASW1(config-if)# switchport trunk native vlan 999\nHQ-ASW1(config-if)# switchport trunk allowed vlan 10,20,30,40,50\nHQ-ASW1(config-if)# switchport nonegotiate\nHQ-ASW1# show interfaces trunk",
+          expectedOutput: "show interfaces trunk ←\nGi0/24 on 802.1q trunking Native 999\nVLANs المسموحة: 10,20,30,40,50",
           explanation: {
             ar: "جذع صريح مقصود بقائمة مسموحة وأصلية مخصصة وبلا تفاوض.",
             en: "Explicit deliberate trunk: allowed list, dedicated native, no negotiation.",
@@ -523,6 +527,7 @@ export const ccnaUnit2Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-ASW1# show interfaces trunk\nPort    Mode  Encapsulation  Status   Native vlan\nGi0/24  on    802.1q         trunking 999\nPort    Vlans allowed on trunk\nGi0/24  10,20,30,40,50\nPort    Vlans allowed and active in management domain\nGi0/24  10,20,30,40,50\nPort    Vlans in spanning tree forwarding state and not pruned\nGi0/24  10,20,30,40,50",
+          expectedOutput: "Gi0/24 trunking بـ802.1q وأصلية 999\nالقوائم الثلاث (مسموحة/نشطة/مُمرَّرة) كلها 10,20,30,40,50",
           explanation: {
             ar: "قوائم الجذع الثلاث متطابقة يعني VLANs تعبر فعلًا.",
             en: "Three matching trunk lists mean VLANs truly cross.",
@@ -553,6 +558,7 @@ export const ccnaUnit2Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "! Harden every port\ninterface range gigabitEthernet0/1-23\n switchport mode access\n switchport nonegotiate\n! Trunks explicit + native 999 + tight allowed list (previous section)",
+          expectedOutput: "كل منافذ الوصول static access بلا تفاوض DTP\nجهاز يطلب جذعًا لا يحصل عليه؛ الجذوع المعلنة فقط تعمل",
           explanation: {
             ar: "تصليب منافذ ضد تفاوض جذع غير مصرح.",
             en: "Hardening ports against unauthorized trunk negotiation.",
@@ -792,7 +798,7 @@ export const ccnaUnit2Part1Lessons: CourseLesson[] = [
       "نصل الأقسام ببعضها بتحكم: ثلاث طرق تاريخية وحديثة، واجهات فرعية 802.1Q على الموجّه، وواجهات SVI على محوّل L3 مع ip routing، مقارنة أداء وتكلفة، وبوابات افتراضية لكل قسم، وتشخيص توجيه بين VLANs خطوة بخطوة.",
     summaryEn:
       "Connecting departments with control: three historical and modern methods, 802.1Q subinterfaces on a router, SVIs on an L3 switch with ip routing, performance/cost comparison, per-department gateways, and step-by-step inter-VLAN troubleshooting.",
-    duration: "60 دقيقة",
+    duration: "75 دقيقة",
     source:
       "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
     prerequisitesAr: ["درسا VLANs والجذوع السابقان إلزاميان."],
@@ -843,6 +849,7 @@ export const ccnaUnit2Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Branch-R1(config)# interface gigabitEthernet0/0\nBranch-R1(config-if)# no shutdown\nBranch-R1(config)# interface gigabitEthernet0/0.10\nBranch-R1(config-subif)# encapsulation dot1Q 10\nBranch-R1(config-subif)# ip address 192.168.10.1 255.255.255.192\nBranch-R1(config)# interface gigabitEthernet0/0.20\nBranch-R1(config-subif)# encapsulation dot1Q 20\nBranch-R1(config-subif)# ip address 192.168.10.65 255.255.255.192\nBranch-R1# show ip route connected",
+          expectedOutput: "C 192.168.10.0/26 is directly connected, GigabitEthernet0/0.10\nC 192.168.10.64/26 is directly connected, GigabitEthernet0/0.20\nجهاز Sales يصل لبوابة Engineering عبر الموجّه",
           explanation: {
             ar: "واجهات فرعية موسومة ببوابات الأقسام.",
             en: "Tagged subinterfaces with department gateways.",
@@ -909,6 +916,7 @@ export const ccnaUnit2Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-DSW1(config)# ip routing\nHQ-DSW1(config)# interface vlan10\nHQ-DSW1(config-if)# description Gateway SALES\nHQ-DSW1(config-if)# ip address 192.168.10.1 255.255.255.192\nHQ-DSW1(config-if)# no shutdown\nHQ-DSW1(config)# interface vlan20\nHQ-DSW1(config-if)# description Gateway ENGINEERING\nHQ-DSW1(config-if)# ip address 192.168.10.65 255.255.255.192\nHQ-DSW1(config-if)# no shutdown\nHQ-DSW1# show ip route",
+          expectedOutput: "Vlan10 192.168.10.1 up/up وVlan20 192.168.10.65 up/up\nshow ip route يعرض الشبكتين متصلتين مباشرة (C)",
           explanation: {
             ar: "بوابات أقسام SVI مع تفعيل التوجيه العالمي.",
             en: "Department SVI gateways with global routing enabled.",
@@ -942,6 +950,7 @@ export const ccnaUnit2Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "PC-Sales> ping 192.168.10.1     ! gateway (SVI Vlan10)\nPC-Sales> ping 192.168.10.65    ! engineering gateway\nPC-Sales> ping 192.168.10.70    ! engineering host\nHQ-DSW1# show ip interface brief | include Vlan",
+          expectedOutput: "ping 192.168.10.1 ← !!!!! | ping 192.168.10.65 ← !!!!!\nping 192.168.10.70 ← !!!!! (نجاح 100% في الثلاثة)",
           explanation: {
             ar: "ping متدرج: بوابتي ثم بوابة القسم ثم جهازه.",
             en: "Staged ping: my gateway, their gateway, their host.",
@@ -1191,7 +1200,7 @@ export const ccnaUnit2Part1Lessons: CourseLesson[] = [
       "روابط متوازية تعمل كرابط منطقي واحد: لماذا EtherChannel بدل روابط يحجبها STP، LACP القياسي وPAgP الخاص، أوضاع active/passive وdesirable/auto وon، توزيع الحمل بالتجزئة، شروط تطابق الأعضاء، والتحقق والتشخيص.",
     summaryEn:
       "Parallel links acting as one logical link: why EtherChannel instead of STP-blocked links, standard LACP versus proprietary PAgP, active/passive and desirable/auto/on modes, hash-based load balancing, member matching rules, verification, and troubleshooting.",
-    duration: "55 دقيقة",
+    duration: "75 دقيقة",
     source:
       "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
     prerequisitesAr: ["درسا VLANs والجذوع؛ STP التالي يكمل الصورة."],
@@ -1241,6 +1250,7 @@ export const ccnaUnit2Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-DSW1(config)# interface range tengigabitEthernet0/1-2\nHQ-DSW1(config-if-range)# channel-group 1 mode active\nHQ-DSW1(config)# interface port-channel 1\nHQ-DSW1(config-if)# description EtherChannel to HQ-DSW2\nHQ-DSW1(config-if)# switchport mode trunk\nHQ-DSW1(config-if)# switchport trunk native vlan 999\nHQ-DSW1(config-if)# switchport trunk allowed vlan 10,20,30,40,50\nHQ-DSW1(config-if)# switchport nonegotiate\nHQ-DSW1# show etherchannel summary",
+          expectedOutput: "show etherchannel summary ←\n1 Po1(SU) LACP Te0/1(P) Te0/2(P)",
           explanation: {
             ar: "قناة LACP جذع بين محوّلي توزيع بتهيئة على المنطقية.",
             en: "LACP trunk channel between distribution switches, configured on the logical interface.",
@@ -1310,6 +1320,7 @@ export const ccnaUnit2Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-DSW1# show etherchannel load-balance\nEtherChannel Load-Balancing Configuration:\n        src-dst-ip\n! One flow = one member; many flows spread across members",
+          expectedOutput: "EtherChannel Load-Balancing Configuration: src-dst-ip\nتدفق واحد يسلك عضوًا واحدًا، وتدفقات كثيرة تتوزع",
           explanation: {
             ar: "تجزئة IP مصدر/وجهة لتوزيع تدفقات كثيرة.",
             en: "Source-destination IP hashing spreading many flows.",
@@ -1346,6 +1357,7 @@ export const ccnaUnit2Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-DSW1# show etherchannel summary\nGroup  Port-channel  Protocol    Ports\n1      Po1(SU)       LACP        Te0/1(P) Te0/2(P)\n! P = bundled, SU = in use; s/I flags mean trouble",
+          expectedOutput: "1 Po1(SU) LACP Te0/1(P) Te0/2(P)\nP = مجمّع سليم، SU = قيد الاستخدام\nأي s أو I تعني مشكلة في العضو",
           explanation: {
             ar: "قناة سليمة بأعضاء مجمعة P.",
             en: "Healthy channel with P-bundled members.",

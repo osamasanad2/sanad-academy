@@ -11,7 +11,7 @@ export const ccnaUnit2Part2Lessons: CourseLesson[] = [
       "التكرار بلا حلقات قاتلة: عواصف البث وجداول MAC المهتزة، انتخاب جسر الجذر بأولوية وعنوان MAC، تكلفة المسار وأدوار المنافذ، حالات STP وRSTP السريعة، PortFast وحماية BPDU، وضبط جذر مقصود في شبكة الشركة وتشخيص تغير طوبولوجيا.",
     summaryEn:
       "Redundancy without deadly loops: broadcast storms and flapping MAC tables, root bridge election by priority and MAC, path cost and port roles, STP and fast RSTP states, PortFast and BPDU guard, placing a deliberate root in the company network, and diagnosing topology changes.",
-    duration: "65 دقيقة",
+    duration: "80 دقيقة",
     source:
       "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
     prerequisitesAr: ["دروس VLANs والجذوع وEtherChannel السابقة."],
@@ -59,6 +59,7 @@ export const ccnaUnit2Part2Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-DSW1(config)# spanning-tree mode rapid-pvst\nHQ-DSW1(config)# spanning-tree vlan 10,20 priority 4096\nHQ-DSW1(config)# spanning-tree vlan 30,40 priority 8192\nHQ-DSW2(config)# spanning-tree mode rapid-pvst\nHQ-DSW2(config)# spanning-tree vlan 30,40 priority 4096\nHQ-DSW2(config)# spanning-tree vlan 10,20 priority 8192\nHQ-ASW1(config)# interface range gigabitEthernet0/1-12\nHQ-ASW1(config-if-range)# spanning-tree portfast\nHQ-ASW1(config-if-range)# spanning-tree bpduguard enable\nHQ-DSW1# show spanning-tree vlan 10",
+          expectedOutput: "show spanning-tree vlan 10 على HQ-DSW1 ←\nThis bridge is the root (أولوية 4106)\nوHQ-DSW2 جذر VLAN 30,40",
           explanation: {
             ar: "جذور موزعة موازنة وحماية منافذ طرفية.",
             en: "Balanced distributed roots and edge-port protection.",
@@ -141,6 +142,7 @@ export const ccnaUnit2Part2Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-ASW1# show spanning-tree vlan 10\nVLAN0010  Spanning tree enabled protocol rstp\n  Root ID    Priority    4106\n             Address     001a.2b3c.4d01\n             Cost        4\n             Port        25 (GigabitEthernet0/24)\n  Bridge ID  Priority    32778\nInterface        Role Sts Cost\nGi0/1            Desg FWD 4\nGi0/24           Root FWD 4",
+          expectedOutput: "Root Priority 4106 عبر Gi0/24 بتكلفة 4\nGi0/1 Desg FWD | Gi0/24 Root FWD",
           explanation: {
             ar: "جذر بأولوية 4096+10 وتكلفة ومنفذ جذر واضحان.",
             en: "Root priority 4096+10 with clear cost and root port.",
@@ -174,6 +176,7 @@ export const ccnaUnit2Part2Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "STP classic: Blocking(20s) -> Listening(15s) -> Learning(15s) -> Forwarding\nRSTP:        Discarding -> Learning -> Forwarding (handshake, seconds)\nPortFast edge: immediate Forwarding + BPDU Guard",
+          expectedOutput: "STP كلاسيكي: حتى ~50 ثانية قبل Forwarding\nRSTP: ثوانٍ بالمصافحة\nPortFast: Forwarding فورًا مع BPDU Guard",
           explanation: {
             ar: "فرق التقارب بين الأجيال.",
             en: "Convergence difference across generations.",
@@ -426,7 +429,7 @@ export const ccnaUnit2Part2Lessons: CourseLesson[] = [
       "لاسلكي مؤسسي منظم: مبادئ RF ونطاقات 2.4 و5 و6GHz وقنوات غير متداخلة، نقطة وصول مستقلة وخفيفة، معمارية وحدة تحكم WLC وCAPWAP، إنشاء WLAN بـSSID وربطها بـVLAN، وتجوال وخلايا وتغطية، ومبادئ افتراضية وخدمات سحابية مصاحبة.",
     summaryEn:
       "Organized enterprise wireless: RF principles and 2.4/5/6GHz bands with non-overlapping channels, autonomous versus lightweight APs, WLC architecture and CAPWAP, creating a WLAN with SSID bound to a VLAN, roaming, cells and coverage, plus accompanying virtualization and cloud principles.",
-    duration: "60 دقيقة",
+    duration: "80 دقيقة",
     source:
       "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
     prerequisitesAr: ["دروس VLANs والجذوع وPoE السابقة."],
@@ -474,6 +477,7 @@ export const ccnaUnit2Part2Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "WLC WLAN plan:\nSSID Sanad-Staff  -> VLAN 60  WPA3-Enterprise (802.1X)  staff only\nSSID Sanad-Guest  -> VLAN 70  WPA2/WPA3 PSK + captive portal, internet-only\nSSID Sanad-IoT    -> VLAN 80  WPA3-SAE, restricted ACL\nAPs: lightweight, CAPWAP to WLC, PoE 802.3at, RRM channels/power",
+          expectedOutput: "Sanad-Staff ← VLAN 60 بـWPA3-Enterprise\nSanad-Guest ← VLAN 70 إنترنت فقط\nSanad-IoT ← VLAN 80 بـACL مقيدة\nنقاط الوصول مرتبطة بالـWLC عبر CAPWAP",
           explanation: {
             ar: "خطة WLANs بفصل VLAN وأمن لكل جمهور.",
             en: "WLAN plan with VLAN/security separation per audience.",
@@ -554,6 +558,7 @@ export const ccnaUnit2Part2Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "2.4GHz plan: AP-1 ch1, AP-2 ch6, AP-3 ch11, AP-4 ch1 (spaced)\n5GHz plan:   non-overlapping channels, 40MHz office / 20MHz dense\nTarget: -67 dBm cell edge for voice, overlap 10-15% for roaming",
+          expectedOutput: "2.4GHz: قنوات 1 و6 و11 فقط بلا تداخل\n5GHz: قنوات غير متداخلة، 40MHz مكتب و20MHz كثيف\nحافة الخلية -67 dBm وتداخل تجوال 10–15%",
           explanation: {
             ar: "خطة قنوات وتغطية متحفظة مستقرة.",
             en: "Conservative stable channel/coverage plan.",
@@ -590,6 +595,7 @@ export const ccnaUnit2Part2Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Host server trunk -> vSwitch -> VM1 (VLAN30) VM2 (VLAN40) VM3 (VLAN60)\nCloud: IaaS (VMs) | PaaS (platform) | SaaS (apps)  <- VPN/private link",
+          expectedOutput: "VM1 في VLAN30 وVM2 في VLAN40 وVM3 في VLAN60\nعبر vSwitch واحد وجذع للخادم المضيف",
           explanation: {
             ar: "افتراضية وسحابة من زاوية مهندس الشبكة.",
             en: "Virtualization and cloud from the network engineer's angle.",
