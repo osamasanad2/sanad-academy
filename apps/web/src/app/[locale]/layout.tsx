@@ -10,10 +10,25 @@ import { Navbar } from "@/components/layout/navbar";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
-const notoKufiArabic = localFont({
-  src: "../fonts/noto-kufi-arabic/NotoKufiArabic-Variable.ttf",
-  variable: "--font-noto-kufi-arabic",
-  weight: "100 900",
+const plexSansArabic = localFont({
+  src: [
+    {
+      path: "../fonts/ibm-plex-sans-arabic/IBMPlexSansArabic-Regular.ttf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../fonts/ibm-plex-sans-arabic/IBMPlexSansArabic-SemiBold.ttf",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "../fonts/ibm-plex-sans-arabic/IBMPlexSansArabic-Bold.ttf",
+      weight: "700",
+      style: "normal",
+    },
+  ],
+  variable: "--font-plex-sans-arabic",
   display: "swap",
 });
 
@@ -64,7 +79,7 @@ export default async function LocaleLayout({
 
   return (
     <html
-      className={`${notoKufiArabic.variable} ${inter.variable} min-h-full antialiased`}
+      className={`${plexSansArabic.variable} ${inter.variable} min-h-full antialiased`}
       dir={locale === "ar" ? "rtl" : "ltr"}
       lang={locale}
       data-scroll-behavior="smooth"

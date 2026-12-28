@@ -53,8 +53,9 @@ export default async function MiniLessonPage({ params }: MiniLessonPageProps) {
             titleEn={course.titleEn}
           />
         </Link>
-        <h1 className="mt-3 max-w-3xl text-3xl font-black leading-tight text-foreground sm:text-4xl">
+        <h1 className="mt-3 max-w-3xl text-[1.7rem] font-bold leading-snug text-foreground sm:text-4xl">
           <BilingualTitle
+            layout="stacked"
             locale={locale}
             titleAr={lesson.titleAr}
             titleEn={lesson.titleEn}

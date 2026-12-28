@@ -144,8 +144,9 @@ export default async function CourseLessonPage({ params }: CourseLessonProps) {
                   {activeModule?.order ?? 1}.
                   {currentModuleInfo?.lessonOrderInModule ?? lessonIndex + 1}
                 </p>
-                <h1 className="mt-2 text-3xl font-black text-foreground sm:text-5xl">
+                <h1 className="mt-2 text-[1.7rem] font-bold leading-snug text-foreground sm:text-4xl">
                   <BilingualTitle
+                    layout="stacked"
                     locale={locale}
                     titleAr={lesson.titleAr}
                     titleEn={lesson.titleEn}

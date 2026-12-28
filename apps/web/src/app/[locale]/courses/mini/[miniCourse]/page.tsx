@@ -40,8 +40,9 @@ export default async function MiniCoursePage({ params }: MiniCoursePageProps) {
               {course.lessons.length} {t("lessons")} · {t("free")}
             </span>
           </div>
-          <h1 className="mt-4 text-4xl font-black text-foreground sm:text-5xl">
+          <h1 className="mt-4 text-3xl font-bold leading-snug text-foreground sm:text-4xl">
             <BilingualTitle
+              layout="stacked"
               locale={locale}
               titleAr={course.titleAr}
               titleEn={course.titleEn}

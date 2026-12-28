@@ -45,7 +45,7 @@
   --color-error: var(--error);
   --color-error-soft: var(--error-soft);
   --font-sans:
-    var(--font-inter), var(--font-noto-kufi-arabic), Arial, sans-serif;
+    var(--font-inter), var(--font-plex-sans-arabic), Arial, sans-serif;
   --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --spacing: 0.25rem;
   --radius-sm: 0.375rem;
@@ -92,8 +92,18 @@ body {
 html[dir="rtl"] body,
 html[lang="ar"] body,
 html[lang="ar"] .font-sans {
-  font-family: var(--font-noto-kufi-arabic), Arial, sans-serif;
-  line-height: 1.9;
+  font-family: var(--font-plex-sans-arabic), var(--font-inter), Arial, sans-serif;
+  line-height: 1.85;
+}
+
+/* Arabic headings: the Plex Arabic family ships up to Bold (700), so cap
+   heading weight there instead of synthetic 900, and keep lines compact. */
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3 {
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: 0;
 }
 
 html[lang="en"] .font-sans {

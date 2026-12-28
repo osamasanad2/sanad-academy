@@ -29,8 +29,9 @@ export default async function CssRoadmapPage() {
             <p className="text-sm font-bold text-primary">
               CSS · {ar ? course.levelAr : course.levelEn}
             </p>
-            <h1 className="mt-3 text-4xl font-black text-foreground sm:text-5xl">
+            <h1 className="mt-3 text-3xl font-bold leading-snug text-foreground sm:text-4xl">
               <BilingualTitle
+                layout="stacked"
                 locale={locale}
                 titleAr="تعلم CSS من الصفر للاحتراف"
                 titleEn="Learn CSS from zero to professional"
