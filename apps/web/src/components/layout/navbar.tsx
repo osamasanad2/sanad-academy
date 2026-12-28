@@ -89,7 +89,7 @@ export function Navbar() {
   }, [mobileOpen, exploreOpen]);
 
   const desktopLinkClass =
-    "whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-foreground-subtle transition-colors hover:bg-surface-soft hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+    "whitespace-nowrap rounded-full px-2 py-2 text-sm font-semibold xl:px-3 text-foreground-subtle transition-colors hover:bg-surface-soft hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
   const mobileLinkClass =
     "rounded-lg px-3 py-3 text-sm font-bold text-foreground hover:bg-surface-soft";
 
@@ -123,7 +123,7 @@ export function Navbar() {
       </div>
 
       <div className="border-b border-border/80 bg-background/95 backdrop-blur-xl">
-        <Container className="flex h-[4.5rem] items-center gap-3">
+        <div className="relative mx-auto flex h-[4.5rem] w-full max-w-[80rem] items-center gap-2 px-4 sm:px-6 lg:px-8 xl:gap-3">
           <Link
             aria-label={t("brand")}
             className="shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
@@ -137,7 +137,7 @@ export function Navbar() {
             aria-label={t("primaryNavigation")}
             className="hidden items-center gap-0.5 lg:flex"
           >
-            <div className="relative" ref={exploreRef}>
+            <div ref={exploreRef}>
               <button
                 aria-expanded={exploreOpen}
                 aria-haspopup="true"
@@ -163,28 +163,28 @@ export function Navbar() {
               </button>
 
               {exploreOpen && (
-                <div className="absolute start-0 top-full z-50 mt-3 w-[min(52rem,calc(100vw-2rem))] rounded-2xl border border-border bg-surface p-5 shadow-2xl">
-                  <div className="grid gap-6 md:grid-cols-[1fr_15rem]">
-                    <div>
-                      <p className="mb-3 text-xs font-bold uppercase tracking-wide text-muted">
+                <div className="absolute start-4 top-full z-50 mt-3 max-h-[calc(100dvh-8.5rem)] w-[min(52rem,calc(100%-2rem))] overflow-y-auto overscroll-contain rounded-2xl border border-border bg-surface p-5 shadow-2xl sm:start-6 sm:w-[min(52rem,calc(100%-3rem))] lg:start-8 lg:w-[min(52rem,calc(100%-4rem))]">
+                  <div className="grid min-w-0 gap-6 md:grid-cols-[minmax(0,1fr)_15rem]">
+                    <div className="min-w-0">
+                      <p className="mb-3 break-words text-xs font-bold uppercase tracking-wide text-muted">
                         {t("domainTracks")}
                       </p>
-                      <ul className="grid grid-cols-2 gap-1 xl:grid-cols-3">
+                      <ul className="grid min-w-0 grid-cols-2 gap-1 xl:grid-cols-3">
                         {courseCatalogMap.map((domain) => {
                           const available = domain.courses.filter(
                             (course) => course.status === "available",
                           ).length;
                           return (
-                            <li key={domain.slug}>
+                            <li className="min-w-0" key={domain.slug}>
                               <Link
-                                className="block rounded-lg px-3 py-2 transition-colors hover:bg-surface-soft focus-visible:outline-2 focus-visible:outline-primary"
+                                className="block min-w-0 rounded-lg px-3 py-2 transition-colors hover:bg-surface-soft focus-visible:outline-2 focus-visible:outline-primary"
                                 href={`/courses#${domain.slug}`}
                                 onClick={closeAll}
                               >
-                                <span className="block text-sm font-bold text-foreground">
+                                <span className="block break-words text-sm font-bold leading-snug text-foreground">
                                   {ar ? domain.titleAr : domain.titleEn}
                                 </span>
-                                <span className="mt-0.5 block text-xs text-muted">
+                                <span className="mt-0.5 block break-words text-xs text-muted">
                                   {t("coursesAvailableCount", {
                                     available,
                                     total: domain.courses.length,
@@ -196,19 +196,20 @@ export function Navbar() {
                         })}
                       </ul>
                     </div>
-                    <div className="border-t border-border pt-4 md:border-s md:border-t-0 md:ps-5 md:pt-0">
-                      <p className="mb-3 text-xs font-bold uppercase tracking-wide text-muted">
+                    <div className="min-w-0 border-t border-border pt-4 md:border-s md:border-t-0 md:ps-5 md:pt-0">
+                      <p className="mb-3 break-words text-xs font-bold uppercase tracking-wide text-muted">
                         {t("popularCourses")}
                       </p>
-                      <ul className="grid gap-1">
+                      <ul className="grid min-w-0 gap-1">
                         {popularCourses.map((course) => (
-                          <li key={course.slug}>
+                          <li className="min-w-0" key={course.slug}>
                             <Link
-                              className="flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-surface-soft hover:text-primary"
+                              className="flex min-w-0 items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-surface-soft hover:text-primary"
                               href={course.href}
                               onClick={closeAll}
+                              title={ar ? course.titleAr : course.titleEn}
                             >
-                              <span className="truncate">
+                              <span className="min-w-0 flex-1 truncate">
                                 {ar ? course.titleAr : course.titleEn}
                               </span>
                               <span className="shrink-0 rounded-full bg-success-soft px-2 py-0.5 text-[0.65rem] font-bold text-success">
@@ -219,14 +220,14 @@ export function Navbar() {
                         ))}
                       </ul>
                       <Link
-                        className="mt-3 inline-flex items-center gap-1 px-3 text-sm font-bold text-primary hover:underline"
+                        className="mt-3 inline-flex max-w-full items-center gap-1 break-words px-3 text-sm font-bold text-primary hover:underline"
                         href="/courses"
                         onClick={closeAll}
                       >
                         {t("allCourses")}
                         <svg
                           aria-hidden="true"
-                          className="size-4 rtl:rotate-180"
+                          className="size-4 shrink-0 rtl:rotate-180"
                           fill="none"
                           viewBox="0 0 20 20"
                         >
@@ -256,12 +257,12 @@ export function Navbar() {
             </Link>
           </nav>
 
-          <div className="ms-auto hidden w-full max-w-[15rem] xl:block">
+          <div className="ms-auto hidden min-w-0 flex-1 max-w-[15rem] xl:block">
             <CourseSearch items={searchItems} variant="nav" />
           </div>
 
           <div className="ms-auto flex shrink-0 items-center gap-2 xl:ms-0">
-            <div className="hidden sm:block">
+            <div className="hidden sm:block lg:hidden xl:block">
               <ThemeSwitcher />
             </div>
             <div className="hidden md:block">
@@ -310,7 +311,7 @@ export function Navbar() {
               </svg>
             </button>
           </div>
-        </Container>
+        </div>
 
         {mobileOpen && (
           <nav
@@ -372,7 +373,7 @@ export function Navbar() {
                 <div className="flex flex-wrap gap-1.5 px-3">
                   {popularCourses.map((course) => (
                     <Link
-                      className="rounded-full border border-border bg-background px-3 py-1.5 text-xs font-semibold text-foreground-subtle transition-colors hover:border-primary hover:text-primary"
+                      className="max-w-full break-words rounded-full border border-border bg-background px-3 py-1.5 text-xs font-semibold text-foreground-subtle transition-colors hover:border-primary hover:text-primary"
                       href={course.href}
                       key={course.slug}
                       onClick={closeAll}
@@ -387,10 +388,10 @@ export function Navbar() {
                 <span className="block px-3 pb-2 text-xs font-bold text-muted">
                   {t("domainTracks")}
                 </span>
-                <div className="grid grid-cols-2 gap-1">
+                <div className="grid min-w-0 grid-cols-2 gap-1">
                   {courseCatalogMap.map((domain) => (
                     <Link
-                      className="rounded-lg px-3 py-2 text-sm font-semibold text-foreground-subtle hover:bg-surface-soft"
+                      className="min-w-0 break-words rounded-lg px-3 py-2 text-sm font-semibold leading-snug text-foreground-subtle hover:bg-surface-soft"
                       href={`/courses#${domain.slug}`}
                       key={domain.slug}
                       onClick={closeAll}
