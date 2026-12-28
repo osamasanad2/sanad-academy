@@ -1,14 +1,14 @@
 import type { CourseLesson } from "@/data/course-types";
 
-const prototypesDemo = `// Property descriptors
+const prototypesDemo = `// واصفات الخصائص
 const user = { name: "Sara" };
 Object.defineProperty(user, "id", { value: 7, enumerable: false });
 console.log(Object.getOwnPropertyDescriptor(user, "id"));
-console.log(Object.keys(user)); // id is hidden from enumeration
-user.id = 99; // silently ignored in sloppy mode (TypeError in strict mode)
+console.log(Object.keys(user)); // id مخفي من العد
+user.id = 99; // يُتجاهل صامتًا في الوضع المتساهل (TypeError في الصارم)
 console.log(user.id);
 
-// [[Prototype]] chain with Object.create
+// سلسلة [[Prototype]] بـObject.create
 const animal = {
   speak() {
     return this.name + " makes a sound";
@@ -19,7 +19,7 @@ console.log(dog.speak());
 console.log(Object.getPrototypeOf(dog) === animal);
 console.log(Object.hasOwn(dog, "speak"), "speak" in dog);
 
-// Constructor function and new
+// دالة بانية وnew
 function Point(x, y) {
   this.x = x;
   this.y = y;
@@ -30,7 +30,7 @@ Point.prototype.norm = function () {
 const p = new Point(3, 4);
 console.log(p.norm(), p instanceof Point, p.constructor === Point);
 
-// class syntax: same machinery, nicer surface
+// صيغة class: نفس الآلية، سطح ألطف
 class Account {
   #balance = 0;
   static count = 0;
@@ -68,18 +68,18 @@ try {
   console.log(e.name + ": " + e.message);
 }
 
-// Composition over inheritance
+// تركيب فوق وراثة
 const canFly = (o) => ({ fly: () => o.name + " flies" });
 const bird = { name: "Hawk" };
 console.log(Object.assign(bird, canFly(bird)).fly());
 
-// Safe dictionaries
+// قواميس آمنة
 const dict = Object.create(null);
 dict["__proto__"] = 1;
 console.log(Object.keys(dict), Object.getPrototypeOf(dict));
 `;
 
-const projectCode = `// ===== Sanad Shop: cart and invoice (console program) =====
+const projectCode = `// ===== متجر سند: سلة وفاتورة (برنامج وحدة تحكم) =====
 class ValidationError extends Error {
   constructor(message, field) {
     super(message);
@@ -88,7 +88,7 @@ class ValidationError extends Error {
   }
 }
 
-// --- 1. Coercion-safe parsing (never trust raw input) ---
+// --- 1. تحليل آمن من الإكراه (لا تثق بمدخل خام أبدًا) ---
 function parseQuantity(raw) {
   if (typeof raw === "string" && raw.trim() === "") {
     throw new ValidationError("Quantity is required", "quantity");
@@ -100,7 +100,7 @@ function parseQuantity(raw) {
   return n;
 }
 
-// --- 2. Integer cents for money ---
+// --- 2. سنتات صحيحة للمال ---
 function toCents(raw) {
   if (raw == null || (typeof raw === "string" && raw.trim() === "")) {
     throw new ValidationError("Price is required", "price");
@@ -118,7 +118,7 @@ function formatMoney(cents) {
   return sign + "$" + Math.floor(abs / 100) + "." + String(abs % 100).padStart(2, "0");
 }
 
-// --- 3. Class with private fields ---
+// --- 3. صنف بحقول خاصة ---
 class Invoice {
   #lines;
   #taxBp;
@@ -126,7 +126,7 @@ class Invoice {
 
   constructor(lines, options) {
     this.#lines = lines.map((l) => Object.freeze({ ...l }));
-    // ?? keeps an explicit 0; || would wrongly replace it
+    // ?? يبقي 0 صريحًا؛ || كان سيستبدله خطأ
     this.#taxBp = options?.taxBp ?? 1500;
     this.#discountBp = options?.discount?.percentBp ?? 0;
   }
@@ -156,7 +156,7 @@ class Invoice {
   }
 }
 
-// --- 4. Closure factory: items are truly private ---
+// --- 4. مصنع إغلاق: العناصر خاصة حقًا ---
 function createCart() {
   const items = new Map();
   return {
@@ -183,13 +183,13 @@ function createCart() {
   };
 }
 
-// --- Demo run ---
+// --- تشغيل عرض ---
 const cart = createCart();
 cart.add("pen", "1.10", "3").add("book", 19.99, 2);
 const invoice = cart.checkout({ discount: { percentBp: 1000 } });
 invoice.print();
 
-// --- Tests with console.assert (prints only on failure) ---
+// --- اختبارات بـconsole.assert (تطبع عند الفشل فقط) ---
 console.assert(invoice.subtotal === 4328, "subtotal");
 console.assert(invoice.discount === 433, "discount");
 console.assert(invoice.tax === 584, "tax");
@@ -266,10 +266,10 @@ export const jsUnit1Part3: CourseLesson[] = [
         code: {
           language: "javascript",
           snippet: `const o = {};
-Object.defineProperty(o, "id", { value: 1 }); // all flags false
+Object.defineProperty(o, "id", { value: 1 }); // كل الأعلام false
 console.log(Object.getOwnPropertyDescriptor(o, "id"));
 const cfg = Object.freeze({ db: { host: "x" } });
-cfg.db.host = "y"; // allowed: freeze is shallow
+cfg.db.host = "y"; // مسموح: التجميد سطحي
 console.log(cfg.db.host, Object.isFrozen(cfg));`,
           explanation: {
             ar: "الواصف المطبوع يُظهر `writable: false` و`enumerable: false` و`configurable: false`؛ والتجميد لم يمنع تعديل الكائن الداخلي.",
@@ -323,8 +323,8 @@ console.log(cfg.db.host, Object.isFrozen(cfg));`,
           snippet: `const base = { kind: "base", hello() { return "hi " + this.name; } };
 const child = Object.create(base);
 child.name = "Lina";
-console.log(child.hello());          // found on base, this = child
-child.kind = "child";                // creates an OWN property
+console.log(child.hello());          // وُجد على القاعدة، this = الابن
+child.kind = "child";                // ينشئ خاصية خاصة
 console.log(base.kind, child.kind);  // base child
 delete child.kind;
 console.log(child.kind);             // base again (chain visible)`,
@@ -373,7 +373,7 @@ class Modern {
   twice() { return this.n * 2; }
 }
 console.log(new Legacy(2).twice(), new Modern(2).twice());
-console.log(Object.keys(Modern.prototype));         // []  non-enumerable
+console.log(Object.keys(Modern.prototype));         // [] غير قابلة للعد
 console.log(Object.keys(Legacy.prototype));         // ["twice"]
 try { Modern(1); } catch (e) { console.log(e.name); } // TypeError`,
           expectedOutput: `4 4
@@ -512,7 +512,7 @@ true true [ 'r' ]`,
 }
 const evil = JSON.parse('{"__proto__": {"isAdmin": true}}');
 safeMerge({}, evil);
-console.log({}.isAdmin); // undefined: not polluted`,
+console.log({}.isAdmin); // undefined: غير ملوث`,
           expectedOutput: `undefined`,
           explanation: {
             ar: "`JSON.parse` ينشئ `__proto__` كخاصية ذاتية عادية، لذلك تعتمد الحماية على تصفية المفاتيح أثناء الدمج.",
@@ -967,7 +967,7 @@ true true ValidationError quantity`,
 console.log(options?.taxBp ?? 1500, options?.taxBp || 1500); // 0 1500
 console.log(undefined?.taxBp ?? 1500);                       // 1500
 const price = 19.99;
-console.log(price * 100, Math.round(price * 100));          // drift vs exact`,
+console.log(price * 100, Math.round(price * 100));          // انجراف مقابل دقيق`,
           expectedOutput: `0 1500
 1500
 1998.9999999999998 1999`,
@@ -1001,7 +1001,7 @@ console.assert(invoice.total === 4479, "total mismatch");
 try {
   cart.add("x", "abc", 1);
 } catch (e) {
-  if (!(e instanceof ValidationError)) throw e; // rethrow bugs
+  if (!(e instanceof ValidationError)) throw e; // أعد رمي الأخطاء
   console.log("Rejected field: " + e.field);
 }`,
           expectedOutput: "Rejected field: price\n(ولا يظهر أي Assertion failed؛ المجموع 4479 = ‏(3×110 + 2×1999) بعد خصم 10%)",

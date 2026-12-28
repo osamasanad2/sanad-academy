@@ -59,13 +59,13 @@ export const jsUnit2Part2: CourseLesson[] = [
           snippet: `const objKeyA = { id: 1 };
 const objKeyB = { id: 2 };
 
-// Plain object coerces both object keys to "[object Object]"
+// كائن عادي يكره مفتاحي الكائن لـ"[object Object]"
 const plain = {};
 plain[objKeyA] = "first";
 plain[objKeyB] = "second";
-console.log(plain[objKeyA]); // "second" (overwritten!)
+console.log(plain[objKeyA]); // "second" (كُتب فوقه!)
 
-// Map keeps distinct object keys, insertion order, and SameValueZero
+// Map يبقي مفاتيح كائن مميزة، ترتيب إدخال، وSameValueZero
 const scores = new Map();
 scores.set(objKeyA, 90);
 scores.set(objKeyB, 75);
@@ -74,7 +74,7 @@ scores.set(-0, "zero");
 
 console.log(scores.get(objKeyA)); // 90
 console.log(scores.get(NaN)); // "missing"
-console.log(scores.has(+0)); // true (-0 matches +0)
+console.log(scores.has(+0)); // true (-0 يطابق +0)
 console.log(scores.size); // 4`,
           explanation: {
             ar: "الكائن العادي يدمج المفتاحين تحت النص `[object Object]`، بينما تحفظ `Map` هوية كل كائن وتتعامل مع `NaN` و`-0` وفق `SameValueZero`.",
@@ -116,9 +116,9 @@ for (const role of ["learner", "admin", "learner", "__proto__"]) {
   roleCounts.set(role, (roleCounts.get(role) ?? 0) + 1);
 }
 console.log(roleCounts.get("learner")); // 2
-console.log(roleCounts.get("__proto__")); // 1 (just a normal key!)
+console.log(roleCounts.get("__proto__")); // 1 (مجرد مفتاح عادي!)
 
-// Chainable Set deduplication
+// إزالة تكرار Set قابلة للتسلسل
 const tags = new Set(["js", "es2025", "js"]).add("maps");
 console.log([...tags]); // ["js", "es2025", "maps"]
 console.log(tags.delete("es2025"), tags.size); // true 2`,
@@ -231,7 +231,7 @@ console.log(tags.delete("es2025"), tags.size); // true 2`,
           snippet: `const frontend = new Set(["html", "css", "js"]);
 const backend = new Set(["js", "python", "sql"]);
 
-// Feature-detect ES2025 Set methods with a clean fallback
+// اكشف دوال Set في ES2025 ببديل نظيف
 const hasES2025 = typeof frontend.intersection === "function";
 
 const shared = hasES2025
@@ -281,13 +281,13 @@ console.log("onlyFrontend:", [...onlyFrontend]); // ["html", "css"]`,
         },
         code: {
           language: "JavaScript",
-          snippet: `// Private metadata cache keyed by object identity
+          snippet: `// ذاكرة بيانات وصفية خاصة بمفتاح هوية الكائن
 const secretToken = new WeakMap();
 const user = { name: "Nadia" };
 secretToken.set(user, { role: "editor", loginCount: 1 });
 console.log(secretToken.get(user).role); // "editor"
 
-// Cycle-safe graph traversal with WeakSet
+// عبور رسم آمن من الدورات بـWeakSet
 function countNodes(node, seen = new WeakSet()) {
   if (!node || typeof node !== "object" || seen.has(node)) return 0;
   seen.add(node);
@@ -296,8 +296,8 @@ function countNodes(node, seen = new WeakSet()) {
 
 const a = { id: 1 };
 const b = { id: 2, next: a };
-a.next = b; // circular reference!
-console.log("nodes:", countNodes(a)); // 2 (terminates cleanly)`,
+a.next = b; // مرجع دائري!
+console.log("nodes:", countNodes(a)); // 2 (ينتهي بنظافة)`,
           explanation: {
             ar: "`WeakMap` تخزّن بيانات خاصة لا تظهر في `Object.keys(user)`، و`WeakSet` تمنع الحلقة اللانهائية عند اجتياز مراجع دائرية دون إبقاء العقد في الذاكرة بعد انتهاء الدالة.",
             en: "`WeakMap` attaches private data invisible to `Object.keys(user)`, and `WeakSet` prevents infinite loops on circular references without pinning nodes in memory afterward.",
@@ -416,7 +416,7 @@ console.log(Object.fromEntries(result));`,
       },
     ],
     playgroundMode: "javascript",
-    code: `// 1. Map with arbitrary keys & SameValueZero
+    code: `// 1. Map بمفاتيح عشوائية وSameValueZero
 const userMeta = new Map();
 const u1 = { id: 1, name: "Tariq" };
 userMeta.set(u1, { role: "mentor" });
@@ -425,7 +425,7 @@ userMeta.set("__proto__", "safe-key");
 console.log("Map size:", userMeta.size, "role:", userMeta.get(u1).role);
 console.log("NaN lookup:", userMeta.get(NaN), "proto:", userMeta.get("__proto__"));
 
-// 2. Set + ES2025 methods with fallback
+// 2. Set + دوال ES2025 مع بديل
 const a = new Set([1, 2, 3, 4]);
 const b = new Set([3, 4, 5]);
 const union = typeof a.union === "function" ? a.union(b) : new Set([...a, ...b]);
@@ -439,7 +439,7 @@ console.log("union:", [...union]);
 console.log("intersection:", [...inter]);
 console.log("difference:", [...diff]);
 
-// 3. WeakSet cycle-safe check
+// 3. فحص WeakSet آمن من الدورات
 const seen = new WeakSet();
 const nodeA = { name: "A" };
 nodeA.self = nodeA;
@@ -584,7 +584,7 @@ console.log("after add:", seen.has(nodeA));`,
         },
         code: {
           language: "JavaScript",
-          snippet: `// Custom reusable Iterable (creates a fresh iterator on each loop)
+          snippet: `// Iterable مخصص قابل لإعادة الاستخدام (ينشئ مكررًا جديدًا كل حلقة)
 const range = {
   from: 1,
   to: 4,
@@ -601,7 +601,7 @@ const range = {
 };
 
 console.log([...range]); // [1, 2, 3, 4]
-const [first, second] = range; // pulls only 2 values!
+const [first, second] = range; // يسحب قيمتين فقط!
 console.log(first, second); // 1 2`,
           explanation: {
             ar: "بما أن `[Symbol.iterator]()` يُنشئ متغيّر `current` جديدًا في كل استدعاء، يمكن تكرار `range` عدة مرات. والتفكيك `[first, second]` لا يسحب إلا أول قيمتين فقط.",
@@ -634,8 +634,8 @@ console.log(first, second); // 1 2`,
 
 function* combined() {
   yield "a";
-  yield* inner(); // delegate to another generator
-  yield* ["d", "e"]; // or any iterable
+  yield* inner(); // فوّض لمولّد آخر
+  yield* ["d", "e"]; // أو أي قابل تكرار
 }
 
 console.log([...combined()]); // ["a", "b", "c", "d", "e"]`,
@@ -667,7 +667,7 @@ console.log([...combined()]); // ["a", "b", "c", "d", "e"]`,
   let total = 0;
   try {
     while (true) {
-      const input = yield total; // sends total out, receives next input
+      const input = yield total; // يرسل المجموع خارجًا، يستقبل المدخل التالي
       if (input === undefined) break;
       total += input;
     }
@@ -679,10 +679,10 @@ console.log([...combined()]); // ["a", "b", "c", "d", "e"]`,
 }
 
 const acc = accumulator();
-console.log(acc.next().value); // 0 (starts generator; arg would be ignored)
+console.log(acc.next().value); // 0 (يبدأ المولّد؛ الوسيط كان سيُتجاهل)
 console.log(acc.next(10).value); // 10
 console.log(acc.next(5).value); // 15
-console.log(acc.return("done")); // triggers finally -> { value: "done", done: true }`,
+console.log(acc.return("done")); // يطلق finally -> { value: "done", done: true }`,
           explanation: {
             ar: "تُظهر التجربة تبادل القيم ذهابًا وإيابًا، وكيف تُشغّل `return()` كتلة `finally` لضمان تنظيف الموارد.",
             en: "This demonstrates two-way value passing and how `return()` still runs the `finally` block for resource cleanup.",
@@ -780,10 +780,10 @@ function* take(iterable, limit) {
   }
 }
 
-// Lazy: pulls only 5 numbers even though naturals() is infinite
+// كسول: يسحب 5 أرقام فقط رغم أن naturals() لانهائي
 console.log([...take(naturals(10), 5)]); // [10, 11, 12, 13, 14]
 
-// ES2025 Iterator Helpers preview (feature-detected)
+// معاينة مساعدات Iterator في ES2025 (مكشوفة بالميزة)
 const firstEvenSquares =
   typeof naturals().map === "function"
     ? naturals(1)
@@ -909,7 +909,7 @@ console.log(first8); // [0, 1, 1, 2, 3, 5, 8, 13]`,
       },
     ],
     playgroundMode: "javascript",
-    code: `// 1. Custom Iterable
+    code: `// 1. Iterable مخصص
 const countdown = {
   from: 3,
   [Symbol.iterator]() {
@@ -921,7 +921,7 @@ const countdown = {
 };
 console.log("countdown:", [...countdown]);
 
-// 2. Generator with yield* and lazy take
+// 2. مولّد بـyield* وأخذ كسول
 function* naturals(start = 1) {
   while (true) yield start++;
 }
@@ -934,7 +934,7 @@ function* take(iter, k) {
 }
 console.log("first 5:", [...take(naturals(), 5)]);
 
-// 3. Two-way next(val)
+// 3. next(val) ثنائي الاتجاه
 function* echoMultiplier(factor) {
   let value = yield "ready";
   while (true) {
@@ -1094,11 +1094,11 @@ console.log(mult.next(7).value); // 21`,
           snippet: `const original = { name: "Laila", prefs: { theme: "light" } };
 const shallow = { ...original };
 
-shallow.name = "Mona"; // isolated (top-level primitive)
-shallow.prefs.theme = "dark"; // mutates original.prefs!
+shallow.name = "Mona"; // معزول (بدائي مستوى أعلى)
+shallow.prefs.theme = "dark"; // يعدّل original.prefs!
 
 console.log(original.name); // "Laila"
-console.log(original.prefs.theme); // "dark" (shared nested reference!)`,
+console.log(original.prefs.theme); // "dark" (مرجع متداخل مشترك!)`,
           explanation: {
             ar: "المستوى الأول انفصل لأن `shallow` كائن جديد، لكن `prefs` بقيت تشير إلى الكائن المتداخل نفسه.",
             en: "The top-level property stayed isolated, while `prefs` still pointed to the same nested object.",
@@ -1135,7 +1135,7 @@ console.log(original.prefs.theme); // "dark" (shared nested reference!)`,
 const config = deepFreeze({ api: { timeout: 3000 } });
 try {
   "use strict";
-  config.api.timeout = 9999; // throws TypeError in strict mode
+  config.api.timeout = 9999; // يرمي TypeError في الوضع الصارم
 } catch (e) {
   console.log(e.name, config.api.timeout); // TypeError 3000
 }`,
@@ -1206,14 +1206,14 @@ try {
 };
 sample.self = sample; // circular!
 
-// structuredClone preserves types and cycles
+// structuredClone يحفظ الأنواع والدورات
 const cloned = structuredClone(sample);
 console.log(cloned.when instanceof Date); // true
 console.log(cloned.badNum, cloned.inf); // NaN Infinity
 console.log(cloned.tags instanceof Set); // true
-console.log(cloned.self === cloned); // true (cycle preserved!)
+console.log(cloned.self === cloned); // true (الدورة محفوظة!)
 
-// JSON trick crashes on circular refs
+// حيلة JSON تنهار على مراجع دائرية
 try {
   JSON.parse(JSON.stringify(sample));
 } catch (e) {
@@ -1246,18 +1246,18 @@ try {
           language: "JavaScript",
           snippet: `const state = {
   user: { name: "Ali", theme: "light" },
-  courses: [{ id: 1, title: "JS" }], // untouched branch
+  courses: [{ id: 1, title: "JS" }], // فرع غير ملموس
 };
 
-// Structural sharing: copy only root + user
+// مشاركة هيكلية: انسخ الجذر + المستخدم فقط
 const nextState = {
   ...state,
   user: { ...state.user, theme: "dark" },
 };
 
-console.log(nextState !== state); // true (root updated)
-console.log(nextState.user !== state.user); // true (changed branch updated)
-console.log(nextState.courses === state.courses); // true (unchanged branch reused!)`,
+console.log(nextState !== state); // true (الجذر حُدّث)
+console.log(nextState.user !== state.user); // true (الفرع المتغير حُدّث)
+console.log(nextState.courses === state.courses); // true (الفرع غير المتغير أُعيد استخدامه!)`,
           explanation: {
             ar: "المقارنة `nextState.courses === state.courses` تعطي `true`، ما يتيح لأي مكون يعتمد على `courses` تخطّي إعادة الرسم تمامًا.",
             en: "`nextState.courses === state.courses` is `true`, allowing any component depending only on `courses` to bail out of re-rendering.",
@@ -1388,14 +1388,14 @@ console.log(updated.notifications[1] === initial.notifications[1]); // true`,
         term: "Structural sharing",
         definition: {
           ar: "نمط تحديث غير مدمّر ينسخ المسار المتغيّر فقط ويعيد استخدام الفروع السليمة بالمرجع.",
-          en: "An immutable update pattern that copies only the changed path and reuses untouched branches by reference.",
+          en: "An immutable update pattern that copies only the changed path and reuses فرع غير ملموسes by reference.",
         },
       },
     ],
     playgroundMode: "javascript",
-    code: `// 1. Shallow freeze pitfall vs deepFreeze
+    code: `// 1. مأزق تجميد سطحي مقابل deepFreeze
 const shallowFrozen = Object.freeze({ nested: { count: 1 } });
-shallowFrozen.nested.count = 2; // allowed because freeze is shallow!
+shallowFrozen.nested.count = 2; // مسموح لأن التجميد سطحي!
 console.log("shallowFrozen.nested.count:", shallowFrozen.nested.count);
 
 function deepFreeze(obj, seen = new WeakSet()) {
@@ -1407,7 +1407,7 @@ function deepFreeze(obj, seen = new WeakSet()) {
 const locked = deepFreeze({ nested: { count: 1 } });
 console.log("is nested frozen?", Object.isFrozen(locked.nested));
 
-// 2. structuredClone vs JSON pitfalls
+// 2. structuredClone مقابل مآزق JSON
 const data = {
   date: new Date("2026-06-01T00:00:00Z"),
   missing: undefined,
@@ -1420,7 +1420,7 @@ const deepCopy = structuredClone(data);
 console.log("JSON date type:", typeof jsonCopy.date, "nan:", jsonCopy.nan, "missing in JSON:", "missing" in jsonCopy);
 console.log("structuredClone Date?", deepCopy.date instanceof Date, "nan:", deepCopy.nan, "Set?", deepCopy.set instanceof Set);
 
-// 3. Structural sharing
+// 3. مشاركة هيكلية
 const state = { a: { x: 1 }, b: { y: 2 } };
 const next = { ...state, a: { ...state.a, x: 99 } };
 console.log("a changed?", next.a !== state.a, "b reused?", next.b === state.b);`,
@@ -1506,7 +1506,7 @@ console.log("a changed?", next.a !== state.a, "b reused?", next.b === state.b);`
           "لأنها تحذف الخصائص القديمة تلقائيًا.",
         ],
         optionsEn: [
-          "It clones only the modified path and keeps untouched branch references so memoized components avoid needless re-renders.",
+          "It clones only the modified path and keeps فرع غير ملموس references so memoized components avoid needless re-renders.",
           "It mutates the original state object in place.",
           "`structuredClone()` cannot copy arrays.",
           "It automatically deletes unused properties.",

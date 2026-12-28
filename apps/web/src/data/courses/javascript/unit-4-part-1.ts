@@ -311,7 +311,7 @@ setTimeout(() => {
   queueMicrotask(() => console.log("M3"));
 }, 0);
 console.log("S2");
-// Expected order: S1, S2, M1, T1, M2, M3, T2`,
+// ترتيب متوقع: S1 وS2 وM1 وT1 وM2 وM3 وT2`,
           explanation: {
             ar: "`S1` و`S2` متزامنان؛ `M1` مهمة دقيقة تُجدوِل `T2` خلف `T1`؛ وعند تشغيل `T1` تُفرَغ `M2` ثم `M3` قبل بدء `T2`.",
             en: "`S1`, `S2` are sync; `M1` runs in checkpoint 1 and queues `T2` behind `T1`; after `T1`, both `M2` and `M3` drain before `T2` executes.",
@@ -558,7 +558,7 @@ console.log("3: sync end");`,
 
 p.then((value) => console.log("fulfilled with:", value));
 
-// Adopting another promise via resolve()
+// تبنّي وعد آخر عبر resolve()
 const outer = new Promise((resolve) => {
   resolve(Promise.reject("inner failed"));
 });
@@ -595,14 +595,14 @@ outer rejected: inner failed`,
   .then(() => {
     throw new Error("boom");
   })
-  .then((x) => x + 100)        // skipped (error bubbles)
+  .then((x) => x + 100)        // تُخطي (الخطأ يفقع)
   .catch((err) => {
     console.log("caught:", err.message);
-    return 42;                 // recovers chain
+    return 42;                 // يستعيد السلسلة
   })
   .finally(() => {
     console.log("cleanup runs either way");
-    return 999;                // ignored on normal completion
+    return 999;                // متجاهَل عند إكمال عادي
   })
   .then((finalVal) => console.log("final:", finalVal));`,
           explanation: {
@@ -715,7 +715,7 @@ final: 42`,
         },
         code: {
           language: "JavaScript",
-          snippet: `// 1. ES2024 Promise.withResolvers()
+          snippet: `// 1. Promise.withResolvers() في ES2024
 const { promise: manual, resolve } = Promise.withResolvers();
 setTimeout(() => resolve("triggered externally"), 10);
 manual.then((msg) => console.log("manual:", msg));
@@ -724,7 +724,7 @@ manual.then((msg) => console.log("manual:", msg));
 const delay = (ms, value) =>
   new Promise((resolve) => setTimeout(() => resolve(value), ms));
 
-// 3. withTimeout(promise, ms) with proper timer cleanup
+// 3. withTimeout(promise, ms) بتنظيف مؤقت سليم
 function withTimeout(promise, ms, message = "Operation timed out") {
   let timerId;
   const timeout = new Promise((_, reject) => {
@@ -884,14 +884,14 @@ function withTimeout(promise, ms) {
   return Promise.race([promise, timer]).finally(() => clearTimeout(id));
 }
 
-// State machine immutability
+// ثبات آلة حالات
 const locked = new Promise((resolve, reject) => {
   resolve("locked value");
   reject("too late");
 });
 locked.then((v) => console.log("locked:", v));
 
-// Chaining + finally preservation
+// تسلسل + حفظ finally
 Promise.resolve(10)
   .then((n) => n * 2)
   .finally(() => console.log("finally ran"))
@@ -908,7 +908,7 @@ Promise.any([
   delay(10, "mirror-2"),
 ]).then((res) => console.log("any:", res));
 
-// withTimeout helper
+// مساعد withTimeout
 withTimeout(delay(5, "done"), 40).then((r) => console.log("withTimeout ok:", r));
 withTimeout(delay(50, "slow"), 15).catch((e) => console.log("withTimeout err:", e.message));`,
     quiz: [
@@ -1108,7 +1108,7 @@ resultPromise.then((v) => console.log("5: returned ->", v));`,
 
   async function runWorker() {
     while (nextIndex < items.length) {
-      const i = nextIndex++; // claim index synchronously before await
+      const i = nextIndex++; // ادّعِ الفهرس تزامنيًا قبل await
       results[i] = await worker(items[i], i);
     }
   }
@@ -1336,7 +1336,7 @@ retrySimple(async (attempt) => {
     playgroundMode: "javascript",
     code: `const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// 1. Controlled concurrency pool
+// 1. تجمع تزامن متحكم به
 async function pool(items, limit, worker) {
   const out = new Array(items.length);
   let i = 0;
@@ -1352,7 +1352,7 @@ async function pool(items, limit, worker) {
   return out;
 }
 
-// 2. Abortable delay + retry with exponential backoff & jitter
+// 2. تأخير قابل للإلغاء + إعادة محاولة بتراجع أسي واهتزاز
 function abortableDelay(ms, signal) {
   return new Promise((resolve, reject) => {
     if (signal?.aborted) return reject(new Error("aborted"));

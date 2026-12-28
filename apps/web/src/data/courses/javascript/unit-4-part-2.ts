@@ -157,7 +157,7 @@ export default function multiply(a, b) {
 // --- utils/index.js (barrel re-export) ---
 export { PI, add } from "./math.js";
 export { default as multiply } from "./math.js";
-export * from "./strings.js"; // re-exports named exports only (skips default)
+export * from "./strings.js"; // يعيد تصدير صادرات مسماة فقط (يتخطى الافتراضي)
 
 // --- app.js ---
 import multiply, { add, PI as pi } from "./math.js";
@@ -187,26 +187,26 @@ console.log(multiply(2, add(3, 4)), pi, typeof utils.add);`,
         },
         code: {
           language: "JavaScript",
-          snippet: `// Simulated live read-only binding (how ESM exposes exported 'let')
+          snippet: `// ربط حي للقراءة فقط محاكى (كيف يعرض ESM 'let' مصدّرًا)
 function createCounterModule() {
   let count = 0;
   function increment() {
     count += 1;
   }
   return Object.freeze({
-    get count() { return count; }, // live getter, no setter (read-only!)
+    get count() { return count; }, // جالب حي، بلا واضع (للقراءة فقط!)
     increment,
   });
 }
 
-// Simulated CommonJS snapshot copy of a primitive
+// نسخة لقطة CommonJS محاكاة لبدائي
 const cjsSnapshot = { count: 0 };
 const cjsCopiedValue = cjsSnapshot.count;
 
 const esm = createCounterModule();
 esm.increment();
 console.log("ESM live binding:", esm.count); // 1
-console.log("CommonJS copied primitive:", cjsCopiedValue); // 0 (stale snapshot)`,
+console.log("CommonJS copied primitive:", cjsCopiedValue); // 0 (لقطة قديمة)`,
           explanation: {
             ar: "تحاكي دالة `get count()` داخل كائن مجمّد سلوك الرابط الحيّ للقراءة فقط في `ESM`، حيث يظهر التحديث فورًا للمستورد بينما يظلّ ممنوعًا من إعادة الإسناد.",
             en: "A getter on a frozen object illustrates ESM's live read-only binding: updates made inside the module are visible immediately, while external reassignment is blocked.",
@@ -242,16 +242,16 @@ console.log("CommonJS copied primitive:", cjsCopiedValue); // 0 (stale snapshot)
         },
         code: {
           language: "JavaScript",
-          snippet: `// Illustrating why hoisted function declarations survive circular imports
-// while 'const' triggers TDZ if accessed eagerly during module evaluation.
+          snippet: `// يوضح لماذا تنجو تصريحات دوال مرفوعة من استيرادات دائرية
+// بينما 'const' يطلق TDZ إن وُصل بشغف أثناء تقييم الوحدة.
 
 function simulateCircular() {
-  // Phase 1 (Instantiation): function declaration is already initialized
+  // مرحلة 1 (إنشاء): تصريح الدالة مهيأ أصلًا
   function greetB() {
     return "Hello from A (safe inside function)";
   }
 
-  // Attempting to read a 'const' before its declaration line throws ReferenceError
+  // محاولة قراءة 'const' قبل سطر تصريحه ترمي ReferenceError
   try {
     console.log(tokenFromA);
   } catch (err) {
@@ -289,7 +289,7 @@ console.log(modA.greetB(), "|", modA.tokenFromA);`,
         },
         code: {
           language: "JavaScript",
-          snippet: `// Safe allowlist pattern for lazy loading features (no raw user URLs!)
+          snippet: `// نمط قائمة سماح آمن لتحميل ميزات كسول (بلا URLs مستخدم خام!)
 const loaders = {
   summary: async () => ({ render: (n) => "Summary: " + n + " lessons" }),
   quiz: async () => ({ render: (n) => "Quiz: " + n + " questions" }),
@@ -518,9 +518,9 @@ loadFormatter("https://evil.example/x.js").catch((err) => console.log(err.messag
     ],
     playgroundMode: "javascript",
     code: `"use strict";
-// Interactive simulation of ESM concepts (no DOM / no module syntax needed)
+// محاكاة تفاعلية لمفاهيم ESM (بلا DOM / بلا صيغة وحدة لازمة)
 
-// 1. Live read-only binding vs CommonJS copy
+// 1. ربط حي للقراءة فقط مقابل نسخة CommonJS
 function createThemeModule() {
   let current = "light";
   return Object.freeze({
@@ -530,15 +530,15 @@ function createThemeModule() {
 }
 
 const themeESM = createThemeModule();
-const themeCJSCopy = themeESM.current; // primitive snapshot
+const themeCJSCopy = themeESM.current; // لقطة بدائية
 themeESM.setTheme("dark");
 console.log("ESM live:", themeESM.current, "| CJS copy:", themeCJSCopy);
 
-// 2. Module-scoped strict mode behavior
+// 2. سلوك وضع صارم بنطاق وحدة
 const checkTopThis = () => (typeof this === "undefined" ? "undefined" : "defined");
 console.log("Strict mode top-level this (arrow check):", (function () { return this; })());
 
-// 3. Safe allowlisted dynamic loader (simulating import())
+// 3. محمّل ديناميكي آمن بقائمة سماح (محاكاة import())
 const chunkRegistry = new Map([
   ["analytics", async () => ({ track: (e) => "tracked:" + e })],
   ["i18n-ar", async () => ({ dir: "rtl", label: "العربية" })],
@@ -782,10 +782,10 @@ async function dynamicLoad(chunkName) {
   return Number((price * (1 - percent / 100)).toFixed(2));
 }
 
-// AAA pattern covering happy path AND boundaries
+// نمط AAA يغطي مسارًا سعيدًا وحدودًا
 // Arrange
 const price = 200;
-const percent = 0; // boundary: 0% discount
+const percent = 0; // حد: خصم 0%
 
 // Act
 const result = calcDiscount(price, percent);
@@ -816,10 +816,10 @@ console.assert(result === 200, "Expected 0% discount to preserve price");`,
         },
         code: {
           language: "JavaScript",
-          snippet: `// Hard to test: hidden Date.now() dependency
+          snippet: `// صعب الاختبار: اعتمادية Date.now() مخفية
 // function isExpired(expiresAt) { return Date.now() > expiresAt; }
 
-// Easy to test: inject the clock with a production default
+// سهل الاختبار: احقن الساعة بافتراضي إنتاج
 function isExpired(expiresAt, now = () => Date.now()) {
   return now() > expiresAt;
 }
@@ -992,19 +992,19 @@ console.assert(isExpired(999, fixedNow) === true, "Past expiry should be true");
   return Math.min(Math.max(value, min), max);
 }
 
-// 1. Inside range
+// 1. داخل النطاق
 let res = clamp(5, 0, 10);
 console.assert(res === 5, "Expected 5");
 
-// 2. Below min
+// 2. تحت الأدنى
 res = clamp(-3, 0, 10);
 console.assert(res === 0, "Expected clamped min 0");
 
-// 3. Above max
+// 3. فوق الأقصى
 res = clamp(25, 0, 10);
 console.assert(res === 10, "Expected clamped max 10");
 
-// 4. Exact boundary
+// 4. حد دقيق
 res = clamp(10, 0, 10);
 console.assert(res === 10, "Expected exact boundary 10");
 console.log("All clamp checks executed.");`,
@@ -1112,7 +1112,7 @@ console.log("Greeting DI tests executed.");`,
       },
     ],
     playgroundMode: "javascript",
-    code: `// Runnable mini test runner using console.assert-style checks (no DOM)
+    code: `// مشغّل اختبار مصغر قابل للتشغيل بفحوص بأسلوب console.assert (بلا DOM)
 function createRunner() {
   const results = { passed: 0, failed: 0 };
 
@@ -1144,7 +1144,7 @@ function createRunner() {
   return { assertEqual, assertRejects, summary };
 }
 
-// System under test (pure + dependency injection)
+// نظام قيد الاختبار (نقي + حقن اعتماديات)
 function calculateSubtotal(items) {
   return items.reduce((sum, item) => sum + item.price * item.qty, 0);
 }
@@ -1158,7 +1158,7 @@ async function fetchScore(id, fetcher) {
   return fetcher(id);
 }
 
-// Spy helper
+// مساعد جاسوس
 function createSpy(fn) {
   const calls = [];
   const wrapped = (...args) => {
@@ -1172,23 +1172,23 @@ function createSpy(fn) {
 (async () => {
   const t = createRunner();
 
-  // 1. AAA + boundary tests
+  // 1. AAA + اختبارات حدود
   const emptyTotal = calculateSubtotal([]);
   t.assertEqual(emptyTotal, 0, "empty cart subtotal is 0");
   t.assertEqual(calculateSubtotal([{ price: 12, qty: 3 }]), 36, "single item subtotal");
 
-  // 2. Dependency injection with stubbed clock
+  // 2. حقن اعتماديات بساعة بديلة
   const stubClock = () => 5000;
   t.assertEqual(isTokenExpired(5000, stubClock), false, "exact expiry boundary is valid");
   t.assertEqual(isTokenExpired(4999, stubClock), true, "past expiry is expired");
 
-  // 3. Spy check
+  // 3. فحص جاسوس
   const stubFetcher = createSpy(async (id) => ({ id, score: 95 }));
   const res = await fetchScore("u1", stubFetcher);
   t.assertEqual(res.score, 95, "fetched score matches stub");
   t.assertEqual(stubFetcher.calls.length, 1, "fetcher spy called exactly once");
 
-  // 4. Proper async rejection test (awaited!)
+  // 4. اختبار رفض async سليم (منتظَر!)
   await t.assertRejects(() => fetchScore("", stubFetcher), "empty id rejects");
 
   t.summary();

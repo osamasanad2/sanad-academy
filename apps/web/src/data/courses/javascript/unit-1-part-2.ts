@@ -52,7 +52,7 @@ export const jsUnit1Part2: CourseLesson[] = [
         },
         code: {
           language: "JavaScript",
-          snippet: `console.log(declared(2, 3)); // 5 - hoisted with its body
+          snippet: `console.log(declared(2, 3)); // 5 - مرفوعة بجسمها
 
 function declared(a, b) {
   return a + b;
@@ -133,14 +133,14 @@ console.log(declared.name, expr.name, arrow.name); // declared expr arrow`,
         code: {
           language: "JavaScript",
           snippet: `const double = (n) => n * 2;
-const apply = (fn, list) => list.map(fn); // fn is a callback
+const apply = (fn, list) => list.map(fn); // fn دالة رد
 console.log(apply(double, [1, 2, 3])); // [2, 4, 6]
 
-const makeAdder = (x) => (y) => x + y; // returns a function
+const makeAdder = (x) => (y) => x + y; // يعيد دالة
 console.log(makeAdder(10)(5)); // 15
 
 (function () {
-  const secret = 42; // private to the IIFE
+  const secret = 42; // خاص بـIIFE
   console.log("inside", secret);
 })();
 console.log(typeof secret); // undefined`,
@@ -181,15 +181,15 @@ console.log(typeof secret); // undefined`,
 }
 console.log(greet()); // Hello, guest
 console.log(greet(undefined, "Hi")); // Hi, guest
-console.log(greet(null)); // Hello, null  (null does NOT trigger default)
+console.log(greet(null)); // Hello, null (null لا يطلق الافتراضي)
 
 const sum = (...nums) => nums.reduce((a, b) => a + b, 0);
 console.log(sum(1, 2, 3, 4)); // 10
 console.log(Math.max(...[3, 9, 4])); // 9
 
 function rename(user) {
-  user.name = "Sara"; // visible outside (same reference)
-  user = { name: "Other" }; // rebinding the local name only
+  user.name = "Sara"; // ظاهر خارجًا (نفس المرجع)
+  user = { name: "Other" }; // إعادة ربط الاسم المحلي فقط
 }
 const u = { name: "Ali" };
 rename(u);
@@ -220,27 +220,27 @@ console.log(u.name); // Sara`,
         paragraphs: {
           ar: [
             "**الدالة النقية (`pure function`)** تُرجع النتيجة نفسها للمدخلات نفسها ولا تُحدث **أثرًا جانبيًا** (لا تعدّل متغيرًا خارجيًا ولا تطبع ولا تكتب في شبكة أو قرص). النقاء يجعل الاختبار والتخزين المؤقت (`memoization`) والتفكير في الشيفرة أسهل. لا يعني ذلك منع الآثار الجانبية بل عزلها في أطراف البرنامج.",
-            "عند كل استدعاء ينشئ المحرّك **سياق تنفيذ (`execution context`)** ويدفعه إلى **مكدس الاستدعاءات (`call stack`)**؛ وعند `return` يُسحب. **الاستدعاء الذاتي (`recursion`)** هو أن تستدعي الدالة نفسها، ويلزمها **حالة أساسية (`base case`)** تُنهي السلسلة. بدونها أو مع عمق كبير جدًا يمتلئ المكدس (حجمه محدود ويختلف بين المحرّكات) فيُرمى `RangeError: Maximum call stack size exceeded`. تعريف الدعم في ES2015 للـ`tail call optimization` لم تطبّقه معظم المحرّكات، فلا تعتمد عليه؛ حوّل الاستدعاء الذاتي العميق إلى حلقة أو استخدم مكدسًا صريحًا.",
+            "عند كل استدعاء ينشئ المحرّك **سياق تنفيذ (`execution context`)** ويدفعه إلى **مكدس الاستدعاءات (`call stack`)**؛ وعند `return` يُسحب. **الاستدعاء الذاتي (`recursion`)** هو أن تستدعي الدالة نفسها، ويلزمها **حالة أساسية (`حالة أساس`)** تُنهي السلسلة. بدونها أو مع عمق كبير جدًا يمتلئ المكدس (حجمه محدود ويختلف بين المحرّكات) فيُرمى `RangeError: Maximum call stack size exceeded`. تعريف الدعم في ES2015 للـ`tail call optimization` لم تطبّقه معظم المحرّكات، فلا تعتمد عليه؛ حوّل الاستدعاء الذاتي العميق إلى حلقة أو استخدم مكدسًا صريحًا.",
           ],
           en: [
             "A **pure function** returns the same output for the same input and causes no **side effects** (no mutating outer variables, logging, network, or disk). Purity makes testing, caching (`memoization`), and reasoning easier. It does not forbid effects; it pushes them to the edges of the program.",
-            "Every call makes the engine create an **execution context** and push it on the **call stack**; `return` pops it. **Recursion** is a function calling itself and needs a **base case** to stop. Without one, or with extreme depth, the bounded stack (its size varies by engine) overflows and throws `RangeError: Maximum call stack size exceeded`. ES2015 specified tail call optimization but most engines never shipped it, so do not rely on it; convert deep recursion into a loop or an explicit stack.",
+            "Every call makes the engine create an **execution context** and push it on the **call stack**; `return` pops it. **Recursion** is a function calling itself and needs a **حالة أساس** to stop. Without one, or with extreme depth, the bounded stack (its size varies by engine) overflows and throws `RangeError: Maximum call stack size exceeded`. ES2015 specified tail call optimization but most engines never shipped it, so do not rely on it; convert deep recursion into a loop or an explicit stack.",
           ],
         },
         code: {
           language: "JavaScript",
           snippet: `let total = 0;
-const impureAdd = (n) => (total += n); // side effect on outer state
-const pureAdd = (t, n) => t + n; // same input, same output
+const impureAdd = (n) => (total += n); // أثر جانبي على حالة خارجية
+const pureAdd = (t, n) => t + n; // نفس مدخل، نفس مخرج
 
 function factorial(n) {
-  if (n <= 1) return 1; // base case
+  if (n <= 1) return 1; // حالة أساس
   return n * factorial(n - 1);
 }
 console.log(factorial(5)); // 120
 
 function forever(n) {
-  return forever(n + 1); // no base case
+  return forever(n + 1); // لا حالة أساس
 }
 try {
   forever(0);
@@ -331,7 +331,7 @@ console.log(compose(double, sumAll)(5)); // 10`,
       "Declarations hoist with their body; expressions and arrows hoist only their variable and obey the `TDZ`.",
       "Functions are first-class values; higher-order functions and callbacks are built from that.",
       "Arguments pass by value, an object's value being a reference; defaults trigger only on `undefined`.",
-      "Each call pushes a context on the stack, so keep a base case and avoid huge depth.",
+      "Each call pushes a context on the stack, so keep a حالة أساس and avoid huge depth.",
     ],
     glossary: [
       {
@@ -419,7 +419,7 @@ console.log(countDown(5));
           "Running out of heap only.",
           "A missing `async`.",
           "Using `let`.",
-          "A missing base case or depth beyond capacity, filling the stack with execution contexts.",
+          "A missing حالة أساس or depth beyond capacity, filling the stack with execution contexts.",
         ],
         answer: 3,
         explanationAr: "كل استدعاء يدفع سياقًا جديدًا والمكدس محدود الحجم.",
@@ -500,16 +500,16 @@ console.log(countDown(5));
           snippet: `const level = "global";
 
 function outer() {
-  const level = "outer"; // shadows global
+  const level = "outer"; // يظلل العام
   function inner() {
-    return level; // resolved lexically -> "outer"
+    return level; // يُحل معجميًا -> "outer"
   }
   return inner;
 }
 
 function caller() {
   const level = "caller";
-  return outer()(); // inner still sees 'outer', not 'caller'
+  return outer()(); // الداخلي ما زال يرى 'outer'، لا 'caller'
 }
 console.log(caller()); // outer
 
@@ -946,15 +946,15 @@ const user = {
     return this && this.name;
   },
 };
-console.log(user.hello()); // Sara (implicit)
+console.log(user.hello()); // Sara (ضمني)
 
 const detached = user.hello;
-console.log(detached()); // undefined (strict default binding)
+console.log(detached()); // undefined (ربط افتراضي صارم)
 
 function show() {
   return typeof this;
 }
-console.log(show()); // undefined in strict mode`,
+console.log(show()); // undefined في الوضع الصارم`,
           explanation: {
             ar: "استدعاء `user.hello()` يربط `this` بـ`user`، أما النسخة المنفصلة فتفقده، وفي الوضع الصارم يكون `undefined` بدل الكائن العام.",
             en: "`user.hello()` binds `this` to `user`, the detached copy loses it, and in strict mode it is `undefined` instead of the global object.",
@@ -996,7 +996,7 @@ console.log(intro.apply(ali, ["Hey", "?"])); // Hey, Ali?
 
 const bound = intro.bind(ali, "Yo");
 console.log(bound("...")); // Yo, Ali...
-console.log(bound.call({ name: "Other" }, "...")); // still Ali
+console.log(bound.call({ name: "Other" }, "...")); // ما زال Ali
 
 function Person(name) {
   this.name = name;
@@ -1059,13 +1059,13 @@ console.log(p.name, p instanceof Person); // Noor true`,
     return [1].map(function () { return this === undefined; });
   },
   arrowInside() {
-    return [1].map(() => this.label); // inherits method's this
+    return [1].map(() => this.label); // يرث this الدالة
   },
-  arrowMethod: () => typeof this, // 'this' of outer scope, not timer
+  arrowMethod: () => typeof this, // 'this' النطاق الخارجي، لا المؤقت
 };
-console.log(timer.regular()); // [true] in strict, else [false]
+console.log(timer.regular()); // [true] في الصارم، وإلا [false]
 console.log(timer.arrowInside()); // ['T1']
-console.log(timer.arrowMethod()); // not the timer object
+console.log(timer.arrowMethod()); // ليس كائن المؤقت
 
 console.log(typeof globalThis); // object`,
           expectedOutput: `[ true ]
