@@ -17,6 +17,10 @@ import {
 } from "@/components/course/textbook-sections";
 import { getCourseModules, getModuleForLesson } from "@/data/course-modules";
 import type { LessonSection } from "@/data/course-types";
+import {
+  BilingualTitle,
+  formatBilingualTitle,
+} from "@/components/course/bilingual-title";
 
 type LessonPageProps = {
   params: Promise<{ lesson: string }>;
@@ -42,7 +46,7 @@ export default async function HtmlLessonPage({ params }: LessonPageProps) {
   const nextLesson = htmlLessons[lessonIndex + 1];
   const lessonLinks = htmlLessons.map((item) => ({
     slug: item.slug,
-    title: ar ? item.title.ar : item.title.en,
+    title: formatBilingualTitle(item.title.ar, item.title.en, locale),
   }));
   const linkBySlug = new Map(lessonLinks.map((item) => [item.slug, item]));
   const modules = getCourseModules("html");
@@ -56,7 +60,7 @@ export default async function HtmlLessonPage({ params }: LessonPageProps) {
   const units = modules.map((mod) => ({
     id: mod.id,
     order: mod.order,
-    title: ar ? mod.titleAr : mod.titleEn,
+    title: formatBilingualTitle(mod.titleAr, mod.titleEn, locale),
     lessons: mod.lessonSlugs
       .map((s) => linkBySlug.get(s))
       .filter((item): item is { slug: string; title: string } => Boolean(item)),
@@ -150,7 +154,7 @@ export default async function HtmlLessonPage({ params }: LessonPageProps) {
         <LessonSidebar
           activeSections={lesson.sections.map((sec, idx) => ({
             id: `section-${idx + 1}`,
-            title: ar ? sec.title.ar : sec.title.en,
+            title: formatBilingualTitle(sec.title.ar, sec.title.en, locale),
           }))}
           activeSlug={slug}
           closeLabel={tRoadmap("closeSidebar")}
@@ -180,7 +184,11 @@ export default async function HtmlLessonPage({ params }: LessonPageProps) {
                   {currentModuleInfo?.lessonOrderInModule ?? lessonIndex + 1}
                 </p>
                 <h1 className="mt-3 text-3xl font-black leading-tight text-foreground sm:text-5xl">
-                  {ar ? lesson.title.ar : lesson.title.en}
+                  <BilingualTitle
+                    locale={locale}
+                    titleAr={lesson.title.ar}
+                    titleEn={lesson.title.en}
+                  />
                 </h1>
                 <p className="mt-5 text-lg leading-9 text-foreground-subtle">
                   <RichText
@@ -200,7 +208,11 @@ export default async function HtmlLessonPage({ params }: LessonPageProps) {
               {videoId ? (
                 <LessonVideo
                   heading={t("videoTitle")}
-                  title={ar ? lesson.title.ar : lesson.title.en}
+                  title={formatBilingualTitle(
+                    lesson.title.ar,
+                    lesson.title.en,
+                    locale,
+                  )}
                   videoId={videoId}
                   watchLabel={t("watchOnYoutube")}
                 />
@@ -320,7 +332,11 @@ export default async function HtmlLessonPage({ params }: LessonPageProps) {
                       {t("previousLesson")}
                     </span>
                     <span className="mt-1 block font-bold text-foreground">
-                      {ar ? previousLesson.title.ar : previousLesson.title.en}
+                      <BilingualTitle
+                        locale={locale}
+                        titleAr={previousLesson.title.ar}
+                        titleEn={previousLesson.title.en}
+                      />
                     </span>
                   </Link>
                 ) : (
@@ -347,7 +363,11 @@ export default async function HtmlLessonPage({ params }: LessonPageProps) {
                       {t("nextLesson")}
                     </span>
                     <span className="mt-1 block font-bold text-foreground">
-                      {ar ? nextLesson.title.ar : nextLesson.title.en}
+                      <BilingualTitle
+                        locale={locale}
+                        titleAr={nextLesson.title.ar}
+                        titleEn={nextLesson.title.en}
+                      />
                     </span>
                   </Link>
                 ) : null}

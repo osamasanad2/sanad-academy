@@ -5,6 +5,10 @@ import { Container } from "@/components/ui/container";
 import { LessonVideo } from "@/components/course/lesson-video";
 import { getMiniCourse, miniCourses } from "@/data/mini-courses";
 import { getLessonVideoId } from "@/data/lesson-videos";
+import {
+  BilingualTitle,
+  formatBilingualTitle,
+} from "@/components/course/bilingual-title";
 
 type MiniLessonPageProps = {
   params: Promise<{ miniCourse: string; lesson: string }>;
@@ -43,10 +47,18 @@ export default async function MiniLessonPage({ params }: MiniLessonPageProps) {
           className="text-sm font-bold text-primary hover:underline"
           href={`/courses/mini/${course.slug}`}
         >
-          {ar ? course.titleAr : course.titleEn}
+          <BilingualTitle
+            locale={locale}
+            titleAr={course.titleAr}
+            titleEn={course.titleEn}
+          />
         </Link>
         <h1 className="mt-3 max-w-3xl text-3xl font-black leading-tight text-foreground sm:text-4xl">
-          {ar ? lesson.titleAr : lesson.titleEn}
+          <BilingualTitle
+            locale={locale}
+            titleAr={lesson.titleAr}
+            titleEn={lesson.titleEn}
+          />
         </h1>
         <p className="mt-4 max-w-3xl text-lg leading-9 text-foreground-subtle">
           {ar ? lesson.summaryAr : lesson.summaryEn}
@@ -55,7 +67,7 @@ export default async function MiniLessonPage({ params }: MiniLessonPageProps) {
         {videoId ? (
           <LessonVideo
             heading={t("videoTitle")}
-            title={ar ? lesson.titleAr : lesson.titleEn}
+            title={formatBilingualTitle(lesson.titleAr, lesson.titleEn, locale)}
             videoId={videoId}
             watchLabel={t("watchOnYoutube")}
           />
@@ -166,21 +178,20 @@ export default async function MiniLessonPage({ params }: MiniLessonPageProps) {
                         </tr>
                       </thead>
                       <tbody>
-                        {(ar
-                          ? section.table.rowsAr
-                          : section.table.rowsEn
-                        ).map((row) => (
-                          <tr key={row.join("|")}>
-                            {row.map((cell) => (
-                              <td
-                                className="border-b border-border px-4 py-3 align-top text-foreground-subtle"
-                                key={cell}
-                              >
-                                {cell}
-                              </td>
-                            ))}
-                          </tr>
-                        ))}
+                        {(ar ? section.table.rowsAr : section.table.rowsEn).map(
+                          (row) => (
+                            <tr key={row.join("|")}>
+                              {row.map((cell) => (
+                                <td
+                                  className="border-b border-border px-4 py-3 align-top text-foreground-subtle"
+                                  key={cell}
+                                >
+                                  {cell}
+                                </td>
+                              ))}
+                            </tr>
+                          ),
+                        )}
                       </tbody>
                     </table>
                   </div>
@@ -195,7 +206,10 @@ export default async function MiniLessonPage({ params }: MiniLessonPageProps) {
                 {(ar ? lesson.body.pitfallsAr : lesson.body.pitfallsEn).map(
                   (item) => (
                     <li className="flex gap-2" key={item}>
-                      <span aria-hidden="true" className="font-bold text-primary">
+                      <span
+                        aria-hidden="true"
+                        className="font-bold text-primary"
+                      >
                         •
                       </span>
                       {item}
@@ -212,7 +226,10 @@ export default async function MiniLessonPage({ params }: MiniLessonPageProps) {
                 {(ar ? lesson.body.takeawaysAr : lesson.body.takeawaysEn).map(
                   (item) => (
                     <li className="flex gap-2" key={item}>
-                      <span aria-hidden="true" className="font-bold text-primary">
+                      <span
+                        aria-hidden="true"
+                        className="font-bold text-primary"
+                      >
                         ✓
                       </span>
                       {item}
@@ -239,7 +256,12 @@ export default async function MiniLessonPage({ params }: MiniLessonPageProps) {
               className="rounded-md border border-border bg-surface px-4 py-2.5 text-sm font-bold text-foreground hover:border-primary/40"
               href={`/courses/mini/${course.slug}/${previous.slug}`}
             >
-              {t("previousLesson")}: {ar ? previous.titleAr : previous.titleEn}
+              {t("previousLesson")}:{" "}
+              <BilingualTitle
+                locale={locale}
+                titleAr={previous.titleAr}
+                titleEn={previous.titleEn}
+              />
             </Link>
           ) : (
             <span />
@@ -249,7 +271,12 @@ export default async function MiniLessonPage({ params }: MiniLessonPageProps) {
               className="rounded-md bg-primary px-4 py-2.5 text-sm font-bold text-white hover:bg-primary-hover"
               href={`/courses/mini/${course.slug}/${next.slug}`}
             >
-              {t("nextLesson")}: {ar ? next.titleAr : next.titleEn}
+              {t("nextLesson")}:{" "}
+              <BilingualTitle
+                locale={locale}
+                titleAr={next.titleAr}
+                titleEn={next.titleEn}
+              />
             </Link>
           )}
         </nav>

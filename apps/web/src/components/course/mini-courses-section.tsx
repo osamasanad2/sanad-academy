@@ -2,6 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/ui/container";
 import { miniCourses } from "@/data/mini-courses";
+import { BilingualTitle } from "@/components/course/bilingual-title";
 
 // Fast-watch mini courses, shown near the start of the platform (after the
 // HTML entry point) so new learners get a quick practical win first.
@@ -38,7 +39,11 @@ export async function MiniCoursesSection() {
                 </span>
               </div>
               <h3 className="mt-4 text-lg font-black text-foreground">
-                {ar ? course.titleAr : course.titleEn}
+                <BilingualTitle
+                  locale={locale}
+                  titleAr={course.titleAr}
+                  titleEn={course.titleEn}
+                />
               </h3>
               <p className="mt-2 flex-1 text-sm leading-7 text-muted">
                 {ar ? course.descriptionAr : course.descriptionEn}

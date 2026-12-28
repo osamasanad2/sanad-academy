@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { BilingualTitle } from "@/components/course/bilingual-title";
 import { PASS_SCORE_THRESHOLD, type CourseModule } from "@/data/course-modules";
 import {
   getPassedModulesCount,
@@ -166,7 +167,11 @@ export function ModuleRoadmap({
                     {t("moduleLabel", { order: mod.order })}
                   </p>
                   <h3 className="mt-0.5 text-lg font-black text-foreground">
-                    {ar ? mod.titleAr : mod.titleEn}
+                    <BilingualTitle
+                      locale={locale}
+                      titleAr={mod.titleAr}
+                      titleEn={mod.titleEn}
+                    />
                   </h3>
                   <p className="mt-1 text-sm text-foreground-subtle">
                     {ar ? mod.descriptionAr : mod.descriptionEn}
@@ -211,7 +216,13 @@ export function ModuleRoadmap({
                 {modLessons.map((lesson, lessonIdx) => {
                   const number = `${mod.order}.${lessonIdx + 1}`;
                   const done = progress.completedLessons.includes(lesson.slug);
-                  const title = ar ? lesson.titleAr : lesson.titleEn;
+                  const title = (
+                    <BilingualTitle
+                      locale={locale}
+                      titleAr={lesson.titleAr}
+                      titleEn={lesson.titleEn}
+                    />
+                  );
 
                   if (!unlocked) {
                     return (
@@ -223,7 +234,7 @@ export function ModuleRoadmap({
                           <span className="font-mono text-xs font-bold">
                             {number}
                           </span>
-                          <span className="truncate">{title}</span>
+                          <span className="leading-6">{title}</span>
                         </span>
                         <LockIcon className="size-3.5 shrink-0" />
                       </div>
@@ -240,7 +251,7 @@ export function ModuleRoadmap({
                         <span className="font-mono text-xs font-bold text-primary">
                           {number}
                         </span>
-                        <span className="min-w-0 truncate">{title}</span>
+                        <span className="min-w-0 leading-6">{title}</span>
                       </span>
                       <span className="flex shrink-0 items-center gap-2 text-xs text-muted">
                         <span className="hidden sm:inline">

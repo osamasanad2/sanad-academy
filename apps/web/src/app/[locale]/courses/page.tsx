@@ -8,6 +8,7 @@ import {
   type CourseMapStatus,
 } from "@/data/course-catalog-map";
 import { MiniCoursesSection } from "@/components/course/mini-courses-section";
+import { BilingualTitle } from "@/components/course/bilingual-title";
 
 export default async function CoursesPage() {
   const locale = await getLocale();
@@ -54,7 +55,11 @@ export default async function CoursesPage() {
                     className="text-xl font-black text-foreground sm:text-2xl"
                     id={`domain-${domain.slug}`}
                   >
-                    {ar ? domain.titleAr : domain.titleEn}
+                    <BilingualTitle
+                      locale={locale}
+                      titleAr={domain.titleAr}
+                      titleEn={domain.titleEn}
+                    />
                   </h2>
                   <p className="mt-2 leading-7 text-foreground-subtle">
                     {ar ? domain.descriptionAr : domain.descriptionEn}
@@ -88,7 +93,11 @@ export default async function CoursesPage() {
                           </span>
                         </div>
                         <h3 className="mt-4 text-lg font-black text-foreground">
-                          {ar ? course.titleAr : course.titleEn}
+                          <BilingualTitle
+                            locale={locale}
+                            titleAr={course.titleAr}
+                            titleEn={course.titleEn}
+                          />
                         </h3>
                         {description && (
                           <p className="mt-2 text-sm leading-7 text-muted">
@@ -167,7 +176,11 @@ export default async function CoursesPage() {
                   </span>
                   <span>
                     <span className="block text-lg font-black text-foreground">
-                      {ar ? lesson.title.ar : lesson.title.en}
+                      <BilingualTitle
+                        locale={locale}
+                        titleAr={lesson.title.ar}
+                        titleEn={lesson.title.en}
+                      />
                     </span>
                     <span className="mt-1 block text-sm leading-7 text-muted">
                       {ar ? lesson.description.ar : lesson.description.en}
