@@ -33,8 +33,14 @@ export const angularUnit3Part2: CourseLesson[] = [
       "Avoid barrel-export and circular-dependency pitfalls that undermine tree-shaking, chunk splitting, and build speed.",
       "Configure typed environment settings via `InjectionToken` and enforce bundle size budgets in `angular.json` alongside bundle analysis.",
     ],
-    explanationAr: [],
-    explanationEn: [],
+    explanationAr: [
+      "المعمارية القابلة للتوسع تفصل المكونات الذكية التي تجلب البيانات وتقرر عن العرضية التي تعرض وتصدر أحداثًا، وتنظم المجلدات بحسب الميزة لا بحسب نوع الملف، وتحذر ملفات التصدير المجمعة والتبعيات الدائرية التي تكسر تقسيم الحزم.",
+      "إعدادات البيئة برموز حقن، وميزانيات حزم في إعدادات البناء تنذر قبل أن يتضخم التطبيق صامتًا. المعمارية الجيدة تجعل إضافة ميزة جديدة مملة ومتوقعة، وهذا مديح لا ذم.",
+    ],
+    explanationEn: [
+      "Scalable architecture separates smart components that fetch data and decide from presentational ones that display and emit events, organizes folders by feature rather than file type, and warns against barrel exports and circular dependencies that break bundle splitting.",
+      "Environment configuration via injection tokens, and bundle budgets in build config warning before the app silently bloats. Good architecture makes adding a new feature boring and predictable — that is praise, not criticism.",
+    ],
     sections: [
       {
         title: {
@@ -788,8 +794,14 @@ export class ArchitectureDemoComponent {
       "Implement a strictly typed reactive form with accessible validation (`aria-invalid`, `aria-describedby`) and RTL/LTR-safe layout.",
       "Review the deliverable against a clear rubric and security/a11y checklist, then tackle extension exercises.",
     ],
-    explanationAr: [],
-    explanationEn: [],
+    explanationAr: [
+      "المشروع الختامي لوحة تقدم تعلم تجمع المسار كله: مكونات مستقلة وإشارات، وتحميل مؤجل للرسوم، وعميل HTTP برمز إعدادات ومتجر حالة، ونموذج تفاعلي لتسجيل جلسات الدراسة، واختبارات على السلوك الأساسي.",
+      "معايير القبول: بناء نظيف بلا تحذيرات ميزانية، وحالات تحميل وخطأ وفراغ مصممة، وتنقل كامل بلوحة المفاتيح، ولا سرّ في حزمة العميل. اجتيازها يعني جاهزية لبناء تطبيق Angular حقيقي ونشره.",
+    ],
+    explanationEn: [
+      "The capstone is a learning-progress dashboard combining the whole track: standalone components and signals, deferred charts, an HTTP client with a config token and state store, a reactive form for logging study sessions, and tests on core behavior.",
+      "Acceptance criteria: a clean build with no budget warnings, designed loading/error/empty states, complete keyboard navigation, and no secrets in the client bundle. Passing means readiness to build and ship a real Angular app.",
+    ],
     sections: [
       {
         title: {

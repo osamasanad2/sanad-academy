@@ -33,8 +33,14 @@ export const angularUnit2Part1: CourseLesson[] = [
       "Use functional `inject()` properly inside an injection context and compare it against constructor injection.",
       "Define `InjectionToken` values for config/abstractions and override providers cleanly in unit tests.",
     ],
-    explanationAr: [],
-    explanationEn: [],
+    explanationAr: [
+      "حقن التبعيات يفصل إنشاء الكائن عن استخدامه: خدمة بـ`providedIn: 'root'` أحادية قابلة للتقليم، ومحاقن هرمية بجذور ومسارات ومكونات تحدد عمر الكائن ونطاقه، ودالة `inject()` الحديثة بدل الحقن عبر الباني.",
+      "رموز الحقن `InjectionToken` للإعدادات والقيم غير الأصناف، وتبديل المزودين في الاختبارات لعزل الخدمة عن الشبكة والزمن. القاعدة: المكون يعرض ويفوّض، والخدمة تملك البيانات والمنطق المشترك.",
+    ],
+    explanationEn: [
+      "Dependency injection separates creating an object from using it: a `providedIn: 'root'` service is a tree-shakable singleton, hierarchical injectors at root, route, and component levels decide object lifetime and scope, and modern `inject()` replaces constructor injection.",
+      "`InjectionToken` covers configuration and non-class values, and provider swapping in tests isolates services from network and time. The rule: the component displays and delegates; the service owns data and shared logic.",
+    ],
     sections: [
       {
         title: {
@@ -619,8 +625,14 @@ export class DiDemoComponent {
       'Render accessible validation errors using `aria-invalid`, `aria-describedby`, and `role="alert"`.',
       "Subscribe safely to `valueChanges`/`statusChanges` and explain why server-side validation is mandatory.",
     ],
-    explanationAr: [],
-    explanationEn: [],
+    explanationAr: [
+      "النماذج التفاعلية نموذج بيانات صريح في الشيفرة: مجموعات وعناصر تحكم بأنواع صارمة، وتحقق متزامن وغير متزامن، ورسائل خطأ مرتبطة بحالة اللمس والتعديل لا تظهر قبل أوانها.",
+      "إمكانية الوصول جزء من النموذج لا زينة: تسميات مرتبطة، ووصف أخطاء بـ`aria-describedby`، وتركيز ينقل لأول خطأ عند الإرسال الفاشل. ابنِ نموذج تسجيل كاملًا واختبره بلوحة المفاتيح وقارئ شاشة ذهنيًا على الأقل.",
+    ],
+    explanationEn: [
+      "Reactive forms are an explicit data model in code: groups and controls with strict types, synchronous and asynchronous validation, and error messages tied to touched/dirty state so they never appear prematurely.",
+      "Accessibility is part of the form, not decoration: associated labels, error description via `aria-describedby`, and focus moved to the first error on failed submit. Build a complete registration form and test it by keyboard and, at minimum, mentally with a screen reader.",
+    ],
     sections: [
       {
         title: {
@@ -1169,8 +1181,14 @@ export class SignupFormDemoComponent {
       "Apply lazy loading (`loadComponent` and `loadChildren`) to shrink the initial bundle.",
       "Write functional guards (`CanActivateFn`) and resolvers (`ResolveFn`), and manage document titles with `TitleStrategy`.",
     ],
-    explanationAr: [],
-    explanationEn: [],
+    explanationAr: [
+      "التوجيه الحديث يبدأ من `provideRouter` في إعدادات التطبيق: مسارات متداخلة بمنفذ عرض، ومعلمات تُقرأ كمدخلات مكون عبر `withComponentInputBinding()`، وتقسيم حزم بالتحميل الكسول `loadComponent` و`loadChildren` حتى لا يدفع المستخدم ثمن صفحات لم يزرها.",
+      "الحراس الوظيفية تحمي المسارات بقرارات قابلة للاختبار، واستراتيجية العنوان تضبط عنوان الصفحة لكل مسار. كل مسار محمي يحتاج وجهة بديلة واضحة عند الرفض، لا صفحة بيضاء.",
+    ],
+    explanationEn: [
+      "Modern routing starts with `provideRouter` in app config: nested routes with an outlet, parameters read as component inputs via `withComponentInputBinding()`, and bundle splitting through lazy `loadComponent`/`loadChildren` so users never pay for pages they did not visit.",
+      "Functional guards protect routes with testable decisions, and a title strategy sets each route's page title. Every protected route needs a clear fallback destination on denial, never a blank page.",
+    ],
     sections: [
       {
         title: {

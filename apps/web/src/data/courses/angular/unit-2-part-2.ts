@@ -33,8 +33,14 @@ export const angularUnit2Part2: CourseLesson[] = [
       "Prevent memory leaks in manual subscriptions using `takeUntilDestroyed()` and `DestroyRef`.",
       "Bridge RxJS and Signals using `toSignal()`, `toObservable()`, and preview Angular 19's `resource()` and `rxResource()`.",
     ],
-    explanationAr: [],
-    explanationEn: [],
+    explanationAr: [
+      "الإشارات للحالة المتزامنة، وRxJS للتدفقات الزمنية: بحث بمهلة `debounceTime` وإلغاء طلب سابق بـ`switchMap` ومعالجة خطأ بـ`catchError` ودمج مصادر بـ`combineLatest`. اختيار الأداة بحسب طبيعة المشكلة لا بحسب العادة.",
+      "منع تسرب الذاكرة بـ`takeUntilDestroyed()`، والجسر بين العالمين بـ`toSignal()` و`toObservable()` عند الحدود فقط. لا تحوّل كل شيء إلى تدفق ولا كل شيء إلى إشارة؛ الحدود الواضحة هي التصميم.",
+    ],
+    explanationEn: [
+      "Signals are for synchronous state; RxJS is for time-based streams: debounced search with `debounceTime`, cancelling the previous request with `switchMap`, error handling with `catchError`, and combining sources with `combineLatest`. Choose the tool by the problem's nature, not habit.",
+      "Prevent memory leaks with `takeUntilDestroyed()`, and bridge the two worlds with `toSignal()`/`toObservable()` only at boundaries. Convert neither everything to streams nor everything to signals; clear boundaries are the design.",
+    ],
     sections: [
       {
         title: {
@@ -681,8 +687,14 @@ export class InteropDemoComponent {
       "Author functional `HttpInterceptorFn` interceptors for auth headers, logging, and error mapping using immutable `req.clone()`.",
       "Apply frontend security fundamentals: never embed API secrets in client bundles and configure CSRF/XSRF protection.",
     ],
-    explanationAr: [],
-    explanationEn: [],
+    explanationAr: [
+      "عميل HTTP الحديث يُعدّ بـ`provideHttpClient` مع معترضات وظيفية: ترويسات مصادقة، وتسجيل، ومعالجة أخطاء موحدة، وحماية XSRF بإعداد صريح. العمليات بأنواع دقيقة، وحالات تحميل وخطأ وفراغ ثلاثتها مصممة لا التحميل وحده.",
+      "لا تضع رمز المصادقة في تخزين متصفح مكشوف دون فهم التهديد، ولا تعرض رسائل خادم خام للمستخدم. كل طلب شبكي في تطبيق حقيقي يحتاج مهلة وإلغاءً عند مغادرة الصفحة.",
+    ],
+    explanationEn: [
+      "The modern HTTP client is configured with `provideHttpClient` and functional interceptors: auth headers, logging, unified error handling, and explicit XSRF protection. Operations are precisely typed, and loading, error, and empty states are all designed — not loading alone.",
+      "Do not put auth tokens in exposed browser storage without understanding the threat, and never show raw server messages to users. Every network request in a real app needs a timeout and cancellation on leaving the page.",
+    ],
     sections: [
       {
         title: {
@@ -1273,8 +1285,14 @@ export class NotesListComponent {
       "Build a Reactive Form enrollment flow with a custom validator and explicit loading/error/success feedback.",
       "Protect the enrollment route with a functional `CanActivateFn` guard preview and evaluate work against the rubric.",
     ],
-    explanationAr: [],
-    explanationEn: [],
+    explanationAr: [
+      "مشروع الوحدة الثانية عميل بحث وتسجيل في الدورات: خدمة API بأنواع دقيقة، ومعترض وظيفي، وبحث فوري بـ`debounceTime` و`switchMap` و`toSignal()`، ونموذج تسجيل تفاعلي بمحقق مخصص، ومسار محمي بحارس.",
+      "معايير القبول: بحث لا يرسل طلبًا لكل حرف، وإلغاء الطلبات القديمة، ورسائل تحقق واضحة، ورفض المسار المحمي دون مصادقة. هذه بوابة الوحدة قبل الأداء والمعمارية في الوحدة الثالثة.",
+    ],
+    explanationEn: [
+      "Unit two's project is a course search and enrollment client: a precisely typed API service, a functional interceptor, instant search with `debounceTime`, `switchMap`, and `toSignal()`, a reactive enrollment form with a custom validator, and a guard-protected route.",
+      "Acceptance criteria: search does not send a request per keystroke, stale requests are cancelled, validation messages are clear, and the protected route denies unauthenticated access. This is the unit gate before performance and architecture in unit three.",
+    ],
     sections: [
       {
         title: {

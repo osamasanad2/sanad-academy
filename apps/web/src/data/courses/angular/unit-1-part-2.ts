@@ -33,8 +33,14 @@ export const angularUnit1Part2: CourseLesson[] = [
       "Apply `effect()` strictly for side effects (logging, storage, DOM sync) with `onCleanup`, avoiding state-sync antipatterns.",
       "Use Angular 19's `linkedSignal()` for writable derived state and explain how Signals enable zoneless change detection.",
     ],
-    explanationAr: [],
-    explanationEn: [],
+    explanationAr: [
+      "الإشارات نموذج تفاعلية دقيقة: حالة قابلة للكتابة بـ`signal()`، وقيم مشتقة كسولة محفوظة بـ`computed()`، وآثار جانبية بـ`effect()` للخارج فقط لا لمزامنة حالة بحالة، و`linkedSignal()` لحالة قابلة للكتابة تتبع مصدرًا.",
+      "القاعدة الذهبية: اشتقّ بـ`computed` كل ما يمكن اشتقاقه، ولا تخزّن نسخة ثانية من الحقيقة. بهذا تقل دورات كشف التغير ويصبح تدفق البيانات قابلًا للتتبع من المصدر إلى القالب.",
+    ],
+    explanationEn: [
+      "Signals are a fine-grained reactivity model: writable state with `signal()`, lazy cached derived values with `computed()`, side effects with `effect()` for the outside world only — never state-to-state synchronization — and `linkedSignal()` for writable state tracking a source.",
+      "The golden rule: derive with `computed` everything derivable, and never store a second copy of the truth. Change-detection cycles shrink and data flow becomes traceable from source to template.",
+    ],
     sections: [
       {
         title: {
@@ -777,8 +783,14 @@ export class StudyTrackerComponent {
       "Implement two-way `[(value)]` binding between parent and child using `model()` with zero boilerplate.",
       "Compose flexible layouts with named `<ng-content>` slots and fallback content, and query views with `viewChild()` and `viewChildren()`.",
     ],
-    explanationAr: [],
-    explanationEn: [],
+    explanationAr: [
+      "واجهات المكونات الحديثة مبنية على الإشارات: مدخلات `input()` و`input.required()` مع تحويلات، ومخرجات `output()` آمنة نوعيًا، وربط ثنائي الاتجاه عبر `model()`، بدل مزخرفات `@Input` و`@Output` القديمة.",
+      "إسقاط المحتوى بـ`ng-content` أحادي ومتعدد الفتحات مع محتوى بديل، والاستعلامات لعناصر القالب والمكونات الأبناء. صمّم واجهة مكوّنك كعقد صغير واضح: مدخلات قليلة، وأحداث مسماة بمعناها لا بآليتها.",
+    ],
+    explanationEn: [
+      "Modern component interfaces are signal-based: `input()` and `input.required()` with transforms, type-safe `output()`, and two-way binding via `model()`, instead of legacy `@Input`/`@Output` decorators.",
+      "Content projection with single- and multi-slot `ng-content` plus fallback content, and queries for template elements and child components. Design your component interface as a small clear contract: few inputs, and events named by meaning, not mechanism.",
+    ],
     sections: [
       {
         title: {

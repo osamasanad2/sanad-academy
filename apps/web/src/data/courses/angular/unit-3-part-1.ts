@@ -33,8 +33,14 @@ export const angularUnit3Part1: CourseLesson[] = [
       "Configure `NgOptimizedImage` (`ngSrc`, `priority`, and dimensions) to prevent CLS and improve LCP.",
       "Distinguish full client hydration from incremental hydration in `@angular/ssr` using `hydrate on` triggers.",
     ],
-    explanationAr: [],
-    explanationEn: [],
+    explanationAr: [
+      "الأداء قرارات قابلة للقياس: كتل `@defer` تؤجل ما تحت الطية حتى الحاجة بمحفزات عرض أو تفاعل وحالات انتظار وخطأ، و`OnPush` مع Zoneless والإشارات يقلص كشف التغير، و`NgOptimizedImage` يحسّن صورة LCP.",
+      "التصيير الخادمي SSR مع التفعيل التدريجي يسرّع أول عرض ويخدم محركات البحث، بشرط شيفرة آمنة للخادم لا تلمس `window` عند الإنشاء. قِس قبل وبعد بأدوات المتصفح؛ فالأداء بلا رقم انطباع.",
+    ],
+    explanationEn: [
+      "Performance is measurable decisions: `@defer` blocks postpone below-the-fold content until needed with viewport or interaction triggers plus placeholder and error states; `OnPush` with zoneless and signals shrinks change detection; and `NgOptimizedImage` improves the LCP image.",
+      "Server-side rendering with incremental hydration speeds first paint and serves search engines, provided server-safe code never touches `window` at creation. Measure before and after with browser tools; performance without a number is an impression.",
+    ],
     sections: [
       {
         title: {
@@ -516,8 +522,14 @@ export class PerfShowcaseComponent {
       "Use `@angular/cdk/a11y` primitives like `LiveAnnouncer` and `FocusTrap` for screen readers and keyboard navigation.",
       "Apply core Angular security controls: rely on automatic sanitization, audit `bypassSecurityTrust*`, enforce CSP, and keep secrets out of `environment.ts`.",
     ],
-    explanationAr: [],
-    explanationEn: [],
+    explanationAr: [
+      "اختبار المكونات المستقلة والخدمات بـ`TestBed`، ومحاكاة الشبكة بـ`HttpTestingController` حتى لا يعتمد اختبار على خادم حقيقي، واختبار السلوك المرئي لا تفاصيل التنفيذ.",
+      "إمكانية الوصول بأدوات CDK: حبس التركيز في الحوارات، وإعلان التغيرات بـ`LiveAnnouncer`، وتنقل لوحة مفاتيح كامل. وقائمة أمان Angular: تعقيم تلقائي لا يُتجاوز عبثًا، وروابط آمنة، ولا أسرار في حزمة العميل أبدًا.",
+    ],
+    explanationEn: [
+      "Test standalone components and services with `TestBed`, mock the network with `HttpTestingController` so no test depends on a real server, and test visible behavior, not implementation details.",
+      "Accessibility with CDK tools: focus trapping in dialogs, change announcements via `LiveAnnouncer`, and complete keyboard navigation. And the Angular security checklist: automatic sanitization never casually bypassed, safe URLs, and never any secrets in the client bundle.",
+    ],
     sections: [
       {
         title: {
@@ -968,8 +980,14 @@ export class AccessibleSaveComponent {
       "Explain the structure of `@ngrx/signals` `signalStore` (`withState`, `withComputed`, `withMethods`) and when to adopt it.",
       "Keep shareable filters, search, and pagination in URL query params while avoiding redundant `BehaviorSubject`s.",
     ],
-    explanationAr: [],
-    explanationEn: [],
+    explanationAr: [
+      "إدارة الحالة سلم تصاعدي: إشارات محلية داخل المكون، ثم خدمة إشارات بـ`asReadonly()` تحمي الحالة من التعديل العشوائي، ثم NgRx SignalStore عندما تكبر الميزة وتتعدد مصادر التغيير، وحالة URL لما يجب أن يُشارك ويُحفظ في الرابط كالبحث والفلاتر.",
+      "لا تبدأ بأثقل أداة: كل طبقة تضيف تعقيدًا يجب أن يدفع ثمنه حجم حقيقي. السؤال الحاكم: من يملك هذه الحالة، ومن يغيّرها، ومن يحتاج قراءتها؟",
+    ],
+    explanationEn: [
+      "State management is an ascending ladder: local signals inside the component, then a signals service with `asReadonly()` protecting state from random mutation, then NgRx SignalStore when the feature grows and change sources multiply, and URL state for what must be shareable in the link, like search and filters.",
+      "Never start with the heaviest tool: each layer adds complexity that real size must pay for. The governing question: who owns this state, who changes it, and who needs to read it?",
+    ],
     sections: [
       {
         title: {

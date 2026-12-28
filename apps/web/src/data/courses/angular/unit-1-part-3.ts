@@ -32,8 +32,14 @@ export const angularUnit1Part3: CourseLesson[] = [
       "Implement standalone custom pipes with `PipeTransform` and locale awareness.",
       "Author standalone attribute directives using declarative `host` bindings safely.",
     ],
-    explanationAr: [],
-    explanationEn: [],
+    explanationAr: [
+      "الأنابيب تنسّق العرض دون تلويث المكون: مدمجة كـ`date` و`currency` و`async`، ومخصصة نقية يعاد حسابها عند تغير مدخلاتها فقط. التنسيق في القالب، والمنطق في المكون أو الخدمة؛ لا تخلطهما.",
+      "التوجيهات السمتية توسّع سلوك العناصر القابل لإعادة الاستخدام مع ربطات مضيف آمنة عبر `host`. اكتب توجيهًا واحدًا صغيرًا كتمييز عند التركيز وجرّبه على عناصر متعددة لترى قيمة إعادة الاستخدام.",
+    ],
+    explanationEn: [
+      "Pipes format display without polluting the component: built-ins like `date`, `currency`, and `async`, plus pure custom pipes recomputed only when inputs change. Formatting belongs in the template, logic in the component or service; do not mix them.",
+      "Attribute directives extend reusable element behavior with safe `host` bindings. Write one small directive, such as highlight-on-focus, and try it on several elements to see the value of reuse.",
+    ],
     sections: [
       {
         title: {
@@ -323,8 +329,14 @@ export class PipeDemoComponent {
       "Render lists efficiently using `@for` with `track task.id` and an `@empty` branch.",
       "Derive filtered views and completion counters lazily via `computed()`.",
     ],
-    explanationAr: [],
-    explanationEn: [],
+    explanationAr: [
+      "مشروع الوحدة الأولى مدير مهام يجمع المكونات المستقلة والإشارات والمدخلات والمخرجات والتحكم الحديث `@for ... track` مع `@empty` وسمات إمكانية وصول كـ`aria-pressed`. لا مفاهيم جديدة هنا؛ الحكم على دمج ما تعلمته في تطبيق يعمل.",
+      "معايير القبول: إضافة مهمة وإتمامها وحذفها، وعدّاد مشتق بـ`computed`، وحالة فارغة واضحة، وتنقل بلوحة المفاتيح. لا تنتقل للوحدة الثانية قبل اجتيازها؛ فالخدمات والنماذج تبنى على هذه الأساسات.",
+    ],
+    explanationEn: [
+      "Unit one's project is a task manager combining standalone components, signals, inputs and outputs, modern `@for ... track` control flow with `@empty`, and accessibility attributes like `aria-pressed`. No new concepts here; the judge is integrating what you learned into a working app.",
+      "Acceptance criteria: add, complete, and delete tasks; a `computed` counter; a clear empty state; and keyboard navigation. Do not move to unit two before passing; services and forms build on these foundations.",
+    ],
     sections: [
       {
         title: {
