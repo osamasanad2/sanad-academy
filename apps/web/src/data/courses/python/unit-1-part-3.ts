@@ -66,6 +66,7 @@ merged = defaults | user  # قيم user تطغى على defaults
 scores = {"html": 92, "css": 88, "js": 55, "react": 95}
 passed = {course: score for course, score in scores.items() if score >= 60}
 print(city, merged, passed)`,
+          expectedOutput: `غير محدد {'role': 'student', 'lang': 'ar', 'name': 'أمينة'} {'html': 92, 'css': 88, 'react': 95}`,
           explanation: {
             ar: "المعامل `|` يُنشئ قاموسًا جديدًا دون تعديل القاموسَين الأصليَّين، و`get()` تتجنب استثناء `KeyError` عند غياب المفتاح.",
             en: "The `|` operator creates a merged copy without mutating inputs, and `get()` avoids `KeyError` on missing keys.",

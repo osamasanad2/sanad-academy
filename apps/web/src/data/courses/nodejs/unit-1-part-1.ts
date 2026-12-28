@@ -48,6 +48,42 @@ export const nodejsUnit1Part1Lessons: CourseLesson[] = [
     ],
     sections: [
       {
+        "title": {
+          "ar": "ابدأ عمليًا أولًا: ثبّت Node وشغّل أول خادم",
+          "en": "Start hands-on: install Node and run your first server"
+        },
+        "paragraphs": {
+          "ar": [
+            "ثبّت Node.js بإصدار LTS من nodejs.org وتحقق بأمر node -v، ثم اكتب الملف أدناه باسم server.mjs وشغّله بأمر node server.mjs وافتح http://localhost:3000 في المتصفح. في أقل من دقيقة صار عندك خادم ويب حقيقي يرد على الطلبات.",
+            "لاحظ أن البرنامج لا ينتهي بعد الطباعة بل يبقى منتظرًا الطلبات؛ هذا الانتظار الذكي هو قلب الدرس القادم عن حلقة الأحداث (Event Loop). أوقفه بـCtrl+C حين تنتهي، وغيّر نص الرد وأعد التشغيل لترى أثر تعديلك فورًا."
+          ],
+          "en": [
+            "Install Node.js (LTS) from nodejs.org, verify with node -v, then write the file below as server.mjs, run it with node server.mjs, and open http://localhost:3000 in your browser. In under a minute you have a real web server answering requests.",
+            "Notice the program does not exit after printing; it stays waiting for requests. That smart waiting is the heart of the coming event-loop lesson. Stop it with Ctrl+C when done, change the response text, and rerun to see your edit's effect immediately."
+          ]
+        },
+        "code": {
+          "language": "javascript",
+          "snippet": "// التشغيل: node server.mjs ثم افتح http://localhost:3000\nimport { createServer } from \"node:http\";\n\n// خادم يرد على أي طلب برسالة ثابتة\nconst server = createServer((req, res) => {\n  res.writeHead(200, { \"Content-Type\": \"text/plain; charset=utf-8\" });\n  res.end(\"أهلًا من أول خادم Node\");\n});\n\nserver.listen(3000, () => {\n  console.log(\"الخادم يعمل على http://localhost:3000\");\n});",
+          "explanation": {
+            "ar": "استيراد وحدة HTTP المدمجة، ودالة رد، واستماع على منفذ؛ ثلاثة أجزاء تصنع خادمًا كاملًا بلا أي مكتبة خارجية.",
+            "en": "Import the built-in HTTP module, a response handler, and listening on a port; three parts make a complete server with no external library."
+          },
+          "expectedOutput": "الخادم يعمل على http://localhost:3000\n(وفي المتصفح: أهلًا من أول خادم Node)"
+        },
+        "callout": {
+          "kind": "tip",
+          "title": {
+            "ar": "نصيحة: أول نجاح قبل الخريطة",
+            "en": "Tip: first success before the map"
+          },
+          "body": {
+            "ar": "حدّث الصفحة مرات عدة ولاحظ أن الخادم يرد كل مرة دون إعادة تشغيل؛ ثم أوقفه وجرّب فتح الصفحة لترى الفرق بنفسك.",
+            "en": "Refresh the page several times and notice the server answers every time without restarting; then stop it and try opening the page to feel the difference yourself."
+          }
+        }
+      },
+      {
         title: {
           ar: "محرك V8 ومكتبة `libuv`: أين تُنفَّذ عمليات الشبكة والملفات والتشفير؟",
           en: "V8 and `libuv`: where network, file, and crypto operations actually execute",

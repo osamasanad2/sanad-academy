@@ -37,6 +37,42 @@ export const reactUnit1Part1: CourseLesson[] = [
     explanationEn: [],
     sections: [
       {
+        "title": {
+          "ar": "ابدأ عمليًا أولًا: أنشئ مشروعك وأول مكوّن",
+          "en": "Start hands-on: create your project and first component"
+        },
+        "paragraphs": {
+          "ar": [
+            "قبل خريطة React الداخلية، ابنِ شيئًا يعمل: ثبّت Node.js (LTS)، ثم أنشئ مشروعًا بأداة Vite الرسمية كما في الأوامر أدناه، وشغّل خادم التطوير وافتح العنوان الذي يطبعه. ستظهر صفحة جاهزة؛ احذف محتوى src/App.tsx وضع مكوّنك الأول مكانه.",
+            "المكوّن دالة تعيد وصفًا للواجهة بلغة JSX تشبه HTML داخل JavaScript. غيّر النص واحفظ، وستتحدث الصفحة فورًا دون إعادة تحميل كاملة (HMR). حين ترى اسمك على الشاشة فقد امتلكت حلقة العمل التي ستدور فيها بقية الكورس، وبعدها يصبح شرح ما تحت الغطاء مفهومًا لأنه يفسر ما رأيته."
+          ],
+          "en": [
+            "Before React's internal map, build something that works: install Node.js (LTS), scaffold a project with the official Vite tool as in the commands below, start the dev server, and open the address it prints. A starter page appears; clear src/App.tsx and put your first component in its place.",
+            "A component is a function returning a UI description in JSX, which looks like HTML inside JavaScript. Change the text and save, and the page updates instantly without a full reload (HMR). Once your name is on screen you own the work loop the rest of the course spins in, and the under-the-hood explanation then makes sense because it explains what you saw."
+          ]
+        },
+        "code": {
+          "language": "bash",
+          "snippet": "# إنشاء مشروع React جديد وتشغيله\nnpm create vite@latest sanad-react -- --template react-ts\ncd sanad-react\nnpm install\nnpm run dev\n# افتح العنوان المطبوع (غالبًا http://localhost:5173)\n# ثم ضع في src/App.tsx:\n#   export default function App() {\n#     return <h1>أهلًا من أول مكوّن React</h1>;\n#   }",
+          "explanation": {
+            "ar": "أربعة أوامر: إنشاء، دخول، تثبيت الاعتماديات، تشغيل خادم التطوير؛ والمكوّن في التعليق هو كل ما تحتاجه لترى نتيجتك الأولى.",
+            "en": "Four commands: scaffold, enter, install dependencies, run the dev server; the component in the comment is all you need for a first result."
+          },
+          "expectedOutput": "VITE ready in 300 ms\n➜  Local:   http://localhost:5173/\n(ثم تظهر في المتصفح: أهلًا من أول مكوّن React)"
+        },
+        "callout": {
+          "kind": "tip",
+          "title": {
+            "ar": "نصيحة: أول نجاح قبل الخريطة",
+            "en": "Tip: first success before the map"
+          },
+          "body": {
+            "ar": "لا تقرأ ملفات المشروع كلها الآن؛ ملف واحد يهمك اليوم هو src/App.tsx، والبقية تتكشف درسًا درسًا.",
+            "en": "Do not read every project file now; the one file that matters today is src/App.tsx, and the rest reveals itself lesson by lesson."
+          }
+        }
+      },
+      {
         title: {
           ar: "الواجهة التصريحية (`UI = f(state)`) مقابل التعديل الأمري على DOM",
           en: "Declarative UI (`UI = f(state)`) vs imperative DOM manipulation",
