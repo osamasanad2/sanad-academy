@@ -1,4 +1,5 @@
 import type { LocalizedText } from "@/data/course-types";
+import { firstLessonInteractives } from "@/data/lesson-interactives-first-lessons";
 import { legacyLessonInteractives } from "@/data/lesson-interactives-legacy";
 
 /**
@@ -4267,5 +4268,9 @@ export function getLessonInteractive(
   lessonSlug: string,
 ): LessonInteractive | undefined {
   const key = `${courseSlug}/${lessonSlug}`;
-  return lessonInteractives[key] ?? legacyLessonInteractives[key];
+  return (
+    lessonInteractives[key] ??
+    firstLessonInteractives[key] ??
+    legacyLessonInteractives[key]
+  );
 }
