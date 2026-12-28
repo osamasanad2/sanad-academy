@@ -1421,11 +1421,11 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
   {
     slug: "tauri-capstone-project",
     titleAr:
-      "المشروع الختامي: منتج سطح مكتب/جوال كامل بروبرك 100 نقطة وشهادة إتمام",
+      "المشروع الختامي: منتج سطح مكتب/جوال كامل بسلّم التقييم 100 نقطة وشهادة إتمام",
     titleEn:
       "Capstone project: a complete desktop/mobile product with a 100-point rubric and completion certificate",
     summaryAr:
-      "ذروة الكورس: منتج حقيقي من اختيارك يبنى بمعمارية `Tauri 2` كاملة — نواة `Rust` بأوامر ضيقة وحالة آمنة، واجهة متجاوبة، إضافات وصلاحيات مدققة، بيانات دائمة، مثبّتات موقعة، تحديثات آمنة أو خطة متجر، واختبارات بوابة `CI`. يُقيَّم بروبرك 100 نقطة صريح، وبوابات وحدات 60%، وشهادة إتمام عند اجتيازه. هذا ليس تمرينًا أخيرًا؛ هو ملف أعمال يثبت قدرتك على شحن منتج سطح مكتب/جوال محترف من فكرة إلى مستخدم غريب.",
+      "ذروة الكورس: منتج حقيقي من اختيارك يبنى بمعمارية `Tauri 2` كاملة — نواة `Rust` بأوامر ضيقة وحالة آمنة، واجهة متجاوبة، إضافات وصلاحيات مدققة، بيانات دائمة، مثبّتات موقعة، تحديثات آمنة أو خطة متجر، واختبارات بوابة `CI`. يُقيَّم بسلّم التقييم 100 نقطة صريح، وبوابات وحدات 60%، وشهادة إتمام عند اجتيازه. هذا ليس تمرينًا أخيرًا؛ هو ملف أعمال يثبت قدرتك على شحن منتج سطح مكتب/جوال محترف من فكرة إلى مستخدم غريب.",
     summaryEn:
       "The course summit: a real product of your choice built with complete Tauri 2 architecture—a Rust core with narrow commands and safe state, responsive UI, audited plugins and permissions, durable data, signed installers, safe updates or a store plan, and CI-gated tests. It is assessed by an explicit 100-point rubric, 60% unit gates, and a completion certificate on passing. This is not a final exercise; it is a portfolio proving your ability to ship a professional desktop/mobile product from idea to stranger user.",
     duration: "600 دقيقة",
@@ -1445,7 +1445,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
       "بناء معمارية كاملة: أوامر ضيقة وحالة آمنة وصلاحيات مدققة وبيانات دائمة.",
       "شحن مثبّتات موقعة أو خطة متجر منفذة باختبار غريب على جهاز نظيف.",
       "اختبارات هرم وبوابة `CI` ووثائق سطح هجوم وأداء مقاس.",
-      "تقييم ذاتي بروبرك 100 نقطة بأدلة قابلة للفحص لا انطباعات.",
+      "تقييم ذاتي بسلّم التقييم 100 نقطة بأدلة قابلة للفحص لا انطباعات.",
     ],
     objectivesEn: [
       "Define a product, user, value, and shippable scope boundaries, not a wish list.",
@@ -1458,7 +1458,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
       "اختر منتجًا صغيرًا حقيقيًا: أداة مطور، منظم شخصي، عميل خدمة، معالج ملفات متخصص — قيمة واضحة لمستخدم تسميه، ونطاق يُشحن في أسابيع لا سنوات. عرّف ما لن يفعله منتجك صراحة؛ حدود نطاق معلنة تحمي إصدارًا أول من تضخم ميزات لا ينتهي. معايير قبول مكتوبة قبل بناء، ووثيقة سطح هجوم من أول قدرة نظام، وخطة توزيع بمنصات وتوقيع وكلفة من أول أسبوع.",
       "المعمارية تجمع الكورس كله بلا استعراض: أوامر ضيقة مُتحقق منها، حالة مدارة آمنة، أحداث وقنوات بمواطنها، إضافات مبررة بصلاحيات أقل امتياز ونطاقات ضيقة، تخزين بشكل بيانات صحيح وكتابة ذرية أو ترحيلات منضبطة، واجهة صادقة الحالات متجاوبة لمنصاتها. كل قرار معماري موثق بسبب؛ مراجع غريب يفهم لماذا بُني هكذا دون سؤالك.",
       "الشحن اختبار الحقيقة: مثبّتات منصات مستهدفة موقعة وموثقة حيث يلزم، تحديثات موقعة أو نشر متجر بخطة مراجعة، اختبار غريب على جهاز نظيف بترقية وبيانات باقية، وملاحظات إصدار بلغة مستخدم. منتج لا يصل مستخدمًا غريبًا بثقة لم يكتمل مهما اكتمل كوده؛ ذروة الكورس شحن لا كتابة.",
-      "روبرك 100 نقطة يوزع تقييمًا صريحًا: منتج وقيمة ونطاق، معمارية وأوامر وحالة، أمان وصلاحيات مدققة، بيانات دائمة واسترداد، واجهة وتجربة منصات، تغليف وتوقيع وتوزيع، تحديث أو متجر، اختبارات وبوابة `CI`، أداء وحجم مقاسان، توثيق وعرض. أدلة لكل بند: روابط ووثائق وقياسات واختبارات تعمل. اجتياز بوابات وحدات 60% وروبرك ختامي بمستوى محترف يمنح شهادة إتمام الكورس وملف أعمال يثبت مهارة شحن حقيقية.",
+      "سلّم التقييم 100 نقطة يوزع تقييمًا صريحًا: منتج وقيمة ونطاق، معمارية وأوامر وحالة، أمان وصلاحيات مدققة، بيانات دائمة واسترداد، واجهة وتجربة منصات، تغليف وتوقيع وتوزيع، تحديث أو متجر، اختبارات وبوابة `CI`، أداء وحجم مقاسان، توثيق وعرض. أدلة لكل بند: روابط ووثائق وقياسات واختبارات تعمل. اجتياز بوابات وحدات 60% وسلّم التقييم ختامي بمستوى محترف يمنح شهادة إتمام الكورس وملف أعمال يثبت مهارة شحن حقيقية.",
     ],
     explanationEn: [
       "Choose a small real product: a developer tool, personal organizer, service client, specialized file processor—clear value for a user you name, and scope shippable in weeks, not years. Define explicitly what your product will not do; declared scope boundaries protect a first release from endless feature bloat. Acceptance criteria written before building, an attack-surface document from the first system capability, and a distribution plan with platforms, signing, and cost from the first week.",
@@ -1510,7 +1510,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
         },
         paragraphs: {
           ar: [
-            "كل ادعاء روبرك بدليل: أوامر مسجلة مقروءة، ملفات صلاحيات مدققة، اختبارات تعمل في `CI`، مثبّتات موقعة مجربة كغريب، قياسات أداء بمنهج، ووثائق سطح هجوم وتوزيع. عرض ختامي يمشي بمراجع من مشكلة مستخدم إلى منتج مشحون بأدلة لا بشرائح وعود.",
+            "كل ادعاء سلّم التقييم بدليل: أوامر مسجلة مقروءة، ملفات صلاحيات مدققة، اختبارات تعمل في `CI`، مثبّتات موقعة مجربة كغريب، قياسات أداء بمنهج، ووثائق سطح هجوم وتوزيع. عرض ختامي يمشي بمراجع من مشكلة مستخدم إلى منتج مشحون بأدلة لا بشرائح وعود.",
             "حدود معروفة معلنة بصدق في عرضك؛ نضج مهني يعرف ما لم يُبنَ ولماذا ومتى قد يُبنى.",
           ],
           en: [
@@ -1529,7 +1529,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
         },
         table: {
           title: {
-            ar: "روبرك المشروع الختامي 100 نقطة",
+            ar: "سلّم التقييم المشروع الختامي 100 نقطة",
             en: "Capstone project rubric, 100 points",
           },
           headers: {
@@ -1684,7 +1684,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
         },
         paragraphs: {
           ar: [
-            "اجتياز بوابات وحدات 60% وروبرك ختامي بمستوى محترف يمنح شهادة إتمام كورس `Tauri` في المنصة، وملف أعمالك الحقيقي منتج مشحون بوثائقه وأدلته. خطوة تالية طبيعية: مستخدمون حقيقيون وملاحظاتهم، إصدار إصلاح وتحسين بإيقاع منضبط، ثم تعمق اختياري في منصة أو مجال منتجك.",
+            "اجتياز بوابات وحدات 60% وسلّم التقييم ختامي بمستوى محترف يمنح شهادة إتمام كورس `Tauri` في المنصة، وملف أعمالك الحقيقي منتج مشحون بوثائقه وأدلته. خطوة تالية طبيعية: مستخدمون حقيقيون وملاحظاتهم، إصدار إصلاح وتحسين بإيقاع منضبط، ثم تعمق اختياري في منصة أو مجال منتجك.",
             "شهادة بلا منتج مشحون ورقة؛ منتج مشحون بلا شهادة مهارة مثبتة. اجمعهما بعمل حقيقي موثق الأدلة.",
           ],
           en: [
@@ -1697,7 +1697,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
           snippet:
             "Completion path:\n- Unit gates: 60%+ in each unit's quizzes (platform-enforced)\n- Capstone rubric: 100 points, evidence per item, professional level\n- Certificate: Tauri course completion on Sanad Academy\n- Portfolio: shipped product + docs + measurements + CI history",
           explanation: {
-            ar: "بوابات وروبرك وشهادة وملف أعمال؛ إتمام مثبت بمنتج مشحون لا بحضور دروس.",
+            ar: "بوابات وسلّم التقييم وشهادة وملف أعمال؛ إتمام مثبت بمنتج مشحون لا بحضور دروس.",
             en: "Gates, rubric, certificate, and portfolio; completion proven by a shipped product, not lesson attendance.",
           },
         },
@@ -1708,7 +1708,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
             en: "Warning: a huge unshipped product does not pass the capstone",
           },
           body: {
-            ar: "نطاق صغير مشحون موقّع مختبر يتفوق روبرك على طموح واسع بلا مثبّت يصل غريبًا. اشحن صغيرًا كاملًا ثم وسّع بإصدارات.",
+            ar: "نطاق صغير مشحون موقّع مختبر يتفوق سلّم التقييم على طموح واسع بلا مثبّت يصل غريبًا. اشحن صغيرًا كاملًا ثم وسّع بإصدارات.",
             en: "Small shipped signed tested scope beats, on the rubric, broad ambition with no installer reaching a stranger. Ship small and complete, then widen by releases.",
           },
         },
@@ -1733,7 +1733,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
           en: "Security trap: shipping with broad permissions for speed",
         },
         body: {
-          ar: "روبرك أمان يفشل مشروعًا واسع السطح مهما اكتملت ميزاته. أقل امتياز مدقق شرط شحن لا تحسين لاحق.",
+          ar: "سلّم التقييم أمان يفشل مشروعًا واسع السطح مهما اكتملت ميزاته. أقل امتياز مدقق شرط شحن لا تحسين لاحق.",
           en: "The security rubric fails a broad-surface project however complete its features. Audited least privilege is a shipping condition, not later polish.",
         },
       },
@@ -1744,7 +1744,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
           en: "Trap: presentation claims without inspectable evidence",
         },
         body: {
-          ar: "أرقام ووعود بلا وثائق وقياسات واختبارات تعمل لا تنجح روبركًا. كل بند بدليل يفحصه مراجع غريب.",
+          ar: "أرقام ووعود بلا وثائق وقياسات واختبارات تعمل لا تنجح سلّم تقييم. كل بند بدليل يفحصه مراجع غريب.",
           en: "Numbers and promises without documents, measurements, and working tests do not pass a rubric. Every item with evidence a stranger reviewer inspects.",
         },
       },
@@ -1786,18 +1786,18 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
       },
       {
         title: {
-          ar: "تمرين 2: تقييم ذاتي بروبرك 100 بأدلة لكل بند",
+          ar: "تمرين 2: تقييم ذاتي بسلّم التقييم 100 بأدلة لكل بند",
           en: "Exercise 2: self-assessment by the 100-point rubric with evidence per item",
         },
         prompt: {
-          ar: "قيّم مشروعك بندًا بندًا بروبرك الدرس، واربط كل نقطة مدعاة بدليل قابل فحص، ووثّق فجوات وخطة إغلاقها قبل ادعاء إتمام.",
+          ar: "قيّم مشروعك بندًا بندًا بسلّم التقييم الدرس، واربط كل نقطة مدعاة بدليل قابل فحص، ووثّق فجوات وخطة إغلاقها قبل ادعاء إتمام.",
           en: "Assess your project item by item with the lesson rubric, tie every claimed point to inspectable evidence, and document gaps with a closing plan before claiming completion.",
         },
         requirements: {
           ar: [
             "نقاط كل بند بدليل رابط أو وثيقة أو قياس أو اختبار.",
             "فجوات صريحة بلا تجميل وخطة إغلاق مرتبة.",
-            "حكم إتمام أو عدمه بصدق روبرك لا حماس.",
+            "حكم إتمام أو عدمه بصدق سلّم التقييم لا حماس.",
           ],
           en: [
             "Every item's points with link, document, measurement, or test evidence.",
@@ -1820,10 +1820,10 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
       },
     ],
     takeawaysAr: [
-      "منتج صغير حقيقي مشحون يتفوق طموحًا واسعًا غير مكتمل في روبرك وملف أعمال.",
+      "منتج صغير حقيقي مشحون يتفوق طموحًا واسعًا غير مكتمل في سلّم التقييم وملف أعمال.",
       "معمارية كاملة بأوامر ضيقة وصلاحيات مدققة وبيانات دائمة وواجهة صادقة.",
       "شحن موقّع مختبر كغريب بتحديث آمن أو متجر هو ذروة الكورس الحقيقية.",
-      "روبرك 100 نقطة بأدلة قابلة فحص لكل بند، وبوابات وحدات 60% قبل شهادة.",
+      "سلّم التقييم 100 نقطة بأدلة قابلة فحص لكل بند، وبوابات وحدات 60% قبل شهادة.",
       "شهادة إتمام وملف أعمال منتج مشحون بداية ممارسة مهنية لا نهايتها.",
     ],
     takeawaysEn: [
@@ -1837,21 +1837,21 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
       {
         term: "Capstone",
         definition: {
-          ar: "مشروع ختامي جامع يثبت مهارات كورس كاملة بمنتج مشحون قابل تقييم بروبرك صريح.",
+          ar: "مشروع ختامي جامع يثبت مهارات كورس كاملة بمنتج مشحون قابل تقييم بسلّم التقييم صريح.",
           en: "A comprehensive final project proving complete course skills with a shipped product assessable by explicit rubric.",
         },
       },
       {
         term: "Rubric",
         definition: {
-          ar: "روبرك: معايير تقييم موزعة نقاطًا بأدلة نجاح وفشل شائع لكل بند.",
+          ar: "سلّم التقييم: معايير تقييم موزعة نقاطًا بأدلة نجاح وفشل شائع لكل بند.",
           en: "Assessment criteria distributing points with success evidence and common failure per item.",
         },
       },
       {
         term: "Certificate",
         definition: {
-          ar: "شهادة إتمام منصة عند اجتياز بوابات وحدات وروبرك ختامي بمستوى محترف.",
+          ar: "شهادة إتمام منصة عند اجتياز بوابات وحدات وسلّم التقييم ختامي بمستوى محترف.",
           en: "Platform completion certificate on passing unit gates and capstone rubric at professional level.",
         },
       },
@@ -1868,7 +1868,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
     quiz: [
       {
         questionAr:
-          "منتج ختامي ضخم الميزات بلا مثبّت موقّع يصل مستخدمًا غريبًا. ما حكم روبرك؟",
+          "منتج ختامي ضخم الميزات بلا مثبّت موقّع يصل مستخدمًا غريبًا. ما حكم سلّم التقييم؟",
         questionEn:
           "A capstone product huge in features with no signed installer reaching a stranger user. What is the rubric verdict?",
         optionsAr: [
@@ -1890,7 +1890,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
       },
       {
         questionAr:
-          "بند أمان روبرك بصلاحيات واسعة ووثيقة سطح هجوم غائبة. ما النتيجة؟",
+          "بند أمان سلّم التقييم بصلاحيات واسعة ووثيقة سطح هجوم غائبة. ما النتيجة؟",
         questionEn:
           "A rubric security item with broad permissions and no attack-surface document. What is the result?",
         optionsAr: [
@@ -1912,7 +1912,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
       },
       {
         questionAr:
-          "ادعاء أداء ممتاز في عرض ختامي بلا قياس منهج أو أرقام قبل/بعد. ما قيمته روبركيًا؟",
+          "ادعاء أداء ممتاز في عرض ختامي بلا قياس منهج أو أرقام قبل/بعد. ما قيمته وفق سلّم التقييم؟",
         questionEn:
           "An excellent-performance claim in a final presentation without method measurement or before/after numbers. Its rubric value?",
         optionsAr: [
@@ -1928,13 +1928,13 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
           "Accepted if the app looks fast",
         ],
         answer: 2,
-        explanationAr: "روبرك أدلة لا انطباعات؛ قياس منهج وحده يثبت أداء.",
+        explanationAr: "سلّم التقييم أدلة لا انطباعات؛ قياس منهج وحده يثبت أداء.",
         explanationEn:
           "The rubric is evidence, not impressions; method measurement alone proves performance.",
       },
       {
         questionAr:
-          "اجتزت بوابات وحدات وروبرك ختامي بمنتج مشحون موثق. ما الخطوة المهنية التالية؟",
+          "اجتزت بوابات وحدات وسلّم التقييم ختامي بمنتج مشحون موثق. ما الخطوة المهنية التالية؟",
         questionEn:
           "You passed unit gates and capstone rubric with a documented shipped product. What is the next professional step?",
         optionsAr: [

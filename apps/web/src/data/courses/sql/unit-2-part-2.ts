@@ -872,7 +872,7 @@ export const sqlUnit2Part2Lessons: CourseLesson[] = [
     titleEn:
       "Unit project: store analytics reports from business questions to SQL",
     summaryAr:
-      "مشروع ختامي للوحدة الثانية يجمع كل أدوات الاستعلام: ربط وتجميع وCTE ونوافذ ومحاور في حزمة تقارير متجر — إيراد شهري بنمو وحصة، أفضل منتجات وعملاء، تركيز إيراد، عملاء خاملون، وصحة مخزون. منهجية تحويل سؤال العمل إلى خطوات مسماة قابلة للتحقق، بروبرك تقييم واضح.",
+      "مشروع ختامي للوحدة الثانية يجمع كل أدوات الاستعلام: ربط وتجميع وCTE ونوافذ ومحاور في حزمة تقارير متجر — إيراد شهري بنمو وحصة، أفضل منتجات وعملاء، تركيز إيراد، عملاء خاملون، وصحة مخزون. منهجية تحويل سؤال العمل إلى خطوات مسماة قابلة للتحقق، بسلّم التقييم تقييم واضح.",
     summaryEn:
       "A unit-two capstone combining every querying tool—joins, aggregation, CTEs, windows, and pivots—into a store report pack: monthly revenue with growth and share, top products and customers, revenue concentration, dormant customers, and stock health. A method for turning business questions into named verifiable steps, with a clear assessment rubric.",
     duration: "90 دقيقة",
@@ -903,7 +903,7 @@ export const sqlUnit2Part2Lessons: CourseLesson[] = [
       "منهجية المحلل: ابدأ بسؤال العمل لا بالجداول — «هل ننمو؟ أين يتركز الإيراد؟ من توقف عن الشراء؟» — ثم عرّف المقياس (Metric) بدقة: إيراد مدفوع ومشحون فقط، بلا ملغي ومعلق، وسعر البند وقت الشراء لا سعر الكتالوج الحالي. وثّق التعريف مع التقرير؛ نصف خلافات التقارير تعريفات مختلفة لا أخطاء حساب.",
       "حزمة التقارير خمسة: شهري بنمو LAG وحصة ومجموع جارٍ، أفضل منتجات بإيراد وحصة تراكمية تكشف التركيز — لوحة مفاتيح وحدها فوق نصف الإيراد إشارة خطر ومفاوضة موردين — أفضل عملاء بقيمة وعدد طلبات ومتوسط طلب، خاملون بلا طلبات مدفوعة منذ تاريخ، وصحة مخزون بنافد وقليل وراكد لم يُبع.",
       "كل تقرير خطوات CTE مسماة تختبر منفردة، وكل رقم يتحقق بعينة يدوية: إجمالي الإيراد 510 يظهر في الشهري وحصص المنتجات وعملاء القمة متسقًا عبر التقارير — اتساق الأرقام عبر الحزمة اختبار جودة بحد ذاته. إن اختلف إجماليان في تقريرين فأحدهما يكذب، وابحث عن حالة مستبعدة أو مضاعفة ربط.",
-      "روبرك المشروع (Rubric) من 100: صحة تعريفات وافتراضات موثقة 25، دقة أرقام متحقق منها يدويًا 25، وضوح خطوات مسماة 20، تغطية أسئلة العمل الخمسة 20، عرض مرتب حتميًا بعناوين واضحة 10. بوابة الوحدة 60% كالمعتاد، والمشروع يهيئك لوحدة التصميم والتشغيل: بيانات تستعلم عنها بثقة تستحق مخططًا يحميها.",
+      "سلّم التقييم المشروع (Rubric) من 100: صحة تعريفات وافتراضات موثقة 25، دقة أرقام متحقق منها يدويًا 25، وضوح خطوات مسماة 20، تغطية أسئلة العمل الخمسة 20، عرض مرتب حتميًا بعناوين واضحة 10. بوابة الوحدة 60% كالمعتاد، والمشروع يهيئك لوحدة التصميم والتشغيل: بيانات تستعلم عنها بثقة تستحق مخططًا يحميها.",
     ],
     explanationEn: [
       "Analyst method: start with the business question, not tables—'are we growing? where does revenue concentrate? who stopped buying?'—then define the metric precisely: paid and shipped revenue only, no cancelled or pending, line price at purchase time not current catalog price. Document the definition with the report; half of report disputes are differing definitions, not calculation errors.",
@@ -939,7 +939,7 @@ export const sqlUnit2Part2Lessons: CourseLesson[] = [
             "2026-03|304.5||59.7|304.5\n2026-04|205.5|-32.5|40.3|510.0",
         },
         table: {
-          title: { ar: "روبرك مشروع التقارير", en: "Analytics project rubric" },
+          title: { ar: "سلّم التقييم مشروع التقارير", en: "Analytics project rubric" },
           headers: {
             ar: ["المعيار", "النقاط", "دليل الإنجاز"],
             en: ["Criterion", "Points", "Evidence"],

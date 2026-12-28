@@ -73,7 +73,7 @@ export const tauriUnit1Part1Lessons: CourseLesson[] = [
             ar: "أمر واحد مسجّل صراحة في `generate_handler!` هو كل ما تستطيع الواجهة طلبه من هذا التطبيق؛ ما لم يُسجَّل لا يوجد بالنسبة للواجهة.",
             en: "One command explicitly registered in generate_handler! is everything the UI may ask of this app; what is not registered does not exist for the UI.",
           },
-          expectedOutput: "saved 'ideas' (128 bytes)",
+          expectedOutput: "saved 'ideas' (26 bytes)",
         },
         callout: {
           kind: "note",
@@ -110,7 +110,7 @@ export const tauriUnit1Part1Lessons: CourseLesson[] = [
             ar: "`invoke` هي بوابة الواجهة الوحيدة نحو النواة؛ لا `require('fs')` ولا وصول نظام مباشر، وهذا هو حدّ الثقة في سطرين.",
             en: "invoke is the UI's only gate to the core; no require('fs'), no direct system access—this is the trust boundary in two lines.",
           },
-          expectedOutput: "saved 'ideas' (28 bytes)",
+          expectedOutput: "saved 'ideas' (26 bytes)",
         },
         table: {
           title: {

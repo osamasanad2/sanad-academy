@@ -156,6 +156,16 @@ console.log(isValidTimestamp("2026-12-26 18:30"));`,
           },
           expectedOutput: `float trap: 0.30000000000000004
 minor units: 30 piasters, exact
+{
+  "slug": "django-basics",
+  "price": {
+    "amount_minor": 49900,
+    "currency": "EGP"
+  },
+  "duration_seconds": 12600,
+  "published_at": "2026-12-26T18:30:00.000Z",
+  "instructor_id": "ins_7f3a91"
+}
 display: 499.00 EGP
 duration hours: 3.5
 true
@@ -239,6 +249,7 @@ console.log("leak check:",
             en: "The DTO allowlist prevents internal-field leakage, PATCH semantics distinguish preserving absence from clearing `null`, and expansion is governed and optional.",
           },
           expectedOutput: `DTO: {"slug":"django-basics","title":"Django Basics","subtitle":"From zero to deployment","level":"beginner"}
+expanded: {"slug":"django-basics","title":"Django Basics","subtitle":"From zero to deployment","level":"beginner","instructor":{"id":"ins_7f3a91","name":"Sanad Team"}}
 after empty patch: From zero to deployment
 after null patch: null
 leak check: false`,
@@ -912,7 +923,21 @@ console.log(full.body.status, full.body.code, full.body.title);`,
     "type": "https://sanad-academy.example/problems/validation-failed",
     "title": "فشل التحقق من البيانات",
     "status": 422,
-    ...
+    "detail": "حقلان لا يطابقان قواعد الإدخال.",
+    "instance": "/api/v1/courses",
+    "code": "validation_failed",
+    "errors": [
+      {
+        "field": "title",
+        "code": "too_short",
+        "message": "العنوان أقصر من 3 أحرف."
+      },
+      {
+        "field": "/price/amount_minor",
+        "code": "must_be_positive",
+        "message": "السعر يجب أن يكون موجبًا."
+      }
+    ]
   }
 }
 409 course_full Course is full`,
@@ -1759,7 +1784,24 @@ console.log(parseListQuery(
   fields: null,
   errors: []
 }
-... three documented errors, nothing silently ignored ...`,
+{
+  filters: {},
+  sort: 'price; DROP',
+  limit: 20,
+  fields: null,
+  errors: [
+    { field: 'level', code: 'invalid_value', allowed: [Array] },
+    { field: 'hack', code: 'unknown_filter' },
+    { field: 'sort', code: 'invalid_sort', allowed: [Array] }
+  ]
+}
+{
+  filters: { is_published: 'true' },
+  sort: '-created_at',
+  limit: 20,
+  fields: [ 'slug', 'title' ],
+  errors: []
+}`,
         },
         table: {
           title: {

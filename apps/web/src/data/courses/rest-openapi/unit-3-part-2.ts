@@ -820,10 +820,10 @@ console.log(authorizeOperation("GET /unknown", ["admin:users"])); // deny`,
             ar: "استعلام مقيد بالمالك يرد `404` موحدًا لغير المالك، وجدول نطاقات لكل عملية برفض افتراضي لما لا إعلان له.",
             en: "An owner-scoped query answering uniform 404 to non-owners, and a per-operation scope table with default deny for anything undeclared.",
           },
-          expectedOutput: `# Owner reads own order            -> 200
-# Swapped identifier (BOLA)        -> 404, existence not revealed
-# User token on admin operation    -> 403 INSUFFICIENT_SCOPE
-# Undeclared operation             -> 403 FORBIDDEN (default deny)`,
+          expectedOutput: `{ status: 200, body: { id: 'ord_1', total_cents: 4900 } }
+{ status: 404, code: 'NOT_FOUND' }
+{ status: 403, code: 'INSUFFICIENT_SCOPE', required: 'admin:users' }
+{ status: 403, code: 'FORBIDDEN' }`,
         },
         callout: {
           kind: "security",

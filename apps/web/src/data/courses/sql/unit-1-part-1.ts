@@ -51,6 +51,42 @@ export const sqlUnit1Part1Lessons: CourseLesson[] = [
     ],
     sections: [
       {
+        "title": {
+          "ar": "بذرة البيانات: أنشئ الجداول التي يفترضها الكورس",
+          "en": "Seed data: create the tables this course assumes"
+        },
+        "paragraphs": {
+          "ar": [
+            "كل أمثلة الكورس تستعلم من جداول عملاء ومنتجات وطلبات؛ هذا القسم ينشئها ويملؤها مرة واحدة حتى تعمل كل استعلامات الدروس القادمة كما هي. انسخ الشيفرة أدناه في ملف seed.sql وشغّلها في SQLite بأمر sqlite3 academy.db < seed.sql، أو الصقها في أي محرر SQL تستخدمه.",
+            "لاحظ العلاقات: كل طلب يشير إلى عميل بمفتاح خارجي (Foreign Key)، وكل سطر طلب يربط طلبًا بمنتج مع كمية وسعر لحظة الشراء. هذه البنية الصغيرة مقصودة: غنية بما يكفي لتعليم الربط والتجميع، وبسيطة بما يكفي لتحفظها في ذهنك طوال الكورس."
+          ],
+          "en": [
+            "Every example in this course queries customers, products, and orders tables; this section creates and fills them once so all coming lesson queries run as written. Save the code below as seed.sql and run it in SQLite with sqlite3 academy.db < seed.sql, or paste it into any SQL editor you use.",
+            "Notice the relationships: each order points to a customer with a foreign key, and each order line links an order to a product with quantity and price at purchase time. The structure is deliberately small: rich enough to teach joins and aggregation, simple enough to hold in your head all course long."
+          ]
+        },
+        "code": {
+          "language": "sql",
+          "snippet": "-- بذرة كورس SQL: شغّلها مرة واحدة قبل الدرس الثاني\nCREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT, city TEXT);\nCREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT, price REAL, category TEXT);\nCREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER REFERENCES customers(id), ordered_at TEXT, status TEXT);\nCREATE TABLE order_items (order_id INTEGER REFERENCES orders(id), product_id INTEGER REFERENCES products(id), quantity INTEGER, unit_price REAL);\n\nINSERT INTO customers VALUES (1,'سارة','القاهرة'),(2,'عمر','الرياض'),(3,'ليلى','عمّان');\nINSERT INTO products VALUES (1,'لوحة مفاتيح',50,'إكسسوارات'),(2,'شاشة',200,'شاشات'),(3,'فأرة',25,'إكسسوارات');\nINSERT INTO orders VALUES (1,1,'2026-12-01','paid'),(2,1,'2026-12-05','paid'),(3,2,'2026-12-07','pending');\nINSERT INTO order_items VALUES (1,1,1,50),(1,3,2,25),(2,2,1,200),(3,3,1,25);\n\n-- تحقق سريع: يجب أن ترى 3 ثم 3 ثم 3\nSELECT (SELECT COUNT(*) FROM customers), (SELECT COUNT(*) FROM products), (SELECT COUNT(*) FROM orders);",
+          "explanation": {
+            "ar": "أربعة جداول وبيانات صغيرة لكنها واقعية؛ وسطر التحقق الأخير يثبت أن البذرة نجحت قبل أن تبدأ الاستعلامات.",
+            "en": "Four tables with small but realistic data; the final check line proves the seed worked before you start querying."
+          },
+          "expectedOutput": "3|3|3"
+        },
+        "callout": {
+          "kind": "tip",
+          "title": {
+            "ar": "نصيحة: أول نجاح قبل الخريطة",
+            "en": "Tip: first success before the map"
+          },
+          "body": {
+            "ar": "إذا أعدت تشغيل البذرة وظهر خطأ أن الجدول موجود، فهذا طبيعي: احذف ملف academy.db وشغّلها من جديد لبداية نظيفة.",
+            "en": "If rerunning the seed errors that a table exists, that is normal: delete academy.db and run it again for a clean start."
+          }
+        }
+      },
+      {
         title: {
           ar: "بناء قاعدة المتجر الأولى",
           en: "Building the first store database",

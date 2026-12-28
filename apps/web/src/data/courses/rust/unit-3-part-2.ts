@@ -984,11 +984,11 @@ export const rustUnit3Part2Lessons: CourseLesson[] = [
   },
   {
     slug: "rust-capstone-project",
-    titleAr: "المشروع الختامي: أداة أو خدمة إنتاجية بمعايير قبول وروبرك 100",
+    titleAr: "المشروع الختامي: أداة أو خدمة إنتاجية بمعايير قبول وسلّم التقييم 100",
     titleEn:
       "Capstone project: a production tool or service with acceptance criteria and a 100-point rubric",
     summaryAr:
-      "مشروع ختامي يجمع دورة `Rust` كاملة في منتج إنتاجي قابل عرض: أداة سطر أوامر أو خدمة شبكة بمكتبة منطق نقي، ونمذجة تعدادات وأخطاء مكتوبة، ومجموعات ومكرِّرات، وسمات، وتزامن أو `async` بحسب طبيعة عمل، واختبارات شاملة، وبوابات جودة، وتوثيق وإصدار قابل توزيع. معايير قبول قابلة قياس وروبرك 100 نقطة يوزع درجات على صحة ونمذجة وأخطاء واختبار وأداء وأمان وتوثيق. اجتياز وحدات ثلاث وبوابات 60% ومشروع ختامي بمستوى روبرك معلن طريق شهادة كورس ومعرض أعمال مهني.",
+      "مشروع ختامي يجمع دورة `Rust` كاملة في منتج إنتاجي قابل عرض: أداة سطر أوامر أو خدمة شبكة بمكتبة منطق نقي، ونمذجة تعدادات وأخطاء مكتوبة، ومجموعات ومكرِّرات، وسمات، وتزامن أو `async` بحسب طبيعة عمل، واختبارات شاملة، وبوابات جودة، وتوثيق وإصدار قابل توزيع. معايير قبول قابلة قياس وسلّم التقييم 100 نقطة يوزع درجات على صحة ونمذجة وأخطاء واختبار وأداء وأمان وتوثيق. اجتياز وحدات ثلاث وبوابات 60% ومشروع ختامي بمستوى سلّم التقييم معلن طريق شهادة كورس ومعرض أعمال مهني.",
     summaryEn:
       "A capstone gathering the whole Rust course into a presentable production product: a command-line tool or network service with pure logic library, enum modeling and typed errors, collections and iterators, traits, concurrency or async by work nature, comprehensive tests, quality gates, and documentation with distributable release. Measurable acceptance criteria and a 100-point rubric distributing marks across correctness, modeling, errors, testing, performance, security, and documentation. Passing three units with 60% gates and a capstone at a declared rubric level is the path to the course certificate and a professional portfolio.",
     duration: "70 دقيقة",
@@ -1008,7 +1008,7 @@ export const rustUnit3Part2Lessons: CourseLesson[] = [
       "نمذجة مجال بتعدادات وأخطاء مكتوبة وثوابت محرك لا واجهات متناثرة.",
       "تزامن أو `async` بطبيعة عمل مقاسة ومهلات وحدود موارد إنتاجية.",
       "اختبارات وبوابات جودة وتوثيق وإصدار قابل توزيع وتحقق.",
-      "تقييم ذاتي بروبرك 100 ومعايير قبول قابلة قياس قبل شهادة.",
+      "تقييم ذاتي بسلّم التقييم 100 ومعايير قبول قابلة قياس قبل شهادة.",
     ],
     objectivesEn: [
       "Build a complete product: logic library and tool or service interface with clean boundaries.",
@@ -1021,7 +1021,7 @@ export const rustUnit3Part2Lessons: CourseLesson[] = [
       "اختيار مشروع بنطاق منتج حقيقي قابل إكمال: محلل سجلات أداة، أو مدير مهام خدمة، أو محرك بحث نصي مكتبة وأداة، أو خدمة `HTTP` صغيرة بـ`Tokio`. نطاق ضيق عميق خير من واسع سطحي؛ ميزات أساسية كاملة مختبرة وموثقة ومصدرة. مكتبة منطق نقي وواجهة رقيقة، ونمذجة تعدادات حالات وأخطاء مكتوبة، ومجموعات ومكرِّرات بحث وإحصاء، وسمة تصدير أو تخزين بمنفذين.",
       "تزامن بحسب عمل: توازي حساب خيوط، وانتظار شبكة `async`، وتسلسلي بسيط بلا تعقيد. مهلات وحدود موارد ومدخلات غير موثوقة ورفض فائض سياسات إنتاج لا زينة. أداء يقاس إصدارًا ومرجعيًا عند ادعاء سرعة، و`unsafe` غائب أو مغلف موثق مبرر نادر. أمان حدود مدخلات وتصدير وهروب صيغ وتدقيق اعتماديات.",
       "معايير قبول قابلة قياس قبل كود: حالات استخدام أساسية بنتائج متوقعة، وأخطاء مميزة، وحواف فارغة وضخمة، وأداء حد معلن إن ادعي، وبوابات جودة خضراء، وتوثيق استخدام وبنية وقرارات، وإصدار ثنائي أو حزمة ببصمات. اختبارات وحدة وتكامل وتوثيق تغطي عقد منتج. عرض معرض أعمال: مشكلة وحل وبنية وقرارات وقياسات وحدود معلنة بصدق.",
-      "روبرك 100 يوزع: صحة ونمذجة 25، وأخطاء وحواف 15، واختبارات وجودة 20، وتزامن وأداء 15، وأمان وحدود 10، وتوثيق وإصدار وعرض 15. مستوى اجتياز معلن 70 فأكثر مع بوابات وحدات 60% طريق شهادة. تقييم ذاتي صادق بدليل لكل بند — اختبار وقياس وتوثيق — لا انطباع. مشروع ختامي بداية معرض مهني وتخصص تالٍ: أنظمة أو أدوات أو `WASM` أو خدمات شبكة.",
+      "سلّم التقييم 100 يوزع: صحة ونمذجة 25، وأخطاء وحواف 15، واختبارات وجودة 20، وتزامن وأداء 15، وأمان وحدود 10، وتوثيق وإصدار وعرض 15. مستوى اجتياز معلن 70 فأكثر مع بوابات وحدات 60% طريق شهادة. تقييم ذاتي صادق بدليل لكل بند — اختبار وقياس وتوثيق — لا انطباع. مشروع ختامي بداية معرض مهني وتخصص تالٍ: أنظمة أو أدوات أو `WASM` أو خدمات شبكة.",
     ],
     explanationEn: [
       "Choosing a project with realistic completable product scope: a log-analyzer tool, task-manager service, text search engine library and tool, or small HTTP service with Tokio. Narrow deep scope beats wide shallow; core features complete, tested, documented, and released. Pure logic library and thin interface, enum state modeling and typed errors, collections and iterator search and statistics, and an export or storage trait with two implementers.",
@@ -1070,13 +1070,13 @@ export const rustUnit3Part2Lessons: CourseLesson[] = [
       },
       {
         title: {
-          ar: "روبرك 100 ومعايير قبول قابلة قياس وشهادة",
+          ar: "سلّم التقييم 100 ومعايير قبول قابلة قياس وشهادة",
           en: "100-point rubric, measurable acceptance criteria, and certificate",
         },
         paragraphs: {
           ar: [
-            "روبرك يوزع درجات على صحة ونمذجة وأخطاء واختبار وتزامن وأداء وأمان وتوثيق وإصدار، ولكل بند دليل قابل فحص. مستوى اجتياز 70 مع بوابات وحدات 60% شهادة كورس. تقييم ذاتي صادق يكشف فجوات قبل عرض مهني.",
-            "جدول روبرك كامل ببنود ودرجات ودليل اجتياز لكل بند.",
+            "سلّم التقييم يوزع درجات على صحة ونمذجة وأخطاء واختبار وتزامن وأداء وأمان وتوثيق وإصدار، ولكل بند دليل قابل فحص. مستوى اجتياز 70 مع بوابات وحدات 60% شهادة كورس. تقييم ذاتي صادق يكشف فجوات قبل عرض مهني.",
+            "جدول سلّم التقييم كامل ببنود ودرجات ودليل اجتياز لكل بند.",
           ],
           en: [
             "A rubric distributes marks across correctness, modeling, errors, testing, concurrency, performance, security, documentation, and release, each item with inspectable evidence. Pass level 70 with 60% unit gates is the course certificate. Honest self-assessment reveals gaps before professional presentation.",
@@ -1088,7 +1088,7 @@ export const rustUnit3Part2Lessons: CourseLesson[] = [
           snippet:
             'fn main() {\n    let rubric = [\n        ("correctness and modeling", 25),\n        ("errors and edge cases", 15),\n        ("tests and quality gates", 20),\n        ("concurrency and performance", 15),\n        ("security and resource bounds", 10),\n        ("documentation, release, presentation", 15),\n    ];\n    let total: u32 = rubric.iter().map(|(_, points)| points).sum();\n    for (item, points) in rubric {\n        println!("{item}: {points} points");\n    }\n    println!("total: {total} points, pass level: 70 with unit gates >= 60%");\n}',
           explanation: {
-            ar: "روبرك 100 موزع بدليل لكل بند ومستوى اجتياز معلن؛ شهادة بمعايير لا انطباع.",
+            ar: "سلّم التقييم 100 موزع بدليل لكل بند ومستوى اجتياز معلن؛ شهادة بمعايير لا انطباع.",
             en: "A distributed 100-point rubric with evidence per item and declared pass level; certificate by criteria, not impression.",
           },
           expectedOutput:
@@ -1096,7 +1096,7 @@ export const rustUnit3Part2Lessons: CourseLesson[] = [
         },
         table: {
           title: {
-            ar: "جدول روبرك المشروع الختامي 100 نقطة",
+            ar: "جدول سلّم التقييم المشروع الختامي 100 نقطة",
             en: "Capstone project rubric table, 100 points",
           },
           headers: {
@@ -1198,7 +1198,7 @@ export const rustUnit3Part2Lessons: CourseLesson[] = [
         callout: {
           kind: "warning",
           title: {
-            ar: "تحذير: ادعاء أداء أو أمان بلا دليل يخصم روبرك",
+            ar: "تحذير: ادعاء أداء أو أمان بلا دليل يخصم سلّم التقييم",
             en: "Warning: performance or security claims without evidence deduct rubric marks",
           },
           body: {
@@ -1214,8 +1214,8 @@ export const rustUnit3Part2Lessons: CourseLesson[] = [
         },
         paragraphs: {
           ar: [
-            "عرض مشروع بمشكلة وحل وبنية مكتبة وواجهة وقرارات نمذجة وتزامن وقياسات وحدود وخطوات تالية. روابط مستودع وإصدار وتوثيق تعمل وتفتح. شهادة كورس ببوابات وحدات ومشروع روبرك بداية تخصص أنظمة أو أدوات أو شبكة أو `WASM`.",
-            "مراجعة ذاتية بروبرك قبل عرض تكشف بندًا ضعيفًا يصلح بتركيز: اختبارات أو توثيق أو حدود. منتج ختامي وثيقة تعلم مهني لا مجرد كود منتهٍ.",
+            "عرض مشروع بمشكلة وحل وبنية مكتبة وواجهة وقرارات نمذجة وتزامن وقياسات وحدود وخطوات تالية. روابط مستودع وإصدار وتوثيق تعمل وتفتح. شهادة كورس ببوابات وحدات ومشروع سلّم التقييم بداية تخصص أنظمة أو أدوات أو شبكة أو `WASM`.",
+            "مراجعة ذاتية بسلّم التقييم قبل عرض تكشف بندًا ضعيفًا يصلح بتركيز: اختبارات أو توثيق أو حدود. منتج ختامي وثيقة تعلم مهني لا مجرد كود منتهٍ.",
           ],
           en: [
             "Presenting the project with problem, solution, library/interface architecture, modeling and concurrency decisions, measurements, limits, and next steps. Repository, release, and documentation links work and open. A course certificate with unit gates and rubric project begins specialization in systems, tools, networking, or WASM.",
@@ -1240,7 +1240,7 @@ export const rustUnit3Part2Lessons: CourseLesson[] = [
             en: "Tip: complete the core, present, then expand",
           },
           body: {
-            ar: "منتج نواة كامل معروض بروبرك صادق يفتح تخصصًا وفرصًا أسرع من مشروع واسع لا ينتهي. توسع لاحق بمعايير قبول جديدة لا إعادة بناء فوضوية.",
+            ar: "منتج نواة كامل معروض بسلّم التقييم صادق يفتح تخصصًا وفرصًا أسرع من مشروع واسع لا ينتهي. توسع لاحق بمعايير قبول جديدة لا إعادة بناء فوضوية.",
             en: "A complete core product presented with an honest rubric opens specialization and opportunities faster than a wide never-finishing project. Later expansion by new acceptance criteria, not chaotic rebuilding.",
           },
         },
@@ -1254,7 +1254,7 @@ export const rustUnit3Part2Lessons: CourseLesson[] = [
           en: "Pitfall: wide shallow scope neither completing nor presenting",
         },
         body: {
-          ar: "ميزات كثيرة نصف عاملة بلا اختبار وتوثيق وإصدار تخصم كل بنود روبرك. نواة ضيقة عميقة كاملة ثم توسع مقاس.",
+          ar: "ميزات كثيرة نصف عاملة بلا اختبار وتوثيق وإصدار تخصم كل بنود سلّم التقييم. نواة ضيقة عميقة كاملة ثم توسع مقاس.",
           en: "Many half-working features without tests, documentation, and release deduct every rubric item. Narrow deep complete core, then measured expansion.",
         },
       },
@@ -1288,7 +1288,7 @@ export const rustUnit3Part2Lessons: CourseLesson[] = [
           en: "Exercise 1: capstone plan with acceptance criteria before code",
         },
         prompt: {
-          ar: "اكتب خطة منتج: مشكلة ومستخدم وميزات نواة ونمذجة وأخطاء وتزامن واختبارات وبوابات وإصدار، بمعايير قبول قابلة قياس لكل ميزة وروبرك ذاتي مستهدف.",
+          ar: "اكتب خطة منتج: مشكلة ومستخدم وميزات نواة ونمذجة وأخطاء وتزامن واختبارات وبوابات وإصدار، بمعايير قبول قابلة قياس لكل ميزة وسلّم التقييم ذاتي مستهدف.",
           en: "Write a product plan: problem, user, core features, modeling, errors, concurrency, tests, gates, and release, with measurable acceptance criteria per feature and a target self-rubric.",
         },
         requirements: {
@@ -1318,11 +1318,11 @@ export const rustUnit3Part2Lessons: CourseLesson[] = [
       },
       {
         title: {
-          ar: "تمرين 2: تقييم ذاتي روبرك بدليل وإصلاح بند ضعيف",
+          ar: "تمرين 2: تقييم ذاتي سلّم التقييم بدليل وإصلاح بند ضعيف",
           en: "Exercise 2: rubric self-assessment with evidence and weak-item repair",
         },
         prompt: {
-          ar: "قيّم مشروعك ببنود روبرك 100 ودرجة ودليل لكل بند، وحدد أضعف بند وخطة إصلاح مركزة باختبار أو قياس أو توثيق، ثم أعد تقييمًا بعد إصلاح.",
+          ar: "قيّم مشروعك ببنود سلّم التقييم 100 ودرجة ودليل لكل بند، وحدد أضعف بند وخطة إصلاح مركزة باختبار أو قياس أو توثيق، ثم أعد تقييمًا بعد إصلاح.",
           en: "Assess your project by 100-point rubric items with score and evidence per item, identify the weakest item and a focused repair plan by test, measurement, or documentation, then reassess after repair.",
         },
         requirements: {
@@ -1345,7 +1345,7 @@ export const rustUnit3Part2Lessons: CourseLesson[] = [
           language: "rust",
           code: 'fn main() {\n    let assessment = [\n        ("correctness/modeling", 22, 25, "use-case tests green"),\n        ("errors/edges", 12, 15, "distinct errors, huge input bounded"),\n        ("tests/quality", 16, 20, "gates green, integration thin"),\n        ("concurrency/performance", 12, 15, "release measurement recorded"),\n        ("security/bounds", 8, 10, "audit clean, limits declared"),\n        ("docs/release/presentation", 11, 15, "README done, release pending"),\n    ];\n    let total: u32 = assessment.iter().map(|(_, score, _, _)| score).sum();\n    for (item, score, max, evidence) in assessment {\n        println!("{item}: {score}/{max} evidence: {evidence}");\n    }\n    println!("total: {total}/100 pass level 70, weakest: docs/release");\n    println!("repair: publish checksummed release, then reassess");\n}',
           explanation: {
-            ar: "تقييم بدليل وإصلاح أضعف بند مركز؛ روبرك أداة تحسين لا رقم عرض فقط.",
+            ar: "تقييم بدليل وإصلاح أضعف بند مركز؛ سلّم التقييم أداة تحسين لا رقم عرض فقط.",
             en: "Evidence-based assessment and focused weakest-item repair; rubric as improvement tool, not merely a display number.",
           },
         },
@@ -1354,7 +1354,7 @@ export const rustUnit3Part2Lessons: CourseLesson[] = [
     takeawaysAr: [
       "مشروع ختامي منتج كامل مكتبة وواجهة ونمذجة وأخطاء وتزامن واختبارات وإصدار.",
       "معايير قبول قابلة قياس قبل كود ونطاق نواة ضيق عميق يكمل ويعرض.",
-      "روبرك 100 ببنود صحة وأخطاء واختبار وأداء وأمان وتوثيق ودليل لكل درجة.",
+      "سلّم التقييم 100 ببنود صحة وأخطاء واختبار وأداء وأمان وتوثيق ودليل لكل درجة.",
       "اجتياز 70 وبوابات وحدات 60% طريق شهادة كورس ومعرض أعمال مهني.",
       "عرض صادق بمشكلة وبنية وقرارات وقياسات وحدود بداية تخصص تالٍ.",
     ],
@@ -1369,14 +1369,14 @@ export const rustUnit3Part2Lessons: CourseLesson[] = [
       {
         term: "Capstone",
         definition: {
-          ar: "مشروع ختامي منتج كامل يجمع مهارات دورة بمعايير قبول وروبرك معلن.",
+          ar: "مشروع ختامي منتج كامل يجمع مهارات دورة بمعايير قبول وسلّم التقييم معلن.",
           en: "A complete-product final project gathering course skills with acceptance criteria and a declared rubric.",
         },
       },
       {
         term: "Rubric 100",
         definition: {
-          ar: "روبرك تقييم مئة نقطة موزعة بنودًا بدليل قابل فحص لكل درجة.",
+          ar: "سلّم التقييم تقييم مئة نقطة موزعة بنودًا بدليل قابل فحص لكل درجة.",
           en: "A 100-point assessment rubric distributed by items with inspectable evidence per mark.",
         },
       },
@@ -1407,7 +1407,7 @@ export const rustUnit3Part2Lessons: CourseLesson[] = [
     quiz: [
       {
         questionAr:
-          "مشروع ختامي واسع ميزات نصف عاملة بلا اختبارات وإصدار. ما إعادة توجيه روبرك؟",
+          "مشروع ختامي واسع ميزات نصف عاملة بلا اختبارات وإصدار. ما إعادة توجيه سلّم التقييم؟",
         questionEn:
           "A capstone with wide half-working features, no tests or release. What is the rubric redirection?",
         optionsAr: [
@@ -1423,7 +1423,7 @@ export const rustUnit3Part2Lessons: CourseLesson[] = [
           "Postponing documentation and release until after certificate",
         ],
         answer: 0,
-        explanationAr: "روبرك يكافئ اكتمالًا بدليل لا اتساعًا بادعاء.",
+        explanationAr: "سلّم التقييم يكافئ اكتمالًا بدليل لا اتساعًا بادعاء.",
         explanationEn:
           "The rubric rewards completeness with evidence, not breadth with claims.",
       },
@@ -1435,7 +1435,7 @@ export const rustUnit3Part2Lessons: CourseLesson[] = [
           "قبول إن كود يبدو سريعًا قراءة",
           "خصم بند أداء حتى دليل قياس متكرر إصدار وبقعة ساخنة موثقة",
           "درجة كاملة لثقة مطور",
-          "تجاهل أداء من روبرك نهائيًا",
+          "تجاهل أداء من سلّم التقييم نهائيًا",
         ],
         optionsEn: [
           "Acceptance if code looks fast when read",
@@ -1444,7 +1444,7 @@ export const rustUnit3Part2Lessons: CourseLesson[] = [
           "Ignoring performance from the rubric entirely",
         ],
         answer: 1,
-        explanationAr: "كل ادعاء بدليل قابل فحص قاعدة روبرك ومهنية.",
+        explanationAr: "كل ادعاء بدليل قابل فحص قاعدة سلّم التقييم ومهنية.",
         explanationEn:
           "Every claim with inspectable evidence is the rubric and professional rule.",
       },
@@ -1456,7 +1456,7 @@ export const rustUnit3Part2Lessons: CourseLesson[] = [
         optionsAr: [
           "لا فجوة إن ميزات أساسية تعمل",
           "حدود تقلل سرعة عرض فقط",
-          "أمان وحدود بند روبرك ناقص؛ حدود ورفض فائض وتدقيق معايير قبول لا تحسين لاحق",
+          "أمان وحدود بند سلّم التقييم ناقص؛ حدود ورفض فائض وتدقيق معايير قبول لا تحسين لاحق",
           "تدقيق اعتماديات مسؤولية مستخدم",
         ],
         optionsEn: [
@@ -1478,8 +1478,8 @@ export const rustUnit3Part2Lessons: CourseLesson[] = [
         optionsAr: [
           "إنهاء قراءة دروس فقط بلا بوابات",
           "مشروع أي درجة مع حضور كامل",
-          "روبرك 100 كاملة شرط وحيد",
-          "بوابات وحدات 60% فأكثر ومشروع روبرك 70 من 100 فأكثر بدليل بنود",
+          "سلّم التقييم 100 كاملة شرط وحيد",
+          "بوابات وحدات 60% فأكثر ومشروع سلّم التقييم 70 من 100 فأكثر بدليل بنود",
         ],
         optionsEn: [
           "Finishing lesson reading only, no gates",

@@ -1205,8 +1205,8 @@ console.log(report.breaking.length
   BREAKING User: removed field bio
   BREAKING User: field full_name became required
 additive changes:
-  added path /certificates
-  User: added field full_name
+  additive added path /certificates
+  additive User: added field full_name
 verdict: new API version or deprecation period required`,
         },
         callout: {
