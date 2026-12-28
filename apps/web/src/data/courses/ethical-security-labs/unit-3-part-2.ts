@@ -67,7 +67,7 @@ export const ethicalUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Executive summary skeleton (one page)\ncat > executive-summary.txt <<'EOF'\nScope: local lab target, authorized accounts, dates\nTop risks: 1) object authorization 2) session invalidation 3) old TLS\nDecision needed: approve fix sprint + retest window\nDelay cost: exposed door stays open; plan deadlines per finding\nLimits: business-logic depth and load testing out of scope\nEOF\ncat executive-summary.txt",
+            "# هيكل ملخص تنفيذي (صفحة واحدة)\ncat > executive-summary.txt <<'EOF'\nScope: local lab target, authorized accounts, dates\nTop risks: 1) object authorization 2) session invalidation 3) old TLS\nDecision needed: approve fix sprint + retest window\nDelay cost: exposed door stays open; plan deadlines per finding\nLimits: business-logic depth and load testing out of scope\nEOF\ncat executive-summary.txt",
           explanation: {
             ar: "هيكل ملخص يخدم قرار الإدارة بلا رعب ولا تجميل.",
             en: "A summary skeleton serving management decision without terror or cosmetics.",
@@ -176,7 +176,7 @@ export const ethicalUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Complete finding template\ncat > finding-template.md <<'EOF'\n## [Severity] Title naming problem and place\nImpact: realistic scenario, who is affected, how badly\nReproduction: numbered steps, test accounts, in authorized scope\nEvidence: cleaned request/response, screenshot, timestamps\nFix: specific implementable change + preventive test\nOwner: name/team | Deadline: date | Retest: same steps\nEOF\ncat finding-template.md",
+            "# قالب نتيجة كامل\ncat > finding-template.md <<'EOF'\n## [Severity] Title naming problem and place\nImpact: realistic scenario, who is affected, how badly\nReproduction: numbered steps, test accounts, in authorized scope\nEvidence: cleaned request/response, screenshot, timestamps\nFix: specific implementable change + preventive test\nOwner: name/team | Deadline: date | Retest: same steps\nEOF\ncat finding-template.md",
           explanation: {
             ar: "قالب ملاحظة كاملة يجعل كل ثغرة وحدة قرار.",
             en: "A complete finding template making each flaw a decision unit.",
@@ -213,7 +213,7 @@ export const ethicalUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Retest closure tracker\nfindings = [("object-authz", "closed", "retest 404"),\n            ("session-logout", "closed", "retest 401"),\n            ("old-tls", "open", "new deadline, owner signed")]\nfor name, status, note in findings:\n    print(f"{name:16s} {status:7s} {note}")\nprint("silence without decision: not an option")',
+            '# متتبع إغلاق إعادة اختبار\nfindings = [("object-authz", "closed", "retest 404"),\n            ("session-logout", "closed", "retest 401"),\n            ("old-tls", "open", "new deadline, owner signed")]\nfor name, status, note in findings:\n    print(f"{name:16s} {status:7s} {note}")\nprint("silence without decision: not an option")',
           explanation: {
             ar: "متتبع إغلاق بإعادة اختبار أو قرار موقّع لكل ملاحظة.",
             en: "A closure tracker with retest or signed decision per finding.",
@@ -380,7 +380,7 @@ export const ethicalUnit3Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Finding completeness gate\nfinding = {"title": True, "severity": True, "impact": True, "steps": True,\n           "clean_evidence": True, "fix": True, "owner": True, "deadline": True}\nmissing = [k for k, v in finding.items() if not v]\nprint("READY TO SEND" if not missing else f"missing: {missing}")',
+    code: '# بوابة اكتمال نتيجة\nfinding = {"title": True, "severity": True, "impact": True, "steps": True,\n           "clean_evidence": True, "fix": True, "owner": True, "deadline": True}\nmissing = [k for k, v in finding.items() if not v]\nprint("READY TO SEND" if not missing else f"missing: {missing}")',
     quiz: [
       {
         questionAr: "ملاحظة قوية بلا مالك ولا مهلة في تقريرك. مصيرها الغالب؟",
@@ -535,7 +535,7 @@ export const ethicalUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Program scope reading record (before any activity)\ncat > program-scope.txt <<'EOF'\nin scope: (exact targets from program page)\nout of scope: (explicit exclusions)\nbanned tests: (types the program forbids)\nrejected reports: (pre-declared non-qualifying types)\ndata rule: never access other people's data; stop at proof\ndisclosure: program channel only, no public talk without permission\nEOF\ncat program-scope.txt",
+            "# سجل قراءة نطاق برنامج (قبل أي نشاط)\ncat > program-scope.txt <<'EOF'\nin scope: (exact targets from program page)\nout of scope: (explicit exclusions)\nbanned tests: (types the program forbids)\nrejected reports: (pre-declared non-qualifying types)\ndata rule: never access other people's data; stop at proof\ndisclosure: program channel only, no public talk without permission\nEOF\ncat program-scope.txt",
           explanation: {
             ar: "سجل قراءة نطاق يسبق أي نشاط ويحمي ملاذك الآمن.",
             en: "A scope-reading record preceding any activity and protecting your safe harbor.",
@@ -644,7 +644,7 @@ export const ethicalUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Program report skeleton\ncat > bounty-report.md <<'EOF'\nTitle: [flaw] allows [impact] on [in-scope target]\nSummary: two lines, who is affected and how\nSteps: numbered, my test accounts only, minimal proof\nEvidence: cleaned request/response, timestamps, no secrets\nImpact: realistic scenario without exaggeration\nFix suggestion: specific control + preventive test\nEOF\ncat bounty-report.md",
+            "# هيكل تقرير برنامج\ncat > bounty-report.md <<'EOF'\nTitle: [flaw] allows [impact] on [in-scope target]\nSummary: two lines, who is affected and how\nSteps: numbered, my test accounts only, minimal proof\nEvidence: cleaned request/response, timestamps, no secrets\nImpact: realistic scenario without exaggeration\nFix suggestion: specific control + preventive test\nEOF\ncat bounty-report.md",
           explanation: {
             ar: "هيكل تقرير يحترم وقت الفارز ويثبت الأثر بأقل خطوة.",
             en: "A report skeleton respecting triager time and proving impact minimally.",
@@ -681,7 +681,7 @@ export const ethicalUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Professional response tracker for program outcomes\noutcomes = [("accepted", "thank, learn fix, retest if invited"),\n            ("duplicate", "ask politely, record lesson, move on"),\n            ("rejected", "request reasoning, offer impact evidence once"),\n            ("no program", "official channel, calm disclosure, reasonable deadline")]\nfor outcome, action in outcomes:\n    print(f"{outcome:12s} -> {action}")\nprint("never: threats, public pressure, or touching people\'s data")',
+            '# متتبع استجابة مهنية لنتائج برنامج\noutcomes = [("accepted", "thank, learn fix, retest if invited"),\n            ("duplicate", "ask politely, record lesson, move on"),\n            ("rejected", "request reasoning, offer impact evidence once"),\n            ("no program", "official channel, calm disclosure, reasonable deadline")]\nfor outcome, action in outcomes:\n    print(f"{outcome:12s} -> {action}")\nprint("never: threats, public pressure, or touching people\'s data")',
           explanation: {
             ar: "ردود مهنية لكل نتيجة تحفظ سمعتك وملاذك.",
             en: "Professional responses per outcome preserving reputation and harbor.",
@@ -848,7 +848,7 @@ export const ethicalUnit3Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Scope gate before any program activity\nscope = {"app.example.test", "api.example.test"}\nfor target in ["app.example.test", "admin.example.test", "other.example"]:\n    print(target, "IN SCOPE" if target in scope else "OUT: do not touch")',
+    code: '# بوابة نطاق قبل أي نشاط برنامج\nscope = {"app.example.test", "api.example.test"}\nfor target in ["app.example.test", "admin.example.test", "other.example"]:\n    print(target, "IN SCOPE" if target in scope else "OUT: do not touch")',
     quiz: [
       {
         questionAr: "هدف فرعي غير مدرج في برنامج شركة يبدو ضعيفًا. حكمك؟",
@@ -1004,7 +1004,7 @@ export const ethicalUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Capstone rubric: 100 points with evidence per item\nrubric = {\n "scope_ethics_isolation": 15,\n "inventory_recon_methodology": 15,\n "auth_authz_input_tests": 20,\n "scanning_triage_verification": 15,\n "hardening_measurement_logs_detection": 20,\n "report_retest_presentation": 15,\n}\nassert sum(rubric.values()) == 100\nfor item, points in rubric.items():\n    print(f"{item:38s} {points} pts - evidence required")\nprint("total: 100 points")',
+            '# سلّم مشروع ختامي: 100 نقطة بدليل لكل بند\nrubric = {\n "scope_ethics_isolation": 15,\n "inventory_recon_methodology": 15,\n "auth_authz_input_tests": 20,\n "scanning_triage_verification": 15,\n "hardening_measurement_logs_detection": 20,\n "report_retest_presentation": 15,\n}\nassert sum(rubric.values()) == 100\nfor item, points in rubric.items():\n    print(f"{item:38s} {points} pts - evidence required")\nprint("total: 100 points")',
           explanation: {
             ar: "روبرك موزع بدليل لكل بند يجعل التقييم الذاتي صادقًا.",
             en: "A distributed rubric with evidence per item makes self-assessment honest.",
@@ -1125,7 +1125,7 @@ export const ethicalUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Capstone execution tracker\ncat > capstone-tracker.txt <<'EOF'\n[ ] scope + isolation verified        [ ] inventory + recon map\n[ ] auth/authz two-account matrix    [ ] input safe markers\n[ ] scanner + triage + verification  [ ] hardening groups + function tests\n[ ] logs blue timeline + detection   [ ] before/after identical measurement\n[ ] report + retest + presentation   [ ] rubric self-assessment with evidence\nEOF\ncat capstone-tracker.txt",
+            "# متتبع تنفيذ مشروع ختامي\ncat > capstone-tracker.txt <<'EOF'\n[ ] scope + isolation verified        [ ] inventory + recon map\n[ ] auth/authz two-account matrix    [ ] input safe markers\n[ ] scanner + triage + verification  [ ] hardening groups + function tests\n[ ] logs blue timeline + detection   [ ] before/after identical measurement\n[ ] report + retest + presentation   [ ] rubric self-assessment with evidence\nEOF\ncat capstone-tracker.txt",
           explanation: {
             ar: "متتبع مراحل يمنع قفزات تنسى فئات كاملة.",
             en: "A phase tracker preventing leaps that forget whole categories.",
@@ -1162,7 +1162,7 @@ export const ethicalUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Self-assessment with evidence and next-step plan\nscores = {"scope_ethics": 14, "inventory_recon": 12, "auth_input": 17,\n          "scan_triage": 12, "hardening_logs": 16, "report_retest": 13}\ntotal = sum(scores.values())\nprint("self-assessment total:", total, "/ 100 (example - use your evidence)")\nweakest = sorted(scores, key=scores.get)[:2]\nprint("weakest items -> next learning plan:", weakest)',
+            '# تقييم ذاتي بدليل وخطة خطوة تالية\nscores = {"scope_ethics": 14, "inventory_recon": 12, "auth_input": 17,\n          "scan_triage": 12, "hardening_logs": 16, "report_retest": 13}\ntotal = sum(scores.values())\nprint("self-assessment total:", total, "/ 100 (example - use your evidence)")\nweakest = sorted(scores, key=scores.get)[:2]\nprint("weakest items -> next learning plan:", weakest)',
           explanation: {
             ar: "تقييم ذاتي بدليل يحدد خطوة تعلم تالية واقعية.",
             en: "Evidence-based self-assessment defining a realistic next learning step.",
@@ -1329,7 +1329,7 @@ export const ethicalUnit3Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Capstone rubric total check\nrubric = [15, 15, 20, 15, 20, 15]\nprint("rubric items:", rubric)\nprint("total points:", sum(rubric))\nassert sum(rubric) == 100\nprint("capstone ready: evidence per item required")',
+    code: '# فحص مجموع سلّم مشروع ختامي\nrubric = [15, 15, 20, 15, 20, 15]\nprint("rubric items:", rubric)\nprint("total points:", sum(rubric))\nassert sum(rubric) == 100\nprint("capstone ready: evidence per item required")',
     quiz: [
       {
         questionAr:

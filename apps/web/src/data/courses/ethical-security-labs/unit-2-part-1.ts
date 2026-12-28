@@ -68,7 +68,7 @@ export const ethicalUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            '# Host discovery on the LAB subnet only (documented range)\n# nmap -sn 192.168.56.0/24 -oN evidence/discovery.txt\necho "scope: 192.168.56.0/24 (lab only)  compare against lab-inventory.txt"\necho "expected: attacker .5, web .10, db .11, monitor .20 - nothing else"',
+            '# اكتشاف مضيف على شبكة مختبر فرعية فقط (نطاق موثق)\n# nmap -sn 192.168.56.0/24 -oN evidence/discovery.txt\necho "scope: 192.168.56.0/24 (lab only)  compare against lab-inventory.txt"\necho "expected: attacker .5, web .10, db .11, monitor .20 - nothing else"',
           explanation: {
             ar: "اكتشاف مقيد بنطاق المختبر ومقارن بالمخزون الموثق.",
             en: "Discovery bounded to the lab range and compared with documented inventory.",
@@ -165,7 +165,7 @@ export const ethicalUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            '# Service inventory of ONE lab target, moderate timing, saved output\n# nmap -sV -T3 --top-ports 100 192.168.56.10 -oN evidence/web-01-services.txt\necho "target: 192.168.56.10 only | timing: moderate | output: evidence/"\necho "read each open port: why exists? who needs it? which interface?"',
+            '# جرد خدمة هدف مختبر واحد، توقيت معتدل، مخرج محفوظ\n# nmap -sV -T3 --top-ports 100 192.168.56.10 -oN evidence/web-01-services.txt\necho "target: 192.168.56.10 only | timing: moderate | output: evidence/"\necho "read each open port: why exists? who needs it? which interface?"',
           explanation: {
             ar: "فحص هدف واحد بمعدل معتدل ومخرجات محفوظة للتحليل.",
             en: "Scanning one target at moderate rate with output saved for analysis.",
@@ -202,7 +202,7 @@ export const ethicalUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Attack-surface diff: before vs after hardening\nbefore = {22, 80, 443, 3306, 8080, 21, 23}\nafter = {22, 443}\nprint("closed:", sorted(before - after))\nprint("remaining justified:", sorted(after))\nprint(f"surface reduced {len(before)} -> {len(after)} open ports")',
+            '# فرق سطح هجوم: قبل مقابل بعد تقوية\nbefore = {22, 80, 443, 3306, 8080, 21, 23}\nafter = {22, 443}\nprint("closed:", sorted(before - after))\nprint("remaining justified:", sorted(after))\nprint(f"surface reduced {len(before)} -> {len(after)} open ports")',
           explanation: {
             ar: "فرق قبل وبعد يحوّل التحصين إلى رقم قابل للعرض.",
             en: "A before-after diff turns hardening into a presentable number.",
@@ -280,7 +280,7 @@ export const ethicalUnit2Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "# Compare discovered vs documented (fill with your actual results)\ncat > discovery-check.txt <<'EOF'\ndocumented: .5 attacker, .10 web, .11 db, .20 monitor\ndiscovered: (paste your scan summary here)\nverdict: match / investigate difference before proceeding\nEOF\ncat discovery-check.txt",
+          code: "# قارن مكتشفًا مقابل موثق (املأ بنتائجك فعلية)\ncat > discovery-check.txt <<'EOF'\ndocumented: .5 attacker, .10 web, .11 db, .20 monitor\ndiscovered: (paste your scan summary here)\nverdict: match / investigate difference before proceeding\nEOF\ncat discovery-check.txt",
           explanation: {
             ar: "المقارنة الموثقة هي قيمة الجرد لا الفحص وحده.",
             en: "The documented comparison is inventory's value, not the scan alone.",
@@ -369,7 +369,7 @@ export const ethicalUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Surface decisions summary\nports = {22: "keep-justified", 80: "redirect", 3306: "restrict", 21: "close", 23: "close"}\nfor port, decision in sorted(ports.items()):\n    print(f"port {port:5d} {decision}")\nprint("open after hardening:", sum(1 for d in ports.values() if d.startswith("keep")))',
+    code: '# ملخص قرارات سطح\nports = {22: "keep-justified", 80: "redirect", 3306: "restrict", 21: "close", 23: "close"}\nfor port, decision in sorted(ports.items()):\n    print(f"port {port:5d} {decision}")\nprint("open after hardening:", sum(1 for d in ports.values() if d.startswith("keep")))',
     quiz: [
       {
         questionAr: "ظهر في اكتشاف شبكة مختبرك جهاز لا تعرفه. أول إجراء؟",
@@ -527,7 +527,7 @@ export const ethicalUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Session checklist for your local target (fill from proxy observations)\ncat > session-check.txt <<'EOF'\ncookie flags: HttpOnly? Secure? SameSite?\ntoken renews after login?  session expires by timeout?\nold token rejected after logout?  after password change?\nerror message reveals account existence?  attempt limit present?\nEOF\ncat session-check.txt",
+            "# قائمة جلسة لهدفك محلي (املأ من ملاحظات وكيل)\ncat > session-check.txt <<'EOF'\ncookie flags: HttpOnly? Secure? SameSite?\ntoken renews after login?  session expires by timeout?\nold token rejected after logout?  after password change?\nerror message reveals account existence?  attempt limit present?\nEOF\ncat session-check.txt",
           explanation: {
             ar: "قائمة فحص جلسة ومصادقة تملؤها من ملاحظات الوكيل.",
             en: "A session and authentication checklist filled from proxy observations.",
@@ -624,7 +624,7 @@ export const ethicalUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Two-account authorization test record (local target)\ntest = {\n "object": "note owned by user-a", "requester": "user-b",\n "action": "GET /notes/<a-id> via proxy",\n "expected": "403 or 404", "observed": "fill from your lab",\n "verdict": "PASS if rejected, FINDING if content shown",\n}\nfor k, v in test.items():\n    print(f"{k}: {v}")',
+            '# سجل اختبار تفويض حسابين (هدف محلي)\ntest = {\n "object": "note owned by user-a", "requester": "user-b",\n "action": "GET /notes/<a-id> via proxy",\n "expected": "403 or 404", "observed": "fill from your lab",\n "verdict": "PASS if rejected, FINDING if content shown",\n}\nfor k, v in test.items():\n    print(f"{k}: {v}")',
           explanation: {
             ar: "سجل اختبار حسابين يجعل الحكم صريحًا قبل التجربة وبعدها.",
             en: "A two-account test record making the verdict explicit before and after.",
@@ -661,7 +661,7 @@ export const ethicalUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Retest record: same steps, before vs after\ncat > retest-authz.txt <<'EOF'\ntest: user-b requests user-a note by id\nbefore fix: 200 with content  (finding)\nafter fix:  404               (proven closed)\nsame accounts, same steps, timestamps recorded\nEOF\ncat retest-authz.txt",
+            "# سجل إعادة اختبار: نفس خطوات، قبل مقابل بعد\ncat > retest-authz.txt <<'EOF'\ntest: user-b requests user-a note by id\nbefore fix: 200 with content  (finding)\nafter fix:  404               (proven closed)\nsame accounts, same steps, timestamps recorded\nEOF\ncat retest-authz.txt",
           explanation: {
             ar: "إعادة اختبار بنفس الخطوات تثبت إغلاق الباب لا افتراضه.",
             en: "Retesting with identical steps proves the door closed, not assumed.",
@@ -828,7 +828,7 @@ export const ethicalUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Authorization matrix verdicts (local lab)\nresults = [("view-other", 403), ("edit-other", 403), ("delete-other", 200), ("admin-ordinary", 403)]\nfor name, status in results:\n    print(name, status, "PASS" if status in (401, 403, 404) else "FINDING")',
+    code: '# أحكام مصفوفة تفويض (مختبر محلي)\nresults = [("view-other", 403), ("edit-other", 403), ("delete-other", 200), ("admin-ordinary", 403)]\nfor name, status in results:\n    print(name, status, "PASS" if status in (401, 403, 404) else "FINDING")',
     quiz: [
       {
         questionAr:
@@ -990,7 +990,7 @@ export const ethicalUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Safe-marker tracking sheet (local target only)\nmarker = "SANAD-MARKER-7421"\nfields = ["profile name", "note title", "search box", "comment"]\nfor f in fields:\n    print(f"plant {marker} in {f:14s} -> record: text / element / query effect")',
+            '# ورقة تتبع علامة آمنة (هدف محلي فقط)\nmarker = "SANAD-MARKER-7421"\nfields = ["profile name", "note title", "search box", "comment"]\nfor f in fields:\n    print(f"plant {marker} in {f:14s} -> record: text / element / query effect")',
           explanation: {
             ar: "تتبع علامة واحدة عبر الحقول يرسم خريطة تفسير المدخلات.",
             en: "Tracing one marker across fields maps input interpretation.",
@@ -1099,7 +1099,7 @@ export const ethicalUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Structural separation: bound parameters, never string pasting\nimport sqlite3\ndb = sqlite3.connect(":memory:")\ndb.execute("CREATE TABLE notes (id INTEGER, owner TEXT, body TEXT)")\ndb.execute("INSERT INTO notes VALUES (1, \'user-a\', \'hello\')")\nmarker = "x\' OR \'1\'=\'1"  # treated as a VALUE, not as SQL\nrows = db.execute("SELECT body FROM notes WHERE owner = ?", (marker,)).fetchall()\nprint("rows for marker value:", rows)  # empty: marker matched no owner\nprint("rows for user-a:", db.execute(\n    "SELECT body FROM notes WHERE owner = ?", ("user-a",)).fetchall())',
+            '# فصل هيكلي: وسائط مربوطة، أبدًا لصق سلسلة\nimport sqlite3\ndb = sqlite3.connect(":memory:")\ndb.execute("CREATE TABLE notes (id INTEGER, owner TEXT, body TEXT)")\ndb.execute("INSERT INTO notes VALUES (1, \'user-a\', \'hello\')")\nmarker = "x\' OR \'1\'=\'1"  # معامل كقيمة، لا كـSQL\nrows = db.execute("SELECT body FROM notes WHERE owner = ?", (marker,)).fetchall()\nprint("rows for marker value:", rows)  # فارغ: علامة لم تطابق مالكًا\nprint("rows for user-a:", db.execute(\n    "SELECT body FROM notes WHERE owner = ?", ("user-a",)).fetchall())',
           explanation: {
             ar: "المعامل المربوط يجعل العلامة قيمة خاملة لا جزءًا من الاستعلام.",
             en: "A bound parameter makes the marker an inert value, not part of the query.",
@@ -1136,7 +1136,7 @@ export const ethicalUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Contextual encoding: marker becomes inert text in HTML\nimport html\nmarker = "<b>SANAD-MARKER</b>"\nprint("raw:    ", marker)\nprint("encoded:", html.escape(marker))\nprint("browser shows the encoded form as literal text, not bold markup")',
+            '# ترميز سياقي: علامة تصبح نصًا خاملًا في HTML\nimport html\nmarker = "<b>SANAD-MARKER</b>"\nprint("raw:    ", marker)\nprint("encoded:", html.escape(marker))\nprint("browser shows the encoded form as literal text, not bold markup")',
           explanation: {
             ar: "الترميز يحول العلامة إلى نص حرفي يعرض ولا ينفذ.",
             en: "Encoding turns the marker into literal text displayed, not executed.",
@@ -1303,7 +1303,7 @@ export const ethicalUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Safe marker, two contexts: query value and HTML text\nimport html, sqlite3\nmarker = "<b>SANAD</b>\' OR \'1\'=\'1"\nprint("as HTML text:", html.escape(marker))\ndb = sqlite3.connect(":memory:")\ndb.execute("CREATE TABLE t (v TEXT)")\nprint("as query value rows:", db.execute("SELECT v FROM t WHERE v = ?", (marker,)).fetchall())',
+    code: '# علامة آمنة، سياقان: قيمة استعلام ونص HTML\nimport html, sqlite3\nmarker = "<b>SANAD</b>\' OR \'1\'=\'1"\nprint("as HTML text:", html.escape(marker))\ndb = sqlite3.connect(":memory:")\ndb.execute("CREATE TABLE t (v TEXT)")\nprint("as query value rows:", db.execute("SELECT v FROM t WHERE v = ?", (marker,)).fetchall())',
     quiz: [
       {
         questionAr:

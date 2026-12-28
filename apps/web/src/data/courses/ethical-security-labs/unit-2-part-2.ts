@@ -69,7 +69,7 @@ export const ethicalUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Salted slow hashing concept with stdlib PBKDF2 (lab demo)\nimport hashlib, os, time\npassword = b"lab-test-passphrase-only"\nsalt1, salt2 = os.urandom(16), os.urandom(16)\nstart = time.time()\nh1 = hashlib.pbkdf2_hmac("sha256", password, salt1, 200_000)\nh2 = hashlib.pbkdf2_hmac("sha256", password, salt2, 200_000)\nprint("same password, different salts -> different hashes:", h1 != h2)\nprint(f"two verifications took {time.time()-start:.2f}s (deliberate cost)")',
+            '# مفهوم تجزئة بطيئة مملحة بـPBKDF2 مكتبة قياسية (عرض مختبر)\nimport hashlib, os, time\npassword = b"lab-test-passphrase-only"\nsalt1, salt2 = os.urandom(16), os.urandom(16)\nstart = time.time()\nh1 = hashlib.pbkdf2_hmac("sha256", password, salt1, 200_000)\nh2 = hashlib.pbkdf2_hmac("sha256", password, salt2, 200_000)\nprint("same password, different salts -> different hashes:", h1 != h2)\nprint(f"two verifications took {time.time()-start:.2f}s (deliberate cost)")',
           explanation: {
             ar: "ملح فريد وبطء متعمد يجعلان التخمين الجماعي مكلفًا.",
             en: "Unique salt and deliberate slowness make mass guessing costly.",
@@ -178,7 +178,7 @@ export const ethicalUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Modern policy check on synthetic candidates\nbreached = {"password123", "qwerty123", "letmein2024"}\ndef acceptable(pw):\n    if len(pw) < 14: return False, "too short: prefer a passphrase"\n    if pw.lower() in breached: return False, "known breached password"\n    return True, "accepted"\nfor pw in ["short1", "password123", "correct horse battery staple"]:\n    print(pw, "->", acceptable(pw))',
+            '# فحص سياسة حديث على مرشحين اصطناعيين\nbreached = {"password123", "qwerty123", "letmein2024"}\ndef acceptable(pw):\n    if len(pw) < 14: return False, "too short: prefer a passphrase"\n    if pw.lower() in breached: return False, "known breached password"\n    return True, "accepted"\nfor pw in ["short1", "password123", "correct horse battery staple"]:\n    print(pw, "->", acceptable(pw))',
           explanation: {
             ar: "طول وقوائم مسربة أساس سياسة حديثة قابلة للاختبار.",
             en: "Length and breached lists ground a testable modern policy.",
@@ -215,7 +215,7 @@ export const ethicalUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# MFA recovery-path review checklist (test account only)\ncat > mfa-review.txt <<'EOF'\n[ ] second factor enrolled on test account\n[ ] backup codes generated and stored safely (offline)\n[ ] lost-device path as strong as original door\n[ ] new-device login alert reaches account owner\n[ ] recovery does not bypass MFA via weak email-only link\nEOF\ncat mfa-review.txt",
+            "# قائمة مراجعة مسار استعادة MFA (حساب اختبار فقط)\ncat > mfa-review.txt <<'EOF'\n[ ] second factor enrolled on test account\n[ ] backup codes generated and stored safely (offline)\n[ ] lost-device path as strong as original door\n[ ] new-device login alert reaches account owner\n[ ] recovery does not bypass MFA via weak email-only link\nEOF\ncat mfa-review.txt",
           explanation: {
             ar: "مراجعة مسارات الاستعادة تحمي قيمة العامل الثاني.",
             en: "Reviewing recovery paths protects the second factor's value.",
@@ -382,7 +382,7 @@ export const ethicalUnit2Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Salt makes identical test passwords fingerprint differently\nimport hashlib, os\npw = b"synthetic-lab-passphrase"\nh = [hashlib.pbkdf2_hmac("sha256", pw, os.urandom(16), 100_000).hex()[:16]\n     for _ in range(2)]\nprint("hash A:", h[0])\nprint("hash B:", h[1])\nprint("different despite same password:", h[0] != h[1])',
+    code: '# ملح يجعل كلمات مرور اختبار متطابقة تبصم مختلفًا\nimport hashlib, os\npw = b"synthetic-lab-passphrase"\nh = [hashlib.pbkdf2_hmac("sha256", pw, os.urandom(16), 100_000).hex()[:16]\n     for _ in range(2)]\nprint("hash A:", h[0])\nprint("hash B:", h[1])\nprint("different despite same password:", h[0] != h[1])',
     quiz: [
       {
         questionAr:
@@ -540,7 +540,7 @@ export const ethicalUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            '# Inspect lab target logs for key events (adjust path to your target)\n# grep -E "login|auth|403|error" evidence/target.log | tail -20\necho "check: login success/fail, authz rejections, app errors, config changes"\necho "check: NO passwords or full session tokens anywhere in logs"',
+            '# افحص سجلات هدف مختبر لأحداث مفتاحية (كيّف مسار لهدفك)\n# grep -E "login|auth|403|error" evidence/target.log | tail -20\necho "check: login success/fail, authz rejections, app errors, config changes"\necho "check: NO passwords or full session tokens anywhere in logs"',
           explanation: {
             ar: "فحص سجلات بحثًا عن أحداث مهمة وأسرار متسربة معًا.",
             en: "Inspecting logs for important events and leaked secrets together.",
@@ -641,7 +641,7 @@ export const ethicalUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Simple detection: dense failed logins per account (synthetic log)\nfrom collections import Counter\nevents = [("user-a","fail"),("user-a","fail"),("user-b","ok"),\n          ("user-a","fail"),("user-a","fail"),("user-a","fail"),\n          ("user-a","fail"),("user-a","fail"),("user-a","fail"),\n          ("user-a","fail"),("user-a","fail"),("user-a","fail")]\nfails = Counter(u for u, r in events if r == "fail")\nfor user, count in fails.items():\n    if count >= 10:\n        print(f"ALERT: {count} failed logins for {user} -> review source, rate-limit")\nprint("rule tested on synthetic log; tune threshold to your baseline")',
+            '# كشف بسيط: دخولات فاشلة كثيفة لكل حساب (سجل اصطناعي)\nfrom collections import Counter\nevents = [("user-a","fail"),("user-a","fail"),("user-b","ok"),\n          ("user-a","fail"),("user-a","fail"),("user-a","fail"),\n          ("user-a","fail"),("user-a","fail"),("user-a","fail"),\n          ("user-a","fail"),("user-a","fail"),("user-a","fail")]\nfails = Counter(u for u, r in events if r == "fail")\nfor user, count in fails.items():\n    if count >= 10:\n        print(f"ALERT: {count} failed logins for {user} -> review source, rate-limit")\nprint("rule tested on synthetic log; tune threshold to your baseline")',
           explanation: {
             ar: "قاعدة كشف بسيطة بعتبة وإجراء تختبر على سجل وهمي.",
             en: "A simple detection rule with threshold and action tested on a synthetic log.",
@@ -678,7 +678,7 @@ export const ethicalUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Weekly alert tuning summary (synthetic numbers)\nrules = {"dense-failed-login": (14, 11), "authz-rejections": (30, 2),\n         "new-service": (1, 1)}\nfor name, (fired, acted) in rules.items():\n    rate = acted / fired if fired else 0\n    print(f"{name:22s} fired={fired:3d} acted={acted:3d} value={rate:.0%}")\nprint("tune or retire rules with low action value")',
+            '# ملخص ضبط تنبيه أسبوعي (أرقام اصطناعية)\nrules = {"dense-failed-login": (14, 11), "authz-rejections": (30, 2),\n         "new-service": (1, 1)}\nfor name, (fired, acted) in rules.items():\n    rate = acted / fired if fired else 0\n    print(f"{name:22s} fired={fired:3d} acted={acted:3d} value={rate:.0%}")\nprint("tune or retire rules with low action value")',
           explanation: {
             ar: "قياس قيمة التنبيه بإجراءه لا بعدد إطلاقه.",
             en: "Measuring alert value by actions, not firing count.",
@@ -782,7 +782,7 @@ export const ethicalUnit2Part2Lessons: CourseLesson[] = [
         },
         solution: {
           language: "python",
-          code: '# Test a rule: >=5 authz rejections per account per session\nfrom collections import Counter\nrejections = ["user-b"]*6 + ["user-a"]*1\nfor user, count in Counter(rejections).items():\n    print(user, count, "ALERT review account" if count >= 5 else "log only")',
+          code: '# اختبر قاعدة: >=5 رفض تفويض لكل حساب لكل جلسة\nfrom collections import Counter\nrejections = ["user-b"]*6 + ["user-a"]*1\nfor user, count in Counter(rejections).items():\n    print(user, count, "ALERT review account" if count >= 5 else "log only")',
           explanation: {
             ar: "قاعدة مختبرة بعتبة معللة خير من عشر قواعد مرتجلة.",
             en: "One tested rule with justified threshold beats ten improvised ones.",
@@ -842,7 +842,7 @@ export const ethicalUnit2Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Detection value: acted / fired per rule\nrules = {"failed-login-density": (12, 10), "authz-rejections": (25, 3)}\nfor name, (fired, acted) in rules.items():\n    print(name, f"value {acted/fired:.0%}", "keep" if acted/fired > 0.3 else "tune")',
+    code: '# قيمة كشف: تصرف / انطلق لكل قاعدة\nrules = {"failed-login-density": (12, 10), "authz-rejections": (25, 3)}\nfor name, (fired, acted) in rules.items():\n    print(name, f"value {acted/fired:.0%}", "keep" if acted/fired > 0.3 else "tune")',
     quiz: [
       {
         questionAr: "وجدت رموز جلسات كاملة في سجل تطبيق هدفك. الحكم والإجراء؟",
@@ -997,7 +997,7 @@ export const ethicalUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Scanner run discipline (lab target only)\ncat > scan-plan.txt <<'EOF'\nscope: 192.168.56.10 only | rate: moderate | type: safe checks\nraw report saved to evidence/ with date and scanner version\nread: services seen, findings by severity, what was NOT examined\ncompare services against manual inventory baseline\nEOF\ncat scan-plan.txt",
+            "# انضباط تشغيل ماسح (هدف مختبر فقط)\ncat > scan-plan.txt <<'EOF'\nscope: 192.168.56.10 only | rate: moderate | type: safe checks\nraw report saved to evidence/ with date and scanner version\nread: services seen, findings by severity, what was NOT examined\ncompare services against manual inventory baseline\nEOF\ncat scan-plan.txt",
           explanation: {
             ar: "خطة فحص مضبوطة تجعل التقرير قابلًا للتفسير والمقارنة.",
             en: "A disciplined scan plan making the report interpretable and comparable.",
@@ -1106,7 +1106,7 @@ export const ethicalUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Triage: CVSS vs local priority with context\nfindings = [\n ("old TLS on exposed portal", 7.5, "P1 exposed + sensitive"),\n ("critical lib on isolated lab box", 9.8, "P3 isolated, no data"),\n ("missing header on public page", 5.3, "P2 quick fix, exposed"),\n]\nfor name, cvss, local in sorted(findings, key=lambda f: f[2]):\n    print(f"{local:28s} CVSS {cvss}  {name}")',
+            '# فرز: CVSS مقابل أولوية محلية بسياق\nfindings = [\n ("old TLS on exposed portal", 7.5, "P1 exposed + sensitive"),\n ("critical lib on isolated lab box", 9.8, "P3 isolated, no data"),\n ("missing header on public page", 5.3, "P2 quick fix, exposed"),\n]\nfor name, cvss, local in sorted(findings, key=lambda f: f[2]):\n    print(f"{local:28s} CVSS {cvss}  {name}")',
           explanation: {
             ar: "أولوية محلية معللة قد تخالف ترتيب الدرجات العامة.",
             en: "Justified local priority may differ from general score order.",
@@ -1143,7 +1143,7 @@ export const ethicalUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Fix-plan tracker with closure evidence\nplan = [\n ("update TLS config", "owner: lab-admin", "due: 3d", "rescan: closed"),\n ("patch library", "owner: lab-admin", "due: 14d", "rescan: pending"),\n ("add security header", "owner: lab-admin", "due: 7d", "rescan: closed"),\n]\nfor item in plan:\n    print(" | ".join(item))\nclosed = sum(1 for i in plan if i[3].endswith("closed"))\nprint(f"closure rate: {closed}/{len(plan)}")',
+            '# متتبع خطة إصلاح بدليل إغلاق\nplan = [\n ("update TLS config", "owner: lab-admin", "due: 3d", "rescan: closed"),\n ("patch library", "owner: lab-admin", "due: 14d", "rescan: pending"),\n ("add security header", "owner: lab-admin", "due: 7d", "rescan: closed"),\n]\nfor item in plan:\n    print(" | ".join(item))\nclosed = sum(1 for i in plan if i[3].endswith("closed"))\nprint(f"closure rate: {closed}/{len(plan)}")',
           explanation: {
             ar: "خطة بمالك ومهلة ودليل إغلاق تحول التقرير إلى عمل.",
             en: "A plan with owner, deadline, and closure evidence turns report into work.",
@@ -1310,7 +1310,7 @@ export const ethicalUnit2Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Local priority can outrank raw CVSS order\nitems = [("isolated critical", 9.8, 3), ("exposed medium", 5.3, 1), ("exposed high", 7.5, 2)]\nfor name, cvss, priority in sorted(items, key=lambda x: x[2]):\n    print(f"P{priority} CVSS {cvss} {name}")',
+    code: '# أولوية محلية تستطيع تجاوز ترتيب CVSS خام\nitems = [("isolated critical", 9.8, 3), ("exposed medium", 5.3, 1), ("exposed high", 7.5, 2)]\nfor name, cvss, priority in sorted(items, key=lambda x: x[2]):\n    print(f"P{priority} CVSS {cvss} {name}")',
     quiz: [
       {
         questionAr: "تقرير فاحص نظيف تمامًا على تطبيقك. الاستنتاج الصحيح؟",
