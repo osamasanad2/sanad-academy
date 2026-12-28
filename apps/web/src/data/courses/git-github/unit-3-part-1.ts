@@ -2061,7 +2061,8 @@ console.log(checkout({ id: "u-42", group: "public" }));
             en: "A flag with owner and removal date, internal enablement then stable-bucketed percentage, and instant closure on a bug without a new deploy: separating deployment from release in practice.",
           },
           expectedOutput:
-            "Internal users see the new flow; public users split stably by percentage; setting percent to 0 rolls back instantly.",
+            `new retry flow (flag on)
+stable checkout flow (flag off)`,
         },
         callout: {
           kind: "warning",

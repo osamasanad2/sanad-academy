@@ -72,7 +72,9 @@ export const cybersecurityUnit2Part2Lessons: CourseLesson[] = [
             ar: "المستغل المكشوف يسبق الرقم الأعلى المعزول.",
             en: "Exploited-exposed outranks the higher isolated score.",
           },
-          expectedOutput: "CVE-C VPN gateway CVSS 8.1 exploited",
+          expectedOutput: `CVE-C VPN gateway CVSS 8.1 exploited
+CVE-A web server CVSS 7.5 exploited
+CVE-B internal tool CVSS 9.8 `,
         },
         table: {
           title: {
@@ -616,7 +618,9 @@ export const cybersecurityUnit2Part2Lessons: CourseLesson[] = [
             en: "A sharing audit exposing disguised publication.",
           },
           expectedOutput:
-            "salaries.xlsx -> anyone with link | CRITICAL: restrict now",
+            `salaries.xlsx -> anyone with link | CRITICAL: restrict now
+logo.png -> public | ok
+contract.pdf -> named: legal@ | ok, expires 30d`,
         },
         callout: {
           kind: "security",
@@ -1075,7 +1079,10 @@ export const cybersecurityUnit2Part2Lessons: CourseLesson[] = [
             en: "Every alert with action and owner, or no alert.",
           },
           expectedOutput:
-            "mass file encryption -> isolate endpoint immediately",
+            `new admin created -> page on-call now
+mail forwarding rule -> investigate account today
+mass file encryption -> isolate endpoint immediately
+single failed login -> log only, no page`,
         },
         callout: {
           kind: "tip",

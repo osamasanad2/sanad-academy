@@ -170,7 +170,9 @@ export const cybersecurityUnit3Part2Lessons: CourseLesson[] = [
             ar: "نتائج بأدلة رقمية وإجراء محدد.",
             en: "Findings with numeric evidence and specific action.",
           },
-          expectedOutput: "MFA coverage | 18/20 critical -> fix 2 this week",
+          expectedOutput: `MFA coverage | 18/20 critical -> fix 2 this week
+backup age | 1 day -> restore tested 4m
+public sensitive shares | 1 found -> restrict today`,
         },
         callout: {
           kind: "tip",
@@ -207,7 +209,10 @@ export const cybersecurityUnit3Part2Lessons: CourseLesson[] = [
             ar: "أثر على جهد يرتب انتصارات سريعة أولًا.",
             en: "Impact over effort orders quick wins first.",
           },
-          expectedOutput: "enforce MFA impact/effort 5.0",
+          expectedOutput: `enforce MFA impact/effort 5.0
+revoke departed accounts impact/effort 5.0
+replace old router impact/effort 2.0
+segment IoT impact/effort 1.3`,
         },
         callout: {
           kind: "note",
@@ -454,11 +459,11 @@ export const cybersecurityUnit3Part2Lessons: CourseLesson[] = [
   },
   {
     slug: "cybersecurity-capstone-secure-org",
-    titleAr: "المشروع الختامي: تأمين منظمة صغيرة وخطة استجابة بروبرك 100 نقطة",
+    titleAr: "المشروع الختامي: تأمين منظمة صغيرة وخطة استجابة بسلّم التقييم 100 نقطة",
     titleEn:
       "Capstone: securing a small organization and response plan with a 100-point rubric",
     summaryAr:
-      "مشروع ختامي يجمع الكورس كله: منظمة صغيرة حقيقية النمط أو افتراضية موثقة تؤمّنها من جرد ومخاطر وهوية وشبكة ونقاط نهاية وبيانات ونسخ وكشف واستجابة وحوكمة، مع تمرين طاولة وتقرير تنفيذي. روبرك 100 نقطة يقيم عملك كمهندس أمن مبتدئ يفكر بمنظومة لا بأدوات متناثرة.",
+      "مشروع ختامي يجمع الكورس كله: منظمة صغيرة حقيقية النمط أو افتراضية موثقة تؤمّنها من جرد ومخاطر وهوية وشبكة ونقاط نهاية وبيانات ونسخ وكشف واستجابة وحوكمة، مع تمرين طاولة وتقرير تنفيذي. سلّم التقييم 100 نقطة يقيم عملك كمهندس أمن مبتدئ يفكر بمنظومة لا بأدوات متناثرة.",
     summaryEn:
       "A capstone combining the whole course: a realistic small organization, real-pattern or documented fictional, secured across inventory, risk, identity, network, endpoints, data, backup, detection, response, and governance, with a tabletop exercise and executive report. A 100-point rubric grades your work as a beginner security engineer thinking in systems, not scattered tools.",
     duration: "180 دقيقة",
@@ -478,7 +483,7 @@ export const cybersecurityUnit3Part2Lessons: CourseLesson[] = [
       "ربط كل ضابط بخطر وأصل ومالك وموعد وقياس.",
       "تنفيذ تقييم وبلاي بوك وتمرين طاولة وتقرير تنفيذي.",
       "تقديم ميزانية أولويات واقعية بانتصارات سريعة ومشاريع مجدولة.",
-      "تقييم ذاتي بروبرك 100 نقطة وخطة تحسين تالية.",
+      "تقييم ذاتي بسلّم التقييم 100 نقطة وخطة تحسين تالية.",
     ],
     objectivesEn: [
       "Build an integrated small-organization security plan with proportionate layers.",
@@ -490,8 +495,8 @@ export const cybersecurityUnit3Part2Lessons: CourseLesson[] = [
     explanationAr: [
       "سيناريو مشروعك: شركة 15 موظفًا، بريد سحابي وملفات مشتركة وموقع وخادم داخلي وWi-Fi وعمل هجين وبيانات عملاء ودفع عبر مزود. مهمتك خطة 90 يومًا: جرد أصول وسجل مخاطر، هوية MFA/passkeys وأقل امتياز، شبكة مجزأة وراوتر محصن، نقاط نهاية محدثة وEDR/حماية وتشفير، بيانات مصنفة ونسخ 3-2-1 مختبر، كشف تنبيهات حاسمة، بلاي بوك فدية وبريد، سياسات قصيرة، وتدريب تصيد.",
       "ميزانية واقعية بمراحل: أسبوع أول انتصارات مجانية/رخيصة (MFA، إلغاء مغادرين، تقييد مشاركات، تحديثات، نسخ معزول)، شهر أول مشاريع متوسطة (تجزئة، مدير كلمات فريق، DNS مفلتر، تدريب)، ربع أول نضج (EDR مدار، مراجعات صلاحيات، تمرين طاولة، سجل مخاطر شهري). كل بند خطر يخفضه وكلفة وجهد ومالك وقياس نجاح؛ إدارة تمول قصة خطر وعودة لا قائمة أدوات.",
-      "روبرك 100 نقطة: جرد ومخاطر 15، هوية وصلاحيات 15، شبكة ونقاط نهاية 15، بيانات ونسخ وخصوصية 15، كشف واستجابة وتمرين طاولة 15، حوكمة وسياسات وموردون 10، تقرير تنفيذي وميزانية أولويات 10، توثيق وأخلاقيات ونطاق 5. درجة صادقة بفجوات معلنة وخطة تحسين أفضل من كمال مزيف؛ مهندس أمن يوثق ما لا يعرفه أيضًا.",
-      "تسليم مشروعك ملف منظم: ملخص تنفيذي صفحة، جرد وسجل مخاطر، خطة 90 يومًا بجدول، بلاي بوك واحد على الأقل، نتائج تمرين طاولة، روبرك ذاتي، وقائمة قرارات تحتاج إدارة. قدمه كأن إدارة ستقرر تمويلًا غدًا: خطر أعمال واضح، أولويات مبررة، وقياسات تثبت تقدمًا بعد 90 يومًا.",
+      "سلّم التقييم 100 نقطة: جرد ومخاطر 15، هوية وصلاحيات 15، شبكة ونقاط نهاية 15، بيانات ونسخ وخصوصية 15، كشف واستجابة وتمرين طاولة 15، حوكمة وسياسات وموردون 10، تقرير تنفيذي وميزانية أولويات 10، توثيق وأخلاقيات ونطاق 5. درجة صادقة بفجوات معلنة وخطة تحسين أفضل من كمال مزيف؛ مهندس أمن يوثق ما لا يعرفه أيضًا.",
+      "تسليم مشروعك ملف منظم: ملخص تنفيذي صفحة، جرد وسجل مخاطر، خطة 90 يومًا بجدول، بلاي بوك واحد على الأقل، نتائج تمرين طاولة، سلّم التقييم ذاتي، وقائمة قرارات تحتاج إدارة. قدمه كأن إدارة ستقرر تمويلًا غدًا: خطر أعمال واضح، أولويات مبررة، وقياسات تثبت تقدمًا بعد 90 يومًا.",
     ],
     explanationEn: [
       "Your project scenario: a 15-employee company, cloud email, shared files, website, internal server, Wi-Fi, hybrid work, customer data, payments via provider. Your task is a 90-day plan: asset inventory and risk register, MFA/passkey identity and least privilege, segmented network and hardened router, updated endpoints with EDR/protection and encryption, classified data and tested 3-2-1 backup, decisive detection alerts, ransomware/mailbox playbooks, short policies, and phishing training.",
@@ -524,11 +529,13 @@ export const cybersecurityUnit3Part2Lessons: CourseLesson[] = [
             en: "Phased plan: quick wins, then maturity.",
           },
           expectedOutput:
-            "days 1-7 -> MFA, revoke departed, restrict shares, isolated backup",
+            `days 1-7 -> MFA, revoke departed, restrict shares, isolated backup
+days 8-30 -> password manager, segmentation, DNS filter, training
+days 31-90 -> managed EDR, playbook, tabletop, risk reviews`,
         },
         table: {
           title: {
-            ar: "روبرك المشروع الختامي 100 نقطة",
+            ar: "سلّم التقييم المشروع الختامي 100 نقطة",
             en: "Capstone rubric, 100 points",
           },
           headers: {
@@ -592,7 +599,7 @@ export const cybersecurityUnit3Part2Lessons: CourseLesson[] = [
       },
       {
         title: {
-          ar: "روبرك 100 نقطة بتقييم صادق",
+          ar: "سلّم التقييم 100 نقطة بتقييم صادق",
           en: "100-point rubric with honest assessment",
         },
         paragraphs: {
@@ -610,10 +617,18 @@ export const cybersecurityUnit3Part2Lessons: CourseLesson[] = [
           snippet:
             'rubric = {"inventory/risk":15,"identity":15,"network/endpoints":15,\n "data/backup":15,"detect/respond":15,"governance":10,\n "report/budget":10,"docs/ethics":5}\nprint("total", sum(rubric.values()))\nfor k,v in rubric.items(): print(k,v)',
           explanation: {
-            ar: "روبرك مجموعها 100 بمحاور متوازنة.",
+            ar: "سلّم التقييم مجموعها 100 بمحاور متوازنة.",
             en: "Rubric totaling 100 across balanced axes.",
           },
-          expectedOutput: "total 100",
+          expectedOutput: `total 100
+inventory/risk 15
+identity 15
+network/endpoints 15
+data/backup 15
+detect/respond 15
+governance 10
+report/budget 10
+docs/ethics 5`,
         },
         callout: {
           kind: "note",
@@ -708,7 +723,7 @@ export const cybersecurityUnit3Part2Lessons: CourseLesson[] = [
           en: "Exercise: complete capstone project file",
         },
         prompt: {
-          ar: "ابنِ ملف مشروعك: ملخص تنفيذي وجرد وسجل مخاطر وخطة 90 يومًا وبلاي بوك وتمرين طاولة وروبرك ذاتي.",
+          ar: "ابنِ ملف مشروعك: ملخص تنفيذي وجرد وسجل مخاطر وخطة 90 يومًا وبلاي بوك وتمرين طاولة وسلّم التقييم ذاتي.",
           en: "Build your project file: executive summary, inventory, risk register, 90-day plan, playbook, tabletop, self-rubric.",
         },
         requirements: {
@@ -767,7 +782,7 @@ export const cybersecurityUnit3Part2Lessons: CourseLesson[] = [
     takeawaysAr: [
       "مشروع ختامي منظومة طبقات متناسبة لا أدوات متناثرة.",
       "خطة 90 يومًا بانتصارات سريعة ثم مشاريع نضج مجدولة.",
-      "روبرك 100 نقطة بدليل وفجوات معلنة وخطة تحسين.",
+      "سلّم التقييم 100 نقطة بدليل وفجوات معلنة وخطة تحسين.",
       "عرض تنفيذي بخطر أعمال وقياسات وقرارات مطلوبة.",
       "أخلاقيات ونطاق وبيانات وهمية حدود مشروع صارمة.",
     ],
@@ -789,7 +804,7 @@ export const cybersecurityUnit3Part2Lessons: CourseLesson[] = [
       {
         term: "Rubric",
         definition: {
-          ar: "روبرك تقييم بمحاور ونقاط وأدلة.",
+          ar: "سلّم التقييم تقييم بمحاور ونقاط وأدلة.",
           en: "Assessment rubric with axes, points, evidence.",
         },
       },
@@ -860,14 +875,14 @@ export const cybersecurityUnit3Part2Lessons: CourseLesson[] = [
         explanationEn: "High-impact low-effort quick wins first.",
       },
       {
-        questionAr: "روبرك ذاتي 100/100 بلا أدلة ولا فجوات. تقييم مهني؟",
+        questionAr: "سلّم التقييم ذاتي 100/100 بلا أدلة ولا فجوات. تقييم مهني؟",
         questionEn:
           "Self-rubric 100/100 without evidence or gaps. Professional assessment?",
         optionsAr: [
           "كمال يستحق احتفالًا",
           "درجة منخفضة ظالمة",
           "كمال مزيف؛ دليل وفجوات معلنة وخطة تحسين نضج حقيقي",
-          "لا حاجة روبرك أصلًا",
+          "لا حاجة سلّم التقييم أصلًا",
         ],
         optionsEn: [
           "Perfection to celebrate",
@@ -974,7 +989,10 @@ export const cybersecurityUnit3Part2Lessons: CourseLesson[] = [
             ar: "أدوار بمهام يومية تختار بينها بوعي.",
             en: "Roles by daily tasks to choose consciously.",
           },
-          expectedOutput: "SOC analyst -> alerts, triage, escalation, shifts",
+          expectedOutput: `SOC analyst -> alerts, triage, escalation, shifts
+security engineer -> controls, automation, architecture
+GRC analyst -> risk, policy, audit, compliance
+ethical tester -> authorized scope, reports, retest`,
         },
         table: {
           title: {
@@ -1100,7 +1118,11 @@ export const cybersecurityUnit3Part2Lessons: CourseLesson[] = [
             ar: "إجابة سيناريو بمنهج احتواء وتحقيق واتصال.",
             en: "Scenario answer by containment/investigation/communication method.",
           },
-          expectedOutput: "contain: password/sessions/MFA",
+          expectedOutput: `contain: password/sessions/MFA
+analyze: rules/logs/sent mail
+report: security + affected contacts
+recover: clean + monitor
+learn: controls + training`,
         },
         callout: {
           kind: "note",

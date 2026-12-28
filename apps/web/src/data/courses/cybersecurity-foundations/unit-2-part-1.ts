@@ -664,7 +664,11 @@ export const cybersecurityUnit2Part1Lessons: CourseLesson[] = [
             ar: "خطة فقد جهاز مكتوبة قبل الحاجة.",
             en: "A written lost-device plan before need.",
           },
-          expectedOutput: "1 remote lock/wipe via find-my-device",
+          expectedOutput: `1 remote lock/wipe via find-my-device
+2 change email+bank passwords (clean device)
+3 revoke sessions
+4 notify carrier/bank/police as needed
+5 restore backup to new device`,
         },
         callout: {
           kind: "note",

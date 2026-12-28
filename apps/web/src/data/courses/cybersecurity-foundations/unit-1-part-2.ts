@@ -72,7 +72,9 @@ export const cybersecurityUnit1Part2Lessons: CourseLesson[] = [
             ar: "الطول والعشوائية يهزمان حيل الرموز القصيرة.",
             en: "Length and randomness beat short symbol tricks.",
           },
-          expectedOutput: "16 chars lower     ~75 bits of entropy",
+          expectedOutput: `8 chars mixed      ~49 bits of entropy
+16 chars lower     ~75 bits of entropy
+5-word passphrase  ~65 bits of entropy`,
         },
         table: {
           title: {
@@ -169,7 +171,9 @@ export const cybersecurityUnit1Part2Lessons: CourseLesson[] = [
             ar: "درّج حساباتك ورقِّ الأضعف للأهم أولًا.",
             en: "Grade your accounts and upgrade the weakest critical ones first.",
           },
-          expectedOutput: "old forum -> sms grade 1 upgrade!",
+          expectedOutput: `email -> passkey/hardware grade 4 
+bank -> totp app grade 2 upgrade!
+old forum -> sms grade 1 upgrade!`,
         },
         callout: {
           kind: "warning",
@@ -529,7 +533,8 @@ export const cybersecurityUnit1Part2Lessons: CourseLesson[] = [
             ar: "بصمة تتغير كليًا بتغير حرف واحد.",
             en: "A fingerprint changes entirely with one character.",
           },
-          expectedOutput: "a3f5... (64 hex chars)",
+          expectedOutput: `ec42627de50230addf820ba5d75a493aa54ff9eb142e17ead0defb3beb1ee122
+663d64c8b704dacdc04ca17204c0dce8c63ce26abc4848823495aa5868d827af`,
         },
         table: {
           title: {
@@ -990,7 +995,10 @@ export const cybersecurityUnit1Part2Lessons: CourseLesson[] = [
             en: "A domain matches letter by letter or it does not; no middle ground.",
           },
           expectedOutput:
-            "mybank.com.evil.net DIFFERENT - verify via official app",
+            `mybank.com MATCH
+mybank-secure.com DIFFERENT - verify via official app
+mybank.com.evil.net DIFFERENT - verify via official app
+rnybank.com DIFFERENT - verify via official app`,
         },
         table: {
           title: {
@@ -1125,7 +1133,11 @@ export const cybersecurityUnit1Part2Lessons: CourseLesson[] = [
             ar: "سرعة الإبلاغ والاحتواء تصنع الفرق.",
             en: "Reporting and containment speed make the difference.",
           },
-          expectedOutput: "1 disconnect if malware suspected",
+          expectedOutput: `1 disconnect if malware suspected
+2 change password from clean device
+3 revoke sessions
+4 enable/verify MFA
+5 report to security/bank immediately`,
         },
         callout: {
           kind: "note",

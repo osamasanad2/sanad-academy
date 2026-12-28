@@ -73,7 +73,10 @@ export const cybersecurityUnit1Part1Lessons: CourseLesson[] = [
             en: "A simple risk score orders where the first security dollar goes.",
           },
           expectedOutput:
-            "email accounts       risk=16\ncustomer database    risk=15",
+            `email accounts       risk=16
+customer database    risk=15
+public website       risk= 9
+office printer       risk= 2`,
         },
         table: {
           title: {
@@ -208,7 +211,8 @@ export const cybersecurityUnit1Part1Lessons: CourseLesson[] = [
             en: "A simple audit surfaces dangerous accounts in your list.",
           },
           expectedOutput:
-            "old-shared -> admin: justify or remove; no MFA: enable now",
+            `daily-user -> ok
+old-shared -> admin: justify or remove; no MFA: enable now`,
         },
         callout: {
           kind: "warning",
@@ -619,7 +623,11 @@ export const cybersecurityUnit1Part1Lessons: CourseLesson[] = [
             en: "Every attack stage has a known defensive breaker.",
           },
           expectedOutput:
-            "phishing entry         -> break with: filtering + training + MFA",
+            `recon                  -> break with: limit public info
+phishing entry         -> break with: filtering + training + MFA
+privilege escalation   -> break with: least privilege + patching
+lateral movement       -> break with: segmentation
+ransomware impact      -> break with: isolated tested backup`,
         },
         callout: {
           kind: "tip",
@@ -1075,7 +1083,7 @@ export const cybersecurityUnit1Part1Lessons: CourseLesson[] = [
             ar: "عمر أحدث نسخة رقم يجب أن تعرفه دائمًا.",
             en: "Age of the newest backup is a number you should always know.",
           },
-          expectedOutput: "newest backup age: 0.8 days",
+          expectedOutput: `no backup folder: create one today`,
         },
         callout: {
           kind: "tip",

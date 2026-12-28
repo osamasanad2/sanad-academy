@@ -914,14 +914,12 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options)
           snippet: `// BAD: N+1 — one query for courses, then one per course for lessons,
 // plus full tracked entities pulled into memory.
 var bad = await db.Courses.ToListAsync(ct);
+
 foreach (var course in bad)
 {
     var lessonCount = await db.Lessons.CountAsync(l => l.CourseId == course.Id, ct);
     Console.WriteLine($"{course.Title}: {lessonCount}");
 }
-
-// GOOD: one projected, untracked, paged query — SQL does the work.
-public record CourseListItem(int Id, string Title, int LessonCount);
 
 var page = await db.Courses
     .AsNoTracking()
@@ -934,8 +932,13 @@ var page = await db.Courses
 
 // GOOD write path: tracked entity, one atomic save per operation.
 var courseToRename = await db.Courses.FirstAsync(c => c.Id == id, ct);
+
 courseToRename.Title = "C# and .NET, production edition";
-await db.SaveChangesAsync(ct);   // change tracking computes the UPDATE`,
+
+await db.SaveChangesAsync(ct);
+
+// GOOD: one projected, untracked, paged query — SQL does the work.
+public record CourseListItem(int Id, string Title, int LessonCount);`,
           explanation: {
             ar: "الأول `N+1` بكيانات متتبعة كاملة، والثاني إسقاط خفيف غير متتبع مرقّم على الخادم باستعلام واحد، والكتابة كيان متتبع بحفظ ذري واحد.",
             en: "The first is N+1 with full tracked entities; the second a light untracked projection paged on the server in one query; the write a tracked entity with one atomic save.",
@@ -1281,16 +1284,12 @@ public sealed class LibraryService(LibraryDbContext db)
           code: `// SICK: 1 query for courses + 1 COUNT per course = N+1 queries.
 // With 500 courses the log shows 501 SQL statements for one page.
 var courses = await db.Courses.ToListAsync(ct);
+
 foreach (var course in courses)
 {
     var count = await db.Lessons.CountAsync(l => l.CourseId == course.Id, ct);
     Console.WriteLine($"{course.Title}: {count} lessons");
 }
-
-// CURED: one projected, untracked, paged query.
-// The log shows exactly 1 SELECT with a COUNT subquery,
-// whether the table holds 5 courses or 500,000.
-public record CourseSummary(int Id, string Title, int LessonCount);
 
 var summaries = await db.Courses
     .AsNoTracking()
@@ -1300,7 +1299,12 @@ var summaries = await db.Courses
     .ToListAsync(ct);
 
 foreach (var s in summaries)
-    Console.WriteLine($"{s.Title}: {s.LessonCount} lessons");`,
+    Console.WriteLine($"{s.Title}: {s.LessonCount} lessons");
+
+// CURED: one projected, untracked, paged query.
+// The log shows exactly 1 SELECT with a COUNT subquery,
+// whether the table holds 5 courses or 500,000.
+public record CourseSummary(int Id, string Title, int LessonCount);`,
           explanation: {
             ar: "العلاج نقل العدّ إلى `SQL` نفسه داخل إسقاط واحد، فثبت عدد الاستعلامات عند واحد مهما نمت البيانات، وهو الإثبات بالقياس لا بالإحساس.",
             en: "The cure moved counting into SQL itself inside one projection, fixing the query count at one however data grows—proof by measurement, not feeling.",
