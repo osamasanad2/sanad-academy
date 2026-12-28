@@ -28,6 +28,7 @@ import { vueUnit3Lessons } from "@/data/courses/vue/unit-3-production-capstone";
 import { nextjsUnit1Lessons } from "@/data/courses/nextjs/unit-1-app-router";
 import { nextjsUnit2Lessons } from "@/data/courses/nextjs/unit-2-fullstack-patterns";
 import { nextjsUnit3Lessons } from "@/data/courses/nextjs/unit-3-production-capstone";
+import { nextjsUnit4Lessons } from "@/data/courses/nextjs/unit-4-advanced-caching-production";
 import { nodejsUnit1Lessons } from "@/data/courses/nodejs/unit-1-runtime-core";
 import { nodejsUnit2Lessons } from "@/data/courses/nodejs/unit-2-apis-data-security";
 import { nodejsUnit3Lessons } from "@/data/courses/nodejs/unit-3-production-capstone";
@@ -521,6 +522,7 @@ export const courseCatalog: Course[] = [
       "التدويل i18n وParallel Routes وSSG/ISR وقواعد البيانات",
       "الأداء وCSP والأمن والاختبار والمراقبة",
       "Monorepo وDocker وGitHub Pages والمشروع الختامي",
+      "متقدم: طبقات التخزين المؤقت الأربع وCache Components في Next.js 16 وتعديلات إنتاج مرنة",
     ],
     roadmapEn: [
       "App Router architecture and Server/Client Components",
@@ -530,11 +532,13 @@ export const courseCatalog: Course[] = [
       "i18n/RTL, parallel routes, SSG/ISR, and databases",
       "Performance, CSP security, testing, and observability",
       "Monorepo, Docker/GitHub Pages deployment, and capstone",
+      "Advanced: the four caching layers, Next.js 16 Cache Components, and resilient production mutations",
     ],
     lessons: [
       ...nextjsUnit1Lessons,
       ...nextjsUnit2Lessons,
       ...nextjsUnit3Lessons,
+      ...nextjsUnit4Lessons,
     ],
   },
   {

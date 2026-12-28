@@ -34,6 +34,7 @@ import { vueUnit3Lessons } from "@/data/courses/vue/unit-3-production-capstone";
 import { nextjsUnit1Lessons } from "@/data/courses/nextjs/unit-1-app-router";
 import { nextjsUnit2Lessons } from "@/data/courses/nextjs/unit-2-fullstack-patterns";
 import { nextjsUnit3Lessons } from "@/data/courses/nextjs/unit-3-production-capstone";
+import { nextjsUnit4Lessons } from "@/data/courses/nextjs/unit-4-advanced-caching-production";
 import { nodejsUnit1Lessons } from "@/data/courses/nodejs/unit-1-runtime-core";
 import { nodejsUnit2Lessons } from "@/data/courses/nodejs/unit-2-apis-data-security";
 import { nodejsUnit3Lessons } from "@/data/courses/nodejs/unit-3-production-capstone";
@@ -646,6 +647,17 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Core Web Vitals, CSP/CSRF/SSRF hardening, Vitest/Playwright, instrumentation, pnpm monorepo, Docker/Pages, and capstone.",
       lessonSlugs: nextjsUnit3Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-4",
+      order: 4,
+      titleAr: "متقدم: طبقات التخزين المؤقت وCache Components وتعديلات الإنتاج",
+      titleEn: "Advanced: Caching Layers, Cache Components & Production Mutations",
+      descriptionAr:
+        "طبقات التخزين المؤقت الأربع (`Router Cache` و`Full Route Cache` و`staleTimes`)، ومكوّنات التخزين المؤقت في Next.js 16 (`'use cache'` و`cacheLife` و`updateTag`)، وواجهة متفائلة وتحديد معدل وعدم تكرار و`after()`. بوابة اجتياز 60%.",
+      descriptionEn:
+        "The four caching layers (Router Cache, Full Route Cache, staleTimes), Next.js 16 Cache Components ('use cache', cacheLife, updateTag), and optimistic UI, rate limiting, idempotency, and after(). 60% pass gate.",
+      lessonSlugs: nextjsUnit4Lessons.map((l) => l.slug),
     },
   ],
   nodejs: [
