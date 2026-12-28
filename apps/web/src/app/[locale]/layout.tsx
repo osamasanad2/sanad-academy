@@ -7,6 +7,7 @@ import { notFound } from "next/navigation";
 import Script from "next/script";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
+import { AiAssistant } from "@/components/assistant/ai-assistant";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
@@ -109,6 +110,7 @@ export default async function LocaleLayout({
             {children}
           </main>
           <Footer />
+          <AiAssistant />
         </NextIntlClientProvider>
       </body>
     </html>

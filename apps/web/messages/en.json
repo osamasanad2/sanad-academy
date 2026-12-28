@@ -399,5 +399,26 @@
     "nextLesson": "Next lesson",
     "startFirst": "Start with the intro",
     "allMini": "All intensive programs"
+  },
+  "Assistant": {
+    "launcher": "Sanad Assistant",
+    "open": "Open the Sanad AI assistant",
+    "close": "Close assistant",
+    "title": "Sanad AI Assistant",
+    "subtitle": "Answers from the platform's own lessons",
+    "greeting": "Welcome to Sanad Academy. Ask me about any lesson, request course suggestions for your goal and level, or ask for a code example — I answer from the platform's content with lesson links.",
+    "placeholder": "Ask about a lesson, a course, or a code example…",
+    "send": "Send",
+    "clear": "Clear",
+    "thinking": "Assistant is searching the lessons",
+    "copy": "Copy code",
+    "copied": "Copied",
+    "loadError": "Could not load the lesson index.",
+    "retry": "Retry",
+    "privacyNote": "Search runs in your browser over the platform's content; your questions are not sent to any server.",
+    "suggestion1": "Suggest a path to learn web development from scratch",
+    "suggestion2": "Explain loops in Python",
+    "suggestion3": "I want to learn cybersecurity, where do I start?",
+    "suggestion4": "A code example of functions in JavaScript"
   }
 }
