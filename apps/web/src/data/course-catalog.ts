@@ -13,6 +13,7 @@ import { reactUnit3Lessons } from "@/data/courses/react/unit-3-architecture-caps
 import { pythonUnit1Lessons } from "@/data/courses/python/unit-1-foundations";
 import { pythonUnit2Lessons } from "@/data/courses/python/unit-2-oop-stdlib";
 import { pythonUnit3Lessons } from "@/data/courses/python/unit-3-advanced-capstone";
+import { pythonUnit4Lessons } from "@/data/courses/python/unit-4-ai-bridge";
 import { angularUnit1Lessons } from "@/data/courses/angular/unit-1-foundations";
 import { angularUnit2Lessons } from "@/data/courses/angular/unit-2-di-forms-http";
 import { angularUnit3Lessons } from "@/data/courses/angular/unit-3-architecture-capstone";
@@ -337,25 +338,28 @@ export const courseCatalog: Course[] = [
     titleAr: "Python للمبتدئين",
     titleEn: "Python fundamentals",
     descriptionAr:
-      "مسار جامعي شامل في Python 3.12+ من الأساسيات وهياكل البيانات وOOP والمولّدات إلى `typing` و`pytest` و`asyncio` و`sqlite3` والأمن والمشروع الختامي.",
+      "مسار جامعي شامل في Python 3.12+ من الأساسيات وهياكل البيانات وOOP والمولّدات إلى `typing` و`pytest` و`asyncio` و`sqlite3` والأمن، ثم وحدة جسر إلى الذكاء الاصطناعي: نصوص بعمق وتصحيح أخطاء واختبار وحدات وتوازٍ عملي وبيئة `Jupyter` والحزم العلمية — منهجية تأسيس برمجي كاملة لمسار الذكاء الاصطناعي (24 درسًا).",
     descriptionEn:
-      "Complete Python 3.12+ textbook track: foundations, data structures, OOP, generators, modern typing, `pytest`, `asyncio`, `sqlite3`, security, and capstone.",
+      "Complete Python 3.12+ textbook track: foundations, data structures, OOP, generators, modern typing, `pytest`, `asyncio`, `sqlite3`, and security, then an AI-bridge unit — strings in depth, debugging, unit testing, practical parallelism, and the `Jupyter`/scientific-stack environment: the full programming foundation for the AI track (24 lessons).",
     levelAr: "مبتدئ إلى متقدم",
     levelEn: "Beginner to advanced",
     roadmapAr: [
       "نموذج التنفيذ والأنواع والتحكم بالتدفّق والدوال وهياكل البيانات",
       "البرمجة الكائنية والوحدات والملفات والاستثناءات والمولّدات والمزخرفات",
       "`typing` الحديث و`pytest` و`asyncio` و`sqlite3` والأمن والأداء والمشروع الختامي",
+      "جسر الذكاء الاصطناعي: نصوص ومعالجة بيانات نصية، تصحيح أخطاء و`unittest`، توازٍ عملي وبيئة `Jupyter` والحزم العلمية",
     ],
     roadmapEn: [
       "Execution model, types, control flow, functions, and data structures",
       "OOP, modules, files, exceptions, generators, and decorators",
       "Modern typing, `pytest`, `asyncio`, `sqlite3`, security, performance, and capstone",
+      "AI bridge: strings and text processing, debugging and `unittest`, practical parallelism, and the `Jupyter`/scientific-stack environment",
     ],
     lessons: [
       ...pythonUnit1Lessons,
       ...pythonUnit2Lessons,
       ...pythonUnit3Lessons,
+      ...pythonUnit4Lessons,
     ],
   },
   {

@@ -19,6 +19,7 @@ import { reactUnit3Lessons } from "@/data/courses/react/unit-3-architecture-caps
 import { pythonUnit1Lessons } from "@/data/courses/python/unit-1-foundations";
 import { pythonUnit2Lessons } from "@/data/courses/python/unit-2-oop-stdlib";
 import { pythonUnit3Lessons } from "@/data/courses/python/unit-3-advanced-capstone";
+import { pythonUnit4Lessons } from "@/data/courses/python/unit-4-ai-bridge";
 import { angularUnit1Lessons } from "@/data/courses/angular/unit-1-foundations";
 import { angularUnit2Lessons } from "@/data/courses/angular/unit-2-di-forms-http";
 import { angularUnit3Lessons } from "@/data/courses/angular/unit-3-architecture-capstone";
@@ -432,6 +433,17 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Modern typing, `pytest`, `asyncio`, `sqlite3`/security, profiling, APIs, and capstone.",
       lessonSlugs: pythonUnit3Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-4",
+      order: 4,
+      titleAr: "جسر Python إلى الذكاء الاصطناعي",
+      titleEn: "Python Bridge to Artificial Intelligence",
+      descriptionAr:
+        "النصوص بعمق ومعالجة البيانات النصية، تصحيح الأخطاء واختبار الوحدات، التوازي العملي وبيئة `Jupyter` والحزم العلمية — بوابة اجتياز 60%.",
+      descriptionEn:
+        "Strings in depth and text processing, debugging and unit testing, practical parallelism, and the `Jupyter`/scientific-stack environment — 60% pass gate.",
+      lessonSlugs: pythonUnit4Lessons.map((l) => l.slug),
     },
   ],
   angular: [
