@@ -89,6 +89,7 @@ import { ccnaUnit6Lessons } from "@/data/courses/ccna/unit-6-automation-capstone
 import { sqlUnit1Lessons } from "@/data/courses/sql/unit-1-querying-foundations";
 import { sqlUnit2Lessons } from "@/data/courses/sql/unit-2-advanced-querying";
 import { sqlUnit3Lessons } from "@/data/courses/sql/unit-3-design-operations";
+import { sqlUnit4Lessons } from "@/data/courses/sql/unit-4-analytical-sql";
 import { webSecurityUnit1Lessons } from "@/data/courses/web-security/unit-1-foundations-injection";
 import { webSecurityUnit2Lessons } from "@/data/courses/web-security/unit-2-identity-browser-server";
 import { webSecurityUnit3Lessons } from "@/data/courses/web-security/unit-3-secure-sdlc-capstone";
@@ -1249,6 +1250,7 @@ export const courseCatalog: Course[] = [
       "DDL قيود ومفاتيح وDML وUPSERT بأمان",
       "تطبيع وفهارس EXPLAIN ومعاملات ACID",
       "مشروع متجر إنتاجي وأمن حقن وشهادة إتمام",
+      "SQL تحليلي متقدم: مؤشرات KPI وأفواج Cohort وقمع Funnel وإطارات نوافذ",
     ],
     roadmapEn: [
       "Relational model, keys, and an SQLite store database",
@@ -1259,8 +1261,14 @@ export const courseCatalog: Course[] = [
       "DDL constraints and keys, safe DML and UPSERT",
       "Normalization, EXPLAIN indexes, ACID transactions",
       "Production store capstone, injection security, certificate",
+      "Advanced analytical SQL: KPIs, cohorts, funnels, window frames",
     ],
-    lessons: [...sqlUnit1Lessons, ...sqlUnit2Lessons, ...sqlUnit3Lessons],
+    lessons: [
+      ...sqlUnit1Lessons,
+      ...sqlUnit2Lessons,
+      ...sqlUnit3Lessons,
+      ...sqlUnit4Lessons,
+    ],
   },
   {
     slug: "web-security",
