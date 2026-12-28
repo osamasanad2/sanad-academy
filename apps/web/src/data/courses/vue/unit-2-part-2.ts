@@ -82,7 +82,7 @@ function toggleStatus() {
       تبديل الحالة
     </button>
 
-    <!-- mode="out-in" prevents both paragraphs from occupying space at once -->
+    <!-- mode="out-in" يمنع الفقرتين من احتلال مساحة دفعة -->
     <Transition name="fade-slide" mode="out-in" appear>
       <p v-if="status === 'idle'" key="idle" class="banner-text">
         بانتظار حفظ التغييرات...
@@ -402,7 +402,7 @@ watch(
   },
 );
 
-// Always clean up if the parent unmounts while the modal is open
+// نظّف دائمًا إن فك الأب التركيب بينما النافذة مفتوحة
 onBeforeUnmount(() => {
   if (open) cleanupOverlay();
 });
@@ -491,12 +491,12 @@ function stopTimer() {
   timerId = null;
 }
 
-// Runs on initial mount AND every time this cached tab becomes active again
+// يعمل عند تركيب أولي وكل مرة ينشط هذا التبويب المخزّن مجددًا
 onActivated(() => {
   startTimer();
 });
 
-// Pauses background work while the component stays cached in KeepAlive
+// يوقف عمل خلفية بينما المكوّن يبقى مخزّنًا في KeepAlive
 onDeactivated(() => {
   stopTimer();
 });
@@ -1089,7 +1089,7 @@ onBeforeUnmount(() => {
           snippet: `<script setup lang="ts">
 import { ref, type Directive } from "vue";
 
-// Typed local custom directive: auto-registered as v-focus in <template>
+// توجيه مخصص محلي مكتوب النوع: مسجل تلقائيًا كـv-focus في <template>
 const vFocus: Directive<HTMLInputElement, boolean | undefined> = {
   mounted(el, binding) {
     if (binding.value === false) return;
@@ -1099,7 +1099,7 @@ const vFocus: Directive<HTMLInputElement, boolean | undefined> = {
     }
   },
   updated(el, binding) {
-    // Re-focus only when the condition transitions from false to true
+    // أعد التركيز فقط عند انتقال الشرط من false لـtrue
     if (binding.value === true && binding.oldValue === false) {
       el.focus();
       if (binding.modifiers.select) {
@@ -1111,7 +1111,7 @@ const vFocus: Directive<HTMLInputElement, boolean | undefined> = {
 
 const cleanupMap = new WeakMap<HTMLElement, () => void>();
 
-// Click-outside directive with WeakMap-managed cleanup in unmounted()
+// توجيه نقر خارجي بتنظيف يديره WeakMap في unmounted()
 const vClickOutside: Directive<HTMLElement, () => void> = {
   mounted(el, binding) {
     const handler = (event: MouseEvent) => {
@@ -1232,8 +1232,8 @@ const courseTitle = ref("Vue 3.5 Custom Directives");
           language: "typescript",
           snippet: `import { onBeforeUnmount, watchEffect, type Ref } from "vue";
 
-// Preferred over a complex directive when reactive state + explicit wiring is clearer:
-// A composable bound to a Vue 3.5 useTemplateRef() target
+// مفضّل على توجيه معقد حين حالة تفاعلية + توصيل صريح أوضح:
+// مركّبة مربوطة بهدف useTemplateRef() في Vue 3.5
 export function useAutoResizeTextarea(
   textareaRef: Readonly<Ref<HTMLTextAreaElement | null>>,
   content: Ref<string>,
@@ -1246,7 +1246,7 @@ export function useAutoResizeTextarea(
   }
 
   const stop = watchEffect(() => {
-    // Track reactive content changes explicitly
+    // تتبع تغييرات محتوى تفاعلية صراحة
     void content.value;
     resize();
   });
@@ -1431,7 +1431,7 @@ export interface HighlightBinding {
   query: string;
 }
 
-// Safe DOM-based highlight directive: NEVER uses innerHTML
+// توجيه تمييز آمن بأساس DOM: أبدًا يستخدم innerHTML
 export const vSafeHighlight: Directive<HTMLElement, HighlightBinding> = {
   mounted(el, binding) {
     renderHighlighted(el, binding.value);
@@ -1453,7 +1453,7 @@ function renderHighlighted(el: HTMLElement, { text, query }: HighlightBinding) {
     return;
   }
 
-  // Escape regex metacharacters from user input before matching
+  // اهرب محارف regex الوصفية من مدخل مستخدم قبل المطابقة
   const escaped = trimmed.replace(/[.*+?^$()|[\\]\\\\]/g, "\\\\$&");
   const pattern = new RegExp(\`(\${escaped})\`, "gi");
   const parts = text.split(pattern);
@@ -1727,14 +1727,14 @@ export function useAnalytics(): AnalyticsService {
     code: `<script setup lang="ts">
 import { ref, type Directive } from "vue";
 
-// Local custom directive for automatic focus
+// توجيه مخصص محلي لتركيز تلقائي
 const vFocus: Directive<HTMLInputElement> = {
   mounted(el) {
     el.focus();
   },
 };
 
-// Safe highlight directive built strictly with Text nodes and <mark> (no innerHTML)
+// توجيه تمييز آمن مبني صارمًا بعقد Text و<mark> (بلا innerHTML)
 const vSafeHighlight: Directive<HTMLElement, { text: string; query: string }> = {
   mounted(el, binding) {
     applyHighlight(el, binding.value.text, binding.value.query);
@@ -1946,7 +1946,7 @@ async function skipToMain() {
 }
 
 function announceStatus(message: string) {
-  // Clearing before setting ensures repeated identical messages are re-announced
+  // المسح قبل التعيين يضمن رسائل متطابقة متكررة تُعاد إذاعتها
   statusMessage.value = "";
   window.requestAnimationFrame(() => {
     statusMessage.value = message;
@@ -1974,7 +1974,7 @@ function announceStatus(message: string) {
       </button>
     </main>
 
-    <!-- Persistent live regions: always in the DOM -->
+    <!-- مناطق حية مستمرة: دائمًا في DOM -->
     <p role="status" aria-live="polite" aria-atomic="true" class="sr-only">
       {{ statusMessage }}
     </p>
@@ -2201,7 +2201,7 @@ const en = {
   },
 } as const;
 
-// TypeScript enforces that Arabic provides every key declared in English
+// TypeScript يفرض أن العربية توفر كل مفتاح معلن في الإنجليزية
 export type MessageSchema = {
   nav: { courses: string; skipToContent: string };
   course: { lessonCount: string; agreement: string; termsLabel: string };
@@ -2318,7 +2318,7 @@ function toggleLocale() {
       </i18n-t>
     </p>
 
-    <!-- Force LTR on code identifiers inside RTL prose -->
+    <!-- افرض LTR على معرّفات كود داخل نثر RTL -->
     <p class="mt-2 text-start">
       <code dir="ltr" class="inline-block rounded bg-slate-100 px-2 py-0.5">
         useI18n()

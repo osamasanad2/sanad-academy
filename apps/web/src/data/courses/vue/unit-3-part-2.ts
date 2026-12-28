@@ -65,7 +65,7 @@ export const vueUnit3Part2Lessons: CourseLesson[] = [
         },
         code: {
           language: "typescript",
-          snippet: `// Proposed directory layout and public barrel export:
+          snippet: `// تخطيط مجلدات مقترح وتصدير برميل عام:
 // src/
 // ├── app/
 // │   ├── main.ts
@@ -77,14 +77,14 @@ export const vueUnit3Part2Lessons: CourseLesson[] = [
 // │   │   ├── components/CourseCard.vue
 // │   │   ├── containers/CourseCatalogContainer.vue
 // │   │   ├── store/useCoursesStore.ts
-// │   │   └── index.ts             # ONLY public entry point for this feature
+// نقطة دخول عامة وحيدة لهذه الميزة
 // │   └── exams/
 // │       ├── api/examsService.ts
 // │       ├── components/QuestionCard.vue
 // │       └── index.ts
 // └── shared/
-//     ├── api/httpClient.ts        # generic transport; never imports features/*
-//     ├── api/openapi.gen.ts       # generated from OpenAPI specification
+//     نقل عام؛ أبدًا يستورد features/*
+//     مولّد من مواصفة OpenAPI
 //     ├── components/ErrorBoundary.vue
 //     └── i18n/messages.ts
 
@@ -328,9 +328,9 @@ const retryKey = ref(0);
 
 onErrorCaptured((error, _instance, info) => {
   hasError.value = true;
-  // Log non-sensitive diagnostics only (never log tokens, passwords, or PII)
+  // سجّل تشخيصات غير حساسة فقط (أبدًا تسجّل رموزًا أو كلمات مرور أو PII)
   console.error(\`[FeatureErrorBoundary:\${featureName}] \${info}\`, error.name);
-  return false; // Isolate failure inside this boundary
+  return false; // اعزل الفشل داخل هذا الحد
 });
 
 function retry() {
@@ -823,7 +823,7 @@ onErrorCaptured((error) => {
         },
         code: {
           language: "typescript",
-          snippet: `// package.json scripts (conceptual TypeScript/JSON reference)
+          snippet: `// سكربتات package.json (مرجع TypeScript/JSON مفاهيمي)
 export const recommendedScripts = {
   dev: "vite",
   "type-check": "vue-tsc --noEmit",
@@ -834,7 +834,7 @@ export const recommendedScripts = {
   preview: "vite preview --strictPort",
 } as const;
 
-// tsconfig.app.json key compiler options
+// خيارات مترجم مفتاحية tsconfig.app.json
 export const recommendedTsConfig = {
   compilerOptions: {
     strict: true,
@@ -956,10 +956,10 @@ export default defineConfig({
   },
   build: {
     target: "es2022",
-    sourcemap: "hidden", // Emit maps for server-side error tracking without exposing public source URLs
+    sourcemap: "hidden", // أصدر خرائط لتتبع أخطاء جانب خادم دون كشف URLs مصدر عامة
     rollupOptions: {
       output: {
-        // Explicit content hashes guarantee cache busting on every byte change
+        // تجزئات محتوى صريحة تضمن كسر ذاكرة عند كل تغير بايت
         entryFileNames: "assets/[name]-[hash].js",
         chunkFileNames: "assets/[name]-[hash].js",
         assetFileNames: "assets/[name]-[hash][extname]",
@@ -1050,7 +1050,7 @@ export default defineConfig({
         },
         code: {
           language: "typescript",
-          snippet: `// Representative CI workflow steps (modeled as typed pipeline manifest)
+          snippet: `// خطوات سير عمل CI تمثيلية (منمذجة كبيان خط مكتوب النوع)
 export interface CiStage {
   name: string;
   command: string;
@@ -1559,7 +1559,7 @@ export type Locale = "ar" | "en";
 export interface GradedAttempt {
   examSlug: string;
   scorePercent: number;
-  passingThreshold: number; // Server-authoritative (e.g. 60)
+  passingThreshold: number; // موثوق خادم (مثل 60)
   passed: boolean;
 }
 
@@ -1622,7 +1622,7 @@ declare module "vue-router" {
 export function sanitizeInternalRedirect(raw: unknown): string {
   if (typeof raw !== "string") return "/courses";
   const trimmed = raw.trim();
-  // Allow only single-leading-slash relative paths; block "//evil.com" and full URLs
+  // اسمح بمسارات نسبية بشرطة مائلة أولى واحدة فقط؛ احظر "//evil.com" وURLs كاملة
   if (!trimmed.startsWith("/") || trimmed.startsWith("//") || trimmed.includes("\\\\")) {
     return "/courses";
   }
@@ -2239,7 +2239,7 @@ const allAnswered = computed(
 );
 
 function submitToServerMock() {
-  // Demo simulation only: in production, POST selections to backend API for grading
+  // محاكاة عرض فقط: في الإنتاج، POST اختيارات لـAPI خلفية للتصحيح
   const expected: Record<string, number> = { q1: 1, q2: 0 };
   const correct = questions.filter((q) => selections.value[q.id] === expected[q.id]).length;
   const scorePercent = Math.round((correct / questions.length) * 100);

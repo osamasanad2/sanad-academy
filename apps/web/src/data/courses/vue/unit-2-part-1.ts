@@ -74,7 +74,7 @@ const routes: RouteRecordRaw[] = [
     component: HomeView,
   },
   {
-    // Dynamic segment with regex constraint: lowercase letters, digits, hyphens
+    // قطعة ديناميكية بقيد regex: حروف صغيرة وأرقام وواصلات
     path: "/courses/:slug([a-z0-9-]+)",
     name: "course-detail",
     component: () => import("@/views/CourseDetailView.vue"),
@@ -127,7 +127,7 @@ interface Props {
   slug: string;
 }
 
-// Vue 3.5+ Reactive Props Destructure populated by route \`props: true\`
+// تفكيك خصائص تفاعلي Vue 3.5+ يملؤه مسار props: true
 const { slug } = defineProps<Props>();
 const router = useRouter();
 
@@ -136,7 +136,7 @@ const courseTitle = ref("");
 watch(
   () => slug,
   (nextSlug) => {
-    // Trigger data reload whenever the route param changes on the same instance
+    // أطلق إعادة تحميل بيانات كلما تغيّر وسيط المسار على نفس النسخة
     courseTitle.value = \`Course: \${nextSlug.replace(/-/g, " ")}\`;
   },
   { immediate: true },
@@ -184,7 +184,7 @@ import type { RouteRecordRaw } from "vue-router";
 
 export const dashboardRoutes: RouteRecordRaw = {
   path: "/dashboard",
-  // Lazy-loaded layout shell containing a nested <RouterView />
+  // هيكل تخطيط محمّل كسولًا يحتوي <RouterView /> متداخلًا
   component: () => import("@/layouts/DashboardLayout.vue"),
   meta: { requiresAuth: true },
   children: [
@@ -313,7 +313,7 @@ export function sanitizeRedirectPath(rawTarget: unknown, fallback = "/dashboard"
     return fallback;
   }
   try {
-    // Verify the resolved URL stays strictly on the current origin
+    // تحقق أن URL المحلول يبقى صارمًا على الأصل الحالي
     const parsed = new URL(trimmed, "https://app.internal");
     if (parsed.origin !== "https://app.internal") return fallback;
     return \`\${parsed.pathname}\${parsed.search}\${parsed.hash}\`;
@@ -326,7 +326,7 @@ export function registerAuthGuards(router: Router): void {
   router.beforeEach(async (to) => {
     const auth = useAuthStore();
 
-    // Ensure session state is hydrated once from the backend (/api/auth/me)
+    // تأكد حالة الجلسة تُرطّب مرة من الخلفية (/api/auth/me)
     if (!auth.initialized) {
       await auth.fetchCurrentUser();
     }
@@ -577,7 +577,7 @@ async function onLoginSuccess(): Promise<void> {
       },
     ],
     playgroundMode: "readonly",
-    code: `// src/router/index.ts — Complete Vue Router 4 setup with guards & open-redirect defense
+    code: `// إعداد Vue Router 4 كامل بحراس ودفاع إعادة توجيه مفتوحة
 import { createRouter, createWebHistory, type RouteRecordRaw } from "vue-router";
 
 declare module "vue-router" {
@@ -632,9 +632,9 @@ export const router = createRouter({
   routes,
 });
 
-// Client guard improves UX only — backend APIs still enforce real authz
+// حارس عميل يحسّن التجربة فقط — APIs الخلفية ما زالت تفرض تفويضًا حقيقيًا
 router.beforeEach((to) => {
-  const isAuthenticated = false; // Read from Pinia auth store in real app
+  const isAuthenticated = false; // اقرأ من مخزن مصادقة Pinia في تطبيق حقيقي
   if (to.matched.some((record) => record.meta.requiresAuth) && !isAuthenticated) {
     return {
       name: "login",
@@ -885,13 +885,13 @@ import { useCartStore } from "@/stores/cart";
 
 const cart = useCartStore();
 
-// ✅ Preserves reactivity for state and getters
+// ✅ يحفظ التفاعلية للحالة والجالبات
 const { items, itemCount, totalCents } = storeToRefs(cart);
 
-// ✅ Actions can be destructured directly from the store
+// ✅ الإجراءات يمكن تفكيكها مباشرة من المخزن
 const { addItem, removeItem, reset } = cart;
 
-// ❌ NEVER DO THIS — breaks reactivity:
+// ❌ لا تفعل هذا أبدًا — يكسر التفاعلية:
 // const { items, itemCount } = useCartStore();
 
 function addSampleCourse(): void {
@@ -1064,7 +1064,7 @@ export const useCheckoutStore = defineStore("checkout", () => {
           snippet: `// src/stores/plugins/ui-preferences-persistence.ts
 import type { PiniaPluginContext } from "pinia";
 
-// Strict allowlist: ONLY non-sensitive UI preference stores may persist to localStorage
+// قائمة سماح صارمة: مخازن تفضيلات واجهة غير حساسة فقط قد تستمر لـlocalStorage
 const PERSISTABLE_STORE_KEYS: Record<string, readonly string[]> = {
   preferences: ["theme", "locale", "sidebarCollapsed"],
 };
@@ -1075,7 +1075,7 @@ export function uiPreferencesPersistencePlugin({ store }: PiniaPluginContext): v
 
   const storageKey = \`sanad_ui_\${store.$id}\`;
 
-  // Hydrate allowlisted keys safely on startup
+  // رطّب مفاتيح مسموحة بأمان عند البدء
   try {
     const raw = window.localStorage.getItem(storageKey);
     if (raw) {
@@ -1091,10 +1091,10 @@ export function uiPreferencesPersistencePlugin({ store }: PiniaPluginContext): v
       }
     }
   } catch {
-    // Ignore malformed JSON or storage access errors
+    // تجاهل JSON مشوّهًا أو أخطاء وصول تخزين
   }
 
-  // Persist ONLY allowlisted keys when state changes
+  // استمر بمفاتيح مسموحة فقط عند تغير الحالة
   store.$subscribe((_mutation, state) => {
     try {
       const snapshot: Record<string, unknown> = {};
@@ -1103,7 +1103,7 @@ export function uiPreferencesPersistencePlugin({ store }: PiniaPluginContext): v
       }
       window.localStorage.setItem(storageKey, JSON.stringify(snapshot));
     } catch {
-      // Ignore quota exceeded errors gracefully
+      // تجاهل أخطاء تجاوز الحصة برشاقة
     }
   });
 }`,
@@ -1559,7 +1559,7 @@ const {
 
 const model = defineModel<string>({ required: true });
 
-// Vue 3.5+ SSR-safe deterministic unique IDs
+// معرّفات فريدة حتمية آمنة SSR في Vue 3.5+
 const baseId = useId();
 const inputId = \`\${baseId}-input\`;
 const hintId = \`\${baseId}-hint\`;
@@ -1803,7 +1803,7 @@ const {
 );
 
 async function onSubmit(): Promise<void> {
-  // Guard #1: block concurrent submissions
+  // حارس #1: احظر إرسالات متزامنة
   if (isSubmitting.value) return;
   formError.value = null;
 
@@ -1893,7 +1893,7 @@ async function onSubmit(): Promise<void> {
         },
         code: {
           language: "typescript",
-          snippet: `// Focus helper to move keyboard focus to the first invalid control after validation
+          snippet: `// مساعد تركيز لنقل تركيز لوحة المفاتيح لأول عنصر تحكم غير صالح بعد التحقق
 import { nextTick } from "vue";
 
 export async function focusFirstInvalidField(formElement: HTMLFormElement | null): Promise<void> {
@@ -2216,7 +2216,7 @@ async function handleSubmit(): Promise<void> {
 
   isSubmitting.value = true;
   try {
-    // Replace with authenticated API call; backend must re-validate all fields
+    // استبدل باستدعاء API مصادَق؛ الخلفية يجب أن تعيد تحقق كل الحقول
     await new Promise((resolve) => setTimeout(resolve, 400));
     statusBanner.value = "Submitted successfully.";
   } finally {
@@ -2434,12 +2434,12 @@ export function useApiQuery<T>(
   const retryTick = ref(0);
 
   watchEffect(async () => {
-    // Track reactive URL and manual retry trigger synchronously before first await
+    // تتبع URL تفاعلي ومطلق إعادة محاولة يدوي تزامنيًا قبل أول await
     const url = toValue(urlSource);
     void retryTick.value;
 
     const controller = new AbortController();
-    // Vue 3.5+ automatic cleanup when URL changes, retry triggers, or component unmounts
+    // تنظيف تلقائي Vue 3.5+ عند تغير URL أو إطلاق إعادة أو فك مكوّن
     onWatcherCleanup(() => {
       controller.abort();
     });
@@ -2463,7 +2463,7 @@ export function useApiQuery<T>(
       data.value = options.parse(raw);
       status.value = "success";
     } catch (err) {
-      // Ignore intentional aborts caused by newer requests or unmount
+      // تجاهل إلغاءات مقصودة سببتها طلبات أحدث أو فك تركيب
       if (err instanceof DOMException && err.name === "AbortError") return;
       errorMessage.value =
         err instanceof Error ? err.message : "Unexpected error while loading data.";
@@ -2638,7 +2638,7 @@ const retryKey = ref(0);
 onErrorCaptured((err) => {
   boundaryError.value =
     err instanceof Error ? err.message : "Failed to load dashboard data.";
-  // Returning false stops the error from propagating further up the tree
+  // إرجاع false يوقف انتشار الخطأ أبعد صعود الشجرة
   return false;
 });
 
@@ -2720,7 +2720,7 @@ export async function apiRequest<T>(
     headers["Content-Type"] = "application/json";
   }
 
-  // Attach CSRF header for every mutating request when using HttpOnly cookie sessions
+  // أرفق ترويسة CSRF لكل طلب معدِّل عند استخدام جلسات كوكي HttpOnly
   if (MUTATING_METHODS.has(method)) {
     const csrfToken = readCookie("csrftoken");
     if (csrfToken) {

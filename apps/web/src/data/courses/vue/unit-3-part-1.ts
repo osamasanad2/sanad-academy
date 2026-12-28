@@ -68,12 +68,12 @@ import { defineAsyncComponent, ref } from "vue";
 import ChartSkeleton from "@/components/ChartSkeleton.vue";
 import ChartErrorFallback from "@/components/ChartErrorFallback.vue";
 
-// Loaded in a separate Vite chunk ONLY when showAnalytics becomes true
+// محمّل في قطعة Vite منفصلة فقط حين showAnalytics يصبح true
 const RevenueAnalyticsChart = defineAsyncComponent({
   loader: () => import("@/components/analytics/RevenueAnalyticsChart.vue"),
   loadingComponent: ChartSkeleton,
   errorComponent: ChartErrorFallback,
-  delay: 150, // Avoid flashing skeleton on fast connections
+  delay: 150, // تجنب وميض هيكل على اتصالات سريعة
   timeout: 8000,
   onError(error, retry, fail, attempts) {
     if (attempts <= 2 && error.message.includes("Failed to fetch")) {
@@ -130,7 +130,7 @@ interface CatalogEntry {
   readonly priceCents: number;
 }
 
-// Tracks ONLY reassignment of catalog.value — nested rows stay plain JS objects
+// يتتبع إعادة إسناد catalog.value فقط — صفوف متداخلة تبقى كائنات JS عادية
 const catalog = shallowRef<readonly CatalogEntry[]>([]);
 const query = shallowRef("");
 
@@ -138,7 +138,7 @@ async function loadCatalog(): Promise<void> {
   const response = await fetch("/api/v1/catalog?limit=2000");
   if (!response.ok) return;
   const rows: CatalogEntry[] = await response.json();
-  // Immutable replacement triggers reactive consumers exactly once
+  // استبدال ثابت يطلق مستهلكين تفاعليين مرة تمامًا
   catalog.value = Object.freeze(rows);
 }
 
@@ -285,14 +285,14 @@ const selectedId = ref<number | null>(null);
 
 <template>
   <section class="log-viewer">
-    <!-- Rendered once; Vue never re-diffs this static notice -->
+    <!-- مُصيَّر مرة؛ Vue أبدًا يعيد فرق هذا الإشعار الثابت -->
     <header v-once>
       <h2>Production Audit Stream</h2>
       <p>Click any entry to inspect its metadata.</p>
     </header>
 
     <ul role="listbox" aria-label="Audit logs">
-      <!-- Only the previously selected row and newly selected row re-render -->
+      <!-- الصف المختار سابقًا والصف المختار حديثًا فقط يعيدان التصيير -->
       <li
         v-for="row in rows"
         :key="row.id"
@@ -546,7 +546,7 @@ function createLazyTool(loader: () => Promise<Component>): Component {
   });
 }
 
-// Static allowlist: Vite splits each tool into an independent chunk safely
+// قائمة سماح ثابتة: Vite يقسم كل أداة لقطعة مستقلة بأمان
 const TOOL_COMPONENTS: Record<ToolKey, Component> = {
   chart: createLazyTool(() => import("@/components/tools/ChartTool.vue")),
   table: createLazyTool(() => import("@/components/tools/DataGridTool.vue")),
@@ -641,7 +641,7 @@ const HeavyInspectorModal = defineAsyncComponent({
   timeout: 8000,
 });
 
-// Shallow ref avoids deep Proxy overhead on large immutable snapshots
+// ref سطحي يتجنب عبء Proxy عميق على لقطات ثابتة كبيرة
 const rows = shallowRef<readonly MetricRow[]>(
   Array.from({ length: 2000 }, (_, i) => ({
     id: i + 1,
@@ -842,7 +842,7 @@ const visibleRows = computed(() => {
         },
         code: {
           language: "typescript",
-          snippet: `// src/app.ts — Per-request factory (NEVER export module-level singleton instances)
+          snippet: `// مصنع لكل طلب (أبدًا تصدّر نسخ singleton مستوى وحدة)
 import { createSSRApp } from "vue";
 import { createPinia } from "pinia";
 import { createMemoryHistory, createRouter, createWebHistory } from "vue-router";
@@ -863,7 +863,7 @@ export function createApp() {
   return { app, router, pinia };
 }
 
-// src/entry-server.ts — Invoked fresh for every incoming HTTP request
+// يُستدعى جديدًا لكل طلب HTTP وارد
 import { renderToString } from "vue/server-renderer";
 
 export async function renderRequest(url: string) {
@@ -872,7 +872,7 @@ export async function renderRequest(url: string) {
   await router.isReady();
 
   const html = await renderToString(app);
-  // Serialize ONLY non-sensitive public hydration state for this request
+  // سلسل حالة ترطيب عامة غير حساسة فقط لهذا الطلب
   const publicState = {
     catalog: pinia.state.value.catalog ?? null,
   };
@@ -918,15 +918,15 @@ export async function renderRequest(url: string) {
           snippet: `<script setup lang="ts">
 import { onMounted, ref, useId } from "vue";
 
-// Deterministic SSR-safe unique ID introduced in Vue 3.5+
+// معرّف فريد حتمي آمن SSR قُدّم في Vue 3.5+
 const emailInputId = useId();
 const helperTextId = useId();
 
-// Deterministic initial values match server HTML identically
+// قيم أولية حتمية تطابق HTML الخادم بتطابق
 const localClock = ref<string>("—");
 const viewportWidth = ref<number | null>(null);
 
-// Runs ONLY in the browser after hydration succeeds
+// يعمل في المتصفح فقط بعد نجاح الترطيب
 onMounted(() => {
   localClock.value = new Intl.DateTimeFormat("en-GB", {
     hour: "2-digit",
@@ -976,7 +976,7 @@ onMounted(() => {
         },
         code: {
           language: "vue",
-          snippet: `<!-- components/ClientOnly.vue — Portable equivalent of Nuxt's <ClientOnly> -->
+          snippet: `<!-- مكافئ محمول لـ<ClientOnly> في Nuxt -->
 <script setup lang="ts">
 import { onMounted, ref } from "vue";
 
@@ -992,7 +992,7 @@ onMounted(() => {
   <slot v-else name="fallback" />
 </template>
 
-<!-- Usage inside an SSR page (works identically in Nuxt or custom Vue SSR) -->
+<!-- استخدام داخل صفحة SSR (يعمل بتطابق في Nuxt أو Vue SSR مخصص) -->
 <!--
 <ClientOnly>
   <InteractiveMapCanvas :center="[24.7136, 46.6753]" />
@@ -1122,20 +1122,20 @@ interface CourseSummary {
 const route = useRoute();
 const slug = computed(() => String(route.params.slug));
 
-// Fetched once on SSR, serialized into payload, hydrated on client without double fetch
+// جُلب مرة على SSR، سُلسل في الحمولة، رُطّب على العميل دون جلب مزدوج
 const { data: course, pending, error } = await useFetch<CourseSummary>(
   () => \`/api/v1/courses/\${encodeURIComponent(slug.value)}\`,
   {
     key: \`course-\${slug.value}\`,
-    // Serialize only required fields into the HTML hydration payload
+    // سلسل حقول مطلوبة فقط في حمولة ترطيب HTML
     pick: ["slug", "title", "level", "publishedAtIso"],
   },
 );
 
-// SSR-safe request-scoped shared state (replaces unsafe module-level ref)
+// حالة مشتركة بنطاق طلب آمنة SSR (تستبدل ref مستوى وحدة غير آمن)
 const activeLocale = useState<"ar" | "en">("ui-locale", () => "ar");
 
-// Explicit locale + UTC timezone avoids server/client formatting mismatch
+// محلية صريحة + منطقة زمنية UTC يتجنب عدم تطابق تنسيق خادم/عميل
 const formattedDate = computed(() => {
   if (!course.value) return "";
   return new Intl.DateTimeFormat(activeLocale.value === "ar" ? "ar-SA" : "en-US", {
@@ -1299,7 +1299,7 @@ import { renderToString } from "vue/server-renderer";
 interface SessionState {
   displayName: string;
   role: "student" | "instructor";
-  internalToken: string | null; // Server-only secret — NEVER serialize to HTML
+  internalToken: string | null; // سر جانب خادم فقط — أبدًا تسلسله لـHTML
 }
 
 const useSessionStore = defineStore("session", {
@@ -1333,7 +1333,7 @@ export async function handleSsrRequest(displayName: string, internalToken: strin
 
   const html = await renderToString(app);
 
-  // Explicit allowlist: internalToken is never included in the HTML payload
+  // قائمة سماح صريحة: internalToken أبدًا مشمول في حمولة HTML
   const clientPayload = {
     session: {
       displayName: session.displayName,
@@ -1409,12 +1409,12 @@ const { serverTimestampIso } = defineProps<{
   serverTimestampIso: string;
 }>();
 
-// Deterministic across SSR and browser hydration (Vue 3.5+)
+// حتمي عبر SSR وترطيب متصفح (Vue 3.5+)
 const searchId = useId();
 const browserTimezone = ref<string>("UTC");
 const isHydrated = ref(false);
 
-// Explicit UTC formatting matches on both server and client
+// تنسيق UTC صريح يطابق على الخادم والعميل معًا
 const publishedUtc = computed(() =>
   new Intl.DateTimeFormat("en-US", {
     dateStyle: "medium",
@@ -1423,7 +1423,7 @@ const publishedUtc = computed(() =>
   }).format(new Date(serverTimestampIso)),
 );
 
-// Browser-only APIs run safely after hydration completes
+// APIs متصفح فقط تعمل بأمان بعد اكتمال الترطيب
 onMounted(() => {
   browserTimezone.value = Intl.DateTimeFormat().resolvedOptions().timeZone;
   isHydrated.value = true;
@@ -1681,7 +1681,7 @@ describe("CourseCatalogView", () => {
 
     const wrapper = mount(CourseCatalogView);
 
-    // Assert immediate loading feedback before async fetch settles
+    // أكّد تغذية تحميل فورية قبل استقرار جلب async
     expect(wrapper.get('[role="status"]').text()).toContain("Loading");
 
     await flushPromises();
@@ -1738,7 +1738,7 @@ import LessonCompleteButton from "@/components/LessonCompleteButton.vue";
 
 describe("useProgressStore (unit)", () => {
   beforeEach(() => {
-    // Fresh Pinia instance per test eliminates cross-test state leakage
+    // نسخة Pinia جديدة لكل اختبار تلغي تسرب حالة عبر الاختبارات
     setActivePinia(createPinia());
   });
 
@@ -1902,11 +1902,11 @@ describe("SafeCommentCard security & accessibility invariants", () => {
       },
     });
 
-    // Must NOT create any injected <img> element
+    // يجب ألا ينشئ أي عنصر <img> محقون
     expect(wrapper.find("img").exists()).toBe(false);
-    // Payload is rendered inertly as literal text
+    // حمولة تُصيَّر خاملة كنص حرفي
     expect(wrapper.text()).toContain("<img");
-    // Unsafe javascript: scheme is neutralized and not rendered as href
+    // مخطط javascript: غير آمن يُحيَّد ولا يُصيَّر كـhref
     const link = wrapper.find("a");
     if (link.exists()) {
       expect(link.attributes("href")).not.toMatch(/^javascript:/i);
@@ -2167,7 +2167,7 @@ describe("useCartStore", () => {
       },
     ],
     playgroundMode: "readonly",
-    code: `// Complete Vitest + Vue Test Utils reference test suite
+    code: `// حزمة اختبار مرجعية كاملة Vitest + Vue Test Utils
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createPinia, setActivePinia } from "pinia";
 import { flushPromises, mount } from "@vue/test-utils";
@@ -2411,7 +2411,7 @@ const safeWebsiteUrl = computed(() => toSafeExternalUrl(rawWebsiteUrl));
 
 <template>
   <article class="resource-card">
-    <!-- Auto-escaped by Vue: <script> or <img onerror=...> renders as inert text -->
+    <!-- مهرب تلقائيًا بـVue: <script> أو <img onerror=...> يُصيَّر نصًا خاملًا -->
     <h3>{{ title }}</h3>
     <p>{{ description }}</p>
 
@@ -2451,19 +2451,19 @@ const safeWebsiteUrl = computed(() => toSafeExternalUrl(rawWebsiteUrl));
         },
         code: {
           language: "typescript",
-          snippet: `// server/security-headers.ts — Strict CSP header builder for a Vite-built Vue 3 app
+          snippet: `// باني ترويسة CSP صارم لتطبيق Vue 3 مبني بـVite
 import crypto from "node:crypto";
 
 export function createSecurityHeaders(apiOrigin: string): {
   nonce: string;
   headers: Record<string, string>;
 } {
-  // Cryptographically random per-request nonce (NEVER hardcode or reuse across requests)
+  // nonce عشوائي تشفيريًا لكل طلب (أبدًا تثبّت أو تعيد استخدام عبر طلبات)
   const nonce = crypto.randomBytes(16).toString("base64");
 
   const cspDirectives = [
     "default-src 'self'",
-    // No 'unsafe-inline' and no 'unsafe-eval' (Vite precompiles Vue SFC templates)
+    // لا 'unsafe-inline' ولا 'unsafe-eval' (Vite يترجم قوالب Vue SFC مسبقًا)
     \`script-src 'self' 'nonce-\${nonce}'\`,
     "style-src 'self'",
     "img-src 'self' data: https:",
@@ -2579,7 +2579,7 @@ export function createSecurityHeaders(apiOrigin: string): {
         },
         code: {
           language: "typescript",
-          snippet: `// src/lib/api-client.ts — Cookie-authenticated fetch wrapper with CSRF header
+          snippet: `// غلاف fetch مصادَق بكوكي بترويسة CSRF
 const MUTATING_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
 
 function readCookie(name: string): string | null {
@@ -2602,7 +2602,7 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
     headers.set("Accept", "application/json");
   }
 
-  // Attach CSRF token header on all state-changing requests
+  // أرفق ترويسة رمز CSRF على كل طلبات تغيير حالة
   if (MUTATING_METHODS.has(method)) {
     const csrfToken = readCookie("csrftoken");
     if (csrfToken) {
@@ -2617,7 +2617,7 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
     ...init,
     method,
     headers,
-    // Sends HttpOnly session cookie automatically on same-origin requests
+    // يرسل كوكي جلسة HttpOnly تلقائيًا على طلبات نفس الأصل
     credentials: "same-origin",
   });
 
@@ -2676,7 +2676,7 @@ const statusMessage = ref<string | null>(null);
 const errorMessage = ref<string | null>(null);
 const isDeleting = ref(false);
 
-// UX hint ONLY — real permission check is enforced by the backend API
+// تلميح تجربة فقط — فحص إذن حقيقي تفرضه API الخلفية
 const canShowDeleteControl = computed(
   () => currentUser?.role === "admin" || currentUser?.role === "instructor",
 );
@@ -3035,7 +3035,7 @@ async function saveBookmark(): Promise<void> {
 
 <template>
   <section class="secure-bookmark">
-    <!-- Auto-escaped text output (never use v-html for user strings) -->
+    <!-- مخرج نص مهرب تلقائيًا (أبدًا تستخدم v-html لسلاسل مستخدم) -->
     <h2>{{ submission.title }}</h2>
     <a v-if="safeHref" :href="safeHref" target="_blank" rel="noopener noreferrer">
       Open Verified Link
