@@ -41,6 +41,66 @@ export const htmlUnit1Part1: HtmlLesson[] = [
       ],
     },
     sections: [
+        {
+          "title": {
+            "ar": "من الصفر بلا خلفية 1: ما HTML وما الموقع أصلًا؟",
+            "en": "From zero 1: what HTML and a website are"
+          },
+          "body": {
+            "ar": "بداية مطلقة بلا خلفية.",
+            "en": "Absolute-zero start."
+          },
+          "paragraphs": {
+            "ar": [
+              "الموقع صفحة أو صفحات يفتحها المتصفح (Browser) مثل Chrome. HTML لغة توصيف تبني هيكل الصفحة: عنوان وفقرة وصورة ورابط، مثل هيكل البيت قبل الدهان. CSS هي الدهان والديكور، وJavaScript هي الكهرباء والحركة. هذا الكورس من الصفر بلا أي خلفية، وكل مصطلح يُشرح عند أول ظهوره."
+            ],
+            "en": [
+              "A website is pages a browser opens. HTML builds the structure like a house frame, CSS is paint and decor, JavaScript is electricity and movement. This course assumes no background."
+            ]
+          }
+        },
+        {
+          "title": {
+            "ar": "من الصفر بلا خلفية 2: تجهيز المحرر وأول صفحة Hello World",
+            "en": "From zero 2: editor setup and first Hello World page"
+          },
+          "body": {
+            "ar": "أول صفحة بيدك.",
+            "en": "Your first page by hand."
+          },
+          "paragraphs": {
+            "ar": [
+              "ثبّت VS Code من code.visualstudio.com، وأنشئ مجلدًا وملفًا اسمه index.html، واكتب الكود التالي واحفظ ثم افتح الملف في المتصفح بنقرة مزدوجة. شرح سطرًا سطرًا: DOCTYPE يخبر المتصفح أن هذا HTML حديث، html جذر الصفحة، head معلومات غير ظاهرة، title عنوان التبويب، body كل ما يراه الزائر، h1 أكبر عنوان."
+            ],
+            "en": [
+              "Install VS Code, create index.html, write this code, save, and open it in your browser."
+            ]
+          },
+          "code": "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <title>صفحتي الأولى</title>\n</head>\n<body>\n  <h1>Hello, World!</h1>\n  <p>هذه أول صفحة أكتبها بنفسي.</p>\n</body>\n</html>",
+          "expectedOutput": "Hello, World! (عنوان كبير)\nهذه أول صفحة أكتبها بنفسي.",
+          "codeExplanation": {
+            "ar": "إذا رأيت العنوان والفقرة في المتصفح فقد نجحت؛ غيّر النص واحفظ وحدّث الصفحة لترى الفرق.",
+            "en": "Seeing the heading and paragraph means success; change the text, save, and refresh."
+          }
+        },
+        {
+          "title": {
+            "ar": "من الصفر بلا خلفية 3: خريطة الترتيب حتى المتقدم",
+            "en": "From zero 3: the order through to advanced"
+          },
+          "body": {
+            "ar": "الترتيب المنطقي.",
+            "en": "Logical order."
+          },
+          "paragraphs": {
+            "ar": [
+              "الترتيب: عناصر النص والروابط والصور، ثم القوائم والجداول والنماذج، ثم هياكل البيانات في الصفحة ومعالجة الأخطاء وتصحيحها، ثم الإتاحة والأداء والموضوعات المتقدمة. بعد HTML انتقل إلى CSS ثم JavaScript من الصفر أيضًا."
+            ],
+            "en": [
+              "Text, links, images, then lists, tables, forms, then error handling, accessibility, performance, and advanced topics. Then CSS, then JavaScript, also from zero."
+            ]
+          }
+        },
       {
         "title": {
           "ar": "أساسيات مبكرة: class وid والكتلة مقابل السطر",
