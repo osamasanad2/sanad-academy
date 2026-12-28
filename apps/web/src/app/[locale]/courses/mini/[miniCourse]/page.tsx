@@ -3,6 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/ui/container";
 import { getMiniCourse, miniCourses } from "@/data/mini-courses";
+import { BilingualTitle } from "@/components/course/bilingual-title";
 
 type MiniCoursePageProps = {
   params: Promise<{ miniCourse: string }>;
@@ -40,7 +41,11 @@ export default async function MiniCoursePage({ params }: MiniCoursePageProps) {
             </span>
           </div>
           <h1 className="mt-4 text-4xl font-black text-foreground sm:text-5xl">
-            {ar ? course.titleAr : course.titleEn}
+            <BilingualTitle
+              locale={locale}
+              titleAr={course.titleAr}
+              titleEn={course.titleEn}
+            />
           </h1>
           <p className="mt-5 max-w-3xl text-lg leading-9 text-foreground-subtle">
             {ar ? course.descriptionAr : course.descriptionEn}
@@ -67,7 +72,11 @@ export default async function MiniCoursePage({ params }: MiniCoursePageProps) {
                 </span>
                 <span>
                   <span className="block text-lg font-black text-foreground">
-                    {ar ? lesson.titleAr : lesson.titleEn}
+                    <BilingualTitle
+                      locale={locale}
+                      titleAr={lesson.titleAr}
+                      titleEn={lesson.titleEn}
+                    />
                   </span>
                   <span className="mt-1 block text-sm leading-7 text-muted">
                     {ar ? lesson.summaryAr : lesson.summaryEn}

@@ -18,6 +18,10 @@ import {
 import { getCourseModules, getModuleForLesson } from "@/data/course-modules";
 import { LessonInteractiveVisual } from "@/components/course/lesson-interactive";
 import { getLessonInteractive } from "@/data/lesson-interactives";
+import {
+  BilingualTitle,
+  formatBilingualTitle,
+} from "@/components/course/bilingual-title";
 
 type CourseLessonProps = {
   params: Promise<{ course: string; lesson: string }>;
@@ -44,7 +48,7 @@ export default async function CourseLessonPage({ params }: CourseLessonProps) {
   const tMod = await getTranslations("CourseModules");
   const lessonLinks = course.lessons.map((item) => ({
     slug: item.slug,
-    title: ar ? item.titleAr : item.titleEn,
+    title: formatBilingualTitle(item.titleAr, item.titleEn, locale),
   }));
   const linkBySlug = new Map(lessonLinks.map((item) => [item.slug, item]));
   const modules = getCourseModules(course.slug);
@@ -59,7 +63,7 @@ export default async function CourseLessonPage({ params }: CourseLessonProps) {
   const units = modules.map((mod) => ({
     id: mod.id,
     order: mod.order,
-    title: ar ? mod.titleAr : mod.titleEn,
+    title: formatBilingualTitle(mod.titleAr, mod.titleEn, locale),
     lessons: mod.lessonSlugs
       .map((slug) => linkBySlug.get(slug))
       .filter((item): item is { slug: string; title: string } => Boolean(item)),
@@ -109,13 +113,17 @@ export default async function CourseLessonPage({ params }: CourseLessonProps) {
         <LessonSidebar
           activeSections={(lesson.sections ?? []).map((sec, idx) => ({
             id: `section-${idx + 1}`,
-            title: ar ? sec.title.ar : sec.title.en,
+            title: formatBilingualTitle(sec.title.ar, sec.title.en, locale),
           }))}
           activeSlug={lessonSlug}
           closeLabel={t("closeSidebar")}
           courseCode={course.code}
           courseSlug={course.slug}
-          courseTitle={ar ? course.titleAr : course.titleEn}
+          courseTitle={formatBilingualTitle(
+            course.titleAr,
+            course.titleEn,
+            locale,
+          )}
           lessons={lessonLinks}
           locale={locale}
           modules={modules}
@@ -137,7 +145,11 @@ export default async function CourseLessonPage({ params }: CourseLessonProps) {
                   {currentModuleInfo?.lessonOrderInModule ?? lessonIndex + 1}
                 </p>
                 <h1 className="mt-2 text-3xl font-black text-foreground sm:text-5xl">
-                  {ar ? lesson.titleAr : lesson.titleEn}
+                  <BilingualTitle
+                    locale={locale}
+                    titleAr={lesson.titleAr}
+                    titleEn={lesson.titleEn}
+                  />
                 </h1>
                 <p className="mt-5 text-lg leading-9 text-foreground-subtle">
                   <RichText text={ar ? lesson.summaryAr : lesson.summaryEn} />
@@ -147,7 +159,11 @@ export default async function CourseLessonPage({ params }: CourseLessonProps) {
               {videoId ? (
                 <LessonVideo
                   heading={t("videoTitle")}
-                  title={ar ? lesson.titleAr : lesson.titleEn}
+                  title={formatBilingualTitle(
+                    lesson.titleAr,
+                    lesson.titleEn,
+                    locale,
+                  )}
                   videoId={videoId}
                   watchLabel={t("watchOnYoutube")}
                 />
@@ -261,7 +277,11 @@ export default async function CourseLessonPage({ params }: CourseLessonProps) {
                       {t("previousLesson")}
                     </span>
                     <span className="mt-1 block font-black text-foreground">
-                      {ar ? previousLesson.titleAr : previousLesson.titleEn}
+                      <BilingualTitle
+                        locale={locale}
+                        titleAr={previousLesson.titleAr}
+                        titleEn={previousLesson.titleEn}
+                      />
                     </span>
                   </Link>
                 ) : (
@@ -288,7 +308,11 @@ export default async function CourseLessonPage({ params }: CourseLessonProps) {
                       {t("nextLesson")}
                     </span>
                     <span className="mt-1 block font-black text-foreground">
-                      {ar ? nextLesson.titleAr : nextLesson.titleEn}
+                      <BilingualTitle
+                        locale={locale}
+                        titleAr={nextLesson.titleAr}
+                        titleEn={nextLesson.titleEn}
+                      />
                     </span>
                   </Link>
                 ) : null}

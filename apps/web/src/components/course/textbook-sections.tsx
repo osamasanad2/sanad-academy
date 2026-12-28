@@ -9,6 +9,7 @@ import type {
 } from "@/data/course-types";
 import { RichText } from "@/components/course/rich-text";
 import { CopyCodeButton } from "@/components/course/copy-code-button";
+import { BilingualTitle } from "@/components/course/bilingual-title";
 
 type TextbookContentProps = {
   locale: string;
@@ -44,7 +45,11 @@ function ReferenceTable({ table, ar }: { table: LessonTable; ar: boolean }) {
       <div className="overflow-x-auto">
         <table className="w-full border-collapse text-start text-sm">
           <caption className="border-b border-border bg-surface-soft px-4 py-3 text-start text-sm font-black text-foreground">
-            {ar ? table.title.ar : table.title.en}
+            <BilingualTitle
+              locale={ar ? "ar" : "en"}
+              titleAr={table.title.ar}
+              titleEn={table.title.en}
+            />
           </caption>
           <thead>
             <tr className="border-b border-border bg-surface">
@@ -105,7 +110,11 @@ function CalloutBox({
           {kindLabel}
         </span>
         <h3 className="text-sm font-black text-foreground">
-          {ar ? callout.title.ar : callout.title.en}
+          <BilingualTitle
+            locale={ar ? "ar" : "en"}
+            titleAr={callout.title.ar}
+            titleEn={callout.title.en}
+          />
         </h3>
       </div>
       <p className="mt-2 text-sm leading-8 text-foreground-subtle">
@@ -223,7 +232,11 @@ export async function TextbookSections({
                     {String(sectionIndex + 1).padStart(2, "0")}
                   </span>
                   <h2 className="text-xl font-black text-foreground sm:text-2xl">
-                    {ar ? section.title.ar : section.title.en}
+                    <BilingualTitle
+                      locale={locale}
+                      titleAr={section.title.ar}
+                      titleEn={section.title.en}
+                    />
                   </h2>
                 </div>
 
@@ -358,7 +371,12 @@ export async function TextbookPracticeAndSummary({
                   key={`${index}-${exercise.title.en}`}
                 >
                   <h3 className="text-base font-black text-foreground">
-                    {index + 1}. {ar ? exercise.title.ar : exercise.title.en}
+                    {index + 1}.{" "}
+                    <BilingualTitle
+                      locale={locale}
+                      titleAr={exercise.title.ar}
+                      titleEn={exercise.title.en}
+                    />
                   </h3>
                   <p className="mt-2 text-sm leading-8 text-foreground-subtle">
                     <RichText
