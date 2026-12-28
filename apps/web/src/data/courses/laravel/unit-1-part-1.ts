@@ -8,20 +8,20 @@ export const laravelUnit1Part1Lessons: CourseLesson[] = [
     titleEn:
       "The Laravel 11/12 mental model: a full-stack framework, slim structure, and Artisan",
     summaryAr:
-      "مدخل كورس `Laravel` في المسار الموجّه وموضعه صريح: كورس جديد في مجال تطوير الويب والتطبيقات بعد كورس `PHP`، ومتطلبه السابق `PHP 8.3+` الحديثة. `Laravel` إطار ويب كامل (`Full-Stack`) يجمع التوجيه والقوالب و`ORM` والمصادقة والطوابير والاختبار في منظومة واحدة متماسكة، بفلسفة «بطاريات مضمنة» وتجربة مطوّر ممتازة. منذ `Laravel 11` صارت بنية التطبيق نحيفة: ملف `bootstrap/app.php` واحد يهيّئ التوجيه والوسطاء والاستثناءات، وملفات إعداد أقل افتراضيًا. نبني هنا الخريطة: دورة حياة الطلب، بنية المجلدات، أدوات `Herd`/`Sail`/`Artisan`، ومقارنة صادقة مع `Symfony` و`Django`.",
+      "مدخل كورس `Laravel` في مجال تطوير الويب والتطبيقات، ومتطلبه السابق `PHP 8.3+` الحديثة. `Laravel` إطار ويب كامل (`Full-Stack`) يجمع التوجيه والقوالب و`ORM` والمصادقة والطوابير والاختبار في منظومة واحدة متماسكة، بفلسفة «بطاريات مضمنة» وتجربة مطوّر ممتازة. منذ `Laravel 11` صارت بنية التطبيق نحيفة: ملف `bootstrap/app.php` واحد يهيّئ التوجيه والوسطاء والاستثناءات، وملفات إعداد أقل افتراضيًا. نبني هنا الخريطة: دورة حياة الطلب، بنية المجلدات، أدوات `Herd`/`Sail`/`Artisan`، ومقارنة صادقة مع `Symfony` و`Django`.",
     summaryEn:
-      "The entry to the Laravel course in the guided path, placement explicit: a new course in the web and application development domain after the PHP course, with modern PHP 8.3+ as its prerequisite. Laravel is a full-stack web framework gathering routing, templating, an ORM, authentication, queues, and testing into one coherent ecosystem, with a batteries-included philosophy and excellent developer experience. Since Laravel 11 the application structure is slim: one bootstrap/app.php configures routing, middleware, and exceptions, with fewer config files by default. Here we build the map: the request lifecycle, folder structure, Herd/Sail/Artisan tooling, and an honest comparison with Symfony and Django.",
+      "The entry to the Laravel course in the web and application development domain, with modern PHP 8.3+ as its prerequisite. Laravel is a full-stack web framework gathering routing, templating, an ORM, authentication, queues, and testing into one coherent ecosystem, with a batteries-included philosophy and excellent developer experience. Since Laravel 11 the application structure is slim: one bootstrap/app.php configures routing, middleware, and exceptions, with fewer config files by default. Here we build the map: the request lifecycle, folder structure, Herd/Sail/Artisan tooling, and an honest comparison with Symfony and Django.",
     duration: "70 دقيقة",
     source: "https://laravel.com/docs/11.x",
     prerequisitesAr: [
       "متطلب سابق صريح: كورس `PHP` — أنواع صارمة وكائنات و`Composer` و`PDO` وفكرة `MVC`.",
       "أساسيات `HTML` وطلب واستجابة `HTTP` وطرفية مريحة.",
-      "موضع الكورس: مجال الويب والتطبيقات بعد `PHP`؛ لا خبرة `Laravel` مفترضة.",
+      "مجال الويب والتطبيقات، بمتطلب `PHP` السابق؛ لا خبرة `Laravel` مفترضة.",
     ],
     prerequisitesEn: [
       "Explicit prerequisite: the PHP course—strict types, OOP, Composer, PDO, and the MVC idea.",
       "HTML basics, the HTTP request/response idea, and terminal comfort.",
-      "Course placement: the web domain after PHP; no Laravel experience assumed.",
+      "The web domain, building on the PHP prerequisite; no Laravel experience assumed.",
     ],
     objectivesAr: [
       "شرح ما يقدمه `Laravel` كإطار كامل ومتى تختاره مقابل `Symfony` أو `Django` أو `PHP` خام.",

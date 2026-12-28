@@ -921,9 +921,9 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       titleEn:
         "Foundations: Mental Model, Routing, Blade, Eloquent, Validation & Blog",
       descriptionAr:
-        "نموذج Laravel 11/12 وبنية نحيفة وArtisan بعد PHP، توجيه ومتحكمات موارد وربط نماذج، قوالب Blade ومكونات وVite، هجرات وEloquent وعلاقات وتحميل مسبق بلا N+1، تحقق وطلبات نموذج عربية، ومشروع مدونة CRUD كاملة.",
+        "نموذج Laravel 11/12 وبنية نحيفة وArtisan انطلاقًا من PHP، توجيه ومتحكمات موارد وربط نماذج، قوالب Blade ومكونات وVite، هجرات وEloquent وعلاقات وتحميل مسبق بلا N+1، تحقق وطلبات نموذج عربية، ومشروع مدونة CRUD كاملة.",
       descriptionEn:
-        "The Laravel 11/12 model, slim structure, and Artisan after PHP, routing, resource controllers and model binding, Blade templates, components and Vite, migrations, Eloquent, relations and eager loading without N+1, Arabic validation and form requests, and a complete CRUD blog project.",
+        "The Laravel 11/12 model, slim structure, and Artisan building on PHP, routing, resource controllers and model binding, Blade templates, components and Vite, migrations, Eloquent, relations and eager loading without N+1, Arabic validation and form requests, and a complete CRUD blog project.",
       lessonSlugs: laravelUnit1Lessons.map((l) => l.slug),
     },
     {
