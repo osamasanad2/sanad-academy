@@ -913,6 +913,44 @@ export const ethicalUnit4Part1Lessons: CourseLesson[] = [
           },
         },
       },
+
+      {
+        title: {
+          ar: "قراءة المخرجات حرفيًا: سيناريو سهل لنطاق تملكه وهدف مختبرك",
+          en: "Reading literal output: an easy scenario for a domain you own and your lab target",
+        },
+        paragraphs: {
+          ar: [
+            "ابدأ صغيرًا: نطاق تدريبي تملكه (example-lab.test هنا اسم وهمي للشرح) وهدف ويب واحد على شبكة مضيف فقط. (1) dig +short يعيد قيم السجلات فقط بلا زخرفة، فتقرأ العنوان وخادم البريد وسجلات TXT كما هي. (2) غياب سجل مثل SPF داخل TXT ملاحظة دفاعية تتحقق منها، لا ثغرة مؤكدة وحدها. (3) curl -sI يجلب الترويسات فقط من هدف مختبرك، فترى رمز الحالة والخادم وأعلام الكوكي وترويسات الأمان الحاضرة والغائبة. كل سطر يتحول في دفترك إلى: ملاحظة، مصدر وتاريخ، فرضية، خطوة تحقق آمنة داخل النطاق، وإجراء تقليص سطح — وبلا أي بيانات أفراد أو حسابات حقيقية.",
+            "المخرجات أدناه نموذج مختبر حرفي الشكل؛ أرقامك وإصداراتك ستختلف، والمهارة هي قراءة كل سطر لا حفظ النموذج. إن ظهر اسم أو عنوان لا تعرفه ولا يملكه نطاقك المكتوب، توقف ولا تتبعه: الاستطلاع المصرح ينتهي عند حدود التصريح، واكتشاف أصل جديد يرفع طلب توسيع نطاق مكتوبًا لا يمنحك إذنًا تلقائيًا.",
+          ],
+          en: [
+            "Start small: a training domain you own (example-lab.test is a fictional name here) and one web target on a host-only network. (1) dig +short returns record values only, so you read the address, mail server, and TXT records as they are. (2) A missing record such as SPF inside TXT is a defensive observation to verify, not a confirmed flaw by itself. (3) curl -sI fetches headers only from your lab target, showing status code, server, cookie flags, and present or absent security headers. Every line becomes in your notebook: observation, source and date, hypothesis, a safe in-scope verification step, and a surface-reduction action — with no personal data or real accounts.",
+            "The output below is a literal-shaped lab sample; your numbers and versions will differ, and the skill is reading every line, not memorizing the sample. If a name or address appears that you do not recognize and your written scope does not own, stop and do not follow it: authorized reconnaissance ends at the authorization boundary, and discovering a new asset raises a written scope-expansion request, never an automatic permission.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet:
+            '$ dig +short example-lab.test A\n192.0.2.10\n$ dig +short example-lab.test MX\n10 mail.example-lab.test.\n$ dig +short example-lab.test TXT\n"v=spf1 -all"\n$ curl -sI http://192.168.56.20:3000/ | head -n 8\nHTTP/1.1 200 OK\nX-Powered-By: Express\nContent-Type: text/html; charset=utf-8\nSet-Cookie: session=LABONLY; Path=/; HttpOnly\n# Read: no Content-Security-Policy, no X-Content-Type-Options,\n# cookie lacks Secure/SameSite -> hypotheses, verify in scope',
+          explanation: {
+            ar: "(1) سجلات DNS كما تظهر فعلًا لنطاق تملكه. (2) ترويسات هدف مختبرك فقط. (3) الغائب من الترويسات فرضية تحقق لا حكم نهائي.",
+            en: "(1) DNS records as they actually appear for a domain you own. (2) Headers of your lab target only. (3) Absent headers are a verification hypothesis, not a final verdict.",
+          },
+          expectedOutput: "HTTP/1.1 200 OK",
+        },
+        callout: {
+          kind: "security",
+          title: {
+            ar: "أمن: OSINT بلا أفراد",
+            en: "Security: OSINT without people",
+          },
+          body: {
+            ar: "لا تجمع أسماء موظفين أو عناوين شخصية أو صورًا أو حسابات اجتماعية باسم الاستطلاع؛ موضوعك أصول تقنية داخل تصريح مكتوب، وبيانات الأفراد خارج المنهج والتدريب معًا.",
+            en: "Never collect employee names, personal addresses, photos, or social accounts in the name of reconnaissance; your subject is technical assets under written authorization, and personal data is outside both method and training.",
+          },
+        },
+      },
     ],
     pitfalls: [
       {
@@ -1490,6 +1528,33 @@ export const ethicalUnit4Part1Lessons: CourseLesson[] = [
             ar: "جدول فحصًا دوريًا لسطحك المسموح وقارن بالسابق؛ منفذ جديد ظهر بلا قرار هو أول ما تحقق فيه.",
             en: "Schedule a periodic scan of your permitted surface and compare with the previous; a new port appearing without a decision is the first thing to investigate.",
           },
+        },
+      },
+
+      {
+        title: {
+          ar: "قراءة مخرجات Nmap حرفيًا: جهاز مختبر واحد أولًا",
+          en: "Reading literal Nmap output: one lab host first",
+        },
+        paragraphs: {
+          ar: [
+            "سيناريو سهل قبل أي نطاق واسع: هدف واحد تملكه على 192.168.56.20. اقرأ المخرجات سطرًا سطرًا: (1) سطر البدء يثبت الأداة والوقت والهدف، انسخه لدفترك كما هو. (2) Host is up مع زمن استجابة يعني أن الهدف رد، لا أنه آمن. (3) Not shown: 997 closed ports يعني أن بقية المنافذ المفحوصة مغلقة، وهو رقم يجب أن يتسق مع قائمة منافذك. (4) كل سطر PORT/STATE/SERVICE قرار: open يعني خدمة تستمع وتحتاج مالكًا ومبررًا، واسم الخدمة تخمين من رقم المنفذ حتى يثبته فحص الإصدار -sV. (5) سطر الختام يثبت عدد المضيفين والزمن، وبه تقارن فحص ما بعد الإغلاق.",
+            "حوّل كل منفذ مفتوح إلى سؤال دفاعي واحد: هل أحتاج هذه الخدمة على هذا الهدف؟ إن لا، أغلقها أو قيّدها بجدار ناري ثم أعد الفحص بالأمر نفسه واحفظ diff. منفذ مفتوح لا تعرفه في مختبرك توقف عنده وحقق: قد يكون خدمة نسيتها، وهو بالضبط ما يكشفه الجرد الدوري.",
+          ],
+          en: [
+            "An easy scenario before any wide range: one target you own at 192.168.56.20. Read the output line by line: (1) the start line proves tool, time, and target; copy it into your notebook as-is. (2) Host is up with a latency means the target answered, not that it is safe. (3) Not shown: 997 closed ports means the rest of the scanned ports are closed, a number that must reconcile with your port list. (4) Every PORT/STATE/SERVICE line is a decision: open means a listening service needing an owner and a justification, and the service name is a guess from the port number until -sV version detection proves it. (5) The closing line proves host count and elapsed time, and against it you compare the after-closure scan.",
+            "Turn every open port into one defensive question: do I need this service on this target? If not, close it or restrict it with a firewall, then rescan with the same command and save the diff. An open port you do not recognize in your own lab is a stop-and-investigate point: it may be a service you forgot, which is exactly what periodic inventory reveals.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet:
+            "$ nmap 192.168.56.20\nStarting Nmap 7.95 ( https://nmap.org ) at 2026-12-28 10:00 EET\nNmap scan report for 192.168.56.20\nHost is up (0.00042s latency).\nNot shown: 997 closed tcp ports (reset)\nPORT     STATE SERVICE\n22/tcp   open  ssh\n3000/tcp open  ppp\n8080/tcp open  http-proxy\nMAC Address: 08:00:27:AA:BB:CC (Oracle VirtualBox virtual NIC)\nNmap done: 1 IP address (1 host up) scanned in 0.42 seconds\n# 3000/8080 names are port-number guesses: prove with -sV,\n# then justify or close each open service and rescan",
+          explanation: {
+            ar: "مخرجات حرفية الشكل لهدف مختبر واحد: اقرأ البدء والحالة والمنافذ والختام، ولا تثق باسم خدمة قبل -sV.",
+            en: "Literal-shaped output for one lab target: read start, state, ports, and closing line, and trust no service name before -sV.",
+          },
+          expectedOutput: "Nmap done: 1 IP address (1 host up)",
         },
       },
     ],
@@ -2074,6 +2139,33 @@ export const ethicalUnit4Part1Lessons: CourseLesson[] = [
             ar: "لا ترسل ملف التقاط كاملًا بلا تنقية وموافقة؛ قد يحمل رموز جلسات وكلمات مرور وبيانات لا تخص المستلم.",
             en: "Never send a full capture file without sanitization and approval; it may carry session tokens, passwords, and data not belonging to the recipient.",
           },
+        },
+      },
+
+      {
+        title: {
+          ar: "قراءة مخرجات tshark حرفيًا: محادثة مختبر واحدة",
+          en: "Reading literal tshark output: one lab conversation",
+        },
+        paragraphs: {
+          ar: [
+            "ابدأ بمحادثة واحدة بين Kali وهدفك: طلب HTTP واحد ورده. في مخرجات tshark اقرأ كل سطر كحزمة: الرقم، الوقت النسبي، المصدر، الوجهة، البروتوكول، الطول، ثم ملخص الطبقة الأعلى. (1) سطر GET يثبت المسار وإصدار HTTP كما سافر فعلًا. (2) سطر 200 OK يثبت الرد وحجمه. (3) غياب أي حزمة لعنوان خارج نطاق مختبرك دليل عزل عملي تسجله. قارن بعدها بطلب HTTPS على الهدف نفسه: سترى مصافحة TLS وسجلات Application Data مشفرة بلا مسار ولا محتوى، وهذا الفرق المرئي هو درس التشفير كله.",
+            "فلتر العرض يجيب سؤالًا واحدًا في كل مرة: http.request لطلباتك، وdns لاستعلاماتك، وtcp.flags.reset==1 لإعادة التعيين. لا توسع الالتقاط لشبكة لا تملكها بحثًا عن أمثلة أغنى؛ ملف PCAP من مختبرك وحده مادة كافية، وهو دليل حساس ينقّى قبل أي مشاركة.",
+          ],
+          en: [
+            "Start with one conversation between Kali and your target: a single HTTP request and its reply. In tshark output read each line as one packet: number, relative time, source, destination, protocol, length, then the top-layer summary. (1) The GET line proves the path and HTTP version exactly as they traveled. (2) The 200 OK line proves the response and its size. (3) The absence of any packet to an address outside your lab range is practical isolation evidence to record. Then compare with an HTTPS request to the same target: you will see a TLS handshake and encrypted Application Data records with no path or content, and that visible difference is the whole encryption lesson.",
+            "A display filter answers one question at a time: http.request for your requests, dns for your queries, tcp.flags.reset==1 for resets. Never widen capture to a network you do not own hunting richer examples; a PCAP from your lab alone is material enough, and it is sensitive evidence to sanitize before any sharing.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet:
+            '$ tshark -r lab-capture.pcapng -Y http.request\n    7   1.204118 192.168.56.10 -> 192.168.56.20 HTTP 512 GET /login HTTP/1.1\n$ tshark -r lab-capture.pcapng -Y "http.response.code == 200"\n    9   1.209540 192.168.56.20 -> 192.168.56.10 HTTP 1480 HTTP/1.1 200 OK  (text/html)\n$ tshark -r lab-capture.pcapng -q -z conv,ip | head -n 6\nIPv4 Conversations\nFilter:<No Filter>\n192.168.56.10 <-> 192.168.56.20  frames:14 bytes:6,204\n# Only lab addresses appear: isolation evidence for the notebook',
+          explanation: {
+            ar: "ثلاثة أسئلة بثلاثة فلاتر على التقاط مختبرك: الطلب، الرد، والمحادثات كلها لإثبات العزل.",
+            en: "Three questions with three filters on your lab capture: request, response, and all conversations to prove isolation.",
+          },
+          expectedOutput: "GET /login HTTP/1.1",
         },
       },
     ],
