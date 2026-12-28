@@ -167,12 +167,12 @@ console.log(formatter(42.126, 1));`,
         },
         code: {
           language: "typescript",
-          snippet: `// Prefer union when output does not depend on input branch
+          snippet: `// فضّل اتحادًا حين مخرج لا يعتمد فرع مدخل
 function getLength(input: string | readonly string[]): number {
   return input.length;
 }
 
-// Use overload when output type strictly correlates with input arity/type
+// استخدم تحميلًا زائدًا حين نوع مخرج يرتبط صارمًا بعدد/نوع مدخل
 function parseTimestamp(epochMs: number): Date;
 function parseTimestamp(year: number, month: number, day: number): Date;
 function parseTimestamp(a: number, b?: number, c?: number): Date {
@@ -223,7 +223,7 @@ console.log(parseTimestamp(2026, 12, 22).toISOString().slice(0, 10));`,
 const scores = [82, 91, 74];
 const labels = mapItems(scores, (score, index) => \`#\${index + 1}:\${score >= 80 ? "PASS" : "REVIEW"}\`);
 
-// Contextual void assignability allows concise callbacks like push()
+// قابلية إسناد void سياقية تسمح ردود موجزة مثل push()
 const log: string[] = [];
 labels.forEach((entry) => log.push(entry));
 
@@ -282,7 +282,7 @@ function runGuard(check: (this: void) => boolean): boolean {
   return check();
 }
 
-// Safe: bound explicitly so runtime receiver is guaranteed
+// آمن: مربوط صراحة فمستقبل تشغيل مضمون
 console.log(session.hasRole("instructor"));
 console.log(runGuard(() => session.hasRole("student")));`,
           explanation: {
@@ -687,9 +687,9 @@ console.log(filterValid(tags, (t) => t.length > 4, "default"));`,
         code: {
           language: "typescript",
           snippet: `class AccountVault {
-  // Soft privacy: erased in JavaScript output
+  // خصوصية لينة: ممحاة في مخرج JavaScript
   private label: string;
-  // Hard privacy: enforced by the JS runtime
+  // خصوصية صلبة: مفروضة ببيئة تشغيل JS
   #balance: number;
 
   constructor(label: string, initialBalance: number) {
@@ -1354,10 +1354,10 @@ type Handler<in T> = (value: T) => void;
 type Producer<out T> = () => T;
 
 const logUser: Handler<User> = (u) => console.log("user:", u.id);
-// Contravariant: Handler<User> fits where Handler<Instructor> is expected
+// عكس تباين: Handler<User> يناسب حيث Handler<Instructor> متوقع
 const handleInstructor: Handler<Instructor> = logUser;
 const produceInstructor: Producer<Instructor> = () => ({ id: "i-1", department: "CS" });
-// Covariant: Producer<Instructor> fits where Producer<User> is expected
+// تباين مشترك: Producer<Instructor> يناسب حيث Producer<User> متوقع
 const produceUser: Producer<User> = produceInstructor;
 
 const result: ApiResult<number> = { ok: true, data: 42 };

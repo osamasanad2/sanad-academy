@@ -266,7 +266,7 @@ type Serializable =
   | readonly Serializable[]
   | { readonly [key: string]: Serializable };
 
-// Server-side record (contains sensitive field that must NOT cross the boundary)
+// سجل جانب خادم (يحتوي حقلًا حساسًا يجب لا يعبر حدًا)
 interface UserDbRecord {
   id: string;
   fullName: string;
@@ -275,7 +275,7 @@ interface UserDbRecord {
   lastLoginAt: Date;
 }
 
-// Public Client Component DTO (strictly Serializable)
+// DTO مكوّن عميل عام (قابل تسلسل صارمًا)
 interface UserBadgeProps extends Record<string, Serializable> {
   id: string;
   fullName: string;
@@ -512,7 +512,7 @@ console.log(
       },
     ],
     playgroundMode: "readonly",
-    code: `// React 19 & Next.js boundary pattern (framework-free runnable demo)
+    code: `// نمط حد React 19 وNext.js (عرض قابل تشغيل بلا إطار)
 type CourseLevel = "beginner" | "intermediate" | "advanced";
 
 interface LessonRowDb {
@@ -1155,7 +1155,7 @@ function validateRegister(body: unknown): Result<RegisterDto, string> {
 const attempt = validateRegister({
   email: "Tariq@Sanad.edu",
   displayName: "Tariq",
-  role: "admin", // ignored by explicit DTO
+  role: "admin", // متجاهل بـDTO صريح
 });
 
 console.log(attempt);`,
@@ -1314,7 +1314,7 @@ console.log(attempt);`,
         },
         code: {
           language: "typescript",
-          snippet: `// Representative shape emitted by an OpenAPI 3.1 -> TypeScript generator
+          snippet: `// شكل تمثيلي مصدر بمولّد OpenAPI 3.1 -> TypeScript
 export interface components {
   schemas: {
     LessonSummary: {
