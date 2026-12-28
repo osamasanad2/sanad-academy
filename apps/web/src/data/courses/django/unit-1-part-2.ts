@@ -59,7 +59,7 @@ export const djangoUnit1Part2Lessons: CourseLesson[] = [
             "خيارات `Meta` تضبط سلوك النموذج: `ordering` للترتيب الافتراضي (الأحدث أولًا مثلًا) مع وعي أن الترتيب الافتراضي يكلّف كل استعلام، و`verbose_name` و`verbose_name_plural` لأسماء مقروءة في الإدارة، و`constraints` و`indexes` لسلامة البيانات وأدائها. ولا تضع منطق عرض (تنسيق HTML) في النموذج؛ ضع فيه قواعد البيانات ومناهج مجال بسيطة مثل `is_free`، واترك التنسيق للقوالب والقرارات المعقدة للخدمات.",
           ],
           en: [
-            "Start a model with questions: what is the data, and what are its real constraints? A course title is bounded text, its identifier a unique slug for URLs, its summary optional long text, its price an exact decimal not below zero, its published state boolean, and its creation/update timestamps automatic via `auto_now_add` and `auto_now`. Note that `auto_now_add` sets creation time once and `auto_now` updates on every save, and both make the field non-editable in forms by default. `__str__` returns a readable representation appearing in admin, error logs, and the interactive shell; a model without `__str__` shows the opaque `Course object (3)` everywhere.",
+            "Start a model with questions: what is the data, and what are its real constraints? A course title is bounded text, its identifier a slug فريد for URLs, its summary optional long text, its price an exact decimal not below zero, its published state boolean, and its creation/update timestamps automatic via `auto_now_add` and `auto_now`. Note that `auto_now_add` sets creation time once and `auto_now` updates on every save, and both make the field non-editable in forms by default. `__str__` returns a readable representation appearing in admin, error logs, and the interactive shell; a model without `__str__` shows the opaque `Course object (3)` everywhere.",
             "`Meta` options tune model behavior: `ordering` for default sort (newest first, for example), aware that default ordering costs every query; `verbose_name` and `verbose_name_plural` for readable admin names; and `constraints` and `indexes` for data integrity and performance. Do not put presentation logic (HTML formatting) in the model; put data rules and simple domain methods such as `is_free` there, leaving formatting to templates and complex decisions to services.",
           ],
         },
@@ -103,7 +103,7 @@ class Course(models.Model):
         return self.price == 0`,
           explanation: {
             ar: "حقول بأنواع دقيقة (عشري للمال، `slug` فريد للروابط) وقيد فحص وفهرس في `Meta` وتمثيل مقروء بـ`__str__`.",
-            en: "Precisely typed fields (decimal for money, unique slug for URLs), a check constraint and index in `Meta`, and a readable `__str__`.",
+            en: "Precisely typed fields (decimal for money, slug فريد for URLs), a check constraint and index in `Meta`, and a readable `__str__`.",
           },
           expectedOutput: `$ python manage.py makemigrations courses
 Migrations for 'courses':
@@ -373,7 +373,7 @@ python manage.py makemigrations --merge`,
         },
         prompt: {
           ar: "صمّم نموذجي `Course` و`Lesson`: دورة بعنوان و`slug` فريد وسعر عشري غير سالب وحالة نشر وتوقيتين تلقائيين، ودروس مرتبطة بها بحذف متسلسل وترتيب فريد داخل الدورة، مع `__str__` و`Meta`، ثم ولّد الهجرة وراجعها وطبّقها.",
-          en: "Design `Course` and `Lesson` models: a course with title, unique slug, non-negative decimal price, published state, and automatic timestamps, and lessons related with cascade deletion and unique ordering within the course, with `__str__` and `Meta`, then generate, review, and apply the migration.",
+          en: "Design `Course` and `Lesson` models: a course with title, slug فريد, non-negative decimal price, published state, and automatic timestamps, and lessons related with cascade deletion and unique ordering within the course, with `__str__` and `Meta`, then generate, review, and apply the migration.",
         },
         requirements: {
           ar: [
@@ -382,7 +382,7 @@ python manage.py makemigrations --merge`,
             "هجرة مولّدة ومراجعة ومطبّقة وحالة `showmigrations` نظيفة.",
           ],
           en: [
-            "`DecimalField` for price with a non-negative check constraint and unique slug.",
+            "`DecimalField` for price with a non-negative check constraint and slug فريد.",
             "`ForeignKey` with `CASCADE`, `related_name`, and a unique constraint on (course, position).",
             "A generated, reviewed, applied migration with clean `showmigrations` state.",
           ],
@@ -467,7 +467,7 @@ class Lesson(models.Model):
         },
         solution: {
           language: "python",
-          code: `# courses/models.py (continued)
+          code: `# courses/models.py (تابع)
 from django.conf import settings
 from django.db import models
 
@@ -567,7 +567,7 @@ class Course:
     def __init__(self, title: str, slug: str, price: Decimal):
         if price < 0:  # CheckConstraint: course_price_non_negative
             raise IntegrityError("price must be >= 0")
-        if slug in Course._slugs:  # unique slug
+        if slug in Course._slugs:  # slug فريد
             raise IntegrityError(f"duplicate slug: {slug}")
         Course._slugs.add(slug)
         self.title, self.slug, self.price = title, slug, price
@@ -604,11 +604,11 @@ for label, action in [
         print(label, "-> rejected:", exc)
 
 # Output:
-# created: Django Basics | price: 49.99
-# enrolled: sara -> django-basics
-# negative price -> rejected: price must be >= 0
-# duplicate slug -> rejected: duplicate slug: django-basics
-# duplicate enrollment -> rejected: student already enrolled in this course`,
+# أُنشئ: Django Basics | سعر: 49.99
+# سُجّل: sara -> django-basics
+# سعر سالب -> مرفوض: سعر يجب >= 0
+# slug مكرر -> مرفوض: slug مكرر: django-basics
+# تسجيل مكرر -> مرفوض: طالب مسجل أصلًا في هذا كورس`,
     quiz: [
       {
         questionAr:
@@ -799,7 +799,7 @@ def course_exists(slug: str) -> bool:
 
 
 def published_count() -> int:
-    return Course.objects.filter(is_published=True).count()  # COUNT in SQL`,
+    return Course.objects.filter(is_published=True).count()  # COUNT في SQL`,
           explanation: {
             ar: "استعلام يُبنى على مراحل وينفّذ مرة واحدة عند الاستهلاك، مع أدوات رخيصة للوجود والعد بدل جلب الصفوف.",
             en: "A query built in stages executing once at consumption, with cheap existence and counting tools instead of fetching rows.",
@@ -1304,10 +1304,10 @@ assert queries == 1
 # Output:
 # Django Basics -> 3 lessons
 # Node.js Backend -> 2 lessons
-# naive total queries: 3
+# استعلامات كلية ساذجة: 3
 # Django Basics -> 3 lessons
 # Node.js Backend -> 2 lessons
-# prefetched total queries: 1`,
+# استعلامات كلية مسبقة جلب: 1`,
     quiz: [
       {
         questionAr:
@@ -1626,13 +1626,13 @@ python manage.py check
 python manage.py runserver  # http://127.0.0.1:8000/courses/
 
 # قائمة قبول يدوية:
-# [ ] GET /courses/ lists published courses, constant query count
-# [ ] GET /courses/unknown/ -> clean 404
-# [ ] POST /courses/new/ valid -> 302 to detail + success message
-# [ ] POST /courses/new/ invalid -> errors shown, input preserved
-# [ ] POST without CSRF token -> 403
-# [ ] Duplicate enrollment -> rejected by database constraint
-# [ ] /admin/ works for staff, search/filter functional`,
+# [ ] GET /courses/ يسرد كورسات منشورة، عدد استعلام ثابت
+# [ ] GET /courses/unknown/ -> 404 نظيف
+# [ ] POST /courses/new/ صالح -> 302 لتفصيل + رسالة نجاح
+# [ ] POST /courses/new/ غير صالح -> أخطاء معروضة، مدخل محفوظ
+# [ ] POST بلا رمز CSRF -> 403
+# [ ] تسجيل مكرر -> مرفوض بقيد قاعدة
+# [ ] /admin/ يعمل لطاقم، بحث/ترشيح يعملان`,
           explanation: {
             ar: "دليل تشغيل من الصفر وقائمة قبول يدوية تختبر كل طبقة: روابط ونماذج وحماية وقيود وإدارة.",
             en: "A from-scratch runbook and manual acceptance checklist testing every layer: routes, forms, protection, constraints, and admin.",
@@ -1891,14 +1891,14 @@ python manage.py check
 python manage.py runserver
 
 # قائمة القبول (سجّل النتائج الفعلية):
-# [x] GET /courses/ -> 200, published courses, 2 queries total
-# [x] GET /courses/unknown/ -> 404 clean page
-# [x] POST /courses/new/ valid -> 302 detail + success message
-# [x] POST /courses/new/ slug=admin -> 200, error beside slug, input kept
-# [x] POST /courses/new/ without CSRF token -> 403
-# [x] Duplicate enrollment -> IntegrityError from unique constraint
-# [x] /admin/ staff login, course search + filter work
-# [x] Comment with <script> renders as text, not executed`,
+# [x] GET /courses/ -> 200، كورسات منشورة، استعلامان كليًا
+# [x] GET /courses/unknown/ -> صفحة 404 نظيفة
+# [x] POST /courses/new/ صالح -> 302 تفصيل + رسالة نجاح
+# [x] POST /courses/new/ slug=admin -> 200، خطأ بجانب slug، مدخل محفوظ
+# [x] POST /courses/new/ بلا رمز CSRF -> 403
+# [x] تسجيل مكرر -> IntegrityError من قيد فريد
+# [x] دخول طاقم /admin/، بحث كورس + ترشيح يعملان
+# [x] تعليق بـ<script> يصيّر نصًا، لا يُنفذ`,
           explanation: {
             ar: "مشروع موثّق كمنتج وقائمة قبول منفذة فعليًا تثبت عمل كل طبقة من طبقات الوحدة.",
             en: "A project documented as a product with an actually executed acceptance checklist proving every unit layer works.",
@@ -2011,8 +2011,8 @@ for field, messages in invalid.errors.items():
     print(" ", field, "->", messages)
 
 # Output:
-# valid form: True {'title': 'Django Basics', 'slug': 'django-basics', 'price': Decimal('49.99'), 'summary': 'MVT to forms'}
-# invalid form: False
+# نموذج صالح: True {'title': 'Django Basics', 'slug': 'django-basics', 'price': Decimal('49.99'), 'summary': 'MVT to forms'}
+# نموذج غير صالح: False
 #   title -> ['العنوان مطلوب.']
 #   price -> ['السعر لا يمكن أن يكون سالبًا.']
 #   slug -> ['هذا المعرّف محجوز، اختر معرّفًا آخر.']

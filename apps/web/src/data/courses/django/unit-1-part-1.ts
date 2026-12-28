@@ -1203,7 +1203,7 @@ print("ALLOWED_HOSTS =", hosts)
 # DJANGO_DEBUG='0'     -> DEBUG=False
 # DJANGO_DEBUG='yes'   -> DEBUG=True
 # DJANGO_DEBUG='off'   -> DEBUG=False
-# unset -> DEBUG = False
+# غير معيّن -> DEBUG = False
 # ALLOWED_HOSTS = ['sanad.example', 'www.sanad.example']`,
     quiz: [
       {
@@ -1382,11 +1382,11 @@ urlpatterns = [
 
 # أمثلة المطابقة:
 #   /courses/                              -> course_list
-#   /courses/new/                          -> course_create (not detail!)
+#   /courses/new/ -> course_create (ليس detail!)
 #   /courses/django-basics/                -> course_detail("django-basics")
 #   /courses/django-basics/lessons/3/      -> lesson_detail(..., 3 as int)
-#   /courses/django-basics/lessons/abc/    -> 404 (int converter rejects)
-#   /courses/Not A Slug!/                  -> 404 (slug converter rejects)`,
+#   /courses/django-basics/lessons/abc/ -> 404 (محول int يرفض)
+#   /courses/Not A Slug!/ -> 404 (محول slug يرفض)`,
           explanation: {
             ar: "محوّلات دقيقة ترفض الفاسد عند الباب، وترتيب يضع الخاص قبل العام، وأسماء قصيرة داخل مساحة اسم التطبيق.",
             en: "Precise converters rejecting bad input at the door, specific-before-general ordering, and short names inside the app namespace.",
@@ -2229,7 +2229,7 @@ STORAGES = {
           },
           expectedOutput: `$ python manage.py collectstatic --noinput
 128 static files copied to '/srv/sanad/staticfiles', 0 unmodified.
-# {% static 'css/app.css' %} now renders /static/css/app.8f3c1a2b.css`,
+# {% static 'css/app.css' %} الآن يصيّر /static/css/app.8f3c1a2b.css`,
         },
         table: {
           title: {
@@ -2543,7 +2543,7 @@ print("autoescaping verified: injected markup rendered as text")
 
 # Output:
 # <html lang="ar" dir="rtl">...<h2>&lt;script&gt;alert('xss')&lt;/script&gt;</h2>...
-# autoescaping verified: injected markup rendered as text`,
+# هروب تلقائي موثّق: ترميز محقون صُيّر نصًا`,
     quiz: [
       {
         questionAr:

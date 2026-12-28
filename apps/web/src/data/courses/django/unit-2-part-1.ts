@@ -146,7 +146,7 @@ Superuser created successfully.`,
         },
         code: {
           language: "python",
-          snippet: `# In: python manage.py shell
+          snippet: `# في: python manage.py shell
 from django.contrib.auth import get_user_model
 from django.contrib.auth.hashers import make_password, check_password
 
@@ -158,7 +158,7 @@ user = User.objects.create_user(
     password="correct horse battery staple",
 )
 print(user.password)
-# pbkdf2_sha256$1000000$<random-salt>$<base64-hash>   (Django 5.2 default)
+# pbkdf2_sha256$1000000$<random-salt>$<base64-hash> (افتراضي Django 5.2)
 
 print(user.check_password("correct horse battery staple"))  # True
 print(user.check_password("wrong guess"))                    # False
@@ -585,10 +585,10 @@ print("same password, new salt differs:",
       make_password("correct horse battery staple") != stored)
 
 # Output:
-# stored format: pbkdf2_sha256 iterations: 600000
-# correct password accepted: True
-# wrong password accepted:   False
-# same password, new salt differs: True`,
+# شكل مخزن: pbkdf2_sha256 تكرارات: 600000
+# كلمة مرور صحيحة مقبولة: True
+# كلمة مرور خاطئة مقبولة: False
+# نفس كلمة مرور، ملح جديد يختلف: True`,
     quiz: [
       {
         questionAr:
@@ -787,7 +787,7 @@ urlpatterns = [
           expectedOutput: `$ python manage.py show_urls 2>/dev/null || python - <<'PY'
 # المسارات المسماة المتاحة الآن:
 #   login            /accounts/login/
-#   logout           /accounts/logout/          (POST only)
+#   logout /accounts/logout/ (POST فقط)
 #   password_change  /accounts/password_change/
 #   password_reset   /accounts/password_reset/
 #   password_reset_confirm /accounts/reset/<uidb64>/<token>/
@@ -927,7 +927,7 @@ def my_courses(request):
 # في الإنتاج خلف HTTPS:
 # SESSION_COOKIE_SECURE = True       # الكوكي عبر اتصالات مشفرة فقط
 # CSRF_COOKIE_SECURE = True
-# SESSION_ENGINE = "django.contrib.sessions.backends.cache"  # + Redis at scale
+# SESSION_ENGINE = "django.contrib.sessions.backends.cache" # + Redis عند نطاق
 
 
 # ما يحدث عند كل طلب:
@@ -1096,7 +1096,7 @@ urlpatterns = [
 # LOGIN_URL = "login"
 # LOGIN_REDIRECT_URL = "dashboard"
 # LOGOUT_REDIRECT_URL = "home"
-# EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"  # dev
+# EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend" # تطوير
 
 # القوالب المطلوبة (هويتك، POST و{% csrf_token %} في كل نموذج):
 #   registration/login.html
@@ -1269,10 +1269,10 @@ store.flush(key)
 print("after logout:   ", store.get(key))
 
 # Output:
-# anonymous session: {'cart': ['django-course']}
-# after login:     {'cart': ['django-course'], 'user_id': 7}
-# request user_id: 7
-# after logout:    None`,
+# جلسة مجهولة: {'cart': ['django-course']}
+# بعد دخول: {'cart': ['django-course'], 'user_id': 7}
+# user_id طلب: 7
+# بعد خروج: None`,
     quiz: [
       {
         questionAr:
@@ -1607,9 +1607,9 @@ def edit_course(request, pk: int):
                   {"form": form, "course": course})
 
 
-# Instructor A edits own course 5        -> 200
-# Instructor A tries B's course 9        -> 404 (existence not leaked)
-# Moderator with change_course edits 9   -> 200`,
+# مدرب A يعدّل كورسه 5 -> 200
+# مدرب A يحاول كورس B 9 -> 404 (وجود غير مسرب)
+# مشرف بـchange_course يعدّل 9 -> 200`,
           explanation: {
             ar: "قرار تفويض واحد في دالة مختبرة يجمع صلاحية النموذج وفحص الملكية، ورد `404` لا يسرّب وجود كائنات الغير.",
             en: "One authorization decision in a tested helper combining model permission and ownership check, with 404 leaking nothing about others' objects.",
@@ -1853,7 +1853,7 @@ def edit_course(request, pk: int):
 
 
 # عرض التفاصيل يمرر: "can_edit": can_edit(request.user, course)
-# template:            {% if can_edit %} ... edit button ... {% endif %}
+# قالب: {% if can_edit %} ... زر تعديل ... {% endif %}
 #
 # الحالات: مالك -> 200 | مدرّب آخر -> 404 | مشرف -> 200`,
           explanation: {
@@ -1959,13 +1959,13 @@ print("stranger edits:    ", can_edit_course(User("mallory"), course))
 print("editor edits any:  ", can_edit_course(editor, course))
 
 # Output:
-# editor can publish: True
-# editor can delete:  False
-# support can change: False
-# superuser anything: True
-# owner sara edits:   True
-# stranger edits:     False
-# editor edits any:   True`,
+# محرر يستطيع نشر: True
+# محرر يستطيع حذف: False
+# دعم يستطيع تغيير: False
+# مستخدم خارق أي شيء: True
+# مالكة sara تعدّل: True
+# غريب يعدّل: False
+# محرر يعدّل أيًا: True`,
     quiz: [
       {
         questionAr:
