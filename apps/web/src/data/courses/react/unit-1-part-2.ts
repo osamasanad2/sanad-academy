@@ -451,7 +451,7 @@ export function CommentBox({ lessonTitle, onPublish }: CommentBoxProps) {
   const [status, setStatus] = useState("");
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault(); // Keep SPA state instead of reloading the page
+    e.preventDefault(); // احتفظ بحالة SPA بدل إعادة تحميل صفحة
     const trimmed = draft.trim();
     if (!trimmed) {
       setStatus("اكتب تعليقًا أولًا / Write a comment first.");
@@ -1069,7 +1069,7 @@ export function StudyTasks() {
 type Profile = { name: string; score: number };
 
 function readInitialProfile(): Profile {
-  // Runs once on mount thanks to the lazy initializer
+  // يعمل مرة عند تركيب بفضل مهيئ كسول
   return { name: "سند", score: 10 };
 }
 
@@ -1078,13 +1078,13 @@ export function ScoreTracker() {
   const [history, setHistory] = useState<number[]>([10]);
 
   function handleBonus(points: number) {
-    // Immutable object update using updater function + spread
+    // تحديث كائن ثابت بدالة محدث + نشر
     setProfile((prev) => ({ ...prev, score: prev.score + points }));
-    // Immutable array update (both updates batch into ONE re-render!)
+    // تحديث مصفوفة ثابت (تحديثان يجمعان في إعادة تصيير واحدة!)
     setHistory((prev) => [...prev, points]);
   }
 
-  // Derived value computed during render (no redundant state)
+  // قيمة مشتقة محسوبة أثناء تصيير (بلا حالة زائدة)
   const highestEntry = Math.max(...history);
   const sortedDesc = history.toSorted((a, b) => b - a);
 
