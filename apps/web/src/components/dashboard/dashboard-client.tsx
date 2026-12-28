@@ -200,6 +200,9 @@ function DashboardStatsAndCertificates({
   const dataVisualizationProgress = useCourseProgress(
     courses[36]?.slug ?? "data-visualization",
   );
+  const aiFundamentalsProgress = useCourseProgress(
+    courses[46]?.slug ?? "ai-fundamentals",
+  );
   const machineLearningProgress = useCourseProgress(
     courses[36]?.slug ?? "machine-learning",
   );
@@ -339,6 +342,7 @@ function DashboardStatsAndCertificates({
     mongodbProgress,
     dataAnalysisProgress,
     dataVisualizationProgress,
+    aiFundamentalsProgress,
     machineLearningProgress,
     deepLearningProgress,
     generativeAiProgress,

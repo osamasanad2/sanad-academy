@@ -61,6 +61,7 @@ export default async function DashboardPage() {
     "mongodb",
     "data-analysis",
     "data-visualization",
+    "ai-fundamentals",
     "machine-learning",
     "deep-learning",
     "generative-ai",

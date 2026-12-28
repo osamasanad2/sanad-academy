@@ -18,6 +18,7 @@ import { androidKotlinInteractives } from "@/data/lesson-interactives-android-ko
 import { iosSwiftInteractives } from "@/data/lesson-interactives-ios-swift";
 import { uiUxInteractives } from "@/data/lesson-interactives-ui-ux";
 import { socLessonInteractives } from "@/data/courses/soc-incident-response/interactives";
+import { aiFundamentalsInteractives } from "@/data/courses/ai-fundamentals/interactives";
 import { ethicalSecurityLabsInteractives } from "@/data/lesson-interactives-ethical";
 import { langLessonInteractives } from "@/data/lesson-interactives-lang";
 import { databaseFundamentalsInteractives } from "@/data/courses/database-fundamentals/interactives";
@@ -4541,6 +4542,7 @@ export function getLessonInteractive(
     mongodbLessonInteractives[key] ??
     dataAnalysisInteractives[key] ??
     dataVisualizationLessonInteractives[key] ??
+    aiFundamentalsInteractives[key] ??
     machineLearningInteractives[key] ??
     deepLearningInteractives[key] ??
     generativeAiInteractives[key] ??

@@ -651,6 +651,14 @@ export const courseCatalogMap: CourseDomain[] = [
       "Build and deploy intelligent models: machine learning, deep learning, generative AI, language, and vision.",
     courses: [
       {
+        slug: "ai-fundamentals",
+        code: "AI",
+        titleAr: "أساسيات الذكاء الاصطناعي",
+        titleEn: "Artificial intelligence fundamentals",
+        status: "available",
+        href: "/courses/ai-fundamentals",
+      },
+      {
         slug: "machine-learning",
         code: "ML",
         titleAr:
