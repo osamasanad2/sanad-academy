@@ -43,6 +43,9 @@ import { djangoUnit3Lessons } from "@/data/courses/django/unit-3-api-production-
 import { restOpenapiUnit1Lessons } from "@/data/courses/rest-openapi/unit-1-rest-foundations";
 import { restOpenapiUnit2Lessons } from "@/data/courses/rest-openapi/unit-2-openapi-contract";
 import { restOpenapiUnit3Lessons } from "@/data/courses/rest-openapi/unit-3-production-capstone";
+import { graphqlUnit1Lessons } from "@/data/courses/graphql/unit-1-foundations";
+import { graphqlUnit2Lessons } from "@/data/courses/graphql/unit-2-production";
+import { graphqlUnit3Lessons } from "@/data/courses/graphql/unit-3-ecosystem-capstone";
 import { flutterUnit1Lessons } from "@/data/courses/flutter/unit-1-foundations";
 import { flutterUnit2Lessons } from "@/data/courses/flutter/unit-2-state-data";
 import { flutterUnit3Lessons } from "@/data/courses/flutter/unit-3-production-capstone";
@@ -753,6 +756,41 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "OAuth2, JWT, and API-key authentication patterns, rate limiting and quotas, caching and ETag, idempotency and webhooks, observability, lifecycle and deprecation, OWASP hardening, and the capstone.",
       lessonSlugs: restOpenapiUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  graphql: [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr: "أساسيات GraphQL: مخطط واستعلامات وطفرات ومحللات وDataLoader",
+      titleEn: "GraphQL Foundations: Schema, Queries, Mutations, Resolvers & DataLoader",
+      descriptionAr:
+        "لماذا GraphQL ومشكلتا الإفراط في الجلب ونقصه، المخطط والأنواع والقياسات والتعدادات، الاستعلامات والوسائط والأسماء المستعارة والشظايا والمتغيرات، الطفرات وأنواع الإدخال، المحللات والسياق، والعلاقات ومشكلة N+1 وDataLoader. بوابة اجتياز 60%.",
+      descriptionEn:
+        "Why GraphQL and over/under-fetching, schema, types, scalars, and enums, queries, arguments, aliases, fragments, and variables, mutations and input types, resolvers and context, and relations, the N+1 problem, and DataLoader. 60% pass gate.",
+      lessonSlugs: graphqlUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr: "خادم إنتاجي: تفويض حقلي وأخطاء وترقيم واشتراكات وأمان وتخزين",
+      titleEn: "Production Server: Field Authorization, Errors, Pagination, Subscriptions, Security & Caching",
+      descriptionAr:
+        "المصادقة والتفويض على مستوى الحقل، الأخطاء والتحقق والردود الجزئية، الترقيم بالاتصالات والمؤشرات، الاشتراكات اللحظية، أمان العمق والتعقيد والاستعلامات المحفوظة وتعطيل الاستبطان إنتاجيًا، والتخزين المؤقت وحدوده. بوابة اجتياز 60%.",
+      descriptionEn:
+        "Authentication and field-level authorization, errors, validation, and partial responses, connection and cursor pagination, realtime subscriptions, depth and complexity security with persisted queries and production introspection disabled, and caching and its limits. 60% pass gate.",
+      lessonSlugs: graphqlUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr: "منظومة وعميل ومقارنات ومشروع ختامي",
+      titleEn: "Ecosystem, Client, Comparisons & Capstone",
+      descriptionAr:
+        "أدوات Apollo وYoga وPothos مقارنة واختيارًا، عميل React بـApollo Client وurql، مقارنة REST وGraphQL، مدخل gRPC ومقارنته، الاختبار وتطور المخطط والمراقبة، ومشروع API ختامي بسلّم تقييم. بوابة اجتياز 60%.",
+      descriptionEn:
+        "Apollo, Yoga, and Pothos tooling compared and chosen, a React client with Apollo Client and urql, REST vs GraphQL, a gRPC introduction and comparison, testing, schema evolution, and observability, and a capstone API with an assessment rubric. 60% pass gate.",
+      lessonSlugs: graphqlUnit3Lessons.map((l) => l.slug),
     },
   ],
   flutter: [

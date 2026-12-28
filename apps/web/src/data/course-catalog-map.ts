@@ -117,6 +117,14 @@ export const courseCatalogMap: CourseDomain[] = [
         href: "/courses/rest-openapi",
       },
       {
+        slug: "graphql",
+        code: "GraphQL",
+        titleAr: "بناء واجهات GraphQL",
+        titleEn: "Building GraphQL APIs",
+        status: "available",
+        href: "/courses/graphql",
+      },
+      {
         slug: "laravel",
         code: "Laravel",
         titleAr: "Laravel: تطبيقات ويب وAPIs إنتاجية بـPHP الحديثة",

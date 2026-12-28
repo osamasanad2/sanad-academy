@@ -63,6 +63,7 @@ import { oopLessonInteractives } from "@/data/courses/object-oriented-programmin
 import { designPatternsInteractives } from "@/data/courses/design-patterns/interactives";
 import { softwareArchitectureInteractives } from "@/data/courses/software-architecture/interactives";
 import { systemDesignLessonInteractives } from "@/data/courses/system-design/interactives";
+import { graphqlLessonInteractives } from "@/data/courses/graphql/interactives";
 
 /**
  * Interactive lesson visuals registry.
@@ -4509,6 +4510,7 @@ export const lessonInteractives: Record<string, LessonInteractive> = {
   ...softwareEngineeringInteractives,
   ...computerArchitectureInteractives,
   ...logicInteractives,
+  ...graphqlLessonInteractives,
 };
 
 export function getLessonInteractive(
