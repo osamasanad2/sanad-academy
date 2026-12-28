@@ -324,9 +324,12 @@ export const courseCatalogMap: CourseDomain[] = [
       {
         slug: "sql",
         code: "SQL",
-        titleAr: "أساسيات SQL",
-        titleEn: "SQL fundamentals",
-        status: "planned",
+        titleAr:
+          "أساسيات SQL (SQL Fundamentals): من أول استعلام (Query) إلى قاعدة متجر إنتاجية آمنة",
+        titleEn:
+          "SQL fundamentals: from first query to a secure production store database",
+        status: "available",
+        href: "/courses/sql",
       },
       {
         slug: "database-fundamentals",

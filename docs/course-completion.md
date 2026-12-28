@@ -1,9 +1,9 @@
 # تتبّع اكتمال الكورسات — Course Completion Tracker
 
-> آخر تحديث: 2026-12-28 — مدخل إلى الأمن السيبراني (cybersecurity-foundations) اكتمل وأصبح متاحًا (18 درسًا، 72 اختبارًا متوازنًا، بوابات وحدات 60%، داشبورد وNavbar) ثالث كورسات مجال الأمن السيبراني والشبكات بعد أساسيات الشبكات وLinux، بترتيب يقدّم الشبكات والأمن أولًا. **عدد الدروس متناسب مع حجم الكورس وموضوعاته لا قالب ثابت**: اختير 18 درسًا (3 وحدات × 6) لأن هذا كورس تأسيسي دفاعي يغطي 11 عنقودًا موضوعيًا (CIA، تهديدات، مصادقة، تشفير تطبيقي، شبكات/نقاط نهاية، تصيد، ثغرات، نسخ/استجابة، حوكمة، مختبر آمن، مسار مهني) بعمق مدخل، بينما تتعمق كورسات لاحقة متخصصة (أمن الويب، المختبرات الأخلاقية، SOC، التشفير، أمن السحابة) في كل عنقود؛ فلا حاجة لتضخيمه لقالب 21 ولا اختصاره بما يخل بالتغطية. **ترتيب الاستئناف المعتمد: (1) إكمال الشبكات والأمن السيبراني (أمن الويب ثم المختبرات الأخلاقية ثم SOC ثم التشفير ثم أمن السحابة)، (2) ثم الذكاء الاصطناعي والبيانات بالتوازي، (3) ثم بقية الكتالوج (علوم الحاسوب والرياضيات، السحابة وDevOps، هندسة البرمجيات والاختبار).** الكورس التالي: web-security (أمن تطبيقات الويب).
+> آخر تحديث: 2026-12-28 — أساسيات SQL (sql) اكتمل وأصبح متاحًا (18 درسًا، 72 اختبارًا متوازنًا، بوابات وحدات 60%، داشبورد وNavbar) أول كورسات مجال البيانات والذكاء الاصطناعي ويمهّد لأساسيات قواعد البيانات وPostgreSQL. **عدد الدروس متناسب مع حجم الكورس**: 18 درسًا (3 وحدات × 6) لأن هذا كورس تأسيسي يغطي عناقيد الاستعلام (SELECT/WHERE/JOIN/GROUP) والاستعلامات المتقدمة (فرعيات/CTE/نوافذ) والتصميم والتشغيل (DDL/DML/تطبيع/فهارس/معاملات) على قاعدة متجر SQLite واحدة بكل أمثلته منفذة ومتحقق منها بـsqlite3، بينما تتعمق كورسات لاحقة (أساسيات قواعد البيانات، PostgreSQL، تحليل البيانات) في كل عنقود. مدخل إلى الأمن السيبراني (cybersecurity-foundations) اكتمل وأصبح متاحًا (18 درسًا، 72 اختبارًا متوازنًا، بوابات وحدات 60%، داشبورد وNavbar) ثالث كورسات مجال الأمن السيبراني والشبكات بعد أساسيات الشبكات وLinux، بترتيب يقدّم الشبكات والأمن أولًا. **عدد الدروس متناسب مع حجم الكورس وموضوعاته لا قالب ثابت**: اختير 18 درسًا (3 وحدات × 6) لأن هذا كورس تأسيسي دفاعي يغطي 11 عنقودًا موضوعيًا (CIA، تهديدات، مصادقة، تشفير تطبيقي، شبكات/نقاط نهاية، تصيد، ثغرات، نسخ/استجابة، حوكمة، مختبر آمن، مسار مهني) بعمق مدخل، بينما تتعمق كورسات لاحقة متخصصة (أمن الويب، المختبرات الأخلاقية، SOC، التشفير، أمن السحابة) في كل عنقود؛ فلا حاجة لتضخيمه لقالب 21 ولا اختصاره بما يخل بالتغطية. **ترتيب الاستئناف المعتمد: (1) إكمال الشبكات والأمن السيبراني (أمن الويب ثم المختبرات الأخلاقية ثم SOC ثم التشفير ثم أمن السحابة)، (2) ثم الذكاء الاصطناعي والبيانات بالتوازي، (3) ثم بقية الكتالوج (علوم الحاسوب والرياضيات، السحابة وDevOps، هندسة البرمجيات والاختبار).** الكورس التالي: web-security (أمن تطبيقات الويب).
 > هذا الملف هو نقطة الاستئناف لخط تعبئة جميع كورسات الموقع: حدّثه بعد كل وحدة/كورس، وابدأ دائمًا من أول كورس غير مكتمل بترتيب الكتالوج.
 
-**التقدم: 26 متاحًا من 73 كورسًا في خريطة الكتالوج** (47 مخططًا متبقيًا).
+**التقدم: 27 متاحًا من 73 كورسًا في خريطة الكتالوج** (46 مخططًا متبقيًا).
 
 ## كيف نكمل (How to continue)
 
@@ -64,25 +64,25 @@
 | ⏳ مخطط (planned) | معمارية الحاسوب (Computer architecture)                                    | `computer-architecture`        |
 | ⏳ مخطط (planned) | أنظمة التشغيل (Operating systems)                                          | `operating-systems`            |
 
-## البيانات والذكاء الاصطناعي — Data and artificial intelligence (0/15)
+## البيانات والذكاء الاصطناعي — Data and artificial intelligence (1/15)
 
-| الحالة            | الكورس                                                              | Slug                          |
-| ----------------- | ------------------------------------------------------------------- | ----------------------------- |
-| ⏳ مخطط (planned) | أساسيات SQL (SQL fundamentals)                                      | `sql`                         |
-| ⏳ مخطط (planned) | أساسيات قواعد البيانات (Database fundamentals)                      | `database-fundamentals`       |
-| ⏳ مخطط (planned) | PostgreSQL                                                          | `postgresql`                  |
-| ⏳ مخطط (planned) | MongoDB وقواعد NoSQL (MongoDB and NoSQL databases)                  | `mongodb`                     |
-| ⏳ مخطط (planned) | تحليل البيانات (Data analysis)                                      | `data-analysis`               |
-| ⏳ مخطط (planned) | تصور البيانات (Data visualization)                                  | `data-visualization`          |
-| ⏳ مخطط (planned) | علوم البيانات (Data science)                                        | `data-science`                |
-| ⏳ مخطط (planned) | هندسة البيانات (Data engineering)                                   | `data-engineering`            |
-| ⏳ مخطط (planned) | تعلم الآلة (Machine learning)                                       | `machine-learning`            |
-| ⏳ مخطط (planned) | التعلم العميق (Deep learning)                                       | `deep-learning`               |
-| ⏳ مخطط (planned) | الذكاء الاصطناعي التوليدي (Generative AI)                           | `generative-ai`               |
-| ⏳ مخطط (planned) | معالجة اللغة الطبيعية (Natural language processing)                 | `natural-language-processing` |
-| ⏳ مخطط (planned) | الرؤية الحاسوبية (Computer vision)                                  | `computer-vision`             |
-| ⏳ مخطط (planned) | ذكاء الأعمال (Business intelligence)                                | `business-intelligence`       |
-| ⏳ مخطط (planned) | MLOps ونشر نماذج تعلم الآلة (MLOps and machine learning deployment) | `mlops`                       |
+| الحالة              | الكورس                                                              | Slug                          |
+| ------------------- | ------------------------------------------------------------------- | ----------------------------- |
+| ✅ متاح (available) | أساسيات SQL (SQL fundamentals)                                      | `sql`                         |
+| ⏳ مخطط (planned)   | أساسيات قواعد البيانات (Database fundamentals)                      | `database-fundamentals`       |
+| ⏳ مخطط (planned)   | PostgreSQL                                                          | `postgresql`                  |
+| ⏳ مخطط (planned)   | MongoDB وقواعد NoSQL (MongoDB and NoSQL databases)                  | `mongodb`                     |
+| ⏳ مخطط (planned)   | تحليل البيانات (Data analysis)                                      | `data-analysis`               |
+| ⏳ مخطط (planned)   | تصور البيانات (Data visualization)                                  | `data-visualization`          |
+| ⏳ مخطط (planned)   | علوم البيانات (Data science)                                        | `data-science`                |
+| ⏳ مخطط (planned)   | هندسة البيانات (Data engineering)                                   | `data-engineering`            |
+| ⏳ مخطط (planned)   | تعلم الآلة (Machine learning)                                       | `machine-learning`            |
+| ⏳ مخطط (planned)   | التعلم العميق (Deep learning)                                       | `deep-learning`               |
+| ⏳ مخطط (planned)   | الذكاء الاصطناعي التوليدي (Generative AI)                           | `generative-ai`               |
+| ⏳ مخطط (planned)   | معالجة اللغة الطبيعية (Natural language processing)                 | `natural-language-processing` |
+| ⏳ مخطط (planned)   | الرؤية الحاسوبية (Computer vision)                                  | `computer-vision`             |
+| ⏳ مخطط (planned)   | ذكاء الأعمال (Business intelligence)                                | `business-intelligence`       |
+| ⏳ مخطط (planned)   | MLOps ونشر نماذج تعلم الآلة (MLOps and machine learning deployment) | `mlops`                       |
 
 ## الأمن السيبراني والشبكات — Cybersecurity and networking (3/8)
 

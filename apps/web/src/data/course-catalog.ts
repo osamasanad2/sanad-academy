@@ -76,6 +76,9 @@ import { linuxUnit3Lessons } from "@/data/courses/linux/unit-3-operations-capsto
 import { cybersecurityUnit1Lessons } from "@/data/courses/cybersecurity-foundations/unit-1-foundations";
 import { cybersecurityUnit2Lessons } from "@/data/courses/cybersecurity-foundations/unit-2-defensive-controls";
 import { cybersecurityUnit3Lessons } from "@/data/courses/cybersecurity-foundations/unit-3-operations-career";
+import { sqlUnit1Lessons } from "@/data/courses/sql/unit-1-querying-foundations";
+import { sqlUnit2Lessons } from "@/data/courses/sql/unit-2-advanced-querying";
+import { sqlUnit3Lessons } from "@/data/courses/sql/unit-3-design-operations";
 
 export type { Course, CourseLesson };
 
@@ -969,5 +972,42 @@ export const courseCatalog: Course[] = [
       ...cybersecurityUnit2Lessons,
       ...cybersecurityUnit3Lessons,
     ],
+  },
+  {
+    slug: "sql",
+    code: "SQL",
+    playgroundMode: "readonly",
+    languageLabel: "SQL / SQLite",
+    titleAr:
+      "أساسيات SQL (SQL Fundamentals): من أول استعلام (Query) إلى قاعدة متجر إنتاجية آمنة",
+    titleEn:
+      "SQL Fundamentals: From First Query to a Secure Production Store Database",
+    descriptionAr:
+      "مسار جامعي تأسيسي في SQL أول كورسات مجال البيانات والذكاء الاصطناعي، يمهّد لأساسيات قواعد البيانات وPostgreSQL وتحليل البيانات، على قاعدة متجر حقيقية بـSQLite ترافقك طوال الكورس: النموذج العلائقي والمفاتيح، SELECT وWHERE ومنطق التصفية، فرز وحد وNULL، تعابير ودوال وCASE، تجميع GROUP BY وHAVING، ربط JOIN بأنواعه ذاتي وضدّي، ثم استعلامات فرعية وCTE تكرارية ودوال نافذة وعمليات مجموعات وتقارير محورية ومشروع تقارير تحليلية، وصولًا إلى DDL بأنواع وقيود ومفاتيح، DML وUPSERT بأمان، تطبيع وتصميم مخطط، فهارس وأداء بـEXPLAIN، معاملات ACID وعزل، ومشروع ختامي قاعدة متجر إنتاجية بأمن معاملات مربوطة ضد الحقن وأقل امتياز ونسخ مجرب وروبرك 100 نقطة، ببوابات وحدات 60% وشهادة.",
+    descriptionEn:
+      "A university-level SQL foundations track, first in the data and AI domain, paving the way for Database Fundamentals, PostgreSQL, and data analysis, on a real SQLite store database that accompanies you throughout: the relational model and keys, SELECT and WHERE filtering logic, sorting, limits, and NULL, expressions, functions, and CASE, GROUP BY aggregation and HAVING, JOIN types including self and anti joins, then subqueries, recursive CTEs, window functions, set operations, pivot reports, and an analytics project, through DDL types, constraints, and keys, safe DML and UPSERT, normalization and schema design, indexes and EXPLAIN performance, ACID transactions and isolation, and a production store capstone with bound-parameter security against injection, least privilege, tested backup, and a 100-point rubric, with 60% unit gates and a certificate.",
+    levelAr: "مبتدئ إلى متوسط",
+    levelEn: "Beginner to intermediate",
+    roadmapAr: [
+      "نموذج علائقي ومفاتيح وقاعدة متجر SQLite",
+      "SELECT وWHERE وفرز وNULL وتعابير وCASE",
+      "تجميع GROUP BY وHAVING وربط JOIN",
+      "ربط ذاتي وضدّي واستعلامات فرعية وCTE تكرارية",
+      "دوال نافذة ومجموعات ومحاور وتقارير تحليلية",
+      "DDL قيود ومفاتيح وDML وUPSERT بأمان",
+      "تطبيع وفهارس EXPLAIN ومعاملات ACID",
+      "مشروع متجر إنتاجي وأمن حقن وشهادة إتمام",
+    ],
+    roadmapEn: [
+      "Relational model, keys, and an SQLite store database",
+      "SELECT, WHERE, sorting, NULL, expressions, and CASE",
+      "GROUP BY aggregation, HAVING, and JOIN",
+      "Self and anti joins, subqueries, recursive CTEs",
+      "Window functions, set operations, pivots, analytics reports",
+      "DDL constraints and keys, safe DML and UPSERT",
+      "Normalization, EXPLAIN indexes, ACID transactions",
+      "Production store capstone, injection security, certificate",
+    ],
+    lessons: [...sqlUnit1Lessons, ...sqlUnit2Lessons, ...sqlUnit3Lessons],
   },
 ];
