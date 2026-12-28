@@ -4,13 +4,13 @@ export const csharpUnit1Part1Lessons: CourseLesson[] = [
   {
     slug: "csharp-mental-model-dotnet",
     titleAr:
-      "النموذج الذهني لـ`C#` و`.NET`: وقت تشغيل `CLR`، ولغة وسيطة `IL`، وترجمة فورية `JIT`، وجمع قمامة `GC`، وأنواع القيمة مقابل المرجع",
+      "البداية الجامعية في C#: أساسيات البرمجة، التثبيت، Hello World، المتغيرات والأنواع",
     titleEn:
-      "The C# and .NET mental model: the CLR runtime, intermediate language IL, JIT compilation, garbage collection, and value vs reference types",
+      "University start in C#: programming basics, installation, Hello World, variables and types",
     summaryAr:
-      "مدخل دورة `C#` في مجال اللغات (`Languages Domain`)، لغة المسارات التي تبني منتجات كاملة فوق منصة `.NET`: تطبيقات المؤسسات والخلفية (`Enterprise` و`Backend`) بـ`ASP.NET Core`، وتطبيقات سطح المكتب والهاتف، والألعاب بمحرك `Unity` حيث `C#` لغته الأولى. من جاء من `Java` سيجد عقدًا مألوفًا — آلة افتراضية وجمع قمامة وأنواعًا صارمة — لكن بفروق جوهرية سنقارنها بصدق: أنواع قيمة حقيقية (`Value Types`) لا صناديق مخفية، وخصائص وأحداث وتفويضات في قلب اللغة، ومنصة واحدة مفتوحة المصدر تعمل على لينكس وويندوز و`macOS`. نبني هنا النموذج الذهني الذي يفسّر كل ما يأتي: كيف يتحول كودك إلى لغة وسيطة (`IL`) ثم إلى شيفرة آلة عبر `JIT` أو `AOT`، وكيف يدير جامع القمامة (`GC`) الذاكرة بأجياله، ولماذا الفرق بين نوع القيمة ونوع المرجع هو أهم قرار تصميم يومي في `C#`.",
+      "يبدأ الدرس بداية جامعية: أساسيات البرمجة، ثم تثبيت اللغة والمحرر، ثم أول كود Hello World، ثم المتغيرات وأنواعها بالتفصيل، قبل أي موضوع متقدم. مدخل دورة `C#` في مجال اللغات (`Languages Domain`)، لغة المسارات التي تبني منتجات كاملة فوق منصة `.NET`: تطبيقات المؤسسات والخلفية (`Enterprise` و`Backend`) بـ`ASP.NET Core`، وتطبيقات سطح المكتب والهاتف، والألعاب بمحرك `Unity` حيث `C#` لغته الأولى. من جاء من `Java` سيجد عقدًا مألوفًا — آلة افتراضية وجمع قمامة وأنواعًا صارمة — لكن بفروق جوهرية سنقارنها بصدق: أنواع قيمة حقيقية (`Value Types`) لا صناديق مخفية، وخصائص وأحداث وتفويضات في قلب اللغة، ومنصة واحدة مفتوحة المصدر تعمل على لينكس وويندوز و`macOS`. نبني هنا النموذج الذهني الذي يفسّر كل ما يأتي: كيف يتحول كودك إلى لغة وسيطة (`IL`) ثم إلى شيفرة آلة عبر `JIT` أو `AOT`، وكيف يدير جامع القمامة (`GC`) الذاكرة بأجياله، ولماذا الفرق بين نوع القيمة ونوع المرجع هو أهم قرار تصميم يومي في `C#`.",
     summaryEn:
-      "The entry to the C# course in the languages domain, serving the paths that build complete products on the .NET platform: enterprise and backend applications with ASP.NET Core, desktop and mobile apps, and games with the Unity engine where C# is the first language. Coming from Java you will find a familiar contract—a virtual machine, garbage collection, strict types—but with essential differences we compare honestly: real value types rather than hidden boxes, properties, events, and delegates at the language core, and one open-source platform running on Linux, Windows, and macOS. Here we build the mental model that explains everything ahead: how your code becomes intermediate language (IL) then machine code via JIT or AOT, how the garbage collector (GC) manages memory in generations, and why the value-type versus reference-type distinction is the most important daily design decision in C#.",
+      "Starts university-style: programming basics, installing the language and editor, your first Hello World, then variables and their types in detail, before any advanced topic. The entry to the C# course in the languages domain, serving the paths that build complete products on the .NET platform: enterprise and backend applications with ASP.NET Core, desktop and mobile apps, and games with the Unity engine where C# is the first language. Coming from Java you will find a familiar contract—a virtual machine, garbage collection, strict types—but with essential differences we compare honestly: real value types rather than hidden boxes, properties, events, and delegates at the language core, and one open-source platform running on Linux, Windows, and macOS. Here we build the mental model that explains everything ahead: how your code becomes intermediate language (IL) then machine code via JIT or AOT, how the garbage collector (GC) manages memory in generations, and why the value-type versus reference-type distinction is the most important daily design decision in C#.",
     duration: "135 دقيقة",
     source: "https://learn.microsoft.com/en-us/dotnet/standard/clr",
     prerequisitesAr: [
@@ -50,6 +50,105 @@ export const csharpUnit1Part1Lessons: CourseLesson[] = [
       "An honest comparison with Java starts by admitting the similarity: both are managed-memory, strictly typed languages with a virtual machine (CLR vs JVM), intermediate language (IL vs bytecode), mature garbage collection, and huge enterprise libraries. C# leads linguistically in concrete places: real value types with Span<T> for allocation-free performance, properties, events, and delegates at the language core rather than external patterns, LINQ for unified querying, async/await born here and adopted elsewhere, and nullable reference types catching null errors at compile time. Java leads in the breadth of its open ecosystem, the variety of big-data libraries, and its presence in untouchable legacy enterprise systems. Modern .NET itself—unified since .NET 5, with .NET 8 and .NET 9 as long-term and standard support releases—is open source and cross-platform, and its Windows-bound era is over; judging it by memories of the old .NET Framework means judging a platform that no longer exists.",
     ],
     sections: [
+      {
+        title: {
+          ar: "البداية الجامعية 1: ما البرمجة أصلًا؟ قبل C#",
+          en: "University start 1: what programming is, before C#",
+        },
+        paragraphs: {
+          ar: [
+            "البرنامج (Program) مجموعة تعليمات مرتبة ينفّذها الحاسوب خطوة بعد خطوة. كل برنامج تقريبًا يعمل بثلاث مراحل: إدخال (Input) مثل كتابة اسم، ثم معالجة (Processing) مثل حساب أو مقارنة، ثم إخراج (Output) مثل طباعة نتيجة. الخوارزمية (Algorithm) هي خطة الحل مرتبة قبل كتابة الكود، مثل وصفة طبخ دقيقة.",
+            "لغة البرمجة (C# هنا) هي وسيلة كتابة هذه التعليمات بكلمات يفهمها الإنسان، ثم يحوّلها مترجم (Compiler) أو مفسّر (Interpreter) إلى تعليمات يفهمها المعالج. الخطأ (Error) جزء طبيعي من التعلم: رسالة الخطأ تخبرك أين المشكلة غالبًا، فاقرأها بهدوء ولا تخف منها.",
+          ],
+          en: [
+            "A program is an ordered set of instructions a computer executes step by step. Almost every program does input, processing, then output. An algorithm is the ordered plan before writing code, like a precise recipe.",
+            "A programming language (C# here) lets humans write those instructions; a compiler or interpreter turns them into machine instructions. Errors are a normal part of learning: read the message calmly, it usually points at the problem.",
+          ],
+        },
+      },
+      {
+        title: {
+          ar: "البداية الجامعية 2: تثبيت C# والمحرر خطوة بخطوة",
+          en: "University start 2: install C# and the editor",
+        },
+        paragraphs: {
+          ar: [
+            "ثبّت .NET SDK من dotnet.microsoft.com ثم تحقق بـ dotnet --version. أنشئ مشروعًا بـ dotnet new console -n Hello ثم ادخل المجلد. ثبّت VS Code مع إضافة C# Dev Kit أو Visual Studio.",
+            "المحرر (Editor) هو برنامج كتابة الكود، وأشهره VS Code: يلوّن الكلمات، ويكمل الكتابة، وينبّه للأخطاء. أنشئ مجلدًا خاصًا بتمارينك، وافتحه في المحرر، واحفظ كل تمرين في ملف مستقل حتى تبني عادة تنظيم من أول يوم.",
+          ],
+          en: [
+            "Install the .NET SDK from dotnet.microsoft.com and check dotnet --version. Create a project with dotnet new console -n Hello. Install VS Code with C# Dev Kit or Visual Studio.",
+            "The editor is where you write code; VS Code is the most common, with coloring, completion, and error hints. Create a folder for your exercises, open it in the editor, and save each exercise in its own file.",
+          ],
+        },
+      },
+      {
+        title: {
+          ar: "البداية الجامعية 3: أول كود Hello World في C#",
+          en: "University start 3: your first Hello World in C#",
+        },
+        paragraphs: {
+          ar: [
+            "أنشئ ملفًا اسمه Program.cs واكتب الكود التالي كما هو، ثم شغّله بالأمر: dotnet run. إذا ظهرت عبارة Hello, World! فقد كتبت وشغّلت أول برنامج لك بنجاح، وهي البداية التقليدية في الجامعات منذ عقود.",
+          ],
+          en: [
+            "Create a file named Program.cs, write this code exactly, then run: dotnet run. Seeing Hello, World! means your first program works — the traditional university starting point.",
+          ],
+        },
+        code: {
+          language: "csharp",
+          snippet: 'Console.WriteLine("Hello, World!");',
+          explanation: {
+            ar: "سطر واحد: Console.WriteLine تعني «اكتب سطرًا في وحدة التحكم»، والنص بين التنصيص، والفاصلة المنقوطة تنهي الجملة. C# الحديثة لا تحتاج كتابة صنف ودالة Main حول هذا السطر في البرامج الصغيرة.",
+            en: "One line: Console.WriteLine prints a line, the quoted part is text, and the semicolon ends the statement. Modern C# needs no class/Main wrapper for small programs.",
+          },
+          expectedOutput: "Hello, World!",
+        },
+      },
+      {
+        title: {
+          ar: "البداية الجامعية 4: المتغيرات ثم أنواعها بالتفصيل",
+          en: "University start 4: variables, then their types in detail",
+        },
+        paragraphs: {
+          ar: [
+            "المتغير (Variable) اسم نعطيه لقيمة مخزّنة في الذاكرة حتى نستخدمها لاحقًا، مثل بطاقة على صندوق. نختار اسمًا واضحًا يصف المحتوى (age أوضح من x)، وبلا مسافات، وغالبًا بحروف إنجليزية. علامة = في أغلب اللغات تعني «خزّن القيمة في المتغير» لا «يساوي» كما في الرياضيات.",
+            "أنواع C# الأساسية: string للنص، int للعدد الصحيح، double للعشري، bool للمنطقي، وchar لحرف واحد. النوع يُكتب قبل الاسم، ويمكن استخدام var ليستنتج المترجم النوع من القيمة.",
+            "جرّب بنفسك: غيّر الاسم والعمر في المثال التالي وشغّله، ثم جرّب وضع رقم بين تنصيص ولاحظ الفرق في النوع والسلوك.",
+          ],
+          en: [
+            "A variable is a name for a value stored in memory, like a label on a box. Choose clear names without spaces. In most languages = means store this value, not mathematical equality.",
+            "Core C# types: string, int, double, bool, and char. The type precedes the name, or var lets the compiler infer it.",
+            "Try it: change the name and age below and run again, then put a number in quotes and notice the difference.",
+          ],
+        },
+        code: {
+          language: "csharp",
+          snippet:
+            'string name = "سارة";\nint age = 20;\nbool isStudent = true;\nConsole.WriteLine($"{name} {age} {isStudent}");',
+          explanation: {
+            ar: "شرح سطرًا سطرًا: النوع ثم الاسم ثم = ثم القيمة. string نص بحرف صغير، int عدد صحيح، bool منطقي. علامة $ قبل النص تعني أن ما داخل {} يُستبدل بقيمة المتغير.",
+            en: "Type, name, equals, value. string is text, int a whole number, bool true/false, and $ before a string inserts variable values inside {}.",
+          },
+          expectedOutput: "سارة 20 true",
+        },
+      },
+      {
+        title: {
+          ar: "البداية الجامعية 5: خريطة الترتيب بعد ذلك",
+          en: "University start 5: the order from here",
+        },
+        paragraphs: {
+          ar: [
+            "بعد المتغيرات والأنواع يأتي الترتيب الجامعي الكامل: الشروط (Conditions) لاتخاذ القرارات، ثم الحلقات (Loops) للتكرار، ثم الدوال (Functions) لتغليف الخطوات المتكررة، ثم هياكل البيانات (Data Structures) لتنظيم مجموعات القيم كالقوائم والقواميس، ثم معالجة الأخطاء (Error Handling) للتعامل الآمن مع ما يفشل بدل انهيار البرنامج، ثم الملفات والوحدات والمكتبات، ثم البرمجة كائنية التوجه (OOP)، ثم الموضوعات المتقدمة والتفاصيل الداخلية أخيرًا. ستجدها في دروس هذا الكورس بهذا الترتيب المنطقي.",
+            "الموضوعات المتقدمة مثل البرمجة كائنية التوجه (OOP) والتفاصيل الداخلية للغة تأتي لاحقًا بعد إتقان الأساسيات، لأنها تُبنى عليها. إذا واجهت مصطلحًا صعبًا في بقية هذا الدرس فارجع إليه بعد الدروس الأساسية؛ لن يفوتك شيء.",
+          ],
+          en: [
+            "After variables and types comes the usual university order: conditions for decisions, loops for repetition, then functions to package repeated steps under one reusable name. The next lessons in this unit follow that order.",
+            "Advanced topics such as OOP and language internals come later, built on these basics. If a term later in this lesson feels hard, return to it after the basic lessons; nothing will be lost.",
+          ],
+        },
+      },
       {
         title: {
           ar: "قيمة مقابل مرجع بيدك: النسخ والمشاركة والهوية",

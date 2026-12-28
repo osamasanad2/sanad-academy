@@ -48,6 +48,65 @@ export const ccnpUnit1Part1Lessons: CourseLesson[] = [
       "In small and medium campuses, distribution and core merge into a collapsed core to save cost, keeping redundancy with two switches. The decision is not taste: user count, inter-department traffic, device budget, and required recovery time decide it. A professional designer documents the decision and its reason, because whoever inherits the network needs the why, not only the what.",
     ],
     sections: [
+        {
+          "title": {
+            "ar": "من الصفر بلا خلفية 1: ما CCNP؟",
+            "en": "From zero, no background 1: what is CCNP?"
+          },
+          "paragraphs": {
+            "ar": [
+              "شبكات مؤسسات متقدمة بعد CCNA، لكننا نبدأ بمراجعة الأساسيات لمن نسيها.",
+              "هذا الكورس مصمم لمن يبدأ من الصفر بلا أي خلفية سابقة: كل مصطلح جديد يُشرح بلغة بسيطة عند أول ظهوره مع اسمه الإنجليزي، وكل خطوة تُنفّذ أمامك قبل الانتقال لما بعدها. إذا شعرت أن مصطلحًا مرّ دون شرح فهذا خلل نصلحه، لا نقص فيك."
+            ],
+            "en": [
+              "This course starts from zero with no prior background: every new term is explained simply at first use, and each step is done in front of you before moving on."
+            ]
+          }
+        },
+        {
+          "title": {
+            "ar": "من الصفر بلا خلفية 2: تجهيز أدوات CCNP خطوة بخطوة",
+            "en": "From zero 2: set up CCNP tools step by step"
+          },
+          "paragraphs": {
+            "ar": [
+              "Packet Tracer أو مختبر محاكاة، ومراجعة CCNA عند الحاجة دون خجل.",
+              "المحرر (Editor) برنامج كتابة الكود وأشهره VS Code من code.visualstudio.com: يلوّن وينبّه ويكمل. الطرفية (Terminal) نافذة كتابة الأوامر النصية. أنشئ مجلدًا خاصًا بتمارين هذا الكورس وافتحه في المحرر من أول يوم."
+            ],
+            "en": [
+              "VS Code is the usual editor; the terminal is where you type commands. Create a folder for this course's exercises and open it in the editor from day one."
+            ]
+          }
+        },
+        {
+          "title": {
+            "ar": "من الصفر بلا خلفية 3: أول نجاح عملي في CCNP",
+            "en": "From zero 3: your first practical success in CCNP"
+          },
+          "paragraphs": {
+            "ar": [
+              "راجع شبكة صغيرة ووثّق عناوينها ومساراتها قبل أي تعقيد.",
+              "لا تنتقل للدرس التالي قبل تنفيذ هذه الخطوة بنفسك ورؤية النتيجة بعينك؛ النجاح الصغير الأول هو وقود الاستمرار، والجامعات تبدأ به دائمًا قبل النظريات."
+            ],
+            "en": [
+              "Do this step yourself and see the result before moving on; the first small success fuels everything after."
+            ]
+          }
+        },
+        {
+          "title": {
+            "ar": "من الصفر بلا خلفية 4: خريطة الترتيب حتى المتقدم",
+            "en": "From zero 4: the order through to advanced"
+          },
+          "paragraphs": {
+            "ar": [
+              "الترتيب المنطقي الذي يتبعه هذا الكورس: مراجعة الأساسيات ثم التوجيه المتقدم والتبديل ثم الأتمتة والأمن ومعالجة الأعطال ثم المتقدم. وستجد هياكل البيانات (Data Structures: طرق تنظيم البيانات) ومعالجة الأخطاء (Error Handling: التعامل الآمن مع ما يفشل) في موضعهما الطبيعي قبل الموضوعات المتقدمة، لأن المتقدم يُبنى على الأساسي لا قبله."
+            ],
+            "en": [
+              "The course follows a logical order from basics through data structures and error handling to advanced topics, because advanced builds on basics."
+            ]
+          }
+        },
       {
         title: {
           ar: "مبادئ التصميم الهرمي الخمسة (Hierarchical Design Principles)",
