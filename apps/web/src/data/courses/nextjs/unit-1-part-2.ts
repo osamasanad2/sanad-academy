@@ -79,7 +79,7 @@ export async function getCourseBySlug(slug: string): Promise<CourseSummary | nul
     throw new Error("Missing API_INTERNAL_URL environment variable");
   }
 
-  // Uncached by default in Next.js 15/16, but deduplicated within one render pass
+  // غير مخزن افتراضيًا في Next.js 15/16 لكنه مزال التكرار داخل تصيير واحد
   const response = await fetch(\`\${baseUrl}/v1/courses/\${encodeURIComponent(slug)}\`, {
     headers: { Accept: "application/json" },
   });
@@ -169,7 +169,7 @@ export interface LiveSeatAvailability {
 
 const API_URL = process.env.API_INTERNAL_URL ?? "https://api.internal.example";
 
-// 1) Permanently cached in Data Cache until manual revalidation
+// 1) مخزن دائمًا في Data Cache حتى إعادة تحقق يدوية
 export async function getStaticTrackMetadata(): Promise<{ version: string }> {
   const res = await fetch(\`\${API_URL}/v1/tracks/meta\`, {
     cache: "force-cache",
@@ -178,11 +178,11 @@ export async function getStaticTrackMetadata(): Promise<{ version: string }> {
   return (await res.json()) as { version: string };
 }
 
-// 2) Time-based ISR + tag for on-demand invalidation (public catalog only)
+// 2) ISR زمني ووسم لإبطال عند الطلب (كتالوج عام فقط)
 export async function getPublicCatalog(): Promise<PublicCourse[]> {
   const res = await fetch(\`\${API_URL}/v1/courses\`, {
     next: {
-      revalidate: 300, // Revalidate every 5 minutes in background
+      revalidate: 300, // أعد التحقق كل 5 دقائق بالخلفية
       tags: ["courses"],
     },
   });
@@ -190,7 +190,7 @@ export async function getPublicCatalog(): Promise<PublicCourse[]> {
   return (await res.json()) as PublicCourse[];
 }
 
-// 3) Explicitly uncached for real-time volatile or personalized data
+// 3) غير مخزن صراحة لبيانات لحظية متقلبة أو مخصصة
 export async function getLiveSeats(slug: string): Promise<LiveSeatAvailability> {
   const res = await fetch(
     \`\${API_URL}/v1/courses/\${encodeURIComponent(slug)}/seats\`,
@@ -327,7 +327,7 @@ export async function updateCourseTitle(input: UpdateCourseTitleInput): Promise<
     throw new Error(\`Upstream update failed with status \${response.status}\`);
   }
 
-  // Purge both the specific course entry and the aggregate catalog list
+  // طهّر مدخل الكورس المحدد وقائمة الكتالوج المجمعة معًا
   revalidateTag(\`course:\${slug}\`);
   revalidateTag("courses");
   revalidatePath(\`/courses/\${slug}\`);
@@ -463,7 +463,7 @@ async function getLessons(slug: string): Promise<LessonItem[]> {
   return (await res.json()) as LessonItem[];
 }
 
-// Private, user-specific Server Component: strictly NO shared caching
+// مكوّن خادم خاص بمستخدم: لا تخزين مشترك حصرًا
 async function StudentProgressPanel({ slug }: { slug: string }) {
   const cookieStore = await cookies();
   const sessionToken = cookieStore.get("session_token")?.value;
@@ -499,7 +499,7 @@ export default async function CourseOverviewPage({
 }) {
   const { slug } = await params;
 
-  // Parallel public requests: eliminates sequential waterfall
+  // طلبات عامة متوازية: تلغي شلالًا تسلسليًا
   const [course, lessons] = await Promise.all([getCourse(slug), getLessons(slug)]);
 
   if (!course) {
@@ -870,7 +870,7 @@ async function PrivateEnrollmentBadge({ slug }: { slug: string }) {
   const session = (await cookies()).get("session_token")?.value;
   if (!session) return <span>Not enrolled</span>;
 
-  // Strictly uncached: user-specific authorization header
+  // غير مخزن حصرًا: ترويسة تفويض خاصة بمستخدم
   const res = await fetch(\`\${API_URL}/v1/me/tracks/\${encodeURIComponent(slug)}\`, {
     headers: { Authorization: \`Bearer \${session}\` },
     cache: "no-store",
@@ -1064,7 +1064,7 @@ export default async function TrackPage({
         },
         code: {
           language: "tsx",
-          snippet: `// apps/web/src/app/layout.tsx (Static root metadata)
+          snippet: `// apps/web/src/app/layout.tsx (بيانات جذر وصفية ثابتة)
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -1082,7 +1082,7 @@ export const metadata: Metadata = {
   },
 };
 
-// apps/web/src/app/courses/[slug]/page.tsx (Dynamic async metadata)
+// apps/web/src/app/courses/[slug]/page.tsx (بيانات وصفية ديناميكية غير متزامنة)
 import type { Metadata, ResolvingMetadata } from "next";
 import { getCourseBySlug } from "@/lib/courses-api";
 
@@ -1233,7 +1233,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  // Dynamic published course slugs (example list or fetched from API)
+  // أسماء كورسات منشورة ديناميكية (قائمة مثال أو مجلوبة من واجهة)
   const publishedSlugs = ["nextjs-app-router", "typescript-strict", "django-apis"];
   const courseEntries: MetadataRoute.Sitemap = publishedSlugs.map((slug) => ({
     url: \`\${SITE_URL}/courses/\${slug}\`,
@@ -1307,7 +1307,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
-    // Strict allowlist: exact HTTPS CDN host and scoped path prefix only
+    // قائمة سماح صارمة: مضيف CDN HTTPS دقيق وبادئة مسار مقيدة فقط
     remotePatterns: [
       {
         protocol: "https",
@@ -1316,7 +1316,7 @@ const nextConfig: NextConfig = {
         pathname: "/courses/**",
       },
     ],
-    // Keep SVG optimization disabled to prevent script execution inside SVGs
+    // أبقِ تحسين SVG معطّلًا لمنع تنفيذ سكربت داخل SVG
     dangerouslyAllowSVG: false,
   },
 };
@@ -2020,7 +2020,7 @@ export async function DELETE(
     );
   }
 
-  // Delete from database after verifying authentication & authorization
+  // احذف من قاعدة البيانات بعد التحقق من المصادقة والتفويض
   return new NextResponse(null, { status: 204 });
 }`,
           explanation: {
@@ -2107,7 +2107,7 @@ export async function GET() {
     );
   }
 
-  // Verify sessionId against backend session store (never log sessionId)
+  // تحقق sessionId مقابل مخزن جلسات خلفية (لا تسجله أبدًا)
   const response = NextResponse.json(
     {
       authenticated: true,
@@ -2119,7 +2119,7 @@ export async function GET() {
     },
   );
 
-  // Example: refreshing an existing sliding session cookie safely
+  // مثال: تحديث كوكي جلسة منزلقة قائمة بأمان
   response.cookies.set("sanad_session", sessionId, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
@@ -2207,7 +2207,7 @@ export function validateCreateCourse(raw: unknown): ValidationResult<CreateCours
     return { ok: false, fieldErrors };
   }
 
-  // Explicit allowlist object: ignores any injected fields such as role/isAdmin
+  // كائن قائمة سماح صريح: يتجاهل حقولًا محقونة كـrole/isAdmin
   return {
     ok: true,
     data: {
@@ -2329,23 +2329,23 @@ export function apiError(
 import { cookies } from "next/headers";
 import { validateCreateCourse } from "@/lib/course-validation";
 
-const MAX_BODY_BYTES = 16_384; // 16 KB cap
+const MAX_BODY_BYTES = 16_384; // سقف 16 KB
 
 export async function POST(request: NextRequest) {
   const requestId = request.headers.get("x-request-id") ?? crypto.randomUUID();
 
-  // 1) CSRF / Origin verification for cookie-authenticated mutation
+  // 1) تحقق CSRF / أصل لطفرة مصادقة بالكوكي
   if (!isTrustedSameOrigin(request)) {
     return apiError(403, "CSRF_ORIGIN_MISMATCH", "Cross-origin request blocked.", requestId);
   }
 
-  // 2) Authentication check via async cookies()
+  // 2) فحص مصادقة عبر cookies() غير متزامنة
   const sessionToken = (await cookies()).get("sanad_session")?.value;
   if (!sessionToken) {
     return apiError(401, "UNAUTHORIZED", "Authentication required.", requestId);
   }
 
-  // 3) Content-Type & payload size guard
+  // 3) حارس نوع محتوى وحجم حمولة
   const contentType = request.headers.get("content-type") ?? "";
   if (!contentType.toLowerCase().startsWith("application/json")) {
     return apiError(415, "UNSUPPORTED_MEDIA_TYPE", "Content-Type must be application/json.", requestId);
@@ -2363,7 +2363,7 @@ export async function POST(request: NextRequest) {
     return apiError(400, "INVALID_JSON", "Request body is not valid JSON.", requestId);
   }
 
-  // 4) Strict server-side schema validation
+  // 4) تحقق مخطط خادمي صارم
   const validation = validateCreateCourse(parsedBody);
   if (!validation.ok) {
     return apiError(
@@ -2376,13 +2376,13 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    // Persist validated allowlisted fields only (validation.data)
+    // احفظ حقول قائمة سماح متحققًا منها فقط (validation.data)
     return NextResponse.json(
       { data: validation.data, requestId },
       { status: 201, headers: { "Cache-Control": "no-store" } },
     );
   } catch (err) {
-    // Log sanitized internal context only; never log tokens or leak stack to client
+    // سجّل سياقًا داخليًا معقمًا فقط؛ لا رموز ولا تسريب تتبع لعميل أبدًا
     console.error("[POST /api/courses/create] internal failure", {
       requestId,
       errorName: err instanceof Error ? err.name : "UnknownError",

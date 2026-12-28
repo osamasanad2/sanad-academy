@@ -85,13 +85,13 @@ export async function createLessonNoteAction(
   _prevState: CreateNoteState,
   formData: FormData,
 ): Promise<CreateNoteState> {
-  // 1. Authenticate and authorize on the server before reading business logic
+  // 1. صادق وفوّض على الخادم قبل قراءة منطق العمل
   const session = await verifySession();
   if (!session) {
     return { status: "error", message: "Authentication required." };
   }
 
-  // 2. Validate untrusted FormData on the server
+  // 2. تحقق FormData غير موثوقة على الخادم
   const lessonSlug = readTrimmedString(formData, "lessonSlug");
   const title = readTrimmedString(formData, "title");
   const body = readTrimmedString(formData, "body");
@@ -110,7 +110,7 @@ export async function createLessonNoteAction(
     return { status: "error", fieldErrors };
   }
 
-  // 3. Persist using session.userId (NEVER a client-supplied userId)
+  // 3. احفظ بـsession.userId (لا userId يزوده عميل أبدًا)
   let createdNoteId: string;
   try {
     const note = await db.lessonNote.create({
@@ -127,7 +127,7 @@ export async function createLessonNoteAction(
     return { status: "error", message: "Unable to save note right now." };
   }
 
-  // 4. Revalidate cache and call redirect() OUTSIDE try/catch
+  // 4. أعد تحقق تخزين واستدعِ redirect() خارج try/catch
   revalidateTag(\`notes:\${session.userId}:\${lessonSlug}\`);
   redirect(\`/lessons/\${lessonSlug}/notes/\${createdNoteId}\`);
 }`,
@@ -168,7 +168,7 @@ import {
 const INITIAL_STATE: CreateNoteState = { status: "idle" };
 
 function SubmitNoteButton() {
-  // Reads status of the nearest ancestor <form>
+  // يقرأ حالة أقرب <form> سلف
   const { pending } = useFormStatus();
 
   return (
@@ -366,7 +366,7 @@ export async function archiveCourseNoteAction(noteId: string): Promise<{
   let lessonSlug: string | null = null;
 
   try {
-    // Authorization enforced inside the WHERE clause (ownership check)
+    // تفويض مفروض داخل WHERE (فحص ملكية)
     const deleted = await db.lessonNote.deleteMany({
       where: {
         id: noteId,
@@ -383,11 +383,11 @@ export async function archiveCourseNoteAction(noteId: string): Promise<{
     return { ok: false, error: "Database error while archiving note." };
   }
 
-  // Revalidate both targeted tag and list route
+  // أعد تحقق الوسم المستهدف ومسار القائمة معًا
   revalidateTag(\`notes:\${session.userId}:\${lessonSlug}\`);
   revalidatePath(\`/lessons/\${lessonSlug}/notes\`);
 
-  // Safe: invoked OUTSIDE try/catch so NEXT_REDIRECT propagates to Next.js
+  // آمن: مستدعى خارج try/catch فينتشر NEXT_REDIRECT إلى Next.js
   redirect(\`/lessons/\${lessonSlug}/notes\`);
 }`,
           explanation: {
@@ -424,7 +424,7 @@ import { db } from "@/lib/db";
 const ALLOWED_ROLES = new Set(["student", "instructor"] as const);
 type AssignableRole = "student" | "instructor";
 
-// Defense-in-depth admin Server Action: never trusts hidden fields or client UI checks
+// إجراء خادم إدارة دفاعي متعدد: لا يثق بحقول مخفية أو فحوص واجهة عميل أبدًا
 export async function updateMemberRoleAction(
   targetUserId: string,
   requestedRole: string,
@@ -442,7 +442,7 @@ export async function updateMemberRoleAction(
     return { ok: false, error: "Unsupported role value." };
   }
 
-  // Prevent an admin from accidentally locking themselves out
+  // امنع مديرًا من قفل نفسه خارجًا عرضًا
   if (targetUserId === session.userId) {
     return { ok: false, error: "Cannot change your own administrative role." };
   }
@@ -739,7 +739,7 @@ export function ProfileNameForm({ currentName }: { currentName: string }) {
       },
     ],
     playgroundMode: "readonly",
-    code: `// End-to-end Server Action pattern (Next.js 15/16 + React 19)
+    code: `// نمط إجراء خادم من الطرف للطرف (Next.js 15/16 وReact 19)
 // File 1: app/bookmarks/actions.ts
 "use server";
 
@@ -757,7 +757,7 @@ export async function addBookmarkAction(
   _prevState: BookmarkActionState,
   formData: FormData,
 ): Promise<BookmarkActionState> {
-  // Every Server Action is a public POST endpoint: verify auth first
+  // كل إجراء خادم نقطة POST عامة: تحقق مصادقة أولًا
   const session = await verifySession();
   if (!session) {
     return { status: "error", message: "Sign in required." };
@@ -781,7 +781,7 @@ export async function addBookmarkAction(
     return { status: "error", message: "Could not save bookmark." };
   }
 
-  // Revalidate cache and call redirect() outside try/catch
+  // أعد تحقق تخزين واستدعِ redirect() خارج try/catch
   revalidateTag(\`bookmarks:\${session.userId}\`);
   redirect(\`/bookmarks?added=\${encodeURIComponent(lessonSlug)}\`);
 }`,
@@ -947,13 +947,13 @@ import { NextResponse, type NextRequest } from "next/server";
 export function proxy(request: NextRequest): NextResponse {
   const { pathname } = request.nextUrl;
 
-  // Example: permanent redirect for a retired legacy route
+  // مثال: إعادة توجيه دائمة لمسار قديم متقاعد
   if (pathname === "/old-syllabus") {
     const target = new URL("/en/courses/nextjs", request.url);
     return NextResponse.redirect(target, 308);
   }
 
-  // Example: internal rewrite without changing the browser URL
+  // مثال: إعادة كتابة داخلية دون تغيير رابط متصفح
   if (pathname === "/health") {
     return NextResponse.rewrite(new URL("/api/health", request.url));
   }
@@ -1032,7 +1032,7 @@ export function applyLocaleRouting(request: NextRequest): NextResponse | null {
   const firstSegment = pathname.split("/")[1];
 
   if (isSupportedLocale(firstSegment)) {
-    return null; // Already localized; let request continue
+    return null; // مترجم أصلًا؛ دع الطلب يتابع
   }
 
   const locale = negotiateLocale(request);
@@ -1115,7 +1115,7 @@ export function applyLocaleRouting(request: NextRequest): NextResponse | null {
           snippet: `import { NextResponse, type NextRequest } from "next/server";
 
 export function applySecurityHeaders(request: NextRequest): NextResponse {
-  // Generate a fresh cryptographic nonce per request
+  // ولّد nonce تشفيريًا طازجًا لكل طلب
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
 
   const cspDirectives = [
@@ -1181,7 +1181,7 @@ export function applySecurityHeaders(request: NextRequest): NextResponse {
         },
         code: {
           language: "typescript",
-          snippet: `// Layer 1 (proxy.ts / middleware.ts): Optimistic redirect ONLY
+          snippet: `// طبقة 1 (proxy.ts / middleware.ts): إعادة توجيه متفائلة فقط
 import { NextResponse, type NextRequest } from "next/server";
 
 const PROTECTED_PREFIXES = ["/ar/dashboard", "/en/dashboard"];
@@ -1194,7 +1194,7 @@ export function optimisticAuthRedirect(
     pathname.startsWith(prefix),
   );
 
-  // Fast presence check for UX only — NOT cryptographic or DB verification
+  // فحص حضور سريع لتجربة استخدام فقط — لا تحقق تشفيري أو قاعدة
   const hasSessionCookie = Boolean(request.cookies.get("session")?.value);
 
   if (isProtected && !hasSessionCookie) {
@@ -1206,8 +1206,8 @@ export function optimisticAuthRedirect(
   return null;
 }
 
-// Layer 2 (inside Server Component / DAL / Server Action): Real security boundary
-// const session = await verifySession(); // Validates signature, expiry, and role
+// طبقة 2 (داخل مكوّن خادم / DAL / إجراء خادم): حد أمان حقيقي
+// const session = await verifySession(); // يتحقق توقيعًا وانتهاء ودورًا
 // if (!session) redirect("/en/login");`,
           explanation: {
             ar: "تفصل الشيفرة بوضوح بين الطبقة الأولى التفاؤلية في `proxy.ts` (لتحسين تجربة المستخدم فقط) وبين الطبقة الثانية الإلزامية داخل `DAL` التي تُجري التحقق التشفيري والتفويض الحقيقي.",
@@ -1369,7 +1369,7 @@ export const config = {
   if (!rawPath) return fallback;
 
   const candidate = rawPath.trim();
-  // Reject protocol-relative URLs (//evil.com), backslashes, and control chars
+  // ارفض روابط نسبية بروتوكول (//evil.com) وشرطات عكسية وأحرف تحكم
   if (
     !candidate.startsWith("/") ||
     candidate.startsWith("//") ||
@@ -1448,7 +1448,7 @@ export const config = {
       },
     ],
     playgroundMode: "readonly",
-    code: `// Combined Next.js 16 proxy.ts (rename export/file to middleware.ts in Next.js 15)
+    code: `// proxy.ts Next.js 16 مجمع (أعد تسمية تصدير/ملف إلى middleware.ts في Next.js 15)
 import { NextResponse, type NextRequest } from "next/server";
 
 const SUPPORTED_LOCALES = ["ar", "en"] as const;
@@ -1669,7 +1669,7 @@ export const SESSION_COOKIE_NAME = "sanad_session";
 const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 7; // 7 days
 
 function hashSessionToken(rawToken: string): string {
-  // Store only a SHA-256 digest in DB so a DB read leak cannot hijack live sessions
+  // خزّن بصمة SHA-256 فقط بالقاعدة حتى لا يختطف تسريب قراءة جلسات حية
   return crypto.createHash("sha256").update(rawToken).digest("hex");
 }
 
@@ -1750,7 +1750,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
   const cookieStore = await cookies();
   const expectedState = cookieStore.get(OAUTH_STATE_COOKIE)?.value;
 
-  // Always clear single-use state cookie immediately
+  // امسح كوكي حالة أحادية الاستخدام فورًا دائمًا
   cookieStore.delete(OAUTH_STATE_COOKIE);
 
   if (
@@ -1764,7 +1764,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     );
   }
 
-  // Safe to exchange authorization code for provider profile and call createSession()
+  // آمن مبادلة رمز تفويض بملف مزود واستدعاء createSession()
   return NextResponse.redirect(new URL("/en/dashboard", request.url));
 }`,
           explanation: {
@@ -1866,7 +1866,7 @@ export type VerifiedSession = {
   role: "student" | "instructor" | "admin";
 };
 
-// Memoized per HTTP request via React.cache() — zero cross-request sharing
+// محفوظ لكل طلب HTTP عبر React.cache() — صفر مشاركة عبر طلبات
 export const verifySession = cache(async (): Promise<VerifiedSession | null> => {
   const cookieStore = await cookies();
   const rawToken = cookieStore.get(SESSION_COOKIE_NAME)?.value;
@@ -1934,7 +1934,7 @@ export type UserProfileDto = {
   id: string;
   displayName: string;
   role: "student" | "instructor" | "admin";
-  // Explicitly excludes: passwordHash, mfaSecret, emailVerificationToken, internalNotes
+  // يستبعد صراحة: passwordHash وmfaSecret وemailVerificationToken وinternalNotes
 };
 
 export async function getCurrentUserDto(): Promise<UserProfileDto | null> {
@@ -1952,7 +1952,7 @@ export async function getCurrentUserDto(): Promise<UserProfileDto | null> {
 
   if (!record) return null;
 
-  // Explicit DTO projection guarantees no extra ORM fields can cross to Client Components
+  // إسقاط DTO صريح يضمن ألا تعبر حقول ORM إضافية لمكونات عميل
   return {
     id: record.id,
     displayName: record.displayName,
@@ -2190,8 +2190,8 @@ export async function getMyEnrollmentsDto(): Promise<EnrollmentDto[] | null> {
       },
     ],
     playgroundMode: "readonly",
-    code: `// Complete Server Component + DAL + DTO pattern in Next.js 15/16
-// File: src/app/[locale]/dashboard/page.tsx
+    code: `// نمط مكوّن خادم وDAL وDTO كامل في Next.js 15/16
+// ملف: src/app/[locale]/dashboard/page.tsx
 import { redirect } from "next/navigation";
 import { getCurrentUserDto } from "@/lib/dal";
 
@@ -2201,7 +2201,7 @@ interface DashboardPageProps {
 
 export default async function DashboardPage({ params }: DashboardPageProps) {
   const { locale } = await params;
-  // Calls cached verifySession() + explicit DTO projection inside DAL
+  // يستدعي verifySession() مخزنة وإسقاط DTO صريحًا داخل DAL
   const user = await getCurrentUserDto();
 
   if (!user) {
@@ -2466,7 +2466,7 @@ export type Dictionary = {
   };
 };
 
-// Explicit static map — zero dynamic path interpolation
+// خريطة ثابتة صريحة — صفر إدخال مسار ديناميكي
 const DICTIONARIES: Record<Locale, () => Promise<Dictionary>> = {
   ar: () => import("@/dictionaries/ar.json").then((m) => m.default),
   en: () => import("@/dictionaries/en.json").then((m) => m.default),
@@ -2476,7 +2476,7 @@ export async function getDictionary(locale: Locale): Promise<Dictionary> {
   return DICTIONARIES[locale]();
 }
 
-// src/components/LessonBanner.tsx — RTL/LTR logical styling
+// src/components/LessonBanner.tsx — تنسيق منطقي RTL/LTR
 export function LessonBanner({
   title,
   command,
@@ -2643,12 +2643,12 @@ export function buildSafeLocaleSwitchPath(
   currentPathname: string,
   targetLocale: string,
 ): string {
-  // 1. Enforce strict allowlist on target locale
+  // 1. افرض قائمة سماح صارمة على لغة هدف
   if (!isValidLocale(targetLocale)) {
     return "/ar";
   }
 
-  // 2. Reject protocol-relative URLs, backslashes, or external schemes
+  // 2. ارفض روابط نسبية بروتوكول أو شرطات عكسية أو مخططات خارجية
   if (
     !currentPathname.startsWith("/") ||
     currentPathname.startsWith("//") ||
@@ -2918,7 +2918,7 @@ export function LocaleSwitcher({ currentLocale }: { currentLocale: Locale }) {
       },
     ],
     playgroundMode: "readonly",
-    code: `// Complete Bilingual RTL/LTR Root Layout + Metadata reference (Next.js 15/16)
+    code: `// مرجع تخطيط جذر وبيانات وصفية ثنائي RTL/LTR كامل (Next.js 15/16)
 // File: src/app/[locale]/layout.tsx
 import type { Metadata } from "next";
 import type { ReactNode } from "react";

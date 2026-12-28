@@ -64,19 +64,19 @@ export const nextjsUnit2Part2Lessons: CourseLesson[] = [
         },
         code: {
           language: "tsx",
-          snippet: `// Directory tree:
+          snippet: `// شجرة مجلدات:
 // app/dashboard/
-// ├── layout.tsx                 -> Receives { children, analytics, deadlines }
-// ├── page.tsx                   -> Implicit @children slot (URL: /dashboard)
+// ├── layout.tsx                 -> يستلم { children, analytics, deadlines }
+// ├── page.tsx                   -> فتحة @children ضمنية (رابط: /dashboard)
 // ├── @analytics/
-// │   ├── page.tsx               -> Streams independently
-// │   ├── loading.tsx            -> Slot-scoped skeleton
-// │   ├── error.tsx              -> Slot-scoped recovery ("use client")
-// │   └── default.tsx            -> Fallback on hard reload
+// │   ├── page.tsx               -> يتدفق مستقلًا
+// │   ├── loading.tsx            -> هيكل مقيد بفتحة
+// │   ├── error.tsx              -> استرداد مقيد بفتحة ("use client")
+// │   └── default.tsx            -> بديل عند إعادة تحميل صلبة
 // └── @deadlines/
-//     ├── page.tsx               -> Streams independently
-//     ├── loading.tsx            -> Slot-scoped skeleton
-//     └── default.tsx            -> Fallback on hard reload
+//     ├── page.tsx               -> يتدفق مستقلًا
+//     ├── loading.tsx            -> هيكل مقيد بفتحة
+//     └── default.tsx            -> بديل عند إعادة تحميل صلبة
 
 // app/dashboard/layout.tsx
 import type { ReactNode } from "react";
@@ -192,16 +192,16 @@ export default function DashboardLayout({
         code: {
           language: "tsx",
           snippet: `// app/dashboard/@deadlines/default.tsx
-// Ensures /dashboard/details never returns 404 on hard browser reload
+// يضمن ألا يعيد /dashboard/details 404 عند إعادة تحميل متصفح صلبة أبدًا
 import DeadlinesPanel from "./_components/DeadlinesPanel";
 
 export default async function DeadlinesDefault() {
-  // Reuse the same Server Component view rendered on /dashboard
+  // أعد استخدام عرض مكوّن الخادم نفسه المعروض على /dashboard
   return <DeadlinesPanel limit={5} />;
 }
 
 // app/dashboard/default.tsx
-// Fallback for the implicit @children slot when navigating to /dashboard/details
+// بديل فتحة @children الضمنية عند تنقل إلى /dashboard/details
 export default function DashboardDefault() {
   return (
     <header className="space-y-1">
@@ -214,7 +214,7 @@ export default function DashboardDefault() {
 }
 
 // app/courses/@modal/default.tsx
-// Modal slot renders nothing until an intercepting route matches
+// فتحة نافذة لا تعرض شيئًا حتى يطابق مسار معترض
 export default function ModalDefault() {
   return null;
 }`,
@@ -254,16 +254,16 @@ export default function ModalDefault() {
         },
         code: {
           language: "tsx",
-          snippet: `// Directory tree:
+          snippet: `// شجرة مجلدات:
 // app/courses/
-// ├── layout.tsx                       -> Renders {children} and {modal}
+// ├── layout.tsx                       -> يعرض {children} و{modal}
 // ├── page.tsx                         -> /courses (catalog grid with <Link href="/courses/nextjs">)
 // ├── [slug]/
-// │   └── page.tsx                     -> Full standalone page on hard reload / direct link
+// │   └── page.tsx                     -> صفحة مستقلة كاملة عند إعادة تحميل صلبة / رابط مباشر
 // └── @modal/
-//     ├── default.tsx                  -> Returns null
+//     ├── default.tsx                  -> يعيد null
 //     └── (.)[slug]/
-//         └── page.tsx                 -> Intercepts /courses/[slug] on soft navigation
+//         └── page.tsx                 -> يعترض /courses/[slug] عند تنقل ناعم
 
 // app/courses/@modal/_components/AccessibleRouteModal.tsx
 "use client";
@@ -429,7 +429,7 @@ export interface SubmissionDetailDTO {
   feedback: string;
 }
 
-// Single source of truth called by BOTH intercepted modal and standalone page
+// مصدر حقيقة وحيد تستدعيه النافذة المعترضة والصفحة المستقلة معًا
 export async function getAuthorizedSubmission(
   submissionId: string,
 ): Promise<SubmissionDetailDTO> {
@@ -438,7 +438,7 @@ export async function getAuthorizedSubmission(
     redirect("/login");
   }
 
-  // Server-side ownership check prevents IDOR on soft nav AND hard reload
+  // فحص ملكية خادمي يمنع IDOR بتنقل ناعم وإعادة تحميل صلبة
   const record = await findSubmissionForOwner(submissionId, session.userId);
   if (!record) {
     notFound();
@@ -471,7 +471,7 @@ export default async function InterceptedSubmissionModal({
   );
 }
 
-// app/submissions/[id]/page.tsx (hard reload / shared deep link)
+// app/submissions/[id]/page.tsx (إعادة تحميل صلبة / رابط عميق مشترك)
 export default async function StandaloneSubmissionPage({
   params,
 }: {
@@ -762,7 +762,7 @@ export default async function InterceptedLessonModal({
       },
     ],
     playgroundMode: "readonly",
-    code: `// Complete Parallel + Intercepting Route Modal reference (Next.js 15/16)
+    code: `// مرجع نافذة مسار متوازٍ ومعترض كامل (Next.js 15/16)
 // File 1: app/courses/layout.tsx
 import type { ReactNode } from "react";
 
@@ -988,7 +988,7 @@ export async function InterceptedCourseModal({
         },
         code: {
           language: "tsx",
-          snippet: `// 1. Static Route (SSG) with generateStaticParams
+          snippet: `// 1. مسار ثابت (SSG) بـgenerateStaticParams
 // app/courses/[slug]/page.tsx
 import { notFound } from "next/navigation";
 
@@ -1010,14 +1010,14 @@ export default async function StaticCoursePage({
   return <article className="prose"><h1>Course: {slug}</h1></article>;
 }
 
-// 2. Dynamic Route (SSR) triggered explicitly by cookies() / connection()
+// 2. مسار ديناميكي (SSR) يطلقه cookies() / connection() صراحة
 // app/account/grades/page.tsx
 import { cookies } from "next/headers";
 import { connection } from "next/server";
 import { redirect } from "next/navigation";
 
 export default async function DynamicGradesPage() {
-  // Explicitly opts into request-time rendering in Next.js 15/16
+  // يختار تصيير وقت طلب صراحة في Next.js 15/16
   await connection();
   const cookieStore = await cookies();
   const sessionToken = cookieStore.get("session_id")?.value;
@@ -1150,8 +1150,8 @@ export default async function DynamicGradesPage() {
         },
         code: {
           language: "typescript",
-          snippet: `// app/catalog/page.tsx (Time + Tag-based ISR)
-export const revalidate = 3600; // Fallback refresh every hour
+          snippet: `// app/catalog/page.tsx (ISR زمني ووسمي)
+export const revalidate = 3600; // تحديث بديل كل ساعة
 
 interface CatalogCourse {
   slug: string;
@@ -1161,7 +1161,7 @@ interface CatalogCourse {
 
 async function fetchPublicCatalog(): Promise<CatalogCourse[]> {
   const res = await fetch("https://api.sanad.example/v1/public/courses", {
-    // Next.js 15/16 requires explicit opt-in for cached ISR fetches
+    // Next.js 15/16 يتطلب اختيارًا صريحًا لجلبات ISR مخزنة
     cache: "force-cache",
     next: {
       revalidate: 3600,
@@ -1236,27 +1236,27 @@ export async function POST(request: NextRequest) {
         },
         code: {
           language: "typescript",
-          snippet: `// next.config.ts — Dual-mode configuration supporting Static Export (GitHub Pages)
+          snippet: `// next.config.ts — إعداد مزدوج يدعم تصديرًا ثابتًا (GitHub Pages)
 import type { NextConfig } from "next";
 
 const isStaticExport = process.env.STATIC_EXPORT === "true";
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 const nextConfig: NextConfig = {
-  // Emit pure HTML/CSS/JS to ./out when deploying to GitHub Pages
+  // أصدر HTML/CSS/JS نقية إلى ./out عند نشر GitHub Pages
   ...(isStaticExport ? { output: "export" } : {}),
-  // Mount all <Link> routes and static assets under /sanad-academy when set
+  // ركّب كل مسارات <Link> وأصول ثابتة تحت /sanad-academy عند تعيينه
   ...(basePath ? { basePath } : {}),
   trailingSlash: isStaticExport,
   images: {
-    // Required under output: "export" unless using a custom external image loader
+    // مطلوب تحت output: "export" ما لم تستخدم محمّل صور خارجيًا مخصصًا
     unoptimized: isStaticExport,
   },
 };
 
 export default nextConfig;
 
-// Every dynamic segment under output: "export" MUST pre-declare all params:
+// كل مقطع ديناميكي تحت output: "export" يجب أن يعلن كل معاملات مسبقًا:
 // app/lessons/[slug]/page.tsx
 export const dynamicParams = false;
 
@@ -1291,7 +1291,7 @@ export async function generateStaticParams(): Promise<Array<{ slug: string }>> {
         },
         code: {
           language: "tsx",
-          snippet: `// app/courses/[slug]/page.tsx — Static public shell + Dynamic <Suspense> hole
+          snippet: `// app/courses/[slug]/page.tsx — هيكل عام ثابت وثقب <Suspense> ديناميكي
 import { Suspense } from "react";
 import { cookies } from "next/headers";
 
@@ -1301,7 +1301,7 @@ interface PublicCourse {
   syllabus: string[];
 }
 
-// Dynamic Server Component: isolated inside <Suspense> so it never pollutes static HTML
+// مكوّن خادم ديناميكي: معزول داخل <Suspense> فلا يلوث HTML ثابتًا أبدًا
 async function StudentEnrollmentBadge({ slug }: { slug: string }) {
   const cookieStore = await cookies();
   const sessionId = cookieStore.get("session_id")?.value;
@@ -1636,8 +1636,8 @@ export default async function CoursePage({
       },
     ],
     playgroundMode: "readonly",
-    code: `// Rendering strategies architecture reference (Next.js 15/16)
-// 1. next.config.ts — Static Export + GitHub Pages basePath
+    code: `// مرجع معمارية استراتيجيات تصيير (Next.js 15/16)
+// 1. next.config.ts — تصدير ثابت وbasePath GitHub Pages
 import type { NextConfig } from "next";
 
 const staticExport = process.env.STATIC_EXPORT === "true";
@@ -1652,7 +1652,7 @@ export const nextConfig: NextConfig = {
   },
 };
 
-// 2. Hybrid ISR + <Suspense> Streaming page
+// 2. صفحة ISR هجينة وتدفق <Suspense>
 import { Suspense } from "react";
 import { cookies } from "next/headers";
 
@@ -1876,7 +1876,7 @@ import "server-only";
 import { Pool, type QueryResultRow } from "pg";
 
 function getRequiredDatabaseUrl(): string {
-  // Never read from NEXT_PUBLIC_DATABASE_URL — DB credentials are strictly server-side
+  // لا تقرأ NEXT_PUBLIC_DATABASE_URL أبدًا — اعتماد قاعدة خادمي حصرًا
   const url = process.env.DATABASE_URL;
   if (!url) {
     throw new Error("Missing server environment variable: DATABASE_URL");
@@ -1901,7 +1901,7 @@ function createPool(): Pool {
   });
 }
 
-// Reuse the same Pool across Next.js dev HMR reloads
+// أعد استخدام Pool نفسه عبر إعادة تحميل HMR تطوير Next.js
 export const dbPool: Pool = globalForDb.sanadPgPool ?? createPool();
 
 if (process.env.NODE_ENV !== "production") {
@@ -2008,7 +2008,7 @@ export interface PublicCourseDTO {
 
 type SortKey = "newest" | "popular" | "title";
 
-// Strict allowlist for SQL ORDER BY identifiers (never interpolate raw user strings)
+// قائمة سماح صارمة لمعرفات SQL ORDER BY (لا تدخل سلاسل مستخدم خامًا أبدًا)
 const SORT_CLAUSE_BY_KEY: Record<SortKey, string> = {
   newest: "created_at DESC",
   popular: "enrolled_count DESC",
@@ -2027,7 +2027,7 @@ export async function searchPublishedCourses(input: {
       : "popular";
   const safeLimit = Math.min(Math.max(Math.trunc(input.limit ?? 20), 1), 50);
 
-  // Explicit column projection (DTO) + bound parameters $1 and $2
+  // إسقاط أعمدة صريح (DTO) ومعاملات مربوطة $1 و$2
   const sql = \`
     SELECT
       id,
@@ -2097,7 +2097,7 @@ export async function enrollStudentAtomically(
   try {
     await client.query("BEGIN");
 
-    // Row-level lock serializes concurrent enrollment attempts on the same cohort
+    // قفل مستوى صف يسلسل محاولات تسجيل متزامنة على دفعة نفسها
     const cohortRes = await client.query<{ seats_remaining: number }>(
       \`SELECT seats_remaining FROM cohorts WHERE id = $1 FOR UPDATE\`,
       [cohortId],
@@ -2114,7 +2114,7 @@ export async function enrollStudentAtomically(
       return { ok: false, code: "COHORT_FULL" };
     }
 
-    // ON CONFLICT enforces idempotency via UNIQUE(student_id, cohort_id)
+    // ON CONFLICT يفرض ثبات تكرار عبر UNIQUE(student_id, cohort_id)
     const insertRes = await client.query<{ id: string }>(
       \`
         INSERT INTO enrollments (student_id, cohort_id)
@@ -2150,7 +2150,7 @@ export async function enrollStudentAtomically(
     await client.query("ROLLBACK");
     throw error;
   } finally {
-    // Always return the connection to the pool to prevent pool starvation
+    // أعد الاتصال للتجميعة دائمًا لمنع تجويعها
     client.release();
   }
 }`,
@@ -2197,7 +2197,7 @@ export interface SafeActionError {
 export function mapDatabaseError(err: unknown): SafeActionError {
   const pgErr = err as PgErrorShape;
 
-  // Log only non-sensitive error codes — never log DATABASE_URL, SQL params, or tokens
+  // سجّل رموز خطأ غير حساسة فقط — لا DATABASE_URL ولا معاملات SQL ولا رموز أبدًا
   console.error("[db] query failed", {
     pgCode: pgErr?.code ?? "UNKNOWN",
   });
@@ -2397,7 +2397,7 @@ export async function transferLearningCredits(
   try {
     await client.query("BEGIN");
 
-    // Deterministic lock ordering prevents deadlocks on simultaneous reverse transfers
+    // ترتيب قفل حتمي يمنع جمودًا بتحويلات عكسية متزامنة
     const accountsRes = await client.query<{ user_id: string; balance: number }>(
       \`
         SELECT user_id, balance
@@ -2503,7 +2503,7 @@ export async function transferLearningCredits(
       },
     ],
     playgroundMode: "readonly",
-    code: `// Complete server-only DAL + Pool singleton + Atomic Transaction reference
+    code: `// مرجع DAL خادم فقط وأحادي Pool ومعاملة ذرية كامل
 import "server-only";
 import { Pool } from "pg";
 
