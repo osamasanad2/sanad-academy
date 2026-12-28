@@ -182,9 +182,10 @@ export function Navbar() {
   const domainTrackItems = [
     { href: "/courses#web-development", label: t("fullStackCourse") },
     { href: "/courses#programming-languages", label: t("languagesCourse") },
-    { href: "/courses#data-ai", label: t("aiCourse") },
-    { href: "/courses#cybersecurity-networks", label: t("cyberCourse") },
-    { href: "/courses#cloud-devops", label: t("devopsCourse") },
+    { href: "/courses#networking", label: t("networksCourse") },
+    { href: "/courses#cybersecurity", label: t("cyberCourse") },
+    { href: "/courses#artificial-intelligence", label: t("aiCourse") },
+    { href: "/courses#devops-reliability", label: t("devopsCourse") },
   ];
 
   const desktopLinkClass =
