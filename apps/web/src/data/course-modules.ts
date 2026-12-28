@@ -104,6 +104,10 @@ import { csFoundationsUnit3Lessons } from "@/data/courses/computer-science-found
 import { socUnit1Lessons } from "@/data/courses/soc-incident-response/unit-1-operations-detection";
 import { socUnit2Lessons } from "@/data/courses/soc-incident-response/unit-2-investigation-response";
 import { socUnit3Lessons } from "@/data/courses/soc-incident-response/unit-3-recovery-capstone";
+import { windowsUnit1Lessons } from "@/data/courses/windows-security/unit-1-endpoint-foundations";
+import { windowsUnit2Lessons } from "@/data/courses/windows-security/unit-2-permissions-identity-policy";
+import { windowsUnit3Lessons } from "@/data/courses/windows-security/unit-3-monitoring-server-recovery";
+import { windowsUnit4Lessons } from "@/data/courses/windows-security/unit-4-ad-lab-capstone";
 import { cloudSecurityUnit1Lessons } from "@/data/courses/cloud-security/unit-1-foundations-identity";
 import { cloudSecurityUnit2Lessons } from "@/data/courses/cloud-security/unit-2-platform-devsecops";
 import { cloudSecurityUnit3Lessons } from "@/data/courses/cloud-security/unit-3-operations-governance";
@@ -1625,6 +1629,60 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       lessonSlugs: ccnpUnit4Lessons.map((l) => l.slug),
     },
   ],
+  "windows-security": [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "أسس نقطة النهاية (Endpoint Foundations): معمارية وسجل وأحداث وPowerShell وDefender وجدار",
+      titleEn:
+        "Endpoint Foundations: Architecture, Registry, Events, PowerShell, Defender & Firewall",
+      descriptionAr:
+        "معمارية Windows وعمليات وخدمات ورحلة دخول تفاعلية، سجل Registry ومواضع ثبات، سجلات أحداث وقنوات ومعرفات ذهبية، PowerShell إدارة وتسجيل، Defender وقواعد ASR بتدقيق وحظر، وجدار Windows بملفات وقواعد ضيقة. بوابة وحدة 60%.",
+      descriptionEn:
+        "Windows architecture, processes, services, and an interactive logon journey; Registry and persistence locations; event logs, channels, and golden IDs; PowerShell administration and logging; Defender and ASR audit/block; and Windows Firewall profiles with narrow rules. 60% unit gate.",
+      lessonSlugs: windowsUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "الصلاحيات والهوية والسياسات (Permissions, Identity & Policy): NTFS ومحلي وGPO وAD وبروتوكولات وتحصين",
+      titleEn:
+        "Permissions, Identity & Policy: NTFS, Local Accounts, GPO, AD, Protocols & Hardening",
+      descriptionAr:
+        "صلاحيات NTFS وACL ووراثة، مستخدمون ومجموعات محلية وأقل صلاحية، سياسات مجموعة وتشخيص gpresult، Active Directory وغابات ووحدات ومتحكمات، Kerberos وLDAP وNTLM بمقارنة دفاعية، وتحصين LAPS وطبقات إدارة وتعطيل بروتوكولات قديمة. بوابة وحدة 60%.",
+      descriptionEn:
+        "NTFS permissions, ACLs, and inheritance; local users/groups and least privilege; Group Policy with gpresult diagnosis; Active Directory forests, OUs, and DCs; Kerberos/LDAP/NTLM defensive comparison; and LAPS, tiering, and legacy-protocol hardening. 60% unit gate.",
+      lessonSlugs: windowsUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "المراقبة والخادم والاسترداد (Monitoring, Server & Recovery): تدقيق وSysmon وأدوار وDNS/DHCP ونسخ",
+      titleEn:
+        "Monitoring, Server & Recovery: Auditing, Sysmon, Roles, DNS/DHCP & Backup",
+      descriptionAr:
+        "سياسة تدقيق متقدمة وإعادة توجيه أحداث WEF، Sysmon بمدخل قياس أعمق، إدارة Windows Server وأدواره وتراخيص صادقة، DNS/DHCP بمدخل أمني، نسخ احتياطي واسترداد AD، وتحديثات وBitLocker وحماية اعتماد بحدود عتاد وترخيص. بوابة وحدة 60%.",
+      descriptionEn:
+        "Advanced audit policy and WEF event forwarding; Sysmon deeper-telemetry introduction; Windows Server roles with honest licensing; DNS/DHCP security introduction; backup and AD recovery; and patching, BitLocker, and credential protection with hardware/licensing limits. 60% unit gate.",
+      lessonSlugs: windowsUnit3Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-4",
+      order: 4,
+      titleAr:
+        "مختبر AD والمشروع الختامي (AD Lab & Capstone): بناء معزول وتمارين تحصين وكشف واسترداد",
+      titleEn:
+        "AD Lab & Capstone: Isolated Build, Hardening, Detection & Restore Exercises",
+      descriptionAr:
+        "بناء مختبر AD معزول خطوة خطوة، مستخدمون ووحدات وGPO تطبق وتتحقق بالأدلة، تمرين تحصين وتدقيق قبل/بعد، تمرين كشف وصيد بسيناريوهات مولدة ذاتيًا آمنة، تمرين نسخ واسترداد وتقرير، ومشروع تحصين ختامي بسلم 100 نقطة. بوابة وحدة 60%.",
+      descriptionEn:
+        "Step-by-step isolated AD lab build; users, OUs, and GPO applied and evidence-verified; before/after hardening and audit exercise; detection and hunt exercise with safe self-generated scenarios; backup/restore drill and report; and a capstone hardening project with a 100-point rubric. 60% unit gate.",
+      lessonSlugs: windowsUnit4Lessons.map((l) => l.slug),
+    },
+  ],
   "database-fundamentals": [
     {
       id: "module-1",
@@ -2892,7 +2950,7 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       lessonSlugs: iosUnit3Lessons.map((l) => l.slug),
     },
   ],
-  "compilers": [
+  compilers: [
     {
       id: "module-1",
       order: 1,

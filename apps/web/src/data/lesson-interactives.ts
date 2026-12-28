@@ -18,6 +18,7 @@ import { androidKotlinInteractives } from "@/data/lesson-interactives-android-ko
 import { iosSwiftInteractives } from "@/data/lesson-interactives-ios-swift";
 import { uiUxInteractives } from "@/data/lesson-interactives-ui-ux";
 import { socLessonInteractives } from "@/data/courses/soc-incident-response/interactives";
+import { windowsSecurityInteractives } from "@/data/courses/windows-security/interactives";
 import { ethicalSecurityLabsInteractives } from "@/data/lesson-interactives-ethical";
 import { langLessonInteractives } from "@/data/lesson-interactives-lang";
 import { databaseFundamentalsInteractives } from "@/data/courses/database-fundamentals/interactives";
@@ -4450,6 +4451,7 @@ export const lessonInteractives: Record<string, LessonInteractive> = {
   ...iosSwiftInteractives,
   ...uiUxInteractives,
   ...socLessonInteractives,
+  ...windowsSecurityInteractives,
   ...appsSecInteractives,
   ...webFrameworkInteractives,
   "html/basic-html-syntax": domTree,
@@ -4527,6 +4529,7 @@ export function getLessonInteractive(
     iosSwiftInteractives[key] ??
     uiUxInteractives[key] ??
     socLessonInteractives[key] ??
+    windowsSecurityInteractives[key] ??
     ethicalSecurityLabsInteractives[key] ??
     langLessonInteractives[key] ??
     databaseFundamentalsInteractives[key] ??

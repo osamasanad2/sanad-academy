@@ -359,6 +359,7 @@ const GOAL_PATHS: { keywords: string[]; slugs: string[] }[] = [
       "web-security",
       "ethical-security-labs",
       "soc-incident-response",
+      "windows-security",
     ],
   },
   {

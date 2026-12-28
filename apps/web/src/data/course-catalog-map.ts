@@ -528,6 +528,16 @@ export const courseCatalogMap: CourseDomain[] = [
         status: "available",
         href: "/courses/cloud-security",
       },
+      {
+        slug: "windows-security",
+        code: "WinSec",
+        titleAr:
+          "أمن Windows وActive Directory (Windows and Active Directory Security): من أول عملية إلى مختبر مجال محصّن",
+        titleEn:
+          "Windows and Active Directory security: from your first process to a hardened domain lab",
+        status: "available",
+        href: "/courses/windows-security",
+      },
     ],
   },
   {

@@ -102,6 +102,10 @@ import { csFoundationsUnit3Lessons } from "@/data/courses/computer-science-found
 import { socUnit1Lessons } from "@/data/courses/soc-incident-response/unit-1-operations-detection";
 import { socUnit2Lessons } from "@/data/courses/soc-incident-response/unit-2-investigation-response";
 import { socUnit3Lessons } from "@/data/courses/soc-incident-response/unit-3-recovery-capstone";
+import { windowsUnit1Lessons } from "@/data/courses/windows-security/unit-1-endpoint-foundations";
+import { windowsUnit2Lessons } from "@/data/courses/windows-security/unit-2-permissions-identity-policy";
+import { windowsUnit3Lessons } from "@/data/courses/windows-security/unit-3-monitoring-server-recovery";
+import { windowsUnit4Lessons } from "@/data/courses/windows-security/unit-4-ad-lab-capstone";
 import { cloudSecurityUnit1Lessons } from "@/data/courses/cloud-security/unit-1-foundations-identity";
 import { cloudSecurityUnit2Lessons } from "@/data/courses/cloud-security/unit-2-platform-devsecops";
 import { cloudSecurityUnit3Lessons } from "@/data/courses/cloud-security/unit-3-operations-governance";
@@ -1465,6 +1469,44 @@ export const courseCatalog: Course[] = [
     ],
   },
   {
+    slug: "windows-security",
+    code: "WinSec",
+    playgroundMode: "readonly",
+    languageLabel: "Windows Security / PowerShell & Active Directory",
+    titleAr:
+      "أمن Windows وActive Directory (Windows and Active Directory Security): من أول عملية إلى مختبر مجال محصّن",
+    titleEn:
+      "Windows and Active Directory Security: From Your First Process to a Hardened Domain Lab",
+    descriptionAr:
+      "مسار جامعي متخصص دفاعي في مختبرات معزولة مصرحة فقط: معمارية Windows والعمليات والخدمات، السجل Registry، سجلات الأحداث وقنواتها، PowerShell للأمن والإدارة، Microsoft Defender وقواعد ASR، جدار Windows، صلاحيات NTFS وACL، مستخدمون ومجموعات محلية، سياسات المجموعة GPO، Active Directory والمجالات والوحدات التنظيمية، Kerberos وLDAP وNTLM ومقارنات دفاعية، تحصين بـWindows LAPS وأقل صلاحية وتعطيل بروتوكولات قديمة، سياسة تدقيق وإعادة توجيه أحداث وSysmon بمدخل، إدارة Windows Server وDNS/DHCP بمدخل أمني، نسخ احتياطي واسترداد وتحديثات وBitLocker وحماية اعتماد، ثم مختبر AD معزول خطوة خطوة بتراخيص تقييمية صادقة وتمارين تحصين وكشف واسترداد، ومشروع تحصين ختامي بسلم تقييم 100 نقطة وبوابات وحدات 60% وشهادة إتمام مسار تحضيري، بتفاعلي في الدرس الأول.",
+    descriptionEn:
+      "A university-level defensive specialized track in authorized isolated labs only: Windows architecture, processes and services; the Registry; event logs and channels; PowerShell for security and administration; Microsoft Defender and ASR rules; Windows Firewall; NTFS permissions and ACLs; local users and groups; Group Policy; Active Directory, domains, and OUs; Kerberos, LDAP, and NTLM with defensive comparisons; hardening with Windows LAPS, least privilege, and legacy-protocol removal; audit policy, event forwarding, and a Sysmon introduction; Windows Server administration and DNS/DHCP security introductions; backup, recovery, patching, BitLocker, and credential protection; then a step-by-step isolated AD lab with honest evaluation licensing, hardening, detection, and restore exercises, and a capstone hardening project with a 100-point rubric, 60% unit gates, a preparatory-track completion certificate, and an interactive in the first lesson.",
+    levelAr: "متوسط إلى متقدم",
+    levelEn: "Intermediate to advanced",
+    roadmapAr: [
+      "معمارية وعمليات وخدمات وسجل وسجلات أحداث",
+      "PowerShell وDefender/ASR وجدار Windows",
+      "NTFS وACL ومستخدمون محليون وGPO",
+      "Active Directory وKerberos/LDAP/NTLM وتحصين LAPS",
+      "تدقيق وSysmon وخادم وDNS/DHCP ونسخ واسترداد",
+      "مختبر AD معزول وتمارين ومشروع ختامي بروبرك 100",
+    ],
+    roadmapEn: [
+      "Architecture, processes, services, Registry, event logs",
+      "PowerShell, Defender/ASR, and Windows Firewall",
+      "NTFS/ACL, local users, and Group Policy",
+      "Active Directory, Kerberos/LDAP/NTLM, LAPS hardening",
+      "Auditing, Sysmon, Server, DNS/DHCP, backup and recovery",
+      "Isolated AD lab, exercises, and 100-point capstone",
+    ],
+    lessons: [
+      ...windowsUnit1Lessons,
+      ...windowsUnit2Lessons,
+      ...windowsUnit3Lessons,
+      ...windowsUnit4Lessons,
+    ],
+  },
+  {
     slug: "database-fundamentals",
     code: "DB",
     playgroundMode: "readonly",
@@ -2155,7 +2197,8 @@ export const courseCatalog: Course[] = [
     descriptionEn:
       "A specialized MLOps track in the AI and machine learning domain starting from zero: what a model and deployment are in plain words, Python, Git, and Docker tools, a first served model with scikit-learn and FastAPI, data contracts, validation, and leakage, DVC data versioning and feature stores, repeatable training pipelines, MLflow experiment tracking and a governed model registry with rollback, container packaging, online, batch, and streaming serving and Kubernetes scaling, CI/CD/CT with quality gates, behavior and slice testing, shadow, canary, and A/B deployment, then four-layer monitoring, drift and feedback loops, scheduled retraining, security, privacy, and supply chain, governance, model cards, and fairness, cost, reliability, and incident runbooks, and a complete production-system capstone with a 100-point rubric, an interactive simulation in every lesson, 60% unit gates, and a certificate.",
     levelAr: "مبتدئ من الصفر إلى متقدم · Python أساسية تشرح عند الحاجة",
-    levelEn: "Beginner from zero to advanced · basic Python explained as needed",
+    levelEn:
+      "Beginner from zero to advanced · basic Python explained as needed",
     roadmapAr: [
       "ما النموذج والنشر وأدوات Python وGit وDocker من الصفر",
       "أول نموذج مخدوم وعقود بيانات وإصدار DVC ومخزن ميزات",
@@ -2176,11 +2219,7 @@ export const courseCatalog: Course[] = [
       "Security, privacy, governance, model cards, fairness",
       "Cost, reliability, production capstone rubric 100, certificate",
     ],
-    lessons: [
-      ...mlopsUnit1Lessons,
-      ...mlopsUnit2Lessons,
-      ...mlopsUnit3Lessons,
-    ],
+    lessons: [...mlopsUnit1Lessons, ...mlopsUnit2Lessons, ...mlopsUnit3Lessons],
   },
   {
     slug: "cloud-fundamentals",
