@@ -1,4 +1,5 @@
 import type { LocalizedText } from "@/data/course-types";
+import { backendInteractives } from "@/data/lesson-interactives-backend";
 import { webFrameworkInteractives } from "@/data/lesson-interactives-web2";
 import {
   boxModel,
@@ -11,6 +12,7 @@ import {
 } from "@/data/lesson-interactives-web1";
 import { firstLessonInteractives } from "@/data/lesson-interactives-first-lessons";
 import { legacyLessonInteractives } from "@/data/lesson-interactives-legacy";
+import { ethicalSecurityLabsInteractives } from "@/data/lesson-interactives-ethical";
 import { langLessonInteractives } from "@/data/lesson-interactives-lang";
 
 /**
@@ -34,6 +36,10 @@ export type InteractiveNode = {
   hue: number;
   /** Device pictogram for topology layouts. */
   icon?: "pc" | "switch" | "router" | "cloud" | "server";
+  /** Lane for branch layouts: 0 = main line, 1 = feature branch. */
+  lane?: number;
+  /** Table rows for join layouts (header first, then data rows). */
+  rows?: string[];
 };
 
 export type InteractiveStep = {
@@ -48,8 +54,12 @@ export type InteractiveStep = {
 export type LessonInteractive = {
   title: LocalizedText;
   intro: LocalizedText;
-  /** "stack" = layered model, "flow" = left-to-right journey, "tree" = hierarchy. */
-  layout: "stack" | "flow" | "tree" | "topology";
+  /**
+   * "stack" = layered model, "flow" = left-to-right journey,
+   * "tree" = hierarchy, "topology" = network map,
+   * "branch" = version-control graph, "join" = table join.
+   */
+  layout: "stack" | "flow" | "tree" | "topology" | "branch" | "join";
   nodes: InteractiveNode[];
   steps: InteractiveStep[];
 };
@@ -4231,6 +4241,7 @@ const ccnaCapstoneExamReadiness: LessonInteractive = {
 };
 
 export const lessonInteractives: Record<string, LessonInteractive> = {
+  ...backendInteractives,
   "networking-fundamentals/osi-tcp-ip-layers": osi,
   "networking-fundamentals/networking-mental-model": packetJourney,
   "linux/filesystem-hierarchy": fhs,
@@ -4291,8 +4302,10 @@ export function getLessonInteractive(
   const key = `${courseSlug}/${lessonSlug}`;
   return (
     lessonInteractives[key] ??
+    backendInteractives[key] ??
     webFrameworkInteractives[key] ??
     firstLessonInteractives[key] ??
+    ethicalSecurityLabsInteractives[key] ??
     langLessonInteractives[key] ??
     legacyLessonInteractives[key]
   );
