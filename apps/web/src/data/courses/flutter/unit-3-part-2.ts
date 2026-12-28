@@ -11,7 +11,7 @@ export const flutterUnit3Part2Lessons: CourseLesson[] = [
       "الدرس الخامس في وحدة إنتاج `Flutter`، بعد وحدتين في المسار الموجّه ودروس الحركة والقنوات والأداء والبيئات. الإصدار اليدوي من جهاز مطور واحد وصفة أخطاء: بناء نُسي اختباره، أو رقم إصدار مكرر، أو توقيع بمفتاح خاطئ، أو سر تسرب في سجل. هنا نبني خط أنابيب (`CI/CD`) على `GitHub Actions` أو `Codemagic` يفحص ويلنّت ويختبر ويبني تلقائيًا عند كل دفع، ويدير الإصدارات وأرقام البناء بانضباط، ويوقع حزم `Android` و`iOS` بمفاتيح محفوظة في أسرار خط الأنابيب لا في المستودع. ثم نمر بصدق عبر حسابات المتاجر ورسومها ومراجعتها، ونطلق مرحليًا لنسبة مستخدمين مع مراقبة أعطال تتيح الإيقاف قبل انتشار ضرر، بدل إطلاق كامل أعمى.",
     summaryEn:
       "The fifth lesson of Flutter's production unit, after two units in the guided path and the motion, channels, performance, and environments lessons. Manual release from one developer's machine is a recipe for errors: a build whose tests were forgotten, a duplicated version number, signing with the wrong key, or a secret leaked in a log. Here we build a CI/CD pipeline on GitHub Actions or Codemagic that checks, lints, tests, and builds automatically on every push, manages versions and build numbers with discipline, and signs Android and iOS bundles with keys kept in pipeline secrets, not the repository. We then pass honestly through store accounts, fees, and review, and roll out in stages to a percentage of users with crash monitoring enabling a halt before harm spreads, instead of a blind full launch.",
-    duration: "60 دقيقة",
+    duration: "135 دقيقة",
     source: "https://docs.flutter.dev/deployment/cd",
     prerequisitesAr: [
       "إتمام وحدتي `Flutter` الأولى والثانية في المسار الموجّه ودروس هذه الوحدة الأربعة السابقة، خاصة البيئات والأسرار.",
@@ -819,7 +819,7 @@ void main() {
       "الدرس السادس في وحدة إنتاج `Flutter`، بعد وحدتين في المسار الموجّه وخمسة دروس إنتاج سابقة. تطبيق لا يقرأه قارئ شاشة، ولا تلمس أزراره أصابع مرتعشة، وينكسر تخطيطه عند تكبير الخط أو قلب الاتجاه إلى العربية، تطبيق يستبعد مستخدمين حقيقيين مهما جمُلت شاشاته. نتعلم دلالات الوصول (`Semantics`) لقارئات الشاشة، وأهداف لمس كافية، وتكبير نص لا يكسر التخطيط، وتباين ألوان مقروء. ثم ندوّل التطبيق بأدوات `flutter_localizations` وملفات `ARB` ورسائل بصيغ جمع ومتغيرات، ونبني تخطيطات `RTL` صحيحة بـ`Directionality` وحواف اتجاهية (`EdgeInsetsDirectional`) بدل يسار ويمين ثابتين، بمنظور تطبيق عربي أولًا لا ترجمة لاحقة مرقعة.",
     summaryEn:
       "The sixth lesson of Flutter's production unit, after two units in the guided path and five previous production lessons. An app a screen reader cannot read, whose buttons trembling fingers cannot tap, and whose layout breaks when text scales or direction flips to Arabic, excludes real users however beautiful its screens. We learn accessibility semantics for screen readers, sufficient touch targets, text scaling that does not break layout, and readable color contrast. We then internationalize with flutter_localizations, ARB files, and messages with plurals and placeholders, and build correct RTL layouts with Directionality and directional insets instead of fixed left and right, from an Arabic-first perspective rather than patched later translation.",
-    duration: "60 دقيقة",
+    duration: "135 دقيقة",
     source:
       "https://docs.flutter.dev/ui/accessibility-and-internationalization/internationalization",
     prerequisitesAr: [
@@ -1027,13 +1027,13 @@ class ReadingActions extends StatelessWidget {
       ],
     );
   }
-}
-
+}`,
           explanation: {
             ar: "ارتفاعات دنيا تتمدد مع تكبير النص وأهداف لمس كافية وخطأ بأيقونة ونص لا لون وحده، وبروتوكول فحص لكل شاشة قبل إصدار.",
             en: "Minimum heights expanding with text scaling, sufficient touch targets, and an error with icon plus text rather than color alone, with a per-screen check protocol before release.",
           },
-          expectedOutput: `, // At 200% font scale buttons grow and labels wrap without clipping; error readable in grayscale.`,
+          expectedOutput:
+            "[يظهر] [Continue reading] و[Download for offline reading] بارتفاع 52 على الأقل\nعند تكبير الخط 200% تكبر الأزرار وتلتف التسميات دون قص\nوعند خطأ: أيقونة خطأ + نصه، مقروء حتى بتدرج رمادي",
         },
         table: {
           title: {
@@ -1663,7 +1663,7 @@ void main() {
       "مشروع ختامي يجمع دورة `Flutter` كلها في نظام واحد متماسك: تطبيق إنتاجي كامل بإدارة حالة منضبطة، وواجهة برمجية مع تخزين مؤقت يعمل دون اتصال، ومصادقة آمنة بلا أسرار في التطبيق، واختبارات وحدة وودجت وتكامل، وخط أنابيب أخضر يبني حزمة موقعة جاهزة للمتجر، ومرور وصول واتجاه عربي كامل، وأصول قائمة متجر صادقة. لا يكفي أن يعمل مسار سعيد على جهازك؛ يجب أن تصمد الأدلة أمام مراجع يفحص أرقامًا واختبارات وبناءات. معايير القبول هنا قابلة للقياس وإعادة الفحص، وسلّم التقييم موزون من 100 نقطة بأدلة مطلوبة وخصومات صريحة معلنة قبل التقييم، على نمط مشروع `REST/OpenAPI` الختامي.",
     summaryEn:
       "A capstone gathering the whole Flutter course into one coherent system: a complete production app with disciplined state management, an API with offline-capable caching, secure authentication with no secrets in the app, unit, widget, and integration tests, a green pipeline building a signed store-ready bundle, a full accessibility and Arabic-direction pass, and honest store-listing assets. A happy path working on your machine is not enough; evidence must withstand a reviewer checking numbers, tests, and builds. Acceptance criteria here are measurable and re-checkable, and the rubric is weighted out of 100 points with required evidence and explicit deductions declared before grading, modeled on the REST/OpenAPI capstone.",
-    duration: "65 دقيقة",
+    duration: "140 دقيقة",
     source: "https://docs.flutter.dev/testing/overview",
     prerequisitesAr: [
       "إتمام وحدات `Flutter` الثلاث كلها: الواجهات والحالة والشبكة والتخزين في الأوليين، والحركة والقنوات والأداء والبيئات والإصدار والوصول في هذه الوحدة.",
