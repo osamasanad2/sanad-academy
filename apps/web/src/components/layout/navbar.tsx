@@ -181,6 +181,11 @@ export function Navbar() {
       label: "Web Security",
       description: t("webSecurityCourseDescription"),
     },
+    {
+      href: "/courses/computer-science-foundations",
+      label: "Computer Science",
+      description: t("computerScienceCourseDescription"),
+    },
   ];
 
   // Hash targets match domain slugs in data/course-catalog-map.ts.

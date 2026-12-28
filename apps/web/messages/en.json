@@ -50,6 +50,7 @@
     "cybersecurityCourseDescription": "Introduction to cybersecurity: CIA, identity, cryptography, phishing, networks, vulnerabilities, backup, and incident response.",
     "sqlCourseDescription": "SQL fundamentals: querying, joins, aggregation, windows, design, indexes, transactions, and injection security.",
     "webSecurityCourseDescription": "Web application security: OWASP, injection, XSS, CSRF, authentication, authorization, CSP, SSRF, security testing, and a safe lab.",
+    "computerScienceCourseDescription": "Introduction to computer science: data representation, logic, algorithms, architecture, operating systems, networks, languages, compilers, security, and computing history.",
     "challenges": "Challenges",
     "learn": "Learn",
     "lab": "Code lab",
