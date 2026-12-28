@@ -257,6 +257,41 @@ function DashboardStatsAndCertificates({
   const uiUxProgress = useCourseProgress(
     courses[36]?.slug ?? "ui-ux-design",
   );
+  const computerArchitectureProgress = useCourseProgress(
+    courses[36]?.slug ?? "computer-architecture",
+  );
+  const logicProgress = useCourseProgress(courses[37]?.slug ?? "logic");
+  const probabilityProgress = useCourseProgress(
+    courses[36]?.slug ?? "probability-statistics",
+  );
+  const calculusProgress = useCourseProgress(courses[37]?.slug ?? "calculus");
+  const dataScienceProgress = useCourseProgress(
+    courses[36]?.slug ?? "data-science",
+  );
+  const businessIntelligenceProgress = useCourseProgress(
+    courses[37]?.slug ?? "business-intelligence",
+  );
+  const dataEngineeringProgress = useCourseProgress(
+    courses[36]?.slug ?? "data-engineering",
+  );
+  const googleCloudProgress = useCourseProgress(
+    courses[37]?.slug ?? "google-cloud",
+  );
+  const sreProgress = useCourseProgress(
+    courses[36]?.slug ?? "site-reliability-engineering",
+  );
+  const oopProgress = useCourseProgress(
+    courses[37]?.slug ?? "object-oriented-programming",
+  );
+  const designPatternsProgress = useCourseProgress(
+    courses[36]?.slug ?? "design-patterns",
+  );
+  const softwareArchitectureProgress = useCourseProgress(
+    courses[37]?.slug ?? "software-architecture",
+  );
+  const systemDesignProgress = useCourseProgress(
+    courses[36]?.slug ?? "system-design",
+  );
   const progressList = [
     htmlProgress,
     cssProgress,
@@ -325,6 +360,19 @@ function DashboardStatsAndCertificates({
     compilersProgress,
     softwareEngineeringProgress,
     uiUxProgress,
+    computerArchitectureProgress,
+    logicProgress,
+    probabilityProgress,
+    calculusProgress,
+    dataScienceProgress,
+    businessIntelligenceProgress,
+    dataEngineeringProgress,
+    googleCloudProgress,
+    sreProgress,
+    oopProgress,
+    designPatternsProgress,
+    softwareArchitectureProgress,
+    systemDesignProgress,
   ];
 
   let completedLessons = 0;

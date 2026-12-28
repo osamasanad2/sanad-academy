@@ -50,6 +50,19 @@ import { softwareTestingInteractives } from "@/data/courses/software-testing/int
 import { testAutomationLessonInteractives } from "@/data/courses/test-automation/interactives";
 import { compilersInteractives } from "@/data/lesson-interactives-compilers";
 import { softwareEngineeringInteractives } from "@/data/lesson-interactives-software-engineering";
+import { computerArchitectureInteractives } from "@/data/courses/computer-architecture/interactives";
+import { logicInteractives } from "@/data/courses/logic/interactives";
+import { probabilityLessonInteractives } from "@/data/courses/probability-statistics/interactives";
+import { calculusLessonInteractives } from "@/data/courses/calculus/interactives";
+import { dataScienceLessonInteractives } from "@/data/courses/data-science/interactives";
+import { businessIntelligenceLessonInteractives } from "@/data/courses/business-intelligence/interactives";
+import { dataEngineeringInteractives } from "@/data/courses/data-engineering/interactives";
+import { googleCloudInteractives } from "@/data/courses/google-cloud/interactives";
+import { sreLessonInteractives } from "@/data/courses/site-reliability-engineering/interactives";
+import { oopLessonInteractives } from "@/data/courses/object-oriented-programming/interactives";
+import { designPatternsInteractives } from "@/data/courses/design-patterns/interactives";
+import { softwareArchitectureInteractives } from "@/data/courses/software-architecture/interactives";
+import { systemDesignLessonInteractives } from "@/data/courses/system-design/interactives";
 
 /**
  * Interactive lesson visuals registry.
@@ -4494,6 +4507,8 @@ export const lessonInteractives: Record<string, LessonInteractive> = {
   ...softwareTestingInteractives,
   ...compilersInteractives,
   ...softwareEngineeringInteractives,
+  ...computerArchitectureInteractives,
+  ...logicInteractives,
 };
 
 export function getLessonInteractive(
@@ -4544,6 +4559,19 @@ export function getLessonInteractive(
     testAutomationLessonInteractives[key] ??
     compilersInteractives[key] ??
     softwareEngineeringInteractives[key] ??
+    computerArchitectureInteractives[key] ??
+    logicInteractives[key] ??
+    probabilityLessonInteractives[key] ??
+    calculusLessonInteractives[key] ??
+    dataScienceLessonInteractives[key] ??
+    businessIntelligenceLessonInteractives[key] ??
+    dataEngineeringInteractives[key] ??
+    googleCloudInteractives[key] ??
+    sreLessonInteractives[key] ??
+    oopLessonInteractives[key] ??
+    designPatternsInteractives[key] ??
+    softwareArchitectureInteractives[key] ??
+    systemDesignLessonInteractives[key] ??
     legacyLessonInteractives[key]
   );
 }
