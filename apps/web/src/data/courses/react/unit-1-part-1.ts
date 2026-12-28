@@ -4,11 +4,11 @@ export const reactUnit1Part1: CourseLesson[] = [
   {
     slug: "react-mental-model-fiber",
     titleAr:
-      "النموذج الذهني لـ React وبنية Fiber: الواجهة التصريحية، العناصر، التصيير، والمصالحة",
+      "النموذج الذهني لـ React وبنية Fiber: الواجهة التصريحية، العناصر، التصيير، والمقارنة والتحديث",
     titleEn:
       "React Mental Model & Fiber: declarative UI, elements, rendering, and reconciliation",
     summaryAr:
-      "الفرق الجوهري بين البرمجة التصريحية (`UI = f(state)`) وتعديل DOM الأمري، وتشريح كائن العنصر في React (`$$typeof`, `type`, `props`, `key`)، ودور بنية Fiber ذات الشجرتين (`current` و`workInProgress`) في التصيير القابل للمقاطعة، والفرق بين مرحلتَي Render وCommit، وقواعد خوارزمية المصالحة (Reconciliation)، وفحص النقاء عبر `StrictMode`، مع تنبيه أمني حول حماية `$$typeof` من حقن JSON.",
+      "الفرق الجوهري بين البرمجة التصريحية (`UI = f(state)`) وتعديل DOM الأمري، وتشريح كائن العنصر في React (`$$typeof`, `type`, `props`, `key`)، ودور بنية Fiber (بنية React الداخلية لتنظيم تحديث الشاشة دون تجميدها) ذات الشجرتين (`current` و`workInProgress`) في التصيير القابل للمقاطعة، والفرق بين مرحلتَي Render وCommit، وقواعد خوارزمية المقارنة والتحديث (Reconciliation)، وفحص النقاء عبر `StrictMode`، مع تنبيه أمني حول حماية `$$typeof` من حقن JSON.",
     summaryEn:
       "How React's declarative model (`UI = f(state)`) differs from imperative DOM mutation, the anatomy of a React element object (`$$typeof`, `type`, `props`, `key`), Fiber architecture with double-buffered `current` vs `workInProgress` trees for interruptible rendering, Render phase vs Commit phase, reconciliation heuristics, `StrictMode` double-render purity checks, and the `$$typeof` Symbol security boundary against JSON-injected elements.",
     duration: "85 دقيقة",
@@ -25,7 +25,7 @@ export const reactUnit1Part1: CourseLesson[] = [
       "مقارنة نموذج الواجهة التصريحية (`UI = f(state)`) مع التعديل الأمري المباشر على DOM.",
       "تحليل خصائص كائن العنصر في React (`$$typeof`, `type`, `props`, `key`) وشرح دوره الأمني ضد حقن JSON.",
       "تفسير كيف تفصل بنية Fiber بين مرحلة Render القابلة للمقاطعة ومرحلة Commit المتزامنة باستخدام شجرتَي `current` و`workInProgress`.",
-      "التنبؤ بسلوك خوارزمية المصالحة (Reconciliation) وفهم سبب مضاعفة التصيير داخل `StrictMode` أثناء التطوير.",
+      "التنبؤ بسلوك خوارزمية المقارنة والتحديث (Reconciliation) وفهم سبب مضاعفة التصيير داخل `StrictMode` أثناء التطوير.",
     ],
     objectivesEn: [
       "Contrast declarative UI (`UI = f(state)`) against imperative DOM manipulation.",
@@ -181,7 +181,7 @@ const saveElement = {
         },
         paragraphs: {
           ar: [
-            "كانت المكدّسات القديمة في React (قبل Fiber) تنفّذ المصالحة بشكل عودي متزامن غير قابل للمقاطعة؛ إذا استغرقت شجرة كبيرة 80ms، تتجمّد نقرات المستخدم والرسوم المتحركة حتى تنتهي. جاءت **بنية Fiber** لتمثّل كل مكوّن أو عقدة DOM ككائن عمل مستقل يُدعى **Fiber Node** مرتبط بقائمة مترابطة (`child`, `sibling`, `return`) بدل الاعتماد على مكدّس JavaScript.",
+            "كانت المكدّسات القديمة في React (قبل Fiber) تنفّذ المقارنة والتحديث بشكل عودي متزامن غير قابل للمقاطعة؛ إذا استغرقت شجرة كبيرة 80ms، تتجمّد نقرات المستخدم والرسوم المتحركة حتى تنتهي. جاءت **بنية Fiber** لتمثّل كل مكوّن أو عقدة DOM ككائن عمل مستقل يُدعى **Fiber Node** مرتبط بقائمة مترابطة (`child`, `sibling`, `return`) بدل الاعتماد على مكدّس JavaScript.",
             "يحتفظ React بشجرتَين متوازيتَين بتقنية **التخزين المزدوج (Double Buffering)**: شجرة **`current`** التي تطابق ما هو معروض حاليًا على الشاشة، وشجرة **`workInProgress`** التي يبني عليها التحديث الجديد في الخلفية عبر مؤشّر `alternate` يربط كل عقدة بنظيرتها. بفضل هذه البنية، يستطيع React إيقاف العمل مؤقتًا لتمرير حدث مستخدم عاجل أو إطار رسم، ثم استئناف البناء أو التخلّي عنه دون ترك DOM في حالة غير مكتملة.",
           ],
           en: [
@@ -252,13 +252,13 @@ const saveElement = {
       },
       {
         title: {
-          ar: "قواعد المصالحة (Reconciliation) وفحص `StrictMode`",
+          ar: "قواعد المقارنة والتحديث (Reconciliation) وفحص `StrictMode`",
           en: "Reconciliation heuristics and `StrictMode` double-rendering",
         },
         paragraphs: {
           ar: [
             "مقارنة شجرتَين عشوائيتَين بأمثل طريقة رياضية تكلّف تعقيدًا زمنيًا `O(n^3)`، وهو غير عملي للواجهات. لذلك يعتمد React خوارزمية **مصالحة إرشادية (Heuristic)** بتعقيد `O(n)` قائمة على افتراضين ذكيَين: أولًا، عنصران من **نوعَين مختلفَين** (مثل `<div>` ثم `<section>` أو `<Counter>` ثم `<Timer>`) يُنتجان شجرتَين مختلفتَين كليًا، فيهدم React الشجرة القديمة مع حالتها ويبني الجديدة من الصفر. ثانيًا، عند بقاء النوع نفسه في الموضع نفسه، يحتفظ React بعقدة DOM والحالة الداخلية ويحدّث الـ `props` المتغيّرة فقط.",
-            "عند تغيّر ترتيب الأشقاء ضمن قائمة، تساعد خاصية **`key`** خوارزمية المصالحة على مطابقة كل عنصر بنظيره في التصيير السابق بدل مقارنة العناصر بالفهرس الأعمى. أما **`<StrictMode>`** في وضع التطوير فقط، فيستدعي React دوال المكوّنات **مرّتين** عمدًا لاكتشاف الآثار الجانبية غير النقية (مثل تعديل متغيّر خارجي أو مصفوفة واردة في `props`). لا يحدث هذا الاستدعاء المزدوج في بناء الإنتاج (Production Build).",
+            "عند تغيّر ترتيب الأشقاء ضمن قائمة، تساعد خاصية **`key`** خوارزمية المقارنة والتحديث على مطابقة كل عنصر بنظيره في التصيير السابق بدل مقارنة العناصر بالفهرس الأعمى. أما **`<StrictMode>`** في وضع التطوير فقط، فيستدعي React دوال المكوّنات **مرّتين** عمدًا لاكتشاف الآثار الجانبية غير النقية (مثل تعديل متغيّر خارجي أو مصفوفة واردة في `props`). لا يحدث هذا الاستدعاء المزدوج في بناء الإنتاج (Production Build).",
           ],
           en: [
             "General tree-diffing algorithms run in `O(n^3)` time, which is far too slow for interactive UIs. React uses an `O(n)` **heuristic reconciliation** based on two assumptions: (1) elements of **different types** (e.g., `<div>` replaced by `<section>`, or `<Counter>` swapped for `<Timer>`) produce different trees, so React tears down the old subtree and its state and mounts a fresh one; (2) elements of the **same type** at the same position keep the DOM node and state while updating changed props.",
@@ -322,7 +322,7 @@ export function App() {
           en: "Expecting `key` to appear inside `props`",
         },
         body: {
-          ar: "يحتفظ React بالـ `key` لنفسه لإدارة المصالحة ولا يمرّرها داخل `props`. إذا احتاج المكوّن إلى المعرّف نفسه، مرّره باسم صريح مثل `id={item.id}`.",
+          ar: "يحتفظ React بالـ `key` لنفسه لإدارة المقارنة والتحديث ولا يمرّرها داخل `props`. إذا احتاج المكوّن إلى المعرّف نفسه، مرّره باسم صريح مثل `id={item.id}`.",
           en: "React consumes `key` internally for reconciliation and never forwards it in `props`. If your component needs that identifier, pass it explicitly as `id={item.id}`.",
         },
       },
@@ -474,7 +474,7 @@ export function RenderPhaseDemo() {
         ],
         answer: 3,
         explanationAr:
-          "وفق قاعدة المصالحة، اختلاف نوع العنصر الجذر (`div` مقابل `section`) يجعل React يعامل الشجرة ككل بأنها جديدة.",
+          "وفق قاعدة المقارنة والتحديث، اختلاف نوع العنصر الجذر (`div` مقابل `section`) يجعل React يعامل الشجرة ككل بأنها جديدة.",
         explanationEn:
           "Under React's reconciliation heuristic, changing the element type (`div` vs `section`) tears down and remounts the entire subtree.",
       },
@@ -954,17 +954,17 @@ export function ProfilePage() {
   {
     slug: "lists-keys-conditional-rendering",
     titleAr:
-      "القوائم والمفاتيح والتصيير الشرطي: فخ `&&`، الهوية في المصالحة، وإعادة ضبط الحالة",
+      "القوائم والمفاتيح والتصيير الشرطي: فخ `&&`، الهوية في المقارنة والتحديث، وإعادة ضبط الحالة",
     titleEn:
       "Lists, Keys & Conditional Rendering: `&&` pitfall, reconciliation identity, and state reset",
     summaryAr:
-      "أنماط التصيير الشرطي الثلاثة (Early Return وTernary و`&&`) ولماذا يطبع `count && <Badge />` الرقم `0` في الواجهة، وتحويل المصفوفات بـ `.filter()` و`.map()`، ولماذا يعتمد React على `key` لتتبّع الهوية أثناء المصالحة، ومشاكل استخدام `index` كمفتاح مع المدخلات ذات الحالة وإعادة الترتيب، وكيفية إعادة ضبط حالة مكوّن بتغيير `key`، وتوليد معرّفات ثابتة عبر `crypto.randomUUID()`، واستخدام `<Fragment key={id}>`.",
+      "أنماط التصيير الشرطي الثلاثة (Early Return وTernary و`&&`) ولماذا يطبع `count && <Badge />` الرقم `0` في الواجهة، وتحويل المصفوفات بـ `.filter()` و`.map()`، ولماذا يعتمد React على `key` لتتبّع الهوية أثناء المقارنة والتحديث، ومشاكل استخدام `index` كمفتاح مع المدخلات ذات الحالة وإعادة الترتيب، وكيفية إعادة ضبط حالة مكوّن بتغيير `key`، وتوليد معرّفات ثابتة عبر `crypto.randomUUID()`، واستخدام `<Fragment key={id}>`.",
     summaryEn:
       "The three conditional rendering patterns (early returns, ternary, `&&`) and why `count && <Badge />` renders a stray `0`, list rendering with `.filter()`/`.map()`, why `key` preserves identity during reconciliation, index-as-key bugs with stateful inputs and reordering, resetting component state via `key`, generating stable IDs with `crypto.randomUUID()`, and `<Fragment key={id}>`.",
     duration: "70 دقيقة",
     source: "https://react.dev/learn/rendering-lists",
     prerequisitesAr: [
-      "الدرسان السابقان: بنية Fiber والمصالحة، والمكوّنات وقواعد JSX.",
+      "الدرسان السابقان: بنية Fiber والمقارنة والتحديث، والمكوّنات وقواعد JSX.",
       "إتقان `.map()` و`.filter()` في JavaScript.",
     ],
     prerequisitesEn: [
@@ -1035,7 +1035,7 @@ export function ProfilePage() {
         },
         paragraphs: {
           ar: [
-            "لتحويل مصفوفة بيانات إلى قائمة عناصر نستخدم `.filter()` (عند الحاجة للتصفية) ثم `.map()`. يحتاج كل عنصر في المصفوفة الناتجة إلى خاصية **`key`** فريدة وثابتة **بين إخوته** لتساعد خوارزمية المصالحة على معرفة أي عنصر تحرّك أو أُضيف أو حُذف دون تدمير العناصر الأخرى أو خلط حالتها.",
+            "لتحويل مصفوفة بيانات إلى قائمة عناصر نستخدم `.filter()` (عند الحاجة للتصفية) ثم `.map()`. يحتاج كل عنصر في المصفوفة الناتجة إلى خاصية **`key`** فريدة وثابتة **بين إخوته** لتساعد خوارزمية المقارنة والتحديث على معرفة أي عنصر تحرّك أو أُضيف أو حُذف دون تدمير العناصر الأخرى أو خلط حالتها.",
             "يُعدّ استخدام فهرس المصفوفة (**`index`**) كمفتاح خطأً خطيرًا إذا كانت القائمة قابلة **لإعادة الترتيب أو الإدراج في البداية أو الحذف** وتحتوي على مدخلات ذات حالة (مثل `<input>` غير منضبط أو خانة اختيار أو تركيز). لأن `index` مرتبط بالموقع لا بالبيانات، فعند حذف العنصر الأول ينزلق الفهرس `0` للعنصر الثاني فتلتصق القيمة المكتوبة في الحقل القديم بالعنصر الخاطئ!",
           ],
           en: [
@@ -1238,7 +1238,7 @@ export function TodoList() {
     ],
     takeawaysAr: [
       "استخدم `count > 0 && <Component />` بدل `count && <Component />` حتى لا يطبع React الرقم `0` في الواجهة.",
-      "الـ `key` تعرّف هوية العنصر بين إخوته أثناء المصالحة؛ تجنّب `index` في القوائم القابلة لإعادة الترتيب أو الحذف أو الإضافة.",
+      "الـ `key` تعرّف هوية العنصر بين إخوته أثناء المقارنة والتحديث؛ تجنّب `index` في القوائم القابلة لإعادة الترتيب أو الحذف أو الإضافة.",
       "ولّد المعرّفات بـ `crypto.randomUUID()` عند إنشاء البيانات، لا أثناء التصيير أبدًا.",
       "تغيير `key` يعيد ضبط حالة المكوّن بنظافة، و`<Fragment key={id}>` يجمع عدة عقد شقيقة دون DOM زائد.",
     ],
