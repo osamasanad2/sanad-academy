@@ -68,16 +68,16 @@ export const gitGithubUnit3Part2Lessons: CourseLesson[] = [
         },
         code: {
           language: "bash",
-          snippet: `# Find beginner-friendly issues in a project you use.
+          snippet: `# ابحث عن قضايا صديقة للمبتدئين في مشروع تستخدمه.
 gh search issues --repo <owner>/<project> \
   --label "good first issue" --state open --limit 10
 
-# Check project health before investing hours.
+# افحص صحة المشروع قبل استثمار ساعات.
 gh repo view <owner>/<project> \
   --json pushedAt,stargazerCount,description
 gh pr list --repo <owner>/<project> --state merged --limit 5
 
-# Read the rules before touching code.
+# اقرأ القواعد قبل لمس الكود.
 gh repo clone <owner>/<project> -- --depth 1
 cat CONTRIBUTING.md CODE_OF_CONDUCT.md 2>/dev/null | head -80`,
           explanation: {
@@ -116,15 +116,15 @@ cat CONTRIBUTING.md CODE_OF_CONDUCT.md 2>/dev/null | head -80`,
         },
         code: {
           language: "bash",
-          snippet: `# Fork, clone your fork, wire upstream, stay current.
+          snippet: `# تفرّع، استنسخ تفرعك، صِل upstream، ابقَ محدثًا.
 gh repo fork <owner>/<project> --clone
 cd <project>
 git remote add upstream https://github.com/<owner>/<project>.git
 git fetch upstream && git switch main && git merge upstream/main
 
-# One focused branch for one issue; sign off if DCO is required.
+# فرع مركز واحد لقضية واحدة؛ وقّع إن كان DCO مطلوبًا.
 git switch -c fix/empty-search-crash
-# ... implement, following CONTRIBUTING.md conventions ...
+# ... نفّذ، متبعًا اتفاقات CONTRIBUTING.md ...
 npm test && npm run lint
 git commit -s -am "fix: handle empty search query without crashing"
 git push -u origin fix/empty-search-crash
@@ -244,9 +244,9 @@ Tested: npm test (all pass), manual empty-search check."`,
         },
         code: {
           language: "md",
-          snippet: `# Portfolio evidence entry (honest, verifiable)
+          snippet: `# مدخل دليل ملف أعمال (صادق، قابل للتحقق)
 
-## Open-source contribution: <project> (12k stars, TypeScript)
+## مساهمة مفتوحة المصدر: <project> (12k نجمة، TypeScript)
 - Merged PR: https://github.com/<owner>/<project>/pull/456
 - Problem: empty search query crashed the parser for all users.
 - Fix: guard clause + regression test; reviewed by 2 maintainers.
@@ -337,11 +337,11 @@ Tested: npm test (all pass), manual empty-search check."`,
         },
         solution: {
           language: "bash",
-          code: `# 1) Health check + beginner issue (documented in learning log)
+          code: `# 1) فحص صحة + قضية مبتدئ (موثق في سجل تعلم)
 gh search issues --repo <owner>/<project> \
   --label "good first issue" --state open
-# 2) Comment intent on the issue, wait for a signal.
-# 3) Fork, branch, implement per CONTRIBUTING.md, test locally.
+# 2) علّق النية على القضية، انتظر إشارة.
+# 3) تفرّع، فرع، نفّذ بحسب CONTRIBUTING.md، اختبر محليًا.
 gh repo fork <owner>/<project> --clone
 git switch -c fix/<issue-slug>
 npm test && npm run lint
@@ -349,7 +349,7 @@ git commit -s -am "fix: <focused change> (Fixes #<issue>)"
 git push -u origin fix/<issue-slug>
 gh pr create --title "fix: <focused change>" \
   --body "Fixes #<issue>. Problem, solution, and test evidence..."
-# 4) Respond to review, update branch, merge, document evidence.`,
+# 4) رد على المراجعة، حدّث الفرع، ادمج، وثّق الدليل.`,
           explanation: {
             ar: "دورة كاملة بفحص صحة وتعليق نية وفرع مركز واختبار محلي وطلب سحب موثق، مع سجل تعلم يحوّل التجربة إلى مهارة قابلة للتكرار.",
             en: "A full cycle with health check, intent comment, focused branch, local testing and a documented pull request, with a learning log turning the experience into repeatable skill.",
@@ -383,13 +383,13 @@ gh pr create --title "fix: <focused change>" \
         },
         solution: {
           language: "md",
-          code: `# Portfolio + community depth
+          code: `# ملف أعمال + عمق مجتمع
 
-## Contribution: <project>
+## مساهمة: <project>
 - Merged PR link, problem, fix, tests, reviewer count.
 - Skills: foreign-code reading, review response, DCO workflow.
 
-## Reviewing others
+## مراجعة آخرين
 - Reviewed PR #<n>: suggested a regression test for the empty
   input case, with a concrete example; author added it.
 - Reflection: reviewing foreign code taught me to write smaller
@@ -454,8 +454,8 @@ gh pr create --title "fix: <focused change>" \
     ],
     playgroundMode: "readonly",
     code: `// git-open-source-contribution-demo.js
-// Simulates contribution readiness scoring: project health,
-// issue fit, and pull-request quality before you invest hours.
+// يحاكي تقييم جاهزية مساهمة: صحة مشروع،
+// ملاءمة قضية، وجودة طلب سحب قبل استثمار ساعات.
 
 function scoreProject(p) {
   let score = 0;
@@ -655,11 +655,11 @@ console.log("Lesson: health first, small focused PR, documented testing.");`,
         code: {
           language: "bash",
           snippet: `#!/bin/sh
-# .git/hooks/pre-commit -- fast checks on staged content only.
+# .git/hooks/pre-commit -- فحوص سريعة على محتوى مجهز فقط.
 staged=$(git diff --cached --name-only)
 [ -z "$staged" ] && exit 0
 
-# Block forgotten conflict markers and obvious secrets.
+# احظر علامات تعارض منسية وأسرارًا واضحة.
 if git diff --cached | grep -E '^\\+.*(<<<<<<<|=======|>>>>>>>)' >/dev/null; then
   echo "pre-commit: conflict markers in staged changes. Resolve them first."
   exit 1
@@ -705,12 +705,12 @@ exit 0`,
         },
         code: {
           language: "bash",
-          snippet: `# Husky-style: hooks tracked in the repo, inherited on setup.
+          snippet: `# بأسلوب Husky: خطافات متتبعة في المستودع، موروثة عند الإعداد.
 git config core.hooksPath .husky
 mkdir -p .husky
 cat > .husky/commit-msg <<'HOOK'
 #!/bin/sh
-# Enforce Conventional Commits: type(scope): description
+# افرض Conventional Commits: type(scope): description
 msg=$(head -n 1 "$1")
 pattern='^(feat|fix|docs|refactor|test|chore)(\\([a-z0-9-]+\\))?: .{10,72}$'
 if ! echo "$msg" | grep -Eq "$pattern"; then
@@ -722,7 +722,7 @@ HOOK
 chmod +x .husky/commit-msg
 git add .husky/commit-msg
 git commit -m "chore: share commit-msg hook with the team"
-# The same rule is re-checked in CI: local teaches, server guarantees.`,
+# نفس القاعدة تُفحص مجددًا في CI: المحلي يعلّم، الخادم يضمن.`,
           explanation: {
             ar: "خطاف متعقَّب داخل المستودع يرثه الفريق عبر `core.hooksPath`، يفرض رسائل `Conventional Commits` برسالة تعليمية، ويعاد فحصه في `CI`.",
             en: "A tracked in-repository hook inherited via core.hooksPath, enforcing Conventional Commits messages with a teaching message, re-checked in CI.",
@@ -835,16 +835,16 @@ git commit -m "chore: share commit-msg hook with the team"
         },
         code: {
           language: "bash",
-          snippet: `# gh CLI automation: label PRs by touched area, report stale ones.
+          snippet: `# أتمتة gh CLI: وسم PRs بمنطقة اللمس، بلّغ القديمة.
 gh pr list --state open --json number,title,updatedAt \
   --jq '.[] | select(.updatedAt < "2026-12-01") | "#\\(.number) \\(.title)"'
 
-# Create a release with generated notes from a signed tag.
+# أنشئ إصدارًا بملاحظات مولدة من وسم موقّع.
 git tag -s v1.5.0 -m "Release 1.5.0" && git push origin v1.5.0
 gh release create v1.5.0 --generate-notes --verify-tag
 
-# API access with a scoped token from the environment, never in code.
-# GH_TOKEN is injected by the secret manager / CI secrets.
+# وصول API برمز محدد النطاق من البيئة، أبدًا في الكود.
+# GH_TOKEN محقون بمدير الأسرار / أسرار CI.
 gh api repos/<owner>/<project>/issues \
   -f title="Automated: nightly check failed" \
   -f body="Created by automation. Run: <link>. Owner: platform team."`,
@@ -950,10 +950,10 @@ HOOK
 chmod +x .husky/pre-commit .husky/commit-msg
 git config core.hooksPath .husky
 
-git commit --allow-empty -m "update"          # rejected, teaching
+git commit --allow-empty -m "update"          # مرفوض، تعليمي
 git commit --allow-empty -m "chore: verify shared hooks work"  # passes
-# Server guarantee: CI re-checks messages + branch protection
-# requires green checks before merge. Local teaches, server ensures.`,
+# ضمان خادم: CI يعيد فحص الرسائل + حماية فرع
+# تتطلب فحوصًا خضراء قبل الدمج. المحلي يعلّم، الخادم يضمن.`,
           explanation: {
             ar: "خطافان متعقَّبان يرثهما الفريق، مختبران بحالات رفض وقبول مقصودة، وفحص خادم مقابل يحوّل التعليم المحلي إلى ضمان.",
             en: "Two tracked hooks the team inherits, tested with deliberate rejection and acceptance cases, and a matching server check turning local teaching into guarantee.",
@@ -988,9 +988,9 @@ git commit --allow-empty -m "chore: verify shared hooks work"  # passes
         solution: {
           language: "bash",
           code: `#!/bin/sh
-# Automation: weekly stale-PR report (read-only).
-# Owner: platform team. Schedule: Mondays. Stop: disable workflow.
-# Permissions: read-only token from secret manager, never in code.
+# أتمتة: تقرير PR قديمة أسبوعي (للقراءة فقط).
+# مالك: فريق منصة. جدول: اثنين. إيقاف: عطّل سير العمل.
+# أذونات: رمز للقراءة فقط من مدير أسرار، أبدًا في الكود.
 set -eu
 cutoff=$(date -d '14 days ago' +%F 2>/dev/null || date -v-14d +%F)
 echo "Pull requests untouched since before $cutoff:"
@@ -1058,8 +1058,8 @@ echo "Action: owners comment status or close with explanation."`,
     ],
     playgroundMode: "readonly",
     code: `// git-automation-hooks-demo.js
-// Simulates a commit-msg linter and a pre-commit staged scanner:
-// local hooks teach instantly; the server re-check guarantees.
+// يحاكي مدقق رسائل التزام وماسح مجهز قبل الالتزام:
+// خطافات محلية تعلّم فورًا؛ إعادة فحص الخادم تضمن.
 
 const allowedTypes = ["feat", "fix", "docs", "refactor", "test", "chore"];
 
@@ -1250,7 +1250,7 @@ console.log("Lesson: local hooks teach instantly; server checks guarantee.");`,
         },
         code: {
           language: "bash",
-          snippet: `# Ownership routing: GitHub auto-requests these reviewers.
+          snippet: `# توجيه ملكية: GitHub يطلب هؤلاء المراجعين تلقائيًا.
 cat > .github/CODEOWNERS <<'OWNERS'
 /apps/web/        @acme/web-team
 /services/api/    @acme/backend
@@ -1258,17 +1258,17 @@ cat > .github/CODEOWNERS <<'OWNERS'
 /docs/            @acme/web-team @acme/backend
 OWNERS
 
-# Branch protection checklist for main (Settings -> Branches):
-# [x] Require a pull request before merging
-# [x] Require approvals: 1, dismiss stale approvals on new pushes
-# [x] Require review from Code Owners
-# [x] Require status checks: build, test, lint (strict, up to date)
-# [x] Block force pushes and branch deletion
-# [x] Apply rules to administrators (no permanent back door)
+# قائمة حماية فرع main (Settings -> Branches):
+# [x] اطلب طلب سحب قبل الدمج
+# [x] اطلب موافقات: 1، ارفض موافقات قديمة عند دفعات جديدة
+# [x] اطلب مراجعة من Code Owners
+# [x] اطلب فحوص حالة: بناء، اختبار، lint (صارم، محدث)
+# [x] احظر الدفع القسري وحذف الفرع
+# [x] طبّق القواعد على المديرين (بلا باب خلفي دائم)
 
-# Prove it with deliberate attempts (record results as evidence):
+# أثبته بمحاولات متعمدة (سجّل النتائج دليلًا):
 git switch main && git commit --allow-empty -m "test: direct push"
-git push   # MUST be rejected by protection`,
+git push   # يجب أن ترفضه الحماية`,
           explanation: {
             ar: "ملكية معلنة توجه المراجعة آليًا، وقائمة حماية كاملة تشمل المديرين، واختبار رفض مقصود يثبت أن الحماية تعمل لا أنها مكتوبة فقط.",
             en: "Declared ownership routing review automatically, a complete protection checklist including admins, and a deliberate rejection test proving protection works, not merely that it is written.",
@@ -1305,7 +1305,7 @@ git push   # MUST be rejected by protection`,
         },
         code: {
           language: "yaml",
-          snippet: `# .github/workflows/ci.yml -- required checks on every PR.
+          snippet: `# .github/workflows/ci.yml -- فحوص مطلوبة على كل PR.
 name: CI
 on:
   pull_request:
@@ -1374,7 +1374,7 @@ jobs:
         },
         code: {
           language: "bash",
-          snippet: `# Self-assessment evidence pack: gather links before scoring.
+          snippet: `# حزمة دليل تقييم ذاتي: اجمع الروابط قبل التقييم.
 gh api repos/<owner>/<project>/branches/main/protection \
   --jq '{reviews: .required_pull_request_reviews.required_approving_review_count,
          checks: .required_status_checks.contexts,
@@ -1383,9 +1383,9 @@ gh pr list --state merged --limit 5 --json number,title,url
 gh run list --limit 5
 gh release list --limit 3
 git tag -v "$(git describe --tags --abbrev=0)"
-# Score each rubric axis ONLY where this evidence opens and proves it.
-# Deductions: committed secret = security axis 0 until rotated+rewritten;
-# direct push possible = protection axis 0; red mergeable = CI axis 0.`,
+# قيّم كل محور سلّم فقط حيث يفتح هذا الدليل ويثبت.
+# خصومات: سر ملتزم = محور أمان 0 حتى يُدوَّر+يُعاد كتابته؛
+# دفع مباشر ممكن = محور حماية 0؛ قابل دمج أحمر = محور CI 0.`,
           explanation: {
             ar: "حزمة أدلة بأوامر تجمع إعدادات الحماية والطلبات المدمجة وسجلات الفحص والإصدارات والوسم الموقّع قبل منح أي نقطة في السلّم.",
             en: "An evidence pack of commands gathering protection settings, merged requests, check logs, releases and the signed tag before granting any rubric point.",
@@ -1589,20 +1589,20 @@ git tag -v "$(git describe --tags --abbrev=0)"
         },
         solution: {
           language: "bash",
-          code: `# Build order = rubric order. Evidence collected per axis.
-# 1) Protection + CODEOWNERS, then deliberate rejection tests.
-# 2) CI workflow (build/test/lint) named as required checks.
-# 3) Secret scanning + push protection + signed commits/tags.
-# 4) Release: signed tag, generated+edited notes, hotfix rehearsal.
-# 5) README setup tried clean, CONTRIBUTING, templates.
-# 6) Workflow decision doc, short branches, conventional messages.
-# 7) Shared hooks tested, one scoped gh automation documented.
+          code: `# ترتيب بناء = ترتيب سلّم. دليل جُمع لكل محور.
+# 1) حماية + CODEOWNERS، ثم اختبارات رفض متعمدة.
+# 2) سير عمل CI (بناء/اختبار/lint) مسمى فحوصًا مطلوبة.
+# 3) مسح أسرار + حماية دفع + التزامات/وسوم موقعة.
+# 4) إصدار: وسم موقّع، ملاحظات مولدة+محررة، تمرين إصلاح عاجل.
+# 5) إعداد README مجرّب نظيفًا، CONTRIBUTING، قوالب.
+# 6) مستند قرار سير عمل، فروع قصيرة، رسائل تقليدية.
+# 7) خطافات مشتركة مختبرة، أتمتة gh محددة واحدة موثقة.
 
 gh api repos/<owner>/<project>/branches/main/protection
 gh pr list --state merged --limit 5
 gh run list --limit 5
 gh release list --limit 3
-# Evidence pack: links + rejection-test results + rubric score sheet.`,
+# حزمة دليل: روابط + نتائج اختبار رفض + ورقة درجة سلّم.`,
           explanation: {
             ar: "بناء بترتيب أوزان السلّم مع جمع دليل كل محور لحظة إتمامه واختبارات رفض مقصودة، فيكون التسليم إثبات نظام عامل لا قائمة إعدادات.",
             en: "Building in rubric-weight order, collecting each axis's evidence at completion with deliberate rejection tests, so delivery proves a working system, not a settings list.",
@@ -1636,7 +1636,7 @@ gh release list --limit 3
         },
         solution: {
           language: "md",
-          code: `# Rubric self-assessment (evidence-linked)
+          code: `# تقييم ذاتي بالسلّم (مرتبط بدليل)
 
 | Axis | Weight | Score | Evidence |
 |---|---|---|---|
@@ -1649,7 +1649,7 @@ gh release list --limit 3
 | Hooks and automation | 5 | 5 | tracked hooks, rejection cases |
 | Total | 100 | 81 | deductions: none fatal |
 
-## Gap plan (impact / cost, owner, date)
+## خطة فجوات (أثر / كلفة، مالك، تاريخ)
 1. Fix 2 setup-doc stumbles (+4 docs) - owner: me - this week.
 2. Rehearse hotfix with second teammate (+5 release) - next week.
 3. Quarterly re-assessment with fresh evidence.`,
@@ -1713,8 +1713,8 @@ gh release list --limit 3
     ],
     playgroundMode: "readonly",
     code: `// git-capstone-team-repository-demo.js
-// Rubric calculator: weighted axes summing to exactly 100,
-// evidence-gated points, and explicit fatal deductions.
+// حاسبة سلّم: محاور موزونة تجمع 100 تمامًا،
+// نقاط مقيدة بدليل، وخصومات قاتلة صريحة.
 
 const rubric = [
   { axis: "Branch protection and reviews", weight: 20, earned: 17 },
