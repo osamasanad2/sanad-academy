@@ -625,7 +625,7 @@ func main() {
     ],
     playgroundMode: "readonly",
     code: `// go-observability-security-demo.js
-// Simulates structured logging and strict config loading.
+// يحاكي تسجيلًا مهيكلًا وتحميل إعدادات صارمًا.
 function log(level, msg, fields) {
   console.log(JSON.stringify({ level, msg, ...fields }));
 }
@@ -1092,8 +1092,8 @@ jobs:
 
 import "fmt"
 
-// Users verify downloads by comparing sha256sum output with the
-// published checksum file before running any binary.
+// مستخدمون يتحققون تنزيلات بمقارنة مخرج sha256sum بـ
+// ملف مجموع اختباري منشور قبل تشغيل أي ثنائي.
 func main() {
 	version := "v1.2.0"
 	platforms := []struct{ goos, goarch, out string }{
@@ -1233,7 +1233,7 @@ func main() {
     ],
     playgroundMode: "readonly",
     code: `// go-deployment-demo.js
-// Simulates cross-compilation commands and deployment gates.
+// يحاكي أوامر ترجمة متقاطعة وبوابات نشر.
 const version = "v1.2.0";
 for (const [goos, goarch, out] of [
   ["linux", "amd64", "app-linux-amd64"],
@@ -1976,7 +1976,7 @@ func main() {
     ],
     playgroundMode: "readonly",
     code: `// go-capstone-project-demo.js
-// Simulates rubric scoring with evidence per item.
+// يحاكي تقييم سلّم بدليل لكل بند.
 const items = [
   ["correctness and layers", 25, true],
   ["security and authorization", 20, true],
