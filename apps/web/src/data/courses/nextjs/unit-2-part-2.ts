@@ -257,7 +257,7 @@ export default function ModalDefault() {
           snippet: `// شجرة مجلدات:
 // app/courses/
 // ├── layout.tsx                       -> يعرض {children} و{modal}
-// ├── page.tsx                         -> /courses (catalog grid with <Link href="/courses/nextjs">)
+// ├── page.tsx                         -> /courses (شبكة كتالوج بـ <Link href="/courses/nextjs">)
 // ├── [slug]/
 // │   └── page.tsx                     -> صفحة مستقلة كاملة عند إعادة تحميل صلبة / رابط مباشر
 // └── @modal/
@@ -763,7 +763,7 @@ export default async function InterceptedLessonModal({
     ],
     playgroundMode: "readonly",
     code: `// مرجع نافذة مسار متوازٍ ومعترض كامل (Next.js 15/16)
-// File 1: app/courses/layout.tsx
+// ملف 1: app/courses/layout.tsx
 import type { ReactNode } from "react";
 
 interface CoursesLayoutProps {
@@ -780,12 +780,12 @@ export default function CoursesLayout({ children, modal }: CoursesLayoutProps) {
   );
 }
 
-// File 2: app/courses/@modal/default.tsx
+// ملف 2: app/courses/@modal/default.tsx
 export function ModalDefault() {
   return null;
 }
 
-// File 3: app/courses/@modal/(.)[slug]/page.tsx
+// ملف 3: app/courses/@modal/(.)[slug]/page.tsx
 import { notFound } from "next/navigation";
 
 interface CoursePreview {
