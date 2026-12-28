@@ -16,6 +16,8 @@ import {
   TextbookSections,
 } from "@/components/course/textbook-sections";
 import { getCourseModules, getModuleForLesson } from "@/data/course-modules";
+import { LessonInteractiveVisual } from "@/components/course/lesson-interactive";
+import { getLessonInteractive } from "@/data/lesson-interactives";
 
 type CourseLessonProps = {
   params: Promise<{ course: string; lesson: string }>;
@@ -157,6 +159,20 @@ export default async function CourseLessonPage({ params }: CourseLessonProps) {
                   ar ? lesson.prerequisitesAr : lesson.prerequisitesEn
                 }
               />
+
+              {(() => {
+                const interactive = getLessonInteractive(
+                  course.slug,
+                  lesson.slug,
+                );
+                return interactive ? (
+                  <LessonInteractiveVisual
+                    interactive={interactive}
+                    key={lesson.slug}
+                    locale={locale}
+                  />
+                ) : null;
+              })()}
 
               <TextbookSections
                 locale={locale}
