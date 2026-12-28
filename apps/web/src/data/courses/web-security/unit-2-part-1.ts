@@ -1,0 +1,1837 @@
+import type { CourseLesson } from "@/data/course-types";
+
+export const webSecurityUnit2Part1Lessons: CourseLesson[] = [
+  {
+    slug: "authentication-passwords-mfa",
+    titleAr:
+      "المصادقة وكلمات المرور وMFA (Authentication, Passwords & MFA): تجزئة قوية وحد معدل ومفاتيح مرور",
+    titleEn:
+      "Authentication, passwords, and MFA: strong hashing, rate limiting, and passkeys",
+    summaryAr:
+      "المصادقة بوابة كل شيء: كلمة مرور مسربة معاد استخدامها تفتح حسابات بلا أي ثغرة برمجية. نبني مصادقة حديثة: سياسة كلمات طويلة بلا قواعد تعقيد عقيمة، فحص كلمات مسربة، تجزئة Argon2id أو bcrypt بملح فريد، حد معدل وقفل تدريجي ضد حشو الاعتماديات، MFA وTOTP ومفاتيح مرور Passkeys مقاومة للتصيد، واستعادة حساب لا تكون الحلقة الأضعف.",
+    summaryEn:
+      "Authentication is the gate to everything: a leaked reused password opens accounts with no software flaw at all. We build modern authentication: long-password policy without sterile complexity rules, breached-password screening, Argon2id or bcrypt hashing with unique salts, rate limiting and progressive lockout against credential stuffing, MFA, TOTP, and phishing-resistant passkeys, and account recovery that is not the weakest link.",
+    duration: "70 دقيقة",
+    source: "https://pages.nist.gov/800-63-3/",
+    prerequisitesAr: [
+      "مدخل الأمن السيبراني: هوية وMFA بعمق مدخل؛ هنا عمق مطور الويب.",
+      "وحدة أولى: حدود ثقة وCSRF وكوكيز جلسات.",
+      "حسابات تجريبية في مختبرك فقط؛ لا تجريب كلمات على حسابات غيرك أبدًا.",
+    ],
+    prerequisitesEn: [
+      "Cybersecurity foundations: identity and MFA at intro depth; here developer depth.",
+      "Unit one: trust boundaries, CSRF, and session cookies.",
+      "Test accounts in your lab only; never try passwords on others' accounts.",
+    ],
+    objectivesAr: [
+      "تصميم سياسة كلمات مرور حديثة: طول وفحص تسريب بلا انتهاء دوري قسري.",
+      "تخزين كلمات المرور بـArgon2id أو bcrypt بملح فريد ومعاملات مضبوطة.",
+      "صد حشو الاعتماديات والتخمين بحد معدل وقفل تدريجي وكشف شذوذ.",
+      "تطبيق MFA بـTOTP ومفاتيح مرور واختيار العامل بحسب الحساسية.",
+      "تصميم استعادة حساب آمنة لا تهزم المصادقة كلها.",
+    ],
+    objectivesEn: [
+      "Design a modern password policy: length and breach screening without forced periodic expiry.",
+      "Store passwords with Argon2id or bcrypt, unique salts, tuned parameters.",
+      "Resist credential stuffing and guessing with rate limiting, progressive lockout, anomaly detection.",
+      "Implement MFA with TOTP and passkeys, choosing factors by sensitivity.",
+      "Design secure account recovery that does not defeat all authentication.",
+    ],
+    explanationAr: [
+      "أخطر هجمات المصادقة لا تخترق تشفيرًا بل تستغل بشرًا: قوائم كلمات مسربة من اختراقات سابقة تُجرب آليًا على موقعك (Credential Stuffing) فتنجح حيث أعاد المستخدم كلمته. لذلك سياسة NIST الحديثة: شجع الطول (عبارة مرور طويلة)، اسمح باللصق ومديري كلمات المرور، افحص الكلمات الجديدة ضد قوائم مسربة وارفض المعروفة، ولا تفرض تغييرًا دوريًا ولا قواعد تعقيد تدفع لأنماط متوقعة كحرف كبير ورقم ورمز في النهاية.",
+      "تخزين كلمات المرور تجزئة بطيئة مملحة لا تشفير قابل للفك ولا تجزئة سريعة: Argon2id خيار أول حديث، أو bcrypt واسع الدعم، بملح عشوائي فريد لكل كلمة تولده المكتبة، ومعاملات كلفة مضبوطة على عتادك (نحو ربع إلى نصف ثانية للتحقق). SHA-256 وحده كارثة لأنه سريع فيسمح بتخمين مليارات المرشحات على GPU إن تسربت القاعدة. ولا تخزن كلمات أبدًا بنص صريح أو ترميز قابل للعكس، ولا تسجلها في سجلات.",
+      "الدفاع عند باب الدخول طبقات: حد معدل لكل حساب وعنوان IP، تأخير وقفل تدريجي بعد فشل متكرر دون قفل دائم يتيح حجب صاحب الحساب، كشف أنماط آلية وبصمات أجهزة غريبة، وتنبيه المستخدم بدخول جديد. رسائل خطأ موحدة لا تكشف وجود الحساب من عدمه في الدخول والاستعادة، وتوقيت رد متقارب. وCAPTCHA عند الشذوذ لا جدارًا دائمًا يعاقب الجميع.",
+      "MFA يضيف عاملًا ثانيًا: TOTP رموز زمنية من تطبيق مصادقة أفضل من SMS المعرض لتبديل الشريحة، ومفاتيح المرور Passkeys (WebAuthn) الأقوى: مفتاح خاص على جهاز المستخدم يوقع تحديًا مرتبطًا بنطاق موقعك فلا يعمل على موقع تصيد مشابه. اطلب MFA للحسابات الحساسة والإدارية إلزاميًا، وشجعه للجميع، ووفّر رموز استعادة أحادية الاستخدام مخزنة مجزأة. واستعادة الحساب ببريد برابط موقع قصير العمر أحادي الاستخدام، لا أسئلة أمان سهلة التخمين.",
+    ],
+    explanationEn: [
+      "The most dangerous authentication attacks break no cryptography; they exploit humans: leaked password lists from prior breaches are tried automatically against your site (credential stuffing), succeeding wherever users reused passwords. Hence modern NIST policy: encourage length (long passphrases), allow pasting and password managers, screen new passwords against breached lists and reject known ones, and impose no periodic change or complexity rules pushing predictable patterns like capital, digit, symbol at the end.",
+      "Password storage is slow salted hashing, never reversible encryption or fast hashing: Argon2id is the modern first choice, or widely supported bcrypt, with a unique random salt per password generated by the library and cost parameters tuned to your hardware (roughly a quarter to half second per verification). SHA-256 alone is a disaster because it is fast, allowing billions of guesses on GPUs if the database leaks. Never store passwords in plaintext or reversible encoding, and never log them.",
+      "Defense at the login door is layered: rate limits per account and IP, progressive delay and lockout after repeated failure without permanent lock enabling owner denial, automated-pattern and strange-device detection, and new-login user alerts. Uniform error messages revealing neither account existence in login and recovery, with similar response timing. CAPTCHA on anomaly, not a permanent wall punishing everyone.",
+      "MFA adds a second factor: TOTP time codes from an authenticator app beat SMS vulnerable to SIM swap, and passkeys (WebAuthn) are strongest: a private key on the user's device signs a challenge bound to your domain, useless on a lookalike phishing site. Require MFA for sensitive and admin accounts, encourage it for all, and provide single-use recovery codes stored hashed. Account recovery via signed short-lived single-use email links, never guessable security questions.",
+    ],
+    sections: [
+      {
+        title: {
+          ar: "تجزئة كلمات مرور بمعاملات مضبوطة",
+          en: "Password hashing with tuned parameters",
+        },
+        paragraphs: {
+          ar: [
+            "مكتبة الإطار أو مكتبة معروفة تولد الملح وتدير صيغة التخزين والترقية؛ مهمتك اختيار خوارزمية حديثة ومعاملات كلفة وقياس زمن التحقق على عتاد الإنتاج، وخطة إعادة تجزئة عند الدخول الناجح إن رفعت المعاملات لاحقًا.",
+            "فلفل (Pepper) سري خادمي إضافي خيار متقدم يتطلب إدارة أسرار دقيقة؛ لا يعوض ضعف الخوارزمية ولا يبرر تأجيل Argon2id أو bcrypt.",
+          ],
+          en: [
+            "Framework or known libraries generate salt and manage storage format and upgrades; your job is choosing a modern algorithm and cost parameters, measuring verification time on production hardware, and planning rehash-on-login when raising parameters later.",
+            "A server-side pepper secret is an advanced option requiring careful secret management; it neither compensates for a weak algorithm nor justifies delaying Argon2id or bcrypt.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet:
+            "# Password hashing with a vetted library (concept sketch)\nfrom argon2 import PasswordHasher\nph = PasswordHasher(time_cost=3, memory_cost=65536, parallelism=4)\nstored = ph.hash(user_password)          # unique salt inside\n# On login:\ntry:\n    ph.verify(stored, entered_password)\n    if ph.check_needs_rehash(stored):\n        stored = ph.hash(entered_password)  # upgrade parameters\n    grant_session()\nexcept Exception:\n    generic_login_failure()               # uniform message + rate limit",
+          explanation: {
+            ar: "مكتبة معروفة وملح فريد ومعاملات مضبوطة وترقية عند الدخول.",
+            en: "Known library, unique salt, tuned parameters, upgrade on login.",
+          },
+          expectedOutput: "verify ok / generic failure",
+        },
+        table: {
+          title: {
+            ar: "قرار: عامل مصادقة وقوته وموضعه",
+            en: "Decision: authentication factor, strength, and place",
+          },
+          headers: {
+            ar: ["العامل", "القوة", "ملاحظة"],
+            en: ["Factor", "Strength", "Note"],
+          },
+          rows: [
+            {
+              cellsAr: [
+                "كلمة طويلة مفحوصة التسريب",
+                "أساس مقبول مع حد معدل",
+                "عبارة مرور ومدير كلمات",
+              ],
+              cellsEn: [
+                "Long breach-screened password",
+                "Acceptable base with rate limiting",
+                "Passphrase and password manager",
+              ],
+            },
+            {
+              cellsAr: [
+                "TOTP تطبيق مصادقة",
+                "قوي ضد إعادة الاستخدام",
+                "أفضل من SMS بوضوح",
+              ],
+              cellsEn: [
+                "Authenticator TOTP",
+                "Strong against reuse",
+                "Clearly better than SMS",
+              ],
+            },
+            {
+              cellsAr: ["SMS", "أضعف العوامل الثانية", "تبديل شريحة واعتراض"],
+              cellsEn: [
+                "SMS",
+                "Weakest second factor",
+                "SIM swap and interception",
+              ],
+            },
+            {
+              cellsAr: [
+                "مفتاح مرور WebAuthn",
+                "الأقوى: مقاوم تصيد بنيويًا",
+                "مرتبط بالأصل ولا سر مشترك",
+              ],
+              cellsEn: [
+                "WebAuthn passkey",
+                "Strongest: structurally phishing-resistant",
+                "Origin-bound, no shared secret",
+              ],
+            },
+          ],
+        },
+        callout: {
+          kind: "warning",
+          title: {
+            ar: "تحذير: SHA-256 وحده لتخزين كلمات المرور إهمال",
+            en: "Warning: SHA-256 alone for password storage is negligence",
+          },
+          body: {
+            ar: "سرعته عدوّك عند تسرب القاعدة؛ التجزئة البطيئة المملحة وحدها تصمم لهذا السيناريو.",
+            en: "Its speed is your enemy when the database leaks; slow salted hashing alone is designed for that scenario.",
+          },
+        },
+      },
+      {
+        title: {
+          ar: "حد معدل وقفل تدريجي ضد حشو الاعتماديات",
+          en: "Rate limiting and progressive lockout against credential stuffing",
+        },
+        paragraphs: {
+          ar: [
+            "عدادات فشل لكل حساب وIP وبصمة جهاز، بتأخير متصاعد وعتبة CAPTCHA ثم قفل مؤقت، مع تنبيه صاحب الحساب ومسار استعادة شرعي لا يعاقب الضحية. راقب نسب الفشل الجماعية؛ موجة حشو تظهر قفزة فشل من عناوين موزعة.",
+            "حد المعدل على الاستعادة وإنشاء الحساب والتحقق من الرموز أيضًا؛ كل باب مصادقة سطح تخمين.",
+          ],
+          en: [
+            "Failure counters per account, IP, and device fingerprint, with escalating delay, CAPTCHA threshold, then temporary lock, plus owner alerts and a legitimate recovery path not punishing the victim. Monitor aggregate failure rates; a stuffing wave shows as failure spikes from distributed addresses.",
+            "Rate-limit recovery, account creation, and code verification too; every authentication door is a guessing surface.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet:
+            "# Progressive login throttling sketch\ndef login_attempt(account, ip, password_ok):\n    fails = failure_count(account, ip, window_minutes=15)\n    if fails >= 10: return locked_temporarily(minutes=15)\n    if fails >= 5: require_captcha()\n    if password_ok: reset_failures(account, ip); return grant()\n    record_failure(account, ip); alert_if_unusual(account, ip)\n    return generic_failure()  # never reveal account existence",
+          explanation: {
+            ar: "تصعيد تدريجي يوقف الآلي دون قفل دائم لصاحب الحساب.",
+            en: "Progressive escalation stops automation without permanently locking the owner.",
+          },
+          expectedOutput: "generic failure / captcha / temporary lock",
+        },
+        callout: {
+          kind: "note",
+          title: {
+            ar: "ملاحظة: رسالة «كلمة المرور خاطئة» مقابل «الحساب غير موجود» تسريب",
+            en: "Note: 'wrong password' versus 'account not found' is a leak",
+          },
+          body: {
+            ar: "وحّد الرسالة والتوقيت في الدخول والاستعادة حتى لا تعدّد الحسابات الموجودة.",
+            en: "Unify message and timing in login and recovery so existing accounts cannot be enumerated.",
+          },
+        },
+      },
+      {
+        title: {
+          ar: "مفاتيح مرور WebAuthn: مصادقة تقاوم التصيد بنيويًا",
+          en: "WebAuthn passkeys: structurally phishing-resistant authentication",
+        },
+        paragraphs: {
+          ar: [
+            "عند التسجيل يولد جهاز المستخدم زوج مفاتيح لنطاقك: خاص يبقى على الجهاز محميًا ببصمة أو PIN، وعام يخزن عندك. عند الدخول يوقع الجهاز تحديًا عشوائيًا مرتبطًا بالأصل؛ موقع تصيد بنطاق مشابه يحصل على توقيع لنطاقه هو لا ينفع عندك. لا كلمة تنقل ولا سر مشترك يتسرب من قاعدتك.",
+            "وفّر مسار بديل آمن لمن لا يدعم جهازه مفاتيح مرور: كلمة طويلة وTOTP، ورموز استعادة، ودعم حسابات متعددة الأجهزة ومزامنة مفاتيح عبر منصات المستخدم بوعي بمقايضات الاستعادة.",
+          ],
+          en: [
+            "At registration the user's device generates a key pair for your domain: private stays on device guarded by biometrics or PIN, public stored with you. At login the device signs a random challenge bound to the origin; a lookalike phishing site gets a signature for its own domain, useless at yours. No password transmitted, no shared secret to leak from your database.",
+            "Provide a safe fallback for devices without passkey support: long password plus TOTP, recovery codes, multi-device support, and key sync across user platforms with recovery-tradeoff awareness.",
+          ],
+        },
+        code: {
+          language: "javascript",
+          snippet:
+            "// WebAuthn login sketch (server issues challenge, verifies signature)\nconst options = await fetch('/auth/passkey/options', {method:'POST'}).then(r=>r.json());\nconst credential = await navigator.credentials.get({publicKey: options});\nawait fetch('/auth/passkey/verify', {method:'POST', body: JSON.stringify(credential)});\n// Private key never leaves the device; signature binds to your origin",
+          explanation: {
+            ar: "توقيع مرتبط بالأصل لا تنقله كلمة ولا يسرقه تصيد مشابه.",
+            en: "Origin-bound signature no password carries and no lookalike phishing steals.",
+          },
+          expectedOutput: "passkey verified",
+        },
+        callout: {
+          kind: "tip",
+          title: {
+            ar: "نصيحة: MFA إلزامي للإدارة وحساس، مشجع للجميع",
+            en: "Tip: MFA mandatory for admin and sensitive, encouraged for all",
+          },
+          body: {
+            ar: "ابدأ بمن يملك مفاتيح المملكة ثم عمم بسلاسة تسجيل لا تعاقب المستخدم.",
+            en: "Start with holders of the kingdom's keys, then generalize with frictionless enrollment.",
+          },
+        },
+      },
+    ],
+    pitfalls: [
+      {
+        kind: "warning",
+        title: {
+          ar: "خطأ: قواعد تعقيد وانتهاء دوري قسري",
+          en: "Mistake: complexity rules and forced periodic expiry",
+        },
+        body: {
+          ar: "تدفع لأنماط متوقعة وتدوير شكلي؛ الطول وفحص التسريب أجدى.",
+          en: "They push predictable patterns and cosmetic rotation; length and breach screening work better.",
+        },
+      },
+      {
+        kind: "warning",
+        title: {
+          ar: "خطأ: أسئلة أمان للاستعادة",
+          en: "Mistake: security questions for recovery",
+        },
+        body: {
+          ar: "إجاباتها قابلة للبحث والتخمين؛ روابط موقعة قصيرة ورموز استعادة أحادية.",
+          en: "Answers are searchable and guessable; signed short links and single-use recovery codes instead.",
+        },
+      },
+      {
+        kind: "security",
+        title: {
+          ar: "خطأ: قفل دائم بعد فشل متكرر",
+          en: "Mistake: permanent lockout after repeated failure",
+        },
+        body: {
+          ar: "يمنح المهاجم حجب صاحب الحساب؛ قفل مؤقت تدريجي ومسار استعادة شرعي.",
+          en: "Grants attackers owner denial; temporary progressive lock with legitimate recovery.",
+        },
+      },
+    ],
+    exercises: [
+      {
+        title: {
+          ar: "تمرين: سياسة مصادقة لتطبيق مالي صغير",
+          en: "Exercise: authentication policy for a small finance app",
+        },
+        prompt: {
+          ar: "صمم سياسة كاملة: كلمات وتجزئة وحد معدل وMFA واستعادة وتنبيهات دخول، مبررًا كل بند بخطر يقابله.",
+          en: "Design a full policy: passwords, hashing, rate limiting, MFA, recovery, and login alerts, justifying each item by the risk it meets.",
+        },
+        requirements: {
+          ar: [
+            "بند لكل خطر: حشو وتخمين وتصيد وتسرب قاعدة.",
+            "استعادة لا تهزم السياسة كلها.",
+          ],
+          en: [
+            "An item per risk: stuffing, guessing, phishing, database leak.",
+            "Recovery that does not defeat the whole policy.",
+          ],
+        },
+        hint: {
+          ar: "المال يرفع الحساسية: MFA إلزامي ومفاتيح مرور مفضلة.",
+          en: "Money raises sensitivity: mandatory MFA, passkeys preferred.",
+        },
+        solution: {
+          language: "bash",
+          code: "cat > auth-policy.txt <<'EOF'\nPasswords: 12+ chars, breach-screened, paste allowed, no forced expiry\nStorage: Argon2id tuned ~300ms, unique salt, rehash on login\nLogin: per-account+IP rate limit, progressive lock, uniform errors\nMFA: passkey preferred, TOTP fallback, SMS never for admins\nRecovery: signed 30-min single-use link + notify + audit log\nEOF\ncat auth-policy.txt",
+          explanation: {
+            ar: "سياسة مكتوبة قابلة للتنفيذ والتدقيق بندًا بندًا.",
+            en: "A written policy implementable and auditable item by item.",
+          },
+        },
+      },
+      {
+        title: {
+          ar: "تمرين: ترقية تخزين كلمات قديم",
+          en: "Exercise: upgrading legacy password storage",
+        },
+        prompt: {
+          ar: "قاعدة قديمة بتجزئة سريعة غير مملحة. صمم خطة ترحيل بلا إجبار كل المستخدمين على إعادة تعيين فورية، مع حماية الفترة الانتقالية.",
+          en: "A legacy database with fast unsalted hashes. Design a migration plan without forcing all users into immediate reset, protecting the transition period.",
+        },
+        requirements: {
+          ar: [
+            "إعادة تجزئة عند الدخول الناجح وخطة حسابات خاملة.",
+            "حماية القاعدة القديمة حتى اكتمال الترحيل.",
+          ],
+          en: [
+            "Rehash on successful login plus a dormant-account plan.",
+            "Protecting the legacy database until migration completes.",
+          ],
+        },
+        hint: {
+          ar: "عند دخول ناجح تملك الكلمة لحظيًا فأعد تجزئتها بالجديد.",
+          en: "At successful login you momentarily hold the password; rehash with the new scheme.",
+        },
+        solution: {
+          language: "python",
+          code: "# Migration sketch: verify legacy, then upgrade transparently\nif verify_legacy(stored, entered):\n    stored = argon2_hash(entered)   # replace fast hash immediately\n    save(stored); grant_session()\n# Dormant accounts after deadline: force reset via signed link\n# Until done: restrict DB access, monitor, encrypt backups",
+          explanation: {
+            ar: "ترحيل شفاف عند الدخول وموعد نهائي للحسابات الخاملة.",
+            en: "Transparent migration on login, deadline for dormant accounts.",
+          },
+        },
+      },
+    ],
+    takeawaysAr: [
+      "إعادة استخدام الكلمات المسربة أخطر من ضعف تعقيدها.",
+      "Argon2id أو bcrypt بملح فريد، ولا تجزئة سريعة أبدًا.",
+      "حد معدل تدريجي ورسائل موحدة عند كل باب مصادقة.",
+      "مفاتيح المرور تقاوم التصيد بنيويًا وTOTP بديل قوي.",
+      "الاستعادة جزء من المصادقة لا ثغرة حولها.",
+    ],
+    takeawaysEn: [
+      "Reused leaked passwords are more dangerous than low complexity.",
+      "Argon2id or bcrypt with unique salt, never fast hashing.",
+      "Progressive rate limiting and uniform messages at every auth door.",
+      "Passkeys resist phishing structurally; TOTP is a strong fallback.",
+      "Recovery is part of authentication, not a hole around it.",
+    ],
+    glossary: [
+      {
+        term: "حشو الاعتماديات (Credential stuffing)",
+        definition: {
+          ar: "حشو اعتماديات: تجريب كلمات مسربة آليًا.",
+          en: "Automated trying of leaked passwords.",
+        },
+      },
+      {
+        term: "خوارزمية تجزئة كلمات المرور (Argon2id)",
+        definition: {
+          ar: "خوارزمية تجزئة كلمات بطيئة حديثة موصى بها.",
+          en: "Modern recommended slow password hashing algorithm.",
+        },
+      },
+      {
+        term: "الملح (Salt)",
+        definition: {
+          ar: "ملح عشوائي فريد لكل كلمة يهزم الجداول المسبقة.",
+          en: "Unique random per-password salt defeating precomputed tables.",
+        },
+      },
+      {
+        term: "الرمز الزمني أحادي الاستخدام (TOTP)",
+        definition: {
+          ar: "رموز زمنية أحادية من تطبيق مصادقة.",
+          en: "Time-based one-time codes from an authenticator app.",
+        },
+      },
+      {
+        term: "مفتاح المرور (Passkey)",
+        definition: {
+          ar: "مفتاح مرور WebAuthn مرتبط بالأصل على جهاز المستخدم.",
+          en: "Origin-bound WebAuthn key on the user's device.",
+        },
+      },
+    ],
+    playgroundMode: "readonly",
+    code: "# Auth layers\nlayers=['long+screened password','Argon2id','rate limit','passkey/TOTP']\nprint(' + '.join(layers))",
+    quiz: [
+      {
+        questionAr: "قاعدة كلمات مسربة بتجزئة SHA-256 غير مملحة. الخطر الأكبر؟",
+        questionEn:
+          "A leaked password database with unsalted SHA-256. Biggest risk?",
+        optionsAr: [
+          "تخمين سريع جماعي على GPU وكشف كلمات كثيرة",
+          "بطء الدخول",
+          "حجم القاعدة",
+          "غياب فهرس",
+        ],
+        optionsEn: [
+          "Fast mass guessing on GPUs revealing many passwords",
+          "Slow login",
+          "Database size",
+          "Missing index",
+        ],
+        answer: 0,
+        explanationAr: "التجزئة السريعة مصممة للسرعة لا لحماية الكلمات.",
+        explanationEn:
+          "Fast hashing is designed for speed, not password protection.",
+      },
+      {
+        questionAr:
+          "موجة دخول فاشل من عناوين موزعة بكلمات صحيحة أحيانًا. النمط والضابط؟",
+        questionEn:
+          "A wave of failed logins from distributed addresses, sometimes with correct passwords. Pattern and control?",
+        optionsAr: [
+          "عطل شبكة وتجاهل",
+          "حشو اعتماديات: حد معدل وMFA وفحص تسريب وتنبيه",
+          "XSS وترميز",
+          "CSRF ورمز",
+        ],
+        optionsEn: [
+          "Network fault, ignore",
+          "Credential stuffing: rate limiting, MFA, breach screening, alerts",
+          "XSS and encoding",
+          "CSRF and token",
+        ],
+        answer: 1,
+        explanationAr:
+          "كلمات مسربة معادة الاستخدام تنجح أحيانًا بلا ثغرة برمجية.",
+        explanationEn:
+          "Reused leaked passwords sometimes succeed with no software flaw.",
+      },
+      {
+        questionAr: "لماذا يقاوم مفتاح المرور موقع تصيد مشابهًا؟",
+        questionEn: "Why does a passkey resist a lookalike phishing site?",
+        optionsAr: [
+          "كلمته أطول",
+          "يخفي البريد",
+          "التوقيع مرتبط بأصل موقعك فلا ينفع لنطاق آخر",
+          "يمنع فتح الموقع",
+        ],
+        optionsEn: [
+          "Its password is longer",
+          "It hides email",
+          "Signature binds to your origin, useless for another domain",
+          "It blocks opening the site",
+        ],
+        answer: 2,
+        explanationAr: "الارتباط بالأصل بنيوي في WebAuthn.",
+        explanationEn: "Origin binding is structural in WebAuthn.",
+      },
+      {
+        questionAr: "استعادة حساب بسؤال «اسم أول مدرسة؟». الحكم؟",
+        questionEn:
+          "Account recovery via 'first school name?' question. Verdict?",
+        optionsAr: [
+          "مقبول تاريخيًا",
+          "آمن مع HTTPS",
+          "يحتاج سؤالين",
+          "حلقة أضعف قابلة للبحث والتخمين؛ روابط موقعة قصيرة أحادية",
+        ],
+        optionsEn: [
+          "Historically acceptable",
+          "Safe with HTTPS",
+          "Needs two questions",
+          "Weakest link, searchable and guessable; short signed single-use links instead",
+        ],
+        answer: 3,
+        explanationAr: "الاستعادة الضعيفة تهزم مصادقة قوية كلها.",
+        explanationEn: "Weak recovery defeats all strong authentication.",
+      },
+    ],
+  },
+  {
+    slug: "sessions-tokens-jwt-oauth",
+    titleAr:
+      "الجلسات والرموز وJWT وOAuth (Sessions, Tokens, JWT & OAuth): دورة حياة آمنة من الدخول إلى الخروج",
+    titleEn:
+      "Sessions, tokens, JWT, and OAuth: a secure lifecycle from login to logout",
+    summaryAr:
+      "بعد المصادقة تبدأ الجلسة: معرف عشوائي أو رمز يحمل هويتك في كل طلب، وسرقته سرقة حساب دون كلمة مرور. نضبط دورة الحياة كاملة: توليد عشوائي قوي، كوكيز محصنة، تدوير عند الدخول ورفع الصلاحية، انتهاء خامل ومطلق، إلغاء عند الخروج وتغيير الكلمة، وJWT بحدوده وخزنه الآمن، وOAuth وOIDC بتفويض لا مشاركة كلمات.",
+    summaryEn:
+      "After authentication the session begins: a random ID or token carrying your identity on every request, whose theft is account theft without a password. We tune the full lifecycle: strong random generation, hardened cookies, rotation at login and privilege elevation, idle and absolute expiry, revocation at logout and password change, JWT with its limits and safe storage, and OAuth/OIDC as delegation, not password sharing.",
+    duration: "70 دقيقة",
+    source:
+      "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+    prerequisitesAr: [
+      "الدرس السابق: مصادقة وكلمات وMFA.",
+      "كوكيز HttpOnly وSecure وSameSite من الوحدة الأولى.",
+      "حسابات مختبرك فقط عند فحص جلساتك.",
+    ],
+    prerequisitesEn: [
+      "Previous lesson: authentication, passwords, MFA.",
+      "HttpOnly, Secure, SameSite cookies from unit one.",
+      "Your lab accounts only when inspecting sessions.",
+    ],
+    objectivesAr: [
+      "تصميم جلسات خادمية بمعرفات عشوائية قوية وكوكيز محصنة.",
+      "تدوير الجلسة عند الدخول ورفع الصلاحية ومنع تثبيت الجلسة.",
+      "ضبط انتهاء خامل ومطلق وإلغاء فعلي عند الخروج وتغيير الكلمة.",
+      "استخدام JWT بوعي: توقيع وخوارزمية وانتهاء وخزن وحدود إلغاء.",
+      "تمييز OAuth للتفويض وOIDC للهوية وتدفقات آمنة بـPKCE.",
+    ],
+    objectivesEn: [
+      "Design server sessions with strong random IDs and hardened cookies.",
+      "Rotate sessions at login and privilege elevation, preventing session fixation.",
+      "Set idle and absolute expiry and real revocation at logout and password change.",
+      "Use JWT consciously: signature, algorithm, expiry, storage, revocation limits.",
+      "Distinguish OAuth for delegation and OIDC for identity, secure flows with PKCE.",
+    ],
+    explanationAr: [
+      "جلسة خادمية كلاسيكية: معرف عشوائي طويل غير قابل للتخمين (128 بت عشوائية آمنة على الأقل) في كوكي HttpOnly وSecure وSameSite، وبيانات الجلسة على الخادم مرتبطة بالمستخدم وصلاحياته ووقت إنشائها وآخر نشاط. قوة النموذج الإلغاء الفوري: حذف الجلسة خادميًا ينهيها الآن. ضعفه تخزين خادمي وتزامن بين نسخ التطبيق يحل بمخزن جلسات مشترك.",
+      "دورة الحياة ضوابط متسلسلة: دوّر معرف الجلسة عند تسجيل الدخول ورفع الصلاحية وتغيير الكلمة حتى لا يثبّت مهاجم جلسة معروفة قبل الدخول (Session Fixation)؛ انتهاء خامل بعد سكون وانتهاء مطلق مهما نشطت الجلسة؛ خروج يلغي خادميًا لا يمسح كوكي فقط؛ تغيير كلمة أو اشتباه اختراق يلغي الجلسات الأخرى ويشعر المستخدم؛ وصفحة جلسات نشطة يرى فيها أجهزته وينهي ما لا يعرفه.",
+      "JWT رمز موقع يحمل ادعاءات (مستخدم وانتهاء وصلاحيات) يتحقق الخادم من توقيعه دون مخزن جلسات. مخاطره في سوء الاستخدام: قبول خوارزمية none أو خلط مفاتيح، سر توقيع ضعيف، انتهاء طويل بلا إلغاء عملي، وخزن في localStorage يسرقه أي XSS. إن استخدمته: انتهاء قصير، تحقق صارم من الخوارزمية والمصدر والجمهور، مفاتيح قوية مدارة، وخزن بكوكي HttpOnly مع حماية CSRF، وRefresh Token دوّار قابل للإلغاء عند الحاجة لجلسات طويلة.",
+      "OAuth 2.0 تفويض وصول لا مصادقة بذاته: تطبيق يطلب إذنًا محدودًا لمواردك لدى خدمة دون رؤية كلمتك، بتدفق Authorization Code مع PKCE للعملاء العموميين، ونطاقات (Scopes) بأقل امتياز، وروابط إعادة توجيه مقيدة بقائمة دقيقة. OpenID Connect طبقة هوية فوقه برمز هوية موقّع يثبت من سجل. خلطهما أو تدفقات ضمنية قديمة أو إعادة توجيه مفتوحة أبواب تسريب رموز وحسابات.",
+    ],
+    explanationEn: [
+      "A classic server session: a long unguessable random ID (at least 128 bits of secure randomness) in an HttpOnly, Secure, SameSite cookie, session data on the server bound to user, privileges, creation and last-activity times. The model's strength is instant revocation: deleting the session server-side ends it now. Its cost is server storage and sync across app replicas, solved with a shared session store.",
+      "The lifecycle is chained controls: rotate the session ID at login, privilege elevation, and password change so an attacker cannot fixate a known pre-login session; idle expiry after inactivity and absolute expiry however active; logout revoking server-side, not merely clearing the cookie; password change or suspected compromise revoking other sessions and notifying the user; and an active-sessions page where users see devices and end unknown ones.",
+      "A JWT is a signed token carrying claims (user, expiry, privileges) whose signature the server verifies without a session store. Its risks are misuse: accepting the none algorithm or key confusion, weak signing secrets, long expiry without practical revocation, and localStorage storage any XSS steals. If you use it: short expiry, strict algorithm, issuer, and audience verification, strong managed keys, HttpOnly cookie storage with CSRF protection, and rotating revocable refresh tokens when long sessions are needed.",
+      "OAuth 2.0 is access delegation, not authentication by itself: an app requests limited permission to your resources at a service without seeing your password, via Authorization Code flow with PKCE for public clients, least-privilege scopes, and exactly allowlisted redirect URIs. OpenID Connect is an identity layer above it with a signed ID token proving who logged in. Confusing them, legacy implicit flows, or open redirects are doors to token and account leaks.",
+    ],
+    sections: [
+      {
+        title: {
+          ar: "جلسة خادمية محصنة من التوليد إلى الإلغاء",
+          en: "Hardened server session from generation to revocation",
+        },
+        paragraphs: {
+          ar: [
+            "توليد بمولد عشوائية آمن، كوكي بصفات كاملة وبادئة __Host- حيث يناسب، بيانات جلسة خادمية بحدود انتهاء، وتدوير عند أحداث الصلاحية. كل طلب يتحقق من الجلسة وصلاحياتها الحالية لا من لقطة قديمة عند الدخول فقط.",
+            "إلغاء شامل عند تغيير الكلمة واشتباه اختراق، مع إشعار وقائمة جلسات نشطة للمستخدم. الجلسة التي لا تستطيع قتلها ليست تحت سيطرتك.",
+          ],
+          en: [
+            "Generation with a secure random generator, fully-attributed cookie with __Host- prefix where fitting, server session data with expiry bounds, rotation at privilege events. Every request checks the session and its current privileges, not only a stale login-time snapshot.",
+            "Mass revocation at password change and suspected compromise, with notification and an active-sessions list for the user. A session you cannot kill is not under your control.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet:
+            '# Server session lifecycle sketch\nimport secrets\nsession_id = secrets.token_urlsafe(32)  # 256-bit unguessable\n# Set-Cookie: __Host-session=...; HttpOnly; Secure; SameSite=Lax; Path=/\nsession = {"user_id": user.id, "created": now(), "last_seen": now(),\n           "idle_limit_min": 30, "absolute_limit_hours": 12}\n# On login / privilege change: rotate id, invalidate old\n# On logout / password change: delete server-side immediately',
+          explanation: {
+            ar: "عشوائية قوية وتدوير وانتهاءان وإلغاء خادمي فوري.",
+            en: "Strong randomness, rotation, dual expiry, instant server revocation.",
+          },
+          expectedOutput: "session rotated / revoked",
+        },
+        table: {
+          title: {
+            ar: "قرار: آلية جلسة أو رمز ومتى تختارها",
+            en: "Decision: session or token mechanism and when to choose it",
+          },
+          headers: {
+            ar: ["الآلية", "قوتها", "حذرها"],
+            en: ["Mechanism", "Strength", "Caution"],
+          },
+          rows: [
+            {
+              cellsAr: [
+                "جلسة خادمية بكوكي",
+                "إلغاء فوري وسيطرة كاملة",
+                "مخزن جلسات مشترك",
+              ],
+              cellsEn: [
+                "Server session cookie",
+                "Instant revocation, full control",
+                "Shared session store needed",
+              ],
+            },
+            {
+              cellsAr: [
+                "JWT قصير بكوكي HttpOnly",
+                "تحقق بلا مخزن وتوسع سهل",
+                "إلغاء صعب وخزن حساس",
+              ],
+              cellsEn: [
+                "Short JWT in HttpOnly cookie",
+                "Stateless verification, easy scale",
+                "Hard revocation, sensitive storage",
+              ],
+            },
+            {
+              cellsAr: [
+                "Refresh دوّار قابل للإلغاء",
+                "جلسات طويلة بكشف سرقة",
+                "تعقيد إدارة عائلات رموز",
+              ],
+              cellsEn: [
+                "Rotating revocable refresh",
+                "Long sessions with theft detection",
+                "Token-family management complexity",
+              ],
+            },
+            {
+              cellsAr: [
+                "OAuth/OIDC بمكتبة معروفة",
+                "تفويض وهوية دون كلمات",
+                "تدفق وإعادة توجيه صارمان",
+              ],
+              cellsEn: [
+                "OAuth/OIDC via known library",
+                "Delegation and identity without passwords",
+                "Strict flow and redirects required",
+              ],
+            },
+          ],
+        },
+        callout: {
+          kind: "warning",
+          title: {
+            ar: "تحذير: خروج يمسح الكوكي فقط لا ينهي جلسة مسروقة",
+            en: "Warning: logout clearing only the cookie does not end a stolen session",
+          },
+          body: {
+            ar: "معرف مسروق يبقى صالحًا خادميًا حتى انتهائه؛ الإلغاء على الخادم هو الخروج الحقيقي.",
+            en: "A stolen ID stays valid server-side until expiry; server revocation is real logout.",
+          },
+        },
+      },
+      {
+        title: {
+          ar: "JWT بانضباط: تحقق صارم وانتهاء قصير وخزن آمن",
+          en: "Disciplined JWT: strict verification, short expiry, safe storage",
+        },
+        paragraphs: {
+          ar: [
+            "تحقق من التوقيع بخوارزمية واحدة متوقعة ومفتاح معروف، ومن المصدر والجمهور والانتهاء ووقت الإصدار، وارفض none وأي انحراف. ادعاءات قليلة غير حساسة؛ الرمز قد يقرأه حامله فلا أسرار فيه، والتوقيع سلامة لا سرية.",
+            "خزن بكوكي HttpOnly مع CSRF أو ذاكرة تطبيق قصيرة العمر، لا localStorage الدائم المعرض لـXSS. وRefresh دوّار: كل استخدام يصدر جديدًا ويلغي القديم، وإعادة استخدام قديم إنذار سرقة يلغي العائلة كلها.",
+          ],
+          en: [
+            "Verify signature with one expected algorithm and known key, plus issuer, audience, expiry, and issued-at; reject none and any deviation. Few non-sensitive claims; the bearer can read the token, so no secrets inside—signing is integrity, not confidentiality.",
+            "Store in an HttpOnly cookie with CSRF protection or short-lived app memory, not persistent localStorage exposed to XSS. Rotating refresh: each use issues a new one and revokes the old; old-token reuse is a theft alarm revoking the whole family.",
+          ],
+        },
+        code: {
+          language: "javascript",
+          snippet:
+            "// JWT verification discipline (library does crypto, you set policy)\nconst payload = jwt.verify(token, publicKey, {\n  algorithms: ['RS256'],          // exactly one expected algorithm\n  issuer: 'https://auth.example.com',\n  audience: 'https://api.example.com',\n  clockTolerance: 30,\n});\n// Reject: alg none, wrong issuer/audience, expired, unknown key id",
+          explanation: {
+            ar: "سياسة تحقق صارمة لا تقبل انحراف خوارزمية أو مصدر.",
+            en: "Strict verification policy accepting no algorithm or issuer deviation.",
+          },
+          expectedOutput: "payload verified or rejected",
+        },
+        callout: {
+          kind: "note",
+          title: {
+            ar: "ملاحظة: JWT لا يلغي الحاجة للإلغاء في الحوادث",
+            en: "Note: JWT does not remove the need for incident revocation",
+          },
+          body: {
+            ar: "انتهاء قصير وRefresh قابل للإلغاء وقائمة حظر طارئة خطة قبل الحادث لا بعده.",
+            en: "Short expiry, revocable refresh, and an emergency denylist planned before incidents, not after.",
+          },
+        },
+      },
+      {
+        title: {
+          ar: "OAuth وOIDC بتدفق حديث ونطاقات ضيقة",
+          en: "OAuth and OIDC with modern flow and narrow scopes",
+        },
+        paragraphs: {
+          ar: [
+            "تسجيل دخول اجتماعي أو تفويض API: Authorization Code مع PKCE وstate ضد CSRF في التدفق وnonce في OIDC، وإعادة توجيه بقائمة دقيقة بلا wildcards، ونطاقات أقل امتياز يفهمها المستخدم، ورموز وصول قصيرة وRefresh دوّار للعملاء الموثوقين.",
+            "تحقق من رمز هوية OIDC توقيعًا ومصدرًا وجمهورًا وانتهاء وnonce قبل إنشاء جلسة محلية، واربط الحساب الخارجي بحسابك بمعرف ثابت لا ببريد قد يتغير أو يعاد تخصيصه.",
+          ],
+          en: [
+            "Social login or API delegation: Authorization Code with PKCE, state against flow CSRF, nonce in OIDC, exact redirect allowlist without wildcards, least-privilege scopes users understand, short access tokens, and rotating refresh for trusted clients.",
+            "Verify OIDC ID tokens for signature, issuer, audience, expiry, and nonce before creating a local session, and link external accounts by stable subject ID, not an email that may change or be reassigned.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet:
+            "cat <<'EOF'\nOAuth/OIDC checklist:\n- Authorization Code + PKCE, state and nonce verified\n- Redirect URIs exact allowlist, no wildcards\n- Scopes least-privilege, consent screen honest\n- ID token verified: signature, iss, aud, exp, nonce\n- Link accounts by stable subject id, not email alone\nEOF",
+          explanation: {
+            ar: "قائمة تدفق حديث تغلق تسريب الرموز وخلط الهوية.",
+            en: "A modern-flow checklist closing token leaks and identity confusion.",
+          },
+          expectedOutput: "Authorization Code + PKCE",
+        },
+        callout: {
+          kind: "tip",
+          title: {
+            ar: "نصيحة: مكتبة OAuth معروفة لا تنفيذ منزلي للتدفق",
+            en: "Tip: a known OAuth library, not a homemade flow implementation",
+          },
+          body: {
+            ar: "تفاصيل التدفق والتحقق كثيرة الحالات الحدية؛ مكتبة محدثة واختبارات تكامل أأمن.",
+            en: "Flow and verification details have many edge cases; an updated library plus integration tests are safer.",
+          },
+        },
+      },
+    ],
+    pitfalls: [
+      {
+        kind: "warning",
+        title: {
+          ar: "خطأ: عدم تدوير الجلسة عند الدخول",
+          en: "Mistake: not rotating the session at login",
+        },
+        body: {
+          ar: "جلسة مثبتة قبل الدخول تصبح جلسة مصادقة يعرفها المهاجم.",
+          en: "A pre-login fixated session becomes an authenticated session the attacker knows.",
+        },
+      },
+      {
+        kind: "warning",
+        title: {
+          ar: "خطأ: JWT طويل العمر في localStorage",
+          en: "Mistake: long-lived JWT in localStorage",
+        },
+        body: {
+          ar: "XSS واحد يسرق رمزًا يعمل أسابيع بلا إلغاء عملي.",
+          en: "One XSS steals a token valid for weeks with no practical revocation.",
+        },
+      },
+      {
+        kind: "security",
+        title: {
+          ar: "خطأ: إعادة توجيه OAuth مفتوحة أو wildcard",
+          en: "Mistake: open or wildcard OAuth redirects",
+        },
+        body: {
+          ar: "رموز وأكواد تتسرب لوجهات مهاجم؛ قائمة دقيقة فقط.",
+          en: "Tokens and codes leak to attacker destinations; exact allowlist only.",
+        },
+      },
+    ],
+    exercises: [
+      {
+        title: {
+          ar: "تمرين: دورة حياة جلسة لتطبيق مصرفي ويب",
+          en: "Exercise: session lifecycle for a web banking app",
+        },
+        prompt: {
+          ar: "حدد توليدًا وكوكي وتدويرًا وانتهاء خاملًا ومطلقًا وخروجًا وتغيير كلمة وقائمة جلسات نشطة، مبررًا الأرقام بحساسية المال.",
+          en: "Define generation, cookie, rotation, idle and absolute expiry, logout, password change, and active-sessions list, justifying numbers by money sensitivity.",
+        },
+        requirements: {
+          ar: [
+            "أرقام انتهاء مبررة لا منسوخة.",
+            "إلغاء شامل عند اشتباه اختراق مع إشعار.",
+          ],
+          en: [
+            "Justified expiry numbers, not copied.",
+            "Mass revocation on suspected compromise with notification.",
+          ],
+        },
+        hint: {
+          ar: "المال يقصر الانتهاء الخامل ويطلب إعادة مصادقة للأفعال الكبيرة.",
+          en: "Money shortens idle expiry and demands re-authentication for large actions.",
+        },
+        solution: {
+          language: "bash",
+          code: "cat > session-lifecycle.txt <<'EOF'\nID: 256-bit random, __Host- cookie HttpOnly Secure SameSite=Lax\nRotate: login, privilege change, password change\nExpiry: idle 10 min, absolute 8 h, re-auth for large transfers\nLogout/password change/compromise: server-side revoke + notify\nUser sees active sessions and can end any\nEOF\ncat session-lifecycle.txt",
+          explanation: {
+            ar: "دورة حياة مكتوبة بأرقام مبررة قابلة للتدقيق.",
+            en: "A written lifecycle with justified auditable numbers.",
+          },
+        },
+      },
+      {
+        title: {
+          ar: "تمرين: مراجعة JWT في API قائم",
+          en: "Exercise: reviewing JWT in an existing API",
+        },
+        prompt: {
+          ar: "افحص خطة تحقق: خوارزمية ومصدر وجمهور وانتهاء وخزن وRefresh وإلغاء طارئ، وحدد أخطر فجوة وإصلاحها.",
+          en: "Inspect a verification plan: algorithm, issuer, audience, expiry, storage, refresh, emergency revocation; identify the most dangerous gap and its fix.",
+        },
+        requirements: {
+          ar: ["فحص للبنود السبعة كلها.", "إصلاح مرتب بالأثر."],
+          en: ["Inspection of all seven items.", "Fix ordered by impact."],
+        },
+        hint: {
+          ar: "اسأل أولًا: أين يخزن الرمز وكم يعيش وكيف يقتل عند سرقته؟",
+          en: "Ask first: where is the token stored, how long does it live, how is it killed when stolen?",
+        },
+        solution: {
+          language: "javascript",
+          code: "// Review gates\nconst policy={algorithms:['RS256'],maxAgeMinutes:15,\n storage:'HttpOnly cookie + CSRF',refresh:'rotating, reuse=revoke family',\n emergency:'denylist by token id + key rotation plan'};\nconsole.log(policy);",
+          explanation: {
+            ar: "سياسة تحقق وخزن وإلغاء معلنة قبل الحادث.",
+            en: "Verification, storage, and revocation policy declared before incidents.",
+          },
+        },
+      },
+    ],
+    takeawaysAr: [
+      "الجلسة المسروقة حساب مسروق بلا كلمة مرور.",
+      "دوّر عند الدخول والصلاحية وأنهِ خادميًا عند الخروج.",
+      "انتهاء خامل ومطلق وإلغاء شامل عند الاشتباه.",
+      "JWT قصير متحقق بصرامة ومخزن بأمان أو لا تستخدمه.",
+      "OAuth تفويض وOIDC هوية بتدفق PKCE حديث.",
+    ],
+    takeawaysEn: [
+      "A stolen session is a stolen account without a password.",
+      "Rotate at login and privilege change; end server-side at logout.",
+      "Idle and absolute expiry, mass revocation on suspicion.",
+      "Short, strictly verified, safely stored JWT—or do not use it.",
+      "OAuth is delegation, OIDC identity, with modern PKCE flow.",
+    ],
+    glossary: [
+      {
+        term: "تثبيت الجلسة (Session fixation)",
+        definition: {
+          ar: "تثبيت جلسة يعرفها المهاجم قبل الدخول.",
+          en: "Fixating a session the attacker knows before login.",
+        },
+      },
+      {
+        term: "رمز الويب الموقّع (JWT)",
+        definition: {
+          ar: "رمز ويب موقّع يحمل ادعاءات هوية وانتهاء.",
+          en: "Signed web token carrying identity and expiry claims.",
+        },
+      },
+      {
+        term: "رمز التجديد (Refresh token)",
+        definition: {
+          ar: "رمز تجديد يصدر رموز وصول قصيرة وقابل للإلغاء.",
+          en: "Renewal token issuing short access tokens, revocable.",
+        },
+      },
+      {
+        term: "إطار تفويض الوصول (OAuth 2.0)",
+        definition: {
+          ar: "إطار تفويض وصول محدود دون مشاركة كلمة.",
+          en: "Limited access delegation framework without password sharing.",
+        },
+      },
+      {
+        term: "حماية تبادل رمز التفويض (PKCE)",
+        definition: {
+          ar: "حماية تدفق كود التفويض للعملاء العموميين.",
+          en: "Authorization-code flow protection for public clients.",
+        },
+      },
+    ],
+    playgroundMode: "readonly",
+    code: "# Session lifecycle\nsteps=['random id','hardened cookie','rotate on login','idle+absolute expiry','server revoke']\nprint(' -> '.join(steps))",
+    quiz: [
+      {
+        questionAr: "جلسة قبل الدخول بقيت نفسها بعد تسجيل الدخول. الخطر؟",
+        questionEn:
+          "The pre-login session remained the same after login. Risk?",
+        optionsAr: [
+          "بطء بسيط",
+          "تثبيت جلسة: مهاجم يعرف المعرف يشارك الجلسة المصادقة",
+          "غياب شعار",
+          "كبر الكوكي",
+        ],
+        optionsEn: [
+          "Slight slowness",
+          "Session fixation: an attacker knowing the ID shares the authenticated session",
+          "Missing logo",
+          "Cookie size",
+        ],
+        answer: 1,
+        explanationAr: "التدوير عند الدخول يكسر التثبيت.",
+        explanationEn: "Rotation at login breaks fixation.",
+      },
+      {
+        questionAr: "خروج يمسح الكوكي فقط ومعرف جلسة مسروق سابقًا. الحكم؟",
+        questionEn:
+          "Logout only clears the cookie and a session ID was stolen earlier. Verdict?",
+        optionsAr: [
+          "انتهى الخطر",
+          "الكوكي يلغي الخادم",
+          "HTTPS يلغي الجلسة",
+          "المعرف المسروق صالح خادميًا حتى انتهائه؛ الإلغاء الخادمي واجب",
+        ],
+        optionsEn: [
+          "Risk over",
+          "Cookie revokes server",
+          "HTTPS revokes session",
+          "Stolen ID remains server-valid until expiry; server revocation required",
+        ],
+        answer: 3,
+        explanationAr: "الخروج الحقيقي حذف خادمي للجلسة.",
+        explanationEn: "Real logout is server-side session deletion.",
+      },
+      {
+        questionAr: "JWT في localStorage بانتهاء شهر وXSS صغير في صفحة. الأثر؟",
+        questionEn:
+          "A month-long JWT in localStorage and a small XSS on a page. Impact?",
+        optionsAr: [
+          "سرقة رمز يعمل شهرًا بلا إلغاء عملي",
+          "لا أثر",
+          "انتهاء فوري",
+          "تشفير تلقائي",
+        ],
+        optionsEn: [
+          "Theft of a token valid a month with no practical revocation",
+          "No impact",
+          "Instant expiry",
+          "Automatic encryption",
+        ],
+        answer: 0,
+        explanationAr: "الخزن والانتهاء يحددان أثر XSS على الرموز.",
+        explanationEn: "Storage and expiry decide XSS impact on tokens.",
+      },
+      {
+        questionAr:
+          "تطبيق يطلب نطاق قراءة بريد كامل لعرض اسم المستخدم فقط عبر OAuth. العيب؟",
+        questionEn:
+          "An app requests full mail-read scope just to show a username via OAuth. Flaw?",
+        optionsAr: [
+          "لا عيب",
+          "يحتاج نطاقًا أوسع",
+          "انتهاك أقل امتياز في النطاقات؛ اطلب نطاق الهوية الأدنى",
+          "OAuth بلا نطاقات",
+        ],
+        optionsEn: [
+          "No flaw",
+          "Needs broader scope",
+          "Least-privilege scope violation; request minimal identity scope",
+          "OAuth has no scopes",
+        ],
+        answer: 2,
+        explanationAr: "النطاقات الضيقة تحد أثر تسرب الرمز.",
+        explanationEn: "Narrow scopes limit token-leak impact.",
+      },
+    ],
+  },
+  {
+    slug: "authorization-broken-access-control-idor",
+    titleAr:
+      "التفويض وكسر التحكم بالوصول وIDOR (Authorization & IDOR): صلاحية لكل كائن وعملية",
+    titleEn:
+      "Authorization, broken access control, and IDOR: permission for every object and operation",
+    summaryAr:
+      "المصادقة تثبت من أنت، والتفويض يقرر ما يحق لك — وخلطهما أشهر ثغرات الويب على الإطلاق. مستخدم مسجل يغير معرف فاتورة فيرى فاتورة غيره (IDOR)، أو ينادي API إدارة بلا دور مدير، أو يعدل حقل دور في طلب ملفه. نبني تفويضًا خادميًا لكل عملية وكائن: رفض افتراضي، RBAC وABAC، فحوص ملكية، قوائم حقول، واختبارات آلية بحسابين تمنع العودة.",
+    summaryEn:
+      "Authentication proves who you are; authorization decides what you may do—and confusing them is the most common web flaw of all. A logged-in user changes an invoice ID and sees another's invoice (IDOR), calls an admin API without an admin role, or edits a role field in their profile request. We build server-side authorization for every operation and object: default deny, RBAC and ABAC, ownership checks, field allowlists, and two-account automated tests preventing regression.",
+    duration: "70 دقيقة",
+    source:
+      "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+    prerequisitesAr: [
+      "الدرسان السابقان: مصادقة وجلسات بصلاحيات حالية.",
+      "وحدة أولى: تحكم وصول مكسور رأس قائمة OWASP.",
+      "حسابا اختبار في مختبرك لمحاكاة مستخدمين مختلفين.",
+    ],
+    prerequisitesEn: [
+      "Previous lessons: authentication and sessions with current privileges.",
+      "Unit one: broken access control atop the OWASP list.",
+      "Two lab test accounts simulating different users.",
+    ],
+    objectivesAr: [
+      "التمييز بين مصادقة وتفويض وفحص كل منهما على الخادم لكل طلب.",
+      "منع IDOR بفحص ملكية كائن أو صلاحية عليه قبل أي قراءة أو تعديل.",
+      "تصميم RBAC وABAC برفض افتراضي وأقل امتياز للأدوار.",
+      "صد التعيين الجماعي وتصعيد الصلاحيات بقوائم حقول ومسارات منفصلة.",
+      "كتابة اختبارات تفويض آلية بحسابين وأدوار مختلفة.",
+    ],
+    objectivesEn: [
+      "Distinguish authentication from authorization, checking both server-side per request.",
+      "Prevent IDOR with object ownership or permission checks before any read or change.",
+      "Design RBAC and ABAC with default deny and least-privilege roles.",
+      "Block mass assignment and privilege escalation with field allowlists and separate paths.",
+      "Write automated authorization tests with two accounts and differing roles.",
+    ],
+    explanationAr: [
+      "IDOR (مرجع كائن مباشر غير آمن) صورته الأبسط: /orders/1042 طلبك، تغيره إلى 1043 فترى طلب غيرك لأن الخادم تحقق أنك مسجل فقط لا أن الطلب لك. المعرفات المتسلسلة تسهل التعداد لكن العيب ليس التسلسل؛ معرف عشوائي طويل بلا فحص ملكية غموض لا تفويض، يتسرب برابط أو سجل أو مشاركة. الضابط فحص خادمي: هذا الكائن يخص هذا المستخدم أو يملك دورًا يسمح، قبل إرجاع أي بيانات أو تنفيذ أي فعل.",
+      "تفويض سليم طبقات قرار: مصادقة أولًا، ثم صلاحية عملية (هل يحق لدورك حذف؟)، ثم صلاحية كائن (هل هذا الكائن لك أو لفريقك؟)، ثم قيود سياق (حالة الكائن، وقت، حساسية). رفض افتراضي: كل مسار جديد محمي حتى يعلن سماحه صراحة، لأن مسارًا منسيًا بلا فحص هو الثغرة النمطية. وإخفاء زر في الواجهة تجربة استخدام؛ المنع الحقيقي رد خادمي 403 أو 404 مدروس لا يكشف وجود كائنات الغير عند الحساسية.",
+      "RBAC يربط الصلاحيات بأدوار (عضو، محرر، مدير) فيبسط الإدارة؛ ABAC يضيف سمات وسياقًا (مالك، قسم، حالة، مبلغ) للقرارات الدقيقة كموافقة مدير قسم على طلبات قسمه دون حد مالي. أغلب التطبيقات تمزجهما: أدوار خشنة للعمليات وفحص ملكية وسياق للكائنات. حذر من تضخم أدوار خاصة لكل استثناء، ومن صلاحيات مدير عامة تمنح لراحة مؤقتة وتنسى.",
+      "تصعيد الصلاحيات يتسلل من حقول ومسارات: تعيين جماعي يقبل role في تحديث ملف، API إدارة يفحص الدخول لا الدور، وظيفة تصدير بلا فحص نطاق بيانات، ومراجع كائنات في روابط مشاركة بلا انتهاء. العلاج منهجي: قوائم حقول لكل عملية، مسارات إدارة منفصلة بفحص دور وMFA وتسجيل، نطاق استعلام مقيد بالمالك في طبقة البيانات نفسها، واختبارات آلية بحسابين تطلب كائن الغير وتتوقع رفضًا في كل إصدار.",
+    ],
+    explanationEn: [
+      "IDOR's simplest form: /orders/1042 is your order; change it to 1043 and you see another's because the server checked only that you are logged in, not that the order is yours. Sequential IDs ease enumeration but the flaw is not sequence; a long random ID without ownership checks is obscurity, not authorization, leaking via links, logs, or sharing. The control is a server check: this object belongs to this user or they hold a permitting role, before returning any data or performing any action.",
+      "Sound authorization is layered decisions: authentication first, then operation permission (may your role delete), then object permission (is this object yours or your team's), then context constraints (object state, time, sensitivity). Default deny: every new path is protected until explicitly allowed, because a forgotten unchecked path is the typical flaw. Hiding a UI button is UX; real denial is a deliberate server 403 or 404 not revealing others' objects when sensitive.",
+      "RBAC ties permissions to roles (member, editor, admin), simplifying management; ABAC adds attributes and context (owner, department, state, amount) for fine decisions like a department manager approving their department's requests under a financial limit. Most apps blend both: coarse roles for operations, ownership and context checks for objects. Beware role sprawl for every exception, and general admin rights granted for temporary convenience then forgotten.",
+      "Privilege escalation sneaks through fields and paths: mass assignment accepting role in profile update, an admin API checking login not role, an export function without data-scope checks, share-link object references without expiry. The cure is systematic: field allowlists per operation, separate admin paths with role checks, MFA, and logging, owner-scoped queries in the data layer itself, and automated two-account tests requesting another's object expecting refusal every release.",
+    ],
+    sections: [
+      {
+        title: {
+          ar: "فحص ملكية في طبقة البيانات لا في الواجهة",
+          en: "Ownership checks in the data layer, not the UI",
+        },
+        paragraphs: {
+          ar: [
+            "استعلام مقيد بالمالك بنيويًا: ابحث عن الطلب بمعرفه ومالكه معًا، فلا يوجد مسار كود يرجع كائن الغير سهوًا. للمدير مسار منفصل صريح بفحص دور وتسجيل تدقيق، لا شرط اختياري ينسى.",
+            "النمط نفسه للقوائم والبحث والتصدير: نطاق بيانات المستخدم يطبق في الاستعلام الأساسي قبل أي فلتر واجهة، فلا يتسرب مجموع أو صف خارج النطاق.",
+          ],
+          en: [
+            "Owner-scoped queries structurally: look up the order by ID and owner together, so no code path accidentally returns another's object. Admins get a separate explicit path with role check and audit logging, not an optional condition to forget.",
+            "The same pattern for lists, search, and export: the user's data scope applies in the base query before any UI filter, so no total or row leaks outside scope.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet:
+            "# Owner-scoped lookup: IDOR impossible by construction\ndef get_my_order(user, order_id):\n    order = db.query(Order).filter_by(id=order_id, owner_id=user.id).first()\n    if order is None:\n        raise NotFound()  # same response whether absent or another's\n    return order\n# Admin path is separate, explicit, audited:\ndef admin_get_order(admin, order_id):\n    require_role(admin, 'admin'); audit_log(admin, 'view_order', order_id)\n    return db.query(Order).get(order_id)",
+          explanation: {
+            ar: "تقييد بالمالك في الاستعلام يجعل كائن الغير غير موجود عمليًا.",
+            en: "Owner-scoping in the query makes another's object practically nonexistent.",
+          },
+          expectedOutput: "404 for another user's order",
+        },
+        table: {
+          title: {
+            ar: "قرار: طبقة التفويض وسؤالها وموضع فحصها",
+            en: "Decision: authorization layer, its question, and check place",
+          },
+          headers: {
+            ar: ["الطبقة", "السؤال", "الموضع"],
+            en: ["Layer", "Question", "Place"],
+          },
+          rows: [
+            {
+              cellsAr: ["مصادقة", "من أنت؟ جلسة صالحة؟", "كل طلب محمي خادميًا"],
+              cellsEn: [
+                "Authentication",
+                "Who are you? Valid session?",
+                "Every protected request, server-side",
+              ],
+            },
+            {
+              cellsAr: [
+                "صلاحية عملية",
+                "هل يحق لدورك هذا الفعل؟",
+                "بداية معالج المسار",
+              ],
+              cellsEn: [
+                "Operation permission",
+                "May your role do this action?",
+                "Start of route handler",
+              ],
+            },
+            {
+              cellsAr: [
+                "صلاحية كائن",
+                "هل هذا الكائن لك أو لفريقك؟",
+                "استعلام مقيد بالمالك",
+              ],
+              cellsEn: [
+                "Object permission",
+                "Is this object yours or your team's?",
+                "Owner-scoped query",
+              ],
+            },
+            {
+              cellsAr: [
+                "سياق وحالة",
+                "هل الحالة والمبلغ والوقت يسمحون؟",
+                "سياسة قرار مركبة",
+              ],
+              cellsEn: [
+                "Context and state",
+                "Do state, amount, time allow?",
+                "Composite policy decision",
+              ],
+            },
+          ],
+        },
+        callout: {
+          kind: "note",
+          title: {
+            ar: "ملاحظة: 404 لكائن الغير يخفي وجوده عند الحساسية",
+            en: "Note: 404 for another's object hides its existence when sensitive",
+          },
+          body: {
+            ar: "403 يؤكد وجود الكائن؛ اختر بحسب حساسية البيانات ووثق القرار باتساق.",
+            en: "403 confirms existence; choose by data sensitivity and document consistently.",
+          },
+        },
+      },
+      {
+        title: {
+          ar: "أدوار وسياق: RBAC للعمليات وABAC للقرارات الدقيقة",
+          en: "Roles and context: RBAC for operations, ABAC for fine decisions",
+        },
+        paragraphs: {
+          ar: [
+            "مصفوفة صلاحيات مكتوبة قبل الكود: عمليات × أدوار، وقيود سياق كمالك وحالة ومبلغ. المصفوفة وثيقة مراجعة واختبار، وكل مسار جديد يضيف صفًا أو يرفض افتراضيًا حتى يقرر.",
+            "صلاحيات مؤقتة بانتهاء ومالك وسبب، ومراجعة دورية لمن يملك ماذا، وإلغاء فوري عند تغيير دور أو مغادرة فريق.",
+          ],
+          en: [
+            "A permission matrix written before code: operations × roles, plus context constraints like owner, state, amount. The matrix is a review and test document; every new path adds a row or is denied by default until decided.",
+            "Temporary permissions with expiry, owner, and reason; periodic review of who holds what; instant revocation on role change or team departure.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet:
+            "# Policy sketch: role + ownership + context\ndef can_approve(user, request):\n    if user.role == 'admin': return True\n    return (user.role == 'dept_manager'\n            and request.department == user.department\n            and request.amount <= user.approval_limit\n            and request.requester_id != user.id)  # no self-approval",
+          explanation: {
+            ar: "قرار مركب: دور وقسم وحد مالي ومنع موافقة ذاتية.",
+            en: "Composite decision: role, department, limit, no self-approval.",
+          },
+          expectedOutput: "approve only within department and limit",
+        },
+        callout: {
+          kind: "tip",
+          title: {
+            ar: "نصيحة: امنع الموافقة الذاتية في العمليات الحساسة",
+            en: "Tip: forbid self-approval in sensitive operations",
+          },
+          body: {
+            ar: "فصل مهام بسيط يوقف احتيالًا وخطأ فرديًا في المال والصلاحيات.",
+            en: "Simple separation of duties stops fraud and solo error in money and permissions.",
+          },
+        },
+      },
+      {
+        title: {
+          ar: "اختبارات حسابين تمنع عودة IDOR",
+          en: "Two-account tests preventing IDOR regression",
+        },
+        paragraphs: {
+          ar: [
+            "اختبار آلي ثابت: أنشئ مستخدمين وكائنًا لكل، واطلب كائن الثاني بجلسة الأول قراءة وتعديلًا وحذفًا وتصديرًا، وتوقع رفضًا في كلها. واختبر دور عضو على مسارات إدارة، وحقول زائدة في تحديث ملف.",
+            "اجعل الاختبار بوابة إصدار؛ ثغرة تفويض تعود مع كل ميزة جديدة إن لم يحرسها اختبار.",
+          ],
+          en: [
+            "A standing automated test: create two users with an object each; request the second's object with the first's session for read, update, delete, and export, expecting refusal in all. Test member role on admin paths and extra fields in profile update.",
+            "Make the test a release gate; authorization flaws return with every new feature unless a test guards them.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet:
+            "# Two-account authorization test sketch (lab data)\ndef test_cannot_access_other_users_order(client_a, order_of_b):\n    assert client_a.get(f'/orders/{order_of_b.id}').status_code in (403, 404)\n    assert client_a.patch(f'/orders/{order_of_b.id}', json={'note':'x'}).status_code in (403, 404)\n    assert client_a.delete(f'/orders/{order_of_b.id}').status_code in (403, 404)\ndef test_member_cannot_admin(client_member):\n    assert client_member.get('/admin/users').status_code == 403",
+          explanation: {
+            ar: "اختبار حسابين يحول قاعدة التفويض إلى بوابة إصدار.",
+            en: "Two-account tests turn the authorization rule into a release gate.",
+          },
+          expectedOutput: "403/404 for other user's object",
+        },
+        callout: {
+          kind: "warning",
+          title: {
+            ar: "تحذير: إخفاء الزر ليس تفويضًا",
+            en: "Warning: hiding the button is not authorization",
+          },
+          body: {
+            ar: "طلب مباشر للمسار يتجاوز الواجهة؛ الخادم يرفض أو الثغرة قائمة.",
+            en: "A direct path request bypasses the UI; the server refuses or the flaw stands.",
+          },
+        },
+      },
+    ],
+    pitfalls: [
+      {
+        kind: "warning",
+        title: {
+          ar: "خطأ: معرفات عشوائية بدل فحص ملكية",
+          en: "Mistake: random IDs instead of ownership checks",
+        },
+        body: {
+          ar: "المعرف يتسرب بروابط وسجلات؛ الغموض طبقة لا تفويض.",
+          en: "IDs leak via links and logs; obscurity is a layer, not authorization.",
+        },
+      },
+      {
+        kind: "warning",
+        title: {
+          ar: "خطأ: فحص الدخول في API الإدارة دون الدور",
+          en: "Mistake: checking login on admin API without role",
+        },
+        body: {
+          ar: "أي عضو مسجل يصبح مديرًا بطلب مباشر؛ افحص الدور وMFA وسجل.",
+          en: "Any logged-in member becomes admin by direct request; check role, MFA, and log.",
+        },
+      },
+      {
+        kind: "security",
+        title: {
+          ar: "خطأ: تصدير بلا نطاق بيانات",
+          en: "Mistake: export without data scope",
+        },
+        body: {
+          ar: "تصدير واحد يسرب قاعدة كاملة؛ قيّد الاستعلام بمالك ودور وحد حجم.",
+          en: "One export leaks a whole database; scope query by owner, role, and size limit.",
+        },
+      },
+    ],
+    exercises: [
+      {
+        title: {
+          ar: "تمرين: مصفوفة صلاحيات لمنصة دورات",
+          en: "Exercise: permission matrix for a course platform",
+        },
+        prompt: {
+          ar: "أدوار طالب ومدرب ومدير وعمليات عرض وتعديل وحذف وتصدير ودرجات. اكتب مصفوفة وقيود ملكية وسياق واختبارات حسابين.",
+          en: "Roles student, instructor, admin; operations view, edit, delete, export, grades. Write a matrix with ownership/context constraints and two-account tests.",
+        },
+        requirements: {
+          ar: [
+            "مصفوفة عمليات × أدوار كاملة.",
+            "قيود ملكية: مدرب يعدل دوراته فقط وطالب يرى درجاته فقط.",
+          ],
+          en: [
+            "Complete operations × roles matrix.",
+            "Ownership: instructor edits only own courses, student sees only own grades.",
+          ],
+        },
+        hint: {
+          ar: "التصدير والدرجات أعلى حساسية؛ قيدهما بنطاق وتسجيل.",
+          en: "Export and grades are most sensitive; scope and log them.",
+        },
+        solution: {
+          language: "bash",
+          code: "cat > permission-matrix.txt <<'EOF'\nStudent: view own courses/grades; no edit/delete/export\nInstructor: edit own courses, view own students' grades, scoped export\nAdmin: all operations + MFA + audit log; no self-approval on refunds\nDefault: deny; new path needs matrix row + two-account test\nEOF\ncat permission-matrix.txt",
+          explanation: {
+            ar: "مصفوفة مكتوبة تحكم الكود والاختبار والمراجعة.",
+            en: "A written matrix governing code, tests, and review.",
+          },
+        },
+      },
+      {
+        title: {
+          ar: "تمرين: أصلح تحديث ملف يقبل حقولًا زائدة",
+          en: "Exercise: fix profile update accepting extra fields",
+        },
+        prompt: {
+          ar: "نقطة تحديث ملف تربط جسم الطلب كله بالنموذج. أعد كتابتها بقائمة حقول ومسار دور منفصل للمدير وتسجيل تغييرات حساسة.",
+          en: "A profile-update endpoint binds the whole request body to the model. Rewrite with a field allowlist, separate admin role path, and sensitive-change logging.",
+        },
+        requirements: {
+          ar: [
+            "حقول مسموحة معدودة ورفض أو تجاهل موثق للزائد.",
+            "تغيير الدور مسار مدير بـMFA وتدقيق.",
+          ],
+          en: [
+            "Enumerated allowed fields, documented reject/ignore for extras.",
+            "Role change via admin path with MFA and audit.",
+          ],
+        },
+        hint: {
+          ar: "role وisAdmin وbalance ليست حقول ملف شخصي أبدًا.",
+          en: "role, isAdmin, and balance are never profile fields.",
+        },
+        solution: {
+          language: "python",
+          code: "ALLOWED={'display_name','bio','avatar_url'}\ndef update_profile(user, data):\n    clean={k:v for k,v in data.items() if k in ALLOWED}\n    rejected=set(data)-ALLOWED\n    if rejected: audit_log(user,'profile_extra_fields',sorted(rejected))\n    apply(user, clean)\n# Role changes: separate admin-only endpoint + MFA + audit",
+          explanation: {
+            ar: "قائمة حقول تغلق التعيين الجماعي وتسجل المحاولات.",
+            en: "Field allowlist closes mass assignment and logs attempts.",
+          },
+        },
+      },
+    ],
+    takeawaysAr: [
+      "مصادقة بلا تفويض باب مفتوح للمسجلين كلهم.",
+      "فحص ملكية لكل كائن قبل قراءة أو فعل.",
+      "رفض افتراضي ومسار جديد محمي حتى يعلن سماحه.",
+      "RBAC للعمليات وABAC وملكية للكائنات والسياق.",
+      "اختبارات حسابين بوابة إصدار لا رفاهية.",
+    ],
+    takeawaysEn: [
+      "Authentication without authorization is an open door to all logged-in users.",
+      "Ownership check for every object before read or action.",
+      "Default deny; new paths protected until explicitly allowed.",
+      "RBAC for operations, ABAC and ownership for objects and context.",
+      "Two-account tests are a release gate, not a luxury.",
+    ],
+    glossary: [
+      {
+        term: "مرجع الكائن المباشر غير الآمن (IDOR)",
+        definition: {
+          ar: "مرجع كائن مباشر غير آمن بلا فحص ملكية.",
+          en: "Insecure direct object reference without ownership checks.",
+        },
+      },
+      {
+        term: "التحكم بالوصول حسب الدور (RBAC)",
+        definition: {
+          ar: "تحكم وصول قائم على الأدوار.",
+          en: "Role-based access control.",
+        },
+      },
+      {
+        term: "التحكم بالوصول حسب السمات (ABAC)",
+        definition: {
+          ar: "تحكم وصول قائم على سمات وسياق.",
+          en: "Attribute-based access control.",
+        },
+      },
+      {
+        term: "الرفض الافتراضي (Default deny)",
+        definition: {
+          ar: "رفض افتراضي حتى يعلن السماح صراحة.",
+          en: "Deny until explicitly allowed.",
+        },
+      },
+      {
+        term: "تصعيد الصلاحيات (Privilege escalation)",
+        definition: {
+          ar: "تصعيد صلاحيات beyond الحق الممنوح.",
+          en: "Gaining privileges beyond those granted.",
+        },
+      },
+    ],
+    playgroundMode: "readonly",
+    code: "# Authorization layers\nlayers=['authn','operation role','object owner','context']\nprint(' -> '.join(layers),'-> allow only if all pass')",
+    quiz: [
+      {
+        questionAr: "مستخدم يغير معرف طلب فيرى طلب غيره وهو مسجل دخوله. العيب؟",
+        questionEn:
+          "A user changes an order ID and sees another's order while logged in. Flaw?",
+        optionsAr: [
+          "مصادقة غائبة",
+          "XSS مخزن",
+          "IDOR: غياب فحص ملكية الكائن رغم المصادقة",
+          "انتهاء جلسة",
+        ],
+        optionsEn: [
+          "Missing authentication",
+          "Stored XSS",
+          "IDOR: missing object ownership check despite authentication",
+          "Session expiry",
+        ],
+        answer: 2,
+        explanationAr: "الدخول يثبت الهوية لا ملكية كل كائن.",
+        explanationEn: "Login proves identity, not ownership of every object.",
+      },
+      {
+        questionAr: "معرفات كائنات عشوائية طويلة بلا فحص ملكية. الحكم؟",
+        questionEn: "Long random object IDs without ownership checks. Verdict?",
+        optionsAr: [
+          "غموض يتسرب؛ فحص الملكية واجب",
+          "تفويض كامل",
+          "آمن مع HTTPS",
+          "يحتاج فهرسًا",
+        ],
+        optionsEn: [
+          "Obscurity that leaks; ownership checks required",
+          "Full authorization",
+          "Safe with HTTPS",
+          "Needs an index",
+        ],
+        answer: 0,
+        explanationAr: "الغموض طبقة إضافية لا بديل تفويض.",
+        explanationEn:
+          "Obscurity is an extra layer, not an authorization substitute.",
+      },
+      {
+        questionAr: "API إدارة يتحقق من تسجيل الدخول فقط. أخطر نتيجة؟",
+        questionEn: "An admin API checks login only. Most dangerous result?",
+        optionsAr: [
+          "بطء",
+          "كبر الرد",
+          "غياب شعار",
+          "أي عضو يطلب مسارات إدارة مباشرة بصلاحيات مدير",
+        ],
+        optionsEn: [
+          "Slowness",
+          "Large response",
+          "Missing logo",
+          "Any member directly calls admin paths with admin effect",
+        ],
+        answer: 3,
+        explanationAr: "صلاحية العملية والدور فحص مستقل عن الدخول.",
+        explanationEn: "Operation and role permission is independent of login.",
+      },
+      {
+        questionAr:
+          "تحديث ملف يقبل حقل role فيصبح المستخدم مديرًا. العائلة والضابط؟",
+        questionEn:
+          "Profile update accepts a role field making the user admin. Family and control?",
+        optionsAr: [
+          "حقن SQL ومعاملة",
+          "تعيين جماعي وتصعيد؛ قائمة حقول ومسار دور منفصل",
+          "CSRF ورمز",
+          "SSRF وقائمة سماح وجهات",
+        ],
+        optionsEn: [
+          "SQL injection and parameterization",
+          "Mass assignment and escalation; field allowlist and separate role path",
+          "CSRF and token",
+          "SSRF and destination allowlist",
+        ],
+        answer: 1,
+        explanationAr: "حقول حساسة لا تربط من جسم طلب المستخدم أبدًا.",
+        explanationEn: "Sensitive fields never bind from user request bodies.",
+      },
+    ],
+  },
+  {
+    slug: "security-headers-csp-tls",
+    titleAr:
+      "ترويسات الأمان وCSP وTLS (Security Headers, CSP & TLS): سياسات متصفح ونقل مشفر بلا ثغرات",
+    titleEn:
+      "Security headers, CSP, and TLS: browser policies and encrypted transport without gaps",
+    summaryAr:
+      "ترويسات الأمان تعليمات من خادمك لمتصفح زائرك: CSP تحدد مصادر السكربت والمحتوى، HSTS تجبر HTTPS، nosniff تمنع تخمين النوع، Referrer-Policy تحد تسريب الروابط، Permissions-Policy تقفل قدرات الجهاز. مع TLS حديث وشهادات مدارة وتجديد تلقائي، تتحول حمايات كثيرة إلى افتراضيات متصفح صامتة — بشرط ضبطها واختبارها لا نسخها عمياء.",
+    summaryEn:
+      "Security headers are instructions from your server to your visitor's browser: CSP defines script and content sources, HSTS forces HTTPS, nosniff blocks type guessing, Referrer-Policy limits link leakage, Permissions-Policy locks device capabilities. With modern TLS, managed certificates, and automatic renewal, many protections become silent browser defaults—provided they are tuned and tested, not blindly copied.",
+    duration: "65 دقيقة",
+    source:
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy",
+    prerequisitesAr: [
+      "دروس كوكيز وXSS وCSRF: CSP وframe-ancestors ظهرت طبقات.",
+      "أساسيات HTTPS وشهادات من الشبكات ومدخل الأمن.",
+      "فحص ترويسات موقعك ومختبرك فقط.",
+    ],
+    prerequisitesEn: [
+      "Cookies, XSS, CSRF lessons: CSP and frame-ancestors appeared as layers.",
+      "HTTPS and certificate basics from networking and security foundations.",
+      "Inspecting your site and lab headers only.",
+    ],
+    objectivesAr: [
+      "بناء CSP صارمة بمصادر محددة وnonce أو hash دون unsafe-inline.",
+      "تطبيق HSTS وnosniff وReferrer وPermissions وframe-ancestors بوعي.",
+      "ضبط TLS حديث وشهادات وتجديد تلقائي وإعادة توجيه HTTPS.",
+      "اختبار الترويسات بوضع Report-Only وتقارير انتهاك قبل الفرض.",
+      "تجنب ترويسات قديمة أو متعارضة تكسر الحماية أو الوظيفة.",
+    ],
+    objectivesEn: [
+      "Build a strict CSP with specific sources and nonce or hash, without unsafe-inline.",
+      "Apply HSTS, nosniff, Referrer, Permissions, and frame-ancestors consciously.",
+      "Configure modern TLS, certificates, automatic renewal, and HTTPS redirect.",
+      "Test headers with Report-Only and violation reports before enforcing.",
+      "Avoid legacy or conflicting headers breaking protection or function.",
+    ],
+    explanationAr: [
+      "CSP أقوى الترويسات وأدقها: سياسة مصادر لكل نوع محتوى — سكربتات وأنماط وصور واتصالات وإطارات — افتراضها 'self' وتضييق بعدها. سكربتات مضمنة بلا nonce أو hash تتطلب unsafe-inline الذي يفرغ السياسة من قيمتها ضد XSS؛ الحل نقل السكربت لملفات ذاتية أو nonce عشوائي لكل رد يطابق وسم السكربت الشرعي. ابدأ Report-Only، اجمع انتهاكات شرعية، أصلح المصادر، ثم افرض وراقب التقارير كإنذار.",
+      "HSTS تعلن للمتصفح: هذا النطاق HTTPS دائمًا لفترة طويلة، فيرفض HTTP حتى لو كتب المستخدم أو نقر رابطًا غير مشفر، ويصد تجريد TLS في الزيارات التالية. تتطلب HTTPS سليمًا شاملًا قبل max-age طويل وincludeSubDomains، وpreload قرار أثقل يصعب التراجع عنه فيتخذ بعد ثقة كاملة. كوكيز Secure وإعادة توجيه HTTP إلى HTTPS يكملان الصورة.",
+      "بقية الترويسات صغيرة الأثر كبيرة التراكم: X-Content-Type-Options: nosniff يمنع المتصفح تخمين نوع ملف فينفذ صورة مرفوعة كسكربت؛ Referrer-Policy: strict-origin-when-cross-origin أو no-referrer تحد تسريب مسارات وبارامترات حساسة لمواقع خارجية؛ Permissions-Policy تقفل كاميرا وميكروفون وموقعًا جغرافيًا ما لم تحتجها الميزة؛ frame-ancestors في CSP وX-Frame-Options احتياطيًا ضد خطف النقر؛ وإخفاء بصمات نسخ الخادم والإطار من الترويسات تقليل معلومات مجانية للمهاجم.",
+      "TLS أساس النقل: إصدارات حديثة فقط (TLS 1.2 فأعلى ويفضل 1.3)، شهادة من سلطة موثوقة بأسماء صحيحة وتجديد تلقائي مراقب قبل الانتهاء بأسابيع، مفاتيح خاصة محمية بأقل وصول، وسلسلة شهادات كاملة. شهادة منتهية أو اسم خاطئ تدرب المستخدمين على تجاوز التحذيرات أو تقطع الخدمة. اختبر إعدادك بأدوات فحص علنية على نطاقك وراقب انتهاء الشهادة كتنبيه تشغيلي لا مفاجأة.",
+    ],
+    explanationEn: [
+      "CSP is the strongest and most delicate header: source policies per content type—scripts, styles, images, connections, frames—defaulting to 'self' and narrowing from there. Inline scripts without nonce or hash demand unsafe-inline, draining the policy's anti-XSS value; the fix is moving scripts to self-hosted files or per-response random nonces matching legitimate script tags. Start Report-Only, collect legitimate violations, fix sources, then enforce and monitor reports as alarms.",
+      "HSTS tells the browser: this domain is always HTTPS for a long period, refusing HTTP even if the user types or clicks an unencrypted link, defeating TLS stripping on later visits. It requires sound site-wide HTTPS before long max-age and includeSubDomains; preload is a heavier, hard-to-reverse decision taken only with full confidence. Secure cookies and HTTP-to-HTTPS redirects complete the picture.",
+      "Remaining headers are small individually, large cumulatively: X-Content-Type-Options: nosniff stops browsers guessing file types and executing an uploaded image as script; Referrer-Policy: strict-origin-when-cross-origin or no-referrer limits leaking sensitive paths and parameters to external sites; Permissions-Policy locks camera, microphone, and geolocation unless features need them; frame-ancestors in CSP with X-Frame-Options fallback against clickjacking; and hiding server/framework version fingerprints from headers reduces free attacker information.",
+      "TLS is the transport foundation: modern versions only (TLS 1.2+, preferably 1.3), a trusted-authority certificate with correct names and monitored automatic renewal weeks before expiry, private keys protected with least access, and a complete certificate chain. Expired or wrong-name certificates train users to bypass warnings or cut service. Test your configuration with public checkers on your domain and monitor certificate expiry as an operational alert, not a surprise.",
+    ],
+    sections: [
+      {
+        title: {
+          ar: "CSP صارمة بلا unsafe-inline: من Report-Only إلى الفرض",
+          en: "Strict CSP without unsafe-inline: Report-Only to enforcement",
+        },
+        paragraphs: {
+          ar: [
+            "جرد مصادر المحتوى الشرعية: سكربتاتك وأنماطك وصورك واتصالات API وخطوطك وإطارات شركائك. اكتب سياسة default-src 'self' ثم افتح كل نوع بقدر حاجته، وnonce للسكربتات المضمنة الضرورية، وobject-src 'none' وbase-uri 'self' وframe-ancestors بحسب التأطير.",
+            "انشر Report-Only أولًا واجمع تقارير أسبوعًا، أصلح كسرًا شرعيًا بنقل سكربت أو إضافة مصدر موثوق محدد، ثم افرض. كل مصدر خارجي مضاف ثقة ممنوحة تراجع كشركاء التأطير.",
+          ],
+          en: [
+            "Inventory legitimate content sources: your scripts, styles, images, API connections, fonts, partner frames. Write default-src 'self' then open each type as needed, nonces for necessary inline scripts, object-src 'none', base-uri 'self', frame-ancestors per framing needs.",
+            "Deploy Report-Only first, collect reports for a week, fix legitimate breakage by moving scripts or adding specific trusted sources, then enforce. Every added external source is granted trust, reviewed like framing partners.",
+          ],
+        },
+        code: {
+          language: "http",
+          snippet:
+            "# Strict CSP sketch - tune sources to your app, Report-Only first\nContent-Security-Policy: default-src 'self'; script-src 'self' 'nonce-RANDOM'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.example.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; report-uri /csp-report",
+          explanation: {
+            ar: "سياسة ضيقة بمصادر معدودة وnonce لكل رد.",
+            en: "A narrow policy with enumerated sources and per-response nonce.",
+          },
+          expectedOutput: "default-src 'self'; object-src 'none'",
+        },
+        table: {
+          title: {
+            ar: "قرار: الترويسة وخطرها وقيمتها الافتراضية",
+            en: "Decision: header, its risk, and default value",
+          },
+          headers: {
+            ar: ["الترويسة", "تحمي من", "افتراضي آمن"],
+            en: ["Header", "Protects against", "Safe default"],
+          },
+          rows: [
+            {
+              cellsAr: [
+                "Content-Security-Policy",
+                "XSS وتأطير وحقن محتوى",
+                "default-src 'self' بلا unsafe-inline",
+              ],
+              cellsEn: [
+                "Content-Security-Policy",
+                "XSS, framing, content injection",
+                "default-src 'self', no unsafe-inline",
+              ],
+            },
+            {
+              cellsAr: [
+                "Strict-Transport-Security",
+                "تجريد TLS وHTTP قسري",
+                "سنة وincludeSubDomains بعد تحقق",
+              ],
+              cellsEn: [
+                "Strict-Transport-Security",
+                "TLS stripping, forced HTTP",
+                "One year, includeSubDomains after checks",
+              ],
+            },
+            {
+              cellsAr: [
+                "X-Content-Type-Options",
+                "تخمين نوع ينفذ مرفوعًا كسكربت",
+                "nosniff دائمًا",
+              ],
+              cellsEn: [
+                "X-Content-Type-Options",
+                "Type guessing executing uploads as script",
+                "nosniff always",
+              ],
+            },
+            {
+              cellsAr: [
+                "Referrer/Permissions",
+                "تسريب روابط وقدرات جهاز",
+                "strict-origin وقدرات مقفلة",
+              ],
+              cellsEn: [
+                "Referrer/Permissions",
+                "Link leakage, device capabilities",
+                "strict-origin, locked capabilities",
+              ],
+            },
+          ],
+        },
+        callout: {
+          kind: "warning",
+          title: {
+            ar: "تحذير: unsafe-inline وunsafe-eval يفرغان CSP ضد XSS",
+            en: "Warning: unsafe-inline and unsafe-eval drain CSP against XSS",
+          },
+          body: {
+            ar: "إن اضطررت مؤقتًا وثق سببًا وموعد إزالة وخطة نقل سكربتات؛ لا تجعلهما افتراضًا دائمًا.",
+            en: "If temporarily forced, document reason, removal date, and script-migration plan; never make them permanent defaults.",
+          },
+        },
+      },
+      {
+        title: {
+          ar: "HSTS وTLS: HTTPS دائم بشهادة لا تنتهي مفاجأة",
+          en: "HSTS and TLS: always HTTPS with no surprise certificate expiry",
+        },
+        paragraphs: {
+          ar: [
+            "رتب الإطلاق: HTTPS شامل سليم، إعادة توجيه HTTP، كوكيز Secure، ثم HSTS بmax-age قصير متصاعد إلى سنة وincludeSubDomains بعد التحقق من النطاقات الفرعية كلها. preload قرار أخير بعد استقرار طويل.",
+            "تجديد شهادة تلقائي بمراقبة وتنبيه قبل الانتهاء، واختبار سلسلة ونسخ TLS دوريًا، ومفاتيح خاصة بصلاحيات ضيقة ونسخ مشفرة.",
+          ],
+          en: [
+            "Sequence the rollout: sound site-wide HTTPS, HTTP redirect, Secure cookies, then HSTS with short max-age rising to a year and includeSubDomains after verifying all subdomains. Preload is a final decision after long stability.",
+            "Automatic certificate renewal with monitoring and pre-expiry alerts, periodic chain and TLS-version testing, private keys with narrow permissions and encrypted backups.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet:
+            "# Inspect your own site's TLS and HSTS (read-only)\ncurl -sI https://your-own-site.example/ | grep -iE 'strict-transport|content-security|x-content|referrer|permissions'\nopenssl s_client -connect your-own-site.example:443 -servername your-own-site.example </dev/null 2>/dev/null | grep -E 'Protocol|Verify return code'",
+          explanation: {
+            ar: "فحص ترويسات وTLS على نطاقك يكشف الفجوات قبل زوارك.",
+            en: "Header and TLS checks on your domain reveal gaps before your visitors do.",
+          },
+          expectedOutput:
+            "Strict-Transport-Security: max-age=31536000; includeSubDomains",
+        },
+        callout: {
+          kind: "note",
+          title: {
+            ar: "ملاحظة: HSTS لا يحمي الزيارة الأولى قبل معرفة السياسة",
+            en: "Note: HSTS does not protect the first visit before the policy is known",
+          },
+          body: {
+            ar: "إعادة التوجيه وروابط HTTPS في كل مكان وpreload عند النضج يسدون فجوة الزيارة الأولى.",
+            en: "Redirects, HTTPS links everywhere, and preload at maturity close the first-visit gap.",
+          },
+        },
+      },
+      {
+        title: {
+          ar: "حزمة ترويسات افتراضية لكل رد HTML",
+          en: "A default header bundle for every HTML response",
+        },
+        paragraphs: {
+          ar: [
+            "عرّف حزمة ترويسات في طبقة وسيطة واحدة تطبق على كل ردود HTML وAPI بحسب النوع، واختبرها آليًا في CI حتى لا ينسى مسار جديد. استثناءات موثقة بمسار وسبب وموعد مراجعة، لا تعديلات متناثرة في معالجات.",
+            "راجع الحزمة مع كل ميزة تضيف مصدر محتوى أو قدرة جهاز أو تأطير شريك؛ الترويسات سياسة حية كالنموذج التهديدي.",
+          ],
+          en: [
+            "Define a header bundle in one middleware layer applied to all HTML and API responses by type, tested automatically in CI so new paths cannot forget. Exceptions documented by path, reason, and review date, not scattered handler tweaks.",
+            "Review the bundle with every feature adding a content source, device capability, or partner framing; headers are a living policy like the threat model.",
+          ],
+        },
+        code: {
+          language: "javascript",
+          snippet:
+            "// Default security header bundle (middleware sketch)\nconst headers = {\n  'Content-Security-Policy': \"default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'\",\n  'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',\n  'X-Content-Type-Options': 'nosniff',\n  'Referrer-Policy': 'strict-origin-when-cross-origin',\n  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',\n  'X-Frame-Options': 'DENY',\n};",
+          explanation: {
+            ar: "حزمة واحدة مختبرة تطبق باتساق على كل رد.",
+            en: "One tested bundle applied consistently to every response.",
+          },
+          expectedOutput: "nosniff + HSTS + CSP + referrer + permissions",
+        },
+        callout: {
+          kind: "tip",
+          title: {
+            ar: "نصيحة: اختبر الترويسات في CI كاختبارات وظيفية",
+            en: "Tip: test headers in CI like functional tests",
+          },
+          body: {
+            ar: "تأكيد آلي على وجود كل ترويسة وقيمتها يمنع تراجعًا صامتًا عند إعادة هيكلة.",
+            en: "Automated assertions on each header and value prevent silent regression during refactoring.",
+          },
+        },
+      },
+    ],
+    pitfalls: [
+      {
+        kind: "warning",
+        title: {
+          ar: "خطأ: نسخ CSP من مثال دون جرد مصادر تطبيقك",
+          en: "Mistake: copying CSP from an example without inventorying your sources",
+        },
+        body: {
+          ar: "إما كسر وظائف شرعية أو فتح مصادر لا تحتاجها؛ جرد وReport-Only ثم فرض.",
+          en: "Either breaking legitimate function or opening unneeded sources; inventory, Report-Only, then enforce.",
+        },
+      },
+      {
+        kind: "warning",
+        title: {
+          ar: "خطأ: HSTS طويل وpreload قبل HTTPS شامل مستقر",
+          en: "Mistake: long HSTS and preload before stable site-wide HTTPS",
+        },
+        body: {
+          ar: "نطاق فرعي بلا HTTPS ينقطع بصعوبة تراجع؛ تدرج وتحقق أولًا.",
+          en: "A subdomain without HTTPS breaks with hard rollback; stage and verify first.",
+        },
+      },
+      {
+        kind: "security",
+        title: {
+          ar: "خطأ: شهادة تنتهي دون مراقبة تجديد",
+          en: "Mistake: certificate expiring without renewal monitoring",
+        },
+        body: {
+          ar: "انقطاع أو تدريب مستخدمين على تجاوز تحذيرات؛ تجديد تلقائي وتنبيه مبكر.",
+          en: "Outage or training users to bypass warnings; automatic renewal and early alerts.",
+        },
+      },
+    ],
+    exercises: [
+      {
+        title: {
+          ar: "تمرين: حزمة ترويسات لتطبيق محتوى وAPI",
+          en: "Exercise: header bundle for a content app and API",
+        },
+        prompt: {
+          ar: "صمم CSP لموقع مقالات بصور خارجية موثوقة وAPI منفصل، وحزمة ترويسات HTML وAPI، وخطة Report-Only إلى فرض.",
+          en: "Design CSP for an article site with trusted external images and a separate API, HTML and API header bundles, and a Report-Only-to-enforce plan.",
+        },
+        requirements: {
+          ar: [
+            "مصادر معدودة مبررة لكل نوع محتوى.",
+            "خطة تقارير ومراجعة مصادر خارجية.",
+          ],
+          en: [
+            "Enumerated justified sources per content type.",
+            "Report plan and external-source review.",
+          ],
+        },
+        hint: {
+          ar: "صور خارجية تفتح img-src لمضيفين محددين لا نجمة عامة.",
+          en: "External images open img-src to specific hosts, not a general wildcard.",
+        },
+        solution: {
+          language: "http",
+          code: "Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-R'; img-src 'self' https://images.example-cdn.com; connect-src 'self' https://api.example.com; object-src 'none'; frame-ancestors 'none'\nStrict-Transport-Security: max-age=31536000; includeSubDomains\nX-Content-Type-Options: nosniff\nReferrer-Policy: strict-origin-when-cross-origin",
+          explanation: {
+            ar: "حزمة ضيقة بمصادر مبررة قابلة للاختبار.",
+            en: "A narrow justified bundle, testable header by header.",
+          },
+        },
+      },
+      {
+        title: {
+          ar: "تمرين: تدقيق ترويسات وTLS لموقعك",
+          en: "Exercise: header and TLS audit of your site",
+        },
+        prompt: {
+          ar: "على موقع تملكه، اجمع الترويسات الحالية ونسخة TLS وانتهاء الشهادة، ورتب الفجوات بخطة إصلاح متدرجة لا تكسر الوظيفة.",
+          en: "On a site you own, collect current headers, TLS version, and certificate expiry; order gaps with a staged fix plan breaking no function.",
+        },
+        requirements: {
+          ar: [
+            "جدول فجوات بأثر وإصلاح وترتيب.",
+            "خطة Report-Only لأي CSP جديدة.",
+          ],
+          en: [
+            "Gap table with impact, fix, and order.",
+            "Report-Only plan for any new CSP.",
+          ],
+        },
+        hint: {
+          ar: "ابدأ بما لا يكسر: nosniff وReferrer وPermissions ثم CSP وHSTS بتدرج.",
+          en: "Start with non-breaking: nosniff, Referrer, Permissions, then staged CSP and HSTS.",
+        },
+        solution: {
+          language: "bash",
+          code: "curl -sI https://your-own-site.example/ | head -30\n# Record: CSP, HSTS, nosniff, Referrer, Permissions, frame headers\n# Check certificate expiry date and TLS version with openssl s_client",
+          explanation: {
+            ar: "تدقيق قراءة فقط يبني خطة إصلاح مرتبة.",
+            en: "A read-only audit building an ordered fix plan.",
+          },
+        },
+      },
+    ],
+    takeawaysAr: [
+      "CSP صارمة بلا unsafe-inline شبكة XSS الأخيرة.",
+      "HSTS بتدرج بعد HTTPS شامل مستقر.",
+      "nosniff وReferrer وPermissions تراكم حماية صامت.",
+      "TLS حديث وشهادة مجددة آليًا مراقبة الانتهاء.",
+      "حزمة ترويسات واحدة مختبرة في CI لكل رد.",
+    ],
+    takeawaysEn: [
+      "Strict CSP without unsafe-inline is the last XSS net.",
+      "HSTS staged after stable site-wide HTTPS.",
+      "nosniff, Referrer, Permissions accumulate silent protection.",
+      "Modern TLS and automatically renewed, expiry-monitored certificates.",
+      "One CI-tested header bundle for every response.",
+    ],
+    glossary: [
+      {
+        term: "سياسة أمان المحتوى (CSP)",
+        definition: {
+          ar: "سياسة أمان محتوى تحدد مصادر المحتوى المسموحة.",
+          en: "Content Security Policy defining allowed content sources.",
+        },
+      },
+      {
+        term: "أمان النقل الصارم (HSTS)",
+        definition: {
+          ar: "أمان نقل صارم يجبر HTTPS لفترة معلنة.",
+          en: "Strict Transport Security forcing HTTPS for a declared period.",
+        },
+      },
+      {
+        term: "القيمة العشوائية لمرة واحدة (Nonce)",
+        definition: {
+          ar: "قيمة عشوائية لكل رد تسمح سكربتًا مضمنًا شرعيًا.",
+          en: "Per-response random value allowing a legitimate inline script.",
+        },
+      },
+      {
+        term: "منع تخمين نوع المحتوى (nosniff)",
+        definition: {
+          ar: "منع تخمين نوع المحتوى من المتصفح.",
+          en: "Blocking browser content-type guessing.",
+        },
+      },
+      {
+        term: "أمان طبقة النقل (TLS)",
+        definition: {
+          ar: "بروتوكول نقل مشفر بمصادقة شهادة.",
+          en: "Encrypted transport protocol with certificate authentication.",
+        },
+      },
+    ],
+    playgroundMode: "readonly",
+    code: "# Header bundle\nheaders=['CSP','HSTS','nosniff','Referrer-Policy','Permissions-Policy']\nprint(' + '.join(headers))",
+    quiz: [
+      {
+        questionAr:
+          "CSP فيها script-src 'unsafe-inline' وXSS قائم في مسار. قيمة السياسة؟",
+        questionEn:
+          "CSP contains script-src 'unsafe-inline' and XSS exists on a path. Policy value?",
+        optionsAr: [
+          "كاملة",
+          "تمنع كل شيء",
+          "تحتاج unsafe-eval أيضًا",
+          "مفرغة ضد السكربت المضمن المزروع؛ انقل سكربتات أو nonce",
+        ],
+        optionsEn: [
+          "Complete",
+          "Blocks everything",
+          "Also needs unsafe-eval",
+          "Drained against planted inline script; move scripts or use nonce",
+        ],
+        answer: 3,
+        explanationAr: "unsafe-inline يسمح بما صممت CSP لمنعه.",
+        explanationEn: "unsafe-inline allows what CSP was designed to block.",
+      },
+      {
+        questionAr:
+          "نطاق فرعي قديم بلا HTTPS وتريد HSTS includeSubDomains وpreload فورًا. الحكم؟",
+        questionEn:
+          "An old subdomain lacks HTTPS and you want HSTS includeSubDomains and preload immediately. Verdict?",
+        optionsAr: [
+          "نفذ فورًا",
+          "احذف النطاق الفرعي بصمت",
+          "تدرج: أصلح HTTPS شاملًا وتحقق ثم صعّد، وpreload أخيرًا",
+          "HSTS لا يؤثر فرعيًا",
+        ],
+        optionsEn: [
+          "Do it now",
+          "Silently delete the subdomain",
+          "Stage: fix site-wide HTTPS, verify, then escalate; preload last",
+          "HSTS never affects subdomains",
+        ],
+        answer: 2,
+        explanationAr:
+          "قرارات HSTS الطويلة صعبة التراجع وتتطلب استقرارًا شاملًا.",
+        explanationEn:
+          "Long HSTS decisions are hard to reverse and demand site-wide stability.",
+      },
+      {
+        questionAr:
+          "صورة مرفوعة تنفذ كسكربت بتخمين المتصفح نوعها. الترويسة والضابط المكمل؟",
+        questionEn:
+          "An uploaded image executes as script via browser type guessing. Header and complementary control?",
+        optionsAr: [
+          "HSTS فقط",
+          "nosniff مع تحقق رفع وتخزين آمن",
+          "Referrer-Policy فقط",
+          "حذف الصور",
+        ],
+        optionsEn: [
+          "HSTS only",
+          "nosniff with upload validation and safe storage",
+          "Referrer-Policy only",
+          "Delete images",
+        ],
+        answer: 1,
+        explanationAr: "nosniff يوقف التخمين وضوابط الرفع تغلق الجذر.",
+        explanationEn:
+          "nosniff stops guessing; upload controls close the root.",
+      },
+      {
+        questionAr: "شهادة TLS تنتهي غدًا ولا مراقبة تجديد. الخطر العملي؟",
+        questionEn:
+          "A TLS certificate expires tomorrow with no renewal monitoring. Practical risk?",
+        optionsAr: [
+          "انقطاع خدمة أو تدريب مستخدمين على تجاوز تحذيرات أمنية",
+          "لا خطر",
+          "بطء بسيط",
+          "غياب شعار",
+        ],
+        optionsEn: [
+          "Service outage or training users to bypass security warnings",
+          "No risk",
+          "Slight slowness",
+          "Missing logo",
+        ],
+        answer: 0,
+        explanationAr: "انتهاء الشهادة حادث تشغيلي وأمني معًا.",
+        explanationEn:
+          "Certificate expiry is an operational and security incident together.",
+      },
+    ],
+  },
+];

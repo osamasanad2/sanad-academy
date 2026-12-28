@@ -176,6 +176,11 @@ export function Navbar() {
       label: "SQL",
       description: t("sqlCourseDescription"),
     },
+    {
+      href: "/courses/web-security",
+      label: "Web Security",
+      description: t("webSecurityCourseDescription"),
+    },
   ];
 
   // Hash targets match domain slugs in data/course-catalog-map.ts.
