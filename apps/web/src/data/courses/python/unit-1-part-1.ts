@@ -44,6 +44,25 @@ export const pythonUnit1Part1: CourseLesson[] = [
     sections: [
       {
         title: {
+          ar: "ابدأ من هنا: مثال سهل أولًا قبل أي تفصيل متقدم",
+          en: "Start here: an easy example first, before any advanced detail",
+        },
+        paragraphs: {
+          ar: ["لا تبدأ بحفظ ما يحدث داخل Python. ابدأ ببرنامج صغير يعمل: نخزّن اسمًا وعمرًا، ثم نطبع جملة. إذا فهمت هذه الأسطر الثلاثة فأنت جاهز لبقية الدرس، وكل ما بعده يشرح كيف يعمل هذا المثال من الداخل."],
+          en: ["Do not start by memorizing Python internals. Start with a tiny working program: store a name and an age, then print a sentence. Once these three lines make sense, the rest of the lesson explains how this example works inside."],
+        },
+        code: {
+          language: "python",
+          snippet: "name = \"سارة\"\nage = 20\nprint(f\"مرحبًا {name}، عمرك {age} سنة\")",
+          explanation: {
+            ar: "شرح سطرًا سطرًا: (1) `name = \"سارة\"` يخزّن النص «سارة» في متغير اسمه name، وعلامة = هنا تعني «خزّن» لا «يساوي» في الرياضيات. (2) `age = 20` يخزّن الرقم 20 في متغير age، ولاحظ أن الرقم بلا علامتي تنصيص لأنه عدد لا نص. (3) `print(...)` يطبع ما بين القوسين على الشاشة، وحرف f قبل النص يعني أن ما داخل {} يُستبدل بقيمة المتغير، فيظهر الاسم والعمر داخل الجملة.",
+            en: "Line by line: (1) `name = \"سارة\"` stores the text in a variable called name; here = means 'store', not mathematical equality. (2) `age = 20` stores the number 20, with no quotes because it is a number, not text. (3) `print(...)` shows the text on screen; the f before the string means each {} is replaced by the variable's value.",
+          },
+          expectedOutput: "مرحبًا سارة، عمرك 20 سنة",
+        },
+      },
+      {
+        title: {
           ar: "نموذج تنفيذ CPython: من الشيفرة المصدرية إلى bytecode ثم الآلة الافتراضية",
           en: "The CPython execution model: source code to bytecode to virtual machine",
         },

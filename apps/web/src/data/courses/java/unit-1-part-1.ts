@@ -46,6 +46,25 @@ export const javaUnit1Part1Lessons: CourseLesson[] = [
     ],
     sections: [
       {
+        title: {
+          ar: "ابدأ من هنا: مثال سهل أولًا قبل أي تفصيل متقدم",
+          en: "Start here: an easy example first, before any advanced detail",
+        },
+        paragraphs: {
+          ar: ["قبل حفظ أنواع البيانات، شغّل أصغر برنامج Java: يطبع جملة واحدة. الأسطر تبدو كثيرة لمبتدئ، لكن لكل سطر وظيفة واحدة بسيطة نشرحها الآن، وبعدها لن يخيفك شكل البرنامج."],
+          en: ["Before memorizing data types, run the smallest Java program: it prints one sentence. The lines look like a lot for a beginner, but each has one simple job, explained now, so the shape stops being scary."],
+        },
+        code: {
+          language: "java",
+          snippet: "public class Main {\n  public static void main(String[] args) {\n    System.out.println(\"مرحبًا بك في سند\");\n  }\n}",
+          explanation: {
+            ar: "شرح سطرًا سطرًا: (1) `public class Main {` يبدأ تعريف صنف (Class) اسمه Main، واسم الملف يجب أن يكون Main.java. (2) `public static void main(String[] args) {` هي نقطة البداية: من هنا يبدأ تشغيل البرنامج دائمًا، احفظ شكلها الآن وافهم تفاصيلها لاحقًا. (3) `System.out.println(\"مرحبًا بك في سند\");` يطبع الجملة ثم ينزل سطرًا جديدًا، والفاصلة المنقوطة تنهي الأمر. (4) `}` يغلق دالة main. (5) `}` يغلق الصنف Main.",
+            en: "Line by line: (1) `public class Main {` starts a class named Main; the file must be Main.java. (2) `public static void main(String[] args) {` is the starting point where the program always begins; memorize its shape now, understand it later. (3) `System.out.println(\"...\");` prints the sentence and moves to a new line; the semicolon ends the statement. (4) `}` closes main. (5) `}` closes the class.",
+          },
+          expectedOutput: "مرحبًا بك في سند",
+        },
+      },
+      {
         "title": {
           "ar": "ابدأ عمليًا أولًا: ثبّت JDK وشغّل أول برنامج",
           "en": "Start hands-on: install the JDK and run your first program"

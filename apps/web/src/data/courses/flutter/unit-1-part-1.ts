@@ -52,6 +52,25 @@ export const flutterUnit1Part1Lessons: CourseLesson[] = [
     sections: [
       {
         title: {
+          ar: "ابدأ من هنا: مثال سهل أولًا قبل أي تفصيل متقدم",
+          en: "Start here: an easy example first, before any advanced detail",
+        },
+        paragraphs: {
+          ar: ["قبل قواعد Dart المتقدمة، هذا أصغر برنامج يعمل: يطبع جملة، ثم يخزّن عددًا ويطبعه. إذا فهمت هذين السطرين داخل main، فبقية الدرس تفاصيل تُبنى عليهما خطوة خطوة."],
+          en: ["Before advanced Dart rules, here is the smallest working program: it prints a sentence, then stores a number and prints it. Once these lines inside main make sense, the rest of the lesson builds on them step by step."],
+        },
+        code: {
+          language: "dart",
+          snippet: "void main() {\n  print(\"مرحبًا بك في سند\");\n  var lessons = 3;\n  print(\"أكملت $lessons دروس\");\n}",
+          explanation: {
+            ar: "شرح سطرًا سطرًا: (1) `void main() {` يعرّف دالة main وهي نقطة بداية كل برنامج Dart، وكلمة void تعني أنها لا ترجع قيمة. (2) `print(\"مرحبًا بك في سند\");` يطبع الجملة في وحدة التحكم. (3) `var lessons = 3;` يخزّن الرقم 3 في متغير اسمه lessons، وكلمة var تعني أن Dart يستنتج النوع وحده. (4) `print(\"أكملت $lessons دروس\");` يطبع جملة فيها قيمة المتغير، وعلامة $ قبل اسم المتغير تعني: ضع قيمته هنا. (5) `}` يغلق الدالة.",
+            en: "Line by line: (1) `void main() {` defines main, the starting point of every Dart program; void means it returns nothing. (2) `print(\"...\");` prints the sentence to the console. (3) `var lessons = 3;` stores 3 in a variable; var lets Dart infer the type. (4) `print(\"... $lessons ...\");` prints a sentence containing the value; $ before a variable name means 'insert its value here'. (5) `}` closes the function.",
+          },
+          expectedOutput: "مرحبًا بك في سند\nأكملت 3 دروس",
+        },
+      },
+      {
+        title: {
           ar: "السلامة من `null` عمليًا: العوامل الأربعة ومتى يكون كلٌّ منها صادقًا",
           en: "Null safety in practice: the four operators and when each is honest",
         },

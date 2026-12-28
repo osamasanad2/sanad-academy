@@ -35,6 +35,25 @@ export const cssUnit1Part1: CourseLesson[] = [
     sections: [
       {
         title: {
+          ar: "ابدأ من هنا: مثال سهل أولًا قبل أي تفصيل متقدم",
+          en: "Start here: an easy example first, before any advanced detail",
+        },
+        paragraphs: {
+          ar: ["قبل الحديث عن كيفية بناء المتصفح للصفحة من الداخل، انظر إلى قاعدة CSS واحدة بسيطة: نختار العنوان الرئيسي، ونغيّر لونه وحجمه. ثلاث كلمات فقط تصنع فرقًا تراه بعينك فورًا."],
+          en: ["Before how the browser builds the page internally, look at one simple CSS rule: select the main heading and change its color and size. Three lines make a difference you can see immediately."],
+        },
+        code: {
+          language: "css",
+          snippet: "h1 {\n  color: teal;\n  font-size: 32px;\n}",
+          explanation: {
+            ar: "شرح سطرًا سطرًا: (1) `h1 {` يعني: اختر كل عنوان رئيسي h1 في الصفحة، والقوس { يفتح قائمة التنسيقات الخاصة به. (2) `color: teal;` يغيّر لون النص إلى الأخضر المزرقّ، وما قبل النقطتين اسم الخاصية وما بعدهما قيمتها، والفاصلة المنقوطة تنهي السطر. (3) `font-size: 32px;` يجعل حجم الخط 32 بكسل. (4) `}` يغلق قائمة التنسيقات. جرّب تغيير teal إلى red ولاحظ النتيجة بنفسك.",
+            en: "Line by line: (1) `h1 {` selects every main heading and opens its list of styles. (2) `color: teal;` sets the text color; before the colon is the property name, after it the value, and the semicolon ends the line. (3) `font-size: 32px;` sets the font size to 32 pixels. (4) `}` closes the list. Try changing teal to red and watch the result.",
+          },
+          expectedOutput: "يظهر العنوان الرئيسي باللون الأخضر المزرقّ وبحجم خط 32 بكسل",
+        },
+      },
+      {
+        title: {
           ar: "تشريح قاعدة CSS وكيف يبني المتصفح `CSSOM` و`Render Tree`",
           en: "CSS rule anatomy and how browsers build `CSSOM` and `Render Tree`",
         },
