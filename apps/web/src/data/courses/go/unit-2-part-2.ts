@@ -11,7 +11,7 @@ export const goUnit2Part2Lessons: CourseLesson[] = [
       "قلب `Go` النابض نموذج تزامن مدمج: `goroutine` وحدة تنفيذ خفيفة تعد بالملايين يجدولها وقت التشغيل على خيوط نظام قليلة، والقنوات (`Channels`) أنابيب آمنة تنقل القيم والملكية بينها، و`select` ينتظر أول قناة جاهزة. الشعار المؤسس: لا تتواصل بمشاركة الذاكرة، بل شارك الذاكرة بالتواصل. نتعلم القنوات المخزنة وغير المخزنة، وإغلاق القناة من المرسل فقط، والتكرار حتى الإغلاق، وأنماط خط الأنابيب والمروحة، وفخاخ التسريب والجمود التي يجب تصميم الخروج منها قبل إطلاق أي `goroutine`.",
     summaryEn:
       "Go's beating heart is a built-in concurrency model: a goroutine is a lightweight execution unit numbering in the millions, scheduled by the runtime onto few OS threads, channels are safe pipes transferring values and ownership between them, and select waits for the first ready channel. The founding motto: do not communicate by sharing memory; share memory by communicating. We learn buffered and unbuffered channels, closing only from the sender, ranging until close, pipeline and fan-out patterns, and the leak and deadlock traps whose exit must be designed before launching any goroutine.",
-    duration: "75 دقيقة",
+    duration: "105 دقيقة",
     source: "https://go.dev/doc/effective_go#concurrency",
     prerequisitesAr: [
       "درس الدوال والإغلاقات، لأن `goroutine` تُطلق غالبًا على إغلاق.",
@@ -150,7 +150,7 @@ func slowOperation(result chan<- string, delay time.Duration) {
 }
 
 func callWithTimeout(delay, timeout time.Duration) string {
-	result := make(chan string, 1) // buffered: sender never leaks
+	result := make(chan string, 1) // مخزّن مؤقتًا: المرسل لا يتسرب أبدًا
 	go slowOperation(result, delay)
 	select {
 	case r := <-result:
@@ -303,7 +303,7 @@ func main() {
 	}
 	go func() {
 		wg.Wait()
-		close(results) // coordinator alone closes merged channel
+		close(results) // المنسّق وحده يغلق القناة المدمجة
 	}()
 	go func() {
 		for n := 1; n <= 6; n++ {
@@ -693,7 +693,7 @@ console.log("every goroutine needs a designed exit");`,
       "`context` هو عقد الإلغاء والمهلات في `Go`: ينتشر من الطلب إلى كل عملية تابعة، فيتوقف العمل الملغي مبكرًا بدل إهدار الموارد، ويحمل قيمًا عابرة للطلب كمعرّف تتبع. وأدوات `sync` — `WaitGroup` لانتظار مجموعة، و`Mutex` لحماية حالة مشتركة، و`Once` لتهيئة واحدة — تكمل القنوات حيث المشاركة أنسب من التواصل. نجمع الكل في تجميعة عمال (`Worker Pool`) محدودة التزامن تحترم الإلغاء وتجمع الأخطاء، وهي النمط الإنتاجي الذي تبنى عليه معالجات الخلفية والزاحفات ومزامنات البيانات.",
     summaryEn:
       "context is Go's cancellation and deadline contract: it propagates from a request to every subordinate operation, so cancelled work stops early instead of wasting resources, and it carries request-scoped values like a trace ID. The sync tools—WaitGroup for waiting on a group, Mutex for guarding shared state, Once for one-time initialization—complement channels where sharing fits better than communicating. We combine everything into a bounded worker pool respecting cancellation and collecting errors, the production pattern behind background processors, crawlers, and data synchronizers.",
-    duration: "75 دقيقة",
+    duration: "105 دقيقة",
     source: "https://go.dev/blog/context",
     prerequisitesAr: [
       "درس التزامن: `goroutines` وقنوات و`select` وملكية الإغلاق.",
@@ -1420,7 +1420,7 @@ console.log("context first argument; cancel always deferred");`,
       "مشروع الوحدة يبني فاحص موارد متزامنًا: قائمة موارد تُفحص بعمال محدودين عبر واجهة فحص صغيرة، ونتائج تحمل قيمة وخطأ مغلفًا بسلسلة أسباب، وسياق مهلة شامل يوقف الفحص كله، وتقرير مرتب حتميًا رغم التوازي. ستجمع التراكيب والمؤشرات، والواجهات الضمنية، والأخطاء، والعموميات عند الحاجة، والتزامن والقنوات، والسياق وتجميعة العمال، في أداة واحدة بمعايير قبول قابلة للقياس تشمل إلغاءً ومهلة وسباقًا نظيفًا تحت كاشف السباق.",
     summaryEn:
       "The unit project builds a concurrent resource checker: a resource list checked by bounded workers through a small checker interface, results carrying value and wrapped error with a cause chain, a global deadline context stopping the whole check, and a deterministically ordered report despite parallelism. You combine structs and pointers, implicit interfaces, errors, generics where needed, concurrency and channels, and context with a worker pool, in one tool with measurable acceptance criteria including cancellation, deadline, and clean running under the race detector.",
-    duration: "100 دقيقة",
+    duration: "105 دقيقة",
     source: "https://go.dev/doc/effective_go#concurrency",
     prerequisitesAr: [
       "دروس الوحدة الستة: تراكيب وواجهات وأخطاء وعموميات وتزامن وسياق.",

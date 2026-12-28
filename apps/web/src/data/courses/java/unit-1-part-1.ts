@@ -9,7 +9,7 @@ export const javaUnit1Part1Lessons: CourseLesson[] = [
       "فهم مسار تنفيذ برنامج Java من الشيفرة المصدرية إلى bytecode ثم إلى الآلة الافتراضية JVM، مع التمييز بين JDK وJRE ومترجم JIT، وبنية الصنف والدالة main، وقواعد تنظيم الملفات، ومبادئ الحماية داخل بيئة التنفيذ.",
     summaryEn:
       "Understand the Java execution pipeline from source code to bytecode to the JVM, distinguish JDK, JRE, and the JIT compiler, write a clean class and main entry point, organize source files, and grasp JVM bytecode verification and runtime security boundaries.",
-    duration: "50 دقيقة",
+    duration: "100 دقيقة",
     source: "https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html",
     playgroundMode: "readonly",
     prerequisitesAr: [
@@ -506,7 +506,7 @@ public class GreeterCli {
     summaryEn: [
       "Master Java's eight primitive types versus reference types, Stack vs Heap memory allocation, widening and narrowing casts with integer overflow risks, `var` local type inference rules, short-circuit logic, and the crucial difference between `==` and `.equals()`.",
     ].join(""),
-    duration: "55 دقيقة",
+    duration: "90 دقيقة",
     source: "https://docs.oracle.com/en/java/javase/21/language/local-variable-type-inference.html",
     playgroundMode: "readonly",
     prerequisitesAr: [
@@ -988,7 +988,7 @@ Safe hasText  : false`,
       "إتقان التفرّع الشرطي والحلقات التكرارية وكسر الحلقات المُعنونة (labeled break/continue)، والانتقال من switch التقليدي إلى تعبيرات switch السهمية مع yield، ومطابقة الأنماط (Pattern Matching for switch) مع معالجة null والحُرّاس `when` في Java 21 LTS.",
     summaryEn:
       "Master conditional branching, loops, labeled `break`/`continue`, arrow `switch` expressions with `yield`, and Java 21 LTS pattern matching for `switch` including `null` labels and `when` guards.",
-    duration: "55 دقيقة",
+    duration: "85 دقيقة",
     source:
       "https://docs.oracle.com/en/java/javase/21/language/pattern-matching-switch-expressions-and-statements.html",
     playgroundMode: "readonly",
@@ -1496,7 +1496,7 @@ Text (7 chars): Java 21`,
       "فهم تواقيع الدوال والتحميل الزائد (Overloading)، ودلالات التمرير بالقيمة (Pass-by-Value) للبدائيات والمراجع، والمعاملات المتغيرة (varargs)، والمصفوفات وأداة `Arrays`، وطبيعة `String` غير القابلة للتغيير (Immutability) ومجمّع النصوص (String Pool)، و`StringBuilder`، والكتل النصية (`\"\"\"`) و`formatted`.",
     summaryEn:
       "Understand method signatures and overloading, strict pass-by-value semantics for both primitives and references, varargs, arrays and the `Arrays` utility class, `String` immutability and the String Pool, `StringBuilder`, text blocks (`\"\"\"`), and `formatted`.",
-    duration: "60 دقيقة",
+    duration: "85 دقيقة",
     source: "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html",
     playgroundMode: "readonly",
     prerequisitesAr: [

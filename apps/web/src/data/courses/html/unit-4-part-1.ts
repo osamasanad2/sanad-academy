@@ -11,7 +11,7 @@ export const htmlUnit4Part1: HtmlLesson[] = [
       ar: "بناء جسر نظيف بين HTML وCSS وJavaScript: قواعد تفرد `id` وأثره على `Specificity` وARIA، إعادة استخدام `class`، وتخزين البيانات الهيكلية عبر `data-*` وقراءتها بـ`element.dataset` دون تسريب أسرار.",
       en: "Build a clean bridge between HTML, CSS, and JavaScript: `id` uniqueness and ARIA/specificity implications, reusable `class` tokens, and custom `data-*` attributes read via `element.dataset` without exposing secrets.",
     },
-    duration: "26 دقيقة",
+    duration: "60 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Web/HTML/How_to/Use_data_attributes",
     prerequisites: {
@@ -53,6 +53,7 @@ export const htmlUnit4Part1: HtmlLesson[] = [
           ],
         },
         code: '<article id="lesson-22" class="lesson-card" data-course="html" data-lesson-number="22" data-status="active">\n  <h2>الفئات والمعرفات وdata-*</h2>\n  <button type="button" id="toggle-btn">تبديل الحالة</button>\n</article>\n<script>\n  const card = document.getElementById("lesson-22");\n  const btn = document.getElementById("toggle-btn");\n  console.log("Course:", card.dataset.course, "Number:", card.dataset.lessonNumber);\n  btn.addEventListener("click", () => {\n    card.dataset.status = card.dataset.status === "active" ? "completed" : "active";\n    console.log("New status:", card.dataset.status);\n  });\n</script>',
+        expectedOutput: "[يظهر] الفئات والمعرفات وdata-* [تبديل الحالة]\nوحدة التحكم: Course: html Number: 22\nالنقر ← New status: completed ثم active بالتناوب",
         table: {
           title: {
             ar: "مقارنة `id` و`class` و`data-*`",
@@ -270,7 +271,7 @@ export const htmlUnit4Part1: HtmlLesson[] = [
       ar: "لماذا استبدلت HTML5 التصنيف القديم (`Block` مقابل `Inline`) بسبع فئات محتوى دقيقة (`Metadata`, `Flow`, `Sectioning`, `Heading`, `Phrasing`, `Embedded`, `Interactive`) ونموذج المحتوى الشفاف (`Transparent`)؟",
       en: "Why HTML5 replaced the simplistic `block` vs. `inline` split with seven precise Content Categories (`Metadata`, `Flow`, `Sectioning`, `Heading`, `Phrasing`, `Embedded`, `Interactive`) plus the `Transparent` content model.",
     },
-    duration: "24 دقيقة",
+    duration: "60 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Content_categories",
     prerequisites: {
@@ -312,6 +313,7 @@ export const htmlUnit4Part1: HtmlLesson[] = [
           ],
         },
         code: '<!-- صالح في HTML5 بفضل النموذج الشفاف لـ <a> داخل Flow -->\n<a href="/ar/courses/html" style="display:block;border:1px solid #cbd5e1;padding:1rem;border-radius:8px;text-decoration:none;color:inherit">\n  <article>\n    <h2>مقرر HTML الجامعي</h2>\n    <p>28 درسًا تطبيقيًا بمستوى مرجعي شامل.</p>\n  </article>\n</a>\n\n<!-- غير صالح: عنصر تفاعلي (<button>) داخل عنصر تفاعلي (<a>) -->\n<!-- <a href="/courses"><button>افتح</button></a> -->',
+        expectedOutput: "بطاقة رابط كاملة قابلة للنقر:\nمقرر HTML الجامعي\n28 درسًا تطبيقيًا بمستوى مرجعي شامل.\n← /ar/courses/html",
         table: {
           title: {
             ar: "فئات المحتوى السبع في مواصفة HTML5",
@@ -541,7 +543,7 @@ export const htmlUnit4Part1: HtmlLesson[] = [
       ar: "دور HTML في التصميم المتجاوب قبل كتابة CSS: ضبط `viewport` و`color-scheme`، الصور المتكيفة مع الوضع الداكن (`prefers-color-scheme`)، الحقول الصديقة للمس (`inputmode`)، وتفادي التمرير الأفقي غير المقصود.",
       en: "HTML's foundation for responsive design before CSS: `viewport` and `color-scheme` metadata, dark-mode-aware `<picture>` assets (`prefers-color-scheme`), touch-friendly controls, and avoiding horizontal overflow.",
     },
-    duration: "24 دقيقة",
+    duration: "55 دقيقة",
     source: "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Mobile",
     prerequisites: {
       ar: ['إتقان `<meta name="viewport">` و`<picture>` و`srcset`.'],
@@ -584,6 +586,7 @@ export const htmlUnit4Part1: HtmlLesson[] = [
           ],
         },
         code: '<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="color-scheme" content="light dark">\n<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">\n<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">\n\n<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="/images/arch-dark.svg">\n  <img src="/images/arch-light.svg" alt="معمارية التطبيق" width="800" height="420">\n</picture>',
+        expectedOutput: "شريط متصفح الجوال: #f8fafc فاتحًا و#0b1220 داكنًا\nصورة معمارية التطبيق تتبدل نسختها مع الوضع الداكن",
       },
     ],
     pitfalls: [
@@ -742,7 +745,7 @@ export const htmlUnit4Part1: HtmlLesson[] = [
       ar: "الأساس العلمي لتمثيل النصوص في الحاسوب والويب: من `ASCII` إلى `Unicode` و`UTF-8`، الفرق بين المراجع المسماة والعشرية والست عشرية (`&lt;` / `&#60;` / `&#x3C;`)، المسافة غير القابلة للكسر (`&nbsp;`)، وعلامات التحكم بالاتجاه العربي (`&rlm;` / `&lrm;`).",
       en: "The computer-science foundation of text on the web: `ASCII` to `Unicode` and `UTF-8`, named vs. decimal vs. hex character references (`&lt;` / `&#60;` / `&#x3C;`), non-breaking spaces (`&nbsp;`), and BiDi marks (`&rlm;` / `&lrm;`).",
     },
-    duration: "24 دقيقة",
+    duration: "60 دقيقة",
     source: "https://developer.mozilla.org/en-US/docs/Glossary/Character_set",
     prerequisites: {
       ar: ['فهم `<meta charset="utf-8">` وترميـز الرموز المحجوزة ضد `XSS`.'],
@@ -785,6 +788,7 @@ export const htmlUnit4Part1: HtmlLesson[] = [
           ],
         },
         code: "<p>الوسم الفارغ يُكتب هكذا: <code>&lt;meta charset=&quot;utf-8&quot;&gt;</code></p>\n<p>السرعة القصوى: 120&nbsp;كم/ساعة (لا ينفصل الرقم عن الوحدة عند التفاف السطر).</p>\n<p>حقوق النشر: &copy; 2026 &mdash; HTML &amp; CSS (صيغة عشرية: &#60;، ست عشرية: &#x3C;).</p>",
+        expectedOutput: "الوسم الفارغ يُكتب هكذا: <meta charset=\"utf-8\">\nالسرعة القصوى: 120 كم/ساعة (لا ينفصل الرقم عن الوحدة)\nحقوق النشر: © 2026 — HTML & CSS (صيغة عشرية: <، ست عشرية: <).",
         table: {
           title: {
             ar: "مرجع الكيانات الأكثر استخدامًا في HTML",

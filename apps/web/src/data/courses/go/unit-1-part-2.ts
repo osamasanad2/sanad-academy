@@ -11,7 +11,7 @@ export const goUnit1Part2Lessons: CourseLesson[] = [
       "في `Go` أداة تحكم واحدة لكل مهمة: `if` قد يحمل تهيئة قصيرة قبل الشرط فيبقى المتغير محبوسًا في نطاقه، و`for` هي الحلقة الوحيدة بصورها الثلاث (شرطية، وعدادية، ولا نهائية) إضافة إلى `range`، و`switch` لا يسقط من حالة إلى أخرى افتراضيًا فلا تحتاج `break` ولا تقع في فخ نسيانه. لا عامل ثلاثي (`?:`) ولا `while` ولا `do-while`؛ البساطة هنا مقصودة لتبقى قراءة الكود خطية وواضحة. نتعلم أيضًا `break` و`continue` مع التسميات (`Labels`) للخروج من حلقات متداخلة، وقاعدة `Go` الصارمة: الأقواس المعقوفة إلزامية دائمًا، والشرط بلا أقواس دائرية، وأي متغير معلن غير مستخدم خطأ ترجمة لا تحذير.",
     summaryEn:
       "Go has one control tool per job: if may carry a short init statement before the condition so the variable stays trapped in its scope, for is the only loop in its three forms (conditional, counted, infinite) plus range, and switch never falls through by default so you need no break and cannot forget it. There is no ternary operator, no while, no do-while; the simplicity is deliberate so code reads linearly and clearly. We also learn break and continue with labels for escaping nested loops, and Go's strict rules: braces are always mandatory, conditions take no parentheses, and any declared-but-unused variable is a compile error, not a warning.",
-    duration: "60 دقيقة",
+    duration: "110 دقيقة",
     source: "https://go.dev/ref/spec#Statements",
     prerequisitesAr: [
       "درسا النموذج الذهني والأنواع: تعرف القيم الصفرية والتحويل الصريح وإعلان `:=` القصير.",
@@ -146,7 +146,7 @@ import "fmt"
 
 func main() {
 	sum := 0
-	for i := range 5 { // Go 1.22+: range over integer
+	for i := range 5 { // Go 1.22+: التكرار على عدد صحيح
 		sum += i
 	}
 	fmt.Println("sum 0..4 =", sum)
@@ -159,7 +159,7 @@ outer:
 		for j, b := range nums {
 			if i < j && a+b == target {
 				found = fmt.Sprintf("%d+%d at %d,%d", a, b, i, j)
-				break outer // exits both loops, no flag needed
+				break outer // يخرج من الحلقتين دون حاجة إلى علم
 			}
 		}
 	}
@@ -301,7 +301,7 @@ func withdraw(balance, amount int) (int, error) {
 	if amount > balance {
 		return balance, errors.New("insufficient funds")
 	}
-	// Happy path stays unindented.
+	// المسار السعيد يبقى بلا إزاحة إضافية
 	return balance - amount, nil
 }
 
@@ -676,7 +676,7 @@ console.log("switch: no fallthrough, no break needed, first true case wins");`,
       "دوال `Go` ترجع قيمًا متعددة بلا صفوف ولا كائنات نتيجة، فأصبح زوج `(value, error)` عقد اللغة الأساسي. الدالة قيمة من الدرجة الأولى: تُمرَّر وتُخزَّن وتُرجَع، والإغلاق (`Closure`) يلتقط متغيرات بيئته بالمرجع لا بالنسخ. و`defer` يؤجل استدعاءً إلى خروج الدالة بترتيب عكسي (`LIFO`)، فيجعل تحرير الموارد بجانب اكتسابها مباشرة لا في نهاية بعيدة تُنسى. نتعلم أيضًا الوسائط المتغيرة (`Variadic`)، والنتائج المسماة ومتى تضر، وقاعدة أن وسائط `defer` تُقيَّم فورًا بينما جسم الإغلاق المؤجل يقرأ لاحقًا — فرق يسبب أخطاء صامتة إن لم يُفهم.",
     summaryEn:
       "Go functions return multiple values with no tuples or result objects, making the (value, error) pair the language's core contract. A function is a first-class value: passed, stored, and returned, and a closure captures its environment's variables by reference, not by copy. defer postpones a call until function exit in reverse (LIFO) order, placing resource release right beside acquisition instead of at a distant, forgettable end. We also learn variadic arguments, named results and when they hurt, and the rule that defer arguments evaluate immediately while a deferred closure body reads later—a difference causing silent bugs if misunderstood.",
-    duration: "65 دقيقة",
+    duration: "110 دقيقة",
     source: "https://go.dev/ref/spec#Function_types",
     prerequisitesAr: [
       "درس التحكم: حراس مبكرون وفحص خطأ داخل `if` بتهيئة.",
@@ -817,8 +817,8 @@ func trace() {
 func main() {
 	trace()
 	i := 1
-	defer fmt.Println("deferred arg i =", i)      // evaluated now: 1
-	defer func() { fmt.Println("deferred closure i =", i) }() // reads later
+	defer fmt.Println("deferred arg i =", i)      // يُقيَّم الآن: 1
+	defer func() { fmt.Println("deferred closure i =", i) }() // يُقرأ لاحقًا
 	i = 99
 	fmt.Println("main body i =", i)
 }`,
@@ -1333,7 +1333,7 @@ console.log("defer args evaluate now; deferred closures read later");`,
       "الشريحة ليست مصفوفة بل نافذة عليها: رأس صغير يحمل مؤشرًا وطولًا وسعة، ومشاركة المصفوفة الخلفية تجعل `append` والتقطيع مصدر مفاجآت الاسم المستعار الأشهر في `Go`. والخريطة جدول تجزئة مدمج بقيمة صفرية `nil` تقرأ منها بأمان ولا تكتب، وفحص الوجود بصيغة `value, ok`. نتعلم متى تنسخ بـ`copy` أو `slices.Clone`، وكيف تحجز سعة مسبقة بـ`make`، وفرزًا وبحثًا حديثين من حزمة `slices` دون واجهات قديمة، وقاعدة أن الخريطة غير آمنة للكتابة المتزامنة وأن ترتيب تكرارها عشوائي عمدًا.",
     summaryEn:
       "A slice is not an array but a window on one: a small header holding pointer, length, and capacity, and sharing the backing array makes append and slicing the source of Go's most famous aliasing surprises. A map is a built-in hash table whose zero value nil is safe to read but not write, with existence checks via the value, ok form. We learn when to copy with copy or slices.Clone, how to preallocate capacity with make, modern sorting and searching from the slices package without legacy interfaces, and the rule that maps are unsafe for concurrent writes and their iteration order is deliberately random.",
-    duration: "70 دقيقة",
+    duration: "105 دقيقة",
     source: "https://go.dev/blog/slices-intro",
     prerequisitesAr: [
       "درسا الأنواع والتحكم: قيم صفرية و`range` ونسخة قيمة التكرار.",
@@ -1395,11 +1395,11 @@ import "fmt"
 
 func main() {
 	base := []int{1, 2, 3, 4, 5}
-	window := base[:2] // len 2, cap 5: shares backing array
+	window := base[:2] // الطول 2 والسعة 5: تشارك المصفوفة الخلفية
 	window = append(window, 99)
 	fmt.Println("base after append via window:", base)
 
-	safe := base[:2:2] // full-capacity slice: append must allocate
+	safe := base[:2:2] // شريحة ممتلئة السعة: الإلحاق يجب أن يخصّص جديدًا
 	safe = append(safe, 77)
 	fmt.Println("base after safe append:", base)
 	fmt.Println("safe:", safe, "len", len(safe), "cap", cap(safe))
@@ -1602,7 +1602,7 @@ func main() {
 	players := []Player{{"Sara", 90}, {"Omar", 95}, {"Lina", 90}}
 	slices.SortFunc(players, func(a, b Player) int {
 		if a.Score != b.Score {
-			return cmp.Compare(b.Score, a.Score) // descending
+			return cmp.Compare(b.Score, a.Score) // تنازليًا
 		}
 		return cmp.Compare(a.Name, b.Name)
 	})
@@ -1959,7 +1959,7 @@ console.log("nil map: reads ok, writes panic until make");`,
       "مشروع الوحدة يجمع أساسياتها في أداة حقيقية: محلل سجلات يقرأ أسطرًا بصيغة مستوى ورسالة، يتحقق من كل سطر بحراس مبكرين، يعدّ المستويات والرسائل المتكررة بخرائط، يفرز تقريرًا حتميًا، ويتعامل مع المدخل الفاسد بأخطاء صريحة لا انهيارات. ستطبق الوحدات والأدوات، والأنواع والقيم الصفرية، والتحكم، والدوال و`defer`، والشرائح والخرائط، في برنامج واحد قابل للبناء ثنائيًا وتوزيعه. معايير قبول قابلة للقياس تحدد الإنجاز: مدخل تجريبي معروف الخرج، وحد أقصى للأسطر، ورمز خروج غير صفري عند الفساد الكلي.",
     summaryEn:
       "The unit project combines its foundations into a real tool: a log analyzer reading level-and-message lines, validating each with early guards, counting levels and repeated messages with maps, sorting a deterministic report, and handling corrupt input with explicit errors, not crashes. You apply modules and tooling, types and zero values, control flow, functions and defer, and slices and maps in one program buildable as a distributable binary. Measurable acceptance criteria define done: known sample input with known output, a maximum line bound, and a non-zero exit code on total corruption.",
-    duration: "90 دقيقة",
+    duration: "105 دقيقة",
     source: "https://go.dev/doc/tutorial/getting-started",
     prerequisitesAr: [
       "دروس الوحدة الستة السابقة كلها: أدوات وأنواع وتحكم ودوال وشرائح وخرائط.",

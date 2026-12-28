@@ -11,7 +11,7 @@ export const htmlUnit3Part2: HtmlLesson[] = [
       ar: "منهج هندسي لإتاحة الوصول: مبادئ `WCAG` الأربعة (`POUR`)، القاعدة الأولى لـ`ARIA`، إدارة تركيز لوحة المفاتيح (`tabindex`), مناطق التحديث الحية (`aria-live`)، وكيف يحسب المتصفح الاسم المتاح (`Accessible Name`).",
       en: "An engineering approach to accessibility: the four `WCAG` (`POUR`) principles, the First Rule of `ARIA`, keyboard focus management (`tabindex`), live regions (`aria-live`), and Accessible Name Computation.",
     },
-    duration: "34 دقيقة",
+    duration: "70 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML",
     prerequisites: {
@@ -57,6 +57,7 @@ export const htmlUnit3Part2: HtmlLesson[] = [
           ],
         },
         code: '<!-- خطأ شائع: div يقلد الزر ويفشل بلوحة المفاتيح -->\n<!-- <div role="button" onclick="save()">حفظ</div> -->\n\n<!-- صحيح: عنصر أصلي كامل السلوك والإتاحة -->\n<button type="button">حفظ التقدم</button>\n\n<!-- استخدام ARIA صحيح لحالة لا يغطيها HTML وحده -->\n<button type="button" aria-expanded="false" aria-controls="syllabus-panel">\n  عرض تفاصيل المنهج\n</button>\n<div id="syllabus-panel" hidden>محتوى المنهج...</div>',
+        expectedOutput: "[زر] حفظ التقدم (يعمل بـTab وEnter وSpace)\n[زر] عرض تفاصيل المنهج ← aria-expanded تتقلب وتظهر اللوحة",
       },
       {
         title: {
@@ -325,7 +326,7 @@ export const htmlUnit3Part2: HtmlLesson[] = [
       ar: "التعمق في بناء الجداول الهندسية الكبيرة: التحكم بالأعمدة عبر `<colgroup>` و`<col span>`، دمج الحدود `border-collapse`، تسريع التصيير عبر `table-layout: fixed`، ومحاذاة الأرقام بـ`tabular-nums`.",
       en: "Deepen tabular engineering for real-world datasets: column styling with `<colgroup>` and `<col span>`, `border-collapse`, fast rendering with `table-layout: fixed`, and crisp numeric alignment via `tabular-nums`.",
     },
-    duration: "26 دقيقة",
+    duration: "60 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_table_basics",
     prerequisites: {
@@ -367,6 +368,7 @@ export const htmlUnit3Part2: HtmlLesson[] = [
           ],
         },
         code: '<style>\n  table { width: 100%; border-collapse: collapse; table-layout: fixed; }\n  caption { font-weight: bold; padding-bottom: 0.5rem; text-align: start; }\n  th, td { border: 1px solid #cbd5e1; padding: 0.65rem; text-align: start; }\n  .col-highlight { background: #eef4ff; }\n  .num { font-variant-numeric: tabular-nums; }\n</style>\n<table>\n  <caption>ساعات الخطة الدراسية الأسبوعية</caption>\n  <colgroup>\n    <col style="width: 45%">\n    <col style="width: 25%">\n    <col class="col-highlight" style="width: 30%">\n  </colgroup>\n  <thead>\n    <tr>\n      <th scope="col">المقرر</th>\n      <th scope="col">النظري</th>\n      <th scope="col">التطبيقي (المختبر)</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th scope="row">HTML الجامعي</th>\n      <td class="num">4 ساعات</td>\n      <td class="num">6 ساعات</td>\n    </tr>\n    <tr>\n      <th scope="row">CSS الجامعي</th>\n      <td class="num">5 ساعات</td>\n      <td class="num">7 ساعات</td>\n    </tr>\n  </tbody>\n</table>',
+        expectedOutput: "جدول بعرض 100%: ساعات الخطة الدراسية الأسبوعية\nالمقرر (45%) | النظري (25%) | التطبيقي (30%، عمود مظلَّل)\nHTML الجامعي | 4 ساعات | 6 ساعات\nCSS الجامعي | 5 ساعات | 7 ساعات",
       },
       {
         title: {
@@ -567,7 +569,7 @@ export const htmlUnit3Part2: HtmlLesson[] = [
       ar: "مشروع عملي متكامل يجمع مهارات الوحدتين 1 و2: هيكلة رسالة قبول جامعية رسمية كاملة باستخدام `doctype`، `<address>`، `<time datetime>`، `<abbr>`، `<sub>`/`<sup>`، `<blockquote>`، `<dl>`، و`<ol>` مع معايير تقييم ذاتي.",
       en: "A comprehensive hands-on capstone synthesizing Units 1–2: structuring a complete academic admission letter with `doctype`, `<address>`, `<time datetime>`, `<abbr>`, `<sub>`/`<sup>`, `<blockquote>`, `<dl>`, and `<ol>` plus a self-grading rubric.",
     },
-    duration: "45 دقيقة",
+    duration: "90 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Marking_up_a_letter",
     prerequisites: {
@@ -860,7 +862,7 @@ export const htmlUnit3Part2: HtmlLesson[] = [
       ar: "تحويل مخطط تخطيط (`Wireframe`) كامل لصفحة بوابة تعليمية إلى HTML دلالي نظيف يجمع رابط التخطي، معالم الصفحة الكاملة، مقالًا متعدد الأقسام، معرض صور بـ`<figure>`، شريطًا جانبيًا، وجدول مواعيد متاحًا.",
       en: "Translate a full educational portal wireframe into clean semantic HTML combining a skip link, complete ARIA landmarks, a multi-section article, `<figure>` media, an `<aside>` sidebar, and an accessible schedule table.",
     },
-    duration: "50 دقيقة",
+    duration: "90 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Structuring_a_page_of_content",
     prerequisites: {

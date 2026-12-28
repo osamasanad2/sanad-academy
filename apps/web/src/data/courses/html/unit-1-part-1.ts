@@ -11,7 +11,7 @@ export const htmlUnit1Part1: HtmlLesson[] = [
       ar: "مدخل أكاديمي شامل إلى لغة توصيف النص التشعبي (HTML): تشريح العناصر والوسوم والسمات، بنية المستند القياسية، وكيف يحوّل المتصفح النص الخام إلى شجرة DOM وشجرة الإتاحة.",
       en: "A comprehensive academic introduction to HyperText Markup Language (HTML): element, tag, and attribute anatomy, standard document structure, and how browsers transform raw bytes into the DOM and Accessibility Tree.",
     },
-    duration: "35 دقيقة",
+    duration: "120 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax",
     prerequisites: {
@@ -95,6 +95,7 @@ export const htmlUnit1Part1: HtmlLesson[] = [
           ],
         },
         code: "<h1>مقدمة في هندسة الويب</h1>\n<p>يُعرّف HTML معنى كل جزء من المحتوى قبل تطبيق أي تنسيق بصري.</p>",
+        expectedOutput: "[يظهر]\nمقدمة في هندسة الويب (عنوان رئيسي)\nيُعرّف HTML معنى كل جزء من المحتوى قبل تطبيق أي تنسيق بصري.",
         codeExplanation: {
           ar: "الوسم `<h1>` لا يعني مجرد «خط كبير»؛ بل يُخبر المتصفح ومحركات البحث وقارئات الشاشة أن هذا النص هو العنوان الأعلى مرتبة في الصفحة، بينما يعلن `<p>` عن فقرة نصية مستقلة.",
           en: "The `<h1>` tag does not simply mean 'large font'; it informs browsers, search engines, and screen readers that this text is the top-level heading, while `<p>` denotes an independent paragraph.",
@@ -122,6 +123,7 @@ export const htmlUnit1Part1: HtmlLesson[] = [
           ],
         },
         code: '<!-- عنصر عادي بسمات عامة -->\n<p id="intro" class="lead" lang="ar">تعلم البنية الصحيحة أولًا.</p>\n\n<!-- عنصر فارغ بسمات مطلوبة -->\n<img src="architecture.png" alt="مخطط طبقات الويب" width="640" height="360">\n\n<!-- سمة منطقية: وجودها يعني true -->\n<button type="button" disabled>غير متاح حاليًا</button>',
+        expectedOutput: "[يظهر]\nتعلم البنية الصحيحة أولًا.\nصورة 640×360 (نصها البديل: مخطط طبقات الويب)\n[زر معطّل] غير متاح حاليًا",
         codeExplanation: {
           ar: "تُستخدم التعليقات `<!-- ... -->` لتوثيق ملاحظات للمطورين ولا تظهر في العرض البصري، لكنها تبقى مرئية لكل من يفتح «عرض المصدر»؛ لذا لا تضع فيها أسرارًا أو ملاحظات حساسة أبدًا.",
           en: "Comments `<!-- ... -->` document intent for developers and are hidden visually, yet remain visible in View Source—never store credentials or internal notes in HTML comments.",
@@ -221,6 +223,7 @@ export const htmlUnit1Part1: HtmlLesson[] = [
           ],
         },
         code: '<!doctype html>\n<html lang="ar" dir="rtl">\n  <head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1">\n    <title>بنية مستند HTML5 القياسية</title>\n  </head>\n  <body>\n    <main>\n      <h1>مرحبًا بك في أكاديمية سند</h1>\n      <p>هذا مستند HTML5 صالح يعمل في وضع المعايير.</p>\n    </main>\n  </body>\n</html>',
+        expectedOutput: "عنوان التبويب: بنية مستند HTML5 القياسية\n[يظهر باتجاه RTL]\nمرحبًا بك في أكاديمية سند\nهذا مستند HTML5 صالح يعمل في وضع المعايير.",
         codeExplanation: {
           ar: 'يوضع `<meta charset="utf-8">` في أول `<head>` حتى يقرأ المتصفح الحروف العربية داخل `<title>` وبقية المستند دون تشويه (Mojibake).',
           en: 'Placing `<meta charset="utf-8">` first inside `<head>` ensures the browser decodes Arabic characters in `<title>` and the rest of the document without garbled text.',
@@ -248,6 +251,7 @@ export const htmlUnit1Part1: HtmlLesson[] = [
           ],
         },
         code: "<p>لكتابة وسم فقرة كنص ظاهر نكتب: &lt;p&gt;مرحبًا&lt;/p&gt;.</p>\n<p>المسافات     المتعددة\n   والأسطر الفارغة تُدمج في مسافة واحدة.</p>",
+        expectedOutput: "[يظهر]\nلكتابة وسم فقرة كنص ظاهر نكتب: <p>مرحبًا</p>.\nالمسافات المتعددة والأسطر الفارغة تُدمج في مسافة واحدة.",
         callout: {
           kind: "security",
           title: {
@@ -282,6 +286,7 @@ export const htmlUnit1Part1: HtmlLesson[] = [
           ],
         },
         code: '<article>\n  <h1 id="course-title">أساسيات HTML</h1>\n  <p id="status">قيد القراءة...</p>\n</article>\n<script>\n  const statusEl = document.getElementById("status");\n  if (statusEl) {\n    statusEl.textContent = "تم بناء شجرة DOM وتحديث العقدة بنجاح!";\n  }\n</script>',
+        expectedOutput: "[يظهر]\nأساسيات HTML\nتم بناء شجرة DOM وتحديث العقدة بنجاح!\n(تستبدل السكربت نص «قيد القراءة...»)",
         codeExplanation: {
           ar: "تستخدم الشيفرة `textContent` بدل `innerHTML` لتحديث النص داخل عقدة DOM، لأن `textContent` يعامل النص دائمًا كنص خام آمن ولا يفسّر أي وسوم HTML.",
           en: "The script updates the DOM node using `textContent` rather than `innerHTML` because `textContent` always treats input as plain text and never parses HTML tags.",
@@ -542,7 +547,7 @@ export const htmlUnit1Part1: HtmlLesson[] = [
       ar: "دراسة متعمقة لما يحدث داخل `<head>`: ترميز `UTF-8` وقاعدة أول 1024 بايت، تحسين محركات البحث وبطاقات المشاركة، التجاوب عبر `viewport`، ربط الموارد، وتحميل السكربتات دون حجب التصيير.",
       en: "An in-depth study of `<head>`: `UTF-8` decoding and the first-1024-bytes rule, SEO and social metadata, responsive `viewport` design, resource hints, and non-render-blocking script loading.",
     },
-    duration: "32 دقيقة",
+    duration: "80 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Webpage_metadata",
     prerequisites: {
@@ -594,6 +599,7 @@ export const htmlUnit1Part1: HtmlLesson[] = [
           ],
         },
         code: '<!doctype html>\n<html lang="ar" dir="rtl">\n  <head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1">\n    <title>أساسيات الترميز — أكاديمية سند</title>\n  </head>\n  <body>\n    <h1>مرحبًا بك في درس البيانات الوصفية</h1>\n    <p>يضمن ترميز UTF-8 ظهور النصوص العربية بوضوح داخل العنوان والصفحة.</p>\n  </body>\n</html>',
+        expectedOutput: "عنوان التبويب: أساسيات الترميز — أكاديمية سند\n[يظهر]\nمرحبًا بك في درس البيانات الوصفية\nيضمن ترميز UTF-8 ظهور النصوص العربية بوضوح داخل العنوان والصفحة.",
       },
       {
         title: {
@@ -617,6 +623,7 @@ export const htmlUnit1Part1: HtmlLesson[] = [
           ],
         },
         code: '<title>البيانات الوصفية في HTML | أكاديمية سند</title>\n<meta name="description" content="شرح جامعي شامل لعناصر head وUTF-8 وviewport وربط CSS وJavaScript في HTML5.">\n<link rel="canonical" href="https://sanad.academy/ar/courses/html/document-metadata">\n<meta property="og:title" content="البيانات الوصفية في HTML | أكاديمية سند">\n<meta property="og:description" content="أتقن بناء head احترافي متوافق مع محركات البحث والإتاحة.">\n<meta property="og:type" content="article">',
+        expectedOutput: "عنوان التبويب ونتائج البحث: البيانات الوصفية في HTML | أكاديمية سند\nالوصف: شرح جامعي شامل لعناصر head وUTF-8 وviewport...\nعند المشاركة: أتقن بناء head احترافي متوافق مع محركات البحث والإتاحة.",
       },
       {
         title: {
@@ -638,6 +645,7 @@ export const htmlUnit1Part1: HtmlLesson[] = [
           ],
         },
         code: '<meta name="viewport" content="width=device-width, initial-scale=1">',
+        expectedOutput: "على الجوال: عرض الصفحة = عرض الجهاز، والتكبير الابتدائي 1\n(لا تصغير قسري ولا منع للتكبير)",
         callout: {
           kind: "warning",
           title: {
@@ -672,6 +680,7 @@ export const htmlUnit1Part1: HtmlLesson[] = [
           ],
         },
         code: '<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="stylesheet" href="/styles/main.css">\n<script src="/scripts/app.js" defer></script>',
+        expectedOutput: "أيقونة تبويب من /favicon.ico، وتنسيق من /styles/main.css\nوapp.js يُحمَّل بالتوازي ويُنفَّذ بعد تحليل HTML (defer)",
         table: {
           title: {
             ar: "مقارنة استراتيجيات تحميل `<script>` في `<head>`",
@@ -966,7 +975,7 @@ export const htmlUnit1Part1: HtmlLesson[] = [
       ar: "فهم المخطط التفصيلي للمستند (`Document Outline`) باستخدام `h1`–`h6`، ودور الفقرات والفواصل والاقتباسات، ومعالجة النصوص العربية المختلطة بالإنجليزية عبر `<bdi>`.",
       en: "Master document outlining with `h1`–`h6`, semantic paragraphs, breaks, and quotations, and handle mixed Arabic/English bidirectional text safely with `<bdi>`.",
     },
-    duration: "28 دقيقة",
+    duration: "75 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Headings_and_paragraphs",
     prerequisites: {
@@ -1012,6 +1021,7 @@ export const htmlUnit1Part1: HtmlLesson[] = [
           ],
         },
         code: "<article>\n  <h1>معمارية الشبكات الحديثة</h1>\n  <h2>1. نموذج الطبقات OSI</h2>\n  <h3>طبقة النقل (Transport Layer)</h3>\n  <h3>طبقة الشبكة (Network Layer)</h3>\n  <h2>2. بروتوكول HTTP</h2>\n</article>",
+        expectedOutput: "[يظهر بتدرج هرمي]\nمعمارية الشبكات الحديثة\n1. نموذج الطبقات OSI\nطبقة النقل (Transport Layer) / طبقة الشبكة (Network Layer)\n2. بروتوكول HTTP",
       },
       {
         title: {
@@ -1035,6 +1045,7 @@ export const htmlUnit1Part1: HtmlLesson[] = [
           ],
         },
         code: '<p>تُعدّ جودة البنية أساس سهولة الصيانة في تطبيقات الويب.</p>\n\n<address>\n  أكاديمية سند<br>\n  قسم هندسة البرمجيات<br>\n  صنعاء — اليمن\n</address>\n\n<hr>\n\n<blockquote cite="https://html.spec.whatwg.org/">\n  <p>استخدم العناصر وفق معناها الدلالي لا وفق مظهرها الافتراضي.</p>\n</blockquote>',
+        expectedOutput: "تُعدّ جودة البنية أساس سهولة الصيانة في تطبيقات الويب.\nأكاديمية سند / قسم هندسة البرمجيات / صنعاء — اليمن\n——— (خط فاصل)\nاقتباس مميز: استخدم العناصر وفق معناها الدلالي لا وفق مظهرها الافتراضي.",
         table: {
           title: {
             ar: "الفرق الدلالي بين العناصر النصية البنيوية",
@@ -1128,6 +1139,7 @@ export const htmlUnit1Part1: HtmlLesson[] = [
           ],
         },
         code: '<ul>\n  <li>المستخدم <bdi>osama_dev</bdi>: 95 نقطة</li>\n  <li>المستخدم <bdi>سارة</bdi>: 98 نقطة</li>\n</ul>\n<p dir="auto">Mixed comment starting in English stays LTR cleanly.</p>',
+        expectedOutput: "• المستخدم osama_dev: 95 نقطة\n• المستخدم سارة: 98 نقطة\nMixed comment starting in English stays LTR cleanly.",
         codeExplanation: {
           ar: "بدون `<bdi>` حول `osama_dev`، قد تقفز الأرقام `95` والنقطتان إلى الجانب الخاطئ من الاسم الإنجليزي داخل الجملة العربية.",
           en: "Without `<bdi>` around `osama_dev`, the colon and `95` can visually jump to the wrong side of the Latin username inside an RTL sentence.",

@@ -11,7 +11,7 @@ export const htmlUnit3Part1: HtmlLesson[] = [
       ar: 'دراسة أمنية ومعمارية لتضمين الموارد الخارجية عبر `<iframe>`: سياق التصفح المتداخل، نموذج الصلاحيات في `sandbox` و`allow`، الحماية من هجمات `Clickjacking` عبر `CSP frame-ancestors`، والأداء بـ`loading="lazy"`.',
       en: 'An architectural and security deep dive into `<iframe>`: nested browsing contexts, `sandbox` and `Permissions Policy` (`allow`), defending against `Clickjacking` with `CSP frame-ancestors`, and performance via `loading="lazy"`.',
     },
-    duration: "34 دقيقة",
+    duration: "65 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/General_embedding_technologies",
     prerequisites: {
@@ -57,6 +57,7 @@ export const htmlUnit3Part1: HtmlLesson[] = [
           ],
         },
         code: '<iframe\n  title="معاينة معزولة لمثال HTML"\n  srcdoc="<!doctype html><html lang=\'ar\' dir=\'rtl\'><body><h2>معاينة آمنة</h2><p>تعمل داخل إطار معزول.</p></body></html>"\n  width="100%"\n  height="180"\n  sandbox=""\n  loading="lazy"\n></iframe>',
+        expectedOutput: "إطار 100%×180 بداخله:\nمعاينة آمنة\nتعمل داخل إطار معزول.\n(معزول بـsandbox وفارغ الصلاحيات)",
       },
       {
         title: {
@@ -325,7 +326,7 @@ export const htmlUnit3Part1: HtmlLesson[] = [
       ar: "فهم الهندسة الرياضية لـ`SVG` مقابل الصور النقطية: نظام الإحداثيات و`viewBox`، الأشكال الأساسية (`rect`, `circle`, `line`, `path`)، تلوين الأيقونات بـ`currentColor`، وإتاحة الرسوم الزخرفية مقابل المعلوماتية.",
       en: "Understand vector math vs. raster pixels: the `SVG` coordinate system and `viewBox`, core primitives (`rect`, `circle`, `line`, `path`), theme-aware `currentColor` icons, and decorative vs. informative SVG accessibility.",
     },
-    duration: "28 دقيقة",
+    duration: "65 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Including_vector_graphics_in_HTML",
     prerequisites: {
@@ -371,6 +372,7 @@ export const htmlUnit3Part1: HtmlLesson[] = [
           ],
         },
         code: '<svg viewBox="0 0 160 90" width="240" height="135" role="img" aria-labelledby="badge-title">\n  <title id="badge-title">شعار هندسي يمثل طبقات الويب</title>\n  <rect x="10" y="12" width="140" height="66" rx="12" fill="#eef4ff" stroke="#2563eb" stroke-width="2" />\n  <circle cx="48" cy="45" r="18" fill="#2563eb" />\n  <path d="M84 32 L126 32 M84 45 L118 45 M84 58 L108 58" stroke="#0f172a" stroke-width="4" stroke-linecap="round" />\n</svg>',
+        expectedOutput: "رسم SVG بعرض 240×135: مستطيل فاتح بحد أزرق،\ndائرة زرقاء، وثلاثة خطوط نصية داكنة\nقارئ الشاشة: شعار هندسي يمثل طبقات الويب",
       },
       {
         title: {
@@ -623,7 +625,7 @@ export const htmlUnit3Part1: HtmlLesson[] = [
       ar: "تقديم الصورة الصحيحة بحجم البايتات المثالي لكل شاشة: تبديل الدقة (`Resolution Switching`) بواصفات العرض `w` والكثافة `x`، حساب `sizes`، والتوجيه الفني وتبديل الصيغ (`AVIF`/`WebP`) عبر `<picture>`.",
       en: "Deliver the right bytes to every screen: resolution switching with `w` and `x` descriptors, accurate `sizes` hints, and art direction + modern format negotiation (`AVIF`/`WebP`) via `<picture>`.",
     },
-    duration: "30 دقيقة",
+    duration: "65 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Responsive_images",
     prerequisites: {
@@ -669,6 +671,7 @@ export const htmlUnit3Part1: HtmlLesson[] = [
           ],
         },
         code: '<!-- تبديل الدقة حسب عرض الشاشة وكثافة البكسل -->\n<img\n  src="/images/course-800.webp"\n  srcset="/images/course-400.webp 400w, /images/course-800.webp 800w, /images/course-1200.webp 1200w"\n  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 600px"\n  alt="غلاف مقرر تصميم الواجهات المتجاوبة"\n  width="1200"\n  height="675"\n  loading="lazy"\n>\n\n<!-- صورة ثابتة العرض بكثافتين 1x و2x -->\n<img\n  src="/images/avatar-64.webp"\n  srcset="/images/avatar-64.webp 1x, /images/avatar-128.webp 2x"\n  alt="صورة المحاضر"\n  width="64"\n  height="64"\n>',
+        expectedOutput: "شاشة ضيقة ← course-400.webp | متوسطة ← course-800.webp\nواسعة/عالية الكثافة ← course-1200.webp\nصورة المحاضر: 64×64، وعلى شاشة 2x تُحمَّل avatar-128.webp",
       },
       {
         title: {
@@ -690,6 +693,7 @@ export const htmlUnit3Part1: HtmlLesson[] = [
           ],
         },
         code: '<picture>\n  <source media="(max-width: 600px)" srcset="/images/campus-square.avif" type="image/avif">\n  <source media="(max-width: 600px)" srcset="/images/campus-square.webp" type="image/webp">\n  <source srcset="/images/campus-wide.avif" type="image/avif">\n  <source srcset="/images/campus-wide.webp" type="image/webp">\n  <img src="/images/campus-wide.jpg" alt="الحرم الجامعي لأكاديمية سند" width="1200" height="600">\n</picture>',
+        expectedOutput: "شاشة ≤600px ← campus-square (AVIF ثم WebP)\nشاشة أوسع ← campus-wide (AVIF ثم WebP ثم JPG)\nالنص البديل: الحرم الجامعي لأكاديمية سند",
         table: {
           title: {
             ar: "متى تستخدم `srcset` وحدها مقابل `<picture>`؟",
@@ -925,7 +929,7 @@ export const htmlUnit3Part1: HtmlLesson[] = [
       ar: 'استكمال هندسة النماذج المتقدمة في HTML5: `<select>` و`<optgroup>` و`<textarea>` و`<datalist>` و`<output>` و`<meter>` و`<progress>`، والتحقق الأصلي (`pattern`, `min`, `max`, `step`, `novalidate`)، ورسائل الأخطاء المتاحة (`aria-invalid` و`role="alert"`).',
       en: 'Complete HTML5 form engineering: `<select>`, `<optgroup>`, `<textarea>`, `<datalist>`, `<output>`, `<meter>`, and `<progress>`, native constraint validation (`pattern`, `min`, `max`, `step`, `novalidate`), and accessible errors (`aria-invalid`, `role="alert"`).',
     },
-    duration: "34 دقيقة",
+    duration: "65 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_forms",
     prerequisites: {
@@ -969,6 +973,7 @@ export const htmlUnit3Part1: HtmlLesson[] = [
           ],
         },
         code: '<label for="track">اختر المسار</label>\n<select id="track" name="track" required>\n  <option value="">— اختر مسارًا —</option>\n  <optgroup label="تطوير الويب">\n    <option value="html">HTML الجامعي</option>\n    <option value="css">CSS الجامعي</option>\n  </optgroup>\n  <optgroup label="لغات البرمجة">\n    <option value="python">Python</option>\n    <option value="java">Java</option>\n  </optgroup>\n</select>\n\n<label for="city">المدينة (مع اقتراحات)</label>\n<input id="city" name="city" list="cities-list">\n<datalist id="cities-list">\n  <option value="صنعاء"></option>\n  <option value="عدن"></option>\n  <option value="الرياض"></option>\n  <option value="القاهرة"></option>\n</datalist>\n\n<p>\n  <label for="course-progress">تقدم مقرر HTML:</label>\n  <progress id="course-progress" value="17" max="28">61%</progress>\n</p>\n<p>\n  <label for="pass-strength">قوة كلمة المرور:</label>\n  <meter id="pass-strength" min="0" max="100" low="40" high="75" optimum="90" value="85">قوية</meter>\n</p>',
+        expectedOutput: "اختر المسار [قائمة: — اختر مسارًا — / HTML الجامعي / CSS الجامعي / Python / Java]\nالمدينة [حقل باقتراحات: صنعاء، عدن، الرياض، القاهرة]\nتقدم مقرر HTML: شريط 17/28 (61%)\nقوة كلمة المرور: مقياس 85/100 (قوية)",
       },
       {
         title: {
@@ -990,6 +995,7 @@ export const htmlUnit3Part1: HtmlLesson[] = [
           ],
         },
         code: '<label for="course-code">رمز المقرر</label>\n<input\n  id="course-code"\n  name="courseCode"\n  type="text"\n  pattern="[A-Z]{2,4}-[0-9]{3}"\n  aria-describedby="code-hint code-error"\n  aria-invalid="true"\n  required\n>\n<p id="code-hint">الصيغة المطلوبة: حرفان إلى 4 أحرف كبيرة ثم شرطة ثم 3 أرقام (مثل CS-101).</p>\n<p id="code-error" role="alert" style="color:#991b1b;font-weight:bold">الرمز غير مطابق للصيغة المطلوبة.</p>',
+        expectedOutput: "رمز المقرر [حقل] \nالصيغة المطلوبة: حرفان إلى 4 أحرف كبيرة ثم شرطة ثم 3 أرقام (مثل CS-101).\nالرمز غير مطابق للصيغة المطلوبة. (تنبيه أحمر عريض)\nCS-101 ← صالح | cs101 ← مرفوض",
       },
     ],
     pitfalls: [

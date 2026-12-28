@@ -11,7 +11,7 @@ export const htmlUnit2Part1: HtmlLesson[] = [
       ar: "دليل شامل لإدراج الصور في الويب الحديث: هندسة النص البديل (`alt`) وفق WCAG، منع قفزات التخطيط (`CLS`)، التحميل الكسول، الترابط الدلالي بـ`<figure>`، واختيار الصيغ الحديثة (`WebP` و`AVIF` و`SVG`).",
       en: "A thorough guide to web images: WCAG-compliant `alt` text engineering, preventing Cumulative Layout Shift (`CLS`), lazy loading, semantic `<figure>` captions, and choosing modern formats (`WebP`, `AVIF`, `SVG`).",
     },
-    duration: "32 دقيقة",
+    duration: "75 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_images",
     prerequisites: {
@@ -57,6 +57,7 @@ export const htmlUnit2Part1: HtmlLesson[] = [
           ],
         },
         code: '<!-- صورة معلوماتية -->\n<img src="/images/dom-tree.webp" alt="مخطط يوضح تفرع شجرة DOM من html إلى head وbody" width="800" height="450">\n\n<!-- صورة زخرفية يتجاهلها قارئ الشاشة -->\n<img src="/images/divider-pattern.svg" alt="" width="240" height="12">',
+        expectedOutput: "صورة 800×450 (قارئ الشاشة: مخطط يوضح تفرع شجرة DOM...)\nصورة زخرفية 240×12 يتجاهلها قارئ الشاشة (alt فارغ)",
         table: {
           title: {
             ar: "مصفوفة قرار كتابة سمة `alt` وفق معيار WCAG",
@@ -136,6 +137,7 @@ export const htmlUnit2Part1: HtmlLesson[] = [
           ],
         },
         code: '<!-- صورة رئيسية في أعلى الصفحة (LCP) -->\n<img src="/images/hero.webp" alt="بيئة تعلم البرمجة في أكاديمية سند" width="1200" height="630" fetchpriority="high">\n\n<!-- صورة في منتصف المقال (أسفل الطيّة) -->\n<img src="/images/box-model.webp" alt="طبقات نموذج الصندوق في CSS" width="800" height="480" loading="lazy" decoding="async">',
+        expectedOutput: "صورة رئيسية 1200×630 تُحمَّل بأولوية عالية ومساحتها محجوزة\nصورة 800×480 تُحمَّل كسولًا عند الاقتراب منها (lazy)",
         callout: {
           kind: "security",
           title: {
@@ -168,6 +170,7 @@ export const htmlUnit2Part1: HtmlLesson[] = [
           ],
         },
         code: '<figure>\n  <img\n    src="/images/http-cycle.webp"\n    alt="مخطط تسلسلي يوضح إرسال طلب HTTP GET من المتصفح ورد الخادم بحالة 200 OK"\n    width="900"\n    height="420"\n    loading="lazy"\n  >\n  <figcaption>الشكل 1-2: دورة الطلب والاستجابة الأساسية في بروتوكول HTTP/1.1.</figcaption>\n</figure>',
+        expectedOutput: "صورة 900×420 لمخطط دورة HTTP\nالشكل 1-2: دورة الطلب والاستجابة الأساسية في بروتوكول HTTP/1.1.",
       },
     ],
     pitfalls: [
@@ -367,7 +370,7 @@ export const htmlUnit2Part1: HtmlLesson[] = [
       ar: "هندسة الجداول ثنائية الأبعاد: التقسيم المنطقي (`caption`، `thead`، `tbody`، `tfoot`)، ربط الرؤوس بالخلايا عبر `scope` و`headers`/`id` في الجداول المعقدة، وضبط العرض المتجاوب دون تدمير الإتاحة.",
       en: "Engineering two-dimensional data tables: structural grouping (`caption`, `thead`, `tbody`, `tfoot`), associating headers with cells via `scope` and `headers`/`id`, and responsive scrolling without breaking accessibility.",
     },
-    duration: "32 دقيقة",
+    duration: "65 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Table_accessibility",
     prerequisites: {
@@ -411,6 +414,7 @@ export const htmlUnit2Part1: HtmlLesson[] = [
           ],
         },
         code: '<table>\n  <caption>توزيع درجات مقرر برمجة الويب</caption>\n  <thead>\n    <tr>\n      <th scope="col">التقييم</th>\n      <th scope="col">الوزن النسبي</th>\n      <th scope="col">الحد الأدنى للنجاح</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th scope="row">المختبرات الأسبوعية</th>\n      <td>30%</td>\n      <td>18%</td>\n    </tr>\n    <tr>\n      <th scope="row">المشروع النهائي</th>\n      <td>40%</td>\n      <td>24%</td>\n    </tr>\n    <tr>\n      <th scope="row">الاختبار النهائي</th>\n      <td>30%</td>\n      <td>18%</td>\n    </tr>\n  </tbody>\n  <tfoot>\n    <tr>\n      <th scope="row">المجموع</th>\n      <td>100%</td>\n      <td>60%</td>\n    </tr>\n  </tfoot>\n</table>',
+        expectedOutput: "جدول: توزيع درجات مقرر برمجة الويب\nالتقييم | الوزن النسبي | الحد الأدنى للنجاح\nالمختبرات الأسبوعية | 30% | 18%\nالمشروع النهائي | 40% | 24%\nالاختبار النهائي | 30% | 18%\nالمجموع | 100% | 60%",
       },
       {
         title: {
@@ -432,6 +436,7 @@ export const htmlUnit2Part1: HtmlLesson[] = [
           ],
         },
         code: '<table>\n  <caption>مقارنة نتائج الفصول الدراسية</caption>\n  <thead>\n    <tr>\n      <th id="student" rowspan="2">الطالب</th>\n      <th id="term1" colspan="2" scope="colgroup">الفصل الأول</th>\n    </tr>\n    <tr>\n      <th id="t1-lab" scope="col">المختبر</th>\n      <th id="t1-exam" scope="col">الاختبار</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th id="s-noor" scope="row">نور</th>\n      <td headers="s-noor term1 t1-lab">28</td>\n      <td headers="s-noor term1 t1-exam">29</td>\n    </tr>\n  </tbody>\n</table>',
+        expectedOutput: "جدول: مقارنة نتائج الفصول الدراسية\nالطالب | الفصل الأول (المختبر | الاختبار)\nنور | 28 | 29",
         callout: {
           kind: "tip",
           title: {
@@ -626,7 +631,7 @@ export const htmlUnit2Part1: HtmlLesson[] = [
       ar: "بناء نماذج تفاعلية احترافية: `GET` مقابل `POST`، الربط الإلزامي بين `<label>` و`<input>`، أنواع الحقول و`autocomplete`، التحقق الأصلي (`Constraint Validation`)، وأمن النماذج ضد `CSRF` وتجاوز التحقق على العميل.",
       en: "Engineering production HTML forms: `GET` vs. `POST`, explicit `<label>` association, input types and `autocomplete`, native `Constraint Validation`, and form security (server-side validation & `CSRF`).",
     },
-    duration: "38 دقيقة",
+    duration: "70 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_forms",
     prerequisites: {
@@ -674,6 +679,7 @@ export const htmlUnit2Part1: HtmlLesson[] = [
           ],
         },
         code: '<form action="/api/enroll" method="post">\n  <label for="full-name">الاسم الكامل</label>\n  <input id="full-name" name="fullName" type="text" autocomplete="name" required>\n\n  <label for="email">البريد الإلكتروني</label>\n  <input id="email" name="email" type="email" autocomplete="email" required>\n\n  <button type="submit">تأكيد التسجيل</button>\n</form>',
+        expectedOutput: "[يظهر] الاسم الكامل [حقل] / البريد الإلكتروني [حقل] [تأكيد التسجيل]\nالإرسال ← POST إلى /api/enroll بـfullName وemail\nحقل فارغ ← رسالة تحقق أصلية تمنع الإرسال",
         callout: {
           kind: "security",
           title: {
@@ -708,6 +714,7 @@ export const htmlUnit2Part1: HtmlLesson[] = [
           ],
         },
         code: '<fieldset>\n  <legend>اختر مسارك المفضل</legend>\n  <label>\n    <input type="radio" name="track" value="frontend" required>\n    تطوير الواجهات الأمامية\n  </label>\n  <label>\n    <input type="radio" name="track" value="backend">\n    تطوير الأنظمة الخلفية\n  </label>\n</fieldset>\n\n<button type="button">معاينة الخطة</button>\n<button type="submit">حفظ الاختيار</button>',
+        expectedOutput: "اختر مسارك المفضل\n( ) تطوير الواجهات الأمامية  ( ) تطوير الأنظمة الخلفية\n[معاينة الخطة] [حفظ الاختيار]",
         table: {
           title: {
             ar: "أنواع `<input>` الحديثة وسمات تجربة المستخدم",
@@ -969,7 +976,7 @@ export const htmlUnit2Part1: HtmlLesson[] = [
       ar: "استبدال «حساء الـdiv» ببنية دلالية صافية: كيف تتحول `<header>` و`<nav>` و`<main>` و`<article>` و`<section>` و`<aside>` و`<footer>` إلى معالم تنقل مباشرة لقارئات الشاشة ومحركات البحث.",
       en: "Replacing 'div soup' with clean landmark architecture: how `<header>`, `<nav>`, `<main>`, `<article>`, `<section>`, `<aside>`, and `<footer>` map directly to screen-reader landmarks and SEO structure.",
     },
-    duration: "30 دقيقة",
+    duration: "70 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Structuring_documents",
     prerequisites: {
@@ -1011,6 +1018,7 @@ export const htmlUnit2Part1: HtmlLesson[] = [
           ],
         },
         code: '<header>\n  <a href="/ar">أكاديمية سند</a>\n  <nav aria-label="التنقل الرئيسي">\n    <ul>\n      <li><a href="/ar/courses">الكورسات</a></li>\n    </ul>\n  </nav>\n</header>\n\n<main id="main-content">\n  <article>\n    <header>\n      <h1>بنية الصفحة الدلالية</h1>\n    </header>\n    <p>محتوى الدرس الأساسي...</p>\n    <footer>آخر تحديث: ديسمبر 2026</footer>\n  </article>\n  <aside aria-label="روابط ذات صلة">\n    <h2>دروس مقترحة</h2>\n  </aside>\n</main>\n\n<footer>\n  <p>© 2026 أكاديمية سند</p>\n</footer>',
+        expectedOutput: "أكاديمية سند | الكورسات (تنقّل رئيسي)\nبنية الصفحة الدلالية\nمحتوى الدرس الأساسي...\nآخر تحديث: ديسمبر 2026 | دروس مقترحة\n© 2026 أكاديمية سند",
         table: {
           title: {
             ar: "العناصر الدلالية ودورها الضمني في شجرة الإتاحة",
@@ -1102,6 +1110,7 @@ export const htmlUnit2Part1: HtmlLesson[] = [
           ],
         },
         code: '<section aria-labelledby="featured-courses-heading">\n  <h2 id="featured-courses-heading">المقررات المتاحة</h2>\n  <div class="grid-layout">\n    <article>\n      <h3>دورة HTML الجامعية</h3>\n      <p>مسار كامل من الأساسيات حتى الإتاحة.</p>\n    </article>\n    <article>\n      <h3>دورة CSS الجامعية</h3>\n      <p>التنسيق والتخطيط والاستجابة الحديثة.</p>\n    </article>\n  </div>\n</section>',
+        expectedOutput: "المقررات المتاحة\nدورة HTML الجامعية — مسار كامل من الأساسيات حتى الإتاحة.\nدورة CSS الجامعية — التنسيق والتخطيط والاستجابة الحديثة.",
       },
     ],
     pitfalls: [

@@ -11,7 +11,7 @@ export const goUnit2Part1Lessons: CourseLesson[] = [
       "التركيب (`struct`) هو نوع البيانات المركب الأساسي: حقول مسماة بقيمة صفرية مفيدة، وإسناده ينسخه كاملًا. الدوال (`Methods`) تلتصق بالأنواع بمستقبِل قيمة ينسخ أو مستقبِل مؤشر يعدّل الأصل، واختيار المستقبِل قرار تصميم يؤثر في مجموعة الدوال واستيفاء الواجهات. المؤشرات صريحة بـ`&` و`*` بلا حساب مؤشرات، والتضمين (`Embedding`) يركّب الأنواع ويرقّي دوالها وحقولها دون وراثة ولا تعدد أشكال ضمني. فهم متى تنسخ ومتى تشارك هو قلب كتابة `Go` صحيحة، ويمهد مباشرة لدرس الواجهات التالي.",
     summaryEn:
       "The struct is the core composite data type: named fields with a useful zero value, and assignment copies it whole. Methods attach to types with a value receiver that copies or a pointer receiver that mutates the original, and receiver choice is a design decision affecting method sets and interface satisfaction. Pointers are explicit with & and * and no pointer arithmetic, and embedding composes types promoting their methods and fields without inheritance or implicit polymorphism. Understanding when you copy and when you share is the heart of correct Go, leading directly into the next interfaces lesson.",
-    duration: "70 دقيقة",
+    duration: "110 دقيقة",
     source: "https://go.dev/ref/spec#Struct_types",
     prerequisitesAr: [
       "درس الشرائح والخرائط: نسخ الرأس ومشاركة المصفوفة، أساس فهم النسخ والمشاركة هنا.",
@@ -76,15 +76,15 @@ type Account struct {
 	balance int
 }
 
-func (a Account) Balance() int { return a.balance } // value: copy, read-only
-func (a *Account) Deposit(n int) { a.balance += n } // pointer: mutates original
+func (a Account) Balance() int { return a.balance } // بالقيمة: نسخة للقراءة فقط
+func (a *Account) Deposit(n int) { a.balance += n } // بالمؤشر: يعدّل الأصل
 
 func main() {
 	acc := Account{Owner: "Sara", balance: 100}
-	acc.Deposit(50) // Go auto-takes &acc
+	acc.Deposit(50) // لغة Go تأخذ &acc تلقائيًا
 	fmt.Println(acc.Owner, "balance:", acc.Balance())
 
-	clone := acc // full struct copy: independent account
+	clone := acc // نسخة بنية كاملة: حساب مستقل
 	clone.Deposit(1000)
 	fmt.Println("original:", acc.Balance(), "clone:", clone.Balance())
 
@@ -136,7 +136,7 @@ import (
 	"strings"
 )
 
-type Counter struct{ n int } // zero value ready to use
+type Counter struct{ n int } // القيمة الصفرية جاهزة للاستخدام
 
 func (c *Counter) Inc()   { c.n++ }
 func (c *Counter) Value() int { return c.n }
@@ -298,8 +298,8 @@ func (c *Counter) Inc()       { c.n++ }
 func (c *Counter) Requests() int { return c.n }
 
 type Server struct {
-	Logger   // embedded: Log promoted
-	*Counter // embedded pointer: Inc/Requests promoted
+	Logger   // مضمّن: تُرقّى Log
+	*Counter // مؤشر مضمّن: تُرقّى Inc وRequests
 	Addr     string
 }
 
@@ -695,7 +695,7 @@ console.log("embedding is composition, not inheritance");`,
       "الواجهات هي قلب تصميم `Go` كله، وهي تختلف جذريًا عن واجهات `Java` و`C#`: لا توجد كلمة `implements`، ولا يعلن النوع أنه يحقق واجهة، بل يرضيها ضمنيًا بمجرد امتلاكه دوالها، وتُعرَّف الواجهة عند المستهلك لا عند المنفّذ. من هذا القرار الواحد تنبثق مكتبة قياسية كاملة قابلة للتركيب: عقد `io.Reader` بدالة واحدة يوحّد الملفات والشبكة والضغط والتشفير، و`io.Writer` يوحّد وجهات الكتابة، ودالة `io.Copy` تنقل بين أي مصدر وأي وجهة دون أن تعرف أيًا منهما. ندرس هنا الرضا الضمني ومجموعات الدوال (`Method Sets`) وفرق القيمة والمؤشر، ونبني خط أنابيب قراءة وكتابة حقيقيًا، ثم نهبط إلى النوع الفارغ `any` بوصفه أداة حدود لا أسلوب تصميم، ونختم بتأكيدات الأنواع (`Type Assertions`) بصيغة `comma-ok` ومبدّل الأنواع (`Type Switch`) وفخ الواجهة العدمية المكتوبة النوع (`Typed Nil`) الذي يصيد حتى المحترفين.",
     summaryEn:
       "Interfaces are the heart of all Go design, and they differ radically from Java and C# interfaces: there is no implements keyword, a type never declares that it satisfies an interface, it satisfies it implicitly by merely having its methods, and the interface is defined at the consumer, not the implementer. From this single decision springs an entire composable standard library: the one-method io.Reader contract unifies files, network, compression, and encryption, io.Writer unifies write destinations, and io.Copy moves data between any source and any destination knowing neither. Here we study implicit satisfaction, method sets, and the value-versus-pointer distinction, build a real read-write pipeline, then descend to the empty type any as a boundary tool rather than a design style, and finish with comma-ok type assertions, type switches, and the typed-nil interface trap that catches even professionals.",
-    duration: "75 دقيقة",
+    duration: "135 دقيقة",
     source: "https://go.dev/doc/effective_go#interfaces",
     prerequisitesAr: [
       "الوحدة الأولى كاملة: الأنواع والبنى (`struct`) والدوال والمستقبِلات (`Receivers`) بقيمتها ومؤشرها، لأن مجموعة الدوال تُبنى عليها مباشرة.",
@@ -751,21 +751,21 @@ console.log("embedding is composition, not inheritance");`,
         },
         code: {
           language: "go",
-          snippet: `// Defined at the consumer: only what the alerting code needs.
+          snippet: `// معرّفة عند المستهلك: فقط ما تحتاجه شيفرة التنبيه
 type Notifier interface {
 	Notify(msg string) error
 }
 type EmailNotifier struct{ sent int }
-// Pointer receiver: it mutates state, so only *EmailNotifier
-// has Notify in its method set.
+// مستقبِل مؤشر: يعدّل الحالة، لذا *EmailNotifier وحده
+// يحمل Notify في مجموعة طرقه
 func (e *EmailNotifier) Notify(msg string) error {
 	e.sent++
 	fmt.Printf("email #%d: %s\\n", e.sent, msg)
 	return nil
 }
 type SMSNotifier struct{ number string }
-// Value receiver: immutable, so both SMSNotifier and
-// *SMSNotifier satisfy Notifier. Neither type mentions it.
+// مستقبِل قيمة: ثابت، لذا SMSNotifier و
+// *SMSNotifier يستوفيان Notifier دون أن يذكره أي منهما
 func (s SMSNotifier) Notify(msg string) error {
 	fmt.Printf("sms to %s: %s\\n", s.number, msg)
 	return nil
@@ -778,7 +778,7 @@ func alertAll(ns []Notifier, msg string) {
 	}
 }
 func main() {
-	email := &EmailNotifier{} // pointer: required by method set
+	email := &EmailNotifier{} // مؤشر: تفرضه مجموعة الطرق
 	sms := SMSNotifier{number: "+201000000000"}
 	alertAll([]Notifier{email, sms}, "deploy finished")
 	fmt.Println("emails sent:", email.sent)
@@ -819,7 +819,7 @@ func main() {
         },
         code: {
           language: "go",
-          snippet: `// CountingReader decorates any io.Reader: count, then delegate.
+          snippet: `// CountingReader يزيّن أي io.Reader: يعدّ ثم يفوّض
 type CountingReader struct {
 	r io.Reader
 	n int64
@@ -833,18 +833,18 @@ func main() {
 	src := strings.NewReader(strings.Repeat("sanad academy ", 100))
 	counted := &CountingReader{r: src}
 	var buf bytes.Buffer
-	gz := gzip.NewWriter(&buf) // writer wrapping a writer
-	// io.Copy knows neither the source nor destination type.
+	gz := gzip.NewWriter(&buf) // كاتب يغلّف كاتبًا
+	// io.Copy لا يعرف نوع المصدر ولا الوجهة
 	written, err := io.Copy(gz, counted)
 	if err != nil {
 		panic(err)
 	}
-	if err := gz.Close(); err != nil { // flush the gzip tail
+	if err := gz.Close(); err != nil { // تفريغ ذيل gzip
 		panic(err)
 	}
 	fmt.Printf("read=%d copied=%d compressed=%d\\n",
 		counted.n, written, buf.Len())
-	// And back: decompress through the same small contract.
+	// والعودة: فك الضغط عبر العقد الصغير نفسه
 	zr, err := gzip.NewReader(&buf)
 	if err != nil {
 		panic(err)
@@ -985,21 +985,21 @@ func main() {
 	case []string:
 		return fmt.Sprintf("string slice of %d items", len(x))
 	default:
-		// Never swallow the unexpected silently.
+		// لا تبتلع غير المتوقع بصمت أبدًا
 		return fmt.Sprintf("unexpected type %T", v)
 	}
 }
 type MyError struct{ msg string }
 func (e *MyError) Error() string { return e.msg }
-// BUG: returns a typed nil wrapped in the error interface.
+// خطأ: يعيد nil منمّطًا مغلّفًا في واجهة الخطأ
 func buggy(ok bool) error {
 	var e *MyError
 	if !ok {
 		e = &MyError{msg: "failed"}
 	}
-	return e // interface holds (*MyError, nil): NOT nil!
+	return e // الواجهة تحمل (*MyError, nil): ليست nil!
 }
-// FIX: the success path returns explicit nil.
+// الإصلاح: مسار النجاح يعيد nil صراحة
 func fixed(ok bool) error {
 	if !ok {
 		return &MyError{msg: "failed"}
@@ -1011,7 +1011,7 @@ func main() {
 	for _, v := range values {
 		fmt.Println(describe(v))
 	}
-	// comma-ok assertion never panics.
+	// تأكيد comma-ok لا يسبب panic أبدًا
 	if s, ok := values[0].(string); ok {
 		fmt.Println("asserted string:", s)
 	}
@@ -1428,7 +1428,7 @@ console.log("fixed err == nil?", fixed === null);`,
       "في `Go` الخطأ قيمة عادية ترجعها الدالة وتفحصها فورًا، لا استثناء يقفز عبر المكدّس مخفيًا مسار الفشل. هذا القرار — الذي يبدو مملًا لقادم من `Java` أو `Python` — يجعل كل نقطة فشل مرئية في الكود، ويجبرك على قرار صريح عند كل حد: تعالج، أو تغلّف بسياق وتمرر، أو تحوّل إلى خطأ حراسة (`Sentinel`) يفحصه المستدعي بـ`errors.Is`. ندرس هنا عقد واجهة `error` ذات الدالة الواحدة، وبناء أخطاء مكتوبة النوع تحمل بيانات، وسلسلة التغليف بـ`%w` التي تحفظ السبب الجذري قابلًا للفحص بـ`errors.Is` و`errors.As` عبر طبقات كاملة، ومتى يكون خطأ الحراسة عقدًا عامًا ومتى يكون تسريبًا لتفاصيل داخلية. ثم نرسم الحد الفاصل الحاد: `panic` ليست بديلًا عن الخطأ بل إعلان استحالة برمجية، و`recover` أداة حدود تحوّل الانهيار إلى خطأ عند حافة الخادم، لا شبكة أمان داخل منطقك.",
     summaryEn:
       "In Go an error is an ordinary value a function returns and you check immediately, not an exception leaping across the stack hiding the failure path. This decision—dull-seeming to arrivals from Java or Python—makes every failure point visible in the code and forces an explicit decision at each boundary: handle it, wrap it with context and pass it on, or turn it into a sentinel error the caller tests with errors.Is. Here we study the one-method error interface contract, building typed errors carrying data, the %w wrapping chain that keeps the root cause inspectable via errors.Is and errors.As across whole layers, and when a sentinel error is a public contract versus a leak of internals. Then we draw the sharp line: panic is not an alternative to errors but a declaration of programmer impossibility, and recover is a boundary tool converting a crash into an error at the server's edge, not a safety net inside your logic.",
-    duration: "75 دقيقة",
+    duration: "135 دقيقة",
     source: "https://go.dev/blog/go1.13-errors",
     prerequisitesAr: [
       "الدرس السابق: الواجهات والرضا الضمني وفخ العدم المكتوب النوع؛ واجهة `error` تطبيقها الأول والأشهر.",
@@ -1484,10 +1484,10 @@ console.log("fixed err == nil?", fixed === null);`,
         },
         code: {
           language: "go",
-          snippet: `// Sentinel: a public contract callers test with errors.Is.
+          snippet: `// خطأ حارس (sentinel): عقد عام يفحصه المستدعون بـerrors.Is
 var ErrNotFound = errors.New("not found")
 
-// Typed error: carries data callers extract with errors.As.
+// خطأ منمّط: يحمل بيانات يستخرجها المستدعون بـerrors.As
 type ValidationError struct {
 	Field string
 	Issue string
@@ -1500,11 +1500,11 @@ func storeLoad(id int) error {
 	if id <= 0 {
 		return &ValidationError{Field: "id", Issue: "must be positive"}
 	}
-	return ErrNotFound // pretend the row is absent
+	return ErrNotFound // تظاهر بأن الصف غائب
 }
 func serviceLoad(id int) error {
 	if err := storeLoad(id); err != nil {
-		return fmt.Errorf("load user %d: %w", id, err) // %w keeps chain
+		return fmt.Errorf("load user %d: %w", id, err) // %w يحفظ السلسلة
 	}
 	return nil
 }
@@ -1515,7 +1515,7 @@ func main() {
 
 	err = serviceLoad(-1)
 	var ve *ValidationError
-	if errors.As(err, &ve) { // target: pointer to pointer
+	if errors.As(err, &ve) { // الهدف: مؤشر إلى مؤشر
 		fmt.Printf("validation field=%s issue=%s\\n", ve.Field, ve.Issue)
 	}
 	fmt.Println("is not-found?", errors.Is(err, ErrNotFound))
@@ -1561,9 +1561,9 @@ func main() {
 	ErrEmailTaken   = errors.New("email already registered")
 )
 
-// Service layer: translate storage errors into domain contract.
+// طبقة الخدمة: ترجمة أخطاء التخزين إلى عقد النطاق
 func registerUser(email string) error {
-	err := insertUser(email) // storage layer, speaks its own errors
+	err := insertUser(email) // طبقة التخزين تتكلم بأخطائها الخاصة
 	switch {
 	case err == nil:
 		return nil
@@ -1574,7 +1574,7 @@ func registerUser(email string) error {
 	}
 }
 
-// HTTP layer: translate domain contract into status + safe message.
+// طبقة HTTP: ترجمة عقد النطاق إلى حالة ورسالة آمنة
 func statusFor(err error) (int, string) {
 	switch {
 	case errors.Is(err, ErrUserNotFound):
@@ -1582,7 +1582,7 @@ func statusFor(err error) (int, string) {
 	case errors.Is(err, ErrEmailTaken):
 		return 409, "email already registered"
 	default:
-		return 500, "internal error" // never leak internals
+		return 500, "internal error" // لا تسرّب التفاصيل الداخلية أبدًا
 	}
 }
 
@@ -1590,7 +1590,7 @@ func main() {
 	err := registerUser("sara@example.com")
 	code, msg := statusFor(err)
 	fmt.Printf("status=%d client=%q\\n", code, msg)
-	fmt.Println("internal log:", err) // full chain stays in logs
+	fmt.Println("internal log:", err) // السلسلة الكاملة تبقى في السجلات
 }`,
           explanation: {
             ar: "كل طبقة تترجم إلى عقدها: التخزين لا يتسرب إلى العميل، والمجال لا يعرف `HTTP`، والسجل الداخلي يحتفظ بالسلسلة كاملة بينما العميل يرى رسالة آمنة.",
@@ -1712,13 +1712,13 @@ func main() {
           language: "go",
           snippet: `type handler func() error
 
-// Boundary middleware: one request's panic becomes a logged 500.
+// وسيط حدودي: panic طلب واحد يصبح 500 مسجلًا
 func recoverMiddleware(next handler) handler {
 	return func() (err error) {
 		defer func() {
 			if r := recover(); r != nil {
 				log.Printf("panic recovered: %v\\n%s", r, debug.Stack())
-				err = fmt.Errorf("internal error") // safe for client
+				err = fmt.Errorf("internal error") // آمن للعميل
 			}
 		}()
 		return next()
@@ -1727,16 +1727,16 @@ func recoverMiddleware(next handler) handler {
 
 func buggyHandler() error {
 	var user *struct{ Name string }
-	fmt.Println(user.Name) // nil dereference: programmer bug
+	fmt.Println(user.Name) // فك إشارة nil: خطأ مبرمج
 	return nil
 }
 func validationHandler() error {
-	// Expected failure: a returned error, never a panic.
+	// فشل متوقع: خطأ مُعاد، لا panic أبدًا
 	return &ValidationError{Field: "email", Issue: "is required"}
 }
 func main() {
 	h := recoverMiddleware(buggyHandler)
-	fmt.Println("buggy request ->", h()) // server survives
+	fmt.Println("buggy request ->", h()) // الخادم ينجو
 	h = recoverMiddleware(validationHandler)
 	fmt.Println("invalid request ->", h())
 	fmt.Println("server still alive")
@@ -2157,7 +2157,7 @@ console.log("server still alive");`,
       "العموميات (`Generics`) منذ `Go 1.18` تتيح دوال وأنواعًا تعمل على أنواع متعددة بأمان ترجمة كامل، بلا `any` وتأكيدات خطرة وبلا نسخ كود لكل نوع. القيود (`Constraints`) تعلن ما يجب أن يدعمه النوع: ترتيب للمقارنة، أو عمليات عددية، أو دوال بعينها. حزم `slices` و`maps` و`cmp` هي الوجه اليومي للعموميات في المكتبة القياسية. لكن درس `Go` الأهم ضبط النفس: واجهة صغيرة غالبًا أبسط من معامل نوع، والعموميات لخوارزميات وحاويات حقيقية لا لزخرفة كل دالة. نتعلم الحكم بين الأداتين بمعايير عملية.",
     summaryEn:
       "Generics since Go 1.18 allow functions and types working over multiple types with full compile-time safety, without any and dangerous assertions and without copying code per type. Constraints declare what a type must support: ordering for comparison, numeric operations, or specific methods. The slices, maps, and cmp packages are generics' daily face in the standard library. But Go's key lesson is restraint: a small interface is often simpler than a type parameter, and generics are for real algorithms and containers, not decorating every function. We learn to judge between the two tools by practical criteria.",
-    duration: "65 دقيقة",
+    duration: "105 دقيقة",
     source: "https://go.dev/doc/tutorial/generics",
     prerequisitesAr: [
       "درس الواجهات: الرضا الضمني و`any` وتأكيدات الأنواع وكلفتها.",
@@ -2454,7 +2454,7 @@ func (s *Stack[T]) Pop() (T, bool) {
 	last := len(s.items) - 1
 	v := s.items[last]
 	var zero T
-	s.items[last] = zero // release reference for GC
+	s.items[last] = zero // تحرير المرجع لجامع القمامة
 	s.items = s.items[:last]
 	return v, true
 }

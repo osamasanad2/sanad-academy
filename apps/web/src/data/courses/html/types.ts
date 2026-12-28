@@ -21,6 +21,7 @@ export type HtmlLesson = {
     body: LocalizedText;
     paragraphs?: LocalizedList;
     code?: string;
+    expectedOutput?: string;
     codeExplanation?: LocalizedText;
     table?: LessonTable;
     callout?: LessonCallout;
