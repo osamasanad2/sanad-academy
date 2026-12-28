@@ -67,7 +67,7 @@ export const linuxUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            '# Variables done right\nname=Sanad\necho "Hello, ${name}"\ntoday=$(date +%F)\necho "Today: $today"\nfile="my report.txt"\ntouch "$file" && ls -l "$file" && rm "$file"',
+            '# متغيرات بصحيح\nname=Sanad\necho "Hello, ${name}"\ntoday=$(date +%F)\necho "Today: $today"\nfile="my report.txt"\ntouch "$file" && ls -l "$file" && rm "$file"',
           explanation: {
             ar: "اقتباس يحمي اسمًا فيه مسافة من الانقسام.",
             en: "Quoting protects a spaced name from splitting.",
@@ -140,7 +140,7 @@ export const linuxUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            '# Conditionals with file tests\ntarget="$HOME/linux-lab"\nif [[ -d "$target" ]]; then\n  echo "dir-ok: $target"\nelse\n  echo "missing: $target" >&2; exit 1\nfi\ncount=$(find "$target" -type f | wc -l)\nif (( count > 0 )); then echo "files: $count"; fi',
+            '# شرطيات باختبارات ملف\ntarget="$HOME/linux-lab"\nif [[ -d "$target" ]]; then\n  echo "dir-ok: $target"\nelse\n  echo "missing: $target" >&2; exit 1\nfi\ncount=$(find "$target" -type f | wc -l)\nif (( count > 0 )); then echo "files: $count"; fi',
           explanation: {
             ar: "فحص مجلد وعدّ ملفات وشرط عددي.",
             en: "Directory check, file count, numeric condition.",
@@ -177,7 +177,7 @@ export const linuxUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            '# A general tool: count lines in a directory\'s logs\ncat > ~/bin/logcount.sh <<\'EOF\'\n#!/usr/bin/env bash\nset -euo pipefail\nif [[ $# -ne 1 ]]; then echo "Usage: $0 <dir>" >&2; exit 2; fi\ntotal=0\nfor f in "$1"/*.log; do\n  [[ -f "$f" ]] || continue\n  lines=$(wc -l < "$f")\n  echo "$lines $f"\n  total=$((total + lines))\ndone\necho "total $total"\nEOF\nchmod 700 ~/bin/logcount.sh\n~/bin/logcount.sh ~/linux-lab/logs',
+            '# أداة عامة: عدّ أسطر في سجلات مجلد\ncat > ~/bin/logcount.sh <<\'EOF\'\n#!/usr/bin/env bash\nset -euo pipefail\nif [[ $# -ne 1 ]]; then echo "Usage: $0 <dir>" >&2; exit 2; fi\ntotal=0\nfor f in "$1"/*.log; do\n  [[ -f "$f" ]] || continue\n  lines=$(wc -l < "$f")\n  echo "$lines $f"\n  total=$((total + lines))\ndone\necho "total $total"\nEOF\nchmod 700 ~/bin/logcount.sh\n~/bin/logcount.sh ~/linux-lab/logs',
           explanation: {
             ar: "أداة عامة بوسيط وفحص وحلقة ومجموع.",
             en: "A general tool with argument, check, loop, total.",
@@ -344,7 +344,7 @@ export const linuxUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Sanad Academy — Linux demo: bash basics\nname=Sanad; echo "Hello, ${name}"\nfor i in 1 2 3; do echo "run $i"; done\n[[ -d ~/linux-lab ]] && echo dir-ok',
+    code: '# أكاديمية سند — عرض Linux: أساسيات bash\nname=Sanad; echo "Hello, ${name}"\nfor i in 1 2 3; do echo "run $i"; done\n[[ -d ~/linux-lab ]] && echo dir-ok',
     quiz: [
       {
         questionAr: "سكربت يفشل فقط حين اسم ملف فيه مسافة. السبب الأرجح؟",
@@ -495,7 +495,7 @@ export const linuxUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            '# Mature script template\ncat > ~/bin/template.sh <<\'EOF\'\n#!/usr/bin/env bash\nset -euo pipefail\nlog() { echo "$(date \'+%F %T\') [$1] $2"; }\ntmp=$(mktemp)\ncleanup() { rm -f "$tmp"; }\ntrap cleanup EXIT\nmain() {\n  log INFO "starting"\n  echo work > "$tmp"\n  log INFO "done: $(cat "$tmp")"\n}\nmain "$@"\nEOF\nchmod 700 ~/bin/template.sh && ~/bin/template.sh',
+            '# قالب سكربت ناضج\ncat > ~/bin/template.sh <<\'EOF\'\n#!/usr/bin/env bash\nset -euo pipefail\nlog() { echo "$(date \'+%F %T\') [$1] $2"; }\ntmp=$(mktemp)\ncleanup() { rm -f "$tmp"; }\ntrap cleanup EXIT\nmain() {\n  log INFO "starting"\n  echo work > "$tmp"\n  log INFO "done: $(cat "$tmp")"\n}\nmain "$@"\nEOF\nchmod 700 ~/bin/template.sh && ~/bin/template.sh',
           explanation: {
             ar: "قالب بدوال وسجل وتنظيف مضمون.",
             en: "Template with functions, log, guaranteed cleanup.",
@@ -569,7 +569,7 @@ export const linuxUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Cron syntax practice (display only, no install yet)\ncat <<'EOF'\n# m h dom mon dow command\n30 2 * * * /home/you/bin/health.sh >> /home/you/linux-lab/logs/health.log 2>&1\n0 3 * * 0 /home/you/bin/backup-dir.sh /home/you/linux-lab/docs >> /home/you/linux-lab/logs/backup.log 2>&1\nEOF\n# Test in cron-like empty environment:\nenv -i /bin/bash -c '~/bin/health.sh | head -3' || ~/bin/health.sh | head -3",
+            "# تدريب صيغة Cron (عرض فقط، بلا تثبيت بعد)\ncat <<'EOF'\n# m h dom mon dow أمر\n30 2 * * * /home/you/bin/health.sh >> /home/you/linux-lab/logs/health.log 2>&1\n0 3 * * 0 /home/you/bin/backup-dir.sh /home/you/linux-lab/docs >> /home/you/linux-lab/logs/backup.log 2>&1\nEOF\n# اختبر في بيئة فارغة شبيهة cron:\nenv -i /bin/bash -c '~/bin/health.sh | head -3' || ~/bin/health.sh | head -3",
           explanation: {
             ar: "جدول ليلي وأسبوعي بمسارات مطلقة وسجلات.",
             en: "Nightly and weekly schedules with absolute paths and logs.",
@@ -607,7 +607,7 @@ export const linuxUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            '# Lock against concurrent runs\ncat > ~/bin/nightly.sh <<\'EOF\'\n#!/usr/bin/env bash\nset -euo pipefail\nexec 9>"$HOME/linux-lab/nightly.lock"\nflock -n 9 || { echo "already running" >&2; exit 0; }\necho "$(date \'+%F %T\') nightly start"\n"$HOME/bin/health.sh" | head -5\necho "$(date \'+%F %T\') nightly done"\nEOF\nchmod 700 ~/bin/nightly.sh && ~/bin/nightly.sh',
+            '# قفل ضد تشغيلات متزامنة\ncat > ~/bin/nightly.sh <<\'EOF\'\n#!/usr/bin/env bash\nset -euo pipefail\nexec 9>"$HOME/linux-lab/nightly.lock"\nflock -n 9 || { echo "already running" >&2; exit 0; }\necho "$(date \'+%F %T\') nightly start"\n"$HOME/bin/health.sh" | head -5\necho "$(date \'+%F %T\') nightly done"\nEOF\nchmod 700 ~/bin/nightly.sh && ~/bin/nightly.sh',
           explanation: {
             ar: "قفل flock وسجل مؤرخ لمهمة ليلية آمنة.",
             en: "flock lock and dated log for a safe nightly job.",
@@ -771,7 +771,7 @@ export const linuxUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Sanad Academy — Linux demo: functions and cron readiness\nlog() { echo \"$(date '+%F %T') $*\"; }\nlog INFO starting; log INFO done\necho '30 2 * * * /home/you/bin/nightly.sh >> nightly.log 2>&1'",
+    code: "# أكاديمية سند — عرض Linux: دوال وجاهزية cron\nlog() { echo \"$(date '+%F %T') $*\"; }\nlog INFO starting; log INFO done\necho '30 2 * * * /home/you/bin/nightly.sh >> nightly.log 2>&1'",
     quiz: [
       {
         questionAr: "مهمة cron تعمل يدويًا وتفشل ليلًا بصمت. أول فحوصك؟",
@@ -925,7 +925,7 @@ export const linuxUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Inspect packages without changing anything\napt-cache policy bash | head -5\napt show bash 2>/dev/null | grep -E '^(Package|Version|Size):'\ndpkg -S /bin/bash\napt list --upgradable 2>/dev/null | head -5",
+            "# افحص حزمًا دون تغيير أي شيء\napt-cache policy bash | head -5\napt show bash 2>/dev/null | grep -E '^(Package|Version|Size):'\ndpkg -S /bin/bash\napt list --upgradable 2>/dev/null | head -5",
           explanation: {
             ar: "إصدار مثبت ومتاح ومالك ملف وتحديثات معلقة.",
             en: "Installed and available versions, file owner, pending updates.",
@@ -1001,7 +1001,7 @@ export const linuxUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Safe update rehearsal (dry-run changes nothing)\nsudo apt update\napt list --upgradable 2>/dev/null | wc -l\nsudo apt upgrade --dry-run 2>/dev/null | tail -5\nls /var/run/reboot-required 2>/dev/null || echo 'no reboot required'",
+            "# تمرين تحديث آمن (تشغيل جاف لا يغير شيئًا)\nsudo apt update\napt list --upgradable 2>/dev/null | wc -l\nsudo apt upgrade --dry-run 2>/dev/null | tail -5\nls /var/run/reboot-required 2>/dev/null || echo 'no reboot required'",
           explanation: {
             ar: "محاكاة كاملة قبل لمس نظام إنتاج.",
             en: "Full rehearsal before touching a production system.",
@@ -1038,7 +1038,7 @@ export const linuxUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Audit your trust surface\nls /etc/apt/sources.list.d/ 2>/dev/null\n grep -rh '^deb ' /etc/apt/sources.list /etc/apt/sources.list.d/ 2>/dev/null | head -5\nls /etc/apt/keyrings/ 2>/dev/null || echo 'no extra keyrings'",
+            "# دقّق سطح ثقتك\nls /etc/apt/sources.list.d/ 2>/dev/null\n grep -rh '^deb ' /etc/apt/sources.list /etc/apt/sources.list.d/ 2>/dev/null | head -5\nls /etc/apt/keyrings/ 2>/dev/null || echo 'no extra keyrings'",
           explanation: {
             ar: "مستودعاتك ومفاتيحها: سطح ثقتك معروضًا.",
             en: "Your repositories and keys: trust surface displayed.",
@@ -1205,7 +1205,7 @@ export const linuxUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Sanad Academy — Linux demo: packages audit\napt-cache policy bash | head -4\ndpkg -S /bin/bash\napt list --upgradable 2>/dev/null | head -3",
+    code: "# أكاديمية سند — عرض Linux: تدقيق حزم\napt-cache policy bash | head -4\ndpkg -S /bin/bash\napt list --upgradable 2>/dev/null | head -3",
     quiz: [
       {
         questionAr: "شغّلت apt update فقط واعتبرت الخادم مرقعًا أمنيًا. الخطأ؟",
@@ -1359,7 +1359,7 @@ export const linuxUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            '# Inspect services read-only\nsystemctl --version | head -1\nsystemctl is-system-running || true\nsystemctl list-units --failed --no-legend | head -5\necho "---"; systemctl status cron --no-pager -l 2>/dev/null | head -8 || systemctl status systemd-journald --no-pager | head -8',
+            '# افحص خدمات قراءة فقط\nsystemctl --version | head -1\nsystemctl is-system-running || true\nsystemctl list-units --failed --no-legend | head -5\necho "---"; systemctl status cron --no-pager -l 2>/dev/null | head -8 || systemctl status systemd-journald --no-pager | head -8',
           explanation: {
             ar: "حالة نظام وفاشلاته وخدمة نموذجية.",
             en: "System state, its failures, a sample service.",
@@ -1432,7 +1432,7 @@ export const linuxUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Journal filtering practice\njournalctl --disk-usage 2>/dev/null || true\njournalctl -p err -n 5 --no-pager 2>/dev/null | tail -5\njournalctl --list-boots --no-pager 2>/dev/null | tail -3",
+            "# تدريب ترشيح مجلة\njournalctl --disk-usage 2>/dev/null || true\njournalctl -p err -n 5 --no-pager 2>/dev/null | tail -5\njournalctl --list-boots --no-pager 2>/dev/null | tail -3",
           explanation: {
             ar: "حجم سجل وآخر أخطاء وإقلاعات مسجلة.",
             en: "Log size, latest errors, recorded boots.",
@@ -1469,7 +1469,7 @@ export const linuxUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Model unit (write to lab, review before any real install)\ncat > ~/linux-lab/myapp.service <<'EOF'\n[Unit]\nDescription=My App Service\nAfter=network.target\n\n[Service]\nUser=www-data\nWorkingDirectory=/srv/myapp\nExecStart=/usr/bin/python3 /srv/myapp/app.py\nRestart=on-failure\nRestartSec=5\nNoNewPrivileges=true\nProtectSystem=strict\nPrivateTmp=true\n\n[Install]\nWantedBy=multi-user.target\nEOF\ncat ~/linux-lab/myapp.service\nsystemd-analyze verify ~/linux-lab/myapp.service 2>&1 | head -3 || true",
+            "# وحدة نموذج (اكتب لمختبر، راجع قبل أي تثبيت حقيقي)\ncat > ~/linux-lab/myapp.service <<'EOF'\n[Unit]\nDescription=My App Service\nAfter=network.target\n\n[Service]\nUser=www-data\nWorkingDirectory=/srv/myapp\nExecStart=/usr/bin/python3 /srv/myapp/app.py\nRestart=on-failure\nRestartSec=5\nNoNewPrivileges=true\nProtectSystem=strict\nPrivateTmp=true\n\n[Install]\nWantedBy=multi-user.target\nEOF\ncat ~/linux-lab/myapp.service\nsystemd-analyze verify ~/linux-lab/myapp.service 2>&1 | head -3 || true",
           explanation: {
             ar: "وحدة مقيدة بإعادة تشغيل وحماية، مدققة قبل تثبيت.",
             en: "Restricted unit with restart and sandboxing, verified before install.",
@@ -1636,7 +1636,7 @@ export const linuxUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Sanad Academy — Linux demo: systemd\nsystemctl is-system-running || true\nsystemctl list-units --failed --no-legend | head -3\njournalctl -p err -n 3 --no-pager 2>/dev/null | tail -3",
+    code: "# أكاديمية سند — عرض Linux: systemd\nsystemctl is-system-running || true\nsystemctl list-units --failed --no-legend | head -3\njournalctl -p err -n 3 --no-pager 2>/dev/null | tail -3",
     quiz: [
       {
         questionAr:

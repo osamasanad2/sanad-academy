@@ -67,7 +67,7 @@ export const linuxUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            '# One-minute performance snapshot\nuptime; echo "cores $(nproc)"\nfree -h | head -2\nvmstat 1 3 2>/dev/null | tail -3 || cat /proc/loadavg\nps -o pid,%cpu,%mem,stat,comm --sort=-%cpu | head -4',
+            '# لقطة أداء دقيقة واحدة\nuptime; echo "cores $(nproc)"\nfree -h | head -2\nvmstat 1 3 2>/dev/null | tail -3 || cat /proc/loadavg\nps -o pid,%cpu,%mem,stat,comm --sort=-%cpu | head -4',
           explanation: {
             ar: "حمل وذاكرة وضغط وأعلى معالج في صورة مرشحة.",
             en: "Load, memory, pressure, top CPU in a nominating picture.",
@@ -156,7 +156,7 @@ export const linuxUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Response-time layers (local practice server if available)\ncurl -s -o /dev/null -w 'dns=%{time_namelookup} connect=%{time_connect} tls=%{time_appconnect} first=%{time_starttransfer} total=%{time_total}\\n' --max-time 5 https://example.com 2>/dev/null || echo 'external timing unavailable in this environment'",
+            "# طبقات زمن استجابة (خادم تدريب محلي إن متاح)\ncurl -s -o /dev/null -w 'dns=%{time_namelookup} connect=%{time_connect} tls=%{time_appconnect} first=%{time_starttransfer} total=%{time_total}\\n' --max-time 5 https://example.com 2>/dev/null || echo 'external timing unavailable in this environment'",
           explanation: {
             ar: "أزمنة طبقات تفصل شبكة عن تطبيق أو حدود بيئة معلنة.",
             en: "Layer times separating network from app, or declared environment limits.",
@@ -194,7 +194,7 @@ export const linuxUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Capacity math example\npython3 - <<'PY'\nfree_gb, growth_gb_week = 20, 2\nweeks = free_gb / growth_gb_week\nprint(f\"disk exhaustion in ~{weeks:.0f} weeks; decide expansion by week {weeks-3:.0f}\")\nPY\ndf -h / | tail -1",
+            "# مثال حساب سعة\npython3 - <<'PY'\nfree_gb, growth_gb_week = 20, 2\nweeks = free_gb / growth_gb_week\nprint(f\"disk exhaustion in ~{weeks:.0f} weeks; decide expansion by week {weeks-3:.0f}\")\nPY\ndf -h / | tail -1",
           explanation: {
             ar: "حساب نفاد وموعد قرار قبل كارثة بأسابيع.",
             en: "Exhaustion math and decision date weeks before disaster.",
@@ -362,7 +362,7 @@ export const linuxUnit3Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Sanad Academy — Linux demo: performance snapshot\nuptime; echo "cores $(nproc)"\nfree -h | head -2\nps -o pid,%cpu,%mem,stat,comm --sort=-%cpu | head -4',
+    code: '# أكاديمية سند — عرض Linux: لقطة أداء\nuptime; echo "cores $(nproc)"\nfree -h | head -2\nps -o pid,%cpu,%mem,stat,comm --sort=-%cpu | head -4',
     quiz: [
       {
         questionAr:
@@ -518,7 +518,7 @@ export const linuxUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Reviewed nginx site model (lab file)\ncat > ~/linux-lab/myapp.nginx <<'EOF'\nserver {\n    listen 80;\n    server_name example.com www.example.com;\n    root /srv/myapp/public;\n    access_log /var/log/nginx/myapp.access.log;\n    error_log /var/log/nginx/myapp.error.log;\n    location / {\n        proxy_pass http://127.0.0.1:3000;\n        proxy_set_header Host $host;\n        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n        proxy_set_header X-Forwarded-Proto $scheme;\n    }\n}\nEOF\ncat ~/linux-lab/myapp.nginx\ncommand -v nginx >/dev/null && nginx -t 2>&1 | head -3 || echo 'nginx not installed in this environment; model reviewed only'",
+            "# نموذج موقع nginx مراجع (ملف مختبر)\ncat > ~/linux-lab/myapp.nginx <<'EOF'\nserver {\n    listen 80;\n    server_name example.com www.example.com;\n    root /srv/myapp/public;\n    access_log /var/log/nginx/myapp.access.log;\n    error_log /var/log/nginx/myapp.error.log;\n    location / {\n        proxy_pass http://127.0.0.1:3000;\n        proxy_set_header Host $host;\n        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n        proxy_set_header X-Forwarded-Proto $scheme;\n    }\n}\nEOF\ncat ~/linux-lab/myapp.nginx\ncommand -v nginx >/dev/null && nginx -t 2>&1 | head -3 || echo 'nginx not installed in this environment; model reviewed only'",
           explanation: {
             ar: "نموذج وكيل عكسي بترويسات وسجلات وحدود بيئة معلنة.",
             en: "Reverse-proxy model with headers, logs, declared environment limits.",
@@ -604,7 +604,7 @@ export const linuxUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# TLS expiry check model (public site example)\necho | openssl s_client -connect example.com:443 -servername example.com 2>/dev/null | openssl x509 -noout -enddate 2>/dev/null || echo 'TLS check unavailable in this environment'\necho 'Renewal: certbot renew --dry-run on the real server; alert 14 days before expiry'",
+            "# نموذج فحص انتهاء TLS (مثال موقع عام)\necho | openssl s_client -connect example.com:443 -servername example.com 2>/dev/null | openssl x509 -noout -enddate 2>/dev/null || echo 'TLS check unavailable in this environment'\necho 'Renewal: certbot renew --dry-run on the real server; alert 14 days before expiry'",
           explanation: {
             ar: "تاريخ انتهاء شهادة أو حدود بيئة، وتجديد جاف على خادم حقيقي.",
             en: "Certificate expiry date or environment limits; dry renewal on real server.",
@@ -638,7 +638,7 @@ export const linuxUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Launch checklist\ncat > ~/linux-lab/launch-checklist.txt <<'EOF'\n[ ] DNS points to server; firewall 80/443 + restricted SSH\n[ ] App systemd restricted user; nginx -t passed; reload done\n[ ] TLS valid; renewal timer + dry-run; expiry alert 14d\n[ ] Logs + uptime/response/error monitoring alerting\n[ ] Backup files+DB+config restore-tested; rollback version ready\n[ ] External curl 200; error log clean after launch\nEOF\ncat ~/linux-lab/launch-checklist.txt",
+            "# قائمة إطلاق\ncat > ~/linux-lab/launch-checklist.txt <<'EOF'\n[ ] DNS points to server; firewall 80/443 + restricted SSH\n[ ] App systemd restricted user; nginx -t passed; reload done\n[ ] TLS valid; renewal timer + dry-run; expiry alert 14d\n[ ] Logs + uptime/response/error monitoring alerting\n[ ] Backup files+DB+config restore-tested; rollback version ready\n[ ] External curl 200; error log clean after launch\nEOF\ncat ~/linux-lab/launch-checklist.txt",
           explanation: {
             ar: "إطلاق بقائمة ورجوع ومراقبة لا أمل وحظ.",
             en: "Launch with checklist, rollback, monitoring—not hope and luck.",
@@ -806,7 +806,7 @@ export const linuxUnit3Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Sanad Academy — Linux demo: web deployment model\ngrep -E 'listen|server_name|proxy_pass' ~/linux-lab/myapp.nginx\necho 'sudo nginx -t && sudo systemctl reload nginx'",
+    code: "# أكاديمية سند — عرض Linux: نموذج نشر ويب\ngrep -E 'listen|server_name|proxy_pass' ~/linux-lab/myapp.nginx\necho 'sudo nginx -t && sudo systemctl reload nginx'",
     quiz: [
       {
         questionAr: "عدّلت إعداد nginx على موقع حي. تسلسل آمن؟",
@@ -957,7 +957,7 @@ export const linuxUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Capstone evidence snapshot (lab)\n{ date; grep PRETTY_NAME /etc/os-release; uname -srm; } | head -5\nss -tln | head -8\nsystemctl list-units --failed --no-legend | head -3\ndf -h / | tail -1; free -h | head -2",
+            "# لقطة دليل مشروع ختامي (مختبر)\n{ date; grep PRETTY_NAME /etc/os-release; uname -srm; } | head -5\nss -tln | head -8\nsystemctl list-units --failed --no-legend | head -3\ndf -h / | tail -1; free -h | head -2",
           explanation: {
             ar: "هوية ومستمعون وفاشلات وموارد أدلة بداية مشروع.",
             en: "Identity, listeners, failures, resources as project-start evidence.",
@@ -1050,7 +1050,7 @@ export const linuxUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            '# Restore proof from lab backup\nls -lh ~/linux-lab/backup-*.tar.gz | tail -1\ncat ~/linux-lab/restore-test/backup-src/data.txt\n~/bin/threshold-check.sh; echo "threshold exit=$?"',
+            '# إثبات استعادة من نسخة مختبر احتياطية\nls -lh ~/linux-lab/backup-*.tar.gz | tail -1\ncat ~/linux-lab/restore-test/backup-src/data.txt\n~/bin/threshold-check.sh; echo "threshold exit=$?"',
           explanation: {
             ar: "أرشيف واستعادة مقروءة وفحص عتبات برمز خروج.",
             en: "Archive, readable restore, threshold check with exit code.",
@@ -1087,7 +1087,7 @@ export const linuxUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Capstone document skeleton\ncat > ~/linux-lab/capstone-server.md <<'EOF'\n# Production Linux Server — Capstone\n## Layers: LTS, deploy+SSH keys, firewall, systemd app, nginx+TLS\n## Data: encrypted 3-2-1 backup, restore test date/result/RTO\n## Monitoring: disk/memory/service/cert/backup alerts (tested)\n## Rebuild: ordered from-zero steps + config repo (no secrets)\n## Rubric: system25 service25 backup20 monitoring15 docs15 = /100\n## Weakest two + improvement plan with dates:\nEOF\ncat ~/linux-lab/capstone-server.md",
+            "# هيكل مستند مشروع ختامي\ncat > ~/linux-lab/capstone-server.md <<'EOF'\n# خادم Linux إنتاج — مشروع ختامي\n## طبقات: LTS، نشر+مفاتيح SSH، جدار ناري، تطبيق systemd، nginx+TLS\n## بيانات: نسخ احتياطي مشفر 3-2-1، تاريخ/نتيجة اختبار استعادة/RTO\n## مراقبة: تنبيهات قرص/ذاكرة/خدمة/شهادة/نسخ احتياطي (مختبرة)\n## إعادة بناء: خطوات مرتبة من صفر + مستودع إعدادات (بلا أسرار)\n## سلّم: نظام25 خدمة25 نسخ20 مراقبة15 مستندات15 = /100\n## أضعف اثنين + خطة تحسين بتواريخ:\nEOF\ncat ~/linux-lab/capstone-server.md",
           explanation: {
             ar: "وثيقة مشروع بسلّم التقييم وأدلة وخطة تحسين.",
             en: "Project document with rubric, evidence, improvement plan.",
@@ -1251,7 +1251,7 @@ export const linuxUnit3Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Sanad Academy — Linux capstone evidence\ncat ~/linux-lab/capstone-evidence.txt\ncat ~/linux-lab/capstone-server.md",
+    code: "# أكاديمية سند — دليل مشروع Linux ختامي\ncat ~/linux-lab/capstone-evidence.txt\ncat ~/linux-lab/capstone-server.md",
     quiz: [
       {
         questionAr:

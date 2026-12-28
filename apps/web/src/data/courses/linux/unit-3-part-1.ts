@@ -67,7 +67,7 @@ export const linuxUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Disk map, read-only\nlsblk -f | head -15\necho ---; findmnt -t ext4,xfs,btrfs 2>/dev/null | head -5 || findmnt / \ndf -h / | tail -1",
+            "# خريطة قرص، قراءة فقط\nlsblk -f | head -15\necho ---; findmnt -t ext4,xfs,btrfs 2>/dev/null | head -5 || findmnt / \ndf -h / | tail -1",
           explanation: {
             ar: "أجهزة وأنواع وUUID وتركيبات في خريطة واحدة.",
             en: "Devices, types, UUIDs, mounts in one map.",
@@ -149,7 +149,7 @@ export const linuxUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Read fstab structure (no editing)\ngrep -vE '^\\s*(#|$)' /etc/fstab 2>/dev/null | head -5 || echo 'no fstab entries visible'\necho 'UUID=xxxx /data ext4 defaults,nofail 0 2  # example data disk'",
+            "# اقرأ هيكل fstab (بلا تحرير)\ngrep -vE '^\\s*(#|$)' /etc/fstab 2>/dev/null | head -5 || echo 'no fstab entries visible'\necho 'UUID=xxxx /data ext4 defaults,nofail 0 2  # example data disk'",
           explanation: {
             ar: "حقول fstab وخيار nofail لقرص بيانات آمن إقلاعًا.",
             en: "fstab fields and nofail option for boot-safe data disk.",
@@ -186,7 +186,7 @@ export const linuxUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Swap and LVM presence\nswapon --show 2>/dev/null || echo 'no swap active'\nfree -h | grep -i swap\ncommand -v lvs >/dev/null && sudo -n lvs 2>/dev/null | head -3 || echo 'LVM not present or needs sudo'",
+            "# حضور Swap وLVM\nswapon --show 2>/dev/null || echo 'no swap active'\nfree -h | grep -i swap\ncommand -v lvs >/dev/null && sudo -n lvs 2>/dev/null | head -3 || echo 'LVM not present or needs sudo'",
           explanation: {
             ar: "swap فعال أو غائب وLVM حاضر أو لا بحدود معلنة.",
             en: "Swap active or absent, LVM present or not, limits declared.",
@@ -287,7 +287,7 @@ export const linuxUnit3Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "cat > ~/linux-lab/fstab-proposal.txt <<'EOF'\n# Data disk for app uploads, added 2026-12-28\nUUID=11111111-2222-3333-4444-555555555555 /data ext4 defaults,nofail 0 2\n# Test: backup fstab, sudo mount -a, df -h /data\n# Rollback: restore fstab backup, sudo mount -a\nEOF\ncat ~/linux-lab/fstab-proposal.txt",
+          code: "cat > ~/linux-lab/fstab-proposal.txt <<'EOF'\n# قرص بيانات لرفوعات تطبيق، أضيف 2026-12-28\nUUID=11111111-2222-3333-4444-555555555555 /data ext4 defaults,nofail 0 2\n# اختبار: انسخ fstab احتياطيًا، sudo mount -a، df -h /data\n# تراجع: استعد نسخة fstab احتياطية، sudo mount -a\nEOF\ncat ~/linux-lab/fstab-proposal.txt",
           explanation: {
             ar: "اقتراح مراجع باختبار ورجوع قبل لمس fstab حقيقي.",
             en: "Reviewed proposal with test and rollback before touching real fstab.",
@@ -347,7 +347,7 @@ export const linuxUnit3Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Sanad Academy — Linux demo: disks read-only\nlsblk -f | head -10\ndf -h / | tail -1\nswapon --show 2>/dev/null || echo 'no swap active'",
+    code: "# أكاديمية سند — عرض Linux: أقراص قراءة فقط\nlsblk -f | head -10\ndf -h / | tail -1\nswapon --show 2>/dev/null || echo 'no swap active'",
     quiz: [
       {
         questionAr:
@@ -501,7 +501,7 @@ export const linuxUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# rsync simulation then real lab sync\nmkdir -p ~/linux-lab/backup-src ~/linux-lab/backup-dst\necho important > ~/linux-lab/backup-src/data.txt\nrsync -av --dry-run ~/linux-lab/backup-src/ ~/linux-lab/backup-dst/\nrsync -av ~/linux-lab/backup-src/ ~/linux-lab/backup-dst/\nls -l ~/linux-lab/backup-dst/",
+            "# محاكاة rsync ثم مزامنة مختبر حقيقية\nmkdir -p ~/linux-lab/backup-src ~/linux-lab/backup-dst\necho important > ~/linux-lab/backup-src/data.txt\nrsync -av --dry-run ~/linux-lab/backup-src/ ~/linux-lab/backup-dst/\nrsync -av ~/linux-lab/backup-src/ ~/linux-lab/backup-dst/\nls -l ~/linux-lab/backup-dst/",
           explanation: {
             ar: "محاكاة تعرض ثم مزامنة حقيقية في مختبر.",
             en: "Simulation displays, then real sync in the lab.",
@@ -591,7 +591,7 @@ export const linuxUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            '# Dated tar archive + list + selective restore test\narchive=~/linux-lab/backup-$(date +%F).tar.gz\ntar -czf "$archive" -C ~/linux-lab backup-src\ntar -tzf "$archive"\nsha256sum "$archive"\nmkdir -p ~/linux-lab/restore-test\ntar -xzf "$archive" -C ~/linux-lab/restore-test\ncat ~/linux-lab/restore-test/backup-src/data.txt',
+            '# أرشيف tar مؤرخ + قائمة + اختبار استعادة انتقائية\narchive=~/linux-lab/backup-$(date +%F).tar.gz\ntar -czf "$archive" -C ~/linux-lab backup-src\ntar -tzf "$archive"\nsha256sum "$archive"\nmkdir -p ~/linux-lab/restore-test\ntar -xzf "$archive" -C ~/linux-lab/restore-test\ncat ~/linux-lab/restore-test/backup-src/data.txt',
           explanation: {
             ar: "أرشيف مسرود وبصمة واستعادة فعلية مقروءة.",
             en: "Archive listed, checksum, actual restore read back.",
@@ -628,7 +628,7 @@ export const linuxUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Retention preview (dry-run style: list, do not delete)\nfind ~/linux-lab -maxdepth 1 -name 'backup-*.tar.gz' -mtime +30 -print\necho 'retention preview only; deletion needs reviewed policy'\nls -lh ~/linux-lab/backup-*.tar.gz",
+            "# معاينة احتفاظ (بأسلوب تشغيل جاف: اسرد، لا تحذف)\nfind ~/linux-lab -maxdepth 1 -name 'backup-*.tar.gz' -mtime +30 -print\necho 'retention preview only; deletion needs reviewed policy'\nls -lh ~/linux-lab/backup-*.tar.gz",
           explanation: {
             ar: "معاينة احتفاظ بلا حذف؛ سياسة مراجعة قبل أتمتة حذف.",
             en: "Retention preview without deletion; reviewed policy before automating deletion.",
@@ -796,7 +796,7 @@ export const linuxUnit3Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Sanad Academy — Linux demo: backup and restore proof\nrsync -av --dry-run ~/linux-lab/backup-src/ ~/linux-lab/backup-dst/\ntar -tzf ~/linux-lab/backup-$(date +%F).tar.gz\ncat ~/linux-lab/restore-test/backup-src/data.txt",
+    code: "# أكاديمية سند — عرض Linux: إثبات نسخ احتياطي واستعادة\nrsync -av --dry-run ~/linux-lab/backup-src/ ~/linux-lab/backup-dst/\ntar -tzf ~/linux-lab/backup-$(date +%F).tar.gz\ncat ~/linux-lab/restore-test/backup-src/data.txt",
     quiz: [
       {
         questionAr: "نسخ ليلي على نفس قرص الخادم فقط. ما الحماية الناقصة؟",
@@ -947,7 +947,7 @@ export const linuxUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Read-only hardening audit\nss -tln | head -10\necho ---; apt list --upgradable 2>/dev/null | tail -n +2 | wc -l\ngetent group sudo 2>/dev/null || getent group wheel 2>/dev/null || echo 'no sudo/wheel group found'\nsystemctl list-units --failed --no-legend | head -3",
+            "# تدقيق تقوية قراءة فقط\nss -tln | head -10\necho ---; apt list --upgradable 2>/dev/null | tail -n +2 | wc -l\ngetent group sudo 2>/dev/null || getent group wheel 2>/dev/null || echo 'no sudo/wheel group found'\nsystemctl list-units --failed --no-legend | head -3",
           explanation: {
             ar: "مستمعون وتحديثات وامتياز وفشل في تدقيق واحد.",
             en: "Listeners, updates, privilege, failures in one audit.",
@@ -1041,7 +1041,7 @@ export const linuxUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Lab-scoped anomaly search\nfind ~/linux-lab -type f -perm -o+w -print\nfind ~/linux-lab -name '*.key' -o -name 'id_*' | head -5\nstat -c '%a %n' ~/linux-lab/secret.key ~/linux-lab/ssh/id_practice 2>/dev/null",
+            "# بحث شذوذ بنطاق مختبر\nfind ~/linux-lab -type f -perm -o+w -print\nfind ~/linux-lab -name '*.key' -o -name 'id_*' | head -5\nstat -c '%a %n' ~/linux-lab/secret.key ~/linux-lab/ssh/id_practice 2>/dev/null",
           explanation: {
             ar: "عالمية كتابة ومفاتيح وصلاحياتها في نطاق مختبر آمن.",
             en: "World-writable, keys, their permissions in safe lab scope.",
@@ -1078,7 +1078,7 @@ export const linuxUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Hardening checklist skeleton\ncat > ~/linux-lab/hardening-checklist.txt <<'EOF'\n[ ] Security updates applied; reboot if required\n[ ] Listeners justified; DB/admin not internet-exposed\n[ ] SSH keys only; root/password login disabled (tested)\n[ ] Firewall default deny; SSH allowed before enable\n[ ] Services least-privilege users + systemd sandboxing\n[ ] Logs monitored; failure alerts working\n[ ] Encrypted backup restore-tested (date: ____)\n[ ] Sudo members and authorized_keys reviewed\nEOF\ncat ~/linux-lab/hardening-checklist.txt",
+            "# هيكل قائمة تقوية\ncat > ~/linux-lab/hardening-checklist.txt <<'EOF'\n[ ] Security updates applied; reboot if required\n[ ] Listeners justified; DB/admin not internet-exposed\n[ ] SSH keys only; root/password login disabled (tested)\n[ ] Firewall default deny; SSH allowed before enable\n[ ] Services least-privilege users + systemd sandboxing\n[ ] Logs monitored; failure alerts working\n[ ] Encrypted backup restore-tested (date: ____)\n[ ] Sudo members and authorized_keys reviewed\nEOF\ncat ~/linux-lab/hardening-checklist.txt",
           explanation: {
             ar: "قائمة بأدلة ومواعيد لا شعارات أمنية.",
             en: "Checklist with evidence and dates, not security slogans.",
@@ -1245,7 +1245,7 @@ export const linuxUnit3Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Sanad Academy — Linux demo: hardening audit read-only\nss -tln | head -8\napt list --upgradable 2>/dev/null | tail -n +2 | wc -l\ngetent group sudo 2>/dev/null || echo 'no sudo group'",
+    code: "# أكاديمية سند — عرض Linux: تدقيق تقوية قراءة فقط\nss -tln | head -8\napt list --upgradable 2>/dev/null | tail -n +2 | wc -l\ngetent group sudo 2>/dev/null || echo 'no sudo group'",
     quiz: [
       {
         questionAr:
@@ -1398,7 +1398,7 @@ export const linuxUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Fault triage starter pack\nsystemctl list-units --failed --no-legend | head -5\ndf -h / | tail -1; free -h | head -2\nss -tln | head -8\njournalctl -p err --since '1 hour ago' -n 5 --no-pager 2>/dev/null | tail -5",
+            "# حزمة بدء فرز أعطال\nsystemctl list-units --failed --no-legend | head -5\ndf -h / | tail -1; free -h | head -2\nss -tln | head -8\njournalctl -p err --since '1 hour ago' -n 5 --no-pager 2>/dev/null | tail -5",
           explanation: {
             ar: "فاشلات وقرص وذاكرة ومستمعون وأخطاء ساعة في لقطة.",
             en: "Failures, disk, memory, listeners, last hour errors in one snapshot.",
@@ -1480,7 +1480,7 @@ export const linuxUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Permissions fault simulation in lab\nmkdir -p ~/linux-lab/fault && echo 'secret=config' > ~/linux-lab/fault/app.conf\nchmod 600 ~/linux-lab/fault/app.conf\nls -l ~/linux-lab/fault/app.conf\nnamei -l ~/linux-lab/fault/app.conf 2>/dev/null | head -8 || ls -ld ~/linux-lab ~/linux-lab/fault",
+            "# محاكاة عطل أذونات في مختبر\nmkdir -p ~/linux-lab/fault && echo 'secret=config' > ~/linux-lab/fault/app.conf\nchmod 600 ~/linux-lab/fault/app.conf\nls -l ~/linux-lab/fault/app.conf\nnamei -l ~/linux-lab/fault/app.conf 2>/dev/null | head -8 || ls -ld ~/linux-lab ~/linux-lab/fault",
           explanation: {
             ar: "صلاحيات ملف وحلقات مسار تكشفان سبب رفض.",
             en: "File permissions and path links reveal refusal cause.",
@@ -1517,7 +1517,7 @@ export const linuxUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Incident report skeleton\ncat > ~/linux-lab/incident-template.txt <<'EOF'\nIncident: ____  Start: ____  Detected: ____\nSymptom (measurable): ____  Impact: ____\nWhat changed: ____\nRoot cause (evidence): ____\nFix: ____  Verified by: ____\nPrevention (system change, owner, date): ____\nEOF\ncat ~/linux-lab/incident-template.txt",
+            "# هيكل تقرير حادث\ncat > ~/linux-lab/incident-template.txt <<'EOF'\nIncident: ____  Start: ____  Detected: ____\nSymptom (measurable): ____  Impact: ____\nWhat changed: ____\nRoot cause (evidence): ____\nFix: ____  Verified by: ____\nPrevention (system change, owner, date): ____\nEOF\ncat ~/linux-lab/incident-template.txt",
           explanation: {
             ar: "قالب حادث بوقاية نظامية ومالك وموعد.",
             en: "Incident template with systemic prevention, owner, date.",
@@ -1684,7 +1684,7 @@ export const linuxUnit3Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Sanad Academy — Linux demo: triage snapshot\nsystemctl list-units --failed --no-legend | head -3\ndf -h / | tail -1; free -h | head -2\nss -tln | head -6",
+    code: "# أكاديمية سند — عرض Linux: لقطة فرز\nsystemctl list-units --failed --no-legend | head -3\ndf -h / | tail -1; free -h | head -2\nss -tln | head -6",
     quiz: [
       {
         questionAr: "موقع يعيد 502 وnginx يعمل. طبقة العطل الأرجح وفحصك؟",

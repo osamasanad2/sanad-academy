@@ -66,7 +66,7 @@ export const linuxUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Permissions lab in the safe folder\ncd ~/linux-lab\nmkdir -p team && touch team/report.txt secret.key\nchmod 750 team; chmod 644 team/report.txt; chmod 600 secret.key\nstat -c '%a %A %n' team team/report.txt secret.key\numask",
+            "# مختبر أذونات في مجلد آمن\ncd ~/linux-lab\nmkdir -p team && touch team/report.txt secret.key\nchmod 750 team; chmod 644 team/report.txt; chmod 600 secret.key\nstat -c '%a %A %n' team team/report.txt secret.key\numask",
           explanation: {
             ar: "750 و644 و600 بأعينك، وumask نظامك.",
             en: "750, 644, 600 before your eyes, and your umask.",
@@ -144,7 +144,7 @@ export const linuxUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Identity and ownership\nid\nwhoami; groups\ngrep -E '^(root|www-data|postgres):' /etc/passwd || true\nls -l ~/linux-lab/secret.key",
+            "# هوية وملكية\nid\nwhoami; groups\ngrep -E '^(root|www-data|postgres):' /etc/passwd || true\nls -l ~/linux-lab/secret.key",
           explanation: {
             ar: "هويتك ومجموعاتك وحسابات خدمات بلا دخول بشري.",
             en: "Your identity, groups, and service accounts without human login.",
@@ -179,7 +179,7 @@ export const linuxUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# sudo awareness (read-only checks)\nsudo -l 2>/dev/null | head -5 || echo 'no sudo listing available'\nid -nG | tr ' ' '\\n' | grep -E '^(sudo|wheel)$' || echo 'not in sudo/wheel group'\nls -ld /tmp   # note the sticky bit t at the end",
+            "# وعي sudo (فحوص قراءة فقط)\nsudo -l 2>/dev/null | head -5 || echo 'no sudo listing available'\nid -nG | tr ' ' '\\n' | grep -E '^(sudo|wheel)$' || echo 'not in sudo/wheel group'\nls -ld /tmp   # note the sticky bit t at the end",
           explanation: {
             ar: "اعرف امتيازك قبل استخدامه؛ t في /tmp بت اللزوجة.",
             en: "Know your privilege before using it; t on /tmp is the sticky bit.",
@@ -292,7 +292,7 @@ export const linuxUnit1Part2Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "# Diagnosis (simulate with a practice file)\ntouch ~/linux-lab/app.conf && chmod 600 ~/linux-lab/app.conf\nls -l ~/linux-lab/app.conf\n# Fix pattern on a real server (needs sudo):\n# sudo chown root:www-data /etc/app/app.conf\n# sudo chmod 640 /etc/app/app.conf",
+          code: "# تشخيص (حاكِ بملف تدريب)\ntouch ~/linux-lab/app.conf && chmod 600 ~/linux-lab/app.conf\nls -l ~/linux-lab/app.conf\n# نمط إصلاح على خادم حقيقي (يحتاج sudo):\n# sudo chown root:www-data /etc/app/app.conf\n# sudo chmod 640 /etc/app/app.conf",
           explanation: {
             ar: "مجموعة الخدمة تقرأ 640 دون كشف للآخرين أو امتياز root للخدمة.",
             en: "Service group reads at 640 without exposing to others or root-privileging the service.",
@@ -352,7 +352,7 @@ export const linuxUnit1Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Sanad Academy — Linux demo: permissions\nchmod 750 ~/linux-lab/team\nchmod 600 ~/linux-lab/secret.key\nstat -c '%a %A %n' ~/linux-lab/team ~/linux-lab/secret.key\nid",
+    code: "# أكاديمية سند — عرض Linux: أذونات\nchmod 750 ~/linux-lab/team\nchmod 600 ~/linux-lab/secret.key\nstat -c '%a %A %n' ~/linux-lab/team ~/linux-lab/secret.key\nid",
     quiz: [
       {
         questionAr: "مفتاح SSH خاص صلاحيته 644 ويرفضه ssh. الإصلاح؟",
@@ -505,7 +505,7 @@ export const linuxUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            '# Process snapshot, sorted\nps -o pid,ppid,stat,%cpu,%mem,comm --sort=-%mem | head -8\necho "cores: $(nproc)"\ncat /proc/loadavg\nps -p $$ -o pid,ppid,stat,comm   # your own shell',
+            '# لقطة عمليات، مرتبة\nps -o pid,ppid,stat,%cpu,%mem,comm --sort=-%mem | head -8\necho "cores: $(nproc)"\ncat /proc/loadavg\nps -p $$ -o pid,ppid,stat,comm   # your own shell',
           explanation: {
             ar: "أكبر مستهلكي الذاكرة وحمل النظام مقابل الأنوية.",
             en: "Top memory consumers and system load versus cores.",
@@ -580,7 +580,7 @@ export const linuxUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            '# Polite termination practice (our own process only)\nsleep 300 &\nPID=$!\necho "started $PID"\nps -p $PID -o pid,stat,comm\nkill -TERM $PID\nsleep 1\nps -p $PID >/dev/null && echo still-alive || echo terminated-cleanly',
+            '# تدريب إنهاء مهذب (عمليتنا فقط)\nsleep 300 &\nPID=$!\necho "started $PID"\nps -p $PID -o pid,stat,comm\nkill -TERM $PID\nsleep 1\nps -p $PID >/dev/null && echo still-alive || echo terminated-cleanly',
           explanation: {
             ar: "TERM أولًا وتحقق؛ لا KILL بلا حاجة.",
             en: "TERM first and verify; no KILL without need.",
@@ -617,7 +617,7 @@ export const linuxUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Jobs in action\nsleep 120 &\nsleep 180 &\njobs -l\nkill %1 %2 2>/dev/null; sleep 1; jobs",
+            "# مهام في عمل\nsleep 120 &\nsleep 180 &\njobs -l\nkill %1 %2 2>/dev/null; sleep 1; jobs",
           explanation: {
             ar: "وظيفتان خلفيتان بأرقامهما ثم إنهاء مهذب.",
             en: "Two background jobs with their numbers, then polite end.",
@@ -785,7 +785,7 @@ export const linuxUnit1Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Sanad Academy — Linux demo: processes\nps -o pid,ppid,stat,%cpu,%mem,comm --sort=-%mem | head -6\necho "cores $(nproc)"; cat /proc/loadavg',
+    code: '# أكاديمية سند — عرض Linux: عمليات\nps -o pid,ppid,stat,%cpu,%mem,comm --sort=-%mem | head -6\necho "cores $(nproc)"; cat /proc/loadavg',
     quiz: [
       {
         questionAr:
@@ -937,7 +937,7 @@ export const linuxUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Shell environment, safely\ncp -a ~/.bashrc ~/.bashrc.bak-$(date +%F) 2>/dev/null; echo backed-up\nmkdir -p ~/bin && chmod 700 ~/bin\nalias ll='ls -lah'\nalias rm='rm -i'\nexport EDITOR=nano\necho \"PATH=$PATH\" | tr ':' '\\n' | head -5",
+            "# بيئة صدفة، بأمان\ncp -a ~/.bashrc ~/.bashrc.bak-$(date +%F) 2>/dev/null; echo backed-up\nmkdir -p ~/bin && chmod 700 ~/bin\nalias ll='ls -lah'\nalias rm='rm -i'\nexport EDITOR=nano\necho \"PATH=$PATH\" | tr ':' '\\n' | head -5",
           explanation: {
             ar: "نسخة احتياطية أولًا، وaliases حماية واختصار.",
             en: "Backup first; aliases for protection and shortening.",
@@ -1023,7 +1023,7 @@ export const linuxUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            '# Write and run the health check\ncat > ~/bin/health.sh <<\'EOF\'\n#!/usr/bin/env bash\necho "== Identity =="; grep PRETTY_NAME /etc/os-release; uname -srm; uptime -p\necho "== Disk =="; df -h / | tail -1\necho "== Memory =="; free -h | head -2\necho "== Load =="; cat /proc/loadavg; echo "cores $(nproc)"\necho "== Top memory =="; ps -o pid,%mem,comm --sort=-%mem | head -4\nEOF\nchmod 700 ~/bin/health.sh\n~/bin/health.sh',
+            '# اكتب وشغّل فحص صحة\ncat > ~/bin/health.sh <<\'EOF\'\n#!/usr/bin/env bash\necho "== Identity =="; grep PRETTY_NAME /etc/os-release; uname -srm; uptime -p\necho "== Disk =="; df -h / | tail -1\necho "== Memory =="; free -h | head -2\necho "== Load =="; cat /proc/loadavg; echo "cores $(nproc)"\necho "== Top memory =="; ps -o pid,%mem,comm --sort=-%mem | head -4\nEOF\nchmod 700 ~/bin/health.sh\n~/bin/health.sh',
           explanation: {
             ar: "تقرير صحة كامل في أمر واحد قابل لإعادة الاستخدام.",
             en: "A full health report in one reusable command.",
@@ -1058,7 +1058,7 @@ export const linuxUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Workstation document skeleton\ncat > ~/WORKSTATION.md <<'EOF'\n# My Linux Workstation\n- Distro/kernel: (from health.sh output)\n- Structure: ~/linux-lab (700), ~/bin (700), team dirs (750)\n- Aliases: ll, rm -i (why: safety)\n- Tools: git, curl, tmux (install commands listed)\n- Rebuild: install distro -> restore dotfiles -> mkdir structure\n  -> chmod per table -> run health.sh -> compare report\nEOF\nwc -l ~/WORKSTATION.md && head -3 ~/WORKSTATION.md",
+            "# هيكل مستند محطة عمل\ncat > ~/WORKSTATION.md <<'EOF'\n# محطة عمل Linux الخاصة بي\n- Distro/kernel: (from health.sh output)\n- Structure: ~/linux-lab (700), ~/bin (700), team dirs (750)\n- Aliases: ll, rm -i (why: safety)\n- Tools: git, curl, tmux (install commands listed)\n- Rebuild: install distro -> restore dotfiles -> mkdir structure\n  -> chmod per table -> run health.sh -> compare report\nEOF\nwc -l ~/WORKSTATION.md && head -3 ~/WORKSTATION.md",
           explanation: {
             ar: "وثيقة قصيرة صادقة خير من موسوعة لا تُحدّث.",
             en: "A short honest document beats an encyclopedia never updated.",
@@ -1228,7 +1228,7 @@ export const linuxUnit1Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Sanad Academy — Linux demo: workstation\n~/bin/health.sh\nstat -c '%a %n' ~/bin ~/linux-lab\nalias ll 2>/dev/null || echo 'define ll in .bashrc'",
+    code: "# أكاديمية سند — عرض Linux: محطة عمل\n~/bin/health.sh\nstat -c '%a %n' ~/bin ~/linux-lab\nalias ll 2>/dev/null || echo 'define ll in .bashrc'",
     quiz: [
       {
         questionAr: "عدّلت .bashrc وتريد اختبارًا آمنًا. الطريقة؟",

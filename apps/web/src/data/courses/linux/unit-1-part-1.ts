@@ -67,7 +67,7 @@ export const linuxUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Who am I? Works on almost every Linux\ncat /etc/os-release     # distribution name and version\nuname -srm              # kernel name, release, architecture\nuptime                  # how long running + load average\nhostnamectl             # hostname, OS, kernel (systemd systems)",
+            "# من أنا؟ يعمل على كل Linux تقريبًا\ncat /etc/os-release     # اسم توزيعة ونسختها\nuname -srm              # اسم نواة وإصدارها ومعمارية\nuptime                  # منذ متى يعمل + متوسط حمل\nhostnamectl             # hostname, OS, kernel (systemd systems)",
           explanation: {
             ar: "أربعة أوامر ترسم هوية النظام قبل أي تشخيص.",
             en: "Four commands draw the system's identity before any diagnosis.",
@@ -165,7 +165,7 @@ export const linuxUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Which family am I on? Check the package manager\ncommand -v apt dnf pacman apk\n# Debian/Ubuntu -> apt | RHEL/Fedora -> dnf\n# Arch -> pacman | Alpine -> apk\nlsb_release -a 2>/dev/null || cat /etc/os-release",
+            "# أي عائلة أنا عليها؟ افحص مدير حزم\ncommand -v apt dnf pacman apk\n# Debian/Ubuntu -> apt | RHEL/Fedora -> dnf\n# Arch -> pacman | Alpine -> apk\nlsb_release -a 2>/dev/null || cat /etc/os-release",
           explanation: {
             ar: "مدير الحزم بصمة العائلة الأسرع.",
             en: "The package manager is the family's fastest fingerprint.",
@@ -202,7 +202,7 @@ export const linuxUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            '# Your shell and where commands live\necho "$SHELL"            # your login shell, usually /bin/bash\nbash --version | head -1\ntype ls cd echo          # builtin, alias, or external program?\nwhich python3 git curl   # where do programs live on disk?',
+            '# صدفتك وأين تعيش أوامر\necho "$SHELL"            # صدفة دخولك، عادة /bin/bash\nbash --version | head -1\ntype ls cd echo          # مدمج أم مستعار أم برنامج خارجي؟\nwhich python3 git curl   # where do programs live on disk?',
           explanation: {
             ar: "type يفرّق بين أمر داخلي في الصدفة وبرنامج خارجي على القرص.",
             en: "type distinguishes a shell builtin from an external program on disk.",
@@ -316,7 +316,7 @@ export const linuxUnit1Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "# Decision record (write it, do not just think it)\ncat > decision.txt <<'EOF'\nChoice: Ubuntu Server LTS (current)\nWhy: 5+ years security updates; team knows apt;\n     nginx/PostgreSQL packages current and documented.\nRejected: Arch (rolling, maintenance burden on prod),\n          Kali (lab tooling, not a server base).\nEOF\ncat decision.txt",
+          code: "# سجل قرار (اكتبه، لا تفكر به فقط)\ncat > decision.txt <<'EOF'\nChoice: Ubuntu Server LTS (current)\nWhy: 5+ years security updates; team knows apt;\n     nginx/PostgreSQL packages current and documented.\nRejected: Arch (rolling, maintenance burden on prod),\n          Kali (lab tooling, not a server base).\nEOF\ncat decision.txt",
           explanation: {
             ar: "قرار مكتوب بمعايير ورفض مبرر هو عمل مهندس؛ «أحبها» ليست مبررًا.",
             en: "A written decision with criteria and justified rejection is engineering; 'I like it' is not a justification.",
@@ -376,7 +376,7 @@ export const linuxUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Sanad Academy — Linux demo: identity card\ncat /etc/os-release | head -3\nuname -srm\nuptime\necho "shell=$SHELL"\ncommand -v apt dnf pacman apk',
+    code: '# أكاديمية سند — عرض Linux: بطاقة هوية\ncat /etc/os-release | head -3\nuname -srm\nuptime\necho "shell=$SHELL"\ncommand -v apt dnf pacman apk',
     quiz: [
       {
         questionAr:
@@ -531,7 +531,7 @@ export const linuxUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Map the tree: top level with roles\nls -la /\nls /etc | head        # configuration files\nls /var/log | head    # logs live here\nls -ld /home/* /root /tmp /opt 2>/dev/null",
+            "# ارسم شجرة: مستوى أعلى بأدوار\nls -la /\nls /etc | head        # ملفات إعدادات\nls /var/log | head    # سجلات تعيش هنا\nls -ld /home/* /root /tmp /opt 2>/dev/null",
           explanation: {
             ar: "ls الجذر خريطة؛ كل مجلد مسؤولية مختلفة.",
             en: "Listing root is a map; each directory a different responsibility.",
@@ -597,7 +597,7 @@ export const linuxUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Ask the kernel directly\ngrep -m1 'model name' /proc/cpuinfo\ngrep -E 'MemTotal|MemAvailable' /proc/meminfo\ncat /proc/loadavg        # load averages 1/5/15 min\nls -l /dev/null /dev/zero\n echo noise > /dev/null && echo swallowed-ok",
+            "# اسأل نواة مباشرة\ngrep -m1 'model name' /proc/cpuinfo\ngrep -E 'MemTotal|MemAvailable' /proc/meminfo\ncat /proc/loadavg        # متوسطات حمل 1/5/15 دقيقة\nls -l /dev/null /dev/zero\n echo noise > /dev/null && echo swallowed-ok",
           explanation: {
             ar: "free وtop يقرآن هذه الملفات نفسها.",
             en: "free and top read these same files.",
@@ -634,7 +634,7 @@ export const linuxUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Paths in practice\npwd; whoami; echo ~\nls -ld . .. ~ /etc\nreadlink -f /bin      # where does the link really point?\nrealpath ~/..         # canonical absolute path",
+            "# مسارات عمليًا\npwd; whoami; echo ~\nls -ld . .. ~ /etc\nreadlink -f /bin      # أين يشير رابط حقًا؟\nrealpath ~/..         # canonical absolute path",
           explanation: {
             ar: "realpath يحسم أي مسار ملتبس إلى مطلق نظيف.",
             en: "realpath resolves any confusing path to a clean absolute one.",
@@ -798,7 +798,7 @@ export const linuxUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Sanad Academy — Linux demo: tree map\nls /\nls -ld /etc /var/log /home /usr/bin /tmp\ngrep -E 'MemTotal|MemAvailable' /proc/meminfo\nreadlink -f /bin",
+    code: "# أكاديمية سند — عرض Linux: خريطة شجرة\nls /\nls -ld /etc /var/log /home /usr/bin /tmp\ngrep -E 'MemTotal|MemAvailable' /proc/meminfo\nreadlink -f /bin",
     quiz: [
       {
         questionAr: "أين تبحث أولًا عن إعداد خدمة nginx وسجل أخطائها؟",
@@ -944,14 +944,14 @@ export const linuxUnit1Part1Lessons: CourseLesson[] = [
             "رتّب وصفِّ: ls -lt الأحدث أولًا لتعرف ما تغير، وls -S الأكبر أولًا عند ضيق القرص. هذه الأعلام الصغيرة توفر دقائق كل يوم وتكشف الشذوذ بسرعة.",
           ],
           en: [
-            "ls -lah shows long, hidden, human sizes; columns: permissions, owner, group, size, date, name. Hidden files start with dot .bashrc, .config—not secret, just settings not cluttering listing. cd - returns to previous directory, cd alone home, cd .. parent.",
+            "ls -lah shows طويل، مخفي، أحجام بشرية; columns: permissions, owner, group, size, date, name. Hidden files start with dot .bashrc, .config—not secret, just settings not cluttering listing. cd - returns to previous directory, cd alone home, cd .. parent.",
             "Sort and filter: ls -lt newest first to see what changed, ls -S largest first when disk is tight. These small flags save minutes daily and expose anomalies fast.",
           ],
         },
         code: {
           language: "bash",
           snippet:
-            "# Safe practice area + navigation\nmkdir -p ~/linux-lab/{src,docs,logs}\ncd ~/linux-lab && pwd\ntouch src/main.py docs/readme.md logs/app.log\nls -R .            # recursive tree\nls -lah src/       # long, hidden, human sizes",
+            "# منطقة تدريب آمنة + تنقل\nmkdir -p ~/linux-lab/{src,docs,logs}\ncd ~/linux-lab && pwd\ntouch src/main.py docs/readme.md logs/app.log\nls -R .            # شجرة عودية\nls -lah src/       # long, hidden, human sizes",
           explanation: {
             ar: "مجلد تدريب واحد يجعل كل التجارب آمنة وقابلة للحذف.",
             en: "One practice folder makes every experiment safe and deletable.",
@@ -1020,7 +1020,7 @@ export const linuxUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# File operations, narrated with -v\ncd ~/linux-lab\ncp -v docs/readme.md docs/readme.bak\nmv -v logs/app.log logs/app-2026.log\nls logs/\n# Preview before any glob delete:\nls docs/*.bak\nrm -v docs/*.bak",
+            "# عمليات ملف، مروية بـ-v\ncd ~/linux-lab\ncp -v docs/readme.md docs/readme.bak\nmv -v logs/app.log logs/app-2026.log\nls logs/\n# معاينة قبل أي حذف glob:\nls docs/*.bak\nrm -v docs/*.bak",
           explanation: {
             ar: "-v يجعل كل عملية معلنة وقابلة للمراجعة.",
             en: "-v makes every operation announced and reviewable.",
@@ -1055,7 +1055,7 @@ export const linuxUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Read like an engineer\nprintf 'start\\nwarn disk 80%%\\nerror db down\\nok\\n' > ~/linux-lab/logs/app.log\ntail -n 2 ~/linux-lab/logs/app.log\nwc -l ~/linux-lab/logs/app.log\nfile ~/linux-lab/logs/app.log\nls --help | head -5",
+            "# اقرأ كمهندس\nprintf 'start\\nwarn disk 80%%\\nerror db down\\nok\\n' > ~/linux-lab/logs/app.log\ntail -n 2 ~/linux-lab/logs/app.log\nwc -l ~/linux-lab/logs/app.log\nfile ~/linux-lab/logs/app.log\nls --help | head -5",
           explanation: {
             ar: "آخر سطرين وعدد الأسطر ونوع الملف في ثوانٍ.",
             en: "Last two lines, line count, file type in seconds.",
@@ -1220,7 +1220,7 @@ export const linuxUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Sanad Academy — Linux demo: essential commands\nmkdir -p ~/linux-lab/{src,docs,logs}\ncd ~/linux-lab && pwd && ls -R .\necho "exit=$?"',
+    code: '# أكاديمية سند — عرض Linux: أوامر أساسية\nmkdir -p ~/linux-lab/{src,docs,logs}\ncd ~/linux-lab && pwd && ls -R .\necho "exit=$?"',
     quiz: [
       {
         questionAr: "تريد حذف كل .bak في مجلد. الخطوة المهنية الأولى؟",
@@ -1372,7 +1372,7 @@ export const linuxUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Channels and redirection\ncd ~/linux-lab\nprintf 'alpha\\nbeta\\nalpha beta\\n' > logs/app.log\ngrep -c alpha logs/app.log          # count matching lines\nls logs/ missing-dir > out.txt 2> err.txt; echo \"exit=$?\"\ncat out.txt; echo ---; cat err.txt",
+            "# قنوات وإعادة توجيه\ncd ~/linux-lab\nprintf 'alpha\\nbeta\\nalpha beta\\n' > logs/app.log\ngrep -c alpha logs/app.log          # عدّ أسطر مطابقة\nls logs/ missing-dir > out.txt 2> err.txt; echo \"exit=$?\"\ncat out.txt; echo ---; cat err.txt",
           explanation: {
             ar: "المخرج والأخطاء ملفان منفصلان ورمز خروج غير صفر.",
             en: "Output and errors are separate files; exit code non-zero.",
@@ -1444,7 +1444,7 @@ export const linuxUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Generate a tiny access log and interrogate it\ncat > logs/access.log <<'EOF'\n10.0.0.5 GET /home 200\n10.0.0.7 GET /login 200\n10.0.0.5 GET /home 200\n10.0.0.9 GET /admin 404\n10.0.0.5 GET /api 500\n10.0.0.7 GET /home 200\nEOF\necho 'Top IPs:'; awk '{print $1}' logs/access.log | sort | uniq -c | sort -nr\necho 'Statuses:'; awk '{print $4}' logs/access.log | sort | uniq -c\necho 'Errors:'; grep -E ' (404|500)$' logs/access.log",
+            "# ولّد سجل وصول صغيرًا واستجوبه\ncat > logs/access.log <<'EOF'\n10.0.0.5 GET /home 200\n10.0.0.7 GET /login 200\n10.0.0.5 GET /home 200\n10.0.0.9 GET /admin 404\n10.0.0.5 GET /api 500\n10.0.0.7 GET /home 200\nEOF\necho 'Top IPs:'; awk '{print $1}' logs/access.log | sort | uniq -c | sort -nr\necho 'Statuses:'; awk '{print $4}' logs/access.log | sort | uniq -c\necho 'Errors:'; grep -E ' (404|500)$' logs/access.log",
           explanation: {
             ar: "ثلاثة أسئلة إنتاجية، ثلاثة خطوط قصيرة.",
             en: "Three production questions, three short pipelines.",
@@ -1482,7 +1482,7 @@ export const linuxUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# awk arithmetic + sed stream edit\nprintf 'name,score\\nsara,90\\nomar,75\\n' > scores.csv\nawk -F, 'NR>1{sum+=$2} END{print \"average\", sum/(NR-1)}' scores.csv\nsed 's/beta/BETA/' logs/app.log\n# Original untouched until -i:\ngrep -c BETA logs/app.log || echo 'original unchanged'",
+            "# حساب awk + تحرير تدفق sed\nprintf 'name,score\\nsara,90\\nomar,75\\n' > scores.csv\nawk -F, 'NR>1{sum+=$2} END{print \"average\", sum/(NR-1)}' scores.csv\nsed 's/beta/BETA/' logs/app.log\n# أصل بلا لمس حتى -i:\ngrep -c BETA logs/app.log || echo 'original unchanged'",
           explanation: {
             ar: "متوسط 82.5 محسوب، واستبدال معروض لا مطبق.",
             en: "Average 82.5 computed; substitution displayed, not applied.",
@@ -1644,7 +1644,7 @@ export const linuxUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Sanad Academy — Linux demo: pipes\nprintf 'a\\nb\\na\\n' | sort | uniq -c | sort -nr\ngrep -c alpha ~/linux-lab/logs/app.log\nawk -F, 'NR>1{sum+=$2} END{print sum/(NR-1)}' ~/linux-lab/scores.csv",
+    code: "# أكاديمية سند — عرض Linux: أنابيب\nprintf 'a\\nb\\na\\n' | sort | uniq -c | sort -nr\ngrep -c alpha ~/linux-lab/logs/app.log\nawk -F, 'NR>1{sum+=$2} END{print sum/(NR-1)}' ~/linux-lab/scores.csv",
     quiz: [
       {
         questionAr: "تريد أكثر عناوين IP طلبًا من سجل وصول. الخط الصحيح؟",
