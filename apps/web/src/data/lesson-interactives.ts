@@ -11,6 +11,7 @@ import {
 } from "@/data/lesson-interactives-web1";
 import { firstLessonInteractives } from "@/data/lesson-interactives-first-lessons";
 import { legacyLessonInteractives } from "@/data/lesson-interactives-legacy";
+import { ethicalSecurityLabsInteractives } from "@/data/lesson-interactives-ethical";
 
 /**
  * Interactive lesson visuals registry.
@@ -4291,6 +4292,7 @@ export function getLessonInteractive(
   return (
     lessonInteractives[key] ??
     firstLessonInteractives[key] ??
+    ethicalSecurityLabsInteractives[key] ??
     legacyLessonInteractives[key]
   );
 }

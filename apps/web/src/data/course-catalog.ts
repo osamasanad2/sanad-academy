@@ -88,6 +88,10 @@ import { sqlUnit3Lessons } from "@/data/courses/sql/unit-3-design-operations";
 import { webSecurityUnit1Lessons } from "@/data/courses/web-security/unit-1-foundations-injection";
 import { webSecurityUnit2Lessons } from "@/data/courses/web-security/unit-2-identity-browser-server";
 import { webSecurityUnit3Lessons } from "@/data/courses/web-security/unit-3-secure-sdlc-capstone";
+import { ethicalUnit1Lessons } from "@/data/courses/ethical-security-labs/unit-1-ethics-lab-foundations";
+import { ethicalUnit2Lessons } from "@/data/courses/ethical-security-labs/unit-2-hands-on-lab-skills";
+import { ethicalUnit3Lessons } from "@/data/courses/ethical-security-labs/unit-3-hardening-reporting-capstone";
+import { ethicalUnit4Lessons } from "@/data/courses/ethical-security-labs/unit-4-kali-social-engineering";
 import { csFoundationsUnit1Lessons } from "@/data/courses/computer-science-foundations/unit-1-data-logic";
 import { csFoundationsUnit2Lessons } from "@/data/courses/computer-science-foundations/unit-2-machine-software";
 import { csFoundationsUnit3Lessons } from "@/data/courses/computer-science-foundations/unit-3-theory-society-capstone";
@@ -1146,6 +1150,48 @@ export const courseCatalog: Course[] = [
       ...csFoundationsUnit1Lessons,
       ...csFoundationsUnit2Lessons,
       ...csFoundationsUnit3Lessons,
+    ],
+  },
+  {
+    slug: "ethical-security-labs",
+    code: "Labs",
+    playgroundMode: "readonly",
+    languageLabel: "Ethical Security Labs / Linux & Python",
+    titleAr:
+      "مختبرات الأمن الأخلاقي (Ethical Security Labs): من التفويض والعزل إلى تقييم مصرح وتحصين موثق",
+    titleEn:
+      "Ethical Security Labs: From Authorization and Isolation to an Authorized Assessment and Documented Hardening",
+    descriptionAr:
+      "مسار عملي متخصص في مختبرات الأمن الأخلاقي، دفاعي مصرح بالكامل: أخلاقيات وتفويض وقواعد اشتباك ونطاق مكتوب، معمارية مختبر معزول بشبكة مضيف فقط ولقطات واختبار عزل، أهداف تدريبية ضعيفة عمدًا تعمل محليًا، منهجية اختبار وتوثيق أدلة، محطة أدوات موثوقة المصدر، مراقبة حركة ووكيل اعتراض على هدفك المحلي، ثم جرد شبكة وخدمات، مختبر ويب للمصادقة والتحكم بالوصول بحسابَي اختبار، تحقق مدخلات بعلامات آمنة ضد الحقن وXSS، كلمات مرور وتجزئة ومصادقة متعددة، سجلات وكشف بعين زرقاء، فحص ثغرات وفرز بسياق محلي، وصولًا إلى تحصين بمعايير مرجعية وأقل امتياز، محاكاة توعية أخلاقية بلا إحراج ولا جمع أسرار، سلامة مختبر سحابي في حسابك الخاص، تقارير وإصلاح وإعادة اختبار، مكافآت ثغرات وإفصاح مسؤول، ومشروع ختامي تقييم مختبر مصرح وتحصينه بروبرك 100 نقطة، ببوابات وحدات 60% وشهادة. ووحدة عملية موسعة في Kali Linux: تثبيت معزول موثق البصمة، استطلاع Recon وOSINT بحدود مصرحة، Nmap وWireshark وMetasploit وأدوات ويب وكلمات مرور ضد أهداف مختبرك فقط، وهندسة اجتماعية بأنواعها ومحاكاة أخلاقية وتمارين طاولة بلا خداع حقيقي ولا جمع أسرار. كل نشاط عملي على أنظمة تملكها أو أُذن لك صراحة باختبارها فقط.",
+    descriptionEn:
+      "A specialized hands-on ethical security labs track, fully defensive and authorized: ethics, authorization, rules of engagement, and written scope; isolated lab architecture with host-only networking, snapshots, and isolation testing; deliberately weak training targets running locally; testing methodology and evidence documentation; a trustworthy-source tooling workstation; traffic observation and an intercepting proxy against your local target; then network and service inventory, a web lab for authentication and access control with two test accounts, input validation with safe markers against injection and XSS, passwords, hashing, and multi-factor authentication, logs and blue-team detection, vulnerability scanning and local-context triage, through benchmark hardening and least privilege, ethical awareness simulation without embarrassment or secret collection, cloud lab safety in your own account, reporting, remediation, and retesting, bug bounty and responsible disclosure, and a capstone authorized lab assessment and hardening with a 100-point rubric, with 60% unit gates and a certificate. Plus an expanded practical Kali Linux unit: isolated checksum-verified installation, authorized Recon and OSINT, Nmap, Wireshark, Metasploit, and web and password tools against your lab targets only, and social engineering types with ethical simulation and tabletop exercises without real deception or secret collection. Every hands-on activity targets only systems you own or are explicitly permitted to test.",
+    levelAr: "متوسط إلى متقدم",
+    levelEn: "Intermediate to advanced",
+    roadmapAr: [
+      "أخلاقيات وتفويض ونطاق ومعمارية مختبر معزول وأهداف محلية",
+      "منهجية وأدلة وأدوات موثوقة ومراقبة حركة ووكيل اعتراض",
+      "جرد شبكة وخدمات ومختبر ويب مصادقة وتفويض بحسابين",
+      "مدخلات بعلامات آمنة وكلمات مرور وسجلات وكشف أزرق",
+      "فحص ثغرات وفرز وتحصين بمعايير وأقل امتياز وقياس",
+      "Kali عمليًا: تثبيت واستطلاع وNmap وWireshark وMetasploit وأدوات ويب وكلمات مرور وهندسة اجتماعية أخلاقية",
+      "توعية أخلاقية وسلامة سحابة وتقارير وإفصاح مسؤول",
+      "مشروع ختامي تقييم مصرح وتحصين بروبرك 100 نقطة وشهادة",
+    ],
+    roadmapEn: [
+      "Ethics, authorization, scope, isolated lab architecture, local targets",
+      "Methodology, evidence, trustworthy tools, traffic and proxy observation",
+      "Network and service inventory, web auth and authorization lab with two accounts",
+      "Safe-marker inputs, passwords, logs, and blue-team detection",
+      "Vulnerability scanning, triage, benchmark hardening, least privilege, measurement",
+      "Kali in practice: installation, reconnaissance, Nmap, Wireshark, Metasploit, web and password tools, ethical social engineering",
+      "Ethical awareness, cloud safety, reporting, responsible disclosure",
+      "Capstone authorized assessment and hardening, 100-point rubric, certificate",
+    ],
+    lessons: [
+      ...ethicalUnit1Lessons,
+      ...ethicalUnit2Lessons,
+      ...ethicalUnit4Lessons,
+      ...ethicalUnit3Lessons,
     ],
   },
 ];

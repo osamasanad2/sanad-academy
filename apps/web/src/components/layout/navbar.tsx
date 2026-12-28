@@ -191,6 +191,11 @@ export function Navbar() {
       label: "Computer Science",
       description: t("computerScienceCourseDescription"),
     },
+    {
+      href: "/courses/ethical-security-labs",
+      label: "Ethical Labs",
+      description: t("ethicalLabsCourseDescription"),
+    },
   ];
 
   // Hash targets match domain slugs in data/course-catalog-map.ts.
