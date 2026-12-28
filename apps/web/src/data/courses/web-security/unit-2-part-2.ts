@@ -69,7 +69,7 @@ export const webSecurityUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "# SSRF destination validation sketch (use a vetted safe-fetch library)\nimport ipaddress, socket\nfrom urllib.parse import urlparse\ndef validate_url(url):\n    p = urlparse(url)\n    if p.scheme not in ('https', 'http'): raise ValueError('scheme')\n    if p.username or p.password: raise ValueError('embedded credentials')\n    infos = socket.getaddrinfo(p.hostname, p.port or 443)\n    for info in infos:\n        ip = ipaddress.ip_address(info[4][0])\n        if ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved:\n            raise ValueError('forbidden destination')\n    return p  # then fetch with redirect re-checks, timeout, size cap",
+            "# رسم تحقق وجهة SSRF (استخدم مكتبة جلب آمن مدققة)\nimport ipaddress, socket\nfrom urllib.parse import urlparse\ndef validate_url(url):\n    p = urlparse(url)\n    if p.scheme not in ('https', 'http'): raise ValueError('scheme')\n    if p.username or p.password: raise ValueError('embedded credentials')\n    infos = socket.getaddrinfo(p.hostname, p.port or 443)\n    for info in infos:\n        ip = ipaddress.ip_address(info[4][0])\n        if ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved:\n            raise ValueError('forbidden destination')\n    return p  # then fetch with redirect re-checks, timeout, size cap",
           explanation: {
             ar: "فحص مخطط واعتماديات وعناوين محلولة قبل أي اتصال.",
             en: "Scheme, credentials, and resolved-address checks before any connection.",
@@ -166,7 +166,7 @@ export const webSecurityUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "# Bounded fetch policy sketch\nPOLICY = {\n  'max_redirects': 3, 'recheck_each_redirect': True,\n  'timeout_seconds': 5, 'max_response_bytes': 2_000_000,\n  'allowed_content_types': {'image/png', 'image/jpeg', 'image/webp'},\n  'generic_errors_to_user': True,\n}\nprint(POLICY)",
+            "# رسم سياسة جلب محدود\nPOLICY = {\n  'max_redirects': 3, 'recheck_each_redirect': True,\n  'timeout_seconds': 5, 'max_response_bytes': 2_000_000,\n  'allowed_content_types': {'image/png', 'image/jpeg', 'image/webp'},\n  'generic_errors_to_user': True,\n}\nprint(POLICY)",
           explanation: {
             ar: "حدود صريحة لكل طلب صادر يطلبه مستخدم.",
             en: "Explicit bounds for every user-requested outbound fetch.",
@@ -376,7 +376,7 @@ export const webSecurityUnit2Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# SSRF layers\nlayers=['scheme allowlist','resolved-address check','redirect recheck','isolation']\nprint(' + '.join(layers))",
+    code: "# طبقات SSRF\nlayers=['scheme allowlist','resolved-address check','redirect recheck','isolation']\nprint(' + '.join(layers))",
     quiz: [
       {
         questionAr:
@@ -532,7 +532,7 @@ export const webSecurityUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "# Upload acceptance pipeline sketch\nALLOWED = {'image/png', 'image/jpeg', 'image/webp'}\ndef accept_upload(file, user):\n    if file.size > 5_000_000: raise Reject('too large')\n    detected = detect_content_type(file)  # from bytes, not name/MIME header\n    if detected not in ALLOWED: raise Reject('type not allowed')\n    clean = reencode_image(file)          # strips payloads + EXIF GPS\n    scan_malware(clean)                   # quarantine until clean\n    stored_name = generate_random_name()  # never user filename on disk\n    save_outside_webroot(stored_name, clean)\n    return stored_name",
+            "# رسم خط قبول رفع\nALLOWED = {'image/png', 'image/jpeg', 'image/webp'}\ndef accept_upload(file, user):\n    if file.size > 5_000_000: raise Reject('too large')\n    detected = detect_content_type(file)  # من بايتات، لا اسم/ترويسة MIME\n    if detected not in ALLOWED: raise Reject('type not allowed')\n    clean = reencode_image(file)          # يجرد حمولات + EXIF GPS\n    scan_malware(clean)                   # حجر حتى نظيف\n    stored_name = generate_random_name()  # أبدًا اسم ملف مستخدم على قرص\n    save_outside_webroot(stored_name, clean)\n    return stored_name",
           explanation: {
             ar: "قبول بخطوات متسلسلة لا يمر منها مشبوه.",
             en: "Sequential acceptance steps no suspicious file passes.",
@@ -629,7 +629,7 @@ export const webSecurityUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "# Safe path resolution inside an intended base directory\nfrom pathlib import Path\nBASE = Path('/var/app/uploads').resolve()\ndef safe_path(user_supplied_name):\n    candidate = (BASE / user_supplied_name).resolve()\n    if BASE not in candidate.parents and candidate != BASE:\n        raise ValueError('path escapes upload directory')\n    return candidate\n# Prefer object IDs from DB over client-supplied paths entirely",
+            "# حل مسار آمن داخل مجلد قاعدة مقصود\nfrom pathlib import Path\nBASE = Path('/var/app/uploads').resolve()\ndef safe_path(user_supplied_name):\n    candidate = (BASE / user_supplied_name).resolve()\n    if BASE not in candidate.parents and candidate != BASE:\n        raise ValueError('path escapes upload directory')\n    return candidate\n# Prefer object IDs from DB over client-supplied paths entirely",
           explanation: {
             ar: "مسار مطلق مطبّع داخل المجلد المقصود أو رفض صريح.",
             en: "Normalized absolute path inside the intended folder or explicit rejection.",
@@ -666,7 +666,7 @@ export const webSecurityUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "http",
           snippet:
-            '# Safe download response sketch\nContent-Type: image/png\nContent-Disposition: attachment; filename="report.png"\nX-Content-Type-Options: nosniff\nContent-Security-Policy: sandbox\nCache-Control: private, no-store',
+            '# رسم استجابة تنزيل آمن\nContent-Type: image/png\nContent-Disposition: attachment; filename="report.png"\nX-Content-Type-Options: nosniff\nContent-Security-Policy: sandbox\nCache-Control: private, no-store',
           explanation: {
             ar: "ترويسات تنزيل تمنع تنفيذًا وتخمينًا وتخزينًا مشتركًا.",
             en: "Download headers preventing execution, guessing, and shared caching.",
@@ -744,7 +744,7 @@ export const webSecurityUnit2Part2Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "cat > avatar-pipeline.txt <<'EOF'\nAllow png/jpeg/webp by content detection, max 5MB, sane dimensions\nRe-encode to webp, strip EXIF, malware scan, quarantine until clean\nRandom name, private object storage, signed short URLs\nSVG rejected for avatars; display via img with nosniff\nEOF\ncat avatar-pipeline.txt",
+          code: "cat > avatar-pipeline.txt <<'EOF'\nAllow png/jpeg/webp by content detection, max 5MB, sane dimensions\nRe-encode to webp, strip EXIF, malware scan, حجر حتى نظيف\nRandom name, private object storage, signed short URLs\nSVG rejected for avatars; display via img with nosniff\nEOF\ncat avatar-pipeline.txt",
           explanation: {
             ar: "خط قبول كامل من فحص محتوى إلى عرض آمن.",
             en: "A full acceptance pipeline from content check to safe display.",
@@ -836,7 +836,7 @@ export const webSecurityUnit2Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Upload pipeline\nsteps=['allowlist by content','re-encode','scan','random name','isolated storage']\nprint(' -> '.join(steps))",
+    code: "# خط رفع\nsteps=['allowlist by content','re-encode','scan','random name','isolated storage']\nprint(' -> '.join(steps))",
     quiz: [
       {
         questionAr:
@@ -995,7 +995,7 @@ export const webSecurityUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Secret hygiene checks for your own repository (read-only scan)\n# Use a vetted scanner in CI; never print found secret values in logs\ngit log --oneline -5\ncat <<'EOF'\nRules: no secrets in code/images/chat; manager + runtime injection\nSeparate envs; least-privilege service identity; scheduled rotation\nLeaked secret = revoke/rotate first, investigate second\nEOF",
+            "# فحوص نظافة سر لمستودعك الخاص (مسح قراءة فقط)\n# استخدم ماسحًا مدققًا في CI؛ أبدًا تطبع قيم سر موجودة في سجلات\ngit log --oneline -5\ncat <<'EOF'\nRules: no secrets in code/images/chat; manager + runtime injection\nSeparate envs; least-privilege service identity; scheduled rotation\nLeaked secret = revoke/rotate first, investigate second\nEOF",
           explanation: {
             ar: "قواعد أسرار معلنة وفحص آلي لا يطبع القيم.",
             en: "Declared secret rules and automated scanning never printing values.",
@@ -1092,7 +1092,7 @@ export const webSecurityUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "# Field encryption concept: managed key, authenticated algorithm\n# Use your cloud KMS / vetted library; never invent crypto or store key beside data\nciphertext = kms_encrypt(key_id='app-field-key-v3',\n                         plaintext=sensitive_value,\n                         context={'purpose': 'billing-token', 'user_id': user.id})\nstore(ciphertext)  # key stays in KMS, decrypt is audited and least-privilege",
+            "# مفهوم تشفير حقل: مفتاح مدار، خوارزمية مصادقة\n# استخدم KMS سحابتك / مكتبة مدققة؛ أبدًا تخترع تشفيرًا أو تخزن مفتاحًا بجانب بيانات\nciphertext = kms_encrypt(key_id='app-field-key-v3',\n                         plaintext=sensitive_value,\n                         context={'purpose': 'billing-token', 'user_id': user.id})\nstore(ciphertext)  # key stays in KMS, decrypt is audited and least-privilege",
           explanation: {
             ar: "مفتاح مدارة منفصل وسياق مرتبط وفك مدقق.",
             en: "Separate managed key, bound context, audited decryption.",
@@ -1129,7 +1129,7 @@ export const webSecurityUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "# Log sanitization sketch: never log secrets or sensitive fields\nSENSITIVE = {'password', 'token', 'authorization', 'card', 'secret'}\ndef clean_log(event):\n    return {k: ('[redacted]' if k.lower() in SENSITIVE else v)\n            for k, v in event.items()}\nprint(clean_log({'user_id': 7, 'action': 'login', 'token': 'abc'}))",
+            "# رسم تعقيم سجل: أبدًا تسجّل أسرارًا أو حقولًا حساسة\nSENSITIVE = {'password', 'token', 'authorization', 'card', 'secret'}\ndef clean_log(event):\n    return {k: ('[redacted]' if k.lower() in SENSITIVE else v)\n            for k, v in event.items()}\nprint(clean_log({'user_id': 7, 'action': 'login', 'token': 'abc'}))",
           explanation: {
             ar: "تنقية قبل الكتابة لا بحث بعد التسرب.",
             en: "Sanitize before writing, not search after leaking.",
@@ -1303,7 +1303,7 @@ export const webSecurityUnit2Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Data protection layers\nlayers=['minimize','classify','encrypt+KMS','clean logs','retention']\nprint(' + '.join(layers))",
+    code: "# طبقات حماية بيانات\nlayers=['minimize','classify','encrypt+KMS','clean logs','retention']\nprint(' + '.join(layers))",
     quiz: [
       {
         questionAr: "مفتاح API أودع في مستودع ثم حذف في إيداع تالٍ. أول إجراء؟",
