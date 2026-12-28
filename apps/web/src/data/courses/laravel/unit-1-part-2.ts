@@ -10,7 +10,7 @@ export const laravelUnit1Part2Lessons: CourseLesson[] = [
       "العلاقات قلب `Eloquent`: واحد لواحد وواحد لكثير وكثير لكثير بجدول وسيط ومتعدد الأشكال (`Polymorphic`)، تُعرّف دوالًا في النموذج وتُستعلم كخصائص أو منشئات استعلام. الخطر الأشهر أداءً هو `N+1`: استعلام قائمة ثم استعلام لكل عنصر لعلاقته، يعالجه التحميل المسبق (`Eager Loading`) بـ`with()`. نبني هنا علاقات مدونة كاملة: مؤلف ومقالات وتعليقات ووسوم وصور متعددة الأشكال، وعدّادات وتجميعات بلا تحميل زائد، وكشف `N+1` بأدوات التطوير.",
     summaryEn:
       "Relations are Eloquent's heart: one-to-one, one-to-many, many-to-many with a pivot table, and polymorphic, defined as model methods and queried as properties or query builders. The most famous performance danger is N+1: one list query then a query per item for its relation, cured by eager loading with with(). Here we build complete blog relations: author, posts, comments, tags, polymorphic images, counters and aggregates without over-loading, and N+1 detection with dev tools.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://laravel.com/docs/11.x/eloquent-relationships",
     prerequisitesAr: [
       "الدرس السابق: نماذج وهجرات ومفاتيح أجنبية.",
@@ -469,7 +469,7 @@ export const laravelUnit1Part2Lessons: CourseLesson[] = [
       "التحقق في `Laravel` طبقة خادمية صارمة: قواعد معلنة لكل حقل، ورسائل عربية/إنجليزية، وإعادة توجيه بأخطاء وقيم قديمة عند الفشل، وبيانات متحقق منها فقط تصل النموذج. طلبات النموذج (`Form Requests`) تنقل التحقق والتخويل من المتحكم إلى كلاس مخصص قابل لإعادة الاستخدام والاختبار. نبني هنا تحقق مقال كامل: قواعد نصية ومصفوفات وملفات وتواريخ، وقواعد مخصصة وشرطية، وتنظيف مدخلات، وفرق التحقق عن التطهير والتخويل.",
     summaryEn:
       "Validation in Laravel is a strict server-side layer: declared rules per field, Arabic/English messages, redirect back with errors and old input on failure, and only validated data reaching the model. Form requests move validation and authorization from the controller into a dedicated reusable, testable class. Here we build complete post validation: string, array, file, and date rules, custom and conditional rules, input preparation, and the difference between validation, sanitization, and authorization.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://laravel.com/docs/11.x/validation",
     prerequisitesAr: [
       "نماذج `Blade` و`@csrf` و`old()` و`@error` من درس القوالب.",

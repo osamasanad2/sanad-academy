@@ -106,8 +106,8 @@ export const courseCatalog: Course[] = [
       "أتقن تنسيق الصفحات والتخطيط والاستجابة من الأساسيات إلى الأنماط المتقدمة.",
     descriptionEn:
       "Master styling, layout, and responsive design from fundamentals to advanced patterns.",
-    levelAr: "مبتدئ إلى متقدم",
-    levelEn: "Beginner to advanced",
+    levelAr: "مبتدئ إلى متقدم · بعد HTML",
+    levelEn: "Beginner to advanced · after HTML",
     roadmapAr: [
       "أساسيات CSS والمحددات والصندوق",
       "التتالي والأحجام والخلفيات والجداول",
@@ -170,8 +170,8 @@ export const courseCatalog: Course[] = [
       "مسار جامعي شامل في React 19 من Fiber وJSX والحالة والـHooks وActions إلى Server Components وSuspense والأداء والأمان والمشروع الختامي.",
     descriptionEn:
       "Complete React 19 textbook track: Fiber & JSX, immutable state, Hooks & Actions, Server Components, Suspense, performance, security, and capstone.",
-    levelAr: "متوسط إلى متقدم",
-    levelEn: "Intermediate to advanced",
+    levelAr: "متوسط إلى متقدم · يتطلب JavaScript",
+    levelEn: "Intermediate to advanced · requires JavaScript",
     roadmapAr: [
       "النموذج الذهني وFiber وJSX وProps و`useState` والنماذج",
       "قواعد الـHooks و`useEffect` و`useRef` و`useReducer`/`useContext` وReact 19 Actions",
@@ -195,8 +195,8 @@ export const courseCatalog: Course[] = [
       "مسار جامعي شامل في Angular 19 من TypeScript والمكوّنات المستقلة وSignals إلى DI والنماذج التفاعلية والتوجيه وRxJS و`@defer` وSSR والاختبار والأمان والمشروع الختامي.",
     descriptionEn:
       "Complete Angular 19 textbook track: TypeScript, standalone components, Signals, DI, Reactive Forms, routing, RxJS, `@defer`, SSR, testing, security, and capstone.",
-    levelAr: "متوسط إلى متقدم",
-    levelEn: "Intermediate to advanced",
+    levelAr: "متوسط إلى متقدم · يتطلب TypeScript",
+    levelEn: "Intermediate to advanced · requires TypeScript",
     roadmapAr: [
       "TypeScript والمكوّنات المستقلة وControl Flow وSignals",
       "الخدمات وDI وReactive Forms والتوجيه وRxJS و`HttpClient`",
@@ -288,8 +288,8 @@ export const courseCatalog: Course[] = [
       "مسار جامعي شامل في TypeScript 5 من `tsconfig.json` والأنواع الأساسية وتضييق النوع والواجهات والأصناف وGenerics إلى الأنواع الشرطية وUtility Types والمشروع الختامي.",
     descriptionEn:
       "A comprehensive university-level TypeScript 5 track from `tsconfig.json`, core types, narrowing, interfaces, classes, and generics to conditional types, utility types, and a capstone.",
-    levelAr: "مبتدئ إلى متقدم",
-    levelEn: "Beginner to advanced",
+    levelAr: "متوسط إلى متقدم · يتطلب JavaScript",
+    levelEn: "Intermediate to advanced · requires JavaScript",
     roadmapAr: [
       "`tsconfig.json` والأنواع الأساسية و`unknown`",
       "الاتحادات وتضييق النوع والواجهات",
@@ -323,8 +323,8 @@ export const courseCatalog: Course[] = [
       "مسار جامعي شامل في Vue 3.5+ بـComposition API وTypeScript من ملفات SFC ونظام التفاعلية والتوجيهات والمكوّنات وComposables إلى Vue Router وPinia والاختبار والأمان والمشروع الختامي.",
     descriptionEn:
       "A comprehensive university-level Vue 3.5+ track with Composition API and TypeScript, from SFCs, reactivity, directives, components, and composables to Vue Router, Pinia, testing, security, and a capstone.",
-    levelAr: "مبتدئ إلى متقدم",
-    levelEn: "Beginner to advanced",
+    levelAr: "متوسط إلى متقدم · يتطلب HTML وCSS وJavaScript",
+    levelEn: "Intermediate to advanced · requires HTML, CSS & JavaScript",
     roadmapAr: [
       "إعداد Vue 3 وSFC ونظام التفاعلية `ref`/`reactive`",
       "القوالب والتوجيهات و`v-model` و`computed`/`watch`",
@@ -356,8 +356,8 @@ export const courseCatalog: Course[] = [
       "مسار جامعي شامل في Next.js 15/16 App Router من Server/Client Components والتوجيه والتخزين المؤقت وRoute Handlers إلى Server Actions والمصادقة والتدويل والأداء والمشروع الختامي.",
     descriptionEn:
       "A comprehensive university-level Next.js 15/16 App Router track from Server/Client Components, routing, caching, and Route Handlers to Server Actions, auth, i18n, performance, and a capstone.",
-    levelAr: "متوسط إلى متقدم",
-    levelEn: "Intermediate to advanced",
+    levelAr: "متوسط إلى متقدم · يتطلب React",
+    levelEn: "Intermediate to advanced · requires React",
     roadmapAr: [
       "معمارية App Router وServer/Client Components",
       "التوجيه الديناميكي وLayouts وStreaming",
@@ -393,8 +393,8 @@ export const courseCatalog: Course[] = [
       "مسار جامعي شامل في Node.js 22 LTS من حلقة الأحداث وlibuv وESM ونظام الملفات وStreams وخوادم HTTP إلى REST APIs وقواعد البيانات والمصادقة والأمان والأداء والمشروع الختامي.",
     descriptionEn:
       "A comprehensive university-level Node.js 22 LTS track from the Event Loop, libuv, ESM, fs/promises, Streams, and HTTP servers to REST APIs, databases, auth, security, performance, and a capstone.",
-    levelAr: "متوسط إلى متقدم",
-    levelEn: "Intermediate to advanced",
+    levelAr: "متوسط إلى متقدم · يتطلب JavaScript",
+    levelEn: "Intermediate to advanced · requires JavaScript",
     roadmapAr: [
       "معمارية Node.js وحلقة الأحداث وESM",
       "نظام الملفات و`Buffer` والتدفقات `Streams` و`pipeline`",
@@ -430,8 +430,8 @@ export const courseCatalog: Course[] = [
       "مسار جامعي شامل في Django 5.x من معمارية `MVT` والإعدادات والبيئات والروابط والعروض والقوالب إلى النماذج والهجرات و`ORM` والإدارة والنماذج والتحقق، ثم المصادقة والجلسات وواجهات Django Ninja البرمجية و`OpenAPI` والاختبار والأمان والنشر والمشروع الختامي.",
     descriptionEn:
       "A comprehensive university-level Django 5.x track from MVT architecture, settings, environments, URLs, views, and templates to models, migrations, the ORM, admin, forms, and validation, then authentication, sessions, Django Ninja APIs, OpenAPI, testing, security, deployment, and a capstone.",
-    levelAr: "متوسط إلى متقدم",
-    levelEn: "Intermediate to advanced",
+    levelAr: "متوسط إلى متقدم · يتطلب Python",
+    levelEn: "Intermediate to advanced · requires Python",
     roadmapAr: [
       "معمارية `MVT` والإعدادات والبيئات وبنية التطبيقات",
       "الروابط والعروض والقوالب والملفات الثابتة",
@@ -465,8 +465,8 @@ export const courseCatalog: Course[] = [
       "مسار جامعي في حرفة تصميم واجهات REST وعقود OpenAPI 3.1 بمعزل عن أي إطار: دلالات HTTP والموارد والروابط والمناهج ورموز الحالة والترويسات ونموذج الأخطاء RFC 9457، ثم كتابة العقد والمخططات والمكونات والمصادقة والتحقق وتوليد الشيفرة واختبار العقد، وصولًا إلى واجهات إنتاجية آمنة بمصادقة OAuth2 وتحديد معدل وتخزين مؤقت وعدم تكرار وWebhooks ومراقبة ومشروع ختامي. موقعه في المسار الموجّه: تخصص واجهات برمجية بعد JavaScript أو TypeScript وكورس خلفي مثل Node.js أو Django.",
     descriptionEn:
       "A university-level track in the craft of REST API design and OpenAPI 3.1 contracts, framework-agnostically: HTTP semantics, resources and URIs, methods and status codes, headers, and the RFC 9457 error model, then contract writing, schemas and components, security schemes, validation, code generation, and contract testing, through to secure production APIs with OAuth2, rate limiting, caching, idempotency, webhooks, observability, and a capstone. Guided-path placement: an API specialization after JavaScript or TypeScript and a backend course such as Node.js or Django.",
-    levelAr: "متوسط إلى متقدم",
-    levelEn: "Intermediate to advanced",
+    levelAr: "متوسط إلى متقدم · يتطلب لغة خلفية",
+    levelEn: "Intermediate to advanced · requires a backend language",
     roadmapAr: [
       "دلالات HTTP وأسلوب REST المعماري وتصميم الموارد والروابط",
       "المناهج ورموز الحالة والترويسات والتفاوض على المحتوى وتصميم الطلب والاستجابة",
@@ -504,8 +504,8 @@ export const courseCatalog: Course[] = [
       "مسار جامعي في تطوير تطبيقات الهاتف بـFlutter وDart من الأساس إلى الإنتاج: لغة Dart وشجرة الودجت والتخطيط والقيود وMaterial 3 والقوائم والنماذج والتنقل، ثم إدارة الحالة والبرمجة غير المتزامنة وHTTP وJSON والتخزين المحلي وFirebase والاختبارات، وصولًا إلى الرسوم المتحركة والقنوات الأصلية والأداء والنكهات وCI/CD والنشر على المتاجر والإتاحة وRTL ومشروع ختامي إنتاجي. موقعه في المسار الموجّه: تخصص تطبيقات هاتف بعد كورس برمجة أول مثل JavaScript أو Python، ويُفضّل كورس REST/OpenAPI قبل وحدة البيانات.",
     descriptionEn:
       "A university-level track in mobile development with Flutter and Dart, from foundations to production: the Dart language, the widget tree, layout and constraints, Material 3, lists and forms, and navigation, then state management, async programming, HTTP and JSON, local persistence, Firebase, and testing, through to animations, platform channels, performance, flavors, CI/CD and store release, accessibility and RTL, and a production capstone. Guided-path placement: a mobile specialization after a first programming course such as JavaScript or Python, with the REST/OpenAPI course recommended before the data unit.",
-    levelAr: "مبتدئ إلى متقدم",
-    levelEn: "Beginner to advanced",
+    levelAr: "متوسط إلى متقدم · يتطلب أساسيات برمجة",
+    levelEn: "Intermediate to advanced · requires programming basics",
     roadmapAr: [
       "أساسيات Dart: الأمان من null والثوابت والمجموعات والأصناف والأنماط",
       "شجرة الودجت ودورة حياة الحالة والتخطيط والقيود والفيض",
@@ -543,8 +543,8 @@ export const courseCatalog: Course[] = [
       "مسار جامعي في تطوير تطبيقات الهاتف بـReact Native وExpo وTypeScript من الأساس إلى الإنتاج: النموذج الذهني والمعمارية الجديدة (Fabric وTurboModules وHermes)، قرار Expo مقابل bare، المكونات الأساسية وStyleSheet وFlexbox والقوائم والنماذج والتنقل، ثم إدارة الحالة والشبكات والتخزين والمصادقة والوحدات الأصلية والاختبارات والمزامنة دون اتصال، وصولًا إلى الرسوم المتحركة والأذونات والأداء وEAS والتحديثات الهوائية والنشر على المتاجر والإتاحة وRTL ومشروع ختامي إنتاجي. موقعه في المسار الموجّه: تخصص تطبيقات هاتف بعد كورسَي React وTypeScript، مع مقارنة صادقة بمسار Flutter دون تكراره، ويُفضّل كورس REST/OpenAPI قبل وحدة البيانات.",
     descriptionEn:
       "A university-level track in mobile development with React Native, Expo, and TypeScript, from foundations to production: the mental model and New Architecture (Fabric, TurboModules, Hermes), the Expo-versus-bare decision, core components, StyleSheet and Flexbox, lists, forms, and navigation, then state management, networking, storage, authentication, native modules, testing, and offline sync, through to animations, permissions, performance, EAS and over-the-air updates, store release, accessibility and RTL, and a production capstone. Guided-path placement: a mobile specialization after the React and TypeScript courses, with an honest comparison to the Flutter track without duplicating it, and the REST/OpenAPI course recommended before the data unit.",
-    levelAr: "متوسط إلى متقدم",
-    levelEn: "Intermediate to advanced",
+    levelAr: "متوسط إلى متقدم · يتطلب React وTypeScript",
+    levelEn: "Intermediate to advanced · requires React & TypeScript",
     roadmapAr: [
       "النموذج الذهني: لا DOM، عروض أصلية، والمعمارية الجديدة وHermes",
       "قرار Expo مقابل bare والمكونات الأساسية وStyleSheet وFlexbox",
@@ -621,8 +621,8 @@ export const courseCatalog: Course[] = [
       "مسار جامعي في C++ الحديثة (C++20/23) من النموذج الذهني إلى الإنتاج: التجريد بلا كلفة ودلالات القيمة وخط التجميع، سلسلة الأدوات وCMake، الأنواع وconst، التحكم والدوال، النصوص والحاويات، الأصناف وRAII، ثم الملكية والمؤشرات الذكية ودلالات النقل وSTL والخوارزميات والقوالب والمفاهيم ومعالجة الأخطاء، وصولًا إلى الأداء والذاكرة المؤقتة والتزامن والملفات والاختبار والمعقّمات والبناء والحزم والأمان الحديث ومشروع ختامي لأنظمة إنتاجية بمعايير قابلة للقياس. موقعه في المسار الموجّه: مجال لغات البرمجة، ومسار الأنظمة والأداء والألعاب والأنظمة المدمجة، مع مقارنة صادقة بـRust للعمل الجديد.",
     descriptionEn:
       "A university-level track in modern C++ (C++20/23) from the mental model to production: zero-overhead abstraction, value semantics and the compilation pipeline, toolchain and CMake, types and const, control flow and functions, strings and containers, classes and RAII, then ownership and smart pointers, move semantics, the STL, algorithms, templates and concepts, and error handling, through to performance and cache locality, concurrency, files and serialization, testing and sanitizers, builds and packages, modern safety, and a production systems capstone with measurable acceptance criteria. Guided-path placement: the programming-languages domain, the systems, performance, games and embedded path, with an honest comparison to Rust for new work.",
-    levelAr: "متوسط إلى متقدم",
-    levelEn: "Intermediate to advanced",
+    levelAr: "متوسط إلى متقدم · يتطلب أساسيات برمجة",
+    levelEn: "Intermediate to advanced · requires programming basics",
     roadmapAr: [
       "النموذج الذهني: تجريد بلا كلفة ودلالات قيمة وخط تجميع وسلوك غير معرّف",
       "سلسلة الأدوات وCMake وأول برنامج والأنواع وconst والتحكم والدوال",
@@ -656,8 +656,8 @@ export const courseCatalog: Course[] = [
       "مسار جامعي في C# الحديثة و.NET (C# 12/13، .NET 8/9 LTS) من النموذج الذهني إلى الإنتاج: CLR وIL وJIT وجمع القمامة وأنواع القيمة والمرجع، سلسلة أدوات dotnet وNuGet، الأنواع القابلة للخلوّ والنصوص، التحكم ومطابقة الأنماط، الدوال والصفوف، المجموعات، ثم الأصناف والسجلات والوراثة والواجهات والعموميات والمفوضات والأحداث وLINQ العميق والاستثناءات والتخلص وasync/await، وصولًا إلى ASP.NET Core وحقن التبعيات وEF Core والمصادقة والأمان واختبار xUnit والأداء والذاكرة والنشر بـDocker وCI ومشروع ختامي لخدمة إنتاجية بمعايير قابلة للقياس وسلّم 100 نقطة. موقعه في المسار الموجّه: مجال لغات البرمجة، ومسارات .NET والمؤسسات والألعاب Unity، مع مقارنة صادقة بـJava.",
     descriptionEn:
       "A university-level track in modern C# and .NET (C# 12/13, .NET 8/9 LTS) from the mental model to production: the CLR, IL, JIT, garbage collection, and value vs reference types, the dotnet toolchain and NuGet, nullable types and strings, control flow and pattern matching, methods and tuples, collections, then classes and records, inheritance and interfaces, generics, delegates and events, deep LINQ, exceptions and disposal, and async/await, through to ASP.NET Core and dependency injection, EF Core, authentication and security, xUnit testing, performance and memory, Docker and CI deployment, and a production service capstone with measurable acceptance criteria and a 100-point rubric. Guided-path placement: the programming-languages domain, serving the .NET, enterprise, and Unity game paths, with an honest comparison to Java.",
-    levelAr: "متوسط إلى متقدم",
-    levelEn: "Intermediate to advanced",
+    levelAr: "متوسط إلى متقدم · يتطلب أساسيات برمجة",
+    levelEn: "Intermediate to advanced · requires programming basics",
     roadmapAr: [
       "النموذج الذهني: CLR وJIT وجمع القمامة وأنواع القيمة والمرجع",
       "سلسلة أدوات dotnet وNuGet والأنواع القابلة للخلوّ والنصوص والتحكم ومطابقة الأنماط",
@@ -695,8 +695,8 @@ export const courseCatalog: Course[] = [
       "مسار جامعي في Go الحديثة (1.23+) من النموذج الذهني إلى الإنتاج: بساطة متعمدة وثنائي تنفيذي واحد وجمع قمامة، سلسلة أدوات ووحدات، أنواع وقيم صفرية، تحكم ودوال وشرائح وخرائط، ثم تراكيب ومؤشرات وواجهات ضمنية وأخطاء مغلفة وعموميات وتزامن بـgoroutines وقنوات وسياق إلغاء وتجميعات عمال، وصولًا إلى خوادم HTTP حديثة وبيانات JSON وقواعد واختبار وضبابي وأداء وتنميط ومراقبة وأمان ونشر بحاويات وCI ومشروع ختامي لخدمة API إنتاجية بمعايير قابلة للقياس وسلّم 100 نقطة. موقعه في المسار الموجّه: مجال لغات البرمجة، ومسارات الخلفيات والأنظمة السحابية وأدوات DevOps، مع مقارنة صادقة بـJava وC# وRust.",
     descriptionEn:
       "A university-level track in modern Go (1.23+) from the mental model to production: deliberate simplicity, a single binary, and garbage collection, toolchain and modules, types and zero values, control flow, functions, slices and maps, then structs and pointers, implicit interfaces, wrapped errors, generics, and concurrency with goroutines, channels, cancellation context, and worker pools, through to modern HTTP servers, JSON data and databases, testing and fuzzing, performance and profiling, observability and security, container and CI deployment, and a production API capstone with measurable acceptance criteria and a 100-point rubric. Guided-path placement: the programming-languages domain, serving backend, cloud systems, and DevOps tool paths, with an honest comparison to Java, C#, and Rust.",
-    levelAr: "متوسط إلى متقدم",
-    levelEn: "Intermediate to advanced",
+    levelAr: "متوسط إلى متقدم · يتطلب أساسيات برمجة",
+    levelEn: "Intermediate to advanced · requires programming basics",
     roadmapAr: [
       "النموذج الذهني: بساطة متعمدة وثنائي واحد وجمع قمامة وواجهات ضمنية",
       "سلسلة الأدوات والوحدات والأنواع والقيم الصفرية والتحكم والدوال",
@@ -730,8 +730,8 @@ export const courseCatalog: Course[] = [
       "مسار جامعي في Rust الحديثة (Edition 2021) من النموذج الذهني إلى الإنتاج: سلامة ذاكرة بلا جامع قمامة، سلسلة أدوات Cargo، أنواع وثبات افتراضي، ملكية ونقل ونسخ، استعارة وشرائح، ثم بنى وتعدادات غنية ومطابقة شاملة، Option وResult وأخطاء مكتوبة، مجموعات ومكرِّرات وإغلاقات، سمات وعموميات وإرسال ثابت وديناميكي، أعمار، وصولًا إلى مؤشرات ذكية وتزامن Send وSync وقنوات، async وTokio، وحدات واختبار وتوثيق، unsafe بوعي وأداء مقاس، WebAssembly وأدوات سطر أوامر، ومشروع ختامي إنتاجي بمعايير قبول وسلّم التقييم 100 نقطة وبوابات وحدات 60% وشهادة. موقعه في المسار الموجّه: مجال لغات البرمجة، لمسارات الأنظمة والأدوات عالية الأداء وWASM والبنية الحساسة للأمان، بمقارنة صادقة مع Go وC++.",
     descriptionEn:
       "A university-level track in modern Rust (Edition 2021) from the mental model to production: memory safety without a garbage collector, the Cargo toolchain, types and default immutability, ownership, move and copy, borrowing and slices, then structs, rich enums and exhaustive matching, Option, Result and typed errors, collections, iterators and closures, traits, generics and static/dynamic dispatch, lifetimes, through to smart pointers, Send/Sync concurrency and channels, async and Tokio, modules, testing and documentation, conscious unsafe and measured performance, WebAssembly and command-line tools, and a production capstone with acceptance criteria, a 100-point rubric, 60% unit gates, and a certificate. Guided-path placement: the programming-languages domain, serving systems, high-performance tools, WASM, and security-sensitive infrastructure paths, with an honest comparison to Go and C++.",
-    levelAr: "متوسط إلى متقدم",
-    levelEn: "Intermediate to advanced",
+    levelAr: "متوسط إلى متقدم · يتطلب أساسيات برمجة",
+    levelEn: "Intermediate to advanced · requires programming basics",
     roadmapAr: [
       "النموذج الذهني: سلامة ذاكرة بلا جامع قمامة وملكية تحكم كل شيء",
       "Cargo والأنواع والتحكم والدوال والملكية والاستعارة والشرائح",
@@ -767,8 +767,8 @@ export const courseCatalog: Course[] = [
       "مسار جامعي في Tauri 2 من النموذج الذهني إلى الشحن: معمارية نواة Rust وWebView نظام مقابل Electron، إعداد المشروع وCLI وتكامل أي إطار واجهة وCSP، أوامر وinvoke مكتوبة الأنواع وحالة مدارة آمنة ونوافذ وقوائم وصينية، ثم أحداث وقنوات وإضافات رسمية (ملفات وحوارات وإشعارات) وصلاحيات Capabilities وأمان أقل امتياز وعمق IPC وإضافات مخصصة وSidecar وتخزين دائم بملفات ذرية وSQLite، وصولًا إلى تغليف مثبّتات Windows وmacOS وLinux وتوقيع وتوثيق وتحديثات موقعة وCI بمصفوفة منصات وجوال iOS وAndroid وأداء وحجم مقاسين واختبار هرمي، ومشروع ختامي منتج مشحون بسلّم التقييم 100 نقطة وبوابات وحدات 60% وشهادة. موقعه في المسار الموجّه: مجال تطوير الويب والتطبيقات، بمتطلبات Rust وHTML/CSS/JavaScript، لمسارات تطبيقات سطح المكتب والجوال خفيفة الحجم آمنة التصميم.",
     descriptionEn:
       "A university-level track in Tauri 2 from the mental model to shipping: Rust-core and system-WebView architecture versus Electron, project setup, CLI, any-frontend integration and CSP, typed commands and invoke, safe managed state, windows, menus and tray, then events and channels, official plugins (files, dialogs, notifications), capabilities permissions and least-privilege security, IPC in depth, custom plugins and sidecars, and durable storage with atomic files and SQLite, through to Windows, macOS and Linux installer bundling, signing and notarization, signed updates, platform-matrix CI, iOS and Android mobile, measured performance and size, and pyramid testing, with a shipped-product capstone, a 100-point rubric, 60% unit gates, and a certificate. Guided-path placement: the web and application development domain, requiring Rust plus HTML/CSS/JavaScript, serving lightweight, securely designed desktop and mobile application paths.",
-    levelAr: "متوسط إلى متقدم",
-    levelEn: "Intermediate to advanced",
+    levelAr: "متقدم · يتطلب Rust وواجهة ويب",
+    levelEn: "Advanced · requires Rust & a web frontend",
     roadmapAr: [
       "النموذج الذهني: نواة Rust وWebView نظام وحدّ ثقة مقابل Electron",
       "إعداد وCLI وواجهة أي إطار وCSP وأوامر invoke وحالة ونوافذ",
@@ -841,8 +841,8 @@ export const courseCatalog: Course[] = [
       "مسار جامعي في Laravel 11/12 الحديث في مجال تطوير الويب والتطبيقات، بمتطلب سابق صريح هو كورس PHP: نموذج ذهني وبنية نحيفة وArtisan، توجيه ومتحكمات موارد وربط نماذج، قوالب Blade ومكونات وVite، هجرات وEloquent وعلاقات وتحميل مسبق بلا N+1، تحقق وطلبات نموذج عربية، ومشروع مدونة، ثم مصادقة Breeze/Fortify وتأكيد بريد، وسطاء وسياسات ملكية وبوابات، واجهات API بـSanctum وموارد وعقود JSON، طوابير مهام وأحداث وإشعارات، كاش وجدولة وتحديد معدل، تخزين ورفع وسائط وروابط مؤقتة، ومشروع منصة محتوى، وصولًا إلى اختبار Pest/PHPUnit، لمحة Livewire/Inertia، حاوية خدمات ومعمارية، أداء وOctane، أمان عميق CSRF/XSS وحقن وتشفير، نشر CI/CD ومراقبة ونسخ وتراجع، ومشروع ختامي إنتاجي بسلّم التقييم 100 نقطة وبوابات وحدات 60% وشهادة.",
     descriptionEn:
       "A university-level track in modern Laravel 11/12 in the web and application development domain, with the PHP course as an explicit prerequisite: mental model, slim structure and Artisan, routing, resource controllers and model binding, Blade templates, components and Vite, migrations, Eloquent, relations and eager loading without N+1, Arabic validation and form requests, and a blog project, then Breeze/Fortify authentication and email verification, middleware, ownership policies and gates, Sanctum APIs with resources and JSON contracts, job queues, events and notifications, caching, scheduling and rate limiting, storage, media uploads and temporary URLs, and a content-platform project, through to Pest/PHPUnit testing, a Livewire/Inertia overview, service container and architecture, performance and Octane, deep CSRF/XSS/injection/encryption security, CI/CD deployment with monitoring, backups and rollback, and a production capstone with a 100-point rubric, 60% unit gates, and a certificate.",
-    levelAr: "مبتدئ إلى متقدم",
-    levelEn: "Beginner to advanced",
+    levelAr: "متوسط إلى متقدم · يتطلب PHP",
+    levelEn: "Intermediate to advanced · requires PHP",
     roadmapAr: [
       "النموذج الذهني وبنية نحيفة وArtisan انطلاقًا من PHP",
       "توجيه وBlade وهجرات وEloquent وعلاقات وتحقق",
@@ -998,8 +998,8 @@ export const courseCatalog: Course[] = [
       "مسار جامعي تأهيلي لامتحان Cisco CCNA 200-301 رابع كورسات مجال الأمن السيبراني والشبكات بعد أساسيات الشبكات وLinux ومدخل الأمن السيبراني، 36 درسًا في ست وحدات تحاكي مجالات الامتحان الرسمية بوزنها: أساسيات شبكات بمكونات وطوبولوجيا وتغليف وكابلات وواجهات وCLI نظام IOS وتقسيم IPv4 وVLSM وعنونة IPv6 وSLAAC، وصول شبكة بVLANs وجذوع 802.1Q وتوجيه بين VLANs وEtherChannel وSTP وRSTP ولاسلكي ووحدات تحكم، اتصال IP بجدول توجيه وتوجيه ثابت وعائم وOSPF منطقة واحدة وتشخيص جوار وبوابات HSRP وOSPFv3، خدمات IP بNAT وPAT وDHCP وDNS وNTP وSNMP وSyslog وQoS وSSH، أساسيات أمن بتهديدات وتحصين وAAA وقوائم ACL وأمن طبقة ثانية ولاسلكي وVPN ومختبر عمليات، وأتمتة وبرمجة بSDN وواجهات REST وصيغ JSON وYAML وAnsible وPython ومشروع ختامي شركة كاملة بسلّم التقييم 100 نقطة وخطة استعداد امتحان، بمحاكاة تفاعلية لكل درس وأمثلة CLI وحسابات متحقق منها وبوابات وحدات 60% وشهادة إتمام سند. تنبيه: شهادة سند إتمام مسار تحضيري ولا تحل محل شهادة Cisco الرسمية التي تتطلب اجتياز امتحان 200-301 لدى Cisco.",
     descriptionEn:
       "A university-level preparation track for the Cisco CCNA 200-301 exam, fourth in the cybersecurity and networking domain after Networking Fundamentals, Linux, and Introduction to Cybersecurity: 36 lessons in six units mirroring the official exam domains — network fundamentals with components, topologies, encapsulation, cabling, interfaces, IOS CLI, IPv4 subnetting, VLSM, and IPv6/SLAAC; network access with VLANs, 802.1Q trunks, inter-VLAN routing, EtherChannel, STP/RSTP, and wireless controllers; IP connectivity with the routing table, static/floating routes, single-area OSPF, adjacency troubleshooting, HSRP gateways, and OSPFv3; IP services with NAT/PAT, DHCP, DNS, NTP, SNMP, Syslog, QoS, and SSH; security fundamentals with threats, hardening, AAA, ACLs, Layer-2 security, wireless security, VPN, and an operations lab; and automation with SDN, REST APIs, JSON/YAML, Ansible, Python, and a full-company capstone with a 100-point rubric and exam-readiness plan — with an interactive simulation in every lesson, verified CLI examples and calculations, 60% unit gates, and a Sanad completion certificate. Note: the Sanad certificate attests preparatory-track completion and does not replace Cisco's official certification, which requires passing exam 200-301 with Cisco.",
-    levelAr: "متوسط إلى متقدم",
-    levelEn: "Intermediate to advanced",
+    levelAr: "متوسط إلى متقدم · بعد أساسيات الشبكات",
+    levelEn: "Intermediate to advanced · after Networking Fundamentals",
     roadmapAr: [
       "أساسيات: مكونات وتغليف وكابلات وIOS وتقسيم IPv4 وVLSM وIPv6",
       "وصول: VLANs وجذوع وتوجيه بين VLANs وEtherChannel وSTP ولاسلكي",
@@ -1079,8 +1079,8 @@ export const courseCatalog: Course[] = [
       "مسار جامعي متخصص في أمن تطبيقات الويب رابع كورسات مجال الأمن السيبراني والشبكات بعد أساسيات الشبكات وLinux ومدخل إلى الأمن السيبراني، دفاعي أخلاقي بالكامل: عقلية أمن ونمذجة تهديدات وحدود ثقة، خريطة OWASP Top 10، HTTP وكوكيز ونفس أصل وCORS، تحقق مدخلات وترميز مخرجات، وقاية حقن SQL وXSS وCSRF وخطف نقر، ثم مصادقة وكلمات مرور وMFA ومفاتيح مرور، جلسات ورموز وJWT وOAuth، تفويض وكسر تحكم وصول وIDOR، ترويسات أمان وCSP وTLS، SSRF وطلبات صادرة، رفع ملفات واجتياز مسارات، أسرار وتشفير وحماية بيانات، وصولًا إلى تصميم آمن ومنطق أعمال وسباقات معاملات، أمن API وGraphQL، تبعيات وسلسلة إمداد وإعدادات، تسجيل ومراقبة واستجابة حوادث، اختبار أمني SAST وDAST وSCA وفازينغ، مختبر آمن معزول وإفصاح مسؤول، ومشروع ختامي تدقيق وتحصين تطبيق كامل بسلّم التقييم 100 نقطة، ببوابات وحدات 60% وشهادة.",
     descriptionEn:
       "A university-level specialized web application security track, fourth in the cybersecurity and networking domain after Networking Fundamentals, Linux, and Introduction to Cybersecurity, fully defensive and ethical: security mindset, threat modeling, and trust boundaries; the OWASP Top 10 map; HTTP, cookies, same-origin policy, and CORS; input validation and output encoding; SQL injection, XSS, CSRF, and clickjacking prevention; then authentication, passwords, MFA, and passkeys; sessions, tokens, JWT, and OAuth; authorization, broken access control, and IDOR; security headers, CSP, and TLS; SSRF and outbound requests; file upload and path traversal; secrets, cryptography, and data protection; through secure design, business logic, and transaction races; API and GraphQL security; dependencies, supply chain, and configuration; logging, monitoring, and incident response; SAST, DAST, SCA, and fuzzing security testing; a safe isolated lab and responsible disclosure; and a capstone auditing and hardening a complete app with a 100-point rubric, with 60% unit gates and a certificate.",
-    levelAr: "متوسط إلى متقدم",
-    levelEn: "Intermediate to advanced",
+    levelAr: "متوسط إلى متقدم · يتطلب أساسيات ويب وشبكات",
+    levelEn: "Intermediate to advanced · requires web & networking basics",
     roadmapAr: [
       "عقلية أمن ونمذجة تهديدات وخريطة OWASP Top 10",
       "HTTP وكوكيز وCORS وتحقق مدخلات وترميز مخرجات",

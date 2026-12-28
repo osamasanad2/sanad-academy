@@ -10,7 +10,7 @@ export const linuxUnit3Part2Lessons: CourseLesson[] = [
       "بطء خادم سؤال قياس لا انطباع: معالج مشبع أم ذاكرة ضاغطة أم قرص منتظر أم شبكة أم تطبيق نفسه؟ top وvmstat وiostat وss وقياس زمن استجابة يحددون عنق زجاجة واحدًا يعالج أولًا. تخطيط سعة باتجاهات نمو وتنبيهات عتبة يمنع شراء عتاد عشوائي أو انهيارًا مفاجئًا عند نجاح تسويقي.",
     summaryEn:
       "Server slowness is a measurement question, not impression: saturated CPU, pressured memory, waiting disk, network, or the app itself? top, vmstat, iostat, ss, and response-time measurement identify one bottleneck treated first. Capacity planning with growth trends and threshold alerts prevents random hardware buying or sudden collapse on marketing success.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://man7.org/linux/man-pages/man1/vmstat.1.html",
     prerequisitesAr: [
       "الدروس السابقة: عمليات وسجلات ومراقبة وتشخيص منهجي.",
@@ -461,7 +461,7 @@ export const linuxUnit3Part2Lessons: CourseLesson[] = [
       "خادم ويب إنتاجي طبقات: nginx يستقبل HTTP/HTTPS ويخدم ثابتًا ويمرر ديناميكيًا لوكيل عكسي لتطبيق محلي، وشهادة TLS من Let's Encrypt بتجديد تلقائي، وجدار يفتح 80/443 فقط، وسجلات ومراقبة ونسخ. نبني نموذج نشر كاملًا بملفات إعداد مراجعة واختبار nginx -t قبل reload وقاعدة لا تكسر موقعًا حيًا بتعديل غير مختبر.",
     summaryEn:
       "A production web server is layers: nginx receives HTTP/HTTPS, serves static, reverse-proxies dynamic to a local app; TLS certificate from Let's Encrypt with automatic renewal; firewall opening only 80/443; logs, monitoring, backup. We build a complete deployment model with reviewed config files, nginx -t test before reload, and a rule: never break a live site with an untested edit.",
-    duration: "70 دقيقة",
+    duration: "80 دقيقة",
     source: "https://nginx.org/en/docs/",
     prerequisitesAr: [
       "الدروس السابقة: خدمات وشبكات وجدار وSSH ونسخ ومراقبة.",
@@ -900,7 +900,7 @@ export const linuxUnit3Part2Lessons: CourseLesson[] = [
       "مشروع ختامي يجمع الكورس كله في خادم واحد موثق: توزيعة LTS ومستخدمون وSSH مفاتيح وجدار وخدمة systemd مقيدة وnginx وTLS ونسخ مشفر مختبر ومراقبة وتنبيه وتوثيق إعادة بناء. سلّم التقييم 100 نقطة بأدلة أوامر لكل بند، وبوابات وحدات 60% وشهادة — إثبات أنك تدير خادمًا حقيقيًا بأمان لا تحفظ أوامر متفرقة.",
     summaryEn:
       "A capstone combining the whole course in one documented server: LTS distribution, users, SSH keys, firewall, restricted systemd service, nginx, TLS, tested encrypted backup, monitoring and alerting, rebuild documentation. A 100-point rubric with command evidence per item, 60% unit gates, and certificate—proof you run a real server safely, not memorize scattered commands.",
-    duration: "70 دقيقة",
+    duration: "120 دقيقة",
     source: "https://www.cisecurity.org/cis-benchmarks",
     prerequisitesAr: [
       "وحدات الكورس الثلاث كلها وبواباتها 60%.",

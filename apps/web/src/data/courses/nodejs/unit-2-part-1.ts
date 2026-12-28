@@ -9,7 +9,7 @@ export const nodejsUnit2Part1Lessons: CourseLesson[] = [
       "بناء واجهات REST احترافية في Node.js 22 LTS وTypeScript عبر فصل الطبقات المعمارية (Controller وService وRepository)، وفرض التحقق الصارم من المدخلات وترويسة `Content-Type` وسقوف الترقيم (Pagination Caps)، وتصميم عقد أخطاء موحد `ErrorResponse` يحمل `code` و`message` و`field_errors` دون تسريب تتبع المكدس (Stack Traces) أو تفاصيل قاعدة البيانات الداخلية.",
     summaryEn:
       "Architecting production REST APIs in Node.js 22 LTS and TypeScript with strict layered boundaries (Controller, Service, Repository), rigorous server-side input validation, `Content-Type` enforcement, bounded pagination caps, and a unified `ErrorResponse` contract (`code`, `message`, `field_errors`) that never leaks raw stack traces or database internals.",
-    duration: "60 دقيقة",
+    duration: "120 دقيقة",
     source: "https://nodejs.org/docs/latest-v22.x/api/http.html",
     prerequisitesAr: [
       "إتقان بناء خوادم HTTP الأساسية باستخدام `node:http` وفهم تدفقات الطلبات والردود وحدود حجم الجسم.",
@@ -1001,7 +1001,7 @@ console.log("Wrong media:", await handleCreateCourse(service, "text/plain", "raw
       "هندسة طبقة البيانات مع PostgreSQL في Node.js 22 LTS: ضبط أحجام ومُهَل تجمّع الاتصالات (Connection Pools) وإغلاقه اللطيف، وكتابة الاستعلامات المُعامَلة (`$1, $2`) لمنع حقن SQL نهائيًا، وإدارة معاملات ACID (`BEGIN`/`COMMIT`/`ROLLBACK`) مع ضمان تحرير الاتصال عبر `client.release()` داخل `finally`، وتنظيم ترحيلات المخطط (Migrations) وحفظ بيانات الاتصال حصريًا في متغيرات البيئة.",
     summaryEn:
       "Engineering a resilient PostgreSQL persistence layer in Node.js 22 LTS: tuning connection pool sizes, timeouts, and graceful shutdown; writing parameterized `$1, $2` queries to eliminate SQL injection; executing ACID transactions (`BEGIN`/`COMMIT`/`ROLLBACK`) with guaranteed `client.release()` inside `finally`; managing forward-only schema migrations; and storing database credentials exclusively in environment variables.",
-    duration: "60 دقيقة",
+    duration: "115 دقيقة",
     source: "https://nodejs.org/docs/latest-v22.x/api/net.html",
     prerequisitesAr: [
       "معرفة أساسيات لغة SQL (`SELECT`، `INSERT`، `UPDATE`، الفهارس، والمفاتيح الخارجية).",
@@ -1915,7 +1915,7 @@ console.log("Committed valid enrollment:", { seatsLeft, enrollments, activeCheck
       "بناء نظام مصادقة وجلسات آمن في Node.js 22 LTS: تجزئة كلمات المرور باستخدام `crypto.scrypt` مع ملح عشوائي فريد لكل مستخدم ومقارنة ثابتة الزمن بـ `timingSafeEqual`، وتدوير معرّف الجلسة عند تسجيل الدخول لإحباط تثبيت الجلسة (Session Fixation)، وتحصين ملفات تعريف الارتباط بسمات `HttpOnly` و`Secure` و`SameSite=Lax` وبادئة `__Host-`، وحماية الطلبات المُغيِّرة للحالة ضد `CSRF` وتحديد معدل محاولات الدخول (Rate Limiting).",
     summaryEn:
       "Engineering secure authentication and session management in Node.js 22 LTS: password hashing with `node:crypto` `scrypt`, per-user random salts, and `timingSafeEqual`; mandatory session ID rotation on login to defeat session fixation; hardening cookies with `HttpOnly`, `Secure`, `SameSite=Lax`, and the `__Host-` prefix; CSRF validation on mutating routes; and brute-force login rate limiting.",
-    duration: "65 دقيقة",
+    duration: "115 دقيقة",
     source:
       "https://nodejs.org/docs/latest-v22.x/api/crypto.html#cryptoscryptpassword-salt-keylen-options-callback",
     prerequisitesAr: [
@@ -2730,7 +2730,7 @@ console.log({
       "استخدام واجهات `node:crypto` القياسية في Node.js 22 LTS بصورة آمنة: التوليد العشوائي المشفّر (`randomBytes` و`randomInt` و`randomUUID`) مقابل `Math.random()`، وتوقيع والتحقق من الـ Webhooks عبر `HMAC-SHA256` مع حماية ضد إعادة التشغيل ومقارنة ثابتة الزمن بـ `timingSafeEqual`، والتشفير المُصادَق عليه `AES-256-GCM` بمتجهات ابتدائية (`IV`) فريدة وبيانات مصادقة إضافية (`AAD`)، وتدوير المفاتيح ومنع اختراع التشفير المخصص أو تسجيل الأسرار.",
     summaryEn:
       "Applying standard `node:crypto` primitives safely in Node.js 22 LTS: cryptographically secure randomness (`randomBytes`, `randomInt`, `randomUUID`) versus `Math.random()`; `HMAC-SHA256` webhook signing and replay-resistant verification with `timingSafeEqual`; authenticated encryption with `AES-256-GCM`, unique 96-bit IVs, and `AAD`; and disciplined key rotation without rolling custom cryptography or logging secrets.",
-    duration: "60 دقيقة",
+    duration: "115 دقيقة",
     source: "https://nodejs.org/docs/latest-v22.x/api/crypto.html",
     prerequisitesAr: [
       "إلمام بنظام الوحدات ESM وبادئة `node:` والتعامل مع `Buffer` والترميزات (`hex`, `base64url`, `utf8`).",

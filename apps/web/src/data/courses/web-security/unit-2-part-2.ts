@@ -11,7 +11,7 @@ export const webSecurityUnit2Part2Lessons: CourseLesson[] = [
       "SSRF يخدع خادمك ليطلب عناوين نيابة عن المهاجم: خدمات داخلية ولوحات إدارة وبيانات وصفية سحابية تحمل اعتماديات. ميزات جلب رابط واستيراد صورة وwebhook ومعاينة روابط أبوابه النمطية. الدفاع منظومة: قائمة سماح وجهات ومخططات، حظر عناوين خاصة ومحلية بعد حل DNS، ضبط إعادة توجيه ومهلات وحجوم، عزل شبكي وصلاحيات سحابية ضيقة، وبدائل تصميم تلغي جلب رابط حر أصلًا.",
     summaryEn:
       "SSRF tricks your server into requesting addresses for the attacker: internal services, admin panels, and cloud metadata carrying credentials. Fetch-URL, image-import, webhook, and link-preview features are its typical doors. Defense is a system: destination and scheme allowlists, blocking private and local addresses after DNS resolution, redirect, timeout, and size controls, network isolation with narrow cloud permissions, and design alternatives eliminating free URL fetching entirely.",
-    duration: "65 دقيقة",
+    duration: "90 دقيقة",
     source:
       "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
     prerequisitesAr: [
@@ -474,7 +474,7 @@ export const webSecurityUnit2Part2Lessons: CourseLesson[] = [
       "رفع ملف قبول محتوى غريب إلى نظامك: سكربت يتنكر صورة، أرشيف يفك خارج مجلده، اسم ملف يجتاز مسارات لملفات نظام، وحجم يستنزف قرصًا. الدفاع منظومة: قائمة سماح أنواع بفحص محتوى لا امتداد، حدود حجم وعدد، أسماء مولدة خادميًا، تخزين خارج جذر الويب أو كائنات معزولة، إعادة ترميز صور، فحص برمجيات خبيثة، وتنزيل بترويسات آمنة وصلاحيات كائن.",
     summaryEn:
       "File upload accepts foreign content into your system: a script disguised as an image, an archive extracting outside its folder, a filename traversing paths to system files, a size exhausting disk. Defense is a system: type allowlists with content inspection not extensions, size and count limits, server-generated names, storage outside the web root or isolated object storage, image re-encoding, malware scanning, and downloads with safe headers and object permissions.",
-    duration: "65 دقيقة",
+    duration: "90 دقيقة",
     source:
       "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html",
     prerequisitesAr: [
@@ -937,7 +937,7 @@ export const webSecurityUnit2Part2Lessons: CourseLesson[] = [
       "سر واحد في مستودع كود أو سجل أو نسخة احتياطية قد يفتح قاعدة بياناتك وسحابتك كلها. نبني حماية بيانات عملية: أسرار في مدير أسرار بتدوير وأقل وصول، تشفير نقل وتخزين بمفاتيح مدارة منفصلة عن البيانات، تصنيف وتصغير واحتفاظ محدود، تجزئة كلمات مرور وتشفير حقول حساسة عند الحاجة، وسجلات ونسخ لا تسرب ما تحميه، وخطة تسرب سر جاهزة قبل وقوعه.",
     summaryEn:
       "One secret in a code repository, log, or backup can open your whole database and cloud. We build practical data protection: secrets in a secrets manager with rotation and least access, transit and storage encryption with managed keys separate from data, classification, minimization, and limited retention, password hashing and sensitive-field encryption when needed, logs and backups that do not leak what they protect, and a secret-leak plan ready before it happens.",
-    duration: "65 دقيقة",
+    duration: "90 دقيقة",
     source:
       "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html",
     prerequisitesAr: [

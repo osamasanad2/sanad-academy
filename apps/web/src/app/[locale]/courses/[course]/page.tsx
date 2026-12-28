@@ -30,6 +30,12 @@ export default async function CourseRoadmapPage({
   const t = await getTranslations("CourseRoadmap");
   const modules = getCourseModules(course.slug);
   const lessonsSummary = getCourseLessonsSummary(course.slug);
+  const totalHours = Math.round(
+    course.lessons.reduce(
+      (sum, lesson) => sum + (Number.parseInt(lesson.duration, 10) || 0),
+      0,
+    ) / 60,
+  );
 
   return (
     <div className="bg-background py-12 sm:py-16">
@@ -64,7 +70,7 @@ export default async function CourseRoadmapPage({
           )}
         </header>
 
-        <section className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <section className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {[
             [ar ? "الوحدات (Modules)" : "Modules", String(modules.length)],
             [
@@ -74,6 +80,10 @@ export default async function CourseRoadmapPage({
             [
               ar ? "اختبارات الوحدات (Module exams)" : "Module exams",
               String(modules.length),
+            ],
+            [
+              ar ? "المدة الكلية التقريبية" : "Approx. total duration",
+              ar ? `~${totalHours} ساعة` : `~${totalHours} hours`,
             ],
             [ar ? "درجة النجاح (Pass score)" : "Pass score", "60%"],
           ].map(([label, value]) => (

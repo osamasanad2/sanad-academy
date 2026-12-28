@@ -9,7 +9,7 @@ export const angularUnit1Part3: CourseLesson[] = [
       "تنسيق البيانات داخل القوالب دون تلويث المكوّنات باستخدام `Pipes` (المدمجة مثل `date` و`currency` و`async` والمخصّصة النقية)، وتوسيع سلوك العناصر القابل لإعادة الاستخدام عبر `Attribute Directives` و`host` bindings الآمنة.",
     summaryEn:
       "Transform template values cleanly with built-in (`date`, `currency`, `async`) and custom pure pipes, and attach reusable element behaviors via standalone attribute directives and declarative `host` bindings.",
-    duration: "32 دقيقة",
+    duration: "45 دقيقة",
     source: "https://angular.dev/guide/templates/pipes",
     playgroundMode: "readonly",
     prerequisitesAr: [
@@ -66,6 +66,7 @@ export class ArabicMinutesPipe implements PipeTransform {
     return value === 1 ? "دقيقة واحدة" : \`\${value} دقيقة\`;
   }
 }`,
+          expectedOutput: "{{ 1 | arabicMinutes }} → دقيقة واحدة\n{{ 45 | arabicMinutes }} → 45 دقيقة\n{{ 45 | arabicMinutes:'en' }} → 45 min",
           explanation: {
             ar: "تنفّذ `ArabicMinutesPipe` الواجهة `PipeTransform` لتُستخدم بسهولة داخل أي قالب: `{{ lesson.duration | arabicMinutes:'ar' }}`.",
             en: "`ArabicMinutesPipe` implements `PipeTransform` so templates can format durations concisely: `{{ lesson.duration | arabicMinutes:'en' }}`.",
@@ -301,7 +302,7 @@ export class PipeDemoComponent {
       "مشروع ختامي يدمج كل مفاهيم الوحدة الأولى في Angular 19: مكوّنان مستقلان (`TaskBoardComponent` و`TaskItemComponent`)، `signal()` و`computed()`، `input.required()` و`output()`، وControl Flow الحديث `@for ... track task.id` مع `@empty` و`aria-pressed`.",
     summaryEn:
       "A cohesive Unit 1 capstone uniting modern Angular 19: standalone `TaskBoardComponent` and `TaskItemComponent`, `signal()` + `computed()`, `input.required()` / `output()`, `@for ... track task.id` with `@empty`, and accessible RTL/LTR templates.",
-    duration: "40 دقيقة",
+    duration: "90 دقيقة",
     source: "https://angular.dev/guide/signals",
     playgroundMode: "readonly",
     prerequisitesAr: [

@@ -10,7 +10,7 @@ export const phpUnit1Part1Lessons: CourseLesson[] = [
       "مدخل كورس `PHP 8.3+` في مجال لغات البرمجة، ويكمل صورة الويب الخلفي إلى جانب `Node.js` و`Django`. `PHP` ليست لغة صفحات مخلوطة كما في ذاكرة كثيرين؛ هي اليوم لغة مكتوبة الأنواع تدريجيًا، كائنية ناضجة، بنظام حزم `Composer` ومعايير `PSR` وأطر مثل `Laravel` و`Symfony` تشغّل نسبة ضخمة من ويب العالم. نموذجها الذهني الحاكم: كل طلب `HTTP` يبدأ بذاكرة نظيفة تقريبًا، ينفّذ، يرد، ويموت — نموذج «لا شيء مشترك» (`Shared-Nothing`) يبسّط التوسع الأفقي ويجعل تسرب الحالة بين الطلبات شبه مستحيل، مقابل إعادة تهيئة في كل طلب يعالجها `OPcache`. نبني هنا الخريطة: دورة حياة الطلب، أين تتفوق `PHP` وأين تدفع الثمن، ومقارنة صادقة مع `Node.js` و`Python`.",
     summaryEn:
       "The entry to the PHP 8.3+ course in the programming-languages domain, completing the backend-web picture alongside Node.js and Django. PHP is not the mixed-markup page language of many memories; today it is a gradually typed, mature object-oriented language with the Composer package system, PSR standards, and frameworks like Laravel and Symfony powering a huge share of the world's web. Its governing mental model: each HTTP request starts with nearly clean memory, executes, responds, and dies—a shared-nothing model that simplifies horizontal scaling and makes cross-request state leaks nearly impossible, at the cost of per-request setup that OPcache addresses. Here we build the map: the request lifecycle, where PHP wins and where it pays, and an honest comparison with Node.js and Python.",
-    duration: "70 دقيقة",
+    duration: "105 دقيقة",
     source: "https://www.php.net/manual/en/",
     prerequisitesAr: [
       "مجال لغات البرمجة؛ نفترض أساسيات برمجة و`HTML` وفكرة طلب واستجابة `HTTP`، ولا خبرة `PHP` إطلاقًا.",
@@ -476,7 +476,7 @@ export const phpUnit1Part1Lessons: CourseLesson[] = [
       "نبني بيئة عمل احترافية: تثبيت `PHP 8.3+` وامتداداته الأساسية، و`Composer` مدير الحزم الذي يولّد التحميل التلقائي بمعيار `PSR-4` فيربط فضاء الأسماء بالمجلدات، وبنية مشروع تفصل `public/` عن `src/` عن `tests/`، وخادم التطوير المدمج، وأوامر `composer.json` النصية. من هنا لا ملفات `include` متناثرة أبدًا؛ كل كلاس يُحمّل تلقائيًا وكل اعتماد موثّق بإصدار مقفل في `composer.lock`.",
     summaryEn:
       "We build a professional environment: installing PHP 8.3+ and its core extensions, Composer the package manager generating PSR-4 autoloading that maps namespaces to folders, a project layout separating public/ from src/ and tests/, the built-in dev server, and composer.json scripts. From here, no scattered include files ever; every class autoloads and every dependency is version-locked in composer.lock.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.php.net/manual/en/",
     prerequisitesAr: [
       "الدرس السابق: النموذج الذهني وملف `PHP` حديث.",
@@ -932,7 +932,7 @@ export const phpUnit1Part1Lessons: CourseLesson[] = [
       "قلب الانضباط الحديث: `declare(strict_types=1)` يمنع التحويلات الصامتة الخطيرة، وأنواع معلنة للوسائط والإرجاع والخصائص، وأنواع اتحاد وقابلة للخلو، ومصفوفات `PHP` الفريدة — قائمة وخريطة في بنية واحدة — مع دوالها الحديثة، ونصوص متعددة البايت آمنة للعربية عبر `mbstring`. هنا تتعلم لماذا `==` فخ ولماذا `===` عادة، وكيف تجعل الأنواع توثيقًا يفحصه المحرك.",
     summaryEn:
       "The heart of modern discipline: declare(strict_types=1) blocks dangerous silent coercions, declared types for parameters, returns, and properties, union and nullable types, PHP's unique arrays—list and map in one structure—with their modern functions, and multibyte-safe strings for Arabic via mbstring. Here you learn why == is a trap and === a habit, and how types become documentation the engine checks.",
-    duration: "70 دقيقة",
+    duration: "90 دقيقة",
     source: "https://www.php.net/manual/en/",
     prerequisitesAr: [
       "الدروس السابقة: ملف حديث وبنية مشروع `Composer`.",

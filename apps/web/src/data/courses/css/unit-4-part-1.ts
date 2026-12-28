@@ -11,7 +11,7 @@ export const cssUnit4Part1: CourseLesson[] = [
       "الانتقال من الاستجابة المرتبطة بحجم الشاشة (`@media`) إلى مكوّنات ذكية مستقلة تتكيّف مع مساحة حاويتها المباشرة: `container-type: inline-size` مقابل `size`، التسمية بـ`container-name`، وحدات الحاوية (`cqi`, `cqb`)، قاعدة عدم قدرة الحاوية على الاستعلام عن نفسها، واستعلامات الأنماط (`@container style(...)`).",
     summaryEn:
       "Shift from viewport-bound `@media` rules to self-contained, reusable components that adapt to their parent container: `container-type: inline-size` vs. `size`, named containers, container query units (`cqi`, `cqb`), why containers cannot query themselves, and Style Queries.",
-    duration: "34 دقيقة",
+    duration: "70 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries",
     prerequisitesAr: [
@@ -74,6 +74,7 @@ export const cssUnit4Part1: CourseLesson[] = [
     font-size: clamp(1.05rem, 0.85rem + 2.2cqi, 1.55rem);
   }
 }`,
+          expectedOutput: "غلاف أضيق من 26rem ← بطاقة عمودية\nغلاف 26rem فأكثر ← عمودان: 10rem + الباقي، عنوان أكبر بـcqi",
           explanation: {
             ar: "لاحظ قاعدتين أساسيتين: الغلاف `.card-shell` يحمل `container` بينما الابن `.course-card` هو الذي يتغير داخل `@container`؛ والوحدة `cqi` تقيس `1%` من عرض الحاوية نفسها!",
             en: "Notice two core rules: `.card-shell` declares `container` while its descendant `.course-card` adapts inside `@container`, and `cqi` measures `1%` of the container's inline size.",
@@ -352,7 +353,7 @@ export const cssUnit4Part1: CourseLesson[] = [
       "هندسة الحركة السلسة بسرعة 60–120 إطارًا بالثانية: الفارق بين `transition` و`@keyframes`، منحنيات التوقيت `cubic-bezier()` و`linear()` للحركة النابضية، تحريك الظهور من `display: none` عبر `@starting-style` و`transition-behavior: allow-discrete`، حصر الحركة في طبقة الـCompositor، واحترام `prefers-reduced-motion` وفق WCAG.",
     summaryEn:
       "Engineer silky 60–120fps motion: `transition` vs. `@keyframes`, `cubic-bezier()` and spring-like `linear()` easing, entry animations from `display: none` via `@starting-style` + `transition-behavior: allow-discrete`, compositor-only properties, and WCAG `prefers-reduced-motion`.",
-    duration: "34 دقيقة",
+    duration: "65 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Animations/Using",
     prerequisitesAr: [
@@ -435,6 +436,7 @@ export const cssUnit4Part1: CourseLesson[] = [
     scroll-behavior: auto !important;
   }
 }`,
+          expectedOutput: "إشعار يظهر منزلقًا من أسفل 0.75rem مع تلاشٍ خلال 220ms\nمع prefers-reduced-motion: الحركات شبه فورية (0.01ms)",
           explanation: {
             ar: "تُظهر `@starting-style` الإشعار بسلاسة من أسفل دون `Layout Reflow`، ولاحظ استخدام `0.01ms` بدل `0s` في كتلة `prefers-reduced-motion` حتى تظل أحداث JavaScript مثل `transitionend` تعمل دون تعطّل!",
             en: "`@starting-style` animates entry cleanly without reflow; notice `0.01ms` instead of `0s` in the reduced-motion block so JS `transitionend` listeners still fire reliably.",
@@ -691,7 +693,7 @@ export const cssUnit4Part1: CourseLesson[] = [
       "فهم الرياضيات العملية وراء `transform`: عدم التبديل في ترتيب الدوال (`translate` ثم `rotate` ≠ `rotate` ثم `translate`)، الخصائص المستقلة الحديثة (`translate`, `rotate`, `scale`) وترتيبها الثابت، `transform-origin`، الفضاء ثلاثي الأبعاد (`perspective`, `transform-style: preserve-3d`, `backface-visibility`)، وتأثير التحويل على سياق التكديس و`fixed`.",
     summaryEn:
       "Master CSS transform geometry: why function order is non-commutative (`translate` then `rotate` ≠ `rotate` then `translate`), individual transform properties (`translate`, `rotate`, `scale`), `transform-origin`, 3D depth (`perspective`, `preserve-3d`, `backface-visibility`), and Stacking Context side effects.",
-    duration: "28 دقيقة",
+    duration: "65 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Transforms/Using",
     prerequisitesAr: [
@@ -763,6 +765,7 @@ export const cssUnit4Part1: CourseLesson[] = [
 .flashcard-back {
   rotate: y 180deg;
 }`,
+          expectedOutput: "تمرير الفأرة أو تركيز لوحة المفاتيح ← البطاقة تنقلب 180° حول Y\nخلال 550ms ويظهر وجهها الخلفي",
           explanation: {
             ar: "تلاحظ استخدام `rotate: y 180deg` المستقلة و`:focus-within` حتى يستطيع مستخدم لوحة المفاتيح قلب البطاقة أيضًا لا مستخدم الفأرة فقط!",
             en: "Uses the individual 3D `rotate: y 180deg` property and `:focus-within` so keyboard users can flip the card just like mouse users.",
@@ -1017,7 +1020,7 @@ export const cssUnit4Part1: CourseLesson[] = [
       "تطبيق متقدم لهندسة التسمية والمكوّنات في فرق كبيرة: التشريح الدقيق لـBEM (`Block`, `Element`, `Modifier`) والأخطاء الخمسة القاتلة فيه، نموذج **CUBE CSS** (التكوين + الأدوات + الكتل + الاستثناءات بسمات `data-*`)، وضوابط **التعشيش الأصلي (`&` Native Nesting)** دون تضخيم الأولوية.",
     summaryEn:
       "Production-grade component CSS architecture: strict BEM (`Block`, `Element`, `Modifier`) rules and anti-patterns, the **CUBE CSS** model (Composition, Utility, Block, Exception via `data-*` attributes), and disciplined **Native CSS Nesting (`&`)** without specificity bloat.",
-    duration: "30 دقيقة",
+    duration: "65 دقيقة",
     source: "https://getbem.com/introduction/",
     prerequisitesAr: [
       "فهم التتالي والأولوية وطبقات `@layer` وتنظيم CSS من الوحدة الثالثة.",
@@ -1095,6 +1098,7 @@ export const cssUnit4Part1: CourseLesson[] = [
     }
   }
 }`,
+          expectedOutput: "زر تبويب أبيض ← hover: خلفية #f1f5f9\nتركيز لوحة مفاتيح ← إطار #1d4ed8 بسماكة 2px\nمحدد aria-selected ← خلفية #1d4ed8 ونص أبيض",
           explanation: {
             ar: 'ربط التنسيق بـ`&[aria-selected="true"]` يضمن أن الحالة البصرية وحالة قارئ الشاشة متطابقتان دائمًا بلا فئة مزدوجة `.is-active` قد تُنسى!',
             en: 'Styling `&[aria-selected="true"]` guarantees visual state and screen-reader ARIA state stay permanently synchronized.',

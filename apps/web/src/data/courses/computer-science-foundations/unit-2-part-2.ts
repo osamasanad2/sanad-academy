@@ -11,7 +11,7 @@ export const csFoundationsUnit2Part2Lessons: CourseLesson[] = [
       "كيف يفهم الحاسوب شيفرتك؟ تحليل معجمي ونحوي وشجرة AST وتحليل دلالي وتوليد شيفرة وتحسين، وفرق مترجم ومفسر وآلة افتراضية وJIT، ورسائل أخطاء تقرأ كخريطة لا كتهديد، قبل تعمق اللغات والمترجمات لاحقا.",
     summaryEn:
       "How does the computer understand your code? Lexical and syntax analysis, AST, semantic analysis, code generation and optimization, compiler versus interpreter versus virtual machine and JIT, and error messages read as a map not a threat, before deepening languages and compilers later.",
-    duration: "65 دقيقة",
+    duration: "85 دقيقة",
     source: "https://docs.python.org/3/reference/index.html",
     prerequisitesAr: [
       "الدرس السابق: لغات وأنماط وأنواع.",
@@ -464,7 +464,7 @@ fix the cause: check b != 0 before dividing`,
       "كيف تصل رسالتك عبر قارات في أجزاء ثانية؟ حزم وعناوين IP وأسماء DNS وTCP وUDP وHTTP وHTTPS وطبقات بروتوكولات ونموذج عميل وخادم، خريطة مؤسسة قبل كورسات الشبكات والأمن المتخصصة، وتشخيص أعطال اتصال بمنهج طبقات.",
     summaryEn:
       "How does your message cross continents in fractions of a second? Packets, IP addresses, DNS names, TCP and UDP, HTTP and HTTPS, protocol layers, and client-server model—a founding map before specialized networking and security courses, plus layer-method connection troubleshooting.",
-    duration: "65 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.ietf.org/standards/rfcs/",
     prerequisitesAr: [
       "دروس معمارية وأنظمة تشغيل وطبقات.",
@@ -913,7 +913,7 @@ reassembled: hello internet`,
       "الأمن ليس إضافة أخيرة بل خاصية تصميم: سرية وسلامة وتوافر، ومصادقة وكلمات مرور ومفاتيح، وتشفير وتجزئة وتوقيع، وصلاحيات أقل امتياز، وتصيد وبرمجيات خبيثة، وخصوصية بيانات، خريطة دفاعية قبل كورسات الأمن المتخصصة.",
     summaryEn:
       "Security is not a final add-on but a design property: confidentiality, integrity, and availability, authentication, passwords and keys, encryption, hashing, and signatures, least-privilege permissions, phishing and malware, and data privacy—a defensive map before specialized security courses.",
-    duration: "65 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.cisa.gov/secure-our-world",
     prerequisitesAr: [
       "دروس شبكات وأنظمة تشغيل وصلاحيات.",

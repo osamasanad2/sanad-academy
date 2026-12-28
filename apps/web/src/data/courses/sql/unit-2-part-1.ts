@@ -10,7 +10,7 @@ export const sqlUnit2Part1Lessons: CourseLesson[] = [
       "نكمل خريطة الربط: الربط الذاتي لشجرة الموظفين ومديريهم، والربط ضدّي لمن لا مقابل له — عملاء بلا طلبات ومنتجات لم تُبع — بـLEFT JOIN مع IS NULL أو NOT EXISTS، والمتقاطع لتوليد التركيبات، والكامل لمطابقة مصدرين. مع مقارنة أداء ووضوح بين الصيغ المكافئة.",
     summaryEn:
       "Completing the join map: self-join for the employee-manager tree, anti-join for the unmatched—customers without orders, never-sold products—via LEFT JOIN with IS NULL or NOT EXISTS, cross join for generating combinations, and full join for reconciling two sources. With performance and clarity comparisons between equivalent forms.",
-    duration: "60 دقيقة",
+    duration: "80 دقيقة",
     source: "https://www.sqlite.org/lang_select.html",
     prerequisitesAr: [
       "الدرس السابق: INNER وLEFT وشرط ON مقابل WHERE.",
@@ -427,7 +427,7 @@ export const sqlUnit2Part1Lessons: CourseLesson[] = [
       "الاستعلام الفرعي استعلام داخل استعلام: قياسي يعيد قيمة واحدة للمقارنة بمتوسط، وصفّي مع IN وEXISTS، ومشتق في FROM كجدول مؤقت، ومرتبط يُقيَّم لكل صف خارجي. نتقن اختيار الصيغة الأوضح، ومتى يحوّل المحرك الفرعي إلى ربط، وفخاخ تعدد الصفوف وNULL.",
     summaryEn:
       "A subquery is a query inside a query: scalar returning one value to compare against an average, row-wise with IN and EXISTS, derived in FROM as a temporary table, and correlated evaluated per outer row. We master choosing the clearest form, when the engine rewrites subqueries as joins, and multi-row and NULL traps.",
-    duration: "65 دقيقة",
+    duration: "80 دقيقة",
     source: "https://www.sqlite.org/lang_expr.html",
     prerequisitesAr: [
       "الدروس السابقة: ربط ضدّي وتجميع وتصفية.",
@@ -878,7 +878,7 @@ export const sqlUnit2Part1Lessons: CourseLesson[] = [
       "WITH تسمي خطوات الاستعلام فتقرأ من الأعلى للأسفل كقصة: إيراد عملاء ثم ترتيبهم ثم أفضلهم. وCTE التكرارية تولّد سلاسل: أرقامًا وتقويم أيام وشجرة مديرين كاملة بمستوياتها. نتقن بنية التكرار بمرساة وخطوة وشرط توقف، وحمايتها من الحلقات اللانهائية.",
     summaryEn:
       "WITH names query steps so they read top to bottom like a story: customer revenue, then ranking, then the best. Recursive CTEs generate series: numbers, day calendars, and a full manager tree with levels. We master recursion structure—anchor, step, stop condition—and guard it against infinite loops.",
-    duration: "65 دقيقة",
+    duration: "80 دقيقة",
     source: "https://www.sqlite.org/lang_with.html",
     prerequisitesAr: [
       "الدرس السابق: جداول مشتقة وتجميع فوق تجميع.",

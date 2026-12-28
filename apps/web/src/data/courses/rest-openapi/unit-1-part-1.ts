@@ -11,7 +11,7 @@ export const restOpenapiUnit1Part1Lessons: CourseLesson[] = [
       "مدخل تأسيسي لدورة `REST/OpenAPI` يضع الواجهة في مكانها الصحيح من المسار الموجّه: بعد `JavaScript`/`TypeScript` ويفضّل بعد أساسيات باك إند مثل `Node.js` أو `Django`. نفكك قيود `REST` الستة كما صاغها Roy Fielding — العميل/الخادم، انعدام الحالة (`Statelessness`)، قابلية التخزين المؤقت (`Cacheability`)، الواجهة الموحدة (`Uniform Interface`)، النظام الطبقي (`Layered System`)، والشيفرة عند الطلب الاختيارية — ونربط كل قيد بقرار تصميمي يومي وبما يشتريه لك من قابلية توسع وتطور. ثم نقارن بصدق بين `REST` و`RPC` و`GraphQL` لتختار الأداة بحسب شكل المشكلة لا بحسب الموضة، ونقرأ رسالة `HTTP` كاملة سطرًا سطرًا بوصفها الوحدة التي تحمل كل هذه الدلالات.",
     summaryEn:
       "A foundational entry to the REST/OpenAPI course that places the API correctly in the guided path: after JavaScript/TypeScript and ideally after backend basics such as Node.js or Django. We unpack Fielding's six REST constraints—client-server, statelessness, cacheability, uniform interface, layered system, and optional code-on-demand—and tie each constraint to a daily design decision and to the scalability and evolvability it buys you. We then compare REST, RPC, and GraphQL honestly so you choose by problem shape rather than fashion, and read a complete HTTP message line by line as the unit carrying all of these semantics.",
-    duration: "55 دقيقة",
+    duration: "135 دقيقة",
     source: "https://www.rfc-editor.org/rfc/rfc9110.html",
     prerequisitesAr: [
       "إتمام `JavaScript` و`TypeScript` في المسار الموجّه؛ هذه الدورة متوسطة المستوى وتبني على قراءة الشيفرة وكتابتها بثقة.",
@@ -708,7 +708,7 @@ console.log("parsed body:", JSON.parse(parsed.body));`,
       "الدرس الثاني في وحدة أساسيات `REST`، ويفترض إتمام `JavaScript`/`TypeScript` ويفضّل أساسيات باك إند (`Node.js` أو `Django`) ضمن المسار الموجّه لهذه الدورة المتوسطة. هنا تتحول قيود الدرس الأول إلى حرفة يومية: كيف تستخرج الموارد من مجال الأعمال، وتسمّي المجموعات والعناصر بأسماء جمع ثابتة، وتقرر عمق التداخل (`Nesting`) دون مسارات لا نهائية، وتختار بين المعرّفات الرقمية و`UUID` والـ`slug` القابل للقراءة، وتفصل ما ينتمي إلى المسار عما ينتمي إلى سلسلة الاستعلام (`Query String`). الهدف أن يستطيع عميل رأى نقطة نهائية واحدة أن يخمن بقية الواجهة، وأن تبقى المسارات مستقرة سنوات لأنها عقد عام لا تفصيل تنفيذي.",
     summaryEn:
       "The second lesson in the REST foundations unit, assuming JavaScript/TypeScript completed and ideally backend basics (Node.js or Django) in this intermediate course's guided path. Here the first lesson's constraints become daily craft: how to extract resources from the business domain, name collections and items with stable plural nouns, decide nesting depth without endless paths, choose among numeric ids, UUIDs, and readable slugs, and separate what belongs in the path from what belongs in the query string. The goal is a client who has seen one endpoint guessing the rest of the API, and paths staying stable for years because they are a public contract, not an implementation detail.",
-    duration: "55 دقيقة",
+    duration: "130 دقيقة",
     source: "https://developer.mozilla.org/en-US/docs/Web/URI",
     prerequisitesAr: [
       "درس دلالات `HTTP` وأسلوب `REST` السابق: القيود والواجهة الموحدة وانعدام الحالة.",
@@ -1401,7 +1401,7 @@ console.log(splitPathQuery(
       "الدرس الثالث في وحدة أساسيات `REST` ضمن دورة متوسطة تفترض `JavaScript`/`TypeScript` ويفضّل أساسيات باك إند (`Node.js` أو `Django`). بعد تسمية الموارد في الدرس السابق، نعطيها أفعالها الموحدة: دلالات `GET` و`POST` و`PUT` و`PATCH` و`DELETE` و`HEAD` و`OPTIONS`، ومفهوما الأمان (`Safe`) وعدم التكرار (`Idempotent`) اللذان يحكمان إعادة المحاولة والتخزين المؤقت والزحف الآمن. ثم حرفة اختيار رمز الحالة: عائلات `2xx` و`3xx` و`4xx` و`5xx`، وقرارات دقيقة مثل `201` مع `Location`، و`204` مقابل `200`، و`409` مقابل `412`، و`422` مقابل `400`، و`401` مقابل `403`، حتى يقرأ أي عميل أو وسيط نتيجتك دون وثائق جانبية.",
     summaryEn:
       "The third lesson in the REST foundations unit of an intermediate course assuming JavaScript/TypeScript and ideally backend basics (Node.js or Django). After naming resources in the previous lesson, we give them their uniform verbs: the semantics of GET, POST, PUT, PATCH, DELETE, HEAD, and OPTIONS, and the safety and idempotency concepts governing retries, caching, and safe crawling. Then the craft of status-code choice: the 2xx, 3xx, 4xx, and 5xx families, and precise decisions such as 201 with Location, 204 versus 200, 409 versus 412, 422 versus 400, and 401 versus 403, so any client or intermediary reads your outcome without side documentation.",
-    duration: "60 دقيقة",
+    duration: "130 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods",
     prerequisitesAr: [
@@ -2127,7 +2127,7 @@ for (const [name, patch] of scenarios) {
       "الدرس الرابع في وحدة أساسيات `REST` ضمن دورة متوسطة تفترض `JavaScript`/`TypeScript` ويفضّل أساسيات باك إند (`Node.js` أو `Django`). بعد الموارد والمناهج والرموز، ندرس طبقة البيانات الوصفية التي تجعل الرسالة وصفية ذاتيًا: ترويسات الطلب والرد الأساسية، وأنواع الوسائط (`Media Types`) و`Accept` و`Content-Type`، والتفاوض على اللغة والترميز والضغط، والترويسات الشرطية بمدخل تأسيسي (`ETag` و`If-None-Match` و`If-Match`)، ومتى تستحق ترويسة مخصصة وجودها ومتى تكون عبئًا، ونظافة الترويسات أمنيًا من تسريب المعلومات وحقن الترويسات وكشف البنية الداخلية. الهدف أن تقرأ أي تبادل `HTTP` وتفهم من قرر ماذا ولماذا.",
     summaryEn:
       "The fourth lesson in the REST foundations unit of an intermediate course assuming JavaScript/TypeScript and ideally backend basics (Node.js or Django). After resources, methods, and codes, we study the metadata layer making messages self-descriptive: core request and response headers, media types with `Accept` and `Content-Type`, negotiation of language, charset, and compression, conditional headers as a foundation (`ETag`, `If-None-Match`, `If-Match`), when a custom header earns its existence and when it is a burden, and header hygiene security from information leakage, header injection, and internal-structure disclosure. The goal is reading any HTTP exchange and understanding who decided what and why.",
-    duration: "55 دقيقة",
+    duration: "125 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers",
     prerequisitesAr: [

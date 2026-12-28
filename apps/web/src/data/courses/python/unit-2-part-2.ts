@@ -11,7 +11,7 @@ export const pythonUnit2Part2: CourseLesson[] = [
       'التعامل الحديث مع مسارات نظام الملفات باستخدام `pathlib.Path` بدلًا من `os.path`، القراءة والكتابة النصية الآمنة بترميز `encoding="utf-8"`، بثّ الملفات الضخمة سطرًا بسطر بذاكرة ثابتة، معالجة البيانات عبر `json` (`load`/`dump`) و`csv` (`DictReader`/`DictWriter` مع `newline=""`)، والدفاع ضد ثغرة اختراق المسار (`path traversal`) باستخدام `.resolve()` و`.is_relative_to()`.',
     summaryEn:
       'Modern filesystem handling with `pathlib.Path` over `os.path`, safe text I/O with explicit `encoding="utf-8"`, streaming large files line-by-line in constant memory, structured data with `json` (`load`/`dump`) and `csv` (`DictReader`/`DictWriter` with `newline=""`), and defending against path traversal with `.resolve()` and `.is_relative_to()`.',
-    duration: "60 دقيقة",
+    duration: "95 دقيقة",
     source: "https://docs.python.org/3/library/pathlib.html",
     prerequisitesAr: [
       "فهم الدوال، والقوائم، والقواميس، والحلقات التكرارية في Python 3.12+.",
@@ -279,6 +279,7 @@ def count_errors(log_path: Path) -> int:
             if "ERROR" in line:
                 errors += 1
     return errors`,
+          expectedOutput: "لا طباعة داخل الدالة؛ مثال:\n>>> count_errors(Path('app.log'))\n3\n(إذا احتوى الملف 3 أسطر فيها ERROR)",
           explanation: {
             ar: "كل دورة في الحلقة تعالج سطرًا واحدًا ثم تتيح لجامع القمامة التخلّص منه قبل قراءة السطر التالي.",
             en: "Each loop iteration inspects a single line and discards it before fetching the next, making it safe for very large log files.",
@@ -436,6 +437,7 @@ def resolve_safe_path(base_dir: Path, user_input: str) -> Path:
     if not target.is_relative_to(base):
         raise ValueError(f"Path escapes allowed directory: {user_input!r}")
     return target`,
+          expectedOutput: ">>> resolve_safe_path(Path('/srv/files'), 'docs/a.txt')\nPosixPath('/srv/files/docs/a.txt')\n>>> resolve_safe_path(Path('/srv/files'), '../secret.txt')\nValueError: Path escapes allowed directory: '../secret.txt'",
           explanation: {
             ar: "تحقّق `target.is_relative_to(base)` يعمل على مستوى أجزاء المسار الحقيقية بعد فكّ الروابط الرمزية، ويرفض أي مسار يخرج من `base`.",
             en: "`target.is_relative_to(base)` checks path-component containment after resolving `..` and symlinks, rejecting any attempt to escape `base`.",
@@ -772,7 +774,7 @@ with tempfile.TemporaryDirectory() as tmp:
       "إدارة الأخطاء باحترافية في Python 3.12+: تدفّق `try/except/else/finally`، التسلسل الهرمي بين `BaseException` و`Exception`، سبب خطورة `except:` الفارغة، ربط الاستثناءات عبر `raise ... from err`، تصميم استثناءات مخصّصة نظيفة، وبناء مديري السياق باستخدام `with` و`__enter__`/`__exit__` و`@contextlib.contextmanager`.",
     summaryEn:
       "Robust error handling in Python 3.12+: `try/except/else/finally` control flow, the `BaseException` vs. `Exception` hierarchy, why bare `except:` is dangerous, exception chaining with `raise ... from err`, custom domain exceptions, and context managers via `with`, `__enter__`/`__exit__`, and `@contextlib.contextmanager`.",
-    duration: "60 دقيقة",
+    duration: "90 دقيقة",
     source: "https://docs.python.org/3/tutorial/errors.html",
     prerequisitesAr: [
       "أساسيات الفئات والتوابع في Python أو فهم مبسّط للوراثة والتوابع الخاصة (`dunder methods`).",

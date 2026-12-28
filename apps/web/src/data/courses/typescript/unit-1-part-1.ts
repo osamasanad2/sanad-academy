@@ -9,7 +9,7 @@ export const tsUnit1Part1Lessons: CourseLesson[] = [
       "فهم التصنيف البنيوي للأنواع ومحوها وقت الترجمة، وتكوين مترجم tsc وخيارات الوضع الصارم وخريطة الترحيل التدريجي من JavaScript.",
     summaryEn:
       "Understand structural typing and compile-time type erasure, configure the tsc compiler and strict-mode flags, and plan gradual JavaScript migration.",
-    duration: "55 min",
+    duration: "95 دقيقة",
     source: "https://www.typescriptlang.org/docs/handbook/tsconfig-json.html",
     prerequisitesAr: [
       "إلمام أساسـي بلغة JavaScript الحديثة (ES2020+) وبنية الوحدات (ES Modules).",
@@ -594,7 +594,7 @@ console.log(describeConfig(config));`,
       "إتقان الأنواع الأولية والمصفوفات والصفوف الثابتة، وفهم استنتاج النوع، والتمييز الصارم بين any وunknown وnever وvoid واستخدام as const وsatisfies.",
     summaryEn:
       "Master primitives, arrays, readonly tuples, type inference, the critical difference between any and unknown, never vs void, as const, and satisfies.",
-    duration: "55 min",
+    duration: "85 دقيقة",
     source: "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
     prerequisitesAr: [
       "إتمام درس إعداد TypeScript وبنية tsconfig.json.",
@@ -1059,7 +1059,7 @@ console.log(formatLevel("advanced"), formatLevel(123));`,
       "بناء نماذج حالة دقيقة بالأنواع الاتحادية والتقاطعية، والاتحادات المميَّزة، واستخدام typeof وinstanceof وin وحراس النوع المخصصة is، وفحص الشمولية بـ never.",
     summaryEn:
       "Model exact domain states with unions, intersections, and discriminated unions; narrow types using typeof, instanceof, in, custom type predicates, and never exhaustiveness checks.",
-    duration: "60 min",
+    duration: "85 دقيقة",
     source: "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
     prerequisitesAr: [
       "إتقان الأنواع الأساسية والاستنتاج وunknown مقابل any.",
@@ -1558,7 +1558,7 @@ console.log(area({ kind: "circle", radius: 3 }), area({ kind: "rect", width: 4, 
       "تصميم أشكال الكائنات بدقة باستخدام الخصائص الاختيارية وreadonly، وتوقيعات الفهرس وRecord، والفروق الجوهرية بين interface وtype، وفحوص الخصائص الزائدة وحدود DTO.",
     summaryEn:
       "Design robust object shapes with optional and readonly properties, index signatures and Record, interface vs type trade-offs, excess property checks, immutability, and DTO boundaries.",
-    duration: "55 min",
+    duration: "85 دقيقة",
     source: "https://www.typescriptlang.org/docs/handbook/2/objects.html",
     prerequisitesAr: [
       "إتمام دروس الأنواع الأساسية والاستنتاج والأنواع الاتحادية.",

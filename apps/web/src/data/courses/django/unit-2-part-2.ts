@@ -11,7 +11,7 @@ export const djangoUnit2Part2Lessons: CourseLesson[] = [
       "من استعلامات الوحدة الأولى إلى `ORM` احترافي في Django 5.x: عبور العلاقات (`Relationship Lookups`) بعلامة الشرطتين `__` والعلاقات العكسية، كائنات `Q` و`F` للشروط المركبة والمقارنات والتحديثات الذرية، التجميع (`Aggregation`) بـ`aggregate` والتعليق (`Annotation`) بـ`annotate` مع `Count` و`Avg` و`Sum` وترشيح المجموعات، مشكلة `N+1` الشهيرة وتشخيصها وعلاجها بـ`select_related` للعلاقات الأمامية و`prefetch_related` للعكسية والكثيرة، وقياس الاستعلامات بـ`connection.queries` و`assertNumQueries` قبل أي تحسين.",
     summaryEn:
       "From Unit 1 queries to professional ORM in Django 5.x: traversing relations with double-underscore lookups and reverse relations; `Q` and `F` objects for compound conditions, comparisons, and atomic updates; aggregation with `aggregate` and annotation with `annotate` using `Count`, `Avg`, and `Sum` plus group filtering; the famous N+1 problem, diagnosing it and curing it with `select_related` for forward relations and `prefetch_related` for reverse and many-to-many ones; and measuring queries with `connection.queries` and `assertNumQueries` before optimizing anything.",
-    duration: "70 دقيقة",
+    duration: "120 دقيقة",
     source: "https://docs.djangoproject.com/en/5.2/topics/db/queries/",
     prerequisitesAr: [
       "نماذج الوحدة الأولى وعلاقاتها: `ForeignKey` و`ManyToManyField` و`OneToOneField` والهجرات.",
@@ -710,7 +710,7 @@ print(f"aggregate summary: {queries} query for the whole dashboard")
       "ثلاث آليات عرضية في Django 5.x تعمل حول العروض لا داخلها: كتابة وسيط (`Middleware`) مخصص بنمط المصنع الحديث لمهام مثل قياس الزمن وترويسات الأمان وتسجيل الطلبات مع فهم ترتيب الطبقات، الإشارات (`Signals`) مثل `post_save` و`user_logged_in` ومتى تكون فك ارتباط نظيفًا ومتى تتحول إلى منطق خفي يصعب تتبّعه، والتخزين المؤقت (`Caching`) بمستوياته: ذاكرة `Redis`، تخزين الصفحة الكاملة، أجزاء القوالب، وواجهة `cache` البرمجية، مع إبطال (`Invalidation`) واعٍ ومفاتيح ومهل مدروسة.",
     summaryEn:
       "Three cross-cutting mechanisms in Django 5.x that work around views, not inside them: writing custom middleware in the modern factory style for timing, security headers, and request logging, understanding layer order; signals such as `post_save` and `user_logged_in`, when they are clean decoupling and when they become hidden logic that is hard to trace; and caching at its levels—Redis memory, full-page cache, template fragments, and the programmatic `cache` API—with deliberate invalidation, keys, and timeouts.",
-    duration: "65 دقيقة",
+    duration: "125 دقيقة",
     source: "https://docs.djangoproject.com/en/5.2/topics/http/middleware/",
     prerequisitesAr: [
       "دورة الطلب والاستجابة وترتيب `MIDDLEWARE` الافتراضي من دروس الوحدة الأولى.",
@@ -1459,7 +1459,7 @@ print(popular_courses(), "computations after invalidation:", computations)
       "خاتمة الوحدة الثانية بمنظومة دفاع Django 5.x كاملة: حماية `CSRF` بالرموز والكوكيز ومتى يُستخدم `csrf_exempt` بحذر شديد، منع `XSS` بالهروب التلقائي في القوالب وخطورة `|safe` و`mark_safe`، منع حقن `SQL` بمعاملات `ORM` وخطورة `raw` و`extra` مع مدخلات غير معقّمة، حماية خطف النقر (`Clickjacking`) بترويسة `X-Frame-Options`، إعدادات إنتاج آمنة (`DEBUG=False` و`ALLOWED_HOSTS` و`HTTPS` وكوكيز آمنة و`HSTS`) يفحصها `manage.py check --deploy`، ثم مشروع وحدة متكامل يجمع المصادقة والصلاحيات والعروض الأصنافية والأداء والتحصين.",
     summaryEn:
       "Closing Unit 2 with Django 5.x's complete defense system: CSRF protection via tokens and cookies and when `csrf_exempt` is used with extreme caution; XSS prevention via template autoescaping and the danger of `|safe` and `mark_safe`; SQL injection prevention via ORM parameterization and the danger of `raw` and `extra` with unsanitized input; clickjacking protection via the `X-Frame-Options` header; secure production settings (`DEBUG=False`, `ALLOWED_HOSTS`, HTTPS, secure cookies, HSTS) verified by `manage.py check --deploy`; then a complete unit project combining auth, permissions, class-based views, performance, and hardening.",
-    duration: "75 دقيقة",
+    duration: "120 دقيقة",
     source: "https://docs.djangoproject.com/en/5.2/topics/security/",
     prerequisitesAr: [
       "وحدة Django الثانية كاملة: المصادقة والجلسات والصلاحيات والعروض الأصنافية والوسائط.",

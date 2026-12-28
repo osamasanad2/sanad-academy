@@ -11,7 +11,7 @@ export const jsUnit1Part2: CourseLesson[] = [
       "الدالة كائن من الدرجة الأولى: الفرق بين `function declaration` و`function expression` و`arrow function`، المعاملات الافتراضية و`rest` و`spread`، الدوال النقية، مكدس الاستدعاءات (`call stack`) وتجاوزه في الاستدعاء الذاتي، و`IIFE` والدوال الراجعة `callbacks`.",
     summaryEn:
       "Functions as first-class objects: declarations vs. expressions vs. arrows, default/rest parameters and spread, pure functions, the call stack and stack overflow in recursion, IIFEs, and callbacks.",
-    duration: "40 دقيقة",
+    duration: "70 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions",
     prerequisitesAr: [
@@ -456,7 +456,7 @@ console.log(countDown(5));
       "النطاق اللغوي (`lexical scope`)، سلسلة النطاق، سياقات التنفيذ وسجلات البيئة في ECMA-262، الإغلاق (`closure`) وكيف يحتفظ بالمتغيرات، خطأ الحلقة الكلاسيكي بين `var` و`let`، نمط الوحدة، وآثار الذاكرة، والعدّادات و`memoization`.",
     summaryEn:
       "Lexical scope, the scope chain, execution contexts and environment records per ECMA-262, closures and variable retention, the classic loop bug with `var` vs. `let`, the module pattern, memory implications, counters, and memoization.",
-    duration: "42 دقيقة",
+    duration: "70 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures",
     prerequisitesAr: [
@@ -898,7 +898,7 @@ console.log(slowSquare(6), slowSquare(6));`,
       "كيف تُحدَّد قيمة `this` وقت الاستدعاء: الربط الافتراضي، الضمني، الصريح (`call`/`apply`/`bind`)، و`new`؛ وكيف تأخذ الدوال السهمية `this` لغويًا، وفقدان `this` في الدوال الراجعة، وأثر `strict mode`، و`globalThis`.",
     summaryEn:
       "How `this` is determined at call time: default, implicit, explicit (`call`/`apply`/`bind`), and `new` binding; arrows with lexical `this`, losing `this` in callbacks, strict mode effects, and `globalThis`.",
-    duration: "38 دقيقة",
+    duration: "65 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this",
     prerequisitesAr: [

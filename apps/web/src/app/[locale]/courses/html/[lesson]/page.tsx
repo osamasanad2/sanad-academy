@@ -80,6 +80,7 @@ export default async function HtmlLessonPage({ params }: LessonPageProps) {
       ? {
           language: "HTML",
           snippet: section.code,
+          expectedOutput: section.expectedOutput,
           explanation: section.codeExplanation,
         }
       : undefined,

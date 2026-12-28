@@ -11,7 +11,7 @@ export const phpUnit1Part2Lessons: CourseLesson[] = [
       "منطق `PHP` الحديث: `match` الصارم الشامل بدل `switch` الرخو المتسرب، ووسائط مسماة وافتراضية ومتغيرة العدد، وإغلاقات تلتقط محيطها ودوال سهمية مختصرة، ومولّدات (`Generators`) تنتج قيمًا كسولة بذاكرة ثابتة. هذه الأدوات تحوّل كودًا إجرائيًا متشعبًا إلى تعبيرات واضحة قابلة للاختبار، وهي لغة الأطر اليومية في المسارات والوسطاء والاستعلامات.",
     summaryEn:
       "Modern PHP logic: strict exhaustive match instead of loose fall-through switch, named, default, and variadic arguments, closures capturing their scope and terse arrow functions, and generators yielding lazy values in constant memory. These tools turn tangled procedural code into clear testable expressions and are the daily language of frameworks in routes, middleware, and queries.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.php.net/manual/en/",
     prerequisitesAr: [
       "الأنواع الصارمة والمصفوفات من الدرس السابق.",
@@ -473,7 +473,7 @@ export const phpUnit1Part2Lessons: CourseLesson[] = [
       "قلب تصميم `PHP` الحديث: كلاسات نهائية افتراضيًا في تفكيرك، وخصائص مروّجة ثابتة، وواجهات تعرّف عقودًا تُحقن اعتمادياتها في المنشئ، وسمات (`Traits`) لمشاركة سلوك أفقي، وتعدادات مكتوبة تحمل سلوكًا، وكلاسات مجردة عند الحاجة. هنا تنتقل من سكربتات إلى تصميم قابل للاختبار والتبديل: برمج ضد واجهة، واحقن من الخارج، واجعل الحالة ثابتة ما أمكن.",
     summaryEn:
       "The heart of modern PHP design: classes final by default in your thinking, promoted readonly properties, interfaces defining contracts injected through constructors, traits sharing horizontal behavior, backed enums carrying behavior, and abstract classes when needed. Here you move from scripts to testable, swappable design: program against an interface, inject from outside, and keep state immutable where possible.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.php.net/manual/en/",
     prerequisitesAr: [
       "التحكم والدوال والإغلاقات من الدرس السابق.",
@@ -930,7 +930,7 @@ export const phpUnit1Part2Lessons: CourseLesson[] = [
       "معالجة أخطاء ناضجة: استثناءات مكتوبة بتسلسل واضح بدل قيم إرجاع غامضة، و`try/catch/finally` بلا ابتلاع صامت، وتواريخ ثابتة `DateTimeImmutable` بمناطق زمنية صريحة، وملفات بتدفقات ومقابض تُغلق حتميًا ومسارات آمنة ضد الاختراق. هذه الطبقة تفصل كودًا يعمل في العرض عن كود يصمد في الإنتاج عند أول قرص ممتلئ أو تاريخ صيفي.",
     summaryEn:
       "Mature error handling: typed exceptions in a clear hierarchy instead of ambiguous return values, try/catch/finally without silent swallowing, immutable DateTimeImmutable with explicit timezones, and files via streams and handles closed deterministically with traversal-safe paths. This layer separates demo-working code from production-surviving code at the first full disk or daylight-saving date.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.php.net/manual/en/",
     prerequisitesAr: [
       "البرمجة الكائنية والواجهات من الدرس السابق.",
@@ -1388,7 +1388,7 @@ export const phpUnit1Part2Lessons: CourseLesson[] = [
       "مشروع وحدة يجمع الأساسيات في منتج صغير مكتمل: مكتبة تتبع مصروفات بسطر أوامر — كائنات قيمة ثابتة، وتعدادات فئات، واستثناءات مجال، ومصفوفات ومعالجة وظيفية، وتواريخ ثابتة، وحفظ `JSON` ذري — ببنية `Composer` و`PSR-4` ونقطة دخول `CLI`. معايير قبول قابلة قياس وبوابة وحدة 60% قبل الانتقال لويب وقواعد بيانات الوحدة الثانية.",
     summaryEn:
       "A unit project gathering the foundations into a small complete product: a command-line expense-tracker library—immutable value objects, category enums, domain exceptions, arrays with functional processing, immutable dates, and atomic JSON persistence—with Composer PSR-4 layout and a CLI entry point. Measurable acceptance criteria and a 60% unit gate before moving to the web and databases of unit two.",
-    duration: "70 دقيقة",
+    duration: "90 دقيقة",
     source: "https://www.php.net/manual/en/",
     prerequisitesAr: [
       "دروس الوحدة الأولى الستة كلها.",

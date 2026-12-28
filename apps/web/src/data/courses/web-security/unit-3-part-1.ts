@@ -11,7 +11,7 @@ export const webSecurityUnit3Part1Lessons: CourseLesson[] = [
       "بعض أخطر الثغرات ليست أخطاء كود بل تصميمًا يسمح بإساءة شرعية الشكل: كوبون يستخدم ألف مرة، سعر يعدل من العميل، سباق طلبات يصرف رصيدًا مرتين، استعادة حساب بأسئلة ضعيفة. نبني تصميمًا آمنًا بحالات إساءة قبل البناء، وسلطة خادم على الأسعار والأرصدة، واتساق معاملات وقفل وIdempotency، وحدود معدل وحصص، ومراجعة منطق أعمال لا تراها الماسحات.",
     summaryEn:
       "Some of the most dangerous flaws are not code errors but designs permitting legitimate-shaped abuse: a coupon reused a thousand times, a price edited by the client, a request race spending a balance twice, account recovery via weak questions. We build secure design with abuse cases before building, server authority over prices and balances, transaction consistency, locking, and idempotency, rate limits and quotas, and business-logic review scanners cannot see.",
-    duration: "65 دقيقة",
+    duration: "90 دقيقة",
     source: "https://owasp.org/www-project-top-ten/",
     prerequisitesAr: [
       "نمذجة تهديدات وSTRIDE من الدرس الأول بعمق تصميم.",
@@ -475,7 +475,7 @@ search {'per_user': '60/min'}`,
       "واجهة API باب تطبيقك البرمجي: كل مسار وبارامتر وحقل رد سطح قرار أمني. نطبق أمن API بمنهج OWASP API Security: تفويض كائن ووظيفة لكل مسار، مصادقة وحدود معدل وحجم، تحقق مخطط صارم وحقول رد دنيا، GraphQL بعمق وتعقيد وصلاحيات حقول، مفاتيح API وOAuth بنطاقات ضيقة، وإصدارات وجرد مسارات لا ينسى قديمًا مكشوفًا.",
     summaryEn:
       "An API is your app's programmatic door: every path, parameter, and response field is a security-decision surface. We apply API security in the OWASP API Security spirit: object and function authorization per path, authentication with rate and size limits, strict schema validation and minimal response fields, GraphQL with depth, complexity, and field permissions, API keys and OAuth with narrow scopes, and versioning plus path inventory never forgetting an exposed legacy route.",
-    duration: "70 دقيقة",
+    duration: "90 دقيقة",
     source: "https://owasp.org/www-project-api-security/",
     prerequisitesAr: [
       "REST وOpenAPI وتفويض كائنات وCSRF وكوكيز من دروس سابقة.",
@@ -945,7 +945,7 @@ search {'per_user': '60/min'}`,
       "تطبيقك يقف على مئات الحزم وصور حاويات وخط بناء وخدمات سحابية؛ ثغرة أو اختراق في أي منها يصبح ثغرتك. نبني سلسلة إمداد آمنة: جرد مكونات SBOM وفحص ثغرات SCA وتحديث منضبط، ملفات قفل وتوقيع وتحقق، خط بناء بصلاحيات ضيقة وأسرار محمية، وإعدادات إنتاج مقواة بلا افتراضيات ولا صفحات خطأ مفصلة ولا تخزين عام.",
     summaryEn:
       "Your app stands on hundreds of packages, container images, a build pipeline, and cloud services; a flaw or compromise in any becomes yours. We build a secure supply chain: component inventory (SBOM) and vulnerability scanning (SCA) with disciplined updating, lockfiles with signing and verification, a build pipeline with narrow permissions and protected secrets, and hardened production configuration without defaults, verbose errors, or public storage.",
-    duration: "65 دقيقة",
+    duration: "90 دقيقة",
     source: "https://www.cisa.gov/secure-our-world",
     prerequisitesAr: [
       "OWASP: مكونات ضعيفة وإعداد خاطئ وفشل سلامة عائلات مستقلة.",
@@ -1408,7 +1408,7 @@ search {'per_user': '60/min'}`,
       "اختراق لا تراه يستمر شهورًا: سجلات غائبة أو غارقة أو مسربة أسرارًا، وتنبيهات لا يقرؤها أحد، واستجابة مرتجلة وقت ذعر. نبني رؤية ويب عملية: سجل تدقيق لأحداث حساسة منقّى، مقاييس وتنبيهات حاسمة قليلة، كشف أنماط هجوم تطبيقية، وبلاي بوك استجابة بأدوار واحتواء واستئصال واستعادة ودروس، وتمارين طاولة قبل حادث حقيقي.",
     summaryEn:
       "A breach you cannot see lasts months: absent, drowning, or secret-leaking logs; alerts nobody reads; improvised response in panic. We build practical web visibility: sanitized audit logging for sensitive events, few decisive metrics and alerts, application attack-pattern detection, and an incident-response playbook with roles, containment, eradication, recovery, and lessons, plus tabletop exercises before a real incident.",
-    duration: "65 دقيقة",
+    duration: "90 دقيقة",
     source: "https://www.nist.gov/cybersecurity",
     prerequisitesAr: [
       "أسرار وسجلات نظيفة وتفويض ومصادقة من دروس سابقة.",

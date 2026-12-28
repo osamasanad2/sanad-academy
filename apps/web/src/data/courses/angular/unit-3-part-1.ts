@@ -11,7 +11,7 @@ export const angularUnit3Part1: CourseLesson[] = [
       "تحسين سرعة التحميل والتفاعل في تطبيقات Angular 19 باستخدام كتل التأجيل `@defer` (`on viewport` و`on interaction` و`@placeholder` و`@loading` و`@error`)، وتقليص دورات كشف التغيّر عبر `ChangeDetectionStrategy.OnPush` ونمط Zoneless المدعوم بـ Signals، وتحسين صور LCP عبر `NgOptimizedImage`، وتفعيل SSR مع التفعيل التدريجي (Incremental Hydration) من `@angular/ssr`.",
     summaryEn:
       "Optimizing load and runtime performance in Angular 19 using `@defer` blocks (`on viewport`, `on interaction`, `@placeholder`, `@loading`, `@error`), minimizing change detection work with `OnPush` and signal-driven zoneless mode, optimizing LCP images with `NgOptimizedImage`, and enabling SSR with incremental hydration via `@angular/ssr`.",
-    duration: "60 دقيقة",
+    duration: "75 دقيقة",
     source: "https://angular.dev/guide/defer",
     prerequisitesAr: [
       "فهم مكوّنات Angular 19 المستقلة (Standalone) وتدفق التحكم المدمج (`@if` / `@for`).",
@@ -62,6 +62,7 @@ export const angularUnit3Part1: CourseLesson[] = [
 } @error {
   <p role="alert">Could not load analytics. Please retry later.</p>
 }`,
+          expectedOutput: "قبل الظهور ← هيكل رمادي placeholder\nأثناء التحميل ← Loading chart...\nعند دخوله الشاشة ← الرسم البياني نفسه\nعند فشل التحميل ← Could not load analytics. Please retry later.",
           explanation: {
             ar: "`prefetch on idle` يجلب شيفرة الرسم البياني عندما يكون المتصفح خاملًا، بينما لا يُنشَأ المكوّن فعليًا إلا عند دخول الـ placeholder نطاق الرؤية (`on viewport`).",
             en: "`prefetch on idle` downloads the chart chunk while the browser is idle, yet the component is only instantiated once the placeholder enters the viewport (`on viewport`).",
@@ -171,6 +172,7 @@ export class CartBadgeComponent {
     this.itemCount.update((count) => count + 1);
   }
 }`,
+          expectedOutput: "[يظهر] 0 items ← addOne() يجعلها 1 items (دون Zone.js)",
           explanation: {
             ar: "عند استدعاء `itemCount.update()` يتغيّر الـ Signal المقروء في القالب فيُجدول Angular تحديث هذا المكوّن وحده دون الحاجة إلى `Zone.js`.",
             en: "Calling `itemCount.update()` notifies Angular directly because `label()` is read in the template—no `Zone.js` required.",
@@ -222,6 +224,7 @@ import { Component } from "@angular/core";
   \`,
 })
 export class CourseHeroComponent {}`,
+          expectedOutput: "[يظهر] صورة 1200×630 بمساحة محجوزة مسبقًا (لا قفز في التخطيط)\nوتُحمَّل بأولوية عالية لأنها priority",
           explanation: {
             ar: "استبدال `src` بـ `ngSrc` مع `width` و`height` و`priority` يحجز مساحة الصورة مسبقًا لمنع اهتزاز الصفحة ويُعطيها أولوية تحميل عالية.",
             en: "Replacing `src` with `ngSrc` alongside explicit `width`/`height` and `priority` reserves layout space (preventing CLS) and elevates fetch priority.",
@@ -257,6 +260,7 @@ export const appConfig: ApplicationConfig = {
     provideClientHydration(withEventReplay(), withIncrementalHydration()),
   ],
 };`,
+          expectedOutput: "تصل الصفحة HTML جاهزة من الخادم، ونقرة مبكرة قبل التفعيل\nتُعاد بعد التفعيل فلا تضيع (withEventReplay)",
           explanation: {
             ar: "`withEventReplay()` يضمن عدم ضياع نقرات المستخدم المبكرة، بينما يسمح `withIncrementalHydration()` باستخدام محفزات `hydrate on` داخل كتل `@defer`.",
             en: "`withEventReplay()` replays early user interactions, while `withIncrementalHydration()` enables `hydrate on` triggers inside `@defer` blocks.",
@@ -490,7 +494,7 @@ export class PerfShowcaseComponent {
       "اختبار المكوّنات المستقلة والخدمات باستخدام `TestBed` و`ComponentFixture`، ومحاكاة طلبات الشبكة بأمان عبر `provideHttpClientTesting()` و`HttpTestingController`، وتطبيق إمكانية الوصول عبر Angular CDK (`FocusTrap` و`LiveAnnouncer` وتنقل لوحة المفاتيح)، ومراجعة قائمة أمان Angular: التعقيم التلقائي، وتدقيق `bypassSecurityTrust*`، وCSP، وعدم تخزين الأسرار في `environment.ts`.",
     summaryEn:
       "Testing standalone components and services with `TestBed` and `ComponentFixture`, mocking HTTP requests with `provideHttpClientTesting()` and `HttpTestingController`, implementing accessibility with Angular CDK (`FocusTrap`, `LiveAnnouncer`, keyboard UX), and applying Angular's security checklist: automatic sanitization, auditing `bypassSecurityTrust*`, CSP, and never storing secrets in `environment.ts`.",
-    duration: "55 دقيقة",
+    duration: "70 دقيقة",
     source: "https://angular.dev/guide/testing",
     prerequisitesAr: [
       "فهم المكوّنات المستقلة وحقن التبعيات (`inject`) و`HttpClient` في Angular 19.",
@@ -554,6 +558,7 @@ describe("CounterButtonComponent", () => {
     expect(button.textContent).toContain("Likes: 1");
   });
 });`,
+          expectedOutput: "$ ng test\n✓ increments the displayed count on click\n(Likes: 0 ← نقر ← Likes: 1)",
           explanation: {
             ar: "`setInput` يضبط المدخل كما لو كان من قالب أب، و`fixture.detectChanges()` يعكس تغيّر الحالة في عنصر DOM قبل التحقق.",
             en: "`setInput` drives the input just like a parent template binding, and `fixture.detectChanges()` flushes the updated DOM before asserting.",
@@ -612,6 +617,7 @@ describe("CoursesApiService", () => {
     req.flush([{ slug: "angular", title: "Angular 19" }]);
   });
 });`,
+          expectedOutput: "$ ng test\n✓ fetches courses from /api/courses\n(طلب GET واحد إلى /api/courses، والبيانات الوهمية slug=angular)",
           explanation: {
             ar: "ترتيب `provideHttpClient()` ثم `provideHttpClientTesting()` ضروري كي يستبدل Angular طبقة الاتصال الحقيقية بالطبقة الوهمية، و`verify()` يغلق الاختبار بأمان.",
             en: "Providing `provideHttpClient()` before `provideHttpClientTesting()` replaces the real HTTP backend with the mock controller, while `verify()` catches unexpected calls.",
@@ -655,6 +661,7 @@ export class ConfirmDialogComponent {
     await this.announcer.announce("Draft deleted", "polite");
   }
 }`,
+          expectedOutput: "[يظهر] حوار Delete draft? [Confirm] والتركيز محصور داخله\nالنقر ← يُعلن قارئ الشاشة: Draft deleted",
           explanation: {
             ar: "`cdkTrapFocus` يحصر التنقل بـ `Tab` داخل الحوار، و`LiveAnnouncer` يبلغ مستخدمي قارئ الشاشة بنجاح العملية دون نقل التركيز.",
             en: "`cdkTrapFocus` constrains `Tab` navigation within the dialog, and `LiveAnnouncer` informs screen-reader users of the completed action.",
@@ -939,7 +946,7 @@ export class AccessibleSaveComponent {
       "اختيار أداة إدارة الحالة المناسبة لحجم الميزة في Angular 19: بدءًا من Signals المحلية داخل المكوّن، مرورًا بخدمات Signals مع `asReadonly()` لحماية الحالة من التعديل العشوائي، ولمحة عملية عن `@ngrx/signals` (`signalStore`)، وتخزين حالة البحث والفلاتر القابلة للمشاركة داخل معلمات URL (`queryParams`)، وتجنّب `BehaviorSubject` الزائد للحالة المتزامنة.",
     summaryEn:
       "Scaling state cleanly in Angular 19: starting with local component Signals, graduating to Signal-based services exposing `asReadonly()`, an overview of NgRx SignalStore (`@ngrx/signals`), storing shareable filter/search state in URL query params, and avoiding redundant RxJS subjects for synchronous UI state.",
-    duration: "55 دقيقة",
+    duration: "70 دقيقة",
     source: "https://angular.dev/guide/signals",
     prerequisitesAr: [
       "إتقان `signal()` و`computed()` وأساسيات التوجيه (`Router` / `ActivatedRoute`).",
@@ -1067,10 +1074,10 @@ export interface CartItem {
 
 @Injectable({ providedIn: "root" })
 export class CartStoreService {
-  // Private writable state: mutations happen only inside this service
+  // حالة خاصة قابلة للكتابة: التعديلات داخل هذه الخدمة فقط
   private readonly _items = signal<readonly CartItem[]>([]);
 
-  // Public read-only contract + derived state
+  // عقد عام للقراءة فقط + حالة مشتقة
   readonly items = this._items.asReadonly();
   readonly count = computed(() => this._items().length);
   readonly total = computed(() =>
@@ -1085,6 +1092,7 @@ export class CartStoreService {
     this._items.update((list) => list.filter((item) => item.id !== id));
   }
 }`,
+          expectedOutput: "ابتداءً count() → 0 وtotal() → 0\naddItem({price:20,...}) ← count() → 1 وtotal() → 20\nremoveById ← ينقص العدد والمجموع فورًا",
           explanation: {
             ar: "`asReadonly()` يمنح المكوّنات حق القراءة التفاعلية فقط ويمنع `.set()` أو `.update()` خارج `CartStoreService`.",
             en: "`asReadonly()` gives components reactive read access while guaranteeing mutations only flow through `CartStoreService` methods.",
@@ -1141,6 +1149,7 @@ export const CoursesStore = signalStore(
     },
   })),
 );`,
+          expectedOutput: "setItems(['Angular','React']) ثم setQuery('ang')\n← filteredItems() → ['Angular']",
           explanation: {
             ar: "`patchState` يحدّث الحقول المطلوبة بشكل غير قابل للتغيير (Immutable)، وتبقى `filteredItems` متزامنة تلقائيًا عبر `withComputed`.",
             en: "`patchState` applies immutable partial updates, while `withComputed` keeps `filteredItems` automatically in sync.",
@@ -1193,6 +1202,7 @@ export class CourseFiltersComponent {
     });
   }
 }`,
+          expectedOutput: "ابتداءً ← Active filter: All\nنقر Filter Signals ← يصبح الرابط ?q=signals وActive filter: signals",
           explanation: {
             ar: "`queryParamsHandling: 'merge'` يحافظ على بقية معلمات الرابط (مثل `page` أو `sort`) عند تحديث `q` فقط.",
             en: "`queryParamsHandling: 'merge'` preserves existing query params (like `page` or `sort`) when updating only `q`.",

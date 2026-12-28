@@ -15,6 +15,12 @@ export default async function HtmlRoadmapPage() {
   const t = await getTranslations("Courses");
   const modules = getCourseModules("html");
   const lessonsSummary = getCourseLessonsSummary("html");
+  const totalHours = Math.round(
+    htmlLessons.reduce(
+      (sum, lesson) => sum + (Number.parseInt(lesson.duration, 10) || 0),
+      0,
+    ) / 60,
+  );
 
   return (
     <div className="bg-background py-12 sm:py-16">
@@ -23,7 +29,7 @@ export default async function HtmlRoadmapPage() {
           <div className="absolute -start-16 -top-24 size-64 rounded-full bg-primary-soft blur-3xl" />
           <div className="relative max-w-3xl">
             <p className="text-sm font-bold text-primary">
-              HTML · {t("beginner")}
+              HTML · {ar ? "مبتدئ إلى متقدم · من الصفر" : "Beginner to advanced · from zero"}
             </p>
             <h1 className="mt-3 text-3xl font-bold leading-snug text-foreground sm:text-4xl">
               <BilingualTitle
@@ -47,13 +53,17 @@ export default async function HtmlRoadmapPage() {
           </div>
         </header>
 
-        <section className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <section className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {[
             [ar ? "الوحدات (Modules)" : "Modules", String(modules.length)],
             [ar ? "الدروس (Lessons)" : "Lessons", String(htmlLessons.length)],
             [
               ar ? "اختبارات الوحدات (Module exams)" : "Module exams",
               String(modules.length),
+            ],
+            [
+              ar ? "المدة الكلية التقريبية" : "Approx. total duration",
+              ar ? `~${totalHours} ساعة` : `~${totalHours} hours`,
             ],
             [ar ? "درجة النجاح (Pass score)" : "Pass score", "60%"],
           ].map(([label, value]) => (

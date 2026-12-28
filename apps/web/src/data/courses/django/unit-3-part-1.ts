@@ -9,7 +9,7 @@ export const djangoUnit3Part1Lessons: CourseLesson[] = [
       "بناء واجهة `REST API` حديثة فوق Django 5.x باستخدام Django Ninja: إنشاء كائن `NinjaAPI` وتقسيم النقاط النهائية على موجّهات (`Routers`) بحسب المجال، تعريف مخططات إدخال وإخراج (`Schemas`) مبنية على `Pydantic` تتحقق من الأنواع والحدود قبل وصول البيانات إلى منطقك، ربط العمليات بنماذج `ORM` مع ردود حالة صريحة (`201`/`404`)، وفهم كيف تُولَّد وثائق `OpenAPI` تلقائيًا من توقيعات الدوال لتصبح عقدًا (`Contract`) بين الخادم والواجهة الأمامية كما في مشروع أكاديمية سند نفسه.",
     summaryEn:
       "Building a modern REST API on Django 5.x with Django Ninja: creating the `NinjaAPI` object and splitting endpoints across domain routers, defining Pydantic-based input/output schemas that validate types and bounds before data reaches your logic, wiring operations to ORM models with explicit status responses (201/404), and understanding how OpenAPI documentation is generated automatically from function signatures to become a contract between server and frontend—as in the Sanad Academy project itself.",
-    duration: "65 دقيقة",
+    duration: "120 دقيقة",
     source: "https://django-ninja.dev/",
     prerequisitesAr: [
       "إتمام وحدتَي Django: النماذج والهجرات و`ORM` والنماذج (`Forms`) والمصادقة والصلاحيات وعروض الأصناف (`Class-Based Views`).",
@@ -732,7 +732,7 @@ print(store.get(99))
       "تأمين واجهة Django Ninja وتجهيزها لعملاء حقيقيين: مصادقة الجلسة (`Session Auth`) للمتصفح مع حماية `CSRF` ونقطة جلب الرمز كما في باك إند أكاديمية سند، ومتى تختار رموز `Bearer` بدلًا منها، فرض الملكية والصلاحيات داخل كل عملية حتى لا يقرأ مستخدم بيانات غيره، غلاف خطأ موحد (`Error Envelope`) برموز مستقرة عبر معالجات استثناءات مركزية، ترقيم صفحات (`Pagination`) يحمي الأداء، وضبط وثائق `OpenAPI` بوصفها عقدًا يُولّد منه العميل أنواعه.",
     summaryEn:
       "Securing a Django Ninja API for real clients: session authentication for browsers with CSRF protection and a token endpoint as in the Sanad Academy backend, when to choose Bearer tokens instead, enforcing ownership and permissions inside every operation so no user reads another's data, a unified error envelope with stable codes via central exception handlers, pagination protecting performance, and governing the OpenAPI docs as the contract clients generate types from.",
-    duration: "65 دقيقة",
+    duration: "120 دقيقة",
     source: "https://django-ninja.dev/guides/authentication/",
     prerequisitesAr: [
       "الدرس السابق: موجّهات ومخططات إدخال وإخراج وردود معلنة في Django Ninja.",
@@ -1454,7 +1454,7 @@ print(get_progress(sid, 99))                       # missing row: identical
       "منظومة اختبار تحمي مشروع Django أثناء نموه: أصناف `TestCase` و`SimpleTestCase` وقاعدة بيانات اختبار معزولة، عميل الاختبار (`Test Client`) وعميل Ninja لضرب النقاط النهائية بمصادقة و`CSRF` حقيقيين، بيانات اختبار بمصانع (`Factories`) بدل تجهيزات هشة، اختبار الصلاحيات والملكية والأخطاء لا المسار السعيد فقط، قياس التغطية (`Coverage`) بوصفها مؤشرًا لا هدفًا، وتشغيل كل ذلك آليًا في `CI` مع كل دفع (`Push`) حتى لا يصل كسر إلى `main`.",
     summaryEn:
       "A testing system protecting a Django project as it grows: `TestCase` and `SimpleTestCase` with an isolated test database, the test client and Ninja's test client hitting endpoints with real auth and CSRF, test data via factories instead of brittle fixtures, testing permissions, ownership, and errors—not only the happy path—measuring coverage as an indicator rather than a goal, and running it all automatically in CI on every push so no break reaches `main`.",
-    duration: "65 دقيقة",
+    duration: "125 دقيقة",
     source: "https://docs.djangoproject.com/en/5.2/topics/testing/overview/",
     prerequisitesAr: [
       "وحدتا Django والدرسان السابقان: نماذج وعروض ومصادقة وواجهة Ninja بمخططات وردود معلنة.",
@@ -2188,7 +2188,7 @@ print("Ran 5 tests - OK")
       "إخراج العمل البطيء من دورة الطلب: متى تحتاج طابور مهام (`Task Queue`) مثل `Celery` مع `Redis` وسيطًا، كتابة مهام قابلة لإعادة المحاولة وعديمة الأثر عند التكرار (`Idempotent`)، إطلاقها بعد التزام المعاملة (`on_commit`) حتى لا تعمل على بيانات لم تُحفظ، إرسال بريد إلكتروني احترافي بقوالب وبدائل نصية عبر مهمة خلفية لا داخل الطلب، وأنماط `async` في Django 5.x بعروض غير متزامنة و`ORM` غير متزامن وحدودها الصادقة مقابل طابور المهام.",
     summaryEn:
       "Moving slow work out of the request cycle: when you need a task queue such as Celery with Redis as broker, writing retryable, idempotent tasks, firing them after transaction commit (`on_commit`) so they never run on unsaved data, sending professional email with templates and text alternatives via a background task rather than inside the request, and async patterns in Django 5.x with async views and async ORM—and their honest limits versus a task queue.",
-    duration: "65 دقيقة",
+    duration: "130 دقيقة",
     source: "https://docs.djangoproject.com/en/5.2/topics/email/",
     prerequisitesAr: [
       "وحدتا Django: النماذج والمعاملات (`Transactions`) والإشارات، ودروس الواجهة والاختبار السابقة.",

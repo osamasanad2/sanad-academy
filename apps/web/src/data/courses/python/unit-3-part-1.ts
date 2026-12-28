@@ -11,7 +11,7 @@ export const pythonUnit3Part1: CourseLesson[] = [
       "كيف تكتب تلميحات أنواع واضحة وحديثة في Python 3.12 باستخدام صيغة الاتحاد `X | Y` والأنواع المدمجة `list[str]` و`dict[str, int]`، وتقييد القيم بـ `Literal` وهيكلة القواميس بـ `TypedDict`، واستخدام تعليمة `type` وبنية الأنواع العامة الجديدة `def first[T](...)` (PEP 695)، والتنميط البنيوي عبر `Protocol`، مع التمييز الصارم بين الفحص الساكن (`mypy` / `pyright`) وسلوك وقت التشغيل.",
     summaryEn:
       "How to write modern Python 3.12 type annotations using `X | Y` unions and built-in generics (`list[str]`, `dict[str, int]`), constraining values with `Literal` and shaping dicts with `TypedDict`, declaring aliases and generics with PEP 695 (`type` statement and `def first[T](items: list[T]) -> T`), structural subtyping with `Protocol`, and understanding static checking (`mypy` / `pyright`) vs runtime behavior.",
-    duration: "55 دقيقة",
+    duration: "85 دقيقة",
     source: "https://docs.python.org/3.12/library/typing.html",
     prerequisitesAr: [
       "إتقان أساسيات الدوال والأصناف والقوائم والقواميس في Python 3.12.",
@@ -571,7 +571,7 @@ if __name__ == "__main__":
       "كيف تفكّر في الاختبارات الآلية كشبكة أمان هندسية، وتكتب اختبارات واضحة وفق نمط Arrange–Act–Assert (AAA)، وتُدير بيانات التجهيز والتنظيف عبر `pytest` fixtures و`yield`، وتختبر عدة حالات بـ `@pytest.mark.parametrize`، وتتحقّق من الاستثناءات بـ `pytest.raises`، وتعزل الاعتماديات الخارجية عبر `unittest.mock.patch` و`monkeypatch`، وتقيس التغطية بوعي داخل خطوط CI.",
     summaryEn:
       "How to build reliable automated tests as an engineering safety net: structuring tests with Arrange–Act–Assert (AAA), managing setup and teardown with `pytest` fixtures and `yield`, covering edge cases with `@pytest.mark.parametrize`, verifying exceptions with `pytest.raises`, isolating external dependencies via `unittest.mock.patch` and `monkeypatch`, and keeping coverage and CI fast and deterministic.",
-    duration: "55 دقيقة",
+    duration: "85 دقيقة",
     source: "https://docs.pytest.org/en/stable/",
     prerequisitesAr: [
       "إتقان الدوال والاستثناءات و`with` context managers في Python.",
@@ -629,6 +629,7 @@ def test_calculate_discount_applies_percentage() -> None:
 
     # Assert
     assert final_price == 170.0`,
+          expectedOutput: "$ pytest -q\n.                                                                        [100%]\n1 passed in 0.01s",
           explanation: {
             ar: "يكتشف `pytest` تلقائيًا كل ملف يبدأ بـ `test_` وكل دالة تبدأ بـ `test_`، ويعرض تفاصيل مقارنة دقيقة عند فشل `assert`.",
             en: "`pytest` automatically discovers `test_*.py` files and `test_*` functions, rewriting plain `assert` statements to produce detailed failure diffs.",
@@ -677,6 +678,7 @@ def test_normalize_tag(raw: str, expected: str) -> None:
 def test_cart_total_uses_fixture(sample_cart: list[dict[str, float]]) -> None:
     total = sum(item["price"] * item["qty"] for item in sample_cart)
     assert total == 25.0`,
+          expectedOutput: "$ pytest -q\n....                                                                     [100%]\n4 passed in 0.02s\n(3 حالات parametrize + اختبار السلة: المجموع 25.0)",
           explanation: {
             ar: "كل صف في `parametrize` يُنفَّذ كحالة اختبار منفصلة، ويعمل التنظيف بعد `yield` تلقائيًا بعد انتهاء `test_cart_total_uses_fixture`.",
             en: "Each row in `parametrize` runs as an isolated test case, and teardown code after `yield` always runs once the test finishes.",
@@ -732,6 +734,7 @@ def test_patch_example() -> None:
     with patch("__main__.send_alert", return_value="mocked") as mock_send:
         assert send_alert(None, "ping") == "mocked"
         mock_send.assert_called_once_with(None, "ping")`,
+          expectedOutput: "$ pytest -q\n...                                                                      [100%]\n3 passed in 0.03s",
           explanation: {
             ar: "`monkeypatch` يعيد متغيرات البيئة تلقائيًا بعد انتهاء الاختبار، و`patch` يحاكي الدالة داخل الكتلة فقط مع إمكانية التحقّق من طريقة الاستدعاء عبر `assert_called_once_with`.",
             en: "`monkeypatch` restores environment variables automatically after the test, while `patch` swaps the target only inside the `with` block and records call arguments.",
@@ -1113,7 +1116,7 @@ def test_get_currency_env(monkeypatch: pytest.MonkeyPatch) -> None:
       "التمييز الدقيق بين التزامن (Concurrency) والتوازي (Parallelism) ودور **GIL** في CPython، وكيف تختار بين `threading` و`multiprocessing` و`asyncio`، وفهم الكوروتينات (`async def` و`await`)، ومقارنة `asyncio.gather()` مع **`asyncio.TaskGroup`** (Python 3.11+)، وإدارة المهلات الزمنية بـ **`asyncio.timeout`**، وتقييد معدل الطلبات بـ **`asyncio.Semaphore`**، ولماذا يجب ألا تحجب حلقة الأحداث (Event Loop) أبدًا.",
     summaryEn:
       "Understanding the GIL, concurrency vs parallelism, and choosing between `threading`, `multiprocessing`, and `asyncio`; writing coroutines with `async def` and `await`; comparing `asyncio.gather()` with structured concurrency via **`asyncio.TaskGroup`** (Python 3.11+); bounding operations with **`asyncio.timeout`**; rate limiting with **`asyncio.Semaphore`**; and never blocking the event loop.",
-    duration: "60 دقيقة",
+    duration: "85 دقيقة",
     source: "https://docs.python.org/3.12/library/asyncio.html",
     prerequisitesAr: [
       "إتقان الدوال ومديري السياق (`with`) والاستثناءات في Python.",

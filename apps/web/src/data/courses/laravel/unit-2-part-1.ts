@@ -10,7 +10,7 @@ export const laravelUnit2Part1Lessons: CourseLesson[] = [
       "المصادقة في `Laravel` منظومة جاهزة لا تُبنى من الصفر: حارس جلسة (`Session Guard`) بكوكيز مشفرة، وتجزئة كلمات مرور قوية، وحزم بدء (`Breeze`/`Jetstream` بمحرك `Fortify`) تولّد تسجيلًا ودخولًا وتأكيد بريد واستعادة كلمة مرور ومصادقة ثنائية. نبني هنا مصادقة مدونة الوحدة الأولى: تثبيت حزمة بدء، وحماية مسارات، وتأكيد بريد، وتحديد معدل دخول، وجلسات آمنة، وحدود واضحة بين المصادقة والتخويل.",
     summaryEn:
       "Authentication in Laravel is a ready ecosystem, not built from scratch: a session guard with encrypted cookies, strong password hashing, and starter kits (Breeze/Jetstream powered by Fortify) generating registration, login, email verification, password reset, and two-factor authentication. Here we build authentication for the unit 1 blog: installing a starter kit, protecting routes, email verification, login rate limiting, secure sessions, and clear boundaries between authentication and authorization.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://laravel.com/docs/11.x/authentication",
     prerequisitesAr: [
       "مشروع الوحدة الأولى: مدونة بمؤلف ثابت بانتظار مستخدم حقيقي.",
@@ -475,7 +475,7 @@ export const laravelUnit2Part1Lessons: CourseLesson[] = [
       "الوسطاء (`Middleware`) طبقات تعالج الطلب قبل المتحكم والاستجابة بعده: مصادقة و`CSRF` وتحديد معدل وتسجيل وضغط. التخويل في `Laravel` بوابات (`Gates`) لقدرات عامة وسياسات (`Policies`) لقدرات على نموذج بعينه كملكية مقال. نبني هنا حماية مدونة كاملة: وسطاء مخصصون، وسياسة مقال تمنع تعديل الغير، وبوابة إدارة، وفحص صلاحيات في متحكم وقالب ومسار، ورسائل `403` نظيفة.",
     summaryEn:
       "Middleware are layers processing the request before the controller and the response after: authentication, CSRF, rate limiting, logging, compression. Authorization in Laravel is gates for general abilities and policies for abilities on a specific model like post ownership. Here we build complete blog protection: custom middleware, a post policy preventing editing others' work, an admin gate, permission checks in controller, template, and route, and clean 403 responses.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://laravel.com/docs/11.x/authorization",
     prerequisitesAr: [
       "مصادقة الدرس السابق: مستخدم مسجل معروف الهوية.",
@@ -933,7 +933,7 @@ export const laravelUnit2Part1Lessons: CourseLesson[] = [
       "`Sanctum` نظام مصادقة `Laravel` الخفيف: رموز وصول شخصية (`Personal Access Tokens`) بقدرات (`Abilities`) لتطبيقات موبايل وعملاء خارجيين، ومصادقة جلسة `SPA` بنفس النطاق بكوكيز `CSRF`. موارد `API` (`API Resources`) طبقة تحويل من نموذج إلى عقد `JSON` ثابت لا يتسرب منه حقل داخلي. نبني هنا `API` مدونة: تثبيت `Sanctum`، وإصدار رموز وإلغاؤها، ومسارات `apiResource`، وموارد ومجموعات وترقيم، وأخطاء `JSON` موحدة وتحديد معدل.",
     summaryEn:
       "Sanctum is Laravel's light authentication system: personal access tokens with abilities for mobile apps and external clients, and same-domain SPA session authentication with CSRF cookies. API resources are a transformation layer from model to stable JSON contract leaking no internal field. Here we build a blog API: installing Sanctum, issuing and revoking tokens, apiResource routes, resources, collections, and pagination, unified JSON errors, and rate limiting.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://laravel.com/docs/11.x/sanctum",
     prerequisitesAr: [
       "مصادقة جلسة وصلاحيات الدرسين السابقين.",
@@ -1401,7 +1401,7 @@ export const laravelUnit2Part1Lessons: CourseLesson[] = [
       "طلب `PHP` قصير لا يحمل عملًا بطيئًا: بريد ومعالجة صور وتقارير ونداءات خارجية تُدفع مهام (`Jobs`) إلى طابور (`Queue`) يعمل عماله (`Workers`) في الخلفية، بأعدة محاولة ومهلات ومهام فاشلة مراقبة. الأحداث (`Events`) والمستمعون (`Listeners`) يفصلون آثارًا جانبية عن منطق العملية، والإشعارات (`Notifications`) توصل بريدًا وقاعدة بيانات وقنوات متعددة. نبني هنا نشر مقال يرسل إشعارات ويعالج صورة غلاف خلفيًا بلا إبطاء مستخدم.",
     summaryEn:
       "A short PHP request carries no slow work: mail, image processing, reports, and external calls are dispatched as jobs to a queue whose workers run in the background, with retries, timeouts, and monitored failed jobs. Events and listeners separate side effects from operation logic, and notifications deliver via mail, database, and multiple channels. Here we build post publishing that sends notifications and processes a cover image in the background without slowing the user.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://laravel.com/docs/11.x/queues",
     prerequisitesAr: [
       "نموذج طلب `PHP` القصير من كورس `PHP` والدرس الأول.",

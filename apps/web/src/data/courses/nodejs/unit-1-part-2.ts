@@ -9,7 +9,7 @@ export const nodejsUnit1Part2Lessons: CourseLesson[] = [
       "بناء أنظمة Node.js 22 غير متزامنة وموثوقة بالاعتماد على `EventEmitter` وبروتوكول الإلغاء القياسي `AbortSignal`: تفادي انهيار العملية بسبب أحداث `'error'` غير المعالَجة، الجسر بين الأحداث والوعود عبر `events.once` و`events.on`، فرض مهل زمنية حتمية عبر `AbortController` و`AbortSignal.timeout()` و`AbortSignal.any()`، تنسيق المهام المتوازية المرنة بـ`Promise.allSettled`، ومنع تسرب المستمعين والذاكرة بالتنظيف المنهجي.",
     summaryEn:
       "Designing resilient asynchronous Node.js 22 architectures with `EventEmitter` and standard `AbortSignal` cancellation: preventing process crashes from unhandled `'error'` events, bridging events to promises with `events.once` and `events.on`, enforcing deterministic timeouts with `AbortController`, `AbortSignal.timeout()`, and `AbortSignal.any()`, coordinating resilient concurrency via `Promise.allSettled`, and eliminating listener memory leaks through deterministic cleanup.",
-    duration: "55 دقيقة",
+    duration: "115 دقيقة",
     source: "https://nodejs.org/docs/latest-v22.x/api/events.html",
     prerequisitesAr: [
       "فهم حلقة الأحداث (`Event Loop`) وطوابير المهام الدقيقة (`Microtasks`) في Node.js.",
@@ -814,7 +814,7 @@ for (const [i, res] of results.entries()) {
       "فهم الطبقة الجوهرية لخوادم الويب في Node.js 22 عبر `node:http` دون أطر خارجية: تشريح `IncomingMessage` و`ServerResponse`، تحليل المسارات والاستعلامات بأمان عبر واجهة WHATWG `URL`، قراءة جسم JSON كتيار (`Stream`) مع حدّ أقصى صارم للبايتات (`413 Payload Too Large`)، تحصين الخادم ضد هجمات Slowloris بـ`headersTimeout` و`requestTimeout`، وإرجاع استجابات أخطاء JSON مهيكلة لا تُسرّب أبدًا مكدّس الاستدعاءات (`Stack Trace`).",
     summaryEn:
       "Mastering Node.js 22's foundational `node:http` server layer without frameworks: dissecting `IncomingMessage` and `ServerResponse`, safe path and query parsing via WHATWG `URL`, streaming JSON body parsing with a strict max-byte cap (`413 Payload Too Large`), defending against Slowloris attacks via `headersTimeout` and `requestTimeout`, and returning structured JSON errors that never leak stack traces.",
-    duration: "60 دقيقة",
+    duration: "110 دقيقة",
     source: "https://nodejs.org/docs/latest-v22.x/api/http.html",
     prerequisitesAr: [
       "معرفة أساسيات بروتوكول HTTP: الطرق (`GET`/`POST`/`PATCH`/`DELETE`)، الترويسات، ورموز الحالة.",
@@ -1720,7 +1720,7 @@ server.listen(3000, "127.0.0.1", () => {
       "إدارة إعدادات التشغيل والعمليات الفرعية في Node.js 22 بأمان الإنتاج: التحقق الصارم من `process.env` عند الإقلاع (`Fail-Fast`)، التحميل المدمج لملفات البيئة في Node 22 عبر `--env-file` و`process.loadEnvFile()`، تنقيح الأسرار من السجلات، تشغيل الأوامر الخارجية بأمان عبر `execFile` و`spawn` بمصفوفات معاملات (`shell: false`) مقارنةً بخطر حقن الصدفة في `exec`، حظر تنفيذ شيفرة المستخدم داخل عملية الخادم الرئيسية، والإغلاق الرشيق لإشارات `SIGTERM` و`SIGINT`.",
     summaryEn:
       "Production-grade configuration, process lifecycle, and child process security in Node.js 22: strict fail-fast `process.env` validation at startup, native `--env-file` and `process.loadEnvFile()`, secret redaction from logs, safe `execFile`/`spawn` argument arrays (`shell: false`) vs `exec` shell command injection, never executing untrusted user code in the main Node process, and graceful `SIGTERM`/`SIGINT` shutdown.",
-    duration: "60 دقيقة",
+    duration: "120 دقيقة",
     source: "https://nodejs.org/docs/latest-v22.x/api/child_process.html",
     prerequisitesAr: [
       "فهم خادم `node:http` ومعالجة الأحداث والإلغاء عبر `AbortSignal`.",

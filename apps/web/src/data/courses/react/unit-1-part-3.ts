@@ -10,7 +10,7 @@ export const reactUnit1Part3: CourseLesson[] = [
       'فهم استراتيجيات إدارة النماذج في React 19: الحقول المضبوطة (`value` + `onChange`) متى ولماذا، الحقول غير المضبوطة (`defaultValue` + `FormData`) لتقليل إعادة الرسم، ميزة `<form action={fn}>` الجديدة في React 19، معالجة `checkbox`/`select`/`radio`، إمكانية الوصول (`htmlFor`, `aria-invalid`, `role="alert"`)، وتنبيه أمني.',
     summaryEn:
       "Compare form strategies in React 19: controlled inputs (`value` + `onChange`), uncontrolled inputs (`defaultValue` + `FormData`) for lean re-renders, native `<form action={fn}>` in React 19, handling checkboxes/selects/radios, accessible error announcements, and server-side validation hygiene.",
-    duration: "32 دقيقة",
+    duration: "50 دقيقة",
     source: "https://react.dev/reference/react-dom/components/form",
     playgroundMode: "readonly",
     prerequisitesAr: [
@@ -151,6 +151,7 @@ export function QuickTaskForm({ onAdd }: { onAdd: (title: string) => void }) {
     </form>
   );
 }`,
+          expectedOutput: "إرسال عنوان «أ» ← تنبيه: أدخل عنوانًا من حرفين على الأقل.\nإرسال «مراجعة» ← onAdd(\"مراجعة\") ولا رسالة خطأ",
           explanation: {
             ar: "تمرير `action={handleAction}` يلغي الحاجة لـ`event.preventDefault()` اليدوي ويعطيك `FormData` جاهزًا مع ربط كامل لسمات الإتاحة.",
             en: "`action={handleAction}` removes manual `event.preventDefault()` boilerplate, delivers ready `FormData`, and wires accessible error attributes cleanly.",
@@ -374,7 +375,7 @@ export function ProfileForm() {
       "تطبيق عملي لمنهجية `Thinking in React` الرسمية في React 19: تفكيك الواجهة إلى مكوّنات صغيرة، رفع الحالة للأب المشترك (Lifting State Up)، التحديثات غير القابلة للتغيير، حساب الإحصاءات والقائمة المصفّاة كحالة مشتقّة (Derived State)، ومفاتيح مستقرة مع نموذج متاح.",
     summaryEn:
       "Apply the official `Thinking in React` methodology in React 19: decomposing UI into focused components, lifting state up, immutable CRUD handlers, computing filtered lists and counters as derived state, stable `key`s, and an accessible `<form action>`.",
-    duration: "40 دقيقة",
+    duration: "90 دقيقة",
     source: "https://react.dev/learn/thinking-in-react",
     playgroundMode: "readonly",
     prerequisitesAr: [

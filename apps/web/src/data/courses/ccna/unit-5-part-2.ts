@@ -11,7 +11,7 @@ export const ccnaUnit5Part2Lessons: CourseLesson[] = [
       "هواء مفتوح يحتاج تشفيرًا ومصادقة قوية: WEP منقرض وWPA2 AES وWPA3 SAE وحماية إطارات إدارة، PSK مقابل مؤسسي 802.1X وRADIUS، وVPN موقع لموقع ووصول بعيد IPsec وSSL وحدود ثقة أنفاق.",
     summaryEn:
       "Open air needs strong encryption/authentication: extinct WEP, WPA2 AES, WPA3 SAE/protected management frames, PSK versus enterprise 802.1X/RADIUS, site-to-site/remote-access IPsec/SSL VPN and tunnel trust limits.",
-    duration: "60 دقيقة",
+    duration: "75 دقيقة",
     source:
       "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
     prerequisitesAr: ["دروس WLAN وAAA وACL سابقة."],
@@ -62,6 +62,7 @@ export const ccnaUnit5Part2Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "WLAN security plan:\nSanad-Staff  WPA3-Enterprise 802.1X/RADIUS certs -> VLAN60\nSanad-Guest  WPA3-SAE rotating PSK + portal -> VLAN70 internet-only\nSanad-IoT    WPA3-SAE strong PSK -> VLAN80 restricted ACL\nDisable WEP/WPA-TKIP; PMF required where clients support",
+          expectedOutput: "Sanad-Staff WPA3-Enterprise بشهادات ← VLAN60\nSanad-Guest WPA3-SAE وبوابة ← VLAN70 إنترنت فقط\nSanad-IoT WPA3-SAE ← VLAN80 بـACL مقيدة\nWEP/WPA-TKIP معطّلة وPMF مطلوب حيث يدعمه العملاء",
           explanation: {
             ar: "أمن لاسلكي جمهور مفصول تشفير ومصادقة حديثة.",
             en: "Audience-separated wireless modern encryption/authentication.",
@@ -155,6 +156,7 @@ export const ccnaUnit5Part2Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Site-to-site: Branch-R1 == IPsec certs == HQ-R1 (dept routes only)\nRemote access: Employee device + MFA == SSL/IPsec == apps least privilege\nCompromised endpoint inside tunnel remains risk: EDR + segmentation",
+          expectedOutput: "Branch-R1 ═ IPsec بشهادات ═ HQ-R1 لمسارات الأقسام فقط\nموظف بعيد + MFA ═ SSL/IPsec ═ تطبيقات بأقل امتياز",
           explanation: {
             ar: "أنفاق موقع ووصول بعيد سياسة أقل امتياز.",
             en: "Site/remote tunnels least-privilege policy.",
@@ -191,6 +193,7 @@ export const ccnaUnit5Part2Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Check: WLC client event log -> RADIUS auth log -> cert/clock -> VLAN policy\nOne vs all failing? Recent change? Signal/channel?",
+          expectedOutput: "سجل أحداث عميل WLC ← سجل مصادقة RADIUS ← شهادة/ساعة ← سياسة VLAN\nعميل واحد يفشل أم الكل؟ تغيير حديث؟ إشارة/قناة؟",
           explanation: {
             ar: "سجلات ونطاق أثر وتغيير حديث تشخيص لاسلكي.",
             en: "Logs/blast radius/recent change wireless diagnosis.",
@@ -428,7 +431,7 @@ export const ccnaUnit5Part2Lessons: CourseLesson[] = [
       "نجمع وحدة الأمن في مختبر شركة واحد: تجزئة وACL وSSH وAAA وSnooping وDAI وWLAN آمن وسجلات ونسخ، سيناريوهات هجوم محاكاة وتشخيص بأدلة، وقائمة جاهزية أمن قبل مشروع ختامي وأتمتة.",
     summaryEn:
       "Combining security unit in one company lab: segmentation/ACL/SSH/AAA/snooping/DAI/secure WLAN/logs/backups, simulated attack scenarios evidence diagnosis, security readiness checklist before capstone/automation.",
-    duration: "70 دقيقة",
+    duration: "80 دقيقة",
     source:
       "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
     prerequisitesAr: ["دروس وحدة أمن كاملة سابقة."],
@@ -479,6 +482,7 @@ export const ccnaUnit5Part2Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Security lab checklist:\n[ ] Zones+ACL permit/deny tested  [ ] SSH/AAA source restricted\n[ ] Snooping/DAI/port-sec tested  [ ] WLAN WPA3/802.1X guest isolated\n[ ] Syslog/SNMPv3/NTP central     [ ] SCP backup restore tested",
+          expectedOutput: "مختبر مكتمل: مناطق وACL مختبرة سماحًا ومنعًا، SSH/AAA مقيد المصدر،\nSnooping/DAI/أمن منفذ، WLAN معزولة، سجلات مركزية، استعادة SCP",
           explanation: {
             ar: "قائمة مختبر أمن متكاملة مختبرة طبقة طبقة.",
             en: "Integrated security lab checklist tested layer by layer.",
@@ -572,6 +576,7 @@ export const ccnaUnit5Part2Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Incident timeline:\n10:02 DAI drops alert Gi0/5 -> 10:05 isolate port, preserve logs\n10:20 rogue mini-switch found -> remove, inspect hosts\n11:00 port restored monitored -> lesson: port-sec/BPDU review",
+          expectedOutput: "10:02 تنبيه إسقاط DAI على Gi0/5 ← 10:05 عزل المنفذ وحفظ السجلات\n10:20 مبدّل مارق يُزال وتُفحص الأجهزة\n11:00 المنفذ يعود مراقبًا ودرس مستفاد موثق",
           explanation: {
             ar: "خط زمني استجابة احتواء وأدلة ودرس.",
             en: "Response timeline containment/evidence/lesson.",
@@ -605,6 +610,7 @@ export const ccnaUnit5Part2Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Residual risk register:\nLegacy printer no 802.1X -> IoT VLAN ACL, owner IT, review 2027-03-01\nVendor VPN -> one server MFA expiry, owner Security, review monthly",
+          expectedOutput: "سجل مخاطر: طابعة قديمة بلا 802.1X في VLAN IoT بمالك IT ومراجعة 2027-03-01\nVPN مورّد لخادم واحد بـMFA وانتهاء ومراجعة شهرية",
           explanation: {
             ar: "سجل مخاطر متبقية مالك وانتهاء مراجعة.",
             en: "Residual risk register owner/review expiry.",

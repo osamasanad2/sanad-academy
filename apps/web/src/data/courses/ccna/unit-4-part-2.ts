@@ -10,7 +10,7 @@ export const ccnaUnit4Part2Lessons: CourseLesson[] = [
       "نغلق باب إدارة مكشوف: Telnet نص صريح مقابل SSH مشفر، توليد مفاتيح RSA واسم نطاق ومستخدم محلي، خطوط VTY بـtransport input ssh وACL مصادر، مهلات وحدود محاولات، والتحقق جلسات وبصمة مضيف.",
     summaryEn:
       "Closing exposed management door: plaintext Telnet vs encrypted SSH, RSA keys, domain/local user, VTY transport input ssh/source ACL, timeouts/attempt limits, verifying sessions/host fingerprint.",
-    duration: "55 دقيقة",
+    duration: "75 دقيقة",
     source:
       "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
     prerequisitesAr: ["دروس CLI وكلمات مرور سابقة وACL أمن يعمقها."],
@@ -58,6 +58,7 @@ export const ccnaUnit4Part2Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-R1(config)# hostname HQ-R1\nHQ-R1(config)# ip domain name sanad.local\nHQ-R1(config)# crypto key generate rsa modulus 2048\nHQ-R1(config)# username engineer privilege 15 secret ****\nHQ-R1(config)# ip ssh version 2\nHQ-R1(config)# ip ssh time-out 60\nHQ-R1(config)# ip ssh authentication-retries 3\nHQ-R1(config)# access-list 10 permit 192.168.10.140\nHQ-R1(config)# access-list 10 permit 192.168.10.192 0.0.0.63\nHQ-R1(config)# line vty 0 4\nHQ-R1(config-line)# login local\nHQ-R1(config-line)# transport input ssh\nHQ-R1(config-line)# access-class 10 in\nHQ-R1(config-line)# exec-timeout 10 0\nHQ-R1# show ip ssh\nHQ-R1# show users",
+          expectedOutput: "show ip ssh ← SSH Enabled - version 2.0\nدخول SSH من 192.168.10.140 أو شبكة الإدارة فقط\nTelnet مرفوض (transport input ssh فقط)",
           explanation: {
             ar: "SSHv2 مفاتيح مصدر مقيد مهلة ومحاولات.",
             en: "SSHv2 keys restricted source timeout/attempts.",
@@ -131,6 +132,7 @@ export const ccnaUnit4Part2Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-R1# show ip ssh\nSSH Enabled - version 2.0\nAuthentication timeout: 60 secs; Authentication retries: 3\nHQ-R1# show running-config | section line vty",
+          expectedOutput: "SSH Enabled - version 2.0\nAuthentication timeout: 60 secs; Authentication retries: 3\nوتهيئة VTY تظهر login local وtransport input ssh وaccess-class 10 in",
           explanation: {
             ar: "حالة SSH وتهيئة VTY فحصين.",
             en: "SSH state VTY config two checks.",
@@ -167,6 +169,7 @@ export const ccnaUnit4Part2Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "username engineer privilege 15 secret ****\nusername monitor privilege 1 secret ****\n! Shared admin forbidden - accountability per human",
+          expectedOutput: "engineer بامتياز 15 (تهيئة كاملة)\nmonitor بامتياز 1 (عرض فقط، لا تهيئة)\nولا حساب admin مشترك بين البشر",
           explanation: {
             ar: "أدوار امتياز متفاوت حساب كل إنسان.",
             en: "Differentiated roles account per human.",

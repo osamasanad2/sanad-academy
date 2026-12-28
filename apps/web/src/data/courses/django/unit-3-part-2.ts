@@ -11,7 +11,7 @@ export const djangoUnit3Part2Lessons: CourseLesson[] = [
       "نقل مشروع Django من جهاز التطوير إلى إنتاج آمن قابل للتشغيل: خادم `Gunicorn` بعمال مضبوطين خلف وكيل عكسي، جمع الملفات الثابتة (`collectstatic`) وخدمتها بـ`WhiteNoise` أو تخزين كائنات، إعدادات إنتاج من البيئة مع `DEBUG=False` وفحص `check --deploy`، فرض `HTTPS` وترويسات `HSTS` وكوكيز آمنة، `PostgreSQL` باتصالات مستمرة وهجرات في مرحلة إصدار منفصلة، وقائمة تحقق نشر تمنع الكوارث الصامتة الشائعة.",
     summaryEn:
       "Taking a Django project from a development machine to safe, operable production: Gunicorn with tuned workers behind a reverse proxy, collecting static files and serving them via WhiteNoise or object storage, production settings from the environment with `DEBUG=False` and the `check --deploy` audit, enforcing HTTPS with HSTS headers and secure cookies, PostgreSQL with persistent connections and migrations in a separate release phase, and a deployment checklist preventing common silent disasters.",
-    duration: "70 دقيقة",
+    duration: "120 دقيقة",
     source:
       "https://docs.djangoproject.com/en/5.2/howto/deployment/wsgi/gunicorn/",
     prerequisitesAr: [
@@ -683,7 +683,7 @@ print("ready deploy warnings:", check_deploy(ready) or "none - ship it")
       "تشغيل واجهة Django Ninja بعيون مفتوحة وحماية متطبقة: سجلّات مهيكلة (`Structured Logging`) بمعرّف طلب يربط الشكوى بسطر السجل، فحصا حيوية وجاهزية (`Liveness`/`Readiness`) بمعنييهما المختلفين، تحديد معدل (`Rate Limiting`) يحمي نقاط المصادقة والكتابة من الإساءة، تصليب إضافي بترويسات أمان وحدود حجم ومهلات، وإدارة إصدارات العقد وإهمالها (`Deprecation`) دون كسر عملاء قائمين.",
     summaryEn:
       "Operating a Django Ninja API with open eyes and layered protection: structured logging with a request ID tying complaints to log lines, liveness and readiness probes with their distinct meanings, rate limiting protecting authentication and write endpoints from abuse, further hardening with security headers, size limits, and timeouts, and governing contract versions and deprecation without breaking existing clients.",
-    duration: "65 دقيقة",
+    duration: "125 دقيقة",
     source: "https://docs.djangoproject.com/en/5.2/topics/logging/",
     prerequisitesAr: [
       "دروس الواجهة والمصادقة والنشر: موجّهات محمية وغلاف خطأ و`Gunicorn` خلف وكيل عكسي وفحص صحة أولي.",
@@ -1382,7 +1382,7 @@ print("all healthy -> live:", liveness(True), "ready:", readiness(True, True))
       "دمج مسار Django كاملًا في مشروع ختامي واحد قابل للقياس والتقييم: منصة تعلم مصغرة بنماذج وعلاقات وهجرات، واجهة Ninja بمخططات ومصادقة جلسة وحماية `CSRF` وملكية صارمة وتقييم خادمي، مهام خلفية عديمة الأثر، اختبارات عقد وأمن وتغطية بسقّاطة في `CI`، نشر `Gunicorn` خلف وكيل عكسي بملفات ثابتة مبصومة و`HTTPS`، وسجلّات مهيكلة وفحوص حيوية وجاهزية وتحديد معدل — محكومًا بمعايير قبول قابلة للقياس وسلّم تقييم موزون بأدلة مطلوبة وخصومات صريحة.",
     summaryEn:
       "Integrating the whole Django track into one measurable, assessable capstone: a mini learning platform with models, relationships, and migrations; a Ninja API with schemas, session auth, CSRF protection, strict ownership, and server-side grading; idempotent background tasks; contract and security tests with ratcheted coverage in CI; Gunicorn deployment behind a reverse proxy with fingerprinted static files and HTTPS; and structured logging, liveness/readiness probes, and rate limiting—governed by measurable acceptance criteria and a weighted rubric with required evidence and explicit deductions.",
-    duration: "90 دقيقة",
+    duration: "135 دقيقة",
     source: "https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/",
     prerequisitesAr: [
       "إتمام وحدات المسار كلها: `MVT` والإعدادات والنماذج و`ORM` والنماذج والمصادقة والصلاحيات والأمن، ثم واجهة Ninja والاختبار والمهام والنشر والمراقبة في هذه الوحدة.",

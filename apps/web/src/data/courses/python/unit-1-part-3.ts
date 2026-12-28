@@ -9,7 +9,7 @@ export const pythonUnit1Part3: CourseLesson[] = [
       "فهم البنية الداخلية لـ`dict` و`set` في Python (جداول التجزئة Hash Tables بزمن بحث متوسط `O(1)`): شرط القابلية للتجزئة (Hashability)، ضمان ترتيب الإدراج منذ Python 3.7، العمليات الآمنة (`get`, `setdefault`, `|`, `|=`)، dict/set comprehensions، عمليات المجموعات الرياضية، و`Counter`/`defaultdict`.",
     summaryEn:
       "Understand Python's hash-table collections (`dict` and `set`) with average `O(1)` lookup: hashability rules, insertion-order guarantee (Python 3.7+), safe operations (`get`, `setdefault`, `|`, `|=`), dict/set comprehensions, set algebra, and `Counter`/`defaultdict`.",
-    duration: "34 دقيقة",
+    duration: "60 دقيقة",
     source:
       "https://docs.python.org/3/tutorial/datastructures.html#dictionaries",
     playgroundMode: "readonly",
@@ -295,7 +295,7 @@ print("Most popular:", counts.most_common(2))`,
       "مشروع ختامي يدمج أساسيات الوحدة الأولى في برنامج Python نظيف وقابل للتشغيل: حسابات مالية دقيقة باستخدام `Decimal` (لا `float`!)، قواميس ومجموعات للتصنيف، دوال نقية بمعاملات `keyword-only`، مطابقة أنماط `match/case`، والتحقق الدفاعي من المدخلات.",
     summaryEn:
       "A clean capstone applying all Unit 1 fundamentals: exact currency math with `Decimal` (never `float`), `dict`/`set` categorization, pure functions with keyword-only parameters, `match/case` command routing, and defensive input validation.",
-    duration: "40 دقيقة",
+    duration: "90 دقيقة",
     source: "https://docs.python.org/3/library/decimal.html",
     playgroundMode: "readonly",
     prerequisitesAr: [

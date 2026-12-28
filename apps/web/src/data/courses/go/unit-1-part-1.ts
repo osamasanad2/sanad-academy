@@ -11,7 +11,7 @@ export const goUnit1Part1Lessons: CourseLesson[] = [
       "مدخل دورة `Go` في مجال اللغات (`Languages Domain`)، لغة المسارات التي تبني أنظمة تعمل طويلًا تحت ضغط: خدمات خلفية (`Backend Services`) وواجهات برمجية، وأدوات بنية تحتية وسحابية (`Cloud` و`DevOps`) على غرار `Docker` و`Kubernetes` و`Terraform` المكتوبة بها، وبرامج شبكية وخدمات مصغرة (`Microservices`) تحتاج إقلاعًا فوريًا وبصمة ذاكرة صغيرة. من جاء من `C#` أو `Java` سيجد عقدًا مألوفًا جزئيًا — أنواع صارمة وجمع قمامة (`GC`) ومكتبة قياسية غنية — لكن بفلسفة معاكسة في مواضع جوهرية: لا أصناف ولا وراثة ولا استثناءات، بل تراكيب (`Structs`) وواجهات ضمنية (`Implicit Interfaces`) وقيم أخطاء صريحة، ولغة صغيرة تُتقَن مواصفاتها كلها في أيام. نبني هنا النموذج الذهني الذي يفسّر كل ما يأتي: كيف تُترجم الشيفرة مباشرة إلى ثنائي تنفيذي أصلي (`Native Binary`) واحد بلا آلة افتراضية، وكيف يدير جامع القمامة الذاكرة بزمن توقف شبه معدوم، ولماذا البساطة في `Go` قرار هندسي مقصود لا نقص إمكانات، مع مقارنة صادقة بـ`Java` و`C#` و`Rust`.",
     summaryEn:
       "The entry to the Go course in the languages domain, serving the paths that build systems running long under pressure: backend services and APIs, cloud and DevOps infrastructure tools in the spirit of Docker, Kubernetes, and Terraform written in it, and networked programs and microservices needing instant startup and a small memory footprint. Coming from C# or Java you will find a partly familiar contract—strict types, garbage collection (GC), and a rich standard library—but with an opposite philosophy in essential places: no classes, inheritance, or exceptions, but structs, implicit interfaces, and explicit error values, in a small language whose whole specification can be mastered in days. Here we build the mental model explaining everything ahead: how code compiles directly to a single native binary with no virtual machine, how the garbage collector manages memory with near-zero pause time, and why simplicity in Go is a deliberate engineering decision rather than missing capability, with an honest comparison against Java, C#, and Rust.",
-    duration: "65 دقيقة",
+    duration: "140 دقيقة",
     source: "https://go.dev/doc/",
     prerequisitesAr: [
       "مجال اللغات، ومساراتها الخلفيات والأنظمة السحابية و`DevOps`؛ نفترض أساسيات برمجة وكائنات سابقة، لا خبرة `Go` إطلاقًا.",
@@ -79,12 +79,12 @@ type User struct {
 	Age  int
 }
 
-// Method attached to the struct; no class needed.
+// طريقة ملحقة بالبنية؛ لا حاجة إلى صنف
 func (u User) Greet() string {
 	return fmt.Sprintf("hello, %s (%d)", u.Name, u.Age)
 }
 
-// Interface defined by the consumer, satisfied implicitly.
+// واجهة يعرّفها المستهلك وتُستوفى ضمنيًا
 type Greeter interface {
 	Greet() string
 }
@@ -106,7 +106,7 @@ func main() {
 		fmt.Println("error:", err)
 		return
 	}
-	announce(user) // User satisfies Greeter without declaring it
+	announce(user) // النوع User يستوفي Greeter دون إعلان ذلك
 }`,
           explanation: {
             ar: "لا صنف ولا وراثة ولا استثناء: تركيب ودالة وواجهة ضمنية وخطأ قيمة صريحة، وهذا هو نسيج `Go` اليومي كله.",
@@ -154,8 +154,8 @@ import (
 func main() {
 	start := time.Now()
 
-	// Allocate a million short-lived values; the GC reclaims them
-	// concurrently with pauses measured in fractions of a millisecond.
+	// تخصيص مليون قيمة قصيرة العمر؛ وجامع القمامة يستعيدها
+	// بالتزامن مع توقفات تُقاس بأجزاء من المللي ثانية
 	total := 0
 	for i := 0; i < 1_000_000; i++ {
 		buf := make([]byte, 64)
@@ -303,8 +303,8 @@ import (
 )
 
 func main() {
-	// The standard library alone builds a production-grade HTTP server:
-	// no framework, no runtime install, one static binary.
+	// المكتبة القياسية وحدها تبني خادم HTTP بجودة إنتاجية:
+	// بلا إطار عمل ولا تثبيت بيئة تشغيل، ثنائي ثابت واحد
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /health", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
@@ -321,7 +321,7 @@ func main() {
 		WriteTimeout: 10 * time.Second,
 	}
 	fmt.Println("listening on :8080")
-	// In real code: log.Fatal(server.ListenAndServe())
+	// في الشيفرة الحقيقية: log.Fatal(server.ListenAndServe())
 	_ = server
 }`,
           explanation: {
@@ -712,7 +712,7 @@ console.log("Deployment: one binary, instant startup, empty container image.");`
       "ننتقل من النموذج الذهني إلى يدك على لوحة المفاتيح: تثبيت سلسلة أدوات `Go` والتحقق منها، واستخدام واجهة سطر الأوامر `go` التي هي قلب العمل اليومي حتى داخل المحررات الرسومية. ننشئ أول وحدة (`Module`) بأمر `go mod init` ونفكك ملف `go.mod` سطرًا سطرًا: مسار الوحدة (`Module Path`) وإصدار اللغة والاعتماديات وإصداراتها الدلالية، وملف `go.sum` الذي يثبّت بصمات التحقق. نبني أول برنامج حقيقي بحزمة `main` ودالة `main` يقرأ وسائط سطر الأوامر، ونفهم الحزم (`Packages`) وتنظيم مجلدات `cmd` و`internal` المهني. ثم دورة العمل كاملة: `go run` و`go build` و`go test`، وإضافة اعتماديات بـ`go get` وتنظيفها بـ`go mod tidy`، ومساحات العمل (`Workspaces`) بـ`go.work` لتطوير وحدات متعددة معًا، وأداتا الجودة الرسميتان `gofmt` للتنسيق الموحد و`go vet` لكشف الأخطاء المشبوهة قبل التشغيل.",
     summaryEn:
       "We move from the mental model to your hands on the keyboard: installing the Go toolchain and verifying it, and using the go command-line interface that is the heart of daily work even inside graphical editors. We create a first module with go mod init and dissect the go.mod file line by line: the module path, language version, dependencies and their semantic versions, and the go.sum file pinning verification hashes. We build a first real program with package main and func main reading command-line arguments, and understand packages and the professional cmd and internal folder layout. Then the full working loop: go run, go build, and go test, adding dependencies with go get and cleaning them with go mod tidy, workspaces with go.work for developing multiple modules together, and the two official quality tools gofmt for uniform formatting and go vet for catching suspicious mistakes before running.",
-    duration: "65 دقيقة",
+    duration: "130 دقيقة",
     source: "https://go.dev/doc/modules/managing-dependencies",
     prerequisitesAr: [
       "الدرس السابق: النموذج الذهني لـ`Go` والثنائي الواحد وجمع القمامة؛ سنحوّل المفاهيم إلى وحدة تبنى وتعمل فعليًا.",
@@ -829,7 +829,7 @@ func main() {
         },
         code: {
           language: "go",
-          snippet: `// go.mod — the whole dependency contract in a few readable lines:
+          snippet: `// go.mod — عقد الاعتماديات كله في أسطر قليلة مقروءة:
 // module github.com/example/billing
 //
 // go 1.23
@@ -847,8 +847,8 @@ import (
 )
 
 func main() {
-	// The dependency was added with: go get github.com/google/uuid@v1.6.0
-	// Its hash is pinned in go.sum; tidy keeps both files honest.
+	// أُضيفت الاعتمادية بالأمر: go get github.com/google/uuid@v1.6.0
+	// بصمتها مثبتة في go.sum؛ وأمر tidy يبقي الملفين صادقين
 	id := uuid.New()
 	fmt.Println("invoice id:", id)
 	fmt.Println("version:", id.Version())
@@ -976,26 +976,26 @@ func main() {
         },
         code: {
           language: "go",
-          snippet: `// Professional layout for a growing module:
+          snippet: `// بنية احترافية لوحدة متنامية:
 //
 // billing/
 //   go.mod                  module github.com/example/billing
-//   cmd/billing/main.go     thin main: assemble and run
-//   internal/invoice/       private logic, compiler-enforced
-//   internal/store/         persistence details
-//   pkg/money/              reusable public package (only if needed)
+//   cmd/billing/main.go     مدخل رفيع: تجميع وتشغيل
+//   internal/invoice/       منطق خاص يفرضه المترجم
+//   internal/store/         تفاصيل الحفظ
+//   pkg/money/              حزمة عامة قابلة لإعادة الاستخدام (عند الحاجة فقط)
 
 package main
 
 import "fmt"
 
-// vet catches what the compiler misses, e.g. a Printf mismatch:
+// أداة vet تلتقط ما يفوته المترجم، مثل عدم تطابق Printf:
 // fmt.Printf("%d items\\n", "three") // vet: %d with string argument
 
 func main() {
 	items := 3
 	total := 149.50
-	// Correct verbs, gofmt-clean layout, no unused imports or variables.
+	// أفعال تنسيق صحيحة وبنية نظيفة بـgofmt وبلا استيرادات أو متغيرات غير مستخدمة
 	fmt.Printf("%d items, total %.2f EGP\\n", items, total)
 	fmt.Println("quality trio: gofmt -w . && go vet ./... && go test ./...")
 }`,
@@ -1371,7 +1371,7 @@ console.log("verify before push: GOWORK=off go build ./...");`,
       "نبني لغة `Go` نفسها من أساسها: نظام أنواع صارم بلا تحويلات ضمنية، ومتغيرات تُعلن بـ`var` أو بالاختصار `:=`، و**قيم صفرية** (`Zero Values`) تجعل كل متغير صالحًا للاستخدام منذ إعلانه بلا تهيئة منسية ولا قيم عشوائية. ندرس الأنواع الأساسية بعمق عملي: الأعداد الصحيحة بأحجامها وإشاراتها ومتى تختار `int` الافتراضي، والأعداد العشرية وحدود دقتها ولماذا لا تصلح للنقود، والقيم المنطقية، والسلاسل (`Strings`) بوصفها بايتات `UTF-8` غير قابلة للتعديل، والفرق الحاسم بين البايت (`Byte`) والحرف (`Rune`) عند عدّ النصوص العربية وقصّها، و`[]byte` القابلة للتعديل وكلفة التحويل بينها وبين السلاسل. ثم الثوابت (`Constants`) غير المكتوبة النوع ومرونتها، وعدّاد `iota` لبناء تعدادات (`Enums`) وأعلام بتّية (`Bit Flags`) بأسلوب `Go`، وقاعدة التحويل الصريح التي تحميك من فقدان بيانات صامت، مع فخاخ فيض الأعداد ومقارنة العشرية وعدّ الأحرف بالبايتات.",
     summaryEn:
       "We build the Go language itself from its foundation: a strict type system with no implicit conversions, variables declared with var or the := shorthand, and **zero values** making every variable usable from declaration with no forgotten initialization and no garbage values. We study the basic types in practical depth: integers with their sizes and signedness and when to choose the default int, floating-point numbers and their precision limits and why they do not suit money, booleans, strings as immutable UTF-8 bytes, the decisive difference between byte and rune when counting and slicing Arabic text, and mutable []byte with the cost of converting between it and strings. Then untyped constants and their flexibility, the iota counter for building enums and bit flags the Go way, and the explicit conversion rule protecting you from silent data loss, with pitfalls of integer overflow, float comparison, and counting characters by bytes.",
-    duration: "70 دقيقة",
+    duration: "135 دقيقة",
     source: "https://go.dev/ref/spec",
     prerequisitesAr: [
       "الدرسان السابقان: النموذج الذهني وسلسلة الأدوات والوحدات؛ لديك مشروع يعمل وتبني وتشغّل بثقة.",
@@ -1432,7 +1432,7 @@ console.log("verify before push: GOWORK=off go build ./...");`,
 import "fmt"
 
 func main() {
-	// Zero values: every variable is valid from declaration.
+	// القيم الصفرية: كل متغير صالح منذ إعلانه
 	var count int
 	var name string
 	var active bool
@@ -1440,20 +1440,20 @@ func main() {
 	fmt.Printf("count=%d name=%q active=%v scores=%v len=%d\\n",
 		count, name, active, scores, len(scores))
 
-	// Shorthand declaration infers the type (functions only).
-	price := 14950 // minor units: 149.50 EGP as an integer
+	// الإعلان المختصر يستنتج النوع (داخل الدوال فقط)
+	price := 14950 // وحدات صغرى: 149.50 جنيه كعدد صحيح
 	quantity := 3
 	total := price * quantity
 	fmt.Printf("total minor units: %d = %.2f EGP\\n", total, float64(total)/100)
 
-	// Explicit conversions: visible, owned, sometimes lossy.
+	// تحويلات صريحة: ظاهرة ومسؤولة وأحيانًا فاقدة للدقة
 	var big int64 = 300
-	small := int8(big) // overflow wraps: 300 -> 44
+	small := int8(big) // الفيض يلتف: 300 ← 44
 	ratio := 9.99
-	whole := int(ratio) // truncation: 9.99 -> 9
+	whole := int(ratio) // الاقتطاع: 9.99 ← 9
 	fmt.Printf("int8(300)=%d int(9.99)=%d\\n", small, whole)
 
-	// Untyped constants adapt to context with full precision.
+	// الثوابت غير المنمّطة تتكيف مع السياق بدقة كاملة
 	const taxRate = 0.14
 	fmt.Printf("tax on 1000: %.2f\\n", 1000*taxRate)
 }`,
@@ -1502,19 +1502,19 @@ import (
 )
 
 func main() {
-	word := "سلام" // 4 Arabic letters, 8 UTF-8 bytes
+	word := "سلام" // 4 حروف عربية، 8 بايتات UTF-8
 	fmt.Printf("bytes=%d runes=%d\\n", len(word), utf8.RuneCountInString(word))
 
-	// for range iterates by rune, index is the starting byte.
+	// حلقة range تمر على الرموز (rune) والفهرس هو بايت البداية
 	for i, r := range word {
 		fmt.Printf("byteIndex=%d rune=%c codePoint=U+%04X\\n", i, r, r)
 	}
 
-	// Slice by runes, never by arbitrary bytes.
+	// قطّع بالرموز لا ببايتات عشوائية أبدًا
 	runes := []rune(word)
 	fmt.Println("first two letters:", string(runes[:2]))
 
-	// strings.Builder for efficient large construction.
+	// strings.Builder لبناء نصوص كبيرة بكفاءة
 	var b strings.Builder
 	for i := 0; i < 3; i++ {
 		fmt.Fprintf(&b, "item-%d ", i)
@@ -1649,11 +1649,11 @@ func main() {
 
 import "fmt"
 
-// OrderStatus is an iota enum; zero means unspecified on purpose.
+// OrderStatus تعداد بـiota؛ والصفر يعني غير محدد قصدًا
 type OrderStatus int
 
 const (
-	StatusUnspecified OrderStatus = iota // zero value screams if forgotten
+	StatusUnspecified OrderStatus = iota // القيمة الصفرية تصرخ إن نُسيت
 	StatusPending
 	StatusPaid
 	StatusShipped
@@ -1679,7 +1679,7 @@ func (s OrderStatus) Valid() bool {
 	return s >= StatusPending && s <= StatusCancelled
 }
 
-// Permission bit flags via 1 << iota.
+// أعلام بتات الصلاحيات عبر 1 << iota
 type Permission uint
 
 const (

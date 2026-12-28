@@ -11,7 +11,7 @@ export const tauriUnit2Part1Lessons: CourseLesson[] = [
       "الأوامر طلب ورد، لكن التطبيقات الحية تحتاج دفعًا من النواة: تقدم تنزيل، تغيّر ملف، اكتمال مهمة خلفية. `Tauri` يوفر آليتين مختلفتين جوهريًا: أحداث (`Events`) عامة بأسماء وحمولات `JSON` تصل النوافذ المستمعة، وقنوات (`Channels`) مكتوبة الأنواع مرتبطة باستدعاء أمر واحد لتدفق تقدمه. الخلط بينهما يصنع تسريبات مستمعين وفوضى أسماء؛ التمييز الصحيح يجعل واجهتك حية بلا استطلاع (`Polling`) مهدر ولا تحديثات ضائعة.",
     summaryEn:
       "Commands are request and reply, but live apps need pushing from the core: download progress, a file change, a background task completing. Tauri provides two fundamentally different mechanisms: events, general named JSON payloads reaching listening windows, and channels, typed streams tied to one command call for its progress. Confusing them creates listener leaks and name chaos; distinguishing correctly makes your UI live with no wasteful polling and no lost updates.",
-    duration: "70 دقيقة",
+    duration: "95 دقيقة",
     source: "https://v2.tauri.app/develop/calling-frontend/",
     prerequisitesAr: [
       "أوامر وحالة ومشروع وحدة أولى يعمل؛ وفهم `Promise` والأحداث في الواجهة.",
@@ -211,6 +211,7 @@ export const tauriUnit2Part1Lessons: CourseLesson[] = [
           language: "typescript",
           snippet:
             'import { listen } from "@tauri-apps/api/event";\nimport { useEffect } from "react";\n\nexport function useThemeEvents(onTheme: (theme: string) => void) {\n  useEffect(() => {\n    let unlisten: (() => void) | undefined;\n    listen<{ theme: string }>("settings:theme-changed", (event) => {\n      onTheme(event.payload.theme);\n    }).then((fn) => { unlisten = fn; });\n    return () => { unlisten?.(); }; // cleanup: no leaked listener\n  }, [onTheme]);\n}',
+          expectedOutput: "عند بث settings:theme-changed ← onTheme(قيمة السمة الجديدة)\nإزالة المكوّن ← يُلغى الاستماع فلا يتكرر المعالج",
           explanation: {
             ar: "تسجيل وإلغاء مقترنان في دورة حياة المكوّن؛ لا مستمع يعيش بعد شاشته.",
             en: "Registration and removal paired in the component lifecycle; no listener outlives its screen.",
@@ -484,7 +485,7 @@ export const tauriUnit2Part1Lessons: CourseLesson[] = [
       "لا تعيد اختراع قدرات النظام: إضافات `Tauri` الرسمية (`Plugins`) تمنح ملفات وحوارات وإشعارات وحافظة واختصارات عامة وغيرها، كل إضافة بجانب `Rust` وجانب `JavaScript` وصلاحيات معلنة. نثبّت ونستخدم `fs` و`dialog` و`notification` بعمق، ونتعلم نمط الإضافة العام الذي يتكرر في كل إضافة رسمية أو مجتمعية: تثبيت بـ`tauri add`، تسجيل في `Builder`، صلاحية في `capabilities`، ثم استدعاء مكتوب من الواجهة.",
     summaryEn:
       "Do not reinvent system capabilities: Tauri's official plugins grant files, dialogs, notifications, clipboard, global shortcuts, and more, each with a Rust side, a JavaScript side, and declared permissions. We install and use fs, dialog, and notification deeply, and learn the general plugin pattern repeating in every official or community plugin: install with tauri add, register in the Builder, permission in capabilities, then typed calls from the UI.",
-    duration: "75 دقيقة",
+    duration: "95 دقيقة",
     source: "https://v2.tauri.app/plugin/",
     prerequisitesAr: [
       "أوامر وصلاحيات أولية من الوحدة الأولى؛ ومشروع ملاحظات يعمل سنضيف إليه.",
@@ -542,6 +543,7 @@ export const tauriUnit2Part1Lessons: CourseLesson[] = [
           language: "bash",
           snippet:
             "# 1) Install both sides (Rust crate + JS package)\npnpm tauri add dialog\npnpm tauri add fs\npnpm tauri add notification\n# 2) Register in lib.rs Builder: .plugin(tauri_plugin_dialog::init()) etc.\n# 3) Grant permissions in src-tauri/capabilities/default.json\n# 4) Call typed functions from the UI",
+          expectedOutput: "$ pnpm tauri add dialog\n(وكذلك fs وnotification: تُضاف حزمة Rust وحزمة JS معًا)\nبعد التسجيل والصلاحية تصبح دوالها قابلة للاستدعاء من الواجهة",
           explanation: {
             ar: "تثبيت وتسجيل وصلاحية واستدعاء: أربع خطوات صريحة لكل قدرة نظام جديدة.",
             en: "Install, register, permission, call: four explicit steps for every new system capability.",
@@ -958,7 +960,7 @@ export const tauriUnit2Part1Lessons: CourseLesson[] = [
       "هذا درس الأمان المركزي في الكورس: نظام `Capabilities` في `Tauri 2` يعلن لكل نافذة صلاحياتها ونطاقاتها، و`ACL` يفرضها عند كل استدعاء، و`CSP` يحمي الواجهة من الحقن، وأوامرك الضيقة تحمي النظام من واجهة مخترقة. نكتب ملفات صلاحيات حقيقية، ونقرأ أخطاء الرفض، وندقق تطبيقًا كاملًا بعيون مهاجم: ما أسوأ ما يستطيع كود واجهة مخترق فعله بهذه الصلاحيات؟ إن كان الجواب مقبولًا فتصميمك سليم.",
     summaryEn:
       "This is the course's central security lesson: Tauri 2's capabilities system declares each window's permissions and scopes, the ACL enforces them at every call, CSP protects the UI from injection, and your narrow commands protect the system from a compromised UI. We write real capability files, read denial errors, and audit a whole app through an attacker's eyes: what is the worst compromised UI code could do with these permissions? If the answer is acceptable, your design is sound.",
-    duration: "80 دقيقة",
+    duration: "100 دقيقة",
     source: "https://v2.tauri.app/security/capabilities/",
     prerequisitesAr: [
       "إضافات وأوامر ونوافذ من الدروس السابقة؛ و`CSP` من درس الواجهة.",
@@ -1016,6 +1018,7 @@ export const tauriUnit2Part1Lessons: CourseLesson[] = [
           language: "json",
           snippet:
             '{\n  "$schema": "../gen/schemas/desktop-schema.json",\n  "identifier": "main-capability",\n  "description": "Main window: notes UI with narrow file access",\n  "windows": ["main"],\n  "permissions": [\n    "core:default",\n    "dialog:allow-open",\n    "dialog:allow-save",\n    "notification:allow-notify",\n    {\n      "identifier": "fs:allow-read-text-file",\n      "allow": [{ "path": "$APPDATA/notes/**" }]\n    },\n    {\n      "identifier": "fs:allow-write-text-file",\n      "allow": [{ "path": "$APPDATA/notes/**" }]\n    }\n  ]\n}',
+          expectedOutput: "النافذة main تستطيع: فتح/حفظ حوار، إشعار،\nوقراءة/كتابة نصوص داخل $APPDATA/notes/** فقط\nأي مسار خارجها ← مرفوض",
           explanation: {
             ar: "نافذة واحدة وصلاحيات مسماة ونطاق مجلد تطبيق فقط؛ وثيقة سطح هجوم قابلة للمراجعة سطرًا سطرًا.",
             en: "One window, named permissions, app-folder scope only; an attack-surface document reviewable line by line.",
@@ -1052,6 +1055,7 @@ export const tauriUnit2Part1Lessons: CourseLesson[] = [
           language: "bash",
           snippet:
             "# Attacker-eye audit checklist\n# 1. List every command in generate_handler! — narrow? validated?\n# 2. Read capabilities/*.json — each permission justified? scopes narrow?\n# 3. Read CSP — any * or blanket unsafe-inline for scripts?\n# 4. Remote content in privileged windows? External links via opener?\n# 5. Worst case if UI compromised = ? Acceptable? Document it.",
+          expectedOutput: "نتيجة التدقيق وثيقة تجيب: كل أمر مبرر ومحقّق؟ كل صلاحية ضيقة؟\nCSP بلا *؟ لا محتوى بعيد في نافذة مميزة؟\nأسوأ أثر عند اختراق الواجهة مكتوب ومقبول صراحة",
           explanation: {
             ar: "خمسة أسئلة تدقيق تحوّل الأمان من شعور إلى وثيقة قابلة للمراجعة والإثبات.",
             en: "Five audit questions turning security from a feeling into a reviewable, provable document.",

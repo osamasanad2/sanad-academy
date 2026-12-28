@@ -11,7 +11,7 @@ export const csFoundationsUnit3Part2Lessons: CourseLesson[] = [
       "تقنية تمس مليارات بشر: خصوصية ومراقبة، وتحيز خوارزمي وعدالة، وإتاحة لذوي إعاقة، واستدامة طاقة ونفايات، وملكية فكرية ومصدر مفتوح، ومسؤولية مهنية عند فشل أنظمة، لأن مهندسا بلا أخلاق يبني ضررا فعالا.",
     summaryEn:
       "Technology touching billions: privacy and surveillance, algorithmic bias and fairness, accessibility for people with disabilities, energy and waste sustainability, intellectual property and open source, and professional responsibility when systems fail—because an engineer without ethics builds efficient harm.",
-    duration: "60 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.acm.org/code-of-ethics",
     prerequisitesAr: [
       "دروس أمن وخصوصية وبيانات وذكاء اصطناعي لمحة.",
@@ -929,7 +929,7 @@ verify: True`,
       "ختام الكورس بداية مسار: خريطة تخصصات علوم حاسوب ورياضيات وبيانات وأمن وسحابة وهندسة برمجيات، واختيار تخصص بميول وسوق ومشاريع، وخطة تعلم 90 يوما ومعرض أعمال وشهادات وجامعة وتعلم ذاتي، بلا تشتت ولا وعود وهمية.",
     summaryEn:
       "Course end is path beginning: map of CS, mathematics, data, security, cloud, and software-engineering specializations, choosing by inclination, market, and projects, and a 90-day learning plan, portfolio, certifications, university, and self-learning, without scattering or false promises.",
-    duration: "60 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.acm.org/education/curricula-recommendations",
     prerequisitesAr: [
       "كورس مدخل كامل ومشروع ختامي منجز أو مخطط.",

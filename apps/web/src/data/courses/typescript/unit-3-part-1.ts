@@ -9,7 +9,7 @@ export const tsUnit3Part1Lessons: CourseLesson[] = [
       "تصميم مكونات وخطافات React 19 متينة باستخدام Props وReactNode وComponentProps والأحداث المصنّفة والمكونات العامة، مع ضبط حدود التسلسل بين مكونات الخادم ومكونات العميل في Next.js.",
     summaryEn:
       "Design resilient React 19 components and hooks using explicit Props, ReactNode, ComponentProps, typed events, generic components, and serializable Server/Client Component boundaries in Next.js.",
-    duration: "60 min",
+    duration: "75 دقيقة",
     source: "https://www.typescriptlang.org/docs/handbook/jsx.html",
     prerequisitesAr: [
       "إتقان الأنواع العامة (Generics) وأنواع التوحيد المميّزة (Discriminated Unions) وأنواع الأدوات (Utility Types) في TypeScript 5.x.",
@@ -636,7 +636,7 @@ console.log(renderList(clientDtos, (d) => d.id, (d) => \`\${d.title} [\${d.level
       "بناء خدمات Node.js موثوقة عبر تصنيف معالجات HTTP، والتحقق من متغيرات البيئة عند الإقلاع، واستخدام نمط Result<T, E> المميّز وعقود DTO الصارمة دون استخدام any مع req.body.",
     summaryEn:
       "Build reliable Node.js services with typed HTTP handlers, validated startup environment configuration, discriminated union Result<T, E> flows, and strict DTOs without using any on req.body.",
-    duration: "55 min",
+    duration: "90 دقيقة",
     source: "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
     prerequisitesAr: [
       "فهم التضييق (Type Narrowing) واستخدام النوع unknown وحراس الأنواع (Type Guards).",
@@ -1236,7 +1236,7 @@ console.log(attempt);`,
       "اعتماد منهجية Contract-First عبر OpenAPI 3.1 وتوليد أنواع TypeScript DTOs تلقائيًا لمنع الانحراف بين الواجهة والخادم، وبناء غلاف fetch مصنّف ومدرك لحماية CSRF.",
     summaryEn:
       "Adopt a contract-first workflow with OpenAPI 3.1 to generate TypeScript DTOs automatically, eliminate client/server drift, and build a CSRF-aware typed fetch wrapper.",
-    duration: "55 min",
+    duration: "85 دقيقة",
     source: "https://www.typescriptlang.org/docs/handbook/2/types-from-types.html",
     prerequisitesAr: [
       "فهم أنواع الأدوات والأنواع المفهرسة (Indexed Access Types) مثل Paths[P][M] في TypeScript.",
@@ -1814,7 +1814,7 @@ console.log(prepareApiCall("/api/v1/enrollments", "POST", { slug: sampleCourse.s
       "إتقان Promise<T> وAwaited<T> وخيار useUnknownInCatchVariables وتحويل الأخطاء إلى رسائل آمنة للمستخدم مع إدارة المهل والإلغاء باستخدام AbortSignal.",
     summaryEn:
       "Master Promise<T>, Awaited<T>, useUnknownInCatchVariables, safe error mapping without leaking stack traces, and request timeouts/cancellation via AbortSignal.",
-    duration: "55 min",
+    duration: "85 دقيقة",
     source: "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#promises",
     prerequisitesAr: [
       "فهم دوال async/await ووعود JavaScript الأساسية (Promise).",

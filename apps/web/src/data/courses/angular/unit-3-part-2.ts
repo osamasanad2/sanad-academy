@@ -11,7 +11,7 @@ export const angularUnit3Part2: CourseLesson[] = [
       "تنظيم تطبيقات Angular 19 القابلة للتوسّع والصيانة عبر فصل المكوّنات الذكية (`smart`) عن المكوّنات العرضية (`presentational`)، تصميم بنية مجلدات قائمة على الميزات (`feature-based`)، تفادي فخاخ ملفات التصدير المجمّعة (`barrel exports`) والتبعيات الدائرية (`circular dependencies`)، إدارة إعدادات البيئات باستخدام `InjectionToken` مُنمَّط، وضبط ميزانيات البناء (`build budgets`) وتحليل حجم الحِزم (`bundle analysis`).",
     summaryEn:
       "Structuring scalable, maintainable Angular 19 applications by separating smart and presentational components, organizing code in feature-based folders, avoiding barrel-export and circular-dependency traps, managing environment configuration with typed `InjectionToken`s, and enforcing build budgets with bundle analysis.",
-    duration: "65 دقيقة",
+    duration: "100 دقيقة",
     source: "https://angular.dev/style-guide",
     prerequisitesAr: [
       "إتقان المكوّنات المستقلة والإشارات (`signal()` و`computed()` و`input()` و`output()`) من الوحدة الأولى.",
@@ -69,7 +69,7 @@ export interface CourseSummary {
   progress: number;
 }
 
-// Presentational: pure UI, zero data-service injection
+// عرضي: واجهة نقية بلا حقن خدمات بيانات
 @Component({
   selector: "app-course-card",
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -88,7 +88,7 @@ export class CourseCardComponent {
   readonly opened = output<string>();
 }
 
-// Smart container: owns data orchestration and navigation
+// حاوية ذكية: تملك تنسيق البيانات والتنقل
 @Component({
   selector: "app-courses-page",
   imports: [CourseCardComponent],
@@ -109,6 +109,7 @@ export class CoursesPageComponent {
     this.store.selectCourse(id);
   }
 }`,
+          expectedOutput: "[يظهر] لكل دورة بطاقة: العنوان + شريط تقدم + [Open course]\nالنقر ← يُفتح مسار الدورة عبر المخزن",
           explanation: {
             ar: "`CourseCardComponent` نقي وقابل لإعادة الاستخدام ويعتمد فقط على `input.required()` و`output()`، بينما يتحكّم `CoursesPageComponent` في جلب البيانات وإطلاق الإجراءات عبر الخدمة المحقونة.",
             en: "`CourseCardComponent` is pure and reusable—driven solely by `input.required()` and `output()`—while `CoursesPageComponent` orchestrates state and side effects through its injected store.",
@@ -227,6 +228,7 @@ export class CoursesPageComponent {
 │       └── progress.routes.ts
 ├── app.config.ts
 └── app.routes.ts`,
+          expectedOutput: "بنية مجلدات: core/ وshared/ وfeatures/ (courses وprogress)\nوapp.config.ts وapp.routes.ts في الجذر",
           explanation: {
             ar: "كل ميزة داخل `features/` تحتوي على مساراتها (`routes.ts`) وطبقة بياناتها ومكوّناتها العرضية وصفحاتها، مما يجعل التحميل الكسول وإضافة أو حذف ميزة أمرًا نظيفًا وسريعًا.",
             en: "Each feature under `features/` encapsulates its own routes, data-access store, models, presentational components, and smart pages—making lazy loading and deletion effortless.",
@@ -252,15 +254,16 @@ export class CoursesPageComponent {
         },
         code: {
           language: "TS",
-          snippet: `// ❌ Avoid: importing from a broad barrel inside the same feature
+          snippet: `// ❌ تجنّب: الاستيراد من ملف تجميع واسع داخل الميزة نفسها
 // import { CourseCardComponent, CoursesStore, COURSE_LIMIT } from "./index";
 
-// ✅ Prefer: explicit, direct imports (or path aliases from tsconfig.json)
+// ✅ فضّل: استيرادات صريحة مباشرة (أو أسماء مسارات من tsconfig.json)
 import { CourseCardComponent } from "./components/course-card.component";
 import { CoursesStore } from "./data-access/courses.store";
 import type { CourseSummary } from "./models/course.model";
 
-// Note: "import type" is erased at compile time and never creates runtime cycles!`,
+// ملاحظة: import type يُمحى وقت الترجمة ولا ينشئ دورات وقت التشغيل أبدًا!`,
+          expectedOutput: "لا خرج؛ البناء ينجح بلا تبعيات دائرية وقت التشغيل\nوimport type يُمحى كليًا من الحزمة النهائية",
           explanation: {
             ar: "الاستيراد المباشر واستخدام `import type` للأنواع فقط يمنعان التبعيات الدائرية وقت التشغيل ويضمنان أقصى استفادة من تقسيم الحِزم.",
             en: "Direct imports and `import type` for TypeScript-only interfaces prevent runtime circular dependencies and keep lazy-loaded chunks lean.",
@@ -311,11 +314,12 @@ export function provideAppConfig(config: AppConfig): EnvironmentProviders {
   return makeEnvironmentProviders([{ provide: APP_CONFIG, useValue: config }]);
 }
 
-// Usage in app.config.ts:
+// الاستخدام في app.config.ts:
 // providers: [provideAppConfig(environment)]
 
-// Usage inside any service:
+// الاستخدام داخل أي خدمة:
 // private readonly config = inject(APP_CONFIG);`,
+          expectedOutput: "inject(APP_CONFIG) يعيد كائن الإعدادات الممرر في app.config.ts\n({ apiBaseUrl, enableAnalytics, requestTimeoutMs })",
           explanation: {
             ar: "`makeEnvironmentProviders` مع `InjectionToken<AppConfig>` يحصر تزويد الإعدادات على مستوى التطبيق، ويفصل الخدمات عن الاستيراد المباشر لملفات البيئة.",
             en: "`makeEnvironmentProviders` paired with `InjectionToken<AppConfig>` keeps configuration scoped to environment injectors and decouples services from static environment imports.",
@@ -358,6 +362,7 @@ export function provideAppConfig(config: AppConfig): EnvironmentProviders {
     }
   }
 }`,
+          expectedOutput: "$ ng build --configuration production\nحزمة أولية فوق 500kB ← تحذير | فوق 1MB ← فشل البناء\nنمط مكوّن فوق 4kB ← تحذير | فوق 8kB ← فشل",
           explanation: {
             ar: "إعداد `budgets` داخل `production` في `angular.json` يحمي أداء التطبيق تلقائيًا في CI قبل وصول التراجع إلى المستخدمين.",
             en: "Configuring `budgets` under `production` in `angular.json` catches performance regressions automatically in CI before they reach users.",
@@ -759,7 +764,7 @@ export class ArchitectureDemoComponent {
       "بناء مشروع متكامل يجمع الوحدات الثلاث في Angular 19: لوحة متابعة تقدّم التعلّم باستخدام المكوّنات المستقلة والإشارات (`signal`, `computed`, `linkedSignal`)، التحميل المؤجّل `@defer` للرسوم والتحليلات، `HttpClient` مع `InjectionToken` و`store`، ونموذج تفاعلي (`Reactive Forms`) لتسجيل جلسات الدراسة، مع معيار تقييم (`rubric`) وقائمة فحص أمن وإتاحة (`a11y`) وتمارين توسعة.",
     summaryEn:
       "Building an end-to-end capstone uniting all three Angular 19 units: a Learning Progress Dashboard powered by standalone components, Signals (`signal`, `computed`, `linkedSignal`), `@defer` for analytics, `HttpClient` with a typed `InjectionToken` store, and Reactive Forms for logging study sessions—complete with an evaluation rubric, security/a11y checklist, and extension exercises.",
-    duration: "90 دقيقة",
+    duration: "120 دقيقة",
     source: "https://angular.dev/overview",
     prerequisitesAr: [
       "إكمال دروس الوحدة الأولى (المكوّنات المستقلة، الإشارات، `@if`/`@for`، و`@defer`).",
@@ -861,10 +866,11 @@ export class ProgressStore {
       ...payload,
       completedAt: new Date().toISOString(),
     };
-    // Optimistic immutable update
+    // تحديث متفائل غير قابل للتغيير
     this._sessions.update((list) => [newSession, ...list]);
   }
 }`,
+          expectedOutput: "load() ← loading=true ثم جلسات الدراسة من /api/progress/sessions\ntotalMinutes = مجموع الدقائق | goalPercent = النسبة من هدف 300\nعند خطأ ← error = \"Unable to load sessions.\" وقائمة فارغة",
           explanation: {
             ar: "المخزن `ProgressStore` يعرض إشارات للقراءة فقط وقيمًا مشتقّة عبر `computed()` ويستخدم `InjectionToken` لعنوان الـAPI حتى يسهل اختباره وتغييره بين البيئات.",
             en: "`ProgressStore` exposes read-only signals, memoized `computed()` KPIs, and an `InjectionToken` API URL for clean testability across environments.",
@@ -920,6 +926,7 @@ export class ProgressStore {
 } @error {
   <p role="alert">Could not load analytics module.</p>
 }`,
+          expectedOutput: "موضوع أقصر من 3 أحرف بعد اللمس ← Enter at least 3 characters.\nنموذج غير صالح ← زر Log session معطّل\nالتمرير لأسفل ← Loading analytics... ثم تحليلات التقدم",
           explanation: {
             ar: 'تتكامل سمات الإتاحة (`for`, `aria-invalid`, `aria-describedby`, `role="alert"`) مع كتلة `@defer` التي تفصل حزمة التحليلات وتعرض حالات بديلة واضحة للمستخدم.',
             en: 'Accessibility attributes (`for`, `aria-invalid`, `aria-describedby`, `role="alert"`) pair with `@defer` to lazy-load analytics while showing clear placeholder, loading, and error states.',

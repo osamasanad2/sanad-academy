@@ -10,7 +10,7 @@ export const linuxUnit1Part1Lessons: CourseLesson[] = [
       "مدخل كورس Linux وسطر الأوامر في المسار الموجّه: ثاني كورسات مجال الأمن السيبراني والشبكات بعد أساسيات الشبكات، وبوابة الأمن والسحابة وDevOps. لينكس ليس نظامًا واحدًا بل نواة (Kernel) واحدة تحيط بها توزيعات (Distributions) تختلف في مدير الحزم ودورة الإصدار والجمهور. نفكك هنا الطبقات: عتاد، نواة، مكتبات وأدوات GNU، نظام إقلاع وخدمات systemd، صدفة (Shell)، ثم تطبيقاتك — ونختار توزيعة بمعايير مهنية لا بالحماس.",
     summaryEn:
       "Entry to Linux and the Command Line in the guided path: second in the cybersecurity and networking domain after Networking Fundamentals, and the gateway to security, cloud, and DevOps. Linux is not one system but one kernel surrounded by distributions differing in package manager, release cycle, and audience. We unpack the layers—hardware, kernel, GNU libraries and tools, systemd init and services, shell, then your applications—and choose a distribution by professional criteria, not enthusiasm.",
-    duration: "70 دقيقة",
+    duration: "95 دقيقة",
     source: "https://www.kernel.org/doc/html/latest/",
     prerequisitesAr: [
       "موضع الكورس: مجال الأمن السيبراني والشبكات بعد أساسيات الشبكات؛ نفترض استخدامًا يوميًا للحاسوب ولا خبرة لينكس.",
@@ -474,7 +474,7 @@ export const linuxUnit1Part1Lessons: CourseLesson[] = [
       "في لينكس كل شيء ملف: أقراص وأجهزة وعمليات ومقابس شبكة تظهر ملفات في شجرة واحدة تبدأ من الجذر /. معيار FHS يحدد أين يعيش كل شيء: /etc للإعدادات، /var للبيانات المتغيرة والسجلات، /home للمستخدمين، /usr للبرامج، /proc و/sys نوافذ حية على النواة. من يعرف الشجرة يجد أي إعداد أو سجل أو برنامج على أي توزيعة دون بحث عشوائي.",
     summaryEn:
       "In Linux everything is a file: disks, devices, processes, and network sockets appear as files in one tree starting at root /. The FHS standard defines where everything lives: /etc for configuration, /var for changing data and logs, /home for users, /usr for programs, /proc and /sys live windows into the kernel. Whoever knows the tree finds any config, log, or program on any distribution without random searching.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://refspecs.linuxfoundation.org/FHS_3.0/fhs/index.html",
     prerequisitesAr: [
       "الدرس السابق: طبقات النظام وعائلات التوزيعات.",
@@ -894,7 +894,7 @@ export const linuxUnit1Part1Lessons: CourseLesson[] = [
       "عشرون أمرًا تصنع 90% من عملك اليومي: pwd وcd وls للتنقل، mkdir وtouch وcp وmv وrm للملفات، cat وless وhead وtail للقراءة، man و--help للمساعدة. لكن المهارة الحقيقية ليست الحفظ بل فهم بنية الأمر: اسم وأعلام ووسائط، والنجوم توسعها الصدفة، وكل أمر يطبع أو يصمت ويعيد رمز خروج. نبني هنا عضلة آمنة: اعرض قبل أن تحذف، وجرّب في مجلد تدريب.",
     summaryEn:
       "Twenty commands make 90% of daily work: pwd, cd, ls to navigate; mkdir, touch, cp, mv, rm for files; cat, less, head, tail to read; man and --help for help. Real skill is not memorizing but understanding command structure—name, flags, arguments—globs expanded by the shell, every command printing or silent with an exit code. We build a safe muscle: list before you delete, practice in a training folder.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.gnu.org/software/coreutils/manual/coreutils.html",
     prerequisitesAr: [
       "الدرس السابق: شجرة FHS والمسارات المطلقة والنسبية.",
@@ -1315,7 +1315,7 @@ export const linuxUnit1Part1Lessons: CourseLesson[] = [
       "فلسفة يونكس: برامج صغيرة تفعل شيئًا واحدًا بإتقان وتتعاون عبر نصوص وأنابيب. grep يبحث، sort يرتّب، uniq يعدّ، cut وawk يقطعان أعمدة، sed يحرّر تدفقًا، وكلها تتصل بـ| وتعيد توجيه > و>> و2>. بهذه الأدوات تحلّل سجلًا من مليون سطر في سطر واحد، وتحوّل فوضى نصية إلى إجابة — مهارة يومية للمهندس والمحلل الأمني معًا.",
     summaryEn:
       "Unix philosophy: small programs doing one thing well, cooperating through text and pipes. grep searches, sort orders, uniq counts, cut and awk slice columns, sed edits streams, all connected by | and redirection >, >>, 2>. With these you analyze a million-line log in one line and turn text chaos into an answer—a daily skill for engineer and security analyst alike.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.gnu.org/software/grep/manual/grep.html",
     prerequisitesAr: [
       "الدرس السابق: أوامر أساسية وقراءة ملفات.",

@@ -9,7 +9,7 @@ export const javaUnit2Part2Lessons: CourseLesson[] = [
       "فهم دور النوع Optional في Java 21 لتمثيل غياب القيمة المرتجعة صراحةً، وإتقان إنشائه بـ of وofNullable وempty، وتحويله بـ map وflatMap وfilter، والتمييز الحاسم بين orElse وorElseGet، والتكامل مع Streams، وتجنّب الأنماط المضادة الشائعة.",
     summaryEn:
       "Master Java 21 Optional to model absent return values explicitly: creating instances with of, ofNullable, and empty; transforming safely with map, flatMap, and filter; distinguishing eager orElse from lazy orElseGet; integrating with Streams; and avoiding common anti-patterns.",
-    duration: "50 دقيقة",
+    duration: "100 دقيقة",
     source:
       "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html",
     playgroundMode: "readonly",
@@ -714,7 +714,7 @@ public class OptionalLessonMain {
       "التعامل الحديث والآمن مع نظام الملفات في Java 21 باستخدام Path وFiles وtry-with-resources، والقراءة والكتابة المخزّنة بترميز UTF-8 الصريح، وتصفّح المجلدات بـ Files.walk وFiles.lines، والدفاع ضد ثغرة Path Traversal، وتجنّب فك التسلسل الأصلي غير الآمن.",
     summaryEn:
       "Work with the filesystem safely in Java 21 using Path, Files, and try-with-resources; perform buffered I/O with explicit UTF-8 charset; stream trees with Files.walk and Files.lines; prevent path traversal attacks with normalize() and startsWith(); and avoid unsafe native Java deserialization.",
-    duration: "60 دقيقة",
+    duration: "95 دقيقة",
     source:
       "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Files.html",
     playgroundMode: "readonly",
@@ -1009,7 +1009,7 @@ Blocked -> Path traversal blocked: ../uploads_secret/key.pem`,
           language: "java",
           snippet: `import java.util.Objects;
 
-// Safe DTO representing data parsed from JSON instead of ObjectInputStream
+// كائن نقل بيانات آمن من JSON بدل ObjectInputStream
 record ExportRequest(String reportName, int year) {
     ExportRequest {
         Objects.requireNonNull(reportName, "reportName is required");
@@ -1399,7 +1399,7 @@ public class NioSecurityMain {
       "إتقان حزمة java.time غير القابلة للتغيير في Java 21، والتمييز بين LocalDate وLocalTime وLocalDateTime وInstant وZonedDateTime وOffsetDateTime، والفرق بين Duration وPeriod، وتنسيق التواريخ بـ DateTimeFormatter، وتفادي فخاخ التوقيت الصيفي DST، وتخزين الطوابع الزمنية بتوقيت UTC.",
     summaryEn:
       "Master Java 21's immutable java.time API: choosing accurately among LocalDate, LocalTime, LocalDateTime, Instant, ZonedDateTime, and OffsetDateTime; distinguishing Duration from Period; formatting with DateTimeFormatter; avoiding DST pitfalls; and storing UTC timestamps formatted per user Locale and ZoneId.",
-    duration: "55 دقيقة",
+    duration: "95 دقيقة",
     source:
       "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/package-summary.html",
     playgroundMode: "readonly",
@@ -1641,7 +1641,7 @@ public class DstPitfallDemo {
     public static void main(String[] args) {
         ZoneId ny = ZoneId.of("America/New_York");
 
-        // Spring-forward gap: 2026-03-08 clocks jump 02:00 -> 03:00
+        // فجوة التوقيت الصيفي: في 2026-03-08 تقفز الساعة من 02:00 إلى 03:00
         ZonedDateTime beforeGap = ZonedDateTime.of(LocalDate.of(2026, 3, 7), LocalTime.of(9, 0), ny);
         ZonedDateTime plusPeriod = beforeGap.plus(Period.ofDays(1));
         ZonedDateTime plusDuration = beforeGap.plus(Duration.ofHours(24));
@@ -1650,7 +1650,7 @@ public class DstPitfallDemo {
         System.out.println("plus 1 day     : " + plusPeriod);
         System.out.println("plus 24 hours  : " + plusDuration);
 
-        // Non-existent wall time 02:30 is adjusted forward to 03:30
+        // الوقت غير الموجود 02:30 يُعدَّل للأمام إلى 03:30
         ZonedDateTime gapAdjusted = ZonedDateTime.of(LocalDate.of(2026, 3, 8), LocalTime.of(2, 30), ny);
         System.out.println("Gap 02:30 ->   : " + gapAdjusted);
     }

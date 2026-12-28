@@ -11,7 +11,7 @@ export const csharpUnit2Part2Lessons: CourseLesson[] = [
       "البرامج الحقيقية تفشل: ملف مفقود، شبكة تنقطع، مدخل فاسد، قاعدة بيانات مشغولة. الاستثناءات (`Exceptions`) في `C#` آلية فشل منضبطة تنقل الخطأ عبر طبقات الاستدعاء مع سياقه، و`try/catch/finally` تحدد أين تعالج وأين تنظف، ومرشحات الاستثناء (`Exception Filters`) تختار المعالجة بشرط دون فك المكدس، و`IDisposable` مع `using` يضمن تحرير الموارد غير المدارة — ملفات واتصالات ومقابض — حتميًا عند خروج النطاق. نميز الأخطاء المتوقعة من عيوب البرمجة، ونحذر ابتلاع الاستثناءات وإعادة رميها بفقدان تتبع المكدس، ونلمح نمط النتيجة (`Result Pattern`) بديلًا صريحًا حين يكون الفشل جزءًا متوقعًا من منطق العمل.",
     summaryEn:
       "Real programs fail: a missing file, a dropped network, invalid input, a busy database. Exceptions in C# are a disciplined failure mechanism carrying errors across call layers with context; try/catch/finally decides where to handle and where to clean up; exception filters choose handling by condition without unwinding the stack; and IDisposable with using guarantees deterministic release of unmanaged resources—files, connections, handles—at scope exit. We distinguish expected errors from programming defects, warn against swallowing exceptions and rethrowing while losing the stack trace, and glimpse the Result pattern as an explicit alternative when failure is an expected part of business logic.",
-    duration: "70 دقيقة",
+    duration: "120 دقيقة",
     source:
       "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/exceptions/",
     prerequisitesAr: [
@@ -672,7 +672,7 @@ console.log(denied.ok ? "new balance " + denied.value : denied.error);`,
       "أغلب بطء تطبيقات `.NET` ليس حسابًا بل انتظار: شبكة وقاعدة بيانات وملفات تحبس خيوطًا ثمينة وهي لا تفعل شيئًا. `async/await` يحرر الخيط أثناء الانتظار ويستأنف العمل عند وصول النتيجة، و`Task` يمثل عملية جارية ستكمل أو تفشل أو تُلغى، و`CancellationToken` ينقل طلب الإلغاء تعاونيًا عبر الطبقات، و`ConfigureAwait` يتحكم بسياق الاستئناف. ندرس لماذا `async void` و`.Result` و`.Wait()` وصفات جمود (`Deadlock`) وأعطال صامتة، وكيف توازي عمليات مستقلة بـ`Task.WhenAll` دون إغراق الخدمات، ومتى تلمع `ValueTask` لتجنب تخصيصات في مسارات ساخنة. الهدف شيفرة غير متزامنة من الطرف للطرف (`Async All the Way`) آمنة وقابلة للإلغاء والاختبار.",
     summaryEn:
       "Most .NET application slowness is not computation but waiting: network, database, and files imprison precious threads doing nothing. async/await frees the thread while waiting and resumes when the result arrives; Task represents an operation that will complete, fault, or cancel; CancellationToken carries cancellation requests cooperatively across layers; and ConfigureAwait controls the resumption context. We study why async void, .Result, and .Wait() are recipes for deadlocks and silent faults, how to parallelize independent operations with Task.WhenAll without flooding services, and when ValueTask shines avoiding allocations on hot paths. The goal is async-all-the-way code that is safe, cancellable, and testable.",
-    duration: "80 دقيقة",
+    duration: "115 دقيقة",
     source:
       "https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/",
     prerequisitesAr: [

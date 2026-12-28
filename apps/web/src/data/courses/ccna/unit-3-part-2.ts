@@ -10,7 +10,7 @@ export const ccnaUnit3Part2Lessons: CourseLesson[] = [
       "بوابة الأجهزة نقطة فشل وحيدة حتى نكررها: فكرة FHRP وعنوان افتراضي مشترك، HSRP نشط واحتياطي وأولوية واستباق، تتبع واجهة صاعدة، مقارنة VRRP وGLBP، وتهيئة بوابة أقسام الشركة على محوّلي توزيع وتشخيص انقسام نشطين.",
     summaryEn:
       "The host gateway is a single failure point until duplicated: FHRP idea and shared virtual address, HSRP active/standby, priority and preempt, uplink tracking, VRRP and GLBP comparison, configuring company department gateways on two distribution switches, and diagnosing dual-active splits.",
-    duration: "60 دقيقة",
+    duration: "75 دقيقة",
     source:
       "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
     prerequisitesAr: ["دروس SVI وOSPF والتوجيه السابقة."],
@@ -61,6 +61,7 @@ export const ccnaUnit3Part2Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-DSW1(config)# interface vlan10\nHQ-DSW1(config-if)# ip address 192.168.10.2 255.255.255.192\nHQ-DSW1(config-if)# standby version 2\nHQ-DSW1(config-if)# standby 10 ip 192.168.10.1\nHQ-DSW1(config-if)# standby 10 priority 110\nHQ-DSW1(config-if)# standby 10 preempt\nHQ-DSW1(config-if)# standby 10 track gigabitEthernet0/2 decrement 20\nHQ-DSW2(config)# interface vlan10\nHQ-DSW2(config-if)# ip address 192.168.10.3 255.255.255.192\nHQ-DSW2(config-if)# standby version 2\nHQ-DSW2(config-if)# standby 10 ip 192.168.10.1\nHQ-DSW2(config-if)# standby 10 priority 100\nHQ-DSW2(config-if)# standby 10 preempt\nHQ-DSW1# show standby brief",
+          expectedOutput: "show standby brief على HQ-DSW1 ←\nVl10 10 110 P Active local 192.168.10.3 Virtual 192.168.10.1",
           explanation: {
             ar: "HSRP مبيعات بنشط مقصود وتتبع صاعد واستباق.",
             en: "Sales HSRP with deliberate active, uplink tracking, preempt.",
@@ -115,6 +116,7 @@ export const ccnaUnit3Part2Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-DSW1# show standby brief\nInterface  Grp  Pri  P  State    Active          Standby         Virtual IP\nVl10       10   110  P  Active   local           192.168.10.3    192.168.10.1\nVl30       30   100  P  Standby  192.168.10.130  local           192.168.10.129",
+          expectedOutput: "Vl10: Active محليًا (110) والاحتياطي 192.168.10.3\nVl30: Standby محليًا والنشط 192.168.10.130\nالبوابة الافتراضية للعملاء 192.168.10.1 دائمًا",
           explanation: {
             ar: "نشط مبيعات واحتياطي خوادم توزيعًا مقصودًا.",
             en: "Active Sales, standby Servers—deliberate split.",
@@ -151,6 +153,7 @@ export const ccnaUnit3Part2Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "! Active 110, standby 100, track decrement 20 -> 90 on uplink loss: handover\nstandby 10 track gigabitEthernet0/2 decrement 20\nstandby 10 preempt delay minimum 30",
+          expectedOutput: "عند سقوط الرابط الصاعد: 110 − 20 = 90 < 100\n← ينتقل النشط إلى الاحتياطي، والاستباق مؤجل 30 ثانية ضد الرفرفة",
           explanation: {
             ar: "خفض يعبر العتبة واستباق مؤجل ضد الرفرفة.",
             en: "Threshold-crossing decrement and delayed preempt against flapping.",
@@ -387,7 +390,7 @@ export const ccnaUnit3Part2Lessons: CourseLesson[] = [
       "نكمل اتصال IP بالجيل الجديد: تفعيل توجيه IPv6، مسارات ثابتة وافتراضية بلا NAT، OSPFv3 بمعرف موجّه IPv4 الشكل وجيران رابط محلي ومنطقة 0، مقارنة OSPFv2، ازدواج مكدس عملي، وتشخيص توجيه IPv6.",
     summaryEn:
       "Completing IP connectivity with the new generation: enabling IPv6 routing, static and default routes without NAT, OSPFv3 with IPv4-shaped router ID, link-local neighbors and area 0, OSPFv2 comparison, practical dual stack, and IPv6 routing diagnosis.",
-    duration: "60 دقيقة",
+    duration: "75 دقيقة",
     source:
       "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
     prerequisitesAr: ["درس عنونة IPv6 وSLAAC ودرسا OSPF السابقان."],
@@ -438,6 +441,7 @@ export const ccnaUnit3Part2Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-R1(config)# ipv6 unicast-routing\nHQ-R1(config)# ipv6 router ospf 1\nHQ-R1(config-rtr)# router-id 1.1.1.1\nHQ-R1(config-rtr)# passive-interface default\nHQ-R1(config)# interface gigabitEthernet0/0\nHQ-R1(config-if)# ipv6 address 2001:db8:10:1::1/64\nHQ-R1(config-if)# ipv6 ospf 1 area 0\nHQ-R1(config)# interface gigabitEthernet0/2\nHQ-R1(config-if)# ipv6 ospf 1 area 0\nHQ-R1(config-router)# no passive-interface gigabitEthernet0/2\nHQ-R1(config)# ipv6 route ::/0 2001:db8:ffff::1\nHQ-R1# show ipv6 ospf neighbor\nHQ-R1# show ipv6 route",
+          expectedOutput: "show ipv6 ospf neighbor ← جار الفرع FULL عبر Gi0/2\nshow ipv6 route ← OI نحو شبكات الفرع وS ::/0 via 2001:db8:ffff::1",
           explanation: {
             ar: "OSPFv3 واجهاتي وافتراضي IPv6 نحو المزوّد.",
             en: "Interface-based OSPFv3 and IPv6 provider default.",
@@ -507,6 +511,7 @@ export const ccnaUnit3Part2Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Branch-R1(config)# ipv6 unicast-routing\nBranch-R1(config)# ipv6 route ::/0 gigabitEthernet0/2 fe80::1\nHQ-R1(config)# ipv6 route 2001:db8:40::/48 gigabitEthernet0/2 fe80::2\nBranch-R1# show ipv6 route",
+          expectedOutput: "Branch: S ::/0 via FE80::1, GigabitEthernet0/2\nHQ: S 2001:DB8:40::/48 via FE80::2, GigabitEthernet0/2",
           explanation: {
             ar: "افتراضي فرع وعودة مقر بقفزات رابط محلي وواجهات.",
             en: "Branch default and HQ return via link-local hops with interfaces.",
@@ -540,6 +545,7 @@ export const ccnaUnit3Part2Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-R1# ping fe80::2%GigabitEthernet0/2\nHQ-R1# ping 2001:db8:40:1::1\nHQ-R1# traceroute ipv6 2001:db8:40:1::1\nHQ-R1# show ipv6 route ::/0",
+          expectedOutput: "ping fe80::2%GigabitEthernet0/2 ← !!!!!\nping 2001:db8:40:1::1 ← !!!!!\ntraceroute ipv6 ← قفزات حتى وجهة الفرع",
           explanation: {
             ar: "فحص متدرج رابطًا وتوجيهًا وافتراضيًا.",
             en: "Staged link, routing, and default checks.",

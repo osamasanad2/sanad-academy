@@ -11,7 +11,7 @@ export const laravelUnit1Part1Lessons: CourseLesson[] = [
       "مدخل كورس `Laravel` في مجال تطوير الويب والتطبيقات، ومتطلبه السابق `PHP 8.3+` الحديثة. `Laravel` إطار ويب كامل (`Full-Stack`) يجمع التوجيه والقوالب و`ORM` والمصادقة والطوابير والاختبار في منظومة واحدة متماسكة، بفلسفة «بطاريات مضمنة» وتجربة مطوّر ممتازة. منذ `Laravel 11` صارت بنية التطبيق نحيفة: ملف `bootstrap/app.php` واحد يهيّئ التوجيه والوسطاء والاستثناءات، وملفات إعداد أقل افتراضيًا. نبني هنا الخريطة: دورة حياة الطلب، بنية المجلدات، أدوات `Herd`/`Sail`/`Artisan`، ومقارنة صادقة مع `Symfony` و`Django`.",
     summaryEn:
       "The entry to the Laravel course in the web and application development domain, with modern PHP 8.3+ as its prerequisite. Laravel is a full-stack web framework gathering routing, templating, an ORM, authentication, queues, and testing into one coherent ecosystem, with a batteries-included philosophy and excellent developer experience. Since Laravel 11 the application structure is slim: one bootstrap/app.php configures routing, middleware, and exceptions, with fewer config files by default. Here we build the map: the request lifecycle, folder structure, Herd/Sail/Artisan tooling, and an honest comparison with Symfony and Django.",
-    duration: "70 دقيقة",
+    duration: "90 دقيقة",
     source: "https://laravel.com/docs/11.x",
     prerequisitesAr: [
       "متطلب سابق صريح: كورس `PHP` — أنواع صارمة وكائنات و`Composer` و`PDO` وفكرة `MVC`.",
@@ -459,7 +459,7 @@ export const laravelUnit1Part1Lessons: CourseLesson[] = [
       "التوجيه في `Laravel` لغة معبّرة: أفعال `HTTP` ووسائط مسار وقيود وأسماء ومجموعات وسطاء وبادئات، وربط نماذج (`Route Model Binding`) يحوّل معرّفًا في الرابط إلى نموذج `Eloquent` أو `404` تلقائيًا. المتحكمات تستقبل طلبًا مكتوب النوع وتعيد استجابة، ومتحكمات الموارد (`Resource Controllers`) تولّد أفعال `CRUD` السبعة باتفاقية واحدة. نبني هنا خريطة `URL` احترافية: مسارات ويب و`API`، ومسارات موقّعة ومحدودة المعدل، ومتحكمات رشيقة لا منطق أعمال فيها.",
     summaryEn:
       "Routing in Laravel is an expressive language: HTTP verbs, route parameters and constraints, names, middleware groups and prefixes, and route model binding turning a URL identifier into an Eloquent model or an automatic 404. Controllers receive a typed request and return a response, and resource controllers generate the seven CRUD actions by one convention. Here we build a professional URL map: web and API routes, signed and rate-limited routes, and slim controllers with no business logic inside.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://laravel.com/docs/11.x/routing",
     prerequisitesAr: [
       "الدرس السابق: دورة حياة الطلب وبنية التطبيق.",
@@ -925,7 +925,7 @@ export const laravelUnit1Part1Lessons: CourseLesson[] = [
       "`Blade` محرك قوالب `Laravel`: يترجم إلى `PHP` نقي ويُخزّن مترجمًا، يهرب المخرجات افتراضيًا ضد `XSS`، ويدعم الوراثة والمكونات والفتحات (`Slots`) والتوجيهات الشرطية والحلقية. مع مكونات `Blade` الحديثة تبني واجهة من قطع قابلة لإعادة الاستخدام بخصائص مكتوبة، و`Vite` يبني `CSS`/`JS` مع إعادة تحميل ساخنة في التطوير وبصمات ملفات في الإنتاج. نبني هنا طبقة عرض احترافية: تخطيط رئيسي، مكونات، نماذج بأخطاء وقيم قديمة، وحدود صارمة بين العرض والمنطق.",
     summaryEn:
       "Blade is Laravel's template engine: it compiles to plain PHP and caches compiled, escapes output by default against XSS, and supports inheritance, components, slots, and conditional and loop directives. With modern Blade components you build a UI from reusable pieces with typed props, and Vite builds CSS/JS with hot reload in development and fingerprinted files in production. Here we build a professional presentation layer: a main layout, components, forms with errors and old input, and strict boundaries between view and logic.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://laravel.com/docs/11.x/blade",
     prerequisitesAr: [
       "الدرس السابق: مسارات ومتحكمات تعيد `view()`.",
@@ -1387,7 +1387,7 @@ export const laravelUnit1Part1Lessons: CourseLesson[] = [
       "الهجرات (`Migrations`) مخطط قاعدة بيانات كشيفرة مرقّمة قابلة للتراجع والمشاركة عبر `Git`، و`Eloquent` طبقة سجل نشط تجعل كل جدول نموذجًا وكل صف كائنًا باستعلامات معبّرة متسلسلة. مع المصانع (`Factories`) والبذور (`Seeders`) تبني بيانات اختبار وتطوير واقعية. نبني هنا طبقة بيانات مدونة: هجرات بمفاتيح وفهارس وقيود، نموذج بحقول قابلة للإسناد وتحويلات ونطاقات استعلام، وعمليات `CRUD` وترقيم صفحات وحذف ناعم.",
     summaryEn:
       "Migrations are database schema as versioned, reversible code shared through Git, and Eloquent is an Active Record layer making each table a model and each row an object with expressive chained queries. With factories and seeders you build realistic test and development data. Here we build a blog data layer: migrations with keys, indexes, and constraints, a model with fillable fields, casts, and query scopes, plus CRUD, pagination, and soft deletes.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://laravel.com/docs/11.x/eloquent",
     prerequisitesAr: [
       "`SQL` أساسي: جداول ومفاتيح وفهارس من كورس `PHP`/`PDO`.",

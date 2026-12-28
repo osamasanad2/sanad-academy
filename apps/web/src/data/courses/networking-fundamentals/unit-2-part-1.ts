@@ -10,7 +10,7 @@ export const networkingUnit2Part1Lessons: CourseLesson[] = [
       "عنوان IP يوصل الحزمة إلى الجهاز، لكن الجهاز يشغّل عشرات التطبيقات معًا؛ المنفذ (Port) هو رقم الشقة داخل المبنى، والمقبس (Socket) هو عنوان الاتصال الكامل: IP ومنفذ وبروتوكول. TCP بروتوكول نقل موثوق: مصافحة ثلاثية، أرقام تسلسل، إقرارات، إعادة إرسال عند الفقدان، وتحكم بالازدحام — يسلّم تيار بايتات مرتبًا كاملًا أو يعلن الفشل. UDP عكسه الواعي: رسائل مستقلة بلا مصافحة ولا ضمان، سريعة وخفيفة، تصلح حيث التأخير أعدى من الفقدان. اختيار أحدهما قرار هندسي لكل تطبيق، وفهم المصافحة والأعلام أساس قراءة أي التقاط حزم.",
     summaryEn:
       "An IP address delivers the packet to the device, but the device runs dozens of applications at once; the port is the apartment number inside the building, and the socket is the full connection address: IP, port, protocol. TCP is reliable transport: three-way handshake, sequence numbers, acknowledgments, retransmission on loss, congestion control—delivering an ordered complete byte stream or declaring failure. UDP is its conscious opposite: independent messages, no handshake, no guarantee, fast and light, fit where delay is worse than loss. Choosing between them is an engineering decision per application, and understanding the handshake and flags is the basis of reading any packet capture.",
-    duration: "70 دقيقة",
+    duration: "95 دقيقة",
     source: "https://www.rfc-editor.org/rfc/rfc9293",
     prerequisitesAr: [
       "الوحدة الأولى: عنونة IP والتسليم المحلي وطبقات OSI حتى طبقة النقل.",
@@ -485,7 +485,7 @@ export const networkingUnit2Part1Lessons: CourseLesson[] = [
       "DNS دفتر عناوين الإنترنت الموزع: يترجم أسماء بشرية مثل example.com إلى عناوين IP وسجلات أخرى، عبر تسلسل هرمي من خوادم جذر ونطاقات عليا وخوادم موثوقة، مع تخزين مؤقت في كل مرحلة يجعل النظام سريعًا رغم حجمه العالمي. فهم أنواع السجلات A وAAAA وCNAME وMX وTXT وNS، وTTL الذي يحكم عمر التخزين، والفرق بين محلل تكراري وخادم موثوق، يحول أعطال «الموقع لا يفتح» الغامضة إلى تشخيص دقيق، ويحميك من أخطاء نشر تغيّر DNS فينتظر العالم كله انتهاء TTL.",
     summaryEn:
       "DNS is the internet's distributed address book: translating human names like example.com to IP addresses and other records, through a hierarchy of root, top-level, and authoritative servers, with caching at every stage making the system fast despite global scale. Understanding record types A, AAAA, CNAME, MX, TXT, NS, the TTL governing cache lifetime, and recursive resolver versus authoritative server turns mysterious 'site won't open' faults into precise diagnosis, and protects you from deployment mistakes where you change DNS and the whole world waits for TTL expiry.",
-    duration: "70 دقيقة",
+    duration: "95 دقيقة",
     source: "https://www.rfc-editor.org/rfc/rfc1035",
     prerequisitesAr: [
       "درس TCP/UDP: DNS يعمل غالبًا على UDP منفذ 53.",
@@ -929,7 +929,7 @@ export const networkingUnit2Part1Lessons: CourseLesson[] = [
       "حين يتصل جهازك بشبكة جديدة لا يعرف عنوانه ولا بوابته ولا خادم أسمائه؛ DHCP هو الموظف الذي يسلّمه كل ذلك في ثوانٍ عبر رقصة DORA الرباعية: اكتشاف وعرّض وطلب وإقرار، كلها بثًا في البداية لأن العميل بلا عنوان بعد. العنوان إيجار (Lease) بمهلة تجديد، لا ملكية أبدية، وبركة العناوين وخيارات البوابة وDNS وحجوزات الأجهزة الثابتة كلها قرارات تصميم في خادم DHCP. فهم DHCP يفسر نصف أعطال «متصل بلا إنترنت» ويحمي شبكتك من خادم DHCP دخيل يوزع عناوين مسمومة.",
     summaryEn:
       "When your device joins a new network it knows neither its address, gateway, nor name server; DHCP is the clerk handing it all over in seconds through the four-step DORA dance: Discover, Offer, Request, Acknowledge—all broadcast at first because the client has no address yet. The address is a lease with renewal timing, not eternal ownership, and the address pool, gateway/DNS options, and static reservations are all design decisions on the DHCP server. Understanding DHCP explains half of 'connected but no internet' faults and protects your network from a rogue DHCP server handing out poisoned settings.",
-    duration: "70 دقيقة",
+    duration: "95 دقيقة",
     source: "https://www.rfc-editor.org/rfc/rfc2131",
     prerequisitesAr: [
       "دروس العنونة وVLSM: برك وثوابت وحجوزات وبوابات.",
@@ -1371,7 +1371,7 @@ export const networkingUnit2Part1Lessons: CourseLesson[] = [
       "كل صفحة تفتحها طلب HTTP: طريقة ومسار وترويسات، ورد برمز حالة وترويسات وجسم، فوق اتصال TCP وغالبًا داخل نفق TLS مشفر هو HTTPS. TLS يضيف ثلاث ضمانات: سرية فلا يقرأ وسيط المحتوى، وسلامة فلا يعدّله، ومصادقة خادم بشهادة تربط الاسم بمفتاح عام توقّعه سلطة شهادات يثق بها متصفحك. فهم رموز الحالة وترويسات التخزين المؤقت ومصافحة TLS وSNI يجعلك تشخّص أعطال ويب بدقة: شهادة منتهية أم اسم لا يطابق أم خادم يرد 502 أم ذاكرة CDN قديمة.",
     summaryEn:
       "Every page you open is an HTTP request: method, path, headers, and a reply with status code, headers, and body, over a TCP connection and usually inside an encrypted TLS tunnel—HTTPS. TLS adds three guarantees: confidentiality so no intermediary reads content, integrity so none modifies it, and server authentication via a certificate binding the name to a public key signed by a certificate authority your browser trusts. Understanding status codes, cache headers, the TLS handshake, and SNI lets you diagnose web faults precisely: expired certificate, name mismatch, a server returning 502, or stale CDN cache.",
-    duration: "70 دقيقة",
+    duration: "95 دقيقة",
     source: "https://www.rfc-editor.org/rfc/rfc9110",
     prerequisitesAr: [
       "دروس TCP والمنافذ وDNS: HTTP على 80 وHTTPS على 443.",

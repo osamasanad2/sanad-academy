@@ -11,7 +11,7 @@ export const htmlUnit1Part2: HtmlLesson[] = [
       ar: "الفصل المعماري بين المعنى والمظهر في النصوص السطرية: الفروق الدقيقة بين `em`/`i` و`strong`/`b`، التظليل والتعديلات، وعناصر التوثيق التقني (`code`، `kbd`، `samp`، `abbr`، `time`).",
       en: "Separating semantics from visual styling in inline text: precise distinctions between `em`/`i` and `strong`/`b`, highlights and edits, and technical documentation elements (`code`, `kbd`, `samp`, `abbr`, `time`).",
     },
-    duration: "26 دقيقة",
+    duration: "75 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Emphasis_and_importance",
     prerequisites: {
@@ -59,6 +59,7 @@ export const htmlUnit1Part2: HtmlLesson[] = [
           ],
         },
         code: '<p><strong>تحذير أمني:</strong> لا تحفظ ملف <code>.env</code> في Git <em>أبدًا</em>.</p>\n<p>يُعرف هذا المبدأ في هندسة البرمجيات باسم <i lang="en">Separation of Concerns</i>.</p>',
+        expectedOutput: "تحذير أمني: (عريض) لا تحفظ ملف .env في Git أبدًا (مائل مؤكَّد).\nيُعرف هذا المبدأ... باسم Separation of Concerns (مائل).",
       },
       {
         title: {
@@ -82,6 +83,7 @@ export const htmlUnit1Part2: HtmlLesson[] = [
           ],
         },
         code: "<p>نتيجة البحث: يدعم <mark>HTML5</mark> التوثيق الدلالي للوسائط.</p>\n<p>التعقيد الزمني لفرز الفقاعات هو O(n<sup>2</sup>)، وصيغة الماء هي H<sub>2</sub>O.</p>\n<p>رسوم الورشة: <s>100$</s> <ins>مجانية بالكامل</ins>.</p>\n<p><small>© 2026 أكاديمية سند — المحتوى مرخّص للاستخدام التعليمي.</small></p>",
+        expectedOutput: "نتيجة البحث: يدعم HTML5 (مظلَّلة) التوثيق الدلالي للوسائط.\nالتعقيد... O(n²)، وصيغة الماء هي H₂O.\nرسوم الورشة: 100$ (مشطوبة) مجانية بالكامل (مُدخلة)\n© 2026 أكاديمية سند — المحتوى مرخّص للاستخدام التعليمي. (صغير)",
       },
       {
         title: {
@@ -103,6 +105,7 @@ export const htmlUnit1Part2: HtmlLesson[] = [
           ],
         },
         code: '<p>لحفظ الملف اضغط <kbd>Ctrl</kbd> + <kbd>S</kbd>، ثم نفّذ <code>pnpm build</code>.</p>\n<p>عند نجاح البناء ستظهر الرسالة <samp>Compiled successfully</samp>.</p>\n<p>يعمل الويب عبر بروتوكول <abbr title="HyperText Transfer Protocol">HTTP</abbr> منذ عام <time datetime="1991">1991</time>.</p>',
+        expectedOutput: "لحفظ الملف اضغط Ctrl + S، ثم نفّذ pnpm build.\nعند نجاح البناء ستظهر الرسالة Compiled successfully\nيعمل الويب عبر بروتوكول HTTP منذ عام 1991.",
         table: {
           title: {
             ar: "مرجع سريع لأهم العناصر النصية السطرية في HTML5",
@@ -361,7 +364,7 @@ export const htmlUnit1Part2: HtmlLesson[] = [
       ar: "إتقان الأنواع الثلاثة للقوائم في HTML (`ul`، `ol`، `dl`)، وسمات الترقيم (`start`، `reversed`، `type`)، وقواعد التعشيش الصالحة، وتأثيرها في القوائم الملاحية وإتاحة الوصول.",
       en: "Master HTML's three list structures (`ul`, `ol`, `dl`), numbering attributes (`start`, `reversed`, `type`), valid nesting rules, navigation patterns, and accessibility nuances.",
     },
-    duration: "30 دقيقة",
+    duration: "70 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Lists",
     prerequisites: {
@@ -405,6 +408,7 @@ export const htmlUnit1Part2: HtmlLesson[] = [
           ],
         },
         code: '<h3>متطلبات تثبيت المشروع</h3>\n<ul>\n  <li>Node.js 20.9 أو أحدث</li>\n  <li>pnpm 12.26</li>\n  <li>Docker Compose</li>\n</ul>\n\n<h3>العد التنازلي لأكثر أسباب البطء شيوعًا</h3>\n<ol reversed start="3">\n  <li>صور ضخمة غير مضغوطة</li>\n  <li>سكربتات حاجبة للتصيير داخل head</li>\n  <li>استعلامات غير مفهرسة في قاعدة البيانات</li>\n</ol>',
+        expectedOutput: "متطلبات تثبيت المشروع\n• Node.js 20.9 أو أحدث • pnpm 12.26 • Docker Compose\nالعد التنازلي...\n3. صور ضخمة غير مضغوطة\n2. سكربتات حاجبة للتصيير داخل head\n1. استعلامات غير مفهرسة في قاعدة البيانات",
       },
       {
         title: {
@@ -426,6 +430,7 @@ export const htmlUnit1Part2: HtmlLesson[] = [
           ],
         },
         code: "<ol>\n  <li>\n    إعداد البيئة المحلية\n    <ul>\n      <li>نسخ ملف <code>.env.example</code> إلى <code>.env</code></li>\n      <li>تشغيل <code>docker compose up -d</code></li>\n    </ul>\n  </li>\n  <li>تشغيل خادم التطوير عبر <code>pnpm dev</code></li>\n</ol>",
+        expectedOutput: "1. إعداد البيئة المحلية\n   • نسخ ملف .env.example إلى .env\n   • تشغيل docker compose up -d\n2. تشغيل خادم التطوير عبر pnpm dev",
         callout: {
           kind: "tip",
           title: {
@@ -458,6 +463,7 @@ export const htmlUnit1Part2: HtmlLesson[] = [
           ],
         },
         code: "<dl>\n  <div>\n    <dt>HTML</dt>\n    <dd>لغة توصيف لبناء هيكل صفحات الويب.</dd>\n  </div>\n  <div>\n    <dt>HTTP</dt>\n    <dt>HTTPS</dt>\n    <dd>بروتوكول نقل الوثائق عبر الويب (وإصداره المشفّر بـTLS).</dd>\n  </div>\n</dl>",
+        expectedOutput: "HTML — لغة توصيف لبناء هيكل صفحات الويب.\nHTTP / HTTPS — بروتوكول نقل الوثائق عبر الويب (وإصداره المشفّر بـTLS).",
         table: {
           title: {
             ar: "متى تختار كل نوع من القوائم في HTML؟",
@@ -683,7 +689,7 @@ export const htmlUnit1Part2: HtmlLesson[] = [
       ar: "العمود الفقري للويب: تشريح عناوين URL، المسارات المطلقة والنسبية، الروابط الداخلية وروابط تخطي التنقل، الفرق بين `<a>` و`<button>`، وحماية الروابط الخارجية من `Reverse Tabnabbing` وهجمات `javascript:`.",
       en: "The backbone of the web: URL anatomy, absolute vs. relative paths, document fragments and skip links, `<a>` vs. `<button>`, and securing external links against reverse tabnabbing and `javascript:` URI attacks.",
     },
-    duration: "35 دقيقة",
+    duration: "80 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Creating_links",
     prerequisites: {
@@ -729,6 +735,7 @@ export const htmlUnit1Part2: HtmlLesson[] = [
           ],
         },
         code: '<!-- رابط خارجي مطلق -->\n<a href="https://developer.mozilla.org/">توثيق MDN الرسمي</a>\n\n<!-- رابط داخلي نسبي للجذر -->\n<a href="/ar/courses/css">الانتقال إلى مقرر CSS</a>\n\n<!-- رابط نسبي لمجلد أعلى -->\n<a href="../index.html">العودة إلى الدليل الأب</a>',
+        expectedOutput: "[رابط] توثيق MDN الرسمي ← https://developer.mozilla.org/\n[رابط] الانتقال إلى مقرر CSS ← /ar/courses/css\n[رابط] العودة إلى الدليل الأب ← ../index.html",
         table: {
           title: {
             ar: "مقارنة صيغ الروابط والبروتوكولات الشائعة في `href`",
@@ -824,6 +831,7 @@ export const htmlUnit1Part2: HtmlLesson[] = [
           ],
         },
         code: '<!-- رابط تخطي التنقل لمستخدمي لوحة المفاتيح -->\n<a href="#main-content">تخطّي إلى المحتوى الرئيسي</a>\n\n<main id="main-content">\n  <h1 id="syllabus">منهج الدورة</h1>\n  <a href="/files/html-cheatsheet.pdf" download="sanad-html-guide.pdf">\n    تحميل ملخص HTML (ملف PDF، 420 كيلوبايت)\n  </a>\n</main>',
+        expectedOutput: "[رابط] تخطّي إلى المحتوى الرئيسي ← يقفز إلى #main-content\nمنهج الدورة\n[رابط] تحميل ملخص HTML (ملف PDF، 420 كيلوبايت) ← يُنزَّل باسم sanad-html-guide.pdf",
       },
       {
         title: {
@@ -845,6 +853,7 @@ export const htmlUnit1Part2: HtmlLesson[] = [
           ],
         },
         code: '<a\n  href="https://html.spec.whatwg.org/"\n  target="_blank"\n  rel="noopener noreferrer"\n>\n  مواصفة HTML القياسية (يُفتح في نافذة جديدة)\n</a>',
+        expectedOutput: "[رابط] مواصفة HTML القياسية (يُفتح في نافذة جديدة)\n← https://html.spec.whatwg.org/ في تبويب جديد آمن",
         callout: {
           kind: "security",
           title: {
@@ -877,6 +886,7 @@ export const htmlUnit1Part2: HtmlLesson[] = [
           ],
         },
         code: '<!-- صحيح: رابط للتنقل بنص وصفي -->\n<a href="/ar/courses/css">تصفّح مقرر CSS</a>\n\n<!-- صحيح: زر لتنفيذ إجراء -->\n<button type="button">حفظ التقدم الحالي</button>',
+        expectedOutput: "[رابط] تصفّح مقرر CSS ← /ar/courses/css\n[زر] حفظ التقدم الحالي (إجراء لا تنقّل)",
       },
     ],
     pitfalls: [

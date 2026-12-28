@@ -11,7 +11,7 @@ export const goUnit3Part2Lessons: CourseLesson[] = [
       "خدمة لا تُراقب لا تُدار: تسجيل منظم بـ`log/slog` بحقول قابلة للبحث ومعرّف طلب يربط كل سطر، ومقاييس وتتبع عند الحاجة، وفحص صحة صادق. وأمان حدود صارم: إعدادات من بيئة لا كود، وأسرار لا تُسجل ولا تُرتكب في مستودع، وتحقق مدخلات عند كل حد، وتشفير من مكتبة قياسية بأدوات حديثة لا اختراع ذاتي، وفحص ثغرات اعتماديات بـ`govulncheck`. نتعلم بناء طبقة مراقبة وأمان عملية لخدمة `Go` إنتاجية دون تسريب أسرار في سجلات أو أخطاء أو صور حاويات.",
     summaryEn:
       "A service that is not observed cannot be operated: structured logging with log/slog in searchable fields and a request ID tying every line, metrics and tracing when needed, and honest health checks. And strict boundary security: configuration from environment not code, secrets never logged or committed to a repository, input validation at every boundary, cryptography from the standard library with modern tools not self-invention, and dependency vulnerability scanning with govulncheck. We learn building a practical observability and security layer for a production Go service without leaking secrets into logs, errors, or container images.",
-    duration: "70 دقيقة",
+    duration: "105 دقيقة",
     source: "https://go.dev/blog/slog",
     prerequisitesAr: [
       "درس خوادم `HTTP`: وسطاء وأخطاء آمنة ومهلات حدود.",
@@ -745,7 +745,7 @@ console.log("no secrets in logs, code, or images ever");`,
       "نشر `Go` ثمرة تصميمها: ثنائي تنفيذي واحد ثابت يترجم متقاطعًا لأي نظام ومعالج بمتغيري بيئة، ويعمل في صورة حاوية شبه فارغة بلا منصة مثبّتة، فيصغر سطح هجوم وسرعة إقلاع ونشر. خط `CI` ببوابات — تنسيق وفحص واختبار وسباق وثغرات وبناء — يمنع كودًا فاسدًا من الوصول لإنتاج، وإصدارات دلالية وسجل تغييرات يجعلان ترقية وتراجعًا قرارات واعية. نتعلم بناء ثنائي مُصغّر بمعلومات إصدار، وصورة متعددة المراحل، وبوابات جودة آلية، وخطة تراجع قبل أول نشر لا بعده.",
     summaryEn:
       "Go deployment is its design's fruit: one static executable cross-compiling to any OS and CPU with two environment variables, running in a near-empty container image with no installed platform, shrinking attack surface and speeding startup and deployment. A CI pipeline with gates—format, vet, test, race, vulnerabilities, build—keeps broken code from production, and semantic releases with a changelog make upgrade and rollback conscious decisions. We learn building a stripped binary with version information, a multi-stage image, automated quality gates, and a rollback plan before first deploy, not after.",
-    duration: "65 دقيقة",
+    duration: "105 دقيقة",
     source: "https://go.dev/doc/install/source",
     prerequisitesAr: [
       "درس الأدوات والوحدات: بناء واعتماديات ومساحات عمل.",
@@ -805,7 +805,7 @@ console.log("no secrets in logs, code, or images ever");`,
 
 import "fmt"
 
-// version is injected at build time:
+// يُحقن الإصدار وقت البناء:
 // go build -ldflags "-s -w -X main.version=v1.2.0" -o app .
 var version = "dev"
 

@@ -9,7 +9,7 @@ export const tsUnit1Part2Lessons: CourseLesson[] = [
       "فهم دقيق لكتابة أنواع الدوال في TypeScript 5.x، والمعاملات الاختيارية والافتراضية والمتبقية، وتوقيعات الاستدعاء، ومتى نستخدم Overloads مقابل Union Types، وكتابة أنواع رد النداء وthis.",
     summaryEn:
       "A rigorous guide to typing functions in TypeScript 5.x, including optional, default, and rest parameters, call signatures, overloads versus unions, callbacks, and explicit this typing.",
-    duration: "55m",
+    duration: "100 دقيقة",
     source: "https://www.typescriptlang.org/docs/handbook/2/functions.html",
     prerequisitesAr: [
       "إتقان الأنواع الأساسية والمشتركة (Unions) والتضييق (Narrowing) في TypeScript.",
@@ -606,7 +606,7 @@ console.log(filterValid(tags, (t) => t.length > 4, "default"));`,
       "دراسة مقارنة لمحددات الوصول في TypeScript (`public`, `private`, `protected`, `readonly`) مقابل حقول ECMAScript الخاصة (`#field`)، واستخدام `implements` والأصناف المجردة وخصائص المعاملات.",
     summaryEn:
       "A rigorous comparison of TypeScript access modifiers (`public`, `private`, `protected`, `readonly`) versus ECMAScript `#private` fields, plus `implements`, abstract classes, and parameter properties.",
-    duration: "60m",
+    duration: "90 دقيقة",
     source: "https://www.typescriptlang.org/docs/handbook/2/classes.html",
     prerequisitesAr: [
       "فهم البرمجة كائنية التوجه في JavaScript (الأصناف والبوانئ والوراثة).",
@@ -1168,7 +1168,7 @@ console.log("Visible keys:", Object.keys(rec));`,
       "بناء واجهات برمجية قابلة لإعادة الاستخدام وآمنة النوع عبر الدوال والواجهات والأصناف العامة، والقيود (`extends`)، والوصول المفهرس (`keyof` و`T[K]`)، والقيم الافتراضية، وفهم التباين (Variance).",
     summaryEn:
       "Building reusable, type-safe APIs using generic functions, interfaces, and classes, `extends` constraints, `keyof` and indexed access `T[K]`, default type parameters, and variance intuition.",
-    duration: "65m",
+    duration: "85 دقيقة",
     source: "https://www.typescriptlang.org/docs/handbook/2/generics.html",
     prerequisitesAr: [
       "فهم أنواع الدوال والكائنات والواجهات والأصناف في TypeScript.",

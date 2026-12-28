@@ -9,7 +9,7 @@ export const vueUnit3Part2Lessons: CourseLesson[] = [
       "تصميم معمارية قابلة للتوسع لتطبيقات Vue 3.5 الكبيرة عبر تقسيم الشيفرة إلى وحدات مزايا مستقلة (`Feature Modules`)، وفصل المكوّنات الحاوية عن المكوّنات العرضية، وبناء طبقة خدمات موثّقة بعقد OpenAPI، وفرض حدود اعتماد أحادية الاتجاه، وعزل الأعطال بمرونة باستخدام `onErrorCaptured`.",
     summaryEn:
       "Designing scalable Vue 3.5 architectures using self-contained feature modules, container vs. presentational component boundaries, a typed OpenAPI service layer, strict unidirectional dependency rules, and fault isolation with `onErrorCaptured`.",
-    duration: "65 دقيقة",
+    duration: "110 دقيقة",
     source: "https://vuejs.org/guide/scaling-up/sfc.html",
     prerequisitesAr: [
       'إتقان `<script setup lang="ts">`، والـComposables، وإدارة الحالة في Pinia (Setup Stores)، والتوجيه في Vue Router 4.',
@@ -767,7 +767,7 @@ onErrorCaptured((error) => {
       "تجهيز تطبيقات Vue 3.5 للإنتاج عبر إتقان مسار البناء في Vite، وتدقيق قوالب SFC الصارم بـ`vue-tsc --noEmit`، وإدارة متغيرات البيئة بأمان دون تسريب أسرار في `VITE_*`، وتقسيم الشيفرة وتوسيم الأصول ببصمات التجزئة، وتكوين ترويسات التخزين المؤقت غير القابل للتغيير وخط أنابيب CI.",
     summaryEn:
       "Shipping production Vue 3.5 builds by mastering Vite bundling, strict SFC template type-checking with `vue-tsc --noEmit`, safe environment variable handling (never placing secrets in `VITE_*`), code splitting and content-hashed assets, immutable cache headers, and ESLint/Prettier CI pipelines.",
-    duration: "60 دقيقة",
+    duration: "105 دقيقة",
     source: "https://vite.dev/guide/build.html",
     prerequisitesAr: [
       "معرفة ببنية مشروع Vue 3 + TypeScript + Vite وملفات `package.json` و`tsconfig.json`.",
@@ -1456,7 +1456,7 @@ function toggleCheck(id: string) {
       'بناء مشروع ختامي متكامل متعدد الطبقات يجمع كل مهارات المسار: `<script setup lang="ts">`، ومتجر Pinia بنمط Setup Store، ومسارات Vue Router 4 محمية بحراس التوجيه، وعميل API موثّق بالأنواع وواعٍ بـCSRF، وواجهة اختبارات ثنائية اللغة (RTL/LTR) قابلة للوصول مع عتبة نجاح 60%، ومجموعة اختبارات Vitest، وقائمة مراجعة أمنية شاملة.',
     summaryEn:
       'Building a complete, clean layered bilingual course & exam portal uniting `<script setup lang="ts">`, a Pinia Setup Store, guarded Vue Router 4 routes, a typed CSRF-aware API client, an accessible RTL/LTR exam UI with 60% pass gating, a Vitest test suite, and a production security checklist.',
-    duration: "90 دقيقة",
+    duration: "120 دقيقة",
     source: "https://vuejs.org/guide/best-practices/production-deployment.html",
     prerequisitesAr: [
       "إتمام جميع دروس الوحدات السابقة: أساسيات Vue 3.5، التفاعلية، Vue Router 4، Pinia، اختبار المكوّنات بـVitest، ومعمارية المزايا وأدوات Vite.",

@@ -10,7 +10,7 @@ export const djangoUnit1Part1Lessons: CourseLesson[] = [
       "مدخل هندسي إلى Django 5.x: لماذا يوصف بأنه إطار «بطاريات مضمّنة» (`Batteries Included`)، وكيف يوزّع نمط `Model-View-Template` المسؤوليات بين البيانات ومنطق الطلب والعرض، وكيف تسافر دورة الطلب والاستجابة (`Request/Response Cycle`) عبر `Middleware` وموجّه الروابط (`URL Resolver`) والعرض (`View`) والقالب (`Template`)، ثم إنشاء مشروع حقيقي ببيئة افتراضية (`Virtual Environment`) وتثبيت مضبوط الإصدار وتشغيل خادم التطوير والتحقق من سلامة الإعداد بأوامر `manage.py`.",
     summaryEn:
       "An engineering introduction to Django 5.x: why it is called a batteries-included framework, how the Model-View-Template pattern divides responsibility between data, request logic, and presentation, how the request/response cycle travels through middleware, the URL resolver, the view, and the template, then creating a real project with a virtual environment, a version-pinned install, the development server, and `manage.py` health checks.",
-    duration: "55 دقيقة",
+    duration: "120 دقيقة",
     source: "https://docs.djangoproject.com/en/5.2/intro/overview/",
     prerequisitesAr: [
       "إتقان أساسيات Python من مسار Python: الدوال والأصناف (`class`) والقواميس والوحدات (`Modules`) والبيئات الافتراضية (`venv`).",
@@ -656,7 +656,7 @@ for req in [Request("GET", "/courses/"), Request("GET", "/nope/"),
       "إتقان ملف `settings.py` بوصفه عقد تشغيل المشروع: `SECRET_KEY` و`DEBUG` و`ALLOWED_HOSTS`، قراءة الأسرار والقيم من متغيرات البيئة (`Environment Variables`) دون تسريبها إلى Git، فصل إعدادات التطوير والإنتاج، قوائم `INSTALLED_APPS` و`MIDDLEWARE` وترتيبها المؤثر، إعداد قواعد البيانات من `SQLite` إلى `PostgreSQL`، والمنطقة الزمنية واللغة، مع بنية تطبيق نظيفة تتسع دون أن تتحول إلى كتلة واحدة.",
     summaryEn:
       "Mastering `settings.py` as the project's operating contract: `SECRET_KEY`, `DEBUG`, and `ALLOWED_HOSTS`, reading secrets and values from environment variables without leaking them to Git, separating development and production settings, the order-sensitive `INSTALLED_APPS` and `MIDDLEWARE` lists, database configuration from SQLite to PostgreSQL, timezone and language, and a clean app structure that scales without becoming a monolith blob.",
-    duration: "55 دقيقة",
+    duration: "120 دقيقة",
     source: "https://docs.djangoproject.com/en/5.2/topics/settings/",
     prerequisitesAr: [
       "إنشاء مشروع وتطبيق وتسجيله في `INSTALLED_APPS` كما في الدرس السابق.",
@@ -1308,7 +1308,7 @@ print("ALLOWED_HOSTS =", hosts)
       "بناء طبقة التوجيه والعروض باحتراف: أنماط `path` ومحوّلات المسار (`Path Converters`) مثل `int` و`slug` و`uuid`، تسمية المسارات (`Named URLs`) وتوليدها بـ`reverse` و`{% url %}` بدل كتابة الروابط يدويًا، تقسيم الروابط على التطبيقات بـ`include` ومساحات الأسماء (`Namespaces`)، العروض الدالية (`Function-Based Views`) مقابل الصفية (`Class-Based Views`)، قراءة `request.GET` و`request.POST` بأمان، والاستجابات بأنواعها (`HttpResponse` و`JsonResponse` وإعادة التوجيه و`404`).",
     summaryEn:
       "Building the routing and view layer professionally: `path` patterns and path converters such as `int`, `slug`, and `uuid`, named URLs generated with `reverse` and `{% url %}` instead of hard-coded links, splitting URLs across apps with `include` and namespaces, function-based versus class-based views, safely reading `request.GET` and `request.POST`, and response types (`HttpResponse`, `JsonResponse`, redirects, and 404s).",
-    duration: "60 دقيقة",
+    duration: "115 دقيقة",
     source: "https://docs.djangoproject.com/en/5.2/topics/http/urls/",
     prerequisitesAr: [
       "دورة الطلب والاستجابة ودور `URL Resolver` والعرض من الدرس الأول.",
@@ -1995,7 +1995,7 @@ for path in ["/courses/", "/courses/new/", "/courses/django-basics/",
       "بناء طبقة العرض بمحرك قوالب Django (`Django Template Language`): المتغيرات والوسوم والمرشحات (`Variables, Tags, Filters`)، وراثة القوالب (`Template Inheritance`) بقالب أساسي وكتل (`Blocks`)، التضمين الجزئي (`Include`)، الهروب التلقائي (`Autoescaping`) والحماية من `XSS` وحدود مرشح `safe`، معالجات السياق (`Context Processors`)، والملفات الثابتة (`Static Files`) من `{% static %}` في التطوير إلى `collectstatic` و`STATIC_ROOT` في الإنتاج، مع دعم `RTL` والعربية منذ البداية.",
     summaryEn:
       "Building the presentation layer with the Django Template Language: variables, tags, and filters, template inheritance with a base template and blocks, partial includes, autoescaping and XSS protection with the limits of the `safe` filter, context processors, and static files from `{% static %}` in development to `collectstatic` and `STATIC_ROOT` in production, with RTL and Arabic support from the start.",
-    duration: "60 دقيقة",
+    duration: "115 دقيقة",
     source: "https://docs.djangoproject.com/en/5.2/topics/templates/",
     prerequisitesAr: [
       "كتابة عروض تعيد `render` بسياق (`Context`) كما في الدرس السابق.",

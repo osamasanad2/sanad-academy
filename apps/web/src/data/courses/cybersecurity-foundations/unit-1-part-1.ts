@@ -10,7 +10,7 @@ export const cybersecurityUnit1Part1Lessons: CourseLesson[] = [
       "مدخل كورس مدخل إلى الأمن السيبراني ثالث كورسات مجال الأمن السيبراني والشبكات بعد أساسيات الشبكات وLinux. الأمن ليس منتجًا تشتريه بل إدارة مخاطر: أصول لها قيمة، وتهديدات تستهدفها، وثغرات تفتح الطريق، وضوابط تخفض الاحتمال أو الأثر. ثلاثية CIA — السرية والسلامة والتوافر — عدسة كل قرار أمني، والدفاع بطبقات وانعدام الثقة الافتراضي (Zero Trust) إطارا التفكير العملي.",
     summaryEn:
       "Entry to Introduction to Cybersecurity, third in the cybersecurity and networking domain after Networking Fundamentals and Linux. Security is not a product you buy but risk management: valuable assets, threats targeting them, vulnerabilities opening the path, and controls reducing likelihood or impact. The CIA triad—confidentiality, integrity, availability—is the lens for every security decision, with defense in depth and Zero Trust as practical thinking frames.",
-    duration: "65 دقيقة",
+    duration: "90 دقيقة",
     source: "https://www.nist.gov/cyberframework",
     prerequisitesAr: [
       "موضع الكورس: مجال الأمن السيبراني والشبكات بعد أساسيات الشبكات وLinux؛ نفترض استخدامًا يوميًا وفضولًا دفاعيًا.",
@@ -467,7 +467,7 @@ old-shared -> admin: justify or remove; no MFA: enable now`,
       "ليس كل مهاجم عبقريًا في قبو: عصابات فدية منظمة، ومحتالون يستهدفون البشر، ودول ترعى تجسسًا، وموظفون ساخطون، وبوتات آلية تمسح الإنترنت بحثًا عن باب مفتوح. فهم دوافع كل فاعل وقدراته يحدد دفاعك، ورسم سطح الهجوم — كل نقطة دخول مكشوفة — يحول الخوف الغامض إلى قائمة إغلاق عملية.",
     summaryEn:
       "Not every attacker is a genius in a basement: organized ransomware gangs, fraudsters targeting humans, state-sponsored espionage, disgruntled insiders, and automated bots scanning the internet for an open door. Understanding each actor's motives and capabilities shapes your defense, and mapping the attack surface—every exposed entry point—turns vague fear into a practical closing list.",
-    duration: "60 دقيقة",
+    duration: "90 دقيقة",
     source: "https://attack.mitre.org/",
     prerequisitesAr: [
       "الدرس السابق: CIA والمخاطر والدفاع بطبقات.",
@@ -924,7 +924,7 @@ ransomware impact      -> break with: isolated tested backup`,
       "فيروسات وديدان وأحصنة طروادة وبرامج تجسس وفدية ومعدّنات خفية وبرمجيات بلا ملفات: أسماء كثيرة لكن طرق الدخول محدودة — مرفق، رابط، تنزيل مقرصن، ثغرة غير مصححة، وسائط USB. فهم دورة حياة البرمجية الخبيثة وعلامات الإصابة وخطوات الاستجابة الأولى يحول الذعر إلى إجراء منظم.",
     summaryEn:
       "Viruses, worms, trojans, spyware, ransomware, cryptominers, and fileless malware: many names, but entry routes are limited—attachment, link, pirated download, unpatched flaw, USB media. Understanding the malware lifecycle, infection signs, and first response steps turns panic into organized procedure.",
-    duration: "60 دقيقة",
+    duration: "90 دقيقة",
     source: "https://www.cisa.gov/stopransomware",
     prerequisitesAr: [
       "الدرس السابق: فاعلو التهديد وسلسلة الهجوم.",

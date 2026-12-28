@@ -9,7 +9,7 @@ export const javaUnit3Part2Lessons: CourseLesson[] = [
       "فهم معمارية JDBC في Java 21 لربط التطبيقات بقواعد البيانات العلائقية عبر Connection وPreparedStatement لمنع حقن SQL، وإدارة المعاملات (Transactions) بـ setAutoCommit(false) وcommit وrollback، وإغلاق الموارد تلقائيًا بـ try-with-resources، ومفاهيم تجميع الاتصالات (Connection Pooling)، وتحميل بيانات الاعتماد من متغيرات البيئة فقط.",
     summaryEn:
       "Master Java 21 JDBC architecture for connecting to relational databases safely using Connection and PreparedStatement to prevent SQL injection, managing transactions with setAutoCommit(false), commit, and rollback, releasing resources automatically with try-with-resources, understanding connection pooling concepts, and loading credentials strictly from environment variables.",
-    duration: "65 دقيقة",
+    duration: "105 دقيقة",
     source:
       "https://docs.oracle.com/en/java/javase/21/docs/api/java.sql/java/sql/package-summary.html",
     playgroundMode: "readonly",
@@ -87,7 +87,7 @@ public record DbConfig(String url, String user, String password) {
         return value;
     }
 
-    // Override toString so passwords never appear in logs or stack traces.
+    // تجاوز toString حتى لا تظهر كلمات المرور في السجلات أو تتبع المكدس
     @Override
     public String toString() {
         return "DbConfig[url=" + url + ", user=" + user + ", password=***]";
@@ -322,7 +322,7 @@ public class CourseCatalogRepository {
 
     public int countPublishedCourses() throws SQLException {
         String sql = "SELECT COUNT(*) FROM courses WHERE published = TRUE";
-        // Returning conn to the DataSource pool happens automatically at block exit.
+        // إعادة الاتصال إلى تجمع DataSource تحدث تلقائيًا عند الخروج من الكتلة
         try (Connection conn = dataSource.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setQueryTimeout(5);
@@ -675,7 +675,7 @@ public class JdbcSecurityChecklistDemo {
       "بناء اختبارات وحدة وتكامل موثوقة باستخدام JUnit 5 عبر التعليقات التوضيحية @Test و@DisplayName و@ParameterizedTest، والتوكيدات الدقيقة assertEquals وassertThrows وassertAll، وتطبيق نمط AAA (Arrange-Act-Assert)، وعزل التبعيات ببدائل الاختبار (Fakes وStubs)، وقياس التغطية ذات المعنى.",
     summaryEn:
       "Build reliable automated tests with JUnit 5 using @Test, @DisplayName, and @ParameterizedTest; expressive assertions (assertEquals, assertThrows, assertAll); the Arrange-Act-Assert (AAA) pattern; isolating dependencies with fakes and stubs; and focusing on meaningful branch and behavior coverage.",
-    duration: "60 دقيقة",
+    duration: "95 دقيقة",
     source:
       "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/AssertionError.html",
     playgroundMode: "readonly",
@@ -769,13 +769,13 @@ class DiscountCalculatorTest {
     @Test
     @DisplayName("Applies 20% discount accurately and preserves subtotal")
     void appliesTwentyPercentDiscount() {
-        // Arrange
+        // التجهيز (Arrange)
         BigDecimal subtotal = new BigDecimal("200.00");
 
-        // Act
+        // التنفيذ (Act)
         PriceSummary result = calculator.applyPercent(subtotal, 20);
 
-        // Assert
+        // التحقق (Assert)
         assertAll("price summary",
                 () -> assertEquals(new BigDecimal("200.00"), result.subtotal()),
                 () -> assertEquals(new BigDecimal("40.00"), result.discount()),
@@ -786,10 +786,10 @@ class DiscountCalculatorTest {
     @Test
     @DisplayName("Rejects discount percentages outside 0..100")
     void rejectsInvalidPercentage() {
-        // Arrange
+        // التجهيز (Arrange)
         BigDecimal subtotal = new BigDecimal("100.00");
 
-        // Act & Assert
+        // التنفيذ والتحقق (Act & Assert)
         IllegalArgumentException ex = assertThrows(
                 IllegalArgumentException.class,
                 () -> calculator.applyPercent(subtotal, 150)
@@ -953,16 +953,16 @@ class AuditService {
 class AuditServiceTest {
     @Test
     void recordsLoginWithDeterministicTimestamp() {
-        // Arrange
+        // التجهيز (Arrange)
         Instant fixedTime = Instant.parse("2026-05-01T10:00:00Z");
         Clock fixedClock = Clock.fixed(fixedTime, ZoneOffset.UTC);
         InMemoryAuditStoreFake fakeStore = new InMemoryAuditStoreFake();
         AuditService service = new AuditService(fakeStore, fixedClock);
 
-        // Act
+        // التنفيذ (Act)
         service.recordLogin("nadia");
 
-        // Assert
+        // التحقق (Assert)
         Optional<AuditEntry> saved = fakeStore.findLatest("nadia");
         assertTrue(saved.isPresent());
         assertEquals(fixedTime, saved.get().at());
@@ -1022,13 +1022,13 @@ class AuditServiceTest {
         },
         code: {
           language: "java",
-          snippet: `// Example Maven Surefire & JUnit 5 test command notes:
-// 1. Run all tests:          mvn test
-// 2. Run one test class:     mvn -Dtest=DiscountCalculatorTest test
-// 3. Gradle equivalent:      ./gradlew test
+          snippet: `// ملاحظات أوامر اختبار Maven Surefire وJUnit 5:
+// 1. تشغيل كل الاختبارات:          mvn test
+// 2. تشغيل صنف اختبار واحد:     mvn -Dtest=DiscountCalculatorTest test
+// 3. مكافئ Gradle:      ./gradlew test
 //
-// In CI pipelines, fail the build when any unit test fails
-// and track branch coverage trends on core domain packages.`,
+// في خطوط CI، أوقف البناء عند فشل أي اختبار وحدة
+// وتتبّع اتجاهات تغطية الفروع في حزم النطاق الأساسية`,
           explanation: {
             ar: "تشغيل الاختبارات في مسار التكامل المستمر (CI) يضمن عدم دمج أي تعديل يكسر السلوك المتفق عليه.",
             en: "Running the suite in CI ensures no change merges if it violates an agreed behavioral contract.",
@@ -1297,12 +1297,12 @@ public class JunitConceptsRunnableDemo {
     }
 
     public static void main(String[] args) {
-        // Arrange
+        // التجهيز (Arrange)
         int a = 15;
         int b = 27;
-        // Act
+        // التنفيذ (Act)
         int result = add(a, b);
-        // Assert
+        // التحقق (Assert)
         assertEqual(42, result, "adds two positive integers accurately");
 
         // assertThrows concept
@@ -1401,7 +1401,7 @@ public class JunitConceptsRunnableDemo {
       "دمج جميع مفاهيم المسار في مشروع ختامي متكامل بمعمارية طبقية نظيفة باستخدام Java 21: كائنات نقل بيانات عبر record، وتسلسل أخطاء ونتائج مُغلق عبر sealed interface، وواجهة مستودع آمنة للخيوط مع تنفيذ في الذاكرة بـ ConcurrentHashMap، وخدمة تحقق صارمة، واختبارات JUnit 5، وقائمة تحقق أمنية، وملاحظات التعبئة عبر Maven وGradle.",
     summaryEn:
       "Unify the Java 21 track in a clean layered Task & Project Manager capstone featuring record DTOs, a sealed result/error hierarchy, a thread-safe repository interface with ConcurrentHashMap in-memory implementation, strict validation service, JUnit 5 test coverage, a production security checklist, and Maven/Gradle packaging notes.",
-    duration: "90 دقيقة",
+    duration: "120 دقيقة",
     source:
       "https://docs.oracle.com/en/java/javase/21/language/records.html",
     playgroundMode: "readonly",

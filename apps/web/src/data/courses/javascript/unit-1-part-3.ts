@@ -222,7 +222,7 @@ export const jsUnit1Part3: CourseLesson[] = [
       "نفهم كيف تعمل الكائنات فعليًا في المحرّك: واصفات الخصائص، سلسلة `[[Prototype]]`، `Object.create` والدوال البانية و`new`، ثم نرى أن `class` غلاف نحوي فوق الآلية نفسها، مع `extends` و`super` و`static` والحقول الخاصة `#` والمحصّلات والمعدّلات، وأخيرًا التركيب مقابل الوراثة وأمن تلوّث النماذج الأولية.",
     summaryEn:
       "Learn how objects really work inside the engine: property descriptors, the `[[Prototype]]` chain, `Object.create`, constructor functions and `new`, then see that `class` is syntactic sugar over the same machinery, with `extends`, `super`, `static`, private `#` fields, accessors, composition vs inheritance, and prototype-pollution security.",
-    duration: "55 دقيقة",
+    duration: "100 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain",
     prerequisitesAr: [
@@ -792,7 +792,7 @@ console.log("fly" in penguin, penguin.swim());`,
       "مشروع ختامي يدمج ما تعلمناه: تحويل المدخلات بأمان (`Number` و`Number.isFinite`)، والتعامل مع المال بالسنتات الصحيحة، والدوال والإغلاقات (`createCart`)، وصنف بحقول خاصة، والعاملين `??` و`?.` للضريبة والخصم، والتحقق الدفاعي بـ`try/catch` وصنف خطأ مخصّص، مع اختبارات `console.assert` وتمارين توسعة.",
     summaryEn:
       "A capstone integrating the unit: coercion-safe parsing (`Number`, `Number.isFinite`), integer-cents money, functions and closures (`createCart`), a class with private fields, `??` and `?.` for tax and discounts, defensive validation with `try/catch` and a custom `Error` subclass, plus `console.assert` tests and extension exercises.",
-    duration: "60 دقيقة",
+    duration: "90 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/isFinite",
     prerequisitesAr: [
@@ -1004,6 +1004,7 @@ try {
   if (!(e instanceof ValidationError)) throw e; // rethrow bugs
   console.log("Rejected field: " + e.field);
 }`,
+          expectedOutput: "Rejected field: price\n(ولا يظهر أي Assertion failed؛ المجموع 4479 = ‏(3×110 + 2×1999) بعد خصم 10%)",
           explanation: {
             ar: "نعالج `ValidationError` فقط ونعيد رمي غيرها كي لا تختفي الأخطاء البرمجية.",
             en: "We handle only `ValidationError` and rethrow everything else so bugs stay visible.",

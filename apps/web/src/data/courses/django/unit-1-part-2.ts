@@ -9,7 +9,7 @@ export const djangoUnit1Part2Lessons: CourseLesson[] = [
       "تصميم طبقة البيانات بنماذج Django (`Models`): أنواع الحقول واختيارها الدقيق (`CharField` و`TextField` و`DecimalField` و`DateTimeField` وغيرها)، العلاقات (`ForeignKey` و`ManyToManyField` و`OneToOneField`) وسلوك الحذف (`on_delete`)، القيود والفهارس (`Constraints and Indexes`)، خيارات `Meta`، ودورة الهجرات (`Migrations`) من `makemigrations` إلى `migrate` بوصفها تاريخًا مُصدَّرًا لمخطط قاعدة البيانات يُراجَع ويُرفع إلى Git ولا يُحرَّر عشوائيًا.",
     summaryEn:
       "Designing the data layer with Django models: precise field-type selection (`CharField`, `TextField`, `DecimalField`, `DateTimeField`, and more), relationships (`ForeignKey`, `ManyToManyField`, `OneToOneField`) and deletion behavior (`on_delete`), constraints and indexes, `Meta` options, and the migrations cycle from `makemigrations` to `migrate` as versioned database-schema history that is reviewed, committed to Git, and never edited carelessly.",
-    duration: "65 دقيقة",
+    duration: "115 دقيقة",
     source: "https://docs.djangoproject.com/en/5.2/topics/db/models/",
     prerequisitesAr: [
       "إنشاء تطبيق وتسجيله وفهم إعداد قاعدة البيانات من الدروس السابقة.",
@@ -712,7 +712,7 @@ for label, action in [
       "إتقان طبقة الاستعلام (`ORM`) باحتراف: `QuerySet` كسول التقييم (`Lazy Evaluation`) وقابل للتركيب، التصفية بـ`filter` و`exclude` وكائنات `Q` وعمليات بحث الحقول (`Field Lookups`)، الترتيب والتقطيع والعد والتجميع (`Aggregation`)، جلب العلاقات بكفاءة بـ`select_related` و`prefetch_related` وعلاج مشكلة `N+1`، الإنشاء والتحديث والحذف بأمان، ثم لوحة الإدارة (`Admin`) المولّدة من النماذج وتخصيصها بـ`ModelAdmin` دون تحويلها إلى واجهة مستخدم عامة.",
     summaryEn:
       "Mastering the ORM query layer professionally: lazy, composable QuerySets, filtering with `filter`, `exclude`, `Q` objects, and field lookups, ordering, slicing, counting, and aggregation, efficient relationship fetching with `select_related` and `prefetch_related` curing the N+1 problem, safe creation, update, and deletion, then the model-generated admin site customized with `ModelAdmin` without turning it into a public user interface.",
-    duration: "65 دقيقة",
+    duration: "115 دقيقة",
     source: "https://docs.djangoproject.com/en/5.2/topics/db/queries/",
     prerequisitesAr: [
       "نماذج وعلاقات وقيود من الدرس السابق، بما فيها `related_name`.",
@@ -1411,7 +1411,7 @@ assert queries == 1
       "إغلاق الوحدة بطبقة إدخال آمنة ومشروع متكامل: نماذج Django (`Forms`) و`ModelForm` المولّدة من النماذج، دورة التحقق (`Validation`) من الحقول إلى `clean_<field>` و`clean` الشامل، عرض الأخطاء بوصولية، حماية `CSRF` في كل نموذج `POST`، نمط العرض الكامل لمعالجة النموذج مع إعادة التوجيه بعد النجاح، ثم مشروع وحدة أولى يجمع المعمارية والإعدادات والروابط والقوالب والنماذج والاستعلامات والإدارة في تطبيق دورات صغير مكتمل.",
     summaryEn:
       "Closing the unit with a safe input layer and an integrated project: Django forms and model-generated `ModelForm`s, the validation cycle from fields to `clean_<field>` and form-wide `clean`, accessible error display, CSRF protection in every POST form, the complete form-handling view pattern with redirect after success, then a Unit 1 project combining architecture, settings, URLs, templates, models, queries, and admin into a small complete courses application.",
-    duration: "70 دقيقة",
+    duration: "120 دقيقة",
     source: "https://docs.djangoproject.com/en/5.2/topics/forms/",
     prerequisitesAr: [
       "عروض وقوالب ونماذج واستعلامات من دروس الوحدة السابقة كلها.",

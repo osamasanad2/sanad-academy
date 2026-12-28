@@ -11,7 +11,7 @@ export const pythonUnit1Part1: CourseLesson[] = [
       "كيف ينفّذ CPython شيفرتك عبر تحويل المصدر إلى bytecode ثم تشغيله على الآلة الافتراضية (PVM)، والفرق بين الأنواع الديناميكية والقوية (Dynamic vs Strong Typing)، ومفهوم أن كل قيمة في Python كائن له هوية `id()` ونوع `type()`، وقواعد المسافات البادئة ومعيار PEP 8، والمتغيرات كإشارات (References)، ودالتَي `print()` و`input()` مع تنبيه أمني حول تحويل المدخلات، وتنسيق النصوص عبر f-strings، والتعليقات وسلاسل التوثيق (Docstrings).",
     summaryEn:
       "How CPython executes source code by compiling to bytecode and running it on the Python Virtual Machine (PVM), dynamic vs strong typing, how every value is an object with `id()` and `type()`, indentation rules and PEP 8, variables as object references, `print()` and `input()` with an input-validation security note, modern f-strings (PEP 701 in Python 3.12), and comments vs docstrings.",
-    duration: "50 دقيقة",
+    duration: "90 دقيقة",
     source: "https://docs.python.org/3.12/tutorial/introduction.html",
     prerequisitesAr: [
       "إلمام أساسي بمفهوم البرمجة واستخدام الطرفية (Terminal) لتشغيل الأوامر.",
@@ -62,6 +62,7 @@ def greet(name: str) -> str:
 
 # Inspect the bytecode executed by the CPython VM
 dis.dis(greet)`,
+          expectedOutput: "RESUME 0\nLOAD_CONST 1 ('Hello, ')\nLOAD_FAST 0 (name)\nFORMAT_VALUE 0\nLOAD_CONST 2 ('!')\nBUILD_STRING 3\nRETURN_VALUE\n(تختلف الإزاحات باختلاف إصدار CPython)",
           explanation: {
             ar: "تُظهر الدالة `dis.dis()` تعليمات الـ bytecode الفعلية التي ينفّذها CPython مثل `LOAD_FAST` و`FORMAT_VALUE` و`BUILD_STRING` و`RETURN_VALUE`.",
             en: "`dis.dis()` prints the exact bytecode instructions CPython executes, such as `LOAD_FAST`, `FORMAT_VALUE`, `BUILD_STRING`, and `RETURN_VALUE`.",
@@ -477,7 +478,7 @@ if __name__ == "__main__":
       "تفصيل الأنواع الأساسية في Python 3.12: الأعداد الصحيحة بدقة غير محدودة (`int`)، والأعداد العشرية بنظام IEEE 754 ولماذا يعطي `0.1 + 0.2` ناتجًا تقريبيًا ومتى نستخدم `Decimal`، وكون `bool` صنفًا فرعيًا من `int`، والسلاسل النصية غير القابلة للتغيير (`str`) وتقطيعها (Slicing) ودعم Unicode، والقيمة المفردة `None`، والفرق الدقيق بين `==` و`is` وفخ الاستقطاب (Interning)، وقواعد الصدق (Truthiness)، والمعاملات، والتقييم المختصر (Short-circuiting)، ومعامل الإسناد التعبيري Walrus `:=`.",
     summaryEn:
       "Deep dive into Python 3.12 built-in scalar and text types: arbitrary-precision `int`, IEEE 754 `float` (`0.1 + 0.2` and `Decimal`), `bool` as a subclass of `int`, immutable Unicode `str` and slicing, `None`, `==` vs `is` (and the interning trap), truthiness rules, arithmetic/comparison operators, short-circuiting `and`/`or`, and the walrus operator `:=`.",
-    duration: "55 دقيقة",
+    duration: "70 دقيقة",
     source: "https://docs.python.org/3.12/library/stdtypes.html",
     prerequisitesAr: [
       "الدرس السابق: أساسيات Python 3.12 والكائنات والمراجع (`id()` و`type()`).",
@@ -929,7 +930,7 @@ print(f"bool subclass of int: {isinstance(True, int)}, sum={sum([True, False, Tr
       "كيف تتحكّم بمسار التنفيذ في Python 3.12 بأسلوب Pythonic: عبارات `if/elif/else`، والتعبير الشرطي المختصر، ومطابقة الأنماط الهيكلية `match/case` (مع الحراس `if` وأنماط القوائم والقواميس وفخ التقاط الأسماء)، وحلقة `for` عبر الكائنات القابلة للتكرار (Iterables)، وأدوات التكرار النظيفة `range()` و`enumerate()` و`zip(..., strict=True)`، وحلقة `while`، وتعليمات `break` و`continue` و`pass`، والدلالة الحقيقية لجملة `else` بعد الحلقات.",
     summaryEn:
       "Writing Pythonic control flow in Python 3.12: `if/elif/else`, conditional expressions, structural pattern matching with `match/case` (PEP 634 guards, OR/sequence/mapping patterns, capture-name pitfall), `for` over iterables, `range()`, `enumerate()`, `zip(..., strict=True)`, `while`, `break`/`continue`/`pass`, and the loop `else` ('no-break') clause.",
-    duration: "55 دقيقة",
+    duration: "70 دقيقة",
     source: "https://docs.python.org/3.12/tutorial/controlflow.html",
     prerequisitesAr: [
       "الدرس السابق: الأنواع الأساسية، قواعد الصدق (Truthiness)، والمعاملات المنطقية.",

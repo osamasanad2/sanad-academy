@@ -11,7 +11,7 @@ export const reactUnit2Part2: CourseLesson[] = [
       "متى ننتقل من `useState` إلى `useReducer` لمركزة تحديثات الحالة المعقّدة في دالة نقية (`pure reducer`)، كتابة الأفعال باستخدام `discriminated unions` في TypeScript مع التهيئة الكسولة (`lazy initialization`)، القضاء على حفر الخصائص (`prop drilling`) عبر `createContext` و`useContext` وصياغة React 19 الحديثة `<Context value={...}>` (بدون `.Provider`)، فصل سياق الحالة عن سياق الإرسال (`dispatch`) لتقليل إعادة العرض، والتمييز بين `Context` والمخازن الخارجية وذاكرة الخادم (`server cache`).",
     summaryEn:
       "When to graduate from `useState` to `useReducer` to centralize complex transitions inside a pure reducer, typing actions with TypeScript discriminated unions and lazy initialization, eliminating prop drilling with `createContext`, `useContext`, and React 19's `<Context value={...}>` syntax (no `.Provider` required), splitting state and dispatch contexts to avoid wasted re-renders, combining `useReducer` + `Context`, and knowing when to pick Context vs. external stores or server caches.",
-    duration: "55 دقيقة",
+    duration: "105 دقيقة",
     source: "https://react.dev/learn/scaling-up-with-reducer-and-context",
     prerequisitesAr: [
       "إتقان `useState` وتحديث الكائنات والمصفوفات بشكل غير قابل للتغيير (`immutable updates`).",
@@ -144,7 +144,7 @@ type TaskAction =
   | { type: "cleared_completed" };
 
 function createInitialTasks(seedTitles: string[]): StudyTask[] {
-  // Runs only once when passed as the 3rd argument to useReducer
+  // يعمل مرة واحدة فقط عند تمريره وسيطًا ثالثًا إلى useReducer
   return seedTitles.map((title, index) => ({
     id: \`seed-\${index}\`,
     title,
@@ -189,6 +189,7 @@ export function StudyTasksPanel({ seedTitles }: { seedTitles: string[] }) {
     </button>
   );
 }`,
+          expectedOutput: "[يظهر] إضافة مهمة (<عدد المهام>)\nالنقر ← تُضاف «مراجعة Hooks» ويزيد العدد واحدًا",
           explanation: {
             ar: "لاحظ أن `const _exhaustive: never = action` يجبر TypeScript على التنبيه إذا أُضيف فعل جديد إلى `TaskAction` دون معالجته في `switch`، وتعمل `createInitialTasks` مرة واحدة فقط عند التثبيت الأول.",
             en: "The `const _exhaustive: never = action` check makes TypeScript fail compilation if a new action variant is added without handling it, while `createInitialTasks` runs only once on mount.",
@@ -230,7 +231,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     setTheme((prev) => (prev === "light" ? "dark" : "light"));
   }
 
-  // React 19 syntax: render <ThemeContext value={...}> directly (no .Provider needed)
+  // صياغة React 19: عرض ThemeContext مباشرة (بلا حاجة إلى .Provider)
   return (
     <ThemeContext value={{ theme, toggleTheme }}>{children}</ThemeContext>
   );
@@ -243,6 +244,7 @@ export function useTheme() {
   }
   return ctx;
 }`,
+          expectedOutput: "theme يبدأ light ← toggleTheme() يجعله dark ثم light\nuseTheme خارج المزوّد ← Error: useTheme must be used inside <ThemeProvider>",
           explanation: {
             ar: "صياغة `<ThemeContext value={...}>` الخاصة بـReact 19 تختصر `.Provider`، والحارس داخل `useTheme()` يضيّق النوع تلقائيًا ويمنع الأخطاء الصامتة عند نسيان لفّ التطبيق بالمزوّد.",
             en: "React 19's `<ThemeContext value={...}>` drops the `.Provider` suffix, and the guard inside `useTheme()` narrows the type automatically while catching missing providers early.",
@@ -333,6 +335,7 @@ export function useTasksDispatch() {
   }
   return dispatch;
 }`,
+          expectedOutput: "ابتداءً tasks = []\nadded ← مهمة جديدة done:false | toggled ← تنعكس done\nاستخدام الخطافات خارج المزوّد ← Error واضح",
           explanation: {
             ar: "المكوّن الذي يستدعي `useTasksDispatch()` فقط لا يعتمد على `TasksStateContext`، لذلك يبقى بمنأى عن إعادة العرض عند تغيّر المهام. كما يمكنك استخدام `type Dispatch<Action>` من React في الإصدارات السابقة أو `ActionDispatch` في React 19.",
             en: "Any component calling only `useTasksDispatch()` never subscribes to `TasksStateContext`, so it avoids re-rendering when tasks change. (React 19 adds `ActionDispatch`; `React.Dispatch<Action>` also works cleanly.)",
@@ -841,7 +844,7 @@ export function useChecklistDispatch() {
       "المفهوم الأساسي في React 19 بأن الـ Custom Hooks تعيد استخدام **المنطق التفاعلي لا الحالة المشتركة**، عقد التسمية `use*` ولماذا يعتمد عليه مدقق القواعد، المقارنة بين إرجاع `tuple` مقابل `object`، ثلاثة أمثلة إنتاجية متكاملة (`useDebouncedValue` و`useMediaQuery` باستخدام `useSyncExternalStore` و`useLocalStorage` مع `try/catch` وحماية SSR)، كيف تتجنب الـ `god-hooks` المنتفخة، والنموذج الذهني لاختبار الـ Custom Hooks.",
     summaryEn:
       "The core React 19 rule that custom hooks share **stateful logic, not state itself**, the `use*` naming contract, designing clean tuple vs. object return APIs, three production-ready examples (`useDebouncedValue`, `useMediaQuery` with `useSyncExternalStore`, and SSR-safe `useLocalStorage` with `try/catch`), avoiding bloated god-hooks, and the right mental model for testing custom hooks.",
-    duration: "55 دقيقة",
+    duration: "95 دقيقة",
     source: "https://react.dev/learn/reusing-logic-with-custom-hooks",
     prerequisitesAr: [
       "فهم `useState` و`useEffect` ووظيفة التنظيف (`cleanup`).",
@@ -1001,7 +1004,7 @@ export function useChecklistDispatch() {
           language: "TSX",
           snippet: `import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 
-// 1) Delays rapidly changing values (e.g. search queries)
+// 1) يؤجل القيم سريعة التغير (مثل استعلامات البحث)
 export function useDebouncedValue<T>(value: T, delayMs = 300): T {
   const [debounced, setDebounced] = useState(value);
 
@@ -1015,7 +1018,7 @@ export function useDebouncedValue<T>(value: T, delayMs = 300): T {
   return debounced;
 }
 
-// 2) Subscribes safely to CSS media queries (SSR-safe, no hydration mismatch)
+// 2) يشترك بأمان في استعلامات وسائط CSS (آمن للخادم، بلا عدم تطابق تفعيل)
 export function useMediaQuery(query: string): boolean {
   const subscribe = useCallback(
     (onStoreChange: () => void) => {
@@ -1031,6 +1034,7 @@ export function useMediaQuery(query: string): boolean {
 
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }`,
+          expectedOutput: "useDebouncedValue('rea') ← تبقى القيمة السابقة 300ms ثم تصبح 'rea'\nuseMediaQuery ← true/false حسب مطابقة الاستعلام، وعلى الخادم false",
           explanation: {
             ar: "لاحظ أن `useMediaQuery` يمرّر `subscribe` مثبّتًا بـ`useCallback` لكل `query`، ولا يستدعي `window` أثناء SSR بفضل `getServerSnapshot` الذي يرجع `false`.",
             en: "`useMediaQuery` stabilizes `subscribe` with `useCallback` keyed on `query`, and `getServerSnapshot` safely returns `false` during SSR so `window` is never touched on the server.",
@@ -1078,7 +1082,7 @@ export function useLocalStorage<T>(key: string, initialValue: T) {
             window.localStorage.setItem(key, JSON.stringify(valueToStore));
           }
         } catch {
-          // Ignore quota/privacy errors so UI stays responsive
+          // تجاهل أخطاء الحصة/الخصوصية لتبقى الواجهة مستجيبة
         }
         return valueToStore;
       });
@@ -1088,6 +1092,7 @@ export function useLocalStorage<T>(key: string, initialValue: T) {
 
   return [storedValue, setValue] as const;
 }`,
+          expectedOutput: "أول عرض ← القيمة المحفوظة في localStorage أو initialValue\nsetValue ← تُحدَّث الواجهة ويُحفظ JSON في localStorage",
           explanation: {
             ar: "المُهيِّئ الكسول داخل `useState(() => ...)` يقرأ `localStorage` مرة واحدة فقط، كما أن `setValue` يدعم تمرير دالة تحديث تمامًا مثل `useState` مع الحفاظ على استجابة الواجهة حتى لو رُفضت الكتابة.",
             en: "The lazy initializer in `useState` reads `localStorage` only once on mount, and `setValue` supports functional updaters just like `useState` while keeping the UI working even if storage writes fail.",

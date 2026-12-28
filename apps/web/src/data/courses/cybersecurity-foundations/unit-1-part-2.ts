@@ -10,7 +10,7 @@ export const cybersecurityUnit1Part2Lessons: CourseLesson[] = [
       "الهوية هي المحيط الجديد: من يملك حسابك يملك بياناتك. كلمات مرور فريدة طويلة في مدير كلمات، ومصادقة متعددة العوامل (MFA) تقاوم التصيد قدر الإمكان، ومفاتيح مرور (Passkeys) تلغي السر المشترك أصلًا، واستعادة حساب مخططة لا مرتجلة — هذا الدرس يبني منظومة هوية شخصية ومؤسسية صلبة.",
     summaryEn:
       "Identity is the new perimeter: whoever owns your account owns your data. Unique long passwords in a manager, phishing-resistant MFA where possible, passkeys that eliminate the shared secret entirely, and planned—not improvised—account recovery: this lesson builds a solid personal and organizational identity system.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://pages.nist.gov/800-63-3/",
     prerequisitesAr: [
       "الدروس السابقة: أقل امتياز وحشو بيانات الاعتماد.",
@@ -471,7 +471,7 @@ old forum -> sms grade 1 upgrade!`,
       "التشفير ليس سحرًا ولا تصنعه بنفسك: تجزئة (Hashing) لبصمات وكلمات مرور، تشفير متماثل سريع للبيانات، غير متماثل لتبادل المفاتيح والتوقيع، وشهادات TLS تربط الهوية بالمفتاح. فهم ما يفعله كل نوع ومتى يفشل يحميك من أخطاء قاتلة كتشفير كلمات المرور بدل تجزئتها.",
     summaryEn:
       "Cryptography is not magic and you do not invent it yourself: hashing for fingerprints and passwords, fast symmetric encryption for data, asymmetric for key exchange and signatures, and TLS certificates binding identity to keys. Understanding what each type does and when it fails protects you from fatal errors like encrypting passwords instead of hashing them.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.nist.gov/cryptography",
     prerequisitesAr: [
       "الدرس السابق: الهوية وكلمات المرور وPasskeys.",
@@ -932,7 +932,7 @@ old forum -> sms grade 1 upgrade!`,
       "أقوى جدار يسقط برسالة مقنعة: بريد ينتحل مديرك، رسالة نصية عن طرد، مكالمة «بنك» تطلب رمزًا، رمز QR في موقف سيارات. الهندسة الاجتماعية تستغل الاستعجال والسلطة والخوف والطمع؛ دفاعها عادة تحقق ثابتة: توقف، تحقق بقناة ثانية، ولا تشارك رموزًا أبدًا.",
     summaryEn:
       "The strongest wall falls to a convincing message: email impersonating your manager, a text about a parcel, a 'bank' call asking for a code, a QR code in a parking lot. Social engineering exploits urgency, authority, fear, and greed; its defense is a fixed verification habit: stop, verify via a second channel, never share codes.",
-    duration: "60 دقيقة",
+    duration: "90 دقيقة",
     source: "https://www.cisa.gov/phishing",
     prerequisitesAr: [
       "الدروس السابقة: MFA وإرهاقه وارتباط النطاق.",

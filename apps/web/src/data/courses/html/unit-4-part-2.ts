@@ -11,7 +11,7 @@ export const htmlUnit4Part2: HtmlLesson[] = [
       ar: "بناء قوائم قابلة للطي (`Accordion`)، ونوافذ حوار (`Modal`) بالطبقة العليا (`Top Layer`) مع إغلاق بـ`Escape`، وقوالب خاملة (`<template>`)، وقوائم منبثقة بـ`Popover API` بأقل قدر ممكن من JavaScript.",
       en: 'Build zero-JS accordions with `<details name>`, Top-Layer modals with `<dialog>` (`showModal`, `::backdrop`, `method="dialog"`), inert `<template>` cloning, and native `Popover API` menus.',
     },
-    duration: "34 دقيقة",
+    duration: "65 دقيقة",
     source: "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details",
     prerequisites: {
       ar: ["إتقان إتاحة الوصول (`ARIA` وإدارة التركيز) وأساسيات DOM."],
@@ -54,6 +54,7 @@ export const htmlUnit4Part2: HtmlLesson[] = [
           ],
         },
         code: '<details name="faq" open>\n  <summary>هل أحتاج JavaScript لبناء قسم أسئلة شائعة؟</summary>\n  <p>لا! عنصر details وsummary مع سمة name ينشئان أكورديون كاملًا بـHTML فقط.</p>\n</details>\n<details name="faq">\n  <summary>هل يدعم التنقل بلوحة المفاتيح؟</summary>\n  <p>نعم، يعمل تلقائيًا بـTab وEnter وSpace.</p>\n</details>',
+        expectedOutput: "هل أحتاج JavaScript لبناء قسم أسئلة شائعة؟ (مفتوح)\nلا! عنصر details وsummary مع سمة name ينشئان أكورديون كاملًا بـHTML فقط.\nهل يدعم التنقل بلوحة المفاتيح؟ (مغلق؛ فتحه يغلق الأول)",
       },
       {
         title: {
@@ -77,6 +78,7 @@ export const htmlUnit4Part2: HtmlLesson[] = [
           ],
         },
         code: '<button type="button" id="open-modal">فتح نافذة الحوار</button>\n<button type="button" popovertarget="quick-tip">تلميح سريع (Popover)</button>\n\n<div id="quick-tip" popover style="padding:0.75rem 1rem;border:1px solid #2563eb;border-radius:8px">\n  هذا Popover أصلي يغلق بالنقر خارجه أو بزر Esc دون JavaScript!\n</div>\n\n<dialog id="course-modal" style="border:1px solid #cbd5e1;border-radius:10px;padding:1.25rem;max-width:26rem">\n  <h3>تأكيد إكمال الدرس</h3>\n  <p>نافذة حوار أصلية في الطبقة العليا Top Layer.</p>\n  <form method="dialog">\n    <button type="submit">إغلاق</button>\n  </form>\n</dialog>\n\n<template id="item-tpl">\n  <li class="item"></li>\n</template>\n<ul id="list"></ul>\n\n<script>\n  const modal = document.getElementById("course-modal");\n  document.getElementById("open-modal").addEventListener("click", () => modal.showModal());\n\n  const tpl = document.getElementById("item-tpl");\n  const list = document.getElementById("list");\n  ["HTML", "CSS", "JavaScript"].forEach((name) => {\n    const clone = tpl.content.cloneNode(true);\n    clone.querySelector(".item").textContent = name;\n    list.appendChild(clone);\n  });\n</script>',
+        expectedOutput: "[فتح نافذة الحوار] [تلميح سريع (Popover)]\nتلميح ← هذا Popover أصلي يغلق بالنقر خارجه أو بزر Esc دون JavaScript!\nفتح الحوار ← تأكيد إكمال الدرس [إغلاق]\nقائمة مولّدة من القالب: HTML / CSS / JavaScript",
       },
     ],
     pitfalls: [
@@ -245,7 +247,7 @@ export const htmlUnit4Part2: HtmlLesson[] = [
       ar: "كيف يراجع مهندس البرمجيات المحترف صفحة HTML قبل إطلاقها للإنتاج: التحقق الآلي (`W3C Nu`, `Lighthouse`, `axe`)، اختبار لوحة المفاتيح وقارئات الشاشة، ومراجعة الأمن والأداء والـSEO.",
       en: "How professional software engineers audit HTML before production release: automated checks (`W3C Nu`, `Lighthouse`, `axe`), manual keyboard and screen-reader testing, and security/performance/SEO checklists.",
     },
-    duration: "28 دقيقة",
+    duration: "60 دقيقة",
     source: "https://html.spec.whatwg.org/multipage/",
     prerequisites: {
       ar: ["إتقان جميع الدروس السابقة في مقرر HTML."],
@@ -356,6 +358,7 @@ export const htmlUnit4Part2: HtmlLesson[] = [
           ],
         },
         code: '<!doctype html>\n<html lang="ar" dir="rtl">\n  <head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1">\n    <meta name="color-scheme" content="light dark">\n    <title>صفحة متوافقة مع معايير الإنتاج | أكاديمية سند</title>\n    <meta name="description" content="نموذج مرجعي لصفحة HTML5 مستوفية لشروط الصلاحية والإتاحة والأداء والأمن.">\n  </head>\n  <body>\n    <a href="#main">تخطّي إلى المحتوى</a>\n    <main id="main">\n      <h1>معايير تسليم HTML</h1>\n      <p>صفحة نظيفة، متاحة، سريعة، وآمنة.</p>\n    </main>\n  </body>\n</html>',
+        expectedOutput: "عنوان التبويب: صفحة متوافقة مع معايير الإنتاج | أكاديمية سند\n[رابط] تخطّي إلى المحتوى\nمعايير تسليم HTML\nصفحة نظيفة، متاحة، سريعة، وآمنة.",
       },
     ],
     pitfalls: [
@@ -513,7 +516,7 @@ export const htmlUnit4Part2: HtmlLesson[] = [
       ar: "التتويج النهائي لمقرر HTML الجامعي: بناء بوابة أكاديمية متكاملة تجمع كل ما درسته في الـ27 درسًا السابقة (المعالم، رابط التخطي، `<picture>`، SVG، جدول `<colgroup>`، أكورديون `<details>`، نافذة `<dialog>`، ونموذج `POST` متاح بالكامل) مع معيار تقييم شامل.",
       en: "The final capstone synthesizing all 27 preceding HTML lessons: a complete academic portal uniting landmarks, skip link, `<picture>`, accessible SVG, `<colgroup>` table, `<details>` accordion, `<dialog>` modal, and a fully accessible `POST` registration form with a grading rubric.",
     },
-    duration: "60 دقيقة",
+    duration: "90 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website",
     prerequisites: {

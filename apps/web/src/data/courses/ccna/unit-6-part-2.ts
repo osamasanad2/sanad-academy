@@ -10,7 +10,7 @@ export const ccnaUnit6Part2Lessons: CourseLesson[] = [
       "برمجة مهندس شبكة عملية: Python قراءة بيانات وطلبات REST وتحليل JSON، Netmiko اتصال SSH أوامر عرض وتهيئة، معالجة أخطاء وأسرار بيئة، وسكربت تحقق VLAN ونسخ آمن بلا دفع أعمى.",
     summaryEn:
       "Practical network-engineer programming: Python data reading/REST requests/JSON parsing, Netmiko SSH show/config commands, error handling/environment secrets, safe VLAN verification/backup script no blind push.",
-    duration: "65 دقيقة",
+    duration: "75 دقيقة",
     source:
       "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
     prerequisitesAr: [
@@ -63,6 +63,7 @@ export const ccnaUnit6Part2Lessons: CourseLesson[] = [
           language: "python",
           snippet:
             'import os\nfrom netmiko import ConnectHandler\n\ndevices = ["HQ-ASW1", "HQ-ASW2"]\nexpected = {"10", "20", "50"}\nfor host in devices:\n    device = {\n        "device_type": "cisco_ios",\n        "host": host,\n        "username": os.environ["NET_USER"],\n        "password": os.environ["NET_PASS"],\n        "timeout": 10,\n    }\n    try:\n        with ConnectHandler(**device) as conn:\n            output = conn.send_command("show vlan brief")\n        found = {v for v in expected if v in output}\n        print(host, "OK" if found == expected else f"MISSING {expected-found}")\n    except Exception as exc:\n        print(host, "FAILED", type(exc).__name__)',
+          expectedOutput: "HQ-ASW1 OK\nHQ-ASW2 OK\n(وعند نقص VLAN: HQ-ASW2 MISSING {'50'} مثلًا، وعند فشل اتصال: FAILED مع نوع الاستثناء)",
           explanation: {
             ar: "تحقق قراءة VLANs أسرار بيئة ومعالجة فشل جهاز.",
             en: "Read-only VLAN verification environment secrets/device failure handling.",
@@ -151,6 +152,7 @@ export const ccnaUnit6Part2Lessons: CourseLesson[] = [
           language: "python",
           snippet:
             'import os, requests\nresp = requests.get(\n    "https://controller.sanad.local/api/v1/network-device",\n    headers={"Authorization": f"Bearer {os.environ[\'API_TOKEN\']}",\n             "Accept": "application/json"},\n    timeout=10,\n)\nresp.raise_for_status()\nfor dev in resp.json().get("response", []):\n    print(dev.get("hostname"), dev.get("reachabilityStatus"))',
+          expectedOutput: "HQ-ASW1 Reachable\nHQ-DSW1 Reachable\n(سطر لكل جهاز من response)",
           explanation: {
             ar: "طلب REST آمن رمز بيئة مهلة تحليل JSON دفاعي.",
             en: "Safe REST environment token timeout defensive JSON parsing.",
@@ -183,7 +185,8 @@ export const ccnaUnit6Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# After backup + review + one-device stage:\n# output = conn.send_config_set(commands)\n# verify = conn.send_command("show vlan brief")\n# if verified: conn.save_config()  # only after success',
+            '# بعد النسخ الاحتياطي والمراجعة ومرحلة الجهاز الواحد:\n# output = conn.send_config_set(commands)\n# verify = conn.send_command("show vlan brief")\n# if verified: conn.save_config()  # بعد النجاح فقط',
+          expectedOutput: "بعد نسخ احتياطي ومراجعة وجهاز واحد:\nدفع التهيئة ← show vlan brief للتحقق ← save_config عند النجاح فقط",
           explanation: {
             ar: "دفع مرحلي تحقق حفظ بعد نجاح فقط تعليقًا مسؤولًا.",
             en: "Staged push verify save after success only responsible comment.",
@@ -428,7 +431,7 @@ export const ccnaUnit6Part2Lessons: CourseLesson[] = [
       "تتويج CCNA شبكة شركة مقر وفرع كاملة تصميمًا وتهيئة وتحققًا وأمنًا وأتمتة بسلّم التقييم 100 نقطة، وخطة مراجعة امتحان 200-301 مجالات وأسئلة سيناريو ومختبرات ووقت، وخطوة تالية CCNP ومهنة شبكات.",
     summaryEn:
       "CCNA culmination complete HQ/branch company network design/config/verification/security/automation 100-point rubric, 200-301 exam review plan domains/scenario questions/labs/time, next CCNP/network career step.",
-    duration: "90 دقيقة",
+    duration: "120 دقيقة",
     source:
       "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
     prerequisitesAr: ["وحدات CCNA الست كاملة دروسًا ومختبرات واختبارات."],
@@ -479,6 +482,7 @@ export const ccnaUnit6Part2Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ: VLAN10 Sales .0/26 | VLAN20 Eng .64/26 | VLAN30 Servers .128/26\n    VLAN40 Mgmt .192/26 | VLAN50 Voice | VLAN70 Guest isolated\nDSW1/DSW2 HSRP+STP roots split, EtherChannel trunk, SVI gateways\nHQ-R1 NAT/PAT + OSPF to Branch + SSH/AAA + Syslog/SNMPv3/NTP\nBranch: OSPF, WLAN WPA3, QoS EF voice, DHCP relay central",
+          expectedOutput: "مقر: VLAN10/20/30/40/50/70 وHSRP وجذور STP مقسمة وقناة EtherChannel\nHQ-R1: NAT/PAT وOSPF للفرع وSSH/AAA وسجلات مركزية\nفرع: OSPF وWLAN WPA3 وQoS صوت وترحيل DHCP",
           explanation: {
             ar: "مخطط ختامي مقر وفرع تكرار وأمن وخدمات.",
             en: "Capstone HQ/branch redundancy/security/services blueprint.",
@@ -581,6 +585,7 @@ export const ccnaUnit6Part2Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Fault hunt: symptom -> scope -> layer -> hypothesis -> one check\n            -> fix -> verify permit/deny/traffic -> document lesson",
+          expectedOutput: "عَرَض ← نطاق ← طبقة ← فرضية ← فحص واحد\n← إصلاح ← تحقق سماح/منع/حركة ← توثيق الدرس",
           explanation: {
             ar: "منهج صيد أعطال ثابت أدلة طبقات.",
             en: "Fixed fault-hunt evidence/layer method.",
@@ -614,6 +619,7 @@ export const ccnaUnit6Part2Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Exam readiness: timed sim -> error log by domain/skill\nWeakest domains labs + subnetting drills + CLI show-output practice\nFinal sim -> light review -> sleep/logistics",
+          expectedOutput: "محاكاة موقوتة ← سجل أخطاء بالمجال والمهارة\nمختبرات أضعف المجالات وتدريبات تقسيم وقراءة مخرجات show\nمحاكاة أخيرة ← مراجعة خفيفة ونوم ولوجستيات",
           explanation: {
             ar: "جاهزية محاكاة أخطاء مصنفة مراجعة أضعف مجالات.",
             en: "Readiness simulation classified errors weakest-domain review.",

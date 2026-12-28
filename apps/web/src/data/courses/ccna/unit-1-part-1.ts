@@ -10,7 +10,7 @@ export const ccnaUnit1Part1Lessons: CourseLesson[] = [
       "مدخل كورس CCNA التأهيلي لامتحان 200-301، رابع كورسات مجال الأمن السيبراني والشبكات بعد أساسيات الشبكات وLinux ومدخل إلى الأمن السيبراني، ويمهّد لكورس CCNP. نرسم خارطة المجالات الستة وأوزانها، ونميّز الموجّهات (Routers) والمحوّلات (Switches) والجدران النارية (Firewalls) ونقاط الوصول (Access Points) ووحدات التحكم (Controllers)، ونقارن معماريات الطبقتين والثلاث طبقات والعمود الفقري والورقة (Spine-Leaf) وشبكات WAN وSOHO والسحابة.",
     summaryEn:
       "Entry to the CCNA preparation course for exam 200-301, fourth in the cybersecurity and networking domain after Networking Fundamentals, Linux, and Introduction to Cybersecurity, paving the way for CCNP. We map the six exam domains and their weights, distinguish routers, switches, firewalls, access points, and controllers, and compare two-tier, three-tier, spine-leaf, WAN, SOHO, and cloud architectures.",
-    duration: "55 دقيقة",
+    duration: "90 دقيقة",
     source:
       "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
     prerequisitesAr: [
@@ -69,6 +69,7 @@ export const ccnaUnit1Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ (Headquarters topology)\n  ISP ---- HQ-R1 ---- HQ-DSW1 ---- HQ-ASW1 ---- PC-Sales-1\n                  \\              \\---- HQ-ASW2 ---- PC-Eng-1\n                   \\---- HQ-DSW2 ---- Server-DNS/DHCP\n  Branch-R1 ==== WAN ==== HQ-R1        AP-1 (WLAN) --- Laptop",
+          expectedOutput: "في المحاكي: كل الروابط خضراء (up/up)\nPC-Sales-1 يصل إلى HQ-ASW1، وBranch-R1 يصل إلى HQ-R1 عبر WAN",
           explanation: {
             ar: "طوبولوجيا الشركة المرافقة للكورس كله؛ كل درس يهيئ جزءًا منها.",
             en: "The company topology accompanying the whole course; each lesson configures part of it.",
@@ -165,6 +166,7 @@ export const ccnaUnit1Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Three-tier:   Access -> Distribution -> Core -> Distribution -> Access\nTwo-tier:     Access -> Collapsed Core/Distribution -> Access\nSpine-Leaf:   Leaf1 Leaf2 Leaf3  (each leaf to every spine)\n                 \\  |  X  |  /\n                Spine1   Spine2",
+          expectedOutput: "مسار حركة ثلاثي الطبقات:\nAccess → Distribution → Core → Distribution → Access\nوفي Spine-Leaf كل Leaf يتصل بكل Spine (لا Leaf إلى Leaf)",
           explanation: {
             ar: "ثلاث معماريات ومسارات الحركة فيها.",
             en: "Three architectures and their traffic paths.",
@@ -198,6 +200,7 @@ export const ccnaUnit1Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Study loop per lesson:\n1. Read + objectives   2. Lab the CLI   3. Break & fix\n4. Quiz (target 4/4)  5. Notebook the commands",
+          expectedOutput: "لكل درس: قراءة وأهداف ← مختبر CLI ← كسر وإصلاح\n← اختبار 4/4 ← تدوين الأوامر في الدفتر",
           explanation: {
             ar: "حلقة المذاكرة لكل درس في الكورس.",
             en: "The study loop for every course lesson.",
@@ -451,7 +454,7 @@ export const ccnaUnit1Part1Lessons: CourseLesson[] = [
       "نبني النموذج الذهني الذي يحل به مهندس الشبكات كل مشكلة: طبقات OSI السبع وTCP/IP الأربع، التغليف وفك التغليف، وحدات البيانات PDU، مقارنة TCP الموثوق بـUDP الخفيف، المنافذ المعروفة، ومصافحة TCP الثلاثية وإنهاؤها، مع تتبع حزمة من متصفح إلى خادم عبر طوبولوجيا الشركة.",
     summaryEn:
       "We build the mental model network engineers solve everything with: seven OSI layers and four TCP/IP layers, encapsulation and decapsulation, PDUs, reliable TCP versus lightweight UDP, well-known ports, and the TCP three-way handshake and teardown, tracing a packet from browser to server across the company topology.",
-    duration: "60 دقيقة",
+    duration: "85 دقيقة",
     source:
       "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
     prerequisitesAr: [
@@ -508,6 +511,7 @@ export const ccnaUnit1Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "PC-Sales -> ASW1 -> DSW1 -> HQ-R1 -> ISP -> Web Server\nFrame:  src MAC=PC      dst MAC=gateway   (changes every hop)\nPacket: src IP=PC       dst IP=server     (end to end)\nSegment:src port=51024  dst port=443      (HTTPS)",
+          expectedOutput: "إطار Ethernet يتغير عنوانا MAC عند كل قفزة\nحزمة IP: المصدر PC والوجهة الخادم ثابتان من الطرف للطرف\nمنفذ المصدر 51024 ← منفذ الوجهة 443 (HTTPS)",
           explanation: {
             ar: "ما يتغير كل قفزة وما يبقى من الطرف إلى الطرف.",
             en: "What changes per hop and what stays end to end.",
@@ -594,6 +598,7 @@ export const ccnaUnit1Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Client                     Server:443\n  | -------- SYN ----------> |\n  | <------ SYN-ACK -------- |\n  | -------- ACK ----------> |\n  | ======== DATA =========> |\n  | -------- FIN ----------> |\n  | <------ FIN-ACK -------- |",
+          expectedOutput: "1) Client → SYN → Server:443\n2) Server → SYN-ACK → Client\n3) Client → ACK → Server\nثم DATA، وعند الإغلاق FIN ثم FIN-ACK",
           explanation: {
             ar: "المصافحة الثلاثية ثم البيانات ثم الإنهاء.",
             en: "Three-way handshake, data, teardown.",
@@ -630,6 +635,7 @@ export const ccnaUnit1Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "! Layer checklist\nshow interfaces status        ! L1/L2 link state\nshow mac address-table        ! L2 learned MACs\nping 192.168.10.1             ! L3 gateway reachability\nping 8.8.8.8                  ! L3 internet reachability",
+          expectedOutput: "show interfaces status ← المنافذ المتصلة connected\nshow mac address-table ← عناوين MAC المتعلمة ومنافذها\nping 192.168.10.1 ← !!!!! (نجاح 100%)\nping 8.8.8.8 ← !!!!! (نجاح 100%)",
           explanation: {
             ar: "فحوص طبقة بطبقة بأوامر IOS.",
             en: "Layer-by-layer checks with IOS commands.",
@@ -879,7 +885,7 @@ export const ccnaUnit1Part1Lessons: CourseLesson[] = [
       "الطبقة الأولى عمليًا: كابلات نحاسية ملتوية وفئاتها وحد 100 متر، ألياف أحادية ومتعددة النمط، موصلات RJ45 وLC، كابل مستقيم ومتقاطع وAuto-MDIX، التفاوض التلقائي للسرعة والازدواج ومشكلة عدم تطابق الازدواج (Duplex Mismatch)، أخطاء الواجهة وقراءتها بأوامر العرض، وPoE لتغذية نقاط الوصول والهواتف.",
     summaryEn:
       "Layer 1 in practice: twisted-pair copper categories and the 100-meter limit, single-mode and multimode fiber, RJ45 and LC connectors, straight-through versus crossover and Auto-MDIX, speed/duplex autonegotiation and duplex mismatch, interface errors read via show commands, and PoE powering access points and phones.",
-    duration: "55 دقيقة",
+    duration: "80 دقيقة",
     source:
       "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
     prerequisitesAr: ["درس OSI والتغليف السابق."],
@@ -927,6 +933,7 @@ export const ccnaUnit1Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Link plan (HQ):\nPC -> wall port -> ASW1      Cat6a copper, <=100m, 1/10Gbps\nASW1 -> DSW1 (same floor)    Cat6a or multimode fiber\nHQ -> Branch (city)          Single-mode fiber via provider\nAP-1 -> ASW2                 Cat6a + PoE 802.3at (30W)",
+          expectedOutput: "PC إلى ASW1: Cat6a حتى 100م بسرعة 1/10Gbps\nASW1 إلى DSW1: Cat6a أو ألياف متعددة الأنماط\nHQ إلى Branch: ألياف أحادية النمط عبر المزوّد\nAP-1: Cat6a مع PoE 802.3at بقدرة 30W",
           explanation: {
             ar: "خطة أوساط لروابط الشركة حسب المسافة والسرعة.",
             en: "Media plan for company links by distance and speed.",
@@ -1017,6 +1024,7 @@ export const ccnaUnit1Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-ASW1# show interfaces gigabitEthernet0/1\nGigabitEthernet0/1 is up, line protocol is up\n  Full-duplex, 1000Mb/s, media type is 10/100/1000BaseTX\n     0 input errors, 0 CRC, 0 late collision\nHQ-ASW1# show power inline\nInterface  Admin  Oper   Power   Device\nGi0/5      auto   on     15.4    AP-1",
+          expectedOutput: "GigabitEthernet0/1 is up, line protocol is up\nFull-duplex, 1000Mb/s\n0 input errors, 0 CRC, 0 late collision\nGi0/5: PoE on بقدرة 15.4W لجهاز AP-1",
           explanation: {
             ar: "واجهة سليمة كاملة الازدواج وتغذية PoE لنقطة وصول.",
             en: "Healthy full-duplex interface and PoE feeding an AP.",
@@ -1050,6 +1058,7 @@ export const ccnaUnit1Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Budget check: 10 AP x 30W = 300W; 20 phones x 7W = 140W\nTotal 440W > 370W budget  -> upgrade switch or split loads",
+          expectedOutput: "10×30W + 20×7W = 440W\n440W > ميزانية 370W ← لا يكفي؛ رقِّ المبدّل أو وزّع الأحمال",
           explanation: {
             ar: "حساب ميزانية قبل التركيب لا بعده.",
             en: "Budget math before installation, not after.",
@@ -1286,7 +1295,7 @@ export const ccnaUnit1Part1Lessons: CourseLesson[] = [
       "يدك على الجهاز أول مرة: الوصول عبر منفذ وحدة التحكم (Console) وSSH لاحقًا، أوضاع المستخدم والمميز والتهيئة العامة وواجهاتها، مساعدة علامة الاستفهام والإكمال التلقائي والاختصارات، تهيئة اسم مضيف وكلمات مرور ولافتة (Banner) وواجهة إدارة، حفظ التهيئة من RAM إلى NVRAM، والتحقق بأوامر العرض الأساسية.",
     summaryEn:
       "Hands on the device first time: console access (SSH later), user, privileged, global and interface configuration modes, question-mark help, tab completion and abbreviations, configuring hostname, passwords, banner, and a management interface, saving from RAM to NVRAM, and verifying with core show commands.",
-    duration: "60 دقيقة",
+    duration: "80 دقيقة",
     source:
       "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
     prerequisitesAr: ["دروس المكونات والطبقات والكابلات السابقة."],
@@ -1337,6 +1346,7 @@ export const ccnaUnit1Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Router> enable\nRouter# configure terminal\nRouter(config)# hostname HQ-R1\nHQ-R1(config)# enable secret Sanad#2026-Lab\nHQ-R1(config)# service password-encryption\nHQ-R1(config)# banner motd # Authorized access only #\nHQ-R1(config)# line console 0\nHQ-R1(config-line)# password Console#Lab1\nHQ-R1(config-line)# login\nHQ-R1(config-line)# exit\nHQ-R1(config)# interface gigabitEthernet0/0\nHQ-R1(config-if)# description LAN gateway - Sales/Eng\nHQ-R1(config-if)# ip address 192.168.10.1 255.255.255.0\nHQ-R1(config-if)# no shutdown\nHQ-R1(config-if)# end\nHQ-R1# copy running-config startup-config",
+          expectedOutput: "يتغير الموجّه فورًا إلى HQ-R1#\nوعند الدخول تظهر لافتة: Authorized access only\ncopy running-config startup-config ← [OK]",
           explanation: {
             ar: "تهيئة أولية كاملة لموجّه: اسم وحماية ولافتة وواجهة وحفظ.",
             en: "Complete router initial config: name, protection, banner, interface, save.",
@@ -1417,6 +1427,7 @@ export const ccnaUnit1Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-R1# show ip interface brief\nInterface   IP-Address    OK? Method Status  Protocol\nGi0/0       192.168.10.1  YES manual up      up\nGi0/1       unassigned    YES unset  administratively down down\nHQ-R1# show running-config | include hostname\nhostname HQ-R1",
+          expectedOutput: "Gi0/0  192.168.10.1  up  up\nGi0/1  unassigned    administratively down  down\nhostname HQ-R1",
           explanation: {
             ar: "جدول واجهات وتصفية بأنبوب.",
             en: "Interface table and pipe filtering.",
@@ -1450,6 +1461,7 @@ export const ccnaUnit1Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-R1# copy running-config tftp:\nAddress or name of remote host []? 192.168.10.20\nDestination filename [hq-r1-confg]? HQ-R1-2026-12-28.cfg\nHQ-R1# show startup-config | include hostname",
+          expectedOutput: "يُنسخ الإعداد إلى 192.168.10.20 باسم HQ-R1-2026-12-28.cfg\nshow startup-config | include hostname ← hostname HQ-R1",
           explanation: {
             ar: "نسخة احتياطية مؤرخة على خادم TFTP داخلي.",
             en: "Dated backup on an internal TFTP server.",

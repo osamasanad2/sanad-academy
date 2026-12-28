@@ -11,7 +11,7 @@ export const angularUnit2Part2: CourseLesson[] = [
       "إتقان اختيار الأداة التفاعلية المناسبة بين `Observable` و`Signal`، استخدام مشغّلات RxJS الأساسية (`map` و`filter` و`switchMap` و`debounceTime` و`catchError` و`combineLatest`)، منع تسرّب الذاكرة عبر `takeUntilDestroyed()`، والربط السلس بين العالمين عبر `toSignal()` و`toObservable()` مع نظرة عملية على `resource()` و`rxResource()` في Angular 19.",
     summaryEn:
       "Mastering when to choose `Observable` vs `Signal`, applying essential RxJS operators (`map`, `filter`, `switchMap`, `debounceTime`, `catchError`, `combineLatest`), preventing memory leaks with `takeUntilDestroyed()`, and bridging both worlds with `toSignal()`, `toObservable()`, plus a preview of Angular 19's `resource()` and `rxResource()`.",
-    duration: "65 دقيقة",
+    duration: "80 دقيقة",
     source: "https://angular.dev/ecosystem/rxjs-interop",
     prerequisitesAr: [
       "فهم الإشارات الأساسية (`signal()` و`computed()` و`effect()`) ومفهوم سياق الحقن (`injection context`).",
@@ -144,7 +144,7 @@ export const angularUnit2Part2: CourseLesson[] = [
   switchMap,
 } from "rxjs";
 
-// Combining query stream with selected category
+// دمج تدفق البحث مع الفئة المختارة
 const results$ = combineLatest([
   searchControl.valueChanges.pipe(
     map((raw) => raw.trim()),
@@ -156,11 +156,12 @@ const results$ = combineLatest([
 ]).pipe(
   switchMap(([query, category]) =>
     this.api.searchCourses(query, category).pipe(
-      // Keep catchError inside switchMap so future keystrokes still trigger requests
+      // إبقاء catchError داخل switchMap لتبقى الكتابة اللاحقة مطلقة للطلبات
       catchError(() => of([] as Course[])),
     ),
   ),
 );`,
+          expectedOutput: "كتابة حرف واحد ← لا طلب بحث\nكتابة 'an' والتوقف 300ms ← طلب بحث واحد بـ an والفئة المختارة\nخطأ في الطلب ← قائمة فارغة، والكتابة التالية تطلق طلبًا جديدًا",
           explanation: {
             ar: "ننظّف النص بـ`map`، نؤجّل التنفيذ بـ`debounceTime`، نصفّي القيم غير الصالحة بـ`filter`، ندمج الفئة بـ`combineLatest`، ونلغي الطلبات القديمة بـ`switchMap` مع إبقاء `catchError` داخليًا حتى لا يموت التدفق عند أول خطأ.",
             en: "We normalize input with `map`, throttle bursts with `debounceTime`, guard invalid lengths with `filter`, combine the category via `combineLatest`, and cancel stale requests with `switchMap`—keeping `catchError` inner so errors never kill the outer stream.",
@@ -210,7 +211,7 @@ export class SessionTimerComponent {
   seconds = 0;
 
   constructor() {
-    // Inside injection context: no argument needed
+    // داخل سياق الحقن: لا حاجة إلى وسيط
     interval(1000)
       .pipe(takeUntilDestroyed())
       .subscribe((tick) => {
@@ -219,10 +220,11 @@ export class SessionTimerComponent {
   }
 
   startExtraPoll(poll$: ReturnType<typeof interval>): void {
-    // Outside injection context: pass this.destroyRef explicitly
+    // خارج سياق الحقن: مرّر this.destroyRef صراحة
     poll$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe();
   }
 }`,
+          expectedOutput: "[يظهر] الثواني المنقضية: 1 ← 2 ← 3 ...\nإزالة المكوّن ← يتوقف الاشتراك فورًا",
           explanation: {
             ar: "نستدعي `takeUntilDestroyed()` بلا معاملات داخل `constructor`، ونمرّر `this.destroyRef` صراحةً عند الاشتراك داخل دالة عادية.",
             en: "Call `takeUntilDestroyed()` with no arguments inside the constructor, and pass `this.destroyRef` explicitly when subscribing inside a regular method.",
@@ -271,7 +273,7 @@ export class CatalogPreviewComponent {
   private readonly api = inject(CourseApiService);
   readonly query = signal("");
 
-  // Classic interop bridge: Signal -> Observable -> Signal
+  // جسر التوافق الكلاسيكي: Signal ← Observable ← Signal
   readonly debouncedResults = toSignal(
     toObservable(this.query).pipe(
       debounceTime(300),
@@ -281,12 +283,13 @@ export class CatalogPreviewComponent {
     { initialValue: [] },
   );
 
-  // Angular 19 experimental rxResource() preview
+  // معاينة rxResource() التجريبية في Angular 19
   readonly coursesResource = rxResource({
     request: () => ({ q: this.query().trim() }),
     loader: ({ request }) => this.api.search(request.q),
   });
 }`,
+          expectedOutput: "أثناء الجلب ← جارٍ التحميل...\nعند خطأ ← تعذّر جلب الدورات.\nعند النجاح ← عناوين الدورات المطابقة لبحثك",
           explanation: {
             ar: "يوضح المثال النمطين معًا: الجسر الكلاسيكي المستقر `toObservable -> switchMap -> toSignal`، ومعاينة `rxResource()` التجريبية في Angular 19 التي توفّر `isLoading()` و`error()` و`value()` تلقائيًا.",
             en: "This example contrasts the stable `toObservable -> switchMap -> toSignal` bridge with Angular 19's experimental `rxResource()`, which gives you `isLoading()`, `error()`, and `value()` out of the box.",
@@ -656,7 +659,7 @@ export class InteropDemoComponent {
       "إعداد `HttpClient` الحديث عبر `provideHttpClient(withInterceptors([...]))`، تنفيذ عمليات GET وPOST وPUT وDELETE بأنواع TypeScript دقيقة، بناء معترضات وظيفية (`HttpInterceptorFn`) لترويسات المصادقة والتسجيل ومعالجة الأخطاء، إدارة حالات التحميل والخطأ بـ`catchError`، وحماية التطبيق عبر `withXsrfConfiguration` دون تضمين أي أسرار في الواجهة.",
     summaryEn:
       "Configuring modern `HttpClient` with `provideHttpClient(withInterceptors([...]))`, performing typed GET/POST/PUT/DELETE requests, authoring functional `HttpInterceptorFn` interceptors for auth headers, logging, and error mapping, managing loading/error state with `catchError`, and securing requests with `withXsrfConfiguration` while never embedding secrets in frontend code.",
-    duration: "60 دقيقة",
+    duration: "75 دقيقة",
     source: "https://angular.dev/guide/http",
     prerequisitesAr: [
       "فهم الحقن بالاعتماديات (`inject()`) وإعداد التطبيق في `app.config.ts`.",
@@ -721,6 +724,7 @@ export const appConfig: ApplicationConfig = {
     ),
   ],
 };`,
+          expectedOutput: "طلبات HTTP تمر بالمعترضات بالترتيب: auth ← logging ← error\nوطلبات التعديل تحمل ترويسة X-XSRF-TOKEN من كوكي XSRF-TOKEN",
           explanation: {
             ar: "تفعيل `fetch`، إعداد حماية XSRF لاسم الكوكي والترويسة المتوقعَين من الخادم، ثم تسجيل المعترضات بترتيب تنفيذ صريح.",
             en: "Enables Fetch API, configures XSRF cookie/header names expected by the backend, and registers functional interceptors in explicit execution order.",
@@ -778,6 +782,7 @@ export class CoursesHttpService {
     return this.http.delete<void>(\`\${this.baseUrl}/\${encodeURIComponent(id)}\`);
   }
 }`,
+          expectedOutput: "list('angular') ← GET /api/v1/courses?q=angular\ncreate(payload) ← POST /api/v1/courses\nupdate('a b',...) ← PUT /api/v1/courses/a%20b\nremove(id) ← DELETE /api/v1/courses/<id>",
           explanation: {
             ar: "نستخدم `HttpParams` لتمرير معاملات البحث بأمان، و`encodeURIComponent` عند إدراج `id` داخل المسار، مع أنواع دقيقة لكل دالة CRUD.",
             en: "Uses `HttpParams` for safe query-string encoding, `encodeURIComponent` for path IDs, and strict TypeScript generics on every CRUD method.",
@@ -812,7 +817,7 @@ import { catchError, finalize, throwError } from "rxjs";
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const token = inject(AuthTokenStore).readToken();
-  // Scope auth headers strictly to our own API prefix
+  // حصر ترويسات المصادقة ببادئة API الخاصة بنا فقط
   if (!token || !req.url.startsWith("/api/")) {
     return next(req);
   }
@@ -827,7 +832,7 @@ export const loggingInterceptor: HttpInterceptorFn = (req, next) => {
   return next(req).pipe(
     finalize(() => {
       const elapsedMs = Math.round(performance.now() - startedAt);
-      // Never log authorization headers, cookies, or request bodies
+      // لا تسجّل أبدًا ترويسات المصادقة أو الكوكيز أو أجسام الطلبات
       console.info(\`[HTTP] \${req.method} \${req.url} (\${elapsedMs}ms)\`);
     }),
   );
@@ -848,6 +853,7 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
     }),
   );
 };`,
+          expectedOutput: "طلب /api/... مع رمز ← ترويسة Authorization: Bearer <token>\nوحدة التحكم: [HTTP] GET /api/v1/courses (42ms) (مثال)\n401 ← { status: 401, message: \"انتهت الجلسة، يرجى تسجيل الدخول مجددًا.\" }",
           explanation: {
             ar: "ثلاثة معترضات صغيرة ومسؤولة: الأوّل يرفق الترويسة بأمان لنطاق `/api/` فقط، الثاني يسجّل المدة الزمنية دون أي بيانات حساسة، والثالث يحوّل أخطاء HTTP إلى كائن خطأ مفهوم للواجهة.",
             en: "Three focused interceptors: auth attaches headers only to `/api/`, logging records timing without leaking sensitive data, and error maps `HttpErrorResponse` codes to friendly UI errors.",
@@ -1382,7 +1388,7 @@ export interface EnrollmentPayload {
 
 @Injectable({ providedIn: "root" })
 export class AuthSessionService {
-  readonly isLoggedIn = () => true; // Replace with real session signal
+  readonly isLoggedIn = () => true; // استبدلها بإشارة جلسة حقيقية
   readonly token = () => "demo-session-token";
 }
 
@@ -1422,6 +1428,7 @@ export class CourseApiService {
     return this.http.post<{ enrollmentId: string }>("/api/v1/enrollments", payload);
   }
 }`,
+          expectedOutput: "search('angular') ← GET /api/v1/courses?q=angular مع ترويسة Bearer\nغير مسجّل يفتح التسجيل ← تحويل /login?returnUrl=<المسار>\nخطأ خادم ← Error: HTTP 500: تعذّر إكمال العملية (مثال)",
           explanation: {
             ar: "هذا الملف يضع أساس المشروع بالكامل: خدمات محقونة بـ`inject()`، معترض يقيّد الترويسة بنطاق `/api/`، وحارس يعيد `UrlTree` مع `returnUrl`.",
             en: "This foundation wires `inject()`-based services, an `/api/`-scoped interceptor, and a functional guard returning a `UrlTree` with `returnUrl`.",
@@ -1445,7 +1452,7 @@ export class CourseApiService {
           language: "TS",
           snippet: `import { AbstractControl, ValidationErrors, ValidatorFn } from "@angular/forms";
 
-// Custom validator: optional field, but if present must match SANAD-XXXX
+// محقّق مخصص: حقل اختياري، وإن وُجد يجب أن يطابق SANAD-XXXX
 export function couponFormatValidator(): ValidatorFn {
   const pattern = /^SANAD-[A-Z0-9]{4}$/;
   return (control: AbstractControl): ValidationErrors | null => {
@@ -1454,6 +1461,7 @@ export function couponFormatValidator(): ValidatorFn {
     return pattern.test(raw) ? null : { couponFormat: true };
   };
 }`,
+          expectedOutput: "coupon فارغ ← null (صالح)\n'SANAD-AB12' ← null | 'HELLO' ← { couponFormat: true }",
           explanation: {
             ar: "المُحقّق المخصّص دالة نقية تعيد `null` عند صلاحية القيمة (أو كونها اختيارية فارغة) وكائن خطأ وصفي عند المخالفة.",
             en: "Custom validators are pure functions returning `null` when valid (or empty optional) and a descriptive error object otherwise.",

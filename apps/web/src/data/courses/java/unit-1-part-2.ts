@@ -9,7 +9,7 @@ export const javaUnit1Part2Lessons: CourseLesson[] = [
       "دراسة تصميم الأصناف والكائنات في Java 21 LTS: تعريف الحقول والمنشئات وسلسلة الاستدعاء عبر this()، وضبط الوصول باستخدام private وpackage-private وprotected وpublic، وحماية الثوابت عبر دوال الوصول والتعديل والنسخ الدفاعي، والتمييز بين أعضاء static وأعضاء النسخة، وبناء كائنات ثابتة بحقول final، والالتزام الصارم بعقد equals وhashCode وtoString.",
     summaryEn:
       "Designing classes and objects in Java 21 LTS: fields, constructors, constructor chaining with this(), access control with private, package-private, protected, and public, enforcing invariants through getters, setters, and defensive copying, static vs. instance members, immutability with final fields, and upholding the equals, hashCode, and toString contract.",
-    duration: "55 دقيقة",
+    duration: "100 دقيقة",
     source:
       "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html",
     prerequisitesAr: [
@@ -231,7 +231,7 @@ public final class Transcript {
         if (studentId == null || studentId.isBlank()) {
             throw new IllegalArgumentException("studentId is required");
         }
-        // Defensive unmodifiable copy prevents external mutation
+        // نسخة دفاعية غير قابلة للتعديل تمنع التغيير من الخارج
         this.studentId = studentId;
         this.completedCourses = List.copyOf(courses);
     }
@@ -241,7 +241,7 @@ public final class Transcript {
     }
 
     public List<String> completedCourses() {
-        return completedCourses; // already unmodifiable
+        return completedCourses; // غير قابلة للتعديل أصلًا
     }
 
     public static void main(String[] args) {
@@ -681,7 +681,7 @@ public final class StudentCard {
       "فهم آليات التوسّع والتجريد في Java 21 LTS: الوراثة بـ extends والاستدعاء super وإعادة التعريف @Override والإرسال الديناميكي، والمقارنة بين الأصناف المجردة والواجهات، واستخدام دوال default وstatic في الواجهات، وتفضيل التركيب على الوراثة، وتصميم هرميات مغلقة باستخدام sealed وpermits مع switch الشاملة.",
     summaryEn:
       "Mastering abstraction and extensibility in Java 21 LTS: inheritance with extends, super, @Override, and dynamic dispatch, abstract classes vs. interfaces, default and static interface methods, favoring composition over inheritance, and modeling closed hierarchies with sealed/permits and exhaustive switch.",
-    duration: "60 دقيقة",
+    duration: "95 دقيقة",
     source:
       "https://docs.oracle.com/en/java/javase/21/language/sealed-classes-and-interfaces.html",
     prerequisitesAr: [
@@ -771,7 +771,7 @@ public class DispatchDemo {
             new EmailNotification("amina@sanad.edu", "Welcome")
         );
         for (Notification n : queue) {
-            System.out.println(n.format()); // dynamic dispatch
+            System.out.println(n.format()); // إرسال ديناميكي (dynamic dispatch)
         }
     }
 }`,
@@ -1246,7 +1246,7 @@ public class AlertService {
       "استخدام ميزات النمذجة والسلامة الحديثة في Java 21 LTS: السجلات (`record`) والمنشئات المدمجة للتحقق من الثوابت، والتعدادات الغنية (`enum`) المزوّدة بحقول ودوال، والتمييز بين الاستثناءات المفحوصة وغير المفحوصة وبناء استثناءات مجال مخصّصة، وإدارة الموارد بأمان عبر `try-with-resources` و`AutoCloseable`، وتجنّب ابتلاع الاستثناءات أو تسريب تفاصيل التتبّع للمستخدمين.",
     summaryEn:
       "Leveraging modern modeling and reliability features in Java 21 LTS: `record` classes with compact validating constructors, rich `enum` types with fields and methods, checked vs. unchecked exceptions and custom domain exceptions, deterministic cleanup via `try-with-resources` and `AutoCloseable`, and never swallowing exceptions or leaking stack traces.",
-    duration: "55 دقيقة",
+    duration: "95 دقيقة",
     source: "https://docs.oracle.com/en/java/javase/21/language/records.html",
     prerequisitesAr: [
       "فهم الأصناف والثبات (`immutability`) وعقد `equals`/`hashCode`/`toString`.",
@@ -1310,7 +1310,7 @@ public record CourseBadge(String code, String title, List<String> tags) {
         }
         code = code.strip().toUpperCase();
         title = title.strip();
-        tags = List.copyOf(tags); // defensive immutable copy
+        tags = List.copyOf(tags); // نسخة دفاعية ثابتة
     }
 
     public static void main(String[] args) {

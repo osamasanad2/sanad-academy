@@ -11,7 +11,7 @@ export const goUnit3Part1Lessons: CourseLesson[] = [
       "مكتبة `net/http` القياسية خادم إنتاجي كامل لا لعبة تعليمية: موجّه حديث منذ `Go 1.22` بأنماط مسارات تحمل الطريقة ومتغيرات المسار، ومعالجات دوال بسيطة، ووسطاء يركّبون التسجيل والمصادقة والاسترداد. لكن خادمًا بلا مهلات قراءة وكتابة وخمول عرضة لاستنزاف بطيء، وإيقافًا فجائيًا يقطع طلبات جارية عند كل نشر. نتعلم بناء `API` صغير بمعالجات نظيفة، ووسطاء مركبة، وخادم مهيأ بمهلات صريحة، وإيقاف رشيق ينتظر الطلبات الجارية بسياق مهلة، واختبار معالجات بـ`httptest` دون شبكة.",
     summaryEn:
       "The standard net/http library is a complete production server, not a teaching toy: a modern router since Go 1.22 with path patterns carrying method and path variables, simple handler functions, and middleware composing logging, authentication, and recovery. But a server without read, write, and idle timeouts is exposed to slow exhaustion, and abrupt shutdown cuts in-flight requests at every deploy. We learn building a small API with clean handlers, composed middleware, a server configured with explicit timeouts, graceful shutdown waiting for in-flight requests with a deadline context, and testing handlers with httptest without network.",
-    duration: "75 دقيقة",
+    duration: "105 دقيقة",
     source: "https://go.dev/blog/routing-enhancements",
     prerequisitesAr: [
       "درس الواجهات: `io.Reader` و`io.Writer` وعقد `http.Handler`.",
@@ -754,7 +754,7 @@ console.log("graceful shutdown waits for in-flight requests");`,
       "البيانات حدود ثقة: `JSON` وارد يجب فكه بصرامة ترفض حقولًا مجهولة وأنواعًا خاطئة وبيانات زائدة بعد القيمة، وصادر بوسوم حقول ثابتة لا تتغير بتغيير أسماء داخلية. وقاعدة البيانات عبر `database/sql` واجهة موحدة بسائقين، وتجميعة اتصالات تُهيأ بحدود وعمر، واستعلامات بوسائط مكانية لا تركيب سلاسل، ومعاملات (`Transactions`) ذرية بتراجع عند الفشل، وسياق مهلة لكل استعلام. نبني نمط مستودع (`Repository`) يفصل منطق العمل عن `SQL`، ويترجم أخطاء التخزين لأخطاء مجال، ويُختبر بوهمي دون قاعدة حقيقية.",
     summaryEn:
       "Data is a trust boundary: incoming JSON must decode strictly, rejecting unknown fields, wrong types, and trailing data after the value; outgoing JSON uses fixed field tags unchanged by internal renames. Databases go through database/sql, a unified interface with drivers, a connection pool configured with bounds and lifetimes, placeholder-parameterized queries never string-built, atomic transactions rolling back on failure, and a deadline context per query. We build a repository pattern separating business logic from SQL, translating storage errors into domain errors, testable with a fake and no real database.",
-    duration: "75 دقيقة",
+    duration: "105 دقيقة",
     source: "https://go.dev/doc/database/querying",
     prerequisitesAr: [
       "درس خوادم `HTTP`: حدود إدخال وحد جسم وأخطاء عميل آمنة.",
@@ -1072,7 +1072,7 @@ func (a *Accounts) transfer(from, to string, amount int) error {
 	if a.balances[from] < amount {
 		return errors.New("insufficient funds")
 	}
-	// Simulated transaction: snapshot, apply, rollback on failure.
+	// معاملة محاكاة: لقطة ثم تطبيق ثم تراجع عند الفشل
 	snapshot := map[string]int{}
 	for k, v := range a.balances {
 		snapshot[k] = v
@@ -1084,7 +1084,7 @@ func (a *Accounts) transfer(from, to string, amount int) error {
 		return errors.New("destination required, rolled back")
 	}
 	a.balances[to] += amount
-	return nil // commit: changes stand
+	return nil // الاعتماد: التغييرات تبقى
 }
 
 func main() {
@@ -1522,7 +1522,7 @@ console.log("transaction: deferred rollback, checked commit");`,
       "الاختبار في `Go` مدمج في الأدوات لا مكتبة خارجية: حزمة `testing` و`go test` واختبارات جدولية بحالات مسماة وفرعية، وقياسات أداء (`Benchmarks`)، واختبار ضبابي (`Fuzzing`) يكتشف مداخل كاسرة، وتغطية تقيس ما لم يُختبر، وكاشف سباق يفضح تزامنًا غير آمن. واجهات صغيرة تجعل الوهميات سهلة بلا أطر محاكاة ثقيلة، و`httptest` يختبر معالجات دون شبكة. نتعلم كتابة اختبارات تقرأ كمواصفات، وتسمية حالات تكشف قصدها، وقياس أداء بلا خداع ذاتي، وبوابات `CI` تجعل الاختبار عادة لا حدثًا.",
     summaryEn:
       "Testing in Go is built into the tooling, not an external library: the testing package and go test, table-driven tests with named subtest cases, benchmarks, fuzz testing discovering breaking inputs, coverage measuring what is untested, and a race detector exposing unsafe concurrency. Small interfaces make fakes easy without heavy mocking frameworks, and httptest tests handlers without network. We learn writing tests that read as specifications, naming cases revealing intent, measuring performance without self-deception, and CI gates making testing a habit, not an event.",
-    duration: "70 دقيقة",
+    duration: "105 دقيقة",
     source: "https://go.dev/doc/tutorial/add-a-test",
     prerequisitesAr: [
       "درس الواجهات والمستودع الوهمي من درس البيانات.",
@@ -1594,7 +1594,7 @@ func discountedPrice(price, percent int) (int, error) {
 	return price - price*percent/100, nil
 }
 
-// In a real project this table lives in price_test.go and runs with go test.
+// في مشروع حقيقي يعيش هذا الجدول في price_test.go ويعمل بـgo test
 func main() {
 	cases := []struct {
 		name    string
@@ -2236,7 +2236,7 @@ console.log("go test -race and -cover as CI quality gates");`,
       "أداء `Go` يبدأ بقياس لا حدس: قياسات مقارنة، وتنميط `pprof` يكشف أين يذهب المعالج والذاكرة فعلًا، وتحليل هروب يوضح ما يخصص على الكومة ولماذا. تخصيصات كثيرة قصيرة العمر رخيصة بجامع متزامن، لكن تخصيصات طويلة أو ضخمة في مسار ساخن تضغط جامع القمامة وتقتل زمن الاستجابة. نتعلم قراءة تنميط معالج وذاكرة، وتقليل تخصيصات بوعي — حجز سعة، وإعادة استخدام مخازن بحذر، وتجنب واجهات وسلاسل زائدة — وضبط `GOMEMLIMIT` و`GOGC` بفهم مقايضة ذاكرة ومعالج، وقاعدة ذهبية: صحّح أولًا، وقس، وحسّن الساخن المثبت فقط.",
     summaryEn:
       "Go performance starts with measurement, not intuition: comparative benchmarks, pprof profiling revealing where CPU and memory actually go, and escape analysis showing what allocates on the heap and why. Many short-lived allocations are cheap under a concurrent collector, but long-lived or huge allocations on a hot path pressure the garbage collector and kill latency. We learn reading CPU and memory profiles, consciously reducing allocations—capacity reservation, careful buffer reuse, avoiding excess interfaces and strings—tuning GOMEMLIMIT and GOGC understanding the memory/CPU trade-off, and a golden rule: correct first, measure, optimize only the proven hot spot.",
-    duration: "70 دقيقة",
+    duration: "105 دقيقة",
     source: "https://go.dev/doc/diagnostics",
     prerequisitesAr: [
       "درس الاختبار: قياسات أداء صحيحة وتفسير تخصيصات.",
@@ -2539,7 +2539,7 @@ var builderPool = sync.Pool{
 func render(items []string) string {
 	b := builderPool.Get().(*strings.Builder)
 	defer func() {
-		b.Reset() // never leak previous request data
+		b.Reset() // لا تسرّب بيانات الطلب السابق أبدًا
 		builderPool.Put(b)
 	}()
 	for i, item := range items {

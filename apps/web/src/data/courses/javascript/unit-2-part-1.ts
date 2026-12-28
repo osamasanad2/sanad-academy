@@ -11,7 +11,7 @@ export const jsUnit2Part1: CourseLesson[] = [
       "كيف يعامل معيار ECMA-262 المصفوفة ككائن غريب ذي ثوابت صارمة لخاصية `length`، والفرق بين المصفوفات الكثيفة والمتناثرة ذات الفجوات، والمقارنة بين الدوال المعدِّلة وغير المعدِّلة (بما فيها دوال ES2023 مثل `toSorted` و`toSpliced` و`toReversed` و`with`)، والفهرسة السالبة عبر `at()`، ومزالق `sort()`، وتكلفة الأداء O(1) مقابل O(n).",
     summaryEn:
       "How ECMA-262 specifies arrays as exotic objects with strict `length` invariants, dense vs sparse (holey) arrays, mutating vs non-mutating methods (including ES2023 `toSorted`, `toSpliced`, `toReversed`, and `with`), negative indexing with `at()`, `sort()` pitfalls, and O(1) vs O(n) algorithmic costs.",
-    duration: "50 دقيقة",
+    duration: "90 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array",
     prerequisitesAr: [
@@ -508,7 +508,7 @@ console.log("lexicographical trap:", [10, 2, 1].toSorted());`,
       "إتقان البرمجة التصريحية على المصفوفات: `map` و`filter` و`reduce` و`reduceRight` و`flat` و`flatMap` و`find`/`findLast`/`findIndex` و`some`/`every`، مقارنة التسلسل (Chaining) بتمرير `reduce` واحد، بناء `map` و`filter` و`reduce` من الصفر، سلوك الفجوات، التجميع عبر `Object.groupBy` و`Map.groupBy` (ES2024)، وتجنّب تعديل البيانات داخل الـ callback.",
     summaryEn:
       "Master declarative array pipelines: `map`, `filter`, `reduce`, `reduceRight`, `flat`, `flatMap`, `find`/`findLast`/`findIndex`, `some`/`every`, chaining vs single-pass `reduce`, implementing `map`/`filter`/`reduce` from scratch, sparse array skipping, ES2024 `Object.groupBy`/`Map.groupBy`, and keeping callbacks pure.",
-    duration: "50 دقيقة",
+    duration: "80 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array",
     prerequisitesAr: [
@@ -985,7 +985,7 @@ console.log("group keys:", Object.keys(byLevel));`,
       "الفرق بين الخصائص الخاصة والموروثة، وترتيب التعداد في ECMA-262 (`[[OwnPropertyKeys]]`)، وأدوات `Object.keys/values/entries/fromEntries` و`Object.assign` و`Object.hasOwn` مقابل `hasOwnProperty` و`in`، والاختصارات والمفاتيح المحسوبة، والتفكيك المتقدّم للمصفوفات والكائنات، وفخ النسخ السطحي، ونمط كائن الخيارات للدوال.",
     summaryEn:
       "Own vs inherited properties, ECMA-262 `[[OwnPropertyKeys]]` enumeration order, `Object.keys/values/entries/fromEntries`, `Object.assign`, `Object.hasOwn` vs `hasOwnProperty` vs `in`, shorthand and computed keys, array/object destructuring (defaults, renaming, nesting, rest), the shallow-copy trap, and the options-object parameter pattern.",
-    duration: "50 دقيقة",
+    duration: "80 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment",
     prerequisitesAr: [

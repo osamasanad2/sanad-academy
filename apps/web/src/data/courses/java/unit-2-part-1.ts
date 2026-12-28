@@ -9,7 +9,7 @@ export const javaUnit2Part1Lessons: CourseLesson[] = [
       "دراسة معمارية إطار عمل المجموعات في Java 21 (List وSet وQueue وDeque وMap)، وواجهات SequencedCollection وSequencedMap الجديدة، والفرق بين ArrayList وLinkedList وHashSet وTreeSet، وبنية HashMap الداخلية وعقد equals/hashCode، وتعقيد العمليات الزمني، والمجموعات غير القابلة للتعديل عبر List.of وMap.of.",
     summaryEn:
       "Explore the Java 21 Collections Framework architecture (List, Set, Queue, Deque, Map), the new SequencedCollection and SequencedMap interfaces, ArrayList vs LinkedList, HashSet vs TreeSet, HashMap internals and the equals/hashCode contract, Big-O complexity trade-offs, and unmodifiable factories with List.of and Map.of.",
-    duration: "65 دقيقة",
+    duration: "95 دقيقة",
     source:
       "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/package-summary.html",
     playgroundMode: "readonly",
@@ -592,7 +592,7 @@ public class CollectionsOverview {
       "فهم الأنواع العامة (Generics) في Java 21 لضمان سلامة الأنواع وقت الترجمة: الصفوف والدوال العامة، والحدود النوعية، والبدائل (Wildcards) وقاعدة PECS، وآلية مسح الأنواع (Type Erasure)، وتلوث الكومة (Heap Pollution) و@SafeVarargs، والقيود البنيوية للأنواع العامة.",
     summaryEn:
       "Master Java 21 Generics for compile-time type safety: generic classes and methods, bounded type parameters, wildcards and the PECS rule, type erasure mechanics, heap pollution and @SafeVarargs, and structural limitations of generics.",
-    duration: "60 دقيقة",
+    duration: "90 دقيقة",
     source:
       "https://docs.oracle.com/en/java/javase/21/docs/specs/jls/se21/html/jls-4.html#jls-4.5",
     playgroundMode: "readonly",
@@ -1143,7 +1143,7 @@ public class GenericsOverview {
       "فهم البرمجة الوظيفية في Java 21: الواجهات الوظيفية و@FunctionalInterface، والحزمة java.util.function (`Predicate` و`Function` و`Consumer` و`Supplier` و`BiFunction` و`UnaryOperator`)، ومراجع الدوال (`::`)، والتقاط المتغيرات ومفهوم effectively final، وتركيب الدوال باستخدام `andThen` و`compose`.",
     summaryEn:
       "Learn functional style in Java 21: `@FunctionalInterface`, standard `java.util.function` contracts (`Predicate`, `Function`, `Consumer`, `Supplier`, `BiFunction`, `UnaryOperator`), method references (`::`), variable capture and effectively final rules, and function composition with `andThen` and `compose`.",
-    duration: "55 دقيقة",
+    duration: "85 دقيقة",
     source:
       "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/package-summary.html",
     playgroundMode: "readonly",
@@ -1326,7 +1326,7 @@ import java.util.function.Function;
 
 public class VariableCaptureDemo {
     public static void main(String[] args) {
-        double taxRate = 0.15; // effectively final
+        double taxRate = 0.15; // نهائي فعليًا (effectively final)
         Function<Double, Double> withTax = price -> price * (1.0 + taxRate);
 
         List<Double> prices = List.of(100.0, 200.0);
@@ -1668,7 +1668,7 @@ public class LambdasOverview {
       "إتقان معالجة البيانات بأسلوب تصريحي في Java 21 باستخدام Streams API: التقييم الكسول (Lazy Evaluation)، والعمليات الوسيطة مقابل النهائية، و`map`/`flatMap`/`filter`/`sorted`/`distinct`، والمجمّعات (`Collectors.toList`/`toMap`/`groupingBy`/`partitioningBy`)، والتدفقات الأولية `IntStream`، ومزالق التدفقات المتوازية (`parallelStream`).",
     summaryEn:
       "Master declarative data processing in Java 21 with the Streams API: lazy evaluation, intermediate vs terminal operations, `map`/`flatMap`/`filter`/`sorted`/`distinct`, `Collectors` (`toList`, `toMap`, `groupingBy`, `partitioningBy`), primitive streams (`IntStream`), and parallel stream pitfalls.",
-    duration: "65 دقيقة",
+    duration: "85 دقيقة",
     source:
       "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/package-summary.html",
     playgroundMode: "readonly",
@@ -1910,7 +1910,7 @@ Avg score: 87.25`,
 
 public class ParallelSafeDemo {
     public static void main(String[] args) {
-        // Pure, associative, side-effect-free reduction
+        // اختزال نقي تجميعي بلا آثار جانبية
         long sumSquares = IntStream.rangeClosed(1, 1_000)
                 .parallel()
                 .mapToLong(n -> (long) n * n)

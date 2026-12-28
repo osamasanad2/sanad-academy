@@ -11,7 +11,7 @@ export const pythonUnit2Part1: CourseLesson[] = [
       "تصميم أصناف Python حديثة وفق نموذج البيانات الرسمي: بنية `class` ودور `__init__` و`self`، والفرق الدقيق بين سمات الكائن وسمات الصنف مع فخ السمات القابلة للتغيير، والتغليف عبر `@property`، والمقارنة بين `@classmethod` و`@staticmethod`، والدوال الخاصة `__repr__` و`__str__` و`__eq__`، وبناء كائنات قيمة خفيفة وغير قابلة للتغيير عبر `@dataclass(frozen=True, slots=True)`.",
     summaryEn:
       "Designing modern Python classes grounded in the official data model: `class`, `__init__`, and `self`, instance vs class attributes (and the mutable class attribute trap), encapsulation with `@property` getters and setters, `@classmethod` vs `@staticmethod`, dunder methods `__repr__`, `__str__`, and `__eq__`, and lightweight immutable value objects with `@dataclass(frozen=True, slots=True)`.",
-    duration: "60 دقيقة",
+    duration: "100 دقيقة",
     source: "https://docs.python.org/3.12/tutorial/classes.html",
     prerequisitesAr: [
       "إتقان الدوال، وتلميحات الأنواع الأساسية، والبنى البيانية (`list` و`dict` و`tuple`).",
@@ -736,7 +736,7 @@ if __name__ == "__main__":
       "فهم الوراثة الأحادية والمتعددة في Python وكيف يعمل `super()` وفق ترتيب حل التوابع (MRO / C3 Linearization)، وفحص الأنواع عبر `isinstance()` و`issubclass()`، وفرض العقود عبر `abc.ABC` و`@abstractmethod`، ومقارنتها بالتنميط البنيوي (`typing.Protocol`) والتنميط البطّي (Duck Typing)، ولماذا نُفضّل التركيب على الوراثة (Composition over Inheritance) في الأنظمة الواقعية.",
     summaryEn:
       "Single and multiple inheritance in Python, cooperative `super()` and Method Resolution Order (C3 linearization), runtime checks with `isinstance()` and `issubclass()`, nominal contracts via `abc.ABC` and `@abstractmethod`, structural subtyping with `typing.Protocol` vs duck typing, and why experienced engineers favor composition over inheritance.",
-    duration: "55 دقيقة",
+    duration: "85 دقيقة",
     source: "https://docs.python.org/3.12/tutorial/classes.html#inheritance",
     prerequisitesAr: [
       "إكمال درس الأصناف و`__init__` و`self` و`@dataclass`.",
@@ -1373,7 +1373,7 @@ if __name__ == "__main__":
       "تنظيم مشاريع Python بشكل احترافي: الفرق بين الوحدة (Module) والحزمة (Package) وحزم الأسماء (PEP 420)، ومسار البحث `sys.path`، وحارس التشغيل `if __name__ == '__main__':`، والاستيراد المطلق مقابل النسبي، وعزل المشاريع عبر `python -m venv`، وإدارة الحزم بمعيار `pyproject.toml` الحديث (PEP 518 / PEP 621)، وتثبيت الإصدارات وأمن سلسلة التوريد.",
     summaryEn:
       "Structuring Python projects professionally: modules vs regular & namespace packages (PEP 420), how `sys.path` resolves imports, the `if __name__ == '__main__':` guard, absolute vs relative imports, isolated environments with `python -m venv`, modern metadata with `pip` and `pyproject.toml` (PEP 518 / PEP 621), dependency pinning, and supply-chain security.",
-    duration: "55 دقيقة",
+    duration: "90 دقيقة",
     source: "https://docs.python.org/3.12/tutorial/modules.html",
     prerequisitesAr: [
       "إلمام بتشغيل أوامر الطرفية (`python` أو `python3`) وتنظيم الملفات في مجلدات.",
@@ -1425,6 +1425,7 @@ for index, entry in enumerate(sys.path[:5]):
 # Check whether 'pathlib' is cached in sys.modules
 print("pathlib cached:", "pathlib" in sys.modules)
 print("pathlib file:", Path(sys.modules["pathlib"].__file__ or "").name)`,
+          expectedOutput: "0: <cwd>\n1: /usr/lib/python3.12\n...\npathlib cached: True\npathlib file: pathlib.py\n(المسارات تختلف حسب جهازك؛ المهم ترتيب البحث)",
           explanation: {
             ar: "يُحمّل Python كل وحدة مرّةً واحدة فقط في `sys.modules` طوال عمر العملية لتجنّب إعادة تنفيذها في كل `import`.",
             en: "Python caches each imported module inside `sys.modules` so repeated imports reuse the same module object without re-executing it.",
@@ -1562,6 +1563,7 @@ from academy.models import Course
 # Valid inside academy/services.py ONLY when run as part of the package:
 # from .models import Course
 # Run via: python -m academy.services`,
+          expectedOutput: "لا خرج عند الاستيراد الناجح؛ يصبح Course متاحًا:\n>>> Course\n<class 'academy.models.Course'>",
           explanation: {
             ar: "شغّل دائمًا الوحدات الداخلية في حزمتك عبر `python -m package.module` حتى يتعرّف Python على الحزمة الأب.",
             en: "Always invoke internal package modules with `python -m package.module` so Python resolves package context cleanly.",
@@ -1596,6 +1598,7 @@ source .venv/bin/activate
 
 # Upgrade pip inside the active venv using python -m pip
 python -m pip install --upgrade pip`,
+          expectedOutput: "$ python3 -m venv .venv\n$ source .venv/bin/activate\n(.venv) $ python -m pip install --upgrade pip\nSuccessfully installed pip-<version>\n(يظهر (.venv) في بداية الموجّه دليلًا على التفعيل)",
           explanation: {
             ar: "استخدام `python -m pip` يضمن أن `pip` يثبّت الحزم في المفسّر النشط نفسه دون أي التباس بين إصدارات Python متعددة على الجهاز.",
             en: "Invoking `python -m pip` guarantees packages install into the exact Python interpreter you expect, avoiding PATH mismatches.",
@@ -1637,6 +1640,7 @@ dev = [
     "pytest>=8.0",
     "ruff>=0.6",
 ]`,
+          expectedOutput: "لا خرج؛ عند البناء يقرأ pip الملف فيثبّت:\nhttpx>=0.27,<1.0\nومع [dev]: pytest>=8.0, ruff>=0.6\nويشترط Python >=3.12",
           explanation: {
             ar: "تُحدَّد اعتماديات التشغيل في `dependencies` بمدى متوافق، بينما تُفصل أدوات الفحص والاختبار تحت `[project.optional-dependencies]`.",
             en: "Runtime packages live under `dependencies` with safe version bounds, while testing and linting tools stay isolated under optional `dev` dependencies.",

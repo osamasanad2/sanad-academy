@@ -11,7 +11,7 @@ export const sqlUnit1Part2Lessons: CourseLesson[] = [
       "الاستعلام لا يعيد الأعمدة خامًا فقط: تعابير حسابية ودوال نصية وعددية وتاريخية وCASE شرطية تحوّل البيانات إلى إجابات عمل — سعر شامل الضريبة، حالة مخزون، شهر الطلب. نتقن الفرق بين القسمة الصحيحة والعشرية، ودوال SQLite وPostgreSQL، ومتى يُحسب في SQL ومتى في التطبيق.",
     summaryEn:
       "A query need not return raw columns: arithmetic expressions, text, numeric, and date functions, and conditional CASE turn data into business answers—tax-inclusive price, stock state, order month. We master integer versus decimal division, SQLite and PostgreSQL functions, and when to compute in SQL versus the application.",
-    duration: "55 دقيقة",
+    duration: "80 دقيقة",
     source: "https://www.sqlite.org/lang_expr.html",
     prerequisitesAr: [
       "الدروس السابقة: تصفية وفرز وNULL وCOALESCE.",
@@ -420,7 +420,7 @@ export const sqlUnit1Part2Lessons: CourseLesson[] = [
       "دوال التجميع COUNT وSUM وAVG وMIN وMAX تلخص الصفوف، وGROUP BY تقسمها مجموعات قبل التلخيص، وHAVING تصفي المجموعات بعد التجميع بينما WHERE تصفي الصفوف قبله. هذا الدرس بوابة كل تقارير الأعمال: مبيعات شهرية، طلبات لكل عميل، متوسط سعر لكل فئة، مع فخاخ NULL والمتوسط المرجح.",
     summaryEn:
       "Aggregate functions COUNT, SUM, AVG, MIN, and MAX summarize rows, GROUP BY splits them into groups before summarizing, and HAVING filters groups after aggregation while WHERE filters rows before. This lesson gates all business reporting: monthly sales, orders per customer, average price per category—with NULL and weighted-average traps.",
-    duration: "65 دقيقة",
+    duration: "80 دقيقة",
     source: "https://www.sqlite.org/lang_aggfunc.html",
     prerequisitesAr: [
       "الدروس السابقة: تصفية وتعابير وCASE وعدّ بأنواعه.",
@@ -854,7 +854,7 @@ export const sqlUnit1Part2Lessons: CourseLesson[] = [
       "قوة النموذج العلائقي تظهر عند الربط: INNER JOIN يعيد المتطابق فقط، وLEFT JOIN يبقي كل صفوف اليسار مع NULL عند غياب المقابل. نربط الطلبات بالعملاء والبنود بالمنتجات، ونحسب إجمالي كل طلب، ونتعلم تشخيص مضاعفة الصفوف حين يغيب شرط الربط أو يتكرر المفتاح.",
     summaryEn:
       "The relational model's power shows in joins: INNER JOIN returns only matches, LEFT JOIN keeps every left row with NULL when no match exists. We join orders to customers and items to products, compute each order's total, and learn to diagnose row multiplication when the join condition is missing or keys repeat.",
-    duration: "65 دقيقة",
+    duration: "80 دقيقة",
     source: "https://www.sqlite.org/lang_select.html",
     prerequisitesAr: [
       "الدروس السابقة: تجميع وتصفية ومفاتيح خارجية.",

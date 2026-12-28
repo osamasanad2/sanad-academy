@@ -11,7 +11,7 @@ export const csFoundationsUnit1Part1Lessons: CourseLesson[] = [
       "مدخل مجال علوم الحاسوب والرياضيات: علوم الحاسوب ليست «استخدام الحاسوب» ولا مجرد كتابة شيفرة، بل دراسة الحوسبة نفسها — ما الذي يمكن حسابه، وبأي كلفة، وبأي تمثيل وخوارزمية ونظام. ستتعلم التفكير الحاسوبي والتجريد وطبقات النظام من البت إلى التطبيق، وخريطة المجال كاملة قبل التعمق في كل فرع.",
     summaryEn:
       "Entry to the computer science and mathematics domain: computer science is not using computers nor merely writing code, but the study of computation itself—what can be computed, at what cost, with which representation, algorithm, and system. You will learn computational thinking, abstraction, and system layers from bit to application, plus a map of the whole field before deepening each branch.",
-    duration: "60 دقيقة",
+    duration: "90 دقيقة",
     source:
       "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/",
     prerequisitesAr: [
@@ -472,7 +472,7 @@ software engineering   large products with teams and quality`,
       "كل شيء في الحاسوب أرقام ثنائية: نصوص وصور وأصوات وتعليمات. ستتقن التحويل بين العشري والثنائي والسداسي عشر، والأعداد الصحيحة غير الموقعة والموقعة بالمكمل الثنائي، والفيض وحدود النطاق، ولماذا 255 و65535 و2 أس 32 أرقام تلاحقك في كل نظام.",
     summaryEn:
       "Everything in a computer is binary numbers: text, images, sound, and instructions. You will master conversion between decimal, binary, and hexadecimal, unsigned and signed integers in two's complement, overflow and range limits, and why 255, 65535, and 2 to the 32 haunt every system.",
-    duration: "65 دقيقة",
+    duration: "80 دقيقة",
     source: "https://www.unicode.org/standard/standard.html",
     prerequisitesAr: [
       "الدرس السابق: طبقات النظام والبت في القاع.",
@@ -870,7 +870,7 @@ perm bits: 110 can write: True`,
       "بعد الأعداد الصحيحة: كيف يمثل الحاسوب 0.1 والعربية والإيموجي وصورة وأغنية؟ معيار IEEE 754 للعائم ومفاجآته، وUnicode وUTF-8 وحروف العالم، وبكسلات وعينات صوت، وضغط بلا فقد وبفقد، ولماذا لا تقارن العائم بالمساواة ولا تعد حروف النص بطول بايتاته.",
     summaryEn:
       "After integers: how does a computer represent 0.1, Arabic, emoji, a photo, and a song? The IEEE 754 floating-point standard and its surprises, Unicode and UTF-8 for world scripts, pixels and audio samples, lossless and lossy compression, and why you never compare floats for equality nor count text characters by byte length.",
-    duration: "65 دقيقة",
+    duration: "85 دقيقة",
     source: "https://home.unicode.org/",
     prerequisitesAr: [
       "الدرس السابق: بتات وبايتات وأعداد صحيحة.",

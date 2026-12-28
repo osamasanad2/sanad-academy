@@ -11,7 +11,7 @@ export const phpUnit2Part2Lessons: CourseLesson[] = [
       "درس أمن جامع يربط خيوط الوحدة: `XSS` بأنواعه وعلاجه هروب عرض وسياسة محتوى، وحقن `SQL` وأوامر وعلاجه معلمات وقوائم، ورفع ملفات آمن بتحقق نوع وإعادة تسمية وعزل، وترويسات أمان (`CSP` و`HSTS` وخيارات إطار)، وأسرار بيئة وتحديث اعتماديات. دفاع بعمق: طبقات متعددة بحيث لا يكفي كسر واحدة لاختراق كامل، ونموذج تهديد قبل كود.",
     summaryEn:
       "A comprehensive security lesson tying the unit's threads: XSS types cured by display escaping and content policy, SQL and command injection cured by parameters and allowlists, safe file uploads with type validation, renaming, and isolation, security headers (CSP, HSTS, frame options), environment secrets, and dependency updates. Defense in depth: multiple layers so breaking one is not a full breach, and a threat model before code.",
-    duration: "70 دقيقة",
+    duration: "90 دقيقة",
     source: "https://www.php.net/manual/en/",
     prerequisitesAr: [
       "جلسات ومصادقة و`CSRF` و`PDO` مهيأ.",
@@ -462,7 +462,7 @@ export const phpUnit2Part2Lessons: CourseLesson[] = [
       "بناء `API` يستهلكه عميل جوال أو واجهة منفصلة: موارد `REST` بأسماء وطرق `HTTP` صادقة، و`JSON` مرمّز بخيارات صارمة، وأخطاء موحدة بشكل ثابت يبرمج ضده العميل، ومصادقة رموز حامل (`Bearer`) مجزأة التخزين، وترقيم وفرز وتصفية بقوائم مسموحة، وإصدارات وحدود معدل. معايير `PSR-7` رسائل `HTTP` كائنات تربط ما بنيته يدويًا بأطر حديثة.",
     summaryEn:
       "Building an API consumed by a mobile client or separate frontend: REST resources with honest HTTP methods, JSON encoded with strict options, unified errors in a fixed shape clients program against, bearer-token authentication with hashed storage, pagination, sorting, and filtering with allowlists, versioning, and rate limits. PSR-7 HTTP message objects connect what you built manually to modern frameworks.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.php.net/manual/en/",
     prerequisitesAr: [
       "توجيه و`MVC` ووسطاء و`PDO` مستودعات.",
@@ -913,7 +913,7 @@ export const phpUnit2Part2Lessons: CourseLesson[] = [
       "مشروع وحدة يجمع الويب والبيانات في منتج حقيقي: مدونة متعددة مستخدمين — تسجيل ودخول بجلسات آمنة، ومقالات `CRUD` بملكية صارمة، و`PDO` مهيأ ومعاملات، وقوالب مهربّة، ورموز `CSRF`، وتوجيه ووسطاء، و`API` `JSON` قراءة عامة. معايير قبول أمنية ووظيفية قابلة قياس وبوابة وحدة 60% قبل وحدة الإنتاج.",
     summaryEn:
       "A unit project gathering web and data into a real product: a multi-user blog—registration and login with secure sessions, article CRUD with strict ownership, prepared PDO and transactions, escaped templates, CSRF tokens, routing and middleware, and a public JSON read API. Measurable security and functional acceptance criteria and a 60% unit gate before the production unit.",
-    duration: "70 دقيقة",
+    duration: "90 دقيقة",
     source: "https://www.php.net/manual/en/",
     prerequisitesAr: [
       "دروس الوحدة الثانية الستة كلها.",

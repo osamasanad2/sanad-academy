@@ -11,7 +11,7 @@ export const ccnaUnit5Part1Lessons: CourseLesson[] = [
       "خريطة أمن مهندس الشبكات: CIA وتهديد وثغرة ومخاطرة، هجمات DoS وانتحال ووسيط وبرمجيات خبيثة وتصيد، سطح هجوم وتجزئة وانعدام ثقة، وتخفيف بطبقات فيزيائية ومنطقية وبشرية على شبكة الشركة.",
     summaryEn:
       "Network engineer's security map: CIA, threat/vulnerability/risk, DoS/spoofing/man-in-the-middle/malware/phishing attacks, attack surface, segmentation and Zero Trust, layered physical/logical/human mitigation on the company network.",
-    duration: "55 دقيقة",
+    duration: "80 دقيقة",
     source:
       "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
     prerequisitesAr: ["وحدات سابقة ومدخل أمن سيبراني يفيد ولا يشترط."],
@@ -64,6 +64,7 @@ export const ccnaUnit5Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Surface -> Mitigation -> Monitor\nInternet/VPN -> firewall + MFA -> login alerts\nWall ports -> shut/802.1X/port-security -> violation logs\nGuest WLAN -> isolated VLAN internet-only -> client counts\nEmail/users -> filtering + training -> phishing reports\nDevice mgmt -> SSH ACL + AAA -> config-change syslog",
+          expectedOutput: "كل باب هجوم له تخفيف ومراقبة:\nإنترنت/VPN ← جدار+MFA وتنبيهات دخول\nمنافذ جدارية ← إغلاق/802.1X وأمن منفذ وسجلات انتهاك\nضيوف ← VLAN معزولة إنترنت فقط",
           explanation: {
             ar: "سطح هجوم بتخفيف ومراقبة لكل باب.",
             en: "Attack surface mitigation/monitoring per door.",
@@ -156,6 +157,7 @@ export const ccnaUnit5Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Trust zones: Staff VLAN10/20 | Servers VLAN30 | Mgmt VLAN99 | Guest VLAN70\nPolicy: Staff->Servers app ports only; Guest->Internet only\n        Mgmt server->devices SSH only; all else deny + log",
+          expectedOutput: "Staff (VLAN10/20) ← خوادم VLAN30 بمنافذ التطبيق فقط\nGuest VLAN70 ← إنترنت فقط\nMgmt ← أجهزة بـSSH فقط، وما عدا ذلك منع وتسجيل",
           explanation: {
             ar: "مناطق ثقة وسياسة افتراض منع بينها.",
             en: "Trust zones default-deny policy between them.",
@@ -189,6 +191,7 @@ export const ccnaUnit5Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Human layer: MFA/passkeys + training + report button + verify-by-second-channel\nOps layer: asset inventory + patch priority + backup restore tests",
+          expectedOutput: "طبقة بشرية: MFA/مفاتيح مرور وتدريب وزر إبلاغ وتحقق بقناة ثانية\nطبقة عمليات: جرد أصول وأولوية ترقيع واختبار استعادة نسخ",
           explanation: {
             ar: "طبقة بشرية وعملياتية تكمل تقنية.",
             en: "Human/operational layer completing technical.",
@@ -430,7 +433,7 @@ export const ccnaUnit5Part1Lessons: CourseLesson[] = [
       "جهاز شبكة نفسه هدف: كلمات قوية مجزأة وخدمات غير لازمة مغلقة ولافتات ومهلات، مستخدمون محليون وأدوار امتياز، AAA بمصادقة وتفويض ومحاسبة RADIUS وTACACS+، ونسخ وصول آمنة ومراجعة تحصين دورية.",
     summaryEn:
       "Network device itself is target: strong hashed passwords, unneeded services off, banners/timeouts, local users/privilege roles, AAA authentication/authorization/accounting RADIUS/TACACS+, secure access copies, periodic hardening review.",
-    duration: "60 دقيقة",
+    duration: "75 دقيقة",
     source:
       "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
     prerequisitesAr: ["دروس SSH وCLI وكلمات مرور سابقة."],
@@ -478,6 +481,7 @@ export const ccnaUnit5Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-R1(config)# enable secret ****\nHQ-R1(config)# service password-encryption\nHQ-R1(config)# no ip http server\nHQ-R1(config)# no service tcp-small-servers\nHQ-R1(config)# no service udp-small-servers\nHQ-R1(config)# banner login # Authorized access only. Activity logged. #\nHQ-R1(config)# line console 0\nHQ-R1(config-line)# exec-timeout 5 0\nHQ-R1(config-line)# logging synchronous\nHQ-R1# show running-config | include ^(enable|username|snmp|logging|ntp)",
+          expectedOutput: "عند الدخول: Authorized access only. Activity logged.\nHTTP والخدمات الصغيرة مغلقة، ومهلة وحدة التحكم 5 دقائق\nمراجعة الإعداد تُظهر enable وusername وlogging وntp",
           explanation: {
             ar: "تحصين أساسي بخدمات مغلقة ولافتة ومهلة ومراجعة.",
             en: "Basic hardening services off/banner/timeout/review.",
@@ -567,6 +571,7 @@ export const ccnaUnit5Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-R1(config)# aaa new-model\nHQ-R1(config)# tacacs server AAA1\nHQ-R1(config-server-tacacs)# address ipv4 192.168.10.140\nHQ-R1(config-server-tacacs)# key ****\nHQ-R1(config)# aaa authentication login default group tacacs+ local\nHQ-R1(config)# aaa authorization exec default group tacacs+ local\nHQ-R1(config)# aaa accounting exec default start-stop group tacacs+",
+          expectedOutput: "دخول الإدارة يُصادَق عبر TACACS+ على 192.168.10.140\nوعند تعذّره يرجع للمحلي (local)\nوكل جلسة تُحاسَب start-stop في سجل الخادم",
           explanation: {
             ar: "AAA TACACS+ بمحلي احتياطي مصادقة وتفويض ومحاسبة.",
             en: "TACACS+ AAA local fallback authentication/authorization/accounting.",
@@ -600,6 +605,7 @@ export const ccnaUnit5Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Quarterly hardening review:\n[ ] Accounts/departures  [ ] Open services scan  [ ] IOS vulnerabilities\n[ ] Mgmt ACLs/SSH        [ ] Backup restore test [ ] Failed-login review",
+          expectedOutput: "قائمة ربعية تُغلق بنودها: حسابات ومغادرون، مسح خدمات،\nثغرات IOS، ACL إدارة/SSH، اختبار استعادة، مراجعة دخول فاشل",
           explanation: {
             ar: "قائمة مراجعة تحصين ربعية قابلة إغلاق بنود.",
             en: "Quarterly hardening checklist closable items.",
@@ -839,7 +845,7 @@ export const ccnaUnit5Part1Lessons: CourseLesson[] = [
       "سياسة حركة مكتوبة بترتيب: ACL قياسية مصدر فقط وموسعة مصدر ووجهة وبروتوكول ومنفذ، قناع معكوس وحساباته، رفض ضمني أخير، موضع قرب مصدر أو وجهة، وتهيئة سياسات أقسام وخوادم وإدارة وتشخيص قواعد لا تطابق.",
     summaryEn:
       "Written traffic policy in order: standard source-only and extended source/destination/protocol/port ACLs, wildcard calculations, final implicit deny, placement near source/destination, configuring department/server/management policies and diagnosing non-matching rules.",
-    duration: "70 دقيقة",
+    duration: "75 دقيقة",
     source:
       "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
     prerequisitesAr: ["دروس عنونة وVLAN وتوجيه وSSH سابقة."],
@@ -890,6 +896,7 @@ export const ccnaUnit5Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-DSW1(config)# ip access-list extended SALES-TO-SERVERS\nHQ-DSW1(config-ext-nacl)# permit tcp 192.168.10.0 0.0.0.63 host 192.168.10.130 eq 443\nHQ-DSW1(config-ext-nacl)# deny ip 192.168.10.0 0.0.0.63 192.168.10.128 0.0.0.63 log\nHQ-DSW1(config-ext-nacl)# permit ip 192.168.10.0 0.0.0.63 any\nHQ-DSW1(config)# interface vlan10\nHQ-DSW1(config-if)# ip access-group SALES-TO-SERVERS in\nHQ-DSW1# show access-lists",
+          expectedOutput: "Sales ← خادم 192.168.10.130 منفذ 443 مسموح\nSales ← بقية شبكة الخوادم مرفوض ومسجّل (log)\nSales ← أي وجهة أخرى مسموحة",
           explanation: {
             ar: "سياسة مبيعات خادم تطبيق فقط ورفض بقية خوادم وسماح عام مرتب.",
             en: "Sales app-server-only policy deny other servers general permit ordered.",
@@ -971,6 +978,7 @@ export const ccnaUnit5Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "permit tcp 192.168.10.64 0.0.0.63 host 192.168.10.130 eq 443\npermit udp any host 192.168.10.140 eq 53\ndeny icmp any any echo log\npermit ip any any",
+          expectedOutput: "مصدر 192.168.10.64/26 ← خادم 443 مسموح\nDNS ‏UDP/53 إلى 192.168.10.140 مسموح\nICMP echo مرفوض ومسجّل، ثم permit ip any any أخيرًا",
           explanation: {
             ar: "مصدر /26 وخادم ومنفذ وDNS وICMP وسماح عام أخير.",
             en: "/26 source server port DNS ICMP final general permit.",
@@ -1004,6 +1012,7 @@ export const ccnaUnit5Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-DSW1# show access-lists SALES-TO-SERVERS\nHQ-DSW1# show ip interface vlan10 | include access list",
+          expectedOutput: "show access-lists ← عدّادات مطابقة لكل قاعدة تتحرك مع الحركة\nshow ip interface vlan10 ← Inbound access list is SALES-TO-SERVERS",
           explanation: {
             ar: "عدادات قواعد وتطبيق واجهة واتجاه فحصين.",
             en: "Rule counters interface/direction application two checks.",
@@ -1238,7 +1247,7 @@ export const ccnaUnit5Part1Lessons: CourseLesson[] = [
       "هجمات داخل LAN وصدها عند منفذ: أمن منفذ بحد MAC وانتهاك، DHCP Snooping بمنافذ موثوقة وجدول ربط، فحص ARP ديناميكي DAI ضد تسميم، حماية BPDU وRoot، وتهيئة محوّلات وصول الشركة بلا قطع شرعي.",
     summaryEn:
       "LAN attacks stopped at port: port security MAC limit/violation, DHCP snooping trusted ports/binding table, dynamic ARP inspection anti-poisoning, BPDU/root guard, configuring company access switches without cutting legitimate users.",
-    duration: "65 دقيقة",
+    duration: "75 دقيقة",
     source:
       "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
     prerequisitesAr: ["دروس VLAN وجذع وSTP وDHCP سابقة."],
@@ -1289,6 +1298,7 @@ export const ccnaUnit5Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-ASW1(config)# ip dhcp snooping\nHQ-ASW1(config)# ip dhcp snooping vlan 10,20,30,40,50\nHQ-ASW1(config)# ip arp inspection vlan 10,20,30,40,50\nHQ-ASW1(config)# interface gigabitEthernet0/24\nHQ-ASW1(config-if)# ip dhcp snooping trust\nHQ-ASW1(config-if)# ip arp inspection trust\nHQ-ASW1(config)# interface gigabitEthernet0/1\nHQ-ASW1(config-if)# switchport mode access\nHQ-ASW1(config-if)# switchport access vlan 10\nHQ-ASW1(config-if)# switchport voice vlan 50\nHQ-ASW1(config-if)# switchport port-security\nHQ-ASW1(config-if)# switchport port-security maximum 2\nHQ-ASW1(config-if)# switchport port-security mac-address sticky\nHQ-ASW1(config-if)# switchport port-security violation restrict\nHQ-ASW1(config-if)# ip dhcp snooping limit rate 15\nHQ-ASW1(config-if)# spanning-tree portfast\nHQ-ASW1(config-if)# spanning-tree bpduguard enable\nHQ-ASW1# show port-security\nHQ-ASW1# show ip dhcp snooping binding",
+          expectedOutput: "show port-security ← Gi0/1 بحد أقصى عنوانين MAC لاصقين\nshow ip dhcp snooping binding ← ربط MAC/IP/منفذ/VLAN للعملاء\nخادم DHCP مارق على منفذ مستخدم ← تُسقَط عروضه",
           explanation: {
             ar: "منفذ مستخدم مصلّب وجذع موثوق وجدول ربط تحقق.",
             en: "Hardened user port trusted trunk binding verification.",
@@ -1367,6 +1377,7 @@ export const ccnaUnit5Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-ASW1# show interfaces status err-disabled\nHQ-ASW1# show port-security interface gigabitEthernet0/1\nHQ-ASW1# show logging | include ERR_DISABLE",
+          expectedOutput: "show interfaces status err-disabled ← المنفذ وسبب إغلاقه\nshow port-security interface Gi0/1 ← آخر عنوان منتهك وعدد الانتهاكات\nالسجل يظهر %ERR_DISABLE بسبب الحماية",
           explanation: {
             ar: "سبب إغلاق حماية قبل إعادة فتح.",
             en: "Protection shutdown cause before reopening.",
@@ -1400,6 +1411,7 @@ export const ccnaUnit5Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "! Prefer DHCP reservation for printer/server so binding exists\n! Or documented ARP ACL exception for static host\nshow ip dhcp snooping binding\nshow ip arp inspection statistics",
+          expectedOutput: "جدول ربط Snooping يحوي الطابعة/الخادم المحجوز لهما\nإحصاءات DAI: حزم ARP مُمرَّرة ومُسقَطة بعدّادات واضحة",
           explanation: {
             ar: "ربط موجود أو استثناء موثق قبل DAI شامل.",
             en: "Existing binding/documented exception before blanket DAI.",

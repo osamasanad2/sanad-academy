@@ -9,7 +9,7 @@ export const vueUnit3Part1Lessons: CourseLesson[] = [
       "منهجية هندسية لتحسين أداء تطبيقات Vue 3 (الإصدار 3.5+) تبدأ بالقياس الدقيق عبر Vue DevTools وChrome Performance قبل أي تعديل، ثم تغطي تقليص تكلفة الحزمة الأولية بالتحميل الكسول (`defineAsyncComponent` وتقسيم المسارات)، وتخفيف عبء التفاعلية العميقة عبر `shallowRef` و`shallowReactive` و`markRaw`، وتجاوز إعادة تصيير الأشجار الفرعية باستخدام `v-once` و`v-memo`، ومبادئ التصيير الافتراضي للقوائم الضخمة (List Virtualization).",
     summaryEn:
       "An engineering methodology for optimizing Vue 3 (3.5+) applications: measuring bottlenecks with Vue DevTools and Chrome Performance before optimizing, trimming initial bundle payloads via route-level code splitting and `defineAsyncComponent`, reducing deep-reactivity overhead with `shallowRef`, `shallowReactive`, and `markRaw`, skipping redundant Virtual DOM work with `v-once` and `v-memo`, and understanding list virtualization for massive datasets.",
-    duration: "55 دقيقة",
+    duration: "115 دقيقة",
     source: "https://vuejs.org/guide/best-practices/performance.html",
     prerequisitesAr: [
       "إتقان نظام التفاعلية في Vue 3 (`ref` و`reactive` و`computed`) وبنية `<script setup lang=\"ts\">`.",
@@ -788,7 +788,7 @@ const visibleRows = computed(() => {
       "فهم معماري عميق لدورة التصيير على الخادم (SSR) وتطبيقات Nuxt مع Vue 3.5+: كيف يولّد الخادم HTML أوليًا ثم يفعّله المتصفح بعملية الإماهة (Hydration)، والتمييز بين الخطافات المشتركة وخطافات المتصفح فقط (`onMounted`)، وتفادي عدم تطابق الإماهة الناتج عن `Date.now()` و`window` والمناطق الزمنية باستخدام `<ClientOnly>` و`useId()`، مع التركيز الصارم على منع تسريب الحالة عبر الطلبات (Cross-Request State Pollution).",
     summaryEn:
       "A deep architectural guide to Vue 3.5+ Server-Side Rendering (SSR) and Nuxt: the server render vs client hydration lifecycle, browser-only hooks (`onMounted`, `import.meta.client`), preventing hydration mismatches from `Date.now()`, `Math.random()`, `window`, and locales using `<ClientOnly>` and `useId()`, and preventing catastrophic cross-request state pollution by creating fresh app, router, and Pinia instances per request.",
-    duration: "60 دقيقة",
+    duration: "110 دقيقة",
     source: "https://vuejs.org/guide/scaling-up/ssr.html",
     prerequisitesAr: [
       "فهم دورة حياة مكوّنات Vue 3 (`setup` و`onMounted` و`onUnmounted`) وإدارة الحالة عبر Pinia.",
@@ -1545,7 +1545,7 @@ onMounted(() => {
       "بناء استراتيجية اختبار موثوقة وسريعة لتطبيقات Vue 3 (3.5+) باستخدام Vitest وVue Test Utils: تركيب المكوّنات بـ `mount`، انتظار التحديثات غير المتزامنة بـ `flushPromises`، كتابة اختبارات تركّز على السلوك المرئي للمستخدم والأدوار الدلالية للوصولية (Accessible Roles) بدل تفاصيل التنفيذ الهشّة، التحقق من الأحداث المنبعثة (`emitted()`), عزل متاجر Pinia بين الاختبارات، ومحاكاة حدود الشبكة (HTTP Boundaries) بنظافة دون تسريب أسرار في بيانات الاختبار.",
     summaryEn:
       "Building a fast, trustworthy testing suite for Vue 3 (3.5+) applications with Vitest and Vue Test Utils: mounting components with `mount`, synchronizing async updates via `flushPromises`, testing user-visible behavior and accessible roles instead of brittle internals, asserting emitted events (`emitted()`), isolating Pinia stores per test, and mocking HTTP boundaries cleanly without leaking secrets or PII into fixtures.",
-    duration: "60 دقيقة",
+    duration: "110 دقيقة",
     source: "https://vuejs.org/guide/scaling-up/testing.html",
     prerequisitesAr: [
       "إتقان كتابة مكوّنات Vue 3 بـ `<script setup lang=\"ts\">` مع `defineProps` و`defineEmits` وPinia.",
@@ -2321,7 +2321,7 @@ describe("CourseEnrollPanel", () => {
       "دليل أمني هندسي غير قابل للتفاوض لتطبيقات Vue 3 الإنتاجية: كيف يحمي التهريب التلقائي (`{{ }}` وربط السمات) من البرمجة عبر المواقع (XSS) ولماذا يشكّل `v-html` واستخدام مترجم القوالب وقت التشغيل خطرًا حرجًا، وتحصين الروابط الديناميكية (`:href`/`:src`) بقائمة بروتوكولات مسموح بها ضد `javascript:`، وضبط سياسة أمان المحتوى (CSP) بدون `'unsafe-inline'` أو `'unsafe-eval'`، وبناء مصادقة آمنة بملفات تعريف ارتباط `HttpOnly` مع حماية CSRF، وتأكيد فرض التفويض على الخادم دائمًا.",
     summaryEn:
       "A non-negotiable security engineering guide for production Vue 3 apps: automatic HTML/attribute escaping vs `v-html` and runtime template-compilation XSS hazards, strict URL scheme allowlisting against `javascript:` and `data:` injection, Content Security Policy (CSP) without `'unsafe-inline'` or `'unsafe-eval'`, `HttpOnly` cookie sessions paired with CSRF protection vs `localStorage` JWT risks, and backend-enforced authorization.",
-    duration: "65 دقيقة",
+    duration: "115 دقيقة",
     source: "https://vuejs.org/guide/best-practices/security.html",
     prerequisitesAr: [
       "إتقان قوالب Vue 3 وربط السمات الديناميكي (`v-bind`) وVue Router 4 واستدعاءات الـ API.",

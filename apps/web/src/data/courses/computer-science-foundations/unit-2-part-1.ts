@@ -11,7 +11,7 @@ export const csFoundationsUnit2Part1Lessons: CourseLesson[] = [
       "تحت نظام التشغيل واللغات آلة: معالج يجلب تعليمة ويفكها وينفذها مليارات المرات، وسجلات وكاش وذاكرة رئيسية وتخزين بهرم سرعات وأحجام، ونموذج فون نيومان وعنق زجاجة الذاكرة، ولماذا برنامجك سريع أو بطيء فعلا، قبل كورس المعمارية المتخصص.",
     summaryEn:
       "Beneath operating system and languages is a machine: a processor fetching, decoding, and executing instructions billions of times, registers, cache, main memory, and storage in a hierarchy of speeds and sizes, the von Neumann model and memory bottleneck, and why your program is truly fast or slow, before the specialized architecture course.",
-    duration: "65 دقيقة",
+    duration: "85 دقيقة",
     source:
       "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/",
     prerequisitesAr: [
@@ -421,7 +421,7 @@ serial part caps parallel gain (Amdahl)`,
       "نظام التشغيل مدير الآلة وحارسها: نواة وعمليات وخيوط وجدولة وذاكرة افتراضية ونظام ملفات وصلاحيات واستدعاءات نظام، ولماذا لا يلمس تطبيقك العتاد مباشرة، وكيف تتعايش عشرات البرامج على معالج واحد، قبل كورس أنظمة التشغيل المتخصص.",
     summaryEn:
       "The operating system is the machine's manager and guard: kernel, processes, threads, scheduling, virtual memory, file systems, permissions, and system calls, why your app never touches hardware directly, and how dozens of programs coexist on one processor, before the specialized operating systems course.",
-    duration: "65 دقيقة",
+    duration: "85 دقيقة",
     source:
       "https://ocw.mit.edu/courses/6-1810-operating-system-engineering-fall-2023/",
     prerequisitesAr: [
@@ -868,7 +868,7 @@ virtual page 2 -> on disk (swap)`,
       "لغة البرمجة طريقة تفكير قبل أن تكون صياغة: أنماط إجرائية وكائنية ووظيفية وتصريحية، وأنظمة أنواع ثابتة وديناميكية، وإدارة ذاكرة، ومعايير اختيار لغة لمشروع ومهنة، ولماذا تعلم مفاهيم يجعلك متعدد لغات، قبل تعمق كل لغة في كورسها.",
     summaryEn:
       "A programming language is a way of thinking before syntax: procedural, object-oriented, functional, and declarative paradigms, static and dynamic type systems, memory management, and criteria for choosing a language for project and career, and why learning concepts makes you multilingual, before deepening each language in its course.",
-    duration: "65 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.python.org/doc/",
     prerequisitesAr: [
       "وحدة أسس ودرس معمارية وأنظمة تشغيل.",

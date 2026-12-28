@@ -9,7 +9,7 @@ export const javaUnit3Part1Lessons: CourseLesson[] = [
       "فهم نموذج التزامن في Java 21 LTS: إنشاء الخيوط عبر Thread وRunnable، وإدارتها بكفاءة باستخدام ExecutorService، وضبط الرؤية والتزامن عبر volatile وsynchronized وReentrantLock، وتجنّب حالات السباق والجمود، واستخدام ConcurrentHashMap وبناء مسارات غير متزامنة باستخدام CompletableFuture.",
     summaryEn:
       "Master the Java 21 LTS concurrency model: creating threads with Thread and Runnable, pooling tasks with ExecutorService, guaranteeing visibility and mutual exclusion with volatile, synchronized, and ReentrantLock, preventing race conditions and deadlocks, using ConcurrentHashMap, and composing asynchronous pipelines with CompletableFuture.",
-    duration: "75 دقيقة",
+    duration: "95 دقيقة",
     source:
       "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/package-summary.html",
     playgroundMode: "readonly",
@@ -675,7 +675,7 @@ public class ConcurrencyOverview {
       "استيعاب القفزة المعمارية في Java 21 LTS عبر الخيوط الافتراضية (Virtual Threads): إنشاؤها بـ Thread.ofVirtual() وExecutors.newVirtualThreadPerTaskExecutor()، وفهم آلية عملها فوق خيوط الحامل (Carrier Threads)، واكتشاف فخاخ التثبيت (Pinning) عند استخدام synchronized حول I/O، واختيار النموذج الأمثل بين أعباء I/O وCPU.",
     summaryEn:
       "Explore Java 21 LTS virtual threads: creating them with Thread.ofVirtual() and Executors.newVirtualThreadPerTaskExecutor(), understanding mounting onto carrier threads, diagnosing carrier pinning with synchronized around blocking I/O, and deciding when virtual threads outperform fixed platform pools.",
-    duration: "65 دقيقة",
+    duration: "95 دقيقة",
     source:
       "https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html",
     playgroundMode: "readonly",
@@ -889,7 +889,7 @@ public class PinningAvoidanceDemo {
         String callWithLock() throws InterruptedException {
             lock.lock();
             try {
-                // ReentrantLock allows JVM to unmount the virtual thread while sleeping
+                // قفل ReentrantLock يتيح لـJVM فصل الخيط الافتراضي أثناء النوم
                 Thread.sleep(Duration.ofMillis(50));
                 return "ok";
             } finally {
@@ -1334,7 +1334,7 @@ public class VirtualThreadsSummary {
       "فهم بنية ذاكرة آلة Java الافتراضية (JVM) في Java 21 LTS: أجيال الـ Heap وإطارات المكدس (Stack Frames) ومنطقة Metaspace، والمقارنة العملية بين G1 GC وZGC، واكتشاف أنماط تسرب الذاكرة الشائعة في المخبأ الساكن والمستمعين، وضبط رايات الحجم الآمنة واتباع سير عمل احترافي للتشخيص والقياس (Profiling).",
     summaryEn:
       "Understand Java 21 LTS JVM memory layout: Heap generations, Stack frames, and Metaspace; compare G1 GC with Generational ZGC; identify memory leak patterns involving static caches and unremoved listeners; configure safe sizing flags; and apply a disciplined profiling workflow.",
-    duration: "70 دقيقة",
+    duration: "90 دقيقة",
     source:
       "https://docs.oracle.com/en/java/javase/21/gctuning/introduction-garbage-collection-tuning.html",
     playgroundMode: "readonly",
@@ -1470,7 +1470,7 @@ import java.util.Map;
 public class BoundedCacheDemo {
     private static final int MAX_ENTRIES = 3;
 
-    // Thread-safe LRU cache capped at MAX_ENTRIES to prevent unbounded heap growth
+    // ذاكرة LRU آمنة للخيوط بسقف MAX_ENTRIES لمنع نمو الكومة بلا حد
     private static final Map<String, String> SAFE_CACHE = Collections.synchronizedMap(
         new LinkedHashMap<>(16, 0.75f, true) {
             @Override
@@ -1484,8 +1484,8 @@ public class BoundedCacheDemo {
         SAFE_CACHE.put("u1", "Sara");
         SAFE_CACHE.put("u2", "Omar");
         SAFE_CACHE.put("u3", "Noor");
-        SAFE_CACHE.get("u1"); // refresh recency
-        SAFE_CACHE.put("u4", "Zaid"); // evicts u2
+        SAFE_CACHE.get("u1"); // تحديث حداثة الاستخدام
+        SAFE_CACHE.put("u4", "Zaid"); // يطرد u2 (الأقدم استخدامًا)
 
         System.out.println("Cache keys = " + SAFE_CACHE.keySet());
     }
@@ -1934,7 +1934,7 @@ public class JvmMemoryOverview {
       "إتقان `java.net.http.HttpClient` في Java 21 LTS: إرسال طلبات متزامنة وغير متزامنة، وضبط مهل الاتصال والطلب صراحةً، والتعامل مع رموز الحالة والرؤوس، والتحقق الصارم من شهادات TLS، وحماية الخدمات من ثغرات SSRF والحمولات غير الموثوقة (Untrusted Payloads).",
     summaryEn:
       "Master Java 21's standard `java.net.http.HttpClient`: building synchronous and asynchronous requests, setting explicit connect and request timeouts, inspecting HTTP status codes and headers, preserving strict TLS verification, and defending against SSRF and untrusted payload attacks.",
-    duration: "60 دقيقة",
+    duration: "90 دقيقة",
     source:
       "https://docs.oracle.com/en/java/javase/21/docs/api/java.net.http/java/net/http/HttpClient.html",
     playgroundMode: "readonly",
@@ -2196,7 +2196,7 @@ Blocked: Host not in allow-list: 127.0.0.1`,
         code: {
           language: "java",
           snippet: `public class ResponseValidationDemo {
-    private static final int MAX_BODY_BYTES = 1024; // 1 KB demo cap
+    private static final int MAX_BODY_BYTES = 1024; // سقف تجريبي 1KB
 
     public static String validateResponse(int statusCode, String contentType, String body) {
         if (statusCode < 200 || statusCode >= 300) {

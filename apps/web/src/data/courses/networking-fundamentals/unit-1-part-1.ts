@@ -11,7 +11,7 @@ export const networkingUnit1Part1Lessons: CourseLesson[] = [
       "مدخل كورس أساسيات الشبكات: أول كورسات مجال الأمن السيبراني والشبكات، وبوابة تعليمية إلى Linux والأمن والسحابة. الشبكة ليست «إنترنت سحريًا» بل سلسلة قرارات بسيطة تتكرر مليارات المرات: تطبيق يسلّم بيانات، نظام تشغيل يغلّفها في حزم (Packets)، مبدّل (Switch) يوجّهها داخل المبنى بعناوين MAC، موجّه (Router) يختار الطريق بين الشبكات بعناوين IP، وخوادم أسماء (DNS) تترجم الاسم الذي كتبته إلى عنوان. نبني هنا الخريطة كاملة: مكونات الشبكة، أنواعها LAN/WAN، الفرق بين عرض النطاق (Bandwidth) وزمن التأخير (Latency)، ولماذا تُقسَّم البيانات حزمًا أصلًا.",
     summaryEn:
       "The entry to Networking Fundamentals: the first course in the cybersecurity and networking domain, and a learning gateway to Linux, security, and cloud. A network is not magic internet but a chain of simple decisions repeated billions of times: an application hands over data, the OS wraps it in packets, a switch forwards it inside the building by MAC addresses, a router chooses the path between networks by IP addresses, and DNS translates the name you typed into an address. Here we build the whole map: network components, LAN/WAN types, bandwidth versus latency, and why data is packetized at all.",
-    duration: "70 دقيقة",
+    duration: "100 دقيقة",
     source: "https://www.rfc-editor.org/rfc/rfc1122",
     prerequisitesAr: [
       "أول كورسات مجال الأمن السيبراني والشبكات؛ نفترض استخدامًا يوميًا للحاسوب والإنترنت ولا خبرة شبكات إطلاقًا.",
@@ -449,7 +449,7 @@ export const networkingUnit1Part1Lessons: CourseLesson[] = [
       "الطبقات هي أداة التفكير المركزية في الشبكات كلها: نموذج OSI بسبع طبقات مرجع تعليمي وتشخيصي، ونموذج TCP/IP بأربع طبقات هو ما يعمل فعلًا على الإنترنت. كل طبقة تقدّم خدمة لما فوقها وتثق بما تحتها، وكل طبقة تضيف ترويستها (Header) حول بيانات ما فوقها في عملية التغليف (Encapsulation): بيانات التطبيق داخل مقطع TCP داخل حزمة IP داخل إطار Ethernet داخل إشارة على السلك. بهذا الفصل يستطيع Wi-Fi أن يحل محل الكابل دون أن يدري المتصفح، ويستطيع المهندس أن يعزل أي عطل في طبقة واحدة بدل تخمين الشبكة كلها.",
     summaryEn:
       "Layers are the central thinking tool of all networking: the seven-layer OSI model is the teaching and diagnostic reference, and the four-layer TCP/IP model is what actually runs the internet. Each layer serves the one above and trusts the one below, wrapping the upper layer's data in its own header—encapsulation: application data inside a TCP segment inside an IP packet inside an Ethernet frame inside a signal on the wire. This separation lets Wi-Fi replace cable without the browser noticing, and lets an engineer isolate any fault to one layer instead of guessing at the whole network.",
-    duration: "70 دقيقة",
+    duration: "95 دقيقة",
     source: "https://www.rfc-editor.org/rfc/rfc1122",
     prerequisitesAr: [
       "الدرس السابق: رحلة الحزمة وأدوار المبدّل والموجّه والبوابة.",
@@ -884,7 +884,7 @@ export const networkingUnit1Part1Lessons: CourseLesson[] = [
       "داخل الشبكة المحلية لا توجد موجّهات ولا قرارات طريق؛ يوجد تسليم مباشر بعناوين MAC الفيزيائية عبر مبدّلات تتعلم مواضع الأجهزة من حركة المرور نفسها. Ethernet هو لغة هذا العالم: إطارات بعناوين مصدر ووجهة من 48 بت، وبث عام (Broadcast) يسمعه الجميع، وجدول MAC في المبدّل يربط كل عنوان بمنفذ. وبين عالم IP وعالم MAC يقف ARP: بروتوكول بسيط يسأل بالبث «من يملك هذا العنوان؟» فيرد صاحب العنوان بعنوانه الفيزيائي. بساطة ARP وثقته العمياء هي أيضًا ثغرة انتحال كلاسيكية يجب أن يعرفها كل مهندس أمن.",
     summaryEn:
       "Inside the LAN there are no routers or path decisions; there is direct delivery by physical MAC addresses through switches that learn device locations from the traffic itself. Ethernet is this world's language: frames with 48-bit source and destination addresses, broadcast everyone hears, and a switch MAC table binding each address to a port. Between the IP world and the MAC world stands ARP: a simple protocol broadcasting 'who owns this address?' and the owner replies with its physical address. ARP's simplicity and blind trust are also a classic spoofing hole every security engineer must know.",
-    duration: "70 دقيقة",
+    duration: "95 دقيقة",
     source: "https://www.rfc-editor.org/rfc/rfc826",
     prerequisitesAr: [
       "الدرس السابق: طبقات OSI والتغليف وحدود طبقة ربط البيانات.",
@@ -1343,7 +1343,7 @@ export const networkingUnit1Part1Lessons: CourseLesson[] = [
       "عنوان IPv4 ليس أربعة أرقام عشوائية بل 32 بت مقسمة قسمين: جزء شبكة يحدد الحي، وجزء مضيف يحدد البيت داخله، والقناع (Subnet Mask) هو الحد الفاصل بينهما. من يفهم هذا التقسيم يفهم لماذا جهازان على شبكتين مختلفتين يحتاجان موجّهًا، ولماذا عناوين 192.168 و10 و172.16 خاصة لا تسافر على الإنترنت، ولماذا عنوان الشبكة وعنوان البث محجوزان لا يُمنحان لجهاز. هذا الدرس يبني حساب الثنائي بيدك مرة واحدة بإتقان، لأن درس التقسيم الفرعي التالي كله تطبيق له.",
     summaryEn:
       "An IPv4 address is not four random numbers but 32 bits split in two: a network part naming the neighborhood and a host part naming the house inside it, with the subnet mask as the dividing line. Whoever understands this split understands why devices on different networks need a router, why 192.168, 10, and 172.16 addresses are private and never travel the internet, and why the network and broadcast addresses are reserved, never given to a device. This lesson builds binary arithmetic by hand once, properly, because the next subnetting lesson is entirely its application.",
-    duration: "70 دقيقة",
+    duration: "90 دقيقة",
     source: "https://www.rfc-editor.org/rfc/rfc1918",
     prerequisitesAr: [
       "الدرس السابق: MAC وARP والتسليم المحلي داخل LAN.",

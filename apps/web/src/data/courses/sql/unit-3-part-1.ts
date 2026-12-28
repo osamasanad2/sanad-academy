@@ -10,7 +10,7 @@ export const sqlUnit3Part1Lessons: CourseLesson[] = [
       "وحدة التصميم والتشغيل تبدأ بتعريف البيانات: CREATE TABLE بأنواع مناسبة وقيود NOT NULL وUNIQUE وCHECK وDEFAULT ومفاتيح أساسية وخارجية بسلوك حذف وتحديث مدروس، وALTER TABLE لتطور المخطط، وترحيلات آمنة. القاعدة الذهبية: اجعل الحالات الخاطئة مستحيلة التمثيل في المخطط نفسه.",
     summaryEn:
       "The design and operations unit starts with defining data: CREATE TABLE with suitable types and NOT NULL, UNIQUE, CHECK, and DEFAULT constraints, primary and foreign keys with deliberate delete and update behavior, ALTER TABLE for schema evolution, and safe migrations. Golden rule: make invalid states impossible to represent in the schema itself.",
-    duration: "65 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.sqlite.org/lang_createtable.html",
     prerequisitesAr: [
       "وحدتا الاستعلام كاملتان؛ الآن نبني ما نستعلم عنه.",
@@ -446,7 +446,7 @@ export const sqlUnit3Part1Lessons: CourseLesson[] = [
       "كتابة البيانات بمسؤولية: INSERT مفرد ومتعدد ومن استعلام، وUPDATE وDELETE بشروط محروسة ومعاينة قبل التنفيذ، وUPSERT عند التعارض، وRETURNING لمعرفة ما تغير فعلًا. قواعد أمان صارمة: لا تعديل بلا WHERE مدروس، ولا حذف بلا معاينة ونسخة، ومعاملة تحمي العمليات المركبة.",
     summaryEn:
       "Writing data responsibly: single, multi-row, and from-query INSERT, guarded UPDATE and DELETE with preview before execution, UPSERT on conflict, and RETURNING to know what actually changed. Strict safety rules: no update without a considered WHERE, no delete without preview and backup, and transactions protecting compound operations.",
-    duration: "65 دقيقة",
+    duration: "80 دقيقة",
     source: "https://www.sqlite.org/lang_insert.html",
     prerequisitesAr: [
       "الدرس السابق: قيود ومفاتيح تحمي الكتابة.",
@@ -902,7 +902,7 @@ export const sqlUnit3Part1Lessons: CourseLesson[] = [
       "لمحة تطبيع عملية: 1NF قيم ذرية بلا قوائم في خلية، و2NF لا اعتماد جزئي على مفتاح مركب، و3NF لا اعتماد متعدٍ عبر عمود غير مفتاح. نحوّل جدول طلبات فوضويًا مكررًا إلى مخطط متجرنا السليم، ونعرف متى نكسر التطبيع قصدًا للأداء بوعي بكلفته.",
     summaryEn:
       "A practical normalization tour: 1NF atomic values with no lists in a cell, 2NF no partial dependency on a composite key, 3NF no transitive dependency through a non-key column. We transform a messy duplicated orders table into our sound store schema, and know when to deliberately denormalize for performance aware of its cost.",
-    duration: "65 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.postgresql.org/docs/current/ddl.html",
     prerequisitesAr: [
       "الدروس السابقة: مفاتيح وقيود وعلاقات.",

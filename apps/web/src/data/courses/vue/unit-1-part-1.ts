@@ -11,7 +11,7 @@ export const vueUnit1Part1Lessons: CourseLesson[] = [
       "إعداد مشروع Vue 3 حديث مع Vite وTypeScript ونقطة الدخول `createApp`، وتشريح بنية المكوّن الواحد (`<script setup lang=\"ts\">` و`<template>` و`<style scoped>`)، ودور وحدات الماكرو الخاصة بالمُصرّف (Compiler Macros)، وكيف يحسّن مُصرّف Vue 3 شجرة DOM الافتراضية باستخدام Patch Flags وStatic Hoisting، مع قاعدة أمنية صارمة ضد استخدام `v-html` مع مدخلات غير موثوقة.",
     summaryEn:
       "Bootstrapping a modern Vue 3 + Vite + TypeScript application via `createApp`, dissecting Single-File Components (`<script setup lang=\"ts\">`, `<template>`, `<style scoped>`), understanding zero-runtime compiler macros, exploring how Vue 3's compiler accelerates the Virtual DOM with patch flags and static hoisting, and enforcing XSS protection by never passing unsanitized user input to `v-html`.",
-    duration: "50 دقيقة",
+    duration: "105 دقيقة",
     source: "https://vuejs.org/guide/scaling-up/sfc.html",
     prerequisitesAr: [
       "إلمام جيد بـ HTML الدلالي وCSS الحديثة ومفاهيم DOM الأساسية.",
@@ -762,7 +762,7 @@ function handleStart(): void {
       "فهم آلية التفاعلية في Vue 3 القائمة على JavaScript `Proxy` وتتبع التبعيات (`track` و`trigger`)، والفرق الجوهري بين `ref()` و`reactive()`، وقاعدة `.value` في الشيفرة مقابل فك التغليف التلقائي في القالب، ومزالق إعادة الإسناد والتفكيك في `reactive()`، واستخدام `toRefs()` و`shallowRef()` و`readonly()` لبناء حدود حالة دفاعية وآمنة.",
     summaryEn:
       "Understanding Vue 3's ES `Proxy`-based reactivity engine (`track` and `trigger`), comparing `ref()` and `reactive()`, mastering `.value` in scripts vs automatic unwrapping in templates, avoiding reassignment and destructuring pitfalls with `reactive()`, and using `toRefs()`, `shallowRef()`, and `readonly()` for performance and defensive state boundaries.",
-    duration: "55 دقيقة",
+    duration: "105 دقيقة",
     source: "https://vuejs.org/guide/essentials/reactivity-fundamentals.html",
     prerequisitesAr: [
       "إتمام درس بنية المكوّن الواحد (`SFC`) و`<script setup lang=\"ts\">`.",
@@ -1467,7 +1467,7 @@ function awardXp(points: number): void {
       "إتقان صياغة قوالب Vue 3: التضمين النصي `{{ }}`، ربط السمات `v-bind` (`:`) والاختصار المتطابق للاسم في Vue 3.4+، الاستماع للأحداث `v-on` (`@`) ومعدِّلات الأحداث، التصيير الشرطي (`v-if` مقابل `v-show`)، تصيير القوائم `v-for` بأهمية `:key` الفريد والمستقر، والربط ثنائي الاتجاه `v-model` ومعدِّلاته مع ماكرو `defineModel()`، إضافةً إلى أمان القوالب ضد XSS وحقن روابط `javascript:`.",
     summaryEn:
       "Mastering Vue 3 template syntax: mustache interpolation `{{ }}`, `v-bind` (`:`) and Vue 3.4+ same-name shorthand, `v-on` (`@`) with event/key modifiers, conditional rendering (`v-if` vs `v-show`), list rendering with `v-for` and stable unique `:key`, two-way binding with `v-model` modifiers and `defineModel()`, plus XSS defense and validating dynamic `:href` URLs against `javascript:` injection.",
-    duration: "55 دقيقة",
+    duration: "105 دقيقة",
     source: "https://vuejs.org/guide/essentials/template-syntax.html",
     prerequisitesAr: [
       "فهم `<script setup lang=\"ts\">` و`ref()` و`reactive()` من الدرسين السابقين.",
@@ -2261,7 +2261,7 @@ function addBookmark(): void {
       "بناء حالة مشتقّة عالية الكفاءة باستخدام `computed()` ومقارنة التخزين المؤقت حسب التبعيات (Dependency Caching) مع الدوال العادية، وقاعدة إبقاء `computed` نقية وخالية من الآثار الجانبية، واستخدام `watch()` مع المصادر المتنوعة وخيارات `immediate` و`deep` و`once` و`flush`، وكذلك `watchEffect()` للتتبّع التلقائي وإلغاء الطلبات المتأخرة باستخدام `onWatcherCleanup()` في Vue 3.5 مع `AbortController` لمنع حالات السباق (Race Conditions).",
     summaryEn:
       "Deriving efficient reactive state with `computed()` and comparing dependency-based caching against plain methods, keeping computed getters pure and side-effect-free, configuring `watch()` sources and options (`immediate`, `deep`, `once`, `flush`), and using `watchEffect()` with Vue 3.5's `onWatcherCleanup()` and `AbortController` to cancel stale async fetches and prevent race conditions.",
-    duration: "55 دقيقة",
+    duration: "105 دقيقة",
     source: "https://vuejs.org/guide/essentials/computed.html",
     prerequisitesAr: [
       "إتقان `ref()` و`reactive()` ونظام التفاعلية في Vue 3.",

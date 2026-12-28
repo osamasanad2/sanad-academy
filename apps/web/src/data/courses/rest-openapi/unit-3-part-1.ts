@@ -10,7 +10,7 @@ export const restOpenapiUnit3Part1Lessons: CourseLesson[] = [
       "مقارنة عملية بين أنماط المصادقة الأربعة التي ستواجهها في أي واجهة إنتاجية: جلسات الخادم مع ملفات تعريف الارتباط (`Sessions`/`Cookies`) وحماية `CSRF`، ومفاتيح `API Keys` للخدمات والمطوّرين، ورموز `JWT` بوصفها رموز وصول (`Access Tokens`) قصيرة العمر مع رموز تحديث (`Refresh Tokens`) دوّارة وكشف إعادة الاستخدام، وبروتوكول `OAuth 2.0` بتدفقاته الحديثة — `Authorization Code` مع `PKCE` للواجهات والجوّال و`Client Credentials` للخدمات — ونطاقات الصلاحية (`Scopes`)، وصولًا إلى قاعدة اختيار واضحة بحسب نوع العميل بدل تقليد ما هو رائج.",
     summaryEn:
       "A practical comparison of the four authentication patterns you will meet in any production API: server sessions with cookies and CSRF protection, API keys for services and developers, JWTs as short-lived access tokens with rotating refresh tokens and reuse detection, and OAuth 2.0 with its modern flows—Authorization Code with PKCE for web and mobile, Client Credentials for services—plus scopes, ending in a clear selection rule by client type instead of copying whatever is fashionable.",
-    duration: "65 دقيقة",
+    duration: "135 دقيقة",
     source: "https://www.rfc-editor.org/rfc/rfc9700.html",
     prerequisitesAr: [
       "إتمام الوحدتين الأولى والثانية من دورة `REST/OpenAPI`: تصميم الموارد ورموز الحالة ونموذج الأخطاء وتوثيق العقد بـ`OpenAPI 3.1`.",
@@ -765,7 +765,7 @@ console.log("stored record has no plaintext key:",
       "تصميم تحديد معدل (`Rate Limiting`) وحصص (`Quotas`) يحمي الواجهة من الإساءة والانهيار دون معاقبة الاستخدام المشروع: خوارزميات دلو الرموز (`Token Bucket`) والدلو المسرّب (`Leaky Bucket`) والنافذة المنزلقة (`Sliding Window`) ومتى تختار كلًا منها، والرد القياسي `429 Too Many Requests` مع `Retry-After` وترويسات `RateLimit`، والعدالة بين مفاتيح `API` وعناوين `IP` والمستخدمين، والتمييز بين هجوم حقيقي ودفعة مشروعة (`Burst`) كإطلاق منتج أو مزامنة ليلية، مع حدود متدرجة بحسب العملية والخطة وتكلفة الطلب لا عدده فقط.",
     summaryEn:
       "Designing rate limiting and quotas that protect the API from abuse and collapse without punishing legitimate use: token bucket, leaky bucket, and sliding-window algorithms and when to choose each, the standard 429 Too Many Requests response with Retry-After and RateLimit headers, fairness across API keys, IP addresses, and users, and distinguishing a real attack from a legitimate burst such as a product launch or nightly sync, with tiered limits by operation, plan, and request cost—not count alone.",
-    duration: "60 دقيقة",
+    duration: "130 دقيقة",
     source: "https://www.rfc-editor.org/rfc/rfc9110.html",
     prerequisitesAr: [
       "إتمام الوحدتين الأولى والثانية من دورة `REST/OpenAPI` ودرس المصادقة السابق؛ فالحدود تُربط غالبًا بمفتاح أو مستخدم مصادق عليه.",
@@ -1507,7 +1507,7 @@ console.log("after one finishes:", gate.enter());
       "استخدام تخزين `HTTP` المؤقت (`RFC 9111`) لتسريع الواجهة وخفض كلفة الخادم دون تقديم بيانات قديمة أو خاصة للشخص الخطأ: ترويسة `Cache-Control` بتوجيهاتها (`max-age` و`private` و`public` و`no-store` و`no-cache` و`stale-while-revalidate`)، والطلبات الشرطية بـ`ETag`/`If-None-Match` و`Last-Modified`/`If-Modified-Since` ورد `304 Not Modified`، والفرق بين ذاكرات المتصفح الخاصة والذاكرات المشتركة (`CDN`/بوابة `API`)، وصدق الإبطال (`Invalidation`) وحدوده، وتصميم مفاتيح ذاكرة تشمل ما يغيّر الرد فعلًا كاللغة والصلاحيات والإصدار.",
     summaryEn:
       "Using HTTP caching (RFC 9111) to speed up the API and cut server cost without serving stale or private data to the wrong person: the Cache-Control header and its directives (max-age, private, public, no-store, no-cache, stale-while-revalidate), conditional requests with ETag/If-None-Match and Last-Modified/If-Modified-Since and the 304 Not Modified response, the difference between private browser caches and shared caches (CDN/API gateway), honest invalidation and its limits, and cache keys covering what actually changes the response—language, permissions, and version.",
-    duration: "60 دقيقة",
+    duration: "130 دقيقة",
     source: "https://www.rfc-editor.org/rfc/rfc9111.html",
     prerequisitesAr: [
       "إتمام الوحدتين الأولى والثانية من دورة `REST/OpenAPI`: الموارد والتمثيلات (`Representations`) والتفاوض على المحتوى ونموذج الأخطاء.",
@@ -2232,7 +2232,7 @@ console.log(storeResponse("public, max-age=300", "/courses", "..."));
       "جعل إعادة المحاولة آمنة في شبكة غير موثوقة: الفرق بين مناهج آمنة وعديمة الأثر الجانبي المكرر (`Safe`/`Idempotent Methods`) وعمليات إنشاء تحتاج مفتاح عدم تكرار (`Idempotency-Key`) بتصميم تخزينه وبصمة طلبه ومدة الاحتفاظ به وردوده عند التعارض، ووهم «مرة واحدة بالضبط» (`Exactly-Once`) ولماذا الهدف العملي «على الأقل مرة مع إزالة تكرار»، ثم الخطافات (`Webhooks`) بوصفها واجهة عكسية: توقيع `HMAC` والتحقق منه بزمن ثابت، وحماية إعادة التشغيل (`Replay`) بالطابع الزمني، وإعادة تسليم بتراجع أسي وطابور رسائل ميتة (`Dead-Letter`)، وترتيب أحداث لا يُفترض أبدًا بل يُصمم حوله.",
     summaryEn:
       "Making retries safe on an unreliable network: the difference between safe and idempotent methods and create operations needing an Idempotency-Key—designing its storage, request fingerprint, retention, and conflict responses—the exactly-once illusion and why the practical goal is at-least-once with deduplication, then webhooks as a reverse API: HMAC signing and constant-time verification, replay protection via timestamps, redelivery with exponential backoff and a dead-letter queue, and event ordering that is never assumed but designed around.",
-    duration: "65 دقيقة",
+    duration: "135 دقيقة",
     source: "https://www.rfc-editor.org/rfc/rfc9110.html",
     prerequisitesAr: [
       "إتمام الوحدتين الأولى والثانية من دورة `REST/OpenAPI` ودرسَي المصادقة وتحديد المعدل؛ فإعادة المحاولة المنضبطة تفترضهما.",

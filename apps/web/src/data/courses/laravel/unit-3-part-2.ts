@@ -11,7 +11,7 @@ export const laravelUnit3Part2Lessons: CourseLesson[] = [
       "أمان تطبيق ويب طبقات متكاملة لا خاصية واحدة: `CSRF` بنماذج موقّعة رمز، و`XSS` بتهريب عرض وتطهير محتوى غني، وحقن `SQL` بمعاملات مهيأة، وإسناد جماعي بقائمة بيضاء، ورفع ملفات متحقق، وتشفير بيانات حساسة بمفتاح تطبيق، وترويسات أمان و`HTTPS`، وتبعيات محدثة وفحص ثغرات. نبني هنا مراجعة أمان منصة كاملة بقائمة فحص قابلة تنفيذ واختبارات أمان آلية لأهم ثغرات.",
     summaryEn:
       "Web application security is integrated layers, not one feature: CSRF with token-signed forms, XSS via output escaping and rich-content sanitization, SQL injection via prepared parameters, mass assignment via whitelists, validated uploads, sensitive-data encryption with the app key, security headers and HTTPS, and updated dependencies with vulnerability scanning. Here we build a complete platform security review with an executable checklist and automated security tests for the top holes.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://laravel.com/docs/11.x/security",
     prerequisitesAr: [
       "أمان ويب كورس `PHP` وسياسات وصلاحيات وحدة ثانية.",
@@ -470,7 +470,7 @@ export const laravelUnit3Part2Lessons: CourseLesson[] = [
       "نشر `Laravel` إنتاجيًا عملية مؤتمتة قابلة تكرار وتراجع: خادم `Nginx` و`PHP-FPM` أو منصة مدارة (`Forge`/`Vapor`/حاويات)، وخط `CI` يختبر ويفحص ويدقق، ونشر بلا توقف بهجرات آمنة وكاش مبني وعمال يعاد تشغيلهم، ومراقبة أخطاء وأداء وطوابير وتنبيهات، ونسخ احتياطي مختبر استعادة. نبني هنا خط نشر منصة كامل من دفع إلى إنتاج مراقب، بقائمة إطلاق وتراجع مجرب.",
     summaryEn:
       "Production Laravel deployment is an automated, repeatable, rollback-ready process: Nginx and PHP-FPM server or a managed platform (Forge/Vapor/containers), a CI pipeline testing, checking, and auditing, zero-downtime deployment with safe migrations, built caches, and restarted workers, error/performance/queue monitoring with alerts, and tested-restore backups. Here we build a complete platform deployment pipeline from push to monitored production, with a launch checklist and rehearsed rollback.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://laravel.com/docs/11.x/deployment",
     prerequisitesAr: [
       "اختبار وأداء وأمان دروس وحدة الإنتاج السابقة.",

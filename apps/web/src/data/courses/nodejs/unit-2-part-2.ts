@@ -9,7 +9,7 @@ export const nodejsUnit2Part2Lessons: CourseLesson[] = [
       "تصميم طبقة تخزين مؤقت وتحديد معدل إنتاجية في Node.js 22 باستخدام `Redis`: تطبيق نمط `Cache-Aside` مع إبطال صريح عند الكتابة، تصميم أسماء مفاتيح مُهيكلة مع مدة صلاحية (`TTL`) إلزامية وعزل صارم لبيانات المستخدمين لمنع تسربها، كبح تدافع الطلبات (`Cache Stampede`) عبر دمج الطلبات المتزامنة (`Single-Flight`) والـJitter والأقفال الموزعة، وتنفيذ محدد معدل ذري بـ`Lua` يدعم النافذة الثابتة والمتحركة ويعيد ترويسات `Retry-After` القياسية.",
     summaryEn:
       "Architecting production caching and rate-limiting layers in Node.js 22 with Redis: implementing the cache-aside pattern with explicit write invalidation, designing namespaced keys with mandatory TTLs and strict per-user isolation, mitigating cache stampedes with single-flight coalescing, jittered TTLs, and distributed locks, and building atomic Lua-scripted fixed-window and sliding-window rate limiters with standard `Retry-After` headers.",
-    duration: "55 دقيقة",
+    duration: "125 دقيقة",
     source: "https://redis.io/docs/latest/develop/clients/nodejs/",
     prerequisitesAr: [
       "فهم دورة طلبات HTTP في Node.js 22 وتصميم نقاط نهاية REST مع أكواد الحالة (`200` و`429` و`503`).",
@@ -919,7 +919,7 @@ for (let attempt = 1; attempt <= 4; attempt += 1) {
       "فصل الأعمال البطيئة وغير الموثوقة (إرسال البريد، توليد ملفات PDF، واستدعاء Webhooks) عن دورة طلب HTTP في Node.js 22 عبر طوابير المهام الخلفية: الرد الفوري بـ`202 Accepted`، تصميم سياسات إعادة المحاولة بالتراجع الأسي والتشتيت العشوائي (`Exponential Backoff + Jitter`)، عزل الرسائل المسمومة في طابور الرسائل الميتة (`Dead-Letter Queue`)، ضمان عدم تكرار الآثار الجانبية بمفاتيح التكافؤ (`Idempotency Keys`)، وتنفيذ إغلاق رشيق للعمال (`Graceful Worker Shutdown`).",
     summaryEn:
       "Decoupling slow and failure-prone work (email delivery, PDF generation, outbound webhooks) from HTTP request lifecycles in Node.js 22 with background job queues: responding immediately with `202 Accepted`, engineering exponential backoff with full jitter retries, isolating poison pills into Dead-Letter Queues (DLQ), preventing duplicate side effects under at-least-once delivery via idempotency keys, and implementing graceful worker shutdown on `SIGTERM`/`SIGINT`.",
-    duration: "55 دقيقة",
+    duration: "120 دقيقة",
     source: "https://nodejs.org/docs/latest-v22.x/api/process.html#signal-events",
     prerequisitesAr: [
       "فهم المعالجة غير المتزامنة في Node.js 22 و`AbortSignal` و`Promise`.",
@@ -1739,7 +1739,7 @@ console.log("Dead-Letter Queue count:", dlq.length, dlq);`,
       "تطبيق الدفاع المتعمق (`Defense-in-Depth`) لتحصين خوادم Node.js 22 الإنتاجية: إعداد قوائم سماح صارمة لـ`CORS` ومنع عكس `Origin` العشوائي مع `credentials: true`، التصدي لهجمات تزوير الطلب من جانب الخادم (`SSRF`) بالتحقق من عناوين URL وحظر نطاقات IP الخاصة والداخلية وبيانات السحابة (`169.254.169.254`) و`DNS Rebinding`، سد ثغرات تلويث النموذج الأولي (`Prototype Pollution`) باستخدام `Object.create(null)` ومفاتيح القائمة البيضاء و`Object.hasOwn()`، وتفعيل ترويسات الأمان القياسية مثل `HSTS` و`CSP` و`X-Content-Type-Options`.",
     summaryEn:
       "Hardening production Node.js 22 backends with defense-in-depth: enforcing strict `CORS` origin allowlists instead of wildcard reflection with `credentials: true`, stopping Server-Side Request Forgery (`SSRF`) via URL validation, DNS resolution checks blocking private/loopback/metadata IP ranges, and redirect controls, eliminating Prototype Pollution using `Object.create(null)`, allowlisted keys, and `Object.hasOwn()`, and shipping hardened HTTP security headers (`HSTS`, `CSP`, `X-Content-Type-Options`, `Referrer-Policy`).",
-    duration: "60 دقيقة",
+    duration: "115 دقيقة",
     source: "https://cheatsheetseries.owasp.org/cheatsheets/Nodejs_Security_Cheat_Sheet.html",
     prerequisitesAr: [
       "فهم دورة طلب واستجابة HTTP في `node:http` والترويسات والكعكات (`Cookies`) والمصادقة.",

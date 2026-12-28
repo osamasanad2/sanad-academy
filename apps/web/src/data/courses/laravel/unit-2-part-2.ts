@@ -10,7 +10,7 @@ export const laravelUnit2Part2Lessons: CourseLesson[] = [
       "الكاش في `Laravel` واجهة موحدة لمخازن (`file`/`database`/`Redis`) بأنماط تذكّر وإبطال ووسوم وأقفال ذرية، يسرّع قراءات متكررة بثمن تعقيد إبطال يجب تصميمه. تحديد المعدل (`Rate Limiting`) يحمي دخولًا و`API` وعمليات حساسة بحدود مرنة. نبني هنا كاش قائمة مدونة بإبطال عند النشر، وكاش استعلامات ثقيلة، وأقفال منع سباق، ومحددات معدل مخصصة، وقواعد ذهبية: قِس قبل الكاش وأبطل بوعي.",
     summaryEn:
       "Cache in Laravel is a unified interface to stores (file/database/Redis) with remember, invalidation, tags, and atomic locks, speeding repeated reads at the price of invalidation complexity that must be designed. Rate limiting protects login, API, and sensitive operations with flexible limits. Here we build blog list caching invalidated on publish, heavy-query caching, race-preventing locks, custom rate limiters, and golden rules: measure before caching, invalidate consciously.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://laravel.com/docs/11.x/cache",
     prerequisitesAr: [
       "طوابير وأحداث الدرس السابق لإبطال كاش عند نشر.",
@@ -473,7 +473,7 @@ export const laravelUnit2Part2Lessons: CourseLesson[] = [
       "نظام ملفات `Laravel` أقراص (`Disks`) موحدة: محلي عام وخاص و`S3` سحابي بواجهة واحدة، ورفع ملفات بتحقق صارم وتسمية آمنة، وروابط مؤقتة موقّعة لملفات خاصة، ومعالجة صور بمهمات خلفية. نبني هنا صور غلاف مقالات ومرفقات خاصة: تحقق نوع وحجم، وتخزين خارج جذر ويب للخاص، وروابط مؤقتة، وحذف ملفات عند حذف نموذج، وحماية من رفع ملف تنفيذي متنكر.",
     summaryEn:
       "Laravel's filesystem is unified disks: local public and private and cloud S3 behind one interface, file uploads with strict validation and safe naming, temporary signed URLs for private files, and image processing in background jobs. Here we build post cover images and private attachments: type and size validation, private storage outside the web root, temporary URLs, file cleanup on model deletion, and protection against disguised executable uploads.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://laravel.com/docs/11.x/filesystem",
     prerequisitesAr: [
       "تحقق نماذج وملفات من درس التحقق.",

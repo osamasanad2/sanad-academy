@@ -10,7 +10,7 @@ export const sqlUnit3Part2Lessons: CourseLesson[] = [
       "لماذا استعلام سريع وآخر بطيء على البيانات نفسها؟ الفهرس بنية بحث مرتبة تحوّل مسح الجدول الكامل إلى بحث موجه، بكلفة كتابة ومساحة. نقرأ خطط EXPLAIN QUERY PLAN، ونصمم فهارس لأعمدة التصفية والربط والفرز، ونتجنب أنماطًا تقتل الفهرس كدالة على عمود وLIKE ببادئة مفتوحة.",
     summaryEn:
       "Why is one query fast and another slow on the same data? An index is a sorted search structure turning full table scans into directed searches, at write and space cost. We read EXPLAIN QUERY PLAN output, design indexes for filter, join, and sort columns, and avoid index-killing patterns like functions on columns and leading-wildcard LIKE.",
-    duration: "65 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.sqlite.org/queryplanner.html",
     prerequisitesAr: [
       "كل دروس الاستعلام والتصميم السابقة.",
@@ -472,7 +472,7 @@ export const sqlUnit3Part2Lessons: CourseLesson[] = [
       "المعاملة وحدة عمل ذرية: إنشاء طلب وبنوده وخصم مخزون ينجح كله أو يتراجع كله. خصائص ACID الأربع، ومستويات عزل توازن صحة وتزامنًا، وأقفال وجمود يكتشف ويعالج بإعادة محاولة. هذا ما يجعل قاعدة البيانات موثوقة بمال حقيقي لا مجرد مخزن صفوف.",
     summaryEn:
       "A transaction is an atomic unit of work: creating an order, its items, and stock deduction succeeds wholly or rolls back wholly. The four ACID properties, isolation levels balancing correctness and concurrency, and locks and deadlocks detected and handled by retry. This is what makes a database trustworthy with real money, not just a row store.",
-    duration: "65 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.sqlite.org/lang_transaction.html",
     prerequisitesAr: [
       "الدروس السابقة: كتابة محروسة وحذف مرتب بمعاملة تمهيدية.",

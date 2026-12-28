@@ -11,7 +11,7 @@ export const htmlUnit2Part2: HtmlLesson[] = [
       ar: "لماذا لا يتوقف المتصفح عند أخطاء HTML كما تفعل لغات البرمجة؟ فهم خوارزمية إصلاح الأخطاء (`Error Recovery`) في HTML5، وفحص شجرة DOM الحية في `DevTools`، والتحقق الآلي بمدقق `W3C Nu HTML Checker`.",
       en: "Why browsers don't crash on malformed HTML like compilers do: HTML5 tree-construction error recovery, inspecting live DOM vs. raw source in `DevTools`, and automated validation with the `W3C Nu HTML Checker`.",
     },
-    duration: "26 دقيقة",
+    duration: "70 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Debugging_HTML",
     prerequisites: {
@@ -55,6 +55,7 @@ export const htmlUnit2Part2: HtmlLesson[] = [
           ],
         },
         code: '<!-- مثال به 3 أخطاء صامتة -->\n<p>تعلّم <strong>HTML\n<p>الفقرة الثانية</p>\n<a href="/courses>تصفح المقررات</a>\n\n<!-- النسخة المصحّحة -->\n<p>تعلّم <strong>HTML</strong></p>\n<p>الفقرة الثانية</p>\n<a href="/courses">تصفح المقررات</a>',
+        expectedOutput: "المتصفح يُصلح الأخطاء صامتًا ويعرض:\nتعلّم HTML\nالفقرة الثانية\nتصفح المقررات (رابط)\n(والنسخة المصحّحة تعرض النص نفسه ببنية سليمة)",
         codeExplanation: {
           ar: "في النسخة الخاطئة، يُغلق المتصفح `<p>` الأولى تلقائيًا عند رؤية `<p>` الثانية لكنه قد يكرر وسم `<strong>` مفتوحًا في الفقرة التالية (`Adoption Agency Algorithm`)، كما يبتلع الرابط غير المغلق النص التالي.",
           en: "In the broken markup, the parser auto-closes the first `<p>` when seeing the second, re-opens unclosed `<strong>` via the Adoption Agency Algorithm, and swallows markup into the unclosed `href` quote.",
@@ -324,7 +325,7 @@ export const htmlUnit2Part2: HtmlLesson[] = [
       ar: "تعميق التوثيق العلمي والأكاديمي في HTML: عزو الاقتباسات بـ`<cite>` و`<blockquote>`، نطاق `<address>` الدلالي، تعريف المصطلحات بـ`<dfn>`، القيم المقروءة آليًا بـ`<data>`، والتحكم الصريح بالاتجاه بـ`<bdo>`.",
       en: "Academic and scholarly markup in HTML: attributing quotes with `<cite>` and `<blockquote>`, scoping `<address>`, defining terms with `<dfn>`, machine-readable values with `<data>`, and explicit direction overrides with `<bdo>`.",
     },
-    duration: "26 دقيقة",
+    duration: "65 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Advanced_text_features",
     prerequisites: {
@@ -366,6 +367,7 @@ export const htmlUnit2Part2: HtmlLesson[] = [
           ],
         },
         code: '<figure>\n  <blockquote cite="https://www.w3.org/WAI/">\n    <p>قوة الويب تكمن في شموليته؛ إتاحة الوصول للجميع بغض النظر عن الإعاقة جانب جوهري فيه.</p>\n  </blockquote>\n  <figcaption>— Tim Berners-Lee، <cite>مبادرة إتاحة الويب W3C WAI</cite></figcaption>\n</figure>',
+        expectedOutput: "اقتباس: قوة الويب تكمن في شموليته؛ إتاحة الوصول للجميع...\n— Tim Berners-Lee، مبادرة إتاحة الويب W3C WAI",
       },
       {
         title: {
@@ -389,6 +391,7 @@ export const htmlUnit2Part2: HtmlLesson[] = [
           ],
         },
         code: '<p>يُعرَّف <dfn id="def-dom">نموذج كائن المستند (DOM)</dfn> بأنه شجرة عقد تمثل صفحة HTML في الذاكرة.</p>\n\n<pre dir="ltr"><code>function greet(name) {\n  return `Hello, ${name}`;\n}</code></pre>\n\n<p>رقم المقرر: <data value="CS-101">مقدمة في علوم الحاسوب</data></p>\n\n<address>\n  تواصل مع فريق المنهج: <a href="mailto:curriculum@sanad.academy">curriculum@sanad.academy</a>\n</address>',
+        expectedOutput: "يُعرَّف نموذج كائن المستند (DOM) بأنه شجرة عقد...\nfunction greet(name) { return `Hello, ${name}`; } (كما هو، LTR)\nرقم المقرر: مقدمة في علوم الحاسوب\nتواصل مع فريق المنهج: curriculum@sanad.academy",
       },
     ],
     pitfalls: [
@@ -569,7 +572,7 @@ export const htmlUnit2Part2: HtmlLesson[] = [
       ar: "إتقان الوسائط الأصلية في HTML5 دون إضافات خارجية: `<video>` و`<audio>`، الفرق بين الحاوية والترميز (`Container` vs. `Codec`)، سياسات التشغيل التلقائي (`autoplay` + `muted`)، التحميل (`preload` و`poster`)، والترجمة الإلزامية للإتاحة عبر `<track>` وصيغة `WebVTT`.",
       en: "Master native HTML5 multimedia: `<video>` and `<audio>`, containers vs. codecs, browser autoplay policies (`autoplay` + `muted`), `preload` and `poster` tuning, and WCAG-required captions via `<track>` and `WebVTT`.",
     },
-    duration: "32 دقيقة",
+    duration: "70 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_video_and_audio",
     prerequisites: {
@@ -617,6 +620,7 @@ export const htmlUnit2Part2: HtmlLesson[] = [
           ],
         },
         code: '<video controls width="800" height="450" poster="/media/lesson-poster.webp" preload="metadata" playsinline>\n  <source src="/media/dom-lecture.webm" type="video/webm">\n  <source src="/media/dom-lecture.mp4" type="video/mp4">\n  <track src="/media/dom-lecture.ar.vtt" kind="captions" srclang="ar" label="العربية" default>\n  <track src="/media/dom-lecture.en.vtt" kind="subtitles" srclang="en" label="English">\n  <p>متصفحك لا يدعم تشغيل الفيديو. يمكنك <a href="/media/dom-lecture.mp4">تحميل المحاضرة بصيغة MP4</a>.</p>\n</video>',
+        expectedOutput: "مشغّل فيديو 800×450 بصورة ملصق وأزرار تحكم\nترجمة عربية افتراضية وإنجليزية اختيارية\nمتصفح بلا دعم ← رابط تحميل المحاضرة MP4",
         codeExplanation: {
           ar: 'تُظهر `poster` صورة غلاف قبل التشغيل، وتمنع `preload="metadata"` استهلاك باقة المستخدم قبل أن يضغط تشغيل (تُحمّل المدة والأبعاد فقط)، وتحجز `width`/`height` المساحة لمنع `CLS`.',
           en: '`poster` displays a preview frame, `preload="metadata"` avoids wasting bandwidth before playback starts, and `width`/`height` prevent `CLS`.',

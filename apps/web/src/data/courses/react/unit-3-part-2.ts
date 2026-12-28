@@ -11,7 +11,7 @@ export const reactUnit3Part2: CourseLesson[] = [
       "فهم دقيق لماذا يعيد React تصيير المكوّنات، قياس الاختناقات الفعلية عبر React DevTools Profiler قبل أي تحسين، تفضيل التركيب المعماري (إنزال الحالة وتمرير `children`) قبل `React.memo` و`useMemo` و`useCallback`، معرفة متى تفيد أدوات الحفظ المؤقت ومتى تكون عبئًا إضافيًا، إبقاء الواجهة متجاوبة بالتصيير المتزامن (`useTransition` و`useDeferredValue`)، نظرة عملية على React Compiler والحفظ التلقائي، وتقسيم الحزمة عبر `React.lazy` و`Suspense`.",
     summaryEn:
       "Understand exactly why React re-renders components, measure real bottlenecks with React DevTools Profiler before optimizing, favor composition (pushing state down and passing `children`) before `React.memo`/`useMemo`/`useCallback`, weigh memoization benefits against overhead, keep UIs responsive with concurrent rendering (`useTransition` and `useDeferredValue`), explore how React Compiler automates memoization through purity, and split bundles with `React.lazy` and `Suspense`.",
-    duration: "65 دقيقة",
+    duration: "110 دقيقة",
     source: "https://react.dev/reference/react/useMemo",
     prerequisitesAr: [
       "إتقان `useState` و`useEffect` وتدفّق البيانات من الأب إلى الابن في React 19.",
@@ -98,7 +98,7 @@ function ScrollSurface({ children }: { children: ReactNode }) {
 }
 
 function HeavyAnalyticsTree() {
-  // Expensive chart or table with thousands of nodes
+  // رسم أو جدول مكلف بآلاف العقد
   return <section>Heavy Analytics Content</section>;
 }
 
@@ -109,6 +109,7 @@ export function DashboardPage() {
     </ScrollSurface>
   );
 }`,
+          expectedOutput: "الموضع / Scroll: 0px أعلى منطقة التمرير\nالتمرير ← يتحدث الرقم، وHeavy Analytics Content لا يُعاد عرضه",
           explanation: {
             ar: "عندما تتغيّر `scrollY` داخل `ScrollSurface`، لا يُعاد استدعاء `DashboardPage`، لذا يظل مرجع عنصر `<HeavyAnalyticsTree />` كما هو ويتخطّى React إعادة عرضه تلقائيًا.",
             en: "When `scrollY` updates inside `ScrollSurface`, `DashboardPage` does not re-run. The `<HeavyAnalyticsTree />` element reference stays identical, so React skips re-rendering it automatically.",
@@ -225,7 +226,7 @@ export function ResponsiveCatalog({ items }: { items: Item[] }) {
   const [tab, setTab] = useState<"all" | "featured">("all");
   const [isPending, startTransition] = useTransition();
 
-  // Keep input snappy; heavy filtering reads the deferred query
+  // إبقاء الحقل سريعًا؛ والتصفية الثقيلة تقرأ البحث المؤجل
   const deferredQuery = useDeferredValue(query);
 
   const visibleItems = useMemo(() => {
@@ -255,6 +256,7 @@ export function ResponsiveCatalog({ items }: { items: Item[] }) {
     </div>
   );
 }`,
+          expectedOutput: "الكل: <عدد المطابق> ← كتابة في البحث تُصفّي دون تجميد الحقل\nنقر المميزة ← جاري التحديث... ثم المميزة: <عدد>",
           explanation: {
             ar: "`setQuery` يعمل فورًا كـتحديث عاجل، بينما تقرأ عملية التصفية الثقيلة `deferredQuery` كي لا يتجمّد حقل النص. أما تبديل التبويب فمغلّف بـ`startTransition` مع عرض حالة `isPending`.",
             en: "`setQuery` runs immediately as an urgent update, while the heavy filter consumes `deferredQuery` so typing stays fluid. Tab switching is wrapped in `startTransition` with an `isPending` indicator.",
@@ -280,7 +282,7 @@ export function ResponsiveCatalog({ items }: { items: Item[] }) {
           language: "TSX",
           snippet: `import { lazy, Suspense, useState } from "react";
 
-// Declared at module scope so its identity stays stable across renders
+// معلن في نطاق الوحدة لتبقى هويته ثابتة عبر العروض
 const MarkdownEditor = lazy(() => import("./MarkdownEditor"));
 
 export function LessonComposer() {
@@ -300,6 +302,7 @@ export function LessonComposer() {
     </div>
   );
 }`,
+          expectedOutput: "ابتداءً: [فتح المحرّر / Open editor] فقط\nالنقر ← جاري تحميل المحرّر... ثم المحرّر نفسه",
           explanation: {
             ar: "لا يُحمَّل ملف `MarkdownEditor` من الشبكة إلا بعد أن ينقر المستخدم لفتحه، ويعرض `<Suspense>` حالة انتظار واضحة أثناء التنزيل.",
             en: "`MarkdownEditor` is fetched only after the user opens it, and `<Suspense>` shows an accessible fallback while the chunk downloads.",
@@ -654,7 +657,7 @@ export function CourseFilterWorkbench() {
     summaryEn: [
       "Write user-centric tests with React Testing Library (`getByRole`, `getByLabelText`, `userEvent`, avoiding implementation details), test async UI with `findBy*` and `waitFor`, apply a practical React accessibility checklist (semantic HTML, focus restoration, keyboard navigation, `aria-live`), and enforce React security essentials: automatic XSS escaping vs. `dangerouslySetInnerHTML` + `DOMPurify`, blocking `javascript:` URLs, avoiding untrusted prop spreading, and never shipping secrets in client bundles / `NEXT_PUBLIC_*`.",
     ].join(" "),
-    duration: "65 دقيقة",
+    duration: "95 دقيقة",
     source: "https://react.dev/reference/react-dom/components/common",
     prerequisitesAr: [
       "بناء النماذج والأحداث والحالات غير المتزامنة في React 19.",
@@ -791,6 +794,7 @@ test("submits email and announces confirmation", async () => {
   const status = await screen.findByRole("status");
   expect(status).toHaveTextContent(/subscribed|تم الاشتراك/i);
 });`,
+          expectedOutput: "$ vitest run\n✓ submits email and announces confirmation\n(onSubscribe استُدعي بـ student@sanad.academy وظهر تأكيد الاشتراك)",
           explanation: {
             ar: 'لا توجد أي إشارة إلى `useState` أو أسماء الأصناف؛ الاختبار يستخدم `getByLabelText` و`getByRole` و`userEvent` ثم ينتظر ظهور `role="status"` عبر `findByRole`.',
             en: "Zero references to `useState` or CSS classes: the test locates controls by label/role, drives them with `userEvent`, and awaits the live status region with `findByRole`.",
@@ -855,6 +859,7 @@ export function AccessibleModalDemo() {
     </>
   );
 }`,
+          expectedOutput: "[فتح التفاصيل / Open details] ← حوار «تفاصيل الدرس» والتركيز على [إغلاق]\nEscape أو إغلاق ← يختفي الحوار ويعود التركيز لزر الفتح",
           explanation: {
             ar: "تُدعم النافذة بدور `dialog` وعنوان مرتبط عبر `aria-labelledby` وإغلاق بمفتاح `Escape` واستعادة التركيز إلى زر الفتح عند الإغلاق.",
             en: 'The dialog exposes `role="dialog"` and `aria-labelledby`, closes on `Escape`, moves focus inside on open, and restores focus to the trigger on close.',
@@ -930,6 +935,7 @@ export function SafeUserCard({
     </article>
   );
 }`,
+          expectedOutput: "اسم المستخدم عنوانًا، ونبذة HTML مطهّرة (وسوم آمنة فقط)\nرابط https ← زيارة الموقع / Visit site\nرابط javascript: ← لا يظهر أي رابط",
           explanation: {
             ar: "يُطهَّر HTML بـ`DOMPurify` مع قائمة وسوم ضيقة، ويُفحَص الرابط عبر `new URL()` لحظر `javascript:` أو `data:` قبل تمريره إلى `href`، وتُمرَّر كل خاصية صراحةً بدل `{...props}`.",
             en: "HTML is sanitized with a strict `DOMPurify` allowlist, URLs are validated with `new URL()` to block `javascript:`/`data:` schemes, and every prop is passed explicitly instead of spreading untrusted objects.",

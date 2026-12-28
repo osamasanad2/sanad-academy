@@ -11,7 +11,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
       "وعد `Tauri 2` الكبير مشروع واحد لخمس منصات، والجوال اختباره الحقيقي: غلاف أصلي يستدعي نواتك كمكتبة، واجهة متجاوبة لمناطق آمنة ولمس، صلاحيات نظام جوال ومراجعة متاجر، وبناء بأدوات `Xcode` و`Android Studio`. نهيئ `Android` و`iOS`، ونكيّف الواجهة والأوامر والإضافات لقيود الجوال، ونفهم ما ينتقل كما هو وما يجب إعادة تصميمه بصدق بدل وعد «يعمل في كل مكان» الساذج.",
     summaryEn:
       "Tauri 2's big promise is one project for five platforms, and mobile is its real test: a native shell invoking your core as a library, a responsive UI for safe areas and touch, mobile OS permissions and store review, and building with Xcode and Android Studio tooling. We initialize Android and iOS, adapt UI, commands, and plugins to mobile constraints, and understand what transfers as-is and what must honestly be redesigned instead of a naive 'works everywhere' promise.",
-    duration: "75 دقيقة",
+    duration: "95 دقيقة",
     source: "https://v2.tauri.app/start/prerequisites/#mobile",
     prerequisitesAr: [
       "تطبيق سطح مكتب يعمل ومغلّف؛ وفصل `lib.rs` عن `main.rs` من درس الإعداد يثمر هنا.",
@@ -106,6 +106,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
           language: "css",
           snippet:
             "/* Respect notch / system bars on mobile */\n.app-shell {\n  padding-top: env(safe-area-inset-top);\n  padding-bottom: env(safe-area-inset-bottom);\n  padding-left: env(safe-area-inset-left);\n  padding-right: env(safe-area-inset-right);\n}\n.touch-target { min-height: 48px; min-width: 48px; }",
+          expectedOutput: "واجهة الجوال لا تختفي تحت النتوء أو أشرطة النظام\nوكل هدف لمس لا يقل عن 48×48px",
           explanation: {
             ar: "مناطق آمنة وأهداف لمس سخية؛ واجهة جوال مصممة لإصبع ونتوء لا لفأرة.",
             en: "Safe areas and generous touch targets; a mobile UI designed for finger and notch, not mouse.",
@@ -210,6 +211,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
           language: "bash",
           snippet:
             "# Store readiness checklist (from day one, not after build):\n# - Developer accounts (Apple / Google) + fees + lead time\n# - Privacy policy: data collected, purpose, destination — honest\n# - Permission justifications: camera/location/notifications why\n# - Metadata, screenshots per device class, support contact\n# - Rejection plan: respond, revise, resubmit without panic",
+          expectedOutput: "قائمة جاهزية موثقة: حسابات متاجر وسياسة خصوصية\nوتبرير كل صلاحية ولقطات لكل فئة جهاز وخطة رفض",
           explanation: {
             ar: "جاهزية متجر من اليوم الأول: حسابات وخصوصية وتبريرات وخطة رفض هادئة.",
             en: "Store readiness from day one: accounts, privacy, justifications, and a calm rejection plan.",
@@ -483,7 +485,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
       "صغر `Tauri` وسرعته وعدان معماريان يجب إثباتهما في تطبيقك لا ترديدهما. نقيس حجم مثبّت وزمن إقلاع وذاكرة بمنهج قابل للتكرار، ونضبط ملف إصدار `Rust` (`LTO` وتجريد رموز ومستوى تحسين)، ونخفف واجهة وأصولًا منتفخة، ونعالج عنق زجاجة مقاسًا لا متخيلًا. أداء يُقاس ويُوثق قبل/بعد هو ما يميز منتجًا محترفًا عن عرض شرائح.",
     summaryEn:
       "Tauri's smallness and speed are architectural promises to prove in your app, not repeat. We measure installer size, startup time, and memory with a repeatable method, tune the Rust release profile (LTO, symbol stripping, optimization level), slim a bloated UI and assets, and treat a measured bottleneck, not an imagined one. Performance measured and documented before/after is what distinguishes a professional product from a slide deck.",
-    duration: "65 دقيقة",
+    duration: "95 دقيقة",
     source: "https://v2.tauri.app/concept/size/",
     prerequisitesAr: [
       "مثبّت يعمل من دروس التغليف؛ واستعداد لقياس قبل أي تحسين.",
@@ -541,6 +543,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
           language: "bash",
           snippet:
             "# Measurement protocol (document environment + version):\n# - Installer size per platform (MB, exact file)\n# - Startup: icon click -> usable UI, 5 runs, median, mid device\n# - Memory: after startup + after typical workflow (task manager)\n# - Record in repo: docs/perf.md with date + version + method",
+          expectedOutput: "docs/perf.md فيه: حجم المثبّت لكل منصة،\nوسيط بدء التشغيل من 5 محاولات، والذاكرة قبل/بعد سير عمل نموذجي",
           explanation: {
             ar: "بروتوكول قياس مكتوب بوسيط وبيئة؛ أرقام هندسة تقارن لا تسويق يُردد.",
             en: "A written measurement protocol with median and environment; engineering numbers compared, not marketing repeated.",
@@ -577,6 +580,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
           language: "toml",
           snippet:
             '# src-tauri/Cargo.toml\n[profile.release]\nlto = true            # link-time optimization across crates\ncodegen-units = 1     # better optimization, slower build\nstrip = true          # remove symbols from binary\nopt-level = "s"       # optimize for size (measure vs "3" for speed)\n# panic = "abort"     # smaller, but changes crash behavior — decide consciously',
+          expectedOutput: "$ pnpm tauri build\nثنائي أصغر (LTO + strip + opt-level=s) مقابل بناء أبطأ\n(تُقاس النتيجة في docs/perf.md قبل اعتمادها)",
           explanation: {
             ar: "رافعات حجم موثقة الكلفة؛ تقاس في تطبيقك وتوازن بزمن بناء وتصحيح.",
             en: "Size levers with documented cost; measured in your app and balanced against build and debug time.",
@@ -681,6 +685,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
           language: "bash",
           snippet:
             "# Analyze before deleting:\npnpm build            # inspect dist asset sizes\n# Largest assets first: libraries? images? fonts? dead code?\n# Treat one item -> rebuild installer -> measure size + startup\n# Document before/after in docs/perf.md",
+          expectedOutput: "$ pnpm build\nتظهر أحجام أصول dist؛ أكبر بند يُعالج أولًا\nثم يُعاد بناء المثبّت ويُقاس الحجم والبدء قبل/بعد",
           explanation: {
             ar: "تحليل حزمة وعلاج بند وقياس أثر؛ تخفيف هندسي لا حذف عشوائي.",
             en: "Bundle analysis, one-item treatment, effect measurement; engineering slimming, not random deletion.",
@@ -954,7 +959,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
       "تطبيق سطح مكتب بلا اختبارات ينهار عند مستخدمين بطرق لم ترها على جهازك. نبني هرم اختبار عمليًا: وحدات منطق `Rust` نقية بـ`cargo test`، واجهة بمحاكاة `IPC` عبر `mockIPC`، اختبارات تكامل أوامر وصلاحيات رفض، وتصحيح منهجي بسجلات وأدوات مطور وتقارير أعطال. جودة تُبنى باختبارات تعمل في `CI` قبل كل إصدار، لا بأمل أن يعمل عند الغرباء كما عمل عندك.",
     summaryEn:
       "A desktop app without tests crashes for users in ways you never saw on your machine. We build a practical test pyramid: pure Rust logic units with cargo test, UI with IPC mocking via mockIPC, command integration and permission-denial tests, and methodical debugging with logs, devtools, and crash reports. Quality is built by tests running in CI before every release, not by hoping it works for strangers as it worked for you.",
-    duration: "70 دقيقة",
+    duration: "95 دقيقة",
     source: "https://v2.tauri.app/develop/tests/",
     prerequisitesAr: [
       "تطبيق كامل بأوامر وصلاحيات وتخزين؛ ومنطق قابل للفصل عن إطار `Tauri` للاختبار.",
@@ -1049,6 +1054,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
           language: "typescript",
           snippet:
             'import { mockIPC } from "@tauri-apps/api/mocks";\n\n// Success scenario\nmockIPC((cmd) => {\n  if (cmd === "list_notes") return [{ id: 1, title: "Ideas", body: "..." }];\n  throw new Error(`unexpected command ${cmd}`);\n});\n\n// Error scenario (separate test): typed core error\nmockIPC((cmd) => {\n  if (cmd === "create_note") {\n    throw { kind: "InvalidInput", message: "title is required" };\n  }\n});',
+          expectedOutput: "invoke('list_notes') في الاختبار ← [{ id: 1, title: \"Ideas\", body: \"...\" }]\ninvoke('create_note') ← خطأ { kind: \"InvalidInput\", message: \"title is required\" }",
           explanation: {
             ar: "محاكاة عقد بأنواع وأخطاء حقيقية؛ واجهة تختبر نجاحًا وفشلًا ورفضًا بصدق.",
             en: "Contract mocking with real types and errors; UI testing success, failure, and denial honestly.",
@@ -1486,6 +1492,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "# Product: Sanad Focus — Pomodoro + task notes for developers\nUser: solo developers losing focus context between sessions\nValue: timer + notes survive restart; tray + notification, offline-first\nV1 scope: sessions, notes, settings, signed installers Win/macOS/Linux\nNOT in v1: accounts, cloud sync, mobile, team features\nAcceptance: stranger installs, completes session, data survives upgrade",
+          expectedOutput: "تعريف منتج من صفحة: Sanad Focus لمطورين منفردين\nنطاق V1 وحدوده (لا حسابات/مزامنة/جوال) ومعيار قبول قابل للفحص",
           explanation: {
             ar: "منتج ومستخدم وقيمة وحدود ومعايير قبول في صفحة؛ نطاق يُشحن لا أمنيات تتضخم.",
             en: "Product, user, value, boundaries, and acceptance criteria on one page; shippable scope, not bloating wishes.",
@@ -1522,6 +1529,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
           language: "bash",
           snippet:
             "# Evidence bundle for capstone review:\n# - README: product, user, scope, install, architecture decisions\n# - docs/attack-surface.md + docs/perf.md (measured, method)\n# - CI: tests + matrix release draft, all green\n# - Signed installers tested on clean machine (upgrade + data)\n# - Demo: stranger flow from download to core value in minutes",
+          expectedOutput: "حزمة أدلة: README وdocs/attack-surface.md وdocs/perf.md\nوCI أخضر ومثبّتات موقّعة مختبرة على جهاز نظيف",
           explanation: {
             ar: "حزمة أدلة كاملة لمراجعة ختامية؛ ادعاءات مثبتة بفحص لا انطباعات عرض.",
             en: "A complete evidence bundle for final review; claims proven by inspection, not presentation impressions.",
@@ -1696,6 +1704,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Completion path:\n- Unit gates: 60%+ in each unit's quizzes (platform-enforced)\n- Capstone rubric: 100 points, evidence per item, professional level\n- Certificate: Tauri course completion on Sanad Academy\n- Portfolio: shipped product + docs + measurements + CI history",
+          expectedOutput: "إتمام كل وحدة ≥60% + مشروع ختامي بسلّم 100 نقطة\n← شهادة إتمام Tauri وملف أعمال بمنتج مشحون وقياسات وCI",
           explanation: {
             ar: "بوابات وسلّم التقييم وشهادة وملف أعمال؛ إتمام مثبت بمنتج مشحون لا بحضور دروس.",
             en: "Gates, rubric, certificate, and portfolio; completion proven by a shipped product, not lesson attendance.",

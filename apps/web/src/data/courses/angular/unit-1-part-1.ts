@@ -11,7 +11,7 @@ export const angularUnit1Part1: CourseLesson[] = [
       "إعدادات TypeScript الصارمة في مشاريع Angular 19، والفرق العملي بين `interface` و`type`، والاتحادات المميَّزة (Discriminated Unions) لتمثيل حالات الواجهة مع التحقّق الشامل (`never`)، والأنواع العامة (Generics)، ودور المزخرفات (Decorators)، ومعدِّلات الوصول (`private` / `protected` / `readonly` مقابل `#private`) وتأثيرها على القوالب، وتفعيل `strictTemplates` لكشف أخطاء القوالب وقت الترجمة.",
     summaryEn:
       "Strict TypeScript compiler flags in Angular 19, `interface` vs `type` in practice, discriminated unions for UI state modeling with `never` exhaustiveness checks, generics for reusable services, decorators metadata, access modifiers (`private` / `protected` / `readonly` vs `#private`) and template visibility, and `strictTemplates` for compile-time template type checking.",
-    duration: "55 دقيقة",
+    duration: "90 دقيقة",
     source: "https://angular.dev/tools/cli/template-typecheck",
     prerequisitesAr: [
       "معرفة أساسيات JavaScript الحديثة (ES2022+): الأصناف (`class`)، الدوال السهمية، التفكيك، والوحدات (`import`/`export`).",
@@ -67,6 +67,7 @@ export const angularUnit1Part1: CourseLesson[] = [
     "strictTemplates": true
   }
 }`,
+          expectedOutput: "$ ng build\n(ينجح البناء؛ وأي خطأ نوع في القالب يوقف البناء قبل التشغيل بفضل strictTemplates)",
           explanation: {
             ar: "تفعيل `noImplicitOverride` يجبرك على كتابة `override` عند إعادة تعريف دوال من صنف أب، بينما يفحص `strictTemplates` كل تعبير داخل القالب HTML.",
             en: "`noImplicitOverride` requires the `override` keyword when overriding superclass methods, while `strictTemplates` type-checks every expression inside your HTML templates.",
@@ -96,7 +97,7 @@ export const angularUnit1Part1: CourseLesson[] = [
   lessonsCount: number;
 }
 
-// Discriminated union eliminates impossible states like loading + error together
+// الاتحاد المميَّز يلغي الحالات المستحيلة مثل تحميل وخطأ معًا
 export type LoadState<T> =
   | { status: "idle" }
   | { status: "loading" }
@@ -114,12 +115,13 @@ export function describeState(state: LoadState<Course[]>): string {
     case "error":
       return state.message;
     default: {
-      // Exhaustiveness check: compile error if a new status is added later
+      // فحص الشمول: خطأ ترجمة إن أُضيفت حالة جديدة لاحقًا
       const exhaustive: never = state;
       return exhaustive;
     }
   }
 }`,
+          expectedOutput: "describeState({status:'idle'}) → \"Ready to load\"\ndescribeState({status:'loading'}) → \"Loading courses...\"\ndescribeState({status:'success',data:[...3 دورات]}) → \"Loaded 3 courses\"",
           explanation: {
             ar: "إسناد `state` إلى النوع `never` في فرع `default` يضمن أن المترجم سينبّهك فورًا إذا أضفت حالة جديدة إلى `LoadState` ونسيت معالجتها.",
             en: "Assigning `state` to `never` in the `default` branch makes the compiler fail immediately if a new variant is added to `LoadState` without handling it.",
@@ -191,7 +193,7 @@ export function describeState(state: LoadState<Course[]>): string {
         },
         code: {
           language: "ts",
-          snippet: `// Generic helper constrained to objects with a string id
+          snippet: `// مساعد عام مقيد بكائنات ذات معرّف نصي
 export function findById<T extends { id: string }>(
   items: readonly T[],
   targetId: string,
@@ -199,14 +201,15 @@ export function findById<T extends { id: string }>(
   return items.find((item) => item.id === targetId);
 }
 
-// Generic API envelope matching a backend contract
+// مغلّف API عام يطابق عقد الخادم
 export interface ApiResponse<TData> {
   data: TData;
   requestId: string;
 }
 
 const courses: Course[] = [{ id: "ng-1", title: "Angular Basics", lessonsCount: 3 }];
-const found = findById(courses, "ng-1"); // Inferred type: Course | undefined`,
+const found = findById(courses, "ng-1"); // النوع المستنتج: Course | undefined`,
+          expectedOutput: "found → { id: \"ng-1\", title: \"Angular Basics\", lessonsCount: 3 }\nfindById(courses, \"missing\") → undefined",
           explanation: {
             ar: "القيد `T extends { id: string }` يضمن أن الدالة تقبل أي نوع يمتلك `id` نصيًا، مع الاحتفاظ بالنوع الكامل `Course` في القيمة المعادة.",
             en: "The constraint `T extends { id: string }` ensures the helper accepts any entity with a string `id` while preserving the full `Course` return type.",
@@ -254,11 +257,11 @@ import { Title } from "@angular/platform-browser";
   \`,
 })
 export class CourseBannerComponent {
-  // private readonly: dependency used only inside TS logic
+  // خاص للقراءة فقط: تبعية تُستخدم داخل منطق TypeScript فقط
   private readonly titleService = inject(Title);
   private dismissed = false;
 
-  // protected readonly: accessible in template, hidden from external TS callers
+  // محمي للقراءة فقط: متاح في القالب ومخفي عن مستدعين خارجيين
   protected readonly heading = "Angular 19 Track";
 
   protected markSeen(): void {
@@ -266,6 +269,7 @@ export class CourseBannerComponent {
     this.titleService.setTitle(this.dismissed ? "Seen" : this.heading);
   }
 }`,
+          expectedOutput: "[يظهر] Angular 19 Track [Dismiss]\nالنقر ← يصبح عنوان تبويب المتصفح: Seen",
           explanation: {
             ar: "تظهر `heading` و`markSeen()` في القالب لأنهما `protected`، بينما تبقى `titleService` و`dismissed` محميتَين كـ `private` لأن القالب لا يحتاج إليهما.",
             en: "`heading` and `markSeen()` are `protected` so the template can bind to them without exposing them publicly, while `titleService` and `dismissed` remain `private`.",
@@ -552,7 +556,7 @@ export class TsEssentialsDemoComponent {
       "كيف أصبحت المكوّنات المستقلة (Standalone Components) هي الافتراضي في Angular 19 دون الحاجة لكتابة `standalone: true`، وتشريح مزخرف `@Component` (`selector`, `template`, `styles`, `imports`, `changeDetection`)، ودورة حياة المكوّن الحديثة (`ngOnInit`, `ngOnDestroy`, `afterNextRender`, `DestroyRef`)، واستراتيجيات تغليف الأنماط (`Emulated`, `ShadowDom`, `None`).",
     summaryEn:
       "How standalone components became the default in Angular 19 without needing explicit `standalone: true`, anatomy of `@Component` metadata (`selector`, `template`, `styles`, `imports`, `changeDetection`), modern lifecycle hooks and utilities (`ngOnInit`, `ngOnDestroy`, `afterNextRender`, `DestroyRef`), and view encapsulation strategies (`Emulated`, `ShadowDom`, `None`).",
-    duration: "55 دقيقة",
+    duration: "70 دقيقة",
     source: "https://angular.dev/guide/components",
     prerequisitesAr: [
       "الدرس السابق: أساسيات TypeScript الصارمة والمزخرفات في Angular.",
@@ -598,9 +602,9 @@ export class TsEssentialsDemoComponent {
 import { UpperCasePipe } from "@angular/common";
 
 @Component({
-  // Prefix avoids colliding with native HTML or third-party elements
+  // البادئة تمنع التصادم مع عناصر HTML الأصلية أو الخارجية
   selector: "app-welcome-card",
-  // Standalone by default in Angular 19 — no standalone: true needed
+  // مستقل افتراضيًا في Angular 19 — لا حاجة إلى standalone: true
   imports: [UpperCasePipe],
   template: \`
     <article class="card">
@@ -620,6 +624,7 @@ import { UpperCasePipe } from "@angular/common";
 export class WelcomeCardComponent {
   protected readonly badge = "sanad academy";
 }`,
+          expectedOutput: "[يظهر] SANAD ACADEMY\nWelcome to Angular 19 standalone architecture.\n(داخل بطاقة بحد رمادي وزوايا 12px)",
           explanation: {
             ar: "تُدرَج `UpperCasePipe` مباشرة في `imports` لاستخدامها في القالب، وتُضبط `changeDetection` على `OnPush` لتقليل عمليات الفحص غير الضرورية.",
             en: "`UpperCasePipe` is listed directly in `imports` for use in the template, and `OnPush` change detection reduces unnecessary re-checks.",
@@ -680,7 +685,7 @@ export class LiveClockComponent implements OnInit {
   protected elapsedSeconds = 0;
 
   constructor() {
-    // SSR-safe: runs only in the browser after the view renders
+    // آمن للتصيير الخادمي: يعمل في المتصفح فقط بعد عرض الواجهة
     afterNextRender(() => {
       const width = this.clockEl()?.nativeElement.getBoundingClientRect().width;
       void width;
@@ -692,10 +697,11 @@ export class LiveClockComponent implements OnInit {
       this.elapsedSeconds += 1;
     }, 1000);
 
-    // Co-located cleanup replaces boilerplate ngOnDestroy methods
+    // التنظيف المجاور يستبدل دوال ngOnDestroy النمطية
     this.destroyRef.onDestroy(() => clearInterval(timerId));
   }
 }`,
+          expectedOutput: "[يظهر] 0s ← 1s ← 2s ... كل ثانية\nإزالة المكوّن ← يتوقف العدّاد فورًا",
           explanation: {
             ar: "`afterNextRender` يحمي التطبيق من أخطاء SSR عند لمس DOM، بينما يُنظّف `DestroyRef.onDestroy()` المؤقّت تلقائيًا فور إزالة المكوّن.",
             en: "`afterNextRender` prevents SSR crashes when reading DOM measurements, and `DestroyRef.onDestroy()` clears the interval cleanly when the component is destroyed.",
@@ -1103,7 +1109,7 @@ export class ComponentAnatomyDemo {
       "إتقان لغة قوالب Angular 19: الاستيفاء `{{ }}`، والربط بالخصائص `[prop]` والأحداث `(event)` والأصناف `[class.x]` والأنماط `[style.y]` والسمات `[attr.x]`، وبنية التحكم بالتدفق المدمجة (`@if`/`@else`، `@for` مع `track` الإلزامية و`@empty`، و`@switch`)، بالإضافة إلى التعقيم التلقائي ضد XSS والتحذير الأمني الصارم حول `bypassSecurityTrustHtml`.",
     summaryEn:
       "Mastering Angular 19 template syntax: interpolation `{{ }}`, property `[prop]`, event `(event)`, class `[class.x]`, style `[style.y]`, and attribute `[attr.x]` bindings, built-in control flow (`@if`/`@else`, `@for` with mandatory `track` and `@empty`, `@switch`), plus automatic XSS sanitization and security warnings around `bypassSecurityTrustHtml`.",
-    duration: "60 دقيقة",
+    duration: "85 دقيقة",
     source: "https://angular.dev/guide/templates/control-flow",
     prerequisitesAr: [
       "الدرس السابق: مكوّنات Angular 19 المستقلة ومزخرف `@Component`.",
@@ -1267,6 +1273,7 @@ export class ComponentAnatomyDemo {
     </ul>
   }
 </section>`,
+          expectedOutput: "أثناء التحميل ← Loading courses...\nعند خطأ ← رسالة الخطأ بتنبيه role=alert\nعند النجاح ← قائمة مرقّمة بالدورات وشارة المستوى\nقائمة فارغة ← No courses match your filter.",
           explanation: {
             ar: "يضيّق `@if (errorMessage(); as error)` نوع `error` تلقائيًا، ويضمن `track course.id` ثبات عناصر القائمة، ويعالج `@empty` حالة المصفوفة الفارغة دون شرط إضافي.",
             en: "`@if (errorMessage(); as error)` narrows `error` automatically, `track course.id` preserves DOM identity on list updates, and `@empty` handles empty arrays cleanly.",
@@ -1307,10 +1314,10 @@ import { DomSanitizer } from "@angular/platform-browser";
 @Component({
   selector: "app-comment-preview",
   template: \`
-    <!-- Safe: Angular escapes tags completely as plain text -->
+    <!-- آمن: Angular يهرّب الوسوم كنص عادي تمامًا -->
     <p>{{ rawUserBio }}</p>
 
-    <!-- Safe: Angular strips <script> and onerror handlers automatically -->
+    <!-- آمن: Angular يحذف script ومعالجات onerror تلقائيًا -->
     <div [innerHTML]="rawUserBio"></div>
   \`,
 })
@@ -1320,9 +1327,10 @@ export class CommentPreviewComponent {
   protected readonly rawUserBio =
     '<img src="x" onerror="alert(1)" /> <strong>Hello</strong>';
 
-  // DANGER: Never do this with user-controlled or untrusted data!
+  // خطر: لا تفعل هذا أبدًا ببيانات يتحكم فيها المستخدم أو غير موثوقة!
   // protected unsafeHtml = this.sanitizer.bypassSecurityTrustHtml(this.rawUserBio);
 }`,
+          expectedOutput: "فقرة الاستيفاء تظهر حرفيًا: <img src=\"x\" onerror=\"alert(1)\" /> <strong>Hello</strong>\ninnerHTML يعرض: Hello عريضًا فقط (تُحذف الصورة وonerror، ولا تنبيه)",
           explanation: {
             ar: 'الربط الطبيعي بـ `{{ }}` أو `[innerHTML]` يعطّل `onerror="alert(1)"` تلقائيًا، بينما تعطيل الحماية عبر `bypassSecurityTrustHtml` يسمح بتنفيذ الهجمة.',
             en: 'Standard `{{ }}` and `[innerHTML]` bindings neutralize `onerror="alert(1)"` automatically; bypassing sanitization allows the attack to execute.',
