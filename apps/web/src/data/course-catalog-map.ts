@@ -428,9 +428,12 @@ export const courseCatalogMap: CourseDomain[] = [
       {
         slug: "soc-incident-response",
         code: "SOC",
-        titleAr: "مراقبة الأمن والاستجابة للحوادث",
-        titleEn: "Security operations and incident response",
-        status: "planned",
+        titleAr:
+          "عمليات الأمن والاستجابة للحوادث (SOC & Incident Response): من تنبيه خام إلى تعافٍ موثق",
+        titleEn:
+          "Security operations and incident response (SOC): from raw alert to documented recovery",
+        status: "available",
+        href: "/courses/soc-incident-response",
       },
       {
         slug: "cryptography",

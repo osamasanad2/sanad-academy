@@ -196,6 +196,11 @@ export function Navbar() {
       label: "Ethical Labs",
       description: t("ethicalLabsCourseDescription"),
     },
+    {
+      href: "/courses/soc-incident-response",
+      label: "SOC & IR",
+      description: t("socCourseDescription"),
+    },
   ];
 
   // Hash targets match domain slugs in data/course-catalog-map.ts.

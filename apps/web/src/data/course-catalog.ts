@@ -95,6 +95,9 @@ import { ethicalUnit4Lessons } from "@/data/courses/ethical-security-labs/unit-4
 import { csFoundationsUnit1Lessons } from "@/data/courses/computer-science-foundations/unit-1-data-logic";
 import { csFoundationsUnit2Lessons } from "@/data/courses/computer-science-foundations/unit-2-machine-software";
 import { csFoundationsUnit3Lessons } from "@/data/courses/computer-science-foundations/unit-3-theory-society-capstone";
+import { socUnit1Lessons } from "@/data/courses/soc-incident-response/unit-1-operations-detection";
+import { socUnit2Lessons } from "@/data/courses/soc-incident-response/unit-2-investigation-response";
+import { socUnit3Lessons } from "@/data/courses/soc-incident-response/unit-3-recovery-capstone";
 
 export type { Course, CourseLesson };
 
@@ -1193,5 +1196,42 @@ export const courseCatalog: Course[] = [
       ...ethicalUnit4Lessons,
       ...ethicalUnit3Lessons,
     ],
+  },
+  {
+    slug: "soc-incident-response",
+    code: "SOC",
+    playgroundMode: "readonly",
+    languageLabel: "SOC / Python & Log Analysis",
+    titleAr:
+      "عمليات الأمن والاستجابة للحوادث (SOC & Incident Response): من تنبيه خام إلى تعافٍ موثق",
+    titleEn:
+      "Security Operations and Incident Response (SOC): From Raw Alert to Documented Recovery",
+    descriptionAr:
+      "مسار جامعي متخصص دفاعي بالكامل في عمليات الأمن والاستجابة للحوادث: مهمة مركز عمليات الأمن وأدواره ورحلة التنبيه، مشهد التهديدات وإطار MITRE ATT&CK وسلسلة القتل، مصادر السجلات والقياس عن بُعد ومزامنة الوقت، منصة SIEM والتطبيع والربط، هندسة الكشف وضبط الإيجابيات الكاذبة، فرز التنبيهات والأولويات واتفاقيات الخدمة، استخبارات التهديدات والصيد وأدوات EDR وSOAR، ثم دورة حياة الاستجابة NIST وسير التحقيق والخط الزمني والنطاق، وحوادث اختراق الهوية والبرمجيات الخبيثة والتصيد والشبكة والسحابة، وصولًا إلى قرارات الاحتواء والاستئصال والتعافي، الأدلة الجنائية الرقمية وسلسلة الحيازة، تواصل الحوادث والالتزامات القانونية وحوكمة الفدية، أدلة الاستجابة وتمارين المحاكاة، مقاييس النضج وإرهاق المحللين، مختبر منزلي آمن ومسار مهني، ومشروع ختامي محاكاة حادثة كاملة بروبرك 100 نقطة، بمحاكاة تفاعلية لكل درس وبوابات وحدات 60% وشهادة.",
+    descriptionEn:
+      "A university-level, fully defensive specialized track in security operations and incident response: SOC mission, roles, and the alert journey; threat landscape, MITRE ATT&CK, and the kill chain; log sources, telemetry, and time synchronization; SIEM, normalization, and correlation; detection engineering and false-positive tuning; alert triage, prioritization, and SLAs; threat intelligence, hunting, EDR, and SOAR; then the NIST response lifecycle, investigation workflow, timeline, and scope; identity, malware, phishing, network, and cloud incidents; through containment, eradication, and recovery decisions; digital forensics and chain of custody; incident communications, legal obligations, and ransomware governance; playbooks and tabletop exercises; maturity metrics and analyst burnout; a safe home lab and career path; and a capstone full-incident simulation with a 100-point rubric, with an interactive simulation in every lesson, 60% unit gates, and a certificate.",
+    levelAr: "متوسط إلى متقدم",
+    levelEn: "Intermediate to advanced",
+    roadmapAr: [
+      "مهمة SOC وأدواره ورحلة تنبيه من حدث إلى حادثة",
+      "MITRE ATT&CK وسلسلة قتل وخريطة تغطية كشف",
+      "مصادر سجلات وقياس عن بُعد ووقت موحد وSIEM وتطبيع وربط",
+      "هندسة كشف وفرز وأولويات وSLA واستخبارات وصيد وEDR وSOAR",
+      "دورة NIST وتحقيق وخط زمني ونطاق وحوادث هوية وجهاز وتصيد",
+      "حوادث شبكة وسحابة وقرارات احتواء واستئصال وتعافٍ",
+      "أدلة جنائية وتواصل وقانون وفدية وأدلة استجابة وتمارين",
+      "مقاييس ونضج ومختبر آمن ومشروع ختامي بروبرك 100 وشهادة",
+    ],
+    roadmapEn: [
+      "SOC mission, roles, and the alert journey from event to incident",
+      "MITRE ATT&CK, kill chain, and detection coverage map",
+      "Log sources, telemetry, unified time, SIEM, normalization, correlation",
+      "Detection engineering, triage, priorities, SLA, intel, hunting, EDR, SOAR",
+      "NIST lifecycle, investigation, timeline, scope, identity/endpoint/phishing incidents",
+      "Network and cloud incidents; containment, eradication, recovery decisions",
+      "Forensics, communications, legal, ransomware, playbooks, tabletops",
+      "Metrics, maturity, safe lab, capstone with 100-point rubric and certificate",
+    ],
+    lessons: [...socUnit1Lessons, ...socUnit2Lessons, ...socUnit3Lessons],
   },
 ];

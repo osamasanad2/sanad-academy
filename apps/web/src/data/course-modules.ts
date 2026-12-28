@@ -101,6 +101,9 @@ import { ethicalUnit4Lessons } from "@/data/courses/ethical-security-labs/unit-4
 import { csFoundationsUnit1Lessons } from "@/data/courses/computer-science-foundations/unit-1-data-logic";
 import { csFoundationsUnit2Lessons } from "@/data/courses/computer-science-foundations/unit-2-machine-software";
 import { csFoundationsUnit3Lessons } from "@/data/courses/computer-science-foundations/unit-3-theory-society-capstone";
+import { socUnit1Lessons } from "@/data/courses/soc-incident-response/unit-1-operations-detection";
+import { socUnit2Lessons } from "@/data/courses/soc-incident-response/unit-2-investigation-response";
+import { socUnit3Lessons } from "@/data/courses/soc-incident-response/unit-3-recovery-capstone";
 
 /** Minimum percentage required to pass any module exam or final course exam. */
 export const PASS_SCORE_THRESHOLD = 60;
@@ -1336,6 +1339,47 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Benchmark hardening with least privilege, scheduled patching, and before-after measurement; ethical awareness and phishing simulation with permission, no secret collection, and anonymous aggregate reporting measurement; cloud lab safety with a separate account, guardrails, budget, and audit logs; reporting with executive summary, complete findings, clean evidence, and retesting; bug bounty, safe harbor, and responsible disclosure; and a capstone authorized lab assessment and hardening with a 100-point rubric and certificate.",
       lessonSlugs: ethicalUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  "soc-incident-response": [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "العمليات والكشف (Operations & Detection): مهمة SOC وATT&CK وسجلات وSIEM وهندسة كشف وفرز وصيد",
+      titleEn:
+        "Operations & Detection: SOC Mission, ATT&CK, Logs, SIEM, Detection Engineering, Triage & Hunting",
+      descriptionAr:
+        "مهمة مركز عمليات الأمن وأدوار مستوياته ورحلة تنبيه من حدث إلى حادثة، مشهد تهديدات وإطار MITRE ATT&CK وسلسلة قتل وخريطة تغطية، مصادر سجلات وقياس عن بُعد وجودة حقول ومزامنة وقت UTC وNTP واحتفاظ، منصة SIEM بجمع وتطبيع مخطط موحد وربط وبحث وأعطال أنابيب، هندسة كشف بدورة حياة قاعدة ونشر صامت ودقة وإيجابيات كاذبة وضبط، فرز تنبيهات بمعادلة أولوية واتفاقيات خدمة وتوثيق وذروة، واستخبارات تهديدات وصيد بفرضية وأدوات EDR وXDR وNDR وSOAR بحدود موافقة.",
+      descriptionEn:
+        "SOC mission, tier roles, and the alert journey from event to incident; threat landscape, MITRE ATT&CK, kill chain, and coverage map; log sources, telemetry, field quality, UTC/NTP time synchronization, and retention; SIEM collection, common-schema normalization, correlation, search, and pipeline faults; detection engineering with rule lifecycle, silent deployment, precision, false positives, and tuning; alert triage with priority equation, SLAs, documentation, and surges; and threat intelligence, hypothesis hunting, and EDR/XDR/NDR/SOAR with approval limits.",
+      lessonSlugs: socUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "التحقيق والاستجابة (Investigation & Response): دورة NIST وخط زمني وحوادث هوية وجهاز وتصيد وشبكة وسحابة",
+      titleEn:
+        "Investigation & Response: NIST Lifecycle, Timeline, Identity, Endpoint, Phishing, Network & Cloud Incidents",
+      descriptionAr:
+        "دورة حياة استجابة NIST من استعداد مختبر إلى تعلم بلا لوم، سير تحقيق بفرضيات وبحث محاور وخط زمني UTC ونطاق مستقر وحقائق ومجهولات، حوادث اختراق هوية بإرهاق MFA وقتل جلسات وأبواب ثبات، برمجيات خبيثة بعزل حافظ للأدلة وترتيب تطاير وإعادة بناء نظيفة، تصيد بترويسات ومصادقة بريد وبحث حملة وتطهير وتصنيف أفعال، شبكة بقيادة وتحكم وإيقاع وتسريب وخط أساس واحتواء متدرج، وسحابة وSaaS بمفاتيح مسربة وسجل تدقيق ولقطات أدلة وانفجار صلاحيات.",
+      descriptionEn:
+        "NIST response lifecycle from tested preparation to blameless learning; investigation workflow with hypotheses, pivot search, UTC timeline, stable scope, facts and unknowns; identity compromise with MFA fatigue, session killing, and persistence doors; endpoint malware with evidence-preserving isolation, volatility order, and clean reimage; phishing with headers, mail authentication, campaign search/purge, and action classification; network C2 beaconing, exfiltration baselines, and graduated containment; and cloud/SaaS leaked keys, audit logs, evidence snapshots, and permission explosion.",
+      lessonSlugs: socUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "التعافي والختامي (Recovery & Capstone): قرارات وأدلة جنائية وتواصل وأدلة استجابة ومقاييس ومحاكاة كاملة",
+      titleEn:
+        "Recovery & Capstone: Decisions, Forensics, Communications, Playbooks, Metrics & Full Simulation",
+      descriptionAr:
+        "قرارات احتواء قصير وطويل واستئصال وتعافٍ بمقايضات وصلاحيات ومعايير انتقال وسجل قرارات، أدلة جنائية رقمية بنسخ وبصمات تحقق وسلسلة حيازة وحدود مهنية، تواصل حوادث بجمهور وإيقاع والتزامات إخطار قانونية وحوكمة فدية بلا ذعر، أدلة استجابة تنفيذية وتمارين محاكاة بحقنات وقياس، مقاييس زمن وجودة وتغطية وصحة ونضج عملية وإرهاق محللين، مختبر SOC منزلي معزول آمن بسجلات اصطناعية ومعرض أعمال ومسار مهني، ومشروع ختامي محاكاة حادثة متصاعدة كاملة بروبرك 100 نقطة وقبول ستين بلا صفر محور وشهادة.",
+      descriptionEn:
+        "Short/long containment, eradication, and recovery decisions with trade-offs, authorities, transition criteria, and decision log; digital forensics with imaging, hash verification, chain of custody, and professional boundaries; incident communications by audience and cadence, legal notification obligations, and panic-free ransomware governance; executable playbooks and measured tabletop exercises with injects; time, quality, coverage, and health metrics, process maturity, and analyst burnout; a safe isolated home SOC lab with synthetic logs, portfolio, and career path; and a capstone escalating full-incident simulation with a 100-point rubric, sixty to pass with no zero axis, and a certificate.",
+      lessonSlugs: socUnit3Lessons.map((l) => l.slug),
     },
   ],
 };
