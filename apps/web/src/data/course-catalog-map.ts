@@ -101,6 +101,14 @@ export const courseCatalogMap: CourseDomain[] = [
         href: "/courses/nodejs",
       },
       {
+        slug: "nestjs",
+        code: "NestJS",
+        titleAr: "بناء APIs إنتاجية بـNestJS",
+        titleEn: "Production APIs with NestJS",
+        status: "available",
+        href: "/courses/nestjs",
+      },
+      {
         slug: "django",
         code: "Django",
         titleAr: "تطوير الويب بـDjango",

@@ -33,6 +33,7 @@
     "vueCourseDescription": "Composition API وPinia وVue Router وSSR.",
     "nextjsCourseDescription": "App Router وServer Components وServer Actions والنشر.",
     "nodejsCourseDescription": "أنظمة خلفية بـNode.js: APIs وقواعد بيانات وأمان واختبار ونشر.",
+    "nestjsCourseDescription": "بناء APIs إنتاجية بـNestJS (Production APIs with NestJS): وحدات وحقن تبعيات وDTOs وJWT وأدوار وقاعدة Prisma وطوابير واختبار وتوثيق Swagger ونشر مراقب ومشروع متجر ختامي.",
     "djangoCourseDescription": "أنظمة خلفية بـDjango وDjango Ninja: مصادقة وأمان وواجهات API ونشر.",
     "restOpenapiCourseDescription": "تصميم واجهات REST وعقود OpenAPI 3.1 وأمان الواجهات الإنتاجية.",
     "flutterCourseDescription": "تطبيقات هاتف بـFlutter وDart: حالة وبيانات واختبارات ونشر على المتاجر.",

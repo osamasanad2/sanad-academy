@@ -31,6 +31,10 @@ import { nextjsUnit3Lessons } from "@/data/courses/nextjs/unit-3-production-caps
 import { nodejsUnit1Lessons } from "@/data/courses/nodejs/unit-1-runtime-core";
 import { nodejsUnit2Lessons } from "@/data/courses/nodejs/unit-2-apis-data-security";
 import { nodejsUnit3Lessons } from "@/data/courses/nodejs/unit-3-production-capstone";
+import { nestjsUnit1Lessons } from "@/data/courses/nestjs/unit-1-foundations";
+import { nestjsUnit2Lessons } from "@/data/courses/nestjs/unit-2-api-security";
+import { nestjsUnit3Lessons } from "@/data/courses/nestjs/unit-3-data-platform";
+import { nestjsUnit4Lessons } from "@/data/courses/nestjs/unit-4-production-capstone";
 import { djangoUnit1Lessons } from "@/data/courses/django/unit-1-mvt-foundations";
 import { djangoUnit2Lessons } from "@/data/courses/django/unit-2-auth-security";
 import { djangoUnit3Lessons } from "@/data/courses/django/unit-3-api-production-capstone";
@@ -572,6 +576,46 @@ export const courseCatalog: Course[] = [
       ...nodejsUnit1Lessons,
       ...nodejsUnit2Lessons,
       ...nodejsUnit3Lessons,
+    ],
+  },
+  {
+    slug: "nestjs",
+    code: "NestJS",
+    playgroundMode: "readonly",
+    languageLabel: "NestJS / TypeScript",
+    titleAr: "بناء APIs إنتاجية بـNestJS",
+    titleEn: "Production APIs with NestJS",
+    descriptionAr:
+      "مسار إنتاجي في NestJS بعد Node.js: وحدات ومتحكمات وحقن تبعيات، DTOs وتحقق وأنابيب، حراس JWT وأدوار وملكية، معترضات ومرشحات، قاعدة بيانات Prisma أو TypeORM وهجرات، إعدادات وملفات وتخزين مؤقت وطوابير، اختبار وحدة وe2e، توثيق Swagger، معمارية Modular Monolith، نشر ومراقبة، ومشروع API متجر ختامي بسلّم 100 نقطة.",
+    descriptionEn:
+      "A production NestJS track after Node.js: modules, controllers, and dependency injection; DTOs, validation, and pipes; JWT guards, roles, and ownership; interceptors and filters; Prisma or TypeORM database with migrations; configuration, files, caching, and queues; unit and e2e testing; Swagger documentation; modular-monolith architecture; deployment and observability; and a store API capstone with a 100-point rubric.",
+    levelAr: "متوسط إلى متقدم · يتطلب TypeScript وNode.js",
+    levelEn: "Intermediate to advanced · requires TypeScript and Node.js",
+    roadmapAr: [
+      "لماذا NestJS فوق Express وCLI وبنية مشروع وإقلاع",
+      "وحدات ومتحكمات ومزودون وحقن تبعيات بعمق",
+      "DTOs وتحقق وأنابيب وتسلسل مخرج آمن",
+      "حراس JWT وأدوار وملكية ضد IDOR ومعترضات ومرشحات",
+      "قاعدة بيانات Prisma/TypeORM وعلاقات ومعاملات وهجرات وبذر",
+      "إعدادات وبيئات ورفع ملفات وتخزين مؤقت وطوابير Redis",
+      "اختبار وحدة وe2e وتوثيق Swagger/OpenAPI",
+      "Modular Monolith ونشر ومراقبة ومشروع API إنتاجي ختامي",
+    ],
+    roadmapEn: [
+      "Why NestJS over Express, CLI, project structure, and bootstrap",
+      "Modules, controllers, providers, and deep dependency injection",
+      "DTOs, validation, pipes, and safe output serialization",
+      "JWT guards, roles, ownership against IDOR, interceptors, and filters",
+      "Prisma/TypeORM database, relations, transactions, migrations, and seeding",
+      "Configuration, environments, file uploads, caching, and Redis queues",
+      "Unit and e2e testing and Swagger/OpenAPI documentation",
+      "Modular monolith, deployment, observability, and production API capstone",
+    ],
+    lessons: [
+      ...nestjsUnit1Lessons,
+      ...nestjsUnit2Lessons,
+      ...nestjsUnit3Lessons,
+      ...nestjsUnit4Lessons,
     ],
   },
   {
@@ -2155,7 +2199,8 @@ export const courseCatalog: Course[] = [
     descriptionEn:
       "A specialized MLOps track in the AI and machine learning domain starting from zero: what a model and deployment are in plain words, Python, Git, and Docker tools, a first served model with scikit-learn and FastAPI, data contracts, validation, and leakage, DVC data versioning and feature stores, repeatable training pipelines, MLflow experiment tracking and a governed model registry with rollback, container packaging, online, batch, and streaming serving and Kubernetes scaling, CI/CD/CT with quality gates, behavior and slice testing, shadow, canary, and A/B deployment, then four-layer monitoring, drift and feedback loops, scheduled retraining, security, privacy, and supply chain, governance, model cards, and fairness, cost, reliability, and incident runbooks, and a complete production-system capstone with a 100-point rubric, an interactive simulation in every lesson, 60% unit gates, and a certificate.",
     levelAr: "مبتدئ من الصفر إلى متقدم · Python أساسية تشرح عند الحاجة",
-    levelEn: "Beginner from zero to advanced · basic Python explained as needed",
+    levelEn:
+      "Beginner from zero to advanced · basic Python explained as needed",
     roadmapAr: [
       "ما النموذج والنشر وأدوات Python وGit وDocker من الصفر",
       "أول نموذج مخدوم وعقود بيانات وإصدار DVC ومخزن ميزات",
@@ -2176,11 +2221,7 @@ export const courseCatalog: Course[] = [
       "Security, privacy, governance, model cards, fairness",
       "Cost, reliability, production capstone rubric 100, certificate",
     ],
-    lessons: [
-      ...mlopsUnit1Lessons,
-      ...mlopsUnit2Lessons,
-      ...mlopsUnit3Lessons,
-    ],
+    lessons: [...mlopsUnit1Lessons, ...mlopsUnit2Lessons, ...mlopsUnit3Lessons],
   },
   {
     slug: "cloud-fundamentals",
@@ -3226,7 +3267,11 @@ export const courseCatalog: Course[] = [
       "Reliability, security, observability, deployment, cloud, CI/CD",
       "ADR, C4, review, strangling, commerce capstone rubric 100, certificate",
     ],
-    lessons: [...swArchUnit1Lessons, ...swArchUnit2Lessons, ...swArchUnit3Lessons],
+    lessons: [
+      ...swArchUnit1Lessons,
+      ...swArchUnit2Lessons,
+      ...swArchUnit3Lessons,
+    ],
   },
   {
     slug: "system-design",

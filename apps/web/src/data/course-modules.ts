@@ -37,6 +37,10 @@ import { nextjsUnit3Lessons } from "@/data/courses/nextjs/unit-3-production-caps
 import { nodejsUnit1Lessons } from "@/data/courses/nodejs/unit-1-runtime-core";
 import { nodejsUnit2Lessons } from "@/data/courses/nodejs/unit-2-apis-data-security";
 import { nodejsUnit3Lessons } from "@/data/courses/nodejs/unit-3-production-capstone";
+import { nestjsUnit1Lessons } from "@/data/courses/nestjs/unit-1-foundations";
+import { nestjsUnit2Lessons } from "@/data/courses/nestjs/unit-2-api-security";
+import { nestjsUnit3Lessons } from "@/data/courses/nestjs/unit-3-data-platform";
+import { nestjsUnit4Lessons } from "@/data/courses/nestjs/unit-4-production-capstone";
 import { djangoUnit1Lessons } from "@/data/courses/django/unit-1-mvt-foundations";
 import { djangoUnit2Lessons } from "@/data/courses/django/unit-2-auth-security";
 import { djangoUnit3Lessons } from "@/data/courses/django/unit-3-api-production-capstone";
@@ -682,6 +686,60 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "node:test, integration testing and CI, structured logging/metrics/tracing, profiling and memory leaks, Worker Threads and cluster scaling, production deployment with graceful shutdown, and the capstone.",
       lessonSlugs: nodejsUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  nestjs: [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "الأساسيات (Foundations): لماذا NestJS وCLI ووحدات ومتحكمات ومزودون وحقن تبعيات",
+      titleEn:
+        "Foundations: Why NestJS, CLI, Modules, Controllers, Providers & Dependency Injection",
+      descriptionAr:
+        "لماذا NestJS فوق Express وTypeScript وأول API، أداة CLI وبنية مشروع وإقلاع وبادئة وإصدارات، وحدات وحدود ميزات وتصدير ومشترك وعالمي، متحكمات وتوجيه ومعاملات وحالات، مزودون وخدمات بمسؤولية واحدة، وحقن تبعيات برموز ومصانع ونطاقات ودورة حياة. محاكاة تفاعلية في الدرس الأول وبوابة وحدة 60%.",
+      descriptionEn:
+        "Why NestJS over Express and TypeScript with a first API; CLI, project structure, bootstrap, prefix, and versioning; modules, feature boundaries, exports, shared and global; controllers, routing, params, and statuses; single-responsibility providers and services; and dependency injection with tokens, factories, scopes, and lifecycle. Interactive simulation in lesson one and a 60% unit gate.",
+      lessonSlugs: nestjsUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "نواة API والأمن (API Core & Security): DTOs وتحقق وأنابيب وJWT وأدوار ومعترضات ومرشحات",
+      titleEn:
+        "API Core & Security: DTOs, Validation, Pipes, JWT, Roles, Interceptors & Filters",
+      descriptionAr:
+        "DTOs وتحقق ValidationPipe وقائمة بيضاء ضد تعيين جماعي، أنابيب تحويل وتسلسل مخرج آمن، حراس JWT وتجزئة كلمات مرور ومسارات عامة، تفويض أدوار وصلاحيات وملكية ضد IDOR، معترضات تسجيل وتغليف ومهلة، ومرشحات استثناءات ووسائط وخريطة دورة طلب. بوابة وحدة 60%.",
+      descriptionEn:
+        "DTOs and ValidationPipe with whitelist against mass assignment; transformation pipes and safe output serialization; JWT guards, password hashing, and public routes; role and permission authorization with ownership against IDOR; logging, envelope, and timeout interceptors; and exception filters, middleware, and the request lifecycle map. 60% unit gate.",
+      lessonSlugs: nestjsUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "البيانات والمنصة (Data & Platform): قاعدة وهجرات وإعدادات وملفات وتخزين وطوابير",
+      titleEn:
+        "Data & Platform: Database, Migrations, Configuration, Files, Caching & Queues",
+      descriptionAr:
+        "مقارنة TypeORM وPrisma واختيار وإعداد PostgreSQL وتجميع اتصالات، مستودعات وعلاقات وترقيم مؤشر ومعاملات ذرية، هجرات وبذر آمن وتوسع وانكماش، إعدادات بيئات وأسرار وتحقق إقلاع، رفع ملفات ببصمة محتوى وتخزين كائنات وروابط موقعة، وتخزين مؤقت Redis وطوابير BullMQ بإعادة محاولة وعدم تكرار أثر. بوابة وحدة 60%.",
+      descriptionEn:
+        "TypeORM vs Prisma comparison and choice with PostgreSQL setup and connection pooling; repositories, relations, cursor pagination, and atomic transactions; migrations, idempotent seeding, and expand-contract; environment configuration, secrets, and startup validation; file uploads with content signatures, object storage, and signed URLs; and Redis caching with BullMQ queues, retries, and idempotency. 60% unit gate.",
+      lessonSlugs: nestjsUnit3Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-4",
+      order: 4,
+      titleAr:
+        "الإنتاج والختامي (Production & Capstone): اختبار وتوثيق ومعمارية ونشر ومشروع API",
+      titleEn:
+        "Production & Capstone: Testing, Documentation, Architecture, Deployment & API Project",
+      descriptionAr:
+        "اختبار وحدة Jest بوهميات حقن وتغطية ذات معنى، اختبار e2e بـSupertest وقاعدة اختبار معزولة، توثيق Swagger/OpenAPI بعقد أخطاء ومصادقة Bearer، معمارية Modular Monolith وحدود نظيفة قبل Microservices، نشر حاوية وفحص صحة وسجلات ومراقبة وتحصين، ومشروع API متجر إنتاجي ختامي بسلّم تقييم 100 نقطة. بوابة وحدة 60% وإتقان 85%.",
+      descriptionEn:
+        "Jest unit testing with DI mocks and meaningful coverage; e2e testing with Supertest and an isolated test database; Swagger/OpenAPI documentation with error contract and Bearer auth; modular-monolith architecture and clean boundaries before microservices; container deployment, health checks, logs, observability, and hardening; and a production store API capstone with a 100-point rubric. 60% unit gate, 85% mastery.",
+      lessonSlugs: nestjsUnit4Lessons.map((l) => l.slug),
     },
   ],
   django: [
@@ -2892,7 +2950,7 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       lessonSlugs: iosUnit3Lessons.map((l) => l.slug),
     },
   ],
-  "compilers": [
+  compilers: [
     {
       id: "module-1",
       order: 1,
