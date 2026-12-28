@@ -915,6 +915,488 @@ export const phpUnit3Part2Lessons: CourseLesson[] = [
     ],
   },
   {
+    slug: "php-ecosystem-why-when-modern-features",
+    titleAr:
+      "لماذا PHP ومتى تُستخدم؟ النظام البيئي، PSR-12 والسمات، وحدودها أمام Laravel وSymfony وWordPress",
+    titleEn:
+      "Why PHP and when to use it: the ecosystem, PSR-12 and attributes, and its limits versus Laravel, Symfony, and WordPress",
+    summaryAr:
+      "درس مراجعة ختامي قبل المشروع الختامي يجمع خريطة القرار المهني: لماذا تختار `PHP` ومتى تتجنبها، وكيف يتصل نظامها البيئي (`Composer` ومعايير `PSR` ومنها `PSR-12` لأسلوب الشيفرة) ببعضه، ومتى تبني بـ`PHP` صِرفة ومتى تنتقل إلى `Laravel` أو `Symfony` أو تعمل داخل `WordPress`. يسدّ فجوات دقيقة لم تُغطَّ بعمق: السمات (`Attributes`) بصيغة `#[...]` وقراءتها بالانعكاس، والكلاسات للقراءة فقط (`readonly class`)، والاستدعاء من الدرجة الأولى (`First-Class Callable`)، وخطافات الخصائص والرؤية غير المتناظرة في `PHP 8.4`، وخصوصيات `PDO` مع `MySQL` (مجموعة الأحرف `utf8mb4` وتعطيل محاكاة العبارات المهيأة).",
+    summaryEn:
+      "A closing review lesson before the capstone that assembles the professional decision map: why choose PHP and when to avoid it, how its ecosystem (Composer and the PSR standards, including PSR-12 for code style) fits together, and when to build in plain PHP versus moving to Laravel or Symfony or working inside WordPress. It fills precise gaps not covered in depth: attributes with #[...] syntax read via reflection, readonly classes, first-class callables, PHP 8.4 property hooks and asymmetric visibility, and PDO-with-MySQL specifics (utf8mb4 charset and disabling prepared-statement emulation).",
+    duration: "75 دقيقة",
+    source: "https://www.php.net/manual/en/language.attributes.php",
+    prerequisitesAr: [
+      "إتمام وحدات الكورس الثلاث حتى درس النشر؛ هذا درس تجميع وقرار لا درس أساسيات.",
+      "معرفة عملية بـ`Composer` و`PDO` والجلسات من الدروس السابقة.",
+    ],
+    prerequisitesEn: [
+      "Completing the course units through the deployment lesson; this is a synthesis and decision lesson, not basics.",
+      "Working knowledge of Composer, PDO, and sessions from earlier lessons.",
+    ],
+    objectivesAr: [
+      "اتخاذ قرار موثق: `PHP` صِرفة أم `Laravel` أم `Symfony` أم `WordPress` أم لغة أخرى، بمعايير معلنة.",
+      "قراءة خريطة معايير `PSR` الأساسية وموضع `PSR-12` و`PSR-4` و`PSR-7/15` و`PSR-11` و`PSR-3` فيها.",
+      "كتابة سمة `#[...]` وقراءتها بالانعكاس (`Reflection`) لبناء توجيه أو تحقق تصريحي.",
+      "استخدام `readonly class` والاستدعاء من الدرجة الأولى وخطافات خصائص `PHP 8.4` بوعي بحدود الإصدار.",
+      "ضبط `PDO` مع `MySQL` ضبطًا آمنًا: `utf8mb4` وعبارات مهيأة حقيقية وأخطاء استثنائية.",
+    ],
+    objectivesEn: [
+      "Make a documented decision: plain PHP, Laravel, Symfony, WordPress, or another language, with stated criteria.",
+      "Read the core PSR standards map and where PSR-12, PSR-4, PSR-7/15, PSR-11, and PSR-3 sit in it.",
+      "Write a #[...] attribute and read it via reflection to build declarative routing or validation.",
+      "Use readonly classes, first-class callables, and PHP 8.4 property hooks with version awareness.",
+      "Configure PDO with MySQL safely: utf8mb4, real prepared statements, and exception errors.",
+    ],
+    explanationAr: [
+      "سؤال «لماذا `PHP`؟» يُجاب بمعايير لا بانطباعات: سرعة تسليم ويب خلفي تقليدي (نماذج وقواعد وجلسات وبريد ومدفوعات)، واستضافة رخيصة في كل مكان، وسوق عمل واسع في التجارة الإلكترونية وأنظمة المحتوى، ونموذج «لا شيء مشترك» الذي يجعل التوسع الأفقي بسيطًا وآمنًا. وسؤال «متى لا؟» لا يقل أهمية: اتصالات مستمرة بآلاف المقابس، وحوسبة علمية أو ذكاء اصطناعي، وتطبيقات سطح مكتب أو جوال أصلية — ليست أرضها الطبيعية، وحلول مثل `Swoole` و`RoadRunner` و`FrankenPHP` تغيّر النموذج وتتطلب وعيًا بمخاطر الحالة المشتركة التي صُممت `PHP` أصلًا لتجنبها.",
+      "النظام البيئي ليس مكتبات متناثرة بل عقدًا: `Composer` يدير الحزم والتحميل التلقائي، ومعايير `PSR` تجعل المكونات قابلة للتبادل بين الأطر — `PSR-4` للتحميل التلقائي بفضاءات الأسماء، و`PSR-12` لأسلوب الشيفرة الموسّع (الذي يفرضه `PHP-CS-Fixer` أو `Pint` آليًا فلا يتحول الأسلوب إلى جدل فريق)، و`PSR-7` لرسائل `HTTP` و`PSR-15` للوسطاء ومعالجات الطلب، و`PSR-11` لحاويات الحقن، و`PSR-3` للسجلات. من يفهم هذه الخريطة يستطيع تركيب مكونات `Symfony` داخل `Laravel` أو العكس، وقراءة أي مكتبة حديثة دون أن تبدو سحرًا.",
+      "قرار الإطار قرار حجم وعمر: `PHP` صِرفة ممتازة للتعلم والأدوات الصغيرة وواجهات ضيقة تريد فهم كل سطر فيها، لكن كل ما تبنيه بنفسك (توجيه وتحقق وجلسات وهجرات) هو دين صيانة. `Laravel` هو الخيار الافتراضي لمنتج ويب كامل بسرعة تطوير عالية ونظام بيئي غني، و`Symfony` يلمع في الأنظمة المؤسسية طويلة العمر والمكونات القابلة لإعادة الاستخدام، و`WordPress` منصة محتوى قائمة: تعمل داخل قواعدها وإضافاتها لا تبني من الصفر. القاعدة المهنية: ابدأ بأصغر أداة تفي بالمنتج، وانتقل حين يصبح ما تبنيه بنفسك أغلى من تعلّم الإطار.",
+      "أخيرًا فجوات دقيقة تفرّق `PHP` حديثة عن قديمة: السمات `#[Route('/posts')]` بيانات وصفية تصريحية يقرأها الانعكاس وقت التشغيل، وهي أساس التوجيه والتحقق في الأطر الحديثة بدل تعليقات `DocBlock` الهشة. و`readonly class` يجعل كل الخصائص للقراءة فقط دفعة واحدة لكائنات القيم، والاستدعاء من الدرجة الأولى `$fn = strlen(...);` يحوّل أي دالة إلى إغلاق بأمان نوعي، وخطافات الخصائص في `PHP 8.4` (`get`/`set`) والرؤية غير المتناظرة (`public private(set)`) تلغي دوال الوصول النمطية — لكنها تتطلب إصدارًا حديثًا على الخادم، فاعرف إصدار بيئة النشر قبل اعتمادها.",
+    ],
+    explanationEn: [
+      "Why PHP is answered with criteria, not impressions: fast delivery of a traditional web backend (forms, databases, sessions, mail, payments), cheap hosting everywhere, a wide job market in e-commerce and content systems, and the shared-nothing model that makes horizontal scaling simple and safe. When not matters as much: persistent connections with thousands of sockets, scientific computing or AI, and native desktop or mobile apps are not its natural land, and solutions like Swoole, RoadRunner, and FrankenPHP change the model and demand awareness of the shared-state risks PHP was designed to avoid.",
+      "The ecosystem is a contract, not scattered libraries: Composer manages packages and autoloading, and the PSR standards make components interchangeable across frameworks—PSR-4 for namespace autoloading, PSR-12 for extended code style (enforced automatically by PHP-CS-Fixer or Pint so style never becomes a team argument), PSR-7 for HTTP messages and PSR-15 for middleware and request handlers, PSR-11 for DI containers, and PSR-3 for logging. Whoever understands this map can compose Symfony components inside Laravel or the reverse, and read any modern library without it looking like magic.",
+      "The framework decision is a size-and-lifetime decision: plain PHP is excellent for learning, small tools, and narrow APIs where you want to understand every line, but everything you build yourself (routing, validation, sessions, migrations) is maintenance debt. Laravel is the default for a full web product with high development speed and a rich ecosystem, Symfony shines in long-lived enterprise systems and reusable components, and WordPress is an existing content platform: you work inside its rules and plugins rather than building from zero. The professional rule: start with the smallest tool that fits the product, and move when what you build yourself costs more than learning the framework.",
+      "Finally, precise gaps that separate modern from old PHP: attributes like #[Route('/posts')] are declarative metadata read by reflection at runtime, the basis of routing and validation in modern frameworks instead of fragile DocBlock annotations. A readonly class makes every property read-only at once for value objects, first-class callables ($fn = strlen(...);) turn any function into a closure with type safety, and PHP 8.4 property hooks (get/set) plus asymmetric visibility (public private(set)) remove boilerplate accessors—but they require a modern server version, so know your deployment version before adopting them.",
+    ],
+    sections: [
+      {
+        title: {
+          ar: "خريطة القرار: PHP صِرفة أم Laravel أم Symfony أم WordPress أم غيرها",
+          en: "The decision map: plain PHP, Laravel, Symfony, WordPress, or something else",
+        },
+        paragraphs: {
+          ar: [
+            "لا يوجد خيار «أفضل» مطلقًا؛ يوجد خيار أنسب لمنتج وفريق وعمر تشغيل. الجدول التالي يلخّص الحكم المهني الذي ستدافع عنه في مشروعك الختامي وفي مقابلات العمل: اذكر المعيار قبل النتيجة دائمًا.",
+          ],
+          en: [
+            "There is no absolutely best choice; there is the fittest choice for a product, a team, and a running lifetime. The table summarizes the professional judgement you will defend in your capstone and in job interviews: always state the criterion before the conclusion.",
+          ],
+        },
+        table: {
+          title: {
+            ar: "متى تختار ماذا في نظام PHP البيئي",
+            en: "When to choose what in the PHP ecosystem",
+          },
+          headers: {
+            ar: ["الخيار", "يُختار حين", "الثمن أو الحد"],
+            en: ["Option", "Choose it when", "The price or limit"],
+          },
+          rows: [
+            {
+              cellsAr: [
+                "PHP صِرفة",
+                "تعلم، أداة صغيرة، واجهة ضيقة، فهم كامل لكل سطر",
+                "تبني التوجيه والتحقق والجلسات بنفسك: دين صيانة",
+              ],
+              cellsEn: [
+                "Plain PHP",
+                "Learning, a small tool, a narrow API, understanding every line",
+                "You build routing, validation, sessions yourself: maintenance debt",
+              ],
+            },
+            {
+              cellsAr: [
+                "Laravel",
+                "منتج ويب كامل بسرعة: مصادقة وطوابير ومدفوعات ونظام غني",
+                "اتفاقيات كثيرة يجب تعلمها؛ سحر الإطار يحتاج فهمًا تحته",
+              ],
+              cellsEn: [
+                "Laravel",
+                "A full web product fast: auth, queues, payments, rich ecosystem",
+                "Many conventions to learn; framework magic needs understanding beneath",
+              ],
+            },
+            {
+              cellsAr: [
+                "Symfony",
+                "نظام مؤسسي طويل العمر ومكونات قابلة لإعادة الاستخدام",
+                "منحنى تعلم أعمق وإعداد أكثر صراحة",
+              ],
+              cellsEn: [
+                "Symfony",
+                "A long-lived enterprise system and reusable components",
+                "Deeper learning curve and more explicit configuration",
+              ],
+            },
+            {
+              cellsAr: [
+                "WordPress",
+                "محتوى وتجارة بإضافات جاهزة وفريق تحرير غير تقني",
+                "تعمل داخل قواعده؛ كود إضافات قديم متفاوت الجودة",
+              ],
+              cellsEn: [
+                "WordPress",
+                "Content and commerce with ready plugins and a non-technical editorial team",
+                "You work inside its rules; plugin code quality varies",
+              ],
+            },
+            {
+              cellsAr: [
+                "لغة أخرى",
+                "زمن حقيقي كثيف، ذكاء اصطناعي، جوال أو سطح مكتب أصلي",
+                "تخسر بساطة نشر PHP وسوقها في الويب التقليدي",
+              ],
+              cellsEn: [
+                "Another language",
+                "Dense real-time, AI, native mobile or desktop",
+                "You lose PHP deployment simplicity and its traditional-web market",
+              ],
+            },
+          ],
+        },
+      },
+      {
+        title: {
+          ar: "PSR-12 وأسلوب الشيفرة الآلي: لا جدل فريق بعد اليوم",
+          en: "PSR-12 and automated code style: no more team arguments",
+        },
+        paragraphs: {
+          ar: [
+            "`PSR-12` يوسّع `PSR-1` و`PSR-2`: مسافة بادئة أربع مسافات، أقواس الكلاسات والدوال على سطر مستقل، رؤية معلنة لكل خاصية ودالة، و`declare(strict_types=1)` بعد وسم الفتح مباشرة. القيمة ليست في القواعد ذاتها بل في أتمتتها: `PHP-CS-Fixer` أو `Laravel Pint` يصلح الأسلوب في `CI`، فيراجع الفريق المنطق لا المسافات. أضف `PHPStan` أو `Psalm` للتحليل الثابت، وتصبح جودة الشيفرة بوابة آلية لا ذوقًا شخصيًا.",
+          ],
+          en: [
+            "PSR-12 extends PSR-1 and PSR-2: four-space indentation, class and function braces on their own line, declared visibility for every property and method, and declare(strict_types=1) right after the opening tag. The value is not the rules themselves but automating them: PHP-CS-Fixer or Laravel Pint fixes style in CI, so the team reviews logic, not spaces. Add PHPStan or Psalm for static analysis and code quality becomes an automated gate, not personal taste.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet:
+            "composer require --dev friendsofphp/php-cs-fixer phpstan/phpstan\nvendor/bin/php-cs-fixer fix --rules=@PSR12 src/\nvendor/bin/phpstan analyse src/ --level=8",
+          explanation: {
+            ar: "ثلاثة أوامر تجعل الأسلوب والتحليل الثابت جزءًا من خط الإنتاج: تثبيت أدوات التطوير، إصلاح الأسلوب وفق PSR-12، وتحليل ثابت بمستوى صارم يكشف أخطاء الأنواع قبل التشغيل.",
+            en: "Three commands make style and static analysis part of the pipeline: install dev tools, fix style to PSR-12, and run strict static analysis that catches type errors before runtime.",
+          },
+          expectedOutput: "Fixed files / [OK] No errors",
+        },
+      },
+      {
+        title: {
+          ar: "السمات Attributes: بيانات وصفية تصريحية يقرأها الانعكاس",
+          en: "Attributes: declarative metadata read by reflection",
+        },
+        paragraphs: {
+          ar: [
+            "السمة كلاس عادي موسوم بـ`#[Attribute]`، وتُرفق بكلاس أو دالة أو خاصية بصيغة `#[Route('/posts', methods: ['GET'])]`. لا تنفّذ شيئًا بنفسها؛ إطار أو موجّه يقرأها بالانعكاس (`ReflectionMethod::getAttributes`) ويبني سلوكًا. هكذا يعمل التوجيه والتحقق وحقن التبعيات في `Laravel` و`Symfony` الحديثين، وبهذا تستبدل تعليقات `DocBlock` التي كانت تُحلَّل كنص هش.",
+          ],
+          en: [
+            "An attribute is an ordinary class marked #[Attribute], attached to a class, method, or property as #[Route('/posts', methods: ['GET'])]. It executes nothing itself; a framework or router reads it via reflection (ReflectionMethod::getAttributes) and builds behavior. This is how routing, validation, and dependency injection work in modern Laravel and Symfony, replacing DocBlock annotations that were parsed as fragile text.",
+          ],
+        },
+        code: {
+          language: "php",
+          snippet:
+            "<?php\ndeclare(strict_types=1);\n\n#[Attribute(Attribute::TARGET_METHOD)]\nfinal class Route\n{\n    public function __construct(public string $path) {}\n}\n\nfinal class PostController\n{\n    #[Route('/posts')]\n    public function index(): string { return 'قائمة المقالات'; }\n}\n\n$method = new ReflectionMethod(PostController::class, 'index');\nforeach ($method->getAttributes(Route::class) as $attr) {\n    echo $attr->newInstance()->path, PHP_EOL;\n}",
+          explanation: {
+            ar: "سطرًا سطرًا: نعرّف سمة Route تستهدف الدوال، نرفقها بدالة index، ثم يقرأها الانعكاس وينشئ نسختها ليستخرج المسار. الموجّه الحقيقي يبني جدول مسارات من كل المتحكمات بهذه الآلية ذاتها.",
+            en: "Line by line: define a Route attribute targeting methods, attach it to index, then reflection reads it and instantiates it to extract the path. A real router builds its route table from all controllers with exactly this mechanism.",
+          },
+          expectedOutput: "/posts",
+        },
+      },
+      {
+        title: {
+          ar: "PHP 8.2–8.4: readonly class واستدعاء درجة أولى وخطافات خصائص",
+          en: "PHP 8.2–8.4: readonly classes, first-class callables, property hooks",
+        },
+        paragraphs: {
+          ar: [
+            "`readonly class` (من `8.2`) يجعل كل الخصائص للقراءة فقط ويفرض أنواعها، وهو الشكل الطبيعي لكائنات القيم مثل `Money` أو `Email`. الاستدعاء من الدرجة الأولى (من `8.1`) `$len = strlen(...);` يحوّل الدالة إلى إغلاق يُمرَّر بأمان بدل اسم نصي هش. وخطافات الخصائص والرؤية غير المتناظرة (من `8.4`) تسمح بـ`public private(set) string $name` وخاصية محسوبة بـ`get` دون دوال وصول نمطية. التحذير المهني: تحقق من إصدار خادم النشر أولًا؛ استضافة مشتركة قديمة قد تقف عند `8.1`.",
+          ],
+          en: [
+            "A readonly class (8.2+) makes every property read-only and typed, the natural shape for value objects like Money or Email. First-class callables (8.1+) such as $len = strlen(...); turn a function into a closure passed safely instead of a fragile string name. Property hooks and asymmetric visibility (8.4+) allow public private(set) string $name and computed properties with get, without boilerplate accessors. The professional warning: check the deployment server version first; old shared hosting may stop at 8.1.",
+          ],
+        },
+        code: {
+          language: "php",
+          snippet:
+            "<?php\ndeclare(strict_types=1);\n\nreadonly class Money\n{\n    public function __construct(\n        public int $amount,\n        public string $currency,\n    ) {}\n}\n\n$price = new Money(1500, 'EGP');\n$format = fn (Money $m): string => \"{$m->amount} {$m->currency}\";\n$length = strlen(...);\necho $format($price), ' | ', $length('Sanad'), PHP_EOL;",
+          explanation: {
+            ar: "كائن قيمة للقراءة فقط لا يتغير بعد إنشائه، وإغلاق تنسيق مكتوب الأنواع، ودالة strlen محوّلة إلى إغلاق بالاستدعاء من الدرجة الأولى. ثلاث بصمات PHP حديثة في مثال واحد.",
+            en: "A read-only value object that cannot change after creation, a typed formatting closure, and strlen turned into a closure via first-class callable syntax. Three modern PHP fingerprints in one example.",
+          },
+          expectedOutput: "1500 EGP | 5",
+        },
+      },
+      {
+        title: {
+          ar: "PDO مع MySQL بضبط آمن: utf8mb4 وعبارات حقيقية لا محاكاة",
+          en: "PDO with MySQL configured safely: utf8mb4 and real, not emulated, prepares",
+        },
+        paragraphs: {
+          ar: [
+            "ثلاثة إعدادات تصنع الفرق بين اتصال آمن واتصال يبدو آمنًا: `charset=utf8mb4` في سلسلة الاتصال حتى تُحفظ العربية والإيموجي كاملة (لا `utf8` القديمة ثلاثية البايت)، و`PDO::ATTR_EMULATE_PREPARES => false` حتى تُرسل العبارات المهيأة حقيقية إلى `MySQL` لا محاكاة نصية في العميل، و`PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION` حتى لا يمر خطأ صامتًا. أضف `PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC` لنتائج نظيفة، وتذكّر أن أسماء الجداول والأعمدة لا تُمرَّر كمعلمات أبدًا بل تُختار من قائمة بيضاء.",
+          ],
+          en: [
+            "Three settings separate a safe connection from one that merely looks safe: charset=utf8mb4 in the DSN so Arabic and emoji are stored fully (not the old three-byte utf8), PDO::ATTR_EMULATE_PREPARES => false so prepared statements are real on the MySQL server rather than client-side text emulation, and PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION so no error passes silently. Add PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC for clean results, and remember table and column names are never bound as parameters; they are chosen from an allow-list.",
+          ],
+        },
+        code: {
+          language: "php",
+          snippet:
+            "<?php\ndeclare(strict_types=1);\n\n$pdo = new PDO(\n    'mysql:host=localhost;dbname=sanad;charset=utf8mb4',\n    getenv('DB_USER'),\n    getenv('DB_PASS'),\n    [\n        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,\n        PDO::ATTR_EMULATE_PREPARES => false,\n        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,\n    ],\n);\n\n$stmt = $pdo->prepare('SELECT id, title FROM posts WHERE author_id = :id');\n$stmt->execute(['id' => 7]);\n$posts = $stmt->fetchAll();",
+          explanation: {
+            ar: "بيانات الاعتماد من متغيرات البيئة لا من الشيفرة، ومجموعة أحرف كاملة، وعبارات مهيأة حقيقية، وأخطاء استثنائية. هذا هو قالب الاتصال الذي تنسخه في كل مشروع PHP مع MySQL.",
+            en: "Credentials from environment variables, not code; a full charset; real prepared statements; exception errors. This is the connection template you copy into every PHP-with-MySQL project.",
+          },
+          expectedOutput: "اتصال آمن جاهز لاستعلامات مهيأة",
+        },
+        callout: {
+          kind: "security",
+          title: {
+            ar: "أمان لا يُلصق",
+            en: "Security is never glued together",
+          },
+          body: {
+            ar: "حتى مع العبارات المهيأة، لا تلصق مدخل مستخدم في نص الاستعلام أبدًا، ولا تمرّر أسماء جداول أو أعمدة أو اتجاه ترتيب كمعلمات؛ اخترها من قائمة بيضاء ثابتة في الشيفرة.",
+            en: "Even with prepared statements, never glue user input into query text, and never bind table names, column names, or sort direction as parameters; choose them from a fixed allow-list in code.",
+          },
+        },
+      },
+      {
+        title: {
+          ar: "علاقة PHP بـLaravel: ماذا يضيف الإطار فوق ما تعلمته؟",
+          en: "PHP's relationship to Laravel: what does the framework add over what you learned?",
+        },
+        paragraphs: {
+          ar: [
+            "كل ما في `Laravel` مبني على ما درسته هنا: `Composer` والتحميل التلقائي `PSR-4`، والسمات والانعكاس في التوجيه والحقن، وحاوية حقن `PSR-11` الروح، و`PDO` تحت `Eloquent`، والجلسات ورموز `CSRF` في الوسطاء، و`password_hash` في المصادقة، و`PHPUnit`/`Pest` في الاختبار، و`OPcache` وطوابير العمال في الأداء. لذلك كورس `Laravel` التالي ليس لغة جديدة بل تجميع احترافي لأدوات تفهمها: من درس `PHP` بعمق يقرأ الإطار ولا يحفظه، ويعرف متى يخرج عن اتفاقياته بوعي.",
+          ],
+          en: [
+            "Everything in Laravel is built on what you studied here: Composer and PSR-4 autoloading, attributes and reflection in routing and injection, a PSR-11-spirited DI container, PDO beneath Eloquent, sessions and CSRF tokens in middleware, password_hash in authentication, PHPUnit/Pest in testing, and OPcache plus job queues in performance. So the next Laravel course is not a new language but a professional assembly of tools you understand: whoever studied PHP deeply reads the framework instead of memorizing it, and knows when to step outside its conventions consciously.",
+          ],
+        },
+      },
+    ],
+    pitfalls: [
+      {
+        kind: "warning",
+        title: {
+          ar: "ميزة إصدار لا يدعمها الخادم",
+          en: "A version feature the server does not support",
+        },
+        body: {
+          ar: "خطافات خصائص 8.4 على استضافة 8.1 تعني خطأ تحليل فوريًا في الإنتاج. تحقق بـphp -v على بيئة النشر، وصرّح بحد الإصدار الأدنى في composer.json.",
+          en: "PHP 8.4 property hooks on 8.1 hosting mean an immediate parse error in production. Check php -v on the deployment environment and declare the minimum version in composer.json.",
+        },
+      },
+      {
+        kind: "security",
+        title: {
+          ar: "محاكاة العبارات المهيأة",
+          en: "Emulated prepared statements",
+        },
+        body: {
+          ar: "ترك ATTR_EMULATE_PREPARES مفعّلًا مع مجموعة أحرف خاطئة قد يفتح باب حقن رغم استخدام prepare. عطّل المحاكاة واضبط utf8mb4 دائمًا مع MySQL.",
+          en: "Leaving ATTR_EMULATE_PREPARES on with a wrong charset can open an injection door despite using prepare. Disable emulation and always set utf8mb4 with MySQL.",
+        },
+      },
+      {
+        kind: "note",
+        title: {
+          ar: "إطار قبل فهم الأساس",
+          en: "A framework before understanding the base",
+        },
+        body: {
+          ar: "من يقفز إلى Laravel دون PHP صِرفة يظن السحر قواعد. أنت الآن تملك الأساس؛ ادخل الإطار قارئًا لا حافظًا.",
+          en: "Whoever jumps to Laravel without plain PHP mistakes magic for rules. You now own the base; enter the framework as a reader, not a memorizer.",
+        },
+      },
+    ],
+    exercises: [
+      {
+        title: {
+          ar: "موجّه سمات مصغر",
+          en: "A miniature attribute router",
+        },
+        prompt: {
+          ar: "ابنِ موجّهًا يقرأ سمات #[Route] من كلاس متحكم بالانعكاس ويطبع جدول المسارات، ثم يطابق مسارًا واردًا وينفّذ الدالة المناسبة أو يطبع 404.",
+          en: "Build a router that reads #[Route] attributes from a controller class via reflection, prints the route table, then matches an incoming path and runs the right method or prints 404.",
+        },
+        requirements: {
+          ar: [
+            "سمة Route بمسار وطريقة HTTP",
+            "اكتشاف تلقائي بالانعكاس دون تسجيل يدوي",
+            "مطابقة و404 موثقة باختبار أو تشغيل",
+          ],
+          en: [
+            "A Route attribute with path and HTTP method",
+            "Automatic discovery via reflection, no manual registration",
+            "Matching and 404 documented by a test or run",
+          ],
+        },
+        hint: {
+          ar: "ابدأ من مثال الدرس ووسّعه بحلقة على ReflectionClass::getMethods.",
+          en: "Start from the lesson example and extend it with a loop over ReflectionClass::getMethods.",
+        },
+      },
+      {
+        title: {
+          ar: "وثيقة قرار تقني",
+          en: "A technical decision document",
+        },
+        prompt: {
+          ar: "اختر منتجًا واقعيًا (متجر، منصة محتوى، واجهة داخلية) واكتب وثيقة قرار من صفحة: الخيارات الأربعة، المعايير، الحكم، والمخاطر. دافع عنها كما في مقابلة عمل.",
+          en: "Pick a realistic product (a store, a content platform, an internal API) and write a one-page decision document: the four options, the criteria, the verdict, and the risks. Defend it as in a job interview.",
+        },
+        requirements: {
+          ar: [
+            "معايير معلنة قبل النتيجة",
+            "ذكر حدّ واحد على الأقل للخيار الفائز",
+            "خطة خروج إن تغيرت الشروط",
+          ],
+          en: [
+            "Criteria stated before the conclusion",
+            "At least one limit of the winning option named",
+            "An exit plan if conditions change",
+          ],
+        },
+      },
+    ],
+    takeawaysAr: [
+      "اختر PHP لويب خلفي تقليدي سريع التسليم رخيص التشغيل واسع السوق، وتجنبها للزمن الحقيقي الكثيف والذكاء الاصطناعي والأصلي.",
+      "Composer وPSR عقد النظام البيئي: PSR-4 تحميل، PSR-12 أسلوب آلي، PSR-7/15 HTTP، PSR-11 حقن، PSR-3 سجلات.",
+      "السمات #[...] مع الانعكاس أساس التوجيه والتحقق الحديثين بدل تعليقات DocBlock.",
+      "readonly class واستدعاء الدرجة الأولى وخطافات 8.4 بصمات حديثة مشروطة بإصدار الخادم.",
+      "PDO مع MySQL آمن فقط بـutf8mb4 وعبارات حقيقية وأخطاء استثنائية وبيانات اعتماد من البيئة.",
+      "Laravel تجميع احترافي لأدوات PHP التي تفهمها؛ ادخله قارئًا لا حافظًا.",
+    ],
+    takeawaysEn: [
+      "Choose PHP for a traditional web backend that is fast to deliver, cheap to run, and wide in market; avoid it for dense real-time, AI, and native apps.",
+      "Composer and PSR are the ecosystem contract: PSR-4 autoloading, PSR-12 automated style, PSR-7/15 HTTP, PSR-11 DI, PSR-3 logging.",
+      "Attributes #[...] with reflection are the basis of modern routing and validation instead of DocBlock annotations.",
+      "Readonly classes, first-class callables, and 8.4 hooks are modern fingerprints conditioned on server version.",
+      "PDO with MySQL is safe only with utf8mb4, real prepares, exception errors, and credentials from the environment.",
+      "Laravel is a professional assembly of PHP tools you understand; enter it as a reader, not a memorizer.",
+    ],
+    glossary: [
+      {
+        term: "Attribute",
+        definition: {
+          ar: "بيانات وصفية تصريحية بصيغة #[...] يقرأها الانعكاس وقت التشغيل.",
+          en: "Declarative metadata in #[...] syntax read by reflection at runtime.",
+        },
+      },
+      {
+        term: "PSR-12",
+        definition: {
+          ar: "معيار أسلوب شيفرة PHP الموسّع الذي تفرضه أدوات مثل PHP-CS-Fixer وPint آليًا.",
+          en: "The extended PHP code-style standard enforced automatically by tools like PHP-CS-Fixer and Pint.",
+        },
+      },
+      {
+        term: "First-Class Callable",
+        definition: {
+          ar: "تحويل دالة إلى إغلاق بصيغة strlen(...) بأمان نوعي بدل اسم نصي.",
+          en: "Turning a function into a closure with strlen(...) syntax, type-safely instead of a string name.",
+        },
+      },
+      {
+        term: "Property Hooks",
+        definition: {
+          ar: "منطق get/set داخل تعريف الخاصية في PHP 8.4 بدل دوال وصول نمطية.",
+          en: "get/set logic inside the property definition in PHP 8.4 instead of boilerplate accessors.",
+        },
+      },
+    ],
+    playgroundMode: "readonly",
+    code: "<?php\ndeclare(strict_types=1);\n\n// أكاديمية سند — خريطة قرار PHP قبل المشروع الختامي.\n$decision = [\n    'plain PHP' => 'small tool, narrow API, full understanding',\n    'Laravel' => 'full web product, fast delivery, rich ecosystem',\n    'Symfony' => 'long-lived enterprise system, reusable components',\n    'WordPress' => 'content and commerce on an existing platform',\n    'another language' => 'dense real-time, AI, native apps',\n];\n\nforeach ($decision as $option => $when) {\n    echo \"{$option}: {$when}\", PHP_EOL;\n}",
+    quiz: [
+      {
+        questionAr:
+          "منتج ويب كامل بمصادقة وطوابير ومدفوعات وفريق صغير وموعد قريب. القرار الأقرب مهنيًا؟",
+        questionEn:
+          "A full web product with authentication, queues, and payments, a small team, and a near deadline. The closest professional decision?",
+        optionsAr: [
+          "PHP صِرفة لبناء كل شيء من الصفر",
+          "Laravel: تجميع جاهز لأدوات تفهمها وسرعة تسليم",
+          "WordPress مهما كان المنتج",
+          "لغة جديدة لم يتعلمها الفريق",
+        ],
+        optionsEn: [
+          "Plain PHP to build everything from zero",
+          "Laravel: a ready assembly of tools you understand and fast delivery",
+          "WordPress whatever the product",
+          "A new language the team has not learned",
+        ],
+        answer: 1,
+        explanationAr:
+          "حجم المنتج والموعد يجعلان بناء البنية يدويًا دينًا؛ الإطار يجمع ما تعلمته جاهزًا.",
+        explanationEn:
+          "Product size and deadline make hand-building infrastructure a debt; the framework assembles what you learned, ready-made.",
+      },
+      {
+        questionAr: "ماذا تفعل سمة #[Route('/posts')] بنفسها وقت التشغيل؟",
+        questionEn:
+          "What does a #[Route('/posts')] attribute itself do at runtime?",
+        optionsAr: [
+          "لا شيء؛ بيانات وصفية يقرأها الانعكاس ليبني الموجّه سلوكه",
+          "تسجّل المسار تلقائيًا في الخادم",
+          "تطبع المسار عند تحميل الملف",
+          "تستبدل دالة المتحكم",
+        ],
+        optionsEn: [
+          "Nothing; it is metadata reflection reads so the router builds its behavior",
+          "It registers the route automatically in the server",
+          "It prints the path when the file loads",
+          "It replaces the controller method",
+        ],
+        answer: 0,
+        explanationAr:
+          "السمات تصريحية صامتة؛ القارئ بالانعكاس هو من يحوّلها إلى سلوك.",
+        explanationEn:
+          "Attributes are silent declarations; the reflection reader turns them into behavior.",
+      },
+      {
+        questionAr:
+          "اتصال PDO بـMySQL يستخدم prepare لكن بمحاكاة مفعّلة ومجموعة أحرف utf8 القديمة. الحكم؟",
+        questionEn:
+          "A PDO-to-MySQL connection uses prepare but with emulation on and the old utf8 charset. The verdict?",
+        optionsAr: [
+          "آمن تمامًا لأن prepare موجودة",
+          "المشكلة في اسم قاعدة البيانات فقط",
+          "ناقص: عطّل المحاكاة واضبط utf8mb4 وأخطاء استثنائية",
+          "يُصلح بإضافة htmlspecialchars للاستعلام",
+        ],
+        optionsEn: [
+          "Fully safe because prepare exists",
+          "The problem is only the database name",
+          "Incomplete: disable emulation, set utf8mb4 and exception errors",
+          "Fixed by adding htmlspecialchars to the query",
+        ],
+        answer: 2,
+        explanationAr:
+          "الأمان ضبط كامل لا كلمة واحدة؛ المحاكاة ومجموعة الأحرف جزء من العقد.",
+        explanationEn:
+          "Safety is a full configuration, not one keyword; emulation and charset are part of the contract.",
+      },
+      {
+        questionAr:
+          "فريق يتجادل أسبوعيًا على مواضع الأقواس والمسافات. الحل المهني؟",
+        questionEn:
+          "A team argues weekly over brace placement and spacing. The professional solution?",
+        optionsAr: [
+          "تصويت شهري على الأسلوب",
+          "منع مراجعة الشيفرة",
+          "ترك كل ملف بأسلوب كاتبه",
+          "اعتماد PSR-12 وفرضه آليًا بـPHP-CS-Fixer أو Pint في CI",
+        ],
+        optionsEn: [
+          "A monthly vote on style",
+          "Ban code review",
+          "Leave each file in its author's style",
+          "Adopt PSR-12 and enforce it automatically with PHP-CS-Fixer or Pint in CI",
+        ],
+        answer: 3,
+        explanationAr:
+          "الأسلوب بوابة آلية؛ وقت المراجعة للمنطق والأمان لا للمسافات.",
+        explanationEn:
+          "Style is an automated gate; review time is for logic and security, not spaces.",
+      },
+    ],
+  },
+  {
     slug: "php-capstone-project",
     titleAr:
       "المشروع الختامي: تطبيق `PHP` إنتاجي بمعايير قبول وسلّم التقييم 100 وشهادة",
