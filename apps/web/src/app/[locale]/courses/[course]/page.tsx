@@ -38,8 +38,9 @@ export default async function CourseRoadmapPage({
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <p className="text-sm font-bold text-primary">{course.code}</p>
-              <h1 className="mt-3 text-4xl font-black text-foreground sm:text-5xl">
+              <h1 className="mt-3 text-3xl font-bold leading-snug text-foreground sm:text-4xl">
                 <BilingualTitle
+                  layout="stacked"
                   locale={locale}
                   titleAr={course.titleAr}
                   titleEn={course.titleEn}

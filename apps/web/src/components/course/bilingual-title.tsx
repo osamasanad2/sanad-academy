@@ -3,6 +3,7 @@ type BilingualTitleProps = {
   titleEn: string;
   locale: string;
   secondaryClassName?: string;
+  layout?: "inline" | "stacked";
 };
 
 function normalizeTitle(value: string) {
@@ -37,9 +38,25 @@ export function BilingualTitle({
   titleEn,
   locale,
   secondaryClassName = "text-[0.82em] font-bold text-muted",
+  layout = "inline",
 }: BilingualTitleProps) {
   if (locale !== "ar" || !shouldShowEnglish(titleAr, titleEn)) {
     return <>{locale === "ar" ? titleAr : titleEn}</>;
+  }
+
+  if (layout === "stacked") {
+    return (
+      <>
+        <span className="block">{titleAr}</span>
+        <span
+          className="mt-1.5 block text-[0.52em] font-semibold leading-snug text-muted"
+          dir="ltr"
+          lang="en"
+        >
+          {titleEn}
+        </span>
+      </>
+    );
   }
 
   return (

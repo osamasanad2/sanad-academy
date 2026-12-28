@@ -25,8 +25,9 @@ export default async function HtmlRoadmapPage() {
             <p className="text-sm font-bold text-primary">
               HTML · {t("beginner")}
             </p>
-            <h1 className="mt-3 text-4xl font-black text-foreground sm:text-5xl">
+            <h1 className="mt-3 text-3xl font-bold leading-snug text-foreground sm:text-4xl">
               <BilingualTitle
+                layout="stacked"
                 locale={locale}
                 titleAr="لغة HTML من الصفر إلى الاحتراف"
                 titleEn="HTML from zero to professional"
