@@ -67,7 +67,7 @@ export const rustUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "rust",
           snippet:
-            'fn main() {\n    // loop returning a value: retry until success\n    let mut attempts = 0;\n    let result = loop {\n        attempts += 1;\n        if attempts == 3 {\n            break format!("succeeded on attempt {attempts}");\n        }\n    };\n    println!("{result}");\n\n    // Labeled break: exit the outer loop on first find\n    let grid = [[1, 2, 3], [4, 5, 6], [7, 8, 9]];\n    let mut found = None;\n    \'outer: for (r, row) in grid.iter().enumerate() {\n        for (c, value) in row.iter().enumerate() {\n            if *value == 5 {\n                found = Some((r, c));\n                break \'outer;\n            }\n        }\n    }\n    println!("found 5 at {found:?}");\n\n    let sum: i32 = (1..=10).sum();\n    println!("sum 1..=10 = {sum}");\n}',
+            'fn main() {\n    // حلقة تعيد قيمة: إعادة حتى نجاح\n    let mut attempts = 0;\n    let result = loop {\n        attempts += 1;\n        if attempts == 3 {\n            break format!("succeeded on attempt {attempts}");\n        }\n    };\n    println!("{result}");\n\n    // كسر موسوم: اخرج حلقة خارجية عند أول إيجاد\n    let grid = [[1, 2, 3], [4, 5, 6], [7, 8, 9]];\n    let mut found = None;\n    \'outer: for (r, row) in grid.iter().enumerate() {\n        for (c, value) in row.iter().enumerate() {\n            if *value == 5 {\n                found = Some((r, c));\n                break \'outer;\n            }\n        }\n    }\n    println!("found 5 at {found:?}");\n\n    let sum: i32 = (1..=10).sum();\n    println!("sum 1..=10 = {sum}");\n}',
           explanation: {
             ar: "حلقة تعيد قيمة نتيجتها، ووسم يكسر الخارجية فور العثور، ومدى شامل النهاية يجمع بمكرِّر آمن.",
             en: "A loop returns its result value, a label breaks the outer loop on finding, and an inclusive range sums with a safe iterator.",
@@ -105,7 +105,7 @@ export const rustUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "rust",
           snippet:
-            'fn classify(score: u32) -> &\'static str {\n    if score > 100 {\n        return "invalid"; // early exit keeps happy path flat\n    }\n    if score >= 90 {\n        "excellent"\n    } else if score >= 60 {\n        "pass"\n    } else {\n        "fail"\n    } // last expression is the return value\n}\n\nfn greet(name: &str) -> String {\n    greet_with(name, "hello") // fewer-parameter wrapper = default argument\n}\n\nfn greet_with(name: &str, prefix: &str) -> String {\n    format!("{prefix}, {name}")\n}\n\nfn main() {\n    for score in [95, 72, 40, 150] {\n        println!("{score} -> {}", classify(score));\n    }\n    println!("{}", greet("Sara"));\n    println!("{}", greet_with("Omar", "welcome"));\n}',
+            'fn classify(score: u32) -> &\'static str {\n    if score > 100 {\n        return "invalid"; // خروج مبكر يبقي مسارًا سعيدًا مسطحًا\n    }\n    if score >= 90 {\n        "excellent"\n    } else if score >= 60 {\n        "pass"\n    } else {\n        "fail"\n    } // آخر تعبير قيمة إرجاع\n}\n\nfn greet(name: &str) -> String {\n    greet_with(name, "hello") // غلاف وسائط أقل = وسيط افتراضي\n}\n\nfn greet_with(name: &str, prefix: &str) -> String {\n    format!("{prefix}, {name}")\n}\n\nfn main() {\n    for score in [95, 72, 40, 150] {\n        println!("{score} -> {}", classify(score));\n    }\n    println!("{}", greet("Sara"));\n    println!("{}", greet_with("Omar", "welcome"));\n}',
           explanation: {
             ar: "عقود أنواع صريحة وخروج مبكر وإرجاع تعبيري، وغلاف بوسائط أقل بديلًا اصطلاحيًا عن الوسائط الافتراضية.",
             en: "Explicit type contracts, early exit, and expression returns, with a fewer-parameter wrapper as the idiomatic default-argument alternative.",
@@ -563,10 +563,10 @@ export const rustUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "rust",
           snippet:
-            'fn main() {\n    // Copy types: stack values duplicate, original stays valid\n    let a = 42;\n    let b = a;\n    println!("copy: a={a} b={b} (both valid)");\n\n    // Move types: heap ownership transfers, original invalidated\n    let s1 = String::from("hello");\n    let s2 = s1; // move: s1 no longer valid\n    println!("move: s2={s2}");\n    // println!("{s1}"); // compile error: borrow of moved value\n\n    // Clone: explicit deep copy, both valid, visible cost\n    let s3 = s2.clone();\n    println!("clone: s2={s2} s3={s3} (both valid, heap copied)");\n}',
+            'fn main() {\n    // أنواع Copy: قيم مكدس تتكرر، أصلي يبقى صالحًا\n    let a = 42;\n    let b = a;\n    println!("copy: a={a} b={b} (both valid)");\n\n    // أنواع Move: ملكية heap تنتقل، أصلي يُبطل\n    let s1 = String::from("hello");\n    let s2 = s1; // نقل: s1 لم يعد صالحًا\n    println!("move: s2={s2}");\n    // println!("{s1}"); // خطأ ترجمة: استعارة قيمة منقولة\n\n    // Clone: نسخ عميق صريح، كلاهما صالح، كلفة ظاهرة\n    let s3 = s2.clone();\n    println!("clone: s2={s2} s3={s3} (both valid, heap copied)");\n}',
           explanation: {
             ar: "نسخ المكدس يبقي الأصل، ونقل الكومة يبطله، والاستنساخ الصريح يصنع نسخة مستقلة بكلفة مرئية.",
-            en: "Stack copy keeps the original, heap move invalidates it, and explicit clone makes an independent copy at visible cost.",
+            en: "Stack copy keeps the original, heap نقل يبطل it, and explicit clone makes an independent copy at visible cost.",
           },
           expectedOutput:
             "copy: a=42 b=42 (both valid)\nmove: s2=hello\nclone: s2=hello s3=hello (both valid, heap copied)",
@@ -601,7 +601,7 @@ export const rustUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "rust",
           snippet:
-            'fn consume(text: String) -> usize {\n    text.len() // text dropped here, heap freed deterministically\n}\n\nfn shout(text: String) -> String {\n    text.to_uppercase() // ownership in, new ownership out\n}\n\nfn main() {\n    let title = String::from("ownership");\n    let loud = shout(title); // title moved in, loud owns result\n    println!("loud={loud}");\n    // title is invalid here\n\n    let note = String::from("temporary");\n    let len = consume(note); // note consumed\n    println!("consumed length={len}");\n    // note is invalid here\n}',
+            'fn consume(text: String) -> usize {\n    text.len() // نص أُسقط هنا، heap حُرر حتميًا\n}\n\nfn shout(text: String) -> String {\n    text.to_uppercase() // ملكية داخل، ملكية جديدة خارج\n}\n\nfn main() {\n    let title = String::from("ownership");\n    let loud = shout(title); // عنوان نُقل داخل، loud يملك نتيجة\n    println!("loud={loud}");\n    // عنوان غير صالح هنا\n\n    let note = String::from("temporary");\n    let len = consume(note); // ملاحظة مستهلكة\n    println!("consumed length={len}");\n    // ملاحظة غير صالحة هنا\n}',
           explanation: {
             ar: "دوال تستهلك أو تحوّل بنقل الملكية ذهابًا وإيابًا بلا استنساخ، والتحرير حتمي عند نهاية النطاق.",
             en: "Functions consume or transform by moving ownership back and forth with no cloning, and freeing is deterministic at scope end.",
@@ -720,7 +720,7 @@ export const rustUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "rust",
           snippet:
-            'struct Resource {\n    name: &\'static str,\n}\n\nimpl Drop for Resource {\n    fn drop(&mut self) {\n        println!("dropping {}", self.name);\n    }\n}\n\nfn main() {\n    let _first = Resource { name: "first" };\n    {\n        let _second = Resource { name: "second" };\n        println!("inside inner scope");\n    } // second dropped here, deterministically\n    println!("back in outer scope");\n    let moved = Resource { name: "moved" };\n    let _owner = moved; // ownership moves, drop happens once at end\n    println!("end of main");\n} // first and moved dropped here in reverse order\n',
+            'struct Resource {\n    name: &\'static str,\n}\n\nimpl Drop for Resource {\n    fn drop(&mut self) {\n        println!("dropping {}", self.name);\n    }\n}\n\nfn main() {\n    let _first = Resource { name: "first" };\n    {\n        let _second = Resource { name: "second" };\n        println!("inside inner scope");\n    } // ثانٍ أُسقط هنا، حتميًا\n    println!("back in outer scope");\n    let moved = Resource { name: "moved" };\n    let _owner = moved; // ملكية تنتقل، إسقاط يحدث مرة عند نهاية\n    println!("end of main");\n} // أول ومنقول أُسقطا هنا بترتيب عكسي\n',
           explanation: {
             ar: "تحرير حتمي عند خروج النطاق بترتيب عكسي، والنقل لا يكرر التحرير أبدًا؛ مالك واحد يعني موتًا واحدًا.",
             en: "Deterministic freeing at scope exit in reverse order, and moves never duplicate freeing; one owner means one death.",
@@ -804,7 +804,7 @@ export const rustUnit1Part2Lessons: CourseLesson[] = [
         },
         solution: {
           language: "rust",
-          code: 'fn clean(text: String) -> String {\n    text.trim().to_string()\n}\n\nfn shout(text: String) -> String {\n    text.to_uppercase()\n}\n\nfn prefix(text: String) -> String {\n    format!("[{text}]")\n}\n\nfn main() {\n    let raw = String::from("  ownership matters  ");\n    let result = prefix(shout(clean(raw))); // moves through the chain\n    println!("{result} ({} chars)", result.chars().count());\n    // raw is invalid here: moved into clean\n}',
+          code: 'fn clean(text: String) -> String {\n    text.trim().to_string()\n}\n\nfn shout(text: String) -> String {\n    text.to_uppercase()\n}\n\nfn prefix(text: String) -> String {\n    format!("[{text}]")\n}\n\nfn main() {\n    let raw = String::from("  ownership matters  ");\n    let result = prefix(shout(clean(raw))); // ينتقل عبر سلسلة\n    println!("{result} ({} chars)", result.chars().count());\n    // raw غير صالح هنا: نُقل لـclean\n}',
           explanation: {
             ar: "ملكية تنتقل عبر سلسلة تحويلات بلا استنساخ ولا تحرير مزدوج؛ مالك واحد في كل لحظة.",
             en: "Ownership moves through a transformation chain with no cloning or double free; one owner at every moment.",
@@ -838,7 +838,7 @@ export const rustUnit1Part2Lessons: CourseLesson[] = [
         },
         solution: {
           language: "rust",
-          code: 'fn main() {\n    // Copy: stack bits duplicated, trivial cost\n    let n = 7;\n    let m = n;\n    println!("copy number: n={n} m={m}");\n\n    // Copy tuple: all elements Copy\n    let point = (3, 4);\n    let same = point;\n    println!("copy tuple: point={point:?} same={same:?}");\n\n    // Move: pointer/length/capacity words only, heap data untouched\n    let s = String::from("moved");\n    let t = s;\n    println!("move string: t={t}");\n    // println!("{s}"); // rejected: borrow of moved value\n\n    // Clone: new heap allocation + full data copy, visible cost\n    let u = t.clone();\n    println!("clone string: t={t} u={u}");\n}',
+          code: 'fn main() {\n    // Copy: بتات مكدس مكررة، كلفة تافهة\n    let n = 7;\n    let m = n;\n    println!("copy number: n={n} m={m}");\n\n    // tuple Copy: كل عناصر Copy\n    let point = (3, 4);\n    let same = point;\n    println!("copy tuple: point={point:?} same={same:?}");\n\n    // Move: كلمات مؤشر/طول/سعة فقط، بيانات heap بلا لمس\n    let s = String::from("moved");\n    let t = s;\n    println!("move string: t={t}");\n    // println!("{s}"); // مرفوض: استعارة قيمة منقولة\n\n    // Clone: تخصيص heap جديد + نسخ بيانات كامل، كلفة ظاهرة\n    let u = t.clone();\n    println!("clone string: t={t} u={u}");\n}',
           explanation: {
             ar: "أربع عمليات بكلف مختلفة تمامًا، والمترجم يفرض قواعد كل منها ساكنًا بلا كلفة تتبع وقت تشغيل.",
             en: "Four operations with entirely different costs, each rule compiler-enforced statically with no runtime tracking cost.",
@@ -898,7 +898,7 @@ export const rustUnit1Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// rust-ownership-move-copy-demo.js\nlet a = 42, b = a;\nconsole.log("copy: a=" + a + " b=" + b + " (both valid)");\nlet s1 = "hello"; let s2 = s1; s1 = null; // move invalidates\nconsole.log("move: s2=" + s2);\nconsole.log("using s1 now is a compile error in Rust");\nlet s3 = s2.slice(); // clone: independent copy\nconsole.log("clone: s2=" + s2 + " s3=" + s3 + " (both valid)");',
+    code: '// rust-ownership-move-copy-demo.js\nlet a = 42, b = a;\nconsole.log("copy: a=" + a + " b=" + b + " (both valid)");\nlet s1 = "hello"; let s2 = s1; s1 = null; // نقل يبطل\nconsole.log("move: s2=" + s2);\nconsole.log("using s1 now is a compile error in Rust");\nlet s3 = s2.slice(); // clone: نسخة مستقلة\nconsole.log("clone: s2=" + s2 + " s3=" + s3 + " (both valid)");',
     quiz: [
       {
         questionAr:
@@ -1056,7 +1056,7 @@ export const rustUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "rust",
           snippet:
-            'fn word_count(text: &str) -> usize {\n    text.split_whitespace().count()\n}\n\nfn append_tag(text: &mut String, tag: &str) {\n    text.push_str(tag);\n}\n\nfn main() {\n    let mut title = String::from("borrowing rules");\n    let first = &title;   // shared reader\n    let second = &title;  // another shared reader: fine together\n    println!("readers: {first} | {second} ({} words)", word_count(first));\n    // readers end at last use above\n\n    append_tag(&mut title, " [rust]"); // exclusive writer, briefly\n    println!("after exclusive write: {title}");\n    println!("owner still owns: {} words", word_count(&title));\n}',
+            'fn word_count(text: &str) -> usize {\n    text.split_whitespace().count()\n}\n\nfn append_tag(text: &mut String, tag: &str) {\n    text.push_str(tag);\n}\n\nfn main() {\n    let mut title = String::from("borrowing rules");\n    let first = &title;   // قارئ مشترك\n    let second = &title;  // قارئ مشترك آخر: سليم معًا\n    println!("readers: {first} | {second} ({} words)", word_count(first));\n    // قراء ينتهون عند آخر استخدام أعلاه\n\n    append_tag(&mut title, " [rust]"); // كاتب حصري، قصيرًا\n    println!("after exclusive write: {title}");\n    println!("owner still owns: {} words", word_count(&title));\n}',
           explanation: {
             ar: "قرّاء مشتركون معًا ثم كاتب حصري قصير ثم عودة المالك؛ القاعدة الذهبية بلا استهلاك ولا استنساخ.",
             en: "Shared readers together, then a brief exclusive writer, then the owner returns; the golden rule with no consumption or cloning.",
@@ -1219,7 +1219,7 @@ export const rustUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "rust",
           snippet:
-            'fn main() {\n    let mut numbers = vec![1, 2, 3, 4];\n    // Collect-then-apply: no modification during iteration\n    let additions: Vec<i32> = numbers.iter().map(|n| n * 10).collect();\n    numbers.extend(additions);\n    println!("after collect-then-apply: {numbers:?}");\n\n    // Index instead of reference across a push\n    let first_index = 0;\n    numbers.push(99); // may reallocate; index stays meaningful\n    println!("first by index: {}", numbers[first_index]);\n\n    // Split borrowing: two non-overlapping mutable halves\n    let mut data = [1, 2, 3, 4];\n    let (left, right) = data.split_at_mut(2);\n    left[0] += 100;\n    right[0] += 1000;\n    println!("split halves modified: {data:?}");\n}',
+            'fn main() {\n    let mut numbers = vec![1, 2, 3, 4];\n    // اجمع-ثم-طبّق: بلا تعديل أثناء تكرار\n    let additions: Vec<i32> = numbers.iter().map(|n| n * 10).collect();\n    numbers.extend(additions);\n    println!("after collect-then-apply: {numbers:?}");\n\n    // فهرس بدل مرجع عبر push\n    let first_index = 0;\n    numbers.push(99); // قد يعيد تخصيص؛ فهرس يبقى ذا معنى\n    println!("first by index: {}", numbers[first_index]);\n\n    // استعارة مقسمة: نصفان قابلان تعديل غير متداخلين\n    let mut data = [1, 2, 3, 4];\n    let (left, right) = data.split_at_mut(2);\n    left[0] += 100;\n    right[0] += 1000;\n    println!("split halves modified: {data:?}");\n}',
           explanation: {
             ar: "جمع ثم تطبيق وفهرس بدل مرجع وفصل استعارة؛ حلول اصطلاحية لأخطاء حقيقية كان الفاحص يمنعها.",
             en: "Collect-then-apply, index instead of reference, and split borrowing; idiomatic solutions to real bugs the checker was preventing.",
@@ -1397,7 +1397,7 @@ export const rustUnit1Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// rust-borrowing-slices-demo.js\nlet title = "borrowing rules";\nconsole.log("readers: " + title + " | " + title + " (2 words)");\ntitle += " [rust]"; // exclusive write, briefly\nconsole.log("after exclusive write: " + title);\nconsole.log("first of owned: hello");\nconsole.log("array average: 25; vec average: 15; slice average: 25");',
+    code: '// rust-borrowing-slices-demo.js\nlet title = "borrowing rules";\nconsole.log("readers: " + title + " | " + title + " (2 words)");\ntitle += " [rust]"; // كتابة حصرية، قصيرًا\nconsole.log("after exclusive write: " + title);\nconsole.log("first of owned: hello");\nconsole.log("array average: 25; vec average: 15; slice average: 25");',
     quiz: [
       {
         questionAr:
@@ -1720,7 +1720,7 @@ export const rustUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "rust",
           snippet:
-            'fn analyze_words(text: &str) -> usize {\n    text.split_whitespace().count()\n}\n\nfn main() {\n    // In the real project these live under #[cfg(test)] in src/lib.rs\n    // and run with `cargo test`. Here they print as a smoke check.\n    let cases = [\n        ("hello rust world", 3),\n        ("", 0),\n        ("   ", 0),\n        ("الملكية والاستعارة أساس", 3),\n        ("one", 1),\n    ];\n    for (text, expected) in cases {\n        let actual = analyze_words(text);\n        let status = if actual == expected { "PASS" } else { "FAIL" };\n        println!("{status}: [{text}] words={actual} expected={expected}");\n    }\n}',
+            'fn analyze_words(text: &str) -> usize {\n    text.split_whitespace().count()\n}\n\nfn main() {\n    // في مشروع حقيقي هذه تعيش تحت #[cfg(test)] في src/lib.rs\n    // and run with `cargo test`. Here they print as a smoke check.\n    let cases = [\n        ("hello rust world", 3),\n        ("", 0),\n        ("   ", 0),\n        ("الملكية والاستعارة أساس", 3),\n        ("one", 1),\n    ];\n    for (text, expected) in cases {\n        let actual = analyze_words(text);\n        let status = if actual == expected { "PASS" } else { "FAIL" };\n        println!("{status}: [{text}] words={actual} expected={expected}");\n    }\n}',
           explanation: {
             ar: "حالات مركز وحواف ويونيكود بتوقعات دقيقة؛ منطق مختبر لا مدّعى.",
             en: "Center, edge, and Unicode cases with precise expectations; tested logic, not claimed logic.",

@@ -222,7 +222,7 @@ export const rustUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "rust",
           snippet:
-            'fn parse_port(text: &str) -> Option<u16> {\n    text.parse().ok()\n}\n\nfn connect(text: &str) -> String {\n    let Some(port) = parse_port(text) else {\n        return format!("invalid port: {text}");\n    };\n    // Happy path stays flat after let-else\n    format!("connecting to port {port}")\n}\n\nfn main() {\n    println!("{}", connect("8080"));\n    println!("{}", connect("abc"));\n\n    let maybe_name: Option<&str> = Some("Sara");\n    if let Some(name) = maybe_name {\n        println!("hello, {name}");\n    }\n\n    let point = (3, 4);\n    let (x, y) = point;\n    println!("point x={x} y={y}");\n}',
+            'fn parse_port(text: &str) -> Option<u16> {\n    text.parse().ok()\n}\n\nfn connect(text: &str) -> String {\n    let Some(port) = parse_port(text) else {\n        return format!("invalid port: {text}");\n    };\n    // مسار سعيد يبقى مسطحًا بعد let-else\n    format!("connecting to port {port}")\n}\n\nfn main() {\n    println!("{}", connect("8080"));\n    println!("{}", connect("abc"));\n\n    let maybe_name: Option<&str> = Some("Sara");\n    if let Some(name) = maybe_name {\n        println!("hello, {name}");\n    }\n\n    let point = (3, 4);\n    let (x, y) = point;\n    println!("point x={x} y={y}");\n}',
           explanation: {
             ar: "فك أو خروج مبكر ومسار سعيد مسطح وحالة واحدة مختصرة بوعي بما يُتجاهل.",
             en: "Destructure-or-exit-early with flat happy path and one consciously shortened case.",
@@ -1093,7 +1093,7 @@ export const rustUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "rust",
           snippet:
-            'use std::collections::HashMap;\n\nfn main() {\n    let text = "rust ownership rust borrowing rust safety";\n    let mut counts: HashMap<&str, usize> = HashMap::new();\n    for word in text.split_whitespace() {\n        *counts.entry(word).or_insert(0) += 1;\n    }\n    let mut ranked: Vec<(&str, usize)> = counts.into_iter().collect();\n    ranked.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(b.0)));\n    for (word, count) in ranked {\n        println!("{word}: {count}");\n    }\n\n    // Grouping with entry API\n    let mut groups: HashMap<&str, Vec<i32>> = HashMap::new();\n    for (group, value) in [("a", 1), ("b", 2), ("a", 3)] {\n        groups.entry(group).or_default().push(value);\n    }\n    println!("groups: {groups:?}");\n}',
+            'use std::collections::HashMap;\n\nfn main() {\n    let text = "rust ownership rust borrowing rust safety";\n    let mut counts: HashMap<&str, usize> = HashMap::new();\n    for word in text.split_whitespace() {\n        *counts.entry(word).or_insert(0) += 1;\n    }\n    let mut ranked: Vec<(&str, usize)> = counts.into_iter().collect();\n    ranked.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(b.0)));\n    for (word, count) in ranked {\n        println!("{word}: {count}");\n    }\n\n    // تجميع بـentry API\n    let mut groups: HashMap<&str, Vec<i32>> = HashMap::new();\n    for (group, value) in [("a", 1), ("b", 2), ("a", 3)] {\n        groups.entry(group).or_default().push(value);\n    }\n    println!("groups: {groups:?}");\n}',
           explanation: {
             ar: "عدّ وتجميع ببحث دخول واحد وترتيب عرض صريح؛ نمط يومي أنيق بلا فحص مزدوج.",
             en: "Counting and grouping with one entry lookup and explicit display sorting; an elegant daily pattern with no double check.",
@@ -1218,7 +1218,7 @@ export const rustUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "rust",
           snippet:
-            'fn main() {\n    let mut report = String::with_capacity(64);\n    report.push_str("report:");\n    for item in ["alpha", "beta", "gamma"] {\n        report.push(\' \');\n        report.push_str(item);\n    }\n    println!("{report} (len={} capacity={})", report.len(), report.capacity());\n\n    let joined: String = ["one", "two", "three"].join(", ");\n    println!("joined: {joined}");\n\n    // Buffer reuse: clear and refill without new allocation\n    let mut buffer = String::with_capacity(32);\n    for n in 1..=3 {\n        buffer.clear();\n        buffer.push_str(&format!("iteration {n}"));\n        println!("{buffer} (capacity stays {})", buffer.capacity());\n    }\n}',
+            'fn main() {\n    let mut report = String::with_capacity(64);\n    report.push_str("report:");\n    for item in ["alpha", "beta", "gamma"] {\n        report.push(\' \');\n        report.push_str(item);\n    }\n    println!("{report} (len={} capacity={})", report.len(), report.capacity());\n\n    let joined: String = ["one", "two", "three"].join(", ");\n    println!("joined: {joined}");\n\n    // إعادة استخدام مخزن: امسح وأعد ملء دون تخصيص جديد\n    let mut buffer = String::with_capacity(32);\n    for n in 1..=3 {\n        buffer.clear();\n        buffer.push_str(&format!("iteration {n}"));\n        println!("{buffer} (capacity stays {})", buffer.capacity());\n    }\n}',
           explanation: {
             ar: "بناء مملوك بسعة محجوزة وإعادة استخدام مخزن بلا تخصيصات متكررة؛ كلفة مرئية مدارة.",
             en: "Owned building with reserved capacity and buffer reuse without repeated allocations; visible managed cost.",
@@ -1557,7 +1557,7 @@ export const rustUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "rust",
           snippet:
-            'fn main() {\n    // Lazy chain over an infinite range, stopped by take\n    let first_even_squares: Vec<i64> = (1..)\n        .filter(|n| n % 2 == 0)\n        .map(|n| n * n)\n        .take(5)\n        .collect();\n    println!("first even squares: {first_even_squares:?}");\n\n    let total = (1..=100)\n        .filter(|n| n % 3 == 0 || n % 5 == 0)\n        .fold(0, |acc, n| acc + n);\n    println!("sum divisible by 3 or 5 to 100: {total}");\n\n    let names = ["Sara", "Omar", "Lina", "Adam"];\n    let long_names: Vec<&&str> = names.iter().filter(|n| n.len() > 3).collect();\n    println!("names longer than 3: {long_names:?}");\n}',
+            'fn main() {\n    // سلسلة كسولة على نطاق لانهائي، موقفة بـtake\n    let first_even_squares: Vec<i64> = (1..)\n        .filter(|n| n % 2 == 0)\n        .map(|n| n * n)\n        .take(5)\n        .collect();\n    println!("first even squares: {first_even_squares:?}");\n\n    let total = (1..=100)\n        .filter(|n| n % 3 == 0 || n % 5 == 0)\n        .fold(0, |acc, n| acc + n);\n    println!("sum divisible by 3 or 5 to 100: {total}");\n\n    let names = ["Sara", "Omar", "Lina", "Adam"];\n    let long_names: Vec<&&str> = names.iter().filter(|n| n.len() > 3).collect();\n    println!("names longer than 3: {long_names:?}");\n}',
           explanation: {
             ar: "كسل يوقف عند الحاجة وطي يراكم بلا وسيطات؛ تصريحي واضح بأداء حلقة يدوية.",
             en: "Laziness stops at need and fold accumulates without intermediates; clear declarative at hand-loop performance.",
@@ -1595,7 +1595,7 @@ export const rustUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "rust",
           snippet:
-            'fn apply_twice<F: Fn(i32) -> i32>(value: i32, f: F) -> i32 {\n    f(f(value))\n}\n\nfn main() {\n    let factor = 3;\n    let multiply = |n| n * factor; // captures factor by reference\n    println!("apply twice multiply by {factor}: {}", apply_twice(5, multiply));\n\n    let mut count = 0;\n    let mut tick = || {\n        count += 1; // captures count mutably: FnMut\n        count\n    };\n    println!("tick: {} {}", tick(), tick());\n\n    let owned = String::from("moved into closure");\n    let show = move || owned; // move: closure owns the string\n    println!("{}", show());\n    // owned is invalid here: moved into the closure\n}',
+            'fn apply_twice<F: Fn(i32) -> i32>(value: i32, f: F) -> i32 {\n    f(f(value))\n}\n\nfn main() {\n    let factor = 3;\n    let multiply = |n| n * factor; // يلتقط factor بمرجع\n    println!("apply twice multiply by {factor}: {}", apply_twice(5, multiply));\n\n    let mut count = 0;\n    let mut tick = || {\n        count += 1; // يلتقط count قابل تعديل: FnMut\n        count\n    };\n    println!("tick: {} {}", tick(), tick());\n\n    let owned = String::from("moved into closure");\n    let show = move || owned; // نقل: إغلاق يملك سلسلة\n    println!("{}", show());\n    // مملوك غير صالح هنا: نُقل لإغلاق\n}',
           explanation: {
             ar: "التقاط قراءة وتعديل ونقل بسمات معلنة؛ إغلاقات آمنة العمر بلا جامع ولا مراجع معلقة.",
             en: "Read, modify, and move capture with declared traits; lifetime-safe closures with no GC or dangling references.",
@@ -1833,7 +1833,7 @@ export const rustUnit2Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "rust",
-          code: '// Fn: transformer only reads captures, called repeatedly\nfn transform<F: Fn(i32) -> i32>(values: &[i32], f: F) -> Vec<i32> {\n    values.iter().map(|v| f(*v)).collect()\n}\n\n// FnMut: generator modifies captured counter between calls\nfn generate<F: FnMut() -> u32>(count: usize, mut f: F) -> Vec<u32> {\n    (0..count).map(|_| f()).collect()\n}\n\nfn main() {\n    let factor = 10;\n    println!("transformed: {:?}", transform(&[1, 2, 3], |n| n * factor));\n\n    let mut next = 0;\n    let ids = generate(4, || {\n        next += 1;\n        next\n    });\n    println!("generated ids: {ids:?}");\n}',
+          code: '// Fn: محول يقرأ التقطات فقط، منادى متكررًا\nfn transform<F: Fn(i32) -> i32>(values: &[i32], f: F) -> Vec<i32> {\n    values.iter().map(|v| f(*v)).collect()\n}\n\n// FnMut: مولّد يعدّل عدّادًا ملتقطًا بين استدعاءات\nfn generate<F: FnMut() -> u32>(count: usize, mut f: F) -> Vec<u32> {\n    (0..count).map(|_| f()).collect()\n}\n\nfn main() {\n    let factor = 10;\n    println!("transformed: {:?}", transform(&[1, 2, 3], |n| n * factor));\n\n    let mut next = 0;\n    let ids = generate(4, || {\n        next += 1;\n        next\n    });\n    println!("generated ids: {ids:?}");\n}',
           explanation: {
             ar: "سمات إغلاق بأضعف كافٍ وتبرير معلن؛ عقود دقيقة تقبل أوسع مستدعين آمنين.",
             en: "Closure traits at weakest sufficient with declared justification; precise contracts accepting widest safe callers.",

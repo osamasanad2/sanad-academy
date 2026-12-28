@@ -68,7 +68,7 @@ export const rustUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "rust",
           snippet:
-            'fn greet(name: &str) -> String {\n    format!("hello, {name}")\n}\n\nfn main() {\n    let owner = String::from("Sara"); // owner owns the heap string\n    let message = greet(&owner);      // borrow: read without taking ownership\n    println!("{message}");\n    println!("owner still valid: {owner}"); // borrow ended, owner usable\n\n    let moved = owner; // ownership moves; `owner` is now invalid\n    println!("moved owner: {moved}");\n    // println!("{owner}"); // compile error: borrow of moved value\n}',
+            'fn greet(name: &str) -> String {\n    format!("hello, {name}")\n}\n\nfn main() {\n    let owner = String::from("Sara"); // مالك يملك سلسلة heap\n    let message = greet(&owner);      // استعارة: اقرأ دون أخذ ملكية\n    println!("{message}");\n    println!("owner still valid: {owner}"); // استعارة انتهت، مالك قابل استخدام\n\n    let moved = owner; // ownership moves; `owner` is now invalid\n    println!("moved owner: {moved}");\n    // println!("{owner}"); // خطأ ترجمة: استعارة قيمة منقولة\n}',
           explanation: {
             ar: "استعارة بمرجع تبقي المالك صالحًا، والنقل ينقل الملكية ويبطل الأصل؛ المترجم يمنع أي استخدام بعد النقل وقت الترجمة.",
             en: "Borrowing by reference keeps the owner valid, while a move transfers ownership and invalidates the original; the compiler forbids any use after move at compile time.",
@@ -106,7 +106,7 @@ export const rustUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "rust",
           snippet:
-            'fn main() {\n    // Zero-cost abstraction: this iterator chain compiles to a tight loop,\n    // with no intermediate collections and no runtime dispatch.\n    let total: i64 = (1..=1_000_000i64)\n        .filter(|n| n % 2 == 0)\n        .map(|n| n * n)\n        .sum();\n    println!("sum of even squares 1..=1_000_000 = {total}");\n\n    // Deterministic drop: resources are freed exactly at scope exit.\n    {\n        let buffer = vec![0u8; 1024 * 1024];\n        println!("buffer alive: {} bytes", buffer.len());\n    } // buffer freed here, deterministically, no GC involved\n    println!("buffer freed at scope exit");\n}',
+            'fn main() {\n    // تجريد صفر كلفة: سلسلة مكرر هذه تترجم لحلقة محكمة,\n    // بلا مجموعات وسيطة وبلا إرسال تشغيل.\n    let total: i64 = (1..=1_000_000i64)\n        .filter(|n| n % 2 == 0)\n        .map(|n| n * n)\n        .sum();\n    println!("sum of even squares 1..=1_000_000 = {total}");\n\n    // إسقاط حتمي: موارد تُحرر تمامًا عند خروج نطاق.\n    {\n        let buffer = vec![0u8; 1024 * 1024];\n        println!("buffer alive: {} bytes", buffer.len());\n    } // مخزن حُرر هنا، حتميًا، بلا GC معني\n    println!("buffer freed at scope exit");\n}',
           explanation: {
             ar: "سلسلة مكرِّرات تعبيرية تُترجم إلى حلقة محكمة بلا مجموعات وسيطة، وتحرير حتمي عند خروج النطاق بلا جامع قمامة.",
             en: "An expressive iterator chain compiles to a tight loop with no intermediate collections, and freeing is deterministic at scope exit with no garbage collector.",
@@ -231,7 +231,7 @@ export const rustUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "rust",
           snippet:
-            'fn find_user(id: u32) -> Option<&\'static str> {\n    match id {\n        1 => Some("Sara"),\n        2 => Some("Omar"),\n        _ => None, // absence is a value you must handle, never null\n    }\n}\n\nfn parse_port(text: &str) -> Result<u16, String> {\n    let port: u16 = text.parse().map_err(|_| format!("not a number: {text}"))?;\n    if port == 0 {\n        return Err("port must not be zero".to_string());\n    }\n    Ok(port)\n}\n\nfn main() {\n    for id in [1, 99] {\n        match find_user(id) {\n            Some(name) => println!("id={id} name={name}"),\n            None => println!("id={id} not found"),\n        }\n    }\n    for text in ["8080", "0", "abc"] {\n        match parse_port(text) {\n            Ok(port) => println!("port ok: {port}"),\n            Err(e) => println!("port error: {e}"),\n        }\n    }\n}',
+            'fn find_user(id: u32) -> Option<&\'static str> {\n    match id {\n        1 => Some("Sara"),\n        2 => Some("Omar"),\n        _ => None, // غياب قيمة يجب تعالجها، أبدًا null\n    }\n}\n\nfn parse_port(text: &str) -> Result<u16, String> {\n    let port: u16 = text.parse().map_err(|_| format!("not a number: {text}"))?;\n    if port == 0 {\n        return Err("port must not be zero".to_string());\n    }\n    Ok(port)\n}\n\nfn main() {\n    for id in [1, 99] {\n        match find_user(id) {\n            Some(name) => println!("id={id} name={name}"),\n            None => println!("id={id} not found"),\n        }\n    }\n    for text in ["8080", "0", "abc"] {\n        match parse_port(text) {\n            Ok(port) => println!("port ok: {port}"),\n            Err(e) => println!("port error: {e}"),\n        }\n    }\n}',
           explanation: {
             ar: "الغياب قيمة `Option` والفشل قيمة `Result`، وكلاهما يُعالج صراحة بمطابقة أنماط شاملة بلا `null` ولا استثناءات.",
             en: "Absence is an Option value and failure a Result value, both handled explicitly with exhaustive pattern matching—no null, no exceptions.",
@@ -315,7 +315,7 @@ export const rustUnit1Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "rust",
-          code: 'fn stats(text: &str) -> (usize, usize) {\n    (text.len(), text.split_whitespace().count())\n}\n\nfn shout(text: String) -> String {\n    text.to_uppercase()\n}\n\nfn main() {\n    let title = String::from("rust ownership matters");\n    let (bytes, words) = stats(&title); // borrow only\n    println!("before move: {title} ({bytes} bytes, {words} words)");\n\n    let loud = shout(title); // ownership moves into shout\n    println!("after move: {loud}");\n    // println!("{title}"); // rejected: borrow of moved value\n}',
+          code: 'fn stats(text: &str) -> (usize, usize) {\n    (text.len(), text.split_whitespace().count())\n}\n\nfn shout(text: String) -> String {\n    text.to_uppercase()\n}\n\nfn main() {\n    let title = String::from("rust ownership matters");\n    let (bytes, words) = stats(&title); // استعارة فقط\n    println!("before move: {title} ({bytes} bytes, {words} words)");\n\n    let loud = shout(title); // ملكية تنتقل لـshout\n    println!("after move: {loud}");\n    // println!("{title}"); // مرفوض: استعارة قيمة منقولة\n}',
           explanation: {
             ar: "الاستعارة أبقت المالك صالحًا، والنقل أبطله وأعاد قيمة جديدة؛ التوقيعات تعلن العقد والمترجم يفرضه.",
             en: "Borrowing kept the owner valid; the move invalidated it and returned a new value; signatures declare the contract and the compiler enforces it.",
@@ -409,7 +409,7 @@ export const rustUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// rust-mental-model-demo.js\n// Simulates ownership, borrowing, moves, and deterministic freeing.\nlet owner = { value: "Sara", alive: true };\nfunction borrow(v) { return "hello, " + v.value; }\nconsole.log(borrow(owner));\nconsole.log("owner still valid: " + owner.value);\nlet moved = owner; owner = null; // move invalidates the original\nconsole.log("moved owner: " + moved.value);\nconsole.log("using owner now would be a compile error in Rust");\n// Deterministic drop at scope exit, no GC:\n{ const buffer = new Array(1048576).fill(0);\n  console.log("buffer alive: " + buffer.length + " bytes"); }\nconsole.log("buffer freed at scope exit");\n// Option/Result instead of null/exceptions:\nfunction findUser(id) { return id === 1 ? { some: "Sara" } : { none: true }; }\nfor (const id of [1, 99]) { const r = findUser(id);\n  console.log("id=" + id + (r.some ? " name=" + r.some : " not found")); }',
+    code: '// rust-mental-model-demo.js\n// يحاكي ملكية واستعارة ونقلًا وتحريرًا حتميًا.\nlet owner = { value: "Sara", alive: true };\nfunction borrow(v) { return "hello, " + v.value; }\nconsole.log(borrow(owner));\nconsole.log("owner still valid: " + owner.value);\nlet moved = owner; owner = null; // نقل يبطل أصلي\nconsole.log("moved owner: " + moved.value);\nconsole.log("using owner now would be a compile error in Rust");\n// إسقاط حتمي عند خروج نطاق، بلا GC:\n{ const buffer = new Array(1048576).fill(0);\n  console.log("buffer alive: " + buffer.length + " bytes"); }\nconsole.log("buffer freed at scope exit");\n// Option/Result بدل null/استثناءات:\nfunction findUser(id) { return id === 1 ? { some: "Sara" } : { none: true }; }\nfor (const id of [1, 99]) { const r = findUser(id);\n  console.log("id=" + id + (r.some ? " name=" + r.some : " not found")); }',
     quiz: [
       {
         questionAr:
@@ -572,7 +572,7 @@ export const rustUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "rust",
           snippet:
-            '// Cargo.toml for this project would declare:\n// [package]\n// name = "sanad-tool"\n// version = "0.1.0"\n// edition = "2021"\n//\n// [dependencies]\n// (empty for now; each crate is one line with a SemVer requirement)\n\nfn main() {\n    let package = ("sanad-tool", "0.1.0", "2021");\n    println!("package: {} v{} (edition {})", package.0, package.1, package.2);\n    println!("binary entry: src/main.rs");\n    println!("library root: src/lib.rs (logic lives here, testable)");\n    println!("lockfile: Cargo.lock pins exact dependency versions");\n    println!("commands: cargo check | build | run | test | clippy | fmt");\n}',
+            '// Cargo.toml لهذا مشروع كان سيعلن:\n// [package]\n// name = "sanad-tool"\n// version = "0.1.0"\n// edition = "2021"\n//\n// [dependencies]\n// (empty for now; each crate is one line with a SemVer requirement)\n\nfn main() {\n    let package = ("sanad-tool", "0.1.0", "2021");\n    println!("package: {} v{} (edition {})", package.0, package.1, package.2);\n    println!("binary entry: src/main.rs");\n    println!("library root: src/lib.rs (logic lives here, testable)");\n    println!("lockfile: Cargo.lock pins exact dependency versions");\n    println!("commands: cargo check | build | run | test | clippy | fmt");\n}',
           explanation: {
             ar: "بنية موحدة لكل مشاريع `Rust`: بيان حزمة وإصدار لغوي معلن وملف قفل وأوامر موحدة يعرفها كل مطور.",
             en: "A uniform structure for all Rust projects: package manifest, declared edition, lockfile, and uniform commands every developer knows.",
@@ -610,7 +610,7 @@ export const rustUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "rust",
           snippet:
-            'fn main() {\n    // Simulating Cargo\'s resolution: requirement -> exact locked version.\n    let requirements = [\n        ("serde", "1.0", "1.0.219"),\n        ("tokio", "1", "1.43.0"),\n        ("clap", "4", "4.5.23"),\n    ];\n    for (name, req, locked) in requirements {\n        println!("{name}: requires {req} -> locked {locked} in Cargo.lock");\n    }\n    println!("commit Cargo.lock for binaries: reproducible builds everywhere");\n    println!("update explicitly with cargo update, then test");\n}',
+            'fn main() {\n    // محاكاة حل Cargo: متطلب -> نسخة مقفلة دقيقة.\n    let requirements = [\n        ("serde", "1.0", "1.0.219"),\n        ("tokio", "1", "1.43.0"),\n        ("clap", "4", "4.5.23"),\n    ];\n    for (name, req, locked) in requirements {\n        println!("{name}: requires {req} -> locked {locked} in Cargo.lock");\n    }\n    println!("commit Cargo.lock for binaries: reproducible builds everywhere");\n    println!("update explicitly with cargo update, then test");\n}',
           explanation: {
             ar: "متطلب دلالي مرن في `Cargo.toml` وإصدار دقيق مقفل في `Cargo.lock`؛ مرونة معلنة وقابلية تكرار مضمونة معًا.",
             en: "A flexible semantic requirement in Cargo.toml and an exact locked version in Cargo.lock; declared flexibility and guaranteed reproducibility together.",
@@ -814,7 +814,7 @@ export const rustUnit1Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "rust",
-          code: '// src/lib.rs\npub fn greeting(name: &str) -> String {\n    format!("hello, {name}, from the library")\n}\n\n#[cfg(test)]\nmod tests {\n    use super::greeting;\n\n    #[test]\n    fn greeting_includes_name() {\n        assert_eq!(greeting("Sara"), "hello, Sara, from the library");\n    }\n}\n\n// src/main.rs (thin binary over the library):\n// fn main() { println!("{}", sanad_tool::greeting("Sara")); }\n\nfn main() {\n    println!("{}", greeting("Sara"));\n    println!("structure: Cargo.toml, Cargo.lock, src/lib.rs, src/main.rs");\n    println!("commands: cargo check, cargo test, cargo clippy, cargo fmt");\n    println!("release: cargo build --release");\n}',
+          code: '// src/lib.rs\npub fn greeting(name: &str) -> String {\n    format!("hello, {name}, from the library")\n}\n\n#[cfg(test)]\nmod tests {\n    use super::greeting;\n\n    #[test]\n    fn greeting_includes_name() {\n        assert_eq!(greeting("Sara"), "hello, Sara, from the library");\n    }\n}\n\n// src/main.rs (ثنائي رشيق فوق مكتبة):\n// fn main() { println!("{}", sanad_tool::greeting("Sara")); }\n\nfn main() {\n    println!("{}", greeting("Sara"));\n    println!("structure: Cargo.toml, Cargo.lock, src/lib.rs, src/main.rs");\n    println!("commands: cargo check, cargo test, cargo clippy, cargo fmt");\n    println!("release: cargo build --release");\n}',
           explanation: {
             ar: "مكتبة قابلة للاختبار وثنائي رقيق فوقها وبنية موحدة؛ هذا قالب كل مشروع `Rust` احترافي لاحق في الدورة.",
             en: "A testable library with a thin binary over it and uniform structure; the template of every professional Rust project later in the course.",
@@ -848,7 +848,7 @@ export const rustUnit1Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "rust",
-          code: 'use std::hint::black_box;\nuse std::time::Instant;\n\n// Dev profile: no optimization + overflow checks -> slow, debuggable.\n// Release profile: full LLVM optimization -> the only valid perf measure.\nfn main() {\n    let start = Instant::now();\n    let mut total: u64 = 0;\n    for n in 1..=50_000_000u64 {\n        total = total.wrapping_add(black_box(n * n));\n    }\n    println!("total={total} elapsed={:?}", start.elapsed());\n    println!("build both: cargo run  vs  cargo run --release");\n}',
+          code: 'use std::hint::black_box;\nuse std::time::Instant;\n\n// ملف تطوير: بلا تحسين + فحوص فيض -> بطيء، قابل تصحيح.\n// ملف إصدار: تحسين LLVM كامل -> قياس أداء صالح وحيد.\nfn main() {\n    let start = Instant::now();\n    let mut total: u64 = 0;\n    for n in 1..=50_000_000u64 {\n        total = total.wrapping_add(black_box(n * n));\n    }\n    println!("total={total} elapsed={:?}", start.elapsed());\n    println!("build both: cargo run  vs  cargo run --release");\n}',
           explanation: {
             ar: "القياس نفسه بملفين مختلفين يعطي زمنين مختلفين جذريًا؛ الأداء يُقاس بالإصدار فقط، والتطوير للتنقيح.",
             en: "The same measurement under two profiles gives radically different times; performance is measured in release only, development is for debugging.",
@@ -908,7 +908,7 @@ export const rustUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// rust-cargo-toolchain-demo.js\n// Simulates Cargo structure, dependency locking, and profiles.\nconsole.log("package: sanad-tool v0.1.0 (edition 2021)");\nfor (const [name, req, locked] of [["serde","1.0","1.0.219"],["tokio","1","1.43.0"]])\n  console.log(name + ": requires " + req + " -> locked " + locked);\nconsole.log("cargo check: types+ownership, no codegen, fast");\nconsole.log("cargo build --release: full optimization, measure perf here only");\nconsole.log("channels: stable (production), beta (preview), nightly (experimental)");',
+    code: '// rust-cargo-toolchain-demo.js\n// يحاكي هيكل Cargo وقفل اعتماديات وملفات.\nconsole.log("package: sanad-tool v0.1.0 (edition 2021)");\nfor (const [name, req, locked] of [["serde","1.0","1.0.219"],["tokio","1","1.43.0"]])\n  console.log(name + ": requires " + req + " -> locked " + locked);\nconsole.log("cargo check: types+ownership, no codegen, fast");\nconsole.log("cargo build --release: full optimization, measure perf here only");\nconsole.log("channels: stable (production), beta (preview), nightly (experimental)");',
     quiz: [
       {
         questionAr:
@@ -1009,11 +1009,11 @@ export const rustUnit1Part1Lessons: CourseLesson[] = [
     titleAr:
       "الأنواع والمتغيرات: ثبات افتراضي وأنواع عددية دقيقة ولا تحويلات خفية",
     titleEn:
-      "Types and variables: immutable by default, precise numeric types, and no hidden conversions",
+      "Types and variables: ثابت افتراضيًا, precise numeric types, and no hidden conversions",
     summaryAr:
       "لغة `Rust` صارمة الأنواع بلا مساومة: كل قيمة لها نوع معلوم وقت الترجمة، والمتغيرات ثابتة (`Immutable`) افتراضيًا حتى تعلن `mut` صراحة، والتحويلات بين الأنواع لا تحدث خفية أبدًا بل بـ`as` أو دوال تحويل آمنة. نتعلم الأنواع العددية الدقيقة — أحجام صحيحة موقعة وغير موقعة وعائمة — والمنطقي والحرفي والسلاسل، والأنواع المركبة: الصفوف (`Tuples`) والمصفوفات (`Arrays`)، والتظليل (`Shadowing`) الذي يميز `Rust` عن غيرها، والتعبيرات مقابل العبارات (`Expressions vs Statements`) التي تجعل كل كتلة قيمة. هذه الصرامة ليست عبئًا بل توثيق قابل للتنفيذ يمنع فئات أخطاء كاملة قبل التشغيل.",
     summaryEn:
-      "Rust is uncompromisingly statically typed: every value has a compile-time-known type, variables are immutable by default until you explicitly declare mut, and conversions between types never happen hidden but via as or safe conversion functions. We learn precise numeric types—signed and unsigned integer sizes and floats—boolean and character and strings, compound types: tuples and arrays, shadowing that distinguishes Rust from others, and expressions versus statements making every block a value. This strictness is not a burden but executable documentation preventing whole error classes before runtime.",
+      "Rust is uncompromisingly statically typed: every value has a compile-time-known type, variables are ثابت افتراضيًا until you explicitly declare mut, and conversions between types never happen hidden but via as or safe conversion functions. We learn precise numeric types—signed and unsigned integer sizes and floats—boolean and character and strings, compound types: tuples and arrays, shadowing that distinguishes Rust from others, and expressions versus statements making every block a value. This strictness is not a burden but executable documentation preventing whole error classes before runtime.",
     duration: "105 دقيقة",
     source: "https://doc.rust-lang.org/book/",
     prerequisitesAr: [
@@ -1047,7 +1047,7 @@ export const rustUnit1Part1Lessons: CourseLesson[] = [
       "`Rust` لغة تعبيرات (`Expression Language`): أغلب البنى تعيد قيمة — كتلة `{ }` تعيد آخر تعبير بلا فاصلة منقوطة، و`if` تعبير يُسند ناتجه، و`match` تعبير، وحتى الحلقات قد تعيد قيمة بـ`break` مع قيمة. العبارة (`Statement`) تنفّذ ولا تعيد، والفاصلة المنقوطة تحوّل التعبير إلى عبارة تلقي قيمته. هذا الأسلوب يقلل المتغيرات المؤقتة والطفرات، ويجعل تدفق القيم واضحًا. الأنواع المركبة الأساسية: صف (`Tuple`) بأنواع مختلفة وفك تجميع بأنماط، ومصفوفة (`Array`) ثابتة الحجم على المكدس بفحص حدود وقت التشغيل يسبب `panic` عند التجاوز بدل فساد ذاكرة.",
     ],
     explanationEn: [
-      "Variables in Rust are immutable by default: let x = 5; cannot be reassigned, and whoever wants change declares let mut x = 5; explicitly. This inverts most languages' default and makes change a visible decision in code, so reviewers read intent instantly and the compiler prevents accidental assignments. Constants (const) are stricter: always annotated type, compile-time-known value, no fixed memory address. Shadowing redeclares the same name with a new value—and possibly type—useful for chained transformations without artificial names, and differs from mut because it truly creates a new variable.",
+      "Variables in Rust are ثابت افتراضيًا: let x = 5; cannot be reassigned, and whoever wants change declares let mut x = 5; explicitly. This inverts most languages' default and makes change a visible decision in code, so reviewers read intent instantly and the compiler prevents accidental assignments. Constants (const) are stricter: always annotated type, compile-time-known value, no fixed memory address. Shadowing redeclares the same name with a new value—and possibly type—useful for chained transformations without artificial names, and differs from mut because it truly creates a new variable.",
       "Numeric types are precise in size and sign: i8 to i128, u8 to u128, isize/usize at platform pointer size, and f32/f64 floats. Defaults are i32 for integers and f64 for floats. Precision means choosing what fits the domain—age in u8? No, it may overflow; element counts in usize; money in integer minor units, never floats. Arithmetic overflow in development builds panics, exposing the bug, and in release wraps silently by default unless you use explicit checked_, saturating_, or wrapping_ functions—in sensitive systems always use the explicit forms.",
       "There are no hidden conversions at all: i32 does not become i64 or f64 automatically; you write as for direct conversion—aware it may truncate—or From for guaranteed-safe conversions, or TryFrom for what may fail, returning Result. This explicitness prevents silent precision loss haunting other languages and makes every conversion a visible review point. Boolean bool accepts no numeric substitutes, char is a full four-byte Unicode scalar value not an ASCII byte, and strings are two types we will detail with ownership: owned heap String and borrowed &str slice.",
       "Rust is an expression language: most constructs return a value—a { } block returns its last expression without semicolon, if is an expression whose result is assigned, match is an expression, even loops can return a value via break with a value. A statement executes and returns nothing, and a semicolon turns an expression into a statement discarding its value. This style reduces temporaries and mutation and clarifies value flow. Basic compound types: a tuple of differing types destructured by patterns, and a fixed-size stack array with runtime bounds checking that panics on overflow instead of corrupting memory.",
@@ -1064,14 +1064,14 @@ export const rustUnit1Part1Lessons: CourseLesson[] = [
             "الثوابت `const` لقيَم المجال الثابتة — حدود وأسعار ومهلات — بنوع معلن وقيمة وقت ترجمة، تُضمّن في كل استخدام. ولاحظ استنتاج الأنواع (`Type Inference`): المترجم يستنتج نوع أغلب المتغيرات من القيمة والاستخدام، فتكتب الإعلانات فقط حيث يلزم التوثيق أو الغموض، كتحويل نص إلى عدد. الاستنتاج قوي لكنه لا يخفي الأنواع؛ هي معلومة دائمًا وقت الترجمة.",
           ],
           en: [
-            "Three ways to handle a name: immutable by default, declared mut changing with same type, and shadowing redeclaring with a new value or type. Shadowing is ideal for input transformations: read text becomes a number under the same name without input_str and input_num, each stage immutable after creation. The practical rule: start immutable, add mut only when logic truly demands it, and prefer shadowing for chained transformations.",
+            "Three ways to handle a name: ثابت افتراضيًا, declared mut changing with same type, and shadowing redeclaring with a new value or type. Shadowing is ideal for input transformations: read text becomes a number under the same name without input_str and input_num, each stage immutable after creation. The practical rule: start immutable, add mut only when logic truly demands it, and prefer shadowing for chained transformations.",
             "Constants const are for fixed domain values—limits, prices, timeouts—with annotated type and compile-time value, inlined at each use. Note type inference: the compiler infers most variables' types from value and use, so you annotate only where documentation or ambiguity requires, such as parsing text to a number. Inference is powerful but hides nothing; types are always compile-time known.",
           ],
         },
         code: {
           language: "rust",
           snippet:
-            'const MAX_RETRIES: u32 = 3;\n\nfn main() {\n    let x = 5;              // immutable by default\n    let x = x + 1;          // shadowing: new variable, same name\n    println!("shadowed x = {x}");\n\n    let mut counter = 0;    // explicit mut: intent is visible\n    counter += 1;\n    counter += 1;\n    println!("counter = {counter}, max retries = {MAX_RETRIES}");\n\n    let input = "42";                       // &str\n    let input: u32 = input.parse().unwrap(); // shadowed as u32\n    println!("parsed input = {input} (now a number)");\n}',
+            'const MAX_RETRIES: u32 = 3;\n\nfn main() {\n    let x = 5;              // ثابت افتراضيًا\n    let x = x + 1;          // تظليل: متغير جديد، نفس اسم\n    println!("shadowed x = {x}");\n\n    let mut counter = 0;    // mut صريح: نية ظاهرة\n    counter += 1;\n    counter += 1;\n    println!("counter = {counter}, max retries = {MAX_RETRIES}");\n\n    let input = "42";                       // &str\n    let input: u32 = input.parse().unwrap(); // مظلل u32\n    println!("parsed input = {input} (now a number)");\n}',
           explanation: {
             ar: "ثبات افتراضي وتغيير معلن بـ`mut` وتظليل للتحويلات؛ النية مرئية والمترجم يفرضها.",
             en: "Immutable by default, declared change with mut, shadowing for transformations; intent is visible and compiler-enforced.",
@@ -1109,7 +1109,7 @@ export const rustUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "rust",
           snippet:
-            'fn main() {\n    let count: usize = 42;              // sizes and counts\n    let temperature: i64 = -7;           // may be negative\n    let price_cents: u64 = 1999;        // money: integer minor units\n    println!("count={count} temp={temperature} price_cents={price_cents}");\n\n    let big: i64 = 300;\n    let small: u8 = u8::try_from(big).unwrap_or(255); // checked, no truncation\n    println!("300 as u8 checked -> {small}");\n\n    let widened: i64 = i64::from(42i32); // guaranteed-safe widening\n    println!("widened = {widened}");\n\n    let max = u8::MAX;\n    println!("checked_add overflow: {:?}", max.checked_add(1));\n    println!("saturating_add overflow: {}", max.saturating_add(1));\n}',
+            'fn main() {\n    let count: usize = 42;              // أحجام وأعداد\n    let temperature: i64 = -7;           // قد يكون سالبًا\n    let price_cents: u64 = 1999;        // مال: وحدات صغرى صحيحة\n    println!("count={count} temp={temperature} price_cents={price_cents}");\n\n    let big: i64 = 300;\n    let small: u8 = u8::try_from(big).unwrap_or(255); // مفحوص، بلا اقتطاع\n    println!("300 as u8 checked -> {small}");\n\n    let widened: i64 = i64::from(42i32); // توسيع آمن مضمون\n    println!("widened = {widened}");\n\n    let max = u8::MAX;\n    println!("checked_add overflow: {:?}", max.checked_add(1));\n    println!("saturating_add overflow: {}", max.saturating_add(1));\n}',
           explanation: {
             ar: "أحجام وإشارات بوعي بالمجال وتحويلات مفحوصة وتجاوز صريح السياسة؛ لا فقد ولا التفاف صامتان.",
             en: "Sizes and signs with domain awareness, checked conversions, and explicit overflow policy; no silent loss or wrapping.",
@@ -1229,7 +1229,7 @@ export const rustUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "rust",
           snippet:
-            'fn main() {\n    let score = 85;\n    let grade = if score >= 90 { "A" } else if score >= 80 { "B" } else { "C" };\n    println!("score={score} grade={grade}");\n\n    let point = (3.0f64, 4.0f64);\n    let (x, y) = point; // destructuring by pattern\n    let distance = (x * x + y * y).sqrt();\n    println!("point=({x}, {y}) distance={distance}");\n\n    let days = ["Mon", "Tue", "Wed", "Thu", "Fri"];\n    println!("workdays={} first={} last={}", days.len(), days[0], days[4]);\n\n    let doubled = {\n        let base = 21;\n        base * 2 // block value: no semicolon\n    };\n    println!("doubled = {doubled}");\n}',
+            'fn main() {\n    let score = 85;\n    let grade = if score >= 90 { "A" } else if score >= 80 { "B" } else { "C" };\n    println!("score={score} grade={grade}");\n\n    let point = (3.0f64, 4.0f64);\n    let (x, y) = point; // تفكيك بنمط\n    let distance = (x * x + y * y).sqrt();\n    println!("point=({x}, {y}) distance={distance}");\n\n    let days = ["Mon", "Tue", "Wed", "Thu", "Fri"];\n    println!("workdays={} first={} last={}", days.len(), days[0], days[4]);\n\n    let doubled = {\n        let base = 21;\n        base * 2 // قيمة كتلة: بلا فاصلة منقوطة\n    };\n    println!("doubled = {doubled}");\n}',
           explanation: {
             ar: "`if` وكتل تعيد قيمًا، وصفوف تفكك بأنماط، ومصفوفات ثابتة بفحص حدود آمن.",
             en: "if and blocks return values, tuples destructure by patterns, and fixed arrays have safe bounds checking.",
@@ -1313,7 +1313,7 @@ export const rustUnit1Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "rust",
-          code: 'fn main() {\n    let celsius = "36.5";\n    let celsius: f64 = celsius.parse().unwrap(); // shadowed: &str -> f64\n    let fahrenheit = celsius * 9.0 / 5.0 + 32.0;\n    let label = if celsius >= 30.0 {\n        "hot"\n    } else if celsius >= 15.0 {\n        "mild"\n    } else {\n        "cold"\n    };\n    println!("{celsius} C = {fahrenheit:.1} F ({label})");\n}',
+          code: 'fn main() {\n    let celsius = "36.5";\n    let celsius: f64 = celsius.parse().unwrap(); // مظلل: &str -> f64\n    let fahrenheit = celsius * 9.0 / 5.0 + 32.0;\n    let label = if celsius >= 30.0 {\n        "hot"\n    } else if celsius >= 15.0 {\n        "mild"\n    } else {\n        "cold"\n    };\n    println!("{celsius} C = {fahrenheit:.1} F ({label})");\n}',
           explanation: {
             ar: "تحويل بالتظليل وحساب وتصنيف بتعبيرات ثابتة؛ لا طفرات ولا أسماء مؤقتة مصطنعة.",
             en: "Shadowing conversion and immutable expression computation and classification; no mutation and no artificial temporary names.",
@@ -1347,7 +1347,7 @@ export const rustUnit1Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "rust",
-          code: 'fn main() {\n    let grades: [u8; 5] = [88, 92, 75, 100, 64];\n    let sum: u32 = grades.iter().map(|g| u32::from(*g)).sum();\n    let average = f64::from(sum) / grades.len() as f64;\n    let max = grades.iter().max().unwrap();\n    let min = grades.iter().min().unwrap();\n    println!("sum={sum} average={average:.1} max={max} min={min}");\n\n    match u8::try_from(sum) {\n        Ok(v) => println!("sum fits u8: {v}"),\n        Err(_) => println!("sum {sum} does not fit u8 (checked, no truncation)"),\n    }\n}',
+          code: 'fn main() {\n    let grades: [u8; 5] = [88, 92, 75, 100, 64];\n    let sum: u32 = grades.iter().map(|g| u32::from(*g)).sum();\n    let average = f64::from(sum) / grades.len() as f64;\n    let max = grades.iter().max().unwrap();\n    let min = grades.iter().min().unwrap();\n    println!("sum={sum} average={average:.1} max={max} min={min}");\n\n    match u8::try_from(sum) {\n        Ok(v) => println!("sum fits u8: {v}"),\n        Err(_) => println!("sum {sum} does not fit u8 (مفحوص، بلا اقتطاع)"),\n    }\n}',
           explanation: {
             ar: "توسيع آمن بـ`From` وتصغير مفحوص بـ`TryFrom`؛ كل تحويل قرار مرئي لا فقد صامت.",
             en: "Safe widening with From and checked narrowing with TryFrom; every conversion a visible decision, no silent loss.",
@@ -1407,7 +1407,7 @@ export const rustUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// rust-types-variables-demo.js\n// Simulates immutability, shadowing, and checked conversions.\nlet x = 5; x = x + 1; // shadowing in Rust: new binding\nconsole.log("shadowed x = " + x);\nlet input = "42"; input = parseInt(input, 10);\nconsole.log("parsed input = " + input + " (now a number)");\nconsole.log("300 as u8 checked -> 255 (no silent truncation)");\nconsole.log("checked_add overflow: None; saturating: 255");\nconst grade = 85 >= 80 ? "B" : "C";\nconsole.log("score=85 grade=" + grade + " (if is an expression)");',
+    code: '// rust-types-variables-demo.js\n// يحاكي ثباتًا وتظليلًا وتحويلات مفحوصة.\nlet x = 5; x = x + 1; // تظليل في Rust: ربط جديد\nconsole.log("shadowed x = " + x);\nlet input = "42"; input = parseInt(input, 10);\nconsole.log("parsed input = " + input + " (now a number)");\nconsole.log("300 as u8 checked -> 255 (no silent truncation)");\nconsole.log("checked_add overflow: None; saturating: 255");\nconst grade = 85 >= 80 ? "B" : "C";\nconsole.log("score=85 grade=" + grade + " (if is an expression)");',
     quiz: [
       {
         questionAr:
