@@ -9,7 +9,7 @@ export const linuxUnit2Part2Lessons: CourseLesson[] = [
       "من كورس الشبكات تعرف الطبقات؛ هنا أدوات لينكس التي تراها بها: ip للواجهات والعناوين والمسارات، ss للمقابس والمنافذ المستمعة، dig وresolvectl لـDNS، curl لاختبار HTTP، وufw أو nftables لجدار ناري بسياسة رفض افتراضية. تشخيص شبكة خادم منهج طبقات بأوامر محددة لكل طبقة.",
     summaryEn:
       "From the networking course you know layers; here are the Linux tools seeing them: ip for interfaces, addresses, routes; ss for sockets and listening ports; dig and resolvectl for DNS; curl for HTTP testing; ufw or nftables for a default-deny firewall. Server network diagnosis is layer method with specific commands per layer.",
-    duration: "70 دقيقة",
+    duration: "80 دقيقة",
     source: "https://man7.org/linux/man-pages/man8/ip.8.html",
     prerequisitesAr: [
       "كورس أساسيات الشبكات: عنونة وDNS وTCP ومنافذ.",
@@ -446,7 +446,7 @@ export const linuxUnit2Part2Lessons: CourseLesson[] = [
       "SSH باب إدارة الخوادم عن بعد، وباب المهاجمين الأول إن أُهمل. مصادقة مفاتيح Ed25519 بدل كلمات سر، وإعداد عميل ~/.ssh/config بأسماء مختصرة، وتحصين خادم: منع دخول root وكلمات السر بعد اختبار المفاتيح، وfail2ban أو حدود معدل. قاعدة ذهبية واحدة تحكم كل تغيير: جلسة ثانية مفتوحة قبل إغلاق الأولى حتى لا تقفل نفسك خارج خادمك.",
     summaryEn:
       "SSH is the remote server administration door—and attackers' first door if neglected. Ed25519 key authentication instead of passwords, client config ~/.ssh/config with short names, server hardening: disable root login and passwords after testing keys, fail2ban or rate limits. One golden rule governs every change: a second session open before closing the first, so you never lock yourself out of your server.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.openssh.com/manual.html",
     prerequisitesAr: [
       "الدروس السابقة: شبكات لينكس وصلاحيات وخدمات.",
@@ -885,7 +885,7 @@ export const linuxUnit2Part2Lessons: CourseLesson[] = [
       "خادم بلا مراقبة يفشل بصمت ويُكتشف من شكوى مستخدم. سجلات journal و/var/log، وموارد top وfree وdf وdu، وحمل وعمليات، وتدوير سجلات، وفحوص صحة مجدولة بتنبيه — منظومة ترى المشكلة وهي صغيرة: قرص يمتلئ ببطء، ذاكرة تتسرب، خدمة تعيد تشغيل نفسها كل ساعة.",
     summaryEn:
       "An unmonitored server fails silently and is discovered by user complaint. Journal and /var/log logs, top/free/df/du resources, load and processes, log rotation, scheduled health checks with alerting—a system seeing problems while small: a disk slowly filling, memory leaking, a service restarting hourly.",
-    duration: "70 دقيقة",
+    duration: "80 دقيقة",
     source: "https://www.freedesktop.org/software/systemd/man/journalctl.html",
     prerequisitesAr: [
       "الدروس السابقة: خدمات وعمليات وأدوات نص وcron.",

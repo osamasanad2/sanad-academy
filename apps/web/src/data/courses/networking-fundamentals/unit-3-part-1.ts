@@ -9,7 +9,7 @@ export const networkingUnit3Part1Lessons: CourseLesson[] = [
       "Wi-Fi طبقة ربط بيانات لاسلكية تحمل إطارات Ethernet نفسها عبر موجات راديو مشتركة، ولهذا قوانينها مختلفة: وسيط واحد يتقاسمه الجميع بنصف ازدواج، وقنوات متداخلة تتنافس، وإشارة تضعف بالمسافة والجدران، وأمن WPA2/WPA3 يشفر الهواء المفتوح. نطاقات 2.4 و5 و6 جيجاهرتز مقايضة مدى مقابل سرعة وازدحام، وقنوات 1 و6 و11 غير المتداخلة في 2.4 قاعدة ذهبية، وموضع نقطة الوصول وقوتها أهم من شراء أسرع جهاز. فهم الفيزياء البسيطة هنا يحول «الواي فاي ضعيف» من شكوى غامضة إلى قياس وإصلاح.",
     summaryEn:
       "Wi-Fi is a wireless data-link layer carrying the same Ethernet frames over shared radio waves, hence different laws: one medium shared by all in half-duplex, overlapping channels competing, signal weakening with distance and walls, and WPA2/WPA3 security encrypting the open air. Bands 2.4, 5, and 6 GHz trade range against speed and congestion; non-overlapping channels 1, 6, 11 in 2.4 are a golden rule; and access-point placement and power matter more than buying the fastest device. Understanding the simple physics here turns 'Wi-Fi is weak' from a vague complaint into measurement and repair.",
-    duration: "70 دقيقة",
+    duration: "95 دقيقة",
     source: "https://www.wi-fi.org/discover-wi-fi",
     prerequisitesAr: [
       "طبقة ربط البيانات وMAC من الوحدة الأولى؛ Wi-Fi بديل لاسلكي عن الكابل.",
@@ -465,7 +465,7 @@ export const networkingUnit3Part1Lessons: CourseLesson[] = [
       "VPN نفق مشفر داخل شبكة غير موثوقة: حزمك الأصلية مغلفة داخل حزم مشفرة تسافر إلى طرف نفق يفكها ويمررها كأنك محلي عنده. بهذا تصل موظفًا بشبكة شركته من بيته، أو تحمي حركة على Wi-Fi مقهى، أو تصل ببيتك من سفر. بروتوكولات حديثة WireGuard وOpenVPN وIPsec تختلف سرعة وبساطة، ونفق كامل يمرر كل حركة عبر الطرف البعيد بينما مقسم يمرر شبكة العمل فقط. فهم ما يحميه VPN وما لا يحميه — مزود النفق يرى، والموقع يرى حسابك، والجهاز المصاب يبقى مصابًا — يمنع ثقة سحرية خطرة.",
     summaryEn:
       "A VPN is an encrypted tunnel inside an untrusted network: your original packets wrapped inside encrypted packets travelling to a tunnel endpoint that unwraps and forwards them as if you were local there. Thus an employee reaches the company network from home, traffic is protected on café Wi-Fi, or you reach your home while travelling. Modern protocols WireGuard, OpenVPN, and IPsec differ in speed and simplicity; a full tunnel passes all traffic via the far end while a split tunnel passes only work-network traffic. Understanding what a VPN protects and does not—the tunnel provider sees, the site sees your account, an infected device stays infected—prevents dangerous magical trust.",
-    duration: "70 دقيقة",
+    duration: "95 دقيقة",
     source: "https://www.wireguard.com/",
     prerequisitesAr: [
       "NAT والمنافذ والتوجيه وجداول الطرق من الوحدة الثانية.",
@@ -915,7 +915,7 @@ export const networkingUnit3Part1Lessons: CourseLesson[] = [
       "IPv6 إجابة نفاد IPv4: عناوين 128 بت بعدد فلكي يعيد لكل جهاز عنوانًا عامًا قابلًا للتوجيه ويلغي حاجة NAT وترجمته. كتابة سداسية عشرية بمجموعات واختصار أصفار، وأنواع عناوين عالمية ومحلية رابط وخاصة فريدة، وتهيئة ذاتية SLAAC من إعلانات موجّه بلا خادم DHCP بالضرورة، واكتشاف جيران NDP يحل محل ARP وICMPv6 قلب التشغيل لا إضافة. فهم IPv6 اليوم ضرورة مهنية: شبكات جوال وسحابة ومزودون يعملون به أصلًا ولو لم تلاحظ، والجدار الناري وحده حارس باب جهازك العام.",
     summaryEn:
       "IPv6 is the answer to IPv4 exhaustion: 128-bit addresses in astronomical count restoring every device a publicly routable address and abolishing NAT's need and translation. Hexadecimal group notation with zero compression, global, link-local, and unique-local address types, SLAAC self-configuration from router advertisements without necessarily a DHCP server, and Neighbor Discovery replacing ARP with ICMPv6 at operations' heart, not an add-on. Understanding IPv6 today is professional necessity: mobile networks, cloud, and providers already run it whether you noticed, and the firewall alone guards your public device's door.",
-    duration: "70 دقيقة",
+    duration: "90 دقيقة",
     source: "https://www.rfc-editor.org/rfc/rfc8200",
     prerequisitesAr: [
       "عنونة IPv4 وتقسيمها ونفادها وNAT من وحدتين سابقتين.",
@@ -1345,7 +1345,7 @@ export const networkingUnit3Part1Lessons: CourseLesson[] = [
       "التشخيص الشبكي مهنة داخل المهنة: أدوات قليلة بمنهج صارم تعزل أي عطل في طبقة واحدة بدليل. ping يختبر وصول ICMP وزمنه وفقدانه، وtraceroute يرسم القفزات وموضع الانقطاع، وdig يفصل DNS عن الشبكة، وss يكشف منافذ واتصالات جهازك، وcurl يختبر سلسلة ويب كاملة مرحلة مرحلة. المنهج من الأسفل إلى الأعلى دائمًا: رابط، بوابة، عنوان رقمي خارجي، اسم، منفذ، تطبيق — كل نجاح يبرّئ طبقة وما تحتها، وأول فشل موضع العطل. من يتقن هذا لا يعيد تشغيل كل شيء عشوائيًا أبدًا.",
     summaryEn:
       "Network diagnosis is a profession within the profession: few tools with strict method isolate any fault to one layer with evidence. ping tests ICMP reachability, time, and loss; traceroute draws hops and the break point; dig separates DNS from network; ss reveals your device's ports and connections; curl tests a full web chain stage by stage. Method is always bottom-up: link, gateway, external numeric address, name, port, application—each success clears a layer and below, first failure is the fault's location. Master this and you never randomly reboot everything again.",
-    duration: "70 دقيقة",
+    duration: "95 دقيقة",
     source: "https://www.rfc-editor.org/rfc/rfc792",
     prerequisitesAr: [
       "دروس الطبقات وDNS وTCP وDHCP كلها؛ هذا درس تجميعها أدوات.",

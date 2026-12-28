@@ -9,7 +9,7 @@ export const nextjsUnit1Part2Lessons: CourseLesson[] = [
       "إتقان جلب البيانات في مكوّنات الخادم غير المتزامنة (`Async Server Components`) في Next.js 15/16: فهم السلوك الافتراضي غير المخزّن لـ`fetch`، التحكم الصريح بالتخزين المؤقت عبر `cache: \"force-cache\"` و`cache: \"no-store\"`، إعادة التحقق الزمني (`next: { revalidate }`) وعند الطلب بالوسوم والمسارات (`revalidateTag` و`revalidatePath`)، القضاء على شلالات الشبكة بـ`Promise.all`، وعزل بيانات المستخدم الخاصة عن أي تخزين مؤقت مشترك.",
     summaryEn:
       "Mastering data fetching in Next.js 15/16 Async Server Components: understanding uncached-by-default `fetch`, explicit caching with `cache: \"force-cache\"` vs `cache: \"no-store\"`, time-based (`next: { revalidate }`) and on-demand (`revalidateTag`, `revalidatePath`) revalidation, eliminating request waterfalls with `Promise.all`, and isolating authenticated/PII data from shared caches.",
-    duration: "60 دقيقة",
+    duration: "120 دقيقة",
     source: "https://nextjs.org/docs/app/getting-started/fetching-data",
     prerequisitesAr: [
       "إتقان `async`/`await` و`Promise.all` والأنواع العامة (`Generics`) في TypeScript.",
@@ -1010,7 +1010,7 @@ export default async function TrackPage({
       "بناء صفحات عالية الظهور في محركات البحث وسريعة التحميل في Next.js 15/16: تعريف البيانات الوصفية الثابتة (`metadata`) والديناميكية غير المتزامنة (`generateMetadata`)، توليد `sitemap.ts` و`robots.ts` برمجيًا، تحسين الصور ومقياس `LCP` بـ`next/image` مع قفل `remotePatterns` ضد ثغرات SSRF، وتحميل الخطوط العربية واللاتينية عبر `next/font/google` دون أي إزاحة بصرية (`Zero CLS`).",
     summaryEn:
       "Engineering SEO-ready, high-performance pages in Next.js 15/16: static `metadata` vs async `generateMetadata`, programmatic `sitemap.ts` and `robots.ts`, Core Web Vitals and LCP optimization via `next/image` with strict `remotePatterns` allowlists against SSRF, and zero-CLS self-hosted Arabic/Latin typography using `next/font/google`.",
-    duration: "55 دقيقة",
+    duration: "110 دقيقة",
     source: "https://nextjs.org/docs/app/getting-started/metadata-and-og-images",
     prerequisitesAr: [
       "فهم التخطيطات المتداخلة (`layout.tsx`) والمسارات الديناميكية (`[slug]`) في Next.js App Router.",
@@ -1901,7 +1901,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       "بناء نقاط API احترافية وآمنة داخل Next.js 15/16 App Router عبر ملفات `route.ts`: معالجة أفعال HTTP (`GET`/`POST`/`PUT`/`DELETE`) باستخدام `NextRequest` و`NextResponse`، انتظار `params` و`cookies()` و`headers()` غير المتزامنة، التحقق الصارم من أجسام JSON على الخادم، الحماية من CSRF عبر فحص `Origin`/`Host`، وإرجاع استجابات أخطاء مهيكلة دون أي تسريب لتفاصيل داخلية.",
     summaryEn:
       "Building production-grade, secure HTTP endpoints in Next.js 15/16 App Router with `route.ts`: handling `GET`/`POST`/`PUT`/`DELETE` via `NextRequest` and `NextResponse`, awaiting async `params`, `cookies()`, and `headers()`, strict server-side JSON body validation, CSRF and `Origin` verification, and structured error envelopes without leaking internal details.",
-    duration: "60 دقيقة",
+    duration: "110 دقيقة",
     source: "https://nextjs.org/docs/app/getting-started/route-handlers",
     prerequisitesAr: [
       "إتقان بروتوكول HTTP (الأفعال `GET`/`POST`/`PUT`/`DELETE`، رموز الحالة، الرؤوس، والكوكيز).",

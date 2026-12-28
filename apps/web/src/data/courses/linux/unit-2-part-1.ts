@@ -10,7 +10,7 @@ export const linuxUnit2Part1Lessons: CourseLesson[] = [
       "السكربت قائمة أوامر محفوظة تعمل بلا حضورك: متغيرات تحمل قيمًا، وشروط تتفرع، وحلقات تكرر، ووسائط $1 و$@ تجعله أداة عامة، ورموز خروج تعلن النجاح أو الفشل. Bash لغة غريبة الأطوار — مسافات حول = تكسر الإسناد، واقتباس المتغيرات ينقذ من المسافات في الأسماء — لكن إتقان أساسياتها بأمان يحول عملًا يدويًا متكررًا إلى أتمتة موثوقة.",
     summaryEn:
       "A script is a saved command list working without your presence: variables hold values, conditions branch, loops repeat, arguments $1 and $@ make it a general tool, exit codes announce success or failure. Bash is quirky—spaces around = break assignment, quoting variables saves you from spaces in names—but mastering its basics safely turns repeated manual work into reliable automation.",
-    duration: "70 دقيقة",
+    duration: "80 دقيقة",
     source: "https://www.gnu.org/software/bash/manual/bash.html",
     prerequisitesAr: [
       "الوحدة الأولى: أوامر وأنابيب وصلاحيات وسكربت صحة أول.",
@@ -438,7 +438,7 @@ export const linuxUnit2Part1Lessons: CourseLesson[] = [
       "سكربت ناضج له دوال صغيرة قابلة للاختبار، ومعالجة أخطاء بـtrap للتنظيف، وسجلات مؤرخة، وجدولة cron تعمل وأنت نائم — مع وعي أن cron بيئة فقيرة: PATH قصير ولا aliases ولا طرفية. نبني هنا مهمة مجدولة حقيقية: فحص صحة ليلي بسجل وتدوير، ونحصّنها ضد التشغيل المتزامن والفشل الصامت.",
     summaryEn:
       "A mature script has small testable functions, trap-based error cleanup, dated logs, and cron scheduling working while you sleep—aware cron is a poor environment: short PATH, no aliases, no terminal. We build a real scheduled job: nightly health check with log and rotation, hardened against concurrent runs and silent failure.",
-    duration: "70 دقيقة",
+    duration: "80 دقيقة",
     source: "https://man7.org/linux/man-pages/man5/crontab.5.html",
     prerequisitesAr: [
       "الدرس السابق: متغيرات وشروط وحلقات ووسائط.",
@@ -868,7 +868,7 @@ export const linuxUnit2Part1Lessons: CourseLesson[] = [
       "مدير الحزم أمين مكتبة نظامك: مستودعات موقعة تجلب برامج وتبعياتها، وتحديثات أمنية تصل بانتظام، وإزالة نظيفة بلا بقايا. apt في Debian/Ubuntu وdnf في RHEL/Fedora وجهان لنموذج واحد. نفهم الفرق بين update وupgrade، ولماذا تثبيت .deb عشوائي من الإنترنت دين أمني، وكيف تحدّث خادم إنتاج بأمان وخطة رجوع.",
     summaryEn:
       "The package manager is your system's librarian: signed repositories fetch software and dependencies, security updates arrive regularly, removal is clean without leftovers. apt on Debian/Ubuntu and dnf on RHEL/Fedora are two faces of one model. We understand update vs upgrade, why installing a random .deb from the internet is security debt, and how to update a production server safely with a rollback plan.",
-    duration: "70 دقيقة",
+    duration: "80 دقيقة",
     source: "https://manpages.debian.org/apt/apt.8.en.html",
     prerequisitesAr: [
       "الدروس السابقة: صلاحيات وsudo وسكربتات.",
@@ -1301,7 +1301,7 @@ export const linuxUnit2Part1Lessons: CourseLesson[] = [
       "systemd أول عملية PID 1 ومدير خدمات لينكس الحديث: وحدات (Units) تصف خدمات وأهداف إقلاع ومؤقتات، وsystemctl يشغّل ويوقف ويمكّن، وjournalctl يقرأ سجلات مركزية. كتابة وحدة خدمة لتطبيقك بمستخدم مقيد وإعادة تشغيل تلقائية وقيود حماية هي لحظة انتقاله من سكربت شخصي إلى خدمة إنتاج.",
     summaryEn:
       "systemd is PID 1 and modern Linux's service manager: units describe services, boot targets, and timers; systemctl starts, stops, enables; journalctl reads centralized logs. Writing a service unit for your app with restricted user, automatic restart, and sandboxing is the moment it graduates from personal script to production service.",
-    duration: "70 دقيقة",
+    duration: "80 دقيقة",
     source:
       "https://www.freedesktop.org/software/systemd/man/systemd.service.html",
     prerequisitesAr: [

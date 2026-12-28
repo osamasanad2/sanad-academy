@@ -9,7 +9,7 @@ export const nextjsUnit2Part1Lessons: CourseLesson[] = [
       "دراسة معمّقة لإجراءات الخادم (`Server Actions`) في Next.js 15/16 وReact 19 بوصفها آلية التعديل الآمن للبيانات (Mutations): استخدام التوجيه `\"use server\"`، وربط النماذج عبر `<form action={...}>` مع التحسين التدريجي، وإدارة الحالة المعلّقة ورسائل الأخطاء عبر `useActionState` و`useFormStatus`، وتحديث الذاكرة المخبّأة انتقائيًا بـ `revalidatePath` و`revalidateTag`، وتجنّب فخ استدعاء `redirect()` داخل `try/catch`، مع قاعدة ذهبية أمنية تعامل كل Server Action كنقطة نهاية `POST` عامة تتطلب المصادقة والتفويض والتحقق الصارم من المدخلات.",
     summaryEn:
       "An in-depth study of Server Actions in Next.js 15/16 and React 19 for secure data mutations: authoring `\"use server\"` modules, wiring progressive-enhancement `<form action={...}>` flows, managing pending and error states with `useActionState` and `useFormStatus`, selectively refreshing cached views via `revalidatePath` and `revalidateTag`, avoiding the `redirect()`-inside-`try/catch` trap, and enforcing the core security rule that every Server Action is a public HTTP `POST` endpoint requiring authentication, authorization, and strict server-side input validation.",
-    duration: "55 دقيقة",
+    duration: "115 دقيقة",
     source: "https://nextjs.org/docs/app/getting-started/updating-data",
     prerequisitesAr: [
       "فهم واضح للفارق بين مكوّنات الخادم (Server Components) ومكوّنات العميل (Client Components) وحدود التسلسل (Serialization Boundary) في App Router.",
@@ -888,7 +888,7 @@ export async function addBookmarkAction(
       "فهم دور الطبقة الوسيطة على حافة الطلبات في Next.js 15/16 (اتفاقية `middleware.ts` وتطورها إلى `proxy.ts` في Next.js 16): ضبط النطاق بدقة عبر `config.matcher` لاستبعاد الأصول الثابتة، وإدارة التوجيه المسبق وإعادة الكتابة (`NextResponse.redirect` و`NextResponse.rewrite`)، والتفاوض على اللغة عبر `Accept-Language` وملفات تعريف الارتباط، وحقن ترويسات الأمان (`CSP` و`HSTS` و`X-Content-Type-Options`)، مع بيان السبب المعماري والأمني لعدم الاكتفاء بهذه الطبقة كحدود مصادقة وتفويض وحيدة.",
     summaryEn:
       "Mastering the request-interception layer in Next.js 15/16 (`middleware.ts` and its Next.js 16 `proxy.ts` convention): scoping execution tightly with `config.matcher` to bypass static assets, orchestrating `NextResponse.redirect` and `NextResponse.rewrite`, negotiating user locales from cookies and `Accept-Language`, injecting browser security headers (`CSP`, `HSTS`, `X-Content-Type-Options`), and understanding why Middleware/Proxy must never be your sole authorization boundary.",
-    duration: "50 دقيقة",
+    duration: "110 دقيقة",
     source: "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
     prerequisitesAr: [
       "فهم دورة حياة طلب واستجابة HTTP بما في ذلك رموز الحالة `307`/`308` وترويسات الطلب والاستجابة.",
@@ -1607,7 +1607,7 @@ export const config = {
       "تصميم معمارية مصادقة وجلسات آمنة في Next.js 15/16 App Router عبر **طبقة الوصول للبيانات (Data Access Layer - DAL)**: حفظ رموز الجلسات حصريًا في ملفات تعريف ارتباط `HttpOnly` و`Secure` و`SameSite=Lax`، وحماية مسار OAuth من هجمات CSRF عبر معامِل `state` العشوائي المشفّر (مع PKCE)، وتفادي تكرار التحقق في الطلب الواحد عبر `React.cache(verifySession)`، وفرض إسقاط كائنات نقل البيانات الصريح (**Explicit DTO Projection**) مع `server-only` حتى لا تتسرب الحقول الحساسة أبدًا إلى مكوّنات العميل.",
     summaryEn:
       "Designing secure authentication and session architecture in the Next.js 15/16 App Router using a **Data Access Layer (DAL)**: storing session tokens exclusively in `HttpOnly`, `Secure`, `SameSite=Lax` cookies, defending OAuth flows against CSRF with cryptographic `state` validation (and PKCE), deduplicating per-request verification with `React.cache(verifySession)`, and enforcing **explicit DTO projection** plus `server-only` guards so sensitive fields never cross into Client Components.",
-    duration: "60 دقيقة",
+    duration: "110 دقيقة",
     source: "https://nextjs.org/docs/app/guides/authentication",
     prerequisitesAr: [
       "فهم دورة مكوّنات الخادم ومكوّنات العميل وكيفية تسلسل الخصائص (Props Serialization) عبر حدّ `\"use client\"`.",
@@ -2322,7 +2322,7 @@ export default async function DashboardPage({ params }: DashboardPageProps) {
       "بناء تطبيقات ثنائية ومتعددة اللغات (عربي RTL وإنجليزي LTR) على مستوى جامعي وإنتاجي في Next.js 15/16 App Router: هيكلة التوجيه الديناميكي `/[locale]` مع فحص `params` غير المتزامنة (`Promise<{ locale: string }>`), وتوليد اللغات مسبقًا عبر `generateStaticParams`، وضبط `<html lang dir=\"rtl\" | \"ltr\">` ديناميكيًا في تخطيط الجذر، واستخدام خصائص CSS/Tailwind المنطقية (`ms-*` و`ps-*` و`text-start` و`border-e`) لضمان انعكاس التخطيط تلقائيًا دون تكرار، وتحسين SEO متعدد اللغات عبر `generateMetadata` و`alternates.canonical` و`alternates.languages`، مع ضابط أمني صارم بقائمة بيضاء للغات ضد التحويل المفتوح وتجاوز المسار.",
     summaryEn:
       "Engineering production-grade multilingual (`ar` RTL and `en` LTR) applications in the Next.js 15/16 App Router: structuring `/[locale]` routes with async `params`, statically prerendering locales via `generateStaticParams`, setting `<html lang dir=\"rtl\" | \"ltr\">` accurately in the root locale layout, authoring direction-agnostic UIs with Tailwind CSS logical properties (`ms-*`, `ps-*`, `text-start`, `border-e`), generating localized SEO metadata with `generateMetadata` (`alternates.canonical` and `alternates.languages` / `hreflang`), and enforcing a strict locale allowlist against open redirects and dictionary path traversal.",
-    duration: "55 دقيقة",
+    duration: "105 دقيقة",
     source: "https://nextjs.org/docs/app/guides/internationalization",
     prerequisitesAr: [
       "إلمام بالمسارات الديناميكية و`generateStaticParams` و`generateMetadata` في Next.js App Router.",

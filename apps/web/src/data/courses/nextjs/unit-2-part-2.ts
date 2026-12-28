@@ -9,7 +9,7 @@ export const nextjsUnit2Part2Lessons: CourseLesson[] = [
       "بناء واجهات متعددة الشقوق المتزامنة في Next.js 15/16 App Router باستخدام المسارات المتوازية `@slot` ذات التدفق المستقل (`loading.tsx` و`error.tsx`)، وضبط ملف `default.tsx` لمنع أخطاء `404` عند إعادة التحميل الكامل، والجمع بين `@modal` والمسارات المعترضة `(.)` لتقديم نوافذ منبثقة ميسّرة (Accessible) تحافظ على عناوين URL القابلة للمشاركة والربط العميق، مع تطبيق التحقق الصارم من الصلاحيات على كل من المسار المعترض والمسار المستقل.",
     summaryEn:
       "Architecting simultaneous multi-slot layouts in the Next.js 15/16 App Router with `@slot` Parallel Routes and independent `loading.tsx`/`error.tsx` streaming boundaries, authoring `default.tsx` fallbacks to prevent 404s on hard reloads, combining `@modal` slots with `(.)` Intercepting Routes for accessible shareable modal URLs and deep-linking, and enforcing server-side authorization consistently on both intercepted and standalone routes.",
-    duration: "55 دقيقة",
+    duration: "115 دقيقة",
     source:
       "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
     prerequisitesAr: [
@@ -933,7 +933,7 @@ export async function InterceptedCourseModal({
       "إتقان اختيار استراتيجية التصيير المثلى لكل مسار في Next.js 15/16 App Router: فهم محفّزات التحوّل من التصيير الساكن (`SSG`) إلى التصيير الديناميكي (`SSR`) مثل `cookies()` و`headers()`، وتطبيق إعادة التوليد الساكن التزايدي (`ISR`) الزمني والوسمي (`revalidateTag`)، وإعداد التصدير الساكن الكامل (`output: \"export\"` و`basePath`) للاستضافات الساكنة مثل GitHub Pages، واستيعاب التدفق والتصيير المسبق الجزئي (`PPR`) مع `<Suspense>` مع منع تسرب البيانات الخاصة داخل HTML الساكن.",
     summaryEn:
       "Mastering per-route rendering strategies in the Next.js 15/16 App Router: understanding static (`SSG`) vs dynamic (`SSR`) rendering triggers like `cookies()` and `headers()`, configuring time-based and tag-based Incremental Static Regeneration (`ISR`), shipping fully static builds with `output: \"export\"` and `basePath` for hosts like GitHub Pages, composing streaming and Partial Prerendering (`PPR`) shells with `<Suspense>`, and strictly preventing private user data from leaking into static HTML.",
-    duration: "60 دقيقة",
+    duration: "115 دقيقة",
     source:
       "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
     prerequisitesAr: [
@@ -1781,7 +1781,7 @@ export default async function AcademyHomePage() {
       "هندسة طبقة وصول آمنة ومستقرة لقواعد البيانات في Next.js 15/16 App Router: إدارة تجميع الاتصالات (Connection Pooling) ونمط الكائن الوحيد عبر `globalThis` لتجنب استنزاف الاتصالات أثناء إعادة التحميل الساخن (HMR)، وكتابة الاستعلامات المُعامَلة (Parameterized Queries) لمنع حقن SQL، وتنفيذ معاملات ACID الذرية لحماية التسجيل والرصيد من حالات السباق (Race Conditions)، مع عزل أسرار قاعدة البيانات بحزمة `server-only` ومنع استخدام `NEXT_PUBLIC_` نهائيًا.",
     summaryEn:
       "Engineering a reliable, secure database layer in the Next.js 15/16 App Router: managing PostgreSQL connection pooling and the `globalThis` singleton pattern to survive development HMR without exhausting connections, writing parameterized queries and strict DTO projections to eliminate SQL injection, executing atomic ACID transactions with row locking to prevent race conditions, and locking database credentials strictly server-side with `server-only` and never `NEXT_PUBLIC_`.",
-    duration: "60 دقيقة",
+    duration: "120 دقيقة",
     source: "https://nextjs.org/docs/app/guides/data-security",
     prerequisitesAr: [
       "فهم مكوّنات الخادم وRoute Handlers وServer Actions في Next.js 15/16.",

@@ -9,7 +9,7 @@ export const nextjsUnit1Part1Lessons: CourseLesson[] = [
       "تشريح معمارية التوجيه المستند إلى نظام الملفات في مجلد `app/` في Next.js 15/16، والتمييز الدقيق بين الملفات المحجوزة (`page.tsx` و`layout.tsx` و`template.tsx`)، وتنظيم المشروع عبر مجموعات المسارات `(group)` والمجلدات الخاصة `_components`، وفهم التموضع المشترك الآمن (Colocation) دون كشف الملفات غير الصفحية، ودور محرك البناء السريع Turbopack في التطوير والإنتاج، مع ضوابط أمنية تمنع تسرب الأسرار أو تعريض وحدات الخادم للعامة.",
     summaryEn:
       "Dissecting file-system routing inside the Next.js 15/16 `app/` directory, contrasting reserved file conventions (`page.tsx`, `layout.tsx`, `template.tsx`), organizing large codebases with Route Groups `(group)` and Private Folders `_components`, leveraging safe colocation without exposing non-page modules, understanding Turbopack's role in development and builds, and enforcing strict security boundaries so server secrets and internal modules never leak.",
-    duration: "50 دقيقة",
+    duration: "110 دقيقة",
     source: "https://nextjs.org/docs/app/getting-started/project-structure",
     prerequisitesAr: [
       "إتقان أساسيات React الحديثة (المكوّنات والخصائص والتركيب) وTypeScript بالوضع الصارم (`strict`).",
@@ -691,7 +691,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
       "فهم نموذج React Server Components (RSC) الافتراضي في Next.js App Router، وكيف تقلّص شجرة الخادم حجم JavaScript المرسلة للمتصفح إلى الصفر عبر حزمة RSC Payload، وإستراتيجية وضع حدّ `\"use client\"` عند أوراق الشجرة (Leaf Boundaries)، ونمط تركيب وتمرير مكوّنات الخادم كـ `children` داخل مكوّنات العميل، وحماية الأسرار وعملاء قواعد البيانات بحاجز `import \"server-only\"`.",
     summaryEn:
       "Mastering the Server-Components-by-default model in the Next.js App Router, understanding how server subtrees ship zero client JavaScript via the RSC Payload, pushing `\"use client\"` boundaries down to interactive leaves, composing Server Components inside Client Components via `children` slots, and enforcing compile-time secret isolation with `import \"server-only\"`.",
-    duration: "55 دقيقة",
+    duration: "110 دقيقة",
     source: "https://nextjs.org/docs/app/getting-started/server-and-client-components",
     prerequisitesAr: [
       "فهم بنية مجلد `app/` والملفات المحجوزة في Next.js App Router.",
@@ -1396,7 +1396,7 @@ export default async function ArchitectureDemoPage() {
       "بناء المسارات الديناميكية بأنواعها الثلاثة (`[slug]` و`[...slug]` و`[[...slug]]`)، وتطبيق التغيير الجوهري في Next.js 15/16 بانتظار `params: Promise<{...}>` و`searchParams: Promise<{...}>` عبر `await`، والتعامل السليم مع الموارد غير الموجودة عبر `notFound()`، وتوليد الصفحات الساكنة مسبقًا بـ `generateStaticParams` والتحكم بـ `dynamicParams`، مع التحقق الصارم من المعاملات على الخادم لمنع ثغرات Path Traversal وIDOR.",
     summaryEn:
       "Building dynamic route segments (`[slug]`, `[...slug]`, `[[...slug]]`), handling Next.js 15/16 asynchronous `params: Promise<{...}>` and `searchParams: Promise<{...}>` with `await`, returning proper 404 responses via `notFound()`, pre-rendering static paths with `generateStaticParams` and `dynamicParams`, and enforcing strict server-side parameter validation and authorization to prevent path traversal and IDOR vulnerabilities.",
-    duration: "55 دقيقة",
+    duration: "85 دقيقة",
     source: "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
     prerequisitesAr: [
       "إتقان بنية `app/` ومكوّنات الخادم `async` في Next.js App Router.",
@@ -2165,7 +2165,7 @@ export default async function TrackDetailPage({
       "إتقان التخطيطات المتداخلة الحافظة للحالة في Next.js App Router، وبناء تجارب تحميل متدفقة فورية باستخدام `loading.tsx` (تغليف `<Suspense>` التلقائي) و`<Suspense>` اليدوي الدقيق لتسريع الوقت لأول بايت (TTFB)، والتعافي المنضبط من الأخطاء عبر `error.tsx` (`\"use client\"`) مع `reset()` و`digest` و`global-error.tsx` وصفحات `not-found.tsx`، مع قاعدة أمنية حاسمة تمنع تسريب تتبعات المكدس (Stack Traces) أو أخطاء قاعدة البيانات للمستخدمين.",
     summaryEn:
       "Mastering state-preserving nested layouts in the Next.js App Router, delivering instant streaming UX via automatic `<Suspense>` boundaries (`loading.tsx`) and granular manual `<Suspense>`, building resilient recovery flows with Client-Component `error.tsx` (`reset()` and `digest`), `global-error.tsx`, and `not-found.tsx`, and enforcing a strict security boundary that never leaks raw stack traces or database errors to end users.",
-    duration: "55 دقيقة",
+    duration: "105 دقيقة",
     source: "https://nextjs.org/docs/app/api-reference/file-conventions/error",
     prerequisitesAr: [
       "فهم معمارية `app/` ومكوّنات الخادم مقابل مكوّنات العميل (`\"use client\"`).",

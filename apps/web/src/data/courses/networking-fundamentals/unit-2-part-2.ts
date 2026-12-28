@@ -11,7 +11,7 @@ export const networkingUnit2Part2Lessons: CourseLesson[] = [
       "المبدّل يسلّم داخل الشبكة بجدول MAC، والموجّه يختار بين الشبكات بجدول توجيه (Routing Table) يقارن وجهة الحزمة بأطول بادئة مطابقة. الطرق إما ثابتة يكتبها مهندس أو ديناميكية تتعلمها بروتوكولات مثل OSPF داخل المؤسسة وBGP بين شبكات الإنترنت. وVLAN تقسم مبدّلًا واحدًا شبكات منطقية منفصلة بوسم 802.1Q، فيعيش الضيوف والخوادم على عتاد واحد معزولين، ولا يلتقيان إلا عبر موجّه بسياسة. فهم أطول مطابقة وبوابة افتراضية وحلقات تبديل وSTP يحول مخطط أي شبكة من رسم غامض إلى قرارات قابلة للتنبؤ.",
     summaryEn:
       "A switch delivers inside the network by MAC table; a router chooses between networks by routing table, matching the packet destination against the longest matching prefix. Routes are either static, written by an engineer, or dynamic, learned by protocols like OSPF inside an organization and BGP between internet networks. VLANs split one switch into separate logical networks with 802.1Q tags, so guests and servers live isolated on one hardware, meeting only via a router with policy. Understanding longest-prefix match, default gateway, switching loops, and STP turns any network diagram from a mysterious drawing into predictable decisions.",
-    duration: "70 دقيقة",
+    duration: "95 دقيقة",
     source: "https://www.rfc-editor.org/rfc/rfc2328",
     prerequisitesAr: [
       "وحدة أولى كاملة: MAC وARP وعنونة وتقسيم وفصل وظيفي.",
@@ -448,7 +448,7 @@ export const networkingUnit2Part2Lessons: CourseLesson[] = [
       "بيتك فيه عشرون جهازًا بعناوين خاصة وعنوان عام واحد من مزودك؛ NAT بترجمة PAT هو المترجم الذي يبدّل عنوان مصدر كل حزمة صادرة بعنوانه العام ومنفذ مؤقت مميز، ويحفظ جدول ترجمة يعيد به الردود لصاحبها الصحيح. بهذا نجت IPv4 من النفاد عقودًا، وبثمن: اتصالات واردة غير مطلوبة لا تجد طريقًا إلا بإعادة توجيه منفذ صريحة تفتح بابًا محسوبًا، وبروتوكولات نظير لنظير تحتاج حيل عبور. فهم جدول الترجمة يفسر لماذا خادمك المنزلي لا يُرى من الخارج ولماذا فتح منفذ قرار أمني لا خطوة إعداد عابرة.",
     summaryEn:
       "Your home has twenty devices with private addresses and one public address from your ISP; NAT with PAT translation is the translator rewriting each outbound packet's source to its public address with a distinguishing temporary port, keeping a translation table to return replies to their rightful owner. IPv4 survived exhaustion for decades this way, at a price: unsolicited inbound connections find no path except explicit port forwarding opening a calculated door, and peer-to-peer protocols need traversal tricks. Understanding the translation table explains why your home server is invisible from outside and why opening a port is a security decision, not a passing setup step.",
-    duration: "70 دقيقة",
+    duration: "95 دقيقة",
     source: "https://www.rfc-editor.org/rfc/rfc3022",
     prerequisitesAr: [
       "عنونة خاصة وعامة RFC1918 من الوحدة الأولى.",
@@ -910,7 +910,7 @@ export const networkingUnit2Part2Lessons: CourseLesson[] = [
       "مشروع تطبيقي يجمع بروتوكولات الوحدة الثانية في مختبر واحد: خادم داخلي يقدم صفحة HTTP، واسم DNS محلي يحل إليه، وعنوان محجوز بـDHCP، ووصول آمن عبر NAT بلا فتح أبواب عشوائية، ثم سلسلة أعطال مدروسة تشخّصها بمنهج الطبقات: اسم لا يحل، منفذ مغلق، شهادة منتهية، بوابة خاطئة من خيارات DHCP. الناتج تقرير مختبر بأدلة أوامر حقيقية وسلّم التقييم 100 نقطة، يثبت أنك لا تحفظ البروتوكولات بل تشغّلها وتشخّصها.",
     summaryEn:
       "An applied project gathering unit two's protocols in one lab: an internal server serving an HTTP page, a local DNS name resolving to it, a DHCP-reserved address, secure access through NAT without random door-opening, then a series of planted faults you diagnose by the layer method: name not resolving, closed port, expired certificate, wrong gateway from DHCP options. The output is a lab report with real command evidence and a 100-point rubric, proving you do not memorize protocols but run and diagnose them.",
-    duration: "70 دقيقة",
+    duration: "90 دقيقة",
     source: "https://www.rfc-editor.org/rfc/rfc2131",
     prerequisitesAr: [
       "دروس الوحدة الثانية كلها: نقل وDNS وDHCP وHTTP/TLS وتوجيه وNAT.",

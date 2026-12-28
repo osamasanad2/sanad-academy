@@ -10,7 +10,7 @@ export const networkingUnit3Part2Lessons: CourseLesson[] = [
       "Wireshark مجهر الشبكات: يلتقط إطارات حقيقية ويفك تغليفها طبقة طبقة فيعرض محادثة كاملة بين جهازين ببروتوكولاتها وأعلامها وأزمنتها. بمرشحات عرض دقيقة وتتبع تيار TCP وقراءة مصافحات DNS وTCP وTLS، يتحول عطل غامض إلى حزمة محددة تقول الحقيقة: طلب لم يُرد، رفض RST، إعادة إرسال متكررة، أو جواب DNS خاطئ. مهارة الالتقاط بأخلاقياته — شبكتك أو بإذن صريح فقط — وقراءة بلا غرق في آلاف الحزم بمرشحات ذكية، هي ذروة تشخيص الكورس كله.",
     summaryEn:
       "Wireshark is the network microscope: capturing real frames and decapsulating them layer by layer to display a full conversation between two devices with protocols, flags, and timings. With precise display filters, TCP stream following, and reading DNS, TCP, and TLS handshakes, a mysterious fault becomes a specific packet telling the truth: an unanswered request, an RST refusal, repeated retransmissions, or a wrong DNS answer. Capture skill with its ethics—your network or explicit permission only—and reading without drowning in thousands of packets via smart filters is the peak of the whole course's diagnosis.",
-    duration: "70 دقيقة",
+    duration: "95 دقيقة",
     source: "https://www.wireshark.org/docs/",
     prerequisitesAr: [
       "طبقات وتغليف وأعلام TCP وDNS من دروس سابقة كلها.",
@@ -491,7 +491,7 @@ export const networkingUnit3Part2Lessons: CourseLesson[] = [
       "السحابة شبكات برمجية: VPC شبكتك الخاصة المعزولة داخل مزود، تقسمها شبكات فرعية عامة وخاصة عبر مناطق توافر، وبوابة إنترنت للعام وNAT للخاص الصادر فقط، ومجموعات أمن جدران نارية على مستوى مورد، وموازن أحمال يوزع طلبات على خوادم صحية، وCDN يقرب محتوى من زوار العالم. كل مفاهيم الكورس تعود هنا بثوب برمجي: عنونة وتقسيم وتوجيه وفصل وظيفي وسياسات، لكن تُبنى بكود وواجهات في دقائق وتُخطئ بضغطة تعرض قاعدة بيانات للعالم. فهم النموذج قبل أي مزود بعينه يجعلك تقرأ AWS وAzure وGCP بلغة واحدة.",
     summaryEn:
       "Cloud is software-defined networking: a VPC is your isolated private network inside a provider, split into public and private subnets across availability zones, an internet gateway for public and NAT for private outbound-only, security groups as resource-level firewalls, a load balancer distributing requests over healthy servers, and CDN bringing content near world visitors. Every course concept returns here in software dress: addressing, subnetting, routing, functional separation, and policy—but built by code and consoles in minutes, and mistaken by one click exposing a database to the world. Understanding the model before any specific provider lets you read AWS, Azure, and GCP in one language.",
-    duration: "70 دقيقة",
+    duration: "95 دقيقة",
     source:
       "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html",
     prerequisitesAr: [
@@ -933,7 +933,7 @@ overlaps: none`,
       "مشروع ختامي يجمع الكورس كله في مختبر واحد متكامل: صمّم شبكة مكتب صغير بعنونة موثقة وفصل VLANs وخدمات DHCP وDNS وخادم داخلي ووصول VPN آمن وWi-Fi مضبوط القنوات والأمن، ثم نفّذ أو حاكِ، وازرع أعطالًا وشخّصها بمنهج الطبقات وأدوات ping وdig وss والتقاط حزم، وسلّم وثيقة تشغيل يستطيع مهندس آخر إعادة بناء شبكتك وصيانتها منها. سلّم التقييم 100 نقطة يوزع تصميمًا وتنفيذًا وأمنًا وتشخيصًا وتوثيقًا، وشهادة إتمام عند اجتياز بوابات الوحدات والمشروع — من رحلة حزمة واحدة في الدرس الأول إلى شبكة كاملة بيدك.",
     summaryEn:
       "A capstone gathering the whole course in one integrated lab: design a small-office network with documented addressing, VLAN separation, DHCP and DNS services, an internal server, secure VPN access, and tuned Wi-Fi channels and security; then implement or simulate, plant faults and diagnose them by layer method with ping, dig, ss, and packet capture; and deliver an operations document from which another engineer can rebuild and maintain your network. A 100-point rubric distributes design, implementation, security, diagnosis, and documentation, with a completion certificate on passing unit gates and project—from one packet's journey in lesson one to a complete network by your hand.",
-    duration: "70 دقيقة",
+    duration: "120 دقيقة",
     source: "https://www.rfc-editor.org/rfc/rfc1122",
     prerequisitesAr: [
       "وحدات الكورس الثلاث كلها ومشروعا وحدتين سابقتين.",

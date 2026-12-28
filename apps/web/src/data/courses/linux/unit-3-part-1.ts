@@ -10,7 +10,7 @@ export const linuxUnit3Part1Lessons: CourseLesson[] = [
       "قرص جديد لا يظهر مجلدًا بسحر: جهاز كتلة /dev/sdb، تقسيمات، نظام ملفات ext4 أو xfs، تركيب mount على مجلد، وسطر /etc/fstab بمعرف UUID ليعود بعد إقلاع. فهم lsblk وblkid وdf وfstab وswap وLVM بلمحة يجعلك توسع خادمًا وتشخص قرصًا لا يركب دون تدمير بيانات بخطوة خاطئة.",
     summaryEn:
       "A new disk does not magically appear as a directory: block device /dev/sdb, partitions, ext4 or xfs filesystem, mount onto a directory, and an /etc/fstab line by UUID so it returns after boot. Understanding lsblk, blkid, df, fstab, swap, and a glimpse of LVM lets you expand a server and diagnose a disk that will not mount without destroying data in one wrong step.",
-    duration: "70 دقيقة",
+    duration: "80 دقيقة",
     source: "https://man7.org/linux/man-pages/man5/fstab.5.html",
     prerequisitesAr: [
       "الدروس السابقة: شجرة FHS وتركيب وdf وصلاحيات.",
@@ -444,7 +444,7 @@ export const linuxUnit3Part1Lessons: CourseLesson[] = [
       "نسخة احتياطية لم تُختبر استعادتها أمل لا خطة. rsync يزامن بذكاء ناقلًا المتغير فقط، وtar يجمع ويضغط أرشيفًا مؤرخًا، وقاعدة 3-2-1: ثلاث نسخ على وسيطين وواحدة خارج الموقع. نبني نسخًا مجدولًا بسجل وقفل وتنبيه، ونستعيد ملفًا فعليًا في مجلد اختبار — لحظة الحقيقة التي تفصل نسخًا حقيقيًا عن طقس مطمئن.",
     summaryEn:
       "A backup whose restore was never tested is hope, not a plan. rsync syncs smartly transferring only changes; tar gathers and compresses a dated archive; the 3-2-1 rule: three copies, two media, one offsite. We build scheduled backup with log, lock, alert, and actually restore a file into a test directory—the moment of truth separating real backup from comforting ritual.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://man7.org/linux/man-pages/man1/rsync.1.html",
     prerequisitesAr: [
       "الدروس السابقة: ملفات وصلاحيات وcron وflock وسجلات.",
@@ -890,7 +890,7 @@ export const linuxUnit3Part1Lessons: CourseLesson[] = [
       "تحصين لينكس ليس أداة سحرية بل طبقات مملة فعالة: تحديثات أمنية سريعة، خدمات قليلة مكشوفة، مستخدمون بأقل امتياز، SSH بمفاتيح، جدار رفض افتراضي، سجلات مراقبة، ونسخ مشفر مختبر. نفهم سطح الهجوم ونراجع خادمًا بقائمة فحص عملية: منافذ مستمعة، مستخدمو sudo، تحديثات معلقة، صلاحيات أسرار، وخدمات تعمل كـroot.",
     summaryEn:
       "Linux hardening is not a magic tool but boring effective layers: prompt security updates, few exposed services, least-privilege users, SSH keys, default-deny firewall, monitored logs, tested encrypted backup. We understand attack surface and audit a server with a practical checklist: listening ports, sudo users, pending updates, secret permissions, root-running services.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.cisecurity.org/cis-benchmarks",
     prerequisitesAr: [
       "كل الدروس السابقة تقريبًا: صلاحيات وSSH وجدار وحزم وسجلات ونسخ.",
@@ -1341,7 +1341,7 @@ export const linuxUnit3Part1Lessons: CourseLesson[] = [
       "مهندس جيد لا يعرف كل جواب بل يملك منهجًا: عرّف عرضًا بدقة، ما الذي تغير؟، اعزل طبقة، اختبر فرضية واحدة، اقرأ سجلًا ورسالة خطأ حرفيًا، أصلح سببًا جذريًا، تحقق، وثّق. نطبق على أعطال لينكس كلاسيكية: خدمة لا تبدأ، قرص ممتلئ، صلاحيات، DNS، ذاكرة OOM، ومنفذ مشغول — بأسئلة مرتبة وأوامر لكل سؤال.",
     summaryEn:
       "A good engineer does not know every answer but owns a method: define the symptom precisely, what changed, isolate a layer, test one hypothesis, read logs and error messages literally, fix root cause, verify, document. We apply it to classic Linux faults: service not starting, full disk, permissions, DNS, OOM memory, busy port—with ordered questions and a command per question.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.freedesktop.org/software/systemd/man/systemctl.html",
     prerequisitesAr: [
       "كل مهارات الكورس السابقة أدوات هذا المنهج.",

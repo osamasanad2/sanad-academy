@@ -9,7 +9,7 @@ export const linuxUnit1Part2Lessons: CourseLesson[] = [
       "أمن لينكس اليومي يقوم على ثلاثة أسئلة لكل ملف: من المالك؟ ما مجموعته؟ وما صلاحيات المالك والمجموعة والآخرين في القراءة والكتابة والتنفيذ؟ chmod يغير الصلاحيات أرقامًا ورموزًا، وchown الملكية، وsudo يمنح امتيازًا مؤقتًا مسجلًا بدل العمل كـroot دائمًا. فهم rwx والأرقام 755 و644 و600 وumask يمنع أشهر كوارث الإنتاج: ملف سر مكشوف للجميع أو خدمة لا تستطيع قراءة إعدادها.",
     summaryEn:
       "Daily Linux security rests on three questions per file: who owns it, what group, and what may owner, group, others do in read, write, execute? chmod changes permissions numerically and symbolically, chown ownership, sudo grants temporary logged privilege instead of living as root. Understanding rwx, numbers 755, 644, 600, and umask prevents classic production disasters: a secret file world-readable or a service unable to read its config.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://man7.org/linux/man-pages/man1/chmod.1.html",
     prerequisitesAr: [
       "الدروس السابقة: ملفات وأوامر وقراءة ls -l.",
@@ -448,7 +448,7 @@ export const linuxUnit1Part2Lessons: CourseLesson[] = [
       "كل برنامج يعمل عملية (Process) برقم PID وأب PPID وحالة واستهلاك ذاكرة ومعالج. ps وtop وhtop تعرض، وkill ترسل إشارات لا تقتل بالضرورة: SIGTERM طلب مهذب للإنهاء وSIGKILL إعدام فوري لا يُعترض. وظائف الصدفة & وjobs وfg وbg تدير عملك الخلفي، وnohup وsystemd يبقيان الخدمات بعد خروجك. فهم العمليات أساس تشخيص أي بطء أو تعليق.",
     summaryEn:
       "Every running program is a process with PID, parent PPID, state, memory and CPU use. ps, top, htop display; kill sends signals, not necessarily killing: SIGTERM a polite termination request, SIGKILL instant uncatchable execution. Shell jobs &, jobs, fg, bg manage background work; nohup and systemd keep services after you log out. Understanding processes is the basis of diagnosing any slowness or hang.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://man7.org/linux/man-pages/man7/signal.7.html",
     prerequisitesAr: [
       "الدروس السابقة: أوامر وصلاحيات وملفات /proc.",
@@ -880,7 +880,7 @@ export const linuxUnit1Part2Lessons: CourseLesson[] = [
       "مشروع الوحدة الأولى يجمع كل شيء: هوية نظام موثقة، شجرة ملفات محترمة، أوامر أساسية، تحليل نصوص بأنابيب، صلاحيات دقيقة، وعمليات مراقبة — في محطة عمل مهيأة ببيئة صدفة مخصصة (.bashrc وaliases وPATH) وسكربت فحص صحة يطبع تقريرًا. سلّم التقييم 100 نقطة يقيّم الإعداد والتوثيق والأمان وقابلية إعادة البناء على جهاز جديد.",
     summaryEn:
       "The unit-one project combines everything: documented system identity, respected file tree, essential commands, pipe text analysis, precise permissions, monitored processes—into a workstation configured with a customized shell environment (.bashrc, aliases, PATH) and a health-check script printing a report. A 100-point rubric grades setup, documentation, security, and rebuildability on a new machine.",
-    duration: "70 دقيقة",
+    duration: "90 دقيقة",
     source: "https://www.gnu.org/software/bash/manual/bash.html",
     prerequisitesAr: [
       "دروس الوحدة الأولى الستة: توزيعات وشجرة وأوامر ونصوص وصلاحيات وعمليات.",

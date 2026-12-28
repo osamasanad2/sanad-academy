@@ -10,7 +10,7 @@ export const networkingUnit1Part2Lessons: CourseLesson[] = [
       "التقسيم الفرعي هو مهارة المهندس اليومية: أخذ كتلة عناوين واحدة وتقطيعها شبكات أصغر بأحجام مدروسة، وحساب أي عنوان ينتمي لأي شبكة، وما عنوان شبكتها وبثها ومدى مضيفينها. الطريقة اليدوية واحدة لا تتغير: حدد octet المثير (حيث ينتهي القناع)، احسب حجم الكتلة، فتقع الشبكات على مضاعفاته. بأمثلة متحقق منها بتشغيل فعلي: ‏192.168.1.37/26 و10.20.30.40/22 و172.16.5.200/28. من يتقن هذا الدرس يقرأ أي مخطط عنونة سحابي أو شركاتي كأنه جدول ضرب.",
     summaryEn:
       "Subnetting is the engineer's daily skill: taking one address block and cutting it into smaller right-sized networks, computing which network any address belongs to and its network, broadcast, and host range. The hand method never changes: find the interesting octet (where the mask ends), compute block size, and networks fall on its multiples. With run-verified examples: 192.168.1.37/26, 10.20.30.40/22, 172.16.5.200/28. Master this lesson and you read any cloud or enterprise addressing plan like a multiplication table.",
-    duration: "70 دقيقة",
+    duration: "90 دقيقة",
     source: "https://www.rfc-editor.org/rfc/rfc4632",
     prerequisitesAr: [
       "الدرس السابق: الثنائي والقناع وعملية AND وعدد المضيفين.",
@@ -451,7 +451,7 @@ export const networkingUnit1Part2Lessons: CourseLesson[] = [
       "VLSM (قناع شبكة فرعية متغير الطول) هو تطبيق التقسيم الفرعي بذكاء: بدل تقسيم الكتلة قطعًا متساوية، نعطي كل قسم شبكة على مقاس حاجته — الكبير أولًا على حدود محاذاته، ثم الأصغر في الفراغات المتبقية. بمثال كامل متحقق: كتلة 192.168.50.0/24 لأقسام تحتاج 60 و30 و12 مضيفًا ووصلة موجّهين، تستهلك 116 عنوانًا فقط من 256 وتترك الباقي نموًا موثقًا. ونبني معه عادة المهندس المحترف: خطة عنونة مكتوبة بسجل شبكات وبوابات وحجوزات، لأن الشبكة التي لا تُوثَّق تتحول إلى لغز عند أول عطل.",
     summaryEn:
       "VLSM (variable-length subnet masking) is subnetting applied smartly: instead of equal slices, each department gets a network sized to its need—largest first on its alignment boundary, then smaller ones in the remaining gaps. With a fully verified example: block 192.168.50.0/24 for departments needing 60, 30, and 12 hosts plus a router link consumes only 116 of 256 addresses, leaving the rest as documented growth. Alongside it, the professional habit: a written addressing plan with a registry of networks, gateways, and reservations, because an undocumented network becomes a riddle at the first outage.",
-    duration: "70 دقيقة",
+    duration: "90 دقيقة",
     source: "https://www.rfc-editor.org/rfc/rfc4632",
     prerequisitesAr: [
       "الدرس السابق: حجم الكتلة والتقسيم والمحاذاة والتداخل.",
@@ -890,7 +890,7 @@ export const networkingUnit1Part2Lessons: CourseLesson[] = [
       "مشروع تطبيقي يجمع الوحدة الأولى كلها: مكتب من 40 موظفًا بثلاثة أقسام وخوادم وضيوف وطابعات وكاميرات، يحتاج تصميم شبكة من الصفر — كتلة عنونة فريدة، تقسيم VLSM أو وظيفي مبرر، بوابات وثوابت وبرك DHCP وحجوزات، أجهزة مبدّلات وموجّه ونقاط وصول بأدوار واضحة، وخطة تحقق باختبارات ping وARP وDNS قبل التسليم. الناتج وثيقة تصميم يستطيع مهندس آخر تنفيذها دون سؤالك، وسلّم تقييم من 100 نقطة كما في مشاريع المنصة.",
     summaryEn:
       "An applied project gathering all of unit one: a 40-person office with three departments, servers, guests, printers, and cameras needs a network designed from zero—a unique addressing block, justified VLSM or functional split, gateways, statics, DHCP pools and reservations, switches, router, and access points with clear roles, and a verification plan with ping, ARP, and DNS tests before handover. The output is a design document another engineer can implement without asking you, with a 100-point rubric as in the platform's projects.",
-    duration: "70 دقيقة",
+    duration: "95 دقيقة",
     source: "https://www.rfc-editor.org/rfc/rfc1918",
     prerequisitesAr: [
       "دروس الوحدة الأولى كلها: طبقات وMAC/ARP وعنونة وتقسيم وVLSM.",
