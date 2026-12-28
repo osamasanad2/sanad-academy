@@ -11,7 +11,7 @@ export const jsUnit3Part2: CourseLesson[] = [
       "مقارنة شاملة بين آليات التخزين في المتصفح (`localStorage`، `sessionStorage`، ملفات تعريف الارتباط Cookies، و`IndexedDB`) من حيث السعة والعمر والتزامن والأمن (XSS/CSRF)، وأنماط التخزين الآمن بصيغة JSON مع `try/catch`، وحدث `storage` عبر التبويبات، وتحليل الروابط والتحقق من البروتوكول عبر `URL` و`URLSearchParams` لمنع روابط `javascript:`، ونظرة عامة على `history.pushState`.",
     summaryEn:
       "A comprehensive comparison of browser storage mechanisms (`localStorage`, `sessionStorage`, cookies, and `IndexedDB`) across capacity, lifetime, sync vs. async execution, and XSS/CSRF security, plus safe JSON storage wrapped in `try/catch`, the cross-tab `storage` event, URL parsing and protocol allowlisting with `URL` and `URLSearchParams` to block `javascript:` URLs, and an overview of `history.pushState`.",
-    duration: "50 دقيقة",
+    duration: "80 دقيقة",
     source: "https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API",
     prerequisitesAr: [
       "كائنات JavaScript والتحويل عبر `JSON.stringify` و`JSON.parse`.",
@@ -194,6 +194,7 @@ function writeJson(key, value) {
 
 writeJson("prefs", { theme: "dark", lang: "ar" });
 console.log(readJson("prefs", { theme: "light" }));`,
+          expectedOutput: "{ theme: 'dark', lang: 'ar' }",
           explanation: {
             ar: "تحمي هذه الدالتان التطبيق من الأخطاء المتوقعة في المتصفحات المقيدة، وتفصلان بين نجاح الحفظ في الذاكرة ونجاح الحفظ الدائم في القرص.",
             en: "These helpers protect the app in restricted browsers and clearly distinguish in-memory success from durable persistence.",
@@ -227,6 +228,7 @@ console.log(readJson("prefs", { theme: "light" }));`,
     document.documentElement.dataset.theme = event.newValue;
   }
 });`,
+          expectedOutput: "في التبويب الآخر فقط عند تغيير السمة إلى dark:\nTheme synced from another tab: light -> dark\nويصبح <html data-theme=\"dark\">",
           explanation: {
             ar: "التحقق من `event.storageArea` و`event.key` وتقييد القيم المسموحة (`dark` أو `light`) يمنع أخطاء غير متوقعة أو تعديلات غير صالحة من التبويبات الأخرى.",
             en: "Checking `event.storageArea`, `event.key`, and allowlisting expected values prevents unexpected state changes from other tabs.",
@@ -310,6 +312,7 @@ window.addEventListener("popstate", (event) => {
   const level = event.state?.level ?? "all";
   console.log("Restored filter from history:", level);
 });`,
+          expectedOutput: "navigateToFilter('advanced') ← يصبح الرابط ?level=advanced دون إعادة تحميل\nعند زر الرجوع:\nRestored filter from history: advanced",
           explanation: {
             ar: "نمرّر كائن `URL` من نفس الأصل إلى `pushState` ونستمع لحدث `popstate` لإعادة مزامنة الواجهة عند استخدام زري الرجوع والتقدم.",
             en: "Passing a same-origin `URL` to `pushState` and handling `popstate` keeps UI state synchronized with Back and Forward navigation.",
@@ -634,7 +637,7 @@ console.log(buildSafeCourseUrl("javascript:alert(1)", { x: 1 }));`,
       "تشريح طلب واستجابة HTTP (الطرق، الترويسات، رموز الحالة، وخاصية `Idempotency`)، واستخدام `fetch()` ولماذا لا ترفض الوعود عند `404`/`500` (ضرورة فحص `res.ok`)، وطرق قراءة الجسم (`json`/`text`/`blob`)، وفهم سياسة الأصل الواحد وCORS وطلبات `OPTIONS` المسبقة و`credentials`، والمهل والإلغاء بـ`AbortController`، ومفهوم التراجع الأسي (`exponential backoff`)، وتنبيه أمني بعدم تضمين أسرار API في شيفرة الواجهة.",
     summaryEn:
       "HTTP anatomy (methods, headers, status codes, idempotency), using `fetch()` and why HTTP 404/500 responses do not reject (always check `res.ok`), reading bodies with `json()`/`text()`/`blob()`, CORS and the Same-Origin Policy including `OPTIONS` preflights and `credentials`, cancellation and timeouts via `AbortController`, an overview of exponential backoff, and a security callout against embedding API secrets in frontend JS.",
-    duration: "55 دقيقة",
+    duration: "80 دقيقة",
     source: "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API",
     prerequisitesAr: [
       "الوعود (`Promise`) و`async`/`await` ومعالجة الأخطاء بـ`try/catch`.",
@@ -803,6 +806,7 @@ console.log(buildSafeCourseUrl("javascript:alert(1)", { x: 1 }));`,
 
   return res.json();
 }`,
+          expectedOutput: "عند وجود الدورة: كائن JSON للدورة (res.json()).\nعند 404: Error: HTTP 404: <نص جسم الاستجابة>\n(لا يرفض fetch وحده عند 404/500)",
           explanation: {
             ar: "نستخدم `encodeURIComponent` لمنع حقن مسارات أو معاملات، ونفحص `res.ok` صراحةً قبل استدعاء `res.json()`.",
             en: "We encode path segments with `encodeURIComponent` and explicitly check `res.ok` before calling `res.json()`.",
@@ -854,6 +858,7 @@ console.log(buildSafeCourseUrl("javascript:alert(1)", { x: 1 }));`,
     clearTimeout(timer); // Always clear timers to avoid leaks
   }
 }`,
+          expectedOutput: "طلب ناجح خلال 4 ثوانٍ → كائن JSON.\nطلب أبطأ من 4000ms → يُلغى ويُرفض بـ TimeoutError.\nاستجابة غير ناجحة → Error: HTTP <status>",
           explanation: {
             ar: "`finally` تضمن إلغاء المؤقت سواء نجح الطلب أم فشل، وتمرير `controller.signal` يلغي الطلب فعليًا في المتصفح.",
             en: "`finally` ensures the timer is always cleared whether the request succeeds or fails, and `controller.signal` aborts the in-flight request.",
@@ -1192,7 +1197,7 @@ console.log(buildSafeCourseUrl("javascript:alert(1)", { x: 1 }));`,
       "مخاطر الواجهة الأمامية وفق OWASP: أنواع XSS (المنعكس والمخزّن والمبني على DOM)، والمصارف الخطرة (`innerHTML`، `outerHTML`، `document.write`، `eval`، وروابط `javascript:`) مقابل الآمنة (`textContent`، `createElement`، وقائمة بيضاء للبروتوكولات)، ونظرة عامة على DOMPurify وSanitizer API، والدفاع بالعمق عبر CSP، وحماية CSRF و`SameSite` cookies، والدفاع ضد تلوّث النموذج الأولي (`Object.hasOwn`، `Object.create(null)`، `Map`)، و`noopener noreferrer` وسلامة الموارد الفرعية `SRI`.",
     summaryEn:
       "OWASP frontend security risks: Reflected, Stored, and DOM-based XSS; dangerous sinks (`innerHTML`, `outerHTML`, `document.write`, `eval`, `javascript:` hrefs) vs. safe sinks (`textContent`, `createElement`, protocol allowlists); DOMPurify and Sanitizer API overview; CSP defense in depth; CSRF and `SameSite` cookies; prototype pollution defense (`Object.hasOwn`, `Object.create(null)`, `Map`); and `noopener noreferrer` plus SRI.",
-    duration: "55 دقيقة",
+    duration: "75 دقيقة",
     source:
       "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
     prerequisitesAr: [

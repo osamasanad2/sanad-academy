@@ -11,7 +11,7 @@ export const jsUnit1Part1: CourseLesson[] = [
       "رحلة الشيفرة داخل المحرّك (التحليل، مرحلة الإنشاء ثم التنفيذ)، الأنواع الثمانية، غرائب `typeof`، الفرق الدقيق بين `var` و`let` و`const`، الـ Hoisting والمنطقة الميتة الزمنية (TDZ)، الوضع الصارم، التسمية، وقوالب النصوص.",
     summaryEn:
       "Follow code through the engine (parsing, creation phase, execution phase), the eight types, `typeof` quirks, the precise differences between `var`, `let` and `const`, hoisting and the Temporal Dead Zone, strict mode, naming rules and template literals.",
-    duration: "45 دقيقة",
+    duration: "105 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types",
     prerequisitesAr: [
@@ -624,7 +624,7 @@ console.log(\`Hello, \${name}! 2 + 3 = \${2 + 3}\`);`,
       "العمليات المجرّدة `ToPrimitive` و`ToString` و`ToNumber` و`ToBoolean`، جدول القيم الزائفة، خوارزمية `==`، الفرق مع `===` و`Object.is`، مشكلة `0.1 + 0.2`، `NaN`، `BigInt`، `Number.EPSILON` و`Symbol`.",
     summaryEn:
       "The abstract operations `ToPrimitive`, `ToString`, `ToNumber` and `ToBoolean`, the falsy table, the `==` algorithm versus `===` and `Object.is`, the `0.1 + 0.2` problem, `NaN`, `BigInt`, `Number.EPSILON` and `Symbol`.",
-    duration: "50 دقيقة",
+    duration: "85 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness",
     prerequisitesAr: [
@@ -1112,7 +1112,7 @@ console.log([0, "", null, "0", [], {}].map(Boolean));`,
       "العوامل الحسابية والمقارنة والمنطقية، التقييم المختصر (Short-circuit)، `??` و`?.` و`??=`، جدول الأولوية، `if` و`switch` والحلقات، الفرق بين `for...of` و`for...in`، التسميات و`break` و`continue`، وقيمة اكتمال الحلقة.",
     summaryEn:
       "Arithmetic, comparison and logical operators, short-circuit evaluation, `??`, `?.` and `??=`, the precedence table, `if`, `switch` and loops, `for...of` versus `for...in`, labels with `break` and `continue`, and loop completion values.",
-    duration: "48 دقيقة",
+    duration: "90 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Operator_precedence",
     prerequisitesAr: ["الدرسان السابقان: الأنواع والتحويل والمساواة."],

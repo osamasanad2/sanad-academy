@@ -11,7 +11,7 @@ export const jsUnit4Part3: CourseLesson[] = [
       "فهم كيف يجمع محرك JavaScript المهملات (Reachability / Mark-and-Sweep)، رصد أشهر تسريبات الذاكرة، تنفيذ `debounce` و`throttle` بدقة، قراءة التعقيد الزمني (`O(1)` مقابل `O(n²)` ) في الشيفرة اليومية، ومتى ننقل العمل الثقيل إلى Web Workers حتى لا يتجمّد الخيط الرئيسي.",
     summaryEn:
       "Understand JavaScript garbage collection (reachability / mark-and-sweep), diagnose common memory leaks, implement `debounce` and `throttle` cleanly, reason about algorithmic complexity (`O(1)` vs `O(n²)`) in everyday JS, and offload CPU-heavy work to Web Workers without freezing the main thread.",
-    duration: "34 دقيقة",
+    duration: "65 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Memory_management",
     prerequisitesAr: [
@@ -96,6 +96,7 @@ function findCommon(listA, listB) {
   const lookup = new Set(listB); // O(n) بناء لمرة واحدة
   return listA.filter((item) => lookup.has(item)); // O(1) لكل عنصر
 }`,
+          expectedOutput: "debounce: لا تنفيذ إلا بعد 250ms من آخر استدعاء.\nthrottle: تنفيذ فوري ثم تجاهل حتى مرور 200ms.\nfindCommon(['a','b'], ['b','c']) → ['b']",
           explanation: {
             ar: "لاحظ إضافة `debounced.cancel()` لإلغاء المؤقّت عند إغلاق المكوّن، واستخدام `Set` لتحويل التقاطع من `O(n²)` إلى `O(n)`.",
             en: "Notice `debounced.cancel()` for clean teardown, and using `Set` to reduce array intersection from `O(n²)` to `O(n)`.",
@@ -376,7 +377,7 @@ console.log("Throttled calls out of 10 bursts:", calls);`,
       "مشروع ختامي شامل يدمج جميع وحدات JavaScript الأربع في تطبيق واحد تفاعلي يعمل داخل المحرر: تحميل غير متزامن مع `Promise.allSettled` و`AbortController`، بحث فوري بـ`debounce`، بناء DOM آمن بدون `innerHTML`، تفويض الأحداث، إعلانات `aria-live`، وتصميم RTL/LTR.",
     summaryEn:
       "A comprehensive capstone uniting all four JavaScript units in one runnable browser app: resilient async loading with `Promise.allSettled` and `AbortController`, debounced live search, XSS-safe DOM rendering without `innerHTML`, event delegation, `aria-live` feedback, and RTL/LTR-friendly logical CSS.",
-    duration: "50 دقيقة",
+    duration: "120 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled",
     playgroundMode: "html",

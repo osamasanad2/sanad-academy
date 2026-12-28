@@ -11,7 +11,7 @@ export const jsUnit2Part3: CourseLesson[] = [
       "فهم نموذج الأخطاء في JavaScript بعمق: تسلسل أصناف الأخطاء القياسية (`TypeError`, `RangeError`, `AggregateError`)، دلالات `try/catch/finally` وفخ `return` داخل `finally`، تسلسل الأسباب بـ`{ cause }` (ES2022)، التصميم الدفاعي عند حدود النظام، قراءة تتبّع المكدّس (`stack`)، وأساسيات التنقيح والأمن.",
     summaryEn:
       "Master JavaScript's error model: built-in error subclasses (`TypeError`, `RangeError`, `AggregateError`), `try/catch/finally` semantics and the `finally` return trap, ES2022 error chaining with `{ cause }`, fail-fast boundary validation, reading stack traces, structured debugging, and security hygiene.",
-    duration: "34 دقيقة",
+    duration: "75 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling",
     prerequisitesAr: [
@@ -502,7 +502,7 @@ for (const item of inputs) {
       "مشروع ختامي تفاعلي يدمج كل مفاهيم الوحدة الثانية في برنامج Console متكامل: `Map` و`Set` للتخزين الآمن، أنابيب `map`/`filter`/`reduce`، تفكيك الكائنات، مولّد (`generator`) لبث المتفوقين، لقطات غير قابلة للتغيير عبر `structuredClone`، فئة خطأ مخصّصة مع `{ cause }`، واختبارات `console.assert`.",
     summaryEn:
       "A runnable capstone console program uniting Unit 2 concepts: prototype-safe `Map`/`Set` storage, `map`/`filter`/`reduce` pipelines, destructuring, a generator streaming top performers, immutable snapshots via `structuredClone`, a custom error with `{ cause }`, and a `console.assert` test suite.",
-    duration: "45 دقيقة",
+    duration: "90 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Indexed_collections",
     prerequisitesAr: [

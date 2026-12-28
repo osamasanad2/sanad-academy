@@ -11,7 +11,7 @@ export const jsUnit3Part1: CourseLesson[] = [
       "فهم نموذج كائنات المستند (DOM) وفق معيار WHATWG: سلسلة الوراثة `EventTarget → Node → Element → HTMLElement`، والفرق الجوهري بين `HTMLCollection` الحية و`NodeList` الساكنة، والاختيار الحديث عبر `querySelector` و`closest` و`matches`، والإنشاء والتحديث الآمن على دفعات بـ `createElement` و`textContent` و`DocumentFragment` و`replaceChildren`، والتعامل مع `dataset` و`classList`، وتجنّب `Layout Thrashing` بفصل القراءات عن الكتابات.",
     summaryEn:
       "Understand the WHATWG DOM tree: the `EventTarget → Node → Element → HTMLElement` inheritance chain, live `HTMLCollection` vs static `NodeList`, modern traversal with `querySelector`/`closest`/`matches`, safe batched updates using `createElement`, `textContent`, `DocumentFragment`, and `replaceChildren`, `dataset`/`classList`, and eliminating layout thrashing by batching reads and writes.",
-    duration: "55 دقيقة",
+    duration: "95 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model",
     prerequisitesAr: [
@@ -212,6 +212,7 @@ H2`,
   // Atomic swap in a single DOM mutation
   listEl.replaceChildren(fragment);
 }`,
+          expectedOutput: "[يظهر في القائمة] أسماء المستخدمين كنص آمن، كل صف:\n<li class=\"user-row is-active\" data-user-id=\"1\">الاسم</li>\n(صنف is-active للنشطين فقط، وتُستبدل القائمة كلها دفعة واحدة)",
           explanation: {
             ar: "نجمع العناصر داخل `DocumentFragment`، نضبط البيانات بـ `dataset` والأصناف بـ `classList`، ونحمي التطبيق بـ `textContent`، ثم نستبدل محتوى القائمة بعملية `replaceChildren` واحدة.",
             en: "Nodes are assembled off-screen in a `DocumentFragment`, annotated via `dataset`/`classList`, populated safely with `textContent`, and swapped in with a single `replaceChildren` call.",
@@ -261,6 +262,7 @@ requestAnimationFrame(() => {
     box.style.height = \`\${widths[i] * 0.5}px\`; // writes grouped together
   });
 });`,
+          expectedOutput: "لا خرج في وحدة التحكم؛ بصريًا يصبح ارتفاع كل صندوق نصف عرضه:\nbox.style.height = (offsetWidth × 0.5)px\n(النسخة الجيدة: قراءة واحدة مجمّعة ثم كتابة مجمّعة، بلا اهتزاز تخطيط)",
           explanation: {
             ar: "فصل القراءة (`widths`) عن الكتابة داخل `requestAnimationFrame` يختزل مئات عمليات التخطيط المتزامنة إلى عملية واحدة فقط.",
             en: "Reading all widths before queuing style writes inside `requestAnimationFrame` collapses N forced reflows into a single layout pass.",
@@ -635,7 +637,7 @@ requestAnimationFrame(() => {
       "إتقان دورة حياة الحدث وفق معيار WHATWG: مراحل `Capture → Target → Bubble`، خيارات `addEventListener` (`once` و`passive` و`capture` و`signal: AbortController`)، الفرق الدقيق بين `target` و`currentTarget`، مقارنة `preventDefault` و`stopPropagation` و`stopImmediatePropagation`، نمط **تفويض الأحداث (Event Delegation)** بـ `closest('[data-action]')`، أحداث لوحة المفاتيح والتركيز (`focusin`/`focusout`)، والأحداث المخصّصة `CustomEvent`.",
     summaryEn:
       "Master WHATWG DOM event dispatch: capture → target → bubble phases, `addEventListener` options (`once`, `passive`, `capture`, `signal: AbortController`), `target` vs `currentTarget`, `preventDefault` vs `stopPropagation` vs `stopImmediatePropagation`, Event Delegation with `closest('[data-action]')`, keyboard/a11y events (`focusin`/`focusout`), and `CustomEvent`.",
-    duration: "55 دقيقة",
+    duration: "90 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener",
     prerequisitesAr: [
@@ -789,6 +791,7 @@ toolbar.addEventListener("click", (e) => {
 
 // Later, on cleanup: removes every listener sharing controller.signal
 // controller.abort();`,
+          expectedOutput: "عند نقر زر delete داخل صف: يُحذف الصف من القائمة.\nعند نقر toggle: يُضاف/يُزال صنف is-done عن الصف.\n(نقر خارج [data-action] لا يفعل شيئًا)",
           explanation: {
             ar: "`closest('[data-action]')` يعمل حتى لو نقر المستخدم على أيقونة داخل الزر، وشرط `toolbar.contains(trigger)` يحمي النطاق، و`signal` يسهّل التنظيف الكامل.",
             en: "`closest('[data-action]')` handles clicks on nested icons, `toolbar.contains(trigger)` enforces scope, and `signal` enables single-call teardown.",
@@ -828,6 +831,7 @@ drawer.addEventListener("keydown", (e) => {
     }));
   }
 });`,
+          expectedOutput: "عند دخول التركيز إلى الدرج: يُضاف صنف has-focus.\nعند خروجه كليًا: يُزال الصنف.\nعند ضغط Escape: حدث drawer:close مع detail = { reason: \"escape-key\" }",
           explanation: {
             ar: "`e.relatedTarget` في `focusout` يشير إلى العنصر الذي انتقل إليه التركيز؛ التحقق من `!drawer.contains(e.relatedTarget)` يمنع إزالة الحالة عند التنقل بين حقلين داخل نفس الدرج.",
             en: "Checking `!drawer.contains(e.relatedTarget)` in `focusout` avoids clearing focus styles while the user simply tabs between two controls inside the same drawer.",
@@ -1217,7 +1221,7 @@ drawer.addEventListener("keydown", (e) => {
       "بناء نماذج ويب متينة ومتاحة للجميع: استخراج البيانات عبر `FormData` و`Object.fromEntries` (والحقول المتعدّدة عبر `getAll()`)، وواجهة **Constraint Validation API** (`checkValidity`، `reportValidity`، `setCustomValidity`، وأعلام `validity`)، والرسائل الحيّة المتاحة (`aria-invalid`، `aria-describedby`، `aria-live`)، وتخصيص التجربة بـ `novalidate`، ومنع الإرسال المزدوج، مع قاعدة الأمن الذهبية: التحقق في المتصفح لتجربة المستخدم فقط ولا يغني أبدًا عن التحقق على الخادم.",
     summaryEn:
       "Build robust, accessible web forms: reading payloads with `FormData` and `Object.fromEntries` (plus `getAll()` for multi-value fields), the **Constraint Validation API** (`checkValidity`, `reportValidity`, `setCustomValidity`, `validity` flags), accessible live errors (`aria-invalid`, `aria-describedby`, `aria-live`), custom UX with `novalidate`, preventing double-submit, and the core security rule: client-side validation is UX only — always validate on the server.",
-    duration: "50 دقيقة",
+    duration: "90 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Web/HTML/Constraint_validation",
     prerequisitesAr: [
@@ -1271,6 +1275,7 @@ drawer.addEventListener("keydown", (e) => {
   };
   console.log(payload);
 });`,
+          expectedOutput: "مثال عند إرسال نموذج فيه name وage وموضوعان محددان:\n{ name: \"سارة\", age: 25, topics: [\"html\", \"css\"] }\n(age رقم لا نص، وtopics مصفوفة بكل المحدد)",
           explanation: {
             ar: "`Object.fromEntries` مناسبة للحقول الفردية، بينما `data.getAll('topic')` تضمن عدم ضياع الاختيارات المتعدّدة.",
             en: "`Object.fromEntries` handles single-value fields concisely, while `data.getAll('topic')` preserves all multi-select values.",
@@ -1387,6 +1392,7 @@ function getFieldMessage(input) {
   if (v.customError) return input.validationMessage;
   return "";
 }`,
+          expectedOutput: "حقل فارغ مطلوب → \"هذا الحقل مطلوب.\" وaria-invalid=\"true\"\nبريد خاطئ → \"أدخل بريدًا إلكترونيًا صالحًا.\"\nحقل صالح → رسالة فارغة وaria-invalid=\"false\"",
           explanation: {
             ar: "نقرأ أعلام `validity` لإنتاج رسائل مترجمة متّسقة، ونزامنها فورًا مع `aria-invalid` ونص عنصر `aria-live`.",
             en: "Reading `validity` flags yields localized, consistent messages synced directly with `aria-invalid` and the `aria-live` error node.",

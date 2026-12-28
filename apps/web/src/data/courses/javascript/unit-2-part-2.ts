@@ -11,7 +11,7 @@ export const jsUnit2Part2: CourseLesson[] = [
       "لماذا تتفوّق `Map` و`Set` على الكائنات والمصفوفات العادية (`SameValueZero`، المفاتيح المتنوعة، ترتيب الإدراج، البحث `O(1)`، ومقاومة تلوّث النموذج الأولي)، وواجهات البرمجة الخاصة بهما، وطرق المجموعات في ES2025 مع بدائل آمنة، و`WeakMap`/`WeakSet` وجمع القمامة (`GC`) وتنبيه أمني حول المفاتيح غير الموثوقة.",
     summaryEn:
       "Why `Map` and `Set` beat plain objects and arrays (`SameValueZero`, arbitrary keys, insertion order, O(1) lookup, prototype-pollution resistance), their APIs, ES2025 Set methods with fallback notes, `WeakMap`/`WeakSet` and garbage collection, and a security callout on untrusted keys.",
-    duration: "45 دقيقة",
+    duration: "80 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Keyed_collections",
     prerequisitesAr: [
@@ -541,7 +541,7 @@ console.log("after add:", seen.has(nodeA));`,
       "بروتوكولا `Iterable` و`Iterator` (`[Symbol.iterator]` و`next()`)، مستهلكو التكرار (`for...of` و`spread` والتفكيك)، بناء كائنات قابلة للتكرار، دوال المولِّدات `function*` و`yield` و`yield*` والتواصل ثنائي الاتجاه عبر `next(val)` و`return()`/`throw()`، والتقييم الكسول والمتتاليات اللانهائية ولمحة عن `Iterator Helpers`.",
     summaryEn:
       "The `Iterable` and `Iterator` protocols (`[Symbol.iterator]` and `next()`), consumers (`for...of`, spread, destructuring), custom iterables, generator functions (`function*`, `yield`, `yield*`, two-way `next(val)`, `return()`/`throw()`), lazy evaluation, infinite sequences, memory efficiency vs. eager arrays, and a preview of iterator helpers.",
-    duration: "45 دقيقة",
+    duration: "70 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators",
     prerequisitesAr: [
@@ -1048,7 +1048,7 @@ console.log(mult.next(7).value); // 21`,
       "المكدس مقابل الكومة، النسخ السطحي مقابل العميق، `Object.freeze` (السطحي!) مقابل `Object.seal` و`Object.preventExtensions`، كتابة `deepFreeze` آمنة مع الدورات، `structuredClone()` مقابل مخاطر `JSON.parse(JSON.stringify(...))`، وعقلية المشاركة البنيوية (`structural sharing`) لحالة React.",
     summaryEn:
       "Stack vs. heap references, shallow vs. deep cloning, `Object.freeze` (shallow!) vs. `Object.seal` vs. `Object.preventExtensions`, cycle-safe `deepFreeze`, `structuredClone()` vs. `JSON.parse(JSON.stringify(...))` pitfalls, and the structural sharing mindset for React state.",
-    duration: "45 دقيقة",
+    duration: "70 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Web/API/Window/structuredClone",
     prerequisitesAr: [

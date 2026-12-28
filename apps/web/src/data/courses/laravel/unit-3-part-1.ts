@@ -10,7 +10,7 @@ export const laravelUnit3Part1Lessons: CourseLesson[] = [
       "اختبار `Laravel` منظومة مدمجة: اختبارات ميزة (`Feature`) تطلب تطبيقك كعميل حقيقي بمسارات ومصادقة وقاعدة بيانات، واختبارات وحدة (`Unit`) لمنطق نقي، ومصانع تبني بيانات كل حالة، وقاعدة اختبار معزولة بتحديث هجرات. `Pest` صياغة معبّرة فوق `PHPUnit` يفضلها كثير من فرق `Laravel` الحديثة. نبني هنا شبكة أمان منصة الوحدة الثانية: قبول آلي لسيناريوهات فاعلين، واختبار سياسات وطوابير وإشعارات بوهميات، وتغطية ذات معنى لا رقم تجميلي.",
     summaryEn:
       "Laravel testing is a built-in ecosystem: feature tests requesting your app as a real client with routes, auth, and database, unit tests for pure logic, factories building each case's data, and an isolated test database with refreshed migrations. Pest is an expressive syntax over PHPUnit favored by many modern Laravel teams. Here we build a safety net for the unit 2 platform: automated acceptance of actor scenarios, testing policies, queues, and notifications with fakes, and meaningful coverage, not a cosmetic number.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://laravel.com/docs/11.x/testing",
     prerequisitesAr: [
       "منصة وحدة ثانية بمعايير قبول يدوية موثقة.",
@@ -470,7 +470,7 @@ export const laravelUnit3Part1Lessons: CourseLesson[] = [
       "واجهة `Laravel` الحديثة طيف: `Blade` خادمي بسيط، و`Livewire` مكونات تفاعلية بـ`PHP` تحدّث بلا إعادة تحميل كاملة، و`Inertia` يربط `Vue`/`React` بمتحكمات `Laravel` بلا `API` منفصلة، وواجهة منفصلة تمامًا بـ`API` عند حاجة حقيقية. لمحة قرار لا تعمق إطار: متى تختار أيًا، وكلفة تعلم وتشغيل، وحدود كل خيار، حتى لا تقفز لأثقل حل لأبسط تفاعل.",
     summaryEn:
       "The modern Laravel frontend is a spectrum: simple server Blade, Livewire interactive components in PHP updating without full reloads, Inertia connecting Vue/React to Laravel controllers without a separate API, and a fully separate frontend via API when truly needed. A decision overview, not framework deep-dive: when to choose each, learning and operating cost, and each option's limits, so you never jump to the heaviest solution for the simplest interaction.",
-    duration: "70 دقيقة",
+    duration: "80 دقيقة",
     source: "https://laravel.com/docs/11.x/frontend",
     prerequisitesAr: [
       "قوالب `Blade` ومكونات و`Vite` من وحدة الأساسيات.",
@@ -930,7 +930,7 @@ export const laravelUnit3Part1Lessons: CourseLesson[] = [
       "حاوية خدمات `Laravel` قلب حقن تبعيات يبني كائنات ويربط واجهات بتنفيذات، ومزوّدون (`Providers`) يسجلون ويقلعون خدمات تطبيق، وواجهات (`Facades`) وصول ساكن مريح فوق حاوية. معمارية نظيفة بلا إفراط: متحكم رشيق، وخدمات مجال، ونماذج وعلاقات، ومستودعات عند حاجة حقيقية فقط. نبني هنا خدمة نشر مقال محقونة بواجهة إشعار قابلة استبدال واختبار، وربط مزوّد، وحدود طبقات تحفظ مشروعًا ينمو.",
     summaryEn:
       "Laravel's service container is a dependency-injection heart building objects and binding interfaces to implementations; providers register and boot application services; facades are convenient static access over the container. Clean architecture without excess: slim controllers, domain services, models and relations, repositories only on real need. Here we build a post-publishing service injected with a replaceable, testable notification interface, provider binding, and layer boundaries keeping a growing project sound.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://laravel.com/docs/11.x/container",
     prerequisitesAr: [
       "حقن تبعيات وواجهات من كورس `PHP` ومتحكمات رشيقة.",
@@ -1395,7 +1395,7 @@ export const laravelUnit3Part1Lessons: CourseLesson[] = [
       "أداء `Laravel` يبدأ قياسًا لا تخمينًا: عدد استعلامات وزمن صفحة وذاكرة، ثم إصلاح `N+1` وفهارس وترقيم وكاش وطوابير قبل أي قفزة معمارية. `Octane` يشغّل التطبيق عمليات طويلة (`Swoole`/`RoadRunner`/`FrankenPHP`) فيلغي إعادة إقلاع إطار كل طلب بثمن انضباط حالة صارم. نبني هنا خطة أداء منصة: قياس أساس، وإصلاحات مرتبة أثرًا، وضبط عمال وكاش إنتاج، وقرار `Octane` بوعي مخاطر تسرب حالة.",
     summaryEn:
       "Laravel performance starts with measurement, not guessing: query count, page time, and memory, then fixing N+1, indexes, pagination, caching, and queues before any architectural leap. Octane runs the app in long-lived processes (Swoole/RoadRunner/FrankenPHP), eliminating framework reboot per request at the price of strict state discipline. Here we build a platform performance plan: baseline measurement, impact-ordered fixes, production worker and cache tuning, and an Octane decision aware of state-leak risks.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://laravel.com/docs/11.x/octane",
     prerequisitesAr: [
       "تحميل مسبق وكاش وطوابير من وحدات سابقة.",

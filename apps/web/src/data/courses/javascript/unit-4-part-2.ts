@@ -11,7 +11,7 @@ export const jsUnit4Part2: CourseLesson[] = [
       "لماذا استبدلت وحدات ES السكربتات العامة وأنماط `IIFE`، صيغ `import`/`export` الساكنة (المسمّاة، الافتراضية، `namespace`، وإعادة التصدير `barrel`)، الروابط الحيّة للقراءة فقط مقابل نُسَخ `CommonJS`، النمط الصارم التلقائي والاعتماديات الدائرية و`TDZ`، الاستيراد الديناميكي `import()` و`import.meta` وأساسيات `tree-shaking`، مع تنبيه أمني حول `CORS` والاستيراد الديناميكي غير الموثوق.",
     summaryEn:
       "Why ES modules replaced global scripts and IIFEs, static `import`/`export` syntax (named, default, namespace, and barrel re-exports), live read-only bindings vs. CommonJS copies, automatic strict mode and circular dependencies with TDZ, dynamic `import()` code splitting, `import.meta`, tree-shaking basics, and a security callout on CORS and untrusted dynamic imports.",
-    duration: "50 دقيقة",
+    duration: "105 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules",
     prerequisitesAr: [
@@ -163,6 +163,7 @@ export * from "./strings.js"; // re-exports named exports only (skips default)
 import multiply, { add, PI as pi } from "./math.js";
 import * as utils from "./utils/index.js";
 console.log(multiply(2, add(3, 4)), pi, typeof utils.add);`,
+          expectedOutput: "14 3.14159 'function'",
           explanation: {
             ar: "لاحظ أن `export * from` لا يعيد تصدير الـ`default export` تلقائيًا، لذا نعيد تصديره صراحةً بـ`export { default as ... }` عند الحاجة.",
             en: "Notice that `export * from` does not re-export the `default` export automatically; re-export it explicitly with `export { default as ... }` when needed.",
@@ -661,7 +662,7 @@ async function dynamicLoad(chunkName) {
       "هرم الاختبارات (`Unit` و`Integration` و`E2E`)، نمط `Arrange-Act-Assert (AAA)`، الدوال النقية وحقن الاعتماديات (`Dependency Injection`) لقابلية الاختبار، مفاهيم `mocks`/`stubs`/`spies`، اختبارات الحدود والحالات الحدية، مطبّات الاختبار غير المتزامن، مشغّل اختبارات مصغّر يعتمد `console.assert`، وأساسيات `ESLint` و`Prettier` و`TypeScript` كجسر إلى React.",
     summaryEn:
       "The testing pyramid (unit, integration, E2E), Arrange-Act-Assert (AAA), pure functions and dependency injection for testability, mocks/stubs/spies concepts, boundary and edge-case tests, async test pitfalls, a runnable mini test runner using `console.assert`-style checks, and linting/formatting/type-checking basics (ESLint, Prettier, TypeScript bridge to React).",
-    duration: "50 دقيقة",
+    duration: "95 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Frameworks_libraries/Tooling",
     prerequisitesAr: [
@@ -791,6 +792,7 @@ const result = calcDiscount(price, percent);
 
 // Assert
 console.assert(result === 200, "Expected 0% discount to preserve price");`,
+          expectedOutput: "لا خرج (ينجح التأكيد صامتًا): result === 200\nعند كسره يظهر: Assertion failed: Expected 0% discount to preserve price",
           explanation: {
             ar: "تُظهر الخطوات الثلاث `Arrange` و`Act` و`Assert` بوضوح ما نُختبره، مع التركيز على الحدّ `0%` بجانب الاختبار العادي.",
             en: "The three explicit phases show exactly what is being tested, highlighting the `0%` boundary case.",
@@ -825,6 +827,7 @@ function isExpired(expiresAt, now = () => Date.now()) {
 const fixedNow = () => 1000;
 console.assert(isExpired(1000, fixedNow) === false, "Boundary: exact expiry is still valid");
 console.assert(isExpired(999, fixedNow) === true, "Past expiry should be true");`,
+          expectedOutput: "لا خرج (ينجح التأكيدان صامتًا):\nisExpired(1000, () => 1000) === false\nisExpired(999, () => 1000) === true",
           explanation: {
             ar: "بمجرد تمرير `now` كمعامل اختياري، استطعنا اختبار الحدّ الدقيق `expiresAt === now()` بثبات كامل في أي يوم وساعة.",
             en: "Injecting `now` lets us deterministically test the exact `expiresAt === now()` boundary regardless of when the test runs.",

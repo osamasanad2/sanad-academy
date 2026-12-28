@@ -11,7 +11,7 @@ export const jsUnit4Part1: CourseLesson[] = [
       "كيف تنفّذ JavaScript عمليات غير متزامنة رغم أنها أحادية الخيط بالاستعانة بواجهات البيئة المضيفة، والفرق الدقيق بين مكدّس الاستدعاء (Call Stack) وطابور المهام الكبرى (Macrotask/Task Queue) وطابور المهام الدقيقة (Microtask Queue)، ومتى تحدث فرصة التصيير (Rendering Opportunity)، ولماذا يسبق `Promise.resolve().then(...)` دائمًا `setTimeout(fn, 0)`، وخطر تجويع المهام الدقيقة مع ألغاز تتبّع خطوة بخطوة.",
     summaryEn:
       "How single-threaded JavaScript achieves non-blocking concurrency via host APIs, the Call Stack vs Macrotask (Task) queue vs Microtask queue (`Promise.then`, `queueMicrotask`), rendering opportunity timing, why `Promise.resolve().then(...)` always beats `setTimeout(fn, 0)`, microtask starvation warnings, and step-by-step execution-order trace puzzles.",
-    duration: "55 دقيقة",
+    duration: "95 دقيقة",
     source:
       "https://html.spec.whatwg.org/multipage/webappapis.html#event-loops",
     prerequisitesAr: [
@@ -511,7 +511,7 @@ console.log("3: sync end");`,
       "فهم آلة الحالات الصارمة للوعد (`pending` ← `fulfilled` أو `rejected`) وعدم قابلية التسوية للتغيير، وانتقال القيم والأخطاء عبر `then`/`catch`/`finally`، وكشف الرفض غير المعالَج، ومقارنة مجمِّعات الوعود الأربعة (`all`/`allSettled`/`race`/`any`)، وميزة `Promise.withResolvers()` (ES2024)، وبناء دالّتَي `delay(ms)` و`withTimeout(promise, ms)`.",
     summaryEn:
       "The Promise state machine (`pending` -> `fulfilled`/`rejected`, immutable settlement), `then`/`catch`/`finally` chaining and propagation, unhandled rejections, combinators comparison (`all`, `allSettled`, `race`, `any`), ES2024 `Promise.withResolvers()`, and `delay(ms)` / `withTimeout(promise, ms)` helpers.",
-    duration: "55 دقيقة",
+    duration: "80 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise",
     prerequisitesAr: [
@@ -1006,7 +1006,7 @@ withTimeout(delay(50, "slow"), 15).catch((e) => console.log("withTimeout err:", 
       "دلالات إرجاع الدوال `async`، وكيف يُفكَّك `await` داخليًا إلى سلاسل `Promise`، والمقارنة بين `try/catch` و`.catch()`، وفخّ الحلقات المتسلسلة مقابل `Promise.all`، وبناء محدِّد تزامن (Concurrency Pool)، و`await` على المستوى الأعلى (ES2022)، والإلغاء بـ `AbortSignal`، وإعادة المحاولة بالتراجع الأسّي والتذبذب العشوائي (Exponential Backoff + Jitter).",
     summaryEn:
       "`async` return semantics, `await` desugaring, `try/catch` vs `.catch()`, sequential loop pitfall vs `Promise.all`, controlled concurrency limiter (pool), top-level `await`, `AbortSignal` cancellation, and retry with exponential backoff + jitter.",
-    duration: "60 دقيقة",
+    duration: "80 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function",
     prerequisitesAr: [
@@ -1120,6 +1120,7 @@ resultPromise.then((v) => console.log("5: returned ->", v));`,
   await Promise.all(workers);
   return results;
 }`,
+          expectedOutput: "مثال: mapWithConcurrency([1,2,3], 2, async x => x*2)\n→ [2, 4, 6]\n(بحد أقصى عاملان معًا، والنتائج بالترتيب الأصلي)",
           explanation: {
             ar: "التقاط `const i = nextIndex++` يحدث متزامنًا قبل `await`، فلا يتشارك عاملان نفس الفهرس أبدًا، وتُحفظ النتائج بالترتيب الأصلي.",
             en: "Claiming `const i = nextIndex++` happens synchronously before `await`, preventing duplicate work while preserving input order.",
@@ -1183,6 +1184,7 @@ async function retry(fn, { retries = 3, baseMs = 15, maxMs = 200, signal } = {})
     }
   }
 }`,
+          expectedOutput: "نجاح من أول محاولة → تُعاد القيمة فورًا.\nفشل ثم نجاح → إعادة بعد ~15ms ثم ~30ms (+ تذبذب عشوائي).\nبعد 3 إعادات أو إلغاء → يُرمى الخطأ الأخير.",
           explanation: {
             ar: "`abortableDelay` تزيل مستمع الحدث عند انتهاء المؤقّت لتفادي تسريب الذاكرة، وتُعيد `retry` المحاولة بمهلة أسّية + تذبذب عشوائي حتى `retries` أو الإلغاء.",
             en: "`abortableDelay` removes its abort listener when the timer completes, and `retry` applies capped exponential backoff plus random jitter while respecting `signal`.",

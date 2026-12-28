@@ -11,7 +11,7 @@ export const jsUnit3Part3: CourseLesson[] = [
       "استبدال مستمعي `scroll` و`resize` المكلفين بواجهات مراقبة غير متزامنة وموفّرة للطاقة: `IntersectionObserver` للتحميل الكسول وتتبع الظهور، `ResizeObserver` لاستجابة المكوّنات برمجيًا، نظرة على `MutationObserver`، مزامنة تفضيلات المستخدم عبر `matchMedia`، وتحريك السلاسة عبر `requestAnimationFrame` مع التنظيف بـ`disconnect()`.",
     summaryEn:
       "Replace expensive `scroll` and `resize` listeners with asynchronous browser observers: `IntersectionObserver` for lazy loading and visibility tracking, `ResizeObserver` for component-aware JS sizing, `MutationObserver` overview, `matchMedia` for user preferences, `requestAnimationFrame` for 60fps updates, and cleanup via `disconnect()`.",
-    duration: "32 دقيقة",
+    duration: "60 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API",
     playgroundMode: "html",
@@ -137,6 +137,7 @@ document.querySelectorAll(".reveal-card").forEach((el) => io.observe(el));
 
 // تنظيف عند إزالة الصفحة أو المكوّن:
 // io.disconnect();`,
+          expectedOutput: "عند ظهور بطاقة .reveal-card في الشاشة:\ndata-visible=\"true\" ثم تتوقف مراقبتها (مرة واحدة فقط)",
           explanation: {
             ar: "استدعاء `observer.unobserve(entry.target)` بعد تفعيل الظهور يضمن عدم استمرار المتصفح في تتبع عناصر انتهى دورها.",
             en: "Calling `observer.unobserve(entry.target)` after the first reveal stops the browser from wasting work tracking already-visible elements.",
@@ -420,7 +421,7 @@ ro.observe(box);`,
       "مشروع ختامي يجمع مفاهيم المتصفح والأمان في تطبيق حقيقي يعمل داخل المحرر: بناء DOM آمن بـ`createElement` و`textContent` (مقاوم لـXSS)، تفويض الأحداث بـ`data-action` و`closest()`، نماذج بـ`FormData` و`aria-live`، وحفظ آمن عبر `localStorage` مع بديل في الذاكرة داخل `iframe` المعزول.",
     summaryEn:
       "A runnable capstone combining browser DOM and frontend security: zero-`innerHTML` XSS-safe rendering with `createElement` + `textContent`, event delegation via `data-action` + `closest()`, `FormData` validation with `aria-live` announcements, and safe `localStorage` persistence with an in-memory fallback for sandboxed iframes.",
-    duration: "45 دقيقة",
+    duration: "90 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model",
     playgroundMode: "html",
