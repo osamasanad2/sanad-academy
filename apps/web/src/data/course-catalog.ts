@@ -10,6 +10,7 @@ import { jsUnit4Lessons } from "@/data/courses/javascript/unit-4-async-capstone"
 import { reactUnit1Lessons } from "@/data/courses/react/unit-1-foundations";
 import { reactUnit2Lessons } from "@/data/courses/react/unit-2-hooks";
 import { reactUnit3Lessons } from "@/data/courses/react/unit-3-architecture-capstone";
+import { reactUnit4Lessons } from "@/data/courses/react/unit-4-advanced-ecosystem";
 import { pythonUnit1Lessons } from "@/data/courses/python/unit-1-foundations";
 import { pythonUnit2Lessons } from "@/data/courses/python/unit-2-oop-stdlib";
 import { pythonUnit3Lessons } from "@/data/courses/python/unit-3-advanced-capstone";
@@ -322,22 +323,29 @@ export const courseCatalog: Course[] = [
     titleAr: "React للتطبيقات",
     titleEn: "React applications",
     descriptionAr:
-      "مسار جامعي شامل في React 19 من Fiber وJSX والحالة والـHooks وActions إلى Server Components وSuspense والأداء والأمان والمشروع الختامي.",
+      "مسار جامعي شامل في React 19 من Fiber وJSX والحالة والـHooks وActions إلى Server Components وSuspense والأداء والأمان، ثم وحدة متقدمة في منظومة الإنتاج: React Router وTanStack Query وRedux Toolkit وZustand وReact Hook Form مع Zod وPortals وأنماط المكوّنات وTypeScript بعمق.",
     descriptionEn:
-      "Complete React 19 textbook track: Fiber & JSX, immutable state, Hooks & Actions, Server Components, Suspense, performance, security, and capstone.",
+      "Complete React 19 textbook track: Fiber & JSX, immutable state, Hooks & Actions, Server Components, Suspense, performance, and security, plus an advanced production-ecosystem unit: React Router, TanStack Query, Redux Toolkit, Zustand, React Hook Form with Zod, portals, component patterns, and TypeScript in depth.",
     levelAr: "متوسط إلى متقدم · يتطلب JavaScript",
     levelEn: "Intermediate to advanced · requires JavaScript",
     roadmapAr: [
       "النموذج الذهني وFiber وJSX وProps و`useState` والنماذج",
       "قواعد الـHooks و`useEffect` و`useRef` و`useReducer`/`useContext` وReact 19 Actions",
       "Server vs Client Components و`Suspense` والتوجيه والأداء والاختبار والأمان والمشروع الختامي",
+      "منظومة الإنتاج: React Router وTanStack Query وRedux/Zustand ونماذج Zod وPortals والأنماط وTypeScript",
     ],
     roadmapEn: [
       "Mental model, Fiber, JSX, props, `useState`, and forms",
       "Rules of Hooks, `useEffect`, `useRef`, `useReducer`/`useContext`, and React 19 Actions",
       "Server vs. Client Components, `Suspense`, routing, performance, testing, security, and capstone",
+      "Production ecosystem: React Router, TanStack Query, Redux/Zustand, Zod forms, portals, patterns, TypeScript",
     ],
-    lessons: [...reactUnit1Lessons, ...reactUnit2Lessons, ...reactUnit3Lessons],
+    lessons: [
+      ...reactUnit1Lessons,
+      ...reactUnit2Lessons,
+      ...reactUnit3Lessons,
+      ...reactUnit4Lessons,
+    ],
   },
   {
     slug: "angular",
