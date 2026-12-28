@@ -36,6 +36,25 @@ export const jsUnit1Part1: CourseLesson[] = [
     explanationEn: [],
     sections: [
       {
+        title: {
+          ar: "ابدأ من هنا: مثال سهل أولًا قبل أي تفصيل متقدم",
+          en: "Start here: an easy example first, before any advanced detail",
+        },
+        paragraphs: {
+          ar: ["قبل قواعد التحويل بين الأنواع، جرّب أبسط برنامج: نخزّن اسمًا ونتيجة، ثم نطبع جملة في وحدة التحكم (Console). كل سطر له وظيفة واحدة واضحة، وبعدها يصبح شرح التفاصيل في بقية الدرس أسهل بكثير."],
+          en: ["Before type-conversion rules, try the simplest program: store a name and a score, then print a sentence to the console. Each line does one clear job, and the details later in the lesson will then make much more sense."],
+        },
+        code: {
+          language: "javascript",
+          snippet: "const name = \"سارة\";\nlet score = 90;\nconsole.log(`مرحبًا ${name}، نتيجتك ${score}`);",
+          explanation: {
+            ar: "شرح سطرًا سطرًا: (1) `const name = \"سارة\";` ينشئ متغيرًا ثابتًا اسمه name قيمته «سارة»، وكلمة const تعني أننا لن نغيّر قيمته لاحقًا. (2) `let score = 90;` ينشئ متغيرًا قابلًا للتغيير اسمه score قيمته 90، وكلمة let تُستخدم عندما قد تتغير القيمة. (3) `console.log(...)` يطبع الجملة في وحدة التحكم، وعلامتا ` حول النص تسمحان بإدخال قيمة متغير داخل ${} فيُستبدل بالاسم والنتيجة عند الطباعة.",
+            en: "Line by line: (1) `const name = \"سارة\";` creates a constant variable holding the name; const means we will not change it later. (2) `let score = 90;` creates a changeable variable holding 90; use let when the value may change. (3) `console.log(...)` prints to the console; backticks let ${} insert variable values into the sentence.",
+          },
+          expectedOutput: "مرحبًا سارة، نتيجتك 90",
+        },
+      },
+      {
         "title": {
           "ar": "ابدأ عمليًا أولًا: شغّل أول سطر قبل أي نظرية",
           "en": "Start hands-on: run your first line before any theory"

@@ -48,6 +48,25 @@ export const nodejsUnit1Part1Lessons: CourseLesson[] = [
     ],
     sections: [
       {
+        title: {
+          ar: "ابدأ من هنا: مثال سهل أولًا قبل أي تفصيل متقدم",
+          en: "Start here: an easy example first, before any advanced detail",
+        },
+        paragraphs: {
+          ar: ["قبل أي تفاصيل عن بنية Node.js الداخلية، جرّب أول برنامج: اكتب هذين السطرين في ملف اسمه app.js، ثم شغّله من الطرفية بالأمر node app.js. إذا ظهرت الجملة، فبيئتك جاهزة وكل ما بعد ذلك تفاصيل تشرح كيف حدث هذا."],
+          en: ["Before any Node.js internals, try a first program: put these two lines in a file called app.js, then run node app.js in your terminal. If the sentence appears, your setup works and everything after explains how it happened."],
+        },
+        code: {
+          language: "javascript",
+          snippet: "const name = \"سارة\";\nconsole.log(`مرحبًا ${name}، هذا أول برنامج Node.js`);",
+          explanation: {
+            ar: "شرح سطرًا سطرًا: (1) `const name = \"سارة\";` يخزّن الاسم في متغير ثابت اسمه name. (2) `console.log(...)` يطبع الجملة في الطرفية، وعلامتا ` حول النص تسمحان بإدخال قيمة المتغير داخل ${name} فتظهر «سارة» داخل الجملة. الفرق عن المتصفح: هنا يعمل الكود على جهازك مباشرة بأمر node، لا داخل صفحة ويب.",
+            en: "Line by line: (1) `const name = \"سارة\";` stores the name in a constant variable. (2) `console.log(...)` prints the sentence in the terminal; backticks let ${name} insert the value into the sentence. Unlike the browser, this code runs directly on your computer with the node command, not inside a web page.",
+          },
+          expectedOutput: "مرحبًا سارة، هذا أول برنامج Node.js",
+        },
+      },
+      {
         "title": {
           "ar": "ابدأ عمليًا أولًا: ثبّت Node وشغّل أول خادم",
           "en": "Start hands-on: install Node and run your first server"

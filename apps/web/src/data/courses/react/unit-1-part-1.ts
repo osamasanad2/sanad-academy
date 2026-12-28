@@ -37,6 +37,25 @@ export const reactUnit1Part1: CourseLesson[] = [
     explanationEn: [],
     sections: [
       {
+        title: {
+          ar: "ابدأ من هنا: مثال سهل أولًا قبل أي تفصيل متقدم",
+          en: "Start here: an easy example first, before any advanced detail",
+        },
+        paragraphs: {
+          ar: ["قبل أي حديث عن كيفية عمل React من الداخل، هذا هو أبسط مكوّن (Component): دالة عادية ترجع عنوانًا يظهر على الشاشة. كل مكوّنات React الكبيرة مبنية على هذه الفكرة الصغيرة نفسها."],
+          en: ["Before how React works internally, here is the simplest component: an ordinary function that returns a heading shown on screen. Every large React component is built on this same small idea."],
+        },
+        code: {
+          language: "tsx",
+          snippet: "function Welcome() {\n  return <h1>مرحبًا بك في سند</h1>;\n}",
+          explanation: {
+            ar: "شرح سطرًا سطرًا: (1) `function Welcome() {` يعرّف دالة اسمها Welcome، واسمها يبدأ بحرف كبير لأن React يعامل الأسماء الكبيرة كمكوّنات. (2) `return <h1>مرحبًا بك في سند</h1>;` يرجع ما سيظهر على الشاشة: عنوانًا رئيسيًا فيه النص، وهذه الكتابة الشبيهة بـHTML داخل JavaScript اسمها JSX. (3) `}` يغلق الدالة. عندما تستخدم <Welcome /> في مكان آخر، يعرض React هذا العنوان.",
+            en: "Line by line: (1) `function Welcome() {` defines a function named Welcome; the capital letter tells React it is a component. (2) `return <h1>...</h1>;` returns what appears on screen: a heading with the text. This HTML-like syntax inside JavaScript is called JSX. (3) `}` closes the function. Using <Welcome /> elsewhere makes React display this heading.",
+          },
+          expectedOutput: "يظهر على الشاشة عنوان رئيسي: مرحبًا بك في سند",
+        },
+      },
+      {
         "title": {
           "ar": "ابدأ عمليًا أولًا: أنشئ مشروعك وأول مكوّن",
           "en": "Start hands-on: create your project and first component"

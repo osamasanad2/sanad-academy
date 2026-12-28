@@ -48,6 +48,25 @@ export const nextjsUnit1Part1Lessons: CourseLesson[] = [
     sections: [
       {
         title: {
+          ar: "ابدأ من هنا: مثال سهل أولًا قبل أي تفصيل متقدم",
+          en: "Start here: an easy example first, before any advanced detail",
+        },
+        paragraphs: {
+          ar: ["قبل خريطة مجلدات Next.js كاملة، هذه هي الفكرة في أبسط صورها: ملف واحد يمثل صفحة، ودالة ترجع ما يظهر فيها. إذا فهمت هذا الملف الصغير، فكل تنظيم لاحق يخدم هذه الفكرة نفسها."],
+          en: ["Before the full Next.js folder map, here is the idea in its simplest form: one file is a page, and a function returns what appears on it. Once this small file makes sense, all later organization serves this same idea."],
+        },
+        code: {
+          language: "tsx",
+          snippet: "export default function Page() {\n  return <h1>مرحبًا بك في سند</h1>;\n}",
+          explanation: {
+            ar: "شرح سطرًا سطرًا: (1) `export default function Page() {` يعرّف دالة اسمها Page، وكلمتا export default تعنيان أن Next.js سيستخدم هذه الدالة صفحةً لهذا المسار. (2) `return <h1>مرحبًا بك في سند</h1>;` يرجع العنوان الذي يراه الزائر، وهذه الكتابة الشبيهة بـHTML داخل JavaScript اسمها JSX. (3) `}` يغلق الدالة. ضع هذا الملف باسم page.tsx داخل مجلد app وستصبح عندك صفحة تعمل.",
+            en: "Line by line: (1) `export default function Page() {` defines a function named Page; export default tells Next.js to use it as the page for this route. (2) `return <h1>...</h1>;` returns the heading the visitor sees; this HTML-like syntax is JSX. (3) `}` closes the function. Put this in page.tsx inside the app folder and you have a working page.",
+          },
+          expectedOutput: "تظهر صفحة فيها عنوان رئيسي: مرحبًا بك في سند",
+        },
+      },
+      {
+        title: {
           ar: "شجرة `app/` والتموضع المشترك الآمن (Colocation)",
           en: "The `app/` route tree and safe colocation",
         },

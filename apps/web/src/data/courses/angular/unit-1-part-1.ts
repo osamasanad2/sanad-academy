@@ -44,6 +44,25 @@ export const angularUnit1Part1: CourseLesson[] = [
     sections: [
       {
         title: {
+          ar: "ابدأ من هنا: مثال سهل أولًا قبل أي تفصيل متقدم",
+          en: "Start here: an easy example first, before any advanced detail",
+        },
+        paragraphs: {
+          ar: ["قبل إعدادات TypeScript الصارمة، انظر إلى قلب أي تطبيق Angular ببساطة: صنف (Class) يحمل عنوانًا، والقالب يعرض هذا العنوان على الشاشة. سطران من الفكرة، ثم تأتي الإعدادات لتجعلها آمنة ومنظمة."],
+          en: ["Before strict TypeScript settings, look at the heart of any Angular app simply: a class holding a title, and a template showing that title on screen. Two lines of idea, then the settings make it safe and organized."],
+        },
+        code: {
+          language: "typescript",
+          snippet: "export class AppComponent {\n  title = \"مرحبًا بك في سند\";\n}",
+          explanation: {
+            ar: "شرح سطرًا سطرًا: (1) `export class AppComponent {` يعرّف صنفًا اسمه AppComponent، وكلمة export تعني أن ملفات أخرى تستطيع استخدامه، وهذا الصنف هو مكوّن (Component) يمثل جزءًا من الشاشة. (2) `title = \"مرحبًا بك في سند\";` يخزّن العنوان في خاصية اسمها title، ويعرضها القالب بكتابة {{ title }} فيظهر النص على الشاشة. (3) `}` يغلق الصنف. غيّر النص هنا وسيتغير ما يراه المستخدم.",
+            en: "Line by line: (1) `export class AppComponent {` defines a class; export lets other files use it, and this class is a component representing part of the screen. (2) `title = \"...\";` stores the title in a property, and the template displays it with {{ title }}. (3) `}` closes the class. Change the text here and what the user sees changes.",
+          },
+          expectedOutput: "يعرض القالب على الشاشة: مرحبًا بك في سند",
+        },
+      },
+      {
+        title: {
           ar: "إعدادات TypeScript الصارمة في Angular 19",
           en: "Strict TypeScript configuration in Angular 19",
         },

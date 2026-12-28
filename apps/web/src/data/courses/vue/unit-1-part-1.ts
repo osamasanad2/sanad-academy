@@ -49,6 +49,25 @@ export const vueUnit1Part1Lessons: CourseLesson[] = [
     ],
     sections: [
       {
+        title: {
+          ar: "ابدأ من هنا: مثال سهل أولًا قبل أي تفصيل متقدم",
+          en: "Start here: an easy example first, before any advanced detail",
+        },
+        paragraphs: {
+          ar: ["قبل شرح كيفية تتبّع Vue للتغييرات من الداخل، انظر إلى أصغر مثال يعمل: رسالة مخزّنة في متغير، وتظهر داخل الصفحة. إذا غيّرت الرسالة، تتغير الصفحة وحدها — وهذه هي فكرة Vue كلها ببساطة."],
+          en: ["Before how Vue tracks changes internally, look at the smallest working example: a message stored in a variable and shown on the page. Change the message and the page updates by itself — that is the whole idea of Vue, simply put."],
+        },
+        code: {
+          language: "vue",
+          snippet: "<script setup>\nconst message = \"مرحبًا بك في سند\";\n</script>\n\n<template>\n  <h1>{{ message }}</h1>\n</template>",
+          explanation: {
+            ar: "شرح سطرًا سطرًا: (1) `<script setup>` يفتح جزء JavaScript في الملف. (2) `const message = \"مرحبًا بك في سند\";` يخزّن الرسالة في متغير اسمه message. (3) `</script>` يغلق جزء JavaScript. (4) سطر فارغ للفصل والقراءة فقط. (5) `<template>` يفتح جزء الشكل الذي يراه المستخدم. (6) `<h1>{{ message }}</h1>` يعرض عنوانًا، والقوسان المزدوجان {{ }} يعنيان: ضع هنا قيمة المتغير message. (7) `</template>` يغلق جزء الشكل.",
+            en: "Line by line: (1) `<script setup>` opens the JavaScript part of the file. (2) `const message = \"...\";` stores the message in a variable. (3) `</script>` closes the JavaScript part. (4) A blank line, only for readability. (5) `<template>` opens the part the user sees. (6) `<h1>{{ message }}</h1>` shows a heading; double braces mean 'put the value of message here'. (7) `</template>` closes the visible part.",
+          },
+          expectedOutput: "يظهر على الشاشة عنوان رئيسي: مرحبًا بك في سند",
+        },
+      },
+      {
         "title": {
           "ar": "ابدأ عمليًا أولًا: أنشئ مشروع Vue وعدّادك الأول",
           "en": "Start hands-on: create a Vue project and your first counter"
