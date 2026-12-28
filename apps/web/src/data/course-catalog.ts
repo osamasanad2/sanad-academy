@@ -70,6 +70,10 @@ import { laravelUnit3Lessons } from "@/data/courses/laravel/unit-3-production-ca
 import { networkingUnit1Lessons } from "@/data/courses/networking-fundamentals/unit-1-foundations";
 import { networkingUnit2Lessons } from "@/data/courses/networking-fundamentals/unit-2-protocols-services";
 import { networkingUnit3Lessons } from "@/data/courses/networking-fundamentals/unit-3-operations-capstone";
+import { ccnpUnit1Lessons } from "@/data/courses/ccnp/unit-1-enterprise-switching";
+import { ccnpUnit2Lessons } from "@/data/courses/ccnp/unit-2-advanced-routing";
+import { ccnpUnit3Lessons } from "@/data/courses/ccnp/unit-3-wan-security-qos";
+import { ccnpUnit4Lessons } from "@/data/courses/ccnp/unit-4-automation-operations-capstone";
 import { linuxUnit1Lessons } from "@/data/courses/linux/unit-1-foundations";
 import { linuxUnit2Lessons } from "@/data/courses/linux/unit-2-administration-scripting";
 import { linuxUnit3Lessons } from "@/data/courses/linux/unit-3-operations-capstone";
@@ -917,6 +921,47 @@ export const courseCatalog: Course[] = [
       ...networkingUnit1Lessons,
       ...networkingUnit2Lessons,
       ...networkingUnit3Lessons,
+    ],
+  },
+  {
+    slug: "ccnp",
+    code: "CCNP",
+    playgroundMode: "readonly",
+    languageLabel: "CCNP / Enterprise Networking",
+    titleAr: "CCNP: شبكات مؤسسية احترافية من تبديل الحرم إلى الأتمتة والتشغيل",
+    titleEn:
+      "CCNP: Professional Enterprise Networking from Campus Switching to Automation and Operations",
+    descriptionAr:
+      "مسار احترافي متقدم في شبكات المؤسسات بعد أساسيات الشبكات ومعرفة بمستوى CCNA: معمارية حرم هرمية وVLAN وجذوع مقيدة وSTP وRSTP وMST وتجميع روابط LACP وبوابات FHRP وحمايات حافة وNAC وبث متعدد ومشروع حرم، ثم جدول توجيه وCEF وEIGRP وOSPF متعدد المناطق وOSPFv3 وBGP وسياساته وإعادة توزيع بوسوم وVRF وPBR وIP SLA ومشروع توجيه، وصولًا إلى WAN وMPLS وSD-WAN وأنفاق GRE وIPsec وDMVPN وحافة NAT وACL وجدار مناطق وAAA وجودة خدمة تصنيفًا وطوابير ولاسلكي مؤسسي ومراقبة ضمان ومشروع فرع، ثم افتراضية VXLAN وEVPN وواجهات API وYANG وأتمتة Python وAnsible وإدارة تهيئة Git ومنهجية تشخيص ومختبرات أعطال وأداء وسعة وتوفر عالٍ ومشروع ختامي متكامل بروبرك 100 نقطة. محاكاة Packet Tracer في كل درس من الدروس الستة والثلاثين، و144 سؤالًا متوازنًا، وبوابات وحدات 60%، وشهادة إتمام.",
+    descriptionEn:
+      "An advanced professional enterprise-networking track after Networking Fundamentals and CCNA-level knowledge: hierarchical campus architecture, VLANs and restricted trunks, STP/RSTP/MST, LACP EtherChannel, FHRP gateways, edge protections, NAC, multicast, and a campus project; then routing table and CEF, EIGRP, multi-area OSPF, OSPFv3, BGP and its policy, tagged redistribution, VRF, PBR, IP SLA, and a routing project; through WAN, MPLS, SD-WAN, GRE/IPsec/DMVPN tunnels, NAT/ACL/zone-firewall edge, AAA, QoS classification and queuing, enterprise wireless, assurance monitoring, and a branch project; then VXLAN/EVPN virtualization, APIs and YANG, Python and Ansible automation, Git configuration management, troubleshooting methodology and fault labs, performance and capacity, high availability, and an integrated capstone with a 100-point rubric. Packet Tracer simulation in every one of the thirty-six lessons, 144 balanced questions, 60% unit gates, and a completion certificate.",
+    levelAr: "متقدم احترافي",
+    levelEn: "Advanced professional",
+    roadmapAr: [
+      "معمارية حرم وVLAN وSTP وحزم وبوابات FHRP وحمايات حافة وNAC",
+      "بث متعدد ومشروع تصميم حرم مؤسسي متكامل",
+      "جدول توجيه وCEF وEIGRP وOSPF متعدد المناطق وIPv6",
+      "BGP وسياساته وإعادة توزيع موسومة وVRF وPBR وIP SLA",
+      "WAN وMPLS وSD-WAN وأنفاق مشفرة وحافة مناطق وAAA",
+      "جودة خدمة ولاسلكي مؤسسي ومراقبة ضمان ومشروع فرع",
+      "VXLAN وEVPN وواجهات API وYANG وأتمتة Python وAnsible وGit",
+      "تشخيص منهجي وأداء وسعة وتوفر عالٍ ومشروع ختامي بروبرك 100",
+    ],
+    roadmapEn: [
+      "Campus architecture, VLANs, STP, bundles, FHRP gateways, edge protection, NAC",
+      "Multicast and an integrated enterprise campus design project",
+      "Routing table and CEF, EIGRP, multi-area OSPF, and IPv6",
+      "BGP and policy, tagged redistribution, VRF, PBR, and IP SLA",
+      "WAN, MPLS, SD-WAN, encrypted tunnels, zoned edge, and AAA",
+      "QoS, enterprise wireless, assurance monitoring, and a branch project",
+      "VXLAN/EVPN, APIs and YANG, Python and Ansible automation, and Git",
+      "Methodical troubleshooting, performance, capacity, high availability, and a 100-point capstone",
+    ],
+    lessons: [
+      ...ccnpUnit1Lessons,
+      ...ccnpUnit2Lessons,
+      ...ccnpUnit3Lessons,
+      ...ccnpUnit4Lessons,
     ],
   },
   {

@@ -165,6 +165,9 @@ function DashboardStatsAndCertificates({
   const cloudSecurityProgress = useCourseProgress(
     courses[32]?.slug ?? "cloud-security",
   );
+  const ccnpProgress = useCourseProgress(
+    courses[33]?.slug ?? "ccnp",
+  );
   const progressList = [
     htmlProgress,
     cssProgress,
@@ -199,6 +202,7 @@ function DashboardStatsAndCertificates({
     ethicalLabsProgress,
     socProgress,
     cloudSecurityProgress,
+    ccnpProgress,
   ];
 
   let completedLessons = 0;

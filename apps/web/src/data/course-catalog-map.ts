@@ -378,11 +378,11 @@ export const courseCatalogMap: CourseDomain[] = [
       {
         slug: "ccnp",
         code: "CCNP",
-        titleAr:
-          "تأهيل CCNP Enterprise: توجيه وتبديل متقدم وأتمتة شبكات مؤسسات",
+        titleAr: "CCNP: شبكات مؤسسية احترافية وأتمتة وتشغيل",
         titleEn:
-          "CCNP Enterprise preparation: advanced routing, switching, and enterprise network automation",
-        status: "planned",
+          "CCNP: Professional enterprise networking, automation and operations",
+        status: "available",
+        href: "/courses/ccnp",
       },
     ],
   },

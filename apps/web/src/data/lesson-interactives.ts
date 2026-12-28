@@ -4243,6 +4243,156 @@ const ccnaCapstoneExamReadiness: LessonInteractive = {
   ],
 };
 
+const ccnpCampus: LessonInteractive = {
+  title: {
+    ar: "محاكاة معمارية حرم مؤسسي (Enterprise Campus Simulation)",
+    en: "Enterprise campus architecture simulation",
+  },
+  intro: {
+    ar: "تتبّع حزمة من مستخدم مبيعات إلى خادم مركز بيانات عبر طبقات الوصول (Access) والتوزيع (Distribution) والنواة (Core)، ثم شاهد استمرار الاتصال عند سقوط رابط بفضل التكرار (Redundancy) كما ستبنيه في مختبر Packet Tracer.",
+    en: "Follow a packet from a sales user to a data-center server through access, distribution, and core layers, then watch connectivity survive a link failure through redundancy, as you will build in the Packet Tracer lab.",
+  },
+  layout: "topology",
+  nodes: [
+    {
+      id: "user",
+      icon: "pc",
+      label: { ar: "مستخدم مبيعات (Sales User)", en: "Sales User" },
+      role: { ar: "جهاز طرفي في VLAN 10", en: "Endpoint in VLAN 10" },
+      detail: {
+        ar: "يرسل المستخدم طلبًا إلى خادم خارج قسمه، فيوجهه إلى بوابته الافتراضية عند طبقة التوزيع لأن الوجهة خارج شبكته المحلية.",
+        en: "The user sends a request to a server outside the department, forwarding it to the default gateway at distribution because the destination is outside the local network.",
+      },
+      examples: ["VLAN 10", "10.10.10.50"],
+      hue: 265,
+    },
+    {
+      id: "access",
+      icon: "switch",
+      label: { ar: "مبدّل وصول (Access Switch)", en: "Access Switch" },
+      role: {
+        ar: "منافذ مستخدمين وأمن منافذ وPoE",
+        en: "User ports, port security, PoE",
+      },
+      detail: {
+        ar: "يستقبل الإطار من منفذ وصول، يتحقق من هوية وأمن المنفذ، ثم يرسله موسومًا عبر جذع (Trunk) مقيد إلى مبدّلي التوزيع برابطين مكررين.",
+        en: "Receives the frame on an access port, checks identity and port security, then sends it tagged over a restricted trunk to both distribution switches on redundant links.",
+      },
+      examples: ["802.1Q Trunk", "Port Security"],
+      hue: 215,
+    },
+    {
+      id: "distribution",
+      icon: "switch",
+      label: { ar: "مبدّلا توزيع (Distribution Pair)", en: "Distribution Pair" },
+      role: {
+        ar: "بوابات وسياسات وتلخيص مسارات",
+        en: "Gateways, policy, summarization",
+      },
+      detail: {
+        ar: "عقل الحرم: بوابة افتراضية متكررة FHRP، وسياسات ACL وQoS بين الأقسام، وجذر STP محاذى للبوابة النشطة، وتلخيص عناوين المبنى نحو النواة.",
+        en: "The campus brain: redundant FHRP gateway, ACL and QoS policy between departments, STP root aligned with the active gateway, and building address summarization toward the core.",
+      },
+      examples: ["FHRP", "ACL / QoS", "Summarization"],
+      hue: 175,
+    },
+    {
+      id: "core",
+      icon: "router",
+      label: { ar: "نواة الحرم (Campus Core)", en: "Campus Core" },
+      role: {
+        ar: "نقل سريع بلا سياسات معقدة",
+        en: "Fast transport, no complex policy",
+      },
+      detail: {
+        ar: "تنقل النواة الحزمة بأقصى سرعة بين مباني الحرم ومركز البيانات، دون تصفية معقدة تبطئها؛ السياسات عند التوزيع والحواف.",
+        en: "The core transports the packet at maximum speed between campus buildings and the data center, without complex filtering slowing it; policy lives at distribution and edges.",
+      },
+      examples: ["ECMP", "10/40/100G"],
+      hue: 140,
+    },
+    {
+      id: "server",
+      icon: "server",
+      label: {
+        ar: "خادم مركز بيانات (Data-Center Server)",
+        en: "Data-Center Server",
+      },
+      role: { ar: "يعالج الطلب ويرد", en: "Processes and replies" },
+      detail: {
+        ar: "يستلم الخادم الطلب عبر ورقة مركز بيانات، يعالجه، ويعيد الرد بمسار مكرر قد يختلف عن مسار الذهاب دون أن يشعر المستخدم.",
+        en: "The server receives the request via a data-center leaf, processes it, and returns the reply over a redundant path that may differ from the forward path without the user noticing.",
+      },
+      examples: ["Leaf-Spine", "Response"],
+      hue: 100,
+    },
+  ],
+  steps: [
+    {
+      title: {
+        ar: "1 · طلب يغادر قسم المبيعات",
+        en: "1 · Request leaves Sales",
+      },
+      body: {
+        ar: "وجهة خارج VLAN 10 تعني إرسال الإطار إلى البوابة الافتراضية عند التوزيع.",
+        en: "A destination outside VLAN 10 means framing toward the distribution default gateway.",
+      },
+      nodeIndex: 0,
+      payload: "Request →",
+    },
+    {
+      title: { ar: "2 · وصول يتحقق ويوسم", en: "2 · Access checks and tags" },
+      body: {
+        ar: "أمن منفذ وهوية، ثم جذع مقيد يحمل VLAN 10 موسومة نحو التوزيع.",
+        en: "Port security and identity, then a restricted trunk carries tagged VLAN 10 toward distribution.",
+      },
+      nodeIndex: 1,
+      payload: "802.1Q VLAN 10",
+    },
+    {
+      title: {
+        ar: "3 · توزيع يطبق سياسة ويوجه",
+        en: "3 · Distribution applies policy and routes",
+      },
+      body: {
+        ar: "بوابة FHRP نشطة وسياسة ACL تسمح بمرور مبيعات إلى خادم، وتلخيص يخفي تفاصيل مبنى عن نواة.",
+        en: "Active FHRP gateway and ACL policy allow Sales to the server; summarization hides building details from the core.",
+      },
+      nodeIndex: 2,
+      payload: "Policy ✓ Route →",
+    },
+    {
+      title: { ar: "4 · نواة تنقل بسرعة", en: "4 · Core transports fast" },
+      body: {
+        ar: "مسارات متساوية ECMP نحو مركز بيانات بلا سياسات معقدة في قلب نقل.",
+        en: "Equal ECMP paths toward the data center with no complex policy in the transport heart.",
+      },
+      nodeIndex: 3,
+      payload: "ECMP →",
+    },
+    {
+      title: { ar: "5 · خادم يرد", en: "5 · Server replies" },
+      body: {
+        ar: "رد يعبر نواة وتوزيعًا ووصولًا إلى مستخدم، بمسار مكرر مستقل.",
+        en: "The reply crosses core, distribution, and access back to the user over an independent redundant path.",
+      },
+      nodeIndex: 4,
+      payload: "Response ✓",
+    },
+    {
+      title: {
+        ar: "6 · سقوط رابط وبقاء خدمة",
+        en: "6 · Link failure, service survives",
+      },
+      body: {
+        ar: "عطّل رابط وصول-توزيع واحدًا في مختبر Packet Tracer: STP وFHRP وحزم روابط تنقل حركة لبديل بلا إغلاق قسم.",
+        en: "Disable one access-distribution link in the Packet Tracer lab: STP, FHRP, and bundles move traffic to the alternative without closing the department.",
+      },
+      nodeIndex: 2,
+      payload: "Failover ✓",
+    },
+  ],
+}
 export const lessonInteractives: Record<string, LessonInteractive> = {
   ...backendInteractives,
   "networking-fundamentals/osi-tcp-ip-layers": osi,
@@ -4299,6 +4449,7 @@ export const lessonInteractives: Record<string, LessonInteractive> = {
   "ccna/configuration-management-ansible": ccnaConfigurationManagementAnsible,
   "ccna/python-network-automation": ccnaPythonNetworkAutomation,
   "ccna/capstone-exam-readiness": ccnaCapstoneExamReadiness,
+  "ccnp/ccnp-enterprise-architecture": ccnpCampus,
 };
 
 export function getLessonInteractive(

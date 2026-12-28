@@ -46,6 +46,7 @@
     "phpCourseDescription": "Modern PHP 8.3+: strict types, safe PDO, authentication, frameworks, and production deployment.",
     "laravelCourseDescription": "Laravel 11/12: Eloquent, authentication, Sanctum, queues, testing, and production deployment.",
     "networkingCourseDescription": "Networking fundamentals: addressing, subnetting, protocols, diagnosis, Wi-Fi, VPN, IPv6, and cloud.",
+    "ccnpCourseDescription": "Professional CCNP: campus switching, OSPF and BGP routing, WAN, security, QoS, automation, troubleshooting, and a capstone.",
     "linuxCourseDescription": "Linux and the command line: distributions, permissions, bash, systemd, SSH, security, and a production server.",
     "cybersecurityCourseDescription": "Introduction to cybersecurity: CIA, identity, cryptography, phishing, networks, vulnerabilities, backup, and incident response.",
     "ccnaCourseDescription": "CCNA 200-301 preparation: fundamentals, access, IP connectivity, services, security, and automation with interactive simulations and a company capstone.",
