@@ -9,7 +9,7 @@ export const pythonUnit3Part3: CourseLesson[] = [
       "فهم كيف تُبنى خدمات الويب الاحترافية في Python تمهيدًا لمسارات Backend الحقيقية: عقد OpenAPI، التحقق من المدخلات عند الحدود، الفصل بين الطبقات (Views/Services/Models)، الحماية المدمجة في Django (ORM/CSRF/Password Hashing)، وإدارة متغيرات البيئة والأسرار.",
     summaryEn:
       "Understand how production Python web APIs are structured: OpenAPI contract-first design, boundary schema validation, layered architecture (Views / Services / Models), Django's built-in protections (ORM, CSRF, password hashing), and environment-based secrets.",
-    duration: "32 دقيقة",
+    duration: "45 دقيقة",
     source: "https://docs.djangoproject.com/en/stable/topics/security/",
     playgroundMode: "readonly",
     prerequisitesAr: [
@@ -292,7 +292,7 @@ assert result.passed is True`,
       "مشروع ختامي شامل يدمج الوحدات الثلاث لمسار Python 3.12+: `@dataclass(frozen=True, slots=True)` مع type hints حديثة، `sqlite3` باستعلامات معلَّمة آمنة (`?`) ضد SQL Injection، مولّد تقارير، فحوص أمنية (`secrets.token_urlsafe`)، واختبارات تحقق كاملة بـ`assert`.",
     summaryEn:
       "A production-style capstone uniting all three Python units: modern Python 3.12 type hints + `@dataclass(frozen=True, slots=True)`, parameterized `sqlite3` persistence (SQL-injection safe), `secrets.token_urlsafe` certificate codes, lazy reporting, and full `assert` tests.",
-    duration: "50 دقيقة",
+    duration: "120 دقيقة",
     source: "https://docs.python.org/3/library/sqlite3.html",
     playgroundMode: "readonly",
     prerequisitesAr: [

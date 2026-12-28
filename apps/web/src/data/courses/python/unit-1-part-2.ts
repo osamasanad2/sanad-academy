@@ -11,7 +11,7 @@ export const pythonUnit1Part2: CourseLesson[] = [
       "بناء دوال واضحة وقابلة لإعادة الاستخدام عبر `def`، فهم جميع أنواع المعاملات (الموضعية، المُسمّاة، `*args` و`**kwargs`، وفواصل `/` و`*` في Python 3.8+)، تجنّب فخ القيمة الافتراضية المتغيّرة (`def f(x=[])`)، الدوال ككائنات من الدرجة الأولى وتعبيرات `lambda`، قاعدة حلّ الأسماء `LEGB`، كلمتا `global` و`nonlocal`، الإغلاقات (`closures`)، والتكرار الذاتي (`recursion`) وحدّه الأقصى في Python 3.12+.",
     summaryEn:
       "Writing clear, reusable functions with `def`, mastering all parameter kinds (positional, keyword, `*args`, `**kwargs`, `/` positional-only, and `*` keyword-only), avoiding the mutable default argument trap (`def f(x=[])`), first-class functions and `lambda`, the LEGB scope resolution rule, `global` and `nonlocal`, closures, and recursion with Python's recursion limit.",
-    duration: "60 دقيقة",
+    duration: "95 دقيقة",
     source:
       "https://docs.python.org/3/tutorial/controlflow.html#defining-functions",
     prerequisitesAr: [
@@ -624,7 +624,7 @@ print("Sum 1..5:", countdown_sum(5))`,
       "فهم البنية الداخلية للقائمة `list` كمصفوفة ديناميكية في CPython (لماذا `append()` هو `O(1)` مُطفَأ بينما `insert(0)` و`pop(0)` هما `O(n)`)، الشرائح وفخ النسخ السطحي (`[[0]*3]*3`)، عدم قابلية التغيير في `tuple` والحزم والفك الممتد (`a, *rest, b`)، مقدمة إلى `collections.namedtuple`، فهم القوائم (`list comprehensions`)، والترتيب عبر `list.sort()` مقابل `sorted()` ومعامل `key=` واستقرار خوارزمية Timsort.",
     summaryEn:
       "Understanding `list` as a CPython dynamic array (amortized O(1) `append` vs. O(n) `insert(0)`/`pop(0)`), slicing and shallow copy traps (`[[0]*3]*3`), `tuple` immutability and extended unpacking (`a, *rest, b`), introducing `collections.namedtuple`, list comprehensions, and sorting (`sort` vs. `sorted`, `key=`, and stability).",
-    duration: "55 دقيقة",
+    duration: "85 دقيقة",
     source: "https://docs.python.org/3/tutorial/datastructures.html",
     prerequisitesAr: [
       "أساسيات Python 3.12+: الحلقات، الدوال، وتعبيرات `lambda`.",

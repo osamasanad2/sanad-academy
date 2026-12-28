@@ -10,7 +10,7 @@ export const phpUnit3Part2Lessons: CourseLesson[] = [
       "تجاوز حدود طلب قصير بوعي: طوابير مهام (`Queues`) تنقل بريدًا ومعالجة ملفات لعمال `CLI` طويلين، وإعادة محاولة بتراجع ومهام ميتة، وجدولة (`Cron`) دورية، وألياف (`Fibers`) وتزامن تعاوني داخل عملية، وخوادم طويلة (`Swoole`/`RoadRunner`) متى تغير نموذج فعلًا. طلب سريع يستجيب وعمل بطيء يكمل خلفيًا بموثوقية قابلة مراقبة.",
     summaryEn:
       "Consciously exceeding short-request limits: job queues moving mail and file processing to long-running CLI workers, retry with backoff and dead-letter handling, periodic cron scheduling, fibers and cooperative concurrency inside a process, and long-running servers (Swoole/RoadRunner) when the model truly changes. A fast request responds while slow work completes in the background with monitorable reliability.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.php.net/manual/en/",
     prerequisitesAr: [
       "أداء وكاش ونموذج طلب قصير.",
@@ -467,7 +467,7 @@ export const phpUnit3Part2Lessons: CourseLesson[] = [
       "من جهازك لعالم حقيقي بأمان: `Nginx` أمام `PHP-FPM` بجذر `public/`، وحاويات `Docker` قابلة تكرار، وبيئات منفصلة وأسرار خارج كود، ونشر ذري بلا توقف وتراجع سريع، و`CI/CD` بوابات جودة قبل إنتاج، ومراقبة سجلات وأخطاء وصحة وتنبيهات. نشر يدوي متوتر يتحول عملية آلية مملة موثوقة.",
     summaryEn:
       "From your machine to the real world safely: Nginx in front of PHP-FPM with a public/ root, reproducible Docker containers, separate environments with secrets outside code, atomic zero-downtime deployment with fast rollback, CI/CD quality gates before production, and monitoring of logs, errors, health, and alerts. Tense manual deployment becomes a boring, reliable automated process.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.php.net/manual/en/",
     prerequisitesAr: [
       "تطبيق مدونة وطوابير وكاش وأداء.",
@@ -924,7 +924,7 @@ export const phpUnit3Part2Lessons: CourseLesson[] = [
       "مشروع ختامي يجمع كورس `PHP` كاملًا في منتج إنتاجي قابل عرض ونشر: تطبيق ويب أو `API` بمجال حقيقي، وأنواع صارمة و`OOP` وحقن، و`Composer` ومعايير، وبيانات `PDO` آمنة، ومصادقة وأمان شامل، واختبارات وتحليل ثابت، وأداء مقاس وطوابير، ونشر `FPM`/`Docker` ومراقبة. سلّم التقييم 100 نقطة ومعايير قبول وبوابات وحدات 60% طريق شهادة ومعرض أعمال مهني.",
     summaryEn:
       "A capstone gathering the whole PHP course into a presentable, deployable production product: a web app or API in a real domain, strict types, OOP and injection, Composer and standards, safe PDO data, authentication and comprehensive security, tests and static analysis, measured performance and queues, and FPM/Docker deployment with monitoring. A 100-point rubric, acceptance criteria, and 60% unit gates are the path to the certificate and a professional portfolio.",
-    duration: "70 دقيقة",
+    duration: "120 دقيقة",
     source: "https://www.php.net/manual/en/",
     prerequisitesAr: [
       "إتمام وحدات ثلاث وبواباتها ومشروعي وحدتين.",

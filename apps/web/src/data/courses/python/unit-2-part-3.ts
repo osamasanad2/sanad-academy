@@ -10,7 +10,7 @@ export const pythonUnit2Part3: CourseLesson[] = [
       "فهم الأدوات التعبيرية الأقوى في Python لكتابة شيفرة كسولة وموفّرة للذاكرة وقابلة لإعادة الاستخدام: بروتوكول التكرار (`__iter__`/`__next__`)، المولّدات (`yield` و`yield from`)، `itertools`، المزخرفات (`@functools.wraps`)، والمزخرفات ذات المعاملات مع `@lru_cache`.",
     summaryEn:
       "Master Python's expressive abstractions for lazy, reusable code: the iterator protocol (`__iter__`/`__next__`), generators (`yield`, `yield from`), `itertools`, decorators with `@functools.wraps`, parameterized decorators, and `@lru_cache`.",
-    duration: "36 دقيقة",
+    duration: "60 دقيقة",
     source: "https://docs.python.org/3/howto/functional.html",
     playgroundMode: "readonly",
     prerequisitesAr: [
@@ -68,6 +68,7 @@ print(list(islice(fibonacci(), 8)))  # [0, 1, 1, 2, 3, 5, 8, 13]
 nums_list = [x * x for x in range(100_000)]     # تُخزَّن كاملةً في الذاكرة
 nums_gen = (x * x for x in range(100_000))      # كائن كسول يحسب عنصرًا بعنصر
 print(sum(nums_gen))`,
+          expectedOutput: "[0, 1, 1, 2, 3, 5, 8, 13]\n333328333350000",
           explanation: {
             ar: "المولّد اللانهائي `fibonacci()` يعمل بأمان تام مع `islice()` لأنه لا يحسب إلا العناصر المطلوبة فقط.",
             en: "An infinite generator like `fibonacci()` is completely safe with `islice()` because values are computed on demand.",
@@ -112,6 +113,7 @@ def fib(n: int) -> int:
     return fib(n - 1) + fib(n - 2)
 
 print(fib(30))`,
+          expectedOutput: "fib took <زمن صغير> ms\n832040\n(الزمن يختلف حسب الجهاز؛ القيمة ثابتة)",
           explanation: {
             ar: "`@functools.wraps(func)` تحافظ على اسم الدالة الحقيقي `fib` عند الطباعة داخل `timed`.",
             en: "`@functools.wraps(func)` preserves `func.__name__` (`fib`) inside `timed` and debugging tools.",
@@ -308,7 +310,7 @@ print("First 6:", list(islice(squares(100), 6)))`,
       "مشروع ختامي متكامل للوحدة الثانية يجمع `@dataclass(frozen=True, slots=True)`، خط أنابيب مولّدات كسول (`yield`) لمعالجة سجلّات ضخمة بذاكرة ثابتة، `@contextmanager` لقياس الزمن، استثناءً مخصّصًا مع `raise ... from`، و`Counter`/`json` مع اختبارات `assert`.",
     summaryEn:
       "A cohesive Unit 2 capstone combining `@dataclass(frozen=True, slots=True)`, a lazy `yield` streaming pipeline for huge logs, a `@contextmanager` timer, a custom exception with `raise ... from`, `Counter`/`json` reporting, and `assert` verification.",
-    duration: "45 دقيقة",
+    duration: "90 دقيقة",
     source: "https://docs.python.org/3/library/contextlib.html",
     playgroundMode: "readonly",
     prerequisitesAr: [

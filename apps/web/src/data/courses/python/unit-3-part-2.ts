@@ -11,7 +11,7 @@ export const pythonUnit3Part2: CourseLesson[] = [
       "تنفيذ عمليات CRUD باستخدام `sqlite3` ومديري السياق (`closing` و`with conn:`)، ومنع حقن SQL عبر الاستعلامات المُعامَلة (`?` و`:name`)، وتوليد الرموز الآمنة باستخدام `secrets` بدل `random`، ومبادئ تجزئة كلمات المرور (Argon2/PBKDF2/bcrypt عبر أطر ومكتبات موثوقة بدل MD5/SHA-256 الخام)، وتجنّب فك التسلسل غير الآمن (`pickle`/`yaml.load`/`eval`/`exec`)، وتشغيل الأوامر الخارجية بأمان عبر `subprocess.run([...], shell=False)`.",
     summaryEn:
       "Implementing `sqlite3` CRUD with context managers (`closing` and `with conn:`), preventing SQL injection with parameterized queries (`?` and `:name`), generating cryptographic tokens with `secrets` instead of `random`, password hashing fundamentals (Argon2/PBKDF2/bcrypt via vetted libraries rather than raw MD5/SHA-256), avoiding unsafe deserialization (`pickle`/`yaml.load`/`eval`/`exec`), and running external commands safely with `subprocess.run([...], shell=False)`.",
-    duration: "65 دقيقة",
+    duration: "100 دقيقة",
     source: "https://docs.python.org/3/library/sqlite3.html",
     prerequisitesAr: [
       "إتقان الدوال، مديري السياق (`with`)، ومعالجة الاستثناءات في Python 3.12+.",
@@ -260,6 +260,7 @@ is_valid = secrets.compare_digest(reset_token, user_submitted)
 print("Token length:", len(reset_token))
 print("API key length:", len(api_key))
 print("Valid:", is_valid)`,
+          expectedOutput: "Token length: 43\nAPI key length: 64\nValid: True\n(قيم الرموز نفسها عشوائية وتختلف كل تشغيل)",
           explanation: {
             ar: "الوسيط `32` يعني 32 بايت عشوائيًا (256 بت من الإنتروبيا)، وهو الحد الموصى به في التوثيق الرسمي لـ`secrets`. الدالة `compare_digest` تتجنّب الخروج المبكر عند أول حرف مختلف.",
             en: "Passing `32` requests 32 random bytes (256 bits of entropy), matching the official `secrets` recommendation. `compare_digest` avoids short-circuiting on the first mismatched character.",
@@ -779,7 +780,7 @@ if __name__ == "__main__":
       'منهجية القياس قبل التحسين باستخدام `time.perf_counter()` و`timeit` و`cProfile`، وتصحيح أخطاء التعقيد الزمني الشائعة (`list` مقابل `set`/`dict` و`+=` للنصوص مقابل `"".join()`)، وتقليل الذاكرة بالمولّدات و`@dataclass(slots=True)`، وتسريع الحسابات النقية عبر `@lru_cache`، واستخدام `collections.deque` للحذف والإضافة من الطرف الأيسر بزمن `O(1)`.',
     summaryEn:
       'Measuring before optimizing with `time.perf_counter()`, `timeit`, and `cProfile`; fixing common Python Big-O mistakes (`list` vs. `set`/`dict` lookups and string `+=` loops vs. `"".join()`); reducing memory with generators and `@dataclass(slots=True)`; memoizing pure functions with `@lru_cache`; and using `collections.deque` for `O(1)` left pops.',
-    duration: "60 دقيقة",
+    duration: "90 دقيقة",
     source: "https://docs.python.org/3/library/profile.html",
     prerequisitesAr: [
       "إتقان القوائم والقواميس والمجموعات والصفوف والدوال والمزخرفات (`decorators`) في Python 3.12+.",
@@ -849,6 +850,7 @@ profiler.disable()
 
 stats = pstats.Stats(profiler).sort_stats("tottime")
 stats.print_stats(3)`,
+          expectedOutput: "Total=333328333350000, perf_counter=<زمن> ms\ntimeit (100 runs): <زمن> s\n(ثم جدول cProfile بأثقل الدوال؛ الأزمنة تختلف حسب الجهاز)",
           explanation: {
             ar: "لا تستخدم `time.time()` لقياس الأداء لأن ساعة النظام قد تقفز للخلف أو الأمام (NTP). `perf_counter()` مصمّمة خصيصًا لقياس الفروق الزمنية القصيرة بدقّة عالية.",
             en: "Never use `time.time()` for benchmarking because wall clocks can jump due to NTP adjustments. `perf_counter()` is monotonic and built for measuring elapsed intervals.",
@@ -962,6 +964,7 @@ print(f"set  lookup: {set_ms:.2f} ms (hits={hits_set})")
 parts = [f"item-{i}" for i in range(5_000)]
 joined = ",".join(parts)
 print("Joined length:", len(joined))`,
+          expectedOutput: "list lookup: <زمن أكبر> ms (hits=5000)\nset  lookup: <زمن أصغر بكثير> ms (hits=5000)\nJoined length: 48889",
           explanation: {
             ar: "تحويل `lookup_list` إلى `set` مرة واحدة بتكلفة `O(n)` يُخفّض آلاف عمليات البحث من `O(n)` إلى `O(1)` لكل عملية، مما يحقق تسريعًا هائلًا.",
             en: "Building `lookup_set` once in `O(n)` turns thousands of subsequent `O(n)` scans into `O(1)` hash lookups.",

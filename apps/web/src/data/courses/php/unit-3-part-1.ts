@@ -11,7 +11,7 @@ export const phpUnit3Part1Lessons: CourseLesson[] = [
       "بداية وحدة الإنتاج: نظام حزم `Composer` و`Packagist`، ومعايير `PSR` تجعل مكتبات قابلة تبديل، وتقييم مكتبة قبل اعتمادها — صيانة واختبارات وأمان وترخيص — وخريطة أطر `Laravel` و`Symfony` و`Slim` ومتى تختار كلًا أو تبقى بلا إطار. اعتماد خارجي قرار معماري طويل عمر، لا سطر تثبيت عابر.",
     summaryEn:
       "Start of the production unit: the Composer and Packagist package ecosystem, PSR standards making libraries interchangeable, evaluating a library before adopting it—maintenance, tests, security, license—and a map of Laravel, Symfony, and Slim frameworks and when to choose each or stay framework-free. An external dependency is a long-lived architectural decision, not a passing install line.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.php.net/manual/en/",
     prerequisitesAr: [
       "اجتياز بوابة الوحدة الثانية ومشروع مدونة.",
@@ -467,7 +467,7 @@ export const phpUnit3Part1Lessons: CourseLesson[] = [
       "شبكة أمان تغيير: اختبارات وحدة سريعة لمنطق مجال، وتكامل لقاعدة و`HTTP`، وبدائل وهمية ومحاكاة عند حدود خارجية فقط، وبنية ترتيب-فعل-تأكيد، وبيانات اختبار معزولة، وتغطية تقاس جودة تأكيدات لا نسبة عمياء. اختبار يكتب مع كود أو قبله في منطق حرج، ويفشل لسبب واضح ويصلح في `CI` قبل دمج.",
     summaryEn:
       "A change safety net: fast unit tests for domain logic, integration tests for database and HTTP, fakes and mocks only at external boundaries, arrange-act-assert structure, isolated test data, and coverage measured by assertion quality, not a blind percentage. Tests written with or before code in critical logic, failing for a clear reason and gating CI before merge.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.php.net/manual/en/",
     prerequisitesAr: [
       "مشروع مدونة وخدمات مجال وحقن واجهات.",
@@ -913,7 +913,7 @@ export const phpUnit3Part1Lessons: CourseLesson[] = [
       "جودة قبل تشغيل: تحليل ثابت `PHPStan`/`Psalm` بمستويات متدرجة يكشف أخطاء أنواع وخلو قبل مستخدم، وتعليقات أنواع متقدمة لمصفوفات وأشكال، وحاوية حقن اعتماديات (`DI Container`) تربط واجهات بمنفذين مركزيًا، وإعادة هيكلة آمنة بخطوات صغيرة واختبارات حارسة. كود يفحص آليًا كل دفع يتراكم جودة لا دينًا.",
     summaryEn:
       "Quality before runtime: PHPStan/Psalm static analysis at gradual levels catching type and null errors before users, advanced type annotations for arrays and shapes, a dependency-injection container wiring interfaces to implementations centrally, and safe refactoring in small steps guarded by tests. Code checked automatically on every push accumulates quality, not debt.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.php.net/manual/en/",
     prerequisitesAr: [
       "اختبارات `PHPUnit` وواجهات وحقن منشئ.",
@@ -1367,7 +1367,7 @@ export const phpUnit3Part1Lessons: CourseLesson[] = [
       "أداء مقاس لا مخمن: تنميط (`Profiling`) يكشف عنق زجاجة حقيقيًا، و`OPcache` يلغي إعادة ترجمة ملفات، وكاش تطبيق بذاكرة مشتركة ومفاتيح وإبطال واعٍ، و`JIT` حيث ينفع، واستعلامات مفهرسة بلا مشكلة `N+1`، وحمولة أصول مضغوطة. تحسين بلا قياس قبل وبعد ترفيه هندسي قد يبطئ ويعقد.",
     summaryEn:
       "Measured, not guessed, performance: profiling reveals the real bottleneck, OPcache eliminates file recompilation, application cache with shared memory, keys, and conscious invalidation, JIT where it helps, indexed queries without the N+1 problem, and compressed asset payloads. Optimization without before-and-after measurement is engineering entertainment that may slow and complicate.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.php.net/manual/en/",
     prerequisitesAr: [
       "تطبيق مدونة ومستودعات `PDO` وفهارس أساسية.",

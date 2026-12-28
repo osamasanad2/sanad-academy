@@ -11,7 +11,7 @@ export const phpUnit2Part1Lessons: CourseLesson[] = [
       "بداية وحدة الويب والبيانات: كيف يصل طلب `HTTP` إلى `PHP` عبر متغيرات شاملة (`$_GET` و`$_POST` و`$_SERVER` و`$_FILES`)، وكيف تبني استجابة بحالات وترويسات صحيحة، ولماذا كل مدخل قادم من المتصفح مشتبه حتى يتحقق منه الخادم. نماذج بتحقق خادمي كامل ورسائل حقول واضحة وإعادة عرض آمنة، ونمط `POST` ثم إعادة توجيه ثم `GET` يمنع إعادة إرسال مكررة.",
     summaryEn:
       "Start of the web-and-data unit: how an HTTP request reaches PHP through superglobals ($_GET, $_POST, $_SERVER, $_FILES), how to build a response with correct statuses and headers, and why every browser input is suspect until the server validates it. Forms with full server-side validation, clear field messages, safe redisplay, and the POST-redirect-GET pattern preventing duplicate resubmission.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.php.net/manual/en/",
     prerequisitesAr: [
       "اجتياز بوابة الوحدة الأولى ومشروعها.",
@@ -463,7 +463,7 @@ export const phpUnit2Part1Lessons: CourseLesson[] = [
       "بنية تطبيق ويب منظمة: نقطة دخول وحيدة تستقبل كل الطلبات، وموجه يطابق مسارًا وطريقة بمعلمات مكتوبة، ومتحكمات رفيعة تنسق ولا تحتوي منطق عمل، ونماذج تحمل المجال، وقوالب عرض مهربّة منفصلة عن المنطق — نمط `MVC` الذي تبنيه بنفسك قبل أن تراه جاهزًا في `Laravel`. ووسطاء (`Middleware`) يعترضون الطلب للمصادقة والسجلات قبل المتحكم.",
     summaryEn:
       "An organized web application structure: a single entry point receiving all requests, a router matching path and method with typed parameters, thin controllers coordinating without holding business logic, models carrying the domain, and escaped view templates separated from logic—the MVC pattern you build yourself before seeing it ready-made in Laravel. Middleware intercepts requests for authentication and logging before the controller.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.php.net/manual/en/",
     prerequisitesAr: [
       "درس `HTTP` والنماذج والتحقق.",
@@ -920,7 +920,7 @@ export const phpUnit2Part1Lessons: CourseLesson[] = [
       "طبقة بيانات آمنة: `PDO` واجهة موحدة لقواعد البيانات، وعبارات مهيأة (`Prepared Statements`) بمعلمات مربوطة تجعل حقن `SQL` مستحيلًا بنيويًا، ومعاملات (`Transactions`) ذرية لعمليات متعددة الخطوات، ونمط مستودع (`Repository`) يعزل الاستعلامات عن المجال. إعدادات أخطاء صارمة وجلب مكتوب وترقيم صفحات، بلا أي لصق مدخلات في `SQL` أبدًا.",
     summaryEn:
       "A safe data layer: PDO as a unified database interface, prepared statements with bound parameters making SQL injection structurally impossible, atomic transactions for multi-step operations, and a repository pattern isolating queries from the domain. Strict error settings, typed fetching, and pagination, with no input ever glued into SQL.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.php.net/manual/en/",
     prerequisitesAr: [
       "توجيه و`MVC` وخدمات مجال.",
@@ -1371,7 +1371,7 @@ export const phpUnit2Part1Lessons: CourseLesson[] = [
       "هوية مستخدم آمنة عبر طلبات بلا حالة: جلسات خادمية بمعرّف في كوكي `HttpOnly` آمن، وكلمات مرور مجزأة بـ`password_hash` خوارزميات حديثة لا نصًا ولا `md5`، وتجديد معرّف جلسة عند تسجيل الدخول ضد التثبيت، ورموز `CSRF` تحمي كل نموذج مغيّر حالة. مصادقة كاملة: تسجيل ودخول وخروج وحماية مسارات بوسيط.",
     summaryEn:
       "Secure user identity across stateless requests: server-side sessions with an id in a secure HttpOnly cookie, passwords hashed with password_hash modern algorithms—never plaintext or md5—session id regeneration at login against fixation, and CSRF tokens protecting every state-changing form. Complete authentication: registration, login, logout, and route protection via middleware.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source: "https://www.php.net/manual/en/",
     prerequisitesAr: [
       "`HTTP` ونماذج وتحقق وتوجيه ووسطاء.",
