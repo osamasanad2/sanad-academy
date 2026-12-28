@@ -13,6 +13,8 @@ import {
 } from "@/data/lesson-interactives-web1";
 import { firstLessonInteractives } from "@/data/lesson-interactives-first-lessons";
 import { legacyLessonInteractives } from "@/data/lesson-interactives-legacy";
+import { socLessonInteractives } from "@/data/courses/soc-incident-response/interactives";
+import { ethicalSecurityLabsInteractives } from "@/data/lesson-interactives-ethical";
 import { langLessonInteractives } from "@/data/lesson-interactives-lang";
 
 /**
@@ -4246,6 +4248,7 @@ export const lessonInteractives: Record<string, LessonInteractive> = {
   "networking-fundamentals/networking-mental-model": packetJourney,
   "linux/filesystem-hierarchy": fhs,
   "linux/text-processing-pipes": pipes,
+  ...socLessonInteractives,
   ...appsSecInteractives,
   ...webFrameworkInteractives,
   "html/basic-html-syntax": domTree,
@@ -4307,6 +4310,8 @@ export function getLessonInteractive(
     backendInteractives[key] ??
     webFrameworkInteractives[key] ??
     firstLessonInteractives[key] ??
+    socLessonInteractives[key] ??
+    ethicalSecurityLabsInteractives[key] ??
     langLessonInteractives[key] ??
     legacyLessonInteractives[key]
   );
