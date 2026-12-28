@@ -67,8 +67,8 @@ export const flutterUnit2Part1Lessons: CourseLesson[] = [
         },
         code: {
           language: "dart",
-          snippet: `// Lifting state: search field + results share one parent.
-// No library needed: the common ancestor is near.
+          snippet: `// رفع الحالة: حقل البحث والنتائج يتشاركان أبًا واحدًا.
+// لا مكتبة لازمة: السلف المشترك قريب.
 class SearchScreen extends StatefulWidget {
   const SearchScreen({super.key});
   @override
@@ -76,7 +76,7 @@ class SearchScreen extends StatefulWidget {
 }
 
 class _SearchScreenState extends State<SearchScreen> {
-  String _query = ''; // owned here, the nearest common ancestor
+  String _query = ''; // مملوكة هنا عند أقرب سلف مشترك
 
   @override
   Widget build(BuildContext context) {
@@ -105,7 +105,7 @@ class ResultsList extends StatelessWidget {
           },
           expectedOutput: `// Typing "dart" rebuilds SearchScreen; ResultsList shows:
 // Results for: dart
-// The query never leaves this screen: correctly not app state.`,
+// الاستعلام لا يغادر هذه الشاشة أبدًا: ليست حالة تطبيق بصواب.`,
         },
         callout: {
           kind: "tip",
@@ -136,21 +136,21 @@ class ResultsList extends StatelessWidget {
         },
         code: {
           language: "dart",
-          snippet: `// The same cart counter, three philosophies (stable public APIs).
+          snippet: `// عدّاد السلة نفسه بثلاث فلسفات (واجهات عامة ثابتة).
 
-// 1) Provider: ChangeNotifier above the tree.
+// 1) Provider: ChangeNotifier فوق الشجرة.
 class CartModel extends ChangeNotifier {
   int _count = 0;
   int get count => _count;
   void add() {
     _count++;
-    notifyListeners(); // discipline is manual
+    notifyListeners(); // الانضباط يدوي
   }
 }
 // Widget: context.watch<CartModel>().count
 // Action: context.read<CartModel>().add()
 
-// 2) Riverpod: provider outside the tree, type-safe.
+// 2) Riverpod: مزود خارج الشجرة آمن نوعيًا.
 class CartNotifier extends Notifier<int> {
   @override
   int build() => 0;
@@ -161,7 +161,7 @@ final cartProvider =
 // Widget: ref.watch(cartProvider)
 // Action: ref.read(cartProvider.notifier).add()
 
-// 3) Cubit: immutable state, explicit transitions.
+// 3) Cubit: حالة ثابتة وانتقالات صريحة.
 class CartCubit extends Cubit<int> {
   CartCubit() : super(0);
   void add() => emit(state + 1);
@@ -172,9 +172,9 @@ class CartCubit extends Cubit<int> {
             ar: "المشكلة نفسها بثلاث فلسفات: إشعار يدوي في `Provider`، وموفّر آمن النوع خارج الشجرة في `Riverpod`، وانتقالات صريحة في `Cubit`؛ والفصل بين المنطق والواجهة ثابت في الثلاثة.",
             en: "The same problem in three philosophies: manual notification in Provider, a type-safe provider outside the tree in Riverpod, explicit transitions in Cubit; logic/UI separation constant across all three.",
           },
-          expectedOutput: `// All three: tap "add" -> count 0 -> 1 -> 2, UI rebuilds.
-// Difference is discipline, type safety, and testability,
-// not what the user sees.`,
+          expectedOutput: `// الثلاثة: نقر «إضافة» -> العدد 0 -> 1 -> 2 والواجهة تُبنى.
+// الفرق الانضباط وأمان النوع وقابلية الاختبار،
+// لا ما يراه المستخدم.`,
         },
         callout: {
           kind: "note",
@@ -205,8 +205,8 @@ class CartCubit extends Cubit<int> {
         },
         code: {
           language: "dart",
-          snippet: `// Selector: rebuild only when the slice you read changes.
-// Provider example: badge rebuilds, the rest of the bar does not.
+          snippet: `// المحدد: أعد البناء فقط عند تغير الشريحة التي تقرأها.
+// مثال Provider: الشارة تُبنى وبقية الشريط لا.
 class CartBadge extends StatelessWidget {
   const CartBadge({super.key});
 
@@ -222,16 +222,16 @@ class CartBadge extends StatelessWidget {
   }
 }
 
-// Riverpod equivalent: ref.watch(cartProvider) already
-// rebuilds only watchers of that provider.
-// Bloc equivalent: BlocBuilder with buildWhen comparing
-// the previous and current state slices.`,
+// مكافئ Riverpod: ref.watch(cartProvider) أصلًا
+// يعيد بناء مراقبي ذلك المزود فقط.
+// مكافئ Bloc: BlocBuilder بـbuildWhen يقارن
+// شريحتي الحالة السابقة والحالية.`,
           explanation: {
             ar: "المحددات (`Selectors`) تقصر إعادة البناء على الشريحة المقروءة فعلًا، فلا يدفع شريط علوي كامل ثمن تغير عدّاد صغير.",
             en: "Selectors confine rebuilds to the slice actually read, so a whole app bar does not pay for a small counter changing.",
           },
-          expectedOutput: `// Adding an item rebuilds CartBadge only.
-// Sibling widgets in the app bar are untouched.`,
+          expectedOutput: `// إضافة عنصر تعيد بناء CartBadge فقط.
+// العناصر الشقيقة في شريط التطبيق لا تُلمس.`,
         },
         table: {
           title: {
@@ -399,20 +399,20 @@ class CartBadge extends StatelessWidget {
         solution: {
           language: "dart",
           code: `// Classification:
-// - UI language: app state (every screen reads it)
-// - Signed-in user: app state (shared, survives screens)
-// - Cart items: app state (list, badge, checkout share it)
-// - Cart total: DERIVED -> compute, never store
-// - Description collapsed: ephemeral -> setState in its widget
-// - Search text: lifted state (field + results, one screen)
-// - Scroll position: ephemeral -> ScrollController in the list
+// - لغة الواجهة: حالة تطبيق (كل شاشة تقرأها)
+// - المستخدم المسجل: حالة تطبيق (مشتركة وتبقى عبر الشاشات)
+// - عناصر السلة: حالة تطبيق (القائمة والشارة والدفع يتشاركونها)
+// - مجموع السلة: مشتق -> احسب ولا تخزّن أبدًا
+// - انهيار الوصف: عابر -> setState في عنصره
+// - نص البحث: حالة مرفوعة (حقل ونتائج في شاشة واحدة)
+// - موضع التمرير: عابر -> ScrollController في القائمة
 
 class CartModel extends ChangeNotifier {
   final List<({String name, double price})> _items = [];
   List<({String name, double price})> get items =>
       List.unmodifiable(_items);
 
-  // Derived: always in sync by definition.
+  // المشتق: متزامن دائمًا بالتعريف.
   double get total =>
       _items.fold(0, (sum, item) => sum + item.price);
 
@@ -422,9 +422,9 @@ class CartModel extends ChangeNotifier {
   }
 }
 
-// Tool choice: Provider. Small app, solo developer, three
-// shared domains; lowest boilerplate, docs-recommended start.
-// Revisit if async state tangles or testing demands grow.`,
+// اختيار الأداة: Provider. تطبيق صغير ومطور منفرد وثلاثة
+// نطاقات مشتركة؛ أقل نمطية وبداية توصي بها الوثائق.
+// أعد النظر إن تشابكت الحالة غير المتزامنة أو نمت مطالب الاختبار.`,
           explanation: {
             ar: "ثلاث حالات تطبيق فقط تستحق الأداة، والمجموع مشتق، والباقي محلي؛ و`Provider` مبرر بحجم التطبيق والفريق لا بشعبيته.",
             en: "Only three app states deserve the tool, the total is derived, the rest is local; Provider is justified by app and team size, not popularity.",
@@ -474,7 +474,7 @@ class CartModel extends ChangeNotifier {
 
   void update(S Function(S current) change) {
     final next = change(_state);
-    if (identical(next, _state)) return; // no change, no notify
+    if (identical(next, _state)) return; // لا تغير لا تبليغ
     _state = next;
     for (final listener in List.of(_listeners)) {
       listener(_state);
@@ -487,7 +487,7 @@ class Cart {
   final List<String> items;
 
   Cart add(String name) {
-    if (items.contains(name)) return this; // rule: no duplicates
+    if (items.contains(name)) return this; // القاعدة: لا مكررات
     return Cart([...items, name]);
   }
 }
@@ -498,10 +498,10 @@ void main() {
     (cart) => print('cart: \${cart.items}'),
   );
   store.update((cart) => cart.add('book'));
-  store.update((cart) => cart.add('book')); // rejected silently
+  store.update((cart) => cart.add('book')); // رُفض بصمت
   store.update((cart) => cart.add('pen'));
   cancel();
-  store.update((cart) => cart.add('ruler')); // no listener left
+  store.update((cart) => cart.add('ruler')); // لا مستمع متبقٍ
   print('final: \${store.state.items}');
 }`,
           explanation: {
@@ -564,8 +564,8 @@ void main() {
     ],
     playgroundMode: "readonly",
     code: `// flutter-state-management-decision-demo.dart
-// A mini state container in pure Dart: one source of truth,
-// named actions, listeners notified only on real change.
+// حاوية حالة مصغرة بـDart نقية: مصدر حقيقة واحد،
+// وأفعال مسماة ومستمعون يُبلَّغون عند تغير حقيقي فقط.
 // Run: dart run flutter-state-management-decision-demo.dart
 
 class Store<S> {
@@ -597,23 +597,23 @@ class Cart {
   const Cart(this.items);
   final List<String> items;
 
-  // Business rule lives here, testable without any UI.
+  // قاعدة العمل تعيش هنا قابلة للاختبار دون واجهة.
   Cart add(String name) {
-    if (items.contains(name)) return this; // no duplicates
+    if (items.contains(name)) return this; // لا مكررات
     return Cart([...items, name]);
   }
 
   Cart remove(String name) =>
       Cart(items.where((item) => item != name).toList());
 
-  // Derived state: computed, never stored.
+  // حالة مشتقة: تُحسب ولا تُخزّن أبدًا.
   int get count => items.length;
 }
 
 void main() {
   final store = Store<Cart>(const Cart([]));
 
-  // Two distant "screens" observing the same truth.
+  // «شاشتان» بعيدتان تراقبان الحقيقة نفسها.
   final cancelBadge = store.listen(
     (cart) => print('badge screen: count = \${cart.count}'),
   );
@@ -804,7 +804,7 @@ void main() {
 }
 
 Future<void> loadScreen() async {
-  // Independent: launch together, wait once.
+  // مستقلة: أطلق معًا وانتظر مرة.
   final stopwatch = Stopwatch()..start();
   try {
     final parts = await Future.wait([
@@ -869,7 +869,7 @@ class _CoursesScreenState extends State<CoursesScreen> {
   @override
   void initState() {
     super.initState();
-    _coursesFuture = fetchCourses(); // created once, not in build
+    _coursesFuture = fetchCourses(); // يُنشأ مرة لا في build
   }
 
   void _retry() =>
@@ -1030,28 +1030,28 @@ class _CoursesScreenState extends State<CoursesScreen> {
         },
         code: {
           language: "dart",
-          snippet: `// Sequence stamping: stale responses are ignored.
+          snippet: `// ختم التسلسل: الاستجابات القديمة تُتجاهل.
 class SearchController {
   int _latestRequest = 0;
   List<String> results = const [];
 
   Future<void> search(String query) async {
     final requestId = ++_latestRequest;
-    final found = await fetchResults(query); // may be slow
+    final found = await fetchResults(query); // قد يكون بطيئًا
     if (requestId != _latestRequest) {
-      return; // a newer search superseded this one: ignore
+      return; // بحث أحدث حلّ محل هذا: تجاهل
     }
     results = found;
-    // notify UI here (setState / state owner update)
+    // بلّغ الواجهة هنا (setState / تحديث مالك الحالة)
   }
 }
 
-// In a widget, also guard the lifecycle after every await:
+// في العنصر احرس دورة الحياة أيضًا بعد كل انتظار:
 //   final data = await fetchData();
 //   if (!mounted) return;
 //   setState(() => _data = data);
 //
-// And cancel stream subscriptions in dispose:
+// وألغِ اشتراكات التدفق في dispose:
 //   @override
 //   void dispose() {
 //     _subscription.cancel();
@@ -1061,10 +1061,10 @@ class SearchController {
             ar: "الختم التسلسلي يجعل الرد الأقدم يُتجاهل عند وصوله متأخرًا، وفحص `mounted` وإلغاء الاشتراك في `dispose` يحميان دورة حياة الشاشة.",
             en: "Sequence stamping makes the older response ignored on late arrival, while the mounted check and cancelling subscriptions in dispose protect screen lifecycle.",
           },
-          expectedOutput: `// Type "dar" then "dart" quickly:
-// "dart" results arrive first and display.
-// "dar" results arrive later and are ignored.
-// The UI always matches the visible text.`,
+          expectedOutput: `// اكتب "dar" ثم "dart" بسرعة:
+// نتائج "dart" تصل أولًا وتُعرض.
+// نتائج "dar" تصل لاحقًا وتُتجاهل.
+// الواجهة تطابق النص المرئي دائمًا.`,
         },
         callout: {
           kind: "security",
@@ -1154,7 +1154,7 @@ class SearchController {
   Timer? _debounce;
   int _latest = 0;
 
-  // Fake fetch: short queries are slow, long ones fast.
+  // جلب وهمي: الاستعلامات القصيرة بطيئة والطويلة سريعة.
   Future<List<String>> _fetch(String query) async {
     final millis = query.length <= 3 ? 400 : 50;
     await Future<void>.delayed(Duration(milliseconds: millis));
@@ -1174,7 +1174,7 @@ class SearchController {
     phase = SearchPhase.loading;
     try {
       final found = await _fetch(query);
-      if (id != _latest) return; // stale: ignore
+      if (id != _latest) return; // قديم: تجاهل
       results = found;
       phase = found.isEmpty
           ? SearchPhase.empty
@@ -1247,7 +1247,7 @@ Future<String> _part(String name, int millis,
 }
 
 Future<void> loadHome({bool notificationsDown = false}) async {
-  // Non-critical part: failure becomes a fallback, not a crash.
+  // جزء غير حرج: الفشل يصبح بديلًا لا انهيارًا.
   final notifications = _part('notifications', 300,
           fail: notificationsDown)
       .catchError((Object _) => 'notifications (offline)');
@@ -1330,8 +1330,8 @@ Future<void> main() async {
     ],
     playgroundMode: "readonly",
     code: `// flutter-async-future-stream-demo.dart
-// Pure Dart: parallel futures, a stream pipeline, the four
-// states, and a race cured by sequence stamping.
+// Dart نقية: مستقبلات متوازية وخط تدفق والحالات الأربع
+// وسباق عولج بختم التسلسل.
 // Run: dart run flutter-async-future-stream-demo.dart
 
 import 'dart:async';
@@ -1366,7 +1366,7 @@ Future<void> streamDemo() async {
 }
 
 Future<List<String>> fakeSearch(String query) async {
-  // Short queries slow, long queries fast: forces a race.
+  // استعلامات قصيرة بطيئة وطويلة سريعة: تفرض سباقًا.
   final millis = query.length <= 3 ? 200 : 40;
   await Future<void>.delayed(Duration(milliseconds: millis));
   return ['results for \$query'];
@@ -1632,7 +1632,7 @@ class CourseRepository {
     } on http.ClientException {
       throw const NetworkError();
     }
-    // Status first: never decode an error body as data.
+    // الحالة أولًا: لا تفك جسم خطأ كبيانات أبدًا.
     switch (response.statusCode) {
       case 200:
         final decoded = jsonDecode(response.body) as List;
@@ -1708,10 +1708,10 @@ class CourseRepository {
     return Course(
       slug: json['slug'] as String,
       title: json['title'] as String,
-      // Server may send 21 or 21.0: convert via num.
+      // الخادم قد يرسل 21 أو 21.0: حوّل عبر num.
       lessonsCount: (json['lessons_count'] as num).toInt(),
       rating: (json['rating'] as num?)?.toDouble() ?? 0,
-      // Absent field: conscious product default.
+      // حقل غائب: افتراضي منتج واعٍ.
       level: json['level'] as String? ?? 'beginner',
     );
   }
@@ -1848,8 +1848,8 @@ class CourseRepository {
           snippet: `import 'dart:async';
 import 'dart:math';
 
-// Retry only safe operations, only transient errors,
-// with exponential backoff and jitter.
+// أعد العمليات الآمنة فقط والأخطاء العابرة فقط،
+// بتراجع أسي واهتزاز.
 Future<T> withRetry<T>(
   Future<T> Function() operation, {
   int maxAttempts = 3,
@@ -1870,12 +1870,12 @@ Future<T> withRetry<T>(
       );
       await Future<void>.delayed(backoff + jitter);
     }
-    // AuthError / NotFoundError are not caught here:
-    // repeating the same request cannot fix them.
+    // AuthError / NotFoundError لا يُمسكان هنا:
+    // تكرار الطلب نفسه لا يصلحهما.
   }
 }
 
-// Usage: safe GET only.
+// الاستخدام: GET آمن فقط.
 // final courses = await withRetry(
 //   () => repository.fetchCourses(token),
 // );`,
@@ -2080,8 +2080,8 @@ Future<void> main() async {
 class Lesson {
   const Lesson({required this.title, this.minutes = 0});
   final String title;
-  // Product decision: unknown duration counts as 0 minutes
-  // in totals, never blocks displaying the lesson.
+  // قرار منتج: المدة المجهولة تُحسب صفر دقائق
+  // في المجاميع ولا تحجب عرض الدرس أبدًا.
   final int minutes;
 
   factory Lesson.fromJson(Map<String, dynamic> json) =>
@@ -2102,7 +2102,7 @@ class Course {
   });
   final String slug;
   final List<Lesson> lessons;
-  // Product decision: unrated courses show 0, not an error.
+  // قرار منتج: الكورسات غير المقيمة تظهر صفرًا لا خطأ.
   final double rating;
 
   factory Course.fromJson(Map<String, dynamic> json) {
@@ -2195,9 +2195,9 @@ void main() {
     ],
     playgroundMode: "readonly",
     code: `// flutter-http-json-models-demo.dart
-// Pure Dart: JSON model round-trip, status-code error
-// mapping, and retry with exponential backoff against a
-// fake transport. No network, deterministic output.
+// Dart نقية: رحلة نموذج JSON ذهابًا وإيابًا وربط أخطاء
+// رموز الحالة وإعادة بتراجع أسي مقابل
+// نقل وهمي. لا شبكة ومخرجات حتمية.
 // Run: dart run flutter-http-json-models-demo.dart
 
 import 'dart:async';
@@ -2265,7 +2265,7 @@ Future<List<Course>> fetchCourses(
   Future<FakeResponse> Function() transport,
 ) async {
   final response = await transport();
-  // Status first: never decode an error body as data.
+  // الحالة أولًا: لا تفك جسم خطأ كبيانات أبدًا.
   if (response.statusCode != 200) {
     throw StateError(mapStatus(response.statusCode));
   }
@@ -2297,7 +2297,7 @@ Future<T> withRetry<T>(
 }
 
 Future<void> main() async {
-  // 1) Model round-trip with a decimal count and gaps.
+  // 1) رحلة نموذج بعدد عشري وفجوات.
   const payload = '[{"slug":"dart-basics",'
       '"title":"Dart Basics","lessons_count":21.0},'
       '{"slug":"flutter-ui","title":"Flutter UI",'
@@ -2313,12 +2313,12 @@ Future<void> main() async {
   );
   print('round-trip bytes: \${encoded.length}');
 
-  // 2) Error mapping across status codes.
+  // 2) ربط الأخطاء عبر رموز الحالة.
   for (final code in [401, 404, 422, 503]) {
     print('HTTP \$code -> \${mapStatus(code)}');
   }
 
-  // 3) Retry: two transient 503s, then success.
+  // 3) إعادة: خطآ 503 عابران ثم نجاح.
   var calls = 0;
   final recovered = await withRetry(() {
     calls++;
@@ -2497,7 +2497,7 @@ Future<void> main() async {
           language: "dart",
           snippet: `import 'package:shared_preferences/shared_preferences.dart';
 
-// Wrapped behind domain-named functions: no scattered keys.
+// مغلّف خلف دوال مسماة بالنطاق: لا مفاتيح متناثرة.
 class SettingsStore {
   SettingsStore(this._prefs);
   final SharedPreferences _prefs;
@@ -2525,15 +2525,15 @@ class SettingsStore {
 // final settings = SettingsStore(prefs);
 // runApp(MyApp(language: settings.language));
 //
-// Never here: auth tokens, passwords, thousands of records.
-// Tokens belong in secure storage (Keychain/Keystore).`,
+// أبدًا هنا: رموز مصادقة وكلمات مرور وآلاف السجلات.
+// الرموز مكانها التخزين الآمن (Keychain/Keystore).`,
           explanation: {
             ar: "تفضيلات مغلفة بدوال مسماة بلغة المجال وقيم افتراضية واعية، للقيَم البسيطة فقط؛ الرموز والأسرار والسجلات الكثيرة خارجها قطعًا.",
             en: "Preferences wrapped in domain-named functions with conscious defaults, for simple values only; tokens, secrets, and many records stay out categorically.",
           },
-          expectedOutput: `// First launch: language ar, darkMode false,
-// onboarding not done -> show onboarding.
-// Later launches read saved values instantly at startup.`,
+          expectedOutput: `// أول إطلاق: اللغة ar والوضع الداكن false،
+// والتهيئة غير منجزة -> اعرض التهيئة.
+// الإطلاقات اللاحقة تقرأ القيم المحفوظة فورًا عند البدء.`,
         },
         callout: {
           kind: "security",
@@ -2564,8 +2564,8 @@ class SettingsStore {
         },
         code: {
           language: "dart",
-          snippet: `// Relational shape -> SQLite via drift (type-safe, generated).
-// Table definitions as Dart classes; queries compile-checked.
+          snippet: `// شكل علائقي -> SQLite عبر drift (آمن نوعيًا ومولّد).
+// تعريفات جداول كأصناف Dart؛ والاستعلامات مفحوصة ترجمة.
 class Courses extends Table {
   TextColumn get slug => text()();
   TextColumn get title => text()();
@@ -2587,20 +2587,20 @@ class Progress extends Table {
   Set<Column> get primaryKey => {courseSlug, lessonId};
 }
 
-// A relational question in one checked query:
-// unfinished lessons, oldest progress first.
+// سؤال علائقي في استعلام مفحوص واحد:
+// دروس غير منجزة وأقدم تقدم أولًا.
 // final query = select(progress)
 //   ..where((row) => row.completed.equals(false))
 //   ..orderBy([(row) => OrderingTerm.asc(row.updatedAt)]);
 // final rows = await query.get();
-// Or watch it live: query.watch() -> Stream for the UI.`,
+// أو راقبه حيًا: query.watch() -> تدفق للواجهة.`,
           explanation: {
             ar: "بيانات علائقية بجداول ومفاتيح خارجية واستعلام مترجم التحقق عبر `drift`؛ سؤال معقد يجاب باستعلام واحد لا بتحميل وفلترة في الذاكرة.",
             en: "Relational data with tables, foreign keys, and a compile-checked query via drift; a complex question answered by one query, not loading and filtering in memory.",
           },
-          expectedOutput: `// Unfinished lessons across all courses, oldest first,
-// from one query. The UI can watch() it as a Stream and
-// rebuild automatically when progress changes.`,
+          expectedOutput: `// دروس غير منجزة عبر كل الكورسات والأقدم أولًا،
+// من استعلام واحد. الواجهة تراقبه تدفقًا و
+// تُبنى تلقائيًا عند تغير التقدم.`,
         },
         table: {
           title: {
@@ -2718,10 +2718,10 @@ class Progress extends Table {
         },
         code: {
           language: "dart",
-          snippet: `// Cache with TTL inside the repository: UI sees models only.
+          snippet: `// تخزين مؤقت بـTTL داخل المستودع: الواجهة ترى نماذج فقط.
 class CachedCourseRepository {
   CachedCourseRepository(this._remote, this._cache);
-  final CourseRepository _remote; // network (previous lesson)
+  final CourseRepository _remote; // الشبكة (الدرس السابق)
   final Map<String, ({List<Course> data, DateTime at})> _cache;
   static const _ttl = Duration(hours: 6);
 
@@ -2730,7 +2730,7 @@ class CachedCourseRepository {
     final fresh = cached != null &&
         DateTime.now().difference(cached.at) < _ttl;
     if (fresh) {
-      // Show instantly; refresh quietly in the background.
+      // اعرض فورًا وحدّث بهدوء في الخلفية.
       _refresh(token);
       return cached.data;
     }
@@ -2739,8 +2739,8 @@ class CachedCourseRepository {
       _cache['courses'] = (data: data, at: DateTime.now());
       return data;
     } on NetworkError {
-      if (cached != null) return cached.data; // stale beats error
-      rethrow; // nothing stored: honest error state
+      if (cached != null) return cached.data; // القديم يهزم الخطأ
+      rethrow; // لا شيء مخزن: حالة خطأ صادقة
     }
   }
 
@@ -2749,7 +2749,7 @@ class CachedCourseRepository {
       final data = await _remote.fetchCourses(token);
       _cache['courses'] = (data: data, at: DateTime.now());
     } on ApiError {
-      // Keep showing cached data; never erase on refresh fail.
+      // واصل عرض البيانات المخزنة؛ لا تمحُ عند فشل التحديث أبدًا.
     }
   }
 }`,
@@ -2757,9 +2757,9 @@ class CachedCourseRepository {
             ar: "ذاكرة بصلاحية زمنية داخل المستودع: عرض فوري للمحفوظ الصالح، تحديث خلفي صامت، والقديم المنتهي أفضل من شاشة خطأ عند انقطاع الشبكة.",
             en: "A TTL cache inside the repository: instant display of valid stored data, silent background refresh, and stale data beating an error screen when the network drops.",
           },
-          expectedOutput: `// Reopen app within 6h: courses instantly, refresh behind.
-// Offline with cache: stale courses shown, no error screen.
-// Offline without cache: honest NetworkError state.`,
+          expectedOutput: `// أعد فتح التطبيق خلال 6 ساعات: كورسات فورًا وتحديث خلفي.
+// غير متصل مع تخزين: كورسات قديمة تظهر بلا شاشة خطأ.
+// غير متصل دون تخزين: حالة NetworkError صادقة.`,
         },
         callout: {
           kind: "warning",
@@ -2839,11 +2839,11 @@ class CachedCourseRepository {
         },
         solution: {
           language: "dart",
-          code: `// Choices by data shape:
-// - Language + theme: shared_preferences (simple values)
-// - Auth token: flutter_secure_storage (Keychain/Keystore)
-// - Lesson progress: drift/SQLite (relational query,
-//   offline-first, migrations as schema evolves)
+          code: `// اختيارات بحسب شكل البيانات:
+// - اللغة والسمة: shared_preferences (قيم بسيطة)
+// - رمز المصادقة: flutter_secure_storage (Keychain/Keystore)
+// - تقدم الدروس: drift/SQLite (استعلام علائقي،
+//   وغير متصل أولًا وهجرات مع تطور المخطط)
 
 class LessonProgress {
   const LessonProgress({
@@ -2858,8 +2858,8 @@ class LessonProgress {
   final DateTime updatedAt;
 }
 
-// The UI depends on this interface only; the tool behind
-// it can change without touching a screen.
+// الواجهة تعتمد هذه الواجهة فقط؛ والأداة خلفها
+// تتغير دون لمس شاشة.
 abstract interface class ProgressRepository {
   Stream<List<LessonProgress>> watchUnfinished();
   Future<void> markCompleted(String courseSlug, int lessonId);
@@ -2867,9 +2867,9 @@ abstract interface class ProgressRepository {
   Future<void> confirmSynced(List<LessonProgress> items);
 }
 
-// Migration policy: every schema change ships a written
-// drift migration tested from each published version;
-// user progress is never deleted on app update.`,
+// سياسة الهجرة: كل تغير مخطط يشحن هجرة drift مكتوبة
+// مختبرة من كل إصدار منشور؛
+// وتقدم المستخدم لا يُحذف عند تحديث التطبيق أبدًا.`,
           explanation: {
             ar: "ثلاثة أنواع بيانات بثلاث أدوات مطابقة لشكلها، وواجهة مستودع تخفي الأداة عن الواجهة مع سياسة ترحيل تحمي تقدم المستخدم.",
             en: "Three data kinds with three shape-matched tools, and a repository interface hiding the tool from the UI with a migration policy protecting user progress.",
@@ -2923,7 +2923,7 @@ abstract interface class ProgressRepository {
     return age < entry.ttl ? entry.value : null;
   }
 
-  // Stale fallback: better than an error screen offline.
+  // بديل قديم: أفضل من شاشة خطأ دون اتصال.
   V? getStale(String key) => _entries[key]?.value;
 }
 
@@ -2965,7 +2965,7 @@ Future<void> main() async {
   var attempts = 0;
   await outbox.sync((operation) async {
     attempts++;
-    return attempts > 1; // first send fails, rest succeed
+    return attempts > 1; // أول إرسال يفشل والباقي ينجح
   });
   print('pending after partial sync: \${outbox.pendingCount}');
   await outbox.sync((operation) async => true);
@@ -3031,9 +3031,9 @@ Future<void> main() async {
     ],
     playgroundMode: "readonly",
     code: `// flutter-local-persistence-demo.dart
-// Pure Dart: a TTL cache with stale fallback and an
-// offline outbox that clears only confirmed writes.
-// Deterministic: injected clock, fake sender.
+// Dart نقية: تخزين TTL ببديل قديم وصندوق صادر
+// غير متصل يمسح الكتابات المؤكدة فقط.
+// حتمي: ساعة محقونة ومرسل وهمي.
 // Run: dart run flutter-local-persistence-demo.dart
 
 class TtlCache<V> {
@@ -3113,7 +3113,7 @@ Future<void> main() async {
   var attempts = 0;
   await outbox.sync((operation) async {
     attempts++;
-    return attempts != 2; // middle send fails once
+    return attempts != 2; // الإرسال الأوسط يفشل مرة
   });
   print('pending after partial sync: '
       '\${outbox.pendingCount}');
