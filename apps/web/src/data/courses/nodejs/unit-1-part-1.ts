@@ -9,7 +9,7 @@ export const nodejsUnit1Part1Lessons: CourseLesson[] = [
       "تشريح البنية الداخلية لبيئة تشغيل Node.js 22 LTS: كيف يتكامل محرك V8 أحادي الخيط مع مكتبة libuv ومجمع الخيوط (Threadpool) ومآخذ الإدخال/الإخراج غير المتزامنة في نواة نظام التشغيل، وتتبع مراحل حلقة الأحداث الست بدقة، والتمييز بين طابور `process.nextTick` وطابور المهام الدقيقة (Microtasks)، وتحليل كيف تؤدي الأعمال الحسابية المتزامنة أو تعبيرات ReDoS إلى خنق الحلقة وهجمات حجب الخدمة.",
     summaryEn:
       "Dissecting the internal runtime architecture of Node.js 22 LTS: how the single-threaded V8 JavaScript engine cooperates with libuv, its worker threadpool, and OS-level asynchronous I/O primitives; tracing all six Event Loop phases; distinguishing the `process.nextTick` queue from Promise microtasks; and analyzing how synchronous CPU-bound work or ReDoS patterns starve concurrent requests and cause Event Loop denial-of-service.",
-    duration: "55 دقيقة",
+    duration: "120 دقيقة",
     source:
       "https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick",
     prerequisitesAr: [
@@ -679,7 +679,7 @@ console.log("[2] Main script synchronous end");`,
       "مقارنة هندسية معمقة بين نظام الوحدات القياسي ECMAScript Modules (`ESM`) ونظام `CommonJS` في Node.js 22 LTS، وإعداد `\"type\": \"module\"` وخريطة التصدير `exports` في `package.json` لتغليف واجهات الحزم، والالتزام ببادئة الوحدات المدمجة `node:`، وتطبيق ممارسات أمن سلسلة التوريد عبر ملفات القفل المجمدة (Frozen Lockfiles) وتدقيق التبعيات وتقييد سكربتات `postinstall`.",
     summaryEn:
       "An engineering-grade comparison of standard ECMAScript Modules (`ESM`) versus legacy `CommonJS` in Node.js 22 LTS, configuring `\"type\": \"module\"` and `package.json` `exports` maps for strict package encapsulation, enforcing the `node:` built-in module specifier prefix, and hardening supply-chain security with frozen lockfiles, dependency auditing, and `postinstall` script hygiene.",
-    duration: "50 دقيقة",
+    duration: "110 دقيقة",
     source: "https://nodejs.org/docs/latest-v22.x/api/esm.html",
     prerequisitesAr: [
       "فهم بنية Node.js وحلقة الأحداث وأساسيات نظام الملفات.",
@@ -1344,7 +1344,7 @@ try {
       "بناء عمليات آمنة وغير حاجبة على نظام الملفات في Node.js 22 باستخدام `node:fs/promises` وتجنّب فخاخ الدوال المتزامنة وسباقات TOCTOU، وإتقان معالجة المسارات متعددة المنصات عبر `node:path` مع التحقق الصارم من حدود المجلد المسموح به لمنع ثغرات اجتياز المسار (Path Traversal)، والتعامل الدقيق مع البيانات الثنائية وترميز UTF-8 و`Buffer.alloc` مقابل مخاطر كشف الذاكرة غير المهيأة في `Buffer.allocUnsafe`.",
     summaryEn:
       "Building safe, non-blocking file-system operations in Node.js 22 with `node:fs/promises` while avoiding synchronous traps and TOCTOU race conditions; mastering cross-platform path manipulation via `node:path` with strict canonical boundary validation against Path Traversal; and handling binary payloads, multi-byte UTF-8 text, and `Buffer.alloc` versus uninitialized memory disclosure risks in `Buffer.allocUnsafe`.",
-    duration: "55 دقيقة",
+    duration: "110 دقيقة",
     source: "https://nodejs.org/docs/latest-v22.x/api/fs.html",
     prerequisitesAr: [
       "فهم حلقة الأحداث في Node.js ومجمع خيوط `libuv` ووحدات `ESM` ببادئة `node:`.",
@@ -2013,7 +2013,7 @@ try {
       "هندسة معالجة البيانات الضخمة ببصمة ذاكرة ثابتة في Node.js 22 باستخدام التدفقات (`Readable`، `Writable`، `Transform`)، وفهم آلية الضغط العكسي (Backpressure) ومؤشر `highWaterMark` وحدث `drain` لمنع انفجار الذاكرة عند تفاوت سرعة المنتج والمستهلك، وبناء خطوط معالجة موثوقة عبر `pipeline()` من `node:stream/promises` مع تنظيف تلقائي وانتشار أخطاء سليم و`AbortSignal`، وفرض حدود صارمة لحجم البايتات لمنع هجمات استنزاف الذاكرة وقنابل الضغط.",
     summaryEn:
       "Engineering constant-memory data processing for large payloads in Node.js 22 using `Readable`, `Writable`, and `Transform` streams; mastering backpressure mechanics (`highWaterMark`, `.write()` return values, and the `drain` event) to prevent OOM crashes when fast producers overwhelm slow consumers; composing resilient pipelines with `pipeline()` from `node:stream/promises` for automatic cleanup, error propagation, and `AbortSignal` cancellation; and enforcing strict byte-limit guards against memory-exhaustion and decompression-bomb DoS.",
-    duration: "55 دقيقة",
+    duration: "110 دقيقة",
     source: "https://nodejs.org/docs/latest-v22.x/api/stream.html",
     prerequisitesAr: [
       "إتقان `node:fs/promises` و`Buffer` و`async/await` والمكررات غير المتزامنة (`for await...of`).",

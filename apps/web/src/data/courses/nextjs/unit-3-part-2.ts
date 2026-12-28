@@ -9,7 +9,7 @@ export const nextjsUnit3Part2Lessons: CourseLesson[] = [
       "تصميم معمارية Monorepo احترافية لتطبيق Next.js 15/16 App Router باستخدام `pnpm-workspace.yaml` وخيار `transpilePackages`، ومشاركة أنواع TypeScript DTOs المولَّدة تلقائيًا من عقد OpenAPI أولًا (Contract-First) مع خادم خلفي منفصل مثل Django REST، مع فرض حدود استيراد صارمة عبر `exports` و`server-only` لمنع تسرب أسرار الخادم، وتسريع خطوط التكامل المستمر (CI) عبر التخزين المؤقت وبناء الحزم المتأثرة فقط.",
     summaryEn:
       "Architecting a production Next.js 15/16 App Router application inside a `pnpm` monorepo using `pnpm-workspace.yaml` and `transpilePackages`, sharing contract-first OpenAPI TypeScript DTOs with a separate Django/REST backend, enforcing strict package boundaries via `exports` and `server-only` to prevent secret leakage, and accelerating CI pipelines with content-addressable store caching and filtered workspace execution.",
-    duration: "55 دقيقة",
+    duration: "110 دقيقة",
     source:
       "https://nextjs.org/docs/app/api-reference/config/next-config-js/transpilePackages",
     prerequisitesAr: [
@@ -813,7 +813,7 @@ export function countUnlockedUnits(units: readonly UnitStatusDTO[]): number {
       "إتقان مسارات النشر الإنتاجي لتطبيقات Next.js 15/16 App Router: بناء حاوية Docker متعددة المراحل ومصغّرة باستخدام `output: \"standalone\"` ومستخدم غير جذري (Non-Root)، وتهيئة التبديل الشرطي نحو `output: \"export\"` مع `basePath` للاستضافة الثابتة على GitHub Pages، والتمييز الحاسم بين متغيرات وقت البناء (`NEXT_PUBLIC_*`) ومتغيرات وقت التشغيل، وتطبيق فحوصات الصحة (`/api/health`) وانضباط التراجع السريع (Rollback Discipline).",
     summaryEn:
       "Mastering production deployment topologies for the Next.js 15/16 App Router: building minimal multi-stage non-root Docker images with `output: \"standalone\"`, configuring conditional `output: \"export\"` plus `basePath` for GitHub Pages static hosting, enforcing build-time (`NEXT_PUBLIC_*`) versus runtime server environment hygiene, and implementing `/api/health` checks alongside disciplined zero-downtime rollbacks.",
-    duration: "60 دقيقة",
+    duration: "115 دقيقة",
     source: "https://nextjs.org/docs/app/getting-started/deploying",
     prerequisitesAr: [
       "فهم دورة البناء (`next build`) والفرق بين الصفحات الثابتة والديناميكية ومسارات `route.ts` في Next.js App Router.",
@@ -1620,7 +1620,7 @@ export const ghPagesPlan = createDeploymentPlan("export", "/sanad-academy/");`,
       "دمج جميع مفاهيم المسار لبناء منصة تعليمية إنتاجية ثنائية اللغة (العربية RTL والإنجليزية LTR) بـ Next.js 15/16 App Router: توجيه `/[locale]` وصفحات RSC مع جزر عميل رقيقة (Thin Client Islands)، وبوابة إتقان الوحدات بنسبة ≥ 60% بتصحيح خادمي صارم، وعميل OpenAPI واعٍ بـ CSRF وملفات تعريف الارتباط `HttpOnly`، وتوليد `sitemap.ts` و`robots.ts` مع روابط `hreflang`، والتحقق الآلي بـ Vitest وPlaywright وقائمة فحص الأمن الإنتاجي.",
     summaryEn:
       "Synthesizing the full curriculum into a production bilingual (Arabic RTL / English LTR) learning platform in the Next.js 15/16 App Router: `/[locale]` routing, Server Component pages paired with thin Client Islands, server-enforced ≥ 60% module gating, a CSRF-aware OpenAPI client over `HttpOnly` session cookies, static `sitemap.ts`/`robots.ts` SEO with `hreflang`, automated Vitest and Playwright verification, and a production security checklist.",
-    duration: "70 دقيقة",
+    duration: "120 دقيقة",
     source: "https://nextjs.org/docs/app/guides/internationalization",
     prerequisitesAr: [
       "إتمام دروس الوحدتين الأولى والثانية ودروس التدويل والأمن والـ Monorepo والنشر في الوحدة الثالثة.",

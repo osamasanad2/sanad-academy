@@ -9,7 +9,7 @@ export const nodejsUnit3Part1Lessons: CourseLesson[] = [
       "بناء مجموعة اختبارات وحدة (`Unit Tests`) سريعة وموثوقة في Node.js 22 دون أي مكتبات خارجية باستخدام مشغّل الاختبارات المدمج `node:test` ومكتبة التأكيدات `node:assert/strict`: تنظيم الاختبارات بـ`describe` و`it` و`test`، اختبار الدوال غير المتزامنة والأخطاء المرفوضة، إدارة الإعداد والتنظيف بـ`beforeEach` و`after`، إنشاء بدائل اختبارية (`Test Doubles`) عبر `mock.fn` و`mock.method` و`mock.timers` مع حقن التبعيات (`Dependency Injection`)، وقياس تغطية الشيفرة (`Code Coverage`) بفرض حدود دنيا في خط CI ووضع المراقبة (`Watch Mode`) أثناء التطوير.",
     summaryEn:
       "Building a fast, trustworthy unit-test suite in Node.js 22 with zero external dependencies using the built-in `node:test` runner and `node:assert/strict`: organizing suites with `describe`, `it`, and `test`, testing async functions and rejected promises, managing setup and teardown with `beforeEach` and `after`, creating test doubles with `mock.fn`, `mock.method`, and `mock.timers` alongside dependency injection, and measuring code coverage with enforced CI thresholds and watch mode during development.",
-    duration: "60 دقيقة",
+    duration: "125 دقيقة",
     source: "https://nodejs.org/docs/latest-v22.x/api/test.html",
     prerequisitesAr: [
       "إتقان دوال `async`/`await` والوعود (`Promise`) ومعالجة الأخطاء في Node.js 22 كما في الوحدة الأولى.",
@@ -813,7 +813,7 @@ console.log("All demo assertions passed.");`,
       "الانتقال من اختبارات الوحدة المعزولة إلى اختبارات تكامل (`Integration Tests`) تتحقق من تعاون المكونات الحقيقية في Node.js 22: توزيع الجهد وفق هرم الاختبار (`Test Pyramid`)، تشغيل خادم HTTP فعلي على منفذ عابر (`listen(0)`) واختباره بـ`fetch` العالمي مع تأكيدات على الحالة والترويسات والجسم، بذر البيانات وتنظيفها (`Seeding`/`Teardown`)، توفير PostgreSQL وRedis عابرين عبر حاويات الاختبار (`Test Containers`) أو `docker compose` مخصص، أساسيات اختبار العقود (`Contract Testing`)، تشخيص الاختبارات المتقلبة (`Flaky Tests`) الناتجة عن الزمن والترتيب والحالة المشتركة، وبناء خط CI يثبّت التبعيات بملف قفل مجمّد ويفحص الأنواع والتنسيق ويشغّل الاختبارات وبوابة التغطية مع إدارة آمنة للأسرار.",
     summaryEn:
       "Moving from isolated unit tests to integration tests that verify real components cooperating in Node.js 22: distributing effort by the test pyramid, booting a real HTTP server on an ephemeral port (`listen(0)`) and probing it with global `fetch` while asserting on status, headers, and body, seeding and tearing down data, provisioning ephemeral PostgreSQL and Redis via test containers or a dedicated `docker compose` stack, contract-testing basics, diagnosing flaky tests caused by time, ordering, and shared state, and building a CI pipeline that installs from a frozen lockfile, lints, type-checks, runs tests behind a coverage gate, and handles secrets safely.",
-    duration: "60 دقيقة",
+    duration: "130 دقيقة",
     source: "https://docs.github.com/en/actions",
     prerequisitesAr: [
       "إتقان اختبارات الوحدة بـ`node:test` والبدائل الاختبارية من الدرس السابق.",
@@ -1768,7 +1768,7 @@ try {
       "بناء قابلية مراقبة (`Observability`) إنتاجية لخدمات Node.js 22 تجيب عن سؤال «ماذا يحدث داخل النظام الآن؟» دون إعادة نشر: سجلات منظّمة بصيغة JSON مع مستويات خطورة ومعرّفات ارتباط (`Correlation IDs`) تنتشر عبر الطلب كاملًا بواسطة `AsyncLocalStorage`، قواعد صارمة لعدم تسجيل الأسرار والبيانات الشخصية، مقاييس (`Metrics`) وفق نموذجي RED وUSE مع مدرّجات تكرارية (`Histograms`) ونسب مئوية `p95`/`p99` بدل المتوسطات المضللة، مفاهيم التتبع الموزع (`Distributed Tracing`) في OpenTelemetry من آثار وامتدادات وانتشار سياق دون اختراع واجهات، قنوات التشخيص المدمجة `diagnostics_channel`، والتمييز الحاسم بين فحص الحياة `/healthz` وفحص الجاهزية `/readyz` مع تنبيهات على الأعراض التي يراها المستخدم لا على الأسباب الداخلية.",
     summaryEn:
       "Building production observability for Node.js 22 services that answers “what is happening inside the system right now?” without redeploying: structured JSON logging with severity levels and correlation IDs propagated across the whole request via `AsyncLocalStorage`, strict rules against logging secrets and personal data, metrics following the RED and USE models with histograms and `p95`/`p99` percentiles instead of misleading averages, OpenTelemetry distributed-tracing concepts—traces, spans, and context propagation—without inventing APIs, the built-in `diagnostics_channel`, and the critical distinction between `/healthz` liveness and `/readyz` readiness checks with alerting on user-visible symptoms rather than internal causes.",
-    duration: "60 دقيقة",
+    duration: "135 دقيقة",
     source: "https://nodejs.org/docs/latest-v22.x/api/async_context.html",
     prerequisitesAr: [
       "بناء خوادم HTTP وواجهات REST في Node.js 22 مع فهم دورة الطلب والوسائط من الوحدة الثانية.",
@@ -2658,7 +2658,7 @@ console.log("Observability demo assertions passed.");`,
       "تشخيص مشكلات أداء Node.js 22 بمنهجية قياس قبل تحسين: قياس زمن التنفيذ بـ`performance.now` من `node:perf_hooks`، مراقبة تأخر حلقة الأحداث (`Event-Loop Lag`) بـ`monitorEventLoopDelay` واكتشاف الشيفرة الحاجبة (`Blocking`)، تنميط المعالج (`CPU Profiling`) بالعلمين `--cpu-prof` و`--prof` مع `--prof-process` لقراءة أين يذهب وقت المعالج فعلًا، تحليل الذاكرة بـ`process.memoryUsage` ولقطات الكومة (`Heap Snapshots`) عبر `v8.writeHeapSnapshot` والعلم `--heapsnapshot-signal` لاصطياد التسربات الناتجة عن ذواكر مؤقتة بلا حدود ومستمعي أحداث متراكمين وإغلاقات (`Closures`) تحتفظ بمراجع، وأساسيات اختبار الحمل (`Load Testing`) بمفاهيم `autocannon` و`k6` مع ربط الضغط الخلفي (`Backpressure`) من وحدة التدفقات.",
     summaryEn:
       "Diagnosing Node.js 22 performance problems with a measure-before-optimizing methodology: timing execution with `performance.now` from `node:perf_hooks`, monitoring event-loop lag with `monitorEventLoopDelay` and detecting blocking code, CPU profiling with `--cpu-prof` and `--prof` plus `--prof-process` to see where CPU time actually goes, analyzing memory with `process.memoryUsage` and heap snapshots via `v8.writeHeapSnapshot` and `--heapsnapshot-signal` to hunt leaks from unbounded caches, accumulating event listeners, and reference-retaining closures, and load-testing basics with `autocannon` and `k6` concepts tied back to stream backpressure from the streams unit.",
-    duration: "60 دقيقة",
+    duration: "130 دقيقة",
     source: "https://nodejs.org/docs/latest-v22.x/api/perf_hooks.html",
     prerequisitesAr: [
       "فهم معمارية Node.js وحلقة الأحداث والفرق بين العمل الحاجب وغير الحاجب من الوحدة الأولى.",

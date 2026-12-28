@@ -9,7 +9,7 @@ export const nextjsUnit3Part1Lessons: CourseLesson[] = [
       "دراسة هندسية معمّقة لأداء تطبيقات Next.js 15/16 App Router: قياس مؤشرات الويب الأساسية (`LCP` و`INP` و`CLS`) في بيئة الإنتاج عبر `useReportWebVitals`، وحصر توجيه `\"use client\"` في أصغر أوراق الشجرة (Client Leaves) لتقليل تكلفة التمييه (Hydration)، وتحميل الوحدات الثقيلة كسولًا باستخدام `next/dynamic`، وبث أشجار الخادم البطيئة تدريجيًا عبر `<Suspense>`، وتفادي تضخّم الحزم الناتج عن ملفات التجميع (Barrel Files) وواجهات التوافق (Polyfills) غير الضرورية.",
     summaryEn:
       "An engineering-grade study of performance in Next.js 15/16 App Router applications: measuring production Core Web Vitals (`LCP`, `INP`, and `CLS`) with `useReportWebVitals`, pushing `\"use client\"` boundaries down to minimal leaf components to shrink hydration cost, lazy-loading heavy browser-only modules with `next/dynamic`, streaming slow server subtrees with `<Suspense>`, and eliminating bundle bloat caused by barrel files and unnecessary client polyfills.",
-    duration: "60 دقيقة",
+    duration: "120 دقيقة",
     source: "https://nextjs.org/docs/app/guides/package-bundling",
     prerequisitesAr: [
       "إتقان التمييز بين مكوّنات الخادم (Server Components) ومكوّنات العميل (Client Components) وآلية التمييه (Hydration) في React 19 وNext.js.",
@@ -896,7 +896,7 @@ export default async function LessonPerformancePage({
       "دليل تحصين شامل لتطبيقات Next.js 15/16 الإنتاجية: بناء سياسة أمان المحتوى (`Content-Security-Policy`) المعتمدة على رموز `nonce` العشوائية لكل طلب، وتكوين ترويسات الحماية الحرجة (`X-Frame-Options` و`Strict-Transport-Security` و`X-Content-Type-Options`)، وفهم آلية حماية `Server Actions` ونقاط `Route Handlers` ضد تزوير الطلبات (`CSRF`) عبر التحقق من ترويسة `Origin`، وسدّ ثغرات تزوير الطلبات من جهة الخادم (`SSRF`) عبر قوائم السماح الصارمة لـ `fetch` الخادم، وفرض عزل الأسرار بـ `server-only` وقواعد `NEXT_PUBLIC_`.",
     summaryEn:
       "A comprehensive production hardening guide for Next.js 15/16 applications: constructing per-request nonce-based `Content-Security-Policy` headers, configuring essential defense-in-depth HTTP headers (`X-Frame-Options`, `Strict-Transport-Security`, `X-Content-Type-Options`), verifying `Origin`/`Host` CSRF protections across Server Actions and Route Handlers, preventing Server-Side Request Forgery (`SSRF`) with strict server-side `fetch` allowlists, and isolating secrets via `server-only` and strict `NEXT_PUBLIC_` boundaries.",
-    duration: "65 دقيقة",
+    duration: "115 دقيقة",
     source: "https://nextjs.org/docs/app/guides/content-security-policy",
     prerequisitesAr: [
       "فهم بنية الطلب والاستجابة في Next.js (`proxy.ts` / `middleware.ts`، و`Route Handlers`، و`Server Actions`).",
@@ -1752,7 +1752,7 @@ export async function fetchTrustedRepoMeta(repoPath: string) {
       "منهجية هندسية لبناء شبكة أمان اختبارية متكاملة في تطبيقات Next.js 15/16 App Router: اختبار المنطق الصرف ومكوّنات العميل بسرعة فائقة عبر `Vitest` و`React Testing Library`، واختبار نقاط `Route Handlers` وطبقة الوصول للبيانات (`DAL`) للتحقق من التحقق من المدخلات ورموز الاستجابة والصلاحيات، وكتابة اختبارات طرف-إلى-طرف (`E2E`) بـ`Playwright` تغطي مكوّنات الخادم غير المتزامنة وتدفقات العربية (`ar` / `RTL`) والإنجليزية (`en` / `LTR`)، ودمجها في خطوط التكامل المستمر (`CI`) دون أسرار حقيقية أو اختبارات متذبذبة.",
     summaryEn:
       "An engineering guide to building a complete automated test safety net for Next.js 15/16 App Router applications: fast unit and component tests with `Vitest` and `React Testing Library`, direct tests for `Route Handlers` and Data Access Layer (`DAL`) modules verifying validation and authorization, end-to-end (`E2E`) tests with `Playwright` covering `async` Server Components and both Arabic (`ar` / `RTL`) and English (`en` / `LTR`) user journeys, and reliable CI pipelines using secret-free test fixtures.",
-    duration: "60 دقيقة",
+    duration: "110 دقيقة",
     source: "https://nextjs.org/docs/app/guides/testing/vitest",
     prerequisitesAr: [
       "فهم بنية App Router (مكوّنات الخادم غير المتزامنة، مكوّنات العميل، `Route Handlers`، وطبقة `DAL`).",
@@ -2546,7 +2546,7 @@ export default defineConfig({
       "هندسة قابلية الملاحظة (Observability) في تطبيقات Next.js 15/16 الإنتاجية: تهيئة ملف `instrumentation.ts` عبر خطافي `register()` و`onRequestError` لالتقاط الأعطال الخادمية وربطها برمز `digest`، وبناء تسجيل JSON مهيكَل مرتبط بمعرّفات الطلبات (`x-request-id`)، وتطبيق تنقيح صارم للسجلات (Log Redaction) يضمن عدم تسجيل كلمات المرور أو ملفات تعريف الارتباط أو رموز المصادقة إطلاقًا، وتصميم نقطتي الفحص الصحي والجاهزية (`/api/health` و`/api/ready`) بأمان دون تسريب تفاصيل البنية الداخلية.",
     summaryEn:
       "Engineering production observability in Next.js 15/16 applications: wiring `instrumentation.ts` with `register()` and `onRequestError` to capture server faults with `digest` correlation, emitting structured JSON logs tagged with sanitized request IDs (`x-request-id`), enforcing strict log redaction so passwords, cookies, and authentication tokens are NEVER logged, and designing safe liveness and readiness endpoints (`/api/health` and `/api/ready`) without leaking internal infrastructure details.",
-    duration: "60 دقيقة",
+    duration: "115 دقيقة",
     source: "https://nextjs.org/docs/app/guides/instrumentation",
     prerequisitesAr: [
       "فهم دورة حياة الطلب وحدود معالجة الأخطاء في App Router (`error.tsx` و`global-error.tsx` و`Route Handlers`).",
