@@ -2,6 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/ui/container";
 import { ModuleRoadmap } from "@/components/course/module-roadmap";
+import { BilingualTitle } from "@/components/course/bilingual-title";
 import { courseCatalog } from "@/data/course-catalog";
 import {
   getCourseLessonsSummary,
@@ -29,9 +30,11 @@ export default async function CssRoadmapPage() {
               CSS · {ar ? course.levelAr : course.levelEn}
             </p>
             <h1 className="mt-3 text-4xl font-black text-foreground sm:text-5xl">
-              {ar
-                ? "تعلم CSS من الصفر للاحتراف"
-                : "Learn CSS from zero to professional"}
+              <BilingualTitle
+                locale={locale}
+                titleAr="تعلم CSS من الصفر للاحتراف"
+                titleEn="Learn CSS from zero to professional"
+              />
             </h1>
             <p className="mt-5 text-lg leading-9 text-foreground-subtle">
               {ar
@@ -50,9 +53,15 @@ export default async function CssRoadmapPage() {
         <section className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
             [ar ? "الوحدات (Modules)" : "Modules", String(modules.length)],
-            [ar ? "الدروس" : "Lessons", String(course.lessons.length)],
-            [ar ? "اختبارات الوحدات" : "Module exams", String(modules.length)],
-            [ar ? "درجة النجاح" : "Pass score", "60%"],
+            [
+              ar ? "الدروس (Lessons)" : "Lessons",
+              String(course.lessons.length),
+            ],
+            [
+              ar ? "اختبارات الوحدات (Module exams)" : "Module exams",
+              String(modules.length),
+            ],
+            [ar ? "درجة النجاح (Pass score)" : "Pass score", "60%"],
           ].map(([label, value]) => (
             <article
               className="rounded-md border border-border bg-surface p-5"
