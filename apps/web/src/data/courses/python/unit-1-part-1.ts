@@ -500,7 +500,7 @@ if __name__ == "__main__":
     titleEn:
       "Core Types & Operators: `int`, `float`, `bool`, `str`, `None`, `==` vs `is`, and `:=`",
     summaryAr:
-      "تفصيل الأنواع الأساسية في Python 3.12: الأعداد الصحيحة بدقة غير محدودة (`int`)، والأعداد العشرية بنظام IEEE 754 ولماذا يعطي `0.1 + 0.2` ناتجًا تقريبيًا ومتى نستخدم `Decimal`، وكون `bool` صنفًا فرعيًا من `int`، والسلاسل النصية غير القابلة للتغيير (`str`) وتقطيعها (Slicing) ودعم Unicode، والقيمة المفردة `None`، والفرق الدقيق بين `==` و`is` وفخ الاستقطاب (Interning)، وقواعد الصدق (Truthiness)، والمعاملات، والتقييم المختصر (Short-circuiting)، ومعامل الإسناد التعبيري Walrus `:=`.",
+      "تفصيل الأنواع الأساسية في Python 3.12: الأعداد الصحيحة بدقة غير محدودة (`int`)، والأعداد العشرية بنظام IEEE 754 ولماذا يعطي `0.1 + 0.2` ناتجًا تقريبيًا ومتى نستخدم `Decimal`، وكون `bool` صنفًا فرعيًا من `int`، والسلاسل النصية غير القابلة للتغيير (`str`) وتقطيعها (Slicing) ودعم Unicode، والقيمة المفردة `None`، والفرق الدقيق بين `==` و`is` وفخ إعادة استخدام النسخ الجاهزة (Interning)، والقيم التي تُعامل كصحيحة أو خاطئة في الشروط (Truthiness)، والمعاملات، والتقييم المختصر (Short-circuiting)، ومعامل الإسناد التعبيري Walrus `:=`.",
     summaryEn:
       "Deep dive into Python 3.12 built-in scalar and text types: arbitrary-precision `int`, IEEE 754 `float` (`0.1 + 0.2` and `Decimal`), `bool` as a subclass of `int`, immutable Unicode `str` and slicing, `None`, `==` vs `is` (and the interning trap), truthiness rules, arithmetic/comparison operators, short-circuiting `and`/`or`, and the walrus operator `:=`.",
     duration: "70 دقيقة",
@@ -516,8 +516,8 @@ if __name__ == "__main__":
     objectivesAr: [
       "التعامل بثقة مع `int` غير محدود الدقة و`float` (IEEE 754) واختيار `Decimal` أو `math.isclose()` عند الحاجة لدقة مالية أو تقريبية.",
       "شرح لماذا يُعدّ `bool` صنفًا فرعيًا من `int` واستغلال عدم قابلية تغيير `str` وتقطيعها (Slicing).",
-      "التمييز بين المساواة القيمية (`==`) والمطابقة الهوية (`is`) وتجنّب فخ الاستقطاب (Interning).",
-      "تطبيق قواعد الصدق (Truthiness) والتقييم المختصر ومعامل Walrus `:=` لكتابة شيفرة موجزة وواضحة.",
+      "التمييز بين المساواة القيمية (`==`) والمطابقة الهوية (`is`) وتجنّب فخ إعادة استخدام النسخ الجاهزة (Interning).",
+      "تطبيق القيم التي تُعامل كصحيحة أو خاطئة في الشروط (Truthiness) والتقييم المختصر ومعامل Walrus `:=` لكتابة شيفرة موجزة وواضحة.",
     ],
     objectivesEn: [
       "Work accurately with arbitrary-precision `int` and IEEE 754 `float`, choosing `Decimal` or `math.isclose()` when precision matters.",
@@ -617,13 +617,13 @@ True`,
       },
       {
         title: {
-          ar: "`==` مقابل `is` وفخ الاستقطاب (Interning Trap)",
+          ar: "`==` مقابل `is` وفخ إعادة استخدام النسخ الجاهزة (Interning Trap)",
           en: "`==` vs `is` and the interning trap",
         },
         paragraphs: {
           ar: [
             "يقارن المعامل **`==`** **المساواة في القيمة** (باستدعاء `__eq__`)، بينما يقارن المعامل **`is`** **المطابقة في الهوية** (`id(a) == id(b)` — هل هما نفس الكائن بالضبط في الذاكرة؟).",
-            "يقع الكثير من المطورين في **فخ الاستقطاب (Interning Trap)**: يحتفظ CPython بنسخ مُخبّأة للأعداد الصحيحة الصغيرة من **`-5` إلى `256`** وبعض السلاسل النصية التي تشبه المعرّفات، لذا قد يُرجع `a is b` القيمة `True` للعدد `100` و`False` للعدد `1000` (خصوصًا عند إنشائهما ديناميكيًا)! القاعدة الذهبية: استخدم **`is`** فقط مع **`None`** والكائنات المفردة (Sentinels)، واستخدم **`==`** لمقارنة كل القيم الأخرى.",
+            "يقع الكثير من المطورين في **فخ إعادة استخدام النسخ الجاهزة (Interning Trap)**: يحتفظ CPython بنسخ مُخبّأة للأعداد الصحيحة الصغيرة من **`-5` إلى `256`** وبعض السلاسل النصية التي تشبه المعرّفات، لذا قد يُرجع `a is b` القيمة `True` للعدد `100` و`False` للعدد `1000` (خصوصًا عند إنشائهما ديناميكيًا)! القاعدة الذهبية: استخدم **`is`** فقط مع **`None`** والكائنات المفردة (Sentinels)، واستخدم **`==`** لمقارنة كل القيم الأخرى.",
           ],
           en: [
             "**`==`** checks **value equality** (calling `__eq__`), whereas **`is`** checks **object identity** (`id(a) == id(b)` — whether both names reference the exact same object in memory).",
@@ -652,7 +652,7 @@ True False`,
       },
       {
         title: {
-          ar: "قواعد الصدق (Truthiness)، والمعاملات، والتقييم المختصر، وWalrus `:=`",
+          ar: "القيم التي تُعامل كصحيحة أو خاطئة في الشروط (Truthiness)، والمعاملات، والتقييم المختصر، وWalrus `:=`",
           en: "Truthiness, operators, short-circuiting, and the walrus operator `:=`",
         },
         paragraphs: {
@@ -815,7 +815,7 @@ print(total_with_tax("19.99", "0.15"))  # 22.99`,
     takeawaysAr: [
       '`int` في Python بدقة غير محدودة، بينما `float` يخضع لـ IEEE 754 — استخدم `Decimal("...")` للأموال و`math.isclose()` للقياسات.',
       "`bool` يرث من `int` (`True == 1`)، و`str` غير قابل للتغيير ويدعم Unicode والتقطيع `s[start:stop:step]`.",
-      "استخدم `is` فقط مع `None` والكائنات المفردة، و`==` لقيم الأعداد والنصوص لتفادي فخ الاستقطاب (Interning).",
+      "استخدم `is` فقط مع `None` والكائنات المفردة، و`==` لقيم الأعداد والنصوص لتفادي فخ إعادة استخدام النسخ الجاهزة (Interning).",
       "معاملات `and`/`or` تُعيد أحد المُعاملَين الفعليَّين بالتقييم المختصر، و`:=` يجمع الإسناد والتقييم في تعبير واحد.",
     ],
     takeawaysEn: [
@@ -933,7 +933,7 @@ print(f"bool subclass of int: {isinstance(True, int)}, sum={sum([True, False, Tr
         ],
         answer: 0,
         explanationAr:
-          "المقارنة بـ `is` تختبر الهوية (`id`) فقط وقد تتأثر بالاستقطاب (Interning) للأعداد والنصوص؛ لذا تُخصَّص لـ `None` والكائنات المفردة.",
+          "المقارنة بـ `is` تختبر الهوية (`id`) فقط وقد تتأثر بإعادة استخدام النسخ الجاهزة (Interning) للأعداد والنصوص؛ لذا تُخصَّص لـ `None` والكائنات المفردة.",
         explanationEn:
           "`is` checks object identity and is affected by interning for ints and strings, so it should be reserved for `None` and singletons.",
       },
@@ -964,7 +964,7 @@ print(f"bool subclass of int: {isinstance(True, int)}, sum={sum([True, False, Tr
     duration: "70 دقيقة",
     source: "https://docs.python.org/3.12/tutorial/controlflow.html",
     prerequisitesAr: [
-      "الدرس السابق: الأنواع الأساسية، قواعد الصدق (Truthiness)، والمعاملات المنطقية.",
+      "الدرس السابق: الأنواع الأساسية، القيم التي تُعامل كصحيحة أو خاطئة في الشروط (Truthiness)، والمعاملات المنطقية.",
       "فهم مفهوم القوائم (Lists) والصفوف (Tuples) والقواميس (Dicts) بشكل أولي.",
     ],
     prerequisitesEn: [

@@ -22,7 +22,7 @@ export const tsUnit1Part1Lessons: CourseLesson[] = [
     objectivesAr: [
       "تفسير مبدأ التصنيف البنيوي (Structural Typing) ومحو الأنواع وقت الترجمة (Type Erasure).",
       "بناء ملف tsconfig.json متوازن مع اختيار target وmodule وmoduleResolution بدقة.",
-      "تفعيل رايات الوضع الصارم strict وnoImplicitAny وstrictNullChecks وnoUncheckedIndexedAccess.",
+      "تفعيل خيارات الوضع الصارم strict وnoImplicitAny وstrictNullChecks وnoUncheckedIndexedAccess.",
       "تطبيق استراتيجية ترحيل تدريجية وآمنة من مشروع JavaScript قائم إلى TypeScript.",
     ],
     objectivesEn: [
@@ -32,7 +32,7 @@ export const tsUnit1Part1Lessons: CourseLesson[] = [
       "Apply an incremental, low-risk migration strategy from an existing JavaScript codebase to TypeScript.",
     ],
     explanationAr: [
-      "تُعد TypeScript مجموعة عليا مصنّفة بشكل ساكن (Statically Typed Superset) فوق JavaScript؛ فهي تضيف طبقة تحليل دلالي تُنفَّذ بالكامل أثناء التطوير والترجمة ولا تُبقي أي أثر للأنواع في الشيفرة الناتجة وقت التشغيل. تُعرف هذه الظاهرة بمحو الأنواع (Type Erasure)، وتعني أن أداء البرنامج النهائي يطابق أداء JavaScript النقية تمامًا، وأن التحقق من البيانات القادمة من الشبكة أو المستخدم يظل مسؤولية شيفرة وقت التشغيل.",
+      "TypeScript هي JavaScript نفسها مضافًا إليها أنواع تُفحص قبل التشغيل (Statically Typed Superset)؛ فهي تضيف طبقة تحليل تُنفَّذ بالكامل أثناء التطوير والترجمة ولا تُبقي أي أثر للأنواع في الشيفرة الناتجة وقت التشغيل. تُعرف هذه الظاهرة بمحو الأنواع (Type Erasure)، وتعني أن أداء البرنامج النهائي يطابق أداء JavaScript النقية تمامًا، وأن التحقق من البيانات القادمة من الشبكة أو المستخدم يظل مسؤولية شيفرة وقت التشغيل.",
       "على خلاف لغات التصنيف الاسمي (Nominal Typing) مثل Java أو C#، تعتمد TypeScript على التصنيف البنيوي (Structural Typing). فإذا امتلك كائنان الخصائص والأنواع المطلوبة نفسها، عُدّا متوافقين بغضّ النظر عن اسم الصنف أو الواجهة التي أُنشئ كل منهما منها. يمنح ذلك مرونة عالية مع طبيعة JavaScript الديناميكية، لكنه يتطلب الانتباه عند نمذجة القيم الحساسة مثل معرّفات الحسابات أو العملات.",
       "يؤدي ملف tsconfig.json دور المرجع الهندسي الوحيد للمترجم tsc، إذ يحدد جذر المشروع والملفات الداخلة في الترجمة ومستوى JavaScript المستهدف وأسلوب حلّ الوحدات ودرجة صرامة فحص الأنواع. وفي TypeScript 5.x، أصبح من الممكن استخدام خيارات دقيقة مثل moduleResolution: \"bundler\" للمشاريع التي تعتمد على أدوات التحزيم الحديثة، و\"NodeNext\" لبيئة Node.js القياسية.",
       "عند نقل مشروع JavaScript قائم إلى TypeScript، يُفضَّل اتباع ترحيل تدريجي يبدأ بتفعيل allowJs وcheckJs وnoEmit، ثم تحويل الملفات الحرجة أولًا نحو الامتداد .ts مع رفع الصرامة على مراحل. تقلل هذه المنهجية من تعطل فريق التطوير وتمنحك مكاسب فورية في اكتشاف الأخطاء المنطقية قبل وصولها إلى الإنتاج.",
@@ -238,7 +238,7 @@ console.log(tsconfig.compilerOptions.target, tsconfig.compilerOptions.strict);`,
       },
       {
         title: {
-          ar: "3. رايات الوضع الصارم: strict وnoUncheckedIndexedAccess",
+          ar: "3. خيارات الوضع الصارم: strict وnoUncheckedIndexedAccess",
           en: "3. Strict-Mode Flags: strict and noUncheckedIndexedAccess",
         },
         paragraphs: {
@@ -297,7 +297,7 @@ console.log(firstUpper(["sara", "omar"]), formatScore(null));`,
         paragraphs: {
           ar: [
             "لا يتطلب اعتماد TypeScript إعادة كتابة المستودع كاملًا. يمكنك البدء بتفعيل allowJs: true للسماح باستيراد ملفات .js جنبًا إلى جنب مع .ts، ثم إضافة تعليق // @ts-check أعلى الملفات الحرجة للاستفادة من فحص الأنواع عبر JSDoc.",
-            "بعد ذلك، استخدم أوراق العقد (حزم @types/*) للمكتبات الخارجية، وحوّل الوحدات الطرفية (الأدوات المساعدة ونماذج البيانات) أولًا قبل طبقة الواجهة والخدمات المعقدة.",
+            "بعد ذلك، استخدم حزم تعريفات الأنواع (@types/*) للمكتبات الخارجية، وحوّل الوحدات الطرفية (الأدوات المساعدة ونماذج البيانات) أولًا قبل طبقة الواجهة والخدمات المعقدة.",
           ],
           en: [
             "Adopting TypeScript does not require rewriting an entire repository overnight. Start with allowJs: true so .js and .ts files coexist cleanly, then add // تعليقات @ts-check لوحدات JavaScript حرجة لكسب فحص نوع بأساس JSDoc فورًا.",
