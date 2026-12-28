@@ -10,6 +10,38 @@ type Props = {
 
 const STEP_MS = 3400;
 
+function DeviceIcon({ icon, hue }: { icon?: string; hue: number }) {
+  const stroke = `hsl(${hue} 80% 38%)`;
+  const common = {
+    fill: "none",
+    stroke,
+    strokeWidth: 2.4,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    viewBox: "0 0 48 48",
+    className: "size-10 sm:size-12",
+    "aria-hidden": true,
+  };
+  if (icon === "pc")
+    return (<svg {...common}><rect x="7" y="9" width="34" height="24" rx="3" /><path d="M18 41h12M24 33v8" /></svg>);
+  if (icon === "switch")
+    return (<svg {...common}><rect x="5" y="17" width="38" height="14" rx="3" /><path d="M13 24h.1M21 24h.1M29 24h.1M37 24h.1M15 17V9M33 17V9" /></svg>);
+  if (icon === "router")
+    return (<svg {...common}><rect x="8" y="26" width="32" height="12" rx="3" /><path d="M15 26 10 10M33 26l5-16M18 32h.1M26 32h.1" /><path d="M18 14a9 9 0 0 1 12 0" /></svg>);
+  if (icon === "cloud")
+    return (<svg {...common}><path d="M14 36h20a8 8 0 0 0 1-15.9A12 12 0 0 0 12 24a7 7 0 0 0 2 12Z" /></svg>);
+  return (<svg {...common}><rect x="11" y="6" width="26" height="15" rx="3" /><rect x="11" y="27" width="26" height="15" rx="3" /><path d="M17 13.5h.1M17 34.5h.1" /></svg>);
+}
+
+const TOPOLOGY_POS = [
+  { x: 11, y: 68 },
+  { x: 30, y: 30 },
+  { x: 50, y: 68 },
+  { x: 70, y: 30 },
+  { x: 89, y: 68 },
+];
+
+
 export function LessonInteractiveVisual({ interactive, locale }: Props) {
   const ar = locale === "ar";
   const [selected, setSelected] = useState(0);
@@ -100,6 +132,63 @@ export function LessonInteractiveVisual({ interactive, locale }: Props) {
       </div>
 
       <div className="grid gap-5 p-5 sm:p-7 lg:grid-cols-[1.15fr_1fr]">
+        {interactive.layout === "topology" ? (
+          <div
+            aria-label={ar ? interactive.title.ar : interactive.title.en}
+            className="relative min-h-72 overflow-hidden rounded-md border border-border bg-[radial-gradient(circle_at_1px_1px,rgba(100,116,139,0.35)_1px,transparent_0)] [background-size:22px_22px] sm:min-h-80"
+            dir="ltr"
+            role="listbox"
+          >
+            <svg aria-hidden="true" className="absolute inset-0 h-full w-full" preserveAspectRatio="none" viewBox="0 0 100 100">
+              {interactive.nodes.slice(1).map((item, i) => {
+                const a = TOPOLOGY_POS[i % TOPOLOGY_POS.length];
+                const b = TOPOLOGY_POS[(i + 1) % TOPOLOGY_POS.length];
+                const lit = currentStep !== undefined && step > i;
+                return (
+                  <line key={item.id} stroke={lit ? "#2563eb" : "#94a3b8"} strokeDasharray={lit ? "0" : "2 1.6"} strokeWidth={lit ? 1.1 : 0.7} x1={a.x} x2={b.x} y1={a.y} y2={b.y} />
+                );
+              })}
+            </svg>
+            {currentStep ? (
+              <span
+                aria-hidden="true"
+                className="absolute z-20 -translate-x-1/2 -translate-y-1/2 rounded-full bg-slate-900 px-2.5 py-1 font-mono text-[11px] font-bold text-white shadow-lg transition-all duration-1000 ease-in-out"
+                style={{
+                  left: `${TOPOLOGY_POS[currentStep.nodeIndex % TOPOLOGY_POS.length].x}%`,
+                  top: `${TOPOLOGY_POS[currentStep.nodeIndex % TOPOLOGY_POS.length].y - 17}%`,
+                }}
+              >
+                {currentStep.payload ?? "●"}
+              </span>
+            ) : null}
+            {interactive.nodes.map((item, index) => {
+              const pos = TOPOLOGY_POS[index % TOPOLOGY_POS.length];
+              const active = index === selected;
+              return (
+                <button
+                  aria-selected={active}
+                  className={`absolute z-10 flex w-20 -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-0.5 rounded-md border-2 px-1 py-2 text-center shadow transition-all duration-500 focus-visible:outline-2 focus-visible:outline-primary sm:w-24 ${active ? "scale-110 shadow-xl" : "hover:scale-105"}`}
+                  key={item.id}
+                  onClick={() => { stop(); setSelected(index); }}
+                  role="option"
+                  style={{
+                    left: `${pos.x}%`,
+                    top: `${pos.y}%`,
+                    borderColor: active ? `hsl(${item.hue} 80% 42%)` : "#cbd5e1",
+                    background: `linear-gradient(160deg, hsl(${item.hue} 85% 93%), hsl(${item.hue} 80% 82%))`,
+                  }}
+                  type="button"
+                >
+                  <DeviceIcon hue={item.hue} icon={item.icon} />
+                  <span className="text-[11px] font-black leading-tight text-slate-900 sm:text-xs">
+                    {ar ? item.label.ar : item.label.en}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        ) : (
+        <>
         {/* Diagram */}
         <div
           className={
@@ -188,6 +277,9 @@ export function LessonInteractiveVisual({ interactive, locale }: Props) {
             );
           })}
         </div>
+
+        </>
+        )}
 
         {/* Detail + journey controls */}
         <div className="flex flex-col gap-4">
