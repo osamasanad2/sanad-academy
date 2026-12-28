@@ -5,9 +5,11 @@
 
 **التقدم: 28 متاحًا من 73 كورسًا في خريطة الكتالوج** (45 مخططًا متبقيًا).
 
+**تنظيم المجالات (Catalog families)**: الكتالوج مقسم إلى 15 عائلة، كل عائلة معًا: تطوير الويب، تطبيقات الهاتف وسطح المكتب، لغات البرمجة، علوم الحاسوب، الرياضيات، أنظمة التشغيل (فيها Linux)، الشبكات، الأمن السيبراني، قواعد البيانات، تحليل وهندسة البيانات، الذكاء الاصطناعي وتعلم الآلة، الحوسبة السحابية، DevOps والموثوقية، هندسة البرمجيات، اختبار البرمجيات وضمان الجودة. الكورسات الجديدة تُضاف إلى عائلتها في `course-catalog-map.ts` وفي هذا المتتبّع.
+
 ## كيف نكمل (How to continue)
 
-1. **الترتيب المعتمد**: الشبكات والأمن السيبراني مقدمة — اكتملت أساسيات الشبكات ثم Linux ثم مدخل إلى الأمن السيبراني ثم أمن تطبيقات الويب، ويُكمل مجال الأمن السيبراني والشبكات بترتيب الكتالوج (`ethical-security-labs` ثم `soc-incident-response` ثم `cryptography` ثم `cloud-security`)، ثم الذكاء الاصطناعي والبيانات بالتوازي، ثم بقية الكتالوج (علوم الحاسوب والرياضيات، الحوسبة السحابية وDevOps، هندسة البرمجيات والاختبار). الكورس التالي: `ethical-security-labs`.
+1. **الترتيب المعتمد**: الشبكات والأمن السيبراني مقدمة — اكتملت أساسيات الشبكات ثم Linux ثم مدخل إلى الأمن السيبراني ثم أمن تطبيقات الويب، ويُكمل مجال الأمن السيبراني بترتيب الكتالوج (`ethical-security-labs` ثم `soc-incident-response` ثم `cryptography` ثم `cloud-security`)، ثم الذكاء الاصطناعي والبيانات بالتوازي، ثم بقية الكتالوج (علوم الحاسوب، الرياضيات، الحوسبة السحابية، DevOps والموثوقية، هندسة البرمجيات، اختبار البرمجيات). الكورس التالي: `ethical-security-labs`.
 2. **نمط الكورس وعدد الدروس**: عدد الدروس يتناسب مع حجم الكورس وموضوعاته لا قالب ثابت — يُختار العدد المناسب لكل كورس ويُبرَّر في هذا التراكر عند اكتماله (مثال: مدخل الأمن السيبراني 18 درسًا في 3 وحدات × 6 لأنه تأسيسي تتبعه كورسات متخصصة أعمق، بينما كورسات أدوات عملية كـLinux احتاجت 21). الوحدات ببوابة اجتياز 60%، واختبارات متوازنة 4 لكل درس، ودروس ثنائية اللغة (عربي أولًا بمصطلحات إنجليزية دقيقة + مقابل إنجليزي كامل) بنفس مخطط الدروس الحالي في `apps/web/src/data/courses/<course>/`. عناصر تفاعلية في الدروس المناسبة إن أمكن دون تعارض مع عمل تفاعلي جارٍ في نسخة منفصلة (في هذا الكورس: اختبارات سيناريو وتمارين عملية وأمثلة Python/Bash قابلة للتشغيل ضمن مخطط الدروس الحالي، دون مكونات واجهة جديدة).
 3. **معيار الجودة**: المحتوى مثل الكورسات السابقة وأفضل — 5 أهداف تعلم، جدول إرشاد لاتخاذ القرار، 3 أخطاء شائعة، تمرينان بحلول كاملة، خلاصات ومصطلحات، مثال قابل للتشغيل، وأسئلة اختبار سيناريو/تطبيق/تشخيص لا حفظ. لا تخفض الجودة للسرعة.
 4. **الدمج عند اكتمال الكورس**: كتالوج (`course-catalog.ts`: الدروس = الوحدات الثلاث، إزالة «قريبًا»)، حالة الخريطة `available` + `href`، ثلاث وحدات ببوابة اجتياز 60% في `course-modules.ts`، لوحة التحكم، شريط التنقل + نصوص i18n (عربي/إنجليزي)، تحديث أعداد README، وتحديث هذا المتتبّع.
@@ -15,26 +17,30 @@
 6. **النشر**: فرع `feat/<course>-unit-<n>` أو فرع للكورس الكامل، Pull Request ضد `main`، انتظار CI (ويب + API)، ثم الدمج — كورسًا بعد كورس حتى تكتمل الـ73 كلها.
 7. قواعد `AGENTS.md` سارية: لا تبعيات جديدة دون موافقة، i18n وRTL/LTR من البداية، لا أسرار في Git.
 
-## تطوير الويب والتطبيقات — Web and application development (16/16)
+## تطوير الويب — Web development (12/12)
+
+| الحالة              | الكورس                                                                | Slug           |
+| ------------------- | --------------------------------------------------------------------- | -------------- |
+| ✅ متاح (available) | HTML                                                                  | `html`         |
+| ✅ متاح (available) | CSS                                                                   | `css`          |
+| ✅ متاح (available) | JavaScript                                                            | `javascript`   |
+| ✅ متاح (available) | TypeScript                                                            | `typescript`   |
+| ✅ متاح (available) | React                                                                 | `react`        |
+| ✅ متاح (available) | Angular                                                               | `angular`      |
+| ✅ متاح (available) | Vue.js                                                                | `vue`          |
+| ✅ متاح (available) | Next.js                                                               | `nextjs`       |
+| ✅ متاح (available) | Node.js                                                               | `nodejs`       |
+| ✅ متاح (available) | تطوير الويب بـDjango (Web development with Django)                    | `django`       |
+| ✅ متاح (available) | واجهات REST وOpenAPI (REST APIs and OpenAPI)                          | `rest-openapi` |
+| ✅ متاح (available) | Laravel: تطبيقات ويب وAPIs إنتاجية بـPHP (Laravel production web/API) | `laravel`      |
+
+## تطبيقات الهاتف وسطح المكتب — Mobile and desktop applications (3/3)
 
 | الحالة              | الكورس                                                                     | Slug           |
 | ------------------- | -------------------------------------------------------------------------- | -------------- |
-| ✅ متاح (available) | HTML                                                                       | `html`         |
-| ✅ متاح (available) | CSS                                                                        | `css`          |
-| ✅ متاح (available) | JavaScript                                                                 | `javascript`   |
-| ✅ متاح (available) | TypeScript                                                                 | `typescript`   |
-| ✅ متاح (available) | React                                                                      | `react`        |
-| ✅ متاح (available) | Angular                                                                    | `angular`      |
-| ✅ متاح (available) | Vue.js                                                                     | `vue`          |
-| ✅ متاح (available) | Next.js                                                                    | `nextjs`       |
-| ✅ متاح (available) | Node.js                                                                    | `nodejs`       |
-| ✅ متاح (available) | تطوير الويب بـDjango (Web development with Django)                         | `django`       |
-| ✅ متاح (available) | واجهات REST وOpenAPI (REST APIs and OpenAPI)                               | `rest-openapi` |
 | ✅ متاح (available) | تطوير تطبيقات الهاتف بـFlutter (Mobile development with Flutter)           | `flutter`      |
 | ✅ متاح (available) | تطوير تطبيقات الهاتف بـReact Native (Mobile development with React Native) | `react-native` |
-| ✅ متاح (available) | Git وGitHub (Git and GitHub)                                               | `git-github`   |
 | ✅ متاح (available) | Tauri: تطبيقات سطح مكتب وجوال بـRust وواجهة ويب (Tauri desktop/mobile)     | `tauri`        |
-| ✅ متاح (available) | Laravel: تطبيقات ويب وAPIs إنتاجية بـPHP (Laravel production web/API)      | `laravel`      |
 
 ## لغات البرمجة — Programming languages (7/7)
 
@@ -48,7 +54,7 @@
 | ✅ متاح (available) | Rust                   | `rust`   |
 | ✅ متاح (available) | PHP                    | `php`    |
 
-## علوم الحاسوب والرياضيات — Computer science and mathematics (0/11)
+## علوم الحاسوب — Computer science (0/5)
 
 | الحالة            | الكورس                                                                     | Slug                           |
 | ----------------- | -------------------------------------------------------------------------- | ------------------------------ |
@@ -56,40 +62,35 @@
 | ⏳ مخطط (planned) | التفكير الحاسوبي وحل المشكلات (Computational thinking and problem solving) | `computational-thinking`       |
 | ⏳ مخطط (planned) | الخوارزميات (Algorithms)                                                   | `algorithms`                   |
 | ⏳ مخطط (planned) | هياكل البيانات (Data structures)                                           | `data-structures`              |
-| ⏳ مخطط (planned) | الرياضيات المتقطعة (Discrete mathematics)                                  | `discrete-math`                |
-| ⏳ مخطط (planned) | المنطق الرياضي (Mathematical logic)                                        | `logic`                        |
-| ⏳ مخطط (planned) | الجبر الخطي (Linear algebra)                                               | `linear-algebra`               |
-| ⏳ مخطط (planned) | الاحتمالات والإحصاء (Probability and statistics)                           | `probability-statistics`       |
-| ⏳ مخطط (planned) | التفاضل والتكامل (Calculus)                                                | `calculus`                     |
 | ⏳ مخطط (planned) | معمارية الحاسوب (Computer architecture)                                    | `computer-architecture`        |
-| ⏳ مخطط (planned) | أنظمة التشغيل (Operating systems)                                          | `operating-systems`            |
 
-## البيانات والذكاء الاصطناعي — Data and artificial intelligence (1/15)
+## الرياضيات — Mathematics (0/5)
 
-| الحالة              | الكورس                                                              | Slug                          |
-| ------------------- | ------------------------------------------------------------------- | ----------------------------- |
-| ✅ متاح (available) | أساسيات SQL (SQL fundamentals)                                      | `sql`                         |
-| ⏳ مخطط (planned)   | أساسيات قواعد البيانات (Database fundamentals)                      | `database-fundamentals`       |
-| ⏳ مخطط (planned)   | PostgreSQL                                                          | `postgresql`                  |
-| ⏳ مخطط (planned)   | MongoDB وقواعد NoSQL (MongoDB and NoSQL databases)                  | `mongodb`                     |
-| ⏳ مخطط (planned)   | تحليل البيانات (Data analysis)                                      | `data-analysis`               |
-| ⏳ مخطط (planned)   | تصور البيانات (Data visualization)                                  | `data-visualization`          |
-| ⏳ مخطط (planned)   | علوم البيانات (Data science)                                        | `data-science`                |
-| ⏳ مخطط (planned)   | هندسة البيانات (Data engineering)                                   | `data-engineering`            |
-| ⏳ مخطط (planned)   | تعلم الآلة (Machine learning)                                       | `machine-learning`            |
-| ⏳ مخطط (planned)   | التعلم العميق (Deep learning)                                       | `deep-learning`               |
-| ⏳ مخطط (planned)   | الذكاء الاصطناعي التوليدي (Generative AI)                           | `generative-ai`               |
-| ⏳ مخطط (planned)   | معالجة اللغة الطبيعية (Natural language processing)                 | `natural-language-processing` |
-| ⏳ مخطط (planned)   | الرؤية الحاسوبية (Computer vision)                                  | `computer-vision`             |
-| ⏳ مخطط (planned)   | ذكاء الأعمال (Business intelligence)                                | `business-intelligence`       |
-| ⏳ مخطط (planned)   | MLOps ونشر نماذج تعلم الآلة (MLOps and machine learning deployment) | `mlops`                       |
+| الحالة            | الكورس                                           | Slug                     |
+| ----------------- | ------------------------------------------------ | ------------------------ |
+| ⏳ مخطط (planned) | الرياضيات المتقطعة (Discrete mathematics)        | `discrete-math`          |
+| ⏳ مخطط (planned) | المنطق الرياضي (Mathematical logic)              | `logic`                  |
+| ⏳ مخطط (planned) | الجبر الخطي (Linear algebra)                     | `linear-algebra`         |
+| ⏳ مخطط (planned) | الاحتمالات والإحصاء (Probability and statistics) | `probability-statistics` |
+| ⏳ مخطط (planned) | التفاضل والتكامل (Calculus)                      | `calculus`               |
 
-## الأمن السيبراني والشبكات — Cybersecurity and networking (4/8)
+## أنظمة التشغيل — Operating systems (1/2)
+
+| الحالة              | الكورس                                          | Slug                |
+| ------------------- | ----------------------------------------------- | ------------------- |
+| ✅ متاح (available) | Linux وسطر الأوامر (Linux and the command line) | `linux`             |
+| ⏳ مخطط (planned)   | أنظمة التشغيل (Operating systems)               | `operating-systems` |
+
+## الشبكات — Networking (1/1)
+
+| الحالة              | الكورس                                    | Slug                      |
+| ------------------- | ----------------------------------------- | ------------------------- |
+| ✅ متاح (available) | أساسيات الشبكات (Networking fundamentals) | `networking-fundamentals` |
+
+## الأمن السيبراني — Cybersecurity (2/6)
 
 | الحالة              | الكورس                                                                      | Slug                        |
 | ------------------- | --------------------------------------------------------------------------- | --------------------------- |
-| ✅ متاح (available) | أساسيات الشبكات (Networking fundamentals)                                   | `networking-fundamentals`   |
-| ✅ متاح (available) | Linux وسطر الأوامر (Linux and the command line)                             | `linux`                     |
 | ✅ متاح (available) | مدخل إلى الأمن السيبراني (Introduction to cybersecurity)                    | `cybersecurity-foundations` |
 | ✅ متاح (available) | أمن تطبيقات الويب (Web application security)                                | `web-security`              |
 | ⏳ مخطط (planned)   | مختبرات الأمن الأخلاقي (Ethical security labs)                              | `ethical-security-labs`     |
@@ -97,31 +98,72 @@
 | ⏳ مخطط (planned)   | مبادئ التشفير (Cryptography fundamentals)                                   | `cryptography`              |
 | ⏳ مخطط (planned)   | أمن الحوسبة السحابية (Cloud security)                                       | `cloud-security`            |
 
-## الحوسبة السحابية وDevOps — Cloud computing and DevOps (0/9)
+## قواعد البيانات — Databases (1/4)
+
+| الحالة              | الكورس                                             | Slug                    |
+| ------------------- | -------------------------------------------------- | ----------------------- |
+| ✅ متاح (available) | أساسيات SQL (SQL fundamentals)                     | `sql`                   |
+| ⏳ مخطط (planned)   | أساسيات قواعد البيانات (Database fundamentals)     | `database-fundamentals` |
+| ⏳ مخطط (planned)   | PostgreSQL                                         | `postgresql`            |
+| ⏳ مخطط (planned)   | MongoDB وقواعد NoSQL (MongoDB and NoSQL databases) | `mongodb`               |
+
+## تحليل وهندسة البيانات — Data analysis and engineering (0/5)
+
+| الحالة            | الكورس                               | Slug                    |
+| ----------------- | ------------------------------------ | ----------------------- |
+| ⏳ مخطط (planned) | تحليل البيانات (Data analysis)       | `data-analysis`         |
+| ⏳ مخطط (planned) | تصور البيانات (Data visualization)   | `data-visualization`    |
+| ⏳ مخطط (planned) | علوم البيانات (Data science)         | `data-science`          |
+| ⏳ مخطط (planned) | ذكاء الأعمال (Business intelligence) | `business-intelligence` |
+| ⏳ مخطط (planned) | هندسة البيانات (Data engineering)    | `data-engineering`      |
+
+## الذكاء الاصطناعي وتعلم الآلة — Artificial intelligence and machine learning (0/6)
+
+| الحالة            | الكورس                                                              | Slug                          |
+| ----------------- | ------------------------------------------------------------------- | ----------------------------- |
+| ⏳ مخطط (planned) | تعلم الآلة (Machine learning)                                       | `machine-learning`            |
+| ⏳ مخطط (planned) | التعلم العميق (Deep learning)                                       | `deep-learning`               |
+| ⏳ مخطط (planned) | الذكاء الاصطناعي التوليدي (Generative AI)                           | `generative-ai`               |
+| ⏳ مخطط (planned) | معالجة اللغة الطبيعية (Natural language processing)                 | `natural-language-processing` |
+| ⏳ مخطط (planned) | الرؤية الحاسوبية (Computer vision)                                  | `computer-vision`             |
+| ⏳ مخطط (planned) | MLOps ونشر نماذج تعلم الآلة (MLOps and machine learning deployment) | `mlops`                       |
+
+## الحوسبة السحابية — Cloud computing (0/4)
+
+| الحالة            | الكورس                                                  | Slug                 |
+| ----------------- | ------------------------------------------------------- | -------------------- |
+| ⏳ مخطط (planned) | أساسيات الحوسبة السحابية (Cloud computing fundamentals) | `cloud-fundamentals` |
+| ⏳ مخطط (planned) | أساسيات AWS (AWS fundamentals)                          | `aws`                |
+| ⏳ مخطط (planned) | أساسيات Microsoft Azure (Microsoft Azure fundamentals)  | `azure`              |
+| ⏳ مخطط (planned) | أساسيات Google Cloud (Google Cloud fundamentals)        | `google-cloud`       |
+
+## DevOps والموثوقية — DevOps and reliability (0/5)
 
 | الحالة            | الكورس                                                                         | Slug                           |
 | ----------------- | ------------------------------------------------------------------------------ | ------------------------------ |
-| ⏳ مخطط (planned) | أساسيات الحوسبة السحابية (Cloud computing fundamentals)                        | `cloud-fundamentals`           |
-| ⏳ مخطط (planned) | أساسيات AWS (AWS fundamentals)                                                 | `aws`                          |
-| ⏳ مخطط (planned) | أساسيات Microsoft Azure (Microsoft Azure fundamentals)                         | `azure`                        |
-| ⏳ مخطط (planned) | أساسيات Google Cloud (Google Cloud fundamentals)                               | `google-cloud`                 |
 | ⏳ مخطط (planned) | الحاويات وDocker (Containers and Docker)                                       | `docker`                       |
 | ⏳ مخطط (planned) | التكامل والنشر المستمران (Continuous integration and delivery)                 | `ci-cd`                        |
 | ⏳ مخطط (planned) | تنسيق الحاويات بـKubernetes (Container orchestration with Kubernetes)          | `kubernetes`                   |
 | ⏳ مخطط (planned) | البنية التحتية ككود باستخدام Terraform (Infrastructure as code with Terraform) | `terraform`                    |
 | ⏳ مخطط (planned) | هندسة موثوقية المواقع (Site reliability engineering)                           | `site-reliability-engineering` |
 
-## هندسة البرمجيات والاختبار — Software engineering and testing (0/7)
+## هندسة البرمجيات — Software engineering (1/6)
 
-| الحالة            | الكورس                                                                 | Slug                          |
-| ----------------- | ---------------------------------------------------------------------- | ----------------------------- |
-| ⏳ مخطط (planned) | البرمجة كائنية التوجه (Object-oriented programming)                    | `object-oriented-programming` |
-| ⏳ مخطط (planned) | أنماط التصميم (Design patterns)                                        | `design-patterns`             |
-| ⏳ مخطط (planned) | معمارية البرمجيات (Software architecture)                              | `software-architecture`       |
-| ⏳ مخطط (planned) | اختبار البرمجيات وضمان الجودة (Software testing and quality assurance) | `software-testing`            |
-| ⏳ مخطط (planned) | أتمتة الاختبارات (Test automation)                                     | `test-automation`             |
-| ⏳ مخطط (planned) | تصميم الأنظمة (System design)                                          | `system-design`               |
-| ⏳ مخطط (planned) | Agile وScrum لفرق البرمجيات (Agile and Scrum for software teams)       | `agile`                       |
+| الحالة              | الكورس                                                           | Slug                          |
+| ------------------- | ---------------------------------------------------------------- | ----------------------------- |
+| ⏳ مخطط (planned)   | البرمجة كائنية التوجه (Object-oriented programming)              | `object-oriented-programming` |
+| ⏳ مخطط (planned)   | أنماط التصميم (Design patterns)                                  | `design-patterns`             |
+| ⏳ مخطط (planned)   | معمارية البرمجيات (Software architecture)                        | `software-architecture`       |
+| ⏳ مخطط (planned)   | تصميم الأنظمة (System design)                                    | `system-design`               |
+| ⏳ مخطط (planned)   | Agile وScrum لفرق البرمجيات (Agile and Scrum for software teams) | `agile`                       |
+| ✅ متاح (available) | Git وGitHub (Git and GitHub)                                     | `git-github`                  |
+
+## اختبار البرمجيات وضمان الجودة — Software testing and quality assurance (0/2)
+
+| الحالة            | الكورس                                                                 | Slug               |
+| ----------------- | ---------------------------------------------------------------------- | ------------------ |
+| ⏳ مخطط (planned) | اختبار البرمجيات وضمان الجودة (Software testing and quality assurance) | `software-testing` |
+| ⏳ مخطط (planned) | أتمتة الاختبارات (Test automation)                                     | `test-automation`  |
 
 ## مسار «مهارة المبتدئ» — Beginner Skill Workstream
 
