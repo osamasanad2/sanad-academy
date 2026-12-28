@@ -13,11 +13,15 @@ import { antigravityBodies } from "./mini-content/antigravity";
 import { automationBodies } from "./mini-content/automation";
 import { claudeCodeBodies } from "./mini-content/claude-code";
 import { vibeCodingBodies } from "./mini-content/vibe-coding";
+import { vibeCodingExpansionBodies } from "./mini-content/vibe-coding-expansion";
 
 export type { MiniLessonBody } from "./mini-content/types";
 
 export type MiniLesson = {
   slug: string;
+  /** مستوى الدرس داخل البرنامج المكثف (تمهيدي/مبتدئ/متوسط/متقدم/احترافي) */
+  levelAr?: string;
+  levelEn?: string;
   titleAr: string;
   titleEn: string;
   summaryAr: string;
@@ -46,26 +50,31 @@ export const miniCourses: MiniCourse[] = [
     titleAr: "فايب كودينج",
     titleEn: "Vibe Coding",
     descriptionAr:
-      "المنهج العام للبرمجة بالمحادثة بأي أداة ذكاء اصطناعي: من الفكرة إلى موقع منشور وأتمتة، من جوالك ودون لابتوب. (لبناء موقعك الشخصي خطوة بخطوة راجع برنامج «موقع بالذكاء الاصطناعي».)",
+      "المنهج العام للبرمجة بالمحادثة بأي أداة ذكاء اصطناعي في 16 درسًا بمستويات متدرجة: من الفكرة والمواصفة وهندسة البرومبت إلى الواجهة والخادم وقاعدة البيانات والمصادقة والاختبار والأمن وإعادة الهيكلة والوكلاء المتعددين والنشر والمراقبة، مع مشاريع Portfolio وتقييم ختامي. يرتبط صراحة بكورسات HTML وCSS وJavaScript وBackend في المنصة. (لبناء موقعك الشخصي خطوة بخطوة راجع برنامج «موقع بالذكاء الاصطناعي».)",
     descriptionEn:
-      "Code by chatting from your phone: build a site, publish it, and automate it without a laptop.",
+      "The general method of coding by chatting with any AI tool, in 16 leveled lessons: from idea, specification, and prompt engineering to frontend, backend, databases, authentication, testing, security, refactoring, multi-agent work, deployment, and monitoring, with portfolio projects and a final assessment. Explicitly linked to the platform HTML, CSS, JavaScript, and backend courses.",
     lessons: [
       {
         slug: "intro",
+        levelAr: "تمهيدي",
+        levelEn: "Orientation",
         titleAr: "ما هو فايب كودينج؟ ولماذا يهمك؟",
         titleEn: "What is vibe coding and why does it matter?",
-        summaryAr: "ثلاثة دروس قصيرة من فهم الفكرة إلى موقع منشور وأتمتة.",
+        summaryAr:
+          "خارطة 16 درسًا بمستويات متدرجة: من الفكرة والمواصفة إلى تطبيق كامل منشور ومراقب ومشاريع Portfolio.",
         summaryEn:
-          "Three short lessons from the idea to a published, automated site.",
+          "A 16-lesson leveled map: from idea and specification to a full published, monitored app and portfolio projects.",
         objectivesAr: [
-          "ما فايب كودينج وكيف تبدأ من الجوال",
-          "من الفكرة إلى موقع منشور برابط حقيقي",
-          "الأتمتة وربط GitHub والنشر التلقائي",
+          "ما فايب كودينج وحدوده بصدق مقابل البرمجة التقليدية",
+          "مستويات البرنامج من المبتدئ إلى الاحترافي ومشاريعه",
+          "ربط البرنامج بكورسات HTML وCSS وJavaScript وBackend",
+          "قاعدة عدم الاعتماد الأعمى على الكود المولّد",
         ],
         objectivesEn: [
-          "What vibe coding is and how to start from your phone",
-          "From idea to a published site with a real link",
-          "Automation, GitHub, and automatic deployment",
+          "What vibe coding is and its honest limits versus traditional coding",
+          "The program levels from beginner to professional and its projects",
+          "How it links to the HTML, CSS, JavaScript, and backend courses",
+          "The rule of never blindly trusting generated code",
         ],
         keyPointsAr: [
           "نتيجة عملية في وقت قصير",
@@ -77,11 +86,15 @@ export const miniCourses: MiniCourse[] = [
           "A sound base before going deeper",
           "An instant exercise in every lesson",
         ],
-        exerciseAr: "شاهد الدرس الأول وطبّق تمرينه فورًا.",
-        exerciseEn: "Watch lesson one and do its exercise immediately.",
+        exerciseAr:
+          "اختر مشروعًا صغيرًا واحدًا ستكمل به البرنامج، واكتب هدفه وجمهوره في سطرين.",
+        exerciseEn:
+          "Pick one small project to carry through the program and write its goal and audience in two lines.",
       },
       {
         slug: "what-is-vibe-coding",
+        levelAr: "مبتدئ",
+        levelEn: "Beginner",
         titleAr: "ما هو فايب كودينج؟ ابدأ من جوالك",
         titleEn: "What is vibe coding? Start from your phone",
         summaryAr:
@@ -118,7 +131,166 @@ export const miniCourses: MiniCourse[] = [
           "Describe a small project, request a first version, then change one thing and notice the difference.",
       },
       {
+        slug: "idea-to-spec",
+        levelAr: "مبتدئ",
+        levelEn: "Beginner",
+        titleAr: "من الفكرة إلى مواصفة قابلة للبناء",
+        titleEn: "From idea to a buildable specification",
+        summaryAr:
+          "مواصفة صفحة واحدة: مستخدم ومشكلة وميزات إصدار أول و«لن نبني الآن» ومعايير قبول قابلة للاختبار.",
+        summaryEn:
+          "A one-page spec: user, problem, version-one features, a not-now list, and testable acceptance criteria.",
+        objectivesAr: [
+          "تحويل الفكرة إلى مواصفة بأسئلة خمسة",
+          "تحديد إصدار أول صغير MVP بلا توسع نطاق",
+          "كتابة معايير قبول قابلة للاختبار",
+          "تقسيم المواصفة مهام صغيرة مرتبة",
+        ],
+        objectivesEn: [
+          "Turn an idea into a spec with five questions",
+          "Define a small MVP without scope creep",
+          "Write testable acceptance criteria",
+          "Split the spec into small ordered tasks",
+        ],
+        keyPointsAr: [
+          "المستخدم والمشكلة قبل الميزات",
+          "قائمة «لن نبني الآن» صريحة",
+          "معيار قبول أرقام وسلوك قابل للملاحظة",
+          "المواصفة ملف ذاكرة داخل المشروع",
+        ],
+        keyPointsEn: [
+          "User and problem before features",
+          "An explicit not-now list",
+          "Acceptance criteria as numbers and observable behavior",
+          "The spec as a memory file in the project",
+        ],
+        exerciseAr:
+          "حوّل فكرة مشروعك إلى مواصفة صفحة واحدة واطلب من النموذج نقدها وأسئلة الغموض قبل أي كود.",
+        exerciseEn:
+          "Turn your project idea into a one-page spec and ask the model to critique it and raise ambiguity questions before any code.",
+      },
+      {
+        slug: "prompt-and-agent-instructions",
+        levelAr: "متوسط",
+        levelEn: "Intermediate",
+        titleAr: "هندسة برومبت البرمجة وتعليمات الوكلاء",
+        titleEn: "Prompt engineering for coding and agent instructions",
+        summaryAr:
+          "برومبت احترافي بمهمة وسياق وقيود ومعيار نجاح وتحقق، وملف تعليمات دائم يقرأه الوكيل كل جلسة.",
+        summaryEn:
+          "A professional prompt with task, context, constraints, success criterion, and verification, plus a permanent agent instructions file.",
+        objectivesAr: [
+          "تشريح البرومبت البرمجي الاحترافي",
+          "طلب الخطة قبل التنفيذ والدليل بعده",
+          "كتابة ملف تعليمات وكيل قصير محدد",
+          "تصحيح انحراف النموذج وإدارة السياق",
+        ],
+        objectivesEn: [
+          "Anatomy of a professional coding prompt",
+          "Plan before implementation, evidence after",
+          "Write a short specific agent instructions file",
+          "Correct model drift and manage context",
+        ],
+        keyPointsAr: [
+          "مهمة واحدة وقيود صريحة",
+          "أصغر تغيير يحقق الهدف",
+          "تعليمات دائمة: بنية وأوامر وقواعد أمن",
+          "جلسة نظيفة حين يتشابك السياق",
+        ],
+        keyPointsEn: [
+          "One task and explicit constraints",
+          "The smallest change that achieves the goal",
+          "Permanent instructions: structure, commands, security rules",
+          "A clean session when context tangles",
+        ],
+        exerciseAr:
+          "اكتب ملف تعليمات لوكيل مشروعك وجرّب مهمة صغيرة به وقارن النتيجة بما قبلها.",
+        exerciseEn:
+          "Write an instructions file for your project agent, try a small task with it, and compare the result.",
+      },
+      {
+        slug: "tools-landscape",
+        levelAr: "متوسط",
+        levelEn: "Intermediate",
+        titleAr: "أدوات فايب كودينج: Cursor وWindsurf وReplit وLovable وBolt",
+        titleEn:
+          "Vibe-coding tools: Cursor, Windsurf, Replit, Lovable, and Bolt",
+        summaryAr:
+          "مقارنة محررات ذكية ومنصات متصفح بقدراتها وخططها المتحقق منها في 2026-12-28 وحدودها وكلفة نموها.",
+        summaryEn:
+          "Comparing smart editors and browser platforms by capabilities and plans verified on 2026-12-28, limits, and growth cost.",
+        objectivesAr: [
+          "الفرق بين محرر ذكي ومنصة متصفح",
+          "قدرات الأدوات الخمس وخططها الحالية",
+          "أسئلة الخروج: تصدير وGitHub ونقل بيانات",
+          "إدارة كلفة الاعتمادات والتوكنات",
+        ],
+        objectivesEn: [
+          "Smart editor versus browser platform",
+          "The five tools' capabilities and current plans",
+          "Exit questions: export, GitHub, data portability",
+          "Manage credit and token cost",
+        ],
+        keyPointsAr: [
+          "Cursor أصبح Grok Build وWindsurf أصبح Devin Desktop",
+          "تحقق من صفحة الأسعار الرسمية قبل الاشتراك",
+          "اسأل عن الخروج قبل الدخول",
+          "مهارتك تنتقل بين الأدوات كلها",
+        ],
+        keyPointsEn: [
+          "Cursor became Grok Build and Windsurf became Devin Desktop",
+          "Verify on the official pricing page before subscribing",
+          "Ask about exit before entry",
+          "Your skill travels across all tools",
+        ],
+        exerciseAr:
+          "جرّب أداة واحدة من العائلة المناسبة لمشروعك على المجاني أو التجربة وراقب استهلاكك أسبوعًا.",
+        exerciseEn:
+          "Try one tool from the right family for your project on free or trial and watch your usage for a week.",
+      },
+      {
+        slug: "frontend-with-ai",
+        levelAr: "متوسط",
+        levelEn: "Intermediate",
+        titleAr: "بناء واجهة متجاوبة بمساعدة الذكاء الاصطناعي",
+        titleEn: "Building a responsive frontend with AI help",
+        summaryAr:
+          "HTML وCSS وJavaScript بطبقات واضحة وحالات تحميل وفراغ وخطأ ونجاح وإتاحة، مرتبطة بكورسات المنصة المؤسسة.",
+        summaryEn:
+          "HTML, CSS, and JavaScript in clear layers with loading, empty, error, and success states and accessibility, linked to founding platform courses.",
+        objectivesAr: [
+          "الطبقات الثلاث وربطها بكورسات HTML وCSS وJavaScript",
+          "تجاوب حقيقي على الهاتف والحاسوب",
+          "حالات تفاعل كاملة وإتاحة",
+          "متغيرات ومكونات موحدة قابلة للصيانة",
+        ],
+        objectivesEn: [
+          "The three layers linked to HTML, CSS, and JavaScript courses",
+          "Real responsiveness on phone and computer",
+          "Complete interaction states and accessibility",
+          "Unified maintainable variables and components",
+        ],
+        keyPointsAr: [
+          "أقسام دلالية وعناوين مرتبة",
+          "اطلب الحالات الأربع دائمًا",
+          "اختبر على هاتفك الحقيقي",
+          "أداء خفيف جزء من التصميم",
+        ],
+        keyPointsEn: [
+          "Semantic sections and ordered headings",
+          "Always request the four states",
+          "Test on your real phone",
+          "Light performance is part of design",
+        ],
+        exerciseAr:
+          "ابنِ واجهة مشروعك بحالاتها الأربع واختبرها على هاتفك: تمرير ونقر ونموذج خاطئ وقطع اتصال.",
+        exerciseEn:
+          "Build your project frontend with its four states and test on your phone: scroll, tap, wrong form, cut connection.",
+      },
+      {
         slug: "idea-to-published-site",
+        levelAr: "متوسط",
+        levelEn: "Intermediate",
         titleAr: "من الفكرة إلى موقع منشور من الجوال",
         titleEn: "From idea to a published site from your phone",
         summaryAr: "حوّل فكرتك إلى خطة أقسام، ابنِ على مراحل، وانشر مجانًا.",
@@ -154,10 +326,286 @@ export const miniCourses: MiniCourse[] = [
           "Pick a small site idea, build it in five stages, publish it, and share the link.",
       },
       {
+        slug: "git-github-workflow",
+        levelAr: "متوسط",
+        levelEn: "Intermediate",
+        titleAr: "سير عمل Git وGitHub مع الوكيل",
+        titleEn: "Git and GitHub workflow with the agent",
+        summaryAr:
+          "فرع لكل مهمة ولقطات برسائل سبب وطلب دمج يُراجع بالفرق والاختبارات، وأسرار لا تدخل المستودع أبدًا.",
+        summaryEn:
+          "A branch per task, snapshots with reason messages, a pull request reviewed by diff and tests, and secrets never in the repository.",
+        objectivesAr: [
+          "مفاهيم Commit وBranch وPull Request وRollback",
+          "مراجعة فرق التغييرات بأسئلة ثابتة",
+          "أسرار وصلاحيات بأقل قدر يكفي",
+          "ربط بكورس Git وGitHub في المنصة",
+        ],
+        objectivesEn: [
+          "Commit, branch, pull request, and rollback concepts",
+          "Review the diff with fixed questions",
+          "Secrets and least-sufficient permissions",
+          "Link to the platform Git and GitHub course",
+        ],
+        keyPointsAr: [
+          "لا عمل مباشرة على الفرع الرئيسي",
+          "الدمج قرارك الصريح دائمًا",
+          "رجوع نظيف بدل إصلاح فوق كسر",
+          "الأسرار في متغيرات البيئة فقط",
+        ],
+        keyPointsEn: [
+          "Never work directly on main",
+          "Merging is always your explicit decision",
+          "Clean rollback instead of patching over breakage",
+          "Secrets in environment variables only",
+        ],
+        exerciseAr:
+          "نفّذ مهمة صغيرة على فرع، راجع فرقها بالأسئلة الأربعة، وادمجها بموافقتك بعد اختبارها بنفسك.",
+        exerciseEn:
+          "Do a small task on a branch, review its diff with the four questions, and merge by your approval after testing it yourself.",
+      },
+      {
+        slug: "backend-apis-databases",
+        levelAr: "متقدم",
+        levelEn: "Advanced",
+        titleAr: "الخادم وقاعدة البيانات وAPIs بمساعدة الذكاء الاصطناعي",
+        titleEn: "Backend, databases, and APIs with AI help",
+        summaryAr:
+          "نموذج بيانات بملكية واضحة وعقد API بصلاحيات وشريحة عمودية كاملة، مرتبطة بكورسات Backend في المنصة.",
+        summaryEn:
+          "A data model with clear ownership, an API contract with permissions, and a complete vertical slice, linked to platform backend courses.",
+        objectivesAr: [
+          "تصميم نموذج بيانات وعلاقات وملكية صفوف",
+          "عقد API: مدخلات ومخرجات وصلاحيات وأخطاء",
+          "تنفيذ شريحة عمودية كاملة واختبارها",
+          "تحقق وصلاحيات وأسرار على الخادم حتمًا",
+        ],
+        objectivesEn: [
+          "Design a data model, relations, and row ownership",
+          "API contract: inputs, outputs, permissions, errors",
+          "Implement and test a complete vertical slice",
+          "Validation, permissions, and secrets on the server, always",
+        ],
+        keyPointsAr: [
+          "لا تثق بالمتصفح أبدًا",
+          "بيانات أقل في كل استجابة",
+          "نسخ احتياطي مجرّب الاستعادة",
+          "ربط بـNode وDjango وLaravel وREST وSQL",
+        ],
+        keyPointsEn: [
+          "Never trust the browser",
+          "Less data in every response",
+          "Restore-tested backups",
+          "Linked to Node, Django, Laravel, REST, and SQL",
+        ],
+        exerciseAr:
+          "صمّم نموذج بيانات مشروعك وقائمة نقاط API جدولًا، واعتمدهما، ثم نفّذ شريحة عمودية واحدة كاملة.",
+        exerciseEn:
+          "Design your project data model and API endpoint list as tables, approve them, then implement one complete vertical slice.",
+      },
+      {
+        slug: "auth-users-permissions",
+        levelAr: "متقدم",
+        levelEn: "Advanced",
+        titleAr: "المصادقة والمستخدمون والصلاحيات",
+        titleEn: "Authentication, users, and permissions",
+        summaryAr:
+          "تسجيل ودخول وجلسات وأدوار بحل ناضج من الإطار، وفحص صلاحية وملكية على الخادم لكل عملية وصف.",
+        summaryEn:
+          "Registration, login, sessions, and roles with a mature framework solution, and server permission and ownership checks per operation and row.",
+        objectivesAr: [
+          "الفرق بين المصادقة والتفويض",
+          "حل مصادقة ناضج لا نظام مخترع",
+          "جدول أدوار وصلاحيات قبل التنفيذ",
+          "اختبار تجاوز بثلاثة حسابات",
+        ],
+        objectivesEn: [
+          "Authentication versus authorization",
+          "A mature auth solution, never invented",
+          "Roles and permissions table before implementation",
+          "Bypass testing with three accounts",
+        ],
+        keyPointsAr: [
+          "كلمات مرور مجزأة مخصصًا لا نص صريح",
+          "جلسات تنتهي وتُلغى",
+          "إخفاء زر ليس صلاحية",
+          "أقل بيانات وخصوصية من البداية",
+        ],
+        keyPointsEn: [
+          "Dedicated password hashing, never plain text",
+          "Sessions that expire and revoke",
+          "Hiding a button is not a permission",
+          "Least data and privacy from the start",
+        ],
+        exerciseAr:
+          "أضف مصادقة بأدوار لمشروعك واختبر التجاوز بزائر ومستخدم ومشرف، وحوّل الاختبارات إلى آلية دائمة.",
+        exerciseEn:
+          "Add role-based authentication to your project, test bypass as visitor, user, and admin, and make the tests permanent and automated.",
+      },
+      {
+        slug: "debugging-testing-review",
+        levelAr: "متقدم",
+        levelEn: "Advanced",
+        titleAr: "الفحص والاختبار ومراجعة الكود المولّد",
+        titleEn: "Debugging, testing, and reviewing generated code",
+        summaryAr:
+          "دورة تصحيح منضبطة واختبارات مسارات حرجة ومراجعة بأسئلة ثابتة، دون اعتماد أعمى على كود مولّد.",
+        summaryEn:
+          "A disciplined debugging cycle, critical-path tests, and fixed-question review, with no blind trust in generated code.",
+        objectivesAr: [
+          "إعادة إنتاج الخطأ وعزله وشرحه قبل الإصلاح",
+          "أصغر إصلاح مع اختبار مثبت",
+          "مراجعة كود مولّد بأسئلة ثابتة",
+          "اختبارات مسارات حرجة ومراجعة جلسة جديدة",
+        ],
+        objectivesEn: [
+          "Reproduce, isolate, and explain before fixing",
+          "Smallest fix with a proving test",
+          "Review generated code with fixed questions",
+          "Critical-path tests and fresh-session review",
+        ],
+        keyPointsAr: [
+          "وصف خطأ حرفي لا «لا يعمل»",
+          "اختبار يفشل قبل الإصلاح وينجح بعده",
+          "تعليقات واثقة ليست دليل صحة",
+          "كل خطأ مستخدم يصبح اختبارًا دائمًا",
+        ],
+        keyPointsEn: [
+          "An exact bug description, not it does not work",
+          "A test failing before the fix and passing after",
+          "Confident comments are not evidence",
+          "Every user bug becomes a permanent test",
+        ],
+        exerciseAr:
+          "اختر خطأ أو ميزة حساسة في مشروعك وطبق دورة التصحيح كاملة مع اختبار مثبت ومراجعة فرق.",
+        exerciseEn:
+          "Pick a bug or sensitive feature in your project and apply the full debugging cycle with a proving test and diff review.",
+      },
+      {
+        slug: "security-generated-code",
+        levelAr: "متقدم",
+        levelEn: "Advanced",
+        titleAr: "ثغرات الكود المولّد وأمن تطبيقك",
+        titleEn: "Generated-code vulnerabilities and your app security",
+        summaryAr:
+          "حقن وXSS وتجاوز ملكية وأسرار ورفع ملفات ومكتبات مخترعة: قائمة فحص ومراجعة أمن منفصلة لكل ميزة حساسة.",
+        summaryEn:
+          "Injection, XSS, ownership bypass, secrets, file uploads, and invented libraries: a checklist and separate security review per sensitive feature.",
+        objectivesAr: [
+          "أشهر ست ثغرات في الكود المولّد وإغلاقها",
+          "مراجعة أمن منفصلة من جلسة جديدة",
+          "اختبار اختراق آمن على تطبيقك وبياناتك فقط",
+          "متى تحتاج خبير أمن بشريًا",
+        ],
+        objectivesEn: [
+          "The six famous generated-code flaws and their closure",
+          "A separate security review from a fresh session",
+          "Safe penetration testing on your app and data only",
+          "When you need a human security expert",
+        ],
+        keyPointsAr: [
+          "لا تثق بأي مدخل مستخدم",
+          "أقل صلاحية وأصغر سطح هجوم",
+          "كل ما في المتصفح مكشوف",
+          "ربط بكورس أمن تطبيقات الويب",
+        ],
+        keyPointsEn: [
+          "Trust no user input",
+          "Least privilege, smallest attack surface",
+          "Everything in the browser is exposed",
+          "Linked to the web application security course",
+        ],
+        exerciseAr:
+          "اطلب مراجعة أمن منفصلة لآخر ميزة حساسة، وافق على إصلاحاتها واحدًا واحدًا مع اختبارات إغلاق.",
+        exerciseEn:
+          "Request a separate security review of your latest sensitive feature and approve fixes one by one with closure tests.",
+      },
+      {
+        slug: "refactoring-maintainability",
+        levelAr: "احترافي",
+        levelEn: "Professional",
+        titleAr: "إعادة الهيكلة وقابلية الصيانة",
+        titleEn: "Refactoring and maintainability",
+        summaryAr:
+          "تشخيص دين تقني بالأثر وإعادة هيكلة بخطوات صغيرة مثبتة باختبارات خضراء دون تغيير سلوك.",
+        summaryEn:
+          "Diagnosing technical debt by impact and refactoring in small steps proven by green tests without changing behavior.",
+        objectivesAr: [
+          "تشخيص الدين التقني وترتيب أولوياته",
+          "اختبارات حماية قبل لمس البنية",
+          "خطوات صغيرة لا إعادة كتابة كاملة",
+          "قواعد بنية في تعليمات الوكيل الدائمة",
+        ],
+        objectivesEn: [
+          "Diagnose technical debt and prioritize it",
+          "Protective tests before touching structure",
+          "Small steps, never a full rewrite",
+          "Structure rules in permanent agent instructions",
+        ],
+        keyPointsAr: [
+          "لا خلط إعادة هيكلة مع ميزة جديدة",
+          "اختبارات خضراء قبل وبعد كل خطوة",
+          "سدد دين مسار تعديلاتك اليومية أولًا",
+          "سجل قرارات معمارية بسطرين",
+        ],
+        keyPointsEn: [
+          "Never mix refactoring with a new feature",
+          "Green tests before and after every step",
+          "Repay debt in your daily edit path first",
+          "Two-line architectural decision records",
+        ],
+        exerciseAr:
+          "شخّص دين مشروعك، اختر بندًا واحدًا في مسار تعديلاتك، وأعد هيكلته بخطوة صغيرة مختبرة على فرع.",
+        exerciseEn:
+          "Diagnose your project debt, pick one item in your edit path, and refactor it in one small tested step on a branch.",
+      },
+      {
+        slug: "multi-agent-context-memory",
+        levelAr: "احترافي",
+        levelEn: "Professional",
+        titleAr: "وكلاء متعددون وإدارة سياق وذاكرة مشروع",
+        titleEn: "Multiple agents, context management, and project memory",
+        summaryAr:
+          "أدوار مخطط ومنفذ ومراجع ومختبر بحدود ملفات، وذاكرة مشروع ثلاث ملفات، وحزمة سياق مركزة لكل مهمة.",
+        summaryEn:
+          "Planner, implementer, reviewer, and tester roles with file boundaries, three-file project memory, and a focused context package per task.",
+        objectivesAr: [
+          "تقسيم أدوار وحدود ملفات تمنع التصادم",
+          "ذاكرة مشروع: مواصفة وتعليمات وسجل قرارات",
+          "حزمة سياق مركزة وتلخيص انتقال",
+          "كلفة الوكيل الإضافي ومتى لا تحتاجه",
+        ],
+        objectivesEn: [
+          "Role division and file boundaries preventing collisions",
+          "Project memory: spec, instructions, decision log",
+          "Focused context package and handoff summary",
+          "Extra agent cost and when you do not need one",
+        ],
+        keyPointsAr: [
+          "ابدأ بمنفذ ومراجع فقط",
+          "لا وكيلين على الملفات نفسها معًا",
+          "أنت القائد والدمج بقرارك",
+          "ذاكرة تُحدّث بعد كل مهمة",
+        ],
+        keyPointsEn: [
+          "Start with implementer and reviewer only",
+          "Never two agents on the same files together",
+          "You lead; merging is your decision",
+          "Memory updated after every task",
+        ],
+        exerciseAr:
+          "جهّز ذاكرة مشروعك الثلاثية ونفّذ مهمة بمنفذ ومراجع من جلسة جديدة بحدود ملفات واضحة.",
+        exerciseEn:
+          "Prepare your three-file project memory and run a task with an implementer and a fresh-session reviewer with clear file boundaries.",
+      },
+      {
         slug: "automation-github",
+        levelAr: "احترافي",
+        levelEn: "Professional",
         titleAr: "الأتمتة وربط GitHub من جوالك",
         titleEn: "Automation and GitHub from your phone",
-        summaryAr: "اربط مشروعك بـGitHub وفعّل النشر التلقائي والمهام المجدولة.",
+        summaryAr:
+          "اربط مشروعك بـGitHub وفعّل النشر التلقائي والمهام المجدولة والمراقبة والتنبيهات.",
         summaryEn:
           "Connect your project to GitHub and enable automatic deployment and scheduled tasks.",
         objectivesAr: [
@@ -165,12 +613,14 @@ export const miniCourses: MiniCourse[] = [
           "ربط Muse بحساب GitHub",
           "النشر التلقائي عند كل تعديل",
           "مهام مجدولة تعمل وحدها",
+          "مراقبة وتنبيهات وسجلات وخطة رجوع",
         ],
         objectivesEn: [
           "What automation is and why it changes your work",
           "Connect Muse to GitHub",
           "Automatic deployment on every change",
           "Scheduled tasks that run themselves",
+          "Monitoring, alerts, logs, and a rollback plan",
         ],
         keyPointsAr: [
           "حدث يطلق سلسلة إجراءات",
@@ -188,6 +638,45 @@ export const miniCourses: MiniCourse[] = [
           "اربط مشروعك بـGitHub، فعّل النشر التلقائي، وجدول مهمة متكررة.",
         exerciseEn:
           "Connect your project to GitHub, enable auto-deploy, and schedule one recurring task.",
+      },
+      {
+        slug: "projects-portfolio-career",
+        levelAr: "احترافي",
+        levelEn: "Professional",
+        titleAr: "مشاريع Portfolio وتقييم ومهارات عمل",
+        titleEn: "Portfolio projects, assessment, and work skills",
+        summaryAr:
+          "سلّم ستة مشاريع من صفحة تعريفية إلى تطبيق إنتاجي، وتقييم بمعايير ودليل، ونطاق وتسليم وصيانة بمهارات عمل.",
+        summaryEn:
+          "A six-project ladder from profile page to production app, criteria-and-evidence assessment, and scope, delivery, and maintenance work skills.",
+        objectivesAr: [
+          "سلّم مشاريع: هبوط ومصادقة ولوحة ومتجر وSaaS وإنتاجي",
+          "إكمال كل مشروع بنشر وتوثيق ودراسة حالة",
+          "تقييم ذاتي بمعايير سبعة ودليل",
+          "نطاق ومراحل وتسليم موثق دون وعود مضمونة",
+        ],
+        objectivesEn: [
+          "Project ladder: landing, auth, dashboard, store, SaaS, production",
+          "Complete each project with deployment, documentation, case study",
+          "Self-assessment by seven criteria with evidence",
+          "Scope, milestones, documented delivery, no guaranteed promises",
+        ],
+        keyPointsAr: [
+          "مكتمل موثق يقنع أكثر من ناقص كثير",
+          "لا قفز طبقات قبل إتقان سابقتها",
+          "موثوقية مثبتة تبني سمعة",
+          "مسار تعمق واحد بعد البرنامج",
+        ],
+        keyPointsEn: [
+          "Completed and documented convinces more than many incomplete",
+          "No skipping layers before mastering the previous",
+          "Proven reliability builds reputation",
+          "One depth path after the program",
+        ],
+        exerciseAr:
+          "اختر مشروعك التالي من السلّم، اكتب مواصفته، وابنه حتى رابطه الحي ودراسة حالته وتقييمه بالمعايير السبعة.",
+        exerciseEn:
+          "Choose your next ladder project, write its spec, and build it to a live link, case study, and seven-criteria assessment.",
       },
     ],
   },
@@ -1195,7 +1684,7 @@ export const miniCourses: MiniCourse[] = [
 ];
 
 const lessonBodies: Record<string, Record<string, MiniLessonBody>> = {
-  "vibe-coding": vibeCodingBodies,
+  "vibe-coding": { ...vibeCodingBodies, ...vibeCodingExpansionBodies },
   antigravity: antigravityBodies,
   "ai-website": aiWebsiteBodies,
   "ai-income": aiIncomeBodies,

@@ -64,6 +64,11 @@ export default async function MiniLessonPage({ params }: MiniLessonPageProps) {
         <p className="mt-4 max-w-3xl text-lg leading-9 text-foreground-subtle">
           {ar ? lesson.summaryAr : lesson.summaryEn}
         </p>
+        {lesson.levelAr && (
+          <span className="mt-3 inline-block rounded-md bg-primary-soft px-2.5 py-1 text-xs font-bold text-primary">
+            {ar ? lesson.levelAr : lesson.levelEn}
+          </span>
+        )}
 
         {videoId ? (
           <LessonVideo
