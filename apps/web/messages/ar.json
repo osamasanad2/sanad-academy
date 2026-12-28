@@ -53,6 +53,7 @@
     "sqlCourseDescription": "أساسيات SQL (SQL Fundamentals): استعلامات (Queries) وربط (Joins) وتجميع (Aggregation) ونوافذ (Window Functions) وتصميم وفهارس (Indexes) ومعاملات (Transactions) وأمن حقن.",
     "databaseCourseDescription": "أساسيات قواعد البيانات (Database Fundamentals): نمذجة (Modeling) وتطبيع (Normalization) وفهارس (Indexes) ومعاملات (Transactions) وأمن وتوزيع وتشغيل.",
     "webSecurityCourseDescription": "أمن تطبيقات الويب: OWASP وحقن وXSS وCSRF ومصادقة وتفويض وCSP وSSRF واختبار أمني ومختبر آمن.",
+    "postgresqlCourseDescription": "PostgreSQL: أنواع وJSONB وبحث وفهارس وMVCC ومعاملات وRLS ونسخ PITR وتجاوز فشل وتقسيم ومراقبة إنتاج.",
     "cloudSecurityCourseDescription": "أمن الحوسبة السحابية: مسؤولية مشتركة وIAM وحواجز وشبكة وتشفير وأسرار وحاويات وDevSecOps وكشف واستجابة ومنطقة هبوط آمنة.",
     "socCourseDescription": "عمليات الأمن والاستجابة للحوادث (SOC): SIEM وكشف وفرز وتحقيق واحتواء وأدلة جنائية ومحاكاة ختامية.",
     "computerScienceCourseDescription": "مدخل إلى علوم الحاسوب: تمثيل بيانات ومنطق وخوارزميات ومعمارية وأنظمة تشغيل وشبكات ولغات ومترجمات وأمن وتاريخ حوسبة.",

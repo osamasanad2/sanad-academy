@@ -108,6 +108,9 @@ import { cloudSecurityUnit3Lessons } from "@/data/courses/cloud-security/unit-3-
 import { databaseUnit1Lessons } from "@/data/courses/database-fundamentals/unit-1-modeling-relational-theory";
 import { databaseUnit2Lessons } from "@/data/courses/database-fundamentals/unit-2-storage-query-transactions";
 import { databaseUnit3Lessons } from "@/data/courses/database-fundamentals/unit-3-distributed-nosql-operations-capstone";
+import { postgresqlUnit1Lessons } from "@/data/courses/postgresql/unit-1-foundations-modeling";
+import { postgresqlUnit2Lessons } from "@/data/courses/postgresql/unit-2-performance-concurrency";
+import { postgresqlUnit3Lessons } from "@/data/courses/postgresql/unit-3-operations-production";
 
 export type { Course, CourseLesson };
 
@@ -1363,6 +1366,47 @@ export const courseCatalog: Course[] = [
       ...databaseUnit1Lessons,
       ...databaseUnit2Lessons,
       ...databaseUnit3Lessons,
+    ],
+  },
+  {
+    slug: "postgresql",
+    code: "Postgres",
+    playgroundMode: "readonly",
+    languageLabel: "PostgreSQL / SQL",
+    titleAr:
+      "PostgreSQL: من أول قاعدة متجر (Store Database) إلى تشغيل إنتاجي متعدد المستأجرين (Multi-Tenant Production)",
+    titleEn:
+      "PostgreSQL: From Your First Store Database to Multi-Tenant Production Operations",
+    descriptionAr:
+      "مسار جامعي متخصص في PostgreSQL ضمن مجال قواعد البيانات بعد أساسيات SQL، على قاعدة متجر SaaS ترافقك طوال الكورس: معمارية عنقود وقاعدة ومخطط وpsql، أنواع وهوية وUUID ومال ووقت، DDL وقيود إقصاء وترحيلات توسع وانكماش، استعلامات DISTINCT ON وUPSERT وLATERAL، JSONB ومصفوفات ونطاقات، بحث نصي كامل وtrigram عربي وإنجليزي، طرق مادية وCTE ونوافذ تحليلات، ثم فهارس B-tree مركبة وجزئية ومغطية وأنواع GIN وGiST وBRIN، EXPLAIN ومخطط وإحصاءات، MVCC وVACUUM وانتفاخ وتجميد، معاملات وعزل وقفل وطابور SKIP LOCKED، PL/pgSQL ومشغلات تدقيق وLISTEN/NOTIFY، وصولًا إلى أدوار وRLS مستأجرين وpg_hba وTLS وSCRAM وحقن، نسخ PITR ونسخة جاهزة وتجاوز فشل، تقسيم وPgBouncer وتوسع، مراقبة وضبط وترقيات وامتدادات، ومشروع ختامي متجر SaaS إنتاجي بروبرك 100 نقطة، بمحاكاة تفاعلية لكل درس وبوابات وحدات 60% وشهادة.",
+    descriptionEn:
+      "A university-level specialized PostgreSQL track in the databases domain after SQL Fundamentals, on a SaaS store database accompanying you throughout: cluster/database/schema architecture and psql; types, identity, UUID, money, and time; DDL, exclusion constraints, and expand-contract migrations; DISTINCT ON, UPSERT, and LATERAL querying; JSONB, arrays, and ranges; Arabic and English full-text and trigram search; materialized views, CTEs, and window analytics; then composite, partial, and covering B-tree indexes and GIN, GiST, and BRIN types; EXPLAIN, planner, and statistics; MVCC, VACUUM, bloat, and freezing; transactions, isolation, locking, and SKIP LOCKED queues; PL/pgSQL, audit triggers, and LISTEN/NOTIFY; through roles, tenant RLS, pg_hba, TLS, SCRAM, and injection defense; PITR backup, standby, and failover; partitioning, PgBouncer, and scaling; monitoring, tuning, upgrades, and extensions; and a production SaaS store capstone with a 100-point rubric, an interactive simulation in every lesson, 60% unit gates, and a certificate.",
+    levelAr: "متوسط إلى متقدم",
+    levelEn: "Intermediate to advanced",
+    roadmapAr: [
+      "معمارية وpsql وأنواع وهوية وDDL وترحيلات آمنة",
+      "استعلامات مميزة وJSONB وبحث نصي وتحليلات نوافذ",
+      "فهارس B-tree وGIN وGiST وBRIN وEXPLAIN وإحصاءات",
+      "MVCC وVACUUM ومعاملات عزل وقفل وطابور مهام",
+      "PL/pgSQL ومشغلات تدقيق وإشعارات معاملات",
+      "أدوار وRLS مستأجرين وpg_hba وTLS وحقن SQL",
+      "نسخ PITR ونسخة جاهزة وتجاوز وتقسيم وتجميع اتصالات",
+      "مراقبة وضبط وترقيات ومشروع SaaS بروبرك 100 وشهادة",
+    ],
+    roadmapEn: [
+      "Architecture, psql, types, identity, DDL, safe migrations",
+      "Distinctive querying, JSONB, full-text search, window analytics",
+      "B-tree, GIN, GiST, BRIN indexes, EXPLAIN, and statistics",
+      "MVCC, VACUUM, transaction isolation, locking, job queues",
+      "PL/pgSQL, audit triggers, and transactional notifications",
+      "Roles, tenant RLS, pg_hba, TLS, and SQL injection defense",
+      "PITR backup, standby, failover, partitioning, connection pooling",
+      "Monitoring, tuning, upgrades, SaaS capstone rubric 100, certificate",
+    ],
+    lessons: [
+      ...postgresqlUnit1Lessons,
+      ...postgresqlUnit2Lessons,
+      ...postgresqlUnit3Lessons,
     ],
   },
 ];

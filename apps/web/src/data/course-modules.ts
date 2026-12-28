@@ -114,6 +114,9 @@ import { ccnpUnit4Lessons } from "@/data/courses/ccnp/unit-4-automation-operatio
 import { databaseUnit1Lessons } from "@/data/courses/database-fundamentals/unit-1-modeling-relational-theory";
 import { databaseUnit2Lessons } from "@/data/courses/database-fundamentals/unit-2-storage-query-transactions";
 import { databaseUnit3Lessons } from "@/data/courses/database-fundamentals/unit-3-distributed-nosql-operations-capstone";
+import { postgresqlUnit1Lessons } from "@/data/courses/postgresql/unit-1-foundations-modeling";
+import { postgresqlUnit2Lessons } from "@/data/courses/postgresql/unit-2-performance-concurrency";
+import { postgresqlUnit3Lessons } from "@/data/courses/postgresql/unit-3-operations-production";
 
 /** Minimum percentage required to pass any module exam or final course exam. */
 export const PASS_SCORE_THRESHOLD = 60;
@@ -1526,6 +1529,47 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Role security, least privilege, row-level security, bound parameters, encryption, and audit; distribution, replication, sharding, CAP, and quorum; query-driven NoSQL modeling with embedding and referencing; OLTP, OLAP, star schema, and ETL; high-availability operations, migrations, and monitoring; criteria-based database choice and design review; and a complete clinic database capstone with a 100-point rubric and certificate.",
       lessonSlugs: databaseUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  postgresql: [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "الأساس والنمذجة (Foundations & Modeling): معمارية وأنواع وقيود واستعلام وJSONB وبحث وتحليلات",
+      titleEn:
+        "Foundations & Modeling: Architecture, Types, Constraints, Querying, JSONB, Search & Analytics",
+      descriptionAr:
+        "معمارية عنقود وقاعدة ومخطط ودور وpsql وبناء قاعدة متجر، أنواع مال ووقت وهوية وUUID وأعمدة مولّدة ونطاقات، DDL وقيود إقصاء وسلوك حذف وترحيلات توسع وانكماش وفهارس متزامنة، استعلامات ILIKE وDISTINCT ON وRETURNING وUPSERT وLATERAL وتقاويم، JSONB ومصفوفات ونطاقات بقرارات معمارية، بحث نصي كامل موزون وtrigram عربي وإنجليزي، وطرق مادية وCTE ونوافذ وتجميع متعدد في مشروع تحليلات متسق الإجماليات.",
+      descriptionEn:
+        "Cluster, database, schema, and role architecture with psql and building a store database; money, time, identity, and UUID types with generated columns and domains; DDL, exclusion constraints, delete behavior, expand-contract migrations, and concurrent indexes; ILIKE, DISTINCT ON, RETURNING, UPSERT, LATERAL, and calendar querying; JSONB, arrays, and ranges with architectural decisions; weighted full-text and trigram Arabic and English search; and materialized views, CTEs, windows, and multi-level grouping in a consistent-totals analytics project.",
+      lessonSlugs: postgresqlUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "الأداء والتزامن والمنطق (Performance, Concurrency & Logic): فهارس وEXPLAIN وMVCC وقفل وPL/pgSQL ومشغلات",
+      titleEn:
+        "Performance, Concurrency & Logic: Indexes, EXPLAIN, MVCC, Locking, PL/pgSQL & Triggers",
+      descriptionAr:
+        "فهارس B-tree مركبة وجزئية وتعبيرية ومغطية وتدقيق ميتة، أنواع GIN وGiST وBRIN وHash بعملية استعلام، EXPLAIN ومخطط وإحصاءات وخطأ تقدير وربط، MVCC ونسخ ميتة وVACUUM وAutovacuum وانتفاخ وتجميد معرفات، معاملات وعزل ولقطات وSSI وقفل صف وطابور SKIP LOCKED وجمود وإعادة محاولة، دوال وإجراءات PL/pgSQL وتقلب وأمان DEFINER، ومشغلات تدقيق وقيد مؤجل وLISTEN/NOTIFY.",
+      descriptionEn:
+        "Composite, partial, expression, and covering B-tree indexes with dead-index auditing; GIN, GiST, BRIN, and Hash types by query operation; EXPLAIN, planner, statistics, estimation error, and joins; MVCC, dead versions, VACUUM, autovacuum, bloat, and ID freezing; transactions, isolation, snapshots, SSI, row locking, SKIP LOCKED queues, deadlocks, and retry; PL/pgSQL functions and procedures with volatility and DEFINER safety; and audit triggers, deferred constraints, and LISTEN/NOTIFY.",
+      lessonSlugs: postgresqlUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "التشغيل والأمن والإنتاج (Operations, Security & Production): RLS وTLS وPITR وتجاوز وتقسيم ومراقبة وختامي",
+      titleEn:
+        "Operations, Security & Production: RLS, TLS, PITR, Failover, Partitioning, Monitoring & Capstone",
+      descriptionAr:
+        "أدوار مالك وتطبيق وتقارير وصلاحيات وافتراضيات وRLS مستأجرين باختبار حسابين، pg_hba وTLS verify-full وSCRAM وأسرار ومعاملات مربوطة ضد حقن وتدقيق، نسخ منطقي وأساسية وWAL وPITR وتشفير خارج موقع وتمارين استعادة، نسخ متماثل فيزيائي ومنطقي وتأخر وفتحات وتجاوز فشل إجماع وعزل، تقسيم تصريحي وتقليم وPgBouncer وتوسع وتجزئة أخيرة، مراقبة pg_stat_statements وقفل وضبط ذاكرة وcheckpoint وترقيات وامتدادات، ومشروع ختامي متجر SaaS إنتاجي بروبرك 100 نقطة وشهادة.",
+      descriptionEn:
+        "Owner, app, and reporting roles with privileges, defaults, and tenant RLS with two-account testing; pg_hba, TLS verify-full, SCRAM, secrets, bound parameters against injection, and auditing; logical and base backup with WAL PITR, encrypted offsite, and restore drills; physical and logical replication with lag, slots, and consensus fenced failover; declarative partitioning and pruning, PgBouncer, scaling, and last-resort sharding; pg_stat_statements monitoring, locks, memory and checkpoint tuning, upgrades, and extensions; and a production SaaS store capstone with a 100-point rubric and certificate.",
+      lessonSlugs: postgresqlUnit3Lessons.map((l) => l.slug),
     },
   ],
 };

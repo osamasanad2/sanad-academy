@@ -18,6 +18,7 @@ import { socLessonInteractives } from "@/data/courses/soc-incident-response/inte
 import { ethicalSecurityLabsInteractives } from "@/data/lesson-interactives-ethical";
 import { langLessonInteractives } from "@/data/lesson-interactives-lang";
 import { databaseFundamentalsInteractives } from "@/data/courses/database-fundamentals/interactives";
+import { postgresqlLessonInteractives } from "@/data/courses/postgresql/interactives";
 
 /**
  * Interactive lesson visuals registry.
@@ -4470,6 +4471,7 @@ export function getLessonInteractive(
     ethicalSecurityLabsInteractives[key] ??
     langLessonInteractives[key] ??
     databaseFundamentalsInteractives[key] ??
+    postgresqlLessonInteractives[key] ??
     legacyLessonInteractives[key]
   );
 }

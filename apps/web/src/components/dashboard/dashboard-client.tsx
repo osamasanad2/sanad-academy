@@ -171,6 +171,9 @@ function DashboardStatsAndCertificates({
   const databaseProgress = useCourseProgress(
     courses[34]?.slug ?? "database-fundamentals",
   );
+  const postgresqlProgress = useCourseProgress(
+    courses[35]?.slug ?? "postgresql",
+  );
   const progressList = [
     htmlProgress,
     cssProgress,
@@ -207,6 +210,7 @@ function DashboardStatsAndCertificates({
     cloudSecurityProgress,
     ccnpProgress,
     databaseProgress,
+    postgresqlProgress,
   ];
 
   let completedLessons = 0;

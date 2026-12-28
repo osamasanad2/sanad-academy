@@ -486,9 +486,12 @@ export const courseCatalogMap: CourseDomain[] = [
       {
         slug: "postgresql",
         code: "Postgres",
-        titleAr: "PostgreSQL",
-        titleEn: "PostgreSQL",
-        status: "planned",
+        titleAr:
+          "PostgreSQL: من أول قاعدة متجر (Store Database) إلى تشغيل إنتاجي متعدد المستأجرين (Multi-Tenant Production)",
+        titleEn:
+          "PostgreSQL: from your first store database to multi-tenant production operations",
+        status: "available",
+        href: "/courses/postgresql",
       },
       {
         slug: "mongodb",
