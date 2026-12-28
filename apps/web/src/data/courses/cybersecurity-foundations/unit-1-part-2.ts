@@ -67,7 +67,7 @@ export const cybersecurityUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Password strength intuition: length beats complexity tricks\nimport math\nfor label, charset, length in [("8 chars mixed", 70, 8), ("16 chars lower", 26, 16), ("5-word passphrase", 7776, 5)]:\n    bits = length * math.log2(charset)\n    print(f"{label:18s} ~{bits:.0f} bits of entropy")',
+            '# حدس قوة كلمة مرور: طول يهزم حيل تعقيد\nimport math\nfor label, charset, length in [("8 chars mixed", 70, 8), ("16 chars lower", 26, 16), ("5-word passphrase", 7776, 5)]:\n    bits = length * math.log2(charset)\n    print(f"{label:18s} ~{bits:.0f} bits of entropy")',
           explanation: {
             ar: "الطول والعشوائية يهزمان حيل الرموز القصيرة.",
             en: "Length and randomness beat short symbol tricks.",
@@ -166,7 +166,7 @@ export const cybersecurityUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# MFA grading for your accounts audit\nmethods = {"sms":1, "totp app":2, "push+number":3, "passkey/hardware":4}\naccounts = {"email":"passkey/hardware", "bank":"totp app", "old forum":"sms"}\nfor acc, m in accounts.items():\n    print(acc, "->", m, "grade", methods[m], "upgrade!" if methods[m]<3 else "")',
+            '# تصنيف MFA لتدقيق حساباتك\nmethods = {"sms":1, "totp app":2, "push+number":3, "passkey/hardware":4}\naccounts = {"email":"passkey/hardware", "bank":"totp app", "old forum":"sms"}\nfor acc, m in accounts.items():\n    print(acc, "->", m, "grade", methods[m], "upgrade!" if methods[m]<3 else "")',
           explanation: {
             ar: "درّج حساباتك ورقِّ الأضعف للأهم أولًا.",
             en: "Grade your accounts and upgrade the weakest critical ones first.",
@@ -375,7 +375,7 @@ old forum -> sms grade 1 upgrade!`,
       },
     ],
     playgroundMode: "readonly",
-    code: '# Sanad Academy — Cybersecurity demo: MFA grades\ngrades = {"sms":1,"totp":2,"push+number":3,"passkey":4}\nfor m,g in grades.items(): print(m, g)',
+    code: '# أكاديمية سند — عرض أمن سيبراني: درجات MFA\ngrades = {"sms":1,"totp":2,"push+number":3,"passkey":4}\nfor m,g in grades.items(): print(m, g)',
     quiz: [
       {
         questionAr:
@@ -513,7 +513,7 @@ old forum -> sms grade 1 upgrade!`,
       {
         title: {
           ar: "بصمات الملفات وكلمات المرور: تجزئة صحيحة",
-          en: "File fingerprints and passwords: hashing done right",
+          en: "بصمة ملفs and passwords: hashing done right",
         },
         paragraphs: {
           ar: [
@@ -528,7 +528,7 @@ old forum -> sms grade 1 upgrade!`,
         code: {
           language: "python",
           snippet:
-            'import hashlib\n# File fingerprint\nprint(hashlib.sha256(b"hello sanad").hexdigest())\n# Same input, same fingerprint; one char changes everything\nprint(hashlib.sha256(b"hello sanad!").hexdigest())\n# NOTE: passwords need salt + slow KDF (Argon2/bcrypt via framework)',
+            'import hashlib\n# بصمة ملف\nprint(hashlib.sha256(b"hello sanad").hexdigest())\n# نفس مدخل، نفس بصمة؛ حرف واحد يغير كل شيء\nprint(hashlib.sha256(b"hello sanad!").hexdigest())\n# NOTE: passwords need salt + slow KDF (Argon2/bcrypt via framework)',
           explanation: {
             ar: "بصمة تتغير كليًا بتغير حرف واحد.",
             en: "A fingerprint changes entirely with one character.",
@@ -626,7 +626,7 @@ old forum -> sms grade 1 upgrade!`,
         code: {
           language: "bash",
           snippet:
-            "# Your own SSH public key fingerprint (safe to share the .pub)\nls ~/.ssh/*.pub 2>/dev/null && ssh-keygen -lf ~/.ssh/id_ed25519.pub 2>/dev/null\n# Private keys: permissions must be tight\nls -l ~/.ssh/ 2>/dev/null | head",
+            "# بصمة مفتاح SSH عام خاص بك (آمن مشاركة .pub)\nls ~/.ssh/*.pub 2>/dev/null && ssh-keygen -lf ~/.ssh/id_ed25519.pub 2>/dev/null\n# مفاتيح خاصة: أذونات يجب محكمة\nls -l ~/.ssh/ 2>/dev/null | head",
           explanation: {
             ar: "المفتاح العام يُشارك والخاص لا يغادر جهازك.",
             en: "Public key is shared; private never leaves your device.",
@@ -663,7 +663,7 @@ old forum -> sms grade 1 upgrade!`,
         code: {
           language: "bash",
           snippet:
-            "# Inspect a public site's certificate (read-only)\necho | openssl s_client -connect example.com:443 -servername example.com 2>/dev/null | grep -E 'subject=|issuer=|Verify return code'",
+            "# افحص شهادة موقع عام (قراءة فقط)\necho | openssl s_client -connect example.com:443 -servername example.com 2>/dev/null | grep -E 'subject=|issuer=|Verify return code'",
           explanation: {
             ar: "موضوع الشهادة ومصدرها ونتيجة التحقق في سطرين.",
             en: "Certificate subject, issuer, and verification result in two lines.",
@@ -836,7 +836,7 @@ old forum -> sms grade 1 upgrade!`,
       },
     ],
     playgroundMode: "readonly",
-    code: '# Sanad Academy — Cybersecurity demo: fingerprints\nimport hashlib\nfor s in ["sanad", "sanad!"]:\n    print(s, hashlib.sha256(s.encode()).hexdigest()[:16])',
+    code: '# أكاديمية سند — عرض أمن سيبراني: بصمات\nimport hashlib\nfor s in ["sanad", "sanad!"]:\n    print(s, hashlib.sha256(s.encode()).hexdigest()[:16])',
     quiz: [
       {
         questionAr:
@@ -989,7 +989,7 @@ old forum -> sms grade 1 upgrade!`,
         code: {
           language: "python",
           snippet:
-            '# Domain lookalike check sketch: compare carefully\nreal = "mybank.com"\nsuspects = ["mybank.com", "mybank-secure.com", "mybank.com.evil.net", "rn ybank.com".replace(" ","")]\nfor d in suspects:\n    print(d, "MATCH" if d == real else "DIFFERENT - verify via official app")',
+            '# رسم فحص شبيه مجال: قارن بحذر\nreal = "mybank.com"\nsuspects = ["mybank.com", "mybank-secure.com", "mybank.com.evil.net", "rn ybank.com".replace(" ","")]\nfor d in suspects:\n    print(d, "MATCH" if d == real else "DIFFERENT - verify via official app")',
           explanation: {
             ar: "النطاق يطابق حرفيًا أو لا يطابق؛ لا منطقة وسطى.",
             en: "A domain matches letter by letter or it does not; no middle ground.",
@@ -1128,7 +1128,7 @@ rnybank.com DIFFERENT - verify via official app`,
         code: {
           language: "python",
           snippet:
-            '# After a suspicious click: ordered response\nsteps = ["disconnect if malware suspected","change password from clean device",\n "revoke sessions","enable/verify MFA","report to security/bank immediately"]\nfor i,s in enumerate(steps,1): print(i,s)',
+            '# بعد نقرة مشبوهة: استجابة مرتبة\nsteps = ["disconnect if malware suspected","change password from clean device",\n "revoke sessions","enable/verify MFA","report to security/bank immediately"]\nfor i,s in enumerate(steps,1): print(i,s)',
           explanation: {
             ar: "سرعة الإبلاغ والاحتواء تصنع الفرق.",
             en: "Reporting and containment speed make the difference.",
@@ -1302,7 +1302,7 @@ rnybank.com DIFFERENT - verify via official app`,
       },
     ],
     playgroundMode: "readonly",
-    code: '# Sanad Academy — Cybersecurity demo: verify before acting\nrequest = "urgent transfer, keep secret"\nchecks = ["stop", "verify via known channel", "dual approval"]\nprint(request, "->", checks)',
+    code: '# أكاديمية سند — عرض أمن سيبراني: تحقق قبل تصرف\nrequest = "urgent transfer, keep secret"\nchecks = ["stop", "verify via known channel", "dual approval"]\nprint(request, "->", checks)',
     quiz: [
       {
         questionAr:

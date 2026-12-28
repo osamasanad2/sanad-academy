@@ -67,7 +67,7 @@ export const cybersecurityUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Your default gateway (router) address, read-only\nip route 2>/dev/null | grep default || route -n 2>/dev/null | head\n# DNS servers your machine uses\ncat /etc/resolv.conf 2>/dev/null | grep nameserver",
+            "# عنوان بوابتك افتراضية (موجه)، قراءة فقط\nip route 2>/dev/null | grep default || route -n 2>/dev/null | head\n# خوادم DNS تستخدمها آلتك\ncat /etc/resolv.conf 2>/dev/null | grep nameserver",
           explanation: {
             ar: "بوابتك وخادم DNS الحاليان بداية المراجعة.",
             en: "Your gateway and current DNS server start the audit.",
@@ -202,7 +202,7 @@ export const cybersecurityUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Which DNS answers you, and is a known test domain resolved?\nnslookup example.com 2>/dev/null | head -8 || dig +short example.com\n# Your public IP as sites see it (via a known service you choose)\n# curl -s https://ifconfig.me ; echo",
+            "# أي DNS يجيبك، وهل مجال اختبار معروف محلول؟\nnslookup example.com 2>/dev/null | head -8 || dig +short example.com\n# IP عام خاص بك كما تراه مواقع (عبر خدمة معروفة تختارها)\n# curl -s https://ifconfig.me ; echo",
           explanation: {
             ar: "اعرف من يجيب DNS لديك قبل الوثوق بفلترته.",
             en: "Know who answers your DNS before trusting its filtering.",
@@ -372,7 +372,7 @@ export const cybersecurityUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Sanad Academy — Cybersecurity demo: network zones\nzones = {"main":"work devices","guest/IoT":"isolated","servers":"restricted"}\nfor z,r in zones.items(): print(z,"->",r)',
+    code: '# أكاديمية سند — عرض أمن سيبراني: مناطق شبكة\nzones = {"main":"work devices","guest/IoT":"isolated","servers":"restricted"}\nfor z,r in zones.items(): print(z,"->",r)',
     quiz: [
       {
         questionAr:
@@ -525,7 +525,7 @@ export const cybersecurityUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            '# Read-only checks on your own Linux machine\n# Disk encryption hints (LUKS) and firewall status\nlsblk -f 2>/dev/null | head -10\nsudo ufw status 2>/dev/null || echo "check your OS firewall settings"\n# Pending updates count\napt list --upgradable 2>/dev/null | tail -n +2 | wc -l',
+            '# فحوص قراءة فقط على آلة Linux الخاصة بك\n# تلميحات تشفير قرص (LUKS) وحالة جدار ناري\nlsblk -f 2>/dev/null | head -10\nsudo ufw status 2>/dev/null || echo "check your OS firewall settings"\n# عدد تحديثات معلقة\napt list --upgradable 2>/dev/null | tail -n +2 | wc -l',
           explanation: {
             ar: "تشفير قرص وجدار وتحديثات معلقة في نظرة واحدة.",
             en: "Disk encryption, firewall, and pending updates at a glance.",
@@ -836,7 +836,7 @@ export const cybersecurityUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Sanad Academy — Cybersecurity demo: hardening trio\ntrio = ["auto-updates","standard account","disk encryption + fast lock"]\nfor t in trio: print("-", t)',
+    code: '# أكاديمية سند — عرض أمن سيبراني: ثلاثي تقوية\ntrio = ["auto-updates","standard account","disk encryption + fast lock"]\nfor t in trio: print("-", t)',
     quiz: [
       {
         questionAr:
@@ -990,7 +990,7 @@ export const cybersecurityUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Server-side ownership check pattern (defensive)\ndef get_invoice(current_user, invoice):\n    if invoice.owner_id != current_user.id and not current_user.is_admin:\n        raise PermissionError("403: not your invoice")\n    return invoice\n# Hiding the link in UI is NOT access control',
+            '# نمط فحص ملكية جانب خادم (دفاعي)\ndef get_invoice(current_user, invoice):\n    if invoice.owner_id != current_user.id and not current_user.is_admin:\n        raise PermissionError("403: not your invoice")\n    return invoice\n# Hiding the link in UI is NOT access control',
           explanation: {
             ar: "فحص ملكية في الخادم لا إخفاء رابط في الواجهة.",
             en: "Server-side ownership check, not hiding links in UI.",
@@ -1083,7 +1083,7 @@ export const cybersecurityUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Parameterized query pattern (safe) vs string building (unsafe)\n# SAFE: placeholders separate data from query structure\ncursor.execute("SELECT * FROM users WHERE email = ?", (email,))\n# UNSAFE pattern to avoid in code review:\n# cursor.execute(f"SELECT * FROM users WHERE email = \'{email}\'")',
+            '# نمط استعلام مُعامَل (آمن) مقابل بناء سلسلة (غير آمن)\n# آمن: عناصر نائبة تفصل بيانات عن هيكل استعلام\ncursor.execute("SELECT * FROM users WHERE email = ?", (email,))\n# نمط غير آمن لتجنبه في مراجعة كود:\n# cursor.execute(f"SELECT * FROM users WHERE email = \'{email}\'")',
           explanation: {
             ar: "معلمات تفصل البيانات عن بنية الاستعلام.",
             en: "Parameters separate data from query structure.",
@@ -1198,7 +1198,7 @@ export const cybersecurityUnit2Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "python",
-          code: '# Test matrix sketch for your own app\ntests = [("owner reads own invoice", 200), ("other user reads invoice", 403),\n         ("anonymous reads invoice", 401), ("admin reads invoice", 200)]\nfor name, expected in tests: print(name, "expect", expected)',
+          code: '# رسم مصفوفة اختبار لتطبيقك الخاص\ntests = [("owner reads own invoice", 200), ("other user reads invoice", 403),\n         ("anonymous reads invoice", 401), ("admin reads invoice", 200)]\nfor name, expected in tests: print(name, "expect", expected)',
           explanation: {
             ar: "مصفوفة اختبار تفويض قبل الإنتاج.",
             en: "Authorization test matrix before production.",
@@ -1287,7 +1287,7 @@ export const cybersecurityUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Sanad Academy — Cybersecurity demo: server checks ownership\ndef can_access(user, resource):\n    return resource.owner_id == user.id or user.is_admin",
+    code: "# أكاديمية سند — عرض أمن سيبراني: خادم يفحص ملكية\ndef can_access(user, resource):\n    return resource.owner_id == user.id or user.is_admin",
     quiz: [
       {
         questionAr:
