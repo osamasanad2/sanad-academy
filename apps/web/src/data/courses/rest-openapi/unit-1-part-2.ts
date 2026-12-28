@@ -82,9 +82,9 @@ export const restOpenapiUnit1Part2Lessons: CourseLesson[] = [
             ar: "مورد عارٍ بحقول متسقة التسمية وقيم دقيقة التمثيل: مال بوحدات صغرى، زمن بمنطقة صريحة، معرّف سلسلة، و`null` مقصود لحقل اختياري.",
             en: "A bare resource with consistently named fields and precisely represented values: money in minor units, time with explicit zone, string identifier, and deliberate `null` for an optional field.",
           },
-          expectedOutput: `# Single item: bare resource, metadata in status + headers.
-# Lists: one documented structure with items + pagination.
-# Errors: separate unified problem body (next lesson).`,
+          expectedOutput: `# عنصر واحد: مورد عارٍ، بيانات وصفية في حالة + ترويسات.
+# قوائم: هيكل موثق واحد بعناصر + تقسيم صفحات.
+# أخطاء: جسم مشكلة موحد منفصل (درس تالٍ).`,
         },
         callout: {
           kind: "tip",
@@ -115,7 +115,7 @@ export const restOpenapiUnit1Part2Lessons: CourseLesson[] = [
         },
         code: {
           language: "javascript",
-          snippet: `// Precise value representation: money, time, ids, units.
+          snippet: `// تمثيل قيمة دقيق: مال، زمن، معرّفات، وحدات.
 function money(amountMinor, currency) {
   if (!Number.isInteger(amountMinor)) {
     throw new Error("money must be integer minor units");
@@ -128,7 +128,7 @@ function formatMoney(m) {
   return major + " " + m.currency;
 }
 
-// Floating point money is a bug factory:
+// مال نقطة عائمة مصنع أخطاء:
 console.log("float trap:", 0.1 + 0.2);
 console.log("minor units:", 10 + 20, "piasters, exact");
 
@@ -143,7 +143,7 @@ console.log(JSON.stringify(course, null, 2));
 console.log("display:", formatMoney(course.price));
 console.log("duration hours:", course.duration_seconds / 3600);
 
-// Strict input check: reject zone-less timestamps.
+// فحص مدخل صارم: ارفض طوابع زمنية بلا منطقة.
 function isValidTimestamp(s) {
   return /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(Z|[+-]\\d{2}:\\d{2})$/
     .test(s);
@@ -200,8 +200,8 @@ false`,
         },
         code: {
           language: "javascript",
-          snippet: `// PATCH semantics: absence preserves, null clears, value sets.
-// DTO allowlist: internal model fields never leak by default.
+          snippet: `// دلالات PATCH: غياب يحفظ، null يمسح، قيمة تعيّن.
+// قائمة سماح DTO: حقول نموذج داخلي أبدًا تتسرب افتراضيًا.
 const internalCourse = {
   slug: "django-basics",
   title: "Django Basics",
@@ -228,9 +228,9 @@ function toCourseDTO(model, expand) {
 function applyPatch(model, patch) {
   for (const key of ["title", "subtitle", "level"]) {
     if (Object.prototype.hasOwnProperty.call(patch, key)) {
-      model[key] = patch[key]; // null clears, value sets
+      model[key] = patch[key]; // null يمسح، قيمة تعيّن
     }
-    // absent key: preserved untouched
+    // مفتاح غائب: محفوظ بلا لمس
   }
   return model;
 }
@@ -581,8 +581,8 @@ console.log(checkContract(after));`,
     ],
     playgroundMode: "readonly",
     code: `// rest-request-response-design-demo.js
-// DTO allowlist, PATCH null semantics, precise value checks.
-// Framework-agnostic: plain Node.js, no dependencies.
+// قائمة سماح DTO ودلالات PATCH null وفحوص قيمة دقيقة.
+// لا يعتمد إطارًا: Node.js عادي، بلا اعتماديات.
 
 const internalCourse = {
   course_id: 4821,
@@ -857,7 +857,7 @@ Content-Language: en`,
         },
         code: {
           language: "javascript",
-          snippet: `// Building RFC 9457 problem bodies with validation extensions.
+          snippet: `// بناء أجسام مشكلة RFC 9457 بامتدادات تحقق.
 const CATALOG = {
   validation_failed: {
     type: "https://sanad-academy.example/problems/validation-failed",
@@ -971,7 +971,7 @@ console.log(full.body.status, full.body.code, full.body.title);`,
         },
         code: {
           language: "javascript",
-          snippet: `// Error catalog: stable codes, bilingual titles, client actions.
+          snippet: `// كتالوج أخطاء: أكواد مستقرة، عناوين ثنائية لغة، إجراءات عميل.
 const ERROR_CATALOG = {
   validation_failed: {
     status: 422, action: "fix_input",
@@ -1005,7 +1005,7 @@ for (const code of Object.keys(ERROR_CATALOG)) {
   console.log(code, e.status, e.action, "|", e.title.ar);
 }
 
-// Client logic keys on code, never on translated prose:
+// منطق عميل يفتح على كود، أبدًا على نثر مترجم:
 console.log(clientAction({ code: "course_full",
   detail: "الدورة ممتلئة المقاعد حاليًا." }));
 console.log(clientAction({ code: "unknown_future_code",
@@ -1356,8 +1356,8 @@ console.log(handleProblem({
     ],
     playgroundMode: "readonly",
     code: `// rest-error-model-problem-details-demo.js
-// RFC 9457 problem bodies from a bilingual error catalog.
-// Framework-agnostic: plain Node.js, no dependencies.
+// أجسام مشكلة RFC 9457 من كتالوج أخطاء ثنائي لغة.
+// لا يعتمد إطارًا: Node.js عادي، بلا اعتماديات.
 
 const CATALOG = {
   validation_failed: {
@@ -1593,20 +1593,20 @@ console.log("no internals leaked:",
         },
         code: {
           language: "http",
-          snippet: `# Three version placements for the same resource:
+          snippet: `# ثلاثة مواضع نسخة لنفس مورد:
 
-# 1) Path versioning: clearest in links, logs, caches
+# 1) نسخ مسار: أوضح في روابط وسجلات وذواكر
 GET /api/v1/courses/django-basics HTTP/1.1
 
-# 2) Header versioning: clean paths, hidden in links
+# 2) نسخ ترويسة: مسارات نظيفة، مخفي في روابط
 GET /api/courses/django-basics HTTP/1.1
 Api-Version: 2026-01-01
 
-# 3) Media-type versioning: negotiation-native, client-heavy
+# 3) نسخ نوع وسائط: أصلي تفاوض، ثقيل عميل
 GET /api/courses/django-basics HTTP/1.1
 Accept: application/vnd.sanad.v2+json
 
-# Deprecation signals on the old version:
+# إشارات إهمال على نسخة قديمة:
 HTTP/1.1 200 OK
 Deprecation: true
 Sunset: Sat, 01 Jan 2028 00:00:00 GMT
@@ -1615,8 +1615,8 @@ Link: <https://sanad-academy.example/docs/migrate-v2>; rel=deprecation`,
             ar: "ثلاثة مواضع إصدار بمقايضات وضوح وتخزين وكلفة عميل، وإشارات إهمال قياسية في ردود القديم تقود الانتقال بدل القطع المفاجئ.",
             en: "Three version placements with clarity, caching, and client-cost trade-offs, and standard deprecation signals in old-version responses guiding migration instead of a sudden cut.",
           },
-          expectedOutput: `# Choose once, document early, start at explicit v1.
-# New version = migration guide + deprecation window + monitoring.`,
+          expectedOutput: `# اختر مرة، وثّق مبكرًا، ابدأ بـv1 صريحة.
+# نسخة جديدة = دليل ترحيل + نافذة إهمال + مراقبة.`,
         },
         callout: {
           kind: "warning",
@@ -1647,7 +1647,7 @@ Link: <https://sanad-academy.example/docs/migrate-v2>; rel=deprecation`,
         },
         code: {
           language: "javascript",
-          snippet: `// Cursor pagination over a live, growing list.
+          snippet: `// تقسيم مؤشر عبر قائمة حية نامية.
 function encodeCursor(item) {
   const raw = JSON.stringify({ created: item.created, id: item.id });
   return Buffer.from(raw, "utf8").toString("base64url");
@@ -1684,7 +1684,7 @@ let courses = [
 ];
 const first = cursorPage(courses, null, 2);
 console.log("page1:", first.items.map((c) => c.id));
-// A new course publishes at the front between requests:
+// كورس جديد ينشر في مقدمة بين طلبات:
 courses = [{ id: 0, created: 5 }, ...courses];
 const second = cursorPage(courses, first.next_cursor, 2);
 console.log("page2 after insert:", second.items.map((c) => c.id));
@@ -1728,7 +1728,7 @@ page3: [ 5 ] next: null`,
         },
         code: {
           language: "javascript",
-          snippet: `// Constrained filtering/sorting with allowlists and strict errors.
+          snippet: `// ترشيح/فرز مقيد بقوائم سماح وأخطاء صارمة.
 const FILTERS = {
   level: ["beginner", "intermediate", "advanced"],
   is_published: ["true", "false"],
@@ -1761,7 +1761,7 @@ function parseListQuery(params) {
     errors.push({ field: "limit", code: "invalid_limit" });
     limit = 20;
   }
-  limit = Math.min(limit, 100); // server-enforced cap
+  limit = Math.min(limit, 100); // سقف يفرضه خادم
   const fields = params.fields
     ? params.fields.split(",") : null;
   return { filters, sort, limit, fields, errors };
@@ -1964,12 +1964,12 @@ console.log(parseListQuery(
         solution: {
           language: "http",
           code: `# Classification:
-# - delete old field          -> BREAKING
-# - price float -> minor units -> BREAKING (type + meaning)
-# - add response fields       -> safe (tolerant clients)
-# - add new endpoint          -> safe
-# Decision: ship /api/v2 with both breaking changes together;
-# add safe changes to v1 immediately as well.
+# - حذف حقل قديم -> كاسر
+# - سعر عائم -> وحدات صغرى -> كاسر (نوع + معنى)
+# - إضافة حقول استجابة -> آمن (عملاء متسامحون)
+# - إضافة نقطة نهاية جديدة -> آمن
+# قرار: اشحن /api/v2 بكلا تغييرين كاسرين معًا؛
+# أضف تغييرات آمنة لـv1 فورًا أيضًا.
 
 GET /api/v1/courses/django-basics HTTP/1.1
 
@@ -1978,9 +1978,9 @@ Deprecation: true
 Sunset: Sat, 01 Jan 2028 00:00:00 GMT
 Link: <https://sanad-academy.example/docs/migrate-v2>; rel="deprecation"
 
-# Plan: announce 6 months ahead, migration guide per break,
-# per-client v1 usage dashboard, outreach to top laggards,
-# contract tests guarding v1 from v2 leakage until sunset.`,
+# خطة: أعلن قبل 6 أشهر، دليل ترحيل لكل كسر،
+# لوحة استخدام v1 لكل عميل، تواصل مع أكبر متأخرين،
+# اختبارات عقد تحرس v1 من تسرب v2 حتى غروب.`,
           explanation: {
             ar: "الكاسر يجمع في إصدار جديد واحد بخطة انتقال وإهمال معلنة، والآمن يصل فورًا للإصدار القائم، فلا يدفع العملاء ثمن تغييرين منفصلين.",
             en: "Breaking changes gather into one new version with announced migration and deprecation plan, safe ones ship immediately to the current version, so clients never pay for two separate breaks.",
@@ -2133,8 +2133,8 @@ console.log(listCourses(courses, { cursor: "not-a-cursor!!" }));`,
     ],
     playgroundMode: "readonly",
     code: `// rest-versioning-pagination-filtering-demo.js
-// Cursor pagination, constrained filtering, breaking-change check.
-// Framework-agnostic: plain Node.js, no dependencies.
+// تقسيم مؤشر وترشيح مقيد وفحص تغيير كاسر.
+// لا يعتمد إطارًا: Node.js عادي، بلا اعتماديات.
 
 function encodeCursor(item) {
   return Buffer.from(
