@@ -111,6 +111,9 @@ import { ccnpUnit1Lessons } from "@/data/courses/ccnp/unit-1-enterprise-switchin
 import { ccnpUnit2Lessons } from "@/data/courses/ccnp/unit-2-advanced-routing";
 import { ccnpUnit3Lessons } from "@/data/courses/ccnp/unit-3-wan-security-qos";
 import { ccnpUnit4Lessons } from "@/data/courses/ccnp/unit-4-automation-operations-capstone";
+import { databaseUnit1Lessons } from "@/data/courses/database-fundamentals/unit-1-modeling-relational-theory";
+import { databaseUnit2Lessons } from "@/data/courses/database-fundamentals/unit-2-storage-query-transactions";
+import { databaseUnit3Lessons } from "@/data/courses/database-fundamentals/unit-3-distributed-nosql-operations-capstone";
 
 /** Minimum percentage required to pass any module exam or final course exam. */
 export const PASS_SCORE_THRESHOLD = 60;
@@ -1482,6 +1485,47 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "VXLAN and EVPN virtualization with leaf-spine data centers; REST, NETCONF, and RESTCONF APIs with YANG models and streaming telemetry; Python, Netmiko, NAPALM, and Ansible idempotent automation; Git configuration management, source of truth, drift detection, and tested restore; troubleshooting methodology and multi-layer fault labs; performance, capacity, bottlenecks, and growth planning; high availability with no single point of failure and RTO/RPO objectives; and a complete enterprise-network capstone with a 100-point rubric and certificate. Packet Tracer simulation in every lesson and a 60% unit gate.",
       lessonSlugs: ccnpUnit4Lessons.map((l) => l.slug),
+    },
+  ],
+  "database-fundamentals": [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "النمذجة والنظرية العلائقية (Modeling & Relational Theory): نظام إدارة ونماذج وER وجبر وتبعيات وتطبيع",
+      titleEn:
+        "Modeling & Relational Theory: DBMS, Models, ER, Algebra, Dependencies & Normalization",
+      descriptionAr:
+        "لماذا قواعد البيانات ومعمارية المستويات الثلاثة، خريطة نماذج البيانات، نمذجة كيانات وعلاقات بكاردينالية ومشاركة، تحويل ER لجداول بمفاتيح وجداول ربط، جبر علائقي وقسمة، تبعيات وظيفية وإغلاق ومفاتيح مرشحة، وتطبيع من 1NF إلى BCNF بتفكيك بلا فقدان.",
+      descriptionEn:
+        "Why databases and three-level architecture, the data-model map, entity-relationship modeling with cardinality and participation, ER-to-table mapping with keys and junction tables, relational algebra and division, functional dependencies, closure and candidate keys, and normalization from 1NF to BCNF with lossless decomposition.",
+      lessonSlugs: databaseUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "التخزين والاستعلام والمعاملات (Storage, Query & Transactions): صفحات وفهارس وتحسين وACID وتزامن واسترجاع وسلامة",
+      titleEn:
+        "Storage, Query & Transactions: Pages, Indexes, Optimization, ACID, Concurrency, Recovery & Integrity",
+      descriptionAr:
+        "صفحات وسجلات وذاكرة مؤقتة، فهارس B+ وتجزئة ومركبة وجزئية ومغطية، معالجة استعلام وخطط وإحصائيات وخوارزميات ربط، معاملات ACID وقابلية تسلسل، أقفال وجمود ومستويات عزل وMVCC، استرجاع بسجل كتابة مسبقة ونقاط حفظ ونسخ مجرب، وسلامة بقيود وعروض ومحفزات.",
+      descriptionEn:
+        "Pages, records, and buffer pool; B+, hash, composite, partial, and covering indexes; query processing, plans, statistics, and join algorithms; ACID transactions and serializability; locking, deadlock, isolation levels, and MVCC; write-ahead-log recovery, checkpoints, and tested backup; and integrity with constraints, views, and triggers.",
+      lessonSlugs: databaseUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "التوزيع وNoSQL والتشغيل والختامي (Distributed, NoSQL, Operations & Capstone): أمن وCAP ومستودعات وتوافر واختيار وعيادة",
+      titleEn:
+        "Distributed, NoSQL, Operations & Capstone: Security, CAP, Warehousing, Availability, Choice & Clinic",
+      descriptionAr:
+        "أمن أدوار وأقل امتياز وأمن صفوف ومعاملات مربوطة وتشفير وتدقيق، توزيع ونسخ وتجزئة وCAP ونصاب، نمذجة NoSQL بحسب الاستعلام وتضمين وإشارة، OLTP وOLAP ومخطط نجمي وETL، تشغيل بتوافر عالٍ وترحيلات ومراقبة، اختيار قاعدة بمعايير ومراجعة تصميم، ومشروع ختامي قاعدة عيادة متكاملة بروبرك 100 نقطة وشهادة.",
+      descriptionEn:
+        "Role security, least privilege, row-level security, bound parameters, encryption, and audit; distribution, replication, sharding, CAP, and quorum; query-driven NoSQL modeling with embedding and referencing; OLTP, OLAP, star schema, and ETL; high-availability operations, migrations, and monitoring; criteria-based database choice and design review; and a complete clinic database capstone with a 100-point rubric and certificate.",
+      lessonSlugs: databaseUnit3Lessons.map((l) => l.slug),
     },
   ],
 };

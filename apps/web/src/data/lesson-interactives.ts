@@ -17,6 +17,7 @@ import { cloudSecurityInteractives } from "@/data/lesson-interactives-cloud-secu
 import { socLessonInteractives } from "@/data/courses/soc-incident-response/interactives";
 import { ethicalSecurityLabsInteractives } from "@/data/lesson-interactives-ethical";
 import { langLessonInteractives } from "@/data/lesson-interactives-lang";
+import { databaseFundamentalsInteractives } from "@/data/courses/database-fundamentals/interactives";
 
 /**
  * Interactive lesson visuals registry.
@@ -4450,6 +4451,7 @@ export const lessonInteractives: Record<string, LessonInteractive> = {
   "ccna/python-network-automation": ccnaPythonNetworkAutomation,
   "ccna/capstone-exam-readiness": ccnaCapstoneExamReadiness,
   "ccnp/ccnp-enterprise-architecture": ccnpCampus,
+  ...databaseFundamentalsInteractives,
 };
 
 export function getLessonInteractive(
@@ -4467,6 +4469,7 @@ export function getLessonInteractive(
     socLessonInteractives[key] ??
     ethicalSecurityLabsInteractives[key] ??
     langLessonInteractives[key] ??
+    databaseFundamentalsInteractives[key] ??
     legacyLessonInteractives[key]
   );
 }
