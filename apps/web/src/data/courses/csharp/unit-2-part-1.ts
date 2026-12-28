@@ -11,7 +11,7 @@ export const csharpUnit2Part1Lessons: CourseLesson[] = [
       "الوحدة الثانية تبدأ من سؤال تصميم يومي: كيف نمثّل كائنًا في `C# 12/13` على `.NET 8/9` بحيث يكون صحيحًا منذ لحظة إنشائه، ولا يتحول إلى كيس خصائص قابلة للعبث؟ ندرس الأصناف (`Classes`) والخصائص (`Properties`) بأدواتها الحديثة: `init` للتعيين وقت الإنشاء فقط، و`required` لإجبار المستدعي على تقديم قيم أساسية، ثم `record` للبيانات ذات المساواة بالقيمة والنسخ غير المدمّر بتعبير `with`، و`struct` و`readonly struct` للقيم الصغيرة بلا تخصيص على الكومة، والمنشئات الأساسية (`Primary Constructors`) التي تختصر التعريف دون إخفاء الالتزامات. الهدف ليس حفظ الصياغة، بل قرار مهني: متى تختار كل أداة، وما ثمنها في المساواة والنسخ والأداء وقابلية الصيانة.",
     summaryEn:
       "Unit two starts from a daily design question: how do we model an object in C# 12/13 on .NET 8/9 so it is valid from the moment of creation and never degrades into a bag of mutable properties? We study classes and properties with their modern tools: init for assignment only at creation time, required to force callers to supply essential values, then records for data with value equality and non-destructive copying via with-expressions, structs and readonly structs for small values without heap allocation, and primary constructors that shorten declarations without hiding obligations. The goal is not memorizing syntax but a professional decision: when to choose each tool, and what it costs in equality, copying, performance, and maintainability.",
-    duration: "70 دقيقة",
+    duration: "120 دقيقة",
     source:
       "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/record",
     prerequisitesAr: [
@@ -673,7 +673,7 @@ console.log("Money ->", chooseKind(false, true, true));`,
       "تعدد الأشكال (`Polymorphism`) هو أن تتعامل مع عائلة أنواع بعقد واحد وتترك كل نوع ينفذ سلوكه، وهو قلب التصميم كائني التوجه في `C#`. ندرس الوراثة (`Inheritance`) من صنف قاعدة، والواجهات (`Interfaces`) كعقود قدرات قابلة للتركيب، وطرق الواجهة الافتراضية (`Default Interface Methods`) منذ `C# 8`، وكلمات `abstract` و`virtual` و`override` و`sealed` التي تحدد بدقة ما يمكن تجاوزه وما لا يمكن، ثم القرار الأهم عمليًا: التركيب (`Composition`) مقابل الوراثة، ولماذا «فضّل التركيب» قاعدة مهنية لا شعار. كل ذلك بأمثلة دفع وإشعارات واقعية، وأخطاء شائعة مثل `new` المخفية وإخفاء الأعضاء وكسر مبدأ الاستبدال (`Liskov Substitution`).",
     summaryEn:
       "Polymorphism means treating a family of types through one contract while each type implements its own behavior, the heart of object-oriented design in C#. We study inheritance from a base class, interfaces as composable capability contracts, default interface methods since C# 8, and the keywords abstract, virtual, override, and sealed that precisely define what may be overridden and what may not, then the most practical decision: composition versus inheritance, and why 'prefer composition' is a professional rule, not a slogan. All with realistic payment and notification examples, and common mistakes such as hiding members with new and breaking the Liskov substitution principle.",
-    duration: "70 دقيقة",
+    duration: "120 دقيقة",
     source:
       "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/object-oriented/inheritance",
     prerequisitesAr: [
@@ -1338,7 +1338,7 @@ console.log("OrderService/Gateway ->", choose("has-a"));`,
       "ثلاث أدوات تجعل شيفرة `C#` قابلة لإعادة الاستخدام دون فقدان أمان الأنواع: الأنواع العامة (`Generics`) التي تكتب خوارزمية أو حاوية مرة واحدة لكل الأنواع مع قيود (`Constraints`) تعلن ما تحتاجه من النوع، والمفوَّضات (`Delegates`) التي تعامل الدوال كقيم تُمرر وتُركّب — بصيغها الجاهزة `Func` و`Action` وتعبيرات لامبدا (`Lambda`) — والأحداث (`Events`) التي تنشر إشعارات لمشتركين دون كشف قائمة الاشتراك أو السماح بإطلاق الحدث من الخارج. ندرس أيضًا التباين (`Variance`) بلمحة، والتقاط المتغيرات في اللامبدا ومفاجآته، وتسرب الذاكرة عبر اشتراكات أحداث لا تُلغى، وهي أخطاء إنتاج حقيقية لا تمارين نظرية.",
     summaryEn:
       "Three tools make C# code reusable without losing type safety: generics, writing an algorithm or container once for all types with constraints declaring what you need from the type; delegates, treating functions as values that are passed and composed—via ready-made Func and Action and lambda expressions; and events, publishing notifications to subscribers without exposing the subscription list or letting outsiders raise the event. We also cover variance briefly, variable capture in lambdas and its surprises, and memory leaks through event subscriptions never removed—real production bugs, not theoretical exercises.",
-    duration: "75 دقيقة",
+    duration: "115 دقيقة",
     source:
       "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/generics",
     prerequisitesAr: [
@@ -2010,7 +2010,7 @@ console.log("handlers after unsubscribe:", inventory.handlers.length);`,
       "`LINQ` يحوّل الاستعلام عن البيانات إلى شيفرة مقروءة مأمونة الأنواع: تصفية وتحويل وترتيب وتجميع وربط بسلسلة طرق أو صياغة استعلام تشبه `SQL`. لكن سهولته تخفي ثلاث حقائق حاسمة: التنفيذ المؤجل (`Deferred Execution`) يعني أن الاستعلام وصف لا نتيجة حتى تعدّده، والفرق بين `IEnumerable` الذي ينفذ في الذاكرة و`IQueryable` الذي يترجم تعبيرك إلى `SQL` عند مزود مثل `EF Core`، وأخطاء أداء صامتة مثل التعداد المتكرر واستعلام `N+1` الذي يحوّل صفحة واحدة إلى مئات الاستعلامات. نتقن `Where` و`Select` و`GroupBy` و`Join` و`OrderBy`، ونقرأ الاستعلام كخطة تنفيذ لا كسحر، ونقيس قبل أن نحسّن.",
     summaryEn:
       "LINQ turns querying data into readable type-safe code: filtering, transforming, ordering, grouping, and joining via method chains or SQL-like query syntax. But its ease hides three decisive truths: deferred execution means a query is a description, not a result, until enumerated; the difference between IEnumerable executing in memory and IQueryable translating your expression to SQL at a provider such as EF Core; and silent performance pitfalls like repeated enumeration and the N+1 query turning one page into hundreds of queries. We master Where, Select, GroupBy, Join, and OrderBy, reading a query as an execution plan, not magic, and measuring before optimizing.",
-    duration: "80 دقيقة",
+    duration: "115 دقيقة",
     source: "https://learn.microsoft.com/en-us/dotnet/csharp/linq/",
     prerequisitesAr: [
       "الدرس السابق: `Func` ولامبدا والالتقاط، لأن كل عملية `LINQ` تأخذ لامبدا تقريبًا.",
