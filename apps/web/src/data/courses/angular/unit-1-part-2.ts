@@ -545,7 +545,7 @@ export class CatalogState {
   }
 
   setCategory(value: string): void {
-    this.category.set(value); // Automatically resets page() to 1
+    this.category.set(value); // يعيد تعيين page() لـ1 تلقائيًا
   }
 }`,
           explanation: {
