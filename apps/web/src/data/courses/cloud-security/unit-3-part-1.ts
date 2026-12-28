@@ -66,7 +66,7 @@ export const cloudSecurityUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Posture findings summary by exposure (conceptual query)\ncat <<'EOF'\nCritical exposed to internet:        3  <- fix today\nHigh with path to confidential data: 7  <- fix this week\nMedium isolated sandbox:           412  <- batch + guardrail\nAccounts missing audit log:          0  <- guardrail works\nEOF",
+            "# ملخص نتائج وضع بتعرض (استعلام مفاهيمي)\ncat <<'EOF'\nCritical exposed to internet:        3  <- fix today\nHigh with path to confidential data: 7  <- fix this week\nMedium isolated sandbox:           412  <- batch + guardrail\nAccounts missing audit log:          0  <- guardrail works\nEOF",
           explanation: {
             ar: "ملخص وضعية مرتب بتعرض ومسار لا بعدد خام.",
             en: "Posture summary ordered by exposure and path, not raw count.",
@@ -163,7 +163,7 @@ export const cloudSecurityUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Rank findings by attack-path context, not severity alone\nfindings = [\n    ("public bucket, marketing images", 5, 1, 1),\n    ("exposed server + broad role + confidential data", 4, 5, 5),\n    ("unpatched sandbox VM", 4, 1, 1),\n]\nfor name, sev, exposure, data in sorted(\n        findings, key=lambda f: -(f[1] * f[2] * f[3])):\n    print(f"{sev*exposure*data:3d}  {name}")',
+            '# رتّب نتائج بسياق مسار هجوم، لا خطورة وحدها\nfindings = [\n    ("public bucket, marketing images", 5, 1, 1),\n    ("exposed server + broad role + confidential data", 4, 5, 5),\n    ("unpatched sandbox VM", 4, 1, 1),\n]\nfor name, sev, exposure, data in sorted(\n        findings, key=lambda f: -(f[1] * f[2] * f[3])):\n    print(f"{sev*exposure*data:3d}  {name}")',
           explanation: {
             ar: "خطورة مضروبة بتعرض وحساسية بيانات ترتب إصلاحًا حقيقيًا.",
             en: "Severity multiplied by exposure and data sensitivity orders real repair.",
@@ -201,7 +201,7 @@ export const cloudSecurityUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Remediation loop: finding -> source fix -> guardrail\ncat <<'EOF'\nFinding: public bucket (3rd time this quarter)\nSource: IaC module default allowed public ACL\nFix: module defaults private + scanner rule + org guardrail\nVerify: posture rescan clean, recurrence alert armed\nEOF",
+            "# حلقة معالجة: نتيجة -> إصلاح مصدر -> حاجز\ncat <<'EOF'\nFinding: public bucket (3rd time this quarter)\nSource: IaC module default allowed public ACL\nFix: module defaults private + scanner rule + org guardrail\nVerify: posture rescan clean, recurrence alert armed\nEOF",
           explanation: {
             ar: "نتيجة متكررة تعالج مصدرًا وحاجزًا لا موردًا واحدًا.",
             en: "A recurring finding is treated at source and guardrail, not one resource.",
@@ -374,7 +374,7 @@ export const cloudSecurityUnit3Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Rank findings by attack-path context, not severity alone\nfindings = [\n    ("public bucket, marketing images", 5, 1, 1),\n    ("exposed server + broad role + confidential data", 4, 5, 5),\n    ("unpatched sandbox VM", 4, 1, 1),\n]\nfor name, sev, exposure, data in sorted(\n        findings, key=lambda f: -(f[1] * f[2] * f[3])):\n    print(f"{sev*exposure*data:3d}  {name}")',
+    code: '# رتّب نتائج بسياق مسار هجوم، لا خطورة وحدها\nfindings = [\n    ("public bucket, marketing images", 5, 1, 1),\n    ("exposed server + broad role + confidential data", 4, 5, 5),\n    ("unpatched sandbox VM", 4, 1, 1),\n]\nfor name, sev, exposure, data in sorted(\n        findings, key=lambda f: -(f[1] * f[2] * f[3])):\n    print(f"{sev*exposure*data:3d}  {name}")',
     quiz: [
       {
         questionAr:
@@ -530,7 +530,7 @@ export const cloudSecurityUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Check managed detection coverage in YOUR org (AWS example)\naws guardduty list-detectors\naws organizations list-accounts --query 'Accounts[].Id' --output text\n# Every account + region should have an active detector",
+            "# افحص تغطية كشف مدار في منظمتك (مثال AWS)\naws guardduty list-detectors\naws organizations list-accounts --query 'Accounts[].Id' --output text\n# Every account + region should have an active detector",
           explanation: {
             ar: "تغطية كشف مُدار لكل حساب ومنطقة بلا بقع عمياء.",
             en: "Managed detection coverage for every account and region, no blind spots.",
@@ -627,7 +627,7 @@ export const cloudSecurityUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Correlate signals by identity within one hour\nsignals = [\n    ("sara", "foreign_login", 0),\n    ("sara", "create_access_key", 12),\n    ("sara", "bulk_confidential_read", 35),\n    ("omar", "normal_deploy", 20),\n]\nfrom collections import defaultdict\nby_id = defaultdict(list)\nfor who, what, minute in signals:\n    by_id[who].append(what)\nfor who, events in by_id.items():\n    print(who, events, "INCIDENT" if len(events) >= 3 else "watch")',
+            '# اربط إشارات بهوية خلال ساعة واحدة\nsignals = [\n    ("sara", "foreign_login", 0),\n    ("sara", "create_access_key", 12),\n    ("sara", "bulk_confidential_read", 35),\n    ("omar", "normal_deploy", 20),\n]\nfrom collections import defaultdict\nby_id = defaultdict(list)\nfor who, what, minute in signals:\n    by_id[who].append(what)\nfor who, events in by_id.items():\n    print(who, events, "INCIDENT" if len(events) >= 3 else "watch")',
           explanation: {
             ar: "ربط إشارات بهوية وزمن يحوّل همسات لقصة حادث.",
             en: "Correlating signals by identity and time turns whispers into an incident story.",
@@ -665,7 +665,7 @@ export const cloudSecurityUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Detection quality metrics for a month\nmetrics = {\n    "alerts_total": 48,\n    "alerts_true": 39,\n    "median_detect_minutes": 6,\n    "median_contain_minutes": 42,\n}\nprecision = metrics["alerts_true"] / metrics["alerts_total"]\nprint(f"precision {precision:.0%}",\n      "detect", metrics["median_detect_minutes"], "min",\n      "contain", metrics["median_contain_minutes"], "min")',
+            '# مقاييس جودة كشف لشهر\nmetrics = {\n    "alerts_total": 48,\n    "alerts_true": 39,\n    "median_detect_minutes": 6,\n    "median_contain_minutes": 42,\n}\nprecision = metrics["alerts_true"] / metrics["alerts_total"]\nprint(f"precision {precision:.0%}",\n      "detect", metrics["median_detect_minutes"], "min",\n      "contain", metrics["median_contain_minutes"], "min")',
           explanation: {
             ar: "دقة وزمن كشف واحتواء مقاييس جودة لا عدد تنبيهات.",
             en: "Precision and detection/containment time are quality metrics, not alert counts.",
@@ -838,7 +838,7 @@ export const cloudSecurityUnit3Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Correlate signals by identity within one hour\nsignals = [\n    ("sara", "foreign_login", 0),\n    ("sara", "create_access_key", 12),\n    ("sara", "bulk_confidential_read", 35),\n    ("omar", "normal_deploy", 20),\n]\nfrom collections import defaultdict\nby_id = defaultdict(list)\nfor who, what, minute in signals:\n    by_id[who].append(what)\nfor who, events in by_id.items():\n    print(who, events, "INCIDENT" if len(events) >= 3 else "watch")',
+    code: '# اربط إشارات بهوية خلال ساعة واحدة\nsignals = [\n    ("sara", "foreign_login", 0),\n    ("sara", "create_access_key", 12),\n    ("sara", "bulk_confidential_read", 35),\n    ("omar", "normal_deploy", 20),\n]\nfrom collections import defaultdict\nby_id = defaultdict(list)\nfor who, what, minute in signals:\n    by_id[who].append(what)\nfor who, events in by_id.items():\n    print(who, events, "INCIDENT" if len(events) >= 3 else "watch")',
     quiz: [
       {
         questionAr:
@@ -993,7 +993,7 @@ export const cloudSecurityUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Identity containment first hour (conceptual checklist)\ncat <<'EOF'\n1. Disable compromised identity + keys + sessions\n2. Freeze sensitive changes (guardrail / SCP deny)\n3. Preserve audit logs + snapshot suspicious resources\n4. Declare incident team: lead, comms, legal, owners\n5. Timeline: first entry -> escalation -> data touched\nEOF",
+            "# احتواء هوية ساعة أولى (قائمة مفاهيمية)\ncat <<'EOF'\n1. Disable compromised identity + keys + sessions\n2. Freeze sensitive changes (guardrail / SCP deny)\n3. Preserve audit logs + snapshot suspicious resources\n4. Declare incident team: lead, comms, legal, owners\n5. Timeline: first entry -> escalation -> data touched\nEOF",
           explanation: {
             ar: "احتواء هوية وحفظ أدلة قبل حذف أي مورد.",
             en: "Identity containment and evidence preservation before deleting any resource.",
@@ -1090,7 +1090,7 @@ export const cloudSecurityUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Playbook selector by incident type\nplaybooks = {\n    "identity_compromise": ["disable identity", "preserve logs",\n                            "scope data touched", "rotate secrets"],\n    "public_storage": ["close public access", "list exposed objects",\n                       "check external access logs", "notify"],\n    "ransomware": ["isolate", "preserve evidence",\n                   "restore locked backups clean", "legal decision"],\n}\nfor kind, steps in playbooks.items():\n    print(kind, "->", " > ".join(steps))',
+            '# منتقي دليل بنوع حادث\nplaybooks = {\n    "identity_compromise": ["disable identity", "preserve logs",\n                            "scope data touched", "rotate secrets"],\n    "public_storage": ["close public access", "list exposed objects",\n                       "check external access logs", "notify"],\n    "ransomware": ["isolate", "preserve evidence",\n                   "restore locked backups clean", "legal decision"],\n}\nfor kind, steps in playbooks.items():\n    print(kind, "->", " > ".join(steps))',
           explanation: {
             ar: "بلاي بوك لكل سيناريو بخطوات احتواء وحفظ واستعادة.",
             en: "A playbook per scenario with containment, preservation, and recovery steps.",
@@ -1128,7 +1128,7 @@ export const cloudSecurityUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Post-incident closure checklist\ncat <<'EOF'\nRoot cause fixed + guardrail added + detection rule live\nSecrets rotated, resources replaced clean, monitoring heightened\nCustomer/regulator communication with facts + next update\nLessons: owners, dates, closure metrics reviewed monthly\nEOF",
+            "# قائمة إغلاق بعد حادث\ncat <<'EOF'\nRoot cause fixed + guardrail added + detection rule live\nSecrets rotated, resources replaced clean, monitoring heightened\nCustomer/regulator communication with facts + next update\nLessons: owners, dates, closure metrics reviewed monthly\nEOF",
           explanation: {
             ar: "إغلاق حادث بضوابط مقاسة لا بتقرير دروس منسي.",
             en: "Incident closure with measured controls, not a forgotten lessons report.",
@@ -1301,7 +1301,7 @@ export const cloudSecurityUnit3Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Playbook selector by incident type\nplaybooks = {\n    "identity_compromise": ["disable identity", "preserve logs",\n                            "scope data touched", "rotate secrets"],\n    "public_storage": ["close public access", "list exposed objects",\n                       "check external access logs", "notify"],\n    "ransomware": ["isolate", "preserve evidence",\n                   "restore locked backups clean", "legal decision"],\n}\nfor kind, steps in playbooks.items():\n    print(kind, "->", " > ".join(steps))',
+    code: '# منتقي دليل بنوع حادث\nplaybooks = {\n    "identity_compromise": ["disable identity", "preserve logs",\n                            "scope data touched", "rotate secrets"],\n    "public_storage": ["close public access", "list exposed objects",\n                       "check external access logs", "notify"],\n    "ransomware": ["isolate", "preserve evidence",\n                   "restore locked backups clean", "legal decision"],\n}\nfor kind, steps in playbooks.items():\n    print(kind, "->", " > ".join(steps))',
     quiz: [
       {
         questionAr: "أول إجراء عند اختراق هوية مسؤول وقراءة بيانات سرية؟",
@@ -1457,7 +1457,7 @@ export const cloudSecurityUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# One control mapped to several frameworks\ncontrols = {\n    "central_audit_log": ["CIS logging", "NIST AU", "ISO A.8.15",\n                          "SOC2 CC7"],\n    "mfa_admins": ["CIS IAM", "NIST IA", "ISO A.5.17", "SOC2 CC6"],\n    "encryption_at_rest": ["CIS data", "NIST SC", "ISO A.8.24",\n                           "SOC2 CC6"],\n}\nfor control, frameworks in controls.items():\n    print(control, "serves", len(frameworks), "frameworks")',
+            '# ضابط واحد معيّن لأطر متعددة\ncontrols = {\n    "central_audit_log": ["CIS logging", "NIST AU", "ISO A.8.15",\n                          "SOC2 CC7"],\n    "mfa_admins": ["CIS IAM", "NIST IA", "ISO A.5.17", "SOC2 CC6"],\n    "encryption_at_rest": ["CIS data", "NIST SC", "ISO A.8.24",\n                           "SOC2 CC6"],\n}\nfor control, frameworks in controls.items():\n    print(control, "serves", len(frameworks), "frameworks")',
           explanation: {
             ar: "خريطة ضوابط تمنع ازدواج جهد امتثال.",
             en: "A control map preventing duplicated compliance effort.",
@@ -1554,7 +1554,7 @@ export const cloudSecurityUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Residency guardrail sketch: approved regions only\ncat <<'EOF'\nPolicy: deny resource creation outside eu-west-1, me-central-1\nScope: databases, storage, backups, logs, test copies\nEvidence: CSPM region findings = 0, reviewed monthly\nExceptions: documented, owner, expiry, data classification\nEOF",
+            "# رسم حاجز إقامة: مناطق معتمدة فقط\ncat <<'EOF'\nPolicy: deny resource creation outside eu-west-1, me-central-1\nScope: databases, storage, backups, logs, test copies\nEvidence: CSPM region findings = 0, reviewed monthly\nExceptions: documented, owner, expiry, data classification\nEOF",
           explanation: {
             ar: "حاجز مناطق يشمل نسخًا وسجلات واختبارًا لا قاعدة فقط.",
             en: "A region guardrail covering copies, logs, and test—not only the database.",
@@ -1591,7 +1591,7 @@ export const cloudSecurityUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Exception register with expiry discipline\nexceptions = [\n    ("legacy TLS client", "platform", "2027-01-31", True),\n    ("public marketing bucket", "marketing", "2026-12-01", False),\n]\nfor name, owner, expiry, renewed in exceptions:\n    status = "active" if renewed else "EXPIRED: close or escalate"\n    print(name, owner, expiry, status)',
+            '# سجل استثناء بانضباط انتهاء\nexceptions = [\n    ("legacy TLS client", "platform", "2027-01-31", True),\n    ("public marketing bucket", "marketing", "2026-12-01", False),\n]\nfor name, owner, expiry, renewed in exceptions:\n    status = "active" if renewed else "EXPIRED: close or escalate"\n    print(name, owner, expiry, status)',
           explanation: {
             ar: "استثناء بمالك وانتهاء وتجديد موثق أو إغلاق.",
             en: "An exception with owner, expiry, and documented renewal or closure.",
@@ -1762,7 +1762,7 @@ export const cloudSecurityUnit3Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Residency guardrail sketch: approved regions only\ncat <<'EOF'\nPolicy: deny resource creation outside eu-west-1, me-central-1\nScope: databases, storage, backups, logs, test copies\nEvidence: CSPM region findings = 0, reviewed monthly\nExceptions: documented, owner, expiry, data classification\nEOF",
+    code: "# رسم حاجز إقامة: مناطق معتمدة فقط\ncat <<'EOF'\nPolicy: deny resource creation outside eu-west-1, me-central-1\nScope: databases, storage, backups, logs, test copies\nEvidence: CSPM region findings = 0, reviewed monthly\nExceptions: documented, owner, expiry, data classification\nEOF",
     quiz: [
       {
         questionAr:

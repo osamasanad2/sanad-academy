@@ -69,7 +69,7 @@ export const cloudSecurityUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Audit your OWN account basics (AWS example, read-only)\naws sts get-caller-identity          # who am I, in which account?\naws iam get-account-summary          # root MFA? users? keys?\naws s3api list-buckets --query 'Buckets[].Name'",
+            "# دقّق أساسيات حسابك الخاص (مثال AWS، قراءة فقط)\naws sts get-caller-identity          # من أنا، في أي حساب؟\naws iam get-account-summary          # MFA جذر؟ مستخدمون؟ مفاتيح؟\naws s3api list-buckets --query 'Buckets[].Name'",
           explanation: {
             ar: "جرد الهوية والموارد في حسابك أنت بداية أي تدقيق.",
             en: "Inventorying identity and resources in your own account starts any audit.",
@@ -167,7 +167,7 @@ export const cloudSecurityUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Landing-zone readiness checklist for a new account\nchecks = {\n    "root_mfa_enabled": True,\n    "audit_log_centralized": True,\n    "prod_dev_separated": False,\n    "public_storage_blocked": True,\n    "billing_alerts_on": False,\n}\nfor name, ok in checks.items():\n    print(f"{\'OK \' if ok else \'GAP\'} {name}")',
+            '# قائمة جاهزية منطقة هبوط لحساب جديد\nchecks = {\n    "root_mfa_enabled": True,\n    "audit_log_centralized": True,\n    "prod_dev_separated": False,\n    "public_storage_blocked": True,\n    "billing_alerts_on": False,\n}\nfor name, ok in checks.items():\n    print(f"{\'OK \' if ok else \'GAP\'} {name}")',
           explanation: {
             ar: "قائمة تحقق بسيطة تكشف فجوات منطقة الهبوط قبل الإطلاق.",
             en: "A simple checklist exposes landing-zone gaps before launch.",
@@ -204,7 +204,7 @@ export const cloudSecurityUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Rank cloud threats by likelihood x impact for your account\nthreats = [\n    ("leaked access key", 4, 5),\n    ("public storage bucket", 4, 4),\n    ("forgotten test server", 3, 3),\n    ("provider data-center breach", 1, 5),\n]\nfor name, l, i in sorted(threats, key=lambda t: -(t[1] * t[2])):\n    print(f"{name:32s} risk={l*i}")',
+            '# رتّب تهديدات سحابة باحتمال x أثر لحسابك\nthreats = [\n    ("leaked access key", 4, 5),\n    ("public storage bucket", 4, 4),\n    ("forgotten test server", 3, 3),\n    ("provider data-center breach", 1, 5),\n]\nfor name, l, i in sorted(threats, key=lambda t: -(t[1] * t[2])):\n    print(f"{name:32s} risk={l*i}")',
           explanation: {
             ar: "ترتيب المخاطر يوجّه الجهد إلى الهوية والإعدادات أولًا.",
             en: "Risk ranking directs effort to identity and configuration first.",
@@ -377,7 +377,7 @@ export const cloudSecurityUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Landing-zone readiness checklist for a new account\nchecks = {\n    "root_mfa_enabled": True,\n    "audit_log_centralized": True,\n    "prod_dev_separated": False,\n    "public_storage_blocked": True,\n    "billing_alerts_on": False,\n}\nfor name, ok in checks.items():\n    print(f"{\'OK \' if ok else \'GAP\'} {name}")',
+    code: '# قائمة جاهزية منطقة هبوط لحساب جديد\nchecks = {\n    "root_mfa_enabled": True,\n    "audit_log_centralized": True,\n    "prod_dev_separated": False,\n    "public_storage_blocked": True,\n    "billing_alerts_on": False,\n}\nfor name, ok in checks.items():\n    print(f"{\'OK \' if ok else \'GAP\'} {name}")',
     quiz: [
       {
         questionAr:
@@ -634,7 +634,7 @@ export const cloudSecurityUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Check your OWN human access posture (AWS IAM Identity Center era)\naws sts get-caller-identity   # expect an assumed-role ARN, not a user\naws iam list-users            # ideally: almost nobody, no console users\naws iam list-access-keys --user-name legacy-deploy  # hunt old keys",
+            "# افحص وضع وصولك البشري الخاص (عصر AWS IAM Identity Center)\naws sts get-caller-identity   # توقع ARN دور مفترض، لا مستخدم\naws iam list-users            # مثاليًا: لا أحد تقريبًا، بلا مستخدمي وحدة تحكم\naws iam list-access-keys --user-name legacy-deploy  # hunt old keys",
           explanation: {
             ar: "هوية بجلسة مؤقتة ومستخدمون قلائل: علامة نضج.",
             en: "Session-based identity and almost no users: a sign of maturity.",
@@ -672,7 +672,7 @@ export const cloudSecurityUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Find stale access keys in an inventory export of your account\nkeys = [\n    ("deploy-bot", 12), ("legacy-ci", 240), ("backup-script", 95),\n]\nfor name, idle_days in keys:\n    action = "DISABLE+DELETE" if idle_days > 90 else "keep+monitor"\n    print(f"{name:15s} idle={idle_days:3d}d  {action}")',
+            '# ابحث مفاتيح وصول قديمة في تصدير جرد حسابك\nkeys = [\n    ("deploy-bot", 12), ("legacy-ci", 240), ("backup-script", 95),\n]\nfor name, idle_days in keys:\n    action = "DISABLE+DELETE" if idle_days > 90 else "keep+monitor"\n    print(f"{name:15s} idle={idle_days:3d}d  {action}")',
           explanation: {
             ar: "مفاتيح خاملة أكثر من 90 يومًا خطر بلا فائدة.",
             en: "Keys idle over 90 days are risk without benefit.",
@@ -845,7 +845,7 @@ export const cloudSecurityUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Check your OWN human access posture (AWS IAM Identity Center era)\naws sts get-caller-identity   # expect an assumed-role ARN, not a user\naws iam list-users            # ideally: almost nobody, no console users\naws iam list-access-keys --user-name legacy-deploy  # hunt old keys",
+    code: "# افحص وضع وصولك البشري الخاص (عصر AWS IAM Identity Center)\naws sts get-caller-identity   # توقع ARN دور مفترض، لا مستخدم\naws iam list-users            # مثاليًا: لا أحد تقريبًا، بلا مستخدمي وحدة تحكم\naws iam list-access-keys --user-name legacy-deploy  # hunt old keys",
     quiz: [
       {
         questionAr:
@@ -1004,7 +1004,7 @@ export const cloudSecurityUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Sketch an organization tree (conceptual, any cloud)\ncat <<'EOF'\nOrganization\n|-- Security OU        (log-archive, security-tooling)\n|-- Infrastructure OU  (network, identity)\n|-- Workloads OU\n|   |-- prod-app       (strict guardrails)\n|   `-- dev-app        (looser, no prod data)\n`-- Sandbox OU         (spend cap, auto-shutdown)\nEOF",
+            "# ارسم شجرة منظمة (مفاهيمي، أي سحابة)\ncat <<'EOF'\nOrganization\n|-- Security OU        (log-archive, security-tooling)\n|-- Infrastructure OU  (network, identity)\n|-- Workloads OU\n|   |-- prod-app       (strict guardrails)\n|   `-- dev-app        (looser, no prod data)\n`-- Sandbox OU         (spend cap, auto-shutdown)\nEOF",
           explanation: {
             ar: "شجرة منظمة تعزل الأمن والسجلات عن أعباء العمل.",
             en: "An organization tree isolating security and logs from workloads.",
@@ -1134,7 +1134,7 @@ export const cloudSecurityUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Tagging compliance across an inventory export\nresources = [\n    ("vm-prod-1", {"owner": "platform", "env": "prod"}),\n    ("bucket-test", {}),\n    ("db-dev", {"owner": "data", "env": "dev"}),\n]\nfor name, tags in resources:\n    missing = {"owner", "env"} - tags.keys()\n    print(name, "MISSING", missing if missing else "ok")',
+            '# امتثال وسم عبر تصدير جرد\nresources = [\n    ("vm-prod-1", {"owner": "platform", "env": "prod"}),\n    ("bucket-test", {}),\n    ("db-dev", {"owner": "data", "env": "dev"}),\n]\nfor name, tags in resources:\n    missing = {"owner", "env"} - tags.keys()\n    print(name, "MISSING", missing if missing else "ok")',
           explanation: {
             ar: "مورد بلا مالك وبيئة مرشح للنسيان والتسريب.",
             en: "A resource without owner and environment is a candidate for forgetting and leaking.",
@@ -1465,7 +1465,7 @@ export const cloudSecurityUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Audit YOUR security groups for world-open sensitive ports (AWS)\naws ec2 describe-security-groups \\\n  --query \"SecurityGroups[].IpPermissions[?IpRanges[?CidrIp=='0.0.0.0/0']]\" \\\n  --output table\n# Any 22/3389/3306/5432 open to 0.0.0.0/0 is a finding, fix it today",
+            "# دقّق مجموعات أمانك لمنافذ حساسة مفتوحة عالميًا (AWS)\naws ec2 describe-security-groups \\\n  --query \"SecurityGroups[].IpPermissions[?IpRanges[?CidrIp=='0.0.0.0/0']]\" \\\n  --output table\n# Any 22/3389/3306/5432 open to 0.0.0.0/0 is a finding, fix it today",
           explanation: {
             ar: "فحص قراءة فقط يكشف منافذ حساسة مفتوحة للعالم في حسابك.",
             en: "A read-only check exposing world-open sensitive ports in your account.",
@@ -1554,7 +1554,7 @@ export const cloudSecurityUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Egress allowlist check for outbound destinations\nallowed = {"updates.example.com", "api.payments.example"}\nrequests = ["updates.example.com", "evil-exfil.example.net",\n            "api.payments.example"]\nfor host in requests:\n    print(host, "ALLOW" if host in allowed else "BLOCK+ALERT")',
+            '# فحص قائمة سماح خروج لوجهات صادرة\nallowed = {"updates.example.com", "api.payments.example"}\nrequests = ["updates.example.com", "evil-exfil.example.net",\n            "api.payments.example"]\nfor host in requests:\n    print(host, "ALLOW" if host in allowed else "BLOCK+ALERT")',
           explanation: {
             ar: "قائمة سماح خروج تحوّل التسريب الصامت إلى تنبيه صاخب.",
             en: "An egress allowlist turns silent exfiltration into a loud alert.",
@@ -1591,7 +1591,7 @@ export const cloudSecurityUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Verify TLS on YOUR site: protocol, expiry, headers\ncurl -sI https://your-own-site.example/ | grep -iE 'strict-transport|content-security'\nopenssl s_client -connect your-own-site.example:443 -servername your-own-site.example </dev/null 2>/dev/null | grep -E 'Protocol|Verify return code'",
+            "# تحقق TLS على موقعك: بروتوكول وانتهاء وترويسات\ncurl -sI https://your-own-site.example/ | grep -iE 'strict-transport|content-security'\nopenssl s_client -connect your-own-site.example:443 -servername your-own-site.example </dev/null 2>/dev/null | grep -E 'Protocol|Verify return code'",
           explanation: {
             ar: "تحقق خارجي سريع من تشفير وترويسات موقعك أنت.",
             en: "A quick external check of your own site's encryption and headers.",
@@ -1765,7 +1765,7 @@ export const cloudSecurityUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Egress allowlist check for outbound destinations\nallowed = {"updates.example.com", "api.payments.example"}\nrequests = ["updates.example.com", "evil-exfil.example.net",\n            "api.payments.example"]\nfor host in requests:\n    print(host, "ALLOW" if host in allowed else "BLOCK+ALERT")',
+    code: '# فحص قائمة سماح خروج لوجهات صادرة\nallowed = {"updates.example.com", "api.payments.example"}\nrequests = ["updates.example.com", "evil-exfil.example.net",\n            "api.payments.example"]\nfor host in requests:\n    print(host, "ALLOW" if host in allowed else "BLOCK+ALERT")',
     quiz: [
       {
         questionAr:

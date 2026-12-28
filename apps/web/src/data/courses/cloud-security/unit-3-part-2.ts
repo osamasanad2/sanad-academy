@@ -65,7 +65,7 @@ export const cloudSecurityUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Zero-trust access decision by identity/device/context\ndef decide(user, device_managed, mfa, target_sensitive, hour):\n    if not mfa:\n        return "DENY: MFA required"\n    if target_sensitive and not device_managed:\n        return "DENY: managed device required"\n    if target_sensitive and not (6 <= hour <= 22):\n        return "STEP-UP: unusual hour, extra verification"\n    return "ALLOW: least-privilege session, logged"\n\nprint(decide("sara", False, True, True, 2))\nprint(decide("sara", True, True, True, 10))',
+            '# قرار وصول صفر ثقة بهوية/جهاز/سياق\ndef decide(user, device_managed, mfa, target_sensitive, hour):\n    if not mfa:\n        return "DENY: MFA required"\n    if target_sensitive and not device_managed:\n        return "DENY: managed device required"\n    if target_sensitive and not (6 <= hour <= 22):\n        return "STEP-UP: unusual hour, extra verification"\n    return "ALLOW: least-privilege session, logged"\n\nprint(decide("sara", False, True, True, 2))\nprint(decide("sara", True, True, True, 10))',
           explanation: {
             ar: "قرار وصول بسياق لا بموقع شبكة وحده.",
             en: "Access decision by context, not network location alone.",
@@ -163,7 +163,7 @@ export const cloudSecurityUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Access model comparison sketch\ncat <<'EOF'\nBroad VPN: device -> whole internal network visible\nZTNA: identity+device+context -> one app, logged session\nSensitive app: managed device + MFA + business hours\nLegacy exception: documented, narrow, expiring\nEOF",
+            "# رسم مقارنة نموذج وصول\ncat <<'EOF'\nBroad VPN: device -> whole internal network visible\nZTNA: identity+device+context -> one app, logged session\nSensitive app: managed device + MFA + business hours\nLegacy exception: documented, narrow, expiring\nEOF",
           explanation: {
             ar: "وصول تطبيق محدد يلغي رؤية شبكة داخلية واسعة.",
             en: "Per-application access eliminates wide internal-network visibility.",
@@ -201,7 +201,7 @@ export const cloudSecurityUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Shadow SaaS discovery triage\napps = [\n    ("file-share-unknown", "confidential", False),\n    ("approved-drive", "confidential", True),\n    ("chat-free-tier", "internal", False),\n]\nfor name, data, approved in apps:\n    action = "keep" if approved else (\n        "migrate+block" if data == "confidential"\n        else "review+alternative")\n    print(name, data, "->", action)',
+            '# فرز اكتشاف SaaS ظل\napps = [\n    ("file-share-unknown", "confidential", False),\n    ("approved-drive", "confidential", True),\n    ("chat-free-tier", "internal", False),\n]\nfor name, data, approved in apps:\n    action = "keep" if approved else (\n        "migrate+block" if data == "confidential"\n        else "review+alternative")\n    print(name, data, "->", action)',
           explanation: {
             ar: "فرز SaaS ظل بحساسية بيانات وبديل معتمد.",
             en: "Shadow SaaS triage by data sensitivity and approved alternative.",
@@ -374,7 +374,7 @@ export const cloudSecurityUnit3Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Access model comparison sketch\ncat <<'EOF'\nBroad VPN: device -> whole internal network visible\nZTNA: identity+device+context -> one app, logged session\nSensitive app: managed device + MFA + business hours\nLegacy exception: documented, narrow, expiring\nEOF",
+    code: "# رسم مقارنة نموذج وصول\ncat <<'EOF'\nBroad VPN: device -> whole internal network visible\nZTNA: identity+device+context -> one app, logged session\nSensitive app: managed device + MFA + business hours\nLegacy exception: documented, narrow, expiring\nEOF",
     quiz: [
       {
         questionAr:
@@ -532,7 +532,7 @@ export const cloudSecurityUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Architecture review diagram checklist\ncat <<'EOF'\nIdentities: human, service, partner, break-glass\nData stores: classification, residency, encryption, backups\nCrossings: protocol, identity, data, validation, log\nBoundaries: internet, account, VPC, partner, SaaS\nHidden paths: management, backup, analytics, test copies\nEOF",
+            "# قائمة مخطط مراجعة معمارية\ncat <<'EOF'\nIdentities: human, service, partner, break-glass\nData stores: classification, residency, encryption, backups\nCrossings: protocol, identity, data, validation, log\nBoundaries: internet, account, VPC, partner, SaaS\nHidden paths: management, backup, analytics, test copies\nEOF",
           explanation: {
             ar: "قائمة رسم معماري صادق بحدود ثقة ومسارات خفية.",
             en: "An honest architecture diagram checklist with trust boundaries and hidden paths.",
@@ -629,7 +629,7 @@ export const cloudSecurityUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Architecture risk ranking with cloud scenarios\nrisks = [\n    ("leaked identity -> confidential data", 4, 5),\n    ("public storage by template error", 3, 5),\n    ("ransomware deletes backups", 2, 5),\n    ("cost flooding public API", 4, 3),\n]\nfor name, likelihood, impact in sorted(\n        risks, key=lambda r: -(r[1] * r[2])):\n    print(f"{likelihood*impact:2d}  {name}")',
+            '# ترتيب خطر معمارية بسيناريوهات سحابة\nrisks = [\n    ("leaked identity -> confidential data", 4, 5),\n    ("public storage by template error", 3, 5),\n    ("ransomware deletes backups", 2, 5),\n    ("cost flooding public API", 4, 3),\n]\nfor name, likelihood, impact in sorted(\n        risks, key=lambda r: -(r[1] * r[2])):\n    print(f"{likelihood*impact:2d}  {name}")',
           explanation: {
             ar: "مخاطر معمارية مرتبة تقود ضوابط تصميم قبل بناء.",
             en: "Ranked architecture risks driving design controls before building.",
@@ -666,7 +666,7 @@ export const cloudSecurityUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Architecture decision record sketch\ncat <<'EOF'\nDecision: single region for data residency\nOptions: multi-region active-active (rejected: residency law)\nAccepted risk: regional outage downtime, owner: platform lead\nMitigation: pilot-light DR in approved second region\nReview: 6 months or law/customer change\nEOF",
+            "# رسم سجل قرار معمارية\ncat <<'EOF'\nDecision: single region for data residency\nOptions: multi-region active-active (rejected: residency law)\nAccepted risk: regional outage downtime, owner: platform lead\nMitigation: pilot-light DR in approved second region\nReview: 6 months or law/customer change\nEOF",
           explanation: {
             ar: "قرار مقايضة موثق بمخاطرة مقبولة ومالك وموعد مراجعة.",
             en: "A documented trade-off decision with accepted risk, owner, and review date.",
@@ -839,7 +839,7 @@ export const cloudSecurityUnit3Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Architecture risk ranking with cloud scenarios\nrisks = [\n    ("leaked identity -> confidential data", 4, 5),\n    ("public storage by template error", 3, 5),\n    ("ransomware deletes backups", 2, 5),\n    ("cost flooding public API", 4, 3),\n]\nfor name, likelihood, impact in sorted(\n        risks, key=lambda r: -(r[1] * r[2])):\n    print(f"{likelihood*impact:2d}  {name}")',
+    code: '# ترتيب خطر معمارية بسيناريوهات سحابة\nrisks = [\n    ("leaked identity -> confidential data", 4, 5),\n    ("public storage by template error", 3, 5),\n    ("ransomware deletes backups", 2, 5),\n    ("cost flooding public API", 4, 3),\n]\nfor name, likelihood, impact in sorted(\n        risks, key=lambda r: -(r[1] * r[2])):\n    print(f"{likelihood*impact:2d}  {name}")',
     quiz: [
       {
         questionAr:
@@ -998,7 +998,7 @@ export const cloudSecurityUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Capstone scope sketch\ncat <<'EOF'\nWorkload: store API, fake confidential orders, partner sim\nAccounts: security/logs, prod, dev, sandbox(cost-capped)\nDiagram: trust boundaries, identity/data/backup/log paths\nBudget: hard cap + daily anomaly alert + teardown date\nEvidence: policies, scans, logs, drill results, rubric\nEOF",
+            "# رسم نطاق مشروع ختامي\ncat <<'EOF'\nWorkload: store API, fake confidential orders, partner sim\nAccounts: security/logs, prod, dev, sandbox(cost-capped)\nDiagram: trust boundaries, identity/data/backup/log paths\nBudget: hard cap + daily anomaly alert + teardown date\nEvidence: policies, scans, logs, drill results, rubric\nEOF",
           explanation: {
             ar: "نطاق مشروع بكلفة مضبوطة وأدلة روبرك منذ بداية.",
             en: "Project scope with controlled cost and rubric evidence from the start.",
@@ -1143,7 +1143,7 @@ export const cloudSecurityUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Capstone drill evidence table\n\ndrills = [\n    ("public storage blocked", "guardrail deny", "pass"),\n    ("leaked key detection", "6 min", "pass"),\n    ("bulk read alert", "4 min", "pass"),\n    ("locked backup restore", "RTO 95m / RPO 10m", "pass"),\n    ("attack path to data", "broken by narrow role", "pass"),\n]\nfor name, evidence, result in drills:\n    print(f"{name:28s} {evidence:28s} {result}")',
+            '# جدول دليل تمرين مشروع ختامي\n\ndrills = [\n    ("public storage blocked", "guardrail deny", "pass"),\n    ("leaked key detection", "6 min", "pass"),\n    ("bulk read alert", "4 min", "pass"),\n    ("locked backup restore", "RTO 95m / RPO 10m", "pass"),\n    ("attack path to data", "broken by narrow role", "pass"),\n]\nfor name, evidence, result in drills:\n    print(f"{name:28s} {evidence:28s} {result}")',
           explanation: {
             ar: "أدلة تمارين مقاسة تثبت ضوابط تعمل لا تدعى.",
             en: "Measured drill evidence proving controls work, not claimed.",
@@ -1181,7 +1181,7 @@ export const cloudSecurityUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Capstone rubric self-score (evidence required per point)\nrubric = {\n    "architecture_guardrails": (13, 15),\n    "identity_access": (14, 15),\n    "network_edge": (9, 10),\n    "data_encryption_backups": (14, 15),\n    "secrets_supply_chain_iac": (8, 10),\n    "logs_posture_detection": (13, 15),\n    "response_recovery_drills": (9, 10),\n    "compliance_docs_presentation": (9, 10),\n}\ntotal = sum(score for score, _ in rubric.values())\nfor area, (score, max_score) in rubric.items():\n    print(f"{area:32s} {score}/{max_score}")\nprint("TOTAL", total, "/ 100")',
+            '# درجة ذاتية سلّم مشروع ختامي (دليل مطلوب لكل نقطة)\nrubric = {\n    "architecture_guardrails": (13, 15),\n    "identity_access": (14, 15),\n    "network_edge": (9, 10),\n    "data_encryption_backups": (14, 15),\n    "secrets_supply_chain_iac": (8, 10),\n    "logs_posture_detection": (13, 15),\n    "response_recovery_drills": (9, 10),\n    "compliance_docs_presentation": (9, 10),\n}\ntotal = sum(score for score, _ in rubric.values())\nfor area, (score, max_score) in rubric.items():\n    print(f"{area:32s} {score}/{max_score}")\nprint("TOTAL", total, "/ 100")',
           explanation: {
             ar: "روبرك 100 بأدلة لكل بند وخطة تحسين للفجوات.",
             en: "A 100-point rubric with evidence per item and a gap improvement plan.",
@@ -1351,7 +1351,7 @@ export const cloudSecurityUnit3Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Capstone drill evidence table\n\ndrills = [\n    ("public storage blocked", "guardrail deny", "pass"),\n    ("leaked key detection", "6 min", "pass"),\n    ("bulk read alert", "4 min", "pass"),\n    ("locked backup restore", "RTO 95m / RPO 10m", "pass"),\n    ("attack path to data", "broken by narrow role", "pass"),\n]\nfor name, evidence, result in drills:\n    print(f"{name:28s} {evidence:28s} {result}")',
+    code: '# جدول دليل تمرين مشروع ختامي\n\ndrills = [\n    ("public storage blocked", "guardrail deny", "pass"),\n    ("leaked key detection", "6 min", "pass"),\n    ("bulk read alert", "4 min", "pass"),\n    ("locked backup restore", "RTO 95m / RPO 10m", "pass"),\n    ("attack path to data", "broken by narrow role", "pass"),\n]\nfor name, evidence, result in drills:\n    print(f"{name:28s} {evidence:28s} {result}")',
     quiz: [
       {
         questionAr:

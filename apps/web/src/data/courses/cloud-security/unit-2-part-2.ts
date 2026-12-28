@@ -66,7 +66,7 @@ export const cloudSecurityUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "yaml",
           snippet:
-            '# Pipeline security gates (conceptual stages)\nstages: [scan-secrets, sast, sca, build, scan-image, dast, deploy]\nscan-secrets: {script: "gitleaks detect --redact"}\nsast:         {script: "semgrep ci --error"}\nsca:          {script: "osv-scanner --lockfile=package-lock.json"}\nscan-image:   {script: "trivy image --exit-code 1 --severity CRITICAL app:$CI_COMMIT_SHA"}\n# Critical exploitable findings fail the pipeline',
+            '# بوابات أمان خط (مراحل مفاهيمية)\nstages: [scan-secrets, sast, sca, build, scan-image, dast, deploy]\nscan-secrets: {script: "gitleaks detect --redact"}\nsast:         {script: "semgrep ci --error"}\nsca:          {script: "osv-scanner --lockfile=package-lock.json"}\nscan-image:   {script: "trivy image --exit-code 1 --severity CRITICAL app:$CI_COMMIT_SHA"}\n# Critical exploitable findings fail the pipeline',
           explanation: {
             ar: "بوابات فحص متدرجة توقف الحرج المستغل قبل النشر.",
             en: "Layered scan gates stopping exploitable critical findings before deploy.",
@@ -163,7 +163,7 @@ export const cloudSecurityUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Generate SBOM + sign image (conceptual, your pipeline)\nsyft registry.example/app:v1.4.2 -o spdx-json > sbom.spdx.json\ncosign sign registry.example/app@sha256:abc123\ncosign verify registry.example/app@sha256:abc123 \\\n  --certificate-identity-regexp 'https://github.com/org/app/.*' \\\n  --certificate-oidc-issuer https://token.actions.githubusercontent.com",
+            "# ولّد SBOM + وقّع صورة (مفاهيمي، خطك)\nsyft registry.example/app:v1.4.2 -o spdx-json > sbom.spdx.json\ncosign sign registry.example/app@sha256:abc123\ncosign verify registry.example/app@sha256:abc123 \\\n  --certificate-identity-regexp 'https://github.com/org/app/.*' \\\n  --certificate-oidc-issuer https://token.actions.githubusercontent.com",
           explanation: {
             ar: "SBOM وتوقيع هوية خط بناء يتحقق منه النشر.",
             en: "SBOM and pipeline-identity signing verified by deployment.",
@@ -201,7 +201,7 @@ export const cloudSecurityUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Audit dependency freshness + known flaws (Node example)\nnpm audit --audit-level=high\nnpm outdated | head -10\n# Lockfile must be committed; installs use npm ci (exact pins)",
+            "# دقّق طزاجة اعتمادية + عيوب معروفة (مثال Node)\nnpm audit --audit-level=high\nnpm outdated | head -10\n# Lockfile must be committed; installs use npm ci (exact pins)",
           explanation: {
             ar: "فحص تبعيات مثبتة بملف قفل عن ثغرات معروفة.",
             en: "Checking lockfile-pinned dependencies for known vulnerabilities.",
@@ -374,7 +374,7 @@ export const cloudSecurityUnit2Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Generate SBOM + sign image (conceptual, your pipeline)\nsyft registry.example/app:v1.4.2 -o spdx-json > sbom.spdx.json\ncosign sign registry.example/app@sha256:abc123\ncosign verify registry.example/app@sha256:abc123 \\\n  --certificate-identity-regexp 'https://github.com/org/app/.*' \\\n  --certificate-oidc-issuer https://token.actions.githubusercontent.com",
+    code: "# ولّد SBOM + وقّع صورة (مفاهيمي، خطك)\nsyft registry.example/app:v1.4.2 -o spdx-json > sbom.spdx.json\ncosign sign registry.example/app@sha256:abc123\ncosign verify registry.example/app@sha256:abc123 \\\n  --certificate-identity-regexp 'https://github.com/org/app/.*' \\\n  --certificate-oidc-issuer https://token.actions.githubusercontent.com",
     quiz: [
       {
         questionAr:
@@ -532,7 +532,7 @@ export const cloudSecurityUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Audit YOUR database exposure (AWS RDS example)\naws rds describe-db-instances \\\n  --query 'DBInstances[].{Id:DBInstanceIdentifier,Public:PubliclyAccessible,Encrypted:StorageEncrypted}'\n# Expect: Public false, Encrypted true for every row",
+            "# دقّق تعرض قاعدة بياناتك (مثال AWS RDS)\naws rds describe-db-instances \\\n  --query 'DBInstances[].{Id:DBInstanceIdentifier,Public:PubliclyAccessible,Encrypted:StorageEncrypted}'\n# Expect: Public false, Encrypted true for every row",
           explanation: {
             ar: "فحص تعرض وتشفير قواعد حسابك أنت.",
             en: "Checking exposure and encryption of your own account's databases.",
@@ -630,7 +630,7 @@ export const cloudSecurityUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Find publicly shared snapshots in YOUR account (AWS example)\naws ec2 describe-snapshot-attribute --snapshot-id snap-0123456789abcdef0 \\\n  --attribute createVolumePermission\n# Expect: no 'all' group; only named approved accounts if any",
+            "# ابحث لقطات مشتركة عاميًا في حسابك (مثال AWS)\naws ec2 describe-snapshot-attribute --snapshot-id snap-0123456789abcdef0 \\\n  --attribute createVolumePermission\n# Expect: no 'all' group; only named approved accounts if any",
           explanation: {
             ar: "فحص مشاركة لقطة في حسابك عن عمومية خطرة.",
             en: "Checking a snapshot share in your account for dangerous public access.",
@@ -667,7 +667,7 @@ export const cloudSecurityUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Recovery objectives vs drill results\nobjectives = {"RPO_minutes": 15, "RTO_minutes": 120}\ndrill = {"RPO_minutes": 10, "RTO_minutes": 95}\nfor metric, target in objectives.items():\n    actual = drill[metric]\n    print(metric, "target", target, "actual", actual,\n          "OK" if actual <= target else "GAP")',
+            '# أهداف استعادة مقابل نتائج تمرين\nobjectives = {"RPO_minutes": 15, "RTO_minutes": 120}\ndrill = {"RPO_minutes": 10, "RTO_minutes": 95}\nfor metric, target in objectives.items():\n    actual = drill[metric]\n    print(metric, "target", target, "actual", actual,\n          "OK" if actual <= target else "GAP")',
           explanation: {
             ar: "أهداف استعادة تقاس بتمرين فعلي لا بوعود.",
             en: "Recovery objectives measured by actual drill, not promises.",
@@ -840,7 +840,7 @@ export const cloudSecurityUnit2Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Find publicly shared snapshots in YOUR account (AWS example)\naws ec2 describe-snapshot-attribute --snapshot-id snap-0123456789abcdef0 \\\n  --attribute createVolumePermission\n# Expect: no 'all' group; only named approved accounts if any",
+    code: "# ابحث لقطات مشتركة عاميًا في حسابك (مثال AWS)\naws ec2 describe-snapshot-attribute --snapshot-id snap-0123456789abcdef0 \\\n  --attribute createVolumePermission\n# Expect: no 'all' group; only named approved accounts if any",
     quiz: [
       {
         questionAr:
@@ -998,7 +998,7 @@ export const cloudSecurityUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Map YOUR service spread across zones (AWS example)\naws ec2 describe-instances \\\n  --query 'Reservations[].Instances[].Placement.AvailabilityZone' \\\n  --output text | tr '\\t' '\\n' | sort | uniq -c\n# All instances in one zone = single point of failure",
+            "# ارسم انتشار خدمتك عبر مناطق (مثال AWS)\naws ec2 describe-instances \\\n  --query 'Reservations[].Instances[].Placement.AvailabilityZone' \\\n  --output text | tr '\\t' '\\n' | sort | uniq -c\n# All instances in one zone = single point of failure",
           explanation: {
             ar: "توزيع خوادمك عبر مناطق توافر في نظرة واحدة.",
             en: "Your servers' spread across availability zones in one view.",
@@ -1095,7 +1095,7 @@ export const cloudSecurityUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Cost anomaly check per account/day\nspend = {"prod": 420, "dev": 85, "sandbox": 940}\nbaseline = {"prod": 400, "dev": 80, "sandbox": 60}\nfor account, today in spend.items():\n    ratio = today / baseline[account]\n    print(account, f"{ratio:.1f}x baseline",\n          "ALERT" if ratio > 2 else "ok")',
+            '# فحص شذوذ كلفة لكل حساب/يوم\nspend = {"prod": 420, "dev": 85, "sandbox": 940}\nbaseline = {"prod": 400, "dev": 80, "sandbox": 60}\nfor account, today in spend.items():\n    ratio = today / baseline[account]\n    print(account, f"{ratio:.1f}x baseline",\n          "ALERT" if ratio > 2 else "ok")',
           explanation: {
             ar: "شذوذ كلفة يومي يكشف تعدينًا قبل فاتورة شهرية.",
             en: "Daily cost anomaly exposes mining before a monthly bill.",
@@ -1132,7 +1132,7 @@ export const cloudSecurityUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# DR drill checklist sketch\ncat <<'EOF'\nDrill: serve from alternate region, isolated test first\nMeasure: RTO actual vs target, RPO actual vs target\nCheck: DNS, TLS certs, identity, quotas, secrets vault\nDocument gaps with owners + dates; repeat in 6 months\nEOF",
+            "# رسم قائمة تمرين DR\ncat <<'EOF'\nDrill: serve from alternate region, isolated test first\nMeasure: RTO actual vs target, RPO actual vs target\nCheck: DNS, TLS certs, identity, quotas, secrets vault\nDocument gaps with owners + dates; repeat in 6 months\nEOF",
           explanation: {
             ar: "تمرين DR يقيس زمنًا وفقدًا فعليين ويكشف منسيات بديل.",
             en: "A DR drill measuring actual time and loss, exposing alternate-region forgetfulness.",
@@ -1302,7 +1302,7 @@ export const cloudSecurityUnit2Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Cost anomaly check per account/day\nspend = {"prod": 420, "dev": 85, "sandbox": 940}\nbaseline = {"prod": 400, "dev": 80, "sandbox": 60}\nfor account, today in spend.items():\n    ratio = today / baseline[account]\n    print(account, f"{ratio:.1f}x baseline",\n          "ALERT" if ratio > 2 else "ok")',
+    code: '# فحص شذوذ كلفة لكل حساب/يوم\nspend = {"prod": 420, "dev": 85, "sandbox": 940}\nbaseline = {"prod": 400, "dev": 80, "sandbox": 60}\nfor account, today in spend.items():\n    ratio = today / baseline[account]\n    print(account, f"{ratio:.1f}x baseline",\n          "ALERT" if ratio > 2 else "ok")',
     quiz: [
       {
         questionAr:
