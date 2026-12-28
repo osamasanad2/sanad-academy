@@ -33,8 +33,14 @@ export const pythonUnit2Part3: CourseLesson[] = [
       "Combine `itertools` helpers (`islice`, `chain`, `groupby`) without materializing giant intermediate lists.",
       "Write metadata-preserving decorators with `@functools.wraps` and memoize pure functions with `@lru_cache`.",
     ],
-    explanationAr: [],
-    explanationEn: [],
+    explanationAr: [
+      "بروتوكول التكرار `__iter__` و`__next__` هو ما يجعل `for` تعمل على أي شيء، والمولدات بـ`yield` تنتج القيم كسولًا واحدة تلو الأخرى بذاكرة ثابتة مهما كبرت البيانات، مع `yield from` للتفويض و`itertools` لأدوات تركيب جاهزة.",
+      "المزخرف دالة تلفّ دالة: تضيف قياسًا أو تخزينًا مؤقتًا أو تحققًا دون لمس جسمها، مع `@functools.wraps` لحفظ هويتها، ومزخرفات ذات معاملات و`@lru_cache` للنتائج المتكررة. هذه أقوى أدوات Python التعبيرية، وتُستخدم باعتدال مقروء.",
+    ],
+    explanationEn: [
+      "The iteration protocol `__iter__` and `__next__` is what makes `for` work on anything, and generators with `yield` produce values lazily one at a time in constant memory however large the data, with `yield from` for delegation and `itertools` for ready composition tools.",
+      "A decorator is a function wrapping a function: adding timing, caching, or validation without touching its body, with `@functools.wraps` preserving identity, parameterized decorators, and `@lru_cache` for repeated results. These are Python's most expressive tools, used with readable moderation.",
+    ],
     sections: [
       {
         title: {
@@ -331,8 +337,14 @@ print("First 6:", list(islice(squares(100), 6)))`,
       "Wrap execution timing inside a `@contextmanager` and raise contextual custom exceptions.",
       "Produce structured JSON reports verified by concise `assert` checks.",
     ],
-    explanationAr: [],
-    explanationEn: [],
+    explanationAr: [
+      "مشروع الوحدة الثانية محلّل سجلات أداء بتدفق كسول: خط أنابيب مولدات يعالج ملفًا ضخمًا بذاكرة ثابتة، وكائنات قيمة مجمدة بـ`@dataclass(frozen=True, slots=True)`، ومدير سياق لقياس الزمن، واستثناء مخصص مربوط بسببه، وتقرير بـ`Counter` و`json`.",
+      "معايير القبول: لا تحميل كامل للملف في الذاكرة، وتجاوز الأسطر التالفة مع عدّها لا الانهيار عندها، واختبارات `assert` على عينة معروفة النتيجة. اجتز البوابة قبل الوحدة الثالثة؛ فالتدفق الكسول مهارة ستعتمد عليها في كل معالجة بيانات لاحقة.",
+    ],
+    explanationEn: [
+      "Unit two's project is a lazy-streaming performance log analyzer: a generator pipeline processing a huge file in constant memory, frozen value objects via `@dataclass(frozen=True, slots=True)`, a timing context manager, a custom exception chained to its cause, and a `Counter`/`json` report.",
+      "Acceptance criteria: never load the whole file into memory, skip and count malformed lines instead of crashing on them, and `assert` tests on a sample with known results. Pass the gate before unit three; lazy streaming is a skill every later data task depends on.",
+    ],
     sections: [
       {
         title: {

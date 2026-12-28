@@ -32,8 +32,14 @@ export const pythonUnit3Part3: CourseLesson[] = [
       "Rely on framework security defaults (ORM parameterization, CSRF, password hashing).",
       "Load configuration and secrets exclusively from environment variables.",
     ],
-    explanationAr: [],
-    explanationEn: [],
+    explanationAr: [
+      "خدمة الويب الاحترافية طبقات منفصلة: عقد OpenAPI يصف الواجهة قبل تنفيذها، والتحقق من المدخلات عند الحدود، وفصل العروض عن الخدمات عن النماذج بحيث تُختبر قواعد العمل بلا خادم، وحماية الإطار المدمجة من CSRF وحقن SQL وتجزئة كلمات المرور بدل إعادة اختراعها.",
+      "الأسرار والإعدادات من متغيرات البيئة لا من الشيفرة، والأخطاء بصيغة موحدة لا تسرّب داخليات، والترقيم وتحديد المعدل جزء من العقد لا إضافة لاحقة. هذا الدرس جسرك من Python اللغة إلى مسارات الخلفية الحقيقية كـDjango.",
+    ],
+    explanationEn: [
+      "A professional web service is separated layers: an OpenAPI contract describing the interface before implementation, input validation at the boundaries, views separated from services from models so business rules test without a server, and the framework's built-in CSRF, SQL-injection, and password-hashing protection instead of reinventing it.",
+      "Secrets and settings come from environment variables, not code; errors use a unified shape leaking no internals; and pagination and rate limiting are part of the contract, not later additions. This lesson is your bridge from Python the language to real backend tracks like Django.",
+    ],
     sections: [
       {
         title: {
@@ -313,8 +319,14 @@ assert result.passed is True`,
       "Issue unpredictable certificate verification codes with `secrets.token_urlsafe(12)`.",
       "Verify pass, fail, retake, and SQL-injection resistance using `assert` tests.",
     ],
-    explanationAr: [],
-    explanationEn: [],
+    explanationAr: [
+      "المشروع الختامي خدمة تصحيح اختبارات وتقارير آمنة تجمع المسار كله: كائنات قيمة مجمدة بتلميحات حديثة، وSQLite باستعلامات معلّمة ضد الحقن، ومولد تقارير كسول، ورموز آمنة بـ`secrets`، واختبارات تحقق بـ`assert` على سلوك معلن.",
+      "معايير القبول هي الحكم: إدخال درجات والتحقق منها، ورفض المدخلات التالفة برسائل واضحة، وتقرير صحيح على بيانات معروفة، ولا سرّ واحد داخل الشيفرة. اجتيازها يعني أنك لا تعرف Python فقط، بل تبني بها خدمة صغيرة آمنة قابلة للنشر.",
+    ],
+    explanationEn: [
+      "The capstone is a secure exam-grading and reporting service combining the whole track: frozen value objects with modern hints, SQLite with parameterized anti-injection queries, a lazy report generator, secure tokens via `secrets`, and `assert` verification tests on declared behavior.",
+      "Acceptance criteria are the judge: enter and validate grades, reject malformed input with clear messages, produce a correct report on known data, and keep zero secrets in code. Passing means you do not merely know Python — you build a small, secure, publishable service with it.",
+    ],
     sections: [
       {
         title: {

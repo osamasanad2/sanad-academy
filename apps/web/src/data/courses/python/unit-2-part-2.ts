@@ -33,8 +33,14 @@ export const pythonUnit2Part2: CourseLesson[] = [
       'Serialize and parse structured data using `json` (`load`/`dump`) and `csv` (`DictReader`/`DictWriter` with `newline=""`).',
       "Defend against path traversal vulnerabilities by validating resolved paths with `.resolve()` and `.is_relative_to()`.",
     ],
-    explanationAr: [],
-    explanationEn: [],
+    explanationAr: [
+      "الملفات حدود خارجية لا تثق بها: افتح دائمًا بترميز `utf-8` صريح، واستخدم `with` ليُغلق الملف حتى عند الاستثناء، و`pathlib` لبناء المسارات ككائنات لا سلاسل ملصقة بفواصل تختلف بين الأنظمة.",
+      "البيانات المهيكلة لها أدواتها: `json` للتبادل مع الحذر من أنواعه المحدودة، و`csv` للجداول مع الانتباه للفواصل والاقتباس، والتدفق سطرًا سطرًا للملفات الضخمة بدل تحميلها كلها في الذاكرة. كل قراءة خارجية تحتاج تحققًا قبل الاستخدام.",
+    ],
+    explanationEn: [
+      "Files are untrusted external boundaries: always open with explicit `utf-8` encoding, use `with` so the file closes even on exceptions, and `pathlib` to build paths as objects, not strings glued with OS-specific separators.",
+      "Structured data has its tools: `json` for exchange with care for its limited types, `csv` for tables with attention to delimiters and quoting, and line-by-line streaming for huge files instead of loading everything into memory. Every external read needs validation before use.",
+    ],
     sections: [
       {
         title: {
@@ -796,8 +802,14 @@ with tempfile.TemporaryDirectory() as tmp:
       "Preserve root causes with exception chaining (`raise ... from err`) and design custom subclasses of `Exception`.",
       "Build reusable context managers using both `__enter__`/`__exit__` classes and `@contextlib.contextmanager`.",
     ],
-    explanationAr: [],
-    explanationEn: [],
+    explanationAr: [
+      "الاستثناء إشارة فشل متوقعة لا كارثة: `try/except/else/finally` يفصل المحاولة عن المعالجة عن التنظيف، والتسلسل الهرمي يجعلك تمسك الدقيق قبل العام، و`except:` الفارغة تبتلع حتى أخطاء البرمجة وإيقاف المستخدم فتخفي السبب الحقيقي.",
+      "اربط السبب بـ`raise ... from err`، وصمّم استثناءات مخصصة تحمل سياقًا مفيدًا، وابنِ مديري سياق بـ`with` و`@contextmanager` لضمان تحرير الموارد. القاعدة: عالِج حيث تملك قرارًا، وارفع حيث لا تملك.",
+    ],
+    explanationEn: [
+      "An exception is an expected failure signal, not a catastrophe: `try/except/else/finally` separates attempt, handling, and cleanup; the hierarchy lets you catch specific before general; and bare `except:` swallows even programming errors and user interrupts, hiding the real cause.",
+      "Chain causes with `raise ... from err`, design custom exceptions carrying useful context, and build context managers with `with` and `@contextmanager` to guarantee resource release. The rule: handle where you own a decision, raise where you do not.",
+    ],
     sections: [
       {
         title: {

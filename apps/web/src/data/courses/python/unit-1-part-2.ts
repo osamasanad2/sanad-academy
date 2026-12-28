@@ -34,8 +34,14 @@ export const pythonUnit1Part2: CourseLesson[] = [
       "Trace name lookup using the LEGB rule and correctly apply `global`, `nonlocal`, and closures.",
       "Use first-class functions and `lambda` idiomatically, and write recursive functions with explicit base cases while respecting Python's recursion limit.",
     ],
-    explanationAr: [],
-    explanationEn: [],
+    explanationAr: [
+      "الدالة الجيدة عقد واضح: مدخلات معلنة بأنواع المعاملات كلها — موضعية ومسماة و`*args` و`**kwargs` وفواصل `/` و`*` — ومخرجات متوقعة، بلا آثار جانبية خفية. ستتجنب فخ القيمة الافتراضية المتغيرة، وتعامل الدوال ككائنات من الدرجة الأولى تمرَّر وتُعاد، وتستخدم `lambda` حيث تخدم الوضوح لا حيث تختصره.",
+      "النطاقات تحكم أين يُبحث عن الاسم: قاعدة LEGB من المحلي إلى المحيط إلى العام إلى المدمج، مع `global` و`nonlocal` والإغلاقات التي تحتفظ بحالة محيطة، والتكرار الذاتي بحالة أساس صريحة. إذا فهمت هذا الدرس، فهمت لماذا تعمل المزخرفات لاحقًا كما تعمل.",
+    ],
+    explanationEn: [
+      "A good function is a clear contract: declared inputs across all parameter kinds — positional, keyword, `*args`, `**kwargs`, and the `/` and `*` separators — predictable outputs, and no hidden side effects. You will avoid the mutable-default trap, treat functions as first-class objects that are passed and returned, and use `lambda` where it serves clarity, not where it merely shortens.",
+      "Scopes govern where a name is looked up: the LEGB rule from local to enclosing to global to built-in, with `global`, `nonlocal`, closures retaining surrounding state, and recursion with an explicit base case. Understand this lesson and you understand why decorators later work as they do.",
+    ],
     sections: [
       {
         title: {
@@ -646,8 +652,14 @@ print("Sum 1..5:", countdown_sum(5))`,
       "Apply immutable `tuple` packing/unpacking (`a, *rest, b`) and introduce structured records with `collections.namedtuple`.",
       "Write readable list comprehensions and choose between `list.sort()` and `sorted()` with `key=` while leveraging sort stability.",
     ],
-    explanationAr: [],
-    explanationEn: [],
+    explanationAr: [
+      "القائمة مصفوفة ديناميكية: الإلحاق في النهاية سريع مُطفأ، والإدراج أو الحذف من البداية يحرّك كل العناصر. الشرائح تصنع نسخًا سطحية، وفخ `[[0]*3]*3` يعلّمك الفرق بين تكرار المرجع وتكرار الكائن. فهم القوائم (Comprehensions) يختصر التحويل والتصفية في تعبير مقروء واحد.",
+      "الصف `tuple` ثابت لا يتغير، يصلح مفتاحًا وسجلًا خفيفًا، مع الحزم والفك الممتد `a, *rest, b` و`namedtuple` عندما تستحق الحقول أسماء. اختر بينهما بسؤال واحد: هل ستتغير هذه المجموعة بعد إنشائها؟",
+    ],
+    explanationEn: [
+      "A list is a dynamic array: appending at the end is amortized-fast, while inserting or deleting at the front shifts every element. Slices make shallow copies, and the `[[0]*3]*3` trap teaches the difference between repeating a reference and repeating an object. Comprehensions compress transform-and-filter into one readable expression.",
+      "A `tuple` is immutable, fit as a key and a lightweight record, with packing, extended unpacking `a, *rest, b`, and `namedtuple` when fields deserve names. Choose between them with one question: will this collection change after creation?",
+    ],
     sections: [
       {
         title: {

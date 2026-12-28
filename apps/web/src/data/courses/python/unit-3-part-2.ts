@@ -33,8 +33,14 @@ export const pythonUnit3Part2: CourseLesson[] = [
       "Generate and compare security tokens safely using `secrets` and `hmac.compare_digest`, and explain why passwords require dedicated KDFs like Argon2, bcrypt, or PBKDF2.",
       "Distinguish unsafe deserialization and execution APIs from safe alternatives, applying `json.loads`, `yaml.safe_load`, and `subprocess.run([...], shell=False)`.",
     ],
-    explanationAr: [],
-    explanationEn: [],
+    explanationAr: [
+      "قاعدة SQLite المدمجة تكفي تطبيقات كاملة: عمليات CRUD بمديري سياق للإغلاق والمعاملات، واستعلامات معلّمة بـ`?` و`:name` تمنع حقن SQL منعًا بنيويًا لا بترشيح نصي هش. أي دمج لمدخل مستخدم داخل نص الاستعلام ثغرة مهما بدا بريئًا.",
+      "الأمان عادات: رموز بـ`secrets` لا `random`، وتجزئة كلمات مرور بخوارزميات مخصصة عبر مكتبات موثوقة لا MD5 أو SHA-256 الخام، ورفض فك تسلسل بيانات غير موثوقة. هذه الحدود هي ما يفرّق مشروعًا تعليميًا عن خدمة تُنشر للناس.",
+    ],
+    explanationEn: [
+      "Embedded SQLite suffices for whole applications: CRUD with context managers for closing and transactions, and parameterized queries with `?` and `:name` preventing SQL injection structurally, not by fragile text filtering. Any interpolation of user input into query text is a vulnerability however innocent it looks.",
+      "Security is habits: tokens from `secrets`, not `random`; password hashing with dedicated algorithms via trusted libraries, not raw MD5 or SHA-256; and refusing to deserialize untrusted data. These boundaries separate a learning project from a service published to people.",
+    ],
     sections: [
       {
         title: {
@@ -802,8 +808,14 @@ if __name__ == "__main__":
       "Reduce memory usage with generators and `@dataclass(slots=True)` while understanding their trade-offs.",
       "Apply `@functools.lru_cache` for repeated pure calls and `collections.deque` for `O(1)` ends operations.",
     ],
-    explanationAr: [],
-    explanationEn: [],
+    explanationAr: [
+      "لا تحسّن قبل أن تقيس: `timeit` للمقاطع الصغيرة، و`cProfile` لخريطة أين يذهب الوقت فعلًا، والتعقيد الزمني للحكم على النمو مع حجم البيانات قبل كتابة الشيفرة. أغلب البطء في اختيار بنية أو خوارزمية، لا في سطر بعينه.",
+      "الأدوات العملية: مولدات بدل قوائم وسيطة، وتخزين مؤقت للنتائج المتكررة، وعضوية في مجموعة بدل قائمة، وقياس قبل وبعد كل تغيير برقم لا بانطباع. التحسين بلا قياس تخمين متنكر.",
+    ],
+    explanationEn: [
+      "Do not optimize before measuring: `timeit` for small snippets, `cProfile` for a map of where time actually goes, and time complexity to judge growth with data size before writing code. Most slowness is a data-structure or algorithm choice, not a particular line.",
+      "Practical tools: generators instead of intermediate lists, caching repeated results, set membership instead of list scans, and measuring before and after every change with a number, not an impression. Optimization without measurement is disguised guessing.",
+    ],
     sections: [
       {
         title: {

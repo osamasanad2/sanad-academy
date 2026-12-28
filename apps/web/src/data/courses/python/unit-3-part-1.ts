@@ -33,8 +33,14 @@ export const pythonUnit3Part1: CourseLesson[] = [
       "Author generic functions with `def first[T](items: list[T]) -> T` and structural interfaces with `Protocol`.",
       "Distinguish static type checking (`mypy` / `pyright`) from CPython runtime behavior and input validation.",
     ],
-    explanationAr: [],
-    explanationEn: [],
+    explanationAr: [
+      "تلميحات الأنواع توثيق قابل للفحص الآلي: صيغة الاتحاد `X | Y`، والأنواع المدمجة العامة `list[str]`، وتقييد القيم بـ`Literal`، وهيكلة القواميس بـ`TypedDict`، وصيغة `type` والأنواع العامة الجديدة في Python 3.12. الفاحص الساكن يمسك فئة أخطاء قبل التشغيل أصلًا.",
+      "`Protocol` يعبّر عن التنميط البنيوي: يكفي أن يمتلك الكائن الأساليب المطلوبة دون وراثة معلنة. ابدأ بالتلميح في حدود الدوال العامة وواجهات المشروع، ولا تحوّل كل متغير محلي إلى إعلان نوع؛ فالوضوح هدف لا الاستعراض.",
+    ],
+    explanationEn: [
+      "Type hints are machine-checkable documentation: union syntax `X | Y`, built-in generics `list[str]`, value restriction with `Literal`, dict shaping with `TypedDict`, and Python 3.12's `type` statement and new generics. A static checker catches a class of bugs before runtime even starts.",
+      "`Protocol` expresses structural typing: an object need only have the required methods, with no declared inheritance. Start hinting at public function boundaries and project interfaces, and do not turn every local variable into a type declaration; clarity is the goal, not display.",
+    ],
     sections: [
       {
         title: {
@@ -593,8 +599,14 @@ if __name__ == "__main__":
       "Assert raised exceptions with `pytest.raises` and isolate side effects using `monkeypatch` and `unittest.mock.patch`.",
       "Track test coverage meaningfully and apply CI hygiene rules to keep suites fast and deterministic.",
     ],
-    explanationAr: [],
-    explanationEn: [],
+    explanationAr: [
+      "الاختبار شبكة أمان هندسية لا طقس شكلي: نمط AAA يرتب كل اختبار ترتيبًا وتنفيذًا وتأكيدًا، والتجهيزات Fixtures تدير بيانات الإعداد والتنظيف بـ`yield`، و`parametrize` يختبر حالات كثيرة بلا نسخ، و`pytest.raises` يتحقق من الاستثناءات المتوقعة.",
+      "المحاكاة Mocking تعزل الاعتماديات الخارجية كالشبكة والزمن، والتغطية تقيس ما لم يُختبر لا جودة ما اختُبر. اختبر السلوك المعلن والحدود والحالات التالفة، لا تفاصيل التنفيذ الداخلية التي ستتغير.",
+    ],
+    explanationEn: [
+      "Testing is an engineering safety net, not a ritual: the AAA pattern arranges, acts, and asserts; fixtures manage setup and teardown data with `yield`; `parametrize` tests many cases without copying; and `pytest.raises` verifies expected exceptions.",
+      "Mocking isolates external dependencies like network and time, and coverage measures what was not tested, not the quality of what was. Test declared behavior, boundaries, and malformed cases, not internal implementation details that will change.",
+    ],
     sections: [
       {
         title: {
@@ -1138,8 +1150,14 @@ def test_get_currency_env(monkeypatch: pytest.MonkeyPatch) -> None:
       "Apply cancellation-safe deadlines with `asyncio.timeout` and bound concurrency with `asyncio.Semaphore`.",
       "Prevent event-loop starvation by offloading blocking calls with `asyncio.to_thread()`.",
     ],
-    explanationAr: [],
-    explanationEn: [],
+    explanationAr: [
+      "التزامن ليس توازيًا: `asyncio` يبدّل بين مهام تنتظر الإدخال والإخراج على خيط واحد، و`threading` يناسب الانتظار مع مكتبات حاجبة، و`multiprocessing` وحده يتجاوز قفل GIL للحساب الثقيل. اختيار الأداة الخاطئة يجعل الشيفرة أبطأ وأعقد معًا.",
+      "الكوروتينات بـ`async def` و`await`، وإدارة المهام بـ`TaskGroup` الذي يلغي الأخوات عند فشل واحدة، والمهلات بـ`asyncio.timeout`، وتحديد التوازي بـ`Semaphore`. لا تحجب حلقة الأحداث أبدًا بعمل متزامن طويل.",
+    ],
+    explanationEn: [
+      "Concurrency is not parallelism: `asyncio` switches between tasks waiting on I/O on one thread, `threading` suits waiting with blocking libraries, and only `multiprocessing` bypasses the GIL for heavy computation. Choosing the wrong tool makes code both slower and more complex.",
+      "Coroutines use `async def` and `await`; task management uses `TaskGroup`, which cancels siblings when one fails; timeouts use `asyncio.timeout`; and `Semaphore` bounds parallelism. Never block the event loop with long synchronous work.",
+    ],
     sections: [
       {
         title: {

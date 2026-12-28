@@ -33,8 +33,14 @@ export const pythonUnit1Part3: CourseLesson[] = [
       "Apply set algebra (`|`, `&`, `-`, `^`) and dict/set comprehensions for concise data pipelines.",
       "Reach for `collections.Counter` and `defaultdict` instead of manual counting boilerplate.",
     ],
-    explanationAr: [],
-    explanationEn: [],
+    explanationAr: [
+      "القاموس والمجموعة مبنيان على جداول التجزئة: بحث بزمن متوسط ثابت، بشرط أن يكون المفتاح قابلًا للتجزئة، مع ضمان ترتيب الإدراج في القواميس منذ Python 3.7. العمليات الآمنة `get` و`setdefault` ودمج `|` تمنع استثناءات المفاتيح المفقودة وأخطاء التعديل أثناء التكرار.",
+      "المجموعات تجيب أسئلة العضوية والتقاطع والفرق بلا حلقات يدوية، و`Counter` و`defaultdict` يختصران العدّ والتجميع اللذين ستكتبهما في كل مشروع. هذه الأدوات هي الفرق بين شيفرة تعمل وشيفرة Pythonic مقروءة.",
+    ],
+    explanationEn: [
+      "Dicts and sets are built on hash tables: average constant-time lookup, provided keys are hashable, with insertion order guaranteed for dicts since Python 3.7. Safe operations `get`, `setdefault`, and merge `|` prevent missing-key exceptions and mutation-during-iteration bugs.",
+      "Sets answer membership, intersection, and difference questions without manual loops, and `Counter` and `defaultdict` shorten the counting and grouping you will write in every project. These tools are the difference between code that works and readable Pythonic code.",
+    ],
     sections: [
       {
         title: {
@@ -316,8 +322,14 @@ print("Most popular:", counts.most_common(2))`,
       "Use `match/case` for command dispatch and `defaultdict(Decimal)` for category rollups.",
       "Verify core invariants and edge cases with concise `assert` checks.",
     ],
-    explanationAr: [],
-    explanationEn: [],
+    explanationAr: [
+      "هذا المشروع بوابة الوحدة الأولى: متتبّع مصاريف وميزانية يجمع الأنواع والتحكم والدوال والقوائم والقواميس في برنامج واحد قابل للتشغيل. المال بـ`Decimal` لا `float`، والتصنيف بالقواميس والمجموعات، والدوال نقية بمعاملات مسماة فقط، والتحقق الدفاعي من كل مدخل قبل أن يلوّث الحساب.",
+      "معايير القبول معلنة وقابلة للقياس: إضافة مصروف، ورفض مبلغ سالب أو فئة فارغة برسالة واضحة، وتقرير بمجموع كل فئة والمتبقي من الميزانية. لا تنتقل للوحدة الثانية حتى يحقق مشروعك المعايير كلها؛ فالبوابة هنا تحمي تعلمك لا تؤخره.",
+    ],
+    explanationEn: [
+      "This project is the first unit's gate: an expense and budget tracker combining types, control flow, functions, lists, and dicts in one runnable program. Money uses `Decimal`, not `float`; categorization uses dicts and sets; functions are pure with keyword-only parameters; and every input is defensively validated before it can pollute the calculation.",
+      "Acceptance criteria are explicit and measurable: add an expense, reject a negative amount or empty category with a clear message, and report each category total plus remaining budget. Do not move to unit two until your project meets every criterion; the gate protects your learning, it does not delay it.",
+    ],
     sections: [
       {
         title: {

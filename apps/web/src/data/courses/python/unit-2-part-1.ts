@@ -33,8 +33,14 @@ export const pythonUnit2Part1: CourseLesson[] = [
       "Implement `__repr__`, `__str__`, and `__eq__` according to Python 3.12's official data model contracts.",
       "Build immutable, memory-efficient value objects using `@dataclass(frozen=True, slots=True)` and `field(default_factory=...)`.",
     ],
-    explanationAr: [],
-    explanationEn: [],
+    explanationAr: [
+      "الصنف قالب كائنات: `__init__` يهيئ الحالة، و`self` هو الكائن نفسه، والفرق بين سمة الكائن وسمة الصنف مصدر فخ القوائم المشتركة الشهير. التغليف في Python اتفاقي لا قسري: `@property` يمنحك واجهة نظيفة مع تحقق عند الإسناد دون كسر مستدعيك لاحقًا.",
+      "الدوال الخاصة `__repr__` و`__str__` و`__eq__` تجعل كائناتك تتصرف كأنواع اللغة نفسها في الطباعة والمقارنة، و`@dataclass` يولّد التهيئة والمقارنة والتمثيل من إعلان الحقول وحده. صمّم كائنات قيمة صغيرة ثابتة كلما أمكن؛ فالثبات يلغي فئة كاملة من الأخطاء.",
+    ],
+    explanationEn: [
+      "A class is an object template: `__init__` initializes state, `self` is the object itself, and the instance-versus-class attribute distinction is the source of the famous shared-list trap. Encapsulation in Python is conventional, not enforced: `@property` gives a clean interface with validation on assignment without breaking callers later.",
+      "Special methods `__repr__`, `__str__`, and `__eq__` make your objects behave like the language's own types in printing and comparison, and `@dataclass` generates initialization, comparison, and representation from field declarations alone. Design small immutable value objects whenever possible; immutability eliminates a whole class of bugs.",
+    ],
     sections: [
       {
         title: {
@@ -758,8 +764,14 @@ if __name__ == "__main__":
       "Choose between nominal contracts (`abc.ABC`), structural subtyping (`typing.Protocol`), and duck typing.",
       "Refactor fragile deep class hierarchies by applying composition over inheritance.",
     ],
-    explanationAr: [],
-    explanationEn: [],
+    explanationAr: [
+      "الوراثة علاقة «هو نوع من» لا أداة إعادة استخدام عامة: `super()` يتبع ترتيب حل التوابع MRO لا الأب المباشر فقط، والوراثة المتعددة تُدار بخوارزمية C3. العقود الصريحة بـ`abc.ABC` و`@abstractmethod` تفرض التنفيذ، بينما `Protocol` يفرض الشكل بنيويًا دون وراثة.",
+      "القاعدة العملية: فضّل التركيب — كائن يحتوي كائنات ويفوّض لها — على الوراثة العميقة، ولا ترث إلا عندما يصمد اختبار الاستبدال: كل موضع يقبل الأب يجب أن يقبل الابن دون مفاجأة.",
+    ],
+    explanationEn: [
+      "Inheritance is an 'is-a' relationship, not a general reuse tool: `super()` follows the method resolution order, not just the direct parent, and multiple inheritance is governed by C3 linearization. Explicit contracts with `abc.ABC` and `@abstractmethod` enforce implementation, while `Protocol` enforces shape structurally without inheritance.",
+      "The practical rule: prefer composition — an object containing and delegating to other objects — over deep inheritance, and inherit only when substitution holds: every place accepting the parent must accept the child without surprise.",
+    ],
     sections: [
       {
         title: {
@@ -1395,8 +1407,14 @@ if __name__ == "__main__":
       "Create and activate isolated virtual environments using `python -m venv` and install packages safely with `pip`.",
       "Author a basic `pyproject.toml` and apply dependency pinning and supply-chain security practices.",
     ],
-    explanationAr: [],
-    explanationEn: [],
+    explanationAr: [
+      "تنظيم المشروع يبدأ من الفرق بين الوحدة والحزمة، ومسار البحث `sys.path` الذي يفسّر لماذا يعمل الاستيراد هنا ويفشل هناك، وحارس `if __name__ == '__main__'` الذي يفصل الاستيراد عن التنفيذ. الاستيراد المطلق أوضح من النسبي في أغلب المشاريع.",
+      "البيئة الافتراضية `venv` تعزل تبعيات كل مشروع عن النظام وعن المشاريع الأخرى، و`pyproject.toml` هو إعلان المشروع الحديث: الاسم والإصدار والتبعيات وأدوات البناء في ملف واحد. من يتقن هذا الدرس لا يعاني «يعمل على جهازي» أبدًا.",
+    ],
+    explanationEn: [
+      "Project organization starts with module versus package, the `sys.path` search path explaining why an import works here and fails there, and the `if __name__ == '__main__'` guard separating import from execution. Absolute imports are clearer than relative ones in most projects.",
+      "A `venv` virtual environment isolates each project's dependencies from the system and from other projects, and `pyproject.toml` is the modern project declaration: name, version, dependencies, and build tools in one file. Master this lesson and you never suffer 'works on my machine'.",
+    ],
     sections: [
       {
         title: {
