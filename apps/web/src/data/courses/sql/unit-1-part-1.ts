@@ -50,6 +50,65 @@ export const sqlUnit1Part1Lessons: CourseLesson[] = [
       "SQLite is an embedded engine: the database is one file, no server or accounts, running on billions of devices. SQL dialects differ in details—data types, date functions, row limits—but the core of SELECT, JOIN, and GROUP BY is one. We learn the standard first and mark SQLite specifics as they appear, so your skill transfers to PostgreSQL in the next course.",
     ],
     sections: [
+        {
+          "title": {
+            "ar": "من الصفر بلا خلفية 1: ما SQL؟",
+            "en": "From zero, no background 1: what is SQL?"
+          },
+          "paragraphs": {
+            "ar": [
+              "لغة سؤال قواعد البيانات: تخزين البيانات واسترجاعها بأسئلة منظمة.",
+              "هذا الكورس مصمم لمن يبدأ من الصفر بلا أي خلفية سابقة: كل مصطلح جديد يُشرح بلغة بسيطة عند أول ظهوره مع اسمه الإنجليزي، وكل خطوة تُنفّذ أمامك قبل الانتقال لما بعدها. إذا شعرت أن مصطلحًا مرّ دون شرح فهذا خلل نصلحه، لا نقص فيك."
+            ],
+            "en": [
+              "This course starts from zero with no prior background: every new term is explained simply at first use, and each step is done in front of you before moving on."
+            ]
+          }
+        },
+        {
+          "title": {
+            "ar": "من الصفر بلا خلفية 2: تجهيز أدوات SQL خطوة بخطوة",
+            "en": "From zero 2: set up SQL tools step by step"
+          },
+          "paragraphs": {
+            "ar": [
+              "لا تثبيت للبدء؛ قواعد تدريبية داخل المتصفح تكفي، ولاحقًا SQLite خفيفة.",
+              "المحرر (Editor) برنامج كتابة الكود وأشهره VS Code من code.visualstudio.com: يلوّن وينبّه ويكمل. الطرفية (Terminal) نافذة كتابة الأوامر النصية. أنشئ مجلدًا خاصًا بتمارين هذا الكورس وافتحه في المحرر من أول يوم."
+            ],
+            "en": [
+              "VS Code is the usual editor; the terminal is where you type commands. Create a folder for this course's exercises and open it in the editor from day one."
+            ]
+          }
+        },
+        {
+          "title": {
+            "ar": "من الصفر بلا خلفية 3: أول نجاح عملي في SQL",
+            "en": "From zero 3: your first practical success in SQL"
+          },
+          "paragraphs": {
+            "ar": [
+              "اكتب SELECT * FROM students; في قاعدة تدريبية وسترى كل الصفوف؛ أول سؤال ناجح لك.",
+              "لا تنتقل للدرس التالي قبل تنفيذ هذه الخطوة بنفسك ورؤية النتيجة بعينك؛ النجاح الصغير الأول هو وقود الاستمرار، والجامعات تبدأ به دائمًا قبل النظريات."
+            ],
+            "en": [
+              "Do this step yourself and see the result before moving on; the first small success fuels everything after."
+            ]
+          }
+        },
+        {
+          "title": {
+            "ar": "من الصفر بلا خلفية 4: خريطة الترتيب حتى المتقدم",
+            "en": "From zero 4: the order through to advanced"
+          },
+          "paragraphs": {
+            "ar": [
+              "الترتيب المنطقي الذي يتبعه هذا الكورس: الجداول والصفوف ثم الاستعلام والتصفية ثم الربط والتجميع ومعالجة الأخطاء ثم التصميم المتقدم. وستجد هياكل البيانات (Data Structures: طرق تنظيم البيانات) ومعالجة الأخطاء (Error Handling: التعامل الآمن مع ما يفشل) في موضعهما الطبيعي قبل الموضوعات المتقدمة، لأن المتقدم يُبنى على الأساسي لا قبله."
+            ],
+            "en": [
+              "The course follows a logical order from basics through data structures and error handling to advanced topics, because advanced builds on basics."
+            ]
+          }
+        },
       {
         "title": {
           "ar": "بذرة البيانات: أنشئ الجداول التي يفترضها الكورس",
