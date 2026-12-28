@@ -610,6 +610,16 @@ export const courseCatalogMap: CourseDomain[] = [
         href: "/courses/data-visualization",
       },
       {
+        slug: "power-bi",
+        code: "Power BI",
+        titleAr:
+          "تحليل البيانات وذكاء الأعمال بـPower BI (Power BI for Data Analysis and Business Intelligence): من أول جدول مبيعات إلى لوحة تنفيذية مؤمنة",
+        titleEn:
+          "Power BI for Data Analysis and Business Intelligence: From Your First Sales Table to a Secured Executive Dashboard",
+        status: "available",
+        href: "/courses/power-bi",
+      },
+      {
         slug: "data-science",
         code: "DSci",
         titleAr:

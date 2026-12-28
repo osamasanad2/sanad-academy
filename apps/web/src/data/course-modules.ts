@@ -150,6 +150,10 @@ import { dataAnalysisUnit3Lessons } from "@/data/courses/data-analysis/unit-3-ad
 import { dataVisualizationUnit1Lessons } from "@/data/courses/data-visualization/unit-1-foundations-first-chart";
 import { dataVisualizationUnit2Lessons } from "@/data/courses/data-visualization/unit-2-chart-types";
 import { dataVisualizationUnit3Lessons } from "@/data/courses/data-visualization/unit-3-storytelling-dashboards-capstone";
+import { powerBiUnit1Lessons } from "@/data/courses/power-bi/unit-1-foundations-power-query-modeling";
+import { powerBiUnit2Lessons } from "@/data/courses/power-bi/unit-2-modeling-dax-core";
+import { powerBiUnit3Lessons } from "@/data/courses/power-bi/unit-3-advanced-dax-visuals-dashboards";
+import { powerBiUnit4Lessons } from "@/data/courses/power-bi/unit-4-security-service-performance-capstone";
 import { mlUnit1Lessons } from "@/data/courses/machine-learning/unit-1-foundations-supervised";
 import { mlUnit2Lessons } from "@/data/courses/machine-learning/unit-2-evaluation-unsupervised";
 import { mlUnit3Lessons } from "@/data/courses/machine-learning/unit-3-production-capstone";
@@ -2115,6 +2119,60 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       lessonSlugs: dataVisualizationUnit3Lessons.map((l) => l.slug),
     },
   ],
+  "power-bi": [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "الأساس وPower Query والنمذجة (Foundations, Power Query & Modeling): مكونات واتصال وتنظيف ونجمة بقبول حرفي",
+      titleEn:
+        "Foundations, Power Query & Modeling: Components, Connection, Cleaning & Star with Literal Acceptance",
+      descriptionAr:
+        "ما Power BI ومكوناته وتراخيص Windows وحساب العمل وبدائل Tableau وLooker Studio، تثبيت Desktop وأول بطاقة 300، اتصال مصادر Import وDirectQuery، Power Query تنظيفًا ودمجًا وإلحاقًا ومحورًا ومعاملات وطي استعلام، نمذجة نجمية حقائق وأبعاد وحبة، وبناء نموذج عملي بقائمة قبول 300 و210 و90 و190 و110. بوابة وحدة 60%.",
+      descriptionEn:
+        "What Power BI and its components are, Windows/work-account licensing, and Tableau/Looker Studio alternatives; Desktop installation and first 300 card; connecting sources with Import and DirectQuery; Power Query cleaning, merge, append, pivot, parameters, and query folding; star modeling with facts, dimensions, and grain; and a hands-on model build with acceptance list 300, 210, 90, 190, 110. 60% unit gate.",
+      lessonSlugs: powerBiUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "العلاقات وDAX الأساسي (Relationships & Core DAX): سياقات وCALCULATE وذكاء وقت",
+      titleEn:
+        "Relationships & Core DAX: Contexts, CALCULATE & Time Intelligence",
+      descriptionAr:
+        "علاقات واحد-لكثير واتجاه فلترة وعضو فارغ، جدول تواريخ متصل مميز وتسلسلات وسنة مالية، أعمدة محسوبة مقابل مقاييس وهامش 36%، سياقا صف وفلترة وانتقال سياق، CALCULATE وحصة Sara ‏53.33%، دوال تجميع وعلاقات وعد مميز، وذكاء وقت YTD فبراير 230 ونمو سنوي 228.57%. بوابة وحدة 60%.",
+      descriptionEn:
+        "One-to-many relationships, cross-filter direction, and blank member; contiguous marked date table, hierarchies, and fiscal year; calculated columns versus measures and 36% margin; row/filter context and context transition; CALCULATE and Sara's 53.33% share; aggregation and relationship functions with distinct count; and time intelligence with February YTD 230 and YoY 228.57%. 60% unit gate.",
+      lessonSlugs: powerBiUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "DAX متقدم وتصورات ولوحات (Advanced DAX, Visuals & Dashboards): ترتيب وتفاعل وKPI",
+      titleEn:
+        "Advanced DAX, Visuals & Dashboards: Ranking, Interaction & KPIs",
+      descriptionAr:
+        "متغيرات ومكرّرات متداخلة بحذر، ترتيب RANKX وأعلى عميلين 250 بتركيز 83.33%، تراكمي ومتوسط متحرك وشبه إضافي وWhat-if، اختيار تصورات بسؤال عمل، تنسيق وسمات وإمكانية وصول وعربي RTL، Drill-through وBookmarks وTooltips وSlicers متزامنة، ولوحة تنفيذية KPI بهدف وفرق وخطر. بوابة وحدة 60%.",
+      descriptionEn:
+        "Variables and carefully nested iterators; RANKX ranking and top-two customers 250 at 83.33% concentration; cumulative, moving average, semi-additive, and what-if; visual selection by business question; formatting, themes, accessibility, and Arabic RTL; drill-through, bookmarks, tooltips, and synced slicers; and an executive KPI dashboard with target, variance, and risk. 60% unit gate.",
+      lessonSlugs: powerBiUnit3Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-4",
+      order: 4,
+      titleAr:
+        "الأمن والخدمة والأداء والختامي (Security, Service, Performance & Capstone): RLS ونشر وحوكمة ولوحة تنفيذية",
+      titleEn:
+        "Security, Service, Performance & Capstone: RLS, Publishing, Governance & Executive Dashboard",
+      descriptionAr:
+        "أمن صفوف ثابت شمال 210 وجنوب 90 وديناميكي بـUSERPRINCIPALNAME وجدول صلاحيات محكوم، خدمة نشر ومساحات Dev/Test/Prod وتطبيقات مستهلكين، تحديث مجدول وبوابة بيانات لمصادر داخلية، تحسين أداء نموذج VertiPaq وتقارير وDAX وحوكمة مالك وتصديق ومراجعة، ومشروع لوحة تنفيذية ختامي بسلّم 100 نقطة وعرض نتيجة وخطر وتوصية. بوابة وحدة 60%.",
+      descriptionEn:
+        "Static row-level security North 210 and South 90 and dynamic RLS with USERPRINCIPALNAME and a governed permissions table; service publishing with Dev/Test/Prod workspaces and consumer apps; scheduled refresh and data gateway for internal sources; VertiPaq model, report, and DAX performance optimization with owner/certification/review governance; and an executive dashboard capstone with 100-point rubric and result/risk/recommendation presentation. 60% unit gate.",
+      lessonSlugs: powerBiUnit4Lessons.map((l) => l.slug),
+    },
+  ],
   "machine-learning": [
     {
       id: "module-1",
@@ -2892,7 +2950,7 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       lessonSlugs: iosUnit3Lessons.map((l) => l.slug),
     },
   ],
-  "compilers": [
+  compilers: [
     {
       id: "module-1",
       order: 1,

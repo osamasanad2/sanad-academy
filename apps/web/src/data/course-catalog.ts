@@ -144,6 +144,10 @@ import { dataAnalysisUnit3Lessons } from "@/data/courses/data-analysis/unit-3-ad
 import { dataVisualizationUnit1Lessons } from "@/data/courses/data-visualization/unit-1-foundations-first-chart";
 import { dataVisualizationUnit2Lessons } from "@/data/courses/data-visualization/unit-2-chart-types";
 import { dataVisualizationUnit3Lessons } from "@/data/courses/data-visualization/unit-3-storytelling-dashboards-capstone";
+import { powerBiUnit1Lessons } from "@/data/courses/power-bi/unit-1-foundations-power-query-modeling";
+import { powerBiUnit2Lessons } from "@/data/courses/power-bi/unit-2-modeling-dax-core";
+import { powerBiUnit3Lessons } from "@/data/courses/power-bi/unit-3-advanced-dax-visuals-dashboards";
+import { powerBiUnit4Lessons } from "@/data/courses/power-bi/unit-4-security-service-performance-capstone";
 import { mlUnit1Lessons } from "@/data/courses/machine-learning/unit-1-foundations-supervised";
 import { mlUnit2Lessons } from "@/data/courses/machine-learning/unit-2-evaluation-unsupervised";
 import { mlUnit3Lessons } from "@/data/courses/machine-learning/unit-3-production-capstone";
@@ -1949,6 +1953,48 @@ export const courseCatalog: Course[] = [
     ],
   },
   {
+    slug: "power-bi",
+    code: "Power BI",
+    playgroundMode: "readonly",
+    languageLabel: "Power BI / DAX / Power Query",
+    titleAr:
+      "تحليل البيانات وذكاء الأعمال بـPower BI (Power BI for Data Analysis and Business Intelligence): من أول جدول مبيعات إلى لوحة تنفيذية مؤمنة",
+    titleEn:
+      "Power BI for Data Analysis and Business Intelligence: From Your First Sales Table to a Secured Executive Dashboard",
+    descriptionAr:
+      "مسار عملي كامل في Power BI ضمن عائلة تحليل وهندسة البيانات بعد تحليل البيانات وتصورها، على جدول مبيعات صغير من 6 صفوف تتحقق من كل رقم فيه بيدك (إجمالي 300 وشمال 210 وجنوب 90): ما Power BI ومكوناته وصدق متطلبات Windows وحساب العمل والتراخيص وبدائل Tableau وLooker Studio، تثبيت Desktop وأول تقرير، اتصال مصادر واستيراد وDirectQuery، Power Query تنظيفًا ودمجًا وإلحاقًا ومحورًا ومعاملات وطي استعلام، نمذجة نجمية وحقائق وأبعاد وحبة وبناء نموذج عملي بقبول حرفي، علاقات واتجاه فلترة وجدول تواريخ وتسلسلات، DAX أعمدة مقابل مقاييس وسياقا صف وفلترة وCALCULATE ودوال تجميع وعلاقات وذكاء وقت YTD وMTD ونمو سنوي، DAX متقدم متغيرات ومكرّرات وترتيب وأعلى N وتراكمي ومتوسط متحرك، اختيار تصورات وتنسيق وسمات وإمكانية وصول وعربي RTL، تقارير تفاعلية Drill-through وBookmarks وTooltips ولوحات تنفيذية KPI، أمن صفوف ثابت وديناميكي بـUSERPRINCIPALNAME، خدمة نشر ومساحات عمل وتطبيقات وتحديث مجدول وبوابة بيانات، تحسين أداء نموذج وتقارير وDAX وحوكمة، ومشروع لوحة تنفيذية ختامي بسلّم تقييم 100 نقطة وبوابات وحدات 60% وشهادة. فيديو مقدمة الكورس مطلوب قبل فيديوهات الدروس.",
+    descriptionEn:
+      "A complete practical Power BI track in the data analysis and engineering family after data analysis and visualization, on a tiny 6-row sales table where you verify every number by hand (total 300, North 210, South 90): what Power BI and its components are with honest Windows, work-account, and licensing requirements and Tableau/Looker Studio alternatives; Desktop installation and first report; connecting sources with Import and DirectQuery; Power Query cleaning, merge, append, pivot, parameters, and query folding; star modeling with facts, dimensions, grain, and a hands-on model build with literal acceptance; relationships, cross-filter direction, date table, and hierarchies; DAX calculated columns versus measures, row and filter context, CALCULATE, aggregation and relationship functions, and time intelligence YTD, MTD, and YoY growth; advanced DAX variables, iterators, ranking, TopN, cumulative and moving average; visual selection, formatting, themes, accessibility, and Arabic RTL; interactive reports with drill-through, bookmarks, tooltips, and executive KPI dashboards; static and dynamic row-level security with USERPRINCIPALNAME; service publishing, workspaces, apps, scheduled refresh, and data gateway; model, report, and DAX performance optimization and governance; and an executive dashboard capstone with a 100-point rubric, 60% unit gates, and a certificate. A course intro video is required before lesson videos.",
+    levelAr: "مبتدئ إلى متقدم · Windows مطلوب لـDesktop",
+    levelEn: "Beginner to advanced · Windows required for Desktop",
+    roadmapAr: [
+      "ما Power BI ومكوناته وتراخيصه وبدائله وتثبيت Desktop وأول تقرير",
+      "اتصال مصادر وPower Query تنظيفًا ودمجًا ونمذجة نجمية بقبول حرفي",
+      "علاقات وجدول تواريخ وDAX سياقات وCALCULATE وذكاء وقت",
+      "DAX متقدم متغيرات وترتيب وتراكمي ومتوسط متحرك",
+      "تصورات وتنسيق ووصول وتقارير تفاعلية ولوحات KPI",
+      "أمن صفوف ثابت وديناميكي وخدمة ونشر وتحديث وبوابة",
+      "أداء نموذج وتقارير وDAX وحوكمة مالك ومراجعة",
+      "مشروع لوحة تنفيذية بسلّم 100 وبوابات 60% وشهادة",
+    ],
+    roadmapEn: [
+      "What Power BI is, components, licensing, alternatives, Desktop install, first report",
+      "Connecting sources, Power Query cleaning/merge, star modeling with literal acceptance",
+      "Relationships, date table, DAX contexts, CALCULATE, time intelligence",
+      "Advanced DAX variables, ranking, cumulative, moving average",
+      "Visuals, formatting, accessibility, interactive reports, KPI dashboards",
+      "Static/dynamic RLS, service publishing, refresh, gateway",
+      "Model, report, and DAX performance and owner/review governance",
+      "Executive dashboard capstone, rubric 100, 60% gates, certificate",
+    ],
+    lessons: [
+      ...powerBiUnit1Lessons,
+      ...powerBiUnit2Lessons,
+      ...powerBiUnit3Lessons,
+      ...powerBiUnit4Lessons,
+    ],
+  },
+  {
     slug: "machine-learning",
     code: "ML",
     playgroundMode: "readonly",
@@ -2155,7 +2201,8 @@ export const courseCatalog: Course[] = [
     descriptionEn:
       "A specialized MLOps track in the AI and machine learning domain starting from zero: what a model and deployment are in plain words, Python, Git, and Docker tools, a first served model with scikit-learn and FastAPI, data contracts, validation, and leakage, DVC data versioning and feature stores, repeatable training pipelines, MLflow experiment tracking and a governed model registry with rollback, container packaging, online, batch, and streaming serving and Kubernetes scaling, CI/CD/CT with quality gates, behavior and slice testing, shadow, canary, and A/B deployment, then four-layer monitoring, drift and feedback loops, scheduled retraining, security, privacy, and supply chain, governance, model cards, and fairness, cost, reliability, and incident runbooks, and a complete production-system capstone with a 100-point rubric, an interactive simulation in every lesson, 60% unit gates, and a certificate.",
     levelAr: "مبتدئ من الصفر إلى متقدم · Python أساسية تشرح عند الحاجة",
-    levelEn: "Beginner from zero to advanced · basic Python explained as needed",
+    levelEn:
+      "Beginner from zero to advanced · basic Python explained as needed",
     roadmapAr: [
       "ما النموذج والنشر وأدوات Python وGit وDocker من الصفر",
       "أول نموذج مخدوم وعقود بيانات وإصدار DVC ومخزن ميزات",
@@ -2176,11 +2223,7 @@ export const courseCatalog: Course[] = [
       "Security, privacy, governance, model cards, fairness",
       "Cost, reliability, production capstone rubric 100, certificate",
     ],
-    lessons: [
-      ...mlopsUnit1Lessons,
-      ...mlopsUnit2Lessons,
-      ...mlopsUnit3Lessons,
-    ],
+    lessons: [...mlopsUnit1Lessons, ...mlopsUnit2Lessons, ...mlopsUnit3Lessons],
   },
   {
     slug: "cloud-fundamentals",
