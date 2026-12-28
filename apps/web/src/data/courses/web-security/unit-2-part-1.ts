@@ -11,7 +11,7 @@ export const webSecurityUnit2Part1Lessons: CourseLesson[] = [
       "المصادقة بوابة كل شيء: كلمة مرور مسربة معاد استخدامها تفتح حسابات بلا أي ثغرة برمجية. نبني مصادقة حديثة: سياسة كلمات طويلة بلا قواعد تعقيد عقيمة، فحص كلمات مسربة، تجزئة Argon2id أو bcrypt بملح فريد، حد معدل وقفل تدريجي ضد حشو الاعتماديات، MFA وTOTP ومفاتيح مرور Passkeys مقاومة للتصيد، واستعادة حساب لا تكون الحلقة الأضعف.",
     summaryEn:
       "Authentication is the gate to everything: a leaked reused password opens accounts with no software flaw at all. We build modern authentication: long-password policy without sterile complexity rules, breached-password screening, Argon2id or bcrypt hashing with unique salts, rate limiting and progressive lockout against credential stuffing, MFA, TOTP, and phishing-resistant passkeys, and account recovery that is not the weakest link.",
-    duration: "70 دقيقة",
+    duration: "90 دقيقة",
     source: "https://pages.nist.gov/800-63-3/",
     prerequisitesAr: [
       "مدخل الأمن السيبراني: هوية وMFA بعمق مدخل؛ هنا عمق مطور الويب.",
@@ -468,7 +468,7 @@ export const webSecurityUnit2Part1Lessons: CourseLesson[] = [
       "بعد المصادقة تبدأ الجلسة: معرف عشوائي أو رمز يحمل هويتك في كل طلب، وسرقته سرقة حساب دون كلمة مرور. نضبط دورة الحياة كاملة: توليد عشوائي قوي، كوكيز محصنة، تدوير عند الدخول ورفع الصلاحية، انتهاء خامل ومطلق، إلغاء عند الخروج وتغيير الكلمة، وJWT بحدوده وخزنه الآمن، وOAuth وOIDC بتفويض لا مشاركة كلمات.",
     summaryEn:
       "After authentication the session begins: a random ID or token carrying your identity on every request, whose theft is account theft without a password. We tune the full lifecycle: strong random generation, hardened cookies, rotation at login and privilege elevation, idle and absolute expiry, revocation at logout and password change, JWT with its limits and safe storage, and OAuth/OIDC as delegation, not password sharing.",
-    duration: "70 دقيقة",
+    duration: "90 دقيقة",
     source:
       "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
     prerequisitesAr: [
@@ -922,7 +922,7 @@ export const webSecurityUnit2Part1Lessons: CourseLesson[] = [
       "المصادقة تثبت من أنت، والتفويض يقرر ما يحق لك — وخلطهما أشهر ثغرات الويب على الإطلاق. مستخدم مسجل يغير معرف فاتورة فيرى فاتورة غيره (IDOR)، أو ينادي API إدارة بلا دور مدير، أو يعدل حقل دور في طلب ملفه. نبني تفويضًا خادميًا لكل عملية وكائن: رفض افتراضي، RBAC وABAC، فحوص ملكية، قوائم حقول، واختبارات آلية بحسابين تمنع العودة.",
     summaryEn:
       "Authentication proves who you are; authorization decides what you may do—and confusing them is the most common web flaw of all. A logged-in user changes an invoice ID and sees another's invoice (IDOR), calls an admin API without an admin role, or edits a role field in their profile request. We build server-side authorization for every operation and object: default deny, RBAC and ABAC, ownership checks, field allowlists, and two-account automated tests preventing regression.",
-    duration: "70 دقيقة",
+    duration: "90 دقيقة",
     source:
       "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
     prerequisitesAr: [
@@ -1377,7 +1377,7 @@ export const webSecurityUnit2Part1Lessons: CourseLesson[] = [
       "ترويسات الأمان تعليمات من خادمك لمتصفح زائرك: CSP تحدد مصادر السكربت والمحتوى، HSTS تجبر HTTPS، nosniff تمنع تخمين النوع، Referrer-Policy تحد تسريب الروابط، Permissions-Policy تقفل قدرات الجهاز. مع TLS حديث وشهادات مدارة وتجديد تلقائي، تتحول حمايات كثيرة إلى افتراضيات متصفح صامتة — بشرط ضبطها واختبارها لا نسخها عمياء.",
     summaryEn:
       "Security headers are instructions from your server to your visitor's browser: CSP defines script and content sources, HSTS forces HTTPS, nosniff blocks type guessing, Referrer-Policy limits link leakage, Permissions-Policy locks device capabilities. With modern TLS, managed certificates, and automatic renewal, many protections become silent browser defaults—provided they are tuned and tested, not blindly copied.",
-    duration: "65 دقيقة",
+    duration: "85 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy",
     prerequisitesAr: [

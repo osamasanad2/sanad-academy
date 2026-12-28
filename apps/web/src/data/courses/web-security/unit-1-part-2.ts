@@ -11,7 +11,7 @@ export const webSecurityUnit1Part2Lessons: CourseLesson[] = [
       "حقن SQL من أقدم ثغرات الويب وأخطرها: مدخل مستخدم يدمج في نص استعلام فيتحول من بيانات إلى منطق SQL يغير معنى الاستعلام. الوقاية حاسمة ومعروفة منذ عقود: استعلامات مُعامَلة تفصل الكود عن البيانات فصلًا بنيويًا، مع ORM آمن، وقوائم سماح لما لا يُعامَل كأسماء الأعمدة والترتيب، وحساب قاعدة بيانات بأقل امتياز يحصر أثر أي خطأ. ندرس الآلية دفاعيًا لنغلقها لا لاستغلالها.",
     summaryEn:
       "SQL injection is among the oldest and most dangerous web flaws: user input concatenated into query text turns from data into SQL logic that changes the query's meaning. Prevention is decisive and decades-known: parameterized queries structurally separating code from data, safe ORM use, allowlists for what cannot be parameterized like column names and sort order, and a least-privilege database account containing any mistake. We study the mechanism defensively to close it, not exploit it.",
-    duration: "70 دقيقة",
+    duration: "90 دقيقة",
     source:
       "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
     prerequisitesAr: [
@@ -475,7 +475,7 @@ export const webSecurityUnit1Part2Lessons: CourseLesson[] = [
       "XSS زرع سكربت في صفحة يثق بها متصفح الضحية فيعمل بأصل موقعك: يقرأ الصفحة ويتصرف باسم المستخدم. أنواعه مخزن ومنعكس وقائم على DOM، ووقايته الأساسية ترميز مخرجات بحسب السياق وقوالب مرمزة تلقائيًا، وتعقيم صارم عند HTML الغني، وTrusted Types وCSP كطبقات تخفيف لا بدائل عن الترميز. ندرسه دفاعيًا بأمثلة شكلية آمنة في مختبرك.",
     summaryEn:
       "XSS plants script in a page the victim's browser trusts, running with your site's origin: reading the page and acting as the user. Its types are stored, reflected, and DOM-based; core prevention is contextual output encoding and auto-escaping templates, strict sanitization for rich HTML, and Trusted Types plus CSP as mitigation layers, not encoding substitutes. We study it defensively with safe-shaped examples in your lab.",
-    duration: "70 دقيقة",
+    duration: "85 دقيقة",
     source:
       "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
     prerequisitesAr: [
@@ -935,7 +935,7 @@ export const webSecurityUnit1Part2Lessons: CourseLesson[] = [
       "CSRF يستغل إرسال المتصفح الكوكيز تلقائيًا: موقع غريب يجعل متصفحك يرسل طلبًا مغيّرًا للحالة إلى موقع أنت مسجل فيه فينفذ بصلاحياتك. وخطف النقر يخفي موقعك في إطار شفاف ليخدع نقراتك. الوقاية منظومة: رمز CSRF لكل نموذج أو جلسة، SameSite، فحص Origin وReferer، طلبات GET بلا آثار جانبية، تأكيد وإعادة مصادقة للأفعال الحساسة، وframe-ancestors ضد التأطير.",
     summaryEn:
       "CSRF exploits the browser sending cookies automatically: a foreign site makes your browser send a state-changing request to a site where you are logged in, executing with your privileges. Clickjacking hides your site in a transparent frame to hijack your clicks. Defense is a system: CSRF tokens per form or session, SameSite, Origin and Referer checks, side-effect-free GETs, confirmation and re-authentication for sensitive actions, and frame-ancestors against framing.",
-    duration: "65 دقيقة",
+    duration: "90 دقيقة",
     source:
       "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
     prerequisitesAr: [

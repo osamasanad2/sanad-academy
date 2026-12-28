@@ -11,7 +11,7 @@ export const webSecurityUnit1Part1Lessons: CourseLesson[] = [
       "مدخل كورس أمن تطبيقات الويب رابع كورسات مجال الأمن السيبراني والشبكات بعد أساسيات الشبكات وLinux ومدخل إلى الأمن السيبراني. تطبيق الويب باب مفتوح للعالم كله: كل حقل وبارامتر وترويسة وملف مرفوع مدخل قد يصمم المهاجم قيمته. نبني هنا عقلية المدافع: رسم حدود الثقة، وتتبع رحلة الطلب من المتصفح إلى قاعدة البيانات، ونمذجة تهديدات عملية بأسئلة STRIDE قبل كتابة سطر واحد، بأخلاقية صارمة: دفاع واختبار مصرح فقط.",
     summaryEn:
       "Entry to Web Application Security, fourth in the cybersecurity and networking domain after Networking Fundamentals, Linux, and Introduction to Cybersecurity. A web app is a door open to the whole world: every field, parameter, header, and uploaded file is an input whose value an attacker may design. Here we build the defender's mindset: drawing trust boundaries, tracing a request from browser to database, and practical threat modeling with STRIDE questions before writing a line of code, under strict ethics: defense and authorized testing only.",
-    duration: "65 دقيقة",
+    duration: "100 دقيقة",
     source: "https://owasp.org/www-project-top-ten/",
     prerequisitesAr: [
       "موضع الكورس: مجال الأمن السيبراني والشبكات بعد الشبكات وLinux ومدخل الأمن السيبراني؛ نفترض HTML وJavaScript وأساسيات HTTP وباك إند بلغة ما.",
@@ -479,7 +479,7 @@ data leak -> authorization per object + encryption at rest + audit log`,
       "قائمة OWASP Top 10 هي الخريطة الأشهر لمخاطر تطبيقات الويب: تحكم وصول مكسور، فشل تشفير، حقن، تصميم غير آمن، إعداد خاطئ، مكونات ضعيفة، فشل مصادقة، فشل سلامة، ضعف تسجيل ومراقبة، وSSRF. نتعلم قراءتها كقائمة فحص دفاعية لا كترتيب مقدس، ونربط كل عائلة بدرسها في هذا الكورس وبضابطها الأول، مع التمييز بين القائمة ومرجع ASVS الأعمق للمتطلبات.",
     summaryEn:
       "The OWASP Top 10 is the best-known map of web application risks: broken access control, cryptographic failures, injection, insecure design, misconfiguration, vulnerable components, authentication failures, integrity failures, logging and monitoring failures, and SSRF. We learn to read it as a defensive checklist, not a sacred ranking, tying each family to its lesson in this course and its first control, and distinguishing the list from the deeper ASVS requirements reference.",
-    duration: "60 دقيقة",
+    duration: "95 دقيقة",
     source: "https://owasp.org/www-project-top-ten/",
     prerequisitesAr: [
       "الدرس السابق: حدود الثقة ونمذجة التهديدات.",
@@ -944,7 +944,7 @@ data leak -> authorization per object + encryption at rest + audit log`,
       "المتصفح حارس أمني صامت: سياسة نفس الأصل تمنع موقعًا من قراءة ردود موقع آخر، والكوكيز تحمل جلستك بصفات تحدد من يراها ومتى ترسل، وCORS استثناء مدروس يفتح بابًا محسوبًا لواجهات API. فهم هذه القواعد بدقة يفسر CSRF وXSS وسرقة الجلسات، ويمنع أخطاء قاتلة مثل عكس أي Origin مع السماح بالاعتماديات.",
     summaryEn:
       "The browser is a silent security guard: the same-origin policy stops one site reading another's responses, cookies carry your session with attributes deciding who sees them and when they are sent, and CORS is a deliberate exception opening a calculated door for APIs. Understanding these rules precisely explains CSRF, XSS, and session theft, and prevents fatal mistakes like reflecting any Origin while allowing credentials.",
-    duration: "65 دقيقة",
+    duration: "85 دقيقة",
     source: "https://developer.mozilla.org/en-US/docs/Web/Security",
     prerequisitesAr: [
       "أساسيات HTTP: طرق وترويسات وحالات وطلب ورد.",
@@ -1405,7 +1405,7 @@ data leak -> authorization per object + encryption at rest + audit log`,
       "أغلب ثغرات الحقن وXSS تبدأ من خلط البيانات بالأوامر. هذا الدرس يبني خط الدفاع الأول: تحقق خادمي بقوائم سماح وأنواع وأطوال ونطاقات، وتطبيع قبل الفحص، ثم ترميز مخرجات بحسب السياق — HTML وخاصية ورابط وJavaScript وCSS — لأن الترميز الصحيح في سياق خاطئ لا يحمي. قاعدة ذهبية: تحقق عند الدخول، ورمّز عند الخروج، ولا تثق ببيانات قاعدة بياناتك أيضًا.",
     summaryEn:
       "Most injection and XSS flaws begin by mixing data with commands. This lesson builds the first line of defense: server-side validation with allowlists, types, lengths, and ranges, canonicalization before checking, then output encoding by context—HTML, attribute, URL, JavaScript, CSS—because correct encoding in the wrong context does not protect. Golden rule: validate on input, encode on output, and do not trust even your own database data.",
-    duration: "65 دقيقة",
+    duration: "90 دقيقة",
     source:
       "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html",
     prerequisitesAr: [

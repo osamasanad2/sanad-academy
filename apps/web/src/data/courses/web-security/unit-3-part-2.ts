@@ -11,7 +11,7 @@ export const webSecurityUnit3Part2Lessons: CourseLesson[] = [
       "أمن بلا اختبار أمنية: اختبارات وحدة وتكامل لضوابطك، تحليل ثابت SAST يفحص كودًا، فحص ديناميكي DAST يفحص تطبيقًا يعمل في مختبر، SCA لتبعيات، فازينغ لمدخلات وAPI، واختبار اختراق مصرح بنطاق مكتوب عند نضج. نبني هرم اختبار أمني في CI ببوابات خطورة وإيجابيات كاذبة مدارة، دون تجريب على أنظمة غيرك أبدًا.",
     summaryEn:
       "Security without testing is wishful thinking: unit and integration tests for your controls, static analysis (SAST) examining code, dynamic scanning (DAST) examining a running app in a lab, SCA for dependencies, fuzzing for inputs and APIs, and authorized penetration testing with written scope at maturity. We build a security testing pyramid in CI with severity gates and managed false positives, never experimenting on others' systems.",
-    duration: "70 دقيقة",
+    duration: "90 دقيقة",
     source: "https://owasp.org/www-project-web-security-testing-guide/",
     prerequisitesAr: [
       "ضوابط الكورس كلها: تفويض وحقن وXSS وCSRF وSSRF ورفع.",
@@ -472,7 +472,7 @@ export const webSecurityUnit3Part2Lessons: CourseLesson[] = [
       "تعلم أمن الويب عمليًا يحتاج مختبرًا آمنًا: تطبيقات تدريب مقصودة الضعف كOWASP Juice Shop وWebGoat في عزل محلي، قواعد اشتباك وأخلاقيات صارمة، توثيق ملاحظات دفاعية، وإفصاح مسؤول عند اكتشاف عيب في نظام حقيقي بنطاق ومهلة وتقرير قابل إصلاح. المهارة بلا أخلاقيات خطر، والأخلاقيات بلا مهارة نية؛ نبنيهما معًا.",
     summaryEn:
       "Learning web security hands-on needs a safe lab: intentionally vulnerable training apps like OWASP Juice Shop and WebGoat in local isolation, strict rules of engagement and ethics, defensive note-taking, and responsible disclosure when finding a flaw in a real system, with scope, timeline, and a fixable report. Skill without ethics is danger; ethics without skill is intention; we build both together.",
-    duration: "65 دقيقة",
+    duration: "90 دقيقة",
     source: "https://owasp.org/www-project-juice-shop/",
     prerequisitesAr: [
       "الكورس كله: ضوابط دفاعية تطبق وتختبر في مختبر.",
@@ -938,7 +938,7 @@ export const webSecurityUnit3Part2Lessons: CourseLesson[] = [
       "مشروع ختامي يجمع الكورس كله: تطبيق ويب حقيقي النمط أو مختبرك تختاره، نموذج تهديدات وخريطة OWASP، تدقيق مصادقة وتفويض وحقن وXSS وCSRF وترويسات وSSRF ورفع وأسرار وAPI وتبعيات، خطة إصلاح مرتبة بأثر، اختبارات رجوع وبلاي بوك استجابة، وتقرير تنفيذي بسلّم التقييم 100 نقطة وشهادة إتمام وخطة تعلم تالية نحو مختبرات أخلاقية وSOC وتشفير وسحابة.",
     summaryEn:
       "A capstone combining the whole course: a realistic-pattern web app or your lab of choice, threat model and OWASP map, audit of authentication, authorization, injection, XSS, CSRF, headers, SSRF, upload, secrets, API, and dependencies, an impact-ordered remediation plan, regression tests and a response playbook, and an executive report with a 100-point rubric, completion certificate, and next learning plan toward ethical labs, SOC, cryptography, and cloud.",
-    duration: "90 دقيقة",
+    duration: "120 دقيقة",
     source:
       "https://owasp.org/www-project-application-security-verification-standard/",
     prerequisitesAr: [

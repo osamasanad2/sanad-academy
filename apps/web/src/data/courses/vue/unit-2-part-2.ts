@@ -9,7 +9,7 @@ export const vueUnit2Part2Lessons: CourseLesson[] = [
       "إتقان المكوّنات المدمجة المتقدمة في Vue 3.5 لبناء واجهات سلسة وقابلة للوصول: تحريك ظهور واختفاء العناصر والقوائم عبر `<Transition>` و`<TransitionGroup>` وأصناف CSS مع احترام تفضيل `prefers-reduced-motion`، ونقل النوافذ المنبثقة والأدراج إلى `<body>` عبر `<Teleport>` مع إدارة التركيز ومفتاح `Escape` والتنظيف الآمن، والحفاظ على حالة المكوّنات الديناميكية بذكاء عبر `<KeepAlive>` مع `include`/`max` وخطافات `onActivated` و`onDeactivated`.",
     summaryEn:
       "Mastering Vue 3.5 built-in structural components for smooth, accessible interfaces: animating enter/leave lifecycles and lists with `<Transition>`, `<TransitionGroup>`, and CSS transition classes while honoring `prefers-reduced-motion`; rendering modals and drawers into `<body>` with `<Teleport>`, focus management, `Escape` handling, and safe cleanup; and caching dynamic component instances cleanly with `<KeepAlive>`, `include`/`max`, and `onActivated`/`onDeactivated`.",
-    duration: "55 دقيقة",
+    duration: "120 دقيقة",
     source: "https://vuejs.org/guide/built-ins/transition.html",
     prerequisitesAr: [
       "إتقان أساسيات `<script setup lang=\"ts\">`، والخصائص `defineProps`، والأحداث `defineEmits`، و`useTemplateRef()` في Vue 3.5.",
@@ -1030,7 +1030,7 @@ onBeforeUnmount(() => {
       "فهم متى وكيف نستخدم التوجيهات المخصّصة (`Custom Directives`) للوصول المباشر منخفض المستوى إلى DOM (مثل `v-focus`) عبر خطافات `mounted` و`updated` و`unmounted`، ومعايير تفضيل المكوّنات والـComposables عليها، وبناء إضافات Vue مطبّعة بالكامل (`Typed Plugins`) مع `app.use()` و`InjectionKey`، وتجنّب ثغرات XSS عبر منع استخدام `innerHTML` داخل التوجيهات.",
     summaryEn:
       "Understanding when and how to author custom directives for low-level DOM access (such as `v-focus`) using `mounted`, `updated`, and `unmounted` hooks; knowing when to prefer components and composables instead; authoring strictly typed Vue plugins with `app.use()` and `InjectionKey`; and preventing DOM-based XSS by never using `innerHTML` inside directives.",
-    duration: "50 دقيقة",
+    duration: "110 دقيقة",
     source: "https://vuejs.org/guide/reusability/custom-directives.html",
     prerequisitesAr: [
       "إتقان `<script setup lang=\"ts\">`، والـComposables، و`provide`/`inject` مع `InjectionKey<T>`.",
@@ -1877,7 +1877,7 @@ const sampleTitle = "بناء إضافات وتوجيهات آمنة في Vue 3.
       "بناء تطبيقات Vue 3 شاملة وعالمية منذ اليوم الأول: المعالم الدلالية (`Semantic Landmarks`) وروابط التخطّي (`Skip Links`)، وحبس التركيز (`Focus Trap`) واستعادته في النوافذ المنبثقة، وإعلانات `aria-live` لتحديثات الحالة والمسارات، والتدويل المطبّع بـ`vue-i18n` مع صيغ الجمع والتنسيق المحلي، وخصائص CSS المنطقية (`ms-*` و`ps-*` و`text-start`) والتبديل الديناميكي للاتجاه `dir=\"rtl\"|\"ltr\"`.",
     summaryEn:
       "Building inclusive, multilingual Vue 3 applications from day one: semantic landmarks and skip links, keyboard focus traps and focus restoration for overlays, `aria-live` announcements for async status and route changes, strictly typed `vue-i18n` message schemas and pluralization, logical CSS properties (`ms-*`, `ps-*`, `text-start`), and dynamic `dir=\"rtl\"|\"ltr\"` synchronization.",
-    duration: "60 دقيقة",
+    duration: "115 دقيقة",
     source: "https://vuejs.org/guide/best-practices/accessibility.html",
     prerequisitesAr: [
       "إتقان مكوّنات Vue 3 و`useTemplateRef()` و`watchEffect()` و`<Teleport>`.",
