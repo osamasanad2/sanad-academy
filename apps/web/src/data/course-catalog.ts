@@ -144,6 +144,9 @@ import { dataAnalysisUnit3Lessons } from "@/data/courses/data-analysis/unit-3-ad
 import { dataVisualizationUnit1Lessons } from "@/data/courses/data-visualization/unit-1-foundations-first-chart";
 import { dataVisualizationUnit2Lessons } from "@/data/courses/data-visualization/unit-2-chart-types";
 import { dataVisualizationUnit3Lessons } from "@/data/courses/data-visualization/unit-3-storytelling-dashboards-capstone";
+import { tableauUnit1Lessons } from "@/data/courses/tableau/unit-1-foundations-first-charts";
+import { tableauUnit2Lessons } from "@/data/courses/tableau/unit-2-calculations-advanced-viz";
+import { tableauUnit3Lessons } from "@/data/courses/tableau/unit-3-dashboards-publishing-capstone";
 import { mlUnit1Lessons } from "@/data/courses/machine-learning/unit-1-foundations-supervised";
 import { mlUnit2Lessons } from "@/data/courses/machine-learning/unit-2-evaluation-unsupervised";
 import { mlUnit3Lessons } from "@/data/courses/machine-learning/unit-3-production-capstone";
@@ -1946,6 +1949,47 @@ export const courseCatalog: Course[] = [
       ...dataVisualizationUnit1Lessons,
       ...dataVisualizationUnit2Lessons,
       ...dataVisualizationUnit3Lessons,
+    ],
+  },
+  {
+    slug: "tableau",
+    code: "Tableau",
+    playgroundMode: "readonly",
+    languageLabel: "Tableau Desktop / Public / Cloud",
+    titleAr:
+      "تصور البيانات ولوحات المؤشرات بـTableau (Tableau for Data Visualization and Dashboards): من أول رسم إلى لوحة قرار منشورة بأمان",
+    titleEn:
+      "Tableau for Data Visualization and Dashboards: From First Chart to a Safely Published Decision Dashboard",
+    descriptionAr:
+      "كورس عملي من الصفر في عائلة تحليل وهندسة البيانات بعد تحليل البيانات وتصور البيانات، على بيانات متجر واحدة ترافقك طوال الكورس وبأداة Tableau الحقيقية خطوة بخطوة: ما Tableau وإصداراته بصدق كلفة وخصوصية (Public مجاني علني، Desktop وCloud/Server مدفوعان، وبدائل مجانية)، اتصال ملفات وقواعد وتنظيف Data Interpreter وPivot، علاقات وJoins وBlends وUnions بلا تضخيم أرقام، مستخلصات Hyper مقابل اتصال حي وتحديث مجدول، أبعاد ومقاييس ومنفصل ومتصل، رسوم أساسية واختيارها بسؤال العمل، فلاتر وترتيب تنفيذها وسياق Top N، ثم حقول محسوبة ومنطق ونص وتاريخ وتجميع، حسابات جدولية تراكمية وترتيب ونسبة، تعبيرات LOD بـFIXED وINCLUDE وEXCLUDE، معاملات ماذا لو ومجموعات ديناميكية وشرائح مركبة، خرائط بمعدلات عادلة ورسوم متقدمة حرارية ورصاصة وصندوق، وصولًا إلى تصميم لوحات مؤشرات وتفاعلات نقر وقصص سردية، نشر وصلاحيات وأمن صفوف واشتراكات وتنبيهات، تحسين أداء بقياس مسجل، مقارنة Power BI وTableau واختيار أداة بمعايير موزونة وتجربة إثبات، ومشروع ختامي لوحة تفاعلية كاملة بسلم تقييم 100 نقطة ومعرض أعمال، بمحاكاة تفاعلية لكل درس وبوابات وحدات 60% وشهادة. فيديو مقدمة الكورس مطلوب قبل دروسه وفق خطة إنتاج الفيديو.",
+    descriptionEn:
+      "A practical from-zero course in the data analysis and engineering family after Data Analysis and Data Visualization, on one store dataset accompanying you throughout, using the real Tableau tool step by step: what Tableau and its editions are with honest cost and privacy (Public free and public, Desktop and Cloud/Server paid, plus free alternatives); connecting files and databases with Data Interpreter and pivot cleanup; relationships, joins, blends, and unions without inflating numbers; Hyper extracts vs live connections and scheduled refresh; dimensions, measures, discrete and continuous; basic charts chosen by business question; filters and their order of operations with Top N context; then calculated fields with logic, string, date, and aggregation, table calculations for running totals, rank, and share, LOD expressions with FIXED, INCLUDE, and EXCLUDE, what-if parameters and dynamic sets with compound segments, fair-rate maps and advanced heatmap, bullet, and box charts, through dashboard design, click actions, and narrative stories, publishing with permissions, row security, subscriptions, and alerts, measured performance optimization, Power BI vs Tableau comparison and weighted tool choice with a proof trial, and a complete interactive dashboard capstone with a 100-point rubric and portfolio, with an interactive simulation in every lesson, 60% unit gates, and a certificate. A course intro video is required before its lessons per the video production plan.",
+    levelAr: "من الصفر إلى متوسط · بعد تحليل البيانات وتصور البيانات",
+    levelEn: "Zero beginner to intermediate · after Data Analysis and Data Visualization",
+    roadmapAr: [
+      "ما Tableau وإصداراته واتصال وتنظيف وعلاقات ومستخلصات",
+      "أبعاد ومقاييس ورسوم أساسية وفلاتر بترتيب تنفيذها",
+      "حقول محسوبة ومنطق ونص وتاريخ وتجميع بلا أخطاء نسب",
+      "حسابات جدولية وLOD ومعاملات ماذا لو ومجموعات ديناميكية",
+      "خرائط عادلة ورسوم متقدمة حرارية ورصاصة وصندوق",
+      "لوحات مؤشرات وتفاعلات نقر وقصص سردية لقرار",
+      "نشر وصلاحيات وأمن صفوف وأداء مقاس ومقارنة Power BI",
+      "مشروع لوحة تفاعلية ختامي بسلم 100 ومعرض أعمال وشهادة",
+    ],
+    roadmapEn: [
+      "What Tableau is, editions, connection, cleanup, relationships, extracts",
+      "Dimensions, measures, basic charts, filters in execution order",
+      "Calculated fields: logic, string, date, aggregation without ratio errors",
+      "Table calculations, LOD, what-if parameters, dynamic sets",
+      "Fair maps and advanced heatmap, bullet, and box charts",
+      "Dashboards, click actions, and narrative stories for decisions",
+      "Publishing, permissions, row security, measured performance, Power BI comparison",
+      "Interactive dashboard capstone, 100-point rubric, portfolio, certificate",
+    ],
+    lessons: [
+      ...tableauUnit1Lessons,
+      ...tableauUnit2Lessons,
+      ...tableauUnit3Lessons,
     ],
   },
   {

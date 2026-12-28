@@ -610,6 +610,16 @@ export const courseCatalogMap: CourseDomain[] = [
         href: "/courses/data-visualization",
       },
       {
+        slug: "tableau",
+        code: "Tableau",
+        titleAr:
+          "تصور البيانات ولوحات المؤشرات بـTableau (Tableau for Data Visualization and Dashboards): من أول رسم إلى لوحة قرار منشورة بأمان",
+        titleEn:
+          "Tableau for Data Visualization and Dashboards: From first chart to a safely published decision dashboard",
+        status: "available",
+        href: "/courses/tableau",
+      },
+      {
         slug: "data-science",
         code: "DSci",
         titleAr:
