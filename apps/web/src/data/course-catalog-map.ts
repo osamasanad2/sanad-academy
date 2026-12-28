@@ -239,9 +239,10 @@ export const courseCatalogMap: CourseDomain[] = [
       {
         slug: "computer-science-foundations",
         code: "CS",
-        titleAr: "مدخل إلى علوم الحاسوب",
+        titleAr: "مدخل إلى علوم الحاسوب (Introduction to Computer Science)",
         titleEn: "Introduction to computer science",
-        status: "planned",
+        status: "available",
+        href: "/courses/computer-science-foundations",
       },
       {
         slug: "computational-thinking",

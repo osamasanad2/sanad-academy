@@ -88,6 +88,9 @@ import { sqlUnit3Lessons } from "@/data/courses/sql/unit-3-design-operations";
 import { webSecurityUnit1Lessons } from "@/data/courses/web-security/unit-1-foundations-injection";
 import { webSecurityUnit2Lessons } from "@/data/courses/web-security/unit-2-identity-browser-server";
 import { webSecurityUnit3Lessons } from "@/data/courses/web-security/unit-3-secure-sdlc-capstone";
+import { csFoundationsUnit1Lessons } from "@/data/courses/computer-science-foundations/unit-1-data-logic";
+import { csFoundationsUnit2Lessons } from "@/data/courses/computer-science-foundations/unit-2-machine-software";
+import { csFoundationsUnit3Lessons } from "@/data/courses/computer-science-foundations/unit-3-theory-society-capstone";
 
 /** Minimum percentage required to pass any module exam or final course exam. */
 export const PASS_SCORE_THRESHOLD = 60;
@@ -1112,7 +1115,8 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
         "DDL types, integrity constraints, composite keys, delete behavior, and safe migrations; guarded DML insert, update, delete, UPSERT, and RETURNING; normalization 1NF to 3NF and schema design from requirements; indexes, EXPLAIN plans, and index-killing patterns; ACID transactions, isolation levels, deadlocks, and retry; and a production store capstone with bound-parameter injection security, least privilege, tested backup, 100-point rubric, and certificate.",
       lessonSlugs: sqlUnit3Lessons.map((l) => l.slug),
     },
-  ],  "web-security": [
+  ],
+  "web-security": [
     {
       id: "module-1",
       order: 1,
@@ -1151,6 +1155,47 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Secure design, business logic, abuse cases, transaction races, idempotency, and rate limits; API and GraphQL security with object authorization, limits, and contracts; dependencies, supply chain, SBOM, SCA, trusted builds, and hardened configuration; logging, monitoring, detection, and incident response with playbooks; SAST, DAST, SCA, fuzzing, and authorized penetration testing; a safe isolated lab and responsible disclosure; and a capstone auditing and hardening a complete app with a 100-point rubric and certificate.",
       lessonSlugs: webSecurityUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  "computer-science-foundations": [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "البيانات والمنطق والخوارزميات: حوسبة وتمثيل وعائم وبوابات وبحث وهياكل (Data, Logic & Algorithms)",
+      titleEn:
+        "Data, Logic & Algorithms: Computation, Representation, Floats, Gates, Search & Structures",
+      descriptionAr:
+        "ما علوم الحاسوب والحوسبة والتجريد وطبقات النظام، تمثيل بيانات بالبت والبايت والثنائي والسداسي عشر والمكمل الثنائي والفيض، أعداد عائمة ونصوص Unicode ووسائط وضغط، منطق بوليني وبوابات وجداول حقيقة ودائرة جمع، خوارزميات بحث وفرز وBig-O وتكرار وصحة، وهياكل بيانات ومكدسات وطوابير وأشجار وتجزئة وأنواع مجردة.",
+      descriptionEn:
+        "What computer science, computation, abstraction, and system layers are; data representation with bits, bytes, binary, hex, two's complement, and overflow; floating point, Unicode text, media, and compression; Boolean logic, gates, truth tables, and an adder circuit; search and sort algorithms, Big-O, recursion, and correctness; and data structures, stacks, queues, trees, hashing, and abstract types.",
+      lessonSlugs: csFoundationsUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "الآلة والبرمجيات: معمارية وأنظمة تشغيل ولغات ومترجمات وشبكات وأمن (Machine & Software)",
+      titleEn:
+        "Machine & Software: Architecture, Operating Systems, Languages, Compilers, Networks & Security",
+      descriptionAr:
+        "معمارية حاسوب ومعالج ودورة تعليمة وهرم ذاكرة وكاش ونوى وتواز، أنظمة تشغيل ونواة وعمليات وخيوط وجدولة وذاكرة افتراضية وملفات وصلاحيات، لغات برمجة وأنماط وأنواع وإدارة ذاكرة واختيار لغة، مترجمات ومفسرات وAST وآلات افتراضية وJIT، شبكات وإنترنت وحزم وDNS وTCP وUDP وHTTPS، وأمن وخصوصية وتشفير وتجزئة ومصادقة وأقل امتياز.",
+      descriptionEn:
+        "Computer architecture, CPU, instruction cycle, memory hierarchy, cache, cores, and parallelism; operating systems, kernel, processes, threads, scheduling, virtual memory, files, and permissions; programming languages, paradigms, types, memory management, and language choice; compilers, interpreters, AST, virtual machines, and JIT; networks and internet, packets, DNS, TCP, UDP, and HTTPS; and security and privacy, encryption, hashing, authentication, and least privilege.",
+      lessonSlugs: csFoundationsUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "النظرية والمجتمع والختامي: تورينغ وقواعد بيانات وتاريخ وأخلاق وحاسوب مصغر ومهنة (Theory, Society & Capstone)",
+      titleEn:
+        "Theory, Society & Capstone: Turing, Databases, History, Ethics, Mini Computer & Career",
+      descriptionAr:
+        "نظرية حوسبة وآلة تورينغ ومشكلة توقف وP مقابل NP وحوسبة كمومية، قواعد بيانات وجداول وSQL وفهارس ومعاملات ACID وNoSQL، تاريخ حوسبة من الخوارزمي وآدا لوفلايس إلى ويب وذكاء اصطناعي، أخلاقيات خصوصية وتحيز وإتاحة واستدامة ومسؤولية، مشروع ختامي محاكاة حاسوب مصغر بروبرك 100 نقطة، وخارطة طريق مهنية وخطة 90 يومًا ومعرض أعمال.",
+      descriptionEn:
+        "Theory of computation, Turing machine, halting problem, P versus NP, and quantum computing; databases, tables, SQL, indexes, ACID transactions, and NoSQL; history of computing from al-Khwarizmi and Ada Lovelace to web and AI; ethics of privacy, bias, accessibility, sustainability, and responsibility; a mini-computer capstone with a 100-point rubric; and a career roadmap with a 90-day plan and portfolio.",
+      lessonSlugs: csFoundationsUnit3Lessons.map((l) => l.slug),
     },
   ],
 };

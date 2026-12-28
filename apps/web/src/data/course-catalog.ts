@@ -82,6 +82,9 @@ import { sqlUnit3Lessons } from "@/data/courses/sql/unit-3-design-operations";
 import { webSecurityUnit1Lessons } from "@/data/courses/web-security/unit-1-foundations-injection";
 import { webSecurityUnit2Lessons } from "@/data/courses/web-security/unit-2-identity-browser-server";
 import { webSecurityUnit3Lessons } from "@/data/courses/web-security/unit-3-secure-sdlc-capstone";
+import { csFoundationsUnit1Lessons } from "@/data/courses/computer-science-foundations/unit-1-data-logic";
+import { csFoundationsUnit2Lessons } from "@/data/courses/computer-science-foundations/unit-2-machine-software";
+import { csFoundationsUnit3Lessons } from "@/data/courses/computer-science-foundations/unit-3-theory-society-capstone";
 
 export type { Course, CourseLesson };
 
@@ -1052,6 +1055,47 @@ export const courseCatalog: Course[] = [
       ...webSecurityUnit1Lessons,
       ...webSecurityUnit2Lessons,
       ...webSecurityUnit3Lessons,
+    ],
+  },
+  {
+    slug: "computer-science-foundations",
+    code: "CS",
+    playgroundMode: "readonly",
+    languageLabel: "Computer Science / Python",
+    titleAr:
+      "مدخل إلى علوم الحاسوب: من البت والمنطق إلى نظرية الحوسبة ومهنة (Introduction to Computer Science)",
+    titleEn:
+      "Introduction to Computer Science: From Bits and Logic to Theory and Career",
+    descriptionAr:
+      "مسار جامعي تأسيسي يفتتح مجال علوم الحاسوب والرياضيات وخريطة المجال كله بعمق مدخل قبل كورساته المتخصصة: ما علوم الحاسوب والحوسبة والتجريد وطبقات النظام، تمثيل بيانات بالبت والبايت والثنائي والسداسي عشر والمكمل الثنائي والفيض، أعداد عائمة IEEE 754 ونصوص Unicode وUTF-8 ووسائط وضغط، منطق بوليني وبوابات وجداول حقيقة ودي مورغان ودائرة جمع، خوارزميات بحث وفرز وBig-O وتكرار وصحة، هياكل بيانات ومكدسات وطوابير وأشجار وتجزئة وأنواع مجردة، ثم معمارية حاسوب ومعالج وهرم ذاكرة وكاش ونوى، أنظمة تشغيل ونواة وعمليات وجدولة وذاكرة افتراضية وملفات، لغات برمجة وأنماط وأنواع وإدارة ذاكرة واختيار لغة، مترجمات ومفسرات وAST وآلات افتراضية وJIT ورسائل أخطاء، شبكات وإنترنت وحزم وDNS وTCP وUDP وHTTP وHTTPS، أمن وخصوصية وتشفير وتجزئة ومصادقة وأقل امتياز، وصولًا إلى نظرية حوسبة وتورينغ ومشكلة توقف وP مقابل NP وحوسبة كمومية، قواعد بيانات وSQL وفهارس ومعاملات ACID، تاريخ حوسبة من الخوارزمي وآدا لوفلايس إلى ويب وذكاء اصطناعي، أخلاقيات خصوصية وتحيز وإتاحة واستدامة، مشروع ختامي محاكاة حاسوب مصغر بروبرك 100 نقطة، وخارطة طريق مهنية وخطة 90 يومًا، ببوابات وحدات 60% وشهادة.",
+    descriptionEn:
+      "A university-level foundations track opening the computer science and mathematics domain and mapping the whole field at entry depth before its specialized courses: what computer science, computation, abstraction, and system layers are; data representation with bits, bytes, binary, hex, two's complement, and overflow; IEEE 754 floating point, Unicode and UTF-8 text, media, and compression; Boolean logic, gates, truth tables, De Morgan, and an adder circuit; search and sort algorithms, Big-O, recursion, and correctness; data structures, stacks, queues, trees, hashing, and abstract types; then computer architecture, CPU, memory hierarchy, cache, and cores; operating systems, kernel, processes, scheduling, virtual memory, and files; programming languages, paradigms, types, memory management, and language choice; compilers, interpreters, AST, virtual machines, JIT, and error messages; networks and internet, packets, DNS, TCP, UDP, HTTP, and HTTPS; security and privacy, encryption, hashing, authentication, and least privilege; through theory of computation, Turing, halting problem, P versus NP, and quantum computing; databases, SQL, indexes, and ACID transactions; history of computing from al-Khwarizmi and Ada Lovelace to web and AI; ethics of privacy, bias, accessibility, and sustainability; a mini-computer capstone with a 100-point rubric; and a career roadmap with a 90-day plan, with 60% unit gates and a certificate.",
+    levelAr: "مبتدئ إلى متوسط",
+    levelEn: "Beginner to intermediate",
+    roadmapAr: [
+      "حوسبة وتجريد وطبقات نظام وتمثيل بيانات ثنائي (Computation and Binary Data)",
+      "عائم وUnicode ووسائط وضغط ومنطق وبوابات (Floating Point, Unicode, Logic Gates)",
+      "خوارزميات وBig-O وهياكل بيانات وتجريد (Algorithms and Data Structures)",
+      "معمارية ومعالج وذاكرة وأنظمة تشغيل وجدولة (Architecture and Operating Systems)",
+      "لغات وأنماط ومترجمات وآلات افتراضية (Languages and Compilers)",
+      "شبكات وإنترنت وأمن وخصوصية وتشفير (Networks and Security)",
+      "نظرية حوسبة وقواعد بيانات وتاريخ وأخلاقيات (Theory, Databases, History, Ethics)",
+      "مشروع حاسوب مصغر وخارطة طريق وشهادة إتمام (Capstone and Career Roadmap)",
+    ],
+    roadmapEn: [
+      "Computation, abstraction, layers, and binary data representation",
+      "Floating point, Unicode, media, compression, logic, and gates",
+      "Algorithms, Big-O, data structures, and abstraction",
+      "Architecture, CPU, memory, operating systems, and scheduling",
+      "Languages, paradigms, compilers, and virtual machines",
+      "Networks, internet, security, privacy, and encryption",
+      "Theory of computation, databases, history, and ethics",
+      "Mini-computer capstone, career roadmap, and completion certificate",
+    ],
+    lessons: [
+      ...csFoundationsUnit1Lessons,
+      ...csFoundationsUnit2Lessons,
+      ...csFoundationsUnit3Lessons,
     ],
   },
 ];
