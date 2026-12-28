@@ -53,6 +53,7 @@
     "sqlCourseDescription": "SQL fundamentals: querying, joins, aggregation, windows, design, indexes, transactions, and injection security.",
     "databaseCourseDescription": "Database fundamentals: modeling, normalization, indexes, transactions, security, distribution, and operations.",
     "webSecurityCourseDescription": "Web application security: OWASP, injection, XSS, CSRF, authentication, authorization, CSP, SSRF, security testing, and a safe lab.",
+    "mongodbCourseDescription": "MongoDB and NoSQL databases: documents, modeling, aggregation, indexes, transactions, replication, sharding, security, and operations.",
     "postgresqlCourseDescription": "PostgreSQL: types, JSONB, search, indexes, MVCC, transactions, RLS, PITR backup, failover, partitioning, and production monitoring.",
     "cloudSecurityCourseDescription": "Cloud security: shared responsibility, IAM, guardrails, networking, encryption, secrets, containers, DevSecOps, detection, response, and a secure landing zone.",
     "socCourseDescription": "Security operations and incident response (SOC): SIEM, detection, triage, investigation, containment, forensics, and a capstone simulation.",

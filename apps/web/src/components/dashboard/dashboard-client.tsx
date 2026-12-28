@@ -174,6 +174,9 @@ function DashboardStatsAndCertificates({
   const postgresqlProgress = useCourseProgress(
     courses[35]?.slug ?? "postgresql",
   );
+  const mongodbProgress = useCourseProgress(
+    courses[36]?.slug ?? "mongodb",
+  );
   const progressList = [
     htmlProgress,
     cssProgress,
@@ -211,6 +214,7 @@ function DashboardStatsAndCertificates({
     ccnpProgress,
     databaseProgress,
     postgresqlProgress,
+    mongodbProgress,
   ];
 
   let completedLessons = 0;

@@ -117,6 +117,9 @@ import { databaseUnit3Lessons } from "@/data/courses/database-fundamentals/unit-
 import { postgresqlUnit1Lessons } from "@/data/courses/postgresql/unit-1-foundations-modeling";
 import { postgresqlUnit2Lessons } from "@/data/courses/postgresql/unit-2-performance-concurrency";
 import { postgresqlUnit3Lessons } from "@/data/courses/postgresql/unit-3-operations-production";
+import { mongodbUnit1Lessons } from "@/data/courses/mongodb/unit-1-foundations-modeling";
+import { mongodbUnit2Lessons } from "@/data/courses/mongodb/unit-2-aggregation-indexes-apps";
+import { mongodbUnit3Lessons } from "@/data/courses/mongodb/unit-3-operations-scale-capstone";
 
 /** Minimum percentage required to pass any module exam or final course exam. */
 export const PASS_SCORE_THRESHOLD = 60;
@@ -1570,6 +1573,46 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Owner, app, and reporting roles with privileges, defaults, and tenant RLS with two-account testing; pg_hba, TLS verify-full, SCRAM, secrets, bound parameters against injection, and auditing; logical and base backup with WAL PITR, encrypted offsite, and restore drills; physical and logical replication with lag, slots, and consensus fenced failover; declarative partitioning and pruning, PgBouncer, scaling, and last-resort sharding; pg_stat_statements monitoring, locks, memory and checkpoint tuning, upgrades, and extensions; and a production SaaS store capstone with a 100-point rubric and certificate.",
       lessonSlugs: postgresqlUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  mongodb: [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "الأساسيات والنمذجة (Foundations & Modeling): مستندات (Documents) وCRUD ونمذجة (Modeling) وتحقق (Validation)",
+      titleEn: "Foundations & Modeling: Documents, CRUD, Modeling & Validation",
+      descriptionAr:
+        "عائلات NoSQL ونموذج المستند وBSON ومتى لا تستخدم MongoDB، إدخال وقراءة بمرشحات وإسقاط وفرز وترقيم صفحات بالمفتاح، تعديل ذري بعوامل وupsert وحذف محروس وbulkWrite، عوامل استعلام عميقة ومصفوفات و$elemMatch وغياب وNULL و$expr، نمذجة تضمين وإشارة ومرجع ممتد ومجموعة فرعية وحد 16MB، وأنماط مخطط متعدد الأشكال ودلو ومحسوب وتحقق $jsonSchema وإصدار مخطط.",
+      descriptionEn:
+        "NoSQL families, the document model, BSON, and when not to use MongoDB; insert and read with filters, projection, sorting, and keyset pagination; atomic operator updates, upsert, guarded deletes, and bulkWrite; deep query operators, arrays, $elemMatch, missing fields, NULL, and $expr; embed-versus-reference modeling, extended reference, subset pattern, and the 16MB limit; and polymorphic, bucket, and computed schema patterns with $jsonSchema validation and schema versioning.",
+      lessonSlugs: mongodbUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "التجميع والفهارس والتطبيقات (Aggregation, Indexes & Apps): خط تجميع (Pipeline) وفهارس (Indexes) ومعاملات (Transactions) وNode.js",
+      titleEn:
+        "Aggregation, Indexes & Apps: Pipeline, Indexes, Transactions & Node.js",
+      descriptionAr:
+        "خط تجميع بمراحل $match و$group و$project و$unwind وعدّادات شرطية، ربط $lookup وواجهات $facet ودلاء وتعابير تاريخ ونوافذ وحفظ تقارير $merge، فهارس مركّبة بقاعدة ESR وقراءة explain واستعلام مغطى، فهارس متخصصة فريدة ومتعددة مفاتيح ونصية وجغرافية وTTL وجزئية، معاملات متعددة المستندات ومخاوف قراءة وكتابة واتساق سببي، وتكامل Node.js وMongoose ومنع حقن NoSQL.",
+      descriptionEn:
+        "The aggregation pipeline with $match, $group, $project, $unwind, and conditional counters; $lookup joins, $facet views, buckets, date expressions, window functions, and $merge saved reports; compound indexes with the ESR rule, explain reading, and covered queries; specialized unique, multikey, text, geospatial, TTL, and partial indexes; multi-document transactions with read/write concerns and causal consistency; and Node.js and Mongoose integration with NoSQL injection prevention.",
+      lessonSlugs: mongodbUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "التشغيل والتوسّع والختامي (Operations, Scale & Capstone): نسخ (Replication) وتجزئة (Sharding) وأمن (Security) ومشروع إنتاجي",
+      titleEn:
+        "Operations, Scale & Capstone: Replication, Sharding, Security & Production Project",
+      descriptionAr:
+        "مجموعات نسخ وانتخاب وسجل عمليات وتفضيلات قراءة وحماية من تراجع، تجزئة ومفتاح تجزئة وقطع وموازن واستعلام موجه ومبعثر ونقاط ساخنة، أمن مصادقة وRBAC أقل امتياز وTLS وتشفير حقول وحقن بعمق، نسخ احتياطي واستعادة نقطة زمنية مجربة ومراقبة وبروفايلر وخطة حادث، منظومة Atlas بحث ومتجهات وتدفقات تغيير وترحيل من SQL، ومشروع ختامي طبقة بيانات متجر إنتاجية بروبرك 100 نقطة وشهادة.",
+      descriptionEn:
+        "Replica sets, elections, oplog, read preferences, and rollback protection; sharding, shard keys, chunks, balancing, targeted versus scatter queries, and hot spots; authentication, least-privilege RBAC, TLS, field encryption, and injection in depth; backup, tested point-in-time restore, monitoring, profiler, and incident planning; the Atlas ecosystem of Search, vectors, change streams, and SQL migration; and a production store data-layer capstone with a 100-point rubric and certificate.",
+      lessonSlugs: mongodbUnit3Lessons.map((l) => l.slug),
     },
   ],
 };

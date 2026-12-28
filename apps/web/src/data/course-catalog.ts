@@ -111,6 +111,9 @@ import { databaseUnit3Lessons } from "@/data/courses/database-fundamentals/unit-
 import { postgresqlUnit1Lessons } from "@/data/courses/postgresql/unit-1-foundations-modeling";
 import { postgresqlUnit2Lessons } from "@/data/courses/postgresql/unit-2-performance-concurrency";
 import { postgresqlUnit3Lessons } from "@/data/courses/postgresql/unit-3-operations-production";
+import { mongodbUnit1Lessons } from "@/data/courses/mongodb/unit-1-foundations-modeling";
+import { mongodbUnit2Lessons } from "@/data/courses/mongodb/unit-2-aggregation-indexes-apps";
+import { mongodbUnit3Lessons } from "@/data/courses/mongodb/unit-3-operations-scale-capstone";
 
 export type { Course, CourseLesson };
 
@@ -1407,6 +1410,47 @@ export const courseCatalog: Course[] = [
       ...postgresqlUnit1Lessons,
       ...postgresqlUnit2Lessons,
       ...postgresqlUnit3Lessons,
+    ],
+  },
+  {
+    slug: "mongodb",
+    code: "MongoDB",
+    playgroundMode: "readonly",
+    languageLabel: "MongoDB / mongosh & Node.js",
+    titleAr:
+      "MongoDB وقواعد NoSQL (MongoDB and NoSQL Databases): من أول مستند (Document) إلى طبقة بيانات إنتاجية",
+    titleEn:
+      "MongoDB and NoSQL Databases: From First Document to a Production Data Layer",
+    descriptionAr:
+      "مسار جامعي متخصص في MongoDB وقواعد NoSQL ضمن عائلة قواعد البيانات بعد أساسيات SQL، على متجر إلكتروني حقيقي يرافقك طوال الكورس: عائلات NoSQL ونموذج المستند وBSON ومتى لا تستخدم MongoDB، عمليات CRUD ومرشحات وإسقاط وترقيم صفحات، تعديل ذري وupsert وعمليات جماعية، عوامل استعلام عميقة ومصفوفات و$elemMatch وغياب وNULL، نمذجة تضمين وإشارة ومرجع ممتد ومجموعة فرعية، أنماط مخطط وتحقق $jsonSchema وإصدار مخطط، ثم خط تجميع $match و$group و$unwind وربط $lookup وواجهات $facet ونوافذ، فهارس مركّبة بقاعدة ESR وexplain واستعلام مغطى وفهارس متخصصة فريدة ونصية وجغرافية وTTL، معاملات متعددة المستندات ومخاوف اتساق، تكامل Node.js وMongoose ومنع حقن NoSQL، وصولًا إلى نسخ متماثل وانتخاب وتجزئة ومفتاح تجزئة وأمن RBAC وتشفير ونسخ احتياطي واستعادة مجربة ومراقبة وبحث Atlas ومتجهات وتدفقات تغيير وترحيل من SQL، ومشروع ختامي طبقة بيانات متجر إنتاجية بروبرك 100 نقطة، بمحاكاة تفاعلية لكل درس وبوابات وحدات 60% وشهادة.",
+    descriptionEn:
+      "A university-level specialized MongoDB and NoSQL track in the Databases family after SQL Fundamentals, on a real online store accompanying you throughout: NoSQL families, the document model, BSON, and when not to use MongoDB; CRUD, filters, projection, and pagination; atomic updates, upsert, and bulk operations; deep query operators, arrays, $elemMatch, missing fields, and NULL; embed-versus-reference modeling, extended reference, and subset patterns; schema patterns, $jsonSchema validation, and schema versioning; then the aggregation pipeline with $match, $group, $unwind, $lookup joins, $facet, and window functions; compound indexes with the ESR rule, explain, covered queries, and specialized unique, text, geospatial, and TTL indexes; multi-document transactions and consistency concerns; Node.js and Mongoose integration with NoSQL injection prevention; through replication and elections, sharding and shard keys, RBAC security and encryption, backup with tested restore and monitoring, Atlas Search, vector search, change streams, and SQL migration; and a production store data-layer capstone with a 100-point rubric, an interactive simulation in every lesson, 60% unit gates, and a certificate.",
+    levelAr: "متوسط إلى متقدم",
+    levelEn: "Intermediate to advanced",
+    roadmapAr: [
+      "NoSQL ونموذج مستند وBSON وCRUD ومرشحات وإسقاط",
+      "تعديل ذري وupsert وعوامل مصفوفات و$elemMatch وNULL",
+      "نمذجة تضمين وإشارة وأنماط مخطط وتحقق $jsonSchema",
+      "خط تجميع و$lookup و$facet ونوافذ وتقارير",
+      "فهارس ESR وexplain وفهارس متخصصة ومعاملات اتساق",
+      "تكامل Node.js وMongoose ومنع حقن NoSQL",
+      "نسخ متماثل وتجزئة وأمن وتشغيل وبحث Atlas وترحيل",
+      "مشروع ختامي طبقة بيانات إنتاجية بروبرك 100 وشهادة",
+    ],
+    roadmapEn: [
+      "NoSQL, document model, BSON, CRUD, filters, projection",
+      "Atomic updates, upsert, array operators, $elemMatch, NULL",
+      "Embed/reference modeling, schema patterns, $jsonSchema validation",
+      "Aggregation pipeline, $lookup, $facet, windows, reports",
+      "ESR indexes, explain, specialized indexes, consistency transactions",
+      "Node.js and Mongoose integration, NoSQL injection prevention",
+      "Replication, sharding, security, operations, Atlas Search, migration",
+      "Production data-layer capstone, 100-point rubric, certificate",
+    ],
+    lessons: [
+      ...mongodbUnit1Lessons,
+      ...mongodbUnit2Lessons,
+      ...mongodbUnit3Lessons,
     ],
   },
 ];

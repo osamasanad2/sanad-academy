@@ -496,9 +496,12 @@ export const courseCatalogMap: CourseDomain[] = [
       {
         slug: "mongodb",
         code: "MongoDB",
-        titleAr: "MongoDB وقواعد NoSQL",
-        titleEn: "MongoDB and NoSQL databases",
-        status: "planned",
+        titleAr:
+          "MongoDB وقواعد NoSQL (MongoDB and NoSQL Databases): من أول مستند (Document) إلى طبقة بيانات إنتاجية",
+        titleEn:
+          "MongoDB and NoSQL databases: from first document to a production data layer",
+        status: "available",
+        href: "/courses/mongodb",
       },
     ],
   },
