@@ -98,6 +98,9 @@ import { csFoundationsUnit3Lessons } from "@/data/courses/computer-science-found
 import { socUnit1Lessons } from "@/data/courses/soc-incident-response/unit-1-operations-detection";
 import { socUnit2Lessons } from "@/data/courses/soc-incident-response/unit-2-investigation-response";
 import { socUnit3Lessons } from "@/data/courses/soc-incident-response/unit-3-recovery-capstone";
+import { cloudSecurityUnit1Lessons } from "@/data/courses/cloud-security/unit-1-foundations-identity";
+import { cloudSecurityUnit2Lessons } from "@/data/courses/cloud-security/unit-2-platform-devsecops";
+import { cloudSecurityUnit3Lessons } from "@/data/courses/cloud-security/unit-3-operations-governance";
 
 export type { Course, CourseLesson };
 
@@ -1233,5 +1236,46 @@ export const courseCatalog: Course[] = [
       "Metrics, maturity, safe lab, capstone with 100-point rubric and certificate",
     ],
     lessons: [...socUnit1Lessons, ...socUnit2Lessons, ...socUnit3Lessons],
+  },
+  {
+    slug: "cloud-security",
+    code: "CloudSec",
+    playgroundMode: "readonly",
+    languageLabel: "Cloud Security / AWS · Azure · Google Cloud",
+    titleAr:
+      "أمن الحوسبة السحابية (Cloud Security): من المسؤولية المشتركة إلى منطقة هبوط آمنة مدققة",
+    titleEn:
+      "Cloud Security: From the Shared Responsibility Model to an Audited Secure Landing Zone",
+    descriptionAr:
+      "مسار جامعي متخصص في أمن الحوسبة السحابية ضمن مجال الأمن السيبراني بعد مدخل الأمن السيبراني وأمن تطبيقات الويب وأساسيات الشبكات وLinux، دفاعي أخلاقي متعدد السحابات: مسؤولية مشتركة ومنطقة هبوط آمنة، هوية IAM وأقل امتياز واتحاد وMFA، منظمات وحسابات متعددة وحواجز حماية، شبكة سحابية خاصة وحافة WAF، حماية بيانات وتشفير مغلف KMS، أسرار وهوية عبء عمل وOIDC، سجلات تدقيق وجرد وتنبيهات، ثم تحصين حوسبة وصور ذهبية وIMDSv2، حاويات وKubernetes، خادميات وخدمات مُدارة، بنية ككود وسياسات ككود، DevSecOps وسلسلة إمداد وSBOM وتوقيع، قواعد وتخزين ونسخ مقفلة ضد فدية، مرونة وأمن كلفة، وصولًا إلى وضعية CSPM وCNAPP ومسارات هجوم، هندسة كشف وربط إشارات، استجابة حوادث سحابية، امتثال وحوكمة وأدلة مستمرة، ثقة معدومة وتعدد سحابات وSaaS، مراجعة معمارية آمنة، ومشروع ختامي منطقة هبوط آمنة مدققة بروبرك 100 نقطة، بمحاكاة تفاعلية لكل درس وبوابات وحدات 60% وشهادة.",
+    descriptionEn:
+      "A university-level specialized cloud security track in the cybersecurity domain after Cybersecurity Foundations, Web Application Security, Networking Fundamentals, and Linux; defensive, ethical, and multi-cloud: shared responsibility and secure landing zones; IAM identity, least privilege, federation, and MFA; organizations, multi-account strategy, and guardrails; private cloud networking and WAF edge; data protection and KMS envelope encryption; secrets, workload identity, and OIDC; audit logging, inventory, and alerting; then compute hardening, golden images, and IMDSv2; containers and Kubernetes; serverless and managed services; infrastructure and policy as code; DevSecOps, supply chain, SBOM, and signing; databases, storage, and locked backups against ransomware; resilience and cost security; through CSPM/CNAPP posture and attack paths, detection engineering and signal correlation, cloud incident response, compliance and governance with continuous evidence, zero trust, multi-cloud and SaaS, secure architecture review, and a capstone audited secure landing zone with a 100-point rubric, an interactive simulation in every lesson, 60% unit gates, and a certificate.",
+    levelAr: "متوسط إلى متقدم",
+    levelEn: "Intermediate to advanced",
+    roadmapAr: [
+      "مسؤولية مشتركة ومنطقة هبوط وهوية IAM وأقل امتياز",
+      "منظمات وحواجز وشبكة خاصة وحافة WAF",
+      "بيانات وتشفير KMS وأسرار OIDC وسجلات وجرد",
+      "حوسبة وحاويات Kubernetes وخادميات آمنة",
+      "بنية ككود وDevSecOps وسلسلة إمداد وSBOM",
+      "قواعد ونسخ مقفلة ومرونة وأمن كلفة",
+      "وضعية CSPM وكشف واستجابة وامتثال وثقة معدومة",
+      "مراجعة معمارية ومشروع منطقة هبوط بروبرك 100 وشهادة",
+    ],
+    roadmapEn: [
+      "Shared responsibility, landing zones, IAM, least privilege",
+      "Organizations, guardrails, private networking, WAF edge",
+      "Data, KMS encryption, OIDC secrets, logging, inventory",
+      "Secure compute, Kubernetes containers, serverless",
+      "IaC, DevSecOps, supply chain, and SBOM",
+      "Databases, locked backups, resilience, cost security",
+      "CSPM posture, detection, response, compliance, zero trust",
+      "Architecture review and landing-zone capstone, 100-point rubric, certificate",
+    ],
+    lessons: [
+      ...cloudSecurityUnit1Lessons,
+      ...cloudSecurityUnit2Lessons,
+      ...cloudSecurityUnit3Lessons,
+    ],
   },
 ];

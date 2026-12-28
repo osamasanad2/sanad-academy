@@ -104,6 +104,9 @@ import { csFoundationsUnit3Lessons } from "@/data/courses/computer-science-found
 import { socUnit1Lessons } from "@/data/courses/soc-incident-response/unit-1-operations-detection";
 import { socUnit2Lessons } from "@/data/courses/soc-incident-response/unit-2-investigation-response";
 import { socUnit3Lessons } from "@/data/courses/soc-incident-response/unit-3-recovery-capstone";
+import { cloudSecurityUnit1Lessons } from "@/data/courses/cloud-security/unit-1-foundations-identity";
+import { cloudSecurityUnit2Lessons } from "@/data/courses/cloud-security/unit-2-platform-devsecops";
+import { cloudSecurityUnit3Lessons } from "@/data/courses/cloud-security/unit-3-operations-governance";
 
 /** Minimum percentage required to pass any module exam or final course exam. */
 export const PASS_SCORE_THRESHOLD = 60;
@@ -1380,6 +1383,47 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Short/long containment, eradication, and recovery decisions with trade-offs, authorities, transition criteria, and decision log; digital forensics with imaging, hash verification, chain of custody, and professional boundaries; incident communications by audience and cadence, legal notification obligations, and panic-free ransomware governance; executable playbooks and measured tabletop exercises with injects; time, quality, coverage, and health metrics, process maturity, and analyst burnout; a safe isolated home SOC lab with synthetic logs, portfolio, and career path; and a capstone escalating full-incident simulation with a 100-point rubric, sixty to pass with no zero axis, and a certificate.",
       lessonSlugs: socUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  "cloud-security": [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "الأساسيات والهوية والبيانات (Foundations, Identity & Data): مسؤولية مشتركة وIAM ومنظمات وشبكة وتشفير وأسرار وسجلات",
+      titleEn:
+        "Foundations, Identity & Data: Shared Responsibility, IAM, Organizations, Network, Encryption, Secrets & Logging",
+      descriptionAr:
+        "مسؤولية مشتركة ونماذج IaaS وPaaS وSaaS ومنطقة هبوط آمنة، هوية IAM وأقل امتياز وأدوار واتحاد SSO وMFA، منظمات وحسابات متعددة وحواجز وقائية وكاشفة، شبكة سحابية خاصة وتقسيم ونقاط نهاية خاصة وخروج مضبوط وحافة WAF، حماية بيانات وتصنيف وتشفير مغلف KMS وحظر تخزين عام، أسرار خزنة وهوية عبء عمل واتحاد OIDC ومسح أسرار، وسجلات تدقيق مركزية وجرد موارد وتنبيهات أفعال حساسة.",
+      descriptionEn:
+        "Shared responsibility across IaaS, PaaS, and SaaS with secure landing zones; IAM identity, least privilege, roles, SSO federation, and MFA; organizations, multi-account strategy, and preventive/detective guardrails; private cloud networking, segmentation, private endpoints, controlled egress, and WAF edge; data protection, classification, KMS envelope encryption, and public-storage blocking; vault secrets, workload identity, OIDC federation, and secret scanning; and central audit logging, asset inventory, and sensitive-action alerting.",
+      lessonSlugs: cloudSecurityUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "المنصات وDevSecOps (Platforms & DevSecOps): حوسبة وحاويات وخادميات وبنية ككود وسلسلة إمداد ونسخ ومرونة",
+      titleEn:
+        "Platforms & DevSecOps: Compute, Containers, Serverless, IaC, Supply Chain, Backups & Resilience",
+      descriptionAr:
+        "تحصين حوسبة بصور ذهبية وتحديثات مقاسة وإدارة بالهوية وحماية IMDSv2 وبنية غير قابلة للتعديل، حاويات وKubernetes بصور موقعة ومعايير مقيدة وسياسات شبكة وRBAC ضيق ومراقبة وقت تشغيل، خادميات وخدمات مُدارة بأدوار ضيقة وتحقق أحداث وحدود كلفة وتتبع، بنية ككود وفحص IaC وسياسات ككود وحالة محمية وكشف انحراف، DevSecOps وبوابات فحص وSBOM وتوقيع ومصدر بناء SLSA، قواعد وتخزين ولقطات ونسخ مقفلة واستعادة زمنية ضد فدية، ومرونة مناطق توافر وحصص وميزانيات وتدهور رشيق واستعادة كوارث مجربة.",
+      descriptionEn:
+        "Compute hardening with golden images, measured patching, identity administration, IMDSv2 protection, and immutable infrastructure; containers and Kubernetes with signed images, Restricted standards, network policies, narrow RBAC, and runtime monitoring; serverless and managed services with narrow roles, event validation, cost limits, and tracing; infrastructure as code with IaC scanning, policy as code, protected state, and drift detection; DevSecOps scan gates, SBOM, signing, and SLSA provenance; databases, storage, snapshots, locked backups, and point-in-time recovery against ransomware; and availability-zone resilience, quotas, budgets, graceful degradation, and drilled disaster recovery.",
+      lessonSlugs: cloudSecurityUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "التشغيل والحوكمة والختامي (Operations, Governance & Capstone): وضعية وكشف واستجابة وامتثال وثقة معدومة ومعمارية",
+      titleEn:
+        "Operations, Governance & Capstone: Posture, Detection, Response, Compliance, Zero Trust & Architecture",
+      descriptionAr:
+        "إدارة وضعية CSPM وCNAPP ومسارات هجوم وإصلاح مصدر وحواجز، هندسة كشف مُدار وقواعد مخصصة وربط إشارات SIEM ومحاكاة آمنة، استجابة حوادث سحابية ببلاي بوك واحتواء هوية وحفظ أدلة واستعادة نظيفة، امتثال وحوكمة بأطر CIS وNIST وISO 27001 وSOC 2 وإقامة بيانات وأدلة مستمرة وسجل مخاطر، ثقة معدومة وZTNA وتعدد سحابات وSaaS ظل، مراجعة معمارية آمنة بحدود ثقة ونمذجة تهديدات وقرارات مقايضة واختبار مصرح، ومشروع ختامي منطقة هبوط آمنة مدققة بروبرك 100 نقطة وشهادة.",
+      descriptionEn:
+        "CSPM/CNAPP posture management, attack paths, source remediation, and guardrails; managed detection engineering, custom rules, SIEM signal correlation, and safe simulation; cloud incident response with playbooks, identity containment, evidence preservation, and clean recovery; compliance and governance across CIS, NIST, ISO 27001, and SOC 2 with data residency, continuous evidence, and a risk register; zero trust, ZTNA, multi-cloud, and shadow SaaS; secure architecture review with trust boundaries, threat modeling, trade-off decisions, and authorized testing; and a capstone audited secure landing zone with a 100-point rubric and certificate.",
+      lessonSlugs: cloudSecurityUnit3Lessons.map((l) => l.slug),
     },
   ],
 };
