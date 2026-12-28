@@ -46,6 +46,7 @@
     "phpCourseDescription": "PHP 8.3+ الحديثة: أنواع صارمة وPDO آمن ومصادقة وأطر ونشر إنتاجي.",
     "laravelCourseDescription": "Laravel 11/12: Eloquent ومصادقة وSanctum وطوابير واختبار ونشر إنتاجي.",
     "networkingCourseDescription": "أساسيات الشبكات: عنونة وتقسيم وبروتوكولات وتشخيص وWi-Fi وVPN وIPv6 وسحابة.",
+    "ccnpCourseDescription": "CCNP احترافي: تبديل حرم وتوجيه OSPF وBGP وWAN وأمن وجودة خدمة وأتمتة وتشخيص ومشروع ختامي.",
     "linuxCourseDescription": "Linux وسطر الأوامر: توزيعات وصلاحيات وbash وsystemd وSSH وأمان وخادم إنتاجي.",
     "cybersecurityCourseDescription": "مدخل إلى الأمن السيبراني: CIA وهوية وتشفير وتصيد وشبكات وثغرات ونسخ واستجابة حوادث.",
     "ccnaCourseDescription": "تأهيل CCNA 200-301: أساسيات ووصول واتصال IP وخدمات وأمن وأتمتة بمحاكاة تفاعلية ومشروع شركة.",

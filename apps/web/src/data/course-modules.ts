@@ -107,6 +107,10 @@ import { socUnit3Lessons } from "@/data/courses/soc-incident-response/unit-3-rec
 import { cloudSecurityUnit1Lessons } from "@/data/courses/cloud-security/unit-1-foundations-identity";
 import { cloudSecurityUnit2Lessons } from "@/data/courses/cloud-security/unit-2-platform-devsecops";
 import { cloudSecurityUnit3Lessons } from "@/data/courses/cloud-security/unit-3-operations-governance";
+import { ccnpUnit1Lessons } from "@/data/courses/ccnp/unit-1-enterprise-switching";
+import { ccnpUnit2Lessons } from "@/data/courses/ccnp/unit-2-advanced-routing";
+import { ccnpUnit3Lessons } from "@/data/courses/ccnp/unit-3-wan-security-qos";
+import { ccnpUnit4Lessons } from "@/data/courses/ccnp/unit-4-automation-operations-capstone";
 
 /** Minimum percentage required to pass any module exam or final course exam. */
 export const PASS_SCORE_THRESHOLD = 60;
@@ -1424,6 +1428,60 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "CSPM/CNAPP posture management, attack paths, source remediation, and guardrails; managed detection engineering, custom rules, SIEM signal correlation, and safe simulation; cloud incident response with playbooks, identity containment, evidence preservation, and clean recovery; compliance and governance across CIS, NIST, ISO 27001, and SOC 2 with data residency, continuous evidence, and a risk register; zero trust, ZTNA, multi-cloud, and shadow SaaS; secure architecture review with trust boundaries, threat modeling, trade-off decisions, and authorized testing; and a capstone audited secure landing zone with a 100-point rubric and certificate.",
       lessonSlugs: cloudSecurityUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  ccnp: [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "تبديل مؤسسي وحرم (Enterprise Switching & Campus): معمارية وVLAN وSTP وحزم وبوابات وحمايات وNAC وبث متعدد",
+      titleEn:
+        "Enterprise Switching & Campus: Architecture, VLANs, STP, Bundles, Gateways, Protections, NAC & Multicast",
+      descriptionAr:
+        "معمارية حرم هرمية ثلاثية ومنهارة وتصميم على الورق، VLAN وجذوع مقيدة وVTP ومخاطره، STP وRSTP وMST وحمايات جذور، تجميع روابط EtherChannel وLACP وتجزئة تدفقات، بوابات FHRP متقاطعة بمحاذاة جذور وتتبع صعود، أمن منافذ وتجسس DHCP وفحص ARP، تحكم وصول 802.1X وNAC بهوية وVLAN ديناميكية، بث متعدد IGMP وPIM، ومشروع تصميم حرم مؤسسي باختبارات قبول وروبرك. محاكاة Packet Tracer في كل درس وبوابة وحدة 60%.",
+      descriptionEn:
+        "Hierarchical three-tier and collapsed-core campus architecture designed on paper; VLANs, restricted trunks, and VTP risks; STP, RSTP, and MST with root protections; EtherChannel and LACP link aggregation with flow hashing; crossed FHRP gateways with root alignment and uplink tracking; port security, DHCP snooping, and ARP inspection; 802.1X NAC with identity and dynamic VLANs; IGMP and PIM multicast; and an enterprise campus design project with acceptance tests and rubric. Packet Tracer simulation in every lesson and a 60% unit gate.",
+      lessonSlugs: ccnpUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "توجيه متقدم (Advanced Routing): جدول وCEF وEIGRP وOSPF وBGP وإعادة توزيع وVRF",
+      titleEn:
+        "Advanced Routing: Table & CEF, EIGRP, OSPF, BGP, Redistribution & VRF",
+      descriptionAr:
+        "جدول توجيه وترتيب اختيار مسار وCEF وECMP ومسارات عائمة، EIGRP بمقياس مركب وDUAL وخلف ممكن وتلخيص، OSPF متعدد المناطق وأنواع LSA ومناطق عنيدة وNSSA، توجيه IPv6 وOSPFv3 وNDP وحماياته، BGP أنظمة مستقلة وجيرة وسياسات سمات وهندسة مزودين، إعادة توزيع بوسوم وترشيح ضد تغذية راجعة، VRF وتوجيه سياساتي وIP SLA، ومشروع تصميم توجيه مؤسسي بتقارب مقاس. محاكاة Packet Tracer في كل درس وبوابة وحدة 60%.",
+      descriptionEn:
+        "Routing table, path-selection order, CEF, ECMP, and floating routes; EIGRP composite metric, DUAL, feasible successors, and summarization; multi-area OSPF, LSA types, stub and NSSA areas; IPv6 routing, OSPFv3, NDP, and its protections; BGP autonomous systems, peering, attribute policy, and provider engineering; tagged redistribution and filtering against feedback; VRF, policy-based routing, and IP SLA; and an enterprise routing design project with measured convergence. Packet Tracer simulation in every lesson and a 60% unit gate.",
+      lessonSlugs: ccnpUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "شبكات واسعة وأمن وجودة خدمة (WAN, Security & QoS): MPLS وSD-WAN وأنفاق وحافة وAAA ولاسلكي ومراقبة",
+      titleEn:
+        "WAN, Security & QoS: MPLS, SD-WAN, Tunnels, Edge, AAA, Wireless & Monitoring",
+      descriptionAr:
+        "شبكات واسعة MPLS وSD-WAN وسياسة تطبيق بروابط مستقلة، أنفاق GRE وIPsec وDMVPN بمركز وفروع، حافة NAT وACL وجدار مناطق وترشيح انتحال، AAA وRADIUS وTACACS+ وأدوار إدارة آمنة، جودة خدمة تصنيفًا ووسمًا وطوابير وشرطة وتشكيلًا وإسقاطًا مبكرًا، لاسلكي مؤسسي WLC وتجوال وWPA3 وفصل ضيوف، ضمان شبكة SNMP وNetFlow وسجلات وخطوط أساس، ومشروع فرع متكامل باختبارات سقوط وذروة ودخيل. محاكاة Packet Tracer في كل درس وبوابة وحدة 60%.",
+      descriptionEn:
+        "WAN with MPLS, SD-WAN, and application policy over independent links; GRE, IPsec, and DMVPN hub-and-spoke tunnels; NAT, ACL, and zone-firewall edge with anti-spoofing; AAA, RADIUS, TACACS+, and secure management roles; QoS classification, marking, queuing, policing, shaping, and early drop; enterprise wireless with WLC, roaming, WPA3, and guest separation; network assurance with SNMP, NetFlow, logs, and baselines; and an integrated branch project with failure, peak, and intruder tests. Packet Tracer simulation in every lesson and a 60% unit gate.",
+      lessonSlugs: ccnpUnit3Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-4",
+      order: 4,
+      titleAr:
+        "أتمتة وتشغيل وختامي (Automation, Operations & Capstone): VXLAN وAPI وPython وGit وتشخيص وتوفر",
+      titleEn:
+        "Automation, Operations & Capstone: VXLAN, APIs, Python, Git, Troubleshooting & Availability",
+      descriptionAr:
+        "افتراضية VXLAN وEVPN وورقة وعمود مراكز بيانات، واجهات REST وNETCONF وRESTCONF ونماذج YANG وقياس تدفقي، أتمتة Python وNetmiko وNAPALM وAnsible قابلة تكرار، إدارة تهيئة Git ومصدر حقيقة وكشف انحراف واستعادة مختبرة، منهجية استكشاف أخطاء ومختبرات أعطال متعددة الطبقات، أداء وسعة وعنق زجاجة وتخطيط نمو، توفر عالٍ بلا نقطة فشل واحدة وأهداف RTO وRPO، ومشروع ختامي شبكة مؤسسة كاملة بروبرك 100 نقطة وشهادة. محاكاة Packet Tracer في كل درس وبوابة وحدة 60%.",
+      descriptionEn:
+        "VXLAN and EVPN virtualization with leaf-spine data centers; REST, NETCONF, and RESTCONF APIs with YANG models and streaming telemetry; Python, Netmiko, NAPALM, and Ansible idempotent automation; Git configuration management, source of truth, drift detection, and tested restore; troubleshooting methodology and multi-layer fault labs; performance, capacity, bottlenecks, and growth planning; high availability with no single point of failure and RTO/RPO objectives; and a complete enterprise-network capstone with a 100-point rubric and certificate. Packet Tracer simulation in every lesson and a 60% unit gate.",
+      lessonSlugs: ccnpUnit4Lessons.map((l) => l.slug),
     },
   ],
 };
