@@ -11,7 +11,7 @@ export const rustUnit1Part1Lessons: CourseLesson[] = [
       "مدخل دورة `Rust` في مجال لغات البرمجة، لمسارات الأنظمة والأدوات عالية الأداء وواجهات سطر الأوامر و`WebAssembly` والبنية التحتية الحساسة للأمان. وعد `Rust` المركزي جريء: أداء `C` و`C++` وتحكمهما بالذاكرة، دون أخطاء الذاكرة التي تسبب أغلب الثغرات الأمنية الخطيرة، ودون جامع قمامة (`GC`) يوقف البرنامج. الثمن أن المترجم يفرض نموذج ملكية (`Ownership`) صارمًا تتعلمه في هذه الوحدة، فيرفض وقت الترجمة برامج كانت ستعمل — أو تنهار — في لغات أخرى. من جاء من `Go` أو `C#` سيجد أنواعًا صارمة وتعدادات غنية ومعالجة أخطاء بقيم، لكن بلا جامع وبلا قيم خالية (`null`) وبلا استثناءات. نبني هنا النموذج الذهني: لماذا وُجدت اللغة، وكيف تتحقق السلامة بلا كلفة وقت تشغيل (`Zero-Cost Abstractions`)، وأين تتفوق وأين تدفع الثمن، بمقارنة صادقة مع `Go` و`C++`.",
     summaryEn:
       "The entry to the Rust course in the programming-languages domain, serving systems, high-performance tools, command-line interfaces, WebAssembly, and security-sensitive infrastructure. Rust's central promise is bold: the performance and memory control of C and C++, without the memory errors behind most serious security vulnerabilities, and without a garbage collector (GC) pausing the program. The price is a strict ownership model enforced by the compiler, learned in this unit, which rejects at compile time programs that would run—or crash—in other languages. Coming from Go or C# you will find strict types, rich enums, and error values, but no GC, no null, and no exceptions. Here we build the mental model: why the language exists, how safety is achieved with zero-cost abstractions, and where it wins and where it charges, with an honest comparison to Go and C++.",
-    duration: "70 دقيقة",
+    duration: "130 دقيقة",
     source: "https://doc.rust-lang.org/book/",
     prerequisitesAr: [
       "مجال اللغات؛ نفترض أساسيات برمجة وأنواعًا ودوال من لغة سابقة، ولا خبرة `Rust` أو أنظمة منخفضة المستوى إطلاقًا.",
@@ -515,7 +515,7 @@ export const rustUnit1Part1Lessons: CourseLesson[] = [
       "من النموذج الذهني إلى بيئة عمل احترافية: `rustup` يدير سلاسل الأدوات والقنوات والأهداف، و`Cargo` يبني مشروعك ويدير اعتمادياته من `crates.io` ويشغّل اختباراته ويولّد توثيقه. نفهم بنية مشروع `Cargo` — `Cargo.toml` و`Cargo.lock` ومجلد `src` — ومعنى الإصدار اللغوي (`Edition 2021`) وعلاقته بإصدار المترجم، وملفات تعريف البناء (`Profiles`) بين التطوير والإصدار، وأدوات الجودة اليومية: `rustfmt` للتنسيق و`clippy` للتنبيهات و`cargo check` للتحقق السريع. الهدف أن تبدأ أي مشروع `Rust` بثقة مهنية: بنية صحيحة، واعتماديات مضبوطة الإصدارات، وبناء قابل للتكرار في `CI`.",
     summaryEn:
       "From the mental model to a professional working environment: rustup manages toolchains, channels, and targets, and Cargo builds your project, manages dependencies from crates.io, runs tests, and generates documentation. We understand Cargo project structure—Cargo.toml, Cargo.lock, and the src folder—the meaning of language edition (Edition 2021) and its relation to compiler version, build profiles between development and release, and daily quality tools: rustfmt for formatting, clippy for lints, and cargo check for fast verification. The goal is starting any Rust project with professional confidence: correct structure, version-pinned dependencies, and reproducible CI builds.",
-    duration: "70 دقيقة",
+    duration: "105 دقيقة",
     source: "https://doc.rust-lang.org/book/",
     prerequisitesAr: [
       "إتمام درس النموذج الذهني وفهم وعد اللغة وموضعها بعد `Go` في المسار.",
@@ -1014,7 +1014,7 @@ export const rustUnit1Part1Lessons: CourseLesson[] = [
       "لغة `Rust` صارمة الأنواع بلا مساومة: كل قيمة لها نوع معلوم وقت الترجمة، والمتغيرات ثابتة (`Immutable`) افتراضيًا حتى تعلن `mut` صراحة، والتحويلات بين الأنواع لا تحدث خفية أبدًا بل بـ`as` أو دوال تحويل آمنة. نتعلم الأنواع العددية الدقيقة — أحجام صحيحة موقعة وغير موقعة وعائمة — والمنطقي والحرفي والسلاسل، والأنواع المركبة: الصفوف (`Tuples`) والمصفوفات (`Arrays`)، والتظليل (`Shadowing`) الذي يميز `Rust` عن غيرها، والتعبيرات مقابل العبارات (`Expressions vs Statements`) التي تجعل كل كتلة قيمة. هذه الصرامة ليست عبئًا بل توثيق قابل للتنفيذ يمنع فئات أخطاء كاملة قبل التشغيل.",
     summaryEn:
       "Rust is uncompromisingly statically typed: every value has a compile-time-known type, variables are immutable by default until you explicitly declare mut, and conversions between types never happen hidden but via as or safe conversion functions. We learn precise numeric types—signed and unsigned integer sizes and floats—boolean and character and strings, compound types: tuples and arrays, shadowing that distinguishes Rust from others, and expressions versus statements making every block a value. This strictness is not a burden but executable documentation preventing whole error classes before runtime.",
-    duration: "70 دقيقة",
+    duration: "105 دقيقة",
     source: "https://doc.rust-lang.org/book/",
     prerequisitesAr: [
       "إتمام درسَي النموذج الذهني وسلسلة الأدوات، وقدرة على إنشاء مشروع وتشغيله.",

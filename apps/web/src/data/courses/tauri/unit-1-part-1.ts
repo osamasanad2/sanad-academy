@@ -11,7 +11,7 @@ export const tauriUnit1Part1Lessons: CourseLesson[] = [
       "مدخل كورس `Tauri` في مجال تطوير الويب والتطبيقات، ويتطلب `Rust` أساسية و`HTML/CSS/JavaScript` (ويُفضَّل `TypeScript`). `Tauri` إطار لبناء تطبيقات سطح مكتب وجوال بواجهة ويب تعرفها أصلًا، لكن بمعمارية معاكسة لـ`Electron`: لا متصفح `Chromium` مضمّنًا في كل تطبيق، بل نواة `Rust` أصلية صغيرة تفتح `WebView` نظام التشغيل نفسه (`WebView2` على `Windows` و`WKWebView` على `macOS/iOS` و`WebKitGTK` على `Linux`)، وتتواصل الواجهة مع النواة عبر `IPC` مضبوط بصلاحيات. النتيجة المعتادة: مثبّت ببضعة ميغابايتات بدل مئة فأكثر، وذاكرة أقل، وسطح هجوم أضيق — مقابل اختلافات محركات `WebView` بين المنصات يجب اختبارها. نبني هنا النموذج الذهني كاملًا: العمليتان، وحدّ الثقة بينهما، ومتى تختار `Tauri` ومتى تختار غيره بصدق.",
     summaryEn:
       "The entry to the Tauri course in the web and application development domain, requiring basic Rust plus HTML/CSS/JavaScript (TypeScript preferred). Tauri builds desktop and mobile apps with the web UI you already know, but with the opposite architecture to Electron: no Chromium bundled into every app, instead a small native Rust core that opens the operating system's own WebView (WebView2 on Windows, WKWebView on macOS/iOS, WebKitGTK on Linux), with the UI talking to the core over permission-controlled IPC. The usual result: an installer of a few megabytes instead of a hundred-plus, less memory, and a narrower attack surface—against WebView engine differences across platforms that you must test. Here we build the full mental model: the two sides, the trust boundary between them, and honestly when to choose Tauri and when something else.",
-    duration: "70 دقيقة",
+    duration: "115 دقيقة",
     source: "https://v2.tauri.app/concept/architecture/",
     prerequisitesAr: [
       "مجال التطبيقات، بمتطلب `Rust`؛ نفترض ملكية واستعارة و`Result` ودوالًا من كورس `Rust`، وبناء واجهات بـ`HTML/CSS/JavaScript`، ولا أي خبرة سطح مكتب سابقة.",
@@ -216,6 +216,7 @@ export const tauriUnit1Part1Lessons: CourseLesson[] = [
           language: "json",
           snippet:
             '{\n  "productName": "Sanad Notes",\n  "version": "0.1.0",\n  "identifier": "com.sanad.notes",\n  "app": {\n    "windows": [{ "title": "Sanad Notes", "width": 1000, "height": 700 }]\n  }\n}',
+          expectedOutput: "$ pnpm tauri dev\nتُفتح نافذة بعنوان Sanad Notes بمقاس 1000×700",
           explanation: {
             ar: "ملف `tauri.conf.json` هو بطاقة هوية التطبيق: الاسم والمعرّف الفريد والنوافذ؛ سنفصّله في الدرس التالي.",
             en: "tauri.conf.json is the app's identity card: name, unique identifier, and windows; we detail it next lesson.",
@@ -490,7 +491,7 @@ export const tauriUnit1Part1Lessons: CourseLesson[] = [
       "نبني أول مشروع `Tauri 2` حقيقي: متطلبات النظام لكل منصة، إنشاء المشروع بـ`create-tauri-app` مع إطار واجهة و`TypeScript`، تشريح المجلدين (`src` للواجهة و`src-tauri` للنواة)، أوامر `CLI` اليومية (`dev` و`build` و`info` و`add`)، وملف `tauri.conf.json` بوصفه عقد الهوية والنوافذ والبناء. الهدف أن تعرف أين يعيش كل شيء ولماذا، وأن تشخّص أعطال الإعداد الشائعة من رسائلها بدل التخمين، قبل أن نكتب أي منطق.",
     summaryEn:
       "We build the first real Tauri 2 project: system prerequisites per platform, creating the project with create-tauri-app with a UI framework and TypeScript, the anatomy of the two folders (src for the UI, src-tauri for the core), everyday CLI commands (dev, build, info, add), and tauri.conf.json as the identity, windows, and build contract. The goal is knowing where everything lives and why, and diagnosing common setup failures from their messages instead of guessing, before writing any logic.",
-    duration: "65 دقيقة",
+    duration: "100 دقيقة",
     source: "https://v2.tauri.app/start/prerequisites/",
     prerequisitesAr: [
       "الدرس السابق: النموذج الذهني وحدّ الثقة؛ و`Rust` و`Cargo` من كورس `Rust`، و`Node.js` ومدير حزم من كورسات الويب.",
@@ -586,6 +587,7 @@ export const tauriUnit1Part1Lessons: CourseLesson[] = [
           language: "bash",
           snippet:
             "sanad-notes/\n├─ src/                  # web UI (React + TypeScript)\n├─ package.json          # UI deps + @tauri-apps/api + CLI\n├─ vite.config.ts        # dev server (fixed port for Tauri)\n└─ src-tauri/\n   ├─ Cargo.toml         # Rust deps: tauri + plugins + features\n   ├─ tauri.conf.json    # identity, windows, build, bundle\n   ├─ capabilities/      # per-window permission files\n   ├─ icons/             # generated platform icons\n   └─ src/\n      ├─ main.rs         # thin entry: calls lib::run()\n      └─ lib.rs          # Builder, commands, plugins",
+          expectedOutput: "بنية المشروع: src/ للواجهة وsrc-tauri/ لنواة Rust\n(Cargo.toml وtauri.conf.json وcapabilities/ وicons/ وsrc/main.rs وlib.rs)",
           explanation: {
             ar: "مجلدان وعالمان: واجهة ويب قياسية ونواة `Rust` قياسية، و`CLI` ينسّق بينهما.",
             en: "Two folders, two worlds: a standard web UI and a standard Rust core, coordinated by the CLI.",
@@ -690,6 +692,7 @@ export const tauriUnit1Part1Lessons: CourseLesson[] = [
           language: "json",
           snippet:
             '{\n  "$schema": "https://schema.tauri.app/config/2",\n  "productName": "Sanad Notes",\n  "version": "0.1.0",\n  "identifier": "com.sanad.notes",\n  "build": {\n    "beforeDevCommand": "pnpm dev",\n    "devUrl": "http://localhost:1420",\n    "beforeBuildCommand": "pnpm build",\n    "frontendDist": "../dist"\n  },\n  "app": {\n    "windows": [{ "title": "Sanad Notes", "width": 1000, "height": 700 }]\n  },\n  "bundle": { "active": true, "targets": "all" }\n}',
+          expectedOutput: "$ pnpm tauri dev\nيُشغَّل pnpm dev ثم تُفتح النافذة على http://localhost:1420\n$ pnpm tauri build\nيُبنى ../dist ثم تُغلَّف حزم كل الأهداف",
           explanation: {
             ar: "الهوية والبناء والنوافذ والتغليف في عقد واحد؛ `devUrl` و`frontendDist` هما جسر الواجهة.",
             en: "Identity, build, windows, and bundling in one contract; devUrl and frontendDist are the UI bridge.",
@@ -962,7 +965,7 @@ export const tauriUnit1Part1Lessons: CourseLesson[] = [
       "الواجهة في `Tauri` تطبيق ويب عادي يُبنى بأدواتك المعتادة ثم تُضمَّن أصوله داخل الثنائي، لكن بفروق حاسمة عن موقع مستضاف: لا خادم، ومسارات أصول نسبية، وسياسة أمان محتوى (`CSP`) صارمة، ووصول للنظام فقط عبر `@tauri-apps/api`. نضبط `Vite` لـ`Tauri`، ونفهم كيف تُخدم الأصول في الإنتاج، ونكتب `CSP` لا يكسر تطبيقك ولا يفتحه، ونتعامل مع الروابط الخارجية والتنقّل داخل نافذة ليست متصفحًا.",
     summaryEn:
       "The UI in Tauri is an ordinary web app built with your usual tools, its assets then embedded into the binary—but with decisive differences from a hosted site: no server, relative asset paths, a strict Content Security Policy (CSP), and system access only via @tauri-apps/api. We tune Vite for Tauri, understand how assets are served in production, write a CSP that neither breaks nor opens your app, and handle external links and navigation inside a window that is not a browser.",
-    duration: "60 دقيقة",
+    duration: "100 دقيقة",
     source: "https://v2.tauri.app/start/frontend/",
     prerequisitesAr: [
       "مشروع يعمل من الدرس السابق، وإطار واجهة واحد تتقنه (`React` في الأمثلة) مع `TypeScript`.",
@@ -1020,6 +1023,7 @@ export const tauriUnit1Part1Lessons: CourseLesson[] = [
           language: "typescript",
           snippet:
             '// vite.config.ts — the Tauri-aware parts\nimport { defineConfig } from "vite";\nimport react from "@vitejs/plugin-react";\n\nconst host = process.env.TAURI_DEV_HOST;\n\nexport default defineConfig({\n  plugins: [react()],\n  clearScreen: false, // keep Rust errors visible\n  server: {\n    port: 1420,\n    strictPort: true, // must match devUrl in tauri.conf.json\n    host: host || false,\n  },\n  envPrefix: ["VITE_", "TAURI_ENV_"],\n});',
+          expectedOutput: "$ pnpm dev\nVITE ready at http://localhost:1420/ (منفذ صارم لا يتغير)\nوأخطاء Rust تبقى ظاهرة في الطرفية (clearScreen: false)",
           explanation: {
             ar: "منفذ صارم وشاشة لا تُمسح ومتغيرات منصة: ضبطات صغيرة تمنع أعطالًا صامتة كبيرة.",
             en: "Strict port, uncleared screen, platform variables: small tunings preventing large silent failures.",
@@ -1056,6 +1060,7 @@ export const tauriUnit1Part1Lessons: CourseLesson[] = [
           language: "typescript",
           snippet:
             'import { convertFileSrc } from "@tauri-apps/api/core";\n\n// Only works if the asset protocol is enabled with a scope\n// covering this path in tauri.conf.json (app.security.assetProtocol).\nconst src = convertFileSrc("/Users/sara/Pictures/cat.png");\nimgElement.src = src; // served by Tauri, scope-checked',
+          expectedOutput: "src → asset://localhost/Users/sara/Pictures/cat.png\n(على Windows: http://asset.localhost/...)\nتُعرض الصورة إن كان المسار داخل النطاق المسموح، وإلا تُحظر",
           explanation: {
             ar: "`convertFileSrc` يحوّل مسارًا محليًا إلى عنوان بروتوكول الأصول، والنطاق المعلن في الإعداد هو الحارس.",
             en: "convertFileSrc turns a local path into an asset-protocol URL, and the declared scope in config is the guard.",
@@ -1160,6 +1165,7 @@ export const tauriUnit1Part1Lessons: CourseLesson[] = [
           language: "json",
           snippet:
             "{\n  \"app\": {\n    \"security\": {\n      \"csp\": \"default-src 'self'; img-src 'self' asset: http://asset.localhost; connect-src 'self' https://api.sanad.example; style-src 'self' 'unsafe-inline'\"\n    }\n  }\n}",
+          expectedOutput: "صور من asset: واتصالات إلى https://api.sanad.example فقط\nأي مصدر آخر (سكريبت خارجي مثلًا) يحظره المتصفح ويُسجَّل في وحدة التحكم",
           explanation: {
             ar: "سياسة تبدأ من الذات وتضيف مصادر مسماة فقط: بروتوكول الأصول وواجهة برمجة واحدة محددة.",
             en: "A policy starting from self and adding only named sources: the asset protocol and one specific API.",

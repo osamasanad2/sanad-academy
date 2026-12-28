@@ -10,7 +10,7 @@ export const restOpenapiUnit3Part2Lessons: CourseLesson[] = [
       "تشغيل واجهة إنتاجية تستطيع فهمها عند أول حادث لا تخمينها: معرفات طلبات (`Request IDs`) وتتبع موزع (`Distributed Tracing`) يربطان سجلات العميل والخادم والخدمات، وسجلات منظمة (`Structured Logs`) بلا أسرار، ومقاييس وأهداف مستوى خدمة (`Metrics`/`SLOs`) تنذر قبل شكاوى العملاء، ثم دورة حياة العقد: إصدارات في الإنتاج بلا كسر صامت، وإهمال (`Deprecation`) معلن بترويسات `Deprecation` و`Sunset` وجداول زمنية محترمة، وسجل تغييرات (`Changelog`) وتواصل استباقي يجعل ترقية العملاء حدثًا مجدولًا لا أزمة مفاجئة.",
     summaryEn:
       "Operating a production API you can understand at the first incident rather than guess at: request IDs and distributed tracing linking client, server, and service logs, structured logs without secrets, metrics and service-level objectives (SLOs) that warn before customer complaints, then contract lifecycle: production versioning without silent breakage, declared deprecation with Deprecation and Sunset headers and respectful timelines, and a changelog with proactive communication making client upgrades a scheduled event, not a surprise crisis.",
-    duration: "60 دقيقة",
+    duration: "130 دقيقة",
     source: "https://www.rfc-editor.org/rfc/rfc8594.html",
     prerequisitesAr: [
       "إتمام الوحدتين الأولى والثانية من دورة `REST/OpenAPI` ودروس هذه الوحدة السابقة؛ فالمراقبة ترصد المصادقة والحدود والتخزين وعدم التكرار معًا.",
@@ -725,7 +725,7 @@ console.log(deprecationStatus(
       "تحويل قائمة `OWASP API Security Top 10` من ملصق إلى اختبارات وضوابط عملية: كسر تفويض مستوى الكائن (`BOLA`/IDOR) وتفويض مستوى الوظيفة، وكسر المصادقة، والتعرض المفرط للبيانات، والإسناد الجماعي، وتزوير طلبات الخادم (`SSRF`)، والحقن (`Injection`)، وإدارة جرد غير سليمة وواجهات ظل (`Shadow APIs`)، مع تحقق مدخلات صارم وأقل صلاحية ودفاع متطبق واختبارات سلبية منهجية لكل خطر، وترتيب أولويات بحسب أثر واجهة تعليمية تحمل حسابات وتقدمًا ودفعًا.",
     summaryEn:
       "Turning the OWASP API Security Top 10 from a poster into practical tests and controls: broken object-level authorization (BOLA/IDOR) and function-level authorization, broken authentication, excessive data exposure, mass assignment, server-side request forgery (SSRF), injection, improper inventory management and shadow APIs, with strict input validation, least privilege, defense in depth, and systematic negative tests per risk, prioritized by impact for a learning API carrying accounts, progress, and payment.",
-    duration: "65 دقيقة",
+    duration: "135 دقيقة",
     source: "https://owasp.org/API-Security/",
     prerequisitesAr: [
       "إتمام الوحدتين الأولى والثانية من دورة `REST/OpenAPI` ودروس هذه الوحدة، خصوصًا المصادقة والنطاقات وتحديد المعدل ومخططات الإدخال والإخراج.",
@@ -1468,7 +1468,7 @@ console.log("after window ->", loginAttempt("learner@example.com|203.0.113.9", 1
       "مشروع ختامي يجمع الدورة كلها في نظام واحد متماسك: تصميم واجهة إنتاجية لنطاق تعليمي مصغر، وتوثيق عقدها كاملًا بـ`OpenAPI 3.1` نظيف الفحص (`Lint-Clean`) بنموذج أخطاء `RFC 9457` في كل رد، وتحديد مصادقة وحدود معدل وعدم تكرار وتخزين وترقيم صفحات وإصدارات بقرارات موثقة، وبناء خادم محاكاة (`Mock`) من العقد واختبارات عقد (`Contract Tests`) لا تقل عن اثني عشر اختبارًا ضده، بمعايير قبول قابلة للقياس وسلّم تقييم موزون من 100 نقطة بأدلة مطلوبة وخصومات صريحة معلنة قبل التقييم.",
     summaryEn:
       "A capstone gathering the whole course into one coherent system: designing a production API for a mini learning domain, documenting its full contract in lint-clean OpenAPI 3.1 with an RFC 9457 error model in every response, specifying authentication, rate limiting, idempotency, caching, pagination, and versioning as documented decisions, and building a mock server from the contract with at least twelve contract tests against it, under measurable acceptance criteria and a weighted 100-point rubric with required evidence and explicit deductions declared before grading.",
-    duration: "65 دقيقة",
+    duration: "140 دقيقة",
     source: "https://spec.openapis.org/oas/latest.html",
     prerequisitesAr: [
       "إتمام وحدات `REST/OpenAPI` الثلاث كلها: تصميم الموارد والعقد في الأوليين، والمصادقة والحدود والتخزين وعدم التكرار والمراقبة والأمن في هذه الوحدة.",

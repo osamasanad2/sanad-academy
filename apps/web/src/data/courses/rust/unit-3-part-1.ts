@@ -10,7 +10,7 @@ export const rustUnit3Part1Lessons: CourseLesson[] = [
       "حين لا تكفي ملكية وحيدة واستعارة مباشرة تأتي مؤشرات ذكية (`Smart Pointers`): `Box<T>` تخصيص كومة بمالك واحد لأنواع تكرارية وكائنات سمات، و`Rc<T>` ملكية مشتركة بعدّ مراجع لخيط واحد، و`Arc<T>` نسختها الآمنة خيوطيًا، و`RefCell<T>` و`Mutex<T>` قابلية تغيير داخلية (`Interior Mutability`) تنقل فحص استعارة لوقت تشغيل أو قفل. كل مؤشر كلفة وقيود: عدّ ذري أو لا، فحص تشغيل قد ينهار، أقفال قد تتنازع. نتعلم اختيار أدنى مؤشر يكفي، وكسر دورات بمراجع ضعيفة (`Weak`)، وأنماط رسوم بيانية وحالات مشتركة بلا تسريب ولا سباق.",
     summaryEn:
       "When single ownership and direct borrowing do not suffice, smart pointers arrive: Box<T> heap allocation with one owner for recursive types and trait objects, Rc<T> shared ownership by reference counting for one thread, Arc<T> its thread-safe version, and RefCell<T> and Mutex<T> interior mutability moving borrow checking to runtime or locking. Each pointer has cost and constraints: atomic counting or not, runtime checks that may panic, locks that may contend. We learn choosing the weakest sufficient pointer, breaking cycles with weak references, and graph and shared-state patterns without leaks or races.",
-    duration: "70 دقيقة",
+    duration: "100 دقيقة",
     source: "https://doc.rust-lang.org/book/",
     prerequisitesAr: [
       "إتمام الوحدة الثانية؛ ملكية واستعارة وسمات أساس مؤشرات ذكية.",
@@ -510,7 +510,7 @@ export const rustUnit3Part1Lessons: CourseLesson[] = [
       "تزامن `Rust` بلا خوف (`Fearless Concurrency`) وعد مترجم: سباقات بيانات (`Data Races`) مستحيلة في كود آمن لأن سمتي `Send` و`Sync` تعلنان ما يعبر خيوطًا وما يشارك بمراجع، وفاحص استعارة يمنع كاتبًا وقارئًا متزامنين. خيوط نظام تشغيل بملكية منقولة `move`، وقنوات (`Channels`) تمرير رسائل بملكية، وحالة مشتركة `Arc<Mutex>` بأقفال منضبطة، ونطاقات خيوط مستعارة (`Scoped Threads`) حديثة. نتعلم إطلاق خيوط وضمها، وتجميعات عمال بقنوات، وتجنب جمود وتنازع، ومتى تزامن يفيد فعلًا ومتى تعقيد بلا مكسب.",
     summaryEn:
       "Rust fearless concurrency is a compiler promise: data races are impossible in safe code because Send and Sync traits declare what crosses threads and what shares by reference, and the borrow checker forbids simultaneous writer and reader. Operating-system threads with moved ownership, message-passing channels with ownership, Arc<Mutex> shared state with disciplined locks, and modern scoped threads. We learn spawning and joining threads, channel worker pools, avoiding deadlock and contention, and when concurrency truly helps versus complexity without gain.",
-    duration: "70 دقيقة",
+    duration: "95 دقيقة",
     source: "https://doc.rust-lang.org/book/",
     prerequisitesAr: [
       "إتمام درس مؤشرات ذكية؛ `Arc` و`Mutex` أدوات حالة مشتركة خيوطية.",
@@ -1006,7 +1006,7 @@ export const rustUnit3Part1Lessons: CourseLesson[] = [
       "برمجة غير متزامنة (`async`/`await`) في `Rust` آلات حالة يولّدها مترجم بلا كلفة وقت تشغيل خفية، تنفذها بيئة تشغيل (`Runtime`) كـ`Tokio` بمهام خفيفة تنتظر إدخالًا/إخراجًا دون حجز خيط نظام لكل انتظار. خوادم واتصالات كثيرة متزامنة وعمليات شبكة متوازية مجالها، لا حساب معالج ثقيل. نتعلم مستقبلات (`Futures`) وكسلها، ومهام `tokio::spawn`، ومهلات وإلغاء، وقنوات غير متزامنة، وحظر معالج داخل `async` خطيئته الكبرى، وحدود بين كود متزامن وغير متزامن. أمثلة `Tokio` تحتاج اعتماديتها؛ أمثلة أساسية بمستقبلات مكتبة قياسية توضح نموذجًا.",
     summaryEn:
       "Asynchronous programming (async/await) in Rust is compiler-generated state machines with no hidden runtime cost, executed by a runtime like Tokio with lightweight tasks waiting on I/O without reserving an OS thread per wait. Servers, many concurrent connections, and parallel network operations are its field, not heavy CPU computation. We learn futures and their laziness, tokio::spawn tasks, timeouts and cancellation, async channels, blocking the executor inside async as its cardinal sin, and boundaries between synchronous and asynchronous code. Tokio examples need its dependency; standard-library future examples clarify the model.",
-    duration: "70 دقيقة",
+    duration: "100 دقيقة",
     source: "https://doc.rust-lang.org/book/",
     prerequisitesAr: [
       "إتمام درس تزامن خيوط؛ `async` بديل انتظار لا بديل حساب متوازٍ.",
@@ -1490,7 +1490,7 @@ export const rustUnit3Part1Lessons: CourseLesson[] = [
       "تنظيم مشروع `Rust` احترافي: وحدات (`Modules`) بخصوصية افتراضية ومسارات واضحة، وحزم مكتبة وثنائي ومساحات عمل، واختبارات وحدة وتكامل وتوثيق (`Doc Tests`)، وأدوات جودة `clippy` و`fmt` و`cargo audit` في `CI`. خصوصية افتراضية تخفي داخليات وتكشف واجهة مقصودة، وإعادة تصدير (`pub use`) تشكل سطح مكتبة نظيفًا. نتعلم بنية مشروع متعدد وحدات، واختبار أخطاء وحواف، وتوثيق أمثلة تعمل، وإصدارات دلالية واعتماديات منضبطة، أساس نشر مكتبة أو خدمة إنتاجية.",
     summaryEn:
       "Organizing a professional Rust project: modules with default privacy and clear paths, library and binary crates and workspaces, unit, integration, and documentation tests, and clippy, fmt, and cargo audit quality tools in CI. Default privacy hides internals and exposes an intended interface, and re-exports (pub use) shape a clean library surface. We learn multi-module project structure, error and edge testing, working documented examples, and semantic versions with disciplined dependencies, the basis for publishing a library or production service.",
-    duration: "70 دقيقة",
+    duration: "95 دقيقة",
     source: "https://doc.rust-lang.org/book/",
     prerequisitesAr: [
       "إتمام دروس وحدة إنتاج سابقة؛ تنظيم واختبار يجمعان مشروعًا كاملًا.",

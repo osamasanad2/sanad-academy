@@ -10,7 +10,7 @@ export const rustUnit3Part2Lessons: CourseLesson[] = [
       "`unsafe` في `Rust` بوابة ضيقة لقدرات لا يثبتها مترجم — إلغاء مرجع مؤشر خام، واستدعاء دوال أجنبية `FFI`، وتعديل ثابت قابل تغيير — تنقل مسؤولية إثبات سلامة إليك كاملة داخل كتل صغيرة موثقة خلف واجهات آمنة. أغلب كود إنتاج لا يحتاجها، ومن يحتاجها يغلّفها ويختبرها ويراجعها كحدود أمان. أداء يقاس ببناء إصدار وقياسات مرجعية (`Benchmarks`) وتنميط (`Profiling`) لا حدس، وتحسينات تخصيص ونسخ وتخطيط ذاكرة بوعي. نتعلم حدود `unsafe` المشروعة، و`FFI` آمن التغليف، وقياسًا قبل تحسين، وكلفة تجريدات وتخصيصات حقيقية.",
     summaryEn:
       "unsafe in Rust is a narrow gate to capabilities the compiler cannot prove—dereferencing raw pointers, calling foreign FFI functions, modifying mutable statics—transferring full safety-proof responsibility to you inside small documented blocks behind safe interfaces. Most production code does not need it, and whoever does wraps, tests, and reviews it as a security boundary. Performance is measured with release builds, benchmarks, and profiling, not intuition, with allocation, copying, and memory-layout optimizations deliberately. We learn legitimate unsafe boundaries, safely wrapped FFI, measuring before optimizing, and real abstraction and allocation costs.",
-    duration: "70 دقيقة",
+    duration: "100 دقيقة",
     source: "https://doc.rust-lang.org/book/",
     prerequisitesAr: [
       "إتمام دروس إنتاج سابقة؛ `unsafe` استثناء فوق أساس آمن متمكن.",
@@ -506,7 +506,7 @@ export const rustUnit3Part2Lessons: CourseLesson[] = [
       "توزيع `Rust` قوتان عمليتان: أدوات سطر أوامر (`CLI`) بثنائي أصلي واحد سريع إقلاع وحجج منضبطة ورموز خروج وخرج قابل أنابيب، و`WebAssembly` (`WASM`) منطق حسابي عالي أداء داخل متصفح يشارك كود مكتبة مع خادم وأداة. نتعلم تصميم `CLI` احترافي بوسائط ومساعدة وأخطاء وخرج قياسي وخطأ منفصلين، وبناء أهداف منصات وإصدارات، ونموذج `WASM` بحدود جافاسكربت وذاكرة خطية وحجم ثنائي، ومتى يفيد كل توزيع ومتى يكون تعقيدًا بلا مكسب. أمثلة `WASM` تحتاج هدفًا وأدوات ربط؛ منطق مكتبة نقي يختبر أصليًا أولًا.",
     summaryEn:
       "Rust distribution has two practical strengths: command-line tools (CLI) with a single fast-starting native binary, disciplined arguments, exit codes, and pipeable output, and WebAssembly (WASM) high-performance compute logic inside the browser sharing library code with server and tool. We learn professional CLI design with arguments, help, errors, and separate standard output and error, platform target builds and releases, the WASM model with JavaScript boundaries, linear memory, and binary size, and when each distribution helps versus complexity without gain. WASM examples need a target and binding tools; pure library logic is tested natively first.",
-    duration: "70 دقيقة",
+    duration: "100 دقيقة",
     source: "https://doc.rust-lang.org/book/",
     prerequisitesAr: [
       "إتمام دروس إنتاج؛ مكتبة منطق وثنائي رقيق أساس توزيعين.",
@@ -991,7 +991,7 @@ export const rustUnit3Part2Lessons: CourseLesson[] = [
       "مشروع ختامي يجمع دورة `Rust` كاملة في منتج إنتاجي قابل عرض: أداة سطر أوامر أو خدمة شبكة بمكتبة منطق نقي، ونمذجة تعدادات وأخطاء مكتوبة، ومجموعات ومكرِّرات، وسمات، وتزامن أو `async` بحسب طبيعة عمل، واختبارات شاملة، وبوابات جودة، وتوثيق وإصدار قابل توزيع. معايير قبول قابلة قياس وسلّم التقييم 100 نقطة يوزع درجات على صحة ونمذجة وأخطاء واختبار وأداء وأمان وتوثيق. اجتياز وحدات ثلاث وبوابات 60% ومشروع ختامي بمستوى سلّم التقييم معلن طريق شهادة كورس ومعرض أعمال مهني.",
     summaryEn:
       "A capstone gathering the whole Rust course into a presentable production product: a command-line tool or network service with pure logic library, enum modeling and typed errors, collections and iterators, traits, concurrency or async by work nature, comprehensive tests, quality gates, and documentation with distributable release. Measurable acceptance criteria and a 100-point rubric distributing marks across correctness, modeling, errors, testing, performance, security, and documentation. Passing three units with 60% gates and a capstone at a declared rubric level is the path to the course certificate and a professional portfolio.",
-    duration: "70 دقيقة",
+    duration: "120 دقيقة",
     source: "https://doc.rust-lang.org/book/",
     prerequisitesAr: [
       "إتمام وحدات ثلاث وبواباتها؛ مشروع يجمع ملكية ونمذجة وإنتاجًا.",

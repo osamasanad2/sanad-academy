@@ -10,7 +10,7 @@ export const rustUnit2Part2Lessons: CourseLesson[] = [
       "السمات (`Traits`) هي تجريد `Rust` الأساسي بدل واجهات ووراثة الأصناف: عقد سلوك تنفذه أنواع متعددة، وعموميات (`Generics`) بحدود سمات تجعل دوال وبنى تعمل على أنواع كثيرة بسلامة أنواع كاملة وإرسال ثابت صفري الكلفة. كائنات السمات (`Trait Objects`) بإرسال ديناميكي تجمع أنواعًا مختلفة وقت التشغيل بكلفة مؤشر جدول افتراضي واعية. نتعلم تعريف سمات وتنفيذها لأنواعنا ولأنواع خارجية بقاعدة اليتيم، وحدودًا واشتقاقات، وسمات مكتبة قياسية أساسية، واختيار إرسال ثابت أو ديناميكي بكلفة ومرونة.",
     summaryEn:
       "Traits are Rust's core abstraction instead of class interfaces and inheritance: a behavior contract multiple types implement, and generics with trait bounds making functions and structures work over many types with full type safety and zero-cost static dispatch. Trait objects with dynamic dispatch gather differing types at runtime at a conscious virtual-table pointer cost. We learn defining traits and implementing them for our types and external types under the orphan rule, bounds and derives, core standard-library traits, and choosing static or dynamic dispatch by cost and flexibility.",
-    duration: "70 دقيقة",
+    duration: "100 دقيقة",
     source: "https://doc.rust-lang.org/book/",
     prerequisitesAr: [
       "إتمام دروس البنى والتعدادات والمجموعات والمكرِّرات؛ السمات تجمعها تجريدًا.",
@@ -493,7 +493,7 @@ export const rustUnit2Part2Lessons: CourseLesson[] = [
       "الأعمار (`Lifetimes`) هي لغة المترجم لإثبات أن كل مرجع يشير لبيانات حية طوال استخدامه، فلا مرجع معلق أبدًا في كود آمن. أغلب الأعمار يستنتجها المترجم بقواعد حذف (`Elision`) ولا تكتبها، وتكتبها صراحة حين تربط دالة إرجاع مرجع بمدخلها أو بنية تحمل مرجعًا. نفهم عمرًا كعلاقة لا مدة زمنية، وقواعد الحذف الثلاث، وأعمار بنى وأساليب، و`'static` ومتى يكون حلًا ومتى هروبًا، وكيف تقرأ أخطاء أعمار وتصلح تصميم ملكية بدل تزيين توقيعات عشوائيًا.",
     summaryEn:
       "Lifetimes are the compiler's language for proving every reference points to live data throughout its use, so no dangling reference ever exists in safe code. Most lifetimes are inferred by elision rules and you do not write them; you write them explicitly when a function returns a reference tied to its input or a structure holds a reference. We understand lifetime as a relation, not a duration, the three elision rules, struct and method lifetimes, 'static and when it is a solution versus an escape, and how to read lifetime errors and fix ownership design instead of randomly decorating signatures.",
-    duration: "70 دقيقة",
+    duration: "100 دقيقة",
     source: "https://doc.rust-lang.org/book/",
     prerequisitesAr: [
       "إتمام دروس الاستعارة والسمات؛ الأعمار تسمي علاقات مراجعها صراحة.",
@@ -993,7 +993,7 @@ export const rustUnit2Part2Lessons: CourseLesson[] = [
       "مشروع الوحدة الثانية محرك مهام مكتبي كامل: مهام بحالات تعداد غنية وأولويات، وعمليات إضافة وإكمال وإلغاء وحذف بأخطاء مكتوبة الأنواع، وبحث وترشيح وترتيب بمكرِّرات، وإحصاءات تجميع، وسمة عرض أو تصدير بمنفذين. يجمع تعدادات وأخطاء ومجموعات ومكرِّرات وسمات وأعمارًا في منتج واحد بمعايير قبول قابلة للقياس واختبارات شاملة. من يبنيه يكون جاهزًا لوحدة الإنتاج: مؤشرات ذكية وتزامن و`async` فوق أساس نمذجة ومعالجة أخطاء احترافي.",
     summaryEn:
       "Unit two's project is a complete task-engine library: tasks with rich enum states and priorities, add, complete, cancel, and delete operations with typed errors, search, filtering, and sorting with iterators, aggregate statistics, and a display or export trait with two implementers. It gathers enums, errors, collections, iterators, traits, and lifetimes into one product with measurable acceptance criteria and comprehensive tests. Whoever builds it is ready for the production unit: smart pointers, concurrency, and async atop professional modeling and error handling.",
-    duration: "70 دقيقة",
+    duration: "95 دقيقة",
     source: "https://doc.rust-lang.org/book/",
     prerequisitesAr: [
       "إتمام دروس الوحدة الثانية الستة واجتياز بوابة الوحدة الأولى قبلها.",

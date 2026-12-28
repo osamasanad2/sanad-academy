@@ -11,7 +11,7 @@ export const rustUnit2Part1Lessons: CourseLesson[] = [
       "نمذجة المجال في `Rust` بلا أصناف ولا وراثة: بنى (`Structs`) تحمل بيانات مترابطة بأساليب ملحقة، وتعدادات (`Enums`) غنية تحمل بيانات مختلفة لكل حالة، ومطابقة أنماط (`Pattern Matching`) شاملة يتحقق المترجم من اكتمالها فلا حالة منسية. هذه الثلاثية تجعل الحالات غير الصالحة مستحيلة التمثيل: طلب إما معلق أو مدفوع بمبلغ أو ملغي بسبب، لا أعلام منطقية متناقضة. نتعلم بنى الحقول والصفوف والوحدة، وكتل `impl` والأساليب والدوال المرافقة، وتعدادات ببيانات، و`match` بحراس ونطاقات وفك تجميع، و`if let` و`let else` للاختصار المنضبط.",
     summaryEn:
       "Domain modeling in Rust without classes or inheritance: structs carrying related data with attached methods, rich enums carrying different data per case, and exhaustive pattern matching the compiler verifies for completeness so no case is forgotten. This trio makes invalid states unrepresentable: an order is pending, paid with an amount, or cancelled with a reason—not contradictory boolean flags. We learn field, tuple, and unit structs, impl blocks, methods and associated functions, data-carrying enums, match with guards, ranges, and destructuring, and if let and let else for disciplined brevity.",
-    duration: "70 دقيقة",
+    duration: "100 دقيقة",
     source: "https://doc.rust-lang.org/book/",
     prerequisitesAr: [
       "إتمام الوحدة الأولى واجتياز بوابتها؛ الملكية والاستعارة أساس الأساليب هنا.",
@@ -504,7 +504,7 @@ export const rustUnit2Part1Lessons: CourseLesson[] = [
       "معالجة الغياب والفشل في `Rust` قيم في الأنواع لا مفاجآت وقت تشغيل: `Option<T>` إما `Some` قيمة أو `None` غياب، و`Result<T, E>` إما `Ok` نجاح أو `Err` خطأ مكتوب النوع. لا `null` ينهار عند إلغاء مرجعه، ولا استثناء يقفز عبر طبقات خفية؛ كل غياب وكل فشل مرئي في التوقيع يجبرك المترجم على معالجته. نتعلم أساليب التركيب — `map` و`and_then` و`unwrap_or` و`?` لنشر الأخطاء — وأنواع أخطاء مخصصة بتعدادات، و`panic` متى يكون صحيحًا ومتى يكون كسلًا، وحدود المكتبات والتطبيقات في معالجة الخطأ.",
     summaryEn:
       "Absence and failure handling in Rust are values in types, not runtime surprises: Option<T> is Some value or None absence, and Result<T, E> is Ok success or Err typed error. No null crashing on dereference, no exception jumping through hidden layers; every absence and failure is visible in the signature and the compiler forces handling it. We learn composition methods—map, and_then, unwrap_or, and ? for error propagation—custom error types as enums, when panic is correct versus lazy, and library versus application error-handling boundaries.",
-    duration: "70 دقيقة",
+    duration: "100 دقيقة",
     source: "https://doc.rust-lang.org/book/",
     prerequisitesAr: [
       "إتمام درس البنى والتعدادات ومطابقة الأنماط؛ `Option` و`Result` تعدادان.",
@@ -998,7 +998,7 @@ export const rustUnit2Part1Lessons: CourseLesson[] = [
       "مجموعات المكتبة القياسية هي خبز البرمجة اليومي: `Vec<T>` قائمة متغيرة الحجم على الكومة، و`HashMap<K, V>` خريطة تجزئة بمفاتيح مملوكة، و`String` نص مملوك قابل للنمو، و`HashSet` و`BTreeMap` لاحتياجات مرتبة أو فريدة. كل مجموعة تملك عناصرها وتنقلها وتحررها حتميًا، ومراجع عناصرها تخضع لقاعدة الاستعارة فلا مرجع يبقى عبر إلحاق يعيد التخصيص. نتعلم السعة والنمو المضاعف، وواجهة الدخول (`Entry API`) لعدّ وتجميع أنيق، وترتيبًا وبحثًا، واختيار المجموعة بكلفة عملياتها لا بعادتها.",
     summaryEn:
       "Standard-library collections are daily programming bread: Vec<T> a variable-size heap list, HashMap<K, V> a hash map with owned keys, String a growable owned text, and HashSet and BTreeMap for unique or ordered needs. Each collection owns its elements, moves them, and frees them deterministically, and element references obey borrowing rules so no reference survives a reallocating push. We learn capacity and doubling growth, the entry API for elegant counting and grouping, sorting and searching, and choosing collections by operation cost, not habit.",
-    duration: "70 دقيقة",
+    duration: "100 دقيقة",
     source: "https://doc.rust-lang.org/book/",
     prerequisitesAr: [
       "إتمام دروس التعدادات والأخطاء؛ المجموعات تعيد `Option` ونتائج باستمرار.",
@@ -1500,7 +1500,7 @@ export const rustUnit2Part1Lessons: CourseLesson[] = [
       "المكرِّرات (`Iterators`) والإغلاقات (`Closures`) قلب أسلوب `Rust` التصريحي: سلاسل `filter` و`map` و`fold` و`collect` تعبر عن ماذا تريد لا كيف تلف، كسولة لا تعمل حتى تُستهلك، وتُترجم إلى حلقات مكافئة يدويًا بلا تخصيصات وسيطة ولا إرسال ديناميكي. الإغلاقات دوال مجهولة تلتقط بيئتها بملكية أو استعارة يحددها الاستخدام، وسماتها `Fn` و`FnMut` و`FnOnce` تعلن علاقتها بالالتقاط. نتعلم محولات ومستهلكات، وتجميعًا وطيًا، ومكرِّرات مخصصة، ومتى تكون الحلقة الصريحة أوضح من سلسلة طويلة.",
     summaryEn:
       "Iterators and closures are the heart of Rust's declarative style: filter, map, fold, and collect chains express what you want, not how to loop, lazy until consumed, compiling to hand-equivalent loops with no intermediate allocations or dynamic dispatch. Closures are anonymous functions capturing their environment by ownership or borrowing as use dictates, and their Fn, FnMut, and FnOnce traits declare their capture relation. We learn adapters and consumers, collecting and folding, custom iterators, and when an explicit loop is clearer than a long chain.",
-    duration: "70 دقيقة",
+    duration: "100 دقيقة",
     source: "https://doc.rust-lang.org/book/",
     prerequisitesAr: [
       "إتمام درس المجموعات؛ المكرِّرات تعمل عليها أساسًا.",

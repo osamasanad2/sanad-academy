@@ -11,7 +11,7 @@ export const sqlUnit1Part1Lessons: CourseLesson[] = [
       "مدخل كورس أساسيات SQL وأول كورسات مجال البيانات والذكاء الاصطناعي. SQL لغة تصريحية: تصف النتيجة التي تريدها لا خطوات الوصول إليها، وقاعدة البيانات العلائقية تنظّم البيانات في جداول مترابطة بمفاتيح. نبني قاعدة متجر حقيقية بـSQLite — عملاء ومنتجات وطلبات وبنود طلب — ونرافقها طوال الكورس، لأن كل درس لاحق يستعلم عنها أو يطوّرها.",
     summaryEn:
       "Entry to SQL Fundamentals, first course in the data and AI domain. SQL is declarative: you describe the result you want, not the steps to reach it, and a relational database organizes data into tables linked by keys. We build a real store database in SQLite—customers, products, orders, and order items—and keep it for the whole course, because every later lesson queries or evolves it.",
-    duration: "60 دقيقة",
+    duration: "95 دقيقة",
     source: "https://www.sqlite.org/lang_createtable.html",
     prerequisitesAr: [
       "موضع الكورس: مجال البيانات والذكاء الاصطناعي، يمهّد لأساسيات قواعد البيانات وPostgreSQL وتحليل البيانات.",
@@ -512,7 +512,7 @@ export const sqlUnit1Part1Lessons: CourseLesson[] = [
       "قلب كل استعلام: SELECT تختار الأعمدة والتعابير، وWHERE تصفي الصفوف بشروط مقارنة ومنطق AND وOR وNOT وIN وBETWEEN وLIKE. نتقن أولوية العوامل والأقواس، ونفهم أن WHERE تعمل على الصفوف قبل أي تجميع، وأن اختيار أعمدة محددة بدل * عادة مهنية تحمي الأداء والوضوح.",
     summaryEn:
       "The heart of every query: SELECT chooses columns and expressions, WHERE filters rows with comparisons and AND, OR, NOT, IN, BETWEEN, and LIKE logic. We master operator precedence and parentheses, learn that WHERE acts on rows before any grouping, and that naming columns instead of * is a professional habit protecting performance and clarity.",
-    duration: "60 دقيقة",
+    duration: "80 دقيقة",
     source: "https://www.sqlite.org/lang_select.html",
     prerequisitesAr: [
       "الدرس السابق: مخطط قاعدة المتجر والمفاتيح.",
@@ -958,7 +958,7 @@ export const sqlUnit1Part1Lessons: CourseLesson[] = [
       "ORDER BY تجعل النتيجة حتمية، وLIMIT مع OFFSET ترقّم الصفحات، وDISTINCT تزيل التكرار، وNULL تعني «مجهول» بمنطق ثلاثي القيم يفاجئ المبتدئين في المقارنات والفرز والتجميع. نتقن الفرز متعدد المفاتيح وموضع NULL، وترقيمًا لا يقفز ولا يكرر، وCOALESCE لعرض بديل آمن.",
     summaryEn:
       "ORDER BY makes results deterministic, LIMIT with OFFSET paginates, DISTINCT removes duplicates, and NULL means 'unknown' with three-valued logic that surprises beginners in comparisons, sorting, and aggregation. We master multi-key sorting and NULL placement, pagination that neither skips nor repeats, and COALESCE for safe fallback display.",
-    duration: "55 دقيقة",
+    duration: "80 دقيقة",
     source: "https://www.sqlite.org/lang_select.html",
     prerequisitesAr: [
       "الدرس السابق: SELECT وWHERE وعوامل المنطق.",

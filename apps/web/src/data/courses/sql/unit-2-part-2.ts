@@ -11,7 +11,7 @@ export const sqlUnit2Part2Lessons: CourseLesson[] = [
       "دوال النافذة تحسب عبر مجموعة صفوف مرتبطة بكل صف دون طيها كما يفعل التجميع: ROW_NUMBER وRANK وDENSE_RANK للترتيب داخل أقسام، وSUM OVER لمجموع جارٍ، وLAG وLEAD لمقارنة السابق والتالي. هي أداة التحليل الأقوى في SQL الحديثة: أفضل منتج بكل فئة، نمو شهري، وحصة من الإجمالي.",
     summaryEn:
       "Window functions compute across a set of rows related to each row without collapsing them like aggregation: ROW_NUMBER, RANK, and DENSE_RANK for ranking within partitions, SUM OVER for running totals, and LAG and LEAD to compare previous and next. They are modern SQL's strongest analytics tool: best product per category, monthly growth, and share of total.",
-    duration: "70 دقيقة",
+    duration: "80 دقيقة",
     source: "https://www.sqlite.org/windowfunctions.html",
     prerequisitesAr: [
       "الدروس السابقة: تجميع وCTE وتقارير شهرية.",
@@ -450,7 +450,7 @@ export const sqlUnit2Part2Lessons: CourseLesson[] = [
       "UNION وINTERSECT وEXCEPT تعامل نتائج الاستعلامات كمجموعات: دمج وتقاطع وفرق. والتجميع الشرطي بـSUM مع CASE يحوّل الصفوف أعمدة في تقرير محوري: طلبات مدفوعة ومعلقة لكل عميل في صف واحد. أداتان تكملان صندوق التحليل قبل مشروع الوحدة.",
     summaryEn:
       "UNION, INTERSECT, and EXCEPT treat query results as sets: combine, intersect, and subtract. Conditional aggregation with SUM and CASE turns rows into columns in a pivot report: paid and pending orders per customer in one row. Two tools completing the analytics toolbox before the unit project.",
-    duration: "55 دقيقة",
+    duration: "80 دقيقة",
     source: "https://www.sqlite.org/lang_select.html",
     prerequisitesAr: [
       "الدروس السابقة: CASE وتجميع ونوافذ.",
