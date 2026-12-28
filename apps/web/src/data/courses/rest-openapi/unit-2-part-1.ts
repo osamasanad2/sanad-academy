@@ -10,7 +10,7 @@ export const restOpenapiUnit2Part1Lessons: CourseLesson[] = [
       "قراءة وكتابة وثيقة `OpenAPI 3.1` كاملة بوعي معماري: الحقول الجذرية (`openapi` و`info` و`servers` و`paths` و`components` و`tags` و`webhooks`) وما يفعله كل منها، الفرق الجوهري بين منهجَي العقد أولًا (`Contract-First`) والشيفرة أولًا (`Code-First`) ومتى يصلح كل منهما، وكيف تُنظَّم الوثيقة الكبيرة في ملف واحد أو ملفات متعددة مربوطة بمراجع `$ref` دون أن تنكسر الأدوات، مع عقد أكاديمية سند نفسه (`docs/api-contract/openapi.yaml`) مثالًا جاريًا طوال الوحدة.",
     summaryEn:
       "Reading and writing a complete OpenAPI 3.1 document with architectural awareness: the root fields (`openapi`, `info`, `servers`, `paths`, `components`, `tags`, `webhooks`) and what each does, the essential difference between contract-first and code-first workflows and when each fits, and how to organize a large document as one file or many files joined by `$ref` without breaking tooling—with Sanad Academy's own contract (`docs/api-contract/openapi.yaml`) as the running example throughout the unit.",
-    duration: "55 دقيقة",
+    duration: "130 دقيقة",
     source: "https://spec.openapis.org/oas/latest.html",
     prerequisitesAr: [
       "الوحدة الأولى من هذه الدورة: موارد `REST` والمناهج ورموز الحالة وتصميم المسارات ومعنى العقد بين العميل والخادم.",
@@ -754,7 +754,7 @@ console.log(problems.length ? "problems:\\n  " + problems.join("\\n  ") : "no pr
       "كتابة مخططات دقيقة قابلة لإعادة الاستخدام في `OpenAPI 3.1` حيث المخطط هو `JSON Schema 2020-12` كاملًا: الأنواع والتنسيقات (`format`) و`required` و`enum` و`const` وقيود الأعداد والسلاسل، والتركيب بـ`allOf` و`oneOf` و`anyOf` مع `discriminator` للأنواع المتعددة الأشكال، وتمثيل القابلية للعدم بمصفوفة أنواع (`type: [string, null]`) بدل `nullable` القديمة، واستراتيجية تسمية وإعادة استخدام تمنع تضخم `components` وتباعد النسخ.",
     summaryEn:
       "Writing precise, reusable schemas in OpenAPI 3.1, where a schema is full JSON Schema 2020-12: types, formats, `required`, `enum`, `const`, and numeric/string constraints; composition with `allOf`, `oneOf`, and `anyOf` plus `discriminator` for polymorphic types; representing nullability with type arrays (`type: [string, null]`) instead of the old `nullable`; and a naming and reuse strategy that prevents `components` bloat and copy divergence.",
-    duration: "60 دقيقة",
+    duration: "125 دقيقة",
     source: "https://json-schema.org/",
     prerequisitesAr: [
       "الدرس السابق من هذه الوحدة: هيكل الوثيقة وقسم `components` ومراجع `$ref` والعقد أولًا.",
@@ -1585,7 +1585,7 @@ cases.forEach((data, i) => {
       "تصميم مدخلات العمليات بدقة عقدية: معاملات المسار والاستعلام والترويسة والكوكيز ومتى يصلح كل موضع، وأنماط التسلسل (`style` و`explode`) التي تحدد كيف تتحول المصفوفات والكائنات إلى نص في العنوان والترويسات، وأجسام الطلب (`requestBody`) بأنواع محتواها (`application/json` و`application/x-www-form-urlencoded` و`multipart/form-data`) ورفع الملفات، وقيود التحقق التي تحمي الخادم وتوثّق العقد في آن واحد.",
     summaryEn:
       "Designing operation inputs with contract precision: path, query, header, and cookie parameters and when each location fits; serialization styles (`style` and `explode`) deciding how arrays and objects become text in URLs and headers; request bodies (`requestBody`) with their content types (`application/json`, `application/x-www-form-urlencoded`, `multipart/form-data`) and file uploads; and validation constraints that protect the server while documenting the contract.",
-    duration: "55 دقيقة",
+    duration: "125 دقيقة",
     source: "https://spec.openapis.org/oas/latest.html",
     prerequisitesAr: [
       "الدرسان السابقان من هذه الوحدة: هيكل الوثيقة والمكونات والمخططات والقيود وإعادة الاستخدام.",
@@ -2436,7 +2436,7 @@ console.log("encoded search    : ?" + serializeQuery("search", "openapi 3.1 & re
       "إعلان ردود العمليات بعقد صادق كامل: تغطية رموز الحالة التي ينتجها الخادم فعلًا (نجاح وإنشاء وحذف وأخطاء عميل وخادم)، وترويسات الرد (`Location` وحدود المعدل و`ETag`)، والتفاوض على المحتوى (`Content Negotiation`) بأنواع وسائط متعددة للعملية الواحدة، وإعادة استخدام ردود الأخطاء من `components/responses` بمخطط خطأ موحد، ومدخل إلى الروابط (`links`) وردود الاتصال (`callbacks`) لسير عمل متعدد الخطوات.",
     summaryEn:
       "Declaring operation responses as a complete honest contract: coverage of the status codes the server actually produces (success, creation, deletion, client and server errors), response headers (`Location`, rate limits, `ETag`), content negotiation with multiple media types per operation, reusing error responses from `components/responses` with a unified error schema, and an introduction to `links` and `callbacks` for multi-step workflows.",
-    duration: "55 دقيقة",
+    duration: "120 دقيقة",
     source: "https://www.rfc-editor.org/rfc/rfc9110",
     prerequisitesAr: [
       "الدروس السابقة من هذه الوحدة: هيكل الوثيقة والمخططات والمعاملات وأجسام الطلب وأنواع المحتوى.",

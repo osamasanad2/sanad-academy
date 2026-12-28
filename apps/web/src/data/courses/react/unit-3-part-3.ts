@@ -11,7 +11,7 @@ export const reactUnit3Part3: CourseLesson[] = [
       "دليل هندسي حاسم لتصنيف الحالة في تطبيقات React الكبيرة: الحالة المحلية (`useState`)، الحالة المرفوعة، `useReducer` + Context، معاملات الرابط (`URL search params`)، حالة العميل العامة (Zustand / Redux Toolkit)، وذاكرة الخادم (RSC / TanStack Query) لتجنّب تضخّم الحالة العالمية.",
     summaryEn:
       "A practical engineering matrix for placing state in large React apps: local `useState`, lifted state, `useReducer` + Context, URL search params, external client stores (Zustand / Redux Toolkit), and server caches (RSC / TanStack Query).",
-    duration: "32 دقيقة",
+    duration: "50 دقيقة",
     source: "https://react.dev/learn/managing-state",
     playgroundMode: "readonly",
     prerequisitesAr: [
@@ -317,7 +317,7 @@ export function filterCoursesByUrl(
       "مخطّط معماري ختامي يجمع مسار React 19 كاملًا في نموذج واقعي: مكوّن خادم (Server Component) مع `<Suspense>` وError Boundary، جزيرة عميل تفاعلية للبحث بـ`useTransition`، تحديث تقدّم فوري بـ`useOptimistic` و`useActionState`، مع إتاحة WCAG وقائمة تحقق أمنية.",
     summaryEn:
       "A comprehensive React 19 capstone blueprint uniting the entire track: a Server Component loader wrapped in `<Suspense>` and Error Boundary, a Client island using `useTransition` for smooth filtering, `useOptimistic` + `useActionState` lesson toggles, full accessibility, and a security checklist.",
-    duration: "50 دقيقة",
+    duration: "120 دقيقة",
     source: "https://react.dev/reference/rsc/server-components",
     playgroundMode: "readonly",
     prerequisitesAr: [

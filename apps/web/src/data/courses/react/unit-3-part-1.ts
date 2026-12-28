@@ -11,7 +11,7 @@ export const reactUnit3Part1: CourseLesson[] = [
       "الفرق المعماري بين مكوّنات الخادم (React Server Components) ومكوّنات العميل، وكيف يبقي RSC شيفرة الخادم والمكتبات الثقيلة بحجم حزمة صفري (Zero-Bundle) على المتصفح، ودور التوجيه `'use client'` في رسم حدود الشبكة، وقواعد التسلسل (Serialization) بين الخادم والعميل، ونمط التركيب بتمرير مكوّنات الخادم داخل `children` لأغلفة العميل، ومدخل عملي إلى Server Actions (`'use server'`) مع تنبيه أمني حاسم.",
     summaryEn:
       "The architectural split between React Server Components (RSC) and Client Components, how RSC keeps server-only code and heavy dependencies at zero client bundle cost, how `'use client'` defines the network boundary, serialization rules across the Server-to-Client seam, composing Server Components as `children` inside Client wrappers, and an overview of Server Actions (`'use server'`) with a critical security callout.",
-    duration: "60 دقيقة",
+    duration: "85 دقيقة",
     source: "https://react.dev/reference/rsc/server-components",
     prerequisitesAr: [
       "فهم دورة تصيير React والحالة (`useState`) والتأثيرات (`useEffect`) والتركيب عبر `children`.",
@@ -149,10 +149,10 @@ export const reactUnit3Part1: CourseLesson[] = [
         },
         code: {
           language: "tsx",
-          snippet: `// CourseArticle.tsx (Server Component by default — zero client JS)
-import { parseMarkdown } from "heavy-markdown-lib"; // Never enters client bundle
+          snippet: `// CourseArticle.tsx (مكوّن خادم افتراضيًا — صفر JavaScript عند العميل)
+import { parseMarkdown } from "heavy-markdown-lib"; // لا يدخل حزمة العميل أبدًا
 import { db } from "@/lib/db";
-import { BookmarkButton } from "./BookmarkButton"; // Client leaf
+import { BookmarkButton } from "./BookmarkButton"; // ورقة عميل
 
 export async function CourseArticle({ slug }: { slug: string }) {
   const article = await db.articles.findBySlug(slug);
@@ -169,7 +169,7 @@ export async function CourseArticle({ slug }: { slug: string }) {
   );
 }
 
-// BookmarkButton.tsx (Client Component leaf)
+// BookmarkButton.tsx (ورقة مكوّن عميل)
 "use client";
 import { useState } from "react";
 
@@ -191,6 +191,7 @@ export function BookmarkButton({
     </button>
   );
 }`,
+          expectedOutput: "[يظهر] عنوان المقال + محتواه + زر Save\nالنقر ← Saved وaria-pressed=true\nمقال غير موجود ← Article not found.",
           explanation: {
             ar: "تبقى مكتبة `heavy-markdown-lib` و`db` على الخادم فقط بحجم صفري في المتصفح، بينما يُشحن `BookmarkButton` الصغير فقط لتوفير التفاعل.",
             en: "`heavy-markdown-lib` and `db` stay strictly on the server with zero client bundle cost; only the tiny `BookmarkButton` ships to the browser.",
@@ -241,20 +242,20 @@ export function BookmarkButton({
         },
         code: {
           language: "tsx",
-          snippet: `// DashboardPage.tsx (Server Component — orchestrates composition)
+          snippet: `// DashboardPage.tsx (مكوّن خادم — ينسّق التركيب)
 import { ExpandablePanel } from "./ExpandablePanel"; // 'use client'
-import { ServerRevenueReport } from "./ServerRevenueReport"; // Server Component
+import { ServerRevenueReport } from "./ServerRevenueReport"; // مكوّن خادم
 
 export function DashboardPage() {
   return (
     <ExpandablePanel title="Monthly Revenue">
-      {/* Rendered on the server BEFORE entering the Client wrapper */}
+      {/* يُعرض على الخادم قبل دخول غلاف العميل */}
       <ServerRevenueReport />
     </ExpandablePanel>
   );
 }
 
-// ExpandablePanel.tsx (Client Component wrapper)
+// ExpandablePanel.tsx (غلاف مكوّن عميل)
 "use client";
 import { useState, type ReactNode } from "react";
 
@@ -275,6 +276,7 @@ export function ExpandablePanel({
     </section>
   );
 }`,
+          expectedOutput: "[يظهر] Monthly Revenue − وتقرير الإيرادات أسفله\nالنقر ← Monthly Revenue + ويختفي التقرير",
           explanation: {
             ar: "`ExpandablePanel` لا يعرف شيئًا عن كيفية جلب بيانات `ServerRevenueReport`؛ هو يستقبل `children` جاهزًا فقط ويعرضه أو يخفيه.",
             en: "`ExpandablePanel` knows nothing about how `ServerRevenueReport` fetches data; it simply receives pre-rendered `children` and toggles visibility.",
@@ -310,10 +312,10 @@ const UpdateTitleSchema = z.object({
 });
 
 export async function updateLessonTitle(formData: FormData) {
-  // 1. Authenticate: verify who is calling
+  // 1. المصادقة: التحقق ممن يستدعي
   const session = await requireSession();
 
-  // 2. Validate every untrusted input on the server
+  // 2. التحقق من كل مدخل غير موثوق على الخادم
   const parsed = UpdateTitleSchema.safeParse({
     lessonId: formData.get("lessonId"),
     title: formData.get("title"),
@@ -322,7 +324,7 @@ export async function updateLessonTitle(formData: FormData) {
     return { error: "Invalid lesson title." };
   }
 
-  // 3. Authorize: verify permission for THIS specific record
+  // 3. التفويض: التحقق من الصلاحية على هذا السجل تحديدًا
   const lesson = await db.lessons.findUnique(parsed.data.lessonId);
   if (!lesson || lesson.instructorId !== session.userId) {
     throw new Error("Forbidden");
@@ -331,6 +333,7 @@ export async function updateLessonTitle(formData: FormData) {
   await db.lessons.update(parsed.data.lessonId, { title: parsed.data.title });
   return { error: null };
 }`,
+          expectedOutput: "عنوان صالح ومالك الدرس ← { error: null } ويُحدَّث العنوان\nعنوان قصير ← { error: \"Invalid lesson title.\" }\nغير المالك ← Error: Forbidden",
           explanation: {
             ar: "تُنفَّذ الطبقات الثلاث داخل كل Server Action: المصادقة (`requireSession`)، ثم التحقق من صحة المدخلات (`safeParse`)، ثم التفويض على مستوى السجل (`instructorId === session.userId`).",
             en: "Every Server Action enforces all three checks server-side: authentication (`requireSession`), strict input validation (`safeParse`), and record-level authorization (`instructorId === session.userId`).",
@@ -615,7 +618,7 @@ export function ServerDashboardDemo() {
       "كيف تتيح `<Suspense fallback={...}>` عرض واجهة بديلة تصريحية أثناء انتظار البيانات أو الكود الكسول (`lazy`)، ودور البث المتدفق (Streaming SSR) والتفعيل الانتقائي (Selective Hydration) في تحسين وقت الاستجابة، ومنع شلالات الانتظار بحدود متوازية، وبناء Error Boundary (`getDerivedStateFromError`, `componentDidCatch`, ومفاتيح إعادة الضبط)، والتمييز الحاسم بين أخطاء الاستخدام المتوقعة (`useActionState`) وانهيارات التصيير غير المتوقعة.",
     summaryEn:
       "How `<Suspense fallback={...}>` renders declarative loading states while waiting for data or `lazy` code, how Streaming SSR and Selective Hydration speed up perceived load and interactivity, preventing waterfalls with parallel boundaries, building Error Boundaries (`getDerivedStateFromError`, `componentDidCatch`, and reset keys), and separating expected errors (`useActionState`) from unexpected render crashes.",
-    duration: "55 دقيقة",
+    duration: "75 دقيقة",
     source: "https://react.dev/reference/react/Suspense",
     prerequisitesAr: [
       "فهم دورة تصيير React ومكوّنات الخادم والعميل (الدرس السابق).",
@@ -662,10 +665,10 @@ export function ServerDashboardDemo() {
 export function CoursePage({ courseId }: { courseId: string }) {
   return (
     <main>
-      {/* Streams immediately without waiting for slow siblings */}
+      {/* يُبث فورًا دون انتظار الأشقاء البطيئين */}
       <CourseHeader courseId={courseId} />
 
-      {/* Parallel independent boundaries: neither blocks the other */}
+      {/* حدود مستقلة متوازية: لا يحجب أحدهما الآخر */}
       <div className="layout-grid">
         <Suspense fallback={<p role="status">Loading syllabus...</p>}>
           <CourseSyllabus courseId={courseId} />
@@ -678,6 +681,7 @@ export function CoursePage({ courseId }: { courseId: string }) {
     </main>
   );
 }`,
+          expectedOutput: "فورًا: ترويسة الدورة + Loading syllabus... + Loading reviews...\nثم يُستبدل كل بديل بمحتواه عند جهوزه مستقلًا",
           explanation: {
             ar: "وضع `<CourseSyllabus>` و`<CourseReviews>` داخل حدود `<Suspense>` شقيقة متوازية يمنع أحدهما من حجب عرض الآخر.",
             en: "Putting `<CourseSyllabus>` and `<CourseReviews>` inside sibling `<Suspense>` boundaries lets each resolve and reveal independently in parallel.",
@@ -736,7 +740,7 @@ export class SectionErrorBoundary extends Component<Props, State> {
   }
 
   componentDidCatch(error: Error, info: ErrorInfo) {
-    // Log sanitized error metadata; never send tokens or user passwords
+    // تسجيل بيانات خطأ مطهّرة؛ لا ترسل رموزًا أو كلمات مرور أبدًا
     console.error("Section render error:", error.message, info.componentStack);
   }
 
@@ -763,6 +767,7 @@ export class SectionErrorBoundary extends Component<Props, State> {
     return this.props.children;
   }
 }`,
+          expectedOutput: "عند خطأ في القسم ← رسالة fallback + [Try again]\nوفي وحدة التحكم: Section render error: <الرسالة>\nتغيّر resetKey ← يُعاد عرض الأبناء",
           explanation: {
             ar: "`getDerivedStateFromError` هي دالة نقية تحدّث حالة الـ fallback، بينما `componentDidCatch` مخصصة للآثار الجانبية مثل تسجيل الخطأ. يضمن `componentDidUpdate` تصفير الخطأ تلقائيًا عند تغيّر `resetKey`.",
             en: "`getDerivedStateFromError` is pure and switches the UI to the fallback; `componentDidCatch` handles side effects like logging. `componentDidUpdate` automatically resets when `resetKey` changes.",
@@ -1097,7 +1102,7 @@ export function ProfileNameForm() {
       "مقارنة التوجيه في تطبيقات الصفحة الواحدة (SPA) مقابل التوجيه الكامل المكدس (App Router Layouts والمسارات الديناميكية)، وتسريع الجلب بالتوازي عبر `Promise.all` وإلغاء التكرار (Request Deduplication)، ومفاهيم التخزين المؤقت وإعادة التحقق (Caching & Revalidation)، ولماذا يسبب الجلب داخل `useEffect` شلالات وسباقات (Race Conditions) وكيف نمنعها، مع نظرة عملية على مكتبات إدارة حالة الخادم (TanStack Query وSWR).",
     summaryEn:
       "Comparing client-side SPA routing against full-stack App Router layouts and dynamic segments, speeding up requests with `Promise.all` and request deduplication, caching and revalidation fundamentals, avoiding `useEffect` fetch waterfalls and race conditions, and an overview of server-state cache libraries (TanStack Query and SWR).",
-    duration: "60 دقيقة",
+    duration: "80 دقيقة",
     source:
       "https://react.dev/learn/you-might-not-need-an-effect#fetching-data",
     prerequisitesAr: [
@@ -1207,14 +1212,14 @@ export function ProfileNameForm() {
           snippet: `import { cache } from "react";
 import { db } from "@/lib/db";
 
-// Per-request deduplication: multiple components calling getCourse(slug)
-// during the same render trigger only ONE database query.
+// إلغاء تكرار لكل طلب: مكوّنات متعددة تستدعي getCourse(slug)
+// أثناء العرض نفسه تطلق استعلام قاعدة بيانات واحدًا فقط
 export const getCourse = cache(async (slug: string) => {
   return db.courses.findBySlug(slug);
 });
 
 export async function CourseOverview({ slug }: { slug: string }) {
-  // Parallel fetch: starts both requests at the same time
+  // جلب متوازٍ: يبدأ الطلبين في الوقت نفسه
   const [course, reviews] = await Promise.all([
     getCourse(slug),
     db.reviews.listByCourseSlug(slug),
@@ -1229,6 +1234,7 @@ export async function CourseOverview({ slug }: { slug: string }) {
     </section>
   );
 }`,
+          expectedOutput: "[يظهر] عنوان الدورة و<N> student reviews\nدورة غير موجودة ← Course not found.\n(استعلام واحد للدورة مهما تعدد المستدعون في الطلب)",
           explanation: {
             ar: "`cache()` يمنع تكرار استعلام `getCourse(slug)` عبر عدّة مكوّنات في الطلب الواحد، و`Promise.all` يمنع الانتظار التسلسلي غير الضروري.",
             en: "`cache()` deduplicates `getCourse(slug)` across components in the same request, while `Promise.all` runs independent fetches concurrently.",
@@ -1301,7 +1307,7 @@ export function LessonSearchResults({ query }: { query: string }) {
         setLoading(false);
       });
 
-    // Cleanup cancels the in-flight request when query changes or unmounts
+    // التنظيف يلغي الطلب الجاري عند تغيّر البحث أو الإزالة
     return () => controller.abort();
   }, [query]);
 
@@ -1314,6 +1320,7 @@ export function LessonSearchResults({ query }: { query: string }) {
     </ul>
   );
 }`,
+          expectedOutput: "أثناء البحث ← Searching...\nبعده ← قائمة عناوين النتائج\nquery فارغ ← قائمة فارغة",
           explanation: {
             ar: "`AbortController` داخل دالة التنظيف يلغي الطلب السابق فور تغيّر `query`، فيمنع حالات السباق واستبدال النتائج الحديثة بالقديمة.",
             en: "Returning `controller.abort()` in the cleanup cancels stale in-flight requests as soon as `query` changes, eliminating race conditions.",

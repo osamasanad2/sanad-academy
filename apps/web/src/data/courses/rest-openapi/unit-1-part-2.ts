@@ -10,7 +10,7 @@ export const restOpenapiUnit1Part2Lessons: CourseLesson[] = [
       "الدرس الخامس في وحدة أساسيات `REST` ضمن دورة متوسطة تفترض `JavaScript`/`TypeScript` ويفضّل أساسيات باك إند (`Node.js` أو `Django`). بعد الموارد والمناهج والترويسات، نصمم ما داخل الجسم: الاختيار بين غلاف (`Envelope`) ومورد عارٍ، واتفاقيات تسمية الحقول وثباتها، وتمثيل الطوابع الزمنية والمعرّفات والمال والقيم المعدودة دون أخطاء تقريب أو مناطق زمنية، والفرق الدلالي بين `null` والغياب في `PATCH` خاصة، والتوسيع والتضمين (`Expansion`/`Embedding`) وحدودهما، وفصل كائن نقل البيانات (`DTO`) عن نموذج قاعدة البيانات حتى لا تتسرب حقول داخلية ولا يرتبط العقد العام بمخططك الداخلي. الهدف تمثيلات يثق بها العميل وتتطور بأمان.",
     summaryEn:
       "The fifth lesson in the REST foundations unit of an intermediate course assuming JavaScript/TypeScript and ideally backend basics (Node.js or Django). After resources, methods, and headers, we design what goes inside the body: choosing between envelope and bare resource, field-naming conventions and their stability, representing timestamps, identifiers, money, and enumerated values without rounding or timezone errors, the semantic difference between `null` and absence especially in PATCH, expansion and embedding and their limits, and separating the data transfer object (DTO) from the database model so internal fields never leak and the public contract never couples to your internal schema. The goal is representations clients trust and that evolve safely.",
-    duration: "60 دقيقة",
+    duration: "130 دقيقة",
     source: "https://www.rfc-editor.org/rfc/rfc9110.html",
     prerequisitesAr: [
       "دروس الوحدة السابقة: الموارد والمسارات والمناهج والرموز والترويسات والتفاوض.",
@@ -754,7 +754,7 @@ console.log("timestamp without zone:",
       "الدرس السادس في وحدة أساسيات `REST` ضمن دورة متوسطة تفترض `JavaScript`/`TypeScript` ويفضّل أساسيات باك إند (`Node.js` أو `Django`). بعد تصميم أجسام النجاح، نصمم أجسام الفشل بمعيار `RFC 9457` المعروف بـ`Problem Details`: الحقول الخمسة `type` و`title` و`status` و`detail` و`instance`، ونوع الوسائط `application/problem+json`، وأعضاء التمديد (`Extension Members`) لأخطاء التحقق الحقلية، وكتالوج رموز أخطاء مستقرة يبني عليها العملاء منطقهم بدل تحليل نصوص بشرية، وتدويل رسائل الأخطاء في منصة عربية أولًا دون كسر المعالجة الآلية، وحدود كشف التفاصيل أمنيًا بين المفيد للعميل والمسرب للمهاجم. الهدف أن يكون الخطأ جزءًا مصممًا من العقد لا ارتجالًا عند كل نقطة نهائية.",
     summaryEn:
       "The sixth lesson in the REST foundations unit of an intermediate course assuming JavaScript/TypeScript and ideally backend basics (Node.js or Django). After designing success bodies, we design failure bodies with the RFC 9457 standard known as Problem Details: the five fields `type`, `title`, `status`, `detail`, and `instance`, the `application/problem+json` media type, extension members for field-level validation errors, a catalog of stable error codes clients build logic on instead of parsing human prose, error-message internationalization on an Arabic-first platform without breaking machine processing, and the security boundary between detail useful to clients and leakage to attackers. The goal is errors as a designed part of the contract, not improvisation at every endpoint.",
-    duration: "55 دقيقة",
+    duration: "130 دقيقة",
     source: "https://www.rfc-editor.org/rfc/rfc9457.html",
     prerequisitesAr: [
       "دروس الوحدة السابقة، خاصة رموز الحالة وتصميم الأجسام وتمثيل القيم الدقيقة.",
@@ -1537,7 +1537,7 @@ console.log("no internals leaked:",
       "الدرس السابع وخاتمة وحدة أساسيات `REST` ضمن دورة متوسطة تفترض `JavaScript`/`TypeScript` ويفضّل أساسيات باك إند (`Node.js` أو `Django`). نجمع قرارات التطور والتوسع: إصدار الواجهة في المسار مقابل الترويسة مقابل نوع الوسائط، وما يعد تغييرًا كاسرًا يستحق إصدارًا جديدًا وما يتطور بأمان داخل الإصدار نفسه، والترقيم بالإزاحة مقابل المؤشر (`Cursor`) وكلفتهما على قوائم حية كبيرة، وتصفية وفرز بمعلمات استعلام موثقة آمنة لا تتحول إلى لغة استعلام مكشوفة، وحقول متناثرة (`Sparse Fieldsets`) لتخفيف التمثيلات، وكلفة العد الكلي (`Total Count`) ومتى تدفعها ومتى تستغني عنها. الهدف واجهة قوائم سريعة اليوم وقابلة للتطور غدًا دون كسر عملاء قائمين.",
     summaryEn:
       "The seventh lesson closing the REST foundations unit of an intermediate course assuming JavaScript/TypeScript and ideally backend basics (Node.js or Django). We gather evolution and scale decisions: API versioning in path versus header versus media type, what counts as a breaking change deserving a new version and what evolves safely within the same version, offset versus cursor pagination and their costs on large live lists, filtering and sorting through documented safe query parameters that never become an exposed query language, sparse fieldsets lightening representations, and total-count cost and when to pay it or forgo it. The goal is list APIs fast today and evolvable tomorrow without breaking existing clients.",
-    duration: "60 دقيقة",
+    duration: "130 دقيقة",
     source: "https://www.rfc-editor.org/rfc/rfc9110.html",
     prerequisitesAr: [
       "دروس الوحدة السابقة كاملة: موارد ومناهج وترويسات وأجسام ونموذج أخطاء.",

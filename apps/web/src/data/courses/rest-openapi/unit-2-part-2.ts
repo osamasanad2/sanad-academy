@@ -10,7 +10,7 @@ export const restOpenapiUnit2Part2Lessons: CourseLesson[] = [
       "إعلان أمن الواجهة في العقد بمخططات `securitySchemes` ومتطلبات `security`: مفتاح الواجهة (`apiKey`) في الترويسة أو الكوكيز، ومصادقة `http` الأساسية والحاملة (`basic` و`bearer`)، وتدفقات `OAuth2` الأربعة ونطاقاتها (`scopes`)، و`OpenID Connect`، والفرق بين المتطلب العام ومتطلب العملية ومنطق «و» و«أو» بين المخططات، مع دراسة حالة عقد سند: كوكي جلسة `HttpOnly` زائد ترويسة `X-CSRFToken` مخططين متكاملين.",
     summaryEn:
       "Declaring API security in the contract with `securitySchemes` and `security` requirements: API keys (`apiKey`) in header or cookie, HTTP `basic` and `bearer` authentication, the four OAuth2 flows and their scopes, OpenID Connect, the difference between global and operation requirements and the AND/OR logic between schemes—with Sanad's contract as case study: an HttpOnly session cookie plus an `X-CSRFToken` header as two complementary schemes.",
-    duration: "60 دقيقة",
+    duration: "120 دقيقة",
     source: "https://spec.openapis.org/oas/latest.html",
     prerequisitesAr: [
       "الدروس السابقة من هذه الوحدة: هيكل الوثيقة والمكونات والمعاملات والردود، خاصة `401` و`403`.",
@@ -829,7 +829,7 @@ for (const [op, requirements] of Object.entries(operations)) {
       "إبقاء العقد صادقًا بعد كتابته: أمثلة (`example` و`examples`) في المعاملات والأجسام والردود والمخططات تبقى مطابقة لمخططاتها، وإضافات `x-` المخصصة بلا إفساد قابلية النقل، وتدقيق الوثيقة بقواعد أسلوب (`Spectral`-style) تفرض اتفاقيات الفريق آليًا، وكشف التغييرات الكاسرة بمقارنة نسختَي العقد، وعرض الوثائق التفاعلية من العقد نفسه، وخط أنابيب تحقق في `CI` يجعل الصدق عادة آلية لا نية حسنة.",
     summaryEn:
       "Keeping the contract honest after it is written: examples (`example` and `examples`) in parameters, bodies, responses, and schemas that stay true to their schemas; custom `x-` extensions without harming portability; linting the document with Spectral-style rules enforcing team conventions automatically; breaking-change detection by diffing contract versions; rendering interactive docs from the contract itself; and a CI validation pipeline making honesty an automated habit, not good intentions.",
-    duration: "55 دقيقة",
+    duration: "120 دقيقة",
     source: "https://www.openapis.org/",
     prerequisitesAr: [
       "الدروس السابقة من هذه الوحدة: هيكل الوثيقة والمخططات والمعاملات والردود ومخططات الأمن.",
@@ -1686,7 +1686,7 @@ if (problems.length) {
       "تحويل العقد إلى أصول عاملة: توليد أنواع `TypeScript` وعملاء وخوادم هيكلية من الوثيقة كما تفعل أكاديمية سند بأنواع واجهتها المولّدة من عقدها، وخوادم وهمية (`Mock Servers`) تتيح عمل الواجهة قبل الخادم، واختبارات عقد تتحقق أن التنفيذ يطابق الإعلان، وعقود يقودها المستهلك (`Consumer-Driven Contracts`) حين تتعدد الفرق، وبوابات `CI` تجعل أي انحراف بين العقد والشيفرة فشلًا مرئيًا قبل النشر.",
     summaryEn:
       "Turning the contract into working assets: generating TypeScript types, clients, and server stubs from the document—as Sanad Academy does with its frontend types generated from its contract—mock servers enabling frontend work before the backend, contract tests verifying the implementation matches the declaration, consumer-driven contracts when teams multiply, and CI gates making any drift between contract and code a visible failure before release.",
-    duration: "60 دقيقة",
+    duration: "125 دقيقة",
     source: "https://www.openapis.org/",
     prerequisitesAr: [
       "دروس هذه الوحدة كلها: هيكل الوثيقة والمخططات والمعاملات والردود والأمن والأمثلة والتدقيق وكشف الكسر.",

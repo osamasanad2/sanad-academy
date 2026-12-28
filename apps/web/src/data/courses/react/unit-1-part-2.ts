@@ -11,7 +11,7 @@ export const reactUnit1Part2: CourseLesson[] = [
       "كيف يعمل نظام الأحداث في React 19 عبر `SyntheticEvent` والتفويض على عقدة الجذر (`createRoot`) منذ React 17+، الفرق الحاسم بين تمرير معالج الحدث واستدعائه (`onClick={fn}` مقابل `onClick={fn()}`)، انتشار الأحداث (`stopPropagation` و`preventDefault`)، تمرير المعاملات عبر دوال السهم المغلِّفة، اصطلاحات التسمية (`on*` و`handle*`)، وقواعد إتاحة الوصول (استخدام `<button>` بدلًا من `<div>` القابل للنقر ودعم لوحة المفاتيح).",
     summaryEn:
       "How React 19 handles events through `SyntheticEvent` and root-level event delegation (React 17+), passing handler functions vs. invoking them (`onClick={fn}` vs. `onClick={fn()}`), event propagation (`stopPropagation` and `preventDefault`), passing arguments via arrow wrappers, `on*` / `handle*` naming conventions, and accessibility rules (native `<button>` elements and keyboard support).",
-    duration: "45 دقيقة",
+    duration: "80 دقيقة",
     source: "https://react.dev/learn/responding-to-events",
     prerequisitesAr: [
       "أساسيات JSX والمكوّنات وتمرير `props` في React 19.",
@@ -141,12 +141,12 @@ export function ActionRow({ lessonId, onOpen }: ActionRowProps) {
 
   return (
     <div className="flex gap-2">
-      {/* ✅ Pass the function reference */}
+      {/* ✅ مرّر مرجع الدالة */}
       <button type="button" onClick={handlePreviewClick}>
         معاينة / Preview
       </button>
 
-      {/* ✅ Wrap with an arrow function to pass arguments */}
+      {/* ✅ غلّف بدالة سهمية لتمرير الوسائط */}
       <button type="button" onClick={() => onOpen(lessonId)}>
         فتح الدرس / Open lesson
       </button>
@@ -156,6 +156,7 @@ export function ActionRow({ lessonId, onOpen }: ActionRowProps) {
     </div>
   );
 }`,
+          expectedOutput: "[يظهر] [معاينة / Preview] [فتح الدرس / Open lesson]\nلا يُستدعى onOpen عند العرض؛ فقط عند النقر",
           explanation: {
             ar: "المعالجات يجب أن تُمرَّر كدوال، لا أن تُستدعى أثناء العرض. الدالة السهمية تؤجّل التنفيذ إلى لحظة وقوع الحدث.",
             en: "Handlers must be passed as functions, never invoked during render. The arrow wrapper defers execution until the event fires.",
@@ -191,13 +192,13 @@ export function QuickSearchBar({
   const [query, setQuery] = useState("");
 
   function handleClear(e: MouseEvent<HTMLButtonElement>) {
-    // Prevent triggering parent card click
+    // منع تفعيل نقرة البطاقة الأب
     e.stopPropagation();
     setQuery("");
   }
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
-    // Prevent full browser page reload on form submit
+    // منع إعادة تحميل الصفحة كاملة عند إرسال النموذج
     e.preventDefault();
     onSearch(query.trim());
   }
@@ -216,6 +217,7 @@ export function QuickSearchBar({
     </form>
   );
 }`,
+          expectedOutput: "[يظهر] حقل «ابحث...» [مسح / Clear] [بحث / Search]\nمسح ← يُفرَّغ الحقل دون تفعيل نقرة الأب\nبحث ← onSearch(النص المشذّب) دون إعادة تحميل",
           explanation: {
             ar: "`e.stopPropagation()` تمنع نقرة زر «مسح» من الوصول إلى `onClick` الخاص بالنموذج الأب، بينما `e.preventDefault()` تمنع إعادة تحميل الصفحة عند الإرسال.",
             en: "`e.stopPropagation()` prevents the Clear button click from reaching the parent form's `onClick`, while `e.preventDefault()` stops the browser from reloading the page on submit.",
@@ -252,7 +254,7 @@ export function QuickSearchBar({
           language: "TSX",
           snippet: `type ToolbarButtonProps = {
   label: string;
-  onActivate: () => void; // public prop uses "on*"
+  onActivate: () => void; // الخاصية العامة تستخدم on*
   disabled?: boolean;
 };
 
@@ -262,7 +264,7 @@ export function ToolbarButton({
   disabled = false,
 }: ToolbarButtonProps) {
   function handleClick() {
-    // internal handler uses "handle*"
+    // المعالج الداخلي يستخدم handle*
     onActivate();
   }
 
@@ -277,6 +279,7 @@ export function ToolbarButton({
     </button>
   );
 }`,
+          expectedOutput: "[يظهر] زر بنص label؛ عند disabled يكون معطّلًا\nالنقر ← onActivate() مرة واحدة",
           explanation: {
             ar: 'لاحظ الفصل الواضح بين الخاصية `onActivate` والمعالج الداخلي `handleClick`، واستخدام `<button type="button">` لمنع الإرسال العرضي داخل النماذج وضمان دعم لوحة المفاتيح.',
             en: 'Notice the clean `onActivate` / `handleClick` split and the explicit `type="button"` so the button never accidentally submits a surrounding form while preserving full keyboard accessibility.',
@@ -589,7 +592,7 @@ export function CommentBox({ lessonTitle, onPublish }: CommentBoxProps) {
     summaryEn: [
       "Understanding state as a snapshot per render (why logging after `setState` shows the previous value), automatic batching in React 18/19 across events, timeouts, and promises, updater functions (`setCount(c => c + 1)`), immutable object and array updates (spread, `map`, `filter`, `toSorted`), avoiding redundant/derived state by computing during render, and lazy initializers `useState(() => ...)`.",
     ].join(" "),
-    duration: "55 دقيقة",
+    duration: "80 دقيقة",
     source: "https://react.dev/learn/state-as-a-snapshot",
     prerequisitesAr: [
       "أساسيات React 19: المكوّنات وJSX و`props` ومعالجة الأحداث.",
@@ -637,11 +640,11 @@ export function SnapshotCounter() {
   const [count, setCount] = useState(0);
 
   function handleTripleBug() {
-    // All three calls read count === 0 from the current render snapshot!
-    setCount(count + 1); // schedules 0 + 1 => 1
-    setCount(count + 1); // schedules 0 + 1 => 1
-    setCount(count + 1); // schedules 0 + 1 => 1
-    console.log("Inside handler, still:", count); // prints 0
+    // الاستدعاءات الثلاثة تقرأ count === 0 من لقطة العرض الحالية!
+    setCount(count + 1); // يجدول 0 + 1 ← 1
+    setCount(count + 1); // يجدول 0 + 1 ← 1
+    setCount(count + 1); // يجدول 0 + 1 ← 1
+    console.log("Inside handler, still:", count); // يطبع 0
   }
 
   return (
@@ -650,6 +653,7 @@ export function SnapshotCounter() {
     </button>
   );
 }`,
+          expectedOutput: "ابتداءً: العدد / Count: 0\nبعد نقرة: Inside handler, still: 0 ← ثم العدد / Count: 1 (لا 3)",
           explanation: {
             ar: "النتيجة بعد نقرة واحدة هي `1` وليس `3` لأن الاستدعاءات الثلاثة قرأت نفس اللقطة (`count = 0`).",
             en: "After one click, `count` becomes `1`, not `3`, because all three calls read the same snapshot (`count = 0`).",
@@ -680,17 +684,17 @@ export function BatchedCounter() {
   const [lastAction, setLastAction] = useState("idle");
 
   function handleAddThree() {
-    // Queued updater functions: 0 -> 1 -> 2 -> 3
+    // دوال تحديث في الطابور: 0 ← 1 ← 2 ← 3
     setCount((c) => c + 1);
     setCount((c) => c + 1);
     setCount((c) => c + 1);
     setLastAction("sync +3");
-    // Only ONE re-render occurs!
+    // تحدث إعادة عرض واحدة فقط!
   }
 
   function handleAsyncAdd() {
     setTimeout(() => {
-      // React 18/19 batches BOTH updates into ONE re-render even in setTimeout!
+      // React 18/19 يجمع التحديثين في إعادة عرض واحدة حتى داخل setTimeout!
       setCount((c) => c + 1);
       setLastAction("timeout +1");
     }, 300);
@@ -706,6 +710,7 @@ export function BatchedCounter() {
     </div>
   );
 }`,
+          expectedOutput: "ابتداءً: 0 (idle)\nنقر +3 ← 3 (sync +3) بإعادة عرض واحدة\nنقر +1 (async) ← بعد 300ms: 4 (timeout +1)",
           explanation: {
             ar: "كلٌّ من `handleAddThree` و`handleAsyncAdd` يدمج تحديثَي `count` و`lastAction` في إعادة عرض واحدة بفضل التجميع التلقائي في React 18/19.",
             en: "Both `handleAddThree` and `handleAsyncAdd` commit `count` and `lastAction` in a single re-render thanks to React 18/19 automatic batching.",
@@ -787,23 +792,24 @@ export function BatchedCounter() {
           language: "TSX",
           snippet: `type Task = { id: number; title: string; done: boolean };
 
-// Add
+// إضافة
 setTasks((prev) => [...prev, { id: Date.now(), title: "قراءة التوثيق", done: false }]);
 
-// Toggle one item (map + object spread)
+// تبديل عنصر واحد (map + نشر كائن)
 setTasks((prev) =>
   prev.map((task) =>
     task.id === targetId ? { ...task, done: !task.done } : task
   )
 );
 
-// Remove (filter)
+// حذف (filter)
 setTasks((prev) => prev.filter((task) => task.id !== targetId));
 
-// Sort immutably (ES2023 toSorted, or [...prev].sort(...) for older runtimes)
+// فرز بلا تعديل الأصل (toSorted في ES2023 أو [...prev].sort(...) للأقدم)
 setTasks((prev) =>
   prev.toSorted((a, b) => a.title.localeCompare(b.title))
 );`,
+          expectedOutput: "إضافة ← مصفوفة جديدة بعنصر { title: \"قراءة التوثيق\", done: false }\nتبديل ← done تنعكس للعنصر المستهدف فقط\nحذف ← يختفي العنصر | فرز ← مرتبة أبجديًا بالعنوان",
           explanation: {
             ar: "كل عملية تُنتج مصفوفة جديدة (وكائنًا جديدًا للعنصر المتغيّر فقط)، مع إبقاء العناصر الأخرى كما هي دون أي تعديل مباشر.",
             en: "Each operation produces a new array (and a new object only for the changed item), leaving untouched items and prior state intact.",
@@ -841,11 +847,11 @@ function loadInitialItems(): Item[] {
 }
 
 export function ChecklistSummary() {
-  // ✅ Lazy initializer: runs ONLY on the first render
+  // ✅ مهيئ كسول: يعمل في العرض الأول فقط
   const [items, setItems] = useState<Item[]>(() => loadInitialItems());
   const [query, setQuery] = useState("");
 
-  // ✅ Derived values computed during render — NO redundant useState!
+  // ✅ قيم مشتقة تُحسب أثناء العرض — بلا useState زائدة!
   const visibleItems = items.filter((item) =>
     item.name.toLowerCase().includes(query.trim().toLowerCase())
   );
@@ -880,6 +886,7 @@ export function ChecklistSummary() {
     </section>
   );
 }`,
+          expectedOutput: "المكتملة / Completed: <عدد> / <المجموع>\nحقل «تصفية...» + قائمة العناصر المطابقة + [إضافة / Add]",
           explanation: {
             ar: "`visibleItems` و`completedCount` تُحسبان مباشرةً أثناء العرض دون حالة مكرّرة، و`loadInitialItems` لا تُقرأ من `localStorage` إلا مرة واحدة عبر المُهيّئ الكسول.",
             en: "`visibleItems` and `completedCount` are computed during render with zero duplicate state, and `loadInitialItems` runs only once via the lazy initializer.",

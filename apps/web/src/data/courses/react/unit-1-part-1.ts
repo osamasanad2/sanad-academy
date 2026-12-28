@@ -11,7 +11,7 @@ export const reactUnit1Part1: CourseLesson[] = [
       "الفرق الجوهري بين البرمجة التصريحية (`UI = f(state)`) وتعديل DOM الأمري، وتشريح كائن العنصر في React (`$$typeof`, `type`, `props`, `key`)، ودور بنية Fiber ذات الشجرتين (`current` و`workInProgress`) في التصيير القابل للمقاطعة، والفرق بين مرحلتَي Render وCommit، وقواعد خوارزمية المصالحة (Reconciliation)، وفحص النقاء عبر `StrictMode`، مع تنبيه أمني حول حماية `$$typeof` من حقن JSON.",
     summaryEn:
       "How React's declarative model (`UI = f(state)`) differs from imperative DOM mutation, the anatomy of a React element object (`$$typeof`, `type`, `props`, `key`), Fiber architecture with double-buffered `current` vs `workInProgress` trees for interruptible rendering, Render phase vs Commit phase, reconciliation heuristics, `StrictMode` double-render purity checks, and the `$$typeof` Symbol security boundary against JSON-injected elements.",
-    duration: "55 دقيقة",
+    duration: "85 دقيقة",
     source: "https://react.dev/learn/render-and-commit",
     prerequisitesAr: [
       "إتقان JavaScript الحديثة: الدوال، الكائنات، عدم التغيير (Immutability)، و`Symbol`.",
@@ -89,7 +89,7 @@ export const reactUnit1Part1: CourseLesson[] = [
         },
         code: {
           language: "tsx",
-          snippet: `// Imperative DOM: you manually manage every transition
+          snippet: `// DOM أمري: تدير كل انتقال يدويًا
 function updateBadgeImperative(count: number) {
   const badge = document.getElementById("badge");
   if (!badge) return;
@@ -97,11 +97,12 @@ function updateBadgeImperative(count: number) {
   badge.hidden = count === 0;
 }
 
-// Declarative React: you describe UI for the current state
+// React تصريحي: تصف الواجهة للحالة الحالية
 export function NotificationBadge({ count }: { count: number }) {
   if (count === 0) return null;
   return <span className="badge">{count}</span>;
 }`,
+          expectedOutput: "count=3 ← <span class=\"badge\">3</span>\ncount=0 ← لا شيء (null، والشارة مخفية)",
           explanation: {
             ar: "في النسخة التصريحية لا تكتب منطق «إخفاء أو إظهار يدوي»؛ تصف فقط النتيجة لـ `count = 0` ولغيرها، ويتولى React الباقي.",
             en: "In the declarative version you never write manual show/hide mutations; you simply describe the output for `count === 0` vs `count > 0`, and React handles DOM updates.",
@@ -125,8 +126,8 @@ export function NotificationBadge({ count }: { count: number }) {
         },
         code: {
           language: "tsx",
-          snippet: `// Calling <button className="primary" key="save">Save</button>
-// conceptually produces a plain element object like:
+          snippet: `// استدعاء زر Save بصنف primary ومفتاح save
+// ينتج مفهوميًا كائن عنصر عاديًا مثل:
 const saveElement = {
   $$typeof: Symbol.for("react.transitional.element"),
   type: "button",
@@ -136,6 +137,7 @@ const saveElement = {
     children: "Save",
   },
 };`,
+          expectedOutput: "{ type: \"button\", key: \"save\",\n  props: { className: \"primary\", children: \"Save\" } }",
           explanation: {
             ar: 'في React 19 يستخدم المحرّك الرمز `Symbol.for("react.transitional.element")` (وكان قديمًا `Symbol.for("react.element")`). وجوده هو الحاجز الأمني ضد كائنات JSON المزوّرة.',
             en: 'React 19 tags elements with `Symbol.for("react.transitional.element")` (previously `Symbol.for("react.element")`). This Symbol acts as a security tag against forged JSON objects.',
@@ -249,7 +251,7 @@ const saveElement = {
           snippet: `import { StrictMode, useState } from "react";
 
 function ProfileCard({ user }: { user: { name: string } }) {
-  // React calls this twice in dev under <StrictMode> to catch impurities
+  // يستدعي React هذا مرتين في التطوير تحت StrictMode لكشف عدم النقاء
   return <h2>{user.name}</h2>;
 }
 
@@ -258,7 +260,7 @@ export function App() {
 
   return (
     <StrictMode>
-      {/* Same position, different element types => old subtree state resets */}
+      {/* الموضع نفسه ونوعا عنصر مختلفان ← تُعاد تهيئة حالة الشجرة القديمة */}
       {isEditing ? (
         <section>
           <ProfileCard user={{ name: "Lina" }} />
@@ -274,6 +276,7 @@ export function App() {
     </StrictMode>
   );
 }`,
+          expectedOutput: "[يظهر] Lina داخل <div> وزر Toggle wrapper\nبعد النقر ← Lina داخل <section> (تُعاد تهيئة حالتها)",
           explanation: {
             ar: "تبديل الغلاف من `<div>` إلى `<section>` يجعل React يعتبر الشجرة مختلفة فيعيد بناء `ProfileCard` من الصفر بدل تحديثه في مكانه.",
             en: "Switching the wrapper from `<div>` to `<section>` causes React to treat the subtree as a different type and remount `ProfileCard` instead of updating it in place.",
@@ -490,7 +493,7 @@ export function RenderPhaseDemo() {
       "كيف تتحوّل صيغة JSX إلى استدعاءات `jsx()` و`jsxs()` من `react/jsx-runtime` مقارنةً بالتحويل القديم `React.createElement`، وقواعد JSX الأساسية، والتهريب التلقائي ضد XSS مقابل خطر `dangerouslySetInnerHTML`، ومفهوم المكوّنات النقية، وعقد `props` للقراءة فقط، ونمط `children` والتركيب (Composition / Slots).",
     summaryEn:
       "How JSX compiles to `jsx()`/`jsxs()` from `react/jsx-runtime` vs legacy `React.createElement`, core JSX syntax rules, automatic XSS escaping vs `dangerouslySetInnerHTML`, pure components, the read-only `props` contract, and `children` plus slot-based composition.",
-    duration: "50 دقيقة",
+    duration: "70 دقيقة",
     source: "https://react.dev/learn/writing-markup-with-jsx",
     prerequisitesAr: [
       "الدرس السابق: النموذج الذهني لـ React وكائن العنصر.",
@@ -532,7 +535,7 @@ export function RenderPhaseDemo() {
         },
         code: {
           language: "tsx",
-          snippet: `// What you write:
+          snippet: `// ما تكتبه:
 export function Greeting({ name }: { name: string }) {
   return (
     <div className="card">
@@ -542,7 +545,7 @@ export function Greeting({ name }: { name: string }) {
   );
 }
 
-// Compiled output with modern react/jsx-runtime (conceptual):
+// الخرج المترجم بـreact/jsx-runtime الحديث (مفهوميًا):
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 
 export function GreetingCompiled({ name }: { name: string }) {
@@ -554,6 +557,7 @@ export function GreetingCompiled({ name }: { name: string }) {
     ],
   });
 }`,
+          expectedOutput: "[يظهر] Welcome عنوانًا، واسم المستخدم فقرة داخل .card\n(المترجم يحوّلها إلى _jsxs/_jsx من react/jsx-runtime)",
           explanation: {
             ar: "لاحظ أن `<div>` يحتوي على أكثر من طفل فاستُخدم `_jsxs`، بينما `<h1>` و`<p>` يحويان طفلاً واحدًا فاستُخدم `_jsx`.",
             en: "Notice `<div>` has multiple static children so the compiler emits `_jsxs`, whereas `<h1>` and `<p>` each have one child so they emit `_jsx`.",
@@ -683,9 +687,9 @@ export function GreetingCompiled({ name }: { name: string }) {
           snippet: `import type { ReactNode } from "react";
 
 type CardProps = {
-  header: ReactNode;      // Named slot prop
-  footer?: ReactNode;     // Optional slot prop
-  children: ReactNode;    // Default nested content slot
+  header: ReactNode;      // خاصية فتحة مسماة
+  footer?: ReactNode;     // خاصية فتحة اختيارية
+  children: ReactNode;    // فتحة المحتوى المتداخل الافتراضية
 };
 
 export function Card({ header, footer, children }: CardProps) {
@@ -708,6 +712,7 @@ export function LessonCardExample() {
     </Card>
   );
 }`,
+          expectedOutput: "[يظهر]\nReact Composition\nPass any JSX into slots instead of adding dozens of boolean props.\n[Start Lesson]",
           explanation: {
             ar: "نمط التركيب (`children` + فتحات `header`/`footer`) يغنيك عن إضافة خصائص مبعثرة مثل `titleText`, `showButton`, `buttonLabel` ويبقي المكوّن قابلًا للتوسعة.",
             en: "Composition with `children` and named slots avoids sprawling boolean/string props like `showButton` or `buttonLabel` and keeps components highly reusable.",
@@ -937,7 +942,7 @@ export function ProfilePage() {
       "أنماط التصيير الشرطي الثلاثة (Early Return وTernary و`&&`) ولماذا يطبع `count && <Badge />` الرقم `0` في الواجهة، وتحويل المصفوفات بـ `.filter()` و`.map()`، ولماذا يعتمد React على `key` لتتبّع الهوية أثناء المصالحة، ومشاكل استخدام `index` كمفتاح مع المدخلات ذات الحالة وإعادة الترتيب، وكيفية إعادة ضبط حالة مكوّن بتغيير `key`، وتوليد معرّفات ثابتة عبر `crypto.randomUUID()`، واستخدام `<Fragment key={id}>`.",
     summaryEn:
       "The three conditional rendering patterns (early returns, ternary, `&&`) and why `count && <Badge />` renders a stray `0`, list rendering with `.filter()`/`.map()`, why `key` preserves identity during reconciliation, index-as-key bugs with stateful inputs and reordering, resetting component state via `key`, generating stable IDs with `crypto.randomUUID()`, and `<Fragment key={id}>`.",
-    duration: "50 دقيقة",
+    duration: "70 دقيقة",
     source: "https://react.dev/learn/rendering-lists",
     prerequisitesAr: [
       "الدرسان السابقان: بنية Fiber والمصالحة، والمكوّنات وقواعد JSX.",
@@ -981,22 +986,23 @@ export function ProfilePage() {
           language: "tsx",
           snippet: `export function InboxStatus({ unreadCount }: { unreadCount: number }) {
   if (unreadCount < 0) {
-    return <p>Invalid count</p>; // Early return
+    return <p>Invalid count</p>; // إرجاع مبكر
   }
 
   return (
     <div>
-      {/* BAD: renders literal "0" when unreadCount === 0 */}
+      {/* سيئ: يعرض الرقم 0 حرفيًا عندما unreadCount === 0 */}
       {/* {unreadCount && <span>{unreadCount} unread</span>} */}
 
-      {/* GOOD: strict boolean on the left side */}
+      {/* جيد: قيمة منطقية صارمة في الطرف الأيسر */}
       {unreadCount > 0 && <span>{unreadCount} unread</span>}
 
-      {/* GOOD: ternary for explicit fallback */}
+      {/* جيد: شرط ثلاثي لبديل صريح */}
       <p>{unreadCount > 0 ? "Check your inbox" : "All caught up!"}</p>
     </div>
   );
 }`,
+          expectedOutput: "unreadCount=0 ← All caught up! (ولا يظهر الرقم 0)\nunreadCount=3 ← 3 unread / Check your inbox\nunreadCount=-1 ← Invalid count",
           explanation: {
             ar: "تحويل الشرط إلى `unreadCount > 0` يضمن إرجاع `false` بدل الرقم `0`، فلا يطبع React شيئًا غير مرغوب فيه.",
             en: "Comparing `unreadCount > 0` guarantees `false` instead of `0`, so nothing stray appears in the DOM.",
@@ -1104,7 +1110,7 @@ export function GlossaryList({ terms }: { terms: Term[] }) {
   return (
     <dl>
       {terms.map((term) => (
-        // Explicit Fragment allows attaching key without an extra DOM wrapper
+        // Fragment الصريح يتيح إرفاق key دون غلاف DOM زائد
         <Fragment key={term.id}>
           <dt>{term.word}</dt>
           <dd>{term.meaning}</dd>
@@ -1120,9 +1126,10 @@ function DraftEditor({ initialText }: { initialText: string }) {
 }
 
 export function UserEditor({ user }: { user: { id: string; bio: string } }) {
-  // Changing user.id resets DraftEditor's local state cleanly
+  // تغيير user.id يعيد ضبط حالة DraftEditor المحلية بنظافة
   return <DraftEditor key={user.id} initialText={user.bio} />;
 }`,
+          expectedOutput: "قائمة تعريفات <dl>: كل مصطلح <dt> ومعناه <dd> بلا غلاف زائد\nتبديل المستخدم ← حقل المسودة يبدأ من bio الجديد",
           explanation: {
             ar: "`<Fragment key={term.id}>` يحافظ على صحة بنية `<dl>` في HTML، بينما `key={user.id}` يعيد ضبط حالة `DraftEditor` تلقائيًا عند تبديل المستخدم.",
             en: "`<Fragment key={term.id}>` keeps the `<dl>` HTML semantics valid, while `key={user.id}` cleanly resets `DraftEditor` when switching users.",

@@ -11,7 +11,7 @@ export const reactUnit2Part1: CourseLesson[] = [
       "لماذا أُنشئت الـ Hooks كبديل عملي لإعادة استخدام المنطق في مكوّنات الدوال، وكيف يخزّن React حالة كل Hook في قائمة مترابطة أحادية (`memoizedState`) على عقدة Fiber الخاصة بكل نسخة من المكوّن، ولماذا يجب أن يبقى ترتيب الاستدعاء مطابقًا تمامًا في كل تصيير، وتشريح انتهاكات الشروط والحلقات والـ Early Returns، وكيف تمنع إضافة ESLint (`react-hooks/rules-of-hooks`) هذه الأخطاء، واستخدام `useId` لتوليد معرّفات وصول فريدة وآمنة للـ SSR.",
     summaryEn:
       "Why Hooks exist for reusing stateful logic in function components, how React stores each Hook inside a singly linked list (`memoizedState`) on the component instance's Fiber node, why call order must stay identical on every render, concrete violations in conditionals/loops/early returns, how `eslint-plugin-react-hooks` enforces the rules statically, and using `useId` for SSR-safe unique accessibility IDs.",
-    duration: "55 دقيقة",
+    duration: "85 دقيقة",
     source: "https://react.dev/reference/rules/rules-of-hooks",
     prerequisitesAr: [
       "الوحدة الأولى: فهم النموذج الذهني لـ React، وعقدة Fiber، ومرحلتَي Render وCommit.",
@@ -133,24 +133,25 @@ export const reactUnit2Part1: CourseLesson[] = [
         },
         code: {
           language: "tsx",
-          snippet: `// Simplified conceptual shape of a component Fiber's Hook linked list:
+          snippet: `// الشكل المفهومي المبسط لقائمة Hooks المترابطة في Fiber:
 type HookNode = {
-  memoizedState: unknown; // state value, ref object, effect object, or id
-  queue: unknown; // pending update queue (for useState/useReducer)
-  next: HookNode | null; // pointer to the next Hook called in this render
+  memoizedState: unknown; // قيمة حالة أو كائن ref أو كائن أثر أو معرّف
+  queue: unknown; // طابور تحديثات معلّقة (لـuseState/useReducer)
+  next: HookNode | null; // مؤشر إلى Hook التالي المستدعى في هذا العرض
 };
 
-// For this component:
+// لهذا المكوّن:
 export function ProfileHeader() {
-  const [name, setName] = useState("Amira");     // Hook node #1
-  const [isOnline, setIsOnline] = useState(true); // Hook node #2
-  const headingId = useId();                      // Hook node #3
+  const [name, setName] = useState("Amira");     // عقدة Hook رقم 1
+  const [isOnline, setIsOnline] = useState(true); // عقدة Hook رقم 2
+  const headingId = useId();                      // عقدة Hook رقم 3
 
   return <h2 id={headingId}>{name} ({isOnline ? "online" : "away"})</h2>;
 }
 
-// Fiber.memoizedState points to:
+// Fiber.memoizedState يشير إلى:
 //   Node #1 ("Amira") -> Node #2 (true) -> Node #3 (":r0:") -> null`,
+          expectedOutput: "[يظهر] Amira (online)\nقائمة Hooks: \"Amira\" ← true ← \":r0:\" ← null",
           explanation: {
             ar: "كل استدعاء Hook يتقدّم خطوة واحدة عبر المؤشّر `next`. لهذا السبب لا يرى React أسماء المتغيّرات مثل `name` أو `isOnline` إطلاقًا؛ بل يرى «الخانة 1» و«الخانة 2» و«الخانة 3».",
             en: "Each Hook call advances the cursor by one `next` pointer. React never sees your local variable names `name` or `isOnline` — it only sees slot #1, slot #2, and slot #3.",
@@ -174,18 +175,18 @@ export function ProfileHeader() {
         },
         code: {
           language: "tsx",
-          snippet: `// ❌ BROKEN: Hook inside a condition shifts the Fiber linked list
+          snippet: `// ❌ معطوب: Hook داخل شرط يزيح قائمة Fiber المترابطة
 export function UserFormBroken({ showBio }: { showBio: boolean }) {
   const [name, setName] = useState("");
   if (showBio) {
-    // When showBio turns false, this node is skipped!
+    // عندما تصبح showBio خاطئة تُتخطى هذه العقدة!
     const [bio, setBio] = useState("");
   }
-  const [email, setEmail] = useState(""); // Reads bio's slot when showBio changes!
+  const [email, setEmail] = useState(""); // يقرأ خانة bio عند تغيّر showBio!
   return null;
 }
 
-// ✅ FIXED: Always call Hooks unconditionally at the top level
+// ✅ مصلّح: استدعِ Hooks دائمًا بلا شروط في المستوى الأعلى
 export function UserFormFixed({ showBio }: { showBio: boolean }) {
   const [name, setName] = useState("");
   const [bio, setBio] = useState("");
@@ -199,6 +200,7 @@ export function UserFormFixed({ showBio }: { showBio: boolean }) {
     </form>
   );
 }`,
+          expectedOutput: "النسخة المعطوبة: تبديل showBio يزيح الخانات فتختلط bio/email\nالنسخة الصحيحة: 3 حقول ثابتة الترتيب، وtextarea تظهر/تختفي فقط",
           explanation: {
             ar: "ضع الشرط داخل JSX أو داخل جسم الـ Effect نفسه، لكن اترك استدعاءات `useState` و`useEffect` في المستوى الأعلى دائمًا ليتطابق طول وترتيب القائمة المترابطة.",
             en: "Move the condition inside the returned JSX (or inside an Effect callback) while keeping every Hook call unconditional at the top level so the linked list length and order stay identical.",
@@ -236,7 +238,7 @@ export function UserFormFixed({ showBio }: { showBio: boolean }) {
           snippet: `import { useId } from "react";
 
 export function PasswordField({ hint }: { hint: string }) {
-  // Single useId() call per component instance; derive suffixes for related slots
+  // استدعاء useId() واحد لكل نسخة مكوّن؛ واشتق لواحق للخانات المرتبطة
   const id = useId();
   const inputId = \`\${id}-password\`;
   const hintId = \`\${id}-hint\`;
@@ -254,6 +256,7 @@ export function PasswordField({ hint }: { hint: string }) {
     </div>
   );
 }`,
+          expectedOutput: "[يظهر] Password [حقل كلمة مرور] ونص التلميح أسفله\nid الحقل = :r0:-password وid التلميح = :r0:-hint (مثال)",
           explanation: {
             ar: "يكفي استدعاء `useId()` مرة واحدة داخل المكوّن ثم اشتقاق لاحقات واضحة (`-password` و`-hint`) للمعرّفات المرتبطة ببعضها. هذا يضمن عدم تصادم أي حقول متكررة في الصفحة.",
             en: "Call `useId()` once per component instance and append readable suffixes (`-password`, `-hint`) for related elements so multiple instances never collide on the same page.",
@@ -503,7 +506,7 @@ export function AccessibleEmailField() {
       "إعادة تشكيل النموذج الذهني لـ `useEffect` كأداة **مزامنة مع أنظمة خارجية** لا كبديل لدوال دورة الحياة القديمة، وكيف يقارن React مصفوفة الاعتماديات باستخدام `Object.is`، وتوقيت تشغيل دالة التنظيف (Cleanup) قبل كل إعادة تشغيل وعند الإزالة، وفحص `StrictMode` المزدوج، ومنع سباقات البيانات (Race Conditions) عبر علم `ignore` و`AbortController`، وجدول شامل بعنوان **قد لا تحتاج إلى Effect**.",
     summaryEn:
       "Reframing `useEffect` as **synchronization with external systems** rather than lifecycle methods, how dependencies are compared with `Object.is`, exact cleanup timing before re-runs and on unmount, `StrictMode` double-invocation checks, preventing race conditions with an `ignore` flag and `AbortController`, and a comprehensive **You Might Not Need an Effect** decision table.",
-    duration: "65 دقيقة",
+    duration: "80 دقيقة",
     source: "https://react.dev/learn/synchronizing-with-effects",
     prerequisitesAr: [
       "الدرس السابق: قواعد الـ Hooks وترتيب الاستدعاء داخل Fiber.",
@@ -547,7 +550,7 @@ export function AccessibleEmailField() {
           language: "tsx",
           snippet: `import { useEffect } from "react";
 
-// External system: browser document title + keyboard listener
+// نظام خارجي: عنوان مستند المتصفح + مستمع لوحة مفاتيح
 export function DialogShortcuts({
   title,
   onClose,
@@ -564,13 +567,14 @@ export function DialogShortcuts({
 
     window.addEventListener("keydown", handleKeyDown);
     return () => {
-      // Stop synchronizing: remove listener cleanly
+      // إيقاف المزامنة: إزالة المستمع بنظافة
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [title, onClose]);
 
   return null;
 }`,
+          expectedOutput: "لا شيء مرئي؛ عنوان تبويب المتصفح يصبح title\nضغط Escape ← onClose() | إزالة المكوّن ← يُزال المستمع",
           explanation: {
             ar: "الـ Effect لا يسأل «هل رُكّب المكوّن للتو؟»؛ بل يصف علاقة مستمرة: «طالما الحوار معروض، يجب أن يتطابق عنوان الصفحة ومستمع زر Escape مع `title` و`onClose`».",
             en: "The Effect never asks 'did I just mount?'. It declares an ongoing sync: 'while this dialog is on screen, keep `document.title` and the Escape listener matched to `title` and `onClose`.'",
@@ -701,6 +705,7 @@ export function SearchResults({ query }: { query: string }) {
   if (error) return <p role="alert">{error}</p>;
   return <ul>{results.map((item) => <li key={item}>{item}</li>)}</ul>;
 }`,
+          expectedOutput: "query فارغ ← قائمة فارغة\nأثناء الجلب/بعده ← عناصر النتائج في <ul>\nخطأ HTTP ← <p role=\"alert\">HTTP <status></p>",
           explanation: {
             ar: "عند تغيّر `query` أو إزالة المكوّن، تضبط دالة التنظيف `ignore = true` وتستدعي `controller.abort()`. هكذا لا يمكن لأي استجابة متأخرة الكتابة فوق النتائج الأحدث.",
             en: "Whenever `query` changes or the component unmounts, cleanup flips `ignore = true` and calls `controller.abort()`, guaranteeing late responses can never overwrite fresher results.",
@@ -1031,7 +1036,7 @@ export function LiveWindowWidth() {
       "الفرق الجوهري بين `useRef` و`useState` (صندوق قابل للتغيير لا يسبّب إعادة تصيير)، وإدارة عقد DOM مباشرةً للتركيز والتمرير والقياس، وميزة **React 19** بتمرير `ref` كخاصية عادية دون `forwardRef`، ودوال التنظيف الخاصة بـ **Callback Refs** الجديدة في React 19، وكيفية تقليص الواجهة المكشوفة عبر `useImperativeHandle`، والقاعدة الصارمة بعدم قراءة أو كتابة `ref.current` أثناء التصيير.",
     summaryEn:
       "How `useRef` differs from `useState` (a mutable box that survives renders without triggering re-renders), DOM refs for focus/scrolling/measurement, **React 19's `ref` as a regular prop** (eliminating `forwardRef`), **ref cleanup callbacks** in React 19, restricting exposed handles with `useImperativeHandle`, and why reading or writing `ref.current` during render breaks purity.",
-    duration: "55 دقيقة",
+    duration: "75 دقيقة",
     source: "https://react.dev/learn/referencing-values-with-refs",
     prerequisitesAr: [
       "الدرس الأول والثاني من هذه الوحدة: قواعد الـ Hooks و`useEffect`.",
@@ -1153,7 +1158,7 @@ export function LiveWindowWidth() {
 
 type TextInputProps = {
   label: string;
-  ref?: Ref<HTMLInputElement>; // React 19: ref is a regular prop!
+  ref?: Ref<HTMLInputElement>; // React 19: ‏ref خاصية عادية!
 };
 
 export function TextInput({ label, ref }: TextInputProps) {
@@ -1181,6 +1186,7 @@ export function SearchBar() {
     </div>
   );
 }`,
+          expectedOutput: "[يظهر] Search [حقل نص] [Focus input]\nنقر Focus input ← ينتقل تركيز لوحة المفاتيح إلى الحقل",
           explanation: {
             ar: "بفضل دعم React 19، يتلقّى `TextInput` خاصية `ref` تمامًا مثل `label` دون أي `forwardRef`، ويستطيع الأب استدعاء `focus()` مباشرةً داخل معالج النقر.",
             en: "In React 19, `TextInput` accepts `ref` directly like any other prop without `forwardRef`, letting the parent call `focus()` inside its click handler.",
@@ -1215,7 +1221,7 @@ export function MeasuredInput({ ref }: { ref?: Ref<FocusableHandle> }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [width, setWidth] = useState(0);
 
-  // Restrict parent access to just focus() and clear()
+  // حصر وصول الأب في focus() وclear() فقط
   useImperativeHandle(ref, () => ({
     focus() {
       inputRef.current?.focus();
@@ -1225,7 +1231,7 @@ export function MeasuredInput({ ref }: { ref?: Ref<FocusableHandle> }) {
     },
   }));
 
-  // React 19 ref cleanup callback: runs automatically when detached
+  // دالة تنظيف ref في React 19: تعمل تلقائيًا عند الفصل
   function observeSize(node: HTMLInputElement | null) {
     if (!node) return;
     const observer = new ResizeObserver(([entry]) => {
@@ -1250,6 +1256,7 @@ export function MeasuredInput({ ref }: { ref?: Ref<FocusableHandle> }) {
     </div>
   );
 }`,
+          expectedOutput: "[يظهر] حقل Resize me وبجانبه عرضه مثل 320px\nfocus() ← تركيز الحقل | clear() ← تفريغه",
           explanation: {
             ar: "تُظهر هذه الشيفرة ميزتَين حديثتَين معًا: تقليص الواجهة المكشوفة عبر `useImperativeHandle` دون `forwardRef`، وإرجاع `() => observer.disconnect()` من Callback Ref لتنظيف المراقب تلقائيًا في React 19.",
             en: "This example combines both patterns cleanly: exposing a minimal `FocusableHandle` via `useImperativeHandle` (no `forwardRef`), and returning `() => observer.disconnect()` from a React 19 ref cleanup callback.",

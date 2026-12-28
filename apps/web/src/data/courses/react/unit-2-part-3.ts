@@ -11,7 +11,7 @@ export const reactUnit2Part3: CourseLesson[] = [
       "إتقان الجيل الجديد من خطافات React 19 المصمّمة للتزامن والنماذج والبيانات غير المتزامنة: إدارة حالات الإرسال والأخطاء بـ`useActionState`، قراءة حالة النموذج الأب بـ`useFormStatus`، التحديث المتفائل مع التراجع التلقائي بـ`useOptimistic`، وقراءة الوعود وContext شرطيًا بـ`use()`.",
     summaryEn:
       "Master React 19's flagship hooks for async actions and forms: `useActionState` for pending/error/result lifecycles, `useFormStatus` for nested submit controls, `useOptimistic` for instant UX with automatic rollback, and `use()` for Suspense-integrated promise and conditional context reads.",
-    duration: "38 دقيقة",
+    duration: "50 دقيقة",
     source: "https://react.dev/blog/2024/12/05/react-19",
     playgroundMode: "readonly",
     prerequisitesAr: [
@@ -97,6 +97,7 @@ export function TitleEditor() {
     </form>
   );
 }`,
+          expectedOutput: "عنوان أقل من 3 أحرف ← تنبيه: العنوان يجب أن يكون 3 أحرف على الأقل.\nأثناء الحفظ ← الزر معطّل: جارٍ الحفظ...\nبعد ~400ms ← تم حفظ: <العنوان>",
           explanation: {
             ar: "لاحظ القاعدة الذهبية لـ`useFormStatus()`: يجب أن يعيش في مكوّن **ابن** داخل `<form>` (`SubmitButton`) كي يلتقط حالة النموذج الأب بنجاح.",
             en: "Notice the golden rule of `useFormStatus()`: it must be called inside a **child** component rendered under `<form>` (`SubmitButton`) to read the parent form's `pending` status.",
@@ -385,7 +386,7 @@ export function OptimisticComments() {
       "مشروع ختامي متكامل للوحدة الثانية يجمع `useActionState` و`useFormStatus` و`useOptimistic` و`useId` و`useRef` لإدارة التركيز وCustom Hook `useDebouncedValue` للبحث مع إعلانات وصول `aria-live`.",
     summaryEn:
       "A cohesive Unit 2 capstone uniting `useActionState`, `useFormStatus`, `useOptimistic`, `useId`, `useRef` focus restoration, a `useDebouncedValue` search hook, and `aria-live` accessibility announcements.",
-    duration: "45 دقيقة",
+    duration: "90 دقيقة",
     source: "https://react.dev/reference/react/useOptimistic",
     playgroundMode: "readonly",
     prerequisitesAr: [
