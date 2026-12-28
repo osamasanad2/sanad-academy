@@ -168,7 +168,7 @@ export const jsUnit3Part2: CourseLesson[] = [
         },
         code: {
           language: "JavaScript",
-          snippet: `// Graceful wrapper: survives QuotaExceededError, SecurityError, and bad JSON
+          snippet: `// غلاف رشيق: ينجو من QuotaExceededError وSecurityError وJSON سيئ
 const memoryFallback = new Map();
 
 function readJson(key, fallback = null) {
@@ -187,7 +187,7 @@ function writeJson(key, value) {
     window.localStorage.setItem(key, JSON.stringify(value));
     return { ok: true, persisted: true };
   } catch (err) {
-    // Quota exceeded or storage blocked — keep value in memory for this session
+    // حصة تجاوزت أو تخزين محظور — احتفظ بالقيمة في الذاكرة لهذه الجلسة
     return { ok: true, persisted: false, reason: err instanceof Error ? err.name : "StorageError" };
   }
 }
@@ -222,7 +222,7 @@ console.log(readJson("prefs", { theme: "light" }));`,
   if (event.storageArea !== window.localStorage) return;
   if (event.key !== "theme") return;
 
-  // Fires only in OTHER tabs of the same origin
+  // ينطلق في تبويبات أخرى لنفس الأصل فقط
   console.log("Theme synced from another tab:", event.oldValue, "->", event.newValue);
   if (event.newValue === "dark" || event.newValue === "light") {
     document.documentElement.dataset.theme = event.newValue;
@@ -258,7 +258,7 @@ function getSafeHttpUrl(rawInput, base = "https://sanad.academy") {
   try {
     const parsed = new URL(rawInput, base);
     if (!ALLOWED_PROTOCOLS.has(parsed.protocol)) {
-      return null; // Blocks javascript:, data:, vbscript:, etc.
+      return null; // يحظر javascript: وdata: وvbscript: وغيرها
     }
     return parsed;
   } catch {
@@ -300,11 +300,11 @@ null`,
         },
         code: {
           language: "JavaScript",
-          snippet: `// Update URL query filter without reloading the page
+          snippet: `// حدّث مرشح استعلام URL دون إعادة تحميل الصفحة
 function navigateToFilter(level) {
   const next = new URL(window.location.href);
   next.searchParams.set("level", level);
-  // Keep URL same-origin; pass "" for the unused legacy title parameter
+  // أبقِ URL نفس الأصل؛ مرّر "" لوسيط العنوان القديم غير المستخدم
   window.history.pushState({ level }, "", next);
 }
 
@@ -491,7 +491,7 @@ console.log(buildSafeCourseUrl("javascript:alert(1)", { x: 1 }));`,
           const raw = window.localStorage.getItem(key);
           if (raw !== null) return JSON.parse(raw);
         } catch {
-          // Restricted sandbox / private mode falls back to Map
+          // صندوق رمل مقيد / وضع خاص يرجع لـMap
         }
         return mem.has(key) ? mem.get(key) : fallback;
       }
@@ -798,7 +798,7 @@ console.log(buildSafeCourseUrl("javascript:alert(1)", { x: 1 }));`,
     headers: { Accept: "application/json" },
   });
 
-  // Always check res.ok — 404 and 500 do NOT throw automatically!
+  // افحص res.ok دائمًا — 404 و500 لا يرميان تلقائيًا!
   if (!res.ok) {
     const errorText = await res.text();
     throw new Error(\`HTTP \${res.status}: \${errorText || res.statusText}\`);
@@ -855,7 +855,7 @@ console.log(buildSafeCourseUrl("javascript:alert(1)", { x: 1 }));`,
     if (!res.ok) throw new Error(\`HTTP \${res.status}\`);
     return await res.json();
   } finally {
-    clearTimeout(timer); // Always clear timers to avoid leaks
+    clearTimeout(timer); // نظّف المؤقتات دائمًا لتجنب التسرب
   }
 }`,
           expectedOutput: "طلب ناجح خلال 4 ثوانٍ → كائن JSON.\nطلب أبطأ من 4000ms → يُلغى ويُرفض بـ TimeoutError.\nاستجابة غير ناجحة → Error: HTTP <status>",
@@ -1028,7 +1028,7 @@ console.log(buildSafeCourseUrl("javascript:alert(1)", { x: 1 }));`,
         out.textContent += "\\n" + line;
       }
 
-      // Local mock fetch — zero external network calls
+      // fetch وهمي محلي — صفر استدعاءات شبكة خارجية
       function mockFetch(mode, { signal } = {}) {
         return new Promise((resolve, reject) => {
           const delay = mode === "slow" ? 4000 : 180;
@@ -1353,7 +1353,7 @@ console.log(buildSafeCourseUrl("javascript:alert(1)", { x: 1 }));`,
           language: "JavaScript",
           snippet: `const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 
-// Safe shallow merge resisting prototype pollution
+// دمج سطحي آمن يقاوم تلوث النموذج الأولي
 function safeMerge(target, source) {
   const out = Object.create(null);
   for (const [k, v] of Object.entries(target)) {
@@ -1467,7 +1467,7 @@ console.log(clean.role, ({}).isAdmin); // "student" undefined`,
         card.append(link);
       }
     } catch {
-      // Invalid URL — omit link safely
+      // URL غير صالح — احذف الرابط بأمان
     }
   }
   return card;
@@ -1564,7 +1564,7 @@ console.log(clean.role, ({}).isAdmin); // "student" undefined`,
         const text = document.getElementById("commentInput").value;
         const rawLink = document.getElementById("linkInput").value.trim();
 
-        // Always clear & build nodes safely via textContent (never innerHTML)
+        // نظّف وابنِ عقدًا بأمان عبر textContent دائمًا (أبدًا innerHTML)
         safeOutput.replaceChildren();
         const p = document.createElement("p");
         p.textContent = text;

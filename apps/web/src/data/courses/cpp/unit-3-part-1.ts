@@ -80,19 +80,19 @@ struct Node {
 int main() {
     const std::size_t n = 1'000'000;
     std::vector<std::int64_t> flat;
-    flat.reserve(n);                       // one allocation, contiguous
+    flat.reserve(n);                       // تخصيص واحد متجاور
     for (std::size_t i = 0; i < n; ++i) flat.push_back(i);
 
-    Node* head = nullptr;                  // n allocations, scattered
+    Node* head = nullptr;                  // n تخصيصات متناثرة
     for (std::size_t i = n; i-- > 0;) head = new Node{static_cast<std::int64_t>(i), head};
 
     std::int64_t sumFlat = std::accumulate(flat.begin(), flat.end(), std::int64_t{0});
     std::int64_t sumList = 0;
     for (Node* p = head; p; p = p->next) sumList += p->value;
 
-    std::cout << sumFlat << " " << sumList << "\\n";  // equal sums, unequal times
-    // Time both loops separately with a benchmark harness (section 3).
-    // Expect the flat loop to win by multiples at this size.
+    std::cout << sumFlat << " " << sumList << "\\n";  // مجاميع متساوية وأزمنة غير متساوية
+    // وقّت حلقتين منفصلتين بهيكل قياس (قسم 3).
+    // توقع حلقة مسطحة تفوز بمضاعفات بهذا حجم.
     return sumFlat == sumList ? 0 : 1;
 }`,
           explanation: {
@@ -136,32 +136,32 @@ int main() {
 #include <string_view>
 #include <vector>
 
-// AoS: natural objects, but update() drags name/color through cache.
+// AoS: كائنات طبيعية لكن update() يجر اسم/لون عبر تخزين مؤقت.
 struct Particle {
     float x, y, vx, vy;
-    std::string name;      // cold for physics, hot for nothing here
+    std::string name;      // بارد لفيزياء وساخن لا شيء هنا
     unsigned color;
 };
 
-// SoA: physics reads two clean streams; cold data lives elsewhere.
+// SoA: فيزياء تقرأ تدفقين نظيفين؛ وبيانات باردة تعيش elsewhere.
 struct Particles {
     std::vector<float> x, y, vx, vy;
-    std::vector<std::string> names;   // touched rarely, kept apart
+    std::vector<std::string> names;   // يُلمس نادرًا ويُبقى منفصلًا
 
-    void reserve(std::size_t n) {     // one allocation per stream
+    void reserve(std::size_t n) {     // تخصيص واحد لكل تدفق
         x.reserve(n); y.reserve(n); vx.reserve(n); vy.reserve(n);
         names.reserve(n);
     }
     void step(float dt) {
         for (std::size_t i = 0; i < x.size(); ++i) {
-            x[i] += vx[i] * dt;       // contiguous, vectorizable
+            x[i] += vx[i] * dt;       // متجاور وقابل توجيه
             y[i] += vy[i] * dt;
         }
     }
 };
 
 std::size_t countPrefix(const std::vector<std::string>& names,
-                        std::string_view prefix) {  // view: no copy
+                        std::string_view prefix) {  // عرض: لا نسخ
     std::size_t hits = 0;
     for (const auto& name : names)
         if (name.starts_with(prefix)) ++hits;
@@ -302,22 +302,22 @@ std::size_t countPrefix(const std::vector<std::string>& names,
 #include <numeric>
 #include <vector>
 
-// Minimal honest timing: warm-up, repeats, median, used result.
+// توقيت صادق أدنى: إحماء وتكرارات ووسيط ونتيجة مستخدمة.
 template <typename F>
 double medianMillis(F&& work, int repeats = 9) {
     volatile std::size_t sink = 0;
-    sink += work();                       // warm-up, not timed
+    sink += work();                       // إحماء غير موقّت
     std::vector<double> times;
     for (int r = 0; r < repeats; ++r) {
         auto start = std::chrono::steady_clock::now();
-        sink += work();                   // result used: not deletable
+        sink += work();                   // نتيجة مستخدمة: غير قابلة حذف
         auto stop = std::chrono::steady_clock::now();
         times.push_back(
             std::chrono::duration<double, std::milli>(stop - start).count());
     }
     std::sort(times.begin(), times.end());
-    std::cout << "sink=" << sink << " ";  // proves work really ran
-    return times[times.size() / 2];       // median, not the luckiest run
+    std::cout << "sink=" << sink << " ";  // يثبت عملًا عمل فعلًا
+    return times[times.size() / 2];       // وسيط لا تشغيل أوفر حظًا
 }
 
 int main() {
@@ -327,8 +327,8 @@ int main() {
             std::accumulate(data.begin(), data.end(), 0LL));
     });
     std::cout << "median " << ms << " ms\\n";
-    // Profile first (perf / Instruments), benchmark second,
-    // and only for the hot spot the profiler actually named.
+    // قِس أداء أولًا (perf / Instruments) وقياس ثانيًا،
+    // ولنقطة ساخنة سماها مقيّس فعلًا فقط.
     return 0;
 }`,
           explanation: {
@@ -420,17 +420,17 @@ int main() {
 
 struct Node { std::int64_t value; Node* next; };
 
-// Reuse medianMillis from the lesson for both sums:
+// أعد استخدام medianMillis من درس لمجموعين:
 //   auto flatWork = [&] { return (std::size_t)
 //       std::accumulate(flat.begin(), flat.end(), std::int64_t{0}); };
 //   auto listWork = [&] { std::int64_t s = 0;
 //       for (Node* p = head; p; p = p->next) s += p->value;
 //       return (std::size_t)s; };
-// Report medians and ratio. Typical finding at 1e6 elements:
-// flat wins by several times, because 16 values share one
-// 64-byte cache line while each node risks a fresh memory trip.
-// If your ratio is near 1, your data still fits in cache:
-// increase n and shuffle node allocation order, then re-measure.`,
+// بلّغ وسائط ونسبة. نتيجة نموذجية عند 1e6 عناصر:
+// مسطح يفوز مرات عدة لأن 16 قيمة تتشارك
+// خط تخزين 64 بايت بينما كل عقدة تخاطر رحلة ذاكرة طازجة.
+// إن نسبتك قرب 1 فبياناتك ما زالت تناسب تخزينًا:
+// زد n واخلط ترتيب تخصيص عقد ثم أعد قياس.`,
           explanation: {
             ar: "التمرين يثبت بالقياس أن التعقيد المتساوي يخفي كلفة ذاكرة مختلفة جذريًا، وأن حجم البيانات وترتيب التخصيص جزء من صدق المعيار.",
             en: "The exercise proves by measurement that equal complexity hides radically different memory cost, and that data size and allocation order are part of benchmark honesty.",
@@ -468,24 +468,24 @@ struct Node { std::int64_t value; Node* next; };
 #include <string_view>
 #include <vector>
 
-// Before: allocates a string and a vector every record.
-// After: one reused buffer, reserved once, views instead of copies.
+// قبل: يخصص سلسلة وvector كل سجل.
+// بعد: مخزن معاد استخدام محجوز مرة وعروض بدل نسخ.
 std::size_t process(const std::vector<std::string>& records) {
     std::string scratch;
-    scratch.reserve(256);              // capacity survives clear()
+    scratch.reserve(256);              // سعة تبقى بعد clear()
     std::size_t total = 0;
     for (const std::string& record : records) {
-        scratch.clear();               // reuse, do not reallocate
-        std::string_view view(record); // read-only, no copy
+        scratch.clear();               // أعد استخدام ولا تعيد تخصيص
+        std::string_view view(record); // للقراءة فقط بلا نسخ
         scratch.append(view.substr(0, 32));
         total += scratch.size();
     }
-    return total;                      // used result: not deletable
+    return total;                      // نتيجة مستخدمة: غير قابلة حذف
 }
-// Measure both versions with medianMillis on identical records.
-// Expect the reused-buffer version to win clearly once records
-// are long enough that the temporary string outgrows its
-// small internal buffer and truly allocates each iteration.`,
+// قِس نسختين بـmedianMillis على سجلات متماثلة.
+// توقع نسخة مخزن معاد تفوز بوضوح عندما سجلات
+// طويلة كفاية فتتجاوز سلسلة مؤقتة
+// مخزنها الداخلي الصغير وتخصص فعلًا كل تكرار.`,
           explanation: {
             ar: "ثلاثة علاجات مملة — إعادة استخدام وحجز مسبق ومنظر بلا نسخ — تزيل تخصيصات الحلقة كلها، والقياس وحده يقرر حجم المكسب الحقيقي.",
             en: "Three boring treatments—reuse, prior reservation, and copy-free views—remove all loop allocations, and measurement alone decides the real gain's size.",
@@ -546,11 +546,11 @@ std::size_t process(const std::vector<std::string>& records) {
     ],
     playgroundMode: "readonly",
     code: `// cpp-memory-performance-demo.js
-// Simulates cache-line fetching: contiguous vs scattered layout,
-// and AoS vs SoA field waste. Plain JS model of the C++ lesson.
+// يحاكي جلب خط تخزين: تخطيط متجاور مقابل متناثر،
+// وهدر حقول AoS مقابل SoA. نموذج JS عادي لدرس C++.
 
-const LINE = 64;              // bytes per cache line
-const INT64 = 8;              // bytes per value
+const LINE = 64;              // بايت لكل خط تخزين
+const INT64 = 8;              // بايت لكل قيمة
 
 function linesTouched(addresses) {
   const lines = new Set();
@@ -559,10 +559,10 @@ function linesTouched(addresses) {
 }
 
 const n = 100000;
-// Contiguous vector: values packed back to back.
+// vector متجاور: قيم معبأة ظهرًا لظهر.
 const flat = [];
 for (let i = 0; i < n; i++) flat.push(i * INT64);
-// Scattered nodes: each node alone in a far-apart region.
+// عقد متناثرة: كل عقدة وحدها بمنطقة بعيدة.
 const scattered = [];
 for (let i = 0; i < n; i++) scattered.push(i * 4096 + 128);
 
@@ -573,7 +573,7 @@ console.log("contiguous cache lines fetched:", flatLines);
 console.log("scattered cache lines fetched:", scatteredLines);
 console.log("memory trips ratio:", (scatteredLines / flatLines).toFixed(1) + "x");
 
-// AoS particle = 6 fields x 8 bytes = 48 bytes; physics uses 2 fields.
+// جسيم AoS = 6 حقول × 8 بايت = 48 بايت؛ وفيزياء تستخدم حقلين.
 const aosBytesPerParticle = 48;
 const usefulBytes = 16;
 const aosLines = Math.ceil((n * aosBytesPerParticle) / LINE);
@@ -583,7 +583,7 @@ console.log("SoA lines for physics step:", soaLines);
 console.log("wasted fraction in AoS lines:",
   ((1 - usefulBytes / aosBytesPerParticle) * 100).toFixed(0) + "%");
 
-// Allocation growth: push_back without reserve reallocates O(log n).
+// نمو تخصيص: push_back دون reserve يعيد تخصيص O(log n).
 let capacity = 0;
 let reallocations = 0;
 for (let size = 1; size <= n; size++) {
@@ -763,16 +763,16 @@ console.log("never assumed. Profile first, then optimize the hot spot.");`,
 #include <unordered_map>
 #include <vector>
 
-// Shared state with a closed interface: callers never see the map,
-// so they cannot forget the lock. Every access is protected.
+// حالة مشتركة بواجهة مغلقة: مستدعون لا يرون خريطة أبدًا،
+// فلا ينسون قفلًا. كل وصول محمي.
 class Stats {
 public:
     void record(const std::string& key) {
-        std::lock_guard lock(mutex_);       // RAII: unlocks on any exit
+        std::lock_guard lock(mutex_);       // RAII: يفتح قفل عند أي خروج
         ++counts_[key];
     }
     std::size_t get(const std::string& key) const {
-        std::lock_guard lock(mutex_);       // reads need the lock too
+        std::lock_guard lock(mutex_);       // قراءات تحتاج قفلًا أيضًا
         auto it = counts_.find(key);
         return it == counts_.end() ? 0 : it->second;
     }
@@ -783,20 +783,20 @@ private:
 
 int main() {
     Stats stats;
-    std::vector<std::jthread> workers;      // joins automatically
+    std::vector<std::jthread> workers;      // ينضم تلقائيًا
     for (int t = 0; t < 4; ++t) {
-        workers.emplace_back([&stats, t] {  // stats outlives workers
+        workers.emplace_back([&stats, t] {  // إحصاءات تعيش بعد عمال
             for (int i = 0; i < 25000; ++i)
                 stats.record(t % 2 ? "odd" : "even");
         });
     }
-    workers.clear();                        // join all before reading
+    workers.clear();                        // انضم كلًا قبل قراءة
     // stats.get("even") == 50000, stats.get("odd") == 50000, always.
     return stats.get("even") == 50000 ? 0 : 1;
 }`,
           explanation: {
             ar: "واجهة مغلقة تجعل نسيان القفل مستحيلًا، و`jthread` يضم تلقائيًا، والقراءة محمية كالكتابة؛ النتيجة حتمية رغم أربعة خيوط متنازعة.",
-            en: "A closed interface makes forgetting the lock impossible, jthread joins automatically, and reads are protected like writes; the result is deterministic despite four contending threads.",
+            en: "A closed interface makes forgetting the lock impossible, jthread ينضم تلقائيًا, and reads are protected like writes; the result is deterministic despite four contending threads.",
           },
           expectedOutput:
             "Exit code 0 on every run: even and odd counts are exactly 50000 each, with no lost increments.",
@@ -838,16 +838,16 @@ struct Account {
     long balance = 0;
 };
 
-// Transfer needs both locks: scoped_lock avoids ordering deadlock
-// no matter which direction the transfer runs.
+// تحويل يحتاج قفلين: scoped_lock يتجنب جمود ترتيب
+// مهما اتجاه تحويل عمل.
 void transfer(Account& from, Account& to, long amount) {
     if (&from == &to) return;
     std::scoped_lock lock(from.mutex, to.mutex);
-    from.balance -= amount;      // both updates appear together
-    to.balance += amount;        // invariant protected as a relation
+    from.balance -= amount;      // تحديثان يظهران معًا
+    to.balance += amount;        // ثابت محمي كعلاقة
 }
 
-// One value, no relation: an atomic counter needs no lock.
+// قيمة واحدة بلا علاقة: عدّاد ذري لا يحتاج قفلًا.
 class RequestCounter {
 public:
     void hit() { count_.fetch_add(1); }        // indivisible
@@ -855,11 +855,11 @@ public:
     void requestStop() { stop_.store(true); }
     bool stopping() const { return stop_.load(); }
 private:
-    std::atomic<long> count_{0};   // default seq_cst ordering
+    std::atomic<long> count_{0};   // ترتيب seq_cst افتراضي
     std::atomic<bool> stop_{false};
 };
-// Rule: one value -> atomic candidate; relation between
-// values -> lock. Never two atomics pretending to be a lock.`,
+// قاعدة: قيمة واحدة -> مرشح ذري؛ وعلاقة بين
+// قيم -> قفل. لا ذريان يتظاهران قفلًا أبدًا.`,
           explanation: {
             ar: "التحويل علاقة بين قيمتين فيحميه قفلان بـ`scoped_lock`، والعدّاد قيمة واحدة فتحميه ذرّية؛ التمييز بينهما قلب التصميم الخيطي.",
             en: "A transfer is a relation between two values, protected by two locks via scoped_lock, while a counter is one value protected by an atomic; distinguishing them is the heart of threaded design.",
@@ -957,7 +957,7 @@ private:
           },
           body: {
             ar: "ترتيب `seq_cst` الافتراضي الأقوى والأسهل استدلالًا، وكلفته غالبًا مقبولة. الترتيبات الأضعف تحسين متخصص يحتاج قياسًا وفهمًا عميقًا واختبار سباقات، لا ذوقًا.",
-            en: "The default seq_cst ordering is strongest and easiest to reason about, and its cost is usually acceptable. Weaker orderings are a specialist optimization needing measurement, deep understanding and race testing, not taste.",
+            en: "The ترتيب seq_cst افتراضي is strongest and easiest to reason about, and its cost is usually acceptable. Weaker orderings are a specialist optimization needing measurement, deep understanding and race testing, not taste.",
           },
         },
       },
@@ -989,7 +989,7 @@ long parseAmount(const std::string& text) {
 }
 
 int main() {
-    // Few independent tasks: async + future is clean and safe.
+    // مهام مستقلة قليلة: async وfuture نظيف وآمن.
     std::vector<std::future<long>> pending;
     for (const char* text : {"120", "30", "7"}) {
         pending.push_back(std::async(std::launch::async,
@@ -999,17 +999,17 @@ int main() {
     try {
         for (auto& future : pending) total += future.get();
     } catch (const std::exception&) {
-        // The task's exception rethrows here, in the receiving
-        // thread, instead of vanishing inside a silent worker.
+        // استثناء مهمة يعاد رميه هنا بخيط
+        // مستلم بدل اختفاء داخل عامل صامت.
         return 1;
     }
     // total == 157. For thousands of tasks, replace async with a
-    // bounded thread pool: queue + backpressure, not thread flood.
+    // تجميعة خيوط محدودة: طابور وضغط خلفي لا فيضان خيوط.
     return total == 157 ? 0 : 1;
 }`,
           explanation: {
             ar: "المهام القليلة المستقلة تعيد نتائجها واستثناءاتها عبر `future` بقناة واحدة؛ آلاف المهام تحتاج مجمعًا محدودًا لا فيضان خيوط.",
-            en: "Few independent tasks return results and exceptions through future in one channel; thousands of tasks need a bounded pool, not a thread flood.",
+            en: "Few independent tasks return results and exceptions through future in one channel; thousands of tasks need a تجميعة محدودة, not a thread flood.",
           },
           expectedOutput:
             "Exit code 0 with total 157; an empty input would rethrow invalid_argument at future.get() in the main thread.",
@@ -1058,7 +1058,7 @@ int main() {
         },
         body: {
           ar: "كل مهمة بخيط جديد بلا سقف تنهار تحت حمل حقيقي ذاكرة وجدولة. الأنظمة الجادة مجمع محدود بطابور وضغط عكسي؛ `async` وحده ليس بنية خادم.",
-          en: "Every task on a new thread with no ceiling collapses under real load in memory and scheduling. Serious systems use a bounded pool with queue and backpressure; async alone is not server architecture.",
+          en: "Every task on a new thread with no ceiling collapses under real load in memory and scheduling. Serious systems use a تجميعة محدودة with queue and backpressure; async alone is not server architecture.",
         },
       },
     ],
@@ -1103,11 +1103,11 @@ public:
             std::lock_guard lock(mutex_);
             queue_.push(std::move(task));
         }
-        ready_.notify_one();          // wake one consumer
+        ready_.notify_one();          // أيقظ مستهلكًا واحدًا
     }
     std::optional<std::string> pop() {
         std::unique_lock lock(mutex_);
-        ready_.wait(lock, [this] {    // predicate: no lost wakeup
+        ready_.wait(lock, [this] {    // محمول: لا إيقاظ مفقود
             return closed_ || !queue_.empty();
         });
         if (queue_.empty()) return std::nullopt;  // shutdown
@@ -1120,7 +1120,7 @@ public:
             std::lock_guard lock(mutex_);
             closed_ = true;
         }
-        ready_.notify_all();          // wake everyone to exit
+        ready_.notify_all();          // أيقظ كلًا للخروج
     }
 private:
     std::mutex mutex_;
@@ -1164,23 +1164,23 @@ private:
           code: `#include <atomic>
 #include <mutex>
 
-// Fault 1: plain long counter incremented by many threads
-//   -> data race, undefined behavior, lost increments.
-// Fix: one value, so an atomic is the honest tool.
+// عيب 1: عدّاد long عادي تزيده خيوط كثيرة
+//   -> سباق بيانات وسلوك غير معرّف وزيادات مفقودة.
+// إصلاح: قيمة واحدة فذري أداة صادقة.
 std::atomic<long> hits{0};
 void hit() { hits.fetch_add(1); }
 
-// Fault 2: balance read unlocked while transfers write it
-//   -> data race even though it is 'only a read'.
-// Fix: read under the same mutex that protects writes,
-// or publish an immutable snapshot for lock-free readers.
+// عيب 2: رصيد يُقرأ بلا قفل بينما تحويلات تكتبه
+//   -> سباق بيانات وإن كان «قراءة فقط».
+// إصلاح: اقرأ تحت mutex نفسه يحمي كتابات،
+// أو انشر لقطة ثابتة لقراء بلا قفل.
 
-// Fault 3: transfer A->B locks A then B; B->A locks B then A
-//   -> ordering deadlock under concurrency.
-// Fix: std::scoped_lock(a.mutex, b.mutex) in both directions,
-// which locks the set with a deadlock-avoiding algorithm.
-// Each fix removes the fault structurally: no test luck,
-// no timing hope, no 'it worked on my machine'.`,
+// عيب 3: تحويل A->B يقفل A ثم B؛ وB->A يقفل B ثم A
+//   -> جمود ترتيب تحت تزامن.
+// إصلاح: std::scoped_lock(a.mutex, b.mutex) باتجاهين،
+// الذي يقفل مجموعة بخوارزمية تجنب جمود.
+// كل إصلاح يزيل عيبًا بنيويًا: لا حظ اختبار،
+// ولا أمل توقيت ولا «عمل على جهازي».`,
           explanation: {
             ar: "ثلاثة أخطاء بثلاث أدوات: ذرّية لقيمة واحدة، وقفل نفسه للقراءة والكتابة، و`scoped_lock` لجمود الترتيب؛ التشخيص الدقيق نصف الإصلاح.",
             en: "Three faults, three tools: atomic for one value, the same lock for read and write, scoped_lock for ordering deadlock; precise diagnosis is half the fix.",
@@ -1199,7 +1199,7 @@ void hit() { hits.fetch_add(1); }
       "A data race is undefined behavior, not a stale result; it is removed structurally by eliminating sharing, a lock, or a designed atomic.",
       "The lock protects all the data, read and write, behind a closed interface; lock_guard guarantees unlocking, and scoped_lock prevents two-lock deadlock.",
       "One value is an atomic candidate with default ordering; a relation between values needs a lock, and two atomics do not make a composite operation.",
-      "async and future suit few tasks returning result and exception; thousands of tasks need a bounded pool with backpressure.",
+      "async and future suit few tasks returning result and exception; thousands of tasks need a تجميعة محدودة with backpressure.",
       "Document thread-safety guarantees in the interface, and reduce shared state first; the smartest lock is the one you do not need.",
     ],
     glossary: [
@@ -1241,19 +1241,19 @@ void hit() { hits.fetch_add(1); }
     ],
     playgroundMode: "readonly",
     code: `// cpp-concurrency-threads-demo.js
-// Simulates lost increments from an unprotected counter versus
-// an atomic counter, by interleaving read-modify-write steps.
+// يحاكي زيادات مفقودة من عدّاد غير محمي مقابل
+// عدّاد ذري بتشابك خطوات قراءة-تعديل-كتابة.
 
-// Each increment = read, add, write. Interleaving two threads
-// at step granularity shows how updates vanish without a lock.
+// كل زيادة = قراءة وإضافة وكتابة. تشابك خيطين
+// بدقة خطوة يعرض كيف تختفي تحديثات دون قفل.
 function simulate(threads, increments, atomic) {
   let counter = 0;
   if (atomic) {
-    counter = threads * increments; // indivisible: nothing lost
+    counter = threads * increments; // غير قابل تقسيم: لا شيء مفقود
     return counter;
   }
-  // Deterministic bad interleaving: all threads read the same
-  // value, then all write value+1, once per round.
+  // تشابك سيئ حتمي: كل خيوط تقرأ
+  // قيمة نفسها ثم كلها تكتب قيمة+1 مرة لكل جولة.
   for (let round = 0; round < increments; round++) {
     const seen = [];
     for (let t = 0; t < threads; t++) seen.push(counter);
@@ -1271,7 +1271,7 @@ console.log("expected total:", expected);
 console.log("unprotected counter:", racy, "(lost", expected - racy + ")");
 console.log("atomic counter:", safe, "(lost", expected - safe + ")");
 
-// Deadlock shape: two paths locking in opposite order.
+// شكل جمود: مساران يقفلان بترتيب معاكس.
 console.log("path 1 locks: accountA -> accountB");
 console.log("path 2 locks: accountB -> accountA");
 console.log("result: each waits forever. Fix: scoped_lock both,");
@@ -1369,7 +1369,7 @@ console.log("a lost update: this simulation shows the mildest face.");`,
         explanationAr:
           "خيط لكل طلب بلا سقف فيضان موارد. المجمع المحدود يطابق التوازي مع العتاد ويحوّل الذروة إلى انتظار أو رفض معلن بدل انهيار.",
         explanationEn:
-          "A thread per request with no ceiling is a resource flood. A bounded pool matches parallelism to hardware and turns peaks into waiting or declared rejection instead of collapse.",
+          "A thread per request with no ceiling is a resource flood. A تجميعة محدودة matches parallelism to hardware and turns peaks into waiting or declared rejection instead of collapse.",
       },
     ],
   },
@@ -1403,7 +1403,7 @@ console.log("a lost update: this simulation shows the mildest face.");`,
       "اتخاذ قرار صيغة تسلسل موثق بين نصي وثنائي ومكتبة `JSON`، مع إصدار صيغة يسمح بالتطور.",
     ],
     objectivesEn: [
-      "Open files with fstream in explicit mode, check success, and close via RAII without losing buffered data.",
+      "Open files with fstream in وضع صريح, check success, and close via RAII without losing buffered data.",
       "Distinguish text and binary modes and choose correctly, explaining why writing a raw struct is not a stable file format.",
       "Use std::filesystem for paths, sizes, creating directories and iterating them, handling its errors.",
       "Parse file input defensively: limits, checking every read, and rejecting the corrupt with a clear located message.",
@@ -1433,7 +1433,7 @@ console.log("a lost update: this simulation shows the mildest face.");`,
             "اختيار الوضع قرار محتوى لا ذوق: إعدادات وسجلات وتقارير يقرأها بشر ويحررونها نصية، وصور وبيانات مدمجة وصيغ ثنائية مصممة ثنائية دائمًا. على أنظمة لا تترجم نهايات الأسطر قد لا يظهر الفرق في اختبارك، ثم يفسد ملف منقول إلى نظام يترجم؛ الصراحة في الوضع تحميك من بيئة لم تختبرها. وانتبه لترميز النص: `C++` لا يفرض ترميزًا على السلاسل، فاتفق على `UTF-8` ووثّقه في صيغتك، وعامل البايتات غير الصالحة في مدخل نصي كفساد يرفض أو يستبدل بسياسة معلنة لا كسلوك عشوائي يختلف بالمكتبة.",
           ],
           en: [
-            "Write every file open in three inseparable steps: explicit mode, immediate success check with a message naming the path, and checked reads distinguishing end-of-file from failure. Reading lines with std::getline in a loop conditioned on the read itself is the sound pattern, while checking eof before reading breeds the classic duplicated or empty last line. For writing, check stream state after writing before considering data saved; a full disk or expired permission mid-write is silent failure if you do not ask, and a program announcing 'saved' without checking lies to its user. When writing updates an important file, write to a temporary file then rename over the original, so the original stays sound if the program crashes or power cuts mid-write.",
+            "Write every file open in three inseparable steps: وضع صريح, immediate success check with a message naming the path, and checked reads distinguishing end-of-file from failure. Reading lines with std::getline in a loop conditioned on the read itself is the sound pattern, while checking eof before reading breeds the classic duplicated or empty last line. For writing, check stream state after writing before considering data saved; a full disk or expired permission mid-write is silent failure if you do not ask, and a program announcing 'saved' without checking lies to its user. When writing updates an important file, write to a temporary file then rename over the original, so the original stays sound if the program crashes or power cuts mid-write.",
             "Mode choice is a content decision, not taste: configuration, logs and reports humans read and edit are text; images, compact data and designed binary formats are always binary. On systems not translating line endings the difference may not show in your test, then corrupt a file moved to a translating system; explicitness in mode protects you from an environment you did not test. Mind text encoding: C++ imposes no encoding on strings, so agree on UTF-8, document it in your format, and treat invalid bytes in text input as corruption rejected or replaced by declared policy, not random behavior differing by library.",
           ],
         },
@@ -1447,17 +1447,17 @@ console.log("a lost update: this simulation shows the mildest face.");`,
 
 bool readLines(const std::filesystem::path& path,
                std::vector<std::string>& lines) {
-    std::ifstream in(path, std::ios::binary);  // explicit mode
-    if (!in) {                                  // check immediately
+    std::ifstream in(path, std::ios::binary);  // وضع صريح
+    if (!in) {                                  // افحص فورًا
         std::cerr << "cannot open " << path << "\\n";
         return false;
     }
     std::string line;
-    while (std::getline(in, line)) {            // read is the condition
+    while (std::getline(in, line)) {            // قراءة هي شرط
         if (!line.empty() && line.back() == '\\r') line.pop_back();
         lines.push_back(line);
     }
-    if (in.bad()) {                             // real error, not EOF
+    if (in.bad()) {                             // خطأ حقيقي لا EOF
         std::cerr << "read error in " << path << "\\n";
         return false;
     }
@@ -1473,10 +1473,10 @@ bool writeAtomically(const std::filesystem::path& path,
         if (!out) return false;
         out << content;
         out.flush();
-        if (!out) return false;                 // disk full is silent
-    }                                           // RAII close here
+        if (!out) return false;                 // قرص ممتلئ صامت
+    }                                           // إغلاق RAII هنا
     std::error_code ec;
-    std::filesystem::rename(tmp, path, ec);     // atomic replacement
+    std::filesystem::rename(tmp, path, ec);     // استبدال ذري
     return !ec;
 }`,
           explanation: {
@@ -1510,7 +1510,7 @@ bool writeAtomically(const std::filesystem::path& path,
           ],
           en: [
             "Use std::filesystem::path to compose paths instead of gluing strings with manual separators breaking between systems, ask about size and type before reading, and iterate a directory handling individual entry errors without dropping the whole scan. But remember every filesystem question's answer is momentary: a file existing at check may vanish or change before opening, so pre-checking improves messages, not guarantees; the only guarantee is handling the operation's own failure. For paths coming from a user or network, normalize the path, make it absolute, and verify it lies inside the allowed root before opening, or parent-directory components will sneak to system files. This is not security exaggeration; path traversal is among the oldest and most repeated program vulnerabilities.",
-            "At content level, parse defensively with declared limits: maximum file size before whole reading, maximum record count, maximum field length, values in sane ranges, and every declared length inside a binary format checked against bytes actually remaining before any allocation. A file declaring a billion records in its header must be rejected in one line, not allocate memory until collapse. Make rejection messages located: line number or byte offset and specific reason, so user or operator fixes the input instead of guessing. Test your parser with deliberately corrupt files—truncated, lying lengths, out-of-range values—because a parser that never saw corruption in testing will see it first in production.",
+            "At content level, parse defensively with declared limits: maximum file size before whole reading, maximum record count, maximum field length, values in sane ranges, and every declared length inside a binary format checked against bytes actually remaining before any allocation. A file declaring a billion records in its header must be rejected in one line, not allocate memory until collapse. Make rejection messages located: line number or byte offset and specific reason, so user or operator fixes the input instead of guessing. Test your parser with deliberately corrupt files—truncated, طول كاذبs, out-of-range values—because a parser that never saw corruption in testing will see it first in production.",
           ],
         },
         code: {
@@ -1524,7 +1524,7 @@ bool writeAtomically(const std::filesystem::path& path,
 
 namespace fs = std::filesystem;
 
-// Confine a user-supplied name inside an allowed root directory.
+// احصر اسمًا يزوده مستخدم داخل مجلد جذر مسموح.
 std::optional<fs::path> safeJoin(const fs::path& root,
                                  const fs::path& userName) {
     std::error_code ec;
@@ -1535,10 +1535,10 @@ std::optional<fs::path> safeJoin(const fs::path& root,
     auto baseStr = base.string();
     auto joinedStr = joined.string();
     if (joinedStr.rfind(baseStr, 0) != 0) return std::nullopt;
-    return joined;  // inside root: no parent-directory escape
+    return joined;  // داخل جذر: لا هروب مجلد أب
 }
 
-// Defensive read: size limit first, then content.
+// قراءة دفاعية: حد حجم أولًا ثم محتوى.
 bool readLimited(const fs::path& path, std::size_t maxBytes,
                  std::string& content) {
     std::error_code ec;
@@ -1665,7 +1665,7 @@ bool readLimited(const fs::path& path, std::size_t maxBytes,
             "واختبر الصيغة ذهابًا وإيابًا: اكتب بيانات معروفة واقرأها وقارن حقلًا حقلًا، واحتفظ بملفات عينة من كل إصدار مدعوم في مستودع اختباراتك حتى لا يكسر تعديل اليوم قراءة ملفات الأمس، واصنع ملفات فاسدة لكل فحص دفاعي عندك. وحين تختار مكتبة `JSON` أو تسلسل جاهزة، عاملها كاعتماد إنتاجي: إصدار مثبت، وترخيص معروف، وصيانة نشطة، وحدود حجم وعمق تفرضها على مدخلاتها لأن مكتبة تحليل بلا حدود قد تبتلع ذاكرة بمدخل عدائي مصمم. الصيغة والمكتبة والاختبارات منظومة واحدة؛ إهمال أي ضلع يظهر في إنتاج عند أسوأ لحظة.",
           ],
           en: [
-            "Every file format will need change someday: a new field, an expanded meaning, a design error fixed. Without a version number in the header, your new program reads old files with silently wrong interpretation, or rejects them without an understandable reason. The professional header is small and explicit: a magic identifier distinguishing your format from a foreign file, a version number deciding the reading path or clear rejection, and perhaps a record count checked against file size. Write fields with fixed-size types and one declared byte order enforced by explicit conversion, not assumed from your current processor. These few lines at a file's start are the difference between a format evolving for ten years and orphaned files at the first modification.",
+            "Every file format will need change someday: a new field, an expanded meaning, a design error fixed. Without a version number in the header, your new program reads old files with silently wrong interpretation, or rejects them without an understandable reason. The professional header is small and explicit: a magic identifier distinguishing your format from a ملف غريب, a version number deciding the reading path or clear rejection, and perhaps a record count checked against file size. Write fields with fixed-size types and one declared byte order enforced by explicit conversion, not assumed from your current processor. These few lines at a file's start are the difference between a format evolving for ten years and orphaned files at the first modification.",
             "Test the format round-trip: write known data, read it back, compare field by field, keep sample files from every supported version in your test repository so today's change does not break reading yesterday's files, and craft corrupt files for every defensive check you have. When you choose a ready JSON or serialization library, treat it as a production dependency: pinned version, known license, active maintenance, and size and depth limits you impose on its inputs, because an unbounded parsing library can swallow memory on crafted hostile input. Format, library and tests are one system; neglecting any side appears in production at the worst moment.",
           ],
         },
@@ -1676,10 +1676,10 @@ bool readLimited(const fs::path& path, std::size_t maxBytes,
 #include <iostream>
 #include <vector>
 
-// Designed binary format, not a memory dump:
+// صيغة ثنائية مصممة لا تفريغ ذاكرة:
 // magic (4) | version (u32 LE) | count (u32 LE) | records...
-// Each record: id (u32 LE) | value (i64 LE). Declared byte
-// order, fixed sizes, versioned header: evolvable for years.
+// كل سجل: id (u32 LE) | value (i64 LE). ترتيب بايت
+// معلن وأحجام ثابتة وترويسة مُصدَّرة: قابل تطور لسنوات.
 constexpr char kMagic[4] = {'S', 'A', 'N', 'D'};
 constexpr std::uint32_t kVersion = 1;
 constexpr std::uint32_t kMaxRecords = 1'000'000;
@@ -1696,7 +1696,7 @@ bool readHeader(std::ifstream& in, std::uint32_t& count) {
     char magic[4];
     if (!in.read(magic, 4)) return false;
     for (int i = 0; i < 4; ++i)
-        if (magic[i] != kMagic[i]) return false;   // foreign file
+        if (magic[i] != kMagic[i]) return false;   // ملف غريب
     auto readU32 = [&in](std::uint32_t& v) {
         unsigned char b[4];
         if (!in.read(reinterpret_cast<char*>(b), 4)) return false;
@@ -1710,7 +1710,7 @@ bool readHeader(std::ifstream& in, std::uint32_t& count) {
         return false;
     }
     if (!readU32(count) || count > kMaxRecords) return false;
-    return true;  // count checked before any allocation
+    return true;  // عدد مفحوص قبل أي تخصيص
 }`,
           explanation: {
             ar: "ترويسة ببصمة وإصدار وعدد مفحوص قبل التخصيص، وحقول ثابتة الحجم بترتيب بايتات معلن؛ صيغة تتطور بدل تفريغ ذاكرة ينهار.",
@@ -1801,19 +1801,19 @@ bool readHeader(std::ifstream& in, std::uint32_t& count) {
 
 struct Record { std::uint32_t id; std::int64_t value; };
 
-// Writer: magic, version, count, then fixed-size LE fields.
-// Reader: verify magic, accept known versions only, check
-// count against limit AND remaining file bytes before
-// allocating, then read each field with checked reads.
-// Any failure returns an error naming offset and reason.
+// كاتب: سحر وإصدار وعدد ثم حقول LE ثابتة حجم.
+// قارئ: تحقق سحرًا واقبل إصدارات معروفة فقط وافحص
+// عددًا مقابل حد وبايتات ملف متبقية قبل
+// تخصيص ثم اقرأ كل حقل بقراءات مفحوصة.
+// أي فشل يعيد خطأ يسمي إزاحة وسببًا.
 //
-// Round-trip test sketch:
+// رسم اختبار رحلة ذهاب وإياب:
 //   records = {{1, 100}, {2, -50}, {3, 0}}
 //   write(path, records); auto back = read(path);
 //   assert(back == records field by field);
-// Corrupt tests: flip magic, bump version, inflate count,
-// truncate mid-record. Each must reject cleanly, never crash,
-// never allocate based on the lying header.`,
+// اختبارات تالفة: اقلب سحرًا وارفع إصدارًا وضخّم عددًا،
+// واقطع منتصف سجل. كل يجب أن يرفض نظيفًا ولا ينهار أبدًا،
+// ولا يخصص بناء على ترويسة كاذبة أبدًا.`,
           explanation: {
             ar: "الصيغة عقد موثق بترويسة وفحوص، والاختبارات تغطي السليم والفاسد معًا؛ هذا هو التسلسل المهني لا تفريغ الذاكرة.",
             en: "The format is a documented contract with header and checks, and tests cover sound and corrupt together; that is professional serialization, not memory dumping.",
@@ -1899,7 +1899,7 @@ bool parseConfig(const std::string& path,
     ],
     takeawaysEn: [
       "Check opening and every read and write immediately; a silent failed stream looks like an empty file and hides the real cause.",
-      "Text for humans and binary for data, always in explicit mode, and writing a raw struct is not a file format but a losing bet.",
+      "Text for humans and binary for data, always in وضع صريح, and writing a raw struct is not a file format but a losing bet.",
       "filesystem for paths and directories, with user paths confined inside an allowed root against directory traversal.",
       "Parse defensively with size, count and length limits checked before allocation, rejecting with located messages, not crashes.",
       "Serialization format is a documented decision with version, magic and a mature library for complex formats, tested sound and corrupt together.",
@@ -1937,19 +1937,19 @@ bool parseConfig(const std::string& path,
         term: "Magic Number",
         definition: {
           ar: "بصمة تعريف: بايتات ثابتة في ترويسة ملف تميز صيغته من ملف غريب قبل أي تفسير لمحتواه.",
-          en: "Magic number: fixed bytes in a file header distinguishing its format from a foreign file before any content interpretation.",
+          en: "Magic number: fixed bytes in a file header distinguishing its format from a ملف غريب before any content interpretation.",
         },
       },
     ],
     playgroundMode: "readonly",
     code: `// cpp-files-io-serialization-demo.js
-// Simulates defensive parsing: a lying header count must be
-// rejected before allocation, and raw struct dumps are unstable.
+// يحاكي تحليلًا دفاعيًا: عدد ترويسة كاذب يجب أن
+// يُرفض قبل تخصيص وتفريغات struct خام غير مستقرة.
 
-// A designed format header: magic, version, declared count.
+// ترويسة صيغة مصممة: سحر وإصدار وعدد معلن.
 function parseHeader(bytes, fileSize) {
   const magic = String.fromCharCode(...bytes.slice(0, 4));
-  if (magic !== "SAND") return { ok: false, reason: "foreign file" };
+  if (magic !== "SAND") return { ok: false, reason: "ملف غريب" };
   const version = bytes[4];
   if (version !== 1) return { ok: false, reason: "bad version " + version };
   const count = bytes[5] | (bytes[6] << 8) | (bytes[7] << 16);
@@ -1974,7 +1974,7 @@ console.log(parseHeader(header(900000, 1), 100));
 console.log(parseHeader(header(3, 99), 1000));
 console.log(parseHeader([1, 2, 3, 4, 1, 0, 0, 0], 1000));
 
-// Why raw struct dumps fail: padding differs by compiler.
+// لماذا تفشل تفريغات struct خام: حشو يختلف بمترجم.
 console.log("struct { char c; int64 x; } size with padding: 16");
 console.log("same struct packed or another compiler: may differ");
 console.log("file written as raw memory breaks on the next build.");
@@ -2141,14 +2141,14 @@ console.log("magic + version header, counts checked pre-allocation.");`,
         },
         code: {
           language: "cpp",
-          snippet: `// Teaching snippet in Catch2 style. No dependency is added to
-// this repository; in your project, pin Catch2 or GoogleTest
-// with your package manager and include its header here.
+          snippet: `// مقطع تعليمي بأسلوب Catch2. لا تبعية تضاف إلى
+// هذا مستودع؛ بمشروعك ثبّت Catch2 أو GoogleTest
+// بمدير حزمك وضمّن ترويسته هنا.
 // #include <catch2/catch_test_macros.hpp>
 #include <stdexcept>
 #include <vector>
 
-// Function under test: average, rejecting empty input.
+// دالة تحت اختبار: متوسط يرفض مدخلًا فارغًا.
 double average(const std::vector<double>& values) {
     if (values.empty())
         throw std::invalid_argument("average of empty input");
@@ -2166,8 +2166,8 @@ double average(const std::vector<double>& values) {
 // TEST_CASE("average handles negatives and zero", "[stats]") {
 //     REQUIRE(average({-10.0, 0.0, 10.0}) == 0.0);
 // }
-// Boundary thinking: empty, single, sign mix, error path.
-// A happy-path-only test would miss the empty-input contract.`,
+// تفكير حدي: فارغ ومفرد وخليط إشارة ومسار خطأ.
+// اختبار مسار سعيد فقط سيفوّت عقد مدخل فارغ.`,
           explanation: {
             ar: "مقطع تعليمي بأسلوب `Catch2` دون تبعية جديدة: حالات مسماة بسلوك وحدود فارغ ومفرد وإشارات ومسار خطأ موثق.",
             en: "A teaching snippet in Catch2 style with no new dependency: behavior-named cases covering empty, single, sign mix and documented error path boundaries.",
@@ -2208,18 +2208,18 @@ double average(const std::vector<double>& values) {
 #include <iostream>
 #include <vector>
 
-// Build variants (terminal, not code):
+// متغيرات بناء (طرفية لا شيفرة):
 //   g++ -std=c++20 -g -O1 -fsanitize=address,undefined tests.cpp
 //   g++ -std=c++20 -g -O1 -fsanitize=thread concurrency_tests.cpp
-// Sanitizers are build flags for test versions, never shipped
-// in production builds: cost is multiples in time and memory.
+// معقّمات أعلام بناء لنسخ اختبار ولا تُشحن
+// ببناءات إنتاج أبدًا: كلفة مضاعفات زمن وذاكرة.
 
 int sumFirst(const std::vector<int>& values, std::size_t count) {
     int total = 0;
     for (std::size_t i = 0; i < count; ++i) {
-        // Bug if count > values.size(): plain build may read
-        // garbage silently; ASan reports heap-buffer-overflow
-        // naming this line and the allocation site precisely.
+        // خطأ إن count > values.size(): بناء عادي قد يقرأ
+        // قمامة صامتًا؛ وASan يبلّغ فيض مخزن كومة
+        // يسمي هذا سطرًا وموقع تخصيص بدقة.
         total += values[i];
     }
     return total;
@@ -2227,11 +2227,11 @@ int sumFirst(const std::vector<int>& values, std::size_t count) {
 
 int main() {
     std::vector<int> values{1, 2, 3};
-    std::cout << sumFirst(values, 3) << "\\n";   // sound: prints 6
-    // sumFirst(values, 5) would be undefined behavior. Under
-    // ASan it aborts with a precise report instead of quietly
-    // corrupting or printing plausible garbage. Fix the caller
-    // contract or clamp count; never enlarge and hope.
+    std::cout << sumFirst(values, 3) << "\\n";   // سليم: يطبع 6
+    // sumFirst(values, 5) سيكون سلوكًا غير معرّف. تحت
+    // ASan يجهض بتقرير دقيق بدل إفساد
+    // بهدوء أو طباعة قمامة معقولة. أصلح عقد
+    // مستدعٍ أو قيّد عددًا؛ لا توسّع وتأمل أبدًا.
     return 0;
 }`,
           explanation: {
@@ -2362,30 +2362,30 @@ int main() {
 #include <cstdint>
 #include <string_view>
 
-// Fuzzable parser interface: bytes in, clean accept or reject.
-// A fuzzer mutates seed inputs millions of times under ASan;
-// every crash becomes a minimized regression test forever.
+// واجهة محلل قابلة fuzz: بايتات داخلة وقبول أو رفض نظيف.
+// fuzzer يطفر مدخلات بذرة ملايين مرات تحت ASan؛
+// كل انهيار يصبح اختبار انحدار مصغرًا للأبد.
 bool parseHeader(std::string_view input, std::uint32_t& count) {
     if (input.size() < 8) return false;          // truncated
     if (input.substr(0, 4) != "SAND") return false;
     count = static_cast<unsigned char>(input[4]) |
             (static_cast<unsigned char>(input[5]) << 8);
-    if (count > 1'000'000) return false;         // lying length
+    if (count > 1'000'000) return false;         // طول كاذب
     std::size_t needed = 8 + static_cast<std::size_t>(count) * 12;
-    return needed <= input.size();               // fits reality
+    return needed <= input.size();               // يناسب واقعًا
 }
 
 std::size_t checkedIndex(std::size_t index, std::size_t size) {
-    // Internal invariant: caller already validated the range.
-    // assert guards our logic in debug builds, vanishes in
-    // production (NDEBUG), and must never carry a side effect
-    // or validate user input. User errors get messages instead.
+    // ثابت داخلي: مستدعٍ تحقق نطاقًا أصلًا.
+    // assert يحرس منطقنا ببناءات debug ويختفي
+    // بإنتاج (NDEBUG) ويجب ألا يحمل أثرًا جانبيًا أبدًا
+    // أو يتحقق مدخل مستخدم. أخطاء مستخدم تحصل رسائل بدلًا.
     assert(index < size && "index invariant broken by caller");
     return index;
 }
-// Debugger habit: hypothesis, breakpoint at the deciding line,
-// inspect variables and stack, compare expectation vs reality.
-// Build with -g and light optimization so lines stay honest.`,
+// عادة منقح: فرضية ونقطة توقف عند سطر مقرر،
+// وافحص متغيرات ومكدسًا وقارن توقعًا بواقع.
+// ابنِ بـ-g وتحسين خفيف فتبقى أسطر صادقة.`,
           explanation: {
             ar: "واجهة محلّل قابلة للتجريب العشوائي ترفض الفاسد نظيفًا، وتأكيد يحرس ثابتًا داخليًا فقط؛ دفاعان متكاملان لا بديلان.",
             en: "A fuzzable parser interface rejecting corruption cleanly, and an assertion guarding only an internal invariant; two complementary defenses, not alternatives.",
@@ -2473,23 +2473,23 @@ std::size_t checkedIndex(std::size_t index, std::size_t size) {
 #include <cstddef>
 #include <vector>
 
-// Bug 1 (ASan): values[3] on a 3-element vector.
+// خطأ 1 (ASan): values[3] على vector 3 عناصر.
 //   Build: -fsanitize=address,undefined -g
-//   Report: heap-buffer-overflow at the access line.
-//   Fix: bound the index by values.size() in the contract.
-// Bug 2 (UBSan): signed overflow, e.g. INT_MAX + 1.
+//   تقرير: فيض مخزن كومة عند سطر وصول.
+//   إصلاح: قيّد فهرسًا بـvalues.size() بالعقد.
+// خطأ 2 (UBSan): فيض موقّع كـINT_MAX + 1.
 //   Build: -fsanitize=undefined -g
-//   Report: signed integer overflow at the arithmetic line.
-//   Fix: check range before adding, or use a wider type.
-// Bug 3 (TSan): plain counter incremented by two threads.
+//   تقرير: فيض عدد صحيح موقّع عند سطر حساب.
+//   إصلاح: افحص نطاقًا قبل إضافة أو استخدم نوعًا أوسع.
+// خطأ 3 (TSan): عدّاد عادي يزيده خيطان.
 //   Build: -fsanitize=thread -g (separate build)
-//   Report: data race with both threads' stack traces.
-//   Fix: std::atomic counter, as below.
+//   تقرير: سباق بيانات بتتبعي مكدس خيطين.
+//   إصلاح: عدّاد std::atomic كما أدناه.
 std::atomic<long> counter{0};
 void hit() { counter.fetch_add(1); }
 
-// After each fix: rerun the same sanitizer build (silence),
-// keep the reproducing case as a regression test forever.`,
+// بعد كل إصلاح: أعد بناء معقّم نفسه (صمت)،
+// وأبقِ حالة إعادة إنتاج اختبار انحدار للأبد.`,
           explanation: {
             ar: "ثلاث فئات خطأ بثلاثة معقّمات وتقارير مسماة السبب، وإصلاحات سببية تبقي اختبارات انحدار؛ هكذا تبنى مناعة فريق ضد فئات كاملة.",
             en: "Three bug classes with three sanitizers and cause-naming reports, and causal fixes keeping regression tests; that is how a team builds immunity against whole classes.",
@@ -2519,7 +2519,7 @@ void hit() { counter.fetch_add(1); }
         },
         hint: {
           ar: "ابدأ ببذور صغيرة سليمة وحوّل بايتات عشوائية واقطع وأطل؛ أغلب الانهيارات الأولى أطوال كاذبة وحدود منسية في أول سطور المحلّل.",
-          en: "Start with small sound seeds and mutate random bytes, truncate and extend; most first crashes are lying lengths and forgotten bounds in the parser's first lines.",
+          en: "Start with small sound seeds and mutate random bytes, truncate and extend; most first crashes are طول كاذبs and forgotten bounds in the parser's first lines.",
         },
         solution: {
           language: "cpp",
@@ -2527,20 +2527,20 @@ void hit() { counter.fetch_add(1); }
 #include <cstdint>
 #include <string_view>
 
-// Fuzz target shape (libFuzzer style; adapt to your tool):
+// شكل هدف fuzz (أسلوب libFuzzer؛ كيّف لأداتك):
 // extern "C" int LLVMFuzzerTestOneInput(
 //     const std::uint8_t* data, std::size_t size) {
 //     std::uint32_t count = 0;
 //     parseHeader(std::string_view(
 //         reinterpret_cast<const char*>(data), size), count);
-//     return 0;  // clean reject is success; crash is the bug
+//     return 0;  // رفض نظيف نجاح؛ وانهيار هو خطأ
 // }
 // Build: -fsanitize=fuzzer,address,undefined -g
-// Seeds: a few valid headers plus empty and truncated files.
-// Run bounded time, save every crashing input, minimize it,
-// fix the parser cause, add the input as a regression test.
-// No crash in an hour is evidence, not proof: report seeds,
-// executions and coverage limits honestly in your summary.`,
+// بذور: ترويسات صالحة قليلة وملفات فارغة ومقطوعة.
+// شغّل زمنًا محدودًا واحفظ كل مدخل منهار وصغّره،
+// وأصلح سبب محلل وأضف مدخلًا اختبار انحدار.
+// لا انهيار بساعة دليل لا برهان: بلّغ بذورًا،
+// وتنفيذات وحدود تغطية بصدق بملخصك.`,
           explanation: {
             ar: "واجهة بايتات صغيرة وبذور سليمة ومعقّمات مرافقة تحول التجريب العشوائي من فكرة مخيفة إلى عادة ساعة واحدة بعائد اكتشاف عالٍ.",
             en: "A small byte interface, sound seeds and accompanying sanitizers turn fuzzing from a frightening idea into a one-hour habit with high discovery yield.",
@@ -2601,14 +2601,14 @@ void hit() { counter.fetch_add(1); }
     ],
     playgroundMode: "readonly",
     code: `// cpp-testing-debugging-sanitizers-demo.js
-// Simulates a sanitizer catching a buffer overflow at the cause,
-// versus a plain build corrupting silently and crashing later.
+// يحاكي معقّمًا يمسك فيض مخزن عند سبب،
+// مقابل بناء عادي يفسد صامتًا وينهار لاحقًا.
 
 function runPlain(values, count) {
   let total = 0;
-  const memory = values.concat([9999, -7777]); // garbage beyond
+  const memory = values.concat([9999, -7777]); // قمامة خارجًا
   for (let i = 0; i < count; i++) total += memory[i];
-  return total; // plausible garbage, no error, bug hidden
+  return total; // قمامة معقولة بلا خطأ وخطأ مخفي
 }
 
 function runSanitized(values, count) {

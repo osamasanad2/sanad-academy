@@ -330,7 +330,7 @@ cd practice
 git remote -v
 git switch -c feature/practice
 git push -u origin feature/practice
-# Now edit README on GitHub web UI, commit to main, then:
+# الآن عدّل README على واجهة GitHub، التزم لـmain، ثم:
 git fetch --all --prune
 git log --oneline main..origin/main
 git switch main
@@ -439,8 +439,8 @@ git remote -v`,
     ],
     playgroundMode: "readonly",
     code: `// git-remotes-github-demo.js
-// Simulates local/remote divergence: fetch moves the tracking
-// snapshot only; push is accepted only as a fast-forward.
+// يحاكي تباعد محلي/بعيد: fetch يحرك لقطة التتبع
+// فقط؛ الدفع يُقبل كتقدم سريع فقط.
 
 function makeRepo(name) {
   return { name: name, commits: [], parent: {} };
@@ -463,16 +463,16 @@ const local = makeRepo("local");
 commit(remote, "A", null); commit(remote, "B", "A");
 commit(local, "A", null); commit(local, "B", "A");
 
-let originMain = "B"; // tracking snapshot after clone
+let originMain = "B"; // لقطة تتبع بعد الاستنساخ
 let localMain = "B";
 
-// Teammate pushes C to the remote; our map is stale until fetch.
+// زميل يدفع C للبعيد؛ خريطتنا قديمة حتى fetch.
 commit(remote, "C", "B");
 console.log("Before fetch, status thinks: up to date (stale map)");
-originMain = "C"; // git fetch: only the snapshot moves
+originMain = "C"; // git fetch: اللقطة فقط تتحرك
 console.log("After fetch: local main=" + localMain + " origin/main=" + originMain + " -> behind 1");
 
-// We commit D locally without merging C: divergence.
+// نلتزم D محليًا دون دمج C: تباعد.
 commit(local, "D", "B"); localMain = "D";
 console.log("After local commit D: ahead 1, behind 1 (diverged)");
 
@@ -488,7 +488,7 @@ function tryPush() {
 }
 tryPush();
 
-// Merge C into local history, then push succeeds.
+// ادمج C في السجل المحلي، ثم الدفع ينجح.
 commit(local, "M", "D"); local.parent["M2"] = "C"; localMain = "M";
 console.log("Merged origin/main locally (merge commit M), now testing push again:");
 const remoteTip2 = remote.commits[remote.commits.length - 1];
@@ -885,7 +885,7 @@ gh pr review 128 --approve --body "Verified locally; rate limit and tests look c
           code: `git switch -c feature/export-csv
 git push -u origin feature/export-csv
 gh pr create --draft --title "Export lessons as CSV" --body-file pr-body.md
-# finish implementation, run tests, push fixes
+# أنهِ التنفيذ، شغّل الاختبارات، ادفع الإصلاحات
 npm test
 git push
 gh pr ready
@@ -934,9 +934,9 @@ git add .github/CODEOWNERS
 git commit -m "chore: add CODEOWNERS for payments and ui"
 git push -u origin chore/codeowners
 gh pr create --fill
-# Then in Settings > Branches: protect main with
-# 1 required approval, required status checks,
-# block force pushes and deletions. Test direct push:
+# ثم في Settings > Branches: احمِ main بـ
+# موافقة مطلوبة واحدة، فحوص حالة مطلوبة،
+# احظر الدفع القسري والحذف. اختبر دفعًا مباشرًا:
 git switch main
 git push origin main`,
           explanation: {
@@ -999,8 +999,8 @@ git push origin main`,
     ],
     playgroundMode: "readonly",
     code: `// git-pull-requests-reviews-demo.js
-// Simulates a PR gate: protection rules decide mergeability,
-// and the three merge strategies produce different histories.
+// يحاكي بوابة PR: قواعد الحماية تقرر قابلية الدمج،
+// واستراتيجيات الدمج الثلاث تنتج سجلات مختلفة.
 
 const pr = {
   title: "Rate-limit login attempts",
@@ -1460,14 +1460,14 @@ git diff --stat origin/main...HEAD`,
           language: "bash",
           code: `git config merge.conflictStyle zdiff3
 git switch -c branch-a
-# edit LIMIT from 5 to 3, commit
+# عدّل LIMIT من 5 إلى 3، التزم
 git switch main
 git switch -c branch-b
-# edit LIMIT from 5 to 10 with justification comment, commit
+# عدّل LIMIT من 5 إلى 10 بتعليق تبرير، التزم
 git switch branch-a
 git merge branch-b
 git status
-# edit file: agreed LIMIT with justification kept, markers removed
+# عدّل الملف: LIMIT متفق عليه مع التبرير محفوظ، علامات مزالة
 grep -rn "<<<<<<<" . || echo "no markers left"
 npm test
 git add .
@@ -1510,11 +1510,11 @@ git rm src/legacy.js
 git commit -m "chore: remove legacy module"
 git switch main
 git switch -c fix-legacy
-# fix bug in src/legacy.js, commit
+# أصلح خطأ في src/legacy.js، التزم
 git switch remove-legacy
 git merge fix-legacy
 git status
-# Decision documented: module is replaced, fix is moot.
+# قرار موثق: الوحدة مستبدلة، الإصلاح بلا موضوع.
 git rm src/legacy.js
 npm test
 git commit`,
@@ -1578,8 +1578,8 @@ git commit`,
     ],
     playgroundMode: "readonly",
     code: `// git-conflicts-resolution-demo.js
-// Parses conflict markers and merges two intents deliberately:
-// keep the agreed limit AND the justification comment.
+// يحلّل علامات التعارض ويدمج نيتين بقصد:
+// احتفظ بالحد المتفق عليه وتعليق التبرير معًا.
 
 const conflicted = [
   "const LIMIT = 5;",
@@ -1613,10 +1613,10 @@ console.log("Base:   " + parts.base.join(" "));
 console.log("Theirs: " + parts.theirs.join(" "));
 console.log("Intent A: stricter limit. Intent B: load-tested raise with reason.");
 
-// Resolution merges intents: agreed value 5 kept explicit,
-// justification preserved, decision documented in a comment.
+// حل يدمج النيات: قيمة 5 متفق عليها محفوظة صراحة،
+// تبرير محفوظ، قرار موثق في تعليق.
 const resolved = [
-  "// Agreed in review: keep 5 until load test is repeated.",
+  "// متفق عليه في المراجعة: احتفظ بـ5 حتى يُعاد اختبار الحمل.
   "const LIMIT = 5; // raised value pending load-test repeat",
   "module.exports = LIMIT;",
 ].join("\\n");
@@ -2044,11 +2044,11 @@ git log --oneline -5`,
         solution: {
           language: "bash",
           code: `git switch -c feature/cleanup-practice
-# make five messy commits: try, fix break, forgot file, wip, polish
+# اصنع خمسة التزامات فوضوية: محاولة، إصلاح كسر، ملف منسي، wip، تلميع
 git branch backup/cleanup-practice
 git log --oneline origin/main..HEAD
 git rebase -i origin/main
-# in editor: pick first, fixup the fixes, reword messages
+# في المحرر: اختر الأول، fixup للإصلاحات، أعد صياغة الرسائل
 npm test
 git log --oneline origin/main..HEAD`,
           explanation: {
@@ -2087,7 +2087,7 @@ git log --oneline origin/main..HEAD`,
           code: `git fetch origin
 git switch feature/login
 git rebase origin/main
-# resolve conflicts if paused, then: git rebase --continue
+# حل التعارضات إن توقف، ثم: git rebase --continue
 npm test
 git fetch origin
 git status --branch --short
@@ -2152,21 +2152,21 @@ git push --force-with-lease origin feature/login`,
     ],
     playgroundMode: "readonly",
     code: `// git-rebase-history-rewriting-demo.js
-// Simulates rebase replay: commits get new ids on a new base,
-// and the golden rule blocks rewriting published history.
+// يحاكي إعادة تشغيل rebase: الالتزامات تحصل معرّفات جديدة على قاعدة جديدة،
+// والقاعدة الذهبية تمنع إعادة كتابة سجل منشور.
 
 function replay(commits, newBase) {
   let parent = newBase;
   const result = [];
   for (const c of commits) {
-    const newId = c.id + "'"; // new parent -> new identifier
+    const newId = c.id + "'"; // أب جديد -> معرّف جديد
     result.push({ id: newId, parent: parent, message: c.message });
     parent = newId;
   }
   return result;
 }
 
-const main = ["A", "B", "C"]; // C arrived while we worked
+const main = ["A", "B", "C"]; // C وصل بينما عملنا
 const feature = [
   { id: "D", message: "feat: login form" },
   { id: "E", message: "fix: typo" },
@@ -2178,11 +2178,11 @@ console.log("After rebase onto C:");
 for (const c of rebased) console.log("  " + c.id + " parent=" + c.parent + " " + c.message);
 console.log("Identifiers changed because parents changed; content preserved.");
 
-// Interactive cleanup: fold the typo fix into its origin.
+// تنظيف تفاعلي: اطوِ إصلاح الخطأ المطبعي في أصله.
 const cleaned = rebased.filter((c) => c.message !== "fix: typo");
 console.log("After interactive fixup: " + cleaned.map((c) => c.id).join(" -> "));
 
-// Golden rule check.
+// فحص القاعدة الذهبية.
 function mayRewrite(branch, published, dependents) {
   if (published && dependents > 0) {
     console.log(branch + ": FORBIDDEN to rewrite (published, " + dependents + " dependent(s))");

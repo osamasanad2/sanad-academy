@@ -57,13 +57,13 @@ export const jsUnit2Part1: CourseLesson[] = [
           snippet: `const items = ["a", "b", "c", "d"];
 console.log(Object.getOwnPropertyDescriptor(items, "length"));
 
-items[10] = "z"; // Non-contiguous write grows length
+items[10] = "z"; // كتابة غير متصلة تنمّي الطول
 console.log(items.length); // 11
 
-items.length = 2; // Truncation deletes indices 2..10
+items.length = 2; // الاقتطاع يحذف الفهارس 2..10
 console.log(items); // ["a", "b"]
 
-items[-1] = "meta"; // Ordinary string property "-1", NOT an array index
+items[-1] = "meta"; // خاصية سلسلة عادية "-1"، ليست فهرس مصفوفة
 console.log(items.length, Object.keys(items)); // 2, ["0", "1", "-1"]
 
 try {
@@ -102,13 +102,13 @@ RangeError`,
         code: {
           language: "JavaScript",
           snippet: `const dense = [1, undefined, 3];
-const sparse = [1, , 3]; // elision creates a hole at index 1
+const sparse = [1, , 3]; // الحذف ينشئ ثقبًا عند الفهرس 1
 
 console.log(dense[1], 1 in dense);   // undefined, true
 console.log(sparse[1], 1 in sparse); // undefined, false
 
 const deleted = ["x", "y", "z"];
-delete deleted[1]; // leaves a hole, length stays 3
+delete deleted[1]; // يترك ثقبًا، الطول يبقى 3
 console.log(deleted.length, 1 in deleted); // 3, false
 
 const filled = Array.from({ length: 4 }, (_, i) => i * 10);
@@ -252,11 +252,11 @@ undefined false
         code: {
           language: "JavaScript",
           snippet: `const nums = [10, 2, 1, 20];
-console.log(nums.toSorted());               // [1, 10, 2, 20] — UTF-16 trap!
+console.log(nums.toSorted());               // [1, 10, 2, 20] — فخ UTF-16!
 console.log(nums.toSorted((a, b) => a - b)); // [1, 2, 10, 20]
 console.log(nums);                           // [10, 2, 1, 20] — untouched
 
-// Stable sort (guaranteed since ES2019)
+// فرز مستقر (مضمون منذ ES2019)
 const players = [
   { name: "Zaid", score: 50 },
   { name: "Amal", score: 80 },
@@ -265,7 +265,7 @@ const players = [
 const ranked = players.toSorted((a, b) => b.score - a.score);
 console.log(ranked.map((p) => p.name)); // ["Amal", "Zaid", "Lina"]
 
-// Locale-aware string sorting
+// فرز سلاسل واعٍ بالمحلية
 const words = ["é", "z", "a", "b"];
 console.log(words.toSorted((a, b) => a.localeCompare(b))); // ["a", "b", "é", "z"]`,
           explanation: {
@@ -415,17 +415,17 @@ console.log(sorted);`,
       },
     ],
     playgroundMode: "javascript",
-    code: `// 1. length invariants & non-index keys
+    code: `// 1. ثوابت الطول ومفاتيح غير الفهارس
 const arr = ["a", "b", "c"];
 arr.length = 2;
 arr[-1] = "note";
 console.log("length:", arr.length, "at(-1):", arr.at(-1), "arr[-1]:", arr[-1]);
 
-// 2. Dense vs sparse
+// 2. كثيف مقابل متفرق
 const holey = [1, , 3];
 console.log("hole read:", holey[1], "has index 1:", 1 in holey);
 
-// 3. Non-mutating ES2023 methods
+// 3. دوال ES2023 غير المعدِّلة
 const nums = [10, 2, 30, 4];
 console.log("sorted:", nums.toSorted((a, b) => a - b));
 console.log("reversed:", nums.toReversed());
@@ -433,7 +433,7 @@ console.log("spliced:", nums.toSpliced(1, 1, 99));
 console.log("with(0, 7):", nums.with(0, 7));
 console.log("original intact:", nums);
 
-// 4. Default sort trap vs numeric comparator
+// 4. فخ الفرز الافتراضي مقابل مقارن رقمي
 console.log("lexicographical trap:", [10, 2, 1].toSorted());`,
     quiz: [
       {
@@ -564,9 +564,9 @@ const lastBig = orders.findLast((o) => o.total >= 50);
 console.log("lastBig id:", lastBig?.id);
 
 console.log("some unpaid:", orders.some((o) => !o.paid));
-console.log("every empty:", [].every((x) => x > 100)); // vacuous truth: true
+console.log("every empty:", [].every((x) => x > 100)); // حقيقة فارغة: true
 
-// reduceRight example: compose(f, g)(x) = f(g(x))
+// مثال reduceRight: compose(f, g)(x) = f(g(x))
 const compose = (...fns) => (x) => fns.reduceRight((acc, fn) => fn(acc), x);
 const double = (n) => n * 2;
 const inc = (n) => n + 1;
@@ -602,7 +602,7 @@ compose: 12`,
           snippet: `function myMap(arr, fn) {
   const out = new Array(arr.length);
   for (let i = 0; i < arr.length; i++) {
-    if (i in arr) out[i] = fn(arr[i], i, arr); // preserve holes like spec
+    if (i in arr) out[i] = fn(arr[i], i, arr); // احفظ الثقوب كالمواصفة
   }
   return out;
 }
@@ -849,29 +849,29 @@ for (const [cat, list] of grouped) {
   { id: 3, title: "Async JS", level: "intermediate", hours: 10, tags: ["js", "async"] },
 ];
 
-// Chaining: filter -> map
+// تسلسل: filter -> map
 const beginnerTitles = courses
   .filter((c) => c.level === "beginner")
   .map((c) => c.title);
 console.log("beginnerTitles:", beginnerTitles);
 
-// flatMap unique tags
+// flatMap وسوم فريدة
 const uniqueTags = [...new Set(courses.flatMap((c) => c.tags))];
 console.log("uniqueTags:", uniqueTags);
 
-// Single-pass reduce
+// reduce بمرور واحد
 const totalHours = courses.reduce((sum, c) => sum + c.hours, 0);
 console.log("totalHours:", totalHours);
 
-// Short-circuiting checks
+// فحوص قصر دائرة
 console.log("has intermediate:", courses.some((c) => c.level === "intermediate"));
 console.log("last >= 6h:", courses.findLast((c) => c.hours >= 6)?.title);
 
-// Pure update (no mutation)
+// تحديث نقي (بلا تعديل)
 const updated = courses.map((c) => (c.id === 1 ? { ...c, hours: 9 } : c));
 console.log("orig h:", courses[0].hours, "updated h:", updated[0].hours);
 
-// Grouping (ES2024 with fallback)
+// تجميع (ES2024 مع بديل)
 const byLevel =
   typeof Object.groupBy === "function"
     ? Object.groupBy(courses, (c) => c.level)
@@ -1028,15 +1028,15 @@ console.log("group keys:", Object.keys(byLevel));`,
         },
         code: {
           language: "JavaScript",
-          snippet: `const bare = Object.create(null); // no Object.prototype
+          snippet: `const bare = Object.create(null); // لا Object.prototype
 bare.token = "abc";
 
-console.log("in toString:", "toString" in {});           // true (inherited)
+console.log("in toString:", "toString" in {});           // true (موروث)
 console.log("hasOwn toString:", Object.hasOwn({}, "toString")); // false
 console.log("hasOwn bare.token:", Object.hasOwn(bare, "token")); // true
-// bare.hasOwnProperty("token") would throw TypeError!
+// bare.hasOwnProperty("token") كان سيرمي TypeError!
 
-// ECMA-262 [[OwnPropertyKeys]] order
+// ترتيب ECMA-262 [[OwnPropertyKeys]]
 const mixed = { b: 1, 2: "two", a: 3, 1: "one" };
 console.log(Object.keys(mixed)); // ["1", "2", "b", "a"]`,
           explanation: {
@@ -1076,7 +1076,7 @@ const doubledExpensive = Object.fromEntries(
 );
 console.log(doubledExpensive); // { apple: 6, mango: 10 }
 
-// Shorthand + computed property key
+// اختصار + مفتاح خاصية محسوب
 const field = "role";
 const role = "editor";
 const account = {
@@ -1115,7 +1115,7 @@ console.log(account.label(), account.is_role_active);`,
         },
         code: {
           language: "JavaScript",
-          snippet: `// 1. Destructuring: rename, default (only for undefined!), nested, rest
+          snippet: `// 1. تفكيك: إعادة تسمية، افتراضي (لـundefined فقط!)، متداخل، باقٍ
 const payload = {
   id: 42,
   title: null,
@@ -1125,14 +1125,14 @@ const payload = {
 };
 const {
   id: userId,
-  title = "Untitled",          // stays null because title !== undefined!
-  missing = "Fallback",        // "Fallback" because missing === undefined
+  title = "Untitled",          // يبقى null لأن title !== undefined!
+  missing = "Fallback",        // "Fallback" لأن missing === undefined
   profile: { handle },
   ...rest
 } = payload;
 console.log({ userId, title, missing, handle, rest });
 
-// 2. Shallow copy trap vs structuredClone
+// 2. فخ النسخ السطحي مقابل structuredClone
 const orig = { name: "Ali", meta: { tags: ["js"] } };
 const shallow = { ...orig };
 shallow.meta.tags.push("bug");
@@ -1142,7 +1142,7 @@ const deep = structuredClone(orig);
 deep.meta.tags.push("safe");
 console.log("orig untouched by deep:", orig.meta.tags);  // ["js", "bug"]
 
-// 3. Options-object pattern with safe = {} default
+// 3. نمط كائن خيارات مع افتراضي آمن = {}
 function formatPrice({ amount = 0, currency = "USD", decimals = 2 } = {}) {
   return \`\${currency} \${amount.toFixed(decimals)}\`;
 }
@@ -1299,38 +1299,38 @@ console.log(buildTag({ tag: "button", text: "Save", attrs: { type: "submit" } })
       },
     ],
     playgroundMode: "javascript",
-    code: `// 1. Own vs inherited & enumeration order
+    code: `// 1. خاص مقابل موروث وترتيب العد
 const bare = Object.create(null);
 bare.x = 1;
 console.log("hasOwn bare.x:", Object.hasOwn(bare, "x"));
 console.log("key order:", Object.keys({ b: 1, 10: "ten", a: 2, 2: "two" }));
 
-// 2. entries / fromEntries transform
+// 2. تحويل entries / fromEntries
 const scores = { math: 80, science: 95, history: 60 };
 const passing = Object.fromEntries(
   Object.entries(scores).filter(([, s]) => s >= 70),
 );
 console.log("passing:", passing);
 
-// 3. Destructuring (defaults, renaming, nested, rest)
+// 3. تفكيك (افتراضيات، إعادة تسمية، متداخل، باقٍ)
 const settings = { theme: "dark", fontSize: null, layout: { rtl: true }, v: 2 };
 const {
   theme: mode,
-  fontSize = 16, // stays null
-  lang = "ar",   // defaults because undefined
+  fontSize = 16, // يبقى null
+  lang = "ar",   // افتراضيات لأن undefined
   layout: { rtl },
   ...extra
 } = settings;
 console.log({ mode, fontSize, lang, rtl, extra });
 
-// 4. Shallow copy trap vs structuredClone
+// 4. فخ النسخ السطحي مقابل structuredClone
 const state = { user: { name: "Nora" } };
 const shallow = { ...state };
 const deep = structuredClone(state);
 deep.user.name = "Maha";
 console.log("state:", state.user.name, "shallow:", shallow.user.name, "deep:", deep.user.name);
 
-// 5. Options-object pattern
+// 5. نمط كائن خيارات
 function greet({ name = "Guest", lang: l = "en" } = {}) {
   return l === "ar" ? \`مرحبًا، \${name}\` : \`Hello, \${name}\`;
 }

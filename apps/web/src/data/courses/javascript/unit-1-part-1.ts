@@ -92,8 +92,8 @@ export const jsUnit1Part1: CourseLesson[] = [
         },
         code: {
           language: "JavaScript",
-          snippet: `console.log(typeof greet); // "function" — declaration fully hoisted
-console.log(a);            // undefined — var created, not yet assigned
+          snippet: `console.log(typeof greet); // "function" — تصريح مرفوع كاملًا
+console.log(a);            // undefined — var أُنشئ، لم يُسنَد بعد
 var a = 10;
 
 function greet() {
@@ -216,7 +216,7 @@ console.log(fnsVar.map((f) => f())); // [3, 3, 3]
 console.log(fnsLet.map((f) => f())); // [0, 1, 2]
 
 const user = { name: "Sara" };
-user.name = "Lina";      // OK: mutating the object
+user.name = "Lina";      // سليم: تعديل الكائن
 // user = {};            // TypeError: Assignment to constant variable
 console.log(user.name);`,
           explanation: {
@@ -287,13 +287,13 @@ Lina`,
   }
   let x = 5;
 
-  const read = () => x; // text appears before init, runs after
+  const read = () => x; // النص يظهر قبل التهيئة، يعمل بعدها
   console.log(read());
 }
 demo();
 
 try {
-  console.log(typeof later); // still throws: TDZ
+  console.log(typeof later); // ما زال يرمي: TDZ
   let later = 1;
 } catch (e) {
   console.log(e.name);
@@ -329,7 +329,7 @@ ReferenceError`,
           en: [
             "**Strict mode** is enabled with the directive `'use strict';` at the top of a script or function body. **ES modules** and `class` bodies are always strict. It converts silent mistakes into exceptions: assigning to an undeclared variable throws a `ReferenceError` instead of creating a global, writing to a read-only property throws a `TypeError`, `this` in a plain function call is `undefined` rather than the global object, and `with` and legacy octal literals like `010` are forbidden.",
             "**Naming**: an identifier starts with a letter, `_` or `$` (Unicode is allowed, so `const اسم = 1` is valid) followed by letters or digits. It is case-sensitive (`Age` ≠ `age`). Reserved words (`class`, `let`, `await` …) cannot be used. Conventions: `camelCase` for variables and functions, `PascalCase` for classes, `UPPER_SNAKE_CASE` for true constants. Choose names that describe purpose.",
-            "**Template literals** use backticks and support **interpolation** `${expression}` (the result is converted with `ToString`) and **multi-line** text without `\\n`. **Tagged templates** pass the string parts and the values separately to a function — the basis of libraries like `styled-components` and HTML sanitizers. Interpolation does not sanitize: never build SQL or HTML from user input this way.",
+            "**قالب حرفيs** use backticks and support **interpolation** `${expression}` (the result is converted with `ToString`) and **multi-line** text without `\\n`. **Tagged templates** pass the string parts and the values separately to a function — the basis of libraries like `styled-components` and HTML sanitizers. Interpolation does not sanitize: never build SQL or HTML from user input this way.",
           ],
         },
         code: {
@@ -346,13 +346,13 @@ function tag(strings, ...values) {
 console.log(tag\`a\${1}b\${2}c\`);
 
 try {
-  undeclaredVar = 1; // strict mode: throws
+  undeclaredVar = 1; // الوضع الصارم: يرمي
 } catch (e) {
   console.log(e.name);
 }
 
 (function () {
-  console.log(this); // undefined in strict mode
+  console.log(this); // undefined في الوضع الصارم
 })();`,
           expectedOutput: `Total: 58.50 USD
 a|b|c <- 1,2
@@ -513,12 +513,12 @@ console.log(a.map((f) => f()), b.map((f) => f()));`,
       },
     ],
     playgroundMode: "javascript",
-    code: `// Creation phase vs execution phase
+    code: `// مرحلة إنشاء مقابل مرحلة تنفيذ
 console.log(typeof greet, a);
 var a = 10;
 function greet() {}
 
-// typeof quirks
+// غرائب typeof
 console.log(typeof null, typeof NaN, typeof [], typeof (() => 1), typeof 10n, typeof Symbol());
 
 // TDZ
@@ -529,7 +529,7 @@ try {
 }
 let b = 1;
 
-// Template literal
+// قالب حرفي
 const name = "Sanad";
 console.log(\`Hello, \${name}! 2 + 3 = \${2 + 3}\`);`,
     quiz: [
@@ -1157,18 +1157,18 @@ console.log([0, "", null, "0", [], {}].map(Boolean));`,
           language: "JavaScript",
           snippet: `const settings = { volume: 0, title: "", user: null };
 
-console.log(settings.volume || 50);   // 50  (0 is falsy)
-console.log(settings.volume ?? 50);   // 0   (0 is a real value)
-console.log(settings.user?.name);     // undefined, no TypeError
+console.log(settings.volume || 50);   // 50 (0 قيمة كاذبة)
+console.log(settings.volume ?? 50);   // 0 (0 قيمة حقيقية)
+console.log(settings.user?.name);     // undefined، بلا TypeError
 console.log(settings.user?.name ?? "guest");
 
-settings.theme ??= "dark";            // assigns only if null/undefined
-settings.volume ||= 10;               // assigns because 0 is falsy
+settings.theme ??= "dark";            // يُسند فقط إن null/undefined
+settings.volume ||= 10;               // يُسند لأن 0 كاذب
 console.log(settings.theme, settings.volume);
 
 let calls = 0;
 const touch = () => (calls++, true);
-false && touch();                     // touch is never called
+false && touch();                     // touch لا تُنادى أبدًا
 console.log(calls, "10" < "9", 10 < 9, -5 % 3, 2 ** 3 ** 2);`,
           expectedOutput: `50
 0
@@ -1295,7 +1295,7 @@ dark 10
       return \`number (\${sign})\`;
     }
     case "string":
-    case "symbol":      // fall-through: shared branch
+    case "symbol":      // سقوط: فرع مشترك
       return "text-like";
     default:
       return "other";
@@ -1332,17 +1332,17 @@ strict ===`,
         code: {
           language: "JavaScript",
           snippet: `const arr = ["a", "b"];
-arr.extra = "x";               // an own enumerable property on the array
+arr.extra = "x";               // خاصية خاصة قابلة للعد على المصفوفة
 
 for (const v of arr) console.log("of:", v);
 for (const k in arr) console.log("in:", k, typeof k);
 
-for (const ch of "ص🙂") console.log(ch);   // iterates code points
+for (const ch of "ص🙂") console.log(ch);   // يكرر نقاط الترميز
 
 const proto = { inherited: 1 };
 const obj = Object.create(proto);
 obj.own = 2;
-for (const k in obj) console.log(k);      // own, inherited
+for (const k in obj) console.log(k);      // خاص، موروث
 console.log(Object.keys(obj));            // ["own"]`,
           expectedOutput: `of: a
 of: b
@@ -1390,9 +1390,9 @@ search: for (let r = 0; r < grid.length; r++) {
   for (let c = 0; c < grid[r].length; c++) {
     if (grid[r][c] % 2 === 0 && grid[r][c] > 4) {
       found = [r, c];
-      break search;          // leaves BOTH loops
+      break search;          // يغادر الحلقتين معًا
     }
-    if (grid[r][c] === 2) continue search; // next row
+    if (grid[r][c] === 2) continue search; // الصف التالي
   }
 }
 console.log(found);

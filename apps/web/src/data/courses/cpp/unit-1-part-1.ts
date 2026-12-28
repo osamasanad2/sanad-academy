@@ -62,7 +62,7 @@ export const cppUnit1Part1Lessons: CourseLesson[] = [
           ],
           en: [
             "Try the difference yourself: create a std::string, copy it into a second variable, and modify the copy; the original is unaffected because each variable owns its memory. Compare Python, where assignment binds a second name to the same object so both sides see mutations. In C++ sharing is an explicit decision: a reference as another name for the same object, or a pointer holding its address, and you write both by hand and see them in the code. This explicitness is what makes performance analysis possible: you see copies in signatures, you see indirection in types, and nothing happens behind your back except what the library designed and documented.",
-            "The other face of determinism is destruction: when a local object leaves its scope, its destructor runs immediately, in reverse order of construction, whether you exit by normal return or by exception. No waiting for a garbage collector and no mysterious timing; that is why you can tie closing a file, releasing a lock, or returning memory to the moment of scope exit, which is the heart of RAII. In the example below a small class prints its construction and destruction so you see lifetime with your own eyes, and note that copying the object creates a new independent object with its own destructor.",
+            "The other face of determinism is destruction: when a local object leaves its scope, its destructor runs immediately, in reverse order of construction, whether you exit by normal return or by exception. No waiting for a garbage collector and no mysterious timing; that is why you can tie closing a file, releasing a lock, or returning memory to the moment of scope exit, which is the heart of RAII. In the example below a small class prints its construction and destruction so you see lifetime with your own eyes, and note that copying the object creates a new كائن مستقل with its own destructor.",
           ],
         },
         code: {
@@ -80,7 +80,7 @@ struct Tracer {
 
 int main() {
     std::string original = "sanad";
-    std::string copy = original;   // a real, independent copy
+    std::string copy = original;   // نسخة حقيقية مستقلة
     copy += "-academy";
     std::cout << original << " | " << copy << '\\n';
 
@@ -88,9 +88,9 @@ int main() {
     {
         Tracer inner{"inner"};
         std::cout << "inside inner scope\\n";
-    }  // inner destroyed here, deterministically
+    }  // الداخلي يُدمّر هنا حتميًا
     std::cout << "back in main\\n";
-}  // outer destroyed here`,
+}  // الخارجي يُدمّر هنا`,
           explanation: {
             ar: "النسخ مستقل فلا يتأثر الأصل، والمدمّرات تعمل لحظة خروج النطاق بترتيب عكسي؛ هذا هو عقد دلالات القيمة والحتمية الذي تُبنى عليه الملكية الحديثة.",
             en: "The copy is independent so the original is unaffected, and destructors run the moment scope exits in reverse order; this is the value-semantics determinism contract modern ownership builds on.",
@@ -137,14 +137,14 @@ destroyed:   outer`,
 #include <vector>
 
 int main() {
-    int local = 42;                    // stack: automatic, free
-    std::vector<int> data(1'000'000);  // handle on stack, elements on heap
+    int local = 42;                    // المكدس: تلقائي ومجاني
+    std::vector<int> data(1'000'000);  // المقبض على المكدس والعناصر على الكومة
     data[0] = local;
     std::cout << "local=" << local
               << " size=" << data.size()
               << " first=" << data[0] << '\\n';
-    // No manual free: vector's destructor releases the heap block.
-    // Build stages: preprocess -> compile each .cpp -> link executable.
+    // لا تحرير يدوي: مدمّر vector يحرر كتلة الكومة.
+    // مراحل بناء: معالجة قبلية -> ترجمة كل .cpp -> ربط تنفيذي.
 }`,
           explanation: {
             ar: "المقبض المحلي على المكدّس يملك كتلة كومة ضخمة ويحررها حتميًا عند خروج النطاق؛ لا `new` ولا `delete` يدويان في شيفرة حديثة سليمة.",
@@ -385,13 +385,13 @@ struct Tracer {
 
 int main() {
     Tracer original{"original"};
-    Tracer copy = original;        // independent object
-    Tracer& alias = original;      // same object, second name
+    Tracer copy = original;        // كائن مستقل
+    Tracer& alias = original;      // الكائن نفسه واسم ثانٍ
     alias.name = "renamed";
     std::cout << original.name << " | " << copy.name << '\\n';
     {
         Tracer inner{"inner"};
-    }  // dtor inner printed here
+    }  // المدمّر الداخلي يُطبع هنا
     std::cout << "after inner scope\\n";
 }`,
           explanation: {
@@ -427,20 +427,20 @@ int main() {
         },
         solution: {
           language: "cpp",
-          code: `// Stage diagnosis:
+          code: `// تشخيص مرحلة:
 // 1) fatal error: missing.h: No such file -> preprocessor (#include)
 // 2) error: cannot convert 'string' to 'int' at line 12 -> compiler
 // 3) undefined reference to 'greet()' -> linker (declared, not defined)
 #include <iostream>
 #include <string>
 
-std::string greet();  // declaration only: compiles, fails to link
+std::string greet();  // إعلان فقط: يُترجم ويفشل الربط
 
 int main() {
     std::cout << greet() << '\\n';
 }
 
-// The fix is a definition, in this or another .cpp file:
+// الإصلاح تعريف في هذا الملف أو .cpp آخر:
 std::string greet() { return "hello from the linker stage"; }`,
           explanation: {
             ar: "الإعلان وحده يكفي المترجم ليتجاوز الاستدعاء، لكن الرابط يحتاج تعريفًا فعليًا؛ إضافة التعريف تحل العطل في مرحلته الصحيحة دون لمس منطق البرنامج.",
@@ -502,24 +502,24 @@ std::string greet() { return "hello from the linker stage"; }`,
     ],
     playgroundMode: "readonly",
     code: `// cpp-mental-model-compilation-demo.js
-// Simulates value semantics, scope destruction, and the build pipeline.
+// يحاكي دلالات قيمة وتدمير نطاق وخط بناء.
 
 function makeTracer(name) {
   return { name: name, destroyed: false };
 }
 
-// Value semantics: assignment copies; mutation does not leak back.
+// دلالات قيمة: الإسناد ينسخ والتعديل لا يتسرب عائدًا.
 const original = makeTracer("original");
 const copy = { name: original.name, destroyed: false };
 copy.name = "copy-renamed";
 console.log("original:", original.name, "| copy:", copy.name);
 
-// Reference semantics (explicit in C++): alias shares the object.
+// دلالات مرجع (صريحة في C++): الاسم البديل يتشارك الكائن.
 const alias = original;
 alias.name = "renamed-via-alias";
 console.log("after alias rename, original:", original.name);
 
-// Deterministic destruction: a scope stack destroyed in reverse order.
+// تدمير حتمي: مكدس نطاق يُدمّر بترتيب عكسي.
 const scopeStack = [];
 function enterScope(label) {
   scopeStack.push(label);
@@ -535,7 +535,7 @@ exitScope();
 console.log("back in main; inner objects already destroyed");
 exitScope();
 
-// Compilation pipeline stages and their characteristic errors.
+// مراحل خط ترجمة وأخطاؤها المميزة.
 const pipeline = [
   ["preprocess", "#include pasted, macros expanded", "missing header"],
   ["compile", "each translation unit -> object file", "type error + line"],
@@ -545,7 +545,7 @@ for (const stage of pipeline) {
   console.log(stage[0] + ": " + stage[1] + " | typical error: " + stage[2]);
 }
 
-// Stack vs heap placement decision.
+// قرار موضع مكدس مقابل كومة.
 function placement(sizeBytes, outlivesFunction) {
   if (outlivesFunction || sizeBytes > 65536) return "heap via owner (vector/string)";
   return "stack (automatic, deterministic)";
@@ -773,7 +773,7 @@ int main() {
         },
         code: {
           language: "cpp",
-          snippet: `# CMakeLists.txt -- minimal modern CMake for one executable
+          snippet: `# CMakeLists.txt -- CMake حديث أدنى لتنفيذي واحد
 cmake_minimum_required(VERSION 3.20)
 project(sanad_app LANGUAGES CXX)
 
@@ -783,11 +783,11 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_executable(app main.cpp)
 target_compile_options(app PRIVATE -Wall -Wextra -Wpedantic)
-# Development safety net (GCC/Clang):
+# شبكة أمان تطوير (GCC/Clang):
 # target_compile_options(app PRIVATE -fsanitize=address,undefined -g)
 # target_link_options(app PRIVATE -fsanitize=address,undefined)
 
-# Configure + build:
+# إعداد وبناء:
 #   cmake -S . -B build
 #   cmake --build build
 #   ./build/app`,
@@ -924,12 +924,12 @@ std::string greet(const std::string& name) {
 }  // namespace sanad
 
 int main() {
-    using std::string;  // one name, narrow scope: acceptable
+    using std::string;  // اسم واحد ونطاق ضيق: مقبول
     string learner = "Omar";
     std::cout << sanad::greet(learner) << '\\n';
-    // No using namespace std; anywhere: qualification is the default.
-    // Modules preview (C++20, tool support varies):
-    //   import std;            // where supported
+    // لا using namespace std; في أي مكان: التأهيل هو الافتراضي.
+    // معاينة وحدات (C++20 ودعم أدوات متفاوت):
+    //   import std;            // حيث يُدعم
     //   auto s = std::string{"modules"};
     return 0;
 }`,
@@ -1084,7 +1084,7 @@ if(SANITIZE)
   target_link_options(app PRIVATE -fsanitize=address,undefined)
 endif()
 
-# Development: cmake -S . -B build-dev -DSANITIZE=ON
+# تطوير: cmake -S . -B build-dev -DSANITIZE=ON
 #              cmake --build build-dev && ./build-dev/app
 # Release:     cmake -S . -B build-rel -DCMAKE_BUILD_TYPE=Release
 #              cmake --build build-rel && ./build-rel/app`,
@@ -1148,9 +1148,9 @@ endif()
     ],
     playgroundMode: "readonly",
     code: `// cpp-toolchain-first-program-demo.js
-// Simulates stream input quirks, namespaces, and build flag choices.
+// يحاكي غرائب إدخال تدفق وفضاءات أسماء وخيارات أعلام بناء.
 
-// Simulated std::cin buffer: >> reads a token, leaves the newline.
+// مخزن std::cin محاكى: >> يقرأ رمزًا ويترك سطرًا جديدًا.
 let buffer = "20\\nSara Ali\\n";
 function extractToken() {
   buffer = buffer.replace(/^\\s+/, "");
@@ -1172,12 +1172,12 @@ console.log("age:", age, "| leftover line:", JSON.stringify(leftover));
 console.log("name after ignoring leftover:", name);
 console.log("lesson: >> leaves the newline; getline captures it first.");
 
-// Namespaces prevent collisions: same name, different homes.
+// فضاءات أسماء تمنع تصادمات: اسم نفسه وبيوت مختلفة.
 const stdLib = { sort: function () { return "std::sort"; } };
 const sanad = { sort: function () { return "sanad::sort"; } };
 console.log(stdLib.sort(), "vs", sanad.sort(), "- qualification decides");
 
-// Build flag decision by intent.
+// قرار علم بناء بحسب قصد.
 function buildFlags(intent) {
   if (intent === "development") {
     return "-std=c++20 -Wall -Wextra -Wpedantic -g -fsanitize=address,undefined";
@@ -1354,22 +1354,22 @@ console.log("compilers: g++ (GCC), clang++ (LLVM), MSVC - one C++20 standard");`
 
 int main() {
     int age{20};
-    long long visits{3'500'000'000LL};   // beyond int range
+    long long visits{3'500'000'000LL};   // خارج نطاق int
     double ratio{0.75};
     bool active{true};
-    std::int32_t port{8080};             // explicit size for protocols
+    std::int32_t port{8080};             // حجم صريح لبروتوكولات
     const std::string course{"C++20"};
-    constexpr int maxRetries{3};         // compile-time constant
-    auto total = age + maxRetries;       // deduced int, fully checked
+    constexpr int maxRetries{3};         // ثابت وقت ترجمة
+    auto total = age + maxRetries;       // int مستنتج ومفحوص كاملًا
 
-    // int narrowed{ratio};  // compile ERROR: narrowing double -> int
+    // int narrowed{ratio};  // خطأ ترجمة: تضييق double -> int
     std::cout << course << " age=" << age << " visits=" << visits
               << " ratio=" << ratio << " active=" << active
               << " port=" << port << " total=" << total << '\\n';
 }`,
           explanation: {
             ar: "كل قيمة بنوع مقصود وتهيئة بالأقواس، وثابت وقت ترجمة، واستنتاج `auto` آمن؛ وسطر التضييق المعلّق يريك ما يرفضه المترجم حماية لك.",
-            en: "Every value with a deliberate type and brace initialization, a compile-time constant, and safe auto deduction; the commented narrowing line shows what the compiler rejects to protect you.",
+            en: "Every value with a deliberate type and brace initialization, a ثابت وقت ترجمة, and safe auto deduction; the commented narrowing line shows what the compiler rejects to protect you.",
           },
           expectedOutput:
             "C++20 age=20 visits=3500000000 ratio=0.75 active=1 port=8080 total=23",
@@ -1407,12 +1407,12 @@ int main() {
 #include <string>
 
 void rename(std::string& target, const std::string& next) {
-    target = next;  // reference: mutates caller's object, never null
+    target = next;  // مرجع: يعدّل كائن مستدعٍ ولا عدم أبدًا
 }
 
 const std::string* findLabel(bool present) {
     static const std::string label{"found"};
-    return present ? &label : nullptr;  // pointer: maybe nothing
+    return present ? &label : nullptr;  // مؤشر: ربما لا شيء
 }
 
 int main() {
@@ -1455,7 +1455,7 @@ absent: nullptr handled explicitly`,
               ],
               cellsEn: [
                 "Value (T)",
-                "No; always an independent object",
+                "No; always an كائن مستقل",
                 "Assignment copies a new value",
                 "Small objects, a deliberately independent copy, or ownership",
               ],
@@ -1565,7 +1565,7 @@ int main() {
     bool close = std::abs(sum - 0.3) < 1e-9;
     std::cout << "close within 1e-9 ? " << close << '\\n';
 
-    long long priceCents{1999};  // money in integer minor units
+    long long priceCents{1999};  // مال بوحدات صغرى صحيحة
     std::cout << "price cents=" << priceCents << '\\n';
 }`,
           explanation: {
@@ -1659,14 +1659,14 @@ price cents=1999`,
 #include <string>
 
 int main() {
-    const std::string name{"Sanad Course"};  // const: never changes
-    long long priceCents{1999};              // money: integer minor units
-    int quantity{3};                         // small ordinary counter
-    long long views{3'500'000'000LL};        // range beyond int
-    double discount{0.15};                   // fractional measurement
-    bool available{true};                    // logical flag, not int
+    const std::string name{"Sanad Course"};  // const: لا يتغير أبدًا
+    long long priceCents{1999};              // مال: وحدات صغرى صحيحة
+    int quantity{3};                         // عدّاد عادي صغير
+    long long views{3'500'000'000LL};        // نطاق خارج int
+    double discount{0.15};                   // قياس كسري
+    bool available{true};                    // علم منطقي لا int
 
-    long long totalCents = priceCents * quantity;  // wide from the start
+    long long totalCents = priceCents * quantity;  // واسع من البداية
     std::cout << name << " totalCents=" << totalCents
               << " views=" << views << " discount=" << discount
               << " available=" << available << '\\n';
@@ -1798,9 +1798,9 @@ int main() {
     ],
     playgroundMode: "readonly",
     code: `// cpp-types-variables-const-demo.js
-// Simulates narrowing checks, overflow rules, and float approximation.
+// يحاكي فحوص تضييق وقواعد فيض وتقريب عشري.
 
-// Brace initialization rejects narrowing: simulate the check.
+// تهيئة أقواس ترفض تضييقًا: حاكِ الفحص.
 function braceInitInt(value) {
   if (!Number.isInteger(value)) {
     return "compile error: narrowing " + value + " to int";
@@ -1810,23 +1810,23 @@ function braceInitInt(value) {
 console.log(braceInitInt(20));
 console.log(braceInitInt(0.75));
 
-// Unsigned 32-bit wraparound is defined; signed overflow is UB in C++.
+// التفاف غير موقّع 32-bit معرّف؛ وفيض موقّع سلوك غير معرّف في C++.
 const unsignedZero = 0;
 const wrapped = (unsignedZero - 1) >>> 0;
 console.log("unsigned 0 - 1 =", wrapped, "(defined wraparound)");
 console.log("signed overflow in C++ = undefined behavior, use UBSan");
 
-// Floating point is binary approximation, not decimal truth.
+// نقطة عائمة تقريب ثنائي لا حقيقة عشرية.
 const sum = 0.1 + 0.2;
 console.log("0.1 + 0.2 =", sum, "| === 0.3 ?", sum === 0.3);
 console.log("close within 1e-9 ?", Math.abs(sum - 0.3) < 1e-9);
 
-// Money in integer minor units avoids float cent errors.
+// مال بوحدات صغرى صحيحة يتجنب أخطاء سنت عشري.
 const priceCents = 1999;
 const quantity = 3;
 console.log("total cents:", priceCents * quantity);
 
-// Reference vs pointer decision.
+// قرار مرجع مقابل مؤشر.
 function chooseTool(existsCertainly, maybeAbsent) {
   if (maybeAbsent) return "pointer (T* / nullptr)";
   if (existsCertainly) return "reference (T& or const T&)";
@@ -1939,7 +1939,7 @@ console.log("small copy        ->", chooseTool(false, false));`,
     summaryAr:
       "نبني منطق البرامج الحقيقية: تفرّع بـ`if` و`else` مع تهيئة داخل الشرط (`Init Statement`) تحصر عمر المتغير في فرعه، واختيار متعدد بـ`switch` على قيم صحيحة وتعدادات مع انتباه لخطر السقوط (`Fallthrough`)، وحلقات `for` و`while` و`do-while` باختيار واعٍ، وحلقة النطاق (`Range-For`) الحديثة التي تتجول في الحاويات بلا مؤشرات حدود ولا أخطاء تجاوز. ثم الدوال بوصفها وحدات تصميم: توقيع واضح، وقيم افتراضية (`Default Arguments`)، وتحميل زائد (`Overloading`) بأسماء واحدة لمعانٍ متقاربة، وقرار التمرير الحاسم بين القيمة والمرجع والمرجع الثابت بحسب الحجم والتعديل والملكية. ونختم بالاستدعاء الذاتي (`Recursion`) وقوته في البنى الشجرية وحدّه الصارم: عمق مكدّس الاستدعاءات (`Stack Depth`) الذي ينهار بفيض إن لم توجد حالة أساس أو طال العمق، ومتى تختار الحلقة بدلًا منه بوعي مهني كامل يحمي برنامجك من انهيار مفاجئ في الإنتاج الحقيقي.",
     summaryEn:
-      "We build real program logic: branching with if and else plus an init statement confining a variable's lifetime to its branch, multi-way choice with switch over integer and enum values while watching the fallthrough hazard, for, while, and do-while loops chosen consciously, and the modern range-for loop roaming containers with no index bounds and no overrun errors. Then functions as design units: a clear signature, default arguments, overloading with one name for related meanings, and the decisive passing decision between value, reference, and const reference according to size, mutation, and ownership. We close with recursion, its power on tree structures and its strict limit: call stack depth, which collapses in overflow without a base case or with excessive depth, and when to choose a loop instead with professional awareness.",
+      "We build real program logic: branching with if and else plus an init statement confining a variable's lifetime to its branch, multi-way choice with switch over integer and enum values while watching the fallthrough hazard, for, while, and do-while loops chosen consciously, and the modern range-for loop roaming containers with no index bounds and no overrun errors. Then functions as design units: a clear signature, default arguments, overloading with one name for related meanings, and the decisive passing decision between value, reference, and const reference according to size, mutation, and ownership. We close with recursion, its power on tree structures and its strict limit: call stack depth, which collapses in overflow without a حالة أساس or with excessive depth, and when to choose a loop instead with professional awareness.",
     duration: "125 دقيقة",
     source: "https://en.cppreference.com/w/cpp/language/range-for",
     prerequisitesAr: [
@@ -1964,7 +1964,7 @@ console.log("small copy        ->", chooseTool(false, false));`,
       "Use switch over enums and integer values with conscious break or documented [[fallthrough]], understanding why it rejects strings.",
       "Choose the right loop among for, while, and range-for, iterating by reference or const reference without hidden copies.",
       "Design functions with clear signatures, justified default arguments and overloading, and a correct passing decision among value, reference, and const reference.",
-      "Write recursion with a base case and guaranteed progress, estimating stack depth and choosing a loop when depth threatens overflow.",
+      "Write recursion with a حالة أساس and guaranteed progress, estimating stack depth and choosing a loop when depth threatens overflow.",
     ],
     explanationAr: [
       "التفرّع في `C++` صارم الأنواع: شرط `if` قيمة منطقية أو قابلة للتحويل إليها، والإسناد داخل الشرط خطأ كلاسيكي تحذّر منه الأعلام الصارمة لأن `=` واحدة بدل `==` تغيّر المتغير وتختبر نتيجته. الجديد الحديث **تهيئة الشرط** (`if (auto it = map.find(k); it != map.end())`): تعرّف متغيرًا يعيش فقط داخل التفرّع بفرعيه، فلا يتسرب اسم مؤقت إلى بقية الدالة ولا يُستخدم بعد انتهاء صلاحيته. هذا حصر العمر (`Scope`) فلسفة `C++` متكررة: أضيق نطاق ممكن لكل اسم. أما `switch` فيختار بين قيم صحيحة أو تعداد (`enum`) ثابتة وقت الترجمة، ويولّد غالبًا جدول قفز سريعًا، لكنه لا يقبل `std::string`، وسقوط التنفيذ من حالة إلى التالية بلا `break` سلوك تاريخي خطير يجب أن يكون مقصودًا وموثقًا بـ`[[fallthrough]]` أو لا يكون.",
@@ -1976,7 +1976,7 @@ console.log("small copy        ->", chooseTool(false, false));`,
       "Branching in C++ is type-strict: an if condition is a logical value or convertible to one, and assignment inside a condition is a classic bug strict flags warn about because one = instead of == mutates the variable and tests its result. The modern addition is the **init statement** (if (auto it = map.find(k); it != map.end())): you define a variable living only inside the branch with both arms, so a temporary name never leaks into the rest of the function or gets used after its validity ends. This scope confinement is a recurring C++ philosophy: the narrowest possible scope for every name. switch chooses among integer or enum values constant at compile time and often generates a fast jump table, but it does not accept std::string, and execution falling through from one case to the next without break is a dangerous historical behavior that must be intended and documented with [[fallthrough]] or not happen.",
       "Loops are three families with a clear decision: classic for when you need the counter itself or irregular steps, while when the continuation condition is the meaning and no counter is known, and the modern **range-for** when roaming all elements of a container: for (const auto& item : items) with no manual bounds, no overrun risk, and no famous off-by-one error. The loop element's form is a cost decision: by value copies each element, by reference mutates the original, by const reference reads with no copy and no mutation, which is the correct reading default. break and continue are legitimate control tools when they clarify logic, not substitutes for an understandable loop condition. When you need counter and element together, C++20 offers clean ways we will glimpse, but the rule starts simple: no manual index if you do not truly need it.",
       "A function in C++ is a signature contract: name, return type, and parameter types, and the compiler matches calls against the contract at compile time. **Default arguments** allow trailing optional parameters with reasonable documented values in the declaration, and **overloading** allows the same name for related meanings with different types, the compiler choosing by argument types; its power is natural interfaces like printing many types, its danger is call ambiguity and implicit conversions, so overload only one coherent meaning. The **passing decision** is the heart of interface design: small cheap-to-copy by value, large for reading by const reference, mutated at the caller by reference, owned-and-moved by value then move later. The function signature thus reads as documentation: who owns, who mutates, who only reads.",
-      "**Recursion** is a function calling itself on a smaller problem until a base case stops it, and it is the natural expression of trees, divide-and-conquer, and backtracking. But every call pushes a frame on the call stack, so unbounded depth—a linked list of a million nodes, a missing base case, or progress never approaching it—means stack overflow and immediate collapse, not a polite exception. The professional rule: recursion when the structure is tree-like and depth is limited and roughly known, an explicit loop when depth is large and linear or unguaranteed, and an explicit manual stack when you need backtracking logic at huge depth. Note that tail-call optimization is not guaranteed by the C++ standard, so never build your program's safety on hoping the compiler deletes frames for you.",
+      "**Recursion** is a function calling itself on a smaller problem until a حالة أساس stops it, and it is the natural expression of trees, divide-and-conquer, and backtracking. But every call pushes a frame on the call stack, so unbounded depth—a linked list of a million nodes, a missing حالة أساس, or progress never approaching it—means stack overflow and immediate collapse, not a polite exception. The professional rule: recursion when the structure is tree-like and depth is limited and roughly known, an explicit loop when depth is large and linear or unguaranteed, and an explicit manual stack when you need backtracking logic at huge depth. Note that tail-call optimization is not guaranteed by the C++ standard, so never build your program's safety on hoping the compiler deletes frames for you.",
     ],
     sections: [
       {
@@ -2008,7 +2008,7 @@ std::string label(Level level) {
         case Level::Intermediate: return "intermediate";
         case Level::Advanced: return "advanced";
     }
-    return "unknown";  // unreachable for valid enum, keeps compiler calm
+    return "unknown";  // غير قابل للوصول لتعداد صالح ويهدئ مترجمًا
 }
 
 int main() {
@@ -2017,7 +2017,7 @@ int main() {
         std::cout << "Sara score: " << it->second << '\\n';
     } else {
         std::cout << "Sara not found\\n";
-    }  // it dies here: narrowest scope
+    }  // يموت هنا: أضيق نطاق
 
     Level level = Level::Intermediate;
     std::cout << "level: " << label(level) << '\\n';
@@ -2053,7 +2053,7 @@ level: intermediate`,
           ],
           en: [
             "The default container traversal is for (const auto& item : items): a const reference eliminating each element's copy and preventing accidental mutation; if you want mutation write auto& explicitly so the reader sees your intent, and if you want an independent copy per element write the value and pay its cost consciously. The classic index loop remains for tools needing the position itself, reverse traversal, or special steps, and while for a continuation condition with no counter, like reading until input ends. Loop choice is thus an intent declaration: whoever reads range-for knows every element will be visited once with no hidden index jumps.",
-            "The function passing decision is the same decision in other clothing: size, mutation, and ownership. Small and cheap—a number, a flag, an enum—by value is simplest and often fastest. Large for reading—a string, a container, a composite object—by const reference. Mutated at the caller by an explicit reference named in the signature. And an owned value the function will keep arrives by value then moves into storage, a pattern we deepen with move semantics. The table below is your permanent reference, and every signature violating it needs a written justification in code review.",
+            "The function passing decision is the same decision in other clothing: size, mutation, and ownership. Small and cheap—a number, a flag, an enum—by value is simplest and often fastest. Large for reading—a string, a container, a composite object—by const reference. Mutated at the caller by an explicit reference named in the signature. And an قيمة مملوكة the function will keep arrives by value then moves into storage, a pattern we deepen with move semantics. The table below is your permanent reference, and every signature violating it needs a written justification in code review.",
           ],
         },
         code: {
@@ -2062,15 +2062,15 @@ level: intermediate`,
 #include <string>
 #include <vector>
 
-double average(const std::vector<int>& values) {  // large, read-only
+double average(const std::vector<int>& values) {  // كبير وللقراءة فقط
     long long sum = 0;
-    for (int v : values) sum += v;  // small int: value copy is fine
+    for (int v : values) sum += v;  // int صغير: نسخة قيمة جيدة
     return values.empty() ? 0.0
                           : static_cast<double>(sum) / values.size();
 }
 
-void addBonus(std::vector<int>& values, int bonus) {  // mutates caller
-    for (int& v : values) v += bonus;  // reference: edits originals
+void addBonus(std::vector<int>& values, int bonus) {  // يعدّل مستدعيًا
+    for (int& v : values) v += bonus;  // مرجع: يحرر أصليات
 }
 
 int main() {
@@ -2193,7 +2193,7 @@ int main() {
           ],
           en: [
             "Good overloading is a natural interface: print(int) and print(const std::string&) are one meaning with different types the compiler chooses between with certainty. Bad overloading is one name for distant meanings, or parameters implicitly converting between versions so calls become ambiguous or pick a version you did not intend. Default arguments shorten common calls—a drawing function with a reasonable default width—but they are part of the header declaration, changing them recompiles callers, and excess hides behavior. The rule: overload for one coherent meaning, default few obvious documented values, and prefer a different explicit name when meaning truly differs.",
-            "Recursion needs three non-negotiable pillars: a base case that stops, guaranteed progress toward it in every call, and an estimated maximum depth that does not overflow the stack. Factorial of a small number or balanced tree search are safe examples, while traversing a million-element linear list recursively is postponed overflow. When depth is linear and large write a loop, and when backtracking logic is deep use an explicit stack in a container. Never rely on tail-call optimization because it is not standard-guaranteed in C++; depth safety is your design's responsibility, not your hope in the compiler.",
+            "Recursion needs three non-negotiable pillars: a حالة أساس that stops, guaranteed progress toward it in every call, and an estimated maximum depth that does not overflow the stack. Factorial of a small number or balanced tree search are safe examples, while traversing a million-element linear list recursively is postponed overflow. When depth is linear and large write a loop, and when backtracking logic is deep use an explicit stack in a container. Never rely on tail-call optimization because it is not standard-guaranteed in C++; depth safety is your design's responsibility, not your hope in the compiler.",
           ],
         },
         code: {
@@ -2211,8 +2211,8 @@ std::string banner(const std::string& title, int width = 20) {
 }
 
 long long factorial(int n) {
-    if (n <= 1) return 1;              // base case
-    return n * factorial(n - 1);       // progress toward base
+    if (n <= 1) return 1;              // حالة أساس
+    return n * factorial(n - 1);       // تقدم نحو أساس
 }
 
 int main() {
@@ -2221,11 +2221,11 @@ int main() {
     std::cout << banner("C++") << '\\n';
     std::cout << banner("C++", 40) << '\\n';
     std::cout << "5! = " << factorial(5) << '\\n';
-    // factorial(100000) would overflow the call stack: use a loop.
+    // factorial(100000) سيفيض مكدس نداء: استخدم حلقة.
 }`,
           explanation: {
             ar: "تحميل لمعنى طباعة واحد بأنواع مختلفة، وقيمة افتراضية موثقة، واستدعاء ذاتي بحالة أساس وتقدم، مع تحذير صريح من عمق يفيض المكدّس.",
-            en: "Overloading for one printing meaning with different types, a documented default value, and recursion with base case and progress, with an explicit warning about stack-overflowing depth.",
+            en: "Overloading for one printing meaning with different types, a documented default value, and recursion with حالة أساس and progress, with an explicit warning about stack-overflowing depth.",
           },
           expectedOutput:
             `int: 42
@@ -2364,7 +2364,7 @@ int main() {
             "شرح مكتوب: انفجار الاستدعاءات المتكررة زمنيًا، وعمق المكدّس خطي في المدخل رغم انفجار العدد الكلي.",
           ],
           en: [
-            "The recursive version with two clear base cases and guaranteed progress, called only for a small documented-limit input.",
+            "The recursive version with two clear حالة أساسs and guaranteed progress, called only for a small documented-limit input.",
             "The loop version with wide long long type and an input limit preventing or documenting result overflow.",
             "A written explanation: repeated calls explode in time, while stack depth is linear in input despite the total call count exploding.",
           ],
@@ -2378,7 +2378,7 @@ int main() {
           code: `#include <iostream>
 
 long long fibRecursive(int n) {
-    if (n <= 1) return n;  // two base cases: 0 and 1
+    if (n <= 1) return n;  // two حالة أساسs: 0 and 1
     return fibRecursive(n - 1) + fibRecursive(n - 2);
 }
 
@@ -2396,9 +2396,9 @@ long long fibLoop(int n) {
 int main() {
     std::cout << "recursive fib(20)=" << fibRecursive(20) << '\\n';
     std::cout << "loop      fib(50)=" << fibLoop(50) << '\\n';
-    // Naive recursion recomputes subproblems exponentially (time),
-    // while its max stack depth is only n frames. The loop is O(n)
-    // time and O(1) stack. Beyond fib(92) long long overflows.
+    // تكرار ذاتي ساذج يعيد حساب مسائل فرعية أسيًا (زمن)،
+    // بينما عمق مكدسه الأقصى n إطارات فقط. الحلقة O(n)
+    // زمنًا ومكدس O(1). وخارج fib(92) يفيض long long.
 }`,
           explanation: {
             ar: "النتيجة واحدة والكلفة مختلفة جذريًا: ذاتي ساذج أسي الزمن خطي العمق، وحلقة خطية الزمن ثابتة المكدّس؛ اختيار الأداة قرار تعقيد وعمق معًا.",
@@ -2419,7 +2419,7 @@ int main() {
       "Default container traversal is for (const auto& x : c), mutation by explicit auto&, and value only as a deliberate copy.",
       "The passing decision is an interface contract: small by value, large read-only by const reference, mutated by reference, owned by value then move.",
       "Overloading for one coherent meaning and few documented defaults; otherwise a different name is clearer.",
-      "Recursion needs a base case, progress, and estimated depth; large or unguaranteed linear depth belongs in a loop, not the call stack.",
+      "Recursion needs a حالة أساس, progress, and estimated depth; large or unguaranteed linear depth belongs in a loop, not the call stack.",
     ],
     glossary: [
       {
@@ -2454,15 +2454,15 @@ int main() {
         term: "Recursion / Stack Depth",
         definition: {
           ar: "الاستدعاء الذاتي حل مسألة أصغر حتى حالة أساس، وكل استدعاء إطار مكدّس؛ عمق مفرط يعني فيض مكدّس وانهيارًا فوريًا.",
-          en: "Recursion solves a smaller problem until a base case, each call a stack frame; excessive depth means stack overflow and immediate collapse.",
+          en: "Recursion solves a smaller problem until a حالة أساس, each call a stack frame; excessive depth means stack overflow and immediate collapse.",
         },
       },
     ],
     playgroundMode: "readonly",
     code: `// cpp-control-flow-functions-demo.js
-// Simulates range-for copy cost, switch fallthrough, recursion depth.
+// يحاكي كلفة نسخ range-for وسقوط switch وعمق تكرار ذاتي.
 
-// Range-for element form decides copy vs mutate.
+// صيغة عنصر range-for تقرر نسخًا مقابل تعديل.
 const scores = [70, 80, 90];
 const byValue = scores.map(function (s) { return s + 5; });
 console.log("by-value copies changed:", byValue.join(" "));
@@ -2470,7 +2470,7 @@ console.log("originals untouched:   ", scores.join(" "));
 for (let i = 0; i < scores.length; i++) scores[i] += 5;
 console.log("by-reference mutated:  ", scores.join(" "));
 
-// Switch fallthrough: missing break executes the next case too.
+// سقوط switch: غياب break ينفذ حالة تالية أيضًا.
 function labelWithFallthrough(level) {
   let out = "";
   switch (level) {
@@ -2482,7 +2482,7 @@ function labelWithFallthrough(level) {
 }
 console.log("fallthrough result:", labelWithFallthrough("beginner"));
 
-// Passing decision by size and mutation.
+// قرار تمرير بحسب حجم وتعديل.
 function passingForm(size, mutates) {
   if (mutates) return "T& (reference)";
   if (size === "large") return "const T& (const reference)";
@@ -2492,7 +2492,7 @@ console.log("int flag      ->", passingForm("small", false));
 console.log("big string    ->", passingForm("large", false));
 console.log("fill result   ->", passingForm("large", true));
 
-// Recursion depth vs loop: depth grows with n, loop stack is constant.
+// عمق تكرار ذاتي مقابل حلقة: عمق ينمو مع n ومكدس حلقة ثابت.
 function fibLoop(n) {
   let a = 0;
   let b = 1;

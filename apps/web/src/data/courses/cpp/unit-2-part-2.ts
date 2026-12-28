@@ -21,7 +21,7 @@ export const cppUnit2Part2Lessons: CourseLesson[] = [
     prerequisitesEn: [
       "Using templated containers and smart pointers from this unit, and lambdas with auto parameters from the algorithms lesson.",
       "Ordinary classes, functions and overloading, and that a type may not support an operation like addition or comparison.",
-      "Perfect forwarding in preview from the move lesson: forwarding references T&& in templates and std::forward.",
+      "Perfect forwarding in preview from the move lesson: مراجع تمرير T&& in templates and std::forward.",
     ],
     objectivesAr: [
       "كتابة قالب دالة وقالب صنف واستخدامهما بأنواع متعددة مع فهم التوليد لكل نوع مستخدم فعليًا.",
@@ -46,7 +46,7 @@ export const cppUnit2Part2Lessons: CourseLesson[] = [
     explanationEn: [
       "A template is a compile-time recipe, not runtime code: template <class T> T maximum(T a, T b) generates nothing alone, and when called with integers the compiler generates an int version, with strings a string version, each ordinary fast code with no virtual dispatch or runtime type checking. This is compile-time polymorphism versus the runtime virtual-interface polymorphism from the ownership lesson: templates when types are known at compilation and you want maximum performance and generality, virtual when runtime data decides the actual type. The price is known: template code usually lives in headers because the compiler needs the recipe at each use, longer compile times, larger binaries from multiple versions, and historically terrifying error messages that concepts have softened.",
       'Template argument deduction guesses T from call arguments: maximum(3, 7) deduces int, and maximum(3, 7.5) fails on conflicting int and double unless you specify the type explicitly maximum<double>(3, 7.5) or make parameters two independent types. Precise rules govern deduction: a by-value T parameter drops const and reference, deducing a clean type; a T& parameter preserves const; a forwarding T&& deduces a reference from an lvalue and a value from an rvalue as you saw in perfect forwarding. Class template argument deduction since C++17 guesses a container\'s type from its constructor: vector v{1,2,3} deduces vector<int>, and pair p{1, "x"} deduces both types. When template behavior surprises you ask first: what was T actually deduced as? Half of template mysteries are answered there.',
-      "Specialization is a type-specific exception to the general recipe: full specialization for one exact type like handling bool or a C string, partial specialization for a pattern of types like pointers T* or containers vector<T>. The library uses it in hash for your types and in type traits, and you will use it rarely in application code but read it in libraries and error messages. Beware specializing function templates; preferred practice is ordinary overloading or specializing a helper class, because function specialization interacts with deduction surprisingly. A design rule: the general template interface is one contract for all types, and specialization improves implementation without changing visible meaning, lest you surprise users with secretly different behavior for one type.",
+      "Specialization is a type-specific exception to the general recipe: تخصص كامل for one exact type like handling bool or a C string, partial specialization for a pattern of types like pointers T* or containers vector<T>. The library uses it in hash for your types and in type traits, and you will use it rarely in application code but read it in libraries and error messages. Beware specializing function templates; preferred practice is ordinary overloading or specializing a helper class, because function specialization interacts with deduction surprisingly. A design rule: the general template interface is one contract for all types, and specialization improves implementation without changing visible meaning, lest you surprise users with secretly different behavior for one type.",
       "C++20 concepts are named constraints on template parameters declaring what a type must support: template <std::integral T> accepts only integral types; std::sortable, std::ranges::range and std::invocable come from the library; and your own concept is defined with a requires expression checking needed operations, such as supporting addition, comparison, and stream output. The gain is triple: requirements documented in the signature itself instead of a comment, an early clear compile error saying the type does not satisfy the concept instead of deep failure inside the template body, and overload selection by stronger constraints. Before concepts, the SFINAE technique achieved some of this in terrifying encoding; today write the constraint readably. Design your concept with the narrowest requirements sufficient for your actual operations: an over-wide constraint rejects valid types, an over-narrow one restores the old deep errors.",
     ],
     sections: [
@@ -72,7 +72,7 @@ export const cppUnit2Part2Lessons: CourseLesson[] = [
 #include <utility>
 template <class T>
 const T& maximum(const T& a, const T& b) {
-  return a < b ? b : a;                 // requires operator<
+  return a < b ? b : a;                 // يتطلب operator<
 }
 template <class T>
 class Box {
@@ -145,7 +145,7 @@ int main() {
             << ' ' << twice(21) << '\\n';
   static_assert(Addable<int>);
   struct NoOps {};
-  static_assert(!Addable<NoOps>);  // rejected by name, at the constraint
+  static_assert(!Addable<NoOps>);  // مرفوض بالاسم عند قيد
 }`,
           explanation: {
             ar: "مفهوم مخصص يعلن الجمع والمقارنة في التوقيع، ومفهوم مكتبة للأعداد الصحيحة؛ الرفض يحدث عند النداء برسالة تسمّي القيد الفاشل.",
@@ -259,7 +259,7 @@ int main() {
           ],
           en: [
             "A three-step method for reading a template error: read only the first error line and ignore the flood temporarily; determine whether failure is an unsatisfied concept constraint, a missing operation inside instantiation, or conflicting deduction; then jump to the call site in your code named in the 'required from' or 'in instantiation of' chain. Most errors reduce to: a type lacking a required operation, const preventing mutation, conflicting deduction between two arguments, or an iterator of weaker category than the algorithm demands. Fixing starts at the signature and constraint, not library depths. Enable your modern compiler's concept diagnostics and read the specific failing sub-constraint; it usually names the missing operation in the very requires form you wrote.",
-            "Specializing std::hash for your type is the specialization you will actually write: to use your class as an unordered_map key, define a full specialization in namespace std returning a hash consistent with equality, combining member hashes carefully rather than a naive sum colliding often. Remember the previous lesson's contract: equal keys necessarily one hash, and a good hash distributes values so they do not pile into few buckets. A modern alternative since C++20 is defaulting operator== to compare members automatically plus providing a custom hash, or using ordered map if operator< is easier and truer to your type's meaning. Choose by your type's natural operation: ordering or hashing.",
+            "Specializing std::hash for your type is the specialization you will actually write: to use your class as an unordered_map key, define a تخصص كامل in namespace std returning a hash consistent with equality, combining member hashes carefully rather than a naive sum colliding often. Remember the previous lesson's contract: equal keys necessarily one hash, and a good hash distributes values so they do not pile into few buckets. A modern alternative since C++20 is defaulting operator== to compare members automatically plus providing a custom hash, or using ordered map if operator< is easier and truer to your type's meaning. Choose by your type's natural operation: ordering or hashing.",
           ],
         },
         code: {
@@ -275,7 +275,7 @@ struct Point {
   bool operator==(const Point&) const = default;   // C++20
 };
 template <>
-struct std::hash<Point> {                          // full specialization
+struct std::hash<Point> {                          // تخصص كامل
   std::size_t operator()(const Point& p) const noexcept {
     std::size_t hx = std::hash<int>{}(p.x);
     std::size_t hy = std::hash<int>{}(p.y);
@@ -443,7 +443,7 @@ struct std::hash<CourseId> {
 int main() {
   std::unordered_map<CourseId, std::string> titles;
   titles[{"cpp", 2}] = "ownership";
-  titles[{"cpp", 2}] = "templates";       // same key: replaces
+  titles[{"cpp", 2}] = "templates";       // مفتاح نفسه: يستبدل
   std::cout << titles.at({"cpp", 2}) << ' ' << titles.size() << '\\n';
 }`,
           explanation: {
@@ -506,7 +506,7 @@ int main() {
     ],
     playgroundMode: "readonly",
     code: `// cpp-templates-concepts-demo.js
-// Simulates template instantiation per type and concept checking.
+// يحاكي إنشاء قالب لكل نوع وفحص مفاهيم.
 // Run: node cpp-templates-concepts-demo.js
 const instantiated = new Set();
 function maximum(typeName, a, b) {
@@ -515,13 +515,13 @@ function maximum(typeName, a, b) {
     instantiated.add(key);
     console.log("compiler generates", key);
   }
-  return a < b ? b : a; // requires operator< on the type
+  return a < b ? b : a; // يتطلب operator< on the type
 }
 console.log(maximum("int", 3, 7));
 console.log(maximum("double", 2.5, 1.5));
 console.log(maximum("int", 10, 4), "(reuses generated int version)");
 console.log(maximum("string", "cpp", "stl"));
-// Concept check: declare requirements, reject early with a clear name.
+// فحص مفهوم: أعلن متطلبات وارفض مبكرًا باسم واضح.
 function satisfiesAddable(value) {
   return typeof value === "number";
 }
@@ -643,7 +643,7 @@ console.log("rule: constrain by the operations you actually use");`,
     summaryAr:
       "الملف غير موجود، والشبكة انقطعت، والمدخل فاسد، والذاكرة نفدت: الأخطاء جزء من البرنامج لا استثناء من تصميمه، والسؤال كيف تنتقل معلومة الفشل من موضعه إلى من يستطيع التصرف دون تسريب موارد أو ابتلاع صامت. في هذا الدرس نبني نموذج استثناءات `C++`: رمي (`Throw`) والتقاط (`Catch`) وفك مكدس (`Stack Unwinding`) يدمّر الكائنات المحلية بترتيب عكسي فيجعل `RAII` شبكة الأمان، وأنواع استثناءات قياسية ومخصصة ترث `std::exception`. ونفهم `noexcept` عقدًا ينهي البرنامج عند انتهاكه وأساس عمليات نقل الحاويات، وضمانات الأمان عند الاستثناء (`Exception Safety Guarantees`) بمستوياتها. ونقارن ببدائل قيمية: `std::optional` لغياب متوقع و`std::expected` منذ `C++23` لقيمة أو خطأ موصوف، ونختم بمنهج قرار: متى استثناء ومتى رمز خطأ ومتى قيمة اختيارية، بحسب توقع الفشل وبعد المعالج وكلفة المسار السعيد. وستطبق هذا المنهج في مشروع الوحدة: سطر فاسد يعالج محليًا، وملف مفقود عند الإقلاع يوقف بوضوح، فلا هشاشة ولا ابتلاع صامت.",
     summaryEn:
-      "The file is missing, the network dropped, input is corrupt, memory ran out: errors are part of the program, not an exception to its design, and the question is how failure information travels from its site to whoever can act without leaking resources or silent swallowing. In this lesson we build C++'s exception model: throw, catch, and stack unwinding destroying locals in reverse order, making RAII the safety net, with standard and custom exception types inheriting std::exception. We understand noexcept as a contract terminating the program when violated and the foundation of container moves, and exception safety guarantees at their levels. We compare value alternatives: std::optional for expected absence and std::expected since C++23 for a value or a described error, finishing with a decision method—exception, error code, or optional value—by failure expectedness, handler distance, and happy-path cost.",
+      "The file is missing, the network dropped, input is corrupt, memory ran out: errors are part of the program, not an exception to its design, and the question is how failure information travels from its site to whoever can act without leaking resources or silent swallowing. In this lesson we build C++'s exception model: throw, catch, and stack unwinding destroying locals in reverse order, making RAII the safety net, with standard and custom exception types inheriting std::exception. We understand noexcept as a contract terminating the program when violated and the foundation of container moves, and exception safety guarantees at their levels. We compare value alternatives: std::optional for غياب متوقع and std::expected since C++23 for a value or a described error, finishing with a decision method—exception, error code, or optional value—by failure expectedness, handler distance, and happy-path cost.",
     duration: "130 دقيقة",
     source: "https://en.cppreference.com/w/cpp/language/exceptions",
     prerequisitesAr: [
@@ -679,8 +679,8 @@ console.log("rule: constrain by the operations you actually use");`,
     explanationEn: [
       "An exception is a non-local control transfer mechanism: throw deep in a call chain unwinds the stack frame by frame, destroying local objects in reverse construction order, until a catch matching its type is found and execution resumes there. During unwinding no ordinary lines between throw and catch execute, so any manual resource without an RAII owner leaks: a raw pointer never deleted, a lock never released, a file never closed. But unique_ptr, lock_guard and fstream members destruct deterministically during unwinding, releasing everything. This is the essential relation: **exceptions are as safe as your code is RAII**, and the first ownership lesson was really an exception-safety lesson in disguise. Always catch by reference, catch (const std::exception& e), avoiding copy and slicing that lose the derived type and its message, and order catches from most specific to most general.",
       "Standard exception types in <stdexcept> inherit std::exception with a descriptive what() message: invalid_argument for a logically bad argument, out_of_range for an index beyond bounds, runtime_error for runtime failure like a missing file, bad_alloc for memory exhaustion. Your custom class inherits the most fitting and adds structured context like a code and file path, not just a message, so the handler can act programmatically rather than parse text. Throw by value and catch by reference; never throw bare numbers or raw strings without a type. Never swallow an exception silently with catch (...) {} except at a deliberate translation boundary like a library interface or thread loop that logs and continues, because silent swallowing turns a diagnosable error into later silent corruption. When rethrowing after logging use bare throw; preserving the original type, not throw e; which slices and copies.",
-      "noexcept is a contractual promise the function will not throw, and if it does in violation std::terminate is called and the program ends immediately with no guaranteed unwinding. So declare it only where you can certainly keep it: destructors, move operations, swap, and simple operations on cheap types. Its value is not merely documentary: containers move elements on growth only if the move is noexcept, otherwise they copy to preserve the strong guarantee, and the compiler generates leaner code around a no-throw promise. Safety guarantees come in levels: no-throw, the function always succeeds; strong, it succeeds or leaves state exactly as before, like a transaction; basic, it leaves objects valid, destructible and usable without leaks though values changed. Design interfaces with a declared guarantee at least in mind, achieving strong via copy-and-swap when it matters.",
-      "Not every failure is an exception. std::optional<T> is a value or expected absence without a reason: a search that found nothing, an absent optional setting, tested with has_value or boolean context and extracted safely with value_or default, while *opt on empty is undefined behavior and value() throws. std::expected<T,E> since C++23 is a value or a described error of type E travelling as an ordinary value in the signature, forcing the caller to check it with no stack unwinding, suited to expected frequent failure on a hot path or a no-exceptions interface. Bare error codes are weakest because ignoring them is silently easy. The decision method: rare exceptional failure with a handler layers away? Exception. Expected absence without a reason? optional. Expected failure with a cause the caller must see immediately? expected. Inside a destructor, move operation, or C interface boundary? Never throw; translate the error to a value or log and terminate consciously.",
+      "noexcept is a contractual promise the function will not throw, and if it does in violation std::terminate is called and the program ends immediately with no guaranteed unwinding. So declare it only where you can certainly keep it: destructors, move operations, swap, and simple operations on cheap types. Its value is not merely documentary: containers move elements on growth only if the move is noexcept, otherwise they copy to preserve the ضمان قوي, and the compiler generates leaner code around a no-throw promise. Safety guarantees come in levels: no-throw, the function always succeeds; strong, it succeeds or leaves state exactly as before, like a transaction; basic, it leaves objects valid, destructible and usable without leaks though values changed. Design interfaces with a declared guarantee at least in mind, achieving strong via copy-and-swap when it matters.",
+      "Not every failure is an exception. std::optional<T> is a value or غياب متوقع without a reason: a search that found nothing, an absent optional setting, tested with has_value or boolean context and extracted safely with value_or default, while *opt on empty is undefined behavior and value() throws. std::expected<T,E> since C++23 is a value or a described error of type E travelling as an ordinary value in the signature, forcing the caller to check it with no stack unwinding, suited to expected frequent failure on a hot path or a no-exceptions interface. Bare error codes are weakest because ignoring them is silently easy. The decision method: rare exceptional failure with a handler layers away? Exception. Expected absence without a reason? optional. Expected failure with a cause the caller must see immediately? expected. Inside a destructor, move operation, or C interface boundary? Never throw; translate the error to a value or log and terminate consciously.",
     ],
     sections: [
       {
@@ -711,18 +711,18 @@ struct FileError : std::runtime_error {
       : std::runtime_error("cannot open " + p), path(std::move(p)) {}
 };
 std::string readFirstLine(const std::string& path) {
-  std::ifstream in(path);                 // RAII: closes on any exit
+  std::ifstream in(path);                 // RAII: يغلق عند أي خروج
   if (!in) throw FileError(path);
   std::string line;
   std::getline(in, line);
   return line;
 }
 int main() {
-  auto guard = std::make_unique<std::string>("owned");  // freed on unwind
+  auto guard = std::make_unique<std::string>("owned");  // يُحرر عند فك مكدس
   try {
     std::cout << readFirstLine("missing.txt") << '\\n';
     std::cout << "never reached\\n";
-  } catch (const FileError& e) {          // most specific first, by ref
+  } catch (const FileError& e) {          // أكثر تحديدًا أولًا بمرجع
     std::cout << "handled: " << e.what() << " path=" << e.path << '\\n';
   } catch (const std::exception& e) {
     std::cout << "other: " << e.what() << '\\n';
@@ -765,7 +765,7 @@ int main() {
         },
         code: {
           language: "cpp",
-          snippet: `#include <expected>  // C++23: build with -std=c++23 (not c++20)
+          snippet: `#include <expected>  // C++23: ابنِ بـ-std=c++23 (لا c++20)
 #include <iostream>
 #include <optional>
 #include <string>
@@ -773,7 +773,7 @@ int main() {
 std::optional<std::string> findName(
     const std::unordered_map<int, std::string>& users, int id) {
   auto it = users.find(id);
-  if (it == users.end()) return std::nullopt;    // expected absence
+  if (it == users.end()) return std::nullopt;    // غياب متوقع
   return it->second;
 }
 std::expected<int, std::string> parsePort(const std::string& text) {
@@ -904,7 +904,7 @@ int main() {
             "راجع `noexcept` في كودك كعقود: كل إعلان كاذب قنبلة إنهاء، وكل غياب حيث يصح يكلف نسخ حاويات وكودًا أثقل. المدمّرات وعمليات النقل والتبديل والدوال على أنواع رخيصة بلا تخصيص مرشحة طبيعية، ودالة تخصص ذاكرة أو تستدعي كودًا قد يرمي ليست كذلك مهما تمنيت. و`noexcept` مشروط بصيغة `noexcept(noexcept(expr))` في القوالب يعلن الوعد بقدر ما يعد به النوع الفعلي، وهو نمط مكتبة تراه في الحاويات. واختبر مسارات الفشل عمدًا: مدخل فاسد وملف مفقود وتخصيص ضخم، وتأكد أن الموارد تحررت والحالة صالحة والرسالة مفهومة، فمسار الخطأ كود إنتاجي لا زخرفة.",
           ],
           en: [
-            "The copy-and-swap pattern achieves the strong guarantee for your class's assignment: build a complete copy of the source in a temporary that may throw safely without touching the original, then swap with a noexcept operation so the new state appears atomically. If building fails the original remains exactly as it was—transaction behavior containers and callers trust. Its cost is an extra copy not every interface needs; the basic guarantee suffices for many internal operations as long as objects stay valid with no leaks. What matters is knowing which guarantee each important function offers and documenting it, not claiming strong and delivering basic that breaks at the first bad_alloc under stress testing.",
+            "The copy-and-swap pattern achieves the ضمان قوي for your class's assignment: build a complete copy of the source in a temporary that may throw safely without touching the original, then swap with a noexcept operation so the new state appears atomically. If building fails the original remains exactly as it was—transaction behavior containers and callers trust. Its cost is an extra copy not every interface needs; the basic guarantee suffices for many internal operations as long as objects stay valid with no leaks. What matters is knowing which guarantee each important function offers and documenting it, not claiming strong and delivering basic that breaks at the first bad_alloc under stress testing.",
             "Audit noexcept in your code as contracts: every false declaration is a termination bomb, and every absence where it holds costs container copies and heavier code. Destructors, move operations, swap, and functions on cheap types without allocation are natural candidates; a function allocating memory or calling code that may throw is not, however much you wish. Conditional noexcept in the form noexcept(noexcept(expr)) in templates declares the promise exactly as far as the actual type promises, a library pattern seen in containers. Test failure paths deliberately: corrupt input, missing file, huge allocation, verifying resources released, state valid, and message understandable—error paths are production code, not decoration.",
           ],
         },
@@ -919,8 +919,8 @@ class Playlist {
   explicit Playlist(std::vector<std::string> songs)
       : songs_(std::move(songs)) {}
   Playlist(const Playlist&) = default;
-  Playlist& operator=(Playlist other) noexcept {  // copy-and-swap:
-    swap(other);                                   // strong guarantee
+  Playlist& operator=(Playlist other) noexcept {  // نسخ وتبديل:
+    swap(other);                                   // ضمان قوي
     return *this;
   }
   Playlist(Playlist&&) noexcept = default;
@@ -933,13 +933,13 @@ class Playlist {
 int main() {
   Playlist a(std::vector<std::string>{"one", "two"});
   Playlist b(std::vector<std::string>{"three"});
-  b = a;                       // copy built first; swap cannot throw
-  Playlist c = std::move(a);   // noexcept move: containers trust this
+  b = a;                       // نسخة تُبنى أولًا؛ وتبديل لا يرمي
+  Playlist c = std::move(a);   // نقل noexcept: حاويات تثق بهذا
   std::cout << b.size() << ' ' << c.size() << '\\n';
 }`,
           explanation: {
             ar: "إسناد بانسخ وبدّل يحقق الضمان القوي، ونقل وتبديل `noexcept` صادقان تثق بهما الحاويات فتنقل بدل النسخ.",
-            en: "Copy-and-swap assignment achieves the strong guarantee, and honest noexcept move and swap are trusted by containers to move instead of copy.",
+            en: "Copy-and-swap assignment achieves the ضمان قوي, and honest noexcept move and swap are trusted by containers to move instead of copy.",
           },
           expectedOutput: "2 2",
         },
@@ -983,7 +983,7 @@ int main() {
         kind: "warning",
         title: {
           ar: "استثناء لكل غياب متوقع أو `expected` لكل فشل نادر",
-          en: "An exception for every expected absence, or expected for every rare failure",
+          en: "An exception for every غياب متوقع, or expected for every rare failure",
         },
         body: {
           ar: "الأول يجعل التحكم العادي قفزات مكلفة مخفية، والثاني يلوّث كل توقيع وسيط بتمرير خطأ يدوي. من يقرر وبعد المعالج وتوقع الفشل تحدد الأداة.",
@@ -995,7 +995,7 @@ int main() {
       {
         title: {
           ar: "تمرين 1: محمّل إعدادات بضمان قوي",
-          en: "Exercise 1: a config loader with the strong guarantee",
+          en: "Exercise 1: a config loader with the ضمان قوي",
         },
         prompt: {
           ar: "دالة تحدّث إعدادات قائمة من نص مدخل قد يكون فاسدًا في أي سطر. نفّذها بحيث يبقى الإعداد القديم سليمًا تمامًا عند أي فشل، ويرمى استثناء مخصص برقم السطر الفاسد، واختبر نجاحًا وفشلًا في المنتصف.",
@@ -1015,7 +1015,7 @@ int main() {
         },
         hint: {
           ar: "الضمان القوي يولد من ترتيب العمليات: كل ما قد يرمي يحدث على المؤقت، وكل ما يمس الأصل لا يرمي. راجع أي سطر يخالف هذا التقسيم.",
-          en: "The strong guarantee is born from operation ordering: everything that may throw happens on the temporary; everything touching the original cannot throw. Audit any line violating this split.",
+          en: "The ضمان قوي is born from operation ordering: everything that may throw happens on the temporary; everything touching the original cannot throw. Audit any line violating this split.",
         },
         solution: {
           language: "cpp",
@@ -1033,7 +1033,7 @@ struct ConfigError : std::runtime_error {
 };
 using Config = std::map<std::string, std::string>;
 void loadInto(Config& target, const std::string& text) {
-  Config fresh;                              // build on temporary
+  Config fresh;                              // ابنِ على مؤقت
   std::istringstream in(text);
   std::string row;
   int lineNo = 0;
@@ -1043,7 +1043,7 @@ void loadInto(Config& target, const std::string& text) {
     if (eq == std::string::npos) throw ConfigError(lineNo, row);
     fresh[row.substr(0, eq)] = row.substr(eq + 1);
   }
-  target.swap(fresh);                        // noexcept commit point
+  target.swap(fresh);                        // نقطة التزام noexcept
 }
 int main() {
   Config cfg{{"theme", "dark"}};
@@ -1052,7 +1052,7 @@ int main() {
   } catch (const ConfigError& e) {
     std::cout << e.what() << '\\n';
   }
-  std::cout << "theme still " << cfg.at("theme") << '\\n';  // strong guarantee
+  std::cout << "theme still " << cfg.at("theme") << '\\n';  // ضمان قوي
   loadInto(cfg, "lang=ar\\ntheme=light\\n");
   std::cout << "theme now " << cfg.at("theme") << '\\n';
 }`,
@@ -1089,7 +1089,7 @@ int main() {
         },
         solution: {
           language: "cpp",
-          code: `#include <expected>  // C++23: build with -std=c++23 (not c++20)
+          code: `#include <expected>  // C++23: ابنِ بـ-std=c++23 (لا c++20)
 #include <iostream>
 #include <optional>
 #include <string>
@@ -1098,7 +1098,7 @@ std::optional<std::string> findUser(
     const std::unordered_map<int, std::string>& users, int id) {
   auto it = users.find(id);
   if (it == users.end()) return std::nullopt;
-  return it->second;                          // owning copy, no dangling
+  return it->second;                          // نسخة مالكة بلا تدلٍ
 }
 std::expected<int, std::string> parseAge(const std::string& text) {
   try {
@@ -1163,7 +1163,7 @@ int main() {
         term: "std::optional",
         definition: {
           ar: "قيمة أو غياب متوقع بلا سبب في نوع الإرجاع، يفحص ويستخرج بأمان بـ`value_or` بدل مؤشر فارغ أو استثناء عادي.",
-          en: "A value or expected absence without a cause in the return type, checked and extracted safely with value_or instead of a null pointer or ordinary exception.",
+          en: "A value or غياب متوقع without a cause in the return type, checked and extracted safely with value_or instead of a null pointer or ordinary exception.",
         },
       },
       {
@@ -1176,7 +1176,7 @@ int main() {
     ],
     playgroundMode: "readonly",
     code: `// cpp-exceptions-error-handling-demo.js
-// Simulates stack unwinding with RAII cleanup, optional, expected.
+// يحاكي فك مكدس بتنظيف RAII وoptional وexpected.
 // Run: node cpp-exceptions-error-handling-demo.js
 function makeGuard(name) {
   return { released: false, release: function () {
@@ -1189,11 +1189,11 @@ function readConfig(path) {
   try {
     if (path === "missing.txt") {
       const err = new Error("cannot open " + path);
-      err.path = path; // structured context, like a custom exception
+      err.path = path; // سياق مهيكل كاستثناء مخصص
       throw err;
     }
     return "theme=dark";
-  } finally { lock.release(); file.release(); } // reverse-order unwind
+  } finally { lock.release(); file.release(); } // فك بترتيب عكسي
 }
 try {
   console.log(readConfig("missing.txt"));
@@ -1273,7 +1273,7 @@ console.log("rule: rare+distant=exception, expected=value in signature");`,
           "An exception for every absence",
           "A null raw pointer for the caller to check",
           "A bare untyped error code",
-          "std::optional with an owning value: expected absence in the type and safe immediate checking via value_or",
+          "std::optional with an owning value: غياب متوقع in the type and safe immediate checking via value_or",
         ],
         answer: 3,
         explanationAr:
@@ -1372,7 +1372,7 @@ console.log("rule: rare+distant=exception, expected=value in signature");`,
         },
         code: {
           language: "cpp",
-          snippet: `#include <expected>  // C++23: build with -std=c++23 (not c++20)
+          snippet: `#include <expected>  // C++23: ابنِ بـ-std=c++23 (لا c++20)
 #include <iostream>
 #include <sstream>
 #include <string>
@@ -1455,7 +1455,7 @@ std::vector<std::pair<Key, int>> countBy(
   std::vector<std::pair<Key, int>> result(counts.begin(), counts.end());
   std::ranges::sort(result, [](const auto& a, const auto& b) {
     if (a.second != b.second) return a.second > b.second;  // strict
-    return a.first < b.first;                              // tie-break
+    return a.first < b.first;                              // كسر تعادل
   });
   return result;
 }
@@ -1606,7 +1606,7 @@ int main() {
   auto start = std::chrono::steady_clock::now();
   std::unordered_map<std::string, int> byLevel;
   byLevel.reserve(16);
-  for (const auto& e : entries) byLevel[e.level]++;   // linear counting
+  for (const auto& e : entries) byLevel[e.level]++;   // عدّ خطي
   auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(
       std::chrono::steady_clock::now() - start);
   std::cout << "entries=" << entries.size()
@@ -1616,7 +1616,7 @@ int main() {
 }`,
           explanation: {
             ar: "توليد مئة ألف إدخال وعدّ خطي مقاس بالزمن؛ الصلابة تثبت بالأرقام وحالات الحدود لا بالانطباع.",
-            en: "Generating a hundred thousand entries and timing linear counting; hardening is proven by numbers and boundary cases, not impression.",
+            en: "Generating a hundred thousand entries and timing عدّ خطي; hardening is proven by numbers and boundary cases, not impression.",
           },
           expectedOutput:
             "entries=100000 ERROR=25000 count_ms=<small, machine-dependent>\nempty-file and all-corrupt cases: report zeros, no crash",
@@ -1697,9 +1697,9 @@ int main() {
         },
         solution: {
           language: "cpp",
-          code: `// log-analyzer: stage-accepted skeleton of the full project.
+          code: `// log-analyzer: هيكل مشروع كامل مقبول مرحلة.
 // Build: g++ -std=c++23 -Wall -Wextra -O2 main.cpp -o log-analyzer
-#include <expected>  // C++23: build with -std=c++23 (not c++20)
+#include <expected>  // C++23: ابنِ بـ-std=c++23 (لا c++20)
 #include <fstream>
 #include <iostream>
 #include <string>
@@ -1727,7 +1727,7 @@ int main(int argc, char* argv[]) {
   int corrupt = 0;
   while (std::getline(in, line)) {
     if (auto e = parseLine(line)) entries.push_back(std::move(*e));
-    else ++corrupt;                       // local decision: count, continue
+    else ++corrupt;                       // قرار محلي: عدّ وتابع
   }
   std::unordered_map<std::string, int> byLevel;
   for (const auto& e : entries) byLevel[e.level]++;
@@ -1769,20 +1769,20 @@ int main(int argc, char* argv[]) {
         },
         solution: {
           language: "cpp",
-          code: `// Project report (template to fill with your real numbers):
+          code: `// تقرير مشروع (قالب املأه بأرقامك الحقيقية):
 //
-// Ownership: vector<LogEntry> owns entries by value; report values are
-//   derived; no smart pointer needed (no polymorphism/extended life).
-// Containers: unordered_map for counting (dense point lookup),
-//   vector of pairs sorted for the report (decisive tie-break key).
-// Errors: expected per corrupt line (local decision), clear exit for
-//   a missing startup file (startup decision), no silent swallowing.
-// Performance: 100000 generated lines, counting measured in ms,
-//   roughly linear when doubling input (record your numbers here).
-// Review change: report ties originally followed hash order;
-//   added key tie-break so output is stable and testable.
-// Deferred: streaming aggregation without retaining entries,
-//   accepted consciously until files outgrow memory.
+// ملكية: vector<LogEntry> يملك مدخلات بقيمة؛ وقيم تقرير
+//   مشتقة؛ لا مؤشر ذكي لازم (لا تعدد أشكال/حياة ممتدة).
+// حاويات: unordered_map لعدّ (بحث نقطة كثيف)،
+//   vector of pairs sorted for the report (كسر تعادل حاسم key).
+// أخطاء: expected لكل سطر تالف (قرار محلي) وخروج واضح لـ
+//   ملف بدء مفقود (قرار بدء) بلا ابتلاع صامت.
+// أداء: 100000 سطر مولّد وعدّ مقاس بـms،
+//   خطي تقريبًا عند مضاعفة مدخل (سجّل أرقامك هنا).
+// تغير مراجعة: تعادلات تقرير تبعت ترتيب تجزئة أصلًا؛
+//   added key كسر تعادل so output is stable and testable.
+// مؤجل: تجميع متدفق دون احتفاظ مدخلات،
+//   مقبول بوعي حتى تتجاوز ملفات ذاكرة.
 #include <iostream>
 int main() {
   std::cout << "report written; checklist reviewed; decisions owned\\n";
@@ -1847,8 +1847,8 @@ int main() {
     ],
     playgroundMode: "readonly",
     code: `// cpp-unit-2-project-demo.js
-// Mini log analyzer: expected-style parse, hashed counting, filtering,
-// decisive-tie report. Run: node cpp-unit-2-project-demo.js
+// محلل سجل مصغر: تحليل أسلوب expected وعدّ مجزأ وتصفية،
+// وتقرير تعادل حاسم. شغّل: node cpp-unit-2-project-demo.js
 const lines = [
   "2026-12-27T01:00:00 INFO api started ok",
   "2026-12-27T01:01:00 ERROR api timeout",
@@ -1877,8 +1877,8 @@ function countBy(extract) {
   for (const e of entries)
     counts.set(extract(e), (counts.get(extract(e)) || 0) + 1);
   return Array.from(counts.entries()).sort(function (a, b) {
-    if (a[1] !== b[1]) return b[1] - a[1]; // count descending, strict
-    return a[0] < b[0] ? -1 : 1;           // decisive tie-break
+    if (a[1] !== b[1]) return b[1] - a[1]; // عدد تنازلي صارم
+    return a[0] < b[0] ? -1 : 1;           // كسر تعادل حاسم
   });
 }
 const show = pairs => pairs.map(p => p[0] + ":" + p[1]).join(" ");

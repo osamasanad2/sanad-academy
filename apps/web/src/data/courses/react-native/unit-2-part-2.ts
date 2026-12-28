@@ -70,15 +70,15 @@ export const reactNativeUnit2Part2Lessons: CourseLesson[] = [
           snippet: `import { requireOptionalNativeModule } from "expo-modules-core";
 
 type BatteryModule = {
-  getLevelAsync: () => Promise<number>; // 0..1, or -1 when unknown
+  getLevelAsync: () => Promise<number>; // 0..1، أو -1 عند المجهول
   isChargingAsync: () => Promise<boolean>;
 };
 
-// Optional: null in Expo Go or unsupported environments.
+// اختياري: null في Expo Go أو بيئات غير مدعومة.
 const NativeBattery = requireOptionalNativeModule<BatteryModule>("SanadBattery");
 
 export async function batteryLevel(): Promise<number | null> {
-  if (!NativeBattery) return null; // honest fallback, UI hides the badge
+  if (!NativeBattery) return null; // بديل صادق، الواجهة تخفي الشارة
   const level = await NativeBattery.getLevelAsync();
   return level >= 0 ? level : null;
 }`,
@@ -199,22 +199,22 @@ export async function batteryLevel(): Promise<number | null> {
         },
         code: {
           language: "ts",
-          snippet: `// SanadBatteryModule.swift (simplified sketch of the native side)
+          snippet: `// SanadBatteryModule.swift (رسم مبسط للجانب الأصلي)
 // import ExpoModulesCore
 // public class SanadBatteryModule: Module {
 //   public func definition() -> ModuleDefinition {
 //     Name("SanadBattery")
 //     AsyncFunction("getLevelAsync") { () -> Double in
 //       UIDevice.current.isBatteryMonitoringEnabled = true
-//       return Double(UIDevice.current.batteryLevel) // -1 when unknown
+//       return Double(UIDevice.current.batteryLevel) // -1 عند المجهول
 //     }
 //     AsyncFunction("isChargingAsync") { () -> Bool in
 //       UIDevice.current.batteryState == .charging
 //     }
 //   }
 // }
-// Kotlin twin implements the same contract with Android BatteryManager.
-// TypeScript side stays identical; platform difference stays native.`,
+// توأم Kotlin ينفذ نفس العقد بـAndroid BatteryManager.
+// جانب TypeScript يبقى متطابقًا؛ فرق منصة يبقى أصليًا.`,
           explanation: {
             ar: "تعريف معلن بدوال غير متزامنة وعقد واحد للمنصتين، والفرق الأصلي محصور خلف الواجهة لا متسرب للواجهة.",
             en: "Declared definition with async functions and one contract for both platforms; native difference confined behind the interface, not leaking to UI.",
@@ -252,8 +252,8 @@ export async function batteryLevel(): Promise<number | null> {
           language: "ts",
           snippet: `import { withAndroidManifest, withInfoPlist, type ConfigPlugin } from "@expo/config-plugins";
 
-// Adds a Bluetooth permission + iOS usage description at prebuild time.
-// Survives deleting and regenerating ios/ and android/ folders.
+// يضيف إذن Bluetooth + وصف استخدام iOS وقت prebuild.
+// ينجو من حذف وإعادة توليد مجلدي ios/ وandroid/.
 const withSanadBluetooth: ConfigPlugin = (config) => {
   config = withAndroidManifest(config, (cfg) => {
     const manifest = cfg.modResults.manifest;
@@ -489,13 +489,13 @@ export default withSanadCamera;`,
     ],
     playgroundMode: "readonly",
     code: `// react-native-native-modules-bridging-demo.js
-// Plain JS simulation: optional native module contract + fallback + events.
+// محاكاة JS عادية: عقد وحدة أصلية اختيارية + بديل + أحداث.
 
 function requireOptionalNativeModule(name, registry) {
   return registry[name] ?? null;
 }
 
-// Simulated native side (Swift/Kotlin twin behind one contract).
+// جانب أصلي محاكى (توأم Swift/Kotlin خلف عقد واحد).
 const registry = {
   SanadBattery: {
     async getLevelAsync() { return 0.82; },
@@ -515,7 +515,7 @@ async function batteryBadge(reg) {
 console.log("development build:", await batteryBadge(registry));
 console.log("expo go (no module):", await batteryBadge({}));
 
-// Event subscription with explicit unsubscribe (no leaked listeners).
+// اشتراك حدث بإلغاء صريح (بلا مستمعين مسربين).
 const listeners = new Set();
 const subscribe = (fn) => { listeners.add(fn); return () => listeners.delete(fn); };
 const off = subscribe((v) => console.log("battery event:", v));
@@ -901,7 +901,7 @@ it("calls onSignedIn after successful login", async () => {
         },
         code: {
           language: "ts",
-          snippet: `# maestro/login.yaml - critical flow only, isolated test account
+          snippet: `# maestro/login.yaml - تدفق حرج فقط، حساب اختبار معزول
 # appId: com.sanad.academy
 # ---
 # - launchApp:
@@ -914,8 +914,8 @@ it("calls onSignedIn after successful login", async () => {
 # - assertVisible: "Welcome"
 # - assertVisible: "My lessons"
 #
-# CI order: type-check + lint + unit/component per merge request (minutes),
-# E2E critical flows on main/nightly on real devices with screenshots on failure.`,
+# ترتيب CI: فحص نوع + lint + وحدة/مكوّن لكل طلب دمج (دقائق)،
+# تدفقات E2E حرجة على main/ليلي على أجهزة حقيقية بلقطات عند الفشل.`,
           explanation: {
             ar: "تدفق حاسم واحد ببيانات معزولة وتحقق مرئي، وبوابات مرتبة بالسرعة فلا ينتظر كل دمج أجهزة بطيئة.",
             en: "One decisive flow with isolated data and visible assertion, gates ordered by speed so no merge waits on slow devices.",
@@ -1051,12 +1051,12 @@ it("empty state is designed, not blank", async () => {
         },
         solution: {
           language: "ts",
-          code: `// Amount + tax + discount math -> Jest unit (edge: zero, rounding, currency)
-// Confirmation screen states -> RNTL with payment boundary mock
-//   (success, card declined, network error with retry)
-// Full purchase on device -> ONE Maestro/Detox E2E, test account, sandbox PSP
-// Card decline details -> RNTL mock contract (decline codes), not real cards
-// CI: unit+RNTL per merge request; purchase E2E nightly on real device.
+          code: `// حساب مبلغ + ضريبة + خصم -> وحدة Jest (حافة: صفر، تقريب، عملة)
+// حالات شاشة تأكيد -> RNTL بوهم حد دفع
+//   (نجاح، بطاقة مرفوضة، خطأ شبكة بإعادة)
+// شراء كامل على جهاز -> E2E واحد Maestro/Detox، حساب اختبار، PSP رمل
+// تفاصيل رفض بطاقة -> عقد وهم RNTL (أكواد رفض)، لا بطاقات حقيقية
+// CI: وحدة+RNTL لكل طلب دمج؛ شراء E2E ليلي على جهاز حقيقي.
 describe("amount", () => {
   it("rounds tax to whole cents", () => {
     expect(Math.round(999 * 1.14)).toBe(1139);
@@ -1122,7 +1122,7 @@ describe("amount", () => {
     ],
     playgroundMode: "readonly",
     code: `// react-native-testing-jest-rntl-demo.js
-// Plain JS simulation: behavior assertions on a cart + async screen state.
+// محاكاة JS عادية: تأكيدات سلوك على سلة + حالة شاشة async.
 
 function assertEqual(actual, expected, label) {
   const ok = Object.is(actual, expected);
@@ -1134,7 +1134,7 @@ const cartTotal = (items) => items.reduce((s, i) => s + i.priceCents, 0);
 assertEqual(cartTotal([]), 0, "empty cart totals zero");
 assertEqual(cartTotal([{ priceCents: 100 }, { priceCents: 250 }]), 350, "total sums items");
 
-// Simulated screen state machine: behavior, not internals.
+// آلة حالة شاشة محاكاة: سلوك، لا داخليات.
 function screenState({ data, isPending, isError }) {
   if (data?.length) return "content";
   if (isPending) return "loading";
@@ -1146,7 +1146,7 @@ assertEqual(screenState({ data: ["x"], isError: true }), "content", "data wins o
 assertEqual(screenState({ isError: true }), "error-with-retry", "error offers retry");
 assertEqual(screenState({ data: [] }), "empty-designed", "empty is designed");
 
-// Async behavior awaited by condition, not fixed sleep.
+// سلوك async منتظَر بشرط، لا نوم ثابت.
 let visible = null;
 setTimeout(() => (visible = "Welcome"), 20);
 await new Promise((resolve) => {
@@ -1259,7 +1259,7 @@ console.log("lesson: behavior assertions, edge cases, condition waiting.");`,
     summaryAr:
       "تطبيق جوال ينهار عند أول نفق أو مصعد لم يفهم بيئته؛ الاتصال متقطع بطبيعته، والعمل دون اتصال معمارية لا ميزة تضاف أخيرًا. يبني هذا الدرس الختامي للوحدة الثانية نظامًا كاملًا: قراءة من ذاكرة محلية أولًا مع تحديث خلفي، وكتابة متفائلة تدخل قائمة صادرة (`Outbox`) دائمة بمفاتيح عدم تكرار، ومحرك مزامنة يعيد المحاولة بتراجع ويحترم عودة الاتصال وحالة البطارية، واستراتيجيات تعارض صادقة بحسب طبيعة البيانات لا حل سحري واحد، وكشف اتصال لا يثق بمؤشر شبكة كاذب. ثم يجمع مشروع الوحدة كل دروسها: تطبيق بيانات بمصادقة آمنة وذاكرة استعلامات وتخزين محلي ومزامنة دون اتصال، بمعايير قبول قابلة للاختبار على جهاز حقيقي بوضع الطيران. الناتج تطبيق يعمل في النفق كما يعمل على الشبكة، ويصارح المستخدم بما زامَن وما ينتظر. وكل قرار فيها مختبر بانقطاع حقيقي وقتل تطبيق وإعادة اتصال على جهاز مستخدم لا بافتراض شبكة مثالية دائمة.",
     summaryEn:
-      "A mobile app collapsing at the first tunnel or elevator has not understood its environment; connectivity is intermittent by nature, and offline-first is architecture, not a feature added last. This Unit 2 closing lesson builds a complete system: local-first reading with background refresh, optimistic writing entering a durable outbox queue with idempotency keys, a sync engine retrying with backoff and respecting connectivity return and battery state, honest conflict strategies by data nature rather than one magic solution, and connectivity detection not trusting a lying network indicator. Then the unit project gathers every lesson: a data app with secure auth, query cache, local storage and offline sync, with acceptance criteria testable on a real device in airplane mode. The result works in a tunnel as on network, honestly telling the user what synced and what waits.",
+      "A mobile app collapsing at the first tunnel or elevator has not understood its environment; connectivity is intermittent by nature, and offline-first is architecture, not a feature added last. This Unit 2 closing lesson builds a complete system: local-first reading with background refresh, optimistic writing entering a durable outbox queue with idempotency keys, a sync engine retrying with backoff and respecting connectivity return and battery state, honest conflict strategies by data nature rather than one magic solution, and connectivity detection not trusting a lying network indicator. Then the unit project gathers every lesson: a data app with secure auth, query cache, local storage and offline sync, with acceptance criteria testable on a real device in وضع طيران. The result works in a tunnel as on network, honestly telling the user what synced and what waits.",
     duration: "120 دقيقة",
     source: "https://docs.expo.dev/versions/latest/sdk/netinfo/",
     prerequisitesAr: [
@@ -1400,13 +1400,13 @@ export async function syncOnce(
       console.log("isolated final failure, queue continues", op.id);
     } else {
       console.log("transient failure, stop cycle, retry after", backoffMs(op.attempts));
-      break; // network likely down: do not burn battery on the rest
+      break; // شبكة غالبًا متعطلة: لا تحرق بطارية على الباقي
     }
   }
 }
 
-// NetInfo 'connected' triggers syncOnce; request failure itself is the truth.
-// Hotel portals and no-internet networks make the indicator lie.`,
+// NetInfo 'connected' يطلق syncOnce؛ فشل طلب نفسه الحقيقة.
+// بوابات فنادق وشبكات بلا إنترنت تجعل المؤشر يكذب.`,
           explanation: {
             ar: "تراجع أسي باهتزاز للعابر، وعزل للفشل النهائي، وإيقاف دورة عند انقطاع بدل حرق بطارية.",
             en: "Exponential backoff with jitter for transient, isolation for final failure, cycle stop on disconnect instead of burning battery.",
@@ -1519,25 +1519,25 @@ export async function syncOnce(
           ],
           en: [
             "The unit project is a complete lesson-notes app gathering the six lessons: login with rotating refresh token in secure storage and single-flight refresh, lesson list from query cache with hierarchical keys and honest UI states, notes in SQLite with schema and migration, offline writing with outbox and idempotency keys, optional biometric unlock, and logic, screen and decisive-flow tests. No extra features; depth is layers meeting without contradiction: small client state, server data in query cache, secure secrets, durable local records. This meeting is the real skill the unit tests.",
-            "Acceptance criteria are testable, not slogans: in airplane mode create a note, kill the app, reopen and find it pending; disable airplane mode and it syncs once without duplication; edit it on two devices and a declared conflict strategy appears; log out and your data never shows to another account; expire the access token during parallel requests and exactly one refresh happens. Test on a real device, not simulator only, and show last sync and pending count in UI. Whoever passes these criteria owns real mobile data architecture, not a demo.",
+            "Acceptance criteria are testable, not slogans: in وضع طيران create a note, kill the app, reopen and find it pending; disable وضع طيران and it syncs once without duplication; edit it on two devices and a declared conflict strategy appears; log out and your data never shows to another account; expire the access token during parallel requests and exactly one refresh happens. Test on a real device, not simulator only, and show last sync and pending count in UI. Whoever passes these criteria owns real mobile data architecture, not a demo.",
           ],
         },
         code: {
           language: "tsx",
-          snippet: `// Unit 2 project architecture in one view:
-// - Auth: rotating refresh in SecureStore, single-flight refresh on 401 wave
-// - Server data: TanStack Query, hierarchical keys, honest 4 UI states
-// - Client state: small Zustand preferences only (theme, locale)
-// - Local records: SQLite notes with versioned schema + migrations
-// - Offline writes: durable outbox + idempotency keys + backoff sync engine
-// - Biometrics: optional local unlock of existing session
-// - Tests: Jest logic, RNTL screens, one Maestro login+sync E2E
+          snippet: `// معمارية مشروع وحدة 2 في عرض واحد:
+// - مصادقة: تحديث دوّار في SecureStore، تحديث طيران واحد على موجة 401
+// - بيانات خادم: TanStack Query، مفاتيح هرمية، 4 حالات واجهة صادقة
+// - حالة عميل: تفضيلات Zustand صغيرة فقط (سمة، محلية)
+// - سجلات محلية: ملاحظات SQLite بمخطط مُصدَّر + ترحيلات
+// - كتابات دون اتصال: صندوق صادر دائم + مفاتيح عدم تكرار + محرك مزامنة تراجع
+// - بيومترية: فتح محلي اختياري لجلسة موجودة
+// - اختبارات: منطق Jest، شاشات RNTL، E2E دخول+مزامنة Maestro واحد
 //
-// Acceptance (real device, airplane mode):
-// 1. Create note offline -> kill app -> reopen -> note pending, visible.
-// 2. Reconnect -> syncs exactly once, no duplicate on server.
-// 3. Edit on two devices -> declared conflict strategy appears.
-// 4. Logout -> next account sees none of previous data.
+// قبول (جهاز حقيقي، وضع طيران):
+// 1. أنشئ ملاحظة دون اتصال -> اقتل تطبيقًا -> أعد فتح -> ملاحظة معلقة، ظاهرة.
+// 2. أعد اتصال -> يزامن مرة تمامًا، بلا تكرار على خادم.
+// 3. عدّل على جهازين -> استراتيجية تعارض معلنة تظهر.
+// 4. سجّل خروج -> حساب تالٍ لا يرى أي بيانات سابقة.
 // 5. Token expires under parallel requests -> exactly one refresh.export const projectAcceptance = [
   "offline-create-survives-kill",
   "reconnect-syncs-exactly-once",
@@ -1547,7 +1547,7 @@ export async function syncOnce(
 ] as const;`,
           explanation: {
             ar: "معمارية المشروع كلها في نظرة: كل طبقة في مكانها من دروس الوحدة، ومعايير قبول قابلة للاختبار بوضع الطيران.",
-            en: "The whole project architecture in one view: each layer in its place from unit lessons, acceptance criteria testable in airplane mode.",
+            en: "The whole project architecture in one view: each layer in its place from unit lessons, acceptance criteria testable in وضع طيران.",
           },
           expectedOutput: `All five acceptance checks pass on a real device; the app works in a tunnel.`,
         },
@@ -1638,9 +1638,9 @@ export async function drainOutbox(
   for (const op of ops) {
     const result = await send(op);
     if (result === "done") mark(op.id, "done");
-    else if (result === "final") mark(op.id, "failed-final"); // isolated, continue
+    else if (result === "final") mark(op.id, "failed-final"); // معزول، تابع
     else {
-      mark(op.id, "pending"); // network down: stop, backoff, retry later
+      mark(op.id, "pending"); // شبكة متعطلة: توقف، تراجع، أعد لاحقًا
       return { stopped: true, retryAfterMs: Math.min(1000 * 2 ** op.attempts, 60_000) };
     }
   }
@@ -1679,15 +1679,15 @@ export async function drainOutbox(
         },
         solution: {
           language: "ts",
-          code: `// Acceptance plan (real device):
-// 1. Airplane ON, create note "offline" -> visible with pending mark.
-// 2. Kill app, reopen (still airplane) -> note present, still pending.
-// 3. Airplane OFF -> within seconds pending mark clears, last-sync updates.
-// 4. Check server: exactly ONE note with that idempotency key.
-// 5. Edit same note on second device offline, reconnect both ->
-//    declared conflict strategy appears, no silent overwrite.
-// 6. Logout, login as other account -> previous notes nowhere visible.
-// 7. Expire access token, fire 5 parallel requests -> one refresh only.
+          code: `// خطة قبول (جهاز حقيقي):
+// 1. طيران ON، أنشئ ملاحظة "offline" -> ظاهرة بعلامة معلقة.
+// 2. اقتل تطبيقًا، أعد فتح (ما زال طيران) -> ملاحظة حاضرة، ما زالت معلقة.
+// 3. طيران OFF -> خلال ثوانٍ علامة معلقة تمسح، آخر مزامنة تُحدّث.
+// 4. افحص خادمًا: ملاحظة واحدة تمامًا بمفتاح عدم التكرار ذاك.
+// 5. عدّل نفس ملاحظة على جهاز ثانٍ دون اتصال، أعد اتصال كليهما ->
+//    استراتيجية تعارض معلنة تظهر، بلا كتابة صامتة.
+// 6. سجّل خروج، دخول كحساب آخر -> ملاحظات سابقة لا تظهر في أي مكان.
+// 7. أنهِ رمز وصول، أطلق 5 طلبات متوازية -> تحديث واحد فقط.
 export const acceptanceSteps = 7;`,
           explanation: {
             ar: "خطوات حتمية بنتائج مرئية وقابلة للقياس على خادم وجهاز، تغطي أخطر لحظات المزامنة والمصادقة.",
@@ -1749,7 +1749,7 @@ export const acceptanceSteps = 7;`,
     ],
     playgroundMode: "readonly",
     code: `// react-native-offline-sync-unit-2-project-demo.js
-// Plain JS simulation: durable outbox, idempotent resend, conflict, backoff.
+// محاكاة JS عادية: صندوق صادر دائم، إعادة إرسال عدم تكرار، تعارض، تراجع.
 
 const server = new Map(); // idempotencyKey -> record
 let online = false;
@@ -1789,11 +1789,11 @@ async function sync() {
 
 enqueue("n1", "selectors");
 enqueue("n2", "cursors");
-await sync(); // airplane mode
+await sync(); // وضع طيران
 console.log("app killed and reopened: outbox survived with", outbox.filter(o => o.state === "pending").length, "pending");
 online = true;
 await sync(); // reconnect
-await sync(); // nothing pending; and a forced resend would dedupe by key
+await sync(); // لا شيء معلق؛ وإعادة إرسال قسرية كانت ستزيل تكرارًا بالمفتاح
 console.log("server records:", server.size, "(exactly once per note)");
 console.log("lesson: durable outbox + idempotency + honest pending + backoff.");`,
     quiz: [

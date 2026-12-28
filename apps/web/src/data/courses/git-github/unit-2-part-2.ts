@@ -409,8 +409,8 @@ gh pr checks --watch`,
           language: "bash",
           code: `gh run list --workflow CI --limit 5
 gh run view RUN-ID --log | head -100
-# Identify slowest step, then enable setup-node cache
-# and move the slow suite to a nightly schedule.
+# حدد أبطأ خطوة، ثم فعّل ذاكرة setup-node
+# وانقل الحزمة البطيئة لجدول ليلي.
 git switch -c ci/speed-up
 git add .github/workflows/ci.yml
 git commit -m "ci: cache dependencies and schedule slow suite"
@@ -477,8 +477,8 @@ gh pr checks --watch`,
     ],
     playgroundMode: "readonly",
     code: `// git-github-actions-ci-demo.js
-// Simulates a CI job DAG: parallel jobs, needs dependencies,
-// cache hits, and a required-check gate for merging.
+// يحاكي رسم وظائف CI: وظائف متوازية، اعتماديات needs،
+// إصابات ذاكرة، وبوابة فحص مطلوب للدمج.
 
 const jobs = [
   { name: "lint", needs: [], seconds: 40 },
@@ -511,14 +511,14 @@ const total = schedule(jobs);
 const serial = jobs.reduce((s, j) => s + j.seconds, 0);
 console.log("Parallel DAG wall time: " + total + "s vs serial " + serial + "s");
 
-// Cache: key from lockfile hash; hit only when unchanged.
+// ذاكرة: مفتاح من تجزئة ملف القفل؛ إصابة فقط عند عدم التغير.
 function cacheResult(lockHash, storedHash) {
   return lockHash === storedHash ? "cache HIT, install skipped" : "cache MISS, install and store";
 }
 console.log(cacheResult("lock-abc", "lock-abc"));
 console.log(cacheResult("lock-def", "lock-abc"));
 
-// Required checks gate.
+// بوابة فحوص مطلوبة.
 const checks = { lint: "pass", build: "pass", test: "fail", security: "pass" };
 const required = ["lint", "build", "test"];
 const blocked = required.filter((name) => checks[name] !== "pass");
@@ -948,15 +948,15 @@ gh release view v1.4.0`,
         solution: {
           language: "bash",
           code: `mkdir -p .github/ISSUE_TEMPLATE
-# add bug.yml template with required reproduction fields
+# أضف قالب bug.yml بحقول إعادة إنتاج مطلوبة
 gh label create needs-triage --color FBCA04
 gh label create priority-high --color D93F0B
 gh issue create --title "bug: export button does nothing on empty list" --label bug --label needs-triage
 gh issue list --label needs-triage
 gh issue edit 1 --remove-label needs-triage --add-label priority-high
-# Create a Projects board in the web UI with
-# Backlog / In progress / In review / Done and
-# enable auto-add and status automation for issues and PRs.`,
+# أنشئ لوحة Projects في واجهة الويب بـ
+# Backlog / In progress / In review / Done و
+# فعّل الإضافة التلقائية وأتمتة الحالة للقضايا وPRs.`,
           explanation: {
             ar: "قالب يفرض معلومة قابلة للتنفيذ ووسوم محاور قليلة وفرز فعلي ولوحة مؤتمتة؛ التنظيم هنا نظام عمل حي لا زخرفة مستودع.",
             en: "A template enforcing actionable information, few label axes, actual triage and an automated board; organization here is a living work system, not repository decoration.",
@@ -1058,8 +1058,8 @@ gh release view v1.4.0`,
     ],
     playgroundMode: "readonly",
     code: `// git-issues-projects-releases-demo.js
-// Simulates semantic version bumping from change types and
-// generating a grouped changelog from merged requests.
+// يحاكي رفع إصدار دلالي من أنواع التغيير و
+// توليد سجل تغييرات مجمّع من طلبات مدمجة.
 
 function bump(version, changes) {
   const parts = version.split(".").map(Number);
@@ -1088,7 +1088,7 @@ for (const type of Object.keys(groups)) {
   for (const item of items) console.log("  - " + item.text + " (#" + item.issue + ")");
 }
 
-// Milestone completion.
+// إكمال مرحلة.
 const milestone = { name: "v1.4", total: 8, closed: 6 };
 console.log("Milestone " + milestone.name + ": " +
   Math.round((milestone.closed / milestone.total) * 100) + "% complete");
@@ -1568,7 +1568,7 @@ gh issue list --state open`,
 gh release list
 gh issue list --state all --limit 20
 cat > ACCEPTANCE.md << 'MD'
-# Acceptance evidence
+# دليل قبول
 - Gate founding: protection, templates, board links...
 - Small requests: merged PR links with descriptions...
 - Real review: blocking note link and fix reply...
@@ -1629,7 +1629,7 @@ gh pr create --fill`,
         term: "Evidence",
         definition: {
           ar: "دليل قبول: رابط أو سجل أو حالة يفحصها مقيّم خارجي فيتحقق من بند دون شرح شفهي من صاحبه.",
-          en: "Acceptance evidence: a link, log or state an external evaluator inspects to verify an item without its owner's oral explanation.",
+          en: "دليل قبول: a link, log or state an external evaluator inspects to verify an item without its owner's oral explanation.",
         },
       },
       {
@@ -1642,8 +1642,8 @@ gh pr create --fill`,
     ],
     playgroundMode: "readonly",
     code: `// git-unit-2-project-demo.js
-// Simulates the acceptance gate: every criterion needs evidence,
-// and one broken prohibition fails its item even if product works.
+// يحاكي بوابة القبول: كل معيار يحتاج دليلًا،
+// وحظر مكسور واحد يُفشل بنده حتى لو عمل المنتج.
 
 const criteria = [
   { item: "Gate founding", evidence: "protection+templates+board links", pass: true },
@@ -1662,7 +1662,7 @@ for (const c of criteria) {
 }
 console.log("Acceptance: " + (criteria.length - failed) + "/" + criteria.length + " items");
 
-// A working product with a broken prohibition still fails.
+// منتج يعمل بحظر مكسور ما زال يفشل.
 const productWorks = true;
 const directPushHappened = true;
 console.log("Product works: " + productWorks +

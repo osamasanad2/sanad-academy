@@ -61,7 +61,7 @@ export const cppUnit1Part2Lessons: CourseLesson[] = [
             "وتمرير السلاسل يخضع لقرارك المعهود: قراءة بمرجع ثابت، وتعديل عند المستدعي بمرجع، واحتفاظ بالقيمة ثم نقل. أما `std::string_view` في `C++17` فمنظر خفيف غير مالك على نص موجود، ممتاز لوسائط قراءة لا تحتاج ملكية، لكنه يموت بموت صاحبه فلا تخزّنه طويلًا دون ضمان عمر. وحدود `C` وحدها تستدعي `c_str()`، مؤشرًا مُعارًا صالحًا ما دامت السلسلة حية غير معدّلة. بهذه القواعد تختفي فئة كاملة من أخطاء الفيض والنسخ التي عذبت مبرمجي `C` عقودًا.",
           ],
           en: [
-            "Daily string operations are safe and direct: creation from text, concatenation with + producing a new string or += mutating in place, == and < comparison by lexicographic content, find search returning a position or std::string::npos when absent, substr(pos, len) slicing, and empty() checking. Note find returns an unsigned type and npos is a special maximum value, so comparing it with a signed number is a trap; always compare against npos itself. And size() length is bytes, not necessarily human characters: Arabic text in UTF-8 is usually two bytes per character, so never confuse storage length with displayed character count, an encoding lesson you will meet in every real system.",
+            "Daily string operations are safe and direct: creation from text, concatenation with + producing a سلسلة جديدة or += mutating in place, == and < comparison by lexicographic content, find search returning a position or std::string::npos when absent, substr(pos, len) slicing, and empty() checking. Note find returns an unsigned type and npos is a special maximum value, so comparing it with a signed number is a trap; always compare against npos itself. And size() length is bytes, not necessarily human characters: Arabic text in UTF-8 is usually two bytes per character, so never confuse storage length with displayed character count, an encoding lesson you will meet in every real system.",
             "Passing strings obeys your familiar decision: reading by const reference, mutating at the caller by reference, keeping by value then move. std::string_view in C++17 is a light non-owning view over existing text, excellent for read parameters needing no ownership, but it dies with its owner so never store it long without a lifetime guarantee. Only C boundaries call for c_str(), a borrowed pointer valid while the string lives unmutated. With these rules a whole class of overflow and copying bugs that tortured C programmers for decades disappears.",
           ],
         },
@@ -72,8 +72,8 @@ export const cppUnit1Part2Lessons: CourseLesson[] = [
 
 int main() {
     std::string course = "C++";
-    course += "20";                       // mutate in place
-    std::string title = course + " course";  // new string
+    course += "20";                       // عدّل في المكان
+    std::string title = course + " course";  // سلسلة جديدة
     std::cout << title << " size=" << title.size() << '\\n';
 
     if (title == "C++20 course") {
@@ -134,19 +134,19 @@ Rust absent, npos handled`,
 
 int main() {
     std::vector<int> values;
-    values.reserve(4);  // no reallocation while filling these
+    values.reserve(4);  // لا إعادة تخصيص أثناء ملء هذه
     for (int i = 1; i <= 4; ++i) values.push_back(i * 10);
     std::cout << "size=" << values.size()
               << " capacity=" << values.capacity() << '\\n';
     std::cout << "values[1]=" << values[1]
               << " values.at(2)=" << values.at(2) << '\\n';
     try {
-        std::cout << values.at(99) << '\\n';  // checked: throws
+        std::cout << values.at(99) << '\\n';  // مفحوص: يرمي
     } catch (const std::out_of_range& e) {
         std::cout << "at(99) safely rejected\\n";
     }
 
-    std::array<int, 3> fixed{7, 8, 9};  // compile-time size, no heap
+    std::array<int, 3> fixed{7, 8, 9};  // حجم وقت ترجمة بلا كومة
     std::cout << "array size=" << fixed.size()
               << " first=" << fixed.front() << '\\n';
 }`,
@@ -535,9 +535,9 @@ int main() {
     ],
     playgroundMode: "readonly",
     code: `// cpp-strings-vectors-arrays-demo.js
-// Simulates vector growth, checked access, and library algorithms.
+// يحاكي نمو vector ووصولًا مفحوصًا وخوارزميات مكتبة.
 
-// Vector size vs capacity: growth doubles capacity, moves elements.
+// حجم vector مقابل سعة: نمو يضاعف سعة وينقل عناصر.
 let size = 0;
 let capacity = 0;
 const elements = [];
@@ -554,21 +554,21 @@ function pushBack(value) {
 console.log("size:", size, "capacity:", capacity,
             "elements:", elements.join(" "));
 
-// Checked at() vs unchecked []: external index deserves a check.
+// at() مفحوص مقابل [] غير مفحوص: فهرس خارجي يستحق فحصًا.
 function at(index) {
   if (index < 0 || index >= size) return "throws out_of_range";
   return elements[index];
 }
 console.log("at(2) =", at(2), "| at(99) =", at(99), "| at(-1) =", at(-1));
 
-// Library algorithms over a range: sort, find, count_if.
+// خوارزميات مكتبة على نطاق: sort وfind وcount_if.
 const scores = [72, 95, 61, 88, 95, 40];
 const sorted = scores.slice().sort(function (a, b) { return b - a; });
 console.log("sorted desc:", sorted.join(" "));
 console.log("find 88 at index:", sorted.indexOf(88));
 console.log("count >= 90:", sorted.filter(function (s) { return s >= 90; }).length);
 
-// String find returns npos-like sentinel when absent.
+// بحث سلسلة يعيد حارسًا شبيه npos عند غياب.
 const title = "modern C++ containers course";
 const pos = title.indexOf("containers");
 console.log("find containers at:", pos, "| absent check:", title.indexOf("Rust") === -1);`,
@@ -762,7 +762,7 @@ private:
     long long balanceCents_;
 };
 
-void printAccount(const Account& account) {  // const ref: const methods only
+void printAccount(const Account& account) {  // مرجع const: مناهج const فقط
     std::cout << account.owner() << ": " << account.balanceCents()
               << " cents\\n";
 }
@@ -822,8 +822,8 @@ public:
         std::cout << "acquire: open " << path_ << '\\n';
     }
     ~FileGuard() { std::cout << "release: close " << path_ << '\\n'; }
-    FileGuard(const FileGuard&) = delete;             // one owner only
-    FileGuard& operator=(const FileGuard&) = delete;  // no copying owner
+    FileGuard(const FileGuard&) = delete;             // مالك واحد فقط
+    FileGuard& operator=(const FileGuard&) = delete;  // لا نسخ مالك
 
 private:
     std::string path_;
@@ -834,7 +834,7 @@ void riskyWork(bool fail) {
     std::cout << "working with the file\\n";
     if (fail) throw std::runtime_error("simulated failure");
     std::cout << "work finished normally\\n";
-}  // guard released here on BOTH paths
+}  // حارس يُحرر هنا بمسارين
 
 int main() {
     riskyWork(false);
@@ -986,8 +986,8 @@ public:
         return static_cast<double>(sum) / grades_.size();
     }
     void addGrade(int grade) { grades_.push_back(grade); }
-    // No destructor, no copy, no assignment written:
-    // Rule of Zero -- members manage themselves.
+    // لا مدمّر ولا نسخ ولا إسناد مكتوب:
+    // قاعدة صفر -- أعضاء يديرون أنفسهم.
 
 private:
     std::string name_;
@@ -996,8 +996,8 @@ private:
 
 int main() {
     Student sara{"Sara", {95, 88, 100}};
-    Student copy = sara;       // deep independent copy, generated
-    copy.addGrade(40);         // mutates only the copy
+    Student copy = sara;       // نسخة عميقة مستقلة مولّدة
+    copy.addGrade(40);         // يعدّل نسخة فقط
     std::cout << sara.name() << " avg=" << sara.average() << '\\n';
     std::cout << copy.name() << " avg=" << copy.average() << '\\n';
 }`,
@@ -1119,7 +1119,7 @@ private:
 
 int main() {
     Fraction a{1, 2};
-    Fraction b{1, -3};  // normalized to -1/3
+    Fraction b{1, -3};  // مطبّع إلى -1/3
     a.print();
     b.print();
     a.add(b).print();   // 1/6
@@ -1179,7 +1179,7 @@ int main() {
     {
         ScopeTimer inner{"inner"};
         std::cout << "inside both scopes\\n";
-    }  // inner ends here, before outer
+    }  // داخلي ينتهي هنا قبل خارجي
     try {
         ScopeTimer risky{"risky"};
         throw std::runtime_error("boom");
@@ -1247,9 +1247,9 @@ int main() {
     ],
     playgroundMode: "readonly",
     code: `// cpp-classes-raii-demo.js
-// Simulates RAII acquisition/release, invariants, and Rule of Zero.
+// يحاكي اكتساب/تحرير RAII وثوابت وقاعدة صفر.
 
-// RAII guard: constructor acquires, destructor (scope exit) releases.
+// حارس RAII: بانٍ يكتسب ومدمّر (خروج نطاق) يحرر.
 function makeGuard(name) {
   console.log("acquire:", name);
   return {
@@ -1263,13 +1263,13 @@ function riskyWork(fail) {
     if (fail) throw new Error("simulated failure");
     console.log("work finished normally");
   } finally {
-    guard.release(); // C++ destructor does this automatically
+    guard.release(); // مدمّر C++ يفعل هذا تلقائيًا
   }
 }
 riskyWork(false);
 try { riskyWork(true); } catch (e) { console.log("caught:", e.message); }
 
-// Encapsulated account: invariant balance never negative.
+// حساب مغلف: ثابت رصيد لا سالب أبدًا.
 function makeAccount(owner, openingCents) {
   if (openingCents < 0) throw new Error("negative opening balance");
   let balance = openingCents;
@@ -1292,7 +1292,7 @@ account.deposit(2500);
 console.log("withdraw 99999:", account.withdraw(99999));
 console.log(account.owner(), "balance:", account.balanceCents());
 
-// Rule of Zero: composing self-owning members copies deeply.
+// قاعدة صفر: تركيب أعضاء مالكة ذاتيًا ينسخ عميقًا.
 const student = { name: "Sara", grades: [95, 88, 100] };
 const copy = { name: student.name, grades: student.grades.slice() };
 copy.grades.push(40);
@@ -1437,7 +1437,7 @@ console.log("copy grades:    ", copy.grades.join(","), "(independent)");`,
     ],
     explanationEn: [
       "The unit project is a command-line gradebook—or a small inventory if you prefer products, quantities, and cent prices—with four operations: adding a student with grades, searching by name, sorting the report descending by average, and displaying a full report with student count, overall average, and excellent count. The structure is three clear layers: an encapsulated Student class with invariants and Rule of Zero composing a name and grades, an owning std::vector<Student> container in a gradebook object or in main with clearly signed function logic, and a command interface that reads, validates, and calls. No layer knows another's internal details, and every passing follows its documented decision: reading by const reference, mutation by reference, ownership by value then move. This small project with correct design outweighs professionally a huge program with ownership chaos.",
-      "The **measurable acceptance criteria** are written here and are the completion judge, not your impression: first, a CMake C++20 build with -Wall -Wextra -Wpedantic flags clean with zero warnings. Second, an ASan/UBSan run clean with zero reports across all test scenarios including hostile ones. Third, a specified functional scenario: adding three students with known grades, searching present and absent, and a descending sorted report with hand-computed averages matching output number by number. Fourth, hostile inputs politely rejected with no crash: a grade above a hundred or negative, an empty name, an unknown command, letters where a number belongs, and an overrunning index if any. Fifth, no new, no delete, no raw array, and no using namespace std; anywhere in the code, verified by a simple text search. A project not meeting all five is not complete however well it seems to work.",
+      "The **measurable acceptance criteria** are written here and are the completion judge, not your impression: first, a CMake C++20 build with -Wall -Wextra -Wpedantic flags clean with zero warnings. Second, an ASan/UBSan run clean with zero reports across all test scenarios including hostile ones. Third, a specified functional scenario: adding three students with known grades, searching present and absent, and a descending sorted report with hand-computed averages matching output number by number. Fourth, hostile inputs politely rejected with no crash: a grade above a hundred or negative, an empty name, an unknown command, letters where a number belongs, and an overrunning index if any. Fifth, no new, no delete, no raw array, and ولا using namespace std; في أي مكان in the code, verified by a simple text search. A project not meeting all five is not complete however well it seems to work.",
       "Design decisions you document before code: student invariants—a non-empty name and grades between zero and a hundred whose breaking the constructor and add method reject—container ownership of students as deep independent copies by Rule of Zero, all bounds access checked or proven, and every externally sourced index checked before use. Report algorithms from the library: sorting with a descending-average comparator, searching with find_if by name predicate, counting excellent with count_if, and largest average with max_element, so no manual bounds loop except where meaning requires it. The command interface is a loop reading a full text command line, clear branching, and every numeric read checked for success and range. Short documentation states these decisions and reasons, so a reviewer reads your contracts instead of guessing them from code.",
       "The project's expected bugs are the unit's lessons in disguise: copying a huge student container by value passing in a report, a student reference kept across adding new students invalidated by reallocation, an unchecked grade breaking an invariant, reading a number with letters collapsing the interface, and sorting with an inconsistent comparator as undefined behavior. Each has a detection tool you learned: warnings, sanitizers, bounds checking, and contract signatures. Work in layer order: class and its test first, then container and operations, then command interface, then full acceptance scenarios, never moving to a layer before the previous is clean in build and sanitizers. With this discipline the project turns from code assembly into complete miniature professional practice, your real gate to coming units on memory, templates, and concurrency.",
     ],
@@ -1918,22 +1918,22 @@ students=1 excellent=1`,
         },
         solution: {
           language: "cpp",
-          code: `// Acceptance record (fill with ACTUAL results, not claims):
+          code: `// سجل قبول (املأ بنتائج فعلية لا ادعاءات):
 // [ ] Build: cmake -S . -B build-dev -DSANITIZE=ON
-//     cmake --build build-dev  -> zero warnings (paste log tail)
-// [ ] Sanitizers: run all scenarios -> zero ASan/UBSan reports
+//     cmake --build build-dev  -> صفر تحذيرات (الصق ذيل سجل)
+// [ ] معقّمات: شغّل كل سيناريوهات -> صفر تقارير ASan/UBSan
 // [ ] Functional: Sara{95,88,100} avg 94.3333,
 //     Omar{72,80} avg 76, Lina{60,55,70} avg 61.6667
-//     Report order: Sara, Omar, Lina. Excellent count: 1.
-// [ ] Search: Sara found with avg; Nobody -> not found message
-// [ ] Hostile: grade 150 rejected, grade -5 rejected,
-//     empty name rejected, letters for count rejected,
-//     unknown command -> help, menu continues, no crash
-// [ ] Code search: no new, no delete, no raw array,
-//     no using namespace std; anywhere
-// Project structure: Student (invariants, Rule of Zero),
-// Gradebook (owning vector, algorithm operations),
-// main (validated command interface only).`,
+//     ترتيب تقرير: Sara وOmar وLina. عدد متفوقين: 1.
+// [ ] بحث: Sara موجودة بمتوسط؛ Nobody -> رسالة غير موجود
+// [ ] عدائي: درجة 150 مرفوضة ودرجة -5 مرفوضة،
+//     واسم فارغ مرفوض وحروف لعدد مرفوضة،
+//     وأمر مجهول -> مساعدة وقائمة تتابع بلا انهيار
+// [ ] بحث شيفرة: لا new ولا delete ولا مصفوفة خام،
+//     ولا using namespace std; في أي مكان
+// بنية مشروع: Student (ثوابت وقاعدة صفر)،
+// وGradebook (vector مالك وعمليات خوارزمية)،
+// وmain (واجهة أوامر متحقق منها فقط).`,
           explanation: {
             ar: "سجل قبول بسيناريوهات ونتائج متوقعة محددة يحوّل الإتمام من انطباع إلى أدلة قابلة إعادة الإنتاج؛ املأه بنتائج فعلية من تشغيلك أنت.",
             en: "An acceptance record with specified scenarios and expected results turns completion from impression into reproducible evidence; fill it with actual results from your own runs.",
@@ -1971,21 +1971,21 @@ students=1 excellent=1`,
 #include <string>
 #include <vector>
 
-// Extension: safe delete-by-name on the owning gradebook.
+// امتداد: حذف آمن بالاسم على دفتر مالك.
 bool Gradebook::removeByName(const std::string& name) {
     auto it = std::find_if(
         students_.begin(), students_.end(),
         [&name](const Student& s) { return s.name() == name; });
-    if (it == students_.end()) return false;  // absent: clear result
-    students_.erase(it);  // removes exactly one; later refs invalid
+    if (it == students_.end()) return false;  // غائب: نتيجة واضحة
+    students_.erase(it);  // يزيل واحدًا بالضبط؛ ومراجع لاحقة غير صالحة
     return true;
 }
-// New acceptance scenario:
-// add Sara, Omar -> report shows both
-// delete Omar -> true; report shows Sara only
-// delete Omar again -> false with not-found message, no crash
-// delete with empty name -> rejected, menu continues
-// Re-run: zero-warning build + clean ASan/UBSan hostile suite.`,
+// سيناريو قبول جديد:
+// أضف Sara وOmar -> تقرير يعرض كليهما
+// احذف Omar -> true؛ وتقرير يعرض Sara فقط
+// احذف Omar مجددًا -> false برسالة غير موجود بلا انهيار
+// حذف باسم فارغ -> مرفوض وقائمة تتابع
+// أعد تشغيل: بناء صفر تحذيرات ومجموعة عدائية ASan/UBSan نظيفة.`,
           explanation: {
             ar: "حذف ببحث ومكرر واحد ونتيجة منطقية واضحة للغائب، وسيناريو قبول جديد يثبت قبل وبعد؛ توسعة بعقود لا بكسر معايير سابقة.",
             en: "Deletion by search and one iterator with a clear boolean result for absent, and a new acceptance scenario proving before and after; extension by contracts, not by breaking prior criteria.",
@@ -2046,9 +2046,9 @@ bool Gradebook::removeByName(const std::string& name) {
     ],
     playgroundMode: "readonly",
     code: `// cpp-unit-1-project-demo.js
-// Simulates the gradebook project: invariants, report, acceptance.
+// يحاكي مشروع دفتر: ثوابت وتقرير وقبول.
 
-// Student with invariants: non-empty name, grades 0..100.
+// طالب بثوابت: اسم غير فارغ ودرجات 0..100.
 function makeStudent(name, grades) {
   if (!name) throw new Error("student name cannot be empty");
   for (const g of grades) {
@@ -2066,7 +2066,7 @@ function makeStudent(name, grades) {
   };
 }
 
-// Owning gradebook: add, search, sorted report, excellent count.
+// دفتر مالك: إضافة وبحث وتقرير مرتب وعدد متفوقين.
 const book = [];
 function addStudent(student) { book.push(student); }
 function findByName(name) {
@@ -2090,7 +2090,7 @@ console.log("students=" + book.length, "excellent=" + excellent);
 console.log("search Sara:", findByName("Sara") ? "found" : "absent");
 console.log("search Nobody:", findByName("Nobody") ? "found" : "absent");
 
-// Hostile inputs rejected politely, no crash.
+// مدخلات عدائية مرفوضة بأدب بلا انهيار.
 for (const bad of [["", [50]], ["Eve", [150]], ["Eve", [-5]]]) {
   try {
     makeStudent(bad[0], bad[1]);

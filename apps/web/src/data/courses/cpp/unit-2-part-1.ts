@@ -72,7 +72,7 @@ export const cppUnit2Part1Lessons: CourseLesson[] = [
 #include <utility>
 #include <vector>
 struct Shape {
-  virtual ~Shape() = default;              // required for base ownership
+  virtual ~Shape() = default;              // مطلوب لملكية قاعدة
   virtual double area() const = 0;
 };
 struct Circle : Shape {
@@ -80,10 +80,10 @@ struct Circle : Shape {
   explicit Circle(double radius) : r(radius) {}
   double area() const override { return 3.14159 * r * r; }
 };
-std::unique_ptr<Shape> makeShape() {       // factory hands over ownership
+std::unique_ptr<Shape> makeShape() {       // مصنع يسلّم ملكية
   return std::make_unique<Circle>(2.0);
 }
-void observe(const Shape& s) {             // observes only, never owns
+void observe(const Shape& s) {             // يراقب فقط ولا يملك أبدًا
   std::cout << "area=" << s.area() << '\\n';
 }
 int main() {
@@ -91,10 +91,10 @@ int main() {
   shapes.push_back(makeShape());
   shapes.push_back(std::make_unique<Circle>(1.0));
   for (const auto& s : shapes) observe(*s);
-  auto mine = std::move(shapes[0]);        // ownership moves out
+  auto mine = std::move(shapes[0]);        // ملكية تنتقل خارجًا
   std::cout << std::boolalpha << "slot empty: " << (shapes[0] == nullptr)
             << ", mine area=" << mine->area() << '\\n';
-}  // mine and shapes release everything here, deterministically`,
+}  // mine وshapes يحرران كل شيء هنا حتميًا`,
           explanation: {
             ar: "مصنع يعيد ملكية، وحاوية تملك عناصر متعددة الأشكال، ودالة تراقب بمرجع، ونقل صريح يفرغ المصدر؛ لا `new` ولا `delete` في أي مكان.",
             en: "A factory returns ownership, a container owns polymorphic elements, a function observes by reference, and an explicit move empties the source; no new or delete anywhere.",
@@ -137,8 +137,8 @@ int main() {
 #include <vector>
 struct Node {
   std::string name;
-  std::vector<std::shared_ptr<Node>> children;  // owns downward
-  std::weak_ptr<Node> parent;                   // observes upward: no cycle
+  std::vector<std::shared_ptr<Node>> children;  // يملك نزولًا
+  std::weak_ptr<Node> parent;                   // يراقب صعودًا: لا دورة
   explicit Node(std::string n) : name(std::move(n)) {}
   ~Node() { std::cout << "destroyed " << name << '\\n'; }
 };
@@ -147,12 +147,12 @@ int main() {
   auto child = std::make_shared<Node>("child");
   child->parent = root;
   root->children.push_back(child);
-  std::cout << "root owners: " << root.use_count() << '\\n';  // 1: weak adds none
+  std::cout << "root owners: " << root.use_count() << '\\n';  // 1: ضعيف لا يضيف شيئًا
   if (auto p = child->parent.lock()) {
     std::cout << "child sees parent " << p->name << '\\n';
   }
   child.reset();
-  root.reset();  // count reaches zero: both destroyed, nothing leaks
+  root.reset();  // عدد يصل صفرًا: كلاهما يُدمّر ولا شيء يتسرب
   std::cout << "done\\n";
 }`,
           explanation: {
@@ -278,19 +278,19 @@ int main() {
 #include <string>
 #include <utility>
 #include <vector>
-// Rule of Zero: members manage themselves, compiler generates the rest.
+// قاعدة صفر: أعضاء يديرون أنفسهم ومترجم يولّد الباقي.
 struct Session {
   std::string user;
   std::vector<std::unique_ptr<std::string>> notes;
-  // No destructor, no copy/move written by hand.
-  // Copying is auto-deleted (unique_ptr member); moving works.
+  // لا مدمّر ولا نسخ/نقل مكتوب يدويًا.
+  // نسخ محذوف تلقائيًا (عضو unique_ptr)؛ ونقل يعمل.
 };
-// Rule of Five wrapper: the one place a raw resource is managed.
+// مغلّف قاعدة خمسة: مكان وحيد يُدار فيه مورد خام.
 class Buffer {
  public:
   explicit Buffer(std::size_t n) : data_(new char[n]), size_(n) {}
   ~Buffer() { delete[] data_; }
-  Buffer(const Buffer&) = delete;             // no copying a raw owner
+  Buffer(const Buffer&) = delete;             // لا نسخ مالك خام
   Buffer& operator=(const Buffer&) = delete;
   Buffer(Buffer&& other) noexcept
       : data_(std::exchange(other.data_, nullptr)),
@@ -345,7 +345,7 @@ int main() {
         },
         body: {
           ar: "حين لا تعرف من يملك فتجعل الجميع مالكين، تحصل على عمر غير قابل للتنبؤ ودورات محتملة وكلفة عدّ في كل مكان. صمّم المالك الواحد أولًا، وشارك فقط عند تسمية مالكين حقيقيين.",
-          en: "When unsure who owns and making everyone an owner, you get unpredictable lifetimes, possible cycles, and counting cost everywhere. Design the single owner first; share only when naming genuine co-owners.",
+          en: "When unsure who owns and making everyone an owner, you get unpredictable lifetimes, possible cycles, and counting cost everywhere. Design the single owner first; share only when naming مالك مشارك حقيقيs.",
         },
       },
       {
@@ -414,9 +414,9 @@ int main() {
   tasks.push_back(std::make_unique<Task>("write"));
   tasks.push_back(std::make_unique<Task>("test"));
   for (const auto& t : tasks) show(*t);
-  tasks.erase(tasks.begin());  // releases "write" immediately
+  tasks.erase(tasks.begin());  // يحرر "write" فورًا
   std::cout << "remaining " << tasks.size() << '\\n';
-}  // releases "test" here`,
+}  // يحرر "test" هنا`,
           explanation: {
             ar: "الملكية في نوع الحاوية نفسه؛ العرض مراقبة بمرجع، والحذف ونهاية النطاق يحرّران حتميًا مرة واحدة لكل مهمة.",
             en: "Ownership lives in the container type itself; display observes by reference, and erase plus scope exit release deterministically, once per task.",
@@ -456,12 +456,12 @@ int main() {
 #include <vector>
 struct Author {
   std::string name;
-  std::vector<std::shared_ptr<struct Book>> books;  // author owns books
+  std::vector<std::shared_ptr<struct Book>> books;  // مؤلف يملك كتبًا
   ~Author() { std::cout << "author gone\\n"; }
 };
 struct Book {
   std::string title;
-  std::weak_ptr<Author> author;  // observes: breaks the cycle
+  std::weak_ptr<Author> author;  // يراقب: يكسر دورة
   ~Book() { std::cout << "book gone\\n"; }
 };
 int main() {
@@ -474,12 +474,12 @@ int main() {
   if (auto a = book->author.lock())
     std::cout << book->title << " by " << a->name << '\\n';
   book.reset();
-  author.reset();  // counts reach zero: both destructors print
+  author.reset();  // أعداد تصل صفرًا: مدمّران يطبعان
   std::cout << "no leak\\n";
 }`,
           explanation: {
             ar: "المؤلف يملك كتبه والكتاب يراقب مؤلفه؛ لا دورة عدّ، فعند موت آخر مالك خارجي تُدمَّر الكائنات كلها. لو كان الاتجاهان `shared_ptr` لبقي العدّان واحدًا للأبد.",
-            en: "The author owns books and the book observes its author; no counting cycle, so when the last external owner dies everything is destroyed. With shared_ptr both ways both counts would stay at one forever.",
+            en: "The مؤلف يملك كتبًا and the book observes its author; no counting cycle, so when the last external owner dies everything is destroyed. With shared_ptr both ways both counts would stay at one forever.",
           },
         },
       },
@@ -537,7 +537,7 @@ int main() {
     ],
     playgroundMode: "readonly",
     code: `// cpp-ownership-smart-pointers-demo.js
-// Simulates unique_ptr transfer, shared_ptr counting, weak_ptr cycles.
+// يحاكي نقل unique_ptr وعدّ shared_ptr ودورات weak_ptr.
 // Run: node cpp-ownership-smart-pointers-demo.js
 function makeUnique(name) {
   return { target: { name: name, alive: true },
@@ -545,7 +545,7 @@ function makeUnique(name) {
 }
 function moveUnique(src) {
   const dst = makeUnique(null); dst.target = src.target; src.target = null;
-  return dst; // moved-from source is empty, like nullptr
+  return dst; // مصدر منقول منه فارغ كـnullptr
 }
 let a = makeUnique("session");
 let b = moveUnique(a);
@@ -566,10 +566,10 @@ function makeShared(name) {
 }
 const root = makeShared("root");
 const child = makeShared("child");
-const parentWeak = root.weak(); // observes upward: no cycle, no count
+const parentWeak = root.weak(); // يراقب صعودًا: لا دورة, no count
 console.log("root count (weak adds none):", root.block.count);
 console.log("child locks parent:", parentWeak.lock());
-const cacheCopy = child.copy(); // genuine co-owner
+const cacheCopy = child.copy(); // مالك مشارك حقيقي
 child.reset();
 console.log("child alive while cache holds it:", cacheCopy.block.alive);
 cacheCopy.reset(); root.reset();
@@ -716,7 +716,7 @@ console.log("ownership down, observation up, no leak");`,
       "Start with the classification governing everything: an **lvalue** is an expression with stable identity, a name whose address you can take and which lives beyond the current expression, like variable name, v[0], or *ptr. An **rvalue** is a transient temporary dying at the end of the full expression, like the result of makeName(), a + b, or the literal 42. The difference is not type but value category, a declaration about the future: the lvalue will be used later so it must not be emptied, the rvalue is about to die so its resources are legitimate spoils. Hence initializing string b = a; with named a copies all data, while string b = makeName(); moves: the internal data pointer transfers from temporary to b at constant cost however long the string. Moving is thus no magic optimization but systematic exploitation of the information 'this object will not be needed again'.",
       "std::move(x) is the library's most misleading name: **it moves nothing at all**, but casts x to an rvalue reference (T&&), announcing to the compiler 'treat this lvalue as a temporary; I permit stealing its resources'. The actual transfer is performed by the type's move constructor or move assignment if one exists, otherwise an ordinary copy silently happens. After a move the source remains valid but unspecified: it may be destroyed and assigned a new value, but its content must not be assumed. For library types like string, vector and unique_ptr the moved-from source is usually empty in practice, but the guaranteed contract is validity, not emptiness, except where the type documents it as unique_ptr does. The practical rule: after std::move(x), use x only to reassign it or let it die; any read of it smells of a bug in review.",
       "Writing move operations for a class managing a raw resource follows a fixed recipe: the move constructor steals pointer and size from the source and nulls the source; move assignment releases your current resource first, then steals and nulls, with a self-assignment check. Mark them noexcept whenever possible, because containers like vector growth choose moving only if it cannot throw, otherwise they copy to preserve the strong safety guarantee; a move constructor without noexcept can mean silent copying at every container growth. But remember the Rule of Zero: most classes need no hand-written moves because members string, vector and unique_ptr move themselves and the compiler generates your class's moves from them. You write moves manually only inside the raw-resource wrapper itself. Mind the generation traps: declaring a destructor or copy operation suppresses automatic move generation, turning every intended move into a copy, and declaring a move operation auto-deletes copying, usually what a sole owner wants.",
-      "Above moving sits a prettier layer: copy elision. When a function returns a temporary or you initialize an object from a same-type temporary, the compiler builds the object directly in its final place with no copy and no move at all, and since C++17 this is language-guaranteed for temporaries, not an optional optimization. Returning a named local (return result;) allows NRVO, usually building it directly in the caller's memory. Hence **return std::move(result); is a common harmful mistake**: it casts the local to rvalue, preventing NRVO and forcing an actual move pricier than nothing. Return values plainly and trust the compiler. Finally, perfect forwarding in preview: a template taking T&& with deduced type is a forwarding reference capturing both lvalues and rvalues, and std::forward<T> passes it onward in its original category to another constructor—the mechanism by which make_unique and emplace_back forward your arguments without extra copies; its depth comes in the templates lesson.",
+      "Above moving sits a prettier layer: copy elision. When a function returns a temporary or you initialize an object from a same-type temporary, the compiler builds the object directly in its final place with no copy and no move at all, and since C++17 this is language-guaranteed for temporaries, not an optional optimization. Returning a محلي مسمى (return result;) allows NRVO, usually building it directly in the caller's memory. Hence **return std::move(result); is a common harmful mistake**: it casts the local to rvalue, preventing NRVO and forcing an actual move pricier than nothing. Return values plainly and trust the compiler. Finally, perfect forwarding in preview: a template taking T&& with deduced type is a forwarding reference capturing both lvalues and rvalues, and std::forward<T> passes it onward in its original category to another constructor—the mechanism by which make_unique and emplace_back forward your arguments without extra copies; its depth comes in the templates lesson.",
     ],
     sections: [
       {
@@ -750,13 +750,13 @@ struct Tracer {
 };
 int main() {
   Tracer a("a");
-  Tracer b = a;                 // lvalue -> copy
-  Tracer c = std::move(a);      // cast to rvalue -> move, a now unspecified
+  Tracer b = a;                 // قيمة يسارية -> نسخ
+  Tracer c = std::move(a);      // تحويل لقيمة يمينية -> نقل وa غير محدد الآن
   std::vector<Tracer> v;
   v.reserve(4);
-  v.push_back(b);               // copies b into the vector
-  v.push_back(std::move(c));    // moves c into the vector
-  v.emplace_back("d");          // built in place: neither copy nor move
+  v.push_back(b);               // ينسخ b إلى vector
+  v.push_back(std::move(c));    // ينقل c إلى vector
+  v.emplace_back("d");          // مبني في مكان: لا نسخ ولا نقل
   std::cout << "size=" << v.size() << '\\n';
 }`,
           explanation: {
@@ -788,7 +788,7 @@ int main() {
             "تنبيه دقيق: حذف النسخ المضمون يعني أن منشئ النسخ أو النقل قد لا يُستدعى أصلًا حتى لو كان له أثر جانبي كطباعة، فلا تبنِ منطقًا على استدعائهما. وبالمقابل حين ترى في تتبع أداء نسخًا غير متوقعة ابحث عن المشتبهين المعتادين: معامل بلا مرجع في حلقة، إعادة عضو بـ`return member_;` تنسخ، تخزين في حاوية دون `reserve` يعيد تخصيص وينسخ إن غاب `noexcept`، أو صنف أعلن مدمّرًا ففقد النقل. أدواتك: منشئات تتبع في الاختبار كما في المثال، وتحذيرات المترجم، وقراءة فئات القيم بعينك قبل أي قياس.",
           ],
           en: [
-            "Return a vector, string, or your large class from a function by value without worry: a returned temporary is built directly in the caller's place by guaranteed elision, a named local usually benefits from NRVO, and in the worst case a cheap move happens, not a copy. These guarantees are what let modern C++ interfaces return values instead of pointer out-parameters; code gets simpler and performance does not punish you. return std::move(local) disables NRVO because it turns the local into an rvalue expression rather than a named variable, forcing a move constructor that could have been avoided entirely. The sole exception is returning a member or parameter rather than a local, where std::move on a by-value parameter dying at function end is legitimate.",
+            "Return a vector, string, or your large class from a function by value without worry: a returned temporary is built directly in the caller's place by guaranteed elision, a محلي مسمى usually benefits from NRVO, and in the worst case a cheap move happens, not a copy. These guarantees are what let modern C++ interfaces return values instead of pointer out-parameters; code gets simpler and performance does not punish you. return std::move(local) disables NRVO because it turns the local into an rvalue expression rather than a named variable, forcing a move constructor that could have been avoided entirely. The sole exception is returning a member or parameter rather than a local, where std::move on a by-value parameter dying at function end is legitimate.",
             "A precise caution: guaranteed elision means copy or move constructors may not be called at all even if they have side effects like printing, so never build logic on their invocation. Conversely, when a performance trace shows unexpected copies, hunt the usual suspects: a parameter without reference in a loop, returning a member with return member_; copying, storing into a container without reserve reallocating and copying if noexcept is missing, or a class that declared a destructor and lost its moves. Your tools: tracing constructors in tests as in the example, compiler warnings, and reading value categories by eye before any measurement.",
           ],
         },
@@ -799,20 +799,20 @@ int main() {
 #include <utility>
 #include <vector>
 std::vector<std::string> loadNames() {
-  std::vector<std::string> result;      // named local
+  std::vector<std::string> result;      // محلي مسمى
   result.emplace_back("sara");
   result.emplace_back("sanad");
-  return result;                        // NRVO / move: no copy, no std::move
+  return result;                        // NRVO / نقل: لا نسخ ولا std::move
 }
 struct Holder {
   std::string value;
-  explicit Holder(std::string v) : value(std::move(v)) {}  // sink + move
+  explicit Holder(std::string v) : value(std::move(v)) {}  // مصرف ونقل
 };
 int main() {
-  auto names = loadNames();             // built in place, guaranteed elision
-  Holder h(std::string("temporary"));   // temporary moves into parameter
+  auto names = loadNames();             // مبني في مكان وحذف مضمون
+  Holder h(std::string("temporary"));   // مؤقت ينتقل لمعامل
   std::string kept = "kept";
-  Holder h2(kept);                      // lvalue copies once, then moves in
+  Holder h2(kept);                      // قيمة يسارية تنسخ مرة ثم تنتقل داخلًا
   std::cout << names.size() << ' ' << h.value << ' ' << h2.value
             << ' ' << kept << '\\n';
 }`,
@@ -851,7 +851,7 @@ int main() {
                 "`return result;` ببساطة",
               ],
               cellsEn: [
-                "Returning a named local from a function",
+                "Returning a محلي مسمى from a function",
                 "std::move hurts: disables NRVO",
                 "Plain return result;",
               ],
@@ -946,15 +946,15 @@ struct Job {
   }
 };
 template <class T, class... Args>
-T make(Args&&... args) {                    // forwarding references
-  return T(std::forward<Args>(args)...);    // categories preserved
+T make(Args&&... args) {                    // مراجع تمرير
+  return T(std::forward<Args>(args)...);    // فئات محفوظة
 }
 int main() {
   std::string kept = "kept-job";
-  auto a = make<Job>(kept);                 // lvalue: copies into Job
-  auto b = make<Job>(std::string("temp"));  // rvalue: moves into Job
+  auto a = make<Job>(kept);                 // قيمة يسارية: تنسخ إلى Job
+  auto b = make<Job>(std::string("temp"));  // قيمة يمينية: تنتقل إلى Job
   std::vector<Job> jobs;
-  jobs.emplace_back("in-place");            // same idea inside containers
+  jobs.emplace_back("in-place");            // فكرة نفسها داخل حاويات
   std::cout << a.title << ' ' << b.title << ' ' << kept << '\\n';
 }`,
           explanation: {
@@ -997,7 +997,7 @@ int main() {
         },
         body: {
           ar: "يمنع `NRVO` ويفرض نقلًا كان يمكن أن يكون لا شيء. أعد المحلي المسمى ببساطة، واحتفظ بـ`std::move` لإعادة معامل أو عضو سيموت أو تنتقل ملكيته قصدًا.",
-          en: "It prevents NRVO and forces a move that could have been nothing. Return the named local plainly, reserving std::move for returning a parameter or member that dies or intentionally transfers ownership.",
+          en: "It prevents NRVO and forces a move that could have been nothing. Return the محلي مسمى plainly, reserving std::move for returning a parameter or member that dies or intentionally transfers ownership.",
         },
       },
       {
@@ -1031,7 +1031,7 @@ int main() {
           en: [
             "A written prediction before running for each operation: copy, move, or elision.",
             "A const case proving silent copy despite std::move.",
-            "Returning a named local without std::move, noting absence of copy/move or at most one move.",
+            "Returning a محلي مسمى without std::move, noting absence of copy/move or at most one move.",
           ],
         },
         hint: {
@@ -1050,18 +1050,18 @@ struct Tracer {
   Tracer(const Tracer& o) : name(o.name) { std::cout << "copy\\n"; }
   Tracer(Tracer&& o) noexcept : name(std::move(o.name)) { std::cout << "move\\n"; }
 };
-Tracer make() { Tracer local("local"); return local; }  // NRVO: often silent
+Tracer make() { Tracer local("local"); return local; }  // NRVO: صامت غالبًا
 int main() {
   Tracer a("a");
-  Tracer b = a;                    // copy: lvalue
-  Tracer c = Tracer("temp");       // elision: neither prints
+  Tracer b = a;                    // نسخ: قيمة يسارية
+  Tracer c = Tracer("temp");       // حذف: لا شيء يطبع
   const Tracer d("d");
-  Tracer e = std::move(d);         // copy: const blocks moving
+  Tracer e = std::move(d);         // نسخ: const يحجب نقلًا
   std::vector<Tracer> v;
   v.reserve(2);
   v.push_back(b);                  // copy
   v.push_back(std::move(c));       // move
-  Tracer f = make();               // elision/NRVO: silent or one move
+  Tracer f = make();               // حذف/NRVO: صامت أو نقل واحد
   std::cout << "done " << v.size() << '\\n';
 }`,
           explanation: {
@@ -1110,8 +1110,8 @@ class Buffer {
       : data_(std::exchange(o.data_, nullptr)),
         size_(std::exchange(o.size_, 0)) {}
   Buffer& operator=(Buffer&& o) noexcept {
-    if (this != &o) {                 // self-move guard
-      delete[] data_;                 // release current exactly once
+    if (this != &o) {                 // حارس نقل ذاتي
+      delete[] data_;                 // حرّر حاليًا مرة بالضبط
       data_ = std::exchange(o.data_, nullptr);
       size_ = std::exchange(o.size_, 0);
     }
@@ -1127,10 +1127,10 @@ int main() {
   Buffer b = std::move(a);
   assert(a.size() == 0 && b.size() == 64);
   Buffer c(8);
-  c = std::move(b);                   // frees c's 8 bytes, steals 64
+  c = std::move(b);                   // يحرر 8 بايت c ويسرق 64
   assert(b.size() == 0 && c.size() == 64);
   Buffer& alias = c;
-  c = std::move(alias);               // self-move: data survives
+  c = std::move(alias);               // نقل ذاتي: بيانات تبقى
   assert(c.size() == 64);
 }`,
           explanation: {
@@ -1180,7 +1180,7 @@ int main() {
         term: "Copy elision / NRVO",
         definition: {
           ar: "بناء الكائن مباشرة في مكانه النهائي دون نسخ أو نقل؛ مضمون للمؤقتات منذ `C++17`، و`NRVO` صورته للمتغير المحلي المسمى المعاد.",
-          en: "Building the object directly in its final place with no copy or move; guaranteed for temporaries since C++17, with NRVO its form for a returned named local.",
+          en: "Building the object directly in its final place with no copy or move; guaranteed for temporaries since C++17, with NRVO its form for a returned محلي مسمى.",
         },
       },
       {
@@ -1193,8 +1193,8 @@ int main() {
     ],
     playgroundMode: "readonly",
     code: `// cpp-move-semantics-demo.js
-// Simulates copy vs move: copying duplicates the buffer, moving
-// steals the reference and empties the source.
+// يحاكي نسخًا مقابل نقل: نسخ يضاعف مخزنًا ونقل
+// يسرق مرجعًا ويفرغ مصدرًا.
 // Run: node cpp-move-semantics-demo.js
 let copies = 0;
 let moves = 0;
@@ -1203,30 +1203,30 @@ function makeBuffer(name, size) {
 }
 function copyBuffer(src) {
   copies++;
-  return { name: src.name, data: src.data.slice() }; // duplicates data
+  return { name: src.name, data: src.data.slice() }; // يضاعف بيانات
 }
 function moveBuffer(src) {
   moves++;
-  const dst = { name: src.name, data: src.data };    // steals reference
-  src.data = null;                                   // source emptied
+  const dst = { name: src.name, data: src.data };    // يسرق مرجعًا
+  src.data = null;                                   // مصدر أُفرغ
   src.name = "(moved-from)";
   return dst;
 }
-// std::move itself moves nothing; it only marks permission.
+// std::move نفسه لا ينقل شيئًا؛ يعلّم إذنًا فقط.
 function stdMove(x) { return { permission: "steal", target: x }; }
 const a = makeBuffer("a", 100000);
-const b = copyBuffer(a);                 // lvalue: copy
+const b = copyBuffer(a);                 // قيمة يسارية: نسخ
 console.log("after copy, a intact:", a.data.length, "copies:", copies);
 const marked = stdMove(a);
 console.log("std::move alone changed a?", a.data !== null,
             "| it only granted:", marked.permission);
-const c = moveBuffer(marked.target);     // move constructor does the work
+const c = moveBuffer(marked.target);     // باني نقل ينجز عملًا
 console.log("after move, a data:", a.data, "| c size:", c.data.length);
 console.log("moves:", moves, "| cost was O(1), not O(size)");
-// Returning a named local: elision means neither copy nor move.
+// Returning a محلي مسمى: elision means neither copy nor move.
 function loadNames() {
   const result = ["sara", "sanad"];
-  return result; // NRVO: built in the caller's place
+  return result; // NRVO: مبني بمكان مستدعٍ
 }
 console.log("returned:", loadNames().join(","),
             "| copies still", copies, "moves still", moves);
@@ -1258,7 +1258,7 @@ console.log("rule: copy lvalues you keep, move what is about to die");`,
         questionAr:
           "دالة تعيد `std::vector` محليًا مسمى. أي صيغة إعادة هي الصحيحة أداءً؟",
         questionEn:
-          "A function returns a named local std::vector. Which return form is performance-correct?",
+          "A function returns a محلي مسمى std::vector. Which return form is performance-correct?",
         optionsAr: [
           "`return std::move(result);` دائمًا لتجنب النسخ",
           "إعادة مؤشر إلى المحلي",
@@ -1275,7 +1275,7 @@ console.log("rule: copy lvalues you keep, move what is about to die");`,
         explanationAr:
           "المحلي المسمى مرشح `NRVO` فيُبنى في مكان المتصل. تحويله بـ`std::move` يفرض نقلًا كان يمكن أن يكون لا شيء.",
         explanationEn:
-          "A named local is an NRVO candidate built in the caller's place. Casting with std::move forces a move that could have been nothing.",
+          "A محلي مسمى is an NRVO candidate built in the caller's place. Casting with std::move forces a move that could have been nothing.",
       },
       {
         questionAr:
@@ -1396,13 +1396,13 @@ console.log("rule: copy lvalues you keep, move what is about to die");`,
 #include <vector>
 int main() {
   std::vector<int> v;
-  v.reserve(100);                 // one allocation, no reallocation below 100
+  v.reserve(100);                 // تخصيص واحد ولا إعادة تخصيص أسفل 100
   for (int i = 0; i < 10; ++i) v.push_back(i);
   std::cout << "size=" << v.size() << " capacity>=" << v.capacity() << '\\n';
   int& ref = v[0];
-  v.push_back(99);                // within capacity: ref stays valid
+  v.push_back(99);                // داخل سعة: مرجع يبقى صالحًا
   std::cout << "ref still " << ref << '\\n';
-  std::erase_if(v, [](int x) { return x % 2 == 0; });  // C++20, safe pattern
+  std::erase_if(v, [](int x) { return x % 2 == 0; });  // C++20 ونمط آمن
   for (int x : v) std::cout << x << ' ';
   std::cout << "\\nsize=" << v.size() << '\\n';
 }`,
@@ -1421,7 +1421,7 @@ int main() {
           },
           body: {
             ar: "إن تجاوزت الإضافة السعة حدثت إعادة تخصيص وبطل كل مرجع ومكرر ومؤشر سابق. احجز بـ`reserve` أو خزّن فهرسًا وأعد اشتقاق المرجع بعد التعديل.",
-            en: "If the append exceeds capacity, reallocation invalidates every prior reference, iterator and pointer. Reserve ahead, or store an index and re-derive the reference after mutation.",
+            en: "If the append exceeds capacity, reallocation invalidates every prior reference, iterator and pointer. Reserve ahead, أو خزّن فهرسًا وأعد اشتقاق the reference after mutation.",
           },
         },
       },
@@ -1451,12 +1451,12 @@ int main() {
   std::vector<std::string> words{"cpp", "stl", "cpp", "map", "stl", "cpp"};
   std::unordered_map<std::string, int> counts;
   counts.reserve(64);
-  for (const auto& w : words) counts[w]++;        // insert-or-increment
+  for (const auto& w : words) counts[w]++;        // أدرج أو زد
   std::cout << "cpp=" << counts.at("cpp") << '\\n';
   std::cout << std::boolalpha << "has rust: " << counts.contains("rust")
-            << " size=" << counts.size() << '\\n';  // contains inserts nothing
+            << " size=" << counts.size() << '\\n';  // contains لا يدرج شيئًا
   std::map<std::string, int> ordered(counts.begin(), counts.end());
-  for (const auto& [word, n] : ordered)           // sorted traversal
+  for (const auto& [word, n] : ordered)           // اجتياز مرتب
     std::cout << word << ':' << n << ' ';
   std::cout << "\\nfirst >= 'd': " << ordered.lower_bound("d")->first << '\\n';
 }`,
@@ -1623,7 +1623,7 @@ int main() {
 int main() {
   std::map<std::string, int> scores{
       {"sara", 90}, {"nour", 40}, {"sanad", 75}, {"omar", 30}};
-  // Safe manual pattern: erase returns the next iterator.
+  // نمط يدوي آمن: erase يعيد مكررًا تاليًا.
   for (auto it = scores.begin(); it != scores.end();) {
     if (it->second < 50) it = scores.erase(it);
     else ++it;
@@ -1724,15 +1724,15 @@ int main() {
 #include <vector>
 struct Task { std::string title; bool done; };
 int main() {
-  // Tasks: traversal + insertion order -> vector (default).
+  // مهام: اجتياز وترتيب إدراج -> vector (افتراضي).
   std::vector<Task> tasks{{"write", false}, {"test", true}};
   std::erase_if(tasks, [](const Task& t) { return t.done; });
-  // Sessions: dense point lookup by id -> unordered_map.
+  // جلسات: بحث نقطة كثيف بمعرّف -> unordered_map.
   std::unordered_map<std::string, std::string> sessions;
   sessions.reserve(1024);
   sessions["s-1"] = "sara";
   std::cout << sessions.at("s-1") << '\\n';
-  // Leaderboard: order + ranges -> map keyed by score.
+  // لوحة صدارة: ترتيب ونطاقات -> map مفتاحه درجة.
   std::map<int, std::string, std::greater<int>> board{
       {90, "sara"}, {75, "sanad"}, {60, "nour"}};
   for (const auto& [score, name] : board)
@@ -1776,11 +1776,11 @@ int main() {
 #include <vector>
 int main() {
   std::vector<int> v;
-  v.reserve(1000);              // fix 1: no reallocation, refs stay valid
+  v.reserve(1000);              // إصلاح 1: لا إعادة تخصيص ومراجع تبقى صالحة
   v.push_back(42);
-  const std::size_t index = 0;  // or store an index and re-derive
+  const std::size_t index = 0;  // أو خزّن فهرسًا وأعد اشتقاق
   for (int i = 0; i < 500; ++i) v.push_back(i);
-  std::cout << "first=" << v[index] << '\\n';   // re-derived after mutation
+  std::cout << "first=" << v[index] << '\\n';   // معاد اشتقاقه بعد تعديل
   std::vector<int> nums{1, 2, 3, 4, 5, 6};
   std::erase_if(nums, [](int x) { return x % 2 == 0; });  // fix 2
   for (int x : nums) std::cout << x << ' ';
@@ -1788,7 +1788,7 @@ int main() {
 }`,
           explanation: {
             ar: "حجز مسبق يمنع إعادة التخصيص وفهرس يعاد اشتقاقه بعد التعديل، وحذف بأداة مكتبة لا تدير مكررات يدويًا؛ لا مرجع ولا مكرر مبطل يُلمس.",
-            en: "Advance reserve prevents reallocation and an index is re-derived after mutation; erasure uses a library tool with no manual iterators; no invalidated handle is touched.",
+            en: "Advance reserve prevents reallocation and an index is معاد اشتقاقه بعد تعديل; erasure uses a library tool with no manual iterators; no invalidated handle is touched.",
           },
         },
       },
@@ -1846,8 +1846,8 @@ int main() {
     ],
     playgroundMode: "readonly",
     code: `// cpp-stl-containers-demo.js
-// Simulates vector growth/reallocation invalidation, map ordering,
-// and hash-map point lookup. Run: node cpp-stl-containers-demo.js
+// يحاكي نمو vector وإبطال إعادة تخصيص وترتيب map،
+// وبحث نقطة خريطة تجزئة. شغّل: node cpp-stl-containers-demo.js
 function makeVector() {
   return {
     data: [], capacity: 0, generation: 0,
@@ -1855,7 +1855,7 @@ function makeVector() {
     push: function (x) {
       if (this.data.length === this.capacity) {
         this.capacity = this.capacity === 0 ? 1 : this.capacity * 2;
-        this.generation++; // reallocation: old iterators invalidated
+        this.generation++; // إعادة تخصيص: مكررات قديمة مبطلة
         console.log("reallocated, capacity=" + this.capacity +
                     ", generation=" + this.generation);
       }
@@ -1873,7 +1873,7 @@ const v = makeVector();
 v.push(10);
 const it = v.iterator(0);
 console.log("iterator valid before growth:", it.valid());
-v.push(20); v.push(30); // forces reallocation
+v.push(20); v.push(30); // يفرض إعادة تخصيص
 console.log("iterator valid after growth:", it.valid(),
             "(using it now would be undefined behavior in C++)");
 const reserved = makeVector();
@@ -1881,7 +1881,7 @@ reserved.reserve(100);
 const it2 = reserved.iterator(0);
 for (let i = 0; i < 50; i++) reserved.push(i);
 console.log("with reserve, iterator still valid:", it2.valid());
-// map: ordered traversal. unordered_map: point lookup, no order.
+// map: اجتياز مرتب. unordered_map: بحث نقطة بلا ترتيب.
 const ordered = new Map([["cpp", 3], ["map", 1], ["stl", 2]]);
 console.log("ordered keys:", Array.from(ordered.keys()).sort().join(","));
 console.log("point lookup cpp:", ordered.get("cpp"),
@@ -1932,7 +1932,7 @@ console.log("rule: vector by default, map for order, hash for lookup");`,
         explanationAr:
           "الإبطال لا يعني انهيارًا حتميًا بل فقدان أي ضمان. الحل `reserve` مسبق أو فهرس يعاد اشتقاقه بعد التعديل.",
         explanationEn:
-          "Invalidation does not mean certain crash but loss of all guarantee. The fix is advance reserve or an index re-derived after mutation.",
+          "Invalidation does not mean certain crash but loss of all guarantee. The fix is advance reserve or an index معاد اشتقاقه بعد تعديل.",
       },
       {
         questionAr:
@@ -2057,13 +2057,13 @@ struct Student { std::string name; int score; };
 int main() {
   std::vector<Student> cls{{"sara", 90}, {"nour", 55}, {"sanad", 75}};
   std::ranges::sort(cls, [](const Student& a, const Student& b) {
-    return a.score > b.score;              // strict: never <= or >=
+    return a.score > b.score;              // صارم: لا <= أو >= أبدًا
   });
   auto it = std::ranges::find_if(cls, [](const Student& s) {
     return s.score < 60;
   });
   if (it != cls.end()) std::cout << "needs help: " << it->name << '\\n';
-  std::vector<std::string> names(cls.size());   // destination pre-sized
+  std::vector<std::string> names(cls.size());   // وجهة مسبقة حجم
   std::ranges::transform(cls, names.begin(),
                          [](const Student& s) { return s.name; });
   int total = std::accumulate(cls.begin(), cls.end(), 0,
@@ -2111,18 +2111,18 @@ int main() {
 #include <string>
 #include <vector>
 struct Student { std::string name; int score; };
-// Returns a lambda that owns its threshold by copy: safe to store.
+// يعيد lambda يملك عتبته بنسخ: آمن تخزين.
 std::function<bool(const Student&)> atLeast(int threshold) {
   return [threshold](const Student& s) { return s.score >= threshold; };
 }
 int main() {
   std::vector<Student> cls{{"sara", 90}, {"nour", 90}, {"sanad", 75}};
-  auto passing = atLeast(80);              // threshold copied, lives inside
+  auto passing = atLeast(80);              // عتبة منسوخة تعيش داخلًا
   std::cout << "passing: "
             << std::ranges::count_if(cls, passing) << '\\n';
   std::ranges::sort(cls, [](const Student& a, const Student& b) {
-    if (a.score != b.score) return a.score > b.score;  // strict primary
-    return a.name < b.name;                            // decisive tie-break
+    if (a.score != b.score) return a.score > b.score;  // أساسي صارم
+    return a.name < b.name;                            // كسر تعادل حاسم
   });
   for (const auto& s : cls) std::cout << s.name << ':' << s.score << ' ';
   std::cout << '\\n';
@@ -2267,14 +2267,14 @@ struct Student { std::string name; int score; };
 int main() {
   std::vector<Student> cls{{"sara", 90}, {"nour", 55},
                            {"sanad", 75}, {"omar", 95}, {"laila", 88}};
-  // Lazy pipeline: nothing computed until traversal, take stops early.
+  // خط كسول: لا شيء يُحسب حتى اجتياز وtake يقف مبكرًا.
   auto topNames = cls
       | std::views::filter([](const Student& s) { return s.score >= 80; })
       | std::views::transform([](const Student& s) { return s.name; })
       | std::views::take(2);
   for (const auto& name : topNames) std::cout << name << ' ';
   std::cout << '\\n';
-  // Materialize when the result must outlive or be reused.
+  // جسّد عندما يجب أن تعيش نتيجة أو تُعاد.
   std::vector<std::string> stored;
   for (const auto& s : cls | std::views::filter(
            [](const Student& s) { return s.score >= 80; }))
@@ -2430,7 +2430,7 @@ int main() {
 #include <vector>
 struct Student { std::string name; int score; };
 std::function<bool(const Student&)> atLeast(int threshold) {
-  return [threshold](const Student& s) {  // by copy: no dangling
+  return [threshold](const Student& s) {  // بنسخ: لا تدلٍ
     return s.score >= threshold;
   };
 }
@@ -2438,7 +2438,7 @@ int main() {
   std::vector<Student> cls{{"nour", 90}, {"sara", 90}, {"sanad", 70}};
   std::ranges::sort(cls, [](const Student& a, const Student& b) {
     if (a.score != b.score) return a.score > b.score;  // strict
-    return a.name < b.name;                            // tie-break
+    return a.name < b.name;                            // كسر تعادل
   });
   auto passing = atLeast(80);
   for (const auto& s : cls)
@@ -2505,7 +2505,7 @@ int main() {
     ],
     playgroundMode: "readonly",
     code: `// cpp-algorithms-lambdas-demo.js
-// Simulates STL algorithms with lambdas and a lazy view pipeline.
+// يحاكي خوارزميات STL بـlambdas وخط عرض كسول.
 // Run: node cpp-algorithms-lambdas-demo.js
 const students = [
   { name: "sara", score: 90 },
@@ -2513,26 +2513,26 @@ const students = [
   { name: "sanad", score: 75 },
   { name: "omar", score: 95 },
 ];
-// sort with a strict comparator (never <= : comp(x,x) must be false)
+// رتّب بمقارن صارم (لا <= أبدًا: comp(x,x) يجب false)
 const sorted = students.slice().sort(function (a, b) {
   if (a.score !== b.score) return b.score - a.score;
   return a.name < b.name ? -1 : 1;
 });
 console.log("sorted:", sorted.map(function (s) { return s.name; }).join(","));
-// find_if / count_if / accumulate with capturing lambdas
+// find_if / count_if / accumulate بـlambdas ملتقطة
 const threshold = 80;
 const passing = students.filter(function (s) { return s.score >= threshold; });
 console.log("passing count:", passing.length);
 const total = students.reduce(function (sum, s) { return sum + s.score; }, 0);
 console.log("total:", total, "average:", total / students.length);
-// Lazy view pipeline: filter | transform | take(2), evaluated on pull.
+// خط عرض كسول: filter | transform | take(2) يُقيّم عند سحب.
 function* pipeline(source) {
   let taken = 0;
   for (const s of source) {
     console.log("evaluating", s.name);
     if (s.score >= threshold) {
       yield s.name;
-      if (++taken === 2) return; // take(2) stops the whole pipeline
+      if (++taken === 2) return; // take(2) يوقف خطًا كاملًا
     }
   }
 }

@@ -62,13 +62,13 @@ export const gitGithubUnit1Part2Lessons: CourseLesson[] = [
             "وحماية العمل الجاري عند التبديل سلوك يجب توقعه لا مفاجأته. عدّل ملفًا دون التزام وبدّل إلى فرع لا يختلف فيه ذلك الملف: ينتقل تعديلك معك، وهو مفيد حين اكتشفت أنك على الفرع الخطأ. عدّل ملفًا يختلف بين الفرعين وحاول التبديل: يرفض `Git` ويعدد الملفات المتعارضة. لا تجبره؛ قرر: التزام هنا، أو تخزين مؤقت، أو تخلٍّ واعٍ. واعرف موضعك دائمًا بـ`git branch` حيث النجمة على الحالي، وبـ`git status` الذي يفتتح باسم فرعك. أغلب كوارث «التزمت على `main` مباشرة» سببها العمل دون معرفة الفرع الحالي؛ اجعل اسم الفرع في موجّه طرفيتك أو عادة نظر قبل كل التزام.",
           ],
           en: [
-            "Try it yourself on a practice repository: create a branch and notice no file changed, because the new pointer indicates the same snapshot. Commit a snapshot on the new branch and show the map: only your branch advanced and main stayed at the base. Switch back to main with git switch main and notice your branch snapshot's files vanish from the working tree—not deleted, the tree was rebuilt from main's snapshot—then return to your branch and they reappear. This small hands-on experiment is worth ten pages of explanation; after it, switching does not frighten you and you never think work vanished because it left the folder.",
+            "Try it yourself on a practice repository: create a branch and notice no file changed, because the new pointer indicates the same snapshot. Commit a snapshot on the new branch and show the map: only your branch advanced and main stayed at the base. Switch back to main with git switch main and notice your branch snapshot's files vanish from the working tree—not deleted, the tree was rebuilt from main's snapshot—then عد لفرعك and they reappear. This small hands-on experiment is worth ten pages of explanation; after it, switching does not frighten you and you never think work vanished because it left the folder.",
             "Protection of ongoing work when switching is behavior to expect, not be surprised by. Edit a file without committing and switch to a branch where that file does not differ: your edit travels with you, useful when you realize you are on the wrong branch. Edit a file differing between branches and try switching: Git refuses and lists conflicting files. Do not force it; decide: commit here, stash temporarily, or consciously discard. Always know your position with git branch where the asterisk marks current, and git status opening with your branch name. Most 'I committed directly on main' disasters come from working without knowing the current branch; put the branch name in your terminal prompt or make looking a habit before every commit.",
           ],
         },
         code: {
           language: "bash",
-          snippet: `git switch -c feature/token-refresh   # create + switch in one step
+          snippet: `git switch -c feature/token-refresh   # إنشاء + تبديل بخطوة واحدة
 git branch                            # * feature/token-refresh, main
 echo "refresh logic" > src/refresh.js
 git add src/refresh.js
@@ -77,9 +77,9 @@ git log --graph --oneline --all --decorate -5
 # * a1b2c3d (HEAD -> feature/token-refresh) feat(auth): add token refresh
 # * e4f5g6h (main) feat(cart): add discount field
 git switch main
-ls src/refresh.js    # gone from working tree: rebuilt from main snapshot
+ls src/refresh.js    # اختفى من شجرة العمل: أُعيد بناؤه من لقطة main
 git switch feature/token-refresh
-ls src/refresh.js    # back: nothing was ever deleted, pointers moved`,
+ls src/refresh.js    # عاد: لا شيء حُذف أبدًا، المؤشرات تحركت`,
           explanation: {
             ar: "فرع يُنشأ لحظيًا، ولقطة تحرّكه وحده دون `main`، وتبديل يعيد بناء شجرة العمل من لقطة الهدف دون حذف أي عمل.",
             en: "A branch created instantly, a snapshot moving only it without main, and switching rebuilding the working tree from the target snapshot without deleting any work.",
@@ -116,13 +116,13 @@ ls src/refresh.js    # back: nothing was ever deleted, pointers moved`,
         },
         code: {
           language: "bash",
-          snippet: `# Case 1: main has not advanced since branching -> fast-forward
+          snippet: `# حالة 1: main لم يتقدم منذ التفرع -> تقدم سريع
 git switch main
 git merge feature/token-refresh
-# Fast-forward: main pointer moved, no new commit created
+# تقدم سريع: مؤشر main تحرك، بلا التزام جديد
 git log --graph --oneline --all --decorate -5
 
-# Case 2: force a merge commit to keep the feature boundary visible
+# حالة 2: افرض التزام دمج لإبقاء حد الميزة ظاهرًا
 git switch main
 git merge --no-ff feature/discount-codes -m "merge: discount codes feature"
 git log --graph --oneline --all --decorate -8
@@ -246,13 +246,13 @@ git log --graph --oneline --all --decorate -8
         code: {
           language: "bash",
           snippet: `git branch -d feature/token-refresh
-# Deleted branch feature/token-refresh (was a1b2c3d).
+# حُذف فرع feature/token-refresh (كان a1b2c3d).
 git branch -d feature/unfinished
 # error: the branch 'feature/unfinished' is not fully merged
-# -> investigate before forcing: unmerged work lives there
-git branch -D experiment/failed-approach   # conscious abandonment only
-git branch        # short list = current work map, not a graveyard
-git switch -c fix/cart-tax-total main      # branch from latest main
+# -> حقّق قبل الفرض: عمل غير مدمج يعيش هناك
+git branch -D experiment/failed-approach   # هجر واعٍ فقط
+git branch        # قائمة قصيرة = خريطة عمل حالية، لا مقبرة
+git switch -c fix/cart-tax-total main      # تفرّع من أحدث main
 git switch -c feature/482-token-refresh main`,
           explanation: {
             ar: "حذف آمن بعد الدمج يرفض غير المدمج حمايةً، وحذف قسري لقرار تخلي واعٍ فقط، وتسمية نوع ووصف وقضية تقرأ كخريطة عمل.",
@@ -317,7 +317,7 @@ git switch -c feature/482-token-refresh main`,
         },
         prompt: {
           ar: "نفّذ دورة قصد كاملة: فرع مسمى باتفاقية من أحدث `main`، ولقطتان ذريتان عليه، ودمج بـ`--no-ff` في `main`، وحذف آمن للفرع، مع خريطة `log --graph` قبل الدمج وبعده تثبت الصورة.",
-          en: "Execute a full intent cycle: a conventionally named branch from latest main, two atomic snapshots on it, a --no-ff merge into main, and safe branch deletion, with log --graph maps before and after merging proving the form.",
+          en: "Execute a full intent cycle: a conventionally named تفرّع من أحدث main, two atomic snapshots on it, a --no-ff merge into main, and safe branch deletion, with log --graph maps before and after merging proving the form.",
         },
         requirements: {
           ar: [
@@ -346,13 +346,13 @@ echo "refresh tests" > tests/refresh.test.js
 git add tests/refresh.test.js
 git commit -m "test(auth): cover token refresh expiry"
 git log --graph --oneline --all --decorate -6
-# Prediction: main has not advanced, natural merge = fast-forward;
-# --no-ff will force a merge commit keeping the feature boundary.
+# تنبؤ: main لم يتقدم، الدمج الطبيعي = تقدم سريع؛
+# --no-ff سيفرض التزام دمج يبقي حد الميزة.
 git switch main
 git merge --no-ff feature/482-token-refresh -m "merge: token refresh feature"
 git branch -d feature/482-token-refresh
 git log --graph --oneline --all --decorate -6
-git branch   # only main: clean work map`,
+git branch   # main فقط: خريطة عمل نظيفة`,
           explanation: {
             ar: "دورة كاملة بتنبؤ مسبق بصورة الدمج وفرض لقطة دمج لحدود مرئية وحذف آمن، وهي الإيقاع نفسه الذي ستعيشه في طلبات السحب.",
             en: "A full cycle with prior prediction of merge form, forced merge snapshot for visible boundaries and safe deletion—the same rhythm you will live in pull requests.",
@@ -392,16 +392,16 @@ git add config.txt && git commit -m "feat: branch config"
 git switch main
 echo "uncommitted note" > notes.txt
 git add notes.txt
-git switch feature/experiment   # staged note travels: no conflict
-git status                      # notes.txt still staged here
+git switch feature/experiment   # ملاحظة مجهزة تسافر: بلا تعارض
+git status                      # notes.txt ما زال مجهَّزًا هنا
 git switch main
 echo "main edit uncommitted" > config.txt
 git switch feature/experiment
 # error: local changes to config.txt would be overwritten
-# Decision: commit the main-side edit on main first.
+# قرار: التزم تعديل جانب main على main أولًا.
 git add config.txt
 git commit -m "chore: main config baseline"
-git switch feature/experiment   # now clean, switch succeeds`,
+git switch feature/experiment   # الآن نظيف، التبديل ينجح`,
           explanation: {
             ar: "عمل لا يتعارض ينتقل، وعمل يتعارض يُحمى برفض صريح، والحل قرار التزام واعٍ لا إجبار؛ هكذا يتصرف `Git` شريكًا لا خصمًا.",
             en: "Non-conflicting work travels, conflicting work is protected by explicit refusal, and the solution is a conscious commit decision, not forcing; thus Git behaves as a partner, not an opponent.",
@@ -462,8 +462,8 @@ git switch feature/experiment   # now clean, switch succeeds`,
     ],
     playgroundMode: "readonly",
     code: `// git-branching-merging-demo.js
-// Simulates branch pointers, fast-forward and merge commits.
-// Run with: node git-branching-merging-demo.js
+// يحاكي مؤشرات الفروع والتقدم السريع والتزامات الدمج.
+// شغّل بـ: node git-branching-merging-demo.js
 
 const commits = new Map();
 let seq = 0;
@@ -472,7 +472,7 @@ function commitOn(branches, branch, message, extraParent) {
   const parents = [branches[branch]];
   if (extraParent) parents.push(extraParent);
   commits.set(id, { id, message, parents });
-  branches[branch] = id; // only this branch pointer moves
+  branches[branch] = id; // مؤشر هذا الفرع فقط يتحرك
   console.log(branch, "->", id, message);
   return id;
 }
@@ -480,18 +480,18 @@ function commitOn(branches, branch, message, extraParent) {
 const branches = { main: "c0" };
 commits.set("c0", { id: "c0", message: "initial", parents: [] });
 
-// Branch = new pointer to same commit. Instant, no copying.
+// فرع = مؤشر جديد لنفس الالتزام. فوري، بلا نسخ.
 branches["feature/auth"] = branches.main;
 console.log("created feature/auth ->", branches["feature/auth"], "(same commit as main)");
 commitOn(branches, "feature/auth", "feat(auth): token refresh");
 commitOn(branches, "feature/auth", "test(auth): refresh expiry");
 console.log("main still at", branches.main, "- only feature pointer moved");
 
-// Fast-forward: main is an ancestor of feature tip, just move main.
+// تقدم سريع: main سلف لطرف feature، حرّك main فقط.
 branches.main = branches["feature/auth"];
 console.log("fast-forward merge: main ->", branches.main, "(no new commit)");
 
-// Divergence: both sides advance, merge needs a two-parent commit.
+// تباعد: الجانبان يتقدمان، الدمج يحتاج التزامًا بأبوين.
 branches["feature/cart"] = branches.main;
 commitOn(branches, "feature/cart", "feat(cart): discount codes");
 commitOn(branches, "main", "docs(readme): setup steps");
@@ -662,13 +662,13 @@ console.log("branches now:", Object.keys(branches).join(", "));`,
         code: {
           language: "bash",
           snippet: `git status
-git restore --staged src/app.js   # unstage: edit survives in working tree
-git diff src/app.js               # see the edit you still own
-git restore src/app.js            # discard unstaged edit: NO undo for this
-git restore --source=HEAD~3 -- src/auth.js  # old version into working tree
-git status                        # auth.js modified vs HEAD, ready to review
-git diff src/auth.js              # compare recovered vs current snapshot
-# Decide: commit the recovery as a documented snapshot, or restore again.`,
+git restore --staged src/app.js   # إلغاء تجهيز: التعديل ينجو في شجرة العمل
+git diff src/app.js               # انظر التعديل الذي ما زلت تملكه
+git restore src/app.js            # تجاهل تعديلًا غير مجهز: لا تراجع عن هذا
+git restore --source=HEAD~3 -- src/auth.js  # نسخة قديمة لشجرة العمل
+git status                        # auth.js معدَّل مقابل HEAD، جاهز للمراجعة
+git diff src/auth.js              # قارن المستعاد مقابل اللقطة الحالية
+# قرّر: التزم الاستعادة كلقطة موثقة، أو استعد مجددًا.`,
           explanation: {
             ar: "إلغاء تحضير آمن يبقي التحرير، وإلغاء تحرير مدمر بلا شبكة، واسترجاع ملف من لقطة قديمة دون تحريك مؤشرات؛ كل وجه بمنطقته.",
             en: "Safe unstaging keeping the edit, destructive edit discard with no net, and recovering a file from an old snapshot moving no pointers; each face by its area.",
@@ -705,22 +705,22 @@ git diff src/auth.js              # compare recovered vs current snapshot
         },
         code: {
           language: "bash",
-          snippet: `# Undo last commit, keep everything staged for re-splitting:
+          snippet: `# تراجع عن آخر التزام، احتفظ بكل شيء مجهَّزًا لإعادة التقسيم:
 git reset --soft HEAD~1
-git status            # the undone commit's changes, staged
-git add -p            # re-split into atomic commits (previous lesson)
+git status            # تغييرات الالتزام المتراجع عنه، مجهزة
+git add -p            # أعد التقسيم لالتزامات ذرّية (الدرس السابق)
 
-# Undo last commit, keep edits unstaged for re-choosing:
-git reset --mixed HEAD~1    # (default mode)
-git status                  # changes present, nothing staged
+# تراجع عن آخر التزام، احتفظ بالتعديلات غير مجهزة لإعادة الاختيار:
+git reset --mixed HEAD~1    # (الوضع الافتراضي)
+git status                  # تغييرات حاضرة، لا شيء مجهَّز
 
-# Abandon a whole experiment state consciously:
-git status                  # MUST be clean or work committed/stashed
-git reset --hard HEAD~3     # branch+index+tree to 3 snapshots ago
+# اهجر حالة تجربة كاملة بوعي:
+git status                  # يجب أن تكون نظيفة أو العمل ملتزم/مخبأ
+git reset --hard HEAD~3     # فرع+فهرس+شجرة لثلاث لقطات مضت
 
-# Regret? reflog remembers where your branch was:
+# ندم؟ reflog يتذكر أين كان فرعك:
 git reflog -5
-git reset --hard HEAD@{1}   # back to before the reset, if committed`,
+git reset --hard HEAD@{1}   # عد لما قبل إعادة التعيين، إن كان ملتزمًا`,
           explanation: {
             ar: "ثلاثة أنماط بثلاثة نطاقات لمس، و`reflog` شبكة استرجاع الملتزم بعد أي منها، بشرط ألا يكون الضائع تحريرًا غير محضّر أصلًا.",
             en: "Three modes with three touch scopes, and reflog as committed work's recovery net after any of them, provided the lost thing was not a never-staged edit.",
@@ -847,26 +847,26 @@ git reset --hard HEAD@{1}   # back to before the reset, if committed`,
             "وسيناريو `revert` الكلاسيكي: ميزة دُمجت ونُشرت ثم اكتُشف أنها تكسر شيئًا. ‏`git revert <merge-or-commit>` يصنع لقطة عكسية تلغي تغييراتها وتبقي التاريخ صادقًا ومتفقًا عليه عند كل النسخ، برسالة تشرح سبب الإلغاء ومرجع القضية. قد يتعارض الاسترجاع إن تغيرت المناطق نفسها لاحقًا، فيُحل كتعارض دمج بقرار بشري ثم يُلتزم. وقارن الصورتين أخلاقيًا وعمليًا: `reset` على منشور يقول «لم يحدث هذا أبدًا» ويفرض على الفريق تاريخًا بديلًا، و`revert` يقول «حدث ثم ألغيناه لهذا السبب» ويبقي الجميع على تاريخ واحد. قواعد الدرس الختامية: التزم أو خزّن قبل الجرأة، واقرأ `status` قبل التراجع وبعده، ولا تعيد كتابة منشور، وتذكّر أن الملتزم له `reflog` وغير الملتزم وحده بلا شبكة. بهذا الإطار جرّب بجرأة؛ التراجع المضمون وقود التجربة لا نقيضها.",
           ],
           en: [
-            "The classic stash scenario: mid unfinished feature, an urgent production fix arrives on main. stash push -m 'wip: token refresh half' stores your tracked work and returns a clean tree; you switch, fix, commit and merge, then return to your branch and stash pop restores your work as it was. Add -u if your work includes new untracked files to store too, list the store with stash list and inspect any entry with stash show -p stash@{0} before restoring if it sat long. Use apply instead of pop when you want to keep a store copy as backup until restoration proves sound, then drop it consciously with stash drop. A store exceeding a few entries or weeks signals work deserving a branch and explicit snapshot, not a forgotten pocket.",
+            "The classic stash scenario: mid unfinished feature, an urgent production fix arrives on main. stash push -m 'wip: token refresh half' stores your tracked work and returns a clean tree; you switch, fix, commit and merge, then عد لفرعك and stash pop restores your work as it was. Add -u if your work includes ملف جديد غير متتبعs to store too, list the store with stash list and inspect any entry with stash show -p stash@{0} before restoring if it sat long. Use apply instead of pop when you want to keep a store copy as backup until restoration proves sound, then drop it consciously with stash drop. A store exceeding a few entries or weeks signals work deserving a branch and explicit snapshot, not a forgotten pocket.",
             "The classic revert scenario: a feature merged and published, then discovered breaking something. git revert <merge-or-commit> creates an inverse snapshot canceling its changes, keeping history honest and agreed across all copies, with a message explaining the cancellation reason and issue reference. The revert may conflict if the same regions changed later, resolved like a merge conflict by human decision then committed. Compare the two forms ethically and practically: reset on published says 'this never happened' and imposes alternative history on the team; revert says 'it happened then we canceled it for this reason' keeping everyone on one history. The lesson's closing rules: commit or stash before boldness, read status before and after undoing, never rewrite published, and remember committed has reflog while only uncommitted has no net. With this framework experiment boldly; guaranteed retreat is experimentation's fuel, not its opposite.",
           ],
         },
         code: {
           language: "bash",
-          snippet: `# Urgent fix interrupts half-finished feature work:
+          snippet: `# إصلاح عاجل يقاطع عمل ميزة نصف منجز:
 git stash push -m "wip: token refresh half done" -u
-git status                 # clean tree, work safely stored
+git status                 # شجرة نظيفة، عمل مخزن بأمان
 git switch main
 git switch -c fix/production-login
-# ... fix, commit, merge back to main ...
+# ... إصلاح، التزام، دمج عودة لـmain ...
 git switch feature/token-refresh
 git stash list             # stash@{0}: wip: token refresh half done
-git stash pop              # work restored, stash entry removed
+git stash pop              # عمل مستعاد، مدخل المخبأ أُزيل
 
-# Published feature breaks production: revert, never reset:
+# ميزة منشورة تكسر الإنتاج: revert، أبدًا reset:
 git switch main
 git revert a1b2c3d -m "revert: token refresh broke session expiry"
-git log --oneline -3       # honest history: feature, then its cancellation`,
+git log --oneline -3       # سجل صادق: ميزة، ثم إلغاؤها`,
           explanation: {
             ar: "تخزين وصفي لعمل جارٍ يعيق إصلاحًا عاجلًا ثم استعادته، واسترجاع منشور بلقطة عكسية صادقة بدل إعادة كتابة تاريخ الفريق.",
             en: "Descriptive stashing of ongoing work blocking an urgent fix then restoring it, and reverting published work with an honest inverse snapshot instead of rewriting team history.",
@@ -950,23 +950,23 @@ git log --oneline -3       # honest history: feature, then its cancellation`,
         },
         solution: {
           language: "bash",
-          code: `# Mixed local commit with two intents, then undo and re-split:
+          code: `# التزام محلي مختلط بنيتين، ثم تراجع وأعد التقسيم:
 git reset --soft HEAD~1
-git status                 # both intents staged
-git restore --staged .     # unstage all, edits survive
-git add -p                 # choose first intent hunks
+git status                 # النيتان مجهزتان
+git restore --staged .     # ألغِ تجهيز الكل، التعديلات تنجو
+git add -p                 # اختر أجزاء النية الأولى
 git commit -m "fix(cart): include tax in total"
-git add -p                 # choose second intent hunks
+git add -p                 # اختر أجزاء النية الثانية
 git commit -m "refactor(cart): rename subtotal"
 
-# Recovery experiment: committed work survives hard reset via reflog
+# تجربة استعادة: عمل ملتزم ينجو من reset صلب عبر reflog
 echo "precious" > precious.txt
 git add precious.txt && git commit -m "feat: precious work"
-git rev-parse HEAD         # record hash H
-git reset --hard HEAD~1    # branch retreats, status was clean
-ls precious.txt            # gone from working tree
-git reflog -3              # find H / HEAD@{1}
-git reset --hard HEAD@{1}  # back to H: precious.txt returns
+git rev-parse HEAD         # سجّل تجزئة H
+git reset --hard HEAD~1    # الفرع يتراجع، الحالة كانت نظيفة
+ls precious.txt            # اختفى من شجرة العمل
+git reflog -3              # ابحث عن H / HEAD@{1}
+git reset --hard HEAD@{1}  # عد لـH: precious.txt يعود
 ls precious.txt`,
           explanation: {
             ar: "فك ناعم يعيد التقسيم الذري، وتراجع قاسٍ فوق نظافة يُسترجع من `reflog` بالبصمة نفسها؛ الملتزم محفوظ وغير الملتزم وحده هش.",
@@ -990,7 +990,7 @@ ls precious.txt`,
             "بعد `revert` يري `log` اللقطة الخاطئة ولقطة إلغائها معًا، والمحتوى عاد لحالة ما قبل الخطأ.",
           ],
           en: [
-            "Stash carries a descriptive message and includes a new untracked file via -u, restored after a fix on another branch.",
+            "Stash carries a descriptive message and includes a ملف جديد غير متتبع via -u, restored after a fix on another branch.",
             "stash list is empty after successful restoration, and half-finished work returned as it was, proven by status.",
             "After revert, log shows both the wrong snapshot and its cancellation snapshot, and content returned to pre-error state.",
           ],
@@ -1002,8 +1002,8 @@ ls precious.txt`,
         solution: {
           language: "bash",
           code: `git switch -c feature/token-refresh main
-echo "half done" > src/refresh.js     # new untracked file
-echo "wip edit" >> src/auth.js        # tracked modification
+echo "half done" > src/refresh.js     # ملف جديد غير متتبع
+echo "wip edit" >> src/auth.js        # تعديل متتبع
 git stash push -m "wip: token refresh half" -u
 git status                            # clean
 git switch main
@@ -1015,17 +1015,17 @@ git branch -d fix/urgent-login
 git switch feature/token-refresh
 git stash list
 git stash pop
-git status                            # half-finished work restored
+git status                            # عمل نصف منجز مستعاد
 git stash list                        # empty
 
-# Published wrong snapshot: revert keeps honest history
+# لقطة خاطئة منشورة: revert يبقي سجلًا صادقًا
 git switch main
 echo "broken feature" > src/broken.js
 git add src/broken.js && git commit -m "feat: broken feature"
-git rev-parse HEAD                    # record wrong hash W
+git rev-parse HEAD                    # سجّل تجزئة الخطأ W
 git revert HEAD --no-edit
-git log --oneline -3                  # broken feature + its revert, both visible
-ls src/broken.js                      # gone: content canceled, history honest`,
+git log --oneline -3                  # ميزة مكسورة + revertها، كلاهما ظاهر
+ls src/broken.js                      # اختفى: المحتوى أُلغي، السجل صادق`,
           explanation: {
             ar: "إخلاء وصفي شامل لغير المتتبع واستعادة نظيفة بعد إصلاح عاجل، وإلغاء منشور بلقطة عكسية تبقي التاريخ صادقًا ومتفقًا عليه.",
             en: "Descriptive clearing including untracked files and clean restoration after an urgent fix, and published cancellation by inverse snapshot keeping history honest and agreed.",
@@ -1086,10 +1086,10 @@ ls src/broken.js                      # gone: content canceled, history honest`,
     ],
     playgroundMode: "readonly",
     code: `// git-undoing-safely-demo.js
-// Simulates reset modes across the three areas and revert.
-// Run with: node git-undoing-safely-demo.js
+// يحاكي أوضاع reset عبر المناطق الثلاث وrevert.
+// شغّل بـ: node git-undoing-safely-demo.js
 
-// State: branch pointer, index snapshot, working tree snapshot.
+// حالة: مؤشر فرع، لقطة فهرس، لقطة شجرة عمل.
 function makeState() {
   return {
     branch: "c2",
@@ -1101,7 +1101,7 @@ const target = { id: "c1", files: { "app.js": "v1" } };
 
 function reset(mode) {
   const s = makeState();
-  s.branch = target.id; // every mode moves the branch pointer
+  s.branch = target.id; // كل وضع يحرك مؤشر الفرع
   if (mode === "mixed" || mode === "hard") s.index = Object.assign({}, target.files);
   if (mode === "hard") s.working = Object.assign({}, target.files);
   console.log(mode.padEnd(6),
@@ -1109,21 +1109,21 @@ function reset(mode) {
     "index=" + s.index["app.js"],
     "working=" + s.working["app.js"]);
 }
-reset("soft");   // branch only: staged + working preserved
-reset("mixed");  // branch + index: working edit survives unstaged
-reset("hard");   // all three: uncommitted experiment DESTROYED
+reset("soft");   // فرع فقط: المجهَّز + العمل محفوظان
+reset("mixed");  // فرع + فهرس: تعديل العمل ينجو غير مجهز
+reset("hard");   // الثلاثة: تجربة غير ملتزمة دُمّرت
 
-// Reflog: committed positions are remembered locally.
+// Reflog: المواضع الملتزمة تُتذكر محليًا.
 const reflog = ["c2 (commit: precious)", "c1 (reset: moving to HEAD~1)"];
 console.log("reflog can return branch to:", reflog[0].split(" ")[0]);
 
-// Revert: published history grows by an inverse commit, never rewrites.
+// Revert: السجل المنشور ينمو بالتزام معكوس، أبدًا يعيد الكتابة.
 const published = ["c1 base", "c2 broken feature"];
 published.push("c3 revert: cancel broken feature");
 console.log("published history:", published.join(" -> "));
 console.log("content back to base, history honest for every copy");
 
-// Stash: park ongoing work, restore later.
+// Stash: اركن عملًا جاريًا، استعده لاحقًا.
 let stash = null;
 let working = "half-finished feature";
 stash = working; working = "clean at HEAD";
@@ -1292,7 +1292,7 @@ console.log("popped back:", working, "| stash empty:", stash === null);`,
         code: {
           language: "bash",
           snippet: `cat > ACCEPTANCE.md <<'EOF'
-# Portfolio v1.0.0 acceptance criteria
+# معايير قبول Portfolio v1.0.0
 - [ ] Identity correct, branch main        (git config user.email)
 - [ ] .gitignore blocks secrets/output      (git check-ignore -v .env)
 - [ ] README: what, how to run, status      (read it as a stranger)
@@ -1342,14 +1342,14 @@ git commit -m "feat: initial portfolio structure"`,
             "راقب جودة تاريخك أثناء بنائه لا في الختام فقط: بعد كل دمج اعرض الخريطة واسأل هل الحدود مرئية والرسائل تقول لماذا واللقطات ذرية. إصلاح عادة أثناء المشروع أرخص من إعادة كتابة تاريخ كامل في نهايته. واحذر توسع النطاق: فكرة جديدة أثناء وحدة إما بند قبول جديد بوعي وفرعها الخاص بعد الحالية، أو ملاحظة لما بعد `v1.0.0`. مشروع ينتهي بمعاييره المكتوبة ووسمه خير من مشروع يتضخم بلا إصدار؛ الإصدار الأول الصادق أساس إصدارات لاحقة، لا اعترافًا بنقص.",
           ],
           en: [
-            "Execute the three units with lesson five's exact rhythm, no shortcuts: a named branch from latest main, atomic snapshots inside it, reading range and three-dot diff before merging, --no-ff merge, immediate deletion. A projects-section unit, for example: HTML structure in one snapshot, card styling in one, real project content in one, each with its correct message type. A responsiveness or accessibility unit: focused edits with fix or feat messages by their nature. A fix or content unit: one small intent proving the rhythm works for small as for large. If intents mix in a session, partial staging dismantles them; if you need an urgent switch, descriptive stash clears; apply the unit's tools in their real context, not as isolated exercises.",
+            "Execute the three units with lesson five's exact rhythm, no shortcuts: a named تفرّع من أحدث main, atomic snapshots inside it, reading range and three-dot diff before merging, --no-ff merge, immediate deletion. A projects-section unit, for example: HTML structure in one snapshot, card styling in one, real project content in one, each with its correct message type. A responsiveness or accessibility unit: focused edits with fix or feat messages by their nature. A fix or content unit: one small intent proving the rhythm works for small as for large. If intents mix in a session, partial staging dismantles them; if you need an urgent switch, descriptive stash clears; apply the unit's tools in their real context, not as isolated exercises.",
             "Watch your history's quality while building it, not only at the close: after each merge display the map and ask whether boundaries are visible, messages say why, and snapshots are atomic. Fixing a habit during the project is cheaper than rewriting full history at its end. Beware scope expansion: a new idea during a unit is either a conscious new acceptance item with its own branch after the current one, or a note for after v1.0.0. A project finishing by its written criteria with its tag beats a project swelling without release; an honest first release is the foundation of later releases, not a confession of deficiency.",
           ],
         },
         code: {
           language: "bash",
           snippet: `git switch -c feature/projects-section main
-# atomic snapshots inside the branch: structure, styling, content
+# لقطات ذرّية داخل الفرع: هيكل، تنسيق، محتوى
 git add index.html && git commit -m "feat(portfolio): add projects section structure"
 git add style.css && git commit -m "style(portfolio): style project cards"
 git add index.html && git commit -m "content(portfolio): add real project entries"
@@ -1493,12 +1493,12 @@ git log --oneline main
 git show HEAD~1 --stat
 git blame -w -L 1,10 index.html
 git log --oneline -S "projects" -- index.html
-git status                    # must be clean before tagging
+git status                    # يجب أن يكون نظيفًا قبل الوسم
 git tag -a v1.0.0 -m "Portfolio first release: projects, responsive nav, honest README"
 git tag                       # v1.0.0
-git show v1.0.0 --stat        # tag message + release snapshot
-# Review ACCEPTANCE.md item by item, running each verification
-# command and checking boxes honestly, including incomplete items.`,
+git show v1.0.0 --stat        # رسالة وسم + لقطة إصدار
+# راجع ACCEPTANCE.md بندًا بندًا، مشغّلًا كل أمر تحقق
+# ومؤشرًا الخانات بصدق، شاملًا البنود غير المكتملة.`,
           explanation: {
             ar: "فحص ختامي بخريطة وقصة و`show` و`blame` وبحث محتوى، ثم وسم إصدار مُعلَّق على شجرة نظيفة ومراجعة معايير بأوامرها.",
             en: "Closing inspection with map, story, show, blame and content search, then an annotated release tag on a clean tree and criteria review by their commands.",
@@ -1582,7 +1582,7 @@ git show v1.0.0 --stat        # tag message + release snapshot
         },
         solution: {
           language: "bash",
-          code: `# Foundation (criteria written first, in ACCEPTANCE.md)
+          code: `# أساس (معايير مكتوبة أولًا، في ACCEPTANCE.md)
 cd ~/projects/portfolio && git init
 git config user.email
 printf "node_modules/\\ndist/\\n.env\\n.DS_Store\\n" > .gitignore
@@ -1590,7 +1590,7 @@ git add .gitignore README.md ACCEPTANCE.md index.html style.css
 git diff --staged --stat
 git commit -m "feat: initial portfolio structure"
 
-# Three units, full rhythm each: branch, atomic commits, merge, delete
+# ثلاث وحدات، إيقاع كامل لكل: فرع، التزامات ذرّية، دمج، حذف
 git switch -c feature/projects-section main
 git add index.html && git commit -m "feat(portfolio): projects section structure"
 git add style.css && git commit -m "style(portfolio): project cards"
@@ -1610,12 +1610,12 @@ git switch main
 git merge --no-ff docs/about-content -m "merge: about content"
 git branch -d docs/about-content
 
-# Closing: inspect, tag, review criteria item by item
+# إغلاق: افحص، وسم، راجع المعايير بندًا بندًا
 git log --graph --oneline --all --decorate
 git status
 git tag -a v1.0.0 -m "Portfolio first release"
 git show v1.0.0 --stat
-git branch   # only main`,
+git branch   # main فقط`,
           explanation: {
             ar: "مشروع كامل بإيقاع الوحدة: معايير مكتوبة وتأسيس نظيف وثلاث وحدات مدمجة بحدود مرئية ووسم إصدار ومراجعة ختامية بأوامر التحقق.",
             en: "A full project in the unit's rhythm: written criteria, clean founding, three units merged with visible boundaries, release tag and closing review by verification commands.",
@@ -1651,16 +1651,16 @@ git branch   # only main`,
           language: "bash",
           code: `cd /tmp && git clone ~/projects/portfolio portfolio-review
 cd portfolio-review
-cat README.md                 # can a stranger run this from README alone?
-ls                            # what a newcomer actually receives
+cat README.md                 # هل يستطيع غريب تشغيل هذا من README وحده؟
+ls                            # ما يتلقاه وافد جديد فعليًا
 git log --graph --oneline --all --decorate
-git log --oneline main        # does history read as an intent story?
+git log --oneline main        # هل يقرأ السجل كقصة نية؟
 git show HEAD --stat
-git log --oneline -S "SECRET" # secret leak search across history
+git log --oneline -S "SECRET" # بحث تسرب أسرار عبر السجل
 git log --oneline -S "password"
 git tag && git show v1.0.0 --stat
 cat > /tmp/gap-report.md <<'EOF'
-# Gap report after v1.0.0 (prioritized)
+# تقرير فجوات بعد v1.0.0 (مرتب أولوية)
 1. README run steps assume a local server not documented: add exact command.
 2. One mixed commit in projects unit: practice add -p discipline next unit.
 3. No contact form behavior: decide decorative vs real before publishing.
@@ -1726,10 +1726,10 @@ cat /tmp/gap-report.md`,
     ],
     playgroundMode: "readonly",
     code: `// git-unit-1-project-demo.js
-// Simulates acceptance-criteria verification over a project history.
-// Run with: node git-unit-1-project-demo.js
+// يحاكي تحقق معايير القبول عبر سجل مشروع.
+// شغّل بـ: node git-unit-1-project-demo.js
 
-// A miniature portfolio history built with the unit's rhythm.
+// سجل ملف أعمال مصغر بُني بإيقاع الوحدة.
 const history = [
   { id: "c1", message: "feat: initial portfolio structure", parents: [] },
   { id: "c2", message: "feat(portfolio): projects section structure", parents: ["c1"] },
@@ -1741,9 +1741,9 @@ const history = [
   { id: "c8", message: "merge: about content", parents: ["c6", "c7"] },
 ];
 const tags = { "v1.0.0": "c8" };
-const branches = ["main"]; // feature branches deleted after merging
+const branches = ["main"]; // فروع ميزات حُذفت بعد الدمج
 const workingTreeClean = true;
-const ignoredSecrets = true; // check-ignore proved .env blocked
+const ignoredSecrets = true; // check-ignore أثبت حظر .env
 
 const conventional = /^(feat|fix|docs|style|content|refactor|test|chore|merge)(\\(.+\\))?: .+/;
 const criteria = [

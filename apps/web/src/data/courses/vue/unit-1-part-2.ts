@@ -8,7 +8,7 @@ export const vueUnit1Part2Lessons: CourseLesson[] = [
     summaryAr:
       "بناء واجهات Vue 3.5 المعيارية عبر تدفق البيانات أحادي الاتجاه (`One-Way Data Flow`): تعريف الخصائص المطبّعة بـ`defineProps<Props>()` مع التفكيك التفاعلي للقيم الافتراضية في Vue 3.5، إطلاق الأحداث المطبّعة بـ`defineEmits<Emits>()`، تصميم القوالب المرنة بالمنافذ الافتراضية والمسمّاة ومحدودة النطاق (`Scoped Slots`) مع `defineSlots()`، وتبسيط الإدخالات المخصّصة عبر `defineModel()`.",
     summaryEn:
-      "Building modular Vue 3.5 interfaces with one-way data flow: typing props via `defineProps<Props>()` with Vue 3.5 Reactive Props Destructure defaults, emitting type-checked events via `defineEmits<Emits>()`, composing flexible layouts with default, named, and scoped slots plus `defineSlots()`, and building custom two-way inputs cleanly with `defineModel()`.",
+      "Building modular Vue 3.5 interfaces with one-way data flow: typing props via `defineProps<Props>()` with تفكيك خصائص تفاعلي Vue 3.5 defaults, emitting type-checked events via `defineEmits<Emits>()`, composing flexible layouts with default, named, and scoped slots plus `defineSlots()`, and building custom two-way inputs cleanly with `defineModel()`.",
     duration: "110 دقيقة",
     source: "https://vuejs.org/guide/components/props.html",
     prerequisitesAr: [
@@ -28,7 +28,7 @@ export const vueUnit1Part2Lessons: CourseLesson[] = [
     ],
     objectivesEn: [
       "Enforce one-way data flow (props down, events up) and avoid mutating incoming props directly.",
-      "Declare TypeScript-typed props via `defineProps<Props>()` with Vue 3.5 Reactive Props Destructure defaults and pass them safely to watchers.",
+      "Declare TypeScript-typed props via `defineProps<Props>()` with تفكيك خصائص تفاعلي Vue 3.5 defaults and pass them safely to watchers.",
       "Declare and emit strictly typed events using `defineEmits<Emits>()` with Vue's named-tuple syntax.",
       "Compose flexible wrapper components using default, named, and scoped slots typed via `defineSlots()`.",
       "Build custom form controls supporting `v-model`, named models, and modifiers using `defineModel()`.",
@@ -47,7 +47,7 @@ export const vueUnit1Part2Lessons: CourseLesson[] = [
       {
         title: {
           ar: "تدفق البيانات أحادي الاتجاه و`defineProps<Props>()` مع التفكيك التفاعلي في Vue 3.5",
-          en: "One-way data flow and `defineProps<Props>()` with Vue 3.5 Reactive Props Destructure",
+          en: "One-way data flow and `defineProps<Props>()` with تفكيك خصائص تفاعلي Vue 3.5",
         },
         paragraphs: {
           ar: [
@@ -71,7 +71,7 @@ export interface CourseCardProps {
   maxSeats?: number;
 }
 
-// Vue 3.5+ Reactive Props Destructure with native default values
+// تفكيك خصائص تفاعلي Vue 3.5+ بقيم افتراضية أصلية
 const {
   title,
   level = "beginner",
@@ -79,11 +79,11 @@ const {
   maxSeats = 30,
 } = defineProps<CourseCardProps>();
 
-// Compiler rewrites enrolledCount & maxSeats to props.enrolledCount / props.maxSeats
+// المترجم يعيد كتابة enrolledCount وmaxSeats لـprops.enrolledCount / props.maxSeats
 const seatsRemaining = computed(() => Math.max(0, maxSeats - enrolledCount));
 const isFull = computed(() => seatsRemaining.value === 0);
 
-// Wrap destructured props in a getter when passing to watch()
+// غلّف الخصائص المفككة في جالب عند التمرير لـwatch()
 watch(
   () => level,
   (nextLevel, prevLevel) => {
@@ -101,7 +101,7 @@ watch(
 </template>`,
           explanation: {
             ar: "نستخدم التفكيك التفاعلي في Vue 3.5 لتحديد القيم الافتراضية دون `withDefaults()`، ونشتقّ `seatsRemaining` بـ`computed()`، ونمرّر `() => level` إلى `watch()` للحفاظ على التتبّع التفاعلي.",
-            en: "Vue 3.5 Reactive Props Destructure supplies clean defaults without `withDefaults()`, `computed()` derives `seatsRemaining` reactively, and `() => level` preserves tracking inside `watch()`.",
+            en: "تفكيك خصائص تفاعلي Vue 3.5 supplies clean defaults without `withDefaults()`, `computed()` derives `seatsRemaining` reactively, and `() => level` preserves tracking inside `watch()`.",
           },
           expectedOutput: `Vue 3 Fundamentals
 المستوى: beginner — المقاعد المتبقية: 12`,
@@ -199,7 +199,7 @@ interface EnrollActionProps {
 
 const { courseId, maxSeats = 5 } = defineProps<EnrollActionProps>();
 
-// Vue 3.3+ / 3.5 concise named-tuple emit typing
+// كتابة إطلاق tuple مسمى موجزة Vue 3.3+ / 3.5
 const emit = defineEmits<{
   enroll: [payload: { courseId: string; seats: number }];
   cancel: [];
@@ -230,7 +230,7 @@ function submitEnrollment() {
             ar: "التصريح بالحدث `enroll` مع حمولة كائنية مطبّعة يضمن أمان الأنواع في الابن والأب، مع تحقق واضح قبل استدعاء `emit()`.",
             en: "Typing the `enroll` event with a structured payload ensures end-to-end type safety between child and parent, guarded by boundary validation before `emit()`.",
           },
-          expectedOutput: `// Parent receives strongly typed payload:
+          expectedOutput: `// الأب يستقبل حمولة مكتوبة النوع بقوة:
 { courseId: "vue-101", seats: 2 }`,
         },
         callout: {
@@ -299,7 +299,7 @@ defineSlots<{
             ar: "المكوّن العام `DataList` يجمع بين المنفذ المسمّى مع محتوى افتراضي (`#header` و`#empty`) والمنفذ محدود النطاق المطبّع بـ`defineSlots` (`#item`) لتمرير `item` من النوع `T` إلى الأب بأمان كامل.",
             en: "Generic `DataList` combines named slots with fallback content (`#header`, `#empty`) and a strongly typed scoped slot (`#item`) via `defineSlots()`, passing `item: T` back to the parent safely.",
           },
-          expectedOutput: `<!-- Parent usage -->
+          expectedOutput: `<!-- استخدام الأب -->
 <DataList title="الدروس" :items="lessons">
   <template #item="{ item, index }">
     <span>{{ index + 1 }}. {{ item.title }}</span>
@@ -385,7 +385,7 @@ const { label, maxLength = 80 } = defineProps<{
   maxLength?: number;
 }>();
 
-// Default v-model with built-in modifier handling (e.g. v-model.trim)
+// ربط v-model افتراضي بمعالجة معدِّل مدمجة (مثل v-model.trim)
 const [query, queryModifiers] = defineModel<string>({
   default: "",
   set(rawValue) {
@@ -394,7 +394,7 @@ const [query, queryModifiers] = defineModel<string>({
   },
 });
 
-// Named model bound via v-model:category="..."
+// نموذج مسمى مربوط عبر v-model:category="..."
 const category = defineModel<string>("category", { default: "all" });
 </script>
 
@@ -415,7 +415,7 @@ const category = defineModel<string>("category", { default: "all" });
             ar: "`defineModel()` يُغني عن كتابة `modelValue` و`update:modelValue` يدويًا، وتسمح الدالة `set()` بتطبيق معدّل `.trim` وتقييد الطول الأقصى عند حدود الإدخال.",
             en: "`defineModel()` replaces manual `modelValue` / `update:modelValue` plumbing, while `set()` applies the `.trim` modifier and enforces `maxLength` right at the input boundary.",
           },
-          expectedOutput: `<!-- Parent usage -->
+          expectedOutput: `<!-- استخدام الأب -->
 <SearchFilterInput
   v-model.trim="searchQuery"
   v-model:category="selectedCategory"
@@ -467,7 +467,7 @@ const category = defineModel<string>("category", { default: "all" });
         },
         prompt: {
           ar: "أنشئ مكوّنًا باسم `CourseRating.vue` يستقبل الخاصيتين `maxStars` (افتراضي `5`) و`readonly` (افتراضي `false`) عبر التفكيك التفاعلي في Vue 3.5، ويدعم `v-model` للقيمة الرقمية عبر `defineModel<number>({ default: 0 })`، ويُطلق حدث `rated` يحمل القيمة الجديدة عند النقر على نجمة.",
-          en: "Build `CourseRating.vue` accepting `maxStars` (default `5`) and `readonly` (default `false`) via Vue 3.5 Reactive Props Destructure, binding the numeric rating via `defineModel<number>({ default: 0 })`, and emitting a typed `rated` event when a star is clicked.",
+          en: "Build `CourseRating.vue` accepting `maxStars` (default `5`) and `readonly` (default `false`) via تفكيك خصائص تفاعلي Vue 3.5, binding the numeric rating via `defineModel<number>({ default: 0 })`, and emitting a typed `rated` event when a star is clicked.",
         },
         requirements: {
           ar: [
@@ -476,7 +476,7 @@ const category = defineModel<string>("category", { default: "all" });
             "أضف سمات إتاحة مناسبة (`aria-label` و`aria-pressed`) لكل زر نجمة.",
           ],
           en: [
-            "Use Vue 3.5 Reactive Props Destructure with `defineProps<Props>()` (no `withDefaults()`).",
+            "Use تفكيك خصائص تفاعلي Vue 3.5 with `defineProps<Props>()` (no `withDefaults()`).",
             "Guard clicks when `readonly` is `true` and clamp values between `1` and `maxStars`.",
             "Include accessible `aria-label` and `aria-pressed` attributes on each star button.",
           ],
@@ -658,10 +658,10 @@ interface FilterBarProps {
   totalCount: number;
 }
 
-// Vue 3.5 Reactive Props Destructure
+// تفكيك خصائص تفاعلي Vue 3.5
 const { title = "تصفية الدروس", totalCount } = defineProps<FilterBarProps>();
 
-// Two-way bound search input with .trim modifier support
+// إدخال بحث مربوط ثنائيًا بدعم معدِّل .trim
 const [search, modifiers] = defineModel<string>({
   default: "",
   set(value) {
@@ -865,7 +865,7 @@ import { onErrorCaptured, onMounted, onUnmounted, ref } from "vue";
 const capturedError = ref<string | null>(null);
 const mountedAt = ref<number | null>(null);
 
-// Lifecycle hooks MUST be registered synchronously during <script setup>
+// خطافات دورة حياة يجب تسجيلها تزامنيًا أثناء <script setup>
 onMounted(() => {
   mountedAt.value = Date.now();
   console.log("Boundary mounted");
@@ -874,7 +874,7 @@ onMounted(() => {
 onErrorCaptured((err, _instance, info) => {
   capturedError.value = err instanceof Error ? err.message : "خطأ غير متوقع";
   console.error("Captured descendant error in:", info);
-  // Returning false stops the error from propagating further up
+  // إرجاع false يوقف انتشار الخطأ أبعد صعودًا
   return false;
 });
 
@@ -899,7 +899,7 @@ function retry() {
             en: "This error boundary registers `onMounted`, `onErrorCaptured`, and `onUnmounted` synchronously at the top level of `<script setup>`, returning `false` to isolate descendant failures.",
           },
           expectedOutput: `Boundary mounted
-// If a child throws new Error("Failed to parse widget"):
+// إن رمى ابن new Error("Failed to parse widget"):
 Captured descendant error in: render function
 -> Renders fallback alert with "إعادة المحاولة" button`,
         },
@@ -1023,12 +1023,12 @@ const lessons = [
   { id: "l3", title: "تنظيف الموارد" },
 ];
 
-// Vue 3.5 useTemplateRef: explicit key + strong DOM element typing
+// Vue 3.5 useTemplateRef: مفتاح صريح + كتابة عنصر DOM قوية
 const searchInputEl = useTemplateRef<HTMLInputElement>("search-input");
 const rowEls = useTemplateRef<HTMLLIElement[]>("lesson-rows");
 
 onMounted(() => {
-  // Safe: DOM nodes are now mounted
+  // آمن: عقد DOM الآن مركّبة
   searchInputEl.value?.focus();
   console.log("Rendered rows:", rowEls.value?.length ?? 0);
 });
@@ -1057,8 +1057,8 @@ function highlightRow(index: number) {
             ar: "`useTemplateRef<HTMLInputElement>('search-input')` يفصل اسم السمة في القالب عن اسم المتغيّر في الشيفرة، ويمنح فحص أنواع دقيقًا لعنصر مفرد أو لمصفوفة عناصر `v-for`.",
             en: "`useTemplateRef<HTMLInputElement>('search-input')` decouples the template key from the TypeScript identifier and provides strict typing for both single elements and `v-for` element arrays.",
           },
-          expectedOutput: `// On mount:
-// Input element receives keyboard focus
+          expectedOutput: `// عند التركيب:
+// عنصر الإدخال يستقبل تركيز لوحة المفاتيح
 Rendered rows: 3`,
         },
         callout: {
@@ -1107,7 +1107,7 @@ const editInputEl = useTemplateRef<HTMLInputElement>("edit-input");
 async function appendEntry(text: string) {
   entries.value.push({ id: Date.now(), text });
 
-  // Wait for Vue to insert the new <li> before measuring scrollHeight
+  // انتظر Vue يدخل <li> الجديد قبل قياس scrollHeight
   await nextTick();
   if (listEl.value) {
     listEl.value.scrollTop = listEl.value.scrollHeight;
@@ -1116,7 +1116,7 @@ async function appendEntry(text: string) {
 
 async function openEditor() {
   isEditing.value = true;
-  // Wait for v-if="isEditing" to mount the input before focusing
+  // انتظر v-if="isEditing" يركّب الإدخال قبل التركيز
   await nextTick();
   editInputEl.value?.focus();
 }
@@ -1139,7 +1139,7 @@ async function openEditor() {
           expectedOutput: `// After clicking "إضافة سجل":
 // DOM inserts <li>تم إكمال التمرين</li>, then list scrolls smoothly to bottom.
 // After clicking "تعديل العنوان":
-// Input mounts and immediately receives keyboard focus.`,
+// الإدخال يركّب ويستقبل تركيز لوحة المفاتيح فورًا.`,
         },
         callout: {
           kind: "tip",
@@ -1201,7 +1201,7 @@ onUnmounted(() => {
   }
 });
 
-// Vue 3.5 onWatcherCleanup cancels stale requests on prop change AND unmount
+// onWatcherCleanup في Vue 3.5 يلغي طلبات قديمة عند تغير خاصية وفك التركيب
 watch(
   () => courseId,
   async (id) => {
@@ -1220,7 +1220,7 @@ watch(
       courseTitle.value = data.title;
     } catch (error) {
       if (error instanceof DOMException && error.name === "AbortError") {
-        return; // Expected cancellation; ignore quietly
+        return; // إلغاء متوقع؛ تجاهل بهدوء
       }
       console.error("Failed to load course", error);
     } finally {
@@ -1241,9 +1241,9 @@ watch(
             ar: "ننظّف مستمع `window` والمؤقّت داخل `onUnmounted()`، ونستخدم `onWatcherCleanup()` الجديدة في Vue 3.5 مع `AbortController` لإلغاء أي طلب `fetch` قديم عند تغيّر `courseId` أو تفكيك المكوّن.",
             en: "`onUnmounted()` tears down the `window` listener and interval, while Vue 3.5's `onWatcherCleanup()` paired with `AbortController` aborts stale `fetch` calls on both prop changes and component unmount.",
           },
-          expectedOutput: `// Rapidly switching courseId "vue-1" -> "vue-2":
-// Request for "vue-1" is aborted via AbortController (no race condition).
-// Unmounting removes keydown listener and clears interval (zero leaks).`,
+          expectedOutput: `// تبديل سريع courseId "vue-1" -> "vue-2":
+// طلب "vue-1" يُلغى عبر AbortController (لا حالة سباق).
+// فك التركيب يزيل مستمع keydown وينظّف الفاصل (صفر تسرب).`,
         },
         table: {
           title: {
@@ -1775,7 +1775,7 @@ export function useViewport(compactBreakpoint = 768) {
 
   const isCompact = computed(() => width.value < compactBreakpoint);
 
-  // Return a plain object of refs so callers can safely destructure
+  // أعد كائنًا عاديًا من refs ليستطيع المنادون التفكيك بأمان
   return {
     width: readonly(width),
     isCompact,
@@ -1785,9 +1785,9 @@ export function useViewport(compactBreakpoint = 768) {
             ar: "تُدير `useViewport` مستمع `resize` وتنظّفه تلقائيًا عند تفكيك المكوّن المستدعي، وتُعيد كائنًا عاديًا من مراجع للقراءة فقط (`readonly(width)` و`isCompact`) يمكن تفكيكه بأمان.",
             en: "`useViewport` manages and cleans up the `resize` listener tied to the caller's lifecycle, returning a plain object of read-only refs safe for destructuring.",
           },
-          expectedOutput: `// Inside any component <script setup lang="ts">:
+          expectedOutput: `// داخل أي مكوّن <script setup lang="ts">:
 const { width, isCompact } = useViewport(900);
-// width.value -> 1280, isCompact.value -> false (updates reactively on resize)`,
+// width.value -> 1280 وisCompact.value -> false (يُحدّث تفاعليًا عند تغيير الحجم)`,
         },
         callout: {
           kind: "tip",
@@ -1834,7 +1834,7 @@ export function useFetchJson<T>(url: MaybeRefOrGetter<string>) {
   const isLoading = ref(false);
 
   watchEffect(async () => {
-    // Normalizes plain strings, Ref<string>, ComputedRef<string>, and () => string
+    // يُطبّع سلاسل عادية وRef<string> وComputedRef<string> و() => string
     const resolvedUrl = toValue(url);
     const controller = new AbortController();
     onWatcherCleanup(() => controller.abort());
@@ -1868,7 +1868,7 @@ export function useFetchJson<T>(url: MaybeRefOrGetter<string>) {
             ar: "`toValue(url)` داخل `watchEffect()` يجعل `useFetchJson` تعمل بالسلاسة نفسها مع رابط ثابت أو `ref` أو دالة قراءة `() => ...`، مع إلغاء الطلبات السابقة تلقائيًا.",
             en: "Calling `toValue(url)` inside `watchEffect()` lets `useFetchJson` accept a static URL, a `ref`, or a getter `() => ...` while automatically aborting stale requests.",
           },
-          expectedOutput: `// All three call sites work identically:
+          expectedOutput: `// مواضع الاستدعاء الثلاثة تعمل بتطابق:
 useFetchJson<Course[]>("/api/courses");
 useFetchJson<Course[]>(endpointRef);
 useFetchJson<Course>(() => \`/api/courses/\${courseId}\`);`,
@@ -1941,7 +1941,7 @@ export interface AuthContext {
   signOut: () => void;
 }
 
-// Unique typed key prevents name collisions and infers AuthContext automatically
+// مفتاح مكتوب النوع فريد يمنع تصادم أسماء ويستنتج AuthContext تلقائيًا
 export const AuthKey: InjectionKey<AuthContext> = Symbol("sanad-auth-context");
 
 export function provideAuth(): AuthContext {
@@ -1957,7 +1957,7 @@ export function provideAuth(): AuthContext {
   }
 
   const context: AuthContext = {
-    // Protect invariants: descendants can read user, never mutate it directly
+    // احمِ الثوابت: الأحفاد يقرؤون user، أبدًا يعدّلونه مباشرة
     user: readonly(user),
     isAuthenticated,
     signIn,
@@ -1979,12 +1979,12 @@ export function useAuth(): AuthContext {
             ar: "نجمع بين `InjectionKey<AuthContext>` و`readonly(user)` ودوال التعديل الصريحة (`signIn`/`signOut`) مع دالة `useAuth()` التي تضمن وجود المزوّد وتلغي الحاجة لفحص `undefined` في كل مكوّن مستهلك.",
             en: "Combining `InjectionKey<AuthContext>`, `readonly(user)`, explicit mutators (`signIn`/`signOut`), and a throwing `useAuth()` helper yields strict type safety and centralized state ownership.",
           },
-          expectedOutput: `// In ancestor AppShell.vue:
+          expectedOutput: `// في سلف AppShell.vue:
 provideAuth();
 
-// In any deep descendant UserMenu.vue:
+// في أي حفيد عميق UserMenu.vue:
 const { user, isAuthenticated, signOut } = useAuth();
-// user.value.role = "instructor" -> TypeScript compile error & Vue runtime warning!`,
+// user.value.role = "instructor" -> خطأ ترجمة TypeScript وتحذير تشغيل Vue!`,
         },
         callout: {
           kind: "security",
@@ -2026,7 +2026,7 @@ interface Enrollment {
   courseTitle: string;
 }
 
-// Explicit provenance + effortless aliasing when two composables share names
+// مصدر صريح + تسمية مستعارة بلا جهد حين تتشارك مركّبتان أسماء
 const { user, isAuthenticated, signOut } = useAuth();
 const { isCompact } = useViewport(768);
 const {
@@ -2057,10 +2057,10 @@ const {
             ar: "كل خاصية في المكوّن لها مصدر صريح واضح (`useAuth` و`useViewport` و`useFetchJson`) مع إعادة تسمية فورية عند التفكيك (`isLoading: isEnrollmentsLoading`) ودعم كامل لـTypeScript.",
             en: "Every reactive value has clear provenance (`useAuth`, `useViewport`, `useFetchJson`), effortless destructuring aliasing (`isLoading: isEnrollmentsLoading`), and complete TypeScript inference.",
           },
-          expectedOutput: `// Clear, collision-free composition:
-// user -> from useAuth()
-// isCompact -> from useViewport(768)
-// enrollments / isEnrollmentsLoading -> from useFetchJson(...)`,
+          expectedOutput: `// تركيب واضح بلا تصادم:
+// user -> من useAuth()
+// isCompact -> من useViewport(768)
+// enrollments / isEnrollmentsLoading -> من useFetchJson(...)`,
         },
         table: {
           title: {

@@ -63,10 +63,10 @@ console.log(card instanceof Element);     // true
 console.log(card instanceof Node);        // true
 console.log(card instanceof EventTarget); // true
 
-// Node-level vs Element-level traversal
-console.log(card.childNodes.length); // includes whitespace Text & Comment nodes
-console.log(card.children.length);   // only Element children
-console.log(card.firstChild.nodeType === Node.TEXT_NODE); // often true
+// عبور مستوى عقدة مقابل مستوى عنصر
+console.log(card.childNodes.length); // يشمل عقد Text وComment بيضاء المسافة
+console.log(card.children.length);   // أبناء Element فقط
+console.log(card.firstChild.nodeType === Node.TEXT_NODE); // غالبًا true
 console.log(card.firstElementChild.tagName);              // e.g. "H2"`,
           explanation: {
             ar: "كل `HTMLElement` هو أيضًا `Element` و`Node` و`EventTarget`. اعتمد على خصائص `Element` (`children`, `firstElementChild`) لتجنّب العقد النصية المخفية الناتجة عن تنسيق HTML.",
@@ -205,11 +205,11 @@ H2`,
     li.dataset.userId = String(user.id);
     li.classList.add("user-row");
     li.classList.toggle("is-active", user.active);
-    li.textContent = user.name; // Safe: never parses HTML
+    li.textContent = user.name; // آمن: أبدًا يحلّل HTML
     fragment.append(li);
   }
 
-  // Atomic swap in a single DOM mutation
+  // تبديل ذرّي في تعديل DOM واحد
   listEl.replaceChildren(fragment);
 }`,
           expectedOutput: "[يظهر في القائمة] أسماء المستخدمين كنص آمن، كل صف:\n<li class=\"user-row is-active\" data-user-id=\"1\">الاسم</li>\n(صنف is-active للنشطين فقط، وتُستبدل القائمة كلها دفعة واحدة)",
@@ -249,17 +249,17 @@ H2`,
         },
         code: {
           language: "JavaScript",
-          snippet: `// ❌ Bad: read-write interleaved (causes layout thrashing)
+          snippet: `// ❌ سيئ: قراءة-كتابة متداخلة (يسبب ضرب تخطيط)
 for (const box of boxes) {
-  const w = box.offsetWidth;          // forces layout on every iteration after 1st write!
-  box.style.height = \`\${w * 0.5}px\`; // invalidates layout
+  const w = box.offsetWidth;          // يفرض تخطيطًا كل تكرار بعد أول كتابة!
+  box.style.height = \`\${w * 0.5}px\`; // يبطل التخطيط
 }
 
-// ✅ Good: batch reads first, then batch writes
-const widths = boxes.map((box) => box.offsetWidth); // 1 layout pass
+// ✅ جيد: اجمع القراءات أولًا، ثم اجمع الكتابات
+const widths = boxes.map((box) => box.offsetWidth); // مرور تخطيط واحد
 requestAnimationFrame(() => {
   boxes.forEach((box, i) => {
-    box.style.height = \`\${widths[i] * 0.5}px\`; // writes grouped together
+    box.style.height = \`\${widths[i] * 0.5}px\`; // كتابات مجمعة معًا
   });
 });`,
           expectedOutput: "لا خرج في وحدة التحكم؛ بصريًا يصبح ارتفاع كل صندوق نصف عرضه:\nbox.style.height = (offsetWidth × 0.5)px\n(النسخة الجيدة: قراءة واحدة مجمّعة ثم كتابة مجمّعة، بلا اهتزاز تخطيط)",
@@ -343,14 +343,14 @@ requestAnimationFrame(() => {
         solution: {
           language: "JavaScript",
           code: `function equalizeHeights(cards) {
-  // Read phase
+  // مرحلة قراءة
   const heights = cards.map((card) => {
     card.style.minHeight = "";
     return card.getBoundingClientRect().height;
   });
   const maxHeight = Math.max(0, ...heights);
 
-  // Write phase (batched)
+  // مرحلة كتابة (مجمعة)
   requestAnimationFrame(() => {
     for (const card of cards) {
       card.style.minHeight = \`\${Math.ceil(maxHeight)}px\`;
@@ -373,7 +373,7 @@ requestAnimationFrame(() => {
     takeawaysEn: [
       "DOM nodes follow `EventTarget → Node → Element → HTMLElement`; use `Element`-level traversal to skip whitespace text nodes.",
       "`querySelectorAll` returns a static `NodeList`, while `getElementsBy*` and `children` return live `HTMLCollection`s without `.forEach()`.",
-      "Use `createElement`, `textContent`, `DocumentFragment`, and `replaceChildren` for XSS-safe, atomic updates.",
+      "Use `createElement`, `textContent`, `DocumentFragment`, and `replaceChildren` for آمن من XSS, atomic updates.",
       "Prevent layout thrashing by separating geometry reads from style writes (ideally writing inside `requestAnimationFrame`).",
     ],
     glossary: [
@@ -486,7 +486,7 @@ requestAnimationFrame(() => {
     const inputEl = document.querySelector("#itemInput");
     const statsEl = document.querySelector("#stats");
 
-    // Live HTMLCollection vs initial Static NodeList snapshot
+    // HTMLCollection حية مقابل لقطة NodeList ثابتة أولية
     const liveItems = listEl.children;
     const initialStatic = document.querySelectorAll("#list > li");
 
@@ -501,7 +501,7 @@ requestAnimationFrame(() => {
       const li = document.createElement("li");
       li.dataset.itemId = String(id);
       const span = document.createElement("span");
-      span.textContent = text; // XSS-safe
+      span.textContent = text; // آمن من XSS
       const btn = document.createElement("button");
       btn.type = "button";
       btn.textContent = "تبديل";
@@ -789,7 +789,7 @@ toolbar.addEventListener("click", (e) => {
   if (action === "toggle" && row) row.classList.toggle("is-done");
 }, { signal: controller.signal });
 
-// Later, on cleanup: removes every listener sharing controller.signal
+// لاحقًا، عند التنظيف: يزيل كل مستمع يشارك controller.signal
 // controller.abort();`,
           expectedOutput: "عند نقر زر delete داخل صف: يُحذف الصف من القائمة.\nعند نقر toggle: يُضاف/يُزال صنف is-done عن الصف.\n(نقر خارج [data-action] لا يفعل شيئًا)",
           explanation: {
@@ -815,7 +815,7 @@ toolbar.addEventListener("click", (e) => {
         },
         code: {
           language: "JavaScript",
-          snippet: `// Accessible keyboard Escape + bubbling focusin/focusout
+          snippet: `// Escape لوحة مفاتيح ميسّر + focusin/focusout فقاعي
 const drawer = document.querySelector("#drawer");
 drawer.addEventListener("focusin", () => drawer.classList.add("has-focus"));
 drawer.addEventListener("focusout", (e) => {
@@ -1270,7 +1270,7 @@ drawer.addEventListener("keydown", (e) => {
 
   const payload = {
     ...Object.fromEntries(data),
-    topics: data.getAll("topic"), // preserves every checked checkbox
+    topics: data.getAll("topic"), // يحفظ كل خانة اختيار مؤشرة
     age: Number(data.get("age")),
   };
   console.log(payload);
@@ -1693,7 +1693,7 @@ function getFieldMessage(input) {
         return;
       }
 
-      // Double-submit lock (client UX only — always re-validate on server!)
+      // قفل إرسال مزدوج (تجربة عميل فقط — أعد التحقق على الخادم دائمًا!)
       submitBtn.disabled = true;
       submitBtn.setAttribute("aria-busy", "true");
       submitBtn.textContent = "جارٍ الإرسال…";

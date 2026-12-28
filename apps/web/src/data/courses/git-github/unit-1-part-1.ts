@@ -104,14 +104,14 @@ export const gitGithubUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet: `mkdir demo && cd demo && git init
-echo "hello snapshot" > note.txt
+echo "لقطة مرحبا" > note.txt
 git hash-object -w note.txt
-# prints a 40-char hash, e.g. 3f8a... (same content, same hash everywhere)
+# يطبع تجزئة 40 حرفًا، مثل 3f8a... (نفس المحتوى، نفس التجزئة في كل مكان)
 git cat-file -t <hash>    # blob
-git cat-file -p <hash>    # hello snapshot
-echo "hello snapshot!" > note.txt
-git hash-object note.txt   # a totally different hash: one char changed
-ls .git/objects            # objects stored by hash prefix folders`,
+git cat-file -p <hash>    # لقطة مرحبا
+echo "لقطة مرحبا!" > note.txt
+git hash-object note.txt   # تجزئة مختلفة تمامًا: تغيّر حرف واحد
+ls .git/objects            # كائنات مخزنة بمجلدات بادئة التجزئة`,
           explanation: {
             ar: "ندفع محتوى إلى قاعدة الكائنات ونقرأه ببصمته، ثم نرى أن تغيير حرف واحد ينتج بصمة جديدة كليًا؛ هذا هو التوجيه بالمحتوى بيدك.",
             en: "We push content into the object database and read it by hash, then see one changed character produce a wholly new hash; that is content addressing in your hands.",
@@ -151,13 +151,13 @@ ls .git/objects            # objects stored by hash prefix folders`,
           snippet: `echo "version one" > app.txt
 git add app.txt && git commit -m "feat: first version"
 echo "version two" > app.txt
-git diff              # working tree vs index: shows version two change
+git diff              # شجرة العمل مقابل الفهرس: يعرض تغيير النسخة الثانية
 git add app.txt
-git diff              # silent: working tree == index now
-git diff --staged     # index vs HEAD: what the next commit will contain
+git diff              # صامت: شجرة العمل == الفهرس الآن
+git diff --staged     # الفهرس مقابل HEAD: ما سيحتويه الالتزام التالي
 echo "version three (experiment)" > app.txt
-git status            # app.txt both staged AND modified: three versions exist
-git commit -m "feat: second version"   # commits version two, not three`,
+git status            # app.txt مُجهَّز ومعدَّل معًا: ثلاث نسخ موجودة
+git commit -m "feat: second version"   # يلتزم النسخة الثانية، لا الثالثة`,
           explanation: {
             ar: "نفس الملف بثلاث نسخ في ثلاث مناطق، والمقارنات الثلاث تكشف كل نسخة؛ الـ`Commit` يأخذ نسخة التحضير لا أحدث تحرير في المحرر.",
             en: "The same file in three versions across three areas, revealed by the three comparisons; the commit takes the index version, not the editor's latest edit.",
@@ -282,13 +282,13 @@ git commit -m "feat: second version"   # commits version two, not three`,
         code: {
           language: "bash",
           snippet: `cat .git/HEAD                 # ref: refs/heads/main
-cat .git/refs/heads/main      # one commit hash: the whole branch
+cat .git/refs/heads/main      # تجزئة التزام واحدة: الفرع كله
 ls .git                       # HEAD  config  index  objects  refs  hooks
-git log --oneline             # history = following parent links from HEAD
-git reflog                    # where HEAD has pointed recently: your safety net
-# A branch is a 41-byte pointer, so this is instant at any project size:
+git log --oneline             # السجل = تتبع روابط الأب من HEAD
+git reflog                    # أين أشار HEAD مؤخرًا: شبكة أمانك
+# الفرع مؤشر 41 بايت، فهذا فوري بأي حجم مشروع:
 git branch experiment
-cat .git/refs/heads/experiment   # same hash as main, until commits diverge`,
+cat .git/refs/heads/experiment   # نفس تجزئة main، حتى تتباعد الالتزامات`,
           explanation: {
             ar: "الفرع ملف صغير فيه بصمة، و`HEAD` يشير إلى الفرع الحالي، و`reflog` يتذكر مواضع مؤشراتك السابقة؛ لا نسخ مشاريع في أي مكان.",
             en: "A branch is a small file holding a hash, HEAD points at the current branch, and reflog remembers your pointers' past positions; no project copies anywhere.",
@@ -373,14 +373,14 @@ cat .git/refs/heads/experiment   # same hash as main, until commits diverge`,
         solution: {
           language: "bash",
           code: `git cat-file -t HEAD              # commit
-git cat-file -p HEAD              # tree <hash>, parent, author, message
+git cat-file -p HEAD              # tree <hash> والأب والمؤلف والرسالة
 git cat-file -p HEAD^{tree}       # 100644 blob <hash>  README.md
                                   # 040000 tree <hash>  src
-git cat-file -p HEAD:src          # tree of src/: names + blob hashes
-git cat-file -p HEAD:src/app.js   # blob content only: no file name inside
+git cat-file -p HEAD:src          # شجرة src/: أسماء + تجزئات blobs
+git cat-file -p HEAD:src/app.js   # محتوى blob فقط: لا اسم ملف داخله
 git cat-file -t HEAD:src/app.js   # blob
 echo "one char changed" >> src/app.js
-git hash-object src/app.js        # new hash, differs from stored blob`,
+git hash-object src/app.js        # تجزئة جديدة، تختلف عن blob المخزن`,
           explanation: {
             ar: "السلسلة كاملة: `Commit` يشير إلى `Tree` جذري، والـ`Tree` يحمل الأسماء وبصمات ما تحتها، والـ`Blob` محتوى أعمى عن اسمه؛ وتغيير حرف يصنع بصمة جديدة.",
             en: "The full chain: commit points to root tree, trees carry names and hashes below them, the blob is content blind to its name; one changed character makes a new hash.",
@@ -414,17 +414,17 @@ git hash-object src/app.js        # new hash, differs from stored blob`,
         },
         solution: {
           language: "bash",
-          code: `echo "HEAD version" > state.txt
+          code: `echo "نسخة HEAD" > state.txt
 git add state.txt && git commit -m "feat: head version"
 echo "STAGED version" > state.txt
 git add state.txt
-echo "WORKING version" > state.txt
-git show HEAD:state.txt     # HEAD version
-git show :state.txt         # STAGED version (index)
-cat state.txt               # WORKING version
+echo "نسخة العمل" > state.txt
+git show HEAD:state.txt     # نسخة HEAD
+git show :state.txt         # نسخة مُجهَّزة (الفهرس)
+cat state.txt               # نسخة العمل
 git commit -m "feat: staged version"
-git show HEAD:state.txt     # STAGED version: the snapshot took the index
-git status                  # state.txt still modified: WORKING is outside`,
+git show HEAD:state.txt     # نسخة مُجهَّزة: اللقطة أخذت الفهرس
+git status                  # state.txt ما زال معدَّلًا: نسخة العمل خارجًا`,
           explanation: {
             ar: "ثلاث نسخ حقيقية متعايشة، لكل منها أمر عرض، واللقطة أخذت نسخة التحضير وحدها تاركة تجربة شجرة العمل حرة لخطوة تالية.",
             en: "Three real coexisting versions, each with its display command, and the snapshot took only the index version, leaving the working-tree experiment free for a next step.",
@@ -485,15 +485,15 @@ git status                  # state.txt still modified: WORKING is outside`,
     ],
     playgroundMode: "readonly",
     code: `// git-mental-model-objects-demo.js
-// Simulates Git's content-addressable object database and three areas.
-// Run with: node git-mental-model-objects-demo.js
+// يحاكي قاعدة كائنات Git القابلة للعنونة بالمحتوى والمناطق الثلاث.
+// شغّل بـ: node git-mental-model-objects-demo.js
 
 const crypto = require("crypto");
 const hash = (text) =>
   crypto.createHash("sha1").update(text).digest("hex").slice(0, 10);
 
-// Object database: hash -> object. Content addressing means the
-// same content always lands on the same address (deduplication).
+// قاعدة الكائنات: تجزئة -> كائن. العنونة بالمحتوى تعني أن
+// نفس المحتوى يصل دائمًا لنفس العنوان (إزالة تكرار).
 const objects = new Map();
 function store(type, body) {
   const id = hash(type + " " + body);
@@ -506,13 +506,13 @@ const tree = (entries) =>
 const commit = (treeId, parent, message) =>
   store("commit", "tree " + treeId + "\\nparent " + parent + "\\n" + message);
 
-// Three areas: working tree (disk), index (next snapshot), HEAD.
+// ثلاث مناطق: شجرة العمل (القرص)، الفهرس (اللقطة التالية)، HEAD.
 const workingTree = { "index.html": "<h1>v1</h1>", "style.css": "body{}" };
 let index = {};
 let head = null;
 
 function stage(name) {
-  index[name] = blob(workingTree[name]); // add = instant copy of content
+  index[name] = blob(workingTree[name]); // add = نسخ فوري للمحتوى
 }
 function commitIndex(message) {
   const entries = Object.keys(index).sort().map((name) => ({ name, id: index[name] }));
@@ -524,7 +524,7 @@ function commitIndex(message) {
 Object.keys(workingTree).forEach(stage);
 const first = commitIndex("feat: landing page v1");
 
-// Edit one file, stage it, then keep editing: three versions exist.
+// عدّل ملفًا، جهّزه، ثم واصل التعديل: ثلاث نسخ موجودة.
 workingTree["index.html"] = "<h1>v2 staged</h1>";
 stage("index.html");
 workingTree["index.html"] = "<h1>v3 experiment</h1>";
@@ -701,11 +701,11 @@ console.log("objects stored:", objects.size, "(snapshots share unchanged blobs)"
 git config --global user.name "Your Name"
 git config --global user.email "you@example.com"
 git config --global init.defaultBranch main
-git config --global core.editor "code --wait"   # an editor you know
-git config --list --show-origin | head -20      # where each setting lives
-# Inside one client repo only, override identity locally:
+git config --global core.editor "code --wait"   # محرر تعرفه
+git config --list --show-origin | head -20      # أين يعيش كل إعداد
+# داخل مستودع عميل واحد فقط، تجاوز الهوية محليًا:
 # git config user.email "you@client-company.example"
-git config user.email   # effective value here: local wins over global`,
+git config user.email   # القيمة الفعالة هنا: المحلي يفوز على العام`,
           explanation: {
             ar: "هوية وفرع افتراضي ومحرر على المستوى العام مرة واحدة، وتجاوز محلي عند الحاجة، مع إثبات مصدر كل إعداد بدل التخمين.",
             en: "Identity, default branch and editor set globally once, local override when needed, with each setting's origin proven instead of guessed.",
@@ -742,17 +742,17 @@ git config user.email   # effective value here: local wins over global`,
         },
         code: {
           language: "bash",
-          snippet: `# Case A: project born here (new or existing local files)
+          snippet: `# حالة A: مشروع وُلد هنا (ملفات محلية جديدة أو موجودة)
 cd ~/projects/landing-page
 git init
-git status            # untracked files, no commits yet, branch main
+git status            # ملفات غير متتبعة، بلا التزامات بعد، فرع main
 
-# Case B: project already exists somewhere with history
+# حالة B: مشروع موجود أصلًا في مكان ما بسجل
 cd ~/projects
 git clone https://github.com/example/some-library.git
 cd some-library
-git remote -v         # origin points at the source
-git log --oneline -3  # full history arrived with the clone`,
+git remote -v         # origin يشير للمصدر
+git log --oneline -3  # السجل الكامل وصل مع الاستنساخ`,
           explanation: {
             ar: "بدايتان مختلفتان جوهريًا: `init` تاريخ يبدأ عندك بلا ريموت، و`clone` تاريخ موروث كامل مع ريموت `origin` جاهز للتزامن.",
             en: "Two essentially different starts: init begins history with you and no remote; clone inherits full history with an origin remote ready to synchronize.",
@@ -863,14 +863,14 @@ git log --oneline -3  # full history arrived with the clone`,
         code: {
           language: "bash",
           snippet: `cat > .gitignore <<'EOF'
-# Dependencies and build output: regenerated, never committed
+# اعتماديات ومخرجات بناء: تُولَّد من جديد، أبدًا تُتلتزم
 node_modules/
 dist/
 build/
-# Secrets and local environment
+# أسرار وبيئة محلية
 .env
 .env.local
-# OS and editor noise
+# ضجيج نظام تشغيل ومحرر
 .DS_Store
 .idea/
 *.log
@@ -884,9 +884,9 @@ Open index.html in a browser. No build step.
 Learning project; layout complete, form is decorative.
 EOF
 git status
-git check-ignore -v .env        # proves which pattern ignores it
+git check-ignore -v .env        # يثبت أي نمط يتجاهله
 git add .gitignore README.md index.html style.css
-git diff --staged --stat        # review exactly what enters history
+git diff --staged --stat        # راجع بالضبط ما يدخل السجل
 git commit -m "feat: initial landing page structure"
 git log --stat -1`,
           explanation: {
@@ -980,11 +980,11 @@ printf "node_modules/\\ndist/\\n.env\\n.DS_Store\\n*.log\\n" > .gitignore
 echo "SECRET=dummy" > .env
 git check-ignore -v .env     # .gitignore:3:.env  .env
 printf "# Landing Page\\nPractice page. Open index.html to run.\\n" > README.md
-git status                   # .env must NOT appear as untracked
+git status                   # .env يجب ألا يظهر غير متتبع
 git add .gitignore README.md index.html style.css
 git diff --staged --stat
 git commit -m "feat: initial landing page structure"
-git log --stat -1            # exactly the intended files`,
+git log --stat -1            # بالضبط الملفات المقصودة`,
           explanation: {
             ar: "هوية موثقة المصدر، وتجاهل مختبَر قبل التحضير فلا يظهر السر في `status` أصلًا، ولقطة أولى نظيفة مثبتة بالإحصاء.",
             en: "Identity with proven origin, ignoring tested before staging so the secret never appears in status, and a clean first snapshot proven by stat.",
@@ -1022,13 +1022,13 @@ git log --stat -1            # exactly the intended files`,
 git add debug.log && git commit -m "chore: add debug log by mistake"
 echo "*.log" >> .gitignore
 echo "run 2" >> debug.log
-git status              # still modified: ignore does not untrack
+git status              # ما زال معدَّلًا: التجاهل لا يلغي التتبع
 git rm --cached debug.log
-ls debug.log            # still on disk
+ls debug.log            # ما زال على القرص
 git add .gitignore
 git commit -m "chore: stop tracking debug logs"
 echo "run 3" >> debug.log
-git status              # silent about debug.log: now truly ignored`,
+git status              # صامت عن debug.log: الآن متجاهَل حقًا`,
           explanation: {
             ar: "التجاهل وحده لا يكفي لملف ملتزم؛ الإخراج من التحضير بـ`--cached` مع التزام الإخراج هو ما يجعل النمط يعمل من الآن فصاعدًا.",
             en: "Ignoring alone does not suffice for a committed file; removing from the index with --cached and committing that removal is what makes the pattern work from now on.",
@@ -1089,10 +1089,10 @@ git status              # silent about debug.log: now truly ignored`,
     ],
     playgroundMode: "readonly",
     code: `// git-setup-first-repo-demo.js
-// Simulates .gitignore pattern matching and config level overrides.
-// Run with: node git-setup-first-repo-demo.js
+// يحاكي مطابقة أنماط .gitignore وتجاوزات مستويات الإعدادات.
+// شغّل بـ: node git-setup-first-repo-demo.js
 
-// --- Config levels: local overrides global overrides system ---
+// --- مستويات الإعدادات: المحلي يتجاوز العام يتجاوز النظام ---
 const config = {
   system: { "core.autocrlf": "true" },
   global: { "user.name": "Sara", "user.email": "sara@example.com", "init.defaultBranch": "main" },
@@ -1105,10 +1105,10 @@ function effective(key) {
   return key + " is unset";
 }
 console.log(effective("user.name"));
-console.log(effective("user.email")); // local wins inside the client repo
+console.log(effective("user.email")); // المحلي يفوز داخل مستودع العميل
 console.log(effective("init.defaultBranch"));
 
-// --- .gitignore matching (simplified pattern language) ---
+// --- مطابقة .gitignore (لغة أنماط مبسطة) ---
 const patterns = ["node_modules/", "dist/", ".env", ".DS_Store", "*.log", "!important.log"];
 function matches(pattern, path) {
   if (pattern.endsWith("/")) return path.startsWith(pattern) || path.includes("/" + pattern);
@@ -1116,7 +1116,7 @@ function matches(pattern, path) {
   return path === pattern || path.endsWith("/" + pattern);
 }
 function isIgnored(path, tracked) {
-  if (tracked) return false; // ignore never untracks a committed file
+  if (tracked) return false; // التجاهل أبدًا لا يلغي تتبع ملف ملتزم
   let ignored = false;
   for (const raw of patterns) {
     const negated = raw.startsWith("!");
@@ -1296,15 +1296,15 @@ for (const [path, tracked] of files) {
         },
         code: {
           language: "bash",
-          snippet: `git status              # read the scene before touching anything
-git diff                # unstaged edits, read like a reviewer
-git add src/auth.js     # stage with intent, by name
+          snippet: `git status              # اقرأ المشهد قبل لمس أي شيء
+git diff                # تعديلات غير مجهزة، تُقرأ كمراجع
+git add src/auth.js     # جهّز بقصد، بالاسم
 git status -s           # M  src/auth.js   (staged)
                          #  M src/app.js    (modified, unstaged)
                          # ?? notes.txt     (untracked)
-git diff --staged       # exactly what the next snapshot contains
+git diff --staged       # بالضبط ما تحتويه اللقطة التالية
 git commit -m "fix(auth): reject expired tokens before session lookup"
-git status              # clean except what you deliberately left out`,
+git status              # نظيف عدا ما تركته عمدًا`,
           explanation: {
             ar: "الدورة الكاملة بترتيبها: قراءة المشهد، ومراجعة غير المحضّر، وتحضير مقصود، ومراجعة المحضّر، ثم التزام برسالة قصد.",
             en: "The full cycle in order: read the scene, review unstaged, stage deliberately, review staged, then commit with an intent message.",
@@ -1341,16 +1341,16 @@ git status              # clean except what you deliberately left out`,
         },
         code: {
           language: "bash",
-          snippet: `# One file, three intents mixed: bug fix + rename + experiment
+          snippet: `# ملف واحد، ثلاث نيات مختلطة: إصلاح خطأ + إعادة تسمية + تجربة
 git add -p src/cart.js
-# Hunk 1: fix total calculation      -> y
-# Hunk 2: rename variable subtotal   -> n   (leave for its own commit)
-# Hunk 3: experimental discount code -> n   (leave in working tree)
-git diff --staged        # only the bug fix is staged
+# جزء 1: إصلاح حساب المجموع      -> y
+# جزء 2: إعادة تسمية متغير subtotal   -> n   (اتركه لالتزامه الخاص)
+# جزء 3: كود خصم تجريبي -> n   (اتركه في شجرة العمل)
+git diff --staged        # إصلاح الخطأ فقط مجهَّز
 git commit -m "fix(cart): include tax in order total"
-git add -p src/cart.js   # now stage the rename hunks
+git add -p src/cart.js   # الآن جهّز أجزاء إعادة التسمية
 git commit -m "refactor(cart): rename subtotal to itemsTotal"
-git status               # experiment still uncommitted, by design`,
+git status               # التجربة ما زالت غير ملتزمة، بالتصميم`,
           explanation: {
             ar: "جلسة واحدة مخلوطة تُفكك إلى لقطتين ذريتين بقرار لكل مقطع، والتجربة تبقى في شجرة العمل دون أن تلوث أي لقطة.",
             en: "One mixed session is dismantled into two atomic snapshots by a decision per hunk, and the experiment stays in the working tree polluting no snapshot.",
@@ -1384,7 +1384,7 @@ git status               # experiment still uncommitted, by design`,
                 "One intent in known files",
                 "git add <files> by name",
                 "Fast, deliberate, checked by status",
-                "Forgetting a new untracked file of the same intent",
+                "Forgetting a ملف جديد غير متتبع of the same intent",
               ],
             },
             {
@@ -1470,10 +1470,10 @@ git log --oneline -5
 # e4f5g6h feat(cart): add discount code field
 # i7j8k9l docs(readme): document local setup steps
 
-# Forgot a test file from the same intent, not yet pushed:
+# نسيت ملف اختبار من نفس النية، لم يُدفع بعد:
 git add tests/auth.test.js
 git commit --amend --no-edit
-git log --oneline -1   # same message, new hash, test now included`,
+git log --oneline -1   # نفس الرسالة، تجزئة جديدة، الاختبار الآن مشمول`,
           explanation: {
             ar: "رسالة بنوع ونطاق ووصف أمرّي وجسم يشرح لماذا ومرجع قضية، ثم إلحاق ملف منسي بآخر لقطة قبل نشرها بـ`--amend`.",
             en: "A message with type, scope, imperative description, why-body and issue reference, then attaching a forgotten file to the last snapshot before publishing via --amend.",
@@ -1557,17 +1557,17 @@ git log --oneline -1   # same message, new hash, test now included`,
         },
         solution: {
           language: "bash",
-          code: `# After making the three mixed edits in src/cart.js:
-git diff src/cart.js          # read all three intents mixed
-git add -p src/cart.js        # y only on the bug-fix hunk
-git diff --staged             # verify: fix alone
+          code: `# بعد إجراء التعديلات الثلاثة المختلطة في src/cart.js:
+git diff src/cart.js          # اقرأ النيات الثلاث مختلطة
+git add -p src/cart.js        # y على جزء إصلاح الخطأ فقط
+git diff --staged             # تحقق: الإصلاح وحده
 git commit -m "fix(cart): include tax in order total"
-git add -p src/cart.js        # y only on the rename hunk
+git add -p src/cart.js        # y على جزء إعادة التسمية فقط
 git commit -m "refactor(cart): rename subtotal to itemsTotal"
-git add src/cart.js           # only the comment remains
+git add src/cart.js           # التعليق فقط يبقى
 git commit -m "docs(cart): correct total calculation comment"
 git log --oneline -3
-git show --stat HEAD~2        # fix commit: one intent
+git show --stat HEAD~2        # التزام إصلاح: نية واحدة
 git status                    # clean`,
           explanation: {
             ar: "قرار لكل مقطع يفصل القصود الثلاثة، ومراجعة المحضّر قبل كل التزام تثبت الذرية، والتاريخ النهائي قصة واضحة قابلة للاسترجاع جزءًا جزءًا.",
@@ -1606,13 +1606,13 @@ git status                    # clean`,
 git commit -m "fix stuff"
 git rev-parse HEAD            # hash A
 git rev-list --count HEAD     # N commits
-git add tests/auth.test.js    # forgotten file, same intent
+git add tests/auth.test.js    # ملف منسي، نفس النية
 git commit --amend -m "fix(auth): reject expired tokens" -m "Expired tokens reached the session store; reject at token check."
-git rev-parse HEAD            # hash B, different from A
-git rev-list --count HEAD     # still N: replacement, not addition
+git rev-parse HEAD            # تجزئة B، مختلفة عن A
+git rev-list --count HEAD     # ما زال N: استبدال، لا إضافة
 git log --oneline -1
-# Legitimate only because nothing was pushed/shared yet.
-# After publishing, correct with a new commit instead.`,
+# مشروع فقط لأن لا شيء دُفع/شُورك بعد.
+# بعد النشر، صحّح بالتزام جديد بدلًا من ذلك.`,
           explanation: {
             ar: "البصمة تغيرت والعدد ثابت: `--amend` استبدل آخر لقطة بنسخة مصححة، وهو مشروع فقط لأن التاريخ لم يغادر الجهاز بعد.",
             en: "Hash changed, count constant: --amend replaced the last snapshot with a corrected version, legitimate only because history had not left the machine yet.",
@@ -1673,11 +1673,11 @@ git log --oneline -1
     ],
     playgroundMode: "readonly",
     code: `// git-staging-commits-demo.js
-// Simulates the staging state machine and partial (hunk) staging.
-// Run with: node git-staging-commits-demo.js
+// يحاكي آلة حالات التجهيز والتجهيز الجزئي (الأجزاء).
+// شغّل بـ: node git-staging-commits-demo.js
 
-// A file is a list of hunks. HEAD, index and working tree each
-// hold their own version of every hunk: three versions can coexist.
+// الملف قائمة أجزاء. HEAD والفهرس وشجرة العمل كل منها
+// يحمل نسخته من كل جزء: ثلاث نسخ يمكن أن تتعايش.
 const head = { fix: "total = items", rename: "subtotal", comment: "// old" };
 let index = Object.assign({}, head);
 let working = Object.assign({}, head);
@@ -1695,24 +1695,24 @@ function status(label) {
   for (const name of Object.keys(head)) console.log("  " + stateOf(name) + "  " + name);
 }
 
-// Chaotic session: three intents edited at once in one file.
+// جلسة فوضوية: ثلاث نيات عُدّلت دفعة في ملف واحد.
 working.fix = "total = items + tax";
 working.rename = "itemsTotal";
 working.comment = "// includes tax";
 status("After mixed edits (nothing staged):");
 
-// git add -p: stage only the bug-fix hunk.
+// git add -p: جهّز جزء إصلاح الخطأ فقط.
 index.fix = working.fix;
 status("After add -p choosing only the fix hunk:");
 console.log("staged diff would show: fix:", head.fix, "->", index.fix);
 
-// Commit freezes the index; remaining edits stay in working tree.
+// الالتزام يجمّد الفهرس؛ التعديلات الباقية تبقى في شجرة العمل.
 const committed = Object.assign({}, index);
 Object.assign(head, index);
 console.log("committed fix(cart):", committed.fix);
 status("After commit (rename + comment still pending):");
 
-// Stage the rest in a second atomic commit.
+// جهّز الباقي في التزام ذرّي ثانٍ.
 index = Object.assign({}, working);
 Object.assign(head, index);
 status("After second commit:");
@@ -1885,9 +1885,9 @@ console.log("Two atomic snapshots from one chaotic session.");`,
 # | * i7j8k9l (main) docs(readme): update setup steps
 # |/
 # * m1n2o3p feat(cart): add discount field
-git log --oneline main..feature/auth     # exactly my branch's work
-git log --oneline --follow -- src/auth.js  # one file, across renames
-git log --oneline --grep="fix(auth)"     # search intent in messages
+git log --oneline main..feature/auth     # بالضبط عمل فرعي
+git log --oneline --follow -- src/auth.js  # ملف واحد، عبر إعادات التسمية
+git log --oneline --grep="fix(auth)"     # ابحث عن النية في الرسائل
 git log --oneline --since="2 weeks ago" --author="Your Name"
 git config --global alias.lg "log --graph --oneline --all --decorate"`,
           explanation: {
@@ -1926,14 +1926,14 @@ git config --global alias.lg "log --graph --oneline --all --decorate"`,
         },
         code: {
           language: "bash",
-          snippet: `git show a1b2c3d                 # full message + diff of one snapshot
-git show HEAD~3:src/auth.js      # file as it was 3 snapshots ago
-git show main:README.md          # another branch's file, no switching
-git log --oneline main..feature/auth    # my snapshots only
-git log --oneline feature/auth..main    # what I am missing from main
-git diff main...feature/auth --stat     # my changes since branching
-git diff main..feature/auth --stat      # tip-to-tip: includes others' inverse
-git diff HEAD~1 HEAD -- src/auth.js     # one file between two snapshots`,
+          snippet: `git show a1b2c3d                 # رسالة كاملة + فرق لقطة واحدة
+git show HEAD~3:src/auth.js      # ملف كما كان قبل 3 لقطات
+git show main:README.md          # ملف فرع آخر، بلا تبديل
+git log --oneline main..feature/auth    # لقطاتي فقط
+git log --oneline feature/auth..main    # ما ينقصني من main
+git diff main...feature/auth --stat     # تغييراتي منذ التفرع
+git diff main..feature/auth --stat      # طرف لطرف: يشمل معكوس الآخرين
+git diff HEAD~1 HEAD -- src/auth.js     # ملف واحد بين لقطتين`,
           explanation: {
             ar: "فتح لقطة وملف عند لقطة دون تبديل، ونطاقا نقطتين للقطات وثلاث نقاط لفرق الفرع منذ التفرع، بلا خلط تغييرات الزملاء بعملك.",
             en: "Opening a snapshot and a file at a snapshot without switching, two-dot range for snapshots and three-dot for branch diff since branching, without mixing teammates' changes into your work.",
@@ -2059,18 +2059,18 @@ git diff HEAD~1 HEAD -- src/auth.js     # one file between two snapshots`,
           language: "bash",
           snippet: `git blame -w -L 40,60 src/auth.js
 # a1b2c3d4 (Your Name 2026-12-20 41) if (token.expired) return reject();
-git show a1b2c3d4        # read why that line exists before touching it
+git show a1b2c3d4        # اقرأ لماذا يوجد ذلك السطر قبل لمسه
 
 git bisect start
 git bisect bad HEAD
-git bisect good v1.2.0          # last known healthy release
-# Git checks out midpoints; test each, then:
-git bisect good                 # or: git bisect bad
-# ... repeats ~log2(N) times, then names the first bad commit
-git bisect reset                # return to your branch
+git bisect good v1.2.0          # آخر إصدار سليم معروف
+# Git يفحص نقاط المنتصف؛ اختبر كلًا، ثم:
+git bisect good                 # أو: git bisect bad
+# ... يتكرر ~log2(N) مرة، ثم يسمي أول التزام سيئ
+git bisect reset                # عد لفرعك
 
-git log --oneline -S "refreshToken" -- src/   # birth/death of a string
-git log --oneline -G "token.*expir"           # any diff touching pattern`,
+git log --oneline -S "refreshToken" -- src/   # ميلاد/موت سلسلة
+git log --oneline -G "token.*expir"           # أي فرق يلمس النمط`,
           explanation: {
             ar: "سياق سطر من `blame` إلى رسالة لقطته، وعزل لقطة الخطأ بتنصيف مؤتمت، وبحث محتوى عن ولادة سلسلة أو نمط عبر التاريخ.",
             en: "Line context from blame to its snapshot's message, bug-snapshot isolation by automated halving, and content search for a string's or pattern's history.",
@@ -2158,11 +2158,11 @@ git log --oneline -G "token.*expir"           # any diff touching pattern`,
 # a1b2c3d4 (Your Name 2026-12-20 41) if (token.expired) return reject();
 git show a1b2c3d4
 # fix(auth): reject expired tokens before session lookup
-# Body explains sessions stayed valid an hour past expiry.
+# الجسم يشرح أن الجلسات بقيت صالحة ساعة بعد الانتهاء.
 git log --oneline --follow -- src/auth.js | head -10
 git log --oneline -S "token.expired" -- src/auth.js
-# Summary: entered in a1b2c3d4 to close an expiry leak;
-# deleting it today reopens sessions for expired tokens.`,
+# ملخص: دخل في a1b2c3d4 لإغلاق تسرب انتهاء؛
+# حذفه اليوم يعيد فتح جلسات لرموز منتهية.`,
           explanation: {
             ar: "من سطر إلى لقطة إلى قصد موثق إلى تاريخ ملف وبحث محتوى يؤكد الولادة؛ تحقيق مغلق ببصمات وأسباب لا بتخمين أو لوم.",
             en: "From line to snapshot to documented intent to file history and content search confirming birth; a closed investigation with hashes and reasons, not guessing or blame.",
@@ -2198,18 +2198,18 @@ git log --oneline -S "token.expired" -- src/auth.js
           language: "bash",
           code: `cat > /tmp/check-bug.sh <<'EOF'
 #!/bin/sh
-# Healthy: exit 0. Bug present: exit 1.
+# سليم: خروج 0. خطأ حاضر: خروج 1.
 if grep -q "total = items;" src/cart.js; then exit 1; fi
 exit 0
 EOF
 chmod +x /tmp/check-bug.sh
 git bisect start
 git bisect bad HEAD
-git bisect good HEAD~12        # known healthy, before the plant
+git bisect good HEAD~12        # سليم معروف، قبل الزرع
 git bisect run /tmp/check-bug.sh
-# <hash> is the first bad commit  (the planted snapshot)
-git show --stat HEAD           # inspect the isolated snapshot
-git bisect reset               # back to your branch, clean`,
+# <hash> هو أول التزام سيئ (اللقطة المزروعة)
+git show --stat HEAD           # افحص اللقطة المعزولة
+git bisect reset               # عد لفرعك، نظيف`,
           explanation: {
             ar: "اختبار حتمي برمز خروج واضح يقود تنصيفًا آليًا عبر التاريخ حتى لقطة الزرع بالضبط، بلا قراءة يدوية أو تخمين.",
             en: "A deterministic test with a clear exit code drives automated halving across history to the exact planted snapshot, with no manual reading or guessing.",
@@ -2270,10 +2270,10 @@ git bisect reset               # back to your branch, clean`,
     ],
     playgroundMode: "readonly",
     code: `// git-history-inspection-demo.js
-// Simulates bisect (binary search over history) and pickaxe search.
-// Run with: node git-history-inspection-demo.js
+// يحاكي bisect (بحث ثنائي عبر السجل) وبحث pickaxe.
+// شغّل بـ: node git-history-inspection-demo.js
 
-// 64 snapshots; a bug was planted in snapshot 37 and stayed.
+// 64 لقطة؛ خطأ زُرع في اللقطة 37 وبقي.
 const history = [];
 for (let i = 0; i < 64; i++) {
   history.push({
@@ -2284,7 +2284,7 @@ for (let i = 0; i < 64; i++) {
   });
 }
 
-// bisect: halve between known good (0) and known bad (63).
+// bisect: نصّف بين سليم معروف (0) وسيئ معروف (63).
 let good = 0, bad = 63, steps = 0;
 while (bad - good > 1) {
   const mid = Math.floor((good + bad) / 2);
@@ -2295,7 +2295,7 @@ while (bad - good > 1) {
 console.log("first bad commit:", history[bad].id, history[bad].message);
 console.log("isolated in", steps, "steps instead of scanning 64 commits");
 
-// Pickaxe -S: snapshots where occurrence count of a string changed.
+// Pickaxe -S: لقطات تغيّر فيها عدد مرات سلسلة.
 function pickaxe(needle) {
   const hits = [];
   let prev = 0;
@@ -2308,7 +2308,7 @@ function pickaxe(needle) {
 }
 console.log("log -S refreshToken:", pickaxe("refreshToken").join(", "));
 
-// Ranges: main advanced to c50, feature branched at c40 with 3 own commits.
+// نطاقات: main تقدم لـc50، feature تفرع عند c40 بـ3 التزامات خاصة.
 const mainOnly = ["c41", "c45", "c50"];
 const featureOnly = ["f1", "f2", "f3"];
 console.log("log main..feature :", featureOnly.join(" "), "(my work)");

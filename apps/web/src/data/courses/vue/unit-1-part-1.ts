@@ -108,7 +108,7 @@ import App from "./App.vue";
 const app = createApp(App);
 
 app.config.errorHandler = (err, _instance, info) => {
-  // Log structured diagnostic metadata without exposing sensitive user secrets
+  // سجّل بيانات تشخيص مهيكلة دون كشف أسرار مستخدم حساسة
   console.error("[Vue App Error]", { info, message: err instanceof Error ? err.message : String(err) });
 };
 
@@ -202,7 +202,7 @@ function toggleEnrollment(): void {
         code: {
           language: "vue",
           snippet: `<script setup lang="ts">
-// Compiler macros require no import from "vue"
+// وحدات مترجم لا تتطلب استيرادًا من "vue"
 defineOptions({
   name: "LessonHeader",
   inheritAttrs: false,
@@ -213,7 +213,7 @@ interface Props {
   level?: "beginner" | "intermediate" | "advanced";
 }
 
-// Vue 3.5+ Reactive Props Destructure with native defaults
+// تفكيك خصائص تفاعلي Vue 3.5+ بقيم افتراضية أصلية
 const { title, level = "beginner" } = defineProps<Props>();
 
 const emit = defineEmits<{
@@ -332,19 +332,19 @@ function handleBookmark(): void {
           snippet: `<script setup lang="ts">
 import { ref } from "vue";
 
-// Suppose this string came from an untrusted comment form
+// افترض أن هذه السلسلة جاءت من نموذج تعليق غير موثوق
 const untrustedComment = ref('<img src="x" onerror="alert(document.cookie)">Hello!');
 </script>
 
 <template>
-  <!-- Static heading: hoisted by Vue compiler once -->
+  <!-- عنوان ثابت: يرفعه مترجم Vue مرة -->
   <section class="comment-box">
     <h3>Student Comment</h3>
 
-    <!-- SAFE: mustache interpolation auto-escapes HTML tags into plain text -->
+    <!-- آمن: استيفاء الشاربين يهرب وسوم HTML تلقائيًا لنص عادي -->
     <p class="safe-text">{{ untrustedComment }}</p>
 
-    <!-- NEVER DO THIS with untrusted input:
+    <!-- لا تفعل هذا أبدًا بمدخل غير موثوق:
     <p v-html="untrustedComment"></p>
     -->
   </section>
@@ -401,7 +401,7 @@ const untrustedComment = ref('<img src="x" onerror="alert(document.cookie)">Hell
         },
         prompt: {
           ar: "أنشئ مكوّن Vue 3 بصيغة SFC يُدعى `LessonCard.vue` يستقبل خصائص الدرس باستخدام تفكيك `defineProps` التفاعلي في Vue 3.5، ويسمح بتبديل حالة الإكمال محليًا وإرسال حدث `completed` للأب.",
-          en: "Create a Vue 3 SFC named `LessonCard.vue` that receives typed lesson props via Vue 3.5 Reactive Props Destructure, toggles completion state locally, and emits a typed `completed` event to its parent.",
+          en: "Create a Vue 3 SFC named `LessonCard.vue` that receives typed lesson props via تفكيك خصائص تفاعلي Vue 3.5, toggles completion state locally, and emits a typed `completed` event to its parent.",
         },
         requirements: {
           ar: [
@@ -814,7 +814,7 @@ function handleStart(): void {
         },
         code: {
           language: "typescript",
-          snippet: `// Conceptual mental model of Vue 3 Proxy reactivity (simplified)
+          snippet: `// نموذج ذهني مفاهيمي لتفاعلية Proxy في Vue 3 (مبسط)
 let activeEffect: (() => void) | null = null;
 const subscribers = new Map<string | symbol, Set<() => void>>();
 
@@ -847,7 +847,7 @@ activeEffect = () => console.log("UI re-rendered with count:", counter.count);
 activeEffect();
 activeEffect = null;
 
-counter.count = 1; // Triggers the tracked effect automatically`,
+counter.count = 1; // يطلق الأثر المتتبع تلقائيًا`,
           explanation: {
             ar: "يوضح النموذج المبسط كيف يعترض `Proxy` القراءة لتسجيل المشترك (`track`) ويعترض الكتابة لتشغيل المشتركين المتأثرين فقط (`trigger`) عند تغيّر القيمة فعليًا.",
             en: "This simplified model shows how `Proxy` traps intercept reads to register subscribers (`track`) and writes to notify affected subscribers (`trigger`) only when values change.",
@@ -881,18 +881,18 @@ interface UserProfile {
   credits: number;
 }
 
-// Recommended default: ref() handles primitives AND replaceable objects
+// افتراضي موصى: ref() يعالج البدائيات وكائنات قابلة للاستبدال
 const count = ref<number>(0);
 const profile = ref<UserProfile>({ name: "Amina", credits: 12 });
 
-// reactive() wraps an object directly (no .value needed on properties)
+// reactive() يغلّف كائنًا مباشرة (لا .value لازمة على الخصائص)
 const filters = reactive({
   search: "",
   onlyPublished: true,
 });
 
 function resetProfile(): void {
-  // Replacing .value preserves reactivity cleanly!
+  // استبدال .value يحفظ التفاعلية بنظافة!
   profile.value = { name: "Guest", credits: 0 };
   count.value = 0;
 }
@@ -900,7 +900,7 @@ function resetProfile(): void {
 
 <template>
   <div>
-    <!-- Auto-unwrapped in template: no .value needed -->
+    <!-- يُفك تلقائيًا في القالب: لا .value لازمة -->
     <p>{{ profile.name }} — Credits: {{ profile.credits }} (Clicks: {{ count }})</p>
     <p>Filter active: {{ filters.onlyPublished }}</p>
     <button type="button" @click="count++">Increment</button>
@@ -1019,8 +1019,8 @@ export function usePagination(initialTotal: number): {
     }
   }
 
-  // toRefs converts every reactive property into a synced Ref
-  // so callers can safely destructure: const { page, nextPage } = usePagination(100)
+  // toRefs يحوّل كل خاصية تفاعلية لـRef متزامن
+  // فيستطيع المنادون التفكيك بأمان: const { page, nextPage } = usePagination(100)
   return {
     ...toRefs(state),
     nextPage,
@@ -1059,14 +1059,14 @@ export interface TelemetryPoint {
 }
 
 export function useSessionBoundary() {
-  // Deeply private mutable state
+  // حالة قابلة للتعديل خاصة عميقًا
   const currentRole = ref<"student" | "instructor">("student");
 
-  // Shallow ref for large immutable batches (no deep Proxy overhead)
+  // ref سطحي لدفعات ثابتة كبيرة (بلا عبء Proxy عميق)
   const telemetryBatch = shallowRef<readonly TelemetryPoint[]>([]);
 
   function replaceTelemetry(points: TelemetryPoint[]): void {
-    // Triggers reactivity once by replacing .value
+    // يطلق التفاعلية مرة باستبدال .value
     telemetryBatch.value = Object.freeze([...points]);
   }
 
@@ -1076,7 +1076,7 @@ export function useSessionBoundary() {
   }
 
   return {
-    // Defensive read-only boundary: consumers cannot write currentRole.value = "instructor"
+    // حد دفاعي للقراءة فقط: المستهلكون لا يستطيعون كتابة currentRole.value = "instructor"
     currentRole: readonly(currentRole),
     telemetryBatch: readonly(telemetryBatch),
     replaceTelemetry,
@@ -1322,22 +1322,22 @@ interface ActivityEntry {
   label: string;
 }
 
-// 1. Default reactive primitive via ref()
+// 1. بدائي تفاعلي افتراضي عبر ref()
 const streakDays = ref<number>(3);
 
-// 2. Grouped state via reactive() + safe destructuring with toRefs()
+// 2. حالة مجمعة عبر reactive() + تفكيك آمن بـtoRefs()
 const learnerState = reactive({
   level: 1,
   xp: 120,
 });
 const { level, xp } = toRefs(learnerState);
 
-// 3. Large/immutable list with shallowRef()
+// 3. قائمة كبيرة/ثابتة بـshallowRef()
 const recentLog = shallowRef<readonly ActivityEntry[]>([
   { id: 1, label: "Completed SFC lesson" },
 ]);
 
-// 4. Defensive read-only view exposed for child/external consumers
+// 4. عرض دفاعي للقراءة فقط مكشوف لمستهلكي أبناء/خارجيين
 const readonlyLearner = readonly(learnerState);
 
 function awardXp(points: number): void {
@@ -1544,9 +1544,9 @@ function clearInput(): void {
 </script>
 
 <template>
-  <!-- .prevent calls event.preventDefault() automatically -->
+  <!-- .prevent ينادي event.preventDefault() تلقائيًا -->
   <form class="note-form" @submit.prevent="saveNote">
-    <!-- Vue 3.4+ same-name shorthand: :for="inputId" and :id="inputId" -->
+    <!-- اختصار نفس الاسم Vue 3.4+: :for="inputId" و:id="inputId" -->
     <label :for="inputId">Quick Note</label>
     <input
       :id="inputId"
@@ -1607,7 +1607,7 @@ const tasks = ref<TaskItem[]>([
   { id: "t-103", title: "Audit :href bindings", completed: false },
 ]);
 
-// Filter in computed instead of putting v-if + v-for on the same <li>
+// رشّح في computed بدل وضع v-if + v-for على نفس <li>
 const visibleTasks = computed(() =>
   showCompleted.value ? tasks.value : tasks.value.filter((t) => !t.completed),
 );
@@ -1618,7 +1618,7 @@ const visibleTasks = computed(() =>
     <button type="button" @click="showHelpTip = !showHelpTip">
       Toggle Help
     </button>
-    <!-- Frequent toggle of lightweight static hint -> v-show -->
+    <!-- تبديل متكرر لتلميح ثابت خفيف -> v-show -->
     <p v-show="showHelpTip" class="hint">
       Click any task checkbox to update its status.
     </p>
@@ -1629,7 +1629,7 @@ const visibleTasks = computed(() =>
     </label>
 
     <ul v-if="visibleTasks.length > 0">
-      <!-- Stable unique ID as :key (never index for filterable lists) -->
+      <!-- معرّف فريد مستقر كـ:key (أبدًا فهرس لقوائم قابلة للترشيح) -->
       <li v-for="task in visibleTasks" :key="task.id">
         <label>
           <input v-model="task.completed" type="checkbox" />
@@ -1726,7 +1726,7 @@ const visibleTasks = computed(() =>
         code: {
           language: "vue",
           snippet: `<script setup lang="ts">
-// Custom reusable input component: BaseTextField.vue
+// مكوّن إدخال مخصص قابل لإعادة الاستخدام: BaseTextField.vue
 interface Props {
   label: string;
   id: string;
@@ -1735,7 +1735,7 @@ interface Props {
 
 const { label, id, placeholder = "" } = defineProps<Props>();
 
-// Vue 3.4+ / 3.5+ defineModel(): replaces modelValue prop + update:modelValue emit
+// Vue 3.4+ / 3.5+ defineModel(): يستبدل خاصية modelValue + إطلاق update:modelValue
 const [modelValue, modifiers] = defineModel<string, "uppercase">({
   required: true,
   set(value) {
@@ -1747,7 +1747,7 @@ const [modelValue, modifiers] = defineModel<string, "uppercase">({
 <template>
   <div class="field">
     <label :for="id">{{ label }}</label>
-    <!-- Parent can use: <BaseTextField id="code" label="Course Code" v-model.uppercase="courseCode" /> -->
+    <!-- الأب يستطيع: <BaseTextField id="code" label="Course Code" v-model.uppercase="courseCode" /> -->
     <input
       :id="id"
       v-model="modelValue"
@@ -1799,7 +1799,7 @@ const safeHref = computed<string | null>(() => {
     if (!ALLOWED_PROTOCOLS.has(parsed.protocol)) {
       return null;
     }
-    // Prevent relative fallback from accepting non-http schemes disguised as paths
+    // امنع بديلًا نسبيًا من قبول مخططات غير http متنكرة كمسارات
     return rawUrl.startsWith("http://") || rawUrl.startsWith("https://") || rawUrl.startsWith("mailto:")
       ? parsed.href
       : null;
@@ -2328,7 +2328,7 @@ const courses = ref<CourseItem[]>([
   { id: "ts", title: "TypeScript Mastery", price: 39 },
 ]);
 
-// Cached: toggling sidebarOpen will NOT re-run sortedCourses or totalPrice
+// مخزّن مؤقتًا: تبديل sidebarOpen لن يعيد تشغيل sortedCourses أو totalPrice
 const sortedCourses = computed(() =>
   [...courses.value].sort((a, b) => a.price - b.price),
 );
@@ -2384,12 +2384,12 @@ const filters = reactive({
   nestedMeta: { tag: "composition", revision: 1 },
 });
 
-// 1. Watch a ref with old & new values
+// 1. راقب ref بقيم قديمة وجديدة
 watch(selectedCourseId, (nextId, prevId) => {
   console.log(\`Switched course: \${prevId} -> \${nextId}\`);
 });
 
-// 2. Watch a single reactive property via getter + run only once
+// 2. راقب خاصية تفاعلية واحدة عبر جالب + شغّل مرة فقط
 watch(
   () => filters.level,
   (nextLevel) => {
@@ -2398,7 +2398,7 @@ watch(
   { once: true },
 );
 
-// 3. Vue 3.5 numeric deep option: tracks up to depth 2 safely
+// 3. خيار عمق رقمي Vue 3.5: يتتبع حتى عمق 2 بأمان
 watch(
   () => filters.nestedMeta,
   (meta) => {
@@ -2505,13 +2505,13 @@ const courseSlug = ref("vue-foundations");
 const locale = ref<"ar" | "en">("ar");
 
 watchEffect(async () => {
-  // GOOD: read ALL reactive dependencies synchronously BEFORE any await
+  // جيد: اقرأ كل الاعتماديات التفاعلية تزامنيًا قبل أي await
   const currentSlug = courseSlug.value;
   const currentLocale = locale.value;
 
-  await Promise.resolve(); // Simulated async boundary
+  await Promise.resolve(); // حد async محاكى
 
-  // If locale.value were read ONLY here (after await), changes to locale would NOT re-trigger!
+  // لو قُرئ locale.value هنا فقط (بعد await)، تغييرات locale لن تعيد الإطلاق!
   console.log(\`Loading syllabus for \${currentSlug} [\${currentLocale}]\`);
 });`,
           explanation: {
@@ -2562,7 +2562,7 @@ watchEffect(async () => {
 
   const controller = new AbortController();
 
-  // Vue 3.5+: register cleanup synchronously BEFORE await
+  // Vue 3.5+: سجّل التنظيف تزامنيًا قبل await
   onWatcherCleanup(() => {
     controller.abort();
   });
@@ -2580,7 +2580,7 @@ watchEffect(async () => {
     }
     results.value = (await response.json()) as SearchResult[];
   } catch (err) {
-    // Ignore intentional aborts caused by newer queries or component unmount
+    // تجاهل إلغاءات مقصودة سببتها استعلامات أحدث أو فك مكوّن
     if (err instanceof DOMException && err.name === "AbortError") {
       return;
     }
@@ -2873,7 +2873,7 @@ const lessons = ref<LessonSummary[]>([
 ]);
 const syncStatus = ref("Idle");
 
-// Pure cached derived state
+// حالة مشتقة مخزنة نقية
 const filteredLessons = computed(() => {
   const term = search.value.trim().toLowerCase();
   if (!term) return lessons.value;
@@ -2884,12 +2884,12 @@ const totalMinutes = computed(() =>
   filteredLessons.value.reduce((sum, item) => sum + item.minutes, 0),
 );
 
-// Explicit watcher with old/new values
+// مراقب صريح بقيم قديمة/جديدة
 watch(track, (nextTrack, prevTrack) => {
   syncStatus.value = \`Switched track from \${prevTrack} to \${nextTrack}\`;
 });
 
-// Auto-tracked effect with Vue 3.5 onWatcherCleanup + AbortController
+// أثر متتبع تلقائيًا بـonWatcherCleanup في Vue 3.5 + AbortController
 watchEffect(async () => {
   const activeTrack = track.value;
   const controller = new AbortController();
@@ -2899,7 +2899,7 @@ watchEffect(async () => {
   });
 
   try {
-    // Simulated cancellable async fetch
+    // جلب async قابل للإلغاء محاكى
     await new Promise<void>((resolve, reject) => {
       const id = setTimeout(resolve, 150);
       controller.signal.addEventListener("abort", () => {

@@ -133,10 +133,10 @@ var moved = home with { City = "Giza" }
 
 Console.WriteLine(home == same);
 
-// True: value equality
+// True: تساوي قيمة
 Console.WriteLine(ReferenceEquals(home, same));
 
-// False: distinct objects
+// False: كائنان مختلفان
 Console.WriteLine(moved);
 
 // Address { City = Giza, ... }
@@ -445,7 +445,7 @@ var rerouted = shipment with { Destination = cairo with { City = "Giza" } }
 
 Console.WriteLine(shipment.Destination.City);
 
-// Cairo (original fixed)
+// Cairo (الأصل ثابت)
 Console.WriteLine(rerouted.Destination.City);
 
 // Giza
@@ -527,22 +527,22 @@ public record Shipment(string Code, Address Destination, Money Cost);`,
     ],
     playgroundMode: "readonly",
     code: `// csharp-classes-records-structs-demo.js
-// Simulates init/required discipline, record value equality + with,
-// and struct copy semantics.
+// يحاكي انضباط init/required، وتساوي قيمة record مع with،
+// ودلالات نسخ struct.
 
-// required + init: creation validates presence; object is frozen after.
+// required + init: الإنشاء يتحقق من الحضور؛ الكائن مجمّد بعده.
 function createOrder(fields) {
   for (const key of ["id", "customer", "amount"]) {
     if (!(key in fields)) throw new Error("required missing: " + key);
   }
   if (fields.amount < 0) throw new Error("amount must be >= 0");
-  return Object.freeze({ ...fields }); // init-only ~ frozen
+  return Object.freeze({ ...fields }); // init فقط ~ مجمّد
 }
 const order = createOrder({ id: 7, customer: "Layla", amount: 249.9 });
 console.log("order:", order.id, order.customer, order.amount);
 try { createOrder({ id: 8 }); } catch (e) { console.log("blocked:", e.message); }
 
-// record: value equality and with-copy (non-destructive).
+// record: تساوي قيمة ونسخ with (غير مدمّر).
 function addressEquals(a, b) {
   return a.city === b.city && a.street === b.street && a.postal === b.postal;
 }
@@ -552,13 +552,13 @@ const moved = { ...home, city: "Giza" }; // with { City = "Giza" }
 console.log("value equal:", addressEquals(home, same), "| same object:", home === same);
 console.log("moved city:", moved.city, "| original city:", home.city);
 
-// struct: assignment copies the value; mutation stays local.
+// struct: الإسناد ينسخ القيمة؛ التعديل يبقى محليًا.
 let moneyA = { amount: 120, currency: "EGP" };
-let moneyB = { ...moneyA }; // value copy
+let moneyB = { ...moneyA }; // نسخ قيمة
 moneyB.amount = 999;
 console.log("struct copy independent:", moneyA.amount === 120, moneyB.amount);
 
-// Decision helper from the lesson table.
+// مساعد قرار من جدول الدرس.
 function chooseKind(hasIdentity, isData, isSmallValue) {
   if (hasIdentity) return "class";
   if (isSmallValue) return "readonly struct / record struct";
@@ -794,13 +794,13 @@ public sealed class Rectangle(double width, double height) : Shape
 
 notifier.NotifyOrder(42);
 
-// default method -> Notify
+// دالة افتراضية -> Notify
 ((IAuditor)notifier).Audit("order-42-created");
 
 public interface INotifier
 {
     void Notify(string message);
-    // Default interface method: derived behavior, no state.
+    // دالة واجهة افتراضية: سلوك مشتق، بلا حالة.
     void NotifyOrder(int orderId) => Notify($"Order {orderId} confirmed");
 }
 
@@ -950,7 +950,7 @@ public sealed class ConsoleNotifier : INotifier
     public void Notify(string m) => Console.WriteLine($"[notify] {m}");
 }
 
-// Composition: the service HAS a gateway and a notifier.
+// تركيب: الخدمة تملك بوابة ومنبّهًا.
 public sealed class OrderService(IPaymentGateway gateway, INotifier notifier)
 {
     public void PlaceOrder(int id, decimal amount)
@@ -1108,8 +1108,8 @@ foreach (var bird in birds)
     if (bird is IFlyable flyer) flyer.Fly();
 }
 
-// Broken: Penguin hides Fly with new (reference type decides)
-// and throws (breaks Liskov substitution for Bird callers).
+// مكسور: Penguin يخفي Fly بـnew (نوع المرجع يقرر)
+// ويرمي استثناء (يكسر استبدال Liskov لمنادي Bird).
 public abstract class Bird { public abstract string Name { get; } }
 
 public interface IFlyable { void Fly(); }
@@ -1123,7 +1123,7 @@ public sealed class Eagle : Bird, IFlyable
 public sealed class Penguin : Bird
 {
     public override string Name => "Penguin";
-    // No Fly at all: the capability is simply absent.
+    // لا Fly أصلًا: القدرة غائبة ببساطة.
 }`,
           explanation: {
             ar: "القدرة الاختيارية واجهة منفصلة، فلا إخفاء ولا استثناء ولا وعد كاذب؛ كل نوع يعلن ما يستطيع فعلًا.",
@@ -1185,9 +1185,9 @@ public sealed class Penguin : Bird
     ],
     playgroundMode: "readonly",
     code: `// csharp-inheritance-interfaces-polymorphism-demo.js
-// Simulates dynamic dispatch, capability interfaces, and composition.
+// يحاكي الإرسال الديناميكي وواجهات القدرات والتركيب.
 
-// Abstract base + overrides: dispatch by actual object.
+// قاعدة مجردة + تجاوزات: إرسال بحسب الكائن الفعلي.
 class Shape {
   name() { throw new Error("abstract"); }
   area() { throw new Error("abstract"); }
@@ -1208,15 +1208,15 @@ let total = 0;
 for (const s of shapes) { console.log(s.describe()); total += s.area(); }
 console.log("Total:", total.toFixed(2));
 
-// Capability interfaces: optional abilities checked explicitly.
+// واجهات قدرات: قدرات اختيارية تُفحص صراحة.
 const eagle = { name: "Eagle", fly: () => console.log("Eagle soars") };
-const penguin = { name: "Penguin" }; // no fly capability claimed
+const penguin = { name: "Penguin" }; // لا ادعاء قدرة طيران
 for (const bird of [eagle, penguin]) {
   console.log(bird.name);
   if (typeof bird.fly === "function") bird.fly();
 }
 
-// Composition: service HAS gateway + notifier (injected, swappable).
+// تركيب: الخدمة تملك بوابة + منبّهًا (محقونان، قابلان للتبديل).
 function makeOrderService(gateway, notifier) {
   return {
     placeOrder(id, amount) {
@@ -1228,7 +1228,7 @@ const fakeGateway = { charge: (a) => { console.log("charged", a.toFixed(2)); ret
 const consoleNotifier = { notify: (m) => console.log("[notify]", m) };
 makeOrderService(fakeGateway, consoleNotifier).placeOrder(42, 249.9);
 
-// Decision helper: is-a vs can-do vs has-a.
+// مساعد قرار: is-a مقابل can-do مقابل has-a.
 function choose(relation) {
   return { "is-a": "inheritance", "can-do": "interface", "has-a": "composition" }[relation];
 }
@@ -1472,11 +1472,11 @@ var scores = new List<int> { 55, 72, 91, 64, 88 };
 var passed = Filter(scores, s => s >= 60);
 Console.WriteLine(string.Join(",", passed));   // 72,91,64,88
 
-// Capture: the lambda sees the variable's CURRENT value.
+// التقاط: lambda ترى قيمة المتغير الحالية.
 var threshold = 60;
 Func<int, bool> isHigh = s => s >= threshold;
 threshold = 90;
-Console.WriteLine(isHigh(72));   // False: threshold is now 90
+Console.WriteLine(isHigh(72));   // False: العتبة الآن 90
 
 Action<string> log = msg => Console.WriteLine($"[log] {msg}");
 log("filtering done");`,
@@ -1606,10 +1606,10 @@ inventory.StockLow += alert;
 
 inventory.Sell("KB-1", 2);
 
-// raises the event
+// يرفع الحدث
 inventory.StockLow -= alert;
 
-// unsubscribe: lifetime ends cleanly
+// إلغاء اشتراك: العمر ينتهي بنظافة
 inventory.Sell("KB-1", 1);
 
 public sealed record StockEventArgs(string Sku, int Remaining);
@@ -1626,8 +1626,8 @@ public sealed class Inventory
 
     protected virtual void OnStockLow(StockEventArgs e)
     {
-        var handler = StockLow;          // copy: thread-safe snapshot
-        handler?.Invoke(this, e);        // null-safe raise
+        var handler = StockLow;          // نسخة: لقطة آمنة للخيوط
+        handler?.Invoke(this, e);        // رفع آمن من null
     }
 }`,
           explanation: {
@@ -1779,7 +1779,7 @@ processor.OrderCompleted += notify;
 
 processor.Complete(1, 100m);
 
-// both handlers run
+// المعالجان يعملان
 processor.OrderCompleted -= notify;
 
 processor.Complete(2, 200m);
@@ -1788,7 +1788,7 @@ public sealed record OrderEventArgs(int OrderId, decimal Amount);
 
 public sealed class OrderProcessor
 {
-    // Outside code can subscribe/unsubscribe ONLY; raising is ours alone.
+    // الكود الخارجي يشترك/يلغي فقط؛ الرفع لنا وحدنا.
     public event EventHandler<OrderEventArgs>? OrderCompleted;
 
     public void Complete(int orderId, decimal amount)
@@ -1857,10 +1857,10 @@ public sealed class OrderProcessor
     ],
     playgroundMode: "readonly",
     code: `// csharp-generics-delegates-events-demo.js
-// Simulates generics (one algorithm, many types), Func/Action lambdas
-// with closure capture, and disciplined events with unsubscription.
+// يحاكي generics (خوارزمية واحدة، أنواع كثيرة) وlambdas Func/Action
+// مع التقاط الإغلاق، وأحداث منضبطة بإلغاء الاشتراك.
 
-// Generic algorithm: works for any comparable key.
+// خوارزمية عامة: تعمل لأي مفتاح قابل للمقارنة.
 function maxBy(source, key) {
   if (source.length === 0) throw new Error("Source is empty");
   let best = source[0], bestKey = key(best);
@@ -1874,7 +1874,7 @@ const products = [["Mouse", 25], ["Keyboard", 80], ["Monitor", 300]];
 console.log("priciest:", maxBy(products, (p) => p[1])[0]);
 console.log("longest:", maxBy(["a", "sanad", "cs"], (s) => s.length));
 
-// Func predicate + closure capture by reference.
+// مسند Func + التقاط إغلاق بالمرجع.
 function filter(source, predicate) {
   const out = [];
   for (const item of source) if (predicate(item)) out.push(item);
@@ -1882,11 +1882,11 @@ function filter(source, predicate) {
 }
 console.log("passed:", filter([55, 72, 91, 64, 88], (s) => s >= 60).join(","));
 let threshold = 60;
-const isHigh = (s) => s >= threshold; // captures the variable
+const isHigh = (s) => s >= threshold; // يلتقط المتغير
 threshold = 90;
 console.log("isHigh(72) after threshold=90:", isHigh(72));
 
-// Event: subscribe/unsubscribe outside, raise only inside publisher.
+// حدث: اشتراك/إلغاء من الخارج، رفع داخل الناشر فقط.
 class Inventory {
   constructor() { this.handlers = []; }
   subscribe(h) { this.handlers.push(h); }
@@ -1902,7 +1902,7 @@ const inventory = new Inventory();
 const alert = (e) => console.log("ALERT:", e.sku, "down to", e.remaining);
 inventory.subscribe(alert);
 inventory.sell("KB-1", 2);
-inventory.unsubscribe(alert); // lifetime ends: no leak, no ghosts
+inventory.unsubscribe(alert); // العمر ينتهي: لا تسرب، لا أشباح
 inventory.sell("KB-1", 1);
 console.log("handlers after unsubscribe:", inventory.handlers.length);`,
     quiz: [
@@ -2043,9 +2043,9 @@ console.log("handlers after unsubscribe:", inventory.handlers.length);`,
       "التجميع والربط يكملان صندوق الأدوات: `GroupBy` يجمع بمفتاح فينتج مجموعات بمفتاح وعناصر تطبق عليها مجمعات (`Count` و`Sum` و`Average`)، و`Join` يربط تسلسلين بمفاتيح متطابقة كربط `SQL` داخلي، و`GroupJoin` مع `DefaultIfEmpty` يحاكي الربط الأيسر، و`SelectMany` يفلطح تسلسلات متداخلة — طلبات وعناصرها — في تسلسل واحد. أخطاء الأداء الشهيرة: تعداد متكرر لاستعلام مؤجل، وتجسيد مبكر يسحب كل شيء، وفرز أو تجميع على بيانات ضخمة في الذاكرة كان يجب دفعه لقاعدة البيانات، والأشهر `N+1`: استعلام يجلب `N` طلبًا ثم استعلام إضافي لكل طلب لجلب عميله، فيتحول عرض صفحة إلى مئات الجولات. علاج `N+1` تحميل مسبق (`Include` في `EF Core`) أو إسقاط واحد (`Select`) يجلب الحقول المطلوبة بضربة واحدة، وقياس بعدد الاستعلامات لا بالإحساس.",
     ],
     explanationEn: [
-      "LINQ is a layer of extension methods on IEnumerable<T> describing chained transformations: Where filters by condition, Select transforms each item, OrderBy sorts, Take slices, all taking lambdas from the previous lesson. Method syntax is a call chain; query syntax (from ... where ... select) compiles to the same chain, so the difference is readability, not power, except operators with no query counterpart such as Count and Take. Choose query syntax when joins, grouping, and intermediate variables (let) abound, method syntax for short chains and terminal operators, and do not mix without reason in one query. Most importantly read the chain as a production line: each stage receives a sequence and emits a sequence, until a terminal operator such as ToList, Count, or First actually pulls the result.",
+      "LINQ is a layer of extension methods on IEnumerable<T> describing chained transformations: Where filters by condition, Select transforms each item, OrderBy sorts, Take slices, all taking lambdas from the previous lesson. صيغة الدوال is a call chain; query syntax (from ... where ... select) compiles to the same chain, so the difference is readability, not power, except operators with no query counterpart such as Count and Take. Choose query syntax when joins, grouping, and intermediate variables (let) abound, method syntax for short chains and terminal operators, and do not mix without reason in one query. Most importantly read the chain as a production line: each stage receives a sequence and emits a sequence, until a terminal operator such as ToList, Count, or First actually pulls the result.",
       "Deferred execution is LINQ's heart and source of most surprises: building a query executes nothing; execution happens at enumeration—foreach, ToList, or Count—and repeats fully with each new enumeration. Modify the source between building and enumerating and you see new data; enumerate an expensive query three times and you pay three times; if the source is a database query you launch three network round trips. Materializing with ToList() or ToArray() fixes a snapshot in memory once, right when you reuse or need stability, wrong when you materialize early pulling all data then filtering in memory. Some operators are immediate by nature (Count, Any, First, Sum) and some deferred, and Any stops at the first match while Count() > 0 counts everything, a small-syntax, deep-impact difference on large sources.",
-      "The IEnumerable<T> versus IQueryable<T> difference is execution place: the former is a delegate lambda executing in your process memory on existing items, the latter an expression tree a provider such as EF Core inspects and translates to SQL executing in the database near the data. So a condition on IQueryable may translate to an indexed column returning few rows, while converting early to IEnumerable pulls the whole table into memory then filters. Conversely not every C# expression is translatable: calling a custom method inside Where on IQueryable may throw a translation exception or silently evaluate in memory depending on provider and version. The rule: stay on IQueryable until you narrow data and project only what you need (Select), then materialize once, and review generated SQL in development like any production code.",
+      "The IEnumerable<T> versus IQueryable<T> difference is execution place: the former is a delegate lambda executing in your process memory on existing items, the latter an expression tree a provider such as EF Core inspects and translates to SQL executing in the database near the data. So a condition on IQueryable may translate to an indexed column returning few rows, while converting early to IEnumerable pulls the whole table into memory then filters. Conversely not every C# expression is translatable: calling a custom method inside Where on IQueryable may throw a translation exception or silently evaluate in memory depending on provider and version. The rule: stay on IQueryable until you narrow data and project only what you need (Select), then جسّد مرة واحدة, and review generated SQL in development like any production code.",
       "Grouping and joining complete the toolbox: GroupBy groups by a key producing groups with key and items for aggregates (Count, Sum, Average), Join links two sequences on matching keys like a SQL inner join, GroupJoin with DefaultIfEmpty emulates a left join, and SelectMany flattens nested sequences—orders and their items—into one. Famous performance pitfalls: repeated enumeration of a deferred query, early materialization pulling everything, sorting or grouping huge data in memory that should be pushed to the database, and most famous N+1: one query fetching N orders then an extra query per order for its customer, turning a page view into hundreds of round trips. The N+1 cure is eager loading (Include in EF Core) or a single projection (Select) fetching needed fields in one strike, measured by query count, not feeling.",
     ],
     sections: [
@@ -2074,13 +2074,13 @@ console.log("handlers after unsubscribe:", inventory.handlers.length);`,
 
 ;
 
-// Method syntax
+// صيغة الدوال
 var cheapMethod = products
     .Where(p => p.InStock && p.Price < 100m)
     .OrderBy(p => p.Price)
     .Select(p => p.Name);
 
-// Query syntax: compiles to the same chain
+// صيغة الاستعلام: تُترجم لنفس السلسلة
 var cheapQuery =
     from p in products
     where p.InStock && p.Price < 100m
@@ -2091,7 +2091,7 @@ Console.WriteLine(string.Join(",", cheapMethod));
 
 // Cable,Mouse,Keyboard
 
-// Deferred: source changes AFTER building are seen at enumeration.
+// مؤجل: تغييرات المصدر بعد البناء تُرى عند التعداد.
 products.Add(new Product("Adapter", 5m, true));
 
 Console.WriteLine(string.Join(",", cheapQuery));
@@ -2100,7 +2100,7 @@ Console.WriteLine(string.Join(",", cheapQuery));
 
 var snapshot = cheapMethod.ToList();
 
-// materialize once, fixed now
+// جسّد مرة، ثابت الآن
 products.Add(new Product("Hub", 15m, true));
 
 Console.WriteLine(snapshot.Count);
@@ -2304,7 +2304,7 @@ public sealed record Order(int Id, int CustomerId, decimal Total);`,
 var orders = Enumerable.Range(1, 100)
     .Select(i => new Order(i, i)).ToList();
 
-// N+1 simulation: one "query" (scan) per order.
+// محاكاة N+1: «استعلام» (مسح) واحد لكل طلب.
 var lookups = 0;
 
 foreach (var order in orders)
@@ -2317,7 +2317,7 @@ Console.WriteLine($"N+1 lookups: {lookups}");
 
 // 100
 
-// Fix: one join / one projection, constant work.
+// إصلاح: join واحد / إسقاط واحد، عمل ثابت.
 var rows = orders.Join(customers,
     o => o.CustomerId, c => c.Id,
     (o, c) => new { o.Id, CustomerName = c.Name }
@@ -2483,9 +2483,9 @@ var orders = new List<Order> { new(10, 1, 250m), new(11, 2, 90m) }
 
 ;
 
-// BEFORE (wasteful): deferred query enumerated twice (Count + foreach),
-// plus a separate customer scan per order (N+1 shape).
-// AFTER: one join, one materialization, constant work.
+// قبل (مهدر): استعلام مؤجل عُدّ مرتين (Count + foreach)،
+// زائد مسح عميل منفصل لكل طلب (شكل N+1).
+// بعد: join واحد، تجسيد واحد، عمل ثابت.
 var rows = orders
     .Join(customers, o => o.CustomerId, c => c.Id,
           (o, c) => new { o.Id, CustomerName = c.Name, o.Total }
@@ -2493,11 +2493,11 @@ var rows = orders
 )
     .ToList();
 
-// materialize ONCE
+// جسّد مرة واحدة
 
 Console.WriteLine($"orders: {rows.Count}");
 
-// property, no re-execution
+// خاصية، بلا إعادة تنفيذ
 foreach (var row in rows)
     Console.WriteLine($"{row.CustomerName} order {row.Id}: {row.Total:0}");
 
@@ -2564,8 +2564,8 @@ public sealed record Order(int Id, int CustomerId, decimal Total);`,
     ],
     playgroundMode: "readonly",
     code: `// csharp-linq-deep-dive-demo.js
-// Simulates deferred execution, materialization, grouping/joining,
-// and the N+1 pattern versus one join.
+// يحاكي التنفيذ المؤجل والتجسيد والتجميع/الربط،
+// ونمط N+1 مقابل join واحد.
 
 const products = [
   { name: "Mouse", price: 25, inStock: true },
@@ -2574,7 +2574,7 @@ const products = [
   { name: "Cable", price: 10, inStock: true },
 ];
 
-// Deferred query: a function describing work, run at enumeration.
+// استعلام مؤجل: دالة تصف العمل، تعمل عند التعداد.
 function cheapQuery(source) {
   return () => source
     .filter((p) => p.inStock && p.price < 100)
@@ -2584,12 +2584,12 @@ function cheapQuery(source) {
 const query = cheapQuery(products);
 console.log("first enumeration:", query().join(","));
 products.push({ name: "Adapter", price: 5, inStock: true });
-console.log("after source change:", query().join(",")); // sees new data
-const snapshot = query(); // materialize once
+console.log("after source change:", query().join(",")); // يرى بيانات جديدة
+const snapshot = query(); // جسّد مرة واحدة
 products.push({ name: "Hub", price: 15, inStock: true });
 console.log("snapshot fixed at:", snapshot.length);
 
-// GroupBy + aggregates.
+// GroupBy + تجميعات.
 const sales = [
   { category: "Books", amount: 40 }, { category: "Games", amount: 120 },
   { category: "Books", amount: 60 }, { category: "Games", amount: 30 },
@@ -2604,7 +2604,7 @@ for (const [cat, amounts] of groups) {
   console.log(cat + ": total=" + total + " count=" + amounts.length);
 }
 
-// N+1 versus one join (dictionary built once).
+// N+1 مقابل join واحد (قاموس يُبنى مرة).
 const customers = new Map([[1, "Layla"], [2, "Omar"]]);
 const orders = [{ id: 10, customerId: 1 }, { id: 11, customerId: 2 }];
 let lookups = 0;

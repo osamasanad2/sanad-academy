@@ -32,7 +32,7 @@ export const csharpUnit3Part2Lessons: CourseLesson[] = [
       "تطبيق منهج القياس قبل التحسين: تحديد عنق الزجاجة بالملف التعريفي، وتحسينه وحده، وإثبات الفرق برقم قبل وبعد.",
     ],
     objectivesEn: [
-      "Explain the garbage collector's three generations and the large object heap, and why short-lived allocation is cheap while long-surviving allocation is a recurring tax.",
+      "Explain the garbage collector's three generations and the heap الكائنات الكبيرة, and why short-lived allocation is cheap while long-surviving allocation is a recurring tax.",
       "Use Span<T>, Memory<T>, and stackalloc to process data without copying or heap allocation in hot paths.",
       "Reuse buffers with ArrayPool<T>, build strings with StringBuilder, and avoid hidden allocations in closures and iterations.",
       "Measure performance correctly with BenchmarkDotNet: warmup, iterations, and reported allocations, not a misleading hand timer.",
@@ -45,9 +45,9 @@ export const csharpUnit3Part2Lessons: CourseLesson[] = [
       "القياس الصحيح علم لا انطباع: مؤقّت يدوي حول استدعاء واحد يقيس تجميع `JIT` الأول وتدخل جامع القمامة وضجيج النظام أكثر مما يقيس شيفرتك. **`BenchmarkDotNet`** المعيار العملي: يبني نسخة إصدار، ويحمّي، ويكرر بذكاء حتى يستقر القياس، ويبلّغ المتوسط والانحراف والتخصيصات لكل عملية، ويقارن نسخًا جنبًا لجنب. وفي الإنتاج ملفات تعريف (`Profiling`) ومؤشرات تشغيل — زمن استجابة عند المئوي 95 و99، ومعدل جمعات كل جيل، وحجم الكومة — تكشف عنق الزجاجة الحقيقي الذي غالبًا استعلام قاعدة بيانات أو انتظار شبكة لا حلقة حسابية. المنهج الكامل: لاحظ بطئًا مُقاسًا، حدّد موضعه بالملف التعريفي، ضع فرضية، غيّر شيئًا واحدًا، قِس مجددًا، واحتفظ بالتغيير فقط إن ثبت رقميًا. تحسين بلا هذه الدورة مقامرة قد تسرّع ما لا يهم وتبطئ ما يهم.",
     ],
     explanationEn: [
-      "The **garbage collector** manages heap memory automatically on a clever statistical hypothesis: most objects die young. So it divides the heap into generations: generation 0 for newly allocated objects, collected often and quickly because most of its content is garbage; survivors promote to generation 1 then generation 2, collected rarely at high cost because it scans long-lived objects. Huge objects (85 KB and above) go to the large object heap (LOH), collected with generation 2 and easily fragmented. The practical lesson: allocating small short-lived objects is genuinely cheap in modern .NET, and the real enemies are mid-lived objects surviving into repeated collections, huge buffers allocated and abandoned fragmenting the large heap, and logical leaks keeping references alive to logically dead things, like unbounded caches and events never unsubscribed. Server GC mode in APIs parallelizes collection across cores, reducing pauses under load.",
+      "The **garbage collector** manages heap memory automatically on a clever statistical hypothesis: most objects die young. So it divides the heap into generations: generation 0 for newly allocated objects, collected often and quickly because most of its content is garbage; survivors promote to generation 1 then generation 2, collected rarely at high cost because it scans long-lived objects. Huge objects (85 KB and above) go to the heap الكائنات الكبيرة (LOH), collected with generation 2 and easily fragmented. The practical lesson: allocating small short-lived objects is genuinely cheap in modern .NET, and the real enemies are mid-lived objects surviving into repeated collections, huge buffers allocated and abandoned fragmenting the large heap, and logical leaks keeping references alive to logically dead things, like unbounded caches and events never unsubscribed. Server GC mode in APIs parallelizes collection across cores, reducing pauses under load.",
       "**Span<T>** is a safe window over contiguous memory—array, string, or stack—letting you slice and process it without copying or allocating, with bounds checking protecting you from overruns. Parsing text by viewing it AsSpan and slicing fields, instead of Split allocating an array and strings per field, is the difference between many allocations and zero. Its restrictions are deliberate: a ref struct living only on the stack, so it cannot be stored in a field or cross an await boundary; here **Memory<T>** is its sibling that can be stored and cross async boundaries, converting to Span at actual use. And stackalloc allocates a small buffer on the stack itself, dying at scope exit without touching the heap. These tools are not for all code, but for measured hot paths: protocol parsing, huge text processing, and inner loops running millions of times.",
-      "Hidden allocations live in innocent places: concatenating strings in a loop allocates a new string each iteration, turning linear work quadratic; the cure is StringBuilder, string.Create, or Join. A lambda closure capturing variables allocates a display object, LINQ iterators in a hot loop allocate state machines, and needless async on an effectively synchronous path allocates state machines and tasks. **ArrayPool<T>** reuses large rented-and-returned buffers instead of allocating them per request and fragmenting the large object heap. But caution is due: avoiding allocation in cold code called once a day is complexity without return, harming readability and maintenance. The rule: clarity by default, precise optimization where measurement proves path heat, with a comment explaining why this code takes an unfamiliar shape.",
+      "Hidden allocations live in innocent places: concatenating strings in a loop allocates a new string each iteration, turning linear work quadratic; the cure is StringBuilder, string.Create, or Join. A lambda closure capturing variables allocates a display object, LINQ iterators in a hot loop allocate state machines, and needless async on an effectively synchronous path allocates state machines and tasks. **ArrayPool<T>** reuses large rented-and-returned buffers instead of allocating them per request and fragmenting the heap الكائنات الكبيرة. But caution is due: avoiding allocation in cold code called once a day is complexity without return, harming readability and maintenance. The rule: clarity by default, precise optimization where measurement proves path heat, with a comment explaining why this code takes an unfamiliar shape.",
       "Correct measurement is science, not impression: a hand timer around one call measures first JIT compilation, garbage collector intervention, and system noise more than your code. **BenchmarkDotNet** is the practical standard: it builds a release version, warms up, iterates intelligently until measurement stabilizes, reports mean, deviation, and allocations per operation, and compares versions side by side. In production, profiling and runtime indicators—response time at the 95th and 99th percentile, collection rates per generation, heap size—reveal the real bottleneck, which is usually a database query or network wait, not a computational loop. The full method: observe measured slowness, locate it by profiling, hypothesize, change one thing, measure again, and keep the change only if numerically proven. Optimization without this cycle is gambling that may speed what does not matter and slow what does.",
     ],
     sections: [
@@ -68,14 +68,14 @@ export const csharpUnit3Part2Lessons: CourseLesson[] = [
         },
         code: {
           language: "csharp",
-          snippet: `// SLOW PATH: Split allocates an array + a string per field, per line.
+          snippet: `// مسار بطيء: Split يخصص مصفوفة + سلسلة لكل حقل، لكل سطر.
 static (int Id, decimal Price) ParseSlow(string line)
 {
-    var parts = line.Split(',');            // array + 3 strings allocated
+    var parts = line.Split(',');            // مصفوفة + 3 سلاسل مخصصة
     return (int.Parse(parts[0]), decimal.Parse(parts[2]));
 }
 
-// HOT PATH: Span slices the original memory. Zero heap allocation.
+// مسار ساخن: Span يقطع الذاكرة الأصلية. صفر تخصيص heap.
 static (int Id, decimal Price) ParseFast(ReadOnlySpan<char> line)
 {
     var firstComma = line.IndexOf(',');
@@ -86,7 +86,7 @@ static (int Id, decimal Price) ParseFast(ReadOnlySpan<char> line)
     return (id, price);
 }
 
-// stackalloc: small scratch buffer on the stack, dies with the scope.
+// stackalloc: مخزن مؤقت صغير على المكدس، يموت مع النطاق.
 static int SumDigits(ReadOnlySpan<char> text)
 {
     Span<int> digits = stackalloc int[16];
@@ -100,8 +100,8 @@ static int SumDigits(ReadOnlySpan<char> text)
 }
 
 var line = "42,Widget,19.99";
-Console.WriteLine(ParseSlow(line));          // (42, 19.99), allocations galore
-Console.WriteLine(ParseFast(line.AsSpan())); // (42, 19.99), zero allocation
+Console.WriteLine(ParseSlow(line));          // (42, 19.99)، تخصيصات وفيرة
+Console.WriteLine(ParseFast(line.AsSpan())); // (42, 19.99)، صفر تخصيص
 Console.WriteLine(SumDigits("a1b2c3"));      // 6`,
           explanation: {
             ar: "النتيجة نفسها بلا أي تخصيص كومة: شرائح على الذاكرة الأصلية ومخزن مكدّس صغير، مع فحص حدود آمن مدمج في كل وصول.",
@@ -133,7 +133,7 @@ Console.WriteLine(SumDigits("a1b2c3"));      // 6`,
             "وراقب ضغط الذاكرة بمؤشرات لا انطباعات: معدل جمعات الجيل صفر والثاني، وحجم الكومة، وزمن التوقف، عبر أدوات تشغيل `.NET` وعداداتها. ارتفاع جمعات الجيل الثاني علامة كائنات تتوسط أو تطول عمرها بلا داعٍ أو مخازن ضخمة متكررة، وانخفاضها بعد إصلاحك دليل رقمي على نجاحه. الجدول التالي مرجع قرار التخصيص اليومي: أين الوضوح يكفي وأين الدقة واجبة.",
           ],
           en: [
-            "A huge byte buffer allocated per API request lands on the large object heap and fragments it, so the application pays expensive generation-2 collections and pauses under load. ArrayPool rents and returns the buffer so it circulates between requests with no new allocation, provided it is always returned even on exceptions via try/finally and never touched after return. And building a text report by concatenating strings in a loop is hidden quadratic work: each concatenation copies everything before it, while StringBuilder gathers into an efficiently growing buffer and produces one final string.",
+            "A huge byte buffer allocated per API request lands on the heap الكائنات الكبيرة and fragments it, so the application pays expensive generation-2 collections and pauses under load. ArrayPool rents and returns the buffer so it circulates between requests with no new allocation, provided it is always returned حتى عند الاستثناءs via try/finally and never touched after return. And building a text report by concatenating strings in a loop is hidden quadratic work: each concatenation copies everything before it, while StringBuilder gathers into an efficiently growing buffer and produces one final string.",
             "Watch memory pressure with indicators, not impressions: generation-0 and generation-2 collection rates, heap size, and pause time, via .NET runtime tools and counters. Rising generation-2 collections signal objects living mid or long lives needlessly or repeated huge buffers, and their fall after your fix is numeric proof of success. The table below is your daily allocation decision reference: where clarity suffices and where precision is obligatory.",
           ],
         },
@@ -142,7 +142,7 @@ Console.WriteLine(SumDigits("a1b2c3"));      // 6`,
           snippet: `using System.Buffers;
 using System.Text;
 
-// ArrayPool: rent a large buffer, ALWAYS return it, never touch after.
+// ArrayPool: استأجر مخزنًا كبيرًا، أعده دائمًا، لا تلمسه بعدها أبدًا.
 static async Task ProcessRequestAsync(Stream input, CancellationToken ct)
 {
     var buffer = ArrayPool<byte>.Shared.Rent(64 * 1024);
@@ -151,16 +151,16 @@ static async Task ProcessRequestAsync(Stream input, CancellationToken ct)
         int read;
         while ((read = await input.ReadAsync(buffer, ct)) > 0)
         {
-            Process(buffer.AsSpan(0, read));   // slice, no copy
+            Process(buffer.AsSpan(0, read));   // قطع، بلا نسخ
         }
     }
     finally
     {
-        ArrayPool<byte>.Shared.Return(buffer); // even on exception
+        ArrayPool<byte>.Shared.Return(buffer); // حتى عند الاستثناء
     }
 }
 
-// StringBuilder: linear building instead of quadratic concatenation.
+// StringBuilder: بناء خطي بدل دمج تربيعي.
 static string BuildReport(IEnumerable<(string Title, int Lessons)> courses)
 {
     var builder = new StringBuilder(capacity: 1024);
@@ -169,11 +169,11 @@ static string BuildReport(IEnumerable<(string Title, int Lessons)> courses)
         builder.Append(title).Append(": ").Append(lessons)
                .AppendLine(" lessons");
     }
-    return builder.ToString();   // one final string allocation
+    return builder.ToString();   // تخصيص سلسلة أخير واحد
 }
 
-// BAD for comparison: string report = ""; report += line; in a loop
-// copies the whole accumulated text on every iteration (quadratic).`,
+// سيئ للمقارنة: string report = ""; report += line; في حلقة
+// ينسخ النص المتراكم كله كل تكرار (تربيعي).`,
           explanation: {
             ar: "مخزن ضخم يدور بين الطلبات بلا تخصيص متكرر ولا تجزئة كومة كبيرة، وبناء نص خطي بمخزن واحد بدل نسخ تربيعي خفي.",
             en: "A huge buffer circulating between requests with no repeated allocation or large-heap fragmentation, and linear text building with one buffer instead of hidden quadratic copying.",
@@ -300,9 +300,9 @@ static string BuildReport(IEnumerable<(string Title, int Lessons)> courses)
           snippet: `using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Running;
 
-// Run in Release: dotnet run -c Release
-// BenchmarkDotNet warms up past JIT, iterates to stability,
-// and reports time AND allocations per operation.
+// شغّل بـRelease: dotnet run -c Release
+// BenchmarkDotNet يُحمّي متجاوزًا JIT، يكرر حتى الاستقرار،
+// ويبلّغ الزمن والتخصيصات لكل عملية.
 [MemoryDiagnoser]
 public class ParsingBenchmarks
 {
@@ -326,15 +326,15 @@ public class ParsingBenchmarks
     }
 }
 
-// Program entry for the benchmark project:
+// مدخل البرنامج لمشروع القياس:
 // BenchmarkRunner.Run<ParsingBenchmarks>();
 //
-// Typical report shape:
+// شكل تقرير نموذجي:
 // | Method       | Mean     | Allocated |
 // | SplitParsing | 180.0 ns |     120 B |
 // | SpanParsing  |  65.0 ns |       0 B |
-// Decision rule: keep the optimization only if the measured
-// difference matters on a proven hot path.`,
+// قاعدة قرار: احتفظ بالتحسين فقط إن كان الفرق المقاس
+// مهمًا على مسار ساخن مثبت.`,
           explanation: {
             ar: "مقارنة إحصائية محمّاة بتقرير زمن وتخصيصات معًا، فقرار الاحتفاظ بالتحسين رقمي مثبت لا انطباع سرعة عابر.",
             en: "A warmed statistical comparison reporting time and allocations together, so keeping the optimization is a proven numeric decision, not a passing speed impression.",
@@ -428,14 +428,14 @@ public class LogParsingBenchmarks
     [Benchmark(Baseline = true)]
     public (int Id, int LevelLength) SplitParsing()
     {
-        var parts = _line.Split(',');          // array + 3 strings
+        var parts = _line.Split(',');          // مصفوفة + 3 سلاسل
         return (int.Parse(parts[0]), parts[1].Length);
     }
 
     [Benchmark]
     public (int Id, int LevelLength) SpanParsing()
     {
-        var line = _line.AsSpan();             // zero allocation
+        var line = _line.AsSpan();             // صفر تخصيص
         var first = line.IndexOf(',');
         var rest = line[(first + 1)..];
         var second = rest.IndexOf(',');
@@ -443,11 +443,11 @@ public class LogParsingBenchmarks
     }
 }
 
-// Decision documentation example (fill with YOUR measured numbers):
-// SplitParsing: ~190 ns, 144 B allocated per line.
-// SpanParsing:  ~70 ns, 0 B allocated per line.
-// At 5M lines/day on a proven hot path, allocation removal is
-// justified; the Span shape stays with this comment as its reason.`,
+// مثال توثيق قرار (املأ بأرقامك المقاسة):
+// SplitParsing: ~190 نانوثانية، 144 بايت مخصصة لكل سطر.
+// SpanParsing: ~70 نانوثانية، 0 بايت مخصصة لكل سطر.
+// عند 5 ملايين سطر/يوم على مسار ساخن مثبت، إزالة التخصيص
+// مبررة؛ شكل Span يبقى بهذا التعليق سببًا له.`,
           explanation: {
             ar: "إزالة تخصيص مثبتة بتقرير قياس محمّى وقرار موثق بحرارة المسار، لا تحسين ذوقي بلا دليل رقمي.",
             en: "Allocation removal proven by a warmed benchmark report and a decision documented by path heat, not taste-based optimization without numeric evidence.",
@@ -481,26 +481,26 @@ public class LogParsingBenchmarks
         },
         solution: {
           language: "csharp",
-          code: `// Diagnosis plan (no code changed until step 4):
-// 1. Baseline indicators under realistic load:
-//    - p95/p99 response time per endpoint
-//    - GC collection rates (Gen0/Gen1/Gen2) and heap size
-//    - SQL query count per request (N+1 check from data lesson)
-//    - time split: database vs external calls vs own CPU (profile)
-// 2. Rank hypotheses by measured share of total time, e.g.:
-//    - 62% database queries (likely N+1 or missing projection)
-//    - 25% external HTTP wait (timeout / no caching?)
-//    - 10% allocations (entity materialization, buffers)
-//    -  3% computational loop (Span rewrite gains at most 3%)
-// 3. Attack the top hypothesis only: fix the query with projection
-//    + AsNoTracking + paging, exactly as the EF Core lesson taught.
-// 4. Re-measure the same indicators under the same load.
-//    Keep the change only if p95 and query count provably drop.
+          code: `// خطة تشخيص (لا كود يتغير حتى الخطوة 4):
+// 1. مؤشرات أساسية تحت حمل واقعي:
+//    - زمن استجابة p95/p99 لكل نقطة نهاية
+//    - معدلات جمع GC (Gen0/Gen1/Gen2) وحجم heap
+//    - عدد استعلامات SQL لكل طلب (فحص N+1 من درس البيانات)
+//    - تقسيم زمن: قاعدة بيانات مقابل استدعاءات خارجية مقابل CPU الخاص (ملف تعريف)
+// 2. رتّب الفرضيات بحصة الزمن الكلي المقاسة، مثلًا:
+//    - 62% استعلامات قاعدة (غالبًا N+1 أو إسقاط مفقود)
+//    - 25% انتظار HTTP خارجي (مهلة / بلا تخزين مؤقت؟)
+//    - 10% تخصيصات (تجسيد كيانات، مخازن)
+//    - 3% حلقة حسابية (إعادة كتابة Span تكسب 3% كحد أقصى)
+// 3. هاجم الفرضية الأعلى فقط: أصلح الاستعلام بالإسقاط
+//    + AsNoTracking + تقسيم صفحات، تمامًا كما علّم درس EF Core.
+// 4. أعد قياس نفس المؤشرات تحت نفس الحمل.
+//    احتفظ بالتغيير فقط إن انخفض p95 وعدد الاستعلامات إثباتًا.
 //
-// Example measured outcome format:
-//   Before: p95 840 ms, 101 queries/request, Gen2 12/min
-//   After:  p95  95 ms,   1 query/request,  Gen2  1/min
-// The loop rewrite is deferred: proven cold, clarity wins.`,
+// شكل نتيجة مقاسة مثال:
+//   قبل: p95 840 مللي ثانية، 101 استعلام/طلب، Gen2 12/دقيقة
+//   بعد: p95 95 مللي ثانية، استعلام/طلب 1، Gen2 1/دقيقة
+// إعادة كتابة الحلقة مؤجلة: باردة مثبتًا، الوضوح يفوز.`,
           explanation: {
             ar: "الملف التعريفي رتّب الأسباب بالأثر فهُوجم الاستعلام المهيمن لا الحلقة البريئة، والفرق مثبت بمؤشرات قبل وبعد تحت الحمل نفسه.",
             en: "The profile ranked causes by impact, so the dominant query was attacked, not the innocent loop, with the difference proven by before-and-after indicators under the same load.",
@@ -541,7 +541,7 @@ public class LogParsingBenchmarks
         term: "ArrayPool<T>",
         definition: {
           ar: "مجمع مخازن مستأجرة ومُعادة يعيد استخدام مصفوفات كبيرة بين الطلبات بدل تخصيصها متكررًا وتجزئة كومة الكائنات الكبيرة.",
-          en: "A pool of rented and returned buffers reusing large arrays between requests instead of repeatedly allocating them and fragmenting the large object heap.",
+          en: "A pool of rented and returned buffers reusing large arrays between requests instead of repeatedly allocating them and fragmenting the heap الكائنات الكبيرة.",
         },
       },
       {
@@ -561,14 +561,14 @@ public class LogParsingBenchmarks
     ],
     playgroundMode: "readonly",
     code: `// csharp-performance-memory-demo.js
-// Simulates GC generations, allocation counting, and measure-first method.
+// يحاكي أجيال GC وعدّ التخصيص وطريقة القياس أولًا.
 
-// --- Generational GC simulation ---
+// --- محاكاة GC الأجيال ---
 const heap = { gen0: [], gen1: [], gen2: [], loh: [] };
 let nextId = 0;
 function allocate(sizeKb, livesLong) {
   const obj = { id: ++nextId, sizeKb, livesLong };
-  if (sizeKb >= 85) heap.loh.push(obj);       // large object heap
+  if (sizeKb >= 85) heap.loh.push(obj);       // heap الكائنات الكبيرة
   else heap.gen0.push(obj);
   return obj;
 }
@@ -580,31 +580,31 @@ function collectGen0() {
   console.log("Gen0 collection: " + died + " died young (cheap), " +
     survivors.length + " promoted to Gen1");
 }
-for (let i = 0; i < 100; i++) allocate(1, i % 20 === 0); // mostly short-lived
-allocate(200, true);                                        // huge buffer -> LOH
+for (let i = 0; i < 100; i++) allocate(1, i % 20 === 0); // أغلبها قصير العمر
+allocate(200, true);                                        // مخزن ضخم -> LOH
 collectGen0();
 console.log("Gen1 size:", heap.gen1.length, "| LOH size:", heap.loh.length,
   "(LOH collected with Gen2: expensive, fragmenting)");
 
-// --- Allocation counting: Split vs Span-style slicing ---
+// --- عدّ التخصيص: Split مقابل قطع بأسلوب Span ---
 function parseSplit(line) {
-  const parts = line.split(",");              // array + strings allocated
+  const parts = line.split(",");              // مصفوفة + سلاسل مخصصة
   return { id: Number(parts[0]), price: Number(parts[2]), allocations: 4 };
 }
 function parseSpanStyle(line) {
   const first = line.indexOf(",");
-  const rest = line.slice(first + 1);         // JS slices copy; C# Span does not
+  const rest = line.slice(first + 1);         // قطع JS تنسخ؛ Span في C# لا ينسخ
   const second = rest.indexOf(",");
   return {
     id: Number(line.slice(0, first)),
     price: Number(rest.slice(second + 1)),
-    allocations: 0,                           // in C# Span<T>: truly zero
+    allocations: 0,                           // في C# Span<T>: صفر حقًا
   };
 }
 console.log("Split parse:", JSON.stringify(parseSplit("42,Widget,19.99")));
 console.log("Span parse: ", JSON.stringify(parseSpanStyle("42,Widget,19.99")));
 
-// --- Quadratic string building vs builder ---
+// --- بناء سلسلة تربيعي مقابل الباني ---
 function buildSlow(n) { let s = ""; for (let i = 0; i < n; i++) s += "line;"; return s; }
 function buildFast(n) { const p = []; for (let i = 0; i < n; i++) p.push("line;"); return p.join(""); }
 for (const [label, fn] of [["concat loop", buildSlow], ["builder", buildFast]]) {
@@ -627,7 +627,7 @@ console.log("rule: profile first, optimize the top, prove with before/after numb
           "التوقفات من الشبكة حتمًا لا من الذاكرة",
         ],
         optionsEn: [
-          "Small objects die in generation 0 with cheap frequent collection, while huge buffers land on the large object heap, fragmenting it and collecting with generation 2 at high cost",
+          "Small objects die in generation 0 with cheap frequent collection, while huge buffers land on the heap الكائنات الكبيرة, fragmenting it and collecting with generation 2 at high cost",
           "Small objects are never collected so they cost nothing",
           "Huge buffers are always faster because they are fewer",
           "Pauses necessarily come from the network, not memory",
@@ -652,7 +652,7 @@ console.log("rule: profile first, optimize the top, prove with before/after numb
         optionsEn: [
           "Caching Split results in an unbounded cache",
           "Running Split on more parallel threads",
-          "Span<T> slicing the original line into windows without copying, eliminating the array and per-field strings: zero allocation for the same result with safe bounds checking",
+          "Span<T> slicing the original line into windows without copying, eliminating the array and per-field strings: صفر تخصيص for the same result with safe bounds checking",
           "Replacing Split with a more complex regular expression",
         ],
         answer: 2,
@@ -776,12 +776,12 @@ console.log("rule: profile first, optimize the top, prove with before/after numb
         },
         code: {
           language: "csharp",
-          snippet: `# Dockerfile — multi-stage: SDK builds, lean runtime ships.
-# Stage 1: build with the full SDK (never reaches production).
+          snippet: `# Dockerfile — متعدد المراحل: SDK يبني، بيئة تشغيل رشيقة تُشحن.
+# مرحلة 1: بناء بـSDK الكامل (لا يصل الإنتاج أبدًا).
 FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
 WORKDIR /src
 
-# Copy project files first: restore layer caches across code changes.
+# انسخ ملفات المشروع أولًا: طبقة الاستعادة تُخزَّن عبر تغييرات الكود.
 COPY ["src/Api/Api.csproj", "src/Api/"]
 RUN dotnet restore "src/Api/Api.csproj"
 
@@ -789,18 +789,18 @@ COPY . .
 RUN dotnet publish "src/Api/Api.csproj" -c Release -o /app/publish \\
     --no-restore
 
-# Stage 2: runtime only. No SDK, no source, small attack surface.
+# مرحلة 2: بيئة تشغيل فقط. بلا SDK، بلا مصدر، سطح هجوم صغير.
 FROM mcr.microsoft.com/dotnet/aspnet:9.0 AS final
 WORKDIR /app
 COPY --from=build /app/publish .
 
-# Run as the built-in non-root user; expose the app port.
+# شغّل كمستخدم غير جذري مدمج؛ اعرض منفذ التطبيق.
 USER app
 EXPOSE 8080
 ENV ASPNETCORE_HTTP_PORTS=8080
 ENTRYPOINT ["dotnet", "Api.dll"]
 
-# Build and run locally:
+# بناء وتشغيل محليًا:
 #   docker build -t sanad-api:local .
 #   docker run -p 8080:8080 \\
 #     -e ConnectionStrings__Default="Server=...;Database=Sanad;..." \\
@@ -842,36 +842,36 @@ ENTRYPOINT ["dotnet", "Api.dll"]
         },
         code: {
           language: "csharp",
-          snippet: `// Health checks in Program.cs: liveness vs readiness are different.
+          snippet: `// فحوص صحة في Program.cs: الحيوية مقابل الجاهزية مختلفتان.
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddHealthChecks()
     .AddDbContextCheck<AppDbContext>("database", tags: ["ready"]);
 
 var app = builder.Build();
 
-// Liveness: process alive only. No external dependencies,
-// so a down database never triggers a useless restart loop.
+// حيوية: العملية حية فقط. بلا اعتماديات خارجية،
+// فقاعدة متعطلة لا تطلق حلقة إعادة تشغيل عديمة الفائدة أبدًا.
 app.MapHealthChecks("/health/live", new HealthCheckOptions
 {
-    Predicate = _ => false,   // no checks: just "I am running"
+    Predicate = _ => false,   // بلا فحوص: مجرد «أنا أعمل»
 });
 
-// Readiness: real dependencies healthy, safe to receive traffic.
+// جاهزية: اعتماديات حقيقية سليمة، آمن لاستقبال الحركة.
 app.MapHealthChecks("/health/ready", new HealthCheckOptions
 {
     Predicate = check => check.Tags.Contains("ready"),
 });
 app.Run();
 
-// CI/CD pipeline outline (e.g. GitHub Actions):
-// on: [pull_request] -> restore, build, unit+integration tests,
-//                        vulnerability scan; red stops the merge.
-// on: push to main   -> build image tagged with commit SHA,
-//                        push to registry, deploy gradually,
-//                        watch /health/ready + error rate,
-//                        auto-rollback to previous image on failure.
-// Secrets come from the platform secret store at runtime,
-// never from the repository or image layers.`,
+// مخطط خط CI/CD (مثل GitHub Actions):
+// on: [pull_request] -> استعادة، بناء، اختبارات وحدة+تكامل،
+//                        مسح ثغرات؛ الأحمر يوقف الدمج.
+// on: push إلى main -> بناء صورة موسومة بـSHA الالتزام،
+//                        دفع للسجل، نشر تدريجي،
+//                        مراقبة /health/ready + معدل الأخطاء،
+//                        تراجع تلقائي للصورة السابقة عند الفشل.
+// الأسرار تأتي من مخزن أسرار المنصة وقت التشغيل،
+// أبدًا من المستودع أو طبقات الصورة.`,
           explanation: {
             ar: "حيوية خفيفة بلا تبعيات وجاهزية تفحص قاعدة البيانات فعلًا، وخط يؤتمت البناء والاختبار والفحص والنشر التدريجي والتراجع.",
             en: "Light liveness with no dependencies and readiness truly checking the database, and a pipeline automating build, test, scan, gradual deployment, and rollback.",
@@ -995,7 +995,7 @@ app.Run();
         },
         code: {
           language: "csharp",
-          snippet: `// Structured logging: context-rich, secret-free, traceable.
+          snippet: `// تسجيل مهيكل: غني بالسياق، خالٍ من الأسرار، قابل للتتبع.
 app.Use(async (context, next) =>
 {
     var stopwatch = System.Diagnostics.Stopwatch.StartNew();
@@ -1010,7 +1010,7 @@ app.Use(async (context, next) =>
     }
     catch (Exception ex)
     {
-        // Full detail in logs, safe ProblemDetails to the client.
+        // تفاصيل كاملة في السجلات، ProblemDetails آمن للعميل.
         app.Logger.LogError(ex,
             "Request {Method} {Path} failed TraceId={TraceId}",
             context.Request.Method, context.Request.Path,
@@ -1019,14 +1019,14 @@ app.Use(async (context, next) =>
     }
 });
 
-// Native AOT outline (project file opt-in, verify library support):
+// مخطط Native AOT (اشتراك ملف مشروع، تحقق من دعم المكتبات):
 // <PropertyGroup>
 //   <PublishAot>true</PublishAot>
 // </PropertyGroup>
 // dotnet publish -c Release -r linux-x64
-// Gains: near-instant startup, small footprint, no runtime needed.
-// Costs: limited reflection/dynamic code, slower builds,
-//        every library must explicitly support AOT trimming.`,
+// مكاسب: بدء شبه فوري، بصمة صغيرة، بلا بيئة تشغيل لازمة.
+// تكاليف: انعكاس/كود ديناميكي محدود، بناء أبطأ،
+//        كل مكتبة يجب أن تدعم صراحة قص AOT.`,
           explanation: {
             ar: "سجلات منظمة بمعرف تتبع وسياق كامل دون أسرار، و`Native AOT` خيار مقاس بتوافق مكتبات لا ترقية عمياء لكل تطبيق.",
             en: "Structured logs with trace id and full context without secrets, and Native AOT as a measured option with library compatibility, not a blind upgrade for every application.",
@@ -1126,7 +1126,7 @@ EXPOSE 8080
 ENV ASPNETCORE_HTTP_PORTS=8080
 ENTRYPOINT ["dotnet", "Api.dll"]
 
-# Program.cs health checks:
+# فحوص صحة Program.cs:
 # builder.Services.AddHealthChecks()
 #     .AddDbContextCheck<AppDbContext>("database", tags: ["ready"]);
 # app.MapHealthChecks("/health/live",
@@ -1135,14 +1135,14 @@ ENTRYPOINT ["dotnet", "Api.dll"]
 #     new HealthCheckOptions {
 #         Predicate = c => c.Tags.Contains("ready") });
 #
-# CI/CD outline:
-# pull_request: restore -> build -> unit+integration tests
-#               -> vulnerability scan. Any red blocks merge.
-# push main:    build image sanad-api:<commit-sha> -> push registry
-#               -> deploy gradually -> watch /health/ready + errors
-#               -> auto-rollback to previous tagged image on failure.
-# Runtime secrets injected by platform: Jwt__Key,
-# ConnectionStrings__Default. Image identical across environments.`,
+# مخطط CI/CD:
+# pull_request: استعادة -> بناء -> اختبارات وحدة+تكامل
+#               -> مسح ثغرات. أي أحمر يمنع الدمج.
+# push main: بناء صورة sanad-api:<commit-sha> -> دفع للسجل
+#               -> نشر تدريجي -> مراقبة /health/ready + أخطاء
+#               -> تراجع تلقائي لصورة موسومة سابقة عند الفشل.
+# أسرار تشغيل محقونة من المنصة: Jwt__Key و
+# ConnectionStrings__Default. الصورة متطابقة عبر البيئات.`,
           explanation: {
             ar: "حاوية نحيلة غير جذرية وفحوص منفصلة وخط مؤتمت موسوم قابل للتراجع وأسرار وقت تشغيل: نشر ممل متكرر آمن كما يجب.",
             en: "A lean non-root container, separate health checks, an automated tagged reversible pipeline, and runtime secrets: boring repeated safe deployment as it should be.",
@@ -1176,25 +1176,25 @@ ENTRYPOINT ["dotnet", "Api.dll"]
         },
         solution: {
           language: "csharp",
-          code: `// Incident response plan (criteria declared BEFORE deployment):
-// DETECT: alerts on user symptoms — server error rate > 2% for
-//   5 minutes OR p99 latency > 2x baseline for 10 minutes.
-//   Current: 8% errors, p99 doubled -> criteria met, no debate.
-// DECIDE: rollback is the default; fixing forward only if the
-//   cause is proven trivial and rollback itself is riskier.
-// EXECUTE: redeploy previous tagged image sanad-api:<prev-sha>
-//   (same image, environment secrets unchanged, no rebuild).
-//   Watch /health/ready turn green, error rate return to baseline,
-//   p99 recover. Announce status with timestamps.
-// INVESTIGATE (blameless, after stability):
-//   - Structured logs + trace ids reconstruct the failing path.
-//   - Which test should have caught this? Add it as regression.
-//   - Which pipeline stage let it through? Strengthen that stage.
-//   - Database migrations in the bad release? Verify the old
-//     image tolerates the new schema (staged-change discipline).
-// CLOSE: incident note with timeline, impact, root cause,
-//   regression test link, and pipeline change. No individual blame:
-//   the system allowed it, the system gets fixed.`,
+          code: `// خطة استجابة حوادث (معايير معلنة قبل النشر):
+// كشف: تنبيهات على أعراض المستخدم — معدل أخطاء خادم > 2% لـ
+//   5 دقائق أو زمن p99 > ضعف الأساس لـ10 دقائق.
+//   حاليًا: أخطاء 8%، p99 تضاعف -> المعايير تحققت، بلا نقاش.
+// قرار: التراجع هو الافتراضي؛ الإصلاح للأمام فقط إن كان
+//   السبب تافهًا مثبتًا والتراجع نفسه أخطر.
+// تنفيذ: إعادة نشر صورة موسومة سابقة sanad-api:<prev-sha>
+//   (نفس الصورة، أسرار بيئة بلا تغيير، بلا إعادة بناء).
+//   راقب /health/ready يخضرّ، معدل الأخطاء يعود للأساس،
+//   p99 يتعافى. أعلن الحالة بطوابع زمنية.
+// تحقيق (بلا لوم، بعد الاستقرار):
+//   - سجلات مهيكلة + معرّفات تتبع تعيد بناء المسار الفاشل.
+//   - أي اختبار كان يجب أن يمسك هذا؟ أضفه انحدارًا.
+//   - أي مرحلة خط سمحت بمروره؟ قوِّ تلك المرحلة.
+//   - ترحيلات قاعدة في الإصدار السيئ؟ تحقق أن الصورة القديمة
+//     تتحمل المخطط الجديد (انضباط تغيير متدرج).
+// إغلاق: مذكرة حادث بخط زمني وأثر وسبب جذري و
+//   رابط اختبار انحدار وتغيير خط. بلا لوم فردي:
+//   النظام سمح به، النظام يُصلَح.`,
           explanation: {
             ar: "معايير رقمية سابقة حسمت قرار التراجع، وصورة موسومة جعلت التنفيذ فوريًا، وتحقيق بلا لوم حوّل العطل إلى اختبار وإصلاح نظام دائمين.",
             en: "Predeclared numeric criteria settled the rollback decision, a tagged image made execution immediate, and blameless investigation turned the incident into a permanent test and system fix.",
@@ -1255,16 +1255,16 @@ ENTRYPOINT ["dotnet", "Api.dll"]
     ],
     playgroundMode: "readonly",
     code: `// csharp-deployment-docker-ci-demo.js
-// Simulates image layers, environment config, health checks, rollback.
+// يحاكي طبقات الصورة وإعدادات البيئة وفحوص الصحة والتراجع.
 
-// --- One image, many environments: config from environment ---
+// --- صورة واحدة، بيئات كثيرة: إعدادات من البيئة ---
 function startApp(image, env) {
   const required = ["ConnectionStrings__Default", "Jwt__Key"];
   for (const key of required)
     if (!env[key]) throw new Error("missing secret " + key + ": refusing to start");
   return { image, environment: env.ASPNETCORE_ENVIRONMENT, status: "running" };
 }
-const image = "sanad-api:a1b2c3d";   // tagged by commit SHA, never only latest
+const image = "sanad-api:a1b2c3d";   // موسومة بـSHA الالتزام، أبدًا latest فقط
 console.log(JSON.stringify(startApp(image, {
   ASPNETCORE_ENVIRONMENT: "Staging",
   ConnectionStrings__Default: "staging-db", Jwt__Key: "staging-secret",
@@ -1276,7 +1276,7 @@ console.log(JSON.stringify(startApp(image, {
 try { startApp(image, { ASPNETCORE_ENVIRONMENT: "Production" }); }
 catch (e) { console.log("loud failure:", e.message); }
 
-// --- Health checks: liveness vs readiness ---
+// --- فحوص صحة: حيوية مقابل جاهزية ---
 let databaseUp = true;
 const health = {
   live: () => ({ status: 200, meaning: "process alive, do not kill" }),
@@ -1290,7 +1290,7 @@ console.log("db down:", JSON.stringify(health.live()), JSON.stringify(health.rea
 databaseUp = true;
 console.log("db back:", JSON.stringify(health.ready()), "(recovered, no restart needed)");
 
-// --- Gradual deployment with numeric rollback criteria ---
+// --- نشر تدريجي بمعايير تراجع رقمية ---
 function deploy(newVersion, errorRate, p99Ratio) {
   const criteria = { maxErrorRate: 0.02, maxP99Ratio: 2.0 };
   if (errorRate > criteria.maxErrorRate || p99Ratio > criteria.maxP99Ratio)
@@ -1463,28 +1463,28 @@ console.log("deployment should be boring: automated, tagged, reversible.");`,
         },
         code: {
           language: "csharp",
-          snippet: `// Capstone structure (solution layout):
-//   src/Api/            Minimal APIs, middleware, Program.cs
-//   src/Api/Data/       DbContext, entities, Fluent configuration
-//   src/Api/Services/   business logic, injected interfaces
-//   src/Api/Contracts/  DTO records (the public API contract)
-//   tests/Api.Tests/    xUnit unit + WebApplicationFactory integration
-//   Dockerfile          multi-stage, non-root, pinned base
-//   .github/workflows/  CI: build, test, scan; CD: tagged deploy
+          snippet: `// هيكل المشروع الختامي (تخطيط الحل):
+//   src/Api/            Minimal APIs وmiddleware وProgram.cs
+//   src/Api/Data/       DbContext وكيانات وإعدادات Fluent
+//   src/Api/Services/   منطق عمل، واجهات محقونة
+//   src/Api/Contracts/  سجلات DTO (عقد API العام)
+//   tests/Api.Tests/    وحدة xUnit + تكامل WebApplicationFactory
+//   Dockerfile          متعدد المراحل، غير جذري، قاعدة مثبّتة
+//   .github/workflows/  CI: بناء، اختبار، مسح؛ CD: نشر موسوم
 //
-// Acceptance criteria (measurable, written before code):
-// [ ] Every endpoint contract + status codes proven by integration test
-// [ ] Invalid body -> 400 ProblemDetails with field errors
-// [ ] No token -> 401; missing permission -> 403; others' objects hidden
-// [ ] Course list paged, ONE SQL query, p95 < 200 ms at 50 concurrent
-// [ ] Migrations reviewed; deleting course with enrollments restricted
-// [ ] Secrets from environment only; startup fails loudly when missing
-// [ ] CI green: build + tests + vulnerability scan on every push
-// [ ] Docker image non-root, tagged by commit SHA, rollback proven
-// [ ] /health/live and /health/ready correct with database down/up
-// [ ] Structured logs with trace ids; OpenAPI document generated
+// معايير قبول (قابلة للقياس، مكتوبة قبل الكود):
+// [ ] كل عقد نقطة نهاية + أكواد حالة مثبت باختبار تكامل
+// [ ] جسم غير صالح -> 400 ProblemDetails بأخطاء حقول
+// [ ] بلا رمز -> 401؛ إذن مفقود -> 403؛ كائنات الآخرين مخفية
+// [ ] قائمة كورسات مقسّمة، استعلام SQL واحد، p95 < 200 مللي ثانية عند 50 متزامنًا
+// [ ] ترحيلات مراجعة؛ حذف كورس بتسجيلات مقيّد
+// [ ] أسرار من البيئة فقط؛ البدء يفشل بصوت عالٍ عند الغياب
+// [ ] CI أخضر: بناء + اختبارات + مسح ثغرات عند كل دفع
+// [ ] صورة Docker غير جذرية، موسومة بـSHA الالتزام، تراجع مثبت
+// [ ] /health/live و/health/ready صحيحان مع قاعدة متعطلة/عاملة
+// [ ] سجلات مهيكلة بمعرّفات تتبع؛ مستند OpenAPI مولَّد
 //
-// Program.cs skeleton wiring the whole unit together:
+// هيكل Program.cs يربط الوحدة كلها معًا:
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(
@@ -1495,8 +1495,8 @@ builder.Services.AddProblemDetails();
 builder.Services.AddOpenApi();
 builder.Services.AddHealthChecks()
     .AddDbContextCheck<AppDbContext>("database", tags: ["ready"]);
-// Authentication (JWT), authorization policies, CORS allow-list,
-// and rate limiting registered here exactly as lesson 17 taught.
+// مصادقة (JWT) وسياسات تفويض وقائمة سماح CORS
+// وتحديد معدل مسجلة هنا تمامًا كما علّم الدرس 17.
 
 var app = builder.Build();
 app.UseExceptionHandler();
@@ -1508,7 +1508,7 @@ app.MapHealthChecks("/health/live",
     new HealthCheckOptions { Predicate = _ => false });
 app.MapHealthChecks("/health/ready",
     new HealthCheckOptions { Predicate = c => c.Tags.Contains("ready") });
-// Course, lesson, enrollment, and admin endpoint groups mapped here.
+// مجموعات نقاط كورس ودرس وتسجيل وإدارة مربوطة هنا.
 app.Run();`,
           explanation: {
             ar: "هيكل طبقات نظيف ومعايير قبول قابلة للحسم مكتوبة قبل الشيفرة، وهيكل إقلاع يجمع قطع الوحدة كلها في منظومة واحدة.",
@@ -1628,19 +1628,19 @@ app.Run();`,
         },
         code: {
           language: "csharp",
-          snippet: `// Self-assessment ledger: score only what you can prove.
-// Item                                   Max   Proof required
+          snippet: `// دفتر تقييم ذاتي: قيّم فقط ما تستطيع إثباته.
+// عنصر                                   أقصى   إثبات مطلوب
 // -------------------------------------  ---   --------------------------
-// API design, contracts, typed results    15   integration tests green
-// Data layer, relations, migrations       15   reviewed SQL, no N+1 log
-// Auth, authorization, security           20   401/403/BOLA tests pass
-// Validation, errors, OpenAPI             10   400 field-error tests
-// Tests unit+integration, coverage        15   pipeline report + break test
-// Measured performance                    5    before/after numbers
-// Container, CI/CD, health checks         10   deployed tagged image
-// Documentation, monitoring, logs         10   readme + structured log
+// تصميم API وعقود ونتائج مكتوبة النوع    15   اختبارات تكامل خضراء
+// طبقة بيانات وعلاقات وترحيلات         15   SQL مراجع، بلا سجل N+1
+// مصادقة وتفويض وأمان        20   اختبارات 401/403/BOLA ناجحة
+// تحقق وأخطاء وOpenAPI             10   اختبارات أخطاء حقول 400
+// اختبارات وحدة+تكامل وتغطية        15   تقرير خط + اختبار كسر
+// أداء مقاس                    5    أرقام قبل/بعد
+// حاوية وCI/CD وفحوص صحة         10   صورة موسومة منشورة
+// توثيق ومراقبة وسجلات         10   readme + سجل مهيكل
 // -------------------------------------  ---
-// TOTAL                                  100   exactly, by construction
+// المجموع                                  100   تمامًا، بالبناء
 
 public sealed record RubricItem(string Name, int MaxPoints, string Proof);
 
@@ -1820,29 +1820,29 @@ public static class CapstoneRubric
         },
         code: {
           language: "csharp",
-          snippet: `// Delivery checklist (every box needs proof, not intention):
-// [ ] Repository: green CI on main, no secrets in history
-// [ ] Deployed tagged image running, rollback tested once
-// [ ] Live OpenAPI document matching actual contracts
-// [ ] README: run-from-zero steps tested on a clean clone,
-//     configuration table (env vars, no real secret values),
-//     architectural decisions with reasons
-// [ ] Self-assessment table: item, points claimed, proof link
-//     (test name / benchmark number / running URL / log sample)
-// [ ] Acceptance criteria list: every box checked with evidence
+          snippet: `// قائمة تسليم (كل خانة تحتاج إثباتًا، لا نية):
+// [ ] مستودع: CI أخضر على main، بلا أسرار في السجل
+// [ ] صورة موسومة منشورة تعمل، تراجع مختبر مرة
+// [ ] مستند OpenAPI حي يطابق العقود الفعلية
+// [ ] README: خطوات تشغيل من الصفر مختبرة على نسخة نظيفة،
+//     جدول إعدادات (متغيرات بيئة، بلا قيم سرية حقيقية)،
+//     قرارات معمارية بأسباب
+// [ ] جدول تقييم ذاتي: عنصر، نقاط مدّعاة، رابط إثبات
+//     (اسم اختبار / رقم قياس / رابط يعمل / عيّنة سجل)
+// [ ] قائمة معايير قبول: كل خانة مؤشرة بدليل
 //
-// Stage plan with exit proof per stage:
-// 1 Skeleton + pipeline      -> green CI, health endpoint live
-// 2 Model + migration        -> reviewed SQL, seeded database
-// 3 Read endpoints           -> contract integration tests green
-// 4 Write + validation       -> 400 field-error tests green
-// 5 Auth + ownership         -> 401/403/BOLA tests green
-// 6 Full test suite          -> break-test turns red, coverage read
-// 7 Container + monitoring   -> tagged image, structured logs seen
-// 8 Performance              -> before/after numbers documented
-// 9 Docs + self-assessment   -> clean-clone run succeeds, rubric scored
+// خطة مراحل بإثبات خروج لكل مرحلة:
+// 1 هيكل + خط      -> CI أخضر، نقطة صحة حية
+// 2 نموذج + ترحيل        -> SQL مراجع، قاعدة مبذورة
+// 3 نقاط قراءة      -> اختبارات عقد تكامل خضراء
+// 4 كتابة + تحقق        -> اختبارات أخطاء حقول 400 خضراء
+// 5 مصادقة + ملكية         -> اختبارات 401/403/BOLA خضراء
+// 6 حزمة اختبار كاملة        -> اختبار كسر يحمرّ، تغطية مقروءة
+// 7 حاوية + مراقبة   -> صورة موسومة، سجلات مهيكلة مرئية
+// 8 أداء              -> أرقام قبل/بعد موثقة
+// 9 مستندات + تقييم ذاتي   -> تشغيل نسخة نظيفة ينجح، سلّم مقيّم
 //
-// Rule: no stage starts before the previous stage's proof exists.`,
+// قاعدة: لا مرحلة تبدأ قبل وجود إثبات المرحلة السابقة.`,
           explanation: {
             ar: "تسليم حزمة أدلة بمراحل لكل منها دليل خروج، فلا ديون متراكمة تنفجر أخيرًا ولا نقاط تُدّعى بلا إثبات يراه المقيّم.",
             en: "Delivery as an evidence bundle with exit proof per stage, so no accumulated debt explodes at the end and no points are claimed without proof a grader can see.",
@@ -1926,35 +1926,35 @@ public static class CapstoneRubric
         },
         solution: {
           language: "csharp",
-          code: `// Capstone execution map: each stage closes with proof.
-// Stage 1 Skeleton: solution + CI + health endpoint -> green pipeline
-// Stage 2 Data: entities, Fluent model, reviewed migration, seeds
-// Stage 3 Reads: course list/detail, lessons -> contract tests
-// Stage 4 Writes: create/update + validation -> 400 field tests
-// Stage 5 Auth: JWT + refresh rotation + policies + ownership
-//               -> 401/403/BOLA tests green, secrets from env
-// Stage 6 Tests: unit boundaries + integration + break-test red
-// Stage 7 Deploy: multi-stage Docker, tagged image, health checks,
-//               structured logs, rollback practiced once
-// Stage 8 Performance: profile, fix top bottleneck, before/after
-// Stage 9 Deliver: README clean-clone run, OpenAPI live,
-//               self-assessment table with proof per point
+          code: `// خريطة تنفيذ المشروع الختامي: كل مرحلة تُغلق بإثبات.
+// مرحلة 1 هيكل: حل + CI + نقطة صحة -> خط أخضر
+// مرحلة 2 بيانات: كيانات، نموذج Fluent، ترحيل مراجع، بذور
+// مرحلة 3 قراءات: قائمة/تفاصيل كورس، دروس -> اختبارات عقد
+// مرحلة 4 كتابات: إنشاء/تحديث + تحقق -> اختبارات حقول 400
+// مرحلة 5 مصادقة: JWT + تدوير تحديث + سياسات + ملكية
+//               -> اختبارات 401/403/BOLA خضراء، أسرار من البيئة
+// مرحلة 6 اختبارات: حدود وحدة + تكامل + كسر أحمر
+// مرحلة 7 نشر: Docker متعدد المراحل، صورة موسومة، فحوص صحة،
+//               تراجع متمرَّن مرة
+// مرحلة 8 أداء: ملف تعريف، إصلاح عنق الزجاجة الأعلى، قبل/بعد
+// مرحلة 9 تسليم: README تشغيل نسخة نظيفة، OpenAPI حي،
+//               جدول تقييم ذاتي بإثبات لكل نقطة
 //
-// Core endpoint groups (thin endpoints, logic in services):
-//   /api/auth        register, login, refresh (rate limited)
-//   /api/courses     list (paged, projected), detail, create, update
-//   /api/courses/{id}/lessons   nested lessons, ownership checked
-//   /api/my-enrollments         owner-filtered, BOLA closed
-//   /api/admin       statistics, AdminOnly policy
-//   /health/live, /health/ready, /openapi
+// مجموعات نقاط أساسية (نقاط رشيقة، منطق في الخدمات):
+//   /api/auth        تسجيل، دخول، تحديث (محدود المعدل)
+//   /api/courses     قائمة (مقسّمة، مسقطة)، تفاصيل، إنشاء، تحديث
+//   /api/courses/{id}/lessons   دروس متداخلة، ملكية مفحوصة
+//   /api/my-enrollments         مرشحة بالمالك، BOLA مغلق
+//   /api/admin       إحصاءات، سياسة AdminOnly
+//   /health/live و/health/ready و/openapi
 //
-// Example thin endpoint delegating to a scoped service:
+// مثال نقطة رشيقة تفوّض لخدمة scoped:
 app.MapGet("/api/courses", async (
     int page, int size, CourseService service, CancellationToken ct) =>
 {
     var result = await service.ListAsync(
         Math.Max(page, 1), Math.Clamp(size, 1, 100), ct);
-    return TypedResults.Ok(result);   // projected DTOs, one SQL query
+    return TypedResults.Ok(result);   // DTOs مسقطة، استعلام SQL واحد
 }).WithSummary("List courses, paged").WithTags("Courses");`,
           explanation: {
             ar: "خريطة تنفيذ بمراحل مغلقة الأدلة ونقاط نهاية رقيقة تفوض منطقًا مختبرًا، فيتراكم مشروع إنتاجي مثبت طبقة فوق طبقة.",
@@ -1989,26 +1989,26 @@ app.MapGet("/api/courses", async (
         },
         solution: {
           language: "csharp",
-          code: `// Self-assessment example (replace with YOUR proven scores):
-// Item                              Max  Claimed  Proof
-// API design and contracts           15     14    contract tests green
-// Data layer and migrations          15     13    reviewed SQL, 1-query log
-// Authentication and security        20     16    401/403/BOLA tests pass
-// Validation, errors, OpenAPI        10      9    400 field tests, live doc
-// Tests and meaningful coverage      15     12    pipeline, break-test red
-// Measured performance                5      3    p95 before/after numbers
-// Container, CI/CD, health           10      9    tagged image, rollback done
-// Documentation and monitoring       10      8    README clean run, logs
+          code: `// مثال تقييم ذاتي (استبدل بدرجاتك المثبتة):
+// عنصر                              أقصى  مدّعى  إثبات
+// تصميم API وعقود             15     14    اختبارات عقد خضراء
+// طبقة بيانات وترحيلات         15     13    SQL مراجع، سجل استعلام واحد
+// مصادقة وأمان        20     16    اختبارات 401/403/BOLA ناجحة
+// تحقق وأخطاء وOpenAPI             10      9    اختبارات حقول 400
+// اختبارات وتغطية ذات معنى      15     12    خط، كسر أحمر
+// أداء مقاس                    5      3    أرقام p95 قبل/بعد
+// حاوية وCI/CD وصحة           10      9    صورة موسومة، تراجع تم
+// توثيق ومراقبة وسجلات         10      8    README نسخة نظيفة، سجلات
 // TOTAL                             100     84
 //
-// Gap ranking by points-per-effort (security first on ties):
-// 1. Refresh-token rotation missing        +3 pts, half day  -> fix first
-// 2. Enrollment N+1 in admin stats         +2 pts, one hour  -> fix second
-// 3. README configuration table incomplete +1 pt,  30 min    -> fix third
-// 4. Extra shiny feature (not in rubric)   +0 pts, two days  -> skip
+// ترتيب فجوات بالنقاط لكل جهد (أمان أولًا عند التعادل):
+// 1. تدوير رمز التحديث مفقود        +3 نقاط، نصف يوم  -> أصلح أولًا
+// 2. N+1 تسجيل في إحصاءات الإدارة         +2 نقطة، ساعة واحدة  -> أصلح ثانيًا
+// 3. جدول إعدادات README ناقص      +1 نقطة، 30 دقيقة    -> أصلح ثالثًا
+// 4. ميزة لامعة إضافية (ليست في السلّم)   +0 نقطة، يومان  -> تخطَّ
 //
-// After fixes: re-score only with NEW proof (tests/numbers/running).
-// Documented delta: 84 -> 90, each gained point tied to evidence.`,
+// بعد الإصلاحات: أعد التقييم بإثبات جديد فقط (اختبارات/أرقام/تشغيل).
+// دلتا موثقة: 84 -> 90، كل نقطة مكتسبة مربوطة بدليل.`,
           explanation: {
             ar: "تقييم صادق بأدلة وترتيب فجوات بالعائد حوّل الوقت المتبقي إلى نقاط حقيقية، وتوسع بلا نقاط رُفض بوعي مهني.",
             en: "Honest evidence-based assessment and return-ranked gaps turned remaining time into real points, and expansion without points was consciously refused with professional awareness.",
@@ -2069,9 +2069,9 @@ app.MapGet("/api/courses", async (
     ],
     playgroundMode: "readonly",
     code: `// csharp-capstone-project-demo.js
-// Simulates the rubric total, acceptance checks, and gap ranking.
+// يحاكي مجموع السلّم وفحوص القبول وترتيب الفجوات.
 
-// --- Rubric: exactly 100 points, explicitly distributed ---
+// --- السلّم: 100 نقطة تمامًا، موزعة صراحة ---
 const rubric = [
   { item: "API design and contracts", max: 15 },
   { item: "Data layer and migrations", max: 15 },
@@ -2086,7 +2086,7 @@ const total = rubric.reduce((sum, r) => sum + r.max, 0);
 for (const r of rubric) console.log(r.item + ":", r.max, "points");
 console.log("rubric total:", total, total === 100 ? "(exactly 100)" : "(ERROR)");
 
-// --- Acceptance criteria: measurable checks, not impressions ---
+// --- معايير قبول: فحوص قابلة للقياس، لا انطباعات ---
 const checks = [
   { name: "invalid body returns 400 with field errors", pass: true },
   { name: "no token returns 401", pass: true },
@@ -2099,7 +2099,7 @@ const checks = [
 for (const c of checks)
   console.log((c.pass ? "[x]" : "[ ]"), c.name);
 
-// --- Gap ranking: points per effort, security first on ties ---
+// --- ترتيب فجوات: نقاط لكل جهد، أمان أولًا عند التعادل ---
 const gaps = [
   { name: "refresh-token rotation missing", points: 3, effortHours: 4, security: true },
   { name: "enrollment N+1 in admin stats", points: 2, effortHours: 1, security: false },

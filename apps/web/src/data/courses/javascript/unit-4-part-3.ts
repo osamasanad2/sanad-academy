@@ -257,7 +257,7 @@ console.log("Common count:", r2.length);
 console.log("Slow O(n^2) ms:", (t1 - t0).toFixed(2));
 console.log("Fast O(n)   ms:", (t2 - t1).toFixed(2));
 
-// Throttle demo
+// عرض Throttle
 function throttle(fn, interval) {
   let last = 0;
   return (...args) => {
@@ -376,7 +376,7 @@ console.log("Throttled calls out of 10 bursts:", calls);`,
     summaryAr:
       "مشروع ختامي شامل يدمج جميع وحدات JavaScript الأربع في تطبيق واحد تفاعلي يعمل داخل المحرر: تحميل غير متزامن مع `Promise.allSettled` و`AbortController`، بحث فوري بـ`debounce`، بناء DOM آمن بدون `innerHTML`، تفويض الأحداث، إعلانات `aria-live`، وتصميم RTL/LTR.",
     summaryEn:
-      "A comprehensive capstone uniting all four JavaScript units in one runnable browser app: resilient async loading with `Promise.allSettled` and `AbortController`, debounced live search, XSS-safe DOM rendering without `innerHTML`, event delegation, `aria-live` feedback, and RTL/LTR-friendly logical CSS.",
+      "A comprehensive capstone uniting all four JavaScript units in one runnable browser app: resilient async loading with `Promise.allSettled` and `AbortController`, debounced live search, آمن من XSS DOM rendering without `innerHTML`, event delegation, `aria-live` feedback, and RTL/LTR-friendly logical CSS.",
     duration: "120 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled",
@@ -414,7 +414,7 @@ console.log("Throttled calls out of 10 bursts:", calls);`,
           ],
           en: [
             "The **Resilient Course Explorer & Quiz Runner** mirrors a real-world frontend architecture: on load, it queries three course sources in parallel (local mocked async fetches—zero external network calls) via **`Promise.allSettled`**. Even if one source fails, successful courses render immediately alongside a retryable notice for the failed source.",
-            "It combines **debounced live search**, **100% XSS-safe DOM rendering** (`createElement` + `textContent`), **event delegation**, and **`aria-live`** status announcements—serving as the ideal bridge into **React** next!",
+            "It combines **debounced live search**, **100% آمن من XSS DOM rendering** (`createElement` + `textContent`), **event delegation**, and **`aria-live`** status announcements—serving as the ideal bridge into **React** next!",
           ],
         },
         table: {

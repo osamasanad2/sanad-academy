@@ -605,7 +605,7 @@ const styles = StyleSheet.create({
         },
         solution: {
           language: "ts",
-          code: `// Measurement plan before any list-library migration.
+          code: `// خطة قياس قبل أي ترحيل مكتبة قوائم.
 export const listDecisionPlan = {
   device: "Weakest phone in audience analytics (not flagship)",
   data: "1000 products, production image URLs and sizes",
@@ -685,11 +685,11 @@ export const listDecisionPlan = {
     ],
     playgroundMode: "readonly",
     code: `// react-native-lists-flatlist-flashlist-demo.js
-// Simulates list windowing: only visible rows plus margin are mounted.
+// يحاكي نوافذ قوائم: صفوف ظاهرة زائد هامش فقط تُركّب.
 
 const ROW_HEIGHT = 72;
-const VIEWPORT = 720; // 10 rows visible
-const WINDOW_SCREENS = 5; // windowSize: 2 above + visible + 2 below
+const VIEWPORT = 720; // 10 صفوف ظاهرة
+const WINDOW_SCREENS = 5; // windowSize: 2 فوق + ظاهر + 2 تحت
 
 function mountedWindow(totalItems, scrollOffset) {
   const firstVisible = Math.floor(scrollOffset / ROW_HEIGHT);
@@ -711,7 +711,7 @@ for (const offset of [0, 3600, 36000, 71928]) {
 console.log("ScrollView would mount all 1000 rows at once.");
 console.log("Virtualization keeps mounted rows near-constant as data grows.");
 
-// Identity check: index keys vs id keys after deleting first item.
+// فحص هوية: مفاتيح فهرس مقابل مفاتيح id بعد حذف أول عنصر.
 const lessons = [{ id: "a" }, { id: "b" }, { id: "c" }];
 const afterDelete = lessons.slice(1);
 console.log("After deleting first, id keys stay:", afterDelete.map((l) => l.id).join(","));
@@ -1754,7 +1754,7 @@ const styles = StyleSheet.create({
     ],
     playgroundMode: "readonly",
     code: `// react-native-forms-keyboard-input-demo.js
-// Simulates respectful validation timing and focus traversal.
+// يحاكي توقيت تحقق محترم وعبور تركيز.
 
 function validate(values) {
   const errors = {};
@@ -2104,7 +2104,7 @@ const styles = StyleSheet.create({
 import { Pressable, StyleSheet, Text } from "react-native";
 
 // Link map: sanadlessons://lessons/rn-01 opens the lesson directly.
-// Unknown paths fall back safely instead of crashing.
+// مسارات مجهولة ترجع بأمان بدل الانهيار.
 export const linking: LinkingOptions<Record<string, object | undefined>> = {
   prefixes: ["sanadlessons://", "https://sanad.example/app"],
   config: {
@@ -2140,7 +2140,7 @@ export function LessonHeaderAction({ completed, onToggle }: HeaderActionProps) {
   );
 }
 
-// Usage inside Stack.Screen options:
+// استخدام داخل خيارات Stack.Screen:
 // options={({ route, navigation }) => ({
 //   title: route.params.title,
 //   headerRight: () => (
@@ -2196,8 +2196,8 @@ const styles = StyleSheet.create({
         },
         code: {
           language: "ts",
-          snippet: `// Unit 1 project acceptance criteria: written before building,
-// each testable yes/no on both platforms and both directions.
+          snippet: `// معايير قبول مشروع وحدة 1: مكتوبة قبل البناء،
+// كل قابل اختبار نعم/لا على المنصتين والاتجاهين.
 export const unitProjectCriteria = [
   {
     id: "list-performance",
@@ -2410,7 +2410,7 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { Text, View } from "react-native";
 
-// Structure drawing:
+// رسم هيكل:
 // SignedOut stack: SignIn -> Register
 // SignedIn tabs: Lessons(stack: List -> Details{id}),
 //   Search(stack: Search -> Details{id}),
@@ -2497,8 +2497,8 @@ export function RootNavigation({ signedIn }: { signedIn: boolean }) {
         },
         solution: {
           language: "ts",
-          code: `// Unit project audit record: evidence, not impressions.
-// Fill one row per criterion per platform/direction tested.
+          code: `// سجل تدقيق مشروع وحدة: دليل، لا انطباعات.
+// املأ صفًا لكل معيار لكل منصة/اتجاه مختبر.
 export type AuditRow = {
   criterionId: string;
   device: string;
@@ -2537,8 +2537,8 @@ export const exampleAudit: AuditRow[] = [
   },
 ];
 
-// Project is done only when every criterion has a passing
-// row on both platforms and both directions.`,
+// المشروع منجز فقط حين كل معيار له صف ناجح
+// على المنصتين والاتجاهين.`,
           explanation: {
             ar: "سجل تدقيق بدليل جهاز ومنصة واتجاه لكل معيار، وفشل موثق بإصلاحه؛ المشروع منجز حين تنجح المعايير كلها على المنصتين والاتجاهين.",
             en: "An audit record with device, platform and direction evidence per criterion, and a documented failure with its fix; the project is done when all criteria pass on both platforms and directions.",
@@ -2599,7 +2599,7 @@ export const exampleAudit: AuditRow[] = [
     ],
     playgroundMode: "readonly",
     code: `// react-native-navigation-unit-1-project-demo.js
-// Simulates a navigation stack reducer with tabs and deep-link parsing.
+// يحاكي مخفّض مكدس تنقل بتبويبات وتحليل رابط عميق.
 
 const initialState = {
   activeTab: "LessonsTab",

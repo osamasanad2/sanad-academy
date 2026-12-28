@@ -45,7 +45,7 @@ export const csharpUnit1Part1Lessons: CourseLesson[] = [
     ],
     explanationEn: [
       ".NET is not a language but a **platform**: C# on top, a huge base class library (BCL) with collections, networking, files, and cryptography, and a runtime (CLR) that executes code and manages memory, safety, and threads. When you compile your project the compiler does not produce machine code, but intermediate language (IL) stored in an assembly (.dll) with metadata describing every type and method. At run time a just-in-time compiler (JIT) turns each method into native machine code on its first call, optimized for exactly your CPU, and caches the result in memory. The modern alternative is ahead-of-time compilation (Native AOT), producing a single fast-starting native executable with no JIT, at the cost of restrictions on reflection and runtime code generation. This split between the first and second compilation is what lets one assembly run on Linux, Windows, and different CPUs without rebuilding.",
-      "Memory in .NET is managed: reference objects live on a managed heap, and the garbage collector (GC) tracks what is still reachable from roots such as local and static variables, freeing the rest automatically. The collector's intelligence is **generations**: new objects are born in generation 0, most die young and are collected quickly and cheaply, and survivors are promoted to generations 1 and 2 where collection is rarer and broader. That is why allocating small temporary objects in C# is very cheap, contrary to C++ intuition, while huge long-lived objects on the large object heap (LOH) are what actually pressure performance. But 'managed' does not mean 'no responsibility': unmanaged resources such as files and sockets need deterministic release via IDisposable and using, and reference leaks—a cache growing without bound or an event subscription never removed—keep objects alive despite being logically dead.",
+      "Memory in .NET is managed: reference objects live on a managed heap, and the garbage collector (GC) tracks what is still reachable from roots such as local and static variables, freeing the rest automatically. The collector's intelligence is **generations**: new objects are born in generation 0, most die young and are collected quickly and cheaply, and survivors are promoted to generations 1 and 2 where collection is rarer and broader. That is why allocating small temporary objects in C# is very cheap, contrary to C++ intuition, while huge long-lived objects on the heap الكائنات الكبيرة (LOH) are what actually pressure performance. But 'managed' does not mean 'no responsibility': unmanaged resources such as files and sockets need deterministic release via IDisposable and using, and reference leaks—a cache growing without bound or an event subscription never removed—keep objects alive despite being logically dead.",
       "The most important difference from Java and Python is that C# has an explicit **dual type system**. Value types (struct, int, double, bool, DateTime) carry their value directly in place: assignment copies, comparison is by value, and there is no separate identity and no null by default. Reference types (class, string, arrays) carry a reference to an object on the heap: assignment shares the same object, mutation is seen by everyone holding the reference, and null is a possibility to handle. In Java everything except primitives is a reference, so coordinates, dates, and amounts are trapped in heap objects or boxed; in C# you design a small struct living on the stack or inside another object with no allocation and no GC pressure, the foundation of entire modern high-performance libraries. The price is choosing the right kind deliberately: a large struct copied often can be slower than a class, and a mutable struct is a well-known semantic trap.",
       "An honest comparison with Java starts by admitting the similarity: both are managed-memory, strictly typed languages with a virtual machine (CLR vs JVM), intermediate language (IL vs bytecode), mature garbage collection, and huge enterprise libraries. C# leads linguistically in concrete places: real value types with Span<T> for allocation-free performance, properties, events, and delegates at the language core rather than external patterns, LINQ for unified querying, async/await born here and adopted elsewhere, and nullable reference types catching null errors at compile time. Java leads in the breadth of its open ecosystem, the variety of big-data libraries, and its presence in untouchable legacy enterprise systems. Modern .NET itself—unified since .NET 5, with .NET 8 and .NET 9 as long-term and standard support releases—is open source and cross-platform, and its Windows-bound era is over; judging it by memories of the old .NET Framework means judging a platform that no longer exists.",
     ],
@@ -68,23 +68,23 @@ export const csharpUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "csharp",
           snippet: `var a = new Point(3, 4);
-var b = a;            // value copy: independent data
+var b = a;            // نسخ قيمة: بيانات مستقلة
 b = b with { X = 99 };
 Console.WriteLine($"a={a} b={b} equal={a == b}");
 
 var p1 = new Person("Sara");
-var p2 = p1;          // reference copy: same heap object
+var p2 = p1;          // نسخ مرجع: نفس كائن الـheap
 p2.Name = "Sara Ahmed";
 Console.WriteLine($"p1={p1.Name} sameObject={ReferenceEquals(p1, p2)}");
 
-int? maybe = null;    // value type made nullable explicitly
+int? maybe = null;    // نوع قيمة جُعل قابلًا للـnull صراحة
 Console.WriteLine($"maybe has value: {maybe.HasValue}");
 
 readonly record struct Point(int X, int Y);
 class Person(string name) { public string Name { get; set; } = name; }`,
           explanation: {
             ar: "نسخ القيمة مستقل فلا يتأثر الأصل، ونسخ المرجع يشارك الكائن فيراه الطرفان، و`int?` يجعل غياب القيمة حالة صريحة في النوع نفسه.",
-            en: "A value copy is independent so the original is unaffected, a reference copy shares the object so both sides see mutation, and int? makes absence of value an explicit state in the type itself.",
+            en: "A نسخ قيمة is independent so the original is unaffected, a reference copy shares the object so both sides see mutation, and int? makes absence of value an explicit state in the type itself.",
           },
           expectedOutput:
             "a=Point { X = 3, Y = 4 } b=Point { X = 99, Y = 4 } equal=False, then p1=Sara Ahmed sameObject=True, then maybe has value: False.",
@@ -113,17 +113,17 @@ class Person(string name) { public string Name { get; set; } = name; }`,
           ],
           en: [
             "When you build a project, the C# compiler translates your source to IL and metadata inside a .dll, with no processor-specific code. At run time the CLR loads the assembly, verifies type safety, and the JIT compiles each method on first call into machine code optimized for your CPU, so you pay a small one-time compilation cost for optimizations that know the actual runtime environment. Tiered compilation speeds startup with a quick first pass, then recompiles hot methods with full optimization. When instant startup or a single executable is the priority—command-line tools, small containers—you choose Native AOT, compiling everything ahead and dropping the JIT, in exchange for giving up runtime code generation and restricting reflection. It is a deployment decision, not a language decision, and the same code usually serves both.",
-            "In memory, allocation on the managed heap is surprisingly fast: a pointer bumps through a contiguous block, with no free-list searching as in C allocators. New objects sit in generation 0, whose collection is cheap and frequent, and survivors are promoted. Your real problem is not allocation but **survival**: long-lived objects promote to generation 2 where collection is broad and costly, and huge objects over 85 KB go to the large object heap, collected rarely and prone to fragmentation. So modern .NET performance is the art of reducing long-lived allocations, not avoiding every allocation: Span<T>, ArrayPool<T>, and buffer pooling are tools you will meet in performance units. The table below summarizes daily journey and memory decisions.",
+            "In memory, allocation on the managed heap is surprisingly fast: a pointer bumps through a contiguous block, with no free-list searching as in C allocators. New objects sit in generation 0, whose collection is cheap and frequent, and survivors are promoted. Your real problem is not allocation but **survival**: long-lived objects promote to generation 2 where collection is broad and costly, and huge objects over 85 KB go to the heap الكائنات الكبيرة, collected rarely and prone to fragmentation. So modern .NET performance is the art of reducing long-lived allocations, not avoiding every allocation: Span<T>, ArrayPool<T>, and buffer pooling are tools you will meet in performance units. The table below summarizes daily journey and memory decisions.",
           ],
         },
         code: {
           language: "csharp",
-          snippet: `// Allocation is cheap; survival is what costs.
+          snippet: `// التخصيص رخيص؛ البقاء هو ما يكلّف.
 var names = new List<string>();
 for (int i = 0; i < 100_000; i++)
 {
-    var temp = $"item-{i}";          // short-lived: dies in Gen 0
-    if (i % 25_000 == 0) names.Add(temp); // survivors get promoted
+    var temp = $"item-{i}";          // قصير العمر: يموت في Gen 0
+    if (i % 25_000 == 0) names.Add(temp); // الناجون يُرقَّون
 }
 Console.WriteLine($"kept={names.Count} first={names[0]}");
 Console.WriteLine($"Gen0 collections so far: {GC.CollectionCount(0)}");
@@ -160,7 +160,7 @@ Console.WriteLine($"Total managed memory: {GC.GetTotalMemory(false) / 1024} KB")
               cellsEn: [
                 "Long-lived server application",
                 "JIT with tiered compilation",
-                "Full optimization of hot methods after brief warm-up",
+                "Full optimization of hot methods after brief إحماء",
                 "The default choice; do nothing special",
               ],
             },
@@ -216,7 +216,7 @@ Console.WriteLine($"Total managed memory: {GC.GetTotalMemory(false) / 1024} KB")
               cellsEn: [
                 "Huge repeatedly used buffer",
                 "Pooling and Span<T>",
-                "Avoids the large object heap and its fragmentation",
+                "Avoids the heap الكائنات الكبيرة and its fragmentation",
                 "Rent from ArrayPool<T> and return; do not allocate each time",
               ],
             },
@@ -253,11 +253,11 @@ Console.WriteLine($"Total managed memory: {GC.GetTotalMemory(false) / 1024} KB")
           language: "csharp",
           snippet: `var scores = new List<int> { 72, 95, 61, 88, 95, 40 };
 
-// LINQ: one query syntax over any collection.
+// LINQ: صيغة استعلام واحدة على أي مجموعة.
 var top = scores.Where(s => s >= 90).OrderByDescending(s => s).ToList();
 Console.WriteLine($"top scores: {string.Join(", ", top)}");
 
-// Properties and events are language constructs, not patterns.
+// الخصائص والأحداث بنى لغوية، لا أنماط تصميم.
 var account = new Account("Sara", 100m);
 account.Deposited += amount => Console.WriteLine($"deposited {amount:C}");
 account.Deposit(50m);
@@ -366,9 +366,9 @@ var alias = wallet;
 alias.Balance -= 100m;
 Console.WriteLine($"wallet balance after alias spend: {wallet.Balance}");
 
-object boxed = price;                 // boxing: heap copy
-price = price with { Amount = 120m }; // original changes...
-Console.WriteLine($"boxed still: {((Money)boxed).Amount}"); // ...boxed does not
+object boxed = price;                 // boxing: نسخة على الـheap
+price = price with { Amount = 120m }; // الأصل يتغيّر...
+Console.WriteLine($"boxed still: {((Money)boxed).Amount}"); // ...والمُغلَّف لا يتغيّر
 
 readonly record struct Money(decimal Amount, string Currency);
 class Wallet(decimal balance) { public decimal Balance { get; set; } = balance; }`,
@@ -413,9 +413,9 @@ sameEnemy.TakeDamage(30);
 
 Console.WriteLine($"{enemy.Id} health={enemy.Health} pos={enemy.Position}");
 
-// Server: JIT + tiered compilation (sustained throughput, full reflection).
-// CLI tool: Native AOT (single file, instant startup, no JIT warm-up).
-// Unity game: engine runtime (IL2CPP AOT on most platforms; C# is the language).
+// خادم: JIT + تجميع متدرّج (إنتاجية مستدامة، انعكاس كامل).
+// أداة CLI: Native AOT (ملف واحد، بدء فوري، بلا إحماء JIT).
+// لعبة Unity: بيئة تشغيل المحرك (IL2CPP AOT على أغلب المنصات؛ وC# هي اللغة).
 
 readonly record struct Vec3(float X, float Y, float Z)
 {
@@ -424,9 +424,9 @@ readonly record struct Vec3(float X, float Y, float Z)
 
 class Enemy(string id, Vec3 spawn)
 {
-    public string Id { get; } = id;          // identity matters
+    public string Id { get; } = id;          // الهوية مهمة
     public Vec3 Position { get; set; } = spawn;
-    public int Health { get; set; } = 100;   // shared mutable state
+    public int Health { get; set; } = 100;   // حالة مشتركة قابلة للتعديل
     public void TakeDamage(int amount) => Health -= amount;
 }`,
           explanation: {
@@ -489,21 +489,21 @@ class Enemy(string id, Vec3 spawn)
     ],
     playgroundMode: "readonly",
     code: `// csharp-mental-model-dotnet-demo.js
-// Simulates value vs reference semantics, JIT pipeline, and generational GC.
+// يحاكي دلالات القيمة مقابل المرجع، وخط JIT، وGC الأجيال.
 
-// Value type: assignment copies the data.
+// نوع قيمة: الإسناد ينسخ البيانات.
 const pointA = { x: 3, y: 4 };
 const pointB = { x: pointA.x, y: pointA.y };
 pointB.x = 99;
-console.log("value copy: a.x=" + pointA.x + " b.x=" + pointB.x + " (independent)");
+console.log("نسخ قيمة: a.x=" + pointA.x + " b.x=" + pointB.x + " (independent)");
 
-// Reference type: assignment shares the heap object.
+// نوع مرجع: الإسناد يشارك كائن الـheap.
 const person1 = { name: "Sara" };
 const person2 = person1;
 person2.name = "Sara Ahmed";
 console.log("reference copy: p1.name=" + person1.name + " (shared)");
 
-// Compilation pipeline: source -> IL assembly -> JIT/AOT -> machine code.
+// خط التجميع: مصدر -> تجميع IL -> JIT/AOT -> كود آلة.
 const pipeline = [
   ["C# source", "compiler checks types, emits IL + metadata"],
   ["Assembly .dll", "portable across OS and CPU"],
@@ -514,7 +514,7 @@ for (const stage of pipeline) {
   console.log(stage[0] + ": " + stage[1]);
 }
 
-// Generational GC: most objects die young in Gen 0.
+// GC الأجيال: أغلب الكائنات تموت صغيرة في Gen 0.
 let allocated = 0;
 let survived = 0;
 const kept = [];
@@ -562,7 +562,7 @@ console.log("Boxing warning: struct -> object allocates a heap copy.");`,
           "تجميع `IL` فقط دون وقت تشغيل؛ التنفيذي يترجم نفسه",
         ],
         optionsEn: [
-          "Native AOT; one native file and instant startup with no JIT warm-up",
+          "Native AOT; one native file and instant startup with no JIT إحماء",
           "Framework-dependent deployment; fewer files on disk",
           "Disable tiered compilation; faster startup with immediate full optimization",
           "Ship IL only with no runtime; the executable compiles itself",
@@ -571,7 +571,7 @@ console.log("Boxing warning: struct -> object allocates a heap copy.");`,
         explanationAr:
           "أدوات قصيرة العمر تدفع كلفة إحماء `JIT` دون أن تجني تحسينه المستدام؛ `AOT` يترجم مسبقًا في ملف واحد سريع الإقلاع.",
         explanationEn:
-          "Short-lived tools pay JIT warm-up cost without harvesting sustained optimization; AOT compiles ahead into one fast-starting file.",
+          "Short-lived tools pay JIT إحماء cost without harvesting sustained optimization; AOT compiles ahead into one fast-starting file.",
       },
       {
         questionAr:
@@ -687,7 +687,7 @@ console.log("Boxing warning: struct -> object allocates a heap copy.");`,
         },
         code: {
           language: "csharp",
-          snippet: `// Program.cs — top-level statements, no visible Main.
+          snippet: `// Program.cs — عبارات المستوى الأعلى، بلا Main ظاهر.
 Console.Write("Your name: ");
 string? name = Console.ReadLine();
 string who = string.IsNullOrWhiteSpace(name) ? "friend" : name.Trim();
@@ -735,7 +735,7 @@ Console.WriteLine($"Running on .NET {Environment.Version}");`,
         },
         code: {
           language: "csharp",
-          snippet: `// What the generated csproj declares (read it like a contract):
+          snippet: `// ما يعلنه ملف csproj المولَّد (اقرأه كعقد):
 // <Project Sdk="Microsoft.NET.Sdk">
 //   <PropertyGroup>
 //     <OutputType>Exe</OutputType>
@@ -745,7 +745,7 @@ Console.WriteLine($"Running on .NET {Environment.Version}");`,
 //   </PropertyGroup>
 // </Project>
 
-// Using only the standard library: JSON without any NuGet package.
+// بالمكتبة القياسية فقط: JSON دون أي حزمة NuGet.
 using System.Text.Json;
 
 var lesson = new { Title = "Toolchain", Minutes = 65, Done = false };
@@ -875,7 +875,7 @@ Console.WriteLine(json);`,
           language: "csharp",
           snippet: `namespace Sanad.Toolchain;
 
-// File-scoped namespace: every type below lives inside it.
+// نطاق أسماء بنطاق الملف: كل نوع أدناه يعيش داخله.
 public static class Greeter
 {
     public static string Greet(string name, int hour) =>
@@ -887,7 +887,7 @@ public static class Greeter
         };
 }
 
-// In Program.cs (top-level): using Sanad.Toolchain;
+// في Program.cs (المستوى الأعلى): using Sanad.Toolchain;
 // Console.WriteLine(Greeter.Greet("Sara", DateTime.Now.Hour));`,
           explanation: {
             ar: "فضاء ملف واحد يحتضن النوع، وتسميات `PascalCase` قياسية، وتعبير `switch` حديث؛ هكذا يبدو ملف مكتبة نظيف من أول يوم.",
@@ -972,7 +972,7 @@ public static class Greeter
         },
         solution: {
           language: "csharp",
-          code: `// Terminal sequence:
+          code: `// تسلسل الطرفية:
 //   mkdir SanadApp && cd SanadApp
 //   dotnet new sln -n SanadApp
 //   dotnet new console -n SanadApp.Cli
@@ -1026,21 +1026,21 @@ public static class Greeter
         },
         solution: {
           language: "csharp",
-          code: `// In each .csproj PropertyGroup add:
+          code: `// في كل PropertyGroup بملفات .csproj أضف:
 //   <Nullable>enable</Nullable>
 //   <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
 //
-// global.json (pin the team SDK):
+// global.json (تثبيت SDK الفريق):
 // {
 //   "sdk": { "version": "8.0.100", "rollForward": "latestFeature" }
 // }
 //
-// Terminal audit sequence:
+// تسلسل تدقيق الطرفية:
 //   dotnet new gitignore
 //   dotnet add SanadApp.Cli package Serilog --version 4.0.0
 //   dotnet list package --include-transitive
 //   dotnet list package --vulnerable
-//   dotnet build   // must stay warning-free
+//   dotnet build   // يجب أن يبقى بلا تحذيرات
 
 Console.WriteLine("Project hardened: nullable on, warnings are errors.");
 Console.WriteLine("Dependencies pinned, scanned, and documented.");`,
@@ -1104,7 +1104,7 @@ Console.WriteLine("Dependencies pinned, scanned, and documented.");`,
     ],
     playgroundMode: "readonly",
     code: `// csharp-toolchain-first-program-demo.js
-// Simulates the dotnet CLI loop: new, build, run, test, publish.
+// يحاكي حلقة dotnet CLI: new وbuild وrun وtest وpublish.
 
 const project = {
   name: "SanadApp.Cli",
@@ -1116,7 +1116,7 @@ const project = {
 };
 console.log("csproj contract:", JSON.stringify(project));
 
-// Command loop with outcomes.
+// حلقة أوامر بنتائجها.
 const steps = [
   ["dotnet new sln", "solution created"],
   ["dotnet new console", "project + Program.cs generated"],
@@ -1131,12 +1131,12 @@ for (const step of steps) {
   console.log("$ " + step[0] + "  ->  " + step[1]);
 }
 
-// Argument passing: everything after -- belongs to the app.
+// تمرير الوسائط: كل ما بعد -- يخص التطبيق.
 const cliArgs = ["run", "--", "Sara", "--verbose"];
 const appArgs = cliArgs.slice(cliArgs.indexOf("--") + 1);
 console.log("app args:", appArgs.join(", "));
 
-// NuGet discipline checks.
+// فحوص انضباط NuGet.
 function auditPackage(name, version, publisherKnown) {
   const pinned = /^[0-9]+\\.[0-9]+\\.[0-9]+$/.test(version);
   return name + "@" + version + " pinned=" + pinned + " trusted=" + publisherKnown;
@@ -1305,14 +1305,14 @@ console.log(auditPackage("Serilogg", "*", false));`,
         },
         code: {
           language: "csharp",
-          snippet: `long studentId = 9_876_543_210L;      // beyond int range
-string name = "Sara Ahmed";           // promise: never null
-string? email = null;                 // honest: may be absent
-decimal balance = 1_250.75m;          // money: decimal, note the m
-double average = 87.456;              // measurement: double
+          snippet: `long studentId = 9_876_543_210L;      // خارج نطاق int
+string name = "Sara Ahmed";           // وعد: أبدًا null
+string? email = null;                 // صادق: قد يكون غائبًا
+decimal balance = 1_250.75m;          // مال: decimal، لاحظ حرف m
+double average = 87.456;              // قياس: double
 
 string contact = email ?? "no email on file";
-int? emailLength = email?.Length;     // safe access, no crash
+int? emailLength = email?.Length;     // وصول آمن، بلا انهيار
 Console.WriteLine($"#{studentId} {name} | {contact}");
 Console.WriteLine($"balance={balance:C} average={average:F1}");
 Console.WriteLine($"email length: {emailLength?.ToString() ?? "n/a"}");
@@ -1336,7 +1336,7 @@ if (email is not null)
           },
           body: {
             ar: "العدد `1.5` دون لاحقة نوعه `double`، وإسناده إلى `decimal` خطأ ترجمة مقصود يحميك من تلوث المال بتقريب ثنائي. اكتب `1.5m` دائمًا للمبالغ، و`L` للأعداد الطويلة حين تتجاوز مدى `int`.",
-            en: "The literal 1.5 without a suffix is double, and assigning it to decimal is a deliberate compile error protecting money from binary rounding contamination. Always write 1.5m for amounts, and L for long literals beyond int range.",
+            en: "The literal 1.5 without a suffix is double, and assigning it to decimal is a deliberate compile error protecting money from binary rounding contamination. Always write 1.5m for amounts, and L for long literals خارج نطاق int.",
           },
         },
       },
@@ -1363,12 +1363,12 @@ using System.Text;
 decimal price = 1234.5m;
 var day = new DateTime(2026, 12, 27);
 
-// Display: user's culture. Exchange: invariant, always explicit.
+// العرض: ثقافة المستخدم. التبادل: ثابت invariant، صريح دائمًا.
 Console.WriteLine(price.ToString("C", CultureInfo.GetCultureInfo("ar-EG")));
 Console.WriteLine(price.ToString("F2", CultureInfo.InvariantCulture));
 Console.WriteLine(day.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
 
-// Repeated building: StringBuilder, linear cost.
+// بناء متكرر: StringBuilder، كلفة خطية.
 var report = new StringBuilder();
 for (int i = 1; i <= 3; i++)
 {
@@ -1504,7 +1504,7 @@ foreach (string raw in inputs)
     Console.WriteLine(ok ? $"'{raw}' -> {value}" : $"'{raw}' -> invalid");
 }
 
-// Overflow: silent wrap vs checked exception.
+// فيض: التفاف صامت مقابل استثناء checked.
 int big = int.MaxValue;
 try
 {
@@ -1517,7 +1517,7 @@ catch (OverflowException)
 }
 
 double ratio = 9.99;
-int truncated = (int)ratio;   // explicit: fraction cut, by intent
+int truncated = (int)ratio;   // صريح: قص الكسر، بقصد
 Console.WriteLine($"(int){ratio} = {truncated}");`,
           explanation: {
             ar: "`TryParse` يعالج كل إدخال فاسد دون استثناء، و`checked` يكشف الفيض بدل لفّ صامت، والتحويل الصريح يقطع الكسر بقصد معلن.",
@@ -1749,14 +1749,14 @@ Console.WriteLine($"builder: {watch.ElapsedMilliseconds} ms, {fast.Length} chars
     ],
     playgroundMode: "readonly",
     code: `// csharp-types-nullable-strings-demo.js
-// Simulates decimal vs double, nullable handling, and safe parsing.
+// يحاكي decimal مقابل double، ومعالجة nullable، والتحليل الآمن.
 
-// double is binary-approximate; decimal money needs exact cents.
+// double تقريبي ثنائيًا؛ مال decimal يحتاج سنتات دقيقة.
 console.log("0.1 + 0.2 in double =", 0.1 + 0.2, "(not exactly 0.3)");
-const cents = 10 + 20; // decimal thinking: integer minor units
+const cents = 10 + 20; // تفكير decimal: وحدات صغرى صحيحة
 console.log("10 cents + 20 cents =", cents, "cents exactly");
 
-// Nullable: absence is explicit and handled, never a crash.
+// Nullable: الغياب صريح ومعالَج، أبدًا انهيار.
 function contactLine(email) {
   const shown = email ?? "no email on file";
   const length = email === null ? "n/a" : String(email.length);
@@ -1765,7 +1765,7 @@ function contactLine(email) {
 console.log(contactLine(null));
 console.log(contactLine("sara@example.com"));
 
-// TryParse pattern: failure is a value, not an exception.
+// نمط TryParse: الفشل قيمة، لا استثناء.
 function tryParseInt(raw) {
   if (!/^-?[0-9]+$/.test(raw.trim())) return { ok: false, value: 0 };
   const value = Number(raw.trim());
@@ -1777,7 +1777,7 @@ for (const raw of ["42", " 7 ", "abc", "99999999999999999999", ""]) {
   console.log("'" + raw + "' -> " + (result.ok ? result.value : "invalid"));
 }
 
-// StringBuilder idea: join parts once instead of quadratic concat.
+// فكرة StringBuilder: ضمّ الأجزاء مرة بدل دمج تربيعي.
 const parts = [];
 for (let i = 1; i <= 3; i++) parts.push("Lesson " + i + ": " + i * 20 + " minutes");
 console.log(parts.join("\\n"));`,
@@ -1945,7 +1945,7 @@ console.log(parts.join("\\n"));`,
           language: "csharp",
           snippet: `string Register(string? name, int age, string? email)
 {
-    // Guard clauses: reject early, main path stays flat.
+    // عبارات حارسة: ارفض مبكرًا، المسار الرئيسي يبقى مسطحًا.
     if (string.IsNullOrWhiteSpace(name)) return "error: name required";
     if (age is < 5 or > 120) return "error: age out of range";
     if (email is not null && !email.Contains('@')) return "error: bad email";
@@ -1961,7 +1961,7 @@ Console.WriteLine(Register("Omar", 3, null));
 var lessons = new[] { "Intro", "Toolchain", "Types", "Flow" };
 foreach (string lesson in lessons)
 {
-    if (lesson == "Types") continue;   // skip, clearly
+    if (lesson == "Types") continue;   // تخطَّ، بوضوح
     Console.WriteLine($"study: {lesson}");
 }`,
           explanation: {
@@ -2019,7 +2019,7 @@ var orders = new[]
 foreach (var order in orders)
     Console.WriteLine($"{order.Total:C} -> {Classify(order)}");
 
-// List patterns: a tiny command parser as a pattern table.
+// أنماط القوائم: محلل أوامر صغير كجدول أنماط.
 string Run(string[] args) => args switch
 {
     [] => "usage: add <name> | remove <id>",
@@ -2152,14 +2152,14 @@ record Order(decimal Total, Customer Customer, bool IsCancelled);`,
           language: "csharp",
           snippet: `IEnumerable<int> EvensUpTo(int max)
 {
-    // Lazy: nothing runs until the consumer pulls.
+    // كسول: لا شيء يعمل حتى يسحب المستهلك.
     for (int i = 0; i <= max; i += 2)
         yield return i;
 }
 
 foreach (int n in EvensUpTo(1_000_000))
 {
-    if (n > 10) break;              // generation stops immediately
+    if (n > 10) break;              // التوليد يتوقف فورًا
     Console.Write($"{n} ");
 }
 Console.WriteLine();
@@ -2328,7 +2328,7 @@ enum Status { Regular, Orphan, Athlete }`,
           language: "csharp",
           code: `IEnumerable<(int Page, int Size)> Pages(int totalItems, int pageSize)
 {
-    // Immediate validation: this method has no yield.
+    // تحقق فوري: هذه الدالة بلا yield.
     if (totalItems < 0)
         throw new ArgumentException("Total cannot be negative.", nameof(totalItems));
     if (pageSize <= 0)
@@ -2353,7 +2353,7 @@ enum Status { Regular, Orphan, Athlete }`,
 foreach (var (page, size) in Pages(95, 10))
 {
     Console.WriteLine($"page {page}: {size} items");
-    if (page == 3) break;   // generator stops here
+    if (page == 3) break;   // المولّد يتوقف هنا
 }
 
 try { Pages(-1, 10); }
@@ -2418,9 +2418,9 @@ catch (ArgumentException ex) { Console.WriteLine($"error: {ex.Message}"); }`,
     ],
     playgroundMode: "readonly",
     code: `// csharp-control-flow-pattern-matching-demo.js
-// Simulates switch-expression classification, guards, and lazy yield.
+// يحاكي تصنيف تعبير switch، والحراس، وyield الكسول.
 
-// Guard clauses: reject early, main path flat.
+// عبارات حارسة: ارفض مبكرًا، المسار الرئيسي مسطح.
 function register(name, age) {
   if (!name || name.trim() === "") return "error: name required";
   if (age < 5 || age > 120) return "error: age out of range";
@@ -2430,7 +2430,7 @@ console.log(register("Sara", 21));
 console.log(register("", 21));
 console.log(register("Omar", 3));
 
-// Switch expression as a rules table: first match wins.
+// تعبير switch كجدول قواعد: أول تطابق يفوز.
 function classify(order) {
   if (order.cancelled) return "cancelled: no action";
   if (order.total >= 1000 && order.premium) return "premium large: priority";
@@ -2446,7 +2446,7 @@ const orders = [
 ];
 for (const order of orders) console.log(order.total + " -> " + classify(order));
 
-// Lazy generator: consumer break stops production.
+// مولّد كسول: كسر المستهلك يوقف الإنتاج.
 function* evensUpTo(max) {
   for (let i = 0; i <= max; i += 2) yield i;
 }
@@ -2457,7 +2457,7 @@ for (const n of evensUpTo(1000000)) {
 }
 console.log("evens shown: " + shown.join(" "));
 
-// List-pattern style command parsing.
+// تحليل أوامر بأسلوب أنماط القوائم.
 function run(args) {
   if (args.length === 0) return "usage: add <name> | remove <id>";
   if (args[0] === "add" && args.length === 2) return "adding " + args[1];

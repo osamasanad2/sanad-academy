@@ -62,27 +62,27 @@ export const gitGithubUnit3Part1Lessons: CourseLesson[] = [
           ],
           en: [
             "The classic scenario: you meant to undo one commit but ran git reset --hard HEAD~3 and three commits vanished from git log. Run no further writing command; show the journal first. You will find a line describing the reset itself, and the line before it holds the branch tip's SHA from before the disaster. HEAD@{1} refers to the immediately previous position, but relying on the explicit SHA is safer because the counter moves with every operation. Inspect the candidate with git show or git log -1 to confirm it is your work, then pin it with a rescue branch before anything else.",
-            "After pinning, choose the return method deliberately: if you wrote no new work after the mistaken reset, a full return with git reset --hard <sha> is safe because the journal also keeps your current position if you regret it. But if you built new commits on top of the wrong position, reset would apparently destroy them; the correct move then is merging the rescue branch (git merge rescue/...) or cherry-picking the lost commits onto your new work. The rule: rescue branch first, always; the decision after inspection, not before.",
+            "After pinning, choose the return method deliberately: if you wrote no new work after الخطأn reset, a full return with git reset --hard <sha> is safe because the journal also keeps your current position if you regret it. But if you built new commits on top of the wrong position, reset would apparently destroy them; the correct move then is merging the rescue branch (git merge rescue/...) or cherry-picking the lost commits onto your new work. The rule: rescue branch first, always; the decision after inspection, not before.",
           ],
         },
         code: {
           language: "bash",
-          snippet: `# 1) Stop. Look at the journal before writing anything.
+          snippet: `# 1) توقف. انظر للسجل قبل كتابة أي شيء.
 git reflog -8
 # a1b2c3d HEAD@{0}: reset: moving to HEAD~3
 # e4f5a6b HEAD@{1}: commit: feat: add payment retry logic
 # ...
 
-# 2) Inspect the candidate commit (read-only).
+# 2) افحص الالتزام المرشح (للقراءة فقط).
 git show --stat e4f5a6b
 
-# 3) Pin it with a rescue branch immediately.
+# 3) ثبّته بفرع إنقاذ فورًا.
 git branch rescue/payment-retry e4f5a6b
 
-# 4a) No new work since the mistake: full return.
+# 4a) لا عمل جديد منذ الخطأ: عودة كاملة.
 git reset --hard rescue/payment-retry
 
-# 4b) OR new work exists: bring the lost commits over it.
+# 4b) أو عمل جديد موجود: اجلب الالتزامات المفقودة فوقه.
 git cherry-pick e4f5a6b`,
           explanation: {
             ar: "السجل يكشف بصمة ما قبل الـ`reset`، والفحص للقراءة فقط، وفرع الإنقاذ يثبّت الكائن قبل اختيار العودة الكاملة أو الانتقاء فوق عمل أحدث.",
@@ -120,15 +120,15 @@ git cherry-pick e4f5a6b`,
         },
         code: {
           language: "bash",
-          snippet: `# Deleted branch: HEAD's journal remembers standing on it.
+          snippet: `# فرع محذوف: سجل HEAD يتذكر الوقوف عليه.
 git reflog | grep -i "feature/payment"
 # 9c8b7a6 HEAD@{12}: checkout: moving from feature/payment to main
 git branch feature/payment 9c8b7a6
 git log --oneline -3 feature/payment
 
-# Dropped stash: first try its own journal.
+# مخبأ مسقط: جرّب سجله الخاص أولًا.
 git reflog show stash
-# If empty, hunt dangling commits and recognize the WIP message.
+# إن كان فارغًا، اصطد التزامات متدلية وتعرّف رسالة WIP.
 git fsck --lost-found
 # dangling commit 5d4c3b2a1f...
 git show --stat 5d4c3b2a1f
@@ -247,17 +247,17 @@ git fsck --lost-found 2>/dev/null | grep "dangling commit"
 # dangling commit 7f6e5d4c3b2a...
 # dangling commit 1a2b3c4d5e6f...
 
-# Identify each candidate by date, message and files.
+# حدد كل مرشح بالتاريخ والرسالة والملفات.
 for sha in 7f6e5d4c3b2a 1a2b3c4d5e6f; do
   git log -1 --format="%h %ci %s" "$sha"
 done
 git show --stat 7f6e5d4c3b2a
 
-# Pin the recognized one, then push it to safety.
+# ثبّت المتعرَّف عليه، ثم ادفعه للأمان.
 git branch rescue/recovered-work 7f6e5d4c3b2a
 git push -u origin rescue/recovered-work
 
-# Staged-but-never-committed file content:
+# محتوى ملف مجهَّز لم يُلتزم أبدًا:
 git cat-file -p <blob-sha> > recovered-file.txt`,
           explanation: {
             ar: "الفحص العميق يعدّد الالتزامات المعلّقة، والتعرف عليها بالتاريخ والرسالة والملفات، والتثبيت بفرع ثم الدفع ينهيان الخطر نهائيًا.",
@@ -347,14 +347,14 @@ echo one > a.txt && git add . && git commit -m "feat: one"
 echo two > b.txt && git add . && git commit -m "feat: two"
 echo three > c.txt && git add . && git commit -m "feat: three"
 
-git reset --hard HEAD~2        # the staged disaster
+git reset --hard HEAD~2        # كارثة المجهَّز
 cp -r ../rescue-lab ../rescue-lab-backup
 
-git reflog -5                  # find pre-reset SHA, e.g. HEAD@{1}
-git show --stat HEAD@{1}       # verify: feat: three
+git reflog -5                  # ابحث عن SHA قبل إعادة التعيين، مثل HEAD@{1}
+git show --stat HEAD@{1}       # تحقق: feat: three
 git branch rescue/lost-commits HEAD@{1}
 git reset --hard rescue/lost-commits
-git log --oneline              # all three commits are back`,
+git log --oneline              # الالتزامات الثلاثة كلها عادت`,
           explanation: {
             ar: "النسخة الاحتياطية أولًا، ثم التقاط البصمة من السجل وفحصها وتثبيتها بفرع إنقاذ قبل العودة، فيعود التاريخ كاملًا دون مخاطرة.",
             en: "Backup first, then capture the SHA from the journal, inspect and pin it with a rescue branch before returning, so history comes back whole without risk.",
@@ -390,16 +390,16 @@ git log --oneline              # all three commits are back`,
           language: "bash",
           code: `echo "important draft" >> a.txt
 git stash push -m "draft: important paragraph"
-git stash drop                 # the mistake
-git stash list                 # empty: the list forgot it
+git stash drop                 # الخطأ
+git stash list                 # فارغ: القائمة نسيته
 
 git fsck --lost-found 2>/dev/null | grep "dangling commit"
 # dangling commit 8e7d6c5b4a39...
 git log -1 --format="%ci %s" 8e7d6c5b4a39
 # 2026-12-27 10:15:00 +0200 On main: draft: important paragraph
-git show --stat 8e7d6c5b4a39   # touches a.txt: recognized
+git show --stat 8e7d6c5b4a39   # يلمس a.txt: متعرَّف عليه
 git stash apply 8e7d6c5b4a39
-git diff                       # the draft paragraph is back`,
+git diff                       # فقرة المسودة عادت`,
           explanation: {
             ar: "القائمة نسيت الـ`stash` لكن كائنه بقي معلّقًا؛ الرسالة والتاريخ والملفات عرّفته، و`stash apply` بالبصمة أعاد تعديله إلى مجلد العمل.",
             en: "The list forgot the stash but its object stayed dangling; message, date and files identified it, and stash apply by SHA returned its change to the working tree.",
@@ -460,11 +460,11 @@ git diff                       # the draft paragraph is back`,
     ],
     playgroundMode: "readonly",
     code: `// git-advanced-recovery-reflog-demo.js
-// Simulates a reflog stack: reset moves a pointer, objects survive,
-// and recovery is finding the old SHA in the journal and pinning it.
+// يحاكي مكدس reflog: reset يحرك مؤشرًا، الكائنات تنجو،
+// والاستعادة إيجاد SHA القديم في السجل وتثبيته.
 
-const objects = new Map(); // sha -> commit (never deleted here)
-const reflog = [];         // journal of HEAD movements, newest last
+const objects = new Map(); // sha -> التزام (أبدًا يُحذف هنا)
+const reflog = [];         // سجل تحركات HEAD، الأحدث أخيرًا
 let head = null;
 let counter = 0;
 
@@ -496,17 +496,17 @@ commit("feat: two");
 commit("feat: three");
 console.log("Before disaster:", logFrom(head).join(" -> "));
 
-resetHard(2); // the mistaken reset --hard HEAD~2
+resetHard(2); // reset --hard HEAD~2 الخاطئ
 console.log("After reset:   ", logFrom(head).join(" -> "));
 console.log("Objects still in database:", objects.size);
 
-// Rescue: read the journal backwards, find pre-reset position.
+// إنقاذ: اقرأ السجل عكسيًا، ابحث عن موضع قبل إعادة التعيين.
 const resetEntry = reflog[reflog.length - 1];
 const lostSha = resetEntry.from;
 console.log("Reflog says HEAD was at", lostSha, "(" + objects.get(lostSha).message + ")");
 
 const rescueBranch = { name: "rescue/lost-commits", sha: lostSha };
-head = rescueBranch.sha; // pin first, then return
+head = rescueBranch.sha; // ثبّت أولًا، ثم عد
 console.log("Recovered via", rescueBranch.name + ":", logFrom(head).join(" -> "));
 console.log("Lesson: reset removed a reference, not the objects.");`,
     quiz: [
@@ -670,24 +670,24 @@ console.log("Lesson: reset removed a reference, not the objects.");`,
         },
         code: {
           language: "bash",
-          snippet: `# One-time per machine, then per repository patterns.
+          snippet: `# مرة واحدة لكل آلة، ثم أنماط لكل مستودع.
 git lfs install
 git lfs track "*.mp4" "*.psd" "models/*.onnx"
 git add .gitattributes
 git commit -m "chore: track media and models with Git LFS"
 
-# Normal workflow afterwards; content goes to LFS storage.
+# سير عمل طبيعي بعدها؛ المحتوى يذهب لتخزين LFS.
 git add assets/intro.mp4
 git commit -m "feat: add intro video"
 git push
 
-# What history actually holds: a tiny text pointer.
+# ما يحتويه السجل فعليًا: مؤشر نصي صغير.
 git show HEAD:assets/intro.mp4
 # version https://git-lfs.github.com/spec/v1
 # oid sha256:9f2c...
 # size 48234496
 
-git lfs ls-files   # list LFS-managed files in this checkout`,
+git lfs ls-files   # اسرد ملفات يديرها LFS في هذا الفحص`,
           explanation: {
             ar: "النمط في `.gitattributes` يوجّه الملفات الكبيرة إلى تخزين `LFS`، والتاريخ يحمل مؤشرًا نصيًا صغيرًا بالبصمة والحجم بدل المحتوى.",
             en: "The .gitattributes pattern routes large files to LFS storage, and history carries a tiny text pointer with fingerprint and size instead of content.",
@@ -724,19 +724,19 @@ git lfs ls-files   # list LFS-managed files in this checkout`,
         },
         code: {
           language: "bash",
-          snippet: `# Clone a giant monorepo without file contents, cone-sparse.
+          snippet: `# استنسخ مستودعًا أحاديًا عملاقًا دون محتوى ملفات، مخروطي متفرق.
 git clone --filter=blob:none --sparse https://github.com/acme/monorepo.git
 cd monorepo
 
-# Show only our team's folders in the working tree.
+# اعرض مجلدات فريقنا فقط في شجرة العمل.
 git sparse-checkout set apps/web packages/ui
-ls            # only apps/web, packages/ui and root files appear
+ls            # apps/web وpackages/ui وملفات الجذر فقط تظهر
 
-# History is fully present; contents arrive on first touch.
+# السجل حاضر كاملًا؛ المحتويات تصل عند أول لمس.
 git log --oneline -5
-git show HEAD:apps/web/package.json   # blob fetched on demand
+git show HEAD:apps/web/package.json   # blob جُلب عند الطلب
 
-# Widen or disable when you truly need everything.
+# وسّع أو عطّل حين تحتاج كل شيء حقًا.
 git sparse-checkout add services/api
 git sparse-checkout disable`,
           explanation: {
@@ -775,16 +775,16 @@ git sparse-checkout disable`,
         },
         code: {
           language: "bash",
-          snippet: `# Submodule: parent pins an exact commit of an independent child.
+          snippet: `# وحدة فرعية: الأب يثبّت التزامًا دقيقًا لابن مستقل.
 git submodule add https://github.com/acme/design-tokens.git vendor/tokens
 git commit -m "chore: add design-tokens submodule"
 git clone --recurse-submodules https://github.com/acme/app.git
 
-# Subtree: child content copied in, no extra clone steps.
+# شجرة فرعية: محتوى الابن منسوخ، بلا خطوات استنساخ إضافية.
 git subtree add --prefix=vendor/tokens \
   https://github.com/acme/design-tokens.git main --squash
 
-# Monorepo ownership: declare who must review each area.
+# ملكية مستودع أحادي: أعلن من يجب أن يراجع كل منطقة.
 cat >> .github/CODEOWNERS <<'OWNERS'
 /apps/web/        @acme/web-team
 /packages/ui/     @acme/design-system
@@ -962,13 +962,13 @@ git add .gitattributes && git commit -m "chore: LFS for binaries"
 
 head -c 30000000 /dev/urandom > asset.bin
 git add asset.bin && git commit -m "feat: add 30MB asset"
-git show HEAD:asset.bin        # three-line pointer, not 30MB
-git lfs ls-files               # asset.bin listed with oid
-du -sh .git                    # stays small: content lives in LFS
+git show HEAD:asset.bin        # مؤشر ثلاثي الأسطر، لا 30MB
+git lfs ls-files               # asset.bin مدرج بـoid
+du -sh .git                    # يبقى صغيرًا: المحتوى يعيش في LFS
 
 head -c 30000000 /dev/urandom > asset.bin
 git add asset.bin && git commit -m "feat: replace asset"
-du -sh .git                    # history grew by a pointer only`,
+du -sh .git                    # السجل نما بمؤشر فقط`,
           explanation: {
             ar: "النمط سبق الملف فدخل التاريخ مؤشرًا، وبقي `.git` صغيرًا رغم نسختين من ثلاثين ميجا لأن المحتوى في تخزين `LFS` المنفصل.",
             en: "The pattern preceded the file so history took a pointer, and .git stayed small despite two 30MB versions because content lives in separate LFS storage.",
@@ -1002,21 +1002,21 @@ du -sh .git                    # history grew by a pointer only`,
         },
         solution: {
           language: "bash",
-          code: `# Team recipe (document this in the repo README):
+          code: `# وصفة فريق (وثّق هذا في README المستودع):
 time git clone --filter=blob:none --sparse \
   https://github.com/<org>/<monorepo>.git
 cd <monorepo>
 git sparse-checkout set apps/web packages/ui
-du -sh .git .          # record both numbers with the date
+du -sh .git .          # سجّل الرقمين مع التاريخ
 
-# Verify daily work feels normal:
+# تحقق أن العمل اليومي يبدو طبيعيًا:
 git log --oneline -5
 ls apps/web packages/ui
 
-# Known limits to document honestly:
-# 1) First touch of an old file needs network (blob fetch).
-# 2) Full-history content search fetches many blobs at once.
-# 3) Sparse checkout hides nothing security-wise.`,
+# حدود معروفة تُوثَّق بصدق:
+# 1) أول لمس لملف قديم يحتاج شبكة (جلب blob).
+# 2) بحث محتوى السجل الكامل يجلب blobs كثيرة دفعة.
+# 3) الفحص المتفرق لا يخفي شيئًا أمنيًا.`,
           explanation: {
             ar: "وصفة موثقة بقياسات وحدود صريحة تحوّل معرفة النسخ الجزئي من حيلة فردية إلى طريق افتراضي للفريق كله.",
             en: "A recipe documented with measurements and explicit limits turns partial-clone knowledge from an individual trick into the whole team's default path.",
@@ -1077,8 +1077,8 @@ ls apps/web packages/ui
     ],
     playgroundMode: "readonly",
     code: `// git-large-repos-monorepos-demo.js
-// Simulates layered size treatment: what is stored (LFS pointers),
-// what is fetched (partial clone), what is shown (sparse checkout).
+// يحاكي معالجة حجم طبقية: ما يُخزَّن (مؤشرات LFS)،
+// ما يُجلب (استنساخ جزئي)، ما يُعرض (فحص متفرق).
 
 const MB = 1024 * 1024;
 const files = [
@@ -1089,19 +1089,19 @@ const files = [
   { path: "packages/ui/button.css", size: 8 * 1024, versions: 150, binary: false },
 ];
 
-// Layer 1: stored history. Text deltas compress to ~5% per version;
-// binaries store nearly a full copy each time unless LFS pointers.
+// طبقة 1: سجل مخزن. فروق النص تنضغط لـ~5% لكل نسخة؛
+// الثنائيات تخزن نسخة كاملة تقريبًا كل مرة ما لم مؤشرات LFS.
 function historyBytes(useLfs) {
   let total = 0;
   for (const f of files) {
-    if (f.binary && useLfs) total += f.versions * 140; // pointer text
+    if (f.binary && useLfs) total += f.versions * 140; // نص مؤشر
     else if (f.binary) total += f.size * f.versions;
     else total += f.size + (f.versions - 1) * f.size * 0.05;
   }
   return total;
 }
 
-// Layer 2+3: fetched/shown bytes for a team owning two folders.
+// طبقة 2+3: بايتات مجلوبة/معروضة لفريق يملك مجلدين.
 function teamCheckoutBytes(folders) {
   return files
     .filter((f) => folders.some((d) => f.path.startsWith(d)))
@@ -1276,28 +1276,28 @@ console.log("Lesson: treat size in layers - stored, fetched, shown.");`,
         },
         code: {
           language: "bash",
-          snippet: `# STEP 0 (before any Git command): revoke + rotate at the provider,
-# update legitimate systems via the secret manager, audit usage logs.
+          snippet: `# خطوة 0 (قبل أي أمر Git): أبطل + دوّر عند المزود،
+# حدّث الأنظمة الشرعية عبر مدير الأسرار، دقّق سجلات الاستخدام.
 
-# STEP 1: fresh clone dedicated to the rewrite.
+# خطوة 1: استنساخ جديد مخصص لإعادة الكتابة.
 git clone https://github.com/acme/app.git app-cleanup
 cd app-cleanup
 
-# STEP 2a: remove a leaked file from ALL history.
+# خطوة 2a: أزل ملفًا مسربًا من كل السجل.
 git filter-repo --path config/secrets.env --invert-paths
 
-# STEP 2b: or replace secret strings everywhere.
-# replacements.txt contains lines like:  AKIA-EXAMPLE==>***REMOVED***
+# خطوة 2b: أو استبدل سلاسل سرية في كل مكان.
+# replacements.txt يحتوي أسطرًا مثل: AKIA-EXAMPLE==>***REMOVED***
 git filter-repo --replace-text replacements.txt
 
-# STEP 3: verify no remnant survives in any branch.
+# خطوة 3: تحقق لا بقايا تنجو في أي فرع.
 git log --all -p -S "AKIA-EXAMPLE" --oneline
 
-# STEP 4: coordinated force-push during the announced freeze.
+# خطوة 4: دفع قسري منسق أثناء التجميد المعلن.
 git remote add origin https://github.com/acme/app.git
 git push --force --all origin
 git push --force --tags origin
-# STEP 5: whole team deletes old clones and re-clones.`,
+# خطوة 5: الفريق كله يحذف الاستنساخات القديمة ويعيد الاستنساخ.`,
           explanation: {
             ar: "التدوير قبل أي أمر `Git`، ثم إعادة كتابة في نسخة نظيفة، وتحقق من غياب البقايا، وإجبار دفع منسق، وإبطال النسخ القديمة كلها.",
             en: "Rotation before any Git command, then rewriting in a clean clone, verifying no remnants, a coordinated force-push, and invalidating all old clones.",
@@ -1334,7 +1334,7 @@ git push --force --tags origin
         },
         code: {
           language: "bash",
-          snippet: `# .gitignore: prevent tracking NEW secret files.
+          snippet: `# .gitignore: امنع تتبع ملفات سرية جديدة.
 cat >> .gitignore <<'IGNORE'
 .env
 .env.*
@@ -1344,17 +1344,17 @@ cat >> .gitignore <<'IGNORE'
 credentials*.json
 IGNORE
 
-# .env.example: document shape, never real values.
+# .env.example: وثّق الشكل، أبدًا قيمًا حقيقية.
 cat > .env.example <<'EXAMPLE'
 DATABASE_URL=postgres://user:password@localhost:5432/app
 API_KEY=replace-with-your-own-key
 EXAMPLE
 
-# If a secret file was already tracked, ignore alone does nothing:
-git rm --cached .env        # stop tracking, keep local file
+# إن كان ملف سري متتبعًا أصلًا، التجاهل وحده لا يفعل شيئًا:
+git rm --cached .env        # أوقف التتبع، احتفظ بالملف المحلي
 git commit -m "chore: stop tracking .env"
-# NOTE: if it was ever pushed, this is NOT enough:
-# rotate the secret and rewrite history (previous section).`,
+# ملاحظة: إن دُفع أبدًا، هذا لا يكفي:
+# دوّر السر وأعد كتابة السجل (القسم السابق).`,
           explanation: {
             ar: "التجاهل يمنع تتبع الجديد، والمثال يوثّق الشكل بقيم وهمية، وإزالة التتبع لا تعالج سرًا دُفع فعلًا بل يلزم التدوير وإعادة الكتابة.",
             en: "Ignore prevents tracking the new, the example documents shape with fake values, and untracking does not treat an already-pushed secret—rotation and rewriting are required.",
@@ -1478,19 +1478,19 @@ git commit -m "chore: stop tracking .env"
         },
         code: {
           language: "bash",
-          snippet: `# Sign with the SSH key you already push with.
+          snippet: `# وقّع بمفتاح SSH الذي تدفع به أصلًا.
 git config --global gpg.format ssh
 git config --global user.signingkey ~/.ssh/id_ed25519.pub
 git config --global commit.gpgsign true
 git config --global tag.gpgsign true
 
-# Add the same public key to GitHub as a *signing* key
+# أضف نفس المفتاح العام لـGitHub كمفتاح *توقيع*
 # (Settings -> SSH and GPG keys -> New SSH key -> Signing Key).
 
 git commit -m "feat: signed by default now"
 git log --show-signature -1
 
-# Signed release tag: consumers can verify who approved it.
+# وسم إصدار موقّع: المستهلكون يستطيعون التحقق ممن وافق عليه.
 git tag -s v1.4.0 -m "Release 1.4.0"
 git tag -v v1.4.0`,
           explanation: {
@@ -1576,22 +1576,22 @@ git tag -v v1.4.0`,
         },
         solution: {
           language: "bash",
-          code: `# Practice repo only, clearly fake secret.
+          code: `# مستودع تدريب فقط، سر مزيف بوضوح.
 echo "API_KEY=FAKE-EXAMPLE-SECRET-12345" > config.env
 git add config.env && git commit -m "oops: config"
 git push
 
-# Incident log: commit/push/discovery times recorded.
-# Mock rotation: provider key revoked, replacement issued,
-# legitimate systems updated via secret manager. THEN cleanup:
+# سجل حادث: أوقات التزام/دفع/اكتشاف مسجلة.
+# تدوير وهمي: مفتاح مزود أُبطل، بديل أُصدر،
+# أنظمة شرعية حُدّثت عبر مدير أسرار. ثم تنظيف:
 
 git clone <practice-repo-url> cleanup && cd cleanup
 echo "FAKE-EXAMPLE-SECRET-12345==>***REMOVED***" > replacements.txt
 git filter-repo --replace-text replacements.txt
-git log --all -p -S "FAKE-EXAMPLE-SECRET" --oneline   # must be empty
+git log --all -p -S "FAKE-EXAMPLE-SECRET" --oneline   # يجب أن يكون فارغًا
 git remote add origin <practice-repo-url>
 git push --force --all origin
-# Team: delete old clones, re-clone. Enable push protection.`,
+# فريق: احذف الاستنساخات القديمة، أعد الاستنساخ. فعّل حماية الدفع.`,
           explanation: {
             ar: "محاكاة مرتبة كالحادثة الحقيقية: تدوير موثق أولًا، ثم إعادة كتابة وتحقق بحثي وإجبار دفع وإبطال نسخ وتفعيل دفع الحماية وقائيًا.",
             en: "A simulation ordered like a real incident: documented rotation first, then rewriting, search verification, force-push, clone invalidation, and enabling push protection preventively.",
@@ -1629,17 +1629,17 @@ git push --force --all origin
 git config --global user.signingkey ~/.ssh/id_ed25519.pub
 git config --global commit.gpgsign true
 git config --global tag.gpgsign true
-# GitHub: Settings -> SSH and GPG keys -> New SSH key,
-# key type: Signing Key, paste id_ed25519.pub contents.
+# GitHub: Settings -> SSH and GPG keys -> New SSH key،
+# نوع مفتاح: Signing Key، الصق محتويات id_ed25519.pub.
 
 echo "signed work" >> README.md
 git add README.md && git commit -m "feat: signed commit"
 git tag -s v0.1.0 -m "Practice release"
 git push && git push origin v0.1.0
 
-git log --show-signature -1   # good signature locally
-git tag -v v0.1.0             # verified release tag
-# On GitHub both show the Verified badge.`,
+git log --show-signature -1   # توقيع سليم محليًا
+git tag -v v0.1.0             # وسم إصدار موثّق
+# على GitHub كلاهما يعرض شارة Verified.`,
           explanation: {
             ar: "توقيع افتراضي بمفتاح `SSH` ومفتاح توقيع مسجل على `GitHub` يمنحان شارة تحقق للالتزام والوسم، والتحقق المحلي يثبت السلسلة كاملة.",
             en: "Default SSH signing plus a signing key registered on GitHub grant Verified badges to commit and tag, and local verification proves the whole chain.",
@@ -1700,8 +1700,8 @@ git tag -v v0.1.0             # verified release tag
     ],
     playgroundMode: "readonly",
     code: `// git-security-secrets-signing-demo.js
-// Simulates a secret scanner: pattern detection over staged lines,
-// plus the rotate-first response ordering as a state machine.
+// يحاكي ماسح أسرار: كشف أنماط عبر أسطر مجهزة،
+// زائد ترتيب استجابة التدوير أولًا كآلة حالات.
 
 const patterns = [
   { name: "AWS access key", regex: /AKIA[0-9A-Z]{16}/ },
@@ -1731,7 +1731,7 @@ const findings = scan(staged);
 console.log("Scanner findings:", findings.length);
 findings.forEach((f) => console.log("  line " + f.line + ": " + f.kind));
 
-// Response ordering: rotation must precede history cleanup.
+// ترتيب استجابة: التدوير يجب أن يسبق تنظيف السجل.
 const response = ["revoke-and-rotate", "audit-usage-logs", "rewrite-history", "force-push", "invalidate-clones"];
 const rotateIdx = response.indexOf("revoke-and-rotate");
 const rewriteIdx = response.indexOf("rewrite-history");
@@ -1898,18 +1898,18 @@ console.log("Lesson: a cleaned history with a live secret is cosmetics.");`,
         },
         code: {
           language: "bash",
-          snippet: `# GitHub Flow in commands: short branch, early PR, merge, delete.
+          snippet: `# GitHub Flow بأوامر: فرع قصير، PR مبكر، دمج، حذف.
 git switch main && git pull
 git switch -c feat/payment-retry
 git push -u origin feat/payment-retry
 gh pr create --draft --title "feat: payment retry" \
   --body "Early draft: design discussion + CI feedback wanted."
 
-# Keep the branch close to the trunk while it lives.
+# أبقِ الفرع قريبًا من الجذع أثناء حياته.
 git fetch origin
-git merge origin/main        # or rebase, per team convention
+git merge origin/main        # أو rebase، بحسب اتفاق الفريق
 
-# After approval and green checks: merge and delete the branch.
+# بعد الموافقة وفحوص خضراء: ادمج واحذف الفرع.
 gh pr merge --squash --delete-branch
 git switch main && git pull`,
           explanation: {
@@ -2030,8 +2030,8 @@ git switch main && git pull`,
         },
         code: {
           language: "js",
-          snippet: `// Feature flag: merged and deployed, released gradually.
-// Owner: payments team. Removal date agreed at creation.
+          snippet: `// علم ميزة: مدمج ومنشور، يُطلق تدريجيًا.
+// مالك: فريق المدفوعات. تاريخ إزالة متفق عليه عند الإنشاء.
 const flags = {
   paymentRetryV2: { enabledFor: ["internal"], percent: 5 },
 };
@@ -2040,7 +2040,7 @@ function isEnabled(flag, user) {
   const config = flags[flag];
   if (!config) return false;
   if (config.enabledFor.includes(user.group)) return true;
-  // Stable bucketing: same user, same experience every visit.
+  // توزيع مستقر: نفس المستخدم، نفس التجربة كل زيارة.
   let hash = 0;
   for (const ch of user.id) hash = (hash * 31 + ch.charCodeAt(0)) % 100;
   return hash < config.percent;
@@ -2055,7 +2055,7 @@ function checkout(user) {
 
 console.log(checkout({ id: "u-1", group: "internal" }));
 console.log(checkout({ id: "u-42", group: "public" }));
-// Incident? Set percent to 0: instant rollback, no deploy needed.`,
+// حادث؟ عيّن النسبة 0: تراجع فوري، بلا نشر لازم.`,
           explanation: {
             ar: "علم بمالك وتاريخ إزالة، وتفعيل داخلي ثم نسبة مستقرة التجزئة، وإغلاق فوري عند علّة دون نشر جديد: فصل النشر عن الإطلاق عمليًا.",
             en: "A flag with owner and removal date, internal enablement then stable-bucketed percentage, and instant closure on a bug without a new deploy: separating deployment from release in practice.",
@@ -2093,25 +2093,25 @@ stable checkout flow (flag off)`,
         },
         code: {
           language: "bash",
-          snippet: `# Release branch: cut at freeze, fixes cherry-picked from trunk.
+          snippet: `# فرع إصدار: يُقطع عند التجميد، إصلاحات منتقاة من الجذع.
 git switch main && git pull
 git switch -c release/1.4
 git push -u origin release/1.4
-# Fix lands on main first, then is selected into the release:
+# إصلاح يصل main أولًا، ثم يُختار للإصدار:
 git switch release/1.4
 git cherry-pick <fix-sha-from-main>
 git tag -s v1.4.0 -m "Release 1.4.0"
 git push origin release/1.4 v1.4.0
 
-# Hotfix: branch from the PRODUCTION tag, minimal fix, ship,
-# then the mandatory return to the trunk.
+# إصلاح عاجل: فرع من وسم الإنتاج، إصلاح أدنى، اشحن،
+# ثم العودة الإلزامية للجذع.
 git switch -c hotfix/1.4.1 v1.4.0
-# ... minimal fix + regression test ...
+# ... إصلاح أدنى + اختبار انحدار ...
 git commit -am "fix: stop double charge on retry"
 git tag -s v1.4.1 -m "Hotfix 1.4.1"
 git push -u origin hotfix/1.4.1 v1.4.1
 git switch main
-git cherry-pick hotfix/1.4.1   # the fix returns; bug stays dead`,
+git cherry-pick hotfix/1.4.1   # الإصلاح يعود؛ الخطأ يبقى ميتًا`,
           explanation: {
             ar: "فرع إصدار للتثبيت بإصلاحات منتقاة من الجذع ووسم موقّع، وإصلاح عاجل من وسم الإنتاج يعود حتمًا إلى الجذع حتى لا تُبعث العلّة.",
             en: "A release branch for stabilization with fixes cherry-picked from the trunk and a signed tag, and a hotfix from the production tag returning mandatorily to the trunk so the bug is not resurrected.",
@@ -2195,19 +2195,19 @@ git cherry-pick hotfix/1.4.1   # the fix returns; bug stays dead`,
         },
         solution: {
           language: "md",
-          code: `# Workflow decisions
+          code: `# قرارات سير عمل
 
-## Web app (daily deploy, one live version, strong CI)
+## تطبيق ويب (نشر يومي، نسخة حية واحدة، CI قوي)
 Model: GitHub Flow leaning trunk-based. main always deployable,
 feature branches live under 2 days, draft PR within first hour,
 flags for incomplete features, hotfix = fix on main + deploy.
 
-## Mobile app (weekly release, store review, good CI)
+## تطبيق جوال (إصدار أسبوعي، مراجعة متجر، CI جيد)
 Model: GitHub Flow + short release branch. Cut release/x.y at
 freeze, cherry-pick fixes from main only, signed tag at submit.
 Hotfix branches from production tag, returns to main always.
 
-## Enterprise software (quarterly, 3 supported versions)
+## برمجيات مؤسسات (ربع سنوي، 3 نسخ مدعومة)
 Model: Gitflow-like. develop for next version, release branches
 per supported line, hotfix per line with back-merge checklist.
 Branch lifetime rules and CODEOWNERS documented per area.`,
@@ -2249,7 +2249,7 @@ echo "unreleased feature" >> app.txt
 git commit -am "feat: unreleased work on trunk"
 
 git switch -c hotfix/1.0.1 v1.0.0
-# minimal fix only; app.txt here has no unreleased feature
+# إصلاح أدنى فقط؛ app.txt هنا بلا ميزة غير مطلقة
 sed -i 's/buggy/fixed/' app.txt
 git commit -am "fix: correct calculation"
 git tag -a v1.0.1 -m "Hotfix 1.0.1"
@@ -2257,8 +2257,8 @@ git tag -a v1.0.1 -m "Hotfix 1.0.1"
 git switch main
 git cherry-pick hotfix/1.0.1
 git log --graph --oneline --all
-# main now has: unreleased feature + the fix.
-# v1.0.1 has: release + fix only. Bug cannot resurrect.`,
+# main الآن فيه: ميزة غير مطلقة + الإصلاح.
+# v1.0.1 فيه: إصدار + إصلاح فقط. الخطأ لا يستطيع القيامة.`,
           explanation: {
             ar: "الإصلاح انطلق من وسم الإنتاج فلم تتسرب الميزة غير المطلقة، وعاد إلى الجذع فلا تُبعث العلّة في الإصدار التالي، والرسم البياني يوثق الاثنين.",
             en: "The fix started from the production tag so the unreleased feature did not leak, and returned to the trunk so the bug cannot resurrect next release; the graph documents both.",
@@ -2319,11 +2319,11 @@ git log --graph --oneline --all
     ],
     playgroundMode: "readonly",
     code: `// git-workflows-trunkflow-demo.js
-// Simulates branch lifetime vs merge debt, and a feature-flag
-// rollout separating deployment from release.
+// يحاكي عمر الفرع مقابل دين الدمج، وإطلاق علم ميزة
+// يفصل النشر عن الإطلاق.
 
 function mergeDebt(branchDays, filesTouchedPerDay, trunkChangesPerDay) {
-  // Divergence grows roughly with the product of both sides changing.
+  // التباعد ينمو تقريبًا بحاصل ضرب تغيّر الجانبين.
   return Math.round(branchDays * filesTouchedPerDay * trunkChangesPerDay * 0.1);
 }
 
@@ -2332,8 +2332,8 @@ for (const days of [1, 3, 7, 21]) {
   console.log("  branch lives " + days + "d -> debt units " + mergeDebt(days, 6, 20));
 }
 
-// Feature flag rollout: code deployed day 0, released gradually,
-// instant rollback by closing the flag (no new deploy).
+// إطلاق علم ميزة: كود منشور يوم 0، يُطلق تدريجيًا،
+// تراجع فوري بإغلاق العلم (بلا نشر جديد).
 const rollout = [
   { day: 0, percent: 0, note: "deployed, internal only" },
   { day: 1, percent: 5, note: "small public slice" },

@@ -47,7 +47,7 @@ export const csharpUnit2Part2Lessons: CourseLesson[] = [
     explanationEn: [
       "An exception is an object derived from Exception carrying a type, message, stack trace, and possibly an inner exception as root cause, thrown with throw and unwinding the call stack layer by layer seeking a matching catch, executing finally blocks on the way. This disciplined jump is its value: a deep layer detects failure without knowing handling policy, carrying it to a layer that does—a UI showing a message, a service retrying, an application boundary logging and ending. So never throw exceptions for ordinary control flow—end of file or an expected missing item is not exceptional—and never catch what you cannot truly handle; catching then staying silent is swallowing, turning a diagnosable fault into silent data corruption, the worst possible fate for an error.",
       "Choose exception types with semantic precision: ArgumentNullException and ArgumentOutOfRangeException for invalid parameter inputs at your method boundary, InvalidOperationException for a call in an invalid object state, FileNotFoundException and IOException for resources, and custom domain exceptions when callers must distinguish a specific business failure. Catch most specific first, then general, and catch bare Exception only at a top boundary that logs and decides the process fate, because catching everything in a middle layer hides programming defects such as NullReferenceException that should be fixed, not handled. Rethrowing with throw; preserves the original stack trace, while throw ex; resets it losing the true birthplace; when adding context, wrap in a new exception with the original as inner. A when filter evaluates a condition before stack unwinding, keeping diagnostic context alive during logging and choosing handling by error code or state without catch-then-rethrow.",
-      "Unmanaged resources—file handles, database connections, network sockets—have costs and deterministic release timing the garbage collector does not know, and waiting for it may exhaust operating-system handles or lock files. The IDisposable contract says: I own a resource to release deterministically via Dispose, and a using block or declaration guarantees calling it at scope exit even on exception, compiling to try/finally. await using is its asynchronous counterpart with IAsyncDisposable for resources whose release is I/O. Implement the pattern fully when owning a resource: Dispose safe to repeat, use after disposal throwing ObjectDisposedException, and no finalizer except direct ownership of an unmanaged handle, rare with SafeHandle. For consumers the rule is simpler: every IDisposable you create is wrapped in using immediately, no taste exceptions.",
+      "Unmanaged resources—file handles, database connections, network sockets—have costs and deterministic release timing the garbage collector does not know, and waiting for it may exhaust operating-system handles or lock files. The IDisposable contract says: I own a resource to release deterministically via Dispose, and a using block or declaration guarantees calling it at scope exit حتى عند الاستثناء, compiling to try/finally. await using is its asynchronous counterpart with IAsyncDisposable for resources whose release is I/O. Implement the pattern fully when owning a resource: Dispose safe to repeat, use after disposal throwing ObjectDisposedException, and no finalizer except direct ownership of an unmanaged handle, rare with SafeHandle. For consumers the rule is simpler: every IDisposable you create is wrapped in using immediately, no taste exceptions.",
       "The Result pattern is an explicit alternative: a method returns Result<T> carrying success with a value or failure with a described error, forcing the return type to make callers face failure in ordinary code instead of an exception jump. It suits expected repeated business failure—input validation, insufficient balance, item not found in a search—where failure is a logic branch, not an accident, making error flow visible in signatures and composable. Exceptions remain for truly exceptional failure: collapsed infrastructure, programming defects, states the near caller can do nothing about. Randomly mixing both patterns in one codebase is worse than either disciplined; choose a documented rule: expected business failure is a result, system failure or defect is an exception, and keep it at layer boundaries.",
     ],
     sections: [
@@ -77,17 +77,17 @@ export const csharpUnit2Part2Lessons: CourseLesson[] = [
     catch (FileNotFoundException)
     {
         Console.WriteLine("No config yet; using default");
-        return "default-mode";               // expected: handled
+        return "default-mode";               // متوقع: عولج
     }
     catch (UnauthorizedAccessException ex)
     {
-        // Add context, keep root cause as inner exception.
+        // أضف سياقًا، احتفظ بالسبب الجذري استثناءً داخليًا.
         throw new InvalidOperationException(
             $"Cannot read config at {path}", ex);
     }
     finally
     {
-        Console.WriteLine("config load attempted"); // always runs
+        Console.WriteLine("config load attempted"); // يعمل دائمًا
     }
 }
 
@@ -138,17 +138,17 @@ Console.WriteLine(LoadSetting("missing-config.txt"));`,
     {
         Console.WriteLine($"transient, will retry: {ex.Message}");
     }
-    // Other codes: filter fails, exception keeps rising uncaught here.
+    // أكواد أخرى: الترشيح يفشل، الاستثناء يواصل الصعود غير ملتقط هنا.
 }
 
 Process(503);
 
-// using: deterministic disposal even on exception.
+// using: تخلّص حتمي حتى عند الاستثناء.
 var path = Path.GetTempFileName();
 using (var writer = new StreamWriter(path))
 {
     writer.WriteLine("sanad");
-}   // Dispose here: file flushed and closed, guaranteed
+}   // التخلص هنا: الملف فُرّغ وأُغلق، مضمون
 Console.WriteLine(File.ReadAllText(path).Trim());
 File.Delete(path);`,
           explanation: {
@@ -427,8 +427,8 @@ File.Delete(temp);`,
         },
         solution: {
           language: "csharp",
-          code: `// Full hall / invalid count are daily business branches the near
-// caller handles with ordinary logic: Result, not exceptions.
+          code: `// قاعة ممتلئة / عدد غير صالح فرعا عمل يوميان يعالجهما المنادي
+// القريب بمنطق عادي: Result، لا استثناءات.
 static Result<int> BookSeats(int available, int requested, int nextBooking)
 {
     if (requested <= 0) return Result<int>.Fail("Seats must be positive");
@@ -491,7 +491,7 @@ public readonly record struct Result<T>(bool IsSuccess, T? Value, string? Error)
         term: "IDisposable / using",
         definition: {
           ar: "عقد تحرير حتمي لمورد، و`using` يضمن استدعاءه عند خروج النطاق حتى مع استثناء.",
-          en: "A deterministic resource-release contract, with using guaranteeing its call at scope exit even on exception.",
+          en: "A deterministic resource-release contract, with using guaranteeing its call at scope exit حتى عند الاستثناء.",
         },
       },
       {
@@ -511,10 +511,10 @@ public readonly record struct Result<T>(bool IsSuccess, T? Value, string? Error)
     ],
     playgroundMode: "readonly",
     code: `// csharp-exceptions-disposal-demo.js
-// Simulates specific catch handling, when-style filters,
-// deterministic disposal (using ~ try/finally), and Result pattern.
+// يحاكي معالجة catch محددة، ومرشحات بأسلوب when،
+// وتخلّصًا حتميًا (using ~ try/finally)، ونمط Result.
 
-// Specific handling: expected failure gets a default, others wrap.
+// معالجة محددة: فشل متوقع يحصل على افتراضي، وغيره يُغلَّف.
 function loadSetting(path, files) {
   try {
     if (!(path in files)) {
@@ -535,7 +535,7 @@ function loadSetting(path, files) {
 }
 console.log(loadSetting("missing.txt", {}));
 
-// Filter: handle only transient code, others keep rising.
+// مرشح: عالج الكود العابر فقط، وغيره يواصل الصعود.
 function process(code) {
   try {
     throw new Error("failure-" + code);
@@ -549,7 +549,7 @@ function process(code) {
 }
 process(503);
 
-// using: disposal guaranteed by finally even on throw.
+// using: التخلص مضمون بـfinally حتى عند الرمي.
 function withWriter(fn) {
   const writer = { lines: [], disposed: false };
   try { return fn(writer); }
@@ -557,7 +557,7 @@ function withWriter(fn) {
 }
 withWriter((w) => w.lines.push("sanad"));
 
-// Result pattern: expected business failure as a value.
+// نمط Result: فشل عمل متوقع كقيمة.
 function withdraw(balance, amount) {
   if (amount <= 0) return { ok: false, error: "Amount must be positive" };
   if (amount > balance) return { ok: false, error: "Insufficient balance" };
@@ -628,7 +628,7 @@ console.log(denied.ok ? "new balance " + denied.value : denied.error);`,
         optionsEn: [
           "Call GC.Collect() after each use",
           "Only enlarge the connection pool",
-          "Wrap the connection in using for deterministic release at scope exit even on exception",
+          "Wrap the connection in using for deterministic release at scope exit حتى عند الاستثناء",
           "Make the connection a shared static",
         ],
         answer: 2,
@@ -731,17 +731,17 @@ console.log(denied.ok ? "new balance " + denied.value : denied.error);`,
           language: "csharp",
           snippet: `static async Task<string> FetchAsync(string name, int delayMs)
 {
-    await Task.Delay(delayMs);   // simulated I/O: thread freed while waiting
+    await Task.Delay(delayMs);   // إدخال/إخراج محاكى: الخيط يتحرر أثناء الانتظار
     return $"{name}-data";
 }
 
-// Sequential: times add up (~600ms).
+// تسلسلي: الأزمنة تتجمع (~600 مللي ثانية).
 var sw = System.Diagnostics.Stopwatch.StartNew();
 var a = await FetchAsync("users", 300);
 var b = await FetchAsync("orders", 300);
 Console.WriteLine($"{a} {b} sequential {sw.ElapsedMilliseconds}ms");
 
-// Concurrent: start both, await together (~300ms).
+// متزامن: ابدأ كليهما، انتظر معًا (~300 مللي ثانية).
 sw.Restart();
 var usersTask = FetchAsync("users", 300);
 var ordersTask = FetchAsync("orders", 300);
@@ -788,13 +788,13 @@ Console.WriteLine($"{results[0]} {results[1]} concurrent {sw.ElapsedMilliseconds
     for (var step = 1; step <= 5; step++)
     {
         token.ThrowIfCancellationRequested();
-        await Task.Delay(100, token);   // I/O honoring the token
+        await Task.Delay(100, token);   // إدخال/إخراج يحترم الرمز
         Console.WriteLine($"step {step} done");
     }
 }
 
 using var cts = new CancellationTokenSource();
-cts.CancelAfter(250);                    // timeout: cancel after 250ms
+cts.CancelAfter(250);                    // مهلة: إلغاء بعد 250 مللي ثانية
 try
 {
     await ProcessAsync(cts.Token);
@@ -922,7 +922,7 @@ catch (OperationCanceledException)
         },
         code: {
           language: "csharp",
-          snippet: `// Bounded concurrency: at most 2 operations at once.
+          snippet: `// تزامن محدود: عمليتان كحد أقصى دفعة واحدة.
 using var gate = new SemaphoreSlim(2);
 var running = 0;
 var maxRunning = 0;
@@ -945,8 +945,8 @@ async Task WorkAsync(int id)
 }
 
 await Task.WhenAll(Enumerable.Range(1, 6).Select(WorkAsync));
-Console.WriteLine($"max concurrent: {maxRunning}");   // 2, never more
-// Anti-patterns avoided: async void, .Result, .Wait(), unbounded fan-out.`,
+Console.WriteLine($"max concurrent: {maxRunning}");   // 2، أبدًا أكثر
+// أنماط مضادة متجنَّبة: async void و.Result و.Wait() وتفرّع غير محدود.`,
           explanation: {
             ar: "بوابة `SemaphoreSlim` حدّت التزامن لعمليتين رغم إطلاق ست، فاحترمت سعة التابع بدل إغراقه بلا حدود.",
             en: "A SemaphoreSlim gate bounded concurrency to two despite launching six, respecting downstream capacity instead of flooding it unboundedly.",
@@ -1091,24 +1091,24 @@ using (var okCts = new CancellationTokenSource())
         },
         solution: {
           language: "csharp",
-          code: `// Library: no UI context needed -> ConfigureAwait(false),
-// so it never captures (or deadlocks) a consumer's context.
+          code: `// مكتبة: لا سياق واجهة لازم -> ConfigureAwait(false)،
+// فلا تلتقط أبدًا (أو تجمّد) سياق مستهلك.
 static async Task<string> LoadDataAsync()
 {
     await Task.Delay(100).ConfigureAwait(false);
     return "loaded";
 }
 
-// Caller: async all the way, awaited -- no .Result blocking,
-// so no imprisoned UI thread and no deadlock.
+// منادٍ: async حتى النهاية، منتظَر -- بلا حظر .Result،
+// فلا خيط واجهة سجين ولا جمود.
 static async Task RefreshAsync()
 {
     var data = await LoadDataAsync();
     Console.WriteLine($"UI updated with: {data}");
 }
 
-// Event handler: async void ONLY because the signature forces it;
-// exceptions handled fully inside so nothing crashes unobserved.
+// معالج حدث: async void فقط لأن التوقيع يفرضه؛
+// الاستثناءات تُعالج كاملة داخله فلا شيء ينهار دون ملاحظة.
 async void OnButtonClick(object? sender, EventArgs e)
 {
     try { await RefreshAsync(); }
@@ -1116,7 +1116,7 @@ async void OnButtonClick(object? sender, EventArgs e)
 }
 
 OnButtonClick(null, EventArgs.Empty);
-await Task.Delay(300);   // let the handler finish in this demo`,
+await Task.Delay(300);   // دع المعالج ينهي في هذا العرض`,
           explanation: {
             ar: "زال الحظر والجمود بانتظار كامل، والمكتبة لا تلتقط سياق مستهلكها، و`async void` محصور بمعالج حدث معالج الاستثناءات.",
             en: "Blocking and deadlock vanished via full awaiting, the library captures no consumer context, and async void is confined to an exception-handling event handler.",
@@ -1177,8 +1177,8 @@ await Task.Delay(300);   // let the handler finish in this demo`,
     ],
     playgroundMode: "readonly",
     code: `// csharp-async-await-tasks-demo.js
-// Simulates async/await freeing the thread, parallel WhenAll,
-// cooperative cancellation, and bounded concurrency.
+// يحاكي async/await محررًا الخيط، وWhenAll المتوازي،
+// والإلغاء التعاوني، والتزامن المحدود.
 
 const delay = (ms, signal) => new Promise((resolve, reject) => {
   const timer = setTimeout(resolve, ms);
@@ -1189,12 +1189,12 @@ const delay = (ms, signal) => new Promise((resolve, reject) => {
 });
 
 async function fetchOne(name, ms, signal) {
-  await delay(ms, signal); // thread freed while waiting
+  await delay(ms, signal); // الخيط تحرر أثناء الانتظار
   return name + "-data";
 }
 
 async function main() {
-  // Sequential: times add. Concurrent: slowest wins.
+  // تسلسلي: الأزمنة تتجمع. متزامن: الأبطأ يفوز.
   let start = Date.now();
   await fetchOne("users", 60);
   await fetchOne("orders", 60);
@@ -1206,7 +1206,7 @@ async function main() {
   ]);
   console.log("concurrent:", results.join(","), "~" + (Date.now() - start) + "ms");
 
-  // Cancellation: token reaches the actual operation.
+  // إلغاء: الرمز يصل العملية الفعلية.
   const controller = new AbortController();
   setTimeout(() => controller.abort(), 40);
   try {
@@ -1216,7 +1216,7 @@ async function main() {
     console.log("cancelled cleanly:", err.message);
   }
 
-  // Bounded concurrency gate (SemaphoreSlim analogue): max 2 at once.
+  // بوابة تزامن محدود (نظير SemaphoreSlim): 2 كحد أقصى دفعة.
   let running = 0, maxRunning = 0;
   const queue = [];
   async function gated(id) {
@@ -1414,7 +1414,7 @@ public sealed class CsvSalesReader : ISalesReader
     {
         var sales = new List<Sale>();
         var errors = new List<string>();
-        using var reader = new StreamReader(path);   // deterministic close
+        using var reader = new StreamReader(path);   // إغلاق حتمي
         string? line;
         var lineNo = 0;
         while ((line = await reader.ReadLineAsync(token)) is not null)
@@ -1427,7 +1427,7 @@ public sealed class CsvSalesReader : ISalesReader
                 || !decimal.TryParse(parts[3], out var price) || price < 0)
             {
                 errors.Add($"line {lineNo}: invalid row");
-                continue;   // business failure collected, not thrown
+                continue;   // فشل عمل يُجمع، لا يُرمى
             }
             sales.Add(new Sale(parts[0], parts[1], qty, price));
         }
@@ -1485,7 +1485,7 @@ public sealed class SalesAnalyzer
                 g.Count(),
                 g.Average(s => s.Total)))
             .OrderByDescending(r => r.Total)
-            .ToList();          // materialize once
+            .ToList();          // جسّد مرة واحدة
 
     public IReadOnlyList<(string Product, decimal Total)> TopProducts(
         IReadOnlyList<Sale> sales, int take = 5) =>
@@ -1497,8 +1497,8 @@ public sealed class SalesAnalyzer
             .ToList();
 }
 
-// Catalog join without N+1: dictionary built ONCE, O(1) lookups,
-// or a single Join. Never a catalog scan per sale row.`,
+// ربط كتالوج بلا N+1: قاموس يُبنى مرة، بحث O(1)،
+// أو Join واحد. أبدًا مسح كتالوج لكل صف بيع.`,
           explanation: {
             ar: "تجميع وترتيب واقتطاع بتجسيد واحد لكل تقرير، وربط كتالوج بقاموس مرة واحدة؛ عمليات ثابتة البنية مهما كبرت الصفوف.",
             en: "Grouping, ordering, and taking with one materialization per report, and catalog joining via a once-built dictionary; constant-structure operations however rows grow.",
@@ -1662,8 +1662,8 @@ public sealed class SalesAnalyzerTests
     [InlineData(-3)]
     public void Sale_InvalidQuantity_IsRejectedByReader(int qty)
     {
-        // Reader-level validation covered via temp-file tests;
-        // here we assert the rule data itself is invalid.
+        // تحقق مستوى القارئ مغطى باختبارات ملفات مؤقتة؛
+        // هنا نؤكد أن بيانات القاعدة نفسها غير صالحة.
         Assert.True(qty <= 0);
     }
 }`,
@@ -1773,7 +1773,7 @@ public sealed class SalesAnalyzerTests
     }
 }
 
-// Fake reader for tests: no files, full control, cancellation honored.
+// قارئ وهمي للاختبارات: بلا ملفات، تحكم كامل، إلغاء محترم.
 public sealed class FakeReader(ReadResult result) : ISalesReader
 {
     public Task<ReadResult> ReadAsync(string path, CancellationToken token)
@@ -1815,7 +1815,7 @@ public sealed class FakeReader(ReadResult result) : ISalesReader
         },
         solution: {
           language: "csharp",
-          code: `// Performance acceptance: 100,000 rows analyzed < 2s median.
+          code: `// قبول أداء: 100,000 صف حُلّلت في أقل من ثانيتين وسيطًا.
 var categories = new[] { "Books", "Games", "Music", "Tools" };
 var sales = Enumerable.Range(0, 100_000)
     .Select(i => new Sale(
@@ -1826,7 +1826,7 @@ var sales = Enumerable.Range(0, 100_000)
     .ToList();
 
 var analyzer = new SalesAnalyzer();
-_ = analyzer.ByCategory(sales);          // warm-up: exclude JIT cost
+_ = analyzer.ByCategory(sales);          // إحماء: استبعد كلفة JIT
 var times = new List<long>();
 for (var run = 0; run < 3; run++)
 {
@@ -1841,8 +1841,8 @@ for (var run = 0; run < 3; run++)
 }
 times.Sort();
 Console.WriteLine($"median: {times[1]}ms (target < 2000ms)");
-// README checklist: tests >=18 pass, coverage >=85% analysis,
-// median above, catalog ops constant, build zero warnings.`,
+// قائمة README: اختبارات >=18 ناجحة، تغطية تحليل >=85%،
+// الوسيط أعلاه، عمليات كتالوج ثابتة، بناء بلا تحذيرات.`,
           explanation: {
             ar: "قياس مكرر بوسيط وبيانات معلومة الحجم يحوّل الأداء من انطباع إلى رقم قبول قابل للمراجعة وإعادة القياس.",
             en: "Repeated measurement with a median and known-size data turns performance from impression into a reviewable, re-measurable acceptance number.",
@@ -1903,10 +1903,10 @@ Console.WriteLine($"median: {times[1]}ms (target < 2000ms)");
     ],
     playgroundMode: "readonly",
     code: `// csharp-unit-2-project-demo.js
-// Simulates the unit project: record-like sales, LINQ-style analysis,
-// row-error collection, cancellation, and numeric acceptance checks.
+// يحاكي مشروع الوحدة: مبيعات بأسلوب record، تحليل بأسلوب LINQ،
+// جمع أخطاء الصفوف، الإلغاء، وفحوص قبول رقمية.
 
-// Models (record Sale) + validation collecting row errors.
+// نماذج (record Sale) + تحقق يجمع أخطاء الصفوف.
 function parseRows(lines) {
   const sales = [], errors = [];
   lines.forEach((line, i) => {
@@ -1927,7 +1927,7 @@ const { sales, errors } = parseRows([
 ]);
 console.log("sales:", sales.length, "row errors:", errors.length);
 
-// LINQ-style GroupBy analysis, materialized once.
+// تحليل GroupBy بأسلوب LINQ، مجسّد مرة.
 function byCategory(rows) {
   const groups = new Map();
   for (const s of rows) {
@@ -1946,14 +1946,14 @@ for (const row of byCategory(sales)) {
   console.log(row.category + ": " + row.total + " (" + row.operations + ")");
 }
 
-// Numeric acceptance: 100,000 rows analyzed, median of 3 runs.
+// قبول رقمي: 100,000 صف حُلّلت، وسيط 3 تشغيلات.
 const cats = ["Books", "Games", "Music", "Tools"];
 const big = Array.from({ length: 100000 }, (_, i) => ({
   category: cats[i % 4], product: "P" + (i % 500),
   qty: (i % 5) + 1, price: 10 + (i % 90),
   total: ((i % 5) + 1) * (10 + (i % 90)),
 }));
-byCategory(big); // warm-up
+byCategory(big); // إحماء
 const times = [];
 for (let run = 0; run < 3; run++) {
   const start = Date.now();
