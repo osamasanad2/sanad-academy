@@ -268,13 +268,7 @@ File.Delete(path);`,
         },
         code: {
           language: "csharp",
-          snippet: `public readonly record struct Result<T>(bool IsSuccess, T? Value, string? Error)
-{
-    public static Result<T> Ok(T value) => new(true, value, null);
-    public static Result<T> Fail(string error) => new(false, default, error);
-}
-
-static Result<decimal> Withdraw(decimal balance, decimal amount)
+          snippet: `static Result<decimal> Withdraw(decimal balance, decimal amount)
 {
     if (amount <= 0) return Result<decimal>.Fail("Amount must be positive");
     if (amount > balance) return Result<decimal>.Fail("Insufficient balance");
@@ -282,9 +276,18 @@ static Result<decimal> Withdraw(decimal balance, decimal amount)
 }
 
 var ok = Withdraw(500m, 120m);
+
 Console.WriteLine(ok.IsSuccess ? $"new balance {ok.Value}" : ok.Error);
+
 var denied = Withdraw(500m, 900m);
-Console.WriteLine(denied.IsSuccess ? $"new balance {denied.Value}" : denied.Error);`,
+
+Console.WriteLine(denied.IsSuccess ? $"new balance {denied.Value}" : denied.Error);
+
+public readonly record struct Result<T>(bool IsSuccess, T? Value, string? Error)
+{
+    public static Result<T> Ok(T value) => new(true, value, null);
+    public static Result<T> Fail(string error) => new(false, default, error);
+}`,
           explanation: {
             ar: "فشل عمل يومي صار قيمة صريحة يجبر التوقيع على مواجهتها، بلا قفزة استثناء ولا ابتلاع ولا تتبع مكدس مهدور.",
             en: "Daily business failure became an explicit value the signature forces callers to face, with no exception jump, swallowing, or wasted stack trace.",
@@ -424,13 +427,7 @@ File.Delete(temp);`,
         },
         solution: {
           language: "csharp",
-          code: `public readonly record struct Result<T>(bool IsSuccess, T? Value, string? Error)
-{
-    public static Result<T> Ok(T value) => new(true, value, null);
-    public static Result<T> Fail(string error) => new(false, default, error);
-}
-
-// Full hall / invalid count are daily business branches the near
+          code: `// Full hall / invalid count are daily business branches the near
 // caller handles with ordinary logic: Result, not exceptions.
 static Result<int> BookSeats(int available, int requested, int nextBooking)
 {
@@ -439,12 +436,20 @@ static Result<int> BookSeats(int available, int requested, int nextBooking)
     return Result<int>.Ok(nextBooking);
 }
 
-foreach (var (available, requested) in new[] { (10, 2), (1, 5), (10, 0) })
+foreach (var (available, requested) in new[] { (10, 2), (1, 5), (10, 0) }
+
+)
 {
     var result = BookSeats(available, requested, 7001);
     Console.WriteLine(result.IsSuccess
         ? $"booked #{result.Value}"
         : $"rejected: {result.Error}");
+}
+
+public readonly record struct Result<T>(bool IsSuccess, T? Value, string? Error)
+{
+    public static Result<T> Ok(T value) => new(true, value, null);
+    public static Result<T> Fail(string error) => new(false, default, error);
 }`,
           explanation: {
             ar: "فشل الحجز اليومي صار قيمة صريحة في التوقيع، والمستدعي يواجهه بمنطق عادي مقروء بلا قفزات استثناء.",

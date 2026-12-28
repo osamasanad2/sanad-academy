@@ -405,7 +405,15 @@ class Wallet(decimal balance) { public decimal Balance { get; set; } = balance; 
         },
         solution: {
           language: "csharp",
-          code: `// Server: JIT + tiered compilation (sustained throughput, full reflection).
+          code: `var enemy = new Enemy("goblin-1", new Vec3(1, 0, 2));
+
+var sameEnemy = enemy;
+
+sameEnemy.TakeDamage(30);
+
+Console.WriteLine($"{enemy.Id} health={enemy.Health} pos={enemy.Position}");
+
+// Server: JIT + tiered compilation (sustained throughput, full reflection).
 // CLI tool: Native AOT (single file, instant startup, no JIT warm-up).
 // Unity game: engine runtime (IL2CPP AOT on most platforms; C# is the language).
 
@@ -420,12 +428,7 @@ class Enemy(string id, Vec3 spawn)
     public Vec3 Position { get; set; } = spawn;
     public int Health { get; set; } = 100;   // shared mutable state
     public void TakeDamage(int amount) => Health -= amount;
-}
-
-var enemy = new Enemy("goblin-1", new Vec3(1, 0, 2));
-var sameEnemy = enemy;
-sameEnemy.TakeDamage(30);
-Console.WriteLine($"{enemy.Id} health={enemy.Health} pos={enemy.Position}");`,
+}`,
           explanation: {
             ar: "الموضع قيمة صغيرة تُنسخ بأمان داخل العدو، والعدو كيان بهوية يشاركه كل من يحمل مرجعه؛ وكل منتج اختار نموذج تنفيذ يناسب إقلاعه وعمره.",
             en: "Position is a small value copied safely inside the enemy, the enemy is an identity-bearing entity shared by reference holders, and each product chose an execution model fitting its startup and lifetime.",
@@ -2265,9 +2268,7 @@ finally
         },
         solution: {
           language: "csharp",
-          code: `enum Status { Regular, Orphan, Athlete }
-
-string Decide(double average, double attendance, Status status) =>
+          code: `string Decide(double average, double attendance, Status status) =>
     (average, status) switch
     {
         (< 0 or > 100, _) => "invalid average",
@@ -2277,13 +2278,21 @@ string Decide(double average, double attendance, Status status) =>
         (>= 80, Status.Athlete) => "sports grant review",
         (>= 60, _) => "no scholarship, good standing",
         _ => "academic warning",
-    };
+    }
+
+;
 
 Console.WriteLine(Decide(95, 0.9, Status.Regular));
+
 Console.WriteLine(Decide(95, 0.5, Status.Regular));
+
 Console.WriteLine(Decide(70, 0.8, Status.Orphan));
+
 Console.WriteLine(Decide(85, 0.6, Status.Athlete));
-Console.WriteLine(Decide(45, 0.9, Status.Regular));`,
+
+Console.WriteLine(Decide(45, 0.9, Status.Regular));
+
+enum Status { Regular, Orphan, Athlete }`,
           explanation: {
             ar: "أنماط صفوف وعلاقات وشروط `when` تصنع جدول أولوية واحدًا، وترتيب الأذرع من الأخص للأعم يجعل كل قرار مقصودًا وقابلًا للاختبار الحدي.",
             en: "Tuple, relational patterns, and when guards form one priority table, and arm ordering from specific to general makes every decision intentional and edge-testable.",

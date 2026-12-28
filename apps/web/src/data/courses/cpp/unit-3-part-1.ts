@@ -100,7 +100,7 @@ int main() {
             en: "The sums are equal and the arithmetic identical; the only difference is memory layout: contiguous fetching sixteen values per line versus scattered nodes paying a trip per value.",
           },
           expectedOutput:
-            "499999500000 499999500000, with the flat loop measurably faster when timed separately at this size.",
+            `499999500000 499999500000`,
         },
         callout: {
           kind: "note",
@@ -2239,7 +2239,7 @@ int main() {
             en: "A silent bounds overflow in a plain build becomes under ASan a precise report naming access and allocation lines; build flags for testing, not production.",
           },
           expectedOutput:
-            "Prints 6; calling with count 5 under ASan aborts with heap-buffer-overflow report instead of printing garbage.",
+            `6`,
         },
         table: {
           title: {

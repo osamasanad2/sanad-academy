@@ -68,7 +68,13 @@ export const csharpUnit2Part1Lessons: CourseLesson[] = [
         },
         code: {
           language: "csharp",
-          snippet: `public sealed class Order
+          snippet: `var order = new Order { Id = 7, Customer = "Layla", Amount = 249.90m }
+
+;
+
+Console.WriteLine($"Order {order.Id} for {order.Customer}: {order.Amount}");
+
+public sealed class Order
 {
     public required int Id { get; init; }
     public required string Customer { get; init; }
@@ -81,12 +87,7 @@ export const csharpUnit2Part1Lessons: CourseLesson[] = [
             ? value
             : throw new ArgumentOutOfRangeException(nameof(value));
     }
-}
-
-var order = new Order { Id = 7, Customer = "Layla", Amount = 249.90m };
-Console.WriteLine($"Order {order.Id} for {order.Customer}: {order.Amount}");
-// var bad = new Order { Id = 8 };          // compile error: required missing
-// order.Amount = 10m;                      // compile error: init only`,
+}`,
           explanation: {
             ar: "المترجم يمنع الإنشاء الناقص والتعديل اللاحق، والتحقق في `init` يمنع القيمة الفاسدة؛ ثلاث طبقات حماية بلا شيفرة فحص متناثرة.",
             en: "The compiler blocks incomplete creation and later mutation, and validation in init blocks invalid values; three protection layers with no scattered checking code.",
@@ -122,16 +123,26 @@ Console.WriteLine($"Order {order.Id} for {order.Customer}: {order.Amount}");
         },
         code: {
           language: "csharp",
-          snippet: `public record Address(string City, string Street, string PostalCode);
+          snippet: `var home = new Address("Cairo", "Tahrir St", "11511");
 
-var home = new Address("Cairo", "Tahrir St", "11511");
 var same = new Address("Cairo", "Tahrir St", "11511");
-var moved = home with { City = "Giza" };
 
-Console.WriteLine(home == same);    // True: value equality
-Console.WriteLine(ReferenceEquals(home, same)); // False: distinct objects
-Console.WriteLine(moved);           // Address { City = Giza, ... }
-Console.WriteLine(home.City);       // Cairo: original untouched`,
+var moved = home with { City = "Giza" }
+
+;
+
+Console.WriteLine(home == same);
+
+// True: value equality
+Console.WriteLine(ReferenceEquals(home, same));
+
+// False: distinct objects
+Console.WriteLine(moved);
+
+// Address { City = Giza, ... }
+Console.WriteLine(home.City);
+
+public record Address(string City, string Street, string PostalCode);`,
           explanation: {
             ar: "كائنان مختلفان متساويان بالقيم، و`with` أنتج نسخة معدلة دون لمس الأصل؛ هذا هو عقد البيانات غير القابلة للتعديل.",
             en: "Two distinct objects are equal by values, and with produced a modified copy without touching the original; this is the immutable-data contract.",
@@ -260,7 +271,11 @@ Console.WriteLine(home.City);       // Cairo: original untouched`,
         },
         code: {
           language: "csharp",
-          snippet: `public readonly record struct Money(decimal Amount, string Currency)
+          snippet: `var total = new Money(120m, "EGP") + new Money(30m, "EGP");
+
+new PricePrinter("EGP").Print(total);
+
+public readonly record struct Money(decimal Amount, string Currency)
 {
     public static Money operator +(Money a, Money b) =>
         a.Currency == b.Currency
@@ -274,10 +289,7 @@ public sealed class PricePrinter(string currency)
         ?? throw new ArgumentNullException(nameof(currency));
     public void Print(Money m) =>
         Console.WriteLine($"{m.Amount:0.00} {_currency}");
-}
-
-var total = new Money(120m, "EGP") + new Money(30m, "EGP");
-new PricePrinter("EGP").Print(total);   // 150.00 EGP`,
+}`,
           explanation: {
             ar: "`Money` قيمة صغيرة غير قابلة للتعديل بمساواة مولّدة وعامل جمع محمي، والمنشئ الأساسي حقن العملة مع تحقق فوري وحقل صريح.",
             en: "Money is a small immutable value with generated equality and a guarded addition operator, and the primary constructor injected the currency with immediate validation and an explicit field.",
@@ -360,7 +372,13 @@ new PricePrinter("EGP").Print(total);   // 150.00 EGP`,
         },
         solution: {
           language: "csharp",
-          code: `public sealed class UserProfile
+          code: `var user = new UserProfile { Id = 1, Name = " Omar ", Email = "omar@sanad.dev" }
+
+;
+
+Console.WriteLine(user.DisplayName);
+
+public sealed class UserProfile
 {
     public required int Id { get; init; }
 
@@ -383,12 +401,7 @@ new PricePrinter("EGP").Print(total);   // 150.00 EGP`,
     }
 
     public string DisplayName => $"{Name} <{Email}>";
-}
-
-var user = new UserProfile { Id = 1, Name = " Omar ", Email = "omar@sanad.dev" };
-Console.WriteLine(user.DisplayName);
-// var bad = new UserProfile { Id = 2 };   // compile error: required
-// user.Name = "X";                        // compile error: init only`,
+}`,
           explanation: {
             ar: "الحضور مضمون ترجميًا، والصحة مضمونة بتحقق `init`، والحالة ثابتة بعد الإنشاء؛ النموذج يحمي نفسه بدل الاعتماد على انضباط المستدعين.",
             en: "Presence is guaranteed at compile time, correctness by init validation, and state is fixed after creation; the model protects itself instead of relying on caller discipline.",
@@ -422,7 +435,29 @@ Console.WriteLine(user.DisplayName);
         },
         solution: {
           language: "csharp",
-          code: `public record Address(string City, string Street, string PostalCode);
+          code: `var cairo = new Address("Cairo", "Tahrir St", "11511");
+
+var shipment = new Shipment("S-1", cairo, new Money(80m, "EGP"));
+
+var rerouted = shipment with { Destination = cairo with { City = "Giza" } }
+
+;
+
+Console.WriteLine(shipment.Destination.City);
+
+// Cairo (original fixed)
+Console.WriteLine(rerouted.Destination.City);
+
+// Giza
+Console.WriteLine(cairo == new Address("Cairo", "Tahrir St", "11511"));
+
+// True
+try { _ = new Money(1m, "EGP") + new Money(1m, "USD"); }
+
+catch (InvalidOperationException ex) { Console.WriteLine(ex.Message); }
+
+public record Address(string City, string Street, string PostalCode);
+
 public readonly record struct Money(decimal Amount, string Currency)
 {
     public static Money operator +(Money a, Money b) =>
@@ -430,17 +465,8 @@ public readonly record struct Money(decimal Amount, string Currency)
             ? new Money(a.Amount + b.Amount, a.Currency)
             : throw new InvalidOperationException("Currency mismatch");
 }
-public record Shipment(string Code, Address Destination, Money Cost);
 
-var cairo = new Address("Cairo", "Tahrir St", "11511");
-var shipment = new Shipment("S-1", cairo, new Money(80m, "EGP"));
-var rerouted = shipment with { Destination = cairo with { City = "Giza" } };
-
-Console.WriteLine(shipment.Destination.City);  // Cairo (original fixed)
-Console.WriteLine(rerouted.Destination.City);  // Giza
-Console.WriteLine(cairo == new Address("Cairo", "Tahrir St", "11511")); // True
-try { _ = new Money(1m, "EGP") + new Money(1m, "USD"); }
-catch (InvalidOperationException ex) { Console.WriteLine(ex.Message); }`,
+public record Shipment(string Code, Address Destination, Money Cost);`,
           explanation: {
             ar: "البيانات (`Shipment`/`Address`) `record` بمساواة قيمة ونسخ آمن، والقيمة الصغيرة (`Money`) `readonly record struct` بحماية عملة؛ كل أداة في موضعها.",
             en: "Data (Shipment/Address) are records with value equality and safe copying, and the small value (Money) is a readonly record struct with currency protection; each tool in its place.",
@@ -704,7 +730,13 @@ console.log("Money ->", chooseKind(false, true, true));`,
         },
         code: {
           language: "csharp",
-          snippet: `public abstract class Shape
+          snippet: `List<Shape> shapes = [new Circle(2), new Rectangle(3, 4)];
+
+foreach (var shape in shapes) Console.WriteLine(shape.Describe());
+
+Console.WriteLine($"Total: {shapes.Sum(s => s.Area()):0.00}");
+
+public abstract class Shape
 {
     public abstract string Name { get; }
     public abstract double Area();
@@ -721,11 +753,7 @@ public sealed class Rectangle(double width, double height) : Shape
 {
     public override string Name => "Rectangle";
     public override double Area() => width * height;
-}
-
-List<Shape> shapes = [new Circle(2), new Rectangle(3, 4)];
-foreach (var shape in shapes) Console.WriteLine(shape.Describe());
-Console.WriteLine($"Total: {shapes.Sum(s => s.Area()):0.00}");`,
+}`,
           explanation: {
             ar: "المستدعي يعرف `Shape` فقط، وكل كائن ينفذ مساحته؛ إضافة شكل جديد لا تعدّل شيفرة العرض أو المجموع إطلاقًا.",
             en: "The caller knows only Shape, and each object computes its own area; adding a new shape modifies neither display nor totalling code.",
@@ -762,7 +790,14 @@ Console.WriteLine($"Total: {shapes.Sum(s => s.Area()):0.00}");`,
         },
         code: {
           language: "csharp",
-          snippet: `public interface INotifier
+          snippet: `INotifier notifier = new EmailNotifier();
+
+notifier.NotifyOrder(42);
+
+// default method -> Notify
+((IAuditor)notifier).Audit("order-42-created");
+
+public interface INotifier
 {
     void Notify(string message);
     // Default interface method: derived behavior, no state.
@@ -775,11 +810,7 @@ public sealed class EmailNotifier : INotifier, IAuditor
 {
     public void Notify(string message) => Console.WriteLine($"[email] {message}");
     public void Audit(string action) => Console.WriteLine($"[audit] {action}");
-}
-
-INotifier notifier = new EmailNotifier();
-notifier.NotifyOrder(42);            // default method -> Notify
-((IAuditor)notifier).Audit("order-42-created");`,
+}`,
           explanation: {
             ar: "صنف واحد ركّب قدرتين، والمستدعي تعامل مع كل عقد على حدة، والطريقة الافتراضية أضافت سلوكًا دون حالة أو كسر منفذين.",
             en: "One class composed two capabilities, the caller dealt with each contract separately, and the default method added behavior without state or breaking implementers.",
@@ -898,7 +929,11 @@ notifier.NotifyOrder(42);            // default method -> Notify
         },
         code: {
           language: "csharp",
-          snippet: `public interface IPaymentGateway { bool Charge(decimal amount); }
+          snippet: `new OrderService(new FakeGateway(), new ConsoleNotifier())
+    .PlaceOrder(42, 249.90m);
+
+public interface IPaymentGateway { bool Charge(decimal amount); }
+
 public interface INotifier { void Notify(string message); }
 
 public sealed class FakeGateway : IPaymentGateway
@@ -909,6 +944,7 @@ public sealed class FakeGateway : IPaymentGateway
         return true;
     }
 }
+
 public sealed class ConsoleNotifier : INotifier
 {
     public void Notify(string m) => Console.WriteLine($"[notify] {m}");
@@ -922,10 +958,7 @@ public sealed class OrderService(IPaymentGateway gateway, INotifier notifier)
         if (gateway.Charge(amount))
             notifier.Notify($"Order {id} placed");
     }
-}
-
-new OrderService(new FakeGateway(), new ConsoleNotifier())
-    .PlaceOrder(42, 249.90m);`,
+}`,
           explanation: {
             ar: "الخدمة مركّبة من قدرتين محقونتين ومغلقة بـ`sealed`؛ تبديل المزود أو اختباره لا يلمس منطق الطلب.",
             en: "The service is composed of two injected capabilities and closed with sealed; swapping providers or testing never touches order logic.",
@@ -1008,7 +1041,11 @@ new OrderService(new FakeGateway(), new ConsoleNotifier())
         },
         solution: {
           language: "csharp",
-          code: `public interface IPaymentMethod
+          code: `List<IPaymentMethod> methods = [new CardPayment(), new CashPayment()];
+
+foreach (var method in methods) method.PayWithReceipt(150m);
+
+public interface IPaymentMethod
 {
     string Name { get; }
     bool Pay(decimal amount);
@@ -1024,14 +1061,12 @@ public sealed class CardPayment : IPaymentMethod
     public string Name => "Card";
     public bool Pay(decimal amount) => amount <= 10_000m;
 }
+
 public sealed class CashPayment : IPaymentMethod
 {
     public string Name => "Cash";
     public bool Pay(decimal amount) => true;
-}
-
-List<IPaymentMethod> methods = [new CardPayment(), new CashPayment()];
-foreach (var method in methods) method.PayWithReceipt(150m);`,
+}`,
           explanation: {
             ar: "عقد قدرة واحد وطريقة افتراضية مشتقة ومنفذان مغلقان؛ المعالجة العامة لا تعرف الأنواع ولا تحتاج معرفتها.",
             en: "One capability contract, a derived default method, and two sealed implementers; general processing neither knows nor needs the types.",
@@ -1065,9 +1100,18 @@ foreach (var method in methods) method.PayWithReceipt(150m);`,
         },
         solution: {
           language: "csharp",
-          code: `// Broken: Penguin hides Fly with new (reference type decides)
+          code: `List<Bird> birds = [new Eagle(), new Penguin()];
+
+foreach (var bird in birds)
+{
+    Console.WriteLine(bird.Name);
+    if (bird is IFlyable flyer) flyer.Fly();
+}
+
+// Broken: Penguin hides Fly with new (reference type decides)
 // and throws (breaks Liskov substitution for Bird callers).
 public abstract class Bird { public abstract string Name { get; } }
+
 public interface IFlyable { void Fly(); }
 
 public sealed class Eagle : Bird, IFlyable
@@ -1075,17 +1119,11 @@ public sealed class Eagle : Bird, IFlyable
     public override string Name => "Eagle";
     public void Fly() => Console.WriteLine("Eagle soars");
 }
+
 public sealed class Penguin : Bird
 {
     public override string Name => "Penguin";
     // No Fly at all: the capability is simply absent.
-}
-
-List<Bird> birds = [new Eagle(), new Penguin()];
-foreach (var bird in birds)
-{
-    Console.WriteLine(bird.Name);
-    if (bird is IFlyable flyer) flyer.Fly();
 }`,
           explanation: {
             ar: "القدرة الاختيارية واجهة منفصلة، فلا إخفاء ولا استثناء ولا وعد كاذب؛ كل نوع يعلن ما يستطيع فعلًا.",
@@ -1357,7 +1395,25 @@ console.log("OrderService/Gateway ->", choose("has-a"));`,
         },
         code: {
           language: "csharp",
-          snippet: `public interface IEntity { int Id { get; } }
+          snippet: `var products = new Repository<Product>();
+
+products.Add(new Product(1, "Keyboard"));
+
+products.Add(new Product(2, "Mouse"));
+
+Console.WriteLine(products.Find(2)?.Name);
+
+// Mouse
+Console.WriteLine(products.Count);
+
+// 2
+
+static T Max<T>(T a, T b) where T : IComparable<T> =>
+    a.CompareTo(b) >= 0 ? a : b;
+
+Console.WriteLine(Max(7, 12));
+
+public interface IEntity { int Id { get; } }
 
 public sealed class Repository<T> where T : class, IEntity
 {
@@ -1368,17 +1424,7 @@ public sealed class Repository<T> where T : class, IEntity
     public int Count => _items.Count;
 }
 
-public sealed record Product(int Id, string Name) : IEntity;
-
-var products = new Repository<Product>();
-products.Add(new Product(1, "Keyboard"));
-products.Add(new Product(2, "Mouse"));
-Console.WriteLine(products.Find(2)?.Name);   // Mouse
-Console.WriteLine(products.Count);           // 2
-
-static T Max<T>(T a, T b) where T : IComparable<T> =>
-    a.CompareTo(b) >= 0 ? a : b;
-Console.WriteLine(Max(7, 12));               // 12`,
+public sealed record Product(int Id, string Name) : IEntity;`,
           explanation: {
             ar: "قيدان فقط بقدر الحاجة منحت أمان أنواع ووصولًا لـ`Id` بلا تحويل، والخوارزمية نفسها تعمل لكل كيان وكل قابل للمقارنة.",
             en: "Only two constraints, exactly as needed, granted type safety and Id access without casts, and the same algorithm serves every entity and comparable type.",
@@ -1551,7 +1597,22 @@ log("filtering done");`,
         },
         code: {
           language: "csharp",
-          snippet: `public sealed record StockEventArgs(string Sku, int Remaining);
+          snippet: `var inventory = new Inventory();
+
+EventHandler<StockEventArgs> alert = (_, e) =>
+    Console.WriteLine($"ALERT: {e.Sku} down to {e.Remaining}");
+
+inventory.StockLow += alert;
+
+inventory.Sell("KB-1", 2);
+
+// raises the event
+inventory.StockLow -= alert;
+
+// unsubscribe: lifetime ends cleanly
+inventory.Sell("KB-1", 1);
+
+public sealed record StockEventArgs(string Sku, int Remaining);
 
 public sealed class Inventory
 {
@@ -1568,15 +1629,7 @@ public sealed class Inventory
         var handler = StockLow;          // copy: thread-safe snapshot
         handler?.Invoke(this, e);        // null-safe raise
     }
-}
-
-var inventory = new Inventory();
-EventHandler<StockEventArgs> alert = (_, e) =>
-    Console.WriteLine($"ALERT: {e.Sku} down to {e.Remaining}");
-inventory.StockLow += alert;
-inventory.Sell("KB-1", 2);       // raises the event
-inventory.StockLow -= alert;     // unsubscribe: lifetime ends cleanly
-inventory.Sell("KB-1", 1);       // no alert now`,
+}`,
           explanation: {
             ar: "إطلاق آمن بنسخ المفوَّض وفحص العدم، واشتراك يلغى صراحة فينتهي عمر المعالج دون تسرب أو أشباح.",
             en: "Safe raising by copying the delegate and null-checking, and an explicitly removed subscription ending handler lifetime without leaks or ghosts.",
@@ -1712,7 +1765,26 @@ Console.WriteLine(MaxBy(new[] { "a", "sanad", "cs" }, s => s.Length)); // sanad`
         },
         solution: {
           language: "csharp",
-          code: `public sealed record OrderEventArgs(int OrderId, decimal Amount);
+          code: `var processor = new OrderProcessor();
+
+EventHandler<OrderEventArgs> log = (_, e) =>
+    Console.WriteLine($"[log] order {e.OrderId}: {e.Amount:0.00}");
+
+EventHandler<OrderEventArgs> notify = (_, e) =>
+    Console.WriteLine($"[notify] order {e.OrderId} done");
+
+processor.OrderCompleted += log;
+
+processor.OrderCompleted += notify;
+
+processor.Complete(1, 100m);
+
+// both handlers run
+processor.OrderCompleted -= notify;
+
+processor.Complete(2, 200m);
+
+public sealed record OrderEventArgs(int OrderId, decimal Amount);
 
 public sealed class OrderProcessor
 {
@@ -1724,18 +1796,7 @@ public sealed class OrderProcessor
         var handler = OrderCompleted;
         handler?.Invoke(this, new OrderEventArgs(orderId, amount));
     }
-}
-
-var processor = new OrderProcessor();
-EventHandler<OrderEventArgs> log = (_, e) =>
-    Console.WriteLine($"[log] order {e.OrderId}: {e.Amount:0.00}");
-EventHandler<OrderEventArgs> notify = (_, e) =>
-    Console.WriteLine($"[notify] order {e.OrderId} done");
-processor.OrderCompleted += log;
-processor.OrderCompleted += notify;
-processor.Complete(1, 100m);     // both handlers run
-processor.OrderCompleted -= notify;
-processor.Complete(2, 200m);     // only logging remains`,
+}`,
           explanation: {
             ar: "حدث منضبط بمعالجين وعمر اشتراك مُدار صراحة؛ الإلغاء أسكت الإشعار دون لمس التسجيل أو الناشر.",
             en: "A disciplined event with two handlers and explicitly managed subscription lifetime; unsubscribing silenced notification without touching logging or the publisher.",
@@ -2005,13 +2066,13 @@ console.log("handlers after unsubscribe:", inventory.handlers.length);`,
         },
         code: {
           language: "csharp",
-          snippet: `public sealed record Product(string Name, decimal Price, bool InStock);
-
-var products = new List<Product>
+          snippet: `var products = new List<Product>
 {
     new("Mouse", 25m, true), new("Keyboard", 80m, true),
     new("Monitor", 300m, false), new("Cable", 10m, true),
-};
+}
+
+;
 
 // Method syntax
 var cheapMethod = products
@@ -2026,15 +2087,25 @@ var cheapQuery =
     orderby p.Price
     select p.Name;
 
-Console.WriteLine(string.Join(",", cheapMethod)); // Cable,Mouse,Keyboard
+Console.WriteLine(string.Join(",", cheapMethod));
+
+// Cable,Mouse,Keyboard
 
 // Deferred: source changes AFTER building are seen at enumeration.
 products.Add(new Product("Adapter", 5m, true));
-Console.WriteLine(string.Join(",", cheapQuery));  // Adapter,Cable,Mouse,Keyboard
 
-var snapshot = cheapMethod.ToList();  // materialize once, fixed now
+Console.WriteLine(string.Join(",", cheapQuery));
+
+// Adapter,Cable,Mouse,Keyboard
+
+var snapshot = cheapMethod.ToList();
+
+// materialize once, fixed now
 products.Add(new Product("Hub", 15m, true));
-Console.WriteLine(snapshot.Count);    // 4, unchanged by later adds`,
+
+Console.WriteLine(snapshot.Count);
+
+public sealed record Product(string Name, decimal Price, bool InStock);`,
           explanation: {
             ar: "الصياغتان سلسلة واحدة، والاستعلام المؤجل رأى الإضافة، واللقطة المجسّدة ثبتت؛ ثلاث حقائق تحكم كل استخدام `LINQ`.",
             en: "Both syntaxes are one chain, the deferred query saw the addition, and the materialized snapshot stayed fixed; three truths governing all LINQ use.",
@@ -2071,29 +2142,44 @@ Console.WriteLine(snapshot.Count);    // 4, unchanged by later adds`,
         },
         code: {
           language: "csharp",
-          snippet: `public sealed record Sale(string Category, decimal Amount);
-public sealed record Customer(int Id, string Name);
-public sealed record Order(int Id, int CustomerId, decimal Total);
-
-var sales = new List<Sale>
+          snippet: `var sales = new List<Sale>
 {
     new("Books", 40m), new("Games", 120m),
     new("Books", 60m), new("Games", 30m),
-};
+}
+
+;
+
 var byCategory = sales
     .GroupBy(s => s.Category)
     .Select(g => new { Category = g.Key, Total = g.Sum(s => s.Amount),
-                       Count = g.Count() })
+                       Count = g.Count() }
+
+)
     .OrderByDescending(r => r.Total);
+
 foreach (var row in byCategory)
     Console.WriteLine($"{row.Category}: {row.Total:0} ({row.Count})");
 
-var customers = new List<Customer> { new(1, "Layla"), new(2, "Omar") };
-var orders = new List<Order> { new(10, 1, 250m), new(11, 2, 90m) };
+var customers = new List<Customer> { new(1, "Layla"), new(2, "Omar") }
+
+;
+
+var orders = new List<Order> { new(10, 1, 250m), new(11, 2, 90m) }
+
+;
+
 var joined = orders.Join(customers,
     o => o.CustomerId, c => c.Id,
     (o, c) => $"{c.Name} order {o.Id}: {o.Total:0}");
-Console.WriteLine(string.Join(" | ", joined));`,
+
+Console.WriteLine(string.Join(" | ", joined));
+
+public sealed record Sale(string Category, decimal Amount);
+
+public sealed record Customer(int Id, string Name);
+
+public sealed record Order(int Id, int CustomerId, decimal Total);`,
           explanation: {
             ar: "تجميع بمجمعات وربط بمفاتيح معلنة في إسقاطات مقروءة؛ لا قواميس يدوية ولا حلقات متداخلة تخفي نية التقرير.",
             en: "Grouping with aggregates and joining on declared keys in readable projections; no manual dictionaries or nested loops hiding report intent.",
@@ -2212,31 +2298,37 @@ Console.WriteLine(string.Join(" | ", joined));`,
         },
         code: {
           language: "csharp",
-          snippet: `public sealed record Customer(int Id, string Name);
-public sealed record Order(int Id, int CustomerId);
-
-var customers = Enumerable.Range(1, 100)
+          snippet: `var customers = Enumerable.Range(1, 100)
     .Select(i => new Customer(i, $"Customer{i}")).ToList();
+
 var orders = Enumerable.Range(1, 100)
     .Select(i => new Order(i, i)).ToList();
 
 // N+1 simulation: one "query" (scan) per order.
 var lookups = 0;
+
 foreach (var order in orders)
 {
     lookups++;
     _ = customers.First(c => c.Id == order.CustomerId);
 }
-Console.WriteLine($"N+1 lookups: {lookups}");        // 100
+
+Console.WriteLine($"N+1 lookups: {lookups}");
+
+// 100
 
 // Fix: one join / one projection, constant work.
 var rows = orders.Join(customers,
     o => o.CustomerId, c => c.Id,
-    (o, c) => new { o.Id, CustomerName = c.Name }).ToList();
+    (o, c) => new { o.Id, CustomerName = c.Name }
+
+).ToList();
+
 Console.WriteLine($"joined rows: {rows.Count}, first: {rows[0].CustomerName}");
-// In EF Core the same fix is: db.Orders
-//   .Select(o => new { o.Id, CustomerName = o.Customer.Name }).ToList()
-// or db.Orders.Include(o => o.Customer) when full entities are needed.`,
+
+public sealed record Customer(int Id, string Name);
+
+public sealed record Order(int Id, int CustomerId);`,
           explanation: {
             ar: "مئة بحث منفصل مقابل ربط واحد ثابت الكلفة؛ في `EF Core` العلاج نفسه إسقاط `Select` أو `Include` وقياس عدد الاستعلامات.",
             en: "A hundred separate lookups versus one constant-cost join; in EF Core the same cure is a Select projection or Include, measuring query count.",
@@ -2320,15 +2412,14 @@ Console.WriteLine($"joined rows: {rows.Count}, first: {rows[0].CustomerName}");
         },
         solution: {
           language: "csharp",
-          code: `public sealed record Sale(string Category, string Product,
-                          decimal Amount, int Quantity);
-
-var sales = new List<Sale>
+          code: `var sales = new List<Sale>
 {
     new("Books", "C# Guide", 40m, 1), new("Games", "RPG", 120m, 1),
     new("Books", "LINQ Deep", 60m, 2), new("Games", "Puzzle", 0m, 1),
     new("Games", "Racer", 30m, 1),
-};
+}
+
+;
 
 var report = (from s in sales
               where s.Amount > 0
@@ -2339,13 +2430,18 @@ var report = (from s in sales
                   Total = g.Sum(x => x.Amount),
                   Ops = g.Count(),
                   Avg = g.Average(x => x.Amount),
-              })
+              }
+
+)
              .OrderByDescending(r => r.Total)
              .ToList();
 
 foreach (var row in report)
     Console.WriteLine(
-        $"{row.Category}: total={row.Total:0} ops={row.Ops} avg={row.Avg:0.00}");`,
+        $"{row.Category}: total={row.Total:0} ops={row.Ops} avg={row.Avg:0.00}");
+
+public sealed record Sale(string Category, string Product,
+                          decimal Amount, int Quantity);`,
           explanation: {
             ar: "تصفية قبل التجميع تقلل العمل، ومجمعات على المجموعة، وترتيب على الناتج، وتجسيد واحد؛ تقرير مقروء كجملة عمل.",
             en: "Filtering before grouping reduces work, aggregates run on the group, ordering on the result, one materialization; a report reading as a business sentence.",
@@ -2379,25 +2475,35 @@ foreach (var row in report)
         },
         solution: {
           language: "csharp",
-          code: `public sealed record Customer(int Id, string Name);
-public sealed record Order(int Id, int CustomerId, decimal Total);
+          code: `var customers = new List<Customer> { new(1, "Layla"), new(2, "Omar") }
 
-var customers = new List<Customer> { new(1, "Layla"), new(2, "Omar") };
-var orders = new List<Order> { new(10, 1, 250m), new(11, 2, 90m) };
+;
+
+var orders = new List<Order> { new(10, 1, 250m), new(11, 2, 90m) }
+
+;
 
 // BEFORE (wasteful): deferred query enumerated twice (Count + foreach),
 // plus a separate customer scan per order (N+1 shape).
 // AFTER: one join, one materialization, constant work.
 var rows = orders
     .Join(customers, o => o.CustomerId, c => c.Id,
-          (o, c) => new { o.Id, CustomerName = c.Name, o.Total })
-    .ToList();                       // materialize ONCE
+          (o, c) => new { o.Id, CustomerName = c.Name, o.Total }
 
-Console.WriteLine($"orders: {rows.Count}");   // property, no re-execution
+)
+    .ToList();
+
+// materialize ONCE
+
+Console.WriteLine($"orders: {rows.Count}");
+
+// property, no re-execution
 foreach (var row in rows)
     Console.WriteLine($"{row.CustomerName} order {row.Id}: {row.Total:0}");
-// In EF Core: db.Orders.Select(o => new { o.Id,
-//   CustomerName = o.Customer.Name, o.Total }).ToList()`,
+
+public sealed record Customer(int Id, string Name);
+
+public sealed record Order(int Id, int CustomerId, decimal Total);`,
           explanation: {
             ar: "ربط واحد وتجسيد واحد أزالا تنفيذين مكررين وبحثًا لكل صف؛ عدد العمليات ثابت مهما كبرت الصفوف.",
             en: "One join and one materialization removed duplicate executions and per-row lookups; operation count stays constant as rows grow.",

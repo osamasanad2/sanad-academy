@@ -1553,7 +1553,14 @@ int main() {
             en: "Evidence-linked self-assessment per axis with visible weight arithmetic summing to one hundred; points without openable evidence are never granted however beautiful the project looks.",
           },
           expectedOutput:
-            "Weights sum printed as 100 and earned total shown per axis with its evidence; exit code 0 only when weights sum to exactly 100.",
+            `product correctness: 0/20 evidence: boundary tests log
+performance/locality: 0/15 evidence: median benchmark log
+race-free concurrency: 0/15 evidence: clean TSan report
+files/format/defense: 0/15 evidence: recovery + fuzz log
+testing/sanitizers/fuzz: 0/20 evidence: CI + sanitizer logs
+build/packages/CI/docs: 0/15 evidence: clean-clone build log
+weights sum: 100 (must be 100)
+earned: 0/100`,
         },
         table: {
           title: {
