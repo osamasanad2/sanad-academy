@@ -138,13 +138,13 @@ export function LessonInteractiveVisual({ interactive, locale }: Props) {
                     ? `hsl(${item.hue} 80% 45%)`
                     : undefined,
                   background: active
-                    ? `linear-gradient(120deg, hsl(${item.hue} 85% 92%), hsl(${item.hue} 80% 82%))`
-                    : `linear-gradient(120deg, hsl(${item.hue} 70% 97%), hsl(${item.hue} 70% 93%))`,
+                    ? `linear-gradient(120deg, hsl(${item.hue} 85% 88%), hsl(${item.hue} 80% 76%))`
+                    : `linear-gradient(120deg, hsl(${item.hue} 75% 93%), hsl(${item.hue} 75% 86%))`,
                 }}
                 type="button"
               >
                 {inStep && currentStep?.payload ? (
-                  <span className="interactive-payload absolute end-3 top-3 rounded-full bg-foreground px-2.5 py-0.5 font-mono text-[11px] font-bold text-background shadow">
+                  <span className="interactive-payload absolute end-3 top-3 rounded-full bg-slate-900 px-2.5 py-0.5 font-mono text-[11px] font-bold text-white shadow">
                     {currentStep.payload}
                   </span>
                 ) : null}
@@ -161,10 +161,10 @@ export function LessonInteractiveVisual({ interactive, locale }: Props) {
                     {index + 1}
                   </span>
                   <span className="min-w-0">
-                    <span className="block truncate font-black text-foreground">
+                    <span className="block truncate font-black text-slate-900">
                       {ar ? item.label.ar : item.label.en}
                     </span>
-                    <span className="block truncate text-sm text-foreground-subtle">
+                    <span className="block truncate text-sm font-semibold text-slate-700">
                       {ar ? item.role.ar : item.role.en}
                     </span>
                   </span>
