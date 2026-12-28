@@ -201,6 +201,11 @@ export function Navbar() {
       label: "SOC & IR",
       description: t("socCourseDescription"),
     },
+    {
+      href: "/courses/cloud-security",
+      label: "Cloud Security",
+      description: t("cloudSecurityCourseDescription"),
+    },
   ];
 
   // Hash targets match domain slugs in data/course-catalog-map.ts.

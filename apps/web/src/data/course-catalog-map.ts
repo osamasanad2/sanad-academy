@@ -445,9 +445,12 @@ export const courseCatalogMap: CourseDomain[] = [
       {
         slug: "cloud-security",
         code: "CloudSec",
-        titleAr: "أمن الحوسبة السحابية",
-        titleEn: "Cloud security",
-        status: "planned",
+        titleAr:
+          "أمن الحوسبة السحابية (Cloud Security): من المسؤولية المشتركة إلى منطقة هبوط آمنة مدققة",
+        titleEn:
+          "Cloud security: from the shared responsibility model to an audited secure landing zone",
+        status: "available",
+        href: "/courses/cloud-security",
       },
     ],
   },

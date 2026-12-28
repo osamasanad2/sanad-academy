@@ -47,6 +47,7 @@ export default async function DashboardPage() {
     "computer-science-foundations",
     "ethical-security-labs",
     "soc-incident-response",
+    "cloud-security",
   ] as const;
   const courses: DashboardCourseSummary[] = coreSlugs.map((slug) => {
     const modules = getCourseModules(slug);

@@ -51,6 +51,7 @@
     "ccnaCourseDescription": "CCNA 200-301 preparation: fundamentals, access, IP connectivity, services, security, and automation with interactive simulations and a company capstone.",
     "sqlCourseDescription": "SQL fundamentals: querying, joins, aggregation, windows, design, indexes, transactions, and injection security.",
     "webSecurityCourseDescription": "Web application security: OWASP, injection, XSS, CSRF, authentication, authorization, CSP, SSRF, security testing, and a safe lab.",
+    "cloudSecurityCourseDescription": "Cloud security: shared responsibility, IAM, guardrails, networking, encryption, secrets, containers, DevSecOps, detection, response, and a secure landing zone.",
     "socCourseDescription": "Security operations and incident response (SOC): SIEM, detection, triage, investigation, containment, forensics, and a capstone simulation.",
     "computerScienceCourseDescription": "Introduction to computer science: data representation, logic, algorithms, architecture, operating systems, networks, languages, compilers, security, and computing history.",
     "ethicalLabsCourseDescription": "Authorized ethical security labs: authorization, isolation, local targets, inventory, authorization testing, inputs, logs, scanning, hardening, reporting, and responsible disclosure.",

@@ -162,6 +162,9 @@ function DashboardStatsAndCertificates({
   const socProgress = useCourseProgress(
     courses[31]?.slug ?? "soc-incident-response",
   );
+  const cloudSecurityProgress = useCourseProgress(
+    courses[32]?.slug ?? "cloud-security",
+  );
   const progressList = [
     htmlProgress,
     cssProgress,
@@ -195,6 +198,7 @@ function DashboardStatsAndCertificates({
     computerScienceProgress,
     ethicalLabsProgress,
     socProgress,
+    cloudSecurityProgress,
   ];
 
   let completedLessons = 0;
