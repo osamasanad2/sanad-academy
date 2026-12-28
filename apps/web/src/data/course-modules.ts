@@ -213,6 +213,45 @@ import { softwareEngineeringUnit3Lessons } from "@/data/courses/software-enginee
 import { uiUxUnit1Lessons } from "@/data/courses/ui-ux-design/unit-1-research-foundations";
 import { uiUxUnit2Lessons } from "@/data/courses/ui-ux-design/unit-2-visual-interaction";
 import { uiUxUnit3Lessons } from "@/data/courses/ui-ux-design/unit-3-testing-delivery-capstone";
+import { archUnit1Lessons } from "@/data/courses/computer-architecture/unit-1-data-circuits";
+import { archUnit2Lessons } from "@/data/courses/computer-architecture/unit-2-processor-performance";
+import { archUnit3Lessons } from "@/data/courses/computer-architecture/unit-3-memory-modern-capstone";
+import { logicUnit1Lessons } from "@/data/courses/logic/unit-1-propositional-logic";
+import { logicUnit2Lessons } from "@/data/courses/logic/unit-2-predicates-proofs";
+import { logicUnit3Lessons } from "@/data/courses/logic/unit-3-advanced-logic-capstone";
+import { probabilityUnit1Lessons } from "@/data/courses/probability-statistics/unit-1-foundations-descriptive";
+import { probabilityUnit2Lessons } from "@/data/courses/probability-statistics/unit-2-distributions-simulation";
+import { probabilityUnit3Lessons } from "@/data/courses/probability-statistics/unit-3-inference-capstone";
+import { calculusUnit1Lessons } from "@/data/courses/calculus/unit-1-limits-derivatives";
+import { calculusUnit2Lessons } from "@/data/courses/calculus/unit-2-integrals-equations";
+import { calculusUnit3Lessons } from "@/data/courses/calculus/unit-3-series-multivariable-capstone";
+import { dataScienceUnit1Lessons } from "@/data/courses/data-science/unit-1-foundations";
+import { dataScienceUnit2Lessons } from "@/data/courses/data-science/unit-2-statistics-ml";
+import { dataScienceUnit3Lessons } from "@/data/courses/data-science/unit-3-professional-capstone";
+import { businessIntelligenceUnit1Lessons } from "@/data/courses/business-intelligence/unit-1-foundations";
+import { businessIntelligenceUnit2Lessons } from "@/data/courses/business-intelligence/unit-2-analytics-governance";
+import { businessIntelligenceUnit3Lessons } from "@/data/courses/business-intelligence/unit-3-decision-capstone";
+import { dataEngineeringUnit1Lessons } from "@/data/courses/data-engineering/unit-1-foundations-ingestion";
+import { dataEngineeringUnit2Lessons } from "@/data/courses/data-engineering/unit-2-transformation-scale";
+import { dataEngineeringUnit3Lessons } from "@/data/courses/data-engineering/unit-3-production-capstone";
+import { googleCloudUnit1Lessons } from "@/data/courses/google-cloud/unit-1-foundations";
+import { googleCloudUnit2Lessons } from "@/data/courses/google-cloud/unit-2-platform-services";
+import { googleCloudUnit3Lessons } from "@/data/courses/google-cloud/unit-3-operations-capstone";
+import { sreUnit1Lessons } from "@/data/courses/site-reliability-engineering/unit-1";
+import { sreUnit2Lessons } from "@/data/courses/site-reliability-engineering/unit-2";
+import { sreUnit3Lessons } from "@/data/courses/site-reliability-engineering/unit-3";
+import { oopUnit1Lessons } from "@/data/courses/object-oriented-programming/unit-1";
+import { oopUnit2Lessons } from "@/data/courses/object-oriented-programming/unit-2";
+import { oopUnit3Lessons } from "@/data/courses/object-oriented-programming/unit-3";
+import { patternsUnit1Lessons } from "@/data/courses/design-patterns/unit-1-foundations-creational";
+import { patternsUnit2Lessons } from "@/data/courses/design-patterns/unit-2-structural";
+import { patternsUnit3Lessons } from "@/data/courses/design-patterns/unit-3-behavioral-capstone";
+import { archUnit1Lessons } from "@/data/courses/software-architecture/unit-1-foundations-structure";
+import { archUnit2Lessons } from "@/data/courses/software-architecture/unit-2-distributed-systems";
+import { archUnit3Lessons } from "@/data/courses/software-architecture/unit-3-operations-evolution-capstone";
+import { systemDesignUnit1Lessons } from "@/data/courses/system-design/unit-1-foundations-scaling";
+import { systemDesignUnit2Lessons } from "@/data/courses/system-design/unit-2-distributed-core";
+import { systemDesignUnit3Lessons } from "@/data/courses/system-design/unit-3-design-practice-capstone";
 
 /** Minimum percentage required to pass any module exam or final course exam. */
 export const PASS_SCORE_THRESHOLD = 60;
@@ -2974,6 +3013,539 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Usability testing with scenario tasks, think-aloud, success/time/error metrics, severity, fix, and retest; heuristic evaluation with Nielsen's ten principles and constructive design critique; HEART metrics, funnels, cohorts, ethical A/B testing, and rejecting vanity and dark patterns; mobile/web platforms, thumb zone, Material and HIG, links and back behavior; design handoff, developer collaboration, tokens, design QA, and decision documentation; portfolio, case study, career path, and interviews; and a capstone full product redesign from research to testing and handoff with a 100-point rubric and certificate.",
       lessonSlugs: uiUxUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  "computer-architecture": [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "البيانات والدوائر (Data & Circuits): بتات وأعداد وبوابات وجامعات وسجلات وساعة",
+      titleEn:
+        "Data & Circuits: Bits, Numbers, Gates, Adders, Registers & Clock",
+      descriptionAr:
+        "ما معمارية الحاسوب وأدواتها وأول نجاح، بتات وبايتات وأنظمة أعداد، متمم ثنائي وتجاوز، فاصلة عائمة IEEE 754، منطق بولياني وبوابات وجداول حقيقة، دوائر توافقية وجامعات وALU بمشروع وحدة، ودوائر تتابعية وسجلات وساعة وآلات حالة بعدّاد وسجل إزاحة. محاكاة تفاعلية في كل درس وبوابة وحدة 60%.",
+      descriptionEn:
+        "What computer architecture is, its tools, and a first success; bits, bytes, and number systems; two's complement and overflow; IEEE 754 floating point; Boolean logic, gates, and truth tables; combinational circuits, adders, and ALU with a unit project; and sequential circuits, registers, clock, and state machines with a counter and shift register. Interactive simulation in every lesson and a 60% unit gate.",
+      lessonSlugs: archUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "المعالج والأداء (Processor & Performance): فون نيومان وISA وتجميع وخط أنابيب ومقاطعات",
+      titleEn:
+        "Processor & Performance: Von Neumann, ISA, Assembly, Pipelining & Interrupts",
+      descriptionAr:
+        "برنامج مخزن ودورة جلب وفك وتنفيذ، ISA وسجلات وأنماط عنونة وترميز تعليمات، لغة تجميع RISC-V عملية بحلقات ودوال ومكدس، مسار بيانات ووحدة تحكم وإشارات، خط أنابيب ومخاطر بيانات وتحكم وتنبؤ تفرع، معادلة أداء CPI وقانون أمدال وقياس عادل، ومقاطعات وإدخال/إخراج وDMA بمشروع وحدة محاكاة. محاكاة تفاعلية في كل درس وبوابة وحدة 60%.",
+      descriptionEn:
+        "Stored program and fetch-decode-execute cycle; ISA, registers, addressing modes, and instruction encoding; hands-on RISC-V assembly with loops, functions, and stack; datapath, control unit, and signals; pipelining, data and control hazards, and branch prediction; CPI performance equation, Amdahl's law, and fair measurement; and interrupts, I/O, and DMA with a simulation unit project. Interactive simulation in every lesson and a 60% unit gate.",
+      lessonSlugs: archUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "الذاكرة والحديث والختامي (Memory, Modern & Capstone): مخبئية وافتراضية وأنوية ومسرّعات وأمن وحاسوب مصغر",
+      titleEn:
+        "Memory, Modern & Capstone: Cache, Virtual Memory, Cores, Accelerators, Security & Mini Computer",
+      descriptionAr:
+        "هرمية ذاكرة ومحلية زمنية ومكانية، تنظيم مخبئية بتخطيط وترابط وسياسات استبدال وكتابة وAMAT، ذاكرة افتراضية وجداول صفحات وTLB وخطأ صفحة، تعدد أنوية وتوازٍ واتساق مخبئيات ومشاركة كاذبة، وحدات رسوم وSIMD ومسرّعات ذكاء اصطناعي، طاقة وحرارة وECC وقنوات جانبية وتنفيذ تخميني، ومشروع ختامي تصميم حاسوب مصغر كامل بروبرك 100 نقطة وشهادة. محاكاة تفاعلية في كل درس وبوابة وحدة 60%.",
+      descriptionEn:
+        "Memory hierarchy with temporal and spatial locality; cache organization with mapping, associativity, replacement and write policies, and AMAT; virtual memory, page tables, TLB, and page faults; multicore, parallelism, cache coherence, and false sharing; GPUs, SIMD, and AI accelerators; power, heat, ECC, side channels, and speculative execution; and a complete miniature-computer design capstone with a 100-point rubric and certificate. Interactive simulation in every lesson and a 60% unit gate.",
+      lessonSlugs: archUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  logic: [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "منطق القضايا (Propositional Logic): روابط وجداول حقيقة واستلزام ودي مورغان وSAT",
+      titleEn:
+        "Propositional Logic: Connectives, Truth Tables, Implication, De Morgan & SAT",
+      descriptionAr:
+        "ما المنطق الرياضي وأدواته وأول نجاح بفاحص جدول حقيقة، قضايا وروابط وترجمة وأسبقية، جداول حقيقة وتحصيل وتناقض وعارضة ولزوم، استلزام وتكافؤ وعكس نقيض وضروري وكافٍ وصدق فارغ، قوانين تكافؤ ودي مورغان وتبسيط شروط، وصيغ طبيعية DNF وCNF وقابلية إرضاء SAT بمشروع وحدة فاحص مصغر. محاكاة تفاعلية في كل درس وبوابة وحدة 60%.",
+      descriptionEn:
+        "What mathematical logic is, its tools, and a first truth-table-checker success; propositions, connectives, translation, and precedence; truth tables, tautology, contradiction, contingency, and entailment; implication, equivalence, contrapositive, necessary and sufficient, and vacuous truth; equivalence laws, De Morgan, and condition simplification; and DNF and CNF normal forms with SAT satisfiability in a miniature-checker unit project. Interactive simulation in every lesson and a 60% unit gate.",
+      lessonSlugs: logicUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "المحمولات والبراهين (Predicates & Proofs): مكممات وحجج وطرق برهان واستقراء واستنتاج طبيعي",
+      titleEn:
+        "Predicates & Proofs: Quantifiers, Arguments, Proof Methods, Induction & Natural Deduction",
+      descriptionAr:
+        "محمولات ومكممات ومجالات وترجمة مقيدة، نفي مكممات وتداخل وترتيب واعتماد شاهد وحدود رياضية، حجج وقواعد استدلال ومغالطات شكلية، طرق برهان مباشر وعكس نقيض وتناقض وحالات، استقراء ضعيف وقوي وبنيوي وثوابت حلقات، واستنتاج طبيعي وبرهان صوري وسلامة واكتمال بمشروع وحدة مدقق براهين مصغر. محاكاة تفاعلية في كل درس وبوابة وحدة 60%.",
+      descriptionEn:
+        "Predicates, quantifiers, domains, and restricted translation; quantifier negation, nesting, order, witness dependence, and mathematical limits; arguments, inference rules, and formal fallacies; direct, contrapositive, contradiction, and case proof methods; weak, strong, and structural induction with loop invariants; and natural deduction, formal proof, soundness, and completeness with a miniature proof-checker unit project. Interactive simulation in every lesson and a 60% unit gate.",
+      lessonSlugs: logicUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "المنطق المتقدم والختامي (Advanced Logic & Capstone): دوائر ونماذج وحسم وزمني وتحقق ومواصفة وبرهان",
+      titleEn:
+        "Advanced Logic & Capstone: Circuits, Models, Decidability, Temporal, Verification, Specification & Proof",
+      descriptionAr:
+        "جبر بولياني وخرائط كارنو وبوابات شاملة ودوائر توافقية، منطق أولي وحدود ودوال ونماذج ودلالة ونماذج مضادة، قابلية حسم ومشكلة توقف وقطرنة وعدم اكتمال غودل، منطق شرطي وزمني وضرورة وإمكان وأمان وحيوية وفحص نموذج، منطق في برمجة بشروط قبلية وبعدية وثوابت وأنواع واختبار خصائص وتحقق رسمي، ومشروع ختامي مواصفة وبرهان أمان وفاحص منطقي بروبرك 100 نقطة وشهادة. محاكاة تفاعلية في كل درس وبوابة وحدة 60%.",
+      descriptionEn:
+        "Boolean algebra, Karnaugh maps, universal gates, and combinational circuits; first-order logic with terms, functions, models, semantics, and countermodels; decidability, the halting problem, diagonalization, and Gödel incompleteness; modal and temporal logic with necessity, possibility, safety, liveness, and model checking; logic in programming with preconditions, postconditions, invariants, types, property testing, and formal verification; and a specification, safety-proof, and logic-checker capstone with a 100-point rubric and certificate. Interactive simulation in every lesson and a 60% unit gate.",
+      lessonSlugs: logicUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  "probability-statistics": [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "الأساس والوصف (Foundations & Descriptive): فضاء عينة وعدّ وبايز وجداول ومركز وانتشار",
+      titleEn:
+        "Foundations & Descriptive: Sample Space, Counting, Bayes, Tables, Center & Spread",
+      descriptionAr:
+        "تجربة عشوائية وفضاء عينة وحدث واحتمال كلاسيكي وتجريبي، عدّ وتباديل وتوافيق، قواعد جمع وضرب ومكمل وشرطي، استقلال وبايز وأشجار ومعدل أساسي، وصف بيانات بجداول ورسوم، مقاييس مركز وانتشار ودرجات معيارية وشواذ، ومشروع وحدة تقرير بيانات موثق.",
+      descriptionEn:
+        "Random experiments, sample spaces, events, classical and empirical probability; counting, permutations, and combinations; addition, multiplication, complement, and conditional rules; independence, Bayes, trees, and base rates; describing data with tables and charts; center, spread, z-scores, and outliers; and a documented data-report unit project.",
+      lessonSlugs: probabilityUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "التوزيعات والمحاكاة (Distributions & Simulation): متغيرات وتوقع وطبيعي وعينات ومونت كارلو",
+      titleEn:
+        "Distributions & Simulation: Variables, Expectation, Normal, Sampling & Monte Carlo",
+      descriptionAr:
+        "متغيرات عشوائية منفصلة ومتصلة وقيمة متوقعة، تباين وذو حدين، بواسون وهندسية، منتظمة وأسية بلا ذاكرة، طبيعي ودرجات معيارية، توزيعات عينات وحد مركزي وخطأ معياري، ومشروع محاكاة مونت كارلو ببذرة ومقارنة نظرية.",
+      descriptionEn:
+        "Discrete and continuous random variables and expected value; variance and binomial; Poisson and geometric; uniform and memoryless exponential; normal and z-scores; sampling distributions, central limit, and standard error; and a Monte Carlo simulation project with seed and theory comparison.",
+      lessonSlugs: probabilityUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "الاستدلال والختامي (Inference & Capstone): فترات ثقة وفرضيات وانحدار ودراسة كاملة",
+      titleEn:
+        "Inference & Capstone: Confidence Intervals, Hypotheses, Regression & Complete Study",
+      descriptionAr:
+        "تقدير وفترات ثقة لمتوسطات ونسب، اختبار فرضيات وقيم p وأخطاء وقوة، اختبارات t ومربع كاي وتحليل تباين، ارتباط وانحدار خطي ومتعدد واختيار نموذج وتحقق، ومشروع ختامي دراسة إحصائية كاملة بسؤال وتصميم وتحليل وحدود وتوصية بروبرك 100 نقطة وشهادة.",
+      descriptionEn:
+        "Estimation and confidence intervals for means and proportions; hypothesis testing, p-values, errors, and power; t-tests, chi-square, and ANOVA; correlation and linear and multiple regression with model choice and validation; and a complete statistical study capstone with question, design, analysis, limits, and recommendation, 100-point rubric and certificate.",
+      lessonSlugs: probabilityUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  calculus: [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "النهايات والمشتقات (Limits & Derivatives): دوال واتصال وقواعد وسلسلة وتحسين",
+      titleEn:
+        "Limits & Derivatives: Functions, Continuity, Rules, Chain & Optimization",
+      descriptionAr:
+        "دوال ومعدلات تغير وقواطع ومماسات، نهايات حدسًا وحسابًا وجانبية ولانهائية، اتصال وقيمة وسيطة، تعريف مشتقة وتقريب خطي، قواعد قوة وضرب وقسمة وسلسلة ومثلثات وأسية ولوغاريتمية، تطبيقات رتابة وتقعر وتحسين، ومشروع وحدة تحسين موثق.",
+      descriptionEn:
+        "Functions, rates of change, secants, and tangents; limits by intuition and computation, one-sided and infinite; continuity and intermediate value; derivative definition and linear approximation; power, product, quotient, chain, trig, exp, and log rules; monotonicity, concavity, and optimization applications; and a documented optimization unit project.",
+      lessonSlugs: calculusUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "التكاملات والمعادلات (Integrals & Equations): ريمان وأساسية وتطبيقات ونمو",
+      titleEn:
+        "Integrals & Equations: Riemann, Fundamental Theorem, Applications & Growth",
+      descriptionAr:
+        "مشتقات عكسية وتكاملات غير محددة، مجاميع ريمان وتكامل محدد ومساحة موقعة، نظرية أساسية وتراكم، تعويض وتجزئة، مساحة بين منحنيات وحجم دوران ومتوسط قيمة، تكاملات معتلة ولوبيتال، معادلات تفاضلية ونمو أسي ولوجستي، ومشروع وحدة نموذج نمو.",
+      descriptionEn:
+        "Antiderivatives and indefinite integrals; Riemann sums, definite integral, and signed area; fundamental theorem and accumulation; substitution and parts; area between curves, volume of revolution, and average value; improper integrals and L'Hôpital; differential equations and exponential and logistic growth; and a growth-model unit project.",
+      lessonSlugs: calculusUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "المتسلسلات ومتعدد المتغيرات والختامي (Series, Multivariable & Capstone): تايلور وتدرج ونموذج كامل",
+      titleEn:
+        "Series, Multivariable & Capstone: Taylor, Gradient & Complete Model",
+      descriptionAr:
+        "متتاليات ومتسلسلات وتقارب واختبارات، تايلور وماكلورين وتقريب وخطأ، مشتقات جزئية وتدرج ونزول تدرجي، تكاملات مزدوجة وتحسين مقيد لاغرانج، تطبيقات تعلم آلة وفيزياء وحركة، ومشروع ختامي نموذج رياضي كامل بافتراضات وحل وتحقق وحساسية بروبرك 100 نقطة وشهادة.",
+      descriptionEn:
+        "Sequences, series, convergence, and tests; Taylor and Maclaurin approximation and error; partial derivatives, gradient, and gradient descent; double integrals and Lagrange constrained optimization; machine learning, physics, and motion applications; and a complete mathematical model capstone with assumptions, solution, validation, and sensitivity, 100-point rubric and certificate.",
+      lessonSlugs: calculusUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  "data-science": [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "الأساس من الصفر (Foundations From Zero): أدوات وPython وpandas وتنظيف وتجميع وإحصاء وتصور",
+      titleEn:
+        "Foundations From Zero: Tools, Python, pandas, Cleaning, Aggregation, Statistics & Visualisation",
+      descriptionAr:
+        "أدوات Python وجداول وأول نجاح، أساس Python للبيانات، جداول وCSV وDataFrame، تنظيف مفقود ومكرر وأنواع وشواذ، تجميع وربط وSQL، إحصاء وصفي وتوزيعات، وتصور بيانات برسوم صادقة.",
+      descriptionEn:
+        "Python and spreadsheet tools with a first success, Python essentials for data, tables, CSV and DataFrame, cleaning missing, duplicates, types and outliers, groupby, merge and SQL, descriptive statistics and distributions, and honest data visualisation.",
+      lessonSlugs: dataScienceUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "إحصاء ونمذجة (Statistics & Modelling): احتمالات واستدلال وانحدار وتصنيف وأشجار وتجميع",
+      titleEn:
+        "Statistics & Modelling: Probability, Inference, Regression, Classification, Trees & Clustering",
+      descriptionAr:
+        "احتمالات وعينات وتحيز، استدلال وفترات ثقة وقيمة p وحجم أثر، ارتباط وانحدار خطي ومتعدد وتقييم وتسرب، تصنيف لوجستي ومصفوفة ارتباك، أشجار وغابات، وتجميع K-Means وتقليل أبعاد PCA.",
+      descriptionEn:
+        "Probability, sampling and bias; inference with confidence intervals, p-values and effect size; correlation, linear and multiple regression with evaluation and leakage; logistic classification and confusion matrices; trees and forests; and K-Means clustering with PCA.",
+      lessonSlugs: dataScienceUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "احتراف وختامي (Professional & Capstone): خصائص وضبط وسلاسل ونصوص وتجارب ونشر ومحفظة",
+      titleEn:
+        "Professional & Capstone: Features, Tuning, Time Series, Text, Experiments, Deployment & Portfolio",
+      descriptionAr:
+        "هندسة خصائص وخطوط معالجة وتحقق متقاطع، ضبط نماذج وتنظيم وفرط تخصيص، سلاسل زمنية وتنبؤ، تصنيف نصوص عربية TF-IDF، تجارب A/B سببية، نشر ومراقبة انحراف وأخلاقيات، ومشروع محفظة ختامي بسلم 100 نقطة وشهادة.",
+      descriptionEn:
+        "Feature engineering, pipelines and cross-validation; model tuning, regularisation and overfitting; time-series forecasting; Arabic TF-IDF text classification; causal A/B testing; deployment, drift monitoring and ethics; and a portfolio capstone with a 100-point rubric and certificate.",
+      lessonSlugs: dataScienceUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  "business-intelligence": [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "الأساس من الصفر (Foundations From Zero): لوحة أولى ومؤشرات ومصادر ونمذجة وتنظيف وDAX وتصميم",
+      titleEn:
+        "Foundations From Zero: First Dashboard, KPIs, Sources, Modelling, Cleaning, DAX & Design",
+      descriptionAr:
+        "جدول بيانات وأداة لوحات وأول لوحة مبيعات، أسئلة أعمال ومؤشرات KPI وتعريفات مقاييس، مصادر CSV وSQL وواجهات، نمذجة نجمية حقائق وأبعاد وحبيبية، تنظيف Power Query وETL، حسابات DAX وسياق تصفية، وتصميم لوحات وتجربة بصرية.",
+      descriptionEn:
+        "Spreadsheet, dashboard tool and first sales dashboard; business questions, KPIs and metric definitions; CSV, SQL and API sources; star-schema facts, dimensions and grain; Power Query and ETL cleaning; DAX measures and filter context; and dashboard design with visual UX.",
+      lessonSlugs: businessIntelligenceUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "تحليلات وحوكمة (Analytics & Governance): SQL ومستودع وجودة وأمن وأداء وقمع وهامش",
+      titleEn:
+        "Analytics & Governance: SQL, Warehouse, Quality, Security, Performance, Funnel & Margin",
+      descriptionAr:
+        "SQL تحليلي CTE ونوافذ وتسوية، مستودع وطبقات ميدالية وتحميل تزايدي، جودة ونسب وتوثيق، أمن صفوف وحوكمة، أداء وتجميعات وتحديث تزايدي، تحليلات قمع وأفواج واحتفاظ، ومالية وعمليات هامش ومخزون وسلسلة إمداد.",
+      descriptionEn:
+        "Analytical SQL with CTEs, windows and reconciliation; warehouse medallion layers and incremental loading; quality, lineage and documentation; row-level security and governance; performance, aggregations and incremental refresh; funnel, cohort and retention analytics; and finance and operations margin, inventory and supply chain.",
+      lessonSlugs: businessIntelligenceUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "قرار وختامي (Decision & Capstone): تنبؤ وتنبيهات وخدمة ذاتية وقصة وأدوات ولوحة معتمدة",
+      titleEn:
+        "Decision & Capstone: Forecast, Alerts, Self-Service, Storytelling, Tools & Certified Dashboard",
+      descriptionAr:
+        "تنبؤ وسيناريوهات ماذا لو وحساسية، تنبيهات وتقارير مجدولة واعتماد، خدمة ذاتية وطبقة دلالية ومقاييس موحدة، قصة بيانات وعرض تنفيذي، مقارنة Power BI وTableau وLooker وهجرة، حوكمة وكلفة وتبني وقيمة، ومشروع لوحة تنفيذية معتمدة بسلم 100 نقطة وشهادة.",
+      descriptionEn:
+        "Forecasting, what-if scenarios and sensitivity; alerts, scheduled reports and certification; self-service semantic layer with unified metrics; data storytelling and executive presentation; Power BI, Tableau and Looker comparison and migration; governance, cost, adoption and value; and a certified executive-dashboard capstone with a 100-point rubric and certificate.",
+      lessonSlugs: businessIntelligenceUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  "data-engineering": [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "الأساسيات والاستقبال (Foundations & Ingestion): أول خط وصيغ وSQL وETL وAPI وCDC ونمذجة نجمي",
+      titleEn:
+        "Foundations & Ingestion: First Pipeline, Formats, SQL, ETL, APIs, CDC & Star Modeling",
+      descriptionAr:
+        "دور مهندس البيانات وأول خط DuckDB آمن الإعادة، صيغ CSV وJSON وParquet وAvro ومخططات، SQL تحويلات CTE ونوافذ وإزالة تكرار ودمج، ETL بـPython بمعالجة أخطاء وسجلات وأسرار بيئة، استقبال API وملفات ومنطقة هبوط وترقيم صفحات، قواعد بيانات وCDC وعلامات مائية ونوافذ أمان، ونمذجة مستودع نجمي بحبيبية ومفاتيح بديلة وSCD. محاكاة تفاعلية في الدرس الأول وبوابة وحدة 60%.",
+      descriptionEn:
+        "The data engineer role and a first idempotent DuckDB pipeline; CSV, JSON, Parquet, Avro formats and schemas; SQL transforms with CTEs, windows, deduplication, and merge; Python ETL with error handling, logging, and environment secrets; API and file ingestion with landing zone and pagination; databases, CDC, watermarks, and safety windows; and star-schema warehouse modeling with grain, surrogate keys, and SCD. Interactive simulation in the first lesson and a 60% unit gate.",
+      lessonSlugs: dataEngineeringUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "التحويل والحجم (Transformation & Scale): dbt وSpark وKafka وتدفق وبحيرة وجودة وAirflow",
+      titleEn:
+        "Transformation & Scale: dbt, Spark, Kafka, Streaming, Lakehouse, Quality & Airflow",
+      descriptionAr:
+        "ELT وdbt نماذج مختبرة وسلالة وتزايدي، Spark دفعي وتقسيم وخلط وانحراف، Kafka موضوعات وأقسام وإزاحات وتسليم مرة على الأقل، معالجة تدفق بنوافذ زمن حدث وعلامات ومتأخر، بحيرة Delta وIceberg بمعاملات وسفر زمني وضغط، جودة وعقود وحجر وحداثة، وتنسيق Airflow DAG وتاريخ منطقي وملء خلفي. بوابة وحدة 60%.",
+      descriptionEn:
+        "ELT and dbt tested models, lineage, and incremental loads; batch Spark with partitioning, shuffle, and skew; Kafka topics, partitions, offsets, and at-least-once delivery; stream processing with event-time windows, watermarks, and late data; Delta and Iceberg lakehouse with transactions, time travel, and compaction; quality, contracts, quarantine, and freshness; and Airflow DAG orchestration with logical dates and backfill. A 60% unit gate.",
+      lessonSlugs: dataEngineeringUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "الإنتاج والختامي (Production & Capstone): اختبار ومراقبة وأمن وأداء وسحابة وتصميم ومنصة",
+      titleEn:
+        "Production & Capstone: Testing, Observability, Security, Performance, Cloud, Design & Platform",
+      descriptionAr:
+        "اختبار خطوط ونشر مستمر وبيئات وظل، مراقبة وسلالة OpenLineage وSLA وانحراف، أمن وخصوصية وحوكمة وإخفاء وحق حذف، أداء وكلفة بتقسيم وتقليم ومسح محسوب، منصات بيانات سحابية مُدارة، تصميم معمارية بمتطلبات ومقايضات وADR، ومشروع ختامي منصة بيانات متجر كاملة بروبرك 100 نقطة وشهادة. بوابة وحدة 60%.",
+      descriptionEn:
+        "Pipeline testing, CI/CD, environments, and shadow runs; observability, OpenLineage lineage, SLAs, and drift; security, privacy, governance, masking, and deletion rights; performance and cost via partitioning, pruning, and measured scanning; managed cloud data platforms; architecture design with requirements, trade-offs, and ADRs; and a complete store data platform capstone with a 100-point rubric and certificate. A 60% unit gate.",
+      lessonSlugs: dataEngineeringUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  "google-cloud": [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "الأساسيات (Foundations): مشروع وميزانية وIAM وحوسبة وتخزين وشبكة وقواعد وCloud Run",
+      titleEn:
+        "Foundations: Project, Budget, IAM, Compute, Storage, Network, Databases & Cloud Run",
+      descriptionAr:
+        "أول مشروع وميزانية تنبيه قبل مورد مدفوع وgcloud وCloud Shell، تسلسل هرمي وIAM وحسابات خدمة بأقل امتياز، Compute Engine بمناطق ووسوم جدار وحذف واعٍ بالكلفة، Cloud Storage دلاء وطبقات ودورة حياة وروابط موقعة، VPC وفرعيات وجدار وNAT ووصول خاص، قواعد Cloud SQL وFirestore وBigtable بوصول خاص ونسخ مجربة، ونشر Cloud Run بمراجعات وحركة تدريجية وتراجع. محاكاة تفاعلية في الدرس الأول وبوابة وحدة 60%.",
+      descriptionEn:
+        "First project with a budget alert before paid resources, gcloud, and Cloud Shell; hierarchy, IAM, and least-privilege service accounts; Compute Engine with zones, firewall tags, and cost-aware deletion; Cloud Storage buckets, classes, lifecycle, and signed URLs; VPC, subnets, firewall, NAT, and private access; Cloud SQL, Firestore, and Bigtable databases with private access and tested backups; and Cloud Run deployment with revisions, gradual traffic, and rollback. Interactive simulation in the first lesson and a 60% unit gate.",
+      lessonSlugs: googleCloudUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "خدمات المنصة (Platform Services): GKE ودوال وPub/Sub وBigQuery وخطوط وحافة وTerraform",
+      titleEn:
+        "Platform Services: GKE, Functions, Pub/Sub, BigQuery, Pipelines, Edge & Terraform",
+      descriptionAr:
+        "GKE Autopilot ونشر وخدمة وفحوص وتوسع، دوال أحداث آمنة إعادة بمشغلات، Pub/Sub موضوعات واشتراكات وإقرار ورسائل ميتة، BigQuery مقسم مجمع وتجربة جافة وكلفة مسح، Dataflow وBeam وDataproc وComposer خطوط مدارة، حافة موازنة وCDN وDNS وشهادات وArmor، وبنية Terraform ككود بحالة بعيدة وخطة مراجعة وانحراف. بوابة وحدة 60%.",
+      descriptionEn:
+        "GKE Autopilot with deployments, services, probes, and scaling; idempotent event functions with triggers; Pub/Sub topics, subscriptions, acknowledgement, and dead letters; partitioned and clustered BigQuery with dry runs and scan cost; Dataflow, Beam, Dataproc, and Composer managed pipelines; load-balancing, CDN, DNS, certificates, and Armor edge; and Terraform infrastructure as code with remote state, reviewed plans, and drift. A 60% unit gate.",
+      lessonSlugs: googleCloudUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "التشغيل والختامي (Operations & Capstone): مراقبة وأمن ونشر وموثوقية وكلفة وتصميم ومنصة",
+      titleEn:
+        "Operations & Capstone: Observability, Security, Delivery, Reliability, Cost, Design & Platform",
+      descriptionAr:
+        "مراقبة سجلات ومقاييس وتتبع وتنبيهات وSLO وميزانية خطأ، أمن KMS وSecret Manager وسياسات منظمة وVPC-SC وتدقيق، نشر Cloud Build وArtifact Registry ببوابات وتراجع، موثوقية واسترداد RTO وRPO ونسخ مجربة وتجربة سقوط، كلفة FinOps بوسوم وخمول وحقوق حجم والتزامات، تصميم معمارية وترحيل مرحلي وADR، ومشروع ختامي منصة متجر سحابية كاملة بروبرك 100 نقطة وشهادة. بوابة وحدة 60%.",
+      descriptionEn:
+        "Observability with logs, metrics, tracing, alerts, SLOs, and error budgets; KMS and Secret Manager security with organization policies, VPC-SC, and audit; Cloud Build and Artifact Registry delivery with gates and rollback; reliability and RTO/RPO recovery with tested backups and failure drills; FinOps cost with labels, idle, rightsizing, and commitments; architecture design with phased migration and ADRs; and a complete cloud store platform capstone with a 100-point rubric and certificate. A 60% unit gate.",
+      lessonSlugs: googleCloudUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  "site-reliability-engineering": [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "أساسيات الموثوقية والأهداف (Reliability Foundations & SLOs): Toil وتوافر وميزانية خطأ ومراقبة وملاحظة وتنبيه",
+      titleEn:
+        "Reliability Foundations & SLOs: Toil, Availability, Error Budget, Monitoring, Observability & Alerting",
+      descriptionAr:
+        "موثوقية من منظور مستخدم وعمل يدوي متكرر، رياضيات توافر ومئويات، SLI/SLO/SLA وميزانية خطأ وسياستها، إشارات ذهبية وRED/USE بـPrometheus، مقاييس وسجلات وتتبعات OpenTelemetry، تنبيه معدل احتراق ومناوبة وكتيبات، ولوحات ومشروع SLO متجر كامل.",
+      descriptionEn:
+        "User-perspective reliability and toil, availability and percentile math, SLI/SLO/SLA and error-budget policy, golden signals and RED/USE with Prometheus, OpenTelemetry metrics/logs/traces, burn-rate alerting, on-call and runbooks, dashboards and a complete store SLO project.",
+      lessonSlugs: sreUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "تشغيل إنتاج وحوادث (Production Operations & Incidents): إدارة واستكشاف ومراجعة وسعة وأداء وأنماط وإطلاق",
+      titleEn:
+        "Production Operations & Incidents: Management, Troubleshooting, Review, Capacity, Performance, Patterns & Release",
+      descriptionAr:
+        "إدارة حوادث خطورة وأدوار وقائد، منهجية استكشاف فرضيات وتخفيف، مراجعة بلا لوم وإجراءات بمالك، تخطيط سعة واختبار حمل، عنق زجاجة وكاش وطوابير وفشل متسلسل، مهلات وإعادة وقاطع دائرة وضغط عكسي، وإطلاق Canary وأعلام ميزات ورجوع آمن.",
+      descriptionEn:
+        "Incident severity, roles, and commander; hypothesis troubleshooting and mitigation; blameless review with owned actions; capacity planning and load testing; bottlenecks, cache, queues, cascading failure; timeouts, retries, circuit breaker, backpressure; canary release, feature flags, safe rollback.",
+      lessonSlugs: sreUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "مرونة وتوسع وختامي (Resilience, Scale & Capstone): أتمتة وفوضى واستعادة وأمن وكلفة وتنظيم وجاهزية",
+      titleEn:
+        "Resilience, Scale & Capstone: Automation, Chaos, Recovery, Security, Cost, Organization & Readiness",
+      descriptionAr:
+        "أتمتة وبنية ككود وإزالة Toil بحدود، هندسة فوضى وأيام محاكاة آمنة، استعادة كوارث RTO/RPO متعددة مناطق، أمن أقل امتياز وأسرار وتدقيق، كلفة موثوقية FinOps ومقايضات، تنظيم SRE ومراجعة جاهزية PRR، ومشروع ختامي جاهزية إنتاج موسم ذروة بمحاكاة حادثة وروبرك 100 نقطة وشهادة.",
+      descriptionEn:
+        "Automation, infrastructure as code, bounded toil elimination; safe chaos engineering and game days; multi-region disaster recovery RTO/RPO; least-privilege, secrets, and audit security; reliability-cost FinOps trade-offs; SRE organization and production readiness review; and a peak-season production-readiness capstone with incident simulation, 100-point rubric, and certificate.",
+      lessonSlugs: sreUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  "object-oriented-programming": [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "أساسيات كائنية (OOP Foundations): كائنات وخصائص ومنشئات وتغليف وتجريد ووراثة وتعدد أشكال",
+      titleEn:
+        "OOP Foundations: Objects, Attributes, Constructors, Encapsulation, Abstraction, Inheritance & Polymorphism",
+      descriptionAr:
+        "كائنات وفئات ونسخ من الصفر بـPython، خصائص وتوابع وself وحالة، منشئات __init__ وثوابت كائن، تغليف وproperty واتفاق خصوصية، تجريد وواجهات ABC وProtocol، وراثة وsuper وتجاوز، وتعدد أشكال وكتابة بطة على نظام مكتبة.",
+      descriptionEn:
+        "Objects, classes, and instances from zero in Python; attributes, methods, self, and state; __init__ constructors and invariants; encapsulation, property, and privacy conventions; abstraction with ABC and Protocol interfaces; inheritance, super, and overriding; polymorphism and duck typing on a library system.",
+      lessonSlugs: oopUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "تصميم متقدم (Advanced Design): تركيب وSOLID وقيم مجمدة وتوابع خاصة واستثناءات وأنواع عامة",
+      titleEn:
+        "Advanced Design: Composition, SOLID, Frozen Values, Dunder Methods, Exceptions & Generics",
+      descriptionAr:
+        "تركيب فوق وراثة وتفويض وحقن اعتماديات، مسؤولية واحدة ومفتوح للإضافة، ليسكوف وفصل واجهات وعكس اعتماد، فئات بيانات وكائنات قيمة مجمدة، تمثيل ومساواة وتجزئة وحاويات، استثناءات مجال ومديرو سياق وانتقالات حالة، وأنواع عامة Generics وبروتوكولات.",
+      descriptionEn:
+        "Composition over inheritance, delegation, and dependency injection; single responsibility and open/closed; Liskov, interface segregation, and dependency inversion; dataclasses and frozen value objects; repr, equality, hashing, and containers; domain exceptions, context managers, and state transitions; generics and protocols.",
+      lessonSlugs: oopUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "أنماط ونمذجة وختامي (Patterns, Modeling & Capstone): تصميم ومجال واختبار وإعادة هيكلة ومكتبة",
+      titleEn:
+        "Patterns, Modeling & Capstone: Design Patterns, Domain, Testing, Refactoring & Library",
+      descriptionAr:
+        "أنماط إنشائية مصنع وبنّاء، هيكلية محول ومزخرف وواجهة، سلوكية استراتيجية ومراقب وحالة، نمذجة مجال كيانات ومجمعات ومستودعات، اختبار وهميات ومحاكاة وعقود، إعادة هيكلة كود قديم وأنماط مضادة، ومشروع ختامي نظام مكتبة إعارة وحجز وغرامات بروبرك 100 نقطة وشهادة.",
+      descriptionEn:
+        "Creational factory and builder patterns; structural adapter, decorator, and facade; behavioral strategy, observer, and state; domain modeling with entities, aggregates, and repositories; testing with fakes, mocks, and contracts; legacy refactoring and anti-patterns; and a library lending, reservation, and fines capstone with 100-point rubric and certificate.",
+      lessonSlugs: oopUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  "design-patterns": [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "الأساس والإنشاء (Foundations & Creational): اقتران وSOLID ومفرد ومصانع وباني ونموذج أولي",
+      titleEn:
+        "Foundations & Creational: Coupling, SOLID, Singleton, Factories, Builder & Prototype",
+      descriptionAr:
+        "اقتران وتماسك وتركيب مقابل وراثة ومبادئ SOLID الخمسة، ثم أنماط إنشاء: مفرد ببديل حقن، مصنع بسجل أنواع، مصنع مجرد بعائلات متناسقة، باني بخطوات متسلسلة وتحقق، ونموذج أولي بنسخ سطحي وعميق وسجل نماذج. بوابة وحدة 60%.",
+      descriptionEn:
+        "Coupling, cohesion, composition over inheritance, and the five SOLID principles, then creational patterns: Singleton with injection alternative, Factory with type registry, Abstract Factory with consistent families, Builder with chained steps and validation, and Prototype with shallow/deep copy and a registry. 60% unit gate.",
+      lessonSlugs: patternsUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "البنية (Structural): محوّل وجسر ومركّب ومزخرف وواجهة مبسطة ووزن خفيف ووكيل",
+      titleEn:
+        "Structural: Adapter, Bridge, Composite, Decorator, Facade, Flyweight & Proxy",
+      descriptionAr:
+        "أنماط بنية تركّب كائنات بمرونة: محوّل يترجم واجهات، جسر يفصل بُعدين، مركّب يوحد مفردًا ومجموعة، مزخرف يكدس سلوكًا، واجهة مبسطة تخفي نظامًا فرعيًا، وزن خفيف يشارك حالة، ووكيل يتحكم في وصول. بوابة وحدة 60%.",
+      descriptionEn:
+        "Structural patterns composing objects flexibly: Adapter translating interfaces, Bridge separating two dimensions, Composite unifying single and group, Decorator stacking behavior, Facade hiding a subsystem, Flyweight sharing state, and Proxy controlling access. 60% unit gate.",
+      lessonSlugs: patternsUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "السلوك والختامي (Behavioral & Capstone): استراتيجية ومراقب وحالة وأمر ومشروع دفع",
+      titleEn:
+        "Behavioral & Capstone: Strategy, Observer, State, Command & Checkout Project",
+      descriptionAr:
+        "أنماط سلوك تنظم تواصل كائنات وتغيرها: استراتيجية وقالب ومراقب ووسيط وحالة وأمر وتذكار ومكرر وسلسلة مسؤولية وزائر ومفسر، ومشروع ختامي نظام دفع يجمع ستة أنماط بروبرك 100 نقطة. بوابة وحدة 60% وشهادة.",
+      descriptionEn:
+        "Behavioral patterns organizing object communication and change: Strategy, Template Method, Observer, Mediator, State, Command, Memento, Iterator, Chain of Responsibility, Visitor, and Interpreter, plus a checkout capstone combining six patterns with a 100-point rubric. 60% unit gate and certificate.",
+      lessonSlugs: patternsUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  "software-architecture": [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "الأساس والبنية الداخلية (Foundations & Internal Structure): سمات ومقايضات وطبقات ووحدات وسياقات",
+      titleEn:
+        "Foundations & Internal Structure: Attributes, Trade-offs, Layers, Modules & Contexts",
+      descriptionAr:
+        "سمات جودة مرقمة وسيناريوهات ومتطلبات معمارية مهمة وقيود ومقايضات مرجحة وقانون كونواي، ثم بنية داخلية: طبقية وأحادي معياري وسداسية ونظيفة وMVC وعميل وخادم وDDD بسياقات محددة وتجميعات. بوابة وحدة 60%.",
+      descriptionEn:
+        "Numbered quality attributes and scenarios, architecturally significant requirements, constraints, weighted trade-offs, and Conway's law, then internal structure: layered, modular monolith, hexagonal and clean, MVC and client-server, and DDD bounded contexts and aggregates. 60% unit gate.",
+      lessonSlugs: archUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "الأنظمة الموزعة (Distributed Systems): خدمات وأحداث ورسائل وAPI وبيانات وتوسع",
+      titleEn:
+        "Distributed Systems: Services, Events, Messaging, APIs, Data & Scaling",
+      descriptionAr:
+        "خدمات مصغرة بحدود قدرة عمل واتساق لاحق وعدم تكرار، معمارية أحداث ورسائل وطوابير ونشر واشتراك، تصميم API بعقود قابلة تطور، معمارية بيانات وCQRS ومصدر أحداث، تخزين مؤقت بمئويات زمن، وتوسع وموازنة حمل بلا حالة. بوابة وحدة 60%.",
+      descriptionEn:
+        "Microservices with business-capability boundaries, eventual consistency, and idempotency; event architecture, messaging, queues, and pub/sub; API design with evolvable contracts; data architecture with CQRS and event sourcing; caching with latency percentiles; and stateless scalability and load balancing. 60% unit gate.",
+      lessonSlugs: archUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "التشغيل والتطور والختامي (Operations, Evolution & Capstone): موثوقية وأمن ومراقبة ونشر وتوثيق",
+      titleEn:
+        "Operations, Evolution & Capstone: Reliability, Security, Observability, Deployment & Documentation",
+      descriptionAr:
+        "موثوقية بمهلات وإعادة وقاطع دائرة وتدهور رشيق، أمن بحدود ثقة وأقل امتياز ودفاع بطبقات، مراقبة بسجلات وقياسات وتتبع، نشر وسحابة وCI/CD وإطلاق تدريجي، وثائق ADR وC4 ومراجعة سيناريوهات وخنق تدريجي، ومشروع ختامي منصة تجارة موثقة القرارات بروبرك 100 نقطة. بوابة وحدة 60% وشهادة.",
+      descriptionEn:
+        "Reliability with timeouts, retries, circuit breakers, and graceful degradation; security with trust boundaries, least privilege, and defense in depth; observability with logs, metrics, and traces; deployment, cloud, CI/CD, and gradual release; ADR and C4 documentation, scenario review, and gradual strangling; plus a decision-documented commerce platform capstone with a 100-point rubric. 60% unit gate and certificate.",
+      lessonSlugs: archUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  "system-design": [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "الأساسيات والتوسع (Foundations & Scaling): نظام ومتطلبات وتقدير وطلب وقواعد وذاكرة وطوابير",
+      titleEn:
+        "Foundations & Scaling: Systems, Requirements, Estimation, Requests, Databases, Cache & Queues",
+      descriptionAr:
+        "ما النظام والمقايضات من متجر صغير، متطلبات وظيفية وغير وظيفية وتقدير طلبات وذروة وتخزين وتوافر، رحلة طلب عبر DNS وHTTP وواجهات API بلا حالة، توسع عمودي وأفقي وموازنة حمل وفحص صحة ونقاط فشل وحيدة، قواعد SQL وNoSQL ومعاملات وفهارس واختيار تخزين، تخزين مؤقت وCDN ومدة صلاحية وإبطال ونسبة إصابة، وطوابير رسائل ومعالجة غير متزامنة وإعادة محاولة وخطاب موتى وثبات عند التكرار.",
+      descriptionEn:
+        "What a system is and trade-offs from a small shop; functional and non-functional requirements with request, peak, storage, and availability estimation; the request journey through DNS, HTTP, and stateless APIs; vertical and horizontal scaling, load balancing, health checks, and single points of failure; SQL and NoSQL databases, transactions, indexes, and storage choice; caching, CDN, TTL, invalidation, and hit ratio; and message queues, asynchronous processing, retries, dead letters, and idempotency.",
+      lessonSlugs: systemDesignUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "قلب الأنظمة الموزعة (Distributed Core): تكرار واتساق وتجزئة وخدمات وبحث ووسائط وموثوقية",
+      titleEn:
+        "Distributed Core: Replication, Consistency, Sharding, Services, Search, Media & Reliability",
+      descriptionAr:
+        "تكرار قائد وتابعين واتساق قوي ونهائي وتأخر نسخ ونظرية CAP ونصاب، تجزئة ومفتاح تجزئة ونقاط ساخنة وتجزئة متسقة وعقد افتراضية، تحديد معدل بدلو رموز وإعادة محاولة بعشوائية وقاطع دائرة ومفاتيح ثبات، متراص وخدمات مصغرة وبوابة API واكتشاف خدمات ومتراص موزع، بحث بفهرس معكوس وترتيب وخلاصات هجينة وخطوط بيانات، تخزين كائنات ورفع مباشر بروابط موقعة ومعالجة وسائط وبث متكيف، وموثوقية وتكرار وتجاوز فشل ومراقبة بسجلات ومقاييس وتتبع وSLO وميزانية خطأ.",
+      descriptionEn:
+        "Leader-follower replication, strong and eventual consistency, replica lag, CAP theorem, and quorums; sharding, shard keys, hot spots, consistent hashing, and virtual nodes; token-bucket rate limiting, jittered retries, circuit breakers, and idempotency keys; monolith, microservices, API gateway, service discovery, and the distributed monolith; inverted-index search, ranking, hybrid feeds, and data pipelines; object storage, direct signed upload, media processing, and adaptive streaming; and reliability, redundancy, failover, observability with logs, metrics, and tracing, SLOs, and error budgets.",
+      lessonSlugs: systemDesignUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "تصميم أنظمة كاملة والختامي (Complete System Design & Capstone): روابط ومحادثة وخلاصة ومتجر وفيديو ومنصة تعليم",
+      titleEn:
+        "Complete System Design & Capstone: Links, Chat, Feed, Store, Video & Learning Platform",
+      descriptionAr:
+        "منهجية تصميم كاملة على مختصر روابط بتقدير ومفاتيح أساس 62 وتوجيه 301 و302، محادثة فورية باتصال دائم وترتيب متسلسل وتسليم موثوق وحضور، خلاصة اجتماعية هجينة وعلاقات متابعة وترتيب صلة ودفاع سبام، متجر ودفع بحجز مخزون ذري وبوابة دفع ومفتاح ثبات وسجل قيود، بث فيديو ومشاركة ملفات برفع مجزأ ومعالجة متوازية وقطع متكيفة وصلاحيات، أمن طبقات وتكلفة لكل ألف مستخدم ومقايضات مبررة ومنهجية مقابلة، ومشروع ختامي تصميم منصة تعليم عربية كاملة بملف تصميم ورسم معمارية وسلّم تقييم 100 نقطة ودفاع وشهادة.",
+      descriptionEn:
+        "Complete design method on a URL shortener with estimation, base-62 keys, and 301/302 redirects; instant chat with persistent connections, sequence ordering, reliable delivery, and presence; hybrid social feed with follow graph, relevance ranking, and spam defense; e-commerce and payments with atomic stock reservation, payment gateway, idempotency keys, and ledger; video streaming and file sharing with chunked upload, parallel processing, adaptive chunks, and permissions; layered security, cost per thousand users, justified trade-offs, and interview method; and a capstone designing a complete Arabic learning platform with design document, architecture diagram, 100-point rubric, defense, and certificate.",
+      lessonSlugs: systemDesignUnit3Lessons.map((l) => l.slug),
     },
   ],
 };

@@ -82,6 +82,19 @@ export default async function DashboardPage() {
     "compilers",
     "software-engineering",
     "ui-ux-design",
+    "computer-architecture",
+    "logic",
+    "probability-statistics",
+    "calculus",
+    "data-science",
+    "business-intelligence",
+    "data-engineering",
+    "google-cloud",
+    "site-reliability-engineering",
+    "object-oriented-programming",
+    "design-patterns",
+    "software-architecture",
+    "system-design",
   ] as const;
   const courses: DashboardCourseSummary[] = coreSlugs.map((slug) => {
     const modules = getCourseModules(slug);

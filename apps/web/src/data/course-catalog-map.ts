@@ -310,9 +310,12 @@ export const courseCatalogMap: CourseDomain[] = [
       {
         slug: "computer-architecture",
         code: "ARCH",
-        titleAr: "معمارية الحاسوب",
-        titleEn: "Computer architecture",
-        status: "planned",
+        titleAr:
+          "معمارية الحاسوب (Computer Architecture): من البت إلى المعالج والذاكرة والمسرّعات",
+        titleEn:
+          "Computer architecture: from bits to processor, memory, and accelerators",
+        status: "available",
+        href: "/courses/computer-architecture",
       },
       {
         slug: "compilers",
@@ -348,9 +351,12 @@ export const courseCatalogMap: CourseDomain[] = [
       {
         slug: "logic",
         code: "LOG",
-        titleAr: "المنطق الرياضي",
-        titleEn: "Mathematical logic",
-        status: "planned",
+        titleAr:
+          "المنطق الرياضي (Mathematical Logic): من القضايا والبراهين إلى النماذج والتحقق",
+        titleEn:
+          "Mathematical logic: from propositions and proofs to models and verification",
+        status: "available",
+        href: "/courses/logic",
       },
       {
         slug: "linear-algebra",
@@ -365,16 +371,22 @@ export const courseCatalogMap: CourseDomain[] = [
       {
         slug: "probability-statistics",
         code: "STAT",
-        titleAr: "الاحتمالات والإحصاء",
-        titleEn: "Probability and statistics",
-        status: "planned",
+        titleAr:
+          "الاحتمالات والإحصاء (Probability and Statistics): من أول نرد إلى دراسة استدلالية كاملة",
+        titleEn:
+          "Probability and Statistics: From Your First Die Roll to a Complete Inferential Study",
+        status: "available",
+        href: "/courses/probability-statistics",
       },
       {
         slug: "calculus",
         code: "CALC",
-        titleAr: "التفاضل والتكامل",
-        titleEn: "Calculus",
-        status: "planned",
+        titleAr:
+          "التفاضل والتكامل (Calculus): من أول معدل تغير إلى نمذجة رياضية كاملة",
+        titleEn:
+          "Calculus: From Your First Rate of Change to Complete Mathematical Modeling",
+        status: "available",
+        href: "/courses/calculus",
       },
     ],
   },
@@ -600,23 +612,32 @@ export const courseCatalogMap: CourseDomain[] = [
       {
         slug: "data-science",
         code: "DSci",
-        titleAr: "علوم البيانات",
-        titleEn: "Data science",
-        status: "planned",
+        titleAr:
+          "علوم البيانات (Data Science): من الصفر بلا خلفية إلى نموذج متحقق ومشروع محفظة",
+        titleEn:
+          "Data science: from zero with no background to a validated model and portfolio project",
+        status: "available",
+        href: "/courses/data-science",
       },
       {
         slug: "business-intelligence",
         code: "BI",
-        titleAr: "ذكاء الأعمال",
-        titleEn: "Business intelligence",
-        status: "planned",
+        titleAr:
+          "ذكاء الأعمال (Business Intelligence): من الصفر بلا خلفية إلى لوحة تنفيذية معتمدة",
+        titleEn:
+          "Business intelligence: from zero with no background to a certified executive dashboard",
+        status: "available",
+        href: "/courses/business-intelligence",
       },
       {
         slug: "data-engineering",
         code: "DE",
-        titleAr: "هندسة البيانات",
-        titleEn: "Data engineering",
-        status: "planned",
+        titleAr:
+          "هندسة البيانات (Data Engineering): من أول خط بيانات (Pipeline) إلى منصة متجر إنتاجية موثوقة",
+        titleEn:
+          "Data engineering: from your first pipeline to a reliable production store platform",
+        status: "available",
+        href: "/courses/data-engineering",
       },
     ],
   },
@@ -727,9 +748,12 @@ export const courseCatalogMap: CourseDomain[] = [
       {
         slug: "google-cloud",
         code: "GCP",
-        titleAr: "أساسيات Google Cloud",
-        titleEn: "Google Cloud fundamentals",
-        status: "planned",
+        titleAr:
+          "أساسيات Google Cloud (Google Cloud Fundamentals): من أول مشروع وميزانية إلى منصة متجر آمنة موثوقة",
+        titleEn:
+          "Google Cloud fundamentals: from your first project and budget to a secure, reliable store platform",
+        status: "available",
+        href: "/courses/google-cloud",
       },
     ],
   },
@@ -784,7 +808,8 @@ export const courseCatalogMap: CourseDomain[] = [
         code: "SRE",
         titleAr: "هندسة موثوقية المواقع",
         titleEn: "Site reliability engineering",
-        status: "planned",
+        status: "available",
+        href: "/courses/site-reliability-engineering",
       },
     ],
   },
@@ -810,28 +835,32 @@ export const courseCatalogMap: CourseDomain[] = [
         code: "OOP",
         titleAr: "البرمجة كائنية التوجه",
         titleEn: "Object-oriented programming",
-        status: "planned",
+        status: "available",
+        href: "/courses/object-oriented-programming",
       },
       {
         slug: "design-patterns",
         code: "Patterns",
         titleAr: "أنماط التصميم",
         titleEn: "Design patterns",
-        status: "planned",
+        status: "available",
+        href: "/courses/design-patterns",
       },
       {
         slug: "software-architecture",
         code: "Arch",
         titleAr: "معمارية البرمجيات",
         titleEn: "Software architecture",
-        status: "planned",
+        status: "available",
+        href: "/courses/software-architecture",
       },
       {
         slug: "system-design",
         code: "SysDesign",
         titleAr: "تصميم الأنظمة",
         titleEn: "System design",
-        status: "planned",
+        status: "available",
+        href: "/courses/system-design",
       },
       {
         slug: "agile",
