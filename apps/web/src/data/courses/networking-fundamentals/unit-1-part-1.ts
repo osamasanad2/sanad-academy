@@ -8,18 +8,18 @@ export const networkingUnit1Part1Lessons: CourseLesson[] = [
     titleEn:
       "The networking mental model: one packet's journey from your device to a server on another continent",
     summaryAr:
-      "مدخل كورس أساسيات الشبكات في المسار الموجّه وموضعه صريح: أول كورسات مجال الأمن السيبراني والشبكات بعد PHP وLaravel، وبوابة كل ما بعده من Linux والأمن والسحابة. الشبكة ليست «إنترنت سحريًا» بل سلسلة قرارات بسيطة تتكرر مليارات المرات: تطبيق يسلّم بيانات، نظام تشغيل يغلّفها في حزم (Packets)، مبدّل (Switch) يوجّهها داخل المبنى بعناوين MAC، موجّه (Router) يختار الطريق بين الشبكات بعناوين IP، وخوادم أسماء (DNS) تترجم الاسم الذي كتبته إلى عنوان. نبني هنا الخريطة كاملة: مكونات الشبكة، أنواعها LAN/WAN، الفرق بين عرض النطاق (Bandwidth) وزمن التأخير (Latency)، ولماذا تُقسَّم البيانات حزمًا أصلًا.",
+      "مدخل كورس أساسيات الشبكات: أول كورسات مجال الأمن السيبراني والشبكات، وبوابة تعليمية إلى Linux والأمن والسحابة. الشبكة ليست «إنترنت سحريًا» بل سلسلة قرارات بسيطة تتكرر مليارات المرات: تطبيق يسلّم بيانات، نظام تشغيل يغلّفها في حزم (Packets)، مبدّل (Switch) يوجّهها داخل المبنى بعناوين MAC، موجّه (Router) يختار الطريق بين الشبكات بعناوين IP، وخوادم أسماء (DNS) تترجم الاسم الذي كتبته إلى عنوان. نبني هنا الخريطة كاملة: مكونات الشبكة، أنواعها LAN/WAN، الفرق بين عرض النطاق (Bandwidth) وزمن التأخير (Latency)، ولماذا تُقسَّم البيانات حزمًا أصلًا.",
     summaryEn:
-      "The entry to Networking Fundamentals in the guided path, with an explicit placement: first in the cybersecurity and networking domain after PHP and Laravel, and the gateway to everything after it—Linux, security, and cloud. A network is not magic internet but a chain of simple decisions repeated billions of times: an application hands over data, the OS wraps it in packets, a switch forwards it inside the building by MAC addresses, a router chooses the path between networks by IP addresses, and DNS translates the name you typed into an address. Here we build the whole map: network components, LAN/WAN types, bandwidth versus latency, and why data is packetized at all.",
+      "The entry to Networking Fundamentals: the first course in the cybersecurity and networking domain, and a learning gateway to Linux, security, and cloud. A network is not magic internet but a chain of simple decisions repeated billions of times: an application hands over data, the OS wraps it in packets, a switch forwards it inside the building by MAC addresses, a router chooses the path between networks by IP addresses, and DNS translates the name you typed into an address. Here we build the whole map: network components, LAN/WAN types, bandwidth versus latency, and why data is packetized at all.",
     duration: "70 دقيقة",
     source: "https://www.rfc-editor.org/rfc/rfc1122",
     prerequisitesAr: [
-      "موضع الكورس: مجال الأمن السيبراني والشبكات بعد PHP/Laravel؛ نفترض استخدامًا يوميًا للحاسوب والإنترنت ولا خبرة شبكات إطلاقًا.",
+      "أول كورسات مجال الأمن السيبراني والشبكات؛ نفترض استخدامًا يوميًا للحاسوب والإنترنت ولا خبرة شبكات إطلاقًا.",
       "راحة مع الطرفية (Terminal) لتشغيل أوامر تشخيص قصيرة من الدرس الأول.",
       "فضول تشخيصي: كل «الإنترنت لا يعمل» ستصبح عندك سؤالًا محددًا عن طبقة بعينها.",
     ],
     prerequisitesEn: [
-      "Course placement: the cybersecurity and networking domain after PHP/Laravel; we assume daily computer and internet use and zero networking experience.",
+      "The first course in the cybersecurity and networking domain; we assume daily computer and internet use and zero networking experience.",
       "Terminal comfort to run short diagnostic commands from lesson one.",
       "Diagnostic curiosity: every 'the internet is down' becomes a specific question about a specific layer.",
     ],

@@ -7,18 +7,18 @@ export const phpUnit1Part1Lessons: CourseLesson[] = [
     titleEn:
       "The modern PHP mental model: one request, a short-lived process, web first",
     summaryAr:
-      "مدخل كورس `PHP 8.3+` في المسار الموجّه وموضعه صريح: آخر لغات البرمجة في الكتالوج بعد `Rust`، ويكمل صورة الويب الخلفي بعد `Node.js` و`Django`. `PHP` ليست لغة صفحات مخلوطة كما في ذاكرة كثيرين؛ هي اليوم لغة مكتوبة الأنواع تدريجيًا، كائنية ناضجة، بنظام حزم `Composer` ومعايير `PSR` وأطر مثل `Laravel` و`Symfony` تشغّل نسبة ضخمة من ويب العالم. نموذجها الذهني الحاكم: كل طلب `HTTP` يبدأ بذاكرة نظيفة تقريبًا، ينفّذ، يرد، ويموت — نموذج «لا شيء مشترك» (`Shared-Nothing`) يبسّط التوسع الأفقي ويجعل تسرب الحالة بين الطلبات شبه مستحيل، مقابل إعادة تهيئة في كل طلب يعالجها `OPcache`. نبني هنا الخريطة: دورة حياة الطلب، أين تتفوق `PHP` وأين تدفع الثمن، ومقارنة صادقة مع `Node.js` و`Python`.",
+      "مدخل كورس `PHP 8.3+` في مجال لغات البرمجة، ويكمل صورة الويب الخلفي إلى جانب `Node.js` و`Django`. `PHP` ليست لغة صفحات مخلوطة كما في ذاكرة كثيرين؛ هي اليوم لغة مكتوبة الأنواع تدريجيًا، كائنية ناضجة، بنظام حزم `Composer` ومعايير `PSR` وأطر مثل `Laravel` و`Symfony` تشغّل نسبة ضخمة من ويب العالم. نموذجها الذهني الحاكم: كل طلب `HTTP` يبدأ بذاكرة نظيفة تقريبًا، ينفّذ، يرد، ويموت — نموذج «لا شيء مشترك» (`Shared-Nothing`) يبسّط التوسع الأفقي ويجعل تسرب الحالة بين الطلبات شبه مستحيل، مقابل إعادة تهيئة في كل طلب يعالجها `OPcache`. نبني هنا الخريطة: دورة حياة الطلب، أين تتفوق `PHP` وأين تدفع الثمن، ومقارنة صادقة مع `Node.js` و`Python`.",
     summaryEn:
-      "The entry to the PHP 8.3+ course in the guided path, placement explicit: the last programming language in the catalog after Rust, completing the backend-web picture after Node.js and Django. PHP is not the mixed-markup page language of many memories; today it is a gradually typed, mature object-oriented language with the Composer package system, PSR standards, and frameworks like Laravel and Symfony powering a huge share of the world's web. Its governing mental model: each HTTP request starts with nearly clean memory, executes, responds, and dies—a shared-nothing model that simplifies horizontal scaling and makes cross-request state leaks nearly impossible, at the cost of per-request setup that OPcache addresses. Here we build the map: the request lifecycle, where PHP wins and where it pays, and an honest comparison with Node.js and Python.",
+      "The entry to the PHP 8.3+ course in the programming-languages domain, completing the backend-web picture alongside Node.js and Django. PHP is not the mixed-markup page language of many memories; today it is a gradually typed, mature object-oriented language with the Composer package system, PSR standards, and frameworks like Laravel and Symfony powering a huge share of the world's web. Its governing mental model: each HTTP request starts with nearly clean memory, executes, responds, and dies—a shared-nothing model that simplifies horizontal scaling and makes cross-request state leaks nearly impossible, at the cost of per-request setup that OPcache addresses. Here we build the map: the request lifecycle, where PHP wins and where it pays, and an honest comparison with Node.js and Python.",
     duration: "70 دقيقة",
     source: "https://www.php.net/manual/en/",
     prerequisitesAr: [
-      "موضع الكورس في المسار الموجّه: مجال اللغات بعد `Rust`؛ نفترض أساسيات برمجة و`HTML` وفكرة طلب واستجابة `HTTP`، ولا خبرة `PHP` إطلاقًا.",
+      "مجال لغات البرمجة؛ نفترض أساسيات برمجة و`HTML` وفكرة طلب واستجابة `HTTP`، ولا خبرة `PHP` إطلاقًا.",
       "راحة مع الطرفية وتشغيل أوامر قصيرة؛ سنثبّت `PHP 8.3+` و`Composer` في الدرس التالي.",
       "تخلٍّ واعٍ عن صورة `PHP` القديمة: لا خلط `HTML` بالمنطق ولا دوال `mysql_*`؛ هذا كورس `PHP` حديثة صارمة الأنواع.",
     ],
     prerequisitesEn: [
-      "Guided-path placement: the languages domain after Rust; we assume programming basics, HTML, and the HTTP request/response idea, with zero PHP experience.",
+      "The programming-languages domain; we assume programming basics, HTML, and the HTTP request/response idea, with zero PHP experience.",
       "Terminal comfort running short commands; we install PHP 8.3+ and Composer next lesson.",
       "Consciously dropping the old PHP image: no HTML mixed with logic, no mysql_* functions; this is strict, modern PHP.",
     ],
