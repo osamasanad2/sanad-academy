@@ -181,6 +181,7 @@ function safeParseConfig(raw) {
     console.log("cleanup state:", state);
   }
 }`,
+          expectedOutput: `قيمة طاغية`,
           explanation: {
             ar: "المثال الأول يوضح كيف يطغى `return` داخل `finally` على الاستثناء ويُخفيه. المثال الثاني يطبق النمط الاحترافي: `finally` للتنظيف فقط، و`catch` يلف الخطأ مع `{ cause: err }` للحفاظ على السبب الأصلي.",
             en: "The first function demonstrates how returning inside `finally` swallows a thrown error. The second follows best practice: `finally` only cleans up, while `catch` rethrows a contextual error chained via `{ cause: err }`.",
@@ -233,6 +234,7 @@ try {
     throw err; // لا تبتلع أخطاء غير متوقّعة!
   }
 }`,
+          expectedOutput: `{ name: 'ValidationError', field: 'port', code: 'PORT_OUT_OF_RANGE' }`,
           explanation: {
             ar: "التحقق عبر `instanceof ValidationError` يسمح بمعالجة أخطاء الإدخال بدقة بينما يُعاد رمي أي خطأ برمجي غير متوقّع (`throw err`) بدل إخفائه.",
             en: "Checking `instanceof ValidationError` handles expected input errors explicitly while rethrowing unexpected bugs so they are never silently swallowed.",

@@ -328,6 +328,9 @@ child.kind = "child";                // creates an OWN property
 console.log(base.kind, child.kind);  // base child
 delete child.kind;
 console.log(child.kind);             // base again (chain visible)`,
+          expectedOutput: `hi Lina
+base child
+base`,
           explanation: {
             ar: "الكتابة ظلّلت `kind` ولم تغيّر `base`؛ وحذف الخاصية الذاتية أعاد كشف الموروثة.",
             en: "The write shadowed `kind` without touching `base`; deleting the own property re-exposed the inherited one.",
@@ -373,6 +376,10 @@ console.log(new Legacy(2).twice(), new Modern(2).twice());
 console.log(Object.keys(Modern.prototype));         // []  non-enumerable
 console.log(Object.keys(Legacy.prototype));         // ["twice"]
 try { Modern(1); } catch (e) { console.log(e.name); } // TypeError`,
+          expectedOutput: `4 4
+[]
+[ 'twice' ]
+TypeError`,
           explanation: {
             ar: "النتيجتان متطابقتان وظيفيًا، لكن توابع الصنف غير قابلة للعدّ والاستدعاء دون `new` مرفوض.",
             en: "Both behave the same functionally, yet class methods are non-enumerable and calling without `new` is rejected.",
@@ -411,6 +418,8 @@ class Circle extends Shape {
 const c = new Circle(2);
 console.log(String(c));
 console.log(Object.getPrototypeOf(Circle) === Shape, "id" in c, Object.keys(c));`,
+          expectedOutput: `Circle#1 area=12.57
+true true [ 'r' ]`,
           explanation: {
             ar: "`#id` غير ظاهر في `Object.keys`؛ والمحصّل `id` هو الواجهة العامة. تعدّد الأشكال (`polymorphism`) يظهر عبر `area()` المعاد تعريفها.",
             en: "`#id` is invisible to `Object.keys`; the `id` getter is the public interface. Polymorphism appears through the overridden `area()`.",
@@ -504,6 +513,7 @@ console.log(Object.getPrototypeOf(Circle) === Shape, "id" in c, Object.keys(c));
 const evil = JSON.parse('{"__proto__": {"isAdmin": true}}');
 safeMerge({}, evil);
 console.log({}.isAdmin); // undefined: not polluted`,
+          expectedOutput: `undefined`,
           explanation: {
             ar: "`JSON.parse` ينشئ `__proto__` كخاصية ذاتية عادية، لذلك تعتمد الحماية على تصفية المفاتيح أثناء الدمج.",
             en: "`JSON.parse` creates `__proto__` as an ordinary own key, so safety depends on filtering keys while merging.",
@@ -918,6 +928,10 @@ class ValidationError extends Error {
 }
 try { throw new ValidationError("bad qty", "quantity"); }
 catch (e) { console.log(e instanceof ValidationError, e instanceof Error, e.name, e.field); }`,
+          expectedOutput: `0 0 0 NaN NaN
+true false true
+0.30000000000000004 30
+true true ValidationError quantity`,
           explanation: {
             ar: "الأسطر الثلاثة الأولى تُظهر فخاخ التحويل؛ والرابع يُظهر أن الخطأ المخصّص يبقى `Error` أيضًا.",
             en: "The first lines show coercion traps; the last shows the custom error is still an `Error`.",
@@ -954,6 +968,9 @@ console.log(options?.taxBp ?? 1500, options?.taxBp || 1500); // 0 1500
 console.log(undefined?.taxBp ?? 1500);                       // 1500
 const price = 19.99;
 console.log(price * 100, Math.round(price * 100));          // drift vs exact`,
+          expectedOutput: `0 1500
+1500
+1998.9999999999998 1999`,
           explanation: {
             ar: "`??` تحترم الصفر بينما `||` تستبدله بالافتراضي وهذا خطأ في حساب الضريبة.",
             en: "`??` respects zero while `||` replaces it with the default, a bug in tax logic.",

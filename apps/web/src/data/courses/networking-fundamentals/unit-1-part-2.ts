@@ -907,7 +907,7 @@ export const networkingUnit1Part2Lessons: CourseLesson[] = [
       "إنتاج خطة عنونة كاملة: كتلة وشبكات وبوابات وثوابت وبرك وحجوزات بلا تداخل.",
       "اختيار أجهزة بأدوار طبقات صحيحة: مبدّلات وموجّه ونقاط وصول وجدار ناري.",
       "كتابة خطة تحقق باختبارات طبقات من الرابط إلى التطبيق.",
-      "تقديم وثيقة تصميم بروبرك 100 نقطة قابلة لتنفيذ مهندس آخر.",
+      "تقديم وثيقة تصميم بسلّم التقييم 100 نقطة قابلة لتنفيذ مهندس آخر.",
     ],
     objectivesEn: [
       "Turn real office needs into functionally separated networks with numerically justified sizes.",
@@ -1158,7 +1158,7 @@ export const networkingUnit1Part2Lessons: CourseLesson[] = [
           en: "Project exercise: execute the full design",
         },
         prompt: {
-          ar: "صمم شبكة المكتب في السيناريو وثيقة كاملة: جداول شبكات وثوابت وبرك وسياسات وخطة تحقق ومخطط، وقيّم نفسك بالروبرك من 100 مع تبرير كل بند.",
+          ar: "صمم شبكة المكتب في السيناريو وثيقة كاملة: جداول شبكات وثوابت وبرك وسياسات وخطة تحقق ومخطط، وقيّم نفسك بالسلّم التقييم من 100 مع تبرير كل بند.",
           en: "Design the scenario office network as a complete document: network, static, pool, policy, and verification tables plus diagram, and self-score with the 100-point rubric justifying each item.",
         },
         requirements: {
@@ -1222,7 +1222,7 @@ export const networkingUnit1Part2Lessons: CourseLesson[] = [
       "الفصل الوظيفي بلا سياسة جدار ناري وهم؛ السياسة هي الأمن.",
       "وثيقة بخمسة جداول ومخطط يستطيع مهندس غريب تنفيذها دون سؤالك.",
       "التحقق إيجابي وسلبي: المسموح يعمل والممنوع ممنوع فعلًا.",
-      "روبرك 100 نقطة: عنونة 25 وفصل 25 وثوابت 20 وأجهزة 15 وتحقق 15.",
+      "سلّم التقييم 100 نقطة: عنونة 25 وفصل 25 وثوابت 20 وأجهزة 15 وتحقق 15.",
     ],
     takeawaysEn: [
       "Design is written justified decisions before implementation: block, separation, sizes with growth numbers.",

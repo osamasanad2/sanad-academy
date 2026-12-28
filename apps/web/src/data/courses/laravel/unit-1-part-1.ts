@@ -77,16 +77,44 @@ export const laravelUnit1Part1Lessons: CourseLesson[] = [
             "Laravel development server started: http://127.0.0.1:8000\nroute:list shows GET / and framework routes",
         },
         table: {
-          title: { ar: "ق", en: "ر" },
-          headers: { ar: ["D"], en: ["e"] },
+          title: {
+            ar: "جدول قرار: أي بيئة تطوير تختار؟",
+            en: "Decision table: which development environment?",
+          },
+          headers: {
+            ar: ["الحالة", "الحكم"],
+            en: ["Situation", "Verdict"],
+          },
           rows: [
             {
-              cellsAr: ["ا", "ل", "ح", "ا", "ل", "ة"],
-              cellsEn: ["ا", "ل", "ح", "ك", "م"],
+              cellsAr: [
+                "أول مشروع على جهازك الشخصي وتريد أسرع بداية",
+                "`php artisan serve` مع `SQLite` الافتراضية؛ بلا أي تثبيت إضافي",
+              ],
+              cellsEn: [
+                "First project on your own machine, fastest start",
+                "php artisan serve with the default SQLite; nothing extra to install",
+              ],
             },
             {
-              cellsAr: ["S", "i", "t", "u", "a", "t", "i", "o", "n"],
-              cellsEn: ["V", "e", "r", "d", "i", "c", "t"],
+              cellsAr: [
+                "تطوّر عدة مشاريع `PHP` بإصدارات مختلفة على ماك/ويندوز",
+                "`Herd` يدير الإصدارات والمواقع المحلية تلقائيًا",
+              ],
+              cellsEn: [
+                "Several PHP projects on different versions, Mac/Windows",
+                "Herd manages versions and local sites automatically",
+              ],
+            },
+            {
+              cellsAr: [
+                "فريق يحتاج بيئة مطابقة للإنتاج (`MySQL` و`Redis` وطوابير)",
+                "`Sail` بحاويات `Docker` الرسمية؛ البيئة نفسها عند الجميع",
+              ],
+              cellsEn: [
+                "A team needing a production-like stack (MySQL, Redis, queues)",
+                "Sail with the official Docker containers; the same environment for everyone",
+              ],
             },
           ],
         },

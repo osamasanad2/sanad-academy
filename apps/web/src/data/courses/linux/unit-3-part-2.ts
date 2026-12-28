@@ -893,11 +893,11 @@ export const linuxUnit3Part2Lessons: CourseLesson[] = [
   },
   {
     slug: "capstone-server-project",
-    titleAr: "المشروع الختامي: خادم لينكس إنتاجي متكامل بروبرك 100 نقطة",
+    titleAr: "المشروع الختامي: خادم لينكس إنتاجي متكامل بسلّم التقييم 100 نقطة",
     titleEn:
       "Capstone: integrated production Linux server with a 100-point rubric",
     summaryAr:
-      "مشروع ختامي يجمع الكورس كله في خادم واحد موثق: توزيعة LTS ومستخدمون وSSH مفاتيح وجدار وخدمة systemd مقيدة وnginx وTLS ونسخ مشفر مختبر ومراقبة وتنبيه وتوثيق إعادة بناء. روبرك 100 نقطة بأدلة أوامر لكل بند، وبوابات وحدات 60% وشهادة — إثبات أنك تدير خادمًا حقيقيًا بأمان لا تحفظ أوامر متفرقة.",
+      "مشروع ختامي يجمع الكورس كله في خادم واحد موثق: توزيعة LTS ومستخدمون وSSH مفاتيح وجدار وخدمة systemd مقيدة وnginx وTLS ونسخ مشفر مختبر ومراقبة وتنبيه وتوثيق إعادة بناء. سلّم التقييم 100 نقطة بأدلة أوامر لكل بند، وبوابات وحدات 60% وشهادة — إثبات أنك تدير خادمًا حقيقيًا بأمان لا تحفظ أوامر متفرقة.",
     summaryEn:
       "A capstone combining the whole course in one documented server: LTS distribution, users, SSH keys, firewall, restricted systemd service, nginx, TLS, tested encrypted backup, monitoring and alerting, rebuild documentation. A 100-point rubric with command evidence per item, 60% unit gates, and certificate—proof you run a real server safely, not memorize scattered commands.",
     duration: "70 دقيقة",
@@ -916,7 +916,7 @@ export const linuxUnit3Part2Lessons: CourseLesson[] = [
       "تجميع خادم متكامل: نظام وهوية وSSH وجدار وخدمة وويب وTLS.",
       "نسخ مشفر 3-2-1 مختبر استعادة ومراقبة عتبات بتنبيه.",
       "توثيق إعادة بناء من صفر بلا ذاكرة شخصية.",
-      "تدقيق أمني وأداء بأدلة أوامر لكل بند روبرك.",
+      "تدقيق أمني وأداء بأدلة أوامر لكل بند سلّم التقييم.",
       "تقييم صادق 100 نقطة وخطة تحسين أضعف بندين.",
     ],
     objectivesEn: [
@@ -930,7 +930,7 @@ export const linuxUnit3Part2Lessons: CourseLesson[] = [
       "الخادم المتكامل طبقات مترابطة: Ubuntu/Debian LTS محدث، مستخدم deploy بـsudo ومفاتيح SSH ومنع root وكلمات، جدار رفض افتراضي يفتح SSH مقيدًا و80/443، تطبيق systemd بمستخدم مقيد وقيود حماية وإعادة فشل، nginx وكيل عكسي وTLS مجددة، قاعدة محلية خاصة. كل طبقة تعلمتها منفردة تصبح هنا منظومة واحدة بأدلة.",
       "بيانات محمية: نسخ ملفات وقاعدة وإعدادات مشفر خارج موقع 3-2-1، احتفاظ وسياسة، اختبار استعادة موثق بزمن وبصمات. مراقبة قرص وذاكرة وخدمة وشهادة ونسخ بتنبيه فشل، سجلات journal وnginx مقروءة، خط أساس أداء. خادم بلا استعادة ومراقبة نصف مشروع مهما جمل موقعه.",
       "توثيق إعادة بناء: وثيقة خادم بمواصفات وقرارات وإعدادات وخطوات من صفر وروابط ملفات إعداد في Git خاص بلا أسرار. اختبارها محاكاة قرص فارغ: هل تعيد بناء في زمن RTO معلن من وثيقة ونسخ فقط؟ فجوات توثيق تكتشف بمحاكاة لا بكارثة.",
-      "روبرك 100: نظام وهوية وSSH وجدار 25، خدمة وويب وTLS 25، نسخ واستعادة 20، مراقبة وسجلات وأداء 15، توثيق وأمان وتدقيق 15. كل بند دليل أمر أو ملف أو اختبار؛ ادعاء بلا دليل صفر. بوابات وحدات 60% شرط شهادة مع مشروع، وتقييم صادق يحدد أضعف بندين لخطة تحسين قبل كورس أمن سيبراني قادم في المسار الموجّه.",
+      "سلّم التقييم 100: نظام وهوية وSSH وجدار 25، خدمة وويب وTLS 25، نسخ واستعادة 20، مراقبة وسجلات وأداء 15، توثيق وأمان وتدقيق 15. كل بند دليل أمر أو ملف أو اختبار؛ ادعاء بلا دليل صفر. بوابات وحدات 60% شرط شهادة مع مشروع، وتقييم صادق يحدد أضعف بندين لخطة تحسين قبل كورس أمن سيبراني قادم في المسار الموجّه.",
     ],
     explanationEn: [
       "The integrated server is connected layers: updated Ubuntu/Debian LTS, deploy user with sudo and SSH keys, root/passwords disabled, default-deny firewall opening restricted SSH and 80/443, systemd app with restricted user, sandboxing, failure restart, nginx reverse proxy and renewing TLS, private local database. Each layer learned alone becomes one system with evidence.",
@@ -966,7 +966,7 @@ export const linuxUnit3Part2Lessons: CourseLesson[] = [
         },
         table: {
           title: {
-            ar: "روبرك المشروع الختامي 100 نقطة",
+            ar: "سلّم التقييم المشروع الختامي 100 نقطة",
             en: "Capstone rubric, 100 points",
           },
           headers: {
@@ -1076,7 +1076,7 @@ export const linuxUnit3Part2Lessons: CourseLesson[] = [
         },
         paragraphs: {
           ar: [
-            "وثيقة خادم نهائية: مواصفات وطبقات وقرارات وخطوات إعادة بناء وروبرك مقيم بأدلة وأضعف بندين وخطة تحسين بمواعيد. مشروع بلا خطة تحسين لقطة، ومعها مسار نضج.",
+            "وثيقة خادم نهائية: مواصفات وطبقات وقرارات وخطوات إعادة بناء وسلّم التقييم مقيم بأدلة وأضعف بندين وخطة تحسين بمواعيد. مشروع بلا خطة تحسين لقطة، ومعها مسار نضج.",
             "بعد مشروع وشهادة، كورس مدخل أمن سيبراني التالي في المسار الموجّه يبني على خادمك المحصن: تهديدات وكشف واستجابة بعمق.",
           ],
           en: [
@@ -1089,7 +1089,7 @@ export const linuxUnit3Part2Lessons: CourseLesson[] = [
           snippet:
             "# Capstone document skeleton\ncat > ~/linux-lab/capstone-server.md <<'EOF'\n# Production Linux Server — Capstone\n## Layers: LTS, deploy+SSH keys, firewall, systemd app, nginx+TLS\n## Data: encrypted 3-2-1 backup, restore test date/result/RTO\n## Monitoring: disk/memory/service/cert/backup alerts (tested)\n## Rebuild: ordered from-zero steps + config repo (no secrets)\n## Rubric: system25 service25 backup20 monitoring15 docs15 = /100\n## Weakest two + improvement plan with dates:\nEOF\ncat ~/linux-lab/capstone-server.md",
           explanation: {
-            ar: "وثيقة مشروع بروبرك وأدلة وخطة تحسين.",
+            ar: "وثيقة مشروع بسلّم التقييم وأدلة وخطة تحسين.",
             en: "Project document with rubric, evidence, improvement plan.",
           },
           expectedOutput: "# Production Linux Server — Capstone",
@@ -1122,7 +1122,7 @@ export const linuxUnit3Part2Lessons: CourseLesson[] = [
       {
         kind: "warning",
         title: {
-          ar: "خطأ: روبرك ادعاءات بلا أدلة أوامر واختبارات",
+          ar: "خطأ: سلّم التقييم ادعاءات بلا أدلة أوامر واختبارات",
           en: "Mistake: rubric of claims without command/test evidence",
         },
         body: {
@@ -1171,7 +1171,7 @@ export const linuxUnit3Part2Lessons: CourseLesson[] = [
       },
       {
         title: {
-          ar: "تمرين: تقييم روبرك وخطة تحسين",
+          ar: "تمرين: تقييم سلّم التقييم وخطة تحسين",
           en: "Exercise: rubric grading and improvement plan",
         },
         prompt: {
@@ -1186,7 +1186,7 @@ export const linuxUnit3Part2Lessons: CourseLesson[] = [
           ],
         },
         hint: {
-          ar: "روبرك جدول الدرس وأدلة ملف مشروعك.",
+          ar: "سلّم التقييم جدول الدرس وأدلة ملف مشروعك.",
           en: "Lesson rubric table and your project evidence file.",
         },
         solution: {
@@ -1203,7 +1203,7 @@ export const linuxUnit3Part2Lessons: CourseLesson[] = [
       "خادم إنتاج طبقات: نظام وهوية وSSH وجدار وخدمة وويب وTLS.",
       "نسخ مشفر مختبر ومراقبة منبهة شرطا إطلاق لا كماليات.",
       "توثيق إعادة بناء يختبر بمحاكاة قرص فارغ وRTO معلن.",
-      "روبرك 100 بأدلة أوامر واختبارات؛ ادعاء بلا دليل صفر.",
+      "سلّم التقييم 100 بأدلة أوامر واختبارات؛ ادعاء بلا دليل صفر.",
       "أضعف بندين خطة تحسين قبل أمن سيبراني قادم.",
     ],
     takeawaysEn: [
@@ -1224,7 +1224,7 @@ export const linuxUnit3Part2Lessons: CourseLesson[] = [
       {
         term: "Rubric",
         definition: {
-          ar: "روبرك: معايير تقييم بنقاط وأدلة محددة لكل بند.",
+          ar: "سلّم التقييم: معايير تقييم بنقاط وأدلة محددة لكل بند.",
           en: "Grading criteria with points and specified evidence per item.",
         },
       },
@@ -1259,7 +1259,7 @@ export const linuxUnit3Part2Lessons: CourseLesson[] = [
         questionEn:
           "A site server works but without tested backup, monitoring, documentation. Project assessment?",
         optionsAr: [
-          "نصف مشروع؛ طبقات استرداد وكشف وتوثيق شرط اكتمال روبرك",
+          "نصف مشروع؛ طبقات استرداد وكشف وتوثيق شرط اكتمال سلّم التقييم",
           "كامل ممتاز",
           "أمانه مضمون",
           "لا يحتاج تحسينًا",
@@ -1277,7 +1277,7 @@ export const linuxUnit3Part2Lessons: CourseLesson[] = [
       },
       {
         questionAr:
-          "بند روبرك تدعيه بلا أمر أو اختبار أو ملف دليل. درجته المهنية؟",
+          "بند سلّم التقييم تدعيه بلا أمر أو اختبار أو ملف دليل. درجته المهنية؟",
         questionEn:
           "A rubric item you claim without command, test, or file evidence. Professional score?",
         optionsAr: [

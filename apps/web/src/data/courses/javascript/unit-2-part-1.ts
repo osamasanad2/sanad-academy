@@ -1152,7 +1152,13 @@ console.log(formatPrice({ amount: 19.5, currency: "SAR" }));`,
             ar: "لاحظ أن القيمة الافتراضية لم تعمل مع `title: null` لأن التفكيك يفحص `=== undefined` فقط، وأن `shallow` شارك نفس مرجع `meta.tags` بينما عزلته `structuredClone`.",
             en: "Defaults skip `title: null` because destructuring only triggers on `undefined`. `shallow` shared `meta.tags`, while `structuredClone` isolated it completely.",
           },
-          expectedOutput: `{ userId: 42, title: null, missing: 'Fallback', handle: 'sanad', rest: { a: 1, b: 2 } }
+          expectedOutput: `{
+  userId: 42,
+  title: null,
+  missing: 'Fallback',
+  handle: 'sanad',
+  rest: { a: 1, b: 2 }
+}
 orig mutated by shallow: [ 'js', 'bug' ]
 orig untouched by deep: [ 'js', 'bug' ]
 USD 0.00

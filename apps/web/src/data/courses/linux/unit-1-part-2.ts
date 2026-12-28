@@ -877,7 +877,7 @@ export const linuxUnit1Part2Lessons: CourseLesson[] = [
     titleEn:
       "Unit project: a Linux workstation configured and documented from scratch",
     summaryAr:
-      "مشروع الوحدة الأولى يجمع كل شيء: هوية نظام موثقة، شجرة ملفات محترمة، أوامر أساسية، تحليل نصوص بأنابيب، صلاحيات دقيقة، وعمليات مراقبة — في محطة عمل مهيأة ببيئة صدفة مخصصة (.bashrc وaliases وPATH) وسكربت فحص صحة يطبع تقريرًا. روبرك 100 نقطة يقيّم الإعداد والتوثيق والأمان وقابلية إعادة البناء على جهاز جديد.",
+      "مشروع الوحدة الأولى يجمع كل شيء: هوية نظام موثقة، شجرة ملفات محترمة، أوامر أساسية، تحليل نصوص بأنابيب، صلاحيات دقيقة، وعمليات مراقبة — في محطة عمل مهيأة ببيئة صدفة مخصصة (.bashrc وaliases وPATH) وسكربت فحص صحة يطبع تقريرًا. سلّم التقييم 100 نقطة يقيّم الإعداد والتوثيق والأمان وقابلية إعادة البناء على جهاز جديد.",
     summaryEn:
       "The unit-one project combines everything: documented system identity, respected file tree, essential commands, pipe text analysis, precise permissions, monitored processes—into a workstation configured with a customized shell environment (.bashrc, aliases, PATH) and a health-check script printing a report. A 100-point rubric grades setup, documentation, security, and rebuildability on a new machine.",
     duration: "70 دقيقة",
@@ -897,7 +897,7 @@ export const linuxUnit1Part2Lessons: CourseLesson[] = [
       "بناء هيكل عمل منظم بصلاحيات مقصودة لكل مجلد.",
       "كتابة سكربت فحص صحة يجمع هوية وقرصًا وذاكرة وحملًا وخدمات.",
       "توثيق المحطة بحيث تُعاد بناؤها على جهاز جديد من الوثيقة وحدها.",
-      "تقييم عملك بروبرك 100 نقطة بصدق قبل الانتقال للإدارة.",
+      "تقييم عملك بسلّم التقييم 100 نقطة بصدق قبل الانتقال للإدارة.",
     ],
     objectivesEn: [
       "Configure shell environment: .bashrc, safe aliases, PATH, environment variables.",
@@ -946,7 +946,7 @@ export const linuxUnit1Part2Lessons: CourseLesson[] = [
         },
         table: {
           title: {
-            ar: "روبرك مشروع المحطة 100 نقطة",
+            ar: "سلّم التقييم مشروع المحطة 100 نقطة",
             en: "Workstation project rubric, 100 points",
           },
           headers: {
@@ -1048,7 +1048,7 @@ export const linuxUnit1Part2Lessons: CourseLesson[] = [
         paragraphs: {
           ar: [
             "وثيقة WORKSTATION.md في بيتك: نظام وأدوات وبنية وصلاحيات وaliases وقرارات وأسبابها وخطوات إعادة بناء مرتبة. اكتبها كأن قارئها أنت بعد سنة ناسيًا كل شيء — لأنه كذلك فعلًا.",
-            "روبرك المشروع: بيئة صدفة 20، بنية وصلاحيات 20، سكربت صحة 25، توثيق إعادة بناء 20، أمان (نسخ احتياطية وأقل امتياز) 15. قيّم بصدق واصلح أضعف بند قبل المتابعة.",
+            "سلّم التقييم المشروع: بيئة صدفة 20، بنية وصلاحيات 20، سكربت صحة 25، توثيق إعادة بناء 20، أمان (نسخ احتياطية وأقل امتياز) 15. قيّم بصدق واصلح أضعف بند قبل المتابعة.",
           ],
           en: [
             "A WORKSTATION.md document in your home: system, tools, structure, permissions, aliases, decisions with reasons, ordered rebuild steps. Write it as if its reader is you in a year having forgotten everything—because it is.",
@@ -1120,7 +1120,7 @@ export const linuxUnit1Part2Lessons: CourseLesson[] = [
           en: "Exercise: complete and grade your workstation",
         },
         prompt: {
-          ar: "نفّذ بنود الروبرك الأربعة على جهازك وقيّم نفسك بندًا بندًا مع دليل أمر لكل بند، واصلح أضعف بند.",
+          ar: "نفّذ بنود السلّم التقييم الأربعة على جهازك وقيّم نفسك بندًا بندًا مع دليل أمر لكل بند، واصلح أضعف بند.",
           en: "Execute the rubric's four items on your machine, grade yourself item by item with command evidence, fix the weakest.",
         },
         requirements: {
@@ -1181,7 +1181,7 @@ export const linuxUnit1Part2Lessons: CourseLesson[] = [
       "alias للحماية والاختصار في التفاعلي، وأوامر صريحة في السكربتات.",
       "سكربت صحة قراءة فقط تقريرك الأول القابل لإعادة الاستخدام.",
       "توثيق إعادة البناء اختباره قرص فارغ وذاكرة ناسية.",
-      "روبرك 100: بيئة وبنية وسكربت وتوثيق وأمان.",
+      "سلّم التقييم 100: بيئة وبنية وسكربت وتوثيق وأمان.",
     ],
     takeawaysEn: [
       ".bashrc, PATH, aliases are your shell environment; back up and test in a new shell.",

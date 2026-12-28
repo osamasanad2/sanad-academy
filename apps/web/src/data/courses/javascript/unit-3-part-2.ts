@@ -273,6 +273,8 @@ if (searchUrl) {
 }
 
 console.log(getSafeHttpUrl("javascript:alert(1)")); // null`,
+          expectedOutput: `https://sanad.academy/courses?track=js&page=2&q=arrays+%26+maps
+null`,
           explanation: {
             ar: "`new URL()` يطبّع البروتوكول إلى أحرف صغيرة ويفرغ المسافات الخبيثة، لذا فإن التحقق من `ALLOWED_PROTOCOLS.has(parsed.protocol)` يغلق باب روابط `javascript:` و`data:`.",
             en: "`new URL()` normalizes the scheme to lowercase and strips control whitespace, so checking `ALLOWED_PROTOCOLS.has(parsed.protocol)` reliably blocks `javascript:` and `data:` links.",
@@ -657,6 +659,42 @@ console.log(buildSafeCourseUrl("javascript:alert(1)", { x: 1 }));`,
     explanationAr: [],
     explanationEn: [],
     sections: [
+      {
+        "title": {
+          "ar": "تمهيد لازم: Promise في خمس دقائق قبل fetch",
+          "en": "Essential primer: Promise in five minutes before fetch"
+        },
+        "paragraphs": {
+          "ar": [
+            "دالة fetch لا تعيد البيانات فورًا بل تعيد وعدًا (Promise): كائنًا يمثل نتيجة ستأتي لاحقًا، إما نجاحًا بقيمة أو فشلًا بخطأ. كلمة await تعني: انتظر هذا الوعد حتى يستقر ثم تابع، وهي لا تعمل إلا داخل دالة معلّمة بـasync. بهاتين الكلمتين فقط تستطيع قراءة كل أمثلة هذا الدرس، والتعمق في داخل الوعد يأتي في درسه المخصص لاحقًا.",
+            "جرّب المثال أدناه في Console المتصفح أو Node: الدالة تنتظر ثانية واحدة محاكاةً لطلب شبكة ثم تطبع النتيجة، ولاحظ أن سطر البداية يطبع فورًا قبل النتيجة؛ هذا هو جوهر عدم التزامن: الكود لا يتجمد منتظرًا، بل يسجّل ما سيفعله عند وصول النتيجة ويكمل."
+          ],
+          "en": [
+            "fetch does not return data immediately; it returns a Promise—an object representing a result that arrives later, either fulfilled with a value or rejected with an error. The await keyword means: wait for this promise to settle, then continue, and it works only inside a function marked async. With just these two words you can read every example in this lesson; the deep dive into promise internals comes in its dedicated lesson later.",
+            "Try the example below in the browser Console or Node: the function waits one second simulating a network request, then prints the result—and notice the start line prints immediately, before the result. That is the essence of asynchrony: code does not freeze waiting; it registers what to do when the result arrives and moves on."
+          ]
+        },
+        "code": {
+          "language": "javascript",
+          "snippet": "// وعد يتحقق بعد ثانية واحدة، محاكاة لطلب شبكة\nfunction fakeFetch() {\n  return new Promise((resolve) => {\n    setTimeout(() => resolve(\"وصلت البيانات\"), 1000);\n  });\n}\n\nasync function main() {\n  console.log(\"بدأ الطلب\");\n  const result = await fakeFetch(); // انتظر الوعد هنا\n  console.log(result);\n}\nmain();",
+          "explanation": {
+            "ar": "وعد واحد وانتظار واحد؛ وترتيب الطباعة هو الدرس: البداية فورًا، والنتيجة عند وصولها، دون تجميد بقية الصفحة.",
+            "en": "One promise, one await; and the print order is the lesson: the start immediately, the result when it arrives, without freezing the rest of the page."
+          },
+          "expectedOutput": "بدأ الطلب\nوصلت البيانات"
+        },
+        "callout": {
+          "kind": "tip",
+          "title": {
+            "ar": "نصيحة: أول نجاح قبل الخريطة",
+            "en": "Tip: first success before the map"
+          },
+          "body": {
+            "ar": "إذا نسيت await ستحصل على كائن الوعد نفسه مطبوعًا بدل البيانات؛ هذا الخطأ الشهير علامته أنك طبعت الوعد لا نتيجته.",
+            "en": "If you forget await you will print the promise object itself instead of the data; that famous mistake's signature is printing the promise, not its result."
+          }
+        }
+      },
       {
         title: {
           ar: "تشريح HTTP: الطرق، الترويسات، رموز الحالة، و`Idempotency`",
@@ -1326,6 +1364,7 @@ function safeMerge(target, source) {
 const untrusted = JSON.parse('{"role":"student","__proto__":{"isAdmin":true}}');
 const clean = safeMerge({ role: "guest" }, untrusted);
 console.log(clean.role, ({}).isAdmin); // "student" undefined`,
+          expectedOutput: `student undefined`,
           explanation: {
             ar: "`Object.create(null)` تقطع السلسلة النموذجية، و`FORBIDDEN_KEYS` تمنع أي تلوّث عند التعامل مع مفاتيح قادمة من JSON غير موثوق.",
             en: "`Object.create(null)` breaks the prototype chain, and `FORBIDDEN_KEYS` blocks dangerous keys parsed from untrusted JSON.",
