@@ -64,7 +64,7 @@ export const nextjsUnit3Part2Lessons: CourseLesson[] = [
         },
         code: {
           language: "typescript",
-          snippet: `// Repository layout & pnpm-workspace.yaml reference:
+          snippet: `// مرجع تخطيط مستودع وpnpm-workspace.yaml:
 // pnpm-workspace.yaml:
 //   packages:
 //     - "apps/*"
@@ -175,7 +175,7 @@ export default nextConfig;`,
         code: {
           language: "typescript",
           snippet: `// packages/api-contract/src/index.ts
-// Generated from docs/api-contract/openapi.yaml (never hand-edit generated files)
+// مولّد من docs/api-contract/openapi.yaml (لا تحرر مولّدة يدويًا أبدًا)
 
 export interface CourseProgressDTO {
   readonly courseSlug: string;
@@ -258,7 +258,7 @@ export async function fetchContractGet<P extends keyof ApiPaths>(
         },
         code: {
           language: "tsx",
-          snippet: `// packages/api-contract/package.json (exports boundary reference):
+          snippet: `// packages/api-contract/package.json (مرجع حد تصديرات):
 // {
 //   "name": "@sanad/api-contract",
 //   "private": true,
@@ -274,7 +274,7 @@ import type { CourseProgressDTO } from "@sanad/api-contract";
 import { fetchContractGet } from "@/lib/contract-client";
 
 function getInternalApiBaseUrl(): string {
-  // Server-only internal network address (NEVER prefixed with NEXT_PUBLIC_)
+  // عنوان شبكة داخلي خادم فقط (لا يسبق NEXT_PUBLIC_ أبدًا)
   const url = process.env.INTERNAL_API_BASE_URL;
   if (!url) {
     throw new Error("Missing INTERNAL_API_BASE_URL in server runtime");
@@ -296,7 +296,7 @@ export async function getServerCourseProgress(
   );
 }
 
-// apps/web/src/app/[locale]/courses/[slug]/ProgressBanner.tsx (Server Component)
+// apps/web/src/app/[locale]/courses/[slug]/ProgressBanner.tsx (مكوّن خادم)
 export async function ProgressBanner({ slug }: { slug: string }) {
   const progress = await getServerCourseProgress(slug);
   return (
@@ -347,7 +347,7 @@ export async function ProgressBanner({ slug }: { slug: string }) {
         code: {
           language: "typescript",
           snippet: `// scripts/ci-workspace-plan.ts
-// Typed helper illustrating deterministic pnpm workspace CI command matrix
+// مساعد منمّط يوضح مصفوفة أوامر CI مساحة عمل pnpm حتمية
 
 export interface WorkspaceCheckStep {
   readonly name: string;
@@ -673,15 +673,15 @@ export async function fetchCurrentUser(
       },
     ],
     playgroundMode: "readonly",
-    code: `// Monorepo Contract-First Reference (pnpm + Next.js 15/16 + OpenAPI)
-// 1. packages/api-contract/src/index.ts (type-only shared workspace package)
+    code: `// مرجع أحادي مستودع عقد أولًا (pnpm وNext.js 15/16 وOpenAPI)
+// 1. packages/api-contract/src/index.ts (حزمة مساحة مشتركة أنواع فقط)
 export interface UnitStatusDTO {
   readonly unitCode: string;
   readonly unlocked: boolean;
   readonly bestScorePercent: number | null;
 }
 
-// 2. apps/web/src/server/api/units.ts (server-only boundary)
+// 2. apps/web/src/server/api/units.ts (حد خادم فقط)
 // import "server-only";
 export async function fetchUnitStatuses(
   apiBaseUrl: string,
@@ -706,7 +706,7 @@ export async function fetchUnitStatuses(
   return (await res.json()) as readonly UnitStatusDTO[];
 }
 
-// 3. Pure view helper safe for both Server & Client Components
+// 3. مساعد عرض نقي آمن لمكونات خادم وعميل
 export function countUnlockedUnits(units: readonly UnitStatusDTO[]): number {
   return units.filter((u) => u.unlocked).length;
 }`,
@@ -867,7 +867,7 @@ export function countUnlockedUnits(units: readonly UnitStatusDTO[]): number {
         },
         code: {
           language: "typescript",
-          snippet: `// Production multi-stage non-root Dockerfile blueprint (apps/web/Dockerfile):
+          snippet: `// مخطط Dockerfile إنتاج متعدد مراحل غير جذري (apps/web/Dockerfile):
 // -------------------------------------------------------------------------
 // FROM node:22-alpine AS base
 // ENV PNPM_HOME="/pnpm" PATH="$PNPM_HOME:$PATH" NEXT_TELEMETRY_DISABLED=1
@@ -902,7 +902,7 @@ export function countUnlockedUnits(units: readonly UnitStatusDTO[]): number {
 // CMD ["node", "apps/web/server.js"]
 // -------------------------------------------------------------------------
 
-// Typed verification script for standalone artifact completeness
+// سكربت تحقق منمّط لاكتمال منتج مستقل
 import { existsSync } from "node:fs";
 import path from "node:path";
 
@@ -966,7 +966,7 @@ import type { NextConfig } from "next";
 const isStaticExport = process.env.NEXT_OUTPUT_MODE === "export";
 const rawBasePath = process.env.NEXT_PUBLIC_BASE_PATH?.trim() ?? "";
 
-// Normalize basePath: must be empty or start with "/" and have no trailing "/"
+// طبّع basePath: يجب فارغًا أو يبدأ "/" وبلا "/" أخيرة
 const normalizedBasePath =
   rawBasePath && rawBasePath !== "/"
     ? \`/\${rawBasePath.replace(/^\\/+|\\/+$/g, "")}\`
@@ -1086,7 +1086,7 @@ export function readRuntimeServerConfig(): RuntimeServerConfig {
   const rawEnv = process.env.APP_ENV ?? "production";
 
   if (!internalApiBaseUrl || !publicSiteOrigin) {
-    // Log missing key names only — NEVER log secret values
+    // سجّل أسماء مفاتيح مفقودة فقط — لا قيم أسرار أبدًا
     throw new Error(
       "Missing required server runtime env vars: INTERNAL_API_BASE_URL or SITE_ORIGIN",
     );
@@ -1102,12 +1102,12 @@ export function readRuntimeServerConfig(): RuntimeServerConfig {
   };
 }
 
-// apps/web/src/app/[locale]/status/page.tsx (Dynamic Server Component)
+// apps/web/src/app/[locale]/status/page.tsx (مكوّن خادم ديناميكي)
 import { connection } from "next/server";
 import { readRuntimeServerConfig } from "@/server/config/runtime-env";
 
 export default async function RuntimeStatusPage() {
-  // Opt into request-time rendering so runtime container env vars are read per environment
+  // اختر تصيير وقت طلب فتقرأ متغيرات بيئة حاوية تشغيل لكل بيئة
   await connection();
   const config = readRuntimeServerConfig();
 
@@ -1481,7 +1481,7 @@ export async function GET() {
       },
     ],
     playgroundMode: "readonly",
-    code: `// Production Deployment Configuration & Healthcheck Summary (Next.js 15/16)
+    code: `// ملخص إعداد نشر إنتاج وفحص صحة (Next.js 15/16)
 export type DeployMode = "standalone" | "export";
 
 export interface DeploymentPlan {
@@ -1674,7 +1674,7 @@ export const ghPagesPlan = createDeploymentPlan("export", "/sanad-academy/");`,
         },
         code: {
           language: "tsx",
-          snippet: `// apps/web/src/app/[locale]/layout.tsx (Server Component)
+          snippet: `// apps/web/src/app/[locale]/layout.tsx (مكوّن خادم)
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
@@ -1817,7 +1817,7 @@ export default async function LocaleLayout({
         code: {
           language: "typescript",
           snippet: `// apps/web/src/lib/api/csrf-openapi-client.ts
-// Contract DTOs imported from @sanad/api-contract in the monorepo
+// DTO عقد مستوردة من @sanad/api-contract بالأحادي
 export interface SubmitExamRequestDTO {
   readonly unitCode: string;
   readonly answers: readonly number[];
@@ -1860,7 +1860,7 @@ export async function submitModuleExam(
     \`\${apiBaseUrl}/api/v1/courses/\${encodeURIComponent(courseSlug)}/exams/submit\`,
     {
       method: "POST",
-      credentials: "include", // Sends HttpOnly session cookie automatically
+      credentials: "include", // يرسل كوكي جلسة HttpOnly تلقائيًا
       headers: {
         "Content-Type": "application/json",
         Accept: "application/json",
@@ -1999,7 +1999,7 @@ export function robots(): MetadataRoute.Robots {
         },
         code: {
           language: "typescript",
-          snippet: `// 1. Vitest unit test: apps/web/src/lib/api/__tests__/csrf-openapi-client.test.ts
+          snippet: `// 1. اختبار وحدة Vitest: apps/web/src/lib/api/__tests__/csrf-openapi-client.test.ts
 import { describe, expect, it } from "vitest";
 import { readCookieValue } from "../csrf-openapi-client";
 
@@ -2011,7 +2011,7 @@ describe("readCookieValue", () => {
   });
 });
 
-// 2. Playwright E2E spec: apps/web/e2e/bilingual-lms.spec.ts
+// 2. مواصفة Playwright طرف لطرف: apps/web/e2e/bilingual-lms.spec.ts
 import { expect, test } from "@playwright/test";
 
 test.describe("Bilingual LMS RTL/LTR and 60% gating", () => {
@@ -2372,7 +2372,7 @@ describe("deriveUnitGateBanner", () => {
       },
     ],
     playgroundMode: "readonly",
-    code: `// Capstone Reference: Bilingual LMS Server Page + Module Gate Check (Next.js 15/16)
+    code: `// مرجع ختامي: صفحة خادم LMS ثنائية وفحص بوابة وحدة (Next.js 15/16)
 import { redirect } from "next/navigation";
 
 export type Locale = "ar" | "en";
@@ -2392,7 +2392,7 @@ async function fetchServerUnitGate(
   courseSlug: string,
   unitCode: string,
 ): Promise<UnitGateState> {
-  // In production, call the OpenAPI backend from a server-only DAL with HttpOnly session cookie
+  // بالإنتاج استدعِ خلفية OpenAPI من DAL خادم فقط بكوكي جلسة HttpOnly
   return {
     unitCode,
     unlocked: courseSlug === "nextjs",

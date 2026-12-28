@@ -68,8 +68,8 @@ export const djangoUnit3Part2Lessons: CourseLesson[] = [
         },
         code: {
           language: "bash",
-          snippet: `# Production process: Gunicorn (WSGI) behind a TLS reverse proxy.
-# Workers: start at 2 x CPU + 1, then tune by memory/latency metrics.
+          snippet: `# عملية الإنتاج: Gunicorn (WSGI) خلف وكيل عكسي TLS.
+# العمال: ابدأ بـ2 × المعالج + 1 ثم اضبط بمقاييس الذاكرة/الزمن.
 gunicorn config.wsgi:application \
   --bind 127.0.0.1:8000 \
   --workers 5 \
@@ -79,10 +79,10 @@ gunicorn config.wsgi:application \
   --access-logfile - \
   --error-logfile -
 
-# Async variant (ASGI views from the previous lesson):
+# المتغير غير المتزامن (عروض ASGI من الدرس السابق):
 #   uvicorn config.asgi:application --host 127.0.0.1 --port 8000 --workers 2
 
-# Reverse proxy (Nginx sketch): TLS termination + forwarding headers
+# وكيل عكسي (رسم Nginx): إنهاء TLS وترويسات تمرير
 # server {
 #   listen 443 ssl;
 #   server_name academy.example;
@@ -136,14 +136,14 @@ $ curl -s https://academy.example/api/v1/health
         },
         code: {
           language: "python",
-          snippet: `# config/settings.py - static files: collected, compressed, fingerprinted
+          snippet: `# config/settings.py - ملفات ثابتة: مجمعة ومضغوطة ومبصومة
 STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
-    "whitenoise.middleware.WhiteNoiseMiddleware",  # right after Security
-    # ... session, csrf, auth, messages ...
+    "whitenoise.middleware.WhiteNoiseMiddleware",  # مباشرة بعد Security
+    # ... session وcsrf وauth وmessages ...
 ]
 
 STORAGES = {
@@ -151,14 +151,14 @@ STORAGES = {
         "BACKEND": "django.core.files.storage.FileSystemStorage",
     },
     "staticfiles": {
-        # Compressed + content-hash names => long, safe browser caching
+        # أسماء مضغوطة وبصمة محتوى => تخزين متصفح طويل وآمن
         "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
     },
 }
 
-# Deployment build step (mandatory, before switching traffic):
+# خطوة بناء النشر (إلزامية قبل تبديل الحركة):
 #   python manage.py collectstatic --noinput
-# Verify after deploy:
+# تحقق بعد النشر:
 #   curl -I https://academy.example/static/admin/css/base.css
 #   -> HTTP/2 200, cache-control: max-age=315360000, immutable`,
           explanation: {
@@ -195,13 +195,13 @@ cache-control: max-age=315360000, public, immutable`,
             "قاعدة `PostgreSQL` ببيانات اعتماد من البيئة واتصالات مستمرة مضبوطة العمر، وهجرات تعمل مرة واحدة في مرحلة إصدار قبل تبديل الحركة لا عند إقلاع كل عامل، ونسخ احتياطي آلي تستعيد منه تجريبيًا بانتظام إلى بيئة منفصلة وتتحقق من سلامة البيانات. والجدول التالي قائمة تحقق النشر مرتبة بترتيب التنفيذ؛ حوّلها إلى خطوات خط نشر آلي قدر الإمكان، فالقوائم اليدوية تُنسى تحت ضغط أول عطل.",
           ],
           en: [
-            "Gather production settings in one place reading from the environment and failing explicitly when missing: debug off, secret key, allowed hosts, SSL redirect, secure cookies, graduated HSTS, and explicit trusted CSRF origins for your frontend. Then run `check --deploy` and fix every warning or document why it is ignored; the list is written in the blood of real incidents, not theoretical taste. Note that enforcing HTTPS without configuring the proxy header makes Django think requests are insecure and redirect in an infinite loop—a classic deployment failure diagnosed in headers, not code.",
+            "Gather production settings in one place reading from the environment and failing explicitly when missing: debug off, secret key, allowed hosts, SSL redirect, secure cookies, graduated HSTS, and explicit trusted CSRF origins for your frontend. Then run `check --deploy` and fix every warning or document why it is ignored; القائمة is written in the blood of real incidents, not theoretical taste. Note that enforcing HTTPS without configuring the proxy header makes Django think requests are insecure and redirect in an infinite loop—a classic deployment failure diagnosed in headers, not code.",
             "PostgreSQL with credentials from the environment and tuned persistent-connection lifetime, migrations running once in a release phase before traffic switches rather than at every worker's startup, and automated backups you regularly restore experimentally into a separate environment verifying data integrity. The table below is the deployment checklist in execution order; turn it into automated pipeline steps wherever possible, because manual lists get forgotten under first-incident pressure.",
           ],
         },
         code: {
           language: "python",
-          snippet: `# config/settings.py - production contract, all values from environment
+          snippet: `# config/settings.py - عقد الإنتاج وكل القيم من البيئة
 import os
 from django.core.exceptions import ImproperlyConfigured
 
@@ -214,15 +214,15 @@ def env(name: str) -> str:
 
 
 DEBUG = False
-SECRET_KEY = env("DJANGO_SECRET_KEY")          # long, unique to production
+SECRET_KEY = env("DJANGO_SECRET_KEY")          # طويل وفريد للإنتاج
 ALLOWED_HOSTS = env("DJANGO_ALLOWED_HOSTS").split(",")
 
-# HTTPS enforcement (TLS terminated at the trusted reverse proxy)
+# فرض HTTPS (TLS يُنهى عند الوكيل العكسي الموثوق)
 SECURE_SSL_REDIRECT = True
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True
-SECURE_HSTS_SECONDS = 3600          # start short, raise to 31536000 later
+SECURE_HSTS_SECONDS = 3600          # ابدأ قصيرًا وارفع إلى 31536000 لاحقًا
 SECURE_HSTS_INCLUDE_SUBDOMAINS = True
 CSRF_TRUSTED_ORIGINS = env("DJANGO_CSRF_TRUSTED_ORIGINS").split(",")
 
@@ -234,12 +234,12 @@ DATABASES = {
         "PASSWORD": env("POSTGRES_PASSWORD"),
         "HOST": env("POSTGRES_HOST"),
         "PORT": "5432",
-        "CONN_MAX_AGE": 60,          # persistent connections, tuned
+        "CONN_MAX_AGE": 60,          # اتصالات دائمة مضبوطة
         "CONN_HEALTH_CHECKS": True,
     }
 }
 
-# Release phase (once, before traffic switch - not per worker):
+# مرحلة الإصدار (مرة قبل تبديل الحركة - لا لكل عامل):
 #   python manage.py migrate --noinput
 #   python manage.py check --deploy`,
           explanation: {
@@ -403,7 +403,7 @@ Location: https://academy.example/`,
         },
         solution: {
           language: "bash",
-          code: `# Build + release + verify: one documented sequence
+          code: `# بناء وإصدار وتحقق: تسلسل موثق واحد
 python manage.py check --deploy
 python manage.py collectstatic --noinput
 python manage.py migrate --noinput
@@ -413,7 +413,7 @@ gunicorn config.wsgi:application \
   --timeout 60 --graceful-timeout 30 \
   --access-logfile - --error-logfile -
 
-# Verification (real requests, recorded in the deploy log):
+# التحقق (طلبات حقيقية مسجلة في سجل النشر):
 curl -sI http://academy.example/ | head -2
 # HTTP/1.1 301 Moved Permanently / Location: https://academy.example/
 curl -s https://academy.example/api/v1/health
@@ -453,22 +453,22 @@ curl -sI https://academy.example/static/admin/css/base.css | head -3
         },
         solution: {
           language: "bash",
-          code: `# Backup (custom format: compressed, selective restore possible)
+          code: `# نسخ احتياطي (صيغة مخصصة: مضغوطة واستعادة انتقائية ممكنة)
 time pg_dump -h "$POSTGRES_HOST" -U "$POSTGRES_USER" \
   -Fc -f academy-backup.dump "$POSTGRES_DB"
 
-# Restore into a SEPARATE database - never over production
+# استعد إلى قاعدة بيانات منفصلة - لا فوق الإنتاج أبدًا
 createdb -h "$POSTGRES_HOST" -U "$POSTGRES_USER" academy_restore_test
 time pg_restore -h "$POSTGRES_HOST" -U "$POSTGRES_USER" \
   -d academy_restore_test academy-backup.dump
 
-# Verify numerically, not by exit code alone
+# تحقق عدديًا لا برمز الخروج وحده
 psql -h "$POSTGRES_HOST" -U "$POSTGRES_USER" -d academy_restore_test \
   -c "SELECT 'users', count(*) FROM auth_user
       UNION ALL SELECT 'progress', count(*) FROM progress_courseprogress;"
 
-# Document: total minutes, gaps found (credentials? extensions?
-# ordering?), and the exact repeatable command sequence.`,
+# وثّق: الدقائق الكلية والفجوات المكتشفة (اعتماد؟ امتدادات؟
+# ترتيب؟) وتسلسل الأوامر الدقيق القابل للتكرار.`,
           explanation: {
             ar: "نسخ بصيغة مخصصة واستعادة لقاعدة منفصلة وتحقق عددي وتوثيق زمن وفجوات؛ فالاستعادة المختبرة وحدها خطة، وغيرها أمنية.",
             en: "Custom-format backup, restore into a separate database, numeric verification, and documented time and gaps; only a tested restore is a plan, the rest is a wish.",
@@ -528,8 +528,8 @@ psql -h "$POSTGRES_HOST" -U "$POSTGRES_USER" -d academy_restore_test \
       },
     ],
     playgroundMode: "readonly",
-    code: `# complete-production-deploy-demo.py - deploy checklist simulation
-# (pure-Python simulation labelled as such: no server needed)
+    code: `# complete-production-deploy-demo.py - محاكاة قائمة نشر
+# (محاكاة Python نقية موسومة كذلك: لا حاجة لخادم)
 from dataclasses import dataclass
 
 
@@ -576,8 +576,8 @@ for warning in check_deploy(broken):
     print(" -", warning)
 print("ready deploy warnings:", check_deploy(ready) or "none - ship it")
 
-# Output: seven warnings for the broken deploy, then
-# ready deploy warnings: none - ship it`,
+# المخرجات: سبعة تحذيرات للنشر المكسور ثم
+# تحذيرات النشر الجاهز: لا شيء - انشره`,
     quiz: [
       {
         questionAr:
@@ -739,7 +739,7 @@ print("ready deploy warnings:", check_deploy(ready) or "none - ship it")
         },
         code: {
           language: "python",
-          snippet: `# config/middleware.py - request ID: generated once, logged everywhere
+          snippet: `# config/middleware.py - معرّف الطلب: يُولّد مرة ويُسجل في كل مكان
 import logging
 import time
 import uuid
@@ -760,8 +760,8 @@ class RequestIdMiddleware:
         started = time.monotonic()
         response = self.get_response(request)
         duration_ms = round((time.monotonic() - started) * 1000)
-        # One disciplined event per request. Never log bodies, passwords,
-        # session tokens, or Authorization headers.
+        # حدث منضبط واحد لكل طلب. لا تسجل أجسادًا ولا كلمات مرور
+        # ولا رموز جلسة ولا ترويسات Authorization.
         logger.info(
             "request_completed path=%s status=%s duration_ms=%s user_id=%s",
             request.path, response.status_code, duration_ms,
@@ -771,16 +771,16 @@ class RequestIdMiddleware:
         response["X-Request-ID"] = request_id
         return response
 
-# settings.py LOGGING sketch: formatter includes %(request_id)s via a
-# filter reading request_id_var; handler writes to stdout for the
-# platform to collect centrally. Levels from environment variable.`,
+# رسم LOGGING في settings.py: المنسّق يشمل %(request_id)s عبر
+# مرشح يقرأ request_id_var؛ والمعالج يكتب إلى stdout لتلتقطه
+# المنصة مركزيًا. المستويات من متغير بيئة.`,
           explanation: {
             ar: "معرّف واحد يولد في الوسيط ويرافق كل سجل ويعود للعميل ترويسةً، وحدث مكتمل منضبط لكل طلب دون أجسام أو أسرار.",
             en: "One ID generated in middleware, accompanying every log and returning to the client as a header, with one disciplined completion event per request and no bodies or secrets.",
           },
           expectedOutput: `$ curl -sI https://academy.example/api/v1/courses/ | grep -i x-request
 x-request-id: 9f2c41ab7e0d4c1aa83b5e6f0d2c91e7
-# Server log, same ID - one search traces the whole request:
+# سجل الخادم بالمعرّف نفسه - بحث واحد يتتبع الطلب كله:
 # INFO request_completed path=/api/v1/courses/ status=200 duration_ms=42 user_id=10 request_id=9f2c...`,
         },
         callout: {
@@ -812,7 +812,7 @@ x-request-id: 9f2c41ab7e0d4c1aa83b5e6f0d2c91e7
         },
         code: {
           language: "python",
-          snippet: `# config/health.py - liveness: process only. readiness: dependencies.
+          snippet: `# config/health.py - الحيوية: العملية فقط. الجاهزية: التبعيات.
 from django.core.cache import cache
 from django.db import connection
 from ninja import NinjaAPI, Router
@@ -822,7 +822,7 @@ health_router = Router(tags=["Health"])
 
 @health_router.get("/health/live", operation_id="liveness")
 def liveness(request):
-    # No DB, no cache: a faltering dependency must not kill replicas.
+    # لا قاعدة ولا تخزين مؤقت: تبعية متعثرة يجب ألا تقتل النسخ.
     return {"status": "alive"}
 
 
@@ -843,7 +843,7 @@ def readiness(request):
         checks["cache"] = "error"
 
     ready = all(value == "ok" for value in checks.values())
-    # Coarse status only: no versions, hosts, or error detail leaked.
+    # حالة خشنة فقط: لا إصدارات ولا مضيفين ولا تفاصيل خطأ مسربة.
     return (200, {"status": "ready"}) if ready else (503, {"status": "not-ready"})`,
           explanation: {
             ar: "حيوية خفيفة بلا اعتماديات فلا تقتل هزة عابرة كل النسخ، وجاهزية تفحص قاعدة البيانات والتخزين وتسحب النسخة من الحركة دون قتلها.",
@@ -853,8 +853,8 @@ def readiness(request):
 {"status": "alive"}
 $ curl -s https://academy.example/api/v1/health/ready -w " %{http_code}\n"
 {"status": "ready"} 200
-# Database paused: live stays 200, ready returns 503, traffic shifts
-# to healthy replicas, and this one rejoins automatically on recovery.`,
+# قاعدة متوقفة: الحيوية تبقى 200 والجاهزية تعيد 503 والحركة تتحول
+# إلى نسخ سليمة وهذه تعود تلقائيًا عند التعافي.`,
         },
         callout: {
           kind: "warning",
@@ -885,17 +885,17 @@ $ curl -s https://academy.example/api/v1/health/ready -w " %{http_code}\n"
         },
         code: {
           language: "python",
-          snippet: `# config/throttling.py - atomic fixed-window counter in shared cache
+          snippet: `# config/throttling.py - عدّاد نافذة ثابتة ذرّي في تخزين مشترك
 from django.core.cache import cache
 from ninja.errors import HttpError
 
 
 def enforce_rate_limit(key: str, limit: int, window_seconds: int) -> None:
-    # cache.add is atomic: first request in the window sets the expiry.
+    # cache.add ذرّية: أول طلب في النافذة يعيّن الانتهاء.
     if cache.add(key, 1, timeout=window_seconds):
         return
     try:
-        count = cache.incr(key)      # atomic increment in Redis
+        count = cache.incr(key)      # زيادة ذرّية في Redis
     except ValueError:
         cache.set(key, 1, timeout=window_seconds)
         return
@@ -903,12 +903,12 @@ def enforce_rate_limit(key: str, limit: int, window_seconds: int) -> None:
         raise HttpError(429, "Too many requests. Retry later.")
 
 
-# In a sensitive endpoint (login): tight limit per IP + email pair.
+# في نقطة حساسة (الدخول): حد ضيق لكل زوج IP وبريد.
 #   enforce_rate_limit(f"rl:login:{client_ip}:{email}", 5, 300)
-# Public reads get a far wider limit; expensive search by its cost.
-# Behind a trusted proxy, client_ip comes from X-Forwarded-For as set
-# by YOUR proxy - never trust a client-supplied header directly.
-# Response on excess: 429 with Retry-After header for honest clients.`,
+# القراءات العامة حد أوسع بكثير؛ والبحث المكلف بحسب كلفته.
+# خلف وكيل موثوق يأتي client_ip من X-Forwarded-For كما عيّنه
+# وكيلك أنت - لا تثق بترويسة يزودها العميل مباشرة أبدًا.
+# الاستجابة عند التجاوز: 429 بترويسة Retry-After للعملاء الصادقين.`,
           explanation: {
             ar: "عدّاد نافذة ذري في ذاكرة مشتركة فلا يتضاعف الحد بعدد النسخ، وحدود ضيقة لنقاط المصادقة وواسعة للقراءة، وعنوان عميل من وكيل موثوق فقط.",
             en: "An atomic window counter in shared memory so the limit never multiplies by replica count, tight limits for auth endpoints and wide for reads, and client address only from a trusted proxy.",
@@ -920,7 +920,7 @@ def enforce_rate_limit(key: str, limit: int, window_seconds: int) -> None:
       -d '{"email":"a@sanad.example","password":"wrong"}'
   done; echo
 401 401 401 401 401 429
-# Sixth attempt in five minutes: rate limited, Retry-After applies.`,
+# المحاولة السادسة في خمس دقائق: محدودة المعدل وRetry-After ينطبق.`,
         },
         table: {
           title: {
@@ -1104,10 +1104,10 @@ class RequestIdMiddleware:
         response["X-Request-ID"] = request_id
         return response
 
-# Error envelope includes the same ID for support correlation:
+# مغلّف الخطأ يشمل المعرّف نفسه لربط الدعم:
 #   {"code": "NOT_FOUND", "message": "...", "request_id": "<id>"}
-# Verify: grep the ID in logs -> full request story;
-# grep -i "password|authorization" in logs -> no matches allowed.`,
+# تحقق: ابحث عن المعرّف في السجلات -> قصة الطلب كاملة؛
+# وابحث عن "password|authorization" في السجلات -> لا مطابقات مسموحة.`,
           explanation: {
             ar: "معرّف سياقي يصل كل سطر دون تمرير يدوي، وحدث مكتمل واحد، وتحقق مزدوج: تتبع كامل بمعرّف وغياب أسرار ببحث صريح.",
             en: "A contextual ID reaching every line without manual passing, one completion event, and double verification: full trace by ID and secret absence by explicit search.",
@@ -1141,7 +1141,7 @@ class RequestIdMiddleware:
         },
         solution: {
           language: "python",
-          code: `# config/throttling.py - shared atomic counter (Redis-backed cache)
+          code: `# config/throttling.py - عدّاد ذرّي مشترك (تخزين مدعوم بـRedis)
 from django.core.cache import cache
 from ninja.errors import HttpError
 
@@ -1158,10 +1158,10 @@ def enforce_rate_limit(key: str, limit: int, window_seconds: int) -> None:
         raise HttpError(429, "Too many attempts. Retry later.")
 
 
-# accounts/api.py - tight limit on the login operation
+# accounts/api.py - حد ضيق على عملية الدخول
 @auth_router.post("/login", response={200: dict, 401: dict, 429: dict})
 def login_view(request, payload: LoginIn):
-    client_ip = trusted_client_ip(request)  # from YOUR proxy headers
+    client_ip = trusted_client_ip(request)  # من ترويسات وكيلك أنت
     enforce_rate_limit(
         f"rl:login:{client_ip}:{payload.email.lower()}", 5, 300)
     user = authenticate(request, username=payload.email,
@@ -1172,9 +1172,9 @@ def login_view(request, payload: LoginIn):
     login(request, user)
     return {"id": user.id, "email": user.email}
 
-# Health probes: /health/live (process only, always 200 while up)
-#                /health/ready (SELECT 1 + cache, 503 on failure)
-# Tests: 6th login attempt -> 429; DB paused -> ready 503, live 200.`,
+# مجسات الصحة: /health/live (العملية فقط ودائمًا 200 ما دامت تعمل)
+#                و/health/ready (SELECT 1 وتخزين مؤقت و503 عند الفشل)
+# اختبارات: محاولة دخول سادسة -> 429؛ قاعدة متوقفة -> جاهزية 503 وحيوية 200.`,
           explanation: {
             ar: "حد ضيق بمفتاح مركب وعدّاد مشترك ذري، وفحصان منفصلان بمعنيين لا يتبادلان، واختباران يثبتان الحد وسلوك الفشل فعلًا.",
             en: "A tight limit with a composite key and atomic shared counter, two probes with non-swapping meanings, and tests proving both the limit and failure behavior.",
@@ -1234,8 +1234,8 @@ def login_view(request, payload: LoginIn):
       },
     ],
     playgroundMode: "readonly",
-    code: `# complete-observability-demo.py - rate limit + probes simulation
-# (pure-Python simulation labelled as such: no Django/Redis needed)
+    code: `# complete-observability-demo.py - محاكاة تحديد معدل ومجسات
+# (محاكاة Python نقية موسومة كذلك: لا حاجة لـDjango/Redis)
 import time
 from dataclasses import dataclass, field
 
@@ -1260,11 +1260,11 @@ counter = SharedCounter()
 def login_attempt(ip: str, email: str) -> int:
     if not counter.hit(f"rl:login:{ip}:{email}", limit=5, window=300):
         return 429
-    return 401  # wrong password, but within the limit
+    return 401  # كلمة مرور خاطئة لكن ضمن الحد
 
 
 def liveness(process_up: bool) -> int:
-    return 200 if process_up else 503  # dependencies never consulted
+    return 200 if process_up else 503  # التبعيات لا تُستشار أبدًا
 
 
 def readiness(db_ok: bool, cache_ok: bool) -> int:
@@ -1381,7 +1381,7 @@ print("all healthy -> live:", liveness(True), "ready:", readiness(True, True))
     summaryAr:
       "دمج مسار Django كاملًا في مشروع ختامي واحد قابل للقياس والتقييم: منصة تعلم مصغرة بنماذج وعلاقات وهجرات، واجهة Ninja بمخططات ومصادقة جلسة وحماية `CSRF` وملكية صارمة وتقييم خادمي، مهام خلفية عديمة الأثر، اختبارات عقد وأمن وتغطية بسقّاطة في `CI`، نشر `Gunicorn` خلف وكيل عكسي بملفات ثابتة مبصومة و`HTTPS`، وسجلّات مهيكلة وفحوص حيوية وجاهزية وتحديد معدل — محكومًا بمعايير قبول قابلة للقياس وسلّم تقييم موزون بأدلة مطلوبة وخصومات صريحة.",
     summaryEn:
-      "Integrating the whole Django track into one measurable, assessable capstone: a mini learning platform with models, relationships, and migrations; a Ninja API with schemas, session auth, CSRF protection, strict ownership, and server-side grading; idempotent background tasks; contract and security tests with ratcheted coverage in CI; Gunicorn deployment behind a reverse proxy with fingerprinted static files and HTTPS; and structured logging, liveness/readiness probes, and rate limiting—governed by measurable acceptance criteria and a weighted rubric with required evidence and explicit deductions.",
+      "Integrating the whole Django track into one measurable, assessable capstone: a mini learning platform with models, relationships, and migrations; a Ninja API with schemas, session auth, CSRF protection, strict ownership, and تصحيح من جهة الخادم; idempotent background tasks; contract and security tests with ratcheted coverage in CI; Gunicorn deployment behind a reverse proxy with fingerprinted static files and HTTPS; and structured logging, liveness/readiness probes, and rate limiting—governed by measurable acceptance criteria and a weighted rubric with required evidence and explicit deductions.",
     duration: "135 دقيقة",
     source: "https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/",
     prerequisitesAr: [
@@ -1403,7 +1403,7 @@ print("all healthy -> live:", liveness(True), "ready:", readiness(True, True))
     ],
     objectivesEn: [
       "Build a backend with disciplined architecture: thin routers, business services, and models guarding data integrity with database constraints.",
-      "Integrate session auth, CSRF, ownership, server-side grading, and rate limiting into one coherent, secure request flow.",
+      "Integrate session auth, CSRF, ownership, تصحيح من جهة الخادم, and rate limiting into one coherent, secure request flow.",
       "Prove quality with contract and security tests and ratcheted coverage in CI, not a single successful manual run.",
       "Operate the system in production form: Gunicorn, fingerprinted static files, HTTPS, structured logging, and separate health probes.",
       "Assess the submission against measurable acceptance criteria and a published weighted rubric with explicit deductions, not impressions.",
@@ -1416,8 +1416,8 @@ print("all healthy -> live:", liveness(True), "ready:", readiness(True, True))
     ],
     explanationEn: [
       "The capstone is a miniature simulation of production backend engineering: one system where every track decision must cohere, where a happy path working once on your machine is not enough, and where the system must withstand hostile input, faltering dependencies, a fresh deploy, and a reviewer asking why. The suggested domain is a mini learning platform—courses, lessons, learner progress, a server-graded exam, and a certificate issued by background task—or an equivalent agreed domain with CRUD over user-owned resources, real model relationships, a multi-step transactional operation, and an event firing a background task. A familiar domain is deliberate: grading targets engineering quality, not novelty, and it is the same domain the Sanad Academy backend builds, so you can compare your decisions with a real system's.",
-      "The required architecture has boundaries a code review can inspect. **Routers** are thin: framework auth and CSRF, a service call, a declared response or error mapping—no heavy business logic, no sprawling queries. **Services** carry business rules: ownership, server-side grading, transaction coordination, and post-commit task launching, unit-testable without simulating HTTP. **Models** guard data integrity with database constraints (`UniqueConstraint`, `CheckConstraint`), not application checks alone, because the database is the last defense against concurrency races. Around them, disciplined infrastructure: environment settings, a task queue with idempotency guards, structured logging with request IDs, and health probes with their two meanings.",
-      "Within a single request, protection layers appear coherently: cheap rate limiting on sensitive endpoints, HttpOnly session auth, CSRF verification on every write, a narrow input schema rejecting with 422 before your logic, ownership inside the query returning a unified 404, grading computed server-side from answers never accepted ready-made, a fixed error envelope with stable code and request ID, and at least one structured log per request. Writes triggering slow work—certificate or email—enqueue an idempotent task after commit and return immediately; multi-step operations are wrapped in a transaction committing or rolling back entirely; lists are paginated with deterministic ordering and conservative limits.",
+      "The required architecture has boundaries a code review can inspect. **Routers** are thin: framework auth and CSRF, a service call, a declared response or error mapping—no heavy business logic, no sprawling queries. **Services** carry business rules: ownership, تصحيح من جهة الخادم, transaction coordination, and post-commit task launching, unit-testable without simulating HTTP. **Models** guard data integrity with database constraints (`UniqueConstraint`, `CheckConstraint`), not application checks alone, because the database is the last defense against concurrency races. Around them, disciplined infrastructure: environment settings, a task queue with حارس ثبات التكرارs, structured logging with request IDs, and health probes with their two meanings.",
+      "Within a single request, protection layers appear coherently: cheap rate limiting on sensitive endpoints, HttpOnly session auth, CSRF verification on every write, a narrow input schema rejecting with 422 before your logic, ownership inside the query returning a unified 404, grading computed من جهة الخادم from answers never accepted ready-made, a fixed error envelope with stable code and request ID, and at least one structured log per request. Writes triggering slow work—certificate or email—enqueue an idempotent task after commit and return immediately; multi-step operations are wrapped in a transaction committing or rolling back entirely; lists are paginated with deterministic ordering and conservative limits.",
       "Proving all of this works is a re-runnable verification system, not a screenshot: contract and security tests with a strict test client covering 401, 403, ownership 404, 422, and forged scores; ratcheted coverage that never drops; CI as a merge gate against real PostgreSQL. Operationally: clean `check --deploy`, collected fingerprinted static files, release-phase migrations, HTTPS with graduated HSTS, separate liveness and readiness probes, and backups with tested restores. All of it is bound by measurable acceptance criteria in the second section and a weighted rubric in the third: numbers, thresholds, evidence, and deductions declared before grading—production engineers define success before claiming it.",
     ],
     sections: [
@@ -1432,13 +1432,13 @@ print("all healthy -> live:", liveness(True), "ready:", readiness(True, True))
             "ابنِ شريحة عمودية واحدة كاملة أولًا — دخول وإنشاء تقدم وقائمة مرقمة باختباراتها ونشرها — ثم وسّع؛ فالشريحة المكتملة تثبت المعمارية كلها مبكرًا بينما بناء كل الميزات ثم لصق الأمن والاختبارات في النهاية ينتج ثغرات هيكلية. والجدول التالي حدود الطبقات التي سيفحصها المراجع؛ أي تسرب منطق عبر حد — استعلام متشعب في موجّه أو قاعدة ملكية في قالب — ملاحظة مراجعة صريحة لا ذوق شخصي.",
           ],
           en: [
-            "The binding minimum specification: registration, login, and logout with server-side sessions; courses and lessons with a paginated searchable list; learner progress owned by a user with ownership-scoped CRUD; an exam submitted as answers and graded server-side inside a transaction; a certificate or email issued by an idempotent background task after commit; and a rate-limited statistics or expensive-search endpoint. Anything beyond is optional extension after the foundation; a project with flawless fundamentals outscores a feature-wide project with broken security or no tests, and the third section's grading embodies this ordering in weights and deductions.",
+            "The binding minimum specification: registration, login, and logout with من جهة الخادم sessions; courses and lessons with a paginated searchable list; learner progress owned by a user with ownership-scoped CRUD; an exam submitted as answers and graded من جهة الخادم داخل معاملة; a certificate or email issued by an idempotent background task after commit; and a rate-limited statistics or expensive-search endpoint. Anything beyond is optional extension after the foundation; a project with flawless fundamentals outscores a feature-wide project with broken security or no tests, and the third section's grading embodies this ordering in weights and deductions.",
             "Build one complete vertical slice first—login, create progress, paginated list, with its tests and deployment—then expand; a finished slice proves the whole architecture early, while building all features then bolting on security and tests at the end produces structural holes. The table below gives the layer boundaries a reviewer will inspect; any logic leaking across a boundary—a sprawling query in a router, an ownership rule in a template—is an explicit review finding, not personal taste.",
           ],
         },
         code: {
           language: "python",
-          snippet: `# exams/services.py - business layer: grading + transaction + task
+          snippet: `# exams/services.py - طبقة العمل: تصحيح ومعاملة ومهمة
 from django.db import transaction
 
 from .models import ExamAttempt
@@ -1452,32 +1452,32 @@ class ExamNotFound(Exception):
 
 
 def submit_exam(user, course_slug: str, answers: dict) -> ExamAttempt:
-    # Ownership and existence collapse into one outcome for the API.
-    exam = get_published_exam(course_slug)  # raises ExamNotFound
+    # الملكية والوجود ينهاران في نتيجة واحدة للواجهة.
+    exam = get_published_exam(course_slug)  # يرفع ExamNotFound
     with transaction.atomic():
-        # Score is computed HERE from answers - never accepted from
-        # the client, whose input schema has no score field at all.
+        # الدرجة تُحسب هنا من الإجابات - لا تُقبل أبدًا من
+        # العميل الذي لا يملك مخطط مدخله حقل درجة أصلًا.
         score = grade_answers(exam, answers)
         attempt = ExamAttempt.objects.create(
             user=user, exam=exam, answers=answers,
             score=score, passed=score >= PASS_THRESHOLD,
         )
         if attempt.passed:
-            # Idempotent task, launched only after commit succeeds.
+            # مهمة ثابتة التكرار تُطلق بعد نجاح الالتزام فقط.
             transaction.on_commit(
                 lambda: issue_certificate.delay(attempt.id))
     return attempt
 
-# Router stays thin: auth + CSRF by framework, schema-validated input,
-# one service call, declared response/error mapping. Nothing else.`,
+# الموجّه يبقى نحيفًا: مصادقة وCSRF بالإطار ومدخل متحقق بالمخطط،
+# واستدعاء خدمة واحد وربط استجابة/خطأ معلن. لا شيء آخر.`,
           explanation: {
             ar: "خدمة تحمل التقييم الخادمي والمعاملة وإطلاق مهمة الشهادة بعد الالتزام، بينما يبقى الموجّه منسّقًا رقيقًا بين `HTTP` والخدمة.",
-            en: "A service carrying server-side grading, the transaction, and post-commit certificate-task launching, while the router stays a thin coordinator between HTTP and service.",
+            en: "A service carrying تصحيح من جهة الخادم, the transaction, and post-commit certificate-task launching, while the router stays a thin coordinator between HTTP and service.",
           },
           expectedOutput: `POST /api/v1/courses/django/exams/final/submit
 {"answers": {"q1": "a", "q2": "c"}}
 -> 201 {"score": 100, "passed": true}
-# Worker log after commit:
+# سجل العامل بعد الالتزام:
 [INFO] Task exams.tasks.issue_certificate[...] succeeded: 'issued'
 # Forged {"answers": {}, "score": 100} -> score computed as 0.`,
         },
@@ -1519,7 +1519,7 @@ def submit_exam(user, course_slug: str, answers: dict) -> ExamAttempt:
               ],
               cellsEn: [
                 "Services",
-                "Ownership, server-side grading, transactions, post-commit task launching",
+                "Ownership, تصحيح من جهة الخادم, transactions, post-commit task launching",
                 "HTTP request objects, status codes, error envelope",
                 "Unit tests and integration tests on a test database",
               ],
@@ -1577,13 +1577,13 @@ def submit_exam(user, course_slug: str, answers: dict) -> ExamAttempt:
             "معايير القبول التالية أرقام وعتبات وأدلة لا انطباعات، وتُفحص آليًا حيث أمكن: اختبارات بعدد وتغطية، وفحوص نشر نظيفة، وطلبات تحقق حقيقية، واستعادة نسخة موثقة. عرّفها قبل البناء واجعل كل معيار قابلًا لإعادة الفحص بأمر أو طلب واحد؛ فمعيار لا يستطيع مراجع التحقق منه بنفسه ليس معيارًا بل ادعاء.",
           ],
           en: [
-            "Trace an exam submission end to end: rate limiting on the submission endpoint, session auth, CSRF verification, a narrow answers schema with no score field, a service grading server-side inside a transaction and saving the attempt, an idempotent certificate task after commit on pass, and a 201 in a fixed envelope with a structured log carrying the request ID. Any failure becomes an error envelope with a stable code and no internal leak; another user's resource is a unified 404; the course list is paginated with deterministic ordering. If you can trace your request this way with no gap in the story, your design coheres; where the story stumbles is your next work site.",
+            "Trace an exam submission end to end: rate limiting on the submission endpoint, session auth, CSRF verification, a narrow answers schema with no score field, a service grading من جهة الخادم داخل معاملة and saving the attempt, an idempotent certificate task after commit on pass, and a 201 in a fixed envelope with a structured log carrying the request ID. Any failure becomes an error envelope with a stable code and no internal leak; another user's resource is a unified 404; the course list is paginated with deterministic ordering. If you can trace your request this way with no gap in the story, your design coheres; where the story stumbles is your next work site.",
             "The acceptance criteria below are numbers, thresholds, and evidence, not impressions, checked automatically where possible: test count and coverage, clean deployment checks, real verification requests, and a documented restore. Define them before building and make each criterion re-checkable by one command or request; a criterion a reviewer cannot verify themselves is not a criterion but a claim.",
           ],
         },
         code: {
           language: "python",
-          snippet: `# exams/api.py - thin router over the grading service
+          snippet: `# exams/api.py - موجّه نحيف فوق خدمة التصحيح
 from ninja import Router, Schema
 from ninja.security import django_auth
 
@@ -1593,7 +1593,7 @@ exams_router = Router(tags=["Exams"], auth=django_auth)
 
 
 class ExamSubmissionIn(Schema):
-    answers: dict[str, str]   # no score field exists to forge
+    answers: dict[str, str]   # لا حقل درجة لتزويره
 
 
 class ExamResultOut(Schema):
@@ -1614,16 +1614,16 @@ def submit_final_exam(request, course_slug: str, payload: ExamSubmissionIn):
                      "request_id": request.request_id}
     return 201, {"score": attempt.score, "passed": attempt.passed}
 
-# Rate limiting wraps this endpoint; CSRF is enforced API-wide;
-# every outcome logs one structured event with the request ID.`,
+# تحديد المعدل يغلّف هذه النقطة؛ وCSRF مفروض على الواجهة كلها؛
+# وكل نتيجة تسجل حدثًا مهيكلًا واحدًا بمعرّف الطلب.`,
           explanation: {
             ar: "موجّه رقيق بمخطط بلا درجة وخدمة تقييم خادمي وخطأ موحد بمعرّف طلب، ضمن تدفق تحميه طبقات المعدل والجلسة و`CSRF`.",
-            en: "A thin router with a score-less schema, server-side grading service, and unified error with request ID, inside a flow protected by rate-limit, session, and CSRF layers.",
+            en: "A thin router with a score-less schema, تصحيح من جهة الخادم service, and unified error with request ID, inside a flow protected by rate-limit, session, and CSRF layers.",
           },
           expectedOutput: `$ curl -s -b cookies.txt -H "X-CSRFToken: $TOKEN" -X POST \
     https://academy.example/api/v1/courses/django/exams/final/submit \
     -H "Content-Type: application/json" -d '{"answers":{"q1":"a"}}'
-{"score": 100, "passed": true}   # HTTP 201, certificate task enqueued`,
+{"score": 100, "passed": true}   # HTTP 201 ومهمة الشهادة أُدرجت`,
         },
         table: {
           title: {
@@ -1738,7 +1738,7 @@ def submit_final_exam(request, course_slug: str, payload: ExamSubmissionIn):
         },
         code: {
           language: "bash",
-          snippet: `# verify-delivery.sh - automatable acceptance evidence in one run
+          snippet: `# verify-delivery.sh - أدلة قبول قابلة للأتمتة في تشغيل واحد
 set -e
 echo "== deployment checks =="
 python manage.py check --deploy
@@ -1943,21 +1943,21 @@ All automatable criteria passed. Judgement items: see rubric.`,
         },
         solution: {
           language: "bash",
-          code: `# Vertical slice checklist - every layer proven before expanding
-# 1. Auth slice: session login + CSRF token endpoint
+          code: `# قائمة الشريحة العمودية - كل طبقة مثبتة قبل التوسع
+# 1. شريحة المصادقة: دخول جلسة ونقطة رمز CSRF
 curl -s -c cookies.txt https://academy.example/api/v1/auth/csrf
-# 2. Ownership-scoped write + paginated read
+# 2. كتابة مقيدة بالملكية وقراءة مقسمة صفحيًا
 curl -s -b cookies.txt -H "X-CSRFToken: $TOKEN" -X POST \
   https://academy.example/api/v1/progress/ \
   -H "Content-Type: application/json" \
   -d '{"course_slug": "django", "completed_lessons": 1}'
 curl -s -b cookies.txt "https://academy.example/api/v1/courses/?page=1"
-# 3. Contract + security tests green in CI (401/403/404/pagination)
+# 3. اختبارات عقد وأمان خضراء في CI (401/403/404/ترقيم)
 python manage.py test progress courses --parallel
-# 4. Deployed and verified, not assumed
+# 4. منشور ومتحقق لا مفترض
 python manage.py check --deploy
 curl -sf https://academy.example/api/v1/health/ready
-# Only now: expand to exams, tasks, certificates - on proven ground.`,
+# الآن فقط: توسّع للامتحانات والمهام والشهادات - على أرض مثبتة.`,
           explanation: {
             ar: "شريحة واحدة تثبت المصادقة والملكية والترقيم والاختبارات والنشر معًا، فتصبح كل ميزة لاحقة توسعًا فوق أرض مثبتة لا مغامرة جديدة.",
             en: "One slice proving auth, ownership, pagination, tests, and deployment together, making every later feature an expansion on proven ground, not a new adventure.",
@@ -1991,20 +1991,20 @@ curl -sf https://academy.example/api/v1/health/ready
         },
         solution: {
           language: "bash",
-          code: `# Hostile self-review: break it yourself before the grader does
-# Forged score must be ignored (computed server-side as 0):
+          code: `# مراجعة ذاتية عدائية: اكسره بنفسك قبل المصحح
+# الدرجة المزوّرة يجب تجاهلها (تُحسب خادميًا صفرًا):
 curl -s -b cookies.txt -H "X-CSRFToken: $TOKEN" -X POST \
   https://academy.example/api/v1/courses/django/exams/final/submit \
   -H "Content-Type: application/json" \
   -d '{"answers": {}, "score": 100}'
-# Others' ownership must be unified 404, token-less write 403,
-# sixth login attempt 429 - each asserted in the test suite too.
+# ملكية الآخرين 404 موحد وكتابة بلا رمز 403،
+# ومحاولة دخول سادسة 429 - كلها مؤكدة في مجموعة الاختبارات أيضًا.
 python manage.py test --parallel
 coverage report --fail-under=85
 python manage.py check --deploy
-# Dependency failure drill: pause DB -> ready 503, live stays 200.
-# Backup restore drill: restore to separate DB, compare counts.
-# Secret scan: grep code + logs for passwords/tokens/headers.
+# تمرين فشل تبعية: أوقف القاعدة -> جاهزية 503 وحيوية تبقى 200.
+# تمرين استعادة نسخة: استعد لقاعدة منفصلة وقارن الأعداد.
+# مسح أسرار: ابحث في الشيفرة والسجلات عن كلمات مرور/رموز/ترويسات.
 grep -RInE "(SECRET_KEY|PASSWORD) *= *['\"][^'\"]+['\"]" --include="*.py" . || true
 echo "Self-review complete: findings fixed or documented with evidence."`,
           explanation: {
@@ -2024,7 +2024,7 @@ echo "Self-review complete: findings fixed or documented with evidence."`,
     takeawaysEn: [
       "The capstone is a production simulation: one complete vertical slice first, then expansion; a flawless foundation beats wide, broken features.",
       "Reviewable layer boundaries: thin routers, business services, models with database constraints, disciplined infrastructure.",
-      "One coherent secure request: rate limit, session, CSRF, narrow schema, ownership in query, server-side grading, error envelope, request-ID log.",
+      "One coherent secure request: rate limit, session, CSRF, narrow schema, الملكية في الاستعلام, تصحيح من جهة الخادم, error envelope, request-ID log.",
       "Acceptance is numbers and re-checkable evidence: tests, coverage, deployment checks, health, and documented restore.",
       "A weighted rubric with deductions declared before grading makes engineering priorities explicit and fairness verifiable.",
     ],
@@ -2066,7 +2066,7 @@ echo "Self-review complete: findings fixed or documented with evidence."`,
       },
     ],
     playgroundMode: "readonly",
-    code: `# complete-capstone-demo.py - integrated request flow simulation
+    code: `# complete-capstone-demo.py - محاكاة تدفق طلب متكامل
 # (pure-Python simulation labelled as such: no Django/Ninja needed)
 from dataclasses import dataclass, field
 
@@ -2080,7 +2080,7 @@ class Attempt:
 
 ANSWER_KEY = {"q1": "a", "q2": "c"}
 PASS_THRESHOLD = 60
-CERTIFICATES: set[int] = set()       # idempotency guard for the task
+CERTIFICATES: set[int] = set()       # حارس ثبات التكرار for the task
 LOG: list[str] = []
 
 
@@ -2102,12 +2102,12 @@ class Backend:
             return 401, {"code": "UNAUTHORIZED", "request_id": request_id}
         if not csrf_ok:
             return 403, {"code": "CSRF_FAILED", "request_id": request_id}
-        answers = payload.get("answers", {})   # payload score ignored
+        answers = payload.get("answers", {})   # درجة الحمولة تُتجاهل
         correct = sum(answers.get(q) == a for q, a in ANSWER_KEY.items())
-        score = round(100 * correct / len(ANSWER_KEY))  # server-side
+        score = round(100 * correct / len(ANSWER_KEY))  # من جهة الخادم
         attempt = Attempt(user_id, score, score >= PASS_THRESHOLD)
-        self.attempts.append(attempt)          # inside a transaction
-        if attempt.passed:                     # after commit: task
+        self.attempts.append(attempt)          # داخل معاملة
+        if attempt.passed:                     # بعد الالتزام: مهمة
             LOG.append(issue_certificate(len(self.attempts)))
         LOG.append(f"request_completed status=201 request_id={request_id}")
         return 201, {"score": score, "passed": attempt.passed}
@@ -2119,7 +2119,7 @@ print(backend.submit_exam(10, False, {"answers": {}}, "r2"))
 print(backend.submit_exam(10, True,
       {"answers": {"q1": "a", "q2": "c"}, "score": 0}, "r3"))
 print(backend.submit_exam(10, True,
-      {"answers": {}, "score": 100}, "r4"))  # forged score ignored
+      {"answers": {}, "score": 100}, "r4"))  # الدرجة المزوّرة تُتجاهل
 print("task log:", LOG)
 
 # Output:

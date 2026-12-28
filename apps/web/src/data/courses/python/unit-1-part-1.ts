@@ -33,8 +33,14 @@ export const pythonUnit1Part1: CourseLesson[] = [
       "Write PEP 8–compliant Python using 4-space indentation, purposeful comments, and docstrings.",
       "Use `print()`, `input()`, and modern Python 3.12 f-strings cleanly while validating untrusted user input.",
     ],
-    explanationAr: [],
-    explanationEn: [],
+    explanationAr: [
+      "قبل أي مكتبة أو إطار، تحتاج أن ترى Python كما تعمل فعلًا: شيفرتك تُترجم إلى بايت كود (Bytecode) ثم تنفّذها آلة Python الافتراضية، وكل قيمة كائن له نوع وهوية، والمتغير مجرد اسم يشير إلى كائن لا صندوق يحتويه. هذا النموذج الذهني يفسّر لاحقًا كل ما يبدو غامضًا: لماذا تتشارك قائمتان التعديل نفسه، ولماذا يختلف `==` عن `is`، ولماذا المسافة البادئة جزء من اللغة لا زخرفة.",
+      "عمليًا ستبدأ فورًا: تثبيت Python 3.12، تشغيل أول برنامج، الطباعة بـ`print`، والتنسيق بـf-strings، مع قواعد PEP 8 التي تجعل شيفرتك مقروءة من أول يوم. شغّل كل مثال بنفسك وغيّر قيمة واحدة في كل مرة؛ فالملاحظة المباشرة لما يتغير هي أسرع طريق لبناء الحدس الصحيح.",
+    ],
+    explanationEn: [
+      "Before any library or framework, see Python as it really runs: your code compiles to bytecode executed by the Python virtual machine, every value is an object with a type and identity, and a variable is a name referring to an object, not a box containing it. This mental model later explains everything that seems mysterious: why two lists share a mutation, why `==` differs from `is`, and why indentation is part of the language, not decoration.",
+      "Practically, you start immediately: install Python 3.12, run your first program, print with `print`, and format with f-strings, following PEP 8 so your code is readable from day one. Run every example yourself and change one value at a time; directly observing what changes is the fastest way to build correct intuition.",
+    ],
     sections: [
       {
         title: {
@@ -500,8 +506,14 @@ if __name__ == "__main__":
       "Distinguish value equality (`==`) from object identity (`is`) and avoid the interning trap.",
       "Apply truthiness, short-circuit evaluation, and the walrus operator `:=` to write concise, safe expressions.",
     ],
-    explanationAr: [],
-    explanationEn: [],
+    explanationAr: [
+      "الأنواع الأساسية هي مفرداتك اليومية: `int` بدقة غير محدودة، و`float` بنظام IEEE 754 الذي يفسّر لماذا لا يساوي `0.1 + 0.2` العدد `0.3` تمامًا ومتى تستبدله بـ`Decimal` في المال، و`bool` بوصفه صنفًا فرعيًا من `int`، و`str` غير القابلة للتغيير مع التقطيع ودعم Unicode، و`None` بوصفها قيمة غياب صريحة لا صفرًا ولا نصًا فارغًا.",
+      "القاعدة التي تحميك من أخطاء صامتة: قارن القيم بـ`==` والهوية بـ`is`، ولا تستخدم `is` إلا مع `None` وأمثالها. جرّب كل معامل على قيم حدّية بنفسك، فمعظم أخطاء المبتدئين لا تأتي من جهل الصيغة بل من افتراض سلوك نوع لم يُختبر.",
+    ],
+    explanationEn: [
+      "The basic types are your daily vocabulary: `int` with unlimited precision, `float` in IEEE 754 explaining why `0.1 + 0.2` is not exactly `0.3` and when `Decimal` replaces it for money, `bool` as a subclass of `int`, immutable `str` with slicing and Unicode support, and `None` as an explicit absence, not zero or empty text.",
+      "The rule that protects you from silent bugs: compare values with `==` and identity with `is`, reserving `is` for `None` and its kin. Try every operator on edge values yourself; most beginner bugs come not from unknown syntax but from assuming untested type behavior.",
+    ],
     sections: [
       {
         title: {
@@ -952,8 +964,14 @@ print(f"bool subclass of int: {isinstance(True, int)}, sum={sum([True, False, Tr
       "Iterate idiomatically with `for`, `range()`, `enumerate()`, and `zip(..., strict=True)` instead of manual index counters.",
       "Control loops using `break`, `continue`, `pass`, and the loop `else` ('no-break') clause.",
     ],
-    explanationAr: [],
-    explanationEn: [],
+    explanationAr: [
+      "التحكم بالتدفق هو اتخاذ القرار داخل البرنامج: `if/elif/else` للفروع، والتعبير الشرطي المختصر للقيم، ومطابقة الأنماط الهيكلية `match/case` عندما تصف شكل البيانات لا قيمتها فقط، مع الحراس وأنماط القوائم والقواميس وفخ التقاط الأسماء الذي يحوّل ما تظنه ثابتًا إلى متغير جديد.",
+      "في الحلقات، فكّر بـ`for` على قابل للتكرار لا بعدّاد يدوي، واستخدم `range` و`enumerate` و`zip` لشيفرة نظيفة، وافهم جملة `else` للحلقات بوصفها «لم يحدث كسر». كل مثال هنا صغير عمدًا: شغّله، ثم اكسر شرطًا واحدًا ولاحظ تغيّر المسار.",
+    ],
+    explanationEn: [
+      "Control flow is decision-making inside the program: `if/elif/else` for branches, the conditional expression for values, and structural pattern matching `match/case` when you describe data shape, not just value, with guards, sequence and mapping patterns, and the name-capture trap that turns what you think is a constant into a new variable.",
+      "In loops, think `for` over an iterable, not a manual counter; use `range`, `enumerate`, and `zip` for clean code, and understand loop `else` as 'no break happened'. Every example is deliberately small: run it, then break one condition and watch the path change.",
+    ],
     sections: [
       {
         title: {

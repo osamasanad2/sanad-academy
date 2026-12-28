@@ -13,6 +13,12 @@ export const automationBodies: Record<string, MiniLessonBody> = {
       "Practical automation is not theory about saving time; it is connecting real tools by name: n8n, Make, Zapier, and IFTTT link Google Sheets, Telegram, WhatsApp, and your social accounts so data moves on its own instead of being copied and pasted again and again. Any task you do manually more than once a week — publishing a post, moving a customer request into a sheet, sending a first reply — is a candidate to become a workflow running in the background while you focus on decisions and work that needs a human.",
       "In this intensive program you learn the four tools with their real limits, not marketing promises: n8n is open source with free self-hosting and no task limits, while Make, Zapier, and IFTTT are ready-made cloud services with limited free plans and prices that rise with usage. You then build a real workflow for publishing, replies, and lead capture, and finish with safe, monitored automation and failure alerts, because automation you cannot see or stop is a risk, not a gain.",
     ],
+    prompt: {
+      titleAr: "برومبت حرفي جاهز للنسخ",
+      titleEn: "A literal copy-ready prompt",
+      textAr: "أريد أتمتة مهمة متكررة: [المهمة]. اسألني عن المدخلات والمخرجات وعدد مرات التكرار، ثم رشّح أداة واحدة (n8n أو Make أو Zapier) مع سبب الاختيار.",
+      textEn: "I want to automate a recurring task: [the task]. Ask me about inputs, outputs, and frequency, then recommend one tool (n8n, Make, or Zapier) with the reason.",
+    },
     sections: [
       {
         headingAr: "تشريح أي سير عمل: مشغّل وفلتر وإجراء وتوثيق",
@@ -97,6 +103,12 @@ export const automationBodies: Record<string, MiniLessonBody> = {
       "Ask developers about their first automation tool today and you will hear n8n often: an open-source tool where you build workflows visually with connected nodes on a canvas, link hundreds of ready services such as Telegram, Google Sheets, WhatsApp, and Gmail, and when ready nodes are not enough, write JavaScript inside a code node instead of hitting the tool's ceiling. That blend of visual and programmable is why developers love it.",
       "Its big advantage is self-hosting: run it on your small server or computer with no tool license fee, so no monthly task limits and no per-execution charges, and your data and your customers' data stay on your server, not with an intermediary company. The honest trade-off is that you own uptime, updates, backups, and security; free here means no tool fees, not no responsibility.",
     ],
+    prompt: {
+      titleAr: "برومبت حرفي جاهز للنسخ",
+      titleEn: "A literal copy-ready prompt",
+      textAr: "صمّم سير عمل n8n يستقبل بيانات نموذج [الحقول]، يتحقق منها، يحفظها في جدول، ويرسل لي تنبيهًا. اذكر العقد بالترتيب وإعدادات كل عقدة الأساسية.",
+      textEn: "Design an n8n workflow that receives form data [the fields], validates it, saves it to a sheet, and alerts me. List the nodes in order with each node's key settings.",
+    },
     sections: [
       {
         headingAr: "لماذا n8n قوية؟ ثلاث ركائز",
@@ -183,6 +195,12 @@ export const automationBodies: Record<string, MiniLessonBody> = {
       "n8n is not the only option. Make, Zapier, and IFTTT are ready cloud tools that run with no server and no maintenance: sign up, connect your accounts, build the workflow, and the company handles operations. The trade-off is that each has free-plan limits and prices rising with tasks and executions, so a wrong choice can mean overpaying monthly or your automation stopping mid-month at the cap.",
       "This is an honest comparison with no tool bias: each tool's real strengths and weaknesses, free limits stated plainly, and when paying is truly worth it versus wasteful. Prices and limits change over time, so treat any numbers you hear as a starting point to verify on the official pricing page, not a fixed truth to budget on for years.",
     ],
+    prompt: {
+      titleAr: "برومبت حرفي جاهز للنسخ",
+      titleEn: "A literal copy-ready prompt",
+      textAr: "قارن Make وZapier وIFTTT لحالتي: [حالة الاستخدام وعدد العمليات شهريًا]. رتّبها بالتكلفة والسهولة والحدود، واختر لي واحدة مع التبرير.",
+      textEn: "Compare Make, Zapier, and IFTTT for my case: [use case and monthly operations]. Rank them by cost, ease, and limits, and pick one for me with justification.",
+    },
     sections: [
       {
         headingAr: "شخصية كل أداة في سطر، ثم الجدول الكامل",
@@ -291,6 +309,12 @@ export const automationBodies: Record<string, MiniLessonBody> = {
       "This is the application everyone wants: content publishing automatically to Facebook, Instagram, and YouTube from one source, customer requests collected into a sheet untouched, and polite first replies on WhatsApp and Telegram confirming receipt instantly. Two complementary loops — publishing that logs its link, and a request that is saved, alerted, and answered — turn your sheet into a control room for content and customers, while you review and decide instead of copying and pasting all day.",
       "But with full honesty: platforms do not open every door to automation. Official publishing to Facebook and Instagram needs Meta permissions and review, the official WhatsApp Business platform charges per conversation and requires template approvals, and YouTube has daily upload quotas. A successful workflow designs around these limits using official channels, because unofficial tools bypassing them can get your account and number banned and lose the audience you built.",
     ],
+    prompt: {
+      titleAr: "برومبت حرفي جاهز للنسخ",
+      titleEn: "A literal copy-ready prompt",
+      textAr: "ابنِ سير عمل حقيقيًا: عند وصول عميل محتمل جديد من [المصدر]، أضفه إلى جدول، أرسل له رسالة ترحيب، ونبّهني فورًا. اذكر خطوات الاختبار قبل التفعيل.",
+      textEn: "Build a real workflow: when a new lead arrives from [the source], add it to a sheet, send a welcome message, and alert me instantly. Include testing steps before activation.",
+    },
     sections: [
       {
         headingAr: "نشر مجدول من مصدر واحد: جدول المحتوى",
@@ -389,6 +413,12 @@ export const automationBodies: Record<string, MiniLessonBody> = {
       "The program's final lesson protects everything you built: protected keys, limited permissions, clear execution logs, instant failure alerts, and one-click shutdown. Whether your tool is n8n, Make, or Zapier, automation reaching your accounts and customer data is a security responsibility; a system you monitor and can stop instantly is one you trust and expand, while a system running in the dark is a silent risk.",
       "Security here is a recurring habit, not a one-time setup: a short monthly review of connections, permissions, and logs, testing the failure alert yourself, and deleting forgotten workflows. Forgotten automation is a silent burden that can leak data or send wrong messages; managed automation is an asset saving your time daily with confidence.",
     ],
+    prompt: {
+      titleAr: "برومبت حرفي جاهز للنسخ",
+      titleEn: "A literal copy-ready prompt",
+      textAr: "راجع أتمتتي الحالية [وصفها] من زاوية الأمان: أين الأسرار، ما الصلاحيات الزائدة، ماذا يحدث عند الفشل، وكيف أضيف تنبيهًا وسجلًا دون تعقيد؟",
+      textEn: "Review my current automation [its description] for safety: where are the secrets, what permissions are excessive, what happens on failure, and how do I add alerting and logging without complexity?",
+    },
     sections: [
       {
         headingAr: "حماية المفاتيح وأقل صلاحية لكل ربط",

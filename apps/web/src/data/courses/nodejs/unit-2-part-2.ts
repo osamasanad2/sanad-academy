@@ -81,13 +81,13 @@ export interface UserProfile {
 
 const NOT_FOUND_SENTINEL = "__SANAD_NULL__";
 
-// Strict key builder: tenantId, userId, and role are mandatory for private data
+// باني مفتاح صارم: tenantId وuserId ودور إلزامية لبيانات خاصة
 export function buildPrivateProfileKey(
   tenantId: string,
   userId: string,
   role: UserProfile["role"],
 ): string {
-  // Reject control characters or wildcard separators in key segments
+  // ارفض أحرف تحكم أو فواصل بدل بمقاطع مفتاح
   for (const part of [tenantId, userId]) {
     if (!/^[a-zA-Z0-9_-]{1,64}$/.test(part)) {
       throw new Error(\`Invalid cache key segment: \${part}\`);
@@ -113,7 +113,7 @@ export class ProfileRepository {
   ): Promise<UserProfile | null> {
     const key = buildPrivateProfileKey(tenantId, userId, role);
 
-    // 1) Try Redis first; fail-open to DB if Redis is temporarily unavailable
+    // 1) جرّب Redis أولًا؛ وافشل مفتوحًا لقاعدة إن غاب Redis مؤقتًا
     try {
       const cached = await this.redis.get(key);
       if (cached === NOT_FOUND_SENTINEL) return null;
@@ -124,10 +124,10 @@ export class ProfileRepository {
       console.warn("[cache] Redis read failed; falling back to DB:", err);
     }
 
-    // 2) Cache miss -> query primary database
+    // 2) غياب تخزين -> استعلم قاعدة أساسية
     const profile = await this.loadFromDb(tenantId, userId);
 
-    // 3) Populate cache with explicit TTL (short TTL for negative cache)
+    // 3) املأ تخزينًا بـTTL صريح (TTL قصير لتخزين سلبي)
     const ttlSeconds = profile ? 300 : 20;
     const payload = profile ? JSON.stringify(profile) : NOT_FOUND_SENTINEL;
     try {
@@ -140,7 +140,7 @@ export class ProfileRepository {
   }
 
   async updateProfile(profile: UserProfile): Promise<void> {
-    // Write to source of truth first, then invalidate cache explicitly
+    // اكتب مصدر حقيقة أولًا ثم أبطل تخزينًا صراحة
     await this.updateInDb(profile);
     const key = buildPrivateProfileKey(
       profile.tenantId,
@@ -253,7 +253,7 @@ export interface StampedeRedis {
   set(key: string, value: string, options: { EX: number }): Promise<string | null>;
 }
 
-// Add +/- jitterRatio randomization to prevent synchronized key expirations
+// أضف عشوائية +/- jitterRatio لمنع انتهاءات مفاتيح متزامنة
 export function computeJitteredTtl(baseSeconds: number, jitterRatio = 0.15): number {
   const spread = Math.max(1, Math.floor(baseSeconds * jitterRatio));
   const offset = randomInt(-spread, spread + 1);
@@ -270,13 +270,13 @@ export class SingleFlightCache {
     baseTtlSeconds: number,
     loader: () => Promise<T>,
   ): Promise<T> {
-    // 1) Fast path: Redis hit
+    // 1) مسار سريع: إصابة Redis
     const cached = await this.redis.get(key);
     if (cached !== null) {
       return JSON.parse(cached) as T;
     }
 
-    // 2) Coalesce concurrent misses for the exact same key inside this process
+    // 2) ادمج غيابات متزامنة للمفتاح نفسه داخل عملية
     const existing = this.inFlight.get(key) as Promise<T> | undefined;
     if (existing) {
       return existing;
@@ -294,7 +294,7 @@ export class SingleFlightCache {
     try {
       return await loadPromise;
     } finally {
-      // Always release the in-flight entry on success OR failure
+      // حرّر مدخل جارٍ دائمًا عند نجاح أو فشل
       this.inFlight.delete(key);
     }
   }
@@ -353,7 +353,7 @@ export interface RateLimitDecision {
   retryAfterSeconds: number;
 }
 
-// Atomic Lua script: removes expired timestamps, checks quota, records member, sets PEXPIRE
+// سكربت Lua ذري: يزيل طوابع منتهية ويفحص حصة ويسجل عضوًا ويعيّن PEXPIRE
 export const SLIDING_WINDOW_LUA = \`
 local key = KEYS[1]
 local nowMs = tonumber(ARGV[1])
@@ -388,7 +388,7 @@ export class RedisSlidingWindowLimiter {
   ): Promise<RateLimitDecision> {
     const key = \`sanad:rl:sw:\${scope}:\${principalId}\`;
     const nowMs = Date.now();
-    // Unique member prevents colliding ZSET members within the same millisecond
+    // عضو فريد يمنع تصادم أعضاء ZSET بميلي ثانية نفسها
     const member = \`\${nowMs}:\${randomUUID()}\`;
 
     const [allowedFlag, remaining, retryAfterMs] = await this.redis.eval(
@@ -439,7 +439,7 @@ import type { RedisSlidingWindowLimiter } from "./sliding-window-rate-limiter.js
 
 const TRUSTED_PROXY_IPS = new Set(["127.0.0.1", "::1", "10.0.0.2"]);
 
-// Derive client IP safely: honor X-Forwarded-For ONLY when direct peer is a trusted proxy
+// اشتق IP عميل بأمان: كرّم X-Forwarded-For فقط عندما نظير مباشر وكيل موثوق
 export function resolveClientIp(req: IncomingMessage): string {
   const peerIp = req.socket.remoteAddress ?? "unknown";
   if (!TRUSTED_PROXY_IPS.has(peerIp)) {
@@ -447,7 +447,7 @@ export function resolveClientIp(req: IncomingMessage): string {
   }
   const forwarded = req.headers["x-forwarded-for"];
   if (typeof forwarded === "string" && forwarded.trim().length > 0) {
-    // Take the rightmost untrusted hop added by the trusted proxy
+    // خذ أقصى قفزة غير موثوقة يمينًا أضافها وكيل موثوق
     const hops = forwarded.split(",").map((ip) => ip.trim()).filter(Boolean);
     return hops.at(-1) ?? peerIp;
   }
@@ -739,7 +739,7 @@ export async function checkFixedWindow(
     ],
     playgroundMode: "readonly",
     code: `// complete-cache-and-ratelimit-demo.mjs (Node.js 22 LTS ESM)
-// Self-contained simulation of Redis Cache-Aside + Single-Flight + Sliding Window
+// محاكاة مكتملة ذاتيًا Redis Cache-Aside وSingle-Flight ونافذة منزلقة
 import { randomInt, randomUUID } from "node:crypto";
 import { setTimeout as delay } from "node:timers/promises";
 
@@ -762,7 +762,7 @@ class InMemoryRedisSim {
     return "OK";
   }
 
-  // Mirrors the exact atomic Sliding-Window Lua script logic
+  // يحاكي منطق سكربت Lua نافذة منزلقة ذري دقيق
   async slidingWindowCheck(key, limit, windowMs) {
     const now = Date.now();
     const list = (this.#zsets.get(key) ?? []).filter((item) => item.score > now - windowMs);
@@ -790,7 +790,7 @@ async function getUserCourseProgress(tenantId, userId) {
 
   const promise = (async () => {
     dbReads += 1;
-    await delay(40); // Simulated PostgreSQL query
+    await delay(40); // استعلام PostgreSQL محاكى
     const record = { tenantId, userId, completedLessons: 12 };
     const ttl = 60 + randomInt(-6, 7); // 60s +/- 10% jitter
     await redis.set(key, JSON.stringify(record), { EX: ttl });
@@ -805,13 +805,13 @@ async function getUserCourseProgress(tenantId, userId) {
   }
 }
 
-// 1) 10 concurrent misses for the same user -> coalesced into 1 DB query
+// 1) 10 غيابات متزامنة لمستخدم نفسه -> تندمج استعلام قاعدة واحد
 const batch = await Promise.all(
   Array.from({ length: 10 }, () => getUserCourseProgress("academy_1", "u_99")),
 );
 console.log("Coalesced results:", batch.length, "| Total DB reads:", dbReads);
 
-// 2) Sliding-window rate limiter: 3 requests per 10 seconds
+// 2) محدد معدل نافذة منزلقة: 3 طلبات لكل 10 ثوانٍ
 for (let attempt = 1; attempt <= 4; attempt += 1) {
   const decision = await redis.slidingWindowCheck("sanad:rl:sw:login:198.51.100.7", 3, 10_000);
   console.log(\`Attempt #\${attempt}:\`, decision);
@@ -1003,7 +1003,7 @@ export async function handleIssueCertificateRequest(
     jobId,
     type: "certificate.issue",
     enrollmentId,
-    // Deterministic key ties side effect to the business entity, not the HTTP retry
+    // مفتاح حتمي يربط أثرًا جانبيًا بكيان عمل لا إعادة HTTP
     idempotencyKey: \`certificate.issue:\${enrollmentId}\`,
     correlationId,
     enqueuedAt: new Date().toISOString(),
@@ -1066,7 +1066,7 @@ export interface RetryPolicy {
   maxDelayMs: number;
 }
 
-// Full Jitter: uniform random integer in [0, min(maxDelayMs, baseDelayMs * 2^(attempt-1))]
+// اهتزاز كامل: عدد عشوائي منتظم في [0, min(maxDelayMs, baseDelayMs * 2^(attempt-1))]
 export function computeFullJitterDelayMs(
   attempt: number,
   policy: RetryPolicy,
@@ -1206,7 +1206,7 @@ export type IdempotencyRecord =
   | { status: "completed"; resultSummary: string };
 
 export interface IdempotencyStore {
-  // Atomically acquires lease if absent or expired; returns existing record otherwise
+  // يكتسب عقدًا ذريًا إن غاب أو انتهى؛ ويعيد سجلًا قائمًا وإلا
   acquire(key: string, leaseMs: number): Promise<{ acquired: true } | { acquired: false; existing: IdempotencyRecord }>;
   markCompleted(key: string, resultSummary: string): Promise<void>;
   release(key: string): Promise<void>;
@@ -1224,7 +1224,7 @@ export async function runIdempotently(
     if (claim.existing.status === "completed") {
       return { status: "duplicate_skipped", summary: claim.existing.resultSummary };
     }
-    // Another worker currently holds an active lease -> defer cleanly
+    // عامل آخر يحمل عقدًا نشطًا حاليًا -> أجّل نظيفًا
     return { status: "in_progress" };
   }
 
@@ -1233,7 +1233,7 @@ export async function runIdempotently(
     await store.markCompleted(idempotencyKey, summary);
     return { status: "executed", summary };
   } catch (err) {
-    // Release lease so a later backoff retry can re-attempt safely
+    // حرّر عقدًا فتعيد إعادة تراجع لاحقة محاولة بأمان
     await store.release(idempotencyKey);
     throw err;
   }
@@ -1307,7 +1307,7 @@ export class GracefulWorker {
     this.shuttingDown = true;
     console.log(\`[worker] draining \${this.inFlight.size} in-flight jobs...\`);
 
-    // Wait for in-flight jobs or expire after gracePeriodMs
+    // انتظر مهام جارية أو انتهِ بعد gracePeriodMs
     const drainAll = Promise.allSettled([...this.inFlight]);
     const outcome = await Promise.race([
       drainAll.then(() => "drained" as const),
@@ -1315,7 +1315,7 @@ export class GracefulWorker {
     ]);
 
     if (outcome === "timed_out") {
-      // Signal remaining long jobs to abort cooperatively before pool close
+      // أشر لمهام طويلة متبقية بإجهاض تعاوني قبل إغلاق تجميعة
       this.stopController.abort(new Error("Worker shutdown grace period expired"));
       await Promise.allSettled([...this.inFlight]);
     }
@@ -1587,13 +1587,13 @@ const completedIdempotencyKeys = new Map();
 const dlq = [];
 
 async function processWebhookJob(job, attempt) {
-  // 1) Idempotency guard against at-least-once redelivery
+  // 1) حارس ثبات تكرار ضد إعادة تسليم مرة على الأقل
   if (completedIdempotencyKeys.has(job.idempotencyKey)) {
     console.log(\`[skip] Duplicate delivery skipped for \${job.idempotencyKey}\`);
     return;
   }
 
-  // 2) Simulate transient 503 on attempt 1, permanent 400 on bad payload
+  // 2) حاكِ 503 عابرًا بمحاولة 1 و400 دائمًا على حمولة سيئة
   if (job.kind === "invalid_payload") {
     throw new NonRetryableError("HTTP 400: missing recipient endpoint");
   }
@@ -1809,16 +1809,16 @@ export function applyStrictCors(
   req: IncomingMessage,
   res: ServerResponse,
 ): "preflight_handled" | "continue" | "rejected" {
-  // Always inform caches that CORS headers vary by Origin
+  // أعلم تخزينات دائمًا أن ترويسات CORS تختلف بأصل
   res.setHeader("Vary", "Origin");
 
   const origin = req.headers.origin;
   if (!origin) {
-    // Same-origin or non-browser client; no CORS headers needed
+    // أصل نفسه أو عميل غير متصفح؛ لا ترويسات CORS لازمة
     return "continue";
   }
 
-  // Exact match only: never echo arbitrary Origin or combine "*" with credentials
+  // مطابقة دقيقة فقط: لا تردد أصلًا اعتباطيًا أو تجمع "*" باعتماد أبدًا
   if (!ALLOWED_ORIGINS.has(origin)) {
     if (req.method === "OPTIONS") {
       res.writeHead(403, { "Content-Type": "application/json; charset=utf-8" });
@@ -1879,10 +1879,10 @@ function isBlockedIpv4(ip: string): boolean {
   const [a, b] = parts;
   if (a === 0 || a === 10 || a === 127) return true; // 0.0.0.0/8, 10.0.0.0/8, loopback
   if (a === 100 && b >= 64 && b <= 127) return true; // CGNAT 100.64.0.0/10
-  if (a === 169 && b === 254) return true;           // Link-local & cloud metadata
+  if (a === 169 && b === 254) return true;           // محلي رابط وبيانات سحابة وصفية
   if (a === 172 && b >= 16 && b <= 31) return true;  // Private 172.16.0.0/12
   if (a === 192 && b === 168) return true;           // Private 192.168.0.0/16
-  if (a >= 224) return true;                         // Multicast & reserved
+  if (a >= 224) return true;                         // بث متعدد ومحجوز
   return false;
 }
 
@@ -1892,12 +1892,12 @@ export function isBlockedIpAddress(ip: string): boolean {
   if (version === 4) return isBlockedIpv4(normalized);
   if (version === 6) {
     if (normalized === "::" || normalized === "::1") return true;
-    // Block IPv4-mapped IPv6 addresses like ::ffff:127.0.0.1 or ::ffff:a9fe:a9fe
+    // احجب عناوين IPv6 مخططة IPv4 كـ::ffff:127.0.0.1 أو ::ffff:a9fe:a9fe
     if (normalized.startsWith("::ffff:")) {
       const mapped = normalized.slice("::ffff:".length);
       return isIP(mapped) === 4 ? isBlockedIpv4(mapped) : true;
     }
-    // Block Unique Local (fc00::/7) and Link-Local (fe80::/10)
+    // احجب محليًا فريدًا (fc00::/7) ومحلي رابط (fe80::/10)
     if (
       normalized.startsWith("fc") ||
       normalized.startsWith("fd") ||
@@ -1910,7 +1910,7 @@ export function isBlockedIpAddress(ip: string): boolean {
     }
     return false;
   }
-  return true; // Unknown format -> fail closed
+  return true; // صيغة مجهولة -> افشل مغلقًا
 }
 
 export async function assertSafeOutboundUrl(rawUrl: string): Promise<URL> {
@@ -1941,7 +1941,7 @@ export async function safeOutboundFetch(rawUrl: string): Promise<Response> {
   const safeUrl = await assertSafeOutboundUrl(rawUrl);
   return fetch(safeUrl, {
     method: "POST",
-    redirect: "error", // Prevent open-redirect SSRF bypass to internal hosts
+    redirect: "error", // امنع تجاوز SSRF إعادة توجيه مفتوحة لمضيفين داخليين
     signal: AbortSignal.timeout(5000),
   });
 }`,
@@ -1974,17 +1974,17 @@ https://hooks.partner.example/events      -> Allowed (public IP, redirect: "erro
           snippet: `// prototype-pollution-defense.ts
 const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 
-// 1) Safe JSON parser stripping prototype-polluting keys at the boundary
+// 1) محلل JSON آمن يجرد مفاتيح ملوثة نموذج أولي عند حد
 export function safeJsonParse<T = unknown>(rawJson: string): T {
   return JSON.parse(rawJson, (key, value: unknown) => {
     if (FORBIDDEN_KEYS.has(key)) {
-      return undefined; // Drop dangerous keys during deserialization
+      return undefined; // أسقط مفاتيح خطرة أثناء فك تسلسل
     }
     return value;
   }) as T;
 }
 
-// 2) Allowlisted shallow patch for domain entities (never accept arbitrary keys)
+// 2) رقعة سطحية قائمة سماح لكيانات نطاق (لا تقبل مفاتيح اعتباطية أبدًا)
 export interface UserPreferences {
   locale: "ar" | "en";
   theme: "light" | "dark";
@@ -2014,7 +2014,7 @@ export function applyPreferencePatch(
   return next;
 }
 
-// 3) Null-prototype dictionary for arbitrary user-supplied tags
+// 3) قاموس نموذج أولي عدمي لوسوم يزودها مستخدم اعتباطيًا
 export function countTagsSafely(tags: readonly string[]): Record<string, number> {
   const counts: Record<string, number> = Object.create(null) as Record<string, number>;
   for (const tag of tags) {
@@ -2057,27 +2057,27 @@ export function applyApiSecurityHeaders(
   res: ServerResponse,
   isHttpsProduction: boolean,
 ): void {
-  // Remove framework fingerprinting header if present
+  // أزل ترويسة بصمة إطار إن حضرت
   res.removeHeader("X-Powered-By");
 
-  // Prevent browser MIME-type sniffing
+  // امنع شم نوع MIME متصفح
   res.setHeader("X-Content-Type-Options", "nosniff");
 
-  // Lock down API responses from script execution and iframe clickjacking
+  // اقفل استجابات واجهة من تنفيذ سكربت واختطاف نقر iframe
   res.setHeader(
     "Content-Security-Policy",
     "default-src 'none'; frame-ancestors 'none'",
   );
   res.setHeader("X-Frame-Options", "DENY");
 
-  // Prevent leaking sensitive paths/tokens in Referer headers
+  // امنع تسريب مسارات/رموز حساسة بترويسات Referer
   res.setHeader("Referrer-Policy", "no-referrer");
 
-  // Isolate cross-origin resource access
+  // اعزل وصول موارد عبر أصول
   res.setHeader("Cross-Origin-Opener-Policy", "same-origin");
   res.setHeader("Cross-Origin-Resource-Policy", "same-site");
 
-  // Enforce HTTPS for 1 year only when serving over TLS in production
+  // افرض HTTPS سنة فقط عند خدمة عبر TLS بإنتاج
   if (isHttpsProduction) {
     res.setHeader(
       "Strict-Transport-Security",
@@ -2424,16 +2424,16 @@ function safeParseJson(raw) {
   );
 }
 
-// 1) CORS exact-match check
+// 1) فحص مطابقة CORS دقيقة
 console.log("CORS valid origin:", checkCorsOrigin("https://app.sanad.example"));
 console.log("CORS spoofed origin:", checkCorsOrigin("https://app.sanad.example.evil.test"));
 
-// 2) SSRF IP filter check
+// 2) فحص مرشح IP ‏SSRF
 for (const ip of ["93.184.216.34", "127.0.0.1", "169.254.169.254", "::1", "10.0.4.12"]) {
   console.log(\`IP \${ip} restricted:\`, isRestrictedIp(ip));
 }
 
-// 3) Prototype pollution resistance
+// 3) مقاومة تلوث نموذج أولي
 const cleaned = safeParseJson('{"theme":"dark","__proto__":{"isAdmin":true}}');
 const dict = Object.assign(Object.create(null), cleaned);
 console.log("Parsed safe dict:", dict, "| Polluted Object.prototype?", ({}).isAdmin === true);`,

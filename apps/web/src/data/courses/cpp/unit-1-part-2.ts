@@ -1485,7 +1485,7 @@ public:
         for (int g : grades_) sum += g;
         return static_cast<double>(sum) / grades_.size();
     }
-    // Rule of Zero: no destructor/copy/move written by hand.
+    // قاعدة الصفر: لا مدمّر أو نسخ أو نقل مكتوب يدويًا.
 
 private:
     static void validateGrade(int grade) {
@@ -1549,7 +1549,7 @@ rejected: student name cannot be empty`,
 #include <string>
 #include <vector>
 
-// Student class from layer one is assumed above in the full project.
+// صنف Student من الطبقة الأولى أعلاه؛ والمقطع الأخير في الدرس يجمع الطبقات الثلاث في ملف واحد مكتمل بذاته.
 class Gradebook {
 public:
     void add(Student student) { students_.push_back(std::move(student)); }
@@ -1580,7 +1580,7 @@ public:
     }
 
 private:
-    std::vector<Student> students_;  // owning container, Rule of Zero
+    std::vector<Student> students_;  // حاوية مالكة، قاعدة الصفر
 };`,
           explanation: {
             ar: "حاوية مالكة وبحث بمحمول يعيد مؤشرًا أو عدمًا وتقرير مرتب بمؤشرات دون نسخ طلاب أو تدمير ترتيب إدخال؛ طبقة منطق بعقود واضحة.",
@@ -1705,10 +1705,76 @@ private:
         },
         code: {
           language: "cpp",
-          snippet: `#include <iostream>
+          snippet: `#include <algorithm>
+#include <iostream>
+#include <stdexcept>
 #include <string>
+#include <utility>
+#include <vector>
 
-// Gradebook and Student from previous layers assumed in full project.
+// الطبقة الأولى: طالب مغلف بثوابت — اسم غير فارغ ودرجات بين صفر ومئة
+class Student {
+public:
+    Student(std::string name, std::vector<int> grades)
+        : name_(std::move(name)), grades_(std::move(grades)) {
+        if (name_.empty()) {
+            throw std::invalid_argument("student name cannot be empty");
+        }
+        for (int g : grades_) validateGrade(g);
+    }
+    const std::string& name() const { return name_; }
+    double average() const {
+        if (grades_.empty()) return 0.0;
+        long long sum = 0;
+        for (int g : grades_) sum += g;
+        return static_cast<double>(sum) / static_cast<double>(grades_.size());
+    }
+
+private:
+    static void validateGrade(int grade) {
+        if (grade < 0 || grade > 100) {
+            throw std::invalid_argument("grade must be 0..100");
+        }
+    }
+    std::string name_;
+    std::vector<int> grades_;  // قاعدة الصفر: لا إدارة ذاكرة يدوية
+};
+
+// الطبقة الثانية: دفتر مالك للطلاب بعمليات إضافة وبحث وتقرير
+class Gradebook {
+public:
+    void add(Student student) { students_.push_back(std::move(student)); }
+
+    const Student* findByName(const std::string& name) const {
+        auto it = std::find_if(
+            students_.begin(), students_.end(),
+            [&name](const Student& s) { return s.name() == name; });
+        return it == students_.end() ? nullptr : &*it;
+    }
+
+    void printReport() const {
+        std::vector<const Student*> order;
+        order.reserve(students_.size());
+        for (const Student& s : students_) order.push_back(&s);
+        std::sort(order.begin(), order.end(),
+                  [](const Student* a, const Student* b) {
+                      return a->average() > b->average();
+                  });
+        for (const Student* s : order) {
+            std::cout << s->name() << " avg=" << s->average() << '\\n';
+        }
+        auto excellent = std::count_if(
+            students_.begin(), students_.end(),
+            [](const Student& s) { return s.average() >= 90.0; });
+        std::cout << "students=" << students_.size()
+                  << " excellent=" << excellent << '\\n';
+    }
+
+private:
+    std::vector<Student> students_;  // حاوية مالكة، قاعدة الصفر
+};
+
+// الطبقة الثالثة: واجهة أوامر متحقق منها — كل إدخال عدائي يُرفض بأدب
 int main() {
     Gradebook book;
     std::string command;
@@ -1756,7 +1822,7 @@ int main() {
                     std::cin.clear();
                     continue;
                 }
-                book.add(Student{name, grades});  // invariants validated
+                book.add(Student{name, grades});  // الثوابت تتحقق هنا
                 std::cout << "added: " << name << '\\n';
             } else {
                 std::cout << "unknown command; use add/search/report/quit\\n";
@@ -1771,8 +1837,10 @@ int main() {
             ar: "واجهة أوامر بسطر كامل وتحقق عددي ونطاقي واستثناءات ثوابت تتحول رفضًا مهذبًا؛ منطق الدفتر منفصل عن الإدخال وكل طبقة مختبرة وحدها.",
             en: "A full-line command interface with numeric and range validation and invariant exceptions turning into polite rejection; gradebook logic separated from input and each layer tested alone.",
           },
-          expectedOutput:
-            "Adding Sara with grades 95 88 100 prints added: Sara; report shows her average 94.3333; hostile grade 150 is rejected and the menu continues.",
+          expectedOutput: `command (add/search/report/quit): name: grade count: added: Sara
+command (add/search/report/quit): name: grade count: rejected: grade must be 0..100
+command (add/search/report/quit): Sara avg=94.3333
+students=1 excellent=1`,
         },
         callout: {
           kind: "security",

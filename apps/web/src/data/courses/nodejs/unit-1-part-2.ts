@@ -81,7 +81,7 @@ interface JobQueueEvents {
 
 export class JobQueue extends EventEmitter<JobQueueEvents> {
   constructor() {
-    // Route rejected async listeners into the 'error' event instead of crashing
+    // وجّه مستمعين غير متزامنين مرفوضين لحدث 'error' بدل انهيار
     super({ captureRejections: true });
   }
 
@@ -97,7 +97,7 @@ export class JobQueue extends EventEmitter<JobQueueEvents> {
 
 const queue = new JobQueue();
 
-// Mandatory: attach an 'error' listener BEFORE emitting any events
+// إلزامي: أرفق مستمع 'error' قبل إصدار أي أحداث
 queue.on("error", (err) => {
   console.error("[JobQueue error]", err.message);
 });
@@ -166,7 +166,7 @@ interface TelemetryReading {
 
 const broker = new EventEmitter();
 
-// Producer: emits a 'ready' event, then three readings
+// منتج: يصدر حدث 'ready' ثم ثلاث قراءات
 async function startSensorFeed(): Promise<void> {
   await delay(50);
   broker.emit("ready", { version: "2.1" });
@@ -180,13 +180,13 @@ async function startSensorFeed(): Promise<void> {
 async function run(): Promise<void> {
   void startSensorFeed();
 
-  // 1) Wait for a single lifecycle event with a 1-second hard deadline
+  // 1) انتظر حدث دورة حياة واحدًا بمهلة صلبة ثانية
   const [readyMeta] = (await once(broker, "ready", {
     signal: AbortSignal.timeout(1000),
   })) as [{ version: string }];
   console.log("Broker ready, protocol:", readyMeta.version);
 
-  // 2) Consume continuous events cleanly with AbortSignal cancellation
+  // 2) استهلك أحداثًا مستمرة نظيفًا بإلغاء AbortSignal
   const controller = new AbortController();
   let count = 0;
 
@@ -197,7 +197,7 @@ async function run(): Promise<void> {
       count += 1;
       console.log(\`#\${count} \${reading.sensorId}: \${reading.celsius}C\`);
       if (count === 3) {
-        controller.abort(); // Detaches listener cleanly and exits loop
+        controller.abort(); // يفصل مستمعًا نظيفًا ويخرج حلقة
       }
     }
   } catch (err) {
@@ -251,7 +251,7 @@ async function probeService(
   service: ServiceCheck,
   parentSignal?: AbortSignal,
 ): Promise<{ name: string; status: "up" }> {
-  // Combine caller cancellation with a strict 300ms per-service timeout
+  // ادمج إلغاء مستدعٍ بمهلة 300ms صارمة لكل خدمة
   const timeoutSignal = AbortSignal.timeout(300);
   const combinedSignal = parentSignal
     ? AbortSignal.any([parentSignal, timeoutSignal])
@@ -268,7 +268,7 @@ async function probeService(
 async function runHealthFanout(parentSignal?: AbortSignal): Promise<void> {
   const targets: ServiceCheck[] = [
     { name: "auth-service", latencyMs: 80 },
-    { name: "search-service", latencyMs: 600 }, // Exceeds 300ms timeout
+    { name: "search-service", latencyMs: 600 }, // يتجاوز مهلة 300ms
     { name: "billing-service", latencyMs: 120, shouldFail: true },
   ];
 
@@ -395,22 +395,22 @@ async function handleRequest(requestId: string, signal: AbortSignal): Promise<vo
 
   globalBus.on("broadcast", onBroadcast);
 
-  // Register cleanup tied to the request's AbortSignal
+  // سجّل تنظيفًا مربوطًا بـAbortSignal طلب
   const abortHandle = addAbortListener(signal, () => {
     globalBus.off("broadcast", onBroadcast);
   });
 
   try {
     globalBus.emit("broadcast", "system-sync");
-    // Simulate per-request work here...
+    // حاكِ عمل لكل طلب هنا...
   } finally {
-    // Always detach both the bus listener and the abort listener
+    // افصل مستمع ناقل ومستمع إجهاض معًا دائمًا
     globalBus.off("broadcast", onBroadcast);
     abortHandle[Symbol.dispose]();
   }
 }
 
-// Simulate 25 sequential requests: listener count stays 0 after completion
+// حاكِ 25 طلبًا متسلسلًا: عدد مستمعين يبقى صفرًا بعد إتمام
 for (let i = 1; i <= 25; i += 1) {
   const controller = new AbortController();
   await handleRequest(\`req-\${i}\`, controller.signal);
@@ -521,7 +521,7 @@ export async function waitForEventWithBudget<T>(
   }
 }
 
-// Quick verification
+// تحقق سريع
 const bus = new EventEmitter();
 const missed = await waitForEventWithBudget<string>(bus, "ready", 50);
 console.log("Missed result:", missed);
@@ -678,16 +678,16 @@ async function runTask(name, ms, signal) {
   return { name, ok: true };
 }
 
-// Emit startup signal after 40ms
+// أصدر إشارة بدء بعد 40ms
 setTimeout(() => coordinator.emit("bootstrapped", { pid: process.pid }), 40);
 
-// 1) Await one-off lifecycle event with a 500ms budget
+// 1) انتظر حدث دورة حياة لمرة بميزانية 500ms
 const [boot] = await once(coordinator, "bootstrapped", {
   signal: AbortSignal.timeout(500),
 });
 console.log("Coordinator ready on PID:", boot.pid);
 
-// 2) Parallel fan-out with a shared 250ms deadline and graceful degradation
+// 2) توزيع متوازٍ بمهلة 250ms مشتركة وتدهور رشيق
 const controller = new AbortController();
 const sharedSignal = AbortSignal.any([
   controller.signal,
@@ -967,7 +967,7 @@ export class HttpError extends Error {
 
 export async function readJsonBody<T = unknown>(
   req: IncomingMessage,
-  maxBytes = 16 * 1024, // 16 KiB default limit
+  maxBytes = 16 * 1024, // حد افتراضي 16 KiB
 ): Promise<T> {
   const contentType = req.headers["content-type"] ?? "";
   if (!contentType.toLowerCase().startsWith("application/json")) {
@@ -995,7 +995,7 @@ export async function readJsonBody<T = unknown>(
     totalBytes += chunk.byteLength;
 
     if (totalBytes > maxBytes) {
-      // Stop buffering immediately and drain/destroy to protect memory
+      // أوقف تخزينًا فورًا وفرّغ/دمّر لحماية ذاكرة
       req.destroy();
       throw new HttpError(
         413,
@@ -1052,14 +1052,14 @@ const server = createServer((req, res) => {
   res.end(JSON.stringify({ ok: true }));
 });
 
-// Explicit Slowloris & connection-exhaustion defenses (Node.js 22)
-server.keepAliveTimeout = 5_000;   // 5s idle keep-alive window
-server.headersTimeout = 10_000;    // Must be > keepAliveTimeout; caps slow headers
-server.requestTimeout = 30_000;    // Hard ceiling for full request + body
-server.maxHeadersCount = 64;       // Prevent excessive header flooding
-server.maxRequestsPerSocket = 100; // Rotate long-lived sockets periodically
+// دفاعات Slowloris واستنفاد اتصال صريحة (Node.js 22)
+server.keepAliveTimeout = 5_000;   // نافذة keep-alive خاملة 5 ثوانٍ
+server.headersTimeout = 10_000;    // يجب أكبر keepAliveTimeout؛ يقيّد ترويسات بطيئة
+server.requestTimeout = 30_000;    // سقف صلب لطلب وجسم كاملين
+server.maxHeadersCount = 64;       // امنع فيضان ترويسات مفرطًا
+server.maxRequestsPerSocket = 100; // دوّر مقابس طويلة عمر دوريًا
 
-// Handle malformed raw HTTP packets gracefully instead of leaking socket errors
+// عالج حزم HTTP خام مشوهة برشاقة بدل تسريب أخطاء مقبس
 server.on("clientError", (err, socket) => {
   if (!socket.writable) return;
   const code = (err as NodeJS.ErrnoException).code;
@@ -1223,7 +1223,7 @@ export const apiServer = createServer((req, res) => {
       return;
     }
 
-    // Log internal details ONLY on the server; never expose err.stack to clients
+    // سجّل تفاصيل داخلية على خادم فقط؛ لا تعرض err.stack لعملاء أبدًا
     console.error(
       JSON.stringify({
         level: "error",
@@ -1821,7 +1821,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
   });
 }
 
-// Safe for startup logs: masks every secret field
+// آمن لسجلات بدء: يحجب كل حقل سر
 export function getSafeConfigForLogs(config: AppConfig): Record<string, unknown> {
   const db = new URL(config.databaseUrl);
   return {
@@ -1865,7 +1865,7 @@ const execFile = promisify(execFileCb);
 
 const SAFE_REF_PATTERN = /^[a-zA-Z0-9._/-]{1,64}$/;
 
-// SAFE: invokes 'git' directly with an argument array (no shell)
+// آمن: يستدعي 'git' مباشرة بمصفوفة وسائط (لا صدفة)
 export async function getCommitSubject(
   repoDir: string,
   gitRef: string,
@@ -1879,10 +1879,10 @@ export async function getCommitSubject(
     ["show", "-s", "--format=%s", "--", gitRef],
     {
       cwd: repoDir,
-      shell: false,               // Never invoke /bin/sh
-      timeout: 5_000,             // Kill if child hangs > 5s
-      maxBuffer: 64 * 1024,       // Cap buffered stdout at 64 KiB
-      env: {                      // Minimal environment: do NOT leak DB secrets!
+      shell: false,               // لا تستدعِ /bin/sh أبدًا
+      timeout: 5_000,             // اقتل إن علّق ابن أكثر 5 ثوانٍ
+      maxBuffer: 64 * 1024,       // قيّد stdout مخزن عند 64 KiB
+      env: {                      // بيئة دنيا: لا تسرب أسرار قاعدة!
         PATH: process.env.PATH ?? "/usr/bin:/bin",
         LC_ALL: "C",
       },
@@ -1892,7 +1892,7 @@ export async function getCommitSubject(
   return stdout.trim();
 }
 
-// SAFE streaming alternative with spawn + AbortSignal
+// بديل تدفق آمن بـspawn وAbortSignal
 export async function streamLineCount(
   filePath: string,
   signal: AbortSignal,
@@ -2024,7 +2024,7 @@ getCommitSubject("/repo", "HEAD; whoami") -> Error: Invalid git reference format
         code: {
           language: "typescript",
           snippet: `// sandbox-job-client.ts
-// Main API NEVER runs user code directly; it delegates to an isolated runner service.
+// واجهة رئيسية لا تشغّل شيفرة مستخدم مباشرة أبدًا؛ تفوّض خدمة مشغّل معزولة.
 export interface CodeExecutionRequest {
   language: "javascript" | "python";
   sourceCode: string;
@@ -2047,7 +2047,7 @@ export async function submitToIsolatedRunner(
     throw new Error("Submitted source code exceeds 16 KiB limit");
   }
 
-  // Strictly bounded remote call to an isolated container/microVM runner
+  // استدعاء بعيد محدود حصرًا لمشغّل حاوية/microVM معزول
   const response = await fetch(\`\${runnerBaseUrl}/internal/execute\`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -2110,7 +2110,7 @@ export function registerGracefulShutdown(
     shuttingDown = true;
     console.log(\`Received \${signal}. Starting graceful shutdown...\`);
 
-    // Failsafe timer: does not keep the event loop alive on its own (.unref)
+    // مؤقت أمان: لا يبقي حلقة أحداث حية وحده (.unref)
     const forceTimer = setTimeout(() => {
       console.error("Graceful shutdown timed out; forcing exit.");
       process.exit(1);
@@ -2118,17 +2118,17 @@ export function registerGracefulShutdown(
     forceTimer.unref();
 
     try {
-      // 1) Signal in-flight background work and child processes to abort
+      // 1) أشر لعمل خلفية جارٍ وعمليات ابنة بالإجهاض
       shutdownController.abort(new Error(\`Shutdown triggered by \${signal}\`));
 
-      // 2) Stop accepting new connections and close idle keep-alive sockets
+      // 2) أوقف قبول اتصالات جديدة وأغلق مقابس keep-alive خاملة
       const serverClosed = new Promise<void>((resolve, reject) => {
         server.close((err) => (err ? reject(err) : resolve()));
       });
       server.closeIdleConnections();
       await serverClosed;
 
-      // 3) Close database / Redis pools cleanly
+      // 3) أغلق تجميعات قاعدة / Redis نظيفًا
       await Promise.allSettled(resources.map((r) => r.close()));
 
       console.log("Shutdown complete. Exiting cleanly.");
@@ -2145,7 +2145,7 @@ export function registerGracefulShutdown(
   process.once("SIGINT", () => void shutdown("SIGINT"));
 }
 
-// Usage wiring
+// توصيل استخدام
 const shutdownController = new AbortController();
 const server = createServer((_req, res) => {
   res.writeHead(200, { "Content-Type": "application/json" });
@@ -2444,7 +2444,7 @@ import { promisify } from "node:util";
 
 const execFile = promisify(execFileCb);
 
-// 1) Strict startup config validation (fail-fast)
+// 1) تحقق إعداد بدء صارم (فشل سريع)
 function loadConfig(env = process.env) {
   const port = Number(env.PORT ?? "3000");
   if (!Number.isInteger(port) || port < 1 || port > 65535) {
@@ -2460,7 +2460,7 @@ function loadConfig(env = process.env) {
 const config = loadConfig();
 console.log("Boot config:", { port: config.port, secret: "[REDACTED]" });
 
-// 2) Safe child process call (no shell, minimal env, timeout)
+// 2) استدعاء عملية ابنة آمن (لا صدفة وبيئة دنيا ومهلة)
 const { stdout: nodeVersion } = await execFile(process.execPath, ["--version"], {
   shell: false,
   timeout: 3_000,
@@ -2468,7 +2468,7 @@ const { stdout: nodeVersion } = await execFile(process.execPath, ["--version"], 
   env: { PATH: process.env.PATH ?? "/usr/bin:/bin" },
 });
 
-// 3) HTTP server with graceful SIGTERM/SIGINT shutdown
+// 3) خادم HTTP بإغلاق SIGTERM/SIGINT رشيق
 const shutdownController = new AbortController();
 const server = createServer((req, res) => {
   res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });

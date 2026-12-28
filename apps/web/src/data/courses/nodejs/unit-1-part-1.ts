@@ -100,7 +100,7 @@ export const nodejsUnit1Part1Lessons: CourseLesson[] = [
         },
         code: {
           language: "typescript",
-          snippet: `// Observing libuv threadpool concurrency (default UV_THREADPOOL_SIZE = 4)
+          snippet: `// مراقبة تزامن تجميعة خيوط libuv (default UV_THREADPOOL_SIZE = 4)
 import { scrypt } from "node:crypto";
 import { performance } from "node:perf_hooks";
 
@@ -119,7 +119,7 @@ function hashPasswordAsync(index: number): Promise<void> {
   });
 }
 
-// Launch 6 parallel scrypt tasks: with 4 pool threads, tasks 5 & 6 wait for a slot.
+// أطلق 6 مهام scrypt متوازية: بأربعة خيوط تجميعة تنتظر المهمتان 5 و6 خانة.
 await Promise.all(Array.from({ length: 6 }, (_, i) => hashPasswordAsync(i + 1)));`,
           explanation: {
             ar: "يُطلق المثال 6 عمليات `scrypt` متوازية لإظهار أثر حجم مجمع خيوط `libuv` الافتراضي (4 خيوط): تنهي أول 4 مهام في دفعة زمنية واحدة تقريبًا، بينما تستغرق المهمتان 5 و6 قرابة ضعف المدة لانتظارهما خيطًا متاحًا.",
@@ -206,7 +206,7 @@ await Promise.all(Array.from({ length: 6 }, (_, i) => hashPasswordAsync(i + 1)))
         },
         code: {
           language: "typescript",
-          snippet: `// Deterministic phase ordering inside an I/O callback (poll -> check -> timers)
+          snippet: `// ترتيب مراحل حتمي داخل نداء إدخال/إخراج (poll -> check -> timers)
 import { readFile } from "node:fs";
 
 readFile(import.meta.filename, () => {
@@ -243,7 +243,7 @@ readFile(import.meta.filename, () => {
         },
         code: {
           language: "typescript",
-          snippet: `// Exact scheduling priority: sync -> nextTick -> microtasks -> macrotasks (timers/check)
+          snippet: `// أولوية جدولة دقيقة: متزامن -> nextTick -> مهام صغرى -> مهام كبرى (timers/check)
 console.log("1. synchronous start");
 
 setTimeout(() => console.log("5. timer (setTimeout 0)"), 0);
@@ -286,13 +286,13 @@ console.log("2. synchronous end");`,
         },
         code: {
           language: "typescript",
-          snippet: `// Monitoring Event Loop lag and guarding against ReDoS with bounded linear validation
+          snippet: `// مراقبة تأخر حلقة الأحداث والحماية من ReDoS بتحقق خطي محدود
 import { monitorEventLoopDelay } from "node:perf_hooks";
 
 const histogram = monitorEventLoopDelay({ resolution: 20 });
 histogram.enable();
 
-// Safe bounded input check (linear O(n) time, no nested quantifiers like (a+)+$)
+// فحص مدخل محدود آمن (زمن خطي O(n) بلا محددات متداخلة كـ(a+)+$)
 const SAFE_USERNAME_PATTERN = /^[a-zA-Z0-9_-]{3,32}$/;
 
 export function isValidUsername(raw: string): boolean {
@@ -302,7 +302,7 @@ export function isValidUsername(raw: string): boolean {
   return SAFE_USERNAME_PATTERN.test(raw);
 }
 
-// Report p99 Event Loop delay in milliseconds
+// بلّغ تأخر حلقة أحداث p99 بالميلي ثانية
 setTimeout(() => {
   const p99Ms = (histogram.percentile(99) / 1e6).toFixed(2);
   console.log(\`Event Loop p99 delay: \${p99Ms} ms\`);
@@ -468,7 +468,7 @@ export async function sumSquaresChunked(
       const n = values[i] ?? 0;
       total += n * n;
     }
-    // Yield after each batch so pending I/O and timers are never starved
+    // تنازل بعد كل دفعة فلا يجوع إدخال/إخراج ومؤقتات معلقة أبدًا
     await yieldToEventLoop();
   }
   return total;
@@ -540,7 +540,7 @@ monitor.disable();`,
       },
     ],
     playgroundMode: "readonly",
-    code: `// Node.js 22 LTS — Event Loop phases, microtasks, and lag observability
+    code: `// Node.js 22 LTS — مراحل حلقة الأحداث ومهام صغرى ومراقبة تأخر
 import { readFile } from "node:fs";
 import { monitorEventLoopDelay } from "node:perf_hooks";
 
@@ -733,7 +733,7 @@ console.log("[2] Main script synchronous end");`,
         },
         code: {
           language: "typescript",
-          snippet: `// counter.ts (compiled/run as ESM with "type": "module")
+          snippet: `// counter.ts (يُترجم/يُشغّل ESM with "type": "module")
 export let requestCount = 0;
 
 export function incrementRequests(): number {
@@ -741,7 +741,7 @@ export function incrementRequests(): number {
   return requestCount;
 }
 
-// app.ts — ESM live binding + Node.js 22 import.meta helpers
+// app.ts — ربط ESM حي ومساعدو import.meta في Node.js 22
 import { join } from "node:path";
 import { incrementRequests, requestCount } from "./counter.js";
 
@@ -749,7 +749,7 @@ console.log("Before:", requestCount);
 incrementRequests();
 console.log("After (live binding updated):", requestCount);
 
-// Node.js 22 built-in ESM file/directory metadata
+// بيانات ملف/مجلد ESM مدمجة Node.js 22
 const configPath = join(import.meta.dirname, "config.json");
 console.log("Resolved config path:", configPath);`,
           explanation: {
@@ -849,7 +849,7 @@ console.log("Resolved config path:", configPath);`,
         },
         code: {
           language: "javascript",
-          snippet: `// Example modern Node.js 22 ESM package.json configuration
+          snippet: `// مثال إعداد package.json ESM حديث Node.js 22
 const packageManifest = {
   name: "@sanad/auth-core",
   version: "1.2.0",
@@ -898,7 +898,7 @@ console.log("Public entrypoints:", Object.keys(packageManifest.exports));`,
         },
         code: {
           language: "typescript",
-          snippet: `// Always use explicit node: specifiers for built-in modules
+          snippet: `// استخدم محددات node: صريحة لوحدات مدمجة دائمًا
 import { createHash } from "node:crypto";
 import { builtinModules, isBuiltin } from "node:module";
 
@@ -906,7 +906,7 @@ export function sha256Hex(input: string): string {
   return createHash("sha256").update(input, "utf8").digest("hex");
 }
 
-// Verify core module recognition programmatically
+// تحقق تعرف وحدة أساسية برمجيًا
 console.log("Is node:test built-in?", isBuiltin("node:test"));
 console.log("Is 'test' without prefix built-in?", isBuiltin("test"));
 console.log("Total built-in module identifiers:", builtinModules.length);
@@ -936,7 +936,7 @@ console.log("Digest prefix:", sha256Hex("sanad-academy").slice(0, 12));`,
         },
         code: {
           language: "typescript",
-          snippet: `// Programmatic CI policy check: verify engines, type=module, and risky lifecycle scripts
+          snippet: `// فحص سياسة CI برمجي: تحقق engines وtype=module وسكربتات دورة حياة خطرة
 interface PackageManifest {
   name: string;
   type?: string;
@@ -1213,7 +1213,7 @@ console.log(
       },
     ],
     playgroundMode: "readonly",
-    code: `// Node.js 22 LTS — ESM module inspection, node: built-ins, and manifest audit
+    code: `// Node.js 22 LTS — فحص وحدة ESM ومدمجات node: وتدقيق بيان
 import { readFile } from "node:fs/promises";
 import { isBuiltin } from "node:module";
 import { join } from "node:path";
@@ -1398,7 +1398,7 @@ try {
         },
         code: {
           language: "typescript",
-          snippet: `// Atomic file creation and safe FileHandle cleanup with node:fs/promises
+          snippet: `// إنشاء ملف ذري وتنظيف FileHandle آمن بـnode:fs/promises
 import { open, readFile } from "node:fs/promises";
 
 interface NodeErrnoException extends Error {
@@ -1426,7 +1426,7 @@ export async function createFileAtomically(
 ): Promise<boolean> {
   let handle;
   try {
-    // 'wx' fails atomically with EEXIST if the path already exists (no TOCTOU race)
+    // 'wx' يفشل ذريًا بـEEXIST إن وجد المسار (لا سباق TOCTOU)
     handle = await open(filePath, "wx", 0o600);
     await handle.writeFile(content, "utf8");
     return true;
@@ -1465,7 +1465,7 @@ export async function createFileAtomically(
         },
         code: {
           language: "typescript",
-          snippet: `// Strict path boundary guard preventing Path Traversal and sibling-prefix bypass
+          snippet: `// حارس حد مسار صارم يمنع اجتياز مسار وتجاوز بادئة شقيق
 import { isAbsolute, relative, resolve, sep } from "node:path";
 
 export function resolveContainedPath(baseDir: string, userPath: string): string {
@@ -1578,10 +1578,10 @@ try {
         },
         code: {
           language: "typescript",
-          snippet: `// Multi-byte UTF-8 byte length vs string.length, and safe chunk decoding
+          snippet: `// طول بايت UTF-8 متعدد مقابل string.length وفك قطع آمن
 import { StringDecoder } from "node:string_decoder";
 
-const greeting = "سند"; // 3 Arabic letters -> 6 UTF-8 bytes
+const greeting = "سند"; // 3 حروف عربية -> 6 بايت UTF-8
 const rawBytes = Buffer.from(greeting, "utf8");
 
 console.log({
@@ -1590,14 +1590,14 @@ console.log({
   hexBytes: rawBytes.toString("hex"),
 });
 
-// Split right in the middle of the second Arabic letter (byte 3 of 6)
+// اقسم منتصف حرف عربي ثانٍ تمامًا (بايت 3 من 6)
 const part1 = rawBytes.subarray(0, 3);
 const part2 = rawBytes.subarray(3);
 
-// Naive toString corrupts the split character:
+// toString ساذج يفسد حرفًا مقسومًا:
 console.log("Naive decode:", part1.toString("utf8") + part2.toString("utf8"));
 
-// StringDecoder preserves incomplete UTF-8 sequences cleanly across chunks:
+// StringDecoder يحفظ تسلسلات UTF-8 ناقصة نظيفًا عبر قطع:
 const decoder = new StringDecoder("utf8");
 const safeText = decoder.write(part1) + decoder.write(part2) + decoder.end();
 console.log("Safe StringDecoder:", safeText);`,
@@ -1626,19 +1626,19 @@ console.log("Safe StringDecoder:", safeText);`,
         },
         code: {
           language: "typescript",
-          snippet: `// Safe zero-filled allocation with Buffer.alloc vs wiping sensitive buffers
-const safePacket = Buffer.alloc(16); // Guaranteed all 0x00 bytes
+          snippet: `// تخصيص مصفّر آمن بـBuffer.alloc مقابل مسح مخازن حساسة
+const safePacket = Buffer.alloc(16); // كل البايتات 0x00 مضمونة
 const written = safePacket.write("SANAD", 0, "utf8");
 
 console.log("Bytes written:", written);
 console.log("Remaining padding is strictly zero:", safePacket.subarray(written).every((b) => b === 0));
 
-// When holding short-lived secrets in memory, explicitly zero the buffer after use
+// عند حمل أسرار قصيرة عمر بالذاكرة صفّر المخزن صراحة بعد استخدام
 const secretKeyBuffer = Buffer.from("ephemeral-signing-material", "utf8");
 try {
   console.log("Using key bytes:", secretKeyBuffer.byteLength);
 } finally {
-  // Wipe sensitive bytes from memory once no longer needed
+  // امسح بايتات حساسة من ذاكرة عند انتهاء حاجتها
   secretKeyBuffer.fill(0);
 }
 console.log("Wiped:", secretKeyBuffer.every((b) => b === 0));`,
@@ -1741,7 +1741,7 @@ export async function readSafeDocument(
     throw new Error("Path traversal rejected");
   }
 
-  // Re-validate after resolving symlinks on disk
+  // أعد تحقق بعد حل روابط رمزية على قرص
   const physicalRoot = await realpath(logicalRoot);
   const physicalTarget = await realpath(logicalTarget);
   if (!isInsideRoot(physicalRoot, physicalTarget)) {
@@ -1874,7 +1874,7 @@ console.log("Decoded text:", decodeFrame(packet));`,
       },
     ],
     playgroundMode: "readonly",
-    code: `// Node.js 22 LTS — Safe path containment, fs/promises, and UTF-8 Buffer handling
+    code: `// Node.js 22 LTS — احتواء مسار آمن وfs/promises ومعالجة مخزن UTF-8
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { isAbsolute, join, relative, resolve, sep } from "node:path";
@@ -1898,11 +1898,11 @@ try {
   const text = "مرحبًا بكم في Node.js 22";
   const byteSize = Buffer.byteLength(text, "utf8");
 
-  // Atomic exclusive creation (no TOCTOU race)
+  // إنشاء حصري ذري (لا سباق TOCTOU)
   await writeFile(notePath, text, { encoding: "utf8", flag: "wx", mode: 0o600 });
   const loaded = await readFile(notePath, "utf8");
 
-  // Safe zero-filled allocation
+  // تخصيص مصفّر آمن
   const header = Buffer.alloc(4);
   header.writeUInt32BE(byteSize, 0);
 
@@ -2067,7 +2067,7 @@ try {
         },
         code: {
           language: "typescript",
-          snippet: `// Streaming a generated NDJSON dataset in O(1) memory with Readable.from
+          snippet: `// تدفق مجموعة NDJSON مولّدة بذاكرة O(1) بـReadable.from
 import { Readable } from "node:stream";
 
 async function* generateAuditLines(count: number): AsyncGenerator<string> {
@@ -2171,16 +2171,16 @@ console.log({ lineCount, totalBytes });`,
         },
         code: {
           language: "typescript",
-          snippet: `// Respecting backpressure manually with .write() and once(stream, "drain")
+          snippet: `// احترام ضغط خلفي يدويًا بـ.write() وonce(stream, "drain")
 import { once } from "node:events";
 import { Writable } from "node:stream";
 
-// Simulate a slow sink with a tiny 32-byte highWaterMark
+// حاكِ مصرفًا بطيئًا بـhighWaterMark صغير 32 بايت
 const slowSink = new Writable({
   highWaterMark: 32,
   write(chunk: Buffer, _encoding, callback) {
     setTimeout(() => {
-      // Pretend writing to a slow network or disk takes 5 ms per chunk
+      // تظاهر كتابة لشبكة أو قرص بطيء تأخذ 5ms لكل قطعة
       callback();
     }, 5);
   },
@@ -2225,7 +2225,7 @@ console.log("Completed cleanly with backpressure pauses:", drainPauses);`,
         },
         code: {
           language: "typescript",
-          snippet: `// Production-grade compression pipeline with automatic cleanup and timeout
+          snippet: `// خط ضغط درجة إنتاج بتنظيف تلقائي ومهلة
 import { createReadStream, createWriteStream } from "node:fs";
 import { mkdtemp, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -2277,7 +2277,7 @@ try {
         },
         code: {
           language: "typescript",
-          snippet: `// Enforcing strict maximum byte limits inside pipeline() to defeat DoS & gzip bombs
+          snippet: `// فرض حدود بايت قصوى صارمة داخل pipeline() لهزيمة DoS وقنابل gzip
 import { Readable, Transform, Writable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 
@@ -2311,7 +2311,7 @@ export function createMaxBytesGuard(maxBytes: number): Transform {
   });
 }
 
-// Demonstrate immediate abort when an oversized stream exceeds 64 bytes
+// اعرض إجهاضًا فوريًا عند تجاوز تدفق ضخم 64 بايت
 const oversizedSource = Readable.from([
   Buffer.alloc(40, 0x61),
   Buffer.alloc(40, 0x62),
@@ -2452,7 +2452,7 @@ export function createErrorLogFilter(): Transform {
   });
 }
 
-// Test with a JSON line intentionally split across two chunks
+// اختبر سطر JSON مقسومًا قصدًا عبر قطعتين
 const chunks = [
   Buffer.from('{"level":"INFO","msg":"ok"}\\n{"level":"ERR'),
   Buffer.from('OR","msg":"db timeout"}\\n{"level":"ERROR","msg":"disk full"}'),
@@ -2610,7 +2610,7 @@ console.log("Safe bounded body:", body.toString("utf8"));`,
       },
     ],
     playgroundMode: "readonly",
-    code: `// Node.js 22 LTS — Constant-memory gzip + gunzip pipeline with byte-limit guard
+    code: `// Node.js 22 LTS — خط gzip وgunzip ذاكرة ثابتة بحارس حد بايت
 import { Readable, Transform, Writable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import { createGunzip, createGzip } from "node:zlib";
@@ -2643,7 +2643,7 @@ const counterSink = new Writable({
   },
 });
 
-// Round-trip compress -> decompress -> enforce post-decompression byte cap
+// رحلة ضغط -> فك -> فرض سقف بايت بعد فك
 await pipeline(
   Readable.from(logLines()),
   createGzip(),

@@ -63,7 +63,7 @@ export const nodejsUnit2Part1Lessons: CourseLesson[] = [
         },
         code: {
           language: "typescript",
-          snippet: `// Strict layered boundaries: Domain types -> Repository interface -> Service
+          snippet: `// حدود طبقات صارمة: أنواع نطاق -> واجهة مستودع -> خدمة
 export interface CourseRecord {
   readonly id: string;
   readonly slug: string;
@@ -99,7 +99,7 @@ export class CourseService {
   async createCourse(dto: CreateCourseDto): Promise<CourseRecord> {
     const existing = await this.repo.findBySlug(dto.slug);
     if (existing) {
-      // Domain exception: Service never writes HTTP responses directly
+      // استثناء نطاق: خدمة لا تكتب استجابات HTTP مباشرة أبدًا
       throw new ConflictError("A course with this slug already exists.");
     }
     return this.repo.insert(dto);
@@ -275,7 +275,7 @@ export function validateCreateCourseInput(raw: unknown): {
     throw new ValidationError("One or more input fields are invalid.", errors);
   }
 
-  // Explicit allow-list return blocks mass-assignment of unexpected fields like isAdmin
+  // إعادة قائمة سماح صريحة تحجب إسنادًا جماعيًا لحقول غير متوقعة كـisAdmin
   return {
     slug,
     title,
@@ -387,7 +387,7 @@ export function mapErrorToHttpResponse(err: unknown, requestId: string): MappedH
     };
   }
 
-  // Never forward raw Error.message, err.stack, or DB driver properties to HTTP clients
+  // لا تمرر Error.message خامًا أو err.stack أو خصائص مشغّل قاعدة لعملاء HTTP أبدًا
   return {
     statusCode: 500,
     body: {
@@ -488,7 +488,7 @@ export async function runController(
     const mapped = mapErrorToHttpResponse(err, requestId);
 
     if (mapped.shouldLogStack) {
-      // Structured server-side log only; never include Cookie/Authorization headers
+      // سجل خادمي مهيكل فقط؛ لا تشمل ترويسات Cookie/Authorization أبدًا
       console.error(
         JSON.stringify({
           level: "error",
@@ -707,7 +707,7 @@ export function toSafeErrorResponse(err: unknown, requestId: string) {
   };
 }
 
-// Verify operational validation error
+// تحقق خطأ تحقق تشغيلي
 const validationRes = toSafeErrorResponse(
   new DomainError(400, "VALIDATION_ERROR", "Invalid input.", { title: ["Too short."] }),
   "req-101",
@@ -715,7 +715,7 @@ const validationRes = toSafeErrorResponse(
 assert.equal(validationRes.statusCode, 400);
 assert.deepEqual(validationRes.body.field_errors, { title: ["Too short."] });
 
-// Verify raw DB error is completely redacted
+// تحقق خطأ قاعدة خام محجوب تمامًا
 const simulatedDbError = Object.assign(new Error('relation "users_secret" does not exist'), {
   code: "42P01",
   detail: "internal schema info",
@@ -786,7 +786,7 @@ console.log("Error redaction assertions passed.");`,
       },
     ],
     playgroundMode: "readonly",
-    code: `// Node.js 22 LTS — Layered REST handler with strict validation & structured ErrorResponse
+    code: `// Node.js 22 LTS — معالج REST طبقي بتحقق صارم وErrorResponse مهيكل
 import { randomUUID } from "node:crypto";
 
 interface ErrorResponse {
@@ -1055,7 +1055,7 @@ console.log("Wrong media:", await handleCreateCourse(service, "text/plain", "raw
         },
         code: {
           language: "typescript",
-          snippet: `// Strict environment-driven PostgreSQL Pool configuration (using pg-compatible types)
+          snippet: `// إعداد تجميعة PostgreSQL صارم تقوده بيئة (بأنواع متوافقة pg)
 export interface PoolConfig {
   readonly connectionString: string;
   readonly max: number;
@@ -1068,7 +1068,7 @@ export interface PoolConfig {
 export function buildPgPoolConfig(env: NodeJS.ProcessEnv = process.env): PoolConfig {
   const connectionString = env.DATABASE_URL;
   if (!connectionString || !connectionString.startsWith("postgres")) {
-    // Fail fast at startup without ever logging the secret value
+    // افشل سريعًا عند بدء دون تسجيل قيمة سر أبدًا
     throw new Error("Missing or invalid DATABASE_URL environment variable.");
   }
 
@@ -1096,7 +1096,7 @@ export interface ManagedPool {
 
 export function registerPoolLifecycle(pool: ManagedPool): void {
   pool.on("error", (err) => {
-    // Never crash the process on an idle backend disconnect; log safely
+    // لا تنهر عملية عند قطع خلفية خاملة أبدًا؛ سجّل بأمان
     console.error(JSON.stringify({ level: "error", event: "pg_idle_client_error", message: err.message }));
   });
 
@@ -1177,7 +1177,7 @@ export interface StudentRow {
   readonly created_at: string;
 }
 
-// Static allow-list for dynamic ORDER BY (identifiers cannot use $1 placeholders)
+// قائمة سماح ثابتة لـORDER BY ديناميكي (معرفات لا تستخدم نائبات $1)
 const SORT_SQL_MAP = {
   created_at_desc: "created_at DESC, id DESC",
   created_at_asc: "created_at ASC, id ASC",
@@ -1283,12 +1283,12 @@ export async function withTransaction<T>(
     try {
       await client.query("ROLLBACK");
     } catch {
-      // If ROLLBACK itself fails, socket state is unknown -> destroy instead of reusing
+      // إن فشل ROLLBACK نفسه فحالة مقبس مجهولة -> دمّر بدل إعادة استخدام
       shouldDestroy = true;
     }
     throw err;
   } finally {
-    // Guaranteed cleanup on every success or error path so the pool never leaks
+    // تنظيف مضمون بكل مسار نجاح أو خطأ فلا تتسرب تجميعة أبدًا
     client.release(shouldDestroy);
   }
 }
@@ -1299,7 +1299,7 @@ export async function enrollStudentInCohort(
   studentId: string,
 ): Promise<{ enrollmentId: string }> {
   return withTransaction(pool, async (client) => {
-    // Row-level lock prevents two concurrent requests from taking the last seat
+    // قفل مستوى صف يمنع طلبين متزامنين من أخذ مقعد أخير
     const cohort = await client.query<{ seats_left: number }>(
       "SELECT seats_left FROM cohorts WHERE id = $1 FOR UPDATE",
       [cohortId],
@@ -1517,7 +1517,7 @@ export async function runInTransaction<T>(
   }
 }
 
-// Self-contained verification harness
+// هيكل تحقق مكتمل ذاتيًا
 const executed: string[] = [];
 let releaseCount = 0;
 const fakePool: TxPool = {
@@ -1703,7 +1703,7 @@ console.log("Safe parameterized query:", built.text);`,
       },
     ],
     playgroundMode: "readonly",
-    code: `// Node.js 22 LTS — Transactional PostgreSQL Pool pattern with guaranteed client.release()
+    code: `// Node.js 22 LTS — نمط تجميعة PostgreSQL معاملاتي بـclient.release() مضمون
 interface RowMap {
   readonly [column: string]: unknown;
 }
@@ -1737,7 +1737,7 @@ async function withTransaction<T>(pool: Pool, fn: (client: PoolClient) => Promis
   }
 }
 
-// Simulated in-memory PostgreSQL pool demonstrating atomicity and release cleanup
+// تجميعة PostgreSQL ذاكرة محاكاة تعرض ذرية وتنظيف تحرير
 let seatsLeft = 1;
 const enrollments: Array<{ cohortId: string; studentId: string }> = [];
 let activeCheckedOut = 0;
@@ -1997,7 +1997,7 @@ export async function hashPassword(plainPassword: string): Promise<string> {
   if (plainPassword.length < 10 || plainPassword.length > 128) {
     throw new RangeError("Password must be between 10 and 128 characters.");
   }
-  // Unique 128-bit CSPRNG salt per user defeats rainbow tables
+  // ملح CSPRNG فريد 128-bit لكل مستخدم يهزم جداول قوس قزح
   const salt = randomBytes(16);
   const derived = await deriveScryptKey(plainPassword, salt, {
     N: SCRYPT_N,
@@ -2024,7 +2024,7 @@ export async function verifyPassword(plainPassword: string, storedRecord: string
   }
 
   const actual = await deriveScryptKey(plainPassword, salt, { N, r, p });
-  // timingSafeEqual requires equal byte lengths; check lengths first
+  // timingSafeEqual يتطلب أطوال بايت متساوية؛ افحص أطوالًا أولًا
   if (actual.byteLength !== expected.byteLength) {
     return false;
   }
@@ -2160,7 +2160,7 @@ export function serializeSessionCookie(
     throw new Error("Invalid session token encoding.");
   }
 
-  // In local HTTP-only dev without TLS, __Host- requires HTTPS; always enforce in production
+  // بتطوير HTTP محلي دون TLS يتطلب __Host- HTTPS؛ افرض بإنتاج دائمًا
   const cookieName = isProduction ? SESSION_COOKIE_NAME : "sid";
   const attributes = [
     \`\${cookieName}=\${rawSessionToken}\`,
@@ -2259,12 +2259,12 @@ export function verifyCsrfProtection(params: {
     return true;
   }
 
-  // 1. Strict Origin allow-list verification
+  // 1. تحقق قائمة سماح أصل صارم
   if (!params.originHeader || !params.allowedOrigins.has(params.originHeader)) {
     return false;
   }
 
-  // 2. Constant-time comparison of session-bound synchronizer token
+  // 2. مقارنة زمن ثابت لرمز مزامنة مربوط جلسة
   if (!params.csrfHeader) {
     return false;
   }
@@ -2569,7 +2569,7 @@ console.log("All 4 CSRF guard assertions passed.");`,
       },
     ],
     playgroundMode: "readonly",
-    code: `// Node.js 22 LTS — End-to-end scrypt auth, session rotation, hardened cookies, and CSRF check
+    code: `// Node.js 22 LTS — مصادقة scrypt طرف لطرف وتدوير جلسة وكوكيز محصنة وفحص CSRF
 import { createHash, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
 
 function scryptAsync(password: string, salt: Buffer): Promise<Buffer> {
@@ -2597,11 +2597,11 @@ async function verifyPassword(password: string, stored: string): Promise<boolean
 const sessions = new Map<string, { userId: string; csrfToken: string }>();
 const digest = (raw: string) => createHash("sha256").update(raw).digest("hex");
 
-// 1. Register & verify password
+// 1. سجّل وتحقق كلمة مرور
 const storedHash = await hashPassword("Sanad-Academy-2026!");
 const passwordOk = await verifyPassword("Sanad-Academy-2026!", storedHash);
 
-// 2. Rotate pre-login session ID to defeat session fixation
+// 2. دوّر معرّف جلسة قبل دخول لهزيمة تثبيت جلسة
 const preLoginToken = randomBytes(32).toString("base64url");
 sessions.set(digest(preLoginToken), { userId: "anonymous", csrfToken: "old" });
 
@@ -2612,10 +2612,10 @@ const newSessionToken = randomBytes(32).toString("base64url");
 const csrfToken = randomBytes(32).toString("base64url");
 sessions.set(digest(newSessionToken), { userId: "user-42", csrfToken });
 
-// 3. Emit hardened Set-Cookie header (never log raw session tokens in real production logs)
+// 3. أصدر ترويسة Set-Cookie محصنة (لا تسجل رموز جلسة خامًا بسجلات إنتاج حقيقية أبدًا)
 const setCookie = \`__Host-sid=<redacted>; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=28800\`;
 
-// 4. Verify CSRF on mutating POST
+// 4. تحقق CSRF على POST مغيّر
 const session = sessions.get(digest(newSessionToken));
 const csrfValid =
   session !== undefined &&
@@ -2900,7 +2900,7 @@ export function verifyWebhookSignature(params: {
 
   const timestampSec = Number(params.timestampHeader);
   if (!Number.isInteger(timestampSec) || Math.abs(nowSec - timestampSec) > maxSkewSec) {
-    // Reject missing, malformed, expired, or far-future timestamps (replay defense)
+    // ارفض طوابع زمنية مفقودة أو مشوهة أو منتهية أو مستقبل بعيد (دفاع إعادة تشغيل)
     return false;
   }
 
@@ -2949,7 +2949,7 @@ export function verifyWebhookSignature(params: {
           snippet: `import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
 
 const AES_ALGO = "aes-256-gcm";
-const IV_BYTES = 12; // NIST-recommended 96-bit nonce for GCM
+const IV_BYTES = 12; // nonce ‏96-bit يوصي NIST لـGCM
 const AUTH_TAG_BYTES = 16;
 
 export function encryptAesGcm(
@@ -2962,7 +2962,7 @@ export function encryptAesGcm(
     throw new RangeError("AES-256-GCM requires a 32-byte key.");
   }
 
-  // Fresh 96-bit CSPRNG IV on EVERY single encryption (never reuse IV+key!)
+  // IV ‏CSPRNG ‏96-bit طازج بكل تشفير (لا تعيد IV+مفتاح أبدًا!)
   const iv = randomBytes(IV_BYTES);
   const cipher = createCipheriv(AES_ALGO, key, iv, { authTagLength: AUTH_TAG_BYTES });
   cipher.setAAD(Buffer.from(aadContext, "utf8"));
@@ -3006,7 +3006,7 @@ export function decryptAesGcm(
   decipher.setAAD(Buffer.from(aadContext, "utf8"));
   decipher.setAuthTag(authTag);
 
-  // Throws immediately if ciphertext, IV, authTag, or AAD was tampered with
+  // يرمي فورًا إن عُبث بنص مشفر أو IV أو authTag أو AAD
   const plaintext = Buffer.concat([decipher.update(ciphertext), decipher.final()]);
   return plaintext.toString("utf8");
 }`,
@@ -3055,7 +3055,7 @@ export function redactForLogs(input: Record<string, unknown>): Record<string, un
 export function loadAesKeyFromEnv(envVarName: string, env: NodeJS.ProcessEnv = process.env): Buffer {
   const rawHex = env[envVarName];
   if (!rawHex || !/^[0-9a-f]{64}$/i.test(rawHex)) {
-    // Report the variable NAME only — never echo rawHex in errors or logs
+    // بلّغ اسم متغير فقط — لا تردد rawHex بأخطاء أو سجلات أبدًا
     throw new Error(\`Environment variable \${envVarName} must be a 64-char hex (32-byte) key.\`);
   }
   return Buffer.from(rawHex, "hex");
@@ -3278,10 +3278,10 @@ const sealedV2 = sealField("oauth-refresh-token-demo", "user:7:oauth", "v2", key
 assert.equal(openField(sealedV1, "user:7:oauth", keyRing), "oauth-refresh-token-demo");
 assert.equal(openField(sealedV2, "user:7:oauth", keyRing), "oauth-refresh-token-demo");
 
-// Mismatched AAD (ciphertext transplanted to another user) must fail
+// AAD غير متطابق (نص مشفر مزروع لمستخدم آخر) يجب أن يفشل
 assert.throws(() => openField(sealedV1, "user:99:oauth", keyRing));
 
-// 1-bit ciphertext tamper must fail authentication tag verification
+// عبث 1-bit بنص مشفر يجب أن يفشل تحقق وسم مصادقة
 const parts = sealedV1.split(".");
 const tamperedCt = Buffer.from(parts[3] ?? "", "base64url");
 tamperedCt[0] = (tamperedCt[0] ?? 0) ^ 0x01;
@@ -3347,7 +3347,7 @@ console.log("AES-256-GCM key rotation, AAD binding, and tamper detection passed.
       },
     ],
     playgroundMode: "readonly",
-    code: `// Node.js 22 LTS — CSPRNG tokens, HMAC-SHA256 webhook verification, and AES-256-GCM AEAD
+    code: `// Node.js 22 LTS — رموز CSPRNG وتحقق خطاف HMAC-SHA256 وAES-256-GCM AEAD
 import {
   createCipheriv,
   createDecipheriv,
@@ -3357,11 +3357,11 @@ import {
   timingSafeEqual,
 } from "node:crypto";
 
-// 1. CSPRNG token & correlation ID (never Math.random())
+// 1. رمز CSPRNG ومعرّف ارتباط (لا Math.random() أبدًا)
 const apiToken = randomBytes(32).toString("base64url");
 const requestId = randomUUID();
 
-// 2. HMAC-SHA256 webhook signing + constant-time verification
+// 2. توقيع خطاف HMAC-SHA256 وتحقق زمن ثابت
 const webhookSecret = randomBytes(32).toString("hex");
 const rawPayload = Buffer.from(JSON.stringify({ event: "course.enrolled", courseId: "node-22" }));
 const ts = Math.floor(Date.now() / 1000);
@@ -3381,7 +3381,7 @@ const webhookVerified = timingSafeEqual(
   Buffer.from(recomputed, "hex"),
 );
 
-// 3. AES-256-GCM authenticated encryption with unique 12-byte IV and AAD
+// 3. تشفير مصادق AES-256-GCM بـIV فريد 12 بايت وAAD
 const aesKey = randomBytes(32);
 const aad = Buffer.from("user:42:integration_secret", "utf8");
 const iv = randomBytes(12);

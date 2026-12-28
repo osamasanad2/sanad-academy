@@ -13,6 +13,12 @@ export const claudeCodeBodies: Record<string, MiniLessonBody> = {
       "This intensive program is a practical introduction to two tools from Anthropic that are often confused: Claude, the general assistant you talk to in order to understand, write, analyze, and plan, and Claude Code, the specialized coding agent that works inside your real project, reading its files, editing code, and running commands and tests. The goal is not to memorize definitions, but to leave with a clear ability to choose the right tool for each task, use it from your phone and browser, connect the agent's work to GitHub safely, and then automate what repeats without losing control.",
       "The program consists of four focused lessons after this introduction, and every lesson ends with an exercise you apply immediately, because this skill is built by practice, not by watching alone. You will start with the difference between the two tools and when to use each, then a mobile workflow that begins on your phone and continues in the browser, then connecting Claude Code to GitHub so every task lives on its own branch with a pull request you review before approving, and finally safe automation for deployment, checks, reports, and alerts. Throughout, you remain the leader: the tool proposes and executes, and you review and decide.",
     ],
+    prompt: {
+      titleAr: "برومبت حرفي جاهز للنسخ",
+      titleEn: "A literal copy-ready prompt",
+      textAr: "اشرح لي بمثال من مشروعي [وصف المشروع]: ما الذي أطلبه من Claude في المحادثة، وما الذي أطلبه من Claude Code داخل الملفات؟ أعطني ٣ أمثلة لكل واحد.",
+      textEn: "Explain with an example from my project [project description]: what do I ask Claude in chat, and what do I ask Claude Code inside the files? Give me 3 examples of each.",
+    },
     sections: [
       {
         headingAr: "خريطة البرنامج: أربعة دروس، نتيجة واحدة",
@@ -95,6 +101,12 @@ export const claudeCodeBodies: Record<string, MiniLessonBody> = {
       "Many people confuse Claude and Claude Code because they share a name and come from the same company, Anthropic, but they are tools for two different purposes. Claude is a general AI assistant you talk to in the browser or the phone app: it answers questions, explains concepts, writes and edits text, analyzes what you give it, and helps you with programming inside the conversation itself by writing, explaining, and debugging code. Claude Code, by contrast, is a specialized coding agent that works inside your actual project: it reads the project's structure and files, understands how its parts connect, then carries out complete tasks from editing code across multiple files to running commands and tests, showing you every change for review before you approve it.",
       "The closest picture: Claude is a mind you consult, and Claude Code is an engineer who works with you. With the first you talk about the project; the second works inside the project. Once you grasp this difference, your requests become sharper and your results faster and cleaner, because you place each task in its right tool: ideas, explanation, writing, and planning go to Claude, while building, fixing, and executing inside real files go to Claude Code. Stronger than either alone is combining them in one workflow: plan and think with Claude, execute with Claude Code, and review the result yourself.",
     ],
+    prompt: {
+      titleAr: "برومبت حرفي جاهز للنسخ",
+      titleEn: "A literal copy-ready prompt",
+      textAr: "مهمتي التالية: [المهمة]. هل تناسب Claude أم Claude Code؟ برّر في سطرين، ثم اكتب البرومبت الجاهز الذي ألصقه في الأداة المناسبة.",
+      textEn: "My next task: [the task]. Does it suit Claude or Claude Code? Justify in two lines, then write the ready prompt I paste into the right tool.",
+    },
     sections: [
       {
         headingAr: "ما Claude؟ المساعد العام في المحادثة",
@@ -201,6 +213,12 @@ export const claudeCodeBodies: Record<string, MiniLessonBody> = {
       "One of the strongest advantages of working with Claude is that your project does not live on a single device. You start an idea on your phone while on the road, continue it from your computer's browser on a larger screen, and review results from anywhere, because your account is one and your conversations and projects are available across devices. This fundamentally changes your relationship with the project: you no longer wait for a long session at the computer to begin; instead you capture the idea the moment it is born, advance in small steps during waiting minutes that used to be wasted, and reserve computer sessions for deep review and big decisions.",
       "But moving between devices does not succeed on its own; it needs an organized workflow so your conversations do not turn into a scatter where you cannot find anything. In this lesson you build a practical rhythm of four stations: capturing the idea on your phone as it is, without polishing, turning it with Claude into an ordered plan and clear requests, executing one step at a time, then reviewing and documenting decisions inside the conversation itself. With this simple organization, your mobile project stays coherent, and you return to it after days as if you never left.",
     ],
+    prompt: {
+      titleAr: "برومبت حرفي جاهز للنسخ",
+      titleEn: "A literal copy-ready prompt",
+      textAr: "أنا على جوالي الآن. حوّل هذه الفكرة إلى خطة تنفيذ أستكملها من المتصفح لاحقًا: [الفكرة]. اكتب الهدف والخطوات والأسئلة المفتوحة في قائمة قصيرة قابلة للنسخ.",
+      textEn: "I am on my phone now. Turn this idea into an execution plan I continue from the browser later: [the idea]. Write the goal, steps, and open questions as a short copy-ready list.",
+    },
     sections: [
       {
         headingAr: "سير العمل المتنقل: الجوال للانطلاق، والمتصفح للعمق",
@@ -283,6 +301,12 @@ export const claudeCodeBodies: Record<string, MiniLessonBody> = {
       "When a coding agent like Claude Code works on your project, GitHub becomes both your safety net and your work record. The agent gives you speed: it reads the project, edits many files, and runs tests in minutes. Branches and pull requests give you safety: every task on a separate branch that does not touch the stable version, every change shown to you line by line before it enters the project, and every mistake reversible with a click. Without this net, the agent's speed is a risk; with it, speed becomes a safe advantage you can rely on daily, reviewing pull requests even from your phone.",
       "The core idea is that you never merge the agent's work directly into your project; you receive it as you would receive the work of a new engineer on your team: on a separate branch, with an explanation of what was done and why, test results proving the work is sound, and a chance for you to request a specific correction before approval. This lesson builds that whole workflow: why GitHub is essential with an agent, how to connect your project to a repository, the one-branch-per-task rule, how to review and approve a pull request safely, and the permanent rules you set once so the agent follows them on every task.",
     ],
+    prompt: {
+      titleAr: "برومبت حرفي جاهز للنسخ",
+      titleEn: "A literal copy-ready prompt",
+      textAr: "اعمل على مهمة [المهمة] في فرع مستقل، شغّل الفحوص، ثم افتح طلب دمج بوصف واضح. لا تدمج إلى main ولا تنشر شيئًا قبل مراجعتي وموافقتي.",
+      textEn: "Work on [the task] on a separate branch, run the checks, then open a pull request with a clear description. Do not merge to main or deploy anything before my review and approval.",
+    },
     sections: [
       {
         headingAr: "لماذا GitHub مع الوكيل ضرورة لا رفاهية؟",
@@ -367,6 +391,12 @@ export const claudeCodeBodies: Record<string, MiniLessonBody> = {
       "Successful automation is not everything running by itself; it is your time stopping its leak into repetitive tasks that do not need your judgment, freeing it for decisions, review, and creativity. With Claude and Claude Code you can build this automation step by step: your site deploys automatically at every merge you approve, quality checks run before every release preventing errors from reaching visitors, your reports and content are prepared on a fixed schedule, and an instant alert reaches you on any failure instead of you discovering it late through a complaint or by chance. Your role shifts from executor of every step to designer and monitor of the system.",
       "But rushed, comprehensive automation creates fast chaos: open permissions, tasks nobody monitors, and errors repeating silently at scale. That is why this lesson builds automation on three unchanging rules: start with what solves a real recurring pain, build gradually one task at a time with a full week of monitoring before expanding, and protect the system with clear permission boundaries, instant failure alerts, and a safe way to stop it. This way automation becomes a trustworthy system working for you, not a source of surprises working against you.",
     ],
+    prompt: {
+      titleAr: "برومبت حرفي جاهز للنسخ",
+      titleEn: "A literal copy-ready prompt",
+      textAr: "اقترح أتمتة آمنة واحدة لمشروعي [المشروع]: ما الذي يعمل تلقائيًا، ما الذي يبقى بموافقتي، وكيف يصلني تنبيه عند الفشل. ابدأ بالأصغر قيمةً.",
+      textEn: "Suggest one safe automation for my project [the project]: what runs automatically, what stays behind my approval, and how I get alerted on failure. Start with the smallest valuable one.",
+    },
     sections: [
       {
         headingAr: "ما الذي يستحق الأتمتة فعلًا؟",

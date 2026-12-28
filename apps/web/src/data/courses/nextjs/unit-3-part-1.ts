@@ -93,13 +93,13 @@ export function WebVitalsReporter() {
     const payload: WebVitalPayload = {
       id: metric.id,
       name: metric.name,
-      // CLS is unitless (keep 4 decimals); timing metrics are rounded to ms
+      // CLS بلا وحدة (أبقِ 4 عشرية)؛ ومقاييس زمن مقربة لميلي ثانية
       value:
         metric.name === "CLS"
           ? Math.round(metric.value * 10_000) / 10_000
           : Math.round(metric.value),
       rating: metric.rating,
-      // Never include query strings or hash fragments that might hold PII
+      // لا تشمل سلاسل استعلام أو شظايا تجزئة قد تحمل بيانات شخصية أبدًا
       route: pathname || "/",
     };
 
@@ -201,7 +201,7 @@ export function WebVitalsReporter() {
         },
         code: {
           language: "tsx",
-          snippet: `// 1) Minimal Client Leaf: components/collapsible-drawer.tsx
+          snippet: `// 1) ورقة عميل دنيا: components/collapsible-drawer.tsx
 "use client";
 
 import { useState, type ReactNode } from "react";
@@ -232,9 +232,9 @@ export function CollapsibleDrawer({
   );
 }
 
-// 2) Server Page: app/courses/[slug]/page.tsx (ZERO client JS for markdown/syllabus)
+// 2) صفحة خادم: app/courses/[slug]/page.tsx (صفر JS عميل لmarkdown/منهج)
 import { CollapsibleDrawer } from "@/components/collapsible-drawer";
-import { renderSyllabusHtml } from "@/lib/server-markdown"; // stays strictly on server
+import { renderSyllabusHtml } from "@/lib/server-markdown"; // يبقى على الخادم حصرًا
 import { getCourseBySlug } from "@/lib/dal/courses";
 
 export default async function CoursePage({
@@ -292,7 +292,7 @@ export default async function CoursePage({
         },
         code: {
           language: "tsx",
-          snippet: `// 1) Client lazy wrapper: components/progress-chart-slot.tsx
+          snippet: `// 1) مغلّف عميل كسول: components/progress-chart-slot.tsx
 "use client";
 
 import dynamic from "next/dynamic";
@@ -320,13 +320,13 @@ export function ProgressChartSlot({ data }: { data: ProgressPoint[] }) {
   return <HeavyCanvasChart data={data} />;
 }
 
-// 2) Streaming Server Page: app/dashboard/page.tsx
+// 2) صفحة خادم متدفقة: app/dashboard/page.tsx
 import { Suspense } from "react";
 import { getStudentSummary, getWeeklyProgress } from "@/lib/dal/progress";
 import { ProgressChartSlot } from "@/components/progress-chart-slot";
 
 async function WeeklyProgressPanel({ userId }: { userId: string }) {
-  // Slow aggregation query streams independently without delaying LCP
+  // استعلام تجميع بطيء يتدفق مستقلًا دون تأخير LCP
   const points = await getWeeklyProgress(userId);
   return <ProgressChartSlot data={points} />;
 }
@@ -387,15 +387,15 @@ export default async function DashboardPage() {
         },
         code: {
           language: "typescript",
-          snippet: `// next.config.ts — bundle hygiene & package import optimization
+          snippet: `// next.config.ts — نظافة حزمة وتحسين استيراد حزم
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Keep Node-native / heavy server packages out of bundled server/client graphs
+  // أبقِ حزم Node أصلية/خادم ثقيلة خارج رسوم خادم/عميل مجمعة
   serverExternalPackages: ["pino", "sharp"],
 
   experimental: {
-    // Automatically transform barrel imports into direct module imports
+    // حوّل استيرادات برميل تلقائيًا لاستيرادات وحدة مباشرة
     optimizePackageImports: ["lucide-react", "date-fns"],
   },
 
@@ -407,7 +407,7 @@ const nextConfig: NextConfig = {
 
 export default nextConfig;
 
-// Native browser formatting helper (0 kB polyfills, works in RTL & LTR)
+// مساعد تنسيق متصفح أصلي (صفر polyfills ويعمل RTL وLTR)
 export function formatLessonDate(isoDate: string, locale: "ar" | "en"): string {
   const date = new Date(isoDate);
   if (Number.isNaN(date.getTime())) {
@@ -743,7 +743,7 @@ export function InteractiveLabLauncher({ initialCode }: HeavyEditorProps) {
       },
     ],
     playgroundMode: "readonly",
-    code: `// Performance architecture blueprint: Server Page + Suspense Streaming + Dynamic Client Leaf
+    code: `// مخطط معمارية أداء: صفحة خادم وتدفق Suspense وورقة عميل ديناميكية
 import { Suspense } from "react";
 import { WebVitalsReporter } from "@/components/web-vitals-reporter";
 import { InteractiveLabLauncher } from "@/components/interactive-lab-launcher";
@@ -969,7 +969,7 @@ export function proxy(request: NextRequest) {
 
   const cspDirectives = [
     "default-src 'self'",
-    // 'strict-dynamic' trusts scripts loaded by nonce-verified scripts
+    // 'strict-dynamic' يثق بسكربتات تحملها سكربتات متحقق nonce
     \`script-src 'self' 'nonce-\${nonce}' 'strict-dynamic'\`,
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' blob: data:",
@@ -1118,7 +1118,7 @@ const ALLOWED_ORIGINS = new Set<string>(
 );
 
 export function assertTrustedOrigin(request: Request): boolean {
-  // Only enforce on state-changing HTTP methods
+  // افرض على مناهج HTTP مغيرة حالة فقط
   const method = request.method.toUpperCase();
   if (method === "GET" || method === "HEAD" || method === "OPTIONS") {
     return true;
@@ -1126,7 +1126,7 @@ export function assertTrustedOrigin(request: Request): boolean {
 
   const origin = request.headers.get("origin");
   if (!origin) {
-    // Reject browser-less or stripped-origin cross-site POSTs to cookie routes
+    // ارفض POST عبر مواقع بلا متصفح أو منزوع أصل لمسارات كوكي
     return false;
   }
 
@@ -1159,7 +1159,7 @@ export async function POST(request: Request) {
     );
   }
 
-  // Proceed with strict payload validation and authorized mutation...
+  // تابع بتحقق حمولة صارم وطفرة مفوضة...
   return NextResponse.json({ enrolled: true }, { status: 201 });
 }`,
           explanation: {
@@ -1220,7 +1220,7 @@ function isDisallowedHost(hostname: string): boolean {
   if (lower === "localhost" || lower.endsWith(".local") || lower.endsWith(".internal")) {
     return true;
   }
-  // Reject IPv6 literals (e.g., [::1], [fe80::1], [fc00::1])
+  // ارفض حرفيات IPv6 (مثل [::1] و[fe80::1] و[fc00::1])
   if (lower.startsWith("[") || lower.includes(":")) {
     return true;
   }
@@ -1250,7 +1250,7 @@ export async function safeServerFetch(
     throw new Error(\`Outbound host not permitted: \${parsed.hostname}\`);
   }
 
-  // Disable automatic redirects to prevent 302-to-internal-IP SSRF bypasses
+  // عطّل إعادة توجيه تلقائية لمنع تجاوزات SSRF من 302 لIP داخلي
   return fetch(parsed.toString(), {
     method: "GET",
     redirect: "error",
@@ -1353,14 +1353,14 @@ export interface PublicUserDto {
 export function getRequiredServerSecret(envName: "SESSION_SIGNING_SECRET" | "DATABASE_URL"): string {
   const value = process.env[envName];
   if (!value || value.trim().length < 16) {
-    // Throw a generic message — never echo the secret value in error output
+    // ارمِ رسالة عامة — لا تردد قيمة سر بمخرجات خطأ أبدًا
     throw new Error(\`Missing or invalid server configuration: \${envName}\`);
   }
   return value;
 }
 
 export function toPublicUserDto(record: RawUserRecord): PublicUserDto {
-  // Explicit allowlist projection: passwordHash and mfaSecret can NEVER cross the RSC boundary
+  // إسقاط قائمة سماح صريح: passwordHash وmfaSecret لا يعبران حد RSC أبدًا
   return {
     id: record.id,
     displayName: record.displayName,
@@ -1595,8 +1595,8 @@ export function validateWebhookTarget(
       },
     ],
     playgroundMode: "readonly",
-    code: `// Hardened Next.js security blueprint: CSP nonce + CSRF Origin check + SSRF allowlist
-// 1) next.config.ts — reverse-proxy Server Action origins & static security headers
+    code: `// مخطط أمان Next.js محصن: nonce CSP وفحص أصل CSRF وقائمة سماح SSRF
+// 1) next.config.ts — أصول إجراء خادم وكيل عكسي وترويسات أمان ثابتة
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
@@ -1621,7 +1621,7 @@ const nextConfig: NextConfig = {
 
 export default nextConfig;
 
-// 2) lib/security/fetch-github-metadata.ts — server-only + SSRF-safe outbound call
+// 2) lib/security/fetch-github-metadata.ts — خادم فقط واستدعاء صادر آمن SSRF
 import "server-only";
 
 const TRUSTED_HOSTS = new Set(["api.github.com"]);
@@ -1969,7 +1969,7 @@ describe("POST /api/notes", () => {
   });
 
   it("validates payload and scopes creation to verified session userId", async () => {
-    // Synthetic, secret-free test session fixture
+    // تجهيزة جلسة اختبار اصطناعية بلا أسرار
     mockVerifySession.mockResolvedValue({ userId: "usr_test_001", role: "student" });
     mockCreateNote.mockResolvedValue({ id: "note_test_01" });
 
@@ -2061,7 +2061,7 @@ for (const scenario of LOCALE_SCENARIOS) {
     const response = await page.goto(scenario.path, { waitUntil: "domcontentloaded" });
     expect(response?.status()).toBe(200);
 
-    // 1. Verify HTML lang, dir, and computed CSS writing direction
+    // 1. تحقق لغة HTML واتجاهه واتجاه كتابة CSS محسوب
     const html = page.locator("html");
     await expect(html).toHaveAttribute("lang", scenario.locale);
     await expect(html).toHaveAttribute("dir", scenario.expectedDir);
@@ -2071,13 +2071,13 @@ for (const scenario of LOCALE_SCENARIOS) {
     );
     expect(computedDir).toBe(scenario.expectedDir);
 
-    // 2. Verify semantic landmarks and main heading are visible
+    // 2. تحقق معالم دلالية وعنوانًا رئيسيًا مرئية
     await expect(page.getByRole("main")).toBeVisible();
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
       scenario.headingPattern,
     );
 
-    // 3. Verify security headers on the document response
+    // 3. تحقق ترويسات أمان على استجابة مستند
     const headers = response?.headers() ?? {};
     expect(headers["x-content-type-options"]).toBe("nosniff");
 
@@ -2120,7 +2120,7 @@ for (const scenario of LOCALE_SCENARIOS) {
         },
         code: {
           language: "typescript",
-          snippet: `// playwright.config.ts — deterministic CI setup against production build
+          snippet: `// playwright.config.ts — إعداد CI حتمي مقابل بناء إنتاج
 import { defineConfig, devices } from "@playwright/test";
 
 const PORT = Number(process.env.PORT ?? 3000);
@@ -2419,7 +2419,7 @@ test("switches cleanly from Arabic RTL to English LTR", async ({ page }) => {
       },
     ],
     playgroundMode: "readonly",
-    code: `// vitest.config.ts — Fast Next.js App Router unit & component testing config
+    code: `// vitest.config.ts — إعداد اختبار وحدة ومكون App Router Next.js سريع
 import react from "@vitejs/plugin-react";
 import path from "node:path";
 import { defineConfig } from "vitest/config";
@@ -2606,7 +2606,7 @@ import { logStructuredError, sanitizeRequestId } from "@/lib/observability/logge
 
 export async function register(): Promise<void> {
   if (process.env.NEXT_RUNTIME === "nodejs") {
-    // Load Node-only OpenTelemetry / metrics bootstrap lazily here
+    // حمّل إقلاع OpenTelemetry / مقاييس Node فقط كسولًا هنا
     // await import("@/lib/observability/otel-node");
   }
 }
@@ -2629,7 +2629,7 @@ export const onRequestError: Instrumentation.onRequestError = async (
     event: "next.request_error",
     requestId: sanitizeRequestId(rawRequestId),
     method: request.method,
-    // Log route template (e.g. /courses/[slug]) rather than raw query strings
+    // سجّل قالب مسار (/courses/[slug] مثلًا) بدل سلاسل استعلام خام
     routePath: context.routePath,
     routeType: context.routeType,
     routerKind: context.routerKind,
@@ -2888,7 +2888,7 @@ export function logStructuredError(payload: Record<string, unknown>): void {
         },
         code: {
           language: "typescript",
-          snippet: `// 1) app/api/health/route.ts — fast, dependency-free liveness probe
+          snippet: `// 1) app/api/health/route.ts — مجس حيوية سريع بلا تبعيات
 import { NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
@@ -2903,7 +2903,7 @@ export function GET() {
   );
 }
 
-// 2) app/api/ready/route.ts — bounded dependency readiness probe
+// 2) app/api/ready/route.ts — مجس جاهزية تبعيات محدود
 import { NextResponse } from "next/server";
 import { pingDatabase } from "@/lib/dal/health";
 import { logStructuredError, sanitizeRequestId } from "@/lib/observability/logger";
@@ -2937,7 +2937,7 @@ export async function GET(request: Request) {
       { status: 200, headers: { "Cache-Control": "no-store, max-age=0" } },
     );
   } catch (error) {
-    // Log sanitized diagnostics server-side; return ONLY a generic 503 payload
+    // سجّل تشخيصات معقمة خادميًا؛ وأعد حمولة 503 عامة فقط
     logStructuredError({
       event: "probe.readiness.failed",
       requestId,
@@ -3223,7 +3223,7 @@ export default function RouteErrorBoundary({ error, reset }: RouteErrorProps) {
       },
     ],
     playgroundMode: "readonly",
-    code: `// End-to-end observability blueprint: instrumentation.ts + redacted JSON logger + readiness check
+    code: `// مخطط مراقبة طرف لطرف: instrumentation.ts ومسجل JSON محجوب وفحص جاهزية
 // File: src/instrumentation.ts
 import type { Instrumentation } from "next";
 
@@ -3247,7 +3247,7 @@ function redact(input: Record<string, unknown>): Record<string, unknown> {
 
 export async function register(): Promise<void> {
   if (process.env.NEXT_RUNTIME === "nodejs") {
-    // Initialize server telemetry once per Node.js instance
+    // هيّئ قياس خادم مرة لكل نسخة Node.js
   }
 }
 

@@ -63,15 +63,15 @@ export const nextjsUnit1Part1Lessons: CourseLesson[] = [
         },
         code: {
           language: "tsx",
-          snippet: `// Directory tree inside apps/web/src/app/:
+          snippet: `// شجرة مجلدات داخل apps/web/src/app/:
 // app/
-// ├── layout.tsx              -> Required Root Layout (<html> & <body>)
-// ├── page.tsx                -> Public route: /
+// ├── layout.tsx              -> تخطيط جذري مطلوب (<html> و<body>)
+// ├── page.tsx                -> مسار عام: /
 // └── courses/
-//     ├── page.tsx            -> Public route: /courses
-//     ├── CourseCard.tsx      -> Colocated component (NOT a public route)
+//     ├── page.tsx            -> مسار عام: /courses
+//     ├── CourseCard.tsx      -> مكوّن مجاور (ليس مسارًا عامًا)
 //     └── _lib/
-//         └── formatters.ts   -> Private folder (explicitly excluded from routing)
+//         └── formatters.ts   -> مجلد خاص (مستبعد صراحة من التوجيه)
 
 // app/layout.tsx
 import type { Metadata } from "next";
@@ -121,7 +121,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
         code: {
           language: "tsx",
           snippet: `// app/courses/template.tsx
-// Remounts on every navigation between /courses/nextjs and /courses/react
+// يُعاد تركيبه عند كل تنقل بين /courses/nextjs و/courses/react
 import type { ReactNode } from "react";
 
 interface CoursesTemplateProps {
@@ -136,7 +136,7 @@ export default function CoursesTemplate({ children }: CoursesTemplateProps) {
   );
 }
 
-// Rendering nesting order inside any segment:
+// ترتيب تعشيش التصيير داخل أي مقطع:
 // <Layout>
 //   <Template key={routeParam}>
 //     <ErrorBoundary fallback={<Error />}>
@@ -243,17 +243,17 @@ export default function CoursesTemplate({ children }: CoursesTemplateProps) {
         },
         code: {
           language: "tsx",
-          snippet: `// Example multi-layout architecture with Route Groups & Private Folders:
+          snippet: `// مثال معمارية تخطيطات متعددة بمجموعات مسارات ومجلدات خاصة:
 // app/
 // ├── (marketing)/
-// │   ├── layout.tsx          -> Public navbar + footer
+// │   ├── layout.tsx          -> شريط تنقل وتذييل عامان
 // │   ├── page.tsx            -> URL: /
 // │   └── pricing/
 // │       ├── page.tsx        -> URL: /pricing
 // │       └── _components/
-// │           └── PlanGrid.tsx -> Excluded from routing
+// │           └── PlanGrid.tsx -> مستبعد من التوجيه
 // └── (dashboard)/
-//     ├── layout.tsx          -> Authenticated sidebar shell
+//     ├── layout.tsx          -> هيكل شريط جانبي للمصادقين
 //     └── tracks/
 //         └── page.tsx        -> URL: /tracks
 
@@ -305,13 +305,13 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
         code: {
           language: "typescript",
           snippet: `// app/courses/_lib/env-config.ts
-// Safe separation of public configuration vs server-only secrets
+// فصل آمن للإعداد العام مقابل أسرار الخادم فقط
 
-// Public non-sensitive value (safe to inline in browser bundles)
+// قيمة عامة غير حساسة (آمنة للتضمين في حزم المتصفح)
 export const PUBLIC_APP_URL =
   process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
 
-// Server-only helper: keep secrets out of NEXT_PUBLIC_* and out of client imports
+// مساعد خادم فقط: أبقِ الأسرار خارج NEXT_PUBLIC_* واستيرادات العميل
 export function getInternalApiOrigin(): string {
   const origin = process.env.INTERNAL_API_ORIGIN;
   if (!origin) {
@@ -393,17 +393,17 @@ export function getInternalApiOrigin(): string {
         },
         solution: {
           language: "tsx",
-          code: `// Folder structure:
+          code: `// بنية المجلدات:
 // app/
-// ├── layout.tsx                     -> Root <html> & <body>
+// ├── layout.tsx                     -> الجذر <html> و<body>
 // ├── (marketing)/
-// │   ├── layout.tsx                 -> Public header/footer
+// │   ├── layout.tsx                 -> ترويسة/تذييل عامان
 // │   ├── page.tsx                   -> /
 // │   └── catalog/page.tsx           -> /catalog
 // └── (student)/
-//     ├── layout.tsx                 -> Persistent student sidebar
+//     ├── layout.tsx                 -> شريط طالب جانبي دائم
 //     ├── _components/
-//     │   └── SidebarNav.tsx         -> Private helper (not routable)
+//     │   └── SidebarNav.tsx         -> مساعد خاص (غير قابل للتوجيه)
 //     ├── courses/page.tsx           -> /courses
 //     └── progress/page.tsx          -> /progress
 
@@ -480,8 +480,8 @@ interface CoursesTemplateProps {
   children: ReactNode;
 }
 
-// template.tsx remounts on every child navigation so entry animations
-// and per-lesson local UI state reset without unmounting the parent sidebar layout.
+// template.tsx يُعاد تركيبه عند كل تنقل ابن فتُصفّر حركات الدخول
+// وحالة واجهة محلية لكل درس دون فك تخطيط الشريط الأب.
 export default function CoursesTemplate({ children }: CoursesTemplateProps) {
   return (
     <section
@@ -551,7 +551,7 @@ export default function CoursesTemplate({ children }: CoursesTemplateProps) {
       },
     ],
     playgroundMode: "readonly",
-    code: `// Complete App Router Root + Route Group architecture reference
+    code: `// مرجع كامل لمعمارية جذر App Router ومجموعة مسارات
 // File: app/layout.tsx
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -746,7 +746,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
         code: {
           language: "tsx",
           snippet: `// app/courses/[slug]/_components/LessonOutline.tsx
-// Server Component by default (no "use client" directive)
+// مكوّن خادم افتراضيًا (بلا توجيه "use client")
 import { getLessonOutlineBySlug } from "@/lib/server/lessons-repo";
 
 interface LessonOutlineProps {
@@ -754,7 +754,7 @@ interface LessonOutlineProps {
 }
 
 export async function LessonOutline({ slug }: LessonOutlineProps) {
-  // Executes strictly on the server; DB/ORM code is never sent to the browser
+  // ينفذ على الخادم حصرًا؛ وشيفرة قاعدة/ORM لا تُرسل للمتصفح أبدًا
   const outline = await getLessonOutlineBySlug(slug);
 
   return (
@@ -908,7 +908,7 @@ export function BookmarkButton({
         },
         code: {
           language: "tsx",
-          snippet: `// 1. Client wrapper: app/courses/_components/CollapsiblePanel.tsx
+          snippet: `// 1. مغلّف عميل: app/courses/_components/CollapsiblePanel.tsx
 "use client";
 
 import { useState, type ReactNode } from "react";
@@ -937,8 +937,8 @@ export function CollapsiblePanel({ title, children }: CollapsiblePanelProps) {
   );
 }
 
-// 2. Parent Server Component: app/courses/page.tsx
-// Renders Server Component <EnrollmentSummary /> inside Client <CollapsiblePanel />
+// 2. مكوّن خادم أب: app/courses/page.tsx
+// يعرض مكوّن خادم <EnrollmentSummary /> داخل عميل <CollapsiblePanel />
 // export default async function CoursesPage() {
 //   return (
 //     <CollapsiblePanel title="Cohort Statistics">
@@ -974,7 +974,7 @@ export function CollapsiblePanel({ title, children }: CollapsiblePanelProps) {
           snippet: `// lib/server/student-dto.ts
 import "server-only";
 
-// Raw internal record returned by your ORM / database layer
+// سجل داخلي خام تعيده طبقة ORM / قاعدة بياناتك
 interface StudentDbRecord {
   id: string;
   displayName: string;
@@ -984,7 +984,7 @@ interface StudentDbRecord {
   mfaRecoverySecret: string;
 }
 
-// Strict allowlisted DTO safe to serialize across the RSC boundary
+// DTO قائمة سماح صارمة آمن للتسلسل عبر حد RSC
 export interface PublicStudentCardDto {
   id: string;
   displayName: string;
@@ -1107,7 +1107,7 @@ export function LessonApplauseButton({
   );
 }
 
-// app/courses/rsc-demo/page.tsx (Server Component)
+// app/courses/rsc-demo/page.tsx (مكوّن خادم)
 // import { LessonApplauseButton } from "../_components/LessonApplauseButton";
 //
 // export default async function RscDemoPage() {
@@ -1172,7 +1172,7 @@ export interface InstructorBadgeDto {
 export async function getInstructorBadge(
   row: InternalInstructorRow,
 ): Promise<InstructorBadgeDto> {
-  // Explicit allowlist ensures newly added sensitive DB columns never cross the RSC boundary
+  // قائمة سماح صريحة تضمن ألا تعبر أعمدة قاعدة حساسة جديدة حد RSC أبدًا
   return {
     id: row.id,
     fullName: row.fullName,
@@ -1238,8 +1238,8 @@ export async function getInstructorBadge(
       },
     ],
     playgroundMode: "readonly",
-    code: `// Pattern: Server Page -> Client Wrapper (slot) + Server Child + Client Leaf
-// File: app/courses/architecture-demo/page.tsx (Server Component)
+    code: `// نمط: صفحة خادم -> مغلّف عميل (فتحة) وابن خادم وورقة عميل
+// ملف: app/courses/architecture-demo/page.tsx (مكوّن خادم)
 import type { ReactNode } from "react";
 
 interface CourseMetricsDto {
@@ -1248,7 +1248,7 @@ interface CourseMetricsDto {
   completionRate: number;
 }
 
-// Simulated server-side DTO projection (keeps secrets strictly on the server)
+// إسقاط DTO خادمي محاكى (يبقي الأسرار على الخادم حصرًا)
 async function fetchSafeCourseMetrics(): Promise<CourseMetricsDto> {
   return {
     courseCode: "NEXT-101",
@@ -1257,7 +1257,7 @@ async function fetchSafeCourseMetrics(): Promise<CourseMetricsDto> {
   };
 }
 
-// Imagine <ExpandableCard> is imported from a "use client" module accepting children: ReactNode
+// تخيل <ExpandableCard> مستوردًا من وحدة "use client" تقبل أبناء: ReactNode
 function ExpandableCardShell({
   heading,
   children,
@@ -1450,7 +1450,7 @@ export default async function ArchitectureDemoPage() {
         },
         code: {
           language: "tsx",
-          snippet: `// app/docs/[[...slug]]/page.tsx (Next.js 15/16 async params)
+          snippet: `// app/docs/[[...slug]]/page.tsx (معاملات غير متزامنة Next.js 15/16)
 import { notFound } from "next/navigation";
 
 interface DocsPageProps {
@@ -1464,7 +1464,7 @@ const VALID_SEGMENT = /^[a-z0-9-]{1,64}$/;
 export default async function DocsPage({ params }: DocsPageProps) {
   const { slug = [] } = await params;
 
-  // Reject malformed or suspicious segments early
+  // ارفض مقاطع مشوهة أو مشبوهة مبكرًا
   if (slug.length > 5 || !slug.every((part) => VALID_SEGMENT.test(part))) {
     notFound();
   }
@@ -1624,7 +1624,7 @@ export default async function TrackPage({ params, searchParams }: TrackPageProps
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-// Return 404 for any slug combination not produced by generateStaticParams
+// أعد 404 لأي تركيبة اسم لم تنتجها generateStaticParams
 export const dynamicParams = false;
 
 interface LessonParams {
@@ -1724,7 +1724,7 @@ export function resolveSafeGuideFile(baseDir: string, rawSlug: string): string |
   const resolvedBase = path.resolve(baseDir);
   const candidate = path.resolve(resolvedBase, \`\${safeSlug}.mdx\`);
 
-  // Verify the canonical path stays strictly inside resolvedBase
+  // تحقق أن المسار القانوني يبقى داخل resolvedBase حصرًا
   if (!candidate.startsWith(resolvedBase + path.sep)) {
     return null;
   }
@@ -1895,7 +1895,7 @@ interface Submission {
   status: "submitted" | "graded";
 }
 
-// Placeholder server helpers (guarded with "server-only" in production)
+// مساعدو خادم نائبون (محروسون بـ"server-only" في الإنتاج)
 declare function getCurrentUserId(): Promise<string | null>;
 declare function findSubmissionForOwner(
   submissionId: string,
@@ -1920,7 +1920,7 @@ export default async function SubmissionPage({ params }: SubmissionPageProps) {
     notFound();
   }
 
-  // Scoped query prevents IDOR by binding lookup to the authenticated owner
+  // استعلام مقيد يمنع IDOR بربط البحث بالمالك المصادق
   const submission = await findSubmissionForOwner(id, userId);
   if (!submission) {
     notFound();
@@ -1992,7 +1992,7 @@ export default async function SubmissionPage({ params }: SubmissionPageProps) {
       },
     ],
     playgroundMode: "readonly",
-    code: `// Complete Next.js 15/16 dynamic route reference
+    code: `// مرجع مسار ديناميكي كامل Next.js 15/16
 // File: app/tracks/[trackSlug]/page.tsx
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -2219,7 +2219,7 @@ export default async function TrackDetailPage({
         },
         code: {
           language: "tsx",
-          snippet: `// app/courses/layout.tsx (Server Component — persists across all /courses/* routes)
+          snippet: `// app/courses/layout.tsx (مكوّن خادم — يبقى عبر كل مسارات /courses/*)
 import type { ReactNode } from "react";
 import Link from "next/link";
 
@@ -2279,7 +2279,7 @@ export default function CoursesLayout({ children }: CoursesLayoutProps) {
         },
         code: {
           language: "tsx",
-          snippet: `// 1. app/courses/[slug]/loading.tsx — Route-level instant skeleton
+          snippet: `// 1. app/courses/[slug]/loading.tsx — هيكل فوري مستوى مسار
 export default function CourseLoading() {
   return (
     <div
@@ -2295,7 +2295,7 @@ export default function CourseLoading() {
   );
 }
 
-// 2. Granular <Suspense> inside page.tsx for slow secondary widgets:
+// 2. <Suspense> دقيق داخل page.tsx لعناصر ثانوية بطيئة:
 // import { Suspense } from "react";
 //
 // export default async function CoursePage() {
@@ -2418,7 +2418,7 @@ interface CourseErrorProps {
 
 export default function CourseError({ error, reset }: CourseErrorProps) {
   useEffect(() => {
-    // Report only non-sensitive telemetry (e.g., digest hash) to monitoring
+    // بلّغ قياسًا غير حساس فقط (بصمة تجزئة مثلًا) للمراقبة
     console.error("[CourseRouteError]", { digest: error.digest ?? "unknown" });
   }, [error.digest]);
 
@@ -2589,7 +2589,7 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
         },
         solution: {
           language: "tsx",
-          code: `// app/dashboard/page.tsx (Server Component with granular streaming)
+          code: `// app/dashboard/page.tsx (مكوّن خادم بتدفق دقيق)
 import { Suspense } from "react";
 
 interface Recommendation {
@@ -2691,7 +2691,7 @@ interface BillingErrorProps {
 
 export default function BillingError({ error, reset }: BillingErrorProps) {
   useEffect(() => {
-    // Emit minimal structured event without leaking tokens or raw stack traces
+    // أصدر حدثًا مهيكلًا أدنى دون تسريب رموز أو تتبعات خام
     console.error("[BillingBoundary]", { digest: error.digest ?? "none" });
   }, [error.digest]);
 
@@ -2778,7 +2778,7 @@ export default function BillingError({ error, reset }: BillingErrorProps) {
       },
     ],
     playgroundMode: "readonly",
-    code: `// Complete resilient segment pattern: granular Suspense + safe Error Boundary
+    code: `// نمط مقطع مرن كامل: Suspense دقيق وحد خطأ آمن
 // File: app/courses/[slug]/error.tsx
 "use client";
 
@@ -2791,7 +2791,7 @@ interface SegmentErrorProps {
 
 export default function SegmentError({ error, reset }: SegmentErrorProps) {
   useEffect(() => {
-    // Log opaque correlation digest only; keep full stack traces on the server
+    // سجّل بصمة ارتباط معتمة فقط؛ وأبقِ التتبعات الكاملة على الخادم
     console.error("[SegmentErrorBoundary]", {
       digest: error.digest ?? "unavailable",
     });

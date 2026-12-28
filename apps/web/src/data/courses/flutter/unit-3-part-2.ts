@@ -75,7 +75,7 @@ on:
     branches: [main]
   pull_request:
 
-# Cancel superseded runs on the same ref to save minutes.
+# ألغِ التشغيلات المستبدلة على المرجع نفسه لتوفير الدقائق.
 concurrency:
   group: ci-\${{ github.ref }}
   cancel-in-progress: true
@@ -89,7 +89,7 @@ jobs:
       - name: Set up Flutter (pinned version)
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.35.0' # pin; upgrade deliberately
+          flutter-version: '3.35.0' # ثبّت؛ ورقِّ بقصد
           channel: stable
           cache: true
 
@@ -109,22 +109,22 @@ jobs:
           is not a release; this only proves it compiles)
         run: flutter build apk --debug
 
-# Rules around this pipeline:
-# - Branch protection: no merge while CI is red.
-# - Fast steps first: format/analyze before long builds.
-# - Tests are deterministic: no real network or wall clock.
-# - Flaky tests are fixed or quarantined with owner+date,
-#   never rerun-until-green.
-# - iOS verification needs a macOS runner job; add it on
-#   release branches if cost matters, always before store.`,
+# قواعد حول هذا الخط:
+# - حماية فرع: لا دمج وCI أحمر.
+# - خطوات سريعة أولًا: تنسيق/تحليل قبل بناءات طويلة.
+# - اختبارات حتمية: لا شبكة حقيقية ولا ساعة جدار.
+# - اختبارات متقلبة تُصلح أو تُعزل بمالك وتاريخ،
+#   ولا تُعاد حتى الخضرة أبدًا.
+# - تحقق iOS يحتاج مهمة مشغّل macOS؛ أضفها على
+#   فروع إصدار إن أهمت الكلفة ودائمًا قبل المتجر.`,
           explanation: {
             ar: "خط سريع الفشل بإصدار أدوات مثبت وخطوات مرتبة كلفة وحماية فرع تمنع دمج الأحمر، واختبارات حتمية لا تتقلب بلا سبب.",
             en: "A fast-failing pipeline with pinned tool version, cost-ordered steps, and branch protection blocking red merges, with deterministic tests that do not flake without cause.",
           },
-          expectedOutput: `# Every push and pull request: format, analyze, tests,
-# and a compile-verification build run automatically.
-# A red pipeline blocks merging until fixed; a green one
-# proves a clean reproducible build, not 'my machine'.`,
+          expectedOutput: `# كل دفع وطلب دمج: تنسيق وتحليل واختبارات
+# وبناء تحقق ترجمة يعمل تلقائيًا.
+# خط أحمر يحجب الدمج حتى الإصلاح؛ وأخضر
+# يثبت بناء نظيفًا قابلًا لإعادة الإنتاج لا «جهازي».`,
         },
         callout: {
           kind: "warning",
@@ -155,13 +155,13 @@ jobs:
         },
         code: {
           language: "yaml",
-          snippet: `# pubspec.yaml (excerpt)
+          snippet: `# pubspec.yaml (مقتطف)
 # version: 1.4.0+27
-#   1.4.0 = user-visible version
-#   27    = build number; MUST increase on every store
-#           upload, even if 1.4.0 stays the same.
+#   1.4.0 = إصدار مرئي للمستخدم
+#   27 = رقم بناء؛ يجب أن يزيد عند كل رفع
+#           متجر وإن بقي 1.4.0 نفسه.
 
-# .github/workflows/release.yml (excerpt)
+# .github/workflows/release.yml (مقتطف)
 name: Release Android
 on:
   workflow_dispatch:
@@ -182,8 +182,8 @@ jobs:
       - run: flutter analyze
       - run: flutter test
 
-      # Signing material comes from pipeline secrets only.
-      # Nothing secret is committed or printed to logs.
+      # مواد التوقيع من أسرار الخط فقط.
+      # لا سر يُرفع أو يُطبع بالسجلات.
       - name: Decode upload keystore from secrets
         env:
           KEYSTORE_BASE64: \${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -205,20 +205,20 @@ jobs:
           name: app-release-aab
           path: build/app/outputs/bundle/prodRelease/*.aab
 
-# Release discipline around this workflow:
-# - Tag v1.4.0 on the exact commit that was built.
-# - Release notes in human language, not commit copies.
-# - Prefer Google-managed Play signing; back up the
-#   upload key securely outside one person's machine.
-# - Secret scanning in CI; keys never enter the repo.`,
+# انضباط إصدار حول سير العمل هذا:
+# - وسّم v1.4.0 على الالتزام المبني بالضبط.
+# - ملاحظات إصدار بلغة بشرية لا نسخ التزامات.
+# - فضّل توقيع Play بإدارة Google؛ وانسخ مفتاح
+#   الرفع بأمان خارج جهاز شخص واحد.
+# - مسح أسرار في CI؛ والمفاتيح لا تدخل المستودع أبدًا.`,
           explanation: {
             ar: "رقم بناء متزايد حتمًا ووسم وملاحظات لكل إصدار، ومواد توقيع من أسرار خط الأنابيب فقط لا مستودع ولا سجلات، مع توقيع متجر مدار يخفف أثر فقدان مفتاح.",
             en: "A build number that must increase, a tag and notes per release, and signing material from pipeline secrets only—never repository or logs—with managed store signing softening key loss.",
           },
-          expectedOutput: `# Tagging v1.4.0 builds a signed .aab automatically
-# from a clean runner, tests green, secrets unprinted.
-# The artifact, tag, and notes answer exactly what
-# shipped; a repeated build number never reaches store.`,
+          expectedOutput: `# وسم v1.4.0 يبني .aab موقعة تلقائيًا
+# من مشغّل نظيف واختبارات خضراء وأسرار غير مطبوعة.
+# المنتج والوسم والملاحظات تجيب بالضبط عما
+# شُحن؛ ورقم بناء مكرر لا يصل المتجر أبدًا.`,
         },
         table: {
           title: {
@@ -322,8 +322,8 @@ jobs:
         code: {
           language: "dart",
           snippet: `// release_readiness.dart
-// A pre-upload checklist encoded as data: every item must
-// be true before a store submission is attempted.
+// قائمة قبل رفع مرمزة بيانات: كل بند يجب أن
+// يكون صحيحًا قبل محاولة تقديم متجر.
 class ReleaseChecklist {
   const ReleaseChecklist({
     required this.ciGreenOnReleaseCommit,
@@ -362,22 +362,22 @@ class ReleaseChecklist {
   bool get readyToSubmit => missing.isEmpty;
 }
 
-// Staged rollout plan (declare thresholds BEFORE starting):
-//   Stage 1: 5% of users, watch 24h
-//   Stage 2: 25%, watch 24h
-//   Stage 3: 50%, then 100%
-//   HALT if: crash-free rate drops below previous release
-//            baseline, or a core-feature blocker appears.
-//   Hotfix path: new build number, notes, expedited review
-//   request only when genuinely urgent and justified.`,
+// خطة طرح مرحلي (أعلن العتبات قبل البدء):
+//   مرحلة 1: 5% مستخدمين وراقب 24 ساعة
+//   مرحلة 2: 25% وراقب 24 ساعة
+//   مرحلة 3: 50% ثم 100%
+//   أوقف إن: هبط معدل الخلو من الانهيار أسفل خط أساس
+//            الإصدار السابق أو ظهر عائق ميزة أساسية.
+//   مسار إصلاح عاجل: رقم بناء جديد وملاحظات ومراجعة معجلة
+//   تُطلب عند إلحاح حقيقي مبرر فقط.`,
           explanation: {
             ar: "قائمة جاهزية قابلة للفحص قبل الرفع وخطة إطلاق مرحلي بعتبات إيقاف معلنة مسبقًا، فلا يتحول الإطلاق إلى مقامرة بلا عين مراقبة.",
             en: "A checkable pre-upload readiness list and a staged rollout plan with pre-declared halt thresholds, so launch never becomes a gamble without a monitoring eye.",
           },
-          expectedOutput: `// Submission blocked until every checklist item is true.
-// Rollout expands 5% -> 25% -> 50% -> 100% only while
-// crash indicators stay at or better than baseline;
-// breaching a threshold halts rollout for a hotfix.`,
+          expectedOutput: `// التقديم محجوب حتى يصح كل بند قائمة.
+// الطرح يتوسع 5% -> 25% -> 50% -> 100% فقط ما دامت
+// مؤشرات الانهيار عند خط الأساس أو أفضل؛
+// وخرق عتبة يوقف الطرح لإصلاح عاجل.`,
         },
         callout: {
           kind: "note",
@@ -457,14 +457,14 @@ class ReleaseChecklist {
         },
         solution: {
           language: "yaml",
-          code: `# Two workflows, separated by privilege:
+          code: `# سيرا عمل منفصلان بالامتياز:
 #
-# ci.yml (every pull request, NO secrets):
+# ci.yml (كل طلب دمج وبلا أسرار):
 #   format check -> flutter analyze -> flutter test
-#   -> verification build. Branch protection blocks
-#   merging while red.
+#   -> بناء تحقق. وحماية الفرع تحجب
+#   الدمج وهو أحمر.
 #
-# release.yml (release tags v*.*.* only, WITH secrets):
+# release.yml (وسوم إصدار v*.*.* فقط وبأسرار):
 name: Release
 on:
   push:
@@ -483,8 +483,8 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
-      # Any failure above stops here: nothing is signed
-      # or uploaded from a broken commit.
+      # أي فشل أعلاه يقف هنا: لا شيء يُوقَّع
+      # أو يُرفع من التزام مكسور.
 
       - name: Decode signing keystore from secrets
         env:
@@ -507,12 +507,12 @@ jobs:
           name: release-\${{ github.ref_name }}
           path: build/app/outputs/bundle/prodRelease/*.aab
 
-# Discipline documented beside the workflows:
-# - pubspec build number increased before tagging.
-# - Release notes written for humans in the tag release.
-# - Internal test track first; production rollout is a
-#   separate deliberate promotion, never automatic.
-# - Secret scanning enabled; keys never enter the repo.`,
+# انضباط موثق بجوار سيري العمل:
+# - رقم بناء pubspec زِيد قبل الوسم.
+# - ملاحظات إصدار مكتوبة للبشر في إصدار الوسم.
+# - مسار اختبار داخلي أولًا؛ وطرح الإنتاج
+#   ترقية مقصودة منفصلة لا تلقائية أبدًا.
+# - مسح أسرار مفعّل؛ والمفاتيح لا تدخل المستودع أبدًا.`,
           explanation: {
             ar: "فصل فحص عام بلا أسرار عن إصدار موقع بالأسرار عند الوسم فقط، وفشل مبكر يوقف التوقيع والرفع، وترقية للإنتاج قرار مقصود منفصل لا تلقائية.",
             en: "Public secret-free checks separated from signed release on tags only, early failure halting signing and upload, and production promotion as a separate deliberate decision, never automatic.",
@@ -548,39 +548,39 @@ jobs:
         },
         solution: {
           language: "dart",
-          code: `// Staged rollout plan: major reader release
+          code: `// خطة طرح مرحلي: إصدار قارئ رئيسي
 //
-// Baseline (previous release, last 7 days):
-//   crash-free users 99.6%, reader open p95 900ms,
-//   store rating 4.6. Record before rollout starts.
+// خط أساس (إصدار سابق وآخر 7 أيام):
+//   مستخدمون بلا انهيار 99.6% وفتح قارئ p95 عند 900ms،
+//   وتقييم متجر 4.6. سجّل قبل بدء الطرح.
 //
-// Stages (expand only if indicators stay healthy):
-//   Stage 1: 5%   -> watch minimum 24 hours
-//   Stage 2: 25%  -> watch minimum 24 hours
-//   Stage 3: 50%  -> watch minimum 12 hours
-//   Stage 4: 100% -> continue monitoring 7 days
+// مراحل (توسّع فقط إن بقيت المؤشرات سليمة):
+//   مرحلة 1: 5% -> راقب 24 ساعة كحد أدنى
+//   مرحلة 2: 25% -> راقب 24 ساعة كحد أدنى
+//   مرحلة 3: 50% -> راقب 12 ساعة كحد أدنى
+//   مرحلة 4: 100% -> واصل المراقبة 7 أيام
 //
-// Halt thresholds (declared BEFORE starting):
-//   - crash-free users drop > 0.3 points vs baseline
-//   - any blocker in reading, login, or purchase flows
-//   - reader open p95 regresses > 25% vs baseline
-//   - rating drops > 0.2 with release-linked complaints
-// Halt owner: release manager on call (named per week).
-// Halting stops NEW users receiving the release; users
-// already updated keep it until a hotfix ships.
+// عتبات إيقاف (معلنة قبل البدء):
+//   - هبوط مستخدمين بلا انهيار أكثر 0.3 نقطة مقابل الأساس
+//   - أي عائق بتدفقات قراءة أو دخول أو شراء
+//   - تراجع فتح قارئ p95 أكثر 25% مقابل الأساس
+//   - هبوط تقييم أكثر 0.2 بشكاوى مرتبطة بالإصدار
+// مالك الإيقاف: مدير إصدار مناوب (مسمى أسبوعيًا).
+// الإيقاف يمنع مستخدمين جددًا من الإصدار؛ والمحدثون
+// أصلًا يحتفظون به حتى يشحن إصلاح عاجل.
 //
-// Hotfix path:
-//   - fix on release branch, full CI green required
-//   - build number increased, human release notes
-//   - internal track smoke test on real devices
-//   - store submission; request expedited review only
-//     with honest justification, plan for normal timing
-//   - resume staged rollout from 5% for the hotfix
+// مسار إصلاح عاجل:
+//   - إصلاح على فرع إصدار وCI كامل أخضر مطلوب
+//   - رقم بناء زِيد وملاحظات إصدار بشرية
+//   - اختبار دخان مسار داخلي على أجهزة حقيقية
+//   - تقديم متجر؛ واطلب مراجعة معجلة فقط
+//     بتبرير صادق وخطط لتوقيت عادي
+//   - استأنف طرحًا مرحليًا من 5% للإصلاح العاجل
 //
-// Risk arithmetic for the manager:
-//   A blocker at 5% harms 1 in 20 of the users a full
-//   launch would harm, and monitoring finds it within
-//   hours instead of after ratings collapse.`,
+// حساب مخاطرة للمدير:
+//   عائق عند 5% يؤذي 1 من 20 ممن يؤذيهم إطلاق
+//   كامل، والمراقبة تجده خلال
+//   ساعات بدل بعد انهيار التقييمات.`,
           explanation: {
             ar: "خطة بنسب وفترات ومؤشرات مقارنة بخط أساس وعتبات إيقاف ومالك قرار ومسار إصلاح، مبررة بحساب ضرر رقمي لا بخوف عام من الإطلاق.",
             en: "A plan with percentages, periods, baseline-compared indicators, halt thresholds, a decision owner, and a hotfix path, justified by numeric harm arithmetic rather than general launch fear.",
@@ -641,8 +641,8 @@ jobs:
     ],
     playgroundMode: "readonly",
     code: `// flutter-ci-cd-store-release-demo.dart
-// Pure Dart simulation: version-bump logic and a staged
-// rollout gate decision.
+// محاكاة Dart نقية: منطق رفع إصدار وقرار بوابة
+// طرح مرحلي.
 // Run: dart run flutter-ci-cd-store-release-demo.dart
 
 class AppVersion {
@@ -818,7 +818,7 @@ void main() {
     summaryAr:
       "الدرس السادس في وحدة إنتاج `Flutter`، بعد وحدتين في المسار الموجّه وخمسة دروس إنتاج سابقة. تطبيق لا يقرأه قارئ شاشة، ولا تلمس أزراره أصابع مرتعشة، وينكسر تخطيطه عند تكبير الخط أو قلب الاتجاه إلى العربية، تطبيق يستبعد مستخدمين حقيقيين مهما جمُلت شاشاته. نتعلم دلالات الوصول (`Semantics`) لقارئات الشاشة، وأهداف لمس كافية، وتكبير نص لا يكسر التخطيط، وتباين ألوان مقروء. ثم ندوّل التطبيق بأدوات `flutter_localizations` وملفات `ARB` ورسائل بصيغ جمع ومتغيرات، ونبني تخطيطات `RTL` صحيحة بـ`Directionality` وحواف اتجاهية (`EdgeInsetsDirectional`) بدل يسار ويمين ثابتين، بمنظور تطبيق عربي أولًا لا ترجمة لاحقة مرقعة.",
     summaryEn:
-      "The sixth lesson of Flutter's production unit, after two units in the guided path and five previous production lessons. An app a screen reader cannot read, whose buttons trembling fingers cannot tap, and whose layout breaks when text scales or direction flips to Arabic, excludes real users however beautiful its screens. We learn accessibility semantics for screen readers, sufficient touch targets, text scaling that does not break layout, and readable color contrast. We then internationalize with flutter_localizations, ARB files, and messages with plurals and placeholders, and build correct RTL layouts with Directionality and directional insets instead of fixed left and right, from an Arabic-first perspective rather than patched later translation.",
+      "The sixth lesson of Flutter's production unit, after two units in the guided path and five previous production lessons. An app a screen reader cannot read, whose buttons trembling fingers cannot tap, and whose layout breaks when text scales or direction flips to Arabic, excludes real users however beautiful its screens. We learn accessibility semantics for screen readers, sufficient هدف لمسs, text scaling that does not break layout, and readable color contrast. We then internationalize with flutter_localizations, ARB files, and messages with plurals and placeholders, and build correct RTL layouts with Directionality and directional insets instead of fixed left and right, from an Arabic-first perspective rather than patched later translation.",
     duration: "135 دقيقة",
     source:
       "https://docs.flutter.dev/ui/accessibility-and-internationalization/internationalization",
@@ -841,7 +841,7 @@ void main() {
     ],
     objectivesEn: [
       "Describe interface elements semantically so a screen reader reads them with correct meaning and order.",
-      "Ensure sufficient touch targets, text scaling, and color contrast excluding no user with weak vision or movement.",
+      "Ensure sufficient هدف لمسs, text scaling, and color contrast excluding no user with weak vision or movement.",
       "Internationalize strings with flutter_localizations and ARB files, with placeholders and correct Arabic plural forms.",
       "Build sound RTL layout with directional insets and alignment, and icons mirroring or staying fixed by meaning.",
       "Test accessibility and direction with inspector tools, a real screen reader, and at least two languages before release.",
@@ -853,8 +853,8 @@ void main() {
       "واتجاه `RTL` ليس قلب شاشة كاملة كمرآة عمياء؛ إنه نظام معان اتجاهية. `Directionality` يعلن اتجاه النص والتخطيط فينعكس ترتيب الصفوف والمحاذاة البدئية والنهائية تلقائيًا إن استخدمت مفاهيم اتجاهية: `EdgeInsetsDirectional` بدل حواف يسار ويمين، و`AlignmentDirectional` ومحاذاة بداية ونهاية بدل يسار ويمين ثابتين. أيقونات الاتجاه — سهم رجوع وتقدم وقائمة تنقل — تنعكس مع الاتجاه لأن معناها اتجاهي، بينما أيقونات لا اتجاه لها — ساعة، شعار، زر تشغيل وسائط باتفاق عالمي — تثبت غالبًا. والنصوص المختلطة عربي وإنجليزي وأرقام تحتاج خوارزمية ثنائية الاتجاه (`Bidi`) تحترمها بعلامات عزل عند الحاجة حتى لا تقفز علامات ترقيم وأرقام لأماكن مضحكة. تطبيق عربي أولًا يختبر `RTL` كل شاشة منذ أول بناء، لا يكتشف انكساره ليلة إطلاق ترجمة.",
     ],
     explanationEn: [
-      "Accessibility is not an extra feature for a small segment; it is engineering quality serving everyone: a screen reader for a blind user, a large touch target for a trembling hand or walking user, scaled text for weak vision or a small screen in sun, strong contrast for every tired eye. In many markets accessibility is now a legal requirement or institutional procurement condition, and stores review it with growing seriousness. Technically Flutter builds a semantics tree parallel to the widget tree that screen readers—TalkBack on Android, VoiceOver on iOS—read; standard widgets like buttons and text generate their semantics automatically, while a custom-drawn element or bare gesture without description becomes silent or misleading. Your job is ensuring every interactive element has a name, role, and state understandable to someone not seeing the screen, and a reading order matching task logic, not drawing order by accident.",
-      "Three practical rules decide most accessibility quality. First **sufficient touch targets**: platform guidelines recommend about 48 logical pixels minimum for a touch target, so a 24-pixel icon with no touch padding around it torments many fingers; expand the touch area even if the drawing stays small, and space adjacent targets so fingers do not miss. Second **text scaling**: users scale system font to double or more, and layout with fixed heights and clipped text breaks for them; design containers that expand, wrap, and scroll, and test at the largest expected font scale, not only default. Third **color contrast**: light gray text on white may look elegant in a design and become unreadable in sun or weak vision; follow known contrast-ratio guidance for interface text, and never convey information by color alone—a red error without icon or text is lost on color blindness.",
+      "Accessibility is not an extra feature for a small segment; it is engineering quality serving everyone: a screen reader for a blind user, a large هدف لمس for a trembling hand or walking user, scaled text for weak vision or a small screen in sun, strong contrast for every tired eye. In many markets accessibility is now a legal requirement or institutional procurement condition, and stores review it with growing seriousness. Technically Flutter builds a semantics tree parallel to the widget tree that screen readers—TalkBack on Android, VoiceOver on iOS—read; standard widgets like buttons and text generate their semantics automatically, while a custom-drawn element or bare gesture without description becomes silent or misleading. Your job is ensuring every interactive element has a name, role, and state understandable to someone not seeing the screen, and a reading order matching task logic, not drawing order by accident.",
+      "Three practical rules decide most accessibility quality. First **sufficient هدف لمسs**: platform guidelines recommend about 48 logical pixels minimum for a هدف لمس, so a 24-pixel icon with no touch padding around it torments many fingers; expand the touch area even if the drawing stays small, and space adjacent targets so fingers do not miss. Second **text scaling**: users scale system font to double or more, and layout with fixed heights and clipped text breaks for them; design containers that expand, wrap, and scroll, and test at the largest expected font scale, not only default. Third **color contrast**: light gray text on white may look elegant in a design and become unreadable in sun or weak vision; follow known contrast-ratio guidance for interface text, and never convey information by color alone—a red error without icon or text is lost on color blindness.",
       "Internationalization separates strings and formats from code so a language is added without rebuilding logic. In Flutter you add flutter_localizations and intl, write messages in ARB files per language—key, text, description, placeholders—and the framework generates type-safe access code the interface calls by device language or user choice. Arabic exposes real difficulties to respect: multiple plural forms by count, not English's two; placeholders inside a sentence whose order changes across languages, so never build sentences by concatenating fragments; and numbers, dates, and currencies formatted by language and region, not fixed format. Whoever designs messages in Arabic and English from the start discovers these issues cheaply; whoever translates later discovers them as expensive restructuring.",
       "RTL direction is not flipping a whole screen like a blind mirror; it is a system of directional meanings. Directionality declares text and layout direction, and row order and start/end alignment reverse automatically if you use directional concepts: EdgeInsetsDirectional instead of left/right insets, AlignmentDirectional and start/end alignment instead of fixed left and right. Directional icons—back and forward arrows, navigation lists—mirror with direction because their meaning is directional, while non-directional icons—a clock, a logo, a media play button by global convention—usually stay fixed. Mixed Arabic, English, and number text needs the bidirectional algorithm respected with isolation marks when needed so punctuation and numbers do not jump to absurd places. An Arabic-first app tests RTL on every screen from the first build, rather than discovering its breakage on translation launch night.",
     ],
@@ -937,9 +937,9 @@ class BookCard extends StatelessWidget {
 }`,
           explanation: {
             ar: "زخرفة مستبعدة من القراءة، وبطاقة تقرأ وحدة واحدة، وتقدم موصوف بنسبة، وأزرار قياسية بأسماء أفعال ونتائج وأهداف لمس كافية تلقائيًا.",
-            en: "Decoration excluded from reading, a card read as one unit, progress described as a percentage, and standard buttons with action-and-outcome names and sufficient touch targets automatically.",
+            en: "Decoration excluded from reading, a card read as one unit, progress described as a percentage, and standard buttons with action-and-outcome names and sufficient هدف لمسs automatically.",
           },
-          expectedOutput: `// Swipe order: title/author/progress, then Open button, then Remove button; no silent elements.`,
+          expectedOutput: `// ترتيب مسح: عنوان/مؤلف/تقدم ثم زر فتح ثم زر إزالة؛ لا عناصر صامتة.`,
         },
         callout: {
           kind: "tip",
@@ -964,7 +964,7 @@ class BookCard extends StatelessWidget {
             "وتكبير النص اختبار تخطيط لا خيار تجميلي: شغّل أكبر مقياس خط في جهاز اختبار ومر على شاشاتك، فسترى نصوصًا مقصوصة وأزرارًا تنفجر خارج حاوياتها وصفوفًا تتداخل. الإصلاح حاويات مرنة تتمدد وتلتف، وارتفاعات دنيا لا ثابتة، وتمرير حيث يطول المحتوى، ونصوص أزرار قصيرة تتحمل النمو. والتباين يقاس لا يخمن: نص عادي يحتاج نسبة تباين قوية بحسب إرشادات وصول معروفة، ونص كبير أقل قليلًا، وعناصر تفاعلية حدودها مرئية. ولا معلومة باللون وحده: حالة خطأ بأيقونة ونص، وحالة نجاح بعلامة ونص، فيصل المعنى عمى ألوان وشاشة أحادية وطباعة رمادية معًا.",
           ],
           en: [
-            "A 48-logical-pixel touch target is the guideline minimum on both platforms, with spacing between adjacent targets preventing finger error. An icon drawn at 24 pixels inside a button with sufficient touch padding is acceptable; a 24-pixel touch area itself is not, however elegant it looks in a zoomed design. Test mentally at least one-handed with a thumb while walking: small clustered targets in a far top corner exclude many hands. Make the touch area the whole visible element—a whole card tappable, not only its title—so the target widens and errors fall together.",
+            "A 48-logical-pixel هدف لمس is the guideline minimum on both platforms, with spacing between adjacent targets preventing finger error. An icon drawn at 24 pixels inside a button with sufficient touch padding is acceptable; a 24-pixel touch area itself is not, however elegant it looks in a zoomed design. Test mentally at least one-handed with a thumb while walking: small clustered targets in a far top corner exclude many hands. Make the touch area the whole visible element—a whole card tappable, not only its title—so the target widens and errors fall together.",
             "Text scaling is a layout test, not a cosmetic option: enable the largest font scale on a test device and walk your screens; you will see clipped text, buttons bursting their containers, and overlapping rows. The fix is flexible containers that expand and wrap, minimum rather than fixed heights, scrolling where content grows, and short button labels tolerating growth. Contrast is measured, not guessed: normal text needs a strong contrast ratio by known accessibility guidance, large text slightly less, and interactive elements need visible boundaries. And no information by color alone: an error state with icon and text, a success state with mark and text, so meaning reaches color blindness, monochrome screens, and grayscale printing together.",
           ],
         },
@@ -1030,7 +1030,7 @@ class ReadingActions extends StatelessWidget {
 }`,
           explanation: {
             ar: "ارتفاعات دنيا تتمدد مع تكبير النص وأهداف لمس كافية وخطأ بأيقونة ونص لا لون وحده، وبروتوكول فحص لكل شاشة قبل إصدار.",
-            en: "Minimum heights expanding with text scaling, sufficient touch targets, and an error with icon plus text rather than color alone, with a per-screen check protocol before release.",
+            en: "Minimum heights expanding with text scaling, sufficient هدف لمسs, and an error with icon plus text rather than color alone, with a per-screen check protocol before release.",
           },
           expectedOutput:
             "[يظهر] [Continue reading] و[Download for offline reading] بارتفاع 52 على الأقل\nعند تكبير الخط 200% تكبر الأزرار وتلتف التسميات دون قص\nوعند خطأ: أيقونة خطأ + نصه، مقروء حتى بتدرج رمادي",
@@ -1148,7 +1148,7 @@ class ReadingActions extends StatelessWidget {
         },
         code: {
           language: "dart",
-          snippet: `// app_ar.arb (excerpt): Arabic plural forms via ICU.
+          snippet: `// app_ar.arb (مقتطف): صيغ جمع عربية عبر ICU.
 // }
 //
 // app_en.arb (excerpt):
@@ -1158,14 +1158,14 @@ class ReadingActions extends StatelessWidget {
 //   "continueReading": "Continue reading {title}"
 // }
 //
-// Generated access (flutter gen-l10n):
+// وصول مولّد (flutter gen-l10n):
 //   AppLocalizations.of(context)!.booksCount(count)
 //   AppLocalizations.of(context)!.continueReading(title)
 
 import 'package:flutter/material.dart';
 
-// Directional layout: start/end meanings mirror with
-// Directionality automatically. No left/right anywhere.
+// تخطيط اتجاهي: معاني البداية/النهاية تنعكس مع
+// Directionality تلقائيًا. لا يسار/يمين في أي مكان.
 class LibraryHeader extends StatelessWidget {
   const LibraryHeader({super.key, required this.countLabel});
 
@@ -1189,8 +1189,8 @@ class LibraryHeader extends StatelessWidget {
               style: Theme.of(context).textTheme.titleLarge,
             ),
           ),
-          // Directional chevron: mirrors in RTL because its
-          // meaning is "forward in reading direction".
+          // شيفرون اتجاهي: ينعكس في RTL لأن
+          // معناه «للأمام باتجاه القراءة».
           const Icon(Icons.chevron_right),
         ],
       ),
@@ -1203,8 +1203,8 @@ class LibraryHeader extends StatelessWidget {
           },
           expectedOutput: `// Arabic: counts render لا كتب بعد / كتاب واحد /
 // كتابان / 5 كتب / 20 كتابًا correctly by number.
-// Header padding and chevron mirror in RTL; the same
-// widget is correct in English LTR with no conditionals.`,
+// حشو الترويسة والشيفرون ينعكسان في RTL؛ والعنصر
+// نفسه صحيح بالإنجليزية LTR بلا شروط.`,
         },
         callout: {
           kind: "note",
@@ -1305,7 +1305,7 @@ class LibraryBookTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      // Decorative leading art does not pollute reading.
+      // فن قيادي زخرفي لا يلوث القراءة.
       leading: const ExcludeSemantics(
         child: Icon(Icons.menu_book, size: 36),
       ),
@@ -1339,18 +1339,18 @@ class LibraryBookTile extends StatelessWidget {
           ),
         ],
       ),
-      // Whole tile is also a large touch target to open.
+      // Whole tile is also a large هدف لمس to open.
       onTap: onOpen,
     );
   }
 }
 
-// Documented check (TalkBack, eyes-free):
-// 1. Swipe: title, author + progress announced together.
-// 2. Swipe: "Open <title>, button" -> double-tap opens.
-// 3. Back, swipe: "Remove <title> from my library,
-//    button" -> double-tap removes; list re-reads sanely.
-// No silent elements, no shape-named buttons.`,
+// فحص موثق (TalkBack وبلا عينين):
+// 1. مسح: عنوان ومؤلف وتقدم تُعلن معًا.
+// 2. مسح: «افتح <العنوان>، زر» -> نقر مزدوج يفتح.
+// 3. عودة ومسح: «أزل <العنوان> من مكتبتي،
+//    زر» -> نقر مزدوج يزيل؛ والقائمة تُعاد قراءتها بعقل.
+// لا عناصر صامتة ولا أزرار مسماة بالشكل.`,
           explanation: {
             ar: "دلالات كاملة بزخرفة مستبعدة وبطاقة موحدة القراءة وتقدم معلن وأزرار أفعال مسماة، وفحص مهمة موثق بقارئ شاشة فعلي لا انطباع بصري.",
             en: "Complete semantics with excluded decoration, unified card reading, announced progress, and named action buttons, plus a documented task check with a real screen reader, not visual impression.",
@@ -1395,7 +1395,7 @@ class LibraryBookTile extends StatelessWidget {
 //     "many{لديك {count} كتابًا في مكتبتك} "
 //     "other{لديك {count} كتاب في مكتبتك}}",
 //   "@libraryBooks": {
-//     "description": "Library size with Arabic plurals",
+//     "description": "حجم المكتبة بجمع عربي"،
 //     "placeholders": {"count": {"type": "int"}}
 //   }
 // }
@@ -1408,8 +1408,8 @@ class LibraryBookTile extends StatelessWidget {
 //     "other{You have {count} books in your library}}"
 // }
 //
-// Code never concatenates fragments or branches on
-// language; generated access picks the right form:
+// الشيفرة لا تلصق شظايا ولا تتفرع على
+// لغة أبدًا؛ والوصول المولّد يختار الصيغة الصحيحة:
 //   AppLocalizations.of(context)!.libraryBooks(count)
 
 import 'package:flutter/material.dart';
@@ -1417,7 +1417,7 @@ import 'package:flutter/material.dart';
 class LibraryCount extends StatelessWidget {
   const LibraryCount({super.key, required this.label});
 
-  final String label; // already localized by caller
+  final String label; // مترجم أصلًا من المستدعي
 
   @override
   Widget build(BuildContext context) {
@@ -1440,10 +1440,10 @@ class LibraryCount extends StatelessWidget {
   }
 }
 
-// Boundary-count test expectations:
+// توقعات اختبار أعداد حدية:
 // ar: 0 فارغة, 1 كتاب واحد, 2 كتابان, 5 كتب, 20 كتابًا
 // en: 0 empty, 1 book, 2 books, 5 books, 20 books
-// Layout mirrors by Directionality with no conditionals.`,
+// التخطيط ينعكس بـDirectionality بلا شروط.`,
           explanation: {
             ar: "رسالة كاملة بصيغ جمع عربية غنية ومتغير داخلي وتخطيط اتجاهي، فتصح القواعد والترتيب والاتجاه في اللغتين دون منطق لغة في الشيفرة.",
             en: "A complete message with rich Arabic plural forms, an internal placeholder, and directional layout, so grammar, order, and direction are correct in both languages with no language logic in code.",
@@ -1504,9 +1504,9 @@ class LibraryCount extends StatelessWidget {
     ],
     playgroundMode: "readonly",
     code: `// flutter-accessibility-i18n-rtl-demo.dart
-// Pure Dart simulation: Arabic plural selection and RTL
-// direction resolution, mirroring ARB/ICU and
-// Directionality behavior.
+// محاكاة Dart نقية: اختيار جمع عربي وحل اتجاه RTL
+// يحاكي ARB/ICU وسلوك
+// Directionality.
 // Run: dart run flutter-accessibility-i18n-rtl-demo.dart
 
 String arabicBooks(int count) {
@@ -1528,8 +1528,8 @@ String englishBooks(int count) {
   return 'You have \$count books in your library';
 }
 
-// Directional start/end resolve to physical sides by locale
-// direction; code written with start/end needs no branches.
+// بداية/نهاية اتجاهية تحل لجهات فيزيائية بلغة
+// الاتجاه؛ وشيفرة البداية/النهاية لا تحتاج فروعًا.
 String resolveSide(String directional, bool isRtl) {
   if (directional == 'start') return isRtl ? 'right' : 'left';
   if (directional == 'end') return isRtl ? 'left' : 'right';
@@ -1699,7 +1699,7 @@ void main() {
       "The capstone is a miniature simulation of production app engineering: one system where every course decision must cohere, where a happy path working once on your machine is not enough, and where the work must withstand a dropping network, a user denying permission, scaled Arabic text, and a reviewer asking where the evidence is. The suggested domain is a personal reading-library app—account, book library, reading progress, offline download, and search—or an equivalent agreed domain with authentication, network data, local storage, a permission-needing feature, and meaningful motion. Domain familiarity is deliberate: grading targets engineering quality, not idea novelty, and every rubric axis maps to a course lesson you can return to when stuck.",
       "The first product is coherent architecture and data: presentation, state, domain, and data layers with clear boundaries; one state-management approach chosen with documented justification and applied consistently; a real API or contract-documented mock; local caching showing last known data offline and synchronizing when the network returns without loss or duplication; authentication with short-lived access tokens and secure refresh stored in platform secure storage; and no server secret in the bundle. Network and server errors translate into understandable interface states—loading, empty, retryable error—not white screens or crashes. Development, staging, and production environments have separated configuration as you learned, so the project never tests on real data nor ships a store build pointing at a fake environment.",
       "The second product is quality evidence, not claims: unit tests for domain and state logic, widget tests for core screens in their states—loading, data, empty, error—and at least one integration test for a complete task such as signing in and opening a book, all green in a pipeline on every push with static analysis and checked formatting. A signed release build is produced by the pipeline or a documented script with version and increasing build number, code tag, and release notes, and performance is measured in profile mode on a scroll or screen-open scenario with recorded numbers. Work without re-runnable evidence earns no axis points however convincing in a presentation; this is the rubric's first, harshest, and fairest rule.",
-      "The third product is user and store readiness: a full accessibility pass with a screen-reader task, touch targets, font scaling, and contrast; complete Arabic direction with internationalized messages, correct plural forms, and start/end layout; permissions with contextual request and graceful denial; and honest store-listing assets—name, description, screenshots from the actual app, privacy policy, and data declarations matching behavior. This lesson's acceptance criteria are numbers, thresholds, and evidence a reviewer re-checks by command, build, or report, and the rubric distributes 100 points over axes reflecting real production priorities, declaring explicit deductions for structural errors before grading so you fix them before submission. Start with one complete vertical slice—sign-in, a book list from network and cache, a test, and a pipeline—then expand on a proven foundation.",
+      "The third product is user and store readiness: a full accessibility pass with a screen-reader task, هدف لمسs, font scaling, and contrast; complete Arabic direction with internationalized messages, correct plural forms, and start/end layout; permissions with contextual request and graceful denial; and honest store-listing assets—name, description, screenshots from the actual app, privacy policy, and data declarations matching behavior. This lesson's acceptance criteria are numbers, thresholds, and evidence a reviewer re-checks by command, build, or report, and the rubric distributes 100 points over axes reflecting real production priorities, declaring explicit deductions for structural errors before grading so you fix them before submission. Start with one complete vertical slice—sign-in, a book list from network and cache, a test, and a pipeline—then expand on a proven foundation.",
     ],
     sections: [
       {
@@ -1719,41 +1719,41 @@ void main() {
         },
         code: {
           language: "dart",
-          snippet: `// Capstone specification (docs/capstone-spec.md):
+          snippet: `// مواصفة ختامية (docs/capstone-spec.md):
 //
-// Domain: personal reading library.
-// Core tasks:
-//   1. Sign in securely; session survives app restart.
-//   2. Browse/search library from API; last known data
-//      shows offline; changes sync on reconnect.
-//   3. Open a book, track progress, download for offline
-//      reading behind a contextual permission flow.
+// النطاق: مكتبة قراءة شخصية.
+// مهام أساسية:
+//   1. دخول آمن؛ وجلسة تبقى بعد إعادة تشغيل التطبيق.
+//   2. تصفح/بحث مكتبة من الواجهة؛ وآخر بيانات معروفة
+//      تظهر دون اتصال؛ والتغيرات تتزامن عند إعادة الاتصال.
+//   3. افتح كتابًا وتتبع تقدمًا ونزّل لقراءة دون اتصال
+//      خلف تدفق إذن سياقي.
 //
-// Architecture boundaries:
-//   presentation -> state -> domain -> repositories
-//   repositories hide network vs local cache source.
-//   No server secret anywhere in the app bundle.
-//   Environments: dev / staging / prod, separated config.
+// حدود معمارية:
+//   عرض -> حالة -> نطاق -> مستودعات
+//   المستودعات تخفي مصدر شبكة مقابل تخزين محلي.
+//   لا سر خادم في أي مكان بحزمة التطبيق.
+//   بيئات: تطوير/تجهيز/إنتاج وإعداد منفصل.
 //
-// Vertical slice first:
-//   sign-in + book list (API + cache + offline display)
-//   + unit test + widget test + green pipeline.
-//   Only then: search, downloads, motion polish.
+// شريحة عمودية أولًا:
+//   دخول وقائمة كتب (واجهة وتخزين وعرض دون اتصال)
+//   واختبار وحدة وعنصر وخط أخضر.
+//   عندها فقط: بحث وتنزيلات وصقل حركة.
 //
-// Every core screen designs four states before building:
-//   loading | data | empty | retryable error
+// كل شاشة أساسية تصمم حالات أربع قبل البناء:
+//   تحميل | بيانات | فراغ | خطأ قابل للإعادة
 //
-// Definition of done per feature:
-//   states designed, semantics labeled, RTL checked,
-//   tests written, pipeline green, docs updated.`,
+// تعريف إتمام لكل ميزة:
+//   حالات مصممة ودلالات موسومة وRTL مفحوص،
+//   واختبارات مكتوبة وخط أخضر ووثائق محدثة.`,
           explanation: {
             ar: "مواصفة مثبتة قبل شيفرة بمهام جوهرية وحدود طبقات وشريحة عمودية أولى وحالات أربع لكل شاشة، فلا يبنى توسع فوق أساس غير مثبت.",
             en: "A specification fixed before code with core tasks, layer boundaries, a first vertical slice, and four states per screen, so no expansion builds on an unproven foundation.",
           },
-          expectedOutput: `// A reviewer reads the spec and predicts the app's
-// tasks, layers, environments, and slice order without
-// asking the author. Ambiguity is resolved in docs,
-// not discovered in grading.`,
+          expectedOutput: `// مراجع يقرأ المواصفة ويتنبأ بمهام التطبيق
+// وطبقاته وبيئاته وترتيب شرائحه دون
+// سؤال المؤلف. الغموض يُحل بالوثائق،
+// لا يُكتشف بالتصحيح.`,
         },
         table: {
           title: {
@@ -1868,14 +1868,14 @@ void main() {
         },
         code: {
           language: "dart",
-          snippet: `// library_screen_test.dart - core screen states.
-// Run by one command: flutter test
+          snippet: `// library_screen_test.dart - حالات شاشة أساسية.
+// يُشغّل بأمر واحد: flutter test
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-// Test doubles stand in for repository results; no real
-// network, no wall clock, deterministic every run.
-// (Widget under test imported from the app package.)
+// بدائل اختبار تقوم مقام نتائج مستودع؛ لا شبكة
+// حقيقية ولا ساعة جدار وحتمي كل تشغيل.
+// (العنصر تحت الاختبار مستورد من حزمة التطبيق.)
 
 void main() {
   testWidgets('shows loading state while fetching',
@@ -1931,9 +1931,9 @@ void main() {
   });
 }
 
-// Harness renders each state deterministically for tests;
-// the real screen receives the same states from its
-// state-management layer fed by repositories.
+// الهيكل يعرض كل حالة حتميًا للاختبارات؛
+// والشاشة الحقيقية تستلم الحالات نفسها من طبقة
+// إدارة حالتها المغذاة بالمستودعات.
 class _LibraryHarness extends StatelessWidget {
   const _LibraryHarness({required this.state});
   final String state;
@@ -1983,10 +1983,10 @@ class _LibraryHarness extends StatelessWidget {
             en: "Deterministic widget tests for a core screen's four states and Arabic direction, run by one command in a green pipeline, turning quality claims into re-checkable evidence.",
           },
           expectedOutput: `$ flutter test
-# All tests passed: loading, data, empty, retryable
-# error, and Arabic RTL without overflow.
-# Pipeline green on the release commit; signed bundle
-# built from the same commit with tag and notes.`,
+# كل الاختبارات نجحت: تحميل وبيانات وفراغ وخطأ قابل
+# للإعادة وRTL عربي بلا فيض.
+# خط أخضر على التزام الإصدار؛ وحزمة موقعة
+# مبنية من الالتزام نفسه بوسم وملاحظات.`,
         },
         callout: {
           kind: "tip",
@@ -2017,37 +2017,37 @@ class _LibraryHarness extends StatelessWidget {
         },
         code: {
           language: "dart",
-          snippet: `// Self-review checklist (rubric order, largest
-// deductions first). Attach results to the submission.
+          snippet: `// قائمة مراجعة ذاتية (ترتيب سلّم وأكبر
+// خصومات أولًا). أرفق النتائج بالتقديم.
 //
-// [ ] Unpack release bundle: search strings for server
-//     keys, passwords, signing material. Must be none.
-// [ ] Confirm store build points at production API and
-//     carries store name/icon, no environment banner.
-// [ ] Airplane mode: last data shows, changes queue,
-//     reconnect syncs without loss or duplication.
-// [ ] Deny every permission: app stays valuable with
-//     fallbacks, permanent denial guides to settings.
-// [ ] Largest font scale + Arabic + English: no clip,
-//     overlap, broken plural, or wrong-direction icon.
-// [ ] Screen-reader task: core journey completable
-//     eyes-free with action-named elements.
-// [ ] Clean-copy run: pub get, analyze, test, build
-//     release all green by documented commands.
-// [ ] Build number increased, git tag present, human
-//     release notes written, rollout plan declared.
-// [ ] Privacy policy and data declarations match real
-//     app behavior; screenshots from the actual app.
+// [ ] فك حزمة إصدار: ابحث بالسلاسل عن مفاتيح
+//     خادم وكلمات مرور ومواد توقيع. يجب ألا يوجد شيء.
+// [ ] أكد بناء متجر يشير لواجهة إنتاج ويحمل
+//     اسم/أيقونة متجر بلا شريط بيئة.
+// [ ] وضع طيران: آخر بيانات تظهر والتغيرات تُدرج،
+//     وإعادة الاتصال تزامن دون فقد أو تكرار.
+// [ ] ارفض كل إذن: التطبيق يبقى ذا قيمة ببدائل،
+//     والرفض الدائم يرشد للإعدادات.
+// [ ] أكبر مقياس خط وعربية وإنجليزية: لا قص
+//     أو تداخل أو جمع مكسور أو أيقونة اتجاه خاطئ.
+// [ ] مهمة قارئ شاشة: رحلة أساسية قابلة للإتمام
+//     بلا عينين بعناصر مسماة بالفعل.
+// [ ] تشغيل نسخة نظيفة: pub get وتحليل واختبار وبناء
+//     إصدار كلها خضراء بأوامر موثقة.
+// [ ] رقم بناء زِيد ووسم git حاضر وملاحظات إصدار
+//     بشرية مكتوبة وخطة طرح معلنة.
+// [ ] سياسة خصوصية وإعلانات بيانات تطابق سلوك
+//     تطبيق حقيقي؛ ولقطات من التطبيق الفعلي.
 //
-// Document each result and fix in SELF_REVIEW.md.`,
+// وثّق كل نتيجة وإصلاح في SELF_REVIEW.md.`,
           explanation: {
             ar: "مراجعة خصم ذاتية بترتيب أكبر الخصومات أولًا وأدلة قابلة لإعادة التشغيل، فتحول مفاجآت التقييم إلى إصلاحات هادئة قبل التسليم.",
             en: "Hostile self-review ordered by largest deductions first with re-runnable evidence, turning grading surprises into quiet pre-submission fixes.",
           },
-          expectedOutput: `// SELF_REVIEW.md attached with every check's result
-// and fixes applied. Grader verifies evidence instead
-// of trusting claims; declared deductions found by
-// the author first cost nothing after repair.`,
+          expectedOutput: `// SELF_REVIEW.md مرفق بنتيجة كل فحص
+// وإصلاحات مطبقة. المصحح يتحقق أدلة بدل
+// الثقة بادعاءات؛ وخصومات معلنة وجدها
+// المؤلف أولًا لا تكلف شيئًا بعد الإصلاح.`,
         },
         table: {
           title: {
@@ -2242,37 +2242,37 @@ class _LibraryHarness extends StatelessWidget {
         },
         solution: {
           language: "dart",
-          code: `// SELF_REVIEW.md structure (attach to submission):
+          code: `// بنية SELF_REVIEW.md (أرفق بالتقديم):
 //
-// # Hostile self-review, largest deductions first
+// # مراجعة ذاتية عدائية وأكبر خصومات أولًا
 //
-// ## 1. Secrets and environment (-10 risks)
-// - Unpacked release bundle, searched strings for keys,
-//   passwords, signing material: none found. [evidence:
-//   scan command + output summary]
-// - Store build API base URL printed in release log:
+// ## 1. أسرار وبيئة (مخاطر -10)
+// - فككت حزمة إصدار وبحثت بالسلاسل عن مفاتيح
+//   وكلمات مرور ومواد توقيع: لا شيء. [دليل:
+//   أمر مسح وملخص مخرجات]
+// - رابط واجهة بناء متجر الأساسي مطبوع بسجل إصدار:
 //   https://api.example.com; name/icon are store
-//   versions; no environment banner. [screenshot]
+//   إصدارات؛ بلا شريط بيئة. [لقطة]
 //
-// ## 2. Offline and permissions (-10 risks)
-// - Airplane mode: library shows last data with offline
-//   indicator; progress change queued; reconnect syncs
-//   once, no duplication. [scenario steps + result]
-// - Denied download permission: manual alternative
-//   offered; permanent denial guides to settings.
+// ## 2. دون اتصال وأذونات (مخاطر -10)
+// - وضع طيران: مكتبة تعرض آخر بيانات بمؤشر
+//   دون اتصال؛ وتغير تقدم يُدرج؛ وإعادة اتصال تزامن
+//   مرة بلا تكرار. [خطوات سيناريو ونتيجة]
+// - إذن تنزيل مرفوض: بديل يدوي
+//   يعرض؛ ورفض دائم يرشد للإعدادات.
 //
-// ## 3. Accessibility and Arabic (-10 risks)
-// - TalkBack core task completed eyes-free. [steps]
-// - Largest font + Arabic + English: no clip/overlap;
-//   plural counts 0/1/2/5/20 correct. [captures]
+// ## 3. إمكانية وصول وعربية (مخاطر -10)
+// - مهمة TalkBack أساسية أُتمت بلا عينين. [خطوات]
+// - أكبر خط وعربية وإنجليزية: لا قص/تداخل؛
+//   وأعداد جمع 0/1/2/5/20 صحيحة. [لقطات]
 //
-// ## 4. Clean-copy evidence
+// ## 4. أدلة نسخة نظيفة
 // - flutter pub get / analyze / test / build appbundle
-//   --release: all green from a fresh clone. [logs]
-// - Build number, git tag, release notes verified.
+//   --release: كلها خضراء من استنساخ طازج. [سجلات]
+// - رقم بناء ووسم git وملاحظات إصدار متحقق.
 //
-// ## Fixes applied during review
-// - (list each defect found, fix, and re-check result)`,
+// ## إصلاحات مطبقة أثناء المراجعة
+// - (اذكر كل عيب وجدته وإصلاحه ونتيجة إعادة فحصه)`,
           explanation: {
             ar: "مراجعة منهجية بأكبر الخصومات أولًا وأدلة قابلة لإعادة التشغيل، فتحول مفاجآت التقييم إلى إصلاحات هادئة موثقة قبل التسليم.",
             en: "Methodical review by largest deductions first with re-runnable evidence, turning grading surprises into quiet documented fixes before submission.",
@@ -2308,34 +2308,34 @@ class _LibraryHarness extends StatelessWidget {
         },
         solution: {
           language: "dart",
-          code: `// Example self-scoring (replace with your evidence):
+          code: `// مثال تقييم ذاتي (استبدل بأدلتك):
 //
-// Axis                              Earned / Weight
-// Architecture and state               12 / 15
-//   Evidence: layer docs, four states. Gap: one screen
-//   still calls repository directly; refactor scheduled.
-// API and offline caching              13 / 15
-//   Evidence: airplane scenario + repository test.
-// Authentication and security          10 / 10
-//   Evidence: secure storage, clean bundle scan.
-// Tests and quality                    11 / 15
-//   Evidence: unit+widget green. Gap: no integration
-//   test yet (-4 of axis). Highest-impact repair.
-// Pipeline, signed build, release      14 / 15
-//   Evidence: green pipeline, signed bundle, tag.
-// Accessibility and Arabic             12 / 15
-//   Evidence: TalkBack task, Arabic captures. Gap:
-//   largest-font check missing on settings screen.
-// Store assets and documentation       13 / 15
-//   Evidence: honest listing, privacy, instructions.
+// محور                              مكتسب / وزن
+// معمارية وحالة               12 / 15
+//   دليل: وثائق طبقات وحالات أربع. فجوة: شاشة
+//   ما زالت تستدعي مستودعًا مباشرة؛ وإعادة هيكلة مجدولة.
+// واجهة وتخزين دون اتصال              13 / 15
+//   دليل: سيناريو طيران واختبار مستودع.
+// مصادقة وأمان          10 / 10
+//   دليل: تخزين آمن ومسح حزمة نظيف.
+// اختبارات وجودة                    11 / 15
+//   دليل: وحدة وعناصر خضراء. فجوة: لا اختبار
+//   تكامل بعد (-4 محور). إصلاح أعلى أثر.
+// خط وبناء موقع وإصدار      14 / 15
+//   دليل: خط أخضر وحزمة موقعة ووسم.
+// إمكانية وصول وعربية             12 / 15
+//   دليل: مهمة TalkBack ولقطات عربية. فجوة:
+//   فحص أكبر خط مفقود بشاشة إعدادات.
+// أصول متجر وتوثيق       13 / 15
+//   دليل: إدراج صادق وخصوصية وتعليمات.
 //
-// Axis total: 85/100. Declared deductions: none found.
-// Repair order before submission:
-//   1. Integration test for sign-in -> open book (+4)
-//   2. Largest-font settings check and fix (+2)
-//   3. Screen/repository boundary refactor (+2)
-// Deferred honestly: advanced search (documented as
-// future work; not claimed anywhere in the listing).`,
+// مجموع محاور: 85/100. خصومات معلنة: لا شيء وُجد.
+// ترتيب إصلاح قبل تقديم:
+//   1. اختبار تكامل دخول -> فتح كتاب (+4)
+//   2. فحص أكبر خط إعدادات وإصلاحه (+2)
+//   3. إعادة هيكلة حد شاشة/مستودع (+2)
+// مؤجل بصدق: بحث متقدم (موثق
+// عملًا مستقبليًا؛ غير مدعى في الإدراج).`,
           explanation: {
             ar: "تقييم ذاتي بأدلة وخصومات معلنة يحوّل الدرجة من مفاجأة إلى خطة إصلاح مرتبة بالأثر، ومؤجلات موثقة بصدق تحفظ ثقة المراجع.",
             en: "Self-scoring with evidence and declared deductions turns the grade from surprise into an impact-ordered repair plan, with honest documented deferrals preserving reviewer trust.",
@@ -2396,8 +2396,8 @@ class _LibraryHarness extends StatelessWidget {
     ],
     playgroundMode: "readonly",
     code: `// flutter-capstone-production-app-demo.dart
-// Pure Dart simulation: capstone readiness checklist scorer
-// with weighted rubric axes and declared deductions.
+// محاكاة Dart نقية: مقيّم قائمة جاهزية ختامية
+// بمحاور سلّم موزونة وخصومات معلنة.
 // Run: dart run flutter-capstone-production-app-demo.dart
 
 class AxisScore {

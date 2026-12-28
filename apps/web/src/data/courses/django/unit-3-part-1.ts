@@ -65,7 +65,7 @@ export const djangoUnit3Part1Lessons: CourseLesson[] = [
         },
         code: {
           language: "python",
-          snippet: `# config/urls.py - one NinjaAPI, domain routers, versioned mount
+          snippet: `# config/urls.py - NinjaAPI واحد وموجّهات نطاقات وتركيب مُصدَّر
 from django.contrib import admin
 from django.urls import path
 from ninja import NinjaAPI
@@ -90,9 +90,9 @@ api.add_router("/auth", auth_router)
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path("api/v1/", api.urls),   # version in the path from day one
+    path("api/v1/", api.urls),   # الإصدار في المسار من اليوم الأول
 ]
-# Interactive docs:  /api/docs      OpenAPI JSON: /api/openapi.json`,
+# توثيق تفاعلي: /api/docs      وOpenAPI JSON: /api/openapi.json`,
           explanation: {
             ar: "كائن مركزي واحد يحمل هوية الواجهة، وموجّه لكل مجال يُركَّب ببادئته، ونقطة صحة مبكرة، وتركيب مُصدَّر تحت `api/v1/` بجانب الإدارة دون تعارض.",
             en: "One central object carrying the API identity, a router per domain mounted with its prefix, an early health endpoint, and a versioned mount under `api/v1/` beside the admin with no conflict.",
@@ -130,7 +130,7 @@ urlpatterns = [
         },
         code: {
           language: "python",
-          snippet: `# courses/schemas.py - input and output are separate contracts
+          snippet: `# courses/schemas.py - المدخل والمخرج عقدان منفصلان
 from datetime import datetime
 
 from ninja import Schema
@@ -151,8 +151,8 @@ class CourseOut(Schema):
     level: str
     price_cents: int
     created_at: datetime
-    # Internal model fields (admin notes, cost data) are absent on purpose:
-    # what is not declared here can never leak to clients.
+    # حقول النموذج الداخلية (ملاحظات إدارة وبيانات تكلفة) غائبة بقصد:
+    # ما لا يُعلن هنا لا يتسرب للعملاء أبدًا.
 
 
 class ErrorOut(Schema):
@@ -167,7 +167,7 @@ class ErrorOut(Schema):
 {"detail": [
   {"loc": ["body", "title"], "msg": "String should have at least 3 characters"},
   {"loc": ["body", "price_cents"], "msg": "Input should be greater than or equal to 0"}
-]}  # HTTP 422 - your view function was never called`,
+]}  # HTTP 422 - دالة عرضك لم تُستدعَ أصلًا`,
         },
         callout: {
           kind: "security",
@@ -198,7 +198,7 @@ class ErrorOut(Schema):
         },
         code: {
           language: "python",
-          snippet: `# courses/api.py - thin endpoints: validated in, declared responses out
+          snippet: `# courses/api.py - نقاط نهاية نحيفة: مدخل متحقق واستجابات معلنة
 from django.shortcuts import get_object_or_404
 from ninja import Router
 
@@ -413,7 +413,7 @@ class LessonOut(Schema):
     title: str
     duration_minutes: int
     level: str
-    # model.internal_review_note is deliberately absent
+    # model.internal_review_note غائب بقصد
 
 
 # lessons/api.py
@@ -483,7 +483,7 @@ def delete_lesson(request, lesson_id: int):
         },
         solution: {
           language: "python",
-          code: `# courses/api.py - validated query parameters in the signature
+          code: `# courses/api.py - معاملات استعلام متحقق منها في التوقيع
 from ninja import Query, Router
 from pydantic import Field
 
@@ -571,14 +571,14 @@ def list_courses(request, filters: CourseFilter = Query(...)):
       },
     ],
     playgroundMode: "readonly",
-    code: `# complete-ninja-foundations-demo.py - schema validation + routing simulation
-# (pure-Python simulation labelled as such: no Django/Ninja install needed)
+    code: `# complete-ninja-foundations-demo.py - محاكاة تحقق المخطط والتوجيه
+# (محاكاة Python نقية موسومة كذلك: لا حاجة لتثبيت Django/Ninja)
 import re
 from dataclasses import dataclass, field
 
 
 @dataclass
-class CourseIn:  # stands in for a Ninja/Pydantic input schema
+class CourseIn:  # يقوم مقام مخطط مدخل Ninja/Pydantic
     title: str
     level: str = "beginner"
     price_cents: int = 0
@@ -600,14 +600,14 @@ class Store:
     next_id: int = 1
 
     def create(self, payload: CourseIn) -> tuple[int, dict]:
-        errors = payload.validate()          # Ninja would answer 422 here
+        errors = payload.validate()          # Ninja ستجيب 422 هنا
         if errors:
             return 422, {"detail": errors}
         row = {"id": self.next_id, "title": payload.title,
                "level": payload.level, "price_cents": payload.price_cents}
         self.next_id += 1
         self.rows.append(row)
-        return 201, row                       # output schema = allowlist
+        return 201, row                       # مخطط المخرج = قائمة سماح
 
     def get(self, course_id: int) -> tuple[int, dict]:
         for row in self.rows:
@@ -765,9 +765,9 @@ print(store.get(99))
       "أخيرًا، تجربة العميل مع واجهتك تُبنى على ثلاث ركائز. **غلاف خطأ موحد**: كل خطأ — تحقق أو مصادقة أو غياب أو عطل داخلي — يعود بالشكل نفسه `{code, message}` برمز مستقر يبرمج العميل ضده، بينما تبقى التفاصيل الداخلية في سجلّاتك مرتبطة بمعرّف طلب. **الترقيم (`Pagination`)**: قائمة بلا حد قنبلة أداء تنفجر مع نمو البيانات، فاستخدم `@paginate` ليعود الرد بعناصر وعدد كلي وحدود افتراضية آمنة. **وثائق `OpenAPI` منضبطة**: عنوان ووصف ووسوم وأسماء عمليات (`operation_id`) مستقرة، لأن الواجهة تولّد أنواع `TypeScript` منها؛ فكل تغيير غير معلن في العقد كسر صامت لعميلك.",
     ],
     explanationEn: [
-      "API authentication is not one choice but a decision per client. When the client is a browser on the same or a sibling domain—as at Sanad Academy, where the Next.js frontend talks to the Django backend—**session authentication** is the strongest default: an `HttpOnly` cookie JavaScript cannot read, so XSS cannot steal it; instant server-side revocation on logout or suspicion; and no secret stored in `localStorage`. Its price is that the browser sends the cookie automatically with every request, which is exactly why CSRF protection is mandatory on every state-changing operation. Non-browser clients—a native mobile app or server-to-server integration—suit a Bearer token in the `Authorization` header, where nothing is sent automatically so there is no CSRF, but protecting, rotating, and revoking the token becomes your burden.",
+      "API authentication is not one choice but a decision per client. When the client is a browser on the same or a sibling domain—as at Sanad Academy, where the Next.js frontend talks to the Django backend—**session authentication** is the strongest default: an `HttpOnly` cookie JavaScript cannot read, so XSS cannot steal it; instant من جهة الخادم revocation on logout or suspicion; and no secret stored in `localStorage`. Its price is that the browser sends the cookie automatically with every request, which is exactly why CSRF protection is mandatory on every state-changing operation. Non-browser clients—a native mobile app or server-to-server integration—suit a Bearer token in the `Authorization` header, where nothing is sent automatically so there is no CSRF, but protecting, rotating, and revoking the token becomes your burden.",
       "In Django Ninja, session auth is enabled by passing `auth=django_auth` on the router or operation, and CSRF protection at the API level with `NinjaAPI(csrf=True)`; Django then verifies the `X-CSRFToken` header on every state-changing request exactly as with forms. Because a separate frontend needs the token before its first POST, provide a small GET endpoint returning `get_token(request)`—the same pattern used in the Academy backend—so the frontend reads the token and sends it as a header with every write, while the session cookie stays `HttpOnly`, away from its code. Note safe GET requests need no token; if you find yourself needing CSRF on a read, your operation probably changes hidden state and should be redesigned.",
-      "Authentication answers 'who are you?' but **authorization** answers 'what may you do?', and it is your responsibility in every operation. The practical rule: fold ownership into the query itself—`Progress.objects.filter(user=request.user, ...)`—instead of fetching the resource then checking its owner; when the query matches nothing it returns a 404 identical to the resource not existing, so an attacker guessing identifiers gets no existence oracle distinguishing 'exists but not yours' (403) from 'does not exist' (404). The same principle applies to server-side grading: an exam score is computed in the backend from submitted answers, never accepted ready-made from the client; any value a client sends about itself—score, permission, price—is a claim needing server verification, not a fact to store.",
+      "Authentication answers 'who are you?' but **authorization** answers 'what may you do?', and it is your responsibility in every operation. The practical rule: fold ownership into the query itself—`Progress.objects.filter(user=request.user, ...)`—instead of fetching the resource then checking its owner; when the query matches nothing it returns a 404 identical to the resource not existing, so an attacker guessing identifiers gets no existence oracle distinguishing 'exists but not yours' (403) from 'does not exist' (404). The same principle applies to تصحيح من جهة الخادم: an exam score is computed in the backend from submitted answers, never accepted ready-made from the client; any value a client sends about itself—score, permission, price—is a claim needing server verification, not a fact to store.",
       "Finally, the client experience of your API rests on three pillars. A **unified error envelope**: every error—validation, auth, absence, internal failure—returns in the same `{code, message}` shape with a stable code clients program against, while internal detail stays in your logs tied to a request ID. **Pagination**: an unbounded list is a performance bomb that explodes as data grows, so use `@paginate` to return items plus a total count with safe default limits. **Governed OpenAPI docs**: title, description, tags, and stable operation IDs, because the frontend generates TypeScript types from them; every undeclared contract change is a silent break for your client.",
     ],
     sections: [
@@ -788,17 +788,17 @@ print(store.get(99))
         },
         code: {
           language: "python",
-          snippet: `# config/urls.py - CSRF enforced for the whole API
+          snippet: `# config/urls.py - CSRF مفروض على الواجهة كلها
 api = NinjaAPI(title="Sanad Academy API", version="1.0.0", csrf=True)
 
-# accounts/api.py - session auth + CSRF token endpoint (platform pattern)
+# accounts/api.py - مصادقة جلسة ونقطة رمز CSRF (نمط المنصة)
 from django.contrib.auth import authenticate, login, logout
 from django.middleware.csrf import get_token
 from ninja import Router, Schema
 from ninja.security import django_auth
 
 auth_router = Router(tags=["Auth"])
-progress_router = Router(tags=["Progress"], auth=django_auth)  # all protected
+progress_router = Router(tags=["Progress"], auth=django_auth)  # كلها محمية
 
 
 class CsrfOut(Schema):
@@ -822,13 +822,13 @@ def login_view(request, payload: LoginIn):
     if user is None:
         return 401, {"code": "INVALID_CREDENTIALS",
                      "message": "Email or password is incorrect."}
-    login(request, user)  # rotates the session key automatically
+    login(request, user)  # يدوّر مفتاح الجلسة تلقائيًا
     return {"id": user.id, "email": user.email}
 
 
 @progress_router.get("/me")
 def my_progress(request):
-    return {"user_id": request.user.id}  # request.user is authenticated here`,
+    return {"user_id": request.user.id}  # request.user مصادق هنا`,
           explanation: {
             ar: "حماية `CSRF` على مستوى الواجهة، ومصادقة جلسة على الموجّه كله، ونقطة جلب رمز للواجهة المنفصلة، ودخول بـ`login` يدور مفتاح الجلسة تلقائيًا.",
             en: "CSRF protection at API level, session auth on the whole router, a token endpoint for the separate frontend, and login via `login` rotating the session key automatically.",
@@ -869,7 +869,7 @@ $ curl -s http://127.0.0.1:8000/api/v1/progress/me -w " %{http_code}\n"
         },
         code: {
           language: "python",
-          snippet: `# academy/errors.py - one envelope for every failure
+          snippet: `# academy/errors.py - مغلّف واحد لكل فشل
 from ninja import NinjaAPI
 from ninja.errors import HttpError, ValidationError
 
@@ -895,14 +895,14 @@ def register_error_handlers(api: NinjaAPI) -> None:
             status=422)
 
 
-# progress/api.py - ownership folded into the query itself
+# progress/api.py - الملكية مطوية في الاستعلام نفسه
 @progress_router.get("/courses/{slug}", response={200: dict, 404: dict})
 def course_progress(request, slug: str):
     row = (CourseProgress.objects
-           .filter(user=request.user, course_slug=slug)  # owner in query
+           .filter(user=request.user, course_slug=slug)  # المالك في الاستعلام
            .first())
     if row is None:
-        # Identical for "missing" and "someone else's": no existence oracle
+        # متماثل لـ«مفقود» و«لشخص آخر»: لا عرّاف وجود
         raise ApiError(404, "NOT_FOUND", "Progress not found.")
     return {"course_slug": row.course_slug, "completed": row.completed}`,
           explanation: {
@@ -911,7 +911,7 @@ def course_progress(request, slug: str):
           },
           expectedOutput: `$ curl -s -b cookies.txt http://127.0.0.1:8000/api/v1/progress/courses/django -w " %{http_code}\n"
 {"code": "NOT_FOUND", "message": "Progress not found."} 404
-# Same response whether the slug is unknown or belongs to another user.`,
+# الاستجابة نفسها سواء أكان الاسم مجهولًا أم لمستخدم آخر.`,
         },
         callout: {
           kind: "warning",
@@ -942,7 +942,7 @@ def course_progress(request, slug: str):
         },
         code: {
           language: "python",
-          snippet: `# courses/api.py - paginated list with deterministic ordering
+          snippet: `# courses/api.py - قائمة مقسمة صفحيًا بترتيب حتمي
 from ninja import Router
 from ninja.pagination import PageNumberPagination, paginate
 
@@ -956,7 +956,7 @@ courses_router = Router(tags=["Courses"])
                     operation_id="listCourses")
 @paginate(PageNumberPagination, page_size=20)
 def list_courses(request, search: str = ""):
-    # Deterministic order: unique final key prevents page wobble
+    # ترتيب حتمي: مفتاح أخير فريد يمنع تذبذب الصفحات
     qs = Course.objects.filter(is_published=True).order_by("-created_at", "-id")
     if search:
         qs = qs.filter(title__icontains=search)
@@ -964,7 +964,7 @@ def list_courses(request, search: str = ""):
 
 # GET /api/v1/courses/?page=2
 # -> {"items": [ ...20 courses... ], "count": 137}
-# Client builds paging UI from count; server never returns 137 rows at once.`,
+# العميل يبني واجهة الترقيم من العدد؛ والخادم لا يعيد 137 صفًا دفعة أبدًا.`,
           explanation: {
             ar: "ترقيم صريح بحد صفحة محافظ وعدد كلي لبناء واجهة الترقيم، وترتيب حتمي بمفتاح فريد أخير يمنع تذبذب العناصر بين الصفحات.",
             en: "Explicit pagination with a conservative page size and total count for building paging UI, plus deterministic ordering with a final unique key preventing items wobbling between pages.",
@@ -991,7 +991,7 @@ def list_courses(request, search: str = ""):
               cellsEn: [
                 "Browser on your or a sibling domain",
                 "HttpOnly session + CSRF protection",
-                "The secret is untouched by JavaScript; revocation is instant server-side",
+                "The secret is untouched by JavaScript; revocation is instant من جهة الخادم",
               ],
             },
             {
@@ -1076,7 +1076,7 @@ def list_courses(request, search: str = ""):
         },
         body: {
           ar: "درجة امتحان أو سعر أو صلاحية يرسلها العميل ادّعاءات لا حقائق؛ احسب الدرجة في الخادم من الإجابات، واجلب السعر من قاعدة البيانات، وافحص الصلاحية من الجلسة. مخطط إدخال لا يحتوي هذه الحقول أصلًا هو خط الدفاع الأول.",
-          en: "An exam score, price, or permission sent by the client is a claim, not a fact; compute the score server-side from answers, fetch the price from the database, and check permission from the session. An input schema not containing these fields at all is the first line of defense.",
+          en: "An exam score, price, or permission sent by the client is a claim, not a fact; compute the score من جهة الخادم from answers, fetch the price from the database, and check permission from the session. An input schema not containing these fields at all is the first line of defense.",
         },
       },
     ],
@@ -1131,13 +1131,13 @@ def csrf_token(request):
 
 class ProgressIn(Schema):
     course_slug: str
-    completed_lessons: int  # note: no owner field exists to forge
+    completed_lessons: int  # ملاحظة: لا حقل مالك لتزويره
 
 
 @progress_router.post("/", response={201: dict})
 def create_progress(request, payload: ProgressIn):
     row = CourseProgress.objects.create(
-        user=request.user,  # owner from the session, never the body
+        user=request.user,  # المالك من الجلسة لا الجسم أبدًا
         course_slug=payload.course_slug,
         completed=payload.completed_lessons,
     )
@@ -1184,7 +1184,7 @@ def get_progress(request, progress_id: int):
         },
         solution: {
           language: "python",
-          code: `# config/api.py - central handlers: one envelope for every failure
+          code: `# config/api.py - معالجات مركزية: مغلّف واحد لكل فشل
 from ninja import NinjaAPI
 from ninja.errors import ValidationError
 
@@ -1213,7 +1213,7 @@ def handle_validation(request, exc: ValidationError):
         status=422)
 
 
-# courses/api.py - paginated public list, deterministic order
+# courses/api.py - قائمة عامة مقسمة بترتيب حتمي
 from ninja import Router
 from ninja.pagination import PageNumberPagination, paginate
 
@@ -1230,7 +1230,7 @@ def list_courses(request):
         "-created_at", "-id")`,
           explanation: {
             ar: "معالجان مركزيان يجعلان شكل الخطأ عقدًا واحدًا لكل الواجهة، وترقيم بحد محافظ وترتيب حتمي يجعل القائمة آمنة الأداء مهما نمت البيانات.",
-            en: "Two central handlers making the error shape one contract for the whole API, and conservative pagination with deterministic ordering making the list performance-safe however data grows.",
+            en: "Two central handlers making the error shape one contract for the whole API, and conservative pagination with deterministic ordering making القائمة performance-safe however data grows.",
           },
         },
       },
@@ -1245,7 +1245,7 @@ def list_courses(request):
     takeawaysEn: [
       "For browsers on your domain: an HttpOnly session with CSRF protection and a token endpoint; for non-browsers, Bearer tokens with secure storage and considered rotation.",
       "Authentication answers 'who are you?'; authorization is your job in every operation—ownership inside the query returning a unified 404 with no existence oracle.",
-      "Sensitive client values are claims: scores computed server-side, prices from the database, permissions from the session.",
+      "Sensitive client values are claims: scores computed من جهة الخادم, prices from the database, permissions from the session.",
       "One error envelope `{code, message}` with stable codes via central handlers; internal detail belongs in logs, not responses.",
       "Paginate every list from day one with deterministic ordering, and treat OpenAPI docs and operation names as a client contract that never changes silently.",
     ],
@@ -1287,8 +1287,8 @@ def list_courses(request):
       },
     ],
     playgroundMode: "readonly",
-    code: `# complete-ninja-auth-demo.py - session + CSRF + ownership simulation
-# (pure-Python simulation labelled as such: no Django/Ninja install needed)
+    code: `# complete-ninja-auth-demo.py - محاكاة جلسة وCSRF وملكية
+# (محاكاة Python نقية موسومة كذلك: لا حاجة لتثبيت Django/Ninja)
 import secrets
 from dataclasses import dataclass, field
 
@@ -1312,10 +1312,10 @@ ROWS = [Progress(1, owner_id=10, course_slug="django"),
 
 
 def login(user_id: int) -> tuple[str, str]:
-    session_id = secrets.token_hex(8)      # HttpOnly cookie value
+    session_id = secrets.token_hex(8)      # قيمة كوكي HttpOnly
     session = Session(user_id)
     SESSIONS[session_id] = session
-    return session_id, session.csrf_token  # token handed to the frontend
+    return session_id, session.csrf_token  # الرمز يُسلّم للواجهة
 
 
 def create_progress(session_id: str | None, csrf: str | None,
@@ -1323,27 +1323,27 @@ def create_progress(session_id: str | None, csrf: str | None,
     session = SESSIONS.get(session_id or "")
     if session is None:
         return 401, {"code": "UNAUTHORIZED", "message": "Login required."}
-    if csrf != session.csrf_token:         # NinjaAPI(csrf=True) equivalent
+    if csrf != session.csrf_token:         # مكافئ NinjaAPI(csrf=True)
         return 403, {"code": "CSRF_FAILED", "message": "CSRF token missing."}
-    row = Progress(len(ROWS) + 1, session.user_id, slug)  # owner from session
+    row = Progress(len(ROWS) + 1, session.user_id, slug)  # المالك من الجلسة
     ROWS.append(row)
     return 201, {"id": row.id, "course_slug": row.course_slug}
 
 
 def get_progress(session_id: str, progress_id: int) -> tuple[int, dict]:
     session = SESSIONS[session_id]
-    for row in ROWS:  # ownership folded into the "query"
+    for row in ROWS:  # الملكية مطوية في «الاستعلام»
         if row.id == progress_id and row.owner_id == session.user_id:
             return 200, {"id": row.id, "course_slug": row.course_slug}
     return 404, {"code": "NOT_FOUND", "message": "Progress not found."}
 
 
 sid, token = login(user_id=10)
-print(create_progress(sid, None, "python"))        # no CSRF token
-print(create_progress(None, token, "python"))      # not logged in
-print(create_progress(sid, token, "python"))       # session + token
-print(get_progress(sid, 2))                        # someone else's row
-print(get_progress(sid, 99))                       # missing row: identical
+print(create_progress(sid, None, "python"))        # لا رمز CSRF
+print(create_progress(None, token, "python"))      # غير مسجل الدخول
+print(create_progress(sid, token, "python"))       # جلسة ورمز
+print(get_progress(sid, 2))                        # صف شخص آخر
+print(get_progress(sid, 99))                       # صف مفقود: متماثل
 
 # Output:
 # (403, {'code': 'CSRF_FAILED', ...})
@@ -1413,7 +1413,7 @@ print(get_progress(sid, 99))                       # missing row: identical
           "In the modified frontend; client code modification must be prevented",
           "In the missing rate limit on the submission endpoint",
           "In storing the score as an integer instead of a decimal",
-          "In accepting a sensitive client value as fact; the score is computed server-side from submitted answers and the input schema contains no `score` at all",
+          "In accepting a sensitive client value as fact; the score is computed من جهة الخادم from submitted answers and the input schema contains no `score` at all",
         ],
         answer: 3,
         explanationAr:
@@ -1490,7 +1490,7 @@ print(get_progress(sid, 99))                       # missing row: identical
       "Tests in a Django project are not academic luxury; they are what lets you change a model, refactor a service, or upgrade Django without fearing a silent break users discover. The framework ships an integrated system: a test runner (`manage.py test`) discovering tests and building a test database fully separate from your real data, base classes managing isolation and rollback, and a test client hitting your views and API through the full HTTP layer without a real server. The practical rule governing everything below: test the **behavior declared in the contract**—status codes, body shapes, permissions—not internal implementation details; a test coupled to implementation breaks with every legitimate refactor and loses its value as a safety net.",
       "Choosing the test class is a performance and isolation decision together. **`SimpleTestCase`** for anything not touching the database: pure functions, schema validation, service logic with fake adapters; fast because it builds no tables or transactions. **`TestCase`** for database work: it wraps each test in a transaction rolled back at the end, so every test starts clean without manual deletion—the default for model and API tests. `TransactionTestCase` actually truncates tables and is needed only when testing transaction behavior itself or `on_commit` callbacks; it is slower, so do not use it by default. On top of that, `setUpTestData` builds shared data once per class instead of rebuilding per test, a real speed difference in large suites.",
       "Test data is where many suites slowly die. Fixtures are frozen JSON files breaking silently with every field change and hiding their relationships from the reader, while **factories**—with a library such as `factory_boy`—are functions and classes generating valid objects with sensible defaults and allowing one-field overrides per test, so a test reads like a story: 'a user, a published course of theirs, progress belonging to another user'. More important than the tool is discipline: each test builds its own data and depends on no execution order or leftovers from a previous test, because interdependent tests fail randomly, lose the team's trust, get ignored, then deleted.",
-      "Finally, a test's value lies in what it covers, not its count. A suite testing only the happy path grants false confidence; explicitly test that anonymous callers get 401, a write without CSRF gets 403, another user's resource returns the unified 404, invalid input returns 422, and exam scores are computed server-side, never accepted from the client. **Coverage** measurement shows lines never executed, revealing forgotten branches, but it is an indicator, not a goal: 100% coverage with empty assertions is worse than 85% with real assertions on critical paths. And none of it works unless run automatically in **continuous integration (CI)** on every push and pull request, as a gate blocking merges on failure; tests that run only when a developer remembers are not a safety net but a wish.",
+      "Finally, a test's value lies in what it covers, not its count. A suite testing only the happy path grants false confidence; explicitly test that anonymous callers get 401, a write without CSRF gets 403, another user's resource returns the unified 404, invalid input returns 422, and exam scores are computed من جهة الخادم, never accepted from the client. **Coverage** measurement shows lines never executed, revealing forgotten branches, but it is an indicator, not a goal: 100% coverage with empty assertions is worse than 85% with real assertions on critical paths. And none of it works unless run automatically in **continuous integration (CI)** on every push and pull request, as a gate blocking merges on failure; tests that run only when a developer remembers are not a safety net but a wish.",
     ],
     sections: [
       {
@@ -1510,7 +1510,7 @@ print(get_progress(sid, 99))                       # missing row: identical
         },
         code: {
           language: "python",
-          snippet: `# progress/tests.py - contract + security tests through the full stack
+          snippet: `# progress/tests.py - اختبارات عقد وأمان عبر المكدس كاملًا
 from django.contrib.auth import get_user_model
 from django.test import Client, TestCase
 
@@ -1597,7 +1597,7 @@ OK`,
         },
         code: {
           language: "python",
-          snippet: `# progress/factories.py - valid objects by default, override per test
+          snippet: `# progress/factories.py - كائنات صالحة افتراضيًا وتجاوز لكل اختبار
 import factory
 from django.contrib.auth import get_user_model
 
@@ -1632,10 +1632,10 @@ class ProgressFactory(factory.django.DjangoModelFactory):
     completed = 0
 
 
-# In a test, the story is three readable lines:
+# في الاختبار القصة ثلاثة أسطر مقروءة:
 #   owner = UserFactory()
 #   mine = ProgressFactory(user=owner, completed=5)
-#   theirs = ProgressFactory(completed=9)   # a different user entirely`,
+#   theirs = ProgressFactory(completed=9)   # مستخدم مختلف تمامًا`,
           explanation: {
             ar: "مصانع بقيم افتراضية صالحة وتسلسلات فريدة وعلاقات فرعية، فيصرّح كل اختبار بما يهمه فقط ويُصلَح تغيير النموذج في مكان واحد.",
             en: "Factories with valid defaults, unique sequences, and sub-factory relationships, so each test declares only what matters and a model change is fixed in one place.",
@@ -1676,7 +1676,7 @@ OK`,
         },
         code: {
           language: "yaml",
-          snippet: `# .github/workflows/ci.yml - tests as a merge gate on every push/PR
+          snippet: `#  .github/workflows/ci.yml - الاختبارات بوابة دمج عند كل دفع/طلب دمج
 name: CI
 on: [push, pull_request]
 
@@ -1845,7 +1845,7 @@ TOTAL                           812     71    91%`,
         },
         prompt: {
           ar: "اكتب اختبارات لنقطة تسليم امتحان تثبت: غير المسجل يعيد `401`، وكتابة بلا `CSRF` بعميل صارم تعيد `403`، وإجابات صحيحة تُحسب درجتها خادميًا، ومحاولة إرسال `score` جاهزة لا تؤثر في الدرجة المحفوظة، وتسليم امتحان مستخدم آخر يعيد `404` الموحد.",
-          en: "Write tests for an exam-submission endpoint proving: anonymous gets 401, a token-less write via a strict client gets 403, correct answers are graded server-side, attempting to send a ready-made `score` does not affect the stored grade, and submitting another user's exam returns the unified 404.",
+          en: "Write tests for an exam-submission endpoint proving: anonymous gets 401, a token-less write via a strict client gets 403, correct answers are graded من جهة الخادم, attempting to send a ready-made `score` does not affect the stored grade, and submitting another user's exam returns the unified 404.",
         },
         requirements: {
           ar: [
@@ -1861,11 +1861,11 @@ TOTAL                           812     71    91%`,
         },
         hint: {
           ar: "ابدأ باختبار الدرجة المزورة؛ فهو الذي يثبت أن مخطط الإدخال بلا `score` وأن الحساب خادمي، ثم أضف حالات الأمن حوله.",
-          en: "Start with the forged-score test; it proves the input schema has no `score` and grading is server-side, then add security cases around it.",
+          en: "Start with the forged-score test; it proves the input schema has no `score` and grading is من جهة الخادم, then add security cases around it.",
         },
         solution: {
           language: "python",
-          code: `# exams/tests.py - security and grading contract, proven not assumed
+          code: `# exams/tests.py - عقد الأمان والتصحيح، مثبت لا مفترض
 import json
 
 from django.contrib.auth import get_user_model
@@ -1901,14 +1901,14 @@ class ExamSubmissionTests(TestCase):
         self.client.force_login(self.learner)
         response = self.post_json(
             self.client,
-            {"answers": {"q1": "wrong"}, "score": 100})  # forged claim
+            {"answers": {"q1": "wrong"}, "score": 100})  # ادعاء مزوّر
         self.assertEqual(response.status_code, 201)
         attempt = ExamAttempt.objects.get(user=self.learner)
-        self.assertLess(attempt.score, 100)  # computed from answers only
+        self.assertLess(attempt.score, 100)  # يُحسب من الإجابات فقط
         self.assertEqual(response.json()["score"], attempt.score)`,
           explanation: {
             ar: "ثلاثة اختبارات تثبت الأمن والحساب الخادمي معًا: مصادقة و`CSRF` صارم ودرجة مزورة تُتجاهل لأن المخطط لا يقبلها والحساب من الإجابات.",
-            en: "Three tests proving security and server-side grading together: auth, strict CSRF, and a forged score ignored because the schema rejects it and grading uses answers.",
+            en: "Three tests proving security and تصحيح من جهة الخادم together: auth, strict CSRF, and a الدرجة المزوّرة تُتجاهل because the schema rejects it and grading uses answers.",
           },
         },
       },
@@ -1939,9 +1939,9 @@ class ExamSubmissionTests(TestCase):
         },
         solution: {
           language: "yaml",
-          code: `# Local: measure, then ratchet at the current level
+          code: `# محليًا: قِس ثم ثبّت عند المستوى الحالي
 #   coverage run manage.py test --parallel
-#   coverage report --fail-under=85   # raise as coverage genuinely grows
+#   coverage report --fail-under=85   # ارفع كلما نمت التغطية فعلًا
 
 # .github/workflows/ci.yml
 name: CI
@@ -1972,8 +1972,8 @@ jobs:
       - run: coverage run manage.py test --parallel
       - run: coverage report --fail-under=85
 
-# Merge gate: repository Settings -> Branches -> protect main ->
-# require the CI status check to pass before merging.`,
+# بوابة الدمج: إعدادات المستودع -> الفروع -> احمِ main ->
+# اشترط نجاح فحص CI قبل الدمج.`,
           explanation: {
             ar: "قياس أولًا ثم عتبة سقّاطة واقعية، وسير عمل ضد قاعدة إنتاجية الشكل بأسرار اختبار فقط، وحماية فرع تجعل النجاح شرط دمج لا أمنية.",
             en: "Measure first, then a realistic ratchet threshold; a workflow against a production-shaped database with test-only secrets; and branch protection making success a merge condition, not a wish.",
@@ -2033,7 +2033,7 @@ jobs:
       },
     ],
     playgroundMode: "readonly",
-    code: `# complete-django-testing-demo.py - contract tests in miniature
+    code: `# complete-django-testing-demo.py - اختبارات عقد مصغرة
 # (pure-Python simulation labelled as such: no Django install needed)
 from dataclasses import dataclass
 
@@ -2044,7 +2044,7 @@ class Response:
     body: dict
 
 
-class FakeApi:  # stands in for the Ninja API behind the test client
+class FakeApi:  # يقوم مقام واجهة Ninja خلف عميل الاختبار
     def __init__(self):
         self.progress = {1: {"owner": 10, "completed": 3}}
 
@@ -2052,7 +2052,7 @@ class FakeApi:  # stands in for the Ninja API behind the test client
         if user_id is None:
             return Response(401, {"code": "UNAUTHORIZED"})
         row = self.progress.get(row_id)
-        if row is None or row["owner"] != user_id:  # ownership in query
+        if row is None or row["owner"] != user_id:  # الملكية في الاستعلام
             return Response(404, {"code": "NOT_FOUND"})
         return Response(200, {"completed": row["completed"]})
 
@@ -2060,8 +2060,8 @@ class FakeApi:  # stands in for the Ninja API behind the test client
         if not csrf_ok:
             return Response(403, {"code": "CSRF_FAILED"})
         answers = payload.get("answers", {})
-        score = 100 if answers.get("q1") == "a" else 0  # server-side grading
-        return Response(201, {"score": score})  # payload score is ignored
+        score = 100 if answers.get("q1") == "a" else 0  # تصحيح من جهة الخادم
+        return Response(201, {"score": score})  # درجة الحمولة تُتجاهل
 
 
 def check(name: str, actual, expected) -> None:
@@ -2083,7 +2083,7 @@ check("test_forged_score_is_ignored",
       {"score": 0})
 print("Ran 5 tests - OK")
 
-# Output: five ok lines, then "Ran 5 tests - OK"`,
+# المخرجات: خمسة أسطر ok ثم "Ran 5 tests - OK"`,
     quiz: [
       {
         questionAr:
@@ -2244,7 +2244,7 @@ print("Ran 5 tests - OK")
         },
         code: {
           language: "python",
-          snippet: `# accounts/tasks.py - idempotent, retryable, identifier-only payload
+          snippet: `# accounts/tasks.py - ثابت عند التكرار وقابل لإعادة وحمولة معرّفات فقط
 from celery import shared_task
 from django.contrib.auth import get_user_model
 from django.core.mail import send_mail
@@ -2258,8 +2258,8 @@ User = get_user_model()
 @shared_task(
     bind=True,
     autoretry_for=(ConnectionError, TimeoutError),
-    retry_backoff=True,          # exponential backoff between retries
-    retry_jitter=True,           # spread retries, avoid thundering herd
+    retry_backoff=True,          # تراجع أسي بين الإعادات
+    retry_jitter=True,           # انشر الإعادات وتجنب القطيع الصاخب
     max_retries=5,
     soft_time_limit=30,
     time_limit=60,
@@ -2267,34 +2267,34 @@ User = get_user_model()
 def send_welcome_email(self, user_id: int) -> str:
     user = User.objects.filter(id=user_id).first()
     if user is None:
-        return "user-missing"    # deleted before execution: nothing to do
+        return "user-missing"    # حُذف قبل التنفيذ: لا شيء يُفعل
 
-    # Idempotency guard: one log row per (user, kind), enforced by DB.
+    # حارس الثبات: صف سجل واحد لكل (مستخدم، نوع) تفرضه قاعدة البيانات.
     try:
         with transaction.atomic():
             EmailLog.objects.create(user=user, kind="welcome")
     except IntegrityError:
-        return "already-sent"    # a previous execution did the work
+        return "already-sent"    # تنفيذ سابق أنجز العمل
 
     send_mail(
         subject="Welcome to Sanad Academy",
         message=f"Hello {user.get_full_name() or user.username}, welcome!",
-        from_email=None,         # DEFAULT_FROM_EMAIL from settings/env
+        from_email=None,         # DEFAULT_FROM_EMAIL من الإعدادات/البيئة
         recipient_list=[user.email],
     )
     return "sent"
 
-# Enqueue from request code (after commit - next section):
+# أدرج في الطابور من شيفرة الطلب (بعد الالتزام - القسم التالي):
 #   send_welcome_email.delay(user.id)`,
           explanation: {
             ar: "مهمة بمعرّف فقط وحارس عدم تكرار بقيد قاعدة بيانات وإعادة محاولة بتراجع أسي واهتزاز ومهلات صريحة، فتنفيذها مرتين لا يرسل بريدين.",
-            en: "A task with identifier-only payload, a database-constraint idempotency guard, exponential-backoff retries with jitter, and explicit time limits, so running it twice never sends two emails.",
+            en: "A task with identifier-only payload, a database-constraint حارس ثبات التكرار, exponential-backoff retries with jitter, and explicit time limits, so running it twice never sends two emails.",
           },
           expectedOutput: `$ celery -A config worker -l info -Q critical,default
 [INFO] Connected to redis://localhost:6379/0
 [INFO] Task accounts.tasks.send_welcome_email[abc-123] received
 [INFO] Task accounts.tasks.send_welcome_email[abc-123] succeeded: 'sent'
-# Duplicate delivery of the same task:
+# تسليم مكرر للمهمة نفسها:
 [INFO] Task accounts.tasks.send_welcome_email[abc-124] succeeded: 'already-sent'`,
         },
         callout: {
@@ -2326,7 +2326,7 @@ def send_welcome_email(self, user_id: int) -> str:
         },
         code: {
           language: "python",
-          snippet: `# accounts/services.py - enqueue only after the transaction commits
+          snippet: `# accounts/services.py - أدرج بعد التزام المعاملة فقط
 from django.db import transaction
 
 from .tasks import send_welcome_email
@@ -2335,13 +2335,13 @@ from .tasks import send_welcome_email
 def register_user(email: str, password: str):
     with transaction.atomic():
         user = create_user_with_profile(email=email, password=password)
-        # Fires ONLY after commit: no email for a rolled-back user,
-        # no worker racing ahead of the save.
+        # يعمل بعد الالتزام فقط: لا بريد لمستخدم متراجع عنه،
+        # ولا عامل يسبق الحفظ.
         transaction.on_commit(lambda: send_welcome_email.delay(user.id))
     return user
 
 
-# accounts/emailing.py - multipart email: HTML + text alternative
+# accounts/emailing.py - بريد متعدد الأجزاء: HTML وبديل نصي
 from django.core.mail import EmailMultiAlternatives
 from django.template.loader import render_to_string
 
@@ -2352,27 +2352,27 @@ def build_welcome_email(user) -> EmailMultiAlternatives:
     html_body = render_to_string("emails/welcome.html", context)
     message = EmailMultiAlternatives(
         subject="Welcome to Sanad Academy",
-        body=text_body,               # plain-text alternative first
-        from_email=None,              # DEFAULT_FROM_EMAIL from env settings
+        body=text_body,               # البديل النصي العادي أولًا
+        from_email=None,              # DEFAULT_FROM_EMAIL من إعدادات البيئة
         to=[user.email],
     )
     message.attach_alternative(html_body, "text/html")
     return message
 
-# settings.py (values from environment, never from code):
+# settings.py (القيم من البيئة لا الشيفرة أبدًا):
 #   EMAIL_BACKEND = env("DJANGO_EMAIL_BACKEND",
 #                       "django.core.mail.backends.smtp.EmailBackend")
 #   EMAIL_HOST = env("DJANGO_EMAIL_HOST"); EMAIL_PORT = 587
 #   EMAIL_USE_TLS = True; DEFAULT_FROM_EMAIL = env("DJANGO_FROM_EMAIL")
-# Development: console backend. Tests: locmem backend + mail.outbox.`,
+# التطوير: خلفية وحدة تحكم. الاختبارات: خلفية locmem وmail.outbox.`,
           explanation: {
             ar: "إطلاق مرتبط بالالتزام يزيل أخطاء السباق والتراجع، ورسالة متعددة الأجزاء بقالبين وإعدادات مزوّد من البيئة وخلفيات تطوير واختبار آمنة.",
             en: "Commit-bound launching removing race and rollback errors, and a multipart message with two templates, provider settings from the environment, and safe development/test backends.",
           },
           expectedOutput: `$ python manage.py shell -c "register_user('a@sanad.example', '...')"
-# After commit, worker log:
+# بعد الالتزام، سجل العامل:
 [INFO] Task accounts.tasks.send_welcome_email[...] succeeded: 'sent'
-# Rolled-back registration (duplicate email): no task is ever enqueued.`,
+# تسجيل متراجع (بريد مكرر): لا مهمة تُدرج أبدًا.`,
         },
         callout: {
           kind: "tip",
@@ -2403,7 +2403,7 @@ def build_welcome_email(user) -> EmailMultiAlternatives:
         },
         code: {
           language: "python",
-          snippet: `# courses/api.py - async endpoint: parallel I/O waits, no blocking code
+          snippet: `# courses/api.py - نقطة غير متزامنة: انتظارات إدخال/إخراج متوازية بلا شيفرة حاجبة
 from ninja import Router
 
 from .models import Course
@@ -2413,7 +2413,7 @@ courses_router = Router(tags=["Courses"])
 
 @courses_router.get("/stats", operation_id="courseStats")
 async def course_stats(request):
-    # Async ORM: awaits release the event loop while the DB works.
+    # ORM غير متزامن: الانتظارات تحرر حلقة الأحداث بينما تعمل قاعدة البيانات.
     published = await Course.objects.filter(is_published=True).acount()
     latest = await (Course.objects.filter(is_published=True)
                     .order_by("-created_at").afirst())
@@ -2422,12 +2422,12 @@ async def course_stats(request):
         "latest_title": latest.title if latest else None,
     }
 
-# Run under ASGI for async views, e.g.:
+# شغّل تحت ASGI للعروض غير المتزامنة، مثلًا:
 #   uvicorn config.asgi:application --workers 2
-# NEVER inside an async view: Course.objects.count() (sync ORM),
-# time.sleep(...), or a synchronous HTTP client - each freezes the
-# event loop for every concurrent request. Wrap unavoidable sync
-# code with asgiref.sync.sync_to_async and measure the cost.`,
+# أبدًا داخل عرض غير متزامن: Course.objects.count() (ORM متزامن)،
+# أو time.sleep(...) أو عميل HTTP متزامن - كل منها يجمد
+# حلقة الأحداث لكل طلب متزامن. غلّف المتزامن الذي لا مفر منه
+# بـasgiref.sync.sync_to_async وقِس الكلفة.`,
           explanation: {
             ar: "عرض غير متزامن باستعلامات `ORM` غير متزامنة يعمل تحت `ASGI`، مع تحذير صريح من الشيفرة الحاجبة التي تجمّد حلقة الأحداث لكل الطلبات.",
             en: "An async endpoint with async ORM queries running under ASGI, with an explicit warning against blocking code freezing the event loop for all requests.",
@@ -2565,7 +2565,7 @@ $ curl -s http://127.0.0.1:8000/api/v1/courses/stats
         },
         prompt: {
           ar: "انقل بريد الترحيب من طلب التسجيل إلى مهمة `Celery` بمعرّف مستخدم فقط، مع حارس عدم تكرار بقيد قاعدة بيانات وإعادة محاولة بتراجع أسي، وإطلاق عبر `on_commit`، واختبار يثبت أن تنفيذ المهمة مرتين يرسل بريدًا واحدًا وأن تراجع التسجيل لا يطلق شيئًا.",
-          en: "Move welcome email from the registration request into a Celery task taking only a user ID, with a database-constraint idempotency guard and exponential-backoff retries, launched via `on_commit`, plus a test proving two executions send one email and a rolled-back registration launches nothing.",
+          en: "Move welcome email from the registration request into a Celery task taking only a user ID, with a database-constraint حارس ثبات التكرار and exponential-backoff retries, launched via `on_commit`, plus a test proving two executions send one email and a تسجيل متراجع عنه launches nothing.",
         },
         requirements: {
           ar: [
@@ -2625,7 +2625,7 @@ def register_user(email: str, password: str):
     return user
 
 
-# accounts/tests.py (locmem backend): second run sends nothing new
+# accounts/tests.py (خلفية locmem): التشغيل الثاني لا يرسل جديدًا
 #   self.assertEqual(send_welcome_email(user.id), "sent")
 #   self.assertEqual(send_welcome_email(user.id), "already-sent")
 #   self.assertEqual(len(mail.outbox), 1)`,
@@ -2662,7 +2662,7 @@ def register_user(email: str, password: str):
         },
         solution: {
           language: "python",
-          code: `# courses/api.py - async stats: every DB touch is awaited
+          code: `# courses/api.py - إحصاءات غير متزامنة: كل لمس لقاعدة البيانات منتظر
 from django.contrib.auth import get_user_model
 from ninja import Router
 
@@ -2684,12 +2684,12 @@ async def course_stats(request):
         "latest_course": latest.title if latest else None,
     }
 
-# Run: uvicorn config.asgi:application --workers 2
-# Forbidden inside: Course.objects.count() (sync ORM), time.sleep(),
-# synchronous HTTP clients, heavy CPU loops. Each blocks the single
-# event loop, stalling EVERY concurrent request on this process -
-# worse than plain sync views, which at least isolate per worker.
-# Unavoidable sync code: wrap with sync_to_async and measure.`,
+# التشغيل: uvicorn config.asgi:application --workers 2
+# المحظور بالداخل: Course.objects.count() (ORM متزامن) وtime.sleep()
+# وعملاء HTTP متزامنون وحلقات معالج ثقيلة. كل منها يحجب
+# حلقة الأحداث الواحدة فيعطّل كل طلب متزامن على هذه العملية -
+# أسوأ من العروض المتزامنة العادية التي تعزل لكل عامل على الأقل.
+# شيفرة متزامنة لا مفر منها: غلّف بـsync_to_async وقِس.`,
           explanation: {
             ar: "ثلاثة استعلامات غير متزامنة تنتظر دون حجز العملية، وتشغيل `ASGI` صريح، وقاعدة واضحة: حاجب واحد يجمّد الجميع.",
             en: "Three async queries waiting without occupying the process, explicit ASGI running, and a clear rule: one blocker freezes everyone.",
@@ -2749,8 +2749,8 @@ async def course_stats(request):
       },
     ],
     playgroundMode: "readonly",
-    code: `# complete-background-tasks-demo.py - queue + idempotency simulation
-# (pure-Python simulation labelled as such: no Celery/Redis needed)
+    code: `# complete-background-tasks-demo.py - محاكاة طابور وثبات تكرار
+# (محاكاة Python نقية موسومة كذلك: لا حاجة لـCelery/Redis)
 from collections import deque
 from dataclasses import dataclass, field
 
@@ -2763,13 +2763,13 @@ class Broker:
         self.queue.append((task_name, payload))
 
 
-SENT: set[tuple[int, str]] = set()   # stands in for EmailLog unique rows
+SENT: set[tuple[int, str]] = set()   # يقوم مقام صفوف EmailLog الفريدة
 OUTBOX: list[str] = []
 
 
 def send_welcome_email(user_id: int) -> str:
     key = (user_id, "welcome")
-    if key in SENT:                  # idempotency guard
+    if key in SENT:                  # حارس ثبات التكرار
         return "already-sent"
     SENT.add(key)
     OUTBOX.append(f"welcome -> user {user_id}")
@@ -2781,7 +2781,7 @@ broker = Broker()
 
 
 def register_user(user_id: int, commit: bool) -> str:
-    # transaction.on_commit equivalent: enqueue only if commit succeeds
+    # مكافئ transaction.on_commit: أدرج فقط إن نجح الالتزام
     if commit:
         broker.enqueue("send_welcome_email", {"user_id": user_id})
         return "registered, task enqueued after commit"
@@ -2795,9 +2795,9 @@ def run_worker() -> None:
 
 
 print(register_user(10, commit=True))
-print(register_user(11, commit=False))       # rolled-back registration
-broker.enqueue("send_welcome_email", {"user_id": 10})  # duplicate delivery
-run_worker()                                  # at-least-once in action
+print(register_user(11, commit=False))       # تسجيل متراجع عنه
+broker.enqueue("send_welcome_email", {"user_id": 10})  # تسليم مكرر
+run_worker()                                  # مرة واحدة على الأقل عمليًا
 print("emails actually sent:", OUTBOX)
 
 # Output:

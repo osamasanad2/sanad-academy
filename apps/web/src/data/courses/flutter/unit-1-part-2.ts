@@ -75,8 +75,8 @@ class LessonListScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // builder: only visible items are built, however long
-    // the list. itemBuilder must stay cheap and pure.
+    // الباني: العناصر المرئية فقط تُبنى مهما طالت
+    // القائمة. itemBuilder يجب أن يبقى رخيصًا ونقيًا.
     return ListView.separated(
       itemCount: lessons.length,
       separatorBuilder: (context, index) => const Divider(height: 1),
@@ -104,7 +104,7 @@ class TopicGrid extends StatelessWidget {
     return GridView.builder(
       padding: const EdgeInsets.all(16),
       gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-        maxCrossAxisExtent: 180, // adapts column count to width
+        maxCrossAxisExtent: 180, // يكيّف عدد الأعمدة مع العرض
         crossAxisSpacing: 12,
         mainAxisSpacing: 12,
         childAspectRatio: 4 / 3,
@@ -164,7 +164,7 @@ class HomeScroll extends StatelessWidget {
       slivers: [
         const SliverAppBar(
           expandedHeight: 180,
-          pinned: true, // stays visible, collapsed, at top
+          pinned: true, // يبقى مرئيًا منهارًا في الأعلى
           flexibleSpace: FlexibleSpaceBar(
             title: Text('Sanad Academy'),
             background: ColoredBox(color: Colors.teal),
@@ -176,7 +176,7 @@ class HomeScroll extends StatelessWidget {
             child: Text('Continue learning'),
           ),
         ),
-        // Lazy list inside the unified scroll.
+        // قائمة كسولة داخل التمرير الموحد.
         SliverList.builder(
           itemCount: lessons.length,
           itemBuilder: (context, index) => ListTile(
@@ -257,7 +257,7 @@ class _RegisterFormState extends State<RegisterForm> {
   void _submit() {
     setState(() => _submittedOnce = true);
     if (_formKey.currentState!.validate()) {
-      FocusScope.of(context).unfocus(); // dismiss keyboard
+      FocusScope.of(context).unfocus(); // أخفِ لوحة المفاتيح
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Welcome, \${_name.text.trim()}')),
       );
@@ -268,8 +268,8 @@ class _RegisterFormState extends State<RegisterForm> {
   Widget build(BuildContext context) {
     return Form(
       key: _formKey,
-      // Respectful timing: quiet until first submit,
-      // then live feedback while fixing.
+      // توقيت محترم: صامت حتى أول إرسال،
+      // ثم تغذية راجعة حية أثناء الإصلاح.
       autovalidateMode: _submittedOnce
           ? AutovalidateMode.onUserInteraction
           : AutovalidateMode.disabled,
@@ -710,7 +710,7 @@ class _ProfileFormState extends State<ProfileForm> {
     ],
     playgroundMode: "readonly",
     code: `// flutter-lists-forms-input-demo.dart
-// Pure Dart: lazy list building window + form validators.
+// Dart نقية: نافذة بناء قائمة كسولة ومحققو نماذج.
 
 class LazyList {
   LazyList(this.itemCount, {this.viewport = 5, this.cache = 2});
@@ -746,7 +746,7 @@ String? validateEmail(String? value) {
 
 String? validateAge(String? value) {
   final text = value?.trim() ?? '';
-  if (text.isEmpty) return null; // optional field
+  if (text.isEmpty) return null; // حقل اختياري
   final age = int.tryParse(text);
   if (age == null) return 'Age should be a number';
   if (age < 5 || age > 100) return 'Age should be between 5 and 100';
@@ -847,7 +847,7 @@ void main() {
         explanationAr:
           "الصراخ أثناء الكتابة الأولى يعاقب المستخدم على عدم الإكمال بعد. التوازن: صمت حتى الإرسال الأول، ثم تغذية حية أثناء الإصلاح.",
         explanationEn:
-          "Shouting during first typing punishes the user for not having finished yet. The balance: silence until first submit, then live feedback while fixing.",
+          "Shouting during first typing punishes the user for not having finished yet. The balance: silence until first submit, ثم تغذية راجعة حية أثناء الإصلاح.",
       },
       {
         questionAr:
@@ -944,7 +944,7 @@ void main() {
 
 class LessonDetails extends StatelessWidget {
   const LessonDetails({super.key, required this.lessonId});
-  final String lessonId; // type-safe inward data
+  final String lessonId; // بيانات داخلة آمنة نوعيًا
 
   @override
   Widget build(BuildContext context) {
@@ -952,7 +952,7 @@ class LessonDetails extends StatelessWidget {
       appBar: AppBar(title: Text('Lesson $lessonId')),
       body: Center(
         child: FilledButton(
-          // Result outward: pop carries the chosen value.
+          // نتيجة خارجة: pop يحمل القيمة المختارة.
           onPressed: () => Navigator.of(context).pop('completed'),
           child: const Text('Mark complete and return'),
         ),
@@ -970,7 +970,7 @@ class LessonList extends StatelessWidget {
         builder: (context) => LessonDetails(lessonId: id),
       ),
     );
-    if (!context.mounted) return; // screen may have left
+    if (!context.mounted) return; // الشاشة قد غادرت
     if (result == 'completed') {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Lesson completed')),
@@ -1065,14 +1065,14 @@ class LessonListScreen extends StatelessWidget {
     return Scaffold(
       body: ListTile(
         title: const Text('Navigation basics'),
-        // push: details over list, back returns here.
+        // دفع: التفاصيل فوق القائمة والعودة ترجع هنا.
         onTap: () => context.push('/lessons/nav-1'),
       ),
     );
   }
 }
 
-// Placeholder screens for this routing sketch.
+// شاشات نائبة لرسم التوجيه هذا.
 class LessonDetailsScreen extends StatelessWidget {
   const LessonDetailsScreen({super.key, required this.lessonId});
   final String lessonId;
@@ -1129,14 +1129,14 @@ An unknown path shows 'Page not found', not a crash.`,
           snippet: `import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-// Minimal auth state the guard reads; in a real app this
-// is your session store, notified on sign-in/out.
+// حالة مصادقة دنيا يقرأها الحارس؛ في تطبيق حقيقي هذه
+// مخزن جلستك يُبلَّغ عند الدخول/الخروج.
 class AuthState extends ChangeNotifier {
   var signedIn = false;
 
   void signIn() {
     signedIn = true;
-    notifyListeners(); // router re-evaluates the guard
+    notifyListeners(); // الموجّه يعيد تقييم الحارس
   }
 
   void signOut() {
@@ -1152,7 +1152,7 @@ GoRouter buildRouter(AuthState auth) {
     redirect: (context, state) {
       final goingToLogin = state.matchedLocation == '/login';
       if (!auth.signedIn && !goingToLogin) {
-        // Preserve destination to return after sign-in.
+        // احتفظ بالوجهة للعودة بعد الدخول.
         final from = Uri.encodeComponent(state.uri.toString());
         return '/login?from=$from';
       }
@@ -1160,7 +1160,7 @@ GoRouter buildRouter(AuthState auth) {
         final from = state.uri.queryParameters['from'];
         return from ?? '/lessons';
       }
-      return null; // no redirect: proceed
+      return null; // لا إعادة توجيه: تابع
     },
     routes: [
       GoRoute(
@@ -1376,7 +1376,7 @@ class _HomeScreenState extends State<HomeScreen> {
   var _opening = false;
 
   Future<void> _pick() async {
-    if (_opening) return; // rapid taps cannot stack copies
+    if (_opening) return; // النقرات السريعة لا تكدّس نسخًا
     _opening = true;
     final chosen = await Navigator.of(context).push<String>(
       MaterialPageRoute(builder: (context) => const LevelPicker()),
@@ -1549,8 +1549,8 @@ GoRouter buildAppRouter(Session session) {
     ],
     playgroundMode: "readonly",
     code: `// flutter-navigation-routing-demo.dart
-// Pure Dart: navigation stack + declarative route matching
-// with parameters and an auth guard.
+// Dart نقية: مكدس تنقل ومطابقة مسارات إعلانية
+// بمعاملات وحارس مصادقة.
 
 class NavStack {
   final _routes = <String>[];
@@ -1776,8 +1776,8 @@ void main() {
     explanationEn: [
       "The project is a habit tracker: a home screen with today's habit list, completion checkboxes and progress bar, a details screen per habit with its streak and week history, an add screen with validated form, a first-run onboarding screen shown once, and settings for light and dark mode. State is local in memory only, deliberately: no network, database or authentication, because the unit's goal is mastering UI, its state and navigation, and introducing a server now distracts from the foundation. But modeling is disciplined as if data arrives from a server tomorrow: an immutable habit entity with stable id and copyWith, screen states as sealed class where needed, conversion at boundaries. Thus the later data unit becomes source replacement, not product rebuild.",
       "State architecture is one central decision: a single owner of the habit list and completion states living above the screens, screens stateless displaying and reporting via callbacks. Completing a habit in the list updates progress bar, details and summary from one source of truth, with no global keys or manual synchronization. In this unit a StatefulWidget high in the tree passing values and callbacks suffices, or a simple InheritedWidget; larger state-management solutions come in their unit when size justifies them, and your manual understanding now is what lets you judge them later instead of imitating them. Every screen declares its need via constructor parameters or path parameter, with no magical global data.",
-      "Build order reduces rework: first modeling and theme (brand seed, two modes, bilingual font), then navigation skeleton with routes, first-run guard and empty screens, then the lazy home list with identity keys and progress bar, then the add form with validation and controllers, then details with streak, finally settings and mode switching. Each step ends with a working, demonstrable app, not a half-broken skeleton awaiting the last step. This order itself is a professional skill: small complete vertical slices instead of horizontal layers completing only together at the end.",
-      "Acceptance is measurable, not impressionistic: each criterion is a sentence verifiable by hand yes or no—adding a habit with empty name shows a specific message and does not save, completing two of five habits makes the progress bar 40%, deleting a completed habit does not transfer its completion to its neighbor, switching dark mode recolors every screen with no vanishing text, opening a habit details link directly works with the app closed, and enlarging system font to 1.3 overflows no screen. The closing checklist: touch targets at least 48, text contrast, meaning never by color alone, full Arabic RTL direction with no wrongly flipped elements, small and large screens. A product passing this list is a solid foundation for coming units; a product pretty in one screenshot collapsing at the first large font or deletion is not a product yet.",
+      "Build order reduces rework: first modeling and theme (بذرة العلامة, two modes, bilingual font), then navigation skeleton with routes, first-run guard and empty screens, then the lazy home list with identity keys and progress bar, then the add form with validation and controllers, then details with streak, finally settings and mode switching. Each step ends with a working, demonstrable app, not a half-broken skeleton awaiting the last step. This order itself is a professional skill: small complete vertical slices instead of horizontal layers completing only together at the end.",
+      "Acceptance is measurable, not impressionistic: each criterion is a sentence verifiable by hand yes or no—adding a habit with empty name shows a specific message and does not save, completing two of five habits makes the progress bar 40%, deleting a completed habit does not transfer its completion to its neighbor, switching dark mode recolors every screen with no vanishing text, opening a habit details link directly works with the app closed, and enlarging system font to 1.3 overflows no screen. The closing checklist: هدف لمسs at least 48, text contrast, meaning never by color alone, full Arabic RTL direction with no wrongly flipped elements, small and large screens. A product passing this list is a solid foundation for coming units; a product pretty in one screenshot collapsing at the first large font or deletion is not a product yet.",
     ],
     sections: [
       {
@@ -1797,7 +1797,7 @@ void main() {
         },
         code: {
           language: "dart",
-          snippet: `// Domain model: immutable entity, computed streak.
+          snippet: `// نموذج نطاق: كيان ثابت وسلسلة محسوبة.
 class Habit {
   const Habit({
     required this.id,
@@ -1881,7 +1881,7 @@ survives an unfinished today until the day ends.`,
           snippet: `import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-// App-level flags the guard reads; notified on change.
+// أعلام مستوى تطبيق يقرأها الحارس وتُبلَّغ عند التغير.
 class AppFlags extends ChangeNotifier {
   var onboarded = false;
 
@@ -1907,7 +1907,7 @@ GoRouter buildHabitRouter(AppFlags flags) {
         builder: (context, state) => const HomeScreen(),
         routes: [
           GoRoute(
-            path: 'habits/:id', // deep-linkable details
+            path: 'habits/:id', // تفاصيل قابلة للربط العميق
             builder: (context, state) => HabitDetailsScreen(
               habitId: state.pathParameters['id']!,
             ),
@@ -1933,7 +1933,7 @@ GoRouter buildHabitRouter(AppFlags flags) {
   );
 }
 
-// Placeholder screens: fill with the unit's lessons.
+// شاشات نائبة: املأها بدروس الوحدة.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
   @override
@@ -2001,13 +2001,13 @@ Opening /habits/<id> directly shows that habit.`,
           ],
           en: [
             "Before considering the project done, walk measurable acceptance criteria one by one recording yes or no: adding a habit with empty name or out-of-range goal shows a specific message and does not save; completing two of five habits makes progress 40% on home and summary together; deleting a completed habit does not transfer completion to its neighbor; habit details show the correct streak after completing and uncompleting today; a direct details link works with the app closed; onboarding shows exactly once; dark mode recolors every screen with no vanishing text; system font 1.3 and a small screen overflow no screen.",
-            "Then a final quality list: touch targets at least 48px, text contrast at least 4.5:1, completion meaning by icon and text not color alone, full Arabic direction with no wrongly flipped elements, controllers released in dispose, no raw colors outside the theme, and no ! without a commented proof. Whatever fails the list, fixing it is part of the project, not an optional later phase; thus the quality habit you carry to every coming unit is built.",
+            "Then a final quality list: هدف لمسs at least 48px, text contrast at least 4.5:1, completion meaning by icon and text not color alone, full Arabic direction with no wrongly flipped elements, controllers released in dispose, no raw colors outside the theme, and no ! without a commented proof. Whatever fails the list, fixing it is part of the project, not an optional later phase; thus the quality habit you carry to every coming unit is built.",
           ],
         },
         code: {
           language: "dart",
-          snippet: `// Acceptance checks as executable assertions over the
-// domain model (the UI criteria are verified by hand).
+          snippet: `// فحوص قبول تأكيدات قابلة للتنفيذ على
+// نموذج النطاق (معايير الواجهة تُتحقق يدويًا).
 void checkAcceptance() {
   final today = DateTime(2026, 12, 26);
   DateTime daysAgo(int n) => today.subtract(Duration(days: n));
@@ -2469,8 +2469,8 @@ class _AddHabitScreenState extends State<AddHabitScreen> {
     ],
     playgroundMode: "readonly",
     code: `// flutter-unit-1-project-demo.dart
-// Pure Dart: the habit tracker domain core with
-// acceptance checks mirroring the project criteria.
+// Dart نقية: قلب نطاق متتبع العادات مع
+// فحوص قبول تحاكي معايير المشروع.
 
 class Habit {
   const Habit({
@@ -2566,7 +2566,7 @@ void main() {
   print('read streak after completing today: '
       '\${store.habits.first.streak(today)}');
 
-  // Deleting a completed habit must not transfer completion.
+  // حذف عادة مكتملة يجب ألا ينقل الإتمام.
   store.delete('read');
   print('after deleting completed read: '
       '\${store.habits.length} habits, progress '

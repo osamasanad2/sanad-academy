@@ -66,6 +66,8 @@ export type LessonQuizQuestion = {
 
 export type GlossaryTerm = {
   term: string;
+  /** المقابل العربي للمصطلح؛ إن غاب يُبحث عنه في glossary-ar.ts */
+  termAr?: string;
   definition: LocalizedText;
 };
 

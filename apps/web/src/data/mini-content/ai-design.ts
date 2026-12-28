@@ -13,6 +13,12 @@ export const aiDesignBodies: Record<string, MiniLessonBody> = {
       "Welcome to the intensive AI Design program from Sanad Academy. This is a short, focused program of four practical lessons designed to take you from zero to designing logos, social-media posts, thumbnails, and smartly edited videos, all with free tools and from your phone alone. Beautiful design is no longer reserved for people with a powerful computer or an expensive professional-software subscription; AI tools have changed the equation: the machine now does the heavy work such as background removal, silence cutting, image generation, and automatic captions, while the most important part remains yours — taste and decision-making.",
       "Our approach in this program is entirely hands-on: every lesson is short and focused and ends with an exercise you apply immediately, so you leave with a tangible result rather than forgettable information. You will first meet your free toolkit and learn how to choose the right tool for each task, then learn logo and social-post tricks with a coherent visual identity, then the rules of thumbnails that attract clicks honestly without clickbait, and finally smart editing with a strong hook, silence cutting, and clear captions. Remember the rule that governs the whole program: your taste leads and the tools execute — AI speeds up your hand, it does not replace your eye.",
     ],
+    prompt: {
+      titleAr: "برومبت حرفي جاهز للنسخ",
+      titleEn: "A literal copy-ready prompt",
+      textAr: "أريد هوية بصرية بسيطة لمشروعي [المشروع]: اقترح لونين وخطين وأسلوب صور، مع برومبت جاهز لتوليد شعار أولي، واشرح لماذا يناسب جمهوري [الجمهور].",
+      textEn: "I want a simple visual identity for my project [the project]: suggest two colors, two fonts, and an image style, with a ready prompt to generate a first logo, and explain why it fits my audience [the audience].",
+    },
     sections: [
       {
         headingAr: "لماذا تغيّر التصميم بالذكاء الاصطناعي؟",
@@ -95,6 +101,12 @@ export const aiDesignBodies: Record<string, MiniLessonBody> = {
       "Beautiful design is no longer reserved for professionals or expensive software. In this lesson you meet your complete free AI toolkit: design and post tools with ready templates, image and logo generators from a text description, one-tap background-removal tools, and video editors with automatic captions. More important than knowing the names is learning how to choose the right tool for each task, because a beginner who scatters across ten tools masters none of them, while someone who picks one tool for their first goal and completes a full design with it builds real skill quickly.",
       "The golden rule of this lesson: a tool is chosen by task, not by fame. A social post from a ready template belongs in a design tool like Canva, a visual idea or a first logo belongs in an image generator, a product photo with a clean background belongs in a background remover, and a short captioned video belongs in an editor like CapCut. All of these tools have free plans that suffice for starting, learning, and building your first pieces, but their limits on usage counts, resolution, watermarks, and commercial-use rights change over time, so always check the current terms before relying on any tool for client work.",
     ],
+    prompt: {
+      titleAr: "برومبت حرفي جاهز للنسخ",
+      titleEn: "A literal copy-ready prompt",
+      textAr: "رشّح لي عدّة تصميم مجانية كاملة لمهامي: [منشورات/شعارات/فيديو]. أداة لكل مهمة، حدود خطتها المجانية، وأول تمرين أجرّبه في كل أداة اليوم.",
+      textEn: "Recommend a complete free design kit for my tasks: [posts/logos/video]. One tool per task, its free-plan limits, and a first exercise to try in each tool today.",
+    },
     sections: [
       {
         headingAr: "عدّتك المجانية: أربع فئات تغطي كل احتياجاتك",
@@ -195,6 +207,12 @@ export const aiDesignBodies: Record<string, MiniLessonBody> = {
       "A successful logo is simple and sticks in memory, and a successful post stops the thumb from scrolling. In this lesson you learn the practical tricks that create both together with one coherent visual identity, using free tools from your phone. The central idea is that audiences do not remember your individual posts; they remember the repeated visual pattern: when they see your colors and fonts they recognize you before reading your name, and that is the true power of a brand. So we do not design every post from scratch; we build a small system of colors, fonts, and templates that works for us every time.",
       "You will learn the rules of a logo that works small and large, how to build a unified identity for your account with only two or three colors and two fonts, the recipe for a smart post with one message, a headline readable in a second, and a clear call to action at the end, and how to turn all of that into smart templates that save your time and guarantee consistency. Remember throughout the lesson that considered simplicity is professionalism itself: every extra element in a design steals attention from your message, so delete boldly until only the essence remains.",
     ],
+    prompt: {
+      titleAr: "برومبت حرفي جاهز للنسخ",
+      titleEn: "A literal copy-ready prompt",
+      textAr: "اكتب برومبت توليد شعار لعلامة [العلامة] في مجال [المجال]: بسيط، يعمل بلون واحد، بلا نص داخل الصورة، مع ٣ اتجاهات مختلفة أختار منها.",
+      textEn: "Write a logo-generation prompt for [the brand] in [the field]: simple, works in one color, no text inside the image, with 3 different directions to choose from.",
+    },
     sections: [
       {
         headingAr: "الهوية المتماسكة: لونان أو ثلاثة وخطان وشعار واضح",
@@ -279,6 +297,12 @@ export const aiDesignBodies: Record<string, MiniLessonBody> = {
       "On YouTube and video platforms, the thumbnail is your shop window: only about three seconds in which the viewer decides to click your video or pass it by for another, no matter how great the video itself is. The thumbnail and title together are the video's advertisement, and most click decisions are built on them before a single second is watched. In this lesson you learn the rules and tricks of thumbnails that attract clicks honestly, with free tools from your phone, without falling into the deception trap that wins one click and kills trust and returning viewers.",
       "The formula is simple on the surface and deep in application: one big visual element, very short text readable from afar, strong color contrast that catches the eye among dozens of competing thumbnails, and honest curiosity that the video actually completes. And every design decision you make must pass one decisive test: shrinking the image to phone size, because most views come from phones where your thumbnail appears at roughly the size of a fingertip. Design for the phone eye first, and your thumbnail will work on every screen.",
     ],
+    prompt: {
+      titleAr: "برومبت حرفي جاهز للنسخ",
+      titleEn: "A literal copy-ready prompt",
+      textAr: "فيديوي عن [الموضوع] وعنوانه [العنوان]. اقترح ٣ أفكار صورة مصغرة: العنصر الرئيسي، نص من ٣ كلمات كحد أقصى، والألوان، بصدق دون خداع.",
+      textEn: "My video is about [the topic] titled [the title]. Suggest 3 thumbnail ideas: the main element, text of at most 3 words, and colors, honestly with no clickbait deception.",
+    },
     sections: [
       {
         headingAr: "قواعد الصورة المصغّرة الناجحة",
@@ -363,6 +387,12 @@ export const aiDesignBodies: Record<string, MiniLessonBody> = {
       "Editing is no longer a dark room, complex software, and weeks of learning. With AI in your phone you cut silence and hesitation automatically, add captions synced to your speech, remove or replace the video background, and create pacing that keeps the viewer to the end. In this final lesson of the program you bring together everything you have learned — a consistent visual identity, an honest thumbnail, and a free toolkit — and add the practical smart-editing tricks that turn simple phone footage into a professional video that gets watched, rewatched, and shared.",
       "The idea governing all modern editing is serving attention: a strong hook in the first three seconds that stops the scroll and promises clear value, cutting every excess silence and hesitation that slows the pace, big clear captions because many people watch without sound, and a visual change every few seconds that renews attention. Every second without a function in the video is a silent invitation to leave, and about every editing decision you ask: does this keep the viewer or push them out? With that single question, a tight short video always beats a long, flabby one.",
     ],
+    prompt: {
+      titleAr: "برومبت حرفي جاهز للنسخ",
+      titleEn: "A literal copy-ready prompt",
+      textAr: "حوّل هذا النص إلى خطة مونتاج فيديو قصير: [النص]. هوك في أول ٣ ثوانٍ، تقسيم مشاهد، نص الشاشة لكل مشهد، وترجمة واضحة لمن يشاهد بلا صوت.",
+      textEn: "Turn this script into a short-video editing plan: [the script]. A hook in the first 3 seconds, scene breakdown, on-screen text per scene, and clear captions for sound-off viewers.",
+    },
     sections: [
       {
         headingAr: "الهوك والإيقاع: أول ثلاث ثوانٍ تحسم كل شيء",

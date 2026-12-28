@@ -65,14 +65,14 @@ export const djangoUnit2Part1Lessons: CourseLesson[] = [
         },
         code: {
           language: "python",
-          snippet: `# accounts/models.py - custom user decided BEFORE the first migration
+          snippet: `# accounts/models.py - مستخدم مخصص يُقرر قبل أول هجرة
 from django.contrib.auth.models import AbstractUser
 from django.db import models
 
 
 class User(AbstractUser):
-    # AbstractUser already provides username, email, password (hashed),
-    # is_active / is_staff / is_superuser, groups and permissions.
+    # AbstractUser يوفر أصلًا اسم المستخدم والبريد وكلمة المرور (مجزأة)،
+    # وis_active / is_staff / is_superuser والمجموعات والصلاحيات.
     display_name = models.CharField(max_length=80, blank=True)
     phone = models.CharField(max_length=20, blank=True)
 
@@ -81,11 +81,11 @@ class User(AbstractUser):
 
 
 # config/settings.py
-# AUTH_USER_MODEL = "accounts.User"   # set this BEFORE the first migrate
+# AUTH_USER_MODEL = "accounts.User"   # عيّن هذا قبل أول migrate
 # INSTALLED_APPS = [..., "accounts"]
 
 
-# courses/models.py - reference the user model, never import it directly
+# courses/models.py - أشر إلى نموذج المستخدم ولا تستورده مباشرة أبدًا
 from django.conf import settings
 from django.db import models
 
@@ -98,7 +98,7 @@ class Enrollment(models.Model):
     enrolled_at = models.DateTimeField(auto_now_add=True)
 
 
-# Anywhere else in code:
+# في أي مكان آخر بالشيفرة:
 #   from django.contrib.auth import get_user_model
 #   User = get_user_model()`,
           explanation: {
@@ -140,7 +140,7 @@ Superuser created successfully.`,
             "لماذا البطء ميزة؟ لأن كلفة التحقق الواحد المشروع (أجزاء من الثانية) لا يشعر بها مستخدم يسجّل دخوله مرة، بينما يدفعها المهاجم مليارات المرات عند كسر قاعدة مسروقة، فتتحول هجمات القواميس من ثوانٍ إلى سنوات. ولهذا أيضًا لا تستخدم أبدًا تجزئة سريعة عامة مثل `SHA256` وحدها لكلمات المرور، ولا تشفيرًا قابلًا للعكس (`Encryption`) لأن مفتاحه إن سُرق كشف كل شيء، ولا اختراعًا خاصًا بك. Django يدعم أيضًا خوارزميات أقوى مثل `Argon2` و`bcrypt` عبر إعداد `PASSWORD_HASHERS` إن ثبّتّ مكتباتها، ويبقى `PBKDF2` الافتراضي الآمن بلا تبعيات إضافية.",
           ],
           en: [
-            'When you call `user.set_password("...")`, Django does not save your word; it generates a random salt, runs the password with the salt through `PBKDF2-SHA256` hundreds of thousands of times, and stores one self-describing string: algorithm, iteration count, salt, and resulting fingerprint, separated by `$`. At login, `check_password` reads that string, recomputes with the same salt and iterations on the entered password, and compares the results with a constant-time comparison that leaks nothing through timing about how many characters matched. If the stored iteration count is below the current standard (because you upgraded Django), it re-hashes the password at the new standard automatically on the next successful login—a silent security upgrade with no action from you.',
+            'When you call `user.set_password("...")`, Django does not save your word; it generates a random salt, runs the password with the salt through `PBKDF2-SHA256` hundreds of thousands of times, and stores one self-describing string: algorithm, iteration count, salt, and resulting fingerprint, separated by `$`. At login, `check_password` reads that string, recomputes with the same salt and iterations on the entered password, and compares the results with a زمن ثابت comparison that leaks nothing through timing about how many characters matched. If the stored iteration count is below the current standard (because you upgraded Django), it re-hashes the password at the new standard automatically on the next successful login—a silent security upgrade with no action from you.',
             "Why is slowness a feature? Because the cost of one legitimate verification (a fraction of a second) is imperceptible to a user logging in once, while an attacker pays it billions of times when cracking a stolen database, turning dictionary attacks from seconds into years. That is also why you must never use a fast general-purpose hash like bare `SHA256` for passwords, nor reversible encryption (whose stolen key reveals everything), nor a scheme of your own invention. Django also supports stronger algorithms such as `Argon2` and `bcrypt` via the `PASSWORD_HASHERS` setting if you install their libraries, while `PBKDF2` remains the safe default with no extra dependencies.",
           ],
         },
@@ -152,7 +152,7 @@ from django.contrib.auth.hashers import make_password, check_password
 
 User = get_user_model()
 
-# create_user hashes the password before saving - never assign it raw.
+# create_user تجزئ كلمة المرور قبل الحفظ - لا تسندها خامًا أبدًا.
 user = User.objects.create_user(
     username="layla", email="layla@sanad.example",
     password="correct horse battery staple",
@@ -163,19 +163,19 @@ print(user.password)
 print(user.check_password("correct horse battery staple"))  # True
 print(user.check_password("wrong guess"))                    # False
 
-# Changing a password: set_password + save. The old hash is replaced.
+# تغيير كلمة المرور: set_password ثم save. التجزئة القديمة تُستبدل.
 user.set_password("a brand new passphrase 42!")
 user.save()
-print(user.check_password("correct horse battery staple"))  # False now
+print(user.check_password("correct horse battery staple"))  # False الآن
 
-# make_password / check_password work standalone too (e.g. in tests):
+# make_password / check_password تعملان مستقلتين أيضًا (في الاختبارات مثلًا):
 encoded = make_password("s3cret-value")
 print(encoded.split("$")[0])              # pbkdf2_sha256
 print(check_password("s3cret-value", encoded))  # True
 
-# Same password, different user -> different salt -> different stored hash:
+# كلمة المرور نفسها ومستخدم مختلف -> ملح مختلف -> تجزئة مخزنة مختلفة:
 other = make_password("s3cret-value")
-print(encoded == other)                   # False (unique salt each time)`,
+print(encoded == other)                   # False (ملح فريد كل مرة)`,
           explanation: {
             ar: "إنشاء وتغيير وتحقق دون لمس النص الصريح؛ لاحظ صيغة التخزين الواصفة لذاتها واختلاف البصمة لاختلاف الملح رغم تطابق الكلمة.",
             en: "Create, change, and verify without touching plain text; note the self-describing storage format and how the same password yields different hashes thanks to unique salts.",
@@ -217,7 +217,7 @@ False`,
         },
         code: {
           language: "python",
-          snippet: `# config/settings.py - password policy (Django's secure defaults)
+          snippet: `# config/settings.py - سياسة كلمات المرور (افتراضيات Django الآمنة)
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
@@ -226,7 +226,7 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
 
-# accounts/services.py - verify credentials, then (next lesson) log in
+# accounts/services.py - تحقق من الاعتماد، ثم (الدرس التالي) سجّل الدخول
 from django.contrib.auth import authenticate
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
@@ -236,7 +236,7 @@ def verify_credentials(request, username: str, password: str):
     """Return the user if credentials are correct, else None.
     NOTE: this does NOT log the user in - no session is created here."""
     user = authenticate(request, username=username, password=password)
-    return user  # None on wrong password OR inactive account
+    return user  # None عند كلمة مرور خاطئة أو حساب غير نشط
 
 
 def check_new_password(raw: str, user) -> list[str]:
@@ -262,7 +262,7 @@ True
 >>> user = verify_credentials(request, "layla", "a brand new passphrase 42!")
 >>> user.username
 'layla'
->>> request.user.is_authenticated   # still False: authenticate != login
+>>> request.user.is_authenticated   # ما زال False: المصادقة لا تساوي تسجيل الدخول
 False`,
         },
         table: {
@@ -414,7 +414,7 @@ class User(AbstractUser):
 # INSTALLED_APPS = [..., "accounts"]
 # AUTH_USER_MODEL = "accounts.User"
 
-# Terminal sequence (order matters):
+# تسلسل الطرفية (الترتيب مهم):
 #   python manage.py makemigrations accounts
 #   python manage.py migrate
 #   python manage.py createsuperuser
@@ -464,7 +464,7 @@ from django.contrib.auth import authenticate
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 
-GENERIC_FAILURE = "Invalid credentials."  # same message for every failure
+GENERIC_FAILURE = "Invalid credentials."  # الرسالة نفسها لكل فشل
 
 
 def verify(request, username: str, password: str):
@@ -546,15 +546,15 @@ def password_errors(raw: str, user) -> list[str]:
       },
     ],
     playgroundMode: "readonly",
-    code: `# password-hashing-demo.py - how Django-style hashing works
-# (pure-Python simulation using hashlib.pbkdf2_hmac, the same primitive
-# Django's PBKDF2 hasher uses; no Django install needed to run this)
+    code: `# password-hashing-demo.py - كيف تعمل التجزئة بأسلوب Django
+# (محاكاة Python نقية بـhashlib.pbkdf2_hmac، البدائية نفسها
+# التي يستخدمها مجزئ PBKDF2 في Django؛ لا حاجة لتثبيت Django)
 import base64
 import hashlib
 import hmac
 import os
 
-ITERATIONS = 600_000  # Django 5.x uses hundreds of thousands; slow on purpose
+ITERATIONS = 600_000  # Django 5.x يستخدم مئات الآلاف؛ بطيء عن قصد
 
 
 def make_password(raw: str) -> str:
@@ -571,7 +571,7 @@ def check_password(raw: str, stored: str) -> bool:
     digest = hashlib.pbkdf2_hmac(
         "sha256", raw.encode(), salt.encode(), int(iterations))
     candidate = base64.b64encode(digest).decode()
-    return hmac.compare_digest(candidate, encoded)  # constant-time
+    return hmac.compare_digest(candidate, encoded)  # زمن ثابت
 
 
 stored = make_password("correct horse battery staple")
@@ -727,7 +727,7 @@ print("same password, new salt differs:",
       "التسجيل (`Registration`) ليس من العروض الجاهزة، لأنه قرار منتج: هل يدخل المستخدم فورًا أم يؤكد بريده أولًا؟ الأساس الجاهز هو نموذج `UserCreationForm` الذي يتحقق من تطابق كلمتي المرور ويطبّق مدققّات السياسة ويحفظ المستخدم مجزّأ الكلمة. عرض التسجيل النموذجي: `GET` يعرض النموذج، و`POST` صالح يحفظ المستخدم ثم إما `login()` فوري وتوجيه للوحة التحكم، أو إرسال رابط تأكيد وتفعيل لاحق. وإعادة تعيين كلمة المرور المنسية تدفق جاهز كامل: يطلب المستخدم بريده، فيرسل Django رابطًا يحمل معرّفًا مشفّرًا ورمزًا موقّعًا (`Token`) مشتقًا من بصمة كلمة المرور الحالية وطابع زمني، فينتهي الرمز تلقائيًا بعد الاستخدام (لأن كلمة المرور تغيّرت) أو بعد مهلة `PASSWORD_RESET_TIMEOUT` (ثلاثة أيام افتراضيًا)، وكل ذلك دون تخزين أي رمز في قاعدة البيانات. ورسالة «إن وجد حساب بهذا البريد فقد أرسلنا رابطًا» الموحّدة تمنع تعداد الحسابات. أخيرًا، حماية العروض: مزخرف `@login_required` للعروض الدالية و`LoginRequiredMixin` للأصنافية، يوجّهان المجهول إلى `LOGIN_URL` مع `next` يعود به بعد الدخول.",
     ],
     explanationEn: [
-      "HTTP is stateless: every request reaches the server as if it were the first, with no natural memory linking the login request to the next one. The standard solution is the **session**: at login, Django creates a session record on the server (by default in the database via `django.contrib.sessions`) holding small data such as the user id, and gives the browser a `sessionid` cookie carrying only a long random key. On each later request the browser sends the cookie, `SessionMiddleware` reads the key and retrieves the session data, then `AuthenticationMiddleware` reads the user id from it and places the user object on `request.user`; with no valid session, `request.user` is an `AnonymousUser` whose `is_authenticated` is `False`. Note the safe design: the cookie carries no data, only a meaningless key, so a user cannot forge 'I am the admin' by editing the cookie, and invalidating the session server-side cuts access immediately.",
+      "HTTP is stateless: every request reaches the server as if it were the first, with no natural memory linking the login request to the next one. The standard solution is the **session**: at login, Django creates a session record on the server (by default in the database via `django.contrib.sessions`) holding small data such as the user id, and gives the browser a `sessionid` cookie carrying only a long random key. On each later request the browser sends the cookie, `SessionMiddleware` reads the key and retrieves the session data, then `AuthenticationMiddleware` reads the user id from it and places the user object on `request.user`; with no valid session, `request.user` is an `AnonymousUser` whose `is_authenticated` is `False`. Note the safe design: the cookie carries no data, only a meaningless key, so a user cannot forge 'I am the admin' by editing the cookie, and invalidating the session من جهة الخادم cuts access immediately.",
       "`login(request, user)` and `logout(request)` are this system's interface. You call `login()` after a successful `authenticate()`; it binds the user to the session and rotates the session key: if an anonymous session existed before login (like a shopping cart), its data is kept under a fresh key, and if the session's user changed, all old data is flushed. This rotation defeats **session fixation**, where an attacker plants a known session key in the victim's browser and reuses it after they log in. `logout()` flushes the session data and rotates the key, so the old cookie becomes worthless. Sessions also interact with the password: Django stores a hash of the password hash inside the session, so changing your password automatically invalidates your sessions on other devices at their next request, while your current session stays alive via `update_session_auth_hash()`, which the ready-made password-change views call for you.",
       'You do not need to write login, logout, and reset views yourself: `django.contrib.auth` provides them ready-made, wired with one line—`path("accounts/", include("django.contrib.auth.urls"))` gives you named routes such as `login`, `logout`, `password_reset`, and `password_change` with their validated forms. You only supply templates at default names like `registration/login.html` (or pass a custom `template_name`) and configure redirect settings: `LOGIN_URL` (where anonymous users are sent when requesting a protected page; default `/accounts/login/`), `LOGIN_REDIRECT_URL` (where to go after a successful login with no specific destination), and `LOGOUT_REDIRECT_URL`. Note that logout in modern Django requires a POST request, not a GET link, protecting against forced logout via an image planted on another site; use a small form with a logout button, not a plain link. And the `next` parameter carrying the post-login destination is validated by Django to be a safe internal path, so your site never becomes an open-redirect platform for phishing.',
       "Registration is not among the ready-made views because it is a product decision: does the user enter immediately or confirm their email first? The ready foundation is `UserCreationForm`, which checks the two passwords match, applies the policy validators, and saves the user with a hashed password. The typical registration view: GET shows the form; a valid POST saves the user, then either immediate `login()` and a redirect to the dashboard, or a confirmation link and later activation. Forgotten-password reset is a complete ready-made flow: the user enters their email, Django sends a link carrying an encoded id and a signed token derived from the current password hash and a timestamp, so the link expires automatically after use (because the password changed) or after `PASSWORD_RESET_TIMEOUT` (three days by default), all without storing any token in the database. The uniform 'if an account with this email exists, we sent a link' message prevents account enumeration. Finally, protecting views: the `@login_required` decorator for function views and `LoginRequiredMixin` for class-based ones redirect anonymous users to `LOGIN_URL` with a `next` that brings them back after login.",
@@ -750,24 +750,24 @@ print("same password, new salt differs:",
         },
         code: {
           language: "python",
-          snippet: `# config/urls.py - one line wires the whole auth view set
+          snippet: `# config/urls.py - سطر واحد يصل مجموعة عروض المصادقة كلها
 from django.contrib import admin
 from django.urls import include, path
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    # login, logout, password_change, password_reset (+ done/confirm/complete)
+    # تسجيل الدخول والخروج وتغيير كلمة المرور وإعادة تعيينها (+ الإتمام/التأكيد/الاكتمال)
     path("accounts/", include("django.contrib.auth.urls")),
     path("courses/", include("courses.urls")),
 ]
 
-# config/settings.py - explicit redirect contract
-# LOGIN_URL = "login"                    # where @login_required sends guests
-# LOGIN_REDIRECT_URL = "dashboard"       # after login with no ?next=
-# LOGOUT_REDIRECT_URL = "home"           # after POST logout
-# EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"  # dev only
+# config/settings.py - عقد إعادة توجيه صريح
+# LOGIN_URL = "login"                    # حيث يرسل @login_required الضيوف
+# LOGIN_REDIRECT_URL = "dashboard"       # بعد الدخول دون ?next=
+# LOGOUT_REDIRECT_URL = "home"           # بعد خروج POST
+# EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"  # للتطوير فقط
 
-# templates/registration/login.html (excerpt)
+# templates/registration/login.html (مقتطف)
 #   <form method="post">
 #     {% csrf_token %}
 #     {{ form.as_p }}
@@ -776,7 +776,7 @@ urlpatterns = [
 #   </form>
 #   <a href="{% url 'password_reset' %}">Forgot your password?</a>
 #
-# Logout is POST-only in modern Django - a form, never a bare link:
+# الخروج بـPOST فقط في Django الحديث - نموذج، لا رابط مجرد أبدًا:
 #   <form method="post" action="{% url 'logout' %}">
 #     {% csrf_token %}<button type="submit">Log out</button>
 #   </form>`,
@@ -785,14 +785,14 @@ urlpatterns = [
             en: "A complete auth system from one URL line plus your branded templates; note logout as a POST form, not a link, and `next` returning the user to their original destination.",
           },
           expectedOutput: `$ python manage.py show_urls 2>/dev/null || python - <<'PY'
-# Named routes now available:
+# المسارات المسماة المتاحة الآن:
 #   login            /accounts/login/
 #   logout           /accounts/logout/          (POST only)
 #   password_change  /accounts/password_change/
 #   password_reset   /accounts/password_reset/
 #   password_reset_confirm /accounts/reset/<uidb64>/<token>/
 PY
-# Visiting /courses/my/ as a guest redirects to:
+# زيارة /courses/my/ كضيف تعيد التوجيه إلى:
 #   /accounts/login/?next=/courses/my/`,
         },
         callout: {
@@ -824,7 +824,7 @@ PY
         },
         code: {
           language: "python",
-          snippet: `# accounts/forms.py - registration form bound to YOUR user model
+          snippet: `# accounts/forms.py - نموذج تسجيل مربوط بنموذج مستخدمك أنت
 from django import forms
 from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import UserCreationForm
@@ -837,7 +837,7 @@ class RegistrationForm(UserCreationForm):
 
     class Meta:
         model = User
-        # Never expose is_staff / is_superuser in a public form.
+        # لا تعرض is_staff / is_superuser في نموذج عام أبدًا.
         fields = ("username", "email", "display_name")
 
 
@@ -853,8 +853,8 @@ def register(request):
     if request.method == "POST":
         form = RegistrationForm(request.POST)
         if form.is_valid():
-            user = form.save()          # password already hashed by the form
-            login(request, user)        # immediate first session
+            user = form.save()          # كلمة المرور جزّأها النموذج أصلًا
+            login(request, user)        # جلسة أولى فورية
             messages.success(request, "Welcome to Sanad Academy!")
             return redirect("dashboard")
     else:
@@ -907,34 +907,34 @@ POST /accounts/register/  (password "12345678")
         },
         code: {
           language: "python",
-          snippet: `# courses/views.py - authentication gate (authorization comes next lesson)
+          snippet: `# courses/views.py - بوابة المصادقة (التفويض في الدرس التالي)
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render
 
 
 @login_required
 def my_courses(request):
-    # request.user is guaranteed authenticated here.
+    # request.user مضمون المصادقة هنا.
     enrollments = request.user.enrollments.select_related("course")
     return render(request, "courses/my_courses.html",
                   {"enrollments": enrollments})
 
 
-# config/settings.py - session & cookie hardening
-# SESSION_COOKIE_HTTPONLY = True     # default: JS cannot read the cookie
-# SESSION_COOKIE_SAMESITE = "Lax"    # default: limited cross-site sending
-# SESSION_COOKIE_AGE = 60 * 60 * 24 * 14   # two weeks (default)
-# In production behind HTTPS:
-# SESSION_COOKIE_SECURE = True       # cookie only over encrypted connections
+# config/settings.py - تحصين الجلسة والكوكيز
+# SESSION_COOKIE_HTTPONLY = True     # افتراضي: JS لا تقرأ الكوكي
+# SESSION_COOKIE_SAMESITE = "Lax"    # افتراضي: إرسال محدود عبر المواقع
+# SESSION_COOKIE_AGE = 60 * 60 * 24 * 14   # أسبوعان (افتراضي)
+# في الإنتاج خلف HTTPS:
+# SESSION_COOKIE_SECURE = True       # الكوكي عبر اتصالات مشفرة فقط
 # CSRF_COOKIE_SECURE = True
 # SESSION_ENGINE = "django.contrib.sessions.backends.cache"  # + Redis at scale
 
 
-# What happens on each request:
-#   browser sends sessionid cookie
-#   -> SessionMiddleware loads session data from the server store
-#   -> AuthenticationMiddleware sets request.user (or AnonymousUser)
-#   -> @login_required redirects guests to LOGIN_URL?next=<original path>`,
+# ما يحدث عند كل طلب:
+#   المتصفح يرسل كوكي sessionid
+#   -> SessionMiddleware يحمّل بيانات الجلسة من مخزن الخادم
+#   -> AuthenticationMiddleware يعيّن request.user (أو AnonymousUser)
+#   -> @login_required يعيد الضيوف إلى LOGIN_URL?next=<المسار الأصلي>`,
           explanation: {
             ar: "بوابة مصادقة على العرض وإعدادات كوكي آمنة؛ لاحظ أن فحص الدخول لا يغني عن فحص الصلاحية على المورد بعينه.",
             en: "An authentication gate on the view plus secure cookie settings; note that checking login never replaces checking permission on the specific resource.",
@@ -1089,7 +1089,7 @@ from django.urls import include, path
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("accounts/", include("django.contrib.auth.urls")),
-    path("accounts/", include("accounts.urls")),  # register/ lives here
+    path("accounts/", include("accounts.urls")),  # register/ يعيش هنا
 ]
 
 # config/settings.py
@@ -1098,7 +1098,7 @@ urlpatterns = [
 # LOGOUT_REDIRECT_URL = "home"
 # EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"  # dev
 
-# templates needed (your branding, POST + {% csrf_token %} in each form):
+# القوالب المطلوبة (هويتك، POST و{% csrf_token %} في كل نموذج):
 #   registration/login.html
 #   registration/password_reset_form.html
 #   registration/password_reset_done.html
@@ -1106,11 +1106,11 @@ urlpatterns = [
 #   registration/password_reset_complete.html
 #   registration/password_reset_email.html
 #
-# Test cycle:
-#   1. register -> redirected to dashboard, session cookie set
-#   2. POST logout -> redirected home, old cookie now useless
-#   3. password_reset with your email -> link printed in terminal
-#   4. open link, set new password -> old link reuse now fails`,
+# دورة الاختبار:
+#   1. التسجيل -> إعادة للوحة، وكوكي الجلسة عُيّن
+#   2. خروج POST -> إعادة للرئيسية، والكوكي القديم عديم الفائدة الآن
+#   3. إعادة تعيين كلمة المرور ببريدك -> الرابط يُطبع في الطرفية
+#   4. افتح الرابط وعيّن كلمة جديدة -> إعادة استخدام الرابط القديم تفشل الآن`,
           explanation: {
             ar: "منظومة كاملة بلا كتابة منطق مصادقة؛ عملك هو القوالب والإعدادات والاختبار، والمنطق الحساس يبقى عند Django.",
             en: "A complete system without writing auth logic; your work is templates, settings, and testing, while the sensitive logic stays with Django.",
@@ -1151,7 +1151,7 @@ from django.shortcuts import render
 
 @login_required
 def my_courses(request):
-    # Scoped to the session user: no id from the URL to tamper with.
+    # مقيد بمستخدم الجلسة: لا معرّف من الرابط للعبث به.
     enrollments = (
         request.user.enrollments
         .select_related("course")
@@ -1165,9 +1165,9 @@ def my_courses(request):
 #   path("my/", views.my_courses, name="my-courses")
 #
 # Verification:
-#   guest  GET /courses/my/ -> 302 /accounts/login/?next=/courses/my/
-#   login with next         -> 302 /courses/my/ (original destination)
-#   user A sees only A's enrollments; user B only B's`,
+#   ضيف GET /courses/my/ -> 302 /accounts/login/?next=/courses/my/
+#   الدخول مع next -> 302 /courses/my/ (الوجهة الأصلية)
+#   المستخدم أ يرى تسجيلاته فقط؛ وب يرى تسجيلاته فقط`,
           explanation: {
             ar: "الحماية بالمزخرف والعزل بتقييد الاستعلام بالمستخدم الحالي؛ نمط ستكرره في كل صفحة شخصية.",
             en: "Protection via the decorator and isolation by scoping the query to the current user—a pattern you will repeat on every personal page.",
@@ -1194,7 +1194,7 @@ def my_courses(request):
         term: "Session",
         definition: {
           ar: "بيانات صغيرة محفوظة على الخادم مرتبطة بمفتاح عشوائي في كوكي، تتذكّر المستخدم عبر طلبات عديمة الحالة.",
-          en: "Small server-side data bound to a random cookie key, remembering the user across stateless requests.",
+          en: "Small من جهة الخادم data bound to a random cookie key, remembering the user across stateless requests.",
         },
       },
       {
@@ -1227,8 +1227,8 @@ def my_courses(request):
       },
     ],
     playgroundMode: "readonly",
-    code: `# session-lifecycle-demo.py - sessions, login rotation, logout
-# (pure-Python simulation of Django's session behavior; no Django needed)
+    code: `# session-lifecycle-demo.py - الجلسات وتدوير الدخول والخروج
+# (محاكاة Python نقية لسلوك جلسات Django؛ لا حاجة لـDjango)
 import secrets
 
 
@@ -1251,20 +1251,20 @@ class SessionStore:
 
 store = SessionStore()
 
-# 1) Anonymous visitor with a cart gets a session key.
+# 1) زائر مجهول بسلة يحصل على مفتاح جلسة.
 key = store.create({"cart": ["django-course"]})
 print("anonymous session:", store.get(key))
 
-# 2) login(): keep anonymous data but ROTATE the key (anti-fixation).
+# 2) login(): احتفظ ببيانات المجهول لكن دوّر المفتاح (ضد التثبيت).
 data = store.get(key)
 store.flush(key)
 key = store.create({**data, "user_id": 7})
 print("after login:    ", store.get(key))
 
-# 3) Later request: browser sends only the key, server resolves the user.
+# 3) طلب لاحق: المتصفح يرسل المفتاح فقط، والخادم يحل المستخدم.
 print("request user_id:", store.get(key)["user_id"])
 
-# 4) logout(): flush everything; the old cookie is now worthless.
+# 4) logout(): امسح كل شيء؛ الكوكي القديم عديم القيمة الآن.
 store.flush(key)
 print("after logout:   ", store.get(key))
 
@@ -1414,7 +1414,7 @@ print("after logout:   ", store.get(key))
       "Authentication answers 'who are you?' and authorization answers 'what may you do?', and Django's permission system builds the second answer on one small clear unit: the **permission**, an allowance for one action on one model. When any model is created and migrated, Django automatically generates four default permissions—`add`, `change`, `delete`, and `view`—with codenames like `courses.add_course` and `courses.change_course` in `app_label.codename` form. These are exactly what the admin site respects: staff with only `view` see models without editing, and those with `change` edit without deleting. When your product needs richer actions than the four—publishing a course, approving a comment, exporting reports—you define **custom permissions** in the model's `Meta.permissions`; they are created with the next migration and treated exactly like the defaults in admin and checks.",
       "Granting permissions individually per user is a recipe for administrative chaos: a year later nobody knows why someone holds delete permission. The solution is **groups**: permission containers representing functional roles such as 'Content editors', 'Support', and 'Moderators'. Permissions are assigned to the group once, and users are added or removed without touching code or individual grants. `user.has_perm(\"courses.change_course\")` answers truthfully whether the permission came directly or through any group the user belongs to, and `user.get_all_permissions()` shows the full set when auditing. This is the **principle of least privilege** in practice: each role holds exactly what its work needs, and reviewing one role is easier than reviewing a hundred users.",
       "Two user flags need precise understanding of their limits: `is_staff` means only 'may enter the admin site' and grants no model permissions by itself; a staff user with no permissions enters the admin and sees it nearly empty. `is_superuser` means 'implicitly holds every permission', bypassing every `has_perm` check—a master key granted only to a tiny trusted few, never used as a daily working account. And `is_active=False` disables the account, preventing login entirely without deleting its data: the tool for suspending abusive accounts while preserving their record. Confusing these flags with permissions—granting `is_staff` imagining it is an 'editor role'—is a source of silent excess privilege.",
-      "But model permissions are general by nature: `courses.change_course` means editing any course, not only yours. Many products need **object-level access control**: a student sees their own enrollments, an instructor edits their own courses. Core Django does not ship per-object permissions; the standard pattern is an **ownership check** in the view: scoping the query itself by owner (`get_object_or_404(Course, pk=pk, instructor=request.user)`), returning 404 to non-owners without even leaking the object's existence. This pattern prevents the IDOR flaw from the previous lesson. When rules grow complex—sharing an object with specific users at differing levels—specialized packages such as `django-guardian` add per-object permissions, but do not reach for them before the need is proven; simple ownership checks cover most products. In templates, the `perms` variable exposes the current user's permissions to hide buttons they may not use, remembering that hiding a button is user experience while the real protection is always the server-side check in the view.",
+      "But model permissions are general by nature: `courses.change_course` means editing any course, not only yours. Many products need **object-level access control**: a student sees their own enrollments, an instructor edits their own courses. Core Django does not ship per-object permissions; the standard pattern is an **ownership check** in the view: scoping the query itself by owner (`get_object_or_404(Course, pk=pk, instructor=request.user)`), returning 404 to non-owners without even leaking the object's existence. This pattern prevents the IDOR flaw from the previous lesson. When rules grow complex—sharing an object with specific users at differing levels—specialized packages such as `django-guardian` add per-object permissions, but do not reach for them before the need is proven; simple ownership checks cover most products. In templates, the `perms` variable exposes the current user's permissions to hide buttons they may not use, remembering that hiding a button is user experience while the real protection is always the من جهة الخادم check in the view.",
     ],
     sections: [
       {
@@ -1434,7 +1434,7 @@ print("after logout:   ", store.get(key))
         },
         code: {
           language: "python",
-          snippet: `# courses/models.py - custom permissions beside the model they govern
+          snippet: `# courses/models.py - صلاحيات مخصصة بجوار النموذج الذي تحكمه
 from django.db import models
 
 
@@ -1447,11 +1447,11 @@ class Course(models.Model):
             ("publish_course", "Can publish a course"),
             ("approve_comment", "Can approve a comment"),
         ]
-        # Django also auto-creates: add_course, change_course,
-        # delete_course, view_course with the first migration.
+        # Django ينشئ تلقائيًا أيضًا: add_course وchange_course
+        # وdelete_course وview_course مع أول هجرة.
 
 
-# One-time role setup (data migration or management command):
+# إعداد أدوار لمرة واحدة (هجرة بيانات أو أمر إدارة):
 from django.contrib.auth.models import Group, Permission
 
 editors, _ = Group.objects.get_or_create(name="Content editors")
@@ -1460,12 +1460,12 @@ for codename in ("add_course", "change_course", "view_course",
     perm = Permission.objects.get(
         content_type__app_label="courses", codename=codename)
     editors.permissions.add(perm)
-# Note: no delete_course - least privilege for the editor role.
+# ملاحظة: لا delete_course - أقل صلاحية لدور المحرر.
 
-# Granting a role is one line; revoking it is one line:
+# منح الدور سطر واحد؛ وسحبه سطر واحد:
 #   user.groups.add(editors)
 #   user.groups.remove(editors)
-#   user.has_perm("courses.publish_course")  # True via the group`,
+#   user.has_perm("courses.publish_course")  # True عبر المجموعة`,
           explanation: {
             ar: "صلاحيات أفعال مخصصة في النموذج، ومجموعة دور تجمعها بأقل امتياز؛ لاحظ غياب صلاحية الحذف عن دور المحررين عمدًا.",
             en: "Custom action permissions on the model and a role group bundling them with least privilege; note the deliberate absence of delete from the editors role.",
@@ -1507,12 +1507,12 @@ False
           ],
           en: [
             'In function views, the `@permission_required("courses.publish_course", raise_exception=True)` decorator checks before the view runs: anonymous users are redirected to login, while logged-in users without the permission get `PermissionDenied`, an explicit 403 instead of a misleading redirect to a login page they are already past. For class-based views, `PermissionRequiredMixin` does the same via a `permission_required` attribute accepting one permission or a list. For branching logic inside a view, `request.user.has_perm(...)` enables finer decisions, such as showing extra data to moderators within the same page.',
-            "In templates, the `perms` variable mirrors the current user's permissions: `{% if perms.courses.publish_course %}` shows the publish button only to holders. But keep the golden rule: **hiding a button is not protection**; an attacker does not use your interface, they send a direct request to the URL. Real protection is the server-side check in the view, and hiding the button is merely clean user experience sparing non-holders confusion. Every hidden button must have a matching server check, and every server check deserves a matching hidden button.",
+            "In templates, the `perms` variable mirrors the current user's permissions: `{% if perms.courses.publish_course %}` shows the publish button only to holders. But keep the golden rule: **hiding a button is not protection**; an attacker does not use your interface, they send a direct request to the URL. Real protection is the من جهة الخادم check in the view, and hiding the button is merely clean user experience sparing non-holders confusion. Every hidden button must have a matching server check, and every server check deserves a matching hidden button.",
           ],
         },
         code: {
           language: "python",
-          snippet: `# courses/views.py - server-side permission checks (the real protection)
+          snippet: `# courses/views.py - فحوص صلاحية من جهة الخادم (الحماية الحقيقية)
 from django.contrib.auth.decorators import permission_required
 from django.shortcuts import get_object_or_404, redirect
 from django.views.decorators.http import require_POST
@@ -1529,11 +1529,11 @@ def publish_course(request, pk: int):
     return redirect("course-detail", pk=course.pk)
 
 
-# Class-based equivalent (deep dive next lesson):
+# المكافئ بالأصناف (تعمق في الدرس التالي):
 #   class PublishCourseView(PermissionRequiredMixin, View):
 #       permission_required = "courses.publish_course"
 
-# templates/courses/detail.html - UX only, never the protection itself:
+# templates/courses/detail.html - تجربة استخدام فقط، لا الحماية نفسها أبدًا:
 #   {% if perms.courses.publish_course and not course.is_published %}
 #     <form method="post" action="{% url 'course-publish' course.pk %}">
 #       {% csrf_token %}<button type="submit">Publish</button>
@@ -1579,7 +1579,7 @@ POST /courses/5/publish/   (guest)
         },
         code: {
           language: "python",
-          snippet: `# courses/views.py - ownership scoping: IDOR-proof by construction
+          snippet: `# courses/views.py - تقييد الملكية: مقاوم IDOR بالبناء
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 
@@ -1714,7 +1714,7 @@ GET /courses/9/edit/   (moderator with courses.change_course)
         },
         body: {
           ar: "زر مخفي في القالب لا يمنع طلبًا مباشرًا إلى الرابط. كل فعل حسّاس يحتاج فحص صلاحية أو ملكية في العرض على الخادم؛ القالب يعكس القرار لتجربة نظيفة ولا يتخذه أبدًا.",
-          en: "A hidden template button does not stop a direct request to the URL. Every sensitive action needs a permission or ownership check in the server-side view; the template reflects the decision for clean UX and never makes it.",
+          en: "A hidden template button does not stop a direct request to the URL. Every sensitive action needs a permission or ownership check in the من جهة الخادم view; the template reflects the decision for clean UX and never makes it.",
         },
       },
       {
@@ -1783,7 +1783,7 @@ class Command(BaseCommand):
                     content_type__app_label=app, codename=code)
                 for app, code in wanted
             ]
-            group.permissions.set(perms)  # exact set: revokes extras too
+            group.permissions.set(perms)  # مجموعة دقيقة: تسحب الزائد أيضًا
             self.stdout.write(f"{name}: {len(perms)} permissions")
 
 
@@ -1839,7 +1839,7 @@ def can_edit(user, course) -> bool:
 
 @login_required
 def edit_course(request, pk: int):
-    # Fetch scoped first for owners; permission holders fetch any.
+    # اجلب مقيدًا أولًا للمالكين؛ وحاملو الصلاحية يجلبون أيًا.
     if request.user.has_perm("courses.change_course"):
         course = get_object_or_404(Course, pk=pk)
     else:
@@ -1852,10 +1852,10 @@ def edit_course(request, pk: int):
                   {"form": form, "course": course})
 
 
-# detail view passes:  "can_edit": can_edit(request.user, course)
+# عرض التفاصيل يمرر: "can_edit": can_edit(request.user, course)
 # template:            {% if can_edit %} ... edit button ... {% endif %}
 #
-# Cases: owner -> 200 | other instructor -> 404 | moderator -> 200`,
+# الحالات: مالك -> 200 | مدرّب آخر -> 404 | مشرف -> 200`,
           explanation: {
             ar: "طبقات واضحة: مصادقة بالمزخرف، وتفويض بقرار واحد، وقالب يعكس القرار بعلم محسوب لا يعيد اختراعه.",
             en: "Clear layers: authentication via the decorator, authorization via one decision, and a template reflecting it with a computed flag instead of reinventing it.",
@@ -1915,8 +1915,8 @@ def edit_course(request, pk: int):
       },
     ],
     playgroundMode: "readonly",
-    code: `# access-control-demo.py - permissions, groups, ownership layers
-# (pure-Python simulation of Django's model; no Django needed to run)
+    code: `# access-control-demo.py - طبقات الصلاحيات والمجموعات والملكية
+# (محاكاة Python نقية لنموذج Django؛ لا حاجة لـDjango للتشغيل)
 
 
 class User:
@@ -1947,7 +1947,7 @@ print("support can change:", support.has_perm("courses.change_course"))
 print("superuser anything:", admin.has_perm("courses.delete_course"))
 
 
-# Object-level layer: ownership check on top of model permissions.
+# طبقة مستوى الكائن: فحص ملكية فوق صلاحيات النموذج.
 def can_edit_course(user: User, course: dict) -> bool:
     return (user.has_perm("courses.change_course")
             or course["instructor"] == user.name)
@@ -2002,7 +2002,7 @@ print("editor edits any:  ", can_edit_course(editor, course))
           "المشكلة في المتصفح الذي سمح بالطلب المباشر",
         ],
         optionsEn: [
-          "Hiding a button is not protection; protection is a server-side permission check in the view such as `@permission_required`, and the template only reflects the decision",
+          "Hiding a button is not protection; protection is a من جهة الخادم permission check in the view such as `@permission_required`, and the template only reflects the decision",
           "The URL must also be hidden from the address bar",
           "The route name should be changed to a secret students cannot guess",
           "The problem is the browser allowing direct requests",
@@ -2011,7 +2011,7 @@ print("editor edits any:  ", can_edit_course(editor, course))
         explanationAr:
           "الأمان بالغموض وإخفاء الروابط ليسا حماية؛ أي رابط معروف أو مخمّن يُطلب مباشرة، والفحص الخادمي وحده يقرر.",
         explanationEn:
-          "Security through obscurity and hidden URLs is not protection; any known or guessed URL can be requested directly, and only the server-side check decides.",
+          "Security through obscurity and hidden URLs is not protection; any known or guessed URL can be requested directly, and only the من جهة الخادم check decides.",
       },
       {
         questionAr:
@@ -2104,8 +2104,8 @@ print("editor edits any:  ", can_edit_course(editor, course))
     ],
     explanationEn: [
       "The function view you wrote in Unit 1 is clear and direct, but notice how much repeats: a list view fetching objects and rendering a template, a detail view fetching one object or 404, a create view showing a form on GET, saving and redirecting on valid POST, re-rendering with errors otherwise. These are stable patterns every Django project has written a thousand times, and **class-based views** are the framework's answer: classes inheriting ready behavior, customized with small attributes and methods instead of rewriting the skeleton. The mechanism is simple: in URLs you call `CourseListView.as_view()`, producing a view function that creates a fresh class instance per request (so no state is shared between requests) and calls `dispatch`, which routes by HTTP method to `get()` or `post()`, or returns 405 for an unsupported method. Understanding this mechanism removes the fear of 'magic'; there is no magic, only inheritance and method dispatch.",
-      "**Generic views** in `django.views.generic` cover the common patterns: `TemplateView` for a simple template page, `ListView` for object lists with ready pagination via `paginate_by`, `DetailView` for one object by id or slug, `FormView` for a form not bound to a model, and the editing trio `CreateView`, `UpdateView`, and `DeleteView` managing the form-save-redirect cycle. Their power is **conventions**: a `ListView` on the `Course` model looks for template `courses/course_list.html` and puts the list in context as `course_list` and `object_list`; `DetailView` puts the object as `course` and `object`. Follow the convention and you write a handful of lines; deviate and you customize with `template_name` and `context_object_name`. In editing views, `fields` or `form_class` defines the form, `success_url` the post-success destination (usually `reverse_lazy`, since URLs are not loaded yet when the class is defined), and `get_absolute_url` on the model itself is an elegant alternative the views use automatically.",
-      "Deep customization happens by overriding specific methods, not rewriting the view: `get_queryset()` to scope the list to the current user or filter by URL parameters—and it is the security-critical data-isolation point in `ListView`, `UpdateView`, and `DeleteView alike, since owner-scoping it makes others' objects 404 as in the previous lesson; `get_context_data()` to add extra context, calling `super()` first; `form_valid()` for logic after form success, such as assigning the current owner with `form.instance.instructor = self.request.user` then calling `super().form_valid(form)`; and `get_success_url()` for a dynamic destination depending on the saved object. The rule: override the smallest method covering your need, and always call `super()` unless you consciously intend to replace behavior wholesale—most class-based view bugs are overrides that forgot `super()` or overrode the wrong method.",
+      "**Generic views** in `django.views.generic` cover the common patterns: `TemplateView` for a simple template page, `ListView` for object lists with ready pagination via `paginate_by`, `DetailView` for one object by id or slug, `FormView` for a form not bound to a model, and the editing trio `CreateView`, `UpdateView`, and `DeleteView` managing the form-save-redirect cycle. Their power is **conventions**: a `ListView` on the `Course` model looks for template `courses/course_list.html` and puts القائمة in context as `course_list` and `object_list`; `DetailView` puts the object as `course` and `object`. Follow the convention and you write a handful of lines; deviate and you customize with `template_name` and `context_object_name`. In editing views, `fields` or `form_class` defines the form, `success_url` the post-success destination (usually `reverse_lazy`, since URLs are not loaded yet when the class is defined), and `get_absolute_url` on the model itself is an elegant alternative the views use automatically.",
+      "Deep customization happens by overriding specific methods, not rewriting the view: `get_queryset()` to scope القائمة to the current user or filter by URL parameters—and it is the security-critical data-isolation point in `ListView`, `UpdateView`, and `DeleteView alike, since owner-scoping it makes others' objects 404 as in the previous lesson; `get_context_data()` to add extra context, calling `super()` first; `form_valid()` for logic after form success, such as assigning the current owner with `form.instance.instructor = self.request.user` then calling `super().form_valid(form)`; and `get_success_url()` for a dynamic destination depending on the saved object. The rule: override the smallest method covering your need, and always call `super()` unless you consciously intend to replace behavior wholesale—most class-based view bugs are overrides that forgot `super()` or overrode the wrong method.",
       "**Mixins** are small classes adding cross-cutting behavior through multiple inheritance: `LoginRequiredMixin` enforces login, `PermissionRequiredMixin` enforces a permission, and `UserPassesTestMixin` enforces a custom test you write in `test_func()`, such as an ownership check. Two governing rules: the mixin always precedes the view class in the inheritance list (`class EditView(LoginRequiredMixin, UpdateView)`) because method resolution order passes through mixins first so they check before the view runs, and when composing several mixins order them from most general to most specific. With that, the previous lesson's 'edit my course' view becomes a handful of lines combining isolation, permission, and editing. But do not overdo it: a view with unique complex logic or many branching steps may stay clearer as an explicit function read top to bottom; class views shine at standard patterns and reuse, functions at one-off special logic. A good engineer knows both and chooses deliberately, not dogmatically.",
     ],
     sections: [
@@ -2126,7 +2126,7 @@ print("editor edits any:  ", can_edit_course(editor, course))
         },
         code: {
           language: "python",
-          snippet: `# courses/views.py - generic list & detail views
+          snippet: `# courses/views.py - عروض قائمة وتفاصيل عامة
 from django.views.generic import DetailView, ListView
 
 from .models import Course
@@ -2134,9 +2134,9 @@ from .models import Course
 
 class CourseListView(ListView):
     model = Course
-    context_object_name = "courses"   # default would be course_list
-    paginate_by = 12                  # page_obj + paginator in context
-    # template defaults to courses/course_list.html by convention
+    context_object_name = "courses"   # الافتراضي سيكون course_list
+    paginate_by = 12                  # page_obj والمقسّم في السياق
+    # القالب افتراضيًا courses/course_list.html بالاتفاق
 
     def get_queryset(self):
         qs = (Course.objects.filter(is_published=True)
@@ -2151,12 +2151,12 @@ class CourseListView(ListView):
 class CourseDetailView(DetailView):
     model = Course
     context_object_name = "course"
-    slug_field = "slug"               # look up by slug, not pk
+    slug_field = "slug"               # ابحث بالاسم المستعار لا بالمفتاح الأساسي
     slug_url_kwarg = "course_slug"
-    # missing slug -> automatic 404
+    # اسم مستعار مفقود -> 404 تلقائي
 
     def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)  # keep parent context
+        context = super().get_context_data(**kwargs)  # احتفظ بسياق الأب
         context["lessons"] = self.object.lessons.order_by("position")
         user = self.request.user
         context["is_enrolled"] = (
@@ -2210,7 +2210,7 @@ GET /courses/no-such-course/
         },
         code: {
           language: "python",
-          snippet: `# courses/views.py - generic editing views with ownership isolation
+          snippet: `# courses/views.py - عروض تحرير عامة بعزل ملكية
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, UpdateView
@@ -2220,13 +2220,13 @@ from .models import Course
 
 class CourseCreateView(LoginRequiredMixin, CreateView):
     model = Course
-    fields = ("title", "slug", "description")  # whitelist: no owner field
+    fields = ("title", "slug", "description")  # قائمة سماح: لا حقل مالك
     template_name = "courses/course_form.html"
 
     def form_valid(self, form):
-        # Owner comes from the session, never from submitted data.
+        # المالك من الجلسة، لا من البيانات المرسلة أبدًا.
         form.instance.instructor = self.request.user
-        return super().form_valid(form)  # saves + redirects
+        return super().form_valid(form)  # يحفظ ويعيد التوجيه
 
 
 class CourseUpdateView(LoginRequiredMixin, UpdateView):
@@ -2235,22 +2235,22 @@ class CourseUpdateView(LoginRequiredMixin, UpdateView):
     template_name = "courses/course_form.html"
 
     def get_queryset(self):
-        # Isolation point: others' courses simply do not exist here -> 404.
+        # نقطة العزل: كورسات الآخرين غير موجودة هنا ببساطة -> 404.
         return Course.objects.filter(instructor=self.request.user)
 
 
 class CourseDeleteView(LoginRequiredMixin, DeleteView):
     model = Course
     template_name = "courses/course_confirm_delete.html"
-    success_url = reverse_lazy("courses:list")  # lazy: URLs not loaded yet
+    success_url = reverse_lazy("courses:list")  # كسول: الروابط لم تُحمّل بعد
 
     def get_queryset(self):
         return Course.objects.filter(instructor=self.request.user)
 
 
-# Create/Update redirect to course.get_absolute_url() when defined,
-# otherwise to success_url. Delete shows confirmation on GET,
-# deletes only on POST.`,
+# الإنشاء/التحديث يعيدان إلى course.get_absolute_url() عند تعريفه،
+# وإلا إلى success_url. الحذف يعرض تأكيدًا عند GET،
+# ويحذف عند POST فقط.`,
           explanation: {
             ar: "تحرير كامل مع عزل ملكية وإسناد مالك من الجلسة؛ لاحظ `reverse_lazy` وقائمة الحقول البيضاء وخلائط الدخول قبل صنف العرض.",
             en: "Complete editing with ownership isolation and session-assigned owner; note `reverse_lazy`, the field whitelist, and login mixins preceding the view class.",
@@ -2270,7 +2270,7 @@ POST /courses/5/delete/     (owner)      -> 302 to course list, deleted`,
           },
           body: {
             ar: "كل حقل في `fields` قابل للإرسال من طلب معدّل حتى لو لم يظهر في قالبك. إدراج `instructor` أو `is_published` يعني أن أي مستخدم يستطيع إسناد دورته لغيره أو نشرها بنفسه. أبقِ القائمة أضيق ما يمكن وأسند الباقي في `form_valid`.",
-            en: "Every field in `fields` is submittable from a crafted request even if absent from your template. Including `instructor` or `is_published` lets any user assign their course to someone else or self-publish. Keep the list as narrow as possible and assign the rest in `form_valid`.",
+            en: "Every field in `fields` is submittable from a crafted request even if absent from your template. Including `instructor` or `is_published` lets any user assign their course to someone else or self-publish. Keep القائمة as narrow as possible and assign the rest in `form_valid`.",
           },
         },
       },
@@ -2291,7 +2291,7 @@ POST /courses/5/delete/     (owner)      -> 302 to course list, deleted`,
         },
         code: {
           language: "python",
-          snippet: `# courses/views.py - composing mixins: general -> specific -> view last
+          snippet: `# courses/views.py - تركيب الخلطات: العام -> المحدد -> العرض أخيرًا
 from django.contrib.auth.mixins import (
     LoginRequiredMixin, PermissionRequiredMixin, UserPassesTestMixin,
 )
@@ -2303,7 +2303,7 @@ from .models import Course
 class CoursePublishView(LoginRequiredMixin, PermissionRequiredMixin,
                         UpdateView):
     model = Course
-    fields = ()  # no editable fields: POST just flips the flag below
+    fields = ()  # لا حقول قابلة للتحرير: POST يقلب العلم أدناه فقط
     permission_required = "courses.publish_course"
     template_name = "courses/course_publish.html"
 
@@ -2318,16 +2318,16 @@ class MyCourseDetailView(LoginRequiredMixin, UserPassesTestMixin,
     context_object_name = "course"
 
     def test_func(self):
-        # Custom check: owner or holder of the general permission.
+        # فحص مخصص: المالك أو حامل الصلاحية العامة.
         course = self.get_object()
         user = self.request.user
         return (course.instructor_id == user.id
                 or user.has_perm("courses.change_course"))
 
 
-# WRONG order - the mixin check may never run, silently unprotected:
+# ترتيب خاطئ - فحص الخلطة قد لا يعمل أبدًا، بلا حماية صامتًا:
 #   class BrokenView(UpdateView, LoginRequiredMixin): ...
-# RIGHT order - mixins first, view class last:
+# ترتيب صحيح - الخلطات أولًا وصنف العرض أخيرًا:
 #   class GoodView(LoginRequiredMixin, UpdateView): ...`,
           explanation: {
             ar: "تركيب خلائط من الأعم إلى الأخص وصنف العرض أخيرًا؛ عكس الترتيب قد يعطّل الفحص بصمت وهو أخطر أخطاء هذا النمط.",
@@ -2475,7 +2475,7 @@ GET  /courses/9/mine/     (owner)                      -> 200`,
         },
         solution: {
           language: "python",
-          code: `# courses/views.py - five generic views replacing five functions
+          code: `# courses/views.py - خمسة عروض عامة تستبدل خمس دوال
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
 from django.views.generic import (
@@ -2526,7 +2526,7 @@ class CourseDeleteView(OwnerScopedMixin, DeleteView):
     success_url = reverse_lazy("courses:list")
 
 
-# urls.py keeps the same names; only .as_view() replaces function names.`,
+# urls.py يحتفظ بالأسماء نفسها؛ .as_view() فقط يستبدل أسماء الدوال.`,
           explanation: {
             ar: "خليط عزل واحد يخدم التحديث والحذف معًا، وبقية السلوك اتفاقيات جاهزة؛ لاحظ بقاء واجهات القوالب والمسارات كما هي.",
             en: "One isolation mixin serving both update and delete, the rest ready conventions; note template and route interfaces unchanged.",
@@ -2560,12 +2560,12 @@ class CourseDeleteView(OwnerScopedMixin, DeleteView):
         },
         solution: {
           language: "python",
-          code: `# accounts/mixins.py - reusable group gate built on Django's test mixin
+          code: `# accounts/mixins.py - بوابة مجموعة قابلة لإعادة الاستخدام على خلطة اختبار Django
 from django.contrib.auth.mixins import UserPassesTestMixin
 
 
 class GroupRequiredMixin(UserPassesTestMixin):
-    group_required: str = ""  # each view names its group
+    group_required: str = ""  # كل عرض يسمي مجموعته
 
     def test_func(self):
         user = self.request.user
@@ -2588,9 +2588,9 @@ class ModeratorsDashboardView(LoginRequiredMixin, GroupRequiredMixin,
     group_required = "Moderators"
 
 
-# guest        -> 302 to login (LoginRequiredMixin runs first)
-# member       -> 200 dashboard
-# non-member   -> 403 Forbidden (UserPassesTestMixin denial)`,
+# ضيف -> 302 للدخول (LoginRequiredMixin يعمل أولًا)
+# عضو -> 200 لوحة
+# غير عضو -> 403 محظور (رفض UserPassesTestMixin)`,
           explanation: {
             ar: "خليط صغير يركّب على آلية جاهزة ويُعاد استخدامه في أي عرض بتعيين اسم المجموعة فقط؛ ترتيب الوراثة هو ما يجعل سلوك الزائر صحيحًا.",
             en: "A small mixin composing on a ready mechanism, reusable in any view by setting the group name; inheritance order is what makes guest behavior correct.",
@@ -2650,8 +2650,8 @@ class ModeratorsDashboardView(LoginRequiredMixin, GroupRequiredMixin,
       },
     ],
     playgroundMode: "readonly",
-    code: `# class-based-view-demo.py - dispatch, mixins, generic list behavior
-# (pure-Python simulation of Django's CBV mechanics; no Django needed)
+    code: `# class-based-view-demo.py - الإرسال والخلطات وسلوك القائمة العامة
+# (محاكاة Python نقية لآليات عروض الأصناف في Django؛ لا حاجة لـDjango)
 
 
 class LoginRequiredMixin:
@@ -2680,10 +2680,10 @@ class ListView:
 
 
 class CourseListView(LoginRequiredMixin, ListView):
-    pass  # mixin first, view last - the governing order
+    pass  # الخلطة أولًا والعرض أخيرًا - الترتيب الحاكم
 
 
-view = CourseListView()  # as_view() would create one instance per request
+view = CourseListView()  # as_view() ستنشئ نسخة لكل طلب
 print(view.dispatch({"method": "GET", "user": None}))
 print(view.dispatch({"method": "GET", "user": "layla", "page": 2}))
 print(view.dispatch({"method": "DELETE", "user": "layla"}))

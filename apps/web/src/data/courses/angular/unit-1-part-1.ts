@@ -33,8 +33,14 @@ export const angularUnit1Part1: CourseLesson[] = [
       "Explain how Angular relies on decorators and choose appropriate access modifiers (`private` / `protected` / `readonly`) for component members.",
       "Interpret how `strictTemplates` and `strictInjectionParameters` catch template and DI errors at compile time.",
     ],
-    explanationAr: [],
-    explanationEn: [],
+    explanationAr: [
+      "Angular يفترض TypeScript صارمة: إعدادات `strict` وفحص قوالب صارم يمسكان الأخطاء قبل التشغيل، والفرق العملي بين `interface` و`type`، والاتحادات المميزة لتمثيل حالات الواجهة بحيث يستحيل تمثيل حالة متناقضة كتحميل وخطأ معًا، مع فحص الشمول بـ`never`.",
+      "قبل هذا الدرس أنشئ مشروعك فعليًا: ثبّت Node.js ثم شغّل `npm install -g @angular/cli` وبعده `ng new sanad-angular` واختر التوجيه وCSS، ثم `cd sanad-angular && ng serve` وافتح `http://localhost:4200`. كل أمثلة الكورس تُجرَّب داخل هذا المشروع، لا تُقرأ فقط.",
+    ],
+    explanationEn: [
+      "Angular assumes strict TypeScript: `strict` settings and strict template checking catch errors before runtime, the practical `interface` versus `type` distinction, and discriminated unions representing UI states so contradictory states like loading-plus-error become unrepresentable, with `never` exhaustiveness checking.",
+      "Before this lesson, actually create your project: install Node.js, run `npm install -g @angular/cli`, then `ng new sanad-angular` choosing routing and CSS, then `cd sanad-angular && ng serve` and open `http://localhost:4200`. Every course example is tried inside this project, not merely read.",
+    ],
     sections: [
       {
         title: {
@@ -578,8 +584,14 @@ export class TsEssentialsDemoComponent {
       "Choose the right lifecycle mechanism among `ngOnInit`, `ngOnDestroy`, `afterNextRender`, and `DestroyRef`.",
       "Compare the three view encapsulation modes (`Emulated`, `ShadowDom`, `None`) and their CSS/DOM trade-offs.",
     ],
-    explanationAr: [],
-    explanationEn: [],
+    explanationAr: [
+      "المكون المستقل هو الافتراضي في Angular 19: لا `standalone: true` صريحة ولا وحدات NgModule للبدء. تشريح `@Component` من المحدد والقالب والأنماط والاستيرادات واستراتيجية كشف التغير، ودورة حياة حديثة بـ`afterNextRender` و`DestroyRef` بدل خطافات قديمة متفرقة.",
+      "تغليف الأنماط يعزل CSS المكون عن بقية التطبيق، ومعدّلات الوصول تحدد ما يراه القالب وما يبقى داخليًا. ابنِ مكوّنًا صغيرًا واحدًا واعرضه في مشروعك قبل الانتقال؛ فالمكون وحدة البناء التي سيتكرر كل شيء بعدها.",
+    ],
+    explanationEn: [
+      "The standalone component is Angular 19's default: no explicit `standalone: true` and no NgModules to start. Anatomy of `@Component` — selector, template, styles, imports, change-detection strategy — and a modern lifecycle with `afterNextRender` and `DestroyRef` instead of scattered legacy hooks.",
+      "Style encapsulation isolates component CSS from the rest of the app, and access modifiers decide what the template sees versus what stays internal. Build one small component and display it in your project before moving on; the component is the building block everything after repeats.",
+    ],
     sections: [
       {
         title: {
@@ -1131,8 +1143,14 @@ export class ComponentAnatomyDemo {
       "Explain why `track` is mandatory in `@for` and pick stable keys to preserve DOM nodes and child state.",
       "Explain Angular's automatic XSS sanitization and why `bypassSecurityTrustHtml` is dangerous with untrusted input.",
     ],
-    explanationAr: [],
-    explanationEn: [],
+    explanationAr: [
+      "لغة القوالب هي واجهتك اليومية: الاستيفاء، وربط الخصائص والأحداث والأصناف والأنماط والسمات، وبنية التحكم المدمجة `@if` و`@for` مع `track` الإلزامية و`@empty` و`@switch` بدل توجيهات هيكلية قديمة.",
+      "التعقيم التلقائي يحميك من XSS عند عرض بيانات المستخدم، وتجاوزه بـ`bypassSecurityTrustHtml` قرار أمني لا اختصار. جرّب كل ربط على بيانات حقيقية صغيرة ولاحظ ما يتحدث في الواجهة وما لا يتحدث.",
+    ],
+    explanationEn: [
+      "The template language is your daily interface: interpolation, property, event, class, style, and attribute binding, and built-in control flow `@if`, `@for` with mandatory `track`, `@empty`, and `@switch` instead of legacy structural directives.",
+      "Automatic sanitization protects you from XSS when displaying user data, and bypassing it with `bypassSecurityTrustHtml` is a security decision, not a shortcut. Try each binding on small real data and observe what updates in the UI and what does not.",
+    ],
     sections: [
       {
         title: {

@@ -203,7 +203,7 @@ class _PulseRingState extends State<PulseRing>
 
   @override
   void dispose() {
-    _controller.dispose(); // release the Ticker before super
+    _controller.dispose(); // حرّر Ticker قبل super
     super.dispose();
   }
 
@@ -380,7 +380,7 @@ class BookCover extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Hero(
-      tag: 'book-cover-\$bookId', // unique per resource, not per index
+      tag: 'book-cover-\$bookId', // فريد لكل مورد لا لكل فهرس
       child: Material(
         color: color,
         borderRadius: BorderRadius.circular(12),
@@ -755,7 +755,7 @@ class Waveform extends StatelessWidget {
     ],
     playgroundMode: "readonly",
     code: `// flutter-animations-custom-painters-demo.dart
-// Pure Dart simulation: easing-curve sampling and interpolation,
+// محاكاة Dart نقية: أخذ عينات منحنى تخفيف واستيفاء،
 // Run: dart run flutter-animations-custom-painters-demo.dart
 
 double linear(double t) => t;
@@ -961,7 +961,7 @@ void main() {
         code: {
           language: "dart",
           snippet: `// battery_service.dart
-// Channel contract: com.example.reader/battery
+// عقد القناة: com.example.reader/battery
 //   getBatteryLevel() -> int 0..100
 //   errors: UNAVAILABLE (no battery API), UNKNOWN
 import 'package:flutter/services.dart';
@@ -992,10 +992,10 @@ class BatteryService {
       }
       return BatteryLevel(percent.clamp(0, 100));
     } on PlatformException catch (e) {
-      // Stable native error codes become domain results.
+      // رموز أخطاء أصلية ثابتة تصبح نتائج نطاق.
       return BatteryUnavailable('platform error: \${e.code}');
     } on MissingPluginException {
-      // No handler registered on this platform at all.
+      // لا معالج مسجل على هذه المنصة أصلًا.
       return const BatteryUnavailable('not implemented here');
     }
   }
@@ -1043,11 +1043,11 @@ class BatteryService {
             ar: "عقد موثق أعلى الملف، وخدمة `Dart` تترجم أخطاء القناة لنتائج مجال، ومعالجان أصليان يردان مرة واحدة بنتيجة أو رمز خطأ ثابت أو غير منفذ.",
             en: "A contract documented atop the file, a Dart service translating channel errors into domain results, and two native handlers replying exactly once with a result, a stable error code, or not-implemented.",
           },
-          expectedOutput: `// On Android/iOS: BatteryLevel(percent) from the real device.
-// On an unimplemented platform: BatteryUnavailable(
-//   'not implemented here') instead of a crash.
-// Native failure: BatteryUnavailable('platform error:
-//   UNAVAILABLE') with a stable code the UI can translate.`,
+          expectedOutput: `// على Android/iOS: BatteryLevel(percent) من الجهاز الحقيقي.
+// على منصة غير منفذة: BatteryUnavailable(
+//   'غير منفذ هنا') بدل انهيار.
+// فشل أصلي: BatteryUnavailable('خطأ منصة:
+//   UNAVAILABLE') برمز ثابت تترجمه الواجهة.`,
         },
         callout: {
           kind: "warning",
@@ -1079,7 +1079,7 @@ class BatteryService {
         code: {
           language: "dart",
           snippet: `// battery_events.dart
-// EventChannel contract: com.example.reader/battery_events
+// Eventعقد القناة: com.example.reader/battery_events
 //   events: Map {level: int, charging: bool}
 import 'dart:async';
 import 'package:flutter/services.dart';
@@ -1109,7 +1109,7 @@ class BatteryMonitor {
   }
 }
 
-// Usage inside a State: subscribe once, cancel in dispose.
+// الاستخدام داخل حالة: اشترك مرة وألغِ في dispose.
 class BatteryBadgeState {
   StreamSubscription<BatteryEvent>? _subscription;
   BatteryEvent? latest;
@@ -1118,10 +1118,10 @@ class BatteryBadgeState {
     _subscription = monitor.watch().listen(
       (event) {
         latest = event;
-        onChange(); // in a widget: if (mounted) setState(...)
+        onChange(); // في عنصر: if (mounted) setState(...)
       },
       onError: (Object error) {
-        // Stream errors are events to surface, not crashes.
+        // أخطاء التدفق أحداث تُعرض لا انهيارات.
         latest = null;
         onChange();
       },
@@ -1129,7 +1129,7 @@ class BatteryBadgeState {
   }
 
   void dispose() {
-    _subscription?.cancel(); // native onCancel releases receivers
+    _subscription?.cancel(); // onCancel الأصلي يحرر المستقبلات
     _subscription = null;
   }
 }`,
@@ -1137,10 +1137,10 @@ class BatteryBadgeState {
             ar: "اشتراك واحد يدفع أحداثًا عند التغير بدل استطلاع متكرر، وإلغاء صريح في `dispose` يحرر مستقبلات النظام أصلًا، وأخطاء التدفق تعالج أحداثًا لا انهيارات.",
             en: "One subscription pushing events on change instead of repeated polling, explicit cancellation in dispose releasing native system receivers, and stream errors handled as events rather than crashes.",
           },
-          expectedOutput: `// Subscribing starts native observation (onListen).
-// Each battery change emits BatteryEvent(level, charging).
-// Disposing the screen cancels the subscription; native
-// onCancel unregisters its receiver, draining no battery.`,
+          expectedOutput: `// الاشتراك يبدأ المراقبة الأصلية (onListen).
+// كل تغير بطارية يصدر BatteryEvent(level, charging).
+// التخلص من الشاشة يلغي الاشتراك؛ والأصلي
+// onCancel يلغي تسجيل مستقبله فلا يستنزف بطارية.`,
         },
         table: {
           title: {
@@ -1254,7 +1254,7 @@ class BatteryBadgeState {
         code: {
           language: "dart",
           snippet: `// camera_permission_flow.dart
-// Requires declarations first:
+// يتطلب إعلانات أولًا:
 //   AndroidManifest.xml:
 //     <uses-permission android:name=
 //       "android.permission.CAMERA" />
@@ -1274,14 +1274,14 @@ Future<ScanAccess> ensureCameraForScan({
     return ScanAccess.granted;
   }
   if (status.isPermanentlyDenied || status.isRestricted) {
-    // The system dialog will not appear again; guide, don't nag.
+    // حوار النظام لن يظهر مجددًا؛ أرشد ولا تلحّ.
     return ScanAccess.openSettings;
   }
 
-  // Explain in context BEFORE the system dialog appears.
+  // اشرح في السياق قبل ظهور حوار النظام.
   final understood = await showPriming();
   if (!understood) {
-    // User skipped: manual entry keeps the app valuable.
+    // المستخدم تخطى: الإدخال اليدوي يبقي التطبيق ذا قيمة.
     return ScanAccess.deniedWithFallback;
   }
 
@@ -1295,19 +1295,19 @@ Future<ScanAccess> ensureCameraForScan({
   return ScanAccess.deniedWithFallback;
 }
 
-// Caller maps the result to experience, never to a dead end:
-//   granted            -> open the scanner
-//   deniedWithFallback -> manual code entry, scan offered later
-//   openSettings       -> explain + button calling openAppSettings()
+// المستدعي يربط النتيجة بتجربة لا طريق مسدود أبدًا:
+//   ممنوح -> افتح الماسح
+//   مرفوض ببديل -> إدخال رمز يدوي ومسح يعرض لاحقًا
+//   فتح الإعدادات -> اشرح وزر يستدعي openAppSettings()
 Future<void> openSettingsForUser() => openAppSettings();`,
           explanation: {
             ar: "فحص حالة قبل الطلب، وشرح سياقي قبل حوار النظام، ونتائج مجال ثلاث تحفظ بديلًا يدويًا أو توجه للإعدادات عند الرفض الدائم، دون إلحاح.",
             en: "Status check before requesting, contextual explanation before the system dialog, and three domain outcomes preserving manual entry or guiding to settings on permanent denial, without nagging.",
           },
-          expectedOutput: `// First scan tap: priming explains, then system dialog.
-// Grant -> scanner opens. Deny -> manual entry offered.
-// Permanent denial -> explanation with an Open Settings
-// button; the dialog is never re-requested in a loop.`,
+          expectedOutput: `// أول نقرة مسح: التهيئة تشرح ثم حوار النظام.
+// منح -> الماسح يفتح. رفض -> إدخال يدوي يعرض.
+// رفض دائم -> شرح بزر فتح الإعدادات
+// والحوار لا يُطلب مجددًا في حلقة أبدًا.`,
         },
         callout: {
           kind: "security",
@@ -1388,7 +1388,7 @@ Future<void> openSettingsForUser() => openAppSettings();`,
         solution: {
           language: "dart",
           code: `// storage_service.dart
-// Contract: com.example.reader/storage
+// العقد: com.example.reader/storage
 //   freeBytes() -> int bytes available
 //   errors: UNAVAILABLE
 import 'package:flutter/services.dart';
@@ -1408,7 +1408,7 @@ class StorageService {
   }
 }
 
-// Android handler (MainActivity.kt):
+// معالج Android (MainActivity.kt):
 // MethodChannel(engine.dartExecutor.binaryMessenger,
 //     "com.example.reader/storage")
 //   .setMethodCallHandler { call, result ->
@@ -1421,7 +1421,7 @@ class StorageService {
 //     }
 //   }
 
-// Test sketch (flutter_test):
+// رسم اختبار (flutter_test):
 // final messenger = TestDefaultBinaryMessengerBinding
 //     .instance.defaultBinaryMessenger;
 // messenger.setMockMethodCallHandler(StorageService.channel,
@@ -1430,8 +1430,8 @@ class StorageService {
 //     throw PlatformException(code: 'UNAVAILABLE');
 //   });
 // expect(await StorageService().freeBytes(), 1024 * 1024);
-// // Re-register a handler throwing PlatformException, then
-// // remove it entirely: both cases must return null.`,
+// // أعد تسجيل معالج يرمي PlatformException ثم
+// // أزله تمامًا: الحالتان يجب أن تعيدا null.`,
           explanation: {
             ar: "عقد صغير موثق وخدمة تترجم كل فشل قناة إلى `null` مجال يفهمه المنطق، ومعالج أصلي برد واحد، ومحاكاة اختبار تغطي النجاح والخطأ والغياب.",
             en: "A small documented contract and a service translating every channel failure into a domain null the logic understands, a native handler with one reply, and test mocking covering success, error, and absence.",
@@ -1474,8 +1474,8 @@ enum LocationAccess { granted, useCityPicker, openSettings }
 Future<LocationAccess> ensureLocationForWeather({
   required Future<bool> Function() showPriming,
 }) async {
-  // City weather needs approximate location at most; precise
-  // GPS buys no better forecast and costs user trust.
+  // طقس المدينة يحتاج موقعًا تقريبيًا كحد أقصى؛ والدقيق
+  // GPS لا يشتري توقعًا أفضل ويكلّف ثقة المستخدم.
   var status = await Permission.locationWhenInUse.status;
   if (status.isGranted || status.isLimited) {
     return LocationAccess.granted;
@@ -1496,14 +1496,14 @@ Future<LocationAccess> ensureLocationForWeather({
   return LocationAccess.useCityPicker;
 }
 
-// Product rules around this flow:
-// - Default experience: manual city picker, zero permissions.
-// - 'My location' button is the only entry to this request.
-// - Priming says: approximate area only, for local forecast.
-// - Denial returns to the picker with weather still shown.
-// - Permanent denial explains settings; never loops requests.
-// - Declarations: ACCESS_COARSE_LOCATION in the manifest,
-//   NSLocationWhenInUseUsageDescription in Info.plist.`,
+// قواعد منتج حول هذا التدفق:
+// - تجربة افتراضية: منتقي مدينة يدوي وصفر أذونات.
+// - زر «موقعي» مدخل هذا الطلب الوحيد.
+// - التهيئة تقول: منطقة تقريبية فقط لتوقع محلي.
+// - الرفض يعود للمنتقي والطقس ما زال معروضًا.
+// - الرفض الدائم يشرح الإعدادات؛ ولا يكرر الطلبات أبدًا.
+// - إعلانات: ACCESS_COARSE_LOCATION في البيان،
+//   وNSLocationWhenInUseUsageDescription في Info.plist.`,
           explanation: {
             ar: "قيمة كاملة بلا إذن، وطلب سياقي بأقل دقة كافية وشرح مسبق، ورفض يعود لبديل يعمل لا لشاشة ميتة؛ هكذا ترتفع نسبة المنح لأن الطلب صار مفهومًا ومختارًا.",
             en: "Full value without permission, a contextual request at the least sufficient accuracy with prior explanation, and denial returning to a working alternative, not a dead screen; grant rates rise because the request is understood and chosen.",
@@ -1564,11 +1564,11 @@ Future<LocationAccess> ensureLocationForWeather({
     ],
     playgroundMode: "readonly",
     code: `// flutter-platform-channels-permissions-demo.dart
-// Pure Dart simulation: a message-codec mock plus a permission
-// state machine, mirroring channel contracts without Flutter.
+// محاكاة Dart نقية: محاكاة ترميز رسائل وآلة حالة إذن،
+// تحاكي عقود القنوات دون Flutter.
 // Run: dart run flutter-platform-channels-permissions-demo.dart
 
-// --- Codec mock: only standard types may cross the channel. ---
+// --- محاكاة ترميز: الأنواع القياسية فقط تعبر القناة. ---
 bool isStandardType(Object? value) {
   if (value == null || value is bool || value is num ||
       value is String) {
@@ -1603,7 +1603,7 @@ ChannelReply invokeNative(String method, Object? arguments) {
   }
 }
 
-// --- Permission state machine: denial keeps a fallback. ---
+// --- آلة حالة الإذن: الرفض يبقي بديلًا. ---
 enum PermissionState { unknown, granted, denied, permanent }
 
 String nextStep(PermissionState state, {required bool primed}) {
@@ -1802,34 +1802,34 @@ void main() {
         },
         code: {
           language: "dart",
-          snippet: `// Performance measurement protocol (run every release):
+          snippet: `// بروتوكول قياس أداء (شغّله كل إصدار):
 //
-// 1. Build profile mode on a REAL mid-spec device:
+// 1. ابنِ وضع profile على جهاز متوسط حقيقي:
 //      flutter run --profile -d <device-id>
-//    Never judge performance in debug mode: unoptimized
-//    code, assertions, and tracing make it unrepresentative.
-//    Emulators share your computer and lie about speed.
+//    لا تحكم على الأداء بوضع debug أبدًا: شيفرة غير محسنة
+//    وتأكيدات وتتبع تجعله غير ممثل.
+//    المحاكيات تتشارك حاسوبك وتكذب عن السرعة.
 //
-// 2. Open DevTools > Performance. Record ONE defined
-//    scenario (e.g. scroll the book list top to bottom
-//    at steady speed for 10 seconds). Note:
-//      - total frames and frames over the budget line
-//      - UI thread vs raster thread overruns
-//      - worst frame time and average frame time
+// 2. افتح DevTools > Performance وسجّل سيناريو واحدًا محددًا
+//    (مرّر قائمة الكتب من الأعلى للأسفل مثلًا
+//    بسرعة ثابتة 10 ثوانٍ). لاحظ:
+//      - الإطارات الكلية وفوق خط الميزانية
+//      - تجاوزات خيط الواجهة مقابل خيط التصيير
+//      - أسوأ زمن إطار ومتوسطه
 //
-// 3. Change ONE thing. Re-run the SAME scenario on the
-//    SAME device. Compare numbers, not feelings.
+// 3. غيّر شيئًا واحدًا وأعد السيناريو نفسه على
+//    الجهاز نفسه. قارن أرقامًا لا مشاعر.
 //
-// 4. Record baseline and result in the pull request:
+// 4. سجّل خط الأساس والنتيجة في طلب الدمج:
 //      "List scroll: 214 frames, 31 over budget -> 4 over,
 //       worst 48ms -> 19ms, Pixel-class mid device, profile."
 //
-// Frame budgets to keep in mind:
+// ميزانيات إطار تذكّرها:
 //   60Hz  -> 16.7ms per frame
 //   90Hz  -> 11.1ms per frame
 //   120Hz ->  8.3ms per frame
-// The OS and final compositing take part of the budget,
-// so keep app work comfortably below the line.
+// نظام التشغيل والتركيب النهائي يأخذان جزء الميزانية،
+// فأبقِ عمل التطبيق أسفل الخط براحة.
 
 const frameBudgetsMs = <int, double>{
   60: 16.7,
@@ -1845,10 +1845,10 @@ bool isJank(double frameMs, int refreshHz) {
             ar: "بروتوكول قياس قابل لإعادة التنفيذ: وضع ملف شخصي وجهاز حقيقي وسيناريو محدد وخط أساس مسجل، وتغيير واحد في كل مرة ومقارنة أرقام لا انطباعات.",
             en: "A re-runnable measurement protocol: profile mode, real device, defined scenario, recorded baseline, one change at a time, and comparing numbers rather than impressions.",
           },
-          expectedOutput: `// A pull request performance note with real numbers:
+          expectedOutput: `// ملاحظة أداء طلب دمج بأرقام حقيقية:
 // "List scroll, profile, mid device: 214 frames,
 //  31 over budget -> 4 over; worst 48ms -> 19ms."
-// Debug-mode impressions are never reported as results.`,
+// انطباعات وضع debug لا تُبلَّغ نتائج أبدًا.`,
         },
         callout: {
           kind: "warning",
@@ -1881,12 +1881,12 @@ bool isJank(double frameMs, int refreshHz) {
           language: "dart",
           snippet: `import 'package:flutter/material.dart';
 
-// Narrow rebuild: only the counter text rebuilds on change,
-// not the whole screen around it.
+// بناء ضيق: نص العدّاد فقط يُبنى عند التغير،
+// لا الشاشة كلها حوله.
 class ReadingScreen extends StatelessWidget {
   const ReadingScreen({super.key, required this.progress});
 
-  final ValueNotifier<int> progress; // pages read
+  final ValueNotifier<int> progress; // صفحات مقروءة
 
   @override
   Widget build(BuildContext context) {
@@ -1894,8 +1894,8 @@ class ReadingScreen extends StatelessWidget {
       appBar: AppBar(title: const Text('Reading')),
       body: Column(
         children: [
-          // Static parts are const: identity comparison lets
-          // the framework skip them on every rebuild.
+          // الأجزاء الثابتة const: مقارنة الهوية تدع
+          // الإطار يتخطاها عند كل بناء.
           const _BookHeader(),
           const Divider(),
           ValueListenableBuilder<int>(
@@ -1905,8 +1905,8 @@ class ReadingScreen extends StatelessWidget {
             },
           ),
           const SizedBox(height: 16),
-          // Frequently repainting element isolated in its
-          // own layer; the rest of the screen stays cached.
+          // عنصر كثير إعادة الرسم معزول في
+          // طبقته؛ وبقية الشاشة تبقى مخزنة.
           const RepaintBoundary(child: _ProgressRing()),
         ],
       ),
@@ -1939,19 +1939,19 @@ class _ProgressRing extends StatelessWidget {
   }
 }
 
-// Anti-patterns this replaces:
-// - setState at the screen root for one changing number
-// - non-const static subtrees rebuilt every frame
-// - sorting/formatting the full list inside build()
-// - an animated element repainting the whole screen layer`,
+// أنماط مضادة يستبدلها هذا:
+// - setState عند جذر الشاشة لرقم متغير واحد
+// - أشجار ثابتة غير const تُبنى كل إطار
+// - ترتيب/تنسيق القائمة كاملة داخل build()
+// - عنصر متحرك يعيد رسم طبقة الشاشة كلها`,
           explanation: {
             ar: "حالة ضيقة حول النص المتغير فقط، وأجزاء ثابتة `const` يتخطاها الإطار، وعنصر متكرر الرسم معزول بحد رسم؛ كل إصلاح يستهدف مرحلة مقاسة لا تخمينًا.",
             en: "Narrow state around only the changing text, const static parts the framework skips, and a frequently repainting element isolated by a boundary; each fix targets a measured phase, not a guess.",
           },
-          expectedOutput: `// Changing progress rebuilds one Text widget only.
-// Static header and divider are skipped by const identity.
-// The progress ring repaints its own layer alone.
-// Frame chart in profile mode stays under budget.`,
+          expectedOutput: `// تغير التقدم يعيد بناء عنصر Text واحد فقط.
+// الترويسة والفاصل الثابتان يُتخطيان بهوية const.
+// حلقة التقدم تعيد رسم طبقتها وحدها.
+// رسم الإطارات بوضع profile يبقى أسفل الميزانية.`,
         },
         table: {
           title: {
@@ -2080,8 +2080,8 @@ class Book {
   final String coverUrl;
 }
 
-// Lazy list: only visible items (plus cache margin) build,
-// however long the catalog grows.
+// قائمة كسولة: العناصر المرئية (وهامش التخزين) تُبنى فقط،
+// مهما نما الكتالوج.
 class BookList extends StatelessWidget {
   const BookList({super.key, required this.books});
 
@@ -2091,22 +2091,22 @@ class BookList extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListView.builder(
       itemCount: books.length,
-      // Fixed extent: scroll math stays cheap and stable.
+      // امتداد ثابت: حساب التمرير يبقى رخيصًا ومستقرًا.
       itemExtent: 88,
       itemBuilder: (context, index) {
         final book = books[index];
         return ListTile(
-          // Stable identity key, never the list index.
+          // مفتاح هوية ثابت لا فهرس القائمة أبدًا.
           key: ValueKey(book.id),
           leading: Image.network(
             book.coverUrl,
             width: 48,
             height: 64,
             fit: BoxFit.cover,
-            // Decode near display size, not original size:
-            // a 4000px cover in a 48px slot wastes memory
-            // and decode time on every fast scroll.
-            cacheWidth: 144, // 48 logical * 3x pixel ratio
+            // فك قرب حجم العرض لا الحجم الأصلي:
+            // غلاف 4000px في خانة 48px يهدر ذاكرة
+            // وزمن فك عند كل تمرير سريع.
+            cacheWidth: 144, // 48 منطقية × نسبة بكسل 3x
             cacheHeight: 192,
             errorBuilder: (context, error, stack) =>
                 const Icon(Icons.menu_book),
@@ -2122,20 +2122,20 @@ class BookList extends StatelessWidget {
   }
 }
 
-// App-size and startup checklist (measure before/after):
-// - flutter build appbundle --analyze-size (inspect parts)
-// - delete unused assets, fonts, and packages
-// - compress asset images to display sizes and formats
-// - defer analytics/sync/indexing until after first frame
-// - record size and cold-start time in the release notes`,
+// قائمة حجم تطبيق وبدء (قِس قبل/بعد):
+// - flutter build appbundle --analyze-size (افحص الأجزاء)
+// - احذف أصولًا وخطوطًا وحزمًا غير مستخدمة
+// - اضغط صور الأصول لأحجام وصيغ العرض
+// - أجّل التحليلات/المزامنة/الفهرسة لبعد أول إطار
+// - سجّل الحجم وزمن البدء البارد في ملاحظات الإصدار`,
           explanation: {
             ar: "قائمة كسولة بارتفاع ثابت ومفاتيح هوية وصور تفك بمقاس عرضها، وقائمة فحص حجم وبدء تقاس أرقامها قبل وبعد لا بالتخمين.",
             en: "A lazy list with fixed extent, identity keys, and images decoded at display size, plus a size and startup checklist whose numbers are measured before and after, not guessed.",
           },
-          expectedOutput: `// Fast fling through 1,000 books builds only visible
-// items; covers decode at 144x192 instead of full size.
-// Release notes record bundle size and cold-start time
-// before and after each size change.`,
+          expectedOutput: `// قذف سريع عبر 1000 كتاب يبني المرئي فقط
+// والأغلفة تُفك 144x192 بدل الحجم الكامل.
+// ملاحظات الإصدار تسجل حجم الحزمة وزمن البدء البارد
+// قبل كل تغير حجم وبعده.`,
         },
         callout: {
           kind: "note",
@@ -2181,7 +2181,7 @@ class BookList extends StatelessWidget {
         },
         body: {
           ar: "صورة شبكة 4000 بكسل في صورة مصغرة 48 بكسل تفك كاملة فتأكل ذاكرة وزمن فك مع كل تمرير سريع. حدد `cacheWidth` و`cacheHeight` بمقاس العرض مضروبًا في نسبة بكسل الجهاز، أو اطلب مقاسات خادم مناسبة من المصدر.",
-          en: "A 4000-pixel network image in a 48-pixel thumbnail decodes fully, eating memory and decode time on every fast scroll. Set cacheWidth and cacheHeight to display size times device pixel ratio, or request appropriate server sizes at the source.",
+          en: "A 4000-pixel network image in a 48-pixel thumbnail decodes fully, eating memory وزمن فك عند كل تمرير سريع. Set cacheWidth and cacheHeight to display size times device pixel ratio, or request appropriate server sizes at the source.",
         },
       },
     ],
@@ -2215,13 +2215,13 @@ class BookList extends StatelessWidget {
         },
         solution: {
           language: "dart",
-          code: `// Diagnosis plan:
-// 1. flutter run --profile on a real mid-spec device.
-// 2. DevTools Performance: record a 10s fast scroll of the
-//    1,000-book list. Baseline example: 240 frames,
-//    96 over budget, worst 72ms (UI + raster both over).
-// 3. Fix in impact order, re-measuring the same scenario
-//    after each single change.
+          code: `// خطة تشخيص:
+// 1. flutter run --profile على جهاز متوسط حقيقي.
+// 2. DevTools Performance: سجّل تمريرًا سريعًا 10 ثوانٍ لقائمة
+//    1000 كتاب. مثال خط أساس: 240 إطارًا،
+//    96 فوق الميزانية وأسوأ 72ms (واجهة وتصيير فوق).
+// 3. أصلح بترتيب الأثر وأعد قياس السيناريو نفسه
+//    بعد كل تغير مفرد.
 
 import 'package:flutter/material.dart';
 
@@ -2232,7 +2232,7 @@ class Book {
   final String coverUrl;
 }
 
-// Sorting happens once at the data source, never in build.
+// الترتيب يحدث مرة عند مصدر البيانات لا في build أبدًا.
 List<Book> sortedBooks(List<Book> raw) {
   final copy = [...raw];
   copy.sort((a, b) => a.title.compareTo(b.title));
@@ -2242,7 +2242,7 @@ List<Book> sortedBooks(List<Book> raw) {
 class BookList extends StatelessWidget {
   const BookList({super.key, required this.books});
 
-  final List<Book> books; // already sorted upstream
+  final List<Book> books; // مرتب أصلًا في الأعلى
 
   @override
   Widget build(BuildContext context) {
@@ -2268,10 +2268,10 @@ class BookList extends StatelessWidget {
     );
   }
 }
-// Removed: Column building 1,000 items, per-item large
-// shadows, original-size image decoding, sort in build.
-// Example result, same scenario/device: 240 frames,
-// 6 over budget, worst 21ms. Numbers recorded in the PR.`,
+// أُزيل: Column يبني 1000 عنصر وظلال كبيرة لكل عنصر
+// وفك صور بالحجم الأصلي وترتيب في build.
+// نتيجة مثال بالسيناريو/الجهاز نفسه: 240 إطارًا،
+// 6 فوق الميزانية وأسوأ 21ms. الأرقام مسجلة في طلب الدمج.`,
           explanation: {
             ar: "تشخيص مقاس أولًا ثم إصلاحات مرتبة بما يتكرر كل إطار: بناء كسول وفرز خارج العرض وفك بمقاس العرض ومؤثرات خفيفة، مع توثيق رقمين قابلين للمقارنة.",
             en: "Measured diagnosis first, then fixes ordered by what repeats every frame: lazy building, sorting outside display, display-sized decoding, light effects, with two comparable numbers documented.",
@@ -2310,8 +2310,8 @@ class BookList extends StatelessWidget {
           code: `import 'dart:async';
 import 'package:flutter/material.dart';
 
-// The counter owns its changing state; the screen around it
-// is const and never rebuilds for a ticking number.
+// العدّاد يملك حالته المتغيرة؛ والشاشة حوله
+// const ولا تُبنى لرقم يعدّ أبدًا.
 class ReadingScreen extends StatelessWidget {
   const ReadingScreen({super.key, required this.chapters});
 
@@ -2372,7 +2372,7 @@ class _PageCounterState extends State<PageCounter> {
   }
 }
 
-// Widget test sketch:
+// رسم اختبار عنصر:
 // await tester.pumpWidget(MaterialApp(
 //   home: ReadingScreen(chapters: ['One', 'Two'])));
 // expect(find.text('Pages read: 0'), findsOneWidget);
@@ -2439,8 +2439,8 @@ class _PageCounterState extends State<PageCounter> {
     ],
     playgroundMode: "readonly",
     code: `// flutter-performance-profiling-demo.dart
-// Pure Dart simulation: frame-time budget analysis, the same
-// arithmetic DevTools frame charts visualize.
+// محاكاة Dart نقية: تحليل ميزانية زمن الإطار، الحساب
+// نفسه الذي تصوّره رسوم إطارات DevTools.
 // Run: dart run flutter-performance-profiling-demo.dart
 
 class FrameSample {
@@ -2472,12 +2472,12 @@ void analyze(String label, List<FrameSample> frames, int hz) {
 }
 
 void main() {
-  // Before: root setState + original-size images + shadows.
+  // قبل: setState جذري وصور حجم أصلي وظلال.
   final before = <FrameSample>[
     for (var i = 0; i < 60; i++)
       FrameSample(6 + (i % 7) * 2.4, 5 + (i % 5) * 2.1),
   ];
-  // After: narrow rebuilds, lazy list, display-size images.
+  // بعد: بناء ضيق وقائمة كسولة وصور حجم عرض.
   final after = <FrameSample>[
     for (var i = 0; i < 60; i++)
       FrameSample(2.5 + (i % 4) * 0.9, 3 + (i % 3) * 1.1),
@@ -2650,7 +2650,7 @@ void main() {
         },
         code: {
           language: "dart",
-          snippet: `// app_config.dart - one explicit config object per build.
+          snippet: `// app_config.dart - كائن إعداد صريح واحد لكل بناء.
 enum AppEnvironment { dev, staging, prod }
 
 class AppConfig {
@@ -2661,7 +2661,7 @@ class AppConfig {
   });
 
   final AppEnvironment environment;
-  final String apiBaseUrl; // public configuration, not a secret
+  final String apiBaseUrl; // إعداد عام لا سر
   final bool enableExperimentalReader;
 
   bool get isProduction => environment == AppEnvironment.prod;
@@ -2690,11 +2690,11 @@ class AppConfig {
 //   void main() => bootstrap(AppConfig.staging);
 //   void main() => bootstrap(AppConfig.prod);
 //
-// bootstrap() is shared: initialize services with the
-// config, show an environment banner outside production,
-// then runApp. Initialization logic exists exactly once.
+// bootstrap() مشترك: هيّئ الخدمات بـ
+// الإعداد واعرض شريط بيئة خارج الإنتاج،
+// ثم runApp. منطق التهيئة موجود مرة بالضبط.
 //
-// Run examples:
+// أمثلة تشغيل:
 //   flutter run -t lib/main_dev.dart --flavor dev
 //   flutter run -t lib/main_prod.dart --flavor prod
 //   flutter build appbundle -t lib/main_prod.dart
@@ -2703,10 +2703,10 @@ class AppConfig {
             ar: "كائن إعداد واحد لكل بيئة تبنيه نقطة دخولها وتستهلكه دالة إقلاع مشتركة، فلا منطق مكرر ولا متغيرات عالمية، واسم البيئة ظاهر خارج الإنتاج.",
             en: "One configuration object per environment built by its entry point and consumed by a shared bootstrap, so no duplicated logic or globals, with the environment name visible outside production.",
           },
-          expectedOutput: `// Dev build shows a DEV banner and talks to dev-api.
-// Staging mirrors production structure with fake data.
-// Prod build has no banner and points at api.example.com.
-// All three can coexist on one device with flavors.`,
+          expectedOutput: `// بناء التطوير يعرض شريط DEV ويكلم dev-api.
+// التجهيز يحاكي بنية الإنتاج ببيانات وهمية.
+// بناء الإنتاج بلا شريط ويشير إلى api.example.com.
+// الثلاثة تتعايش على جهاز واحد بالنكهات.`,
         },
         callout: {
           kind: "warning",
@@ -2738,11 +2738,11 @@ class AppConfig {
         code: {
           language: "dart",
           snippet: `// build_config.dart
-// Public build-time configuration ONLY. Every value here
-// ships inside the distributed bundle and can be extracted
-// by anyone; none of it may be a real secret.
+// إعداد وقت بناء عام فقط. كل قيمة هنا
+// تُشحن داخل الحزمة الموزعة ويمكن استخراجها
+// من أي شخص؛ ولا شيء منها سر حقيقي.
 //
-// Keys (documented contract with the build pipeline):
+// المفاتيح (عقد موثق مع خط البناء):
 //   API_BASE_URL   e.g. https://api.example.com
 //   ENVIRONMENT    dev | staging | prod
 //   NEW_READER     true | false (default feature flag)
@@ -2765,7 +2765,7 @@ class BuildConfig {
   static bool get isProduction => environment == 'prod';
 }
 
-// Build examples:
+// أمثلة بناء:
 //   flutter build appbundle --release \\
 //     --dart-define=ENVIRONMENT=prod \\
 //     --dart-define=API_BASE_URL=https://api.example.com
@@ -2773,19 +2773,19 @@ class BuildConfig {
 //   flutter build appbundle --release \\
 //     --dart-define-from-file=config/prod.json
 //
-// NEVER pass through --dart-define:
-//   server API keys, database passwords, signing secrets,
-//   unrestricted paid-service keys. Those live on your
-//   server; the app reaches them only via your own
-//   authenticated, authorized API.`,
+// لا تمرر عبر --dart-define أبدًا:
+//   مفاتيح API خادم وكلمات مرور قاعدة وأسرار توقيع،
+//   ومفاتيح خدمة مدفوعة غير مقيدة. تلك تعيش على
+//   خادمك؛ والتطبيق يصلها عبر واجهتك
+//   المصادقة والمفوضة فقط.`,
           explanation: {
             ar: "مفاتيح إعداد عام موثقة بقيم افتراضية آمنة تقرأ بثوابت بيئة، وتحذير صريح أن المحقون جزء من الحزمة القابلة للفك فلا أسرار فيه أبدًا.",
             en: "Documented public configuration keys with safe defaults read as environment constants, with an explicit warning that injected values are part of the unpackable bundle, so no secrets ever belong there.",
           },
           expectedOutput: `// Prod build talks to https://api.example.com with
-// ENVIRONMENT=prod; a build missing defines falls back
-// to dev defaults instead of crashing or hitting prod.
-// No server secret exists anywhere in the bundle.`,
+// ENVIRONMENT=prod؛ وبناء يفتقد التعريفات يرجع
+// لافتراضيات التطوير بدل الانهيار أو ضرب الإنتاج.
+// لا سر خادم في أي مكان بالحزمة.`,
         },
         table: {
           title: {
@@ -2901,8 +2901,8 @@ class BuildConfig {
         code: {
           language: "dart",
           snippet: `// feature_flags.dart
-// Server-driven flags with safe offline defaults.
-// Every flag: owner + expiry + cleanup task at creation.
+// أعلام تقودها الخادم بافتراضيات آمنة دون اتصال.
+// كل علم: مالك وانتهاء ومهمة تنظيف عند الإنشاء.
 class FeatureFlags {
   const FeatureFlags({
     required this.newReader,
@@ -2912,9 +2912,9 @@ class FeatureFlags {
   final bool newReader;
   final bool offlineDownloads;
 
-  // Safe defaults when fetch fails or first launch offline:
-  // experimental OFF, stable ON. Never default a risky
-  // feature to enabled.
+  // افتراضيات آمنة عند فشل الجلب أو أول إطلاق دون اتصال:
+  // التجريبي مطفأ والمستقر مفعّل. لا تجعل ميزة خطرة
+  // مفعّلة افتراضيًا أبدًا.
   static const safeDefaults = FeatureFlags(
     newReader: false,
     offlineDownloads: true,
@@ -2929,27 +2929,27 @@ class FeatureFlags {
   }
 }
 
-// Flag registry (keep beside the code, review quarterly):
+// سجل أعلام (أبقه بجوار الشيفرة وراجعه ربعيًا):
 //   new_reader        owner: reader-team  expires: 2027-03
-//     rollout: 5% -> 25% -> 100%, shutoff if crash rate
-//     rises above baseline; delete flag + old reader after
-//     2 stable weeks at 100%.
+//     طرح: 5% -> 25% -> 100% وإطفاء إن ارتفع معدل الانهيار
+//     فوق خط الأساس؛ واحذف العلم والقارئ القديم بعد
+//     أسبوعين مستقرين عند 100%.
 //   offline_downloads owner: platform     expires: stable
-//     emergency shutoff if storage bugs appear in prod.
+//     إطفاء طارئ إن ظهرت أخطاء تخزين بالإنتاج.
 //
 // Rules:
-// - Bind rollout bucketing to stable user identity so a
-//   feature never flips for the same user between sessions.
-// - Test the emergency shutoff path before you need it.
-// - An ownerless expired flag is debt: schedule its removal.`,
+// - اربط تجميع الطرح بهوية مستخدم ثابتة حتى لا
+//   تنقلب ميزة للمستخدم نفسه بين الجلسات أبدًا.
+// - اختبر مسار الإطفاء الطارئ قبل حاجته.
+// - علم منتهٍ بلا مالك دين: جدول إزالته.`,
           explanation: {
             ar: "أعلام خادمية بقيم افتراضية آمنة عند فشل الجلب، وسجل مالك وانتهاء وإطلاق تدريجي وعتبة إطفاء وتنظيف مجدول، لا مفاتيح منسية تتراكم.",
             en: "Server-driven flags with safe defaults on fetch failure, and a registry of owner, expiry, gradual rollout, shutoff threshold, and scheduled cleanup—not forgotten accumulating switches.",
           },
-          expectedOutput: `// New reader reaches 5% of users; metrics watched.
-// Crash rise -> flag off server-side, feature disappears
-// without a store release. After stable 100%, flag and
-// old code path are deleted in the cleanup task.`,
+          expectedOutput: `// القارئ الجديد يصل 5% من المستخدمين؛ والمقاييس مراقبة.
+// ارتفاع انهيار -> العلم يطفأ خادميًا والميزة تختفي
+// دون إصدار متجر. وبعد 100% مستقرة يُحذف العلم
+// ومسار الشيفرة القديم في مهمة التنظيف.`,
         },
         callout: {
           kind: "tip",
@@ -3029,7 +3029,7 @@ class FeatureFlags {
         },
         solution: {
           language: "dart",
-          code: `// Environment matrix (documented in docs/environments.md):
+          code: `// مصفوفة بيئات (موثقة في docs/environments.md):
 //
 // | Env     | Flavor  | App ID suffix | Name        |
 // |---------|---------|---------------|-------------|
@@ -3043,24 +3043,24 @@ class FeatureFlags {
 // | staging | staging-api.example.com | fake, seeded|
 // | prod    | api.example.com         | REAL USERS  |
 //
-// Entry points: main_dev.dart, main_staging.dart,
-// main_prod.dart -> shared bootstrap(AppConfig.x).
-// Non-prod builds show an environment banner and use a
-// distinct icon badge; all three coexist on one device.
+// نقاط دخول: main_dev.dart وmain_staging.dart
+// وmain_prod.dart -> bootstrap(AppConfig.x) مشترك.
+// بناءات غير الإنتاج تعرض شريط بيئة وتستخدم
+// شارة أيقونة مميزة؛ والثلاثة تتعايش على جهاز واحد.
 //
-// Build commands:
+// أوامر بناء:
 //   flutter run --flavor dev -t lib/main_dev.dart
 //   flutter build appbundle --flavor staging \\
 //       -t lib/main_staging.dart --release
 //   flutter build appbundle --flavor prod \\
 //       -t lib/main_prod.dart --release
 //
-// Release checklist before store upload:
-// [ ] flavor=prod and entry point main_prod.dart
-// [ ] API base URL is api.example.com (printed in log)
-// [ ] app name/icon are the store versions, no banner
-// [ ] version/build number incremented, notes written
-// [ ] staging smoke test passed on the same commit`,
+// قائمة إصدار قبل رفع المتجر:
+// [ ] النكهة prod ونقطة الدخول main_prod.dart
+// [ ] رابط API الأساسي api.example.com (مطبوع بالسجل)
+// [ ] اسم/أيقونة التطبيق نسختا المتجر بلا شريط
+// [ ] الإصدار/رقم البناء زِيد والملاحظات مكتوبة
+// [ ] اختبار دخان التجهيز نجح على الالتزام نفسه`,
           explanation: {
             ar: "مصفوفة موثقة بهويات متعايشة وعلامات بصرية وبيانات منفصلة وفحص إصدار صريح تمنع خطأ البيئة بتصميم النظام لا بانتباه الإنسان وحده.",
             en: "A documented matrix with coexisting identities, visual markers, separated data, and an explicit release check prevents environment errors by system design, not human attention alone.",
@@ -3096,32 +3096,32 @@ class FeatureFlags {
         },
         solution: {
           language: "dart",
-          code: `// Migration design:
+          code: `// تصميم هجرة:
 //
-// 1. ROTATE FIRST: the embedded key is published. Revoke
-//    it at the translation service and issue a new key
-//    that exists ONLY in server secret management.
-//    Old app versions calling with the old key will fail;
-//    that is preferable to funding strangers' usage.
+// 1. دوّر أولًا: المفتاح المضمن منشور. ألغِه
+//    عند خدمة الترجمة وأصدر مفتاحًا جديدًا
+//    يوجد في إدارة أسرار الخادم فقط.
+//    إصدارات التطبيق القديمة بالمفتاح القديم ستفشل؛
+//    وهذا أفضل من تمويل استخدام غرباء.
 //
-// 2. Server intermediary (your API):
+// 2. وسيط خادم (واجهتك):
 //    POST /api/v1/translate  {text, target_language}
-//    - Authenticate the user (your normal auth).
-//    - Authorize: plan/quota check per user.
-//    - Rate limit per user and globally; cap text length.
-//    - Call the paid service with the server-only key.
-//    - Return only the translation; log usage, not text
-//      content beyond what policy allows.
+//    - صادق المستخدم (مصادقتك العادية).
+//    - فوّض: فحص خطة/حصة لكل مستخدم.
+//    - حدّد المعدل لكل مستخدم وعالميًا؛ وقيّد طول النص.
+//    - استدعِ الخدمة المدفوعة بمفتاح الخادم فقط.
+//    - أعد الترجمة فقط؛ وسجّل الاستخدام لا محتوى النص
+//      فوق ما تسمح به السياسة.
 //
-// 3. App change: replace the direct service call and the
-//    embedded encrypted key with your API client call.
-//    No secret ships; user experience is unchanged.
+// 3. تغير التطبيق: استبدل استدعاء الخدمة المباشر
+//    والمفتاح المشفر المضمن باستدعاء عميل واجهتك.
+//    لا سر يُشحن؛ وتجربة المستخدم لا تتغير.
 //
-// 4. Verify: unpack the new release bundle and search
-//    strings for keys; add a CI secret-scanning check so
-//    a key can never be committed or shipped again.
+// 4. تحقق: فك حزمة الإصدار الجديد وابحث في
+//    السلاسل عن مفاتيح؛ وأضف فحص مسح أسرار CI حتى لا
+//    يُرفع مفتاح أو يُشحن مجددًا أبدًا.
 //
-// App-side sketch:
+// رسم جهة التطبيق:
 class TranslationClient {
   TranslationClient(this._api);
 
@@ -3196,8 +3196,8 @@ class TranslationClient {
     ],
     playgroundMode: "readonly",
     code: `// flutter-flavors-environments-demo.dart
-// Pure Dart simulation: environment config resolution and
-// a secret-placement audit.
+// محاكاة Dart نقية: حل إعداد بيئة وتدقيق
+// موضع أسرار.
 // Run: dart run flutter-flavors-environments-demo.dart
 
 class EnvConfig {
@@ -3218,7 +3218,7 @@ EnvConfig resolveEnvironment(String raw) {
           'staging', 'https://staging-api.example.com', true);
     case 'dev':
     case '':
-      // Safe default: unknown input never resolves to prod.
+      // افتراضي آمن: مدخل مجهول لا يحل للإنتاج أبدًا.
       return const EnvConfig(
           'dev', 'https://dev-api.example.com', true);
     default:
@@ -3226,7 +3226,7 @@ EnvConfig resolveEnvironment(String raw) {
   }
 }
 
-// Audit: what may ship inside the distributed bundle?
+// تدقيق: ما يجوز شحنه داخل الحزمة الموزعة؟
 String placement(String valueKind) {
   const publicKinds = {
     'api_base_url',

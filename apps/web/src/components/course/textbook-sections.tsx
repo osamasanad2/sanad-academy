@@ -10,6 +10,7 @@ import type {
 import { RichText } from "@/components/course/rich-text";
 import { CopyCodeButton } from "@/components/course/copy-code-button";
 import { BilingualTitle } from "@/components/course/bilingual-title";
+import { glossaryArabicFor } from "@/data/glossary-ar";
 
 type TextbookContentProps = {
   locale: string;
@@ -490,11 +491,20 @@ export async function TextbookPracticeAndSummary({
                 className="rounded-md border border-border bg-background p-4"
                 key={entry.term}
               >
-                <dt
-                  className="font-mono text-sm font-black text-primary"
-                  dir="ltr"
-                >
-                  {entry.term}
+                <dt className="text-sm font-black text-primary">
+                  {ar && (entry.termAr ?? glossaryArabicFor(entry.term)) ? (
+                    <>
+                      {entry.termAr ?? glossaryArabicFor(entry.term)}
+                      <span className="font-mono" dir="ltr">
+                        {" — "}
+                        {entry.term}
+                      </span>
+                    </>
+                  ) : (
+                    <span className="font-mono" dir="ltr">
+                      {entry.term}
+                    </span>
+                  )}
                 </dt>
                 <dd className="mt-1.5 text-sm leading-7 text-foreground-subtle">
                   <RichText
