@@ -246,9 +246,9 @@ import { oopUnit3Lessons } from "@/data/courses/object-oriented-programming/unit
 import { patternsUnit1Lessons } from "@/data/courses/design-patterns/unit-1-foundations-creational";
 import { patternsUnit2Lessons } from "@/data/courses/design-patterns/unit-2-structural";
 import { patternsUnit3Lessons } from "@/data/courses/design-patterns/unit-3-behavioral-capstone";
-import { archUnit1Lessons } from "@/data/courses/software-architecture/unit-1-foundations-structure";
-import { archUnit2Lessons } from "@/data/courses/software-architecture/unit-2-distributed-systems";
-import { archUnit3Lessons } from "@/data/courses/software-architecture/unit-3-operations-evolution-capstone";
+import { archUnit1Lessons as swArchUnit1Lessons } from "@/data/courses/software-architecture/unit-1-foundations-structure";
+import { archUnit2Lessons as swArchUnit2Lessons } from "@/data/courses/software-architecture/unit-2-distributed-systems";
+import { archUnit3Lessons as swArchUnit3Lessons } from "@/data/courses/software-architecture/unit-3-operations-evolution-capstone";
 import { systemDesignUnit1Lessons } from "@/data/courses/system-design/unit-1-foundations-scaling";
 import { systemDesignUnit2Lessons } from "@/data/courses/system-design/unit-2-distributed-core";
 import { systemDesignUnit3Lessons } from "@/data/courses/system-design/unit-3-design-practice-capstone";
@@ -3478,7 +3478,7 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
         "سمات جودة مرقمة وسيناريوهات ومتطلبات معمارية مهمة وقيود ومقايضات مرجحة وقانون كونواي، ثم بنية داخلية: طبقية وأحادي معياري وسداسية ونظيفة وMVC وعميل وخادم وDDD بسياقات محددة وتجميعات. بوابة وحدة 60%.",
       descriptionEn:
         "Numbered quality attributes and scenarios, architecturally significant requirements, constraints, weighted trade-offs, and Conway's law, then internal structure: layered, modular monolith, hexagonal and clean, MVC and client-server, and DDD bounded contexts and aggregates. 60% unit gate.",
-      lessonSlugs: archUnit1Lessons.map((l) => l.slug),
+      lessonSlugs: swArchUnit1Lessons.map((l) => l.slug),
     },
     {
       id: "module-2",
@@ -3491,7 +3491,7 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
         "خدمات مصغرة بحدود قدرة عمل واتساق لاحق وعدم تكرار، معمارية أحداث ورسائل وطوابير ونشر واشتراك، تصميم API بعقود قابلة تطور، معمارية بيانات وCQRS ومصدر أحداث، تخزين مؤقت بمئويات زمن، وتوسع وموازنة حمل بلا حالة. بوابة وحدة 60%.",
       descriptionEn:
         "Microservices with business-capability boundaries, eventual consistency, and idempotency; event architecture, messaging, queues, and pub/sub; API design with evolvable contracts; data architecture with CQRS and event sourcing; caching with latency percentiles; and stateless scalability and load balancing. 60% unit gate.",
-      lessonSlugs: archUnit2Lessons.map((l) => l.slug),
+      lessonSlugs: swArchUnit2Lessons.map((l) => l.slug),
     },
     {
       id: "module-3",
@@ -3504,7 +3504,7 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
         "موثوقية بمهلات وإعادة وقاطع دائرة وتدهور رشيق، أمن بحدود ثقة وأقل امتياز ودفاع بطبقات، مراقبة بسجلات وقياسات وتتبع، نشر وسحابة وCI/CD وإطلاق تدريجي، وثائق ADR وC4 ومراجعة سيناريوهات وخنق تدريجي، ومشروع ختامي منصة تجارة موثقة القرارات بروبرك 100 نقطة. بوابة وحدة 60% وشهادة.",
       descriptionEn:
         "Reliability with timeouts, retries, circuit breakers, and graceful degradation; security with trust boundaries, least privilege, and defense in depth; observability with logs, metrics, and traces; deployment, cloud, CI/CD, and gradual release; ADR and C4 documentation, scenario review, and gradual strangling; plus a decision-documented commerce platform capstone with a 100-point rubric. 60% unit gate and certificate.",
-      lessonSlugs: archUnit3Lessons.map((l) => l.slug),
+      lessonSlugs: swArchUnit3Lessons.map((l) => l.slug),
     },
   ],
   "system-design": [

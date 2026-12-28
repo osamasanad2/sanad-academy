@@ -240,9 +240,9 @@ import { oopUnit3Lessons } from "@/data/courses/object-oriented-programming/unit
 import { patternsUnit1Lessons } from "@/data/courses/design-patterns/unit-1-foundations-creational";
 import { patternsUnit2Lessons } from "@/data/courses/design-patterns/unit-2-structural";
 import { patternsUnit3Lessons } from "@/data/courses/design-patterns/unit-3-behavioral-capstone";
-import { archUnit1Lessons } from "@/data/courses/software-architecture/unit-1-foundations-structure";
-import { archUnit2Lessons } from "@/data/courses/software-architecture/unit-2-distributed-systems";
-import { archUnit3Lessons } from "@/data/courses/software-architecture/unit-3-operations-evolution-capstone";
+import { archUnit1Lessons as swArchUnit1Lessons } from "@/data/courses/software-architecture/unit-1-foundations-structure";
+import { archUnit2Lessons as swArchUnit2Lessons } from "@/data/courses/software-architecture/unit-2-distributed-systems";
+import { archUnit3Lessons as swArchUnit3Lessons } from "@/data/courses/software-architecture/unit-3-operations-evolution-capstone";
 import { systemDesignUnit1Lessons } from "@/data/courses/system-design/unit-1-foundations-scaling";
 import { systemDesignUnit2Lessons } from "@/data/courses/system-design/unit-2-distributed-core";
 import { systemDesignUnit3Lessons } from "@/data/courses/system-design/unit-3-design-practice-capstone";
@@ -3226,7 +3226,7 @@ export const courseCatalog: Course[] = [
       "Reliability, security, observability, deployment, cloud, CI/CD",
       "ADR, C4, review, strangling, commerce capstone rubric 100, certificate",
     ],
-    lessons: [...archUnit1Lessons, ...archUnit2Lessons, ...archUnit3Lessons],
+    lessons: [...swArchUnit1Lessons, ...swArchUnit2Lessons, ...swArchUnit3Lessons],
   },
   {
     slug: "system-design",
