@@ -1,4 +1,5 @@
 import type { LocalizedText } from "@/data/course-types";
+import { legacyLessonInteractives } from "@/data/lesson-interactives-legacy";
 
 /**
  * Interactive lesson visuals registry.
@@ -572,5 +573,6 @@ export function getLessonInteractive(
   courseSlug: string,
   lessonSlug: string,
 ): LessonInteractive | undefined {
-  return lessonInteractives[`${courseSlug}/${lessonSlug}`];
+  const key = `${courseSlug}/${lessonSlug}`;
+  return lessonInteractives[key] ?? legacyLessonInteractives[key];
 }
