@@ -20,7 +20,7 @@ export const networkingUnit2Part1Lessons: CourseLesson[] = [
     prerequisitesEn: [
       "Unit one: IP addressing, local delivery, and OSI layers up to transport.",
       "Client/server idea: one application listens, another connects.",
-      "A terminal to inspect listening ports on your device.",
+      "A terminal to inspect منافذ مستمعة on your device.",
     ],
     objectivesAr: [
       "شرح المنفذ والمقبس والفرق بين منافذ معروفة ومسجلة ومؤقتة Ephemeral.",
@@ -34,7 +34,7 @@ export const networkingUnit2Part1Lessons: CourseLesson[] = [
       "Trace TCP's three-way handshake, SYN/SYN-ACK/ACK flags, and connection close.",
       "Explain how sequence numbers and ACKs guarantee order, loss detection, and retransmission.",
       "Choose TCP or UDP for a given application with justification: web, calls, games, DNS, streaming.",
-      "Read your device's listening ports and established connections with ss, tied to processes.",
+      "Read your device's منافذ مستمعة and established connections with ss, tied to processes.",
     ],
     explanationAr: [
       "المنفذ رقم 16 بت من 0 إلى 65535 يحدد التطبيق داخل الجهاز. المنافذ المعروفة 0–1023 محجوزة لخدمات قياسية: HTTP على 80 وHTTPS على 443 وDNS على 53 وSSH على 22. المسجلة 1024–49151 لتطبيقات الشركات، والمؤقتة Ephemeral من نحو 32768 أو 49152 فأعلى يختارها نظام التشغيل عشوائيًا لطرف العميل في كل اتصال صادر. المقبس (Socket) ثلاثي: عنوان IP ومنفذ وبروتوكول، والاتصال الكامل زوج مقبسَين: مقبس العميل ومقبس الخادم، ولهذا يستطيع خادم واحد بمنفذ 443 خدمة آلاف العملاء معًا لأن مقبس كل عميل مختلف.",
@@ -67,7 +67,7 @@ export const networkingUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "ss -tuln            # listening TCP/UDP ports, numeric\nss -tn state established   # live TCP connections\n# Windows: netstat -ano | findstr LISTENING",
+            "ss -tuln            # منافذ TCP/UDP مستمعة، رقمية\nss -tn state established   # اتصالات TCP حية\n# Windows: netstat -ano | findstr LISTENING",
           explanation: {
             ar: "قائمتا الاستماع والاتصالات الحية: سطح جهازك الشبكي كاملًا.",
             en: "Listening and live-connection lists: your device's full network surface.",
@@ -170,7 +170,7 @@ export const networkingUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Time a TCP connection attempt to a live and a closed port\ntime curl -s -o /dev/null https://example.com\ntime curl -s --connect-timeout 3 http://127.0.0.1:9 || echo 'refused/closed'\n# Port 9 (discard) is almost always closed: instant RST",
+            "# وقّت محاولة اتصال TCP لمنفذ حي ومغلق\ntime curl -s -o /dev/null https://example.com\ntime curl -s --connect-timeout 3 http://127.0.0.1:9 || echo 'refused/closed'\n# Port 9 (discard) is almost always closed: instant RST",
           explanation: {
             ar: "اتصال ناجح مقابل رفض فوري: إحساس عملي بفرق الرد والصمت.",
             en: "Successful connect versus instant refusal: a practical feel for reply vs silence.",
@@ -208,7 +208,7 @@ export const networkingUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import socket, threading\nsrv = socket.socket(); srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)\nsrv.bind(('127.0.0.1', 0))  # port 0 = OS picks a free port\nsrv.listen(1); port = srv.getsockname()[1]\ndef serve():\n    conn, addr = srv.accept()\n    print('server sees client socket:', addr)\n    conn.sendall(b'hello from server'); conn.close(); srv.close()\nthreading.Thread(target=serve).start()\ncli = socket.create_connection(('127.0.0.1', port))\nprint('client socket:', cli.getsockname(), '-> server port', port)\nprint('received:', cli.recv(100).decode()); cli.close()",
+            "import socket, threading\nsrv = socket.socket(); srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)\nsrv.bind(('127.0.0.1', 0))  # منفذ 0 = نظام تشغيل يختار منفذًا حرًا\nsrv.listen(1); port = srv.getsockname()[1]\ndef serve():\n    conn, addr = srv.accept()\n    print('server sees client socket:', addr)\n    conn.sendall(b'hello from server'); conn.close(); srv.close()\nthreading.Thread(target=serve).start()\ncli = socket.create_connection(('127.0.0.1', port))\nprint('client socket:', cli.getsockname(), '-> server port', port)\nprint('received:', cli.recv(100).decode()); cli.close()",
           explanation: {
             ar: "خادم وعميل حقيقيان على loopback يطبعان زوج المقبسَين.",
             en: "Real server and client on loopback printing the socket pair.",
@@ -272,7 +272,7 @@ export const networkingUnit2Part1Lessons: CourseLesson[] = [
         },
         prompt: {
           ar: "اعرض المنافذ المستمعة على جهازك، وحدد كل خدمة وعنوان استماعها (محلي أم كل الواجهات)، وعلّم أي منفذ لا تعرفه للتحقيق.",
-          en: "List listening ports on your device, identify each service and its listen address (local vs all interfaces), and flag any unknown port for investigation.",
+          en: "List منافذ مستمعة on your device, identify each service and its listen address (local vs all interfaces), and flag any unknown port for investigation.",
         },
         requirements: {
           ar: [
@@ -290,7 +290,7 @@ export const networkingUnit2Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "ss -tuln\n# Classify each line:\n# 127.0.0.1:PORT  -> local only, lower risk\n# 0.0.0.0:PORT    -> network-exposed, must be known\n# [::]:PORT       -> IPv6 all interfaces, same check",
+          code: "ss -tuln\n# صنّف كل سطر:\n# 127.0.0.1:PORT  -> local only, lower risk\n# 0.0.0.0:PORT    -> network-exposed, must be known\n# [::]:PORT       -> IPv6 all interfaces, same check",
           explanation: {
             ar: "ثلاثة أنماط استماع وثلاثة مستويات انكشاف تراجعها كل مرة.",
             en: "Three listen patterns, three exposure levels to review every time.",
@@ -319,7 +319,7 @@ export const networkingUnit2Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "python",
-          code: "import socket\n# UDP echo round-trip on loopback\nsrv = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\nsrv.bind(('127.0.0.1', 0)); port = srv.getsockname()[1]\ncli = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\ncli.settimeout(2); cli.sendto(b'ping', ('127.0.0.1', port))\ndata, addr = srv.recvfrom(100); srv.sendto(data.upper(), addr)\nprint('UDP echo:', cli.recvfrom(100)[0].decode())",
+          code: "import socket\n# ذهاب وعودة صدى UDP على loopback\nsrv = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\nsrv.bind(('127.0.0.1', 0)); port = srv.getsockname()[1]\ncli = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\ncli.settimeout(2); cli.sendto(b'ping', ('127.0.0.1', port))\ndata, addr = srv.recvfrom(100); srv.sendto(data.upper(), addr)\nprint('UDP echo:', cli.recvfrom(100)[0].decode())",
           explanation: {
             ar: "صدى UDP بلا مصافحة: رسالة واحدة ذهابًا وعودة.",
             en: "UDP echo with no handshake: one datagram each way.",
@@ -379,7 +379,7 @@ export const networkingUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Sanad Academy — Networking demo: ports and connections\nss -tuln                       # listening ports\nss -tn state established       # live TCP connections\ncurl -sI https://example.com | head -1   # TCP+TLS+HTTP in one line",
+    code: "# أكاديمية سند — عرض شبكات: منافذ واتصالات\nss -tuln                       # منافذ مستمعة\nss -tn state established       # اتصالات TCP حية\ncurl -sI https://example.com | head -1   # TCP+TLS+HTTP in one line",
     quiz: [
       {
         questionAr:
@@ -539,7 +539,7 @@ export const networkingUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "dig example.com A +short\ndig example.com MX +short\ndig example.com NS +short\ndig @1.1.1.1 example.com A   # ask a specific resolver, see TTL\ndig nonexistent-xyz.example.com  # observe NXDOMAIN status",
+            "dig example.com A +short\ndig example.com MX +short\ndig example.com NS +short\ndig @1.1.1.1 example.com A   # اسأل محللًا محددًا، انظر TTL\ndig nonexistent-xyz.example.com  # observe NXDOMAIN status",
           explanation: {
             ar: "خمسة استعلامات ترسم خريطة سجلات نطاق وحالات خطأ DNS.",
             en: "Five queries mapping a domain's records and DNS error states.",
@@ -621,7 +621,7 @@ export const networkingUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Compare answers across resolvers during a change\ndig @1.1.1.1 example.com A +short\ndig @8.8.8.8 example.com A +short\ndig @9.9.9.9 example.com A +short\n# All three equal = propagation effectively complete",
+            "# قارن إجابات عبر محللات أثناء تغيير\ndig @1.1.1.1 example.com A +short\ndig @8.8.8.8 example.com A +short\ndig @9.9.9.9 example.com A +short\n# All three equal = propagation effectively complete",
           explanation: {
             ar: "ثلاثة محللات متفقة تعني انتشارًا مكتملًا عمليًا.",
             en: "Three agreeing resolvers mean propagation effectively complete.",
@@ -658,7 +658,7 @@ export const networkingUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "ping -c 2 1.1.1.1                 # numeric: network alive?\ndig example.com A +short          # via your resolver\ndig @a.iana-servers.net example.com A +short  # authoritative direct\ngrep -i example /etc/hosts        # local override check",
+            "ping -c 2 1.1.1.1                 # رقمي: شبكة حية؟\ndig example.com A +short          # عبر محللك\ndig @a.iana-servers.net example.com A +short  # موثوق مباشر\ngrep -i example /etc/hosts        # local override check",
           explanation: {
             ar: "أربع خطوات تعزل: شبكة، محلل، مصدر موثوق، تجاوز محلي.",
             en: "Four steps isolating: network, resolver, authoritative source, local override.",
@@ -769,7 +769,7 @@ export const networkingUnit2Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "# Day -3: lower TTL 86400 -> 300 (old caches still hold 86400)\n# Day -2: all caches now hold TTL 300 answers\n# Day 0 : change A record; spread <= 5 minutes\n#         verify via @1.1.1.1 @8.8.8.8 @9.9.9.9\n# Day +1: old server traffic ~0; raise TTL to 3600; retire old",
+          code: "# يوم -3: اخفض TTL 86400 -> 300 (ذواكر قديمة ما زالت تحمل 86400)\n# يوم -2: كل ذواكر الآن تحمل إجابات TTL 300\n# يوم 0: غيّر سجل A؛ انتشار <= 5 دقائق\n#         تحقق عبر @1.1.1.1 @8.8.8.8 @9.9.9.9\n# Day +1: old server traffic ~0; raise TTL to 3600; retire old",
           explanation: {
             ar: "خطة تحترم فيزياء الذواكر: لا انتشار أسرع من TTL المحفوظ.",
             en: "A plan respecting cache physics: no propagation faster than the stored TTL.",
@@ -829,7 +829,7 @@ export const networkingUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Sanad Academy — Networking demo: DNS in four queries\ndig example.com A +short\ndig example.com MX +short\ndig example.com NS +short\ndig @1.1.1.1 example.com A +noall +answer   # note the TTL",
+    code: "# أكاديمية سند — عرض شبكات: DNS في أربعة استعلامات\ndig example.com A +short\ndig example.com MX +short\ndig example.com NS +short\ndig @1.1.1.1 example.com A +noall +answer   # note the TTL",
     quiz: [
       {
         questionAr:
@@ -983,7 +983,7 @@ export const networkingUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Force a fresh DHCP lease (Linux, NetworkManager)\nnmcli device disconnect wlan0 && nmcli device connect wlan0\nip -brief addr show wlan0\n# Watch DORA live (sudo): sudo tcpdump -i any port 67 or port 68 -n\n# Windows: ipconfig /release  then  ipconfig /renew",
+            "# افرض عقد DHCP جديدًا (Linux، NetworkManager)\nnmcli device disconnect wlan0 && nmcli device connect wlan0\nip -brief addr show wlan0\n# راقب DORA حيًا (sudo): sudo tcpdump -i any port 67 or port 68 -n\n# Windows: ipconfig /release  then  ipconfig /renew",
           explanation: {
             ar: "إعادة اتصال تجبر DORA جديدة وعنوانًا ظاهرًا بعدها.",
             en: "Reconnecting forces a fresh DORA with the resulting address shown.",
@@ -1061,7 +1061,7 @@ export const networkingUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# dnsmasq-style DHCP design sketch (documented numbers)\n# dhcp-range=192.168.50.10,192.168.50.60,255.255.255.192,12h\n# dhcp-host=3c:22:fb:8a:10:4d,192.168.50.3   # file server reservation\n# dhcp-option=option:router,192.168.50.1\n# dhcp-option=option:dns-server,192.168.50.1,1.1.1.1",
+            "# رسم تصميم DHCP بأسلوب dnsmasq (أرقام موثقة)\n# dhcp-range=192.168.50.10,192.168.50.60,255.255.255.192,12h\n# dhcp-host=3c:22:fb:8a:10:4d,192.168.50.3   # file server reservation\n# dhcp-option=option:router,192.168.50.1\n# dhcp-option=option:dns-server,192.168.50.1,1.1.1.1",
           explanation: {
             ar: "بركة وحجز وخيارا بوابة وDNS: تصميم DHCP كامل في أربعة أسطر.",
             en: "Pool, reservation, gateway and DNS options: complete DHCP design in four lines.",
@@ -1099,7 +1099,7 @@ export const networkingUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# DHCP fault triage on the affected device\nip -brief addr            # 169.254.x.x = no server answered\nip route show default     # gateway option sane?\ncat /etc/resolv.conf      # DNS option sane?\n# Compare with a working device: same network? same gateway?",
+            "# فرز عطل DHCP على جهاز متأثر\nip -brief addr            # 169.254.x.x = no server answered\nip route show default     # خيار بوابة سليم؟\ncat /etc/resolv.conf      # خيار DNS سليم؟\n# Compare with a working device: same network? same gateway?",
           explanation: {
             ar: "ثلاثة أسئلة تفصل بصمات أعطال DHCP الأربع.",
             en: "Three questions separating the four DHCP fault fingerprints.",
@@ -1213,7 +1213,7 @@ export const networkingUnit2Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "# Guests 10.60.30.0/24: pool .10-.250, lease 4h, gw/DNS .1\n#   100 visitors/day churn: 4h lease recycles addresses\n# Office 10.60.10.0/24: pool .10-.200, lease 24h, gw/DNS .1\n#   stable staff: long lease survives DHCP outage a day\n# Reservations: printers/servers outside pools, documented",
+          code: "# Guests 10.60.30.0/24: pool .10-.250, lease 4h, gw/DNS .1\n#   100 visitors/day churn: 4h lease recycles addresses\n# Office 10.60.10.0/24: pool .10-.200, lease 24h, gw/DNS .1\n#   طاقم مستقر: عقد طويل ينجو انقطاع DHCP يومًا\n# Reservations: printers/servers outside pools, documented",
           explanation: {
             ar: "مهلتان مختلفتان لطبيعتين مختلفتين، بقرار سعة موثق لكل منهما.",
             en: "Two durations for two natures, each a documented capacity decision.",
@@ -1273,7 +1273,7 @@ export const networkingUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Sanad Academy — Networking demo: your DHCP lease\nip -brief addr\nip route show default\ncat /etc/resolv.conf\n# Address + gateway + DNS: all three arrived via DHCP DORA",
+    code: "# أكاديمية سند — عرض شبكات: عقد DHCP الخاص بك\nip -brief addr\nip route show default\ncat /etc/resolv.conf\n# Address + gateway + DNS: all three arrived via DHCP DORA",
     quiz: [
       {
         questionAr: "جهاز جديد أخذ 169.254.5.5 ولا إنترنت. التشخيص الأول؟",
@@ -1557,7 +1557,7 @@ export const networkingUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "curl -sI https://example.com | grep -iE 'cache|etag|expires|age'\n# age: seconds the copy has lived in a CDN cache\n# cache-control: max-age=... tells every cache its orders",
+            "curl -sI https://example.com | grep -iE 'cache|etag|expires|age'\n# age: ثوانٍ عاشتها نسخة في ذاكرة CDN\n# cache-control: max-age=... tells every cache its orders",
           explanation: {
             ar: "ترويسات التخزين تخبرك من يحتفظ بنسخة وكم تعيش.",
             en: "Cache headers tell you who keeps a copy and how long it lives.",
@@ -1664,7 +1664,7 @@ export const networkingUnit2Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "echo | openssl s_client -connect example.com:443 -servername example.com 2>/dev/null \\\n | openssl x509 -noout -enddate -issuer\n# Plan: ACME auto-renewal (Let's Encrypt) + monitor alert\n# at 30 and 7 days before expiry, tested quarterly",
+          code: "echo | openssl s_client -connect example.com:443 -servername example.com 2>/dev/null \\\n | openssl x509 -noout -enddate -issuer\n# خطة: تجديد تلقائي ACME (Let's Encrypt) + تنبيه مراقبة\n# at 30 and 7 days before expiry, tested quarterly",
           explanation: {
             ar: "تاريخ انتهاء معلوم وخطة تجديد آلي بتنبيهين: لا مفاجأة شهادة بعد اليوم.",
             en: "Known expiry date and automated renewal with two alerts: no certificate surprise again.",
@@ -1724,7 +1724,7 @@ export const networkingUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Sanad Academy — Networking demo: HTTP/TLS surface\ncurl -sI https://example.com | head -6\ncurl -s -o /dev/null -w 'code %{http_code} time %{time_total}s\\n' https://example.com\necho | openssl s_client -connect example.com:443 -servername example.com 2>/dev/null | openssl x509 -noout -dates",
+    code: "# أكاديمية سند — عرض شبكات: سطح HTTP/TLS\ncurl -sI https://example.com | head -6\ncurl -s -o /dev/null -w 'code %{http_code} time %{time_total}s\\n' https://example.com\necho | openssl s_client -connect example.com:443 -servername example.com 2>/dev/null | openssl x509 -noout -dates",
     quiz: [
       {
         questionAr:

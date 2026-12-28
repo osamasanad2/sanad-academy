@@ -67,7 +67,7 @@ export const networkingUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import ipaddress\n# The three lesson examples, machine-verified\nfor cidr in ('192.168.1.37/26','10.20.30.40/22','172.16.5.200/28'):\n    iface = ipaddress.ip_interface(cidr)\n    net = iface.network\n    hosts = list(net.hosts())\n    print(cidr, '-> net', net, 'bcast', net.broadcast_address,\n          'hosts', hosts[0], '-', hosts[-1], f'({len(hosts)})')",
+            "import ipaddress\n# أمثلة درس ثلاثة، موثّقة آلة\nfor cidr in ('192.168.1.37/26','10.20.30.40/22','172.16.5.200/28'):\n    iface = ipaddress.ip_interface(cidr)\n    net = iface.network\n    hosts = list(net.hosts())\n    print(cidr, '-> net', net, 'bcast', net.broadcast_address,\n          'hosts', hosts[0], '-', hosts[-1], f'({len(hosts)})')",
           explanation: {
             ar: "الأمثلة الثلاثة محسوبة فعليًا؛ قارنها بحساب يدك سطرًا سطرًا.",
             en: "The three examples actually computed; compare with your hand math line by line.",
@@ -179,7 +179,7 @@ export const networkingUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import ipaddress\na = ipaddress.ip_network('192.168.1.0/24')\nb = ipaddress.ip_network('192.168.1.128/25')\nc = ipaddress.ip_network('192.168.2.0/24')\nprint('a overlaps b:', a.overlaps(b))  # branch collision!\nprint('a overlaps c:', a.overlaps(c))  # clean plan",
+            "import ipaddress\na = ipaddress.ip_network('192.168.1.0/24')\nb = ipaddress.ip_network('192.168.1.128/25')\nc = ipaddress.ip_network('192.168.2.0/24')\nprint('a overlaps b:', a.overlaps(b))  # تصادم فرع!\nprint('a overlaps c:', a.overlaps(c))  # clean plan",
           explanation: {
             ar: "فحص تداخل فعلي: الثاني داخل الأول تمامًا.",
             en: "Actual overlap check: the second sits entirely inside the first.",
@@ -292,7 +292,7 @@ export const networkingUnit1Part2Lessons: CourseLesson[] = [
         },
         solution: {
           language: "python",
-          code: "# Equal split: four /26 = 62 hosts each.\n# Waste: dept2 wastes 32, dept3 wastes 50, link wastes 60.\n# Varied (VLSM): /26 + /27 + /28 + /30 uses 64+32+16+4=116\n# of 256 addresses, leaving 140 free for growth.\nprint('equal uses', 4*64, 'varied uses', 64+32+16+4)",
+          code: "# تقسيم متساوٍ: أربعة /26 = 62 مضيفًا لكل.\n# هدر: dept2 يهدر 32، dept3 يهدر 50، رابط يهدر 60.\n# متنوع (VLSM): /26 + /27 + /28 + /30 يستخدم 64+32+16+4=116\n# من 256 عنوانًا، يترك 140 حرًا لنمو.\nprint('equal uses', 4*64, 'varied uses', 64+32+16+4)",
           explanation: {
             ar: "التقسيم المتساوي يستهلك الكتلة كلها؛ المتغير يستهلك 116 من 256 ويترك مجال نمو.",
             en: "Equal split consumes the whole block; varied uses 116 of 256, leaving growth room.",
@@ -352,7 +352,7 @@ export const networkingUnit1Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Sanad Academy — Networking demo: subnetting verified\npython3 - <<'PY'\nimport ipaddress\nfor c in ('192.168.1.37/26','10.20.30.40/22','172.16.5.200/28'):\n    n = ipaddress.ip_interface(c).network\n    print(c, '->', n, 'broadcast', n.broadcast_address)\nPY",
+    code: "# أكاديمية سند — عرض شبكات: تقسيم شبكات موثّق\npython3 - <<'PY'\nimport ipaddress\nfor c in ('192.168.1.37/26','10.20.30.40/22','172.16.5.200/28'):\n    n = ipaddress.ip_interface(c).network\n    print(c, '->', n, 'broadcast', n.broadcast_address)\nPY",
     quiz: [
       {
         questionAr: "عنوان 192.168.1.200/26: ما شبكته وبثها؟",
@@ -578,7 +578,7 @@ export const networkingUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Example DHCP pool + reservation sketch (dnsmasq style)\n# dhcp-range=192.168.50.10,192.168.50.60,255.255.255.192,12h\n# dhcp-host=3c:22:fb:8a:10:4d,192.168.50.3   # file server\n# dhcp-option=option:router,192.168.50.1     # gateway\n# dhcp-option=option:dns-server,192.168.50.1",
+            "# مثال تجمع DHCP + رسم حجز (بأسلوب dnsmasq)\n# dhcp-range=192.168.50.10,192.168.50.60,255.255.255.192,12h\n# dhcp-host=3c:22:fb:8a:10:4d,192.168.50.3   # file server\n# dhcp-option=option:router,192.168.50.1     # gateway\n# dhcp-option=option:dns-server,192.168.50.1",
           explanation: {
             ar: "بركة وحجز وبوابة وDNS في أربعة أسطر إعداد موثقة.",
             en: "Pool, reservation, gateway, and DNS in four documented config lines.",
@@ -615,7 +615,7 @@ export const networkingUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import ipaddress\n# Site plan from 10/8: unique, non-home, room to grow\nsite = ipaddress.ip_network('10.42.0.0/16')\nfor name, cidr in [('Servers','10.42.10.0/24'), ('Users','10.42.20.0/23'),\n                   ('Guests','10.42.30.0/24'), ('IoT','10.42.40.0/24'),\n                   ('Mgmt','10.42.99.0/24')]:\n    n = ipaddress.ip_network(cidr)\n    print(name, n, 'inside site:', n.subnet_of(site), 'hosts', n.num_addresses - 2)",
+            "import ipaddress\n# خطة موقع من 10/8: فريدة، غير منزلية، مجال نمو\nsite = ipaddress.ip_network('10.42.0.0/16')\nfor name, cidr in [('Servers','10.42.10.0/24'), ('Users','10.42.20.0/23'),\n                   ('Guests','10.42.30.0/24'), ('IoT','10.42.40.0/24'),\n                   ('Mgmt','10.42.99.0/24')]:\n    n = ipaddress.ip_network(cidr)\n    print(name, n, 'inside site:', n.subnet_of(site), 'hosts', n.num_addresses - 2)",
           explanation: {
             ar: "خطة موقع كاملة داخل كتلة فريدة، متحقق من احتوائها.",
             en: "A full site plan inside a unique block, containment verified.",
@@ -789,7 +789,7 @@ export const networkingUnit1Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Sanad Academy — Networking demo: VLSM plan verified\npython3 - <<'PY'\nimport ipaddress\nfor c in ('192.168.50.0/26','192.168.50.64/27','192.168.50.96/28','192.168.50.112/30'):\n    n = ipaddress.ip_network(c)\n    print(c, 'usable', n.num_addresses - 2)\nPY",
+    code: "# أكاديمية سند — عرض شبكات: خطة VLSM موثّقة\npython3 - <<'PY'\nimport ipaddress\nfor c in ('192.168.50.0/26','192.168.50.64/27','192.168.50.96/28','192.168.50.112/30'):\n    n = ipaddress.ip_network(c)\n    print(c, 'usable', n.num_addresses - 2)\nPY",
     quiz: [
       {
         questionAr: "في VLSM لماذا نوزع أكبر شبكة أولًا؟",
@@ -1057,7 +1057,7 @@ export const networkingUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Verification checklist (run per network, record results)\n# Users PC:   ping 10.60.10.1        # gateway\n#             ping 10.60.20.5        # file server (allowed)\n# Guest phone: ping 10.60.30.1       # gateway ok\n#             ping 10.60.20.5        # MUST FAIL (negative test)\n# Camera net: ping 1.1.1.1           # MUST FAIL (no internet)\n# Any PC:     nslookup example.com   # DNS works",
+            "# قائمة تحقق (شغّل لكل شبكة، سجّل نتائج)\n# Users PC:   ping 10.60.10.1        # gateway\n#             ping 10.60.20.5        # file server (allowed)\n# Guest phone: ping 10.60.30.1       # gateway ok\n#             ping 10.60.20.5        # MUST FAIL (negative test)\n# Camera net: ping 1.1.1.1           # MUST FAIL (no internet)\n# Any PC:     nslookup example.com   # DNS works",
           explanation: {
             ar: "قائمة تحقق فيها اختباران سلبيان مقصودان يجب أن يفشلا.",
             en: "A checklist with two deliberate negative tests that must fail.",
@@ -1095,7 +1095,7 @@ export const networkingUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "# Self-review: growth headroom per network\nneeds = {'Users': 60, 'Servers': 10, 'Guests': 30, 'Cameras': 6}\ncapacity = 254  # each /24\nfor name, need in needs.items():\n    print(name, f'{need}/{capacity}', f'headroom {capacity-need}')\n# 50% growth: users 60->90 still far below 254. Sound.",
+            "# مراجعة ذاتية: فسحة نمو لكل شبكة\nneeds = {'Users': 60, 'Servers': 10, 'Guests': 30, 'Cameras': 6}\ncapacity = 254  # كل /24\nfor name, need in needs.items():\n    print(name, f'{need}/{capacity}', f'headroom {capacity-need}')\n# 50% growth: users 60->90 still far below 254. Sound.",
           explanation: {
             ar: "فحص هامش نمو عددي لكل شبكة قبل التسليم.",
             en: "Numeric growth-headroom check per network before handover.",
@@ -1177,7 +1177,7 @@ export const networkingUnit1Part2Lessons: CourseLesson[] = [
         },
         solution: {
           language: "python",
-          code: "import ipaddress\n# Reference skeleton: verify your own plan the same way\nplan = ['10.60.10.0/24','10.60.20.0/24','10.60.30.0/24',\n        '10.60.40.0/24','10.60.99.0/24']\nnets = [ipaddress.ip_network(c) for c in plan]\nassert not any(a.overlaps(b) for i,a in enumerate(nets) for b in nets[i+1:])\nprint('plan valid:', len(nets), 'networks, no overlap')",
+          code: "import ipaddress\n# هيكل مرجع: تحقق خطتك بنفس طريقة\nplan = ['10.60.10.0/24','10.60.20.0/24','10.60.30.0/24',\n        '10.60.40.0/24','10.60.99.0/24']\nnets = [ipaddress.ip_network(c) for c in plan]\nassert not any(a.overlaps(b) for i,a in enumerate(nets) for b in nets[i+1:])\nprint('plan valid:', len(nets), 'networks, no overlap')",
           explanation: {
             ar: "هيكل مرجعي للتحقق؛ وثيقتك الكاملة تضيف الثوابت والسياسات والاختبارات.",
             en: "Reference verification skeleton; your full document adds statics, policies, and tests.",
@@ -1209,7 +1209,7 @@ export const networkingUnit1Part2Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "# Review findings:\n# 1 SECURITY: flat network, guests see servers -> separate\n#   guest VLAN/SSID + firewall default-deny to LAN.\n# 2 ADDRESSING: 192.168.1.0/24 collides with home VPN ->\n#   re-address site to unique 10.x block.\n# 3 CONFLICT: static .20 inside pool -> reservation or\n#   move static outside pool, document in plan.",
+          code: "# نتائج مراجعة:\n# 1 SECURITY: flat network, guests see servers -> separate\n#   VLAN/SSID ضيف + جدار ناري رفض افتراضي لـLAN.\n# 2 ADDRESSING: 192.168.1.0/24 collides with home VPN ->\n#   أعد عنونة موقع لكتلة 10.x فريدة.\n# 3 CONFLICT: static .20 inside pool -> reservation or\n#   move static outside pool, document in plan.",
           explanation: {
             ar: "ثلاثة عيوب بثلاثة إصلاحات: فصل، إعادة عنونة فريدة، حجز موثق.",
             en: "Three flaws, three fixes: separation, unique re-addressing, documented reservation.",
@@ -1269,7 +1269,7 @@ export const networkingUnit1Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Sanad Academy — Networking demo: office plan check\npython3 - <<'PY'\nimport ipaddress\nplan = {'Users':'10.60.10.0/24','Servers':'10.60.20.0/24',\n        'Guests':'10.60.30.0/24','Cameras':'10.60.40.0/24'}\nfor name, cidr in plan.items():\n    n = ipaddress.ip_network(cidr)\n    print(name, cidr, 'gateway', list(n.hosts())[0])\nPY",
+    code: "# أكاديمية سند — عرض شبكات: فحص خطة مكتب\npython3 - <<'PY'\nimport ipaddress\nplan = {'Users':'10.60.10.0/24','Servers':'10.60.20.0/24',\n        'Guests':'10.60.30.0/24','Cameras':'10.60.40.0/24'}\nfor name, cidr in plan.items():\n    n = ipaddress.ip_network(cidr)\n    print(name, cidr, 'gateway', list(n.hosts())[0])\nPY",
     quiz: [
       {
         questionAr:

@@ -67,7 +67,7 @@ export const networkingUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Capture only DNS for 10 seconds on your interface (sudo)\nsudo timeout 10 tcpdump -i any -w /tmp/dns.pcap port 53\n# Then open /tmp/dns.pcap in Wireshark, or read in terminal:\ntcpdump -r /tmp/dns.pcap -n\n# Trigger traffic meanwhile: dig example.com",
+            "# التقط DNS فقط 10 ثوانٍ على واجهتك (sudo)\nsudo timeout 10 tcpdump -i any -w /tmp/dns.pcap port 53\n# ثم افتح /tmp/dns.pcap في Wireshark، أو اقرأ في طرفية:\ntcpdump -r /tmp/dns.pcap -n\n# Trigger traffic meanwhile: dig example.com",
           explanation: {
             ar: "التقاط DNS ضيق قصير ملفًا صغيرًا قابلًا للفهم الكامل.",
             en: "Narrow short DNS capture: a small file fully understandable.",
@@ -174,7 +174,7 @@ export const networkingUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Capture a TCP handshake to a web server (your traffic)\nsudo tcpdump -i any -c 10 -n 'host example.com and tcp port 443'\n# Read flags: [S] SYN, [S.] SYN-ACK, [.] ACK, [P.] data, [F.] FIN\ncurl -s https://example.com -o /dev/null",
+            "# التقط مصافحة TCP لخادم ويب (حركتك)\nsudo tcpdump -i any -c 10 -n 'host example.com and tcp port 443'\n# اقرأ أعلام: [S] SYN و[S.] SYN-ACK و[.] ACK و[P.] بيانات و[F.] FIN\ncurl -s https://example.com -o /dev/null",
           explanation: {
             ar: "أعلام مصافحة وبيانات وإغلاق في عشرة إطارات من حركتك.",
             en: "Handshake, data, and close flags in ten frames of your traffic.",
@@ -212,7 +212,7 @@ export const networkingUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Narrow capture around reproducing a fault to your lab server\nsudo tcpdump -i any -w /tmp/fault.pcap host 192.168.1.50 and port 8080\n# Reproduce the fault once, stop capture (Ctrl+C), then:\ntcpdump -r /tmp/fault.pcap -n -tttt\n# Last good packet + first missing expected = fault location",
+            "# التقاط ضيق حول إعادة إنتاج عطل لخادم مختبرك\nsudo tcpdump -i any -w /tmp/fault.pcap host 192.168.1.50 and port 8080\n# أعد إنتاج عطل مرة، أوقف التقاط (Ctrl+C)، ثم:\ntcpdump -r /tmp/fault.pcap -n -tttt\n# Last good packet + first missing expected = fault location",
           explanation: {
             ar: "التقاط ضيق حول إعادة إنتاج عطل واحد ثم قراءة زمنية كاملة.",
             en: "Narrow capture around reproducing one fault, then full timed reading.",
@@ -326,7 +326,7 @@ export const networkingUnit3Part2Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "# Open port: expect [S] [S.] [.] then data\nsudo tcpdump -i any -c 6 -n 'host 192.168.1.50 and port 8080' &\ncurl -s http://192.168.1.50:8080 -o /dev/null; wait\n# Closed port (server stopped): expect [S] then [R.] refusal",
+          code: "# منفذ مفتوح: توقع [S] [S.] [.] ثم بيانات\nsudo tcpdump -i any -c 6 -n 'host 192.168.1.50 and port 8080' &\ncurl -s http://192.168.1.50:8080 -o /dev/null; wait\n# Closed port (server stopped): expect [S] then [R.] refusal",
           explanation: {
             ar: "مصافحة كاملة مقابل رفض فوري: بصمتا منفذ مفتوح ومغلق.",
             en: "Full handshake versus instant refusal: open and closed port fingerprints.",
@@ -386,7 +386,7 @@ export const networkingUnit3Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Sanad Academy — Networking demo: narrow DNS capture (your network)\n# sudo timeout 8 tcpdump -i any -w /tmp/my-dns.pcap port 53\n# dig example.com   (in another terminal during capture)\n# tcpdump -r /tmp/my-dns.pcap -n",
+    code: "# أكاديمية سند — عرض شبكات: التقاط DNS ضيق (شبكتك)\n# sudo timeout 8 tcpdump -i any -w /tmp/my-dns.pcap port 53\n# dig example.com   (in another terminal during capture)\n# tcpdump -r /tmp/my-dns.pcap -n",
     quiz: [
       {
         questionAr:
@@ -618,7 +618,7 @@ overlaps: none`,
         code: {
           language: "bash",
           snippet:
-            "# Health + CDN evidence from outside\ncurl -sI https://example.com | grep -iE 'HTTP/|cache|age|via|cf-cache'\n# age/cache headers reveal edge serving; repeated requests\n# should show growing age or HIT on cacheable content",
+            "# دليل صحة + CDN من خارج\ncurl -sI https://example.com | grep -iE 'HTTP/|cache|age|via|cf-cache'\n# ترويسات age/cache تكشف تقديم حافة؛ طلبات مكررة\n# should show growing age or HIT on cacheable content",
           explanation: {
             ar: "ترويسات تخزين وعمر تكشف خدمة حافة CDN من الخارج.",
             en: "Cache and age headers revealing CDN edge serving from outside.",
@@ -655,7 +655,7 @@ overlaps: none`,
         code: {
           language: "bash",
           snippet:
-            "# Cloud fault triage questions in order:\n# Private server no egress? -> route table default -> NAT GW?\n# Balancer 503? -> target health, SG allows health+app port?\n# App -> DB fail? -> DB SG source = app SG? same VPC routes?\n# Global slowness? -> CDN present? cache headers? origin distance?",
+            "# أسئلة فرز عطل سحابة بترتيب:\n# Private server no egress? -> route table default -> NAT GW?\n# Balancer 503? -> target health, SG allows health+app port?\n# App -> DB fail? -> DB SG source = app SG? same VPC routes?\n# Global slowness? -> CDN present? cache headers? origin distance?",
           explanation: {
             ar: "أسئلة فرز أعطال سحابية بترتيب طبقات وجداول وسياسات.",
             en: "Cloud fault triage questions in layer, table, and policy order.",
@@ -828,7 +828,7 @@ overlaps: none`,
       },
     ],
     playgroundMode: "readonly",
-    code: "# Sanad Academy — Networking demo: VPC plan verified\npython3 - <<'PY'\nimport ipaddress\nvpc = ipaddress.ip_network('10.60.0.0/16')\nfor s in ('10.60.1.0/24','10.60.11.0/24','10.60.21.0/24'):\n    n = ipaddress.ip_network(s)\n    print(s, 'in VPC', n.subnet_of(vpc))\nPY",
+    code: "# أكاديمية سند — عرض شبكات: خطة VPC موثّقة\npython3 - <<'PY'\nimport ipaddress\nvpc = ipaddress.ip_network('10.60.0.0/16')\nfor s in ('10.60.1.0/24','10.60.11.0/24','10.60.21.0/24'):\n    n = ipaddress.ip_network(s)\n    print(s, 'in VPC', n.subnet_of(vpc))\nPY",
     quiz: [
       {
         questionAr:
@@ -990,7 +990,7 @@ overlaps: none`,
         code: {
           language: "bash",
           snippet:
-            "# Capstone evidence checklist (attach outputs to your document)\n# [ ] Addressing/VLAN tables + overlap verification script\n# [ ] DHCP lease + DNS name + server-by-name curl evidence\n# [ ] Wi-Fi scan, channel choice, RSSI map, guest isolation test\n# [ ] VPN external test + negative permission test\n# [ ] Five faults: fingerprint, tool, cause, fix, retest each",
+            "# قائمة دليل مشروع ختامي (أرفق مخرجات بمستندك)\n# [ ] Addressing/VLAN tables + overlap verification script\n# [ ] DHCP lease + DNS name + server-by-name curl evidence\n# [ ] Wi-Fi scan, channel choice, RSSI map, guest isolation test\n# [ ] VPN external test + negative permission test\n# [ ] Five faults: fingerprint, tool, cause, fix, retest each",
           explanation: {
             ar: "قائمة أدلة ختامية تربط كل بند سلّم التقييم بدليل ملموس.",
             en: "Capstone evidence list tying every rubric item to tangible proof.",
@@ -1085,7 +1085,7 @@ overlaps: none`,
         code: {
           language: "bash",
           snippet:
-            "# Operations document outline\n# 1 Diagram + addressing/VLAN/service/policy tables\n# 2 Open doors inventory with justification + review dates\n# 3 Baselines: ping/traceroute/DNS/cert expiry dates\n# 4 Common faults: symptom -> fingerprint -> tool -> fix\n# 5 Periodic review: firmware, certs, VPN keys, backups",
+            "# مخطط مستند عمليات\n# 1 Diagram + addressing/VLAN/service/policy tables\n# 2 Open doors inventory with justification + review dates\n# 3 Baselines: ping/traceroute/DNS/cert expiry dates\n# 4 Common faults: symptom -> fingerprint -> tool -> fix\n# 5 Periodic review: firmware, certs, VPN keys, backups",
           explanation: {
             ar: "هيكل وثيقة تشغيل حية بخمسة أقسام قابلة للصيانة.",
             en: "Living operations document outline in five maintainable sections.",
@@ -1123,7 +1123,7 @@ overlaps: none`,
         code: {
           language: "bash",
           snippet:
-            "# Your networking toolkit, now permanent:\n# ip addr/route/link | ping trio | traceroute | dig | ss\n# curl -v stages | tcpdump narrow capture | openssl s_client\n# Method: define fault -> climb layers -> evidence -> one fix\n# Next in the guided path: Linux, then cybersecurity foundations",
+            "# صندوق أدوات شبكاتك، الآن دائم:\n# ip addr/route/link | ping trio | traceroute | dig | ss\n# curl -v stages | tcpdump narrow capture | openssl s_client\n# طريقة: عرّف عطلًا -> اصعد طبقات -> دليل -> إصلاح واحد\n# Next in the guided path: Linux, then cybersecurity foundations",
           explanation: {
             ar: "عدة شبكاتك الدائمة ومنهجها وخطوتك التالية في المسار.",
             en: "Your permanent networking toolkit, its method, and next path step.",
@@ -1204,7 +1204,7 @@ overlaps: none`,
         },
         solution: {
           language: "bash",
-          code: "# Capstone delivery structure:\n# 01-design.md      addressing/VLAN/policy tables + diagram\n# 02-evidence/      command outputs per stage\n# 03-faults.md      five faults fingerprint->fix->retest\n# 04-operations.md  doors, baselines, review schedule\n# 05-rubric.md      self-score 100 with evidence links",
+          code: "# هيكل تسليم مشروع ختامي:\n# 01-design.md      addressing/VLAN/policy tables + diagram\n# 02-evidence/      command outputs per stage\n# 03-faults.md      five faults fingerprint->fix->retest\n# 04-operations.md  doors, baselines, review schedule\n# 05-rubric.md      self-score 100 with evidence links",
           explanation: {
             ar: "هيكل تسليم ختامي بخمس وثائق مترابطة بالأدلة.",
             en: "Capstone delivery structure of five evidence-linked documents.",
@@ -1236,7 +1236,7 @@ overlaps: none`,
         },
         solution: {
           language: "bash",
-          code: "# Weakest-item focused drill examples:\n# Diagnosis weak -> plant 1 fault, layer-log to cause\n# Security weak  -> audit doors, close/document every entry\n# Design weak    -> redraw tables, overlap-verify by script\n# Update rubric only with attached new evidence",
+          code: "# أمثلة تمرين مركز أضعف بند:\n# تشخيص ضعيف -> ازرع عطلًا واحدًا، سجل طبقة لسبب\n# أمان ضعيف -> دقّق أبوابًا، أغلق/وثّق كل مدخل\n# تصميم ضعيف -> أعد رسم جداول، تحقق تداخل بسكربت\n# Update rubric only with attached new evidence",
           explanation: {
             ar: "تمرين مركز لكل ضعف محتمل وسلّم التقييم لا يرتفع إلا بدليل.",
             en: "A focused drill per possible weakness; rubric rises only with evidence.",
@@ -1296,7 +1296,7 @@ overlaps: none`,
       },
     ],
     playgroundMode: "readonly",
-    code: "# Sanad Academy — Networking capstone: final evidence chain\nip -brief addr; ip route show default\nping -c 2 1.1.1.1; dig example.com A +short\nss -tuln | head; curl -sI https://example.com | head -3\n# Design, services, security, diagnosis, document: complete",
+    code: "# أكاديمية سند — مشروع شبكات ختامي: سلسلة دليل أخيرة\nip -brief addr; ip route show default\nping -c 2 1.1.1.1; dig example.com A +short\nss -tuln | head; curl -sI https://example.com | head -3\n# Design, services, security, diagnosis, document: complete",
     quiz: [
       {
         questionAr:
