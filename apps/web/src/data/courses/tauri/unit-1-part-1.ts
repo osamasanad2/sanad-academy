@@ -50,6 +50,65 @@ export const tauriUnit1Part1Lessons: CourseLesson[] = [
       "The honest comparison: against Electron, Tauri leads in size, memory, and default security, and trails in ecosystem maturity, guaranteed engine uniformity, and abundance of examples; against Flutter, it leads in reusing web skills/code and Rust in the core, and trails in cross-platform rendering consistency; against native (Swift/Kotlin/WinUI), it leads in one codebase and trails in depth of OS integration. Choose Tauri when a web UI suffices, Rust logic is an asset, and size and security matter; choose something else when your product demands one guaranteed engine, perfectly uniform rendering, or deep OS integration. This honesty will repeat: no framework always wins.",
     ],
     sections: [
+        {
+          "title": {
+            "ar": "من الصفر بلا خلفية 1: ما Tauri؟",
+            "en": "From zero, no background 1: what is Tauri?"
+          },
+          "paragraphs": {
+            "ar": [
+              "بناء تطبيقات سطح مكتب خفيفة: واجهة ويب في الأمام ونواة Rust صغيرة وآمنة في الخلف.",
+              "هذا الكورس مصمم لمن يبدأ من الصفر بلا أي خلفية سابقة: كل مصطلح جديد يُشرح بلغة بسيطة عند أول ظهوره مع اسمه الإنجليزي، وكل خطوة تُنفّذ أمامك قبل الانتقال لما بعدها. إذا شعرت أن مصطلحًا مرّ دون شرح فهذا خلل نصلحه، لا نقص فيك."
+            ],
+            "en": [
+              "This course starts from zero with no prior background: every new term is explained simply at first use, and each step is done in front of you before moving on."
+            ]
+          }
+        },
+        {
+          "title": {
+            "ar": "من الصفر بلا خلفية 2: تجهيز أدوات Tauri خطوة بخطوة",
+            "en": "From zero 2: set up Tauri tools step by step"
+          },
+          "paragraphs": {
+            "ar": [
+              "ثبّت Rust عبر rustup وNode.js، ثم أنشئ مشروعًا بـ npm create tauri-app@latest واتبع الخطوات ثم npm run tauri dev. ثبّت VS Code.",
+              "المحرر (Editor) برنامج كتابة الكود وأشهره VS Code من code.visualstudio.com: يلوّن وينبّه ويكمل. الطرفية (Terminal) نافذة كتابة الأوامر النصية. أنشئ مجلدًا خاصًا بتمارين هذا الكورس وافتحه في المحرر من أول يوم."
+            ],
+            "en": [
+              "VS Code is the usual editor; the terminal is where you type commands. Create a folder for this course's exercises and open it in the editor from day one."
+            ]
+          }
+        },
+        {
+          "title": {
+            "ar": "من الصفر بلا خلفية 3: أول نجاح عملي في Tauri",
+            "en": "From zero 3: your first practical success in Tauri"
+          },
+          "paragraphs": {
+            "ar": [
+              "غيّر نص الواجهة إلى Hello, World! واحفظ وشاهد نافذة التطبيق تتحدث.",
+              "لا تنتقل للدرس التالي قبل تنفيذ هذه الخطوة بنفسك ورؤية النتيجة بعينك؛ النجاح الصغير الأول هو وقود الاستمرار، والجامعات تبدأ به دائمًا قبل النظريات."
+            ],
+            "en": [
+              "Do this step yourself and see the result before moving on; the first small success fuels everything after."
+            ]
+          }
+        },
+        {
+          "title": {
+            "ar": "من الصفر بلا خلفية 4: خريطة الترتيب حتى المتقدم",
+            "en": "From zero 4: the order through to advanced"
+          },
+          "paragraphs": {
+            "ar": [
+              "الترتيب المنطقي الذي يتبعه هذا الكورس: HTML/CSS/JavaScript ثم واجهة التطبيق ثم أساسيات Rust ثم التواصل بين الواجهة والنواة ومعالجة الأخطاء ثم المتقدم. وستجد هياكل البيانات (Data Structures: طرق تنظيم البيانات) ومعالجة الأخطاء (Error Handling: التعامل الآمن مع ما يفشل) في موضعهما الطبيعي قبل الموضوعات المتقدمة، لأن المتقدم يُبنى على الأساسي لا قبله."
+            ],
+            "en": [
+              "The course follows a logical order from basics through data structures and error handling to advanced topics, because advanced builds on basics."
+            ]
+          }
+        },
       {
         title: {
           ar: "العمليتان وحدّ الثقة: من يملك ماذا؟",
