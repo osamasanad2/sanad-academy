@@ -386,7 +386,7 @@ software engineering   large products with teams and quality`,
       },
     ],
     playgroundMode: "readonly",
-    code: '# Sanad Academy — CS demo: layers and a first algorithm\nlayers = ["bits", "gates", "CPU", "OS", "language", "application"]\nprint(" -> ".join(layers))\ndata = [7, 3, 9, 1]\nprint("max of", data, "is", max(data), "found by scanning once")',
+    code: '# أكاديمية سند — عرض علوم حاسوب: طبقات وخوارزمية أولى\nlayers = ["bits", "gates", "CPU", "OS", "language", "application"]\nprint(" -> ".join(layers))\ndata = [7, 3, 9, 1]\nprint("max of", data, "is", max(data), "found by scanning once")',
     quiz: [
       {
         questionAr:
@@ -641,7 +641,7 @@ software engineering   large products with teams and quality`,
         code: {
           language: "python",
           snippet:
-            '# 8-bit unsigned overflow wraps around\nvalue = 255\nvalue = (value + 1) % 256\nprint("255 + 1 in a byte =", value)\n# permission flags packed in bits: read=4, write=2, execute=1\nperm = 4 | 2\nprint("perm bits:", format(perm, "03b"), "can write:", bool(perm & 2))',
+            '# 8-bit unsigned overflow wraps around\nvalue = 255\nvalue = (value + 1) % 256\nprint("255 + 1 in a byte =", value)\n# أعلام إذن معبأة في بتات: قراءة=4، كتابة=2، تنفيذ=1\nperm = 4 | 2\nprint("perm bits:", format(perm, "03b"), "can write:", bool(perm & 2))',
           explanation: {
             ar: "فيض بايت وأعلام صلاحيات معبأة في بتات.",
             en: "Byte overflow and permission flags packed in bits.",
@@ -809,7 +809,7 @@ perm bits: 110 can write: True`,
       },
     ],
     playgroundMode: "readonly",
-    code: '# Sanad Academy — CS demo: one byte, many readings\nb = 0b11111011\nprint("binary", format(b, "08b"), "hex", format(b, "02X"))\nprint("unsigned", b, "signed", b - 256)',
+    code: '# أكاديمية سند — عرض علوم حاسوب: بايت واحد، قراءات كثيرة\nb = 0b11111011\nprint("binary", format(b, "08b"), "hex", format(b, "02X"))\nprint("unsigned", b, "signed", b - 256)',
     quiz: [
       {
         questionAr: "عداد 8 بتات غير موقع قيمته 255 ثم زاد واحدًا. النتيجة؟",
@@ -927,7 +927,7 @@ perm bits: 110 can write: True`,
         code: {
           language: "python",
           snippet:
-            'print(0.1 + 0.2)\nprint(0.1 + 0.2 == 0.3)\nprint(abs((0.1 + 0.2) - 0.3) < 1e-9)\nprice_cents = 1999 + 1  # money as integer cents\nprint("total cents:", price_cents)',
+            'print(0.1 + 0.2)\nprint(0.1 + 0.2 == 0.3)\nprint(abs((0.1 + 0.2) - 0.3) < 1e-9)\nprice_cents = 1999 + 1  # مال كسنتات صحيحة\nprint("total cents:", price_cents)',
           explanation: {
             ar: "تقريب العائم وتسامح المقارنة ومال صحيح.",
             en: "Float rounding, tolerant comparison, integer money.",
@@ -1226,7 +1226,7 @@ raw audio bytes per second: 176400`,
       },
     ],
     playgroundMode: "readonly",
-    code: '# Sanad Academy — CS demo: representation surprises\nprint("0.1 + 0.2 =", repr(0.1 + 0.2))\nword = "سلام"\nprint(word, len(word), "chars,", len(word.encode("utf-8")), "bytes")',
+    code: '# أكاديمية سند — عرض علوم حاسوب: مفاجآت تمثيل\nprint("0.1 + 0.2 =", repr(0.1 + 0.2))\nword = "سلام"\nprint(word, len(word), "chars,", len(word.encode("utf-8")), "bytes")',
     quiz: [
       {
         questionAr: "سعر منتج 19.99 وخصم وحساب ضريبة في متجر. التمثيل الأسلم؟",

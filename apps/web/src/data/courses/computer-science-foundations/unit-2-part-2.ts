@@ -165,7 +165,7 @@ value: 14`,
         code: {
           language: "python",
           snippet:
-            '# constant folding idea: compiler computes 2*3*4 at build time\nx = 2 * 3 * 4\nprint("x =", x)\nimport dis\ndis.dis(lambda: 2 + 3 * 4)',
+            '# فكرة طي ثابت: مترجم يحسب 2*3*4 وقت بناء\nx = 2 * 3 * 4\nprint("x =", x)\nimport dis\ndis.dis(lambda: 2 + 3 * 4)',
           explanation: {
             ar: "بايت كود Python وتحسين ثوابت ظاهران.",
             en: "Python bytecode and constant optimization visible.",
@@ -369,7 +369,7 @@ fix the cause: check b != 0 before dividing`,
       },
     ],
     playgroundMode: "readonly",
-    code: '# Sanad Academy — CS demo: source to tree to value\nimport ast\nexpr = "(2 + 3) * 4"\nprint(ast.dump(ast.parse(expr, mode="eval")))\nprint(expr, "=", eval(expr))',
+    code: '# أكاديمية سند — عرض علوم حاسوب: مصدر لشجرة لقيمة\nimport ast\nexpr = "(2 + 3) * 4"\nprint(ast.dump(ast.parse(expr, mode="eval")))\nprint(expr, "=", eval(expr))',
     quiz: [
       {
         questionAr:
@@ -825,7 +825,7 @@ reassembled: hello internet`,
       },
     ],
     playgroundMode: "readonly",
-    code: '# Sanad Academy — CS demo: packet journey\npackets = [(2, "net"), (0, "hel"), (1, "lo ")]\nprint("arrived out of order:", packets)\nprint("reassembled:", "".join(c for _, c in sorted(packets)))',
+    code: '# أكاديمية سند — عرض علوم حاسوب: رحلة حزمة\npackets = [(2, "net"), (0, "hel"), (1, "lo ")]\nprint("arrived out of order:", packets)\nprint("reassembled:", "".join(c for _, c in sorted(packets)))',
     quiz: [
       {
         questionAr:
@@ -1274,7 +1274,7 @@ untested backup is a hope, not a backup`,
       },
     ],
     playgroundMode: "readonly",
-    code: '# Sanad Academy — CS demo: defense layers\nlayers = ["unique passwords", "MFA", "updates", "least privilege", "tested backup"]\nfor i, layer in enumerate(layers, 1):\n    print(i, layer)',
+    code: '# أكاديمية سند — عرض علوم حاسوب: طبقات دفاع\nlayers = ["unique passwords", "MFA", "updates", "least privilege", "tested backup"]\nfor i, layer in enumerate(layers, 1):\n    print(i, layer)',
     quiz: [
       {
         questionAr: "تخزين كلمات مرور للتحقق عند دخول. أداة صحيحة؟",

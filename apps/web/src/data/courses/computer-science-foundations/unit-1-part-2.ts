@@ -181,7 +181,7 @@ False False True True True`,
         code: {
           language: "python",
           snippet:
-            'def half_adder(a, b):\n    return a ^ b, a & b  # sum, carry\nfor a in [0, 1]:\n    for b in [0, 1]:\n        s, c = half_adder(a, b)\n        print(a, "+", b, "= sum", s, "carry", c)',
+            'def half_adder(a, b):\n    return a ^ b, a & b  # مجموع، حمل\nfor a in [0, 1]:\n    for b in [0, 1]:\n        s, c = half_adder(a, b)\n        print(a, "+", b, "= sum", s, "carry", c)',
           explanation: {
             ar: "نصف جامع: XOR للناتج وAND للحمل.",
             en: "Half adder: XOR for sum, AND for carry.",
@@ -351,7 +351,7 @@ False False True True True`,
       },
     ],
     playgroundMode: "readonly",
-    code: '# Sanad Academy — CS demo: logic everywhere\nlogged, admin, owner = True, False, True\nprint("can edit:", logged and (admin or owner))\nprint("half adder 1+1:", 1 ^ 1, "carry", 1 & 1)',
+    code: '# أكاديمية سند — عرض علوم حاسوب: منطق في كل مكان\nlogged, admin, owner = True, False, True\nprint("can edit:", logged and (admin or owner))\nprint("half adder 1+1:", 1 ^ 1, "carry", 1 & 1)',
     quiz: [
       {
         questionAr:
@@ -450,7 +450,7 @@ False False True True True`,
       "Compare linear and binary search and the sorting precondition.",
       "Explain bubble sort and merge sort by idea and cost.",
       "Read common Big-O classes and estimate time and memory growth.",
-      "Use recursion with a base case and debug its errors.",
+      "Use recursion with a حالة أساس and debug its errors.",
       "Check algorithm correctness with edge cases and tests.",
     ],
     explanationAr: [
@@ -463,7 +463,7 @@ False False True True True`,
       "A good algorithm is correct first, fast second, simple where possible. Linear search checks item by item: simple, works on any list, but O(n). Binary search halves the range: O(log n) but requires a sorted list. A million items: linear up to a million steps, binary about 20. The precondition is part of the algorithm, not a detail.",
       "Sorting orders data for fast later operations. Bubble sort compares neighbors and swaps repeatedly: O(n squared), fit for teaching and tiny data. Merge sort splits halves, sorts, and merges: O(n log n), scaling to millions. Language libraries use optimized hybrid sorts, but understanding the idea lets you estimate sorted cost consciously.",
       "Big-O describes cost growth with input size ignoring constants and machine detail: O(1) constant, O(log n), O(n) linear, O(n log n), O(n squared), O(2^n) exponential exploding quickly. At small n simple may win; at large growth, growth dominates. Always ask: what is n today and tomorrow? And what is the worst case, not only average?",
-      "Recursion solves a problem via a smaller copy until a base case stops: factorial, binary search, tree traversal. Without a base case or progress toward it, it collapses with stack overflow. Correctness is tested at edges: empty, single item, duplicates, reverse sorted, extreme values. An algorithm working only on your example proves nothing.",
+      "Recursion solves a problem via a smaller copy until a حالة أساس stops: factorial, binary search, tree traversal. Without a حالة أساس or progress toward it, it collapses with stack overflow. Correctness is tested at edges: empty, single item, duplicates, reverse sorted, extreme values. An algorithm working only on your example proves nothing.",
     ],
     sections: [
       {
@@ -612,17 +612,17 @@ False False True True True`,
             "اختبر خوارزميتك بقائمة حدية ثابتة: فارغة، واحد، مكررات، مرتبة، عكسية، سالبة وقصوى. كثير من الأعطال تعيش عند الحدود لا في الوسط السعيد. هذه عادة مهندسين لا ترف أكاديمي.",
           ],
           en: [
-            "Factorial 5 is 5 times factorial 4 down to factorial 0 = 1, the base case. Each call shrinks the problem a step. Traversing folders and trees, binary search, and divide and conquer are recursion in disguise. If the problem does not shrink or base case is missing, the stack overflows, diagnosed by reading the call trace.",
+            "Factorial 5 is 5 times factorial 4 down to factorial 0 = 1, the حالة أساس. Each call shrinks the problem a step. Traversing folders and trees, binary search, and divide and conquer are recursion in disguise. If the problem does not shrink or حالة أساس is missing, the stack overflows, diagnosed by reading the call trace.",
             "Test your algorithm with a fixed edge list: empty, one, duplicates, sorted, reversed, negatives and extremes. Many bugs live at boundaries, not the happy middle. This is an engineering habit, not academic luxury.",
           ],
         },
         code: {
           language: "python",
           snippet:
-            "def factorial(n):\n    if n == 0:  # base case\n        return 1\n    return n * factorial(n - 1)\nprint([factorial(n) for n in range(6)])\ndef safe_max(data):\n    return max(data) if data else None\nprint(safe_max([]), safe_max([7]), safe_max([3, 9, 9, 1]))",
+            "def factorial(n):\n    if n == 0:  # حالة أساس\n        return 1\n    return n * factorial(n - 1)\nprint([factorial(n) for n in range(6)])\ndef safe_max(data):\n    return max(data) if data else None\nprint(safe_max([]), safe_max([7]), safe_max([3, 9, 9, 1]))",
           explanation: {
             ar: "تكرار بحالة أساس وفحص حالة فارغة.",
-            en: "Recursion with base case and empty-case check.",
+            en: "Recursion with حالة أساس and empty-case check.",
           },
           expectedOutput: `[1, 1, 2, 6, 24, 120]
 None 7 9`,
@@ -631,11 +631,11 @@ None 7 9`,
           kind: "warning",
           title: {
             ar: "تحذير: تكرار بلا حالة أساس انهيار مؤكد",
-            en: "Warning: recursion without base case surely collapses",
+            en: "Warning: recursion without حالة أساس surely collapses",
           },
           body: {
             ar: "كل استدعاء يجب أن يقترب من التوقف؛ راجع حالة الأساس والتقدم قبل أي شيء آخر.",
-            en: "Every call must approach stopping; review base case and progress before anything else.",
+            en: "Every call must approach stopping; review حالة أساس and progress before anything else.",
           },
         },
       },
@@ -724,12 +724,12 @@ None 7 9`,
           ],
           en: [
             "Five test cases with expected results.",
-            "Clear base case in code.",
+            "Clear حالة أساس in code.",
           ],
         },
         hint: {
           ar: "نطاق فارغ lo أكبر من hi حالة أساس الغياب.",
-          en: "Empty range lo greater than hi is the absent base case.",
+          en: "Empty range lo greater than hi is the absent حالة أساس.",
         },
         solution: {
           language: "python",
@@ -752,7 +752,7 @@ None 7 9`,
       "Binary search O(log n) requires sorted list.",
       "Good sorting O(n log n); quadratic collapses at scale.",
       "Big-O is growth language predicting success behavior.",
-      "Recursion needs a base case and progress toward it.",
+      "Recursion needs a حالة أساس and progress toward it.",
       "Correctness is tested at edges, not only the middle.",
     ],
     glossary: [
@@ -781,7 +781,7 @@ None 7 9`,
         term: "تكرار ذاتي (Recursion)",
         definition: {
           ar: "تكرار ذاتي: حل بنسخة أصغر حتى أساس.",
-          en: "Solving via smaller copy until base case.",
+          en: "Solving via smaller copy until حالة أساس.",
         },
       },
       {
@@ -793,7 +793,7 @@ None 7 9`,
       },
     ],
     playgroundMode: "readonly",
-    code: '# Sanad Academy — CS demo: growth decides\nimport math\nn = 1_000_000\nprint("linear steps up to", n)\nprint("binary steps about", round(math.log2(n)))',
+    code: '# أكاديمية سند — عرض علوم حاسوب: نمو يقرر\nimport math\nn = 1_000_000\nprint("linear steps up to", n)\nprint("binary steps about", round(math.log2(n)))',
     quiz: [
       {
         questionAr:
@@ -940,7 +940,7 @@ None 7 9`,
         code: {
           language: "python",
           snippet:
-            'students = {101: "Sara", 102: "Omar", 103: "Lina"}\nprint(students[102])  # hash lookup, average O(1)\nfrom collections import deque\nqueue = deque(["first", "second"])\nqueue.append("third")\nprint(queue.popleft(), "served first")',
+            'students = {101: "Sara", 102: "Omar", 103: "Lina"}\nprint(students[102])  # بحث تجزئة، متوسط O(1)\nfrom collections import deque\nqueue = deque(["first", "second"])\nqueue.append("third")\nprint(queue.popleft(), "served first")',
           explanation: {
             ar: "تجزئة للبحث بمفتاح وطابور لخدمة بالترتيب.",
             en: "Hashing for key lookup, queue for ordered service.",
@@ -1044,7 +1044,7 @@ children of root: ['docs', 'photos']`,
         code: {
           language: "python",
           snippet:
-            'class Stack:\n    def __init__(self):\n        self._items = []  # implementation detail, swappable\n    def push(self, x):\n        self._items.append(x)\n    def pop(self):\n        return self._items.pop()\n    def peek(self):\n        return self._items[-1] if self._items else None\ns = Stack()\ns.push("first"); s.push("second")\nprint(s.peek(), s.pop(), s.peek())',
+            'class Stack:\n    def __init__(self):\n        self._items = []  # تفصيل تنفيذ، قابل تبديل\n    def push(self, x):\n        self._items.append(x)\n    def pop(self):\n        return self._items.pop()\n    def peek(self):\n        return self._items[-1] if self._items else None\ns = Stack()\ns.push("first"); s.push("second")\nprint(s.peek(), s.pop(), s.peek())',
           explanation: {
             ar: "نوع مجرد بواجهة ثابتة وتنفيذ مخفي.",
             en: "Abstract type with stable interface, hidden implementation.",
@@ -1125,7 +1125,7 @@ children of root: ['docs', 'photos']`,
         },
         solution: {
           language: "python",
-          code: 'tasks = {1: "write report", 2: "call client"}   # hash by id\ntoday = [2, 1]                                    # ordered ids\nundo_stack = ["deleted task 3"]                   # LIFO\nfrom collections import deque\njobs = deque(["send email", "backup"])            # FIFO\nprint(tasks[1], today, undo_stack[-1], jobs[0])',
+          code: 'tasks = {1: "write report", 2: "call client"}   # تجزئة بمعرّف\ntoday = [2, 1]                                    # معرّفات مرتبة\nundo_stack = ["deleted task 3"]                   # LIFO\nfrom collections import deque\njobs = deque(["send email", "backup"])            # FIFO\nprint(tasks[1], today, undo_stack[-1], jobs[0])',
           explanation: {
             ar: "أربعة هياكل لأربع عمليات مختلفة.",
             en: "Four structures for four different operations.",
@@ -1217,7 +1217,7 @@ children of root: ['docs', 'photos']`,
       },
     ],
     playgroundMode: "readonly",
-    code: '# Sanad Academy — CS demo: structure follows operation\nfrom collections import deque\nby_id = {7: "task"}          # hash lookup\nundo = ["edit"]              # stack\njobs = deque(["email"])      # queue\nprint(by_id[7], undo[-1], jobs[0])',
+    code: '# أكاديمية سند — عرض علوم حاسوب: هيكل يتبع عملية\nfrom collections import deque\nby_id = {7: "task"}          # بحث تجزئة\nundo = ["edit"]              # stack\njobs = deque(["email"])      # queue\nprint(by_id[7], undo[-1], jobs[0])',
     quiz: [
       {
         questionAr: "سجل مليون طالب يبحث برقم جامعي باستمرار. الهيكل الأنسب؟",

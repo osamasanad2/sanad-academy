@@ -380,7 +380,7 @@ design for everyone from the start`,
       },
     ],
     playgroundMode: "readonly",
-    code: '# Sanad Academy — CS demo: ethics checklist\nfor question in ["who benefits?", "who is harmed?",\n                 "least data?", "accessible?", "appeal path?"]:\n    print(question)',
+    code: '# أكاديمية سند — عرض علوم حاسوب: قائمة أخلاق\nfor question in ["who benefits?", "who is harmed?",\n                 "least data?", "accessible?", "appeal path?"]:\n    print(question)',
     quiz: [
       {
         questionAr: "نموذج توظيف دقة 95% إجمالا و62% لفئة. استنتاج مسؤول؟",
@@ -622,7 +622,7 @@ storage -> JSON UTF-8 + SHA-256 fingerprint`,
         code: {
           language: "python",
           snippet:
-            '# mini system core: records + logic + search\ntasks = {1: "algorithms", 2: "networks", 3: "logic"}\nlogged, owner = True, True\ncan_edit = logged and owner\ntitles = sorted(tasks.values())\nprint("can edit:", can_edit)\nprint("sorted titles:", titles)\nprint("binary search ready:", titles == sorted(titles))',
+            '# قلب نظام مصغر: سجلات + منطق + بحث\ntasks = {1: "algorithms", 2: "networks", 3: "logic"}\nlogged, owner = True, True\ncan_edit = logged and owner\ntitles = sorted(tasks.values())\nprint("can edit:", can_edit)\nprint("sorted titles:", titles)\nprint("binary search ready:", titles == sorted(titles))',
           explanation: {
             ar: "نواة نظام: هيكل ومنطق وترتيب بحث.",
             en: "System core: structure, logic, sorted search.",
@@ -836,7 +836,7 @@ verify: True`,
       },
     ],
     playgroundMode: "readonly",
-    code: '# Sanad Academy — CS demo: capstone layers\nprint("interface -> logic -> structure/algorithm -> mini CPU -> storage")\nprint("small complete scope, tested edges, documented trade-offs")',
+    code: '# أكاديمية سند — عرض علوم حاسوب: طبقات مشروع ختامي\nprint("interface -> logic -> structure/algorithm -> mini CPU -> storage")\nprint("small complete scope, tested edges, documented trade-offs")',
     quiz: [
       {
         questionAr: "مشروع ختامي قوي أساسًا يثبت ماذا؟",
@@ -1299,7 +1299,7 @@ portfolio: limits and next step`,
       },
     ],
     playgroundMode: "readonly",
-    code: '# Sanad Academy — CS demo: next step chosen consciously\nprint("foundation -> specialization -> projects -> portfolio")\nprint("measure outputs weekly; adjust by data, not mood")',
+    code: '# أكاديمية سند — عرض علوم حاسوب: خطوة تالية مختارة بوعي\nprint("foundation -> specialization -> projects -> portfolio")\nprint("measure outputs weekly; adjust by data, not mood")',
     quiz: [
       {
         questionAr: "اختيار تخصص تال بعد أساس قوي. طريقة أرشد؟",

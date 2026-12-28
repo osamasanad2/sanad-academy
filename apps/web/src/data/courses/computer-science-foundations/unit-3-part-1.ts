@@ -68,7 +68,7 @@ export const csFoundationsUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            'tape = [0, 1, 0, 1]\nhead = 0\nsteps = 0\nwhile head < len(tape):  # flip every bit, move right\n    tape[head] = 1 - tape[head]\n    head += 1\n    steps += 1\nprint("tape after:", tape, "steps:", steps, "HALT")',
+            'tape = [0, 1, 0, 1]\nhead = 0\nsteps = 0\nwhile head < len(tape):  # اقلب كل بت، تحرك يمينًا\n    tape[head] = 1 - tape[head]\n    head += 1\n    steps += 1\nprint("tape after:", tape, "steps:", steps, "HALT")',
           explanation: {
             ar: "آلة شريط تقلب بتات حتى توقف.",
             en: "Tape machine flipping bits until halt.",
@@ -157,7 +157,7 @@ export const csFoundationsUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# timeout as practical answer to undecidable halting\nimport time\ndeadline = time.time() + 0.05\ncount = 0\nwhile time.time() < deadline:\n    count += 1\nprint("stopped by timeout after iterations:", count > 0)',
+            '# مهلة كإجابة عملية لتوقف غير قابل قرار\nimport time\ndeadline = time.time() + 0.05\ncount = 0\nwhile time.time() < deadline:\n    count += 1\nprint("stopped by timeout after iterations:", count > 0)',
           explanation: {
             ar: "مهلة زمنية جواب عملي لعدم قابلية قرار عام.",
             en: "Timeout as practical answer to general undecidability.",
@@ -194,7 +194,7 @@ export const csFoundationsUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# verify fast, find hard: subset sum check\nnumbers = [3, 7, 11, 19, 25]\nproposed = [7, 19]\nprint("verify sum:", sum(proposed), "target 26:", sum(proposed) == 26)\nprint("checking a proposed solution is easy; finding one may be hard")',
+            '# تحقق سريع، إيجاد صعب: فحص مجموع مجموعة فرعية\nnumbers = [3, 7, 11, 19, 25]\nproposed = [7, 19]\nprint("verify sum:", sum(proposed), "target 26:", sum(proposed) == 26)\nprint("checking a proposed solution is easy; finding one may be hard")',
           explanation: {
             ar: "تحقق حل مقترح سريع وإيجاده قد يصعب.",
             en: "Verifying proposed solution fast; finding may be hard.",
@@ -362,7 +362,7 @@ checking a proposed solution is easy; finding one may be hard`,
       },
     ],
     playgroundMode: "readonly",
-    code: '# Sanad Academy — CS demo: limits and approximation\nprint("verify proposed schedule quickly: True")\nprint("finding optimal may be hard; approximate wisely")',
+    code: '# أكاديمية سند — عرض علوم حاسوب: حدود وتقريب\nprint("verify proposed schedule quickly: True")\nprint("finding optimal may be hard; approximate wisely")',
     quiz: [
       {
         questionAr:
@@ -630,7 +630,7 @@ checking a proposed solution is easy; finding one may be hard`,
         code: {
           language: "python",
           snippet:
-            'import sqlite3\ndb = sqlite3.connect(":memory:")\ndb.execute("CREATE TABLE accounts (name TEXT, balance INTEGER)")\ndb.executemany("INSERT INTO accounts VALUES (?, ?)", [("A", 100), ("B", 50)])\nwith db:  # transaction: all or nothing\n    db.execute("UPDATE accounts SET balance = balance - 30 WHERE name = \'A\'")\n    db.execute("UPDATE accounts SET balance = balance + 30 WHERE name = \'B\'")\nprint(list(db.execute("SELECT * FROM accounts ORDER BY name")))',
+            'import sqlite3\ndb = sqlite3.connect(":memory:")\ndb.execute("CREATE TABLE accounts (name TEXT, balance INTEGER)")\ndb.executemany("INSERT INTO accounts VALUES (?, ?)", [("A", 100), ("B", 50)])\nwith db:  # معاملة: كل أو لا شيء\n    db.execute("UPDATE accounts SET balance = balance - 30 WHERE name = \'A\'")\n    db.execute("UPDATE accounts SET balance = balance + 30 WHERE name = \'B\'")\nprint(list(db.execute("SELECT * FROM accounts ORDER BY name")))',
           explanation: {
             ar: "تحويل مال معاملة ذرية كلها أو لا شيء.",
             en: "Money transfer as atomic all-or-nothing transaction.",
@@ -803,7 +803,7 @@ checking a proposed solution is easy; finding one may be hard`,
       },
     ],
     playgroundMode: "readonly",
-    code: '# Sanad Academy — CS demo: data with integrity\nimport sqlite3\ndb = sqlite3.connect(":memory:")\ndb.execute("CREATE TABLE t (name TEXT, score INTEGER)")\ndb.executemany("INSERT INTO t VALUES (?, ?)", [("Sara", 90), ("Omar", 75)])\nprint(list(db.execute("SELECT name FROM t WHERE score >= 80")))',
+    code: '# أكاديمية سند — عرض علوم حاسوب: بيانات بسلامة\nimport sqlite3\ndb = sqlite3.connect(":memory:")\ndb.execute("CREATE TABLE t (name TEXT, score INTEGER)")\ndb.executemany("INSERT INTO t VALUES (?, ?)", [("Sara", 90), ("Omar", 75)])\nprint(list(db.execute("SELECT name FROM t WHERE score >= 80")))',
     quiz: [
       {
         questionAr: "تحويل مال خصم ولم يضف لانقطاع كهرباء. ضمان يمنع فسادا؟",
@@ -1274,7 +1274,7 @@ each wave built on open standards and abstraction`,
       },
     ],
     playgroundMode: "readonly",
-    code: '# Sanad Academy — CS demo: ideas have lineage\nlineage = ["al-Khwarizmi", "Ada Lovelace", "Turing",\n           "Shannon", "Berners-Lee", "open source"]\nprint(" -> ".join(lineage))',
+    code: '# أكاديمية سند — عرض علوم حاسوب: أفكار لها نسب\nlineage = ["al-Khwarizmi", "Ada Lovelace", "Turing",\n           "Shannon", "Berners-Lee", "open source"]\nprint(" -> ".join(lineage))',
     quiz: [
       {
         questionAr: "كلمة Algorithm مشتقة تاريخيًا من؟",

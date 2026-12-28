@@ -69,7 +69,7 @@ export const csFoundationsUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            'memory = [10, 32, 0]  # data cells\nprogram = [("LOAD", 0), ("ADD", 1), ("STORE", 2)]\nacc = 0\nfor op, addr in program:\n    if op == "LOAD":\n        acc = memory[addr]\n    elif op == "ADD":\n        acc += memory[addr]\n    elif op == "STORE":\n        memory[addr] = acc\n    print(op, addr, "acc =", acc)\nprint("memory:", memory)',
+            'memory = [10, 32, 0]  # خلايا بيانات\nprogram = [("LOAD", 0), ("ADD", 1), ("STORE", 2)]\nacc = 0\nfor op, addr in program:\n    if op == "LOAD":\n        acc = memory[addr]\n    elif op == "ADD":\n        acc += memory[addr]\n    elif op == "STORE":\n        memory[addr] = acc\n    print(op, addr, "acc =", acc)\nprint("memory:", memory)',
           explanation: {
             ar: "معالج مصغر: جلب وفك وتنفيذ بسجل تراكم.",
             en: "Tiny CPU: fetch, decode, execute with accumulator.",
@@ -137,7 +137,7 @@ memory: [10, 32, 42]`,
         code: {
           language: "python",
           snippet:
-            '# locality idea: sequential access reuses cache lines\ndata = list(range(1000))\ntotal = 0\nfor x in data:  # sequential: cache-friendly\n    total += x\nprint("sum:", total)\nprint("sequential access lets cache prefetch neighbors")',
+            '# فكرة محلية: وصول تسلسلي يعيد استخدام خطوط ذاكرة\ndata = list(range(1000))\ntotal = 0\nfor x in data:  # تسلسلي: صديق ذاكرة\n    total += x\nprint("sum:", total)\nprint("sequential access lets cache prefetch neighbors")',
           explanation: {
             ar: "وصول متتابع يستغل كاش وجلبا مسبقا.",
             en: "Sequential access exploits cache and prefetching.",
@@ -256,7 +256,7 @@ serial part caps parallel gain (Amdahl)`,
         },
         solution: {
           language: "python",
-          code: 'acc = 3\nwhile True:\n    print("acc =", acc)\n    acc -= 1  # SUB instruction\n    if acc == 0:  # conditional jump to end\n        print("acc =", acc, "halt")\n        break',
+          code: 'acc = 3\nwhile True:\n    print("acc =", acc)\n    acc -= 1  # تعليمة SUB\n    if acc == 0:  # قفز شرطي لنهاية\n        print("acc =", acc, "halt")\n        break',
           explanation: {
             ar: "قفز شرطي يصنع حلقات من تعليمات بسيطة.",
             en: "Conditional jump makes loops from simple instructions.",
@@ -348,7 +348,7 @@ serial part caps parallel gain (Amdahl)`,
       },
     ],
     playgroundMode: "readonly",
-    code: '# Sanad Academy — CS demo: instruction cycle\nacc, memory = 0, [7, 5, 0]\nfor op, addr in [("LOAD", 0), ("ADD", 1), ("STORE", 2)]:\n    acc = memory[addr] if op == "LOAD" else acc + memory[addr] if op == "ADD" else acc\n    if op == "STORE":\n        memory[addr] = acc\n    print(op, "acc", acc)\nprint(memory)',
+    code: '# أكاديمية سند — عرض علوم حاسوب: دورة تعليمة\nacc, memory = 0, [7, 5, 0]\nfor op, addr in [("LOAD", 0), ("ADD", 1), ("STORE", 2)]:\n    acc = memory[addr] if op == "LOAD" else acc + memory[addr] if op == "ADD" else acc\n    if op == "STORE":\n        memory[addr] = acc\n    print(op, "acc", acc)\nprint(memory)',
     quiz: [
       {
         questionAr:
@@ -479,7 +479,7 @@ serial part caps parallel gain (Amdahl)`,
         code: {
           language: "python",
           snippet:
-            '# round-robin scheduling simulation\ntasks = {"editor": 3, "browser": 5, "music": 2}\ntime = 0\nwhile any(tasks.values()):\n    for name in list(tasks):\n        if tasks[name] > 0:\n            tasks[name] -= 1\n            time += 1\n            print("t", time, "running", name)\nprint("all done at", time)',
+            '# محاكاة جدولة دورية\ntasks = {"editor": 3, "browser": 5, "music": 2}\ntime = 0\nwhile any(tasks.values()):\n    for name in list(tasks):\n        if tasks[name] > 0:\n            tasks[name] -= 1\n            time += 1\n            print("t", time, "running", name)\nprint("all done at", time)',
           explanation: {
             ar: "جدولة دورية بشرائح زمنية متساوية.",
             en: "Round-robin scheduling with equal time slices.",
@@ -570,7 +570,7 @@ all done at 10`,
         code: {
           language: "python",
           snippet:
-            '# page translation sketch: virtual page -> physical frame\npage_table = {0: 5, 1: 2, 2: None}  # None = swapped to disk\nfor vpage, frame in page_table.items():\n    where = f"RAM frame {frame}" if frame is not None else "on disk (swap)"\n    print("virtual page", vpage, "->", where)',
+            '# رسم ترجمة صفحة: صفحة افتراضية -> إطار فيزيائي\npage_table = {0: 5, 1: 2, 2: None}  # None = مبدل لقرص\nfor vpage, frame in page_table.items():\n    where = f"RAM frame {frame}" if frame is not None else "on disk (swap)"\n    print("virtual page", vpage, "->", where)',
           explanation: {
             ar: "جدول صفحات يترجم افتراضيا لفعلي أو قرص.",
             en: "Page table translating virtual to physical or disk.",
@@ -776,7 +776,7 @@ virtual page 2 -> on disk (swap)`,
       },
     ],
     playgroundMode: "readonly",
-    code: '# Sanad Academy — CS demo: OS at work\nimport os\nprint("pid:", os.getpid())\nprint("cwd:", os.getcwd())\nprint("apps ask the kernel; they never touch hardware directly")',
+    code: '# أكاديمية سند — عرض علوم حاسوب: نظام تشغيل في عمل\nimport os\nprint("pid:", os.getpid())\nprint("cwd:", os.getcwd())\nprint("apps ask the kernel; they never touch hardware directly")',
     quiz: [
       {
         questionAr: "جهاز بطيء جدا وRAM ممتلئة وقرص نشط باستمرار. تشخيص مرجح؟",
@@ -1011,7 +1011,7 @@ functional: 220`,
         code: {
           language: "python",
           snippet:
-            'def greet(name: str, times: int) -> str:  # type hints document intent\n    return (f"hello {name} " * times).strip()\nprint(greet("Sara", 2))\ntry:\n    print(1 + "2")\nexcept TypeError as e:\n    print("dynamic check at runtime:", e)',
+            'def greet(name: str, times: int) -> str:  # تلميحات نوع توثق نية\n    return (f"hello {name} " * times).strip()\nprint(greet("Sara", 2))\ntry:\n    print(1 + "2")\nexcept TypeError as e:\n    print("dynamic check at runtime:", e)',
           explanation: {
             ar: "تلميحات أنواع وفحص ديناميكي وقت تشغيل.",
             en: "Type hints and dynamic runtime checking.",
@@ -1224,7 +1224,7 @@ best language = best for a context`,
       },
     ],
     playgroundMode: "readonly",
-    code: '# Sanad Academy — CS demo: paradigms\nnums = [1, 2, 3, 4]\nprint("functional sum of squares:", sum(n*n for n in nums))\ntotal = 0\nfor n in nums:\n    total += n * n\nprint("procedural sum of squares:", total)',
+    code: '# أكاديمية سند — عرض علوم حاسوب: نماذج\nnums = [1, 2, 3, 4]\nprint("functional sum of squares:", sum(n*n for n in nums))\ntotal = 0\nfor n in nums:\n    total += n * n\nprint("procedural sum of squares:", total)',
     quiz: [
       {
         questionAr: "مشروع تحويلات بيانات ضخمة بتواز آمن. نمط يلمع غالبا؟",
