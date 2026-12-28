@@ -3,10 +3,8 @@ import type { CourseLesson } from "@/data/course-types";
 export const jsUnit1Part1: CourseLesson[] = [
   {
     slug: "js-basics",
-    titleAr:
-      "أساسيات JavaScript: كيف تعمل اللغة، القيم والأنواع، و`var` / `let` / `const`",
-    titleEn:
-      "JavaScript Basics: how the language runs, values and types, and `var` / `let` / `const`",
+    titleAr: "البداية الجامعية في JavaScript: أساسيات البرمجة، التثبيت، Hello World، المتغيرات والأنواع",
+    titleEn: "University start in JavaScript: programming basics, installation, Hello World, variables and types",
     summaryAr:
       "رحلة الشيفرة داخل المحرّك (التحليل، مرحلة الإنشاء ثم التنفيذ)، الأنواع الثمانية، غرائب `typeof`، الفرق الدقيق بين `var` و`let` و`const`، الـ Hoisting والمنطقة الميتة الزمنية (TDZ)، الوضع الصارم، التسمية، وقوالب النصوص.",
     summaryEn:
@@ -35,6 +33,105 @@ export const jsUnit1Part1: CourseLesson[] = [
     explanationAr: [],
     explanationEn: [],
     sections: [
+            {
+                  "title": {
+                        "ar": "البداية الجامعية 1: ما البرمجة أصلًا؟ قبل JavaScript",
+                        "en": "University start 1: what programming is, before JavaScript"
+                  },
+                  "paragraphs": {
+                        "ar": [
+                              "البرنامج (Program) مجموعة تعليمات مرتبة ينفّذها الحاسوب خطوة بعد خطوة. كل برنامج تقريبًا يعمل بثلاث مراحل: إدخال (Input) مثل كتابة اسم، ثم معالجة (Processing) مثل حساب أو مقارنة، ثم إخراج (Output) مثل طباعة نتيجة. الخوارزمية (Algorithm) هي خطة الحل مرتبة قبل كتابة الكود، مثل وصفة طبخ دقيقة.",
+                              "لغة البرمجة (JavaScript هنا) هي وسيلة كتابة هذه التعليمات بكلمات يفهمها الإنسان، ثم يحوّلها مترجم (Compiler) أو مفسّر (Interpreter) إلى تعليمات يفهمها المعالج. الخطأ (Error) جزء طبيعي من التعلم: رسالة الخطأ تخبرك أين المشكلة غالبًا، فاقرأها بهدوء ولا تخف منها."
+                        ],
+                        "en": [
+                              "A program is an ordered set of instructions a computer executes step by step. Almost every program does input, processing, then output. An algorithm is the ordered plan before writing code, like a precise recipe.",
+                              "A programming language (JavaScript here) lets humans write those instructions; a compiler or interpreter turns them into machine instructions. Errors are a normal part of learning: read the message calmly, it usually points at the problem."
+                        ]
+                  }
+            },
+            {
+                  "title": {
+                        "ar": "البداية الجامعية 2: تثبيت JavaScript والمحرر خطوة بخطوة",
+                        "en": "University start 2: install JavaScript and the editor"
+                  },
+                  "paragraphs": {
+                        "ar": [
+                              "لا تحتاج تثبيتًا للبدء في المتصفح: كل متصفح حديث يشغّل JavaScript. وللتشغيل من الطرفية ثبّت Node.js من nodejs.org ثم تحقق بـ node --version. ثبّت محرر VS Code من code.visualstudio.com وافتح مجلد مشروعك فيه.",
+                              "المحرر (Editor) هو برنامج كتابة الكود، وأشهره VS Code: يلوّن الكلمات، ويكمل الكتابة، وينبّه للأخطاء. أنشئ مجلدًا خاصًا بتمارينك، وافتحه في المحرر، واحفظ كل تمرين في ملف مستقل حتى تبني عادة تنظيم من أول يوم."
+                        ],
+                        "en": [
+                              "No install is needed in the browser. For terminal runs install Node.js from nodejs.org and check node --version. Install VS Code and open your project folder in it.",
+                              "The editor is where you write code; VS Code is the most common, with coloring, completion, and error hints. Create a folder for your exercises, open it in the editor, and save each exercise in its own file."
+                        ]
+                  }
+            },
+            {
+                  "title": {
+                        "ar": "البداية الجامعية 3: أول كود Hello World في JavaScript",
+                        "en": "University start 3: your first Hello World in JavaScript"
+                  },
+                  "paragraphs": {
+                        "ar": [
+                              "أنشئ ملفًا اسمه hello.js واكتب الكود التالي كما هو، ثم شغّله بالأمر: node hello.js. إذا ظهرت عبارة Hello, World! فقد كتبت وشغّلت أول برنامج لك بنجاح، وهي البداية التقليدية في الجامعات منذ عقود."
+                        ],
+                        "en": [
+                              "Create a file named hello.js, write this code exactly, then run: node hello.js. Seeing Hello, World! means your first program works — the traditional university starting point."
+                        ]
+                  },
+                  "code": {
+                        "language": "javascript",
+                        "snippet": "console.log(\"Hello, World!\");",
+                        "explanation": {
+                              "ar": "console.log تعني «اطبع في وحدة التحكم»، والنص بين التنصيص، والفاصلة المنقوطة تنهي الجملة. في المتصفح افتح أدوات المطور ثم Console لترى النتيجة.",
+                              "en": "console.log prints to the console; the quoted part is text and the semicolon ends the statement. In a browser, open DevTools Console to see it."
+                        },
+                        "expectedOutput": "Hello, World!"
+                  }
+            },
+            {
+                  "title": {
+                        "ar": "البداية الجامعية 4: المتغيرات ثم أنواعها بالتفصيل",
+                        "en": "University start 4: variables, then their types in detail"
+                  },
+                  "paragraphs": {
+                        "ar": [
+                              "المتغير (Variable) اسم نعطيه لقيمة مخزّنة في الذاكرة حتى نستخدمها لاحقًا، مثل بطاقة على صندوق. نختار اسمًا واضحًا يصف المحتوى (age أوضح من x)، وبلا مسافات، وغالبًا بحروف إنجليزية. علامة = في أغلب اللغات تعني «خزّن القيمة في المتغير» لا «يساوي» كما في الرياضيات.",
+                              "أنواع JavaScript الأساسية: string للنص، number لكل الأرقام الصحيحة والعشرية، boolean لقيم true/false، undefined لمتغير بلا قيمة بعد، null لقيمة فارغة مقصودة، وobject للمجموعات. النص بين تنصيص والرقم بلا تنصيص.",
+                              "جرّب بنفسك: غيّر الاسم والعمر في المثال التالي وشغّله، ثم جرّب وضع رقم بين تنصيص ولاحظ الفرق في النوع والسلوك."
+                        ],
+                        "en": [
+                              "A variable is a name for a value stored in memory, like a label on a box. Choose clear names without spaces. In most languages = means store this value, not mathematical equality.",
+                              "Core JavaScript types: string, number for integers and decimals, boolean, undefined, null, and object. Text uses quotes; numbers do not.",
+                              "Try it: change the name and age below and run again, then put a number in quotes and notice the difference."
+                        ]
+                  },
+                  "code": {
+                        "language": "javascript",
+                        "snippet": "let name = \"سارة\";\nconst age = 20;\nlet isStudent = true;\nconsole.log(name, age, isStudent);",
+                        "explanation": {
+                              "ar": "شرح سطرًا سطرًا: (1) let تنشئ متغيرًا قابلًا للتغيير يخزّن نصًا. (2) const تنشئ ثابتًا لا يُعاد إسناده، وهنا عدد. (3) true قيمة منطقية. (4) console.log يعرض القيم. استخدم const افتراضيًا وlet عند الحاجة للتغيير، وتجنب var في الكود الحديث.",
+                              "en": "Line by line: let creates a changeable variable, const a constant that cannot be reassigned, true is boolean, and console.log prints. Prefer const, use let when changing, avoid var."
+                        },
+                        "expectedOutput": "سارة 20 true"
+                  }
+            },
+            {
+                  "title": {
+                        "ar": "البداية الجامعية 5: خريطة الترتيب بعد ذلك",
+                        "en": "University start 5: the order from here"
+                  },
+                  "paragraphs": {
+                        "ar": [
+                              "بعد المتغيرات والأنواع يأتي الترتيب الجامعي الكامل: الشروط (Conditions) لاتخاذ القرارات، ثم الحلقات (Loops) للتكرار، ثم الدوال (Functions) لتغليف الخطوات المتكررة، ثم هياكل البيانات (Data Structures) لتنظيم مجموعات القيم كالقوائم والقواميس، ثم معالجة الأخطاء (Error Handling) للتعامل الآمن مع ما يفشل بدل انهيار البرنامج، ثم الملفات والوحدات والمكتبات، ثم البرمجة كائنية التوجه (OOP)، ثم الموضوعات المتقدمة والتفاصيل الداخلية أخيرًا. ستجدها في دروس هذا الكورس بهذا الترتيب المنطقي.",
+                              "الموضوعات المتقدمة مثل البرمجة كائنية التوجه (OOP) والتفاصيل الداخلية للغة تأتي لاحقًا بعد إتقان الأساسيات، لأنها تُبنى عليها. إذا واجهت مصطلحًا صعبًا في بقية هذا الدرس فارجع إليه بعد الدروس الأساسية؛ لن يفوتك شيء."
+                        ],
+                        "en": [
+                              "After variables and types comes the usual university order: conditions for decisions, loops for repetition, then functions to package repeated steps under one reusable name. The next lessons in this unit follow that order.",
+                              "Advanced topics such as OOP and language internals come later, built on these basics. If a term later in this lesson feels hard, return to it after the basic lessons; nothing will be lost."
+                        ]
+                  }
+            }
+      ,
       {
         title: {
           ar: "ابدأ من هنا: مثال سهل أولًا قبل أي تفصيل متقدم",

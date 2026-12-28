@@ -3,8 +3,8 @@ import type { CourseLesson } from "@/data/course-types";
 export const tsUnit1Part1Lessons: CourseLesson[] = [
   {
     slug: "typescript-setup-tsconfig",
-    titleAr: "إعداد TypeScript وبنية tsconfig.json",
-    titleEn: "TypeScript Setup and tsconfig.json Architecture",
+    titleAr: "البداية الجامعية في TypeScript: أساسيات البرمجة، التثبيت، Hello World، المتغيرات والأنواع",
+    titleEn: "University start in TypeScript: programming basics, installation, Hello World, variables and types",
     summaryAr:
       "فهم التصنيف البنيوي للأنواع ومحوها وقت الترجمة، وتكوين مترجم tsc وخيارات الوضع الصارم وخريطة الترحيل التدريجي من JavaScript.",
     summaryEn:
@@ -44,6 +44,105 @@ export const tsUnit1Part1Lessons: CourseLesson[] = [
       "When migrating an existing JavaScript codebase, an incremental approach works best: enable allowJs, checkJs, and noEmit first, convert high-risk modules to .ts one directory at a time, and tighten strictness flags progressively. This prevents disruptive big-bang rewrites while delivering immediate bug detection during everyday development.",
     ],
     sections: [
+            {
+                  "title": {
+                        "ar": "البداية الجامعية 1: ما البرمجة أصلًا؟ قبل TypeScript",
+                        "en": "University start 1: what programming is, before TypeScript"
+                  },
+                  "paragraphs": {
+                        "ar": [
+                              "البرنامج (Program) مجموعة تعليمات مرتبة ينفّذها الحاسوب خطوة بعد خطوة. كل برنامج تقريبًا يعمل بثلاث مراحل: إدخال (Input) مثل كتابة اسم، ثم معالجة (Processing) مثل حساب أو مقارنة، ثم إخراج (Output) مثل طباعة نتيجة. الخوارزمية (Algorithm) هي خطة الحل مرتبة قبل كتابة الكود، مثل وصفة طبخ دقيقة.",
+                              "لغة البرمجة (TypeScript هنا) هي وسيلة كتابة هذه التعليمات بكلمات يفهمها الإنسان، ثم يحوّلها مترجم (Compiler) أو مفسّر (Interpreter) إلى تعليمات يفهمها المعالج. الخطأ (Error) جزء طبيعي من التعلم: رسالة الخطأ تخبرك أين المشكلة غالبًا، فاقرأها بهدوء ولا تخف منها."
+                        ],
+                        "en": [
+                              "A program is an ordered set of instructions a computer executes step by step. Almost every program does input, processing, then output. An algorithm is the ordered plan before writing code, like a precise recipe.",
+                              "A programming language (TypeScript here) lets humans write those instructions; a compiler or interpreter turns them into machine instructions. Errors are a normal part of learning: read the message calmly, it usually points at the problem."
+                        ]
+                  }
+            },
+            {
+                  "title": {
+                        "ar": "البداية الجامعية 2: تثبيت TypeScript والمحرر خطوة بخطوة",
+                        "en": "University start 2: install TypeScript and the editor"
+                  },
+                  "paragraphs": {
+                        "ar": [
+                              "ثبّت Node.js من nodejs.org وتحقق بـ node --version وnpm --version، ثم ثبّت TypeScript في مشروعك بـ npm install -D typescript وتحقق بـ npx tsc --version. ثبّت VS Code؛ دعمه المدمج لـ TypeScript ممتاز ويعرض الأخطاء أثناء الكتابة.",
+                              "المحرر (Editor) هو برنامج كتابة الكود، وأشهره VS Code: يلوّن الكلمات، ويكمل الكتابة، وينبّه للأخطاء. أنشئ مجلدًا خاصًا بتمارينك، وافتحه في المحرر، واحفظ كل تمرين في ملف مستقل حتى تبني عادة تنظيم من أول يوم."
+                        ],
+                        "en": [
+                              "Install Node.js, check node --version and npm --version, then npm install -D typescript and npx tsc --version. Install VS Code for built-in TypeScript support.",
+                              "The editor is where you write code; VS Code is the most common, with coloring, completion, and error hints. Create a folder for your exercises, open it in the editor, and save each exercise in its own file."
+                        ]
+                  }
+            },
+            {
+                  "title": {
+                        "ar": "البداية الجامعية 3: أول كود Hello World في TypeScript",
+                        "en": "University start 3: your first Hello World in TypeScript"
+                  },
+                  "paragraphs": {
+                        "ar": [
+                              "أنشئ ملفًا اسمه hello.ts واكتب الكود التالي كما هو، ثم شغّله بالأمر: npx tsc hello.ts && node hello.js. إذا ظهرت عبارة Hello, World! فقد كتبت وشغّلت أول برنامج لك بنجاح، وهي البداية التقليدية في الجامعات منذ عقود."
+                        ],
+                        "en": [
+                              "Create a file named hello.ts, write this code exactly, then run: npx tsc hello.ts && node hello.js. Seeing Hello, World! means your first program works — the traditional university starting point."
+                        ]
+                  },
+                  "code": {
+                        "language": "typescript",
+                        "snippet": "const message: string = \"Hello, World!\";\nconsole.log(message);",
+                        "explanation": {
+                              "ar": "شرح سطرًا سطرًا: (1) const تنشئ ثابتًا اسمه message، و: string تعني أن نوعه نص، و= تخزّن النص. (2) console.log يطبع قيمة message. المترجم tsc يحوّل الملف إلى JavaScript ثم يشغّله Node.",
+                              "en": "Line by line: const creates message, : string declares its type, = stores the text, and console.log prints it. tsc compiles to JavaScript, then Node runs it."
+                        },
+                        "expectedOutput": "Hello, World!"
+                  }
+            },
+            {
+                  "title": {
+                        "ar": "البداية الجامعية 4: المتغيرات ثم أنواعها بالتفصيل",
+                        "en": "University start 4: variables, then their types in detail"
+                  },
+                  "paragraphs": {
+                        "ar": [
+                              "المتغير (Variable) اسم نعطيه لقيمة مخزّنة في الذاكرة حتى نستخدمها لاحقًا، مثل بطاقة على صندوق. نختار اسمًا واضحًا يصف المحتوى (age أوضح من x)، وبلا مسافات، وغالبًا بحروف إنجليزية. علامة = في أغلب اللغات تعني «خزّن القيمة في المتغير» لا «يساوي» كما في الرياضيات.",
+                              "أنواع TypeScript الأساسية: string للنص، number للأرقام، boolean للمنطقي، وnull/undefined للفراغ. كتابة النوع صراحة (: string) اختيارية غالبًا لأن TypeScript تستنتجه من القيمة، لكنها مفيدة للتعلم والوضوح.",
+                              "جرّب بنفسك: غيّر الاسم والعمر في المثال التالي وشغّله، ثم جرّب وضع رقم بين تنصيص ولاحظ الفرق في النوع والسلوك."
+                        ],
+                        "en": [
+                              "A variable is a name for a value stored in memory, like a label on a box. Choose clear names without spaces. In most languages = means store this value, not mathematical equality.",
+                              "Core types: string, number, boolean, null/undefined. Explicit annotations are often optional because TypeScript infers types, but they help learning and clarity.",
+                              "Try it: change the name and age below and run again, then put a number in quotes and notice the difference."
+                        ]
+                  },
+                  "code": {
+                        "language": "typescript",
+                        "snippet": "let name: string = \"سارة\";\nconst age: number = 20;\nlet isStudent: boolean = true;\nconsole.log(name, age, isStudent);",
+                        "explanation": {
+                              "ar": "شرح سطرًا سطرًا: كل متغير يُكتب اسمه ثم : ثم نوعه ثم = ثم القيمة. name نص، age رقم، isStudent منطقي. لو كتبت age: number = \"عشرون\" سيعترض المترجم قبل التشغيل، وهذا هو هدف TypeScript: اكتشاف الخطأ مبكرًا.",
+                              "en": "Each variable is name, colon, type, equals, value. Assigning text to a number variable makes the compiler complain before running — catching errors early is TypeScript's point."
+                        },
+                        "expectedOutput": "سارة 20 true"
+                  }
+            },
+            {
+                  "title": {
+                        "ar": "البداية الجامعية 5: خريطة الترتيب بعد ذلك",
+                        "en": "University start 5: the order from here"
+                  },
+                  "paragraphs": {
+                        "ar": [
+                              "بعد المتغيرات والأنواع يأتي الترتيب الجامعي الكامل: الشروط (Conditions) لاتخاذ القرارات، ثم الحلقات (Loops) للتكرار، ثم الدوال (Functions) لتغليف الخطوات المتكررة، ثم هياكل البيانات (Data Structures) لتنظيم مجموعات القيم كالقوائم والقواميس، ثم معالجة الأخطاء (Error Handling) للتعامل الآمن مع ما يفشل بدل انهيار البرنامج، ثم الملفات والوحدات والمكتبات، ثم البرمجة كائنية التوجه (OOP)، ثم الموضوعات المتقدمة والتفاصيل الداخلية أخيرًا. ستجدها في دروس هذا الكورس بهذا الترتيب المنطقي.",
+                              "الموضوعات المتقدمة مثل البرمجة كائنية التوجه (OOP) والتفاصيل الداخلية للغة تأتي لاحقًا بعد إتقان الأساسيات، لأنها تُبنى عليها. إذا واجهت مصطلحًا صعبًا في بقية هذا الدرس فارجع إليه بعد الدروس الأساسية؛ لن يفوتك شيء."
+                        ],
+                        "en": [
+                              "After variables and types comes the usual university order: conditions for decisions, loops for repetition, then functions to package repeated steps under one reusable name. The next lessons in this unit follow that order.",
+                              "Advanced topics such as OOP and language internals come later, built on these basics. If a term later in this lesson feels hard, return to it after the basic lessons; nothing will be lost."
+                        ]
+                  }
+            }
+      ,
       {
         "title": {
           "ar": "ابدأ عمليًا أولًا: أول نوع يمسك أول خطأ",

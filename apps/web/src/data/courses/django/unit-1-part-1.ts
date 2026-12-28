@@ -49,6 +49,65 @@ export const djangoUnit1Part1Lessons: CourseLesson[] = [
       "Finally, distinguish two concepts every beginner confuses: a **project** is the container of site-wide configuration (`settings.py`, the root URLconf, and the WSGI/ASGI entry points), while an **app** is a self-contained functional unit inside the project (such as `courses` or `accounts`) holding its own models, views, templates, and tests, theoretically portable to another project. One project contains many apps, and a good app focuses on a single domain. Practically, never install Django globally on your machine; create a virtual environment per project and install a pinned version range (`Django>=5.1,<6.0`, as in the Academy project) so the same code runs identically on your machine, a teammate's machine, and production, with no version surprises.",
     ],
     sections: [
+        {
+          "title": {
+            "ar": "من الصفر بلا خلفية 1: ما Django؟",
+            "en": "From zero, no background 1: what is Django?"
+          },
+          "paragraphs": {
+            "ar": [
+              "إطار Python لبناء مواقع وخلفية كاملة بسرعة وأمان، مع قاعدة بيانات ولوحة إدارة جاهزة.",
+              "هذا الكورس مصمم لمن يبدأ من الصفر بلا أي خلفية سابقة: كل مصطلح جديد يُشرح بلغة بسيطة عند أول ظهوره مع اسمه الإنجليزي، وكل خطوة تُنفّذ أمامك قبل الانتقال لما بعدها. إذا شعرت أن مصطلحًا مرّ دون شرح فهذا خلل نصلحه، لا نقص فيك."
+            ],
+            "en": [
+              "This course starts from zero with no prior background: every new term is explained simply at first use, and each step is done in front of you before moving on."
+            ]
+          }
+        },
+        {
+          "title": {
+            "ar": "من الصفر بلا خلفية 2: تجهيز أدوات Django خطوة بخطوة",
+            "en": "From zero 2: set up Django tools step by step"
+          },
+          "paragraphs": {
+            "ar": [
+              "ثبّت Python ثم أنشئ بيئة افتراضية python -m venv .venv وفعّلها، ثم pip install django وأنشئ مشروعًا بـ django-admin startproject mysite ثم python manage.py runserver. ثبّت VS Code.",
+              "المحرر (Editor) برنامج كتابة الكود وأشهره VS Code من code.visualstudio.com: يلوّن وينبّه ويكمل. الطرفية (Terminal) نافذة كتابة الأوامر النصية. أنشئ مجلدًا خاصًا بتمارين هذا الكورس وافتحه في المحرر من أول يوم."
+            ],
+            "en": [
+              "VS Code is the usual editor; the terminal is where you type commands. Create a folder for this course's exercises and open it in the editor from day one."
+            ]
+          }
+        },
+        {
+          "title": {
+            "ar": "من الصفر بلا خلفية 3: أول نجاح عملي في Django",
+            "en": "From zero 3: your first practical success in Django"
+          },
+          "paragraphs": {
+            "ar": [
+              "افتح الرابط المحلي الذي يطبعه الخادم وسترى صفحة نجاح التثبيت؛ هذا Hello World الخاص بـDjango.",
+              "لا تنتقل للدرس التالي قبل تنفيذ هذه الخطوة بنفسك ورؤية النتيجة بعينك؛ النجاح الصغير الأول هو وقود الاستمرار، والجامعات تبدأ به دائمًا قبل النظريات."
+            ],
+            "en": [
+              "Do this step yourself and see the result before moving on; the first small success fuels everything after."
+            ]
+          }
+        },
+        {
+          "title": {
+            "ar": "من الصفر بلا خلفية 4: خريطة الترتيب حتى المتقدم",
+            "en": "From zero 4: the order through to advanced"
+          },
+          "paragraphs": {
+            "ar": [
+              "الترتيب المنطقي الذي يتبعه هذا الكورس: Python من الصفر ثم HTML ثم صفحات Django وروابطها ثم النماذج وقاعدة البيانات ومعالجة الأخطاء ثم المتقدم. وستجد هياكل البيانات (Data Structures: طرق تنظيم البيانات) ومعالجة الأخطاء (Error Handling: التعامل الآمن مع ما يفشل) في موضعهما الطبيعي قبل الموضوعات المتقدمة، لأن المتقدم يُبنى على الأساسي لا قبله."
+            ],
+            "en": [
+              "The course follows a logical order from basics through data structures and error handling to advanced topics, because advanced builds on basics."
+            ]
+          }
+        },
       {
         title: {
           ar: "إنشاء المشروع: بيئة افتراضية وتثبيت مضبوط وخادم التطوير",

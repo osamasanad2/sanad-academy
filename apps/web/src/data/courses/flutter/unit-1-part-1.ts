@@ -50,6 +50,65 @@ export const flutterUnit1Part1Lessons: CourseLesson[] = [
       "For modeling data and behavior the tools are graduated: **classes** with final fields, named constructors and required named parameters are the foundation, usually as immutable value objects with copyWith producing modified copies. **Mixins** add shared behavior without multiple inheritance: class Bird with Flyable gains flight without being a 'kind of' flying class. **Extensions** add methods to types you do not own—extension on String gives you 'hello'.capitalized—and they are the secret behind many comfortable Flutter APIs. Above that came **records**, lightweight composite values (String, int) or ({String name, int age}) with structural equality, and **patterns** to destructure and check them in a compiler-enforced exhaustive switch, especially with sealed classes modeling states like loading/success/error without a default branch hiding forgotten cases. Finally, the async preview: Future<T> is a promise of a coming value, and async/await write waiting for it in synchronous-looking syntax; we go deep in the data unit, but you will meet them from the first network call.",
     ],
     sections: [
+        {
+          "title": {
+            "ar": "من الصفر بلا خلفية 1: ما Flutter؟",
+            "en": "From zero, no background 1: what is Flutter?"
+          },
+          "paragraphs": {
+            "ar": [
+              "أداة Google لبناء تطبيقات هاتف وويب وسطح مكتب من كود واحد بلغة Dart.",
+              "هذا الكورس مصمم لمن يبدأ من الصفر بلا أي خلفية سابقة: كل مصطلح جديد يُشرح بلغة بسيطة عند أول ظهوره مع اسمه الإنجليزي، وكل خطوة تُنفّذ أمامك قبل الانتقال لما بعدها. إذا شعرت أن مصطلحًا مرّ دون شرح فهذا خلل نصلحه، لا نقص فيك."
+            ],
+            "en": [
+              "This course starts from zero with no prior background: every new term is explained simply at first use, and each step is done in front of you before moving on."
+            ]
+          }
+        },
+        {
+          "title": {
+            "ar": "من الصفر بلا خلفية 2: تجهيز أدوات Flutter خطوة بخطوة",
+            "en": "From zero 2: set up Flutter tools step by step"
+          },
+          "paragraphs": {
+            "ar": [
+              "ثبّت Flutter SDK من flutter.dev وشغّل flutter doctor لمعرفة النواقص، ثم flutter create my_app وflutter run. ثبّت VS Code مع إضافة Flutter.",
+              "المحرر (Editor) برنامج كتابة الكود وأشهره VS Code من code.visualstudio.com: يلوّن وينبّه ويكمل. الطرفية (Terminal) نافذة كتابة الأوامر النصية. أنشئ مجلدًا خاصًا بتمارين هذا الكورس وافتحه في المحرر من أول يوم."
+            ],
+            "en": [
+              "VS Code is the usual editor; the terminal is where you type commands. Create a folder for this course's exercises and open it in the editor from day one."
+            ]
+          }
+        },
+        {
+          "title": {
+            "ar": "من الصفر بلا خلفية 3: أول نجاح عملي في Flutter",
+            "en": "From zero 3: your first practical success in Flutter"
+          },
+          "paragraphs": {
+            "ar": [
+              "غيّر نص الشاشة في lib/main.dart إلى Hello, World! واحفظ وشاهد التحديث السريع.",
+              "لا تنتقل للدرس التالي قبل تنفيذ هذه الخطوة بنفسك ورؤية النتيجة بعينك؛ النجاح الصغير الأول هو وقود الاستمرار، والجامعات تبدأ به دائمًا قبل النظريات."
+            ],
+            "en": [
+              "Do this step yourself and see the result before moving on; the first small success fuels everything after."
+            ]
+          }
+        },
+        {
+          "title": {
+            "ar": "من الصفر بلا خلفية 4: خريطة الترتيب حتى المتقدم",
+            "en": "From zero 4: the order through to advanced"
+          },
+          "paragraphs": {
+            "ar": [
+              "الترتيب المنطقي الذي يتبعه هذا الكورس: أساسيات البرمجة ثم Dart (متغيرات وأنواع وشروط وحلقات ودوال) ثم ويدجت Flutter والتخطيط ثم الحالة والبيانات ومعالجة الأخطاء ثم المتقدم. وستجد هياكل البيانات (Data Structures: طرق تنظيم البيانات) ومعالجة الأخطاء (Error Handling: التعامل الآمن مع ما يفشل) في موضعهما الطبيعي قبل الموضوعات المتقدمة، لأن المتقدم يُبنى على الأساسي لا قبله."
+            ],
+            "en": [
+              "The course follows a logical order from basics through data structures and error handling to advanced topics, because advanced builds on basics."
+            ]
+          }
+        },
       {
         title: {
           ar: "ابدأ من هنا: مثال سهل أولًا قبل أي تفصيل متقدم",

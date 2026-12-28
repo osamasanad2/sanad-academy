@@ -4,13 +4,13 @@ export const goUnit1Part1Lessons: CourseLesson[] = [
   {
     slug: "go-mental-model",
     titleAr:
-      "النموذج الذهني لـ`Go`: بساطة متعمدة، وترجمة أصلية سريعة، وجمع قمامة، وثنائي تنفيذي واحد",
+      "البداية الجامعية في Go: أساسيات البرمجة، التثبيت، Hello World، المتغيرات والأنواع",
     titleEn:
-      "The Go mental model: deliberate simplicity, fast native compilation, garbage collection, and a single binary",
+      "University start in Go: programming basics, installation, Hello World, variables and types",
     summaryAr:
-      "مدخل دورة `Go` في مجال اللغات (`Languages Domain`)، لغة المسارات التي تبني أنظمة تعمل طويلًا تحت ضغط: خدمات خلفية (`Backend Services`) وواجهات برمجية، وأدوات بنية تحتية وسحابية (`Cloud` و`DevOps`) على غرار `Docker` و`Kubernetes` و`Terraform` المكتوبة بها، وبرامج شبكية وخدمات مصغرة (`Microservices`) تحتاج إقلاعًا فوريًا وبصمة ذاكرة صغيرة. من جاء من `C#` أو `Java` سيجد عقدًا مألوفًا جزئيًا — أنواع صارمة وجمع قمامة (`GC`) ومكتبة قياسية غنية — لكن بفلسفة معاكسة في مواضع جوهرية: لا أصناف ولا وراثة ولا استثناءات، بل تراكيب (`Structs`) وواجهات ضمنية (`Implicit Interfaces`) وقيم أخطاء صريحة، ولغة صغيرة تُتقَن مواصفاتها كلها في أيام. نبني هنا النموذج الذهني الذي يفسّر كل ما يأتي: كيف تُترجم الشيفرة مباشرة إلى ثنائي تنفيذي أصلي (`Native Binary`) واحد بلا آلة افتراضية، وكيف يدير جامع القمامة الذاكرة بزمن توقف شبه معدوم، ولماذا البساطة في `Go` قرار هندسي مقصود لا نقص إمكانات، مع مقارنة صادقة بـ`Java` و`C#` و`Rust`.",
+      "يبدأ الدرس بداية جامعية: أساسيات البرمجة، ثم تثبيت اللغة والمحرر، ثم أول كود Hello World، ثم المتغيرات وأنواعها بالتفصيل، قبل أي موضوع متقدم. مدخل دورة `Go` في مجال اللغات (`Languages Domain`)، لغة المسارات التي تبني أنظمة تعمل طويلًا تحت ضغط: خدمات خلفية (`Backend Services`) وواجهات برمجية، وأدوات بنية تحتية وسحابية (`Cloud` و`DevOps`) على غرار `Docker` و`Kubernetes` و`Terraform` المكتوبة بها، وبرامج شبكية وخدمات مصغرة (`Microservices`) تحتاج إقلاعًا فوريًا وبصمة ذاكرة صغيرة. من جاء من `C#` أو `Java` سيجد عقدًا مألوفًا جزئيًا — أنواع صارمة وجمع قمامة (`GC`) ومكتبة قياسية غنية — لكن بفلسفة معاكسة في مواضع جوهرية: لا أصناف ولا وراثة ولا استثناءات، بل تراكيب (`Structs`) وواجهات ضمنية (`Implicit Interfaces`) وقيم أخطاء صريحة، ولغة صغيرة تُتقَن مواصفاتها كلها في أيام. نبني هنا النموذج الذهني الذي يفسّر كل ما يأتي: كيف تُترجم الشيفرة مباشرة إلى ثنائي تنفيذي أصلي (`Native Binary`) واحد بلا آلة افتراضية، وكيف يدير جامع القمامة الذاكرة بزمن توقف شبه معدوم، ولماذا البساطة في `Go` قرار هندسي مقصود لا نقص إمكانات، مع مقارنة صادقة بـ`Java` و`C#` و`Rust`.",
     summaryEn:
-      "The entry to the Go course in the languages domain, serving the paths that build systems running long under pressure: backend services and APIs, cloud and DevOps infrastructure tools in the spirit of Docker, Kubernetes, and Terraform written in it, and networked programs and microservices needing instant startup and a small memory footprint. Coming from C# or Java you will find a partly familiar contract—strict types, garbage collection (GC), and a rich standard library—but with an opposite philosophy in essential places: no classes, inheritance, or exceptions, but structs, implicit interfaces, and explicit error values, in a small language whose whole specification can be mastered in days. Here we build the mental model explaining everything ahead: how code compiles directly to a single native binary with no virtual machine, how the garbage collector manages memory with near-zero pause time, and why simplicity in Go is a deliberate engineering decision rather than missing capability, with an honest comparison against Java, C#, and Rust.",
+      "Starts university-style: programming basics, installing the language and editor, your first Hello World, then variables and their types in detail, before any advanced topic. The entry to the Go course in the languages domain, serving the paths that build systems running long under pressure: backend services and APIs, cloud and DevOps infrastructure tools in the spirit of Docker, Kubernetes, and Terraform written in it, and networked programs and microservices needing instant startup and a small memory footprint. Coming from C# or Java you will find a partly familiar contract—strict types, garbage collection (GC), and a rich standard library—but with an opposite philosophy in essential places: no classes, inheritance, or exceptions, but structs, implicit interfaces, and explicit error values, in a small language whose whole specification can be mastered in days. Here we build the mental model explaining everything ahead: how code compiles directly to a single native binary with no virtual machine, how the garbage collector manages memory with near-zero pause time, and why simplicity in Go is a deliberate engineering decision rather than missing capability, with an honest comparison against Java, C#, and Rust.",
     duration: "140 دقيقة",
     source: "https://go.dev/doc/",
     prerequisitesAr: [
@@ -50,6 +50,106 @@ export const goUnit1Part1Lessons: CourseLesson[] = [
       "An honest comparison starts by admitting strengths and weaknesses together. Against Java and C#: Go leads in language simplicity, compilation and startup speed, binary size, memory footprint, and its built-in concurrency model (goroutines and channels), while the two platforms lead in language expressiveness—properties, events, LINQ, queries—in deeper enterprise systems and business libraries, and in peak performance after long JIT warm-up. Against Rust: Go leads in development speed, learning curve, and daily productivity, while Rust leads in full memory control with no collector at all and stronger compile-time safety guarantees, at a complexity cost that slows many teams. The professional conclusion: Go is not the 'best language' but an ideal tool for network services, infrastructure tools, and teams wanting boring, reliable code built fast and shipped as one file; whoever chooses it for that reason chooses rightly, and whoever asks it for C# expressiveness or Rust control will be disappointed through no fault of its own.",
     ],
     sections: [
+      {
+        title: {
+          ar: "البداية الجامعية 1: ما البرمجة أصلًا؟ قبل Go",
+          en: "University start 1: what programming is, before Go",
+        },
+        paragraphs: {
+          ar: [
+            "البرنامج (Program) مجموعة تعليمات مرتبة ينفّذها الحاسوب خطوة بعد خطوة. كل برنامج تقريبًا يعمل بثلاث مراحل: إدخال (Input) مثل كتابة اسم، ثم معالجة (Processing) مثل حساب أو مقارنة، ثم إخراج (Output) مثل طباعة نتيجة. الخوارزمية (Algorithm) هي خطة الحل مرتبة قبل كتابة الكود، مثل وصفة طبخ دقيقة.",
+            "لغة البرمجة (Go هنا) هي وسيلة كتابة هذه التعليمات بكلمات يفهمها الإنسان، ثم يحوّلها مترجم (Compiler) أو مفسّر (Interpreter) إلى تعليمات يفهمها المعالج. الخطأ (Error) جزء طبيعي من التعلم: رسالة الخطأ تخبرك أين المشكلة غالبًا، فاقرأها بهدوء ولا تخف منها.",
+          ],
+          en: [
+            "A program is an ordered set of instructions a computer executes step by step. Almost every program does input, processing, then output. An algorithm is the ordered plan before writing code, like a precise recipe.",
+            "A programming language (Go here) lets humans write those instructions; a compiler or interpreter turns them into machine instructions. Errors are a normal part of learning: read the message calmly, it usually points at the problem.",
+          ],
+        },
+      },
+      {
+        title: {
+          ar: "البداية الجامعية 2: تثبيت Go والمحرر خطوة بخطوة",
+          en: "University start 2: install Go and the editor",
+        },
+        paragraphs: {
+          ar: [
+            "ثبّت Go من go.dev/dl ثم تحقق بـ go version. ثبّت VS Code مع إضافة Go الرسمية، وستقترح تثبيت أدوات مساعدة عند أول فتح لملف .go.",
+            "المحرر (Editor) هو برنامج كتابة الكود، وأشهره VS Code: يلوّن الكلمات، ويكمل الكتابة، وينبّه للأخطاء. أنشئ مجلدًا خاصًا بتمارينك، وافتحه في المحرر، واحفظ كل تمرين في ملف مستقل حتى تبني عادة تنظيم من أول يوم.",
+          ],
+          en: [
+            "Install Go from go.dev/dl and check go version. Install VS Code with the official Go extension.",
+            "The editor is where you write code; VS Code is the most common, with coloring, completion, and error hints. Create a folder for your exercises, open it in the editor, and save each exercise in its own file.",
+          ],
+        },
+      },
+      {
+        title: {
+          ar: "البداية الجامعية 3: أول كود Hello World في Go",
+          en: "University start 3: your first Hello World in Go",
+        },
+        paragraphs: {
+          ar: [
+            "أنشئ ملفًا اسمه main.go واكتب الكود التالي كما هو، ثم شغّله بالأمر: go run main.go. إذا ظهرت عبارة Hello, World! فقد كتبت وشغّلت أول برنامج لك بنجاح، وهي البداية التقليدية في الجامعات منذ عقود.",
+          ],
+          en: [
+            "Create a file named main.go, write this code exactly, then run: go run main.go. Seeing Hello, World! means your first program works — the traditional university starting point.",
+          ],
+        },
+        code: {
+          language: "go",
+          snippet:
+            'package main\nimport "fmt"\nfunc main() {\n    fmt.Println("Hello, World!")\n}',
+          explanation: {
+            ar: 'شرح سطرًا سطرًا: (1) package main تعني أن هذا برنامج قابل للتشغيل. (2) import "fmt" يجلب أدوات الطباعة. (3) func main() نقطة البدء. (4) fmt.Println تطبع النص. لا فواصل منقوطة في نهاية الأسطر عادة.',
+            en: "Line by line: package main marks a runnable program, import brings printing tools, func main is the entry point, and fmt.Println prints. Semicolons are usually omitted.",
+          },
+          expectedOutput: "Hello, World!",
+        },
+      },
+      {
+        title: {
+          ar: "البداية الجامعية 4: المتغيرات ثم أنواعها بالتفصيل",
+          en: "University start 4: variables, then their types in detail",
+        },
+        paragraphs: {
+          ar: [
+            "المتغير (Variable) اسم نعطيه لقيمة مخزّنة في الذاكرة حتى نستخدمها لاحقًا، مثل بطاقة على صندوق. نختار اسمًا واضحًا يصف المحتوى (age أوضح من x)، وبلا مسافات، وغالبًا بحروف إنجليزية. علامة = في أغلب اللغات تعني «خزّن القيمة في المتغير» لا «يساوي» كما في الرياضيات.",
+            "أنواع Go الأساسية: string للنص، int للعدد الصحيح، float64 للعشري، وbool للمنطقي. يمكنك كتابة النوع صراحة var age int = 20 أو تركه للاستنتاج بـ :=.",
+            "جرّب بنفسك: غيّر الاسم والعمر في المثال التالي وشغّله، ثم جرّب وضع رقم بين تنصيص ولاحظ الفرق في النوع والسلوك.",
+          ],
+          en: [
+            "A variable is a name for a value stored in memory, like a label on a box. Choose clear names without spaces. In most languages = means store this value, not mathematical equality.",
+            "Core Go types: string, int, float64, and bool. Write the type explicitly with var or let := infer it.",
+            "Try it: change the name and age below and run again, then put a number in quotes and notice the difference.",
+          ],
+        },
+        code: {
+          language: "go",
+          snippet:
+            'name := "سارة"\nage := 20\nisStudent := true\nfmt.Println(name, age, isStudent)',
+          explanation: {
+            ar: "شرح سطرًا سطرًا: علامة := تعني «أنشئ متغيرًا جديدًا وخزّن فيه»، وGo تستنتج النوع من القيمة: نص ثم عدد ثم منطقي. fmt.Println تطبع القيم مفصولة بمسافات.",
+            en: ":= creates a new variable and stores a value; Go infers text, number, and boolean types. fmt.Println prints values separated by spaces.",
+          },
+          expectedOutput: "سارة 20 true",
+        },
+      },
+      {
+        title: {
+          ar: "البداية الجامعية 5: خريطة الترتيب بعد ذلك",
+          en: "University start 5: the order from here",
+        },
+        paragraphs: {
+          ar: [
+            "بعد المتغيرات والأنواع يأتي الترتيب الجامعي الكامل: الشروط (Conditions) لاتخاذ القرارات، ثم الحلقات (Loops) للتكرار، ثم الدوال (Functions) لتغليف الخطوات المتكررة، ثم هياكل البيانات (Data Structures) لتنظيم مجموعات القيم كالقوائم والقواميس، ثم معالجة الأخطاء (Error Handling) للتعامل الآمن مع ما يفشل بدل انهيار البرنامج، ثم الملفات والوحدات والمكتبات، ثم البرمجة كائنية التوجه (OOP)، ثم الموضوعات المتقدمة والتفاصيل الداخلية أخيرًا. ستجدها في دروس هذا الكورس بهذا الترتيب المنطقي.",
+            "الموضوعات المتقدمة مثل البرمجة كائنية التوجه (OOP) والتفاصيل الداخلية للغة تأتي لاحقًا بعد إتقان الأساسيات، لأنها تُبنى عليها. إذا واجهت مصطلحًا صعبًا في بقية هذا الدرس فارجع إليه بعد الدروس الأساسية؛ لن يفوتك شيء.",
+          ],
+          en: [
+            "After variables and types comes the usual university order: conditions for decisions, loops for repetition, then functions to package repeated steps under one reusable name. The next lessons in this unit follow that order.",
+            "Advanced topics such as OOP and language internals come later, built on these basics. If a term later in this lesson feels hard, return to it after the basic lessons; nothing will be lost.",
+          ],
+        },
+      },
       {
         title: {
           ar: "بساطة بيدك: تركيب وواجهة ضمنية وخطأ صريح في برنامج واحد",
