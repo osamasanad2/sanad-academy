@@ -68,7 +68,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Android: Android Studio + SDK/NDK installed first\npnpm tauri android init\npnpm tauri android dev        # emulator or connected device\n\n# iOS: full Xcode on macOS required, no alternative\npnpm tauri ios init\npnpm tauri ios dev            # simulator or connected device",
+            "# Android: Android Studio + SDK/NDK مثبتان أولًا\npnpm tauri android init\npnpm tauri android dev        # محاكي أو جهاز متصل\n\n# iOS: Xcode كامل على macOS مطلوب، بلا بديل\npnpm tauri ios init\npnpm tauri ios dev            # simulator or connected device",
           explanation: {
             ar: "تهيئة وتشغيل بأدوات كل منصة؛ غلاف أصلي يستدعي نواة مكتبة واحدة.",
             en: "Initialize and run with each platform's tooling; a native shell invoking one library core.",
@@ -210,7 +210,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Store readiness checklist (from day one, not after build):\n# - Developer accounts (Apple / Google) + fees + lead time\n# - Privacy policy: data collected, purpose, destination — honest\n# - Permission justifications: camera/location/notifications why\n# - Metadata, screenshots per device class, support contact\n# - Rejection plan: respond, revise, resubmit without panic",
+            "# قائمة جاهزية متجر (من يوم واحد، لا بعد بناء):\n# - Developer accounts (Apple / Google) + fees + lead time\n# - Privacy policy: data collected, purpose, destination — honest\n# - Permission justifications: camera/location/notifications why\n# - Metadata, screenshots per device class, support contact\n# - Rejection plan: respond, revise, resubmit without panic",
           expectedOutput: "قائمة جاهزية موثقة: حسابات متاجر وسياسة خصوصية\nوتبرير كل صلاحية ولقطات لكل فئة جهاز وخطة رفض",
           explanation: {
             ar: "جاهزية متجر من اليوم الأول: حسابات وخصوصية وتبريرات وخطة رفض هادئة.",
@@ -293,7 +293,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "pnpm tauri android init && pnpm tauri android dev\n# Then: real device, one hand, walking test.\n# Document: touch targets, safe areas, lifecycle, permissions.",
+          code: "pnpm tauri android init && pnpm tauri android dev\n# ثم: جهاز حقيقي، يد واحدة، اختبار مشي.\n# Document: touch targets, safe areas, lifecycle, permissions.",
           explanation: {
             ar: "تشغيل محاكي وجهاز وملاحظات صدق؛ جوال يُختبر كجوال لا كنافذة ضيقة.",
             en: "Emulator and device runs with honest observations; mobile tested as mobile, not a narrow window.",
@@ -380,7 +380,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// tauri-mobile-demo.js\n// Simulates lifecycle: suspend/kill/resume with save-on-change.\nlet savedState = { draft: "" };\nfunction onEdit(text) {\n  savedState.draft = text; // save on every change, not on close\n  console.log("saved draft:", text);\n}\nonEdit("idea from the bus");\nconsole.log("app suspended -> killed for memory");\nconsole.log("resumed hours later, draft intact:", savedState.draft);\nconsole.log("safe-area padding applied; touch targets >= 48px");',
+    code: '// tauri-mobile-demo.js\n// يحاكي دورة حياة: تعليق/قتل/استئناف بحفظ عند تغيير.\nlet savedState = { draft: "" };\nfunction onEdit(text) {\n  savedState.draft = text; // احفظ عند كل تغيير، لا عند إغلاق\n  console.log("saved draft:", text);\n}\nonEdit("idea from the bus");\nconsole.log("app suspended -> killed for memory");\nconsole.log("resumed hours later, draft intact:", savedState.draft);\nconsole.log("safe-area padding applied; touch targets >= 48px");',
     quiz: [
       {
         questionAr:
@@ -542,7 +542,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Measurement protocol (document environment + version):\n# - Installer size per platform (MB, exact file)\n# - Startup: icon click -> usable UI, 5 runs, median, mid device\n# - Memory: after startup + after typical workflow (task manager)\n# - Record in repo: docs/perf.md with date + version + method",
+            "# بروتوكول قياس (وثّق بيئة + نسخة):\n# - Installer size per platform (MB, exact file)\n# - Startup: icon click -> usable UI, 5 runs, median, mid device\n# - Memory: after startup + after typical workflow (task manager)\n# - Record in repo: docs/perf.md with date + version + method",
           expectedOutput: "docs/perf.md فيه: حجم المثبّت لكل منصة،\nوسيط بدء التشغيل من 5 محاولات، والذاكرة قبل/بعد سير عمل نموذجي",
           explanation: {
             ar: "بروتوكول قياس مكتوب بوسيط وبيئة؛ أرقام هندسة تقارن لا تسويق يُردد.",
@@ -579,7 +579,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "toml",
           snippet:
-            '# src-tauri/Cargo.toml\n[profile.release]\nlto = true            # link-time optimization across crates\ncodegen-units = 1     # better optimization, slower build\nstrip = true          # remove symbols from binary\nopt-level = "s"       # optimize for size (measure vs "3" for speed)\n# panic = "abort"     # smaller, but changes crash behavior — decide consciously',
+            '# src-tauri/Cargo.toml\n[profile.release]\nlto = true            # تحسين وقت ربط عبر crates\ncodegen-units = 1     # تحسين أفضل، بناء أبطأ\nstrip = true          # أزل رموزًا من ثنائي\nopt-level = "s"       # حسّن لحجم (قس مقابل "3" لسرعة)\n# panic = "abort"     # smaller, but changes crash behavior — decide consciously',
           expectedOutput: "$ pnpm tauri build\nثنائي أصغر (LTO + strip + opt-level=s) مقابل بناء أبطأ\n(تُقاس النتيجة في docs/perf.md قبل اعتمادها)",
           explanation: {
             ar: "رافعات حجم موثقة الكلفة؛ تقاس في تطبيقك وتوازن بزمن بناء وتصحيح.",
@@ -684,7 +684,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Analyze before deleting:\npnpm build            # inspect dist asset sizes\n# Largest assets first: libraries? images? fonts? dead code?\n# Treat one item -> rebuild installer -> measure size + startup\n# Document before/after in docs/perf.md",
+            "# حلّل قبل حذف:\npnpm build            # افحص أحجام أصول dist\n# أكبر أصول أولًا: مكتبات؟ صور؟ خطوط؟ كود ميت؟\n# عالج بندًا واحدًا -> أعد بناء مثبت -> قس حجمًا + بدء\n# Document before/after in docs/perf.md",
           expectedOutput: "$ pnpm build\nتظهر أحجام أصول dist؛ أكبر بند يُعالج أولًا\nثم يُعاد بناء المثبّت ويُقاس الحجم والبدء قبل/بعد",
           explanation: {
             ar: "تحليل حزمة وعلاج بند وقياس أثر؛ تخفيف هندسي لا حذف عشوائي.",
@@ -854,7 +854,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// tauri-performance-demo.js\n// Simulates before/after measurement discipline.\nconst baseline = { installerMB: 14.2, startupS: 2.1, memoryMB: 160 };\nconst after = { installerMB: 8.4, startupS: 1.2, memoryMB: 140 };\nfor (const key of Object.keys(baseline)) {\n  const delta = ((after[key] - baseline[key]) / baseline[key] * 100).toFixed(0);\n  console.log(`${key}: ${baseline[key]} -> ${after[key]} (${delta}%)`);\n}\nconsole.log("method: mid device, 5 runs, median, documented");',
+    code: '// tauri-performance-demo.js\n// يحاكي انضباط قياس قبل/بعد.\nconst baseline = { installerMB: 14.2, startupS: 2.1, memoryMB: 160 };\nconst after = { installerMB: 8.4, startupS: 1.2, memoryMB: 140 };\nfor (const key of Object.keys(baseline)) {\n  const delta = ((after[key] - baseline[key]) / baseline[key] * 100).toFixed(0);\n  console.log(`${key}: ${baseline[key]} -> ${after[key]} (${delta}%)`);\n}\nconsole.log("method: mid device, 5 runs, median, documented");',
     quiz: [
       {
         questionAr: "مثبّتك 40 ميغابايت رغم نواة صغيرة. أين تنظر أولًا ولماذا؟",
@@ -954,7 +954,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
     titleAr:
       "الاختبار والتصحيح: منطق نواة مختبر وواجهة بمحاكاة `IPC` وأعطال تُشخَّص لا تُخمن",
     titleEn:
-      "Testing and debugging: tested core logic, UI with mocked IPC, and faults diagnosed not guessed",
+      "Testing and debugging: tested core logic, واجهة بـIPC وهمي, and faults diagnosed not guessed",
     summaryAr:
       "تطبيق سطح مكتب بلا اختبارات ينهار عند مستخدمين بطرق لم ترها على جهازك. نبني هرم اختبار عمليًا: وحدات منطق `Rust` نقية بـ`cargo test`، واجهة بمحاكاة `IPC` عبر `mockIPC`، اختبارات تكامل أوامر وصلاحيات رفض، وتصحيح منهجي بسجلات وأدوات مطور وتقارير أعطال. جودة تُبنى باختبارات تعمل في `CI` قبل كل إصدار، لا بأمل أن يعمل عند الغرباء كما عمل عندك.",
     summaryEn:
@@ -980,7 +980,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
     ],
     objectivesEn: [
       "Separate pure logic from Tauri commands and test it with fast cargo test units.",
-      "Test the UI with mocked IPC and success, error, and permission-denial cases.",
+      "Test the واجهة بـIPC وهمي and success, error, and permission-denial cases.",
       "Integration-test commands, permissions, and scopes with tested denial as tested success.",
       "Debug methodically with logs, devtools, and documented reproduction, not random guessing.",
       "A CI test gate preventing a red release from reaching users.",
@@ -1053,7 +1053,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "typescript",
           snippet:
-            'import { mockIPC } from "@tauri-apps/api/mocks";\n\n// Success scenario\nmockIPC((cmd) => {\n  if (cmd === "list_notes") return [{ id: 1, title: "Ideas", body: "..." }];\n  throw new Error(`unexpected command ${cmd}`);\n});\n\n// Error scenario (separate test): typed core error\nmockIPC((cmd) => {\n  if (cmd === "create_note") {\n    throw { kind: "InvalidInput", message: "title is required" };\n  }\n});',
+            'import { mockIPC } from "@tauri-apps/api/mocks";\n\n// سيناريو نجاح\nmockIPC((cmd) => {\n  if (cmd === "list_notes") return [{ id: 1, title: "Ideas", body: "..." }];\n  throw new Error(`unexpected command ${cmd}`);\n});\n\n// سيناريو خطأ (اختبار منفصل): خطأ قلب مكتوب النوع\nmockIPC((cmd) => {\n  if (cmd === "create_note") {\n    throw { kind: "InvalidInput", message: "title is required" };\n  }\n});',
           expectedOutput: "invoke('list_notes') في الاختبار ← [{ id: 1, title: \"Ideas\", body: \"...\" }]\ninvoke('create_note') ← خطأ { kind: \"InvalidInput\", message: \"title is required\" }",
           explanation: {
             ar: "محاكاة عقد بأنواع وأخطاء حقيقية؛ واجهة تختبر نجاحًا وفشلًا ورفضًا بصدق.",
@@ -1158,7 +1158,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Debugging protocol:\n# 1. Reproduce: version + platform + steps + expected vs actual\n# 2. Logs: core (RUST_LOG) + UI devtools console/network\n# 3. One hypothesis, one change, verify reproduction fixed\n# 4. Add regression test before closing the bug\ncargo test            # core logic units\npnpm test             # UI with mocked IPC\n# CI gate: both must pass before any release",
+            "# بروتوكول تصحيح:\n# 1. Reproduce: version + platform + steps + expected vs actual\n# 2. Logs: core (RUST_LOG) + UI devtools console/network\n# 3. One hypothesis, one change, verify reproduction fixed\n# 4. Add regression test before closing the bug\ncargo test            # وحدات منطق قلب\npnpm test             # واجهة بـIPC وهمي\n# CI gate: both must pass before any release",
           explanation: {
             ar: "إعادة إنتاج وفرضية وتغيير واختبار عودة؛ تصحيح منهجي يتراكم حماية.",
             en: "Reproduce, hypothesis, change, regression test; methodical debugging accumulating protection.",
@@ -1241,7 +1241,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "cargo test   # pure logic units: validation, paths, calculations\npnpm test    # UI: mockIPC success + typed error + denial states\n# Document one command running the whole pyramid in README",
+          code: "cargo test   # وحدات منطق نقية: تحقق، مسارات، حسابات\npnpm test    # واجهة: mockIPC نجاح + خطأ مكتوب النوع + حالات رفض\n# Document one command running the whole pyramid in README",
           explanation: {
             ar: "هرم مصغر يعمل كله بأمر موثق؛ حماية حقيقية لا اختبارات زينة.",
             en: "A miniature pyramid running entirely with a documented command; real protection, not decorative tests.",
@@ -1328,7 +1328,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// tauri-testing-demo.js\n// Simulates honest IPC mocking: success, typed error, denial.\nfunction mockIPC(handler) { return (cmd, args) => handler(cmd, args); }\nconst invoke = mockIPC((cmd, args) => {\n  if (cmd === "list_notes") return [{ id: 1, title: "Ideas" }];\n  if (cmd === "create_note" && !args.title.trim())\n    throw { kind: "InvalidInput", message: "title is required" };\n  if (cmd === "read_secret") throw new Error("permission denied");\n  throw new Error(`unexpected ${cmd}`);\n});\nconsole.log(invoke("list_notes"));\ntry { invoke("create_note", { title: "  " }); }\ncatch (e) { console.log("typed error:", e.kind); }\ntry { invoke("read_secret"); }\ncatch (e) { console.log("denial tested:", e.message); }',
+    code: '// tauri-testing-demo.js\n// يحاكي وهم IPC صادق: نجاح، خطأ مكتوب النوع، رفض.\nfunction mockIPC(handler) { return (cmd, args) => handler(cmd, args); }\nconst invoke = mockIPC((cmd, args) => {\n  if (cmd === "list_notes") return [{ id: 1, title: "Ideas" }];\n  if (cmd === "create_note" && !args.title.trim())\n    throw { kind: "InvalidInput", message: "title is required" };\n  if (cmd === "read_secret") throw new Error("permission denied");\n  throw new Error(`unexpected ${cmd}`);\n});\nconsole.log(invoke("list_notes"));\ntry { invoke("create_note", { title: "  " }); }\ncatch (e) { console.log("typed error:", e.kind); }\ntry { invoke("read_secret"); }\ncatch (e) { console.log("denial tested:", e.message); }',
     quiz: [
       {
         questionAr:
@@ -1491,7 +1491,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "text",
           snippet:
-            "# Product: Sanad Focus — Pomodoro + task notes for developers\nUser: solo developers losing focus context between sessions\nValue: timer + notes survive restart; tray + notification, offline-first\nV1 scope: sessions, notes, settings, signed installers Win/macOS/Linux\nNOT in v1: accounts, cloud sync, mobile, team features\nAcceptance: stranger installs, completes session, data survives upgrade",
+            "# منتج: سند تركيز — بومودورو + ملاحظات مهام لمطورين\nUser: solo developers losing focus context between sessions\nValue: timer + notes survive restart; tray + notification, offline-first\nV1 scope: sessions, notes, settings, signed installers Win/macOS/Linux\nNOT in v1: accounts, cloud sync, mobile, team features\nAcceptance: stranger installs, completes session, data survives upgrade",
           expectedOutput: "تعريف منتج من صفحة: Sanad Focus لمطورين منفردين\nنطاق V1 وحدوده (لا حسابات/مزامنة/جوال) ومعيار قبول قابل للفحص",
           explanation: {
             ar: "منتج ومستخدم وقيمة وحدود ومعايير قبول في صفحة؛ نطاق يُشحن لا أمنيات تتضخم.",
@@ -1528,7 +1528,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Evidence bundle for capstone review:\n# - README: product, user, scope, install, architecture decisions\n# - docs/attack-surface.md + docs/perf.md (measured, method)\n# - CI: tests + matrix release draft, all green\n# - Signed installers tested on clean machine (upgrade + data)\n# - Demo: stranger flow from download to core value in minutes",
+            "# حزمة دليل لمراجعة مشروع ختامي:\n# - README: product, user, scope, install, architecture decisions\n# - docs/attack-surface.md + docs/perf.md (measured, method)\n# - CI: tests + matrix release draft, all green\n# - Signed installers tested on clean machine (upgrade + data)\n# - Demo: stranger flow from download to core value in minutes",
           expectedOutput: "حزمة أدلة: README وdocs/attack-surface.md وdocs/perf.md\nوCI أخضر ومثبّتات موقّعة مختبرة على جهاز نظيف",
           explanation: {
             ar: "حزمة أدلة كاملة لمراجعة ختامية؛ ادعاءات مثبتة بفحص لا انطباعات عرض.",
@@ -1873,7 +1873,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// tauri-capstone-demo.js\n// Simulates rubric self-assessment with evidence discipline.\nconst rubric = [\n  ["product", 10, 9], ["architecture", 15, 13], ["security", 15, 14],\n  ["data", 10, 9], ["ui", 10, 8], ["bundling-signing", 15, 13],\n  ["updates-store", 10, 8], ["tests-performance", 10, 9], ["docs", 5, 5],\n];\nlet total = 0, max = 0;\nfor (const [item, points, earned] of rubric) {\n  console.log(`${item}: ${earned}/${points} (evidence required)`);\n  total += earned; max += points;\n}\nconsole.log(`capstone: ${total}/${max} — claim only with evidence`);',
+    code: '// tauri-capstone-demo.js\n// يحاكي تقييم سلّم ذاتي بانضباط دليل.\nconst rubric = [\n  ["product", 10, 9], ["architecture", 15, 13], ["security", 15, 14],\n  ["data", 10, 9], ["ui", 10, 8], ["bundling-signing", 15, 13],\n  ["updates-store", 10, 8], ["tests-performance", 10, 9], ["docs", 5, 5],\n];\nlet total = 0, max = 0;\nfor (const [item, points, earned] of rubric) {\n  console.log(`${item}: ${earned}/${points} (evidence required)`);\n  total += earned; max += points;\n}\nconsole.log(`capstone: ${total}/${max} — claim only with evidence`);',
     quiz: [
       {
         questionAr:
