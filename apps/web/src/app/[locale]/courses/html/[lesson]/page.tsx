@@ -9,6 +9,8 @@ import { LessonGateGuard } from "@/components/course/lesson-gate-guard";
 import { LessonSidebar } from "@/components/course/lesson-sidebar";
 import { LessonVideo } from "@/components/course/lesson-video";
 import { getLessonVideoId } from "@/data/lesson-videos";
+import { LessonInteractiveVisual } from "@/components/course/lesson-interactive";
+import { getLessonInteractive } from "@/data/lesson-interactives";
 import { RichText } from "@/components/course/rich-text";
 import {
   TextbookOverview,
@@ -228,6 +230,17 @@ export default async function HtmlLessonPage({ params }: LessonPageProps) {
                     : undefined
                 }
               />
+
+              {(() => {
+                const interactive = getLessonInteractive("html", slug);
+                return interactive ? (
+                  <LessonInteractiveVisual
+                    interactive={interactive}
+                    key={slug}
+                    locale={locale}
+                  />
+                ) : null;
+              })()}
 
               <TextbookSections
                 locale={locale}
