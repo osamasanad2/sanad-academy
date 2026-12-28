@@ -11,7 +11,7 @@ export const flutterUnit2Part2Lessons: CourseLesson[] = [
       "الدرس الخامس في وحدة `Flutter` الثانية، ويبني على طبقة البيانات والتخزين المحلي من الدروس السابقة في المسار الموجّه بعد إتمام الوحدة الأولى. `Firebase` منصة باك إند جاهزة من `Google` تمنح تطبيقك مصادقة (`Auth`) وقاعدة بيانات لحظية (`Firestore`) وإشعارات (`Cloud Messaging`) وتقارير أعطال (`Crashlytics`) وتحليلات (`Analytics`) دون إدارة خوادم، فينطلق منتجك في أيام بدل أشهر. لكن الصدق المهني يفرض الوجه الآخر: قواعد أمان (`Security Rules`) هي خط دفاعك الوحيد لأن العميل يتصل مباشرة، وكلفة تنمو مع الاستخدام قد تفاجئ، وارتباط بمورّد (`Lock-in`) يجعل المغادرة مشروع هجرة. نتعلم الإعداد بـ`flutterfire CLI`، ونفكر في القواعد بوصفها عقد أمان، ونقرر بجدول صادق متى يكون `Firebase` الاختيار الصحيح ومتى يكون باك إندك الخاص أرشد.",
     summaryEn:
       "The fifth lesson in Flutter Unit 2, building on the data layer and local storage from previous lessons in the guided path after Unit 1. Firebase is Google's ready backend platform giving your app authentication (Auth), a realtime database (Firestore), notifications (Cloud Messaging), crash reports (Crashlytics), and analytics without managing servers, launching your product in days instead of months. But professional honesty demands the other face: security rules are your only line of defense because the client connects directly, costs grow with usage and can surprise, and vendor lock-in makes leaving a migration project. We learn setup with the flutterfire CLI, think about rules as a security contract, and decide with an honest table when Firebase is the right choice and when your own backend is wiser.",
-    duration: "65 دقيقة",
+    duration: "135 دقيقة",
     source: "https://firebase.google.com/docs/flutter/setup",
     prerequisitesAr: [
       "إتمام وحدة `Flutter` الأولى ودروس إدارة الحالة والبرمجة غير المتزامنة و`REST` والتخزين المحلي في هذه الوحدة ضمن المسار الموجّه.",
@@ -782,7 +782,7 @@ Future<void> main() async {
       "الدرس السادس في وحدة `Flutter` الثانية، ويجمع خيوط الوحدة كلها — إدارة حالة وبرمجة غير متزامنة وطبقة بيانات وتخزين — في سؤال واحد: كيف تثق أن ما بنيته يعمل وسيبقى يعمل بعد كل تعديل؟ نبني هرم اختبار عمليًا: اختبارات وحدة (`Unit Tests`) لمنطق العمل النقي بسرعة البرق، واختبارات ودجت (`Widget Tests`) بـ`WidgetTester` والمحددات (`Finders`) والضخ (`pump`) تتحقق من العرض والتفاعل دون جهاز، ولقطات ذهبية (`Golden Tests`) تحرس الشكل من انحراف بصري صامت، واختبارات تكامل (`integration_test`) لرحلات مستخدم كاملة على جهاز حقيقي. ونتعلم المحاكاة (`Mocking`) بحدودها، والأهم: ماذا تختبر وماذا لا تختبر، لأن تغطية مئة بالمئة لشيفرة تافهة وهم، واختبارات قليلة ذكية لما ينكسر فعلًا حرفة.",
     summaryEn:
       "The sixth lesson in Flutter Unit 2, gathering the whole unit's threads—state management, asynchronous programming, data layer, and storage—into one question: how do you trust what you built works and keeps working after every change? We build a practical test pyramid: unit tests for pure business logic at lightning speed, widget tests with WidgetTester, finders, and pump verifying rendering and interaction without a device, golden tests guarding appearance against silent visual drift, and integration tests for complete user journeys on a real device. We learn mocking with its limits, and most importantly what to test and what not to, because one hundred percent coverage of trivial code is illusion, while few smart tests for what actually breaks is craft.",
-    duration: "60 دقيقة",
+    duration: "135 دقيقة",
     source: "https://docs.flutter.dev/testing/overview",
     prerequisitesAr: [
       "إتمام وحدة `Flutter` الأولى ودروس هذه الوحدة السابقة ضمن المسار الموجّه، خاصة فصل منطق العمل عن الودجتات وطبقة البيانات.",
@@ -1660,7 +1660,7 @@ void main() {
       "مشروع ختامي موجّه لوحدة `Flutter` الثانية يجمع دروسها الستة في تطبيق واحد يقوده البيانات (`Data-Driven App`): شاشات تقرأ من واجهة `REST` عبر طبقة بيانات بنماذج آمنة النوع ورسم أخطاء، وذاكرة محلية بصلاحية زمنية تعمل دون اتصال، وإدارة حالة مختارة بجدول قرار موثق، وحالات واجهة أربع في كل شاشة، ومجموعة اختبارات هرمية تحرس منطق العمل والحالات والرحلة الحرجة. لا نبني تطبيقًا بعينه يفرض عليك، بل هيكل مشروع بمعايير قبول قابلة للقياس (`Acceptance Criteria`) تختار مجاله — دورات، مهام، منتجات، أخبار — وتثبت به إتقان الوحدة بمنتج يعمل على شبكة متقلبة حقيقية لا في عرض مثالي. هذا المشروع بوابتك للوحدة التالية وعينتك الأولى في ملف أعمالك.",
     summaryEn:
       "A guided capstone project for Flutter Unit 2 gathering its six lessons into one data-driven app: screens reading from a REST API through a data layer with type-safe models and error mapping, a TTL local cache working offline, state management chosen by a documented decision table, four UI states on every screen, and a pyramid test suite guarding business logic, states, and the critical journey. We do not impose one specific app, but a project structure with measurable acceptance criteria whose domain you choose—courses, tasks, products, news—proving unit mastery with a product working on a real flaky network, not an ideal demo. This project is your gate to the next unit and your first portfolio sample.",
-    duration: "65 دقيقة",
+    duration: "135 دقيقة",
     source: "https://docs.flutter.dev/app-architecture/guide",
     prerequisitesAr: [
       "إتمام دروس وحدة `Flutter` الثانية الستة السابقة كاملة ضمن المسار الموجّه بعد الوحدة الأولى.",

@@ -9,7 +9,7 @@ export const djangoUnit2Part1Lessons: CourseLesson[] = [
       "قلب نظام المصادقة في Django 5.x: نموذج المستخدم (`User Model`) ومتى تستبدله بنموذج مخصص (`Custom User Model`) قبل أول هجرة، لماذا لا تُخزَّن كلمات المرور أبدًا كنص صريح بل مجزّأة (`Password Hashing`) بخوارزمية `PBKDF2` مع ملح (`Salt`) وعدد تكرارات (`Iterations`)، دوال `set_password` و`check_password` و`make_password`، مدققّات كلمات المرور (`Password Validators`)، وكيف تتحقق `authenticate()` من الهوية دون أن تسجّل الدخول بنفسها.",
     summaryEn:
       "The heart of Django 5.x authentication: the user model and when to replace it with a custom user model before the first migration, why passwords are never stored in plain text but hashed with PBKDF2 plus a salt and iteration count, the `set_password`, `check_password`, and `make_password` functions, password validators, and how `authenticate()` verifies identity without logging anyone in by itself.",
-    duration: "60 دقيقة",
+    duration: "125 دقيقة",
     source: "https://docs.djangoproject.com/en/5.2/topics/auth/default/",
     prerequisitesAr: [
       "إتقان النماذج والهجرات و`ORM` من دروس الوحدة الأولى، خاصة إنشاء الكائنات وحفظها والاستعلام عنها.",
@@ -694,7 +694,7 @@ print("same password, new salt differs:",
       'كيف يتذكّر Django مستخدمًا عبر طلبات `HTTP` عديمة الحالة (`Stateless`): الجلسات (`Sessions`) وكوكي `sessionid` وتدوير مفتاح الجلسة عند تسجيل الدخول، دالتا `login()` و`logout()`، العروض والنماذج الجاهزة في `django.contrib.auth` وربطها بـ`path("accounts/", include("django.contrib.auth.urls"))`، بناء تدفق تسجيل (`Registration`) بـ`UserCreationForm`، إعادة تعيين كلمة المرور برموز موقّعة مؤقتة (`Password Reset Tokens`)، وحماية العروض بـ`login_required` وإعدادات الكوكيز الآمنة.',
     summaryEn:
       'How Django remembers a user across stateless HTTP requests: sessions, the `sessionid` cookie, and session-key rotation at login; the `login()` and `logout()` functions; the ready-made views and forms in `django.contrib.auth` wired via `path("accounts/", include("django.contrib.auth.urls"))`; building a registration flow with `UserCreationForm`; password reset with temporary signed tokens; and protecting views with `login_required` plus secure cookie settings.',
-    duration: "65 دقيقة",
+    duration: "125 دقيقة",
     source: "https://docs.djangoproject.com/en/5.2/topics/auth/default/",
     prerequisitesAr: [
       "درس المصادقة السابق: نموذج المستخدم والتجزئة و`authenticate()` التي تتحقق دون تسجيل دخول.",
@@ -1377,7 +1377,7 @@ print("after logout:   ", store.get(key))
       "التفويض (`Authorization`) في Django 5.x بعد إثبات الهوية: الصلاحيات الافتراضية الأربع لكل نموذج (`add`/`change`/`delete`/`view`) وصلاحيات مخصصة في `Meta.permissions`، المجموعات (`Groups`) بوصفها أدوارًا (`Roles`) تُدار دون لمس الكود، فحص الصلاحية بـ`user.has_perm()` ومزخرف `permission_required` و`PermissionRequiredMixin` ووسم القالب `perms`، أعلام `is_staff` و`is_superuser` وحدودها، والتحكم على مستوى الكائن (`Object-Level Permissions`) وفحص الملكية الذي يمنع ثغرات `IDOR`، مع مبدأ أقل امتياز (`Least Privilege`).",
     summaryEn:
       "Authorization in Django 5.x after identity is proven: the four default permissions per model (`add`/`change`/`delete`/`view`) and custom permissions in `Meta.permissions`; groups as roles managed without touching code; checking permissions with `user.has_perm()`, the `permission_required` decorator, `PermissionRequiredMixin`, and the `perms` template variable; the `is_staff` and `is_superuser` flags and their limits; and object-level access control and ownership checks preventing IDOR flaws, under the principle of least privilege.",
-    duration: "60 دقيقة",
+    duration: "120 دقيقة",
     source:
       "https://docs.djangoproject.com/en/5.2/topics/auth/default/#permissions-and-authorization",
     prerequisitesAr: [
@@ -2070,7 +2070,7 @@ print("editor edits any:  ", can_edit_course(editor, course))
       "الانتقال من العروض الدالية (`Function-Based Views`) إلى الأصنافية (`Class-Based Views`) في Django 5.x دون فقدان الوضوح: آلية `as_view()` وتوزيع المناهج (`dispatch`)، العروض العامة (`Generic Views`) مثل `ListView` و`DetailView` و`CreateView` و`UpdateView` و`DeleteView` و`FormView` واتفاقياتها في أسماء القوالب والسياق، نقاط التجاوز الآمنة مثل `get_queryset` و`get_context_data` و`form_valid`، الخلائط (`Mixins`) مثل `LoginRequiredMixin` و`PermissionRequiredMixin` و`UserPassesTestMixin` وترتيب الوراثة الحاكم، ومتى تبقى الدالة البسيطة هي الاختيار الأفضل.",
     summaryEn:
       "Moving from function-based views to class-based views in Django 5.x without losing clarity: the `as_view()` mechanism and method dispatch; generic views such as `ListView`, `DetailView`, `CreateView`, `UpdateView`, `DeleteView`, and `FormView` with their template and context conventions; safe override points like `get_queryset`, `get_context_data`, and `form_valid`; mixins such as `LoginRequiredMixin`, `PermissionRequiredMixin`, and `UserPassesTestMixin` with governing inheritance order; and when a simple function remains the better choice.",
-    duration: "65 دقيقة",
+    duration: "120 دقيقة",
     source: "https://docs.djangoproject.com/en/5.2/topics/class-based-views/",
     prerequisitesAr: [
       "العروض الدالية والروابط والقوالب والنماذج من الوحدة الأولى، وعرض نموذج كامل بـ`GET` و`POST`.",

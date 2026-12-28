@@ -11,7 +11,7 @@ export const flutterUnit1Part2Lessons: CourseLesson[] = [
       "شاشتا التطبيق الأكثر شيوعًا: قائمة طويلة ونموذج إدخال. نتقن `ListView.builder` ببنائه الكسول الذي يبني المرئي فقط، و`GridView`، وفصل العناصر، ثم مدخل `Slivers` مع `CustomScrollView` لشاشات تجمع شريطًا منكمشًا وقائمة وشبكة في تمرير واحد متماسك. ثم النماذج: `TextField` ومتحكماته ودورة حياته، و`Form` مع `GlobalKey` والتحقق (`Validators`) ورسائل خطأ محترمة، وإدارة التركيز (`Focus`) والتنقل بين الحقول، وسلوك لوحة المفاتيح حتى لا تحجب زر الإرسال. خيط الدرس كله: الأداء والانضباط في الموارد — ما يُبنى كسولًا، وما يُنشأ مرة ويُحرَّر مرة.",
     summaryEn:
       "The two most common app screens: a long list and an input form. We master ListView.builder with lazy building of only the visible, GridView, and item separators, then an introduction to slivers with CustomScrollView for screens combining a collapsing bar, list and grid in one coherent scroll. Then forms: TextField, its controllers and their lifecycle, Form with GlobalKey and validators with respectable error messages, focus management and field traversal, and keyboard behavior so it never hides the submit button. The lesson's thread: performance and resource discipline—what builds lazily, and what is created once and released once.",
-    duration: "65 دقيقة",
+    duration: "115 دقيقة",
     source: "https://docs.flutter.dev/cookbook/lists/long-lists",
     prerequisitesAr: [
       "دروس الوحدة السابقة، خاصة دورة حياة `State` لتحرير المتحكمات، والقيود لحدود القوائم.",
@@ -884,7 +884,7 @@ void main() {
       "التطبيق شاشات ومسارات بينها، والتنقل قرار معماري لا مجرد دفع صفحات. نبدأ بنموذج المكدس (`Stack`) في `Navigator` 1.0: دفع (`push`) وسحب (`pop`) وإعادة نتائج، والمسارات المسماة وحدودها، ثم ننتقل إلى التوجيه التصريحي (`Declarative Routing`) مع `go_router`: مسارات معلنة بمعاملات، وتنقل بالعنوان لا بالإجراء، وروابط عميقة (`Deep Links`) تفتح الشاشة الصحيحة من خارج التطبيق، وتمرير بيانات آمن النوع، وحراس مسارات (`Route Guards`) تحمي شاشات المصادقة بإعادة توجيه. الهدف أن تختار الأداة بحسب حجم التطبيق وتعقيده، لا أن تفرض مكتبة على تطبيق شاشتين ولا مكدسًا يدويًا على منتج بروابط عميقة.",
     summaryEn:
       "An app is screens and paths between them, and navigation is an architectural decision, not merely pushing pages. We start with the stack model in Navigator 1.0: push, pop and returning results, named routes and their limits, then move to declarative routing with go_router: declared routes with parameters, navigation by location rather than action, deep links opening the right screen from outside the app, type-safe data passing, and route guards protecting authenticated screens by redirect. The goal is choosing the tool by app size and complexity, not forcing a library on a two-screen app nor a manual stack on a product with deep links.",
-    duration: "60 دقيقة",
+    duration: "115 دقيقة",
     source: "https://docs.flutter.dev/ui/navigation",
     prerequisitesAr: [
       "دروس الوحدة السابقة، خاصة `BuildContext` وحارس `mounted` بعد الفجوات غير المتزامنة.",
@@ -1741,7 +1741,7 @@ void main() {
       "مشروع موجّه يختم الوحدة الأولى: تطبيق تتبّع عادات (`Habit Tracker`) متعدد الشاشات بحالة محلية فقط وبلا أي خادم بعد، يجمع دروس الوحدة كلها في منتج واحد متماسك — نمذجة `Dart` آمنة من `null` وبأصناف مختومة، وودجتات عديمة الحالة ترفع حالتها لمالك واحد، وتخطيط بالقيود لا يفيض، وثيم `Material 3` من بذرة بوضعين فاتح وداكن، وقائمة كسولة ونموذج إضافة متحقق منه، وتنقل بمسارات وحارس إعداد أولي. نبنيه خطوة خطوة بمعايير قبول (`Acceptance Criteria`) قابلة للقياس والتحقق اليدوي، ونختم بقائمة فحص جودة: وصولية، واتجاهان عربي وإنجليزي، وأحجام شاشات وخطوط. ما لا يدخله المشروع عمدًا: شبكة وقاعدة بيانات ومصادقة حقيقية — تلك وحدات قادمة تبني على هذا الأساس.",
     summaryEn:
       "A guided project closing unit one: a multi-screen habit tracker with local state only and no server yet, combining every lesson of the unit into one coherent product—null-safe Dart modeling with sealed classes, stateless widgets lifting state to one owner, constraint-based layout that never overflows, a Material 3 seed theme in light and dark, a lazy list and validated add form, and navigation with routes and a first-run guard. We build it step by step with measurable acceptance criteria verifiable by hand, closing with a quality checklist: accessibility, Arabic and English directions, screen and font sizes. Deliberately excluded: network, database and real authentication—later units building on this foundation.",
-    duration: "65 دقيقة",
+    duration: "120 دقيقة",
     source: "https://docs.flutter.dev/cookbook",
     prerequisitesAr: [
       "دروس الوحدة الستة السابقة كلها؛ المشروع يجمعها ولا يشرح أدوات جديدة جوهرية.",

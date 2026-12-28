@@ -11,7 +11,7 @@ export const flutterUnit2Part1Lessons: CourseLesson[] = [
       "افتتاحية الوحدة الثانية من دورة `Flutter`، وتفترض إتمام الوحدة الأولى كاملة (الودجتات والتخطيط والتنقل والثيمات) ضمن المسار الموجّه. نبدأ بالتمييز الذي يحسم معظم الجدل: الحالة العابرة (`Ephemeral State`) التي تخص ودجتًا واحدًا مقابل حالة التطبيق (`App State`) التي تتشاركها شاشات كثيرة وتحتاج مصدر حقيقة واحدًا. ثم نرسم حدود `setState` بصدق — أين يكفي تمامًا وأين يتحول إلى تمرير خصائص متسلسل (`Prop Drilling`) وإعادة بناء واسعة — ونقارن `Provider` و`Riverpod` و`Bloc`/`Cubit` بجدول قرار يربط الاختيار بشكل الفريق والتطبيق لا بالموضة، مع قاعدة عملية: ابدأ بالأبسط الذي يحل مشكلتك، واصعد فقط عندما تؤلمك حدوده فعلًا.",
     summaryEn:
       "The opener of Flutter Unit 2, assuming Unit 1 fully completed (widgets, layout, navigation, theming) in the guided path. We start with the distinction that settles most arguments: ephemeral state belonging to one widget versus app state shared across many screens needing a single source of truth. Then we draw setState's honest boundaries—where it is entirely enough and where it degenerates into prop drilling and broad rebuilds—and compare Provider, Riverpod, and Bloc/Cubit in a decision table tying the choice to team and app shape rather than fashion, with a practical rule: start with the simplest thing that solves your problem, and climb only when its limits actually hurt.",
-    duration: "60 دقيقة",
+    duration: "140 دقيقة",
     source: "https://docs.flutter.dev/data-and-backend/state-mgmt/options",
     prerequisitesAr: [
       "إتمام وحدة `Flutter` الأولى كاملة في المسار الموجّه: الودجتات ودورة حياتها والتخطيط والتنقل.",
@@ -742,7 +742,7 @@ void main() {
       "الدرس الثاني في وحدة `Flutter` الثانية، ويبني على إدارة الحالة من الدرس السابق ضمن المسار الموجّه بعد إتمام الوحدة الأولى. كل تطبيق حقيقي ينتظر: شبكة وقاعدة بيانات وملفات، والانتظار في `Dart` له نموذجان دقيقان — `Future` لقيمة واحدة قادمة و`Stream` لسلسلة قيم عبر الزمن — ولكل منهما حرفة أخطاء وإلغاء وسباقات (`Race Conditions`) تظهر في الواجهة بوصفها شاشات عالقة أو بيانات قديمة تدهس جديدة. نتعلم `async`/`await` بعمق، ونربطهما بـ`FutureBuilder` و`StreamBuilder`، ونفرض انضباط الحالات الأربع — تحميل وخطأ وفراغ وبيانات — لأن واجهة تعرض البيانات فقط وتتجاهل الباقي واجهة نصف منجزة مهما بدت جميلة في العرض التقديمي.",
     summaryEn:
       "The second lesson in Flutter Unit 2, building on state management from the previous lesson in the guided path after Unit 1. Every real app waits: network, database, files—and waiting in Dart has two precise models, Future for one coming value and Stream for a series of values over time, each with a craft of errors, cancellation, and race conditions that surface in the UI as stuck screens or stale data overwriting fresh. We learn async/await deeply, bind them to FutureBuilder and StreamBuilder, and enforce the discipline of the four states—loading, error, empty, and data—because a UI showing only data and ignoring the rest is a half-finished UI however beautiful it looks in the demo.",
-    duration: "60 دقيقة",
+    duration: "135 دقيقة",
     source: "https://dart.dev/libraries/async/async-await",
     prerequisitesAr: [
       "إتمام وحدة `Flutter` الأولى ودرس إدارة الحالة السابق في هذه الوحدة ضمن المسار الموجّه.",
@@ -1530,7 +1530,7 @@ Future<void> main() async {
       "الدرس الثالث في وحدة `Flutter` الثانية، ويبني على إدارة الحالة والبرمجة غير المتزامنة من الدرسين السابقين، ويُفضّل قبله إتمام دورة `REST/OpenAPI` في المسار الموجّه حتى تقرأ العقد الذي تستهلكه هنا بوصفك عميلًا. نبني طبقة شبكة محترفة بحزمة `http`: طلبات `GET` و`POST` بترويسات صحيحة، وفك ترميز `JSON` إلى نماذج `Dart` آمنة النوع بـ`fromJson` و`toJson` بدل خرائط مبعثرة في الواجهة، ومفاضلة صادقة بين كتابة النماذج يدويًا وتوليدها بـ`json_serializable` و`freezed`. ثم الحرفة التي تفرق الإنتاج عن العرض: رسم أخطاء الشبكة والخادم إلى أنواع مفهومة، والمهلات، وإعادة المحاولة بتأخير متزايد دون عاصفة طلبات، وفصل طبقة البيانات عن الواجهة بحيث تُختبر دون شبكة حقيقية.",
     summaryEn:
       "The third lesson in Flutter Unit 2, building on state management and asynchronous programming from the previous two lessons, ideally preceded by the REST/OpenAPI course in the guided path so you read the contract you consume here as a client. We build a professional network layer with the http package: GET and POST requests with correct headers, decoding JSON into type-safe Dart models with fromJson and toJson instead of scattered maps in the UI, and an honest trade-off between hand-writing models and generating them with json_serializable and freezed. Then the craft separating production from demo: mapping network and server errors to understandable types, timeouts, retry with exponential backoff without a request storm, and separating the data layer from the UI so it tests without a real network.",
-    duration: "65 دقيقة",
+    duration: "135 دقيقة",
     source: "https://docs.flutter.dev/data-and-backend/networking",
     prerequisitesAr: [
       "إتمام وحدة `Flutter` الأولى ودرسي إدارة الحالة والبرمجة غير المتزامنة في هذه الوحدة ضمن المسار الموجّه.",
@@ -2439,7 +2439,7 @@ Future<void> main() async {
       "الدرس الرابع في وحدة `Flutter` الثانية، ويكمل مثلث البيانات بعد إدارة الحالة والبرمجة غير المتزامنة واستهلاك `REST` في المسار الموجّه. بيانات الشبكة التي جلبتها في الدرس السابق تضيع عند إغلاق التطبيق ما لم تحفظها، وحفظها له طيف كامل: `shared_preferences` لقيم بسيطة، وقواعد `NoSQL` محلية مثل `Hive` و`Isar` لكائنات سريعة، و`SQLite` عبر `sqflite` أو `drift` لعلاقات واستعلامات معقدة، وتخزين آمن مشفر للرموز والأسرار. نبني جدول قرار يربط الأداة بشكل البيانات وحجمها واستعلاماتها، ثم نرتقي إلى تفكير `Offline-First`: ذاكرة مؤقتة بصلاحية زمنية، ومزامنة عند عودة الاتصال، وترحيلات (`Migrations`) لا تكسر بيانات مستخدمين حقيقيين عند كل تحديث تطبيق.",
     summaryEn:
       "The fourth lesson in Flutter Unit 2, completing the data triangle after state management, asynchronous programming, and REST consumption in the guided path. The network data you fetched last lesson vanishes when the app closes unless you persist it, and persistence spans a full spectrum: shared_preferences for simple values, local NoSQL databases like Hive and Isar for fast objects, SQLite via sqflite or drift for relations and complex queries, and encrypted secure storage for tokens and secrets. We build a decision table tying the tool to data shape, volume, and queries, then rise to offline-first thinking: time-bound caching, synchronization when connectivity returns, and migrations that never break real users' data at every app update.",
-    duration: "60 دقيقة",
+    duration: "135 دقيقة",
     source: "https://docs.flutter.dev/cookbook/persistence/key-value",
     prerequisitesAr: [
       "إتمام وحدة `Flutter` الأولى ودروس إدارة الحالة والبرمجة غير المتزامنة واستهلاك `REST` في هذه الوحدة ضمن المسار الموجّه.",

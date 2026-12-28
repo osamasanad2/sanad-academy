@@ -11,7 +11,7 @@ export const flutterUnit1Part1Lessons: CourseLesson[] = [
       "مدخل دورة `Flutter` في المسار الموجّه: تخصص الجوال يأتي بعد أول دورة برمجة (`JavaScript`/`TypeScript` أو `Python`/`Java`)، ولا تحتاج أي خبرة جوال سابقة. قبل أول ودجت نتقن لغة `Dart` كما يستخدمها مطوّر `Flutter` يوميًا: السلامة الصوتية من `null` (`Sound Null Safety`) وعواملها، والفرق الحاسم بين `final` و`const`، والمجموعات (`List` و`Map` و`Set`) مع عوامل الانتشار والتجميع الشرطي، والدوال والإغلاقات (`Closures`)، والأصناف والخلائط (`Mixins`) والإضافات (`Extensions`)، ثم السجلات والأنماط (`Records` و`Patterns`) الحديثة، ولمحة محسوبة عن البرمجة غير المتزامنة (`async`/`Future`) تمهّد لوحدة لاحقة. الهدف أن تقرأ شيفرة `Flutter` الحقيقية وتكتبها بثقة لا أن تحفظ قواعد لغة مجردة.",
     summaryEn:
       "The entry to the Flutter course in the guided path: the mobile specialization comes after a first programming course (JavaScript/TypeScript or Python/Java), and no prior mobile experience is needed. Before the first widget we master Dart as a Flutter developer uses it daily: sound null safety and its operators, the decisive difference between final and const, collections (List, Map, Set) with spread and conditional collection elements, functions and closures, classes, mixins and extensions, then modern records and patterns, and a measured preview of async/Future that prepares a later unit. The goal is to read and write real Flutter code with confidence, not to memorize abstract language rules.",
-    duration: "60 دقيقة",
+    duration: "130 دقيقة",
     source: "https://dart.dev/language",
     prerequisitesAr: [
       "إتمام أول دورة برمجة في المسار الموجّه (`JavaScript`/`TypeScript` أو `Python`/`Java`)؛ دورة `Flutter` هي تخصص الجوال الذي يبني عليها.",
@@ -700,7 +700,7 @@ void main() {
       "قلب `Flutter` النابض: كل شيء ودجت (`Widget`)، والواجهة وصف ثابت (`Immutable Description`) تُبنى منه ثلاث شجرات متوازية — الودجتات والعناصر (`Elements`) وكائنات الرسم (`RenderObjects`). نفهم الفرق الجوهري بين `StatelessWidget` و`StatefulWidget` ولماذا يعيش `State` في كائن منفصل أطول عمرًا من الودجت نفسه، ونمشي في دورة الحياة كاملة من `initState` إلى `dispose` مرورًا بـ`didChangeDependencies` و`didUpdateWidget`، ونضبط استخدام `setState` وحدوده، ونفك لغز المفاتيح (`Keys`) ومتى تحتاجها فعلًا، ونقرأ `BuildContext` بوصفه موقعًا في الشجرة لا مقبضًا سحريًا. من يفهم هذا الدرس يتوقف عن محاربة الإطار ويبدأ التفكير بلغته.",
     summaryEn:
       "The beating heart of Flutter: everything is a widget, and the UI is an immutable description from which three parallel trees are built—widgets, elements and render objects. We grasp the essential difference between StatelessWidget and StatefulWidget and why State lives in a separate, longer-lived object than the widget itself, walk the full lifecycle from initState to dispose through didChangeDependencies and didUpdateWidget, discipline the use and limits of setState, unravel keys and when you truly need them, and read BuildContext as a position in the tree rather than a magic handle. Whoever understands this lesson stops fighting the framework and starts thinking in its language.",
-    duration: "65 دقيقة",
+    duration: "125 دقيقة",
     source: "https://docs.flutter.dev/resources/architectural-overview",
     prerequisitesAr: [
       "إتمام درس أساسيات `Dart` السابق في هذه الوحدة؛ ستقرأ أصنافًا وخلائط ودوالًا في كل مثال.",
@@ -1520,7 +1520,7 @@ void main() {
       "أكثر أخطاء `Flutter` إحباطًا للمبتدئ — الشريط الأصفر والأسود لفيض التخطيط (`Overflow`) — يختفي حين تفهم جملة واحدة: القيود تنزل من الأب إلى الابن، والأحجام تصعد من الابن إلى الأب، والأب يضع الابن في موضعه. نبني على هذا النموذج إتقان `Row` و`Column` و`Flex` ومحاورهما، والفرق الدقيق بين `Expanded` و`Flexible`، وأدوات الحجم والمسافة `SizedBox` و`Container` و`Padding`، والتكديس بـ`Stack` و`Positioned`، والاستجابة لأحجام الشاشات بـ`MediaQuery` و`LayoutBuilder`، ونختم بمنهجية تشخيص منهجية لأخطاء القيود غير المحدودة (`Unbounded Constraints`) والفيض بدل التجريب العشوائي.",
     summaryEn:
       "The most frustrating beginner error in Flutter—the yellow-and-black overflow stripes—disappears once you understand one sentence: constraints go down from parent to child, sizes go up from child to parent, and the parent positions the child. On this model we build mastery of Row, Column and Flex and their axes, the precise difference between Expanded and Flexible, sizing and spacing tools SizedBox, Container and Padding, stacking with Stack and Positioned, responding to screen sizes with MediaQuery and LayoutBuilder, and finish with a systematic diagnosis method for unbounded-constraint and overflow errors instead of random trial and error.",
-    duration: "60 دقيقة",
+    duration: "120 دقيقة",
     source: "https://docs.flutter.dev/ui/layout/constraints",
     prerequisitesAr: [
       "درسا أساسيات `Dart` وشجرة الودجتات في هذه الوحدة؛ التخطيط يحدث في شجرة كائنات الرسم التي عرفتها.",
@@ -2286,7 +2286,7 @@ void main() {
       "التطبيق المحترف لا يلوّن كل ودجت على حدة؛ يبني نظام تصميم (`Design System`) من رموز (`Design Tokens`) تقوده السمة (`Theme`). نتعلم `Material 3` بوصفه الافتراضي الحالي، وتوليد `ColorScheme` كامل من لون بذرة (`Seed Color`) واحد بأدوار لونية دلالية، وضبط الخطوط عبر `TextTheme`، وبناء الوضع الداكن بوصفه مخططًا موازيًا لا ألوانًا مقلوبة، وتخصيص المكونات عبر سماتها الفرعية بدل تجاوز كل نسخة، وتوسيع السمة برموز خاصة عبر `ThemeExtension`. ونمر على `Cupertino` بوصفه لغة تصميم `iOS` ومتى تختاره أو تدمجه، مع انضباط الوصولية: تباين كافٍ وأهداف لمس ومقياس خط محترم.",
     summaryEn:
       "A professional app does not color each widget separately; it builds a design system from tokens driven by the theme. We learn Material 3 as the current default, generating a complete ColorScheme from one seed color with semantic color roles, setting typography through TextTheme, building dark mode as a parallel scheme rather than inverted colors, customizing components through their sub-themes instead of overriding every instance, and extending the theme with custom tokens via ThemeExtension. We pass over Cupertino as the iOS design language and when to choose or blend it, with accessibility discipline: sufficient contrast, touch targets and respected font scale.",
-    duration: "55 دقيقة",
+    duration: "115 دقيقة",
     source: "https://docs.flutter.dev/ui/design/material",
     prerequisitesAr: [
       "دروس الوحدة السابقة: الودجتات والحالة والتخطيط؛ السمة قيمة موروثة تُقرأ بالسياق كما تعلمت.",
