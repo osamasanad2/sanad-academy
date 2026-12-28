@@ -1,4 +1,5 @@
 import type { LocalizedText } from "@/data/course-types";
+import { webFrameworkInteractives } from "@/data/lesson-interactives-web2";
 import {
   boxModel,
   domTree,
@@ -4233,6 +4234,7 @@ export const lessonInteractives: Record<string, LessonInteractive> = {
   "networking-fundamentals/networking-mental-model": packetJourney,
   "linux/filesystem-hierarchy": fhs,
   "linux/text-processing-pipes": pipes,
+  ...webFrameworkInteractives,
   "html/basic-html-syntax": domTree,
   "javascript/dom-architecture-traversal": domTree,
   "css/box-model": boxModel,
