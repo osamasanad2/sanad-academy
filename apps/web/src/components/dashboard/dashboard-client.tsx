@@ -148,12 +148,13 @@ function DashboardStatsAndCertificates({
   const cybersecurityProgress = useCourseProgress(
     courses[25]?.slug ?? "cybersecurity-foundations",
   );
-  const sqlProgress = useCourseProgress(courses[26]?.slug ?? "sql");
+  const ccnaProgress = useCourseProgress(courses[26]?.slug ?? "ccna");
+  const sqlProgress = useCourseProgress(courses[27]?.slug ?? "sql");
   const webSecurityProgress = useCourseProgress(
-    courses[27]?.slug ?? "web-security",
+    courses[28]?.slug ?? "web-security",
   );
   const computerScienceProgress = useCourseProgress(
-    courses[28]?.slug ?? "computer-science-foundations",
+    courses[29]?.slug ?? "computer-science-foundations",
   );
   const progressList = [
     htmlProgress,
@@ -182,6 +183,7 @@ function DashboardStatsAndCertificates({
     networkingProgress,
     linuxProgress,
     cybersecurityProgress,
+    ccnaProgress,
     sqlProgress,
     webSecurityProgress,
     computerScienceProgress,

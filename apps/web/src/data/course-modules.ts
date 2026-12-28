@@ -82,6 +82,12 @@ import { linuxUnit3Lessons } from "@/data/courses/linux/unit-3-operations-capsto
 import { cybersecurityUnit1Lessons } from "@/data/courses/cybersecurity-foundations/unit-1-foundations";
 import { cybersecurityUnit2Lessons } from "@/data/courses/cybersecurity-foundations/unit-2-defensive-controls";
 import { cybersecurityUnit3Lessons } from "@/data/courses/cybersecurity-foundations/unit-3-operations-career";
+import { ccnaUnit1Lessons } from "@/data/courses/ccna/unit-1-network-fundamentals";
+import { ccnaUnit2Lessons } from "@/data/courses/ccna/unit-2-network-access";
+import { ccnaUnit3Lessons } from "@/data/courses/ccna/unit-3-ip-connectivity";
+import { ccnaUnit4Lessons } from "@/data/courses/ccna/unit-4-ip-services";
+import { ccnaUnit5Lessons } from "@/data/courses/ccna/unit-5-security-fundamentals";
+import { ccnaUnit6Lessons } from "@/data/courses/ccna/unit-6-automation-capstone";
 import { sqlUnit1Lessons } from "@/data/courses/sql/unit-1-querying-foundations";
 import { sqlUnit2Lessons } from "@/data/courses/sql/unit-2-advanced-querying";
 import { sqlUnit3Lessons } from "@/data/courses/sql/unit-3-design-operations";
@@ -1073,6 +1079,82 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Incident response, playbooks, tabletop exercises, and crisis communications; NIST CSF and ISO 27001 governance, policies, risk register, and suppliers; a safe isolated lab, rules of engagement, and responsible disclosure; practical assessment and audit with evidence and priorities; a small-organization capstone with a 90-day plan and 100-point rubric; and a career path with roles, certifications, portfolio, and learning plan.",
       lessonSlugs: cybersecurityUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  ccna: [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr: "أساسيات الشبكات: مكونات وتغليف وكابلات وIOS وتقسيم وعنونة IPv6",
+      titleEn:
+        "Network Fundamentals: Components, Encapsulation, Cabling, IOS, Subnetting & IPv6",
+      descriptionAr:
+        "خارطة CCNA 200-301 ومكونات وطوبولوجيا ومعماريات، OSI وTCP/IP وتغليف ونقل TCP وUDP، كابلات وواجهات وازدواج وPoE، CLI نظام IOS وتهيئة أولية وحفظ، عنونة IPv4 وتقسيم فرعي بحسابات متحقق منها، VLSM وتخطيط عناوين وتلخيص، وعنونة IPv6 وأنواعها وSLAAC وNDP وEUI-64.",
+      descriptionEn:
+        "CCNA 200-301 roadmap, components, topologies, and architectures; OSI/TCP-IP, encapsulation, TCP/UDP transport; cabling, interfaces, duplex, and PoE; IOS CLI, initial configuration, and saving; IPv4 addressing and subnetting with verified calculations; VLSM, address planning, and summarization; and IPv6 addressing, SLAAC, NDP, and EUI-64.",
+      lessonSlugs: ccnaUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "وصول الشبكة: VLANs وجذوع وتوجيه بين VLANs وEtherChannel وSTP ولاسلكي",
+      titleEn:
+        "Network Access: VLANs, Trunks, Inter-VLAN Routing, EtherChannel, STP & Wireless",
+      descriptionAr:
+        "VLANs وتجزئة وصوت، جذوع 802.1Q وVLAN أصلية وقوائم مسموحة وDTP، توجيه بين VLANs بSVI وRouter-on-a-Stick، EtherChannel بLACP وPAgP، STP وRSTP وانتخاب جذر وPortFast وBPDU Guard، ومعماريات لاسلكية ونقاط وصول ووحدات تحكم وCAPWAP وافتراضية وسحابة.",
+      descriptionEn:
+        "VLANs, segmentation, and voice; 802.1Q trunks, native VLAN, allowed lists, and DTP; inter-VLAN routing with SVIs and router-on-a-stick; EtherChannel with LACP/PAgP; STP/RSTP, root election, PortFast, and BPDU Guard; and wireless architectures, access points, controllers, CAPWAP, virtualization, and cloud.",
+      lessonSlugs: ccnaUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr: "اتصال IP: جدول توجيه وثابت وOSPF وبوابات HSRP وIPv6",
+      titleEn:
+        "IP Connectivity: Routing Table, Static Routes, OSPF, HSRP Gateways & IPv6",
+      descriptionAr:
+        "جدول توجيه وأطول بادئة ومسافة إدارية ومقاييس، توجيه ثابت وافتراضي ومضيف وعائم وملخص، OSPF منطقة واحدة وتكلفة مرجعية، جوار OSPF وحالاته وDR/BDR وتشخيص أعطال، بوابات احتياطية HSRP وVRRP وGLBP، وتوجيه IPv6 ثابت وOSPFv3 ومزدوج مكدس.",
+      descriptionEn:
+        "Routing table, longest prefix, administrative distance, and metrics; static, default, host, floating, and summary routes; single-area OSPF and reference cost; OSPF adjacency states, DR/BDR, and troubleshooting; HSRP/VRRP/GLBP gateway redundancy; and IPv6 static routing, OSPFv3, and dual stack.",
+      lessonSlugs: ccnaUnit3Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-4",
+      order: 4,
+      titleAr: "خدمات IP: NAT وDHCP وDNS وNTP ومراقبة وQoS وSSH",
+      titleEn: "IP Services: NAT, DHCP, DNS, NTP, Monitoring, QoS & SSH",
+      descriptionAr:
+        "ترجمة NAT وPAT وجداول جلسات، DHCP وDORA ومرحّل وDNS وNTP، SNMP وSyslog ونقل ملفات FTP وTFTP وSCP، مفاهيم QoS وعلامات DSCP وطوابير وشرطة وتشكيل، وإدارة بعيدة آمنة SSH وقوائم مصدر VTY.",
+      descriptionEn:
+        "NAT/PAT translation and session tables; DHCP/DORA/relay, DNS, and NTP; SNMP, Syslog, and FTP/TFTP/SCP file transfer; QoS concepts, DSCP marking, queuing, policing, and shaping; and secure SSH remote management with VTY source ACLs.",
+      lessonSlugs: ccnaUnit4Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-5",
+      order: 5,
+      titleAr:
+        "أساسيات الأمن: تهديدات وتحصين وAAA وACLs وطبقة ثانية ولاسلكي وعمليات",
+      titleEn:
+        "Security Fundamentals: Threats, Hardening, AAA, ACLs, Layer 2, Wireless & Operations",
+      descriptionAr:
+        "تهديدات وتخفيف ودفاع بطبقات وانعدام ثقة، تحصين أجهزة وAAA وRADIUS وTACACS+، قوائم ACL قياسية وموسعة وأول تطابق، أمن طبقة ثانية بPort Security وDHCP Snooping وDAI وحراس STP، أمن لاسلكي WPA2 وWPA3 و802.1X وVPN، ومختبر عمليات أمنية واستجابة حوادث متكامل.",
+      descriptionEn:
+        "Threats, mitigation, defense in depth, and Zero Trust; device hardening, AAA, RADIUS, and TACACS+; standard/extended ACLs and first-match; Layer-2 security with port security, DHCP snooping, DAI, and STP guards; WPA2/WPA3/802.1X wireless security and VPN; and an integrated security-operations and incident-response lab.",
+      lessonSlugs: ccnaUnit5Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-6",
+      order: 6,
+      titleAr:
+        "الأتمتة والختامي: SDN وREST وبيانات وAnsible وPython ومشروع شركة",
+      titleEn:
+        "Automation & Capstone: SDN, REST, Data Formats, Ansible, Python & Company Project",
+      descriptionAr:
+        "أتمتة وSDN ووحدات تحكم ومستويات تحكم وبيانات، واجهات REST وCRUD ورموز حالة ومصادقة، صيغ JSON وYAML وXML وتحقق مخططات، إدارة تهيئة Ansible وحالة مرغوبة وقوالب Jinja2، أتمتة Python بNetmiko وrequests، ومشروع ختامي شركة كاملة بروبرك 100 نقطة وخطة استعداد امتحان 200-301.",
+      descriptionEn:
+        "Automation, SDN controllers, and control/data planes; REST APIs, CRUD, status codes, and authentication; JSON/YAML/XML formats and schema validation; Ansible configuration management, desired state, and Jinja2 templates; Python automation with Netmiko/requests; and a full-company capstone with 100-point rubric and 200-301 readiness plan.",
+      lessonSlugs: ccnaUnit6Lessons.map((l) => l.slug),
     },
   ],
   sql: [

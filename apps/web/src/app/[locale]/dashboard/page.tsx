@@ -41,6 +41,7 @@ export default async function DashboardPage() {
     "networking-fundamentals",
     "linux",
     "cybersecurity-foundations",
+    "ccna",
     "sql",
     "web-security",
     "computer-science-foundations",
