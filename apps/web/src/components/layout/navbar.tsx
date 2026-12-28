@@ -1,35 +1,83 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { ThemeSwitcher } from "@/components/layout/theme-switcher";
 import { BrandLogo } from "@/components/layout/brand-logo";
+import {
+  CourseSearch,
+  type CourseSearchItem,
+} from "@/components/layout/course-search";
 import { buttonClassName } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import { courseCatalogMap } from "@/data/course-catalog-map";
+
+const POPULAR_SLUGS = [
+  "python",
+  "javascript",
+  "react",
+  "ccna",
+  "cybersecurity-foundations",
+  "sql",
+  "flutter",
+  "laravel",
+];
 
 export function Navbar() {
   const t = useTranslations("Navigation");
+  const locale = useLocale();
+  const ar = locale === "ar";
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [coursesMenuOpen, setCoursesMenuOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
+  const [exploreOpen, setExploreOpen] = useState(false);
+  const exploreRef = useRef<HTMLDivElement>(null);
+
+  // Search index and counts come straight from the catalog map, so the
+  // navbar stays accurate as courses are added without manual updates.
+  const { searchItems, popularCourses, availableCount, totalCount } =
+    useMemo(() => {
+      const items: CourseSearchItem[] = courseCatalogMap.flatMap((domain) =>
+        domain.courses.map((course) => ({
+          slug: course.slug,
+          code: course.code,
+          titleAr: course.titleAr,
+          titleEn: course.titleEn,
+          domainAr: domain.titleAr,
+          domainEn: domain.titleEn,
+          href: course.href ?? `/courses#${domain.slug}`,
+          status:
+            course.status === "available"
+              ? ("available" as const)
+              : ("planned" as const),
+        })),
+      );
+      return {
+        searchItems: items,
+        popularCourses: POPULAR_SLUGS.map((slug) =>
+          items.find((item) => item.slug === slug),
+        ).filter((item): item is CourseSearchItem => Boolean(item)),
+        availableCount: items.filter((item) => item.status === "available")
+          .length,
+        totalCount: items.length,
+      };
+    }, []);
 
   useEffect(() => {
-    if (!mobileOpen && !coursesMenuOpen) return;
+    if (!mobileOpen && !exploreOpen) return;
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setMobileOpen(false);
-        setCoursesMenuOpen(false);
+        setExploreOpen(false);
       }
     }
     function onPointerDown(event: MouseEvent) {
       if (
-        coursesMenuOpen &&
-        dropdownRef.current &&
-        !dropdownRef.current.contains(event.target as Node)
+        exploreOpen &&
+        exploreRef.current &&
+        !exploreRef.current.contains(event.target as Node)
       ) {
-        setCoursesMenuOpen(false);
+        setExploreOpen(false);
       }
     }
     window.addEventListener("keydown", onKeyDown);
@@ -38,437 +86,345 @@ export function Navbar() {
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("mousedown", onPointerDown);
     };
-  }, [mobileOpen, coursesMenuOpen]);
-
-  const availableCourseItems = [
-    {
-      href: "/courses/html",
-      label: t("htmlCourse"),
-      description: t("htmlCourseDescription"),
-    },
-    {
-      href: "/courses/css",
-      label: "CSS",
-      description: t("cssCourseDescription"),
-    },
-    {
-      href: "/courses/javascript",
-      label: "JavaScript",
-      description: t("javascriptCourseDescription"),
-    },
-    {
-      href: "/courses/typescript",
-      label: "TypeScript 5",
-      description: t("typescriptCourseDescription"),
-    },
-    {
-      href: "/courses/react",
-      label: "React 19",
-      description: t("reactCourseDescription"),
-    },
-    {
-      href: "/courses/angular",
-      label: "Angular 19",
-      description: t("angularCourseDescription"),
-    },
-    {
-      href: "/courses/vue",
-      label: "Vue 3",
-      description: t("vueCourseDescription"),
-    },
-    {
-      href: "/courses/nextjs",
-      label: "Next.js",
-      description: t("nextjsCourseDescription"),
-    },
-    {
-      href: "/courses/nodejs",
-      label: "Node.js 22",
-      description: t("nodejsCourseDescription"),
-    },
-    {
-      href: "/courses/django",
-      label: "Django 5",
-      description: t("djangoCourseDescription"),
-    },
-    {
-      href: "/courses/rest-openapi",
-      label: "REST / OpenAPI",
-      description: t("restOpenapiCourseDescription"),
-    },
-    {
-      href: "/courses/flutter",
-      label: "Flutter",
-      description: t("flutterCourseDescription"),
-    },
-    {
-      href: "/courses/react-native",
-      label: "React Native",
-      description: t("reactNativeCourseDescription"),
-    },
-    {
-      href: "/courses/git-github",
-      label: "Git & GitHub",
-      description: t("gitGithubCourseDescription"),
-    },
-    {
-      href: "/courses/python",
-      label: "Python 3.12+",
-      description: t("pythonCourseDescription"),
-    },
-    {
-      href: "/courses/java",
-      label: "Java 21 LTS",
-      description: t("javaCourseDescription"),
-    },
-    {
-      href: "/courses/cpp",
-      label: "C++20/23",
-      description: t("cppCourseDescription"),
-    },
-    {
-      href: "/courses/csharp",
-      label: "C# · .NET",
-      description: t("csharpCourseDescription"),
-    },
-    {
-      href: "/courses/go",
-      label: "Go",
-      description: t("goCourseDescription"),
-    },
-    {
-      href: "/courses/rust",
-      label: "Rust",
-      description: t("rustCourseDescription"),
-    },
-    {
-      href: "/courses/tauri",
-      label: "Tauri",
-      description: t("tauriCourseDescription"),
-    },
-    {
-      href: "/courses/php",
-      label: "PHP",
-      description: t("phpCourseDescription"),
-    },
-    {
-      href: "/courses/laravel",
-      label: "Laravel",
-      description: t("laravelCourseDescription"),
-    },
-    {
-      href: "/courses/networking-fundamentals",
-      label: "Networking",
-      description: t("networkingCourseDescription"),
-    },
-    {
-      href: "/courses/linux",
-      label: "Linux",
-      description: t("linuxCourseDescription"),
-    },
-    {
-      href: "/courses/cybersecurity-foundations",
-      label: "Cybersecurity",
-      description: t("cybersecurityCourseDescription"),
-    },
-    {
-      href: "/courses/ccna",
-      label: "CCNA",
-      description: t("ccnaCourseDescription"),
-    },
-    {
-      href: "/courses/sql",
-      label: "SQL",
-      description: t("sqlCourseDescription"),
-    },
-    {
-      href: "/courses/web-security",
-      label: "Web Security",
-      description: t("webSecurityCourseDescription"),
-    },
-    {
-      href: "/courses/computer-science-foundations",
-      label: "Computer Science",
-      description: t("computerScienceCourseDescription"),
-    },
-    {
-      href: "/courses/ethical-security-labs",
-      label: "Ethical Labs",
-      description: t("ethicalLabsCourseDescription"),
-    },
-    {
-      href: "/courses/soc-incident-response",
-      label: "SOC & IR",
-      description: t("socCourseDescription"),
-    },
-    {
-      href: "/courses/cloud-security",
-      label: "Cloud Security",
-      description: t("cloudSecurityCourseDescription"),
-    },
-  ];
-
-  // Hash targets match domain slugs in data/course-catalog-map.ts.
-  const domainTrackItems = [
-    { href: "/courses#web-development", label: t("fullStackCourse") },
-    { href: "/courses#programming-languages", label: t("languagesCourse") },
-    { href: "/courses#networking", label: t("networksCourse") },
-    { href: "/courses#cybersecurity", label: t("cyberCourse") },
-    { href: "/courses#artificial-intelligence", label: t("aiCourse") },
-    { href: "/courses#devops-reliability", label: t("devopsCourse") },
-  ];
+  }, [mobileOpen, exploreOpen]);
 
   const desktopLinkClass =
-    "rounded-md px-3 py-2 text-sm font-semibold text-foreground-subtle transition-colors hover:bg-surface-soft hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+    "whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-foreground-subtle transition-colors hover:bg-surface-soft hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
   const mobileLinkClass =
-    "rounded-md px-3 py-3 text-sm font-bold text-foreground hover:bg-surface-soft";
+    "rounded-lg px-3 py-3 text-sm font-bold text-foreground hover:bg-surface-soft";
 
   function closeAll() {
     setMobileOpen(false);
-    setCoursesMenuOpen(false);
+    setExploreOpen(false);
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/80 bg-background/95 backdrop-blur-xl">
-      <Container className="flex h-20 items-center justify-between gap-4">
-        <Link
-          className="flex items-center gap-3 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-          href="/"
-          onClick={closeAll}
-        >
-          <BrandLogo brand={t("brand")} />
-        </Link>
+    <header className="sticky top-0 z-50 shadow-sm shadow-black/[0.03]">
+      <div className="bg-primary text-white">
+        <Container className="flex min-h-9 items-center justify-center py-1 text-center text-xs font-semibold sm:justify-between sm:text-[0.8rem]">
+          <p>
+            {t("announcement", {
+              available: new Intl.NumberFormat(ar ? "ar-EG" : "en-US").format(
+                availableCount,
+              ),
+              total: new Intl.NumberFormat(ar ? "ar-EG" : "en-US").format(
+                totalCount,
+              ),
+            })}
+          </p>
+          <Link
+            className="hidden shrink-0 font-bold underline-offset-4 hover:underline sm:inline"
+            href="/courses"
+            onClick={closeAll}
+          >
+            {t("allCourses")}
+          </Link>
+        </Container>
+      </div>
 
-        <nav
-          aria-label={t("primaryNavigation")}
-          className="hidden items-center gap-1 lg:flex"
-        >
-          <Link className={desktopLinkClass} href="/">
-            {t("home")}
+      <div className="border-b border-border/80 bg-background/95 backdrop-blur-xl">
+        <Container className="flex h-[4.5rem] items-center gap-3">
+          <Link
+            aria-label={t("brand")}
+            className="shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            href="/"
+            onClick={closeAll}
+          >
+            <BrandLogo brand={t("brand")} />
           </Link>
 
-          <div className="relative" ref={dropdownRef}>
-            <button
-              aria-expanded={coursesMenuOpen}
-              aria-haspopup="true"
-              className={`${desktopLinkClass} inline-flex items-center gap-1.5`}
-              onClick={() => setCoursesMenuOpen((open) => !open)}
-              type="button"
-            >
-              <span>{t("courses")}</span>
-              <svg
-                aria-hidden="true"
-                className={`size-4 transition-transform ${coursesMenuOpen ? "rotate-180" : ""}`}
-                fill="none"
-                viewBox="0 0 20 20"
+          <nav
+            aria-label={t("primaryNavigation")}
+            className="hidden items-center gap-0.5 lg:flex"
+          >
+            <div className="relative" ref={exploreRef}>
+              <button
+                aria-expanded={exploreOpen}
+                aria-haspopup="true"
+                className={`${desktopLinkClass} inline-flex items-center gap-1.5`}
+                onClick={() => setExploreOpen((open) => !open)}
+                type="button"
               >
-                <path
-                  d="m5 7.5 5 5 5-5"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="1.75"
-                />
-              </svg>
-            </button>
+                <span>{t("explore")}</span>
+                <svg
+                  aria-hidden="true"
+                  className={`size-4 transition-transform ${exploreOpen ? "rotate-180" : ""}`}
+                  fill="none"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="m5 7.5 5 5 5-5"
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="1.75"
+                  />
+                </svg>
+              </button>
 
-            {coursesMenuOpen && (
-              <div className="absolute start-0 top-full z-50 mt-2 w-[34rem] rounded-lg border border-border bg-surface p-4 shadow-xl">
-                <div className="mb-3 flex items-center justify-between border-b border-border pb-2">
-                  <span className="text-xs font-bold text-foreground-subtle">
-                    {t("availableCourses")}
-                  </span>
-                  <Link
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
-                    href="/courses"
-                    onClick={closeAll}
-                  >
-                    <span>{t("tracks")}</span>
-                    <svg
-                      aria-hidden="true"
-                      className="size-3.5 rtl:rotate-180"
-                      fill="none"
-                      viewBox="0 0 20 20"
-                    >
-                      <path
-                        d="m7.5 5 5 5-5 5"
-                        stroke="currentColor"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="1.75"
-                      />
-                    </svg>
-                  </Link>
-                </div>
-
-                <div className="grid grid-cols-2 gap-1.5">
-                  {availableCourseItems.map((item) => (
-                    <Link
-                      className="rounded-md p-2.5 text-start transition-colors hover:bg-surface-soft focus-visible:outline-2 focus-visible:outline-primary"
-                      href={item.href}
-                      key={item.href}
-                      onClick={closeAll}
-                    >
-                      <div className="text-sm font-bold text-foreground">
-                        {item.label}
-                      </div>
-                      <p className="mt-0.5 line-clamp-1 text-xs text-muted">
-                        {item.description}
+              {exploreOpen && (
+                <div className="absolute start-0 top-full z-50 mt-3 w-[min(52rem,calc(100vw-2rem))] rounded-2xl border border-border bg-surface p-5 shadow-2xl">
+                  <div className="grid gap-6 md:grid-cols-[1fr_15rem]">
+                    <div>
+                      <p className="mb-3 text-xs font-bold uppercase tracking-wide text-muted">
+                        {t("domainTracks")}
                       </p>
-                    </Link>
-                  ))}
-                </div>
-
-                <div className="mt-3 border-t border-border pt-3">
-                  <span className="mb-2 block text-xs font-bold text-foreground-subtle">
-                    {t("domainTracks")}
-                  </span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {domainTrackItems.map((item) => (
+                      <ul className="grid grid-cols-2 gap-1 xl:grid-cols-3">
+                        {courseCatalogMap.map((domain) => {
+                          const available = domain.courses.filter(
+                            (course) => course.status === "available",
+                          ).length;
+                          return (
+                            <li key={domain.slug}>
+                              <Link
+                                className="block rounded-lg px-3 py-2 transition-colors hover:bg-surface-soft focus-visible:outline-2 focus-visible:outline-primary"
+                                href={`/courses#${domain.slug}`}
+                                onClick={closeAll}
+                              >
+                                <span className="block text-sm font-bold text-foreground">
+                                  {ar ? domain.titleAr : domain.titleEn}
+                                </span>
+                                <span className="mt-0.5 block text-xs text-muted">
+                                  {t("coursesAvailableCount", {
+                                    available,
+                                    total: domain.courses.length,
+                                  })}
+                                </span>
+                              </Link>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                    <div className="border-t border-border pt-4 md:border-s md:border-t-0 md:ps-5 md:pt-0">
+                      <p className="mb-3 text-xs font-bold uppercase tracking-wide text-muted">
+                        {t("popularCourses")}
+                      </p>
+                      <ul className="grid gap-1">
+                        {popularCourses.map((course) => (
+                          <li key={course.slug}>
+                            <Link
+                              className="flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-surface-soft hover:text-primary"
+                              href={course.href}
+                              onClick={closeAll}
+                            >
+                              <span className="truncate">
+                                {ar ? course.titleAr : course.titleEn}
+                              </span>
+                              <span className="shrink-0 rounded-full bg-success-soft px-2 py-0.5 text-[0.65rem] font-bold text-success">
+                                {t("availableNow")}
+                              </span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
                       <Link
-                        className="rounded-full border border-border bg-background px-3 py-1 text-xs font-semibold text-foreground-subtle transition-colors hover:border-primary hover:text-primary"
-                        href={item.href}
-                        key={item.href}
+                        className="mt-3 inline-flex items-center gap-1 px-3 text-sm font-bold text-primary hover:underline"
+                        href="/courses"
                         onClick={closeAll}
                       >
-                        {item.label}
+                        {t("allCourses")}
+                        <svg
+                          aria-hidden="true"
+                          className="size-4 rtl:rotate-180"
+                          fill="none"
+                          viewBox="0 0 20 20"
+                        >
+                          <path
+                            d="m7.5 5 5 5-5 5"
+                            stroke="currentColor"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth="1.75"
+                          />
+                        </svg>
                       </Link>
-                    ))}
+                    </div>
                   </div>
                 </div>
-              </div>
-            )}
-          </div>
-
-          <Link className={desktopLinkClass} href="/courses#web-development">
-            {t("tracks")}
-          </Link>
-          <Link className={desktopLinkClass} href="/dashboard">
-            {t("dashboard")}
-          </Link>
-        </nav>
-
-        <div className="flex items-center gap-2">
-          <div className="hidden sm:block">
-            <ThemeSwitcher />
-          </div>
-          <div className="hidden md:block">
-            <LanguageSwitcher />
-          </div>
-          <div className="hidden items-center gap-2 lg:flex">
-            <Link className={buttonClassName("ghost")} href="/auth/login">
-              {t("signIn")}
-            </Link>
-            <Link className={buttonClassName("primary")} href="/auth/register">
-              {t("startFree")}
-            </Link>
-          </div>
-          <button
-            aria-controls="mobile-navigation"
-            aria-expanded={mobileOpen}
-            aria-label={mobileOpen ? t("closeMenu") : t("openMenu")}
-            className="inline-grid size-11 place-items-center rounded-md border border-border bg-surface text-foreground lg:hidden"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            type="button"
-          >
-            <svg
-              aria-hidden="true"
-              className="size-5"
-              fill="none"
-              viewBox="0 0 20 20"
-            >
-              {mobileOpen ? (
-                <path
-                  d="m5 5 10 10M15 5 5 15"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeWidth="1.75"
-                />
-              ) : (
-                <path
-                  d="M3 5h14M3 10h14M3 15h14"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeWidth="1.75"
-                />
               )}
-            </svg>
-          </button>
-        </div>
-      </Container>
+            </div>
 
-      {mobileOpen && (
-        <nav
-          aria-label={t("primaryNavigation")}
-          className="border-t border-border bg-surface lg:hidden"
-          id="mobile-navigation"
-        >
-          <Container className="grid max-h-[calc(100vh-5rem)] gap-1 overflow-y-auto py-4">
-            <Link className={mobileLinkClass} href="/" onClick={closeAll}>
-              {t("home")}
+            <Link className={desktopLinkClass} href="/#paths">
+              {t("paths")}
             </Link>
-            <Link
-              className={mobileLinkClass}
-              href="/dashboard"
-              onClick={closeAll}
-            >
+            <Link className={desktopLinkClass} href="/#certificates">
+              {t("certificates")}
+            </Link>
+            <Link className={desktopLinkClass} href="/dashboard">
               {t("dashboard")}
             </Link>
-            <Link
-              className={mobileLinkClass}
-              href="/courses"
-              onClick={closeAll}
-            >
-              {t("courses")}
-            </Link>
-            {availableCourseItems.map((item) => (
-              <Link
-                className={`${mobileLinkClass} ps-6 font-semibold text-foreground-subtle`}
-                href={item.href}
-                key={item.href}
-                onClick={closeAll}
-              >
-                {item.label}
-              </Link>
-            ))}
-            <div className="my-2 border-t border-border pt-2">
-              <span className="block px-3 pb-1 text-xs font-bold text-muted">
-                {t("domainTracks")}
-              </span>
-              {domainTrackItems.map((item) => (
-                <Link
-                  className={`${mobileLinkClass} ps-6 font-semibold text-foreground-subtle`}
-                  href={item.href}
-                  key={item.href}
-                  onClick={closeAll}
-                >
-                  {item.label}
-                </Link>
-              ))}
+          </nav>
+
+          <div className="ms-auto hidden w-full max-w-[15rem] xl:block">
+            <CourseSearch items={searchItems} variant="nav" />
+          </div>
+
+          <div className="ms-auto flex shrink-0 items-center gap-2 xl:ms-0">
+            <div className="hidden sm:block">
+              <ThemeSwitcher />
             </div>
-            <div className="mt-2 grid grid-cols-2 gap-2 border-t border-border pt-4">
-              <Link
-                className={buttonClassName("secondary")}
-                href="/auth/login"
-                onClick={closeAll}
-              >
+            <div className="hidden md:block">
+              <LanguageSwitcher />
+            </div>
+            <div className="hidden items-center gap-1 lg:flex">
+              <Link className={buttonClassName("ghost")} href="/auth/login">
                 {t("signIn")}
               </Link>
               <Link
-                className={buttonClassName("primary")}
+                className={`${buttonClassName("primary")} rounded-full px-5`}
                 href="/auth/register"
-                onClick={closeAll}
               >
                 {t("startFree")}
               </Link>
             </div>
-            <div className="mt-3 flex items-center gap-2 border-t border-border pt-4">
-              <ThemeSwitcher />
-              <LanguageSwitcher />
-            </div>
-          </Container>
-        </nav>
-      )}
+            <button
+              aria-controls="mobile-navigation"
+              aria-expanded={mobileOpen}
+              aria-label={mobileOpen ? t("closeMenu") : t("openMenu")}
+              className="inline-grid size-11 place-items-center rounded-lg border border-border bg-surface text-foreground lg:hidden"
+              onClick={() => setMobileOpen(!mobileOpen)}
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                className="size-5"
+                fill="none"
+                viewBox="0 0 20 20"
+              >
+                {mobileOpen ? (
+                  <path
+                    d="m5 5 10 10M15 5 5 15"
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeWidth="1.75"
+                  />
+                ) : (
+                  <path
+                    d="M3 5h14M3 10h14M3 15h14"
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeWidth="1.75"
+                  />
+                )}
+              </svg>
+            </button>
+          </div>
+        </Container>
+
+        {mobileOpen && (
+          <nav
+            aria-label={t("primaryNavigation")}
+            className="border-t border-border bg-surface lg:hidden"
+            id="mobile-navigation"
+          >
+            <Container className="grid max-h-[calc(100dvh-7rem)] gap-1 overflow-y-auto py-4">
+              <div className="pb-2">
+                <CourseSearch
+                  items={searchItems}
+                  onNavigate={closeAll}
+                  variant="mobile"
+                />
+              </div>
+              <Link className={mobileLinkClass} href="/" onClick={closeAll}>
+                {t("home")}
+              </Link>
+              <Link
+                className={mobileLinkClass}
+                href="/courses"
+                onClick={closeAll}
+              >
+                {t("courses")}
+              </Link>
+              <Link
+                className={mobileLinkClass}
+                href="/#paths"
+                onClick={closeAll}
+              >
+                {t("paths")}
+              </Link>
+              <Link
+                className={mobileLinkClass}
+                href="/#certificates"
+                onClick={closeAll}
+              >
+                {t("certificates")}
+              </Link>
+              <Link
+                className={mobileLinkClass}
+                href="/#mini-courses"
+                onClick={closeAll}
+              >
+                {t("intensive")}
+              </Link>
+              <Link
+                className={mobileLinkClass}
+                href="/dashboard"
+                onClick={closeAll}
+              >
+                {t("dashboard")}
+              </Link>
+
+              <div className="my-2 border-t border-border pt-3">
+                <span className="block px-3 pb-2 text-xs font-bold text-muted">
+                  {t("popularCourses")}
+                </span>
+                <div className="flex flex-wrap gap-1.5 px-3">
+                  {popularCourses.map((course) => (
+                    <Link
+                      className="rounded-full border border-border bg-background px-3 py-1.5 text-xs font-semibold text-foreground-subtle transition-colors hover:border-primary hover:text-primary"
+                      href={course.href}
+                      key={course.slug}
+                      onClick={closeAll}
+                    >
+                      {ar ? course.titleAr : course.titleEn}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              <div className="my-2 border-t border-border pt-3">
+                <span className="block px-3 pb-2 text-xs font-bold text-muted">
+                  {t("domainTracks")}
+                </span>
+                <div className="grid grid-cols-2 gap-1">
+                  {courseCatalogMap.map((domain) => (
+                    <Link
+                      className="rounded-lg px-3 py-2 text-sm font-semibold text-foreground-subtle hover:bg-surface-soft"
+                      href={`/courses#${domain.slug}`}
+                      key={domain.slug}
+                      onClick={closeAll}
+                    >
+                      {ar ? domain.titleAr : domain.titleEn}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-2 grid grid-cols-2 gap-2 border-t border-border pt-4">
+                <Link
+                  className={buttonClassName("secondary")}
+                  href="/auth/login"
+                  onClick={closeAll}
+                >
+                  {t("signIn")}
+                </Link>
+                <Link
+                  className={buttonClassName("primary")}
+                  href="/auth/register"
+                  onClick={closeAll}
+                >
+                  {t("startFree")}
+                </Link>
+              </div>
+              <div className="mt-3 flex items-center gap-2 border-t border-border pt-4">
+                <ThemeSwitcher />
+                <LanguageSwitcher />
+              </div>
+            </Container>
+          </nav>
+        )}
+      </div>
     </header>
   );
 }

@@ -76,6 +76,7 @@ export default async function LocaleLayout({
   }
 
   const messages = await getMessages();
+  const tNav = await getTranslations({ locale, namespace: "Navigation" });
 
   return (
     <html
@@ -97,8 +98,16 @@ export default async function LocaleLayout({
       </head>
       <body className="flex min-h-screen flex-col bg-background font-sans text-foreground">
         <NextIntlClientProvider messages={messages}>
+          <a
+            className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:font-bold focus:text-white"
+            href="#main-content"
+          >
+            {tNav("skipToContent")}
+          </a>
           <Navbar />
-          <main className="flex-1">{children}</main>
+          <main className="flex-1" id="main-content">
+            {children}
+          </main>
           <Footer />
         </NextIntlClientProvider>
       </body>
