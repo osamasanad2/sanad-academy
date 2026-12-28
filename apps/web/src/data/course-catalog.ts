@@ -49,6 +49,7 @@ import { gitGithubUnit3Lessons } from "@/data/courses/git-github/unit-3-professi
 import { cppUnit1Lessons } from "@/data/courses/cpp/unit-1-foundations";
 import { cppUnit2Lessons } from "@/data/courses/cpp/unit-2-ownership-stl";
 import { cppUnit3Lessons } from "@/data/courses/cpp/unit-3-production-capstone";
+import { cppUnit4Lessons } from "@/data/courses/cpp/unit-4-advanced-review";
 import { csharpUnit1Lessons } from "@/data/courses/csharp/unit-1-foundations";
 import { csharpUnit2Lessons } from "@/data/courses/csharp/unit-2-oop-linq-async";
 import { csharpUnit3Lessons } from "@/data/courses/csharp/unit-3-production-capstone";
@@ -787,6 +788,7 @@ export const courseCatalog: Course[] = [
       "الأداء والذاكرة المؤقتة والتزامن والخيوط والملفات والتسلسل",
       "الاختبار والمعقّمات وCMake والحزم وC++ الحديثة والأمان",
       "المشروع الختامي: تطبيق أنظمة إنتاجي بسلّم تقييم موزون",
+      "وحدة متقدمة: الوراثة وتعدد الأشكال ونموذج الذاكرة والمكرّرات والنطاقات ولماذا C++",
     ],
     roadmapEn: [
       "The mental model: zero-overhead abstraction, value semantics, compilation, undefined behavior",
@@ -797,8 +799,14 @@ export const courseCatalog: Course[] = [
       "Performance and cache locality, concurrency and threads, files and serialization",
       "Testing and sanitizers, CMake and packages, modern C++ and safety",
       "Capstone: a production systems application with a weighted rubric",
+      "Advanced unit: inheritance and polymorphism, the memory model, iterators and ranges, and why C++",
     ],
-    lessons: [...cppUnit1Lessons, ...cppUnit2Lessons, ...cppUnit3Lessons],
+    lessons: [
+      ...cppUnit1Lessons,
+      ...cppUnit2Lessons,
+      ...cppUnit3Lessons,
+      ...cppUnit4Lessons,
+    ],
   },
   {
     slug: "csharp",
