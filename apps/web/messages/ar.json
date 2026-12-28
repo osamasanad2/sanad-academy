@@ -48,6 +48,7 @@
     "networkingCourseDescription": "أساسيات الشبكات: عنونة وتقسيم وبروتوكولات وتشخيص وWi-Fi وVPN وIPv6 وسحابة.",
     "linuxCourseDescription": "Linux وسطر الأوامر: توزيعات وصلاحيات وbash وsystemd وSSH وأمان وخادم إنتاجي.",
     "cybersecurityCourseDescription": "مدخل إلى الأمن السيبراني: CIA وهوية وتشفير وتصيد وشبكات وثغرات ونسخ واستجابة حوادث.",
+    "sqlCourseDescription": "أساسيات SQL (SQL Fundamentals): استعلامات (Queries) وربط (Joins) وتجميع (Aggregation) ونوافذ (Window Functions) وتصميم وفهارس (Indexes) ومعاملات (Transactions) وأمن حقن.",
     "challenges": "التحديات",
     "learn": "التعلم",
     "lab": "مختبر الكود",

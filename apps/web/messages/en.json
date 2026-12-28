@@ -48,6 +48,7 @@
     "networkingCourseDescription": "Networking fundamentals: addressing, subnetting, protocols, diagnosis, Wi-Fi, VPN, IPv6, and cloud.",
     "linuxCourseDescription": "Linux and the command line: distributions, permissions, bash, systemd, SSH, security, and a production server.",
     "cybersecurityCourseDescription": "Introduction to cybersecurity: CIA, identity, cryptography, phishing, networks, vulnerabilities, backup, and incident response.",
+    "sqlCourseDescription": "SQL fundamentals: querying, joins, aggregation, windows, design, indexes, transactions, and injection security.",
     "challenges": "Challenges",
     "learn": "Learn",
     "lab": "Code lab",

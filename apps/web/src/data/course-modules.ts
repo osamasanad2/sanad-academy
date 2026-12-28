@@ -82,6 +82,9 @@ import { linuxUnit3Lessons } from "@/data/courses/linux/unit-3-operations-capsto
 import { cybersecurityUnit1Lessons } from "@/data/courses/cybersecurity-foundations/unit-1-foundations";
 import { cybersecurityUnit2Lessons } from "@/data/courses/cybersecurity-foundations/unit-2-defensive-controls";
 import { cybersecurityUnit3Lessons } from "@/data/courses/cybersecurity-foundations/unit-3-operations-career";
+import { sqlUnit1Lessons } from "@/data/courses/sql/unit-1-querying-foundations";
+import { sqlUnit2Lessons } from "@/data/courses/sql/unit-2-advanced-querying";
+import { sqlUnit3Lessons } from "@/data/courses/sql/unit-3-design-operations";
 
 /** Minimum percentage required to pass any module exam or final course exam. */
 export const PASS_SCORE_THRESHOLD = 60;
@@ -1064,6 +1067,47 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Incident response, playbooks, tabletop exercises, and crisis communications; NIST CSF and ISO 27001 governance, policies, risk register, and suppliers; a safe isolated lab, rules of engagement, and responsible disclosure; practical assessment and audit with evidence and priorities; a small-organization capstone with a 90-day plan and 100-point rubric; and a career path with roles, certifications, portfolio, and learning plan.",
       lessonSlugs: cybersecurityUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  sql: [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "أساسيات الاستعلام (Querying Foundations): نموذج علائقي (Relational Model) وتصفية (Filtering) وفرز (Sorting) وتجميع (Aggregation) وربط (Joins)",
+      titleEn:
+        "Querying Foundations: Relational Model, Filtering, Sorting, Aggregation & Joins",
+      descriptionAr:
+        "النموذج العلائقي والمفاتيح وبناء قاعدة متجر SQLite، SELECT وWHERE ومنطق AND وOR وIN وBETWEEN وLIKE، فرز حتمي وترقيم صفحات وDISTINCT ومنطق NULL الثلاثي، تعابير ودوال نصية وتاريخية وCASE، تجميع GROUP BY وHAVING ومتوسط مرجح، وربط INNER وLEFT وحساب إجمالي الطلبات وإيراد العملاء.",
+      descriptionEn:
+        "The relational model, keys, and building an SQLite store database; SELECT and WHERE with AND, OR, IN, BETWEEN, and LIKE logic; deterministic sorting, pagination, DISTINCT, and NULL three-valued logic; expressions, text and date functions, and CASE; GROUP BY aggregation, HAVING, and weighted averages; and INNER and LEFT joins computing order totals and customer revenue.",
+      lessonSlugs: sqlUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "استعلامات متقدمة (Advanced Querying): ربط متقدم وفرعيات (Subqueries) وCTE ونوافذ (Window Functions) وتقارير",
+      titleEn:
+        "Advanced Querying: Advanced Joins, Subqueries, CTEs, Windows & Reports",
+      descriptionAr:
+        "ربط ذاتي لشجرة مديرين وضدّي بـNOT EXISTS ومتقاطع وكامل، استعلامات فرعية قياسية ومشتقة ومرتبطة، CTE بخطوات مسماة وتكرارية لسلاسل وتقويمات وشجرات، دوال نافذة ترتيب ومجموع جارٍ وLAG، عمليات مجموعات وتجميع شرطي محوري، ومشروع تقارير تحليلية متسقة الإجماليات بروبرك.",
+      descriptionEn:
+        "Self-join manager trees, anti-join with NOT EXISTS, cross and full joins; scalar, derived, and correlated subqueries; named-step and recursive CTEs for series, calendars, and trees; window ranking, running totals, and LAG; set operations and pivot conditional aggregation; and an analytics report project with consistent totals and a rubric.",
+      lessonSlugs: sqlUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "التصميم والتشغيل (Design & Operations): DDL وDML وتطبيع (Normalization) وفهارس (Indexes) ومعاملات (Transactions) وختامي (Capstone)",
+      titleEn:
+        "Design & Operations: DDL, DML, Normalization, Indexes, Transactions & Capstone",
+      descriptionAr:
+        "DDL بأنواع وقيود سلامة ومفاتيح مركبة وسلوك حذف وترحيلات آمنة، DML إدخال وتعديل وحذف محروس وUPSERT وRETURNING، تطبيع 1NF إلى 3NF وتصميم مخطط من متطلبات، فهارس وخطط EXPLAIN وأنماط تقتل الفهرس، معاملات ACID ومستويات عزل وجمود وإعادة محاولة، ومشروع ختامي قاعدة متجر إنتاجية بأمن معاملات مربوطة ضد الحقن وأقل امتياز ونسخ مجرب وروبرك 100 نقطة وشهادة.",
+      descriptionEn:
+        "DDL types, integrity constraints, composite keys, delete behavior, and safe migrations; guarded DML insert, update, delete, UPSERT, and RETURNING; normalization 1NF to 3NF and schema design from requirements; indexes, EXPLAIN plans, and index-killing patterns; ACID transactions, isolation levels, deadlocks, and retry; and a production store capstone with bound-parameter injection security, least privilege, tested backup, 100-point rubric, and certificate.",
+      lessonSlugs: sqlUnit3Lessons.map((l) => l.slug),
     },
   ],
 };
