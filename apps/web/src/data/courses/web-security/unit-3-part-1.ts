@@ -202,7 +202,7 @@ export const webSecurityUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "# Rate-limit policy by operation cost sketch\nLIMITS = {\n  'login':        {'per_account': '5/15min', 'per_ip': '20/15min'},\n  'coupon_guess': {'per_account': '10/hour'},\n  'export':       {'per_user': '5/day', 'max_rows': 10000},\n  'search':       {'per_user': '60/min'},\n}\nfor op, limit in LIMITS.items(): print(op, limit)",
+            "# رسم سياسة حد معدل بكلفة عملية\nLIMITS = {\n  'login':        {'per_account': '5/15min', 'per_ip': '20/15min'},\n  'coupon_guess': {'per_account': '10/hour'},\n  'export':       {'per_user': '5/day', 'max_rows': 10000},\n  'search':       {'per_user': '60/min'},\n}\nfor op, limit in LIMITS.items(): print(op, limit)",
           explanation: {
             ar: "حدود متناسبة مع كلفة وخطر كل عملية.",
             en: "Limits proportionate to each operation's cost and risk.",
@@ -375,7 +375,7 @@ search {'per_user': '60/min'}`,
       },
     ],
     playgroundMode: "readonly",
-    code: "# Secure design checks\nchecks=['abuse cases','server authority','atomicity','idempotency','rate limits']\nprint(' + '.join(checks))",
+    code: "# فحوص تصميم آمن\nchecks=['abuse cases','server authority','atomicity','idempotency','rate limits']\nprint(' + '.join(checks))",
     quiz: [
       {
         questionAr:
@@ -532,7 +532,7 @@ search {'per_user': '60/min'}`,
         code: {
           language: "yaml",
           snippet:
-            "# API path contract sketch (OpenAPI-style)\npaths:\n  /orders/{id}:\n    get:\n      security: [{ bearerAuth: ['orders:read'] }]\n      # Server checks: role + object ownership before any data\n      responses:\n        '200': { description: 'Order summary: id, status, total only' }\n        '404': { description: 'Not found or not yours (uniform)' }\n      x-rate-limit: '60/min per user'",
+            "# رسم عقد مسار API (بأسلوب OpenAPI)\npaths:\n  /orders/{id}:\n    get:\n      security: [{ bearerAuth: ['orders:read'] }]\n      # فحوص خادم: دور + ملكية كائن قبل أي بيانات\n      responses:\n        '200': { description: 'Order summary: id, status, total only' }\n        '404': { description: 'Not found or not yours (uniform)' }\n      x-rate-limit: '60/min per user'",
           explanation: {
             ar: "عقد معلن يجعل التفويض والحقول والحدود قابلة اختبار.",
             en: "A declared contract making authorization, fields, and limits testable.",
@@ -629,7 +629,7 @@ search {'per_user': '60/min'}`,
         code: {
           language: "javascript",
           snippet:
-            "// GraphQL guardrails sketch\nconst limits = {\n  maxDepth: 8,\n  maxComplexity: 1000,       // field + list cost budget\n  introspectionInProduction: false,\n  fieldPermissions: 'check per sensitive field and object',\n  timeoutMs: 5000,\n};\nconsole.log(limits);",
+            "// رسم حواجز GraphQL\nconst limits = {\n  maxDepth: 8,\n  maxComplexity: 1000,       // ميزانية كلفة حقل + قائمة\n  introspectionInProduction: false,\n  fieldPermissions: 'check per sensitive field and object',\n  timeoutMs: 5000,\n};\nconsole.log(limits);",
           explanation: {
             ar: "حدود عمق وكلفة وصلاحيات حقول قبل تنفيذ استعلام.",
             en: "Depth, cost, and field-permission limits before query execution.",
@@ -672,7 +672,7 @@ search {'per_user': '60/min'}`,
         code: {
           language: "python",
           snippet:
-            "# API key lifecycle sketch\nkey_record = {\n  'id': 'key_123', 'hash': 'sha256-of-key-stored-only',\n  'scopes': ['orders:read'], 'environment': 'production',\n  'expires': '2027-01-01', 'last_used': None, 'revoked': False,\n}\n# Show plaintext once at creation; rotate with overlap; revoke instantly",
+            "# رسم دورة حياة مفتاح API\nkey_record = {\n  'id': 'key_123', 'hash': 'sha256-of-key-stored-only',\n  'scopes': ['orders:read'], 'environment': 'production',\n  'expires': '2027-01-01', 'last_used': None, 'revoked': False,\n}\n# Show plaintext once at creation; rotate with overlap; revoke instantly",
           explanation: {
             ar: "مفتاح مجزأ التخزين ضيق النطاق قابل تدوير وإلغاء.",
             en: "Hashed-storage, narrow-scope key, rotatable and revocable.",
@@ -845,7 +845,7 @@ search {'per_user': '60/min'}`,
       },
     ],
     playgroundMode: "readonly",
-    code: "# API security layers\nlayers=['authn','object authz','function authz','schema','limits','inventory']\nprint(' + '.join(layers))",
+    code: "# طبقات أمان API\nlayers=['authn','object authz','function authz','schema','limits','inventory']\nprint(' + '.join(layers))",
     quiz: [
       {
         questionAr: "API مصادق جيدًا لكن تغيير معرف طلب يقرأ طلب غيرك. العيب؟",
@@ -1002,7 +1002,7 @@ search {'per_user': '60/min'}`,
         code: {
           language: "bash",
           snippet:
-            "# Dependency hygiene rhythm for your own project\ncat <<'EOF'\nLockfile committed; SBOM generated per release\nSCA scan in CI + weekly schedule; fix by severity/exploitation\nAutomated update PRs with tests; small frequent batches\nExceptions documented with owner + expiry; abandoned deps replaced by plan\nEOF",
+            "# إيقاع نظافة اعتمادية لمشروعك الخاص\ncat <<'EOF'\nLockfile committed; SBOM generated per release\nSCA scan in CI + weekly schedule; fix by severity/exploitation\nAutomated update PRs with tests; small frequent batches\nExceptions documented with owner + expiry; abandoned deps replaced by plan\nEOF",
           explanation: {
             ar: "إيقاع جرد وفحص وتحديث يمنع تراكم مكونات مثقوبة.",
             en: "An inventory-scan-update rhythm preventing holed-component accumulation.",
@@ -1136,7 +1136,7 @@ search {'per_user': '60/min'}`,
         code: {
           language: "bash",
           snippet:
-            "# Hardening audit sketch for your own environment\ncat <<'EOF'\nDefaults changed/deleted; admin behind allowlist + MFA\nStorage private by default; public exceptions documented + expiring\nVerbose errors off in production; version fingerprints hidden\nConfig as code reviewed; drift scanning alerts on change\nEOF",
+            "# رسم تدقيق تقوية لبيئتك الخاصة\ncat <<'EOF'\nDefaults changed/deleted; admin behind allowlist + MFA\nStorage private by default; public exceptions documented + expiring\nVerbose errors off in production; version fingerprints hidden\nConfig as code reviewed; drift scanning alerts on change\nEOF",
           explanation: {
             ar: "تدقيق تقوية يغلق أبواب إعداد رخيصة قبل مسح آلي.",
             en: "A hardening audit closing cheap configuration doors before automated scanning.",
@@ -1309,7 +1309,7 @@ search {'per_user': '60/min'}`,
       },
     ],
     playgroundMode: "readonly",
-    code: "# Supply-chain layers\nlayers=['SBOM','SCA','lock+hash','signed build','hardened config']\nprint(' + '.join(layers))",
+    code: "# طبقات سلسلة إمداد\nlayers=['SBOM','SCA','lock+hash','signed build','hardened config']\nprint(' + '.join(layers))",
     quiz: [
       {
         questionAr:
@@ -1769,7 +1769,7 @@ search {'per_user': '60/min'}`,
       },
     ],
     playgroundMode: "readonly",
-    code: "# Visibility layers\nlayers=['audit log','decisive alerts','app detection','playbook','tabletop']\nprint(' + '.join(layers))",
+    code: "# طبقات رؤية\nlayers=['audit log','decisive alerts','app detection','playbook','tabletop']\nprint(' + '.join(layers))",
     quiz: [
       {
         questionAr:

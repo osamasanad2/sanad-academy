@@ -67,7 +67,7 @@ export const cloudSecurityUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Data classification -> required controls\nlevels = {\n    "public":       ["CDN ok", "no personal data"],\n    "internal":     ["SSO access", "encrypt at rest"],\n    "confidential": ["dedicated KMS key", "named roles",\n                     "bulk-read alerts"],\n    "restricted":   ["HSM-backed key", "approval access",\n                     "DLP scanning", "retention lock"],\n}\nfor level, controls in levels.items():\n    print(level, "->", ", ".join(controls))',
+            '# تصنيف بيانات -> ضوابط مطلوبة\nlevels = {\n    "public":       ["CDN ok", "no personal data"],\n    "internal":     ["SSO access", "encrypt at rest"],\n    "confidential": ["dedicated KMS key", "named roles",\n                     "bulk-read alerts"],\n    "restricted":   ["HSM-backed key", "approval access",\n                     "DLP scanning", "retention lock"],\n}\nfor level, controls in levels.items():\n    print(level, "->", ", ".join(controls))',
           explanation: {
             ar: "كل مستوى تصنيف يقابله ضوابط مكتوبة قابلة للأتمتة.",
             en: "Each classification level maps to written, automatable controls.",
@@ -165,7 +165,7 @@ export const cloudSecurityUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Inspect YOUR key posture (AWS KMS example, read-only)\naws kms list-keys --query 'Keys[].KeyId'\naws kms get-key-rotation-status --key-id alias/app-prod\n# Expect: rotation enabled, key policy names app role only",
+            "# افحص وضع مفتاحك (مثال AWS KMS، قراءة فقط)\naws kms list-keys --query 'Keys[].KeyId'\naws kms get-key-rotation-status --key-id alias/app-prod\n# Expect: rotation enabled, key policy names app role only",
           explanation: {
             ar: "تدوير مفعّل وسياسة مفتاح ضيقة علامتا نضج تشفير.",
             en: "Rotation enabled and a narrow key policy are encryption maturity signs.",
@@ -202,7 +202,7 @@ export const cloudSecurityUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Presigned URL discipline: one object, minutes, one operation\nshare = {\n    "bucket": "customer-docs-prod",\n    "key": "invoices/2026-12.pdf",\n    "operation": "GET",\n    "expires_seconds": 600,\n}\nassert share["expires_seconds"] <= 900, "link lives too long"\nprint("share ok:", share["key"], "for", share["expires_seconds"], "s")',
+            '# انضباط URL موقّع مسبقًا: كائن واحد، دقائق، عملية واحدة\nshare = {\n    "bucket": "customer-docs-prod",\n    "key": "invoices/2026-12.pdf",\n    "operation": "GET",\n    "expires_seconds": 600,\n}\nassert share["expires_seconds"] <= 900, "link lives too long"\nprint("share ok:", share["key"], "for", share["expires_seconds"], "s")',
           explanation: {
             ar: "رابط مؤقت ضيق بديل آمن عن جعل الحاوية عامة.",
             en: "A narrow temporary link is the safe alternative to a public bucket.",
@@ -375,7 +375,7 @@ export const cloudSecurityUnit1Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Inspect YOUR key posture (AWS KMS example, read-only)\naws kms list-keys --query 'Keys[].KeyId'\naws kms get-key-rotation-status --key-id alias/app-prod\n# Expect: rotation enabled, key policy names app role only",
+    code: "# افحص وضع مفتاحك (مثال AWS KMS، قراءة فقط)\naws kms list-keys --query 'Keys[].KeyId'\naws kms get-key-rotation-status --key-id alias/app-prod\n# Expect: rotation enabled, key policy names app role only",
     quiz: [
       {
         questionAr:
@@ -532,7 +532,7 @@ export const cloudSecurityUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Read a secret by workload identity (AWS example)\naws secretsmanager get-secret-value \\\n  --secret-id prod/app/db --query SecretString --output text \\\n  | python3 -c 'import json,sys; d=json.load(sys.stdin); print(sorted(d.keys()))'\n# Print keys only in logs, never values",
+            "# اقرأ سرًا بهوية عبء عمل (مثال AWS)\naws secretsmanager get-secret-value \\\n  --secret-id prod/app/db --query SecretString --output text \\\n  | python3 -c 'import json,sys; d=json.load(sys.stdin); print(sorted(d.keys()))'\n# Print keys only in logs, never values",
           explanation: {
             ar: "قراءة سر بهوية الدور مع عدم طباعة قيمته في السجلات أبدًا.",
             en: "Reading a secret via role identity, never printing its value in logs.",
@@ -629,7 +629,7 @@ export const cloudSecurityUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "yaml",
           snippet:
-            "# GitHub Actions -> cloud via OIDC (conceptual)\npermissions:\n  id-token: write   # request short OIDC token\n  contents: read\nsteps:\n  - uses: aws-actions/configure-aws-credentials@v4\n    with:\n      role-to-assume: arn:aws:iam::123456789012:role/deploy-app-prod\n      aws-region: eu-west-1\n  # No stored access key anywhere in repo secrets",
+            "# GitHub Actions -> سحابة عبر OIDC (مفاهيمي)\npermissions:\n  id-token: write   # اطلب رمز OIDC قصيرًا\n  contents: read\nsteps:\n  - uses: aws-actions/configure-aws-credentials@v4\n    with:\n      role-to-assume: arn:aws:iam::123456789012:role/deploy-app-prod\n      aws-region: eu-west-1\n  # No stored access key anywhere in repo secrets",
           explanation: {
             ar: "اتحاد OIDC يصدر اعتماديات تشغيل واحد بلا مفتاح مخزن.",
             en: "OIDC federation issues one run's credentials with no stored key.",
@@ -666,7 +666,7 @@ export const cloudSecurityUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Leak response order: revoke, rotate, investigate\nsteps = [\n    "1 REVOKE leaked secret immediately",\n    "2 ROTATE clean replacement into vault",\n    "3 INVESTIGATE usage log since creation",\n    "4 PURGE from code/history after revocation",\n    "5 DRILL lessons into procedure",\n]\nfor s in steps:\n    print(s)',
+            '# ترتيب استجابة تسرب: أبطل ودوّر وحقّق\nsteps = [\n    "1 REVOKE leaked secret immediately",\n    "2 ROTATE clean replacement into vault",\n    "3 INVESTIGATE usage log since creation",\n    "4 PURGE from code/history after revocation",\n    "5 DRILL lessons into procedure",\n]\nfor s in steps:\n    print(s)',
           explanation: {
             ar: "ترتيب الاستجابة يحسم الضرر: الإلغاء أولًا دائمًا.",
             en: "Response order decides damage: revocation first, always.",
@@ -839,7 +839,7 @@ export const cloudSecurityUnit1Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# GitHub Actions -> cloud via OIDC (conceptual)\npermissions:\n  id-token: write   # request short OIDC token\n  contents: read\nsteps:\n  - uses: aws-actions/configure-aws-credentials@v4\n    with:\n      role-to-assume: arn:aws:iam::123456789012:role/deploy-app-prod\n      aws-region: eu-west-1\n  # No stored access key anywhere in repo secrets",
+    code: "# GitHub Actions -> سحابة عبر OIDC (مفاهيمي)\npermissions:\n  id-token: write   # اطلب رمز OIDC قصيرًا\n  contents: read\nsteps:\n  - uses: aws-actions/configure-aws-credentials@v4\n    with:\n      role-to-assume: arn:aws:iam::123456789012:role/deploy-app-prod\n      aws-region: eu-west-1\n  # No stored access key anywhere in repo secrets",
     quiz: [
       {
         questionAr:
@@ -994,7 +994,7 @@ export const cloudSecurityUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Verify audit logging coverage in YOUR org (AWS example)\naws cloudtrail describe-trails \\\n  --query 'trailList[].{Name:Name,MultiRegion:IsMultiRegionTrail,Org:IsOrganizationTrail}'\n# Expect: multi-region true, organization true",
+            "# تحقق تغطية تسجيل تدقيق في منظمتك (مثال AWS)\naws cloudtrail describe-trails \\\n  --query 'trailList[].{Name:Name,MultiRegion:IsMultiRegionTrail,Org:IsOrganizationTrail}'\n# Expect: multi-region true, organization true",
           explanation: {
             ar: "سجل منظمة متعدد المناطق يغطي الحسابات الجديدة تلقائيًا.",
             en: "An organization multi-region trail covers new accounts automatically.",
@@ -1092,7 +1092,7 @@ export const cloudSecurityUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Inventory findings from a resource export\nresources = [\n    ("vm-test-2025", "", 400, False),\n    ("db-prod", "data-team", 0, False),\n    ("bucket-old", "", 200, True),\n]\nfor name, owner, idle, public in resources:\n    flags = []\n    if not owner: flags.append("NO-OWNER")\n    if idle > 90: flags.append(f"IDLE {idle}d")\n    if public: flags.append("PUBLIC")\n    print(name, flags or "ok")',
+            '# نتائج جرد من تصدير مورد\nresources = [\n    ("vm-test-2025", "", 400, False),\n    ("db-prod", "data-team", 0, False),\n    ("bucket-old", "", 200, True),\n]\nfor name, owner, idle, public in resources:\n    flags = []\n    if not owner: flags.append("NO-OWNER")\n    if idle > 90: flags.append(f"IDLE {idle}d")\n    if public: flags.append("PUBLIC")\n    print(name, flags or "ok")',
           explanation: {
             ar: "جرد يكشف منسيًا ومكشوفًا وبلا مالك في نظرة واحدة.",
             en: "Inventory exposing forgotten, exposed, and ownerless in one view.",
@@ -1129,7 +1129,7 @@ export const cloudSecurityUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Sensitive-action alert rules over audit events\nalert_on = {\n    "StopLogging", "DeleteTrail", "AttachUserPolicy",\n    "CreateAccessKey", "DeleteBackup", "DisableKey",\n    "ConsoleLogin:root",\n}\nevents = ["GetObject", "CreateAccessKey", "DescribeInstances"]\nfor e in events:\n    print(e, "ALERT" if e in alert_on else "log only")',
+            '# قواعد تنبيه إجراء حساس على أحداث تدقيق\nalert_on = {\n    "StopLogging", "DeleteTrail", "AttachUserPolicy",\n    "CreateAccessKey", "DeleteBackup", "DisableKey",\n    "ConsoleLogin:root",\n}\nevents = ["GetObject", "CreateAccessKey", "DescribeInstances"]\nfor e in events:\n    print(e, "ALERT" if e in alert_on else "log only")',
           explanation: {
             ar: "أفعال حساسة تنبّه فورًا وبقية الأحداث تُسجل للتحقيق.",
             en: "Sensitive actions alert instantly; other events log for investigation.",
@@ -1299,7 +1299,7 @@ export const cloudSecurityUnit1Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Inventory findings from a resource export\nresources = [\n    ("vm-test-2025", "", 400, False),\n    ("db-prod", "data-team", 0, False),\n    ("bucket-old", "", 200, True),\n]\nfor name, owner, idle, public in resources:\n    flags = []\n    if not owner: flags.append("NO-OWNER")\n    if idle > 90: flags.append(f"IDLE {idle}d")\n    if public: flags.append("PUBLIC")\n    print(name, flags or "ok")',
+    code: '# نتائج جرد من تصدير مورد\nresources = [\n    ("vm-test-2025", "", 400, False),\n    ("db-prod", "data-team", 0, False),\n    ("bucket-old", "", 200, True),\n]\nfor name, owner, idle, public in resources:\n    flags = []\n    if not owner: flags.append("NO-OWNER")\n    if idle > 90: flags.append(f"IDLE {idle}d")\n    if public: flags.append("PUBLIC")\n    print(name, flags or "ok")',
     quiz: [
       {
         questionAr:

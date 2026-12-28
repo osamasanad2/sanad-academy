@@ -165,7 +165,7 @@ export const phpUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "php",
           snippet:
-            "<?php\ndeclare(strict_types=1);\n\n// Simulate one request's lifecycle in CLI: boot, handle, die.\n$startedAt = microtime(true);\n\n$routes = [\n    '/products' => fn(): string => 'Product list',\n    '/health'   => fn(): string => 'OK',\n];\n\n$path = '/products';\n$handler = $routes[$path] ?? fn(): string => '404 Not Found';\n$body = $handler();\n\nprintf(\"GET %s -> %s (%.2f ms)%s\", $path, $body, (microtime(true) - $startedAt) * 1000, PHP_EOL);\necho 'Request ends: all state is discarded.', PHP_EOL;",
+            "<?php\ndeclare(strict_types=1);\n\n// حاكِ دورة حياة طلب واحد في CLI: بدء ومعالجة وموت.\n$startedAt = microtime(true);\n\n$routes = [\n    '/products' => fn(): string => 'Product list',\n    '/health'   => fn(): string => 'OK',\n];\n\n$path = '/products';\n$handler = $routes[$path] ?? fn(): string => '404 Not Found';\n$body = $handler();\n\nprintf(\"GET %s -> %s (%.2f ms)%s\", $path, $body, (microtime(true) - $startedAt) * 1000, PHP_EOL);\necho 'Request ends: all state is discarded.', PHP_EOL;",
           explanation: {
             ar: "محاكاة مصغرة: توجيه بسيط واستجابة ثم انتهاء الحالة؛ في الإنتاج يقوم `FPM` وإطارك بهذا لكل طلب.",
             en: "A miniature simulation: simple routing, a response, then state ends; in production FPM and your framework do this per request.",
@@ -203,7 +203,7 @@ export const phpUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "php",
           snippet:
-            "<?php\ndeclare(strict_types=1);\n\n// Modern PHP 8 in one screen: enum, match, named arguments, nullsafe.\nenum Status: string\n{\n    case Draft = 'draft';\n    case Published = 'published';\n\n    public function label(): string\n    {\n        return match ($this) {\n            self::Draft => 'Draft',\n            self::Published => 'Published',\n        };\n    }\n}\n\nfunction headline(string $title, ?Status $status = null): string\n{\n    return $title . ' [' . ($status?->label() ?? 'No status') . ']';\n}\n\necho headline(title: 'PHP Course', status: Status::Published), PHP_EOL;\necho headline('Untitled'), PHP_EOL;",
+            "<?php\ndeclare(strict_types=1);\n\n// PHP 8 حديث في شاشة واحدة: enum وmatch ووسائط مسماة وnullsafe.\nenum Status: string\n{\n    case Draft = 'draft';\n    case Published = 'published';\n\n    public function label(): string\n    {\n        return match ($this) {\n            self::Draft => 'Draft',\n            self::Published => 'Published',\n        };\n    }\n}\n\nfunction headline(string $title, ?Status $status = null): string\n{\n    return $title . ' [' . ($status?->label() ?? 'No status') . ']';\n}\n\necho headline(title: 'PHP Course', status: Status::Published), PHP_EOL;\necho headline('Untitled'), PHP_EOL;",
           explanation: {
             ar: "تعداد مكتوب ومطابقة شاملة ووسائط مسماة وعامل آمن للخلو — أدوات `PHP 8` اليومية.",
             en: "A backed enum, exhaustive match, named arguments, and the nullsafe operator—daily PHP 8 tools.",
@@ -373,7 +373,7 @@ export const phpUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "<?php\ndeclare(strict_types=1);\n\n// Sanad Academy — PHP course demo: the modern shape in miniature.\nenum Level: string\n{\n    case Beginner = 'beginner';\n    case Advanced = 'advanced';\n}\n\nfinal class Course\n{\n    public function __construct(\n        public readonly string $title,\n        public readonly Level $level,\n        public readonly int $lessons,\n    ) {}\n\n    public function summary(): string\n    {\n        return \"{$this->title}: {$this->lessons} lessons ({$this->level->value})\";\n    }\n}\n\n$courses = [\n    new Course('PHP 8.3+', Level::Beginner, 21),\n    new Course('Rust', Level::Advanced, 21),\n];\n\nforeach ($courses as $course) {\n    echo $course->summary(), PHP_EOL;\n}",
+    code: "<?php\ndeclare(strict_types=1);\n\n// أكاديمية سند — عرض كورس PHP: شكل حديث مصغر.\nenum Level: string\n{\n    case Beginner = 'beginner';\n    case Advanced = 'advanced';\n}\n\nfinal class Course\n{\n    public function __construct(\n        public readonly string $title,\n        public readonly Level $level,\n        public readonly int $lessons,\n    ) {}\n\n    public function summary(): string\n    {\n        return \"{$this->title}: {$this->lessons} lessons ({$this->level->value})\";\n    }\n}\n\n$courses = [\n    new Course('PHP 8.3+', Level::Beginner, 21),\n    new Course('Rust', Level::Advanced, 21),\n];\n\nforeach ($courses as $course) {\n    echo $course->summary(), PHP_EOL;\n}",
     quiz: [
       {
         questionAr:
@@ -631,7 +631,7 @@ export const phpUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "php",
           snippet:
-            "<?php\ndeclare(strict_types=1);\n\n// src/Blog/Post.php would declare: namespace Sanad\\Blog; final class Post {...}\n// Here we simulate the PSR-4 mapping rule itself:\nfunction psr4Path(string $class, string $prefix, string $baseDir): ?string\n{\n    if (!str_starts_with($class, $prefix)) {\n        return null;\n    }\n    $relative = substr($class, strlen($prefix));\n    return $baseDir . str_replace('\\\\', '/', $relative) . '.php';\n}\n\necho psr4Path('Sanad\\\\Blog\\\\Post', 'Sanad\\\\', 'src/'), PHP_EOL;\necho psr4Path('Sanad\\\\Http\\\\Router', 'Sanad\\\\', 'src/'), PHP_EOL;\nvar_export(psr4Path('Other\\\\Thing', 'Sanad\\\\', 'src/'));\necho PHP_EOL;",
+            "<?php\ndeclare(strict_types=1);\n\n// src/Blog/Post.php would declare: namespace Sanad\\Blog; final class Post {...}\n// هنا نحاكي قاعدة تعيين PSR-4 نفسها:\nfunction psr4Path(string $class, string $prefix, string $baseDir): ?string\n{\n    if (!str_starts_with($class, $prefix)) {\n        return null;\n    }\n    $relative = substr($class, strlen($prefix));\n    return $baseDir . str_replace('\\\\', '/', $relative) . '.php';\n}\n\necho psr4Path('Sanad\\\\Blog\\\\Post', 'Sanad\\\\', 'src/'), PHP_EOL;\necho psr4Path('Sanad\\\\Http\\\\Router', 'Sanad\\\\', 'src/'), PHP_EOL;\nvar_export(psr4Path('Other\\\\Thing', 'Sanad\\\\', 'src/'));\necho PHP_EOL;",
           explanation: {
             ar: "قاعدة `PSR-4` نفسها: فضاء الأسماء يتحول إلى مسار ملف آليًا.",
             en: "The PSR-4 rule itself: a namespace becomes a file path mechanically.",
@@ -668,7 +668,7 @@ export const phpUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "php",
           snippet:
-            "<?php\ndeclare(strict_types=1);\n\n// public/index.php — the only web-accessible PHP file.\n$autoload = __DIR__ . '/../vendor/autoload.php';\n\nif (!file_exists($autoload)) {\n    http_response_code(500);\n    echo 'Run: composer install';\n    exit;\n}\n\nrequire $autoload;\n\necho 'Application booted through the front controller.', PHP_EOL;",
+            "<?php\ndeclare(strict_types=1);\n\n// public/index.php — ملف PHP وحيد قابل وصول ويب.\n$autoload = __DIR__ . '/../vendor/autoload.php';\n\nif (!file_exists($autoload)) {\n    http_response_code(500);\n    echo 'Run: composer install';\n    exit;\n}\n\nrequire $autoload;\n\necho 'Application booted through the front controller.', PHP_EOL;",
           explanation: {
             ar: "بوابة وحيدة تتحقق من التثبيت ثم تحمّل كل شيء تلقائيًا.",
             en: "A single gate verifying installation, then autoloading everything.",
@@ -744,7 +744,7 @@ export const phpUnit1Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "php",
-          code: "<?php\ndeclare(strict_types=1);\n\nfunction classFromPath(string $path, string $prefix, string $baseDir): string\n{\n    $relative = substr($path, strlen($baseDir), -4); // strip base and .php\n    return $prefix . str_replace('/', '\\\\', $relative);\n}\n\necho classFromPath('src/Http/Router.php', 'Sanad\\\\', 'src/'), PHP_EOL;\necho classFromPath('src/Blog/Post.php', 'Sanad\\\\', 'src/'), PHP_EOL;",
+          code: "<?php\ndeclare(strict_types=1);\n\nfunction classFromPath(string $path, string $prefix, string $baseDir): string\n{\n    $relative = substr($path, strlen($baseDir), -4); // اجرد قاعدة و.php\n    return $prefix . str_replace('/', '\\\\', $relative);\n}\n\necho classFromPath('src/Http/Router.php', 'Sanad\\\\', 'src/'), PHP_EOL;\necho classFromPath('src/Blog/Post.php', 'Sanad\\\\', 'src/'), PHP_EOL;",
           explanation: {
             ar: "عكس قاعدة `PSR-4` يثبت فهمك للربط بين الاسم والمسار.",
             en: "Reversing the PSR-4 rule proves your grasp of the name-to-path mapping.",
@@ -830,7 +830,7 @@ export const phpUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "<?php\ndeclare(strict_types=1);\n\n// Sanad Academy — PHP course demo: environment report.\nprintf(\"PHP %s (%s)%s\", PHP_VERSION, PHP_SAPI, PHP_EOL);\n\nforeach (['pdo', 'mbstring', 'curl', 'openssl', 'json'] as $ext) {\n    printf(\"ext-%-10s %s%s\", $ext, extension_loaded($ext) ? 'loaded' : 'MISSING', PHP_EOL);\n}\n\necho 'Autoload rule: Sanad\\\\Blog\\\\Post -> src/Blog/Post.php', PHP_EOL;",
+    code: "<?php\ndeclare(strict_types=1);\n\n// أكاديمية سند — عرض كورس PHP: تقرير بيئة.\nprintf(\"PHP %s (%s)%s\", PHP_VERSION, PHP_SAPI, PHP_EOL);\n\nforeach (['pdo', 'mbstring', 'curl', 'openssl', 'json'] as $ext) {\n    printf(\"ext-%-10s %s%s\", $ext, extension_loaded($ext) ? 'loaded' : 'MISSING', PHP_EOL);\n}\n\necho 'Autoload rule: Sanad\\\\Blog\\\\Post -> src/Blog/Post.php', PHP_EOL;",
     quiz: [
       {
         questionAr:
@@ -1289,7 +1289,7 @@ export const phpUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "<?php\ndeclare(strict_types=1);\n\n// Sanad Academy — PHP course demo: strict types and Arabic-safe strings.\nfunction courseLabel(string $title, ?int $lessons = null): string\n{\n    $suffix = $lessons === null ? '' : \" ({$lessons} lessons)\";\n    return $title . $suffix;\n}\n\n$titles = ['PHP', 'أكاديمية سند', 'Rust'];\nforeach ($titles as $title) {\n    printf(\"%s — %d letters%s\", courseLabel($title, 21), mb_strlen($title, 'UTF-8'), PHP_EOL);\n}",
+    code: "<?php\ndeclare(strict_types=1);\n\n// أكاديمية سند — عرض كورس PHP: أنواع صارمة وسلاسل آمنة عربيًا.\nfunction courseLabel(string $title, ?int $lessons = null): string\n{\n    $suffix = $lessons === null ? '' : \" ({$lessons} lessons)\";\n    return $title . $suffix;\n}\n\n$titles = ['PHP', 'أكاديمية سند', 'Rust'];\nforeach ($titles as $title) {\n    printf(\"%s — %d letters%s\", courseLabel($title, 21), mb_strlen($title, 'UTF-8'), PHP_EOL);\n}",
     quiz: [
       {
         questionAr:

@@ -67,7 +67,7 @@ export const cloudSecurityUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            '# Check YOUR server patch + metadata posture (Linux example)\ncat /etc/os-release | head -2\nsudo apt list --upgradable 2>/dev/null | head -5\n# IMDSv2: token required, plain GET should fail\ncurl -s -m 2 http://169.254.169.254/latest/meta-data/ || echo "IMDSv1 blocked (good)"',
+            '# افحص وضع تصحيح + بيانات وصفية خادمك (مثال Linux)\ncat /etc/os-release | head -2\nsudo apt list --upgradable 2>/dev/null | head -5\n# IMDSv2: رمز مطلوب، GET عادي يجب يفشل\ncurl -s -m 2 http://169.254.169.254/latest/meta-data/ || echo "IMDSv1 blocked (good)"',
           explanation: {
             ar: "فحص تحديثات وحظر IMDSv1 على خادمك أنت.",
             en: "Checking updates and IMDSv1 blocking on your own server.",
@@ -164,7 +164,7 @@ export const cloudSecurityUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Patch compliance by severity window\nservers = [\n    ("web-1", "critical", 2), ("web-2", "critical", 9),\n    ("db-1", "high", 10), ("cache-1", "medium", 45),\n]\nwindows = {"critical": 3, "high": 14, "medium": 30}\nfor name, sev, age in servers:\n    status = "OVERDUE" if age > windows[sev] else "within window"\n    print(name, sev, f"{age}d", status)',
+            '# امتثال تصحيح بنافذة خطورة\nservers = [\n    ("web-1", "critical", 2), ("web-2", "critical", 9),\n    ("db-1", "high", 10), ("cache-1", "medium", 45),\n]\nwindows = {"critical": 3, "high": 14, "medium": 30}\nfor name, sev, age in servers:\n    status = "OVERDUE" if age > windows[sev] else "within window"\n    print(name, sev, f"{age}d", status)',
           explanation: {
             ar: "مهل بحسب الخطورة تكشف المتأخر بلا جدال.",
             en: "Severity windows expose the late without argument.",
@@ -201,7 +201,7 @@ export const cloudSecurityUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Identity-based session instead of open SSH (AWS SSM example)\naws ssm start-session --target i-0123456789abcdef0\n# No inbound 22 rule exists; session is logged centrally\naws ec2 describe-security-groups --group-ids sg-app-prod \\\n  --query 'SecurityGroups[].IpPermissions[].FromPort'",
+            "# جلسة بأساس هوية بدل SSH مفتوح (مثال AWS SSM)\naws ssm start-session --target i-0123456789abcdef0\n# لا قاعدة 22 واردة موجودة؛ جلسة مسجلة مركزيًا\naws ec2 describe-security-groups --group-ids sg-app-prod \\\n  --query 'SecurityGroups[].IpPermissions[].FromPort'",
           explanation: {
             ar: "جلسة إدارة بالهوية بلا منفذ وارد مفتوح.",
             en: "Identity-based management session with no open inbound port.",
@@ -374,7 +374,7 @@ export const cloudSecurityUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Patch compliance by severity window\nservers = [\n    ("web-1", "critical", 2), ("web-2", "critical", 9),\n    ("db-1", "high", 10), ("cache-1", "medium", 45),\n]\nwindows = {"critical": 3, "high": 14, "medium": 30}\nfor name, sev, age in servers:\n    status = "OVERDUE" if age > windows[sev] else "within window"\n    print(name, sev, f"{age}d", status)',
+    code: '# امتثال تصحيح بنافذة خطورة\nservers = [\n    ("web-1", "critical", 2), ("web-2", "critical", 9),\n    ("db-1", "high", 10), ("cache-1", "medium", 45),\n]\nwindows = {"critical": 3, "high": 14, "medium": 30}\nfor name, sev, age in servers:\n    status = "OVERDUE" if age > windows[sev] else "within window"\n    print(name, sev, f"{age}d", status)',
     quiz: [
       {
         questionAr:
@@ -528,7 +528,7 @@ export const cloudSecurityUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "dockerfile",
           snippet:
-            '# Multi-stage, small, non-root final image\nFROM node:22-alpine AS build\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --omit=dev\nCOPY . .\nFROM node:22-alpine\nRUN adduser -D -u 10001 appuser\nWORKDIR /app\nCOPY --from=build --chown=appuser /app ./\nUSER 10001\nCMD ["node", "server.js"]',
+            '# صورة أخيرة متعددة مراحل صغيرة غير جذرية\nFROM node:22-alpine AS build\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --omit=dev\nCOPY . .\nFROM node:22-alpine\nRUN adduser -D -u 10001 appuser\nWORKDIR /app\nCOPY --from=build --chown=appuser /app ./\nUSER 10001\nCMD ["node", "server.js"]',
           explanation: {
             ar: "صورة نهائية صغيرة بمستخدم غير جذر وبلا أدوات بناء.",
             en: "A small final image with non-root user and no build tools.",
@@ -625,7 +625,7 @@ export const cloudSecurityUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "yaml",
           snippet:
-            "# Default-deny network policy for a namespace\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: default-deny\n  namespace: production\nspec:\n  podSelector: {}\n  policyTypes: [Ingress, Egress]\n# Then add named allows: frontend->api, api->db:5432",
+            "# سياسة شبكة رفض افتراضي لنطاق أسماء\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: default-deny\n  namespace: production\nspec:\n  podSelector: {}\n  policyTypes: [Ingress, Egress]\n# Then add named allows: frontend->api, api->db:5432",
           explanation: {
             ar: "رفض افتراضي ثم سماحات مسماة: عزل داخل العنقود.",
             en: "Default deny then named allows: isolation inside the cluster.",
@@ -662,7 +662,7 @@ export const cloudSecurityUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            '# Audit YOUR cluster posture (read-only)\nkubectl get pods -A -o json | python3 -c \'\nimport json,sys\nd=json.load(sys.stdin)\npriv=[p["metadata"]["name"] for p in d["items"]\n      for c in p["spec"]["containers"]\n      if c.get("securityContext",{}).get("privileged")]\nprint("privileged pods:", priv or "none")\'\nkubectl get networkpolicies -A',
+            '# دقّق وضع عنقودك (قراءة فقط)\nkubectl get pods -A -o json | python3 -c \'\nimport json,sys\nd=json.load(sys.stdin)\npriv=[p["metadata"]["name"] for p in d["items"]\n      for c in p["spec"]["containers"]\n      if c.get("securityContext",{}).get("privileged")]\nprint("privileged pods:", priv or "none")\'\nkubectl get networkpolicies -A',
           explanation: {
             ar: "فحص حاويات مميزة وسياسات شبكة في عنقودك أنت.",
             en: "Checking privileged pods and network policies in your own cluster.",
@@ -743,7 +743,7 @@ export const cloudSecurityUnit2Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "yaml",
-          code: "# Hardened deployment sketch\nspec:\n  template:\n    spec:\n      serviceAccountName: app-api  # narrow RBAC, own namespace\n      containers:\n        - name: api\n          image: registry.example/app@sha256:abc123  # pinned+signed\n          securityContext:\n            runAsUser: 10001\n            readOnlyRootFilesystem: true\n            allowPrivilegeEscalation: false\n            capabilities: {drop: [ALL]}\n# + default-deny NetworkPolicy, allow api->db:5432 only",
+          code: "# رسم نشر مقوّى\nspec:\n  template:\n    spec:\n      serviceAccountName: app-api  # RBAC ضيق، نطاق أسماء خاص\n      containers:\n        - name: api\n          image: registry.example/app@sha256:abc123  # pinned+signed\n          securityContext:\n            runAsUser: 10001\n            readOnlyRootFilesystem: true\n            allowPrivilegeEscalation: false\n            capabilities: {drop: [ALL]}\n# + default-deny NetworkPolicy, allow api->db:5432 only",
           explanation: {
             ar: "نشر ضيق الطبقات: صورة وحاوية وشبكة وهوية.",
             en: "A narrow-layered deployment: image, pod, network, identity.",
@@ -835,7 +835,7 @@ export const cloudSecurityUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Default-deny network policy for a namespace\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: default-deny\n  namespace: production\nspec:\n  podSelector: {}\n  policyTypes: [Ingress, Egress]\n# Then add named allows: frontend->api, api->db:5432",
+    code: "# سياسة شبكة رفض افتراضي لنطاق أسماء\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: default-deny\n  namespace: production\nspec:\n  podSelector: {}\n  policyTypes: [Ingress, Egress]\n# Then add named allows: frontend->api, api->db:5432",
     quiz: [
       {
         questionAr:
@@ -1088,7 +1088,7 @@ export const cloudSecurityUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Validate an untrusted queue event before acting\ndef handle(event):\n    order_id = event.get("order_id")\n    customer = event.get("customer_id")\n    if not isinstance(order_id, str) or not order_id.isalnum():\n        raise ValueError("malformed event rejected")\n    # Per-object authorization: origin must own the order\n    print(f"processing {order_id} for verified {customer}")\n\nhandle({"order_id": "A123", "customer_id": "c-9"})',
+            '# تحقق حدث قائمة غير موثوق قبل تصرف\ndef handle(event):\n    order_id = event.get("order_id")\n    customer = event.get("customer_id")\n    if not isinstance(order_id, str) or not order_id.isalnum():\n        raise ValueError("malformed event rejected")\n    # تفويض لكل كائن: أصل يجب يملك طلبًا\n    print(f"processing {order_id} for verified {customer}")\n\nhandle({"order_id": "A123", "customer_id": "c-9"})',
           explanation: {
             ar: "تحقق مخطط وتفويض كائن قبل تنفيذ حدث غير موثوق.",
             en: "Schema validation and object authorization before executing an untrusted event.",
@@ -1125,7 +1125,7 @@ export const cloudSecurityUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Check YOUR function limits (AWS Lambda example)\naws lambda get-function-configuration --function-name orders-api \\\n  --query '{Timeout:Timeout,Memory:MemorySize,Concurrency:ReservedConcurrentExecutions}'\n# Expect: bounded timeout + reserved concurrency set",
+            "# افحص حدود دالتك (مثال AWS Lambda)\naws lambda get-function-configuration --function-name orders-api \\\n  --query '{Timeout:Timeout,Memory:MemorySize,Concurrency:ReservedConcurrentExecutions}'\n# Expect: bounded timeout + reserved concurrency set",
           explanation: {
             ar: "مهلة وتزامن محصوران يحصران ضرر إغراق وكلفة.",
             en: "Bounded timeout and concurrency contain flooding damage and cost.",
@@ -1292,7 +1292,7 @@ export const cloudSecurityUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Validate an untrusted queue event before acting\ndef handle(event):\n    order_id = event.get("order_id")\n    customer = event.get("customer_id")\n    if not isinstance(order_id, str) or not order_id.isalnum():\n        raise ValueError("malformed event rejected")\n    # Per-object authorization: origin must own the order\n    print(f"processing {order_id} for verified {customer}")\n\nhandle({"order_id": "A123", "customer_id": "c-9"})',
+    code: '# تحقق حدث قائمة غير موثوق قبل تصرف\ndef handle(event):\n    order_id = event.get("order_id")\n    customer = event.get("customer_id")\n    if not isinstance(order_id, str) or not order_id.isalnum():\n        raise ValueError("malformed event rejected")\n    # تفويض لكل كائن: أصل يجب يملك طلبًا\n    print(f"processing {order_id} for verified {customer}")\n\nhandle({"order_id": "A123", "customer_id": "c-9"})',
     quiz: [
       {
         questionAr:
@@ -1449,7 +1449,7 @@ export const cloudSecurityUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "hcl",
           snippet:
-            '# Private encrypted tagged bucket via IaC (Terraform sketch)\nresource "aws_s3_bucket" "docs" {\n  bucket = "customer-docs-prod"\n  tags = { owner = "platform", env = "prod",\n           classification = "confidential" }\n}\nresource "aws_s3_bucket_public_access_block" "docs" {\n  bucket = aws_s3_bucket.docs.id\n  block_public_acls = true\n  block_public_policy = true\n  ignore_public_acls = true\n  restrict_public_buckets = true\n}',
+            '# دلو خاص مشفر موسوم عبر IaC (رسم Terraform)\nresource "aws_s3_bucket" "docs" {\n  bucket = "customer-docs-prod"\n  tags = { owner = "platform", env = "prod",\n           classification = "confidential" }\n}\nresource "aws_s3_bucket_public_access_block" "docs" {\n  bucket = aws_s3_bucket.docs.id\n  block_public_acls = true\n  block_public_policy = true\n  ignore_public_acls = true\n  restrict_public_buckets = true\n}',
           explanation: {
             ar: "تخزين خاص موسوم ككود يُراجع ويفحص قبل النشر.",
             en: "Private tagged storage as code, reviewed and scanned before deploy.",
@@ -1546,7 +1546,7 @@ export const cloudSecurityUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Scan IaC before deploy (Checkov example)\ncheckov -d infra/ --framework terraform \\\n  --check CKV_AWS_20,CKV_AWS_24,CKV_AWS_19\n# CKV_AWS_20 public bucket, CKV_AWS_24 open SSH,\n# CKV_AWS_19 unencrypted storage -> build fails",
+            "# امسح IaC قبل نشر (مثال Checkov)\ncheckov -d infra/ --framework terraform \\\n  --check CKV_AWS_20,CKV_AWS_24,CKV_AWS_19\n# CKV_AWS_20 دلو عام، CKV_AWS_24 SSH مفتوح,\n# CKV_AWS_19 unencrypted storage -> build fails",
           explanation: {
             ar: "فحص قبل النشر يرفض عمومية ومنفذًا مفتوحًا وتشفيرًا غائبًا.",
             en: "Pre-deploy scanning refusing public access, open ports, and missing encryption.",
@@ -1583,7 +1583,7 @@ export const cloudSecurityUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Detect drift: plan without applying (Terraform example)\nterraform plan -detailed-exitcode\n# exit 0 = no drift, 2 = drift/changes present -> investigate\n# State backend: encrypted, locked, separate account",
+            "# اكشف انجرافًا: خطة دون تطبيق (مثال Terraform)\nterraform plan -detailed-exitcode\n# خروج 0 = لا انجراف، 2 = انجراف/تغييرات حاضرة -> حقّق\n# State backend: encrypted, locked, separate account",
           explanation: {
             ar: "خطة فحص تكشف انحراف واقع عن كود دون تطبيق.",
             en: "A check plan exposing reality's drift from code without applying.",
@@ -1661,7 +1661,7 @@ export const cloudSecurityUnit2Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "hcl",
-          code: '# Module inputs: name, owner, env, classification\n# No public-access input exists by design\nresource "aws_s3_bucket" "this" {\n  bucket = var.name\n  tags = { owner = var.owner, env = var.env,\n           classification = var.classification }\n}\n# + public access block, KMS encryption,\n#   access logging, versioning always on',
+          code: '# مداخل وحدة: اسم ومالك وبيئة وتصنيف\n# لا مدخل وصول عام موجود بتصميم\nresource "aws_s3_bucket" "this" {\n  bucket = var.name\n  tags = { owner = var.owner, env = var.env,\n           classification = var.classification }\n}\n# + public access block, KMS encryption,\n#   access logging, versioning always on',
           explanation: {
             ar: "وحدة آمنة افتراضيًا ترث فرقها الضوابط بلا جهد.",
             en: "A secure-by-default module whose teams inherit controls effortlessly.",
@@ -1750,7 +1750,7 @@ export const cloudSecurityUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Scan IaC before deploy (Checkov example)\ncheckov -d infra/ --framework terraform \\\n  --check CKV_AWS_20,CKV_AWS_24,CKV_AWS_19\n# CKV_AWS_20 public bucket, CKV_AWS_24 open SSH,\n# CKV_AWS_19 unencrypted storage -> build fails",
+    code: "# امسح IaC قبل نشر (مثال Checkov)\ncheckov -d infra/ --framework terraform \\\n  --check CKV_AWS_20,CKV_AWS_24,CKV_AWS_19\n# CKV_AWS_20 دلو عام، CKV_AWS_24 SSH مفتوح,\n# CKV_AWS_19 unencrypted storage -> build fails",
     quiz: [
       {
         questionAr:

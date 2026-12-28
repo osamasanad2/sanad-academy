@@ -66,7 +66,7 @@ export const networkingUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "iw dev wlan0 link          # your connection: SSID, signal dBm, rate\nnmcli device wifi list      # neighboring networks: channel, signal\n# Windows: netsh wlan show interfaces ; netsh wlan show networks mode=bssid",
+            "iw dev wlan0 link          # اتصالك: SSID وإشارة dBm ومعدل\nnmcli device wifi list      # شبكات مجاورة: قناة وإشارة\n# Windows: netsh wlan show interfaces ; netsh wlan show networks mode=bssid",
           explanation: {
             ar: "اتصالك الحالي وقائمة جيرانك بقنواتهم وإشاراتهم.",
             en: "Your current connection and neighbor list with channels and signals.",
@@ -156,7 +156,7 @@ export const networkingUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Audit your Wi-Fi security posture (router admin checklist)\n# [ ] WPA3 or WPA2-AES only (no WEP/WPA/TKIP)\n# [ ] Long unique passphrase, guest network separate\n# [ ] WPS disabled, firmware current\n# [ ] Admin password != Wi-Fi password, remote mgmt OFF\nnmcli -f SSID,SECURITY device wifi list | head",
+            "# دقّق وضع أمان Wi-Fi (قائمة إدارة موجه)\n# [ ] WPA3 or WPA2-AES only (no WEP/WPA/TKIP)\n# [ ] Long unique passphrase, guest network separate\n# [ ] WPS disabled, firmware current\n# [ ] Admin password != Wi-Fi password, remote mgmt OFF\nnmcli -f SSID,SECURITY device wifi list | head",
           explanation: {
             ar: "قائمة تدقيق أمن Wi-Fi وفحص بروتوكولات شبكات حولك.",
             en: "Wi-Fi security audit list and checking surrounding networks' protocols.",
@@ -193,7 +193,7 @@ export const networkingUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            '# Measure RSSI in the rooms that matter, then decide\nfor room in office bedroom kitchen; do echo "walk to $room, then:"; done\niw dev wlan0 link | grep signal\n# -50 excellent, -65 good, -75 weak, -85 edge of disconnect',
+            '# قس RSSI في غرف تهم، ثم قرّر\nfor room in office bedroom kitchen; do echo "walk to $room, then:"; done\niw dev wlan0 link | grep signal\n# -50 excellent, -65 good, -75 weak, -85 edge of disconnect',
           explanation: {
             ar: "قياس إشارة الغرف المهمة يقرر عدد نقاط الوصول ومواضعها.",
             en: "Measuring key rooms' signal decides access-point count and placement.",
@@ -274,7 +274,7 @@ export const networkingUnit3Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "nmcli -f SSID,CHAN,SIGNAL device wifi list | sort -k2 -n\n# Count strong neighbors on/near 1, 6, 11; pick the quietest.\n# Apply in router admin, re-measure: iw dev wlan0 link",
+          code: "nmcli -f SSID,CHAN,SIGNAL device wifi list | sort -k2 -n\n# عدّ جيران أقوياء على/قرب 1 و6 و11؛ اختر أهدأ.\n# Apply in router admin, re-measure: iw dev wlan0 link",
           explanation: {
             ar: "مسح وعدّ واختيار وقياس: إصلاح ازدحام مجاني موثق.",
             en: "Scan, count, choose, measure: a documented free congestion fix.",
@@ -306,7 +306,7 @@ export const networkingUnit3Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "# Signal map template (fill with your measurements):\n# Office -52, Living -60, Bedroom -72, Kitchen -68, Balcony -80\n# Plan: AP1 central ch1/36, AP2 wired near bedroom ch11/44\n# Target: every work point >= -65 dBm on 5 GHz or strong 2.4",
+          code: "# قالب خريطة إشارة (املأ بقياساتك):\n# مكتب -52، معيشة -60، نوم -72، مطبخ -68، شرفة -80\n# خطة: AP1 مركزي ch1/36، AP2 موصل قرب نوم ch11/44\n# Target: every work point >= -65 dBm on 5 GHz or strong 2.4",
           explanation: {
             ar: "خريطة قياس وخطة نقطتين بقنوات غير متداخلة وهدف إشارة معلن.",
             en: "Measurement map and two-point plan with non-overlapping channels and a stated signal target.",
@@ -366,7 +366,7 @@ export const networkingUnit3Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Sanad Academy — Networking demo: your Wi-Fi reality\niw dev wlan0 link 2>/dev/null || nmcli device wifi list | head\nnmcli -f SSID,CHAN,SIGNAL,SECURITY device wifi list | head -10",
+    code: "# أكاديمية سند — عرض شبكات: واقع Wi-Fi الخاص بك\niw dev wlan0 link 2>/dev/null || nmcli device wifi list | head\nnmcli -f SSID,CHAN,SIGNAL,SECURITY device wifi list | head -10",
     quiz: [
       {
         questionAr:
@@ -522,7 +522,7 @@ export const networkingUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "ip route show | head -12\nip -brief addr | grep -E 'wg|tun|ppp'   # tunnel interface?\ncurl -s https://api.ipify.org; echo ' <- exit address sites see'\n# Full tunnel: exit = VPN server. Split: browsing exit = home.",
+            "ip route show | head -12\nip -brief addr | grep -E 'wg|tun|ppp'   # واجهة نفق؟\ncurl -s https://api.ipify.org; echo ' <- exit address sites see'\n# Full tunnel: exit = VPN server. Split: browsing exit = home.",
           explanation: {
             ar: "جدول توجيه وواجهة نفق وعنوان مخرج: حقيقة النفق لا واجهته.",
             en: "Routing table, tunnel interface, exit address: tunnel truth, not its UI.",
@@ -604,7 +604,7 @@ export const networkingUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Remote-access design checklist (documented):\n# [ ] MFA enforced, per-user keys/certs, revocation on exit\n# [ ] Least privilege: team -> its servers/ports only\n# [ ] Full tunnel or split: policy written with reason\n# [ ] DNS inside tunnel, no leak; kill switch on drop\n# [ ] Logging + alerting on impossible travel / failures",
+            "# قائمة تصميم وصول بعيد (موثقة):\n# [ ] MFA enforced, per-user keys/certs, revocation on exit\n# [ ] Least privilege: team -> its servers/ports only\n# [ ] Full tunnel or split: policy written with reason\n# [ ] DNS inside tunnel, no leak; kill switch on drop\n# [ ] Logging + alerting on impossible travel / failures",
           explanation: {
             ar: "قائمة تصميم وصول عن بُعد بطبقات مصادقة وصلاحية وتسجيل.",
             en: "Remote-access design list with authentication, privilege, and logging layers.",
@@ -641,7 +641,7 @@ export const networkingUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# WireGuard peer sketch (keys generated per device, never shared)\n# [Interface]  Address = 10.8.0.2/24  PrivateKey = <device key>\n# [Peer] PublicKey = <home server key>\n#        Endpoint = home.example.com:51820\n#        AllowedIPs = 192.168.1.0/24   # split: home LAN only\n#        # or 0.0.0.0/0 for full tunnel via home",
+            "# رسم نظير WireGuard (مفاتيح مولّدة لكل جهاز، أبدًا مشتركة)\n# [Interface]  Address = 10.8.0.2/24  PrivateKey = <device key>\n# [Peer] PublicKey = <home server key>\n#        Endpoint = home.example.com:51820\n#        AllowedIPs = 192.168.1.0/24   # split: home LAN only\n#        # or 0.0.0.0/0 for full tunnel via home",
           explanation: {
             ar: "هيكل عميل WireGuard: AllowedIPs يقرر نفقًا مقسمًا أو كاملًا.",
             en: "WireGuard client skeleton: AllowedIPs decides split or full tunnel.",
@@ -719,7 +719,7 @@ export const networkingUnit3Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "ip route show default; curl -s https://api.ipify.org; echo\n# Start VPN, repeat both commands and compare:\nip route show default; curl -s https://api.ipify.org; echo\ncat /etc/resolv.conf",
+          code: "ip route show default; curl -s https://api.ipify.org; echo\n# ابدأ VPN، كرر أمرين وقارن:\nip route show default; curl -s https://api.ipify.org; echo\ncat /etc/resolv.conf",
           explanation: {
             ar: "مقارنة قبل/بعد تكشف حقيقة النفق بلا ثقة بواجهة تطبيق.",
             en: "Before/after comparison reveals tunnel truth without trusting app UI.",
@@ -751,7 +751,7 @@ export const networkingUnit3Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "# Design: WireGuard, per-user keys + MFA at identity layer\n# AllowedIPs: 10.60.20.5/32, 10.60.20.6/32 (two servers only)\n# Split tunnel for performance; DNS for company names via tunnel\n# Logging: auth + tunnel up/down; revoke key same day on exit\n# Device condition: managed, updated, disk encrypted",
+          code: "# تصميم: WireGuard، مفاتيح لكل مستخدم + MFA عند طبقة هوية\n# AllowedIPs: 10.60.20.5/32, 10.60.20.6/32 (two servers only)\n# نفق مقسم لأداء؛ DNS لأسماء شركة عبر نفق\n# تسجيل: مصادقة + نفق صعود/هبوط؛ أبطل مفتاحًا نفس يوم عند خروج\n# Device condition: managed, updated, disk encrypted",
           explanation: {
             ar: "تصميم أقل امتياز بمفاتيح فردية وإلغاء فوري وتسجيل.",
             en: "Least-privilege design with per-user keys, immediate revocation, and logging.",
@@ -811,7 +811,7 @@ export const networkingUnit3Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Sanad Academy — Networking demo: tunnel truth\nip route show default\ncurl -s https://api.ipify.org; echo ' <- exit sites see'\n# Start your VPN and run again: table + exit tell full vs split",
+    code: "# أكاديمية سند — عرض شبكات: حقيقة نفق\nip route show default\ncurl -s https://api.ipify.org; echo ' <- exit sites see'\n# Start your VPN and run again: table + exit tell full vs split",
     quiz: [
       {
         questionAr:
@@ -972,7 +972,7 @@ export const networkingUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "ip -6 addr show\nip -6 route show | head\nping -6 -c 2 2606:4700:4700::1111   # Cloudflare DNS over IPv6\ndig example.com AAAA +short",
+            "ip -6 addr show\nip -6 route show | head\nping -6 -c 2 2606:4700:4700::1111   # DNS Cloudflare عبر IPv6\ndig example.com AAAA +short",
           explanation: {
             ar: "عناوين ومسارات ووصول IPv6 فعلي من جهازك.",
             en: "IPv6 addresses, routes, and actual reachability from your device.",
@@ -1082,7 +1082,7 @@ export const networkingUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "ip -6 addr show | grep -E 'inet6.*global'\n# Temporary privacy addresses appear as 'temporary' / 'deprecated'\n# Router check: IPv6 firewall ON, inbound default deny,\n# no pinhole rules you do not recognize",
+            "ip -6 addr show | grep -E 'inet6.*global'\n# Temporary privacy addresses appear as 'temporary' / 'deprecated'\n# فحص موجه: جدار IPv6 ناري يعمل، وارد رفض افتراضي,\n# no pinhole rules you do not recognize",
           explanation: {
             ar: "عناوين عالمية وخصوصية مؤقتة وجدار IPv6: سطحك الجديد مراجعًا.",
             en: "Global and temporary privacy addresses and IPv6 firewall: your new surface reviewed.",
@@ -1253,7 +1253,7 @@ export const networkingUnit3Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Sanad Academy — Networking demo: IPv6 on your device\nip -6 addr show | grep inet6\nping -6 -c 2 2606:4700:4700::1111\ndig example.com AAAA +short",
+    code: "# أكاديمية سند — عرض شبكات: IPv6 على جهازك\nip -6 addr show | grep inet6\nping -6 -c 2 2606:4700:4700::1111\ndig example.com AAAA +short",
     quiz: [
       {
         questionAr:
@@ -1509,7 +1509,7 @@ export const networkingUnit3Part1Lessons: CourseLesson[] = [
             "مهلة curl مقسمة أزمنة DNS واتصال وTLS وأول بايت تخبرك أي مرحلة بطيئة في شكوى «الموقع بطيء» بدل إحساس عام لا يقود إصلاحًا.",
           ],
           en: [
-            "ss -tuln listening ports and ss -tn established connections with TCP states: ESTABLISHED live, TIME_WAIT normal recent close, SYN-SENT an attempt never completing pointing to a silently filtered port. Owning process per port ties service to program. And curl -v stage by stage seals the chain: name resolution, connect, handshake, request, reply—each failure with its layer's message.",
+            "ss -tuln منافذ مستمعة and ss -tn established connections with TCP states: ESTABLISHED live, TIME_WAIT normal recent close, SYN-SENT an attempt never completing pointing to a silently filtered port. Owning process per port ties service to program. And curl -v stage by stage seals the chain: name resolution, connect, handshake, request, reply—each failure with its layer's message.",
             "curl timing split into DNS, connect, TLS, and first-byte times tells you which stage is slow in a 'site is slow' complaint instead of a general feeling leading nowhere.",
           ],
         },
@@ -1630,7 +1630,7 @@ export const networkingUnit3Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "# Diagnosis log template:\n# Fault: one laptop, no sites, since 09:10, others fine\n# L1 link: Wi-Fi connected, signal -55 OK\n# L3 addr: 192.168.1.37/24 gw 192.168.1.1 OK\n# ping gw OK, ping 1.1.1.1 OK, ping name FAILS\n# dig: SERVFAIL via ISP resolver, OK via @1.1.1.1\n# Cause isolated: ISP resolver dead. Fix: change DNS.",
+          code: "# قالب سجل تشخيص:\n# عطل: لابتوب واحد، بلا مواقع، منذ 09:10، آخرون سليمون\n# L1 link: Wi-Fi connected, signal -55 OK\n# L3 addr: 192.168.1.37/24 gw 192.168.1.1 OK\n# ping gw OK, ping 1.1.1.1 OK, ping name FAILS\n# dig: SERVFAIL via ISP resolver, OK via @1.1.1.1\n# Cause isolated: ISP resolver dead. Fix: change DNS.",
           explanation: {
             ar: "سجل عزل طبقات ينتهي بسبب واحد مثبت قبل الإصلاح.",
             en: "Layer-isolation log ending in one proven cause before fixing.",
@@ -1690,7 +1690,7 @@ export const networkingUnit3Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Sanad Academy — Networking demo: isolation trio\nGW=$(ip route show default | awk '{print $3}')\nping -c 2 $GW\nping -c 2 1.1.1.1\nping -c 2 example.com",
+    code: "# أكاديمية سند — عرض شبكات: ثلاثي عزل\nGW=$(ip route show default | awk '{print $3}')\nping -c 2 $GW\nping -c 2 1.1.1.1\nping -c 2 example.com",
     quiz: [
       {
         questionAr: "بوابة ترد ورقمي خارجي يرد واسم يفشل ping. موضع العطل؟",

@@ -371,7 +371,7 @@ Inject 4: Backups: last restore test 8 months ago`,
       },
     ],
     playgroundMode: "readonly",
-    code: '# Sanad Academy — Cybersecurity demo: IR lifecycle\nphases = ["prepare","detect","contain","eradicate","recover","learn"]\nprint(" -> ".join(phases))',
+    code: '# أكاديمية سند — عرض أمن سيبراني: دورة حياة IR\nphases = ["prepare","detect","contain","eradicate","recover","learn"]\nprint(" -> ".join(phases))',
     quiz: [
       {
         questionAr:
@@ -833,7 +833,7 @@ single person knows all risk 15 -> document+deputy manager 1m`,
       },
     ],
     playgroundMode: "readonly",
-    code: '# Sanad Academy — Cybersecurity demo: NIST CSF\nfunctions = ["Govern","Identify","Protect","Detect","Respond","Recover"]\nprint(" -> ".join(functions))',
+    code: '# أكاديمية سند — عرض أمن سيبراني: NIST CSF\nfunctions = ["Govern","Identify","Protect","Detect","Respond","Recover"]\nprint(" -> ".join(functions))',
     quiz: [
       {
         questionAr:
@@ -1293,7 +1293,7 @@ single person knows all risk 15 -> document+deputy manager 1m`,
       },
     ],
     playgroundMode: "readonly",
-    code: '# Sanad Academy — Cybersecurity demo: lab boundaries\nlab = {"network":"internal-only","data":"dummy","scope":"my VMs only"}\nprint(lab)',
+    code: '# أكاديمية سند — عرض أمن سيبراني: حدود مختبر\nlab = {"network":"internal-only","data":"dummy","scope":"my VMs only"}\nprint(lab)',
     quiz: [
       {
         questionAr:

@@ -797,13 +797,13 @@ export class ConfirmDialogComponent {
         },
         solution: {
           language: "ts",
-          code: `// Safe: let Angular's built-in contextual sanitizer strip dangerous markup
+          code: `// آمن: دع منقي Angular سياقي مدمج يجرد ترميزًا خطيرًا
 @Component({
   selector: "app-profile-bio",
   template: \`<div [innerHTML]="bio"></div>\`,
 })
 export class ProfileBioComponent {
-  protected bio = "<p>Welcome</p>"; // Untrusted <script> tags are stripped automatically
+  protected bio = "<p>Welcome</p>"; // وسوم <script> غير موثوقة تُجرد تلقائيًا
 }`,
           explanation: {
             ar: "إزالة `bypassSecurityTrustHtml` تعيد تفعيل التعقيم التلقائي لـ Angular الذي يزيل `<script>` والسمات الخطرة مثل `onerror`.",

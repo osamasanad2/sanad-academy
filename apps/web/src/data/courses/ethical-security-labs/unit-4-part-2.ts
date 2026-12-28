@@ -68,7 +68,7 @@ export const ethicalUnit4Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Metasploit exploration against YOUR lab inventory only\nmsfconsole\n# msf6 > search vsftpd\n# msf6 > info exploit/unix/ftp/vsftpd_234_backdoor\n# msf6 > use exploit/unix/ftp/vsftpd_234_backdoor\n# msf6 > show options   # READ every value; RHOSTS must be your lab IP",
+            "# استكشاف Metasploit مقابل جرد مختبرك فقط\nmsfconsole\n# msf6 > search vsftpd\n# msf6 > info exploit/unix/ftp/vsftpd_234_backdoor\n# msf6 > use exploit/unix/ftp/vsftpd_234_backdoor\n# msf6 > show options   # READ every value; RHOSTS must be your lab IP",
           explanation: {
             ar: "بحث وقراءة وصف وخيارات قبل أي تشغيل، على خدمة هدف مختبرك الضعيف.",
             en: "Searching and reading description and options before any run, on your weak lab target's service.",
@@ -165,7 +165,7 @@ export const ethicalUnit4Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Inside msfconsole, options set to YOUR lab target only\n# msf6 > set RHOSTS 192.168.56.30\n# msf6 > check\n# [+] 192.168.56.30 - The target appears to be vulnerable.\n# Proof recorded. Decide: update/disable service, then re-check.",
+            "# داخل msfconsole، خيارات معيّنة لهدف مختبرك فقط\n# msf6 > set RHOSTS 192.168.56.30\n# msf6 > check\n# [+] 192.168.56.30 - The target appears to be vulnerable.\n# Proof recorded. Decide: update/disable service, then re-check.",
           explanation: {
             ar: "التحقق الآمن أولًا، ونتيجته الموثقة أساس قرار الإصلاح.",
             en: "Safe verification first; its documented result grounds the remediation decision.",
@@ -258,7 +258,7 @@ export const ethicalUnit4Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# After updating/disabling the weak service on YOUR target VM\nnmap -sV -p 21 192.168.56.30\n# msf6 > check   # expect: target is not vulnerable / service gone\n# Save before/after outputs with the mini-report",
+            "# بعد تحديث/تعطيل خدمة ضعيفة على VM هدفك\nnmap -sV -p 21 192.168.56.30\n# msf6 > check # توقع: هدف غير قابل استغلال / خدمة ذهبت\n# Save before/after outputs with the mini-report",
           explanation: {
             ar: "إعادة جرد وتحقق بعد الإصلاح دليل إغلاق لا ادعاء.",
             en: "Re-inventory and re-check after the fix as closure evidence, not a claim.",
@@ -389,7 +389,7 @@ export const ethicalUnit4Part2Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "# Notebook chain: inventory -> module -> options -> check -> decision\ncat > metasploit-verify.md <<'EOF'\nTarget: 192.168.56.30 (own weak VM, snapshot taken)\nService/version: from nmap -sV (recorded)\nModule: full name + CVE reference (description read)\nOptions: RHOSTS verified literally as lab address\nCheck result: vulnerable / not / inconclusive (time recorded)\nDecision: update or disable, then re-check\nEOF\ncat metasploit-verify.md",
+          code: "# سلسلة دفتر: جرد -> وحدة -> خيارات -> فحص -> قرار\ncat > metasploit-verify.md <<'EOF'\nTarget: 192.168.56.30 (own weak VM, snapshot taken)\nService/version: from nmap -sV (recorded)\nModule: full name + CVE reference (description read)\nOptions: RHOSTS verified literally as lab address\nCheck result: vulnerable / not / inconclusive (time recorded)\nDecision: update or disable, then re-check\nEOF\ncat metasploit-verify.md",
           explanation: {
             ar: "سلسلة موثقة تجعل التحقق قابلًا للمراجعة وإعادة الإنتاج.",
             en: "A documented chain makes verification reviewable and reproducible.",
@@ -423,7 +423,7 @@ export const ethicalUnit4Part2Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "nmap -sV -p 21 -oN before.txt 192.168.56.30\n# update/disable service on YOUR target, then:\nnmap -sV -p 21 -oN after.txt 192.168.56.30\ndiff before.txt after.txt",
+          code: "nmap -sV -p 21 -oN before.txt 192.168.56.30\n# حدّث/عطّل خدمة على هدفك، ثم:\nnmap -sV -p 21 -oN after.txt 192.168.56.30\ndiff before.txt after.txt",
           explanation: {
             ar: "مقارنة قبل وبعد تثبت زوال الثغرة لا تدعيه.",
             en: "Before/after comparison proves the flaw's removal rather than claiming it.",
@@ -481,7 +481,7 @@ export const ethicalUnit4Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Metasploit session discipline gate\nsession = {"lab_target_verified": True, "snapshot_taken": True,\n           "check_tried_first": True, "impact_question": "privilege level",\n           "cleanup_planned": True}\nprint("PROCEED LIMITED" if all(session.values()) else "STOP: complete the gate")',
+    code: '# بوابة انضباط جلسة Metasploit\nsession = {"lab_target_verified": True, "snapshot_taken": True,\n           "check_tried_first": True, "impact_question": "privilege level",\n           "cleanup_planned": True}\nprint("PROCEED LIMITED" if all(session.values()) else "STOP: complete the gate")',
     quiz: [
       {
         questionAr:
@@ -643,7 +643,7 @@ export const ethicalUnit4Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Burp scope discipline (conceptual checklist before intercepting)\n# 1) Separate browser profile -> proxy 127.0.0.1:8080\n# 2) Burp CA installed in THAT profile only\n# 3) Target scope: http://192.168.56.20:3000/ only\n# 4) One hypothesis, one change, Repeater compare, notebook record",
+            "# انضباط نطاق Burp (قائمة مفاهيمية قبل اعتراض)\n# 1) Separate browser profile -> proxy 127.0.0.1:8080\n# 2) Burp CA installed in THAT profile only\n# 3) Target scope: http://192.168.56.20:3000/ only\n# 4) One hypothesis, one change, Repeater compare, notebook record",
           explanation: {
             ar: "ضبط نطاق Burp على هدفك المحلي وملف متصفح منفصل قبل أي اعتراض.",
             en: "Scoping Burp to your local target and a separate browser profile before any interception.",
@@ -740,7 +740,7 @@ export const ethicalUnit4Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Path discovery and config check on YOUR local lab app only\ngobuster dir -u http://192.168.56.20:3000/ -w /usr/share/wordlists/dirb/common.txt\nnikto -h http://192.168.56.20:3000/\n# Manually verify every finding; fix; rerun both; compare",
+            "# اكتشاف مسار وفحص إعدادات على تطبيق مختبرك محلي فقط\ngobuster dir -u http://192.168.56.20:3000/ -w /usr/share/wordlists/dirb/common.txt\nnikto -h http://192.168.56.20:3000/\n# Manually verify every finding; fix; rerun both; compare",
           explanation: {
             ar: "اكتشاف مسارات وفحص إعدادات هدفك المحلي مع تحقق يدوي لكل ملاحظة.",
             en: "Path discovery and configuration checking of your local target with manual verification per finding.",
@@ -837,7 +837,7 @@ export const ethicalUnit4Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Audit hashes YOU generated from test passwords only\njohn --wordlist=/usr/share/wordlists/rockyou.txt lab-hashes.txt\njohn --show lab-hashes.txt\n# Compare: weak word fell in seconds; long passphrase stood.\n# Policy fix: length + uniqueness + manager + MFA + slow salted hashing",
+            "# دقّق تجزئات ولّدتها من كلمات مرور اختبار فقط\njohn --wordlist=/usr/share/wordlists/rockyou.txt lab-hashes.txt\njohn --show lab-hashes.txt\n# قارن: كلمة ضعيفة سقطت في ثوانٍ؛ عبارة مرور طويلة صمدت.\n# Policy fix: length + uniqueness + manager + MFA + slow salted hashing",
           explanation: {
             ar: "تدقيق تجزئات مولدة ذاتيًا لقياس قوة كلمات الاختبار وسياسة الدفاع.",
             en: "Auditing self-generated hashes to measure test password strength and defense policy.",
@@ -980,7 +980,7 @@ export const ethicalUnit4Part2Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "# Notebook: account A object id -> replay as account B -> server verdict\ncat > burp-idor.md <<'EOF'\nApp: local lab target, scope set, separate profile\nTest: object id changed in Repeater (one change)\nVerdict: 403 expected / 200 finding -> server ownership check fix\nRetest after fix: recorded\nEOF\ncat burp-idor.md",
+          code: "# دفتر: معرّف كائن حساب A -> أعد تشغيل كحساب B -> حكم خادم\ncat > burp-idor.md <<'EOF'\nApp: local lab target, scope set, separate profile\nTest: object id changed in Repeater (one change)\nVerdict: 403 expected / 200 finding -> server ownership check fix\nRetest after fix: recorded\nEOF\ncat burp-idor.md",
           explanation: {
             ar: "توثيق فرضية وتغيير واحد وحكم خادم وإعادة اختبار بعد إصلاح.",
             en: "Documenting hypothesis, one change, server verdict, and post-fix retest.",
@@ -1072,7 +1072,7 @@ export const ethicalUnit4Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Tool-to-fix defensive cycle\ncycle = [("Burp IDOR", "server ownership check"), ("Gobuster /admin", "MFA + network restriction"),\n         ("Nikto headers", "CSP/HSTS"), ("John weak word", "passphrase + manager + MFA"),\n         ("Hydra no limit", "rate limit + progressive lockout")]\nfor finding, fix in cycle:\n    print(finding, "->", fix, "-> rescan")',
+    code: '# دورة دفاعية أداة-لإصلاح\ncycle = [("Burp IDOR", "server ownership check"), ("Gobuster /admin", "MFA + network restriction"),\n         ("Nikto headers", "CSP/HSTS"), ("John weak word", "passphrase + manager + MFA"),\n         ("Hydra no limit", "rate limit + progressive lockout")]\nfor finding, fix in cycle:\n    print(finding, "->", fix, "-> rescan")',
     quiz: [
       {
         questionAr:
@@ -1233,7 +1233,7 @@ export const ethicalUnit4Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Fictional scenario classification drill (training data only)\ncat > se-scenarios.md <<'EOF'\n1) Prize email        -> Phishing      -> greed+curiosity -> report, no click\n2) Parcel text        -> Smishing      -> urgency          -> official app check\n3) Bank call for code -> Vishing       -> fear+authority   -> hang up, call saved number\n4) Dropped USB        -> Baiting       -> curiosity        -> hand to IT, never plug\n5) Door follower      -> Tailgating    -> helpfulness      -> polite challenge, badge rule\nEOF\ncat se-scenarios.md",
+            "# تمرين تصنيف سيناريو خيالي (بيانات تدريب فقط)\ncat > se-scenarios.md <<'EOF'\n1) Prize email        -> Phishing      -> greed+curiosity -> report, no click\n2) Parcel text        -> Smishing      -> urgency          -> official app check\n3) Bank call for code -> Vishing       -> fear+authority   -> hang up, call saved number\n4) Dropped USB        -> Baiting       -> curiosity        -> hand to IT, never plug\n5) Door follower      -> Tailgating    -> helpfulness      -> polite challenge, badge rule\nEOF\ncat se-scenarios.md",
           explanation: {
             ar: "تصنيف سيناريوهات وهمية بنوع ومبدأ وإجراء دفاعي لكل منها.",
             en: "Classifying fictional scenarios by type, principle, and defensive procedure each.",
@@ -1330,7 +1330,7 @@ export const ethicalUnit4Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Three-lens analysis of a FICTIONAL training message\ncat > se-analysis.md <<'EOF'\nTechnical: sender domain lookalike, link host differs, unexpected archive\nContextual: urgent secrecy, unusual payment change, pressure not to ask\nProcedural: breaks second-approval rule -> STOP\nAction: verify via saved number + official app, report original, no click\nEOF\ncat se-analysis.md",
+            "# تحليل ثلاث عدسات لرسالة تدريب خيالية\ncat > se-analysis.md <<'EOF'\nTechnical: sender domain lookalike, link host differs, unexpected archive\nContextual: urgent secrecy, unusual payment change, pressure not to ask\nProcedural: breaks second-approval rule -> STOP\nAction: verify via saved number + official app, report original, no click\nEOF\ncat se-analysis.md",
           explanation: {
             ar: "تحليل ثلاثي العدسات لرسالة تدريبية وهمية ينتهي بإيقاف وتحقق وإبلاغ.",
             en: "Three-lens analysis of a fictional training message ending in stop, verify, report.",
@@ -1419,7 +1419,7 @@ export const ethicalUnit4Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Fictional org defense layers checklist\ncat > se-defense.md <<'EOF'\nProcedure: second approval for money/data/payment changes, no exemptions\nAuth: passkey MFA, especially finance and admin roles\nTech: mail filtering, report button, link protection\nCulture: reward fast reporting, blame-free near-miss reviews\nMeasure: report time, verification rate, refused exceptions\nEOF\ncat se-defense.md",
+            "# قائمة طبقات دفاع منظمة خيالية\ncat > se-defense.md <<'EOF'\nProcedure: second approval for money/data/payment changes, no exemptions\nAuth: passkey MFA, especially finance and admin roles\nTech: mail filtering, report button, link protection\nCulture: reward fast reporting, blame-free near-miss reviews\nMeasure: report time, verification rate, refused exceptions\nEOF\ncat se-defense.md",
           explanation: {
             ar: "طبقات دفاع منظمة وهمية بإجراء ومصادقة وتقنية وثقافة وقياس سلوكي.",
             en: "Fictional organization defense layers: procedure, authentication, technology, culture, behavioral measurement.",
@@ -1650,7 +1650,7 @@ export const ethicalUnit4Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Verification gate for sensitive requests\ndef decide(request, verified_second_channel, second_approval):\n    if request in ("money", "data", "code", "payment-change"):\n        return "PROCEED" if verified_second_channel and second_approval else "STOP AND VERIFY"\n    return "normal procedure"\nprint(decide("money", False, False))\nprint(decide("money", True, True))',
+    code: '# بوابة تحقق لطلبات حساسة\ndef decide(request, verified_second_channel, second_approval):\n    if request in ("money", "data", "code", "payment-change"):\n        return "PROCEED" if verified_second_channel and second_approval else "STOP AND VERIFY"\n    return "normal procedure"\nprint(decide("money", False, False))\nprint(decide("money", True, True))',
     quiz: [
       {
         questionAr: "مكالمة بصوت مديرك تطلب رمز تحققك لتحويل عاجل سري. التصرف؟",
@@ -1812,7 +1812,7 @@ export const ethicalUnit4Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Ethical simulation design document (fictional org, paper exercise)\ncat > simulation-design.md <<'EOF'\nPermission: written management approval, program goal announced\nScenario: moderate realism, detectable signs, no personal pain themes\nLanding: immediate training page, NO password/code form ever\nMeasure: anonymous aggregate report rate + speed, verification rate\nClose: lesson communication without names, improvement actions\nEOF\ncat simulation-design.md",
+            "# مستند تصميم محاكاة أخلاقية (منظمة خيالية، تمرين ورقي)\ncat > simulation-design.md <<'EOF'\nPermission: written management approval, program goal announced\nScenario: moderate realism, detectable signs, no personal pain themes\nLanding: immediate training page, NO password/code form ever\nMeasure: anonymous aggregate report rate + speed, verification rate\nClose: lesson communication without names, improvement actions\nEOF\ncat simulation-design.md",
           explanation: {
             ar: "وثيقة تصميم بحدود كرامة وخصوصية قبل أي محاكاة، لمنظمة وهمية ورقيًا.",
             en: "A design document with dignity and privacy limits before any simulation, for a fictional organization on paper.",
@@ -1909,7 +1909,7 @@ export const ethicalUnit4Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Tabletop inject sequence (fictional organization)\ncat > tabletop.md <<'EOF'\nInject 1: supplier payment-account change email (urgent, secret)\nInject 2: executive-voice call pressuring to skip verification\nInject 3: employee clicked a link, reports after 40 minutes\nInject 4: media inquiry before facts are confirmed\nDecide each: verify channel, approver, reporter, documentation\nClose: 3 improvements, owner + date, repeat mini-exercise\nEOF\ncat tabletop.md",
+            "# تسلسل حقن طاولة (منظمة خيالية)\ncat > tabletop.md <<'EOF'\nInject 1: supplier payment-account change email (urgent, secret)\nInject 2: executive-voice call pressuring to skip verification\nInject 3: employee clicked a link, reports after 40 minutes\nInject 4: media inquiry before facts are confirmed\nDecide each: verify channel, approver, reporter, documentation\nClose: 3 improvements, owner + date, repeat mini-exercise\nEOF\ncat tabletop.md",
           explanation: {
             ar: "حقنات متدرجة لقرار جماعي وهمي تكشف ثغرات إجراء وتنسيق بأمان.",
             en: "Escalating injects for fictional group decisions safely revealing procedure and coordination gaps.",
@@ -2006,7 +2006,7 @@ export const ethicalUnit4Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Aggregate measurement -> improvement plan (fictional data)\ncat > training-metrics.md <<'EOF'\nReport rate/speed: rising, faster -> keep rewarding reporting\nVerification rate (finance): low -> focused payment-change training\nRefused exceptions: counted -> procedure withstands authority\nActions: owner + date + re-measure indicator each\nEOF\ncat training-metrics.md",
+            "# قياس تجميعي -> خطة تحسين (بيانات خيالية)\ncat > training-metrics.md <<'EOF'\nReport rate/speed: rising, faster -> keep rewarding reporting\nVerification rate (finance): low -> focused payment-change training\nRefused exceptions: counted -> procedure withstands authority\nActions: owner + date + re-measure indicator each\nEOF\ncat training-metrics.md",
           explanation: {
             ar: "مؤشرات جماعية مجهولة تتحول لأفعال تحسين بمسؤول وموعد وإعادة قياس.",
             en: "Anonymous aggregate indicators turning into improvement actions with owner, date, re-measurement.",
@@ -2241,7 +2241,7 @@ export const ethicalUnit4Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Simulation ethics gate\nconditions = {"written_permission": True, "educational_goal": True,\n              "no_secret_collection": True, "no_embarrassment": True,\n              "aggregate_measurement": True, "training_page": True}\nprint("SIMULATION ETHICAL" if all(conditions.values()) else "STOP: use tabletop instead")',
+    code: '# بوابة أخلاق محاكاة\nconditions = {"written_permission": True, "educational_goal": True,\n              "no_secret_collection": True, "no_embarrassment": True,\n              "aggregate_measurement": True, "training_page": True}\nprint("SIMULATION ETHICAL" if all(conditions.values()) else "STOP: use tabletop instead")',
     quiz: [
       {
         questionAr:

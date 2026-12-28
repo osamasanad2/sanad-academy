@@ -68,7 +68,7 @@ export const ethicalUnit4Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Verify the official Kali image before booting it (example filename)\nsha256sum kali-linux-2026.1-virtualbox-amd64.7z\n# Compare the printed hash with the official SHA256SUMS value from kali.org\n# Match = proceed. Mismatch = delete, re-download, never boot.",
+            "# تحقق صورة Kali رسمية قبل إقلاعها (اسم ملف مثال)\nsha256sum kali-linux-2026.1-virtualbox-amd64.7z\n# قارن تجزئة مطبوعة بقيمة SHA256SUMS رسمية من kali.org\n# Match = proceed. Mismatch = delete, re-download, never boot.",
           explanation: {
             ar: "حساب البصمة محليًا ومقارنتها بالمنشورة رسميًا شرط قبل التشغيل.",
             en: "Computing the checksum locally and comparing with the official one is a precondition to booting.",
@@ -165,7 +165,7 @@ export const ethicalUnit4Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Inside Kali: confirm lab address and isolation after setup\nip -brief address\nip route\nping -c1 192.168.56.20   # lab target VM: should reply\n# ping to your home router must FAIL on host-only networking",
+            "# داخل Kali: أكّد عنوان مختبر وعزلًا بعد إعداد\nip -brief address\nip route\nping -c1 192.168.56.20   # VM هدف مختبر: يجب يرد\n# ping to your home router must FAIL on host-only networking",
           explanation: {
             ar: "التحقق من عنوان المختبر وأن الوصول محصور بأهدافه الافتراضية.",
             en: "Verifying the lab address and that reachability is confined to virtual targets.",
@@ -262,7 +262,7 @@ export const ethicalUnit4Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# First-boot hardening and update inside your Kali VM\nsudo apt update && sudo apt full-upgrade -y\npasswd                      # strong unique password, not the default\nip -brief address           # confirm host-only lab address\n# Then: shut down cleanly and take a snapshot named clean-updated-<date>",
+            "# تقوية إقلاع أول وتحديث داخل VM Kali الخاصة بك\nsudo apt update && sudo apt full-upgrade -y\npasswd                      # كلمة مرور فريدة قوية، لا افتراضية\nip -brief address           # أكّد عنوان مختبر مضيف فقط\n# Then: shut down cleanly and take a snapshot named clean-updated-<date>",
           explanation: {
             ar: "تحديث كامل وتغيير كلمة المرور قبل أي جلسة اختبار.",
             en: "Full update and password change before any testing session.",
@@ -403,7 +403,7 @@ export const ethicalUnit4Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "# Lab notebook entry skeleton\ncat > kali-workstation.md <<'EOF'\n# Kali workstation\n- Image: official VM image, SHA-256 verified (date recorded)\n- Network: host-only 192.168.56.10, home router unreachable (tested)\n- User: normal user, default password changed, full apt update done\n- Snapshot: clean-updated-<date> (version + date in description)\nEOF\ncat kali-workstation.md",
+          code: "# هيكل مدخل دفتر مختبر\ncat > kali-workstation.md <<'EOF'\n# محطة عمل Kali\n- Image: official VM image, SHA-256 verified (date recorded)\n- Network: host-only 192.168.56.10, home router unreachable (tested)\n- User: normal user, default password changed, full apt update done\n- Snapshot: clean-updated-<date> (version + date in description)\nEOF\ncat kali-workstation.md",
           explanation: {
             ar: "توثيق المحطة يجعل إعادة بنائها والتحقق منها ممكنين في أي وقت.",
             en: "Documenting the workstation makes rebuilding and verifying it possible anytime.",
@@ -495,7 +495,7 @@ export const ethicalUnit4Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Kali workstation readiness gate\nchecks = {"official_image": True, "sha256_verified": True,\n          "host_only_network": True, "default_password_changed": True,\n          "fully_updated": True, "clean_snapshot": True}\nprint("KALI LAB READY" if all(checks.values()) else "STOP: " + ", ".join(k for k,v in checks.items() if not v))',
+    code: '# بوابة جاهزية محطة عمل Kali\nchecks = {"official_image": True, "sha256_verified": True,\n          "host_only_network": True, "default_password_changed": True,\n          "fully_updated": True, "clean_snapshot": True}\nprint("KALI LAB READY" if all(checks.values()) else "STOP: " + ", ".join(k for k,v in checks.items() if not v))',
     quiz: [
       {
         questionAr:
@@ -607,7 +607,7 @@ export const ethicalUnit4Part1Lessons: CourseLesson[] = [
       "قواعد اشتباك تحدد ما يجوز جمعه وما يحظر.",
     ],
     prerequisitesEn: [
-      "A ready isolated Kali workstation from the previous lesson.",
+      "A ready isolated محطة عمل Kali from the previous lesson.",
       "A domain you own for training or a fictional organization with made-up data.",
       "Rules of engagement defining what may be gathered and what is banned.",
     ],
@@ -656,7 +656,7 @@ export const ethicalUnit4Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Passive DNS review of a domain YOU own (replace with yours)\ndig +short example-lab.test A\ndig +short example-lab.test MX\ndig +short example-lab.test TXT\ndig +short example-lab.test NS\nwhois example-lab.test | head -n 20",
+            "# مراجعة DNS سلبية لمجال تملكه (استبدل بخاصتك)\ndig +short example-lab.test A\ndig +short example-lab.test MX\ndig +short example-lab.test TXT\ndig +short example-lab.test NS\nwhois example-lab.test | head -n 20",
           explanation: {
             ar: "استعلامات سجلات عامة على نطاقك فقط وقراءتها دفاعيًا.",
             en: "Public record queries on your domain only, read defensively.",
@@ -741,7 +741,7 @@ export const ethicalUnit4Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Active recon against YOUR local lab web target only\ncurl -sI http://192.168.56.20:3000/ | head -n 15\n# Record: server header, cookie flags, security headers present/absent\n# Every observation -> hypothesis -> safe verification step in notebook",
+            "# استطلاع نشط مقابل هدف ويب مختبرك محلي فقط\ncurl -sI http://192.168.56.20:3000/ | head -n 15\n# سجّل: ترويسة خادم، أعلام كوكي، ترويسات أمان حاضرة/غائبة\n# Every observation -> hypothesis -> safe verification step in notebook",
           explanation: {
             ar: "قراءة ترويسات هدف مختبرك المحلي وتحويلها لفرضيات موثقة.",
             en: "Reading your local lab target's headers and turning them into documented hypotheses.",
@@ -838,7 +838,7 @@ export const ethicalUnit4Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Technology fingerprint of YOUR lab target only\nwhatweb http://192.168.56.20:3000/\n# DNS exploration of a domain YOU own\ndnsrecon -d example-lab.test -t std\n# Record findings + surface-reduction actions in the notebook",
+            "# بصمة تقنية لهدف مختبرك فقط\nwhatweb http://192.168.56.20:3000/\n# استكشاف DNS لمجال تملكه\ndnsrecon -d example-lab.test -t std\n# Record findings + surface-reduction actions in the notebook",
           explanation: {
             ar: "تعرف تقنية هدفك المحلي واستكشاف DNS نطاقك ضمن النطاق.",
             en: "Fingerprinting your local target and exploring your domain's DNS in scope.",
@@ -977,7 +977,7 @@ export const ethicalUnit4Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "# Surface review notebook for a domain you own\ncat > recon-surface.md <<'EOF'\n# Public surface: <your-domain> (date, sources: dig, CT logs)\n## Records reviewed: A, MX, TXT, NS\n## Subdomains found: list + keep/close decision each\n## Reduction actions: 1) close stale dev 2) delete old TXT 3) update server\nEOF\ncat recon-surface.md",
+          code: "# دفتر مراجعة سطح لمجال تملكه\ncat > recon-surface.md <<'EOF'\n# سطح عام: <your-domain> (تاريخ، مصادر: dig، سجلات CT)\n## سجلات مراجعة: A وMX وTXT وNS\n## مجالات فرعية موجودة: قائمة + قرار إبقاء/إغلاق لكل\n## إجراءات تقليل: 1) أغلق dev قديمًا 2) احذف TXT قديمًا 3) حدّث خادمًا\nEOF\ncat recon-surface.md",
           explanation: {
             ar: "ناتج الاستطلاع قرارات تقليص لا مجرد معلومات.",
             en: "Reconnaissance output is reduction decisions, not mere information.",
@@ -1069,7 +1069,7 @@ export const ethicalUnit4Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Recon hypothesis ranking for the lab\nfindings = [("stale dev subdomain", 5, 2), ("old server version header", 3, 1),\n            ("missing security headers", 2, 1), ("stale TXT token", 2, 3)]\nfor name, impact, ease in sorted(findings, key=lambda f: -(f[1]*f[2])):\n    print(name, "score", impact*ease)',
+    code: '# ترتيب فرضية استطلاع لمختبر\nfindings = [("stale dev subdomain", 5, 2), ("old server version header", 3, 1),\n            ("missing security headers", 2, 1), ("stale TXT token", 2, 3)]\nfor name, impact, ease in sorted(findings, key=lambda f: -(f[1]*f[2])):\n    print(name, "score", impact*ease)',
     quiz: [
       {
         questionAr:
@@ -1227,7 +1227,7 @@ export const ethicalUnit4Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Lab-only Nmap: discovery, then common ports of ONE lab target\nnmap -sn 192.168.56.0/24\nnmap 192.168.56.20\n# Read: PORT / STATE / SERVICE for every line; unknown open = investigate",
+            "# Nmap مختبر فقط: اكتشاف، ثم منافذ شائعة لهدف مختبر واحد\nnmap -sn 192.168.56.0/24\nnmap 192.168.56.20\n# Read: PORT / STATE / SERVICE for every line; unknown open = investigate",
           explanation: {
             ar: "اكتشاف ثم فحص هدف مختبر واحد، وقراءة كل منفذ مفتوح بسؤال صاحبه وسببه.",
             en: "Discovery then one lab target scan, reading every open port asking its owner and purpose.",
@@ -1324,7 +1324,7 @@ export const ethicalUnit4Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Deepen on the lab target: versions + safe scripts, then UDP top ports\nnmap -sV -sC 192.168.56.20\nnmap -sU --top-ports 20 192.168.56.20\nnmap -O 192.168.56.20   # OS guess: probabilistic, verify from the VM itself",
+            "# عمّق على هدف مختبر: نسخ + سكربتات آمنة، ثم منافذ UDP أعلى\nnmap -sV -sC 192.168.56.20\nnmap -sU --top-ports 20 192.168.56.20\nnmap -O 192.168.56.20   # OS guess: probabilistic, verify from the VM itself",
           explanation: {
             ar: "تعمق مقصود على هدف المختبر مع فهم حدود دقة كل خيار.",
             en: "Deliberate deepening on the lab target, understanding each option's accuracy limits.",
@@ -1413,7 +1413,7 @@ export const ethicalUnit4Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Full TCP range of the lab target, saved for before/after comparison\nnmap -p- -T4 -oN lab-20-before.txt -oX lab-20-before.xml 192.168.56.20\n# ... close/update services on YOUR target VM ...\nnmap -p- -T4 -oN lab-20-after.txt 192.168.56.20\ndiff lab-20-before.txt lab-20-after.txt",
+            "# نطاق TCP كامل لهدف مختبر، محفوظ لمقارنة قبل/بعد\nnmap -p- -T4 -oN lab-20-before.txt -oX lab-20-before.xml 192.168.56.20\n# ... close/update services on YOUR target VM ...\nnmap -p- -T4 -oN lab-20-after.txt 192.168.56.20\ndiff lab-20-before.txt lab-20-after.txt",
           explanation: {
             ar: "فحص كامل محفوظ ثم مقارنة قبل الإصلاح وبعده دليلًا موثقًا.",
             en: "A saved full scan compared before and after the fix as documented evidence.",
@@ -1590,7 +1590,7 @@ export const ethicalUnit4Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "nmap -p 21,23,80,443 -oN before.txt 192.168.56.20\n# stop the surplus service on YOUR target VM, then:\nnmap -p 21,23,80,443 -oN after.txt 192.168.56.20\ndiff before.txt after.txt",
+          code: "nmap -p 21,23,80,443 -oN before.txt 192.168.56.20\n# أوقف خدمة فائضة على VM هدفك، ثم:\nnmap -p 21,23,80,443 -oN after.txt 192.168.56.20\ndiff before.txt after.txt",
           explanation: {
             ar: "المقارنة الموثقة تثبت تقليص السطح لا تدعيه.",
             en: "Documented comparison proves surface reduction rather than claiming it.",
@@ -1648,7 +1648,7 @@ export const ethicalUnit4Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Open-port decision gate from a lab scan\nports = [(22,"ssh","keep updated, key-only"), (80,"http","keep, redirect to https"),\n         (23,"telnet","CLOSE: cleartext"), (21,"ftp","CLOSE: cleartext")]\nfor port, svc, decision in ports:\n    print(port, svc, "->", decision)',
+    code: '# بوابة قرار منفذ مفتوح من مسح مختبر\nports = [(22,"ssh","keep updated, key-only"), (80,"http","keep, redirect to https"),\n         (23,"telnet","CLOSE: cleartext"), (21,"ftp","CLOSE: cleartext")]\nfor port, svc, decision in ports:\n    print(port, svc, "->", decision)',
     quiz: [
       {
         questionAr: "ظهر في اكتشاف مختبرك المعزول عنوان لا تعرفه. أول تصرف؟",
@@ -1803,7 +1803,7 @@ export const ethicalUnit4Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Headless capture alternative on the LAB interface only (tshark)\ntshark -D\ntshark -i eth1 -a duration:30 -w lab-capture.pcapng\n# eth1 must be your host-only lab interface: verify its address first\nip -brief address",
+            "# بديل التقاط بلا رأس على واجهة مختبر فقط (tshark)\ntshark -D\ntshark -i eth1 -a duration:30 -w lab-capture.pcapng\n# eth1 يجب واجهة مختبر مضيف فقط الخاصة بك: تحقق عنوانها أولًا\nip -brief address",
           explanation: {
             ar: "التقاط موقوت على واجهة المختبر فقط بعد التحقق من عنوانها.",
             en: "Timed capture on the lab interface only after verifying its address.",
@@ -1900,7 +1900,7 @@ export const ethicalUnit4Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            '# Display-filter equivalents with tshark on your saved lab capture\ntshark -r lab-capture.pcapng -Y "dns" | head\ntshark -r lab-capture.pcapng -Y "http.request.method == POST"\ntshark -r lab-capture.pcapng -Y "tcp.flags.syn == 1 and tcp.flags.ack == 0" | head',
+            '# مكافئات مرشح عرض بـtshark على التقاط مختبرك محفوظ\ntshark -r lab-capture.pcapng -Y "dns" | head\ntshark -r lab-capture.pcapng -Y "http.request.method == POST"\ntshark -r lab-capture.pcapng -Y "tcp.flags.syn == 1 and tcp.flags.ack == 0" | head',
           explanation: {
             ar: "فلاتر عرض على ملف التقاط مختبرك المحفوظ لتحليل قابل للتكرار.",
             en: "Display filters on your saved lab capture for repeatable analysis.",
@@ -1997,7 +1997,7 @@ export const ethicalUnit4Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            '# Hunt cleartext and scan patterns in YOUR lab capture\ntshark -r lab-capture.pcapng -Y "http or ftp or telnet" | head\ntshark -r lab-capture.pcapng -Y "tcp.flags.syn == 1 and tcp.flags.ack == 0" \\\n  -T fields -e ip.src -e tcp.dstport | sort | uniq -c | sort -nr | head',
+            '# اصطد نصًا واضحًا وأنماط مسح في التقاط مختبرك\ntshark -r lab-capture.pcapng -Y "http or ftp or telnet" | head\ntshark -r lab-capture.pcapng -Y "tcp.flags.syn == 1 and tcp.flags.ack == 0" \\\n  -T fields -e ip.src -e tcp.dstport | sort | uniq -c | sort -nr | head',
           explanation: {
             ar: "صيد أنماط نص صريح وفحص داخل ملف مختبرك فقط.",
             en: "Hunting cleartext and scan patterns inside your lab file only.",
@@ -2232,7 +2232,7 @@ export const ethicalUnit4Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Display-filter builder for lab analysis\nfilters = {"dns_queries": "dns", "cleartext_posts": "http.request.method == POST",\n           "scan_starts": "tcp.flags.syn == 1 and tcp.flags.ack == 0",\n           "lab_target": "ip.addr == 192.168.56.20"}\nfor name, f in filters.items():\n    print(name, "=>", f)',
+    code: '# باني مرشح عرض لتحليل مختبر\nfilters = {"dns_queries": "dns", "cleartext_posts": "http.request.method == POST",\n           "scan_starts": "tcp.flags.syn == 1 and tcp.flags.ack == 0",\n           "lab_target": "ip.addr == 192.168.56.20"}\nfor name, f in filters.items():\n    print(name, "=>", f)',
     quiz: [
       {
         questionAr:

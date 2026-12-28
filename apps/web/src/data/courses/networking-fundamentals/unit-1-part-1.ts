@@ -68,7 +68,7 @@ export const networkingUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Inspect your own network identity (Linux/macOS)\nip addr show          # interfaces and IP addresses\nip route show         # default gateway = your router\ncat /etc/resolv.conf  # DNS servers in use\n# Windows equivalents: ipconfig /all   and   route print",
+            "# افحص هوية شبكتك الخاصة (Linux/macOS)\nip addr show          # واجهات وعناوين IP\nip route show         # بوابة افتراضية = موجهك\ncat /etc/resolv.conf  # خوادم DNS قيد استخدام\n# Windows equivalents: ipconfig /all   and   route print",
           explanation: {
             ar: "ثلاثة أوامر تجيب: من أنا؟ أين بوابتي؟ من يترجم الأسماء لي؟",
             en: "Three commands answer: who am I, where is my gateway, who resolves names for me?",
@@ -138,7 +138,7 @@ export const networkingUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Watch the hops your packets take (Linux/macOS)\ntraceroute example.com\n# Windows: tracert example.com\n# Each line = one router hop with round-trip times",
+            "# راقب قفزات تأخذها حزمك (Linux/macOS)\ntraceroute example.com\n# Windows: tracert example.com\n# Each line = one router hop with round-trip times",
           explanation: {
             ar: "كل سطر موجّه وسيط ردّ عليك؛ آخر سطر هو الوجهة أو أقرب نقطة إليها.",
             en: "Each line is an intermediate router that replied; the last line is the destination or nearest point.",
@@ -176,7 +176,7 @@ export const networkingUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "# Bandwidth vs latency: feel the difference in numbers\nfile_mb = 800            # megabytes\nbandwidth_mbps = 100     # megabits per second\ntransfer_s = file_mb * 8 / bandwidth_mbps\nprint(f'Transfer time: {transfer_s:.0f} s')  # bits vs bytes!\n\nfor rtt_ms in (10, 150):\n    rounds = 12  # DNS + TCP + TLS + requests\n    print(f'RTT {rtt_ms} ms -> setup wait {rounds * rtt_ms} ms')",
+            "# نطاق مقابل كمون: اشعر فرقًا بأرقام\nfile_mb = 800            # megabytes\nbandwidth_mbps = 100     # ميغابت لكل ثانية\ntransfer_s = file_mb * 8 / bandwidth_mbps\nprint(f'Transfer time: {transfer_s:.0f} s')  # بتات مقابل بايتات!\n\nfor rtt_ms in (10, 150):\n    rounds = 12  # DNS + TCP + TLS + requests\n    print(f'RTT {rtt_ms} ms -> setup wait {rounds * rtt_ms} ms')",
           explanation: {
             ar: "حساب قابل للتشغيل يفرّق بين زمن النقل وزمن الجولات.",
             en: "Runnable math separating transfer time from round-trip wait.",
@@ -258,7 +258,7 @@ export const networkingUnit1Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "ip -brief addr        # my address per interface\nip route show default # my gateway (the router)\nresolvectl status     # DNS servers (systemd) or cat /etc/resolv.conf\nping -c 3 192.168.1.1 # replace with YOUR gateway: inside-LAN test",
+          code: "ip -brief addr        # عنواني لكل واجهة\nip route show default # بوابتي (موجه)\nresolvectl status     # خوادم DNS (systemd) أو cat /etc/resolv.conf\nping -c 3 192.168.1.1 # replace with YOUR gateway: inside-LAN test",
           explanation: {
             ar: "أربعة أسئلة تشخيصية تجيبها الأوامر: عنواني، بوابتي، مترجم الأسماء، وهل البوابة حية.",
             en: "Four diagnostic questions answered: my address, my gateway, my name resolver, and whether the gateway is alive.",
@@ -347,7 +347,7 @@ export const networkingUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Sanad Academy — Networking demo: read your network identity\nip -brief addr\nip route show default\nping -c 3 1.1.1.1        # numeric reachability (no DNS involved)\nping -c 3 example.com    # same test + DNS resolution\n# If the first works and the second fails: your problem is DNS.",
+    code: "# أكاديمية سند — عرض شبكات: اقرأ هوية شبكتك\nip -brief addr\nip route show default\nping -c 3 1.1.1.1        # وصول رقمي (بلا DNS معني)\nping -c 3 example.com    # نفس اختبار + حل DNS\n# If the first works and the second fails: your problem is DNS.",
     quiz: [
       {
         questionAr:
@@ -361,7 +361,7 @@ export const networkingUnit1Part1Lessons: CourseLesson[] = [
           "المبدّل يرفض عنوان MAC",
         ],
         optionsEn: [
-          "DNS name resolution, because numeric reachability works",
+          "DNS name resolution, because وصول رقمي works",
           "The network cable is cut",
           "Bandwidth is zero",
           "The switch rejects the MAC address",
@@ -503,7 +503,7 @@ export const networkingUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# See layers in action on your own machine\nip link show        # L2: interfaces + MAC addresses\nip addr show        # L3: IP addresses\nss -tuln            # L4: listening TCP/UDP ports\ncurl -I https://example.com   # L7: HTTP over TLS over TCP",
+            "# انظر طبقات في عمل على آلتك\nip link show        # L2: واجهات + عناوين MAC\nip addr show        # L3: عناوين IP\nss -tuln            # L4: منافذ TCP/UDP مستمعة\ncurl -I https://example.com   # L7: HTTP over TLS over TCP",
           explanation: {
             ar: "أربعة أوامر، أربع طبقات: رابط، عنوان، منافذ، تطبيق.",
             en: "Four commands, four layers: link, address, ports, application.",
@@ -573,7 +573,7 @@ export const networkingUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "# Encapsulation overhead for a small request\npayload = 200          # HTTP request bytes\ntcp, ip, eth = 20, 20, 18\nframe = payload + tcp + ip + eth\nprint(f'Frame on wire: {frame} bytes')\nprint(f'Overhead: {(frame-payload)/frame:.0%}')\n# A 1400-byte payload amortizes the same headers far better\nbig = 1400 + tcp + ip + eth\nprint(f'Big frame overhead: {(big-1400)/big:.0%}')",
+            "# عبء تغليف لطلب صغير\npayload = 200          # بايتات طلب HTTP\ntcp, ip, eth = 20, 20, 18\nframe = payload + tcp + ip + eth\nprint(f'Frame on wire: {frame} bytes')\nprint(f'Overhead: {(frame-payload)/frame:.0%}')\n# حمولة 1400 بايت تستهلك نفس ترويسات أفضل بكثير\nbig = 1400 + tcp + ip + eth\nprint(f'Big frame overhead: {(big-1400)/big:.0%}')",
           explanation: {
             ar: "ضريبة الترويسات ثابتة؛ الحزم الأكبر توزّعها على بيانات أكثر.",
             en: "Header tax is fixed; larger packets spread it over more data.",
@@ -611,7 +611,7 @@ export const networkingUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Bottom-up diagnosis in four commands\nip link show wlan0 | grep -o 'state [A-Z]*'  # L1/L2 link up?\nping -c 2 192.168.1.1     # L3 to gateway (your router IP)\nping -c 2 1.1.1.1         # L3 to internet, numeric\ncurl -I https://example.com  # L4+L7: TCP+TLS+HTTP together",
+            "# تشخيص من أسفل لأعلى في أربعة أوامر\nip link show wlan0 | grep -o 'state [A-Z]*'  # رابط L1/L2 يعمل؟\nping -c 2 192.168.1.1     # L3 لبوابة (IP موجهك)\nping -c 2 1.1.1.1         # L3 لإنترنت، رقمي\ncurl -I https://example.com  # L4+L7: TCP+TLS+HTTP together",
           explanation: {
             ar: "كل أمر يبرّئ طبقة؛ أول فشل هو موضع العطل.",
             en: "Each command clears a layer; the first failure is the fault's location.",
@@ -693,7 +693,7 @@ export const networkingUnit1Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "# Answer key (bottom-up check order):\n# L1 physical : cut cable            -> ip link / cable test\n# L2 link     : duplicate MAC        -> arp / switch table\n# L3 network  : wrong gateway        -> ip route\n# L4 transport: closed port          -> ss / curl connect error\n# L6 present. : expired TLS cert     -> openssl s_client\n# L7 applic.  : HTTP 500             -> server logs",
+          code: "# مفتاح إجابة (ترتيب فحص من أسفل لأعلى):\n# L1 physical : cut cable            -> ip link / cable test\n# L2 link     : duplicate MAC        -> arp / switch table\n# L3 network  : wrong gateway        -> ip route\n# L4 transport: closed port          -> ss / curl connect error\n# L6 present. : expired TLS cert     -> openssl s_client\n# L7 applic.  : HTTP 500             -> server logs",
           explanation: {
             ar: "كل عطل في طبقة واحدة، ولكل طبقة أداة فحصها.",
             en: "Each fault in one layer, each layer with its checking tool.",
@@ -785,7 +785,7 @@ export const networkingUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Sanad Academy — Networking demo: layers on your machine\nip link show        # L2 MAC addresses\nip addr show        # L3 IP addresses\nss -tuln            # L4 listening ports\ncurl -I https://example.com   # L7 application reply",
+    code: "# أكاديمية سند — عرض شبكات: طبقات على آلتك\nip link show        # عناوين MAC L2\nip addr show        # عناوين IP L3\nss -tuln            # منافذ مستمعة L4\ncurl -I https://example.com   # L7 application reply",
     quiz: [
       {
         questionAr:
@@ -941,7 +941,7 @@ export const networkingUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Your MAC addresses and ARP cache (Linux)\nip link show | grep -A1 '^[0-9]'\nip neigh show          # ARP cache: IP -> MAC bindings\n# Windows: ipconfig /all   and   arp -a",
+            "# عناوين MAC وذاكرة ARP الخاصة بك (Linux)\nip link show | grep -A1 '^[0-9]'\nip neigh show          # ذاكرة ARP: روابط IP -> MAC\n# Windows: ipconfig /all   and   arp -a",
           explanation: {
             ar: "ذاكرة ARP عندك هي خريطة جيرانك المحليين الذين كلمتهم مؤخرًا.",
             en: "Your ARP cache maps local neighbors you recently talked to.",
@@ -1032,7 +1032,7 @@ export const networkingUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Watch ARP live (needs sudo; stop with Ctrl+C)\nsudo tcpdump -i any arp -n\n# In another terminal, force a fresh resolution:\nip neigh flush dev wlan0 && ping -c 1 192.168.1.1",
+            "# راقب ARP حيًا (يحتاج sudo؛ أوقف بـCtrl+C)\nsudo tcpdump -i any arp -n\n# في طرفية أخرى، افرض حلًا جديدًا:\nip neigh flush dev wlan0 && ping -c 1 192.168.1.1",
           explanation: {
             ar: "سترى طلب «من يملك؟» بالبث ثم الرد الأحادي بعنوان MAC.",
             en: "You will see the broadcast 'who-has' then the unicast MAC reply.",
@@ -1067,7 +1067,7 @@ export const networkingUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Baseline your gateway's MAC and watch for changes\nip neigh show 192.168.1.1\n# Record the lladdr; if it changes without new hardware,\n# suspect spoofing or a duplicate-IP device on the LAN.",
+            "# أسّس MAC بوابتك وراقب تغييرات\nip neigh show 192.168.1.1\n# سجّل lladdr؛ إن تغير دون عتاد جديد,\n# suspect spoofing or a duplicate-IP device on the LAN.",
           explanation: {
             ar: "خط أساس بسيط: MAC البوابة الشرعي معروف ومراقب.",
             en: "A simple baseline: the legitimate gateway MAC is known and watched.",
@@ -1149,7 +1149,7 @@ export const networkingUnit1Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "ip neigh show\n# Every entry is a LAN neighbor: gateway, printer, phone.\n# Internet servers never appear: their packets ride inside\n# frames addressed to the gateway's MAC only.",
+          code: "ip neigh show\n# كل مدخل جار LAN: بوابة وطابعة وهاتف.\n# خوادم إنترنت أبدًا تظهر: حزمها تركب داخل\n# frames addressed to the gateway's MAC only.",
           explanation: {
             ar: "الذاكرة خريطة حيّك المحلي فقط؛ العالم الخارجي خلف MAC واحد هو البوابة.",
             en: "The cache maps only your local neighborhood; the outside world hides behind one MAC: the gateway.",
@@ -1241,7 +1241,7 @@ export const networkingUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Sanad Academy — Networking demo: MAC and ARP on your machine\nip link show | grep ether     # your MAC addresses\nip neigh show                 # ARP cache: local IP -> MAC\nping -c 1 192.168.1.1         # talk to gateway, then re-check\nip neigh show                 # gateway binding now cached",
+    code: "# أكاديمية سند — عرض شبكات: MAC وARP على آلتك\nip link show | grep ether     # عناوين MAC الخاصة بك\nip neigh show                 # ذاكرة ARP: IP محلي -> MAC\nping -c 1 192.168.1.1         # تحدث لبوابة، ثم أعد فحص\nip neigh show                 # gateway binding now cached",
     quiz: [
       {
         questionAr:
@@ -1400,7 +1400,7 @@ export const networkingUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "# Binary conversion by place values, verified\nfor n in (192, 168, 37, 200):\n    print(n, format(n, '08b'))\nprint('10110000 =', int('10110000', 2))\n# Valid mask octets are only these nine values:\nprint([int('1'*i + '0'*(8-i), 2) for i in range(9)])",
+            "# تحويل ثنائي بقيم مكان، موثّق\nfor n in (192, 168, 37, 200):\n    print(n, format(n, '08b'))\nprint('10110000 =', int('10110000', 2))\n# ثمانيات قناع صالحة هذه قيم تسع فقط:\nprint([int('1'*i + '0'*(8-i), 2) for i in range(9)])",
           explanation: {
             ar: "تحويلات متحقق منها بتشغيل فعلي، وقيم octet القناع الممكنة كلها.",
             en: "Conversions verified by actual run, and all possible mask octet values.",
@@ -1680,7 +1680,7 @@ export const networkingUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Sanad Academy — Networking demo: your address anatomy\nip -brief addr            # address/prefix per interface\nip route show             # your networks + default gateway\npython3 -c \"import ipaddress; n=ipaddress.ip_network('192.168.1.0/24'); print(n, n.broadcast_address, n.num_addresses-2, 'usable hosts')\"",
+    code: "# أكاديمية سند — عرض شبكات: تشريح عنوانك\nip -brief addr            # عنوان/بادئة لكل واجهة\nip route show             # شبكاتك + بوابة افتراضية\npython3 -c \"import ipaddress; n=ipaddress.ip_network('192.168.1.0/24'); print(n, n.broadcast_address, n.num_addresses-2, 'usable hosts')\"",
     quiz: [
       {
         questionAr: "جهاز 10.1.2.3/8 يريد 10.200.5.5. القرار؟",

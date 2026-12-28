@@ -68,7 +68,7 @@ export const networkingUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "ip route show\n# default via 192.168.1.1 dev wlan0        <- last resort\n# 192.168.1.0/24 dev wlan0 scope link      <- local direct\nip route get 8.8.8.8     # which route would this packet take?\nip route get 192.168.1.50",
+            "ip route show\n# default via 192.168.1.1 dev wlan0        <- last resort\n# 192.168.1.0/24 dev wlan0 scope link      <- local direct\nip route get 8.8.8.8     # أي مسار كانت هذه حزمة ستأخذ؟\nip route get 192.168.1.50",
           explanation: {
             ar: "جدولك وقرارا توجيه محسوبان لوجهتين مختلفتين.",
             en: "Your table and two computed routing decisions for different destinations.",
@@ -135,7 +135,7 @@ export const networkingUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Conceptual switch config sketch (vendor syntax varies)\n# vlan 10 name Users ; vlan 20 name Servers\n# vlan 30 name Guests ; vlan 40 name Cameras\n# interface Gi1/0/1  switchport access vlan 10   # staff PC\n# interface Gi1/0/24 switchport mode trunk       # to router\n#   switchport trunk allowed vlan 10,20,30,40",
+            "# رسم إعدادات مبدل مفاهيمي (صيغة بائع تتغير)\n# vlan 10 name Users ; vlan 20 name Servers\n# vlan 30 name Guests ; vlan 40 name Cameras\n# interface Gi1/0/1  switchport access vlan 10   # staff PC\n# interface Gi1/0/24 switchport mode trunk       # to router\n#   switchport trunk allowed vlan 10,20,30,40",
           explanation: {
             ar: "هيكل إعداد VLAN: وصول للأجهزة وجذع موسوم للموجّه.",
             en: "VLAN config skeleton: access for devices, tagged trunk to router.",
@@ -173,7 +173,7 @@ export const networkingUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Storm triage: is it broadcast flooding?\n# On a Linux host, watch packet rate by type:\nsudo tcpdump -i any -c 20 'broadcast' -n\n# A storm shows endless repeated broadcast frames;\n# unplug suspect loop cables one by one until it stops.",
+            "# فرز عاصفة: هل هو فيضان بث؟\n# على مضيف Linux، راقب معدل حزمة بنوع:\nsudo tcpdump -i any -c 20 'broadcast' -n\n# عاصفة تعرض إطارات بث مكررة لانهائية؛\n# unplug suspect loop cables one by one until it stops.",
           explanation: {
             ar: "رصد بث متكرر لا نهائي بصمة عاصفة حلقة تبديل.",
             en: "Endless repeated broadcast is a switching-loop storm fingerprint.",
@@ -254,7 +254,7 @@ export const networkingUnit2Part2Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "ip route show\nip route get 192.168.1.50   # local line wins (/24)\nip route get 8.8.8.8        # default line wins (/0)\n# With VPN: company /16 via tunnel beats default for company IPs",
+          code: "ip route show\nip route get 192.168.1.50   # سطر محلي يفوز (/24)\nip route get 8.8.8.8        # سطر افتراضي يفوز (/0)\n# With VPN: company /16 via tunnel beats default for company IPs",
           explanation: {
             ar: "قراران محسوبان يطابقان قاعدة أطول مطابقة.",
             en: "Two computed decisions matching the longest-prefix rule.",
@@ -286,7 +286,7 @@ export const networkingUnit2Part2Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "# VLAN plan (documented):\n# 10 Users    10.60.10.0/24 gw .1  access: staff ports, SSID-Work\n# 20 Servers  10.60.20.0/24 gw .1  access: server/printer ports\n# 30 Guests   10.60.30.0/24 gw .1  SSID-Guest, internet only\n# 40 Cameras  10.60.40.0/24 gw .1  access: camera ports, isolated\n# 99 Mgmt     10.60.99.0/24 gw .1  switch/router/AP management\n# Trunks: switch->router and switch->AP carry 10,20,30,40(,99)",
+          code: "# خطة VLAN (موثقة):\n# 10 Users    10.60.10.0/24 gw .1  access: staff ports, SSID-Work\n# 20 Servers  10.60.20.0/24 gw .1  access: server/printer ports\n# 30 Guests   10.60.30.0/24 gw .1  SSID-Guest, internet only\n# 40 Cameras  10.60.40.0/24 gw .1  access: camera ports, isolated\n# 99 Mgmt     10.60.99.0/24 gw .1  switch/router/AP management\n# Trunks: switch->router and switch->AP carry 10,20,30,40(,99)",
           explanation: {
             ar: "خطة VLAN كاملة بجذوع وسياسات، جاهزة تنفيذًا على مبدّل مدار.",
             en: "Complete VLAN plan with trunks and policies, ready to implement on a managed switch.",
@@ -346,7 +346,7 @@ export const networkingUnit2Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Sanad Academy — Networking demo: routing decisions\nip route show\nip route get 8.8.8.8\nip route get 192.168.1.1\n# Longest prefix match decides every packet you send",
+    code: "# أكاديمية سند — عرض شبكات: قرارات توجيه\nip route show\nip route get 8.8.8.8\nip route get 192.168.1.1\n# Longest prefix match decides every packet you send",
     quiz: [
       {
         questionAr:
@@ -484,7 +484,7 @@ export const networkingUnit2Part2Lessons: CourseLesson[] = [
       "PAT (port address translation) works by table: your device 192.168.1.37 opens a connection from ephemeral port 54321 to server 93.184.216.34:443; the router rewrites the packet source to its public address, say 197.45.10.8, with a chosen temporary port like 62001, recording in its translation table: 192.168.1.37:54321 ↔ 197.45.10.8:62001 for that server destination. The server's reply arrives at the public address port 62001; the router looks up its table and rewrites destination back to your device and original port. Twenty devices share one public address because the temporary port distinguishes each connection, the sharing limit being tens of thousands of simultaneous connections.",
       "The price is structural: the translation table is built inside-out only, so an unsolicited inbound packet to your public address finds no table entry and is dropped—your home server is invisible from the internet by default, incidental protection, not an intended firewall. Port forwarding is a static entry you add yourself: all inbound to public port 8080 goes to a specific internal device port 80. A door you opened by hand for one service; if that service is weak or forgotten it becomes attackers' door too, which is why a VPN into your home is usually safer than forwarding many service ports.",
       "Other forms: static one-to-one NAT binding a whole public to a whole private for an enterprise server; dynamic NAT with a public pool; and CGNAT, a second translation at the ISP itself so a whole neighborhood shares few public addresses—then your home port forwarding is insufficient because the first door at the provider is closed, needing a real paid public address or an outbound tunnel. Double NAT at home—provider router plus yours behind it, two translations—breaks forwarding, games, and VPN until you bridge one or forward through both layers.",
-      "UPnP lets an internal application request automatic port opening from the router, usually without a password; gaming and camera convenience and a silent hole opening doors you do not know. Disable it if unneeded, and review your router's forwarding table periodically as you review listening ports. IPv6 with abundant addresses removes NAT's need entirely, every device publicly routable again, the firewall alone guarding the door—next unit's IPv6 lesson.",
+      "UPnP lets an internal application request automatic port opening from the router, usually without a password; gaming and camera convenience and a silent hole opening doors you do not know. Disable it if unneeded, and review your router's forwarding table periodically as you review منافذ مستمعة. IPv6 with abundant addresses removes NAT's need entirely, every device publicly routable again, the firewall alone guarding the door—next unit's IPv6 lesson.",
     ],
     sections: [
       {
@@ -502,7 +502,7 @@ export const networkingUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Your private vs public identity\nip -brief addr show | grep -v lo\ncurl -s https://api.ipify.org; echo '  <- public address the world sees'\n# Compare: private 192.168.x.x inside, one public outside",
+            "# هويتك خاصة مقابل عامة\nip -brief addr show | grep -v lo\ncurl -s https://api.ipify.org; echo '  <- public address the world sees'\n# Compare: private 192.168.x.x inside, one public outside",
           explanation: {
             ar: "هويتان لجهاز واحد: خاص داخل البيت وعام يراه العالم.",
             en: "Two identities for one device: private inside home, public the world sees.",
@@ -600,7 +600,7 @@ export const networkingUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# After forwarding 8080 -> 192.168.1.50:80, test from OUTSIDE\n# (phone on mobile data, or an external check service)\ncurl -s -o /dev/null -w '%{http_code}\\n' http://YOUR_PUBLIC_IP:8080\n# Inside-only success proves nothing about the internet path",
+            "# بعد تحويل 8080 -> 192.168.1.50:80، اختبر من خارج\n# (phone on mobile data, or an external check service)\ncurl -s -o /dev/null -w '%{http_code}\\n' http://YOUR_PUBLIC_IP:8080\n# Inside-only success proves nothing about the internet path",
           explanation: {
             ar: "اختبار خارجي حقيقي لمنفذ مفتوح، لا خداع Hairpin داخلي.",
             en: "A true external test of a forwarded port, not internal hairpin deception.",
@@ -637,7 +637,7 @@ export const networkingUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# NAT diagnosis chain\ncurl -s http://192.168.1.50:80 -o /dev/null -w 'local %{http_code}\\n'\ncurl -s https://api.ipify.org; echo ' <- public seen outside'\n# Compare with router WAN address in its admin page:\n# mismatch = CGNAT or double NAT above you",
+            "# سلسلة تشخيص NAT\ncurl -s http://192.168.1.50:80 -o /dev/null -w 'local %{http_code}\\n'\ncurl -s https://api.ipify.org; echo ' <- public seen outside'\n# قارن بعنوان WAN موجه في صفحة إدارته:\n# mismatch = CGNAT or double NAT above you",
           explanation: {
             ar: "محلي يعمل وعام مختلف عن WAN الموجّه يعني ترجمة فوقك.",
             en: "Local works and public differs from router WAN means translation above you.",
@@ -718,7 +718,7 @@ export const networkingUnit2Part2Lessons: CourseLesson[] = [
         },
         solution: {
           language: "python",
-          code: "# PAT table:\n# 192.168.1.37:50001 <-> 197.45.10.8:62001 -> 93.184.216.34:443\n# 192.168.1.50:50001 <-> 197.45.10.8:62002 -> 93.184.216.34:443\n# Server distinguishes by source port 62001 vs 62002;\n# router returns replies by the same table lookup.\nprint('two connections, one public IP, distinguished by port')",
+          code: "# جدول PAT:\n# 192.168.1.37:50001 <-> 197.45.10.8:62001 -> 93.184.216.34:443\n# 192.168.1.50:50001 <-> 197.45.10.8:62002 -> 93.184.216.34:443\n# خادم يميز بمنفذ مصدر 62001 مقابل 62002؛\n# موجه يعيد ردودًا بنفس بحث جدول.\nprint('two connections, one public IP, distinguished by port')",
           explanation: {
             ar: "منفذ مؤقت فريد لكل اتصال هو مفتاح التشارك والتمييز معًا.",
             en: "A unique temporary port per connection is the key to sharing and distinguishing alike.",
@@ -747,7 +747,7 @@ export const networkingUnit2Part2Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "# Router audit checklist:\n# [ ] Port forwarding table: every entry owned + still needed?\n# [ ] UPnP: disabled unless a named need requires it\n# [ ] Admin password changed from factory, firmware current\n# [ ] Remote management from internet: OFF\n# Document date + findings in your addressing plan",
+          code: "# قائمة تدقيق موجه:\n# [ ] Port forwarding table: every entry owned + still needed?\n# [ ] UPnP: disabled unless a named need requires it\n# [ ] Admin password changed from factory, firmware current\n# [ ] Remote management from internet: OFF\n# Document date + findings in your addressing plan",
           explanation: {
             ar: "جرد أبواب موثق بتاريخ: عادة أمنية منزلية كل بضعة أشهر.",
             en: "A dated door inventory: a home security habit every few months.",
@@ -807,7 +807,7 @@ export const networkingUnit2Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Sanad Academy — Networking demo: private vs public identity\nip -brief addr | grep -v lo\ncurl -s https://api.ipify.org; echo ' <- public address (your router)'\n# Inside private, outside one shared public: that is PAT",
+    code: "# أكاديمية سند — عرض شبكات: هوية خاصة مقابل عامة\nip -brief addr | grep -v lo\ncurl -s https://api.ipify.org; echo ' <- public address (your router)'\n# Inside private, outside one shared public: that is PAT",
     quiz: [
       {
         questionAr:
@@ -967,7 +967,7 @@ export const networkingUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Lab server (run on the lab device, Ctrl+C to stop)\npython3 -m http.server 8080 --bind 0.0.0.0\n# Verify in order:\n# curl http://127.0.0.1:8080        # service layer\n# curl http://192.168.1.50:8080     # LAN layer (your reserved IP)\n# curl http://lab.local:8080        # DNS + all layers",
+            "# خادم مختبر (شغّل على جهاز مختبر، Ctrl+C لإيقاف)\npython3 -m http.server 8080 --bind 0.0.0.0\n# تحقق بترتيب:\n# curl http://127.0.0.1:8080        # service layer\n# curl http://192.168.1.50:8080     # LAN layer (your reserved IP)\n# curl http://lab.local:8080        # DNS + all layers",
           explanation: {
             ar: "خادم سطر واحد وثلاثة تحققات بترتيب الطبقات.",
             en: "One-line server and three verifications in layer order.",
@@ -1077,7 +1077,7 @@ export const networkingUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Fault-diagnosis evidence chain\nping -c 2 192.168.1.50          # numeric reachability\ncurl -sI http://192.168.1.50:8080 | head -1   # service?\ngetent hosts lab.local          # name resolution?\ncurl -sI http://lab.local:8080 | head -1      # full chain?\nss -tlnp | grep 8080            # listening? on which address?",
+            "# سلسلة دليل تشخيص عطل\nping -c 2 192.168.1.50          # وصول رقمي\ncurl -sI http://192.168.1.50:8080 | head -1   # service?\ngetent hosts lab.local          # حل اسم؟\ncurl -sI http://lab.local:8080 | head -1      # full chain?\nss -tlnp | grep 8080            # listening? on which address?",
           explanation: {
             ar: "سلسلة أدلة تفصل DNS عن الخدمة عن الشبكة في خمسة أوامر.",
             en: "An evidence chain separating DNS, service, and network in five commands.",
@@ -1115,7 +1115,7 @@ export const networkingUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# External-access decision record (in your report):\n# Lab server 192.168.1.50:8080 - NO port forwarding.\n# Reason: unauthenticated learning service; internet exposure\n# would invite scanning/exploitation within minutes.\n# External access path: VPN into home LAN when needed.\n# UPnP: disabled. Review date: documented.",
+            "# سجل قرار وصول خارجي (في تقريرك):\n# خادم مختبر 192.168.1.50:8080 - بلا تحويل منفذ.\n# سبب: خدمة تعلم بلا مصادقة؛ تعرض إنترنت\n# كان سيدعو مسحًا/استغلالًا خلال دقائق.\n# مسار وصول خارجي: VPN لـLAN منزلي عند حاجة.\n# UPnP: disabled. Review date: documented.",
           explanation: {
             ar: "قرار عدم فتح موثق بمبرر وبديل وتاريخ مراجعة.",
             en: "A documented no-forward decision with reason, alternative, and review date.",
@@ -1197,7 +1197,7 @@ export const networkingUnit2Part2Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "# Lab evidence skeleton (your real outputs replace these):\n# 1 ip addr / reservation documented\n# 2 getent hosts lab.local -> reserved IP\n# 3 curl http://lab.local:8080 -> 200 from second device\n# 4 fault table: DNS / refused / DHCP options / TLS cert\n# 5 decision: no forwarding, VPN only, UPnP off",
+          code: "# هيكل دليل مختبر (مخرجاتك حقيقية تستبدل هذه):\n# 1 ip addr / reservation documented\n# 2 getent hosts lab.local -> reserved IP\n# 3 curl http://lab.local:8080 -> 200 from second device\n# 4 fault table: DNS / refused / DHCP options / TLS cert\n# 5 decision: no forwarding, VPN only, UPnP off",
           explanation: {
             ar: "هيكل تقرير بأدلة طبقات وأعطال وقرار أمني موثق.",
             en: "Report skeleton with layer evidence, faults, and documented security decision.",
@@ -1229,7 +1229,7 @@ export const networkingUnit2Part2Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "ss -tlnp | grep 8080\n# 127.0.0.1:8080 = loopback only: LAN devices cannot reach it\n# Fix: bind 0.0.0.0 for LAN lab, or keep loopback if intended\npython3 -m http.server 8080 --bind 0.0.0.0",
+          code: "ss -tlnp | grep 8080\n# 127.0.0.1:8080 = loopback only: LAN devices cannot reach it\n# إصلاح: اربط 0.0.0.0 لمختبر LAN، أو ابقِ loopback إن مقصود\npython3 -m http.server 8080 --bind 0.0.0.0",
           explanation: {
             ar: "عنوان الاستماع بصمة العطل؛ ربط كل الواجهات إصلاحه للمختبر المحلي.",
             en: "Listen address is the fault's fingerprint; binding all interfaces fixes it for a LAN lab.",
@@ -1289,7 +1289,7 @@ export const networkingUnit2Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Sanad Academy — Networking demo: lab chain evidence\ngetent hosts lab.local || echo 'name not bound yet - bind it in lab'\nss -tln | head -5\ncurl -s -o /dev/null -w '%{http_code}\\n' http://127.0.0.1:8080 || echo 'start lab server first'",
+    code: "# أكاديمية سند — عرض شبكات: دليل سلسلة مختبر\ngetent hosts lab.local || echo 'name not bound yet - bind it in lab'\nss -tln | head -5\ncurl -s -o /dev/null -w '%{http_code}\\n' http://127.0.0.1:8080 || echo 'start lab server first'",
     quiz: [
       {
         questionAr:

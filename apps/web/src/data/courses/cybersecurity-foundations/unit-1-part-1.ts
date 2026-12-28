@@ -67,7 +67,7 @@ export const cybersecurityUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Simple risk scoring: likelihood (1-5) x impact (1-5)\nassets = [\n    ("customer database", 3, 5),\n    ("office printer", 2, 1),\n    ("email accounts", 4, 4),\n    ("public website", 3, 3),\n]\nfor name, likelihood, impact in sorted(assets, key=lambda a: -(a[1]*a[2])):\n    print(f"{name:20s} risk={likelihood*impact:2d}")',
+            '# تقييم خطر بسيط: احتمال (1-5) x أثر (1-5)\nassets = [\n    ("customer database", 3, 5),\n    ("office printer", 2, 1),\n    ("email accounts", 4, 4),\n    ("public website", 3, 3),\n]\nfor name, likelihood, impact in sorted(assets, key=lambda a: -(a[1]*a[2])):\n    print(f"{name:20s} risk={likelihood*impact:2d}")',
           explanation: {
             ar: "درجة خطر بسيطة ترتب أين تنفق أول دولار أمني.",
             en: "A simple risk score orders where the first security dollar goes.",
@@ -168,7 +168,7 @@ office printer       risk= 2`,
         code: {
           language: "bash",
           snippet:
-            "# Defender's first look at your own machine (read-only)\nwhoami && hostname\n# Which services listen on the network? Fewer = smaller surface\nss -tuln 2>/dev/null | head -20 || netstat -an | head -20",
+            "# نظرة مدافع أولى لآلتك الخاصة (قراءة فقط)\nwhoami && hostname\n# أي خدمات تستمع على شبكة؟ أقل = سطح أصغر\nss -tuln 2>/dev/null | head -20 || netstat -an | head -20",
           explanation: {
             ar: "سطح الهجوم يبدأ من المنافذ المستمعة على جهازك أنت.",
             en: "Attack surface starts with listening ports on your own machine.",
@@ -205,7 +205,7 @@ office printer       risk= 2`,
         code: {
           language: "python",
           snippet:
-            '# Least-privilege audit sketch for your own accounts list\naccounts = [\n    {"name": "daily-user", "admin": False, "mfa": True},\n    {"name": "old-shared", "admin": True, "mfa": False},\n]\nfor a in accounts:\n    flags = []\n    if a["admin"]: flags.append("admin: justify or remove")\n    if not a["mfa"]: flags.append("no MFA: enable now")\n    print(a["name"], "->", "; ".join(flags) or "ok")',
+            '# رسم تدقيق أقل امتياز لقائمة حساباتك الخاصة\naccounts = [\n    {"name": "daily-user", "admin": False, "mfa": True},\n    {"name": "old-shared", "admin": True, "mfa": False},\n]\nfor a in accounts:\n    flags = []\n    if a["admin"]: flags.append("admin: justify or remove")\n    if not a["mfa"]: flags.append("no MFA: enable now")\n    print(a["name"], "->", "; ".join(flags) or "ok")',
           explanation: {
             ar: "تدقيق بسيط يكشف الحسابات الخطرة في قائمتك.",
             en: "A simple audit surfaces dangerous accounts in your list.",
@@ -377,7 +377,7 @@ old-shared -> admin: justify or remove; no MFA: enable now`,
       },
     ],
     playgroundMode: "readonly",
-    code: '# Sanad Academy — Cybersecurity demo: risk ranking\nassets = [("email",4,5),("database",3,5),("website",3,3),("printer",2,1)]\nfor name,l,i in sorted(assets, key=lambda a:-(a[1]*a[2])):\n    print(f"{name:10s} risk={l*i}")',
+    code: '# أكاديمية سند — عرض أمن سيبراني: ترتيب خطر\nassets = [("email",4,5),("database",3,5),("website",3,3),("printer",2,1)]\nfor name,l,i in sorted(assets, key=lambda a:-(a[1]*a[2])):\n    print(f"{name:10s} risk={l*i}")',
     quiz: [
       {
         questionAr:
@@ -524,7 +524,7 @@ old-shared -> admin: justify or remove; no MFA: enable now`,
         code: {
           language: "bash",
           snippet:
-            "# Your own surface, read-only\nss -tuln 2>/dev/null | head -15\nip -brief address 2>/dev/null || ifconfig | head -20\n# Accounts on this Linux machine with login shells:\ngrep -E '/(bash|sh)$' /etc/passwd",
+            "# سطحك الخاص، قراءة فقط\nss -tuln 2>/dev/null | head -15\nip -brief address 2>/dev/null || ifconfig | head -20\n# حسابات على آلة Linux هذه بصدفات دخول:\ngrep -E '/(bash|sh)$' /etc/passwd",
           explanation: {
             ar: "منافذ مستمعة وحسابات دخول: بداية خريطة السطح.",
             en: "Listening ports and login accounts: the surface map's start.",
@@ -659,7 +659,7 @@ ransomware impact      -> break with: isolated tested backup`,
         code: {
           language: "bash",
           snippet:
-            '# How exposed is your own login? Recent failed logins (your machine)\n# Linux:\nlastb 2>/dev/null | head -5 || echo "check your OS security log"\n# Successful logins:\nlast -5 2>/dev/null | head -5',
+            '# كم دخولك الخاص مكشوف؟ دخولات فاشلة حديثة (آلتك)\n# Linux:\nlastb 2>/dev/null | head -5 || echo "check your OS security log"\n# دخولات ناجحة:\nlast -5 2>/dev/null | head -5',
           explanation: {
             ar: "سجلات الدخول على جهازك تخبرك إن كنت تُطرق.",
             en: "Login logs on your machine tell you if you are being knocked on.",
@@ -829,7 +829,7 @@ ransomware impact      -> break with: isolated tested backup`,
       },
     ],
     playgroundMode: "readonly",
-    code: '# Sanad Academy — Cybersecurity demo: chain breakers\nchain = ["recon","entry","escalation","lateral","impact"]\nbreakers = ["limit info","MFA","least privilege","segmentation","isolated backup"]\nfor s,b in zip(chain,breakers): print(s,"->",b)',
+    code: '# أكاديمية سند — عرض أمن سيبراني: كاسرات سلسلة\nchain = ["recon","entry","escalation","lateral","impact"]\nbreakers = ["limit info","MFA","least privilege","segmentation","isolated backup"]\nfor s,b in zip(chain,breakers): print(s,"->",b)',
     quiz: [
       {
         questionAr: "شركة صغيرة تخشى أساسًا أي فاعل؟",
@@ -981,7 +981,7 @@ ransomware impact      -> break with: isolated tested backup`,
         code: {
           language: "bash",
           snippet:
-            "# Read-only health checks on your own Linux machine\n# Pending updates?\napt list --upgradable 2>/dev/null | head -10\n# Recently modified files in your home (spot surprises)\nfind ~ -maxdepth 2 -type f -mtime -1 2>/dev/null | head -10",
+            "# فحوص صحة قراءة فقط على آلة Linux الخاصة بك\n# تحديثات معلقة؟\napt list --upgradable 2>/dev/null | head -10\n# ملفات معدلة حديثًا في منزلك (اكتشف مفاجآت)\nfind ~ -maxdepth 2 -type f -mtime -1 2>/dev/null | head -10",
           explanation: {
             ar: "تحديثات معلقة وملفات تغيرت حديثًا: فحص صحي سريع.",
             en: "Pending updates and recently changed files: a quick health check.",
@@ -1078,7 +1078,7 @@ ransomware impact      -> break with: isolated tested backup`,
         code: {
           language: "python",
           snippet:
-            '# Backup freshness check sketch (your own backup folder)\nimport os, time\npath = os.path.expanduser("~/backup")\nif os.path.isdir(path):\n    newest = max(os.path.getmtime(os.path.join(path,f)) for f in os.listdir(path))\n    age_days = (time.time()-newest)/86400\n    print(f"newest backup age: {age_days:.1f} days")\nelse:\n    print("no backup folder: create one today")',
+            '# رسم فحص طزاجة نسخ احتياطي (مجلد نسخك الخاص)\nimport os, time\npath = os.path.expanduser("~/backup")\nif os.path.isdir(path):\n    newest = max(os.path.getmtime(os.path.join(path,f)) for f in os.listdir(path))\n    age_days = (time.time()-newest)/86400\n    print(f"newest backup age: {age_days:.1f} days")\nelse:\n    print("no backup folder: create one today")',
           explanation: {
             ar: "عمر أحدث نسخة رقم يجب أن تعرفه دائمًا.",
             en: "Age of the newest backup is a number you should always know.",
@@ -1285,7 +1285,7 @@ ransomware impact      -> break with: isolated tested backup`,
       },
     ],
     playgroundMode: "readonly",
-    code: '# Sanad Academy — Cybersecurity demo: first response\nsteps = ["isolate","document","report","change creds (clean device)","restore"]\nfor i,s in enumerate(steps,1): print(i, s)',
+    code: '# أكاديمية سند — عرض أمن سيبراني: استجابة أولى\nsteps = ["isolate","document","report","change creds (clean device)","restore"]\nfor i,s in enumerate(steps,1): print(i, s)',
     quiz: [
       {
         questionAr:

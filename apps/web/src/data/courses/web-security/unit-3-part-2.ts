@@ -68,7 +68,7 @@ export const webSecurityUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "# Security control tests sketch (lab data, two accounts)\ndef test_other_users_object_denied(client_a, order_of_b):\n    assert client_a.get(f'/orders/{order_of_b.id}').status_code in (403, 404)\ndef test_csrf_token_required(client_a):\n    assert client_a.post('/settings/email', data={'email':'x@y.io'}).status_code == 403\ndef test_hostile_shaped_search_is_data(client_a):\n    r = client_a.get('/search', params={'q': \"' OR '1'='1\"})\n    assert r.status_code == 200 and 'all users' not in r.text",
+            "# رسم اختبارات ضابط أمان (بيانات مختبر، حسابان)\ndef test_other_users_object_denied(client_a, order_of_b):\n    assert client_a.get(f'/orders/{order_of_b.id}').status_code in (403, 404)\ndef test_csrf_token_required(client_a):\n    assert client_a.post('/settings/email', data={'email':'x@y.io'}).status_code == 403\ndef test_hostile_shaped_search_is_data(client_a):\n    r = client_a.get('/search', params={'q': \"' OR '1'='1\"})\n    assert r.status_code == 200 and 'all users' not in r.text",
           explanation: {
             ar: "اختبارات ضوابط بأسماء مخاطر تحرس إصدارات قادمة.",
             en: "Risk-named control tests guarding future releases.",
@@ -372,7 +372,7 @@ export const webSecurityUnit3Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Testing pyramid\nlayers=['control tests','SAST','SCA','DAST','fuzzing','authorized pentest']\nprint(' + '.join(layers))",
+    code: "# هرم اختبار\nlayers=['control tests','SAST','SCA','DAST','fuzzing','authorized pentest']\nprint(' + '.join(layers))",
     quiz: [
       {
         questionAr:
@@ -529,7 +529,7 @@ export const webSecurityUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Lab isolation checklist (run training apps locally only)\ncat <<'EOF'\n- Juice Shop / WebGoat in container or VM, localhost binding only\n- Isolated/host-only network; never port-forward to internet\n- Fictional data and lab accounts; snapshot before sessions\n- Stop lab after session; update images and note versions\nEOF",
+            "# قائمة عزل مختبر (شغّل تطبيقات تدريب محليًا فقط)\ncat <<'EOF'\n- Juice Shop / WebGoat in container or VM, localhost binding only\n- Isolated/host-only network; never port-forward to internet\n- Fictional data and lab accounts; snapshot before sessions\n- Stop lab after session; update images and note versions\nEOF",
           explanation: {
             ar: "عزل مختبر يحمي شبكتك وغيرك أثناء تعلم عملي.",
             en: "Lab isolation protecting your network and others during hands-on learning.",
@@ -836,7 +836,7 @@ export const webSecurityUnit3Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Lab ethics\nrules=['isolated local','fictional data','defensive notebook','responsible disclosure']\nprint(' + '.join(rules))",
+    code: "# أخلاق مختبر\nrules=['isolated local','fictional data','defensive notebook','responsible disclosure']\nprint(' + '.join(rules))",
     quiz: [
       {
         questionAr:
@@ -1317,7 +1317,7 @@ export const webSecurityUnit3Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Capstone rubric\nrubric={'model':15,'identity_authz':20,'injection_browser':20,'server_data':15,'api_logic_deps':15,'testing_report':15}\nprint(sum(rubric.values()), rubric)",
+    code: "# سلّم مشروع ختامي\nrubric={'model':15,'identity_authz':20,'injection_browser':20,'server_data':15,'api_logic_deps':15,'testing_report':15}\nprint(sum(rubric.values()), rubric)",
     quiz: [
       {
         questionAr:

@@ -577,7 +577,7 @@ public class JdbcSecurityChecklistDemo {
         System.out.println("Transaction policy: autoCommit=false -> commit() on success, rollback() on error.");
     }
 
-    // Reference method showing real JDBC usage with PreparedStatement and try-with-resources.
+    // دالة مرجع تعرض استخدام JDBC حقيقي بـPreparedStatement وtry-with-resources.
     static String lookupName(Connection conn, String email) throws SQLException {
         String sql = "SELECT full_name FROM students WHERE email = ?";
         try (PreparedStatement stmt = conn.prepareStatement(sql)) {
@@ -1305,7 +1305,7 @@ public class JunitConceptsRunnableDemo {
         // التحقق (Assert)
         assertEqual(42, result, "adds two positive integers accurately");
 
-        // assertThrows concept
+        // مفهوم assertThrows
         try {
             add(Integer.MAX_VALUE, 1);
             throw new AssertionError("Expected ArithmeticException on overflow");
@@ -1832,15 +1832,15 @@ class TaskServiceTest {
         },
         solution: {
           language: "java",
-          code: `// In TaskRepository:
+          code: `// في TaskRepository:
 // boolean deleteById(long id);
 
-// In InMemoryTaskRepository:
+// في InMemoryTaskRepository:
 boolean deleteById(long id) {
     return store.remove(id) != null;
 }
 
-// In TaskService:
+// في TaskService:
 TaskResult<Long> deleteTask(long taskId) {
     if (taskId <= 0) {
         return new TaskResult.ValidationError<>(List.of("Task ID must be positive."));

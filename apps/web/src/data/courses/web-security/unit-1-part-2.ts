@@ -69,7 +69,7 @@ export const webSecurityUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# SAFE: parameterized query - data never becomes SQL logic\ncursor.execute(\n    "SELECT id, email FROM users WHERE email = %s AND status = %s",\n    (email_from_user, "active"),\n)\n# DANGEROUS pattern to reject in review (never write this):\n# query = "SELECT ... WHERE email = \'" + email + "\'"',
+            '# آمن: استعلام مُعامَل - بيانات أبدًا تصبح منطق SQL\ncursor.execute(\n    "SELECT id, email FROM users WHERE email = %s AND status = %s",\n    (email_from_user, "active"),\n)\n# نمط خطير لرفضه في مراجعة (أبدًا تكتب هذا):\n# query = "SELECT ... WHERE email = \'" + email + "\'"',
           explanation: {
             ar: "placeholders تفصل بنية الاستعلام عن قيم البيانات فصلًا بنيويًا.",
             en: "Placeholders structurally separate query structure from data values.",
@@ -167,7 +167,7 @@ export const webSecurityUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Allowlist for what cannot be parameterized\nSORT_COLUMNS = {"name": "full_name", "date": "created_at", "price": "price_cents"}\nDIRECTIONS = {"asc": "ASC", "desc": "DESC"}\ncolumn = SORT_COLUMNS.get(user_sort_key, "created_at")\ndirection = DIRECTIONS.get(user_direction, "DESC")\nquery = f"SELECT id, full_name FROM users ORDER BY {column} {direction} LIMIT %s"\ncursor.execute(query, (50,))  # values still parameterized',
+            '# قائمة سماح لما لا يمكن تعميله\nSORT_COLUMNS = {"name": "full_name", "date": "created_at", "price": "price_cents"}\nDIRECTIONS = {"asc": "ASC", "desc": "DESC"}\ncolumn = SORT_COLUMNS.get(user_sort_key, "created_at")\ndirection = DIRECTIONS.get(user_direction, "DESC")\nquery = f"SELECT id, full_name FROM users ORDER BY {column} {direction} LIMIT %s"\ncursor.execute(query, (50,))  # values still parameterized',
           explanation: {
             ar: "المستخدم يختار مفتاحًا، والكود وحده يكتب بنية SQL.",
             en: "The user picks a key; only code writes SQL structure.",
@@ -317,7 +317,7 @@ export const webSecurityUnit1Part2Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "# CI grep gate: flag string-built SQL for human review\ngrep -rnE 'execute\\(.*(\\+|f\"|\\.format)' src/ && echo 'REVIEW: possible concatenation' || echo 'clean'\n# Lab test: hostile-shaped email must match zero rows, not error or all rows",
+          code: "# بوابة grep CI: علّم SQL مبني سلسلة لمراجعة بشرية\ngrep -rnE 'execute\\(.*(\\+|f\"|\\.format)' src/ && echo 'REVIEW: possible concatenation' || echo 'clean'\n# Lab test: hostile-shaped email must match zero rows, not error or all rows",
           explanation: {
             ar: "بوابة آلية رخيصة تصيد النمط قبل الإنتاج.",
             en: "A cheap automated gate catches the pattern before production.",
@@ -377,7 +377,7 @@ export const webSecurityUnit1Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Parameterized in spirit: values bound, never concatenated\nquery='SELECT id FROM users WHERE email=%s'\nparams=('sara@example.com',)\nprint(query, params)",
+    code: "# مُعامَل بروح: قيم مربوطة، أبدًا ملصقة\nquery='SELECT id FROM users WHERE email=%s'\nparams=('sara@example.com',)\nprint(query, params)",
     quiz: [
       {
         questionAr: "استعلام دخول يدمج البريد المدخل في نص SQL. العيب الجوهري؟",
@@ -533,7 +533,7 @@ export const webSecurityUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "javascript",
           snippet:
-            "// Safe DOM patterns\nconst term = new URLSearchParams(location.search).get('q') ?? '';\nresultTitle.textContent = `Results for: ${term}`; // text, never HTML\n// postMessage: verify origin before trusting data\nwindow.addEventListener('message', (e) => {\n  if (e.origin !== 'https://trusted.example.com') return;\n  statusEl.textContent = String(e.data?.status ?? '');\n});",
+            "// أنماط DOM آمنة\nconst term = new URLSearchParams(location.search).get('q') ?? '';\nresultTitle.textContent = `Results for: ${term}`; // نص، أبدًا HTML\n// postMessage: تحقق أصل قبل ثقة بيانات\nwindow.addEventListener('message', (e) => {\n  if (e.origin !== 'https://trusted.example.com') return;\n  statusEl.textContent = String(e.data?.status ?? '');\n});",
           explanation: {
             ar: "مصدر غير موثوق ينتهي نصًا آمنًا لا كودًا.",
             en: "Untrusted source ends as safe text, not code.",
@@ -630,7 +630,7 @@ export const webSecurityUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "javascript",
           snippet:
-            "// Rich text: vetted sanitizer + strict allowlist (concept sketch)\nimport DOMPurify from 'dompurify';\nconst clean = DOMPurify.sanitize(userHtml, {\n  ALLOWED_TAGS: ['p','b','i','em','strong','a','ul','li','code'],\n  ALLOWED_ATTR: ['href'], // no event handlers, ever\n});\narticleEl.innerHTML = clean; // only sanitized output reaches the sink",
+            "// نص غني: منقٍ مدقق + قائمة سماح صارمة (رسم مفاهيمي)\nimport DOMPurify from 'dompurify';\nconst clean = DOMPurify.sanitize(userHtml, {\n  ALLOWED_TAGS: ['p','b','i','em','strong','a','ul','li','code'],\n  ALLOWED_ATTR: ['href'], // لا معالجات حدث، أبدًا\n});\narticleEl.innerHTML = clean; // only sanitized output reaches the sink",
           explanation: {
             ar: "المصرف الخطر لا يقبل إلا ناتج تعقيم صارم مختبر.",
             en: "The dangerous sink accepts only strict tested sanitizer output.",
@@ -667,7 +667,7 @@ export const webSecurityUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "http",
           snippet:
-            "# Strict CSP sketch (tune to your app, test in Report-Only first)\nContent-Security-Policy: default-src 'self'; script-src 'self' 'nonce-RANDOM_PER_RESPONSE'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; report-uri /csp-report",
+            "# رسم CSP صارم (اضبط لتطبيقك، اختبر في Report-Only أولًا)\nContent-Security-Policy: default-src 'self'; script-src 'self' 'nonce-RANDOM_PER_RESPONSE'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; report-uri /csp-report",
           explanation: {
             ar: "سياسة صارمة تمنع السكربت المزروع وتبلغ عن المحاولة.",
             en: "A strict policy blocks planted script and reports the attempt.",
@@ -837,7 +837,7 @@ export const webSecurityUnit1Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "// Safe by construction\nconst el=document.createElement('p');\nel.textContent=userText; // always text, never code\nconsole.log('rendered as text');",
+    code: "// آمن ببناء\nconst el=document.createElement('p');\nel.textContent=userText; // دائمًا نص، أبدًا كود\nconsole.log('rendered as text');",
     quiz: [
       {
         questionAr:
@@ -1090,7 +1090,7 @@ export const webSecurityUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Origin check layer for state-changing requests\nALLOWED_ORIGINS = {"https://app.example.com"}\ndef check_origin(request):\n    if request.method in ("POST", "PUT", "PATCH", "DELETE"):\n        origin = request.headers.get("Origin")\n        if origin not in ALLOWED_ORIGINS:\n            raise PermissionError("cross-origin state change rejected")\n    # GET handlers must never change state',
+            '# طبقة فحص أصل لطلبات مغيرة حالة\nALLOWED_ORIGINS = {"https://app.example.com"}\ndef check_origin(request):\n    if request.method in ("POST", "PUT", "PATCH", "DELETE"):\n        origin = request.headers.get("Origin")\n        if origin not in ALLOWED_ORIGINS:\n            raise PermissionError("cross-origin state change rejected")\n    # GET handlers must never change state',
           explanation: {
             ar: "طبقة فحص أصل فوق الرمز وSameSite لا بديلًا عنهما.",
             en: "An Origin-check layer over token and SameSite, not a replacement.",
@@ -1127,7 +1127,7 @@ export const webSecurityUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "http",
           snippet:
-            "# Anti-clickjacking headers for app pages\nContent-Security-Policy: frame-ancestors 'none'\nX-Frame-Options: DENY\n# Partner embed page instead:\n# Content-Security-Policy: frame-ancestors https://partner.example.com",
+            "# ترويسات مضادة نقر مختطف لصفحات تطبيق\nContent-Security-Policy: frame-ancestors 'none'\nX-Frame-Options: DENY\n# صفحة تضمين شريك بدلًا:\n# Content-Security-Policy: frame-ancestors https://partner.example.com",
           explanation: {
             ar: "ترويستا تأطير صريحتان تغلقان خطف النقر افتراضيًا.",
             en: "Two explicit framing headers close clickjacking by default.",
@@ -1240,7 +1240,7 @@ export const webSecurityUnit1Part2Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "# In your lab: state-changing request without token must be rejected\ncurl -s -o /dev/null -w '%{http_code}\\n' -X POST https://lab.example/settings/email \\\n  -H 'Origin: https://foreign.example' --cookie 'session=LABSESSION'\n# Expect 403; then repeat with valid token+origin in browser session: expect success path",
+          code: "# في مختبرك: طلب مغير حالة بلا رمز يجب يُرفض\ncurl -s -o /dev/null -w '%{http_code}\\n' -X POST https://lab.example/settings/email \\\n  -H 'Origin: https://foreign.example' --cookie 'session=LABSESSION'\n# Expect 403; then repeat with valid token+origin in browser session: expect success path",
           explanation: {
             ar: "اختبار رفض صريح يثبت الحماية لا يفترضها.",
             en: "An explicit rejection test proves protection instead of assuming it.",
@@ -1300,7 +1300,7 @@ export const webSecurityUnit1Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# CSRF defense layers\nlayers=['token','SameSite','Origin check','safe GET','re-auth sensitive']\nprint(' + '.join(layers))",
+    code: "# طبقات دفاع CSRF\nlayers=['token','SameSite','Origin check','safe GET','re-auth sensitive']\nprint(' + '.join(layers))",
     quiz: [
       {
         questionAr:

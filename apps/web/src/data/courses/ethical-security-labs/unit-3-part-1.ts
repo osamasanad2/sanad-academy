@@ -67,7 +67,7 @@ export const ethicalUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Hardening work plan skeleton (lab target)\ncat > hardening-plan.txt <<'EOF'\ngroup: authentication | items: key-only admin, attempt limit, MFA test acct\ngroup: network        | items: close unused ports, restrict db interface\ngroup: logging        | items: auth+authz logs, copy to monitor, no secrets\nafter each group: function test + inventory rescan + record diff\nEOF\ncat hardening-plan.txt",
+            "# هيكل خطة عمل تقوية (هدف مختبر)\ncat > hardening-plan.txt <<'EOF'\ngroup: authentication | items: key-only admin, attempt limit, MFA test acct\ngroup: network        | items: close unused ports, restrict db interface\ngroup: logging        | items: auth+authz logs, copy to monitor, no secrets\nafter each group: function test + inventory rescan + record diff\nEOF\ncat hardening-plan.txt",
           explanation: {
             ar: "خطة مجموعات صغيرة باختبار وظيفة بعد كل مجموعة.",
             en: "A small-group plan with function testing after each group.",
@@ -176,7 +176,7 @@ export const ethicalUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Privilege review questions for your lab target\ncat <<'EOF'\nservices run as: (root? dedicated account?)\nsecret files readable by: (owner only?)\nupload folder executable: (must be no)\nstale human accounts: (owner? last login?)\ndb account can drop tables: (must be no)\nEOF",
+            "# أسئلة مراجعة امتياز لهدف مختبرك\ncat <<'EOF'\nservices run as: (root? dedicated account?)\nsecret files readable by: (owner only?)\nupload folder executable: (must be no)\nstale human accounts: (owner? last login?)\ndb account can drop tables: (must be no)\nEOF",
           explanation: {
             ar: "أسئلة امتياز تكشف طرق تصعيد جاهزة قبل أن يستخدمها أحد.",
             en: "Privilege questions revealing ready escalation paths before anyone uses them.",
@@ -213,7 +213,7 @@ export const ethicalUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Before-after hardening scoreboard\nbefore = {"open_ports": 7, "scanner_findings": 18, "benchmark_items": 12}\nafter = {"open_ports": 3, "scanner_findings": 5, "benchmark_items": 34}\nfor k in before:\n    print(f"{k:18s} {before[k]} -> {after[k]}")\nprint("evidence: same inventory + scanner settings both times")',
+            '# لوحة تقوية قبل-بعد\nbefore = {"open_ports": 7, "scanner_findings": 18, "benchmark_items": 12}\nafter = {"open_ports": 3, "scanner_findings": 5, "benchmark_items": 34}\nfor k in before:\n    print(f"{k:18s} {before[k]} -> {after[k]}")\nprint("evidence: same inventory + scanner settings both times")',
           explanation: {
             ar: "لوحة أرقام قبل وبعد بقياس متماثل تثبت التحسن.",
             en: "A before-after scoreboard with identical measurement proves improvement.",
@@ -380,7 +380,7 @@ export const ethicalUnit3Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Hardening scoreboard\nmetrics = [("open ports", 7, 3), ("findings", 18, 5), ("benchmark items", 12, 34)]\nfor name, before, after in metrics:\n    print(f"{name:18s} {before} -> {after}")',
+    code: '# لوحة تقوية\nmetrics = [("open ports", 7, 3), ("findings", 18, 5), ("benchmark items", 12, 34)]\nfor name, before, after in metrics:\n    print(f"{name:18s} {before} -> {after}")',
     quiz: [
       {
         questionAr:
@@ -537,7 +537,7 @@ export const ethicalUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Ethical simulation gate: all must pass before any design\ncat > simulation-gate.txt <<'EOF'\n[ ] written management permission and educational goal\n[ ] NO real password or secret collection, teaching page only\n[ ] no personal-pain themes, no job threats, no name publishing\n[ ] anonymous aggregate measurement, trends not shame lists\n[ ] easy one-click reporting channel ready\nEOF\ncat simulation-gate.txt",
+            "# بوابة محاكاة أخلاقية: كل يجب ينجح قبل أي تصميم\ncat > simulation-gate.txt <<'EOF'\n[ ] written management permission and educational goal\n[ ] NO real password or secret collection, teaching page only\n[ ] no personal-pain themes, no job threats, no name publishing\n[ ] anonymous aggregate measurement, trends not shame lists\n[ ] easy one-click reporting channel ready\nEOF\ncat simulation-gate.txt",
           explanation: {
             ar: "بوابة شروط تسبق التصميم وتمنع انزلاق التوعية إلى إساءة.",
             en: "A conditions gate preceding design, preventing awareness sliding into abuse.",
@@ -646,7 +646,7 @@ export const ethicalUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Program indicators: reporting matters most (synthetic)\nmonths = [("Jan", 18, 22), ("Feb", 14, 35), ("Mar", 11, 48)]\nfor month, click_pct, report_pct in months:\n    print(f"{month}: click {click_pct}%  report {report_pct}%")\nprint("trend goal: reporting up fast, clicks down gradually, no blame")',
+            '# مؤشرات برنامج: تقارير تهم أكثر (اصطناعي)\nmonths = [("Jan", 18, 22), ("Feb", 14, 35), ("Mar", 11, 48)]\nfor month, click_pct, report_pct in months:\n    print(f"{month}: click {click_pct}%  report {report_pct}%")\nprint("trend goal: reporting up fast, clicks down gradually, no blame")',
           explanation: {
             ar: "اتجاه إبلاغ صاعد مؤشر دفاع حي أقوى من نقر منخفض صامت.",
             en: "A rising reporting trend signals living defense stronger than low silent clicks.",
@@ -683,7 +683,7 @@ export const ethicalUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Awareness alternatives menu (no simulation needed)\ncat <<'EOF'\n1. Analyze real phishing samples, data removed, in training\n2. Decision scenarios: verify transfer requests via second channel\n3. Manager training: never punish a false report\n4. Reward best reporting publicly, measure reporting speed\nEOF",
+            "# قائمة بدائل وعي (بلا محاكاة لازمة)\ncat <<'EOF'\n1. Analyze real phishing samples, data removed, in training\n2. Decision scenarios: verify transfer requests via second channel\n3. Manager training: never punish a false report\n4. Reward best reporting publicly, measure reporting speed\nEOF",
           explanation: {
             ar: "بدائل فعالة حين لا تتوفر شروط محاكاة أخلاقية.",
             en: "Effective alternatives when ethical simulation conditions are unavailable.",
@@ -850,7 +850,7 @@ export const ethicalUnit3Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Awareness program health: reporting trend\ndata = [("month1", 20, 25), ("month2", 15, 40), ("month3", 12, 55)]\nfor m, click, report in data:\n    print(m, f"click {click}%", f"report {report}%")\nprint("healthy: reporting rising faster than clicks falling")',
+    code: '# صحة برنامج وعي: اتجاه تقارير\ndata = [("month1", 20, 25), ("month2", 15, 40), ("month3", 12, 55)]\nfor m, click, report in data:\n    print(m, f"click {click}%", f"report {report}%")\nprint("healthy: reporting rising faster than clicks falling")',
     quiz: [
       {
         questionAr:
@@ -1009,7 +1009,7 @@ export const ethicalUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Cloud lab guardrail checklist (your own account only)\ncat > cloud-guardrails.txt <<'EOF'\n[ ] separate lab account/project, no real data, no prod keys\n[ ] root MFA on, root unused daily, temporary identities\n[ ] public storage blocked by policy, regions/services restricted\n[ ] owner + expiry tags required on every resource\n[ ] audit logs on, alerts for dangerous actions\nEOF\ncat cloud-guardrails.txt",
+            "# قائمة حواجز مختبر سحابة (حسابك الخاص فقط)\ncat > cloud-guardrails.txt <<'EOF'\n[ ] separate lab account/project, no real data, no prod keys\n[ ] root MFA on, root unused daily, temporary identities\n[ ] public storage blocked by policy, regions/services restricted\n[ ] owner + expiry tags required on every resource\n[ ] audit logs on, alerts for dangerous actions\nEOF\ncat cloud-guardrails.txt",
           explanation: {
             ar: "حواجز تمنع الكارثة قبل اعتمادها على ذاكرة الإنسان.",
             en: "Guardrails preventing disaster before relying on human memory.",
@@ -1118,7 +1118,7 @@ export const ethicalUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Cloud session closing checklist\ncat <<'EOF'\n[ ] temporary resources deleted or expiry-tagged\n[ ] nothing running without owner tag\n[ ] audit log reviewed for dangerous actions\n[ ] budget alerts silent, spend within lab limit\n[ ] keys created this session revoked or rotated\nEOF",
+            "# قائمة إغلاق جلسة سحابة\ncat <<'EOF'\n[ ] temporary resources deleted or expiry-tagged\n[ ] nothing running without owner tag\n[ ] audit log reviewed for dangerous actions\n[ ] budget alerts silent, spend within lab limit\n[ ] keys created this session revoked or rotated\nEOF",
           explanation: {
             ar: "إغلاق جلسة سحابية صريح لأن الموارد لا تنطفئ وحدها.",
             en: "Explicit cloud session closing because resources do not power off alone.",
@@ -1155,7 +1155,7 @@ export const ethicalUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Audit-log review questions for a cloud lab session\nchecks = ["all my actions visible?", "any unknown identity?",\n          "dangerous actions alerted?", "guardrail changes recorded?",\n          "resources created match session plan?"]\nfor c in checks:\n    print("[ ]", c)\nprint("unknown action = stop, secure account, investigate")',
+            '# أسئلة مراجعة سجل تدقيق لجلسة مختبر سحابة\nchecks = ["all my actions visible?", "any unknown identity?",\n          "dangerous actions alerted?", "guardrail changes recorded?",\n          "resources created match session plan?"]\nfor c in checks:\n    print("[ ]", c)\nprint("unknown action = stop, secure account, investigate")',
           explanation: {
             ar: "مراجعة سجل تدقيق تكشف فعلًا غريبًا مبكرًا.",
             en: "Audit-log review reveals a strange action early.",
@@ -1322,7 +1322,7 @@ export const ethicalUnit3Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Cloud lab safety gate\ngate = {"separate_account": True, "public_storage_blocked": True,\n        "budget_alerts": True, "audit_logs": True, "expiry_tags": True}\nprint("READY" if all(gate.values()) else "STOP: fix guardrails first")\nfor k, v in gate.items():\n    print(k, "ok" if v else "MISSING")',
+    code: '# بوابة سلامة مختبر سحابة\ngate = {"separate_account": True, "public_storage_blocked": True,\n        "budget_alerts": True, "audit_logs": True, "expiry_tags": True}\nprint("READY" if all(gate.values()) else "STOP: fix guardrails first")\nfor k, v in gate.items():\n    print(k, "ok" if v else "MISSING")',
     quiz: [
       {
         questionAr: "مفتاح وصول سحابي داخل مستودع كود عام بالخطأ. أول إجراء؟",

@@ -318,7 +318,7 @@ export function PasswordField({ hint }: { hint: string }) {
           code: `import { useId, useState } from "react";
 
 export function QuickNote({ isHidden }: { isHidden: boolean }) {
-  // Always called in the exact same order on every render
+  // منادى دائمًا بنفس ترتيب دقيق كل تصيير
   const [text, setText] = useState("");
   const inputId = useId();
 
@@ -381,7 +381,7 @@ export function QuickNote({ isHidden }: { isHidden: boolean }) {
     code: `import { useId, useState } from "react";
 
 export function AccessibleEmailField() {
-  // Top-level Hooks keep a fixed order inside Fiber.memoizedState
+  // Hooks مستوى أعلى تبقي ترتيبًا ثابتًا داخل Fiber.memoizedState
   const [email, setEmail] = useState("");
   const id = useId();
   const inputId = \`\${id}-email\`;
@@ -853,7 +853,7 @@ export function SearchResults({ query }: { query: string }) {
 type User = { id: string; firstName: string; lastName: string };
 
 function BioEditor({ user }: { user: User }) {
-  // Derived directly during render — zero Effect needed
+  // مشتق مباشرة أثناء تصيير — صفر Effect لازم
   const fullName = \`\${user.firstName} \${user.lastName}\`;
   const [draft, setDraft] = useState("");
 
@@ -866,7 +866,7 @@ function BioEditor({ user }: { user: User }) {
 }
 
 export function ProfilePage({ user }: { user: User }) {
-  // Changing key resets BioEditor's local state automatically
+  // تغيير key يعيد تعيين حالة BioEditor محلية تلقائيًا
   return <BioEditor key={user.id} user={user} />;
 }`,
           explanation: {
@@ -924,7 +924,7 @@ export function LiveWindowWidth() {
       setWidth(window.innerWidth);
     }
 
-    // Subscribe to external browser resize system
+    // اشترك في نظام تغيير حجم متصفح خارجي
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);

@@ -68,7 +68,7 @@ export const ethicalUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Rules of engagement as data: check a target before any lab activity\nscope = {"lab-web-01", "lab-db-01", "192.168.56.10", "192.168.56.11"}\nforbidden = {"router.home", "192.168.1.1"}\n\ndef allowed(target):\n    return target in scope and target not in forbidden\n\nfor t in ["lab-web-01", "192.168.56.10", "192.168.1.1", "example.com"]:\n    print(t, "IN SCOPE" if allowed(t) else "STOP: out of scope")',
+            '# قواعد اشتباك كبيانات: افحص هدفًا قبل أي نشاط مختبر\nscope = {"lab-web-01", "lab-db-01", "192.168.56.10", "192.168.56.11"}\nforbidden = {"router.home", "192.168.1.1"}\n\ndef allowed(target):\n    return target in scope and target not in forbidden\n\nfor t in ["lab-web-01", "192.168.56.10", "192.168.1.1", "example.com"]:\n    print(t, "IN SCOPE" if allowed(t) else "STOP: out of scope")',
           explanation: {
             ar: "فحص النطاق آليًا قبل أي نشاط يجعل القاعدة عادة لا نية.",
             en: "Checking scope programmatically before any activity turns the rule into habit, not intention.",
@@ -177,7 +177,7 @@ export const ethicalUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Generate synthetic lab users instead of copying real data\nimport random\nrandom.seed(7)\nfirst = ["Sara", "Omar", "Lina", "Karim", "Nour"]\nfor i in range(3):\n    name = random.choice(first)\n    print(f"labuser{i+1}: {name} <{name.lower()}{i+1}@example.test> role=tester")',
+            '# ولّد مستخدمي مختبر اصطناعيين بدل نسخ بيانات حقيقية\nimport random\nrandom.seed(7)\nfirst = ["Sara", "Omar", "Lina", "Karim", "Nour"]\nfor i in range(3):\n    name = random.choice(first)\n    print(f"labuser{i+1}: {name} <{name.lower()}{i+1}@example.test> role=tester")',
           explanation: {
             ar: "بيانات وهمية بشكل واقعي تكفي لكل تمارين الكورس.",
             en: "Realistic-looking synthetic data suffices for every exercise in this course.",
@@ -214,7 +214,7 @@ export const ethicalUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Emergency stop rehearsal checklist (print and pin near your lab)\ncat <<'EOF'\nSTOP PLAN\n1. Disconnect the lab virtual network (host-only adapter off)\n2. Pause/halt target VMs, keep attacker VM logs\n3. Copy logs + timestamps before cleanup\n4. Note what leaked or broke, then fix isolation\n5. Resume only after the cause is understood\nEOF",
+            "# قائمة تمرين إيقاف طوارئ (اطبع وعلّق قرب مختبرك)\ncat <<'EOF'\nSTOP PLAN\n1. Disconnect the lab virtual network (host-only adapter off)\n2. Pause/halt target VMs, keep attacker VM logs\n3. Copy logs + timestamps before cleanup\n4. Note what leaked or broke, then fix isolation\n5. Resume only after the cause is understood\nEOF",
           explanation: {
             ar: "خطة مكتوبة ومجربة تختصر زمن الاحتواء من دقائق ذعر إلى ثوانٍ تنفيذ.",
             en: "A written, rehearsed plan cuts containment from minutes of panic to seconds of execution.",
@@ -384,7 +384,7 @@ export const ethicalUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Scope gate: run before every lab session\nIN_SCOPE = {"lab-web-01", "lab-db-01"}\ndef check(target):\n    ok = target in IN_SCOPE\n    print(target, "->", "proceed" if ok else "STOP: out of scope")\n    return ok\ncheck("lab-web-01")\ncheck("university.example")',
+    code: '# بوابة نطاق: شغّل قبل كل جلسة مختبر\nIN_SCOPE = {"lab-web-01", "lab-db-01"}\ndef check(target):\n    ok = target in IN_SCOPE\n    print(target, "->", "proceed" if ok else "STOP: out of scope")\n    return ok\ncheck("lab-web-01")\ncheck("university.example")',
     quiz: [
       {
         questionAr:
@@ -546,7 +546,7 @@ export const ethicalUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Document your lab inventory (run on the host)\ncat > lab-inventory.txt <<'EOF'\nname          role       address         network    base-snapshot\nlab-attacker  testing    192.168.56.5    host-only  clean-tools-v1\nlab-web-01    target     192.168.56.10   host-only  clean-web-v1\nlab-db-01     target     192.168.56.11   host-only  clean-db-v1\nlab-monitor   monitoring 192.168.56.20   host-only  clean-monitor-v1\nEOF\ncolumn -t lab-inventory.txt",
+            "# وثّق جرد مختبرك (شغّل على مضيف)\ncat > lab-inventory.txt <<'EOF'\nname          role       address         network    base-snapshot\nlab-attacker  testing    192.168.56.5    host-only  clean-tools-v1\nlab-web-01    target     192.168.56.10   host-only  clean-web-v1\nlab-db-01     target     192.168.56.11   host-only  clean-db-v1\nlab-monitor   monitoring 192.168.56.20   host-only  clean-monitor-v1\nEOF\ncolumn -t lab-inventory.txt",
           explanation: {
             ar: "جدول مخزون واحد يمنع خطأ الهدف ويوثق المعمارية.",
             en: "One inventory table prevents mistargeting and documents the architecture.",
@@ -655,7 +655,7 @@ export const ethicalUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Snapshot discipline checklist (adapt names to your hypervisor)\ncat <<'EOF'\n[ ] clean base snapshot taken after setup, named with date\n[ ] exported copy stored outside the VM folder\n[ ] temporary snapshot before destructive exercise\n[ ] revert or delete temporary snapshot after, result logged\n[ ] recovery time tested: under 10 minutes\nEOF",
+            "# قائمة انضباط لقطة (كيّف أسماء لمشرفك الافتراضي)\ncat <<'EOF'\n[ ] clean base snapshot taken after setup, named with date\n[ ] exported copy stored outside the VM folder\n[ ] temporary snapshot before destructive exercise\n[ ] revert or delete temporary snapshot after, result logged\n[ ] recovery time tested: under 10 minutes\nEOF",
           explanation: {
             ar: "قائمة قصيرة تجعل العودة للحالة النظيفة عادة لا مغامرة.",
             en: "A short checklist makes returning to clean state a habit, not an adventure.",
@@ -692,7 +692,7 @@ export const ethicalUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            '# Isolation verification from INSIDE the target VM\necho "negative tests (all must FAIL):"\nping -c1 -W2 8.8.8.8        || echo "  internet: blocked OK"\nping -c1 -W2 192.168.1.1    || echo "  home router: blocked OK"\ngetent hosts example.com    || echo "  external DNS: blocked OK"\necho "positive test (must SUCCEED):"\nping -c1 -W2 192.168.56.5   && echo "  lab peer: reachable OK"',
+            '# تحقق عزل من داخل VM هدف\necho "negative tests (all must FAIL):"\nping -c1 -W2 8.8.8.8        || echo "  internet: blocked OK"\nping -c1 -W2 192.168.1.1    || echo "  home router: blocked OK"\ngetent hosts example.com    || echo "  external DNS: blocked OK"\necho "positive test (must SUCCEED):"\nping -c1 -W2 192.168.56.5   && echo "  lab peer: reachable OK"',
           explanation: {
             ar: "اختبارات سلبية وإيجابية معًا تثبت العزل والعمل في آن.",
             en: "Negative and positive tests together prove both isolation and function.",
@@ -764,7 +764,7 @@ export const ethicalUnit1Part1Lessons: CourseLesson[] = [
           ],
           en: [
             "At least four roles or a justification for merging.",
-            "No bridged mode and no internet egress for targets.",
+            "No bridged mode and لا خروج إنترنت for targets.",
           ],
         },
         hint: {
@@ -802,7 +802,7 @@ export const ethicalUnit1Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: '# Record the verdict with a timestamp\necho "$(date +%F) isolation test: internet=blocked home=blocked dns=blocked peer=ok verdict=SOUND" >> lab-log.txt\ntail -1 lab-log.txt',
+          code: '# سجّل حكمًا بطابع زمني\necho "$(date +%F) isolation test: internet=blocked home=blocked dns=blocked peer=ok verdict=SOUND" >> lab-log.txt\ntail -1 lab-log.txt',
           explanation: {
             ar: "سجل مؤرخ يجعل العزل حالة موثقة لا انطباعًا.",
             en: "A dated record makes isolation a documented state, not an impression.",
@@ -862,7 +862,7 @@ export const ethicalUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Lab inventory sanity check\nlab = {"lab-attacker": "192.168.56.5", "lab-web-01": "192.168.56.10",\n       "lab-db-01": "192.168.56.11", "lab-monitor": "192.168.56.20"}\nfor name, ip in lab.items():\n    inside = ip.startswith("192.168.56.")\n    print(name, ip, "isolated-range" if inside else "WARNING: outside lab range")',
+    code: '# فحص سلامة جرد مختبر\nlab = {"lab-attacker": "192.168.56.5", "lab-web-01": "192.168.56.10",\n       "lab-db-01": "192.168.56.11", "lab-monitor": "192.168.56.20"}\nfor name, ip in lab.items():\n    inside = ip.startswith("192.168.56.")\n    print(name, ip, "isolated-range" if inside else "WARNING: outside lab range")',
     quiz: [
       {
         questionAr: "هدف ويب ضعيف عمدًا لتمرين اليوم. أي إعداد شبكة صحيح؟",
@@ -1020,7 +1020,7 @@ export const ethicalUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Record target provenance before first run\ncat >> lab-inventory.txt <<'EOF'\ntarget: OWASP Juice Shop (official image, version recorded at pull)\nbind:   127.0.0.1 only, lab network, stopped between sessions\ndata:   synthetic accounts only, rebuild clean each session\nEOF\ntail -3 lab-inventory.txt",
+            "# سجّل مصدر هدف قبل تشغيل أول\ncat >> lab-inventory.txt <<'EOF'\ntarget: OWASP Juice Shop (official image, version recorded at pull)\nbind:   127.0.0.1 only, lab network, stopped between sessions\ndata:   synthetic accounts only, rebuild clean each session\nEOF\ntail -3 lab-inventory.txt",
           explanation: {
             ar: "توثيق المصدر والإصدار والربط قبل التشغيل عادة مهنية.",
             en: "Documenting source, version, and binding before running is a professional habit.",
@@ -1129,7 +1129,7 @@ export const ethicalUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            '# Example lab-safe compose skeleton (review before any use)\ncat > compose.lab.yml <<\'EOF\'\nservices:\n  target:\n    image: example/vulnerable-app:PINNED-VERSION\n    ports:\n      - "127.0.0.1:3000:3000"   # local only, never all interfaces\n    networks: [labnet]\n    restart: "no"               # manual start, stopped between sessions\nnetworks:\n  labnet:\n    internal: true              # no internet egress\nEOF\ncat compose.lab.yml',
+            '# مثال هيكل compose آمن مختبر (راجع قبل أي استخدام)\ncat > compose.lab.yml <<\'EOF\'\nservices:\n  target:\n    image: example/vulnerable-app:PINNED-VERSION\n    ports:\n      - "127.0.0.1:3000:3000"   # محلي فقط، أبدًا كل واجهات\n    networks: [labnet]\n    restart: "no"               # بدء يدوي، موقف بين جلسات\nnetworks:\n  labnet:\n    internal: true              # لا خروج إنترنت\nEOF\ncat compose.lab.yml',
           explanation: {
             ar: "هيكل إعداد يعلن قيوده: ربط محلي وشبكة داخلية وتشغيل يدوي.",
             en: "A setup skeleton declaring its limits: local binding, internal network, manual start.",
@@ -1166,7 +1166,7 @@ export const ethicalUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Close the session: stop targets, verify nothing weak still listens\n# docker compose -f compose.lab.yml down\nss -tln | grep -E ':(3000|8080|80) ' || echo \"no lab target listening: session closed cleanly\"",
+            "# أغلق جلسة: أوقف أهدافًا، تحقق لا ضعيف ما زال يستمع\n# docker compose -f compose.lab.yml down\nss -tln | grep -E ':(3000|8080|80) ' || echo \"no lab target listening: session closed cleanly\"",
           explanation: {
             ar: "التحقق من إغلاق الخدمات الضعيفة نهاية كل جلسة.",
             en: "Verifying weak services are closed at every session end.",
@@ -1229,7 +1229,7 @@ export const ethicalUnit1Part1Lessons: CourseLesson[] = [
         },
         prompt: {
           ar: "اختر هدفًا ضعيفًا رسمي المصدر، شغّله مربوطًا محليًا على شبكتك المعزولة، وتحقق بثلاثة فحوص: ربط محلي، لا خروج إنترنت، لا رؤية من شبكة المنزل. وثّق الإصدار والمصدر.",
-          en: "Choose an official-source weak target, run it bound locally on your isolated network, and verify with three checks: local binding, no internet egress, invisible from the home network. Document version and source.",
+          en: "Choose an official-source weak target, run it bound locally on your isolated network, and verify with three checks: local binding, لا خروج إنترنت, invisible from the home network. Document version and source.",
         },
         requirements: {
           ar: ["مصدر رسمي وإصدار مسجل.", "نتائج الفحوص الثلاثة موثقة."],
@@ -1244,7 +1244,7 @@ export const ethicalUnit1Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: '# Verification trio after starting your local target\nss -tln | grep 3000            # expect 127.0.0.1:3000 only\nping -c1 -W2 8.8.8.8 || echo "target egress: blocked OK"\necho "from a home device: target must be unreachable (test manually)"',
+          code: '# ثلاثي تحقق بعد بدء هدفك محلي\nss -tln | grep 3000            # توقع 127.0.0.1:3000 فقط\nping -c1 -W2 8.8.8.8 || echo "target egress: blocked OK"\necho "from a home device: target must be unreachable (test manually)"',
           explanation: {
             ar: "ثلاثة فحوص تحول نية العزل إلى دليل.",
             en: "Three checks turn isolation intent into evidence.",
@@ -1333,7 +1333,7 @@ export const ethicalUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Target safety gate before a session\ntarget = {"name": "juice-shop", "bind": "127.0.0.1", "network": "host-only",\n          "source": "official", "data": "synthetic"}\nchecks = [target["bind"] == "127.0.0.1", target["network"] == "host-only",\n          target["source"] == "official", target["data"] == "synthetic"]\nprint(target["name"], "READY" if all(checks) else "STOP: fix setup first")',
+    code: '# بوابة سلامة هدف قبل جلسة\ntarget = {"name": "juice-shop", "bind": "127.0.0.1", "network": "host-only",\n          "source": "official", "data": "synthetic"}\nchecks = [target["bind"] == "127.0.0.1", target["network"] == "host-only",\n          target["source"] == "official", target["data"] == "synthetic"]\nprint(target["name"], "READY" if all(checks) else "STOP: fix setup first")',
     quiz: [
       {
         questionAr:

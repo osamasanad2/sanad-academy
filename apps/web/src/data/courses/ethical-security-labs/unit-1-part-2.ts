@@ -67,7 +67,7 @@ export const ethicalUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Session plan with phase budgets (minutes)\nphases = [("scope review", 5), ("reconnaissance", 20), ("analysis", 10),\n          ("safe verification", 15), ("documentation", 15)]\ntotal = sum(m for _, m in phases)\nfor name, m in phases:\n    print(f"{name:20s} {m:3d} min  {m/total:.0%}")\nprint("total", total, "min")',
+            '# خطة جلسة بميزانيات مرحلة (دقائق)\nphases = [("scope review", 5), ("reconnaissance", 20), ("analysis", 10),\n          ("safe verification", 15), ("documentation", 15)]\ntotal = sum(m for _, m in phases)\nfor name, m in phases:\n    print(f"{name:20s} {m:3d} min  {m/total:.0%}")\nprint("total", total, "min")',
           explanation: {
             ar: "ميزانية زمنية للمراحل تمنع ابتلاع التحقق للجلسة كلها.",
             en: "A phase time budget prevents verification from swallowing the whole session.",
@@ -172,7 +172,7 @@ export const ethicalUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Recon notebook skeleton for a local web target\ncat > recon-lab-web-01.md <<'EOF'\n# Target: lab-web-01 (local training app, version recorded)\n## Roles tested: anonymous, user-a, user-b, admin-test\n## Functions: login, profile, search, upload, share-link\n## Trust boundaries: browser->app, app->db, user->admin functions\n## Hypotheses ranked: 1) object authorization 2) upload checks 3) session expiry\nEOF\ncat recon-lab-web-01.md",
+            "# هيكل دفتر استطلاع لهدف ويب محلي\ncat > recon-lab-web-01.md <<'EOF'\n# هدف: lab-web-01 (تطبيق تدريب محلي، نسخة مسجلة)\n## أدوار مختبرة: مجهول، user-a، user-b، admin-test\n## وظائف: دخول، ملف، بحث، رفع، رابط مشاركة\n## حدود ثقة: متصفح->تطبيق، تطبيق->قاعدة، مستخدم->وظائف إدارة\n## فرضيات مرتبة: 1) تفويض كائن 2) فحوص رفع 3) انتهاء جلسة\nEOF\ncat recon-lab-web-01.md",
           explanation: {
             ar: "هيكل ملاحظات استطلاع يحوّل التصفح إلى خريطة فرضيات.",
             en: "A reconnaissance notes skeleton turning browsing into a hypothesis map.",
@@ -209,7 +209,7 @@ export const ethicalUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Finding record: everything a retest needs\nfinding = {\n "id": "LAB-001", "target": "lab-web-01", "account": "user-a (tester)",\n "steps": ["login as user-a", "open own note 12", "change id to user-b note 13"],\n "result": "user-b note visible -> authorization flaw proven, stopped here",\n "evidence": ["2026-12-28_lab-001_request.txt", "2026-12-28_lab-001_screen.png"],\n "fix": "per-object authorization on server", "retest": "pending",\n}\nfor k, v in finding.items():\n    print(f"{k}: {v}")',
+            '# سجل نتيجة: كل ما يحتاجه إعادة اختبار\nfinding = {\n "id": "LAB-001", "target": "lab-web-01", "account": "user-a (tester)",\n "steps": ["login as user-a", "open own note 12", "change id to user-b note 13"],\n "result": "user-b note visible -> authorization flaw proven, stopped here",\n "evidence": ["2026-12-28_lab-001_request.txt", "2026-12-28_lab-001_screen.png"],\n "fix": "per-object authorization on server", "retest": "pending",\n}\nfor k, v in finding.items():\n    print(f"{k}: {v}")',
           explanation: {
             ar: "سجل ثغرة مكتمل يجعل إعادة الاختبار بعد الإصلاح مباشرة.",
             en: "A complete finding record makes post-fix retesting straightforward.",
@@ -316,7 +316,7 @@ export const ethicalUnit1Part2Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "cat > finding-lab-001.md <<'EOF'\nTarget: lab-web-01 (version recorded)  Account: user-a (tester)\nSteps: 1 login  2 open own note  3 change note id to user-b's\nResult: other user's note visible (stopped at proof)\nEvidence: request/response + screenshot, timestamped\nFix: server-side per-object authorization\nRetest: repeat steps, expect 403/404\nEOF\ncat finding-lab-001.md",
+          code: "cat > finding-lab-001.md <<'EOF'\nهدف: lab-web-01 (version recorded)  Account: user-a (tester)\nSteps: 1 login  2 open own note  3 change note id to user-b's\nResult: other user's note visible (stopped at proof)\nEvidence: request/response + screenshot, timestamped\nFix: server-side per-object authorization\nRetest: repeat steps, expect 403/404\nEOF\ncat finding-lab-001.md",
           explanation: {
             ar: "سجل واحد يخدم التقرير وإعادة الاختبار معًا.",
             en: "One record serving both report and retest.",
@@ -376,7 +376,7 @@ export const ethicalUnit1Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Methodology phase tracker for a lab session\nphases = ["scope", "recon", "analysis", "verify", "document", "retest"]\ndone = {"scope", "recon", "analysis"}\nfor p in phases:\n    print(p, "done" if p in done else "pending")',
+    code: '# متتبع مرحلة منهجية لجلسة مختبر\nphases = ["scope", "recon", "analysis", "verify", "document", "retest"]\ndone = {"scope", "recon", "analysis"}\nfor p in phases:\n    print(p, "done" if p in done else "pending")',
     quiz: [
       {
         questionAr:
@@ -533,7 +533,7 @@ export const ethicalUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            '# Testing machine folder discipline\nmkdir -p ~/lab/{tools,targets,evidence,notes}\nls ~/lab\necho "rule: no personal mail, no production keys, no daily files here"',
+            '# انضباط مجلد آلة اختبار\nmkdir -p ~/lab/{tools,targets,evidence,notes}\nls ~/lab\necho "rule: no personal mail, no production keys, no daily files here"',
           explanation: {
             ar: "تنظيم مجلدات بسيط يفصل الأدوات عن الأدلة عن الملاحظات.",
             en: "Simple folder organization separating tools, evidence, and notes.",
@@ -642,7 +642,7 @@ export const ethicalUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Tool log: name, source, version placeholder, purpose, limit\ncat > ~/lab/notes/tool-log.txt <<'EOF'\nnmap      official repo   inventory lab services      scope: lab subnet only\nzap       official site   web testing local target    scope: local target only\nwireshark official repo   traffic analysis            lab interface only\npython3   official repo   log analysis, small checks  own files only\nEOF\ncat ~/lab/notes/tool-log.txt",
+            "# سجل أداة: اسم ومصدر وعنصر نسخة نائب وغرض وحد\ncat > ~/lab/notes/tool-log.txt <<'EOF'\nnmap      official repo   inventory lab services      scope: lab subnet only\nzap       official site   web testing local target    scope: local target only\nwireshark official repo   traffic analysis            lab interface only\npython3   official repo   log analysis, small checks  own files only\nEOF\ncat ~/lab/notes/tool-log.txt",
           explanation: {
             ar: "سجل أدوات يربط كل أداة بمصدرها وغرضها وحد استخدامها.",
             en: "A tool log tying each tool to source, purpose, and usage limit.",
@@ -679,7 +679,7 @@ export const ethicalUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Record tool versions before an important session\n{ date +%F; nmap --version | head -1; python3 --version; } >> ~/lab/notes/versions.txt\ntail -3 ~/lab/notes/versions.txt",
+            "# سجّل نسخ أدوات قبل جلسة مهمة\n{ date +%F; nmap --version | head -1; python3 --version; } >> ~/lab/notes/versions.txt\ntail -3 ~/lab/notes/versions.txt",
           explanation: {
             ar: "توثيق الإصدارات يجعل نتائج الجلسة قابلة للتفسير والمقارنة.",
             en: "Documenting versions makes session results interpretable and comparable.",
@@ -849,7 +849,7 @@ export const ethicalUnit1Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# Tool source gate\ntools = [("nmap", "official"), ("mystery-hack-pack", "unknown"), ("zap", "official")]\nfor name, source in tools:\n    print(name, "OK" if source == "official" else "REMOVE: unknown source")',
+    code: '# بوابة مصدر أداة\ntools = [("nmap", "official"), ("mystery-hack-pack", "unknown"), ("zap", "official")]\nfor name, source in tools:\n    print(name, "OK" if source == "official" else "REMOVE: unknown source")',
     quiz: [
       {
         questionAr: "وجدت حزمة أدوات «احترافية مفعّلة» في منتدى مجهول. الحكم؟",
@@ -1008,7 +1008,7 @@ export const ethicalUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            '# Capture ONLY on the lab interface, short and filtered (adjust iface name)\n# sudo tcpdump -i vboxnet0 -w evidence/lab-capture.pcap \'host 192.168.56.10\'\necho "capture plan: interface=lab-only host=192.168.56.10 duration=60s"\necho "then analyze: wireshark evidence/lab-capture.pcap"\necho "display filters: http | tcp.port==3000 | ip.addr==192.168.56.10"',
+            '# التقط على واجهة مختبر فقط، قصير ومرشح (كيّف اسم واجهة)\n# sudo tcpdump -i vboxnet0 -w evidence/lab-capture.pcap \'host 192.168.56.10\'\necho "capture plan: interface=lab-only host=192.168.56.10 duration=60s"\necho "then analyze: wireshark evidence/lab-capture.pcap"\necho "display filters: http | tcp.port==3000 | ip.addr==192.168.56.10"',
           explanation: {
             ar: "خطة التقاط بسؤال وواجهة ومرشح قبل أي تنفيذ.",
             en: "A capture plan with question, interface, and filter before any execution.",
@@ -1105,7 +1105,7 @@ export const ethicalUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Proxy session discipline checklist\ncat <<'EOF'\n[ ] proxy scope set to local target only\n[ ] test browser only, certificate only in test browser\n[ ] original request saved before modification\n[ ] one change per test, response recorded\n[ ] finding written in defensive language: fix + retest\nEOF",
+            "# قائمة انضباط جلسة وكيل\ncat <<'EOF'\n[ ] proxy scope set to local target only\n[ ] test browser only, certificate only in test browser\n[ ] original request saved before modification\n[ ] one change per test, response recorded\n[ ] finding written in defensive language: fix + retest\nEOF",
           explanation: {
             ar: "انضباط جلسة وكيل يجعل كل تعديل تجربة قابلة للتفسير.",
             en: "Proxy session discipline making every modification an interpretable experiment.",
@@ -1142,7 +1142,7 @@ export const ethicalUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Correlate three views of one request by timestamp\nviews = [\n ("proxy",   "10:02:11", "POST /login user-a"),\n ("capture", "10:02:11", "TCP 192.168.56.5 -> 192.168.56.10:3000"),\n ("server",  "10:02:12", "200 login ok user-a"),\n]\nfor src, ts, what in views:\n    print(f"{ts} {src:8s} {what}")\nprint("same second across views: session traced end to end")',
+            '# اربط ثلاثة عروض لطلب واحد بطابع زمني\nviews = [\n ("proxy",   "10:02:11", "POST /login user-a"),\n ("capture", "10:02:11", "TCP 192.168.56.5 -> 192.168.56.10:3000"),\n ("server",  "10:02:12", "200 login ok user-a"),\n]\nfor src, ts, what in views:\n    print(f"{ts} {src:8s} {what}")\nprint("same second across views: session traced end to end")',
           explanation: {
             ar: "ربط الصور الثلاث بطابع زمني واحد يثبت رحلة الطلب كاملة.",
             en: "Linking the three views by one timestamp proves the request's full journey.",
@@ -1312,7 +1312,7 @@ export const ethicalUnit1Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '# What an observer sees: plaintext vs TLS (conceptual)\nviews = {"HTTP": ["path", "headers", "cookies", "body"],\n         "HTTPS": ["endpoints", "timing", "sizes"]}\nfor proto, visible in views.items():\n    print(proto, "visible:", ", ".join(visible))',
+    code: '# ما يراه مراقب: نص عادي مقابل TLS (مفاهيمي)\nviews = {"HTTP": ["path", "headers", "cookies", "body"],\n         "HTTPS": ["endpoints", "timing", "sizes"]}\nfor proto, visible in views.items():\n    print(proto, "visible:", ", ".join(visible))',
     quiz: [
       {
         questionAr: "زميل يعرض عليك التقاط حركة شبكة مقهى «لنتعلم». الحكم؟",

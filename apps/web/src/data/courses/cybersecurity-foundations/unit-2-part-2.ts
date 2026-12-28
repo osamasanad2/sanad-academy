@@ -67,7 +67,7 @@ export const cybersecurityUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Priority sketch: exploited + exposed beats raw score\nflaws = [\n    ("CVE-A web server", 7.5, True, True),\n    ("CVE-B internal tool", 9.8, False, False),\n    ("CVE-C VPN gateway", 8.1, True, True),\n]\ndef priority(f):\n    name, cvss, exploited, exposed = f\n    return (exploited and exposed, cvss)\nfor f in sorted(flaws, key=priority, reverse=True):\n    print(f[0], "CVSS", f[1], "exploited" if f[2] else "")',
+            '# رسم أولوية: مستغل + مكشوف يهزم درجة خام\nflaws = [\n    ("CVE-A web server", 7.5, True, True),\n    ("CVE-B internal tool", 9.8, False, False),\n    ("CVE-C VPN gateway", 8.1, True, True),\n]\ndef priority(f):\n    name, cvss, exploited, exposed = f\n    return (exploited and exposed, cvss)\nfor f in sorted(flaws, key=priority, reverse=True):\n    print(f[0], "CVSS", f[1], "exploited" if f[2] else "")',
           explanation: {
             ar: "المستغل المكشوف يسبق الرقم الأعلى المعزول.",
             en: "Exploited-exposed outranks the higher isolated score.",
@@ -166,7 +166,7 @@ CVE-B internal tool CVSS 9.8 `,
         code: {
           language: "bash",
           snippet:
-            "# Your own machine: pending updates and versions (read-only)\napt list --upgradable 2>/dev/null | head -10\npython3 --version; openssl version 2>/dev/null\n# In your own project folder, dependency audit examples:\n# npm audit   |   pip-audit   |   cargo audit",
+            "# آلتك الخاصة: تحديثات معلقة ونسخ (قراءة فقط)\napt list --upgradable 2>/dev/null | head -10\npython3 --version; openssl version 2>/dev/null\n# في مجلد مشروعك الخاص، أمثلة تدقيق اعتماديات:\n# npm audit   |   pip-audit   |   cargo audit",
           explanation: {
             ar: "تحديثات وإصدارات ومسح تبعيات مشروعك أنت.",
             en: "Updates, versions, and dependency audit of your own project.",
@@ -370,7 +370,7 @@ CVE-B internal tool CVSS 9.8 `,
       },
     ],
     playgroundMode: "readonly",
-    code: '# Sanad Academy — Cybersecurity demo: patch priority\nflaws = [("VPN 7.5 exploited",0),("files 8.8",1),("isolated 9.8",2)]\nfor name,_ in sorted(flaws, key=lambda f:f[1]): print(name)',
+    code: '# أكاديمية سند — عرض أمن سيبراني: أولوية تصحيح\nflaws = [("VPN 7.5 exploited",0),("files 8.8",1),("isolated 9.8",2)]\nfor name,_ in sorted(flaws, key=lambda f:f[1]): print(name)',
     quiz: [
       {
         questionAr:
@@ -527,7 +527,7 @@ CVE-B internal tool CVSS 9.8 `,
         code: {
           language: "bash",
           snippet:
-            "# Backup freshness + a real restore test to a temp folder\nls -lt ~/backup 2>/dev/null | head -5\nmkdir -p /tmp/restore-test && cp ~/backup/* /tmp/restore-test/ 2>/dev/null; ls /tmp/restore-test | head",
+            "# طزاجة نسخ احتياطي + اختبار استعادة حقيقي لمجلد مؤقت\nls -lt ~/backup 2>/dev/null | head -5\nmkdir -p /tmp/restore-test && cp ~/backup/* /tmp/restore-test/ 2>/dev/null; ls /tmp/restore-test | head",
           explanation: {
             ar: "عمر النسخة واختبار استعادة فعلي لمجلد مؤقت.",
             en: "Backup age and an actual restore test to a temp folder.",
@@ -612,7 +612,7 @@ CVE-B internal tool CVSS 9.8 `,
         code: {
           language: "python",
           snippet:
-            '# Sharing audit sketch\nshares = [\n    ("salaries.xlsx", "anyone with link", "CRITICAL: restrict now"),\n    ("logo.png", "public", "ok"),\n    ("contract.pdf", "named: legal@", "ok, expires 30d"),\n]\nfor f, who, verdict in shares: print(f, "->", who, "|", verdict)',
+            '# رسم تدقيق مشاركة\nshares = [\n    ("salaries.xlsx", "anyone with link", "CRITICAL: restrict now"),\n    ("logo.png", "public", "ok"),\n    ("contract.pdf", "named: legal@", "ok, expires 30d"),\n]\nfor f, who, verdict in shares: print(f, "->", who, "|", verdict)',
           explanation: {
             ar: "تدقيق مشاركات يكشف النشر المقنع.",
             en: "A sharing audit exposing disguised publication.",
@@ -823,7 +823,7 @@ contract.pdf -> named: legal@ | ok, expires 30d`,
       },
     ],
     playgroundMode: "readonly",
-    code: '# Sanad Academy — Cybersecurity demo: 3-2-1\nplan = {"copies":3,"media":2,"offsite":1,"isolated":True,"tested":True}\nprint(plan)',
+    code: '# أكاديمية سند — عرض أمن سيبراني: 3-2-1\nplan = {"copies":3,"media":2,"offsite":1,"isolated":True,"tested":True}\nprint(plan)',
     quiz: [
       {
         questionAr:
@@ -1281,7 +1281,7 @@ single failed login -> log only, no page`,
       },
     ],
     playgroundMode: "readonly",
-    code: '# Sanad Academy — Cybersecurity demo: decisive alerts\nalerts = ["new admin","forwarding rule","mass encryption"]\nfor a in alerts: print("ALERT:", a)',
+    code: '# أكاديمية سند — عرض أمن سيبراني: تنبيهات حاسمة\nalerts = ["new admin","forwarding rule","mass encryption"]\nfor a in alerts: print("ALERT:", a)',
     quiz: [
       {
         questionAr:

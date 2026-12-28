@@ -68,7 +68,7 @@ export const webSecurityUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Inventory your own app's routes and listening services (read-only)\n# Example: list routes your framework exposes, review each for auth\ncurl -sI https://your-own-site.example/ | head -20\nss -tuln | head -20   # what listens on your server, and on which interface?",
+            "# اجرد مسارات تطبيقك الخاصة وخدمات مستمعة (قراءة فقط)\n# مثال: اسرد مسارات يعرضها إطارك، راجع كلًا لمصادقة\ncurl -sI https://your-own-site.example/ | head -20\nss -tuln | head -20   # what listens on your server, and on which interface?",
           explanation: {
             ar: "جرد أسطح الدخول على تطبيقك أنت يبدأ النموذج.",
             en: "Inventorying entry surfaces on your own app starts the model.",
@@ -165,7 +165,7 @@ export const webSecurityUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Threat-model sketch: score threats for one feature\nthreats = [\n    ("reset token never expires", 3, 5),\n    ("response reveals account exists", 4, 3),\n    ("no rate limit on reset requests", 4, 2),\n]\nfor name, likelihood, impact in sorted(threats, key=lambda t: -(t[1]*t[2])):\n    print(f"{name:38s} risk={likelihood*impact}")',
+            '# رسم نموذج تهديد: قيّم تهديدات لميزة واحدة\nthreats = [\n    ("reset token never expires", 3, 5),\n    ("response reveals account exists", 4, 3),\n    ("no rate limit on reset requests", 4, 2),\n]\nfor name, likelihood, impact in sorted(threats, key=lambda t: -(t[1]*t[2])):\n    print(f"{name:38s} risk={likelihood*impact}")',
           explanation: {
             ar: "ترتيب التهديدات يقرر أي ضابط يُبنى أولًا.",
             en: "Ranking threats decides which control is built first.",
@@ -204,7 +204,7 @@ no rate limit on reset requests        risk=8`,
         code: {
           language: "python",
           snippet:
-            '# Control checklist generated from a threat model\ncontrols = {\n    "injection": ["parameterized queries", "least-privilege DB user", "error logging"],\n    "account takeover": ["MFA", "rate limiting", "login alerts"],\n    "data leak": ["authorization per object", "encryption at rest", "audit log"],\n}\nfor threat, layers in controls.items():\n    print(threat, "->", " + ".join(layers))',
+            '# قائمة ضوابط مولّدة من نموذج تهديد\ncontrols = {\n    "injection": ["parameterized queries", "least-privilege DB user", "error logging"],\n    "account takeover": ["MFA", "rate limiting", "login alerts"],\n    "data leak": ["authorization per object", "encryption at rest", "audit log"],\n}\nfor threat, layers in controls.items():\n    print(threat, "->", " + ".join(layers))',
           explanation: {
             ar: "كل تهديد يقابله ضابط وقائي وحاصر وكاشف.",
             en: "Each threat maps to preventive, containing, and detective controls.",
@@ -320,7 +320,7 @@ data leak -> authorization per object + encryption at rest + audit log`,
         },
         solution: {
           language: "python",
-          code: 'ALLOWED = {"display_name", "bio"}  # server-side allowlist\nincoming = {"display_name": "Sara", "role": "admin"}\nclean = {k: v for k, v in incoming.items() if k in ALLOWED}\nrejected = set(incoming) - ALLOWED\nprint("accepted:", clean)\nprint("audit: rejected fields", rejected)  # log the attempt, not secrets',
+          code: 'ALLOWED = {"display_name", "bio"}  # قائمة سماح جانب خادم\nincoming = {"display_name": "Sara", "role": "admin"}\nclean = {k: v for k, v in incoming.items() if k in ALLOWED}\nrejected = set(incoming) - ALLOWED\nprint("accepted:", clean)\nprint("audit: rejected fields", rejected)  # log the attempt, not secrets',
           explanation: {
             ar: "قائمة السماح على الخادم تجعل الحقول الزائدة بلا أثر ومسجلة.",
             en: "A server allowlist makes extra fields inert and logged.",
@@ -380,7 +380,7 @@ data leak -> authorization per object + encryption at rest + audit log`,
       },
     ],
     playgroundMode: "readonly",
-    code: '# Threat-model risk ranking for a small web app\nthreats=[("broken access control",4,5),("stored XSS",3,4),("no rate limit",4,2)]\nfor n,l,i in sorted(threats,key=lambda t:-(t[1]*t[2])):\n    print(f"{n:24s} risk={l*i}")',
+    code: '# ترتيب خطر نموذج تهديد لتطبيق ويب صغير\nthreats=[("broken access control",4,5),("stored XSS",3,4),("no rate limit",4,2)]\nfor n,l,i in sorted(threats,key=lambda t:-(t[1]*t[2])):\n    print(f"{n:24s} risk={l*i}")',
     quiz: [
       {
         questionAr:
@@ -536,7 +536,7 @@ data leak -> authorization per object + encryption at rest + audit log`,
         code: {
           language: "python",
           snippet:
-            '# OWASP Top 10 as a release checklist skeleton\nchecklist = [\n    ("A01 broken access", "object-level authz tests pass"),\n    ("A03 injection", "parameterized queries everywhere"),\n    ("A05 misconfig", "headers + no defaults + no verbose errors"),\n    ("A07 auth failures", "rate limit + MFA + session expiry"),\n    ("A10 SSRF", "outbound allowlist enforced"),\n]\nfor item, evidence in checklist:\n    print(f"[ ] {item:22s} evidence: {evidence}")',
+            '# OWASP Top 10 كهيكل قائمة إصدار\nchecklist = [\n    ("A01 broken access", "object-level authz tests pass"),\n    ("A03 injection", "parameterized queries everywhere"),\n    ("A05 misconfig", "headers + no defaults + no verbose errors"),\n    ("A07 auth failures", "rate limit + MFA + session expiry"),\n    ("A10 SSRF", "outbound allowlist enforced"),\n]\nfor item, evidence in checklist:\n    print(f"[ ] {item:22s} evidence: {evidence}")',
           explanation: {
             ar: "قائمة فحص بأدلة لا بانطباعات.",
             en: "A checklist with evidence, not impressions.",
@@ -638,7 +638,7 @@ data leak -> authorization per object + encryption at rest + audit log`,
         code: {
           language: "bash",
           snippet:
-            "# Defensive references to bookmark (read-only learning)\ncat <<'EOF'\nTop 10        -> awareness map: owasp.org/www-project-top-ten\nCheat Sheets  -> implementation: cheatsheetseries.owasp.org\nASVS          -> verification requirements by level\nEOF",
+            "# مراجع دفاعية لوضع إشارة (تعلم قراءة فقط)\ncat <<'EOF'\nTop 10        -> awareness map: owasp.org/www-project-top-ten\nCheat Sheets  -> implementation: cheatsheetseries.owasp.org\nASVS          -> verification requirements by level\nEOF",
           explanation: {
             ar: "ثلاث طبقات مرجعية: وعي وتنفيذ وتحقق.",
             en: "Three reference layers: awareness, implementation, verification.",
@@ -1001,7 +1001,7 @@ data leak -> authorization per object + encryption at rest + audit log`,
         code: {
           language: "bash",
           snippet:
-            "# Audit your own site's response headers (read-only)\ncurl -sI https://your-own-site.example/ | grep -iE 'set-cookie|access-control|strict-transport|content-security'\n# Healthy session cookie looks like:\n# Set-Cookie: session=...; HttpOnly; Secure; SameSite=Lax; Path=/",
+            "# دقّق ترويسات استجابة موقعك الخاص (قراءة فقط)\ncurl -sI https://your-own-site.example/ | grep -iE 'set-cookie|access-control|strict-transport|content-security'\n# كوكي جلسة سليم يبدو:\n# Set-Cookie: session=...; HttpOnly; Secure; SameSite=Lax; Path=/",
           explanation: {
             ar: "تدقيق الترويسات أول فحص سريع لأي تطبيق تملكه.",
             en: "Header auditing is the first quick check of any app you own.",
@@ -1099,7 +1099,7 @@ data leak -> authorization per object + encryption at rest + audit log`,
         code: {
           language: "javascript",
           snippet:
-            '// Safe CORS: explicit allowlist, never reflect arbitrary Origin\nconst ALLOWED = new Set(["https://app.example.com", "https://admin.example.com"]);\nfunction corsHeaders(req) {\n  const origin = req.headers.origin;\n  if (!ALLOWED.has(origin)) return {}; // browser will block reading\n  return {\n    "Access-Control-Allow-Origin": origin,\n    "Access-Control-Allow-Credentials": "true",\n    "Vary": "Origin",\n  };\n}',
+            '// CORS آمن: قائمة سماح صريحة، أبدًا تعكس Origin عشوائيًا\nconst ALLOWED = new Set(["https://app.example.com", "https://admin.example.com"]);\nfunction corsHeaders(req) {\n  const origin = req.headers.origin;\n  if (!ALLOWED.has(origin)) return {}; // متصفح سيحظر قراءة\n  return {\n    "Access-Control-Allow-Origin": origin,\n    "Access-Control-Allow-Credentials": "true",\n    "Vary": "Origin",\n  };\n}',
           explanation: {
             ar: "عكس Origin بعد التحقق من عضويته في قائمة سماح فقط.",
             en: "Echo Origin only after verifying allowlist membership.",
@@ -1137,7 +1137,7 @@ data leak -> authorization per object + encryption at rest + audit log`,
         code: {
           language: "http",
           snippet:
-            "# Session cookie: layered attributes\nSet-Cookie: session=abc123; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=86400\n# Sensitive action cookie can be stricter:\nSet-Cookie: sudo=xyz; HttpOnly; Secure; SameSite=Strict; Path=/admin; Max-Age=900",
+            "# كوكي جلسة: سمات طبقية\nSet-Cookie: session=abc123; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=86400\n# كوكي إجراء حساس يستطيع أصرّم:\nSet-Cookie: sudo=xyz; HttpOnly; Secure; SameSite=Strict; Path=/admin; Max-Age=900",
           explanation: {
             ar: "صفات متدرجة بحسب حساسية الجلسة والمسار.",
             en: "Graduated attributes by session sensitivity and path.",
@@ -1215,7 +1215,7 @@ data leak -> authorization per object + encryption at rest + audit log`,
         },
         solution: {
           language: "bash",
-          code: "# Headers-only audit of your own site\ncurl -sI https://your-own-site.example/login | grep -i '^set-cookie'\n# Expect: HttpOnly; Secure; SameSite=Lax or Strict; sensible Max-Age",
+          code: "# تدقيق ترويسات فقط لموقعك الخاص\ncurl -sI https://your-own-site.example/login | grep -i '^set-cookie'\n# Expect: HttpOnly; Secure; SameSite=Lax or Strict; sensible Max-Age",
           explanation: {
             ar: "تدقيق ترويسات سريع يكشف صفات الكوكيز الناقصة.",
             en: "A quick header audit reveals missing cookie attributes.",
@@ -1247,7 +1247,7 @@ data leak -> authorization per object + encryption at rest + audit log`,
         },
         solution: {
           language: "javascript",
-          code: 'const ALLOWED=new Set(["https://app.example.com","https://admin.example.com"]);\n// Native app: no Origin/CORS; authenticate with bearer token + TLS.\n// Unknown web origin: no CORS headers -> browser blocks reading.',
+          code: 'const ALLOWED=new Set(["https://app.example.com","https://admin.example.com"]);\n// تطبيق أصلي: بلا Origin/CORS؛ صادق بـbearer + TLS.\n// Unknown web origin: no CORS headers -> browser blocks reading.',
           explanation: {
             ar: "سياسة لكل عميل بحسب طبيعته لا قاعدة واحدة للجميع.",
             en: "Per-client policy by nature, not one rule for all.",
@@ -1307,7 +1307,7 @@ data leak -> authorization per object + encryption at rest + audit log`,
       },
     ],
     playgroundMode: "readonly",
-    code: "// Origin check sketch\nconst allowed=new Set(['https://app.example.com']);\nconsole.log(allowed.has('https://evil.example') ? 'allow' : 'block reading');",
+    code: "// رسم فحص أصل\nconst allowed=new Set(['https://app.example.com']);\nconsole.log(allowed.has('https://evil.example') ? 'allow' : 'block reading');",
     quiz: [
       {
         questionAr:
@@ -1463,7 +1463,7 @@ data leak -> authorization per object + encryption at rest + audit log`,
         code: {
           language: "python",
           snippet:
-            '# Allowlist validation sketch (server-side)\nALLOWED_STATUS = {"pending", "paid", "shipped"}\ndef validate_order(data):\n    if set(data) - {"item_id", "quantity", "status"}:\n        raise ValueError("unexpected field")\n    if not isinstance(data["quantity"], int) or not 1 <= data["quantity"] <= 100:\n        raise ValueError("quantity out of range")\n    if data["status"] not in ALLOWED_STATUS:\n        raise ValueError("unknown status")\n    return data\nprint(validate_order({"item_id": 7, "quantity": 2, "status": "paid"}))',
+            '# رسم تحقق قائمة سماح (جانب خادم)\nALLOWED_STATUS = {"pending", "paid", "shipped"}\ndef validate_order(data):\n    if set(data) - {"item_id", "quantity", "status"}:\n        raise ValueError("unexpected field")\n    if not isinstance(data["quantity"], int) or not 1 <= data["quantity"] <= 100:\n        raise ValueError("quantity out of range")\n    if data["status"] not in ALLOWED_STATUS:\n        raise ValueError("unknown status")\n    return data\nprint(validate_order({"item_id": 7, "quantity": 2, "status": "paid"}))',
           explanation: {
             ar: "شكل شرعي واحد معلن، وكل ما عداه مرفوض.",
             en: "One declared legitimate shape; everything else rejected.",
@@ -1560,7 +1560,7 @@ data leak -> authorization per object + encryption at rest + audit log`,
         code: {
           language: "javascript",
           snippet:
-            "// Context matters: textContent never parses HTML\nconst name = userProvidedName; // untrusted\n// Safe: browser treats it as pure text\nel.textContent = name;\n// Dangerous: parses tags and event handlers\n// el.innerHTML = name;  // never with untrusted data\n// For links, validate scheme allowlist:\nconst url = new URL(userProvidedUrl, location.origin);\nif (!['https:', 'http:'].includes(url.protocol)) throw new Error('bad scheme');",
+            "// سياق يهم: textContent أبدًا يحلّل HTML\nconst name = userProvidedName; // untrusted\n// آمن: متصفح يعامله نصًا نقيًا\nel.textContent = name;\n// خطير: يحلّل وسومًا ومعالجات حدث\n// el.innerHTML = name; // أبدًا ببيانات غير موثوقة\n// لروابط، تحقق قائمة سماح مخطط:\nconst url = new URL(userProvidedUrl, location.origin);\nif (!['https:', 'http:'].includes(url.protocol)) throw new Error('bad scheme');",
           explanation: {
             ar: "textContent وفحص مخطط الرابط ضابطا سياق بسيطان وحاسمان.",
             en: "textContent and URL-scheme checks are simple decisive context controls.",
@@ -1597,7 +1597,7 @@ data leak -> authorization per object + encryption at rest + audit log`,
         code: {
           language: "python",
           snippet:
-            '# Safe error shape: generic outside, detailed inside (sanitized)\ndef handle_validation_error(exc, request_id):\n    log_internal(request_id, type(exc).__name__)  # no secrets, no raw input\n    return {"error": "invalid_input", "request_id": request_id}, 400',
+            '# شكل خطأ آمن: عام خارج، مفصل داخل (معقم)\ndef handle_validation_error(exc, request_id):\n    log_internal(request_id, type(exc).__name__)  # لا أسرار، لا مدخل خام\n    return {"error": "invalid_input", "request_id": request_id}, 400',
           explanation: {
             ar: "خارجيًا رسالة عامة، وداخليًا تفاصيل منقاة للتشخيص.",
             en: "Generic outside, sanitized detail inside for diagnosis.",
@@ -1679,7 +1679,7 @@ data leak -> authorization per object + encryption at rest + audit log`,
         },
         solution: {
           language: "python",
-          code: 'ROLES={"member","author"}  # never self-chosen admin\ndef validate_signup(d):\n    assert set(d)<={"name","email","age","role"}, "extra field"\n    assert 1<=len(d["name"])<=60\n    assert "@" in d["email"] and len(d["email"])<=254\n    assert isinstance(d["age"],int) and 13<=d["age"]<=120\n    assert d["role"] in ROLES\n    return True\nprint(validate_signup({"name":"Sara","email":"s@x.io","age":25,"role":"author"}))',
+          code: 'ROLES={"member","author"}  # أبدًا إدارة مختارة ذاتيًا\ndef validate_signup(d):\n    assert set(d)<={"name","email","age","role"}, "extra field"\n    assert 1<=len(d["name"])<=60\n    assert "@" in d["email"] and len(d["email"])<=254\n    assert isinstance(d["age"],int) and 13<=d["age"]<=120\n    assert d["role"] in ROLES\n    return True\nprint(validate_signup({"name":"Sara","email":"s@x.io","age":25,"role":"author"}))',
           explanation: {
             ar: "مخطط معلن يرفض الشكل غير الشرعي قبل أي منطق أعمال.",
             en: "A declared schema rejects illegitimate shapes before business logic.",
@@ -1711,7 +1711,7 @@ data leak -> authorization per object + encryption at rest + audit log`,
         },
         solution: {
           language: "javascript",
-          code: "// Safe comment rendering\nbodyEl.textContent = comment.body; // never innerHTML with user data\nconst u = new URL(comment.authorUrl, location.origin);\nif (['https:','http:'].includes(u.protocol)) linkEl.href = u.href;\n// Rich text alternative: sanitize with a vetted library + strict allowlist",
+          code: "// تصيير تعليق آمن\nbodyEl.textContent = comment.body; // أبدًا innerHTML ببيانات مستخدم\nconst u = new URL(comment.authorUrl, location.origin);\nif (['https:','http:'].includes(u.protocol)) linkEl.href = u.href;\n// Rich text alternative: sanitize with a vetted library + strict allowlist",
           explanation: {
             ar: "ترميز سياقي يغلق XSS دون قتل تجربة القراءة.",
             en: "Contextual encoding closes XSS without killing reading experience.",
@@ -1771,7 +1771,7 @@ data leak -> authorization per object + encryption at rest + audit log`,
       },
     ],
     playgroundMode: "readonly",
-    code: "# Allowlist beats blocklist\nALLOWED={'pending','paid','shipped'}\nprint('paid' in ALLOWED, 'admin' in ALLOWED)",
+    code: "# قائمة سماح تهزم قائمة حظر\nALLOWED={'pending','paid','shipped'}\nprint('paid' in ALLOWED, 'admin' in ALLOWED)",
     quiz: [
       {
         questionAr: "حقل حالة طلب يقبل أي نص مع حظر كلمة admin فقط. الحكم؟",

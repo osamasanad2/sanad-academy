@@ -325,7 +325,7 @@ export function App() {
         solution: {
           language: "tsx",
           code: `export function Dashboard({ compact }: { compact: boolean }) {
-  // Same root type <div> preserves <Counter /> state across toggles
+  // نفس نوع جذر <div> يحفظ حالة <Counter /> عبر تبديلات
   return (
     <div className={compact ? "panel-compact" : "panel-full"}>
       <Counter />
@@ -377,7 +377,7 @@ export function App() {
     playgroundMode: "readonly",
     code: `import { useState } from "react";
 
-// Declarative React example: UI is purely a function of state
+// مثال React تصريحي: واجهة دالة حالة بحتًا
 export function RenderPhaseDemo() {
   const [count, setCount] = useState(0);
   const [accent, setAccent] = useState(false);

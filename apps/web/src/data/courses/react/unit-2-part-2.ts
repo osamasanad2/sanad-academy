@@ -609,7 +609,7 @@ function notesReducer(state: Note[], action: NoteAction): Note[] {
   }
 }
 
-// Inside component:
+// داخل مكوّن:
 // const [notes, dispatch] = useReducer(notesReducer, rawLines, initNotes);`,
           explanation: {
             ar: "تمرير مرجع `initNotes` يجعل React ينفّذ عملية التحويل والتنظيف مرة واحدة فقط عند إنشاء المكوّن، وليس مع كل إعادة عرض.",
@@ -715,7 +715,7 @@ export function StudyChecklistProvider({ children }: { children: ReactNode }) {
     { id: "2", title: "تطبيق فصل السياقات", done: false },
   ]);
 
-  // React 19: <Context value={...}> replaces <Context.Provider value={...}>
+  // React 19: <Context value={...}> يستبدل <Context.Provider value={...}>
   return (
     <ChecklistStateContext value={items}>
       <ChecklistDispatchContext value={dispatch}>

@@ -68,7 +68,7 @@ export const webSecurityUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "# Password hashing with a vetted library (concept sketch)\nfrom argon2 import PasswordHasher\nph = PasswordHasher(time_cost=3, memory_cost=65536, parallelism=4)\nstored = ph.hash(user_password)          # unique salt inside\n# On login:\ntry:\n    ph.verify(stored, entered_password)\n    if ph.check_needs_rehash(stored):\n        stored = ph.hash(entered_password)  # upgrade parameters\n    grant_session()\nexcept Exception:\n    generic_login_failure()               # uniform message + rate limit",
+            "# تجزئة كلمة مرور بمكتبة مدققة (رسم مفاهيمي)\nfrom argon2 import PasswordHasher\nph = PasswordHasher(time_cost=3, memory_cost=65536, parallelism=4)\nstored = ph.hash(user_password)          # ملح فريد داخل\n# عند دخول:\ntry:\n    ph.verify(stored, entered_password)\n    if ph.check_needs_rehash(stored):\n        stored = ph.hash(entered_password)  # رقِّ وسائط\n    grant_session()\nexcept Exception:\n    generic_login_failure()               # uniform message + rate limit",
           explanation: {
             ar: "مكتبة معروفة وملح فريد ومعاملات مضبوطة وترقية عند الدخول.",
             en: "Known library, unique salt, tuned parameters, upgrade on login.",
@@ -161,7 +161,7 @@ export const webSecurityUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "# Progressive login throttling sketch\ndef login_attempt(account, ip, password_ok):\n    fails = failure_count(account, ip, window_minutes=15)\n    if fails >= 10: return locked_temporarily(minutes=15)\n    if fails >= 5: require_captcha()\n    if password_ok: reset_failures(account, ip); return grant()\n    record_failure(account, ip); alert_if_unusual(account, ip)\n    return generic_failure()  # never reveal account existence",
+            "# رسم خنق دخول تدريجي\ndef login_attempt(account, ip, password_ok):\n    fails = failure_count(account, ip, window_minutes=15)\n    if fails >= 10: return locked_temporarily(minutes=15)\n    if fails >= 5: require_captcha()\n    if password_ok: reset_failures(account, ip); return grant()\n    record_failure(account, ip); alert_if_unusual(account, ip)\n    return generic_failure()  # never reveal account existence",
           explanation: {
             ar: "تصعيد تدريجي يوقف الآلي دون قفل دائم لصاحب الحساب.",
             en: "Progressive escalation stops automation without permanently locking the owner.",
@@ -198,7 +198,7 @@ export const webSecurityUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "javascript",
           snippet:
-            "// WebAuthn login sketch (server issues challenge, verifies signature)\nconst options = await fetch('/auth/passkey/options', {method:'POST'}).then(r=>r.json());\nconst credential = await navigator.credentials.get({publicKey: options});\nawait fetch('/auth/passkey/verify', {method:'POST', body: JSON.stringify(credential)});\n// Private key never leaves the device; signature binds to your origin",
+            "// رسم دخول WebAuthn (خادم يصدر تحديًا، يتحقق توقيعًا)\nconst options = await fetch('/auth/passkey/options', {method:'POST'}).then(r=>r.json());\nconst credential = await navigator.credentials.get({publicKey: options});\nawait fetch('/auth/passkey/verify', {method:'POST', body: JSON.stringify(credential)});\n// Private key never leaves the device; signature binds to your origin",
           explanation: {
             ar: "توقيع مرتبط بالأصل لا تنقله كلمة ولا يسرقه تصيد مشابه.",
             en: "Origin-bound signature no password carries and no lookalike phishing steals.",
@@ -311,7 +311,7 @@ export const webSecurityUnit2Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "python",
-          code: "# Migration sketch: verify legacy, then upgrade transparently\nif verify_legacy(stored, entered):\n    stored = argon2_hash(entered)   # replace fast hash immediately\n    save(stored); grant_session()\n# Dormant accounts after deadline: force reset via signed link\n# Until done: restrict DB access, monitor, encrypt backups",
+          code: "# رسم ترحيل: تحقق قديمًا، ثم رقِّ بشفافية\nif verify_legacy(stored, entered):\n    stored = argon2_hash(entered)   # استبدل تجزئة سريعة فورًا\n    save(stored); grant_session()\n# حسابات خاملة بعد موعد: افرض إعادة عبر رابط موقّع\n# Until done: restrict DB access, monitor, encrypt backups",
           explanation: {
             ar: "ترحيل شفاف عند الدخول وموعد نهائي للحسابات الخاملة.",
             en: "Transparent migration on login, deadline for dormant accounts.",
@@ -371,7 +371,7 @@ export const webSecurityUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Auth layers\nlayers=['long+screened password','Argon2id','rate limit','passkey/TOTP']\nprint(' + '.join(layers))",
+    code: "# طبقات مصادقة\nlayers=['long+screened password','Argon2id','rate limit','passkey/TOTP']\nprint(' + '.join(layers))",
     quiz: [
       {
         questionAr: "قاعدة كلمات مسربة بتجزئة SHA-256 غير مملحة. الخطر الأكبر؟",
@@ -526,7 +526,7 @@ export const webSecurityUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Server session lifecycle sketch\nimport secrets\nsession_id = secrets.token_urlsafe(32)  # 256-bit unguessable\n# Set-Cookie: __Host-session=...; HttpOnly; Secure; SameSite=Lax; Path=/\nsession = {"user_id": user.id, "created": now(), "last_seen": now(),\n           "idle_limit_min": 30, "absolute_limit_hours": 12}\n# On login / privilege change: rotate id, invalidate old\n# On logout / password change: delete server-side immediately',
+            '# رسم دورة حياة جلسة خادم\nimport secrets\nsession_id = secrets.token_urlsafe(32)  # 256-bit unguessable\n# Set-Cookie: __Host-session=...; HttpOnly; Secure; SameSite=Lax; Path=/\nsession = {"user_id": user.id, "created": now(), "last_seen": now(),\n           "idle_limit_min": 30, "absolute_limit_hours": 12}\n# عند دخول / تغيير امتياز: دوّر معرّفًا، أبطل قديمًا\n# On logout / password change: delete server-side immediately',
           explanation: {
             ar: "عشوائية قوية وتدوير وانتهاءان وإلغاء خادمي فوري.",
             en: "Strong randomness, rotation, dual expiry, instant server revocation.",
@@ -623,7 +623,7 @@ export const webSecurityUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "javascript",
           snippet:
-            "// JWT verification discipline (library does crypto, you set policy)\nconst payload = jwt.verify(token, publicKey, {\n  algorithms: ['RS256'],          // exactly one expected algorithm\n  issuer: 'https://auth.example.com',\n  audience: 'https://api.example.com',\n  clockTolerance: 30,\n});\n// Reject: alg none, wrong issuer/audience, expired, unknown key id",
+            "// انضباط تحقق JWT (مكتبة تفعل تشفيرًا، أنت تعيّن سياسة)\nconst payload = jwt.verify(token, publicKey, {\n  algorithms: ['RS256'],          // خوارزمية متوقعة واحدة تمامًا\n  issuer: 'https://auth.example.com',\n  audience: 'https://api.example.com',\n  clockTolerance: 30,\n});\n// Reject: alg none, wrong issuer/audience, expired, unknown key id",
           explanation: {
             ar: "سياسة تحقق صارمة لا تقبل انحراف خوارزمية أو مصدر.",
             en: "Strict verification policy accepting no algorithm or issuer deviation.",
@@ -767,7 +767,7 @@ export const webSecurityUnit2Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "javascript",
-          code: "// Review gates\nconst policy={algorithms:['RS256'],maxAgeMinutes:15,\n storage:'HttpOnly cookie + CSRF',refresh:'rotating, reuse=revoke family',\n emergency:'denylist by token id + key rotation plan'};\nconsole.log(policy);",
+          code: "// بوابات مراجعة\nconst policy={algorithms:['RS256'],maxAgeMinutes:15,\n storage:'HttpOnly cookie + CSRF',refresh:'rotating, reuse=revoke family',\n emergency:'denylist by token id + key rotation plan'};\nconsole.log(policy);",
           explanation: {
             ar: "سياسة تحقق وخزن وإلغاء معلنة قبل الحادث.",
             en: "Verification, storage, and revocation policy declared before incidents.",
@@ -827,7 +827,7 @@ export const webSecurityUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Session lifecycle\nsteps=['random id','hardened cookie','rotate on login','idle+absolute expiry','server revoke']\nprint(' -> '.join(steps))",
+    code: "# دورة حياة جلسة\nsteps=['random id','hardened cookie','rotate on login','idle+absolute expiry','server revoke']\nprint(' -> '.join(steps))",
     quiz: [
       {
         questionAr: "جلسة قبل الدخول بقيت نفسها بعد تسجيل الدخول. الخطر؟",
@@ -980,7 +980,7 @@ export const webSecurityUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "# Owner-scoped lookup: IDOR impossible by construction\ndef get_my_order(user, order_id):\n    order = db.query(Order).filter_by(id=order_id, owner_id=user.id).first()\n    if order is None:\n        raise NotFound()  # same response whether absent or another's\n    return order\n# Admin path is separate, explicit, audited:\ndef admin_get_order(admin, order_id):\n    require_role(admin, 'admin'); audit_log(admin, 'view_order', order_id)\n    return db.query(Order).get(order_id)",
+            "# بحث بنطاق مالك: IDOR مستحيل ببناء\ndef get_my_order(user, order_id):\n    order = db.query(Order).filter_by(id=order_id, owner_id=user.id).first()\n    if order is None:\n        raise NotFound()  # نفس استجابة سواء غائب أو لآخر\n    return order\n# مسار إدارة منفصل وصريح ومدقق:\ndef admin_get_order(admin, order_id):\n    require_role(admin, 'admin'); audit_log(admin, 'view_order', order_id)\n    return db.query(Order).get(order_id)",
           explanation: {
             ar: "تقييد بالمالك في الاستعلام يجعل كائن الغير غير موجود عمليًا.",
             en: "Owner-scoping in the query makes another's object practically nonexistent.",
@@ -1073,10 +1073,10 @@ export const webSecurityUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "# Policy sketch: role + ownership + context\ndef can_approve(user, request):\n    if user.role == 'admin': return True\n    return (user.role == 'dept_manager'\n            and request.department == user.department\n            and request.amount <= user.approval_limit\n            and request.requester_id != user.id)  # no self-approval",
+            "# رسم سياسة: دور + ملكية + سياق\ndef can_approve(user, request):\n    if user.role == 'admin': return True\n    return (user.role == 'dept_manager'\n            and request.department == user.department\n            and request.amount <= user.approval_limit\n            and request.requester_id != user.id)  # no self-approval",
           explanation: {
             ar: "قرار مركب: دور وقسم وحد مالي ومنع موافقة ذاتية.",
-            en: "Composite decision: role, department, limit, no self-approval.",
+            en: "Composite decision: role, department, limit, لا موافقة ذاتية.",
           },
           expectedOutput: "approve only within department and limit",
         },
@@ -1110,7 +1110,7 @@ export const webSecurityUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "# Two-account authorization test sketch (lab data)\ndef test_cannot_access_other_users_order(client_a, order_of_b):\n    assert client_a.get(f'/orders/{order_of_b.id}').status_code in (403, 404)\n    assert client_a.patch(f'/orders/{order_of_b.id}', json={'note':'x'}).status_code in (403, 404)\n    assert client_a.delete(f'/orders/{order_of_b.id}').status_code in (403, 404)\ndef test_member_cannot_admin(client_member):\n    assert client_member.get('/admin/users').status_code == 403",
+            "# رسم اختبار تفويض حسابين (بيانات مختبر)\ndef test_cannot_access_other_users_order(client_a, order_of_b):\n    assert client_a.get(f'/orders/{order_of_b.id}').status_code in (403, 404)\n    assert client_a.patch(f'/orders/{order_of_b.id}', json={'note':'x'}).status_code in (403, 404)\n    assert client_a.delete(f'/orders/{order_of_b.id}').status_code in (403, 404)\ndef test_member_cannot_admin(client_member):\n    assert client_member.get('/admin/users').status_code == 403",
           explanation: {
             ar: "اختبار حسابين يحول قاعدة التفويض إلى بوابة إصدار.",
             en: "Two-account tests turn the authorization rule into a release gate.",
@@ -1191,7 +1191,7 @@ export const webSecurityUnit2Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "cat > permission-matrix.txt <<'EOF'\nStudent: view own courses/grades; no edit/delete/export\nInstructor: edit own courses, view own students' grades, scoped export\nAdmin: all operations + MFA + audit log; no self-approval on refunds\nDefault: deny; new path needs matrix row + two-account test\nEOF\ncat permission-matrix.txt",
+          code: "cat > permission-matrix.txt <<'EOF'\nStudent: view own courses/grades; no edit/delete/export\nInstructor: edit own courses, view own students' grades, scoped export\nAdmin: all operations + MFA + audit log; لا موافقة ذاتية on refunds\nDefault: deny; new path needs matrix row + two-account test\nEOF\ncat permission-matrix.txt",
           explanation: {
             ar: "مصفوفة مكتوبة تحكم الكود والاختبار والمراجعة.",
             en: "A written matrix governing code, tests, and review.",
@@ -1283,7 +1283,7 @@ export const webSecurityUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Authorization layers\nlayers=['authn','operation role','object owner','context']\nprint(' -> '.join(layers),'-> allow only if all pass')",
+    code: "# طبقات تفويض\nlayers=['authn','operation role','object owner','context']\nprint(' -> '.join(layers),'-> allow only if all pass')",
     quiz: [
       {
         questionAr: "مستخدم يغير معرف طلب فيرى طلب غيره وهو مسجل دخوله. العيب؟",
@@ -1435,7 +1435,7 @@ export const webSecurityUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "http",
           snippet:
-            "# Strict CSP sketch - tune sources to your app, Report-Only first\nContent-Security-Policy: default-src 'self'; script-src 'self' 'nonce-RANDOM'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.example.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; report-uri /csp-report",
+            "# رسم CSP صارم - اضبط مصادر لتطبيقك، Report-Only أولًا\nContent-Security-Policy: default-src 'self'; script-src 'self' 'nonce-RANDOM'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.example.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; report-uri /csp-report",
           explanation: {
             ar: "سياسة ضيقة بمصادر معدودة وnonce لكل رد.",
             en: "A narrow policy with enumerated sources and per-response nonce.",
@@ -1532,7 +1532,7 @@ export const webSecurityUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "bash",
           snippet:
-            "# Inspect your own site's TLS and HSTS (read-only)\ncurl -sI https://your-own-site.example/ | grep -iE 'strict-transport|content-security|x-content|referrer|permissions'\nopenssl s_client -connect your-own-site.example:443 -servername your-own-site.example </dev/null 2>/dev/null | grep -E 'Protocol|Verify return code'",
+            "# افحص TLS وHSTS موقعك الخاص (قراءة فقط)\ncurl -sI https://your-own-site.example/ | grep -iE 'strict-transport|content-security|x-content|referrer|permissions'\nopenssl s_client -connect your-own-site.example:443 -servername your-own-site.example </dev/null 2>/dev/null | grep -E 'Protocol|Verify return code'",
           explanation: {
             ar: "فحص ترويسات وTLS على نطاقك يكشف الفجوات قبل زوارك.",
             en: "Header and TLS checks on your domain reveal gaps before your visitors do.",
@@ -1570,7 +1570,7 @@ export const webSecurityUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "javascript",
           snippet:
-            "// Default security header bundle (middleware sketch)\nconst headers = {\n  'Content-Security-Policy': \"default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'\",\n  'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',\n  'X-Content-Type-Options': 'nosniff',\n  'Referrer-Policy': 'strict-origin-when-cross-origin',\n  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',\n  'X-Frame-Options': 'DENY',\n};",
+            "// حزمة ترويسة أمان افتراضية (رسم وسيط)\nconst headers = {\n  'Content-Security-Policy': \"default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'\",\n  'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',\n  'X-Content-Type-Options': 'nosniff',\n  'Referrer-Policy': 'strict-origin-when-cross-origin',\n  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',\n  'X-Frame-Options': 'DENY',\n};",
           explanation: {
             ar: "حزمة واحدة مختبرة تطبق باتساق على كل رد.",
             en: "One tested bundle applied consistently to every response.",
@@ -1683,7 +1683,7 @@ export const webSecurityUnit2Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "bash",
-          code: "curl -sI https://your-own-site.example/ | head -30\n# Record: CSP, HSTS, nosniff, Referrer, Permissions, frame headers\n# Check certificate expiry date and TLS version with openssl s_client",
+          code: "curl -sI https://your-own-site.example/ | head -30\n# سجّل: CSP وHSTS وnosniff وReferrer وPermissions وترويسات إطار\n# Check certificate expiry date and TLS version with openssl s_client",
           explanation: {
             ar: "تدقيق قراءة فقط يبني خطة إصلاح مرتبة.",
             en: "A read-only audit building an ordered fix plan.",
@@ -1743,7 +1743,7 @@ export const webSecurityUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Header bundle\nheaders=['CSP','HSTS','nosniff','Referrer-Policy','Permissions-Policy']\nprint(' + '.join(headers))",
+    code: "# حزمة ترويسة\nheaders=['CSP','HSTS','nosniff','Referrer-Policy','Permissions-Policy']\nprint(' + '.join(headers))",
     quiz: [
       {
         questionAr:

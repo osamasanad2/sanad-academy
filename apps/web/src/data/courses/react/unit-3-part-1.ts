@@ -392,13 +392,13 @@ export async function updateLessonTitle(formData: FormData) {
         },
         solution: {
           language: "tsx",
-          code: `// LessonSidebar.tsx (Server Component)
+          code: `// LessonSidebar.tsx (مكوّن خادم)
 import { db } from "@/lib/db";
 import { LessonSearchList } from "./LessonSearchList";
 
 export async function LessonSidebar() {
   const rows = await db.lessons.list();
-  // Pass only minimal serializable fields (DTO)
+  // مرّر حقولًا قابلة تسلسل أدنى فقط (DTO)
   const items = rows.map((row) => ({
     id: row.id,
     slug: row.slug,
@@ -408,7 +408,7 @@ export async function LessonSidebar() {
   return <LessonSearchList items={items} />;
 }
 
-// LessonSearchList.tsx (Client Component leaf)
+// LessonSearchList.tsx (ورقة مكوّن عميل)
 "use client";
 import { useState } from "react";
 
@@ -481,8 +481,8 @@ export function LessonSearchList({ items }: { items: LessonItem[] }) {
       },
     ],
     playgroundMode: "readonly",
-    code: `// Composition pattern: Server Component parent wraps Server content in a Client shell
-// In a real RSC framework (e.g. Next.js App Router), this splits into two files:
+    code: `// نمط تركيب: أب مكوّن خادم يغلّف محتوى خادم في هيكل عميل
+// في إطار RSC حقيقي (مثل Next.js App Router)، هذا ينقسم ملفين:
 //   - ServerDashboard.tsx (Server Component — zero bundle)
 //   - CollapsibleCard.tsx ('use client' — interactive toggle)
 
@@ -965,7 +965,7 @@ export function StudentDashboard({ studentId }: { studentId: string }) {
     playgroundMode: "readonly",
     code: `import { useActionState } from "react";
 
-// Expected errors returned as data via React 19 useActionState
+// أخطاء متوقعة معادة كبيانات عبر React 19 useActionState
 type FormState = { error: string | null; savedName: string | null };
 
 async function saveDisplayName(
@@ -1380,7 +1380,7 @@ export function LessonSearchResults({ query }: { query: string }) {
         solution: {
           language: "tsx",
           code: `export async function loadCourseBundle(id: string) {
-  // Start both independent fetches immediately (max(200, 300) = 300ms)
+  // ابدأ جلبين مستقلين فورًا (max(200, 300) = 300ms)
   const [course, reviews] = await Promise.all([
     getCourse(id),
     getReviews(id),
@@ -1388,7 +1388,7 @@ export function LessonSearchResults({ query }: { query: string }) {
 
   if (!course) return null;
 
-  // Genuine dependency: needs course.instructorId (250ms -> total ~550ms instead of 750ms)
+  // اعتمادية حقيقية: يحتاج course.instructorId (250ms -> كلي ~550ms بدل 750ms)
   const instructor = await getInstructor(course.instructorId);
   return { course, reviews, instructor };
 }`,
@@ -1437,7 +1437,7 @@ export function LessonSearchResults({ query }: { query: string }) {
     playgroundMode: "readonly",
     code: `import { useEffect, useState } from "react";
 
-// Parallel fetch + AbortController cleanup pattern
+// نمط جلب متوازٍ + تنظيف AbortController
 export function CourseDashboardPreview({ courseId }: { courseId: string }) {
   const [status, setStatus] = useState<"idle" | "loading" | "ready">("idle");
   const [summary, setSummary] = useState<{ title: string; count: number } | null>(null);
@@ -1446,7 +1446,7 @@ export function CourseDashboardPreview({ courseId }: { courseId: string }) {
     const controller = new AbortController();
     setStatus("loading");
 
-    // In production: replace with Server Component Promise.all or TanStack Query
+    // في إنتاج: استبدل بـPromise.all مكوّن خادم أو TanStack Query
     Promise.all([
       Promise.resolve({ title: \`React Track #\${courseId}\` }),
       Promise.resolve({ count: 12 }),

@@ -374,7 +374,7 @@ segment IoT impact/effort 1.3`,
       },
     ],
     playgroundMode: "readonly",
-    code: '# Sanad Academy — Cybersecurity demo: quick wins first\nfixes=[("MFA",5,1),("segmentation",4,3)]\nfor n,i,e in sorted(fixes,key=lambda f:-(f[1]/f[2])): print(n)',
+    code: '# أكاديمية سند — عرض أمن سيبراني: مكاسب سريعة أولًا\nfixes=[("MFA",5,1),("segmentation",4,3)]\nfor n,i,e in sorted(fixes,key=lambda f:-(f[1]/f[2])): print(n)',
     quiz: [
       {
         questionAr:
@@ -831,7 +831,7 @@ docs/ethics 5`,
       },
     ],
     playgroundMode: "readonly",
-    code: '# Sanad Academy — Cybersecurity demo: capstone rubric\nrubric = [15,15,15,15,15,10,10,5]\nprint("rubric total:", sum(rubric))',
+    code: '# أكاديمية سند — عرض أمن سيبراني: سلّم مشروع ختامي\nrubric = [15,15,15,15,15,10,10,5]\nprint("rubric total:", sum(rubric))',
     quiz: [
       {
         questionAr:
@@ -1287,7 +1287,7 @@ learn: controls + training`,
       },
     ],
     playgroundMode: "readonly",
-    code: '# Sanad Academy — Cybersecurity demo: career plan\nplan = ["foundations","lab projects","certification","portfolio","apply"]\nprint(" -> ".join(plan))',
+    code: '# أكاديمية سند — عرض أمن سيبراني: خطة مهنة\nplan = ["foundations","lab projects","certification","portfolio","apply"]\nprint(" -> ".join(plan))',
     quiz: [
       {
         questionAr:
