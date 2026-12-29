@@ -71,7 +71,7 @@ export const socUnit3Part1Lessons: CourseLesson[] = [
             ar: "احتواء قصير وطويل واستئصال بمراجعات زمنية معلنة.",
             en: "Short/long containment and eradication with declared time reviews.",
           },
-          expectedOutput: "short        isolate file server (now)",
+          expectedOutput: "short        isolate file server (now)\nlong         clean replacement + monitoring (review 7d)\neradication  rebuild original from trusted image (after scope)",
         },
         table: {
           title: {
@@ -206,7 +206,7 @@ export const socUnit3Part1Lessons: CourseLesson[] = [
             en: "Decision log with trade-off and authority per fateful decision.",
           },
           expectedOutput:
-            "14:05 isolate fs2 | service down vs spread | commander",
+            "14:05 isolate fs2 | service down vs spread | commander\n15:20 clean replacement live | speed vs full scope | ops lead",
         },
         callout: {
           kind: "warning",
@@ -531,7 +531,7 @@ export const socUnit3Part1Lessons: CourseLesson[] = [
             en: "Volatility-ordered collection documenting tool, time, executor per step.",
           },
           expectedOutput:
-            "1. collect live connections - document tool/time/executor",
+            "1. collect live connections - document tool/time/executor\n2. collect running processes - document tool/time/executor\n3. collect memory - document tool/time/executor\n4. collect sessions - document tool/time/executor\n5. collect disk logs - document tool/time/executor\n6. collect disk image - document tool/time/executor\n7. collect cloud exports - document tool/time/executor",
         },
         table: {
           title: {
@@ -992,7 +992,7 @@ export const socUnit3Part1Lessons: CourseLesson[] = [
             ar: "إيقاع تواصل لكل جمهور بحسب حاجته والتزامه.",
             en: "Communication cadence per audience by need and obligation.",
           },
-          expectedOutput: "technical team   hourly",
+          expectedOutput: "technical team   hourly\nmanagement       at decisions + 4h\nemployees        action instructions as needed\ncustomers        on confirmed impact\nregulator        legal deadline",
         },
         table: {
           title: {
@@ -1551,7 +1551,7 @@ export const socUnit3Part1Lessons: CourseLesson[] = [
             ar: "حقنات متدرجة تجبر قرارات صلاحيات وتواصل وقانون معًا.",
             en: "Graduated injects forcing authority, communication, and legal decisions together.",
           },
-          expectedOutput: "00:00 phishing report, 1 mailbox",
+          expectedOutput: "00:00 phishing report, 1 mailbox\n00:20 campaign in 214 mailboxes, 2 submitters\n00:45 customer asks: was our data taken?\n01:10 regulator deadline in 24h, scope incomplete\n01:30 media inquiry with partial leaked facts",
         },
         callout: {
           kind: "tip",
@@ -1588,7 +1588,7 @@ export const socUnit3Part1Lessons: CourseLesson[] = [
             ar: "بطاقة قياس تمرين بأزمنة قرار وفجوات معدودة لا انطباعات.",
             en: "Exercise scorecard with decision times and counted gaps, not impressions.",
           },
-          expectedOutput: "containment decision (min)         18",
+          expectedOutput: "containment decision (min)         18\nseverity declared (min)            25\nownerless questions                4\nmessage inconsistencies            2",
         },
         callout: {
           kind: "warning",

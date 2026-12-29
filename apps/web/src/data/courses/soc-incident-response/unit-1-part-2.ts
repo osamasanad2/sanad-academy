@@ -205,7 +205,7 @@ export const socUnit1Part2Lessons: CourseLesson[] = [
             ar: "دقة كل قاعدة تقرر بقاءها أو ضبطها أو تقاعدها.",
             en: "Each rule's precision decides keep, tune, or retire.",
           },
-          expectedOutput: "protection disabled    precision=41.7% -> keep",
+          expectedOutput: "protection disabled    precision=41.7% -> keep\nodd hour login         precision=0.2% -> tune or retire\nnew admin account      precision=33.3% -> keep",
         },
         callout: {
           kind: "warning",
@@ -521,7 +521,7 @@ export const socUnit1Part2Lessons: CourseLesson[] = [
             ar: "تنبيه متوسط على أصل حساس يتقدم عاليًا على جهاز اختبار.",
             en: "A medium alert on a sensitive asset outranks high on a test box.",
           },
-          expectedOutput: "AV disabled, file server   score=13.4",
+          expectedOutput: "AV disabled, file server   score=13.4\nexport spike, payments     score=10.2\nodd login, test box        score=1.8",
         },
         table: {
           title: {
@@ -618,7 +618,7 @@ export const socUnit1Part2Lessons: CourseLesson[] = [
             ar: "قالب توثيق قصير بحقول ثابتة يصمد تحت ضغط المناوبة.",
             en: "A short fixed-field documentation template survives shift pressure.",
           },
-          expectedOutput: "saw       : AV disabled file-server-2 14:03 UTC",
+          expectedOutput: "saw       : AV disabled file-server-2 14:03 UTC\nverified  : change ticket CHG-118 approved window\ndecision  : close benign\nreopen_if : recurs outside window or on other hosts",
         },
         callout: {
           kind: "tip",
@@ -655,7 +655,7 @@ export const socUnit1Part2Lessons: CourseLesson[] = [
             ar: "تجميع النسخ المتكررة في قضية واحدة ينقذ المناوبة من الغرق.",
             en: "Grouping repeated copies into one case saves the shift from drowning.",
           },
-          expectedOutput: "scan on fw: 800 alerts -> 1 case",
+          expectedOutput: "scan on fw: 800 alerts -> 1 case\nlogin on idp: 40 alerts -> 1 case\nav_off on fs2: 3 alerts -> 1 case",
         },
         callout: {
           kind: "warning",
@@ -973,7 +973,7 @@ export const socUnit1Part2Lessons: CourseLesson[] = [
             ar: "صلة وحداثة وثقة ترتب المؤشرات قبل أي حظر.",
             en: "Relevance, freshness, and confidence rank indicators before any block.",
           },
-          expectedOutput: "domain-a   score=4.2 -> retro-hunt now",
+          expectedOutput: "domain-a   score=4.2 -> retro-hunt now\nip-old     score=0.1 -> watch or discard\nhash-b     score=2.4 -> retro-hunt now",
         },
         table: {
           title: {
@@ -1107,7 +1107,7 @@ export const socUnit1Part2Lessons: CourseLesson[] = [
             ar: "حد الأتمتة يرسمه أثر الخطأ لا سرعة التنفيذ.",
             en: "Automation's limit is drawn by error impact, not execution speed.",
           },
-          expectedOutput: "auto     enrich alert context",
+          expectedOutput: "auto     enrich alert context\nauto     open ticket\nauto     purge phishing copies\napprove  isolate prod server\napprove  disable admin account",
         },
         callout: {
           kind: "warning",

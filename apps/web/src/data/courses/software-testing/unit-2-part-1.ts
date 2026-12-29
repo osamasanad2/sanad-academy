@@ -539,13 +539,13 @@ export const softwareTestingUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "def total(price, rate):\n    capped = min(rate, 0.50)\n    return price * (1 - capped)\n\ndef test_discount_caps_at_fifty_percent():\n    price, rate = 100, 0.60      # arrange\n    result = total(price, rate)  # act\n    assert result == 50          # assert",
+            "def total(price, rate):\n    capped = min(rate, 0.50)\n    return price * (1 - capped)\n\ndef test_discount_caps_at_fifty_percent():\n    price, rate = 100, 0.60      # arrange\n    result = total(price, rate)  # act\n    assert result == 50          # assert\ntest_discount_caps_at_fifty_percent()\nprint(\"1 passed\")",
           explanation: {
             ar: "اختبار وحدة بسلوك واحد واسم يروي قاعدة سقف الخصم.",
             en: "One-behavior unit test whose name tells the discount cap rule.",
           },
           expectedOutput:
-            ".                                                                        [100%]\n1 passed",
+            "1 passed",
         },
         table: {
           title: {

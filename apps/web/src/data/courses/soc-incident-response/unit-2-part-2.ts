@@ -71,7 +71,7 @@ export const socUnit2Part2Lessons: CourseLesson[] = [
             ar: "فشل مصادقة البريد واختلاف عنوان الرد إشارتا انتحال قويتان.",
             en: "Mail authentication failures and differing reply-to are strong impersonation signals.",
           },
-          expectedOutput: "auth failures: ['SPF', 'DKIM', 'DMARC']",
+          expectedOutput: "auth failures: ['SPF', 'DKIM', 'DMARC']\nreply-to differs: True",
         },
         table: {
           title: {
@@ -168,7 +168,7 @@ export const socUnit2Part2Lessons: CourseLesson[] = [
             ar: "أرقام الحملة من التسليم إلى إدخال البيانات ترسم خطة الاحتواء.",
             en: "Campaign numbers from delivery to credential submission draw the containment plan.",
           },
-          expectedOutput: "delivered                214",
+          expectedOutput: "delivered                214\npurged                   198\nclicked                  9\nsubmitted_credentials    2\nopened_attachment        1",
         },
         callout: {
           kind: "note",
@@ -626,7 +626,7 @@ export const socUnit2Part2Lessons: CourseLesson[] = [
             ar: "انحراف الرفع عن خط أساس الأصل ينبه لا الرقم المطلق.",
             en: "Upload deviation from asset baseline alerts, not the absolute number.",
           },
-          expectedOutput: "ws-accountant    60x baseline ALERT",
+          expectedOutput: "ws-accountant    60x baseline ALERT\nbackup-server    1x baseline ok\nfile-server      1x baseline ok",
         },
         callout: {
           kind: "warning",
@@ -984,7 +984,7 @@ export const socUnit2Part2Lessons: CourseLesson[] = [
             ar: "محور إجراءات حساسة في سجل التدقيق يكشف انفجار الصلاحيات.",
             en: "Sensitive-action pivot in the audit log reveals permission explosion.",
           },
-          expectedOutput: "key-7 SENSITIVE CreateUser",
+          expectedOutput: "key-7 SENSITIVE CreateUser\nkey-7 SENSITIVE AttachAdminPolicy\nkey-7 SENSITIVE OpenSecurityGroup",
         },
         table: {
           title: {
@@ -1118,7 +1118,7 @@ export const socUnit2Part2Lessons: CourseLesson[] = [
             ar: "مراجعة تطبيقات مرتبطة بصلاحيات واسعة تكشف ثباتًا صامتًا.",
             en: "Reviewing widely-permissioned linked apps reveals silent persistence.",
           },
-          expectedOutput: "notes-helper     mail.read              ok",
+          expectedOutput: "notes-helper     mail.read              ok\nunknown-sync     mail.read files.all    REVIEW\ncalendar-tool    calendar.read          ok",
         },
         callout: {
           kind: "tip",

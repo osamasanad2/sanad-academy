@@ -71,7 +71,7 @@ export const socUnit3Part2Lessons: CourseLesson[] = [
             ar: "بطاقة مقاييس متوازنة زمنًا وجودة وتغطية وصحة معًا.",
             en: "Balanced scorecard of time, quality, coverage, health together.",
           },
-          expectedOutput: "MTTD hours                   26",
+          expectedOutput: "MTTD hours                   26\ntriage median min            18\ncontainment median hours     3.5\nrule precision               0.34\npriority coverage            0.78\nsource health                0.97",
         },
         table: {
           title: {
@@ -209,7 +209,7 @@ export const socUnit3Part2Lessons: CourseLesson[] = [
             ar: "إشارات إرهاق فريق تقاس وتعالج تنظيميًا قبل أخطاء واستقالات.",
             en: "Team burnout signals measured and treated organizationally before errors and resignations.",
           },
-          expectedOutput: "chronic overtime weeks         9",
+          expectedOutput: "chronic overtime weeks         9\ndecision precision trend       -0.12\nteam turnover                  0.35\nnoisy rule share               0.58",
         },
         callout: {
           kind: "warning",
@@ -669,7 +669,7 @@ export const socUnit3Part2Lessons: CourseLesson[] = [
             ar: "خطة تراكم مهارة ومعرض أعمال عبر أربعة أرباع.",
             en: "Skill and portfolio accumulation plan across four quarters.",
           },
-          expectedOutput: "Q1 lab + triage drills + 4 reports",
+          expectedOutput: "Q1 lab + triage drills + 4 reports\nQ2 detection rules with precision + playbook\nQ3 hunting hypotheses + tabletop design\nQ4 portfolio polish + interview stories",
         },
         callout: {
           kind: "note",

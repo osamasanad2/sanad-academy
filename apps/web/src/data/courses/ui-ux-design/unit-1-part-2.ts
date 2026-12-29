@@ -159,7 +159,7 @@ export const uiUxUnit1Part2Lessons: CourseLesson[] = [
             ar: "نسب نجاح ومباشرة في اختبار شجرة.",
             en: "Success and directness rates in a tree test.",
           },
-          expectedOutput: "success % 72.0",
+          expectedOutput: "success % 72.0\ndirect % 48.0",
         },
         callout: {
           kind: "tip",
@@ -653,7 +653,7 @@ export const uiUxUnit1Part2Lessons: CourseLesson[] = [
             ar: "هجر كل خطوة يحدد أولوية إعادة التصميم.",
             en: "Per-step abandonment sets redesign priority.",
           },
-          expectedOutput: "details -> pay: lost 280 (34%)",
+          expectedOutput: "pick time -> details: lost 180 (18%)\ndetails -> pay: lost 280 (34%)\npay -> confirmed: lost 30 (6%)",
         },
         callout: {
           kind: "note",
