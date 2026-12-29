@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "format": "prettier --write .",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "check:interactives": "node scripts/check-interactive-keys.mjs"
   },
   "dependencies": {
     "next": "16.5.0",
