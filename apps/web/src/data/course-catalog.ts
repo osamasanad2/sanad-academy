@@ -110,6 +110,10 @@ import { csFoundationsUnit3Lessons } from "@/data/courses/computer-science-found
 import { socUnit1Lessons } from "@/data/courses/soc-incident-response/unit-1-operations-detection";
 import { socUnit2Lessons } from "@/data/courses/soc-incident-response/unit-2-investigation-response";
 import { socUnit3Lessons } from "@/data/courses/soc-incident-response/unit-3-recovery-capstone";
+import { windowsUnit1Lessons } from "@/data/courses/windows-security/unit-1-endpoint-foundations";
+import { windowsUnit2Lessons } from "@/data/courses/windows-security/unit-2-permissions-identity-policy";
+import { windowsUnit3Lessons } from "@/data/courses/windows-security/unit-3-monitoring-server-recovery";
+import { windowsUnit4Lessons } from "@/data/courses/windows-security/unit-4-ad-lab-capstone";
 import { cloudSecurityUnit1Lessons } from "@/data/courses/cloud-security/unit-1-foundations-identity";
 import { cloudSecurityUnit2Lessons } from "@/data/courses/cloud-security/unit-2-platform-devsecops";
 import { cloudSecurityUnit3Lessons } from "@/data/courses/cloud-security/unit-3-operations-governance";
@@ -1536,6 +1540,44 @@ export const courseCatalog: Course[] = [
       ...cloudSecurityUnit1Lessons,
       ...cloudSecurityUnit2Lessons,
       ...cloudSecurityUnit3Lessons,
+    ],
+  },
+  {
+    slug: "windows-security",
+    code: "WinSec",
+    playgroundMode: "readonly",
+    languageLabel: "Windows Security / PowerShell & Active Directory",
+    titleAr:
+      "أمن Windows وActive Directory (Windows and Active Directory Security): من أول عملية إلى مختبر مجال محصّن",
+    titleEn:
+      "Windows and Active Directory Security: From Your First Process to a Hardened Domain Lab",
+    descriptionAr:
+      "مسار جامعي متخصص دفاعي في مختبرات معزولة مصرحة فقط: معمارية Windows والعمليات والخدمات، السجل Registry، سجلات الأحداث وقنواتها، PowerShell للأمن والإدارة، Microsoft Defender وقواعد ASR، جدار Windows، صلاحيات NTFS وACL، مستخدمون ومجموعات محلية، سياسات المجموعة GPO، Active Directory والمجالات والوحدات التنظيمية، Kerberos وLDAP وNTLM ومقارنات دفاعية، تحصين بـWindows LAPS وأقل صلاحية وتعطيل بروتوكولات قديمة، سياسة تدقيق وإعادة توجيه أحداث وSysmon بمدخل، إدارة Windows Server وDNS/DHCP بمدخل أمني، نسخ احتياطي واسترداد وتحديثات وBitLocker وحماية اعتماد، ثم مختبر AD معزول خطوة خطوة بتراخيص تقييمية صادقة وتمارين تحصين وكشف واسترداد، ومشروع تحصين ختامي بسلم تقييم 100 نقطة وبوابات وحدات 60% وشهادة إتمام مسار تحضيري، بتفاعلي في الدرس الأول.",
+    descriptionEn:
+      "A university-level defensive specialized track in authorized isolated labs only: Windows architecture, processes and services; the Registry; event logs and channels; PowerShell for security and administration; Microsoft Defender and ASR rules; Windows Firewall; NTFS permissions and ACLs; local users and groups; Group Policy; Active Directory, domains, and OUs; Kerberos, LDAP, and NTLM with defensive comparisons; hardening with Windows LAPS, least privilege, and legacy-protocol removal; audit policy, event forwarding, and a Sysmon introduction; Windows Server administration and DNS/DHCP security introductions; backup, recovery, patching, BitLocker, and credential protection; then a step-by-step isolated AD lab with honest evaluation licensing, hardening, detection, and restore exercises, and a capstone hardening project with a 100-point rubric, 60% unit gates, a preparatory-track completion certificate, and an interactive in the first lesson.",
+    levelAr: "متوسط إلى متقدم",
+    levelEn: "Intermediate to advanced",
+    roadmapAr: [
+      "معمارية وعمليات وخدمات وسجل وسجلات أحداث",
+      "PowerShell وDefender/ASR وجدار Windows",
+      "NTFS وACL ومستخدمون محليون وGPO",
+      "Active Directory وKerberos/LDAP/NTLM وتحصين LAPS",
+      "تدقيق وSysmon وخادم وDNS/DHCP ونسخ واسترداد",
+      "مختبر AD معزول وتمارين ومشروع ختامي بروبرك 100",
+    ],
+    roadmapEn: [
+      "Architecture, processes, services, Registry, event logs",
+      "PowerShell, Defender/ASR, and Windows Firewall",
+      "NTFS/ACL, local users, and Group Policy",
+      "Active Directory, Kerberos/LDAP/NTLM, LAPS hardening",
+      "Auditing, Sysmon, Server, DNS/DHCP, backup and recovery",
+      "Isolated AD lab, exercises, and 100-point capstone",
+    ],
+    lessons: [
+      ...windowsUnit1Lessons,
+      ...windowsUnit2Lessons,
+      ...windowsUnit3Lessons,
+      ...windowsUnit4Lessons,
     ],
   },
   {

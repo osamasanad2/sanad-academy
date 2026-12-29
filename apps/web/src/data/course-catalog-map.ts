@@ -485,9 +485,12 @@ export const courseCatalogMap: CourseDomain[] = [
       {
         slug: "windows-security",
         code: "WinSec",
-        titleAr: "أمن Windows وActive Directory",
-        titleEn: "Windows and Active Directory security",
-        status: "planned",
+        titleAr:
+          "أمن Windows وActive Directory (Windows and Active Directory Security): من أول عملية إلى مختبر مجال محصّن",
+        titleEn:
+          "Windows and Active Directory security: from your first process to a hardened domain lab",
+        status: "available",
+        href: "/courses/windows-security",
       },
     ],
   },
