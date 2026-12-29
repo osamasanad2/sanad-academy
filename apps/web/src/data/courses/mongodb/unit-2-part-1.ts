@@ -196,6 +196,31 @@ export const mongodbUnit2Part1Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "قرار تضمين بثلاثة أسئلة: نمو ووصول واتساق",
+          en: "The embed decision in three questions: growth, access, consistency",
+        },
+        paragraphs: {
+          ar: [
+            "ضمّن ما يُقرأ معًا وينمو بحد معلوم: بنود طلب داخل الطلب لأنها تولد معه ولا تتغير بعده وتُقرأ دائمًا معه. وارجع لما ينمو بلا حد أو يُشارك أو يتغير مستقلًا: تعليقات منشور قد تصبح ملايين فتضخّم مستندًا واحدًا لحد ستة عشر ميغابايت، وبيانات عميل تتغير فيجب ألا تتكرر في ألف طلب قديم. في الكود طلب مضمّن البنود ومرجع عميل؛ لاحظ أن اسم العميل وقت الطلب قد يُنسخ قصدًا كحقيقة تاريخية، تكرار واعٍ موثق لا إهمال.",
+            "واسأل عن نمط وصولك أولًا: ما الاستعلامات الأكثر تكرارًا وكلفة؟ نمذج لها، لا لشكل كيانات نظري. تضمين يسرّع قراءة واحدة ويبطئ تحديثًا منتشرًا، ومرجع يبقي مصدرًا واحدًا بكلفة ربط عند القراءة. وكل تكرار واعٍ يحتاج خطة اتساق: من يحدّث النسخ ومتى وبأي تأخر مقبول؟ تكرار بلا خطة قنبلة اختلاف بيانات. راجع النموذج عند نمو حقيقي؛ نموذج مثالي لألف مستخدم قد ينهار عند مليون.",
+          ],
+          en: [
+            "Embed what is read together and grows with a known bound: order items inside the order because they are born with it, do not change after, and are always read with it. Reference what grows unboundedly, is shared, or changes independently: post comments may become millions inflating one document toward the sixteen-megabyte limit, and customer data changes so must not repeat in a thousand old orders. In the code, an order with embedded items and a customer reference; notice the customer name at order time may be copied deliberately as historical fact, conscious documented duplication, not negligence.",
+            "Ask about your access pattern first: what are the most frequent and costly queries? Model for them, not for a theoretical entity shape. Embedding speeds one read and slows widespread updates; referencing keeps one source at join cost on read. Every conscious duplication needs a consistency plan: who updates copies, when, with what acceptable lag? Duplication without a plan is a data-divergence bomb. Review the model at real growth; a model perfect for a thousand users may collapse at a million.",
+          ],
+        },
+        code: {
+          language: "javascript",
+          snippet: "// mongosh: embed items, reference customer\ndb.orders.insertOne({\n  customerId: ObjectId(\"64b000000000000000000001\"),\n  customerNameAtOrder: \"Sara\",   // conscious historical copy\n  items: [ { title: \"Clean Code\", price: 120, qty: 1 },\n           { title: \"Refactoring\", price: 140, qty: 2 } ],\n  total: 400, status: \"paid\"\n})\ndb.orders.findOne({}, { items: 1, total: 1, _id: 0 })",
+          explanation: {
+            ar: "بنود الطلب مضمّنة لأنها تولد وتموت معه، والعميل مرجع لأنه يتغير مستقلًا، واسمه منسوخ قصدًا كحقيقة تاريخية.",
+            en: "Order items are embedded because they are born and die with it, the customer is a reference because they change independently, and their name is copied deliberately as historical fact.",
+          },
+          expectedOutput: "{ items: [ { title: 'Clean Code', price: 120, qty: 1 },\n           { title: 'Refactoring', price: 140, qty: 2 } ],\n  total: 400 }",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -610,6 +635,31 @@ export const mongodbUnit2Part1Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "تحقق مخطط يرفض الفوضى عند الباب",
+          en: "Schema validation refusing chaos at the door",
+        },
+        paragraphs: {
+          ar: [
+            "مرونة MongoDB بلا تحقق تتحول لحقول بأسماء متعددة وأنواع متضاربة تكتشفها تقارير لاحقة. تحقق مخطط بـ$jsonSchema يفرض حقولًا لازمة وأنواعًا ومديات عند كل كتابة، فيُرفض كتاب بسعر نصي أو بلا عنوان فورًا برسالة واضحة. في الكود قاعدة تحقق على مجموعة كتب ومحاولة إدخال فاسدة تُرفض؛ لاحظ أن التحقق لا يصلح بيانات قديمة فاسدة، فتحتاج تدقيقًا وتنظيفًا قبل تفعيله صارمًا على مجموعة قائمة.",
+            "وأنماط تصميم تحل مشاكل قياس: Bucket يجمع قياسات زمنية في مستندات فترات بدل مستند لكل نبضة، وComputed يخزن مجموعًا محسوبًا يقرأ كثيرًا ويتحدث نادرًا، وSubset يبقي أحدث عناصر في مستند رئيسي وأرشيفًا منفصلًا، وPolymorphic يوحد منتجات بأنواع مختلفة في مجموعة واحدة بحقل نوع. كل نمط مقايضة قراءة وكتابة وتعقيد؛ لا تطبقه استباقيًا بلا مشكلة مقاسة، فتعقيد بلا ألم دين صيانة.",
+          ],
+          en: [
+            "MongoDB flexibility without validation becomes fields with multiple names and conflicting types discovered by later reports. Schema validation with $jsonSchema enforces required fields, types, and ranges at every write, so a book with text price or no title is refused immediately with a clear message. In the code, a validation rule on the books collection and a corrupt insert attempt refused; notice validation does not fix old corrupt data, so you need audit and cleaning before enabling it strictly on an existing collection.",
+            "Design patterns solve scale problems: Bucket groups time measurements into period documents instead of one per tick, Computed stores a calculated total read often and updated rarely, Subset keeps newest items in a main document with separate archive, and Polymorphic unifies differently-typed products in one collection with a type field. Each pattern trades read, write, and complexity; do not apply it preemptively without a measured problem, because complexity without pain is maintenance debt.",
+          ],
+        },
+        code: {
+          language: "javascript",
+          snippet: "// mongosh\ndb.runCommand({ collMod: \"books\", validator: { $jsonSchema: {\n  bsonType: \"object\", required: [\"title\", \"price\"],\n  properties: { title: { bsonType: \"string\" },\n                price: { bsonType: \"number\", minimum: 0 } } } } })\ntry {\n  db.books.insertOne({ title: \"Bad\", price: \"free\" })\n} catch (e) { print(\"rejected:\", e.codeName) }",
+          explanation: {
+            ar: "قاعدة تحقق تفرض عنوانًا نصيًا وسعرًا رقميًا غير سالب، فيُرفض إدخال سعر نصي عند الباب بدل اكتشافه في تقرير.",
+            en: "A validation rule enforces a text title and non-negative numeric price, so a text-price insert is refused at the door instead of discovered in a report.",
+          },
+          expectedOutput: "rejected: DocumentValidationFailure",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -1014,6 +1064,31 @@ export const mongodbUnit2Part1Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "explain بيدك: فحص مجموعة كاملة مقابل فهرس",
+          en: "Explain by hand: collection scan versus index",
+        },
+        paragraphs: {
+          ar: [
+            "استعلام بلا فهرس يفحص كل مستند في المجموعة، وفهرس على حقل الشرط يقفز للمطابق مباشرة. explain بأرقام: مستندات مفحوصة مقابل معادة، ومرحلة COLLSCAN تعني فحصًا كاملًا وIXSCAN تعني فهرسًا. في الكود مقارنة قبل فهرس مؤلف وبعده؛ نسبة مفحوص لمعاد قريبة من واحد هدف صحي، وألف لواحد يعني فهرسًا ناقصًا أو شرطًا غير قابل للفهرسة كتعبير منتظم بلا بادئة.",
+            "وفهرس مركب ترتيبه مهم: مساواة أولًا ثم فرز ثم مدى، قاعدة ESR العملية. وفريد يفرض عدم تكرار كبريد مستخدم، وجزئي يفهرس شريحة حية فقط فيصغر، ومتعدد مفاتيح يفهرس عناصر مصفوفة. وكل فهرس كلفة كتابة وذاكرة، ففهرس لا يخدم استعلامًا حقيقيًا عبء. راجع فهارس غير مستخدمة دوريًا واحذفها، وقِس قبل إضافة وبعدها على بيانات بحجم إنتاجي؛ فهرس على ألف مستند تجريبي لا يثبت شيئًا عن مليون.",
+          ],
+          en: [
+            "A query without an index examines every document in the collection; an index on the condition field jumps straight to matches. Explain in numbers: documents examined versus returned, with COLLSCAN meaning full scan and IXSCAN meaning index. The code compares before and after an author index; an examined-to-returned ratio near one is a healthy goal, and a thousand to one means a missing index or a non-indexable condition like a regular expression without prefix.",
+            "Compound index order matters: equality first, then sort, then range — the practical ESR rule. Unique enforces non-duplication like user email, partial indexes only a live slice so it stays small, and multikey indexes array elements. Every index costs write and memory, so an index serving no real query is burden. Review unused indexes periodically and drop them, and measure before and after adding on production-sized data; an index on a thousand test documents proves nothing about a million.",
+          ],
+        },
+        code: {
+          language: "javascript",
+          snippet: "// mongosh\nlet e = db.books.find({ author: \"Martin\" }).explain(\"executionStats\")\nprint(\"before index stage:\", e.queryPlanner.winningPlan.stage,\n      \"examined:\", e.executionStats.totalDocsExamined)\ndb.books.createIndex({ author: 1, price: 1 })\ne = db.books.find({ author: \"Martin\" }).explain(\"executionStats\")\nprint(\"after index examined:\", e.executionStats.totalDocsExamined,\n      \"returned:\", e.executionStats.nReturned)",
+          explanation: {
+            ar: "explain يكشف فحصًا كاملًا قبل الفهرس ومستندات مفحوصة بقدر المعادة بعده، فيُقاس أثر الفهرس لا يُخمن.",
+            en: "Explain reveals a full scan before the index and examined documents equal to returned after it, so index effect is measured, not guessed.",
+          },
+          expectedOutput: "before index stage: COLLSCAN examined: 5\nafter index examined: 1 returned: 1",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -1393,6 +1468,31 @@ export const mongodbUnit2Part1Lessons: CourseLesson[] = [
             ar: "تقارير ثقيلة متكررة قد تحتاج فهرسًا أو محسوبًا مسبقًا أو تشغيلًا مجدولًا.",
             en: "Repeated heavy reports may need indexes, precomputation, or scheduled runs.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "خط تجميع بمراحل: صفِّ مبكرًا وجمّع واشكل",
+          en: "Pipeline in stages: filter early, group, shape",
+        },
+        paragraphs: {
+          ar: [
+            "خط التجميع مراحل متسلسلة يمر فيها كل مستند: $match يصفّي مبكرًا فيقلل عمل كل مرحلة بعده ويستفيد من فهرس، و$group يجمع بمفتاح ويحسب عدًا ومجموعًا ومتوسطًا، و$project يشكل مخرج التقرير، و$sort و$limit لأعلى نتائج. في الكود إيراد كل مؤلف من كتب مباعة؛ لاحظ أن $match أولًا ليس ترتيبًا تجميليًا بل فرق أداء على ملايين المستندات، وأن $group بلا مفتاح يجمع الكل في صف إجمالي واحد.",
+            "وأخطاء شائعة: تجميع قبل تصفية فيحسب ما سيرمى، ومتوسط متوسطات بدل مجموع على عدد، ونسيان أن $sum بواحد يعدّ وبقيمة حقل يجمع. وابنِ خطك مرحلة مرحلة مشغّلًا بعد كل إضافة ومراقبًا مخرجًا وسيطًا؛ خط من عشر مراحل يكتب دفعة واحدة ويخطئ لا يُصحح. وتجميع تقارير ثقيلة متكررة قد يستحق نتيجة مخزنة محدثة دوريًا بدل حساب حي يزاحم كتابات إنتاج.",
+          ],
+          en: [
+            "An aggregation pipeline is sequential stages each document passes: $match filters early reducing every later stage's work and using an index, $group groups by key computing count, sum, and average, $project shapes report output, and $sort with $limit for top results. In the code, revenue per author from sold books; notice $match first is not cosmetic order but a performance difference on millions of documents, and $group with no key aggregates all into one total row.",
+            "Common errors: grouping before filtering computing what will be discarded, averaging averages instead of sum over count, and forgetting $sum with one counts while with a field value sums. Build your pipeline stage by stage, running after each addition and watching intermediate output; a ten-stage pipeline written at once and erring cannot be debugged. Heavy repeated report aggregation may deserve a stored result refreshed periodically instead of live computation competing with production writes.",
+          ],
+        },
+        code: {
+          language: "javascript",
+          snippet: "// mongosh\ndb.orders.aggregate([\n  { $match: { status: \"paid\" } },\n  { $unwind: \"$items\" },\n  { $group: { _id: \"$items.title\",\n              copies: { $sum: \"$items.qty\" },\n              revenue: { $sum: { $multiply: [\"$items.price\", \"$items.qty\"] } } } },\n  { $sort: { revenue: -1 } }\n])",
+          explanation: {
+            ar: "تصفية مدفوع أولًا ثم تفكيك بنود وتجميع بعنوان الكتاب ينتج نسخًا وإيرادًا لكل كتاب مرتبًا تنازليًا.",
+            en: "Filtering paid first, then unwinding items and grouping by book title produces copies and revenue per book sorted descending.",
+          },
+          expectedOutput: "[ { _id: 'Refactoring', copies: 2, revenue: 280 },\n  { _id: 'Clean Code', copies: 1, revenue: 120 } ]",
         },
       },
     ],

@@ -687,6 +687,31 @@ export const googleCloudUnit1Part1Lessons: CourseLesson[] = [
             "keys: system-managed only; former editor binding removed",
         },
       },
+      {
+        title: {
+          ar: "مشروع حد عزل وصلاحية بأضيق نطاق ودور",
+          en: "Project as isolation boundary and permission at narrowest scope and role",
+        },
+        paragraphs: {
+          ar: [
+            "تسلسل Google Cloud: منظمة ومجلدات ومشاريع وموارد، وسياسات وصلاحيات تورث نزولًا. مشروع حد عزل وفوترة وصلاحيات؛ بيئات تطوير وإنتاج مشاريع منفصلة حتى لا يمس خطأ تجربة إنتاجًا. IAM يمنح هوية دورًا على نطاق: مستخدم أو مجموعة أو حساب خدمة. في الكود فحص منح ضيق؛ دور محرر واسع على مشروع كامل خطر، ودور محدد على مورد محدد أمان. أقل امتياز بمراجعة دورية وصلاحيات منتهية.",
+            "وحساب خدمة هوية تطبيق لا إنسان، بمفاتيح قصيرة أو انتحال بلا مفاتيح دائمة تتسرب. وكل خدمة حسابها الخاص بصلاحياتها فقط، فاختراق خدمة لا يفتح كل مشروع. وسجل تدقيق من فعل ماذا متى. ووسوم وسياسات منظمة تمنع مناطق أو خدمات غير معتمدة. IAM مصمم مبكرًا يمنع فوضى صلاحيات تتراكم حتى يستحيل تقليصها بلا كسر مجهول.",
+          ],
+          en: [
+            "Google Cloud hierarchy: organization, folders, projects, and resources, with policies and permissions inheriting downward. A project is an isolation, billing, and permission boundary; development and production environments are separate projects so a trial error does not touch production. IAM grants an identity a role on a scope: user, group, or service account. The code checks a narrow grant; a broad editor role on a whole project is danger, and a specific role on a specific resource is safety. Least privilege with periodic review and expiring permissions.",
+            "A service account is an application identity, not a human, with short keys or impersonation without permanent keys that leak. Each service has its own account with only its permissions, so compromising a service does not open the whole project. An audit log of who did what when. Tags and organization policies preventing unapproved regions or services. IAM designed early prevents permission chaos accumulating until it cannot be reduced without unknown breakage.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet: "gcloud projects describe my-store-prod\n# projectId: my-store-prod  lifecycleState: ACTIVE\ngcloud projects get-iam-policy my-store-prod \\\n  --flatten='bindings[].members' \\\n  --format='table(bindings.role, bindings.members)'\n# review: narrow roles, no broad editor on production",
+          explanation: {
+            ar: "وصف مشروع ومراجعة سياسة IAM تكشف أدوارًا واسعة خطرة وتؤكد عزل بيئة إنتاج وصلاحيات ضيقة.",
+            en: "Describing a project and reviewing IAM policy reveals dangerous broad roles and confirms production isolation and narrow permissions.",
+          },
+          expectedOutput: "projectId: my-store-prod  lifecycleState: ACTIVE",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -1113,6 +1138,31 @@ export const googleCloudUnit1Part1Lessons: CourseLesson[] = [
             en: "(1) Stop compute, disk remains. (2) Delete VM permanently after experiment. (3) Confirm empty list; no forgotten resource silently costing.",
           },
           expectedOutput: "Deleted sanad-web-1; Listed 0 items",
+        },
+      },
+      {
+        title: {
+          ar: "آلة افتراضية بمنطقة وحجم وبدء آلي وكلفة واعية",
+          en: "Virtual machine with zone, size, automatic startup, and conscious cost",
+        },
+        paragraphs: {
+          ar: [
+            "Compute Engine آلة افتراضية بتحكم كامل: نظام وقرص وشبكة وحجم معالج وذاكرة ومنطقة. اختر منطقة قرب مستخدمين وخدمات، وحجمًا بقياس حمل لا تخمين ضخم يهدر مالًا. في الكود إنشاء آلة بوسوم وبدء تشغيل؛ سكربت بدء يهيئ خدمة عند إقلاع فيعيد بناء آلة بلا نقرات يدوية. وصورة مخصصة أو قالب مثيل يعيد إنتاج بيئة متطابقة.",
+            "وآلة بلا إدارة تحديث ونسخ ومراقبة عبء تشغيل؛ خدمة مدارة أو حاويات أبسط لأحمال كثيرة. وحذف آلة تجربة واعٍ بقرصها وIP محجوز يكلف خاملًا. ولقطات أقراص نسخ مجربة استعادة. وصلاحية حساب خدمة آلة بأقل أدوار، وجدار ناري بوسوم يفتح منافذ لازمة فقط. آلة افتراضية أداة تحكم قصوى تبررها حاجة خاصة لا عادة قديمة.",
+          ],
+          en: [
+            "Compute Engine is a virtual machine with full control: operating system, disk, network, CPU and memory size, and zone. Choose a zone near users and services, and a size by load measurement, not huge guessing wasting money. In the code, creating a machine with tags and startup; a startup script initializes a service at boot, rebuilding a machine without manual clicks. A custom image or instance template reproduces an identical environment.",
+            "A machine without update, backup, and monitoring management is an operations burden; a managed service or containers are simpler for many workloads. Deleting a trial machine consciously with its disk and a reserved IP costing while idle. Disk snapshots are backups with tested restore. A machine service-account permission with minimal roles, and a tag-based firewall opening only needed ports. A virtual machine is a maximum-control tool justified by a special need, not old habit.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet: "gcloud compute instances create web-1 \\\n  --zone=europe-west1-b \\\n  --machine-type=e2-medium \\\n  --image-family=debian-12 --image-project=debian-cloud \\\n  --tags=web-server \\\n  --metadata=startup-script='#! /bin/bash\napt-get update && apt-get install -y nginx'\ngcloud compute instances list",
+          explanation: {
+            ar: "إنشاء آلة بمنطقة وحجم وصورة ووسم وسكربت بدء يهيئ Nginx آليًا، فبيئة قابلة إعادة بلا نقرات.",
+            en: "Creating a machine with zone, size, image, tag, and startup script initializing Nginx automatically, a reproducible environment without clicks.",
+          },
+          expectedOutput: "web-1 europe-west1-b e2-medium RUNNING",
         },
       },
     ],
@@ -1545,6 +1595,31 @@ export const googleCloudUnit1Part1Lessons: CourseLesson[] = [
           },
           expectedOutput:
             "lifecycle rules applied: archive->COLDLINE 90d, tmp delete 30d",
+        },
+      },
+      {
+        title: {
+          ar: "دلو بطبقة ودورة حياة ورابط موقع مؤقت",
+          en: "Bucket with class, lifecycle, and a temporary signed URL",
+        },
+        paragraphs: {
+          ar: [
+            "Cloud Storage دلاء كائنات ملفات بلا مجلدات حقيقية، بأسماء مفاتيح وبيانات وصفية. طبقة تخزين بحسب وصول: قياسية لمتكرر، وأرشيفية لنادر أرخص باسترجاع أبطأ وحد أدنى مدة. في الكود إنشاء دلو ورفع ملف ودورة حياة تنقل قديمًا لأرشيف وتحذف مؤقتًا؛ دورة حياة آلية تمنع تراكم نسخ وملفات منسية تكلف صامتًا. ونسخ إصدارات كائنات تحمي حذفًا وتعديلًا خاطئًا.",
+            "ووصول موحد IAM بلا قوائم كائنات قديمة مربكة، ودلو خاص افتراضيًا. رابط موقع يمنح وصولًا مؤقتًا لملف محدد بلا جعل دلو عامًا، بمهلة قصيرة. وتشفير افتراضي ومفاتيح مدارة عند حاجة تنظيمية. واسم دلو فريد عالميًا وتسمية ببيئة وغرض. تخزين كائنات لملفات ونسخ ووسائط، لا قاعدة بيانات معاملات ولا نظام ملفات مشترك منخفض زمن.",
+          ],
+          en: [
+            "Cloud Storage is buckets of file objects without real folders, with key names and metadata. A storage class by access: standard for frequent, archival for rare cheaper with slower retrieval and minimum duration. In the code, creating a bucket, uploading a file, and a lifecycle moving old to archive and deleting temporary; automatic lifecycle prevents accumulating forgotten copies and files costing silently. Object versioning protects from wrong deletion and modification.",
+            "Uniform IAM access without confusing old object lists, and a private bucket by default. A signed URL grants temporary access to a specific file without making the bucket public, with a short expiry. Default encryption and managed keys when regulatory need exists. A globally unique bucket name with environment and purpose naming. Object storage is for files, backups, and media, not a transaction database or low-latency shared filesystem.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet: "gcloud storage buckets create gs://my-store-uploads-prod \\\n  --location=europe-west1 --uniform-bucket-level-access\ngcloud storage cp invoice.pdf gs://my-store-uploads-prod/invoices/\ngcloud storage ls gs://my-store-uploads-prod/invoices/\n# invoice.pdf",
+          explanation: {
+            ar: "إنشاء دلو خاص بوصول موحد ورفع ملف وسرده يثبت تخزين كائنات بلا كشف عام.",
+            en: "Creating a private bucket with uniform access, uploading a file, and listing it proves object storage without public exposure.",
+          },
+          expectedOutput: "invoice.pdf",
         },
       },
     ],

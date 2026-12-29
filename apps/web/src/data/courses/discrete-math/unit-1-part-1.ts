@@ -425,7 +425,7 @@ export const discreteUnit1Part1Lessons: CourseLesson[] = [
     summaryEn:
       "Implication p → q is the heart of proofs and program conditions, and the converse and contrapositive cause the most famous errors. You learn equivalence laws such as De Morgan's to simplify complex conditions safely.",
     duration: "75 دقيقة",
-    source: "https://discrete.openmathbooks.org/dmoi3.html",
+    source: "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/",
     prerequisitesAr: [
       "الدرس السابق: القضايا وجداول الحقيقة.",
       "قراءة شرط if في أي لغة برمجة.",
@@ -1293,7 +1293,7 @@ export const discreteUnit1Part1Lessons: CourseLesson[] = [
     summaryEn:
       "A set collects distinct elements with no order or repetition, and its operations underlie databases, permissions, and data filtering. You learn subsets, the universal set, complement, power set, and De Morgan's laws for sets.",
     duration: "75 دقيقة",
-    source: "https://discrete.openmathbooks.org/dmoi3.html",
+    source: "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/",
     prerequisitesAr: [
       "الدرس السابق: المسندات والمكمّمات.",
       "عمليات حسابية أساسية على الأعداد.",

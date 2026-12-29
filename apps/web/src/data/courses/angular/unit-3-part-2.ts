@@ -1131,6 +1131,33 @@ export class ProgressStore {
           },
         },
       },
+      {
+        title: {
+          ar: "من مشروع يعمل إلى منتج يُسلَّم: قائمة الإطلاق الأخيرة",
+          en: "From a working project to a shippable product: the final launch checklist",
+        },
+        paragraphs: {
+          ar: [
+            "الفرق بين مشروع تدريبي ومنتج حقيقي ليس عدد الميزات، بل ما يحدث عند الحواف: بطء الشبكة، بيانات فارغة، مستخدم بلوحة مفاتيح فقط، وخادم يرد بخطأ. لوحة تقدّم التعلّم هنا تجمع كل ما سبق، وقيمتها الحقيقية أن تختبر نفسك في هذه الحواف. ابدأ بحالات الواجهة الأربع التي يجب أن تراها بعينك قبل التسليم: حالة التحميل أثناء جلب الجلسات، وحالة الفراغ لمستخدم جديد لم يسجّل شيئًا، وحالة الخطأ عند فشل الطلب مع زر إعادة محاولة يعمل فعلًا، وحالة البيانات الطبيعية. إن غابت واحدة فالمستخدم سيواجه صفحة بيضاء صامتة في أول زيارة بطيئة.",
+            "ثم الأداء: قسم التحليلات الثقيل مؤجّل بـ@defer حتى يدخل مجال الرؤية، ومعناه أن زائرًا لا يمرّر للأسفل لا يدفع كلفة تحميل الرسوم أصلًا. تحقق بنفسك في تبويب الشبكة: أعد تحميل الصفحة وراقب أن حزمة التحليلات لا تُطلب إلا عند التمرير. وقارن حجم الحزمة الأولية قبل التأجيل وبعده بأمر البناء؛ هذا الرقم هو دليلك أن التأجيل عمل، لا مجرد كود مكتوب. وبالمثل تأكد أن ميزانية البناء (Bundle Budget) لم تُتجاوز، فالتحذير الصامت اليوم يصبح بطئًا محسوسًا على هاتف متوسط غدًا.",
+            "أخيرًا الأمان والإتاحة، وهما بندا رسوب فوري في التقييم: لا مفتاح سرّي ولا رمز وصول داخل كود الواجهة لأن أي زائر يستطيع قراءة الحزمة، والتحقق في النموذج تجربة استخدام فقط بينما الخادم هو الحكم النهائي على البيانات، وكل حقل له وسم مرتبط ورسالة خطأ يقرأها قارئ الشاشة، والتنقل الكامل بلوحة المفاتيح ممكن دون فأرة. اختم بكتابة ملف README قصير: كيف يُشغَّل المشروع، وما قراراته المعمارية الثلاثة الأهم ولماذا، وما الذي ستضيفه لو توفر أسبوع آخر. هذه الوثيقة هي ما يقرأه أول مراجع، وهي الفرق بين كود يعمل ومهندس يُوثق به.",
+          ],
+          en: [
+            "The difference between a training project and a real product is not feature count, but what happens at the edges: slow network, empty data, a keyboard-only user, and a server returning an error. This learning-progress dashboard combines everything before it, and its real value is testing yourself at those edges. Start with the four interface states you must see with your own eyes before submitting: loading while sessions are fetched, empty for a new user who has logged nothing, error when the request fails with a retry button that actually works, and the normal data state. If one is missing, a user will face a silent blank page on their first slow visit.",
+            "Then performance: the heavy analytics section is deferred with @defer until it enters the viewport, meaning a visitor who never scrolls down never pays the cost of loading charts at all. Verify it yourself in the Network tab: reload the page and watch that the analytics bundle is requested only when you scroll. Compare the initial bundle size before and after deferring using the build output; that number is your proof the deferral worked, not just code that exists. Likewise confirm the bundle budget was not exceeded, because a silent warning today becomes felt slowness on a mid-range phone tomorrow.",
+            "Finally security and accessibility, both instant-fail items in the rubric: no secret key or access token inside frontend code because any visitor can read the bundle, form validation is only user experience while the server is the final judge of data, every field has an associated label and an error message a screen reader announces, and full keyboard navigation is possible without a mouse. Finish by writing a short README: how to run the project, its three most important architectural decisions and why, and what you would add given another week. That document is what the first reviewer reads, and it is the difference between code that works and an engineer who is trusted.",
+          ],
+        },
+        code: {
+          language: "TypeScript",
+          snippet: "// progress-store.ts — states the UI must render, not just data\nimport { Injectable, computed, inject, signal } from \"@angular/core\";\nimport { HttpClient } from \"@angular/common/http\";\nimport { catchError, finalize, of } from \"rxjs\";\n\ninterface StudySession { id: string; topic: string; minutes: number; }\n\n@Injectable({ providedIn: \"root\" })\nexport class ProgressStore {\n  private http = inject(HttpClient);\n  #sessions = signal<StudySession[]>([]);\n  #loading = signal(false);\n  #error = signal(\"\");\n  sessions = this.#sessions.asReadonly();\n  loading = this.#loading.asReadonly();\n  error = this.#error.asReadonly();\n  totalMinutes = computed(() => this.#sessions().reduce((s, x) => s + x.minutes, 0));\n\n  load() {\n    this.#loading.set(true);\n    this.#error.set(\"\");\n    this.http.get<StudySession[]>(\"/api/progress/sessions\").pipe(\n      catchError(() => { this.#error.set(\"تعذّر تحميل الجلسات\"); return of([]); }),\n      finalize(() => this.#loading.set(false)),\n    ).subscribe(list => this.#sessions.set(list));\n  }\n}",
+          explanation: {
+            ar: "المتجر يحتفظ بثلاث حالات منفصلة: البيانات والتحميل والخطأ، ويعرضها للقراءة فقط، فيستطيع القالب رسم الحالات الأربع كلها، وfinalize يضمن إطفاء مؤشر التحميل نجح الطلب أم فشل.",
+            en: "The store keeps three separate states — data, loading, and error — exposed read-only, so the template can render all four states, and finalize guarantees the loading indicator turns off whether the request succeeds or fails.",
+          },
+          expectedOutput: "load() → loading=true, error=\"\"\nserver OK → sessions filled, totalMinutes computed, loading=false\nserver fails → error=\"تعذّر تحميل الجلسات\", sessions=[], loading=false",
+        },
+      },
     ],
     pitfalls: [
       {

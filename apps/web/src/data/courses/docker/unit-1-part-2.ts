@@ -200,6 +200,31 @@ export const dockerUnit1Part2Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "طبقات مشتركة تخزن مرة وتعيد بناء ذكيًا",
+          en: "Shared layers stored once and smart rebuilding",
+        },
+        paragraphs: {
+          ar: [
+            "صورة قالب جامد بطبقات: كل تعليمة بناء طبقة ملفات فوق سابقتها، وحاوية طبقة قابلة كتابة رقيقة فوق صورة. طبقات مشتركة بين صور تخزن وتسحب مرة واحدة، فصور كثيرة بقاعدة واحدة لا تكرر حجمها. في الكود فحص تاريخ صورة وطبقاتها وأحجامها؛ طبقة ضخمة مفاجئة تكشف ملفات مؤقتة أو أدوات بناء تسربت لصورة نهائية. ووسم اسم إصدار يشير صورة، وبصمة محتوى هوية ثابتة لا تتغير.",
+            "ووسم latest اتفاق لا ضمان حداثة؛ إنتاج يثبت إصدارًا أو بصمة حتى لا يتغير سلوك بنشر صامت. وصور أساسية رسمية صغيرة كalpine أو slim تقلل حجمًا وسطح هجوم، بتوافق مكتبات يختبر. وحذف صور غير مستخدمة دوريًا يحرر قرصًا، بحذر صور تراجع تحتاجها. فهم طبقات يفسر سرعة بناء متكرر وحجم صور وسبب ترتيب تعليمات Dockerfile.",
+          ],
+          en: [
+            "An image is a frozen template in layers: each build instruction is a file layer atop the previous, and a container is a thin writable layer atop the image. Layers shared between images are stored and pulled once, so many images with one base do not duplicate its size. The code inspects image history, layers, and sizes; a surprise huge layer reveals temporary files or build tools leaked into the final image. A tag is a version name pointing to an image, and a content digest is a fixed identity that does not change.",
+            "The latest tag is a convention, not a freshness guarantee; production pins a version or digest so behavior does not change by silent publishing. Small official base images like alpine or slim reduce size and attack surface, with library compatibility tested. Deleting unused images periodically frees disk, carefully with rollback images you need. Understanding layers explains repeat-build speed, image size, and Dockerfile instruction order reasons.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet: "docker history nginx:1.27\n# IMAGE          CREATED BY              SIZE\n# <missing>      CMD [\"nginx\" ...]       0B\n# <missing>      COPY ...                12MB\ndocker images --format '{{.Repository}}:{{.Tag}} {{.Size}}'\n# nginx:1.27 192MB",
+          explanation: {
+            ar: "تاريخ صورة بطبقات وأحجام يكشف أين يسكن حجمها، ووسم إصدار ثابت يمنع تغيرًا صامتًا في إنتاج.",
+            en: "Image history with layers and sizes reveals where its size lives, and a fixed version tag prevents silent production change.",
+          },
+          expectedOutput: "nginx:1.27 192MB",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -610,6 +635,31 @@ export const dockerUnit1Part2Lessons: CourseLesson[] = [
             ar: "حاوية تنهار وتعود كل ثانية تبدو «تعمل» في ps؛ راقب عدد إعادة التشغيل والسجلات لا الحالة فقط.",
             en: "A container crashing and returning every second looks 'running' in ps; watch restart count and logs, not just state.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "خدمة حقيقية بمتغيرات بيئة ومنفذ داخلي آمن",
+          en: "Real service with environment variables and a safe internal port",
+        },
+        paragraphs: {
+          ar: [
+            "تشغيل قاعدة بيانات أو Redis بحاوية بمتغيرات بيئة تهيئ مستخدمًا وكلمة مرور واسم قاعدة عند أول إقلاع. في الكود PostgreSQL بمتغيرات وحجم بيانات ومنفذ محلي فقط؛ ربط منفذ بعنوان محلي 127.0.0.1 يمنع وصول شبكة خارجية لتجربة تطوير. وكلمة مرور في أمر طرفية تسكن سجل أوامر، فملف بيئة غير مرقم إصدارات أو أسرار مدارة لإنتاج. متغيرات بيئة واجهة إعداد حاوية قياسية.",
+            "وخدمة بلا حجم بيانات تفقد بياناتها بحذف حاوية، فحجم مسمى لقاعدة دائمة ونسخ احتياطي مجرب. وفحص صحة خدمة بسجل جاهزية وأمر عميل داخل حاوية قبل ربط تطبيق. وإصدار صورة مثبت حتى ترقية قاعدة مدروسة بتوافق بيانات. حاويات خدمات حقيقية تسرع تطويرًا ببيئات متطابقة فريق كامل، بشرط أسرار وبيانات ومنافذ تعامل بجدية إنتاج لا تجربة عابرة.",
+          ],
+          en: [
+            "Running a database or Redis in a container with environment variables initializing user, password, and database name at first boot. In the code, PostgreSQL with variables, a data volume, and a local-only port; binding a port to local address 127.0.0.1 prevents external network access for a development trial. A password in a terminal command lives in command history, so an unversioned environment file or managed secrets for production. Environment variables are the standard container configuration interface.",
+            "A service without a data volume loses its data when the container is deleted, so a named volume for a permanent database and a tested backup. Check service health with a readiness log and a client command inside the container before connecting an application. A pinned image version until a studied database upgrade with data compatibility. Real service containers speed development with identical environments for a whole team, provided secrets, data, and ports are treated with production seriousness, not passing trial.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet: "docker run -d --name db \\\n  -e POSTGRES_USER=app -e POSTGRES_DB=store \\\n  -e POSTGRES_PASSWORD=dev-only-secret \\\n  -v store-data:/var/lib/postgresql/data \\\n  -p 127.0.0.1:5432:5432 postgres:16\ndocker exec db pg_isready -U app\n# /var/run/postgresql:5432 - accepting connections",
+          explanation: {
+            ar: "PostgreSQL بمتغيرات تهيئة وحجم دائم ومنفذ محلي فقط وفحص جاهزية، فخدمة حقيقية آمنة لتطوير.",
+            en: "PostgreSQL with initialization variables, permanent volume, local-only port, and readiness check, a real service safe for development.",
+          },
+          expectedOutput: "/var/run/postgresql:5432 - accepting connections",
         },
       },
     ],
@@ -1033,6 +1083,31 @@ export const dockerUnit1Part2Lessons: CourseLesson[] = [
             ar: "أنجز مشروع التمرين الثاني كاملًا قبل الوحدة الثانية؛ بناء صورك الخاصة يفترض إتقان تشغيل الجاهزة.",
             en: "Complete the second exercise project fully before unit two; building your own images assumes mastering ready ones.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "تشخيص بترتيب: حالة وسجل ومنفذ وصورة",
+          en: "Diagnosis in order: state, log, port, and image",
+        },
+        paragraphs: {
+          ar: [
+            "تشخيص حاوية بترتيب ثابت يمنع تخبطًا: هل تعمل أم متوقفة؟ ماذا يقول سجل أخير؟ هل منفذ منشور ومتعارض؟ هل صورة وإصدار صحيحان؟ في الكود أوامر فحص متسلسلة؛ رسالة خطأ حرفية تقرأ كاملة ففيها سبب غالبًا: منفذ مشغول، أو ملف غير موجود، أو صلاحية مرفوضة، أو متغير بيئة ناقص. ابحث برسالة دقيقة وإصدارك لا بوصف عام.",
+            "وتنظيف آمن يبدأ بمعاينة ما سيحذف: حاويات متوقفة وصور معلقة وأحجام غير مستخدمة، وحذر أحجام بيانات قد تحمل قاعدة وحيدة. أمر تنظيف شامل بلا معاينة في إنتاج مخاطرة. ومساحة قرص Docker تفحص بأمر استخدام نظام يري أين يذهب حجم. عادة تشخيص وتنظيف مدروسة تبقي بيئة سريعة وبيانات آمنة، وتمنع حل حذف كل شيء الذي يمحو دليل وبيانات معًا.",
+          ],
+          en: [
+            "Diagnosing a container in fixed order prevents flailing: is it running or stopped? What does the last log say? Is the port published and conflicting? Are image and version correct? The code shows sequential check commands; a literal error message is read fully because the cause is usually in it: busy port, missing file, denied permission, or missing environment variable. Search with the exact message and your version, not a general description.",
+            "Safe cleanup starts by previewing what will be deleted: stopped containers, dangling images, and unused volumes, with caution for data volumes possibly holding a sole database. A blanket cleanup command without preview in production is risk. Docker disk space is checked with a system-usage command showing where size goes. A studied diagnosis and cleanup habit keeps an environment fast and data safe, preventing the delete-everything solution that erases evidence and data together.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet: "docker ps -a | head\n# state first: running, exited, restarting?\ndocker logs --tail 30 <container>\n# read the literal error fully\ndocker system df\n# TYPE            TOTAL   SIZE    RECLAIMABLE\n# Images          12      3.2GB   1.1GB",
+          explanation: {
+            ar: "فحص حالة وسجل وحجم نظام بترتيب يوجه إصلاحًا وتنظيفًا آمنًا بمعاينة، لا حذفًا شاملًا أعمى.",
+            en: "Checking state, log, and system size in order directs repair and safe previewed cleanup, not blind blanket deletion.",
+          },
+          expectedOutput: "Images          12      3.2GB   1.1GB",
         },
       },
     ],

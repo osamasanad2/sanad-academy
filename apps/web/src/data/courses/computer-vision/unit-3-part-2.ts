@@ -183,6 +183,31 @@ export const computerVisionUnit3Part2Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "انحراف بلا تسميات: راقب توزيع المدخلات والثقة",
+          en: "Drift without labels: monitor input and confidence distributions",
+        },
+        paragraphs: {
+          ar: [
+            "في الإنتاج لا تملك تسميات حقيقية فورية، لكنك تملك بصمات الانحراف: متوسط إضاءة الصور، ونسب الفئات المتوقعة، وتوزيع ثقة النموذج. كاميرا انزاحت زاويتها أو إضاءة موسمية جديدة تغيّر هذه البصمات قبل أن تعرف الدقة. في الكود مقارنة بسيطة بين أسبوع مرجعي وأسبوع حالي: هبوط متوسط الثقة من 0.92 إلى 0.81 وقفزة نسبة فئة من 10% إلى 25% إشارة تحقيق فورية، لا انتظار شكاوى. عتبات التنبيه تضبط من تذبذب طبيعي مقاس، وإلا غرقت في إنذارات كاذبة وتجاهلت الحقيقي.",
+            "وعند ثبوت الانحراف، التعلم النشط يختار ما يُوسم بشريًا: عينات منخفضة الثقة أو ممثلة للجديد، لا عشوائية من القديم، فكل ساعة وسم تشتري أقصى معلومة. وكل نموذج منشور له إصدار وبيانات تدريب موثقة وطريق تراجع فوري للإصدار السابق؛ نشر بلا تراجع مقامرة. وسجّل عينات من المدخلات مع توقعاتها بخصوصية محترمة، لأن تشخيص انحراف بلا عينات تخمين. دورة التشغيل الناضجة: راقب، نبّه، عيّن، وسّم، أعد تدريب، تحقق، انشر تدريجيًا، وراقب من جديد.",
+          ],
+          en: [
+            "In production you lack instant true labels, but you have drift fingerprints: mean image brightness, predicted class proportions, and model confidence distribution. A shifted camera angle or new seasonal lighting changes these fingerprints before you know accuracy. The code's simple comparison between a reference week and current week: mean confidence dropping 0.92 to 0.81 and a class proportion jumping 10% to 25% is an immediate investigation signal, not waiting for complaints. Alert thresholds are tuned from measured natural variation, or you drown in false alarms and ignore the real one.",
+            "When drift is confirmed, active learning chooses what humans label: low-confidence samples or ones representative of the new, not random old ones, so each labeling hour buys maximum information. Every deployed model has a version, documented training data, and an instant rollback path to the previous version; deployment without rollback is gambling. Log input samples with predictions respecting privacy, because diagnosing drift without samples is guessing. The mature operations cycle: monitor, alert, sample, label, retrain, validate, deploy gradually, and monitor again.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "ref = {\"mean_conf\": 0.92, \"class_a_share\": 0.10, \"brightness\": 128}\nnow = {\"mean_conf\": 0.81, \"class_a_share\": 0.25, \"brightness\": 96}\nfor k in ref:\n    change = now[k] - ref[k]\n    flag = \"  <-- investigate\" if abs(change) > 0.08 * max(1, ref[k]) and k != \"brightness\" else \"\"\n    print(f\"{k}: {ref[k]} -> {now[k]} ({change:+.2f}){flag}\")",
+          explanation: {
+            ar: "مقارنة بصمات التوزيع بين مرجع وحالي تكشف انحرافًا بلا أي تسميات حقيقية، فتبدأ التحقيق قبل أن تنهار الدقة صامتة.",
+            en: "Comparing distribution fingerprints between reference and current reveals drift with no true labels at all, starting investigation before accuracy silently collapses.",
+          },
+          expectedOutput: "mean_conf: 0.92 -> 0.81 (-0.11)  <-- investigate\nclass_a_share: 0.1 -> 0.25 (+0.15)  <-- investigate\nbrightness: 128 -> 96 (-32.00)",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -597,6 +622,31 @@ export const computerVisionUnit3Part2Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "متوسط كاذب: فكك الدقة إلى شرائح قبل الاحتفال",
+          en: "A lying average: slice accuracy before celebrating",
+        },
+        paragraphs: {
+          ar: [
+            "دقة عامة 94% قد تخفي شريحة عند 70%: إضاءة ليلية، أو كاميرا قديمة، أو فئة نادرة، أو مجموعة سكانية قليلة التمثيل في التدريب. في الكود تفكيك بسيط يظهر أن شريحة صغيرة منخفضة الدقة لا تحرك المتوسط العام كثيرًا لكنها قد تكون كل مستخدمي سياق حقيقي. قاعدة مهنية: عرّف شرائحك قبل التقييم — ظروف تشغيل وفئات ومجموعات متأثرة — واعرض مقياس كل شريحة وعدد عيناتها، وحدّ أدنى مقبول لكل شريحة لا للمتوسط فقط. إصلاح شريحة يبدأ غالبًا ببيانات تمثلها لا بمعمارية أكبر.",
+            "والمتانة وجه آخر: ضوضاء صغيرة غير مرئية قد تقلب توقع نموذج، وتغيّرات طبيعية كضباب ومطر وانعكاس تكسر ما لم يُدرّب عليها. دفاعك طبقات: زيادة بيانات بظروف واقعية، وتقييم على مجموعات مجهدة مصممة، ورفض واثق منخفض الثقة لمراجعة بشرية في القرارات الحساسة، وحدود استخدام معلنة. والخصوصية تصميم لا إضافة: عالج على الجهاز إن أمكن، وقلّل الاحتفاظ بالصور، وطمّس الوجوه ولوحات السيارات عند التخزين. نموذج دقيق بلا حدود وبلا شرائح وبلا خصوصية منتج ناقص مهما لمعت دقته.",
+          ],
+          en: [
+            "Overall 94% accuracy may hide a slice at 70%: night lighting, an old camera, a rare class, or a population group underrepresented in training. The code's simple slicing shows a small low-accuracy slice barely moves the overall average yet may be all users of a real context. Professional rule: define your slices before evaluation — operating conditions, classes, affected groups — report each slice's metric and sample count, and a minimum acceptable bar per slice, not only for the average. Fixing a slice usually starts with data representing it, not a bigger architecture.",
+            "Robustness is the other face: small invisible noise can flip a model's prediction, and natural changes like fog, rain, and reflections break what was not trained on them. Your defense is layers: augmentation with realistic conditions, evaluation on designed stress sets, low-confidence refusal to human review in sensitive decisions, and declared usage limits. Privacy is design, not an add-on: process on device if possible, minimize image retention, and blur faces and license plates in storage. An accurate model without limits, slices, and privacy is an incomplete product however shiny its accuracy.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "slices = [(\"daylight\", 9000, 0.96), (\"night\", 800, 0.78), (\"rain\", 200, 0.70)]\ntotal = sum(n for _, n, _ in slices)\noverall = sum(n * acc for _, n, acc in slices) / total\nfor name, n, acc in slices:\n    print(f\"{name:9s} n={n:5d} acc={acc:.0%}\")\nprint(f\"overall accuracy: {overall:.1%}  <-- hides night/rain\")",
+          explanation: {
+            ar: "المتوسط المرجح يبدو ممتازًا بينما شريحتا الليل والمطر ضعيفتان، فالتفكيك إلى شرائح شرط صدق أي تقرير دقة.",
+            en: "The weighted average looks excellent while night and rain slices are weak, so slicing is a condition of honesty for any accuracy report.",
+          },
+          expectedOutput: "daylight  n= 9000 acc=96%\nnight     n=  800 acc=78%\nrain      n=  200 acc=70%\noverall accuracy: 94.0%  <-- hides night/rain",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -1009,6 +1059,31 @@ export const computerVisionUnit3Part2Lessons: CourseLesson[] = [
             ar: "جهّز بيانات عرض لم تستخدم تطويرًا واعرض فشلًا واحدًا مشخصًا بجانب نجاحات؛ مصداقية مهنية كاملة.",
             en: "Prepare demo data unused in development and show one diagnosed failure beside successes; full professional credibility.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "بوابات مشروعك الختامي: لا تنتقل بلا دليل",
+          en: "Your capstone gates: do not advance without evidence",
+        },
+        paragraphs: {
+          ar: [
+            "المشروع الختامي يموت عادة من قفز المراحل: نموذج قبل بيانات موثقة، ونشر قبل تقييم شرائح. اجعل له بوابات صريحة: بوابة بيانات تثبت مصدرًا وترخيصًا وتقسيمًا بلا تسرب ووسمًا متفقًا عليه، وبوابة خط أساس كلاسيكي أو نموذج جاهز برقم مرجعي قبل أي تدريب، وبوابة نموذج بمقاييس شرائح لا متوسط فقط، وبوابة نشر بزمن مقاس على جهاز الهدف وخطة تراجع ومراقبة انحراف. كل بوابة دليل مكتوب: رقم أو جدول أو لقطة، لا شعور بأن الأمور تسير.",
+            "واختر نطاقًا يليق بزمنك: نظام واحد كامل الحلقة — كشف خوذ سلامة بكاميرا واحدة مع تنبيه ومراجعة بشرية مثلًا — أقوى من ثلاث مهام نصف منجزة. وثّق قراراتك وحدودك بصدق: أين يفشل، وبأي ظروف، وما خطة التحسين التالية. واعرض بسرد مهني: مشكلة وكلفة خطأ، بيانات وبوابات، أرقام شرائح، نشر ومراقبة، حدود وتالٍ. صاحب عمل أو لجنة تقييم يثق بمن يعرف أين يقف نظامه بالضبط، وهذا هو منتج الكورس الحقيقي: حكم هندسي لا نموذج فقط.",
+          ],
+          en: [
+            "Capstones usually die from stage-skipping: a model before documented data, deployment before slice evaluation. Give yours explicit gates: a data gate proving source, license, leak-free split, and agreed annotation; a baseline gate with a classical method or ready model and a reference number before any training; a model gate with slice metrics, not only averages; and a deployment gate with latency measured on the target device, a rollback plan, and drift monitoring. Each gate is written evidence: a number, table, or screenshot, not a feeling things are going well.",
+            "Choose scope fitting your time: one complete-loop system — safety-helmet detection on one camera with alerting and human review, say — beats three half-done tasks. Document decisions and limits honestly: where it fails, under what conditions, and the next improvement plan. Present with a professional narrative: problem and error cost, data and gates, slice numbers, deployment and monitoring, limits and next steps. An employer or evaluation committee trusts whoever knows exactly where their system stands, and that is the course's real product: engineering judgment, not just a model.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "gates = [\n    (\"data\", \"source+license documented, leak-free split, annotation agreement\"),\n    (\"baseline\", \"classical/ready model number before training\"),\n    (\"model\", \"slice metrics, not only overall average\"),\n    (\"deploy\", \"latency on target device, rollback, drift monitoring\"),\n]\nfor i, (name, evidence) in enumerate(gates, 1):\n    print(f\"gate {i} {name}: {evidence}\")\nprint(\"rule: no gate, no advance\")",
+          explanation: {
+            ar: "أربع بوابات بدليل مكتوب لكل منها تمنع قفز المراحل الذي يقتل المشاريع الختامية، وتحوّل التقييم من انطباع إلى أرقام.",
+            en: "Four gates with written evidence each prevent the stage-skipping that kills capstones, turning evaluation from impression into numbers.",
+          },
+          expectedOutput: "gate 1 data: source+license documented, leak-free split, annotation agreement\ngate 2 baseline: classical/ready model number before training\ngate 3 model: slice metrics, not only overall average\ngate 4 deploy: latency on target device, rollback, drift monitoring\nrule: no gate, no advance",
         },
       },
     ],

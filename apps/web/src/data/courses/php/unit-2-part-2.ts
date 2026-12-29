@@ -12,7 +12,7 @@ export const phpUnit2Part2Lessons: CourseLesson[] = [
     summaryEn:
       "A comprehensive security lesson tying the unit's threads: XSS types cured by display escaping and content policy, SQL and command injection cured by parameters and allowlists, safe file uploads with type validation, renaming, and isolation, security headers (CSP, HSTS, frame options), environment secrets, and dependency updates. Defense in depth: multiple layers so breaking one is not a full breach, and a threat model before code.",
     duration: "90 دقيقة",
-    source: "https://www.php.net/manual/en/",
+    source: "https://www.php.net/manual/en/security.php",
     prerequisitesAr: [
       "جلسات ومصادقة و`CSRF` و`PDO` مهيأ.",
       "هروب عرض وتحقق خادمي وقوائم مسموحة.",
@@ -463,7 +463,7 @@ export const phpUnit2Part2Lessons: CourseLesson[] = [
     summaryEn:
       "Building an API consumed by a mobile client or separate frontend: REST resources with honest HTTP methods, JSON encoded with strict options, unified errors in a fixed shape clients program against, bearer-token authentication with hashed storage, pagination, sorting, and filtering with allowlists, versioning, and rate limits. PSR-7 HTTP message objects connect what you built manually to modern frameworks.",
     duration: "85 دقيقة",
-    source: "https://www.php.net/manual/en/",
+    source: "https://www.php.net/manual/en/book.json.php",
     prerequisitesAr: [
       "توجيه و`MVC` ووسطاء و`PDO` مستودعات.",
       "أمن ويب وجلسات ومصادقة.",
@@ -914,7 +914,7 @@ export const phpUnit2Part2Lessons: CourseLesson[] = [
     summaryEn:
       "A unit project gathering web and data into a real product: a multi-user blog—registration and login with secure sessions, article CRUD with strict ownership, prepared PDO and transactions, escaped templates, CSRF tokens, routing and middleware, and a public JSON read API. Measurable security and functional acceptance criteria and a 60% unit gate before the production unit.",
     duration: "90 دقيقة",
-    source: "https://www.php.net/manual/en/",
+    source: "https://www.php.net/manual/en/features.http-auth.php",
     prerequisitesAr: [
       "دروس الوحدة الثانية الستة كلها.",
       "مشروع وحدة أولى وبوابتها.",

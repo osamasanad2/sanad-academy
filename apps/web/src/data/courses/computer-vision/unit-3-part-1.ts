@@ -179,6 +179,31 @@ export const computerVisionUnit3Part1Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "عمق ستيريو بسطر واحد: اختلاف الإزاحة يحكم",
+          en: "Stereo depth in one line: disparity rules",
+        },
+        paragraphs: {
+          ar: [
+            "كاميرتان متباعدتان بمسافة معلومة تريان النقطة نفسها منزاحة أفقيًا بين الصورتين، وهذه الإزاحة (Disparity) تتناسب عكسيًا مع العمق: عمق يساوي البعد البؤري في خط الأساس مقسومًا على الإزاحة. في الكود خط أساس 0.12 متر وبعد بؤري 800 بكسل؛ إزاحة 48 بكسل تعني عمق مترين، وإزاحة 12 تعني ثمانية أمتار. لاحظ حساسية البعيد: خطأ بكسل واحد عند إزاحة صغيرة يغيّر العمق أمتارًا، بينما عند القريب أثره سنتيمترات؛ لهذا ستيريو ممتاز قريبًا ويضعف بعيدًا، وتكبر خط الأساس لتحسين البعيد بكلفة حجم وحجب.",
+            "وسحابة النقاط هي العمق مكتملًا: كل بكسل بنقطة ثلاثية. أول خطوات معالجتها ثابتة تقريبًا: ترشيح نقاط شاذة، إزالة مستوى الأرضية بملاءمة مستوٍ بـRANSAC فيتبقى العوائق، وتجميع الباقي عناقيد بأجسام منفصلة. وقبل أي نموذج اسأل عن مصدر العمق الأنسب لمجالك: ستيريو رخيص ويضعف على أسطح بلا ملمس، وLiDAR دقيق بعيد وغالٍ، وعمق أحادي متعلم يخمّن من مظهر ولا يصلح قياسًا وحده. اختيار الحساس قرار فيزياء وميزانية قبل أن يكون قرار نموذج.",
+          ],
+          en: [
+            "Two cameras separated by a known distance see the same point shifted horizontally between images, and this disparity is inversely proportional to depth: depth equals focal length times baseline divided by disparity. In the code, baseline 0.12 meters and focal length 800 pixels; disparity 48 pixels means 2 meters depth, disparity 12 means 8 meters. Notice far sensitivity: a one-pixel error at small disparity changes depth by meters, while nearby its effect is centimeters; that is why stereo excels nearby and weakens far, and baseline grows to improve far range at size and occlusion cost.",
+            "A point cloud is depth completed: every pixel with a 3D point. Its first processing steps are nearly fixed: filtering outlier points, removing the ground plane by RANSAC plane fitting leaving obstacles, and clustering the rest into separate objects. Before any model, ask which depth source fits your domain: stereo is cheap and weak on textureless surfaces, LiDAR is accurate far and expensive, and learned monocular depth guesses from appearance and does not serve as measurement alone. Sensor choice is a physics and budget decision before a model decision.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "f_px, baseline_m = 800.0, 0.12\nfor disparity in (96, 48, 24, 12):\n    depth = f_px * baseline_m / disparity\n    print(f\"disparity {disparity:3d} px -> depth {depth:.1f} m\")\n# one-pixel disparity error at far range\nprint(\"12 vs 11 px:\", round(f_px*baseline_m/12, 2), \"vs\", round(f_px*baseline_m/11, 2), \"m\")",
+          explanation: {
+            ar: "العمق يعاكس الإزاحة، وخطأ بكسل واحد بعيدًا يغيّر العمق بنحو ثلاثة أرباع متر، فيظهر حد الستيريو الفيزيائي رقميًا.",
+            en: "Depth inversely follows disparity, and a one-pixel error far away changes depth by about three quarters of a meter, showing stereo's physical limit numerically.",
+          },
+          expectedOutput: "disparity  96 px -> depth 1.0 m\ndisparity  48 px -> depth 2.0 m\ndisparity  24 px -> depth 4.0 m\ndisparity  12 px -> depth 8.0 m\n12 vs 11 px: 8.0 vs 8.73 m",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -572,6 +597,31 @@ export const computerVisionUnit3Part1Lessons: CourseLesson[] = [
             ar: "كاشف يقترح صناديق، SAM يقطّع، CLIP يسمي دلاليًا؛ خط وسم شبه آلي بمراجعة بشرية انتقائية.",
             en: "Detector proposes boxes, SAM segments, CLIP names semantically; semi-automatic labeling with selective human review.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "تصنيف صفر-لقطة بتشابه متجهات: جوهر CLIP مصغرًا",
+          en: "Zero-shot classification by vector similarity: CLIP's essence in miniature",
+        },
+        paragraphs: {
+          ar: [
+            "فكرة CLIP أن الصورة والنص يسكنان فضاء متجهات واحدًا تعلّمه النموذج من مئات ملايين أزواج صورة ووصف. التصنيف صفر-لقطة عندها مقارنة: متجه الصورة بمتجهات أوصاف نصية كـ«صورة قطة» و«صورة سيارة»، والأقرب بتشابه جيب التمام هو الجواب، بلا تدريب على فئاتك. في الكود متجهات صغيرة مصنوعة يدويًا تحاكي الفكرة: صورة قريبة الاتجاه من وصف قطة وبعيدة عن سيارة، فيفوز الوصف الصحيح. جودة صياغة الوصف تهم: «صورة قطة» أفضل من «قطة» وحدها غالبًا لأن التدريب كان على جمل وصفية.",
+            "وSAM يقلب مهمة التقسيم: بدل تدريب قناع لكل فئة، توجّه النموذج بنقطة أو صندوق فيقترح قناع الجسم عندها، فيصبح وسم البيانات أسرع بمراحل: نقرة وتصحيح بدل رسم حدود بكسلًا بكسلًا. حدود النماذج الأساسية صادقة: قد تخطئ بثقة في مجالات بعيدة عن تدريبها كصور طبية أو صناعية خاصة، وتحمل تحيزات بياناتها، وكلفتها حسابية عالية. استخدمها نقطة بداية قوية وقيّمها على بياناتك أنت بمقاييس الدرس السابق، لا بانبهار العروض.",
+          ],
+          en: [
+            "CLIP's idea is that image and text inhabit one vector space learned from hundreds of millions of image-caption pairs. Zero-shot classification is then comparison: the image vector against text description vectors like 'a photo of a cat' and 'a photo of a car', and the nearest by cosine similarity is the answer, with no training on your classes. In the code, small hand-made vectors mimic the idea: an image directionally near the cat description and far from car, so the right description wins. Prompt wording quality matters: 'a photo of a cat' usually beats bare 'cat' because training used descriptive sentences.",
+            "SAM flips segmentation: instead of training a mask per class, you prompt the model with a point or box and it proposes that object's mask, making data annotation many times faster: a click and correction instead of tracing boundaries pixel by pixel. Foundation model limits are honest: they may err confidently in domains far from training like specialized medical or industrial images, carry their data's biases, and cost heavy compute. Use them as a strong starting point and evaluate on your own data with the previous lesson's metrics, not demo awe.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "import numpy as np\n\ndef cosine(a, b):\n    return float(a @ b / (np.linalg.norm(a) * np.linalg.norm(b)))\n\nimage = np.array([0.95, 0.05, 0.3])            # image embedding (toy)\nprompts = {\"a photo of a cat\": np.array([1.0, 0.0, 0.1]),\n           \"a photo of a car\": np.array([0.0, 1.0, 0.2]),\n           \"a photo of a dog\": np.array([0.8, 0.2, 0.0])}\nfor text, vec in prompts.items():\n    print(f\"{text}: {cosine(image, vec):.3f}\")\nprint(\"prediction:\", max(prompts, key=lambda t: cosine(image, prompts[t])))",
+          explanation: {
+            ar: "تشابه جيب التمام بين متجه الصورة ومتجهات الأوصاف يختار الفئة دون أي تدريب على الفئات، وهو جوهر التصنيف صفر-لقطة.",
+            en: "Cosine similarity between the image vector and description vectors picks the class with no training on the classes, the essence of zero-shot classification.",
+          },
+          expectedOutput: "a photo of a cat: 0.978\na photo of a car: 0.108\na photo of a dog: 0.936\nprediction: a photo of a cat",
         },
       },
     ],
@@ -985,6 +1035,31 @@ export const computerVisionUnit3Part1Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "بيانات اصطناعية بلا خداع: قِس الأثر على اختبار حقيقي",
+          en: "Synthetic data without self-deception: measure effect on a real test",
+        },
+        paragraphs: {
+          ar: [
+            "البيانات الاصطناعية وعد مغرٍ: فئات نادرة بلا تصوير مكلف. لكن الحكم الوحيد الصادق تجربة مضبوطة: درّب بلا اصطناعي وقِس على اختبار حقيقي لم يُلمس، ثم أضف الاصطناعي وأعد القياس على الاختبار الحقيقي نفسه. في الكود جدول نتائج افتراضي يوضح القراءة: تحسن الفئة النادرة من 62 إلى 71 مع ثبات العامة يعني إضافة ناجحة، أما تحسن على اختبار اصطناعي وحده فلا يعني شيئًا لأن النموذج تعلّم بصمة المولّد لا العالم. احذر تسرب بصمة التوليد: نسيج أو إضاءة مميزة للاصطناعي تصبح اختصارًا يتعلمه النموذج وينهار حقيقيًا.",
+            "ونماذج الانتشار (Diffusion) تولّد بإزالة ضوضاء تدريجيًا: تبدأ من ضوضاء خالصة وتتنبأ شبكة بالضوضاء المضافة خطوة خطوة موجّهة بنص أو صورة شرطية، حتى تتبلور صورة. التحكم العملي بثلاثة مقابض: بذرة عشوائية تثبّت النتيجة لإعادة الإنتاج، وقوة توجيه توازن الالتزام بالنص والتنوع، وعدد خطوات يوازن الجودة والزمن. ولأي استخدام إنتاجي وثّق مصدر المولّد وترخيصه ووسم الاصطناعي اصطناعيًا في بياناتك؛ خلط بلا وسم يفسد تقييمك ومسؤوليتك القانونية معًا.",
+          ],
+          en: [
+            "Synthetic data is a tempting promise: rare classes without costly photography. But the only honest judge is a controlled experiment: train without synthetic and measure on an untouched real test, then add synthetic and remeasure on the same real test. The code's illustrative results table shows the reading: rare class improving 62 to 71 with general stable means a successful addition, while improvement on a synthetic test alone means nothing because the model learned the generator's fingerprint, not the world. Beware generation-fingerprint leakage: texture or lighting distinctive to synthetic becomes a shortcut the model learns and collapses on real data.",
+            "Diffusion models generate by gradual denoising: starting from pure noise, a network predicts added noise step by step guided by text or a conditioning image, until an image crystallizes. Practical control has three knobs: a random seed fixing the result for reproducibility, guidance strength balancing prompt adherence and diversity, and step count balancing quality and time. For any production use, document the generator's source and license and label synthetic as synthetic in your data; unlabeled mixing corrupts both your evaluation and legal responsibility.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "results = [\n    # setup, rare-class recall %, overall mAP (illustrative)\n    (\"real only\", 62, 71.0),\n    (\"real + synthetic rare\", 71, 71.8),\n    (\"synthetic only\", 48, 55.2),\n]\nfor name, rare, overall in results:\n    print(f\"{name:22s} rare recall={rare}%  overall mAP={overall}\")\nprint(\"judge: same untouched REAL test set for all rows\")",
+          explanation: {
+            ar: "المقارنة على اختبار حقيقي واحد ثابت تكشف أن الاصطناعي مساعد للفئة النادرة لا بديل عن الحقيقي، وأن الاصطناعي وحده ينهار.",
+            en: "Comparison on one fixed real test reveals synthetic helps the rare class but does not replace real data, and synthetic alone collapses.",
+          },
+          expectedOutput: "real only              rare recall=62%  overall mAP=71.0\nreal + synthetic rare  rare recall=71%  overall mAP=71.8\nsynthetic only         rare recall=48%  overall mAP=55.2\njudge: same untouched REAL test set for all rows",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -1383,6 +1458,31 @@ export const computerVisionUnit3Part1Lessons: CourseLesson[] = [
             ar: "عينة معايرة بلا عيوب نادرة أو إضاءة ليلية تضبط مديات خاطئة لها. مثّل إنتاجًا كاملًا.",
             en: "Calibration sample without rare defects or night lighting sets wrong ranges for them. Represent full production.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "ميزانية الحافة: احسب قبل أن تنشر على جهاز ضعيف",
+          en: "Edge budget: compute before deploying to a weak device",
+        },
+        paragraphs: {
+          ar: [
+            "النشر على الحافة — هاتف أو كاميرا أو لوحة صغيرة — ميزانيات صارمة: زمن إطار، ذاكرة، طاقة، وحرارة. ابدأ بحساب بسيط: نموذج 25 مليون بارامتر بدقة float32 يشغل 100 ميغابايت، وتكميمه إلى int8 يصغّره لأربعة أضعاف تقريبًا ويسرّعه على عتاد يدعم حسابًا صحيحًا، بثمن دقة صغير يُقاس لا يُخمّن. في الكود حساب الحجم والزمن اللازم لثلاثين إطارًا: كل إطار يجب أن ينتهي في 33 ميلي ثانية شاملًا ما قبل المعالجة وما بعدها، لا النموذج وحده؛ كثير من المشاريع تفشل لأن القصّ والتحويل وNMS خارج الحساب.",
+            "وONNX صيغة تبادل تنقل نموذجك من إطار التدريب لمحرك تشغيل الحافة، وقاعدته الذهبية التحقق من التطابق: نفس الإدخال في النموذج الأصلي والمصدّر يجب أن يعطي مخرجات متقاربة ضمن تسامح صغير، واختبر ذلك آليًا عند كل تصدير. والتكميم بمعايرة على عينة تمثل إنتاجك، ثم قياس دقة قبل وبعد على اختبار ثابت؛ فقدان نصف نقطة مقابل سرعة مضاعفة صفقة رابحة غالبًا، وفقدان خمس نقاط يعني معايرة أو طريقة خاطئة. انشر تدريجيًا وراقب زمنًا ودقة على أجهزة حقيقية متنوعة، فجهازك المكتبي ليس الحافة.",
+          ],
+          en: [
+            "Edge deployment — phone, camera, or small board — means strict budgets: frame time, memory, energy, heat. Start with simple arithmetic: a 25-million-parameter model in float32 occupies 100 megabytes, and quantizing to int8 shrinks it roughly fourfold and speeds it on hardware supporting integer compute, at a small accuracy cost that is measured, not guessed. The code computes size and the time needed for thirty frames per second: each frame must finish in 33 milliseconds including pre- and post-processing, not the model alone; many projects fail because cropping, conversion, and NMS sit outside the calculation.",
+            "ONNX is an exchange format moving your model from training framework to edge runtime, and its golden rule is parity verification: the same input to original and exported model must give outputs within small tolerance, tested automatically at every export. Quantization calibrates on a sample representing production, then measures accuracy before and after on a fixed test; losing half a point for double speed is usually a winning deal, losing five points means wrong calibration or method. Deploy gradually and monitor latency and accuracy on diverse real devices, because your desktop is not the edge.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "params = 25_000_000\nfor name, bytes_per in [(\"float32\", 4), (\"float16\", 2), (\"int8\", 1)]:\n    print(f\"{name}: {params * bytes_per / 1e6:.0f} MB\")\nframe_budget_ms = 1000 / 30\npre, model, post = 4, 22, 3  # ms, measured on target device\nprint(f\"budget {frame_budget_ms:.1f} ms, pipeline {pre+model+post} ms\",\n      \"OK\" if pre+model+post <= frame_budget_ms else \"OVER\")",
+          explanation: {
+            ar: "حجم النموذج يتناسب مع بايتات كل بارامتر فالتكميم يصغّر أربعة أضعاف، وميزانية الإطار تشمل المعالجة قبل النموذج وبعده لا النموذج وحده.",
+            en: "Model size scales with bytes per parameter so quantization shrinks fourfold, and the frame budget includes processing before and after the model, not the model alone.",
+          },
+          expectedOutput: "float32: 100 MB\nfloat16: 50 MB\nint8: 25 MB\nbudget 33.3 ms, pipeline 29 ms OK",
         },
       },
     ],

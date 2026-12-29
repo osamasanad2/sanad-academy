@@ -161,6 +161,31 @@ export const sreUnit3Lessons: CourseLesson[] = [
           ],
         },
       },
+      {
+        title: {
+          ar: "بنية ككود بمراجعة وخطط قبل تطبيق",
+          en: "Infrastructure as code with review and plan before apply",
+        },
+        paragraphs: {
+          ar: [
+            "بنية ككود تعني خوادم وشبكات وصلاحيات تعرّف بملفات مرقمة إصدارات وتراجع ككود، فبيئة جديدة تولد متطابقة ولا تعتمد ذاكرة مهندس نقر في وحدة تحكم. خطط قبل تطبيق يعرض ما سيتغير: إنشاء وتعديل وحذف، ومراجع يصيد حذف قاعدة مقصودًا خطأ قبل وقوعه. في الكود ملخص خطة بسيط؛ حذف مورد إنتاجي في خطة إنذار مراجعة صارخ. وحالة بنية تحفظ بعناية وقفل يمنع تطبيقين متزامنين يفسدان بعضهما.",
+            "وأتمتة Toil بأولوية أثر ومخاطرة: مهمة متكررة آمنة أولًا، بتشغيل جاف وسجل وتراجع. أتمتة عملية فوضوية تسرّع فوضى؛ بسّط ووثق ثم أتمت. وقِس ساعات موفرة وأخطاء منخفضة بعد أتمتة، فأتمتة لا تقاس قد تكلف صيانة أكثر مما توفر. وسرية في كود بنية: أسرار بخزنة ومراجع لا قيم صريحة في مستودع. هدف أتمتة وقت مهندس لبناء موثوقية لا سكربتات استعراض.",
+          ],
+          en: [
+            "Infrastructure as code means servers, networks, and permissions defined in versioned files reviewed like code, so a new environment is born identical and does not depend on an engineer's memory of console clicks. Plan before apply shows what will change: create, modify, delete, and a reviewer catches an accidentally intended database deletion before it happens. The code's simple plan summary; deleting a production resource in a plan is a blaring review alarm. Infrastructure state is kept carefully with a lock preventing two concurrent applies corrupting each other.",
+            "Automate toil by impact and risk priority: a safe repetitive task first, with dry run, log, and rollback. Automating a chaotic process speeds chaos; simplify and document, then automate. Measure hours saved and errors reduced after automation, because unmeasured automation may cost more maintenance than it saves. Secrets in infrastructure code: vault references, not explicit values in a repository. Automation's goal is engineer time to build reliability, not showpiece scripts.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "plan = [(\"create\", \"app-server-3\"), (\"update\", \"load-balancer\"),\n        (\"delete\", \"old-database\")]\nfor action, resource in plan:\n    flag = \"  <-- REVIEW: production deletion!\" if action == \"delete\" else \"\"\n    print(action, resource, flag)\nprint(\"apply only after human review of this plan\")",
+          explanation: {
+            ar: "خطة قبل تطبيق تعرض إنشاء وتعديل وحذفًا، فيصيد مراجع حذف قاعدة إنتاجية قبل تنفيذه لا بعده.",
+            en: "A plan before apply shows create, update, and delete, so a reviewer catches a production database deletion before execution, not after.",
+          },
+          expectedOutput: "create app-server-3 \nupdate load-balancer \ndelete old-database   <-- REVIEW: production deletion!\napply only after human review of this plan",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -520,6 +545,31 @@ export const sreUnit3Lessons: CourseLesson[] = [
               cellsEn: ["Peak time", "No", "Risky scope"],
             },
           ],
+        },
+      },
+      {
+        title: {
+          ar: "تجربة فوضى بفرضية وحدود وإيقاف فوري",
+          en: "Chaos experiment with hypothesis, limits, and instant stop",
+        },
+        paragraphs: {
+          ar: [
+            "هندسة فوضى تجارب مضبوطة لا تخريب: فرضية مكتوبة «سقوط خادم تطبيق واحد لن يرفع خطأ فوق واحد بالمئة لأن موازنًا يعيد توجيه»، ونطاق صغير، ومراقبة حية، وشرط إيقاف فوري عند تجاوز حد، ووقت عمل بفريق حاضر. في الكود تجربة محاكاة بقياس خطأ قبل وأثناء؛ نتيجة تثبت أو تدحض فرضية، وكلاهما تعلم. ابدأ بيئة اختبار ثم إنتاج بنسبة ضئيلة، ولا تجرب أول مرة في ذروة مبيعات.",
+            "وأيام محاكاة تدرب فريقًا على حادثة بسيناريو واقعي: قاعدة بطيئة أو منطقة ساقطة، بأدوار وتواصل وقياس زمن اكتشاف واستجابة. دروسها إجراءات بمالكين لا انطباعات. ووثّق ما فاجأك: تنبيه صامت، أو دليل تشغيل قديم، أو صلاحية ناقصة. نظام لم يختبر فشله سيختبره مستخدموه في أسوأ وقت؛ تجربة مضبوطة تنقل الاختبار لوقت تختاره بأدوات جاهزة.",
+          ],
+          en: [
+            "Chaos engineering is controlled experiments, not sabotage: a written hypothesis 'one app server falling will not raise error above one percent because the balancer reroutes', small scope, live monitoring, an instant stop condition on limit breach, and business hours with team present. The code simulates an experiment measuring error before and during; the result proves or refutes the hypothesis, and both are learning. Start in test environment, then production at a tiny ratio, and never experiment first time at sales peak.",
+            "Game days train a team on an incident with a realistic scenario: slow database or fallen region, with roles, communication, and measuring detection and response time. Their lessons are actions with owners, not impressions. Document what surprised you: a silent alert, an outdated runbook, or missing permission. A system whose failure is untested will be tested by its users at the worst time; a controlled experiment moves the test to a time you choose with tools ready.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "baseline_error = 0.3  # %\nduring_error = 0.5    # % while one server is killed\nlimit = 1.0\nprint(\"hypothesis: error stays under\", limit, \"%\")\nprint(\"baseline\", baseline_error, \"% -> during\", during_error, \"%\")\nprint(\"verdict:\", \"PASS: rerouting works\" if during_error < limit else \"STOP + fix\")",
+          explanation: {
+            ar: "تجربة بفرضية وحد إيقاف تقيس خطأ أثناء قتل خادم، فتثبت إعادة توجيه بدليل لا افتراض.",
+            en: "An experiment with hypothesis and stop limit measures error while killing a server, proving rerouting with evidence, not assumption.",
+          },
+          expectedOutput: "hypothesis: error stays under 1.0 %\nbaseline 0.3 % -> during 0.5 %\nverdict: PASS: rerouting works",
         },
       },
     ],
@@ -886,6 +936,31 @@ export const sreUnit3Lessons: CourseLesson[] = [
               cellsEn: ["Undefined", "No plan", "Maximum risk"],
             },
           ],
+        },
+      },
+      {
+        title: {
+          ar: "RTO وRPO برقمي عمل: كم توقف وكم فقد تتحمل؟",
+          en: "RTO and RPO in business numbers: how much downtime and loss can you bear?",
+        },
+        paragraphs: {
+          ar: [
+            "هدف زمن استعادة RTO: كم تتوقف خدمة بعد كارثة حتى تعود. وهدف نقطة استعادة RPO: كم بيانات تفقد زمنيًا، نسخة كل ساعة تعني فقد ساعة كحد أقصى. في الكود مقارنة استراتيجيات بكلفة وزمن وفقد؛ قرار عمل لا تقني صرف: متجر يخسر مبيعات كل دقيقة يدفع لاستعادة دقائق، وأرشيف داخلي يتحمل يومًا. أرقام بلا كلفة حادثة أمنيات، وكلفة بلا أرقام شراء خوف.",
+            "ونسخة احتياطية لا تختبر استعادتها ليست نسخة؛ تدرب استعادة كاملة بزمن مقاس وبيانات متحققة، فأعطال نسخ صامتة تكتشف يوم كارثة. وتعدد مناطق يحمي من سقوط منطقة لكنه يعقد اتساق بيانات وكلفة واختبار تحويل؛ تحويل لم يمارس قد يفشل أو يحول لبيانات قديمة. ووثّق ترتيب استعادة خدمات باعتمادياتها، فتطبيق قبل قاعدته عديم جدوى. استعادة خطة مدربة بمواعيد، لا وثيقة منسية.",
+          ],
+          en: [
+            "Recovery time objective RTO: how long a service is down after disaster until it returns. Recovery point objective RPO: how much data you lose in time; an hourly backup means losing an hour at most. The code compares strategies by cost, time, and loss; a business decision, not purely technical: a store losing sales every minute pays for minutes recovery, and an internal archive tolerates a day. Numbers without incident cost are wishes, and cost without numbers is buying fear.",
+            "A backup whose restore is untested is not a backup; drill full restore with measured time and verified data, because silent backup faults are discovered on disaster day. Multi-region protects from region fall but complicates data consistency, cost, and failover testing; unpracticed failover may fail or switch to stale data. Document service recovery order by dependencies, because an app before its database is useless. Recovery is a drilled plan with dates, not a forgotten document.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "strategies = [(\"nightly backup\", 24, 24, 50), (\"hourly snapshots\", 2, 1, 300),\n              (\"multi-region active\", 0.1, 0.01, 2500)]\n# (name, RTO hours, RPO hours, monthly cost $)\nfor name, rto, rpo, cost in strategies:\n    print(f\"{name:22s} RTO {rto}h RPO {rpo}h cost ${cost}/mo\")\nprint(\"choose by downtime cost per hour, not fear\")",
+          explanation: {
+            ar: "مقارنة استراتيجيات استعادة بزمن وفقد وكلفة تجعل اختيار تعدد مناطق قرار عمل محسوبًا لا خوفًا عامًا.",
+            en: "Comparing recovery strategies by time, loss, and cost makes the multi-region choice a calculated business decision, not general fear.",
+          },
+          expectedOutput: "nightly backup         RTO 24h RPO 24h cost $50/mo\nhourly snapshots       RTO 2h RPO 1h cost $300/mo\nmulti-region active    RTO 0.1h RPO 0.01h cost $2500/mo\nchoose by downtime cost per hour, not fear",
         },
       },
     ],
@@ -1260,6 +1335,31 @@ export const sreUnit3Lessons: CourseLesson[] = [
               cellsEn: ["Delete production", "Dual approval", "Irreversible"],
             },
           ],
+        },
+      },
+      {
+        title: {
+          ar: "أقل امتياز في تشغيل: صلاحية بمهمة ووقت",
+          en: "Least privilege in operations: permission by task and time",
+        },
+        paragraphs: {
+          ar: [
+            "أقل امتياز: كل إنسان وخدمة بأضيق صلاحية لمهمته ولأقصر وقت. مهندس ينشر لا يحتاج حذف قاعدة إنتاج، وخدمة تقرأ كتالوجًا لا تحتاج كتابة مدفوعات. صلاحية طارئة مؤقتة بطلب وموافقة وسجل وانتهاء آلي خير من صلاحية دائمة واسعة تسرق أو تخطئ. في الكود فحص صلاحيات خدمة مقابل حاجتها؛ فائض صلاحية سطح هجوم وخطأ. وراجع صلاحيات دوريًا، فتراكم وصول مشاريع منتهية ثغرة صامتة.",
+            "وأسرار بخزنة تدور آليًا ولا تسكن كودًا أو سجلات أو تذاكر، وتسريب سر يعني تدويرًا فوريًا لا حذف سطر من تاريخ مستودع فقط. وسجل تدقيق لمن فعل ماذا متى في إنتاج، محمي من تعديل فاعليه. واعتماديات محدثة بفحص ثغرات، فمكتبة قديمة باب معروف. أمن تشغيل وموثوقية متلازمان؛ حادثة أمنية أخطر حوادث موثوقية، وضوابطها جزء دليل تشغيل لا مشروع جانبي.",
+          ],
+          en: [
+            "Least privilege: every human and service with the narrowest permission for its task and shortest time. An engineer who deploys does not need deleting a production database, and a service reading a catalog does not need writing payments. Temporary emergency permission with request, approval, log, and automatic expiry beats broad permanent permission that gets stolen or errs. The code checks service permissions against its need; excess permission is attack and error surface. Review permissions periodically, because accumulated access from finished projects is a silent hole.",
+            "Secrets in a vault rotating automatically, never living in code, logs, or tickets, and a leaked secret means immediate rotation, not just deleting a line from repository history. An audit log of who did what when in production, protected from modification by its actors. Dependencies updated with vulnerability scanning, because an old library is a known door. Operations security and reliability are intertwined; a security incident is the most dangerous reliability incident, and its controls are part of the runbook, not a side project.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "needed = {\"catalog:read\", \"orders:write\"}\ngranted = {\"catalog:read\", \"orders:write\", \"payments:write\", \"db:delete\"}\nexcess = granted - needed\nprint(\"needed:\", sorted(needed))\nprint(\"excess permissions to remove:\", sorted(excess))",
+          explanation: {
+            ar: "مقارنة صلاحيات ممنوحة بحاجة فعلية تكشف فائضًا خطيرًا كحذف قاعدة وكتابة مدفوعات لخدمة متجر عادية.",
+            en: "Comparing granted permissions with actual need reveals dangerous excess like database deletion and payment writing for an ordinary store service.",
+          },
+          expectedOutput: "needed: ['catalog:read', 'orders:write']\nexcess permissions to remove: ['db:delete', 'payments:write']",
         },
       },
     ],
@@ -1645,6 +1745,31 @@ export const sreUnit3Lessons: CourseLesson[] = [
           ],
         },
       },
+      {
+        title: {
+          ar: "كلفة تسعة إضافية مقابل خسارة توقف",
+          en: "Cost of an extra nine versus downtime loss",
+        },
+        paragraphs: {
+          ar: [
+            "موثوقية أشد تكلف بنية ومناوبة وهندسة، وتوقف يكلف مبيعات وثقة وعقودًا. قرار رشيد يقارن كلفة تقليل توقف متوقع بخسارة التوقف نفسه. في الكود حساب خسارة سنوية عند مستويي توافر وكلفة ترقية؛ إن وفرت ترقية خسارة أكبر من كلفتها فهي استثمار، وإلا فمال يصرف على ميزة أو موثوقية أخرى أجدى. أرقام تقريبية صادقة خير من دقة وهمية أو قرار بانطباع.",
+            "وFinOps في موثوقية: سعة خاملة احتياطية لها كلفة واعية، وبيئات اختبار تنطفئ ليلًا، وتخزين سجلات باحتفاظ متدرج. لكن تقشف يكسر هدف موثوقية اقتصاد كاذب؛ حادثة واحدة قد تلتهم وفورات سنة. اعرض كلفة لكل خدمة وهدفها معًا في مراجعة دورية، فيرى عمل مقايضة بوعي. موثوقية مثلى ليست أقصى ممكن بل أنسب لخسارة وكلفة وثقة مستخدم.",
+          ],
+          en: [
+            "Stricter reliability costs infrastructure, on-call, and engineering, and downtime costs sales, trust, and contracts. A rational decision compares the cost of reducing expected downtime with the downtime loss itself. The code calculates annual loss at two availability levels and upgrade cost; if an upgrade saves loss greater than its cost it is investment, otherwise money spent on a feature or other reliability is worthier. Honest approximate numbers beat illusory precision or impression-based decisions.",
+            "FinOps in reliability: idle reserve capacity has a conscious cost, test environments switch off at night, and log storage has tiered retention. But austerity breaking a reliability objective is false economy; one incident may devour a year's savings. Show cost per service and its objective together in periodic review, so business sees the tradeoff consciously. Optimal reliability is not maximum possible but most suitable for loss, cost, and user trust.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "loss_per_hour = 4000  # $\nhours_year = 365 * 24\nfor avail in [0.999, 0.9999]:\n    down_h = hours_year * (1 - avail)\n    print(f\"{avail:.2%}: {down_h:.1f} h/year down, loss ${down_h*loss_per_hour:,.0f}\")\nprint(\"upgrade cost $60,000/year vs saved loss: decide by numbers\")",
+          explanation: {
+            ar: "خسارة توقف سنوية عند مستويي توافر تقارن بكلفة ترقية، فيصبح تسعة إضافية قرار استثمار لا شعار جودة.",
+            en: "Annual downtime loss at two availability levels compared with upgrade cost, making an extra nine an investment decision, not a quality slogan.",
+          },
+          expectedOutput: "99.90%: 8.8 h/year down, loss $35,040\n99.99%: 0.9 h/year down, loss $3,504\nupgrade cost $60,000/year vs saved loss: decide by numbers",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -2013,6 +2138,31 @@ export const sreUnit3Lessons: CourseLesson[] = [
               ],
             },
           ],
+        },
+      },
+      {
+        title: {
+          ar: "مراجعة جاهزية إنتاج قبل إطلاق لا بعده",
+          en: "Production readiness review before launch, not after",
+        },
+        paragraphs: {
+          ar: [
+            "مراجعة جاهزية إنتاج PRR قائمة تحقق قبل إطلاق خدمة: هدف موثوقية ولوحة وتنبيهات ودليل تشغيل ونسخ واستعادة مجربة وسعة وصلاحيات ومناوبة مالكة. في الكود تقييم جاهزية ببنود؛ بند ناقص كاستعادة غير مجربة يوقف إطلاقًا أو يقبل مخاطرة بتوقيع مالك عمل لا صمت مهندس. مراجعة مبكرة أثناء بناء أرخص من اكتشاف غياب تنبيه في أول عطل ليلي.",
+            "ونماذج انخراط SRE: فريق مركزي يبني منصات وأدوات، أو مدمج مع منتج، أو استشاري بمراجعات. اختيار بحجم ونضج، وهدف دائم نقل ملكية موثوقية لفريق منتج لا اعتماد أبدي على أبطال مركزيين. ومهنة SRE تجمع برمجة وأنظمة وقياسًا وتواصل حادثة؛ ابنها بمشاريع تشغيل حقيقية ومراجعات ما بعد حادثة موثقة. تنظيم ناجح يقاس بموثوقية منتجات وسرعة فرقها، لا بعدد مهندسي SRE.",
+          ],
+          en: [
+            "A production readiness review PRR is a checklist before launching a service: reliability objective, dashboard, alerts, runbook, tested backup and restore, capacity, permissions, and owning on-call. The code evaluates readiness by items; a missing item like untested restore stops launch or accepts risk with a business owner's signature, not an engineer's silence. Early review during building is cheaper than discovering missing alerting in the first night outage.",
+            "SRE engagement models: a central team building platforms and tools, embedded with a product, or consulting with reviews. Choice by size and maturity, with a permanent goal of transferring reliability ownership to the product team, not eternal dependence on central heroes. The SRE profession combines programming, systems, measurement, and incident communication; build it with real operations projects and documented postmortems. Successful organization is measured by product reliability and team speed, not SRE headcount.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "checklist = {\"SLO defined\": True, \"dashboard\": True, \"alerts tested\": True,\n             \"runbook\": True, \"restore drilled\": False, \"on-call owner\": True}\nmissing = [k for k, ok in checklist.items() if not ok]\nprint(f\"ready {sum(checklist.values())}/{len(checklist)}\")\nprint(\"missing:\", missing)\nprint(\"verdict:\", \"LAUNCH\" if not missing else \"HOLD or signed risk acceptance\")",
+          explanation: {
+            ar: "قائمة جاهزية ببند استعادة ناقص توقف إطلاقًا أو تتطلب قبول مخاطرة موقّعًا، لا إطلاقًا بأمل.",
+            en: "A readiness checklist with a missing restore item holds launch or requires signed risk acceptance, not launching on hope.",
+          },
+          expectedOutput: "ready 5/6\nmissing: ['restore drilled']\nverdict: HOLD or signed risk acceptance",
         },
       },
     ],
@@ -2391,6 +2541,31 @@ export const sreUnit3Lessons: CourseLesson[] = [
               cellsEn: ["Incident/cost", "15", "Simulation/review"],
             },
           ],
+        },
+      },
+      {
+        title: {
+          ar: "مشروع ختامي: محاكاة حادثة كاملة بمحفظة أدلة",
+          en: "Capstone: full incident simulation with an evidence portfolio",
+        },
+        paragraphs: {
+          ar: [
+            "مشروع ختامي SRE متجر جاهز إنتاج: هدف موثوقية مبرر، ولوحة إشارات ذهبية، وتنبيه احتراق بدليل تشغيل، وإطلاق تدريجي بتراجع مجرب، ونسخ واستعادة مدربة، ومراجعة جاهزية موقعة. ثم محاكاة حادثة كاملة: حقن عطل، واكتشاف بتنبيه، وأدوار وتواصل، وتخفيف، ومراجعة بلا لوم بإجراءات. في الكود روبرك تقييم بأوزان؛ أدلة أرقام وسجلات وطوابع زمنية لا ادعاءات. محفظة كهذه تثبت مهارة تشغيل لصاحب عمل.",
+            "وقِس محاكاة بزمن اكتشاف وزمن تخفيف ووضوح تواصل ودقة قرار تراجع. وحسّن أضعف حلقة ثم أعد محاكاة بسيناريو مختلف حتى لا تحفظ إجابة واحدة. ووثّق مقايضات كلفة وموثوقية اخترتها ولماذا، فمهندس ناضج يشرح ما لم يفعله أيضًا. ختام كورس بداية ممارسة: خدمة حقيقية صغيرة تملك موثوقيتها بأهداف ومراجعات دورية تصنع خبرة لا شهادة وحدها.",
+          ],
+          en: [
+            "An SRE capstone production-ready store: justified reliability objective, golden-signals dashboard, burn alerting with runbook, gradual release with tested rollback, drilled backup and restore, and signed readiness review. Then a full incident simulation: fault injection, alert detection, roles and communication, mitigation, and blameless review with actions. The code shows a weighted rubric; evidence is numbers, logs, and timestamps, not claims. Such a portfolio proves operations skill to an employer.",
+            "Measure the simulation by detection time, mitigation time, communication clarity, and rollback decision accuracy. Improve the weakest link, then re-simulate with a different scenario so you do not memorize one answer. Document cost and reliability tradeoffs you chose and why, because a mature engineer explains what they did not do too. Course end is practice beginning: a small real service whose reliability you own with objectives and periodic reviews makes experience, not a certificate alone.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "rubric = {\"SLO + dashboard\": 20, \"alerting + runbook\": 20,\n          \"canary + rollback\": 15, \"backup/restore drill\": 15,\n          \"incident simulation\": 20, \"postmortem actions\": 10}\nscores = {\"SLO + dashboard\": 18, \"alerting + runbook\": 17,\n          \"canary + rollback\": 15, \"backup/restore drill\": 12,\n          \"incident simulation\": 19, \"postmortem actions\": 9}\ntotal = sum(scores.values())\nprint(\"capstone score:\", total, \"/\", sum(rubric.values()))\nfor k in rubric:\n    print(k, scores[k], \"/\", rubric[k])",
+          explanation: {
+            ar: "روبرك موزون بأدلة لكل بند يجعل جاهزية إنتاج قابلة تقييم وتحسين، لا انطباع إتمام مشروع.",
+            en: "A weighted rubric with evidence per item makes production readiness assessable and improvable, not a project-completion impression.",
+          },
+          expectedOutput: "capstone score: 90 / 100\nSLO + dashboard 18 / 20\nalerting + runbook 17 / 20\ncanary + rollback 15 / 15\nbackup/restore drill 12 / 15\nincident simulation 19 / 20\npostmortem actions 9 / 10",
         },
       },
     ],

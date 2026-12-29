@@ -304,6 +304,31 @@ export const mlopsUnit1Part1Lessons: CourseLesson[] = [
           body: { ar: "مشاريع تتكسر بتحديثات بعضها؛ اعزل كل مشروع.", en: "Projects break each other on updates; isolate each one." },
         },
       },
+      {
+        title: {
+          ar: "بيئة قابلة إعادة بإصدارات مثبتة وفحص دخان",
+          en: "Reproducible environment with pinned versions and a smoke check",
+        },
+        paragraphs: {
+          ar: [
+            "بيئة MLOps من الصفر بايثون وGit وDocker وبيئة افتراضية وملف اعتماديات بإصدارات مثبتة، فتدريب يعيد على جهاز زميل وCI بنفس مكتبات. في الكود فحص إصدارات وتجربة استيراد مكتبات أساسية؛ اختلاف إصدار مكتبة تعلم قد يغير نتيجة أو يكسر نموذجًا محفوظًا. ومجلد مشروع ببيانات ونماذج وكود منفصلة وملف تجاهل لأسرار وبيانات ضخمة. وفحص دخان صغير بعد إعداد يثبت سلسلة أدوات قبل مشروع طويل.",
+            "وحاويات لتدريب وخدمة ببيئة متطابقة، وبذرة عشوائية ثابتة وتسجيل إصدارات بيانات وكود لكل تجربة. وموارد معالج وبطاقة رسوم تختار بحجم نموذج وكلفة، وتجربة صغيرة قبل تدريب ضخم مكلف. بيئة منضبطة أساس إعادة إنتاج، ونموذج لا يعيد تدريبه لا يوثق ولا يصلح بثقة.",
+          ],
+          en: [
+            "An MLOps environment from zero with Python, Git, Docker, a virtual environment, and a pinned-version dependencies file, so training repeats on a colleague's machine and CI with the same libraries. The code checks versions and trials importing core libraries; a learning-library version difference may change a result or break a saved model. A project folder with separate data, models, and code and an ignore file for secrets and huge data. A small smoke check after setup proves the tool chain before a long project.",
+            "Containers for training and serving with an identical environment, a fixed random seed, and recording data and code versions per experiment. CPU and GPU resources chosen by model size and cost, with a small trial before expensive huge training. A disciplined environment is the reproducibility foundation, and a model whose training cannot repeat is not trusted or confidently fixed.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "import sys, random\nrandom.seed(42)\nprint(\"python:\", sys.version.split()[0])\nfor lib in [\"numpy\", \"pandas\", \"sklearn\"]:\n    try:\n        mod = __import__(lib)\n        print(lib, getattr(mod, \"__version__\", \"ok\"))\n    except ImportError:\n        print(lib, \"MISSING -> pip install -r requirements.txt\")",
+          explanation: {
+            ar: "فحص إصدارات بايثون ومكتبات تعلم وبذرة ثابتة يثبت بيئة قابلة إعادة قبل أي تدريب.",
+            en: "Checking Python and learning-library versions with a fixed seed proves a reproducible environment before any training.",
+          },
+          expectedOutput: "python: 3.12.3\nnumpy 1.26.4\npandas 2.1.4\nsklearn 1.5.1",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -512,6 +537,31 @@ export const mlopsUnit1Part1Lessons: CourseLesson[] = [
           body: { ar: "تقدير متفائل كاذب؛ احجز اختبارًا لم يره النموذج.", en: "False optimism; hold out a test set the model never saw." },
         },
       },
+      {
+        title: {
+          ar: "نموذج صغير من تدريب لتنبؤ خدمة بمدخل محقق",
+          en: "Small model from training to service prediction with validated input",
+        },
+        paragraphs: {
+          ar: [
+            "أول نموذج مخدوم سلسلة كاملة مصغرة: بيانات وتدريب وتقييم وحفظ وخدمة تنبؤ بمدخل محقق ومخرج موثق. في الكود تدريب مصنف بسيط وتنبؤ عينة؛ خدمة API تلف نفس منطق بتحقق مخطط ومهلة وسجل طلب. ونموذج بلا تقييم مجموعة اختبار منفصلة ادعاء، وخدمة بلا تحقق مدخل تنهار بقيم ناقصة أو أنواع خاطئة. ابدأ صغيرًا كاملًا ثم وسّع طبقة طبقة.",
+            "وإصدار نموذج وبيانات تدريب يرافقان خدمة في سجل وتنبؤ، فخطأ إنتاج يربط بنسخة محددة وتراجع ممكن. وزمن تنبؤ وحدود حجم طلب وصلاحية استدعاء. واختبار دخان بعد نشر بعينة معروفة نتيجة. أول خدمة نموذج تعلم تشغيلًا حقيقيًا: مدخل ومخرج وأخطاء ومراقبة، لا دفتر تدريب وحده.",
+          ],
+          en: [
+            "A first served model is a complete miniature chain: data, training, evaluation, saving, and a prediction service with validated input and documented output. In the code, training a simple classifier and predicting a sample; an API service wraps the same logic with schema validation, timeout, and request log. A model without separate test-set evaluation is a claim, and a service without input validation collapses on missing values or wrong types. Start small and complete, then expand layer by layer.",
+            "Model version and training data accompany the service in logs and prediction, so a production error links to a specific version and rollback is possible. Prediction latency, request size limits, and invocation permission. A smoke test after deployment with a known-result sample. A first model service teaches real operation: input, output, errors, and monitoring, not a training notebook alone.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "from sklearn.linear_model import LogisticRegression\nX = [[1], [2], [3], [8], [9], [10]]  # hours studied\ny = [0, 0, 0, 1, 1, 1]              # passed?\nmodel = LogisticRegression().fit(X, y)\nfor hours in [2, 9]:\n    print(hours, \"hours -> pass probability\",\n          round(float(model.predict_proba([[hours]])[0][1]), 2))",
+          explanation: {
+            ar: "مصنف صغير يتدرب على ساعات دراسة ويتنبأ احتمال نجاح لعينتين، نواة خدمة تنبؤ بمدخل محقق.",
+            en: "A small classifier trains on study hours and predicts pass probability for two samples, the core of a validated-input prediction service.",
+          },
+          expectedOutput: "2 hours -> pass probability 0.07\n9 hours -> pass probability 0.94",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -714,6 +764,31 @@ export const mlopsUnit1Part1Lessons: CourseLesson[] = [
           kind: "warning",
           title: { ar: "تنبيه: تسرب الهدف", en: "Warning: Target leakage" },
           body: { ar: "ميزة من المستقبل تمنح دقة وهمية وتنهار حيًا.", en: "A future feature grants illusory accuracy and collapses live." },
+        },
+      },
+      {
+        title: {
+          ar: "عقد بيانات يرفض مخططًا مكسورًا قبل تدريب",
+          en: "Data contract rejecting a broken schema before training",
+        },
+        paragraphs: {
+          ar: [
+            "عقد بيانات اتفاق مخطط ودلالة بين منتج بيانات ومستهلك نموذج: أعمدة وأنواع ومدى وقيم مسموحة ونسبة مفقود وحداثة. تحقق آلي عند كل دفعة يرفض أو يعزل بيانات مكسورة قبل تدريب يتعلم فسادًا صامتًا. في الكود فحص جدول بسيط بقواعد؛ تقرير فشل بعدد صفوف وأسباب يوجه منتجًا لإصلاح مصدر. تغيير مخطط مقصود بإصدار عقد وإشعار مستهلكين لا مفاجأة ليلية.",
+            "وجودة بيانات توزيع أيضًا: قفزة متوسط أو فئة جديدة قد تكون تغير عالم أو خطأ جمع، فينبه ويراجع. وبيانات تدريب وخدمة بنفس عقد حتى لا اختلاف تدريب وخدمة يفسد تنبؤًا. وعينات فاشلة تحفظ بلا بيانات حساسة زائدة. نموذج ببيانات موثوقة يبدأ عقدًا محروسًا، وأذكى خوارزمية لا تصلح مدخلًا فاسدًا.",
+          ],
+          en: [
+            "A data contract is a schema and semantics agreement between a data producer and model consumer: columns, types, ranges, allowed values, missing ratio, and freshness. Automatic validation per batch rejects or quarantines broken data before training learns silent corruption. The code checks a simple table with rules; a failure report with row counts and reasons directs the producer to fix the source. An intentional schema change with a contract version and consumer notice, not a night surprise.",
+            "Data quality is distribution too: a mean jump or new category may be world change or collection error, so it alerts and is reviewed. Training and serving data under the same contract so train-serve difference does not corrupt prediction. Failing samples are kept without excess sensitive data. A model with trusted data starts with a guarded contract, and the smartest algorithm does not fix corrupt input.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "rows = [{\"age\": 25, \"income\": 5000}, {\"age\": -3, \"income\": 4000},\n        {\"age\": 40, \"income\": None}, {\"age\": 35, \"income\": 7000}]\nbad = []\nfor i, r in enumerate(rows):\n    if r[\"age\"] < 0 or r[\"income\"] is None:\n        bad.append(i)\nprint(\"rows:\", len(rows), \"contract violations at:\", bad)\nprint(\"action: quarantine batch, alert producer, do not train\")",
+          explanation: {
+            ar: "فحص عقد بيانات يصيد عمرًا سالبًا ودخلًا مفقودًا فيعزل دفعة قبل تدريب على فساد صامت.",
+            en: "A data-contract check catches negative age and missing income, quarantining the batch before training on silent corruption.",
+          },
+          expectedOutput: "rows: 4 contract violations at: [1, 2]\naction: quarantine batch, alert producer, do not train",
         },
       },
     ],

@@ -159,6 +159,31 @@ export const sreUnit2Lessons: CourseLesson[] = [
           ],
         },
       },
+      {
+        title: {
+          ar: "أول عشر دقائق حادثة: أدوار قبل حلول",
+          en: "First ten minutes of an incident: roles before solutions",
+        },
+        paragraphs: {
+          ar: [
+            "حادثة بلا أدوار اجتماع صاخب. قائد حادثة يقرر وينسق ولا يحفر بنفسه بالضرورة، وقائد تقني يقود تشخيصًا، ومسؤول تواصل يحدث أصحاب مصلحة بمواعيد معلنة، وكاتب يسجل خطًا زمنيًا وقرارات. خطورة بمعايير مكتوبة: أثر مستخدم ومدة وبيانات ومال، فلا يجادل أحد هل نوقظ مديرًا. في الكود تصنيف خطورة بسيط بأثر؛ تصنيف مبكر صحيح يعبئ موارد مناسبة بلا تهويل ولا تهوين.",
+            "وتواصل حادثة بإيقاع ثابت حتى بلا جديد: ما نعرف، ما لا نعرف، ما نفعل، ومتى التحديث التالي. صمت يملأه قلق وتصعيد عشوائي. وقرارات كتراجع إصدار أو إيقاف ميزة بسلطة قائد معلنة مسبقًا لا انتظار اجتماع. وبعد استقرار، إعلان انتهاء ومراجعة مجدولة وإجراءات بمالكين ومواعيد. إدارة حادثة مهارة مدربة بمحاكاة، لا ارتجال أول مرة في عطل حقيقي فجرًا.",
+          ],
+          en: [
+            "An incident without roles is a noisy meeting. An incident commander decides and coordinates without necessarily digging themselves, a technical lead leads diagnosis, a communications lead updates stakeholders on announced cadence, and a scribe records timeline and decisions. Severity by written criteria: user impact, duration, data, and money, so nobody debates whether to wake a manager. The code's simple impact-based severity classification; correct early classification mobilizes suitable resources without exaggeration or downplaying.",
+            "Incident communication on a fixed cadence even with nothing new: what we know, what we do not know, what we are doing, and when the next update is. Silence fills with anxiety and random escalation. Decisions like release rollback or feature shutdown rest with pre-declared commander authority, not waiting for a meeting. After stabilization, declare end, schedule review, and actions with owners and dates. Incident management is a skill trained by simulation, not improvised first time in a real dawn outage.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "def severity(users_affected_pct, data_loss, revenue_blocked):\n    if data_loss or users_affected_pct >= 50:\n        return \"SEV1: commander + exec updates every 30 min\"\n    if revenue_blocked or users_affected_pct >= 10:\n        return \"SEV2: commander + updates hourly\"\n    return \"SEV3: on-call handles, ticket updates\"\n\nprint(severity(80, False, True))\nprint(severity(15, False, True))\nprint(severity(2, False, False))",
+          explanation: {
+            ar: "تصنيف خطورة بمعايير أثر مكتوبة يعبئ أدوارًا وإيقاع تواصل مناسبين فورًا بلا جدال أثناء الحادثة.",
+            en: "Severity classification by written impact criteria mobilizes suitable roles and communication cadence immediately without debate during the incident.",
+          },
+          expectedOutput: "SEV1: commander + exec updates every 30 min\nSEV2: commander + updates hourly\nSEV3: on-call handles, ticket updates",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -539,6 +564,31 @@ export const sreUnit2Lessons: CourseLesson[] = [
           ],
         },
       },
+      {
+        title: {
+          ar: "فرضية واحدة وقياس واحد: تضييق بلا عشوائية",
+          en: "One hypothesis, one measurement: narrowing without randomness",
+        },
+        paragraphs: {
+          ar: [
+            "استكشاف أخطاء عشوائي يبدل إعدادات حتى يعمل شيء، فلا يعرف سبب ولا يمنع عودة. منهج: عرّف عرضًا بدقة، وحدد ما تغير أخيرًا، وضع فرضيات مرتبة باحتمال وكلفة فحص، واختبر واحدة بقياس يميزها، وسجل نتيجة. في الكود تضييق نطاق بفحوص ثنائية: هل العطل لكل مستخدمين أم شريحة؟ منذ إصدار أم قبله؟ كل جواب يقطع فضاء أسباب نصفًا. تغيير واحد في كل مرة، وإلا لم تعرف أيها أصلح أو كسر.",
+            "وابدأ بأعراض مستخدم وشرائحها: منطقة وإصدار وعملية، ثم طبقات من حافة لخادم لقاعدة. ورسائل خطأ حرفية وسجلات حول زمن بدء، ومقارنة سليم بمكسور. واحذر تأكيد انحياز: فرضية محببة تبحث لها عن دليل مؤيد وتتجاهل مناقضًا. ووثق خطًا زمنيًا أثناء لا بعد؛ ذاكرة ما بعد حادثة تعيد كتابة قرارات. منهج هادئ تحت ضغط يفرق مهندسًا متمرسًا عن محاولات محمومة.",
+          ],
+          en: [
+            "Random troubleshooting changes settings until something works, knowing no cause and preventing no recurrence. Method: define the symptom precisely, identify what changed recently, list hypotheses ordered by probability and test cost, test one with a distinguishing measurement, and record the result. The code narrows scope with binary checks: is the fault for all users or a slice? Since a release or before? Each answer cuts the cause space in half. One change at a time, or you will not know which fixed or broke.",
+            "Start with user symptoms and their slices: region, release, operation, then layers from edge to server to database. Literal error messages and logs around start time, and comparing healthy with broken. Beware confirmation bias: a beloved hypothesis seeking supporting evidence and ignoring contradicting. Document a timeline during, not after; post-incident memory rewrites decisions. A calm method under pressure separates a seasoned engineer from feverish attempts.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "checks = [\n    (\"all users affected?\", False, \"slice-specific: check region/release\"),\n    (\"started at deploy v2.4.1?\", True, \"suspect release: diff and rollback plan\"),\n    (\"errors only on checkout?\", True, \"narrow to payment path dependencies\"),\n]\nfor q, ans, conclusion in checks:\n    print(q, ans, \"->\", conclusion)",
+          explanation: {
+            ar: "فحوص ثنائية متسلسلة تضيق فضاء الأسباب من كل شيء إلى مسار دفع بعد إصدار، قبل لمس أي إعداد.",
+            en: "Sequential binary checks narrow the cause space from everything to a payment path after a release, before touching any setting.",
+          },
+          expectedOutput: "all users affected? False -> slice-specific: check region/release\nstarted at deploy v2.4.1? True -> suspect release: diff and rollback plan\nerrors only on checkout? True -> narrow to payment path dependencies",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -915,6 +965,31 @@ export const sreUnit2Lessons: CourseLesson[] = [
               cellsEn: ["Document", "Update runbook", "Medium"],
             },
           ],
+        },
+      },
+      {
+        title: {
+          ar: "مراجعة بلا لوم وإجراءات لا تموت في درج",
+          en: "Blameless review and actions that do not die in a drawer",
+        },
+        paragraphs: {
+          ar: [
+            "مراجعة ما بعد حادثة تسأل كيف سمح نظام لخطأ أن يصل مستخدمًا، لا من أخطأ. إنسان ضغط زرًا خاطئًا يعني واجهة بلا تأكيد وصلاحية واسعة وغياب تراجع سريع؛ إصلاح نظام يمنع تكرارًا بيد أي إنسان. في الكود هيكل مراجعة بخط زمني وعوامل مساهمة وإجراءات بمالك وموعد؛ إجراء بلا مالك وموعد أمنية. وبلا لوم لا يعني بلا مساءلة نظام: إجراءات تتبع حتى إغلاق وتُراجع أولوية بكلفة حادثة متكررة.",
+            "واكتب مراجعة بوقائع وطوابع زمنية من سجلات لا ذاكرة، وافصل ما عُرف وقت قرار عما عُرف لاحقًا حتى لا تحاكم قرارًا بمعلومة مستقبلية. وانشر دروسًا لفريق أوسع بلا أسماء محرجة؛ حادثة فريق تعلم منظمة. وقِس نجاح مراجعات: نسبة إجراءات منجزة في موعدها وتكرار حوادث مشابهة. مراجعة تنتج وثيقة جميلة وحوادث متكررة مسرحية تعلم.",
+          ],
+          en: [
+            "A postmortem asks how the system allowed an error to reach users, not who erred. A human pressing a wrong button means an interface without confirmation, broad permission, and no fast rollback; fixing the system prevents recurrence by any human hand. The code shows a review structure with timeline, contributing factors, and actions with owner and date; an action without owner and date is a wish. Blameless does not mean no system accountability: actions are tracked to closure and prioritized by repeated-incident cost.",
+            "Write the review with facts and timestamps from logs, not memory, and separate what was known at decision time from what was known later, so you do not judge a decision with future information. Publish lessons to a wider team without embarrassing names; one team's incident teaches an organization. Measure review success: ratio of actions completed on time and recurrence of similar incidents. A review producing a pretty document and repeated incidents is learning theater.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "actions = [(\"add deploy confirmation + auto-rollback\", \"sre-lead\", \"2027-01-15\", True),\n           (\"alert on checkout burn rate\", \"oncall\", \"2027-01-10\", True),\n           (\"restrict prod deploy permission\", \"platform\", \"2027-01-20\", False)]\ndone = sum(1 for *_, ok in actions if ok)\nprint(f\"actions done: {done}/{len(actions)}\")\nfor name, owner, due, ok in actions:\n    print((\"DONE\" if ok else \"OPEN\"), name, \"owner\", owner, \"due\", due)",
+          explanation: {
+            ar: "إجراءات بمالك وموعد وحالة تتبع حتى إغلاق، فنسبة إنجازها مقياس نجاح مراجعة لا جمال وثيقتها.",
+            en: "Actions with owner, date, and tracked status to closure, so their completion ratio measures review success, not document beauty.",
+          },
+          expectedOutput: "actions done: 2/3\nDONE add deploy confirmation + auto-rollback owner sre-lead due 2027-01-15\nDONE alert on checkout burn rate owner oncall due 2027-01-10\nOPEN restrict prod deploy permission owner platform due 2027-01-20",
         },
       },
     ],
@@ -1312,6 +1387,31 @@ export const sreUnit2Lessons: CourseLesson[] = [
           ],
         },
       },
+      {
+        title: {
+          ar: "سعة بهامش ذروة لا بمتوسط هادئ",
+          en: "Capacity with peak headroom, not calm average",
+        },
+        paragraphs: {
+          ar: [
+            "تخطيط سعة يبدأ بذروة متوقعة ونمو وهامش أمان، لا متوسط يوم هادئ. خدمة ذروتها ألف طلب بالثانية ونموها عشرون بالمئة ربعيًا تحتاج سعة فوق ألف ومئتين بهامش فشل خادم. في الكود حساب خوادم لازمة بسعة كل خادم مقاسة باختبار حمل، مع تحمل سقوط واحد. سعة بلا هامش تعني ذروة تسويق ناجحة تتحول عطلًا، ونجاح يعاقب نفسه.",
+            "واختبار حمل واقعي: نمط طلبات كإنتاج وبيانات بحجم حقيقي ومدة تكفي تسرب ذاكرة وحرارة، وقياس نقطة تشبع حيث ينهار زمن أو أخطاء. اختبر في بيئة تشبه إنتاجًا بلا تعريض مستخدمين، وازد تدريجيًا بمراقبة وحد إيقاف. ونتائج بعنق زجاجة محدد: معالج أم قاعدة أم اتصالات؟ سعة تُشترى لعنق حقيقي لا تخمين طبقة. وراجع خطة قبل مواسم وحملات، فذروة معروفة بلا استعداد اختيار.",
+          ],
+          en: [
+            "Capacity planning starts with expected peak, growth, and safety headroom, not a calm-day average. A service peaking at a thousand requests per second growing twenty percent quarterly needs capacity above twelve hundred with server-failure headroom. The code calculates required servers by per-server capacity measured in load testing, tolerating one failure. Capacity without headroom means a successful marketing peak becomes an outage, and success punishes itself.",
+            "Realistic load testing: production-like request patterns, real-sized data, duration sufficient for memory leaks and heat, and measuring the saturation point where latency or errors collapse. Test in a production-like environment without exposing users, ramping gradually with monitoring and a stop limit. Results with a specific bottleneck: CPU, database, or connections? Capacity is bought for a real bottleneck, not a guessed layer. Review the plan before seasons and campaigns, because a known peak without preparation is a choice.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "import math\npeak_rps, growth, per_server_rps = 1000, 1.20, 300\nneeded = peak_rps * growth\nservers = math.ceil(needed / per_server_rps) + 1  # +1 failure headroom\nprint(\"forecast peak rps:\", int(needed))\nprint(\"servers needed (incl. one failure):\", servers)\nprint(\"capacity with one down:\", (servers - 1) * per_server_rps, \"rps\")",
+          explanation: {
+            ar: "ذروة منماة بهامش سقوط خادم تحسب عدد خوادم يصمد لفشل واحد دون انهيار زمن أو أخطاء.",
+            en: "A grown peak with one-server-failure headroom calculates a server count surviving one failure without latency or error collapse.",
+          },
+          expectedOutput: "forecast peak rps: 1200\nservers needed (incl. one failure): 5\ncapacity with one down: 1200 rps",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -1689,6 +1789,31 @@ export const sreUnit2Lessons: CourseLesson[] = [
           ],
         },
       },
+      {
+        title: {
+          ar: "عنق زجاجة واحد في كل مرة بقياس قبل وبعد",
+          en: "One bottleneck at a time, measured before and after",
+        },
+        paragraphs: {
+          ar: [
+            "أداء يتحسن بعنق أضيق أولًا: قِس أين يضيع زمن طلب، أصلح أكبر مرحلة، أعد قياس، فعنق جديد يظهر. في الكود مراحل طلب بقاعدة بيانات مهيمنة؛ تخزين مؤقت لكتالوج نادر التغير يقطع أغلب زمن، بينما تحسين كود سريع أصلًا لا يرى. تخزين مؤقت بمهلة وإبطال عند تحديث، وحذر بيانات قديمة في أسعار ومخزون حيث قدم يكلف مالًا وثقة.",
+            "وطوابير تفصل ذروة عن معالجة: طلبات تقبل بسرعة وتعالج بمعدل ثابت، لكن طابورًا بلا حد وبلا مهلة يحوّل بطئًا لانهيار ذاكرة وانتظار لا نهائي. ضغط عكسي وحدود ورفض مهذب عند امتلاء يحمي نظامًا. وفشل متسلسل: خدمة بطيئة تحجز خيوط مستدعيها فيبطؤون مستدعيهم؛ مهلات وقواطع وعزل تجمعات يقطع سلسلة. أداء وموثوقية وجهان لقياس واحد.",
+          ],
+          en: [
+            "Performance improves by narrowest bottleneck first: measure where request time goes, fix the largest stage, remeasure, and a new bottleneck appears. In the code, request stages with a dominant database; caching a rarely-changing catalog cuts most time, while optimizing already-fast code is invisible. Caching with TTL and invalidation on update, and caution with stale data in prices and stock where staleness costs money and trust.",
+            "Queues decouple peak from processing: requests accepted fast and processed at a fixed rate, but an unbounded queue without timeout turns slowness into memory collapse and endless waiting. Backpressure, limits, and polite refusal when full protect the system. Cascading failure: a slow service holds its callers' threads, slowing their callers; timeouts, breakers, and pool isolation cut the chain. Performance and reliability are two faces of one measurement.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "stages = {\"gateway\": 15, \"auth\": 25, \"catalog_db\": 540, \"render\": 60}\ntotal = sum(stages.values())\nfor name, ms in sorted(stages.items(), key=lambda kv: -kv[1]):\n    print(f\"{name:12s} {ms} ms ({ms/total:.0%})\")\ncached_total = total - 540 + 20  # catalog from cache: 20 ms\nprint(\"total before:\", total, \"after catalog cache:\", cached_total)",
+          explanation: {
+            ar: "قاعدة كتالوج تهيمن على زمن طلب، وتخزينها مؤقتًا يقطع الإجمالي من 640 إلى 120 ميلي ثانية بقياس واضح.",
+            en: "Catalog database dominates request time, and caching it cuts total from 640 to 120 milliseconds with clear measurement.",
+          },
+          expectedOutput: "catalog_db   540 ms (84%)\nrender       60 ms (9%)\nauth         25 ms (4%)\ngateway      15 ms (2%)\ntotal before: 640 after catalog cache: 120",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -2048,6 +2173,31 @@ export const sreUnit2Lessons: CourseLesson[] = [
               ],
             },
           ],
+        },
+      },
+      {
+        title: {
+          ar: "إعادة محاولة لا تصنع عاصفة",
+          en: "Retries that do not create a storm",
+        },
+        paragraphs: {
+          ar: [
+            "مهلة لكل نداء خارجي بلا استثناء؛ نداء بلا مهلة يعلق خيوطًا حتى انهيار مستدعٍ سليم. إعادة محاولة لأخطاء عابرة فقط، بعدد محدود وتراجع أسي مع اهتزاز عشوائي حتى لا تعود كل عملاء في لحظة واحدة عاصفة على خدمة تتعافى. في الكود جدول تراجع باهتزاز؛ لاحظ سقفًا كليًا لزمن محاولات حتى لا يتجاوز مهلة مستخدم. وإعادة كتابة غير idempotent قد تكرر دفعًا؛ مفتاح idempotency شرط إعادة آمنة.",
+            "وقاطع دائرة يفتح عند فشل متكرر فيفشل سريعًا بدل انتظار مهلات، ويمنح خدمة مريضة وقت تعافٍ، ثم نصف فتح بتجربة محدودة. وضغط عكسي يرفض فائضًا مبكرًا برسالة واضحة بدل طابور لا نهائي. أنماط موثوقية تُختبر بحقن فشل: خدمة بطيئة وخاطئة ومتقطعة، وقياس سلوك مستدعٍ. نمط بلا اختبار فشل زخرفة معمارية قد تنهار أول حادثة.",
+          ],
+          en: [
+            "A timeout for every external call without exception; a call without timeout hangs threads until a healthy caller collapses. Retry only transient errors, with limited count and exponential backoff with random jitter so all clients do not return in one moment as a storm on a recovering service. The code shows a backoff schedule with jitter; notice a total cap on attempt time so it does not exceed user timeout. Retrying a non-idempotent write may duplicate payment; an idempotency key is a condition of safe retry.",
+            "A circuit breaker opens on repeated failure, failing fast instead of waiting for timeouts, granting a sick service recovery time, then half-opens with a limited trial. Backpressure refuses excess early with a clear message instead of an endless queue. Reliability patterns are tested by fault injection: slow, erroring, and intermittent service, measuring caller behavior. A pattern without failure testing is architectural decoration that may collapse at the first incident.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "import random\nrandom.seed(7)\ndelay = 0.1\ntotal = 0\nfor attempt in range(1, 5):\n    wait = delay + random.uniform(0, 0.05)  # backoff + jitter\n    total += wait\n    print(f\"attempt {attempt} failed, wait {wait:.2f}s\")\n    delay *= 2\nprint(f\"total retry wait: {total:.2f}s (cap by user timeout)\")",
+          explanation: {
+            ar: "تراجع أسي مضاعف مع اهتزاز عشوائي يوزع عودة عملاء فلا يصنعون عاصفة على خدمة تتعافى.",
+            en: "Doubling exponential backoff with random jitter spreads client return so they do not storm a recovering service.",
+          },
+          expectedOutput: "attempt 1 failed, wait 0.12s\nattempt 2 failed, wait 0.21s\nattempt 3 failed, wait 0.43s\nattempt 4 failed, wait 0.80s\ntotal retry wait: 1.56s (cap by user timeout)",
         },
       },
     ],
@@ -2421,6 +2571,31 @@ export const sreUnit2Lessons: CourseLesson[] = [
               cellsEn: ["A/B experiment", "Percentage flag", "Measure effect"],
             },
           ],
+        },
+      },
+      {
+        title: {
+          ar: "إطلاق تدريجي ببوابات أرقام وتراجع جاهز",
+          en: "Gradual release with numeric gates and ready rollback",
+        },
+        paragraphs: {
+          ar: [
+            "إطلاق دفعة واحدة لكل مستخدمين مقامرة؛ Canary لنسبة صغيرة أولًا بمراقبة أخطاء وزمن مقارنة بخط أساس، ثم توسع ببوابات أرقام معلنة: خطأ فوق حد أو زمن ذيل متدهور يعني إيقاف وتراجع آلي. في الكود مراحل نسبة بفحص كل مرحلة؛ قرار توسع برقم لا حماس فريق. وعلم ميزة يفصل نشر كود عن تفعيل سلوك، فيُطفأ ميزة خاطئة بلا نشر جديد، بشرط تنظيف أعلام قديمة حتى لا تتحول لمتاهة شروط.",
+            "وتراجع مجرّب قبل إطلاق: نسخة سابقة جاهزة، وبيانات متوافقة رجعيًا حتى لا يكسر تراجع مخططًا جديدًا، ومسؤول قرار معروف. وتغييرات قاعدة بيانات بمراحل توسع ثم تقليص: أضف عمودًا، انشر كودًا يقرأ الاثنين، ثم احذف قديمًا لاحقًا. إطلاق آمن سرعة حقيقية؛ فريق يطلق صغيرًا كثيرًا بثقة يتقدم أسرع من فريق يطلق ضخمًا نادرًا بخوف وحوادث.",
+          ],
+          en: [
+            "Releasing at once to all users is gambling; canary to a small percentage first monitoring errors and latency against baseline, then expand by declared numeric gates: error above a limit or degrading tail latency means stop and automatic rollback. The code shows percentage stages checking each; expansion decision by number, not team enthusiasm. A feature flag separates code deployment from behavior activation, so a wrong feature is switched off without a new deployment, provided old flags are cleaned so they do not become a condition maze.",
+            "Rollback tested before release: previous version ready, data backward-compatible so rollback does not break a new schema, and a known decision owner. Database changes in expand-then-contract stages: add a column, deploy code reading both, then drop the old later. Safe release is real speed; a team releasing small and often with confidence advances faster than a team releasing huge and rarely with fear and incidents.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "stages = [(1, 0.2, 280), (5, 0.3, 290), (25, 1.8, 420), (100, None, None)]\n# (traffic %, error %, p95 ms)\nfor pct, err, p95 in stages:\n    if err is None:\n        print(f\"{pct}%: not reached\"); continue\n    ok = err < 1.0 and p95 < 350\n    print(f\"{pct}% traffic: error {err}% p95 {p95}ms -> {'expand' if ok else 'STOP + rollback'}\")\n    if not ok:\n        break",
+          explanation: {
+            ar: "بوابات أرقام عند كل نسبة حركة توقف إطلاقًا متدهورًا عند ربع مستخدمين وتراجعه قبل وصوله للكل.",
+            en: "Numeric gates at each traffic percentage stop a degrading release at a quarter of users and roll it back before reaching everyone.",
+          },
+          expectedOutput: "1% traffic: error 0.2% p95 280ms -> expand\n5% traffic: error 0.3% p95 290ms -> expand\n25% traffic: error 1.8% p95 420ms -> STOP + rollback",
         },
       },
     ],

@@ -1440,6 +1440,24 @@ print(df["revenue"].describe()[["mean", "max"]].round(2).to_dict())`,
           ),
         },
       },
+      {
+        title: p("أول خمس دقائق مع أي جدول: فحص لا يقفز", "First five minutes with any table: an inspection you never skip"),
+        paragraphs: [
+          p("كل تحليل يبدأ بفحص لا بفرضية. عند قراءة جدول طلبات اسأل بالترتيب: كم صفًا وعمودًا؟ ما أنواع الأعمدة، فهل الإيراد رقم أم نص متنكر؟ كم قيمة مفقودة في كل عمود؟ وهل توجد صفوف مكررة؟ في الكود جدول صغير فيه قيمة مفقودة مقصودة، والفحص يكشفها فورًا بسطر واحد لكل سؤال. هذه الدقائق الخمس تمنع الكارثة الأشهر: تحليل كامل مبني على عمود نصي لا يجمع، أو تواريخ مقروءة كنصوص فتفرز أبجديًا لا زمنيًا.", "Every analysis starts with inspection, not hypothesis. Reading an orders table, ask in order: how many rows and columns? What are column types — is revenue a number or disguised text? How many missing values per column? Are there duplicate rows? In the code a small table has a deliberate missing value, and inspection exposes it immediately with one line per question. These five minutes prevent the most famous disaster: a whole analysis built on a text column that does not sum, or dates read as text sorting alphabetically instead of chronologically."),
+          p("وقاعدة ذهبية عند القراءة: حدّد الأنواع صراحة عند المصدر إن أمكن، واقرأ التواريخ بتحويل معلن، واحتفظ بنسخة خام لا تُلمس أبدًا واعمل على نسخة. البيانات الخام شاهدك عند أي نزاع على رقم؛ من عدّل الأصل فقد دليله. وسمِّ الأعمدة بأسماء واضحة بلا مسافات ولا وحدات مختلطة، ووثّق وحدة كل عمود نقدي: ريال أم هللة؟ خلط الوحدات خطأ صامت يضرب النتائج في مئة دون أن يرفع أي خطأ برمجي.", "A golden rule when reading: declare types explicitly at the source if possible, parse dates with announced conversion, and keep a raw copy never touched while working on a copy. Raw data is your witness in any dispute over a number; whoever edits the original loses their evidence. Name columns clearly without spaces or mixed units, and document each money column's unit: riyals or halalas? Mixing units is a silent error multiplying results by a hundred without raising any program error."),
+        ],
+        code: {
+          language: "python",
+          snippet: "import pandas as pd\n\ndf = pd.DataFrame({\n    \"order_id\": [1, 2, 3, 4],\n    \"city\": [\"Riyadh\", \"Jeddah\", \"Riyadh\", \"Dammam\"],\n    \"revenue\": [120.0, 80.0, None, 200.0],\n})\nprint(\"shape:\", df.shape)\nprint(df.dtypes.to_string())\nprint(\"missing per column:\")\nprint(df.isna().sum().to_string())\nprint(\"duplicated rows:\", int(df.duplicated().sum()))",
+          explanation: p("الشكل والأنواع والمفقود والتكرار في أسطر معدودة تكشف قيمة الإيراد المفقودة قبل أن تفسد أي متوسط لاحق.", "Shape, types, missing, and duplicates in a few lines expose the missing revenue before it corrupts any later average."),
+          expectedOutput: "shape: (4, 3)\norder_id      int64\ncity         object\nrevenue     float64\nmissing per column:\norder_id    0\ncity        0\nrevenue     1\nduplicated rows: 0",
+        },
+        callout: {
+          kind: "warning",
+          title: p("تحذير: الخام لا يُلمس", "Warning: never touch the raw"),
+          body: p("احتفظ بنسخة خام للقراءة فقط واعمل على نسخة؛ كل تعديل على الأصل يمحو دليلك عند مراجعة أي رقم.", "Keep a read-only raw copy and work on a copy; every edit to the original erases your evidence when any number is reviewed."),
+        },
+      },
     ],
     pitfalls: [
       {

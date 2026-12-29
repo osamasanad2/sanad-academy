@@ -1571,6 +1571,33 @@ export function couponFormatValidator(): ValidatorFn {
           },
         },
       },
+      {
+        title: {
+          ar: "تتبّع طلب بحث واحد من ضغطة المفتاح حتى ظهور النتائج",
+          en: "Tracing one search request from keystroke to rendered results",
+        },
+        paragraphs: {
+          ar: [
+            "لفهم هذا المشروع تتبّع حرفًا واحدًا يكتبه المستخدم في صندوق البحث. كل ضغطة مفتاح تُصدر قيمة جديدة في مجرى (Stream) من القيم المتتابعة زمنيًا، وهذا هو جوهر RxJS: التعامل مع أحداث تتغيّر عبر الزمن لا مع قيمة واحدة ثابتة. لو أرسلنا طلبًا للخادم عند كل حرف لكتب المستخدم «angular» في سبعة طلبات، أغلبها عديم الفائدة ومكلف. لذلك يمرّ المجرى أولًا على debounceTime(300): انتظر حتى يتوقف المستخدم عن الكتابة 300 ميلي ثانية، ثم خذ آخر قيمة فقط. بهذا تتحول سبع ضغطات إلى طلب واحد غالبًا.",
+            "ثم يأتي switchMap، وهو أهم مشغّل في هذا المشروع: عندما تصل قيمة بحث جديدة يُلغي الاشتراك في الطلب السابق فورًا ويبدأ طلبًا جديدًا. تخيّل أن طلب «ang» كان بطيئًا ووصل بعد طلب «angular»؛ دون إلغاء ستظهر نتائج قديمة فوق نتائج أحدث، وهو خطأ كلاسيكي يربك المستخدمين. مع switchMap يستحيل ذلك لأن الاستجابة القديمة تُهمل. بعدها يحوّل toSignal المجرى إلى إشارة يقرأها القالب مباشرة، فلا حاجة لإدارة اشتراك يدوي ولا لنسيان إلغائه عند تدمير المكوّن، وهو مصدر تسريبات ذاكرة شهير.",
+            "اختبر المشروع بسيناريوهات واقعية لا بالمسار السعيد فقط: اكتب بسرعة وراقب تبويب الشبكة في أدوات المطوّر وتأكد أن الطلبات أقل من الحروف، أوقف الخادم أو اكتب عنوانًا خاطئًا وتأكد أن رسالة خطأ واضحة تظهر بدل صفحة صامتة، افتح رابط التسجيل وأنت غير مسجّل وتأكد أن الحارس يحوّلك لصفحة الدخول مع حفظ وجهتك في returnUrl، وأدخل كوبونًا بصيغة خاطئة وتأكد أن رسالة التحقق تظهر تحت الحقل لا في تنبيه عام. كل سيناريو من هذه يقابل معيار قبول في الدرس، واجتيازها جميعًا يعني أن المشروع جاهز فعلًا لا ظاهريًا.",
+          ],
+          en: [
+            "To understand this project, trace one character the user types in the search box. Each keystroke emits a new value in a stream of values over time, and that is the essence of RxJS: handling events that change over time rather than one fixed value. If we sent a server request per character, typing 'angular' would mean seven requests, most of them useless and costly. So the stream first passes through debounceTime(300): wait until the user stops typing for 300 milliseconds, then take only the latest value. Seven keystrokes become, usually, a single request.",
+            "Then comes switchMap, the most important operator in this project: when a new search value arrives it immediately cancels the previous request subscription and starts a new one. Imagine the 'ang' request was slow and arrived after the 'angular' request; without cancellation, stale results would render over newer ones, a classic bug that confuses users. With switchMap that is impossible because the old response is discarded. After that, toSignal converts the stream into a signal the template reads directly, so there is no manual subscription to manage or forget to cancel on component destruction, a famous source of memory leaks.",
+            "Test the project with realistic scenarios, not only the happy path: type quickly and watch the Network tab in DevTools to confirm requests are fewer than characters, stop the server or use a wrong URL and confirm a clear error message appears instead of a silent page, open the enrollment link while logged out and confirm the guard redirects you to login while preserving your destination in returnUrl, and enter a malformed coupon and confirm the validation message appears under the field, not as a generic alert. Each scenario maps to an acceptance criterion in the lesson, and passing all of them means the project is genuinely ready, not just apparently.",
+          ],
+        },
+        code: {
+          language: "TypeScript",
+          snippet: "import { Component, inject } from \"@angular/core\";\nimport { toSignal } from \"@angular/core/rxjs-interop\";\nimport { FormControl, ReactiveFormsModule } from \"@angular/forms\";\nimport { debounceTime, distinctUntilChanged, switchMap } from \"rxjs\";\nimport { CourseApiService } from \"./course-api.service\";\n\n@Component({\n  selector: \"app-course-search\",\n  imports: [ReactiveFormsModule],\n  template: `\n    <input [formControl]=\"query\" placeholder=\"ابحث عن دورة\">\n    @for (course of results(); track course.id) {\n      <p>{{ course.title }} — مقاعد متبقية: {{ course.seatsLeft }}</p>\n    } @empty { <p>لا نتائج مطابقة</p> }`,\n})\nexport class CourseSearchComponent {\n  private api = inject(CourseApiService);\n  query = new FormControl(\"\", { nonNullable: true });\n  results = toSignal(\n    this.query.valueChanges.pipe(\n      debounceTime(300),\n      distinctUntilChanged(),\n      switchMap(q => this.api.search(q)),\n    ),\n    { initialValue: [] },\n  );\n}",
+          explanation: {
+            ar: "كل ضغطة مفتاح تدخل المجرى، فينتظر debounceTime توقف الكتابة، ويمنع distinctUntilChanged تكرار نفس البحث، ويلغي switchMap أي طلب سابق، ثم يعرض toSignal النتيجة كإشارة يقرأها القالب.",
+            en: "Each keystroke enters the stream, debounceTime waits for typing to pause, distinctUntilChanged prevents repeating the same search, switchMap cancels any previous request, and toSignal exposes the result as a signal the template reads.",
+          },
+          expectedOutput: "type \"angular\" fast → one GET /api/v1/courses?q=angular\ntype \"angular\" again → no new request (unchanged)\nclear the box → GET /api/v1/courses?q= then full list",
+        },
+      },
     ],
     pitfalls: [
       {

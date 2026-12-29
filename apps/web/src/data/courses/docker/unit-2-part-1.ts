@@ -213,6 +213,31 @@ export const dockerUnit2Part1Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "Dockerfile تطبيق بايثون من قاعدة لأمر تشغيل",
+          en: "Python app Dockerfile from base to run command",
+        },
+        paragraphs: {
+          ar: [
+            "ملف Dockerfile وصفة صورة: قاعدة رسمية صغيرة، ومجلد عمل، ونسخ اعتماديات وتثبيتها، ونسخ كود، وأمر تشغيل. ترتيب اعتماديات قبل كود يستغل ذاكرة طبقات: تغيير كود لا يعيد تثبيت مكتبات. في الكود Dockerfile بايثون وبناء وتشغيل وطلب؛ صورة مبنية محليًا بوسم إصدار تعمل كصور رسمية. ومستخدم غير جذر داخل حاوية أمان أساسي من أول صورة.",
+            "وابنِ من مجلد مشروع نظيف بملف تجاهل يستبعد بيئات افتراضية وأسرارًا وملفات ضخمة من سياق بناء. واختبر صورة من الصفر بلا ذاكرة بناء أحيانًا لكشف اعتماديات منسية. وأمر تشغيل بصيغة قائمة بلا صدفة يمرر إشارات إيقاف لتطبيق مباشرة. أول صورة تطبيقك تحول مشروعًا يعمل على جهازك لبيئة قابلة نقل وتشغيل أي مكان Docker.",
+          ],
+          en: [
+            "A Dockerfile is an image recipe: a small official base, a work directory, copying dependencies and installing them, copying code, and a run command. Ordering dependencies before code exploits layer cache: a code change does not reinstall libraries. In the code, a Python Dockerfile, build, run, and request; a locally built image with a version tag works like official images. A non-root user inside the container is basic safety from the first image.",
+            "Build from a clean project folder with an ignore file excluding virtual environments, secrets, and huge files from build context. Test the image from scratch without build cache sometimes to reveal forgotten dependencies. A run command in list form without a shell passes stop signals to the application directly. Your first app image turns a project working on your machine into an environment portable and runnable anywhere Docker is.",
+          ],
+        },
+        code: {
+          language: "dockerfile",
+          snippet: "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nUSER nobody\nEXPOSE 8000\nCMD [\"python\", \"app.py\"]\n# docker build -t store:1.0 .\n# docker run -d -p 8000:8000 store:1.0",
+          explanation: {
+            ar: "وصفة صورة بقاعدة صغيرة واعتماديات قبل كود ومستخدم غير جذر وأمر تشغيل قائمة، تبنى وتشغل بوسم إصدار.",
+            en: "An image recipe with small base, dependencies before code, non-root user, and list run command, built and run with a version tag.",
+          },
+          expectedOutput: "docker build -t store:1.0 .\ndocker run -d -p 8000:8000 store:1.0",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -612,6 +637,31 @@ export const dockerUnit2Part1Lessons: CourseLesson[] = [
             ar: "نسخ كل شيء بلا .dockerignore قد يخبز .env ومفاتيحك داخل صورة تُنشر للعالم.",
             en: "Copying everything without .dockerignore may bake .env and keys into an image published to the world.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "ذاكرة طبقات وملف تجاهل يسرعان بناء ويحميا أسرارًا",
+          en: "Layer cache and ignore file speeding builds and protecting secrets",
+        },
+        paragraphs: {
+          ar: [
+            "تعليمات Dockerfile بترتيب تغير: قاعدة واعتماديات نادرة تغير أولًا، وكود متكرر أخيرًا، فذاكرة طبقات تعيد استخدام ما لم يتغير. ARG قيمة وقت بناء كإصدار، وENV قيمة وقت تشغيل كوضع تطبيق، وخلطهما يسرب أو يفقد إعدادًا. في الكود Dockerfile بترتيب ذاكرة وملف تجاهل؛ سر في ARG قد يسكن تاريخ صورة فلا أسرار بناء صريحة. وEXPOSE توثيق منفذ لا نشر فعلي.",
+            "وملف .dockerignore يستبعد .git وبيئات افتراضية وملفات بيئة ونتائج بناء من سياق يرسل لمحرك، فيسرع بناء ويمنع تسرب سر بنسخ شامل. وكل RUN طبقة؛ دمج أوامر مرتبطة وتنظيف ذاكرة حزم في نفس طبقة يصغر صورة. ونسخ محدد الملفات خير من نسخ كل شيء يبطل ذاكرة عند أي تغيير تافه. بناء سريع آمن عادة ترتيب وتجاهل، لا حيلة غامضة.",
+          ],
+          en: [
+            "Dockerfile instructions in change order: base and rarely-changing dependencies first, frequently-changing code last, so layer cache reuses what did not change. ARG is a build-time value like a version, ENV is a runtime value like app mode, and mixing them leaks or loses configuration. In the code, a Dockerfile with cache order and an ignore file; a secret in ARG may live in image history, so no explicit build secrets. EXPOSE documents a port, not actual publishing.",
+            "A .dockerignore file excludes .git, virtual environments, environment files, and build outputs from the context sent to the engine, speeding builds and preventing secret leakage by blanket copy. Each RUN is a layer; combining related commands and cleaning package cache in the same layer shrinks the image. Copying specific files beats copying everything invalidating cache at any trivial change. A fast safe build is an ordering and ignoring habit, not an obscure trick.",
+          ],
+        },
+        code: {
+          language: "dockerfile",
+          snippet: "FROM python:3.12-slim\nWORKDIR /app\nARG APP_VERSION=dev\nENV APP_MODE=production\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY app.py .\nEXPOSE 8000\nCMD [\"python\", \"app.py\"]\n# .dockerignore: .git, .venv, .env, __pycache__",
+          explanation: {
+            ar: "اعتماديات قبل كود لذاكرة طبقات، وARG بناء وENV تشغيل منفصلان، وملف تجاهل يحمي أسرارًا ويسرع سياقًا.",
+            en: "Dependencies before code for layer cache, build ARG and runtime ENV separate, and an ignore file protecting secrets and speeding context.",
+          },
+          expectedOutput: ".dockerignore: .git, .venv, .env, __pycache__",
         },
       },
     ],
@@ -1015,6 +1065,31 @@ export const dockerUnit2Part1Lessons: CourseLesson[] = [
             ar: "حاويات الفحص القصيرة بـ--rm لا تتراكم متوقفة تملأ ps -a وقرصك.",
             en: "Short check containers with --rm do not accumulate stopped filling ps -a and disk.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "مرحلة بناء بأدوات ومرحلة تشغيل نظيفة صغيرة",
+          en: "Build stage with tools and a clean small runtime stage",
+        },
+        paragraphs: {
+          ar: [
+            "بناء متعدد مراحل يفصل أدوات بناء عن تشغيل: مرحلة أولى بمترجم وحزم تطوير تبني تطبيقًا، ومرحلة نهائية بقاعدة صغيرة تنسخ ناتجًا فقط. صورة نهائية أصغر وأسرع سحبًا وأقل سطح هجوم بلا مترجمات وأسرار بناء. في الكود مرحلتا Node؛ اعتماديات إنتاج فقط في نهائية. وقارن حجم صورة قبل وبعد برقم، فتحسين يقاس لا يدعى.",
+            "ومرحلة اختبار داخل بناء قد تشغل اختبارات وتمنع صورة فاشلة من إنتاج. وتسمية مراحل بأسماء واضحة ونسخ من مرحلة محددة يقرأ كقصة. وحذر مكتبات نظام يحتاجها ناتج في قاعدة تشغيل مختلفة؛ اختبر صورة نهائية وحدها بطلب حقيقي. صورة صغيرة نظيفة نشر أسرع وتراجع أسرع وثغرات أقل، مكاسب تشغيل يومية لا تجميل.",
+          ],
+          en: [
+            "Multi-stage build separates build tools from runtime: a first stage with compiler and development packages builds an app, and a final stage with a small base copies only the output. The final image is smaller, faster to pull, and less attack surface without compilers and build secrets. In the code, two Node stages; production dependencies only in the final. Compare image size before and after with a number, because improvement is measured, not claimed.",
+            "A test stage inside the build may run tests and prevent a failing image from production. Naming stages clearly and copying from a specific stage reads like a story. Beware system libraries the output needs in a different runtime base; test the final image alone with a real request. A small clean image is faster deployment, faster rollback, and fewer vulnerabilities, daily operational gains, not cosmetics.",
+          ],
+        },
+        code: {
+          language: "dockerfile",
+          snippet: "FROM node:22 AS build\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci\nCOPY . .\nRUN npm run build\n\nFROM node:22-slim AS runtime\nWORKDIR /app\nENV NODE_ENV=production\nCOPY --from=build /app/dist ./dist\nCOPY --from=build /app/node_modules ./node_modules\nUSER node\nCMD [\"node\", \"dist/server.js\"]",
+          explanation: {
+            ar: "مرحلة بناء كاملة ومرحلة تشغيل slim تنسخ ناتجًا واعتماديات فقط، فصورة نهائية صغيرة بلا أدوات بناء.",
+            en: "A full build stage and a slim runtime stage copying only output and dependencies, so the final image is small without build tools.",
+          },
+          expectedOutput: "runtime image: slim base + dist + production modules only",
         },
       },
     ],
@@ -1431,6 +1506,31 @@ export const dockerUnit2Part1Lessons: CourseLesson[] = [
             ar: "ملف نسخة قاعدة بيانات حساس كالقاعدة نفسها؛ شفّره وخزّنه خارج المضيف بصلاحيات ضيقة.",
             en: "Database backup file is as sensitive as database; encrypt it, store off-host, tight permissions.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "حجم مسمى لبيانات دائمة وربط مجلد لتطوير حي",
+          en: "Named volume for permanent data and bind mount for live development",
+        },
+        paragraphs: {
+          ar: [
+            "بيانات حاوية في طبقتها القابلة كتابة تموت بحذفها. حجم مسمى يديره Docker يعيش مستقلًا لقواعد بيانات وملفات دائمة، وربط مجلد مضيف يشارك ملفات مشروعك مباشرة لتطوير حي بتعديل فوري. في الكود قاعدة بحجم مسمى وتطبيق بربط كود؛ اختيار بحسب غرض لا عادة. وصلاحيات ملفات مربوطة قد تختلف مستخدم مضيف وحاوية فتظهر أخطاء كتابة.",
+            "ونسخ احتياطي حجم بتصدير أو نسخة قاعدة منطقية مجربة استعادة، فحجم دائم ليس نسخة احتياطية ضد حذف أو فساد. وحجم للقراءة فقط لملفات إعداد يحمي من تعديل حاوية. وتنظيف أحجام يتيمة بمعاينة أسماء، فحذف حجم قاعدة وحيدة كارثة صامتة. بيانات تعيش بعد حاوية قرار تصميم صريح لكل خدمة ذات حالة.",
+          ],
+          en: [
+            "Container data in its writable layer dies with its deletion. A named volume managed by Docker lives independently for databases and permanent files, and a host folder bind shares your project files directly for live development with instant editing. In the code, a database with a named volume and an app with code bind; choice by purpose, not habit. Bound file permissions may differ between host and container users, showing write errors.",
+            "Volume backup by export or a logical database backup with tested restore, because a permanent volume is not a backup against deletion or corruption. A read-only volume for configuration files protects from container modification. Cleaning orphan volumes by previewing names, because deleting a sole database volume is a silent disaster. Data living after a container is an explicit design decision for every stateful service.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet: "docker volume create store-data\ndocker run -d --name db -v store-data:/var/lib/postgresql/data postgres:16\n# named volume: data survives container removal\ndocker run -d --name app -v \"$PWD\":/app -w /app python:3.12-slim python app.py\n# bind mount: host edits visible instantly (development)",
+          explanation: {
+            ar: "حجم مسمى يحفظ بيانات قاعدة بعد حذف حاوية، وربط مجلد مشروع يري تعديلات مضيف فورًا لتطوير.",
+            en: "A named volume keeps database data after container deletion, and a project folder bind shows host edits instantly for development.",
+          },
+          expectedOutput: "store-data volume persists; bind mount reflects host files",
         },
       },
     ],

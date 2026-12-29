@@ -11,7 +11,7 @@ export const discreteUnit3Part2Lessons: CourseLesson[] = [
     summaryEn:
       "Boolean algebra computes with values 0 and 1 under AND, OR, and NOT; it is the mathematics of digital circuits and program conditions together. You learn logic gates, normal forms, simplification by algebraic laws and Karnaugh maps, and universal NAND and NOR gates.",
     duration: "85 دقيقة",
-    source: "https://discrete.openmathbooks.org/dmoi3.html",
+    source: "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/",
     prerequisitesAr: [
       "الدرس السابق: الرسوم الموزونة ودايكسترا.",
       "منطق القضايا ودي مورغان من الوحدة الأولى.",
@@ -426,7 +426,7 @@ export const discreteUnit3Part2Lessons: CourseLesson[] = [
     summaryEn:
       "A finite automaton is a machine of states and transitions reading symbols and accepting or rejecting strings, the model of lexers, state protocols, and user interfaces. You learn deterministic DFA, nondeterministic NFA, their equivalence, regular expressions, and finite-memory limits.",
     duration: "90 دقيقة",
-    source: "https://discrete.openmathbooks.org/dmoi3.html",
+    source: "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/",
     prerequisitesAr: [
       "الدرس السابق: الجبر البولياني والدوائر.",
       "سلاسل ورموز وأبجدية بصورة أولية.",

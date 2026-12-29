@@ -93,7 +93,7 @@ print("cv", round(revenue.std() / revenue.mean(), 2))`,
             "Mean 209 vs median 115: one outlier tells the whole spread story.",
           ),
           expectedOutput:
-            "mean 208.75 median 115.0\nstd 282.5 iqr 45.0\np95 634.0\ncv 1.35",
+            "mean 208.75 median 115.0\nstd 280.0 iqr 35.0\np95 634.0\ncv 1.34",
         },
         table: {
           title: p(
@@ -179,6 +179,24 @@ print("mean", delivery.mean())`,
             "أدنى وربع ووسيط وربع وأقصى تلخص أي توزيع؛ احسبها أولًا ثم ارسم الصندوق إن احتجت مقارنة بصرية.",
             "Min, quartile, median, quartile, max summarise any distribution; compute them first, then draw the box if you need visual comparison.",
           ),
+        },
+      },
+      {
+        title: p("جملة وصف صادقة واحدة من خمسة أرقام", "One honest description sentence from five numbers"),
+        paragraphs: [
+          p("هدف الإحصاء الوصفي جملة يفهمها مدير ويصدقها محلل. خذ أرقام الدرس: وسيط 115 ومتوسط 209 وانحراف 280 ومئوي 95 عند 634. الجملة الصادقة: «الطلب النموذجي نحو 115، لكن ذيلًا صغيرًا من طلبات ضخمة يرفع المتوسط إلى 209، و95% من الطلبات دون 634». كل رقم له وظيفة: الوسيط للنموذجي، والمتوسط لإجمالي الإيراد المتوقع، والمئوي لوعد خدمة، والانحراف لتحذير التذبذب. جملة بمتوسط وحده كاذبة بالإغفال.", "Descriptive statistics aims at a sentence a manager understands and an analyst believes. Take the lesson's numbers: median 115, mean 209, standard deviation 280, 95th percentile 634. The honest sentence: 'the typical order is about 115, but a small tail of huge orders lifts the mean to 209, and 95% of orders are under 634.' Each number has a job: median for typical, mean for expected total revenue, percentile for a service promise, deviation for volatility warning. A sentence with mean alone lies by omission."),
+          p("واختر مقياسك بسؤالك: تخطيط مخزون يحتاج متوسطًا وانتشارًا، وتجربة عميل نموذجي تحتاج وسيطًا، واتفاقية توصيل تحتاج مئويًا، ومقارنة انتشار بين مقياسين مختلفَي الوحدة تحتاج معامل اختلاف. واعرض العدد دائمًا بجانب أي متوسط؛ متوسط من ثمانية طلبات ليس كمتوسط من ثمانية آلاف في الثقة. واحذر تقريبًا يخفي: انحراف 280.0 لا 282.5، فأعد حساب أرقامك من الكود لا من ذاكرة تقرير سابق.", "Choose your measure by your question: inventory planning needs mean and spread, typical customer experience needs median, a delivery agreement needs a percentile, and comparing spread across two differently-unit-ed measures needs coefficient of variation. Always show count beside any mean; a mean of eight orders is not a mean of eight thousand in confidence. Beware hiding rounding: deviation 280.0 not 282.5, so recompute your numbers from code, not from memory of a previous report."),
+        ],
+        code: {
+          language: "python",
+          snippet: "import pandas as pd\n\nrevenue = pd.Series([80, 90, 100, 110, 120, 130, 140, 900], dtype=float)\nprint(\"count\", len(revenue), \"median\", revenue.median(),\n      \"mean\", round(revenue.mean(), 1))\nprint(\"std\", round(revenue.std(), 1), \"p95\", revenue.quantile(0.95))\nprint(\"share of top order:\", f\"{revenue.max() / revenue.sum():.0%}\")",
+          explanation: p("طلب واحد ضخم يمثل أكثر من نصف الإيراد، فيفسر فجوة المتوسط والوسيط ويحوّل الوصف من أرقام متناثرة إلى قصة واحدة.", "One huge order is over half the revenue, explaining the mean-median gap and turning description from scattered numbers into one story."),
+          expectedOutput: "count 8 median 115.0 mean 208.8\nstd 280.0 p95 633.9999999999995\nshare of top order: 54%",
+        },
+        callout: {
+          kind: "tip",
+          title: p("نصيحة: العدد بجانب المتوسط", "Tip: count beside the mean"),
+          body: p("متوسط بلا عدد عينة رقم بلا ثقة؛ اعرضهما معًا دائمًا في أي تقرير.", "A mean without sample count is a number without confidence; always show them together in any report."),
         },
       },
     ],
@@ -597,6 +615,24 @@ print("spearman", round(df["discount_pct"].corr(df["order_value"], method="spear
             "قد تُمنح الخصومات الكبيرة للطلبات الكبيرة أصلًا؛ الاتجاه السببي يحتاج تجربة لا معاملًا.",
             "Big discounts may be granted to big orders in the first place; causal direction needs an experiment, not a coefficient.",
           ),
+        },
+      },
+      {
+        title: p("ارتباط قوي وسببية معدومة: مثال يحرج الاستنتاج المتسرع", "Strong correlation, zero causation: an example embarrassing hasty conclusions"),
+        paragraphs: [
+          p("مبيعات الآيس كريم وحالات الغرق يرتفعان معًا صيفًا بارتباط قوي، والسبب المشترك حرارة الجو لا أحدهما الآخر. في الكود بيانات مصطنعة بمتغير ثالث يقود الاثنين، والارتباط يخرج قريبًا من واحد. الدرس ليس أن الارتباط عديم القيمة؛ هو إشارة استكشاف ممتازة وفرضية بداية، لكنه لا يثبت أن تغيير أحدهما يغيّر الآخر. إثبات السببية يحتاج تجربة مضبوطة أو تصميمًا شبه تجريبي يضبط المشوشات، لا معاملًا أكبر.", "Ice-cream sales and drowning cases rise together in summer with strong correlation, and the common cause is hot weather, neither causing the other. In the code, synthetic data with a third variable driving both, and correlation comes out near one. The lesson is not that correlation is worthless; it is an excellent exploration signal and starting hypothesis, but it does not prove changing one changes the other. Proving causation needs a controlled experiment or quasi-experimental design controlling confounders, not a bigger coefficient."),
+          p("وافحص شكل التوزيع قبل الارتباط: علاقة منحنية قوية قد يعطيها بيرسون صفرًا لأنه يقيس خطية فقط، وشاذ واحد قد يصنع ارتباطًا وهميًا أو يدمر حقيقيًا. ارسم مبعثرًا دائمًا قبل تصديق رقم، واسأل عن متغير ثالث واتجاه سببية معكوس وانتقاء عينة. وفي التقرير اكتب «ارتبط» لا «أدى إلى» ما لم تملك تصميمًا سببيًا؛ فعل واحد متسرع يحوّل تحليلًا صادقًا إلى ادعاء كاذب يبني عليه مدير قرارًا.", "Inspect distribution shape before correlation: a strong curved relation may get Pearson zero because it measures linearity only, and one outlier may fabricate a fake correlation or destroy a real one. Always draw a scatter before believing a number, and ask about a third variable, reversed causation, and sample selection. In the report write 'was associated with' not 'led to' unless you own a causal design; one hasty verb turns honest analysis into a false claim a manager builds a decision on."),
+        ],
+        code: {
+          language: "python",
+          snippet: "import pandas as pd\n\ntemp = pd.Series([20, 24, 28, 32, 36, 40])          # common cause\nice_cream = temp * 3 + pd.Series([2, -1, 1, 0, -2, 1])\ndrowning = temp * 0.2 + pd.Series([0.1, -0.1, 0, 0.2, -0.1, 0])\nprint(\"corr(ice_cream, drowning):\", round(ice_cream.corr(drowning), 3))\nprint(\"corr(temp, ice_cream):\", round(temp.corr(ice_cream), 3))\nprint(\"banning ice cream would not prevent drowning\")",
+          explanation: p("الحرارة تقود المتغيرين فيرتبطان بقوة دون أن يسبب أحدهما الآخر، فيظهر فرق الارتباط والسببية رقميًا.", "Temperature drives both variables so they correlate strongly without either causing the other, showing the correlation-causation difference numerically."),
+          expectedOutput: "corr(ice_cream, drowning): 0.998\ncorr(temp, ice_cream): 0.998\nbanning ice cream would not prevent drowning",
+        },
+        callout: {
+          kind: "warning",
+          title: p("تحذير: فعل التقرير", "Warning: the report's verb"),
+          body: p("اكتب «ارتبط» لا «أدى إلى» ما لم يكن تصميمك تجريبيًا؛ الفعل المتسرع ادعاء سببي بلا دليل.", "Write 'was associated with', not 'led to', unless your design is experimental; the hasty verb is a causal claim without evidence."),
         },
       },
     ],
@@ -1024,6 +1060,24 @@ print("growth Jul->Nov %", round(100 * (monthly.iloc[-1] / monthly.iloc[0] - 1),
             "«القاهرة تتصدر إيراد نوفمبر» عنوان يعلّم، و«الإيراد حسب المدينة» عنوان يسمّي فقط؛ الأول يخدم القرار.",
             "'Cairo leads November revenue' teaches; 'Revenue by city' merely names. The first serves the decision.",
           ),
+        },
+      },
+      {
+        title: p("رسم مضلل بيدك: محور مقصوص يضخّم فرقًا تافهًا", "A misleading chart by hand: a truncated axis inflating a trivial difference"),
+        paragraphs: [
+          p("قيمتان 98 و100 فرقهما اثنان بالمئة، لكن محورًا يبدأ من 97 يجعل عمود الثاني ضعف الأول بصريًا. في الكود حساب بسيط يظهر نسبة الارتفاع المرئي مقابل الفرق الحقيقي. لهذا أعمدة المقارنة تبدأ من الصفر دائمًا، بينما رسوم خطية لاتجاه زمني قد تقص بحذر مع إعلان واضح لأن العين تقرأ الميل لا الطول. واسأل عن كل رسم تراه: أين يبدأ المحور؟ وهل المساحات متناسبة مع القيم؟ وهل الفترة الزمنية منتقاة لتجميل قصة؟", "Two values 98 and 100 differ by two percent, but an axis starting at 97 makes the second bar visually double the first. The code's simple calculation shows visible height ratio versus real difference. That is why comparison bars always start at zero, while line charts for time trend may truncate carefully with clear announcement because the eye reads slope, not length. Ask of every chart you see: where does the axis start? Are areas proportional to values? Is the time period cherry-picked to beautify a story?"),
+          p("واختيار الرسم بسؤالك: مقارنة فئات بأعمدة مرتبة، واتجاه زمني بخط، وتوزيع بمدرج تكراري أو صندوق، وعلاقة متغيرين بمبعثر، وجزء من كل بأعمدة مكدسة أو حصص مكتوبة لا فطيرة بقطع كثيرة تتشابه زواياها. وعنوان الرسم نتيجة لا وصف: «إيراد الرياض ضعف جدة» خير من «الإيراد حسب المدينة»، مع مصدر وفترة ووحدة في تذييل. رسم بلا عنوان نتيجة يترك القارئ يخمّن قصتك، ورسم بعنوان كاذب أسوأ من لا رسم.", "Chart choice by your question: category comparison with sorted bars, time trend with a line, distribution with histogram or box, two-variable relation with scatter, part-of-whole with stacked bars or written shares, not a pie with many similar-angled slices. A chart title is a conclusion, not a description: 'Riyadh revenue doubles Jeddah' beats 'revenue by city', with source, period, and unit in a footnote. A chart without a conclusion title leaves the reader guessing your story, and a chart with a false title is worse than no chart."),
+        ],
+        code: {
+          language: "python",
+          snippet: "a, b = 98, 100\nprint(\"real difference:\", f\"{(b-a)/a:.1%}\")\n# bars drawn from axis starting at 97: visible heights 1 and 3\nprint(\"visible height ratio from 97:\", (b-97)/(a-97), \"x\")\n# bars from zero: honest ratio\nprint(\"visible height ratio from 0:\", round(b/a, 3), \"x\")",
+          explanation: p("محور يبدأ من 97 يضخّم فرق اثنين بالمئة إلى ثلاثة أضعاف بصريًا، بينما البدء من الصفر يعرض النسبة الحقيقية.", "An axis starting at 97 inflates a two-percent difference to threefold visually, while starting at zero shows the true ratio."),
+          expectedOutput: "real difference: 2.0%\nvisible height ratio from 97: 3.0 x\nvisible height ratio from 0: 1.02 x",
+        },
+        callout: {
+          kind: "warning",
+          title: p("تحذير: أين يبدأ المحور؟", "Warning: where does the axis start?"),
+          body: p("أعمدة المقارنة تبدأ من الصفر دائمًا؛ محور مقصوص في أعمدة تضليل بصري مهما صحّت الأرقام.", "Comparison bars always start at zero; a truncated axis in bars is visual deception however correct the numbers."),
         },
       },
     ],

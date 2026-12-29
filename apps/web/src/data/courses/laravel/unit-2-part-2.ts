@@ -219,6 +219,31 @@ export const laravelUnit2Part2Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "قِس قبل أن تُخزّن: تجربة زمن الاستجابة قبل الكاش وبعده",
+          en: "Measure before you cache: response-time experiment before and after",
+        },
+        paragraphs: {
+          ar: [
+            "الكاش بلا قياس تخمين. خذ صفحة قائمة المقالات وقِس زمنها عشر مرات بأداة بسيطة مثل curl مع توقيت، وسجّل المتوسط. فعّل الكاش على القائمة وأعد القياس؛ سترى هبوطًا واضحًا في الطلبات التالية للأول لأن الاستعلام والتحميل المسبق لا يتكرران. الآن انشر مقالًا جديدًا وافتح القائمة فورًا: إن ظهر المقال فالإبطال الحدثي يعمل، وإن لم يظهر إلا بعد دقائق فأنت تعتمد على انتهاء المهلة فقط، وهذا هو الفرق بين كاش مصمم وكاش مرتجَل. سجّل الأرقام الثلاثة في توثيقك: قبل، بعد، وزمن ظهور الجديد؛ هذه هي لغة الأداء المهنية.",
+            "وتحديد المعدل يُختبر بالهجوم على نفسك: أرسل ست محاولات دخول خاطئة متتالية لنفس البريد وستجد المحاولة السادسة تُرفض بـ429 مع ترويسة تخبرك متى تعيد المحاولة، بينما مستخدم آخر من عنوان مختلف يدخل طبيعيًا لأن الحد مربوط بالبريد والعنوان معًا لا بالعنوان وحده، فلا يُعاقب مكتب كامل خلف عنوان مشترك بسبب شخص واحد. تذكّر القاعدة العملية: حدّ ضيق لما هو حساس ومكلف كالدخول وإعادة التعيين، وحدّ أوسع لقراءة API العادية، وكل حدّ يُضبط من حركة حقيقية مقاسة لا من رقم يعجبك.",
+          ],
+          en: [
+            "Caching without measurement is guessing. Take the post list page and time it ten times with a simple tool such as curl timing, and record the average. Enable caching on the list and measure again; you will see a clear drop on requests after the first because the query and eager loading no longer repeat. Now publish a new post and open the list immediately: if the post appears, event-based invalidation works; if it appears only after minutes, you are relying on TTL expiry alone, and that is the difference between designed caching and improvised caching. Record the three numbers in your documentation: before, after, and time for the new post to appear; that is the professional language of performance.",
+            "Rate limiting is tested by attacking yourself: send six consecutive failed logins for the same email and the sixth is refused with 429 plus a header telling you when to retry, while another user from a different address logs in normally because the limit is keyed by email plus address, not address alone, so a whole office behind a shared address is not punished for one person. Remember the practical rule: a tight limit for what is sensitive and costly like login and password reset, a wider limit for ordinary API reads, and every limit tuned from measured real traffic, not a number you happen to like.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet: "# time the list page 5 times (seconds, total)\nfor i in 1 2 3 4 5; do curl -s -o /dev/null -w \"%{time_total}\\n\" http://localhost:8000/posts; done\n# attack your own login: 6 wrong attempts, same email\nfor i in 1 2 3 4 5 6; do curl -s -o /dev/null -w \"%{http_code}\\n\" -X POST \\\n  -d \"email=a@b.c&password=wrong\" http://localhost:8000/login; done",
+          explanation: {
+            ar: "القياس المتكرر قبل الكاش وبعده يعطي دليلًا رقميًا، ومحاولات الدخول المتتالية تثبت أن الحد يعمل على البريد والعنوان معًا ويرد بـ429 عند التجاوز.",
+            en: "Repeated timing before and after caching gives numeric proof, and consecutive login attempts prove the limit keys on email plus address and answers 429 when exceeded.",
+          },
+          expectedOutput: "before cache: ~0.18s each request\nafter cache: first 0.18s, then ~0.02s\nlogin attempts: 302 302 302 302 302 429",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -682,6 +707,31 @@ export const laravelUnit2Part2Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "اختبر الرفع كمهاجم: ملف متنكّر واسم خبيث ورابط منتهٍ",
+          en: "Test uploads as an attacker: disguised file, malicious name, expired link",
+        },
+        paragraphs: {
+          ar: [
+            "رفع الملفات أخطر مدخل في أي تطبيق، فاختبره كمهاجم قبل أن يفعل غيرك. التجربة الأولى: خذ ملفًا نصيًا وغيّر امتداده إلى jpg ثم ارفعه كصورة غلاف؛ يجب أن يُرفض لأن قاعدة image تفحص محتوى الملف الحقيقي لا اسمه. التجربة الثانية: ارفع صورة حقيقية لكن باسم مثل ../../shell.php.jpg؛ يجب أن تُحفظ باسم عشوائي مولّد من Laravel داخل مجلد الأغطية، فلا يلمس اسمك نظام الملفات ولا يستطيع الصعود لمجلدات أخرى. التجربة الثالثة: افتح رابط مرفق خاص وأنت مسجل كمالكه فيعمل، ثم انسخه لنافذة خاصة بلا تسجيل فيُرفض، ثم انتظر انتهاء الدقائق الخمس وأعد فتحه فيموت الرابط؛ ثلاث طبقات: تخويل، توقيع، انتهاء.",
+            "ولاحظ ما يحدث خلف الكواليس عند رفع غلاف كبير: الطلب يرد بسرعة وحالة الصورة processing، لأن توليد الأحجام المصغرة والتحويل إلى WebP ونزع بيانات الموقع الوصفية تجري في مهمة خلفية لا تُبقي المستخدم منتظرًا. حدّث الصفحة بعد ثوانٍ فتجد الحالة جاهزة والأحجام موجودة. وإن حذفت المقال حذفًا نهائيًا اختفى ملف الغلاف معه فلا يتامى تتراكم. هذه السلوكيات الأربعة — رفض المتنكّر، تسمية عشوائية، رابط مؤقت، معالجة خلفية مع تنظيف — هي قائمة قبولك العملية لهذا الدرس، نفّذها وسجّل نتائجها.",
+          ],
+          en: [
+            "File upload is the most dangerous input in any application, so test it as an attacker before someone else does. First experiment: take a text file, rename its extension to jpg, and upload it as a cover image; it must be rejected because the image rule inspects the file's real content, not its name. Second: upload a real image named something like ../../shell.php.jpg; it must be stored under a random Laravel-generated name inside the covers folder, so your name never touches the filesystem and cannot climb to other directories. Third: open a private attachment link logged in as its owner and it works, paste it into a private window logged out and it is refused, then wait for the five minutes to expire and reopen it and the link is dead; three layers: authorization, signature, expiry.",
+            "Notice what happens behind the scenes with a large cover: the request returns quickly with image status processing, because generating thumbnails, converting to WebP, and stripping location metadata run in a background job that does not keep the user waiting. Refresh after a few seconds and the status is ready with sizes present. And if you force-delete the post, its cover file disappears with it, so no orphans accumulate. These four behaviors — rejecting disguises, random naming, temporary links, background processing with cleanup — are your practical acceptance checklist for this lesson; run them and record the results.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet: "# 1) disguised file: text renamed to .jpg\ncp notes.txt fake.jpg   # upload as cover -> validation error\n# 2) real image, hostile name -> stored random, e.g. covers/9f3k...jpg\n# 3) private attachment: owner 302 to signed URL, guest 403,\n#    same URL after 5 minutes -> expired / 403\nphp artisan queue:work --queue=media --once  # process one cover job",
+          explanation: {
+            ar: "ثلاث تجارب هجومية تثبت طبقات الحماية: فحص المحتوى لا الاسم، تسمية عشوائية تمنع اجتياز المسار، ورابط موقّع مؤقت يموت بانتهائه، والمعالجة تجري خلفيًا.",
+            en: "Three attack experiments prove the protection layers: content inspection not names, random naming preventing path traversal, a signed temporary link that dies on expiry, and processing running in the background.",
+          },
+          expectedOutput: "fake.jpg upload -> \"The cover must be an image.\"\n../../shell.php.jpg -> stored as covers/<random>.jpg\nowner link works; guest 403; after 5 min link expired",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -1140,6 +1190,31 @@ export const laravelUnit2Part2Lessons: CourseLesson[] = [
             ar: "اختبار ونشر الوحدة الثالثة يبنيان على منصة مقبولة؛ اجتز 60% وراجع أعطال تكاملك.",
             en: "Unit three testing and deployment build on an accepted platform; pass 60% and review integration faults.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "رحلة نشر واحدة عبر الطبقات كلها، خطوة بخطوة",
+          en: "One publish journey through every layer, step by step",
+        },
+        paragraphs: {
+          ar: [
+            "لفهم المنصة لا تقرأ ملفاتها، بل تتبّع مقالًا واحدًا من لحظة ضغط «نشر». يصل الطلب فيمر بوسيط المصادقة فيُعرف المستخدم، ثم طلب النموذج يتحقق من الحقول ويخوّل أن هذا المستخدم يملك حق الإنشاء، ثم يُحفظ المقال في قاعدة البيانات، ويُطلق حدث النشر. هنا تنقسم الرحلة: الرد يعود للمستخدم فورًا برسالة نجاح، بينما في الخلفية تلتقط مهمة طابور الحدث فترسل إشعارات للمتابعين، ويُبطل وسم كاش القائمة فتظهر المقالة في الصفحة الرئيسية بلا انتظار انتهاء مهلة. كل طبقة فعلت شيئًا واحدًا، ولو تعطلت طبقة لعرفت أين تنظر.",
+            "الآن اكسر الرحلة عمدًا في ثلاث نقاط وسجّل ما تراه: أوقف عامل الطابور وانشر، ستجد المقال منشورًا لكن لا إشعارات، ومهمة تنتظر في الطابور تظهر عند إعادة تشغيل العامل، وهذا يعلّمك أن الطابور ذاكرة لا سحر. عطّل إبطال الكاش وانشر، ستختفي المقالة من القائمة حتى تنتهي المهلة، فتفهم لماذا الإبطال الحدثي واجب. وحاول التعديل بحساب غير المالك عبر API لا عبر الويب، يجب أن يصلك 403 لأن السياسة واحدة للعقدين. من مرّ بهذه الكسور الثلاثة وأصلحها يملك منصة، ومن لم يرها يملك عرضًا تجريبيًا هشًا.",
+          ],
+          en: [
+            "To understand the platform, do not read its files; trace one post from the moment 'publish' is pressed. The request arrives, passes authentication middleware so the user is known, then the form request validates fields and authorizes that this user may create, then the post is saved, and the publish event fires. Here the journey splits: the response returns to the user immediately with a success message, while in the background a queue job catches the event and sends follower notifications, and the list cache tag is invalidated so the post appears on the home page without waiting for TTL expiry. Each layer did one thing, and if a layer breaks you know where to look.",
+            "Now break the journey deliberately at three points and record what you see: stop the queue worker and publish; the post is published but no notifications arrive, and a job waits in the queue and runs when the worker restarts, teaching you the queue is memory, not magic. Disable cache invalidation and publish; the post is missing from the list until TTL expiry, so you understand why event invalidation is mandatory. And try editing as a non-owner through the API rather than the web; you must get 403 because the policy is one for both contracts. Whoever passed these three breakages and fixed them owns a platform; whoever never saw them owns a fragile demo.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet: "# terminal 1: web          terminal 2: worker\nphp artisan serve\nphp artisan queue:work --queue=high,default,media\n# publish a post, then inspect:\nphp artisan queue:failed        # expect: none\n# stop worker, publish again, then:\nphp artisan queue:work --once   # the waiting job runs now",
+          explanation: {
+            ar: "تشغيل الخادم والعامل معًا يكمل رحلة النشر، وإيقاف العامل يثبت أن المهمة تنتظر في الطابور ولا تضيع، وتشغيله مرة واحدة ينفذها أمامك.",
+            en: "Running server and worker together completes the publish journey, stopping the worker proves the job waits in the queue without being lost, and running it once executes it in front of you.",
+          },
+          expectedOutput: "publish -> instant success response; notification arrives seconds later\nworker stopped + publish -> post live, job waiting, no notification\nqueue:work --once -> job processed, notification sent",
         },
       },
     ],

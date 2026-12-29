@@ -193,6 +193,31 @@ export const googleCloudUnit2Part1Lessons: CourseLesson[] = [
           expectedOutput: "hpa sanad-web: min 3 max 10, current 3",
         },
       },
+      {
+        title: {
+          ar: "عنقود مدارة العقد ونشر يشفى ويتوسع",
+          en: "Managed-node cluster and deployment that heals and scales",
+        },
+        paragraphs: {
+          ar: [
+            "GKE Kubernetes مدارة بعنقود عقد وحاويات Pods ونشر Deployment يحافظ عدد نسخ وخدمة Service توزع طلبات. في الكود نشر تطبيق وتعريضه وفحص نسخ؛ سقوط Pod يعيد نشر إنشاءه، وتحديث صورة تدريجي بلا توقف كامل. ووضع Autopilot يدير عقدًا وموارد فيقل تشغيل، وقياسي تحكم أوسع بكلفة إدارة. Kubernetes قوة تنسيق بتعقيد يبرره حجم وخدمات كثيرة.",
+            "وحدود موارد وفحوص صحة وتوسع أفقي بمقاييس، وأسرار وإعدادات منفصلة عن صورة، ومساحات أسماء بيئات وصلاحيات. وسجلات ومقاييس عنقود ونسخ إعدادات ككود. ولا تنشر قاعدة حالة معقدة في عنقود بلا خبرة تخزين ونسخ؛ خدمة مدارة خارجية أسلم غالبًا. GKE خيار منصة فرق كثيرة، وCloud Run أبسط لخدمة أو قليل.",
+          ],
+          en: [
+            "GKE is managed Kubernetes with a node cluster, Pods containers, a Deployment maintaining replica count, and a Service distributing requests. In the code, deploying an app, exposing it, and checking replicas; a Pod fall is recreated by the deployment, and image update is gradual without full downtime. Autopilot mode manages nodes and resources reducing operations, and Standard is broader control at management cost. Kubernetes is orchestration power with complexity justified by scale and many services.",
+            "Resource limits, health probes, horizontal scaling by metrics, secrets and configuration separate from image, and namespaces for environments and permissions. Cluster logs and metrics and configuration as code. Do not deploy a complex stateful database in a cluster without storage and backup expertise; an external managed service is usually safer. GKE is a many-team platform choice, and Cloud Run is simpler for one or few services.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet: "kubectl create deployment store --image=registry.example.com/store:1.4.2 --replicas=3\nkubectl expose deployment store --port=80 --target-port=8000 --type=LoadBalancer\nkubectl get pods\n# store-xxxx  1/1  Running\nkubectl rollout status deployment/store\n# deployment \"store\" successfully rolled out",
+          explanation: {
+            ar: "نشر ثلاث نسخ وتعريض خدمة وفحص Pods وحالة تدحرج يثبت تنسيقًا يشفي ويحدث تدريجيًا.",
+            en: "Deploying three replicas, exposing a service, and checking Pods and rollout status proves orchestration that heals and updates gradually.",
+          },
+          expectedOutput: "deployment \"store\" successfully rolled out",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -627,6 +652,31 @@ export const googleCloudUnit2Part1Lessons: CourseLesson[] = [
             "function on-order-paid deployed; trigger topic order-paid",
         },
       },
+      {
+        title: {
+          ar: "دالة حدث قصيرة بتكرار آمن ومهلة وحدود",
+          en: "Short event function with safe retry, timeout, and limits",
+        },
+        paragraphs: {
+          ar: [
+            "دوال سحابية كود قصير يستجيب حدثًا: رفع ملف أو رسالة أو طلب HTTP، بتوسع تلقائي ودفع بتشغيل. حدث قد يسلم أكثر مرة، فدالة آمنة تكرار idempotent بمعرّف حدث أو عملية لا تكرر أثرًا. في الكود دالة معالجة ملف مرفوع تسجل وتصغر صورة؛ إعادة تشغيل نفس ملف لا تنشئ نسخًا مكررة بفحص وجود ناتج. ومهلة وذاكرة ونسخ قصوى تحمي كلفة واعتماديات خلفية.",
+            "ومهام طويلة أو حالة معقدة تناسب Cloud Run أو طابور وعامل لا دالة بمهلة. وأسرار وصلاحيات حساب خدمة ضيقة، وسجلات بمعرّف حدث لتتبع. واختبار محلي بمحاكي حدث ونشر بمراجعات. دوال أحداث غراء أتمتة خفيف بين خدمات، وقوتها بساطة مهمة واحدة واضحة المدخل والمخرج والفشل.",
+          ],
+          en: [
+            "Cloud Functions are short code responding to an event: file upload, message, or HTTP request, with automatic scaling and pay per execution. An event may deliver more than once, so a retry-safe idempotent function by event id or an operation not repeating effect. In the code, an uploaded-file processing function logs and resizes an image; rerunning the same file creates no duplicate copies by checking output existence. Timeout, memory, and maximum instances protect cost and backend dependencies.",
+            "Long tasks or complex state suit Cloud Run or a queue and worker, not a timed function. Secrets and narrow service-account permissions, and logs with event id for tracing. Local testing with an event emulator and deployment with revisions. Event functions are light automation glue between services, and their strength is one simple task with clear input, output, and failure.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "def process_upload(event, context):\n    bucket, name = event[\"bucket\"], event[\"name\"]\n    output = f\"thumbs/{name}\"\n    # idempotent: skip if this event already produced output\n    if output_exists(bucket, output):\n        print(\"already processed\", name)\n        return\n    make_thumbnail(bucket, name, output)\n    print(\"processed\", name, \"->\", output)",
+          explanation: {
+            ar: "دالة حدث رفع بفحص ناتج موجود تجعل إعادة تسليم حدث آمنة بلا نسخ مكررة أو أثر مضاعف.",
+            en: "An upload-event function checking existing output makes event redelivery safe without duplicate copies or doubled effect.",
+          },
+          expectedOutput: "processed photo.jpg -> thumbs/photo.jpg",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -1057,6 +1107,31 @@ export const googleCloudUnit2Part1Lessons: CourseLesson[] = [
           },
           expectedOutput:
             "3 subscriptions on order-paid: analytics, billing, alerts",
+        },
+      },
+      {
+        title: {
+          ar: "رسالة تسلم مرة على الأقل وميتة بعد فشل متكرر",
+          en: "Message delivered at least once and dead after repeated failure",
+        },
+        paragraphs: {
+          ar: [
+            "Pub/Sub رسائل بين ناشر ومشتركين بموضوع واشتراكات مستقلة، تسليم مرة على الأقل يعني تكرارًا ممكنًا فمستهلك آمن تكرار بمعرّف رسالة. إقرار بعد معالجة ناجحة، ومهلة إقرار تعيد رسالة لمستهلك آخر عند تعثر. في الكود نشر طلب وإقرار؛ ترتيب رسائل لا يضمن افتراضيًا إلا بمفاتيح ترتيب وكلفة. ورسائل ميتة بعد محاولات فاشلة تحفظ لفحص وإعادة مدروسة لا ضياع صامت.",
+            "وفصل ناشر عن مستهلكين يمتص ذروة ويضيف مستهلكين جدد بلا تعديل ناشر، لكنه تعقيد تتبع واتساق نهائي يقبل بوعي. وحجم رسالة صغير بمرجع ملف كبير في تخزين. ومراقبة عمر أقدم رسالة غير مقرة تنذر مستهلكًا متعثرًا قبل تراكم. رسائل أداة مرونة وذروة، لا بديل استدعاء متزامن بسيط يحتاج ردًا فوريًا.",
+          ],
+          en: [
+            "Pub/Sub is messaging between publisher and subscribers with a topic and independent subscriptions; at-least-once delivery means duplication is possible, so a retry-safe consumer by message id. Acknowledgement after successful processing, and an acknowledgement deadline redelivers a message to another consumer on stalling. In the code, publishing an order and acknowledging; message order is not guaranteed by default except with ordering keys and cost. Dead-letter messages after failed attempts are kept for inspection and studied replay, not silent loss.",
+            "Decoupling publisher from consumers absorbs peaks and adds new consumers without modifying the publisher, but it is tracing complexity and eventual consistency accepted consciously. A small message size with a large-file reference in storage. Monitoring the age of the oldest unacknowledged message warns of a stalled consumer before accumulation. Messaging is a resilience and peak tool, not a substitute for a simple synchronous call needing an immediate response.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet: "gcloud pubsub topics create orders\ngcloud pubsub subscriptions create orders-worker --topic=orders \\\n  --ack-deadline=60 \\\n  --dead-letter-topic=orders-dead --max-delivery-attempts=5\ngcloud pubsub topics publish orders --message='{\"order_id\": 123}'\n# messageId: 987654321",
+          explanation: {
+            ar: "موضوع واشتراك بمهلة إقرار ورسائل ميتة بعد خمس محاولات ونشر طلب يثبت رسائل مرنة قابلة فحص فشل.",
+            en: "A topic and subscription with acknowledgement deadline, dead letters after five attempts, and publishing an order proves resilient messaging with inspectable failure.",
+          },
+          expectedOutput: "messageId: 987654321",
         },
       },
     ],
@@ -1492,6 +1567,31 @@ export const googleCloudUnit2Part1Lessons: CourseLesson[] = [
           },
           expectedOutput:
             "agg_daily_category built; reports read aggregate not fact",
+        },
+      },
+      {
+        title: {
+          ar: "استعلام تحليلي بكلفة مسح وتقسيم يقللها",
+          en: "Analytical query with scan cost and partitioning reducing it",
+        },
+        paragraphs: {
+          ar: [
+            "BigQuery مستودع تحليلي بلا خادم يستعلم SQL على بيانات ضخمة، وكلفة غالبًا بحجم بيانات ممسوحة. تقسيم جدول بتاريخ وتجميع بمفاتيح متكررة يقللان مسحًا، واختيار أعمدة لازمة لا نجمة شاملة. في الكود استعلام مبيعات شهر بتقسيم وتجربة جافة تقدّر مسحًا قبل تشغيل؛ تجربة جافة عادة مهنية تمنع فاتورة استعلام مفاجئة. وجداول خارجية ومواد مجمعة لاستعلامات متكررة.",
+            "ونموذج بيانات تحليلي نجمي أو مسطح بحسب استعلام، لا نسخ نموذج معاملات كما هو دائمًا. وصلاحيات مجموعات بيانات وصفوف وأعمدة حساسة، وسجل استعلامات وتدقيق. وحدود كلفة مشروع واستعلام تحمي ميزانية. BigQuery لقرارات تحليل وتقارير واسعة، لا معاملات تطبيق منخفضة زمن بآلاف كتابات صغيرة.",
+          ],
+          en: [
+            "BigQuery is a serverless analytical warehouse querying SQL over huge data, with cost often by scanned data volume. Partitioning a table by date and clustering by repeated keys reduce scanning, and selecting needed columns, not a blanket star. In the code, a month-sales query with partition and a dry run estimating scan before execution; a dry run is a professional habit preventing a surprise query bill. External tables and materialized aggregates for repeated queries.",
+            "An analytical data model, star or flat by query, not copying a transaction model as-is always. Dataset, row, and sensitive-column permissions, and query logging and audit. Project and query cost limits protect budget. BigQuery is for wide analysis and reporting decisions, not low-latency application transactions with thousands of small writes.",
+          ],
+        },
+        code: {
+          language: "sql",
+          snippet: "-- dry run first: estimate bytes scanned before paying\nSELECT DATE(created_at) AS day, SUM(amount) AS revenue\nFROM `my-store-prod.sales.orders`\nWHERE DATE(created_at) BETWEEN '2026-12-01' AND '2026-12-31'\nGROUP BY day\nORDER BY day;",
+          explanation: {
+            ar: "استعلام شهر بأعمدة لازمة وشرط تاريخ يستغل تقسيمًا فيقلل مسحًا وكلفة، وتجربة جافة تسبق تشغيلًا.",
+            en: "A month query with needed columns and a date condition exploits partitioning reducing scan and cost, with a dry run before execution.",
+          },
+          expectedOutput: "day | revenue rows for December, scanned bytes estimated first",
         },
       },
     ],

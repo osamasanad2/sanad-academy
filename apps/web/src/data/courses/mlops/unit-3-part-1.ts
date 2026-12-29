@@ -92,6 +92,31 @@ export const mlopsUnit3Part1Lessons: CourseLesson[] = [
           body: { ar: "ضجيج يدرب الفريق على التجاهل الكامل.", en: "Noise training the team to ignore everything." },
         },
       },
+      {
+        title: {
+          ar: "مراقبة خدمة وبيانات وتنبؤ بثلاث طبقات",
+          en: "Monitoring service, data, and prediction in three layers",
+        },
+        paragraphs: {
+          ar: [
+            "مراقبة نموذج ثلاث طبقات: خدمة بزمن وأخطاء وموارد، وبيانات مدخل بتوزيع ومفقود وحداثة، وتنبؤ بتوزيع وثقة ومقاييس عمل ونتائج حقيقية متأخرة. في الكود لوحة مصغرة بمؤشرات طبقات؛ تنبيه طبقة يوجه تشخيصًا: زمن خدمة بنية، ومفقود مدخل مصدر بيانات، وتوزيع تنبؤ انحراف عالم أو نموذج. وسجل تنبؤ بمدخل وإصدار ونتيجة لاحقة بخصوصية واحتفاظ.",
+            "ولوحات بشرائح وزمن مقارنة خط أساس تدريب وإنتاج. وتنبيهات بعتبات ونوافذ تمنع ضجيج عينة صغيرة. ودليل تشغيل لكل تنبيه بإجراء ومالك. مراقبة نموذج بلا نتائج حقيقية لاحقة نصف رؤية؛ حلقة تغذية تربط تنبؤًا بواقع فيقاس تدهور فعلي لا انحراف مدخل فقط.",
+          ],
+          en: [
+            "Model monitoring in three layers: service with latency, errors, and resources; input data with distribution, missing, and freshness; and prediction with distribution, confidence, business metrics, and delayed real outcomes. The code shows a miniature dashboard with layer indicators; a layer alert directs diagnosis: service latency is infrastructure, input missing is a data source, and prediction distribution is world or model drift. A prediction log with input, version, and later outcome with privacy and retention.",
+            "Dashboards by slices and time comparing training and production baselines. Alerts with thresholds and windows preventing small-sample noise. A runbook per alert with action and owner. Model monitoring without later real outcomes is half vision; a feedback loop links prediction to reality so actual degradation is measured, not input drift only.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "health = {\"service p95 latency ms\": (240, 300),\n          \"input missing %\": (1.2, 5.0),\n          \"positive prediction %\": (18, 25)}\nfor name, (value, limit) in health.items():\n    print(f\"{name:28s} {value} (limit {limit})\",\n          \"OK\" if value < limit else \"ALERT\")",
+          explanation: {
+            ar: "مؤشرات خدمة ومدخل وتنبؤ بحدود تلخص صحة نموذج بطبقات توجه تشخيصًا عند تجاوز.",
+            en: "Service, input, and prediction indicators with limits summarize model health in layers directing diagnosis on breach.",
+          },
+          expectedOutput: "service p95 latency ms       240 (limit 300) OK\ninput missing %              1.2 (limit 5.0) OK\npositive prediction %        18 (limit 25) OK",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -296,6 +321,31 @@ export const mlopsUnit3Part1Lessons: CourseLesson[] = [
           kind: "warning",
           title: { ar: "تنبيه: إعادة تدريب على عطل", en: "Warning: Retraining on a failure" },
           body: { ar: "يتعلم النموذج بيانات فاسدة ويكرسها.", en: "Model learns corrupt data and entrenches it." },
+        },
+      },
+      {
+        title: {
+          ar: "انحراف مدخل ومفهوم ونتائج تغذية راجعة بزمن",
+          en: "Input drift, concept drift, and feedback outcomes over time",
+        },
+        paragraphs: {
+          ar: [
+            "انحراف مدخل تغير توزيع بيانات إنتاج عن تدريب كمستخدمين جدد أو موسم، وانحراف مفهوم تغير علاقة مدخل بنتيجة كسلوك شراء بعد أزمة. في الكود مقارنة متوسط ميزة تدريب وإنتاج بنسبة تغير؛ عتبة تنبيه بسياق حجم عينة وأثر أداء، لا كل تغير صغير إعادة تدريب. وحلقة تغذية راجعة تجمع نتائج حقيقية متأخرة وتربطها تنبؤات فتقيس أداء فعليًا بشرائح وزمن.",
+            "وسبب انحراف يشخص قبل علاج: خطأ جمع بيانات يصلح مصدرًا لا إعادة تدريب على فساد، وتغير عالم حقيقي ببيانات حديثة موثوقة يعيد تدريبًا ببوابات. وحذر حلقة تغذية منحازة: نموذج يوصي فيؤثر بيانات مستقبلية تؤكد نفسه. انحراف مراقب بنتائج واقعية يبقي نموذجًا حيًا صادقًا مع عالم متغير.",
+          ],
+          en: [
+            "Input drift is production data distribution changing from training like new users or a season, and concept drift is the input-outcome relationship changing like purchase behavior after a crisis. The code compares a feature mean in training and production by change ratio; an alert threshold with sample-size and performance-effect context, not every small change retraining. A feedback loop collects delayed real outcomes and links them to predictions, measuring actual performance by slices and time.",
+            "Drift cause is diagnosed before treatment: a data-collection error fixes the source, not retraining on corruption, and real world change with trusted recent data retrains with gates. Beware a biased feedback loop: a model recommends, affecting future data confirming itself. Drift monitored with real outcomes keeps a model honestly alive with a changing world.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "train_mean, prod_mean = 35.0, 44.0  # average user age\nchange = (prod_mean - train_mean) / train_mean\nprint(f\"feature mean train {train_mean} -> prod {prod_mean}\")\nprint(f\"relative change: {change:+.0%}\")\nprint(\"action:\", \"investigate drift\" if abs(change) > 0.15 else \"monitor\")",
+          explanation: {
+            ar: "تغير متوسط ميزة إنتاج 26% عن تدريب يتجاوز عتبة فيستدعي تحقيق انحراف قبل إعادة تدريب عمياء.",
+            en: "A production feature mean changing 26% from training exceeds a threshold, calling drift investigation before blind retraining.",
+          },
+          expectedOutput: "feature mean train 35.0 -> prod 44.0\nrelative change: +26%\naction: investigate drift",
         },
       },
     ],
@@ -504,6 +554,31 @@ export const mlopsUnit3Part1Lessons: CourseLesson[] = [
           body: { ar: "نموذج أحدث أسوأ يخدم العملاء.", en: "A newer worse model serves customers." },
         },
       },
+      {
+        title: {
+          ar: "إعادة تدريب بمحفز وبوابة وبيانات حديثة موثوقة",
+          en: "Retraining by trigger, gate, and trusted recent data",
+        },
+        paragraphs: {
+          ar: [
+            "إعادة تدريب بمحفزات: جدول زمني، أو انحراف وأداء متدهور، أو بيانات جديدة كافية، أو تغير منتج. كل إعادة خط كامل بتحقق بيانات وتقييم مقارنة إنتاج حالي وشرائح وكناري، لا استبدال آلي أعمى. في الكود قرار إعادة بزمن وانحراف وأداء؛ بيانات حديثة بوزن ونافذة توازن حداثة وحجم، وحذر تسرب نتائج لم تنضج بعد. وكلفة تدريب وموارد تجدول خارج ذروة.",
+            "وفشل إعادة تدريب يبقي إنتاجًا حاليًا ويصعد تنبيهًا قبل تقادم خطر. وسجل كل إعادة ببيانات ومقاييس وقرار ترقية أو رفض. وتيرة إعادة بحسب سرعة تغير عالم وكلفة ومخاطرة، لا تقويم موحد كل نماذج. إعادة تدريب منضبطة تجدد نموذجًا بأدلة، ومتسرعة قد تستبدل مستقرًا بأسوأ صامت.",
+          ],
+          en: [
+            "Retraining by triggers: a time schedule, drift and degrading performance, sufficient new data, or product change. Each retraining is a full pipeline with data validation, evaluation comparing current production and slices, and canary, not blind automatic replacement. The code shows a retraining decision by time, drift, and performance; recent data with weight and window balancing freshness and volume, and caution with outcomes not yet matured leaking. Training cost and resources scheduled off-peak.",
+            "Retraining failure keeps current production and escalates an alert before dangerous staleness. Logging each retraining with data, metrics, and promotion or rejection decision. Retraining frequency by world-change speed, cost, and risk, not a unified calendar for all models. Disciplined retraining renews a model with evidence, and hasty retraining may replace a stable one with a silently worse one.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "days_since_train, drift, f1_drop = 21, 0.26, 0.04\ntrigger = days_since_train >= 30 or drift > 0.15 or f1_drop > 0.03\nprint(\"days\", days_since_train, \"drift\", drift, \"f1 drop\", f1_drop)\nprint(\"retrain:\", trigger, \"(then evaluate gate + canary, never auto-swap)\")",
+          explanation: {
+            ar: "محفزات زمن وانحراف وهبوط أداء تقرر إعادة تدريب، ثم بوابة تقييم وكناري قبل أي استبدال إنتاج.",
+            en: "Time, drift, and performance-drop triggers decide retraining, then an evaluation gate and canary before any production replacement.",
+          },
+          expectedOutput: "days 21 drift 0.26 f1 drop 0.04\nretrain: True (then evaluate gate + canary, never auto-swap)",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -706,6 +781,31 @@ export const mlopsUnit3Part1Lessons: CourseLesson[] = [
           kind: "warning",
           title: { ar: "تنبيه: تحميل pickle مجهول", en: "Warning: Loading unknown pickle" },
           body: { ar: "تنفيذ كود مهاجم بصلاحيات الخدمة.", en: "Attacker code execution with service privileges." },
+        },
+      },
+      {
+        title: {
+          ar: "نموذج وبيانات واعتماديات بسلسلة إمداد محروسة",
+          en: "Model, data, and dependencies with a guarded supply chain",
+        },
+        paragraphs: {
+          ar: [
+            "أمن نموذج هجمات مدخل عدائي وسرقة نموذج باستعلامات كثيرة وتسميم بيانات تدريب وتسرب بيانات حساسة من تنبؤات وسجلات. خصوصية بتقليل بيانات وحذف معرّفات وصلاحيات واحتفاظ وموافقة غرض. في الكود فحص اعتماديات وحد معدل خدمة؛ سلسلة إمداد بصور ومكتبات موقعة ومفحوصة ومصدر آثار نموذج. وسر نموذج وبيانات تدريب بصلاحيات ضيقة وتدقيق وصول.",
+            "واختبار إساءة استخدام بمدخلات متطرفة واستخراج معلومات، وحدود ثقة وتنبيه أنماط استعلام غريبة. وبيانات تدريب بمصدر وترخيص وموافقة، فبيانات مسروقة أو بلا حق خطر قانوني وأخلاقي. وحادثة نموذج بخطة إيقاف وتراجع وإشعار. أمن MLOps طبقات بيانات ونموذج وخدمة وسلسلة إمداد، لا جدار API وحده.",
+          ],
+          en: [
+            "Model security covers adversarial input attacks, model theft by many queries, training-data poisoning, and sensitive-data leakage from predictions and logs. Privacy by data minimization, identifier removal, permissions, retention, and purpose consent. In the code, dependency scanning and service rate limiting; a supply chain with signed scanned images and libraries and model-artifact provenance. Model and training-data secrets with narrow permissions and access audit.",
+            "Abuse testing with extreme inputs and information extraction, confidence limits, and alerting strange query patterns. Training data with source, license, and consent, because stolen or unentitled data is a legal and ethical danger. A model incident with stop, rollback, and notification plan. MLOps security is data, model, service, and supply-chain layers, not an API wall alone.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet: "# scan dependencies and image before promotion\npip-audit -r requirements.txt\ndocker scout cves churn-model:v12\n# service: rate limit + auth + input schema validation\n# registry: signed artifacts with provenance only",
+          explanation: {
+            ar: "فحص اعتماديات وصورة قبل ترقية وحد معدل ومصادقة خدمة يحرس سلسلة إمداد نموذج من ثغرة وإساءة.",
+            en: "Scanning dependencies and image before promotion with service rate limit and authentication guards the model supply chain from vulnerability and abuse.",
+          },
+          expectedOutput: "dependency and image scans reported before promotion",
         },
       },
     ],

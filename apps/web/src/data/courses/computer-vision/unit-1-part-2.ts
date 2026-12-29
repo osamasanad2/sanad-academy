@@ -170,6 +170,31 @@ export const computerVisionUnit1Part2Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "لماذا تنجح المطابقة وتفشل؟ تجربة واصفات مصغّرة",
+          en: "Why matching succeeds and fails: a miniature descriptor experiment",
+        },
+        paragraphs: {
+          ar: [
+            "تخيّل واصف كل معلم بصمة من أربعة أرقام تصف جواره. المطابقة تبحث لكل بصمة في الصورة الأولى عن أقرب بصمة في الثانية بمسافة إقليدية. في الكود ثلاث بصمات: الأولى تجد توأمها شبه المطابق، والثانية تجد قريبًا واضحًا، والثالثة — وهي الدرس — أقرب جار لها بعيد أصلًا، فمطابقتها زائفة رغم أنها «الأقرب» شكليًا. لهذا لا يكفي الأقرب؛ نطبق اختبار نسبة لوي: إن لم يكن الأقرب أقرب بكثير من الثاني فالمطابقة غامضة وتُرفض، ونضيف عتبة مسافة قصوى.",
+            "ثم يأتي RANSAC حارسًا هندسيًا: حتى المطابقات الناجية من اختبار النسبة قد تخالف هندسة المشهد، فيقدّر الهوموغرافي من عينات صغيرة ويبقي المتفقين مع نموذج واحد. قاعدة عملية عند تصحيح أي مطابقة فاشلة: ارسم المطابقات قبل الهندسة وافحصها بعينك، وعدّ المتفقين لا المطابقات الكلية، واعرض خطأ إعادة الإسقاط رقمًا. عشر مطابقات صحيحة متفق عليها تبني بانوراما، ومئة نصفها زائف تشوّهها. وعند فشل متكرر اسأل عن السبب الجذري: ملمس قليل كجدار أبيض، أو دوران وحجم خارج ثبات الواصف، أو إضاءة قلبت التدرجات.",
+          ],
+          en: [
+            "Imagine each feature's descriptor as a fingerprint of four numbers describing its neighborhood. Matching seeks, for each fingerprint in image one, the nearest in image two by Euclidean distance. In the code there are three fingerprints: the first finds its near-twin, the second a clear relative, and the third — the lesson — its nearest neighbor is far anyway, so its match is false despite being formally 'nearest'. That is why nearest is not enough; we apply Lowe's ratio test: if the nearest is not much nearer than the second, the match is ambiguous and rejected, plus a maximum distance threshold.",
+            "Then RANSAC stands as geometric guard: even matches surviving the ratio test may violate scene geometry, so it estimates the homography from small samples and keeps only inliers agreeing with one model. A practical rule when debugging failed matching: draw matches before geometry and inspect them visually, count inliers not total matches, and report reprojection error as a number. Ten correct agreeing matches build a panorama; a hundred half-false ones warp it. On repeated failure ask for the root cause: little texture like a white wall, rotation or scale beyond descriptor invariance, or lighting that flipped gradients.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "import numpy as np\n\nA = np.array([[1., 0, 0, 0], [0, 1, 0, 0], [0.5, 0.5, 0.5, 0.5]])\nB = np.array([[0.95, 0.05, 0, 0], [0, 0.9, 0.1, 0], [0, 0, 1, 0]])\nfor i, a in enumerate(A):\n    d = np.linalg.norm(B - a, axis=1)\n    order = np.argsort(d)\n    ratio = d[order[0]] / d[order[1]]\n    verdict = \"accept\" if ratio < 0.75 else \"reject (ambiguous)\"\n    print(f\"A{i} nearest B{order[0]} dist={d[order[0]]:.3f} ratio={ratio:.2f} {verdict}\")",
+          explanation: {
+            ar: "المسافة وحدها لا تكفي؛ نسبة الأقرب إلى الثاني تكشف المطابقة الغامضة فتُرفض قبل أن تفسد الهندسة، وهذا جوهر اختبار لوي.",
+            en: "Distance alone is not enough; the nearest-to-second ratio exposes the ambiguous match so it is rejected before corrupting geometry, the essence of Lowe's test.",
+          },
+          expectedOutput: "A0 nearest B0 dist=0.071 ratio=0.05 accept\nA1 nearest B1 dist=0.141 ratio=0.11 accept\nA2 nearest B1 dist=0.906 ratio=0.95 reject (ambiguous)",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -566,6 +591,31 @@ export const computerVisionUnit1Part2Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "قياس طول حقيقي من صورة واحدة معايرة",
+          en: "Measuring a real length from one calibrated image",
+        },
+        paragraphs: {
+          ar: [
+            "بعد المعايرة تصبح الكاميرا مسطرة. الفكرة بسطر واحد: طول حقيقي على مستوى موازٍ للصورة يساوي طوله بالبكسل مضروبًا في العمق ومقسومًا على البعد البؤري بالبكسل. في الكود بعد بؤري 800 بكسل وجسم على بعد مترين يمتد 200 بكسل، فيكون طوله الحقيقي نصف متر. غيّر العمق وحده وسترى أن نفس البكسلات تعني طولًا مختلفًا؛ لهذا قياس بلا عمق معروف أو مستوى مرجعي معروف الأبعاد تخمين متنكّر في صورة رقم.",
+            "عمليًا ضع مرجعًا معلومًا في المشهد — ورقة A4 أو مسطرة — في نفس مستوى الجسم، وقِس نسبة البكسلات، فتلغي العمق والبعد البؤري معًا من المعادلة. وصحّح تشوه العدسة قبل القياس خاصة قرب الحواف حيث تنحني الخطوط، وإلا قست الانحناء لا الجسم. وسجّل مع كل قياس: رقم الكاميرا وتاريخ المعايرة وخطأ إعادة الإسقاط والعمق المفترض؛ قياس بلا هذه البيانات لا يمكن تدقيقه ولا تكراره، وفي مشاريع الروبوتات والفحص هذا الفرق بين أداة ولعبة.",
+          ],
+          en: [
+            "After calibration the camera becomes a ruler. The idea in one line: a real length on a plane parallel to the image equals its pixel length times depth divided by focal length in pixels. In the code, focal length 800 pixels and an object 2 meters away spanning 200 pixels gives a real length of half a meter. Change only the depth and the same pixels mean a different length; that is why measurement without known depth or a known-size reference plane is guessing disguised as a number.",
+            "Practically, place a known reference in the scene — an A4 sheet or ruler — in the same plane as the object, and measure the pixel ratio, cancelling depth and focal length from the equation together. Correct lens distortion before measuring, especially near edges where lines bend, or you measure the bending, not the object. Record with every measurement: camera id, calibration date, reprojection error, and assumed depth; a measurement without this data cannot be audited or repeated, and in robotics and inspection projects that is the difference between a tool and a toy.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "f_px = 800.0          # calibrated focal length, pixels\ndepth_m = 2.0         # distance to the object's plane\nlength_px = 200.0     # measured in the image\nlength_m = length_px * depth_m / f_px\nprint(f\"real length = {length_m:.2f} m\")\n# same pixels, twice the depth -> twice the real length\nprint(f\"at 4 m depth = {length_px * 4.0 / f_px:.2f} m\")\n# reference trick: A4 width 0.21 m spans 84 px in same plane\nprint(f\"via A4 reference = {200 / 84 * 0.21:.2f} m\")",
+          explanation: {
+            ar: "الطول الحقيقي يتناسب مع العمق ويعاكس البعد البؤري، والمرجع المعلوم في نفس المستوى يلغي المجهولين معًا فيعطي النتيجة نفسها.",
+            en: "Real length scales with depth and inversely with focal length, and a known reference in the same plane cancels both unknowns, giving the same result.",
+          },
+          expectedOutput: "real length = 0.50 m\nat 4 m depth = 1.00 m\nvia A4 reference = 0.50 m",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -960,6 +1010,31 @@ export const computerVisionUnit1Part2Lessons: CourseLesson[] = [
             ar: "قارن أي نموذج بتخمين الفئة الغالبة؛ إن لم يتفوق بوضوح على مقياس المهمة الحقيقي فلا قيمة له.",
             en: "Compare any model to guessing the majority class; if it does not clearly win on the real task metric, it has no value.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "احسب IoU وF1 بيدك قبل أن تصدق أي لوحة مؤشرات",
+          en: "Compute IoU and F1 by hand before trusting any dashboard",
+        },
+        paragraphs: {
+          ar: [
+            "المقاييس تُفهم من أرقام صغيرة. صندوقان متداخلان جزئيًا: تقاطعهما مساحة مشتركة واتحادهما مجموع المساحتين ناقص التقاطع، وIoU نسبتهما. في الكود صندوق متوقع من (0,0) إلى (10,10) وحقيقي من (5,0) إلى (15,10)؛ التقاطع 50 والاتحاد 150 فالنتيجة ثلث، وهي دون عتبة 0.5 الشائعة فيُعد الكشف خاطئًا رغم أنه وجد الجسم تقريبًا. لهذا تُقرأ mAP دائمًا مع عتبة IoU التي حُسبت عندها؛ رقم بلا عتبة نصف معلومة.",
+            "وفي التصنيف، مصفوفة الالتباس أصدق من الدقة: من عشر حالات عيب حقيقية كشف النموذج ثمانية وأصدر إنذارين كاذبين، فالدقة بمعنى Precision ثمانية من عشرة إنذارات، والاستدعاء ثمانية من عشرة عيوب، وF1 متوسطهما التوافقي. اختر عتبة القرار بكلفة الخطأين في مجالك: عيب فائت في فحص سلامة أغلى من إنذار كاذب، وإيقاف خط إنتاج بإنذارات كاذبة أغلى في سياق آخر. وسجّل دائمًا على أي تقسيم حُسب المقياس؛ مقياس على بيانات تدريب أو مسربة رقم تسويقي لا هندسي.",
+          ],
+          en: [
+            "Metrics are understood from small numbers. Two partially overlapping boxes: their intersection is shared area and union is both areas minus intersection, and IoU is their ratio. In the code a predicted box from (0,0) to (10,10) and truth from (5,0) to (15,10); intersection 50, union 150, result one third, below the common 0.5 threshold so the detection counts wrong despite roughly finding the object. That is why mAP is always read with the IoU threshold it was computed at; a number without its threshold is half information.",
+            "In classification, the confusion matrix is honester than accuracy: of ten real defects the model caught eight and raised two false alarms, so precision is eight of ten alarms, recall eight of ten defects, and F1 their harmonic mean. Choose the decision threshold by the cost of both errors in your domain: a missed defect in safety inspection costs more than a false alarm, while stopping a production line on false alarms costs more in another context. Always record which split the metric was computed on; a metric on training or leaked data is a marketing number, not an engineering one.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "def iou(a, b):\n    x0, y0 = max(a[0], b[0]), max(a[1], b[1])\n    x1, y1 = min(a[2], b[2]), min(a[3], b[3])\n    inter = max(0, x1 - x0) * max(0, y1 - y0)\n    area = lambda r: (r[2] - r[0]) * (r[3] - r[1])\n    return inter / (area(a) + area(b) - inter)\n\nprint(\"IoU:\", round(iou((0,0,10,10), (5,0,15,10)), 3))\ntp, fp, fn = 8, 2, 2\nprecision, recall = tp/(tp+fp), tp/(tp+fn)\nprint(\"precision\", precision, \"recall\", recall,\n      \"F1\", round(2*precision*recall/(precision+recall), 3))",
+          explanation: {
+            ar: "IoU ثلث يعني كشفًا مرفوضًا عند عتبة 0.5 رغم التداخل، وPrecision وRecall وF1 تروي قصة العيوب والإنذارات التي تخفيها الدقة العامة.",
+            en: "IoU of one third means a rejected detection at the 0.5 threshold despite overlap, and precision, recall, and F1 tell the defect-and-alarm story overall accuracy hides.",
+          },
+          expectedOutput: "IoU: 0.333\nprecision 0.8 recall 0.8 F1 0.8",
         },
       },
     ],

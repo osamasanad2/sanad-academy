@@ -191,6 +191,31 @@ export const googleCloudUnit1Part2Lessons: CourseLesson[] = [
             "firewall rules listed with targets and ports for review",
         },
       },
+      {
+        title: {
+          ar: "شبكة خاصة بجدران نارية وNAT ووصول خاص",
+          en: "Private network with firewalls, NAT, and private access",
+        },
+        paragraphs: {
+          ar: [
+            "VPC شبكة خاصة افتراضية بشبكات فرعية إقليمية وعناوين داخلية، وجدران نارية بقواعد سماح بحسب وسم أو حساب خدمة ومنفذ ومصدر. في الكود قاعدة تسمح ويب لوسم خادم وقاعدة داخلية بين طبقات؛ افتراضي رفض وارد وفتح مقصود دنيا. قاعدة بيانات بلا IP عام ووصول خاص من تطبيق فقط. وNAT يخرج موارد خاصة لإنترنت تحديثات بلا كشف وارد.",
+            "وتقسيم شبكات فرعية طبقات وبيئات يحد انتشار اختراق، وسجلات تدفق تشخص وصولًا مرفوضًا وحركة غريبة. ووصول خاص لخدمات Google بلا إنترنت عام يقلل سطحًا وزمنًا. وDNS داخلي بأسماء خدمات. شبكة مصممة بعناوين مستقبلية توسع بلا إعادة ترقيم مؤلمة. أمن شبكة سحابية حدود طبقات واضحة، لا جدار واحد حول كل شيء.",
+          ],
+          en: [
+            "A VPC is a virtual private network with regional subnets and internal addresses, and firewalls with allow rules by tag or service account, port, and source. In the code, a rule allowing web to a server tag and an internal rule between tiers; default inbound deny and minimal intentional opening. A database without public IP and private access from the app only. NAT lets private resources exit to the internet for updates without inbound exposure.",
+            "Dividing subnets into tiers and environments limits compromise spread, and flow logs diagnose denied access and strange traffic. Private access to Google services without public internet reduces surface and latency. Internal DNS with service names. A network designed with future addresses expands without painful renumbering. Cloud network security is clear tier boundaries, not one wall around everything.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet: "gcloud compute firewall-rules create allow-web \\\n  --network=default --allow=tcp:80,tcp:443 \\\n  --target-tags=web-server --source-ranges=0.0.0.0/0\ngcloud compute firewall-rules create allow-app-to-db \\\n  --network=default --allow=tcp:5432 \\\n  --target-tags=db-server --source-tags=app-server\n# database: no public IP, app tier only",
+          explanation: {
+            ar: "قاعدتا جدار بوسوم تفتحان ويب عامًا وقاعدة لتطبيق فقط، فطبقات شبكة بحدود دنيا مقصودة.",
+            en: "Two tag-based firewall rules opening public web and database to the app only, so network tiers have minimal intentional boundaries.",
+          },
+          expectedOutput: "allow-web and allow-app-to-db created",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -623,6 +648,31 @@ export const googleCloudUnit1Part2Lessons: CourseLesson[] = [
           },
           expectedOutput:
             "backup listed; restore-test clone created for verification",
+        },
+      },
+      {
+        title: {
+          ar: "قاعدة مدارة باختيار نموذج ونسخ ووصول خاص",
+          en: "Managed database by model choice, backup, and private access",
+        },
+        paragraphs: {
+          ar: [
+            "قواعد مدارة تزيل تشغيل خادم ونسخ وتحديثات أساسية: Cloud SQL علائقية MySQL وPostgreSQL بمعاملات واستعلامات SQL، وFirestore مستندات مرنة بمزامنة تطبيقات، وBigtable أعمدة واسعة ضخمة زمن منخفض. في الكود إنشاء Cloud SQL بوصول خاص ونسخ آلي؛ اختيار بنموذج بيانات واستعلام لا شهرة خدمة. واتصال تطبيق عبر شبكة خاصة أو موصل آمن، لا IP عام مفتوح بلا قائمة سماح.",
+            "ونسخ آلي ونقطة زمن استعادة واختبار استعادة دوري، فنسخة غير مجربة أمل. وتوافر عالٍ بمنطقة ثانية عند حاجة وكلفة مبررة. وحجم مثيل وتخزين بقياس وتوسع مخطط، ومراقبة استعلامات بطيئة واتصالات. وترحيل قاعدة بتكرار واختبار توافق إصدار. قاعدة مدارة تنقل جهدك لنموذج واستعلام وأداء تطبيق، لا إلغاء مسؤولية بيانات.",
+          ],
+          en: [
+            "Managed databases remove server operation, backup, and basic updates: Cloud SQL relational MySQL and PostgreSQL with transactions and SQL queries, Firestore flexible documents with app sync, and Bigtable wide-column huge low-latency. In the code, creating Cloud SQL with private access and automatic backup; choice by data model and query, not service fame. App connection via private network or secure connector, not open public IP without an allowlist.",
+            "Automatic backup, point-in-time recovery, and periodic restore testing, because an untested backup is hope. High availability with a second zone when need and cost are justified. Instance and storage size by measurement and planned scaling, and monitoring slow queries and connections. Database migration with replication and version-compatibility testing. A managed database moves your effort to model, query, and app performance, not eliminating data responsibility.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet: "gcloud sql instances create store-db \\\n  --database-version=POSTGRES_16 \\\n  --tier=db-custom-2-7680 \\\n  --region=europe-west1 \\\n  --backup-start-time=02:00 \\\n  --enable-point-in-time-recovery\ngcloud sql instances describe store-db --format='value(state)'\n# RUNNABLE",
+          explanation: {
+            ar: "إنشاء Cloud SQL PostgreSQL بنسخ آلي واستعادة نقطة زمنية يثبت قاعدة مدارة جاهزة بلا خادم تديره.",
+            en: "Creating Cloud SQL PostgreSQL with automatic backup and point-in-time recovery proves a ready managed database without a server you manage.",
+          },
+          expectedOutput: "RUNNABLE",
         },
       },
     ],
@@ -1059,6 +1109,31 @@ export const googleCloudUnit1Part2Lessons: CourseLesson[] = [
           },
           expectedOutput:
             "deployed with secret reference; logs show 200 responses",
+        },
+      },
+      {
+        title: {
+          ar: "حاوية لخدمة مدارة بمراجعات وحركة تدريجية",
+          en: "Container to managed service with revisions and gradual traffic",
+        },
+        paragraphs: {
+          ar: [
+            "Cloud Run يشغل حاوية خدمة مدارة بتوسع تلقائي لصفر عند خمول ونسخ عند حمل، بلا إدارة خوادم. تطبيق يستمع منفذ بيئة PORT ويكون عديم حالة محلية. في الكود نشر صورة وطلب رابط؛ كل نشر مراجعة جديدة وحركة توجه تدريجيًا أو تراجع لمراجعة سابقة فورًا. وصلاحية استدعاء عامة أو مصادقة بحسب خدمة، وحساب خدمة بأقل أدوار لموارد خلفية.",
+            "وحدود معالج وذاكرة وتزامن طلبات ومهلة تضبط بقياس، وبدء بارد أول طلب بعد صفر قد يبطئ فيوازن حد أدنى نسخ لخدمات حساسة بكلفة. وأسرار من مدير أسرار ومتغيرات بيئة، وسجلات ومقاييس مدمجة. Cloud Run بداية سحابية ممتازة APIs ومواقع حاويات، وحدوده مهام طويلة واتصالات دائمة تقيم ببدائل.",
+          ],
+          en: [
+            "Cloud Run runs a container as a managed service with automatic scaling to zero when idle and replicas under load, without server management. The app listens on the environment PORT and is locally stateless. In the code, deploying an image and requesting the URL; each deployment is a new revision and traffic directs gradually or rolls back to a previous revision instantly. Public invocation permission or authentication by service, and a service account with minimal roles for backend resources.",
+            "CPU, memory, request concurrency, and timeout limits tuned by measurement, and a cold start first request after zero may slow, balanced by a minimum instance count for sensitive services at cost. Secrets from Secret Manager and environment variables, with integrated logs and metrics. Cloud Run is an excellent cloud start for APIs and container sites, and its limits for long tasks and persistent connections are evaluated with alternatives.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet: "gcloud run deploy store-api \\\n  --image=europe-west1-docker.pkg.dev/my-store-prod/apps/store:1.4.2 \\\n  --region=europe-west1 \\\n  --allow-unauthenticated \\\n  --memory=512Mi --max-instances=10\n# Service URL: https://store-api-xxxx.run.app\ncurl https://store-api-xxxx.run.app/health\n# {\"status\":\"ok\"}",
+          explanation: {
+            ar: "نشر صورة حاوية لCloud Run بحدود ذاكرة ونسخ وطلب صحة يثبت خدمة مدارة برابط ومراجعة قابلة تراجع.",
+            en: "Deploying a container image to Cloud Run with memory and instance limits and a health request proves a managed service with URL and rollbackable revision.",
+          },
+          expectedOutput: "{\"status\":\"ok\"}",
         },
       },
     ],

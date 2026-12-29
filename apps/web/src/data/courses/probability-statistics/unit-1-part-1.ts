@@ -441,7 +441,7 @@ export const probabilityUnit1Part1Lessons: CourseLesson[] = [
     summaryEn:
       "Multiplication and addition principles, factorial, permutations when order matters and combinations when it does not, with one decision rule settling most counting problems and applications to passwords, committees, and lotteries.",
     duration: "90 دقيقة",
-    source: "https://openstax.org/details/books/introductory-statistics-2e",
+    source: "https://www.khanacademy.org/math/statistics-probability",
     prerequisitesAr: [
       "الدرس السابق: الاحتمالات والإحصاء من الصفر (Probability and Statistics from Zero): تجربة عشوائية وفضاء عينة وحدث وأول احتمال.",
     ],
@@ -1223,7 +1223,7 @@ export const probabilityUnit1Part1Lessons: CourseLesson[] = [
     summaryEn:
       "Independence as absence of information, testing it from a table, probability trees for stages, and Bayes' rule with a medical test example showing why the base rate changes everything, plus a spam filter application.",
     duration: "95 دقيقة",
-    source: "https://openstax.org/details/books/introductory-statistics-2e",
+    source: "https://www.khanacademy.org/math/statistics-probability",
     prerequisitesAr: [
       "الدرس السابق: قواعد الاحتمال والاحتمال الشرطي (Probability Rules and Conditional Probability): جمع وضرب ومتمم و«علما بأن».",
     ],

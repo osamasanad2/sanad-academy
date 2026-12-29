@@ -215,6 +215,31 @@ export const dockerUnit3Part1Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "وسم إصدار ثابت وبصمة وتراجع بصورة سابقة",
+          en: "Fixed version tag, digest, and rollback to a previous image",
+        },
+        paragraphs: {
+          ar: [
+            "مستودع صور Registry يخزن صورًا مبنية لتسحبها خوادم وفريق، بوسوم إصدار وبصمات محتوى. نشر بوسم دلالي أو رقم بناء أو بصمة Git يربط صورة بكودها، وlatest مؤشر متحرك لا مرجع إنتاج. في الكود وسم ودفع وسحب بإصدار؛ تراجع إعادة نشر وسم سابق معروف سلامته لا إعادة بناء تحت ضغط. ومستودع خاص بصلاحيات سحب إنتاج ودفع CI فقط.",
+            "وفحص ثغرات صورة قبل دفع أو عند بوابة نشر، وتوقيع صور ومصدر بناء لثقة سلسلة إمداد. وتنظيف وسوم قديمة بسياسة احتفاظ تبقي تراجعًا معقولًا. وسحب صورة ببصمة يضمن محتوى مطابقًا ولو أعيد وسم. إصدارات صور منضبطة تجعل نشرًا وتراجعًا وتدقيقًا عمليات دقائق موثقة لا مغامرات بناء على خادم إنتاج.",
+          ],
+          en: [
+            "An image registry stores built images for servers and team to pull, with version tags and content digests. Publishing with a semantic tag, build number, or Git hash links an image to its code, and latest is a moving pointer, not a production reference. In the code, tagging, pushing, and pulling by version; rollback is redeploying a previous tag known sound, not rebuilding under pressure. A private registry with pull permissions for production and push for CI only.",
+            "Scanning image vulnerabilities before push or at a deployment gate, and signing images and build provenance for supply-chain trust. Cleaning old tags with a retention policy keeping reasonable rollback. Pulling an image by digest guarantees identical content even if retagged. Disciplined image versions make deployment, rollback, and audit documented minutes-long operations, not build adventures on a production server.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet: "docker build -t registry.example.com/store:1.4.2 .\ndocker push registry.example.com/store:1.4.2\n# production pulls the exact version\ndocker pull registry.example.com/store:1.4.2\n# rollback: redeploy previous known-good tag\ndocker pull registry.example.com/store:1.4.1",
+          explanation: {
+            ar: "دفع وسحب بوسم إصدار ثابت يربط صورة بكودها، وتراجع بنشر وسم سابق سليم بلا إعادة بناء مضغوطة.",
+            en: "Pushing and pulling by a fixed version tag links an image to its code, and rollback deploys a previous sound tag without pressured rebuilding.",
+          },
+          expectedOutput: "pushed store:1.4.2; rollback target store:1.4.1",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -634,6 +659,31 @@ export const dockerUnit3Part1Lessons: CourseLesson[] = [
             ar: "ربط /var/run/docker.sock داخل تطبيق عادي يسلم المضيف لمخترقه؛ ارفضه في مراجعة أي إعداد.",
             en: "Mounting /var/run/docker.sock into ordinary app hands host to its intruder; reject it in any config review.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "مستخدم غير جذر وقاعدة صغيرة وفحص ثغرات دوري",
+          en: "Non-root user, small base, and periodic vulnerability scanning",
+        },
+        paragraphs: {
+          ar: [
+            "أمن حاوية طبقات: قاعدة رسمية صغيرة محدثة، ومستخدم غير جذر، ونظام ملفات للقراءة فقط مع مجلدات مؤقتة محددة، وقدرات لينكس دنيا، ولا امتياز واسع إلا ضرورة موثقة. في الكود تشغيل مقيد وفحص ثغرات؛ حاوية مخترقة بلا جذر وبلا كتابة واسعة ضررها محصور. وأسرار لا في صورة ولا متغيرات ظاهرة بفحص، بل أسرار مدارة وملفات صلاحيات ضيقة.",
+            "وفحص ثغرات صورة واعتماديات ببوابة نشر وتحديث قاعدة دوري يعيد بناء صور بلا تغيير كود. ومنافذ دنيا وشبكات معزولة وحدود موارد ضد إساءة. وسجل وتدقيق دفع صور ونشرها. حاوية ليست آلة افتراضية بعزل نواة كامل؛ أحمال غير موثوقة تحتاج عزلًا أقوى. أمن حاويات عادة بناء وتشغيل يومية لا فحص سنوي مفاجئ.",
+          ],
+          en: [
+            "Container security in layers: a small updated official base, a non-root user, a read-only filesystem with specific temporary folders, minimal Linux capabilities, and no broad privilege except documented necessity. In the code, restricted running and vulnerability scanning; a compromised container without root and without broad writing has contained damage. Secrets not in the image or visible variables by inspection, but managed secrets and narrow-permission files.",
+            "Scanning image and dependency vulnerabilities at a deployment gate and periodic base updates rebuilding images without code change. Minimal ports, isolated networks, and resource limits against abuse. Logging and auditing image pushes and deployments. A container is not a virtual machine with full kernel isolation; untrusted workloads need stronger isolation. Container security is a daily build-and-run habit, not a surprising annual scan.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet: "docker run -d --name app \\\n  --user nobody \\\n  --read-only --tmpfs /tmp \\\n  --cap-drop ALL \\\n  --security-opt no-new-privileges \\\n  -p 8000:8000 store:1.4.2\n# scan image vulnerabilities before production\ndocker scout cves store:1.4.2",
+          explanation: {
+            ar: "تشغيل بمستخدم غير جذر وقراءة فقط وإسقاط قدرات وفحص ثغرات يحصر ضرر اختراق حاوية.",
+            en: "Running as non-root, read-only, dropping capabilities, and scanning vulnerabilities contains container-compromise damage.",
+          },
+          expectedOutput: "app running restricted; vulnerability scan reported",
         },
       },
     ],
@@ -1062,6 +1112,31 @@ export const dockerUnit3Part1Lessons: CourseLesson[] = [
             ar: "CMD بصيغة قائمة يجعل تطبيقك عملية أولى تستلم SIGTERM مباشرة؛ صيغة صدفة تحجبها خلفها.",
             en: "List-form CMD makes app first process receiving SIGTERM directly; shell form hides it behind shell.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "فحص صحة وحدود موارد وسياسة إعادة تشغيل",
+          en: "Health check, resource limits, and restart policy",
+        },
+        paragraphs: {
+          ar: [
+            "حاوية عاملة لا تعني تطبيقًا سليمًا؛ فحص صحة يطلب نقطة صحة خفيفة تتحقق اعتماديات أساسية بمهلة وفاصل وعدد محاولات. حدود ذاكرة ومعالج تمنع خدمة هاربة من خنق مضيف وجيران، لكن حد ذاكرة ضيق يقتل تطبيقًا شرعي الذروة فيضبط بقياس. في الكود تشغيل بصحة وحدود وإعادة تشغيل؛ سياسة إعادة عند فشل تعيد خدمة انهارت، وبحذر حلقة انهيار تخفي عطلًا بسجلات وتنبيه.",
+            "وسجلات لتطبيق على مخرج قياسي تجمع وتدور بحد حجم حتى لا يملأ قرصًا، وبمستويات وسياق طلب. ومراقبة موارد حاوية باستهلاك فعلي مقابل حدود لضبط سعة. وإيقاف مهذب بمهلة إشارة إنهاء يكمل طلبات جارية. تشغيل حاويات ناضج صحة وحدود وسجلات وإعادة مدروسة، لا حاوية تطلق وتنسى حتى عطل صامت.",
+          ],
+          en: [
+            "A running container does not mean a healthy app; a health check requests a light health endpoint verifying essential dependencies with timeout, interval, and retry count. Memory and CPU limits prevent a runaway service from choking the host and neighbors, but a tight memory limit kills a legitimately peaking app, so it is tuned by measurement. In the code, running with health, limits, and restart; a restart-on-failure policy brings back a crashed service, with caution for a crash loop hiding a fault, with logs and alerting.",
+            "Application logs to standard output are collected and rotated with a size limit so they do not fill a disk, with levels and request context. Monitoring container resources by actual consumption against limits to tune capacity. A polite stop with a termination-signal grace completes ongoing requests. Mature container running is studied health, limits, logs, and restart, not a container launched and forgotten until silent failure.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet: "docker run -d --name app \\\n  --memory 512m --cpus 1.0 \\\n  --restart on-failure:5 \\\n  --health-cmd \"python -c \\\"import urllib.request; urllib.request.urlopen('http://localhost:8000/health')\\\"\" \\\n  --health-interval 30s --health-retries 3 \\\n  -p 8000:8000 store:1.4.2\ndocker ps --format '{{.Names}} {{.Status}}'\n# app Up 2 minutes (healthy)",
+          explanation: {
+            ar: "حدود موارد وفحص صحة وإعادة فشل محدودة تجعل خدمة تراقب نفسها ولا تخنق مضيفًا عند هروب.",
+            en: "Resource limits, health check, and limited failure restart make a service monitor itself and not choke the host when runaway.",
+          },
+          expectedOutput: "app Up 2 minutes (healthy)",
         },
       },
     ],
@@ -1494,6 +1569,31 @@ export const dockerUnit3Part1Lessons: CourseLesson[] = [
             ar: "رمز واسع وإجراء متحرك في خط نشر مفتاح سلسلة إمدادك؛ قيّد وثبّت وراجع تغييرات خط.",
             en: "Broad token and moving action in publish pipeline are supply-chain key; restrict, pin, review pipeline changes.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "بناء CI بذاكرة مشتركة ومعماريات متعددة",
+          en: "CI build with shared cache and multiple architectures",
+        },
+        paragraphs: {
+          ar: [
+            "Buildx بناء حديث بذاكرة متقدمة ومنصات متعددة: صورة واحدة لمعالج x86 وARM بوسم قائمة يختار جهاز مناسبًا. في CI ذاكرة بناء مشتركة بين تشغيلات تسرع طبقات اعتماديات، بلا تسريب أسرار بذاكرة عامة. في الكود بناء منصتين ودفع؛ اختبار صورة كل معمارية أو على الأقل تشغيلها محاكاة، فبناء ناجح لا يعني مكتبة أصلية تعمل. ووسم برقم بناء وبصمة Git لتتبع.",
+            "وخط CI يبني ويختبر ويفحص ثغرات ويدفع عند نجاح فقط، بصلاحيات مستودع دنيا وسر قصير عمر. وذاكرة طبقات بترتيب Dockerfile جيد أساس سرعة، وBuildx يضيف تصدير ذاكرة. وبناء متوازي مراحل مستقلة يختصر زمنًا. أتمتة بناء منضبطة تنتج صورة قابلة إعادة وتتبع، بدل بناء يدوي على جهاز مطور ببيئة فريدة.",
+          ],
+          en: [
+            "Buildx is modern building with advanced cache and multiple platforms: one image for x86 and ARM processors with a manifest tag choosing the suitable device. In CI, shared build cache between runs speeds dependency layers, without leaking secrets in a public cache. In the code, building two platforms and pushing; test each architecture's image or at least run it emulated, because a successful build does not mean a native library works. Tagging with build number and Git hash for tracing.",
+            "A CI pipeline builds, tests, scans vulnerabilities, and pushes only on success, with minimal repository permissions and a short-lived secret. Layer cache with good Dockerfile order is the speed foundation, and Buildx adds cache export. Parallel independent stages shorten time. Disciplined build automation produces a reproducible traceable image, instead of manual building on a developer machine with a unique environment.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet: "docker buildx build \\\n  --platform linux/amd64,linux/arm64 \\\n  --cache-from type=gha \\\n  --cache-to type=gha,mode=max \\\n  -t registry.example.com/store:1.4.2 \\\n  --push .",
+          explanation: {
+            ar: "بناء معماريتين بذاكرة CI مشتركة ودفع وسم إصدار واحد يخدم خوادم وأجهزة ARM بصورة مناسبة آليًا.",
+            en: "Building two architectures with shared CI cache and pushing one version tag serves servers and ARM devices with a suitable image automatically.",
+          },
+          expectedOutput: "multi-arch image pushed: store:1.4.2",
         },
       },
     ],

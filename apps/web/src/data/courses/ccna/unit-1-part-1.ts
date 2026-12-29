@@ -515,7 +515,7 @@ export const ccnaUnit1Part1Lessons: CourseLesson[] = [
       "We build the mental model network engineers solve everything with: seven OSI layers and four TCP/IP layers, encapsulation and decapsulation, PDUs, reliable TCP versus lightweight UDP, well-known ports, and the TCP three-way handshake and teardown, tracing a packet from browser to server across the company topology.",
     duration: "85 دقيقة",
     source:
-      "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
+      "https://www.rfc-editor.org/rfc/rfc1122",
     prerequisitesAr: [
       "درس مكونات الشبكة والطوبولوجيا السابق.",
       "معرفة أساسية بعناوين IP وMAC من أساسيات الشبكات.",
