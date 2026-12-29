@@ -55,6 +55,12 @@
 
 ## تطوير الويب — Web development (12/16)
 
+## تدقيق Full Stack — Next.js (2026-12-28)
+
+دُقّق كورس Next.js الحي (21 درسًا) مقابل برومبت Full Stack المعتمد موضوعًا موضوعًا (30 موضوعًا: App Router والتوجيه الديناميكي وloading/error/not-found، مكوّنات الخادم/العميل وحدودهما، SSR/SSG/ISR وإعادة التحقق الزمني وعند الطلب وبالوسوم، طبقات التخزين المؤقت، Server Actions والنماذج والتعديلات، Route Handlers، الطبقة الوسيطة، Metadata/SEO/sitemap، الصور والخطوط والتحسين، المصادقة والجلسات وأمن الإنتاج، قاعدة البيانات وORM، i18n، النشر والبيئات والمراقبة والأداء). وُجدت الغالبية بعمق إنتاجي، والفجوات الحقيقية ثلاث: غياب تسمية طبقتَي Router Cache وFull Route Cache وضبط `staleTimes`، وغياب نموذج مكوّنات التخزين المؤقت في Next.js 16 (`cacheComponents` و`'use cache'` و`cacheLife`/`cacheTag` و`updateTag` وصيغة `revalidateTag(tag, profile)`)، وسطحية الواجهة المتفائلة وغياب تحديد المعدل وعدم التكرار و`after()`. سُدّت بوحدة رابعة متقدمة في النهاية دون كسر ترتيب الدروس أو روابطها أو فيديوهاتها: 3 دروس جديدة (`nextjs-caching-layers-router-full-route`، `nextjs-cache-components-use-cache`، `nextjs-optimistic-mutations-rate-limiting`) بمعايير المنصة (5 أهداف مطابقة، مثال سهل أولًا سطرًا سطرًا ثم الداخل، جدول قرار، 3 أخطاء، تمرينان بحلول، مصطلحات، 4 أسئلة متوازنة لكل درس بتوزيع 3 لكل موضع إجابة عبر الوحدة، عربي+إنجليزي)، فأصبح الكورس 24 درسًا في 4 وحدات ببوابة 60% لكل وحدة، وحُدّث الكتالوج والوحدات وREADME. فجوات متبقية موثقة لا تُبنى الآن: `manifest.ts`/أيقونات PWA وJSON-LD وReact Compiler وDraft Mode بعمق (مدخل فقط داخل درس Cache Components) — تُعالج في موجة أداء/SEO لاحقة إن اعتُمدت.
+
+## تطوير الويب — Web development (12/16)
+
 | الحالة | الكورس | Slug |
 | --- | --- | --- |
 | ✅ متاح (available) | HTML | `html` |
