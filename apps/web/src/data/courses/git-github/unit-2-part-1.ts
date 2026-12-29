@@ -818,6 +818,58 @@ gh pr review 128 --approve --body "Verified locally; rate limit and tests look c
           },
         },
       },
+      {
+        title: {
+          ar: "قائمة الدمج (`Merge Queue`): اختبار نتيجة الدمج نفسها لا الفرع وحده",
+          en: "The merge queue: testing the merge result itself, not the branch alone",
+        },
+        paragraphs: {
+          ar: [
+            "مشكلة لا تحلها المراجعة وحدها: طلبا سحب كلٌّ منهما أخضر وحده، لكن دمجهما معًا يكسر الرئيسي، لأن أحدهما غيّر واجهة والآخر بنى على صورتها القديمة. اشتراط حداثة الفرع قبل الدمج يحلها لكنه يسرّع الفريق تسلسليًا: كل دمج يجعل بقية الطلبات قديمة فتحتاج تحديثًا وإعادة فحص، وفي فريق نشط يتحول الرئيسي إلى طابور انتظار محبط. قائمة الدمج (`Merge Queue`) هي الحل المؤسسي: حين يوافق المراجعون وتضغط «دمج» يدخل طلبك قائمة، فيبني `GitHub` التزام دمج مؤقتًا يجمع طلبك مع الرئيسي الحالي ومع الطلبات التي قبلك في القائمة، ويشغّل الفحوص المطلوبة على هذه النتيجة المجمعة نفسها. إن نجحت دُمجت فعليًا، وإن فشلت خرج طلبك من القائمة برسالة واضحة وبقي الرئيسي سليمًا لم يُكسر لحظة واحدة.",
+            "تفصيلان يقرران نجاحها أو فشلها الصامت. الأول: سير عمل الفحوص يجب أن يعمل عند حدث القائمة (`merge_group`) إضافة إلى طلب السحب، وإلا انتظرت القائمة فحوصًا لن تأتي أبدًا وعلقت الطلبات؛ هذا أكثر أسباب تعليق القوائم شيوعًا. الثاني: القائمة قد تجمّع طلبات عدة في مجموعة واحدة لتوفير دقائق الفحص، فإن فشلت المجموعة فصَلها النظام واختبر أجزاءها لعزل الطلب الكاسر بدل معاقبة الجميع. فعّلها من قواعد حماية الفرع أو قواعد المستودع (`Rulesets`) على الرئيسي حين يكبر الفريق وتتكرر كسور التكامل، وابدأ بفحوص سريعة حاسمة في القائمة حتى لا تصبح القائمة نفسها عنق الزجاجة الذي جاءت تحله.",
+          ],
+          en: [
+            "A problem review alone cannot solve: two pull requests each green alone, but merging both breaks main, because one changed an interface and the other built on its old shape. Requiring branch freshness before merging solves it but serializes the team: every merge makes the remaining requests stale, needing updates and rechecks, and in an active team main becomes a frustrating waiting line. The merge queue is the institutional answer: when reviewers approve and you press merge, your request enters a queue, GitHub builds a temporary merge commit combining your request with current main and the requests ahead of you, and runs the required checks on that combined result itself. If it passes, it truly merges; if it fails, your request leaves the queue with a clear message and main stays intact, never broken for a moment.",
+            "Two details decide its success or silent failure. First, the checks workflow must also run on the queue event (merge_group) in addition to pull requests, otherwise the queue waits for checks that never come and requests hang; this is the commonest cause of stuck queues. Second, the queue may batch several requests into one group to save check minutes; if the group fails, the system splits it and tests the parts to isolate the breaking request instead of punishing everyone. Enable it from branch protection or rulesets on main when the team grows and integration breakages repeat, and start with fast decisive checks in the queue so the queue itself does not become the bottleneck it came to solve.",
+          ],
+        },
+        code: {
+          language: "yaml",
+          snippet: `name: CI
+on:
+  pull_request:
+  merge_group:
+permissions:
+  contents: read
+jobs:
+  build-test:
+    name: build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - run: npm run build
+      - run: npm test`,
+          explanation: {
+            ar: "(1) `name: CI` اسم سير العمل الظاهر في الفحوص. (2) `on:` يعرّف المشغلات التي تشغّله. (3) `pull_request:` يشغّل الفحوص على فرع الطلب وحده قبل المراجعة والدمج. (4) `merge_group:` هو السطر الحاسم: يشغّل الفحوص نفسها على التزام الدمج المؤقت الذي تبنيه القائمة، وبدونه تعلق القائمة منتظرة فحصًا لن يأتي. (5) `permissions: contents: read` يضيّق صلاحية الرمز للقراءة فقط. (6) اسم المهمة `build and test` ثابت لأنه الفحص المطلوب المرتبط بحماية الفرع والقائمة معًا، وتغييره يكسر الربطين. (7) `timeout-minutes: 15` يقتل مهمة معلقة بدل حرق دقائق بلا نهاية. (8) الخطوات تثبّت من ملف القفل وتبني وتختبر بأوامر المشروع نفسها في الحالتين، فما يفحص الطلب هو ما يفحص نتيجة دمجه.",
+            en: "(1) name: CI is the workflow name shown in checks. (2) on: defines the triggers that run it. (3) pull_request: runs checks on the request branch alone before review and merging. (4) merge_group: is the decisive line: it runs the same checks on the temporary merge commit the queue builds, and without it the queue hangs waiting for a check that never comes. (5) permissions: contents: read narrows the token to read-only. (6) The job name build and test is stable because it is the required check bound to both branch protection and the queue; renaming breaks both bindings. (7) timeout-minutes: 15 kills a hung job instead of burning minutes forever. (8) The steps install from the lockfile, build and test with the project's own commands in both cases, so what checks the request is what checks its merge result.",
+          },
+          expectedOutput:
+            "The approved pull request shows 'Queued to merge', the 'build and test' check runs on the temporary merge commit, and on green the request merges into main automatically.",
+        },
+        callout: {
+          kind: "warning",
+          title: {
+            ar: "تحذير: قائمة بلا مشغل `merge_group` طابور معلق لا حماية",
+            en: "Warning: a queue without the merge_group trigger is a hung line, not protection",
+          },
+          body: {
+            ar: "قبل تفعيل القائمة على الرئيسي، تأكد أن كل فحص مطلوب يعمل عند `merge_group` وجرّب بطلب صغير أولًا. وإن علق طلب، اقرأ سبب خروجه من القائمة في صفحة الطلب قبل إعادة إدخاله، فإعادة الإدخال الأعمى تعيد كسر المجموعة كلها.",
+            en: "Before enabling the queue on main, confirm every required check runs on merge_group and trial it with a small request first. If a request is ejected, read the ejection reason on its page before re-queueing; blind re-queueing breaks the whole group again.",
+          },
+        },
+      },
     ],
     pitfalls: [
       {
