@@ -229,6 +229,8 @@
 | ✅ متاح (available)   | Agile وScrum لفرق البرمجيات (Agile and Scrum for software teams) | `agile`                       |
 | ✅ متاح (available) | Git وGitHub (Git and GitHub)                                     | `git-github`                  |
 
+> مراجعة DevOps (2026-12-28) لـ`git-github` (21 درسًا): التغطية قائمة بدليل للفروع والدمج و`rebase` و`cherry-pick` و`stash` والوسوم والترقيم الدلالي واستراتيجيات الفروع ومراجعة الطلبات وحماية الفروع و`Actions` والأسرار والمستودع الأحادي والخطافات و`reflog`؛ وسُدّت فجوات صغيرة بأقسام ثنائية اللغة شرحًا سطرًا سطرًا: `git worktree`، قائمة الدمج (`Merge Queue` + مشغل `merge_group`)، `OIDC` والمخرجات (`Artifacts`) و`timeout-minutes`، و`Dependabot` وفحص الشيفرة (`CodeQL`) والمصادقة الثنائية. دون كسر ترتيب الدروس أو روابطها.
+
 ## اختبار البرمجيات وضمان الجودة — Software testing and quality assurance (0/2)
 
 | الحالة            | الكورس                                                                 | Slug               |

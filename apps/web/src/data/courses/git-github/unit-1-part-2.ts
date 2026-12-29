@@ -273,6 +273,50 @@ git switch -c feature/482-token-refresh main`,
           },
         },
       },
+      {
+        title: {
+          ar: "شجرة عمل ثانية (`git worktree`): إصلاح عاجل دون لمس عملك الجاري",
+          en: "A second working tree (git worktree): an urgent fix without touching your work in progress",
+        },
+        paragraphs: {
+          ar: [
+            "الموقف اليومي: أنت في منتصف ميزة لم تنتهِ، وملفاتك معدّلة ولم تُلتزم بعد، ثم يصلك خلل إنتاجي عاجل يجب إصلاحه من أحدث `main` الآن. الخيارات القديمة مؤلمة: التخزين المؤقت (`stash`) يخفي عملك ثم يعيده بمخاطرة تعارض، أو الالتزام المتعجل يلوث تاريخ الميزة، أو نسخ المستودع كاملًا يهدر مساحة ويشتت الفروع. الحل المهني هو شجرة عمل إضافية (`Worktree`): مجلد ثانٍ على القرص يشارك قاعدة `.git` نفسها والتاريخ والفروع كلها، لكن له ملفاته وفرعه الحالي المستقلان. تعمل في المجلدين معًا كأنهما نافذتان على مستودع واحد، دون أن يلمس أحدهما ملفات الآخر أو منطقة تجهيزه.",
+            "قاعدتان تحكمان الأداة. الأولى: الفرع الواحد لا يُستخرج في شجرتين معًا، لأن التزامًا في إحداهما سيحرّك الفرع تحت أقدام الأخرى؛ إن احتجت الفرع نفسه في مكانين فاصنع فرعًا مؤقتًا. الثانية: الإزالة بأمرها لا بحذف المجلد يدويًا، حتى ينظّف `Git` تسجيله الداخلي، وإن حذفت يدويًا فأمر التنظيف (`git worktree prune`) يزيل التسجيلات اليتيمة. استعمالات تتجاوز الطوارئ: مراجعة طلب سحب في مجلد بينما تبني في آخر، وتشغيل اختبارات فرعين متوازيًا لمقارنة أداء، وتجربة إعادة كتابة تاريخ دون مخاطرة بنسختك العاملة. الأثر الجوهري: تبديل السياق يصبح تبديل مجلد لا تبديل حالة، فلا عمل يُخفى ولا يُنسى.",
+          ],
+          en: [
+            "The daily situation: you are mid-feature, files modified and not yet committed, then an urgent production bug arrives that must be fixed from the latest main now. The old options hurt: stash hides your work and restores it with conflict risk, a hasty commit pollutes the feature history, and cloning the whole repository wastes space and scatters branches. The professional answer is an additional working tree (worktree): a second folder on disk sharing the same .git database, history and branches, but with its own files and current branch. You work in both folders at once like two windows on one repository, neither touching the other's files or staging area.",
+            "Two rules govern the tool. First, one branch cannot be checked out in two trees at once, because a commit in one would move the branch under the other's feet; if you need the same branch in two places, make a temporary branch. Second, remove with its command, not by deleting the folder manually, so Git cleans its internal registration; if you did delete manually, git worktree prune removes orphaned registrations. Uses beyond emergencies: reviewing a pull request in one folder while building in another, running two branches' tests in parallel to compare performance, and trying a history rewrite without risking your working copy. The core effect: switching context becomes switching folder, not switching state, so no work is hidden or forgotten.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet: `git fetch origin
+git worktree add ../hotfix -b fix/login-timeout origin/main
+cd ../hotfix
+git status --short --branch
+# fix the bug, run tests, commit, push, open the pull request
+cd ../my-repo
+git worktree list
+git worktree remove ../hotfix`,
+          explanation: {
+            ar: "(1) `git fetch origin` يحدّث خريطة الفروع البعيدة فقط دون لمس ملفاتك، فتبدأ الإصلاح من أحدث `main` معروف. (2) `git worktree add ../hotfix -b fix/login-timeout origin/main` ينشئ مجلدًا مجاورًا وفرع إصلاح جديدًا يبدأ من `origin/main` ويستخرجه فيه؛ أثره أن مجلدك الأصلي وملفاته المعدّلة لا يتغيران إطلاقًا. (3) `cd ../hotfix` ينقلك لسياق الإصلاح وحده. (4) `git status --short --branch` يتحقق أنك على فرع الإصلاح وأن المجلد نظيف قبل لمس أي ملف. (5) تصلح وتختبر وتلتزم وتدفع وتفتح طلب سحب من هنا كالمعتاد. (6) تعود لمجلدك الأصلي فتجد عملك كما تركته حرفيًا. (7) `git worktree list` يعرض كل الأشجار وفروعها حتى لا تنسى مجلدًا. (8) بعد دمج الإصلاح، `git worktree remove ../hotfix` يحذف المجلد وتسجيله معًا، ويرفض إن بقيت فيه تغييرات غير ملتزمة حمايةً لعملك.",
+            en: "(1) git fetch origin updates only the remote-branch map without touching your files, so the fix starts from the latest known main. (2) git worktree add ../hotfix -b fix/login-timeout origin/main creates a sibling folder and a new fix branch starting at origin/main and checks it out there; its effect is that your original folder and modified files do not change at all. (3) cd ../hotfix moves you into the fix context alone. (4) git status --short --branch verifies you are on the fix branch and the folder is clean before touching any file. (5) You fix, test, commit, push and open a pull request from here as usual. (6) You return to your original folder and find your work exactly as you left it. (7) git worktree list shows every tree and its branch so none is forgotten. (8) After the fix merges, git worktree remove ../hotfix deletes folder and registration together, and refuses if uncommitted changes remain, protecting your work.",
+          },
+          expectedOutput:
+            "Preparing worktree (new branch 'fix/login-timeout')\nbranch 'fix/login-timeout' set up to track 'origin/main'.\nHEAD is now at a1b2c3d Merge pull request #42\n## fix/login-timeout...origin/main",
+        },
+        callout: {
+          kind: "warning",
+          title: {
+            ar: "تحذير: لا تحذف مجلد الشجرة يدويًا ولا تستخرج الفرع نفسه مرتين",
+            en: "Warning: do not delete a worktree folder manually or check out one branch twice",
+          },
+          body: {
+            ar: "الحذف اليدوي يترك تسجيلًا يتيمًا يمنع استخراج الفرع في مكان آخر حتى تشغّل `git worktree prune`. واستخراج الفرع نفسه في شجرتين مرفوض أصلًا من `Git`؛ اصنع فرعًا مؤقتًا بدل محاولة الالتفاف بـ`--force` دون فهم أثره.",
+            en: "Manual deletion leaves an orphaned registration blocking checkout of that branch elsewhere until you run git worktree prune. Checking out the same branch in two trees is refused by Git itself; make a temporary branch instead of forcing it without understanding the effect.",
+          },
+        },
+      },
     ],
     pitfalls: [
       {

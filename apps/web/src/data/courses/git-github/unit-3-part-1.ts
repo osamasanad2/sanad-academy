@@ -1512,6 +1512,53 @@ git tag -v v1.4.0`,
           },
         },
       },
+      {
+        title: {
+          ar: "أمن مستمر للحساب والمستودع: `Dependabot` وفحص الشيفرة والمصادقة الثنائية",
+          en: "Continuous account and repository security: Dependabot, code scanning and two-factor authentication",
+        },
+        paragraphs: {
+          ar: [
+            "حماية الأسرار تمنع تسرّب مفاتيحك، لكن ثغرات تبعياتك تدخل من باب آخر: مكتبة تعتمدها تُكتشف فيها ثغرة بعد أن ثبتّها، فتصبح نسختك المثبتة هي الخطر. أداة `GitHub` لهذا هي `Dependabot` بثلاث طبقات متميزة: تنبيهات (`Alerts`) تخبرك أن تبعية مثبتة عندك صارت معروفة الثغرة، وتحديثات أمنية (`Security Updates`) تفتح طلب سحب يرفع التبعية لإصدار مصلّح، وتحديثات إصدارات (`Version Updates`) مجدولة تبقي تبعياتك حديثة قبل أن تتراكم قفزات كبيرة مخيفة. اضبط الأخيرة بملف `.github/dependabot.yml` أسبوعيًا مع تجميع التحديثات الصغيرة في طلب واحد، ومرّر طلباتها عبر فحوصك ومراجعتك كأي طلب — الدمج الآلي الأعمى لتحديث تبعية قد يكسر سلوكًا أو يدخل نسخة مخترقة، فالأتمتة تقترح والفحص والإنسان يقرران. وفرز التنبيهات بشدة الثغرة وقابلية استغلالها في سياقك، لا بعددها الخام.",
+            "وطبقتان تكملان الدفاع. فحص الشيفرة (`Code Scanning`) بأداة `CodeQL` يحلل شيفرتك نفسها بحثًا عن أنماط ثغرات معروفة كحقن الاستعلامات وتسريب البيانات، ويعرض النتائج تنبيهات في تبويب الأمان تفرزها وتصلّحها أو ترفضها بتعليل موثق؛ فعّل الإعداد الافتراضي أولًا إن دعمته لغتك. ثم أمن الحساب نفسه، وهو الحلقة التي إن سقطت سقطت كل الحمايات لأن المهاجم يصبح أنت: مصادقة ثنائية (`Two-Factor Authentication`) بتطبيق مصادقة أو مفتاح مرور (`Passkey`) على كل حساب، ورموز استرداد محفوظة خارج الجهاز، واشتراطها على مستوى المنظمة كلها لا تركها لذوق كل عضو. راجع دوريًا الجلسات والمفاتيح والرموز الممنوحة لتطبيقات خارجية، واحذف ما لا تعرفه؛ فحماية فرع لا تنفع إن كان مفتاح الدخول نفسه مسروقًا.",
+          ],
+          en: [
+            "Secret protection stops your keys leaking, but dependency vulnerabilities enter through another door: a library you depend on is found vulnerable after you pinned it, so your pinned version becomes the risk. GitHub's tool for this is Dependabot in three distinct layers: alerts telling you a pinned dependency is now known-vulnerable, security updates opening a pull request raising it to a patched release, and scheduled version updates keeping dependencies current before frightening large jumps accumulate. Configure the last with a .github/dependabot.yml file weekly, grouping small updates into one request, and pass its requests through your checks and review like any request—blind auto-merging a dependency update can break behavior or admit a compromised version, so automation proposes and checks plus humans decide. Triage alerts by vulnerability severity and exploitability in your context, not by raw count.",
+            "Two layers complete the defense. Code scanning with CodeQL analyzes your own code for known vulnerability patterns such as query injection and data leakage, presenting results as alerts in the security tab that you triage and fix or dismiss with documented reasoning; enable the default setup first if your language is supported. Then account security itself, the link whose fall drops every protection because the attacker becomes you: two-factor authentication with an authenticator app or passkey on every account, recovery codes stored off-device, and requiring it organization-wide rather than leaving it to each member's taste. Periodically review sessions, keys and tokens granted to external apps and delete what you do not recognize; branch protection is useless if the entry key itself is stolen.",
+          ],
+        },
+        code: {
+          language: "yaml",
+          snippet: `# .github/dependabot.yml
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]`,
+          explanation: {
+            ar: "(1) التعليق يوضح مكان الملف: مجلد `.github` في جذر المستودع، وبدون هذا المكان لا تقرأه الأداة. (2) `version: 2` صيغة إعدادات `Dependabot` الحالية. (3) `updates:` قائمة أنظمة الحزم المراقبة، ولكل نظام مدخل. (4) `package-ecosystem: npm` يراقب تبعيات `npm`؛ أضف مدخلًا لكل نظام آخر في مستودعك كإجراءات `GitHub` نفسها. (5) `directory: /` مكان ملف التبعيات في الجذر، وفي مستودع أحادي كبير تشير لكل مجلد حزمة. (6) `schedule: weekly` يفحص أسبوعيًا، إيقاع يوازن الحداثة وضجيج الطلبات. (7) `open-pull-requests-limit: 5` سقف طلبات مفتوحة معًا حتى لا تغرق المراجعة. (8) `groups` يجمع التحديثات الصغيرة والتصحيحية في طلب واحد يفحص ويراجع مرة، وتبقى القفزات الكبيرة طلبات منفصلة لأنها قد تكسر واجهات.",
+            en: "(1) The comment shows the file location: the .github folder at the repository root; anywhere else the tool does not read it. (2) version: 2 is the current Dependabot configuration format. (3) updates: lists the watched package ecosystems, one entry each. (4) package-ecosystem: npm watches npm dependencies; add an entry for every other ecosystem in your repository, including GitHub Actions themselves. (5) directory: / is where the dependency file lives at the root; in a large monorepo you point at each package folder. (6) schedule: weekly checks weekly, a rhythm balancing freshness against request noise. (7) open-pull-requests-limit: 5 caps simultaneously open requests so review is not flooded. (8) groups bundles minor and patch updates into one request checked and reviewed once, while major jumps stay separate requests because they may break interfaces.",
+          },
+          expectedOutput:
+            "Dependabot opens a grouped pull request titled 'Bump the minor-and-patch group' with your CI checks running on it, ready for review like any other request.",
+        },
+        callout: {
+          kind: "security",
+          title: {
+            ar: "أمن: فعّل التنبيهات أولًا ثم حدّث، ولا تدمج تحديثًا أعمى",
+            en: "Security: enable alerts first, then update, and never merge an update blind",
+          },
+          body: {
+            ar: "ابدأ بتنبيهات الثغرات وفرزها، ثم التحديثات الأمنية، ثم المجدولة. وكل طلب تحديث يمر بفحوصك وقراءة سجل تغييرات الإصدار، خاصة القفزات الكبيرة؛ فالتبعية المحدثة بسرعة بلا فحص قد تكون الخطر الجديد نفسه.",
+            en: "Start with vulnerability alerts and triage, then security updates, then scheduled ones. Every update request passes your checks and a reading of the release changelog, especially major jumps; a dependency updated fast without checking may itself be the new risk.",
+          },
+        },
+      },
     ],
     pitfalls: [
       {
