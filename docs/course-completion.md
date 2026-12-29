@@ -309,3 +309,7 @@
 ## مراجعة هندسة البرمجيات 2026-12-28 — PHP
 
 دُقّق كورس `php` الحي (21 درسًا) مقابل خطة هندسة البرمجيات المعتمدة؛ التغطية قوية في Composer/PSR وPDO ودورة HTTP والأمان وOOP والاختبار والنشر والأداء. سُدّت فجوات PSR-12 والسمات `#[...]` و`readonly class` واستدعاء الدرجة الأولى وخطافات PHP 8.4 وخصوصيات PDO/MySQL وصفحة قرار لماذا/متى وعلاقة Laravel بدرس جديد `php-ecosystem-why-when-modern-features` قبل المشروع الختامي (22 درسًا) على فرع `feat/php-review` بانتظار موافقة الدمج. التفاصيل والدليل: `docs/reviews/php-review-2026-12-28.md`.
+
+## مراجعة هندسة البرمجيات 2026-12-28 — TypeScript
+
+دُقّق كورس `typescript` الحي (25 درسًا) مقابل خطة هندسة البرمجيات المعتمدة؛ التغطية قوية في الأنواع المتقدمة وstrict/tsconfig وnarrowing وتكامل React/Node. سُدّت فجوة المزخرفات Decorators الغائبة تمامًا (قياسية TC39 مقابل experimentalDecorators) ودوال التأكيد asserts وصفحة قرار لماذا/متى بدرس جديد `typescript-decorators-why-when` قبل المشروع الختامي (26 درسًا) على فرع `feat/typescript-review` بانتظار موافقة الدمج. التفاصيل والدليل: `docs/reviews/typescript-review-2026-12-28.md`. ملاحظة قائمة قبل المراجعة: slug مكرر `typescript-openapi-type-generation` مرتين في unit-3-part-1 يحتاج قرار Dam قبل أي إعادة تسمية حتى لا تنكسر الروابط.
