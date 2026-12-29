@@ -13,6 +13,7 @@
     "htmlCourseDescription": "Web page structure and semantic elements.",
     "aiCourse": "Artificial Intelligence",
     "aiCourseDescription": "Python, machine learning, and neural networks.",
+    "aiFundamentalsCourseDescription": "Agents, search, logic, knowledge and planning before machine learning.",
     "cyberCourse": "Cybersecurity",
     "cyberCourseDescription": "System protection and ethical security testing.",
     "fullStackCourse": "Full Stack",

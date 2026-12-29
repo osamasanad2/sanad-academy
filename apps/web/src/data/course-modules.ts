@@ -151,6 +151,9 @@ import { dataAnalysisUnit3Lessons } from "@/data/courses/data-analysis/unit-3-ad
 import { dataVisualizationUnit1Lessons } from "@/data/courses/data-visualization/unit-1-foundations-first-chart";
 import { dataVisualizationUnit2Lessons } from "@/data/courses/data-visualization/unit-2-chart-types";
 import { dataVisualizationUnit3Lessons } from "@/data/courses/data-visualization/unit-3-storytelling-dashboards-capstone";
+import { aiUnit1Lessons } from "@/data/courses/ai-fundamentals/unit-1-agents-search";
+import { aiUnit2Lessons } from "@/data/courses/ai-fundamentals/unit-2-adversarial-logic";
+import { aiUnit3Lessons } from "@/data/courses/ai-fundamentals/unit-3-knowledge-planning-capstone";
 import { powerBiUnit1Lessons } from "@/data/courses/power-bi/unit-1-foundations-power-query-modeling";
 import { powerBiUnit2Lessons } from "@/data/courses/power-bi/unit-2-modeling-dax-core";
 import { powerBiUnit3Lessons } from "@/data/courses/power-bi/unit-3-advanced-dax-visuals-dashboards";
@@ -2132,6 +2135,41 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Storytelling with one message, result titles, highlighting, decluttering, and context-tension-decision structure; interactive Plotly charts with hover, filtering, zoom, and HTML saving; Streamlit dashboards with KPIs, sidebar filters, and reading layout; design, performance, caching, Arabic RTL, accessibility, and safe publishing without secrets; ethics of truncated axes, cherry-picking, dual axes, privacy, and aggregation; reproducible professional workflow with data dictionary, quality checks, code vs BI, and portfolio; and a capstone data story and decision dashboard with a 100-point rubric and certificate.",
       lessonSlugs: dataVisualizationUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  "ai-fundamentals": [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr: "الوكلاء والبحث (Agents & Search): تعريف وPEAS وصياغة وBFS وDFS وUCS وA*",
+      titleEn: "Agents & Search: Definition, PEAS, Formulation, BFS, DFS, UCS & A*",
+      descriptionAr:
+        "ما الذكاء الاصطناعي وتاريخه وأنواعه ضيق/عام من الصفر، وكلاء عقلانيون وبيئات وPEAS، صياغة مسائل بحث حالة/أفعال/هدف/تكلفة، بحث عرض أول وعمق أول ومتغيراته وتكلفة موحدة، وبحث جشع وA* على خرائط وشبكات بأمثلة Python قابلة تشغيل ومخرجات حرفية.",
+      descriptionEn:
+        "What AI is, its history and narrow/general types from zero; rational agents, environments and PEAS; search formulation with state, actions, goal and cost; breadth-first, depth-first and uniform-cost search; and greedy search and A* on maps and grids with runnable Python examples and literal outputs.",
+      lessonSlugs: aiUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr: "هيورستك وخصومية ومنطق (Heuristics, Adversarial & Logic): قبول وتسلق وMinimax وألفا-بيتا وقضايا وأول",
+      titleEn: "Heuristics, Adversarial & Logic: Admissibility, Hill Climbing, Minimax, Alpha-Beta, Propositional & First-Order",
+      descriptionAr:
+        "هيورستك مقبول ومتسق وموزون وثنائي الاتجاه، بحث محلي وتسلق تلال وتلدين محاكى، Minimax وألفا-بيتا ودوال تقييم وقطع، منطق قضايا وجداول صدق، استدلال وحلّ وسلاسل أمامية/خلفية، ومنطق أول بمكممات وتفسير.",
+      descriptionEn:
+        "Admissible, consistent, weighted and bidirectional heuristics; local search, hill climbing and simulated annealing; minimax, alpha-beta, evaluation functions and cutoffs; propositional logic and truth tables; inference, resolution and forward/backward chaining; and first-order logic with quantifiers and interpretation.",
+      lessonSlugs: aiUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr: "معرفة وتخطيط وختامي (Knowledge, Planning & Capstone): توحيد وأنطولوجيات وخبراء وSTRIPS وSAT",
+      titleEn: "Knowledge, Planning & Capstone: Unification, Ontologies, Expert Systems, STRIPS & SAT",
+      descriptionAr:
+        "قواعد معرفة وتوحيد واستدلال أول، شبكات دلالية وأنطولوجيات ووراثة، قواعد وأنظمة خبيرة وتفسير، تخطيط STRIPS وشروط مسبقة وآثار، استدلال آلي SAT وSMT، جسر من الذكاء الكلاسيكي إلى تعلم الآلة، ومشروع ختامي وكيل توصيل متكامل بسلّم تقييم 100 نقطة.",
+      descriptionEn:
+        "Knowledge bases, unification and first-order inference; semantic networks, ontologies and inheritance; rules, expert systems and explanation; STRIPS planning with preconditions and effects; SAT and SMT automated reasoning; the bridge from classical AI to machine learning; and an integrated delivery-agent capstone with a 100-point rubric.",
+      lessonSlugs: aiUnit3Lessons.map((l) => l.slug),
     },
   ],
   "power-bi": [

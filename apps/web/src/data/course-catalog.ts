@@ -112,6 +112,9 @@ import { databaseUnit3Lessons } from "@/data/courses/database-fundamentals/unit-
 import { postgresqlUnit1Lessons } from "@/data/courses/postgresql/unit-1-foundations-modeling";
 import { postgresqlUnit2Lessons } from "@/data/courses/postgresql/unit-2-performance-concurrency";
 import { postgresqlUnit3Lessons } from "@/data/courses/postgresql/unit-3-operations-production";
+import { aiUnit1Lessons } from "@/data/courses/ai-fundamentals/unit-1-agents-search";
+import { aiUnit2Lessons } from "@/data/courses/ai-fundamentals/unit-2-adversarial-logic";
+import { aiUnit3Lessons } from "@/data/courses/ai-fundamentals/unit-3-knowledge-planning-capstone";
 import { androidKotlinUnit1Lessons } from "@/data/courses/android-kotlin/unit-1-foundations-compose";
 import { androidKotlinUnit2Lessons } from "@/data/courses/android-kotlin/unit-2-architecture-data";
 import { androidKotlinUnit3Lessons } from "@/data/courses/android-kotlin/unit-3-production-capstone";
@@ -3359,5 +3362,36 @@ export const courseCatalog: Course[] = [
       ...systemDesignUnit2Lessons,
       ...systemDesignUnit3Lessons,
     ],
+  },
+  {
+    slug: "ai-fundamentals",
+    code: "AI",
+    playgroundMode: "readonly",
+    languageLabel: "Python / AI",
+    titleAr: "أساسيات الذكاء الاصطناعي (Artificial Intelligence Fundamentals)",
+    titleEn: "Artificial Intelligence Fundamentals (أساسيات الذكاء الاصطناعي)",
+    descriptionAr:
+      "الذكاء الكلاسيكي من الصفر قبل تعلم الآلة: وكلاء عقلانيون وبيئات وPEAS، صياغة مسائل بحث، BFS وDFS وUCS وبحث جشع وA* بهيورستك مقبول ومتسق، بحث محلي وتسلق تلال، Minimax وألفا-بيتا، منطق قضايا ومنطق أول واستدلال وحلّ وتوحيد، قواعد معرفة وشبكات دلالية وأنطولوجيات، قواعد وأنظمة خبيرة، تخطيط STRIPS، استدلال آلي SAT وSMT، وجسر إلى تعلم الآلة، بأمثلة Python قابلة تشغيل ومحاكاة تفاعلية لكل درس ومشروع ختامي وكيل توصيل متكامل بسلّم تقييم 100 نقطة وبوابات وحدات 60%.",
+    descriptionEn:
+      "Classical AI from zero before machine learning: rational agents, environments and PEAS; search problem formulation; BFS, DFS, UCS, greedy search and A* with admissible and consistent heuristics; local search and hill climbing; minimax and alpha-beta; propositional and first-order logic with inference, resolution and unification; knowledge bases, semantic networks and ontologies; rules and expert systems; STRIPS planning; SAT and SMT automated reasoning; and the bridge to machine learning, with runnable Python examples, an interactive simulation per lesson, and an integrated delivery-agent capstone with a 100-point rubric and 60% unit gates.",
+    levelAr: "من الصفر إلى متقدم · بلا خلفية سابقة",
+    levelEn: "Zero to advanced · no prior background",
+    roadmapAr: [
+      "تعريف وتاريخ وأنواع ضيق/عام ووكلاء وPEAS",
+      "صياغة بحث وBFS وDFS وUCS وجشع وA*",
+      "هيورستك مقبول وبحث محلي وMinimax وألفا-بيتا",
+      "منطق قضايا وأول واستدلال وتوحيد",
+      "معرفة وأنطولوجيات وأنظمة خبيرة وتخطيط",
+      "SAT وSMT وجسر تعلم الآلة ومشروع ختامي",
+    ],
+    roadmapEn: [
+      "Definition, history, narrow/general types, agents and PEAS",
+      "Search formulation, BFS, DFS, UCS, greedy and A*",
+      "Admissible heuristics, local search, minimax, alpha-beta",
+      "Propositional and first-order logic, inference, unification",
+      "Knowledge, ontologies, expert systems, planning",
+      "SAT, SMT, ML bridge and capstone project",
+    ],
+    lessons: [...aiUnit1Lessons, ...aiUnit2Lessons, ...aiUnit3Lessons],
   },
 ];

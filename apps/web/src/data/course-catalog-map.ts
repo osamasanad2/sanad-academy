@@ -843,7 +843,8 @@ export const courseCatalogMap: CourseDomain[] = [
         code: "AI",
         titleAr: "أساسيات الذكاء الاصطناعي",
         titleEn: "Artificial intelligence fundamentals",
-        status: "planned",
+        status: "available",
+        href: "/courses/ai-fundamentals",
       },
       {
         slug: "machine-learning",
