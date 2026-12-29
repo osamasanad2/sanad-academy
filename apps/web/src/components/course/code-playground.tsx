@@ -498,31 +498,31 @@ export function CodePlayground({
         }
       >
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-surface-soft/50 px-3 py-2.5 sm:px-4">
-          <div className="flex items-center gap-2">
-            <span className="rounded-sm bg-primary-soft px-2 py-0.5 font-mono text-xs font-bold text-primary">
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
+            <span className="max-w-full break-words rounded-sm bg-primary-soft px-2 py-0.5 font-mono text-xs font-bold leading-6 text-primary [overflow-wrap:anywhere]">
               {badge}
             </span>
-            <span className="text-[0.7rem] font-semibold text-muted">
+            <span className="break-words text-[0.7rem] font-semibold leading-5 text-muted">
               {draftLines} {linesLabel}
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
             <button
-              className="rounded-md border border-border bg-background px-2.5 py-1.5 text-xs font-bold text-foreground-subtle hover:bg-surface-soft"
+              className="max-w-full break-words rounded-md border border-border bg-background px-2.5 py-1.5 text-center text-xs font-bold leading-snug text-foreground-subtle hover:bg-surface-soft"
               onClick={handleCopy}
               type="button"
             >
               {copied ? copiedLabel : copyLabel}
             </button>
             <button
-              className="rounded-md border border-border bg-background px-2.5 py-1.5 text-xs font-bold text-foreground-subtle hover:bg-surface-soft"
+              className="max-w-full break-words rounded-md border border-border bg-background px-2.5 py-1.5 text-center text-xs font-bold leading-snug text-foreground-subtle hover:bg-surface-soft"
               onClick={() => setCode(initialCode)}
               type="button"
             >
               {resetLabel}
             </button>
             <button
-              className="rounded-md border border-border bg-background px-2.5 py-1.5 text-xs font-bold text-foreground-subtle hover:bg-surface-soft"
+              className="max-w-full break-words rounded-md border border-border bg-background px-2.5 py-1.5 text-center text-xs font-bold leading-snug text-foreground-subtle hover:bg-surface-soft"
               onClick={() => setExpanded((current) => !current)}
               type="button"
             >
@@ -531,7 +531,7 @@ export function CodePlayground({
           </div>
         </div>
         <div
-          className={`grid ${heightClass} grid-cols-[2.75rem_1fr] bg-[#0b1220] font-mono text-sm leading-7`}
+          className={`grid ${heightClass} grid-cols-[2.75rem_minmax(0,1fr)] bg-[#0b1220] font-mono text-sm leading-7`}
           dir="ltr"
         >
           <div
@@ -552,13 +552,13 @@ export function CodePlayground({
           />
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-surface-soft px-4 py-2.5 text-xs leading-6 text-foreground-subtle">
-          <span>
+          <span className="min-w-0 break-words [overflow-wrap:anywhere]">
             {readonlyNotice ??
               (locale === "ar"
                 ? "محرر تفاعلي جاهز للتعديل والنسخ — لتنفيذ شيفرات هذه اللغة شغّلها محليًا في بيئتها الرسمية."
                 : "Interactive scratchpad ready to edit and copy — run this language locally in its official runtime.")}
           </span>
-          <span className="font-mono text-[0.65rem] text-muted">
+          <span className="min-w-0 break-words font-mono text-[0.65rem] leading-5 text-muted [overflow-wrap:anywhere]">
             {shortcutsHint}
           </span>
         </div>
@@ -577,15 +577,15 @@ export function CodePlayground({
       }
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-surface-soft/50 px-3 py-2.5 sm:px-4">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
           {isCssDualMode ? (
-            <div className="inline-flex rounded-md border border-border bg-background p-0.5">
+            <div className="inline-flex max-w-full flex-wrap rounded-md border border-border bg-background p-0.5">
               <button
                 aria-pressed={activeTab === "css"}
                 className={
                   activeTab === "css"
-                    ? "rounded-sm bg-primary px-2.5 py-1 font-mono text-xs font-bold text-white"
-                    : "rounded-sm px-2.5 py-1 font-mono text-xs font-bold text-foreground-subtle hover:bg-surface-soft"
+                    ? "max-w-full break-words rounded-sm bg-primary px-2.5 py-1 text-center font-mono text-xs font-bold leading-6 text-white [overflow-wrap:anywhere]"
+                    : "max-w-full break-words rounded-sm px-2.5 py-1 text-center font-mono text-xs font-bold leading-6 text-foreground-subtle [overflow-wrap:anywhere] hover:bg-surface-soft"
                 }
                 onClick={() => setActiveTab("css")}
                 type="button"
@@ -596,8 +596,8 @@ export function CodePlayground({
                 aria-pressed={activeTab === "html"}
                 className={
                   activeTab === "html"
-                    ? "rounded-sm bg-primary px-2.5 py-1 font-mono text-xs font-bold text-white"
-                    : "rounded-sm px-2.5 py-1 font-mono text-xs font-bold text-foreground-subtle hover:bg-surface-soft"
+                    ? "max-w-full break-words rounded-sm bg-primary px-2.5 py-1 text-center font-mono text-xs font-bold leading-6 text-white [overflow-wrap:anywhere]"
+                    : "max-w-full break-words rounded-sm px-2.5 py-1 text-center font-mono text-xs font-bold leading-6 text-foreground-subtle [overflow-wrap:anywhere] hover:bg-surface-soft"
                 }
                 onClick={() => setActiveTab("html")}
                 type="button"
@@ -606,45 +606,45 @@ export function CodePlayground({
               </button>
             </div>
           ) : (
-            <span className="rounded-sm bg-surface-strong px-2 py-1 font-mono text-xs font-bold text-foreground">
+            <span className="max-w-full break-words rounded-sm bg-surface-strong px-2 py-1 font-mono text-xs font-bold leading-6 text-foreground [overflow-wrap:anywhere]">
               {badge}
             </span>
           )}
 
-          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-border bg-surface px-2.5 py-1 text-xs font-semibold text-foreground-subtle">
+          <label className="inline-flex max-w-full cursor-pointer items-center gap-1.5 rounded-md border border-border bg-surface px-2.5 py-1 text-xs font-semibold leading-6 text-foreground-subtle">
             <input
               checked={autoRun}
               onChange={(event) => setAutoRun(event.target.checked)}
               type="checkbox"
             />
-            <span>{autoRunLabel}</span>
+            <span className="min-w-0 break-words">{autoRunLabel}</span>
           </label>
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
           <button
-            className="rounded-md border border-border bg-surface px-2.5 py-1.5 text-xs font-bold text-foreground-subtle hover:bg-surface-soft"
+            className="max-w-full break-words rounded-md border border-border bg-surface px-2.5 py-1.5 text-center text-xs font-bold leading-snug text-foreground-subtle hover:bg-surface-soft"
             onClick={handleCopy}
             type="button"
           >
             {copied ? copiedLabel : copyLabel}
           </button>
           <button
-            className="rounded-md border border-border bg-surface px-2.5 py-1.5 text-xs font-bold text-foreground-subtle hover:bg-surface-soft"
+            className="max-w-full break-words rounded-md border border-border bg-surface px-2.5 py-1.5 text-center text-xs font-bold leading-snug text-foreground-subtle hover:bg-surface-soft"
             onClick={() => setExpanded((current) => !current)}
             type="button"
           >
             {expanded ? collapseLabel : expandLabel}
           </button>
           <button
-            className="rounded-md border border-border bg-surface px-2.5 py-1.5 text-xs font-bold text-foreground-subtle hover:bg-surface-soft"
+            className="max-w-full break-words rounded-md border border-border bg-surface px-2.5 py-1.5 text-center text-xs font-bold leading-snug text-foreground-subtle hover:bg-surface-soft"
             onClick={handleReset}
             type="button"
           >
             {resetLabel}
           </button>
           <button
-            className="rounded-md bg-primary px-3 py-1.5 text-xs font-bold text-white hover:bg-primary-hover"
+            className="max-w-full break-words rounded-md bg-primary px-3 py-1.5 text-center text-xs font-bold leading-snug text-white hover:bg-primary-hover"
             onClick={() => triggerRun(code, isCssDualMode ? cssCode : null)}
             type="button"
           >
@@ -653,10 +653,10 @@ export function CodePlayground({
         </div>
       </div>
 
-      <div className="grid md:grid-cols-2">
-        <div className="flex flex-col border-b border-border md:border-b-0 md:border-e">
+      <div className="grid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="flex min-w-0 flex-col border-b border-border md:border-b-0 md:border-e">
           <div
-            className={`grid ${paneHeightClass} grid-cols-[2.75rem_1fr] bg-[#0b1220] font-mono text-sm leading-7`}
+            className={`grid ${paneHeightClass} grid-cols-[2.75rem_minmax(0,1fr)] bg-[#0b1220] font-mono text-sm leading-7`}
             dir="ltr"
           >
             <div
@@ -686,16 +686,21 @@ export function CodePlayground({
             />
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-[#080d18] px-3 py-1.5 font-mono text-[11px] text-[#9ca3af]">
-            <span dir="ltr">
+            <span className="min-w-0 break-words" dir="ltr">
               {lineCount} {linesLabel}
             </span>
-            <span dir="ltr">{shortcutsHint}</span>
+            <span
+              className="min-w-0 break-words [overflow-wrap:anywhere]"
+              dir="ltr"
+            >
+              {shortcutsHint}
+            </span>
           </div>
         </div>
 
         {mode === "javascript" ? (
-          <div className="flex flex-col">
-            <div className="border-b border-border px-4 py-2 text-xs font-bold text-foreground">
+          <div className="flex min-w-0 flex-col">
+            <div className="break-words border-b border-border px-4 py-2 text-xs font-bold leading-6 text-foreground [overflow-wrap:anywhere]">
               {consoleLabel}
             </div>
             <div
@@ -704,7 +709,9 @@ export function CodePlayground({
               dir="ltr"
             >
               {consoleEntries.length === 0 ? (
-                <p className="text-xs text-[#9ca3af]">{consoleEmptyLabel}</p>
+                <p className="break-words text-xs leading-6 text-[#9ca3af] [overflow-wrap:anywhere]">
+                  {consoleEmptyLabel}
+                </p>
               ) : (
                 <ul className="space-y-2">
                   {consoleEntries.map((entry, index) => (
@@ -718,7 +725,7 @@ export function CodePlayground({
                       }
                       key={`${runNonce}-${index}`}
                     >
-                      <pre className="whitespace-pre-wrap break-words font-mono">
+                      <pre className="whitespace-pre-wrap break-words font-mono [overflow-wrap:anywhere]">
                         {entry.text}
                       </pre>
                     </li>
@@ -736,8 +743,8 @@ export function CodePlayground({
             />
           </div>
         ) : (
-          <div className="flex flex-col">
-            <div className="border-b border-border px-4 py-2 text-xs font-bold text-foreground">
+          <div className="flex min-w-0 flex-col">
+            <div className="break-words border-b border-border px-4 py-2 text-xs font-bold leading-6 text-foreground [overflow-wrap:anywhere]">
               {previewLabel}
             </div>
             <iframe
@@ -754,7 +761,7 @@ export function CodePlayground({
                 className="max-h-32 overflow-auto border-t border-border bg-[#0b1220] px-4 py-2.5 font-mono text-xs leading-6"
                 dir="ltr"
               >
-                <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-[#9ca3af]">
+                <p className="mb-1 break-words text-[10px] font-bold uppercase leading-5 tracking-wider text-[#9ca3af] [overflow-wrap:anywhere]">
                   {consoleLabel}
                 </p>
                 <ul className="space-y-1">
@@ -769,7 +776,7 @@ export function CodePlayground({
                       }
                       key={`${runNonce}-html-${index}`}
                     >
-                      <pre className="whitespace-pre-wrap break-words font-mono">
+                      <pre className="whitespace-pre-wrap break-words font-mono [overflow-wrap:anywhere]">
                         {entry.text}
                       </pre>
                     </li>
