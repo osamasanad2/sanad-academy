@@ -45,6 +45,14 @@ export const courseCatalogMap: CourseDomain[] = [
         href: "/courses/css",
       },
       {
+        slug: "tailwind-css",
+        code: "Tailwind",
+        titleAr: "تصميم الواجهات بـTailwind CSS",
+        titleEn: "Interface Design with Tailwind CSS",
+        status: "available",
+        href: "/courses/tailwind-css",
+      },
+      {
         slug: "javascript",
         code: "JS",
         titleAr: "JavaScript",
