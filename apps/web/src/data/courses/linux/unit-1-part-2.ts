@@ -198,6 +198,44 @@ export const linuxUnit1Part2Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        "title": {
+          "ar": "سيناريو سهل أولًا: قدرات Linux وSUID وfaillock — امتياز دقيق لا مفتاح عام (Capabilities, SUID Audit & faillock)",
+          "en": "Easy scenario first: Linux capabilities, SUID audit, and faillock — precise privilege, not a master key"
+        },
+        "paragraphs": {
+          "ar": [
+            "برنامج ping واحد في مختبرك يحتاج فتح مقبس خام (Raw Socket) وهو امتياز root تقليديًا. الحل القديم SUID يجعل البرنامج يعمل كـroot كاملًا عند أي مستخدم — مفتاح عام خطير إن وُجدت ثغرة. الحل الحديث القدرات (Capabilities): تقسيم امتياز root إلى قطع صغيرة، فيأخذ ping قدرة CAP_NET_RAW وحدها. وبالمقابل، قفل الحساب بعد فشل متكرر (faillock عبر PAM) يصدّ تخمين كلمات المرور محليًا.",
+            "شرح سطرًا سطرًا: (1) getcap يعرض قدرات ملف. (2) find / -perm -4000 يبحث عن ملفات SUID في نظامك — راجع القائمة واسأل عن كل عنصر: هل أعرفه؟ (3) faillock --user يعرض محاولات فشل حساب. (4) faillock --user ... --reset يفك القفل بعد التحقق من هوية صاحبه. في مختبرك أنشئ ملف SUID تجريبيًا ثم ابحث عنه بالأمر نفسه لتراه يظهر.",
+            "ثم توسّع: راجع sudo -l لكل حساب إداري، واجعل sudoers بأقل أوامر ممكنة عبر visudo فقط، وراقب تغيّر قائمة SUID كإنذار سلامة. الامتياز الدقيق الموثق هو قلب تحصين المستخدمين."
+          ],
+          "en": [
+            "One ping program in your lab needs a raw socket, traditionally a root privilege. The old SUID solution runs the program as full root for any user — a dangerous master key if a bug exists. The modern answer is capabilities: split root privilege into small pieces, so ping gets only CAP_NET_RAW. Meanwhile, account lockout after repeated failures (faillock via PAM) blocks local password guessing.",
+            "Line by line: (1) getcap shows a file's capabilities. (2) find / -perm -4000 searches your system for SUID files — review the list and ask of each: do I know this? (3) faillock --user shows an account's failed attempts. (4) faillock --user ... --reset unlocks after verifying the owner's identity. In your lab, create a test SUID file and find it with the same command to watch it appear.",
+            "Then expand: review sudo -l for every admin account, keep sudoers to the fewest commands via visudo only, and monitor SUID list changes as an integrity alert. Precise, documented privilege is the heart of user hardening."
+          ]
+        },
+        "code": {
+          "language": "bash",
+          "snippet": "# ما قدرات ping؟ ولماذا لا يحتاج root كاملًا؟\ngetcap /usr/bin/ping\n# تدقيق SUID على نظامك أنت فقط\nfind /usr -perm -4000 -type f 2>/dev/null\n# محاولات فشل حساب وفك قفله بعد تحقق\nfaillock --user sanad\nsudo faillock --user sanad --reset",
+          "explanation": {
+            "ar": "cap_net_raw وحدها تعني امتيازًا جراحيًا، وقائمة SUID قصيرة معروفة علامة نظام سليم.",
+            "en": "cap_net_raw alone means surgical privilege, and a short known SUID list marks a healthy system."
+          },
+          "expectedOutput": "/usr/bin/ping cap_net_raw=ep\n/usr/bin/passwd\n/usr/bin/sudo\n/usr/bin/su\nsanad:\nWhen                Type  Source                                           Valid\n2026-12-28 21:03:11 TTY   /dev/tty1                                        V"
+        },
+        "callout": {
+          "kind": "security",
+          "title": {
+            "ar": "زاوية الأمن — مختبرك أو خادمك المصرح فقط (Security Angle — Your Lab or Authorized Server Only)",
+            "en": "Security angle — your lab or authorized server only"
+          },
+          "body": {
+            "ar": "سطح الهجوم: ملف SUID غريب أو قدرة زائدة طريق تصعيد امتياز (Privilege Escalation). الدفاع: تدقيق دوري وfaillock وsudo بأقل امتياز. افحص أنظمتك المصرحة فقط.",
+            "en": "Attack surface: a strange SUID file or excess capability is a privilege-escalation path. Defense: periodic audit, faillock, least-privilege sudo. Inspect only systems you are authorized for."
+          }
+        }
+      },
     ],
     pitfalls: [
       {
