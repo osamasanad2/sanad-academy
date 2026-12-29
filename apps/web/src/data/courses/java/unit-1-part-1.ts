@@ -6,9 +6,9 @@ export const javaUnit1Part1Lessons: CourseLesson[] = [
     titleAr: "البداية الجامعية في Java: أساسيات البرمجة، التثبيت، Hello World، المتغيرات والأنواع",
     titleEn: "University start in Java: programming basics, installation, Hello World, variables and types",
     summaryAr:
-      "فهم مسار تنفيذ برنامج Java من الشيفرة المصدرية إلى bytecode ثم إلى الآلة الافتراضية JVM، مع التمييز بين JDK وJRE ومترجم JIT، وبنية الصنف والدالة main، وقواعد تنظيم الملفات، ومبادئ الحماية داخل بيئة التنفيذ.",
+      "تنبيه إصدار (تحقق 29 ديسمبر 2026): هذا الكورس على Java 21 LTS، وأحدث إصدار LTS رسميًا هو JDK 25، وأحدث إصدار عمومًا JDK 27. للمشاريع الجديدة ثبّت JDK 25 LTS؛ أساسيات هذا الكورس تنطبق عليه، وما يذكره عن ميزات 21 يبقى صحيحًا تاريخيًا. فهم مسار تنفيذ برنامج Java من الشيفرة المصدرية إلى bytecode ثم إلى الآلة الافتراضية JVM، مع التمييز بين JDK وJRE ومترجم JIT، وبنية الصنف والدالة main، وقواعد تنظيم الملفات، ومبادئ الحماية داخل بيئة التنفيذ.",
     summaryEn:
-      "Understand the Java execution pipeline from source code to bytecode to the JVM, distinguish JDK, JRE, and the JIT compiler, write a clean class and main entry point, organize source files, and grasp JVM bytecode verification and runtime security boundaries.",
+      "Version notice (checked 29 December 2026): this course uses Java 21 LTS; the latest official LTS release is JDK 25 and the latest release overall is JDK 27. Install JDK 25 LTS for new projects; this course's fundamentals apply to it, and its notes on Java 21 features remain historically accurate. Understand the Java execution pipeline from source code to bytecode to the JVM, distinguish JDK, JRE, and the JIT compiler, write a clean class and main entry point, organize source files, and grasp JVM bytecode verification and runtime security boundaries.",
     duration: "100 دقيقة",
     source: "https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html",
     playgroundMode: "readonly",
@@ -68,11 +68,11 @@ export const javaUnit1Part1Lessons: CourseLesson[] = [
                   },
                   "paragraphs": {
                         "ar": [
-                              "ثبّت JDK 21 من adoptium.net (حزمة التطوير الكاملة، لا JRE وحدها)، ثم تحقق في الطرفية بـ java -version وjavac -version. ثبّت VS Code مع إضافة Extension Pack for Java، أو IntelliJ IDEA Community.",
+                              "ثبّت JDK 25 LTS (أحدث LTS) من adoptium.net — الكورس مكتوب على Java 21 LTS وأساسياته تنطبق على 25 (حزمة التطوير الكاملة، لا JRE وحدها)، ثم تحقق في الطرفية بـ java -version وjavac -version. ثبّت VS Code مع إضافة Extension Pack for Java، أو IntelliJ IDEA Community.",
                               "المحرر (Editor) هو برنامج كتابة الكود، وأشهره VS Code: يلوّن الكلمات، ويكمل الكتابة، وينبّه للأخطاء. أنشئ مجلدًا خاصًا بتمارينك، وافتحه في المحرر، واحفظ كل تمرين في ملف مستقل حتى تبني عادة تنظيم من أول يوم."
                         ],
                         "en": [
-                              "Install JDK 21 from adoptium.net, then check java -version and javac -version. Install VS Code with the Extension Pack for Java, or IntelliJ IDEA Community.",
+                              "Install JDK 25 LTS (the latest LTS) from adoptium.net — the course was written on Java 21 LTS and its fundamentals apply to 25, then check java -version and javac -version. Install VS Code with the Extension Pack for Java, or IntelliJ IDEA Community.",
                               "The editor is where you write code; VS Code is the most common, with coloring, completion, and error hints. Create a folder for your exercises, open it in the editor, and save each exercise in its own file."
                         ]
                   }
@@ -170,11 +170,11 @@ export const javaUnit1Part1Lessons: CourseLesson[] = [
         },
         "paragraphs": {
           "ar": [
-            "تحتاج عدّة تطوير Java المسماة JDK (الإصدار 21 LTS أو أحدث) من adoptium.net، وبعد التثبيت تحقق في الطرفية بأمر java -version. ثم اكتب الملف أدناه باسم Main.java وشغّله مباشرة بأمر java Main.java؛ منذ Java 11 تستطيع تشغيل ملف مصدري واحد دون خطوة ترجمة منفصلة.",
+            "تحتاج عدّة تطوير Java المسماة JDK (JDK 25 LTS الأحدث، أو 21 LTS الذي كُتب عليه الكورس، أو أحدث) من adoptium.net، وبعد التثبيت تحقق في الطرفية بأمر java -version. ثم اكتب الملف أدناه باسم Main.java وشغّله مباشرة بأمر java Main.java؛ منذ Java 11 تستطيع تشغيل ملف مصدري واحد دون خطوة ترجمة منفصلة.",
             "لاحظ البنية الإلزامية: كل شيء داخل صنف (class) اسمه يطابق اسم الملف، ونقطة البداية دالة main. غيّر الرسالة والرقم وأعد التشغيل؛ هذه الحلقة الصغيرة هي بيئة عملك طوال الكورس."
           ],
           "en": [
-            "You need the Java Development Kit, the JDK (version 21 LTS or newer) from adoptium.net; after installing, verify in your terminal with java -version. Then write the file below as Main.java and run it directly with java Main.java; since Java 11 a single source file runs without a separate compile step.",
+            "You need the Java Development Kit, the JDK (the latest JDK 25 LTS, or the Java 21 LTS this course was written on, or newer) from adoptium.net; after installing, verify in your terminal with java -version. Then write the file below as Main.java and run it directly with java Main.java; since Java 11 a single source file runs without a separate compile step.",
             "Notice the mandatory structure: everything lives inside a class whose name matches the file, and the entry point is the main method. Change the message and number and run again; this small loop is your workspace for the whole course."
           ]
         },
