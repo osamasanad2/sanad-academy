@@ -216,6 +216,9 @@ import { uiUxUnit3Lessons } from "@/data/courses/ui-ux-design/unit-3-testing-del
 import { archUnit1Lessons } from "@/data/courses/computer-architecture/unit-1-data-circuits";
 import { archUnit2Lessons } from "@/data/courses/computer-architecture/unit-2-processor-performance";
 import { archUnit3Lessons } from "@/data/courses/computer-architecture/unit-3-memory-modern-capstone";
+import { assemblyUnit1Lessons } from "@/data/courses/assembly-fundamentals/unit-1-machine-data";
+import { assemblyUnit2Lessons } from "@/data/courses/assembly-fundamentals/unit-2-control-functions";
+import { assemblyUnit3Lessons } from "@/data/courses/assembly-fundamentals/unit-3-system-practice";
 import { logicUnit1Lessons } from "@/data/courses/logic/unit-1-propositional-logic";
 import { logicUnit2Lessons } from "@/data/courses/logic/unit-2-predicates-proofs";
 import { logicUnit3Lessons } from "@/data/courses/logic/unit-3-advanced-logic-capstone";
@@ -3013,6 +3016,47 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Usability testing with scenario tasks, think-aloud, success/time/error metrics, severity, fix, and retest; heuristic evaluation with Nielsen's ten principles and constructive design critique; HEART metrics, funnels, cohorts, ethical A/B testing, and rejecting vanity and dark patterns; mobile/web platforms, thumb zone, Material and HIG, links and back behavior; design handoff, developer collaboration, tokens, design QA, and decision documentation; portfolio, case study, career path, and interviews; and a capstone full product redesign from research to testing and handoff with a 100-point rubric and certificate.",
       lessonSlugs: uiUxUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  "assembly-fundamentals": [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "الآلة والبيانات (Machine & Data): تنفيذ وتمثيل وسجلات وتعليمات وعنونة",
+      titleEn:
+        "Machine & Data: Execution, Representation, Registers, Instructions & Addressing",
+      descriptionAr:
+        "دورة جلب وفك وتنفيذ وأول دالة، تمثيل بيانات ومتمم ثنائي، سجلات x86-64 ومقارنة ARM64، تعليمات وأعلام، وذاكرة وأنماط عنونة وRIP-relative. محاكاة تنفيذ تفاعلية في الدرس الأول وبوابة وحدة 60%.",
+      descriptionEn:
+        "Fetch-decode-execute and first function; data representation and two's complement; x86-64 registers with ARM64 comparison; instructions and flags; memory addressing and RIP-relative. Interactive execution simulation in lesson one and a 60% unit gate.",
+      lessonSlugs: assemblyUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "التحكم والدوال (Control & Functions): قفز وحلقات ومكدس واتفاقية وإطارات وبنى",
+      titleEn:
+        "Control & Functions: Jumps, Loops, Stack, Convention, Frames & Structs",
+      descriptionAr:
+        "مقارنة وقفز موقع وغير موقع، حلقات ومصفوفات وقراءة -O2، مكدس ومنطقة حمراء، نداءات واتفاقية System V ومحاذاة، إطارات ومحليات، ونصوص وبنى وحشو. بوابة وحدة 60%.",
+      descriptionEn:
+        "Signed vs unsigned comparison and jumps; loops and arrays reading -O2; stack and red zone; calls, System V convention and alignment; frames and locals; strings, structs and padding. 60% unit gate.",
+      lessonSlugs: assemblyUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "النظام والممارسة (System & Practice): نداءات وأدوات وC وأمان وأداء وختامي",
+      titleEn:
+        "System & Practice: Syscalls, Tools, C, Security, Performance & Capstone",
+      descriptionAr:
+        "نداءات نظام بلا مكتبة، أدوات وقراءة ELF، ربط C وقراءة مترجم، تصحيح وأمان دفاعي، SIMD وقياس، ومشروع مكتبة وCLI بسلم 100 نقطة. بوابة وحدة 60% وشهادة.",
+      descriptionEn:
+        "No-libc syscalls; tools and ELF reading; C interop and compiler reading; debugging and defensive security; SIMD and measurement; library and CLI capstone with 100-point rubric. 60% unit gate and certificate.",
+      lessonSlugs: assemblyUnit3Lessons.map((l) => l.slug),
     },
   ],
   "computer-architecture": [

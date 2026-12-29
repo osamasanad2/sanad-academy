@@ -318,6 +318,16 @@ export const courseCatalogMap: CourseDomain[] = [
         href: "/courses/computer-architecture",
       },
       {
+        slug: "assembly-fundamentals",
+        code: "ASM",
+        titleAr:
+          "أساسيات لغة التجميع (Assembly Fundamentals): من دورة جلب وفك وتنفيذ إلى مكتبة مختبرة ومقاسة",
+        titleEn:
+          "Assembly Fundamentals: From Fetch-Decode-Execute to a Tested, Measured Library",
+        status: "available",
+        href: "/courses/assembly-fundamentals",
+      },
+      {
         slug: "compilers",
         code: "COMP",
         titleAr:

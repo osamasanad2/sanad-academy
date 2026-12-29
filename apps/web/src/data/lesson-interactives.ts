@@ -51,6 +51,7 @@ import { testAutomationLessonInteractives } from "@/data/courses/test-automation
 import { compilersInteractives } from "@/data/lesson-interactives-compilers";
 import { softwareEngineeringInteractives } from "@/data/lesson-interactives-software-engineering";
 import { computerArchitectureInteractives } from "@/data/courses/computer-architecture/interactives";
+import { assemblyLessonInteractives } from "@/data/courses/assembly-fundamentals/interactives";
 import { logicInteractives } from "@/data/courses/logic/interactives";
 import { probabilityLessonInteractives } from "@/data/courses/probability-statistics/interactives";
 import { calculusLessonInteractives } from "@/data/courses/calculus/interactives";
@@ -4508,6 +4509,7 @@ export const lessonInteractives: Record<string, LessonInteractive> = {
   ...compilersInteractives,
   ...softwareEngineeringInteractives,
   ...computerArchitectureInteractives,
+  ...assemblyLessonInteractives,
   ...logicInteractives,
 };
 
@@ -4560,6 +4562,7 @@ export function getLessonInteractive(
     compilersInteractives[key] ??
     softwareEngineeringInteractives[key] ??
     computerArchitectureInteractives[key] ??
+    assemblyLessonInteractives[key] ??
     logicInteractives[key] ??
     probabilityLessonInteractives[key] ??
     calculusLessonInteractives[key] ??

@@ -292,6 +292,9 @@ function DashboardStatsAndCertificates({
   const systemDesignProgress = useCourseProgress(
     courses[36]?.slug ?? "system-design",
   );
+  const assemblyProgress = useCourseProgress(
+    courses[36]?.slug ?? "assembly-fundamentals",
+  );
   const progressList = [
     htmlProgress,
     cssProgress,
@@ -373,6 +376,7 @@ function DashboardStatsAndCertificates({
     designPatternsProgress,
     softwareArchitectureProgress,
     systemDesignProgress,
+    assemblyProgress,
   ];
 
   let completedLessons = 0;

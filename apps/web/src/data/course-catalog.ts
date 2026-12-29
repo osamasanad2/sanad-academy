@@ -210,6 +210,9 @@ import { uiUxUnit3Lessons } from "@/data/courses/ui-ux-design/unit-3-testing-del
 import { archUnit1Lessons } from "@/data/courses/computer-architecture/unit-1-data-circuits";
 import { archUnit2Lessons } from "@/data/courses/computer-architecture/unit-2-processor-performance";
 import { archUnit3Lessons } from "@/data/courses/computer-architecture/unit-3-memory-modern-capstone";
+import { assemblyUnit1Lessons } from "@/data/courses/assembly-fundamentals/unit-1-machine-data";
+import { assemblyUnit2Lessons } from "@/data/courses/assembly-fundamentals/unit-2-control-functions";
+import { assemblyUnit3Lessons } from "@/data/courses/assembly-fundamentals/unit-3-system-practice";
 import { logicUnit1Lessons } from "@/data/courses/logic/unit-1-propositional-logic";
 import { logicUnit2Lessons } from "@/data/courses/logic/unit-2-predicates-proofs";
 import { logicUnit3Lessons } from "@/data/courses/logic/unit-3-advanced-logic-capstone";
@@ -2810,6 +2813,47 @@ export const courseCatalog: Course[] = [
       "Complete miniature-computer capstone, 100-point rubric, certificate",
     ],
     lessons: [...archUnit1Lessons, ...archUnit2Lessons, ...archUnit3Lessons],
+  },
+  {
+    slug: "assembly-fundamentals",
+    code: "ASM",
+    playgroundMode: "readonly",
+    languageLabel: "Assembly / x86-64 & ARM64",
+    titleAr:
+      "أساسيات لغة التجميع (Assembly Fundamentals): من دورة جلب وفك وتنفيذ إلى مكتبة مختبرة ومقاسة",
+    titleEn:
+      "Assembly Fundamentals: From Fetch-Decode-Execute to a Tested, Measured Library",
+    descriptionAr:
+      "مسار جامعي في لغة التجميع بمدخل فهم آلة يخدم C والمترجمات والأمن الدفاعي، على x86-64 أساسًا مع مقارنة ARM64: دورة جلب وفك وتنفيذ وأول دالة تجمع سجلين، تمثيل بيانات ست عشري ومتمم ثنائي وترتيب بايتات وتوسيع إشارة، سجلات وأحجام فرعية، تعليمات حساب ومنطق وإزاحات وأعلام، ذاكرة وأنماط عنونة وRIP-relative، ثم مقارنة وقفز موقع وغير موقع، حلقات ومصفوفات وقراءة مخرجات مترجم -O2، مكدس ومنطقة حمراء، نداءات واتفاقية System V ومحاذاة، إطارات ومحليات، نصوص وبنى وحشو محاذاة، وصولًا إلى نداءات نظام لينكس write وexit بلا مكتبة، أدوات nasm وgcc وobjdump وreadelf وقراءة ELF، ربط بـC باتجاهين وقراءة -O0 مقابل -O2، تصحيح gdb وأمان دفاعي NX وكناري وASLR في مختبرات مصرحة، SIMD وأداء وقياس، ومشروع ختامي مكتبة تجميع وبرنامج سطر أوامر باختبارات آلية وسلّم 100 نقطة، بمحاكاة تنفيذ تعليمات تفاعلية في الدرس الأول وبوابات وحدات 60% وشهادة، وأمثلة مجمعة ومشغلة فعليًا بـgcc حيث صرح بذلك.",
+    descriptionEn:
+      "A university-level assembly track with a machine-understanding entry serving C, compilers, and defensive security, primarily x86-64 with ARM64 comparison: fetch-decode-execute and a first register-add function, hex data representation, two's complement, byte order and sign extension, registers and sub-sizes, arithmetic, logic, shifts and flags, memory addressing modes and RIP-relative, then signed vs unsigned comparison and jumps, loops and arrays reading -O2 compiler output, stack and red zone, calls, System V convention and alignment, frames and locals, strings, structs and alignment padding, through Linux syscalls write and exit without libc, nasm, gcc, objdump, readelf tools and ELF reading, two-way C interop reading -O0 vs -O2, gdb debugging and defensive NX, canary and ASLR security in authorised labs, SIMD performance and measurement, and a capstone assembly library and CLI with automated tests and a 100-point rubric, an interactive instruction-execution simulation in lesson one, 60% unit gates, a certificate, and examples actually assembled and run with gcc where stated.",
+    levelAr: "من الصفر في التجميع إلى متوسط متقدم",
+    levelEn: "From zero in assembly to upper-intermediate",
+    roadmapAr: [
+      "جلب وفك وتنفيذ وأول دالة تجمع سجلين",
+      "تمثيل بيانات وسجلات x86-64 ومقارنة ARM64",
+      "تعليمات وأعلام وعنونة ذاكرة وRIP-relative",
+      "قفز وحلقات ومصفوفات وقراءة مخرجات مترجم",
+      "مكدس ونداءات واتفاقية System V وإطارات",
+      "نصوص وبنى ونداءات نظام وأدوات ELF",
+      "ربط C وتصحيح وأمان دفاعي وSIMD وقياس",
+      "مشروع مكتبة وCLI مختبر بسلم 100 وشهادة",
+    ],
+    roadmapEn: [
+      "Fetch-decode-execute and first register-add function",
+      "Data representation, x86-64 registers, ARM64 comparison",
+      "Instructions, flags, memory addressing, RIP-relative",
+      "Jumps, loops, arrays, reading compiler output",
+      "Stack, calls, System V convention, frames",
+      "Strings, structs, syscalls, ELF tools",
+      "C interop, debugging, defensive security, SIMD, measurement",
+      "Tested library and CLI capstone, 100-point rubric, certificate",
+    ],
+    lessons: [
+      ...assemblyUnit1Lessons,
+      ...assemblyUnit2Lessons,
+      ...assemblyUnit3Lessons,
+    ],
   },
   {
     slug: "logic",
