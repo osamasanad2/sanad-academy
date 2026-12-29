@@ -13,12 +13,15 @@ import { jsUnit1Lessons } from "@/data/courses/javascript/unit-1-foundations";
 import { jsUnit2Lessons } from "@/data/courses/javascript/unit-2-data-structures";
 import { jsUnit3Lessons } from "@/data/courses/javascript/unit-3-browser-security";
 import { jsUnit4Lessons } from "@/data/courses/javascript/unit-4-async-capstone";
+import { jsUnit5Lessons } from "@/data/courses/javascript/unit-5-advanced-patterns-pwa";
 import { reactUnit1Lessons } from "@/data/courses/react/unit-1-foundations";
 import { reactUnit2Lessons } from "@/data/courses/react/unit-2-hooks";
 import { reactUnit3Lessons } from "@/data/courses/react/unit-3-architecture-capstone";
+import { reactUnit4Lessons } from "@/data/courses/react/unit-4-advanced-ecosystem";
 import { pythonUnit1Lessons } from "@/data/courses/python/unit-1-foundations";
 import { pythonUnit2Lessons } from "@/data/courses/python/unit-2-oop-stdlib";
 import { pythonUnit3Lessons } from "@/data/courses/python/unit-3-advanced-capstone";
+import { pythonUnit4Lessons } from "@/data/courses/python/unit-4-ai-bridge";
 import { angularUnit1Lessons } from "@/data/courses/angular/unit-1-foundations";
 import { angularUnit2Lessons } from "@/data/courses/angular/unit-2-di-forms-http";
 import { angularUnit3Lessons } from "@/data/courses/angular/unit-3-architecture-capstone";
@@ -34,9 +37,14 @@ import { vueUnit3Lessons } from "@/data/courses/vue/unit-3-production-capstone";
 import { nextjsUnit1Lessons } from "@/data/courses/nextjs/unit-1-app-router";
 import { nextjsUnit2Lessons } from "@/data/courses/nextjs/unit-2-fullstack-patterns";
 import { nextjsUnit3Lessons } from "@/data/courses/nextjs/unit-3-production-capstone";
+import { nextjsUnit4Lessons } from "@/data/courses/nextjs/unit-4-advanced-caching-production";
 import { nodejsUnit1Lessons } from "@/data/courses/nodejs/unit-1-runtime-core";
 import { nodejsUnit2Lessons } from "@/data/courses/nodejs/unit-2-apis-data-security";
 import { nodejsUnit3Lessons } from "@/data/courses/nodejs/unit-3-production-capstone";
+import { nestjsUnit1Lessons } from "@/data/courses/nestjs/unit-1-foundations";
+import { nestjsUnit2Lessons } from "@/data/courses/nestjs/unit-2-api-security";
+import { nestjsUnit3Lessons } from "@/data/courses/nestjs/unit-3-data-platform";
+import { nestjsUnit4Lessons } from "@/data/courses/nestjs/unit-4-production-capstone";
 import { djangoUnit1Lessons } from "@/data/courses/django/unit-1-mvt-foundations";
 import { djangoUnit2Lessons } from "@/data/courses/django/unit-2-auth-security";
 import { djangoUnit3Lessons } from "@/data/courses/django/unit-3-api-production-capstone";
@@ -55,6 +63,7 @@ import { gitGithubUnit3Lessons } from "@/data/courses/git-github/unit-3-professi
 import { cppUnit1Lessons } from "@/data/courses/cpp/unit-1-foundations";
 import { cppUnit2Lessons } from "@/data/courses/cpp/unit-2-ownership-stl";
 import { cppUnit3Lessons } from "@/data/courses/cpp/unit-3-production-capstone";
+import { cppUnit4Lessons } from "@/data/courses/cpp/unit-4-advanced-review";
 import { csharpUnit1Lessons } from "@/data/courses/csharp/unit-1-foundations";
 import { csharpUnit2Lessons } from "@/data/courses/csharp/unit-2-oop-linq-async";
 import { csharpUnit3Lessons } from "@/data/courses/csharp/unit-3-production-capstone";
@@ -104,6 +113,10 @@ import { csFoundationsUnit3Lessons } from "@/data/courses/computer-science-found
 import { socUnit1Lessons } from "@/data/courses/soc-incident-response/unit-1-operations-detection";
 import { socUnit2Lessons } from "@/data/courses/soc-incident-response/unit-2-investigation-response";
 import { socUnit3Lessons } from "@/data/courses/soc-incident-response/unit-3-recovery-capstone";
+import { windowsUnit1Lessons } from "@/data/courses/windows-security/unit-1-endpoint-foundations";
+import { windowsUnit2Lessons } from "@/data/courses/windows-security/unit-2-permissions-identity-policy";
+import { windowsUnit3Lessons } from "@/data/courses/windows-security/unit-3-monitoring-server-recovery";
+import { windowsUnit4Lessons } from "@/data/courses/windows-security/unit-4-ad-lab-capstone";
 import { cloudSecurityUnit1Lessons } from "@/data/courses/cloud-security/unit-1-foundations-identity";
 import { cloudSecurityUnit2Lessons } from "@/data/courses/cloud-security/unit-2-platform-devsecops";
 import { cloudSecurityUnit3Lessons } from "@/data/courses/cloud-security/unit-3-operations-governance";
@@ -150,6 +163,16 @@ import { dataAnalysisUnit3Lessons } from "@/data/courses/data-analysis/unit-3-ad
 import { dataVisualizationUnit1Lessons } from "@/data/courses/data-visualization/unit-1-foundations-first-chart";
 import { dataVisualizationUnit2Lessons } from "@/data/courses/data-visualization/unit-2-chart-types";
 import { dataVisualizationUnit3Lessons } from "@/data/courses/data-visualization/unit-3-storytelling-dashboards-capstone";
+import { aiUnit1Lessons } from "@/data/courses/ai-fundamentals/unit-1-agents-search";
+import { aiUnit2Lessons } from "@/data/courses/ai-fundamentals/unit-2-adversarial-logic";
+import { aiUnit3Lessons } from "@/data/courses/ai-fundamentals/unit-3-knowledge-planning-capstone";
+import { powerBiUnit1Lessons } from "@/data/courses/power-bi/unit-1-foundations-power-query-modeling";
+import { powerBiUnit2Lessons } from "@/data/courses/power-bi/unit-2-modeling-dax-core";
+import { powerBiUnit3Lessons } from "@/data/courses/power-bi/unit-3-advanced-dax-visuals-dashboards";
+import { powerBiUnit4Lessons } from "@/data/courses/power-bi/unit-4-security-service-performance-capstone";
+import { tableauUnit1Lessons } from "@/data/courses/tableau/unit-1-foundations-first-charts";
+import { tableauUnit2Lessons } from "@/data/courses/tableau/unit-2-calculations-advanced-viz";
+import { tableauUnit3Lessons } from "@/data/courses/tableau/unit-3-dashboards-publishing-capstone";
 import { mlUnit1Lessons } from "@/data/courses/machine-learning/unit-1-foundations-supervised";
 import { mlUnit2Lessons } from "@/data/courses/machine-learning/unit-2-evaluation-unsupervised";
 import { mlUnit3Lessons } from "@/data/courses/machine-learning/unit-3-production-capstone";
@@ -252,9 +275,9 @@ import { archUnit3Lessons as swArchUnit3Lessons } from "@/data/courses/software-
 import { systemDesignUnit1Lessons } from "@/data/courses/system-design/unit-1-foundations-scaling";
 import { systemDesignUnit2Lessons } from "@/data/courses/system-design/unit-2-distributed-core";
 import { systemDesignUnit3Lessons } from "@/data/courses/system-design/unit-3-design-practice-capstone";
-import { dartUnit1Lessons } from "@/data/courses/dart/unit-1-foundations";
-import { dartUnit2Lessons } from "@/data/courses/dart/unit-2-oop-modern-dart";
-import { dartUnit3Lessons } from "@/data/courses/dart/unit-3-production-flutter-bridge";
+import { webPerformanceUnit1Lessons } from "@/data/courses/web-performance/unit-1-measure-foundations";
+import { webPerformanceUnit2Lessons } from "@/data/courses/web-performance/unit-2-frontend-optimization";
+import { webPerformanceUnit3Lessons } from "@/data/courses/web-performance/unit-3-delivery-production-capstone";
 
 /** Minimum percentage required to pass any module exam or final course exam. */
 export const PASS_SCORE_THRESHOLD = 60;
@@ -407,6 +430,17 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
         "Event loop, Promises, `async/await`, testing, and capstone.",
       lessonSlugs: jsUnit4Lessons.map((l) => l.slug),
     },
+    {
+      id: "module-5",
+      order: 5,
+      titleAr: "وحدة متقدمة: أنماط التصميم وSOLID وService Workers",
+      titleEn: "Advanced Unit: Design Patterns, SOLID & Service Workers",
+      descriptionAr:
+        "Strategy وObserver وFactory وحقن الاعتماديات، ودورة حياة Service Worker واستراتيجيات الكاش والعمل دون اتصال.",
+      descriptionEn:
+        "Strategy, Observer, Factory, and dependency injection, plus the Service Worker lifecycle, cache strategies, and offline support.",
+      lessonSlugs: jsUnit5Lessons.map((l) => l.slug),
+    },
   ],
   react: [
     {
@@ -439,6 +473,19 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "RSC, `Suspense`, routing, testing, security, and capstone.",
       lessonSlugs: reactUnit3Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-4",
+      order: 4,
+      titleAr:
+        "منظومة الإنتاج المتقدمة: التوجيه والبيانات والحالة والنماذج والأنماط",
+      titleEn:
+        "Advanced Production Ecosystem: Routing, Data, State, Forms & Patterns",
+      descriptionAr:
+        "React Router بعمق، TanStack Query، Redux Toolkit وZustand، React Hook Form مع Zod، Portals والمكوّنات المركّبة، وTypeScript مع React.",
+      descriptionEn:
+        "React Router in depth, TanStack Query, Redux Toolkit & Zustand, React Hook Form with Zod, portals & compound components, and TypeScript with React.",
+      lessonSlugs: reactUnit4Lessons.map((l) => l.slug),
     },
   ],
   python: [
@@ -474,6 +521,17 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Modern typing, `pytest`, `asyncio`, `sqlite3`/security, profiling, APIs, and capstone.",
       lessonSlugs: pythonUnit3Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-4",
+      order: 4,
+      titleAr: "جسر Python إلى الذكاء الاصطناعي",
+      titleEn: "Python Bridge to Artificial Intelligence",
+      descriptionAr:
+        "النصوص بعمق ومعالجة البيانات النصية، تصحيح الأخطاء واختبار الوحدات، التوازي العملي وبيئة `Jupyter` والحزم العلمية — بوابة اجتياز 60%.",
+      descriptionEn:
+        "Strings in depth and text processing, debugging and unit testing, practical parallelism, and the `Jupyter`/scientific-stack environment — 60% pass gate.",
+      lessonSlugs: pythonUnit4Lessons.map((l) => l.slug),
     },
   ],
   angular: [
@@ -650,6 +708,17 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
         "Core Web Vitals, CSP/CSRF/SSRF hardening, Vitest/Playwright, instrumentation, pnpm monorepo, Docker/Pages, and capstone.",
       lessonSlugs: nextjsUnit3Lessons.map((l) => l.slug),
     },
+    {
+      id: "module-4",
+      order: 4,
+      titleAr: "متقدم: طبقات التخزين المؤقت وCache Components وتعديلات الإنتاج",
+      titleEn: "Advanced: Caching Layers, Cache Components & Production Mutations",
+      descriptionAr:
+        "طبقات التخزين المؤقت الأربع (`Router Cache` و`Full Route Cache` و`staleTimes`)، ومكوّنات التخزين المؤقت في Next.js 16 (`'use cache'` و`cacheLife` و`updateTag`)، وواجهة متفائلة وتحديد معدل وعدم تكرار و`after()`. بوابة اجتياز 60%.",
+      descriptionEn:
+        "The four caching layers (Router Cache, Full Route Cache, staleTimes), Next.js 16 Cache Components ('use cache', cacheLife, updateTag), and optimistic UI, rate limiting, idempotency, and after(). 60% pass gate.",
+      lessonSlugs: nextjsUnit4Lessons.map((l) => l.slug),
+    },
   ],
   nodejs: [
     {
@@ -685,6 +754,60 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "node:test, integration testing and CI, structured logging/metrics/tracing, profiling and memory leaks, Worker Threads and cluster scaling, production deployment with graceful shutdown, and the capstone.",
       lessonSlugs: nodejsUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  nestjs: [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "الأساسيات (Foundations): لماذا NestJS وCLI ووحدات ومتحكمات ومزودون وحقن تبعيات",
+      titleEn:
+        "Foundations: Why NestJS, CLI, Modules, Controllers, Providers & Dependency Injection",
+      descriptionAr:
+        "لماذا NestJS فوق Express وTypeScript وأول API، أداة CLI وبنية مشروع وإقلاع وبادئة وإصدارات، وحدات وحدود ميزات وتصدير ومشترك وعالمي، متحكمات وتوجيه ومعاملات وحالات، مزودون وخدمات بمسؤولية واحدة، وحقن تبعيات برموز ومصانع ونطاقات ودورة حياة. محاكاة تفاعلية في الدرس الأول وبوابة وحدة 60%.",
+      descriptionEn:
+        "Why NestJS over Express and TypeScript with a first API; CLI, project structure, bootstrap, prefix, and versioning; modules, feature boundaries, exports, shared and global; controllers, routing, params, and statuses; single-responsibility providers and services; and dependency injection with tokens, factories, scopes, and lifecycle. Interactive simulation in lesson one and a 60% unit gate.",
+      lessonSlugs: nestjsUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "نواة API والأمن (API Core & Security): DTOs وتحقق وأنابيب وJWT وأدوار ومعترضات ومرشحات",
+      titleEn:
+        "API Core & Security: DTOs, Validation, Pipes, JWT, Roles, Interceptors & Filters",
+      descriptionAr:
+        "DTOs وتحقق ValidationPipe وقائمة بيضاء ضد تعيين جماعي، أنابيب تحويل وتسلسل مخرج آمن، حراس JWT وتجزئة كلمات مرور ومسارات عامة، تفويض أدوار وصلاحيات وملكية ضد IDOR، معترضات تسجيل وتغليف ومهلة، ومرشحات استثناءات ووسائط وخريطة دورة طلب. بوابة وحدة 60%.",
+      descriptionEn:
+        "DTOs and ValidationPipe with whitelist against mass assignment; transformation pipes and safe output serialization; JWT guards, password hashing, and public routes; role and permission authorization with ownership against IDOR; logging, envelope, and timeout interceptors; and exception filters, middleware, and the request lifecycle map. 60% unit gate.",
+      lessonSlugs: nestjsUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "البيانات والمنصة (Data & Platform): قاعدة وهجرات وإعدادات وملفات وتخزين وطوابير",
+      titleEn:
+        "Data & Platform: Database, Migrations, Configuration, Files, Caching & Queues",
+      descriptionAr:
+        "مقارنة TypeORM وPrisma واختيار وإعداد PostgreSQL وتجميع اتصالات، مستودعات وعلاقات وترقيم مؤشر ومعاملات ذرية، هجرات وبذر آمن وتوسع وانكماش، إعدادات بيئات وأسرار وتحقق إقلاع، رفع ملفات ببصمة محتوى وتخزين كائنات وروابط موقعة، وتخزين مؤقت Redis وطوابير BullMQ بإعادة محاولة وعدم تكرار أثر. بوابة وحدة 60%.",
+      descriptionEn:
+        "TypeORM vs Prisma comparison and choice with PostgreSQL setup and connection pooling; repositories, relations, cursor pagination, and atomic transactions; migrations, idempotent seeding, and expand-contract; environment configuration, secrets, and startup validation; file uploads with content signatures, object storage, and signed URLs; and Redis caching with BullMQ queues, retries, and idempotency. 60% unit gate.",
+      lessonSlugs: nestjsUnit3Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-4",
+      order: 4,
+      titleAr:
+        "الإنتاج والختامي (Production & Capstone): اختبار وتوثيق ومعمارية ونشر ومشروع API",
+      titleEn:
+        "Production & Capstone: Testing, Documentation, Architecture, Deployment & API Project",
+      descriptionAr:
+        "اختبار وحدة Jest بوهميات حقن وتغطية ذات معنى، اختبار e2e بـSupertest وقاعدة اختبار معزولة، توثيق Swagger/OpenAPI بعقد أخطاء ومصادقة Bearer، معمارية Modular Monolith وحدود نظيفة قبل Microservices، نشر حاوية وفحص صحة وسجلات ومراقبة وتحصين، ومشروع API متجر إنتاجي ختامي بسلّم تقييم 100 نقطة. بوابة وحدة 60% وإتقان 85%.",
+      descriptionEn:
+        "Jest unit testing with DI mocks and meaningful coverage; e2e testing with Supertest and an isolated test database; Swagger/OpenAPI documentation with error contract and Bearer auth; modular-monolith architecture and clean boundaries before microservices; container deployment, health checks, logs, observability, and hardening; and a production store API capstone with a 100-point rubric. 60% unit gate, 85% mastery.",
+      lessonSlugs: nestjsUnit4Lessons.map((l) => l.slug),
     },
   ],
   django: [
@@ -901,6 +1024,19 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Performance and cache locality, concurrency and threads, files and serialization, testing and sanitizers, CMake and packages, modern C++ and safety, and the capstone.",
       lessonSlugs: cppUnit3Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-4",
+      order: 4,
+      titleAr:
+        "وحدة متقدمة: وراثة وتعدد أشكال ونموذج ذاكرة ونطاقات وقرار اللغة",
+      titleEn:
+        "Advanced Unit: Inheritance, Memory Model, Ranges & the Language Decision",
+      descriptionAr:
+        "الوراثة وتعدد الأشكال وvtable والقطع، نموذج الذاكرة وترتيبات الذرّيات وhappens-before، فئات المكرّر وخوارزميات ranges وعروض C++23، ولماذا C++ ومتى بنقاط قوة وضعف ونظام بيئي.",
+      descriptionEn:
+        "Inheritance, polymorphism, the vtable and slicing; the memory model, atomic orderings and happens-before; iterator categories, ranges algorithms and C++23 views; and why C++ and when, with strengths, weaknesses, and ecosystem.",
+      lessonSlugs: cppUnit4Lessons.map((l) => l.slug),
     },
   ],
   csharp: [
@@ -1628,6 +1764,60 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       lessonSlugs: ccnpUnit4Lessons.map((l) => l.slug),
     },
   ],
+  "windows-security": [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "أسس نقطة النهاية (Endpoint Foundations): معمارية وسجل وأحداث وPowerShell وDefender وجدار",
+      titleEn:
+        "Endpoint Foundations: Architecture, Registry, Events, PowerShell, Defender & Firewall",
+      descriptionAr:
+        "معمارية Windows وعمليات وخدمات ورحلة دخول تفاعلية، سجل Registry ومواضع ثبات، سجلات أحداث وقنوات ومعرفات ذهبية، PowerShell إدارة وتسجيل، Defender وقواعد ASR بتدقيق وحظر، وجدار Windows بملفات وقواعد ضيقة. بوابة وحدة 60%.",
+      descriptionEn:
+        "Windows architecture, processes, services, and an interactive logon journey; Registry and persistence locations; event logs, channels, and golden IDs; PowerShell administration and logging; Defender and ASR audit/block; and Windows Firewall profiles with narrow rules. 60% unit gate.",
+      lessonSlugs: windowsUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "الصلاحيات والهوية والسياسات (Permissions, Identity & Policy): NTFS ومحلي وGPO وAD وبروتوكولات وتحصين",
+      titleEn:
+        "Permissions, Identity & Policy: NTFS, Local Accounts, GPO, AD, Protocols & Hardening",
+      descriptionAr:
+        "صلاحيات NTFS وACL ووراثة، مستخدمون ومجموعات محلية وأقل صلاحية، سياسات مجموعة وتشخيص gpresult، Active Directory وغابات ووحدات ومتحكمات، Kerberos وLDAP وNTLM بمقارنة دفاعية، وتحصين LAPS وطبقات إدارة وتعطيل بروتوكولات قديمة. بوابة وحدة 60%.",
+      descriptionEn:
+        "NTFS permissions, ACLs, and inheritance; local users/groups and least privilege; Group Policy with gpresult diagnosis; Active Directory forests, OUs, and DCs; Kerberos/LDAP/NTLM defensive comparison; and LAPS, tiering, and legacy-protocol hardening. 60% unit gate.",
+      lessonSlugs: windowsUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "المراقبة والخادم والاسترداد (Monitoring, Server & Recovery): تدقيق وSysmon وأدوار وDNS/DHCP ونسخ",
+      titleEn:
+        "Monitoring, Server & Recovery: Auditing, Sysmon, Roles, DNS/DHCP & Backup",
+      descriptionAr:
+        "سياسة تدقيق متقدمة وإعادة توجيه أحداث WEF، Sysmon بمدخل قياس أعمق، إدارة Windows Server وأدواره وتراخيص صادقة، DNS/DHCP بمدخل أمني، نسخ احتياطي واسترداد AD، وتحديثات وBitLocker وحماية اعتماد بحدود عتاد وترخيص. بوابة وحدة 60%.",
+      descriptionEn:
+        "Advanced audit policy and WEF event forwarding; Sysmon deeper-telemetry introduction; Windows Server roles with honest licensing; DNS/DHCP security introduction; backup and AD recovery; and patching, BitLocker, and credential protection with hardware/licensing limits. 60% unit gate.",
+      lessonSlugs: windowsUnit3Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-4",
+      order: 4,
+      titleAr:
+        "مختبر AD والمشروع الختامي (AD Lab & Capstone): بناء معزول وتمارين تحصين وكشف واسترداد",
+      titleEn:
+        "AD Lab & Capstone: Isolated Build, Hardening, Detection & Restore Exercises",
+      descriptionAr:
+        "بناء مختبر AD معزول خطوة خطوة، مستخدمون ووحدات وGPO تطبق وتتحقق بالأدلة، تمرين تحصين وتدقيق قبل/بعد، تمرين كشف وصيد بسيناريوهات مولدة ذاتيًا آمنة، تمرين نسخ واسترداد وتقرير، ومشروع تحصين ختامي بسلم 100 نقطة. بوابة وحدة 60%.",
+      descriptionEn:
+        "Step-by-step isolated AD lab build; users, OUs, and GPO applied and evidence-verified; before/after hardening and audit exercise; detection and hunt exercise with safe self-generated scenarios; backup/restore drill and report; and a capstone hardening project with a 100-point rubric. 60% unit gate.",
+      lessonSlugs: windowsUnit4Lessons.map((l) => l.slug),
+    },
+  ],
   "database-fundamentals": [
     {
       id: "module-1",
@@ -2116,6 +2306,136 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Storytelling with one message, result titles, highlighting, decluttering, and context-tension-decision structure; interactive Plotly charts with hover, filtering, zoom, and HTML saving; Streamlit dashboards with KPIs, sidebar filters, and reading layout; design, performance, caching, Arabic RTL, accessibility, and safe publishing without secrets; ethics of truncated axes, cherry-picking, dual axes, privacy, and aggregation; reproducible professional workflow with data dictionary, quality checks, code vs BI, and portfolio; and a capstone data story and decision dashboard with a 100-point rubric and certificate.",
       lessonSlugs: dataVisualizationUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  "ai-fundamentals": [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr: "الوكلاء والبحث (Agents & Search): تعريف وPEAS وصياغة وBFS وDFS وUCS وA*",
+      titleEn: "Agents & Search: Definition, PEAS, Formulation, BFS, DFS, UCS & A*",
+      descriptionAr:
+        "ما الذكاء الاصطناعي وتاريخه وأنواعه ضيق/عام من الصفر، وكلاء عقلانيون وبيئات وPEAS، صياغة مسائل بحث حالة/أفعال/هدف/تكلفة، بحث عرض أول وعمق أول ومتغيراته وتكلفة موحدة، وبحث جشع وA* على خرائط وشبكات بأمثلة Python قابلة تشغيل ومخرجات حرفية.",
+      descriptionEn:
+        "What AI is, its history and narrow/general types from zero; rational agents, environments and PEAS; search formulation with state, actions, goal and cost; breadth-first, depth-first and uniform-cost search; and greedy search and A* on maps and grids with runnable Python examples and literal outputs.",
+      lessonSlugs: aiUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr: "هيورستك وخصومية ومنطق (Heuristics, Adversarial & Logic): قبول وتسلق وMinimax وألفا-بيتا وقضايا وأول",
+      titleEn: "Heuristics, Adversarial & Logic: Admissibility, Hill Climbing, Minimax, Alpha-Beta, Propositional & First-Order",
+      descriptionAr:
+        "هيورستك مقبول ومتسق وموزون وثنائي الاتجاه، بحث محلي وتسلق تلال وتلدين محاكى، Minimax وألفا-بيتا ودوال تقييم وقطع، منطق قضايا وجداول صدق، استدلال وحلّ وسلاسل أمامية/خلفية، ومنطق أول بمكممات وتفسير.",
+      descriptionEn:
+        "Admissible, consistent, weighted and bidirectional heuristics; local search, hill climbing and simulated annealing; minimax, alpha-beta, evaluation functions and cutoffs; propositional logic and truth tables; inference, resolution and forward/backward chaining; and first-order logic with quantifiers and interpretation.",
+      lessonSlugs: aiUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr: "معرفة وتخطيط وختامي (Knowledge, Planning & Capstone): توحيد وأنطولوجيات وخبراء وSTRIPS وSAT",
+      titleEn: "Knowledge, Planning & Capstone: Unification, Ontologies, Expert Systems, STRIPS & SAT",
+      descriptionAr:
+        "قواعد معرفة وتوحيد واستدلال أول، شبكات دلالية وأنطولوجيات ووراثة، قواعد وأنظمة خبيرة وتفسير، تخطيط STRIPS وشروط مسبقة وآثار، استدلال آلي SAT وSMT، جسر من الذكاء الكلاسيكي إلى تعلم الآلة، ومشروع ختامي وكيل توصيل متكامل بسلّم تقييم 100 نقطة.",
+      descriptionEn:
+        "Knowledge bases, unification and first-order inference; semantic networks, ontologies and inheritance; rules, expert systems and explanation; STRIPS planning with preconditions and effects; SAT and SMT automated reasoning; the bridge from classical AI to machine learning; and an integrated delivery-agent capstone with a 100-point rubric.",
+      lessonSlugs: aiUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  "power-bi": [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "الأساس وPower Query والنمذجة (Foundations, Power Query & Modeling): مكونات واتصال وتنظيف ونجمة بقبول حرفي",
+      titleEn:
+        "Foundations, Power Query & Modeling: Components, Connection, Cleaning & Star with Literal Acceptance",
+      descriptionAr:
+        "ما Power BI ومكوناته وتراخيص Windows وحساب العمل وبدائل Tableau وLooker Studio، تثبيت Desktop وأول بطاقة 300، اتصال مصادر Import وDirectQuery، Power Query تنظيفًا ودمجًا وإلحاقًا ومحورًا ومعاملات وطي استعلام، نمذجة نجمية حقائق وأبعاد وحبة، وبناء نموذج عملي بقائمة قبول 300 و210 و90 و190 و110. بوابة وحدة 60%.",
+      descriptionEn:
+        "What Power BI and its components are, Windows/work-account licensing, and Tableau/Looker Studio alternatives; Desktop installation and first 300 card; connecting sources with Import and DirectQuery; Power Query cleaning, merge, append, pivot, parameters, and query folding; star modeling with facts, dimensions, and grain; and a hands-on model build with acceptance list 300, 210, 90, 190, 110. 60% unit gate.",
+      lessonSlugs: powerBiUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "العلاقات وDAX الأساسي (Relationships & Core DAX): سياقات وCALCULATE وذكاء وقت",
+      titleEn:
+        "Relationships & Core DAX: Contexts, CALCULATE & Time Intelligence",
+      descriptionAr:
+        "علاقات واحد-لكثير واتجاه فلترة وعضو فارغ، جدول تواريخ متصل مميز وتسلسلات وسنة مالية، أعمدة محسوبة مقابل مقاييس وهامش 36%، سياقا صف وفلترة وانتقال سياق، CALCULATE وحصة Sara ‏53.33%، دوال تجميع وعلاقات وعد مميز، وذكاء وقت YTD فبراير 230 ونمو سنوي 228.57%. بوابة وحدة 60%.",
+      descriptionEn:
+        "One-to-many relationships, cross-filter direction, and blank member; contiguous marked date table, hierarchies, and fiscal year; calculated columns versus measures and 36% margin; row/filter context and context transition; CALCULATE and Sara's 53.33% share; aggregation and relationship functions with distinct count; and time intelligence with February YTD 230 and YoY 228.57%. 60% unit gate.",
+      lessonSlugs: powerBiUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "DAX متقدم وتصورات ولوحات (Advanced DAX, Visuals & Dashboards): ترتيب وتفاعل وKPI",
+      titleEn:
+        "Advanced DAX, Visuals & Dashboards: Ranking, Interaction & KPIs",
+      descriptionAr:
+        "متغيرات ومكرّرات متداخلة بحذر، ترتيب RANKX وأعلى عميلين 250 بتركيز 83.33%، تراكمي ومتوسط متحرك وشبه إضافي وWhat-if، اختيار تصورات بسؤال عمل، تنسيق وسمات وإمكانية وصول وعربي RTL، Drill-through وBookmarks وTooltips وSlicers متزامنة، ولوحة تنفيذية KPI بهدف وفرق وخطر. بوابة وحدة 60%.",
+      descriptionEn:
+        "Variables and carefully nested iterators; RANKX ranking and top-two customers 250 at 83.33% concentration; cumulative, moving average, semi-additive, and what-if; visual selection by business question; formatting, themes, accessibility, and Arabic RTL; drill-through, bookmarks, tooltips, and synced slicers; and an executive KPI dashboard with target, variance, and risk. 60% unit gate.",
+      lessonSlugs: powerBiUnit3Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-4",
+      order: 4,
+      titleAr:
+        "الأمن والخدمة والأداء والختامي (Security, Service, Performance & Capstone): RLS ونشر وحوكمة ولوحة تنفيذية",
+      titleEn:
+        "Security, Service, Performance & Capstone: RLS, Publishing, Governance & Executive Dashboard",
+      descriptionAr:
+        "أمن صفوف ثابت شمال 210 وجنوب 90 وديناميكي بـUSERPRINCIPALNAME وجدول صلاحيات محكوم، خدمة نشر ومساحات Dev/Test/Prod وتطبيقات مستهلكين، تحديث مجدول وبوابة بيانات لمصادر داخلية، تحسين أداء نموذج VertiPaq وتقارير وDAX وحوكمة مالك وتصديق ومراجعة، ومشروع لوحة تنفيذية ختامي بسلّم 100 نقطة وعرض نتيجة وخطر وتوصية. بوابة وحدة 60%.",
+      descriptionEn:
+        "Static row-level security North 210 and South 90 and dynamic RLS with USERPRINCIPALNAME and a governed permissions table; service publishing with Dev/Test/Prod workspaces and consumer apps; scheduled refresh and data gateway for internal sources; VertiPaq model, report, and DAX performance optimization with owner/certification/review governance; and an executive dashboard capstone with 100-point rubric and result/risk/recommendation presentation. 60% unit gate.",
+      lessonSlugs: powerBiUnit4Lessons.map((l) => l.slug),
+    },
+  ],
+  tableau: [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "الأساسيات وأول رسم (Foundations & First Chart): إصدارات واتصال وعلاقات ومستخلصات وأبعاد ورسوم وفلاتر",
+      titleEn:
+        "Foundations & First Chart: Editions, Connection, Relationships, Extracts, Dimensions, Charts & Filters",
+      descriptionAr:
+        "ما Tableau وإصداراته بصدق كلفة وخصوصية وأول رسم أعمدة، اتصال ملفات وقواعد وتنظيف Data Interpreter وPivot، علاقات وJoins وBlends وUnions بلا تضخيم، مستخلصات Hyper مقابل حي وتحديث، أبعاد ومقاييس ومنفصل ومتصل، رسوم أساسية واختيارها بسؤال عمل، وفلاتر وترتيب تنفيذها وسياق Top N وفرز وتجميع، ببوابة وحدة 60%.",
+      descriptionEn:
+        "What Tableau and its editions are with honest cost and privacy, first bar chart; connecting files and databases with Data Interpreter and pivot cleanup; relationships, joins, blends, and unions without inflation; Hyper extracts vs live and refresh; dimensions, measures, discrete and continuous; basic charts chosen by business question; and filters in execution order with Top N context, sorting, and grouping, with a 60% unit gate.",
+      lessonSlugs: tableauUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "الحسابات والتصور المتقدم (Calculations & Advanced Viz): منطق ونص وتاريخ وجدولي وLOD ومعاملات ومجموعات وخرائط",
+      titleEn:
+        "Calculations & Advanced Viz: Logic, String, Date, Table Calculations, LOD, Parameters, Sets & Maps",
+      descriptionAr:
+        "حقول محسوبة ومنطق IF وCASE وربح وهامش محمي، دوال نص وتاريخ وتجميع صفي مقابل تجميعي، حسابات جدولية تراكمية وترتيب ونسبة بعنوانة وتقسيم، تعبيرات LOD بـFIXED وINCLUDE وEXCLUDE وتفاعل فلاتر وسياق، معاملات ماذا لو وعتبات ديناميكية، مجموعات Top N وشرائح مركبة، وخرائط بمعدلات عادلة ورسوم حرارية ورصاصة وصندوق ومحور مزدوج بحذر، ببوابة وحدة 60%.",
+      descriptionEn:
+        "Calculated fields with IF and CASE logic and guarded profit/margin; string, date, and row-vs-aggregate functions; table calculations for running total, rank, and share with addressing and partitioning; LOD expressions with FIXED, INCLUDE, EXCLUDE and filter/context interaction; what-if parameters and dynamic thresholds; Top N sets and compound segments; and fair-rate maps with heatmap, bullet, box, and careful dual-axis charts, with a 60% unit gate.",
+      lessonSlugs: tableauUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "لوحات ونشر وختامي (Dashboards, Publishing & Capstone): تصميم وتفاعل وقصص وصلاحيات وأداء ومقارنة Power BI",
+      titleEn:
+        "Dashboards, Publishing & Capstone: Design, Actions, Stories, Permissions, Performance & Power BI Comparison",
+      descriptionAr:
+        "تصميم لوحات مؤشرات بتسلسل بصري وحاويات وتخطيطات أجهزة، تفاعلات فلتر وتمييز وروابط ومعاملات ومجموعات بالنقر، قصص سردية بنقاط وتعليقات وعناوين نتائج، نشر Public وCloud وServer بصلاحيات وأمن صفوف واشتراكات وتنبيهات، تحسين أداء بقياس مسجل، مقارنة Power BI وTableau واختيار أداة بمعايير موزونة وتجربة إثبات وبدائل مجانية، ومشروع ختامي لوحة تفاعلية كاملة بسلم تقييم 100 نقطة ومعرض أعمال وشهادة، ببوابة وحدة 60%.",
+      descriptionEn:
+        "Dashboard design with visual hierarchy, containers, and device layouts; filter, highlight, URL, parameter, and set click actions; narrative stories with points, annotations, and result titles; Public, Cloud, and Server publishing with permissions, row security, subscriptions, and alerts; measured performance optimization; Power BI vs Tableau comparison and weighted tool choice with proof trial and free alternatives; and a complete interactive dashboard capstone with a 100-point rubric, portfolio, and certificate, with a 60% unit gate.",
+      lessonSlugs: tableauUnit3Lessons.map((l) => l.slug),
     },
   ],
   "machine-learning": [
@@ -3551,45 +3871,45 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       lessonSlugs: systemDesignUnit3Lessons.map((l) => l.slug),
     },
   ],
-  dart: [
+  "web-performance": [
     {
       id: "module-1",
       order: 1,
       titleAr:
-        "الأساسيات (Foundations): لماذا Dart ومتغيرات وأمان null وتحكم ودوال ومجموعات",
+        "الأساسيات والقياس (Foundations & Measurement): كلفة بطء ومسار حرج وCore Web Vitals وقياس ميداني ومخبري وأدوات",
       titleEn:
-        "Foundations: Why Dart, Variables, Null Safety, Control Flow, Functions & Collections",
+        "Foundations & Measurement: Cost of Slowness, Critical Path, Core Web Vitals, Field and Lab Measurement, and Tools",
       descriptionAr:
-        "لماذا Dart ومتى وعلاقتها بـFlutter وإعداد DartPad وSDK وأول برنامج، متغيرات وأنواع واستنتاج وfinal وconst، أمان من null بعمق late وrequired و! و?. و??، تحكم وحلقات وتعبير switch، دوال وإغلاقات ومعاملات مسماة واختيارية، مجموعات list وset وmap وانتشار وcollection-if/for، وعمليات وظيفية map وwhere وfold وsort. محاكاة تفاعلية في الدرس الأول وبوابة وحدة 60%.",
+        "لماذا أداء الويب وكلفته على العمل والمستخدم بلا أرقام مخترعة، خط أنابيب عرض ومسار حرج من HTML إلى بكسلات، مقاييس LCP وINP وCLS بحدود p75 وتفكيك مراحلها، قياس ميداني ومخبري ونسب مئوية وCrUX وweb-vitals، Lighthouse بفرص وتشخيصات بلا عبادة درجة، لوحة Performance في DevTools ومهام طويلة، وWebPageTest وقراءة شلال وسلاسل اكتشاف وزيارة متكررة. بوابة وحدة 60%.",
       descriptionEn:
-        "Why Dart, when to use it, its Flutter relationship, DartPad/SDK setup and a first program; variables, types, inference, final and const; deep null safety with late, required, !, ?. and ??; control flow, loops and switch expressions; functions, closures and named/optional parameters; list/set/map collections with spread and collection-if/for; and functional map/where/fold/sort operations. First-lesson interactive simulation and a 60% unit gate.",
-      lessonSlugs: dartUnit1Lessons.map((l) => l.slug),
+        "Why web performance and its business and user cost without invented numbers; rendering pipeline and critical path from HTML to pixels; LCP, INP, and CLS metrics with p75 thresholds and phase decomposition; field versus lab measurement with percentiles, CrUX, and web-vitals; Lighthouse opportunities and diagnostics without score worship; DevTools Performance panel and long tasks; and WebPageTest waterfall reading, discovery chains, and repeat view. 60% unit gate.",
+      lessonSlugs: webPerformanceUnit1Lessons.map((l) => l.slug),
     },
     {
       id: "module-2",
       order: 2,
       titleAr:
-        "الكائنية وDart الحديثة (OOP & Modern Dart): classes ووراثة وmixins وpatterns وgenerics وasync",
+        "تحسين الواجهة (Frontend Optimization): حزمة وتقسيم وكسل وهز وصور وخطوط ومهام وعمال وكاش",
       titleEn:
-        "OOP & Modern Dart: Classes, Inheritance, Mixins, Patterns, Generics & Async",
+        "Frontend Optimization: Bundle, Splitting, Laziness, Shaking, Images, Fonts, Tasks, Workers, and Cache",
       descriptionAr:
-        "classes وconstructors بأنواعها وfactory وconst وخصوصية، وراثة وabstract وinterfaces وتعدد أشكال، mixins وextensions، enums محسّنة وrecords وpatterns وتفكيك، generics وحدودها، معالجة أخطاء try وon وrethrow واستثناءات مخصصة، وasync وfutures وawait وFuture.wait ومهلات. بوابة وحدة 60%.",
+        "تحليل حزمة وتقسيم كود حسب مسار ومكون ثقيل، تحميل كسول لأسفل الشاشة وهز شجرة كود ميت، صور حديثة AVIF وWebP متجاوبة بـsrcset وsizes واتجاه فني، خطوط ويب بأوزان قليلة وتلميحات preload وpreconnect بلا إسراف، مهام JavaScript طويلة وخيط رئيسي وتقسيم وتسليم، عمال ويب لنقل حساب ثقيل خارج خيط رئيسي، وتخزين HTTP بترويسات وبصمات أسماء واستراتيجية أصول ومستندات وAPI. بوابة وحدة 60%.",
       descriptionEn:
-        "Classes and every constructor kind including factory and const, plus privacy; inheritance, abstract classes, interfaces and polymorphism; mixins and extensions; enhanced enums, records, patterns and destructuring; generics and bounds; error handling with try/on/rethrow and custom exceptions; and async, futures, await, Future.wait and timeouts. 60% unit gate.",
-      lessonSlugs: dartUnit2Lessons.map((l) => l.slug),
+        "Bundle analysis and code splitting by route and heavy component; lazy loading below the fold and tree shaking dead code; modern AVIF/WebP responsive images with srcset, sizes, and art direction; web fonts with few weights and preload/preconnect hints without waste; long JavaScript tasks, main thread, splitting, and yielding; web workers moving heavy computation off the main thread; and HTTP caching with headers, filename fingerprints, and asset/document/API strategy. 60% unit gate.",
+      lessonSlugs: webPerformanceUnit2Lessons.map((l) => l.slug),
     },
     {
       id: "module-3",
       order: 3,
       titleAr:
-        "الإنتاج وجسر Flutter (Production & Flutter Bridge): streams وJSON وحزم واختبار ومشروع ختامي",
+        "التوصيل والخادم والإنتاج والختامي (Delivery, Backend, Production & Capstone): CDN وضغط وAPI وحمل ومراقبة وميزانية وتدقيق",
       titleEn:
-        "Production & Flutter Bridge: Streams, JSON, Packages, Testing & Capstone",
+        "Delivery, Backend, Production & Capstone: CDN, Compression, API, Load, Monitoring, Budget, and Audit",
       descriptionAr:
-        "streams وStreamController وإلغاء اشتراك وبث متعدد، ملفات وJSON ونماذج fromJson وtoJson آمنة الأنواع، حزم pub وpubspec وإصدارات دلالية وhttp، اختبار package:test ومجموعات وتجهيز، محلل ومنسق وتوثيق dart doc، جسر صريح إلى Flutter يفرّق اللغة عن الإطار وwidgets وStatefulWidget، ومشروع ختامي وحدة تحكم مدير مهام بحفظ JSON واختبارات وسلّم تقييم 100 نقطة وشهادة. بوابة وحدة 60%.",
+        "شبكات توصيل محتوى وحافة وعمال خدمة باستراتيجيات كاش وتحديث آمن، ضغط Brotli وgzip وبروتوكولات HTTP/2 وHTTP/3، أداء API وقاعدة بيانات من N+1 وفهارس وتجميع اتصالات وحمولة، اختبار حمل k6 بمستخدمين افتراضيين وعتبات وقراءة نسب مئوية بتصريح وأمان، مراقبة مستخدم حقيقي RUM وبروفايل إنتاجي وتنبيه تراجع، ميزانيات أداء وبوابات CI تمنع تراجعًا قبل نشر، ومشروع ختامي تدقيق أداء موقع حقيقي البنية بسلّم تقييم مئة نقطة وشهادة. بوابة وحدة 60%.",
       descriptionEn:
-        "Streams, StreamController, subscription cancellation and broadcast; files, JSON and type-safe fromJson/toJson models; pub packages, pubspec, semantic versioning and http; package:test testing with groups and setup; analyzer, formatter and dart doc; an explicit Flutter bridge separating language from framework with widgets and StatefulWidget; and a console task-manager capstone with JSON persistence, tests, a 100-point rubric and a certificate. 60% unit gate.",
-      lessonSlugs: dartUnit3Lessons.map((l) => l.slug),
+        "CDN edge and service workers with cache strategies and safe updating; Brotli/gzip compression and HTTP/2 and HTTP/3 protocols; API and database performance from N+1, indexes, connection pooling, and payload; k6 load testing with virtual users, thresholds, and percentile reading under authorization and safety; real-user monitoring, production profiling, and regression alerting; performance budgets and CI gates preventing regression before release; and a capstone audit of a real-structured site with a 100-point rubric and certificate. 60% unit gate.",
+      lessonSlugs: webPerformanceUnit3Lessons.map((l) => l.slug),
     },
   ],
 };
