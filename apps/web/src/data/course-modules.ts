@@ -107,6 +107,7 @@ import { socUnit3Lessons } from "@/data/courses/soc-incident-response/unit-3-rec
 import { cloudSecurityUnit1Lessons } from "@/data/courses/cloud-security/unit-1-foundations-identity";
 import { cloudSecurityUnit2Lessons } from "@/data/courses/cloud-security/unit-2-platform-devsecops";
 import { cloudSecurityUnit3Lessons } from "@/data/courses/cloud-security/unit-3-operations-governance";
+import { cloudSecurityUnit4Lessons } from "@/data/courses/cloud-security/unit-4-deep-dive-labs";
 import { ccnpUnit1Lessons } from "@/data/courses/ccnp/unit-1-enterprise-switching";
 import { ccnpUnit2Lessons } from "@/data/courses/ccnp/unit-2-advanced-routing";
 import { ccnpUnit3Lessons } from "@/data/courses/ccnp/unit-3-wan-security-qos";
@@ -1569,6 +1570,19 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "CSPM/CNAPP posture management, attack paths, source remediation, and guardrails; managed detection engineering, custom rules, SIEM signal correlation, and safe simulation; cloud incident response with playbooks, identity containment, evidence preservation, and clean recovery; compliance and governance across CIS, NIST, ISO 27001, and SOC 2 with data residency, continuous evidence, and a risk register; zero trust, ZTNA, multi-cloud, and shadow SaaS; secure architecture review with trust boundaries, threat modeling, trade-off decisions, and authorized testing; and a capstone audited secure landing zone with a 100-point rubric and certificate.",
       lessonSlugs: cloudSecurityUnit3Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-4",
+      order: 4,
+      titleAr:
+        "تعمّق تطبيقي ومختبرات حرفية (Applied Deep-Dive Labs): نائب مرتبك وحدود صلاحيات وقفل كائنات وAzure وGCP وجنائيات وkubectl",
+      titleEn:
+        "Applied Deep-Dive Labs: Confused Deputy, Permission Boundaries, Object Lock, Azure, GCP, Forensics & kubectl",
+      descriptionAr:
+        "وحدة بعدية بعد الدروس الأساسية والمشروع الختامي دون تغيير ترتيبها: مشكلة النائب المرتبك ودفاعا المعرّف الخارجي وشروط المصدر وحدود الصلاحيات بمحاكاة حرفية، قفل الكائنات بنمطي حوكمة وامتثال وحجز قانوني وMFA Delete مع تحذيرات كلفة، مختبرا Azure وGoogle Cloud بأوامر az وgcloud حرفية المخرجات لفحص الأدوار وحظر التخزين العام، وجنائيات سحابية بحفظ ولقطات وبصمات وسلسلة حيازة وتحقيق Kubernetes بأوامر kubectl من الخارج أولًا، وكل مختبر مصرح فقط وينتهي بحذف موارده والتحقق.",
+      descriptionEn:
+        "An appended unit after the core lessons and capstone without changing their order: the confused deputy problem with External ID and source-condition defenses and permission boundaries proven by literal simulation; Object Lock in governance and compliance modes with legal hold and MFA Delete plus cost warnings; Azure and Google Cloud labs with literal az and gcloud output for role inspection and public-storage blocking; and cloud forensics with preservation, snapshots, hashes, chain of custody, and outside-first kubectl Kubernetes investigation—every lab authorized-only and ending with resource deletion and verification.",
+      lessonSlugs: cloudSecurityUnit4Lessons.map((l) => l.slug),
     },
   ],
   ccnp: [
