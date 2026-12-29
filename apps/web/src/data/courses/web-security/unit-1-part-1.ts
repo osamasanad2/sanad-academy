@@ -8,18 +8,18 @@ export const webSecurityUnit1Part1Lessons: CourseLesson[] = [
     titleEn:
       "Web security mindset and threat modeling: trust boundaries and an attacker who thinks in inputs",
     summaryAr:
-      "مدخل كورس أمن تطبيقات الويب رابع كورسات مجال الأمن السيبراني والشبكات بعد أساسيات الشبكات وLinux ومدخل إلى الأمن السيبراني. تطبيق الويب باب مفتوح للعالم كله: كل حقل وبارامتر وترويسة وملف مرفوع مدخل قد يصمم المهاجم قيمته. نبني هنا عقلية المدافع: رسم حدود الثقة، وتتبع رحلة الطلب من المتصفح إلى قاعدة البيانات، ونمذجة تهديدات عملية بأسئلة STRIDE قبل كتابة سطر واحد، بأخلاقية صارمة: دفاع واختبار مصرح فقط.",
+      "مرحبًا بك في أمن تطبيقات الويب. تطبيق الويب باب مفتوح للعالم كله: كل حقل وبارامتر وترويسة وملف مرفوع مدخل قد يصمم المهاجم قيمته. نبني هنا عقلية المدافع: رسم حدود الثقة، وتتبع رحلة الطلب من المتصفح إلى قاعدة البيانات، ونمذجة تهديدات عملية بأسئلة STRIDE قبل كتابة سطر واحد، بأخلاقية صارمة: دفاع واختبار مصرح فقط.",
     summaryEn:
-      "Entry to Web Application Security, fourth in the cybersecurity and networking domain after Networking Fundamentals, Linux, and Introduction to Cybersecurity. A web app is a door open to the whole world: every field, parameter, header, and uploaded file is an input whose value an attacker may design. Here we build the defender's mindset: drawing trust boundaries, tracing a request from browser to database, and practical threat modeling with STRIDE questions before writing a line of code, under strict ethics: defense and authorized testing only.",
+      "Welcome to Web Application Security. A web app is a door open to the whole world: every field, parameter, header, and uploaded file is an input whose value an attacker may design. Here we build the defender's mindset: drawing trust boundaries, tracing a request from browser to database, and practical threat modeling with STRIDE questions before writing a line of code, under strict ethics: defense and authorized testing only.",
     duration: "100 دقيقة",
     source: "https://owasp.org/www-project-top-ten/",
     prerequisitesAr: [
-      "موضع الكورس: مجال الأمن السيبراني والشبكات بعد الشبكات وLinux ومدخل الأمن السيبراني؛ نفترض HTML وJavaScript وأساسيات HTTP وباك إند بلغة ما.",
+      "يفيدك قبل هذا الدرس إلمام بالشبكات وLinux ومدخل الأمن السيبراني، ونفترض HTML وJavaScript وأساسيات HTTP وباك إند بلغة ما.",
       "أخلاقية صارمة: كل تطبيق واختبار في هذا الكورس على تطبيقاتك ومختبرك المعزول أو بنطاق مكتوب مصرح؛ لا استهداف لأي موقع لا تملك إذنًا صريحًا به.",
       "منظور دفاعي: نفهم كيف يفكر المهاجم لنغلق الأبواب ونكتب كودًا آمنًا، لا لاستغلال أنظمة الآخرين.",
     ],
     prerequisitesEn: [
-      "Course placement: cybersecurity and networking domain after Networking, Linux, and Cybersecurity Foundations; HTML, JavaScript, HTTP basics, and some backend language assumed.",
+      "Networking, Linux, and cybersecurity foundations help before this lesson; HTML, JavaScript, HTTP basics, and some backend language are assumed.",
       "Strict ethics: every exercise and test in this course targets your own apps, your isolated lab, or a written authorized scope; never target any site without explicit permission.",
       "Defensive lens: we learn how attackers think to close doors and write secure code, not to exploit other people's systems.",
     ],
@@ -586,26 +586,33 @@ data leak -> authorization per object + encryption at rest + audit log`,
           ar: [
             "تحكم وصول مكسور: تغيير /invoice/100 إلى /invoice/101 يعرض فاتورة غيرك؛ الضابط تفويض كائن على الخادم. حقن: بحث يبني SQL بدمج النص؛ الضابط استعلام مُعامَل. إعداد خاطئ: لوحة إدارة بكلمة افتراضية؛ الضابط تغيير الافتراضيات وتقوية الإعداد. مكونات ضعيفة: مكتبة قديمة بثغرة منشورة؛ الضابط جرد وتحديث مستمر.",
             "فشل مصادقة: دخول بلا حد محاولات يسمح بحشو كلمات مسربة؛ الضابط حد معدل وMFA. SSRF: ميزة «اجلب رابطًا» تصل لخدمة داخلية؛ الضابط قائمة سماح وجهات. تسجيل غائب: لا سجل لمن غيّر الصلاحيات؛ الضابط سجل تدقيق وتنبيهات. كل مثال درس كامل قادم.",
+            "العائلات الثلاث التي تُنسى غالبًا: فشل التشفير (A02) كحفظ كلمات المرور بنص صريح أو نقل بيانات حساسة بلا TLS؛ والضابط تجزئة قوية بكلمات مرور وTLS في كل مكان. التصميم غير الآمن (A04) كغياب حد معدل على استرداد كلمة المرور منذ التصميم لا كخطأ برمجي؛ والضابط نمذجة تهديدات وحالات إساءة قبل البناء. فشل سلامة البرمجيات والبيانات (A08) كتحديث يصل دون توقيع أو فك تسلسل بيانات غير موثوقة؛ والضابط توقيع التحديثات والتحقق من سلامة التبعيات. الجدول التالي يعرض العائلات العشر كلها بأسمائها الإنجليزية الرسمية وضابطها الأول ودرس تعميقها.",
           ],
           en: [
             "Broken access: changing /invoice/100 to /invoice/101 shows another's invoice; control is server-side object authorization. Injection: search building SQL by string concatenation; control is parameterized queries. Misconfiguration: admin panel with default password; control is changing defaults and hardening config. Vulnerable components: old library with a published flaw; control is inventory and continuous updating.",
             "Auth failure: login without throttling allows credential stuffing; control is rate limiting and MFA. SSRF: a 'fetch this URL' feature reaching an internal service; control is a destination allowlist. Missing logging: no record of who changed permissions; control is audit log and alerts. Each example is a full coming lesson.",
+            "The three families most often forgotten: cryptographic failures (A02), such as storing passwords in plain text or moving sensitive data without TLS; the control is strong password hashing and TLS everywhere. Insecure design (A04), such as no rate limit on password recovery by design rather than by coding error; the control is threat modeling and abuse cases before building. Software and data integrity failures (A08), such as an unsigned update or deserializing untrusted data; the control is signed updates and verified dependency integrity. The table below shows all ten families with their official English names, first control, and deepening lesson.",
           ],
         },
         code: {
           language: "python",
           snippet:
-            '# OWASP Top 10 كهيكل قائمة إصدار\nchecklist = [\n    ("A01 broken access", "object-level authz tests pass"),\n    ("A03 injection", "parameterized queries everywhere"),\n    ("A05 misconfig", "headers + no defaults + no verbose errors"),\n    ("A07 auth failures", "rate limit + MFA + session expiry"),\n    ("A10 SSRF", "outbound allowlist enforced"),\n]\nfor item, evidence in checklist:\n    print(f"[ ] {item:22s} evidence: {evidence}")',
+            '# OWASP Top 10 كهيكل قائمة إصدار: عائلة ودليل لكل سطر\nchecklist = [\n    ("A01 Broken Access Control", "object-level authz tests pass"),\n    ("A02 Cryptographic Failures", "argon2 hashes + TLS everywhere"),\n    ("A03 Injection", "parameterized queries + output encoding"),\n    ("A04 Insecure Design", "threat model + abuse cases reviewed"),\n    ("A05 Security Misconfiguration", "headers set, no defaults, quiet errors"),\n    ("A06 Vulnerable Components", "inventory + updates within SLA"),\n    ("A07 Auth Failures", "rate limit + MFA + session expiry"),\n    ("A08 Integrity Failures", "signed updates + verified dependencies"),\n    ("A09 Logging Failures", "audit log + alerts tested"),\n    ("A10 SSRF", "outbound allowlist enforced"),\n]\nfor item, evidence in checklist:\n    print(f"[ ] {item:32s} evidence: {evidence}")',
           explanation: {
             ar: "قائمة فحص بأدلة لا بانطباعات.",
             en: "A checklist with evidence, not impressions.",
           },
           expectedOutput:
-            `[ ] A01 broken access      evidence: object-level authz tests pass
-[ ] A03 injection          evidence: parameterized queries everywhere
-[ ] A05 misconfig          evidence: headers + no defaults + no verbose errors
-[ ] A07 auth failures      evidence: rate limit + MFA + session expiry
-[ ] A10 SSRF               evidence: outbound allowlist enforced`,
+            `[ ] A01 Broken Access Control        evidence: object-level authz tests pass
+[ ] A02 Cryptographic Failures       evidence: argon2 hashes + TLS everywhere
+[ ] A03 Injection                    evidence: parameterized queries + output encoding
+[ ] A04 Insecure Design              evidence: threat model + abuse cases reviewed
+[ ] A05 Security Misconfiguration    evidence: headers set, no defaults, quiet errors
+[ ] A06 Vulnerable Components        evidence: inventory + updates within SLA
+[ ] A07 Auth Failures                evidence: rate limit + MFA + session expiry
+[ ] A08 Integrity Failures           evidence: signed updates + verified dependencies
+[ ] A09 Logging Failures             evidence: audit log + alerts tested
+[ ] A10 SSRF                         evidence: outbound allowlist enforced`,
         },
         table: {
           title: {
@@ -618,52 +625,44 @@ data leak -> authorization per object + encryption at rest + audit log`,
           },
           rows: [
             {
-              cellsAr: [
-                "تحكم وصول مكسور",
-                "تفويض كائن على الخادم",
-                "درس التفويض وIDOR",
-              ],
-              cellsEn: [
-                "Broken access control",
-                "Server object authorization",
-                "Authorization & IDOR lesson",
-              ],
+              cellsAr: ["A01 تحكم وصول مكسور", "تفويض كائن وعملية على الخادم", "درس التفويض وIDOR"],
+              cellsEn: ["A01 Broken Access Control", "Server-side object and function authorization", "Authorization & IDOR lesson"],
             },
             {
-              cellsAr: [
-                "حقن وXSS",
-                "استعلام مُعامَل وترميز مخرجات",
-                "درسا SQLi وXSS",
-              ],
-              cellsEn: [
-                "Injection & XSS",
-                "Parameterized queries, output encoding",
-                "SQLi and XSS lessons",
-              ],
+              cellsAr: ["A02 فشل التشفير", "تجزئة قوية وTLS وحماية مفاتيح", "درس الأسرار والتشفير"],
+              cellsEn: ["A02 Cryptographic Failures", "Strong hashing, TLS, key protection", "Secrets & cryptography lesson"],
             },
             {
-              cellsAr: [
-                "فشل مصادقة وجلسات",
-                "حد معدل وMFA وجلسات آمنة",
-                "درسا المصادقة والجلسات",
-              ],
-              cellsEn: [
-                "Auth & session failures",
-                "Rate limiting, MFA, secure sessions",
-                "Authentication and sessions lessons",
-              ],
+              cellsAr: ["A03 حقن", "استعلام مُعامَل وترميز مخرجات سياقي", "درسا SQLi وXSS"],
+              cellsEn: ["A03 Injection", "Parameterized queries, contextual output encoding", "SQLi and XSS lessons"],
             },
             {
-              cellsAr: [
-                "SSRF وإعداد خاطئ",
-                "قائمة سماح وترويسات أمان",
-                "درسا SSRF والترويسات",
-              ],
-              cellsEn: [
-                "SSRF & misconfiguration",
-                "Allowlists, security headers",
-                "SSRF and headers lessons",
-              ],
+              cellsAr: ["A04 تصميم غير آمن", "نمذجة تهديدات وحالات إساءة وحدود معدل", "درس التصميم الآمن ومنطق الأعمال"],
+              cellsEn: ["A04 Insecure Design", "Threat modeling, abuse cases, rate limits", "Secure design & business logic lesson"],
+            },
+            {
+              cellsAr: ["A05 إعداد خاطئ", "ترويسات أمان ولا افتراضيات ولا أخطاء مفصلة", "درس الترويسات وCSP وTLS"],
+              cellsEn: ["A05 Security Misconfiguration", "Security headers, no defaults, quiet errors", "Headers, CSP & TLS lesson"],
+            },
+            {
+              cellsAr: ["A06 مكونات ضعيفة قديمة", "جرد تبعيات وتحديث ضمن مهلة", "درس التبعيات وسلسلة الإمداد"],
+              cellsEn: ["A06 Vulnerable and Outdated Components", "Dependency inventory, updates within an SLA", "Dependencies & supply chain lesson"],
+            },
+            {
+              cellsAr: ["A07 فشل مصادقة", "حد معدل وMFA وجلسات آمنة", "درسا المصادقة والجلسات"],
+              cellsEn: ["A07 Identification and Authentication Failures", "Rate limiting, MFA, secure sessions", "Authentication and sessions lessons"],
+            },
+            {
+              cellsAr: ["A08 فشل سلامة البرمجيات والبيانات", "تحديثات موقعة وتكامل موثّق", "درس سلسلة الإمداد والإعدادات"],
+              cellsEn: ["A08 Software and Data Integrity Failures", "Signed updates, verified integrity", "Supply chain & configuration lesson"],
+            },
+            {
+              cellsAr: ["A09 فشل التسجيل والمراقبة", "سجل تدقيق وتنبيهات مختبرة", "درس التسجيل والاستجابة"],
+              cellsEn: ["A09 Security Logging and Monitoring Failures", "Audit log and tested alerts", "Logging & incident response lesson"],
+            },
+            {
+              cellsAr: ["A10 تزوير طلبات من جهة الخادم SSRF", "قائمة سماح وجهات وعزل شبكي", "درس SSRF"],
+              cellsEn: ["A10 Server-Side Request Forgery (SSRF)", "Destination allowlist and network isolation", "SSRF lesson"],
             },
           ],
         },

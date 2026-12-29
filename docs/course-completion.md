@@ -132,6 +132,8 @@
 | ✅ متاح (available)   | مبادئ التشفير (Cryptography fundamentals)                                   | `cryptography`              |
 | ✅ متاح (available) | أمن الحوسبة السحابية (Cloud security)                                       | `cloud-security`            |
 
+> مراجعة cybersecurity-foundations + web-security مقابل خطة الأمن السيبراني (2026-12-29، فرع `feat/cyber-web-security-review`): الكورسان عميقان أصلًا (18 و21 درسًا) فلم تُكسر دروس منشورة ولم تُضف دروس جديدة؛ سُدت فجوات حقيقية فقط: جدول OWASP Top 10 اكتمل من 4 صفوف مجمعة إلى العائلات العشر A01–A10 بأسمائها الرسمية وضابطها الأول ودرس تعميقها مع قائمة إصدار بعشرة أسطر ومخرجات حرفية، وأقسام أدوات ملموسة جديدة بمخرجات حرفية سطرًا سطرًا (SPF/DKIM/DMARC وتزييف الذكاء الاصطناعي في درس التصيد، Nmap وWireshark في أمن الشبكات، journalctl وعارض أحداث Windows وSysmon في السجلات، خريطة Kali/Nmap/Wireshark/Burp/ZAP/Metasploit في المختبر الآمن، Burp Suite وOWASP ZAP وSemgrep وTrivy وPortSwigger وDVWA/Juice Shop المحلي في الاختبار الأمني) كلها بمختبرات مصرحة فقط، و10 تفاعليات عمليات جديدة (5 لكل كورس؛ التغطية 8/18 و6/21) في `lesson-interactives-cyber-web-review.ts`، وتنظيف صياغة ترتيب داخلية من ملخصي الدرس الأول ومتطلباته في الكورسين. الدمج بعد CI أخضر بيد قطار الدمج.
+
 ## قواعد البيانات — Databases (3/4)
 
 | الحالة              | الكورس                                             | Slug                    |

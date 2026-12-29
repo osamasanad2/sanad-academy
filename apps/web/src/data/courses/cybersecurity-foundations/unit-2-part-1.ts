@@ -221,6 +221,46 @@ export const cybersecurityUnit2Part1Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "أدوات ملموسة في مختبرك: Nmap لرؤية منافذك وWireshark لقراءة حزمك",
+          en: "Concrete tools in your lab: Nmap to see your ports and Wireshark to read your packets",
+        },
+        paragraphs: {
+          ar: [
+            "Nmap أداة مسح منافذ: تسأل جهازًا «ما الخدمات المستمعة عندك؟» وهي أول ما يستخدمه المدافع لجرد سطح هجومه. شغّلها هنا على آلة افتراضية في مختبرك المعزول فقط (العنوان 192.168.56.10 مثال شائع لشبكة Host-Only في VirtualBox) أو على جهازك نفسه 127.0.0.1؛ مسح أجهزة لا تملك تصريحًا صريحًا بها ممنوع وقد يكون جريمة في بلدك.",
+            "اقرأ المخرجات سطرًا سطرًا: سطر PORT/STATE/SERVICE/VERSION عناوين الأعمدة. ‏22/tcp open ssh يعني منفذ SSH مفتوحًا يستقبل اتصالات — متوقع في خادم تديره عن بعد، وخطر إن لم تعرفه. ‏80/tcp open http يعني موقعًا غير مشفر؛ اسأل لماذا لا يوجد 443 https بدلًا منه. ‏3306/tcp open mysql يعني قاعدة بيانات مكشوفة على الشبكة، وهذا يجب أن يكون مغلقًا أو مقيدًا بجدار ناري إلا لخادم التطبيق. القاعدة: كل منفذ مفتوح لا تستطيع تبريره بجملة واحدة يُغلق أو يُقيّد، ثم أعد المسح لتتحقق أن الإغلاق نجح فعلًا.",
+            "Wireshark محلل حزم يريك حركة شبكتك أنت حزمة حزمة. افتحه على واجهة مختبرك، واكتب في شريط مرشح العرض dns لترى استعلامات الأسماء فقط، أو tls.handshake لترى بدايات الاتصالات المشفرة وأسماء المواقع المطلوبة دون محتواها، أو http.request لترى الطلبات غير المشفرة بنصها الصريح — وهي درس بذاته في لماذا HTTPS ضرورة. التقط فقط حركة أجهزتك ومختبرك؛ التقاط حركة غيرك انتهاك خصوصية.",
+          ],
+          en: [
+            "Nmap is a port scanner: it asks a machine 'which services are listening on you?' and is the first tool a defender uses to inventory their attack surface. Run it here only on a virtual machine in your isolated lab (192.168.56.10 is a common VirtualBox Host-Only address) or on your own machine at 127.0.0.1; scanning machines you have no explicit authorization for is forbidden and may be a crime where you live.",
+            "Read the output line by line: PORT/STATE/SERVICE/VERSION are the column headings. 22/tcp open ssh means the SSH port accepts connections — expected on a server you administer remotely, alarming if you do not recognize it. 80/tcp open http means an unencrypted website; ask why 443 https is not there instead. 3306/tcp open mysql means a database exposed on the network, which should be closed or firewalled to the application server only. The rule: every open port you cannot justify in one sentence gets closed or restricted, then you rescan to verify the closure really worked.",
+            "Wireshark is a packet analyzer that shows your own network traffic packet by packet. Open it on your lab interface and type dns in the display filter to see only name lookups, tls.handshake to see the starts of encrypted connections and the site names requested without their content, or http.request to see unencrypted requests in plain text — a lesson in itself on why HTTPS matters. Capture only your own devices' and lab's traffic; capturing other people's traffic violates their privacy.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet:
+            "# مختبرك المعزول فقط: آلة افتراضية تملكها\nnmap -sV --top-ports 20 192.168.56.10",
+          explanation: {
+            ar: "‏nmap اسم الأداة، و-sV تعني «حدّد إصدار كل خدمة»، و--top-ports 20 تعني «افحص أشهر عشرين منفذًا فقط» بداية سريعة سهلة، والعنوان الأخير هدفك المختبري. ابدأ صغيرًا هكذا قبل أي مسح أوسع على أصولك.",
+            en: "nmap is the tool, -sV means 'identify each service version', --top-ports 20 means 'check only the twenty most common ports' as an easy fast start, and the last address is your lab target. Start small like this before any wider scan of your own assets.",
+          },
+          expectedOutput:
+            "PORT     STATE SERVICE VERSION\n22/tcp   open  ssh     OpenSSH 9.6p1 Ubuntu\n80/tcp   open  http    nginx 1.24.0\n3306/tcp open  mysql   MySQL 8.0.36",
+        },
+        callout: {
+          kind: "security",
+          title: {
+            ar: "أمن: التصريح قبل الأداة دائمًا",
+            en: "Security: authorization before the tool, always",
+          },
+          body: {
+            ar: "الأداة نفسها محايدة؛ ما يجعل استخدامها دفاعًا أو جريمة هو ملكية الهدف أو إذن مكتوب بنطاق واضح. دوّن في دفتر مختبرك: الهدف، وتاريخ المسح، وما وجدته، وما أغلقته، ونتيجة إعادة المسح.",
+            en: "The tool itself is neutral; what makes its use defence or crime is owning the target or holding written permission with a clear scope. Log in your lab notebook: the target, scan date, what you found, what you closed, and the rescan result.",
+          },
+        },
+      },
     ],
     pitfalls: [
       {
