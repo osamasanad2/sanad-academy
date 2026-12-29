@@ -105,6 +105,7 @@ import { socUnit3Lessons } from "@/data/courses/soc-incident-response/unit-3-rec
 import { cloudSecurityUnit1Lessons } from "@/data/courses/cloud-security/unit-1-foundations-identity";
 import { cloudSecurityUnit2Lessons } from "@/data/courses/cloud-security/unit-2-platform-devsecops";
 import { cloudSecurityUnit3Lessons } from "@/data/courses/cloud-security/unit-3-operations-governance";
+import { cloudSecurityUnit4Lessons } from "@/data/courses/cloud-security/unit-4-deep-dive-labs";
 import { databaseUnit1Lessons } from "@/data/courses/database-fundamentals/unit-1-modeling-relational-theory";
 import { databaseUnit2Lessons } from "@/data/courses/database-fundamentals/unit-2-storage-query-transactions";
 import { databaseUnit3Lessons } from "@/data/courses/database-fundamentals/unit-3-distributed-nosql-operations-capstone";
@@ -1447,6 +1448,7 @@ export const courseCatalog: Course[] = [
       "قواعد ونسخ مقفلة ومرونة وأمن كلفة",
       "وضعية CSPM وكشف واستجابة وامتثال وثقة معدومة",
       "مراجعة معمارية ومشروع منطقة هبوط بروبرك 100 وشهادة",
+      "تعمّق تطبيقي: نائب مرتبك وحدود صلاحيات وقفل كائنات ومختبرا Azure وGCP وجنائيات سحابية وkubectl",
     ],
     roadmapEn: [
       "Shared responsibility, landing zones, IAM, least privilege",
@@ -1457,11 +1459,13 @@ export const courseCatalog: Course[] = [
       "Databases, locked backups, resilience, cost security",
       "CSPM posture, detection, response, compliance, zero trust",
       "Architecture review and landing-zone capstone, 100-point rubric, certificate",
+      "Applied deep dive: confused deputy, permission boundaries, Object Lock, Azure/GCP labs, cloud forensics, kubectl",
     ],
     lessons: [
       ...cloudSecurityUnit1Lessons,
       ...cloudSecurityUnit2Lessons,
       ...cloudSecurityUnit3Lessons,
+      ...cloudSecurityUnit4Lessons,
     ],
   },
   {

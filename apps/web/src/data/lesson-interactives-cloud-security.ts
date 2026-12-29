@@ -3365,4 +3365,521 @@ export const cloudSecurityInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
+  "cloud-security/cloud-iam-confused-deputy-permission-boundaries": {
+    title: {
+      ar: "محاكاة: خداع النائب وكسره بالمعرّف الخارجي والحد (Confused Deputy Simulation)",
+      en: "Simulation: tricking the deputy, broken by External ID and boundary",
+    },
+    intro: {
+      ar: "شركة تحليلات نائبة تخدم عملاء كثيرين. تتبّع خداعًا بمعرّف حساب ضحية، ثم كسره بمعرّف خارجي فريد، وسقف حد صلاحيات يقطع سياسة واسعة.",
+      en: "An analytics deputy serves many customers. Follow a trick using a victim account ID, its breaking by a unique External ID, and a boundary ceiling cutting a broad policy.",
+    },
+    layout: "flow",
+    nodes: [
+      {
+        id: "stage-1",
+        label: {
+          ar: "المهاجم العميل (Attacker Customer)",
+          en: "Attacker Customer",
+        },
+        role: { ar: "يدّعي ملكية حساب ضحية", en: "Attacker Customer" },
+        detail: {
+          ar: "يعرف معرّف حساب الضحية فقط، وهو ليس سرًا؛ يخبر النائب أن الحساب حسابه.",
+          en: "Knows only the victim account ID, which is not a secret; tells the deputy the account is theirs.",
+        },
+        examples: ["Account ID", "Claim"],
+        hue: 0,
+      },
+      {
+        id: "stage-2",
+        label: {
+          ar: "النائب المرتبك (Confused Deputy)",
+          en: "Confused Deputy",
+        },
+        role: { ar: "يستخدم صلاحيته الشرعية", en: "Confused Deputy" },
+        detail: {
+          ar: "الشركة تفترض دور الضحية بحسن نية لغياب ربط الطالب بالمالك، فتتسرب البيانات.",
+          en: "The company assumes the victim role in good faith because requester-to-owner binding is missing, and data leaks.",
+        },
+        examples: ["AssumeRole", "Trust"],
+        hue: 40,
+      },
+      {
+        id: "stage-3",
+        label: { ar: "المعرّف الخارجي (External ID)", en: "External ID" },
+        role: { ar: "سر فريد لكل عميل", en: "External ID" },
+        detail: {
+          ar: "سياسة الثقة تشترط سرًا يولّده النائب لكل عميل؛ تخمين المهاجم يفشل بـ AccessDenied.",
+          en: "The trust policy requires a secret the deputy generates per customer; the attacker guess fails with AccessDenied.",
+        },
+        examples: ["sts:ExternalId", "AccessDenied"],
+        hue: 90,
+      },
+      {
+        id: "stage-4",
+        label: {
+          ar: "شروط المصدر (Source Conditions)",
+          en: "Source Conditions",
+        },
+        role: { ar: "ربط خدمة بحسابك", en: "Source Conditions" },
+        detail: {
+          ar: "aws:SourceAccount وaws:SourceArn يمنعان توجيه خدمة سحابية من حساب مهاجم نحو مواردك.",
+          en: "aws:SourceAccount and aws:SourceArn stop a cloud service being steered from an attacker account toward your resources.",
+        },
+        examples: ["SourceArn", "SourceAccount"],
+        hue: 150,
+      },
+      {
+        id: "stage-5",
+        label: {
+          ar: "حد الصلاحيات (Permission Boundary)",
+          en: "Permission Boundary",
+        },
+        role: { ar: "سقف يتقاطع مع السياسة", en: "Permission Boundary" },
+        detail: {
+          ar: "سياسة واسعة تُقطع بالحد؛ محاكاة حرفية تثبت allowed للقراءة وimplicitDeny لحذف الحاوية.",
+          en: "A broad policy is cut by the boundary; literal simulation proves allowed for reads and implicitDeny for bucket deletion.",
+        },
+        examples: ["Boundary", "simulate"],
+        hue: 210,
+      },
+    ],
+    steps: [
+      {
+        title: { ar: "1 · ادعاء كاذب (False Claim)", en: "False Claim" },
+        body: {
+          ar: "مهاجم يدّعي حساب ضحية عند النائب.",
+          en: "Attacker claims a victim account at the deputy.",
+        },
+        nodeIndex: 0,
+        payload: "Claimed",
+      },
+      {
+        title: {
+          ar: "2 · ارتباك النائب (Deputy Confused)",
+          en: "Deputy Confused",
+        },
+        body: {
+          ar: "صلاحية شرعية تُستخدم لغير صاحبها.",
+          en: "Legitimate permission used for the wrong owner.",
+        },
+        nodeIndex: 1,
+        payload: "Tricked",
+      },
+      {
+        title: { ar: "3 · كسر الخداع (Trick Broken)", en: "Trick Broken" },
+        body: {
+          ar: "معرّف خارجي خاطئ يعني رفضًا صريحًا.",
+          en: "Wrong external ID means explicit refusal.",
+        },
+        nodeIndex: 2,
+        payload: "Denied ✓",
+      },
+      {
+        title: { ar: "4 · ربط المصدر (Source Binding)", en: "Source Binding" },
+        body: {
+          ar: "خدمات لا تُوجَّه من حسابات غريبة.",
+          en: "Services cannot be steered from foreign accounts.",
+        },
+        nodeIndex: 3,
+        payload: "Bound ✓",
+      },
+      {
+        title: {
+          ar: "5 · سقف الحد (Boundary Ceiling)",
+          en: "Boundary Ceiling",
+        },
+        body: {
+          ar: "تقاطع سياسة وحد يثبت بالمحاكاة.",
+          en: "Policy-boundary intersection proven by simulation.",
+        },
+        nodeIndex: 4,
+        payload: "Capped ✓",
+      },
+    ],
+  },
+  "cloud-security/cloud-storage-object-lock-mfa-delete": {
+    title: {
+      ar: "محاكاة: فدية تحاول محو نسخ مقفلة (Locked Backup Simulation)",
+      en: "Simulation: ransomware tries to erase locked backups",
+    },
+    intro: {
+      ar: "مهاجم بمفاتيح مسربة يحذف النسخ أولًا ثم يشفر الإنتاج. تتبّع رفض قفل الكائنات، وفرق الحوكمة والامتثال، وحارس MFA Delete.",
+      en: "An attacker with leaked keys deletes backups first, then encrypts production. Follow Object Lock refusal, governance vs compliance, and the MFA Delete guard.",
+    },
+    layout: "flow",
+    nodes: [
+      {
+        id: "stage-1",
+        label: { ar: "مفاتيح مسربة (Leaked Keys)", en: "Leaked Keys" },
+        role: { ar: "بداية الهجوم", en: "Leaked Keys" },
+        detail: {
+          ar: "مهاجم يملك مفاتيح تطبيق بصلاحية حذف إصدارات، فيستهدف النسخ الاحتياطية أولًا.",
+          en: "Attacker holds app keys with version-delete permission and targets backups first.",
+        },
+        examples: ["Access Keys", "Ransomware"],
+        hue: 0,
+      },
+      {
+        id: "stage-2",
+        label: { ar: "قفل حوكمة (Governance Lock)", en: "Governance Lock" },
+        role: { ar: "رفض حذف عادي", en: "Governance Lock" },
+        detail: {
+          ar: "حذف النسخة المقفلة يُرفض؛ التجاوز يحتاج صلاحية خاصة لا يملكها دور التطبيق.",
+          en: "Deleting the locked version is refused; bypass needs a special permission the app role does not hold.",
+        },
+        examples: ["Governance", "Bypass"],
+        hue: 40,
+      },
+      {
+        id: "stage-3",
+        label: { ar: "قفل امتثال (Compliance Lock)", en: "Compliance Lock" },
+        role: { ar: "لا يتجاوزه أحد", en: "Compliance Lock" },
+        detail: {
+          ar: "حتى جذر الحساب لا يحذف قبل انتهاء المدة؛ حماية مطلقة بكلفة قرار موثق.",
+          en: "Not even account root can delete before the period ends; absolute protection at documented-decision cost.",
+        },
+        examples: ["Compliance", "Retention"],
+        hue: 90,
+      },
+      {
+        id: "stage-4",
+        label: { ar: "حجز قانوني (Legal Hold)", en: "Legal Hold" },
+        role: { ar: "قفل بلا تاريخ", en: "Legal Hold" },
+        detail: {
+          ar: "يُفعَّل عند تحقيق ويبقى حتى إزالته بصلاحية مخصصة، فوق مدد الاحتفاظ.",
+          en: "Enabled during an investigation and stays until removed with dedicated permission, above retention periods.",
+        },
+        examples: ["Legal Hold", "Investigation"],
+        hue: 150,
+      },
+      {
+        id: "stage-5",
+        label: {
+          ar: "MFA Delete والاستعادة (MFA Delete & Restore)",
+          en: "MFA Delete & Restore",
+        },
+        role: { ar: "حارس ثانٍ واستعادة مثبتة", en: "MFA Delete & Restore" },
+        detail: {
+          ar: "رمز MFA لحذف إصدار بجذر الحساب، واستعادة نسخة مقفلة محددة تثبت نجاة التاريخ.",
+          en: "An MFA code for version deletion managed by root, and restoring a specific locked version proves history survived.",
+        },
+        examples: ["MFA Delete", "Restore"],
+        hue: 210,
+      },
+    ],
+    steps: [
+      {
+        title: {
+          ar: "1 · استهداف النسخ (Backups Targeted)",
+          en: "Backups Targeted",
+        },
+        body: {
+          ar: "فدية تمحو النسخ قبل التشفير.",
+          en: "Ransomware erases backups before encrypting.",
+        },
+        nodeIndex: 0,
+        payload: "Attack",
+      },
+      {
+        title: { ar: "2 · رفض القفل (Lock Refusal)", en: "Lock Refusal" },
+        body: {
+          ar: "حذف نسخة مقفلة يقابل AccessDenied.",
+          en: "Locked-version deletion meets AccessDenied.",
+        },
+        nodeIndex: 1,
+        payload: "Refused ✓",
+      },
+      {
+        title: {
+          ar: "3 · امتثال مطلق (Absolute Compliance)",
+          en: "Absolute Compliance",
+        },
+        body: {
+          ar: "لا تجاوز قبل انتهاء المدة ولو للجذر.",
+          en: "No bypass before expiry, even for root.",
+        },
+        nodeIndex: 2,
+        payload: "Locked ✓",
+      },
+      {
+        title: {
+          ar: "4 · حجز تحقيق (Investigation Hold)",
+          en: "Investigation Hold",
+        },
+        body: {
+          ar: "حجز قانوني يحفظ نسخة بلا تاريخ.",
+          en: "Legal hold preserves a version datelessly.",
+        },
+        nodeIndex: 3,
+        payload: "Held ✓",
+      },
+      {
+        title: {
+          ar: "5 · استعادة ناجية (Surviving Restore)",
+          en: "Surviving Restore",
+        },
+        body: {
+          ar: "نسخة مقفلة محددة تُستعاد بمحتوى مطابق.",
+          en: "Specific locked version restored with matching content.",
+        },
+        nodeIndex: 4,
+        payload: "Restored ✓",
+      },
+    ],
+  },
+  "cloud-security/cloud-azure-gcp-cli-security-labs": {
+    title: {
+      ar: "محاكاة: فحص حرفي عبر Azure وGCP (Azure & GCP CLI Simulation)",
+      en: "Simulation: literal inspection across Azure and GCP",
+    },
+    intro: {
+      ar: "مفاهيم واحدة بأسماء مختلفة. تتبّع تأكيد سياق، فحص تعيينات أدوار Azure، حظر تخزين عام، وقراءة سياسة IAM في GCP وحذف المختبرين.",
+      en: "One set of concepts, different names. Follow context confirmation, Azure role-assignment inspection, public-storage blocking, GCP IAM policy reading, and deleting both labs.",
+    },
+    layout: "flow",
+    nodes: [
+      {
+        id: "stage-1",
+        label: { ar: "تأكيد السياق (Context Check)", en: "Context Check" },
+        role: { ar: "اشتراك ومشروع وهوية", en: "Context Check" },
+        detail: {
+          ar: "az account show وgcloud config يمنعان العمل في إنتاج ظنًا أنه مختبر.",
+          en: "az account show and gcloud config prevent working in production thinking it is a lab.",
+        },
+        examples: ["az account", "gcloud config"],
+        hue: 0,
+      },
+      {
+        id: "stage-2",
+        label: {
+          ar: "تعيينات Azure (Azure Assignments)",
+          en: "Azure Assignments",
+        },
+        role: { ar: "من وبأي دور وعلى أي نطاق", en: "Azure Assignments" },
+        detail: {
+          ar: "قائمة حرفية تكشف Owner أو Contributor واسع النطاق منسيًا.",
+          en: "A literal list exposes forgotten broad-scope Owner or Contributor assignments.",
+        },
+        examples: ["RBAC", "Scope"],
+        hue: 40,
+      },
+      {
+        id: "stage-3",
+        label: {
+          ar: "حظر عام صريح (Explicit Public Block)",
+          en: "Explicit Public Block",
+        },
+        role: { ar: "تخزين بلا وصول عام", en: "Explicit Public Block" },
+        detail: {
+          ar: "allowBlobPublicAccess=false وPublic Access Prevention إعدادان صريحان يُفحصان حرفيًا.",
+          en: "allowBlobPublicAccess=false and Public Access Prevention are explicit settings verified literally.",
+        },
+        examples: ["Storage", "Public Access"],
+        hue: 90,
+      },
+      {
+        id: "stage-4",
+        label: { ar: "سياسة GCP (GCP IAM Policy)", en: "GCP IAM Policy" },
+        role: { ar: "روابط دور وأعضاء", en: "GCP IAM Policy" },
+        detail: {
+          ar: "allUsers أو allAuthenticatedUsers على مشروع علامة خطر فورية تُزال وتُتحقق.",
+          en: "allUsers or allAuthenticatedUsers on a project is an instant danger sign, removed and verified.",
+        },
+        examples: ["IAM Binding", "allUsers"],
+        hue: 150,
+      },
+      {
+        id: "stage-5",
+        label: { ar: "حذف وتحقق (Delete & Verify)", en: "Delete & Verify" },
+        role: { ar: "مجموعة موارد ومشروع", en: "Delete & Verify" },
+        detail: {
+          ar: "حذف كامل وقوائم فارغة ومراجعة كلفة يغلقان المختبرين بلا بقايا.",
+          en: "Full deletion, empty lists, and cost review close both labs with no leftovers.",
+        },
+        examples: ["Teardown", "Budget"],
+        hue: 210,
+      },
+    ],
+    steps: [
+      {
+        title: {
+          ar: "1 · سياق مؤكد (Context Confirmed)",
+          en: "Context Confirmed",
+        },
+        body: {
+          ar: "هوية واشتراك ومشروع معروفون حرفيًا.",
+          en: "Identity, subscription, and project known literally.",
+        },
+        nodeIndex: 0,
+        payload: "Known",
+      },
+      {
+        title: { ar: "2 · أدوار مكشوفة (Roles Exposed)", en: "Roles Exposed" },
+        body: {
+          ar: "واسع على واسع يظهر في قائمة حرفية.",
+          en: "Broad-on-broad appears in a literal list.",
+        },
+        nodeIndex: 1,
+        payload: "Inspected",
+      },
+      {
+        title: { ar: "3 · عام محظور (Public Blocked)", en: "Public Blocked" },
+        body: {
+          ar: "إعداد صريح وفحص مستقل يثبتانه.",
+          en: "Explicit setting and independent check prove it.",
+        },
+        nodeIndex: 2,
+        payload: "Blocked ✓",
+      },
+      {
+        title: {
+          ar: "4 · منح خطير يُزال (Dangerous Grant Removed)",
+          en: "Dangerous Grant Removed",
+        },
+        body: {
+          ar: "allUsers يختفي من السياسة ويُتحقق.",
+          en: "allUsers disappears from policy and is verified.",
+        },
+        nodeIndex: 3,
+        payload: "Removed ✓",
+      },
+      {
+        title: { ar: "5 · مختبر مغلق (Lab Closed)", en: "Lab Closed" },
+        body: {
+          ar: "حذف وقوائم فارغة وكلفة مراجعة.",
+          en: "Deletion, empty lists, reviewed cost.",
+        },
+        nodeIndex: 4,
+        payload: "Clean ✓",
+      },
+    ],
+  },
+  "cloud-security/cloud-forensics-kubectl-investigation": {
+    title: {
+      ar: "محاكاة: من حفظ مسرح حادث لاستعادة نظيفة (Forensics Simulation)",
+      en: "Simulation: from scene preservation to clean recovery",
+    },
+    intro: {
+      ar: "حاوية مشبوهة وهوية غريبة في السجلات. تتبّع حفظًا قبل إصلاح، خطًا زمنيًا من سجلات تدقيق، لقطة مبصومة، وتحقيق kubectl من الخارج.",
+      en: "A suspicious pod and a strange identity in logs. Follow preservation before fixing, an audit-log timeline, a hashed snapshot, and outside-first kubectl investigation.",
+    },
+    layout: "flow",
+    nodes: [
+      {
+        id: "stage-1",
+        label: { ar: "حفظ المسرح (Preserve Scene)", en: "Preserve Scene" },
+        role: { ar: "قبل أي إصلاح", en: "Preserve Scene" },
+        detail: {
+          ar: "توثيق وعزل شبكي بلا إطفاء؛ إعادة تشغيل تمحو ذاكرة واتصالات دليلية.",
+          en: "Document and network-isolate without power-off; reboot erases evidentiary memory and connections.",
+        },
+        examples: ["Preserve", "Isolate"],
+        hue: 0,
+      },
+      {
+        id: "stage-2",
+        label: { ar: "خط زمني (Timeline)", en: "Timeline" },
+        role: { ar: "سجلات تدقيق محفوظة", en: "Timeline" },
+        detail: {
+          ar: "استعلام ضيق بهوية ونافذة يبني قصة أفعال حساسة من حقائق مسجلة.",
+          en: "A narrow identity-and-window query builds a sensitive-action story from recorded facts.",
+        },
+        examples: ["CloudTrail", "LookupEvents"],
+        hue: 40,
+      },
+      {
+        id: "stage-3",
+        label: { ar: "لقطة وبصمة (Snapshot & Hash)", en: "Snapshot & Hash" },
+        role: { ar: "دليل يصمد أمام سؤال", en: "Snapshot & Hash" },
+        detail: {
+          ar: "لقطة قرص لحساب تحقيق، وبصمة SHA-256، وسلسلة حيازة بلا فجوات.",
+          en: "Disk snapshot to an investigation account, SHA-256 hash, and a gapless chain of custody.",
+        },
+        examples: ["Snapshot", "SHA-256"],
+        hue: 90,
+      },
+      {
+        id: "stage-4",
+        label: {
+          ar: "تحقيق kubectl (kubectl Investigation)",
+          en: "kubectl Investigation",
+        },
+        role: { ar: "قراءة من الخارج أولًا", en: "kubectl Investigation" },
+        detail: {
+          ar: "صلاحياتي، حاويات شاذة ومفرطة، أحداث وسجلات محفوظة دون exec في المشبوهة.",
+          en: "My permissions, anomalous and privileged pods, events and logs preserved without exec into the suspicious pod.",
+        },
+        examples: ["kubectl", "can-i"],
+        hue: 150,
+      },
+      {
+        id: "stage-5",
+        label: {
+          ar: "تقرير وحذف (Report & Teardown)",
+          en: "Report & Teardown",
+        },
+        role: { ar: "حقائق منفصلة عن استنتاجات", en: "Report & Teardown" },
+        detail: {
+          ar: "تقرير بثقة وفجوات صريحة، وحذف موارد تحقيق بعد أرشفة وتحقق كلفة.",
+          en: "A report with confidence and explicit gaps, and investigation resources deleted after archiving and cost verification.",
+        },
+        examples: ["Report", "Teardown"],
+        hue: 210,
+      },
+    ],
+    steps: [
+      {
+        title: {
+          ar: "1 · مسرح محفوظ (Scene Preserved)",
+          en: "Scene Preserved",
+        },
+        body: {
+          ar: "عزل وحفظ قبل إصلاح أو إعادة تشغيل.",
+          en: "Isolation and preservation before fix or reboot.",
+        },
+        nodeIndex: 0,
+        payload: "Preserved",
+      },
+      {
+        title: { ar: "2 · قصة السجلات (Log Story)", en: "Log Story" },
+        body: {
+          ar: "خط زمني هوية مشبوهة من حقائق.",
+          en: "Suspicious-identity timeline from facts.",
+        },
+        nodeIndex: 1,
+        payload: "Timeline",
+      },
+      {
+        title: {
+          ar: "3 · دليل مبصوم (Hashed Evidence)",
+          en: "Hashed Evidence",
+        },
+        body: {
+          ar: "لقطة وبصمة وسلسلة حيازة كاملة.",
+          en: "Snapshot, hash, and complete chain of custody.",
+        },
+        nodeIndex: 2,
+        payload: "Proven ✓",
+      },
+      {
+        title: { ar: "4 · عنقود مقروء (Cluster Read)", en: "Cluster Read" },
+        body: {
+          ar: "شذوذ مكتشف من الخارج دون تنبيه مهاجم.",
+          en: "Anomaly detected from outside without alerting the attacker.",
+        },
+        nodeIndex: 3,
+        payload: "Investigated",
+      },
+      {
+        title: { ar: "5 · إغلاق نظيف (Clean Closure)", en: "Clean Closure" },
+        body: {
+          ar: "تقرير صادق وموارد محذوفة وكلفة مراجعة.",
+          en: "Honest report, deleted resources, reviewed cost.",
+        },
+        nodeIndex: 4,
+        payload: "Closed ✓",
+      },
+    ],
+  },
 };
