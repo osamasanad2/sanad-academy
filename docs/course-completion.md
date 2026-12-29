@@ -1,15 +1,13 @@
 # تتبّع اكتمال الكورسات — Course Completion Tracker
 
-> آخر تحديث: 2026-12-28 — PostgreSQL (postgresql) اكتمل وأصبح متاحًا (21 درسًا، 3 وحدات ببوابة 60%، داشبورد وNavbar ومحاكاة تفاعلية). أساسيات قواعد البيانات (database-fundamentals) اكتمل وأصبح متاحًا (21 درسًا، 3 وحدات ببوابة 60%، داشبورد وNavbar ومحاكاة تفاعلية). CCNP شبكات مؤسسية (ccnp) اكتمل وأصبح متاحًا (36 درسًا، 4 وحدات ببوابة 60%، داشبورد وNavbar ومحاكاة تفاعلية). أمن الحوسبة السحابية (cloud-security) اكتمل وأصبح متاحًا (21 درسًا، 3 وحدات ببوابة 60%، داشبورد وNavbar ومحاكاة تفاعلية). عمليات الأمن SOC (soc-incident-response) اكتمل وأصبح متاحًا (21 درسًا، 3 وحدات ببوابة 60%، داشبورد وNavbar ومحاكاة تفاعلية). مختبرات الأمن الأخلاقي (ethical-security-labs) اكتملت وأصبحت متاحة موسعة (26 درسًا، 104 اختبارات متوازنة بتوزيع 26 لكل موضع، أربع بوابات وحدات 60%، داشبورد وNavbar، ومحاكاة تفاعلية لكل درس) بعد تأهيل CCNA ومدخل علوم الحاسوب، بوحدة عملية جديدة في Kali والهندسة الاجتماعية (8 دروس: تثبيت Kali معزول بتحقق SHA-256، استطلاع Recon وOSINT مصرح بلا بيانات أفراد، Nmap، Wireshark، Metasploit بتحقق آمن check، أدوات Burp وGobuster وNikto وJohn وHashcat وHydra على أهداف محلية وتجزئات مولدة ذاتيًا، هندسة اجتماعية بأنواعها ودفاع تحقق بقناة ثانية، ومحاكاة أخلاقية وتمارين طاولة بلا خداع حقيقي ولا جمع أسرار ولا إحراج) داخل مختبرات آمنة مصرحة فقط. **عدد الدروس متناسب**: 26 درسًا (وحدات 6+6+8+6) لأن وحدة الأدوات العملية والهندسة الاجتماعية عنقود مستقل بثمانية موضوعات تطبيقية لا يختصر دون إخلال. تأهيل CCNA 200-301 (ccna) اكتمل وأصبح متاحًا (36 درسًا، 144 اختبارًا متوازنًا، ست بوابات وحدات 60%، داشبورد وNavbar، ومحاكاة تفاعلية لكل درس) بعد مدخل إلى علوم الحاسوب، وأُضيف تأهيل CCNP Enterprise (ccnp) مخططًا بعده في الكتالوج (الخريطة 73 ← 75 عنصرًا)؛ شهادة سند إتمام مسار تحضيري لا تحل محل شهادة Cisco الرسمية. مدخل إلى علوم الحاسوب (computer-science-foundations) اكتمل وأصبح متاحًا (18 درسًا، 72 اختبارًا متوازنًا بتوزيع إجابات 18 لكل موضع، بوابات وحدات 60%، داشبورد وNavbar) أول كورسات عائلة علوم الحاسوب وخريطة المجال كله بعمق مدخل: تمثيل بيانات ومنطق وخوارزميات وهياكل، معمارية وأنظمة تشغيل وشبكات ولغات ومترجمات وأمن، نظرية حوسبة وقواعد بيانات وتاريخ حوسبة وأخلاقيات ومشروع حاسوب مصغر وخارطة مهنة. **عدد الدروس متناسب**: 18 درسًا (3 وحدات × 6) لأن كورسات متخصصة لاحقة تعمق كل عنقود (خوارزميات، هياكل بيانات، رياضيات متقطعة، منطق، معمارية، أنظمة تشغيل)، فلا تضخيم لقالب ثابت. قبله أمن تطبيقات الويب (web-security) اكتمل وأصبح متاحًا (21 درسًا، 84 اختبارًا متوازنًا، بوابات وحدات 60%، داشبورد وNavbar) رابع كورسات مجال الأمن السيبراني والشبكات بعد أساسيات الشبكات وLinux ومدخل إلى الأمن السيبراني. وأساسيات SQL (sql) اكتمل قبلها وأصبح متاحًا (18 درسًا، 72 اختبارًا متوازنًا) أول كورسات مجال البيانات والذكاء الاصطناعي ويمهّد لأساسيات قواعد البيانات وPostgreSQL. **عدد الدروس متناسب مع حجم الكورس وموضوعاته لا قالب ثابت**: اختير 21 درسًا (3 وحدات × 7) لأن هذا كورس متخصص عميق يغطي عناقيد مستقلة كثيرة بعمق مطور (OWASP، حقن/XSS/CSRF، مصادقة/جلسات/تفويض، ترويسات/CSP، SSRF، رفع، أسرار، تصميم/API، سلسلة إمداد، كشف/استجابة، اختبار أمني، مختبر آمن، تدقيق ختامي) لا يختصر دون إخلال ولا يضخم بلا موضوعات. **ترتيب الاستئناف: (1) إكمال الشبكات والأمن السيبراني (SOC ثم التشفير ثم أمن السحابة)، (2) ثم الذكاء الاصطناعي والبيانات بالتوازي، (3) ثم بقية الكتالوج (علوم الحاسوب والرياضيات، السحابة وDevOps، هندسة البرمجيات والاختبار).** الكورس التالي: soc-incident-response (مراقبة الأمن والاستجابة للحوادث).
+> آخر تحديث: 2026-12-28 — تحليل البيانات وذكاء الأعمال بـPower BI (power-bi) اكتمل وأصبح متاحًا (28 درسًا، 4 وحدات × 7 ببوابة 60%، 112 اختبارًا متوازنًا بتوزيع 28 لكل موضع، داشبورد وNavbar، ومحاكاة تفاعلية للدرس الأول ودروس السياقات وRLS والختامي). **عدد الدروس متناسب**: 28 درسًا لأن عناقيد Power Query والنمذجة وDAX بسياقاته وذكاء الوقت والتصورات والتفاعل وRLS الثابت والديناميكي والخدمة والتحديث والأداء والحوكمة مستقلة ولا تختصر دون إخلال، وبيانات مثال 6 صفوف تتحقق أرقامها يدويًا (إجمالي 300 وشمال 210 وجنوب 90 وهامش 36% ونمو سنوي 228.57%). **فيديو مقدمة كورس Power BI مطلوب قبل فيديوهات الدروس.** لم يكن power-bi في كتالوج main فأُضيف available إلى عائلة تحليل وهندسة البيانات (الخريطة 80 ← 81، المتاح 80 ← 81)؛ تعارض محتمل مع توسعة كتالوج موازية تضيف الكورس نفسه planned فيجب توحيد الإدخال عند الدمج. تصور البيانات ولوحات المؤشرات بـTableau (tableau) اكتمل وأصبح متاحًا (21 درسًا، 3 وحدات ببوابة 60%، 84 اختبارًا متوازنًا بتوزيع إجابات 21 لكل موضع، داشبورد وNavbar عبر خريطة الكتالوج ومحاكاة تفاعلية لكل درس) في عائلة تحليل وهندسة البيانات بعد تحليل البيانات وتصور البيانات، ضمن موجة البيانات الأولى: ما Tableau وإصداراته بصدق كلفة وخصوصية (Public مجاني علني وDesktop وCloud/Server مدفوعان وبدائل مجانية)، اتصال وتنظيف وعلاقات وJoins وBlends وUnions، مستخلصات مقابل حي، أبعاد ومقاييس ورسوم وفلاتر بترتيب تنفيذها، حسابات ومنطق ونص وتاريخ وجدولي وLOD ومعاملات ومجموعات، خرائط عادلة ورسوم متقدمة، لوحات وتفاعلات وقصص ونشر وصلاحيات وأمن صفوف وأداء مقاس ومقارنة Power BI واختيار أداة، ومشروع لوحة تفاعلية ختامي بسلم 100 نقطة. **عدد الدروس متناسب**: 21 درسًا (3 وحدات × 7) لأن عناقيد الاتصال/النمذجة والحسابات/LOD واللوحات/النشر/المقارنة مستقلة لا تُختصر دون إخلال ولا تُضخّم بلا موضوعات. **فيديو مقدمة الكورس مطلوب قبل دروسه** وفق خطة إنتاج الفيديو (ما الأداة ومن صنعها ومتى والمشكلة والمنافسون ولماذا تتعلمها). ملاحظة دمج: لم يكن tableau في كتالوج main فأُضيف available باتساق في عائلته؛ إن أضافته توسعة كتالوج متوازية مخططًا فهذا تعارض دمج متوقع يُحسم بإبقاء نسخة available هذه. **توسعة الكتالوج الجامعة للمسارات الستة المعتمدة (الذكاء الاصطناعي، البيانات، Full Stack، الشبكات/الأمن السيبراني، هندسة البرمجيات واللغات، DevOps والموثوقية)**: أُضيف 37 كورسًا مخططًا جديدًا (الخريطة 80 ← 117 عنصرًا، 80 متاحًا و37 مخططًا، 17 عائلة). مسار AI: `math-foundations` و`optimization-math` (الرياضيات 5 ← 7)، و`ai-fundamentals` و`transformers-llms` و`rag-systems` و`ai-agents` و`reinforcement-learning` و`ai-safety-ethics` و`ai-research` (الذكاء الاصطناعي 6 ← 13 بترتيب المسار من الأساسيات إلى البحث العلمي)، و`english-for-ai` برنامجًا مكثفًا في عائلة البرامج المكثفة الجديدة؛ **موجة AI الأولى**: `math-foundations`، `linear-algebra`، `probability-statistics`، `data-analysis`، `ai-fundamentals`، `machine-learning`. مسار البيانات: `excel-data-analysis` و`power-bi` و`tableau` و`data-warehousing` و`big-data-spark` و`kafka-streaming` و`modern-data-stack` و`data-governance` (تحليل وهندسة البيانات 5 ← 13). مسار Full Stack: `tailwind-css` و`nestjs` و`graphql` و`web-performance` (تطوير الويب 12 ← 16). مسار الشبكات/الأمن: `windows-security` في أنظمة التشغيل (2 ← 3)، و`network-security` و`identity-access-management` و`blue-team-detection` و`digital-forensics` و`malware-analysis` و`red-team` و`devsecops` و`grc` في الأمن السيبراني (6 ← 14؛ وُضع `network-security` في الأمن السيبراني لا الشبكات لأنه هندسة دفاعية — جدران نارية وكشف تسلل وتجزئة — بينما عائلة الشبكات لمسار الشهادات CCNA/CCNP). مسار هندسة البرمجيات واللغات: `c-programming` قبل C++ و`dart` (لغات البرمجة 7 ← 9؛ Dart مستقلة قبل Flutter كقاعدة JavaScript قبل React)، و`assembly-fundamentals` في علوم الحاسوب بعد المترجمات (6 ← 7؛ مدخل فهم آلة يخدم C والأمن والهندسة العكسية، لا لغة تطبيقية). مسار DevOps: `ansible` و`observability` و`platform-engineering` (DevOps والموثوقية 5 ← 8). PostgreSQL (postgresql) اكتمل وأصبح متاحًا (21 درسًا، 3 وحدات ببوابة 60%، داشبورد وNavbar ومحاكاة تفاعلية). أساسيات قواعد البيانات (database-fundamentals) اكتمل وأصبح متاحًا (21 درسًا، 3 وحدات ببوابة 60%، داشبورد وNavbar ومحاكاة تفاعلية). CCNP شبكات مؤسسية (ccnp) اكتمل وأصبح متاحًا (36 درسًا، 4 وحدات ببوابة 60%، داشبورد وNavbar ومحاكاة تفاعلية). أمن الحوسبة السحابية (cloud-security) اكتمل وأصبح متاحًا (21 درسًا، 3 وحدات ببوابة 60%، داشبورد وNavbar ومحاكاة تفاعلية). عمليات الأمن SOC (soc-incident-response) اكتمل وأصبح متاحًا (21 درسًا، 3 وحدات ببوابة 60%، داشبورد وNavbar ومحاكاة تفاعلية). مختبرات الأمن الأخلاقي (ethical-security-labs) اكتملت وأصبحت متاحة موسعة (26 درسًا، 104 اختبارات متوازنة بتوزيع 26 لكل موضع، أربع بوابات وحدات 60%، داشبورد وNavbar، ومحاكاة تفاعلية لكل درس) بعد تأهيل CCNA ومدخل علوم الحاسوب، بوحدة عملية جديدة في Kali والهندسة الاجتماعية (8 دروس: تثبيت Kali معزول بتحقق SHA-256، استطلاع Recon وOSINT مصرح بلا بيانات أفراد، Nmap، Wireshark، Metasploit بتحقق آمن check، أدوات Burp وGobuster وNikto وJohn وHashcat وHydra على أهداف محلية وتجزئات مولدة ذاتيًا، هندسة اجتماعية بأنواعها ودفاع تحقق بقناة ثانية، ومحاكاة أخلاقية وتمارين طاولة بلا خداع حقيقي ولا جمع أسرار ولا إحراج) داخل مختبرات آمنة مصرحة فقط. **عدد الدروس متناسب**: 26 درسًا (وحدات 6+6+8+6) لأن وحدة الأدوات العملية والهندسة الاجتماعية عنقود مستقل بثمانية موضوعات تطبيقية لا يختصر دون إخلال. تأهيل CCNA 200-301 (ccna) اكتمل وأصبح متاحًا (36 درسًا، 144 اختبارًا متوازنًا، ست بوابات وحدات 60%، داشبورد وNavbar، ومحاكاة تفاعلية لكل درس) بعد مدخل إلى علوم الحاسوب، وأُضيف تأهيل CCNP Enterprise (ccnp) مخططًا بعده في الكتالوج (الخريطة 73 ← 75 عنصرًا)؛ شهادة سند إتمام مسار تحضيري لا تحل محل شهادة Cisco الرسمية. مدخل إلى علوم الحاسوب (computer-science-foundations) اكتمل وأصبح متاحًا (18 درسًا، 72 اختبارًا متوازنًا بتوزيع إجابات 18 لكل موضع، بوابات وحدات 60%، داشبورد وNavbar) أول كورسات عائلة علوم الحاسوب وخريطة المجال كله بعمق مدخل: تمثيل بيانات ومنطق وخوارزميات وهياكل، معمارية وأنظمة تشغيل وشبكات ولغات ومترجمات وأمن، نظرية حوسبة وقواعد بيانات وتاريخ حوسبة وأخلاقيات ومشروع حاسوب مصغر وخارطة مهنة. **عدد الدروس متناسب**: 18 درسًا (3 وحدات × 6) لأن كورسات متخصصة لاحقة تعمق كل عنقود (خوارزميات، هياكل بيانات، رياضيات متقطعة، منطق، معمارية، أنظمة تشغيل)، فلا تضخيم لقالب ثابت. قبله أمن تطبيقات الويب (web-security) اكتمل وأصبح متاحًا (21 درسًا، 84 اختبارًا متوازنًا، بوابات وحدات 60%، داشبورد وNavbar) رابع كورسات مجال الأمن السيبراني والشبكات بعد أساسيات الشبكات وLinux ومدخل إلى الأمن السيبراني. وأساسيات SQL (sql) اكتمل قبلها وأصبح متاحًا (18 درسًا، 72 اختبارًا متوازنًا) أول كورسات مجال البيانات والذكاء الاصطناعي ويمهّد لأساسيات قواعد البيانات وPostgreSQL. **عدد الدروس متناسب مع حجم الكورس وموضوعاته لا قالب ثابت**: اختير 21 درسًا (3 وحدات × 7) لأن هذا كورس متخصص عميق يغطي عناقيد مستقلة كثيرة بعمق مطور (OWASP، حقن/XSS/CSRF، مصادقة/جلسات/تفويض، ترويسات/CSP، SSRF، رفع، أسرار، تصميم/API، سلسلة إمداد، كشف/استجابة، اختبار أمني، مختبر آمن، تدقيق ختامي) لا يختصر دون إخلال ولا يضخم بلا موضوعات. **ترتيب الاستئناف: (1) إكمال الشبكات والأمن السيبراني (SOC ثم التشفير ثم أمن السحابة)، (2) ثم الذكاء الاصطناعي والبيانات بالتوازي، (3) ثم بقية الكتالوج (علوم الحاسوب والرياضيات، السحابة وDevOps، هندسة البرمجيات والاختبار).** الكورس التالي: soc-incident-response (مراقبة الأمن والاستجابة للحوادث).
 > هذا الملف هو نقطة الاستئناف لخط تعبئة جميع كورسات الموقع: حدّثه بعد كل وحدة/كورس، وابدأ دائمًا من أول كورس غير مكتمل بترتيب الكتالوج.
 
-**التقدم: 67 متاحًا من 80 كورسًا في خريطة الكتالوج** (13 مخططًا متبقيًا: معمارية الحاسوب، المنطق، الاحتمالات والإحصاء، التفاضل والتكامل، علوم البيانات، ذكاء الأعمال، هندسة البيانات، Google Cloud، SRE، OOP، أنماط التصميم، معمارية البرمجيات، تصميم الأنظمة). أُضيفت كورسات Android/Kotlin وiOS/Swift والمترجمات وهندسة البرمجيات وUI/UX فصارت الخريطة 80.
+**التقدم: 82 متاحًا من 117 كورسًا في خريطة الكتالوج** (35 مخططًا متبقيًا بعد توسعة المسارات الستة المعتمدة: الذكاء الاصطناعي والبيانات وFull Stack والشبكات/الأمن السيبراني وهندسة البرمجيات واللغات وDevOps والموثوقية).
 
 > **مراجعة المحتوى 2026-12-28 — المرحلة الثانية**: اكتملت المخرجات المتوقعة الحرفية لكل أقسام الأمثلة (1886 قسمًا؛ أُضيف 344 قسمًا أخيرًا في CCNA وAngular وReact وTauri وCSS وJavaScript وPython وHTML، مع إصلاح قالب Flutter تالف وإظهار مخرجات HTML في صفحة الدرس)، وعُرّبت تعليقات أمثلة الأقسام في Java وGo وAngular وReact وCCNA (تبقى كورسات أخرى كورسًا كورسًا: الأكبر Django وFlutter وNext.js وNode.js وC++ وC# وGit وJavaScript وVue وReact Native)، وأصبحت مدد الدروس واقعية محسوبة من حجم المحتوى والتمارين والاختبار (وسيط ~95 دقيقة بدل 50–70) مع مدة كلية تقريبية في صفحة الكورس، ووُسمت المستويات بصدق مع المتطلب السابق (TypeScript وVue وFlutter وLaravel لم تعد «للمبتدئ»).
 
-> **منهجية Python لمسار الذكاء الاصطناعي (2026-12-28)**: دُقّق كورس Python موضوعًا موضوعًا مقابل موضوعات مرحلة التأسيس البرمجي (1A) الـ37 في خطة مسار الذكاء الاصطناعي. النتيجة: 32 موضوعًا مغطى بعمق أصلًا (منها generators وdecorators وcontext managers وtype hints وvenv/pip وasync في الدروس 10 و12 و13 و15 و17)، و5 سطحية/غائبة: النصوص بعمق، تصحيح الأخطاء (`pdb`/`breakpoint`)، اختبار الوحدات بـ`unittest`، التوازي العملي (`threading`/`multiprocessing` تطبيقًا لا مقارنة فقط)، وبيئة Jupyter/الحزم العلمية. سُدّت بوحدة رابعة «جسر Python إلى الذكاء الاصطناعي» (3 دروس جديدة في النهاية: `python-strings-text-processing` و`python-debugging-unittest` و`python-parallelism-ai-environment`، 12 سؤال اختبار متوازنًا، بوابة 60%) فأصبح الكورس 24 درسًا في 4 وحدات دون تغيير ترتيب/ترقيم/روابط الدروس المنشورة 1-21. الدروس الثلاثة الجديدة تحتاج فيديوهات لاحقًا؛ فيديوهات الدروس القائمة لا تتأثر.
-
-**تنظيم المجالات (Catalog families)**: الكتالوج مقسم إلى 15 عائلة، كل عائلة معًا: تطوير الويب، تطبيقات الهاتف وسطح المكتب، لغات البرمجة، علوم الحاسوب، الرياضيات، أنظمة التشغيل (فيها Linux)، الشبكات، الأمن السيبراني، قواعد البيانات، تحليل وهندسة البيانات، الذكاء الاصطناعي وتعلم الآلة، الحوسبة السحابية، DevOps والموثوقية، هندسة البرمجيات، اختبار البرمجيات وضمان الجودة. الكورسات الجديدة تُضاف إلى عائلتها في `course-catalog-map.ts` وفي هذا المتتبّع.
+**تنظيم المجالات (Catalog families)**: الكتالوج مقسم إلى 17 عائلة، كل عائلة معًا: تطوير الويب، التصميم وتجربة المستخدم، تطبيقات الهاتف وسطح المكتب، لغات البرمجة، علوم الحاسوب، الرياضيات، أنظمة التشغيل (فيها Linux)، الشبكات، الأمن السيبراني، قواعد البيانات، تحليل وهندسة البيانات، الذكاء الاصطناعي وتعلم الآلة، الحوسبة السحابية، DevOps والموثوقية، هندسة البرمجيات، اختبار البرمجيات وضمان الجودة، البرامج المكثفة. الكورسات الجديدة تُضاف إلى عائلتها في `course-catalog-map.ts` وفي هذا المتتبّع.
 
 ## كيف نكمل (How to continue)
 
@@ -18,9 +16,8 @@
 3. **معيار الجودة**: المحتوى مثل الكورسات السابقة وأفضل — 5 أهداف تعلم، جدول إرشاد لاتخاذ القرار، 3 أخطاء شائعة، تمرينان بحلول كاملة، خلاصات ومصطلحات، مثال قابل للتشغيل يبدأ سهلًا قبل المتقدم ويُشرح سطرًا سطرًا بلغة بسيطة (انظر «قاعدة الأمثلة للمبتدئين» أدناه)، وأسئلة اختبار سيناريو/تطبيق/تشخيص لا حفظ. لا تخفض الجودة للسرعة.
 4. **الدمج عند اكتمال الكورس**: كتالوج (`course-catalog.ts`: الدروس = الوحدات الثلاث، إزالة «قريبًا»)، حالة الخريطة `available` + `href`، ثلاث وحدات ببوابة اجتياز 60% في `course-modules.ts`، لوحة التحكم، شريط التنقل + نصوص i18n (عربي/إنجليزي)، تحديث أعداد README، وتحديث هذا المتتبّع.
 5. **التحقق**: `npx -y pnpm@12.26.0 lint` ثم `type-check` ثم `build` من جذر المستودع؛ تنسيق الملفات المتغيرة فقط؛ تشغيل أمثلة الكود أو فحصها نحويًا على الأقل وتقرير ما نُفّذ فعلًا.
-6. **النشر**: فرع `feat/<course>-unit-<n>` أو فرع للكورس الكامل، Pull Request ضد `main`، انتظار CI (ويب + API)، ثم الدمج — كورسًا بعد كورس حتى تكتمل الـ75 كلها.
+6. **النشر**: فرع `feat/<course>-unit-<n>` أو فرع للكورس الكامل، Pull Request ضد `main`، انتظار CI (ويب + API)، ثم الدمج — كورسًا بعد كورس حتى تكتمل الـ117 كلها.
 7. قواعد `AGENTS.md` سارية: لا تبعيات جديدة دون موافقة، i18n وRTL/LTR من البداية، لا أسرار في Git.
-
 
 ## قاعدة الأمثلة للمبتدئين — Beginner Examples Rule (ملزمة لكل كورس جديد وإصلاح مراجعة)
 
@@ -51,12 +48,13 @@
 
 طُبّقت القاعدة على الكورسات الـ36 المتاحة (2026-12-28): بداية جامعية كاملة للغات التسع (Python، JavaScript، TypeScript، Java، C++، C#، Go، Rust، PHP)، وبداية من الصفر لـHTML وCSS وأطر العمل العشرة وبقية كورسات الشبكات والأمن والبيانات وعلوم الحاسوب. كل كورس جديد يُبنى بها من أول درس ويُتحقق منها قبل الدمج.
 
-## تطوير الويب — Web development (12/12)
+## تطوير الويب — Web development (12/16)
 
 | الحالة              | الكورس                                                                | Slug           |
 | ------------------- | --------------------------------------------------------------------- | -------------- |
 | ✅ متاح (available) | HTML                                                                  | `html`         |
 | ✅ متاح (available) | CSS                                                                   | `css`          |
+| ⏳ مخطط (planned) | Tailwind CSS وأنظمة التصميم (Tailwind CSS and design systems) | `tailwind-css` |
 | ✅ متاح (available) | JavaScript                                                            | `javascript`   |
 | ✅ متاح (available) | TypeScript                                                            | `typescript`   |
 | ✅ متاح (available) | React                                                                 | `react`        |
@@ -64,11 +62,14 @@
 | ✅ متاح (available) | Vue.js                                                                | `vue`          |
 | ✅ متاح (available) | Next.js                                                               | `nextjs`       |
 | ✅ متاح (available) | Node.js                                                               | `nodejs`       |
+| ⏳ مخطط (planned) | NestJS: تطبيقات خادم مؤسسية بـTypeScript (NestJS enterprise server applications) | `nestjs` |
 | ✅ متاح (available) | تطوير الويب بـDjango (Web development with Django)                    | `django`       |
 | ✅ متاح (available) | واجهات REST وOpenAPI (REST APIs and OpenAPI)                          | `rest-openapi` |
+| ⏳ مخطط (planned) | GraphQL وواجهات الاستعلام (GraphQL and query APIs) | `graphql` |
 | ✅ متاح (available) | Laravel: تطبيقات ويب وAPIs إنتاجية بـPHP (Laravel production web/API) | `laravel`      |
+| ⏳ مخطط (planned) | أداء الويب وتحسينه (Web performance optimization) | `web-performance` |
 
-## تطبيقات الهاتف وسطح المكتب — Mobile and desktop applications (3/3)
+## تطبيقات الهاتف وسطح المكتب — Mobile and desktop applications (5/5)
 
 | الحالة              | الكورس                                                                     | Slug           |
 | ------------------- | -------------------------------------------------------------------------- | -------------- |
@@ -76,19 +77,21 @@
 | ✅ متاح (available) | تطوير تطبيقات الهاتف بـReact Native (Mobile development with React Native) | `react-native` |
 | ✅ متاح (available) | Tauri: تطبيقات سطح مكتب وجوال بـRust وواجهة ويب (Tauri desktop/mobile)     | `tauri`        |
 
-## لغات البرمجة — Programming languages (7/7)
+## لغات البرمجة — Programming languages (7/9)
 
 | الحالة              | الكورس                 | Slug     |
 | ------------------- | ---------------------- | -------- |
 | ✅ متاح (available) | Python                 | `python` |
 | ✅ متاح (available) | Java                   | `java`   |
+| ⏳ مخطط (planned) | لغة C بعمق: مؤشرات وذاكرة وأنظمة (C in depth) | `c-programming` |
 | ✅ متاح (available) | C++                    | `cpp`    |
 | ✅ متاح (available) | C# و.NET (C# and .NET) | `csharp` |
 | ✅ متاح (available) | Go                     | `go`     |
 | ✅ متاح (available) | Rust                   | `rust`   |
 | ✅ متاح (available) | PHP                    | `php`    |
+| ⏳ مخطط (planned) | Dart: لغة Flutter من الأساس (Dart from the ground up) | `dart` |
 
-## علوم الحاسوب — Computer science (1/5)
+## علوم الحاسوب — Computer science (6/7)
 
 | الحالة              | الكورس                                                                     | Slug                           |
 | ------------------- | -------------------------------------------------------------------------- | ------------------------------ |
@@ -96,24 +99,32 @@
 | ✅ متاح (available)   | التفكير الحاسوبي وحل المشكلات (Computational thinking and problem solving) | `computational-thinking`       |
 | ✅ متاح (available)   | الخوارزميات (Algorithms)                                                   | `algorithms`                   |
 | ✅ متاح (available)   | هياكل البيانات (Data structures)                                           | `data-structures`              |
-| ⏳ مخطط (planned)   | معمارية الحاسوب (Computer architecture)                                    | `computer-architecture`        |
+| ✅ متاح (available)   | معمارية الحاسوب (Computer architecture)                                    | `computer-architecture`        |
+| ✅ متاح (available) | المترجمات (Compilers) | `compilers` |
+| ⏳ مخطط (planned) | أساسيات لغة التجميع وفهم الآلة (Assembly fundamentals) | `assembly-fundamentals` |
 
-## الرياضيات — Mathematics (0/5)
+## الرياضيات — Mathematics (5/7)
 
 | الحالة            | الكورس                                           | Slug                     |
 | ----------------- | ------------------------------------------------ | ------------------------ |
+| ⏳ مخطط (planned) | التأسيس الرياضي (Mathematical foundations) | `math-foundations` |
+| الحالة              | الكورس                                           | Slug                     |
+| ------------------- | ------------------------------------------------ | ------------------------ |
 | ✅ متاح (available) | الرياضيات المتقطعة (Discrete mathematics)        | `discrete-math`          |
-| ⏳ مخطط (planned) | المنطق الرياضي (Mathematical logic)              | `logic`                  |
+| ✅ متاح (available) | المنطق الرياضي (Mathematical logic)              | `logic`                  |
 | ✅ متاح (available) | الجبر الخطي (Linear algebra)                     | `linear-algebra`         |
-| ⏳ مخطط (planned) | الاحتمالات والإحصاء (Probability and statistics) | `probability-statistics` |
-| ⏳ مخطط (planned) | التفاضل والتكامل (Calculus)                      | `calculus`               |
+| ✅ متاح (available) | الاحتمالات والإحصاء (Probability and statistics) | `probability-statistics` |
+| ✅ متاح (available) | التفاضل والتكامل (Calculus)                      | `calculus`               |
+| ⏳ مخطط (planned) | رياضيات التحسين (Optimization mathematics) | `optimization-math` |
 
-## أنظمة التشغيل — Operating systems (1/2)
+## أنظمة التشغيل — Operating systems (2/3)
 
 | الحالة              | الكورس                                          | Slug                |
 | ------------------- | ----------------------------------------------- | ------------------- |
 | ✅ متاح (available) | Linux وسطر الأوامر (Linux and the command line) | `linux`             |
 | ✅ متاح (available)   | أنظمة التشغيل (Operating systems)               | `operating-systems` |
+| ⏳ مخطط (planned) | أمن Windows وActive Directory (Windows and Active Directory security) | `windows-security` |
+| ✅ متاح (available) | أنظمة التشغيل (Operating systems)               | `operating-systems` |
 
 ## الشبكات — Networking (3/3)
 
@@ -123,7 +134,7 @@
 | ✅ متاح (available) | تأهيل CCNA 200-301 (CCNA 200-301 preparation)       | `ccna`                    |
 | ✅ متاح (available) | تأهيل CCNP Enterprise (CCNP Enterprise preparation) | `ccnp`                    |
 
-## الأمن السيبراني — Cybersecurity (5/6)
+## الأمن السيبراني — Cybersecurity (6/14)
 
 | الحالة              | الكورس                                                                      | Slug                        |
 | ------------------- | --------------------------------------------------------------------------- | --------------------------- |
@@ -131,75 +142,113 @@
 | ✅ متاح (available) | أمن تطبيقات الويب (Web application security)                                | `web-security`              |
 | ✅ متاح (available) | مختبرات الأمن الأخلاقي (Ethical security labs)                              | `ethical-security-labs`     |
 | ✅ متاح (available) | مراقبة الأمن والاستجابة للحوادث (Security operations and incident response) | `soc-incident-response`     |
-| ✅ متاح (available)   | مبادئ التشفير (Cryptography fundamentals)                                   | `cryptography`              |
+| ✅ متاح (available) | مبادئ التشفير (Cryptography fundamentals)                                   | `cryptography`              |
 | ✅ متاح (available) | أمن الحوسبة السحابية (Cloud security)                                       | `cloud-security`            |
+| ⏳ مخطط (planned) | هندسة أمن الشبكات (Network security engineering) | `network-security` |
+| ⏳ مخطط (planned) | إدارة الهوية والوصول (Identity and access management) | `identity-access-management` |
+| ⏳ مخطط (planned) | الفريق الأزرق وهندسة الكشف (Blue team and detection engineering) | `blue-team-detection` |
+| ⏳ مخطط (planned) | الجنائيات الرقمية (Digital forensics) | `digital-forensics` |
+| ⏳ مخطط (planned) | تحليل البرمجيات الضارة والهندسة العكسية (Malware analysis and reverse engineering) | `malware-analysis` |
+| ⏳ مخطط (planned) | الفريق الأحمر ومحاكاة الخصم (Red team and adversary emulation) | `red-team` |
+| ⏳ مخطط (planned) | DevSecOps وأمن سلسلة الإمداد (DevSecOps and supply chain security) | `devsecops` |
+| ⏳ مخطط (planned) | الحوكمة والمخاطر والامتثال (Governance, risk, and compliance) | `grc` |
 
-## قواعد البيانات — Databases (3/4)
+## قواعد البيانات — Databases (4/4)
 
 | الحالة              | الكورس                                             | Slug                    |
 | ------------------- | -------------------------------------------------- | ----------------------- |
 | ✅ متاح (available) | أساسيات SQL (SQL fundamentals)                     | `sql`                   |
 | ✅ متاح (available) | أساسيات قواعد البيانات (Database fundamentals)     | `database-fundamentals` |
 | ✅ متاح (available) | PostgreSQL                                         | `postgresql`            |
-| ✅ متاح (available)   | MongoDB وقواعد NoSQL (MongoDB and NoSQL databases) | `mongodb`               |
+| ✅ متاح (available) | MongoDB وقواعد NoSQL (MongoDB and NoSQL databases) | `mongodb`               |
 
-## تحليل وهندسة البيانات — Data analysis and engineering (0/5)
+## تحليل وهندسة البيانات — Data analysis and engineering (7/13)
 
 | الحالة            | الكورس                               | Slug                    |
 | ----------------- | ------------------------------------ | ----------------------- |
+| ⏳ مخطط (planned) | تحليل البيانات بـExcel (Data analysis with Excel) | `excel-data-analysis` |
 | ✅ متاح (available) | تحليل البيانات (Data analysis)       | `data-analysis`         |
 | ✅ متاح (available) | تصور البيانات (Data visualization)   | `data-visualization`    |
-| ⏳ مخطط (planned) | علوم البيانات (Data science)         | `data-science`          |
-| ⏳ مخطط (planned) | ذكاء الأعمال (Business intelligence) | `business-intelligence` |
-| ⏳ مخطط (planned) | هندسة البيانات (Data engineering)    | `data-engineering`      |
+| ✅ متاح (available) | تصور البيانات ولوحات المؤشرات بـTableau (Tableau for Data Visualization and Dashboards) | `tableau` |
+| ✅ متاح (available) | تحليل البيانات وذكاء الأعمال بـPower BI (Power BI for Data Analysis and Business Intelligence) | `power-bi`              |
+| ✅ متاح (available) | علوم البيانات (Data science)         | `data-science`          |
+| ✅ متاح (available) | ذكاء الأعمال (Business intelligence) | `business-intelligence` |
+| ✅ متاح (available) | هندسة البيانات (Data engineering)    | `data-engineering`      |
+| ⏳ مخطط (planned) | Power BI ولوحات مؤشرات الأعمال (Power BI and business dashboards) | `power-bi` |
+| ⏳ مخطط (planned) | Tableau وتصور البيانات التفاعلي (Tableau and interactive data visualization) | `tableau` |
+| ⏳ مخطط (planned) | مستودعات البيانات والنمذجة البعدية (Data warehousing and dimensional modeling) | `data-warehousing` |
+| ⏳ مخطط (planned) | البيانات الضخمة وApache Spark (Big data and Apache Spark) | `big-data-spark` |
+| ⏳ مخطط (planned) | المعالجة اللحظية بـKafka (Real-time streaming with Kafka) | `kafka-streaming` |
+| ⏳ مخطط (planned) | منظومة البيانات الحديثة (The modern data stack) | `modern-data-stack` |
+| ⏳ مخطط (planned) | حوكمة وأمن وخصوصية البيانات (Data governance, security, and privacy) | `data-governance` |
 
-## الذكاء الاصطناعي وتعلم الآلة — Artificial intelligence and machine learning (0/6)
+## الذكاء الاصطناعي وتعلم الآلة — Artificial intelligence and machine learning (6/13)
 
 | الحالة            | الكورس                                                              | Slug                          |
 | ----------------- | ------------------------------------------------------------------- | ----------------------------- |
+| ⏳ مخطط (planned) | أساسيات الذكاء الاصطناعي (Artificial intelligence fundamentals) | `ai-fundamentals` |
+| الحالة              | الكورس                                                              | Slug                          |
+| ------------------- | ------------------------------------------------------------------- | ----------------------------- |
 | ✅ متاح (available) | تعلم الآلة (Machine learning)                                       | `machine-learning`            |
 | ✅ متاح (available) | التعلم العميق (Deep learning)                                       | `deep-learning`               |
 | ✅ متاح (available) | الذكاء الاصطناعي التوليدي (Generative AI)                           | `generative-ai`               |
 | ✅ متاح (available) | معالجة اللغة الطبيعية (Natural language processing)                 | `natural-language-processing` |
 | ✅ متاح (available) | الرؤية الحاسوبية (Computer vision)                                  | `computer-vision`             |
+| ⏳ مخطط (planned) | المحولات والنماذج اللغوية الكبيرة (Transformers and large language models) | `transformers-llms` |
+| ⏳ مخطط (planned) | أنظمة الاسترجاع المعزز بالتوليد (Retrieval-augmented generation systems) | `rag-systems` |
+| ⏳ مخطط (planned) | وكلاء الذكاء الاصطناعي (AI agents) | `ai-agents` |
+| ⏳ مخطط (planned) | التعلم المعزز (Reinforcement learning) | `reinforcement-learning` |
 | ✅ متاح (available) | MLOps ونشر نماذج تعلم الآلة (MLOps and machine learning deployment) | `mlops`                       |
+| ⏳ مخطط (planned) | أمان وأخلاقيات الذكاء الاصطناعي (AI safety and ethics) | `ai-safety-ethics` |
+| ⏳ مخطط (planned) | البحث العلمي في الذكاء الاصطناعي (AI research) | `ai-research` |
 
-## الحوسبة السحابية — Cloud computing (0/4)
+## الحوسبة السحابية — Cloud computing (4/4)
 
-| الحالة            | الكورس                                                  | Slug                 |
-| ----------------- | ------------------------------------------------------- | -------------------- |
+| الحالة              | الكورس                                                  | Slug                 |
+| ------------------- | ------------------------------------------------------- | -------------------- |
 | ✅ متاح (available) | أساسيات الحوسبة السحابية (Cloud computing fundamentals) | `cloud-fundamentals` |
 | ✅ متاح (available) | أساسيات AWS (AWS fundamentals)                          | `aws`                |
 | ✅ متاح (available) | أساسيات Microsoft Azure (Microsoft Azure fundamentals)  | `azure`              |
-| ⏳ مخطط (planned) | أساسيات Google Cloud (Google Cloud fundamentals)        | `google-cloud`       |
+| ✅ متاح (available) | أساسيات Google Cloud (Google Cloud fundamentals)        | `google-cloud`       |
 
-## DevOps والموثوقية — DevOps and reliability (0/5)
+## DevOps والموثوقية — DevOps and reliability (5/8)
 
-| الحالة            | الكورس                                                                         | Slug                           |
-| ----------------- | ------------------------------------------------------------------------------ | ------------------------------ |
+| الحالة              | الكورس                                                                         | Slug                           |
+| ------------------- | ------------------------------------------------------------------------------ | ------------------------------ |
 | ✅ متاح (available) | الحاويات وDocker (Containers and Docker)                                       | `docker`                       |
 | ✅ متاح (available) | التكامل والنشر المستمران (Continuous integration and delivery)                 | `ci-cd`                        |
 | ✅ متاح (available) | تنسيق الحاويات بـKubernetes (Container orchestration with Kubernetes)          | `kubernetes`                   |
 | ✅ متاح (available) | البنية التحتية ككود باستخدام Terraform (Infrastructure as code with Terraform) | `terraform`                    |
-| ⏳ مخطط (planned) | هندسة موثوقية المواقع (Site reliability engineering)                           | `site-reliability-engineering` |
+| ✅ متاح (available) | هندسة موثوقية المواقع (Site reliability engineering)                           | `site-reliability-engineering` |
+| ⏳ مخطط (planned) | Ansible وإدارة الإعدادات (Ansible and configuration management) | `ansible` |
+| ⏳ مخطط (planned) | المراقبة والسجلات وقابلية الملاحظة (Observability) | `observability` |
+| ⏳ مخطط (planned) | هندسة المنصات وGitOps (Platform engineering and GitOps) | `platform-engineering` |
 
-## هندسة البرمجيات — Software engineering (1/6)
+## هندسة البرمجيات — Software engineering (7/7)
 
 | الحالة              | الكورس                                                           | Slug                          |
 | ------------------- | ---------------------------------------------------------------- | ----------------------------- |
-| ⏳ مخطط (planned)   | البرمجة كائنية التوجه (Object-oriented programming)              | `object-oriented-programming` |
-| ⏳ مخطط (planned)   | أنماط التصميم (Design patterns)                                  | `design-patterns`             |
-| ⏳ مخطط (planned)   | معمارية البرمجيات (Software architecture)                        | `software-architecture`       |
-| ⏳ مخطط (planned)   | تصميم الأنظمة (System design)                                    | `system-design`               |
+| ✅ متاح (available)   | البرمجة كائنية التوجه (Object-oriented programming)              | `object-oriented-programming` |
+| ✅ متاح (available)   | أنماط التصميم (Design patterns)                                  | `design-patterns`             |
+| ✅ متاح (available)   | معمارية البرمجيات (Software architecture)                        | `software-architecture`       |
+| ✅ متاح (available)   | تصميم الأنظمة (System design)                                    | `system-design`               |
 | ✅ متاح (available)   | Agile وScrum لفرق البرمجيات (Agile and Scrum for software teams) | `agile`                       |
 | ✅ متاح (available) | Git وGitHub (Git and GitHub)                                     | `git-github`                  |
 
-## اختبار البرمجيات وضمان الجودة — Software testing and quality assurance (0/2)
+## اختبار البرمجيات وضمان الجودة — Software testing and quality assurance (2/2)
 
-| الحالة            | الكورس                                                                 | Slug               |
-| ----------------- | ---------------------------------------------------------------------- | ------------------ |
+| الحالة              | الكورس                                                                 | Slug               |
+| ------------------- | ---------------------------------------------------------------------- | ------------------ |
 | ✅ متاح (available) | اختبار البرمجيات وضمان الجودة (Software testing and quality assurance) | `software-testing` |
 | ✅ متاح (available) | أتمتة الاختبارات (Test automation)                                     | `test-automation`  |
+
+## البرامج المكثفة — Intensive programs (0/1 مخطط في الخريطة)
+
+البرامج المكثفة المتاحة حاليًا تُدار خارج خريطة الكتالوج في `apps/web/src/data/mini-courses.ts`؛ العنصر المخطط التالي مضاف إلى الخريطة ضمن خطة مسار الذكاء الاصطناعي المعتمدة (2026-12-28) كبرنامج مكثف داعم لقراءة الأوراق والتوثيق بالإنجليزية.
+
+| الحالة            | الكورس                                                  | Slug             |
+| ----------------- | ------------------------------------------------------- | ---------------- |
+| ⏳ مخطط (planned) | الإنجليزية للذكاء الاصطناعي — برنامج مكثف (English for AI) | `english-for-ai` |
 
 ## مسار «مهارة المبتدئ» — Beginner Skill Workstream
 
