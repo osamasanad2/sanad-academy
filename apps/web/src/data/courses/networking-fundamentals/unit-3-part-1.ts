@@ -212,6 +212,94 @@ export const networkingUnit3Part1Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "مراجعة 2026: التوأم الشرير وفصل الارتباط — سطح هجوم Wi-Fi ودفاعه",
+          en: "2026 review: evil twins and deauthentication—the Wi-Fi attack surface and its defense",
+        },
+        paragraphs: {
+          ar: [
+            "سيناريو سهل في مختبرك: نقطة وصولك اسمها LabWiFi. (1) مهاجم في المختبر نفسه يبث نقطة بالاسم نفسه LabWiFi لكن بعنوان MAC ‏(BSSID) مختلف وإشارة أقوى. (2) جهازك قد يختار الأقوى فيتصل بالتوأم الشرير (Evil Twin) فيمر تصفحه عبر المهاجم. (3) ويرسل المهاجم إطارات فصل ارتباط (Deauthentication) مزيفة باسم نقطتك الحقيقية ليطرد جهازك فيعيد الاتصال — ربما بالتوأم. هذان الهجومان يستغلان أن إطارات الإدارة في Wi-Fi القديم غير موقعة، وأن الاسم SSID وحده ليس هوية.",
+            "الدفاع طبقات: WPA3 مع SAE يجعل تخمين كلمة المرور أصعب بكثير من WPA2، وإطارات إدارة محمية PMF ‏(802.11w) توقّع إطارات الفصل فتُرفض المزيفة منها، وفي الشركات مصادقة 802.1X بشهادات تجعل الجهاز يتحقق من الشبكة لا العكس فقط. وعلى جهازك: عطّل الاتصال التلقائي بالشبكات المفتوحة، وتحقّق من BSSID شبكتك في المختبر، واعتبر أي شبكة عامة غير موثوقة فاستخدم HTTPS دائمًا وVPN عند الحاجة. كلمة مرور Wi-Fi قوية وطويلة تبقى الأساس، فـWPA2 الملتقطة مصافحته تُخمن خارجيًا بلا حد معدل.",
+            "حدود التدريب صارمة: لا تبث توأمًا ولا ترسل إطارات فصل إلا داخل مختبر معزول تملك كل أجهزته أو لديك تصريح صريح مكتوب؛ فعل ذلك على شبكة مقهى أو جار إضرار وتعطيل خدمة. التدريب الدفاعي الآمن متاح دائمًا: راقب شبكات محيطك بأدوات مسح سلبية على جهازك، وقارن BSSID، وفعّل PMF/WPA3 على نقطة مختبرك وتحقق من أثره.",
+          ],
+          en: [
+            "An easy scenario in your lab: your access point is named LabWiFi. (1) An attacker in the same lab broadcasts an access point with the same name LabWiFi but a different MAC address (BSSID) and stronger signal. (2) Your device may pick the stronger one and join the evil twin, sending its traffic through the attacker. (3) The attacker also sends forged deauthentication frames in your real AP's name to kick your device off so it reconnects—perhaps to the twin. Both attacks exploit unsigned management frames in older Wi-Fi and the fact that an SSID alone is not an identity.",
+            "Defense is layered: WPA3 with SAE makes password guessing far harder than WPA2, protected management frames PMF (802.11w) sign deauthentication frames so forged ones are rejected, and enterprise 802.1X with certificates lets the device verify the network, not only the reverse. On your device: disable auto-join for open networks, verify your network's BSSID in the lab, and treat any public network as untrusted—HTTPS always, VPN when needed. A long strong Wi-Fi passphrase remains the foundation, since a captured WPA2 handshake can be guessed offline with no rate limit.",
+            "Training boundaries are strict: never broadcast a twin or send deauthentication frames except inside an isolated lab where you own every device or hold explicit written authorization; doing so to a café or neighbor network is harm and denial of service. Safe defensive practice is always available: passively scan surrounding networks on your own device, compare BSSIDs, and enable PMF/WPA3 on your lab AP and verify the effect.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet:
+            "# (1) شبكتك الحالية وBSSID الخاص بها (Linux)  (2) مسح سلبي للشبكات حولك\nnmcli -f ACTIVE,SSID,BSSID,SIGNAL,SECURITY device wifi list\n# Windows: netsh wlan show interfaces   and   netsh wlan show networks mode=bssid",
+          explanation: {
+            ar: "(1) يعرض الشبكات المرئية: الاسم SSID والهوية الفعلية BSSID وقوة الإشارة ونوع الأمان؛ سطر ACTIVE هو اتصالك الحالي. ابحث عن اسم شبكتك مكررًا بـBSSID لا تعرفه — بصمة توأم محتمل في مختبرك. (2) على Windows يعرض الأمر الثاني كل BSSID لكل اسم. غيّر قيمة واحدة: قرّب جهازك من نقطة مختبرك ولاحظ SIGNAL ترتفع وBSSID ثابتًا، فالإشارة تتغير والهوية لا.",
+            en: "(1) Lists visible networks: SSID name, actual BSSID identity, signal strength, and security type; the ACTIVE line is your current connection. Look for your network name repeated with an unfamiliar BSSID—the fingerprint of a possible twin in your lab. (2) On Windows the second command shows every BSSID per name. Change one thing: move closer to your lab AP and watch SIGNAL rise while BSSID stays fixed—signal changes, identity does not.",
+          },
+          expectedOutput:
+            "ACTIVE  SSID     BSSID              SIGNAL  SECURITY\n*       LabWiFi  AA:BB:CC:11:22:33  82      WPA3\n        LabWiFi  AA:BB:CC:99:88:77  95      WPA2\n        CafeNet  11:22:33:44:55:66  60      --",
+        },
+        table: {
+          title: {
+            ar: "قرار: أي دفاع لأي هجوم لاسلكي؟",
+            en: "Decision: which defense for which wireless attack?",
+          },
+          headers: {
+            ar: ["الهجوم", "يستغل", "الدفاع"],
+            en: ["Attack", "Exploits", "Defense"],
+          },
+          rows: [
+            {
+              cellsAr: [
+                "توأم شرير Evil Twin",
+                "اسم SSID ليس هوية",
+                "802.1X بشهادات + تحقق BSSID + HTTPS/VPN",
+              ],
+              cellsEn: [
+                "Evil twin",
+                "SSID is not an identity",
+                "Certificate 802.1X + BSSID checks + HTTPS/VPN",
+              ],
+            },
+            {
+              cellsAr: [
+                "فصل ارتباط مزيف Deauth",
+                "إطارات إدارة غير موقعة",
+                "PMF ‏802.11w مع WPA3",
+              ],
+              cellsEn: [
+                "Forged deauthentication",
+                "Unsigned management frames",
+                "PMF 802.11w with WPA3",
+              ],
+            },
+            {
+              cellsAr: [
+                "تخمين كلمة مرور WPA2",
+                "مصافحة ملتقطة تُخمن خارجيًا",
+                "عبارة مرور طويلة أو WPA3 SAE",
+              ],
+              cellsEn: [
+                "WPA2 passphrase guessing",
+                "Captured handshake guessed offline",
+                "Long passphrase or WPA3 SAE",
+              ],
+            },
+          ],
+        },
+        callout: {
+          kind: "security",
+          title: {
+            ar: "أمن: المسح السلبي تدريب، والبث المزيف ليس تدريبًا",
+            en: "Security: passive scanning is training; fake broadcasting is not",
+          },
+          body: {
+            ar: "قراءة شبكات محيطك على جهازك مشروعة دائمًا؛ انتحال نقطة وصول أو طرد أجهزة غيرك تعطيل خدمة ولو بدافع الفضول. ابقَ في مختبرك المعزول وبتصريح صريح لأي تجربة نشطة.",
+            en: "Reading surrounding networks on your own device is always legitimate; impersonating an access point or kicking off others' devices is denial of service, curiosity notwithstanding. Stay in your isolated lab with explicit authorization for any active experiment.",
+          },
+        },
+      },
     ],
     pitfalls: [
       {
@@ -1533,6 +1621,98 @@ export const networkingUnit3Part1Lessons: CourseLesson[] = [
           body: {
             ar: "حالة إغلاق TCP حديثة تحمي من حزم متأخرة؛ كثرتها بعد حمل عالٍ متوقعة لا عطل.",
             en: "A recent TCP close state guarding against late packets; many after heavy load are expected, not a fault.",
+          },
+        },
+      },
+      {
+        title: {
+          ar: "مراجعة 2026: ipconfig وnetstat حرفيًا — هوية جهازك واتصالاته على Windows وLinux",
+          en: "2026 review: ipconfig and netstat literally—your device identity and connections on Windows and Linux",
+        },
+        paragraphs: {
+          ar: [
+            "سيناريو سهل على جهازك أنت: «الإنترنت لا يعمل» يبدأ بسؤالين: ما عنواني وبوابتي؟ وما الاتصالات المفتوحة الآن؟ (1) على Windows يعرض ipconfig /all كل واجهة: العنوان والقناع والبوابة وخوادم DNS وعنوان MAC ومدة عقد DHCP. (2) على Linux يقابلها ip addr وip route وملف /etc/resolv.conf. (3) لاتصالاتك: netstat -ano على Windows يعرض كل اتصال مع رقم العملية PID، ويقابله على Linux الأمر ss -tulpn مع أسماء العمليات. اقرأ المخرجات سطرًا سطرًا في المثال التالي قبل أي إصلاح.",
+            "ثلاث قراءات تشخيصية فورية: عنوان يبدأ بـ169.254 يعني أن DHCP فشل فاخترع الجهاز عنوانًا محليًا لن يخرج به إلى أي مكان. بوابة غائبة أو مختلفة عن شبكتك تعني أن الحركة الخارجية بلا طريق. ومنفذ مستمع LISTEN على 0.0.0.0 يعني خدمة مكشوفة لكل الشبكات، بينما 127.0.0.1 يعني محلية فقط — الفرق بين خادم تطوير آمن وباب مفتوح. وحالة ESTABLISHED لعنوان لا تعرفه تستحق سؤالًا: أي عملية؟ يجيب PID أو اسم العملية في ss.",
+            "سطح الهجوم هنا معلوماتي: مخرجات هذه الأوامر خريطة لشبكتك وخدماتك، فلا تنشرها كاملة في منتدى عام دون حذف العناوين العامة وأسماء الأجهزة. وفي مختبر مصرح تدرّب على مقارنة خط أساس سليم بلقطة أثناء عطل مزروع، فالتشخيص مقارنة قبل أن يكون إصلاحًا.",
+          ],
+          en: [
+            "An easy scenario on your own device: 'the internet is down' starts with two questions—what are my address and gateway, and what connections are open now? (1) On Windows, ipconfig /all shows every interface: address, mask, gateway, DNS servers, MAC address, and DHCP lease times. (2) On Linux the equivalents are ip addr, ip route, and /etc/resolv.conf. (3) For connections, netstat -ano on Windows lists each with its process ID (PID); on Linux ss -tulpn does the same with process names. Read the output line by line in the example before fixing anything.",
+            "Three instant diagnostic readings: an address starting 169.254 means DHCP failed and the device invented a link-local address that goes nowhere. A missing gateway, or one outside your subnet, means external traffic has no road. A LISTEN socket on 0.0.0.0 is a service exposed to every network, while 127.0.0.1 is local only—the difference between a safe dev server and an open door. An ESTABLISHED connection to an address you do not recognize deserves a question—which process? The PID or ss process name answers it.",
+            "The attack surface here is informational: this output is a map of your network and services, so do not post it whole on a public forum without removing public addresses and hostnames. In an authorized lab, practice comparing a healthy baseline against a snapshot during a planted fault—diagnosis is comparison before it is repair.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet:
+            "# Windows: (1) هوية الشبكة كاملة  (2) كل الاتصالات مع رقم العملية\nipconfig /all\nnetstat -ano | findstr LISTENING\n# Linux equivalents: (3) addresses  (4) gateway  (5) listening sockets + processes\nip -brief addr\nip route show default\nss -tulpn",
+          explanation: {
+            ar: "(1) ابحث في مخرجات ipconfig عن IPv4 Address وDefault Gateway وDNS Servers لواجهتك النشطة. (2) netstat -ano: ‏-a الكل، ‎-n أرقام بلا ترجمة أسماء، ‎-o رقم العملية؛ عمود Local Address بصيغة عنوان:منفذ. (3) ip -brief addr سطر لكل واجهة. (4) سطر default via هو بوابتك. (5) ss -tulpn: ‏TCP وUDP والمستمعة مع العملية؛ غيّر قيمة واحدة — أوقف خدمة مختبر — ولاحظ اختفاء سطرها.",
+            en: "(1) In ipconfig output find IPv4 Address, Default Gateway, and DNS Servers for your active interface. (2) netstat -ano: -a all, -n numeric without name lookup, -o process ID; the Local Address column is address:port. (3) ip -brief addr gives one line per interface. (4) The default via line is your gateway. (5) ss -tulpn: TCP and UDP listeners with processes; change one thing—stop a lab service—and watch its line disappear.",
+          },
+          expectedOutput:
+            'Wireless LAN adapter Wi-Fi:\n   IPv4 Address. . . . . . . . . . . : 192.168.1.37\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : 192.168.1.1\n   DNS Servers . . . . . . . . . . . : 192.168.1.1\n  TCP    0.0.0.0:135            0.0.0.0:0              LISTENING       1088\n  TCP    127.0.0.1:8080         0.0.0.0:0              LISTENING       9216\nwlan0  UP  192.168.1.37/24 fe80::a1b2:c3ff:fe01:2345/64\ndefault via 192.168.1.1 dev wlan0 proto dhcp metric 600\ntcp LISTEN 0 511 127.0.0.1:8080 0.0.0.0:* users:(("python3",pid=9216,fd=3))',
+        },
+        table: {
+          title: {
+            ar: "قرار: أي أمر يجيب أي سؤال؟",
+            en: "Decision: which command answers which question?",
+          },
+          headers: {
+            ar: ["السؤال", "Windows", "Linux"],
+            en: ["Question", "Windows", "Linux"],
+          },
+          rows: [
+            {
+              cellsAr: [
+                "ما عنواني وبوابتي وDNS؟",
+                "ipconfig /all",
+                "ip addr + ip route + resolv.conf",
+              ],
+              cellsEn: [
+                "My address, gateway, DNS?",
+                "ipconfig /all",
+                "ip addr + ip route + resolv.conf",
+              ],
+            },
+            {
+              cellsAr: [
+                "ما المنافذ المستمعة ومن يملكها؟",
+                "netstat -ano",
+                "ss -tulpn",
+              ],
+              cellsEn: [
+                "Listening ports and owners?",
+                "netstat -ano",
+                "ss -tulpn",
+              ],
+            },
+            {
+              cellsAr: [
+                "أين تنقطع الرحلة؟",
+                "tracert",
+                "traceroute / tracepath",
+              ],
+              cellsEn: [
+                "Where does the journey break?",
+                "tracert",
+                "traceroute / tracepath",
+              ],
+            },
+            {
+              cellsAr: ["هل الوجهة حية وبأي زمن؟", "ping", "ping"],
+              cellsEn: ["Is the destination alive, how fast?", "ping", "ping"],
+            },
+          ],
+        },
+        callout: {
+          kind: "tip",
+          title: {
+            ar: "نصيحة: خط أساس قبل العطل",
+            en: "Tip: a baseline before the fault",
+          },
+          body: {
+            ar: "احفظ مخرجات ipconfig/netstat أو ip/ss لجهازك وهو سليم في ملف بتاريخه؛ عند أول عطل قارن سطرًا سطرًا وسيقفز الفرق أمامك بدل التخمين.",
+            en: "Save your healthy ipconfig/netstat or ip/ss output to a dated file; at the first fault, compare line by line and the difference will jump out instead of guessing.",
           },
         },
       },
