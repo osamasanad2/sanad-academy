@@ -339,6 +339,16 @@ export const courseCatalogMap: CourseDomain[] = [
       "The mathematics programmers and data scientists need: logic, algebra, probability, and calculus.",
     courses: [
       {
+        slug: "math-foundations",
+        code: "MATH0",
+        titleAr:
+          "الأساسيات الرياضية (Mathematical Foundations): من الصفر المطلق إلى بوابة الجبر الخطي والاحتمالات والتفاضل",
+        titleEn:
+          "Mathematical Foundations: From Absolute Zero to the Gate of Linear Algebra, Probability, and Calculus",
+        status: "available",
+        href: "/courses/math-foundations",
+      },
+      {
         slug: "discrete-math",
         code: "MATH",
         titleAr:

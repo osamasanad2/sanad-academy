@@ -123,6 +123,9 @@ import { algorithmsUnit3Lessons } from "@/data/courses/algorithms/unit-3-graphs-
 import { dataStructuresUnit1Lessons } from "@/data/courses/data-structures/unit-1-linear-foundations";
 import { dataStructuresUnit2Lessons } from "@/data/courses/data-structures/unit-2-queues-hash-trees";
 import { dataStructuresUnit3Lessons } from "@/data/courses/data-structures/unit-3-graphs-heaps-capstone";
+import { mathFoundationsUnit1Lessons } from "@/data/courses/math-foundations/unit-1-numbers-algebra";
+import { mathFoundationsUnit2Lessons } from "@/data/courses/math-foundations/unit-2-equations-functions";
+import { mathFoundationsUnit3Lessons } from "@/data/courses/math-foundations/unit-3-exp-log-sequences-logic";
 import { discreteUnit1Lessons } from "@/data/courses/discrete-math/unit-1-logic-sets-proofs";
 import { discreteUnit2Lessons } from "@/data/courses/discrete-math/unit-2-induction-counting-number-theory";
 import { discreteUnit3Lessons } from "@/data/courses/discrete-math/unit-3-graphs-trees-automata-capstone";
@@ -1660,6 +1663,47 @@ export const courseCatalog: Course[] = [
       ...dataStructuresUnit1Lessons,
       ...dataStructuresUnit2Lessons,
       ...dataStructuresUnit3Lessons,
+    ],
+  },
+  {
+    slug: "math-foundations",
+    code: "MATH0",
+    playgroundMode: "readonly",
+    languageLabel: "Mathematics / Python",
+    titleAr:
+      "الأساسيات الرياضية (Mathematical Foundations): من الصفر المطلق إلى بوابة الجبر الخطي والاحتمالات والتفاضل",
+    titleEn:
+      "Mathematical Foundations: From Absolute Zero to the Gate of Linear Algebra, Probability, and Calculus",
+    descriptionAr:
+      "مسار تأسيسي قبل الجامعة في عائلة الرياضيات من الصفر المطلق بلا أي خلفية، يمهّد للجبر الخطي والاحتمالات والإحصاء والتفاضل والتكامل والرياضيات المتقطعة: أعداد وخط أعداد وقيمة مطلقة، حساب وترتيب عمليات وإشارات، كسور وأعداد عشرية ونسب مئوية، نسب ومعدلات وتناسب ووحدات، متغيرات وتعبيرات وتبسيط، أسس وجذور وترميز علمي، معادلات خطية بمتغير واحد، ثم متباينات وفترات، مستوى إحداثي وميل وخطوط، أنظمة معادلات تعويضًا وحذفًا، دوال وترميزها ومجال ومدى، رسوم وتحويلات إزاحة وتمديد وانعكاس، معادلات تربيعية وقطع مكافئ وقاع، كثيرات حدود وتحليل وتعبيرات نسبية، وصولًا إلى دوال أسية ونمو واضمحلال، لوغاريتمات وقوانينها، متتاليات ومتسلسلات وسيغما، مدخل منطق وقضايا وجداول صدق، مجموعات ومخططات فن وعدّ، مثلثات ودائرة وحدة وراديان، ومشروع ختامي نمذجة من بيانات إلى نموذجين متنافسين وقرار مقيد بسلّم 100 نقطة، بأمثلة Python صغيرة مشغّلة ومخرجات حرفية ومحاكاة تفاعلية في كل درس وبوابات وحدات 60% وشهادة. فيديو مقدمة الكورس بقالب هويته مطلوب قبل فيديوهات دروسه في خطة الإنتاج.",
+    descriptionEn:
+      "A pre-university foundational track in the mathematics family from absolute zero with no background, preparing you for linear algebra, probability and statistics, calculus, and discrete mathematics: numbers, number line, and absolute value; arithmetic, order of operations, and signs; fractions, decimals, and percent; ratios, rates, proportions, and units; variables, expressions, and simplifying; powers, roots, and scientific notation; one-variable linear equations; then inequalities and intervals; coordinate plane, slope, and lines; systems of equations by substitution and elimination; functions, notation, domain, and range; graphs and transformations — shifts, stretches, reflections; quadratic equations, parabolas, and vertex; polynomials, factoring, and rational expressions; through exponential functions, growth and decay; logarithms and their rules; sequences, series, and sigma notation; an introduction to logic, propositions, and truth tables; sets, Venn diagrams, and counting; trigonometry, the unit circle, and radians; and a capstone modeling project from data to two competing models and a constrained decision with a 100-point rubric, with small runnable Python examples, literal outputs, an interactive simulation in every lesson, 60% unit gates, and a certificate. The course intro video in its identity template is required before its lesson videos in the production plan.",
+    levelAr: "من الصفر المطلق · بلا متطلب سابق",
+    levelEn: "From absolute zero · no prerequisite",
+    roadmapAr: [
+      "أعداد وخط أعداد وحساب وكسور ونسب مئوية ونسب ومعدلات",
+      "متغيرات وتعبيرات وأسس وجذور ومعادلات خطية",
+      "متباينات وفترات ومستوى إحداثي وميل وأنظمة معادلات",
+      "دوال ومجال ومدى ورسوم وتحويلات وتربيعية وكثيرات حدود",
+      "دوال أسية ونمو واضمحلال ولوغاريتمات وقوانينها",
+      "متتاليات ومتسلسلات وسيغما ومنطق ومجموعات وعدّ",
+      "مثلثات ودائرة وحدة وراديان ومتجهات أولى",
+      "مشروع نمذجة ختامي بسلّم 100 وخريطة عبور للكورسات التالية",
+    ],
+    roadmapEn: [
+      "Numbers, number line, arithmetic, fractions, percent, ratios and rates",
+      "Variables, expressions, powers, roots, and linear equations",
+      "Inequalities, intervals, coordinate plane, slope, and systems",
+      "Functions, domain and range, graphs, transformations, quadratics, polynomials",
+      "Exponential functions, growth and decay, logarithms and their rules",
+      "Sequences, series, sigma, logic, sets, and counting",
+      "Trigonometry, unit circle, radians, and first vectors",
+      "Capstone modeling project with a 100-point rubric and crossing map",
+    ],
+    lessons: [
+      ...mathFoundationsUnit1Lessons,
+      ...mathFoundationsUnit2Lessons,
+      ...mathFoundationsUnit3Lessons,
     ],
   },
   {

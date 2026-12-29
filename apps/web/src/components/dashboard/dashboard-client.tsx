@@ -181,6 +181,9 @@ function DashboardStatsAndCertificates({
   const dataStructuresProgress = useCourseProgress(
     courses[36]?.slug ?? "data-structures",
   );
+  const mathFoundationsProgress = useCourseProgress(
+    courses[39]?.slug ?? "math-foundations",
+  );
   const discreteMathProgress = useCourseProgress(
     courses[36]?.slug ?? "discrete-math",
   );
@@ -332,6 +335,7 @@ function DashboardStatsAndCertificates({
     computationalThinkingProgress,
     algorithmsProgress,
     dataStructuresProgress,
+    mathFoundationsProgress,
     discreteMathProgress,
     linearAlgebraProgress,
     operatingSystemsProgress,

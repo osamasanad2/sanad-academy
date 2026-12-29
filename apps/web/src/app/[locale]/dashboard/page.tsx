@@ -54,6 +54,7 @@ export default async function DashboardPage() {
     "computational-thinking",
     "algorithms",
     "data-structures",
+    "math-foundations",
     "discrete-math",
     "linear-algebra",
     "operating-systems",
