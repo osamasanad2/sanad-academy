@@ -7,6 +7,7 @@ import { jsUnit1Lessons } from "@/data/courses/javascript/unit-1-foundations";
 import { jsUnit2Lessons } from "@/data/courses/javascript/unit-2-data-structures";
 import { jsUnit3Lessons } from "@/data/courses/javascript/unit-3-browser-security";
 import { jsUnit4Lessons } from "@/data/courses/javascript/unit-4-async-capstone";
+import { jsUnit5Lessons } from "@/data/courses/javascript/unit-5-advanced-patterns-pwa";
 import { reactUnit1Lessons } from "@/data/courses/react/unit-1-foundations";
 import { reactUnit2Lessons } from "@/data/courses/react/unit-2-hooks";
 import { reactUnit3Lessons } from "@/data/courses/react/unit-3-architecture-capstone";
@@ -302,9 +303,9 @@ export const courseCatalog: Course[] = [
     titleAr: "تعلم JavaScript",
     titleEn: "Learn JavaScript",
     descriptionAr:
-      "مسار جامعي شامل في JavaScript من محرك التنفيذ والأنواع والإغلاقات إلى هياكل البيانات وDOM والأمان والتزامن والأداء والمشروع الختامي.",
+      "مسار جامعي شامل في JavaScript من محرك التنفيذ والأنواع والإغلاقات إلى هياكل البيانات وDOM والأمان والتزامن والأداء والمشروع الختامي، ثم وحدة متقدمة في أنماط التصميم وSOLID وService Workers.",
     descriptionEn:
-      "Complete JavaScript textbook track: execution model, closures, data structures, DOM & security, async concurrency, ES modules, performance, and capstone.",
+      "Complete JavaScript textbook track: execution model, closures, data structures, DOM & security, async concurrency, ES modules, performance, capstone, and an advanced unit on design patterns, SOLID, and Service Workers.",
     levelAr: "مبتدئ إلى متقدم",
     levelEn: "Beginner to advanced",
     roadmapAr: [
@@ -312,18 +313,21 @@ export const courseCatalog: Course[] = [
       "المصفوفات والكائنات و`Map`/`Set` والمولّدات ومعالجة الأخطاء",
       "DOM وتفويض الأحداث والنماذج والتخزين و`fetch` وأمن الواجهة",
       "حلقة الأحداث والوعود و`async/await` ووحدات ES والأداء والمشروع الختامي",
+      "وحدة متقدمة: أنماط التصميم وSOLID وService Workers والعمل دون اتصال",
     ],
     roadmapEn: [
       "Execution model, types, closures, `this`, and prototypes",
       "Arrays, objects, `Map`/`Set`, generators, and error handling",
       "DOM, events, forms, storage, `fetch`, and frontend security",
       "Event loop, Promises, `async/await`, ES modules, performance, and capstone",
+      "Advanced unit: design patterns, SOLID, Service Workers, and offline support",
     ],
     lessons: [
       ...jsUnit1Lessons,
       ...jsUnit2Lessons,
       ...jsUnit3Lessons,
       ...jsUnit4Lessons,
+      ...jsUnit5Lessons,
     ],
   },
   {

@@ -13,6 +13,7 @@ import { jsUnit1Lessons } from "@/data/courses/javascript/unit-1-foundations";
 import { jsUnit2Lessons } from "@/data/courses/javascript/unit-2-data-structures";
 import { jsUnit3Lessons } from "@/data/courses/javascript/unit-3-browser-security";
 import { jsUnit4Lessons } from "@/data/courses/javascript/unit-4-async-capstone";
+import { jsUnit5Lessons } from "@/data/courses/javascript/unit-5-advanced-patterns-pwa";
 import { reactUnit1Lessons } from "@/data/courses/react/unit-1-foundations";
 import { reactUnit2Lessons } from "@/data/courses/react/unit-2-hooks";
 import { reactUnit3Lessons } from "@/data/courses/react/unit-3-architecture-capstone";
@@ -415,6 +416,17 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Event loop, Promises, `async/await`, testing, and capstone.",
       lessonSlugs: jsUnit4Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-5",
+      order: 5,
+      titleAr: "وحدة متقدمة: أنماط التصميم وSOLID وService Workers",
+      titleEn: "Advanced Unit: Design Patterns, SOLID & Service Workers",
+      descriptionAr:
+        "Strategy وObserver وFactory وحقن الاعتماديات، ودورة حياة Service Worker واستراتيجيات الكاش والعمل دون اتصال.",
+      descriptionEn:
+        "Strategy, Observer, Factory, and dependency injection, plus the Service Worker lifecycle, cache strategies, and offline support.",
+      lessonSlugs: jsUnit5Lessons.map((l) => l.slug),
     },
   ],
   react: [
