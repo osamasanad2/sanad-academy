@@ -13,6 +13,7 @@
     "htmlCourseDescription": "بنية صفحات الويب والوسوم الدلالية.",
     "aiCourse": "الذكاء الاصطناعي",
     "aiCourseDescription": "Python، تعلم الآلة، والشبكات العصبية.",
+    "aiFundamentalsCourseDescription": "وكلاء وبحث ومنطق ومعرفة وتخطيط قبل تعلم الآلة.",
     "cyberCourse": "الأمن السيبراني",
     "cyberCourseDescription": "حماية الأنظمة واختبار الاختراق الأخلاقي.",
     "fullStackCourse": "Full Stack",
@@ -73,6 +74,8 @@
     "cryptographyCourseDescription": "مبادئ التشفير (Cryptography Fundamentals): بصمات وHMAC وAES-GCM واشتقاق مفاتيح وRSA وX25519 وتوقيعات وTLS وSignal وKMS وما بعد الكم وخزنة أسرار.",
     "mongodbCourseDescription": "MongoDB وقواعد NoSQL: من أول مستند وCRUD ونمذجة وفهارس وتجميع ومعاملات إلى نسخ وتجزئة وأمن وAtlas ومتجر إنتاجي.",
     "dataVisualizationCourseDescription": "تصور البيانات (Data Visualization): من أول رسم بـMatplotlib وPandas إلى أنواع رسوم مرتبة وقصة بيانات ولوحات Plotly وStreamlit وأخلاقيات ومشروع ختامي.",
+    "powerBiCourseDescription": "تحليل البيانات وذكاء الأعمال بـPower BI (Power BI): Power Query ونمذجة نجمية وDAX وذكاء وقت ولوحات تنفيذية وRLS ونشر وتحديث ومشروع ختامي.",
+    "tableauCourseDescription": "تصور البيانات ولوحات المؤشرات بـTableau (Tableau for Data Visualization and Dashboards): اتصال وحسابات وLOD ومعاملات ولوحات تفاعلية ونشر آمن ومقارنة Power BI ومشروع ختامي.",
     "nlpCourseDescription": "معالجة اللغة الطبيعية (NLP) من الصفر: تنظيف وتقطيع وعدّ وTF-IDF وتصنيف وتضمينات وانتباه ومحولات وتقييم وأخلاقيات ومشروع فرز رسائل.",
     "dockerCourseDescription": "الحاويات وDocker (Containers and Docker): من الصفر إلى Dockerfile وCompose وأمن ومستودع وCI ومشروع متجر إنتاجي.",
     "dataEngineeringCourseDescription": "هندسة البيانات (Data Engineering): خطوط ETL وELT وdbt وSpark وKafka وبحيرة وجودة وتنسيق ومراقبة وأمن وكلفة.",
@@ -149,6 +152,7 @@
     "catalogEyebrow": "مكتبة المسارات",
     "catalogTitle": "جميع الكورسات",
     "catalogDescription": "خريطة واسعة للمجالات التقنية والرياضيات وعلوم الحاسوب. تظهر حالة كل مسار بوضوح، وتُفتح المسارات التي لها محتوى متاح أو قيد الإعداد.",
+    "intensiveQuickLink": "البرامج المكثفة ↓",
     "roadmap": "خريطة التعلم",
     "available": "متاح الآن",
     "inProgress": "قيد الإعداد",
@@ -416,6 +420,7 @@
     "tagline": "نتعلّم البرمجة خطوة بخطوة.",
     "exploreTitle": "استكشف",
     "academyTitle": "الأكاديمية",
+    "privacyNote": "نستخدم عدّاد زيارات يحترم الخصوصية (GoatCounter) دون ملفات تعريف ارتباط أو تتبع شخصي، لمعرفة عدد الزوار وأكثر الكورسات زيارة فقط.",
     "rights": "أكاديمية سند — تعلّم البرمجة خطوة بخطوة."
   },
   "MiniCourses": {

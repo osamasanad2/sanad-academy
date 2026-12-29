@@ -2,12 +2,11 @@ import type { LessonInteractive } from "@/data/lesson-interactives";
 
 /**
  * Interactive simulations for every Deep Learning lesson.
- * Key: lesson slug; registered in lesson-interactives.ts under
- * `deep-learning/<slug>`. Each simulation walks the process the
+ * Key: `deep-learning/<lesson-slug>`, as `getLessonInteractive` expects. Each simulation walks the process the
  * lesson teaches, node by node, with a travelling payload.
  */
 export const deepLearningInteractives: Record<string, LessonInteractive> = {
-  "deep-learning-mental-model": {
+  "deep-learning/deep-learning-mental-model": {
     title: {
       ar: "محاكاة: رحلة صورة داخل شبكة عميقة (Image Journey Simulation)",
       en: "Simulation: an image's journey through a deep network",
@@ -167,7 +166,7 @@ export const deepLearningInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "tensors-pytorch-foundations": {
+  "deep-learning/tensors-pytorch-foundations": {
     title: {
       ar: "محاكاة: موتر يعبر طبقة خطية ويعود تدرجه (Tensor & Gradient Simulation)",
       en: "Simulation: a tensor crosses a linear layer and its gradient returns",
@@ -327,7 +326,7 @@ export const deepLearningInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "perceptron-mlp-activations": {
+  "deep-learning/perceptron-mlp-activations": {
     title: {
       ar: "محاكاة: حد قرار يتشكل طبقة بعد طبقة (Decision Boundary Simulation)",
       en: "Simulation: a decision boundary forming layer by layer",
@@ -487,7 +486,7 @@ export const deepLearningInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "loss-functions-deep-learning": {
+  "deep-learning/loss-functions-deep-learning": {
     title: {
       ar: "محاكاة: احتمال يتعلم التواضع (Cross-Entropy Simulation)",
       en: "Simulation: a probability learns humility",
@@ -647,7 +646,7 @@ export const deepLearningInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "gradient-descent-backpropagation": {
+  "deep-learning/gradient-descent-backpropagation": {
     title: {
       ar: "محاكاة: لوم الخسارة يعود طبقة طبقة (Backpropagation Simulation)",
       en: "Simulation: loss blame returns layer by layer",
@@ -807,7 +806,7 @@ export const deepLearningInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "optimizers-learning-rate-schedules": {
+  "deep-learning/optimizers-learning-rate-schedules": {
     title: {
       ar: "محاكاة: كرة في وادٍ ضيق (Optimizer Valley Simulation)",
       en: "Simulation: a ball in a narrow valley",
@@ -967,7 +966,7 @@ export const deepLearningInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "regularization-overfitting-generalization": {
+  "deep-learning/regularization-overfitting-generalization": {
     title: {
       ar: "محاكاة: منحنيان يفترقان (Learning Curves Simulation)",
       en: "Simulation: two curves diverging",
@@ -1127,7 +1126,7 @@ export const deepLearningInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "training-loop-datasets-evaluation": {
+  "deep-learning/training-loop-datasets-evaluation": {
     title: {
       ar: "محاكاة: دفعة تعبر خط التدريب (Training Pipeline Simulation)",
       en: "Simulation: a batch crosses the training pipeline",
@@ -1287,7 +1286,7 @@ export const deepLearningInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "cnn-convolution-pooling": {
+  "deep-learning/cnn-convolution-pooling": {
     title: {
       ar: "محاكاة: مرشح ينزلق على صورة (Convolution Simulation)",
       en: "Simulation: a filter sliding over an image",
@@ -1447,7 +1446,7 @@ export const deepLearningInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "cnn-architectures-transfer-learning-vision": {
+  "deep-learning/cnn-architectures-transfer-learning-vision": {
     title: {
       ar: "محاكاة: وصلة تتجاوز الطبقات (Residual Connection Simulation)",
       en: "Simulation: a connection skipping layers",
@@ -1607,7 +1606,7 @@ export const deepLearningInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "embeddings-sequence-representation": {
+  "deep-learning/embeddings-sequence-representation": {
     title: {
       ar: "محاكاة: كلمة تصبح متجهًا (Embedding Simulation)",
       en: "Simulation: a word becomes a vector",
@@ -1767,7 +1766,7 @@ export const deepLearningInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "rnn-lstm-gru-sequences": {
+  "deep-learning/rnn-lstm-gru-sequences": {
     title: {
       ar: "محاكاة: ذاكرة تعبر جملة (Recurrent Memory Simulation)",
       en: "Simulation: memory crossing a sentence",
@@ -1927,7 +1926,7 @@ export const deepLearningInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "attention-transformer-architecture": {
+  "deep-learning/attention-transformer-architecture": {
     title: {
       ar: "محاكاة: ضمير يستعلم عن مرجعه (Attention Simulation)",
       en: "Simulation: a pronoun querying its referent",
@@ -2087,7 +2086,7 @@ export const deepLearningInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "transformer-pretraining-fine-tuning": {
+  "deep-learning/transformer-pretraining-fine-tuning": {
     title: {
       ar: "محاكاة: رمز مقنّع يتعلم من سياقه (Masked Language Simulation)",
       en: "Simulation: a masked token learning from context",
@@ -2247,7 +2246,7 @@ export const deepLearningInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "autoencoders-vae-representation": {
+  "deep-learning/autoencoders-vae-representation": {
     title: {
       ar: "محاكاة: صورة تنضغط وتولد (VAE Simulation)",
       en: "Simulation: an image compressed and regenerated",
@@ -2407,7 +2406,7 @@ export const deepLearningInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "gan-diffusion-generative-models": {
+  "deep-learning/gan-diffusion-generative-models": {
     title: {
       ar: "محاكاة: ضجيج يتحول صورة (Diffusion Simulation)",
       en: "Simulation: noise becoming an image",
@@ -2567,7 +2566,7 @@ export const deepLearningInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "normalization-initialization-stability": {
+  "deep-learning/normalization-initialization-stability": {
     title: {
       ar: "محاكاة: إشارة تعبر مئة طبقة (Signal Stability Simulation)",
       en: "Simulation: signal crossing a hundred layers",
@@ -2727,7 +2726,7 @@ export const deepLearningInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "hyperparameter-tuning-experiments": {
+  "deep-learning/hyperparameter-tuning-experiments": {
     title: {
       ar: "محاكاة: تجارب تتسابق وتُقصى (Tuning Race Simulation)",
       en: "Simulation: trials racing and being pruned",
@@ -2887,7 +2886,7 @@ export const deepLearningInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "gpu-mixed-precision-distributed-training": {
+  "deep-learning/gpu-mixed-precision-distributed-training": {
     title: {
       ar: "محاكاة: دفعة تعبر GPU بدقة مختلطة (GPU Mixed Precision Simulation)",
       en: "Simulation: a batch crossing a GPU in mixed precision",
@@ -3047,7 +3046,7 @@ export const deepLearningInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "model-compression-quantization-distillation": {
+  "deep-learning/model-compression-quantization-distillation": {
     title: {
       ar: "محاكاة: نموذج ينكمش دون أن ينسى (Compression Simulation)",
       en: "Simulation: a model shrinking without forgetting",
@@ -3207,7 +3206,7 @@ export const deepLearningInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "model-deployment-onnx-serving": {
+  "deep-learning/model-deployment-onnx-serving": {
     title: {
       ar: "محاكاة: طلب تنبؤ يعبر خدمة إنتاجية (Serving Simulation)",
       en: "Simulation: a prediction request crossing a production service",
@@ -3367,7 +3366,7 @@ export const deepLearningInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "interpretability-robustness-ethics": {
+  "deep-learning/interpretability-robustness-ethics": {
     title: {
       ar: "محاكاة: قرار قرض يفسر ويختبر عدالة (Model Audit Simulation)",
       en: "Simulation: a loan decision explained and fairness-tested",
@@ -3527,7 +3526,7 @@ export const deepLearningInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "deep-learning-project-workflow": {
+  "deep-learning/deep-learning-project-workflow": {
     title: {
       ar: "محاكاة: مشروع من فكرة إلى تحسين بأخطائه (Project Workflow Simulation)",
       en: "Simulation: a project from idea to error-driven improvement",
@@ -3687,7 +3686,7 @@ export const deepLearningInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "deep-learning-capstone-project": {
+  "deep-learning/deep-learning-capstone-project": {
     title: {
       ar: "محاكاة: مشروع ختامي من فكرة إلى شهادة (Capstone Simulation)",
       en: "Simulation: capstone from idea to certificate",
