@@ -187,23 +187,12 @@ export function resetCourseProgress(courseSlug: string) {
   writeStore(next);
 }
 
-/**
- * Temporary review switch: while true, the second module (index 1) of every
- * course is open without passing the first module exam, so its lessons can
- * be reviewed directly. Set back to false to restore the normal gate.
- * Later modules and the final exam keep their usual requirements.
- */
-const TEMPORARILY_UNLOCK_SECOND_MODULE_FOR_REVIEW = true;
-
 export function isModuleUnlocked(
   progress: CourseProgress,
   modules: CourseModule[],
   moduleIndex: number,
 ): boolean {
   if (moduleIndex <= 0) return true;
-  if (TEMPORARILY_UNLOCK_SECOND_MODULE_FOR_REVIEW && moduleIndex === 1) {
-    return true;
-  }
   const prevModule = modules[moduleIndex - 1];
   if (!prevModule) return true;
   return Boolean(progress.moduleExams[prevModule.id]?.passed);
