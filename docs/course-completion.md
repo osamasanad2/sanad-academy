@@ -341,3 +341,7 @@
 ## مراجعة هندسة البرمجيات 2026-12-28 — TypeScript
 
 دُقّق كورس `typescript` الحي (25 درسًا) مقابل خطة هندسة البرمجيات المعتمدة؛ التغطية قوية في الأنواع المتقدمة وstrict/tsconfig وnarrowing وتكامل React/Node. سُدّت فجوة المزخرفات Decorators الغائبة تمامًا (قياسية TC39 مقابل experimentalDecorators) ودوال التأكيد asserts وصفحة قرار لماذا/متى بدرس جديد `typescript-decorators-why-when` قبل المشروع الختامي (26 درسًا) على فرع `feat/typescript-review` بانتظار موافقة الدمج. التفاصيل والدليل: `docs/reviews/typescript-review-2026-12-28.md`. ملاحظة قائمة قبل المراجعة: slug مكرر `typescript-openapi-type-generation` مرتين في unit-3-part-1 يحتاج قرار Dam قبل أي إعادة تسمية حتى لا تنكسر الروابط.
+
+## مراجعة هندسة البرمجيات 2026-12-28 — Flutter
+
+دُقّق كورس `flutter` الحي (21 درسًا) مقابل خطة هندسة البرمجيات المعتمدة؛ التغطية قوية في الودجت والتخطيط وإدارة الحالة والتنقل والشبكة والقواعد المحلية وFirebase والأداء والنشر. سُدّت فجوات صفحة لماذا/متى مقابل الأصلي وReact Native وImpeller وبناءات const وقنوات نشر المتاجر (Play Console/TestFlight) ومدخل إشعارات FCM بدرس جديد `flutter-why-when-store-release-push` قبل المشروع الختامي (22 درسًا) على فرع `feat/flutter-review` بانتظار موافقة الدمج، دون تكرار كورس Dart المستقل قيد البناء. التفاصيل والدليل: `docs/reviews/flutter-review-2026-12-28.md`.
