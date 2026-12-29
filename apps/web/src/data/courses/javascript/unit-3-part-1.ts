@@ -197,22 +197,8 @@ H2`,
         },
         code: {
           language: "JavaScript",
-          snippet: `function renderUsers(listEl, users) {
-  const fragment = document.createDocumentFragment();
-
-  for (const user of users) {
-    const li = document.createElement("li");
-    li.dataset.userId = String(user.id);
-    li.classList.add("user-row");
-    li.classList.toggle("is-active", user.active);
-    li.textContent = user.name; // آمن: أبدًا يحلّل HTML
-    fragment.append(li);
-  }
-
-  // تبديل ذرّي في تعديل DOM واحد
-  listEl.replaceChildren(fragment);
-}`,
-          expectedOutput: "[يظهر في القائمة] أسماء المستخدمين كنص آمن، كل صف:\n<li class=\"user-row is-active\" data-user-id=\"1\">الاسم</li>\n(صنف is-active للنشطين فقط، وتُستبدل القائمة كلها دفعة واحدة)",
+          snippet: "// Toy DOM stand-ins so this sketch runs outside a browser.\nglobalThis.document = {\n  createDocumentFragment: () => ({ children: [], append(li) { this.children.push(li); } }),\n  createElement: () => ({ dataset: {}, classList: { add() {}, toggle() {} }, textContent: \"\" }),\n};\nfunction renderUsers(listEl, users) {\n  const fragment = document.createDocumentFragment();\n\n  for (const user of users) {\n    const li = document.createElement(\"li\");\n    li.dataset.userId = String(user.id);\n    li.classList.add(\"user-row\");\n    li.classList.toggle(\"is-active\", user.active);\n    li.textContent = user.name; // آمن: أبدًا يحلّل HTML\n    fragment.append(li);\n  }\n\n  // تبديل ذرّي في تعديل DOM واحد\n  listEl.replaceChildren(fragment);\n}\nconst listEl = { replaceChildren(fragment) {\n  for (const li of fragment.children) console.log(li.dataset.userId, li.textContent);\n} };\nrenderUsers(listEl, [{ id: 1, name: \"سارة\", active: true }, { id: 2, name: \"عمر\", active: false }]);",
+          expectedOutput: "1 سارة\n2 عمر",
           explanation: {
             ar: "نجمع العناصر داخل `DocumentFragment`، نضبط البيانات بـ `dataset` والأصناف بـ `classList`، ونحمي التطبيق بـ `textContent`، ثم نستبدل محتوى القائمة بعملية `replaceChildren` واحدة.",
             en: "Nodes are assembled off-screen in a `DocumentFragment`, annotated via `dataset`/`classList`, populated safely with `textContent`, and swapped in with a single `replaceChildren` call.",
@@ -249,20 +235,8 @@ H2`,
         },
         code: {
           language: "JavaScript",
-          snippet: `// ❌ سيئ: قراءة-كتابة متداخلة (يسبب ضرب تخطيط)
-for (const box of boxes) {
-  const w = box.offsetWidth;          // يفرض تخطيطًا كل تكرار بعد أول كتابة!
-  box.style.height = \`\${w * 0.5}px\`; // يبطل التخطيط
-}
-
-// ✅ جيد: اجمع القراءات أولًا، ثم اجمع الكتابات
-const widths = boxes.map((box) => box.offsetWidth); // مرور تخطيط واحد
-requestAnimationFrame(() => {
-  boxes.forEach((box, i) => {
-    box.style.height = \`\${widths[i] * 0.5}px\`; // كتابات مجمعة معًا
-  });
-});`,
-          expectedOutput: "لا خرج في وحدة التحكم؛ بصريًا يصبح ارتفاع كل صندوق نصف عرضه:\nbox.style.height = (offsetWidth × 0.5)px\n(النسخة الجيدة: قراءة واحدة مجمّعة ثم كتابة مجمّعة، بلا اهتزاز تخطيط)",
+          snippet: "// Toy boxes so this sketch runs outside a browser.\nconst boxes = [{ offsetWidth: 200, style: {} }, { offsetWidth: 100, style: {} }];\nconst requestAnimationFrame = (fn) => fn();\n// ❌ سيئ: قراءة-كتابة متداخلة (يسبب ضرب تخطيط)\nfor (const box of boxes) {\n  const w = box.offsetWidth;          // يفرض تخطيطًا كل تكرار بعد أول كتابة!\n  box.style.height = `${w * 0.5}px`; // يبطل التخطيط\n}\n\n// ✅ جيد: اجمع القراءات أولًا، ثم اجمع الكتابات\nconst widths = boxes.map((box) => box.offsetWidth); // مرور تخطيط واحد\nrequestAnimationFrame(() => {\n  boxes.forEach((box, i) => {\n    box.style.height = `${widths[i] * 0.5}px`; // كتابات مجمعة معًا\n  });\n});\nconsole.log(boxes.map((b) => b.style.height));",
+          expectedOutput: "[ '100px', '50px' ]",
           explanation: {
             ar: "فصل القراءة (`widths`) عن الكتابة داخل `requestAnimationFrame` يختزل مئات عمليات التخطيط المتزامنة إلى عملية واحدة فقط.",
             en: "Reading all widths before queuing style writes inside `requestAnimationFrame` collapses N forced reflows into a single layout pass.",
@@ -1264,18 +1238,8 @@ drawer.addEventListener("keydown", (e) => {
         },
         code: {
           language: "JavaScript",
-          snippet: `form.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const data = new FormData(form, e.submitter);
-
-  const payload = {
-    ...Object.fromEntries(data),
-    topics: data.getAll("topic"), // يحفظ كل خانة اختيار مؤشرة
-    age: Number(data.get("age")),
-  };
-  console.log(payload);
-});`,
-          expectedOutput: "مثال عند إرسال نموذج فيه name وage وموضوعان محددان:\n{ name: \"سارة\", age: 25, topics: [\"html\", \"css\"] }\n(age رقم لا نص، وtopics مصفوفة بكل المحدد)",
+          snippet: "// Toy form/FormData so this sketch runs outside a browser.\nclass ToyFormData {\n  #pairs = [[\"name\", \"سارة\"], [\"age\", \"25\"], [\"topic\", \"html\"], [\"topic\", \"css\"]];\n  get(k) { return this.#pairs.find(([key]) => key === k)?.[1] ?? null; }\n  getAll(k) { return this.#pairs.filter(([key]) => key === k).map(([, v]) => v); }\n  [Symbol.iterator]() { return this.#pairs[Symbol.iterator](); }\n}\nglobalThis.FormData = ToyFormData;\nlet submitHandler;\nconst form = { addEventListener: (type, fn) => { submitHandler = fn; } };\nform.addEventListener(\"submit\", (e) => {\n  e.preventDefault();\n  const data = new FormData(form, e.submitter);\n\n  const payload = {\n    ...Object.fromEntries(data),\n    topics: data.getAll(\"topic\"), // يحفظ كل خانة اختيار مؤشرة\n    age: Number(data.get(\"age\")),\n  };\n  console.log(payload);\n});\nsubmitHandler({ preventDefault() {}, submitter: null });",
+          expectedOutput: "{ name: 'سارة', age: 25, topic: 'css', topics: [ 'html', 'css' ] }",
           explanation: {
             ar: "`Object.fromEntries` مناسبة للحقول الفردية، بينما `data.getAll('topic')` تضمن عدم ضياع الاختيارات المتعدّدة.",
             en: "`Object.fromEntries` handles single-value fields concisely, while `data.getAll('topic')` preserves all multi-select values.",
@@ -1374,25 +1338,8 @@ drawer.addEventListener("keydown", (e) => {
         },
         code: {
           language: "JavaScript",
-          snippet: `function syncFieldError(input, errorEl, message) {
-  if (message) {
-    input.setAttribute("aria-invalid", "true");
-    errorEl.textContent = message;
-  } else {
-    input.setAttribute("aria-invalid", "false");
-    errorEl.textContent = "";
-  }
-}
-
-function getFieldMessage(input) {
-  const v = input.validity;
-  if (v.valueMissing) return "هذا الحقل مطلوب.";
-  if (v.typeMismatch) return "أدخل بريدًا إلكترونيًا صالحًا.";
-  if (v.tooShort) return \`الحد الأدنى \${input.minLength} أحرف.\`;
-  if (v.customError) return input.validationMessage;
-  return "";
-}`,
-          expectedOutput: "حقل فارغ مطلوب → \"هذا الحقل مطلوب.\" وaria-invalid=\"true\"\nبريد خاطئ → \"أدخل بريدًا إلكترونيًا صالحًا.\"\nحقل صالح → رسالة فارغة وaria-invalid=\"false\"",
+          snippet: "function syncFieldError(input, errorEl, message) {\n  if (message) {\n    input.setAttribute(\"aria-invalid\", \"true\");\n    errorEl.textContent = message;\n  } else {\n    input.setAttribute(\"aria-invalid\", \"false\");\n    errorEl.textContent = \"\";\n  }\n}\n\nfunction getFieldMessage(input) {\n  const v = input.validity;\n  if (v.valueMissing) return \"هذا الحقل مطلوب.\";\n  if (v.typeMismatch) return \"أدخل بريدًا إلكترونيًا صالحًا.\";\n  if (v.tooShort) return `الحد الأدنى ${input.minLength} أحرف.`;\n  if (v.customError) return input.validationMessage;\n  return \"\";\n}\nconst input = { validity: { valueMissing: true }, minLength: 3, setAttribute(k, v) { this[k] = v; } };\nconst errorEl = { textContent: \"\" };\nsyncFieldError(input, errorEl, getFieldMessage(input));\nconsole.log(errorEl.textContent, input[\"aria-invalid\"]);",
+          expectedOutput: "هذا الحقل مطلوب. true",
           explanation: {
             ar: "نقرأ أعلام `validity` لإنتاج رسائل مترجمة متّسقة، ونزامنها فورًا مع `aria-invalid` ونص عنصر `aria-live`.",
             en: "Reading `validity` flags yields localized, consistent messages synced directly with `aria-invalid` and the `aria-live` error node.",

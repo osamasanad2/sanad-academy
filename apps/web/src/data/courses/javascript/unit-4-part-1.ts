@@ -1102,25 +1102,8 @@ resultPromise.then((v) => console.log("5: returned ->", v));`,
         },
         code: {
           language: "JavaScript",
-          snippet: `async function mapWithConcurrency(items, limit, worker) {
-  const results = new Array(items.length);
-  let nextIndex = 0;
-
-  async function runWorker() {
-    while (nextIndex < items.length) {
-      const i = nextIndex++; // ادّعِ الفهرس تزامنيًا قبل await
-      results[i] = await worker(items[i], i);
-    }
-  }
-
-  const workers = Array.from(
-    { length: Math.min(limit, items.length) },
-    () => runWorker()
-  );
-  await Promise.all(workers);
-  return results;
-}`,
-          expectedOutput: "مثال: mapWithConcurrency([1,2,3], 2, async x => x*2)\n→ [2, 4, 6]\n(بحد أقصى عاملان معًا، والنتائج بالترتيب الأصلي)",
+          snippet: "async function mapWithConcurrency(items, limit, worker) {\n  const results = new Array(items.length);\n  let nextIndex = 0;\n\n  async function runWorker() {\n    while (nextIndex < items.length) {\n      const i = nextIndex++; // ادّعِ الفهرس تزامنيًا قبل await\n      results[i] = await worker(items[i], i);\n    }\n  }\n\n  const workers = Array.from(\n    { length: Math.min(limit, items.length) },\n    () => runWorker()\n  );\n  await Promise.all(workers);\n  return results;\n}\nconsole.log(await mapWithConcurrency([1, 2, 3], 2, async (x) => x * 2));",
+          expectedOutput: "[ 2, 4, 6 ]",
           explanation: {
             ar: "التقاط `const i = nextIndex++` يحدث متزامنًا قبل `await`، فلا يتشارك عاملان نفس الفهرس أبدًا، وتُحفظ النتائج بالترتيب الأصلي.",
             en: "Claiming `const i = nextIndex++` happens synchronously before `await`, preventing duplicate work while preserving input order.",
@@ -1155,36 +1138,8 @@ resultPromise.then((v) => console.log("5: returned ->", v));`,
         },
         code: {
           language: "JavaScript",
-          snippet: `function abortableDelay(ms, signal) {
-  return new Promise((resolve, reject) => {
-    if (signal?.aborted) {
-      return reject(signal.reason ?? new Error("Aborted"));
-    }
-    const timer = setTimeout(() => {
-      signal?.removeEventListener("abort", onAbort);
-      resolve();
-    }, ms);
-    function onAbort() {
-      clearTimeout(timer);
-      reject(signal.reason ?? new Error("Aborted"));
-    }
-    signal?.addEventListener("abort", onAbort, { once: true });
-  });
-}
-
-async function retry(fn, { retries = 3, baseMs = 15, maxMs = 200, signal } = {}) {
-  for (let attempt = 0; ; attempt++) {
-    try {
-      return await fn(attempt);
-    } catch (err) {
-      if (attempt >= retries || signal?.aborted) throw err;
-      const exp = Math.min(maxMs, baseMs * 2 ** attempt);
-      const jitter = Math.random() * exp * 0.5;
-      await abortableDelay(Math.round(exp + jitter), signal);
-    }
-  }
-}`,
-          expectedOutput: "نجاح من أول محاولة → تُعاد القيمة فورًا.\nفشل ثم نجاح → إعادة بعد ~15ms ثم ~30ms (+ تذبذب عشوائي).\nبعد 3 إعادات أو إلغاء → يُرمى الخطأ الأخير.",
+          snippet: "function abortableDelay(ms, signal) {\n  return new Promise((resolve, reject) => {\n    if (signal?.aborted) {\n      return reject(signal.reason ?? new Error(\"Aborted\"));\n    }\n    const timer = setTimeout(() => {\n      signal?.removeEventListener(\"abort\", onAbort);\n      resolve();\n    }, ms);\n    function onAbort() {\n      clearTimeout(timer);\n      reject(signal.reason ?? new Error(\"Aborted\"));\n    }\n    signal?.addEventListener(\"abort\", onAbort, { once: true });\n  });\n}\n\nasync function retry(fn, { retries = 3, baseMs = 15, maxMs = 200, signal } = {}) {\n  for (let attempt = 0; ; attempt++) {\n    try {\n      return await fn(attempt);\n    } catch (err) {\n      if (attempt >= retries || signal?.aborted) throw err;\n      const exp = Math.min(maxMs, baseMs * 2 ** attempt);\n      const jitter = Math.random() * exp * 0.5;\n      await abortableDelay(Math.round(exp + jitter), signal);\n    }\n  }\n}\nlet tries = 0;\nconst value = await retry(async () => {\n  tries += 1;\n  if (tries < 3) throw new Error(\"flaky\");\n  return \"ok\";\n}, { retries: 3, baseMs: 1, maxMs: 5 });\nconsole.log(value, \"after\", tries, \"tries\");",
+          expectedOutput: "ok after 3 tries",
           explanation: {
             ar: "`abortableDelay` تزيل مستمع الحدث عند انتهاء المؤقّت لتفادي تسريب الذاكرة، وتُعيد `retry` المحاولة بمهلة أسّية + تذبذب عشوائي حتى `retries` أو الإلغاء.",
             en: "`abortableDelay` removes its abort listener when the timer completes, and `retry` applies capped exponential backoff plus random jitter while respecting `signal`.",
