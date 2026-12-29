@@ -191,6 +191,9 @@ import { kubernetesUnit3Lessons } from "@/data/courses/kubernetes/unit-3-product
 import { terraformUnit1Lessons } from "@/data/courses/terraform/unit-1-foundations-hcl";
 import { terraformUnit2Lessons } from "@/data/courses/terraform/unit-2-state-modules";
 import { terraformUnit3Lessons } from "@/data/courses/terraform/unit-3-production-capstone";
+import { ansibleUnit1Lessons } from "@/data/courses/ansible/unit-1-foundations";
+import { ansibleUnit2Lessons } from "@/data/courses/ansible/unit-2-variables-roles";
+import { ansibleUnit3Lessons } from "@/data/courses/ansible/unit-3-production-capstone";
 import { agileUnit1Lessons } from "@/data/courses/agile/unit-1-product-foundations";
 import { agileUnit2Lessons } from "@/data/courses/agile/unit-2-scrum-kanban-delivery";
 import { agileUnit3Lessons } from "@/data/courses/agile/unit-3-planning-risk-metrics";
@@ -2672,6 +2675,47 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Mock tests, security scanning, and policy gates before cloud; temporary OIDC identity, least privilege, and secrets with no permanent keys; CI/CD pipeline with published plans, environment promotion, and scheduled drift detection; partitioned-state architecture, blast radius, cost, and tagging; operations, failed-apply troubleshooting, safe upgrades, and runbooks; and a complete production-platform capstone with a 100-point rubric and certificate.",
       lessonSlugs: terraformUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  ansible: [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "الأساسيات: IaC وYAML والمخزون وplaybooks ووحدات وتشغيل آمن (Foundations)",
+      titleEn:
+        "Foundations: IaC, YAML, Inventory, Playbooks, Modules & Safe Runs",
+      descriptionAr:
+        "لماذا البنية التحتية ككود والانحراف وعدم التكرار المؤذي، تثبيت وأول ping بلا وكيل، YAML وansible.cfg، مخزون مضيفين ومجموعات وأنماط استهداف، أوامر فورية ووحدات command وshell وsetup، playbooks وbecome بأقل صلاحية، وحدات أساسية للملفات والحزم والخدمات والمستخدمين وسطور الإعداد، وتشغيل آمن بفحص وفرق ووسوم وتحديد. محاكاة تفاعلية في الدرس الأول وبوابة وحدة 60%.",
+      descriptionEn:
+        "Why Infrastructure as Code, drift, and idempotency; install and first agentless ping; YAML and ansible.cfg; host and group inventory with targeting patterns; ad-hoc commands and command, shell, and setup modules; playbooks and least-privilege become; core modules for files, packages, services, users, and config lines; and safe runs with check, diff, tags, and limit. Interactive simulation in the first lesson and a 60% unit gate.",
+      lessonSlugs: ansibleUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "المتغيرات والأدوار: حقائق وحلقات وقوالب ومعالجات وGalaxy (Variables & Roles)",
+      titleEn:
+        "Variables & Roles: Facts, Loops, Templates, Handlers & Galaxy",
+      descriptionAr:
+        "متغيرات وgroup_vars وhost_vars وregister وأسبقية، حقائق وشروط when وdefault آمن، حلقات وكتل وrescue وalways وfailed_when، قوالب Jinja2 ومرشحات وتحقق قبل الاعتماد، معالجات وإشعار إعادة تشغيل وflush_handlers، أدوار بافتراضيات قابلة للتجاوز، ومجموعات Galaxy بمتطلبات مثبتة الإصدار ومراجعة سلسلة إمداد. محاكاة تفاعلية وبوابة وحدة 60%.",
+      descriptionEn:
+        "Variables, group_vars, host_vars, register, and precedence; facts, when conditions, and safe default; loops, blocks, rescue, always, and failed_when; Jinja2 templates, filters, and pre-apply validation; handlers, restart notification, and flush_handlers; roles with overridable defaults; and Galaxy collections with pinned requirements and supply-chain review. Interactive simulation and a 60% unit gate.",
+      lessonSlugs: ansibleUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "الإنتاج والختامي: Vault وAWX واختبار ونشر متدحرج ومنصة كاملة (Production & Capstone)",
+      titleEn:
+        "Production & Capstone: Vault, AWX, Testing, Rolling Deployment & Full Platform",
+      descriptionAr:
+        "أسرار Vault بتشفير قيم وno_log وخزنة لكل بيئة وتدوير، مخزون ديناميكي سحابي بمجموعات من الوسوم ومرشحات آمنة، مدخل AWX بقوالب مهام وبيانات اعتماد مشفرة وRBAC واستبيانات، اختبار ansible-lint وMolecule مع idempotence، أنابيب CI ونشر متدحرج بـserial وفحص صحة وأداء forks وpipelining، استكشاف أعطال منهجي وتحصين مفاتيح وأقل صلاحية، ومشروع ختامي منصة إدارة خوادم ويب كاملة بروبرك 100 نقطة وشهادة. محاكاة تفاعلية وبوابة وحدة 60%.",
+      descriptionEn:
+        "Vault secrets with value encryption, no_log, per-environment vaults, and rotation; dynamic cloud inventory with tag-built groups and safe filters; an AWX introduction with job templates, encrypted credentials, RBAC, and surveys; ansible-lint and Molecule testing with idempotence; CI pipelines, rolling deployment with serial and health checks, and forks and pipelining performance; methodical troubleshooting and key and least-privilege hardening; and a complete web server management platform capstone with a 100-point rubric and certificate. Interactive simulation and a 60% unit gate.",
+      lessonSlugs: ansibleUnit3Lessons.map((l) => l.slug),
     },
   ],
   agile: [

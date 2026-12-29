@@ -185,6 +185,9 @@ import { kubernetesUnit3Lessons } from "@/data/courses/kubernetes/unit-3-product
 import { terraformUnit1Lessons } from "@/data/courses/terraform/unit-1-foundations-hcl";
 import { terraformUnit2Lessons } from "@/data/courses/terraform/unit-2-state-modules";
 import { terraformUnit3Lessons } from "@/data/courses/terraform/unit-3-production-capstone";
+import { ansibleUnit1Lessons } from "@/data/courses/ansible/unit-1-foundations";
+import { ansibleUnit2Lessons } from "@/data/courses/ansible/unit-2-variables-roles";
+import { ansibleUnit3Lessons } from "@/data/courses/ansible/unit-3-production-capstone";
 import { agileUnit1Lessons } from "@/data/courses/agile/unit-1-product-foundations";
 import { agileUnit2Lessons } from "@/data/courses/agile/unit-2-scrum-kanban-delivery";
 import { agileUnit3Lessons } from "@/data/courses/agile/unit-3-planning-risk-metrics";
@@ -2461,6 +2464,45 @@ export const courseCatalog: Course[] = [
       ...terraformUnit1Lessons,
       ...terraformUnit2Lessons,
       ...terraformUnit3Lessons,
+    ],
+  },
+  {
+    slug: "ansible",
+    code: "Ansible",
+    playgroundMode: "readonly",
+    languageLabel: "Ansible / YAML / Jinja2",
+    titleAr:
+      "أتمتة الخوادم وإدارة الإعدادات بـAnsible: من أول ping إلى منصة خوادم إنتاجية (Ansible Configuration Management)",
+    titleEn:
+      "Ansible Configuration Management: From First Ping to a Production Server Platform",
+    descriptionAr:
+      "مسار عملي من الصفر المطلق في أتمتة الخوادم وإدارة الإعدادات بـAnsible: لماذا البنية التحتية ككود والانحراف وعدم التكرار المؤذي، تثبيت وأول ping بلا وكيل عبر SSH، YAML وansible.cfg، مخزون مضيفين ومجموعات، أوامر فورية ووحدات، playbooks وbecome بأقل صلاحية، وحدات أساسية للملفات والحزم والخدمات والمستخدمين، تشغيل آمن بفحص وفرق ووسوم وتحديد، متغيرات وgroup_vars وregister وأسبقية، حقائق وشروط when، حلقات وكتل ومعالجة أخطاء، قوالب Jinja2 ومرشحات، معالجات وإشعار إعادة تشغيل، أدوار قابلة لإعادة الاستخدام، مجموعات Galaxy بمتطلبات مثبتة، أسرار Vault مع no_log، مخزون ديناميكي سحابي بالوسوم، مدخل AWX بقوالب مهام وRBAC، اختبار ansible-lint وMolecule، أنابيب CI ونشر متدحرج وأداء، استكشاف أعطال وتحصين أمني، ومشروع ختامي منصة إدارة خوادم ويب كاملة بروبرك 100 نقطة، بأمثلة YAML سهلة مشروحة سطرًا سطرًا ومخرجات حرفية ومحاكاة تفاعلية وبوابات وحدات 60% وشهادة. فيديو مقدمة الكورس مطلوب لاحقًا قبل دروسه في خط إنتاج الفيديو.",
+    descriptionEn:
+      "A hands-on track from absolute zero in server automation and configuration management with Ansible: why Infrastructure as Code, drift, and idempotency; install and first agentless ping over SSH; YAML and ansible.cfg; host and group inventory; ad-hoc commands and modules; playbooks and least-privilege become; core modules for files, packages, services, and users; safe runs with check, diff, tags, and limit; variables, group_vars, register, and precedence; facts and when conditions; loops, blocks, and error handling; Jinja2 templates and filters; handlers and restart notification; reusable roles; Galaxy collections with pinned requirements; Vault secrets with no_log; tag-built dynamic cloud inventory; an AWX introduction with job templates and RBAC; ansible-lint and Molecule testing; CI pipelines, rolling deployment, and performance; troubleshooting and security hardening; and a complete web server management platform capstone with a 100-point rubric, with easy YAML examples explained line by line, literal outputs, interactive simulation, 60% unit gates, and a certificate. A course intro video is required later before its lessons in the video production pipeline.",
+    levelAr: "من الصفر إلى إنتاجي · بلا خلفية سابقة",
+    levelEn: "Zero to production · no prior background",
+    roadmapAr: [
+      "لماذا IaC وأول ping وYAML والمخزون (Why IaC, First Ping, YAML, Inventory)",
+      "أوامر فورية وplaybooks ووحدات أساسية وتشغيل آمن (Ad-hoc, Playbooks, Core Modules, Safe Runs)",
+      "متغيرات وحقائق وشروط وحلقات وكتل (Variables, Facts, Conditions, Loops, Blocks)",
+      "قوالب Jinja2 ومعالجات وأدوار وGalaxy (Templates, Handlers, Roles, Galaxy)",
+      "Vault ومخزون ديناميكي وAWX (Vault, Dynamic Inventory, AWX)",
+      "اختبار Molecule وCI/CD ونشر متدحرج (Molecule, CI/CD, Rolling Deployment)",
+      "استكشاف أعطال وتحصين ومشروع منصة خوادم (Troubleshooting, Hardening, Capstone)",
+    ],
+    roadmapEn: [
+      "Why IaC, first ping, YAML, and inventory",
+      "Ad-hoc commands, playbooks, core modules, and safe runs",
+      "Variables, facts, conditions, loops, and blocks",
+      "Jinja2 templates, handlers, roles, and Galaxy",
+      "Vault, dynamic inventory, and AWX",
+      "Molecule testing, CI/CD, and rolling deployment",
+      "Troubleshooting, hardening, and server-platform capstone",
+    ],
+    lessons: [
+      ...ansibleUnit1Lessons,
+      ...ansibleUnit2Lessons,
+      ...ansibleUnit3Lessons,
     ],
   },
   {

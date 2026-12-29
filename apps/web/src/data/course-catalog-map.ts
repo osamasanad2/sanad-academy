@@ -804,6 +804,16 @@ export const courseCatalogMap: CourseDomain[] = [
         href: "/courses/terraform",
       },
       {
+        slug: "ansible",
+        code: "Ansible",
+        titleAr:
+          "أتمتة الخوادم وإدارة الإعدادات بـAnsible (Ansible Configuration Management)",
+        titleEn:
+          "Ansible configuration management: from first ping to a production server platform",
+        status: "available",
+        href: "/courses/ansible",
+      },
+      {
         slug: "site-reliability-engineering",
         code: "SRE",
         titleAr: "هندسة موثوقية المواقع",
