@@ -394,9 +394,12 @@ export const courseCatalogMap: CourseDomain[] = [
       {
         slug: "math-foundations",
         code: "MATH0",
-        titleAr: "التأسيس الرياضي",
-        titleEn: "Mathematical foundations",
-        status: "planned",
+        titleAr:
+          "الأساسيات الرياضية (Mathematical Foundations): من الصفر المطلق إلى بوابة الجبر الخطي والاحتمالات والتفاضل",
+        titleEn:
+          "Mathematical Foundations: From Absolute Zero to the Gate of Linear Algebra, Probability, and Calculus",
+        status: "available",
+        href: "/courses/math-foundations",
       },
       {
         slug: "discrete-math",

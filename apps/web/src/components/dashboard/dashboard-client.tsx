@@ -305,6 +305,9 @@ function DashboardStatsAndCertificates({
   const graphqlProgress = useCourseProgress(
     courses[87]?.slug ?? "graphql",
   );
+  const mathFoundationsProgress = useCourseProgress(
+    courses[88]?.slug ?? "math-foundations",
+  );
   const progressList = [
     htmlProgress,
     cssProgress,
@@ -393,6 +396,7 @@ function DashboardStatsAndCertificates({
     windowsSecurityProgress,
     dartProgress,
     graphqlProgress,
+    mathFoundationsProgress,
   ];
 
   let completedLessons = 0;

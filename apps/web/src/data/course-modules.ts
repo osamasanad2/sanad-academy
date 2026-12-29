@@ -145,6 +145,9 @@ import { algorithmsUnit3Lessons } from "@/data/courses/algorithms/unit-3-graphs-
 import { dataStructuresUnit1Lessons } from "@/data/courses/data-structures/unit-1-linear-foundations";
 import { dataStructuresUnit2Lessons } from "@/data/courses/data-structures/unit-2-queues-hash-trees";
 import { dataStructuresUnit3Lessons } from "@/data/courses/data-structures/unit-3-graphs-heaps-capstone";
+import { mathFoundationsUnit1Lessons } from "@/data/courses/math-foundations/unit-1-numbers-algebra";
+import { mathFoundationsUnit2Lessons } from "@/data/courses/math-foundations/unit-2-equations-functions";
+import { mathFoundationsUnit3Lessons } from "@/data/courses/math-foundations/unit-3-exp-log-sequences-logic";
 import { discreteUnit1Lessons } from "@/data/courses/discrete-math/unit-1-logic-sets-proofs";
 import { discreteUnit2Lessons } from "@/data/courses/discrete-math/unit-2-induction-counting-number-theory";
 import { discreteUnit3Lessons } from "@/data/courses/discrete-math/unit-3-graphs-trees-automata-capstone";
@@ -2062,6 +2065,47 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Graphs with directed and weighted edges, adjacency lists and matrices; breadth/depth search, visited sets, components, and unweighted shortest paths; weights, Dijkstra, relaxation, negative weights and Bellman-Ford, DAGs, topological order, and union-find; heaps as complete trees in arrays with bubble up/down and priority queues; top-K, deadline scheduling, lazy deletion, heapsort, and sorted merging; structure choice by operations, trade-offs, and realistic benchmarking; and a smart-library capstone with dict, set, stack, queue, heap, and graph under a 100-point rubric and certificate.",
       lessonSlugs: dataStructuresUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  "math-foundations": [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "الأعداد والكسور والجبر الأول (Numbers, Fractions & First Algebra): من خط الأعداد إلى المعادلات",
+      titleEn:
+        "Numbers, Fractions & First Algebra: From the Number Line to Equations",
+      descriptionAr:
+        "أعداد وعائلاتها وخط أعداد وقيمة مطلقة مسافة، حساب موقّع وترتيب عمليات وتوزيع، كسور وأعداد عشرية ونسب مئوية بثلاث صور، نسب ومعدلات وحدة وتناسب وتحويل وحدات، متغيرات وتعبيرات وحدود متشابهة وتعويض، أسس وقوانينها وجذور وترميز علمي، ومعادلات خطية بمتغير واحد ميزانًا وعمليات عكسية وتحققًا. أمثلة Python مشغّلة بمخرجات حرفية ومحاكاة تفاعلية في كل درس وبوابة وحدة 60%.",
+      descriptionEn:
+        "Numbers and their families, number line, and absolute value as distance; signed arithmetic, order of operations, and distribution; fractions, decimals, and percent in three forms; ratios, unit rates, proportions, and unit conversion; variables, expressions, like terms, and substitution; powers and their laws, roots, and scientific notation; and one-variable linear equations as a balance with inverse operations and verification. Runnable Python examples with literal outputs, an interactive simulation in every lesson, and a 60% unit gate.",
+      lessonSlugs: mathFoundationsUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "المعادلات والدوال والرسوم (Equations, Functions & Graphs): متباينات وأنظمة وتربيعية",
+      titleEn:
+        "Equations, Functions & Graphs: Inequalities, Systems, and Quadratics",
+      descriptionAr:
+        "متباينات وقلب إشارة وفترات وقيمة مطلقة مسافة، مستوى إحداثي وميل معدل تغير ومعادلة خط، أنظمة معادلات تعويضًا وحذفًا وتصنيف حلول، دوال وترميز f(x) ومجال ومدى واختبار خط عمودي، رسوم وتحويلات إزاحة وتمديد وانعكاس وقمم وقيعان، معادلات تربيعية تحليلًا وصيغة عامة ومميزًا وقاع قطع، وكثيرات حدود وتحليل وتعبيرات نسبية بقيود مجال. محاكاة تفاعلية في كل درس وبوابة وحدة 60%.",
+      descriptionEn:
+        "Inequalities, sign flipping, intervals, and absolute value as distance; coordinate plane, slope as rate of change, and line equations; systems of equations by substitution and elimination with solution classification; functions, f(x) notation, domain and range, and the vertical line test; graphs and transformations — shifts, stretches, reflections, peaks and valleys; quadratic equations by factoring and formula with discriminant and vertex; and polynomials, factoring, and rational expressions with domain restrictions. Interactive simulation in every lesson and a 60% unit gate.",
+      lessonSlugs: mathFoundationsUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "الأسية واللوغاريتمات والمتتاليات والمنطق والمجموعات (Exponentials, Logarithms, Sequences, Logic & Sets): عبور وخاتمة",
+      titleEn:
+        "Exponentials, Logarithms, Sequences, Logic & Sets: Crossing and Capstone",
+      descriptionAr:
+        "دوال أسية ونمو واضمحلال وفائدة مركبة ونصف عمر، لوغاريتمات عكسًا للأسية وقوانينها وحل معادلات، متتاليات حسابية وهندسية ومتسلسلات وترميز سيغما، مدخل منطق وقضايا وروابط وجداول صدق واستلزام ونقيض، مجموعات وعمليات ومخططات فن وشمول واستبعاد وعدّ، مثلثات ودائرة وحدة وراديان ومركّبتا متجه، ومشروع ختامي نمذجة من بيانات إلى نموذجين متنافسين وأخطاء وقرار مقيد بسلّم 100 نقطة وخريطة عبور للجبر الخطي والاحتمالات والتفاضل. محاكاة تفاعلية في كل درس وبوابة وحدة 60%.",
+      descriptionEn:
+        "Exponential functions, growth and decay, compound interest and half-life; logarithms as the exponential inverse with their laws and equation solving; arithmetic and geometric sequences, series, and sigma notation; an introduction to logic, propositions, connectives, truth tables, implication, and contrapositive; sets, operations, Venn diagrams, inclusion-exclusion, and counting; trigonometry, unit circle, radians, and vector components; and a capstone modeling project from data to two competing models, errors, and a constrained decision with a 100-point rubric and a crossing map to linear algebra, probability, and calculus. Interactive simulation in every lesson and a 60% unit gate.",
+      lessonSlugs: mathFoundationsUnit3Lessons.map((l) => l.slug),
     },
   ],
   "discrete-math": [

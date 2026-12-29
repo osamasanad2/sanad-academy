@@ -29,6 +29,7 @@ import { computationalThinkingInteractives } from "@/data/courses/computational-
 import { computerScienceFoundationsInteractives } from "@/data/courses/computer-science-foundations/interactives";
 import { algorithmsLessonInteractives } from "@/data/courses/algorithms/interactives";
 import { dataStructuresLessonInteractives } from "@/data/courses/data-structures/interactives";
+import { mathFoundationsInteractives } from "@/data/courses/math-foundations/interactives";
 import { discreteMathInteractives } from "@/data/courses/discrete-math/interactives";
 import { linearAlgebraInteractives } from "@/data/courses/linear-algebra/interactives";
 import { operatingSystemsInteractives } from "@/data/lesson-interactives-os";
@@ -4552,6 +4553,7 @@ export function getLessonInteractive(
     computerScienceFoundationsInteractives[key] ??
     algorithmsLessonInteractives[key] ??
     dataStructuresLessonInteractives[key] ??
+    mathFoundationsInteractives[key] ??
     discreteMathInteractives[key] ??
     linearAlgebraInteractives[key] ??
     operatingSystemsInteractives[key] ??
