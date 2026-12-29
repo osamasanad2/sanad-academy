@@ -8,6 +8,7 @@ import {
   type CourseSearchItem,
 } from "@/components/layout/course-search";
 import { BilingualTitle } from "@/components/course/bilingual-title";
+import { DomainIcon } from "@/components/course/domain-icon";
 import { MiniCoursesSection } from "@/components/course/mini-courses-section";
 import { courseCatalog } from "@/data/course-catalog";
 import { courseCatalogMap } from "@/data/course-catalog-map";
@@ -463,12 +464,10 @@ export default async function HomePage() {
                   >
                     <span
                       aria-hidden="true"
-                      className="grid size-12 shrink-0 place-items-center rounded-xl font-mono text-sm font-black text-white"
+                      className="grid size-14 shrink-0 place-items-center rounded-2xl text-white shadow-md ring-1 ring-black/5 transition-transform group-hover:scale-105"
                       style={accentFor(index)}
                     >
-                      {(ar ? domain.titleAr : domain.titleEn)
-                        .replace(/[^A-Za-z\u0600-\u06FF]/g, "")
-                        .slice(0, 2)}
+                      <DomainIcon slug={domain.slug} />
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-black text-foreground">
