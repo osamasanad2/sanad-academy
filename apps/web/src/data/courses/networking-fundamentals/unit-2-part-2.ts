@@ -1135,6 +1135,106 @@ export const networkingUnit2Part2Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "مراجعة 2026: SSH وFTP وSMTP — بروتوكولات تطبيق بسطح هجومها ودفاعها",
+          en: "2026 review: SSH, FTP and SMTP — application protocols with their attack surface and defense",
+        },
+        paragraphs: {
+          ar: [
+            "ابدأ بسيناريو صغير واحد في مختبرك المعزول: جهازك 192.168.10.5 يريد إدارة خادم مختبر 192.168.10.20 ونقل ملف إليه وإرسال بريد اختبار منه. (1) للإدارة ونقل الملفات استخدم SSH (منفذ TCP 22): قناة مشفرة واحدة تحمل الطرفية ونسخ الملفات بـSCP وبروتوكول نقل الملفات SFTP. (2) أول اتصال يعرض بصمة مفتاح المضيف (Host Key Fingerprint)؛ قارنها بقيمة حصلت عليها من قناة موثوقة قبل قبولها، ثم فضّل مصادقة المفتاح العام على كلمة المرور. (3) للبريد: عميلك يسلّم الرسالة إلى خادم الإرسال على منفذ الإرسال 587 مع ترقية STARTTLS إلى تشفير، بينما تتبادل خوادم البريد الرسائل فيما بينها على المنفذ 25.",
+            "قارن بـFTP القديم (منفذ تحكم 21 وقناة بيانات منفصلة): أسماء المستخدمين وكلمات المرور والملفات تسافر نصًا صريحًا، فأي متنصّت على الطريق يقرؤها. وFTPS هو FTP مضافًا إليه TLS، وهو بروتوكول مختلف عن SFTP رغم تشابه الاسمين؛ SFTP يعمل داخل SSH. أما SMTP فلا يتحقق أصلًا من أن مرسل الرسالة يملك النطاق الذي يدّعيه، ولهذا وُجدت ثلاث طبقات دفاع: SPF يعلن الخوادم المسموح لها بالإرسال عن النطاق، وDKIM يوقّع الرسالة تشفيريًا، وDMARC يخبر المستقبِل بما يفعله عند فشل الفحصين ويطلب تقارير.",
+            "سطح الهجوم والدفاع باختصار، وتدريبك على أيٍّ منها داخل مختبر تملكه أو لديك تصريح صريح به فقط: SSH يُهاجم بتخمين كلمات المرور وبانتحال المضيف، ودفاعه مفاتيح ومصادقة متعددة وتقييد المصادر بالجدار الناري والتحقق من البصمة. FTP يُهاجم بالتنصت، ودفاعه الاستغناء عنه لصالح SFTP أو FTPS. SMTP يُهاجم بانتحال المرسل وباستغلال مرحّل مفتوح (Open Relay) يرسل بريد أي شخص، ودفاعه SPF/DKIM/DMARC وإغلاق الترحيل إلا للمصادقين. جرّب الأوامر التالية على خادم مختبرك فقط.",
+          ],
+          en: [
+            "Start with one small scenario in your isolated lab: your device 192.168.10.5 must manage a lab server 192.168.10.20, copy a file to it, and send a test mail from it. (1) For management and file transfer use SSH (TCP port 22): one encrypted channel carrying the terminal, SCP file copies, and the SFTP file-transfer protocol. (2) The first connection shows the host key fingerprint; compare it with a value obtained over a trusted channel before accepting, then prefer public-key authentication over passwords. (3) For mail, your client submits to the mail server on submission port 587 upgraded with STARTTLS encryption, while mail servers exchange messages between themselves on port 25.",
+            "Contrast legacy FTP (control port 21 plus a separate data channel): usernames, passwords, and files travel in clear text, so anyone listening on the path reads them. FTPS is FTP plus TLS and is a different protocol from SFTP despite the similar names; SFTP runs inside SSH. SMTP itself never proves the sender owns the domain it claims, which is why three defense layers exist: SPF declares which servers may send for a domain, DKIM signs the message cryptographically, and DMARC tells receivers what to do when those checks fail and asks for reports.",
+            "Attack surface and defense in short—and any hands-on practice belongs only in a lab you own or are explicitly authorized to use: SSH is attacked by password guessing and host impersonation; defend with keys, multi-factor authentication, firewall source restrictions, and fingerprint verification. FTP is attacked by eavesdropping; defend by replacing it with SFTP or FTPS. SMTP is attacked by sender spoofing and open relays that forward anyone's mail; defend with SPF/DKIM/DMARC and relaying only for authenticated users. Run the commands below only against your own lab server.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet:
+            "# (1) نسخة SSH على جهازك  (2) دخول لخادم المختبر بمفتاح  (3) نسخ ملف عبر القناة نفسها\nssh -V\nssh -i ~/.ssh/lab_key student@192.168.10.20\nscp -i ~/.ssh/lab_key report.txt student@192.168.10.20:/tmp/\n# (4) تحية خادم بريد المختبر وترقيته للتشفير (STARTTLS)\nopenssl s_client -starttls smtp -connect 192.168.10.20:587 -brief",
+          explanation: {
+            ar: "(1) يطبع نسخة عميل SSH دون اتصال. (2) يفتح طرفية مشفرة على خادم المختبر بالمفتاح الخاص lab_key؛ أول مرة فقط ستُسأل عن بصمة المضيف فقارنها قبل كتابة yes. (3) ينسخ report.txt داخل قناة SSH نفسها فلا يظهر المحتوى نصًا صريحًا. (4) يتصل بمنفذ إرسال البريد 587 ويطلب STARTTLS فيتحقق أن الخادم يعرض التشفير فعلًا؛ غيّر قيمة واحدة — مثل المنفذ إلى 25 — ولاحظ الفرق في التحية.",
+            en: "(1) Prints the SSH client version without connecting. (2) Opens an encrypted terminal on the lab server with the lab_key private key; only the first time you are asked about the host fingerprint, so compare it before typing yes. (3) Copies report.txt inside the same SSH channel, so content never appears in clear text. (4) Connects to mail submission port 587 and requests STARTTLS, verifying the server really offers encryption; change one value—the port to 25—and observe the greeting difference.",
+          },
+          expectedOutput:
+            "OpenSSH_9.6p1 Ubuntu-3ubuntu13.20, OpenSSL 3.0.13 30 Jan 2024\nThe authenticity of host '192.168.10.20 (192.168.10.20)' can't be established.\nED25519 key fingerprint is SHA256:AbCdEfGhIjKlMnOpQrStUvWxYz0123456789abcd.\nreport.txt                          100%  2048     1.2MB/s   00:00\nCONNECTION ESTABLISHED\nProtocol version: TLSv1.3",
+        },
+        table: {
+          title: {
+            ar: "قرار: أي بروتوكول لأي مهمة؟",
+            en: "Decision: which protocol for which task?",
+          },
+          headers: {
+            ar: ["المهمة", "البروتوكول والمنفذ", "لماذا"],
+            en: ["Task", "Protocol and port", "Why"],
+          },
+          rows: [
+            {
+              cellsAr: [
+                "إدارة خادم ونقل ملفات",
+                "SSH/SFTP/SCP — 22",
+                "تشفير ومصادقة مفتاح في قناة واحدة",
+              ],
+              cellsEn: [
+                "Manage a server, move files",
+                "SSH/SFTP/SCP — 22",
+                "Encryption and key authentication in one channel",
+              ],
+            },
+            {
+              cellsAr: [
+                "نقل ملفات قديم لا بديل له",
+                "FTPS — 21 مع TLS",
+                "نفس FTP لكن مشفر؛ ليس SFTP",
+              ],
+              cellsEn: [
+                "Legacy file transfer, no alternative",
+                "FTPS — 21 with TLS",
+                "FTP but encrypted; not SFTP",
+              ],
+            },
+            {
+              cellsAr: [
+                "إرسال بريد من عميلك",
+                "SMTP submission — 587 + STARTTLS",
+                "مصادقة وتشفير قبل الإرسال",
+              ],
+              cellsEn: [
+                "Sending mail from your client",
+                "SMTP submission — 587 + STARTTLS",
+                "Authentication and encryption before sending",
+              ],
+            },
+            {
+              cellsAr: [
+                "تبادل بريد بين الخوادم",
+                "SMTP relay — 25",
+                "مع SPF/DKIM/DMARC ضد الانتحال",
+              ],
+              cellsEn: [
+                "Mail exchange between servers",
+                "SMTP relay — 25",
+                "With SPF/DKIM/DMARC against spoofing",
+              ],
+            },
+          ],
+        },
+        callout: {
+          kind: "security",
+          title: {
+            ar: "أمن: بصمة أول اتصال ليست إجراءً شكليًا",
+            en: "Security: the first-connection fingerprint is not a formality",
+          },
+          body: {
+            ar: "قبول بصمة مضيف دون مقارنتها بقناة موثوقة يفتح باب وسيط ينتحل خادمك. وفي المختبرات المصرحة فقط تدرّب على ملاحظة تحذير تغيّر المفتاح (REMOTE HOST IDENTIFICATION HAS CHANGED) وتفسيره قبل أي تجاوز.",
+            en: "Accepting a host fingerprint without comparing it over a trusted channel lets a middleman impersonate your server. Only in authorized labs, practice noticing and interpreting the changed-key warning (REMOTE HOST IDENTIFICATION HAS CHANGED) before any override.",
+          },
+        },
+      },
     ],
     pitfalls: [
       {

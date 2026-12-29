@@ -173,7 +173,7 @@ export function ModuleRoadmap({
                       titleEn={mod.titleEn}
                     />
                   </h3>
-                  <p className="mt-1 text-sm text-foreground-subtle">
+                  <p className="mt-1 line-clamp-3 overflow-hidden text-sm text-foreground-subtle">
                     {ar ? mod.descriptionAr : mod.descriptionEn}
                   </p>
                 </div>
@@ -329,7 +329,7 @@ export function ModuleRoadmap({
               <h3 className="text-xl font-black text-foreground">
                 {t("finalExamTitle")}
               </h3>
-              <p className="mt-1 text-sm text-foreground-subtle">
+              <p className="mt-1 line-clamp-3 overflow-hidden text-sm text-foreground-subtle">
                 {finalPassed
                   ? t("bestScore", {
                       score: progress.finalExam?.bestScore ?? 100,
