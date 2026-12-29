@@ -18,11 +18,15 @@ import { androidKotlinInteractives } from "@/data/lesson-interactives-android-ko
 import { iosSwiftInteractives } from "@/data/lesson-interactives-ios-swift";
 import { uiUxInteractives } from "@/data/lesson-interactives-ui-ux";
 import { socLessonInteractives } from "@/data/courses/soc-incident-response/interactives";
+import { windowsSecurityInteractives } from "@/data/courses/windows-security/interactives";
+import { networkingFundamentalsInteractives } from "@/data/courses/networking-fundamentals/interactives";
+import { aiFundamentalsInteractives } from "@/data/courses/ai-fundamentals/interactives";
 import { ethicalSecurityLabsInteractives } from "@/data/lesson-interactives-ethical";
 import { langLessonInteractives } from "@/data/lesson-interactives-lang";
 import { databaseFundamentalsInteractives } from "@/data/courses/database-fundamentals/interactives";
 import { postgresqlLessonInteractives } from "@/data/courses/postgresql/interactives";
 import { computationalThinkingInteractives } from "@/data/courses/computational-thinking/interactives";
+import { computerScienceFoundationsInteractives } from "@/data/courses/computer-science-foundations/interactives";
 import { algorithmsLessonInteractives } from "@/data/courses/algorithms/interactives";
 import { dataStructuresLessonInteractives } from "@/data/courses/data-structures/interactives";
 import { mathFoundationsInteractives } from "@/data/courses/math-foundations/interactives";
@@ -33,6 +37,8 @@ import { cryptographyLessonInteractives } from "@/data/courses/cryptography/inte
 import { mongodbLessonInteractives } from "@/data/courses/mongodb/interactives";
 import { dataAnalysisInteractives } from "@/data/lesson-interactives-data-analysis";
 import { dataVisualizationLessonInteractives } from "@/data/courses/data-visualization/interactives";
+import { powerBiLessonInteractives } from "@/data/courses/power-bi/interactives";
+import { tableauLessonInteractives } from "@/data/courses/tableau/interactives";
 import { machineLearningInteractives } from "@/data/lesson-interactives-ml";
 import { deepLearningInteractives } from "@/data/courses/deep-learning/interactives";
 import { generativeAiInteractives } from "@/data/courses/generative-ai/interactives";
@@ -51,6 +57,8 @@ import { softwareTestingInteractives } from "@/data/courses/software-testing/int
 import { testAutomationLessonInteractives } from "@/data/courses/test-automation/interactives";
 import { compilersInteractives } from "@/data/lesson-interactives-compilers";
 import { softwareEngineeringInteractives } from "@/data/lesson-interactives-software-engineering";
+import { linuxLessonInteractives } from "@/data/courses/linux/interactives";
+import { ccnpLessonInteractives } from "@/data/courses/ccnp/interactives";
 import { computerArchitectureInteractives } from "@/data/courses/computer-architecture/interactives";
 import { logicInteractives } from "@/data/courses/logic/interactives";
 import { probabilityLessonInteractives } from "@/data/courses/probability-statistics/interactives";
@@ -64,6 +72,9 @@ import { oopLessonInteractives } from "@/data/courses/object-oriented-programmin
 import { designPatternsInteractives } from "@/data/courses/design-patterns/interactives";
 import { softwareArchitectureInteractives } from "@/data/courses/software-architecture/interactives";
 import { systemDesignLessonInteractives } from "@/data/courses/system-design/interactives";
+import { graphqlLessonInteractives } from "@/data/courses/graphql/interactives";
+import { webPerformanceInteractives } from "@/data/courses/web-performance/interactives";
+import { nestjsLessonInteractives } from "@/data/courses/nestjs/interactives";
 
 /**
  * Interactive lesson visuals registry.
@@ -4444,6 +4455,7 @@ export const lessonInteractives: Record<string, LessonInteractive> = {
   ...backendInteractives,
   "networking-fundamentals/osi-tcp-ip-layers": osi,
   "networking-fundamentals/networking-mental-model": packetJourney,
+  ...networkingFundamentalsInteractives,
   "linux/filesystem-hierarchy": fhs,
   "linux/text-processing-pipes": pipes,
   ...cloudSecurityInteractives,
@@ -4451,6 +4463,7 @@ export const lessonInteractives: Record<string, LessonInteractive> = {
   ...iosSwiftInteractives,
   ...uiUxInteractives,
   ...socLessonInteractives,
+  ...windowsSecurityInteractives,
   ...appsSecInteractives,
   ...webFrameworkInteractives,
   "html/basic-html-syntax": domTree,
@@ -4510,6 +4523,8 @@ export const lessonInteractives: Record<string, LessonInteractive> = {
   ...softwareEngineeringInteractives,
   ...computerArchitectureInteractives,
   ...logicInteractives,
+  ...graphqlLessonInteractives,
+  ...webPerformanceInteractives,
 };
 
 export function getLessonInteractive(
@@ -4528,11 +4543,14 @@ export function getLessonInteractive(
     iosSwiftInteractives[key] ??
     uiUxInteractives[key] ??
     socLessonInteractives[key] ??
+    windowsSecurityInteractives[key] ??
+    networkingFundamentalsInteractives[key] ??
     ethicalSecurityLabsInteractives[key] ??
     langLessonInteractives[key] ??
     databaseFundamentalsInteractives[key] ??
     postgresqlLessonInteractives[key] ??
     computationalThinkingInteractives[key] ??
+    computerScienceFoundationsInteractives[key] ??
     algorithmsLessonInteractives[key] ??
     dataStructuresLessonInteractives[key] ??
     mathFoundationsInteractives[key] ??
@@ -4543,6 +4561,9 @@ export function getLessonInteractive(
     mongodbLessonInteractives[key] ??
     dataAnalysisInteractives[key] ??
     dataVisualizationLessonInteractives[key] ??
+    aiFundamentalsInteractives[key] ??
+    powerBiLessonInteractives[key] ??
+    tableauLessonInteractives[key] ??
     machineLearningInteractives[key] ??
     deepLearningInteractives[key] ??
     generativeAiInteractives[key] ??
@@ -4561,6 +4582,8 @@ export function getLessonInteractive(
     testAutomationLessonInteractives[key] ??
     compilersInteractives[key] ??
     softwareEngineeringInteractives[key] ??
+    linuxLessonInteractives[key] ??
+    ccnpLessonInteractives[key] ??
     computerArchitectureInteractives[key] ??
     logicInteractives[key] ??
     probabilityLessonInteractives[key] ??
@@ -4574,6 +4597,8 @@ export function getLessonInteractive(
     designPatternsInteractives[key] ??
     softwareArchitectureInteractives[key] ??
     systemDesignLessonInteractives[key] ??
+    webPerformanceInteractives[key] ??
+    nestjsLessonInteractives[key] ??
     legacyLessonInteractives[key]
   );
 }
