@@ -37,6 +37,7 @@ import { nextjsUnit3Lessons } from "@/data/courses/nextjs/unit-3-production-caps
 import { nodejsUnit1Lessons } from "@/data/courses/nodejs/unit-1-runtime-core";
 import { nodejsUnit2Lessons } from "@/data/courses/nodejs/unit-2-apis-data-security";
 import { nodejsUnit3Lessons } from "@/data/courses/nodejs/unit-3-production-capstone";
+import { nodejsUnit4Lessons } from "@/data/courses/nodejs/unit-4-fullstack-advanced";
 import { djangoUnit1Lessons } from "@/data/courses/django/unit-1-mvt-foundations";
 import { djangoUnit2Lessons } from "@/data/courses/django/unit-2-auth-security";
 import { djangoUnit3Lessons } from "@/data/courses/django/unit-3-api-production-capstone";
@@ -682,6 +683,17 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "node:test, integration testing and CI, structured logging/metrics/tracing, profiling and memory leaks, Worker Threads and cluster scaling, production deployment with graceful shutdown, and the capstone.",
       lessonSlugs: nodejsUnit3Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-4",
+      order: 4,
+      titleAr: "متقدم Full Stack: Express وORM والزمن الحقيقي وJWT",
+      titleEn: "Advanced Full Stack: Express, ORM, Real-Time & JWT",
+      descriptionAr:
+        "`Express 5` بعمق (وسائط وتوجيه وأخطاء و`helmet`/`cors`/حدّ معدل)، طبقة بيانات `Prisma`/`Drizzle` والهجرات وتجميع الاتصالات، `WebSockets` و`SSE` ورفع ملفات آمن بـ`multer`، ومصادقة `JWT` بتدوير رموز التحديث وكشف إعادة الاستخدام واختبار واجهات بـ`supertest`. بوابة وحدة 60%.",
+      descriptionEn:
+        "Express 5 in depth (middleware, routing, errors, helmet/cors/rate limiting), a Prisma/Drizzle data layer with migrations and connection pooling, WebSockets, SSE, and safe multer uploads, plus JWT auth with refresh-token rotation, reuse detection, and supertest API testing. 60% unit gate.",
+      lessonSlugs: nodejsUnit4Lessons.map((l) => l.slug),
     },
   ],
   django: [

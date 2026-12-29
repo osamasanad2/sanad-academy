@@ -31,6 +31,7 @@ import { nextjsUnit3Lessons } from "@/data/courses/nextjs/unit-3-production-caps
 import { nodejsUnit1Lessons } from "@/data/courses/nodejs/unit-1-runtime-core";
 import { nodejsUnit2Lessons } from "@/data/courses/nodejs/unit-2-apis-data-security";
 import { nodejsUnit3Lessons } from "@/data/courses/nodejs/unit-3-production-capstone";
+import { nodejsUnit4Lessons } from "@/data/courses/nodejs/unit-4-fullstack-advanced";
 import { djangoUnit1Lessons } from "@/data/courses/django/unit-1-mvt-foundations";
 import { djangoUnit2Lessons } from "@/data/courses/django/unit-2-auth-security";
 import { djangoUnit3Lessons } from "@/data/courses/django/unit-3-api-production-capstone";
@@ -545,9 +546,9 @@ export const courseCatalog: Course[] = [
     titleAr: "Node.js 22 LTS للأنظمة الخلفية",
     titleEn: "Node.js 22 LTS backend engineering",
     descriptionAr:
-      "مسار جامعي شامل في Node.js 22 LTS من حلقة الأحداث وlibuv وESM ونظام الملفات وStreams وخوادم HTTP إلى REST APIs وقواعد البيانات والمصادقة والأمان والأداء والمشروع الختامي.",
+      "مسار جامعي شامل في Node.js 22 LTS من حلقة الأحداث وlibuv وESM ونظام الملفات وStreams وخوادم HTTP إلى REST APIs وقواعد البيانات والمصادقة والأمان والأداء والمشروع الختامي، ووحدة متقدمة في Express وORM بـPrisma/Drizzle والزمن الحقيقي WebSockets/SSE ورفع الملفات ومصادقة JWT بتدوير رموز التحديث.",
     descriptionEn:
-      "A comprehensive university-level Node.js 22 LTS track from the Event Loop, libuv, ESM, fs/promises, Streams, and HTTP servers to REST APIs, databases, auth, security, performance, and a capstone.",
+      "A comprehensive university-level Node.js 22 LTS track from the Event Loop, libuv, ESM, fs/promises, Streams, and HTTP servers to REST APIs, databases, auth, security, performance, and a capstone, plus an advanced unit on Express, Prisma/Drizzle ORM, WebSockets/SSE real-time, file uploads, and JWT auth with refresh-token rotation.",
     levelAr: "متوسط إلى متقدم · يتطلب JavaScript",
     levelEn: "Intermediate to advanced · requires JavaScript",
     roadmapAr: [
@@ -558,6 +559,7 @@ export const courseCatalog: Course[] = [
       "التخزين المؤقت بـRedis والمهام الخلفية وتحصين الخوادم",
       "الاختبار بـ`node:test` واختبار التكامل وقابلية المراقبة وقياس الأداء",
       "`Worker Threads` والتوسّع والنشر الإنتاجي والمشروع الختامي",
+      "متقدم Full Stack: `Express` و`Prisma`/`Drizzle` و`WebSockets`/`SSE` ورفع الملفات و`JWT` بتدوير رموز التحديث واختبار `supertest`",
     ],
     roadmapEn: [
       "Node.js architecture, Event Loop, and ESM modules",
@@ -567,11 +569,13 @@ export const courseCatalog: Course[] = [
       "Redis caching/rate limiting, background jobs, and hardening",
       "Testing with `node:test`, integration tests, observability, and profiling",
       "Worker Threads, scaling, production deployment, and capstone",
+      "Advanced Full Stack: Express, Prisma/Drizzle, WebSockets/SSE, file uploads, JWT refresh rotation, and supertest",
     ],
     lessons: [
       ...nodejsUnit1Lessons,
       ...nodejsUnit2Lessons,
       ...nodejsUnit3Lessons,
+      ...nodejsUnit4Lessons,
     ],
   },
   {
