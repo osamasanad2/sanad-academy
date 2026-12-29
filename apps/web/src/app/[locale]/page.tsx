@@ -391,10 +391,10 @@ export default async function HomePage() {
                       titleEn={course.titleEn}
                     />
                   </h3>
-                  <p className="mt-2 line-clamp-3 flex-1 text-sm leading-6 text-muted">
+                  <p className="mb-4 mt-2 line-clamp-2 overflow-hidden text-sm leading-6 text-muted">
                     {ar ? course.descriptionAr : course.descriptionEn}
                   </p>
-                  <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border pt-3 text-xs font-semibold text-foreground-subtle">
+                  <p className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border pt-3 text-xs font-semibold text-foreground-subtle">
                     <span>{ar ? course.levelAr : course.levelEn}</span>
                     <span aria-hidden="true" className="text-muted">
                       ·

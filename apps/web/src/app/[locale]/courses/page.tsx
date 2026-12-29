@@ -104,7 +104,7 @@ export default async function CoursesPage() {
                           />
                         </h3>
                         {description && (
-                          <p className="mb-4 mt-2 line-clamp-2 text-sm leading-7 text-muted">
+                          <p className="mb-4 mt-2 line-clamp-2 overflow-hidden text-sm leading-7 text-muted">
                             {description}
                           </p>
                         )}
