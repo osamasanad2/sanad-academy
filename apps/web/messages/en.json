@@ -145,7 +145,11 @@
     "switchToEnglish": "Switch to English",
     "switchToArabic": "Switch to Arabic",
     "englishName": "English",
-    "arabicName": "العربية"
+    "arabicName": "العربية",
+    "label": "Language"
+  },
+  "ContentNotice": {
+    "text": "Course and lesson content is currently shown in English while its translation into your language is being prepared."
   },
   "ThemeSwitcher": {
     "enableDark": "Enable dark mode",
