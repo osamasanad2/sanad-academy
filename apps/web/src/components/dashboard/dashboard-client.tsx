@@ -292,6 +292,9 @@ function DashboardStatsAndCertificates({
   const systemDesignProgress = useCourseProgress(
     courses[36]?.slug ?? "system-design",
   );
+  const ansibleProgress = useCourseProgress(
+    courses[80]?.slug ?? "ansible",
+  );
   const progressList = [
     htmlProgress,
     cssProgress,
@@ -373,6 +376,7 @@ function DashboardStatsAndCertificates({
     designPatternsProgress,
     softwareArchitectureProgress,
     systemDesignProgress,
+    ansibleProgress,
   ];
 
   let completedLessons = 0;
