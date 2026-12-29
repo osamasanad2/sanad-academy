@@ -71,6 +71,7 @@ import { oopLessonInteractives } from "@/data/courses/object-oriented-programmin
 import { designPatternsInteractives } from "@/data/courses/design-patterns/interactives";
 import { softwareArchitectureInteractives } from "@/data/courses/software-architecture/interactives";
 import { systemDesignLessonInteractives } from "@/data/courses/system-design/interactives";
+import { graphqlLessonInteractives } from "@/data/courses/graphql/interactives";
 import { webPerformanceInteractives } from "@/data/courses/web-performance/interactives";
 import { nestjsLessonInteractives } from "@/data/courses/nestjs/interactives";
 
@@ -4521,6 +4522,7 @@ export const lessonInteractives: Record<string, LessonInteractive> = {
   ...softwareEngineeringInteractives,
   ...computerArchitectureInteractives,
   ...logicInteractives,
+  ...graphqlLessonInteractives,
   ...webPerformanceInteractives,
 };
 

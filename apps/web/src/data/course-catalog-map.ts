@@ -134,9 +134,10 @@ export const courseCatalogMap: CourseDomain[] = [
       {
         slug: "graphql",
         code: "GraphQL",
-        titleAr: "GraphQL وواجهات الاستعلام",
-        titleEn: "GraphQL and query APIs",
-        status: "planned",
+        titleAr: "بناء واجهات GraphQL",
+        titleEn: "Building GraphQL APIs",
+        status: "available",
+        href: "/courses/graphql",
       },
       {
         slug: "laravel",
