@@ -10,6 +10,7 @@ import { Navbar } from "@/components/layout/navbar";
 import { GoatCounterAnalytics } from "@/components/layout/goatcounter-analytics";
 import { AiAssistant } from "@/components/assistant/ai-assistant";
 import { routing } from "@/i18n/routing";
+import { LOCALES, localeDir, showsEnglishContent } from "@/i18n/locales";
 import "../globals.css";
 
 const plexSansArabic = localFont({
@@ -64,6 +65,22 @@ export async function generateMetadata({
   return {
     title: t("title"),
     description: t("description"),
+    alternates: {
+      languages: Object.fromEntries(
+        LOCALES.map((item) => [
+          item.code,
+          `https://osamasanad2.github.io/sanad-academy/${item.code}/`,
+        ]),
+      ),
+    },
+    openGraph: {
+      title: t("title"),
+      description: t("description"),
+      locale,
+      alternateLocale: LOCALES.map((item) => item.code).filter(
+        (code) => code !== locale,
+      ),
+    },
   };
 }
 
@@ -79,11 +96,15 @@ export default async function LocaleLayout({
 
   const messages = await getMessages();
   const tNav = await getTranslations({ locale, namespace: "Navigation" });
+  const tNotice = await getTranslations({
+    locale,
+    namespace: "ContentNotice",
+  });
 
   return (
     <html
       className={`${plexSansArabic.variable} ${inter.variable} min-h-full antialiased`}
-      dir={locale === "ar" ? "rtl" : "ltr"}
+      dir={localeDir(locale)}
       lang={locale}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
@@ -107,6 +128,11 @@ export default async function LocaleLayout({
             {tNav("skipToContent")}
           </a>
           <Navbar />
+          {showsEnglishContent(locale) ? (
+            <p className="border-b border-border bg-primary-soft px-4 py-2 text-center text-sm font-semibold text-primary">
+              {tNotice("text")}
+            </p>
+          ) : null}
           <main className="flex-1" id="main-content">
             {children}
           </main>

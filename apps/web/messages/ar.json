@@ -145,7 +145,11 @@
     "switchToEnglish": "التبديل إلى الإنجليزية",
     "switchToArabic": "التبديل إلى العربية",
     "englishName": "English",
-    "arabicName": "العربية"
+    "arabicName": "العربية",
+    "label": "اللغة"
+  },
+  "ContentNotice": {
+    "text": "يظهر محتوى الكورسات والدروس حاليًا بالإنجليزية ريثما تُجهَّز ترجمته إلى لغتك."
   },
   "ThemeSwitcher": {
     "enableDark": "تفعيل الوضع الداكن",
