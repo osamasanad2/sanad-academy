@@ -134,6 +134,46 @@ export const ccnpUnit2Part2Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "سيناريو سهل أولًا: قائمة بادئات وRPKI — لا تقبل كل ما يُعلن (Prefix Lists & RPKI Route Origin Validation)",
+          en: "Easy scenario first: prefix lists and RPKI — do not accept everything advertised",
+        },
+        paragraphs: {
+          ar: [
+            "مثال صغير: مزوّدك يعلن لك مسارًا افتراضيًا وبادئاته، لكنه فجأة أعلن بادئتك أنت (203.0.113.0/24) كأنه يملكها — هذا اختطاف مسار (Route Hijack) بصورته البسيطة. طبقتا دفاع: قائمة بادئات (Prefix List) تقول «أقبل فقط هذه الشبكات بهذه الأطوال»، وتحقق RPKI (Resource Public Key Infrastructure) الذي يتحقق أن المعلن مخوّل أصلًا بإعلان البادئة عبر ROA (Route Origin Authorization).",
+            "شرح سطرًا سطرًا: (1) ip prefix-list FROM-ISP seq 5 permit 0.0.0.0/0 le 24 يسمح بالافتراضي وبادئات حتى /24. (2) seq 10 deny 203.0.113.0/24 يرفض بادئتنا عائدة من الخارج. (3) neighbor ... prefix-list ... in يطبّق القائمة على الوارد. (4) bgp rpki server يصل الموجّه بخادم تحقق RPKI. (5) bgp bestpath prefix-validate allow-invalid يفضّل المسار الصالح (Valid) ويؤخّر غير الصالح (Invalid) بدل قبوله مساويًا. في مختبرك أعلن بادئة بلا ROA وراقب حالتها تتغير.",
+            "ثم توسّع: انشر ROA لبادئاتك أنت أولًا، وراقب تقارير RPKI، واجعل سياسة القبول موثقة ومراجعة مع كل تغيير مزوّد. القاعدة الذهبية: الترشيح (Filtering) عند الحافة أرخص من معالجة اختطاف بعد انتشاره.",
+          ],
+          en: [
+            "Small example: your provider advertises a default route and its prefixes, then suddenly advertises your own prefix (203.0.113.0/24) as if it owned it — a route hijack in its simplest form. Two defenses: a prefix list saying 'I accept only these networks at these lengths', and RPKI validation checking the advertiser is actually authorized for the prefix via a ROA.",
+            "Line by line: (1) ip prefix-list FROM-ISP seq 5 permit 0.0.0.0/0 le 24 allows default and prefixes up to /24. (2) seq 10 deny 203.0.113.0/24 rejects our own prefix coming back from outside. (3) neighbor ... prefix-list ... in applies it inbound. (4) bgp rpki server connects the router to an RPKI validator. (5) bgp bestpath prefix-validate allow-invalid prefers Valid paths and deprioritizes Invalid ones instead of treating them as equal. In your lab, advertise a prefix with no ROA and watch its state change.",
+            "Then expand: publish ROAs for your own prefixes first, monitor RPKI reports, and keep the acceptance policy documented and reviewed at every provider change. Golden rule: filtering at the edge is cheaper than cleaning a propagated hijack.",
+          ],
+        },
+        code: {
+          language: "ios",
+          snippet:
+            "ip prefix-list FROM-ISP seq 5 permit 0.0.0.0/0 le 24\nip prefix-list FROM-ISP seq 10 deny 203.0.113.0/24\nrouter bgp 65001\n neighbor 198.51.100.1 prefix-list FROM-ISP in\n bgp rpki server tcp 10.0.0.53 port 3323 refresh 60\n bgp bestpath prefix-validate allow-invalid\n! Verify\nshow ip prefix-list FROM-ISP\nshow ip bgp rpki table",
+          explanation: {
+            ar: "القائمة تحدد ما تقبله، وRPKI يتحقق ممن أعلنه؛ Valid تعني أن الإعلان مطابق لترخيص ROA.",
+            en: "The list defines what you accept; RPKI verifies who advertised it. Valid means the announcement matches a ROA.",
+          },
+          expectedOutput:
+            "ip prefix-list FROM-ISP: 2 entries\n   seq 5 permit 0.0.0.0/0 le 24\n   seq 10 deny 203.0.113.0/24\n\nRPKI Validation Table\nNetwork            Origin-AS  RPKI-State\n203.0.113.0/24     65001      Valid",
+        },
+        callout: {
+          kind: "security",
+          title: {
+            ar: "سطح الهجوم والدفاع — مختبر مصرح فقط (Attack Surface & Defense — Authorized Lab Only)",
+            en: "Attack surface & defense — authorized lab only",
+          },
+          body: {
+            ar: "سطح الهجوم: اختطاف أو تسرّب مسارات BGP يعيد توجيه حركة مؤسسة كاملة. الدفاع: ترشيح بادئات عند الحافة، ROA لبادئاتك، تحقق RPKI، ومراقبة إعلانات بادئاتك من الخارج. كل التجارب داخل مختبر مصرح فقط.",
+            en: "Attack surface: BGP hijacks or route leaks reroute an entire organization's traffic. Defense: edge prefix filtering, ROAs for your prefixes, RPKI validation, and external monitoring of your announcements. All experiments in an authorized lab only.",
+          },
+        },
+      },
     ],
     pitfalls: [
       {
@@ -1119,6 +1159,8 @@ export const ccnpUnit2Part2Lessons: CourseLesson[] = [
             ar: "اختبارات قبول بزمن تقارب مقاس لكل سقوط مخطط.",
             en: "Acceptance tests with measured convergence per planned failure.",
           },
+          expectedOutput:
+            "Acceptance log: 5/5 passed — convergence 3.8s measured, ISP failover orderly, no loops at merger boundary",
         },
         table: {
           title: { ar: "روبرك المشروع (Project Rubric)", en: "Project rubric" },

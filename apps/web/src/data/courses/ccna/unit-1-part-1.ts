@@ -50,65 +50,65 @@ export const ccnaUnit1Part1Lessons: CourseLesson[] = [
       "A WAN links sites through a provider; a SOHO network is a small/home office, often one device combining routing, switching, wireless, and NAT. Public cloud is shared provider resources, private cloud is dedicated to one organization, and hybrid joins both over a secure link. A CCNA engineer does not run the cloud deeply, but connects the company site to it and knows where responsibility ends.",
     ],
     sections: [
-        {
-          "title": {
-            "ar": "من الصفر بلا خلفية 1: ما CCNA؟",
-            "en": "From zero, no background 1: what is CCNA?"
-          },
-          "paragraphs": {
-            "ar": [
-              "تأهيل شبكات Cisco: بناء شبكات الشركات وتوجيهها وتبديلها من الصفر.",
-              "هذا الكورس مصمم لمن يبدأ من الصفر بلا أي خلفية سابقة: كل مصطلح جديد يُشرح بلغة بسيطة عند أول ظهوره مع اسمه الإنجليزي، وكل خطوة تُنفّذ أمامك قبل الانتقال لما بعدها. إذا شعرت أن مصطلحًا مرّ دون شرح فهذا خلل نصلحه، لا نقص فيك."
-            ],
-            "en": [
-              "This course starts from zero with no prior background: every new term is explained simply at first use, and each step is done in front of you before moving on."
-            ]
-          }
+      {
+        title: {
+          ar: "من الصفر بلا خلفية 1: ما CCNA؟",
+          en: "From zero, no background 1: what is CCNA?",
         },
-        {
-          "title": {
-            "ar": "من الصفر بلا خلفية 2: تجهيز أدوات CCNA خطوة بخطوة",
-            "en": "From zero 2: set up CCNA tools step by step"
-          },
-          "paragraphs": {
-            "ar": [
-              "ثبّت Cisco Packet Tracer المجاني للتدريب بمحاكاة آمنة دون أجهزة حقيقية.",
-              "المحرر (Editor) برنامج كتابة الكود وأشهره VS Code من code.visualstudio.com: يلوّن وينبّه ويكمل. الطرفية (Terminal) نافذة كتابة الأوامر النصية. أنشئ مجلدًا خاصًا بتمارين هذا الكورس وافتحه في المحرر من أول يوم."
-            ],
-            "en": [
-              "VS Code is the usual editor; the terminal is where you type commands. Create a folder for this course's exercises and open it in the editor from day one."
-            ]
-          }
+        paragraphs: {
+          ar: [
+            "تأهيل شبكات Cisco: بناء شبكات الشركات وتوجيهها وتبديلها من الصفر.",
+            "هذا الكورس مصمم لمن يبدأ من الصفر بلا أي خلفية سابقة: كل مصطلح جديد يُشرح بلغة بسيطة عند أول ظهوره مع اسمه الإنجليزي، وكل خطوة تُنفّذ أمامك قبل الانتقال لما بعدها. إذا شعرت أن مصطلحًا مرّ دون شرح فهذا خلل نصلحه، لا نقص فيك.",
+          ],
+          en: [
+            "This course starts from zero with no prior background: every new term is explained simply at first use, and each step is done in front of you before moving on.",
+          ],
         },
-        {
-          "title": {
-            "ar": "من الصفر بلا خلفية 3: أول نجاح عملي في CCNA",
-            "en": "From zero 3: your first practical success in CCNA"
-          },
-          "paragraphs": {
-            "ar": [
-              "اسحب حاسوبين ومبدّلًا في Packet Tracer وصلهما وجرّب ping بينهما؛ بنيت أول شبكة.",
-              "لا تنتقل للدرس التالي قبل تنفيذ هذه الخطوة بنفسك ورؤية النتيجة بعينك؛ النجاح الصغير الأول هو وقود الاستمرار، والجامعات تبدأ به دائمًا قبل النظريات."
-            ],
-            "en": [
-              "Do this step yourself and see the result before moving on; the first small success fuels everything after."
-            ]
-          }
+      },
+      {
+        title: {
+          ar: "من الصفر بلا خلفية 2: تجهيز أدوات CCNA خطوة بخطوة",
+          en: "From zero 2: set up CCNA tools step by step",
         },
-        {
-          "title": {
-            "ar": "من الصفر بلا خلفية 4: خريطة الترتيب حتى المتقدم",
-            "en": "From zero 4: the order through to advanced"
-          },
-          "paragraphs": {
-            "ar": [
-              "الترتيب المنطقي الذي يتبعه هذا الكورس: أساسيات الشبكات ثم العنونة والتبديل ثم التوجيه والأمن ومعالجة الأعطال ثم مواضيع الامتحان المتقدمة. وستجد هياكل البيانات (Data Structures: طرق تنظيم البيانات) ومعالجة الأخطاء (Error Handling: التعامل الآمن مع ما يفشل) في موضعهما الطبيعي قبل الموضوعات المتقدمة، لأن المتقدم يُبنى على الأساسي لا قبله."
-            ],
-            "en": [
-              "The course follows a logical order from basics through data structures and error handling to advanced topics, because advanced builds on basics."
-            ]
-          }
+        paragraphs: {
+          ar: [
+            "ثبّت Cisco Packet Tracer المجاني للتدريب بمحاكاة آمنة دون أجهزة حقيقية.",
+            "المحرر (Editor) برنامج كتابة الكود وأشهره VS Code من code.visualstudio.com: يلوّن وينبّه ويكمل. الطرفية (Terminal) نافذة كتابة الأوامر النصية. أنشئ مجلدًا خاصًا بتمارين هذا الكورس وافتحه في المحرر من أول يوم.",
+          ],
+          en: [
+            "VS Code is the usual editor; the terminal is where you type commands. Create a folder for this course's exercises and open it in the editor from day one.",
+          ],
         },
+      },
+      {
+        title: {
+          ar: "من الصفر بلا خلفية 3: أول نجاح عملي في CCNA",
+          en: "From zero 3: your first practical success in CCNA",
+        },
+        paragraphs: {
+          ar: [
+            "اسحب حاسوبين ومبدّلًا في Packet Tracer وصلهما وجرّب ping بينهما؛ بنيت أول شبكة.",
+            "لا تنتقل للدرس التالي قبل تنفيذ هذه الخطوة بنفسك ورؤية النتيجة بعينك؛ النجاح الصغير الأول هو وقود الاستمرار، والجامعات تبدأ به دائمًا قبل النظريات.",
+          ],
+          en: [
+            "Do this step yourself and see the result before moving on; the first small success fuels everything after.",
+          ],
+        },
+      },
+      {
+        title: {
+          ar: "من الصفر بلا خلفية 4: خريطة الترتيب حتى المتقدم",
+          en: "From zero 4: the order through to advanced",
+        },
+        paragraphs: {
+          ar: [
+            "الترتيب المنطقي الذي يتبعه هذا الكورس: أساسيات الشبكات ثم العنونة والتبديل ثم التوجيه والأمن ومعالجة الأعطال ثم مواضيع الامتحان المتقدمة. وستجد هياكل البيانات (Data Structures: طرق تنظيم البيانات) ومعالجة الأخطاء (Error Handling: التعامل الآمن مع ما يفشل) في موضعهما الطبيعي قبل الموضوعات المتقدمة، لأن المتقدم يُبنى على الأساسي لا قبله.",
+          ],
+          en: [
+            "The course follows a logical order from basics through data structures and error handling to advanced topics, because advanced builds on basics.",
+          ],
+        },
+      },
       {
         title: {
           ar: "بناء مختبر المحاكاة الأول",
@@ -128,7 +128,8 @@ export const ccnaUnit1Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ (Headquarters topology)\n  ISP ---- HQ-R1 ---- HQ-DSW1 ---- HQ-ASW1 ---- PC-Sales-1\n                  \\              \\---- HQ-ASW2 ---- PC-Eng-1\n                   \\---- HQ-DSW2 ---- Server-DNS/DHCP\n  Branch-R1 ==== WAN ==== HQ-R1        AP-1 (WLAN) --- Laptop",
-          expectedOutput: "في المحاكي: كل الروابط خضراء (up/up)\nPC-Sales-1 يصل إلى HQ-ASW1، وBranch-R1 يصل إلى HQ-R1 عبر WAN",
+          expectedOutput:
+            "في المحاكي: كل الروابط خضراء (up/up)\nPC-Sales-1 يصل إلى HQ-ASW1، وBranch-R1 يصل إلى HQ-R1 عبر WAN",
           explanation: {
             ar: "طوبولوجيا الشركة المرافقة للكورس كله؛ كل درس يهيئ جزءًا منها.",
             en: "The company topology accompanying the whole course; each lesson configures part of it.",
@@ -225,7 +226,8 @@ export const ccnaUnit1Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Three-tier:   Access -> Distribution -> Core -> Distribution -> Access\nTwo-tier:     Access -> Collapsed Core/Distribution -> Access\nSpine-Leaf:   Leaf1 Leaf2 Leaf3  (each leaf to every spine)\n                 \\  |  X  |  /\n                Spine1   Spine2",
-          expectedOutput: "مسار حركة ثلاثي الطبقات:\nAccess → Distribution → Core → Distribution → Access\nوفي Spine-Leaf كل Leaf يتصل بكل Spine (لا Leaf إلى Leaf)",
+          expectedOutput:
+            "مسار حركة ثلاثي الطبقات:\nAccess → Distribution → Core → Distribution → Access\nوفي Spine-Leaf كل Leaf يتصل بكل Spine (لا Leaf إلى Leaf)",
           explanation: {
             ar: "ثلاث معماريات ومسارات الحركة فيها.",
             en: "Three architectures and their traffic paths.",
@@ -259,7 +261,8 @@ export const ccnaUnit1Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Study loop per lesson:\n1. Read + objectives   2. Lab the CLI   3. Break & fix\n4. Quiz (target 4/4)  5. Notebook the commands",
-          expectedOutput: "لكل درس: قراءة وأهداف ← مختبر CLI ← كسر وإصلاح\n← اختبار 4/4 ← تدوين الأوامر في الدفتر",
+          expectedOutput:
+            "لكل درس: قراءة وأهداف ← مختبر CLI ← كسر وإصلاح\n← اختبار 4/4 ← تدوين الأوامر في الدفتر",
           explanation: {
             ar: "حلقة المذاكرة لكل درس في الكورس.",
             en: "The study loop for every course lesson.",
@@ -570,7 +573,8 @@ export const ccnaUnit1Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "PC-Sales -> ASW1 -> DSW1 -> HQ-R1 -> ISP -> Web Server\nFrame:  src MAC=PC      dst MAC=gateway   (changes every hop)\nPacket: src IP=PC       dst IP=server     (end to end)\nSegment:src port=51024  dst port=443      (HTTPS)",
-          expectedOutput: "إطار Ethernet يتغير عنوانا MAC عند كل قفزة\nحزمة IP: المصدر PC والوجهة الخادم ثابتان من الطرف للطرف\nمنفذ المصدر 51024 ← منفذ الوجهة 443 (HTTPS)",
+          expectedOutput:
+            "إطار Ethernet يتغير عنوانا MAC عند كل قفزة\nحزمة IP: المصدر PC والوجهة الخادم ثابتان من الطرف للطرف\nمنفذ المصدر 51024 ← منفذ الوجهة 443 (HTTPS)",
           explanation: {
             ar: "ما يتغير كل قفزة وما يبقى من الطرف إلى الطرف.",
             en: "What changes per hop and what stays end to end.",
@@ -657,7 +661,8 @@ export const ccnaUnit1Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Client                     Server:443\n  | -------- SYN ----------> |\n  | <------ SYN-ACK -------- |\n  | -------- ACK ----------> |\n  | ======== DATA =========> |\n  | -------- FIN ----------> |\n  | <------ FIN-ACK -------- |",
-          expectedOutput: "1) Client → SYN → Server:443\n2) Server → SYN-ACK → Client\n3) Client → ACK → Server\nثم DATA، وعند الإغلاق FIN ثم FIN-ACK",
+          expectedOutput:
+            "1) Client → SYN → Server:443\n2) Server → SYN-ACK → Client\n3) Client → ACK → Server\nثم DATA، وعند الإغلاق FIN ثم FIN-ACK",
           explanation: {
             ar: "المصافحة الثلاثية ثم البيانات ثم الإنهاء.",
             en: "Three-way handshake, data, teardown.",
@@ -694,7 +699,8 @@ export const ccnaUnit1Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "! Layer checklist\nshow interfaces status        ! L1/L2 link state\nshow mac address-table        ! L2 learned MACs\nping 192.168.10.1             ! L3 gateway reachability\nping 8.8.8.8                  ! L3 internet reachability",
-          expectedOutput: "show interfaces status ← المنافذ المتصلة connected\nshow mac address-table ← عناوين MAC المتعلمة ومنافذها\nping 192.168.10.1 ← !!!!! (نجاح 100%)\nping 8.8.8.8 ← !!!!! (نجاح 100%)",
+          expectedOutput:
+            "show interfaces status ← المنافذ المتصلة connected\nshow mac address-table ← عناوين MAC المتعلمة ومنافذها\nping 192.168.10.1 ← !!!!! (نجاح 100%)\nping 8.8.8.8 ← !!!!! (نجاح 100%)",
           explanation: {
             ar: "فحوص طبقة بطبقة بأوامر IOS.",
             en: "Layer-by-layer checks with IOS commands.",
@@ -709,6 +715,106 @@ export const ccnaUnit1Part1Lessons: CourseLesson[] = [
           body: {
             ar: "ping يختبر طبقة الشبكة فقط؛ قد ينجح والمنفذ مغلق أو الخدمة ميتة.",
             en: "Ping tests only the network layer; it can succeed with the port closed or service dead.",
+          },
+        },
+      },
+      {
+        title: {
+          ar: "مراجعة 2026: ICMP بعمق ومخرجات ping/traceroute/ipconfig/netstat حرفيًا",
+          en: "2026 review: ICMP in depth and literal ping/traceroute/ipconfig/netstat output",
+        },
+        paragraphs: {
+          ar: [
+            "سيناريو سهل على محطة عمل في مختبرك: خادم 192.168.10.20 لا يرد على التطبيق. (1) ping إلى البوابة 192.168.10.1 يثبت الشبكة المحلية. (2) ping إلى الخادم يختبر الوصول عبر التوجيه. (3) traceroute يكشف عند أي قفزة يتوقف الطريق. ICMP هو رسول هذه الاختبارات: Echo Request/Reply لقياس الحياة والزمن، وDestination Unreachable بأنواعه يفرّق بين شبكة لا طريق لها (Type 3 Code 0) ومضيف صامت (Code 1) ومنفذ مغلق يرد بـPort Unreachable ‏(Code 3) — غالبًا من UDP — وTime Exceeded ‏(Type 11) حين ينفد TTL وهو ما يبني traceroute خرائطه عليه قفزة قفزة.",
+            "اقرأ النتائج بلا ذعر: نجوم * * * في قفزة وسطى تعني غالبًا أن ذلك الموجّه لا يرد على ICMP أو يحدّ معدله، لا أن الطريق مقطوع، ما دامت قفزات بعده ترد. ورد «Destination host unreachable» من عنوان جهازك نفسه يعني أن جهازك لا يعرف طريقًا أصلًا — بوابة أو ARP — قبل أن يغادر أي شيء. وping ناجح مع تطبيق فاشل يعني أن الطبقة الثالثة سليمة والمشكلة أعلى: منفذ أو خدمة أو جدار ناري. هنا يأتي دور ipconfig/netstat على محطة العمل: هويتها وبوابتها واتصالاتها ومنافذها المستمعة كما تظهر حرفيًا في المثال.",
+            "سطح هجوم ICMP ودفاعه في مختبر مصرح: إغراق Echo وإعادة توجيه ICMP Redirect المزيفة قد يحرّفان الطريق، ودفاعهما تحديد معدل ICMP عند الحافة دون حظره كليًا — حظره الكلي يكسر اكتشاف حجم الحزمة Path MTU ويصعّب التشخيص — وتعطيل قبول Redirect على المضيفين والموجّهات حيث لا حاجة له. لا تولّد إغراقًا خارج مختبرك المعزول.",
+          ],
+          en: [
+            "An easy scenario on a lab workstation: server 192.168.10.20 does not answer the application. (1) Ping the gateway 192.168.10.1 to prove the local network. (2) Ping the server to test routed reachability. (3) Traceroute reveals at which hop the road stops. ICMP is the messenger of these tests: Echo Request/Reply for liveness and timing, Destination Unreachable whose codes separate no-route-to-network (Type 3 Code 0), silent host (Code 1), and closed port answering Port Unreachable (Code 3)—usually from UDP—and Time Exceeded (Type 11) when TTL runs out, which is exactly what traceroute builds its hop map on.",
+            "Read results without panic: stars * * * at a middle hop usually mean that router does not answer ICMP or rate-limits it, not that the road is cut, as long as later hops reply. 'Destination host unreachable' from your own address means your device knows no road at all—gateway or ARP—before anything leaves. And successful ping with a failing application means layer 3 is healthy and the problem is higher: port, service, or firewall. That is where ipconfig/netstat on the workstation come in: its identity, gateway, connections, and listening ports exactly as they appear in the example.",
+            "ICMP attack surface and defense in an authorized lab: Echo floods and forged ICMP Redirects can distort the road; defend by rate-limiting ICMP at the edge without blocking it entirely—total blocking breaks Path MTU discovery and cripples diagnosis—and disabling Redirect acceptance on hosts and routers where unneeded. Never generate floods outside your isolated lab.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet:
+            "# (1) البوابة  (2) الخادم  (3) الطريق قفزة قفزة  (4) هوية محطة العمل واتصالاتها\nping -c 3 192.168.10.1\nping -c 3 192.168.10.20\ntraceroute 192.168.10.20\n# Windows workstation: ipconfig /all   then   netstat -ano | findstr 443",
+          explanation: {
+            ar: "(1) ثلاث ردود من البوابة بزمن صغير تثبت الوصلة المحلية وARP. (2) ردود الخادم تثبت التوجيه ذهابًا وعودة؛ غيابها مع نجاح البوابة يوجّه الشك لما بعدها. (3) كل سطر قفزة ردّت بـTime Exceeded وثلاثة أزمنة؛ النجوم صمت قفزة لا انقطاع طريق. (4) على Windows تقرأ العنوان والبوابة وDNS من ipconfig، ومن netstat ترى حالة اتصالك بالمنفذ 443 ورقم العملية. غيّر قيمة واحدة — افصل كابل مختبرك — ولاحظ أي سطر يتغير أولًا.",
+            en: "(1) Three replies from the gateway with small times prove the local link and ARP. (2) Server replies prove routing both ways; their absence with a healthy gateway points suspicion beyond it. (3) Each line is a hop that answered Time Exceeded with three timings; stars are a silent hop, not a cut road. (4) On Windows you read address, gateway, and DNS from ipconfig, and from netstat the state of your port-443 connection and its PID. Change one thing—unplug your lab cable—and see which line changes first.",
+          },
+          expectedOutput:
+            "64 bytes from 192.168.10.1: icmp_seq=1 ttl=64 time=0.412 ms\n64 bytes from 192.168.10.20: icmp_seq=1 ttl=63 time=1.208 ms\n--- 192.168.10.20 ping statistics ---\n3 packets transmitted, 3 received, 0% packet loss\ntraceroute to 192.168.10.20 (192.168.10.20), 30 hops max\n 1  192.168.10.1  0.412 ms  0.398 ms  0.405 ms\n 2  10.0.0.1      2.104 ms  2.031 ms  1.998 ms\n 3  192.168.10.20 1.208 ms  1.190 ms  1.201 ms\n   IPv4 Address. . . . . . . . . . . : 192.168.10.5\n   Default Gateway . . . . . . . . . : 192.168.10.1\n  TCP    192.168.10.5:51024    192.168.10.20:443    ESTABLISHED     9216",
+        },
+        table: {
+          title: {
+            ar: "قرار: ماذا يقول رد ICMP؟",
+            en: "Decision: what is the ICMP reply saying?",
+          },
+          headers: {
+            ar: ["الرسالة", "معناها", "خطوتك التالية"],
+            en: ["Message", "Meaning", "Your next step"],
+          },
+          rows: [
+            {
+              cellsAr: [
+                "Echo Reply",
+                "المضيف حي والطريق يعمل",
+                "اصعد طبقة: منفذ وخدمة وتطبيق",
+              ],
+              cellsEn: [
+                "Echo Reply",
+                "Host alive, road works",
+                "Go up a layer: port, service, application",
+              ],
+            },
+            {
+              cellsAr: [
+                "Type 3 Code 0/1",
+                "لا طريق للشبكة أو المضيف صامت",
+                "جدول توجيه وبوابة وARP",
+              ],
+              cellsEn: [
+                "Type 3 Code 0/1",
+                "No route to network or silent host",
+                "Routing table, gateway, ARP",
+              ],
+            },
+            {
+              cellsAr: [
+                "Type 3 Code 3",
+                "منفذ UDP مغلق عند الوجهة",
+                "تحقق أن الخدمة تعمل وتستمع",
+              ],
+              cellsEn: [
+                "Type 3 Code 3",
+                "UDP port closed at destination",
+                "Verify the service runs and listens",
+              ],
+            },
+            {
+              cellsAr: [
+                "Type 11 Time Exceeded",
+                "نفد TTL عند قفزة وسيطة",
+                "أساس traceroute؛ حلقة توجيه إن تكرر",
+              ],
+              cellsEn: [
+                "Type 11 Time Exceeded",
+                "TTL expired at an intermediate hop",
+                "Traceroute's basis; a routing loop if it repeats",
+              ],
+            },
+          ],
+        },
+        callout: {
+          kind: "warning",
+          title: {
+            ar: "تحذير: لا تحظر ICMP كليًا",
+            en: "Warning: do not block ICMP entirely",
+          },
+          body: {
+            ar: "حظر ICMP عند الحافة يكسر Path MTU Discovery فتتوقف جلسات كبيرة الحزم بصمت محيّر، ويعمي تشخيصك. حدّد المعدل والأنواع الخطرة واترك رسائل الأخطاء الضرورية تعمل.",
+            en: "Blocking ICMP at the edge breaks Path MTU Discovery, so large-packet sessions stall in confusing silence, and it blinds your diagnosis. Rate-limit and filter dangerous types, and let essential error messages work.",
           },
         },
       },
@@ -992,7 +1098,8 @@ export const ccnaUnit1Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Link plan (HQ):\nPC -> wall port -> ASW1      Cat6a copper, <=100m, 1/10Gbps\nASW1 -> DSW1 (same floor)    Cat6a or multimode fiber\nHQ -> Branch (city)          Single-mode fiber via provider\nAP-1 -> ASW2                 Cat6a + PoE 802.3at (30W)",
-          expectedOutput: "PC إلى ASW1: Cat6a حتى 100م بسرعة 1/10Gbps\nASW1 إلى DSW1: Cat6a أو ألياف متعددة الأنماط\nHQ إلى Branch: ألياف أحادية النمط عبر المزوّد\nAP-1: Cat6a مع PoE 802.3at بقدرة 30W",
+          expectedOutput:
+            "PC إلى ASW1: Cat6a حتى 100م بسرعة 1/10Gbps\nASW1 إلى DSW1: Cat6a أو ألياف متعددة الأنماط\nHQ إلى Branch: ألياف أحادية النمط عبر المزوّد\nAP-1: Cat6a مع PoE 802.3at بقدرة 30W",
           explanation: {
             ar: "خطة أوساط لروابط الشركة حسب المسافة والسرعة.",
             en: "Media plan for company links by distance and speed.",
@@ -1083,7 +1190,8 @@ export const ccnaUnit1Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-ASW1# show interfaces gigabitEthernet0/1\nGigabitEthernet0/1 is up, line protocol is up\n  Full-duplex, 1000Mb/s, media type is 10/100/1000BaseTX\n     0 input errors, 0 CRC, 0 late collision\nHQ-ASW1# show power inline\nInterface  Admin  Oper   Power   Device\nGi0/5      auto   on     15.4    AP-1",
-          expectedOutput: "GigabitEthernet0/1 is up, line protocol is up\nFull-duplex, 1000Mb/s\n0 input errors, 0 CRC, 0 late collision\nGi0/5: PoE on بقدرة 15.4W لجهاز AP-1",
+          expectedOutput:
+            "GigabitEthernet0/1 is up, line protocol is up\nFull-duplex, 1000Mb/s\n0 input errors, 0 CRC, 0 late collision\nGi0/5: PoE on بقدرة 15.4W لجهاز AP-1",
           explanation: {
             ar: "واجهة سليمة كاملة الازدواج وتغذية PoE لنقطة وصول.",
             en: "Healthy full-duplex interface and PoE feeding an AP.",
@@ -1117,7 +1225,8 @@ export const ccnaUnit1Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Budget check: 10 AP x 30W = 300W; 20 phones x 7W = 140W\nTotal 440W > 370W budget  -> upgrade switch or split loads",
-          expectedOutput: "10×30W + 20×7W = 440W\n440W > ميزانية 370W ← لا يكفي؛ رقِّ المبدّل أو وزّع الأحمال",
+          expectedOutput:
+            "10×30W + 20×7W = 440W\n440W > ميزانية 370W ← لا يكفي؛ رقِّ المبدّل أو وزّع الأحمال",
           explanation: {
             ar: "حساب ميزانية قبل التركيب لا بعده.",
             en: "Budget math before installation, not after.",
@@ -1405,7 +1514,8 @@ export const ccnaUnit1Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Router> enable\nRouter# configure terminal\nRouter(config)# hostname HQ-R1\nHQ-R1(config)# enable secret Sanad#2026-Lab\nHQ-R1(config)# service password-encryption\nHQ-R1(config)# banner motd # Authorized access only #\nHQ-R1(config)# line console 0\nHQ-R1(config-line)# password Console#Lab1\nHQ-R1(config-line)# login\nHQ-R1(config-line)# exit\nHQ-R1(config)# interface gigabitEthernet0/0\nHQ-R1(config-if)# description LAN gateway - Sales/Eng\nHQ-R1(config-if)# ip address 192.168.10.1 255.255.255.0\nHQ-R1(config-if)# no shutdown\nHQ-R1(config-if)# end\nHQ-R1# copy running-config startup-config",
-          expectedOutput: "يتغير الموجّه فورًا إلى HQ-R1#\nوعند الدخول تظهر لافتة: Authorized access only\ncopy running-config startup-config ← [OK]",
+          expectedOutput:
+            "يتغير الموجّه فورًا إلى HQ-R1#\nوعند الدخول تظهر لافتة: Authorized access only\ncopy running-config startup-config ← [OK]",
           explanation: {
             ar: "تهيئة أولية كاملة لموجّه: اسم وحماية ولافتة وواجهة وحفظ.",
             en: "Complete router initial config: name, protection, banner, interface, save.",
@@ -1486,7 +1596,8 @@ export const ccnaUnit1Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-R1# show ip interface brief\nInterface   IP-Address    OK? Method Status  Protocol\nGi0/0       192.168.10.1  YES manual up      up\nGi0/1       unassigned    YES unset  administratively down down\nHQ-R1# show running-config | include hostname\nhostname HQ-R1",
-          expectedOutput: "Gi0/0  192.168.10.1  up  up\nGi0/1  unassigned    administratively down  down\nhostname HQ-R1",
+          expectedOutput:
+            "Gi0/0  192.168.10.1  up  up\nGi0/1  unassigned    administratively down  down\nhostname HQ-R1",
           explanation: {
             ar: "جدول واجهات وتصفية بأنبوب.",
             en: "Interface table and pipe filtering.",
@@ -1520,7 +1631,8 @@ export const ccnaUnit1Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-R1# copy running-config tftp:\nAddress or name of remote host []? 192.168.10.20\nDestination filename [hq-r1-confg]? HQ-R1-2026-12-28.cfg\nHQ-R1# show startup-config | include hostname",
-          expectedOutput: "يُنسخ الإعداد إلى 192.168.10.20 باسم HQ-R1-2026-12-28.cfg\nshow startup-config | include hostname ← hostname HQ-R1",
+          expectedOutput:
+            "يُنسخ الإعداد إلى 192.168.10.20 باسم HQ-R1-2026-12-28.cfg\nshow startup-config | include hostname ← hostname HQ-R1",
           explanation: {
             ar: "نسخة احتياطية مؤرخة على خادم TFTP داخلي.",
             en: "Dated backup on an internal TFTP server.",

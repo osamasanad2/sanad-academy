@@ -36,7 +36,7 @@ COURSE_TITLES: dict[str, tuple[str, str]] = {
 
 def generate_certificate_code(course_slug: str) -> str:
     year = datetime.now(timezone.utc).year
-    token = secrets.token_hex(4).upper()
+    token = secrets.token_hex(16).upper()
     prefix = course_slug.upper().replace("-", "")[:6]
     return f"SA-{prefix}-{year}-{token}"
 

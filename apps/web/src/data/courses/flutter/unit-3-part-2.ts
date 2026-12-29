@@ -1654,6 +1654,454 @@ void main() {
     ],
   },
   {
+    slug: "flutter-why-when-store-release-push",
+    titleAr:
+      "لماذا Flutter ومتى تُستخدم؟ مقارنتها بالأصلي وReact Native، وImpeller، ونشر المتاجر والإشعارات",
+    titleEn:
+      "Why Flutter and when to use it: versus native and React Native, Impeller, store release, and push notifications",
+    summaryAr:
+      "درس مراجعة ختامي قبل المشروع الختامي يجمع قرار المنصة ويسدّ فجوات دقيقة: صفحة لماذا `Flutter` ومتى تتجنبها مقارنة بالتطوير الأصلي (`Kotlin`/`Swift`) و`React Native`، ومحرك الرسم `Impeller` وعلاقته بأداء الرسوم، وبناءات `const` لتقليل إعادة البناء، ومسارات نشر المتاجر عمليًا (`Google Play Console` بقنوات الاختبار و`TestFlight` في `App Store Connect`)، ومدخل إشعارات الدفع عبر `Firebase Cloud Messaging` (`FCM`) بتصاريحها وحالاتها. يفترض كورس `Dart` المستقل للغة بعمق، فلا يكرره؛ هنا `Dart` بقدر ما يخدم قرار `Flutter` ونشره.",
+    summaryEn:
+      "A closing review lesson before the capstone that assembles the platform decision and fills precise gaps: a why-Flutter-and-when-to-avoid-it page versus native development (Kotlin/Swift) and React Native, the Impeller rendering engine and its relation to graphics performance, const constructors to reduce rebuilds, practical store-release tracks (Google Play Console testing channels and TestFlight in App Store Connect), and an introduction to push notifications via Firebase Cloud Messaging (FCM) with its permissions and states. It assumes the standalone Dart course for the language in depth and does not repeat it; here Dart appears only as far as it serves the Flutter decision and its release.",
+    duration: "85 دقيقة",
+    source: "https://docs.flutter.dev/deployment",
+    prerequisitesAr: [
+      "إتمام وحدات الكورس حتى درس الإتاحة والتدويل؛ هذا درس تجميع وقرار ونشر.",
+      "معرفة عملية بالودجت وإدارة الحالة والشبكة و`Firebase` من الدروس السابقة، ولغة `Dart` من كورسها المستقل أو درس الأساسيات هنا.",
+    ],
+    prerequisitesEn: [
+      "Completing the course units through accessibility and i18n; this is a synthesis, decision, and release lesson.",
+      "Working knowledge of widgets, state management, networking, and Firebase from earlier lessons, and Dart from its standalone course or the essentials lesson here.",
+    ],
+    objectivesAr: [
+      "اتخاذ قرار موثق: `Flutter` أم أصلي أم `React Native` أم ويب، بمعايير معلنة وحدود معترف بها.",
+      "شرح ما يفعله `Impeller` ولماذا يقلل تقطيع أول رسم مقارنة بمحرك الرسم السابق.",
+      "استخدام بناءات `const` وفهم أثرها في تقليل إعادة بناء شجرة الودجت.",
+      "تنفيذ مسار نشر متاجر بقنوات اختبار: `Play Console` و`TestFlight` قبل الإطلاق العام.",
+      "تصميم مدخل إشعارات `FCM` بتصاريح وحالات أمامية وخلفية ومنتهية دون إزعاج المستخدم.",
+    ],
+    objectivesEn: [
+      "Make a documented decision: Flutter, native, React Native, or web, with stated criteria and admitted limits.",
+      "Explain what Impeller does and why it reduces first-render jank compared with the previous rendering engine.",
+      "Use const constructors and understand their effect on reducing widget-tree rebuilds.",
+      "Execute a store-release path with testing tracks: Play Console and TestFlight before public launch.",
+      "Design an FCM push-notification introduction with permissions and foreground, background, and terminated states without annoying the user.",
+    ],
+    explanationAr: [
+      "لماذا `Flutter`؟ شيفرة واحدة بـ`Dart` تُرسم واجهتها بنفسها على كل منصة، فتطابق التصميم بدقة البكسل، وإعادة تحميل ساخنة تسرّع التطوير، وأداء قريب من الأصلي لأن الودجت تُرسم بمحرك رسم خاص لا عبر جسور واجهات أصلية. ومتى تتجنبها؟ تطبيق يعتمد بعمق على مزايا منصة جديدة فور صدورها، أو لعبة ثلاثية الأبعاد ثقيلة، أو فريق أصلي خبير قائم بمنتج ناضج، أو تطبيق صغير جدًا يكفيه ويب متجاوب. أمام `React Native` تتفوق `Flutter` في اتساق الرسم عبر المنصات والأداء المتوقع، ويتفوق `React Native` حين يملك الفريق خبرة `React` و`JavaScript` عميقة ويريد مشاركة منطق مع ويب قائم. أمام الأصلي تتفوق في سرعة التسليم ووحدة الفريق، ويتفوق الأصلي في الوصول الفوري لأحدث واجهات النظام وأصغر حجم تطبيق.",
+      "`Impeller` محرك الرسم الحديث في `Flutter` الذي يستبدل توليد شيفرة تظليل (`Shaders`) وقت التشغيل — مصدر تقطيع أول ظهور للرسوم المعقدة — بتجميع مسبق وقت البناء. النتيجة رسوم أنعم خاصة في أول تشغيل والانتقالات الأولى. عمليًا: حدّث `Flutter`، واختبر الأداء على جهاز حقيقي متوسط لا على محاكي قوي، وقِس بـ`DevTools` قبل اتهام المحرك؛ أغلب التقطيع من إعادة بناء واسعة أو صور ضخمة أو عمل متزامن على خيط الواجهة، لا من الرسم ذاته.",
+      "بناءات `const` أرخص أداة أداء: ودجت ثابتة القيم تُنشأ مرة وتُشارك، فتتخطاها إعادة البناء عند تحديث الأب. اجعل كل ما لا يتغير `const` — نصوص ثابتة وحشوات وأيقونات — وفعّل قاعدة المحلّل `prefer_const_constructors` لتفرضها آليًا. تتصل بها مفاتيح (`Keys`) التي درستها: `const` يقلل العمل، والمفتاح الصحيح يحفظ الحالة عند إعادة ترتيب القوائم؛ أداتان مختلفتان لمشكلتين مختلفتين لا تخلط بينهما.",
+      "نشر المتاجر مسار قنوات لا زر واحد: في `Google Play Console` ترفع حزمة `AAB` موقعة إلى قناة اختبار داخلي ثم مغلق ثم مفتوح ثم إنتاج، مع نموذج أمان بيانات وتصنيف محتوى وسياسة خصوصية. في `App Store Connect` ترفع البناء إلى `TestFlight` لمختبرين داخليين وخارجيين بمراجعة مبسطة، ثم ترسله لمراجعة `App Store` الكاملة مع لقطات ووصف وملصق خصوصية. القاعدة: لا إطلاق عام قبل قناة اختبار حقيقية على أجهزة متنوعة، ولا مفاجآت مراجعة في يوم الإطلاق؛ ابنِ زمن المراجعة والرفض المحتمل في خطتك.",
+      "إشعارات الدفع عبر `FCM` ثلاث حالات يجب تصميمها كلها: التطبيق في المقدمة (تعرض تنبيهًا داخل التطبيق بقرارك)، وفي الخلفية (يصل الإشعار للنظام ويفتح التطبيق عند النقر)، ومنتهٍ تمامًا (يُفتح من الإشعار ويجب قراءة الرسالة الابتدائية). وفوقها تصريح صريح في `Android 13+` و`iOS` يُطلب في لحظة قيمة مفهومة لا عند أول فتح، ورمز جهاز (`Token`) يُحفظ ويُحدَّث على خادمك، وبيانات إضافية (`Data Payload`) للتنقل العميق إلى الشاشة المقصودة. إشعار بلا قيمة فورية للمستخدم يعلّمه إيقاف إشعاراتك نهائيًا.",
+    ],
+    explanationEn: [
+      "Why Flutter? One Dart codebase that draws its own interface on every platform, matching design to the pixel, with hot reload speeding development and near-native performance because widgets render through its own engine, not bridges to native views. When avoid it? An app depending deeply on brand-new platform features the day they ship, a heavy 3D game, an existing expert native team with a mature product, or a tiny app a responsive web page suffices for. Against React Native, Flutter leads in cross-platform rendering consistency and predictable performance, while React Native leads when the team owns deep React and JavaScript expertise and wants to share logic with an existing web app. Against native, Flutter leads in delivery speed and one team, while native leads in immediate access to the newest system APIs and the smallest app size.",
+      "Impeller is Flutter's modern rendering engine, replacing runtime shader compilation—the source of jank on first appearance of complex graphics—with ahead-of-time compilation at build. The result is smoother graphics, especially on first run and first transitions. Practically: keep Flutter updated, test performance on a real mid-range device not a powerful emulator, and measure with DevTools before blaming the engine; most jank comes from wide rebuilds, huge images, or synchronous work on the UI thread, not from rendering itself.",
+      "Const constructors are the cheapest performance tool: a widget with fixed values is created once and shared, so rebuilds skip it when its parent updates. Make everything unchanging const—fixed texts, paddings, icons—and enable the prefer_const_constructors analyzer rule to enforce it automatically. Keys, which you studied, connect here: const reduces work, and the right key preserves state when lists reorder; two different tools for two different problems, do not confuse them.",
+      "Store release is a track path, not one button: in Google Play Console you upload a signed AAB to internal, then closed, then open testing, then production, with a data-safety form, content rating, and privacy policy. In App Store Connect you upload the build to TestFlight for internal and external testers with a lighter review, then submit to full App Store review with screenshots, description, and a privacy label. The rule: no public launch before a real testing track on varied devices, and no review surprises on launch day; build review time and possible rejection into your plan.",
+      "Push notifications via FCM have three states you must design all of: the app in the foreground (you show an in-app alert by your decision), in the background (the notification reaches the system and opens the app on tap), and fully terminated (opened from the notification, and the initial message must be read). Above them sits explicit permission on Android 13+ and iOS, requested at a moment of understood value not on first open, a device token saved and refreshed on your server, and a data payload for deep navigation to the intended screen. A notification with no immediate value to the user teaches them to disable your notifications forever.",
+    ],
+    sections: [
+      {
+        title: {
+          ar: "صفحة القرار: Flutter أم أصلي أم React Native أم ويب",
+          en: "The decision page: Flutter, native, React Native, or web",
+        },
+        paragraphs: {
+          ar: [
+            "قرار المنصة يلزم الفريق سنوات؛ وثّقه بمعايير قبل النتيجة واعترف بكلفة الفائز، كما ستدافع عنه في مشروعك الختامي ومقابلات العمل.",
+          ],
+          en: [
+            "A platform decision binds the team for years; document it with criteria before the conclusion and admit the winner's cost, as you will defend it in your capstone and job interviews.",
+          ],
+        },
+        table: {
+          title: {
+            ar: "متى تختار ماذا لبناء تطبيق جوال",
+            en: "When to choose what for building a mobile app",
+          },
+          headers: {
+            ar: ["الخيار", "يُختار حين", "الثمن أو الحد"],
+            en: ["Option", "Choose it when", "The price or limit"],
+          },
+          rows: [
+            {
+              cellsAr: [
+                "Flutter",
+                "منتج لمنصتين بتصميم متسق وفريق واحد وسرعة تسليم",
+                "حجم تطبيق أكبر، ووصول لمزايا منصة جديدة عبر إضافات قد يتأخر",
+              ],
+              cellsEn: [
+                "Flutter",
+                "A two-platform product with consistent design, one team, fast delivery",
+                "Larger app size, and access to new platform features via plugins may lag",
+              ],
+            },
+            {
+              cellsAr: [
+                "أصلي Kotlin/Swift",
+                "أحدث واجهات نظام فورًا، أداء وحجم أقصيان، فريق أصلي قائم",
+                "شيفرتان وفريقان وصيانة مضاعفة",
+              ],
+              cellsEn: [
+                "Native Kotlin/Swift",
+                "Newest system APIs immediately, maximum performance and size, an existing native team",
+                "Two codebases, two teams, doubled maintenance",
+              ],
+            },
+            {
+              cellsAr: [
+                "React Native",
+                "خبرة React عميقة ومشاركة منطق مع ويب قائم",
+                "رسم عبر مكونات أصلية: اختلافات منصات وجسور تحتاج ضبطًا",
+              ],
+              cellsEn: [
+                "React Native",
+                "Deep React expertise and shared logic with an existing web app",
+                "Rendering through native components: platform differences and bridges needing care",
+              ],
+            },
+            {
+              cellsAr: [
+                "ويب متجاوب/PWA",
+                "محتوى وخدمات بلا مزايا جهاز عميقة ووصول بلا تثبيت",
+                "إشعارات وقدرات جهاز ومتاجر أضعف أو غائبة",
+              ],
+              cellsEn: [
+                "Responsive web/PWA",
+                "Content and services without deep device features, access without installation",
+                "Notifications, device capabilities, and store presence weaker or absent",
+              ],
+            },
+          ],
+        },
+      },
+      {
+        title: {
+          ar: "Impeller وconst: أداء رسم وإعادة بناء بأرخص الأدوات",
+          en: "Impeller and const: rendering and rebuild performance with the cheapest tools",
+        },
+        paragraphs: {
+          ar: [
+            "فعّل `const` حيثما ثبتت القيم، واترك `Impeller` يرسم؛ ثم قِس على جهاز متوسط حقيقي بـ`DevTools` (مخطط الإطارات وإعادة البناء) قبل أي تحسين آخر. التحسين بلا قياس تخمين متنكر.",
+          ],
+          en: [
+            "Enable const wherever values are fixed and let Impeller render; then measure on a real mid-range device with DevTools (frame chart and rebuilds) before any other optimization. Optimization without measurement is disguised guessing.",
+          ],
+        },
+        code: {
+          language: "dart",
+          snippet:
+            "class CourseCard extends StatelessWidget {\n  const CourseCard({super.key, required this.title});\n  final String title;\n\n  @override\n  Widget build(BuildContext context) {\n    return const Card(\n      child: Padding(\n        padding: EdgeInsets.all(16),\n        child: Row(children: [\n          Icon(Icons.school),\n          SizedBox(width: 12),\n          // عنوان متغير يأتي من البيانات لا من const\n        ]),\n      ),\n    );\n  }\n}",
+          explanation: {
+            ar: "منشئ const للودجت وبطاقة وحشوة وأيقونة ثابتة كلها const، فتتخطاها إعادة البناء. ما يتغير من البيانات يبقى خارج const بصدق؛ المحلّل بقاعدة prefer_const_constructors ينبّهك لكل فرصة فائتة.",
+            en: "A const widget constructor with card, padding, and icon all const, so rebuilds skip them. What changes from data honestly stays outside const; the analyzer's prefer_const_constructors rule flags every missed opportunity.",
+          },
+          expectedOutput: "إعادة بناء أقل عند تحديث الأب",
+        },
+      },
+      {
+        title: {
+          ar: "قنوات النشر: Play Console وTestFlight قبل الإطلاق العام",
+          en: "Release tracks: Play Console and TestFlight before public launch",
+        },
+        paragraphs: {
+          ar: [
+            "ابنِ حزمة موقعة (`AAB` لأندرويد و`IPA` لآيفون) من خط `CI` لا من جهازك، ومرّرها بقنوات: داخلي لفريقك، مغلق/خارجي لمختبرين حقيقيين، ثم إنتاج تدريجي بنسبة مئوية تراقب معها الأعطال (`Crashlytics`) قبل التعميم. جهّز مبكرًا ما تطلبه المراجعة: سياسة خصوصية منشورة، نموذج أمان بيانات صادق، لقطات بأحجام مطلوبة، وحساب تجريبي للمراجع إن تطلب التطبيق تسجيل دخول. رفض المراجعة حدث عادي يُدار بتصحيح وإعادة إرسال، لا كارثة إن خططت لزمنه.",
+          ],
+          en: [
+            "Build a signed bundle (AAB for Android, IPA for iPhone) from CI, not your machine, and pass it through tracks: internal for your team, closed/external for real testers, then staged production at a percentage while watching crashes (Crashlytics) before full rollout. Prepare early what review demands: a published privacy policy, an honest data-safety form, screenshots at required sizes, and a demo account for the reviewer if the app requires login. A review rejection is a normal event managed by fixing and resubmitting, not a disaster if you planned its time.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet:
+            "flutter build appbundle --release --flavor prod\nflutter build ipa --release --flavor prod\n# ارفع AAB إلى Play Console (قناة داخلية أولًا)\n# ارفع IPA إلى App Store Connect ثم TestFlight",
+          explanation: {
+            ar: "أمرا بناء الإصدار بنكهة الإنتاج؛ الرفع بعدهما إلى قنوات اختبار لا إلى الإنتاج مباشرة. التوقيع ومفاتيحه من درس النشر السابق، وهنا ترتيب القنوات والمراجعة.",
+            en: "The two release build commands with the production flavor; upload after them goes to testing tracks, not straight to production. Signing and keys come from the earlier release lesson; here the track and review order.",
+          },
+          expectedOutput: "حزمتان موقعتان جاهزتان لقنوات الاختبار",
+        },
+      },
+      {
+        title: {
+          ar: "إشعارات FCM: تصريح وحالات ثلاث وتنقل عميق",
+          en: "FCM notifications: permission, three states, and deep navigation",
+        },
+        paragraphs: {
+          ar: [
+            "اطلب التصريح بعد أن يفهم المستخدم قيمة الإشعار (بعد أول إنجاز مثلًا)، واحفظ رمز الجهاز على خادمك وحدّثه عند تغيّره، وصمّم الحالات الثلاث: مقدمة بتنبيه داخلي، وخلفية بفتح عند النقر، ومنتهية بقراءة الرسالة الابتدائية. أرفق بيانات تنقل (`route` ومعرّف) حتى يصل النقر إلى الشاشة المقصودة لا إلى الرئيسية دائمًا.",
+          ],
+          en: [
+            "Request permission after the user understands the notification's value (after a first achievement, for example), save the device token on your server and refresh it on change, and design the three states: foreground with an in-app alert, background opening on tap, and terminated by reading the initial message. Attach navigation data (route and id) so a tap lands on the intended screen, not always home.",
+          ],
+        },
+        code: {
+          language: "dart",
+          snippet:
+            "final messaging = FirebaseMessaging.instance;\n\nfinal settings = await messaging.requestPermission();\nif (settings.authorizationStatus == AuthorizationStatus.authorized) {\n  final token = await messaging.getToken();\n  // احفظ token على خادمك مرتبطًا بالمستخدم، وحدّثه عند onTokenRefresh\n}\n\nFirebaseMessaging.onMessage.listen((message) {\n  // مقدمة: اعرض تنبيهًا داخل التطبيق بقرارك\n});\nFirebaseMessaging.onMessageOpenedApp.listen((message) {\n  final route = message.data['route'];\n  // خلفية: تنقّل عميق إلى الشاشة المقصودة\n});\nfinal initial = await messaging.getInitialMessage();\n// منتهية: عالج الرسالة الابتدائية إن وجدت بعد بناء الواجهة",
+          explanation: {
+            ar: "تصريح صريح، رمز جهاز يُحفظ على الخادم، ومستمع لكل حالة من الحالات الثلاث مع بيانات تنقل. هذا هيكل المدخل الكامل؛ الإرسال نفسه من خادمك عبر FCM لا من التطبيق.",
+            en: "Explicit permission, a device token saved on the server, and a listener for each of the three states with navigation data. This is the complete entry skeleton; sending itself happens from your server via FCM, not from the app.",
+          },
+          expectedOutput: "تصريح ورمز وحالات ثلاث معالجة",
+        },
+        callout: {
+          kind: "warning",
+          title: {
+            ar: "إشعار بلا قيمة يغلق الباب",
+            en: "A valueless notification closes the door",
+          },
+          body: {
+            ar: "اطلب التصريح في لحظة قيمة، وأرسل ما يفيد المستخدم فورًا فقط. من يوقف إشعاراتك بعد إزعاج نادرًا ما يعيد تفعيلها.",
+            en: "Request permission at a moment of value, and send only what benefits the user immediately. Whoever disables your notifications after annoyance rarely re-enables them.",
+          },
+        },
+      },
+      {
+        title: {
+          ar: "أين يقف Dart من قرار Flutter؟",
+          en: "Where does Dart stand in the Flutter decision?",
+        },
+        paragraphs: {
+          ar: [
+            "`Dart` لغة `Flutter` وسبب كثير من قوته: سلامة `null` صوتية، وبناءات `const`، وتجميع مسبق (`AOT`) لأداء الإنتاج وتجميع فوري (`JIT`) لإعادة التحميل الساخنة أثناء التطوير. تعمّق اللغة — مستقبلات وتدفقات وأنواع عامة وحزم واختبار — مكانه كورس `Dart` المستقل حتى لا تتعلم إطارًا قبل لغته؛ هنا يكفي أن تعرف أن اختيار `Flutter` اختيار `Dart` معه، وأن مهارتها تنتقل أيضًا إلى خادم وأدوات سطر أوامر عند الحاجة.",
+          ],
+          en: [
+            "Dart is Flutter's language and the reason for much of its strength: sound null safety, const constructors, ahead-of-time (AOT) compilation for production performance and just-in-time (JIT) for hot reload during development. Language depth—futures, streams, generics, packages, testing—belongs to the standalone Dart course so you do not learn a framework before its language; here it suffices to know choosing Flutter chooses Dart with it, and its skill also transfers to servers and command-line tools when needed.",
+          ],
+        },
+      },
+    ],
+    pitfalls: [
+      {
+        kind: "warning",
+        title: {
+          ar: "إطلاق عام بلا قناة اختبار",
+          en: "Public launch with no testing track",
+        },
+        body: {
+          ar: "أول مستخدم حقيقي يجب أن يكون مختبرًا في قناة داخلية أو TestFlight، لا عميلًا في الإنتاج يكتشف عطل جهاز لم تملكه.",
+          en: "The first real user should be a tester on an internal track or TestFlight, not a production customer discovering a device bug you never owned.",
+        },
+      },
+      {
+        kind: "note",
+        title: {
+          ar: "لوم المحرك قبل القياس",
+          en: "Blaming the engine before measuring",
+        },
+        body: {
+          ar: "أغلب التقطيع إعادة بناء واسعة أو صور ضخمة أو عمل متزامن على خيط الواجهة. قِس بـDevTools على جهاز متوسط قبل أي استنتاج عن Impeller.",
+          en: "Most jank is wide rebuilds, huge images, or synchronous work on the UI thread. Measure with DevTools on a mid-range device before any conclusion about Impeller.",
+        },
+      },
+      {
+        kind: "security",
+        title: {
+          ar: "مفاتيح توقيع في المستودع",
+          en: "Signing keys in the repository",
+        },
+        body: {
+          ar: "مفتاح توقيع أندرويد وشهادات آيفون أسرار نشر؛ احفظها في خزنة CI لا في Git، وفقدان مفتاح الرفع قد يمنع تحديث تطبيقك المنشور.",
+          en: "The Android signing key and iPhone certificates are release secrets; keep them in CI vaults, not Git, and losing the upload key can block updating your published app.",
+        },
+      },
+    ],
+    exercises: [
+      {
+        title: {
+          ar: "وثيقة قرار منصة",
+          en: "A platform decision document",
+        },
+        prompt: {
+          ar: "اختر منتج جوال واقعيًا واكتب وثيقة قرار من صفحة: Flutter والأصلي وReact Native والويب، المعايير، الحكم، وكلفة الفائز وخطة خروج.",
+          en: "Pick a realistic mobile product and write a one-page decision document: Flutter, native, React Native, and web, the criteria, the verdict, the winner's cost, and an exit plan.",
+        },
+        requirements: {
+          ar: [
+            "معايير معلنة قبل النتيجة",
+            "حدّ واحد على الأقل للخيار الفائز",
+            "أثر فريقك الحالي وخبرته في الحكم",
+          ],
+          en: [
+            "Criteria stated before the conclusion",
+            "At least one limit of the winning option",
+            "The effect of your current team and its expertise on the verdict",
+          ],
+        },
+      },
+      {
+        title: {
+          ar: "قناة اختبار وإشعار كامل الحالات",
+          en: "A testing track and a full-state notification",
+        },
+        prompt: {
+          ar: "ارفع بناء إصدار إلى قناة اختبار داخلية أو TestFlight، وأضف إشعار FCM يعالج الحالات الثلاث بتنقل عميق، ووثّق بدليل تشغيل أو لقطات.",
+          en: "Upload a release build to an internal testing track or TestFlight, and add an FCM notification handling all three states with deep navigation, documented with run evidence or screenshots.",
+        },
+        requirements: {
+          ar: [
+            "بناء موقّع من CI أو موثق الخطوات",
+            "تصريح يُطلب في لحظة قيمة",
+            "حالات مقدمة وخلفية ومنتهية مختبرة",
+          ],
+          en: [
+            "A signed build from CI or documented steps",
+            "Permission requested at a moment of value",
+            "Foreground, background, and terminated states tested",
+          ],
+        },
+        hint: {
+          ar: "ابدأ بقناة داخلية لمختبر واحد؛ الهدف إثبات المسار كاملًا لا عدد المختبرين.",
+          en: "Start with an internal track for one tester; the goal is proving the full path, not tester count.",
+        },
+      },
+    ],
+    takeawaysAr: [
+      "Flutter لمنصتين بتصميم متسق وفريق واحد؛ الأصلي لأحدث واجهات النظام، وReact Native لخبرة React ومشاركة ويب، والويب للمحتوى الخفيف.",
+      "Impeller يجمع التظليل مسبقًا فيقلل تقطيع أول رسم؛ قِس بـDevTools قبل لوم المحرك.",
+      "const أرخص أداء: كل ثابت const، والمفاتيح لحفظ الحالة عند إعادة الترتيب.",
+      "النشر قنوات اختبار قبل إنتاج تدريجي، بسياسة خصوصية وأمان بيانات وحساب مراجعة جاهزة مبكرًا.",
+      "إشعارات FCM تصريح في لحظة قيمة وحالات ثلاث وتنقل عميق، أو إيقاف نهائي من المستخدم.",
+      "اختيار Flutter اختيار Dart معه؛ تعمّق اللغة في كورسها المستقل.",
+    ],
+    takeawaysEn: [
+      "Flutter for two platforms with consistent design and one team; native for the newest system APIs, React Native for React expertise and web sharing, web for light content.",
+      "Impeller pre-compiles shaders, reducing first-render jank; measure with DevTools before blaming the engine.",
+      "Const is the cheapest performance: everything fixed is const, and keys preserve state on reorder.",
+      "Release is testing tracks before staged production, with privacy policy, data safety, and a review account ready early.",
+      "FCM notifications are permission at a moment of value, three states, and deep navigation—or permanent disable by the user.",
+      "Choosing Flutter chooses Dart with it; deepen the language in its standalone course.",
+    ],
+    glossary: [
+      {
+        term: "Impeller",
+        definition: {
+          ar: "محرك رسم Flutter الحديث الذي يجمع التظليل مسبقًا فيقلل تقطيع أول رسم.",
+          en: "Flutter's modern rendering engine that pre-compiles shaders, reducing first-render jank.",
+        },
+      },
+      {
+        term: "TestFlight",
+        definition: {
+          ar: "قناة اختبار آيفون في App Store Connect لمختبرين داخليين وخارجيين قبل الإطلاق.",
+          en: "The iPhone testing channel in App Store Connect for internal and external testers before launch.",
+        },
+      },
+      {
+        term: "FCM",
+        definition: {
+          ar: "Firebase Cloud Messaging: خدمة إشعارات دفع ترسل من خادمك إلى أجهزة المستخدمين.",
+          en: "Firebase Cloud Messaging: a push-notification service sending from your server to user devices.",
+        },
+      },
+      {
+        term: "AAB",
+        definition: {
+          ar: "Android App Bundle: حزمة نشر أندرويد يولّد منها المتجر نسخًا مهيأة لكل جهاز.",
+          en: "Android App Bundle: the Android publishing bundle from which the store generates per-device optimized versions.",
+        },
+      },
+    ],
+    playgroundMode: "readonly",
+    code: "// أكاديمية سند — قرار Flutter قبل المشروع الختامي.\nconst decision = <String, String>{\n  'two platforms, one team': 'Flutter',\n  'newest system APIs day one': 'native Kotlin/Swift',\n  'deep React team, shared web logic': 'React Native',\n  'light content, no install': 'responsive web/PWA',\n  'release path': 'testing tracks, then staged production',\n};\n\ndecision.forEach((context, verdict) => print('$context: $verdict'));",
+    quiz: [
+      {
+        questionAr:
+          "منتج لمنصتين بتصميم متسق وفريق صغير وموعد قريب بلا اعتماد على مزايا منصة جديدة. القرار الأقرب؟",
+        questionEn:
+          "A two-platform product with consistent design, a small team, and a near deadline, with no dependence on new platform features. The closest decision?",
+        optionsAr: [
+          "أصلي بشيفرتين وفريقين",
+          "Flutter: شيفرة واحدة ورسم متسق وسرعة تسليم",
+          "ويب فقط مهما احتاج الجهاز",
+          "تأجيل القرار حتى يكبر الفريق",
+        ],
+        optionsEn: [
+          "Native with two codebases and two teams",
+          "Flutter: one codebase, consistent rendering, fast delivery",
+          "Web only whatever the device needs",
+          "Postpone the decision until the team grows",
+        ],
+        answer: 1,
+        explanationAr:
+          "اتساق المنصتين ووحدة الفريق والموعد هي أرض Flutter الطبيعية.",
+        explanationEn:
+          "Two-platform consistency, one team, and a deadline are Flutter's natural land.",
+      },
+      {
+        questionAr: "ماذا يغيّر Impeller مقارنة بمحرك الرسم السابق؟",
+        questionEn:
+          "What does Impeller change compared with the previous rendering engine?",
+        optionsAr: [
+          "يجمع التظليل مسبقًا وقت البناء فيقلل تقطيع أول رسم",
+          "يلغي الحاجة إلى Dart",
+          "يرسم عبر واجهات أصلية لكل منصة",
+          "يضاعف حجم التطبيق دائمًا",
+        ],
+        optionsEn: [
+          "It pre-compiles shaders at build time, reducing first-render jank",
+          "It removes the need for Dart",
+          "It renders through native views per platform",
+          "It always doubles app size",
+        ],
+        answer: 0,
+        explanationAr:
+          "توليد التظليل وقت التشغيل كان مصدر تقطيع أول ظهور؛ التجميع المسبق يزيله.",
+        explanationEn:
+          "Runtime shader generation was the first-appearance jank source; ahead-of-time compilation removes it.",
+      },
+      {
+        questionAr:
+          "بناء إصدار جاهز وموعد إطلاق غدًا بلا أي قناة اختبار. الحكم المهني؟",
+        questionEn:
+          "A release build is ready and launch is tomorrow with no testing track at all. The professional verdict?",
+        optionsAr: [
+          "أطلق إنتاجًا كاملًا فورًا",
+          "أرسل APK بالبريد للمستخدمين",
+          "قناة داخلية/TestFlight أولًا ثم إنتاج تدريجي مراقب بالأعطال",
+          "احذف سياسة الخصوصية لتسريع المراجعة",
+        ],
+        optionsEn: [
+          "Launch full production immediately",
+          "Email the APK to users",
+          "Internal track/TestFlight first, then staged production watched by crash reporting",
+          "Delete the privacy policy to speed review",
+        ],
+        answer: 2,
+        explanationAr:
+          "أول مستخدم حقيقي مختبر في قناة، والإنتاج تدريجي لا قفزة عمياء.",
+        explanationEn:
+          "The first real user is a tester on a track, and production is staged, not a blind jump.",
+      },
+      {
+        questionAr:
+          "إشعار FCM يصل والتطبيق منتهٍ تمامًا، ونقر المستخدم. ما يجب أن يحدث؟",
+        questionEn:
+          "An FCM notification arrives while the app is fully terminated, and the user taps. What must happen?",
+        optionsAr: [
+          "لا شيء؛ الحالة المنتهية لا تُعالج",
+          "تُحذف الرسالة تلقائيًا",
+          "يُعاد طلب التصريح فقط",
+          "يُفتح التطبيق ويقرأ الرسالة الابتدائية ويتنقل عميقًا للشاشة المقصودة",
+        ],
+        optionsEn: [
+          "Nothing; the terminated state is not handled",
+          "The message is deleted automatically",
+          "Permission is only re-requested",
+          "The app opens, reads the initial message, and deep-navigates to the intended screen",
+        ],
+        answer: 3,
+        explanationAr:
+          "الحالة المنتهية ثالث الحالات الواجب تصميمها: رسالة ابتدائية وتنقل عميق ببياناتها.",
+        explanationEn:
+          "The terminated state is the third state that must be designed: initial message and deep navigation from its data.",
+      },
+    ],
+  },
+  {
     slug: "flutter-capstone-production-app",
     titleAr:
       "المشروع الختامي: تطبيق `Flutter` إنتاجي من الطرف إلى الطرف بمعايير قبول وسلّم تقييم موزون",
