@@ -67,11 +67,11 @@ export async function Footer() {
           <p className="text-center text-xs font-semibold text-muted">
             {t("rights")}
           </p>
-          {process.env.NEXT_PUBLIC_GOATCOUNTER_CODE ? (
-            <p className="mt-2 text-center text-xs text-muted">
-              {t("privacyNote")}
-            </p>
-          ) : null}
+          {/* Analytics is active (public GoatCounter site code in
+              goatcounter-analytics.tsx), so always show the note. */}
+          <p className="mt-2 text-center text-xs text-muted">
+            {t("privacyNote")}
+          </p>
         </Container>
       </div>
     </footer>
