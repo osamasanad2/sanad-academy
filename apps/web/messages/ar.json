@@ -73,6 +73,7 @@
     "cryptographyCourseDescription": "مبادئ التشفير (Cryptography Fundamentals): بصمات وHMAC وAES-GCM واشتقاق مفاتيح وRSA وX25519 وتوقيعات وTLS وSignal وKMS وما بعد الكم وخزنة أسرار.",
     "mongodbCourseDescription": "MongoDB وقواعد NoSQL: من أول مستند وCRUD ونمذجة وفهارس وتجميع ومعاملات إلى نسخ وتجزئة وأمن وAtlas ومتجر إنتاجي.",
     "dataVisualizationCourseDescription": "تصور البيانات (Data Visualization): من أول رسم بـMatplotlib وPandas إلى أنواع رسوم مرتبة وقصة بيانات ولوحات Plotly وStreamlit وأخلاقيات ومشروع ختامي.",
+    "tableauCourseDescription": "تصور البيانات ولوحات المؤشرات بـTableau (Tableau for Data Visualization and Dashboards): اتصال وحسابات وLOD ومعاملات ولوحات تفاعلية ونشر آمن ومقارنة Power BI ومشروع ختامي.",
     "nlpCourseDescription": "معالجة اللغة الطبيعية (NLP) من الصفر: تنظيف وتقطيع وعدّ وTF-IDF وتصنيف وتضمينات وانتباه ومحولات وتقييم وأخلاقيات ومشروع فرز رسائل.",
     "dockerCourseDescription": "الحاويات وDocker (Containers and Docker): من الصفر إلى Dockerfile وCompose وأمن ومستودع وCI ومشروع متجر إنتاجي.",
     "dataEngineeringCourseDescription": "هندسة البيانات (Data Engineering): خطوط ETL وELT وdbt وSpark وKafka وبحيرة وجودة وتنسيق ومراقبة وأمن وكلفة.",

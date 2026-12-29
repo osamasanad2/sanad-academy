@@ -150,6 +150,9 @@ import { dataAnalysisUnit3Lessons } from "@/data/courses/data-analysis/unit-3-ad
 import { dataVisualizationUnit1Lessons } from "@/data/courses/data-visualization/unit-1-foundations-first-chart";
 import { dataVisualizationUnit2Lessons } from "@/data/courses/data-visualization/unit-2-chart-types";
 import { dataVisualizationUnit3Lessons } from "@/data/courses/data-visualization/unit-3-storytelling-dashboards-capstone";
+import { tableauUnit1Lessons } from "@/data/courses/tableau/unit-1-foundations-first-charts";
+import { tableauUnit2Lessons } from "@/data/courses/tableau/unit-2-calculations-advanced-viz";
+import { tableauUnit3Lessons } from "@/data/courses/tableau/unit-3-dashboards-publishing-capstone";
 import { mlUnit1Lessons } from "@/data/courses/machine-learning/unit-1-foundations-supervised";
 import { mlUnit2Lessons } from "@/data/courses/machine-learning/unit-2-evaluation-unsupervised";
 import { mlUnit3Lessons } from "@/data/courses/machine-learning/unit-3-production-capstone";
@@ -2113,6 +2116,47 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Storytelling with one message, result titles, highlighting, decluttering, and context-tension-decision structure; interactive Plotly charts with hover, filtering, zoom, and HTML saving; Streamlit dashboards with KPIs, sidebar filters, and reading layout; design, performance, caching, Arabic RTL, accessibility, and safe publishing without secrets; ethics of truncated axes, cherry-picking, dual axes, privacy, and aggregation; reproducible professional workflow with data dictionary, quality checks, code vs BI, and portfolio; and a capstone data story and decision dashboard with a 100-point rubric and certificate.",
       lessonSlugs: dataVisualizationUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  tableau: [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "الأساسيات وأول رسم (Foundations & First Chart): إصدارات واتصال وعلاقات ومستخلصات وأبعاد ورسوم وفلاتر",
+      titleEn:
+        "Foundations & First Chart: Editions, Connection, Relationships, Extracts, Dimensions, Charts & Filters",
+      descriptionAr:
+        "ما Tableau وإصداراته بصدق كلفة وخصوصية وأول رسم أعمدة، اتصال ملفات وقواعد وتنظيف Data Interpreter وPivot، علاقات وJoins وBlends وUnions بلا تضخيم، مستخلصات Hyper مقابل حي وتحديث، أبعاد ومقاييس ومنفصل ومتصل، رسوم أساسية واختيارها بسؤال عمل، وفلاتر وترتيب تنفيذها وسياق Top N وفرز وتجميع، ببوابة وحدة 60%.",
+      descriptionEn:
+        "What Tableau and its editions are with honest cost and privacy, first bar chart; connecting files and databases with Data Interpreter and pivot cleanup; relationships, joins, blends, and unions without inflation; Hyper extracts vs live and refresh; dimensions, measures, discrete and continuous; basic charts chosen by business question; and filters in execution order with Top N context, sorting, and grouping, with a 60% unit gate.",
+      lessonSlugs: tableauUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "الحسابات والتصور المتقدم (Calculations & Advanced Viz): منطق ونص وتاريخ وجدولي وLOD ومعاملات ومجموعات وخرائط",
+      titleEn:
+        "Calculations & Advanced Viz: Logic, String, Date, Table Calculations, LOD, Parameters, Sets & Maps",
+      descriptionAr:
+        "حقول محسوبة ومنطق IF وCASE وربح وهامش محمي، دوال نص وتاريخ وتجميع صفي مقابل تجميعي، حسابات جدولية تراكمية وترتيب ونسبة بعنوانة وتقسيم، تعبيرات LOD بـFIXED وINCLUDE وEXCLUDE وتفاعل فلاتر وسياق، معاملات ماذا لو وعتبات ديناميكية، مجموعات Top N وشرائح مركبة، وخرائط بمعدلات عادلة ورسوم حرارية ورصاصة وصندوق ومحور مزدوج بحذر، ببوابة وحدة 60%.",
+      descriptionEn:
+        "Calculated fields with IF and CASE logic and guarded profit/margin; string, date, and row-vs-aggregate functions; table calculations for running total, rank, and share with addressing and partitioning; LOD expressions with FIXED, INCLUDE, EXCLUDE and filter/context interaction; what-if parameters and dynamic thresholds; Top N sets and compound segments; and fair-rate maps with heatmap, bullet, box, and careful dual-axis charts, with a 60% unit gate.",
+      lessonSlugs: tableauUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "لوحات ونشر وختامي (Dashboards, Publishing & Capstone): تصميم وتفاعل وقصص وصلاحيات وأداء ومقارنة Power BI",
+      titleEn:
+        "Dashboards, Publishing & Capstone: Design, Actions, Stories, Permissions, Performance & Power BI Comparison",
+      descriptionAr:
+        "تصميم لوحات مؤشرات بتسلسل بصري وحاويات وتخطيطات أجهزة، تفاعلات فلتر وتمييز وروابط ومعاملات ومجموعات بالنقر، قصص سردية بنقاط وتعليقات وعناوين نتائج، نشر Public وCloud وServer بصلاحيات وأمن صفوف واشتراكات وتنبيهات، تحسين أداء بقياس مسجل، مقارنة Power BI وTableau واختيار أداة بمعايير موزونة وتجربة إثبات وبدائل مجانية، ومشروع ختامي لوحة تفاعلية كاملة بسلم تقييم 100 نقطة ومعرض أعمال وشهادة، ببوابة وحدة 60%.",
+      descriptionEn:
+        "Dashboard design with visual hierarchy, containers, and device layouts; filter, highlight, URL, parameter, and set click actions; narrative stories with points, annotations, and result titles; Public, Cloud, and Server publishing with permissions, row security, subscriptions, and alerts; measured performance optimization; Power BI vs Tableau comparison and weighted tool choice with proof trial and free alternatives; and a complete interactive dashboard capstone with a 100-point rubric, portfolio, and certificate, with a 60% unit gate.",
+      lessonSlugs: tableauUnit3Lessons.map((l) => l.slug),
     },
   ],
   "machine-learning": [
