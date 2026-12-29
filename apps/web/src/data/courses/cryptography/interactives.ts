@@ -1,8 +1,8 @@
 import type { LessonInteractive } from "@/data/lesson-interactives";
 
-/** Interactive simulations for every Cryptography lesson, keyed by lesson slug. */
+/** Interactive simulations for every Cryptography lesson, keyed by `cryptography/<lesson-slug>` as `getLessonInteractive` expects. */
 export const cryptographyLessonInteractives: Record<string, LessonInteractive> = {
-  "crypto-what-why-first-hash": {
+  "cryptography/crypto-what-why-first-hash": {
     title: {
       ar: "محاكاة: رحلة رسالة محمية (Protected Message Journey)",
       en: "Simulation: a protected message journey",
@@ -141,7 +141,7 @@ export const cryptographyLessonInteractives: Record<string, LessonInteractive> =
       },
     ],
   },
-  "bytes-encoding-hex-base64": {
+  "cryptography/bytes-encoding-hex-base64": {
     title: {
       ar: "محاكاة: من حرف إلى بايت إلى شكل (Letter to Byte to Form)",
       en: "Simulation: letter to byte to form",
@@ -280,7 +280,7 @@ export const cryptographyLessonInteractives: Record<string, LessonInteractive> =
       },
     ],
   },
-  "classical-ciphers-kerckhoffs": {
+  "cryptography/classical-ciphers-kerckhoffs": {
     title: {
       ar: "محاكاة: كسر شيفرة قيصر (Breaking Caesar)",
       en: "Simulation: breaking Caesar",
@@ -419,7 +419,7 @@ export const cryptographyLessonInteractives: Record<string, LessonInteractive> =
       },
     ],
   },
-  "randomness-entropy-secrets": {
+  "cryptography/randomness-entropy-secrets": {
     title: {
       ar: "محاكاة: ولادة مفتاح (Birth of a Key)",
       en: "Simulation: birth of a key",
@@ -559,7 +559,7 @@ export const cryptographyLessonInteractives: Record<string, LessonInteractive> =
       },
     ],
   },
-  "hash-functions-sha256": {
+  "cryptography/hash-functions-sha256": {
     title: {
       ar: "محاكاة: بصمة تكشف التعديل (Hash Catches Tampering)",
       en: "Simulation: a hash catches tampering",
@@ -698,7 +698,7 @@ export const cryptographyLessonInteractives: Record<string, LessonInteractive> =
       },
     ],
   },
-  "hmac-mac-integrity-auth": {
+  "cryptography/hmac-mac-integrity-auth": {
     title: {
       ar: "محاكاة: رسالة موقعة بـHMAC (HMAC-Signed Message)",
       en: "Simulation: an HMAC-signed message",
@@ -837,7 +837,7 @@ export const cryptographyLessonInteractives: Record<string, LessonInteractive> =
       },
     ],
   },
-  "symmetric-aes-modes": {
+  "cryptography/symmetric-aes-modes": {
     title: {
       ar: "محاكاة: كتل AES في CBC (AES Blocks in CBC)",
       en: "Simulation: AES blocks in CBC",
@@ -977,7 +977,7 @@ export const cryptographyLessonInteractives: Record<string, LessonInteractive> =
       },
     ],
   },
-  "aead-aes-gcm-chacha20": {
+  "cryptography/aead-aes-gcm-chacha20": {
     title: {
       ar: "محاكاة: حزمة AEAD (AEAD Package)",
       en: "Simulation: an AEAD package",
@@ -1116,7 +1116,7 @@ export const cryptographyLessonInteractives: Record<string, LessonInteractive> =
       },
     ],
   },
-  "key-derivation-hkdf-pbkdf2": {
+  "cryptography/key-derivation-hkdf-pbkdf2": {
     title: {
       ar: "محاكاة: من سر إلى مفاتيح (Secret to Keys)",
       en: "Simulation: secret to keys",
@@ -1255,7 +1255,7 @@ export const cryptographyLessonInteractives: Record<string, LessonInteractive> =
       },
     ],
   },
-  "rsa-public-key-encryption": {
+  "cryptography/rsa-public-key-encryption": {
     title: {
       ar: "محاكاة: رسالة بمفتاح عام (Public-Key Message)",
       en: "Simulation: a public-key message",
@@ -1394,7 +1394,7 @@ export const cryptographyLessonInteractives: Record<string, LessonInteractive> =
       },
     ],
   },
-  "diffie-hellman-ecdh-x25519": {
+  "cryptography/diffie-hellman-ecdh-x25519": {
     title: {
       ar: "محاكاة: اتفاق على سر علنًا (Agreeing a Secret in Public)",
       en: "Simulation: agreeing a secret in public",
@@ -1533,7 +1533,7 @@ export const cryptographyLessonInteractives: Record<string, LessonInteractive> =
       },
     ],
   },
-  "digital-signatures-ed25519": {
+  "cryptography/digital-signatures-ed25519": {
     title: {
       ar: "محاكاة: توقيع وتحقق علني (Sign and Publicly Verify)",
       en: "Simulation: sign and publicly verify",
@@ -1672,7 +1672,7 @@ export const cryptographyLessonInteractives: Record<string, LessonInteractive> =
       },
     ],
   },
-  "pki-certificates-tls": {
+  "cryptography/pki-certificates-tls": {
     title: {
       ar: "محاكاة: مصافحة TLS 1.3 (TLS 1.3 Handshake)",
       en: "Simulation: the TLS 1.3 handshake",
@@ -1811,7 +1811,7 @@ export const cryptographyLessonInteractives: Record<string, LessonInteractive> =
       },
     ],
   },
-  "password-storage-jwt-tokens": {
+  "cryptography/password-storage-jwt-tokens": {
     title: {
       ar: "محاكاة: دخول آمن ورمز (Secure Login and Token)",
       en: "Simulation: secure login and token",
@@ -1950,7 +1950,7 @@ export const cryptographyLessonInteractives: Record<string, LessonInteractive> =
       },
     ],
   },
-  "e2e-messaging-signal-double-ratchet": {
+  "cryptography/e2e-messaging-signal-double-ratchet": {
     title: {
       ar: "محاكاة: رسالة Signal (Signal Message)",
       en: "Simulation: a Signal message",
@@ -2089,7 +2089,7 @@ export const cryptographyLessonInteractives: Record<string, LessonInteractive> =
       },
     ],
   },
-  "storage-encryption-key-management": {
+  "cryptography/storage-encryption-key-management": {
     title: {
       ar: "محاكاة: مغلف مفاتيح (Key Envelope)",
       en: "Simulation: a key envelope",
@@ -2228,7 +2228,7 @@ export const cryptographyLessonInteractives: Record<string, LessonInteractive> =
       },
     ],
   },
-  "crypto-attacks-quantum-pqc": {
+  "cryptography/crypto-attacks-quantum-pqc": {
     title: {
       ar: "محاكاة: هجرة ما بعد الكم (Post-Quantum Migration)",
       en: "Simulation: post-quantum migration",
@@ -2367,7 +2367,7 @@ export const cryptographyLessonInteractives: Record<string, LessonInteractive> =
       },
     ],
   },
-  "capstone-secure-vault-design": {
+  "cryptography/capstone-secure-vault-design": {
     title: {
       ar: "محاكاة: خزنة أسرار كاملة (Complete Secrets Vault)",
       en: "Simulation: a complete secrets vault",
