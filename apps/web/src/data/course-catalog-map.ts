@@ -223,6 +223,14 @@ export const courseCatalogMap: CourseDomain[] = [
         href: "/courses/java",
       },
       {
+        slug: "c-programming",
+        code: "C",
+        titleAr: "لغة C بعمق (C in Depth)",
+        titleEn: "C in depth",
+        status: "available",
+        href: "/courses/c-programming",
+      },
+      {
         slug: "cpp",
         code: "C++",
         titleAr: "C++",

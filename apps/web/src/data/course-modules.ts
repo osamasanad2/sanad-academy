@@ -52,6 +52,10 @@ import { reactNativeUnit3Lessons } from "@/data/courses/react-native/unit-3-prod
 import { gitGithubUnit1Lessons } from "@/data/courses/git-github/unit-1-foundations";
 import { gitGithubUnit2Lessons } from "@/data/courses/git-github/unit-2-collaboration";
 import { gitGithubUnit3Lessons } from "@/data/courses/git-github/unit-3-professional";
+import { cUnit1Lessons } from "@/data/courses/c-programming/unit-1-foundations";
+import { cUnit2Lessons } from "@/data/courses/c-programming/unit-2-pointers-memory";
+import { cUnit3Lessons } from "@/data/courses/c-programming/unit-3-safety-tools";
+import { cUnit4Lessons } from "@/data/courses/c-programming/unit-4-systems-capstone";
 import { cppUnit1Lessons } from "@/data/courses/cpp/unit-1-foundations";
 import { cppUnit2Lessons } from "@/data/courses/cpp/unit-2-ownership-stl";
 import { cppUnit3Lessons } from "@/data/courses/cpp/unit-3-production-capstone";
@@ -862,6 +866,52 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Reflog recovery, large repositories, security, secrets and signing, workflows, open-source contribution, automation and hooks, and the capstone.",
       lessonSlugs: gitGithubUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  "c-programming": [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr: "الأساسيات من الصفر: أدوات وأنواع وتحكم ودوال",
+      titleEn: "Foundations from Zero: Tools, Types, Control & Functions",
+      descriptionAr:
+        "ما البرمجة وما C، تثبيت gcc والمحرر، Hello World وخط التجميع، متغيرات وأنواع وعوامل وتحويلات، إدخال وإخراج آمن، شروط وحلقات ودوال، ومشروع آلة حاسبة. بوابة وحدة 60%.",
+      descriptionEn:
+        "What programming and C are, installing gcc and an editor, Hello World and the compilation pipeline, variables, types, operators and conversions, safe I/O, conditions, loops, functions, and a calculator project. 60% unit gate.",
+      lessonSlugs: cUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr: "المؤشرات والذاكرة: مصفوفات وسلاسل وهياكل وملفات",
+      titleEn: "Pointers & Memory: Arrays, Strings, Structs & Files",
+      descriptionAr:
+        "مصفوفات وسلاسل بخاتمة صفرية، مؤشرات وحسابها ومؤشرات لمؤشرات ودوال مؤشرية وqsort، ذاكرة ديناميكية مكدّس وكومة، هياكل واتحادات وتعدادات، ملفات، ومعالج قبلي وماكرو وعمليات بتية. بوابة وحدة 60%.",
+      descriptionEn:
+        "Arrays and null-terminated strings, pointers and pointer arithmetic, pointers to pointers, function pointers and qsort, dynamic memory across stack and heap, structs, unions and enums, files, and the preprocessor, macros, and bitwise operations. 60% unit gate.",
+      lessonSlugs: cUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr: "الأمان والأدوات وهياكل البيانات",
+      titleEn: "Safety, Tools & Data Structures",
+      descriptionAr:
+        "سلوك غير معرّف وأمان ذاكرة، محاذاة وتمثيل وترتيب بايتات، GDB ومعقّمات وValgrind، Makefiles وربط ومكتبات، مكتبة قياسية بعمق، قائمة مترابطة ومكدّس وطابور وجدول تجزئة، استدعاء ذاتي وفرز وبحث، ومعالجة أخطاء وerrno وC آمنة. بوابة وحدة 60%.",
+      descriptionEn:
+        "Undefined behavior and memory safety, alignment, representation and byte order, GDB, sanitizers and Valgrind, Makefiles, linking and libraries, the standard library in depth, linked lists, stacks, queues and hash tables, recursion, sorting and searching, and error handling with errno and secure C. 60% unit gate.",
+      lessonSlugs: cUnit3Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-4",
+      order: 4,
+      titleAr: "برمجة الأنظمة والمشاريع: POSIX وخيوط ومقابس",
+      titleEn: "Systems Programming & Projects: POSIX, Threads & Sockets",
+      descriptionAr:
+        "نداءات نظام وواصفات ملفات، عمليات fork وexec وwait، إشارات وأنابيب IPC، خيوط pthreads ومزامنة بقفل ومتغير شرط وذريات، مقابس TCP عميل وخادم، أداء وذاكرة مؤقتة وتنميط، ومشاريع صدفة ومخصّص ذاكرة وخادم TCP ختامي بسلّم 100 نقطة. بوابة وحدة 60%.",
+      descriptionEn:
+        "System calls and file descriptors, processes with fork, exec and wait, signals and pipe IPC, pthreads and synchronization with mutexes, condition variables and atomics, TCP client/server sockets, performance, cache and profiling, and shell, allocator, and capstone TCP server projects with a 100-point rubric. 60% unit gate.",
+      lessonSlugs: cUnit4Lessons.map((l) => l.slug),
     },
   ],
   cpp: [
@@ -2892,7 +2942,7 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       lessonSlugs: iosUnit3Lessons.map((l) => l.slug),
     },
   ],
-  "compilers": [
+  compilers: [
     {
       id: "module-1",
       order: 1,
