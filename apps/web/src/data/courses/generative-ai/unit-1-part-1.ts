@@ -73,7 +73,7 @@ export const generativeAiUnit1Part1Lessons: CourseLesson[] = [
             ar: "محاكاة مبسطة: التوليد سحب متكرر من توزيع احتمالات.",
             en: "A miniature simulation: generation is repeated sampling from a distribution.",
           },
-          expectedOutput: "The capital of Japan is Tokyo",
+          expectedOutput: "The capital of Japan is Tokyo\nThe capital of Japan is Tokyo\nThe capital of Japan is Tokyo\nThe capital of Japan is Tokyo\nThe capital of Japan is Tokyo",
         },
         callout: {
           kind: "note",
@@ -105,12 +105,12 @@ export const generativeAiUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Route by task type: model proposes, deterministic code decides\ndef handle(task, payload):\n    if task == "arithmetic":\n        return eval(payload, {"__builtins__": {}}, {})  # calculator, not LLM\n    if task == "fact_lookup":\n        return DB[payload]          # database, not memory of weights\n    return llm_generate(payload)    # drafting, summarizing, classifying',
+            "# Toy stand-ins below so this sketch runs on its own; production swaps in the real service.\nDB = {\"capital of Egypt\": \"Cairo\"}\ndef llm_generate(payload):\n    return \"model draft\"\n# Route by task type: model proposes, deterministic code decides\ndef handle(task, payload):\n    if task == \"arithmetic\":\n        return eval(payload, {\"__builtins__\": {}}, {})  # calculator, not LLM\n    if task == \"fact_lookup\":\n        return DB[payload]          # database, not memory of weights\n    return llm_generate(payload)    # drafting, summarizing, classifying\nprint(handle(\"arithmetic\", \"2 + 3\"))\nprint(handle(\"drafting\", \"write a welcome note\"))",
           explanation: {
             ar: "التوجيه بحسب نوع المهمة قلب التصميم الموثوق.",
             en: "Routing by task type is the heart of trustworthy design.",
           },
-          expectedOutput: "arithmetic -> deterministic, drafting -> model",
+          expectedOutput: "5\nmodel draft",
         },
         table: {
           title: {
@@ -190,12 +190,12 @@ export const generativeAiUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "# The product loop around any model call\ndef answer(user_input):\n    log_request(user_input)\n    draft = llm_generate(build_prompt(user_input))\n    checked = verify(draft)          # schema, facts, policy\n    return checked if checked.ok else fallback(user_input)",
+            "# Toy stand-ins below so this sketch runs on its own; production swaps in the real service.\nfrom types import SimpleNamespace\ndef log_request(user_input): pass\ndef build_prompt(user_input): return user_input\ndef llm_generate(prompt): return \"draft answer\"\ndef verify(draft): return SimpleNamespace(ok=True, text=draft)\ndef fallback(user_input): return \"safe fallback\"\n# The product loop around any model call\ndef answer(user_input):\n    log_request(user_input)\n    draft = llm_generate(build_prompt(user_input))\n    checked = verify(draft)          # schema, facts, policy\n    return checked.text if checked.ok else fallback(user_input)\nprint(answer(\"hello\"))",
           explanation: {
             ar: "حلقة المنتج: تسجيل وتوليد وتحقق وبديل آمن.",
             en: "The product loop: log, generate, verify, safe fallback.",
           },
-          expectedOutput: "draft -> verified or fallback",
+          expectedOutput: "draft answer",
         },
         callout: {
           kind: "warning",
@@ -519,7 +519,7 @@ export const generativeAiUnit1Part1Lessons: CourseLesson[] = [
             ar: "تقدير أولي يوضح فرق العربية؛ الإنتاج يستخدم مُرمّز المزود نفسه.",
             en: "A first estimate showing the Arabic gap; production uses the provider tokenizer itself.",
           },
-          expectedOutput: "9 Hello, how can I help you today?",
+          expectedOutput: "8 Hello, how can I help you today?\n17 مرحبًا، كيف يمكنني مساعدتك اليوم؟",
         },
         callout: {
           kind: "note",
@@ -644,12 +644,12 @@ export const generativeAiUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Rolling summary: keep recent verbatim, compress the old\ndef build_context(messages, keep_last=6):\n    old, recent = messages[:-keep_last], messages[-keep_last:]\n    summary = summarize(old) if old else ""\n    return [{"role": "system", "content": f"Summary so far: {summary}"}] + recent',
+            "# Toy stand-ins below so this sketch runs on its own; production swaps in the real service.\ndef summarize(old):\n    return f\"{len(old)} old messages compressed\"\n# Rolling summary: keep recent verbatim, compress the old\ndef build_context(messages, keep_last=6):\n    old, recent = messages[:-keep_last], messages[-keep_last:]\n    summary = summarize(old) if old else \"\"\n    return [{\"role\": \"system\", \"content\": f\"Summary so far: {summary}\"}] + recent\nmessages = [{\"role\": \"user\", \"content\": f\"m{i}\"} for i in range(8)]\ncontext = build_context(messages)\nprint(context[0][\"content\"])\nprint(len(context), \"messages kept\")",
           explanation: {
             ar: "تلخيص متدحرج يوازن الذاكرة والكلفة.",
             en: "A rolling summary balances memory and cost.",
           },
-          expectedOutput: "summary + last 6 messages",
+          expectedOutput: "Summary so far: 2 old messages compressed\n7 messages kept",
         },
         callout: {
           kind: "warning",
@@ -973,7 +973,7 @@ export const generativeAiUnit1Part1Lessons: CourseLesson[] = [
             ar: "دالة softmax تحوّل التشابهات إلى أوزان انتباه مجموعها واحد.",
             en: "Softmax turns similarities into attention weights summing to one.",
           },
-          expectedOutput: "student  80.42%",
+          expectedOutput: "student  attention=80.01%\nteacher  attention=14.62%\nbook     attention=5.38%",
         },
         callout: {
           kind: "note",
@@ -1010,7 +1010,7 @@ export const generativeAiUnit1Part1Lessons: CourseLesson[] = [
             ar: "تقدير ذاكرة الأوزان أساس قرارات النشر والتكميم.",
             en: "Weight memory estimation grounds deployment and quantization decisions.",
           },
-          expectedOutput: "7B params at 4-bit -> 3.5 GB weights",
+          expectedOutput: "7B params at 16-bit -> 14.0 GB weights\n7B params at 8-bit -> 7.0 GB weights\n7B params at 4-bit -> 3.5 GB weights\n70B params at 4-bit -> 35.0 GB weights",
         },
         table: {
           title: {
@@ -1416,7 +1416,7 @@ export const generativeAiUnit1Part1Lessons: CourseLesson[] = [
             ar: "القدرة واحدة والسلوك مختلف بمرحلة التدريب.",
             en: "Same capability, different behavior by training stage.",
           },
-          expectedOutput: "instruct -> Tokyo.",
+          expectedOutput: "base     -> What is Japan's capital? What is France's capital? What is...\ninstruct -> Tokyo.",
         },
         callout: {
           kind: "note",
@@ -1453,7 +1453,7 @@ export const generativeAiUnit1Part1Lessons: CourseLesson[] = [
             ar: "حالات عربية ثابتة تكشف تراجع كل نسخة نموذج.",
             en: "Fixed Arabic cases reveal each model version's regressions.",
           },
-          expectedOutput: "3 Arabic cases",
+          expectedOutput: " dialect: عايز ألغي اشتراكي => reply in understandable dialect/formal\nmixed: كيف أعمل deploy للتطبيق؟ => keep technical terms in English\nformal: اشرح التضخم ببساطة => clear formal Arabic, no translationese",
         },
         table: {
           title: {
@@ -1550,7 +1550,7 @@ export const generativeAiUnit1Part1Lessons: CourseLesson[] = [
             ar: "قياس الأبعاد الثلاثة معًا يمنع تحسين واحد على حساب آخر.",
             en: "Measuring all three dimensions prevents improving one at another's expense.",
           },
-          expectedOutput: "helpful        91%",
+          expectedOutput: "helpful        91%\nhonest         84%\nsafe           97%\nover_refusal   6%",
         },
         callout: {
           kind: "warning",

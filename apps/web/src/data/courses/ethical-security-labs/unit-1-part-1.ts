@@ -132,7 +132,7 @@ export const ethicalUnit1Part1Lessons: CourseLesson[] = [
             ar: "فحص النطاق آليًا قبل أي نشاط يجعل القاعدة عادة لا نية.",
             en: "Checking scope programmatically before any activity turns the rule into habit, not intention.",
           },
-          expectedOutput: "lab-web-01 IN SCOPE",
+          expectedOutput: "lab-web-01 IN SCOPE\n192.168.56.10 IN SCOPE\n192.168.1.1 STOP: out of scope\nexample.com STOP: out of scope",
         },
         table: {
           title: {
@@ -241,7 +241,7 @@ export const ethicalUnit1Part1Lessons: CourseLesson[] = [
             ar: "بيانات وهمية بشكل واقعي تكفي لكل تمارين الكورس.",
             en: "Realistic-looking synthetic data suffices for every exercise in this course.",
           },
-          expectedOutput: "labuser1: Karim <karim1@example.test> role=tester",
+          expectedOutput: "labuser1: Lina <lina1@example.test> role=tester\nlabuser2: Omar <omar2@example.test> role=tester\nlabuser3: Karim <karim3@example.test> role=tester",
         },
         callout: {
           kind: "note",
