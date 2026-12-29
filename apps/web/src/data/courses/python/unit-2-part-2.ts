@@ -274,18 +274,8 @@ with tempfile.TemporaryDirectory() as tmp:
         },
         code: {
           language: "Python",
-          snippet: `from pathlib import Path
-
-
-def count_errors(log_path: Path) -> int:
-    """Count lines containing 'ERROR' without loading the full file into RAM."""
-    errors = 0
-    with log_path.open("r", encoding="utf-8") as fh:
-        for line in fh:
-            if "ERROR" in line:
-                errors += 1
-    return errors`,
-          expectedOutput: "لا طباعة داخل الدالة؛ مثال:\n>>> count_errors(Path('app.log'))\n3\n(إذا احتوى الملف 3 أسطر فيها ERROR)",
+          snippet: "from pathlib import Path\n\n\ndef count_errors(log_path: Path) -> int:\n    \"\"\"Count lines containing 'ERROR' without loading the full file into RAM.\"\"\"\n    errors = 0\n    with log_path.open(\"r\", encoding=\"utf-8\") as fh:\n        for line in fh:\n            if \"ERROR\" in line:\n                errors += 1\n    return errors\nPath(\"app.log\").write_text(\"INFO ok\\nERROR boom\\nERROR again\\nINFO done\\nERROR last\\n\", encoding=\"utf-8\")\nprint(count_errors(Path(\"app.log\")))",
+          expectedOutput: "3",
           explanation: {
             ar: "كل دورة في الحلقة تعالج سطرًا واحدًا ثم تتيح لجامع القمامة التخلّص منه قبل قراءة السطر التالي.",
             en: "Each loop iteration inspects a single line and discards it before fetching the next, making it safe for very large log files.",
@@ -433,17 +423,8 @@ Lina -> 95`,
         },
         code: {
           language: "Python",
-          snippet: `from pathlib import Path
-
-
-def resolve_safe_path(base_dir: Path, user_input: str) -> Path:
-    """Resolve user_input inside base_dir or raise ValueError."""
-    base = base_dir.resolve()
-    target = (base / user_input).resolve()
-    if not target.is_relative_to(base):
-        raise ValueError(f"Path escapes allowed directory: {user_input!r}")
-    return target`,
-          expectedOutput: ">>> resolve_safe_path(Path('/srv/files'), 'docs/a.txt')\nPosixPath('/srv/files/docs/a.txt')\n>>> resolve_safe_path(Path('/srv/files'), '../secret.txt')\nValueError: Path escapes allowed directory: '../secret.txt'",
+          snippet: "from pathlib import Path\n\n\ndef resolve_safe_path(base_dir: Path, user_input: str) -> Path:\n    \"\"\"Resolve user_input inside base_dir or raise ValueError.\"\"\"\n    base = base_dir.resolve()\n    target = (base / user_input).resolve()\n    if not target.is_relative_to(base):\n        raise ValueError(f\"Path escapes allowed directory: {user_input!r}\")\n    return target\nprint(resolve_safe_path(Path(\"/srv/files\"), \"docs/a.txt\"))\ntry:\n    resolve_safe_path(Path(\"/srv/files\"), \"../secret.txt\")\nexcept ValueError as e:\n    print(\"ValueError:\", e)",
+          expectedOutput: "/srv/files/docs/a.txt\nValueError: Path escapes allowed directory: '../secret.txt'",
           explanation: {
             ar: "تحقّق `target.is_relative_to(base)` يعمل على مستوى أجزاء المسار الحقيقية بعد فكّ الروابط الرمزية، ويرفض أي مسار يخرج من `base`.",
             en: "`target.is_relative_to(base)` checks path-component containment after resolving `..` and symlinks, rejecting any attempt to escape `base`.",
