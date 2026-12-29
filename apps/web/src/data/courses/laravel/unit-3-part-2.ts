@@ -224,6 +224,31 @@ export const laravelUnit3Part2Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "مراجعة أمان بيدك: خمسة فحوص قبل الإطلاق",
+          en: "Hands-on security review: five checks before launch",
+        },
+        paragraphs: {
+          ar: [
+            "نفّذ هذه الفحوص الخمسة على منصتك بنفسك قبل أي إطلاق. أولًا ابحث في القوالب عن العرض الخام {!! !!}؛ كل نتيجة يجب أن تكون لمحتوى مطهّر خادميًا ومبررة كتابة، وغير ذلك ثغرة XSS تنتظر أول تعليق خبيث. ثانيًا جرّب نموذجًا بلا رمز CSRF عبر curl؛ يجب أن يُرفض بـ419، فإذا مرّ فحمايتك معطلة. ثالثًا حاول إسناد حقل is_admin عند التسجيل؛ يجب أن يُتجاهل لأن قائمة الإسناد البيضاء لا تشمله. رابعًا افتح صفحة خطأ في بيئة الإنتاج وتأكد أنها لا تعرض مسارات ملفات ولا استعلامات، لأن APP_DEBUG مفعّلًا في الإنتاج يهدي المهاجم خريطة تطبيقك.",
+            "خامسًا شغّل composer audit وعالج كل ثغرة معروفة في تبعياتك، فأغلب اختراقات التطبيقات الصغيرة تأتي من مكتبة قديمة لا من شيفرتك. ثم حوّل الفحوص اليدوية إلى اختبارات آلية تعمل في CI: اختبار سياسة، واختبار إسناد، واختبار رفع متنكّر، واختبار رابط خاص لغريب. المراجعة اليدوية مرة واحدة تنسى، والاختبار الآلي يحرس كل دفع. وتذكّر أن الأمان طبقات: تهريب Blade وتطهير المحتوى الغني وسياسة محتوى CSP وترويسات وHTTPS، فإذا سقطت طبقة أمسكت أخرى، وهذا هو معنى الدفاع بعمق عمليًا لا شعاريًا.",
+          ],
+          en: [
+            "Run these five checks on your platform yourself before any launch. First, search templates for raw output {!! !!}; every hit must be for server-sanitized content and justified in writing, otherwise it is an XSS hole awaiting the first malicious comment. Second, submit a form without a CSRF token via curl; it must be refused with 419, and if it passes your protection is disabled. Third, try assigning an is_admin field at registration; it must be ignored because the mass-assignment whitelist does not include it. Fourth, open an error page in production and confirm it shows no file paths or queries, because APP_DEBUG enabled in production hands an attacker a map of your application.",
+            "Fifth, run composer audit and fix every known vulnerability in your dependencies, since most small-application breaches come from an old library, not your code. Then turn the manual checks into automated tests running in CI: a policy test, a mass-assignment test, a disguised-upload test, and a private-link-for-stranger test. A one-time manual review is forgotten; an automated test guards every push. Remember security is layers: Blade escaping, rich-content sanitization, a Content Security Policy, headers, and HTTPS, so if one layer falls another catches it, and that is defense in depth in practice, not as a slogan.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet: "grep -rn '{!!' resources/views/        # each hit: sanitized + justified?\ncurl -s -o /dev/null -w \"%{http_code}\\n\" -X POST http://localhost:8000/posts \\\n  -d \"title=x&body=y\"                    # no CSRF token -> expect 419\ncomposer audit                          # known dependency vulnerabilities\n# production .env: APP_DEBUG=false, APP_ENV=production, HTTPS forced",
+          explanation: {
+            ar: "البحث عن العرض الخام يكشف أسطح XSS، وطلب بلا رمز يثبت حماية CSRF، وتدقيق التبعيات يغلق ثغرات المكتبات، وإطفاء التصحيح يمنع تسرب خريطة التطبيق.",
+            en: "Searching for raw output exposes XSS surfaces, a tokenless request proves CSRF protection, dependency auditing closes library holes, and disabling debug prevents leaking your application's map.",
+          },
+          expectedOutput: "grep {!! -> 1 hit, rich body, sanitized server-side, justified\nPOST without token -> 419 Page Expired\ncomposer audit -> No security vulnerability advisories found",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -1179,6 +1204,31 @@ export const laravelUnit3Part2Lessons: CourseLesson[] = [
             ar: "رابط حي أو فيديو منتج فعلي و`README` مجرب قبل أي شرائح جميلة.",
             en: "A live link or real product video and a tested README before any pretty slides.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "أسبوعك الأخير: خطة إنهاء المشروع الختامي بلا انهيار",
+          en: "Your final week: a capstone finishing plan without collapse",
+        },
+        paragraphs: {
+          ar: [
+            "أكثر المشاريع الختامية تموت في أسبوعها الأخير بسبب ميزة جديدة مغرية. اقسم الأسبوع بصرامة: اليومان الأولان إغلاق رحلات أساسية فقط، لا ميزات جديدة مهما بدت صغيرة، وكل رحلة تُختبر بفاعليها: غريب ومالك ومدير. اليوم الثالث أمان وأداء مقاس: قائمة فحص الأمان، وعدّ استعلامات أثقل صفحة قبل الإصلاح وبعده، وسجّل الرقمين. اليوم الرابع اختبارات ونشر: مجموعة خضراء في CI، ونشر على بيئة حقيقية أو محاكاة موثقة، ونسخة احتياطية تُستعاد مرة واحدة على الأقل لتثبت أنها تعمل، لأن نسخة لم تُستعد أمل لا خطة.",
+            "اليوم الخامس توثيق وعرض فقط: README بتشغيل من استنساخ نظيف تجربه بنفسك في مجلد جديد، ولقطات أو فيديو قصير لرحلة أساسية، وجدول سلّم تقييم بدليل لكل بند وفجوات معلنة بخطة إغلاق. ثم قيّم نفسك بصدق مؤلم قليلًا: بند بلا دليل صفر مهما كنت واثقًا، لأن المراجع لا يرى نيتك بل دليلك. واختم بفقرة «ما التالي» بثلاث خطوات واقعية. مشروع ينهي أسبوعه بهذا الانضباط يُعرض بثقة، ومشروع يضيف ميزة في اليوم الأخير ينهار عرضه كله عند أول خطأ حي.",
+          ],
+          en: [
+            "Most capstones die in their final week because of one tempting new feature. Split the week strictly: the first two days close core journeys only, no new features however small, and each journey is tested with its actors: stranger, owner, admin. Day three is security and measured performance: the security checklist, counting queries on the heaviest page before and after fixing, recording both numbers. Day four is tests and deployment: a green suite in CI, deployment to a real environment or a documented simulation, and a backup restored at least once to prove it works, because a backup never restored is hope, not a plan.",
+            "Day five is documentation and presentation only: a README with run instructions from a clean clone that you test yourself in a fresh folder, screenshots or a short video of a core journey, and a rubric table with evidence per item and declared gaps with a closing plan. Then grade yourself with slightly painful honesty: an item without evidence scores zero however confident you are, because the reviewer sees your evidence, not your intention. Finish with a 'what next' paragraph of three realistic steps. A project ending its week with this discipline presents confidently, while one adding a feature on the last day collapses its whole demo at the first live error.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet: "# final-week gates, in order:\nphp artisan test                 # suite green\ncomposer audit                   # no known vulnerabilities\nphp artisan migrate:fresh --seed # clean rebuild works\n# restore yesterday's backup into a scratch database once\n# clone your own repo into a new folder and follow the README literally",
+          explanation: {
+            ar: "بوابات الأسبوع الأخير مرتبة: اختبارات خضراء، تدقيق تبعيات نظيف، إعادة بناء من الصفر، استعادة نسخة احتياطية فعلية، وتجربة README من استنساخ نظيف كغريب.",
+            en: "Final-week gates in order: green tests, clean dependency audit, rebuild from zero, an actual backup restore, and following your own README from a clean clone as a stranger.",
+          },
+          expectedOutput: "tests -> all green; audit -> clean; rebuild -> seeded demo ready\nbackup restore -> scratch DB matches production counts\nfresh clone + README -> app running, no undocumented steps",
         },
       },
     ],

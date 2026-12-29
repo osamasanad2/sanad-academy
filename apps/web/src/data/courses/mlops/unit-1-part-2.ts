@@ -94,6 +94,31 @@ export const mlopsUnit1Part2Lessons: CourseLesson[] = [
           body: { ar: "مستودع منتفخ ونسخ بطيئة وتسريب محتمل.", en: "Bloated repo, slow clones, possible leakage." },
         },
       },
+      {
+        title: {
+          ar: "إصدار بيانات وميزات متطابقة تدريبًا وخدمة",
+          en: "Data versioning and identical features in training and serving",
+        },
+        paragraphs: {
+          ar: [
+            "إصدار بيانات DVC يربط لقطة بيانات ببصمة وكود Git، فتجربة تعيد ببياناتها الدقيقة لا أحدث ملف تغير. ومخزن ميزات Feature Store تعريفات ميزات مشتركة وحساب متطابق تدريبًا وخدمة، فيمنع اختلاف منطق ميزة يفسد نموذجًا رغم دقة دفتر. في الكود بصمة ملف بيانات وسجل إصدار؛ تغيير بايت واحد يغير بصمة فيكشف اختلافًا. وميزات زمنية بلا تسرب مستقبل: قيمة وقت تنبؤ فقط لا معلومة لاحقة.",
+            "ومخزن ميزات بلا حاجة حجم وتعقيد قد يثقل فريقًا صغيرًا؛ مكتبة ميزات مشتركة واختبارات تطابق بداية كافية. وخصوصية ميزات حساسة بصلاحيات واحتفاظ. وخط ميزات مراقب حداثة وفشل. بيانات وميزات مرقمة إصدارات تجعل نموذجًا قابل إعادة وتدقيق وتراجع، أساس ثقة إنتاج.",
+          ],
+          en: [
+            "Data versioning with DVC links a data snapshot by hash to Git code, so an experiment repeats with its exact data, not the latest changed file. A feature store has shared feature definitions and identical computation in training and serving, preventing feature-logic difference corrupting a model despite notebook accuracy. In the code, a data-file hash and version record; changing one byte changes the hash revealing difference. Time features without future leakage: only value at prediction time, not later information.",
+            "A feature store without volume and complexity need may burden a small team; a shared feature library and parity tests are a sufficient start. Sensitive-feature privacy with permissions and retention. A feature pipeline monitored for freshness and failure. Versioned data and features make a model reproducible, auditable, and rollbackable, the foundation of production trust.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "import hashlib\n\ndata = b\"age,income,label\\n25,5000,1\\n40,7000,0\\n\"\ndigest = hashlib.sha256(data).hexdigest()[:12]\nprint(\"data snapshot hash:\", digest)\nprint(\"record with experiment: code commit + data hash + params\")",
+          explanation: {
+            ar: "بصمة محتوى لقطة بيانات تربط تجربة ببياناتها الدقيقة، فأي تغيير ملف يكشف قبل إعادة تدريب.",
+            en: "A content hash of a data snapshot links an experiment to its exact data, so any file change is revealed before retraining.",
+          },
+          expectedOutput: "data snapshot hash: b4603d3d15d9\nrecord with experiment: code commit + data hash + params",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -300,6 +325,31 @@ export const mlopsUnit1Part2Lessons: CourseLesson[] = [
           body: { ar: "إحصاءات الاختبار تتسرب للتدريب وتضخم التقييم.", en: "Test statistics leak into training, inflating evaluation." },
         },
       },
+      {
+        title: {
+          ar: "خط تدريب بخطوات ومدخلات ومخرجات معلنة",
+          en: "Training pipeline with declared steps, inputs, and outputs",
+        },
+        paragraphs: {
+          ar: [
+            "خط تدريب قابل إعادة خطوات معلنة: جلب بيانات بإصدار، وتحقق، وميزات، وتدريب، وتقييم، وتسجيل نموذج، كل خطوة مدخلات ومخرجات وسجل. في الكود هيكل خط بفحص بوابة تقييم؛ فشل تقييم يوقف ترقية لا ينشر نموذجًا أضعف صامتًا. ووسائط خط من إعداد مرقم لا تعديل كود لكل تجربة، وذاكرة خطوات لم تتغير تسرع إعادة. وموارد تدريب ومهلة وإعادة محاولة أخطاء عابرة.",
+            "وخط يعمل محليًا مصغرًا وCI وسحابة بنفس تعريف، فاختلاف بيئة لا يفاجئ. وبيانات ونموذج ومقاييس آثار خط محفوظة بإصدار. وجدولة إعادة تدريب أو تشغيل بتغير بيانات بعتبة. خط تدريب منضبط يحول دفتر تجربة هشًا لعملية إنتاج يثق بها فريق ويراجعها.",
+          ],
+          en: [
+            "A reproducible training pipeline has declared steps: fetch versioned data, validate, features, train, evaluate, and register the model, each step with inputs, outputs, and log. The code shows a pipeline structure with an evaluation gate check; evaluation failure stops promotion, not silently publishing a weaker model. Pipeline parameters from versioned configuration, not code edits per experiment, and caching unchanged steps speeds reruns. Training resources, timeout, and transient-error retry.",
+            "A pipeline running locally in miniature, in CI, and in cloud with the same definition, so environment difference does not surprise. Data, model, and metrics are versioned pipeline artifacts. Scheduling retraining or running on data change by threshold. A disciplined training pipeline turns a fragile experiment notebook into a production process a team trusts and reviews.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "steps = [\"fetch data v12\", \"validate contract\", \"build features\",\n         \"train model\", \"evaluate on holdout\", \"register if gate passes\"]\nfor i, step in enumerate(steps, 1):\n    print(i, step)\nscore, gate = 0.91, 0.88\nprint(\"holdout score\", score, \"gate\", gate,\n      \"->\", \"register\" if score >= gate else \"STOP promotion\")",
+          explanation: {
+            ar: "خط تدريب ببوابة تقييم مجموعة محتجزة يرقي نموذجًا ناجحًا فقط ويوقف أضعف قبل سجل إنتاج.",
+            en: "A training pipeline with a holdout evaluation gate promotes only a passing model and stops a weaker one before the production registry.",
+          },
+          expectedOutput: "1 fetch data v12\n2 validate contract\n3 build features\n4 train model\n5 evaluate on holdout\n6 register if gate passes\nholdout score 0.91 gate 0.88 -> register",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -502,6 +552,31 @@ export const mlopsUnit1Part2Lessons: CourseLesson[] = [
           kind: "warning",
           title: { ar: "تنبيه: اختيار بالمقياس بعد النتائج", en: "Warning: Choosing metric after results" },
           body: { ar: "تختار المقياس الذي يفوز فيه نموذجك المفضل؛ تحيز مؤكد.", en: "You pick the metric your favorite wins; confirmation bias." },
+        },
+      },
+      {
+        title: {
+          ar: "تجربة مسجلة بوسائط ومقاييس وآثار قابلة مقارنة",
+          en: "Logged experiment with parameters, metrics, and comparable artifacts",
+        },
+        paragraphs: {
+          ar: [
+            "تتبع تجارب MLflow يسجل كل محاولة: وسائط وبيانات وكود ومقاييس وآثار نموذج وبيئة، فلا ذاكرة بشرية من جرّب ماذا. في الكود تسجيل تجربة ومقارنة مقاييس؛ مقارنة عادلة بنفس مجموعة اختبار وبروتوكول، لا أفضل رقم من تقسيمات مختلفة. ووسوم غرض ومالك وفرضية تجعل بحث تجارب قديمة مفيدًا. وتجربة فاشلة مسجلة تعلم يمنع تكرار طريق مسدود.",
+            "وخادم تتبع بصلاحيات ونسخ آثار، ودمج خط تدريب آليًا لا تسجيل يدوي ينسى. ومقاييس متعددة بدقة وزمن وكلفة وعدالة فئات، فأفضل دقة قد يخسر زمنًا أو فئة. تتبع منضبط يحول تجارب متناثرة لمعرفة فريق متراكمة وقرار ترقية بدليل.",
+          ],
+          en: [
+            "MLflow experiment tracking logs every attempt: parameters, data, code, metrics, model artifacts, and environment, so no human memory of who tried what. The code logs an experiment and compares metrics; fair comparison with the same test set and protocol, not the best number from different splits. Purpose, owner, and hypothesis tags make searching old experiments useful. A logged failed experiment is learning preventing a repeated dead end.",
+            "A tracking server with permissions and artifact backup, and automatic training-pipeline integration, not manual logging that gets forgotten. Multiple metrics of accuracy, latency, cost, and group fairness, because best accuracy may lose latency or a group. Disciplined tracking turns scattered experiments into accumulated team knowledge and an evidence-based promotion decision.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "experiments = [\n    {\"run\": \"base\", \"lr\": 0.01, \"depth\": 4, \"f1\": 0.86},\n    {\"run\": \"deeper\", \"lr\": 0.01, \"depth\": 8, \"f1\": 0.89},\n    {\"run\": \"fast-lr\", \"lr\": 0.10, \"depth\": 8, \"f1\": 0.84},\n]\nbest = max(experiments, key=lambda e: e[\"f1\"])\nprint(\"best run:\", best)\nprint(\"same holdout set for all runs: fair comparison\")",
+          explanation: {
+            ar: "تجارب مسجلة بوسائط ومقياس موحد تقارن بعدل فيفوز عمق أكبر بدليل لا ذاكرة محاولات.",
+            en: "Logged experiments with parameters and a unified metric compare fairly, so greater depth wins by evidence, not attempt memory.",
+          },
+          expectedOutput: "best run: {'run': 'deeper', 'lr': 0.01, 'depth': 8, 'f1': 0.89}\nsame holdout set for all runs: fair comparison",
         },
       },
     ],

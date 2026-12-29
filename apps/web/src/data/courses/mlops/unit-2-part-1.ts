@@ -94,6 +94,31 @@ export const mlopsUnit2Part1Lessons: CourseLesson[] = [
           body: { ar: "يكسر التتبع؛ كل تغيير إصدار جديد مرقم.", en: "Breaks traceability; every change is a new numbered version." },
         },
       },
+      {
+        title: {
+          ar: "سجل نماذج بمراحل وترقية ببوابات وتراجع",
+          en: "Model registry with stages, gated promotion, and rollback",
+        },
+        paragraphs: {
+          ar: [
+            "سجل نماذج مخزن إصدارات بحالات تجريبي ومرشح وإنتاج ومؤرشف، ببيانات تدريب ومقاييس وموافقات مرتبطة. ترقية فائز ببوابات تقييم واختبار وعدالة ومراجعة بشرية بحسب مخاطرة، لا نسخ ملف فوق إنتاج. في الكود إصدارات وحالة وتراجع؛ خدمة تحمل إصدار إنتاج معلنًا وتعيد سابقًا عند عطل. واسم نموذج وإصدار في كل تنبؤ وسجل يربط أثرًا بنسخة.",
+            "وحوكمة سجل بصلاحيات ترقية منفصلة عن تدريب، وسجل تدقيق من رقّى ولماذا. وأرشفة إصدارات قديمة بسياسة احتفاظ لتدقيق وتراجع معقول. ونموذج مرشح بظل أو كناري قبل إنتاج كامل. سجل منضبط يجعل نشر نموذج عملية محكومة قابلة عكس، لا ملف غامض على خادم.",
+          ],
+          en: [
+            "A model registry is a version store with experimental, candidate, production, and archived stages, with linked training data, metrics, and approvals. Promoting a winner by evaluation, testing, and fairness gates and human review by risk, not copying a file over production. In the code, versions, stage, and rollback; a service loads a declared production version and returns to the previous on fault. Model name and version in every prediction and log link effect to a version.",
+            "Registry governance with promotion permissions separate from training, and an audit log of who promoted and why. Archiving old versions with a retention policy for audit and reasonable rollback. A candidate model in shadow or canary before full production. A disciplined registry makes model deployment a governed reversible process, not a mysterious file on a server.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "registry = {\"v11\": \"archived\", \"v12\": \"production\", \"v13\": \"candidate\"}\nfor version, stage in registry.items():\n    print(version, stage)\nprint(\"rollback target if v13 fails canary:\", \"v12\")\nprint(\"every prediction logs model version\")",
+          explanation: {
+            ar: "سجل إصدارات بمراحل إنتاج ومرشح وأرشيف يجعل ترقية وتراجعًا قرارين محكومين موثقين.",
+            en: "A version registry with production, candidate, and archive stages makes promotion and rollback governed documented decisions.",
+          },
+          expectedOutput: "v11 archived\nv12 production\nv13 candidate\nrollback target if v13 fails canary: v12\nevery prediction logs model version",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -296,6 +321,31 @@ export const mlopsUnit2Part1Lessons: CourseLesson[] = [
           kind: "warning",
           title: { ar: "تنبيه: وسم الأحدث في الإنتاج", en: "Warning: Latest tag in production" },
           body: { ar: "لا تعرف ماذا يخدم العملاء ولا تعود بدقة.", en: "You cannot know or roll back exactly what serves customers." },
+        },
+      },
+      {
+        title: {
+          ar: "صورة نموذج واحدة ببيئة ومدخل خدمة ثابت",
+          en: "One model image with environment and fixed serving entry",
+        },
+        paragraphs: {
+          ar: [
+            "تغليف نموذج بحاوية صورة واحدة ببيئة مكتبات مثبتة وكود خدمة ونموذج بإصدار، تعمل تطويرًا وتجريبًا وإنتاجًا بلا اختلاف جهاز. في الكود Dockerfile خدمة تنبؤ بمستخدم غير جذر وفحص صحة؛ حجم صورة يقل بقاعدة صغيرة واعتماديات لازمة فقط، فنموذج ضخم قد يفصل تحميلًا من تخزين بإصدار وبصمة. ووسم صورة برقم نموذج وكود يربط نشرًا بمصدره.",
+            "واختبار صورة بطلب تنبؤ عينة ومدخل خاطئ وزمن بدء، وفحص ثغرات قبل دفع مستودع. وأسرار وبيانات اعتماد خارج صورة ببيئة ومدير أسرار. وحدود ذاكرة ومعالج بقياس تنبؤ ذروة. حاوية نموذج وحدة نشر قابلة تراجع وفحص، لا ملف نموذج ينسخ يدويًا لخادم ببيئة مجهولة.",
+          ],
+          en: [
+            "Packaging a model in a container is one image with pinned library environment, serving code, and a versioned model, running in development, staging, and production without machine difference. The code shows a prediction-service Dockerfile with non-root user and health check; image size shrinks with a small base and only needed dependencies, and a huge model may separate loading from storage by version and hash. Tagging the image with model and code numbers links deployment to its source.",
+            "Testing the image with a sample prediction request, wrong input, and startup time, and scanning vulnerabilities before registry push. Secrets and credentials outside the image via environment and secret manager. Memory and CPU limits by peak prediction measurement. A model container is a rollbackable inspectable deployment unit, not a model file manually copied to a server with unknown environment.",
+          ],
+        },
+        code: {
+          language: "dockerfile",
+          snippet: "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY service.py model-v12.pkl ./\nUSER nobody\nEXPOSE 8000\nHEALTHCHECK CMD python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/health')\"\nCMD [\"python\", \"service.py\"]\n# docker build -t churn-model:v12 .",
+          explanation: {
+            ar: "صورة خدمة نموذج بمكتبات مثبتة ومستخدم غير جذر وفحص صحة ووسم إصدار تعمل بكل بيئة مطابقة.",
+            en: "A model-service image with pinned libraries, non-root user, health check, and version tag runs identically in every environment.",
+          },
+          expectedOutput: "docker build -t churn-model:v12 .",
         },
       },
     ],
@@ -502,6 +552,31 @@ export const mlopsUnit2Part1Lessons: CourseLesson[] = [
           body: { ar: "ذيل بطيء مخفي يعانيه عملاء حقيقيون.", en: "Hidden slow tail hurting real customers." },
         },
       },
+      {
+        title: {
+          ar: "خدمة فورية ودفعية ومتدفقة بحسب زمن قرار",
+          en: "Real-time, batch, and streaming serving by decision latency",
+        },
+        paragraphs: {
+          ar: [
+            "أنماط خدمة نموذج بزمن قرار: فوري API لتنبؤ طلب مستخدم بمهلة ميلي ثوانٍ، ودفعي لملايين سجلات مجدولة كتوصيات ليلية، ومتدفق لأحداث مستمرة ككشف احتيال. في الكود اختيار نمط بأسئلة زمن وحجم؛ نمط خاطئ يكلف: فوري لعمل دفعي هدر تعقيد، ودفعي لقرار فوري عديم جدوى. وعقد API بمدخل ومخرج وإصدار وأخطاء وحد معدل.",
+            "وتخزين تنبؤات متكررة مؤقتًا بمفتاح مدخل وإصدار نموذج، وتجميع طلبات دفعة صغيرة لاستغلال بطاقة رسوم بزمن إضافي محسوب. واحتياطي عند فشل نموذج: قاعدة بسيطة أو إصدار سابق أو رد متدهور معلن لا انهيار منتج. خدمة نموذج منتج برمجي بموثوقية وزمن وكلفة، لا دالة تنبؤ وحيدة.",
+          ],
+          en: [
+            "Model serving patterns by decision latency: real-time API for a user-request prediction with millisecond timeout, batch for millions of scheduled records like nightly recommendations, and streaming for continuous events like fraud detection. The code chooses a pattern by latency and volume questions; a wrong pattern costs: real-time for batch work is complexity waste, and batch for an instant decision is useless. An API contract with input, output, version, errors, and rate limit.",
+            "Caching repeated predictions by input key and model version, and micro-batching requests to exploit a GPU with calculated extra latency. A fallback on model failure: a simple rule, previous version, or declared degraded response, not product collapse. Model serving is a software product with reliability, latency, and cost, not a lone prediction function.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "def choose_serving(latency_ms, records_per_day, continuous):\n    if continuous:\n        return \"streaming\"\n    if latency_ms < 1000:\n        return \"real-time API\"\n    return \"batch\"\n\nprint(choose_serving(200, 50_000, False))\nprint(choose_serving(3_600_000, 5_000_000, False))\nprint(choose_serving(500, 1_000_000, True))",
+          explanation: {
+            ar: "اختيار نمط خدمة بزمن قرار وحجم واستمرارية يمنع تعقيد فوري لعمل دفعي أو دفعيًا لقرار لحظي.",
+            en: "Choosing a serving pattern by decision latency, volume, and continuity prevents real-time complexity for batch work or batch for an instant decision.",
+          },
+          expectedOutput: "real-time API\nbatch\nstreaming",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -706,6 +781,31 @@ export const mlopsUnit2Part1Lessons: CourseLesson[] = [
           kind: "warning",
           title: { ar: "تنبيه: جاهزية قبل تحميل النموذج", en: "Warning: Ready before model loads" },
           body: { ar: "طلبات تصل نسخة بلا نموذج فتفشل.", en: "Requests hit a model-less replica and fail." },
+        },
+      },
+      {
+        title: {
+          ar: "توسع تنبؤ بزمن ذيل ونسخ وموارد مقاسة",
+          en: "Prediction scaling by tail latency, replicas, and measured resources",
+        },
+        paragraphs: {
+          ar: [
+            "توسع خدمة نموذج Kubernetes بنسخ وتوسع أفقي بمقاييس طلبات وزمن ومعالج وبطاقة، وفحص صحة وجاهزية يحمل نموذجًا قبل قبول حركة. زمن ذيل p95 وp99 مقياس مستخدم، لا متوسط يخفي بطء قلة. في الكود حساب نسخ لازمة بمعدل طلبات وسعة نسخة مقاسة؛ هامش ذروة وفشل نسخة. وبدء بارد تحميل نموذج ضخم يعالج بجاهزية وحد أدنى نسخ لخدمات حساسة.",
+            "وحدود موارد وطلبات مضبوطة بقياس تنبؤ، وتجميع طلبات لبطاقة رسوم، وتخزين مؤقت يقلل حملًا. وحماية خدمة بحد معدل ومهلة وقاطع اعتماديات ميزات. واختبار حمل بنمط إنتاج ومدخلات واقعية قبل ذروة. موثوقية تنبؤ هندسة خدمة كاملة: توسع وشفاء وزمن وكلفة تحت حمل حقيقي لا تجربة طلب واحد.",
+          ],
+          en: [
+            "Scaling a model service on Kubernetes with replicas and horizontal scaling by request, latency, CPU, and GPU metrics, and health and readiness probes loading the model before accepting traffic. Tail latency p95 and p99 is the user measure, not an average hiding few users' slowness. The code calculates needed replicas by request rate and measured per-replica capacity; peak and replica-failure headroom. Cold-start loading of a huge model is handled by readiness and minimum replicas for sensitive services.",
+            "Resource limits and requests tuned by prediction measurement, request batching for GPU, and caching reducing load. Protecting the service with rate limit, timeout, and feature-dependency breaker. Load testing with production pattern and realistic inputs before peak. Prediction reliability is full service engineering: scaling, healing, latency, and cost under real load, not a one-request trial.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "import math\npeak_rps, per_replica_rps = 900, 200\nreplicas = math.ceil(peak_rps / per_replica_rps) + 1  # failure headroom\nprint(\"peak rps:\", peak_rps)\nprint(\"replicas needed:\", replicas)\nprint(\"capacity with one down:\", (replicas - 1) * per_replica_rps, \"rps\")",
+          explanation: {
+            ar: "حساب نسخ خدمة بمعدل ذروة وسعة نسخة مقاسة وهامش فشل يحفظ زمن ذيل عند سقوط نسخة.",
+            en: "Calculating service replicas by peak rate, measured per-replica capacity, and failure headroom preserves tail latency when a replica falls.",
+          },
+          expectedOutput: "peak rps: 900\nreplicas needed: 6\ncapacity with one down: 1000 rps",
         },
       },
     ],

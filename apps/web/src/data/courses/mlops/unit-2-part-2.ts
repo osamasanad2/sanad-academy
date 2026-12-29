@@ -90,6 +90,31 @@ export const mlopsUnit2Part2Lessons: CourseLesson[] = [
           body: { ar: "نموذج أسوأ يخدم العملاء دون قرار موثق.", en: "A worse model serves customers without documented decision." },
         },
       },
+      {
+        title: {
+          ar: "CI كود وCD نشر وCT تدريب ببوابات منفصلة",
+          en: "CI for code, CD for deployment, and CT for training with separate gates",
+        },
+        paragraphs: {
+          ar: [
+            "خطوط MLOps ثلاثية: تكامل مستمر CI يختبر كودًا وبيانات وميزات، ونشر مستمر CD ينشر خدمة وصورة ببوابات، وتدريب مستمر CT يعيد تدريبًا بجدولة أو تغير بيانات ويرقي ببوابات تقييم. في الكود هيكل مراحل وبوابات؛ خلطها بنشر آلي كل تدريب بلا بوابة خطر. وكل خط بآثار وإصدارات وسجلات وموافقة بحسب مخاطرة. وتغير بيانات وحده قد يغير نموذجًا بلا كود جديد فيعامل تغيير إنتاج.",
+            "واختبارات خط ببيانات صغيرة ونموذج مصغر سريعة في CI، وتدريب كامل مجدول موارد. وتراجع خدمة ونموذج منفصلان ومجربان. وتنبيه فشل خط قبل تراكم حداثة نموذج. أتمتة منضبطة تسرع دورة نموذج بأمان، وبوابات تحمي إنتاجًا من بيانات أو كود أو تدريب فاسد.",
+          ],
+          en: [
+            "MLOps pipelines are triple: continuous integration CI tests code, data, and features; continuous deployment CD deploys service and image with gates; and continuous training CT retrains on schedule or data change and promotes by evaluation gates. The code shows stage and gate structure; mixing them with automatic deployment of every training without a gate is danger. Each pipeline with artifacts, versions, logs, and approval by risk. A data change alone may change a model without new code, so it is treated as a production change.",
+            "Pipeline tests with small data and a miniature model fast in CI, and full training with scheduled resources. Service and model rollback separate and tested. Alerting pipeline failure before model staleness accumulates. Disciplined automation speeds the model cycle safely, and gates protect production from corrupt data, code, or training.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "pipeline = [\n    (\"CI\", \"unit + data contract tests\"),\n    (\"CT\", \"train on data v13, evaluate gate\"),\n    (\"CD\", \"build image, canary deploy, monitor\"),\n]\nfor stage, what in pipeline:\n    print(stage, \"->\", what)\nprint(\"no stage promotes without its gate\")",
+          explanation: {
+            ar: "مراحل CI وCT وCD ببوابات منفصلة تمنع تدريبًا أو كودًا فاسدًا من نشر آلي لإنتاج.",
+            en: "CI, CT, and CD stages with separate gates prevent corrupt training or code from automatic production deployment.",
+          },
+          expectedOutput: "CI -> unit + data contract tests\nCT -> train on data v13, evaluate gate\nCD -> build image, canary deploy, monitor\nno stage promotes without its gate",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -292,6 +317,31 @@ export const mlopsUnit2Part2Lessons: CourseLesson[] = [
           kind: "warning",
           title: { ar: "تنبيه: دقة إجمالية فقط", en: "Warning: Overall accuracy only" },
           body: { ar: "فشل شريحة كاملة أو تحيز مخفي.", en: "Whole-slice failure or hidden bias." },
+        },
+      },
+      {
+        title: {
+          ar: "اختبار نموذج بشرائح وحدود وسلوك لا دقة فقط",
+          en: "Model testing by slices, boundaries, and behavior, not accuracy only",
+        },
+        paragraphs: {
+          ar: [
+            "اختبار نموذج ما وراء دقة كلية: أداء شرائح مستخدمين ومناطق وأجهزة، وحدود مدخل ناقص ومتطرف، وسلوك رتيب متوقع كسعر أعلى لا يرفع احتمال شراء بلا سبب، وثبات تنبؤ بتغير تافه. في الكود دقة شرائح تكشف فئة ضعيفة تخفيها كلية عالية؛ بوابة ترقية ترفض تدهور شريحة مهمة. واختبار بيانات مخطط وتسرب وازدواج تدريب واختبار يمنع دقة وهمية.",
+            "واختبار خدمة عقد API وزمن وحمل وفشل اعتماديات. وعدالة بقياس أخطاء فئات حساسة ومراجعة أثر قرار. وعينات ذهبية ثابتة بسلوك متوقع ترافق كل إصدار. نموذج يختبر كمنتج قرار بمخاطر مستخدمين، لا رقم لوحة قيادة وحيد يخفي ضرر شريحة.",
+          ],
+          en: [
+            "Model testing beyond overall accuracy: performance by user, region, and device slices, missing and extreme input boundaries, expected monotonic behavior like higher price not raising purchase probability without reason, and prediction stability under trivial change. In the code, slice accuracy reveals a weak group hidden by high overall; a promotion gate rejects important-slice degradation. Data schema, leakage, and train-test duplication testing prevents illusory accuracy.",
+            "Service testing of API contract, latency, load, and dependency failure. Fairness by measuring sensitive-group errors and reviewing decision impact. Fixed golden samples with expected behavior accompany every version. A model is tested as a decision product with user risks, not a single dashboard number hiding group harm.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "slices = {\"overall\": 0.92, \"new users\": 0.88, \"region south\": 0.71,\n          \"mobile\": 0.90}\nfor name, acc in slices.items():\n    flag = \"  <-- GATE FAIL\" if acc < 0.80 else \"\"\n    print(f\"{name:14s} {acc:.0%}{flag}\")\nprint(\"overall accuracy hides a weak slice\")",
+          explanation: {
+            ar: "دقة شرائح تكشف منطقة ضعيفة عند 71% تخفيها كلية 92%، فبوابة ترقية ترفض ضررًا مركزًا.",
+            en: "Slice accuracy reveals a weak region at 71% hidden by 92% overall, so a promotion gate rejects concentrated harm.",
+          },
+          expectedOutput: "overall        92%\nnew users      88%\nregion south   71%  <-- GATE FAIL\nmobile         90%\noverall accuracy hides a weak slice",
         },
       },
     ],
@@ -498,6 +548,31 @@ export const mlopsUnit2Part2Lessons: CourseLesson[] = [
           kind: "warning",
           title: { ar: "تنبيه: إيقاف أ/ب مبكرًا", en: "Warning: Stopping A/B early" },
           body: { ar: "أول نتيجة محببة قد تكون ضجيجًا عشوائيًا.", en: "First pleasing result may be random noise." },
+        },
+      },
+      {
+        title: {
+          ar: "ظل ثم كناري ثم اختبار أ/ب بأدلة متدرجة",
+          en: "Shadow, then canary, then A/B test with graduated evidence",
+        },
+        paragraphs: {
+          ar: [
+            "استراتيجيات نشر نموذج متدرجة مخاطرة: ظل يستقبل حركة حقيقية ويتنبأ بلا أثر مستخدم لمقارنة إصدارين، وكناري نسبة صغيرة مستخدمين بمراقبة أخطاء ومقاييس عمل وتراجع آلي، واختبار أ/ب عشوائي محكوم يقيس أثر قرار سببيًا بمدة وحجم عينة مخططين. في الكود مراحل حركة وبوابات؛ قفز لإنتاج كامل بنموذج جديد مقامرة. ومقاييس نجاح تعلن قبل تجربة حتى لا تصيد نتيجة.",
+            "وحماية مستخدمين بحدود ضرر وإيقاف مبكر عند تدهور شريحة أو مقياس أمان. وتسجيل تعرض كل مستخدم لإصدار لتحليل عادل. وتراجع فوري لإصدار سابق بلا إعادة تدريب. نشر متدرج يحول إطلاق نموذج لتجربة محكومة بأدلة، فيتعلم فريق بأقل مخاطرة مستخدمين.",
+          ],
+          en: [
+            "Model deployment strategies graduated by risk: shadow receives real traffic and predicts without user effect to compare two versions, canary is a small user percentage monitoring errors and business metrics with automatic rollback, and a controlled randomized A/B test measures decision effect causally with planned duration and sample size. The code shows traffic stages and gates; jumping to full production with a new model is gambling. Success metrics are declared before the experiment so results are not hunted.",
+            "Protecting users with harm limits and early stopping on slice or safety-metric degradation. Logging each user's version exposure for fair analysis. Instant rollback to a previous version without retraining. Graduated deployment turns a model launch into a governed evidence experiment, so the team learns with least user risk.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "stages = [(\"shadow\", 0, \"compare predictions, no user effect\"),\n          (\"canary\", 5, \"watch errors + business metric\"),\n          (\"expand\", 25, \"gates pass\"),\n          (\"full\", 100, \"previous version ready to rollback\")]\nfor name, pct, note in stages:\n    print(f\"{name:8s} {pct:3d}% users  {note}\")",
+          explanation: {
+            ar: "مراحل ظل وكناري وتوسع وكامل بنسب مستخدمين وبوابات تجعل إطلاق نموذج تجربة محكومة قابلة تراجع.",
+            en: "Shadow, canary, expand, and full stages with user percentages and gates make a model launch a governed rollbackable experiment.",
+          },
+          expectedOutput: "shadow     0% users  compare predictions, no user effect\ncanary     5% users  watch errors + business metric\nexpand    25% users  gates pass\nfull     100% users  previous version ready to rollback",
         },
       },
     ],

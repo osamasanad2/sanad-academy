@@ -199,6 +199,31 @@ export const googleCloudUnit2Part2Lessons: CourseLesson[] = [
             "dataproc cluster created with max-idle; composer environments listed",
         },
       },
+      {
+        title: {
+          ar: "خط بيانات دفعي وتدفقي بخطوات قابلة إعادة",
+          en: "Batch and streaming data pipeline with rerunnable steps",
+        },
+        paragraphs: {
+          ar: [
+            "خطوط بيانات سحابية تنقل وتحول بيانات بمصدر ووجهة وجدولة ومراقبة جودة. Dataflow بBeam لتدفق ودفعي مدارة بتوسع، وDataproc لSpark وHadoop قائمة، وComposer تنسيق مهام بجدولة واعتماديات. في الكود هيكل خط تدفقي بنافذة زمنية وتجميع؛ بيانات متأخرة ونوافذ وعلامات مائية مفاهيم تدفق تحدد اكتمال نتيجة. وخط دفعي قابل إعادة تشغيل بنفس مدخل ينتج نفس مخرج بلا تكرار.",
+            "وجودة بيانات بفحوص مخطط وقيم وشمول قبل تحميل مستودع، وبيانات فاشلة لعزل وفحص لا إسقاط صامت. وكلفة خط بموارد وتوسع وجدولة خارج ذروة دفعي. وسرية وصلاحيات حساب خدمة لكل خط. اختيار أداة بحجم وتدفق ومهارة فريق؛ خط بسيط مجدول قد يكفي قبل منصة تدفق معقدة.",
+          ],
+          en: [
+            "Cloud data pipelines move and transform data with source, destination, scheduling, and quality monitoring. Dataflow with Beam for managed streaming and batch with scaling, Dataproc for existing Spark and Hadoop, and Composer for task orchestration with scheduling and dependencies. The code shows a streaming pipeline structure with a time window and aggregation; late data, windows, and watermarks are streaming concepts determining result completeness. A rerunnable batch pipeline with the same input produces the same output without duplication.",
+            "Data quality with schema, value, and completeness checks before warehouse loading, and failing data quarantined for inspection, not silently dropped. Pipeline cost by resources, scaling, and off-peak batch scheduling. Confidentiality and service-account permissions per pipeline. Tool choice by volume, streaming, and team skill; a simple scheduled pipeline may suffice before a complex streaming platform.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "# Beam-style streaming sketch: window + aggregate\npipeline = [\n    \"read Pub/Sub orders\",\n    \"parse JSON, validate schema\",\n    \"window into 5-minute buckets\",\n    \"sum revenue per window\",\n    \"write to BigQuery (idempotent by window key)\",\n]\nfor step in pipeline:\n    print(\"->\", step)",
+          explanation: {
+            ar: "هيكل خط تدفقي من قراءة رسائل لنوافذ خمس دقائق وكتابة آمنة تكرار بمفتاح نافذة يوضح تدفقًا كاملًا.",
+            en: "A streaming pipeline structure from reading messages to five-minute windows and retry-safe writing by window key clarifies a complete flow.",
+          },
+          expectedOutput: "-> read Pub/Sub orders\n-> parse JSON, validate schema\n-> window into 5-minute buckets\n-> sum revenue per window\n-> write to BigQuery (idempotent by window key)",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -633,6 +658,31 @@ export const googleCloudUnit2Part2Lessons: CourseLesson[] = [
             "armor policy sanad-armor with rate-limit rule created",
         },
       },
+      {
+        title: {
+          ar: "حافة تطبيق بتوزيع وتخزين وحماية وشهادة",
+          en: "Application edge with distribution, caching, protection, and certificate",
+        },
+        paragraphs: {
+          ar: [
+            "حافة تطبيق طبقة استقبال عالمية: موازنة حمل توزع طلبات على خلفيات سليمة بفحص صحة، وCDN تخزن محتوى ثابتًا قرب مستخدمين، وDNS يوجه نطاقًا، وCloud Armor قواعد حماية وحد معدل ضد إساءة، وشهادة TLS مدارة تجدد آليًا. في الكود فحص خلفية وشهادة؛ كل طبقة بمسؤولية ومراقبة. وتخزين CDN بمفاتيح ومهل وإبطال مدروس حتى لا يقدم محتوى قديمًا حساسًا.",
+            "وHTTPS افتراضي وتحويل HTTP، وترويسات أمن، وحماية أصل خلفي من تجاوز حافة بوصول مباشر. وقواعد Armor تختبر وضع معاينة قبل حظر حتى لا تحجب عملاء شرعيين. وزمن حافة يقاس من مناطق مستخدمين حقيقية. حافة مصممة سرعة وأمن وتوافر معًا، لا مجرد IP عام أمام خادم واحد.",
+          ],
+          en: [
+            "The application edge is a global reception layer: load balancing distributes requests to healthy backends with health checks, CDN caches static content near users, DNS directs a domain, Cloud Armor provides protection rules and rate limiting against abuse, and a managed TLS certificate renews automatically. In the code, checking a backend and certificate; each layer with responsibility and monitoring. CDN caching with studied keys, TTLs, and invalidation so it does not serve sensitive stale content.",
+            "HTTPS by default with HTTP redirect, security headers, and protecting the backend origin from edge bypass by direct access. Armor rules are tested in preview mode before blocking so they do not block legitimate customers. Edge latency is measured from real user regions. A designed edge is speed, security, and availability together, not just a public IP in front of one server.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet: "gcloud compute backend-services get-health store-backend --global\n# healthStatus: HEALTHY\ngcloud compute ssl-certificates list\n# store-cert  ACTIVE  domains: store.example.com\ncurl -I https://store.example.com\n# HTTP/2 200",
+          explanation: {
+            ar: "فحص صحة خلفية وشهادة نشطة وطلب HTTPS يثبت حافة موزعة محمية بشهادة مدارة.",
+            en: "Checking backend health, an active certificate, and an HTTPS request proves a distributed edge protected by a managed certificate.",
+          },
+          expectedOutput: "HTTP/2 200",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -1063,6 +1113,31 @@ export const googleCloudUnit2Part2Lessons: CourseLesson[] = [
             en: "(1) Saved plan with exact diff. (2) Show plan for human review of create/update/delete. (3) Apply that same reviewed plan, not a surprising new one. Separating plan and apply gates change safety.",
           },
           expectedOutput: "Apply complete: resources created as planned",
+        },
+      },
+      {
+        title: {
+          ar: "خطة Terraform تراجع قبل تطبيق وحالة محمية",
+          en: "Terraform plan reviewed before apply and protected state",
+        },
+        paragraphs: {
+          ar: [
+            "Terraform بنية ككود تعلن موارد Google Cloud بملفات مرقمة إصدارات، وخطة تعرض إنشاء وتعديل وحذف قبل تطبيق، وحالة تحفظ ربط كود بموارد حقيقية. في الكود مورد دلو وخطة؛ حذف مورد إنتاجي في خطة إنذار مراجعة. وحالة بعيدة مقفلة في دلو محمي بصلاحيات ضيقة، لأن حالة تحوي بيانات حساسة وتضارب تطبيقين يفسد. ووحدات قابلة إعادة لبيئات بمتغيرات.",
+            "ومراجعة كود بنية ككود تطبيق باختبار خطة في CI وتطبيق بموافقة إنتاج. وانحراف يدوي عن كود يكشف بخطة دورية ويعالج بإعادة كود أو تبني تغيير. وأسرار لا في ملفات Terraform بل مدير أسرار ومتغيرات آمنة. تدمير بيئة تجربة واعٍ ببيانات وحماية حذف إنتاج. بنية ككود قابلية إعادة وتدقيق، بشرط انضباط حالة ومراجعة.",
+          ],
+          en: [
+            "Terraform is infrastructure as code declaring Google Cloud resources in versioned files, a plan showing create, modify, and delete before apply, and state keeping the link between code and real resources. In the code, a bucket resource and plan; deleting a production resource in a plan is a review alarm. Remote locked state in a protected bucket with narrow permissions, because state contains sensitive data and two concurrent applies corrupt. Reusable modules for environments with variables.",
+            "Reviewing infrastructure code like application code with plan testing in CI and production apply approval. Manual drift from code is revealed by periodic plan and handled by restoring code or adopting the change. Secrets not in Terraform files but Secret Manager and safe variables. Destroying a trial environment consciously with data and production deletion protection. Infrastructure as code is reproducibility and audit, provided state and review discipline.",
+          ],
+        },
+        code: {
+          language: "hcl",
+          snippet: "resource \"google_storage_bucket\" \"uploads\" {\n  name                        = \"my-store-uploads-prod\"\n  location                    = \"europe-west1\"\n  uniform_bucket_level_access = true\n  lifecycle_rule {\n    condition { age = 365 }\n    action { type = \"SetStorageClass\" storage_class = \"ARCHIVE\" }\n  }\n}\n# terraform plan  -> review create/update/delete\n# terraform apply -> only after approval",
+          explanation: {
+            ar: "مورد دلو بدورة حياة وخطة مراجعة قبل تطبيق يجعل بنية سحابية قابلة إعادة وتدقيق لا نقرات منسية.",
+            en: "A bucket resource with lifecycle and a reviewed plan before apply makes cloud infrastructure reproducible and auditable, not forgotten clicks.",
+          },
+          expectedOutput: "terraform plan reviewed, then apply",
         },
       },
     ],

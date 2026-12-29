@@ -199,6 +199,31 @@ export const googleCloudUnit3Part2Lessons: CourseLesson[] = [
           expectedOutput: "monthly review documented with owners and actions",
         },
       },
+      {
+        title: {
+          ar: "ميزانية وتنبيه ووسوم تكشف هدرًا بمالك",
+          en: "Budget, alert, and labels revealing waste with an owner",
+        },
+        paragraphs: {
+          ar: [
+            "كلفة سحابية FinOps رؤية ومسؤولية: ميزانيات بحدود وتنبيهات نسب إنفاق، ووسوم مشروع وبيئة ومالك على موارد، وتقارير كلفة لكل خدمة. في الكود فحص موارد خاملة ووسوم؛ آلة تجربة منسية وقرص يتيم وIP محجوز هدر صامت. وحقوق حجم بقياس استخدام فعلي، والتزامات خصم لأحمال ثابتة بعد ثبات نمط، وإطفاء بيئات تطوير ليلًا بجدولة.",
+            "ومراجعة شهرية بمالك كل خدمة تقرر إبقاء أو تقليص أو حذفًا، بكلفة مقابل قيمة عمل لا تقشف أعمى يكسر موثوقية. وتنبيه شذوذ إنفاق يصيد تسريب مفاتيح تعدين أو خطأ توسع مبكرًا. وكلفة لكل مستخدم أو طلب تربط نموًا بهامش. سحابة مرنة بلا حوكمة كلفة فاتورة مفاجئة، وبحوكمة ميزة تنافسية.",
+          ],
+          en: [
+            "Cloud cost FinOps is visibility and responsibility: budgets with limits and spend-percentage alerts, project, environment, and owner labels on resources, and cost reports per service. In the code, checking idle resources and labels; a forgotten trial machine, orphan disk, and reserved IP are silent waste. Rightsizing by actual usage measurement, discount commitments for steady workloads after pattern stability, and scheduling development environments off at night.",
+            "A monthly review with each service owner deciding keep, shrink, or delete, by cost against business value, not blind austerity breaking reliability. Spend anomaly alerting catches leaked-key mining or scaling error early. Cost per user or request links growth to margin. A flexible cloud without cost governance is a surprise bill, and with governance a competitive advantage.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet: "gcloud compute instances list \\\n  --format='table(name,zone,machineType.basename(),status,labels.owner)'\n# find forgotten trial machines and their owners\ngcloud compute disks list --filter='-users:*' \\\n  --format='table(name,zone,sizeGb)'\n# orphan disks costing silently",
+          explanation: {
+            ar: "سرد آلات بمالكين وأقراص يتيمة يكشف هدرًا خاملًا بمسؤول قرار حذف أو إبقاء.",
+            en: "Listing machines with owners and orphan disks reveals idle waste with a delete-or-keep decision owner.",
+          },
+          expectedOutput: "idle resources listed with owners for review",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -631,6 +656,31 @@ export const googleCloudUnit3Part2Lessons: CourseLesson[] = [
             en: "(1) Cloud Run decision, GKE rejected for single-app complexity. (2) Revisit condition by service count and network control. (3) Migration foundation, sync, shadow, gradual traffic, cutover. Decision and plan with documented rollback.",
           },
           expectedOutput: "ADR and phased migration plan accepted",
+        },
+      },
+      {
+        title: {
+          ar: "معمارية بمتطلبات ومقايضات موثقة وترحيل مرحلي",
+          en: "Architecture with requirements, documented tradeoffs, and phased migration",
+        },
+        paragraphs: {
+          ar: [
+            "تصميم معمارية يبدأ متطلبات: مستخدمون وحمل وزمن وتوافر وبيانات وتنظيم وميزانية وفريق، ثم خدمات مدارة تناسب كل حاجة بأقل تشغيل. في الكود هيكل قرار معماري ADR بسياق وخيارات وقرار وعواقب؛ توثيق لماذا اخترنا Cloud Run لا GKE يحمي فريقًا مستقبليًا من إعادة جدال أو عكس أعمى. ومقايضات كلفة وتعقيد وارتباط مزود تعلن بصدق.",
+            "وترحيل مرحلي بلا انفجار كبير: انقل خدمة عديمة حالة، وكرر بيانات وتحقق، وحول حركة تدريجيًا بتراجع. ورسم معمارية بحدود ثقة وتدفق بيانات وأسرار ونسخ. ومراجعة أمن وكلفة وموثوقية قبل بناء واسع. معمارية جيدة أبسط حل يحقق متطلبات اليوم ويترك طريق نمو، لا نسخ معمارية شركة عملاقة لحمل صغير.",
+          ],
+          en: [
+            "Architecture design starts with requirements: users, load, latency, availability, data, regulation, budget, and team, then managed services suiting each need with least operations. The code shows an architecture decision record ADR structure with context, options, decision, and consequences; documenting why we chose Cloud Run not GKE protects a future team from re-arguing or blind reversal. Cost, complexity, and vendor lock-in tradeoffs are declared honestly.",
+            "Phased migration without a big bang: move a stateless service, replicate data and verify, and shift traffic gradually with rollback. An architecture diagram with trust boundaries, data flow, secrets, and backups. Security, cost, and reliability review before wide building. Good architecture is the simplest solution meeting today's requirements leaving a growth path, not copying a giant company's architecture for a small load.",
+          ],
+        },
+        code: {
+          language: "markdown",
+          snippet: "# ADR-001: Cloud Run for store API\n## Context\nSmall team, container API, variable traffic, no cluster expertise.\n## Options\nCloud Run vs GKE vs Compute Engine.\n## Decision\nCloud Run: managed scaling, revisions, least operations.\n## Consequences\nCold starts possible; revisit GKE if many services need orchestration.",
+          explanation: {
+            ar: "سجل قرار بسياق وخيارات واختيار وعواقب يوثق مقايضة معمارية فيفهم فريق مستقبلي سببها وحدودها.",
+            en: "A decision record with context, options, choice, and consequences documents an architecture tradeoff so a future team understands its reason and limits.",
+          },
+          expectedOutput: "ADR-001 accepted: Cloud Run for store API",
         },
       },
     ],
@@ -1070,6 +1120,31 @@ export const googleCloudUnit3Part2Lessons: CourseLesson[] = [
           },
           expectedOutput:
             "capstone demo: deploy, incident, restore, security, cost proven live",
+        },
+      },
+      {
+        title: {
+          ar: "منصة متجر سحابية كاملة بأدلة تشغيل وكلفة",
+          en: "Complete cloud store platform with operations and cost evidence",
+        },
+        paragraphs: {
+          ar: [
+            "مشروع ختامي منصة متجر على Google Cloud: مشروعان بيئة، وCloud Run تطبيق، وCloud SQL خاص بنسخ، وتخزين ملفات خاص بروابط موقعة، وPub/Sub طلبات بعامل، وأسرار مدارة، وCI/CD باختبار وبوابة، ومراقبة وتنبيه SLO، وميزانية ووسوم كلفة، وبنية ككود. في الكود روبرك تقييم؛ رحلة مستخدم واستعادة وتراجع مجربة بأدلة أرقام وسجلات. عرض بمعمارية وقرارات ومقايضات وكلفة شهرية مقدرة.",
+            "وحد قبول بحد أدنى أمن ونسخ ومراقبة لا واجهة جميلة فقط. ووثّق تشغيلًا كأن مناوبًا جديدًا يستلم: نشر وتراجع واستعادة وتنبيه وكلفة. محفظة سحابية كاملة تثبت تصميمًا وتشغيلًا مسؤولًا لا نقر خدمات متناثرة. بعد كورس، انشر مشروعًا حقيقيًا صغيرًا بميزانية صارمة وراقب كلفة وموثوقية شهرًا.",
+          ],
+          en: [
+            "A capstone store platform on Google Cloud: two environment projects, Cloud Run app, private Cloud SQL with backups, private file storage with signed URLs, Pub/Sub orders with a worker, managed secrets, CI/CD with tests and a gate, monitoring and SLO alerting, budget and cost labels, and infrastructure as code. The code shows an evaluation rubric; a user journey, recovery, and rollback tested with number and log evidence. Present with architecture, decisions, tradeoffs, and estimated monthly cost.",
+            "An acceptance minimum of security, backup, and monitoring, not just a pretty interface. Document operations as if a new on-call receives it: deployment, rollback, recovery, alerting, and cost. A complete cloud portfolio proves responsible design and operation, not scattered service clicking. After the course, deploy a small real project with a strict budget and monitor cost and reliability for a month.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "rubric = {\"architecture + IAM\": 20, \"app + data services\": 25,\n          \"security + secrets\": 15, \"CI/CD + rollback\": 15,\n          \"observability + DR drill\": 15, \"cost governance\": 10}\nscores = {\"architecture + IAM\": 18, \"app + data services\": 23,\n          \"security + secrets\": 14, \"CI/CD + rollback\": 14,\n          \"observability + DR drill\": 13, \"cost governance\": 9}\nprint(\"capstone score:\", sum(scores.values()), \"/\", sum(rubric.values()))",
+          explanation: {
+            ar: "روبرك منصة سحابية من معمارية وأمن لنشر واستعادة وكلفة يجعل مشروعًا ختاميًا قابل تقييم تشغيلي شامل.",
+            en: "A cloud platform rubric from architecture and security to deployment, recovery, and cost makes the capstone comprehensively operationally assessable.",
+          },
+          expectedOutput: "capstone score: 91 / 100",
         },
       },
     ],

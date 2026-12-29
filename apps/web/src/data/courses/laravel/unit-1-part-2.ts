@@ -678,6 +678,31 @@ export const laravelUnit1Part2Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "تجربة بيدك: اكسر النموذج بثلاث طرق وشاهد رد الخادم",
+          en: "Try it yourself: break the form three ways and watch the server respond",
+        },
+        paragraphs: {
+          ar: [
+            "التحقق يُفهم عندما تراه يرفض. جرّب ثلاث هجمات صغيرة على نموذج إنشاء مقال: أولًا اترك العنوان فارغًا واضغط إرسال، ستعود للصفحة نفسها مع رسالة عربية تحت الحقل وقيمك القديمة محفوظة في بقية الحقول، لأن Laravel يخزّن الأخطاء والقيم في الجلسة لطلب واحد. ثانيًا أرسل نفس الطلب بأداة خارج المتصفح كـcurl متجاوزًا تحقق HTML5 تمامًا؛ ستجد الرد 422 مع أخطاء JSON لكل حقل، وهذا يثبت أن تحقق المتصفح راحة للمستخدم الصادق فقط، بينما حارس البوابة الحقيقي على الخادم. ثالثًا حاول إرسال حقل إضافي غير معلن مثل is_admin=1؛ لن يصل إلى النموذج لأن validated() يعيد الحقول المعلنة في القواعد فقط، فتُقطع محاولة تصعيد الصلاحية بصمت.",
+            "الآن اقرأ الكود سطرًا سطرًا: القاعدة required تعني أن الحقل يجب أن يوجد وألا يكون فارغًا، وstring تعني نصًا لا مصفوفة، وmax:255 حد أقصى للطول يحمي قاعدة البيانات والعرض معًا. قاعدة unique:posts,slug تعني ألا يتكرر الرابط المختصر بين المقالات، وعند التحديث نضيف تجاهل المقال الحالي حتى لا يرفض حفظه دون تغيير. أما tag_ids.* فتعني طبّق القاعدة على كل عنصر داخل المصفوفة لا على المصفوفة نفسها. اكتب اختبارًا صغيرًا لكل قاعدة ترفض ولكل قاعدة تقبل؛ قاعدة بلا اختبار رفض قد تكون ميتة وأنت تظنها تحميك.",
+          ],
+          en: [
+            "Validation is understood when you watch it refuse. Try three small attacks on the create-post form: first leave the title empty and submit; you return to the same page with an Arabic message under the field and your old values preserved elsewhere, because Laravel stores errors and input in the session for one request. Second, send the same request with a tool outside the browser such as curl, bypassing HTML5 validation entirely; the response is 422 with JSON errors per field, proving browser validation is only comfort for honest users while the real gatekeeper sits on the server. Third, send an extra undeclared field such as is_admin=1; it never reaches the model because validated() returns only fields declared in the rules, silently cutting off the privilege-escalation attempt.",
+            "Now read the code line by line: required means the field must exist and be non-empty, string means text not an array, and max:255 caps length protecting both database and display. The rule unique:posts,slug means the slug must not repeat across posts, and on update we ignore the current post so saving it unchanged is not rejected. And tag_ids.* means apply the rule to each element inside the array, not the array itself. Write a small test for each rule rejecting and each rule accepting; a rule with no rejection test may be dead while you believe it protects you.",
+          ],
+        },
+        code: {
+          language: "php",
+          snippet: "<?php\n// StorePostRequest::rules()\nreturn [\n    'title'   => ['required', 'string', 'max:255'],\n    'slug'    => ['required', 'string', 'max:255',\n                  Rule::unique('posts', 'slug')->ignore($this->route('post'))],\n    'body'    => ['required', 'string', 'min:50'],\n    'tag_ids' => ['array'],\n    'tag_ids.*' => ['integer', 'exists:tags,id'],\n];\n// Controller: Post::create($request->validated());",
+          explanation: {
+            ar: "كل حقل له قواعد معلنة، وunique تتجاهل المقال الحالي عند التحديث، وtag_ids.* تتحقق من كل وسم على حدة، ولا يمر للنموذج إلا ما خرج من validated().",
+            en: "Every field has declared rules, unique ignores the current post on update, tag_ids.* validates each tag individually, and only validated() output reaches the model.",
+          },
+          expectedOutput: "empty title (browser) -> back with Arabic error + old values\ncurl without title -> 422 {\"errors\":{\"title\":[\"...\"]}}\nPOST with is_admin=1 -> field silently dropped, post created as normal",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -1140,6 +1165,31 @@ export const laravelUnit1Part2Lessons: CourseLesson[] = [
             ar: "اجتز اختبار الوحدة ببوابة 60% وراجع أخطاءك؛ المصادقة و`API` يبنيان على هذه الأساسيات مباشرة.",
             en: "Pass the unit exam at the 60% gate and review mistakes; auth and API build directly on these foundations.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "يوم التسليم: فحص المدونة كأنك مستخدم غريب",
+          en: "Delivery day: auditing the blog as a stranger would",
+        },
+        paragraphs: {
+          ar: [
+            "قبل اعتبار مشروع الوحدة منتهيًا، تصرّف كغريب لا يعرف شيفرتك. امسح قاعدة البيانات وأعد بناءها بأمر واحد migrate:fresh --seed، فإذا احتاج المشروع خطوات يدوية غير موثقة فهو غير قابل للتسليم. افتح صفحة القائمة وعدّ الاستعلامات في شريط التصحيح أو السجل، ثم ضاعف المقالات من عشرة إلى مئة وأعد العدّ؛ الرقم الثابت يعني أن التحميل المسبق يعمل، والرقم المتنامي يعني مشكلة N+1 تسللت، أي استعلام إضافي لكل مقال لجلبه مؤلفه ووسومه. جرّب البحث بكلمة غير موجودة وتأكد أن حالة فراغ مفهومة تظهر لا صفحة مكسورة، وافتح رابط مقال محذوف ناعمًا وتأكد أن الرد 404 لا خطأ خادم.",
+            "ثم اكتب في README ثلاث فقرات قصيرة فقط: كيف يُشغَّل المشروع من استنساخ نظيف، وما القرارات الثلاثة التي اتخذتها ولماذا (مثل ربط المقال بـslug بدل الرقم، والحذف الناعم بدل النهائي)، وما حدوده الصريحة وأهمها غياب المصادقة حتى الوحدة الثانية. هذه الصراحة ليست ضعفًا؛ المراجع المحترف يثق بمن يعرف حدود عمله. أخيرًا صوّر لقطتين: القائمة وصفحة مقال، وضعهما في README، لأن أول ما يراه صاحب عمل هو الصورة لا الشيفرة. مشروع صغير يمر بهذا الفحص كاملًا أقوى في معرض أعمالك من مشروع ضخم ينهار عند أول إعادة بناء.",
+          ],
+          en: [
+            "Before calling the unit project done, act as a stranger who does not know your code. Wipe the database and rebuild it with one command, migrate:fresh --seed; if the project needs undocumented manual steps, it is not deliverable. Open the list page and count queries in the debug bar or log, then grow posts from ten to a hundred and count again; a constant number means eager loading works, a growing number means an N+1 problem crept in, one extra query per post for its author and tags. Search for a word that does not exist and confirm a clear empty state appears, not a broken page, and open a soft-deleted post's URL and confirm the response is 404, not a server error.",
+            "Then write just three short paragraphs in the README: how to run the project from a clean clone, the three decisions you made and why (such as binding posts by slug instead of id, and soft delete instead of permanent), and its explicit limits, chiefly no authentication until unit two. This honesty is not weakness; a professional reviewer trusts someone who knows their work's limits. Finally take two screenshots, the list and a post page, and put them in the README, because the first thing an employer sees is the picture, not the code. A small project passing this whole audit is stronger in your portfolio than a huge one collapsing at the first rebuild.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet: "php artisan migrate:fresh --seed   # rebuild from zero, one command\nphp artisan route:list --name=posts  # every blog route, named\n# open /posts with 10 posts, note query count; seed 100, recount\nphp artisan tinker --execute=\"echo App\\\\Models\\\\Post::count();\"",
+          explanation: {
+            ar: "إعادة البناء بأمر واحد تثبت قابلية التسليم، وقائمة المسارات المسماة تثبت أن كل رابط مولّد بالاسم، ومقارنة عدد الاستعلامات قبل التكبير وبعده تكشف N+1 إن وُجدت.",
+            en: "One-command rebuild proves deliverability, the named route list proves every link is generated by name, and comparing query counts before and after scaling exposes any N+1.",
+          },
+          expectedOutput: "migrate:fresh --seed -> tables rebuilt, 1 author, 10 posts, tags\n/posts with 10 posts -> 4 queries; with 100 posts -> still 4 queries\ndeleted post URL -> 404",
         },
       },
     ],

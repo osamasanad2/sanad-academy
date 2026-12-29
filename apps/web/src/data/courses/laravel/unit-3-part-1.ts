@@ -221,6 +221,31 @@ export const laravelUnit3Part1Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "اكتب اختبارك الأول من الصفر واكسره عمدًا",
+          en: "Write your first test from scratch and break it on purpose",
+        },
+        paragraphs: {
+          ar: [
+            "أفضل طريقة لتعلم الاختبار أن تكتب واحدًا صغيرًا ثم تراه يفشل لسبب صحيح. ابدأ بسيناريو واحد بجملة عربية: «غير المالك لا يستطيع تعديل مقال غيره». ترجمها سطرًا سطرًا: المصنع يبني مالكًا ومقالًا له، ومصنع آخر يبني غريبًا، ثم actingAs تجعلك تتصرف كالغريب، وطلب PUT لمسار التحديث، والتأكيد assertForbidden يعني توقّع 403، وأخيرًا تأكيد قاعدة بيانات أن العنوان لم يتغير فعلًا. شغّل الاختبار فينجح، ثم اكسر السياسة عمدًا بجعلها تعيد true دائمًا وأعد التشغيل؛ يجب أن يفشل الاختبار فورًا. هذا الفشل هو قيمته: اختبار لا يفشل عند كسر القانون لا يحمي شيئًا.",
+            "ثم وسّع الشبكة بترتيب الخطر لا بترتيب السهولة: صلاحيات الملكية أولًا لأنها أمان، ثم تحقق النماذج لأنها بوابة البيانات، ثم قدرات رموز API، ثم آثار الطابور والإشعارات بالوهميات. كل اختبار يبني بياناته بمصانع ولا يعتمد على بذرة مشتركة، لأن اختبارًا يعتمد على حالة تركها غيره يفشل عشوائيًا ويُعطَّل قريبًا. وشغّل المجموعة كاملة قبل كل دفع؛ دقيقة اختبار اليوم أرخص من ساعة تصحيح في إنتاج غدًا. تذكّر أن التغطية نسبة إرشادية: عشرة اختبارات على مسارات حرجة خير من مئة على دوال تافهة.",
+          ],
+          en: [
+            "The best way to learn testing is to write one small test and watch it fail for the right reason. Start with one scenario in a plain sentence: 'a non-owner cannot edit someone else's post.' Translate it line by line: a factory builds an owner and their post, another factory builds a stranger, actingAs makes you act as the stranger, a PUT request hits the update route, assertForbidden expects 403, and finally a database assertion that the title truly did not change. Run the test and it passes, then break the policy deliberately by making it always return true and rerun; the test must fail immediately. That failure is its value: a test that does not fail when the law is broken protects nothing.",
+            "Then widen the net in order of danger, not ease: ownership policies first because they are security, then form validation because it is the data gate, then API token abilities, then queue and notification effects with fakes. Each test builds its data with factories and depends on no shared seed, because a test depending on state left by another fails randomly and gets disabled soon. Run the full suite before every push; a minute of testing today is cheaper than an hour of debugging in production tomorrow. Remember coverage is a guiding ratio: ten tests on critical paths beat a hundred on trivial functions.",
+          ],
+        },
+        code: {
+          language: "php",
+          snippet: "<?php\n// tests/Feature/PostPolicyTest.php\nuse App\\Models\\Post;\nuse App\\Models\\User;\n\nit('forbids a non-owner from updating a post', function () {\n    $owner = User::factory()->create();\n    $stranger = User::factory()->create();\n    $post = Post::factory()->for($owner, 'author')->create(['title' => 'Original']);\n\n    $this->actingAs($stranger)\n        ->put(route('posts.update', $post), ['title' => 'Hacked', 'slug' => $post->slug, 'body' => str_repeat('x', 60)])\n        ->assertForbidden();\n\n    $this->assertDatabaseHas('posts', ['id' => $post->id, 'title' => 'Original']);\n});",
+          explanation: {
+            ar: "المصانع تبني الفاعلين والمقال، وactingAs يتصرف كالغريب، والتأكيدان يثبتان الرفض 403 وأن قاعدة البيانات لم تُمس، فالاختبار يثبت سلوكًا وأثرًا معًا.",
+            en: "Factories build the actors and post, actingAs acts as the stranger, and the two assertions prove both the 403 refusal and that the database was untouched, so the test proves behavior and effect together.",
+          },
+          expectedOutput: "php artisan test --filter=PostPolicyTest -> 1 passed\nbreak policy to always true -> same test FAILS (expected 403, got 302)",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -678,6 +703,31 @@ export const laravelUnit3Part1Lessons: CourseLesson[] = [
             ar: "واجهة منفصلة لمدونة فريق `PHP` دين تشغيل يومي؛ أخف حل يكفي تفاعلًا حقيقيًا مقاسًا.",
             en: "A separate frontend for a PHP-team blog is daily operating debt; the lightest solution sufficing measured real interaction.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "قرار عملي: ثلاث شاشات وثلاثة اختيارات مختلفة",
+          en: "A practical decision: three screens, three different choices",
+        },
+        paragraphs: {
+          ar: [
+            "بدل حفظ تعريفات، خذ ثلاث شاشات من منصة المحتوى نفسها وقرر لكل واحدة. صفحة مقال عامة يقرأها زوار ومحركات بحث: Blade خادمي بسيط، لأن المحتوى ثابت تقريبًا وسرعة أول عرض وSEO أهم من التفاعلية. لوحة تحكم الكاتب فيها بحث فوري وتصفية وترقيم يتغير بلا إعادة تحميل، وفريقك PHP فقط: Livewire، لأن كل تفاعل طلب خادمي صغير يعيد عرض المكون، وتبقى الصلاحيات والتحقق على الخادم كما تعلمتها. محرر مقالات غني بسحب وإفلات ومعاينة حية وحالة عميل معقدة، وعندك مطور Vue: Inertia، لأن حالة المتصفح هنا هي المنتج نفسه وتستحق مكدس JavaScript كاملًا.",
+            "لاحظ أن الاختيارات الثلاثة تعيش في تطبيق Laravel واحد بلا تناقض؛ الخطر ليس التنوع بل اختيار أثقل أداة لأبسط شاشة. اسأل عن كل شاشة أربعة أسئلة: هل تحتاج SEO؟ هل حالتها في المتصفح معقدة فعلًا؟ ما مهارة الفريق الحالية؟ وكم تفاعلًا دقيقًا في الدقيقة سيتحمل الخادم؟ إجاباتك ترسم الاختيار بنفسها. وابدأ دائمًا بالأخف الذي يجتاز الحاجة، لأن الصعود لاحقًا من Blade إلى Livewire أسهل بكثير من النزول من تطبيق منفصل كامل اكتشفت أنك لم تحتجه.",
+          ],
+          en: [
+            "Instead of memorizing definitions, take three screens from the same content platform and decide for each. A public article page read by visitors and search engines: simple server-side Blade, because content is nearly static and first-render speed plus SEO matter more than interactivity. The author's dashboard with live search, filtering, and pagination changing without reload, and your team is PHP-only: Livewire, because each interaction is a small server request re-rendering the component, and authorization and validation stay on the server as you learned. A rich article editor with drag-and-drop, live preview, and complex client state, and you have a Vue developer: Inertia, because browser state here is the product itself and deserves a full JavaScript stack.",
+            "Notice the three choices live in one Laravel application without contradiction; the danger is not variety but choosing the heaviest tool for the simplest screen. Ask four questions of every screen: does it need SEO? Is its browser state truly complex? What is the team's current skill? And how many fine-grained interactions per minute will the server bear? Your answers draw the choice themselves. Always start with the lightest option that passes the need, because climbing later from Blade to Livewire is far easier than descending from a full separate application you discovered you never needed.",
+          ],
+        },
+        code: {
+          language: "php",
+          snippet: "<?php\n// Same Laravel app, three screens, three tools:\n// 1) Public article  -> Blade (SEO, static)\nRoute::get('/posts/{post:slug}', [PostController::class, 'show']);\n// 2) Author dashboard -> Livewire component (PHP team, live filter)\nRoute::get('/dashboard', PostSearch::class)->middleware('auth');\n// 3) Rich editor -> Inertia + Vue (complex client state)\nRoute::get('/editor/{post}', fn (Post $post) =>\n    Inertia::render('Editor', ['post' => new PostResource($post)]))\n    ->middleware('auth');",
+          explanation: {
+            ar: "ثلاثة مسارات في تطبيق واحد: Blade للمحتوى العام، ومكون Livewire للوحة تفاعلية بفريق PHP، وInertia لمحرر غني الحالة، وكلها خلف نفس المصادقة والسياسات.",
+            en: "Three routes in one app: Blade for public content, a Livewire component for an interactive PHP-team dashboard, and Inertia for a state-rich editor, all behind the same auth and policies.",
+          },
+          expectedOutput: "GET /posts/my-article -> server-rendered HTML, indexable\n/dashboard typing -> list filters live, no full reload\n/editor/5 -> Vue app shell with post props from Laravel",
         },
       },
     ],
@@ -1141,6 +1191,31 @@ export const laravelUnit3Part1Lessons: CourseLesson[] = [
             ar: "كلاس ملموس بتبعيات ملموسة يبنى تلقائيًا؛ ربط صريح لواجهات وتهيئة خاصة فقط.",
             en: "A concrete class with concrete dependencies builds automatically; explicit binding only for interfaces and special construction.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "تتبّع الحاوية وهي تبني خدمة النشر أمامك",
+          en: "Watch the container build the publishing service in front of you",
+        },
+        paragraphs: {
+          ar: [
+            "الحاوية تبدو سحرًا حتى تتبّعها. عندما يصل طلب نشر، ينظر Laravel في توقيع دالة المتحكم فيجد أنها تطلب StorePostRequest وخدمة PublishPost. يبني الطلب ويتحقق منه، ثم يبني الخدمة: ينظر في منشئها فيجدها تطلب واجهة Notifier، وهي واجهة لا تُبنى مباشرة، فيرجع لربط المزوّد الذي يقول: في الإنتاج MailNotifier وفي التطوير LogNotifier، فيبني المناسب ويحقنه في الخدمة، ثم يحقن الخدمة في المتحكم. كل هذا من توقيعات معلنة فقط، بلا سطر بناء يدوي واحد منك. لهذا يقال إن التبعية المعلنة في التوقيع عقد تقرؤه الحاوية وتقرؤه أنت ويقرؤه الاختبار.",
+            "والآن قيمة الواجهة عمليًا: في الاختبار تربط Notifier بوهمية تسجّل الرسائل بدل إرسالها، فتختبر عملية النشر كاملة بلا بريد حقيقي وبلا تعديل سطر في الخدمة. ولو غيّرت مزوّد البريد غدًا عدّلت الربط في المزوّد فقط. القاعدة التي تحميك من الإفراط: أنشئ واجهة عندما يوجد تنفيذان حقيقيان أو حاجة اختبار حقيقية، لا لكل كلاس احتياطًا؛ واجهة بتنفيذ واحد أبدي طبقة بلا فائدة. وبالمثل المستودع فوق Eloquent لا يُضاف حتى يؤلمك تكرار استعلامات معقدة فعلًا. المعمارية الجيدة هي أقل طبقات تحل ألمًا مقاسًا.",
+          ],
+          en: [
+            "The container looks like magic until you trace it. When a publish request arrives, Laravel reads the controller method signature and finds it asks for StorePostRequest and the PublishPost service. It builds and validates the request, then builds the service: reading its constructor it finds a Notifier interface, which cannot be built directly, so it consults the provider binding saying MailNotifier in production and LogNotifier in development, builds the right one and injects it into the service, then injects the service into the controller. All of this from declared signatures alone, without one manual construction line from you. That is why a dependency declared in a signature is a contract read by the container, by you, and by the test.",
+            "Now the interface's practical value: in tests you bind Notifier to a fake that records messages instead of sending, so you test the whole publishing operation with no real mail and no change to the service. If you switch mail providers tomorrow, you edit only the provider binding. The rule protecting you from excess: create an interface when two real implementations exist or a real testing need exists, not for every class just in case; an interface with one eternal implementation is a useless layer. Likewise a repository over Eloquent is not added until repeated complex queries actually hurt. Good architecture is the fewest layers solving measured pain.",
+          ],
+        },
+        code: {
+          language: "php",
+          snippet: "<?php\n// Controller signature is the contract the container reads:\npublic function store(StorePostRequest $request, PublishPost $publish)\n{\n    $post = $publish->handle($request->user(), $request->validated());\n    return redirect()->route('posts.show', $post);\n}\n// Service declares its own dependency:\nfinal class PublishPost {\n    public function __construct(private Notifier $notifier) {}\n}\n// Test swaps the implementation, service untouched:\n$this->app->instance(Notifier::class, new FakeNotifier);",
+          explanation: {
+            ar: "الحاوية تقرأ التوقيعات وتبني السلسلة كاملة، والواجهة تتيح تبديل التنفيذ في الاختبار والتطوير والإنتاج دون لمس خدمة النشر.",
+            en: "The container reads signatures and builds the whole chain, and the interface lets implementations swap across test, development, and production without touching the publishing service.",
+          },
+          expectedOutput: "production publish -> MailNotifier sends real mail\nlocal publish -> LogNotifier writes to log only\ntest publish -> FakeNotifier records, assertion passes, no mail",
         },
       },
     ],

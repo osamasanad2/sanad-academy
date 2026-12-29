@@ -200,6 +200,31 @@ export const googleCloudUnit3Part1Lessons: CourseLesson[] = [
             "SLO dashboard: budget 42% remaining, releases allowed",
         },
       },
+      {
+        title: {
+          ar: "سجل ومقياس وتنبيه SLO بلا إزعاج منهك",
+          en: "Log, metric, and SLO alerting without exhausting noise",
+        },
+        paragraphs: {
+          ar: [
+            "مراقبة Google Cloud سجلات مركزية بمستويات وسياق، ومقاييس خدمات وتطبيق، وتتبع طلبات عبر خدمات، ولوحات وتنبيهات. تنبيه على أعراض مستخدم ومعدل احتراق SLO لا كل خطأ عابر. في الكود استعلام سجلات أخطاء خدمة بزمن؛ سجل منظم بمعرّف طلب يربط طبقات. واحتفاظ سجلات بطبقات كلفة وتصدير أرشيف لامتثال. وبيانات حساسة لا تسجل أسرارًا أو شخصية بلا حاجة.",
+            "ولوحة لكل خدمة بصحة وزمن وأخطاء وموارد واعتماديات، ومراجعة تنبيهات صامتة أو مزعجة دوريًا. ودليل تشغيل مرتبط بتنبيه يختصر استجابة ليلية. وهدف SLO بميزانية خطأ توجه إطلاقًا وموثوقية. مراقبة ناضجة تجيب هل مستخدم يتألم وأين ولماذا، بلا إغراق مناوب بإنذارات لا فعل لها.",
+          ],
+          en: [
+            "Google Cloud observability is centralized logs with levels and context, service and application metrics, request tracing across services, dashboards, and alerts. Alerting on user symptoms and SLO burn rate, not every passing error. In the code, querying service error logs by time; a structured log with request id links tiers. Log retention in cost tiers and archive export for compliance. Sensitive data does not log secrets or personal data without need.",
+            "A dashboard per service with health, latency, errors, resources, and dependencies, and periodic review of silent or noisy alerts. A runbook linked to an alert shortens night response. An SLO objective with error budget directs release and reliability. Mature observability answers whether the user is hurting, where, and why, without drowning on-call in actionless alarms.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet: "gcloud logging read \\\n  'resource.type=\"cloud_run_revision\" AND severity>=ERROR' \\\n  --limit=20 --freshness=1h \\\n  --format='table(timestamp,severity,textPayload)'\n# recent service errors with timestamps for diagnosis",
+          explanation: {
+            ar: "استعلام سجلات أخطاء خدمة بزمن وحد يبدأ تشخيصًا من دليل حديث لا تخمين طبقة.",
+            en: "Querying service error logs by time with a limit starts diagnosis from recent evidence, not layer guessing.",
+          },
+          expectedOutput: "recent ERROR logs listed with timestamps",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -631,6 +656,31 @@ export const googleCloudUnit3Part1Lessons: CourseLesson[] = [
             en: "(1) Organization policies effective on project reviewing preventive guardrails. (2) Project IAM policy auditing broad roles. Prevention and audit together, neither alone.",
           },
           expectedOutput: "org policies and IAM bindings listed for review",
+        },
+      },
+      {
+        title: {
+          ar: "أسرار مدارة بمفاتيح تدور ووصول يراجع",
+          en: "Managed secrets with rotating keys and reviewed access",
+        },
+        paragraphs: {
+          ar: [
+            "أمن سحابي متقدم أسرار في Secret Manager بإصدارات وصلاحية وصول لكل خدمة وتدوير مجدول، لا متغيرات مكشوفة أو ملفات مستودع. تشفير KMS بمفاتيح مدارة وسياسة تدوير وصلاحية استخدام منفصلة عن إدارة مفاتيح. في الكود إنشاء سر ومنح خدمة وصولًا ضيقًا؛ تسريب سر يعني تدويرًا وإلغاء إصدار قديم وفحص سجل وصول. وسياسات منظمة تمنع خدمات ومناطق ومفاتيح خارجية غير معتمدة.",
+            "ومحيط خدمة VPC-SC يعزل بيانات حساسة من تسريب لخارج مشاريع معتمدة، بتعقيد يبرره تنظيم صارم. ومراجعة وصول دورية بحسابات خاملة وأدوار واسعة ومفاتيح قديمة. وفحص وضع أمني واكتشاف بيانات حساسة في تخزين. أمن طبقات هوية وشبكة وتشفير وتدقيق، لا منتج واحد سحري. كل ضابط بمالك ومراجعة ودليل عمل عند حادثة.",
+          ],
+          en: [
+            "Advanced cloud security keeps secrets in Secret Manager with versions, access permission per service, and scheduled rotation, not exposed variables or repository files. KMS encryption with managed keys, rotation policy, and key-use permission separate from key management. In the code, creating a secret and granting a service narrow access; a leaked secret means rotation, disabling the old version, and checking the access log. Organization policies prevent unapproved services, regions, and external keys.",
+            "A VPC-SC service perimeter isolates sensitive data from exfiltration outside approved projects, with complexity justified by strict regulation. Periodic access review for dormant accounts, broad roles, and old keys. Security posture scanning and sensitive-data discovery in storage. Security is identity, network, encryption, and audit layers, not one magic product. Every control with an owner, review, and incident runbook.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet: "printf 'db-password-value' | gcloud secrets create db-password --data-file=-\ngcloud secrets add-iam-policy-binding db-password \\\n  --member='serviceAccount:store-api@my-store-prod.iam.gserviceaccount.com' \\\n  --role='roles/secretmanager.secretAccessor'\n# only this service can read this secret; rotate by adding a new version",
+          explanation: {
+            ar: "إنشاء سر ومنح حساب خدمة واحد دور وصول ضيق يجعل تدويرًا وإلغاء إصدار ممكنين بلا كشف عام.",
+            en: "Creating a secret and granting one service account a narrow accessor role makes rotation and version disabling possible without public exposure.",
+          },
+          expectedOutput: "secret db-password created; accessor granted to store-api only",
         },
       },
     ],
@@ -1073,6 +1123,31 @@ export const googleCloudUnit3Part1Lessons: CourseLesson[] = [
             "candidate revision at 10% traffic, monitoring errors and latency",
         },
       },
+      {
+        title: {
+          ar: "خط بناء يختبر ويفحص ويدفع صورة موسومة",
+          en: "Build pipeline testing, scanning, and pushing a tagged image",
+        },
+        paragraphs: {
+          ar: [
+            "نشر مستمر Cloud Build خطوات بناء واختبار وفحص ودفع صورة لمستودع Artifact Registry بوسم إصدار، ثم نشر ببوابة موافقة إنتاج وتراجع مراجعة سابقة. في الكود ملف خط مختصر؛ فشل اختبار يوقف دفع صورة فاسدة. وحساب خدمة بناء بصلاحيات دنيا وأسرار قصيرة، وذاكرة بناء تسرع بلا تسريب. ومصدر بناء وتوقيع صورة يثبتان ما نشر ومن أي كود.",
+            "وبيئة تجريبية تنشر آليًا واختبار دخان رحلة مستخدم، وإنتاج تدريجي بحركة ومراقبة أخطاء. وفرع محمي ومراجعة كود وفحص اعتماديات في خط. وتراجع مجرب بزمن لا نظرية. CI/CD ناضج يجعل نشرًا صغيرًا متكررًا آمنًا، فيقل خطر دفعات ضخمة نادرة. أتمتة بلا اختبارات جيدة تسرع نشر أخطاء فقط.",
+          ],
+          en: [
+            "Continuous deployment with Cloud Build steps building, testing, scanning, and pushing an image to Artifact Registry with a version tag, then deploying with a production approval gate and previous-revision rollback. The code shows a shortened pipeline file; a test failure stops pushing a corrupt image. A build service account with minimal permissions and short secrets, and build cache speeding without leakage. Build provenance and image signing prove what deployed and from which code.",
+            "A staging environment deploys automatically with a user-journey smoke test, and production gradually with traffic and error monitoring. A protected branch, code review, and dependency scanning in the pipeline. Tested rollback with measured time, not theory. Mature CI/CD makes small frequent deployment safe, reducing the danger of rare huge batches. Automation without good tests only speeds deploying errors.",
+          ],
+        },
+        code: {
+          language: "yaml",
+          snippet: "steps:\n  - name: 'gcr.io/cloud-builders/docker'\n    args: ['build', '-t', 'europe-west1-docker.pkg.dev/$PROJECT_ID/apps/store:$SHORT_SHA', '.']\n  - name: 'python:3.12-slim'\n    entrypoint: 'bash'\n    args: ['-c', 'pip install -r requirements.txt && pytest -q']\n  - name: 'gcr.io/cloud-builders/docker'\n    args: ['push', 'europe-west1-docker.pkg.dev/$PROJECT_ID/apps/store:$SHORT_SHA']\n# deploy only after tests pass; tag ties image to commit",
+          explanation: {
+            ar: "خط بناء واختبار ودفع بوسم بصمة كود يمنع صورة فاشلة اختبار من مستودع ونشر.",
+            en: "A build, test, and push pipeline tagged by code hash prevents a test-failing image from registry and deployment.",
+          },
+          expectedOutput: "image pushed only after tests pass",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -1504,6 +1579,31 @@ export const googleCloudUnit3Part1Lessons: CourseLesson[] = [
           },
           expectedOutput:
             "drill passed: graceful degradation, core checkout healthy",
+        },
+      },
+      {
+        title: {
+          ar: "استعادة مجربة بأهداف زمن وفقد معلنة",
+          en: "Tested recovery with declared time and loss objectives",
+        },
+        paragraphs: {
+          ar: [
+            "موثوقية سحابية توافر مناطق متعددة لخدمات حرجة ونسخ بيانات واستعادة بأهداف RTO زمن عودة وRPO فقد بيانات مقبول. في الكود فحص نسخ قاعدة ولقطات؛ نسخة بلا استعادة مجربة أمل، فتدرب استعادة لبيئة معزولة بزمن مقاس وتحقق بيانات. وتجربة سقوط منطقة أو خدمة بمحاكاة تكشف اعتماديات خفية وصلاحيات ناقصة. وكلفة تعدد مناطق توازن خسارة توقف متوقعة.",
+            "وخطة كارثة بترتيب استعادة خدمات واتصال ومسؤولي قرار وبيانات اتصال مزود. ونسخ خارج منطقة ومشروع يحمي حذفًا أو اختراق حساب. ومراقبة نسخ ناجحة بتنبيه فشل لا صمت. استعادة قدرة مدربة بمواعيد وأدلة، لا وثيقة خطة منسية تكتشف ثغراتها يوم كارثة حقيقية.",
+          ],
+          en: [
+            "Cloud reliability is multi-zone availability for critical services, data backup, and recovery with RTO return-time and RPO acceptable data-loss objectives. In the code, checking database backups and snapshots; a backup without tested restore is hope, so drill restore to an isolated environment with measured time and data verification. Simulating a zone or service fall reveals hidden dependencies and missing permissions. Multi-region cost balances expected downtime loss.",
+            "A disaster plan with service recovery order, communication, decision owners, and provider contacts. Copies outside region and project protect from deletion or account compromise. Monitoring successful backups with failure alerting, not silence. Recovery is a drilled capability with dates and evidence, not a forgotten plan document whose gaps are discovered on real disaster day.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet: "gcloud sql backups list --instance=store-db --limit=5\n# ID  WINDOW_START_TIME  STATUS\n# ... 2026-12-29T02:00   SUCCESSFUL\n# drill: restore to an isolated instance and verify row counts + time",
+          explanation: {
+            ar: "سرد نسخ قاعدة ناجحة وتدريب استعادة معزولة بتحقق بيانات وزمن يثبت قدرة استرجاع لا مجرد نسخ.",
+            en: "Listing successful database backups and drilling isolated restore with data and time verification proves recovery capability, not just copies.",
+          },
+          expectedOutput: "latest backup SUCCESSFUL; restore drill required",
         },
       },
     ],
