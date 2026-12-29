@@ -190,6 +190,24 @@ print("outliers:", outliers.values.tolist())`,
           ),
         },
       },
+      {
+        title: p("قرار المفقود بكلفة: احذف أم عوّض أم أبقِ؟", "The missing-value decision by cost: drop, fill, or keep?"),
+        paragraphs: [
+          p("القيمة المفقودة ليست خطأ واحدًا بل ثلاثة أنواع: مفقودة عشوائيًا كحساس تعطل لحظة، أو مرتبطة بقيمة أخرى كدخل يخفيه الأغنياء، أو غياب ذو معنى كلا مشتريات بعد. العلاج يختلف: حذف عشوائي قليل آمن غالبًا، وحذف مرتبط يحرّف العينة، وتعويض بمتوسط يضغط الانتشار ويخفي عدم يقين. في الكود إيراد مفقود واحد من خمسة؛ متوسط الباقي وتعويضه يغيّر المتوسط العام بصمت. اسأل دائمًا: كم نسبة المفقود؟ وهل يتركز في شريحة؟ ولماذا فُقد أصلًا؟", "A missing value is not one error but three kinds: missing at random like a sensor glitching a moment, related to another value like income the rich hide, or meaningful absence like no purchases yet. Treatment differs: dropping a little random missing is usually safe, dropping related missing biases the sample, and filling with the mean compresses spread and hides uncertainty. In the code one missing revenue of five; filling with the rest's mean silently changes the overall mean. Always ask: what percentage is missing? Is it concentrated in a slice? And why was it lost at all?"),
+          p("ووثّق كل قرار تنظيف بسطر: ماذا وجدت، وماذا فعلت، وكم صفًا تأثر، وكيف تغيرت النتيجة. تقرير بلا سجل تنظيف رقم بلا نسب. والتكرار مثله: صف مكرر كليًا من تصدير مزدوج يُحذف، وعميل مسجل مرتين ببريدين يحتاج قاعدة دمج موثقة لا حذفًا أعمى. والشاذ يُفحص قبل أي قرار؛ طلب ضخم قد يكون أهم عميل لديك، وحذفه لأنه يزعج المتوسط قرار عمل متنكر في صورة تنظيف.", "Document every cleaning decision in a line: what you found, what you did, how many rows were affected, and how the result changed. A report without a cleaning log is a number without lineage. Duplicates likewise: a fully duplicated row from double export is dropped, and a customer registered twice with two emails needs a documented merge rule, not blind deletion. And outliers are inspected before any decision; a huge order may be your most important customer, and deleting it for disturbing the mean is a business decision disguised as cleaning."),
+        ],
+        code: {
+          language: "python",
+          snippet: "import pandas as pd\n\ns = pd.Series([100.0, 120.0, None, 110.0, 900.0])\nprint(\"missing:\", int(s.isna().sum()), \"of\", len(s))\nprint(\"mean dropping missing:\", s.mean())\nprint(\"median (resistant):\", s.median())\nfilled = s.fillna(s.median())\nprint(\"mean after median-fill:\", filled.mean())\nprint(\"mean without the 900 outlier:\", s[s < 500].mean())",
+          explanation: p("المفقود والشاذ يحرّكان المتوسط بقوة بينما الوسيط ثابت تقريبًا، فيظهر أن قرار المعالجة قرار نتيجة لا تفصيل تقني.", "Missing and outlier values move the mean strongly while the median stays nearly fixed, showing the treatment decision is a result decision, not a technical detail."),
+          expectedOutput: "missing: 1 of 5\nmean dropping missing: 307.5\nmedian (resistant): 115.0\nmean after median-fill: 269.0\nmean without the 900 outlier: 110.0",
+        },
+        callout: {
+          kind: "warning",
+          title: p("تحذير: لا حذف صامت", "Warning: no silent deletion"),
+          body: p("كل حذف أو تعويض يُوثق بعدد الصفوف المتأثرة وأثره على النتيجة؛ الحذف الصامت يحوّل قرارًا إلى رقم لا يمكن تدقيقه.", "Every drop or fill is documented with affected row count and its effect on the result; silent deletion turns a decision into an unauditable number."),
+        },
+      },
     ],
     pitfalls: [
       {
@@ -623,6 +641,24 @@ print("bad dates:", int(df["order_date"].isna().sum()))`,
             "حالة الطلب وقناته وفئة المنتج فئات محدودة؛ نوع category يوفر ذاكرة ويمنع صيغًا جديدة تتسلل بلا انتباه.",
             "Order status, channel, and product category are limited sets; category dtype saves memory and stops new spellings sneaking in unnoticed.",
           ),
+        },
+      },
+      {
+        title: p("توحيد مدينة واحدة بأربع كتابات", "Standardizing one city written four ways"),
+        paragraphs: [
+          p("مدينة واحدة بأربع كتابات — مسافات زائدة وحالة أحرف وهمزات — تصبح في التجميع أربع مدن، فيتفتت الإيراد وتكذب كل خريطة. التنظيف بترتيب: قصّ المسافات، توحيد حالة الأحرف للنصوص اللاتينية، توحيد الهمزات والتاء المربوطة بحذر موثق، ثم قاموس مرادفات صريح للحالات المعروفة، وأخيرًا عدّ القيم الفريدة قبل وبعد لتثبت أن التوحيد لم يدمج مدينتين مختلفتين حقًا. في الكود أربع كتابات للرياض تنهار لواحدة بعد قص وتوحيد حالة.", "One city in four spellings — extra spaces, letter case, hamza variants — becomes four cities in grouping, fragmenting revenue and falsifying every map. Cleaning in order: trim spaces, unify case for Latin text, unify hamzas and ta marbuta with documented care, then an explicit synonym dictionary for known cases, and finally count unique values before and after to prove standardization did not merge two truly different cities. In the code four spellings of Riyadh collapse to one after trimming and case unification."),
+          p("والتواريخ نصًا فخ مماثل: فرز نصي يضع «2026-10» قبل «2026-9» خطأ، وحساب فرق أيام مستحيل. حوّل لتواريخ حقيقية بتحويل معلن الصيغة، واستخرج سنة وشهرًا ويوم أسبوع أعمدة تحليل، وافحص تواريخ مستحيلة أو مستقبلية كأخطاء إدخال. والفئات قليلة القيم حوّلها لنوع فئة (Category) فيصغر الحجم ويتسارع التجميع، لكن انتبه: فئة جديدة في بيانات الغد يجب أن تُكتشف لا أن تُبتلع صامتة في «أخرى».", "Dates as text are a similar trap: text sorting puts '2026-10' before '2026-9' wrongly, and day differences are impossible. Convert to real dates with declared-format parsing, extract year, month, and weekday as analysis columns, and inspect impossible or future dates as entry errors. Low-cardinality categories convert to category type shrinking size and speeding grouping, but beware: a new category in tomorrow's data must be detected, not silently swallowed into 'other'."),
+        ],
+        code: {
+          language: "python",
+          snippet: "import pandas as pd\n\ncities = pd.Series([\" Riyadh \", \"riyadh\", \"RIYADH\", \"Riyadh\", \"Jeddah\"])\nprint(\"unique before:\", cities.nunique())\nclean = cities.str.strip().str.title()\nprint(clean.value_counts().to_string())\ndates = pd.to_datetime(pd.Series([\"2026-01-05\", \"2026-01-20\", \"2026-02-03\"]))\nprint(\"months:\", dates.dt.month.tolist())\nprint(\"span days:\", (dates.max() - dates.min()).days)",
+          explanation: p("قص المسافات وتوحيد الحالة يدمجان كتابات المدينة الواحدة، وتحويل التواريخ الحقيقي يتيح استخراج الشهر وحساب المدى بالأيام.", "Trimming and case unification merge one city's spellings, and real date conversion enables month extraction and day-span calculation."),
+          expectedOutput: "unique before: 5\nRiyadh    4\nJeddah    1\nmonths: [1, 1, 2]\nspan days: 29",
+        },
+        callout: {
+          kind: "tip",
+          title: p("نصيحة: عدّ الفريد قبل وبعد", "Tip: count uniques before and after"),
+          body: p("عدد القيم الفريدة قبل التوحيد وبعده دليلك أنك دمجت كتابات لا مدنًا مختلفة؛ وثّق الرقمين.", "Unique-value count before and after standardization is your proof you merged spellings, not different cities; document both numbers."),
         },
       },
     ],
@@ -1078,6 +1114,24 @@ print(long["revenue"].sum(), back["revenue"].sum())`,
           ),
         },
       },
+      {
+        title: p("ربط ينفجر: عندما يتضاعف صفوفك بلا إنذار", "The exploding join: when your rows multiply without warning"),
+        paragraphs: [
+          p("أخطر خطأ ربط صامت: مفتاح غير فريد في الجدول الأيمن يضاعف صفوف الأيسر، فيتضخم الإيراد المجمع وأنت تظنه نموًا. في الكود جدول عملاء فيه عميل مكرر، وربط الطلبات به يحوّل ثلاثة طلبات إلى خمسة صفوف. الدفاع بثلاثة فحوص: عدّ الصفوف قبل الربط وبعده، وتأكد من فرادة مفتاح الجدول المرجعي، واستخدم وسيط validate في pandas ليصرخ عند انتهاك علاقة متوقعة ككثير-لواحد بدل ابتلاعها.", "The most dangerous silent join error: a non-unique key in the right table multiplies left rows, inflating aggregated revenue while you think it is growth. In the code a customers table has a duplicated customer, and joining orders to it turns three orders into five rows. Defense in three checks: count rows before and after joining, verify uniqueness of the reference table's key, and use pandas' validate argument to scream when an expected relationship like many-to-one is violated instead of swallowing it."),
+          p("وإعادة التشكيل بين الطويل والعريض قرار تحليل لا ذوق: الطويل صف لكل قياس يناسب التجميع والرسوم، والعريض عمود لكل شهر يناسب قراءة بشرية ومقارنة. المحور (Pivot) يلخص بقيم مجمعة، والإذابة (Melt) تفك العريض لطويل. وانتبه: محور بمتوسط افتراضي قد يخفي عددًا، فحدد دالة التجميع صراحة دائمًا. وبعد كل إعادة تشكيل تحقق من حفظ المجموع: مجموع الإيراد قبل وبعد يجب أن يتطابق، وإلا فقدت أو ضاعفت بيانات في الطريق.", "Reshaping between long and wide is an analysis decision, not taste: long, one row per measurement, suits grouping and charts; wide, one column per month, suits human reading and comparison. Pivot summarizes with aggregated values, melt unpacks wide to long. Beware: a pivot with default mean may hide counts, so always declare the aggregation function explicitly. After every reshape verify total preservation: revenue sum before and after must match, or you lost or duplicated data on the way."),
+        ],
+        code: {
+          language: "python",
+          snippet: "import pandas as pd\n\norders = pd.DataFrame({\"order_id\": [1, 2, 3], \"customer_id\": [10, 20, 10],\n                       \"revenue\": [100, 200, 150]})\ncustomers = pd.DataFrame({\"customer_id\": [10, 10, 20],  # duplicated key!\n                          \"name\": [\"Sara\", \"Sara\", \"Omar\"]})\nmerged = orders.merge(customers, on=\"customer_id\", how=\"left\")\nprint(\"orders:\", len(orders), \"after merge:\", len(merged))\nprint(\"revenue before:\", orders[\"revenue\"].sum(),\n      \"after:\", merged[\"revenue\"].sum())",
+          explanation: p("مفتاح عميل مكرر ضاعف طلبًا فتضخم الإيراد من 450 إلى 700 بصمت، وعدّ الصفوف قبل الربط وبعده يكشف الانفجار فورًا.", "A duplicated customer key multiplied an order, inflating revenue from 450 to 700 silently, and counting rows before and after the join exposes the explosion immediately."),
+          expectedOutput: "orders: 3 after merge: 5\nrevenue before: 450 after: 700",
+        },
+        callout: {
+          kind: "warning",
+          title: p("تحذير: عدّ قبل الربط وبعده", "Warning: count before and after joining"),
+          body: p("صفوف بعد الربط أكثر من قبلها تعني مفتاحًا مكررًا يضخّم كل مجموع لاحق؛ استخدم validate ليُرفض الانتهاك صراحة.", "More rows after joining than before means a duplicated key inflating every later total; use validate so violations are refused explicitly."),
+        },
+      },
     ],
     pitfalls: [
       {
@@ -1500,6 +1554,24 @@ print(orders.groupby("weekend")["revenue"].agg(["size", "median"]).to_dict("inde
             "كل ملاحظة استكشافية تحتاج مرجعًا: فترة سابقة أو مجموعة أخرى أو توقع مسبق، وإلا فهي رقم يتيم.",
             "Every exploratory observation needs a reference: a prior period, another group, or a prior expectation—otherwise it is an orphan number.",
           ),
+        },
+      },
+      {
+        title: p("استكشاف بأسئلة مكتوبة لا بصيد عشوائي", "Exploration with written questions, not random fishing"),
+        paragraphs: [
+          p("التحليل الاستكشافي الجيد يبدأ بأسئلة مكتوبة قبل فتح البيانات: كيف يتوزع إيراد الطلب؟ هل تختلف المدن؟ هل توجد علاقة بين خصم وحجم طلب؟ كل سؤال له رسم وجدول يجيبان، وملاحظة تُكتب فورًا مع رقمها. الصيد العشوائي في مئات الأعمدة يجد «علاقات» بالصدفة حتمًا؛ كلما زادت المقارنات زادت الإيجابيات الكاذبة، فميّز بين ملاحظة استكشافية تحتاج تأكيدًا على بيانات جديدة وحقيقة مؤكدة.", "Good exploratory analysis starts with written questions before opening data: how is order revenue distributed? Do cities differ? Is there a relation between discount and order size? Each question has a chart and table answering it, and an observation written immediately with its number. Random fishing across hundreds of columns inevitably finds 'relations' by chance; the more comparisons, the more false positives, so distinguish an exploratory observation needing confirmation on new data from a confirmed fact."),
+          p("وفي الكود مقارنة مجموعتين بأرقام كاملة لا متوسط وحده: عدد ووسيط ومتوسط وانتشار لكل مدينة، لأن متوسطين متقاربين قد يخفيان توزيعين مختلفين تمامًا. وارسم التوزيع قبل أي نموذج: التواء شديد أو قمتان أو شاذ وحيد كلها قرارات تحليل لاحقة. واختم الاستكشاف بقائمة فرضيات قابلة للاختبار مرتبة بالأثر والكلفة، لا بكومة رسوم؛ الاستكشاف الذي لا ينتهي بفرضية أو قرار كان ترفيهًا بصريًا.", "In the code, comparing two groups with complete numbers, not mean alone: count, median, mean, and spread per city, because two close means may hide entirely different distributions. Plot the distribution before any model: heavy skew, two peaks, or a lone outlier are all later analysis decisions. End exploration with a list of testable hypotheses ordered by impact and cost, not a pile of charts; exploration ending in no hypothesis or decision was visual entertainment."),
+        ],
+        code: {
+          language: "python",
+          snippet: "import pandas as pd\n\ndf = pd.DataFrame({\n    \"city\": [\"Riyadh\"]*4 + [\"Jeddah\"]*4,\n    \"revenue\": [100, 110, 120, 900, 90, 100, 110, 120],\n})\nsummary = df.groupby(\"city\")[\"revenue\"].agg([\"count\", \"median\", \"mean\", \"std\"])\nprint(summary.round(1).to_string())\nprint(\"Riyadh mean is dragged by one 900 order; median tells the typical\")",
+          explanation: p("متوسط الرياض منفوخ بطلب شاذ واحد بينما وسيطها قريب من جدة، فالمقارنة الكاملة تمنع قرارًا مبنيًا على متوسط مخدوع.", "Riyadh's mean is inflated by one outlier order while its median is close to Jeddah's, so complete comparison prevents a decision built on a deceived mean."),
+          expectedOutput: "        count  median   mean    std\ncity                               \nJeddah      4   105.0  105.0   12.9\nRiyadh      4   115.0  307.5  395.1\nRiyadh mean is dragged by one 900 order; median tells the typical",
+        },
+        callout: {
+          kind: "note",
+          title: p("ملاحظة: ملاحظة ليست حقيقة", "Note: an observation is not a fact"),
+          body: p("ما تجده بالاستكشاف فرضية تحتاج تأكيدًا على بيانات لم تُستخدم في اكتشافها، خاصة مع مقارنات كثيرة.", "What exploration finds is a hypothesis needing confirmation on data not used to discover it, especially with many comparisons."),
         },
       },
     ],

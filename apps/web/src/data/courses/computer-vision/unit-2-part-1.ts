@@ -154,12 +154,12 @@ export const computerVisionUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "def receptive_field(layers):\n    rf, jump = 1, 1\n    for k, s in layers:\n        rf += (k - 1) * jump\n        jump *= s\n    return rf\n\nprint(receptive_field([(3,1),(3,1),(3,1)]))          # 7\nprint(receptive_field([(3,1),(2,2),(3,1),(2,2),(3,1)]))  # 22",
+            "def receptive_field(layers):\n    rf, jump = 1, 1\n    for k, s in layers:\n        rf += (k - 1) * jump\n        jump *= s\n    return rf\n\nprint(receptive_field([(3,1),(3,1),(3,1)]))          # 7\nprint(receptive_field([(3,1),(2,2),(3,1),(2,2),(3,1)]))  # 18",
           explanation: {
             ar: "حساب حقل الاستقبال من أحجام النوى والخطوات.",
             en: "Receptive field computed from kernel sizes and strides.",
           },
-          expectedOutput: "7\n22",
+          expectedOutput: "7\n18",
         },
         callout: {
           kind: "warning",
@@ -171,6 +171,31 @@ export const computerVisionUnit2Part1Lessons: CourseLesson[] = [
             ar: "جسم 8 بكسلات يختفي بعد ثلاث تجميعات. صمّم التصغير بحسب أصغر جسم مهم في مهمتك.",
             en: "An 8-pixel object vanishes after three poolings. Design downsampling around your smallest important object.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "احسب بارامترات طبقتك قبل أن يفاجئك نفاد الذاكرة",
+          en: "Count your layer's parameters before out-of-memory surprises you",
+        },
+        paragraphs: {
+          ar: [
+            "كل طبقة التفاف عدد بارامتراتها بمعادلة واحدة: عدد المرشحات مضروبًا في قنوات الإدخال في مربع حجم النواة، زائد انحياز لكل مرشح. طبقة من 3 قنوات إلى 32 مرشحًا بنواة 3×3 فيها 896 بارامترًا فقط، لأن مشاركة الأوزان تعني أن المرشح نفسه يمسح الصورة كلها. قارن بطبقة متصلة كاملة من صورة 224×224×3 إلى ألف مخرج: أكثر من 150 مليون بارامتر. هذا الفرق هو سبب وجود CNN أصلًا: بنية تحترم أن النمط قد يظهر في أي موضع، فلا تدفع ثمن كل موضع على حدة.",
+            "وأبعاد المخرجات بمعادلة ثانية: (العرض ناقص النواة زائد ضعف الحشو) مقسومًا على الخطوة زائد واحد. جرّبها ذهنيًا على إدخال 32 ونواة 3 وحشو 1 وخطوة 1 فيبقى 32، وخطوة 2 تنصّفه إلى 16. اكتب فحص أشكال بموتر وهمي قبل أي تدريب واطبع شكل كل مرحلة وعدد بارامتراتها؛ أخطاء الأبعاد تُكشف بسطر في ثانية بدل انهيار بعد ساعة. وتذكّر حقل الاستقبال: طبقات 3×3 مكدسة توسّعه تدريجيًا، فصمّم العمق والخطوات بحيث ترى الخلية العميقة جسمًا كاملًا لا رقعة منه.",
+          ],
+          en: [
+            "Every convolution layer's parameter count follows one formula: number of filters times input channels times kernel size squared, plus one bias per filter. A layer from 3 channels to 32 filters with 3x3 kernels holds only 896 parameters, because weight sharing means the same filter scans the whole image. Compare a fully connected layer from a 224x224x3 image to a thousand outputs: over 150 million parameters. That difference is why CNNs exist: a structure respecting that a pattern may appear anywhere, so you do not pay for each position separately.",
+            "Output size follows a second formula: (width minus kernel plus twice padding) divided by stride plus one. Try it mentally on input 32, kernel 3, padding 1, stride 1 and it stays 32; stride 2 halves it to 16. Write a shape check with a dummy tensor before any training and print each stage's shape and parameter count; dimension errors are caught by one line in a second instead of a crash after an hour. And remember the receptive field: stacked 3x3 layers widen it gradually, so design depth and strides so a deep cell sees a whole object, not a patch of it.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "def conv_params(cin, cout, k):\n    return cout * (cin * k * k + 1)  # +1 bias per filter\n\ndef out_size(w, k, p, s):\n    return (w - k + 2 * p) // s + 1\n\nprint(\"conv 3->32 k3 params:\", conv_params(3, 32, 3))\nprint(\"conv 32->64 k3 params:\", conv_params(32, 64, 3))\nprint(\"fully connected 224*224*3 -> 1000:\", 224*224*3*1000)\nprint(\"out 32 k3 p1 s1:\", out_size(32, 3, 1, 1))\nprint(\"out 32 k3 p1 s2:\", out_size(32, 3, 1, 2))",
+          explanation: {
+            ar: "مشاركة الأوزان تجعل طبقة الالتفاف بمئات البارامترات مقابل مئات الملايين للمتصلة كاملة، ومعادلة الأبعاد تتنبأ بشكل كل مرحلة قبل التدريب.",
+            en: "Weight sharing makes a convolution layer hundreds of parameters versus hundreds of millions for fully connected, and the size formula predicts every stage's shape before training.",
+          },
+          expectedOutput: "conv 3->32 k3 params: 896\nconv 32->64 k3 params: 18496\nfully connected 224*224*3 -> 1000: 150528000\nout 32 k3 p1 s1: 32\nout 32 k3 p1 s2: 16",
         },
       },
     ],
@@ -562,6 +587,31 @@ export const computerVisionUnit2Part1Lessons: CourseLesson[] = [
             ar: "تحقق عشوائي يعطي رقمًا مختلفًا كل مرة ويخفي التقدم الحقيقي. العشوائية للتدريب وحده.",
             en: "Random validation gives a different number each time and hides real progress. Randomness is for training only.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "قرار نقل التعلم بميزانية بياناتك: تجربة أرقام صغيرة",
+          en: "The transfer-learning decision by your data budget: a small-numbers experiment",
+        },
+        paragraphs: {
+          ar: [
+            "سؤال عملي يواجه كل مشروع: بياناتي قليلة، فهل أدرّب من الصفر أم أنقل؟ القاعدة التجريبية: بمئات الصور لكل فئة، جمّد جسم نموذج مدرب مسبقًا ودرّب الرأس فقط، لأن المرشحات المبكرة — حواف ونسيج وأشكال — عامة عبر المهام. بآلاف الصور فكّ تجميد الطبقات الأخيرة بمعدل تعلم صغير. بعشرات الآلاف وبمجال مختلف جذريًا كصور طبية، قد يبرر التدريب من الصفر أو تكييف أعمق. الخطأ القاتل فك تجميد كل شيء بمعدل تعلم كبير على بيانات قليلة؛ ينسى النموذج ما تعلمه من ملايين الصور في خطوات، وهو ما يسمى النسيان الكارثي.",
+            "وزيادة البيانات (Augmentation) عقد مع الحقيقة: كل تحويل يجب أن يحفظ التسمية. قلب أفقي لقطة يبقى قطة، لكن قلب رقم 6 عموديًا يصنع 9، وتدوير إشارة مرور يغيّر معناها، وقصّ يخرج الجسم من الإطار يعلّم النموذج أن الخلفية هي الفئة. جرّب كل زيادة على عينة واعرضها بعينك قبل التدريب؛ زيادة لم ترها قد تدمر بياناتك بصمت. وقِس أثر كل قرار — تجميد، فك، زيادة — على مجموعة تحقق ثابتة، قرارًا واحدًا في كل مرة، وإلا لن تعرف أيها صنع الفرق.",
+          ],
+          en: [
+            "A practical question faces every project: my data is small, train from scratch or transfer? The empirical rule: with hundreds of images per class, freeze a pretrained model's body and train only the head, because early filters — edges, texture, shapes — are general across tasks. With thousands, unfreeze the last layers at a small learning rate. With tens of thousands and a radically different domain like medical images, training from scratch or deeper adaptation may be justified. The fatal mistake is unfreezing everything at a large learning rate on little data; the model forgets what millions of images taught it within steps, called catastrophic forgetting.",
+            "Augmentation is a contract with truth: every transform must preserve the label. A horizontal flip of a cat stays a cat, but flipping digit 6 vertically makes 9, rotating a traffic sign changes its meaning, and a crop pushing the object out of frame teaches the model that background is the class. Try each augmentation on a sample and view it with your eyes before training; an augmentation you never saw may silently destroy your data. Measure each decision — freeze, unfreeze, augment — on a fixed validation set, one decision at a time, or you will not know which made the difference.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "# decision helper: data budget -> transfer strategy\ndef strategy(images_per_class, domain_shift):\n    if images_per_class < 500:\n        return \"freeze body, train head only\"\n    if images_per_class < 5000:\n        return \"unfreeze last block, small LR\"\n    if domain_shift == \"large\":\n        return \"deep fine-tune or train from scratch\"\n    return \"fine-tune most layers, small LR\"\n\nfor n, shift in [(200, \"small\"), (2000, \"small\"), (30000, \"large\")]:\n    print(n, shift, \"->\", strategy(n, shift))",
+          explanation: {
+            ar: "ميزانية البيانات وحجم اختلاف المجال يحددان عمق التكييف؛ بيانات قليلة تعني رأسًا فقط، وكثيرة مختلفة المجال تبرر تعمقًا أكبر.",
+            en: "Data budget and domain shift size determine adaptation depth; little data means head only, much data from a different domain justifies going deeper.",
+          },
+          expectedOutput: "200 small -> freeze body, train head only\n2000 small -> unfreeze last block, small LR\n30000 large -> deep fine-tune or train from scratch",
         },
       },
     ],
@@ -970,6 +1020,31 @@ export const computerVisionUnit2Part1Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "اختر معماريتك بقياس لا بانبهار: زمن ودقة وحجم",
+          en: "Choose your architecture by measurement, not awe: latency, accuracy, size",
+        },
+        paragraphs: {
+          ar: [
+            "أسماء المعماريات تلمع، والقرار الهندسي أرقام ثلاثة: دقة على بياناتك أنت، زمن استجابة على عتادك أنت، وحجم نموذج يناسب ذاكرتك. ResNet بوصلاته المتبقية خيار آمن مجرّب يتدرب بثبات، وEfficientNet يوازن العمق والعرض والدقة بمعامل مركّب فيعطي دقة عالية ببارامترات أقل، ومحولات الرؤية ViT تقسم الصورة رقعًا وتعالجها كانتباه، وتتفوق مع بيانات ضخمة أو تدريب مسبق كبير لكنها جائعة بيانات في الصغير. لا توجد معمارية أفضل مطلقًا؛ توجد أنسب لقيودك.",
+            "نفّذ مقارنة صادقة: خذ نموذجين مرشحين، درّبهما بنفس البيانات والتقسيم والزيادة، وقِس على مجموعة اختبار لم تُلمس، وسجّل زمن صورة واحدة على جهاز النشر الحقيقي لا على محطة عملك. في الكود مثال جدول قرار بأرقام افتراضية يوضح الحساب: نموذج أدق بنقطة لكنه أبطأ خمس مرات قد يخسر في كاميرا زمن حقيقي ويفوز في تحليل ليلي دفعي. اكتب قيدك أولًا — مثلًا 30 إطارًا بالثانية على هاتف — ثم دع الأرقام تختار، لا العكس.",
+          ],
+          en: [
+            "Architecture names shine, but the engineering decision is three numbers: accuracy on your data, latency on your hardware, and model size fitting your memory. ResNet with residual connections is a safe proven choice training stably, EfficientNet balances depth, width, and resolution with a compound coefficient giving high accuracy with fewer parameters, and Vision Transformers split the image into patches processed by attention, excelling with huge data or large pretraining but data-hungry when small. There is no absolutely best architecture; there is the most suitable for your constraints.",
+            "Run an honest comparison: take two candidate models, train them on the same data, split, and augmentation, measure on an untouched test set, and record single-image latency on the real deployment device, not your workstation. The code shows a decision table with illustrative numbers: a model one point more accurate but five times slower may lose on a real-time camera and win in nightly batch analysis. Write your constraint first — say 30 frames per second on a phone — then let numbers choose, not the reverse.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "models = [\n    # name, accuracy %, latency ms/image, size MB (illustrative)\n    (\"resnet50\", 91.2, 18, 98),\n    (\"efficientnet-b0\", 90.8, 9, 21),\n    (\"vit-small\", 92.0, 45, 88),\n]\nbudget_ms = 33  # 30 fps real-time camera\nfor name, acc, ms, mb in models:\n    fps = 1000 / ms\n    ok = \"OK\" if ms <= budget_ms else \"too slow\"\n    print(f\"{name:16s} acc={acc} {ms}ms ({fps:.0f} fps) {mb}MB {ok}\")",
+          explanation: {
+            ar: "قيد الزمن الحقيقي يستبعد الأبطأ رغم دقته الأعلى، فيفوز الأنسب للقيود لا الألمع اسمًا، وهذا جوهر اختيار المعمارية.",
+            en: "The real-time constraint excludes the slowest despite its higher accuracy, so the most constraint-fitting wins, not the shiniest name — the essence of architecture choice.",
+          },
+          expectedOutput: "resnet50         acc=91.2 18ms (56 fps) 98MB OK\nefficientnet-b0  acc=90.8 9ms (111 fps) 21MB OK\nvit-small        acc=92.0 45ms (22 fps) 88MB too slow",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -1366,6 +1441,31 @@ export const computerVisionUnit2Part1Lessons: CourseLesson[] = [
             ar: "ثقة 0.9 لا تعني صحة 90% بالضرورة. عاير على تحققك واختر عتبة بمنحنى PR وكلفة خطأ.",
             en: "0.9 confidence does not necessarily mean 90% correct. Calibrate on validation and pick threshold by PR curve and error cost.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "NMS بيدك: لماذا يبقى صندوق واحد من ثلاثة",
+          en: "NMS by hand: why one box survives out of three",
+        },
+        paragraphs: {
+          ar: [
+            "الكاشف الخام يصرخ: حول كل جسم عشرات الصناديق المتداخلة بثقات مختلفة. كبت غير الأقصى (NMS) ينظّف: رتّب الصناديق بالثقة تنازليًا، خذ الأعلى وأبقِه، احذف كل صندوق يتداخل معه فوق عتبة IoU، وكرر مع الباقي. في الكود ثلاثة صناديق لسيارة واحدة بثقات 0.95 و0.90 و0.60؛ الأول يبقى، والثاني يتداخل معه بشدة فيُحذف، والثالث بعيد نسبيًا فيبقى كشفًا ثانيًا قد يكون سيارة أخرى أو إنذارًا كاذبًا تحسمه عتبة الثقة.",
+            "عتبتان تحكمان سلوك كاشفك في الإنتاج وتضبطان بكلفة الخطأ: عتبة ثقة منخفضة تستدعي كل شيء فتكثر الإنذارات الكاذبة، وعالية تصمت عن أجسام حقيقية. وعتبة NMS منخفضة تحذف أجسامًا متجاورة حقيقية كحشد مزدحم، وعالية تبقي مكررات. لا توجد قيم سحرية؛ ارسم منحنى الدقة والاستدعاء على بيانات تحقق تمثل إنتاجك، واختر نقطة التشغيل حيث كلفة الخطأين مقبولة لمجالك، ووثّقها. وتذكّر أن mAP يلخص المنحنى كله، لكن منتجك يعيش عند نقطة واحدة منه.",
+          ],
+          en: [
+            "A raw detector shouts: around each object, dozens of overlapping boxes with different confidences. Non-maximum suppression cleans up: sort boxes by confidence descending, take the highest and keep it, delete every box overlapping it above an IoU threshold, repeat with the rest. In the code, three boxes for one car with confidences 0.95, 0.90, and 0.60; the first stays, the second overlaps it heavily and is deleted, and the third is relatively far and stays as a second detection that may be another car or a false alarm the confidence threshold decides.",
+            "Two thresholds govern your detector's production behavior and are tuned by error cost: a low confidence threshold summons everything and false alarms multiply, a high one stays silent about real objects. A low NMS threshold deletes truly adjacent objects like a dense crowd, a high one keeps duplicates. There are no magic values; plot the precision-recall curve on validation data representing your production, choose the operating point where both error costs are acceptable for your domain, and document it. Remember mAP summarizes the whole curve, but your product lives at one point on it.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "def iou(a, b):\n    x0, y0 = max(a[0], b[0]), max(a[1], b[1])\n    x1, y1 = min(a[2], b[2]), min(a[3], b[3])\n    inter = max(0, x1-x0) * max(0, y1-y0)\n    area = lambda r: (r[2]-r[0]) * (r[3]-r[1])\n    return inter / (area(a) + area(b) - inter)\n\nboxes = [((0,0,10,10), 0.95), ((1,1,11,11), 0.90), ((20,20,30,30), 0.60)]\nkept = []\nfor box, conf in sorted(boxes, key=lambda t: -t[1]):\n    if all(iou(box, k) < 0.5 for k, _ in kept):\n        kept.append((box, conf))\nprint(\"kept:\", kept)\nprint(\"IoU of first two:\", round(iou(boxes[0][0], boxes[1][0]), 3))",
+          explanation: {
+            ar: "الترتيب بالثقة ثم حذف المتداخل فوق عتبة IoU يبقي صندوقين: الأعلى ثقة والبعيد، ويحذف المكرر شبه المطابق.",
+            en: "Sorting by confidence then deleting overlaps above the IoU threshold keeps two boxes: the most confident and the far one, deleting the near-duplicate.",
+          },
+          expectedOutput: "kept: [((0, 0, 10, 10), 0.95), ((20, 20, 30, 30), 0.6)]\nIoU of first two: 0.681",
         },
       },
     ],

@@ -171,6 +171,31 @@ export const computerVisionUnit2Part2Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "Dice بيدك: لماذا تخدع الدقة في الأقنعة الصغيرة",
+          en: "Dice by hand: why accuracy deceives with small masks",
+        },
+        paragraphs: {
+          ar: [
+            "قناع ورم صغير يشغل 1% من الصورة: نموذج يتنبأ بخلفية دائمًا يحقق دقة بكسل 99% وقيمته الطبية صفر. لهذا مقياس التقسيم هو Dice: ضعف التقاطع مقسومًا على مجموع مساحتي القناعين. في الكود قناع حقيقي من 100 بكسل وتوقع يصيب 80 منها ويضيف 20 زائفة؛ Dice يساوي 0.8، وIoU للقناعين 80 على 120 أي 0.667. العلاقة بينهما ثابتة: Dice أعلى دائمًا من IoU لنفس التوقع، فلا تقارن رقم Dice من ورقة برقم IoU من أخرى.",
+            "واختيار المعمارية بسؤال واحد: هل تحتاج فصل الحالات المتلامسة؟ تقسيم دلالي بـU-Net يلون كل بكسل بفئة، فيندمج شخصان متلامسان في بقعة واحدة، وهو كافٍ لعدّ مساحة طريق أو ورم. تقسيم حالات بـMask R-CNN يعطي كل جسم قناعه وهويته، فيفصل المتلامسين بكلفة حساب وتعقيد أكبر. ووصلات U-Net التخطية ليست زينة: المسار النازل يفهم السياق ويفقد الموضع الدقيق، والصاعد يستعيد الحجم، والتخطيات تنقل تفاصيل الحواف من النازل للصاعد مباشرة، فتخرج حدود حادة بدل بقع ضبابية.",
+          ],
+          en: [
+            "A small tumor mask occupying 1% of the image: a model always predicting background achieves 99% pixel accuracy and zero medical value. That is why segmentation's metric is Dice: twice the intersection divided by the sum of both mask areas. In the code, a true mask of 100 pixels and a prediction hitting 80 of them plus 20 false ones; Dice equals 0.8, and mask IoU is 80 over 120, i.e. 0.667. Their relation is fixed: Dice is always higher than IoU for the same prediction, so never compare a Dice number from one paper with an IoU number from another.",
+            "Architecture choice by one question: must touching instances be separated? Semantic segmentation with U-Net colors each pixel by class, so two touching people merge into one blob, enough for road or tumor area. Instance segmentation with Mask R-CNN gives each object its own mask and identity, separating touching ones at greater compute and complexity cost. And U-Net skip connections are not decoration: the down path understands context and loses precise position, the up path restores size, and skips carry edge details from down to up directly, producing sharp boundaries instead of blurry blobs.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "import numpy as np\n\ntruth = np.zeros((20, 20), bool); truth[5:15, 5:15] = True   # 100 px\npred = np.zeros((20, 20), bool);  pred[5:15, 7:17] = True    # shifted\ninter = (truth & pred).sum()\ndice = 2 * inter / (truth.sum() + pred.sum())\niou = inter / (truth | pred).sum()\nacc = (truth == pred).mean()\nprint(\"intersection\", inter, \"Dice\", round(dice, 3), \"IoU\", round(iou, 3))\nprint(\"pixel accuracy\", round(acc, 3))\nempty = np.zeros((20, 20), bool)\nprint(\"all-background accuracy\", round((truth == empty).mean(), 3), \"Dice 0.0\")",
+          explanation: {
+            ar: "إزاحة القناع بعمودين تخفض Dice إلى 0.8 بينما دقة البكسل تبقى عالية، وتوقع فارغ تمامًا يحقق دقة 75% هنا وDice صفرًا، فيظهر خداع الدقة.",
+            en: "Shifting the mask two columns drops Dice to 0.8 while pixel accuracy stays high, and a completely empty prediction scores 75% accuracy here with Dice zero, exposing accuracy's deception.",
+          },
+          expectedOutput: "intersection 80 Dice 0.8 IoU 0.667\npixel accuracy 0.9\nall-background accuracy 0.75 Dice 0.0",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -546,6 +571,31 @@ export const computerVisionUnit2Part2Lessons: CourseLesson[] = [
             ar: "وجّه كلمات ثقة منخفضة أو مبالغ مالية لمراجعة بشرية؛ أتمتة كاملة بلا بوابة ثقة مخاطرة مالية.",
             en: "Route low-confidence words or money amounts to human review; full automation without a confidence gate is financial risk.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "زاوية مفصل من ثلاث نقاط: هندسة وضعية عملية",
+          en: "A joint angle from three points: practical pose geometry",
+        },
+        paragraphs: {
+          ar: [
+            "نموذج الوضعية يعطيك نقاطًا، والقيمة في الهندسة فوقها. زاوية الركبة من ثلاث نقاط: ورك وركبة وكاحل. نبني متجهين من الركبة إلى الورك ومن الركبة إلى الكاحل، ونحسب الزاوية بينهما بضرب نقطي مقسوم على طوليهما ثم قوس جيب التمام. في الكود ساق مستقيمة تمامًا تعطي 180 درجة، وركبة مثنية بزاوية قائمة تعطي 90. هكذا تُبنى تطبيقات تأهيل ورياضة: عدّ تكرارات تمرين بعتبة زاوية، وتنبيه وضعية جلوس، وقياس مدى حركة مفصل عبر جلسات.",
+            "وفي OCR الدرس الموازي: جودة القراءة تُصنع قبل النموذج. تصحيح ميل المستند بهوموغرافي، وزيادة تباين، وعتبة تكيفية، وقصّ مناطق النص، كلها ترفع الدقة أكثر من تبديل محرك OCR. وبعد القراءة تحقق بنيوي: رقم فاتورة بصيغة معروفة، ومجموع بنود يساوي الإجمالي، وتاريخ معقول؛ ما يفشل التحقق يُرسل لمراجعة بشرية بدل قبوله صامتًا. نظام مستندات بلا تحقق بنيوي يحوّل أخطاء قراءة صغيرة إلى أخطاء محاسبية كبيرة.",
+          ],
+          en: [
+            "A pose model gives you points; the value is the geometry above them. Knee angle from three points: hip, knee, ankle. Build two vectors from knee to hip and knee to ankle, and compute the angle between them via dot product over their lengths then arccosine. In the code a perfectly straight leg gives 180 degrees, and a knee bent at right angle gives 90. This is how rehab and sports apps are built: counting exercise repetitions by angle threshold, posture alerts, and measuring joint range of motion across sessions.",
+            "In OCR the parallel lesson: reading quality is made before the model. Deskewing the document with a homography, boosting contrast, adaptive thresholding, and cropping text regions all raise accuracy more than swapping the OCR engine. After reading, structural validation: an invoice number in known format, line items summing to the total, a plausible date; what fails validation goes to human review instead of silent acceptance. A document system without structural validation turns small reading errors into large accounting errors.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "import numpy as np\n\ndef joint_angle(a, b, c):  # angle at b, degrees\n    v1, v2 = np.array(a) - b, np.array(c) - b\n    cos = v1 @ v2 / (np.linalg.norm(v1) * np.linalg.norm(v2))\n    return round(float(np.degrees(np.arccos(np.clip(cos, -1, 1)))), 1)\n\nprint(\"straight leg:\", joint_angle((0, 10), (0, 5), (0, 0)))   # hip,knee,ankle\nprint(\"bent knee:\", joint_angle((0, 10), (0, 5), (5, 5)))\n# exercise rep counter: count times knee angle drops below 100 then rises\nangles = [170, 150, 95, 80, 120, 165, 90, 170]\nreps, down = 0, False\nfor a in angles:\n    if a < 100: down = True\n    elif down and a > 150: reps += 1; down = False\nprint(\"reps counted:\", reps)",
+          explanation: {
+            ar: "الزاوية من متجهين وضرب نقطي، وعدّاد التكرارات آلة حالة بسيطة بعتبتين تمنع العدّ المزدوج عند اهتزاز القياس حول حد واحد.",
+            en: "The angle comes from two vectors and a dot product, and the rep counter is a simple two-threshold state machine preventing double counting when measurement jitter crosses one boundary.",
+          },
+          expectedOutput: "straight leg: 180.0\nbent knee: 90.0\nreps counted: 2",
         },
       },
     ],
@@ -943,6 +993,31 @@ export const computerVisionUnit2Part2Lessons: CourseLesson[] = [
             ar: "عدّ عبور خط بهويات متبدلة يضاعف أو يفقد. قيّم تبديلات هوية صراحة في مشاهد تقاطع.",
             en: "Line-crossing counting with switched identities double-counts or loses. Evaluate identity switches explicitly in crossing scenes.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "ربط الهوية عبر الإطارات: مطابقة مراكز بسيطة تعمل",
+          en: "Linking identity across frames: simple center matching that works",
+        },
+        paragraphs: {
+          ar: [
+            "الكاشف يرى كل إطار وحده، والتتبع يربط الكشوف بهويات عبر الزمن. أبسط رابط يعمل: مركز كل صندوق، ومسافة بين مراكز إطارين متتاليين، ومطابقة الأقرب بشرط ألا تتجاوز عتبة. في الكود جسمان يتحركان، وفي الإطار التالي اقترب كل منهما من موضعه الجديد، فتطابق الهويات بالمسافة الأصغر. هذا قلب متتبعات كثيرة قبل إضافات الحركة والمظهر: تنبؤ موضع بسرعة سابقة كما في مرشح كالمان، وبصمة مظهر تعيد التعرف بعد حجب.",
+            "ومتى يفشل الربط البسيط؟ جسمان يتقاطعان فيتبادلان الهوية، وحجب طويل يخرج الجسم ويعود بهوية جديدة، وكشف فائت إطارًا واحدًا يقطع المسار. الحلول بترتيب الكلفة: إبقاء مسار مفقود إطارات قليلة قبل حذفه، وتنبؤ حركة يميز المتقاطعين باتجاهيهما، وبصمة مظهر من نموذج إعادة تعرف. وقِس التتبع بمقاييسه لا بمقياس الكشف: تبديلات هوية وتجزئة مسارات، لأن كاشفًا ممتازًا بمتتبع يبدّل الهويات يفسد عدّ الزوار وتحليل الحركة معًا.",
+          ],
+          en: [
+            "A detector sees each frame alone; tracking links detections into identities over time. The simplest linker that works: each box's center, distance between centers in consecutive frames, and nearest matching under a threshold. In the code two objects move, and in the next frame each is near its new position, so identities match by smallest distance. This is the core of many trackers before motion and appearance additions: position prediction from previous velocity as in a Kalman filter, and an appearance fingerprint re-identifying after occlusion.",
+            "When does simple linking fail? Two objects cross and swap identities, long occlusion removes an object returning with a new identity, and one missed detection cuts the track. Solutions in cost order: keep a lost track for a few frames before deleting, motion prediction distinguishing crossing objects by direction, and an appearance fingerprint from a re-identification model. Measure tracking by its own metrics, not detection's: identity switches and track fragmentation, because an excellent detector with an identity-swapping tracker ruins visitor counting and motion analysis together.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "import numpy as np\n\nprev = {1: np.array([100., 100.]), 2: np.array([300., 100.])}  # id -> center\nnew = [np.array([305., 102.]), np.array([108., 98.])]           # detections\nfor det in new:\n    dists = {i: np.linalg.norm(det - c) for i, c in prev.items()}\n    best = min(dists, key=dists.get)\n    print(f\"detection {det} -> id {best} (dist {dists[best]:.1f})\")",
+          explanation: {
+            ar: "كل كشف جديد يرتبط بأقرب مركز سابق، فتستمر الهويتان رغم ترتيب الكشوف المعكوس، ما دامت الحركة بين إطارين أصغر من تباعد الأجسام.",
+            en: "Each new detection links to the nearest previous center, so both identities persist despite reversed detection order, as long as inter-frame motion is smaller than object spacing.",
+          },
+          expectedOutput: "detection [305. 102.] -> id 2 (dist 5.4)\ndetection [108.  98.] -> id 1 (dist 8.2)",
         },
       },
     ],

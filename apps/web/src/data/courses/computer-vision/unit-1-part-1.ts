@@ -605,6 +605,31 @@ export const computerVisionUnit1Part1Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "بيدك: اصنع صورة صغيرة من الصفر واقرأ بكسلاتها",
+          en: "Hands-on: build a tiny image from scratch and read its pixels",
+        },
+        paragraphs: {
+          ar: [
+            "قبل صور حقيقية، اصنع صورة 2×3 بيدك كمصفوفة NumPy واقرأها كجدول. كل بكسل ثلاث قيم بين 0 و255 بترتيب القنوات، والفهرسة [y, x] أي الصف أولًا ثم العمود، عكس إحداثيات الرياضيات. في الكود نبني صورة فيها بكسل أحمر خالص وبكسل أخضر وآخر أزرق، ثم نطبع الشكل وقيمة بكسل محدد ومتوسط كل قناة. لاحظ أن الشكل (2, 3, 3) يعني ارتفاع 2 وعرض 3 وثلاث قنوات، وأن نوع uint8 يعني أن جمع 200+100 يفيض إلى 44 إن لم نحوّل لنوع أوسع أولًا؛ لهذا نحوّل إلى float قبل أي حساب ثم نقصّ النتيجة لمدى 0–255.",
+            "الآن جرّب الخطأ الأشهر بنفسك: اعكس القنوات كما يحدث عند تمرير BGR مكان RGB، وستجد أن الأحمر صار أزرق في الأرقام قبل أن تراه عينك. القاعدة العملية التي تحميك في كل مشروع: عند كل حدود مكتبة اسأل «ما ترتيب القنوات هنا؟» وسمِّ المتغير img_rgb أو img_bgr صراحة، واطبع الشكل والنوع والمدى في أول سطرين من أي تجربة. صورة فارغة من مسار خاطئ أو ترتيب قنوات معكوس لا يرفعان خطأً برمجيًا؛ يدمران الدقة بصمت، والفحص الرقمي الصغير هنا أرخص من ساعة تصحيح لاحقًا.",
+          ],
+          en: [
+            "Before real photos, build a 2x3 image by hand as a NumPy array and read it as a table. Each pixel is three values between 0 and 255 in channel order, and indexing is [y, x], row first then column, opposite to math coordinates. In the code we build an image with a pure red pixel, a green one, and a blue one, then print the shape, one specific pixel, and each channel's mean. Notice the shape (2, 3, 3) means height 2, width 3, three channels, and that uint8 means 200+100 overflows to 44 unless we convert to a wider type first; that is why we convert to float before any arithmetic, then clip back to 0-255.",
+            "Now try the most famous mistake yourself: reverse the channels as happens when BGR is passed where RGB is expected, and red becomes blue in the numbers before your eye sees it. The practical rule protecting you in every project: at every library boundary ask 'what is the channel order here?', name variables img_rgb or img_bgr explicitly, and print shape, dtype, and range in the first two lines of any experiment. An empty image from a wrong path or reversed channels raises no program error; it silently destroys accuracy, and this small numeric check is cheaper than an hour of debugging later.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "import numpy as np\n\nimg = np.array([[[255, 0, 0], [0, 255, 0], [0, 0, 255]],\n                [[10, 20, 30], [200, 200, 200], [0, 0, 0]]], dtype=np.uint8)  # RGB\nprint(\"shape\", img.shape, \"dtype\", img.dtype)\nprint(\"pixel y=0,x=1 (green):\", img[0, 1])\nprint(\"channel means R,G,B:\", img.reshape(-1, 3).mean(axis=0).round(1))\nprint(\"overflow uint8:\", np.uint8(200) + np.uint8(100))\nprint(\"safe float:\", float(200) + 100)\nswapped = img[:, :, ::-1]  # RGB read as BGR\nprint(\"red pixel after swap:\", swapped[0, 0])",
+          explanation: {
+            ar: "المصفوفة صورة كاملة: الشكل والفهرسة [y,x] ومتوسط القنوات وفيض uint8 وانعكاس القنوات، كلها تظهر في أرقام صغيرة يمكن التحقق منها باليد.",
+            en: "The array is a complete image: shape, [y,x] indexing, channel means, uint8 overflow, and channel reversal all appear in small numbers you can verify by hand.",
+          },
+          expectedOutput: "shape (2, 3, 3) dtype uint8\npixel y=0,x=1 (green): [  0 255   0]\nchannel means R,G,B: [77.5 79.2 80.8]\noverflow uint8: 44\nsafe float: 300.0\nred pixel after swap: [  0   0 255]",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -1002,6 +1027,31 @@ export const computerVisionUnit1Part1Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "التفاف باليد: احسب بكسلًا واحدًا ورقة وقلمًا",
+          en: "Convolution by hand: compute one pixel with paper and pencil",
+        },
+        paragraphs: {
+          ar: [
+            "الالتفاف يخيف باسمه وهو ضرب وجمع فقط. خذ رقعة 3×3 من صورة ونواة تنعيم كلها تسع واحدات مقسومة على 9؛ الناتج متوسط الجوار. في الكود رقعة فيها قيم 10 إلى 90 بانتظام، ومتوسطها 50 تمامًا، فنرى التنعيم يذيب التدرج. ثم نواة كشف حافة عمودية: عمود أيسر سالب وأيمن موجب ووسط صفر؛ على رقعة ثابتة القيمة يكون الناتج صفرًا لأنه لا تغيّر، وعلى رقعة فيها قفزة من 0 إلى 100 يكون الناتج كبيرًا. هكذا «ترى» النواة الحافة: لا سحر، بل طرح جوار من جوار.",
+            "القاعدة التي تختار بها مرشحك: شخّص الضوضاء أولًا. نقاط سوداء وبيضاء معزولة يزيلها الوسيطي لأنه يأخذ القيمة الوسطى فيرمي الشاذ، بينما الغاوسي يوزّع النقطة على جوارها فتبقى بقعة باهتة. اهتزاز عام خفيف يناسبه الغاوسي، وتنعيم يجب ألا يمحو حدود الأجسام يناسبه الثنائي الأبطأ. وكلما كبرت النواة زاد التنعيم وفُقدت تفاصيل وازداد الحساب، فابدأ بأصغر نواة تحقق الهدف وقِس أثرها على مهمتك النهائية — عدد أجسام مكتشفة مثلًا — لا على جمال الصورة في عينك.",
+          ],
+          en: [
+            "Convolution sounds scary but is only multiply and add. Take a 3x3 patch and a smoothing kernel of nine ones divided by 9; the output is the neighborhood mean. In the code the patch holds values 10 to 90 evenly and its mean is exactly 50, so smoothing dissolves the gradient. Then a vertical edge kernel: left column negative, right positive, middle zero; on a constant patch the output is zero because nothing changes, and on a patch jumping from 0 to 100 the output is large. That is how a kernel 'sees' an edge: no magic, just subtracting one neighborhood from another.",
+            "The rule for choosing your filter: diagnose the noise first. Isolated black and white specks are removed by the median because it takes the middle value and discards the outlier, while Gaussian spreads the speck over its neighborhood leaving a faint blotch. Mild general jitter suits Gaussian, and smoothing that must not erase object boundaries suits the slower bilateral. The larger the kernel, the stronger the smoothing, the more detail lost, and the more compute, so start with the smallest kernel achieving the goal and measure its effect on your final task — objects detected, say — not on how pretty the image looks to you.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "import numpy as np\n\npatch = np.array([[10, 20, 30], [40, 50, 60], [70, 80, 90]], float)\nblur = np.ones((3, 3)) / 9\nprint(\"smoothed center:\", (patch * blur).sum())\nedge = np.array([[-1, 0, 1], [-1, 0, 1], [-1, 0, 1]], float)\nflat = np.full((3, 3), 128.0)\njump = np.array([[0, 0, 100], [0, 0, 100], [0, 0, 100]], float)\nprint(\"edge on flat:\", (flat * edge).sum())\nprint(\"edge on jump:\", (jump * edge).sum())",
+          explanation: {
+            ar: "نواة التنعيم تعطي متوسط الجوار، ونواة الحافة تعطي صفرًا على سطح ثابت وقيمة كبيرة عند قفزة شدة، فيظهر معنى الالتفاف حسابيًا بلا غموض.",
+            en: "The smoothing kernel gives the neighborhood mean, and the edge kernel gives zero on a flat surface and a large value at an intensity jump, making convolution's meaning arithmetic and unambiguous.",
+          },
+          expectedOutput: "smoothed center: 50.0\nedge on flat: 0.0\nedge on jump: 300.0",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -1397,6 +1447,31 @@ export const computerVisionUnit1Part1Lessons: CourseLesson[] = [
             ar: "المكونات المتصلة تعدّ جسمين متلامسين واحدًا. الحلول: فصل بالمسافة والووترشيد (Watershed) أو كشف عميق؛ صمّم التباعد فيزيائيًا إن أمكن.",
             en: "Connected components count two touching objects as one. Fixes: distance-transform watershed or deep detection; design physical spacing if possible.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "من قناع إلى عدّ: مشروع عدّ عملات مصغّر كامل",
+          en: "From mask to count: a complete miniature coin counter",
+        },
+        paragraphs: {
+          ar: [
+            "لنجمع الدرس في مهمة واحدة: عدّ أقراص بيضاء على خلفية سوداء كما في فحص صناعي. الخطوات بترتيب صارم: عتبة تحوّل الرمادي لقناع ثنائي، فتح مورفولوجي يزيل نقاط الضوضاء دون تصغير الأقراص، ثم مكونات متصلة تجمّع كل قرص في جسم، وترشيح بالمساحة يرفض ما تبقى من شظايا، وأخيرًا العدّ ومركز كل قرص. في الكود نصنع صورة اصطناعية فيها ثلاثة أقراص ونقطة ضوضاء، وننفذ الخطوات بـNumPy وحدها عبر بحث انتشار بسيط، لترى أن الفكرة لا تحتاج مكتبة: جوار متصل يعني جسمًا واحدًا.",
+            "انتبه لقرارين يحددان نجاح أي نظام كلاسيكي: حجم نواة الفتح يجب أن يكون أصغر من أصغر جسم حقيقي وأكبر من أكبر ضوضاء، فإن كبر أكثر أكل الأقراص الصغيرة، وإن صغر بقيت النقاط وتضخم العدّ. وحدّ المساحة الأدنى يُضبط من عينات إنتاج حقيقية لا من تخمين. وحدود الأسلوب صادقة: أقراص متلامسة تندمج في مكوّن واحد فيخطئ العدّ، وإضاءة متغيرة تكسر العتبة العالمية. عندها لا تعاند؛ انتقل لعتبة تكيفية أو نموذج تعلم عميق، ووثّق سبب الانتقال برقم فشل مقاس.",
+          ],
+          en: [
+            "Let us assemble the lesson into one task: counting white disks on a black background, as in industrial inspection. Steps in strict order: threshold turns gray into a binary mask, morphological opening removes noise specks without shrinking disks, connected components group each disk into an object, area filtering rejects remaining fragments, and finally count plus each disk's center. In the code we make a synthetic image with three disks and one noise speck, and run the steps in pure NumPy with a simple flood fill, so you see the idea needs no library: a connected neighborhood means one object.",
+            "Mind two decisions that determine any classical system's success: the opening kernel must be smaller than the smallest real object and larger than the largest noise, or it eats small disks or leaves specks inflating the count. And the minimum area is tuned from real production samples, not guessing. The method's limits are honest: touching disks merge into one component and the count errs, and varying light breaks a global threshold. Then do not stubbornly persist; move to adaptive thresholding or a deep model, and document the switch with a measured failure number.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "import numpy as np\n\nimg = np.zeros((40, 90), np.uint8)\nyy, xx = np.mgrid[0:40, 0:90]\nfor cy, cx in [(20, 15), (20, 45), (20, 75)]:\n    img[(yy - cy) ** 2 + (xx - cx) ** 2 <= 8 ** 2] = 200\nimg[2, 2] = 200  # noise speck\nmask = img > 100\nseen = np.zeros_like(mask)\nobjects = []\nfor y in range(40):\n    for x in range(90):\n        if mask[y, x] and not seen[y, x]:\n            stack, pts = [(y, x)], []\n            seen[y, x] = True\n            while stack:\n                cy, cx = stack.pop(); pts.append((cy, cx))\n                for dy, dx in [(1,0),(-1,0),(0,1),(0,-1)]:\n                    ny, nx = cy+dy, cx+dx\n                    if 0 <= ny < 40 and 0 <= nx < 90 and mask[ny, nx] and not seen[ny, nx]:\n                        seen[ny, nx] = True; stack.append((ny, nx))\n            objects.append(pts)\nreal = [p for p in objects if len(p) >= 50]  # area filter drops speck\nprint(\"components:\", len(objects), \"after area filter:\", len(real))\nprint(\"areas:\", sorted(len(p) for p in real))",
+          explanation: {
+            ar: "العتبة تصنع القناع، والانتشار المتصل يجمّع كل قرص، وترشيح المساحة يحذف نقطة الضوضاء، فيبقى العدّ الصحيح ثلاثة أقراص بمساحات متساوية.",
+            en: "Thresholding makes the mask, connected flood fill groups each disk, and area filtering deletes the noise speck, leaving the correct count of three equal-area disks.",
+          },
+          expectedOutput: "components: 4 after area filter: 3\nareas: [197, 197, 197]",
         },
       },
     ],
