@@ -219,25 +219,15 @@ function DashboardStatsAndCertificates({
   const cloudProgress = useCourseProgress(
     courses[36]?.slug ?? "cloud-fundamentals",
   );
-  const awsProgress = useCourseProgress(
-    courses[36]?.slug ?? "aws",
-  );
-  const azureProgress = useCourseProgress(
-    courses[36]?.slug ?? "azure",
-  );
+  const awsProgress = useCourseProgress(courses[36]?.slug ?? "aws");
+  const azureProgress = useCourseProgress(courses[36]?.slug ?? "azure");
   const dockerProgress = useCourseProgress(courses[36]?.slug ?? "docker");
-  const cicdProgress = useCourseProgress(
-    courses[36]?.slug ?? "ci-cd",
-  );
+  const cicdProgress = useCourseProgress(courses[36]?.slug ?? "ci-cd");
   const kubernetesProgress = useCourseProgress(
     courses[36]?.slug ?? "kubernetes",
   );
-  const terraformProgress = useCourseProgress(
-    courses[36]?.slug ?? "terraform",
-  );
-  const agileProgress = useCourseProgress(
-    courses[36]?.slug ?? "agile",
-  );
+  const terraformProgress = useCourseProgress(courses[36]?.slug ?? "terraform");
+  const agileProgress = useCourseProgress(courses[36]?.slug ?? "agile");
   const softwareTestingProgress = useCourseProgress(
     courses[36]?.slug ?? "software-testing",
   );
@@ -248,15 +238,11 @@ function DashboardStatsAndCertificates({
     courses[33]?.slug ?? "android-kotlin",
   );
   const iosSwiftProgress = useCourseProgress(courses[33]?.slug ?? "ios-swift");
-  const compilersProgress = useCourseProgress(
-    courses[36]?.slug ?? "compilers",
-  );
+  const compilersProgress = useCourseProgress(courses[36]?.slug ?? "compilers");
   const softwareEngineeringProgress = useCourseProgress(
     courses[36]?.slug ?? "software-engineering",
   );
-  const uiUxProgress = useCourseProgress(
-    courses[36]?.slug ?? "ui-ux-design",
-  );
+  const uiUxProgress = useCourseProgress(courses[36]?.slug ?? "ui-ux-design");
   const computerArchitectureProgress = useCourseProgress(
     courses[36]?.slug ?? "computer-architecture",
   );
@@ -292,6 +278,10 @@ function DashboardStatsAndCertificates({
   const systemDesignProgress = useCourseProgress(
     courses[36]?.slug ?? "system-design",
   );
+  const cProgrammingProgress = useCourseProgress(
+    courses[80]?.slug ?? "c-programming",
+  );
+
   const progressList = [
     htmlProgress,
     cssProgress,
@@ -373,6 +363,7 @@ function DashboardStatsAndCertificates({
     designPatternsProgress,
     softwareArchitectureProgress,
     systemDesignProgress,
+    cProgrammingProgress,
   ];
 
   let completedLessons = 0;

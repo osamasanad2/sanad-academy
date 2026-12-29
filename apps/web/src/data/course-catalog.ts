@@ -46,6 +46,10 @@ import { reactNativeUnit3Lessons } from "@/data/courses/react-native/unit-3-prod
 import { gitGithubUnit1Lessons } from "@/data/courses/git-github/unit-1-foundations";
 import { gitGithubUnit2Lessons } from "@/data/courses/git-github/unit-2-collaboration";
 import { gitGithubUnit3Lessons } from "@/data/courses/git-github/unit-3-professional";
+import { cUnit1Lessons } from "@/data/courses/c-programming/unit-1-foundations";
+import { cUnit2Lessons } from "@/data/courses/c-programming/unit-2-pointers-memory";
+import { cUnit3Lessons } from "@/data/courses/c-programming/unit-3-safety-tools";
+import { cUnit4Lessons } from "@/data/courses/c-programming/unit-4-systems-capstone";
 import { cppUnit1Lessons } from "@/data/courses/cpp/unit-1-foundations";
 import { cppUnit2Lessons } from "@/data/courses/cpp/unit-2-ownership-stl";
 import { cppUnit3Lessons } from "@/data/courses/cpp/unit-3-production-capstone";
@@ -763,6 +767,46 @@ export const courseCatalog: Course[] = [
       ...gitGithubUnit1Lessons,
       ...gitGithubUnit2Lessons,
       ...gitGithubUnit3Lessons,
+    ],
+  },
+  {
+    slug: "c-programming",
+    code: "C",
+    playgroundMode: "readonly",
+    languageLabel: "C17 · POSIX",
+    titleAr: "لغة C بعمق: من الصفر إلى برمجة الأنظمة والمشاريع",
+    titleEn: "C in Depth: From Zero to Systems Programming and Projects",
+    descriptionAr:
+      "مسار جامعي في لغة C (C17) من الصفر المطلق إلى برمجة الأنظمة: أساسيات البرمجة وتثبيت gcc والمحرر وHello World سطرًا سطرًا وخط التجميع، متغيرات وأنواع وعوامل وإدخال وإخراج وشروط وحلقات ودوال ومشروع آلة حاسبة، ثم مصفوفات وسلاسل ومؤشرات بعمق وحسابها ومؤشرات لمؤشرات ودوال مؤشرية وذاكرة ديناميكية بين المكدّس والكومة وهياكل واتحادات وتعدادات وملفات وماكرو وعمليات بتية، ثم سلوك غير معرّف وأمان ذاكرة ومحاذاة وترتيب بايتات وGDB ومعقّمات وMakefiles وربط ومكتبات وهياكل بيانات من قائمة مترابطة إلى جدول تجزئة، وصولًا إلى POSIX ونداءات نظام وعمليات وخيوط ومزامنة ومقابس TCP وأداء وذاكرة مؤقتة ومشاريع صدفة أوامر ومخصّص ذاكرة وخادم TCP ختامي بسلّم تقييم 100 نقطة وبوابات وحدات 60%. كل مثال مترجم ومشغَّل فعليًا بـ gcc ومخرجاته حرفية. موقعه في المسار الموجّه: مجال لغات البرمجة قبل C++، ومسارات الأنظمة والأمن والأنظمة المدمجة والمترجمات.",
+    descriptionEn:
+      "A university-level track in C (C17) from absolute zero to systems programming: programming basics, installing gcc and an editor, Hello World line by line and the compilation pipeline, variables, types, operators, input/output, conditions, loops, functions, and a calculator project; then arrays, strings, pointers in depth with pointer arithmetic, pointers to pointers and function pointers, dynamic memory across stack and heap, structs, unions, enums, files, macros, and bitwise operations; then undefined behavior and memory safety, alignment and byte order, GDB and sanitizers, Makefiles, linking and libraries, and data structures from linked lists to hash tables; through to POSIX system calls, processes, threads and synchronization, TCP sockets, performance and cache, and shell, allocator, and capstone TCP server projects with a 100-point rubric and 60% unit gates. Every example is actually compiled and run with gcc with literal output. Guided-path placement: the programming-languages domain before C++, serving systems, security, embedded, and compiler paths.",
+    levelAr: "مبتدئ إلى متقدم · من الصفر المطلق",
+    levelEn: "Beginner to advanced · from absolute zero",
+    roadmapAr: [
+      "البداية من الصفر: ما البرمجة وما C، التثبيت، Hello World وخط التجميع",
+      "متغيرات وأنواع وعوامل وإدخال وإخراج وشروط وحلقات ودوال وآلة حاسبة",
+      "مصفوفات وسلاسل ومؤشرات بعمق وحسابها ومؤشرات دوال وqsort",
+      "ذاكرة ديناميكية مكدّس وكومة وهياكل وملفات وماكرو وعمليات بتية",
+      "سلوك غير معرّف وأمان ذاكرة ومحاذاة وGDB ومعقّمات وMakefiles",
+      "مكتبة قياسية وقائمة مترابطة ومكدّس وطابور وجدول تجزئة وفرز وبحث",
+      "POSIX وعمليات وإشارات وأنابيب وخيوط ومزامنة ومقابس TCP وأداء",
+      "مشاريع صدفة ومخصّص ذاكرة وخادم TCP ختامي وحقيبة أعمال",
+    ],
+    roadmapEn: [
+      "From zero: what programming and C are, installation, Hello World and the pipeline",
+      "Variables, types, operators, I/O, conditions, loops, functions, and a calculator",
+      "Arrays, strings, pointers in depth, pointer arithmetic, function pointers, qsort",
+      "Dynamic memory across stack and heap, structs, files, macros, bitwise operations",
+      "Undefined behavior, memory safety, alignment, GDB, sanitizers, Makefiles",
+      "Standard library, linked list, stack, queue, hash table, sorting and searching",
+      "POSIX, processes, signals, pipes, threads, synchronization, TCP sockets, performance",
+      "Shell and allocator projects, capstone TCP server, and portfolio",
+    ],
+    lessons: [
+      ...cUnit1Lessons,
+      ...cUnit2Lessons,
+      ...cUnit3Lessons,
+      ...cUnit4Lessons,
     ],
   },
   {
@@ -2155,7 +2199,8 @@ export const courseCatalog: Course[] = [
     descriptionEn:
       "A specialized MLOps track in the AI and machine learning domain starting from zero: what a model and deployment are in plain words, Python, Git, and Docker tools, a first served model with scikit-learn and FastAPI, data contracts, validation, and leakage, DVC data versioning and feature stores, repeatable training pipelines, MLflow experiment tracking and a governed model registry with rollback, container packaging, online, batch, and streaming serving and Kubernetes scaling, CI/CD/CT with quality gates, behavior and slice testing, shadow, canary, and A/B deployment, then four-layer monitoring, drift and feedback loops, scheduled retraining, security, privacy, and supply chain, governance, model cards, and fairness, cost, reliability, and incident runbooks, and a complete production-system capstone with a 100-point rubric, an interactive simulation in every lesson, 60% unit gates, and a certificate.",
     levelAr: "مبتدئ من الصفر إلى متقدم · Python أساسية تشرح عند الحاجة",
-    levelEn: "Beginner from zero to advanced · basic Python explained as needed",
+    levelEn:
+      "Beginner from zero to advanced · basic Python explained as needed",
     roadmapAr: [
       "ما النموذج والنشر وأدوات Python وGit وDocker من الصفر",
       "أول نموذج مخدوم وعقود بيانات وإصدار DVC ومخزن ميزات",
@@ -2176,11 +2221,7 @@ export const courseCatalog: Course[] = [
       "Security, privacy, governance, model cards, fairness",
       "Cost, reliability, production capstone rubric 100, certificate",
     ],
-    lessons: [
-      ...mlopsUnit1Lessons,
-      ...mlopsUnit2Lessons,
-      ...mlopsUnit3Lessons,
-    ],
+    lessons: [...mlopsUnit1Lessons, ...mlopsUnit2Lessons, ...mlopsUnit3Lessons],
   },
   {
     slug: "cloud-fundamentals",
@@ -3226,7 +3267,11 @@ export const courseCatalog: Course[] = [
       "Reliability, security, observability, deployment, cloud, CI/CD",
       "ADR, C4, review, strangling, commerce capstone rubric 100, certificate",
     ],
-    lessons: [...swArchUnit1Lessons, ...swArchUnit2Lessons, ...swArchUnit3Lessons],
+    lessons: [
+      ...swArchUnit1Lessons,
+      ...swArchUnit2Lessons,
+      ...swArchUnit3Lessons,
+    ],
   },
   {
     slug: "system-design",
