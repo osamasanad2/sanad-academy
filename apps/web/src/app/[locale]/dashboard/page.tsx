@@ -101,6 +101,7 @@ export default async function DashboardPage() {
     "nestjs",
     "windows-security",
     "web-performance",
+    "dart",
   ] as const;
   const courses: DashboardCourseSummary[] = coreSlugs.map((slug) => {
     const modules = getCourseModules(slug);

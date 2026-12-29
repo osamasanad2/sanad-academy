@@ -302,9 +302,10 @@ export const courseCatalogMap: CourseDomain[] = [
       {
         slug: "dart",
         code: "Dart",
-        titleAr: "Dart: لغة Flutter من الأساس",
-        titleEn: "Dart: the language behind Flutter, from the ground up",
-        status: "planned",
+        titleAr: "لغة Dart من الصفر (Dart from Zero)",
+        titleEn: "Dart from Zero",
+        status: "available",
+        href: "/courses/dart",
       },
     ],
   },
