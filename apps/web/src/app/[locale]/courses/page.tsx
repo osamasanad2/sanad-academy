@@ -29,7 +29,6 @@ export default async function CoursesPage() {
 
   return (
     <div className="bg-background">
-      <MiniCoursesSection />
       <Container className="py-12 sm:py-16">
         <section className="mb-10" id="course-catalog">
           <p className="text-sm font-bold text-primary">
@@ -41,6 +40,12 @@ export default async function CoursesPage() {
           <p className="mt-3 max-w-3xl leading-7 text-muted">
             {t("catalogDescription")}
           </p>
+          <a
+            className="mt-4 inline-flex rounded-md border border-primary px-3 py-2 text-sm font-bold text-primary hover:bg-primary-soft"
+            href="#mini-courses"
+          >
+            {t("intensiveQuickLink")}
+          </a>
           <div className="mt-6 space-y-8">
             {courseCatalogMap.map((domain) => (
               <section
@@ -78,7 +83,7 @@ export default async function CoursesPage() {
 
                     return (
                       <article
-                        className="rounded-md border border-border bg-background p-4"
+                        className="flex flex-col rounded-md border border-border bg-background p-4"
                         key={course.slug}
                       >
                         <div className="flex items-center justify-between gap-3">
@@ -99,13 +104,13 @@ export default async function CoursesPage() {
                           />
                         </h3>
                         {description && (
-                          <p className="mt-2 text-sm leading-7 text-muted">
+                          <p className="mb-4 mt-2 line-clamp-2 overflow-hidden text-sm leading-7 text-muted">
                             {description}
                           </p>
                         )}
                         {course.href && (
                           <Link
-                            className="mt-4 inline-flex rounded-md border border-primary px-3 py-2 text-sm font-bold text-primary hover:bg-primary-soft"
+                            className="mt-auto inline-flex self-start rounded-md border border-primary px-3 py-2 text-sm font-bold text-primary hover:bg-primary-soft"
                             href={course.href}
                           >
                             {t("openRoadmap")}
@@ -119,8 +124,8 @@ export default async function CoursesPage() {
             ))}
           </div>
         </section>
-
       </Container>
+      <MiniCoursesSection />
     </div>
   );
 }

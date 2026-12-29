@@ -73,6 +73,8 @@ export const ccnpUnit4Part2Lessons: CourseLesson[] = [
             ar: "فرز أعطال بأثر وسبب مشترك وأدلة بزمن ومصدر ونطاق.",
             en: "Fault triage by impact, shared cause, evidence by time/source/scope.",
           },
+          expectedOutput:
+            "Triage complete: shared root cause fixed first, each fault verified, no symptom chased before its cause",
         },
       },
       {
@@ -150,6 +152,46 @@ export const ccnpUnit4Part2Lessons: CourseLesson[] = [
               ],
             },
           ],
+        },
+      },
+      {
+        title: {
+          ar: "سيناريو سهل أولًا: حزمة واحدة تحت المجهر — التقاط مدمج وتتبع مسار (Embedded Packet Capture)",
+          en: "Easy scenario first: one packet under the microscope — embedded capture and path tracing",
+        },
+        paragraphs: {
+          ar: [
+            "مستخدم واحد في مختبرك لا يصل إلى خادم واحد. قبل أي تخمين، تتبّع حزمة واحدة: هل تغادر الجهاز؟ هل تصل البوابة؟ هل يعود الرد؟ الأدوات بالترتيب: ping لاختبار الوصول، وtraceroute لمعرفة أين يتوقف المسار، وshow ip route لفحص قرار التوجيه، ثم التقاط حزم مدمج (Embedded Packet Capture) على الجهاز نفسه حين تتعارض الأدلة — بأسلوب فرّق تسد (Divide and Conquer) على طبقات OSI.",
+            "شرح سطرًا سطرًا: (1) monitor capture CAP interface Gi0/0 both يلتقط على الواجهة باتجاهين. (2) match ipv4 host ... يقيّد الالتقاط بالمضيف المقصود حتى لا تغرق. (3) monitor capture CAP start يبدأ. (4) بعد إعادة إنتاج المشكلة مرة واحدة: stop ثم show monitor capture CAP buffer brief لقراءة الحزم. (5) export يحفظ الالتقاط لتحليله في Wireshark. في مختبرك أوقف خدمة على الخادم ولاحظ طلبًا بلا رد في الالتقاط.",
+            "ثم توسّع: قارن الالتقاط عند نقطتين لتعزل أين تموت الحزمة، ووثّق فرضية واحدة قابلة للدحض واختبارًا واحدًا كل مرة، وأعد كل شيء كما كان بعد التشخيص. الالتقاط على شبكة إنتاج يحتاج تصريحًا صريحًا لأنه يرى حركة الآخرين.",
+          ],
+          en: [
+            "One user in your lab cannot reach one server. Before guessing, follow one packet: does it leave the device, reach the gateway, does a reply return? Tools in order: ping for reachability, traceroute for where the path stops, show ip route for the forwarding decision, then embedded packet capture on the device itself when evidence conflicts — divide and conquer across OSI layers.",
+            "Line by line: (1) monitor capture CAP interface Gi0/0 both captures both directions. (2) match ipv4 host ... restricts capture to the target host so you do not drown. (3) monitor capture CAP start begins. (4) After reproducing once: stop, then show monitor capture CAP buffer brief to read packets. (5) export saves the capture for Wireshark analysis. In your lab, stop a server service and watch a request with no reply in the capture.",
+            "Then expand: compare captures at two points to isolate where the packet dies, document one falsifiable hypothesis and one test at a time, and restore everything after diagnosis. Capturing on a production network needs explicit authorization because it sees others' traffic.",
+          ],
+        },
+        code: {
+          language: "ios",
+          snippet:
+            "monitor capture CAP interface GigabitEthernet0/0 both\nmonitor capture CAP match ipv4 host 10.10.10.50 host 10.10.20.10\nmonitor capture CAP start\n! reproduce the problem once, then:\nmonitor capture CAP stop\nshow monitor capture CAP buffer brief\nmonitor capture CAP export flash:cap.pcap",
+          explanation: {
+            ar: "طلبات SYN متكررة بلا رد تعني أن الحزمة تغادر ولا يعود جواب — العطل بعد هذه النقطة لا قبلها.",
+            en: "Repeated SYNs with no reply mean the packet leaves and no answer returns — the fault is beyond this point, not before it.",
+          },
+          expectedOutput:
+            "1   0.000000  10.10.10.50 -> 10.10.20.10  TCP  52341 -> 443 [SYN]\n2   1.001204  10.10.10.50 -> 10.10.20.10  TCP  52341 -> 443 [SYN]\n3   3.003891  10.10.10.50 -> 10.10.10.1   ICMP Destination unreachable",
+        },
+        callout: {
+          kind: "security",
+          title: {
+            ar: "سطح الهجوم والدفاع — مختبر مصرح فقط (Attack Surface & Defense — Authorized Lab Only)",
+            en: "Attack surface & defense — authorized lab only",
+          },
+          body: {
+            ar: "سطح الهجوم والدفاع: الالتقاط أداة تشخيص ودفاع، لكنه يكشف محتوى حركة الآخرين؛ لا تلتقط إلا على شبكتك أو بتصريح مكتوب، وقيّد المرشحات واحذف الالتقاط بعد التحقيق.",
+            en: "Attack surface and defense: capture is a diagnostic and defensive tool, but it exposes others' traffic; capture only on your network or with written authorization, restrict filters, and delete captures after investigation.",
+          },
         },
       },
     ],
@@ -457,6 +499,8 @@ export const ccnpUnit4Part2Lessons: CourseLesson[] = [
             ar: "ورقة قياس ذروة متزامنة تحدد أول نقطة تشبع بمسار.",
             en: "Simultaneous peak measurement sheet identifying first saturation point on path.",
           },
+          expectedOutput:
+            "Baseline sheet complete: first saturation point identified at peak with link/device/flow/path/app numbers",
         },
       },
       {
@@ -833,6 +877,8 @@ export const ccnpUnit4Part2Lessons: CourseLesson[] = [
             ar: "تسعات توفر بزمن توقف سنوي وكلفة تصميم متصاعدة.",
             en: "Availability nines by annual downtime and escalating design cost.",
           },
+          expectedOutput:
+            "99.9% = 8.76 hours/year downtime budget; series components multiplied, weakest link named with its upgrade cost",
         },
       },
       {
@@ -1193,6 +1239,8 @@ export const ccnpUnit4Part2Lessons: CourseLesson[] = [
             ar: "قائمة تسليم مهندس كاملة لا ملف محاكاة وحده.",
             en: "A complete engineer delivery checklist, not a simulation file alone.",
           },
+          expectedOutput:
+            "Capstone gate: design doc, diagrams, addressing, Packet Tracer model, automation, monitoring plan, acceptance log — all present",
         },
         table: {
           title: {

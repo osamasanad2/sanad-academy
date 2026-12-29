@@ -64,7 +64,8 @@ export const ccnaUnit4Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-R1(config)# access-list 1 permit 192.168.10.0 0.0.0.255\nHQ-R1(config)# ip nat inside source list 1 interface gigabitEthernet0/2 overload\nHQ-R1(config)# interface gigabitEthernet0/0\nHQ-R1(config-if)# ip nat inside\nHQ-R1(config)# interface gigabitEthernet0/2\nHQ-R1(config-if)# ip nat outside\nHQ-R1# show ip nat translations\ntcp 203.0.113.2:51024 192.168.10.50:51024 198.51.100.80:443 198.51.100.80:443",
-          expectedOutput: "tcp 203.0.113.2:51024  192.168.10.50:51024\n    198.51.100.80:443  198.51.100.80:443\n(جلسة HTTPS من الداخل بعنوان عام واحد ومنفذ مميز)",
+          expectedOutput:
+            "tcp 203.0.113.2:51024  192.168.10.50:51024\n    198.51.100.80:443  198.51.100.80:443\n(جلسة HTTPS من الداخل بعنوان عام واحد ومنفذ مميز)",
           explanation: {
             ar: "PAT كامل وجدول ترجمة جلسة حية.",
             en: "Complete PAT and live session table.",
@@ -149,7 +150,8 @@ export const ccnaUnit4Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-R1(config)# ip nat inside source static 192.168.10.130 203.0.113.10\n! Firewall inbound: permit tcp any host 203.0.113.10 eq 443, deny rest\nHQ-R1# show ip nat translations | include 203.0.113.10",
-          expectedOutput: "--- 203.0.113.10  192.168.10.130  ---  ---\nمن الخارج: https://203.0.113.10 يصل للخادم، وبقية المنافذ محظورة",
+          expectedOutput:
+            "--- 203.0.113.10  192.168.10.130  ---  ---\nمن الخارج: https://203.0.113.10 يصل للخادم، وبقية المنافذ محظورة",
           explanation: {
             ar: "نشر ثابت مقترن بسياسة منفذ واحد.",
             en: "Static publishing paired with single-port policy.",
@@ -183,7 +185,8 @@ export const ccnaUnit4Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-R1# show ip nat statistics\nHQ-R1# show ip nat translations\nHQ-R1# show access-lists 1",
-          expectedOutput: "show ip nat statistics ← ترجمات نشطة وعدادات hits/misses\nshow ip nat translations ← جلسات حية بعناوين داخلية/خارجية\nshow access-lists 1 ← سطر permit بعدّاد مطابقات متزايد",
+          expectedOutput:
+            "show ip nat statistics ← ترجمات نشطة وعدادات hits/misses\nshow ip nat translations ← جلسات حية بعناوين داخلية/خارجية\nshow access-lists 1 ← سطر permit بعدّاد مطابقات متزايد",
           explanation: {
             ar: "إحصاءات وجدول وقائمة بترتيب تشخيص.",
             en: "Statistics, table, ACL in diagnosis order.",
@@ -473,7 +476,8 @@ export const ccnaUnit4Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-R1(config)# ip dhcp excluded-address 192.168.10.1 192.168.10.10\nHQ-R1(config)# ip dhcp pool SALES\nHQ-R1(dhcp-config)# network 192.168.10.0 255.255.255.192\nHQ-R1(dhcp-config)# default-router 192.168.10.1\nHQ-R1(dhcp-config)# dns-server 192.168.10.140\nHQ-R1(dhcp-config)# lease 7\nHQ-R1(config)# interface vlan20\nHQ-R1(config-if)# ip helper-address 192.168.10.140\nHQ-R1# show ip dhcp binding",
-          expectedOutput: "show ip dhcp binding ←\n192.168.10.11  <MAC العميل>  <انتهاء بعد 7 أيام>  Automatic\nالعميل يستلم بوابة 192.168.10.1 وDNS ‏192.168.10.140",
+          expectedOutput:
+            "show ip dhcp binding ←\n192.168.10.11  <MAC العميل>  <انتهاء بعد 7 أيام>  Automatic\nالعميل يستلم بوابة 192.168.10.1 وDNS ‏192.168.10.140",
           explanation: {
             ar: "مجموعة ببوابة وDNS واستثناء وترحيل قسم لمركزي.",
             en: "Pool gateway/DNS/exclusions; department relayed centrally.",
@@ -532,7 +536,8 @@ export const ccnaUnit4Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-R1(config)# ip domain name sanad.local\nHQ-R1(config)# ip name-server 192.168.10.140 8.8.8.8\nHQ-R1(config)# ntp server pool.ntp.org prefer\nHQ-R1(config)# clock timezone EET 2\nHQ-R1# show ntp status\nHQ-R1# show clock",
-          expectedOutput: "show ntp status ← Clock is synchronized\nshow clock ← الوقت المحلي EET (UTC+2) متزامنًا",
+          expectedOutput:
+            "show ntp status ← Clock is synchronized\nshow clock ← الوقت المحلي EET (UTC+2) متزامنًا",
           explanation: {
             ar: "DNS وNTP ومنطقة زمنية بتحقق حالة.",
             en: "DNS, NTP, timezone with status verification.",
@@ -566,7 +571,8 @@ export const ccnaUnit4Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-R1# show ip dhcp pool\nHQ-R1# show ip dhcp binding\nHQ-R1# ping server1.sanad.local\nHQ-R1# show ntp associations",
-          expectedOutput: "show ip dhcp pool ← عناوين مستخدمة/متاحة في SALES\nping server1.sanad.local ← يُحلّ الاسم ويرد الخادم\nshow ntp associations ← خادم NTP بعلامة * (المختار)",
+          expectedOutput:
+            "show ip dhcp pool ← عناوين مستخدمة/متاحة في SALES\nping server1.sanad.local ← يُحلّ الاسم ويرد الخادم\nshow ntp associations ← خادم NTP بعلامة * (المختار)",
           explanation: {
             ar: "مجموعة وربط واسم ومزامنة بترتيب بصمات.",
             en: "Pool, bindings, name, sync in fingerprint order.",
@@ -578,6 +584,94 @@ export const ccnaUnit4Part1Lessons: CourseLesson[] = [
           body: {
             ar: "عروض ببوابة غريبة بصمته؛ Snooping ومراقبة ربط حماية.",
             en: "Foreign-gateway offers fingerprint it; Snooping/binding monitoring protect.",
+          },
+        },
+      },
+      {
+        title: {
+          ar: "مراجعة 2026: DNSSEC وDoH/DoT — أصالة الرد وسرية السؤال",
+          en: "2026 review: DNSSEC and DoH/DoT—answer authenticity and query privacy",
+        },
+        paragraphs: {
+          ar: [
+            "سيناريو سهل: محطة عمل تسأل محلّل الشركة عن intranet.example.com. (1) الرد العادي DNS نص صريح: أي وسيط يقرأ السؤال وقد يزوّر الرد فيوجّه الموظف لخادم منتحل. (2) DNSSEC يوقّع سجلات النطاق تشفيريًا بسلسلة ثقة من الجذر إلى النطاق، فيتحقق المحلّل أن الرد أصيل ولم يُبدّل، وعلامة AD ‏(Authenticated Data) في الرد تشهد بذلك. (3) DoT يشفر السؤال نفسه داخل TLS على المنفذ 853، وDoH داخل HTTPS على 443، فيختفي السؤال عن متنصتي الطريق — لكن المحلّل نفسه ما زال يراه، فاختيار محلّل موثوق جزء من التصميم لا تفصيل.",
+            "فرّق بدقة لأن الخلط شائع في الامتحان والعمل: DNSSEC أصالة وسلامة بلا سرية، وDoH/DoT سرية قناة بلا ضمان أصالة السجل الأصلي؛ الجمع بينهما أقوى. وفي شبكة شركة يوازن المهندس: DoH من المتصفحات إلى محلّل خارجي يتجاوز سياسة DNS الداخلية وترشيحها، فكثير من الشركات تفرض محلّلها الداخلي وتمنع تجاوزه، أو تقدم DoH داخليًا بنفسها. وNTP في الدرس نفسه له درس موازٍ: وقت غير موثّق يفسد التحقق من الشهادات والسجلات، فمصادر وقت موثقة ومراقبة انحراف.",
+            "سطح الهجوم والدفاع في مختبر مصرح: تسميم ذاكرة المحلّل (Cache Poisoning) يزرع ردًا مزيفًا يعيش مدة TTL، ودفاعه DNSSEC وعشوائية منفذ المصدر ومعرّف المعاملة وعدم قبول سجلات خارج النطاق المسؤول. تدرّب بقراءة ردود موقعة وغير موقعة في مختبرك ومقارنة علامة AD، ولا تزوّر ردودًا على شبكة غيرك.",
+          ],
+          en: [
+            "An easy scenario: a workstation asks the company resolver for intranet.example.com. (1) Plain DNS is clear text: any middleman reads the question and may forge the answer, sending the employee to an impersonating server. (2) DNSSEC signs the domain's records cryptographically with a chain of trust from root to domain, so the resolver verifies the answer is genuine and unaltered; the AD (Authenticated Data) flag in the reply attests to it. (3) DoT encrypts the query itself inside TLS on port 853 and DoH inside HTTPS on 443, hiding the question from path eavesdroppers—but the resolver still sees it, so choosing a trusted resolver is part of the design, not a detail.",
+            "Distinguish precisely, because the confusion is common in exams and work: DNSSEC is authenticity and integrity without privacy; DoH/DoT is channel privacy without guaranteeing the original record's authenticity; together they are stronger. In a company network the engineer balances: browser DoH to an outside resolver bypasses internal DNS policy and filtering, so many companies enforce their internal resolver and block bypasses, or offer internal DoH themselves. NTP in this same lesson has a parallel lesson: unauthenticated time corrupts certificate validation and logs, so use trusted time sources and monitor drift.",
+            "Attack surface and defense in an authorized lab: cache poisoning plants a forged answer that lives for its TTL; defend with DNSSEC, source-port and transaction-ID randomization, and refusing out-of-bailiwick records. Practice by reading signed and unsigned answers in your lab and comparing the AD flag; never forge answers on someone else's network.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet:
+            "# (1) سؤال عادي مع فحص علامة AD  (2) طلب التحقق من التوقيع صراحة  (3) سجلات التوقيع نفسها\ndig example.com A +comments\ndig example.com A +dnssec +comments | head -20\ndig example.com DNSKEY +short | head -2",
+          explanation: {
+            ar: "(1) سطر flags في الرد: وجود ad يعني أن المحلّل تحقق من DNSSEC. (2) ‎+dnssec‎ يطلب سجلات RRSIG المرافقة لتراها بنفسك. (3) سجل DNSKEY هو مفتاح النطاق العام الذي تبدأ منه سلسلة الثقة. غيّر قيمة واحدة — اسأل نطاق مختبر غير موقّع — ولاحظ غياب ad وRRSIG معًا.",
+            en: "(1) The flags line in the reply: ad present means the resolver validated DNSSEC. (2) +dnssec requests the accompanying RRSIG records so you see them yourself. (3) The DNSKEY record is the domain's public key where the chain of trust begins. Change one thing—query an unsigned lab domain—and notice both ad and RRSIG absent together.",
+          },
+          expectedOutput:
+            ";; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 42137\n;; flags: qr rd ra ad; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n;; ANSWER SECTION:\nexample.com.            300     IN      A       93.184.216.34\nexample.com.            300     IN      RRSIG   A 13 2 300 20270101000000 ...",
+        },
+        table: {
+          title: {
+            ar: "قرار: DNSSEC أم DoH/DoT أم كلاهما؟",
+            en: "Decision: DNSSEC, DoH/DoT, or both?",
+          },
+          headers: {
+            ar: ["الحاجة", "الأداة", "ما لا تفعله"],
+            en: ["Need", "Tool", "What it does not do"],
+          },
+          rows: [
+            {
+              cellsAr: [
+                "التأكد أن الرد أصيل",
+                "DNSSEC",
+                "لا يخفي السؤال عن المتنصت",
+              ],
+              cellsEn: [
+                "Prove the answer is genuine",
+                "DNSSEC",
+                "Does not hide the query from eavesdroppers",
+              ],
+            },
+            {
+              cellsAr: [
+                "إخفاء السؤال في الطريق",
+                "DoT 853 / DoH 443",
+                "لا يثبت أصالة السجل الأصلي",
+              ],
+              cellsEn: [
+                "Hide the query on the path",
+                "DoT 853 / DoH 443",
+                "Does not prove the original record's authenticity",
+              ],
+            },
+            {
+              cellsAr: [
+                "سياسة شركة وترشيح داخلي",
+                "محلّل داخلي مفروض + DoH داخلي",
+                "يتطلب إدارة ومنع تجاوز",
+              ],
+              cellsEn: [
+                "Company policy and internal filtering",
+                "Enforced internal resolver + internal DoH",
+                "Requires management and bypass prevention",
+              ],
+            },
+          ],
+        },
+        callout: {
+          kind: "security",
+          title: {
+            ar: "أمن: علامة AD شهادة المحلّل لا شهادتك",
+            en: "Security: the AD flag is the resolver's attestation, not yours",
+          },
+          body: {
+            ar: "علامة AD تعني أن المحلّل ادّعى التحقق؛ إن وصلتك عبر قناة غير مشفرة فقد تُزوّر العلامة نفسها. الثقة الكاملة إما تحقق محلي أو قناة DoH/DoT إلى محلّل تثق به.",
+            en: "The AD flag means the resolver claims it validated; arriving over an unencrypted channel, the flag itself could be forged. Full trust means local validation or a DoH/DoT channel to a resolver you trust.",
           },
         },
       },
@@ -827,7 +921,8 @@ export const ccnaUnit4Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-R1(config)# service timestamps log datetime msec localtime show-timezone\nHQ-R1(config)# logging host 192.168.10.140\nHQ-R1(config)# logging trap informational\nHQ-R1(config)# logging source-interface loopback0\nHQ-R1(config)# snmp-server group SANAD-RO v3 priv read SANAD-VIEW\nHQ-R1(config)# snmp-server user monitor SANAD-RO v3 auth sha **** priv aes 128 ****\nHQ-R1(config)# snmp-server host 192.168.10.140 version 3 priv monitor\nHQ-R1# show logging",
-          expectedOutput: "show logging ← سجلات مختومة بالوقت المحلي والمنطقة\nوتُرسل إلى 192.168.10.140 من مصدر Loopback0\nمصائد SNMPv3 مشفرة (priv) إلى الخادم نفسه",
+          expectedOutput:
+            "show logging ← سجلات مختومة بالوقت المحلي والمنطقة\nوتُرسل إلى 192.168.10.140 من مصدر Loopback0\nمصائد SNMPv3 مشفرة (priv) إلى الخادم نفسه",
           explanation: {
             ar: "سجلات مركزية وSNMPv3 مشفر قراءة فقط ومصائد إدارة.",
             en: "Central logging, encrypted read-only SNMPv3, management traps.",
@@ -909,7 +1004,8 @@ export const ccnaUnit4Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "%LINK-3-UPDOWN: Interface GigabitEthernet0/2, changed state to down\n%SYS-5-CONFIG_I: Configured from console by admin on vty0\n%SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: admin] [Source: 192.168.10.99]",
-          expectedOutput: "%LINK-3-UPDOWN ← واجهة Gi0/2 سقطت (خطأ مستوى 3)\n%SYS-5-CONFIG_I ← تهيئة من admin عبر vty0 (إشعار 5)\n%SEC_LOGIN-4-LOGIN_FAILED ← دخول فاشل من 192.168.10.99 (تحذير 4)",
+          expectedOutput:
+            "%LINK-3-UPDOWN ← واجهة Gi0/2 سقطت (خطأ مستوى 3)\n%SYS-5-CONFIG_I ← تهيئة من admin عبر vty0 (إشعار 5)\n%SEC_LOGIN-4-LOGIN_FAILED ← دخول فاشل من 192.168.10.99 (تحذير 4)",
           explanation: {
             ar: "ثلاث رسائل مستويات ومعانٍ فورية.",
             en: "Three messages levels/immediate meanings.",
@@ -943,7 +1039,8 @@ export const ccnaUnit4Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-R1# copy running-config scp://backup@192.168.10.140/HQ-R1-2026-12-28.cfg\nHQ-R1# verify /md5 flash:ios-image.bin\nHQ-R1# show archive",
-          expectedOutput: "copy ... scp://backup@192.168.10.140/HQ-R1-2026-12-28.cfg ← نُسخ مشفرًا\nverify /md5 flash:ios-image.bin ← بصمة MD5 للتحقق من سلامة الصورة",
+          expectedOutput:
+            "copy ... scp://backup@192.168.10.140/HQ-R1-2026-12-28.cfg ← نُسخ مشفرًا\nverify /md5 flash:ios-image.bin ← بصمة MD5 للتحقق من سلامة الصورة",
           explanation: {
             ar: "نسخ مشفر مؤرخ وتحقق صورة بصمة.",
             en: "Encrypted dated copy, image hash verification.",
@@ -958,6 +1055,106 @@ export const ccnaUnit4Part1Lessons: CourseLesson[] = [
           body: {
             ar: "قيّد وصول نسخ وشفرها؛ خريطة ومفاتيح معًا.",
             en: "Restrict/encrypt backups; map and keys together.",
+          },
+        },
+      },
+      {
+        title: {
+          ar: "مراجعة 2026: SMTP وSFTP/SCP — بريد ونقل ملفات بسطح هجومهما",
+          en: "2026 review: SMTP and SFTP/SCP—mail and file transfer with their attack surface",
+        },
+        paragraphs: {
+          ar: [
+            "سيناريو سهل في شركة مختبرك: موظف يرسل بريدًا ومهندس ينقل نسخة إعدادات. (1) عميل البريد يسلّم الرسالة لخادم الإرسال على 587 مع STARTTLS ومصادقة. (2) الخادم يسلّمها لخادم نطاق المستقبِل على 25 بعد سؤال DNS عن سجل MX. (3) المستقبِل يقرأ عبر IMAP على 993 مشفرًا. أما نسخة الإعدادات فتسافر بـSCP/SFTP داخل SSH على 22، لا بـFTP الصريح ولا بـTFTP بلا مصادقة إلا داخل شبكة إدارة معزولة لملفات إقلاع لا أسرار فيها.",
+            "SMTP صُمم في زمن ثقة: لا يثبت أن المرسل يملك نطاقه، فجاءت SPF تعلن خوادم الإرسال المسموحة وDKIM توقّع الرسالة وDMARC تحكم عند الفشل وتطلب تقارير — ثلاثيتها شرط بريد شركة حديث وتُفحص في أي تدقيق. ومرحّل مفتوح يقبل الترحيل من أي مصدر يتحول منصة بريد مزعج تُدرج عناوينك في قوائم الحظر. وFTP/TFTP في هذا الدرس أدوات إدارة أجهزة: سطحهما التنصت وغياب المصادقة، ودفاعهما شبكة إدارة منفصلة وبدائل مشفرة كلما أمكن — SCP لنسخ الإعدادات وSFTP للملفات وFTPS حيث يفرض جهاز قديم FTP.",
+            "تدريب مصرح فقط: افحص سجلات SPF/DKIM/DMARC لنطاقك أنت بأوامر dig، واختبر إرسالًا من خادم مختبرك إلى صندوق تملكه، ولا تختبر ترحيلًا مفتوحًا على خوادم غيرك ولا ترسل بريدًا جماعيًا تجريبيًا خارج مختبرك.",
+          ],
+          en: [
+            "An easy scenario in your lab company: an employee sends mail and an engineer copies a configuration backup. (1) The mail client submits to the sending server on 587 with STARTTLS and authentication. (2) That server delivers to the recipient domain's server on 25 after asking DNS for the MX record. (3) The recipient reads via IMAP on encrypted 993. The configuration backup travels by SCP/SFTP inside SSH on 22—not clear-text FTP, and not unauthenticated TFTP except inside an isolated management network for boot files holding no secrets.",
+            "SMTP was designed in an age of trust: it never proves the sender owns its domain, so SPF declares allowed sending servers, DKIM signs the message, and DMARC governs failures and requests reports—the trio is a condition of modern company mail and checked in any audit. An open relay accepting forwarding from any source becomes a spam platform that lands your addresses on blocklists. FTP/TFTP in this lesson are device-management tools: their surface is eavesdropping and missing authentication, and their defense is a separate management network plus encrypted alternatives whenever possible—SCP for configuration copies, SFTP for files, FTPS where a legacy device forces FTP.",
+            "Authorized practice only: inspect SPF/DKIM/DMARC records for your own domain with dig, test sending from your lab server to a mailbox you own, and never probe open relays on others' servers or send bulk test mail outside your lab.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet:
+            "# (1) من يستقبل بريد النطاق؟  (2) سياسة الإرسال SPF  (3) سياسة DMARC  (4) نسخ إعدادات مشفر\ndig example.com MX +short\ndig example.com TXT +short | grep spf\ndig _dmarc.example.com TXT +short\nscp -i ~/.ssh/lab_key admin@192.168.10.1:running-config ./backup.cfg",
+          explanation: {
+            ar: "(1) سجل MX يسمي خوادم استقبال النطاق وأولويتها. (2) سجل SPF يعلن من يحق له الإرسال عن النطاق. (3) سجل DMARC عند _dmarc يعلن سياسة الفشل وعنوان التقارير. (4) SCP ينسخ الإعدادات داخل SSH بمفتاحك؛ غيّر قيمة واحدة — اسم النطاق إلى نطاقك — وقارن اكتمال الثلاثية.",
+            en: "(1) The MX record names the domain's receiving servers and priorities. (2) The SPF record declares who may send for the domain. (3) The DMARC record at _dmarc declares failure policy and report address. (4) SCP copies the configuration inside SSH with your key; change one value—the domain to your own—and compare the trio's completeness.",
+          },
+          expectedOutput:
+            '10 mail.example.com.\n"v=spf1 mx -all"\n"v=DMARC1; p=reject; rua=mailto:dmarc@example.com"\nrunning-config                        100%   12KB   2.1MB/s   00:00',
+        },
+        table: {
+          title: {
+            ar: "قرار: أي بروتوكول لأي نقل؟",
+            en: "Decision: which protocol for which transfer?",
+          },
+          headers: {
+            ar: ["المهمة", "البروتوكول", "شرط الأمان"],
+            en: ["Task", "Protocol", "Safety condition"],
+          },
+          rows: [
+            {
+              cellsAr: [
+                "إرسال بريد من عميل",
+                "SMTP 587 + STARTTLS",
+                "مصادقة + SPF/DKIM/DMARC للنطاق",
+              ],
+              cellsEn: [
+                "Sending mail from a client",
+                "SMTP 587 + STARTTLS",
+                "Authentication + domain SPF/DKIM/DMARC",
+              ],
+            },
+            {
+              cellsAr: [
+                "نسخ إعدادات جهاز",
+                "SCP داخل SSH 22",
+                "مفتاح + شبكة إدارة",
+              ],
+              cellsEn: [
+                "Copying device configuration",
+                "SCP inside SSH 22",
+                "Key authentication + management network",
+              ],
+            },
+            {
+              cellsAr: [
+                "ملفات عامة بلا أسرار",
+                "SFTP أو FTPS",
+                "لا FTP صريح خارج مختبر معزول",
+              ],
+              cellsEn: [
+                "General files, no secrets",
+                "SFTP or FTPS",
+                "No clear-text FTP outside an isolated lab",
+              ],
+            },
+            {
+              cellsAr: [
+                "إقلاع أجهزة بلا قرص",
+                "TFTP 69",
+                "شبكة إدارة معزولة فقط",
+              ],
+              cellsEn: [
+                "Diskless device boot",
+                "TFTP 69",
+                "Isolated management network only",
+              ],
+            },
+          ],
+        },
+        callout: {
+          kind: "security",
+          title: {
+            ar: "أمن: مرحّل مفتوح واحد يلوث سمعة نطاقك",
+            en: "Security: one open relay poisons your domain's reputation",
+          },
+          body: {
+            ar: "اختبر خادم بريد مختبرك: يجب أن يرفض الترحيل من مصدر غير مصادق خارج نطاقاته. قبول واحد خاطئ يحول خادمك منصة إزعاج ويُدخل عناوينك قوائم الحظر أسابيع.",
+            en: "Test your lab mail server: it must refuse relaying from unauthenticated sources outside its domains. One wrong acceptance turns your server into a spam platform and lands your addresses on blocklists for weeks.",
           },
         },
       },
@@ -1214,7 +1411,8 @@ export const ccnaUnit4Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Branch-R1(config)# class-map match-any VOICE\nBranch-R1(config-cmap)# match dscp ef\nBranch-R1(config)# class-map match-any VIDEO\nBranch-R1(config-cmap)# match dscp af41\nBranch-R1(config)# policy-map WAN-OUT\nBranch-R1(config-pmap)# class VOICE\nBranch-R1(config-pmap-c)# priority 2000\nBranch-R1(config-pmap)# class VIDEO\nBranch-R1(config-pmap-c)# bandwidth percent 30\nBranch-R1(config-pmap)# class class-default\nBranch-R1(config-pmap-c)# fair-queue\nBranch-R1(config)# interface gigabitEthernet0/2\nBranch-R1(config-if)# service-policy output WAN-OUT",
-          expectedOutput: "الصوت (DSCP EF) أولوية حتى 2000 kbps\nالفيديو (AF41) ضمان 30% من الرابط\nالباقي fair-queue بعدالة بين التدفقات",
+          expectedOutput:
+            "الصوت (DSCP EF) أولوية حتى 2000 kbps\nالفيديو (AF41) ضمان 30% من الرابط\nالباقي fair-queue بعدالة بين التدفقات",
           explanation: {
             ar: "خروج صوت أولوية محدود وفيديو مضمون وعدالة افتراضية.",
             en: "Egress capped voice priority, guaranteed video, fair default.",
@@ -1277,7 +1475,8 @@ export const ccnaUnit4Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-R1# show policy-map interface gigabitEthernet0/2\n  Class-map: VOICE (match-any)\n    Priority: 2000 kbps\n  Class-map: class-default\n    fair-queue, drops under congestion",
-          expectedOutput: "Class-map: VOICE (match-any) Priority: 2000 kbps\nClass-map: class-default fair-queue\nوعند الازدحام تظهر drops في الافتراضية لا في الصوت",
+          expectedOutput:
+            "Class-map: VOICE (match-any) Priority: 2000 kbps\nClass-map: class-default fair-queue\nوعند الازدحام تظهر drops في الافتراضية لا في الصوت",
           explanation: {
             ar: "عدادات سياسة أولوية وإسقاط افتراضي ازدحامًا.",
             en: "Policy counters priority/default drops congestion.",
@@ -1314,7 +1513,8 @@ export const ccnaUnit4Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "policy-map WAN-SHAPE\n class class-default\n  shape average 19000000\n  service-policy WAN-OUT",
-          expectedOutput: "الخروج يُشكَّل إلى 19 Mbps قبل حد المزوّد 20 Mbps\nفيُسقَط الفائض داخليًا بذكاء بدل إسقاط عشوائي عند المزوّد",
+          expectedOutput:
+            "الخروج يُشكَّل إلى 19 Mbps قبل حد المزوّد 20 Mbps\nفيُسقَط الفائض داخليًا بذكاء بدل إسقاط عشوائي عند المزوّد",
           explanation: {
             ar: "تشكيل 19M قبل شرطة مزوّد 20M قرار إسقاط داخلي ذكي.",
             en: "Shaping 19M before 20M provider policer smart internal drops.",

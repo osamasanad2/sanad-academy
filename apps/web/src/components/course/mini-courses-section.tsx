@@ -4,8 +4,8 @@ import { Container } from "@/components/ui/container";
 import { miniCourses } from "@/data/mini-courses";
 import { BilingualTitle } from "@/components/course/bilingual-title";
 
-// Fast-watch mini courses, shown near the start of the platform (after the
-// HTML entry point) so new learners get a quick practical win first.
+// Intensive programs: shown on the homepage and as the last section of the
+// courses page (after the full catalog), reachable via a quick anchor link.
 export async function MiniCoursesSection() {
   const locale = await getLocale();
   const t = await getTranslations("MiniCourses");
@@ -13,7 +13,7 @@ export async function MiniCoursesSection() {
 
   return (
     <section
-      className="border-b border-border bg-surface py-14"
+      className="scroll-mt-24 border-b border-border bg-surface py-14"
       id="mini-courses"
     >
       <Container>
@@ -45,11 +45,11 @@ export async function MiniCoursesSection() {
                   titleEn={course.titleEn}
                 />
               </h3>
-              <p className="mt-2 flex-1 text-sm leading-7 text-muted">
+              <p className="mb-4 mt-2 line-clamp-2 overflow-hidden text-sm leading-7 text-muted">
                 {ar ? course.descriptionAr : course.descriptionEn}
               </p>
               <Link
-                className="mt-4 inline-flex self-start rounded-md border border-primary px-3 py-2 text-sm font-bold text-primary hover:bg-primary-soft"
+                className="mt-auto inline-flex self-start rounded-md border border-primary px-3 py-2 text-sm font-bold text-primary hover:bg-primary-soft"
                 href={`/courses/mini/${course.slug}`}
               >
                 {t("openCourse")}
