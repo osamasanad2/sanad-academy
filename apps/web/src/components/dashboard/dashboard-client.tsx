@@ -181,9 +181,6 @@ function DashboardStatsAndCertificates({
   const dataStructuresProgress = useCourseProgress(
     courses[38]?.slug ?? "data-structures",
   );
-  const mathFoundationsProgress = useCourseProgress(
-    courses[39]?.slug ?? "math-foundations",
-  );
   const discreteMathProgress = useCourseProgress(
     courses[39]?.slug ?? "discrete-math",
   );
@@ -308,6 +305,9 @@ function DashboardStatsAndCertificates({
   const graphqlProgress = useCourseProgress(
     courses[87]?.slug ?? "graphql",
   );
+  const mathFoundationsProgress = useCourseProgress(
+    courses[88]?.slug ?? "math-foundations",
+  );
   const progressList = [
     htmlProgress,
     cssProgress,
@@ -348,7 +348,6 @@ function DashboardStatsAndCertificates({
     computationalThinkingProgress,
     algorithmsProgress,
     dataStructuresProgress,
-    mathFoundationsProgress,
     discreteMathProgress,
     linearAlgebraProgress,
     operatingSystemsProgress,
@@ -397,6 +396,7 @@ function DashboardStatsAndCertificates({
     windowsSecurityProgress,
     dartProgress,
     graphqlProgress,
+    mathFoundationsProgress,
   ];
 
   let completedLessons = 0;
