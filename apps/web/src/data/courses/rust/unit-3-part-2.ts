@@ -11,7 +11,7 @@ export const rustUnit3Part2Lessons: CourseLesson[] = [
     summaryEn:
       "unsafe in Rust is a narrow gate to capabilities the compiler cannot prove—dereferencing raw pointers, calling foreign FFI functions, modifying mutable statics—transferring full safety-proof responsibility to you inside small documented blocks behind safe interfaces. Most production code does not need it, and whoever does wraps, tests, and reviews it as a security boundary. Performance is measured with release builds, benchmarks, and profiling, not intuition, with allocation, copying, and memory-layout optimizations deliberately. We learn legitimate unsafe boundaries, safely wrapped FFI, measuring before optimizing, and real abstraction and allocation costs.",
     duration: "100 دقيقة",
-    source: "https://doc.rust-lang.org/book/",
+    source: "https://doc.rust-lang.org/book/ch19-01-unsafe-rust.html",
     prerequisitesAr: [
       "إتمام دروس إنتاج سابقة؛ `unsafe` استثناء فوق أساس آمن متمكن.",
       "فهم مؤشرات وملكية واستعارة؛ `unsafe` يعلق فحوصها بمسؤوليتك.",
@@ -507,7 +507,7 @@ export const rustUnit3Part2Lessons: CourseLesson[] = [
     summaryEn:
       "Rust distribution has two practical strengths: command-line tools (CLI) with a single fast-starting native binary, disciplined arguments, exit codes, and pipeable output, and WebAssembly (WASM) high-performance compute logic inside the browser sharing library code with server and tool. We learn professional CLI design with arguments, help, errors, and separate standard output and error, platform target builds and releases, the WASM model with JavaScript boundaries, linear memory, and binary size, and when each distribution helps versus complexity without gain. WASM examples need a target and binding tools; pure library logic is tested natively first.",
     duration: "100 دقيقة",
-    source: "https://doc.rust-lang.org/book/",
+    source: "https://rustwasm.github.io/docs/book/",
     prerequisitesAr: [
       "إتمام دروس إنتاج؛ مكتبة منطق وثنائي رقيق أساس توزيعين.",
       "راحة طرفية وأنابيب ورموز خروج من استخدام أدوات يومية.",
@@ -992,7 +992,7 @@ export const rustUnit3Part2Lessons: CourseLesson[] = [
     summaryEn:
       "A capstone gathering the whole Rust course into a presentable production product: a command-line tool or network service with pure logic library, enum modeling and typed errors, collections and iterators, traits, concurrency or async by work nature, comprehensive tests, quality gates, and documentation with distributable release. Measurable acceptance criteria and a 100-point rubric distributing marks across correctness, modeling, errors, testing, performance, security, and documentation. Passing three units with 60% gates and a capstone at a declared rubric level is the path to the course certificate and a professional portfolio.",
     duration: "120 دقيقة",
-    source: "https://doc.rust-lang.org/book/",
+    source: "https://doc.rust-lang.org/std/",
     prerequisitesAr: [
       "إتمام وحدات ثلاث وبواباتها؛ مشروع يجمع ملكية ونمذجة وإنتاجًا.",
       "قدرة بناء مكتبة وثنائي واختبارات وبوابات جودة بلا إرشاد خطوة خطوة.",
