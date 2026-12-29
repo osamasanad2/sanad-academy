@@ -12,6 +12,7 @@ import { aiWebsiteBodies } from "./mini-content/ai-website";
 import { antigravityBodies } from "./mini-content/antigravity";
 import { automationBodies } from "./mini-content/automation";
 import { claudeCodeBodies } from "./mini-content/claude-code";
+import { claudeCodeExpansionBodies } from "./mini-content/claude-code-expansion";
 import { vibeCodingBodies } from "./mini-content/vibe-coding";
 
 export type { MiniLessonBody } from "./mini-content/types";
@@ -642,56 +643,65 @@ export const miniCourses: MiniCourse[] = [
     titleAr: "Claude Code",
     titleEn: "Claude Code",
     descriptionAr:
-      "أداتا Anthropic تحديدًا: الفرق بين Claude وClaude Code داخل مشروعك، الاستخدام من الجوال، GitHub والأتمتة. (لبيئة وكلاء Google راجع برنامج Antigravity.)",
-    descriptionEn: "Claude vs. Claude Code, phone use, GitHub, and automation.",
+      "برنامج مكثف من الصفر إلى الاحتراف في وكيل Anthropic داخل مشروعك: كيف يعمل، التثبيت والخطط والكلفة، CLAUDE.md والسياق، التخطيط والتنفيذ واختبار الكود المولّد دون اعتماد أعمى، Git ومراجعة طلبات الدمج، الوكلاء الفرعيون والأوامر وhooks وMCP والأذونات والأمن وCI/CD والأتمتة، وختامًا مشاريع وPortfolio وتقييم. (لبيئة وكلاء Google راجع برنامج Antigravity.)",
+    descriptionEn:
+      "An intensive program from zero to professional with Anthropic's agent inside your project: how it works, installation, plans and cost, CLAUDE.md and context, planning, execution and testing generated code without blind trust, Git and PR review, subagents, commands, hooks, MCP, permissions, security, CI/CD and automation, ending with projects, a portfolio, and assessment.",
     lessons: [
       {
         slug: "intro",
-        titleAr: "Claude وClaude Code من أين تبدأ؟",
-        titleEn: "Claude and Claude Code: where to start?",
+        titleAr: "Claude Code من الصفر إلى الاحتراف: خريطة البرنامج",
+        titleEn: "Claude Code from zero to professional: program map",
         summaryAr:
-          "الفرق بينهما والاستخدام من الجوال وربط GitHub والأتمتة الآمنة.",
-        summaryEn: "The difference, phone use, GitHub, and safe automation.",
+          "المستوى التمهيدي: ستة عشر درسًا بمستويات متدرجة من كيف يعمل الوكيل إلى المشاريع والتقييم.",
+        summaryEn:
+          "Orientation: sixteen leveled lessons from how the agent works to projects and assessment.",
         objectivesAr: [
-          "الفرق بين Claude وClaude Code",
-          "الاستخدام من الجوال والمتصفح",
-          "ربط GitHub والأتمتة الآمنة",
+          "خريطة المستويات الأربعة للبرنامج",
+          "ما الذي ستخرج به عمليًا",
+          "الأسس المؤسسة: Git وLinux وهندسة البرمجيات",
+          "قاعدة عدم الاعتماد الأعمى على الكود المولّد",
         ],
         objectivesEn: [
-          "Claude vs. Claude Code",
-          "Use from phone and browser",
-          "GitHub and safe automation",
+          "The program's four levels",
+          "What you will leave able to do",
+          "Foundations: Git, Linux, software engineering",
+          "The no-blind-trust rule for generated code",
         ],
         keyPointsAr: [
-          "نتيجة عملية في وقت قصير",
-          "أساس صحيح قبل التعمق",
-          "تمرين فوري في كل درس",
+          "وكيل يشرف عليه مهندس، لا بديل عنه",
+          "كل درس ينتهي بتمرين فوري",
+          "مشاريع وPortfolio في الختام",
+          "تقييم نظري وعملي لكل مستوى",
         ],
         keyPointsEn: [
-          "A practical result quickly",
-          "A sound base before going deeper",
-          "An instant exercise in every lesson",
+          "An agent supervised by an engineer, not a substitute",
+          "Every lesson ends with an instant exercise",
+          "Projects and a portfolio at the end",
+          "Theory and practice assessment per level",
         ],
-        exerciseAr: "شاهد الدرس الأول وطبّق تمرينه فورًا.",
-        exerciseEn: "Watch lesson one and do its exercise immediately.",
+        exerciseAr:
+          "افتح مشروعًا صغيرًا آمنًا للتجربة ودوّن هدفك من البرنامج في سطرين.",
+        exerciseEn:
+          "Open a small safe practice project and write your goal for the program in two lines.",
       },
       {
         slug: "claude-vs-claude-code",
-        titleAr: "Claude وClaude Code ما الفرق؟",
-        titleEn: "Claude vs. Claude Code: what's the difference?",
+        titleAr: "Claude وClaude Code ما الفرق؟ وكيف يعمل الوكيل؟",
+        titleEn:
+          "Claude vs. Claude Code: what's the difference, and how does the agent work?",
         summaryAr:
-          "Claude يجيب ويحلل في المحادثة، وClaude Code ينفذ في مشروعك.",
+          "المستوى المبتدئ: Claude يجيب ويحلل في المحادثة، وClaude Code وكيل ينفذ داخل مشروعك بحلقة قراءة وتخطيط وتعديل وتحقق.",
         summaryEn:
-          "Claude answers and analyzes in chat; Claude Code executes in your project.",
+          "Beginner: Claude answers in chat; Claude Code is an agent executing inside your project in a read-plan-edit-verify loop.",
         objectivesAr: [
           "ما Claude ومن طوّره؟",
-          "ما Claude Code وكيف يعمل؟",
+          "ما Claude Code وكيف يعمل داخليًا؟",
           "متى تستخدم كل واحد؟",
           "كيف يتعاونان في مشروع واحد؟",
         ],
         objectivesEn: [
           "What Claude is and who built it",
-          "What Claude Code is and how it works",
+          "What Claude Code is and how it works inside",
           "When to use each",
           "How they cooperate on one project",
         ],
@@ -712,12 +722,51 @@ export const miniCourses: MiniCourse[] = [
           "Try Claude with a deep question and Claude Code with a small task, then compare.",
       },
       {
+        slug: "install-plans-cost",
+        titleAr: "التثبيت والخطط والكلفة: ما المجاني وما المدفوع؟",
+        titleEn:
+          "Installation, plans, and cost: what is free and what is paid?",
+        summaryAr:
+          "المستوى المبتدئ: تثبيت Claude Code على الطرفية والمحرر والمتصفح، والخطط والحدود وإدارة الكلفة بلا مفاجآت.",
+        summaryEn:
+          "Beginner: installing Claude Code in terminal, IDE, and browser, plus plans, limits, and cost control without surprises.",
+        objectivesAr: [
+          "التثبيت الرسمي والتحقق منه",
+          "الخطط: مجاني وPro وMax وUltra وفريق وAPI",
+          "حدود الاستخدام المشتركة وكيف تُستهلك",
+          "إدارة الكلفة والتوكنات عمليًا",
+        ],
+        objectivesEn: [
+          "Official installation and verification",
+          "Plans: Free, Pro, Max, Ultra, Team, and API",
+          "Shared usage limits and how they are consumed",
+          "Managing cost and tokens in practice",
+        ],
+        keyPointsAr: [
+          "Claude Code ليس في الخطة المجانية",
+          "المثبّت الأصلي يحدّث نفسه تلقائيًا",
+          "حد واحد مشترك بين المحادثة والوكيل",
+          "تحقق من الأسعار الحالية قبل الشراء",
+        ],
+        keyPointsEn: [
+          "Claude Code is not on the Free plan",
+          "The native installer auto-updates",
+          "One shared limit across chat and agent",
+          "Check current pricing before buying",
+        ],
+        exerciseAr:
+          "ثبّت الأداة وتحقق بـclaude --version وسجّل خطتك وحدودها الحالية من صفحة الأسعار الرسمية.",
+        exerciseEn:
+          "Install the tool, verify with claude --version, and record your plan and its current limits from the official pricing page.",
+      },
+      {
         slug: "claude-from-phone-browser",
         titleAr: "استخدام Claude من الجوال والمتصفح",
         titleEn: "Using Claude from phone and browser",
-        summaryAr: "التقط الفكرة من الجوال وحوّلها لخطة ونفّذ وراجع من أي جهاز.",
+        summaryAr:
+          "المستوى المبتدئ: التقط الفكرة من الجوال وحوّلها لخطة ونفّذ وراجع من أي جهاز.",
         summaryEn:
-          "Capture ideas on your phone, turn them into a plan, execute and review anywhere.",
+          "Beginner: capture ideas on your phone, turn them into a plan, execute and review anywhere.",
         objectivesAr: [
           "البدء من تطبيق الجوال",
           "إكمال العمل من المتصفح",
@@ -748,22 +797,172 @@ export const miniCourses: MiniCourse[] = [
           "Start a project from your phone, plan five steps, and do the first.",
       },
       {
-        slug: "claude-code-github",
-        titleAr: "ربط Claude Code بـGitHub",
-        titleEn: "Connecting Claude Code to GitHub",
-        summaryAr: "كل مهمة في فرع مستقل وطلب دمج يُراجع قبل الدمج.",
+        slug: "claude-md-project-instructions",
+        titleAr: "CLAUDE.md: تعليمات مشروعك الدائمة",
+        titleEn: "CLAUDE.md: your project's permanent instructions",
+        summaryAr:
+          "المستوى المتوسط: ملف تعليمات يقرأه الوكيل كل جلسة: أوامر البناء والاختبار وقواعد المشروع وحدوده.",
         summaryEn:
-          "Every task on its own branch, with a reviewed pull request before merging.",
+          "Intermediate: an instruction file the agent reads every session: build and test commands, project rules, and boundaries.",
+        objectivesAr: [
+          "ما CLAUDE.md وأين يعيش؟",
+          "ماذا تكتب فيه وماذا تترك خارجه؟",
+          "قواعد فرعية وذاكرة تلقائية",
+          "صيانة الملف مع نمو المشروع",
+        ],
+        objectivesEn: [
+          "What CLAUDE.md is and where it lives",
+          "What to write in it and what to leave out",
+          "Sub-rules and auto memory",
+          "Maintaining the file as the project grows",
+        ],
+        keyPointsAr: [
+          "تعليمات دائمة لا تُعاد كل جلسة",
+          "قصير ومحدد: أوامر وقواعد لا موسوعة",
+          "ما لا استثناء له يذهب إلى hook",
+          "راجعه كما تراجع الكود",
+        ],
+        keyPointsEn: [
+          "Permanent instructions, not repeated each session",
+          "Short and specific: commands and rules, not an encyclopedia",
+          "No-exception rules belong in a hook",
+          "Review it like code",
+        ],
+        exerciseAr:
+          "أنشئ CLAUDE.md لمشروعك التجريبي بأوامر الاختبار وثلاث قواعد، واختبر التزام الوكيل بها.",
+        exerciseEn:
+          "Create a CLAUDE.md for your practice project with test commands and three rules, and test the agent's adherence.",
+      },
+      {
+        slug: "context-management",
+        titleAr: "إدارة السياق: ذاكرة الوكيل وحدودها",
+        titleEn: "Context management: the agent's memory and its limits",
+        summaryAr:
+          "المستوى المتوسط: نافذة السياق والضغط والجلسات الطويلة وقواعد كود كبيرة دون أن يضيع الوكيل أو يهدر حدّك.",
+        summaryEn:
+          "Intermediate: the context window, compaction, long sessions, and large codebases without losing the agent or your limit.",
+        objectivesAr: [
+          "ما نافذة السياق وكيف تمتلئ؟",
+          "الضغط والتلخيص وبدء جلسة جديدة",
+          "استكشاف قواعد كود كبيرة بذكاء",
+          "تقليل الهدر: ملفات وطلبات مركزة",
+        ],
+        objectivesEn: [
+          "What the context window is and how it fills",
+          "Compaction, summarizing, and fresh sessions",
+          "Exploring large codebases smartly",
+          "Cutting waste: focused files and requests",
+        ],
+        keyPointsAr: [
+          "السياق مورد محدود لا ذاكرة لا نهائية",
+          "مهمة واحدة واضحة لكل جلسة",
+          "لخّص ووثّق قبل أن يمتلئ السياق",
+          "استكشف أولًا، عدّل بعد الفهم",
+        ],
+        keyPointsEn: [
+          "Context is a limited resource, not infinite memory",
+          "One clear task per session",
+          "Summarize and document before it fills",
+          "Explore first, edit after understanding",
+        ],
+        exerciseAr:
+          "نفّذ مهمة في جلسة جديدة مركزة وقارن نتيجتها وكلفتها بجلسة طويلة متشعبة.",
+        exerciseEn:
+          "Run a task in a fresh focused session and compare its result and cost with a long scattered one.",
+      },
+      {
+        slug: "planning-and-execution",
+        titleAr: "التخطيط ثم التنفيذ: تكليف الوكيل كمهندس أول",
+        titleEn:
+          "Plan, then execute: assigning the agent like a senior engineer",
+        summaryAr:
+          "المستوى المتوسط: وضع التخطيط وتفكيك المهام ومعايير قبول واضحة قبل أي تعديل في الملفات.",
+        summaryEn:
+          "Intermediate: plan mode, task decomposition, and clear acceptance criteria before any file is touched.",
+        objectivesAr: [
+          "وضع التخطيط قبل التنفيذ",
+          "تفكيك المهمة الكبيرة لخطوات قابلة للمراجعة",
+          "تكليف جيد: هدف وحدود ومعيار نجاح",
+          "التصحيح وإعادة التوجيه أثناء العمل",
+        ],
+        objectivesEn: [
+          "Plan mode before execution",
+          "Decomposing big tasks into reviewable steps",
+          "A good assignment: goal, boundaries, success criterion",
+          "Correcting and redirecting mid-work",
+        ],
+        keyPointsAr: [
+          "خطة تُراجع قبل كود يُكتب",
+          "خطوات صغيرة كل منها قابلة للتحقق",
+          "لا تنفيذ بلا معيار قبول",
+          "أنت المشرف لا المتفرج",
+        ],
+        keyPointsEn: [
+          "A reviewed plan before written code",
+          "Small steps, each verifiable",
+          "No execution without acceptance criteria",
+          "You supervise, you do not spectate",
+        ],
+        exerciseAr:
+          "خذ ميزة صغيرة: اطلب خطة فقط، راجعها وعدّلها، ثم اعتمد التنفيذ خطوة خطوة.",
+        exerciseEn:
+          "Take a small feature: request a plan only, review and adjust it, then approve execution step by step.",
+      },
+      {
+        slug: "testing-generated-code",
+        titleAr: "اختبار الكود المولّد: لا اعتماد أعمى أبدًا",
+        titleEn: "Testing generated code: never approve blindly",
+        summaryAr:
+          "المستوى المتوسط: قراءة diff وتشغيل الاختبارات وكتابة اختبارات جديدة واكتشاف أخطاء الوكيل قبل الدمج.",
+        summaryEn:
+          "Intermediate: reading diffs, running tests, writing new tests, and catching agent mistakes before merge.",
+        objectivesAr: [
+          "قراءة كل تغيير قبل اعتماده",
+          "تشغيل الاختبارات والفحوصات فعليًا",
+          "اختبارات تكتبها أنت أو يولّدها الوكيل وتراجعها",
+          "أنماط خطأ شائعة في الكود المولّد",
+        ],
+        objectivesEn: [
+          "Reading every change before approving",
+          "Actually running tests and checks",
+          "Tests you write, or the agent generates and you review",
+          "Common failure patterns in generated code",
+        ],
+        keyPointsAr: [
+          "يعمل ظاهريًا لا يعني صحيحًا",
+          "الاختبار دليل، والثقة ليست دليلًا",
+          "راجع الحالات الحدّية والأمن",
+          "افهم كل سطر تعتمده",
+        ],
+        keyPointsEn: [
+          "Appearing to work is not being correct",
+          "Tests are evidence; trust is not",
+          "Review edge cases and security",
+          "Understand every line you approve",
+        ],
+        exerciseAr:
+          "اطلب إصلاح خطأ، ثم اكتب اختبارًا يثبت الإصلاح وحالة حدّية واحدة قبل الاعتماد.",
+        exerciseEn:
+          "Ask for a bug fix, then write a test proving the fix plus one edge case before approving.",
+      },
+      {
+        slug: "claude-code-github",
+        titleAr: "ربط Claude Code بـGitHub: Git ومراجعة طلبات الدمج",
+        titleEn: "Claude Code with GitHub: Git and pull-request review",
+        summaryAr:
+          "المستوى المتوسط: كل مهمة في فرع مستقل وطلب دمج يُراجع قبل الدمج، مع commits نظيفة ورجوع فوري.",
+        summaryEn:
+          "Intermediate: every task on its own branch with a reviewed pull request before merging, clean commits, instant rollback.",
         objectivesAr: [
           "لماذا GitHub مع الوكيل ضرورة؟",
           "ربط المشروع بالمستودع",
-          "فرع منفصل لكل مهمة",
+          "فرع منفصل لكل مهمة وworktrees",
           "مراجعة طلبات الدمج واعتمادها",
         ],
         objectivesEn: [
           "Why GitHub is essential with an agent",
           "Connect the project to the repository",
-          "A separate branch per task",
+          "A separate branch per task, and worktrees",
           "Review and approve pull requests",
         ],
         keyPointsAr: [
@@ -784,23 +983,210 @@ export const miniCourses: MiniCourse[] = [
           "Connect to GitHub, give the agent a branched task, and review the PR.",
       },
       {
+        slug: "subagents-delegation",
+        titleAr: "الوكلاء الفرعيون والتفويض المتوازي",
+        titleEn: "Subagents and parallel delegation",
+        summaryAr:
+          "المستوى المتقدم: وكلاء فرعيون بسياق معزول للبحث والمراجعة والتنفيذ المتوازي دون فوضى أو كلفة منفلتة.",
+        summaryEn:
+          "Advanced: subagents with isolated context for research, review, and parallel execution without chaos or runaway cost.",
+        objectivesAr: [
+          "ما الوكيل الفرعي ومتى يفيد؟",
+          "وكلاء مدمجون ومخصصون بأدوار",
+          "تفويض متوازٍ ودمج النتائج",
+          "حدود: كلفة وتنسيق ومسؤولية",
+        ],
+        objectivesEn: [
+          "What a subagent is and when it helps",
+          "Built-in and custom role agents",
+          "Parallel delegation and merging results",
+          "Limits: cost, coordination, accountability",
+        ],
+        keyPointsAr: [
+          "سياق معزول، ملخص يعود إليك",
+          "فوّض البحث والمراجعة لا الحكم النهائي",
+          "مهام مستقلة فقط للتوازي",
+          "راجع مخرجات كل وكيل بنفسك",
+        ],
+        keyPointsEn: [
+          "Isolated context, a summary returns to you",
+          "Delegate research and review, not final judgment",
+          "Only independent tasks in parallel",
+          "Review every agent's output yourself",
+        ],
+        exerciseAr:
+          "فوّض وكيلًا فرعيًا لاستكشاف جزء من مشروعك وآخر لمراجعة تغيير، وقارن ملخصيهما بالواقع.",
+        exerciseEn:
+          "Delegate one subagent to explore part of your project and another to review a change; compare their summaries with reality.",
+      },
+      {
+        slug: "commands-skills-hooks",
+        titleAr: "الأوامر والمهارات وhooks: سير عمل قابل لإعادة الاستخدام",
+        titleEn: "Commands, skills, and hooks: reusable workflows",
+        summaryAr:
+          "المستوى المتقدم: أوامر مخصصة ومهارات تعبّئ إجراءاتك وhooks تفرض قواعد لا استثناء لها تلقائيًا.",
+        summaryEn:
+          "Advanced: custom commands, skills packaging your procedures, and hooks enforcing no-exception rules automatically.",
+        objectivesAr: [
+          "الأوامر المدمجة الأساسية",
+          "مهارات مخصصة لسير عمل متكرر",
+          "hooks: تنسيق وفحص ومنع قبل/بعد",
+          "متى تستخدم كل أداة توسعة؟",
+        ],
+        objectivesEn: [
+          "Essential built-in commands",
+          "Custom skills for repeated workflows",
+          "Hooks: format, check, and block before/after",
+          "When to use each extension tool",
+        ],
+        keyPointsAr: [
+          "ما يتكرر يُعبَّأ مهارة",
+          "ما لا استثناء له يُفرض بـhook",
+          "تعليمات دائمة في CLAUDE.md",
+          "جرّب على مشروع تجريبي أولًا",
+        ],
+        keyPointsEn: [
+          "What repeats becomes a skill",
+          "No-exception rules are enforced by hooks",
+          "Permanent instructions live in CLAUDE.md",
+          "Trial on a practice project first",
+        ],
+        exerciseAr:
+          "حوّل إجراءً تكرره إلى مهارة، وأضف hook يشغّل فحصًا بعد كل تعديل ملف.",
+        exerciseEn:
+          "Turn a repeated procedure into a skill, and add a hook that runs a check after every file edit.",
+      },
+      {
+        slug: "mcp-integrations",
+        titleAr: "تكاملات MCP: وصل الوكيل بأدواتك وبياناتك",
+        titleEn:
+          "MCP integrations: connecting the agent to your tools and data",
+        summaryAr:
+          "المستوى المتقدم: بروتوكول MCP لربط قواعد بيانات وAPIs وأدوات فريقك بصلاحيات ضيقة وآمنة.",
+        summaryEn:
+          "Advanced: the MCP protocol for connecting databases, APIs, and team tools with narrow, safe permissions.",
+        objectivesAr: [
+          "ما MCP وكيف يعمل؟",
+          "ربط أول خادم MCP خطوة بخطوة",
+          "حالات: قاعدة بيانات وAPIs وتذاكر ووثائق",
+          "أمن الخوادم وصلاحياتها",
+        ],
+        objectivesEn: [
+          "What MCP is and how it works",
+          "Connecting your first MCP server step by step",
+          "Cases: databases, APIs, tickets, docs",
+          "Server security and permissions",
+        ],
+        keyPointsAr: [
+          "معيار مفتوح لا ربط عشوائي",
+          "صلاحيات ضيقة لكل خادم",
+          "بيانات حساسة لا تُفتح بلا حاجة",
+          "تحقق من مصدر كل خادم",
+        ],
+        keyPointsEn: [
+          "An open standard, not random wiring",
+          "Narrow permissions per server",
+          "Sensitive data stays closed unless needed",
+          "Verify every server's source",
+        ],
+        exerciseAr:
+          "اربط خادم MCP واحدًا موثوقًا بصلاحية قراءة فقط وجرّب مهمة حقيقية صغيرة.",
+        exerciseEn:
+          "Connect one trusted MCP server read-only and try a small real task.",
+      },
+      {
+        slug: "permissions-security-privacy",
+        titleAr: "الأذونات والأمن والخصوصية: حدود لا تُكسر",
+        titleEn: "Permissions, security, and privacy: boundaries that hold",
+        summaryAr:
+          "المستوى المتقدم: أوضاع الأذونات والأسرار وحقن البرومبت وخصوصية الكود وسير عمل فرق آمن.",
+        summaryEn:
+          "Advanced: permission modes, secrets, prompt injection, code privacy, and safe team workflows.",
+        objectivesAr: [
+          "أوضاع الأذونات وقواعد السماح والمنع",
+          "الأسرار والمفاتيح: ما لا يراه الوكيل",
+          "حقن البرومبت والمحتوى غير الموثوق",
+          "خصوصية الكود وسياسات الفرق",
+        ],
+        objectivesEn: [
+          "Permission modes and allow/deny rules",
+          "Secrets and keys: what the agent must not see",
+          "Prompt injection and untrusted content",
+          "Code privacy and team policies",
+        ],
+        keyPointsAr: [
+          "ابدأ صارمًا ثم وسّع بثقة مكتسبة",
+          "لا أسرار في الكود أو المحادثة",
+          "محتوى خارجي بيانات لا تعليمات",
+          "راجع ما يخرج من جهازك",
+        ],
+        keyPointsEn: [
+          "Start strict, widen with earned trust",
+          "No secrets in code or chat",
+          "External content is data, not instructions",
+          "Review what leaves your machine",
+        ],
+        exerciseAr:
+          "راجع أذونات مشروعك: امنع الأوامر المدمرة والوصول للأسرار، واختبر أن المنع يعمل.",
+        exerciseEn:
+          "Audit your project permissions: deny destructive commands and secret access, and test that the denial works.",
+      },
+      {
+        slug: "ci-cd-with-claude-code",
+        titleAr: "CI/CD مع Claude Code: مراجعة وفحص في خط الأنابيب",
+        titleEn: "CI/CD with Claude Code: review and checks in the pipeline",
+        summaryAr:
+          "المستوى الاحترافي: GitHub Actions وGitLab لمراجعة طلبات الدمج وفرز المشكلات وفحوصات جودة قبل النشر.",
+        summaryEn:
+          "Professional: GitHub Actions and GitLab for PR review, issue triage, and quality gates before release.",
+        objectivesAr: [
+          "وكيل داخل CI: ما يصلح وما لا يصلح",
+          "مراجعة آلية لطلبات الدمج",
+          "فرز مشكلات وإصلاحات مقترحة",
+          "بوابات جودة ونشر بموافقة بشرية",
+        ],
+        objectivesEn: [
+          "An agent in CI: what fits and what does not",
+          "Automated pull-request review",
+          "Issue triage and proposed fixes",
+          "Quality gates and human-approved release",
+        ],
+        keyPointsAr: [
+          "الأتمتة تقترح والإنسان يعتمد النشر",
+          "أسرار CI بصلاحيات أضيق ما يمكن",
+          "فحوصات حتمية قبل رأي الوكيل",
+          "راقب كلفة كل تشغيل",
+        ],
+        keyPointsEn: [
+          "Automation proposes; humans approve release",
+          "CI secrets with the narrowest permissions",
+          "Deterministic checks before agent opinion",
+          "Watch the cost of every run",
+        ],
+        exerciseAr:
+          "أضف فحص جودة آليًا لطلبات الدمج ومراجعة وكيل اختيارية، واختبرهما على طلب تجريبي.",
+        exerciseEn:
+          "Add an automated quality check to pull requests plus optional agent review, and test both on a practice PR.",
+      },
+      {
         slug: "claude-automation",
         titleAr: "الأتمتة مع Claude وClaude Code",
         titleEn: "Automation with Claude and Claude Code",
-        summaryAr: "أتمتة تحل ألمًا حقيقيًا: نشر وفحوصات وتقارير وتنبيهات.",
+        summaryAr:
+          "المستوى الاحترافي: أتمتة تحل ألمًا حقيقيًا: مهام مجدولة ونشر وتقارير وتنبيهات بمراقبة دائمة.",
         summaryEn:
-          "Automation that solves real pain: deploys, checks, reports, alerts.",
+          "Professional: automation that solves real pain: scheduled tasks, deploys, reports, and alerts under constant monitoring.",
         objectivesAr: [
           "ما الذي يستحق الأتمتة فعلًا؟",
-          "النشر التلقائي عند الاعتماد",
-          "مهام مجدولة وتقارير دورية",
-          "مراقبة وتنبيهات للأمان",
+          "مهام مجدولة سحابية ومحلية",
+          "تقارير دورية وتنبيهات فشل",
+          "مراقبة وحدود وكلفة الأتمتة",
         ],
         objectivesEn: [
           "What truly deserves automation",
-          "Automatic deployment on approval",
-          "Scheduled tasks and periodic reports",
-          "Monitoring and safety alerts",
+          "Cloud and local scheduled tasks",
+          "Periodic reports and failure alerts",
+          "Monitoring, limits, and automation cost",
         ],
         keyPointsAr: [
           "نشر تلقائي بعد كل دمج معتمد",
@@ -818,6 +1204,43 @@ export const miniCourses: MiniCourse[] = [
           "اختر مهمة متكررة تؤلمك وصمّم أتمتتها وراقبها أسبوعًا ثم وسّع.",
         exerciseEn:
           "Pick a painful recurring task, automate it, monitor a week, then expand.",
+      },
+      {
+        slug: "projects-portfolio-assessment",
+        titleAr: "مشاريع وPortfolio وتقييم ختامي",
+        titleEn: "Projects, portfolio, and final assessment",
+        summaryAr:
+          "المستوى الاحترافي: سبعة مشاريع متدرجة ومعرض أعمال موثّق وتقييم نظري وعملي يثبت كفاءتك مشرفًا على وكيل.",
+        summaryEn:
+          "Professional: seven graduated projects, a documented portfolio, and theory-plus-practice assessment proving you can supervise an agent.",
+        objectivesAr: [
+          "مشاريع متدرجة من إصلاح إلى تطبيق كامل",
+          "توثيق قراراتك ومراجعاتك في Portfolio",
+          "تقييم نظري وعملي بمعايير واضحة",
+          "خارطة ما بعد البرنامج ومهنة وعمل حر",
+        ],
+        objectivesEn: [
+          "Graduated projects from a fix to a full app",
+          "Documenting decisions and reviews in a portfolio",
+          "Theory and practice assessment with clear criteria",
+          "After the program: roadmap, career, freelancing",
+        ],
+        keyPointsAr: [
+          "أعمال حقيقية لا شهادة مشاهدة",
+          "كل مشروع بفرع وطلب دمج واختبارات",
+          "اعرض حكمك الهندسي لا سرعة الوكيل",
+          "لا ادعاء خبرة بلا دليل",
+        ],
+        keyPointsEn: [
+          "Real work, not a watching certificate",
+          "Every project: branch, PR, tests",
+          "Show your engineering judgment, not agent speed",
+          "No expertise claims without evidence",
+        ],
+        exerciseAr:
+          "اختر مشروعك الختامي واكتب متطلباته ومعايير قبوله وخطة فروعه قبل أي تنفيذ.",
+        exerciseEn:
+          "Choose your capstone project and write its requirements, acceptance criteria, and branch plan before any execution.",
       },
     ],
   },
@@ -1199,7 +1622,7 @@ const lessonBodies: Record<string, Record<string, MiniLessonBody>> = {
   antigravity: antigravityBodies,
   "ai-website": aiWebsiteBodies,
   "ai-income": aiIncomeBodies,
-  "claude-code": claudeCodeBodies,
+  "claude-code": { ...claudeCodeBodies, ...claudeCodeExpansionBodies },
   automation: automationBodies,
   "ai-design": aiDesignBodies,
 };
