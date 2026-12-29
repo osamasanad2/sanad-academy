@@ -164,7 +164,7 @@ export const mlUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "group = rng.choice(['A', 'B'], n, p=[0.7, 0.3])\nproba = model.predict_proba(X)[:, 1]\npred = (proba >= 0.5).astype(int)\nfor g in ['A', 'B']:\n    mask = group == g\n    tp = int(((pred == 1) & (y == 1) & mask).sum())\n    fp = int(((pred == 1) & (y == 0) & mask).sum())\n    fn = int(((pred == 0) & (y == 1) & mask).sum())\n    tn = int(((pred == 0) & (y == 0) & mask).sum())\n    print(g, 'n', int(mask.sum()), 'positive rate', round(float(pred[mask].mean()), 3),\n          'recall', round(tp / max(tp + fn, 1), 3),\n          'false alarm', round(fp / max(fp + tn, 1), 3))\nprint('overall accuracy:', round(float((pred == y).mean()), 3))",
+            "import numpy as np\nfrom sklearn.ensemble import HistGradientBoostingClassifier  # model from the previous section\nrng = np.random.default_rng(42); n = 2000\ngroup = rng.choice(['A', 'B'], n, p=[0.7, 0.3])\nproba = model.predict_proba(X)[:, 1]\npred = (proba >= 0.5).astype(int)\nfor g in ['A', 'B']:\n    mask = group == g\n    tp = int(((pred == 1) & (y == 1) & mask).sum())\n    fp = int(((pred == 1) & (y == 0) & mask).sum())\n    fn = int(((pred == 0) & (y == 1) & mask).sum())\n    tn = int(((pred == 0) & (y == 0) & mask).sum())\n    print(g, 'n', int(mask.sum()), 'positive rate', round(float(pred[mask].mean()), 3),\n          'recall', round(tp / max(tp + fn, 1), 3),\n          'false alarm', round(fp / max(fp + tn, 1), 3))\nprint('overall accuracy:', round(float((pred == y).mean()), 3))",
           explanation: {
             ar: "أداء مفكك بمجموعات يكشف فجوات يخفيها متوسط عام.",
             en: "Group-disaggregated performance reveals gaps an overall average hides.",
@@ -208,7 +208,7 @@ export const mlUnit3Part2Lessons: CourseLesson[] = [
             en: "Documented governance turns general ethics into auditable operational decisions.",
           },
           expectedOutput:
-            "purpose: churn risk ranking for retention offers\n...",
+            "purpose: churn risk ranking for retention offers\ntraining_data: customers 2024-2026, features at prediction time only\nprimary_metric: PR-AUC and recall at offer budget\ngroup_performance: reported per region and tenure band monthly\nlimits: not for credit, pricing discrimination, or employment\nprivacy: no names/emails in features; aggregated reporting only\nhuman_review: offers above value threshold reviewed by retention team\nappeal: customer can request reason and human reconsideration",
         },
         callout: {
           kind: "note",
@@ -609,13 +609,13 @@ export const mlUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "def psi(expected, actual, bins=10):\n    breakpoints = np.quantile(expected, np.linspace(0, 1, bins + 1))\n    breakpoints[0], breakpoints[-1] = -np.inf, np.inf\n    e = np.histogram(expected, breakpoints)[0] / len(expected)\n    a = np.histogram(actual, breakpoints)[0] / len(actual)\n    e, a = np.clip(e, 1e-4, None), np.clip(a, 1e-4, None)\n    return float(np.sum((a - e) * np.log(a / e)))\ntrain_spend = rng.normal(60, 25, 5000).clip(5)\nsame_spend = rng.normal(60, 25, 5000).clip(5)\nshifted_spend = rng.normal(85, 30, 5000).clip(5)\nprint('PSI same distribution:', round(psi(train_spend, same_spend), 3))\nprint('PSI shifted distribution:', round(psi(train_spend, shifted_spend), 3))\nprint('guide: <0.1 stable, 0.1-0.25 watch, >0.25 investigate')",
+            "import numpy as np\nrng = np.random.default_rng(0)\ndef psi(expected, actual, bins=10):\n    breakpoints = np.quantile(expected, np.linspace(0, 1, bins + 1))\n    breakpoints[0], breakpoints[-1] = -np.inf, np.inf\n    e = np.histogram(expected, breakpoints)[0] / len(expected)\n    a = np.histogram(actual, breakpoints)[0] / len(actual)\n    e, a = np.clip(e, 1e-4, None), np.clip(a, 1e-4, None)\n    return float(np.sum((a - e) * np.log(a / e)))\ntrain_spend = rng.normal(60, 25, 5000).clip(5)\nsame_spend = rng.normal(60, 25, 5000).clip(5)\nshifted_spend = rng.normal(85, 30, 5000).clip(5)\nprint('PSI same distribution:', round(psi(train_spend, same_spend), 3))\nprint('PSI shifted distribution:', round(psi(train_spend, shifted_spend), 3))\nprint('guide: <0.1 stable, 0.1-0.25 watch, >0.25 investigate')",
           explanation: {
             ar: "PSI يفرق استقرارًا عن انزياح توزيع واضح رقميًا.",
             en: "PSI numerically separates stability from clear distribution shift.",
           },
           expectedOutput:
-            "PSI same distribution: 0.011\nPSI shifted distribution: 0.839",
+            "PSI same distribution: 0.005\nPSI shifted distribution: 0.773\nguide: <0.1 stable, 0.1-0.25 watch, >0.25 investigate",
         },
         callout: {
           kind: "note",
@@ -1083,7 +1083,7 @@ export const mlUnit3Part2Lessons: CourseLesson[] = [
             en: "100-point evidence rubric with a no-dangerous-zero pass rule.",
           },
           expectedOutput:
-            "rubric total: 100\npass rule: >=70 total and no zero axis",
+            "rubric total: 100\npass rule: >=70 total and no zero axis\nframing_data_leakage: /20\nmodeling_tuning_fair_comparison: /20\nevaluation_metric_groups: /20\ninterpretation_fairness_privacy: /15\ndeployment_monitoring_drift: /15\ndocumentation_reproducibility: /10",
         },
         callout: {
           kind: "note",
@@ -1121,7 +1121,7 @@ export const mlUnit3Part2Lessons: CourseLesson[] = [
             en: "Next path chosen by a real project gap, not technical fashion.",
           },
           expectedOutput:
-            "deep_learning -> images, long text, complex context beyond classical ML\n...",
+            "deep_learning -> images, long text, complex context beyond classical ML\nmlops -> institutional deployment, monitoring, retraining automation\ndomain_specialization -> fraud, forecasting, recommendation, NLP depth",
         },
         callout: {
           kind: "warning",

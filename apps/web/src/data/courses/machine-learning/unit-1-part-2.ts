@@ -157,7 +157,7 @@ export const mlUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "best = None\nfor t in np.arange(0.05, 0.95, 0.05):\n    pred = (proba >= t).astype(int)\n    missed = int(((pred == 0) & (y_te == 1)).sum())\n    false_alarm = int(((pred == 1) & (y_te == 0)).sum())\n    cost = missed * 400 + false_alarm * 15\n    if best is None or cost < best[1]: best = (round(float(t), 2), cost, missed, false_alarm)\nprint('best threshold, cost, missed, false alarms:', best)\npred05 = (proba >= 0.5).astype(int)\ncost05 = int(((pred05 == 0) & (y_te == 1)).sum()) * 400 + int(((pred05 == 1) & (y_te == 0)).sum()) * 15\nprint('cost at 0.5:', cost05)",
+            "import numpy as np\nfrom sklearn.linear_model import LogisticRegression  # proba/y_te from the previous section\nbest = None\nfor t in np.arange(0.05, 0.95, 0.05):\n    pred = (proba >= t).astype(int)\n    missed = int(((pred == 0) & (y_te == 1)).sum())\n    false_alarm = int(((pred == 1) & (y_te == 0)).sum())\n    cost = missed * 400 + false_alarm * 15\n    if best is None or cost < best[1]: best = (round(float(t), 2), cost, missed, false_alarm)\nprint('best threshold, cost, missed, false alarms:', best)\npred05 = (proba >= 0.5).astype(int)\ncost05 = int(((pred05 == 0) & (y_te == 1)).sum()) * 400 + int(((pred05 == 1) & (y_te == 0)).sum()) * 15\nprint('cost at 0.5:', cost05)",
           explanation: {
             ar: "عتبة منخفضة تخفض التكلفة الكلية رغم إنذارات كاذبة أكثر.",
             en: "A low threshold lowers total cost despite more false alarms.",
@@ -195,7 +195,7 @@ export const mlUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "buckets = np.quantile(proba, [0, .25, .5, .75, 1.0])\nfor i in range(4):\n    mask = (proba >= buckets[i]) & (proba <= buckets[i+1] if i == 3 else proba < buckets[i+1])\n    print(f'bucket {i+1}: predicted {proba[mask].mean():.2f} '\n          f'actual {y_te[mask].mean():.2f} n={mask.sum()}')",
+            "import numpy as np\nfrom sklearn.linear_model import LogisticRegression  # proba/y_te from the previous section\nbuckets = np.quantile(proba, [0, .25, .5, .75, 1.0])\nfor i in range(4):\n    mask = (proba >= buckets[i]) & (proba <= buckets[i+1] if i == 3 else proba < buckets[i+1])\n    print(f'bucket {i+1}: predicted {proba[mask].mean():.2f} '\n          f'actual {y_te[mask].mean():.2f} n={mask.sum()}')",
           explanation: {
             ar: "احتمالات قريبة من النسب الفعلية: معايرة سليمة.",
             en: "Probabilities near actual rates: sound calibration.",

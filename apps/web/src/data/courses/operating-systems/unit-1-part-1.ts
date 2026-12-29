@@ -71,7 +71,7 @@ export const operatingSystemsUnit1Part1Lessons: CourseLesson[] = [
             ar: "رحلة طلب حفظ عبر الطبقات من التطبيق إلى القرص.",
             en: "A save request's journey through layers from app to disk.",
           },
-          expectedOutput: "1 app: save report.txt",
+          expectedOutput: "1 app: save report.txt\n2 libc: open() wrapper\n3 kernel: check permission\n4 driver: write blocks\n5 SSD: store bytes",
         },
         table: {
           title: {
@@ -190,7 +190,7 @@ export const operatingSystemsUnit1Part1Lessons: CourseLesson[] = [
             ar: "خريطة الموارد إلى وظائف إدارتها.",
             en: "Mapping resources to their management jobs.",
           },
-          expectedOutput: "CPU      -> scheduling",
+          expectedOutput: "CPU      -> scheduling\nMemory   -> paging+protection\nFiles    -> names+permissions\nDevices  -> drivers+interrupts",
         },
         callout: {
           kind: "note",
@@ -1324,7 +1324,7 @@ export const operatingSystemsUnit1Part1Lessons: CourseLesson[] = [
             ar: "fork وwait حقيقيان في Python على Linux.",
             en: "Real fork and wait in Python on Linux.",
           },
-          expectedOutput: "child pid 4211",
+          expectedOutput: "child pid <pid>\nparent reaped exit 7",
         },
         table: {
           title: {
