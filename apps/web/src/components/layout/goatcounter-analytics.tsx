@@ -14,9 +14,12 @@ declare global {
   }
 }
 
-// Public site code only (e.g. "sanadacademy"); never a secret or API key.
-// When unset, analytics is fully disabled and nothing is loaded or sent.
-const SITE_CODE = process.env.NEXT_PUBLIC_GOATCOUNTER_CODE?.trim();
+// Public site code only; never a secret or API key. It is visible in the
+// page source of every site using GoatCounter. The env var can override it
+// at build time; the default is Sanad Academy's live dashboard code:
+// https://sanad-academy.goatcounter.com
+const SITE_CODE =
+  process.env.NEXT_PUBLIC_GOATCOUNTER_CODE?.trim() || "sanad-academy";
 const VALID_CODE = /^[a-z0-9][a-z0-9-]*$/i;
 
 function isLocalOrPreview(hostname: string): boolean {
