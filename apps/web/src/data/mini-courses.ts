@@ -826,9 +826,9 @@ export const miniCourses: MiniCourse[] = [
     titleAr: "الأتمتة",
     titleEn: "Automation",
     descriptionAr:
-      "الأتمتة بالأدوات العملية: n8n وMake وZapier وIFTTT بسير عمل حقيقي وآمن.",
+      "برنامج مكثف من ستة عشر درسًا بمستويات مبتدئ إلى احترافي: أساسيات العملية وAPIs وHTTP وJSON وwebhooks من الصفر، وn8n أولًا على الشاشة خطوة بخطوة، ثم Make وZapier وIFTTT مقارنة وبناء بيدك بمجاني ومدفوع صادق، وذكاء اصطناعي وموثوقية وأمان وتوسع وتسليم، ومشروع نظام أتمتة عمل كامل.",
     descriptionEn:
-      "Automation with real tools: n8n, Make, Zapier, and IFTTT, with real safe workflows.",
+      "A sixteen-lesson intensive program from beginner to professional: process basics and APIs, HTTP, JSON, and webhooks from zero, n8n first on screen step by step, then Make, Zapier, and IFTTT compared and hand-built with honest free vs. paid limits, AI, reliability, security, scaling, delivery, and a complete business automation system project.",
     lessons: [
       {
         slug: "intro",
@@ -862,6 +862,117 @@ export const miniCourses: MiniCourse[] = [
         exerciseAr: "شاهد الدروس بالترتيب وابنِ أول سير عمل حقيقي.",
         exerciseEn:
           "Watch the lessons in order and build your first real workflow.",
+      },
+      {
+        slug: "automation-foundations-process-design",
+        titleAr: "أساسيات الأتمتة وتحليل العملية قبل الأداة",
+        titleEn: "Automation foundations: analyze the process before the tool",
+        summaryAr:
+          "مشغّل وشرط وإجراء وبيانات وسجل، وحساب هل تستحق المهمة الأتمتة أصلًا.",
+        summaryEn:
+          "Trigger, condition, action, data, and log, and calculating whether a task deserves automation at all.",
+        objectivesAr: [
+          "ما الأتمتة ومتى لا تؤتمت؟",
+          "تحليل عملية حقيقية واستثناءاتها الخمسة",
+          "حساب الوقت الموفر مقابل البناء والصيانة",
+          "اختيار أول مهمة صغيرة منخفضة المخاطر",
+        ],
+        objectivesEn: [
+          "What automation is and when not to automate",
+          "Analyze a real process and its five exceptions",
+          "Calculate time saved versus build and maintenance",
+          "Choose a first small low-risk task",
+        ],
+        keyPointsAr: [
+          "المفردات الخمس تبني كل سير عمل",
+          "ارسم العملية قبل فتح أي أداة",
+          "القرار البشري يبقى بشريًا وتخدمه الأتمتة",
+          "ابدأ بألم صغير متكرر واضح الخطوات",
+        ],
+        keyPointsEn: [
+          "Five words build every workflow",
+          "Draw the process before opening any tool",
+          "Human judgment stays human, automation assists",
+          "Start with a small repeated clear-stepped pain",
+        ],
+        exerciseAr:
+          "اكتب مهمة متكررة من يومك وحلّلها بالمفردات الخمس وخمسة استثناءات وحساب وقت موفر.",
+        exerciseEn:
+          "Write a repeated task from your day and analyze it with the five words, five exceptions, and a time-saved calculation.",
+      },
+      {
+        slug: "apis-http-json-from-zero",
+        titleAr: "APIs وHTTP وJSON من الصفر",
+        titleEn: "APIs, HTTP, and JSON from zero",
+        summaryAr:
+          "لغة كل أدوات الأتمتة: طلب ورد وأفعال وأرقام حالة وبيانات بأزواج مفتاح وقيمة.",
+        summaryEn:
+          "The language of every automation tool: request and response, verbs, status codes, and key-value data.",
+        objectivesAr: [
+          "ما API ولماذا تربط أي خدمة بها؟",
+          "أفعال HTTP وأرقام الحالة الثمانية",
+          "قراءة JSON وتتبع مسارات الحقول",
+          "حد المعدل 429 والترقيم في القوائم الطويلة",
+        ],
+        objectivesEn: [
+          "What an API is and why it connects any service",
+          "HTTP verbs and the eight status codes",
+          "Read JSON and trace field paths",
+          "Rate limit 429 and pagination in long lists",
+        ],
+        keyPointsAr: [
+          "GET قراءة وPOST إنشاء وPATCH تعديل",
+          "رقم الحالة يلخص نتيجة كل طلب",
+          "JSON كائنات وقوائم متداخلة",
+          "اقرأ مثال التوثيق قبل تخمين الحقول",
+        ],
+        keyPointsEn: [
+          "GET reads, POST creates, PATCH modifies",
+          "The status code summarizes every request",
+          "JSON is nested objects and lists",
+          "Read the documented example before guessing fields",
+        ],
+        exerciseAr:
+          "افتح توثيق API لخدمة تستخدمها ونفّذ طلبًا واحدًا في عقدة HTTP Request ودوّن مسارات الحقول.",
+        exerciseEn:
+          "Open the API docs of a service you use, run one request in an HTTP Request node, and note the field paths.",
+      },
+      {
+        slug: "webhooks-auth-api-keys",
+        titleAr: "Webhooks والمصادقة ومفاتيح API",
+        titleEn: "Webhooks, authentication, and API keys",
+        summaryAr:
+          "إشعار فوري بدل الفحص الدوري، وبناء Webhook طلبات في n8n وحمايته بسر أو توقيع.",
+        summaryEn:
+          "Instant push instead of polling, building an orders webhook in n8n and protecting it with a secret or signature.",
+        objectivesAr: [
+          "فحص دوري أم Webhook ومتى تختار؟",
+          "بناء Webhook طلبات خطوة بخطوة على الشاشة",
+          "مفتاح API مقابل OAuth بلا كلمة مرور",
+          "حماية الوارد ومنع تكرار الأحداث",
+        ],
+        objectivesEn: [
+          "Polling or webhook, and when to choose",
+          "Build an orders webhook step by step on screen",
+          "API key versus OAuth without a password",
+          "Protect incoming events and prevent duplicates",
+        ],
+        keyPointsAr: [
+          "عنوان اختبار للمحرر وإنتاج للتفعيل",
+          "رد 200 سريع يوقف إعادة الإرسال",
+          "المفتاح سر مشفر وOAuth تفويض محدود",
+          "النص الوارد يتحقق منه قبل الحفظ",
+        ],
+        keyPointsEn: [
+          "Test URL for the editor, production for activation",
+          "A fast 200 stops resending",
+          "Keys are encrypted secrets, OAuth scoped delegation",
+          "Validate incoming data before saving",
+        ],
+        exerciseAr:
+          "ابنِ Webhook يستقبل طلبًا تجريبيًا واحفظه ونبّه نفسك، ثم أرسله مرتين وتأكد من منع التكرار.",
+        exerciseEn:
+          "Build a webhook receiving a sample order, save and alert, then send it twice and confirm duplicate prevention.",
       },
       {
         slug: "n8n-self-hosted",
@@ -900,6 +1011,80 @@ export const miniCourses: MiniCourse[] = [
           "Run n8n, build a Telegram alert from Sheets, and test with a sample row.",
       },
       {
+        slug: "n8n-data-nodes-expressions",
+        titleAr: "n8n بعمق: العناصر والعقد والتعبيرات",
+        titleEn: "n8n in depth: items, nodes, and expressions",
+        summaryAr:
+          "كيف تتحرك البيانات عناصر JSON، وعقد التفرع والفلترة والتكرار والدمج والكود على الشاشة.",
+        summaryEn:
+          "How data moves as JSON items, with branching, filtering, looping, merging, and code nodes on screen.",
+        objectivesAr: [
+          "العناصر: كل صف عنصر يعالج واحدًا واحدًا",
+          "تعبيرات تلتقط الحقول وتدمجها وتحسب بها",
+          "IF وSwitch وFilter وLoop وMerge وCode",
+          "مشروع تصنيف طلبات وملخص مجمع واحد",
+        ],
+        objectivesEn: [
+          "Items: each row is an item processed one by one",
+          "Expressions capturing, embedding, and computing with fields",
+          "IF, Switch, Filter, Loop, Merge, and Code",
+          "Project: classify orders into one aggregated summary",
+        ],
+        keyPointsAr: [
+          "اقرأ مخرجات كل عقدة قبل وصل التالية",
+          "لا تخمن أسماء الحقول أبدًا",
+          "الكود عند الحاجة لا هروبًا من العقد",
+          "فلتر وجمّع بدل تنبيه لكل عنصر",
+        ],
+        keyPointsEn: [
+          "Read each node's output before wiring the next",
+          "Never guess field names",
+          "Code when needed, not as node escape",
+          "Filter and aggregate instead of alerting per item",
+        ],
+        exerciseAr:
+          "ابنِ تصنيف طلبات اليوم: فلتر جديد، وتفرع حسب القيمة، وملخص Telegram واحد مجمع.",
+        exerciseEn:
+          "Build today's order classification: filter new, branch by value, and send one aggregated Telegram summary.",
+      },
+      {
+        slug: "n8n-integrations-projects",
+        titleAr: "مشاريع n8n تطبيقية: عملاء وفواتير وتقارير",
+        titleEn: "Applied n8n projects: leads, invoices, and reports",
+        summaryAr:
+          "أربعة مشاريع متدرجة بنمط واحد: مصدر حقيقة ومعرف فريد وحالة واضحة وتنبيه استثناء.",
+        summaryEn:
+          "Four graduated projects with one pattern: source of truth, unique ID, clear status, exception alert.",
+        objectivesAr: [
+          "عميل محتمل يسجل بلا تكرار في جدول أو CRM",
+          "فاتورة واردة تحفظ وتسجل بانتظار مراجعة",
+          "تقرير يومي مجمع بثلاثة أرقام",
+          "متابعة مهذبة تحترم إيقاف التواصل",
+        ],
+        objectivesEn: [
+          "A lead recorded duplicate-free in a sheet or CRM",
+          "An incoming invoice saved and logged awaiting review",
+          "An aggregated daily report with three numbers",
+          "Polite follow-up respecting opt-out",
+        ],
+        keyPointsAr: [
+          "ابحث بالمعرف قبل الإنشاء دائمًا",
+          "الأتمتة تحضر والدفع والقرار للإنسان",
+          "Sheets بداية وقاعدة بيانات عند النمو",
+          "أقل صلاحية لكل ربط Google Workspace",
+        ],
+        keyPointsEn: [
+          "Always search by ID before creating",
+          "Automation prepares; payment and decisions stay human",
+          "Sheets to start, a database when growing",
+          "Least privilege per Google Workspace connection",
+        ],
+        exerciseAr:
+          "نفّذ مشروع العميل المحتمل كاملًا واختبره برقم موجود أصلًا حتى لا ينشئ سجلًا مكررًا.",
+        exerciseEn:
+          "Implement the full lead project and test it with an existing number so it creates no duplicate record.",
+      },
+      {
         slug: "make-zapier-ifttt-compare",
         titleAr: "Make وZapier وIFTTT مقارنة المجاني والمدفوع",
         titleEn: "Make, Zapier, IFTTT: free vs. paid compared",
@@ -933,6 +1118,44 @@ export const miniCourses: MiniCourse[] = [
         exerciseAr: "احسب مهامك الشهرية وجرّب خطة مجانية وقرّر بناء على أرقامك.",
         exerciseEn:
           "Estimate monthly tasks, try a free plan, and decide from your numbers.",
+      },
+      {
+        slug: "make-zapier-ifttt-hands-on",
+        titleAr: "Make وZapier وIFTTT بيدك: سير العمل نفسه ثلاث مرات",
+        titleEn:
+          "Make, Zapier, and IFTTT by hand: the same workflow three times",
+        summaryAr:
+          "بناء طلبات عميل في الأدوات الثلاث ومقارنة الخطوات والعلق والاستهلاك والتكلفة بأرقامك.",
+        summaryEn:
+          "Build customer orders in all three tools and compare steps, sticking points, consumption, and cost with your numbers.",
+        objectivesAr: [
+          "سيناريو Make البصري بفروع واعتمادات",
+          "Zap خطي مرشد وحدود خطته المجانية",
+          "Applet في IFTTT وخطط الاعتمادات الحالية",
+          "اختيار أداة أساسية بتكلفة سنة كاملة",
+        ],
+        objectivesEn: [
+          "Make's visual scenario with branches and credits",
+          "A guided linear Zap and its free-plan limits",
+          "An IFTTT Applet and current credit plans",
+          "Choose a primary tool by full-year cost",
+        ],
+        keyPointsAr: [
+          "قارن بيدك لا بمقالات الانطباعات",
+          "Zapier المجانية خطوتان ومئة مهمة",
+          "IFTTT لم يعد محدودًا بعدد التطبيقات",
+          "الأسعار متحقق منها رسميًا في 2026-12-29",
+        ],
+        keyPointsEn: [
+          "Compare by hand, not impression articles",
+          "Zapier free means two steps and 100 tasks",
+          "IFTTT is no longer applet-count limited",
+          "Prices verified officially on 2026-12-29",
+        ],
+        exerciseAr:
+          "ابنِ سير عمل الطلبات في الأدوات الثلاث ودوّن الزمن والعلق والاستهلاك ثم اختر أداتك مبررًا.",
+        exerciseEn:
+          "Build the orders workflow in all three tools, note time, sticking points, and consumption, then choose your tool with justification.",
       },
       {
         slug: "real-workflows-social-leads",
@@ -971,6 +1194,80 @@ export const miniCourses: MiniCourse[] = [
           "Build a content/leads sheet, connect a Telegram alert, and enable one official first reply.",
       },
       {
+        slug: "ai-llm-agents-automation",
+        titleAr: "الذكاء الاصطناعي والوكلاء داخل الأتمتة",
+        titleEn: "AI and agents inside automation",
+        summaryAr:
+          "خطوة LLM ضيقة بمخرجات منظمة ومراجعة بشرية، وحواجز ضد الحقن وتسرب البيانات والكلفة.",
+        summaryEn:
+          "A narrow LLM step with structured output and human review, guardrails against injection, leakage, and cost.",
+        objectivesAr: [
+          "خطوة AI محددة أم وكيل يختار أدواته؟",
+          "مساعد بريد: تصنيف وتلخيص ومسودة باعتماد بشري",
+          "قياس الدقة على عشرين رسالة حقيقية سابقة",
+          "حقن التعليمات وحدود البيانات والكلفة اليومية",
+        ],
+        objectivesEn: [
+          "A defined AI step or an agent choosing tools?",
+          "Email assistant: classify, summarize, draft with human approval",
+          "Measure accuracy on twenty real past messages",
+          "Prompt injection, data limits, and daily cost",
+        ],
+        keyPointsAr: [
+          "ابدأ بالأضيق الأرخص الأأمن",
+          "JSON منظم فقط من خطوة التصنيف",
+          "النص الوارد بيانات لا تعليمات",
+          "لا حذف ولا إرسال ولا دفع بلا بوابة بشرية",
+        ],
+        keyPointsEn: [
+          "Start narrower, cheaper, safer",
+          "Structured JSON only from the classification step",
+          "Incoming text is data, not instructions",
+          "No deletion, sending, or payment without a human gate",
+        ],
+        exerciseAr:
+          "ابنِ مصنف بريد واختبره على عشرين رسالة سابقة وسجل نسبة الصواب قبل أي تفعيل.",
+        exerciseEn:
+          "Build an email classifier, test it on twenty past messages, and record accuracy before any activation.",
+      },
+      {
+        slug: "errors-retries-scheduling-idempotency",
+        titleAr: "الموثوقية: أخطاء وإعادة محاولة ومنع تكرار وجدولة",
+        titleEn: "Reliability: errors, retries, idempotency, and scheduling",
+        summaryAr:
+          "تصميم الفشل قبل حدوثه: عابر يعاد بتباطؤ ودائم ينبه إنسانًا ولا فشل صامت أبدًا.",
+        summaryEn:
+          "Design failure before it happens: transient retried with backoff, permanent alerting a human, never silent.",
+        objectivesAr: [
+          "إعادة محاولة بتباطؤ للأخطاء العابرة فقط",
+          "Idempotency بمعرف فريد وحالة محدثة فورًا",
+          "سير عمل خطأ مستقل بتنبيه غني بالتفاصيل",
+          "جدولة واعية بالمنطقة الزمنية والحصص والتداخل",
+        ],
+        objectivesEn: [
+          "Backoff retries for transient errors only",
+          "Idempotency via unique ID and immediate status",
+          "A separate error workflow with detail-rich alerts",
+          "Scheduling aware of timezone, quotas, and overlap",
+        ],
+        keyPointsAr: [
+          "الفشل قادم فصمم مساره سلفًا",
+          "نفس الحدث مرتين يعني نتيجة مرة واحدة",
+          "كل خمس دقائق نحو 8,640 تنفيذًا شهريًا",
+          "اختبر التكرار والعطل والنقص عمدًا",
+        ],
+        keyPointsEn: [
+          "Failure is coming; design its path in advance",
+          "The same event twice means one result",
+          "Every five minutes is about 8,640 monthly executions",
+          "Deliberately test duplicates, outage, and missing data",
+        ],
+        exerciseAr:
+          "أرسل حدث طلبات مكررًا عمدًا وفعّل تنبيه خطأ واختبر ثلاثة سيناريوهات فشل كاملة.",
+        exerciseEn:
+          "Deliberately send a duplicate orders event, enable an error alert, and test three full failure scenarios.",
+      },
+      {
         slug: "safe-monitored-automation",
         titleAr: "أتمتة آمنة بمراقبة وتنبيهات",
         titleEn: "Safe automation with monitoring and alerts",
@@ -1005,6 +1302,118 @@ export const miniCourses: MiniCourse[] = [
           "راجع مفاتيحك وصلاحياتك وفعّل تنبيه فشل واختبره وجدول مراجعة شهرية.",
         exerciseEn:
           "Review keys and permissions, enable and test a failure alert, schedule a monthly review.",
+      },
+      {
+        slug: "n8n-self-hosting-scale-operations",
+        titleAr: "تشغيل n8n ذاتيًا بمعايير إنتاج وتوسع",
+        titleEn:
+          "Operating self-hosted n8n to production and scaling standards",
+        summaryAr:
+          "Docker وPostgreSQL وHTTPS ونسخ مجربة الاستعادة وتحديث آمن ومراقبة وكلفة كلية صادقة.",
+        summaryEn:
+          "Docker, PostgreSQL, HTTPS, tested-restore backups, safe updates, monitoring, and honest total cost.",
+        objectivesAr: [
+          "بنية إنتاج صغيرة لكن صحيحة",
+          "نسخ ثلاث طبقات مع مفتاح التشفير",
+          "تحديث مقصود بإصدار مثبت واختبار بعده",
+          "اختناقات البيانات والتوسع وحدود الترخيص",
+        ],
+        objectivesEn: [
+          "A small but correct production architecture",
+          "Three-layer backups including the encryption key",
+          "Deliberate updates, pinned version, tested after",
+          "Data chokepoints, scaling, and license limits",
+        ],
+        keyPointsAr: [
+          "نسخة خارج الخادم واستعادة مجربة",
+          "لا تتبع أحدث إصدار تلقائيًا في الإنتاج",
+          "راقب القرص والذاكرة وسجلات التنفيذ",
+          "قارن كلفة التشغيل بالسحابة المدفوعة بصدق",
+        ],
+        keyPointsEn: [
+          "Off-server backups with tested restore",
+          "Never auto-track latest in production",
+          "Watch disk, memory, and execution logs",
+          "Honestly compare operating cost with paid cloud",
+        ],
+        exerciseAr:
+          "وثّق بنيتك وفعّل نسخًا خارج الخادم واستعدها على بيئة تجريبية وتأكد من عمل الاعتماد.",
+        exerciseEn:
+          "Document your architecture, enable off-server backups, restore on a trial environment, and confirm credentials work.",
+      },
+      {
+        slug: "testing-versioning-client-delivery",
+        titleAr: "اختبار وتسليم احترافي وتسعير صادق",
+        titleEn: "Professional testing, delivery, and honest pricing",
+        summaryAr:
+          "سيناريوهات مكتوبة ونسخ Git بلا أسرار ووثيقة تشغيل وباقة صيانة واضحة الحدود.",
+        summaryEn:
+          "Written scenarios, Git versions without secrets, an operations document, and a clearly-bounded maintenance package.",
+        objectivesAr: [
+          "اختبار الطريق السعيد والاستثناءات قبل التفعيل",
+          "تصدير وحفظ نسخ في Git دون أسرار",
+          "وثيقة تسليم يفهمها العميل والفريق",
+          "تسعير بالقيمة والمسؤولية لا ساعات النقر",
+        ],
+        objectivesEn: [
+          "Test happy path and exceptions before activation",
+          "Export and save Git versions without secrets",
+          "A delivery document clients and teams understand",
+          "Price by value and responsibility, not clicking hours",
+        ],
+        keyPointsAr: [
+          "سلّم على حسابات العميل وصلاحياته",
+          "افصل فواتير الأدوات عن أجرك",
+          "صيانة مكتوبة بزمن استجابة وحدود",
+          "لا وعود بما لا تملك من منصات خارجية",
+        ],
+        keyPointsEn: [
+          "Deliver on the client's accounts and permissions",
+          "Separate tool bills from your fee",
+          "Written maintenance with response time and limits",
+          "No promises over external platforms you do not own",
+        ],
+        exerciseAr:
+          "اكتب جدول اختبار ووثيقة تسليم لسير عملك الحالي واحفظ نسخته في Git بعد مراجعة الأسرار.",
+        exerciseEn:
+          "Write a test table and delivery document for your current workflow and save its version in Git after secret review.",
+      },
+      {
+        slug: "capstone-business-automation-system",
+        titleAr: "المشروع الختامي: نظام أتمتة عمل كامل",
+        titleEn: "Capstone: a complete business automation system",
+        summaryAr:
+          "حلقة كاملة من المدخل إلى التقرير بموثوقية وأمان وتوثيق وحساب تكلفة، عمل لمعرض أعمالك.",
+        summaryEn:
+          "A complete loop from input to report with reliability, security, documentation, and cost calculation, as portfolio work.",
+        objectivesAr: [
+          "مدخل وتسجيل بلا تكرار وتصنيف AI بمراجعة بشرية",
+          "رد أولي وتقرير يومي ومتابعة مهذبة",
+          "موثوقية وأمان واختبار موثق ونسخة Git",
+          "عرض المشروع قصة بأرقام وحدود صادقة",
+        ],
+        objectivesEn: [
+          "Input, duplicate-free recording, AI classification with human review",
+          "First reply, daily report, and polite follow-up",
+          "Reliability, security, documented testing, Git version",
+          "Present the project as a story with numbers and honest limits",
+        ],
+        keyPointsAr: [
+          "نظام صغير موثوق خير من لوحة هشة عملاقة",
+          "ابنِ على مراحل مثبتة لا دفعة واحدة",
+          "سلم تقييم من مئة نقطة بمعايير واضحة",
+          "الأسس العميقة تجعل الأدوات أطوع في يدك",
+        ],
+        keyPointsEn: [
+          "A small reliable system beats a giant fragile canvas",
+          "Build in proven stages, not all at once",
+          "A 100-point rubric with clear criteria",
+          "Deep foundations make tools obey your hand",
+        ],
+        exerciseAr:
+          "ابنِ نظامك على أربع مراحل مثبتة واعرضه بمشكلة وحل وأرقام وحدود وتاريخ تحقق أسعار رسمي.",
+        exerciseEn:
+          "Build your system in four proven stages and present problem, solution, numbers, limits, and an official price-verification date.",
       },
     ],
   },
