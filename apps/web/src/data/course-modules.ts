@@ -63,6 +63,7 @@ import { gitGithubUnit3Lessons } from "@/data/courses/git-github/unit-3-professi
 import { cppUnit1Lessons } from "@/data/courses/cpp/unit-1-foundations";
 import { cppUnit2Lessons } from "@/data/courses/cpp/unit-2-ownership-stl";
 import { cppUnit3Lessons } from "@/data/courses/cpp/unit-3-production-capstone";
+import { cppUnit4Lessons } from "@/data/courses/cpp/unit-4-advanced-review";
 import { csharpUnit1Lessons } from "@/data/courses/csharp/unit-1-foundations";
 import { csharpUnit2Lessons } from "@/data/courses/csharp/unit-2-oop-linq-async";
 import { csharpUnit3Lessons } from "@/data/courses/csharp/unit-3-production-capstone";
@@ -1020,6 +1021,19 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Performance and cache locality, concurrency and threads, files and serialization, testing and sanitizers, CMake and packages, modern C++ and safety, and the capstone.",
       lessonSlugs: cppUnit3Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-4",
+      order: 4,
+      titleAr:
+        "وحدة متقدمة: وراثة وتعدد أشكال ونموذج ذاكرة ونطاقات وقرار اللغة",
+      titleEn:
+        "Advanced Unit: Inheritance, Memory Model, Ranges & the Language Decision",
+      descriptionAr:
+        "الوراثة وتعدد الأشكال وvtable والقطع، نموذج الذاكرة وترتيبات الذرّيات وhappens-before، فئات المكرّر وخوارزميات ranges وعروض C++23، ولماذا C++ ومتى بنقاط قوة وضعف ونظام بيئي.",
+      descriptionEn:
+        "Inheritance, polymorphism, the vtable and slicing; the memory model, atomic orderings and happens-before; iterator categories, ranges algorithms and C++23 views; and why C++ and when, with strengths, weaknesses, and ecosystem.",
+      lessonSlugs: cppUnit4Lessons.map((l) => l.slug),
     },
   ],
   csharp: [
