@@ -86,14 +86,14 @@ revenue = pd.Series([80, 90, 100, 110, 120, 130, 140, 900], dtype=float)
 print("mean", revenue.mean(), "median", revenue.median())
 print("std", round(revenue.std(), 1),
       "iqr", revenue.quantile(0.75) - revenue.quantile(0.25))
-print("p95", revenue.quantile(0.95))
+print("p95", round(revenue.quantile(0.95), 1))
 print("cv", round(revenue.std() / revenue.mean(), 2))`,
           explanation: p(
             "متوسط 209 ووسيط 115: شاذ واحد يروي قصة الانتشار كله.",
             "Mean 209 vs median 115: one outlier tells the whole spread story.",
           ),
           expectedOutput:
-            "mean 208.75 median 115.0\nstd 282.5 iqr 45.0\np95 634.0\ncv 1.35",
+            "mean 208.75 median 115.0\nstd 280.0 iqr 35.0\np95 634.0\ncv 1.34",
         },
         table: {
           title: p(

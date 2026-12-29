@@ -513,7 +513,7 @@ old forum -> sms grade 1 upgrade!`,
       {
         title: {
           ar: "بصمات الملفات وكلمات المرور: تجزئة صحيحة",
-          en: "بصمة ملفs and passwords: hashing done right",
+          en: "File fingerprints and passwords: hashing done right",
         },
         paragraphs: {
           ar: [
