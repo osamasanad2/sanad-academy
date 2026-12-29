@@ -171,7 +171,7 @@ export const mlUnit1Part1Lessons: CourseLesson[] = [
             en: "A short framing document prevents weeks of work on the wrong problem.",
           },
           expectedOutput:
-            "decision: send retention offer to top 10% churn risk\ntarget: churned within next 30 days (0/1)\n...",
+            "decision: send retention offer to top 10% churn risk\ntarget: churned within next 30 days (0/1)\nfeatures_available_at: today, before the 30-day window\nmetric: precision@10% and recall of churners\ncost_missed_churner: lost lifetime value ~ 400\ncost_false_alarm: offer cost ~ 15\nbaseline: offer to least-recently-active 10%",
         },
         callout: {
           kind: "warning",
@@ -208,7 +208,7 @@ export const mlUnit1Part1Lessons: CourseLesson[] = [
             ar: "سبع مراحل؛ النمذجة واحدة منها فقط.",
             en: "Seven stages; modeling is only one of them.",
           },
-          expectedOutput: "1 frame\n2 collect+explore\n...",
+          expectedOutput: "1 frame\n2 collect+explore\n3 prepare+features\n4 split+evaluate\n5 model+tune\n6 deploy\n7 monitor+retrain",
         },
         callout: {
           kind: "note",
@@ -534,7 +534,7 @@ export const mlUnit1Part1Lessons: CourseLesson[] = [
             ar: "استكشاف أولي يكشف المفقود والشاذ والهدف قبل أي نموذج.",
             en: "Initial exploration reveals missing, outliers, and target before any model.",
           },
-          expectedOutput: "(500, 6) churn rate 0.314\nspend    40\n...",
+          expectedOutput: "(500, 6) churn rate 0.314\nspend    39\ndtype: int64\n{'mean': 275.0, '50%': 58.3, 'max': 99999.0}",
         },
         table: {
           title: {
@@ -664,7 +664,7 @@ export const mlUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "df['spend_missing'] = df['spend'].isna().astype(int)\nmedian = df['spend'].median()\ndf['spend'] = df['spend'].fillna(median).clip(upper=300)\nprint('median used:', round(median, 1))\nprint('missing after:', int(df['spend'].isna().sum()),\n      'max spend:', df['spend'].max())",
+            "import numpy as np, pandas as pd\nrng = np.random.default_rng(7)\nn = 500\ndf = pd.DataFrame({\n    'tenure': rng.integers(1, 48, n),\n    'spend': rng.normal(60, 25, n).clip(5),\n    'plan': rng.choice(['basic', 'plus', 'pro'], n, p=[.5, .3, .2]),\n    'complaints': rng.poisson(0.6, n),\n})\nlogit = -0.08*df.tenure - 0.02*df.spend + 1.1*df.complaints + 1.5\ndf['churned'] = (rng.random(n) < 1/(1+np.exp(-logit))).astype(int)\ndf.loc[rng.choice(n, 40, replace=False), 'spend'] = np.nan\ndf.loc[0, 'spend'] = 99999\ndf['spend_missing'] = df['spend'].isna().astype(int)\nmedian = df['spend'].median()\ndf['spend'] = df['spend'].fillna(median).clip(upper=300)\nprint('median used:', round(median, 1))\nprint('missing after:', int(df['spend'].isna().sum()),\n      'max spend:', df['spend'].max())",
           explanation: {
             ar: "تعويض بالوسيط + مؤشر غياب + قصّ موثق للشاذة.",
             en: "Median imputation + missing indicator + documented outlier clipping.",

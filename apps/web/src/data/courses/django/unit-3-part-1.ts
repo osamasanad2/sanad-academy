@@ -788,47 +788,7 @@ print(store.get(99))
         },
         code: {
           language: "python",
-          snippet: `# config/urls.py - CSRF مفروض على الواجهة كلها
-api = NinjaAPI(title="Sanad Academy API", version="1.0.0", csrf=True)
-
-# accounts/api.py - مصادقة جلسة ونقطة رمز CSRF (نمط المنصة)
-from django.contrib.auth import authenticate, login, logout
-from django.middleware.csrf import get_token
-from ninja import Router, Schema
-from ninja.security import django_auth
-
-auth_router = Router(tags=["Auth"])
-progress_router = Router(tags=["Progress"], auth=django_auth)  # كلها محمية
-
-
-class CsrfOut(Schema):
-    csrf_token: str
-
-
-@auth_router.get("/csrf", response=CsrfOut, operation_id="getCsrfToken")
-def csrf_token(request):
-    return {"csrf_token": get_token(request)}
-
-
-class LoginIn(Schema):
-    email: str
-    password: str
-
-
-@auth_router.post("/login", response={200: dict, 401: dict})
-def login_view(request, payload: LoginIn):
-    user = authenticate(request, username=payload.email,
-                        password=payload.password)
-    if user is None:
-        return 401, {"code": "INVALID_CREDENTIALS",
-                     "message": "Email or password is incorrect."}
-    login(request, user)  # يدوّر مفتاح الجلسة تلقائيًا
-    return {"id": user.id, "email": user.email}
-
-
-@progress_router.get("/me")
-def my_progress(request):
-    return {"user_id": request.user.id}  # request.user مصادق هنا`,
+          snippet: "# config/urls.py - CSRF مفروض على الواجهة كلها\nfrom ninja import NinjaAPI\n\napi = NinjaAPI(title=\"Sanad Academy API\", version=\"1.0.0\", csrf=True)\n\n# accounts/api.py - مصادقة جلسة ونقطة رمز CSRF (نمط المنصة)\nfrom django.contrib.auth import authenticate, login, logout\nfrom django.middleware.csrf import get_token\nfrom ninja import Router, Schema\nfrom ninja.security import django_auth\n\nauth_router = Router(tags=[\"Auth\"])\nprogress_router = Router(tags=[\"Progress\"], auth=django_auth)  # كلها محمية\n\n\nclass CsrfOut(Schema):\n    csrf_token: str\n\n\n@auth_router.get(\"/csrf\", response=CsrfOut, operation_id=\"getCsrfToken\")\ndef csrf_token(request):\n    return {\"csrf_token\": get_token(request)}\n\n\nclass LoginIn(Schema):\n    email: str\n    password: str\n\n\n@auth_router.post(\"/login\", response={200: dict, 401: dict})\ndef login_view(request, payload: LoginIn):\n    user = authenticate(request, username=payload.email,\n                        password=payload.password)\n    if user is None:\n        return 401, {\"code\": \"INVALID_CREDENTIALS\",\n                     \"message\": \"Email or password is incorrect.\"}\n    login(request, user)  # يدوّر مفتاح الجلسة تلقائيًا\n    return {\"id\": user.id, \"email\": user.email}\n\n\n@progress_router.get(\"/me\")\ndef my_progress(request):\n    return {\"user_id\": request.user.id}  # request.user مصادق هنا",
           explanation: {
             ar: "حماية `CSRF` على مستوى الواجهة، ومصادقة جلسة على الموجّه كله، ونقطة جلب رمز للواجهة المنفصلة، ودخول بـ`login` يدور مفتاح الجلسة تلقائيًا.",
             en: "CSRF protection at API level, session auth on the whole router, a token endpoint for the separate frontend, and login via `login` rotating the session key automatically.",

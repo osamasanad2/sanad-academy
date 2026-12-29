@@ -69,7 +69,7 @@ export const agileUnit3Part1Lessons: CourseLesson[] = [
             ar: "أحجام نسبية للمقارنة والتنبؤ الداخلي.",
             en: "Relative sizes for comparison and internal forecasting.",
           },
-          expectedOutput: "password reset 3 points",
+          expectedOutput: "password reset 3 points\nsocial login 5 points\nbilling export 8 points\ntotal relative size: 16",
         },
         table: {
           title: {
@@ -199,7 +199,7 @@ export const agileUnit3Part1Lessons: CourseLesson[] = [
             ar: "قائمة تحقق صغيرة تمنع إعلان الاكتمال دون دليل قابل للفحص.",
             en: "A small checklist preventing a done claim without inspectable evidence.",
           },
-          expectedOutput: "[ ] Story Points - attach evidence",
+          expectedOutput: "[ ] Story Points - attach evidence\n[ ] Planning Poker - attach evidence\n[ ] Reference Story - attach evidence\n[ ] Cone of Uncertainty - attach evidence\n[ ] Item Counting - attach evidence\n[ ] No Estimates - attach evidence\nready when every item has evidence",
         },
         callout: {
           kind: "tip",
@@ -504,7 +504,7 @@ export const agileUnit3Part1Lessons: CourseLesson[] = [
             ar: "محاكاة بسيطة لتنبؤ احتمالي قابل للتكرار.",
             en: "Simple repeatable probabilistic forecast simulation.",
           },
-          expectedOutput: "median weeks: 9.0",
+          expectedOutput: "median weeks: 9.0\n85th percentile: 10",
         },
         table: {
           title: {
@@ -638,7 +638,7 @@ export const agileUnit3Part1Lessons: CourseLesson[] = [
             ar: "قائمة تحقق صغيرة تمنع إعلان الاكتمال دون دليل قابل للفحص.",
             en: "A small checklist preventing a done claim without inspectable evidence.",
           },
-          expectedOutput: "[ ] Release Planning - attach evidence",
+          expectedOutput: "[ ] Release Planning - attach evidence\n[ ] Monte Carlo Simulation - attach evidence\n[ ] Flexible Scope - attach evidence\n[ ] Feature Flag - attach evidence\n[ ] Progressive Delivery - attach evidence\n[ ] Release Readiness - attach evidence\nready when every item has evidence",
         },
         callout: {
           kind: "tip",
@@ -943,7 +943,7 @@ export const agileUnit3Part1Lessons: CourseLesson[] = [
             ar: "ترتيب أولي للمخاطر لا يغني عن الحكم.",
             en: "Initial risk ranking does not replace judgment.",
           },
-          expectedOutput: "api delay exposure 3.6",
+          expectedOutput: "api delay exposure 3.6\nlow adoption exposure 4.2\nstaff leave exposure 1.5",
         },
         table: {
           title: {
@@ -1077,7 +1077,7 @@ export const agileUnit3Part1Lessons: CourseLesson[] = [
             ar: "قائمة تحقق صغيرة تمنع إعلان الاكتمال دون دليل قابل للفحص.",
             en: "A small checklist preventing a done claim without inspectable evidence.",
           },
-          expectedOutput: "[ ] Risk - attach evidence",
+          expectedOutput: "[ ] Risk - attach evidence\n[ ] Issue - attach evidence\n[ ] Assumption - attach evidence\n[ ] Dependency - attach evidence\n[ ] RAID Log - attach evidence\n[ ] Response Plan - attach evidence\nready when every item has evidence",
         },
         callout: {
           kind: "tip",

@@ -610,7 +610,7 @@ export const mlUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "latent = rng.normal(0, 1, (800, 3))\nloadings = rng.normal(0, 1, (3, 10))\nX_wide = latent @ loadings + rng.normal(0, 0.4, (800, 10))\nXs_wide = StandardScaler().fit_transform(X_wide)\npca_full = PCA().fit(Xs_wide)\ncum = np.cumsum(pca_full.explained_variance_ratio_)\nprint('cumulative variance:', np.round(cum, 2))\nk90 = int(np.argmax(cum >= 0.90) + 1)\nprint('components for 90%:', k90)\npca_k = PCA(k90).fit(Xs_wide)\nrecon = pca_k.inverse_transform(pca_k.transform(Xs_wide))\nprint('reconstruction MSE:', round(float(np.mean((Xs_wide - recon) ** 2)), 3))",
+            "import numpy as np\nfrom sklearn.decomposition import PCA\nfrom sklearn.preprocessing import StandardScaler\nrng = np.random.default_rng(5)\nlatent = rng.normal(0, 1, (800, 3))\nloadings = rng.normal(0, 1, (3, 10))\nX_wide = latent @ loadings + rng.normal(0, 0.4, (800, 10))\nXs_wide = StandardScaler().fit_transform(X_wide)\npca_full = PCA().fit(Xs_wide)\ncum = np.cumsum(pca_full.explained_variance_ratio_)\nprint('cumulative variance:', np.round(cum, 2))\nk90 = int(np.argmax(cum >= 0.90) + 1)\nprint('components for 90%:', k90)\npca_k = PCA(k90).fit(Xs_wide)\nrecon = pca_k.inverse_transform(pca_k.transform(Xs_wide))\nprint('reconstruction MSE:', round(float(np.mean((Xs_wide - recon) ** 2)), 3))",
           explanation: {
             ar: "بنية كامنة ثلاثية تُستعاد بمكونات قليلة وخطأ إعادة بناء صغير.",
             en: "Three-dimensional latent structure recovered with few components, small reconstruction error.",
@@ -1056,7 +1056,7 @@ export const mlUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "for lr in [0.03, 0.1]:\n    for depth in [2, 4]:\n        m = HistGradientBoostingClassifier(learning_rate=lr, max_depth=depth,\n                                           max_iter=500, early_stopping=True,\n                                           random_state=42)\n        s = cross_val_score(m, X, y, cv=cv, scoring='roc_auc')\n        print('lr', lr, 'depth', depth, round(s.mean(), 3), '±', round(s.std(), 3))",
+            "from sklearn.ensemble import HistGradientBoostingClassifier\nfor lr in [0.03, 0.1]:\n    for depth in [2, 4]:\n        m = HistGradientBoostingClassifier(learning_rate=lr, max_depth=depth,\n                                           max_iter=500, early_stopping=True,\n                                           random_state=42)\n        s = cross_val_score(m, X, y, cv=cv, scoring='roc_auc')\n        print('lr', lr, 'depth', depth, round(s.mean(), 3), '±', round(s.std(), 3))",
           explanation: {
             ar: "شبكة صغيرة تكشف منطقة آمنة: معدل صغير وعمق متوسط.",
             en: "A small grid reveals the safe zone: small rate, medium depth.",

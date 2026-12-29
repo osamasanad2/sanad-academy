@@ -195,7 +195,7 @@ export const deepLearningUnit2Part1Lessons: CourseLesson[] = [
             en: "Small-kernel depth sees wider with fewer parameters.",
           },
           expectedOutput:
-            "1 layers -> receptive field 3 x 3\n5 layers -> receptive field 11 x 11",
+            "1 layers -> receptive field 3 x 3\n2 layers -> receptive field 5 x 5\n3 layers -> receptive field 7 x 7\n4 layers -> receptive field 9 x 9\n5 layers -> receptive field 11 x 11",
         },
         callout: {
           kind: "warning",

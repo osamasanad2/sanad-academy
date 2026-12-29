@@ -169,7 +169,7 @@ export const cloudSecurityUnit3Part1Lessons: CourseLesson[] = [
             en: "Severity multiplied by exposure and data sensitivity orders real repair.",
           },
           expectedOutput:
-            "100  exposed server + broad role + confidential data",
+            "100  exposed server + broad role + confidential data\n  5  public bucket, marketing images\n  4  unpatched sandbox VM",
         },
         callout: {
           kind: "tip",
@@ -633,7 +633,7 @@ export const cloudSecurityUnit3Part1Lessons: CourseLesson[] = [
             en: "Correlating signals by identity and time turns whispers into an incident story.",
           },
           expectedOutput:
-            "sara ['foreign_login', 'create_access_key', 'bulk_confidential_read'] INCIDENT",
+            "sara ['foreign_login', 'create_access_key', 'bulk_confidential_read'] INCIDENT\nomar ['normal_deploy'] watch",
         },
         callout: {
           kind: "tip",
@@ -1096,7 +1096,7 @@ export const cloudSecurityUnit3Part1Lessons: CourseLesson[] = [
             en: "A playbook per scenario with containment, preservation, and recovery steps.",
           },
           expectedOutput:
-            "identity_compromise -> disable identity > preserve logs",
+            "identity_compromise -> disable identity > preserve logs > scope data touched > rotate secrets\npublic_storage -> close public access > list exposed objects > check external access logs > notify\nransomware -> isolate > preserve evidence > restore locked backups clean > legal decision",
         },
         callout: {
           kind: "tip",
@@ -1462,7 +1462,7 @@ export const cloudSecurityUnit3Part1Lessons: CourseLesson[] = [
             ar: "خريطة ضوابط تمنع ازدواج جهد امتثال.",
             en: "A control map preventing duplicated compliance effort.",
           },
-          expectedOutput: "central_audit_log serves 4 frameworks",
+          expectedOutput: "central_audit_log serves 4 frameworks\nmfa_admins serves 4 frameworks\nencryption_at_rest serves 4 frameworks",
         },
         table: {
           title: {
@@ -1597,7 +1597,7 @@ export const cloudSecurityUnit3Part1Lessons: CourseLesson[] = [
             en: "An exception with owner, expiry, and documented renewal or closure.",
           },
           expectedOutput:
-            "public marketing bucket marketing 2026-12-01 EXPIRED: close or escalate",
+            "legacy TLS client platform 2027-01-31 active\npublic marketing bucket marketing 2026-12-01 EXPIRED: close or escalate",
         },
         callout: {
           kind: "warning",

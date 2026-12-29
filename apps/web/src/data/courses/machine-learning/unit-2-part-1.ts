@@ -1065,7 +1065,7 @@ export const mlUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "for alpha in [0.01, 0.1, 1, 10, 100, 1000]:\n    m = make_pipeline(StandardScaler(), Ridge(alpha=alpha))\n    s = cross_val_score(m, X_sales, sales, cv=5, scoring='neg_mean_absolute_error')\n    print('ridge alpha', alpha, 'CV MAE', round(-s.mean(), 3))",
+            "from sklearn.pipeline import make_pipeline\nfor alpha in [0.01, 0.1, 1, 10, 100, 1000]:\n    m = make_pipeline(StandardScaler(), Ridge(alpha=alpha))\n    s = cross_val_score(m, X_sales, sales, cv=5, scoring='neg_mean_absolute_error')\n    print('ridge alpha', alpha, 'CV MAE', round(-s.mean(), 3))",
           explanation: {
             ar: "منحنى U يحدد قوة تنظيم مثلى بالتحقق الصادق.",
             en: "A U-curve finds optimal regularization strength by honest validation.",

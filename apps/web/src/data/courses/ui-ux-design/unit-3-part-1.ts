@@ -204,7 +204,7 @@ export const uiUxUnit3Part1Lessons: CourseLesson[] = [
             ar: "مقارنة نجاح وزمن وأخطاء قبل إصلاح وبعده.",
             en: "Comparing success, time, and errors before and after a fix.",
           },
-          expectedOutput: "after 100% success 41 s 2 errors",
+          expectedOutput: "before 60% success 65 s 7 errors\nafter 100% success 41 s 2 errors",
         },
         callout: {
           kind: "note",
@@ -680,7 +680,7 @@ export const uiUxUnit3Part1Lessons: CourseLesson[] = [
             ar: "ترتيب مشاكل بشدة وتكرار بعد تجميع مراجعين.",
             en: "Ranking problems by severity and frequency after reviewer merging.",
           },
-          expectedOutput: "confirm below fold     score=12",
+          expectedOutput: "confirm below fold     score=12\njargon slot            score=8\nno undo                score=6\nicon inconsistent      score=5",
         },
         callout: {
           kind: "tip",
@@ -1130,7 +1130,7 @@ export const uiUxUnit3Part1Lessons: CourseLesson[] = [
             ar: "قمع يحدد تسربًا وأفواج تقارن إصدارات بعدل.",
             en: "A funnel locating leakage and cohorts fairly comparing releases.",
           },
-          expectedOutput: "details->pay: 60% pass",
+          expectedOutput: "visit->pick slot: 62% pass\npick slot->details: 77% pass\ndetails->pay: 60% pass\npay->booked: 93% pass\nFeb cohort retains better: True",
         },
         callout: {
           kind: "tip",
@@ -1167,7 +1167,7 @@ export const uiUxUnit3Part1Lessons: CourseLesson[] = [
             ar: "دلالة تقريبية لفرق إتمام بين نسختين.",
             en: "Approximate significance for completion difference between versions.",
           },
-          expectedOutput: "A 27.0% B 32.0% diff 5.0% z=2.47",
+          expectedOutput: "A 27.0% B 32.0% diff 5.0% z=2.46\nsignificant ~95%: True",
         },
         callout: {
           kind: "warning",

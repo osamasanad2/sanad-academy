@@ -68,7 +68,7 @@ export const deepLearningUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import numpy as np\n# A tiny 'image': 4x4 grayscale patch, raw pixels 0-255\nimg = np.array([[0,0,255,255],[0,0,255,255],[0,0,255,255],[0,0,255,255]], dtype=float)\n# A hand-designed edge feature vs a learned one: same math, different origin\nedge_filter = np.array([[-1.,1.],[-1.,1.]])\nresponse = np.sum(img[:2,:2] * edge_filter)\nprint('edge response:', response)  # strong vertical edge detected",
+            "import numpy as np\n# A tiny 'image': 4x4 grayscale patch, raw pixels 0-255\nimg = np.array([[0,0,255,255],[0,0,255,255],[0,0,255,255],[0,0,255,255]], dtype=float)\n# A hand-designed edge feature vs a learned one: same math, different origin\nedge_filter = np.array([[-1.,1.],[-1.,1.]])\nresponse = np.sum(img[:2,1:3] * edge_filter)\nprint('edge response:', response)  # strong vertical edge detected",
           explanation: {
             ar: "المرشح اليدوي هنا سيصبح معلمات متعلمة في الشبكة الالتفافية.",
             en: "This hand-made filter becomes learned parameters in a convolutional network.",
@@ -170,7 +170,7 @@ export const deepLearningUnit1Part1Lessons: CourseLesson[] = [
             ar: "التدريب كله هنا: تنبؤ، خسارة، تدرج، تحديث — وكرر.",
             en: "All of training is here: predict, loss, gradient, update—repeat.",
           },
-          expectedOutput: "w=2.579 b=19.5 pred(100m2)=277k$",
+          expectedOutput: "w=2.676 b=0.3 pred(100m2)=268k$",
         },
         callout: {
           kind: "tip",
@@ -207,7 +207,7 @@ export const deepLearningUnit1Part1Lessons: CourseLesson[] = [
             ar: "خريطة سريعة تربط كل درس بموضعه من المشروع الختامي.",
             en: "A quick map tying each lesson to its place in the capstone.",
           },
-          expectedOutput: "1 foundations -> 7 topics",
+          expectedOutput: "1 foundations -> 7 topics\n2 architectures -> 8 topics\n3 production -> 8 topics",
         },
         callout: {
           kind: "warning",

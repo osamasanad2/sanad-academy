@@ -154,7 +154,7 @@ export const dataVisualizationUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            'months = list(range(1, 13))\nsales = [80,82,85,88,90,95,100,102,98,105,108,110]\nfig, ax = plt.subplots()\nax.plot(months, sales, marker="o", color="#2a7f62")\nax.annotate("One dip in a growing year", xy=(9, 98),\n            xytext=(5, 84), arrowprops={"arrowstyle": "->"})\nax.set_xlabel("Month")\nax.set_ylabel("Items")\nax.set_title("Full year context")\nfig.savefig("context.png")\nprint("year change %:", round((110-80)/80*100))',
+            "import matplotlib.pyplot as plt\nmonths = list(range(1, 13))\nsales = [80,82,85,88,90,95,100,102,98,105,108,110]\nfig, ax = plt.subplots()\nax.plot(months, sales, marker=\"o\", color=\"#2a7f62\")\nax.annotate(\"One dip in a growing year\", xy=(9, 98),\n            xytext=(5, 84), arrowprops={\"arrowstyle\": \"->\"})\nax.set_xlabel(\"Month\")\nax.set_ylabel(\"Items\")\nax.set_title(\"Full year context\")\nfig.savefig(\"context.png\")\nprint(\"year change %:\", round((110-80)/80*100))",
           explanation: {
             ar: "(1) أشهر سنة. (2) مبيعات نامية مع هبوط واحد. (3) لوحة ومحاور. (4) خط السنة كاملة. (5)(6) تعليق يضع الهبوط في سياقه. (7)(8) اسما المحورين. (9) عنوان سياق. (10) حفظ. (11) تغير السنة تحققًا.",
             en: "(1) Year months. (2) Growing sales with one dip. (3) Figure/axes. (4) Full-year line. (5)(6) Annotation placing dip in context. (7)(8) Axis labels. (9) Context title. (10) Save. (11) Year change check.",
@@ -573,7 +573,7 @@ export const dataVisualizationUnit3Part2Lessons: CourseLesson[] = [
             en: "(1) Import Pandas. (2) Build dictionary. (3) Column names. (4) Each meaning. (5) Each unit. (6) Close. (7) Show dictionary. (8) Example data. (9) No-missing check. (10) Sum-100 check. (11) Checks passed.",
           },
           expectedOutput:
-            "  column       meaning      unit\n0  product  Product name  category\n1    sales    Items sold     items\nquality checks passed",
+            "    column       meaning      unit\n0  product  Product name  category\n1    sales    Items sold     items\nquality checks passed",
         },
       },
       {

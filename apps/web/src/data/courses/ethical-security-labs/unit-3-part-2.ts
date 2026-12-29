@@ -218,7 +218,7 @@ export const ethicalUnit3Part2Lessons: CourseLesson[] = [
             ar: "متتبع إغلاق بإعادة اختبار أو قرار موقّع لكل ملاحظة.",
             en: "A closure tracker with retest or signed decision per finding.",
           },
-          expectedOutput: "object-authz",
+          expectedOutput: "object-authz     closed  retest 404\nsession-logout   closed  retest 401\nold-tls          open    new deadline, owner signed\nsilence without decision: not an option",
         },
         callout: {
           kind: "note",
@@ -686,7 +686,7 @@ export const ethicalUnit3Part2Lessons: CourseLesson[] = [
             ar: "ردود مهنية لكل نتيجة تحفظ سمعتك وملاذك.",
             en: "Professional responses per outcome preserving reputation and harbor.",
           },
-          expectedOutput: "duplicate",
+          expectedOutput: "accepted     -> thank, learn fix, retest if invited\nduplicate    -> ask politely, record lesson, move on\nrejected     -> request reasoning, offer impact evidence once\nno program   -> official channel, calm disclosure, reasonable deadline\nnever: threats, public pressure, or touching people's data",
         },
         callout: {
           kind: "note",
@@ -1009,7 +1009,7 @@ export const ethicalUnit3Part2Lessons: CourseLesson[] = [
             ar: "روبرك موزع بدليل لكل بند يجعل التقييم الذاتي صادقًا.",
             en: "A distributed rubric with evidence per item makes self-assessment honest.",
           },
-          expectedOutput: "total: 100 points",
+          expectedOutput: "scope_ethics_isolation                 15 pts - evidence required\ninventory_recon_methodology            15 pts - evidence required\nauth_authz_input_tests                 20 pts - evidence required\nscanning_triage_verification           15 pts - evidence required\nhardening_measurement_logs_detection   20 pts - evidence required\nreport_retest_presentation             15 pts - evidence required\ntotal: 100 points",
         },
         table: {
           title: {
@@ -1167,7 +1167,7 @@ export const ethicalUnit3Part2Lessons: CourseLesson[] = [
             ar: "تقييم ذاتي بدليل يحدد خطوة تعلم تالية واقعية.",
             en: "Evidence-based self-assessment defining a realistic next learning step.",
           },
-          expectedOutput: "self-assessment total",
+          expectedOutput: "self-assessment total: 84 / 100 (example - use your evidence)\nweakest items -> next learning plan: ['inventory_recon', 'scan_triage']",
         },
         callout: {
           kind: "warning",

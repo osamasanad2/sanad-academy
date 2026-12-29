@@ -93,12 +93,12 @@ export const testAutomationUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "javascript",
           snippet:
-            'export const options = {\n  stages: [\n    { duration: "2m", target: 50 },   // صعود تدريجي\n    { duration: "5m", target: 200 },  // ذروة تسوق\n    { duration: "2m", target: 0 },    // هبوط هادئ\n  ],\n  thresholds: { http_req_duration: ["p(95)<800"], http_req_failed: ["rate<0.01"] },\n};',
+            "export const options = {\n  stages: [\n    { duration: \"2m\", target: 50 },   // صعود تدريجي\n    { duration: \"5m\", target: 200 },  // ذروة تسوق\n    { duration: \"2m\", target: 0 },    // هبوط هادئ\n  ],\n  thresholds: { http_req_duration: [\"p(95)<800\"], http_req_failed: [\"rate<0.01\"] },\n};\nconsole.log(\"stages:\", options.stages.map((s) => `${s.duration} -> ${s.target}`).join(\", \"));\nconsole.log(\"thresholds:\", JSON.stringify(options.thresholds));",
           explanation: {
             ar: "تدرج ذروة بمراحل وعتبات بوابة صريحة.",
             en: "Peak ramping in stages with explicit gate thresholds.",
           },
-          expectedOutput: "ذروة 200 مستخدم ضمن عتبات زمن وخطأ",
+          expectedOutput: "stages: 2m -> 50, 5m -> 200, 2m -> 0\nthresholds: {\"http_req_duration\":[\"p(95)<800\"],\"http_req_failed\":[\"rate<0.01\"]}",
         },
         table: {
           title: {

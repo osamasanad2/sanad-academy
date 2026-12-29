@@ -169,7 +169,7 @@ export const cloudSecurityUnit2Part1Lessons: CourseLesson[] = [
             ar: "مهل بحسب الخطورة تكشف المتأخر بلا جدال.",
             en: "Severity windows expose the late without argument.",
           },
-          expectedOutput: "web-2 critical 9d OVERDUE",
+          expectedOutput: "web-1 critical 2d within window\nweb-2 critical 9d OVERDUE\ndb-1 high 10d within window\ncache-1 medium 45d OVERDUE",
         },
         callout: {
           kind: "tip",

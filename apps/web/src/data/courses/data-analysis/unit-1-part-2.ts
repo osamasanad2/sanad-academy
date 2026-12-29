@@ -1059,7 +1059,7 @@ print("pandas", pd.__version__)`,
             "بذرة ثابتة تجعل العينة نفسها عند كل تشغيل، والإصدار موثق.",
             "A fixed seed makes the same sample every run, with the version documented.",
           ),
-          expectedOutput: "[654, 114, 74, 250, 364]\npandas 2.1.4",
+          expectedOutput: "[654, 114, 25, 759, 281]\npandas 2.1.4",
         },
         callout: {
           kind: "tip",

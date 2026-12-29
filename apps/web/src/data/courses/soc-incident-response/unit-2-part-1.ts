@@ -70,7 +70,7 @@ export const socUnit2Part1Lessons: CourseLesson[] = [
             ar: "تتبع مرحلة الحادثة ومخرج كل مرحلة يمنع خلط الأسئلة.",
             en: "Tracking incident phase and each exit prevents mixing questions.",
           },
-          expectedOutput: "[x] preparation",
+          expectedOutput: "[x] preparation\n[x] detection/analysis\n[x] containment\n[ ] eradication\n[ ] recovery",
         },
         table: {
           title: {
@@ -204,7 +204,7 @@ export const socUnit2Part1Lessons: CourseLesson[] = [
             ar: "تحسينات بمالك وموعد تُتابع حتى الإنجاز.",
             en: "Improvements with owner and date tracked to completion.",
           },
-          expectedOutput: "2027-01-10 soc lead - authority matrix update",
+          expectedOutput: "2027-01-10 soc lead - authority matrix update\n2027-01-15 detection eng - new persistence rule\n2027-01-20 platform - isolated backup test",
         },
         callout: {
           kind: "warning",
@@ -524,7 +524,7 @@ export const socUnit2Part1Lessons: CourseLesson[] = [
             en: "A hypothesis ledger with statuses prevents memory rewriting the story.",
           },
           expectedOutput:
-            "entry via phishing           refuted: no mail/click found",
+            "entry via phishing           refuted: no mail/click found\nstolen credentials reused    supported: impossible travel\ndata exported                unknown: app logs gap 2 days",
         },
         table: {
           title: {
@@ -621,7 +621,7 @@ export const socUnit2Part1Lessons: CourseLesson[] = [
             ar: "دمج مصادر متعددة في خط زمني واحد مرتب بالوقت الموحد.",
             en: "Merging multiple sources into one unified-time timeline.",
           },
-          expectedOutput: "02:58 UTC mail      phishing delivered",
+          expectedOutput: "02:58 UTC mail      phishing delivered\n03:12 UTC identity  odd login\n03:15 UTC dns       new domain query\n03:20 UTC endpoint  persistence task",
         },
         callout: {
           kind: "tip",
@@ -1114,7 +1114,7 @@ export const socUnit2Part1Lessons: CourseLesson[] = [
             ar: "قائمة خدمات مرتبطة تمنع إعلان نطاق ناقص.",
             en: "A linked-services checklist prevents declaring incomplete scope.",
           },
-          expectedOutput: "mail             searched",
+          expectedOutput: "mail             searched\nfiles            searched\nchat             NOT searched yet\ncloud console    searched\nbusiness apps    NOT searched yet",
         },
         callout: {
           kind: "tip",
@@ -1539,7 +1539,7 @@ export const socUnit2Part1Lessons: CourseLesson[] = [
             ar: "اتجاها نطاق: حسابات دخلت وأجهزة وصلها الجهاز المصاب.",
             en: "Two scope directions: accounts that entered, machines it reached.",
           },
-          expectedOutput: "reset passwords for: sara, svc-backup",
+          expectedOutput: "reset passwords for: sara, svc-backup\nhunt indicators on: fs2, ws19",
         },
         callout: {
           kind: "warning",

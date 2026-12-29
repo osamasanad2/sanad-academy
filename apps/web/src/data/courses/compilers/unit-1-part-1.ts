@@ -74,7 +74,7 @@ export const compilersUnit1Part1Lessons: CourseLesson[] = [
             en: "Each stage is a new, clearer representation than the last.",
           },
           expectedOutput:
-            "tokens: ['total', '=', 'price', '*', '1.2', '+', 'fee']",
+            "tokens: ['total', '=', 'price', '*', '1.2', '+', 'fee']\ntree:   ('=', 'total', ('+', ('*', 'price', '1.2'), 'fee'))\nTAC:   t1 = price * 1.2\nTAC:   total = t1 + fee",
         },
         table: {
           title: {
@@ -179,7 +179,7 @@ export const compilersUnit1Part1Lessons: CourseLesson[] = [
             ar: "كل خطأ يولد في المرحلة التي تملك معلومات كشفه.",
             en: "Each error is born in the stage holding the information to detect it.",
           },
-          expectedOutput: "total = price $ fee -> lexical: unknown character",
+          expectedOutput: "total = price $ fee                           -> lexical: unknown character\ntotal = (price + fee                          -> syntactic: unclosed parenthesis\ntotal = price + \"fee\"                         -> semantic: number + text (strict types)\ntotal = price / count  # count==0 at runtime  -> runtime",
         },
         callout: {
           kind: "tip",
@@ -674,7 +674,7 @@ export const compilersUnit1Part1Lessons: CourseLesson[] = [
             ar: "كل حالة حافة قرار تصميم موثق باختبار.",
             en: "Every edge case is a design decision pinned by a test.",
           },
-          expectedOutput: "1.         -> decide and test this in your language",
+          expectedOutput: "1.         -> decide and test this in your language\n.5         -> decide and test this in your language\n0xFF       -> decide and test this in your language\n1_000      -> decide and test this in your language\n1e-3       -> decide and test this in your language\na+++b      -> decide and test this in your language\n1..2       -> decide and test this in your language\nifx        -> decide and test this in your language\n>=         -> decide and test this in your language",
         },
         callout: {
           kind: "warning",
@@ -1079,7 +1079,7 @@ export const compilersUnit1Part1Lessons: CourseLesson[] = [
             ar: "عمق العقدة ترتيب حسابها.",
             en: "Node depth is computation order.",
           },
-          expectedOutput: "('+', 1, ('*', 2, 3)) = 7",
+          expectedOutput: "('+', 1, ('*', 2, 3)) = 7\nwrong tree would give: 9",
         },
         callout: {
           kind: "tip",
@@ -1116,7 +1116,7 @@ export const compilersUnit1Part1Lessons: CourseLesson[] = [
             ar: "الشكل سليم والمعنى مرفوض في الحالات كلها.",
             en: "Shape fine, meaning rejected in every case.",
           },
-          expectedOutput: "x = y + 1   # y undefined: semantic error",
+          expectedOutput: "x = y + 1   # y undefined: semantic error\nf(1, 2)     # f takes 3 args: semantic error\nx = \"a\" - 1 # type mismatch: semantic error",
         },
         callout: {
           kind: "warning",
@@ -1437,7 +1437,7 @@ export const compilersUnit1Part1Lessons: CourseLesson[] = [
             ar: "حلقات الدمج اليساري تجسد الترابطية.",
             en: "Left-folding loops embody associativity.",
           },
-          expectedOutput: "1 + 2 * 3 - 4 -> ('-', ('+', 1, ('*', 2, 3)), 4)",
+          expectedOutput: "1 + 2 * 3 - 4 -> ('-', ('+', 1, ('*', 2, 3)), 4)\n(1 + 2) * 3 -> ('*', ('+', 1, 2), 3)\n10 - 3 - 2 -> ('-', ('-', 10, 3), 2)\n-2 * 3 -> ('*', ('neg', 2), 3)",
         },
         table: {
           title: {
@@ -1527,7 +1527,7 @@ export const compilersUnit1Part1Lessons: CourseLesson[] = [
             en: "Power is right-associative because its right power is weaker than its left.",
           },
           expectedOutput:
-            "1 + 2 * 3 -> ('+', 1, ('*', 2, 3))\n2 ^ 3 ^ 2 -> ('^', 2, ('^', 3, 2))",
+            "1 + 2 * 3 -> ('+', 1, ('*', 2, 3))\n2 ^ 3 ^ 2 -> ('^', 2, ('^', 3, 2))\n10 - 3 - 2 -> ('-', ('-', 10, 3), 2)\n-2 ^ 2 -> ('neg', ('^', 2, 2))",
         },
         callout: {
           kind: "tip",

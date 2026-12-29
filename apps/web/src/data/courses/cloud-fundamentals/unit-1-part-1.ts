@@ -73,7 +73,7 @@ export const cloudUnit1Part1Lessons: CourseLesson[] = [
             ar: "المحاكاة تقارن دفع الذروة دائمًا بدفع الطلب الفعلي.",
             en: "The simulation compares always paying for peak vs paying for actual demand.",
           },
-          expectedOutput: "cloud (elastic): $2.80",
+          expectedOutput: "cloud (elastic): $2.80\nfixed peak capacity: $6.40",
         },
         table: {
           title: {
@@ -166,7 +166,7 @@ export const cloudUnit1Part1Lessons: CourseLesson[] = [
             ar: "حساب بسيط يوضح أن الأرخص يعتمد على الأفق الزمني والاستخدام.",
             en: "A simple calculation shows the cheaper option depends on time horizon and usage.",
           },
-          expectedOutput: "own year 1: 3120 | cloud year 1: 1740",
+          expectedOutput: "own year 1: 3120 | cloud year 1: 1740\nbreak-even month: 28.2",
         },
         callout: {
           kind: "tip",
@@ -522,7 +522,7 @@ export const cloudUnit1Part1Lessons: CourseLesson[] = [
             ar: "الجدول البرمجي يلخص انتقال المسؤولية بين النماذج.",
             en: "The coded table summarizes responsibility shifting between models.",
           },
-          expectedOutput: "IaaS you manage: OS, runtime, app code, data, users",
+          expectedOutput: "IaaS you manage: OS, runtime, app code, data, users\nPaaS you manage: app code, data, users\nSaaS you manage: data, users",
         },
         table: {
           title: {
@@ -610,12 +610,12 @@ export const cloudUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "# Serverless vs always-on server cost by requests/day\ndef serverless(reqs): return reqs*30*0.0000002*1000  # illustrative $/month\ndef server(): return 40.0  # small always-on server $/month\nfor r in [1_000, 100_000, 5_000_000]:\n    print(r, 'req/day -> serverless $', round(serverless(r),2), '| server $', server())",
+            "# Serverless vs always-on server cost by requests/day\ndef serverless(reqs): return reqs*30*0.0000002  # illustrative $/month\ndef server(): return 40.0  # small always-on server $/month\nfor r in [1_000, 100_000, 5_000_000]:\n    print(r, 'req/day -> serverless $', round(serverless(r),2), '| server $', server())",
           explanation: {
             ar: "أرقام توضيحية: بلا خادم يفوز عند التقطع ويخسر عند الثبات العالي.",
             en: "Illustrative numbers: serverless wins when intermittent, loses at high steady load.",
           },
-          expectedOutput: "1000 req/day -> serverless $ 0.01 | server $ 40.0",
+          expectedOutput: "1000 req/day -> serverless $ 0.01 | server $ 40.0\n100000 req/day -> serverless $ 0.6 | server $ 40.0\n5000000 req/day -> serverless $ 30.0 | server $ 40.0",
         },
         callout: {
           kind: "tip",
@@ -963,7 +963,7 @@ export const cloudUnit1Part1Lessons: CourseLesson[] = [
             ar: "استقلال الفشل يجعل التكرار يضرب احتمالات السقوط لا يجمعها.",
             en: "Independent failure makes redundancy multiply down probabilities, not add them.",
           },
-          expectedOutput: "single AZ downtime h/year: 8.76",
+          expectedOutput: "single AZ downtime h/year: 8.76\ntwo AZs both down h/year: 0.0088",
         },
         table: {
           title: {
@@ -1097,7 +1097,7 @@ export const cloudUnit1Part1Lessons: CourseLesson[] = [
             ar: "فحص برمجي بسيط يجسد سياسة إقامة البيانات قبل النشر.",
             en: "A simple coded check embodying residency policy before deployment.",
           },
-          expectedOutput: "personal -> me-south-1 OK",
+          expectedOutput: "personal -> me-south-1 OK\npersonal -> us-east-1 BLOCKED",
         },
         callout: {
           kind: "security",

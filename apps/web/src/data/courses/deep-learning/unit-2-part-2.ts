@@ -207,7 +207,7 @@ export const deepLearningUnit2Part2Lessons: CourseLesson[] = [
             en: "Doubling length quadruples the attention matrix every time.",
           },
           expectedOutput:
-            "128 tokens -> 0.0M attention scores/head/layer\n32768 tokens -> 1073.7M attention scores/head/layer",
+            "128 tokens -> 0.0M attention scores/head/layer\n512 tokens -> 0.3M attention scores/head/layer\n2048 tokens -> 4.2M attention scores/head/layer\n8192 tokens -> 67.1M attention scores/head/layer\n32768 tokens -> 1073.7M attention scores/head/layer",
         },
         callout: {
           kind: "warning",
@@ -528,7 +528,7 @@ export const deepLearningUnit2Part2Lessons: CourseLesson[] = [
             en: "Task nature chooses transformer family, not hype size.",
           },
           expectedOutput:
-            "sentiment classification => encoder (BERT-like) + head",
+            "sentiment classification => encoder (BERT-like) + head\nchat / completion => decoder (GPT-like) causal\ntranslation / summarization => encoder-decoder (T5-like)\nnamed entity extraction => encoder + token head",
         },
         table: {
           title: {
@@ -663,7 +663,7 @@ export const deepLearningUnit2Part2Lessons: CourseLesson[] = [
             ar: "محول صغير يكيّف مصفوفة عملاقة بجزء من معلماتها.",
             en: "A small adapter adapts a giant matrix with a fraction of its parameters.",
           },
-          expectedOutput: "d=4096 r=8: full 16.8M vs LoRA 66K (0.39%)",
+          expectedOutput: "d=4096 r=8: full 16.8M vs LoRA 66K (0.39%)\nd=4096 r=16: full 16.8M vs LoRA 131K (0.78%)\nd=8192 r=16: full 67.1M vs LoRA 262K (0.39%)",
         },
         callout: {
           kind: "warning",
@@ -1546,7 +1546,7 @@ export const deepLearningUnit2Part2Lessons: CourseLesson[] = [
             en: "Guidance scale trades adherence and diversity, not a quality button.",
           },
           expectedOutput:
-            "1 -> prompt ignored\n7.5 -> balanced\n30 -> oversaturated/distorted",
+            "1 -> prompt ignored\n3 -> balanced\n7.5 -> balanced\n15 -> oversaturated/distorted\n30 -> oversaturated/distorted",
         },
         callout: {
           kind: "warning",

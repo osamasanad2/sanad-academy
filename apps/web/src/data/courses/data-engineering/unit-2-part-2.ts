@@ -1016,12 +1016,12 @@ export const dataEngineeringUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "def extract_orders(**context):\n    day = context['logical_date'].date()\n    rows = fetch_orders_for(day)\n    save_partition(rows, day=day)  # replace that day only\n    log.info('extracted %d orders for %s', len(rows), day)",
+            "# Toy stand-ins so this sketch runs on its own; production swaps in the real service.\nimport datetime, logging, sys\nlogging.basicConfig(level=logging.INFO, format=\"%(message)s\", stream=sys.stdout)\nlog = logging.getLogger()\ndef fetch_orders_for(day): return [{\"id\": 1}, {\"id\": 2}]\ndef save_partition(rows, day): pass\ndef extract_orders(**context):\n    day = context['logical_date'].date()\n    rows = fetch_orders_for(day)\n    save_partition(rows, day=day)  # replace that day only\n    log.info('extracted %d orders for %s', len(rows), day)\nextract_orders(logical_date=datetime.datetime(2026, 12, 26))",
           explanation: {
             ar: "(1) سياق Airflow يحمل التاريخ المنطقي. (2) يوم البيانات لا يوم التشغيل. (3-4) جلب وحفظ باستبدال قسم اليوم فقط فإعادة اليوم آمنة. (5) سجل بعدد ويوم للتدقيق.",
             en: "(1) Airflow context carries logical date. (2) Data day, not run day. (3-4) Fetch and save replacing only that day's partition, so rerunning a day is safe. (5) Log count and day for audit.",
           },
-          expectedOutput: "extracted 1240 orders for 2026-12-26",
+          expectedOutput: "extracted 2 orders for 2026-12-26",
         },
         callout: {
           kind: "warning",
@@ -1053,13 +1053,13 @@ export const dataEngineeringUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "from datetime import timedelta\ndefault_args = {\n    'owner': 'data-team',\n    'retries': 2,\n    'retry_delay': timedelta(minutes=5),\n    'execution_timeout': timedelta(hours=1),\n    'on_failure_callback': alert_owner,\n}",
+            "# Toy stand-ins so this sketch runs on its own; production swaps in the real service.\ndef alert_owner(context): print(\"owner alerted\")\nfrom datetime import timedelta\ndefault_args = {\n    'owner': 'data-team',\n    'retries': 2,\n    'retry_delay': timedelta(minutes=5),\n    'execution_timeout': timedelta(hours=1),\n    'on_failure_callback': alert_owner,\n}\nprint(\"retries:\", default_args[\"retries\"], \"owner:\", default_args[\"owner\"])",
           explanation: {
             ar: "(2-3) مالك مسؤول عن الفشل. (4-5) إعادتان بفاصل خمس دقائق للمؤقت. (6) مهلة ساعة تقتل معلقة. (7) تنبيه عند فشل نهائي بعد الإعادات.",
             en: "(2-3) Accountable owner. (4-5) Two retries five minutes apart for transient failures. (6) One-hour timeout kills hangs. (7) Alert on final failure after retries.",
           },
           expectedOutput:
-            "task failed after 2 retries -> owner alerted with run link",
+            "retries: 2 owner: data-team",
         },
       },
     ],

@@ -493,7 +493,7 @@ export const cloudUnit3Part1Lessons: CourseLesson[] = [
             ar: "خلط تسعير بحسب استقرار شريحة حمل يخفض فاتورة.",
             en: "Mixing pricing by load-slice stability lowers the bill.",
           },
-          expectedOutput: "monthly $ 213.2",
+          expectedOutput: "monthly $ 213.2\nall on-demand peak-sized $ 876.0",
         },
         table: {
           title: {
@@ -590,7 +590,7 @@ export const cloudUnit3Part1Lessons: CourseLesson[] = [
             ar: "تقرير استخدام يكشف مرشحي هدر بقرار مالك.",
             en: "Utilization report revealing waste candidates for owner decision.",
           },
-          expectedOutput: "dev-server util 3 % cost $ 60",
+          expectedOutput: "dev-server util 3 % cost $ 60 -> review/delete/shrink\nold-snapshot util 0 % cost $ 25 -> review/delete/shrink\napp-oversized util 12 % cost $ 240 -> review/delete/shrink",
         },
         callout: {
           kind: "tip",
@@ -627,7 +627,7 @@ export const cloudUnit3Part1Lessons: CourseLesson[] = [
             ar: "كلفة وحدة تكشف صحة نمو رغم صعود فاتورة إجمالية.",
             en: "Unit cost reveals growth health despite rising total bill.",
           },
-          expectedOutput: "Jan bill $ 1000 cost/order $ 0.1",
+          expectedOutput: "Jan bill $ 1000 cost/order $ 0.1\nFeb bill $ 1300 cost/order $ 0.072",
         },
         callout: {
           kind: "warning",
@@ -942,7 +942,7 @@ export const cloudUnit3Part1Lessons: CourseLesson[] = [
             en: "Comparing strategy cost with expected downtime loss.",
           },
           expectedOutput:
-            "backup-restore monthly $ 100 worst downtime loss $ 120000",
+            "backup-restore monthly $ 100 worst downtime loss $ 120000\npilot-light monthly $ 400 worst downtime loss $ 20000\nwarm-standby monthly $ 1200 worst downtime loss $ 2500\nactive-active monthly $ 4000 worst downtime loss $ 250",
         },
         table: {
           title: {

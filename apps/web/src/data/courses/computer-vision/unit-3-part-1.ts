@@ -71,7 +71,7 @@ export const computerVisionUnit3Part1Lessons: CourseLesson[] = [
             en: "Inverse relation: depth accuracy collapses with distance.",
           },
           expectedOutput:
-            "disparity 80 depth m 1.2\ndisparity 40 depth m 2.4\ndisparity 20 depth m 4.8\ndisparity 10 depth m 9.6\ndisparity 5 depth m 19.2",
+            "disparity 80 depth m 1.2\ndisparity 40 depth m 2.4\ndisparity 20 depth m 4.8\ndisparity 10 depth m 9.6\ndisparity 5 depth m 19.2\nd 40 depth range 2.34 - 2.46\nd 10 depth range 8.73 - 10.67",
         },
         table: {
           title: {
@@ -165,7 +165,7 @@ export const computerVisionUnit3Part1Lessons: CourseLesson[] = [
             en: "Floor removal leaves obstacles for safe navigation.",
           },
           expectedOutput:
-            "points: 2300 obstacle points: 275\nnearest obstacle m: 0.57",
+            "points: 2300 obstacle points: 273\nnearest obstacle m: 0.59",
         },
         callout: {
           kind: "tip",
@@ -971,7 +971,7 @@ export const computerVisionUnit3Part1Lessons: CourseLesson[] = [
             en: "Measured ablation on real test decides synthetic value.",
           },
           expectedOutput:
-            "real_only {'real_test_f1': 0.81}\nreal_plus_synthetic {'real_test_f1': 0.85}\nsynthetic_only {'real_test_f1': 0.63}",
+            "real_only {'real_test_f1': 0.81}\nreal_plus_synthetic {'real_test_f1': 0.85}\nsynthetic_only {'real_test_f1': 0.63}\nadopt synthetic only if real test improves beyond noise",
         },
         callout: {
           kind: "warning",

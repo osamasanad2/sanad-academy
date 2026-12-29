@@ -70,7 +70,7 @@ export const agileUnit1Part2Lessons: CourseLesson[] = [
             ar: "فحص سريع لجودة القصة قبل التقدير.",
             en: "A quick story quality check before estimation.",
           },
-          expectedOutput: "story ready: True",
+          expectedOutput: "story ready: True\nindependent True\nvaluable True\nsmall True\ntestable True",
         },
         table: {
           title: {
@@ -204,7 +204,7 @@ export const agileUnit1Part2Lessons: CourseLesson[] = [
             ar: "قائمة تحقق صغيرة تمنع إعلان الاكتمال دون دليل قابل للفحص.",
             en: "A small checklist preventing a done claim without inspectable evidence.",
           },
-          expectedOutput: "[ ] User Story - attach evidence",
+          expectedOutput: "[ ] User Story - attach evidence\n[ ] INVEST Criteria - attach evidence\n[ ] Story Splitting - attach evidence\n[ ] Acceptance Criteria - attach evidence\n[ ] Definition of Done - attach evidence\n[ ] Definition of Ready - attach evidence\nready when every item has evidence",
         },
         callout: {
           kind: "tip",
@@ -512,7 +512,7 @@ export const agileUnit1Part2Lessons: CourseLesson[] = [
             ar: "درجة نسبية لبدء حوار الأولوية لا لإنهائه.",
             en: "A relative score to start priority conversation, not end it.",
           },
-          expectedOutput: "checkout fix score 7.0",
+          expectedOutput: "checkout fix score 7.0\ndark mode score 2.5\nsearch score 2.6",
         },
         table: {
           title: {
@@ -646,7 +646,7 @@ export const agileUnit1Part2Lessons: CourseLesson[] = [
             ar: "قائمة تحقق صغيرة تمنع إعلان الاكتمال دون دليل قابل للفحص.",
             en: "A small checklist preventing a done claim without inspectable evidence.",
           },
-          expectedOutput: "[ ] Product Backlog - attach evidence",
+          expectedOutput: "[ ] Product Backlog - attach evidence\n[ ] Backlog Refinement - attach evidence\n[ ] Cost of Delay - attach evidence\n[ ] Enabler Work - attach evidence\n[ ] Technical Debt - attach evidence\n[ ] Kano Model - attach evidence\nready when every item has evidence",
         },
         callout: {
           kind: "tip",
@@ -957,7 +957,7 @@ export const agileUnit1Part2Lessons: CourseLesson[] = [
             ar: "وضوح الملكية يمنع انتظار قرارات مجهولة.",
             en: "Ownership clarity prevents waiting on unknown decisions.",
           },
-          expectedOutput: "backlog order -> Product Owner",
+          expectedOutput: "backlog order -> Product Owner\nsprint plan -> Developers\nimpediment removal -> Scrum Master + org",
         },
         table: {
           title: {
@@ -1091,7 +1091,7 @@ export const agileUnit1Part2Lessons: CourseLesson[] = [
             ar: "قائمة تحقق صغيرة تمنع إعلان الاكتمال دون دليل قابل للفحص.",
             en: "A small checklist preventing a done claim without inspectable evidence.",
           },
-          expectedOutput: "[ ] Product Owner - attach evidence",
+          expectedOutput: "[ ] Product Owner - attach evidence\n[ ] Scrum Master - attach evidence\n[ ] Developers - attach evidence\n[ ] Cross-Functional Team - attach evidence\n[ ] Psychological Safety - attach evidence\n[ ] Working Agreements - attach evidence\nready when every item has evidence",
         },
         callout: {
           kind: "tip",

@@ -80,20 +80,13 @@ export const dataAnalysisUnit2Part2Lessons: CourseLesson[] = [
         ],
         code: {
           language: "python",
-          snippet: `import pandas as pd
-
-revenue = pd.Series([80, 90, 100, 110, 120, 130, 140, 900], dtype=float)
-print("mean", revenue.mean(), "median", revenue.median())
-print("std", round(revenue.std(), 1),
-      "iqr", revenue.quantile(0.75) - revenue.quantile(0.25))
-print("p95", revenue.quantile(0.95))
-print("cv", round(revenue.std() / revenue.mean(), 2))`,
+          snippet: "import pandas as pd\n\nrevenue = pd.Series([80, 90, 100, 110, 120, 130, 140, 900], dtype=float)\nprint(\"mean\", revenue.mean(), \"median\", revenue.median())\nprint(\"std\", round(revenue.std(), 1),\n      \"iqr\", revenue.quantile(0.75) - revenue.quantile(0.25))\nprint(\"p95\", round(revenue.quantile(0.95), 1))\nprint(\"cv\", round(revenue.std() / revenue.mean(), 2))",
           explanation: p(
             "متوسط 209 ووسيط 115: شاذ واحد يروي قصة الانتشار كله.",
             "Mean 209 vs median 115: one outlier tells the whole spread story.",
           ),
           expectedOutput:
-            "mean 208.75 median 115.0\nstd 282.5 iqr 45.0\np95 634.0\ncv 1.35",
+            "mean 208.75 median 115.0\nstd 280.0 iqr 35.0\np95 634.0\ncv 1.34",
         },
         table: {
           title: p(
@@ -157,12 +150,7 @@ print("cv", round(revenue.std() / revenue.mean(), 2))`,
         ],
         code: {
           language: "python",
-          snippet: `import pandas as pd
-
-delivery = pd.Series([1, 1, 2, 2, 2, 3, 3, 4, 6, 12], dtype=float)
-for q in [0.5, 0.9, 0.95]:
-    print(int(q * 100), delivery.quantile(q))
-print("mean", delivery.mean())`,
+          snippet: "import pandas as pd\n\ndelivery = pd.Series([1, 1, 2, 2, 2, 3, 3, 4, 6, 12], dtype=float)\nfor q in [0.5, 0.9, 0.95]:\n    print(int(q * 100), round(delivery.quantile(q), 1))\nprint(\"mean\", delivery.mean())",
           explanation: p(
             "متوسط 3.6 يخفي أن عُشر الطلبات يتجاوز 6 أيام تقريبًا.",
             "Mean 3.6 hides that a tenth of orders exceed roughly 6 days.",
@@ -585,7 +573,7 @@ print("spearman", round(df["discount_pct"].corr(df["order_value"], method="spear
             "مصاحبة طردية قوية، لكنها لا تثبت أن الخصم سبب كبر الطلب.",
             "Strong positive association, but it does not prove discount causes bigger orders.",
           ),
-          expectedOutput: "pearson 0.991\nspearman 1.0",
+          expectedOutput: "pearson 0.985\nspearman 1.0",
         },
         callout: {
           kind: "security",

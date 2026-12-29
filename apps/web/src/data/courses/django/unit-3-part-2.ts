@@ -136,31 +136,7 @@ $ curl -s https://academy.example/api/v1/health
         },
         code: {
           language: "python",
-          snippet: `# config/settings.py - ملفات ثابتة: مجمعة ومضغوطة ومبصومة
-STATIC_URL = "/static/"
-STATIC_ROOT = BASE_DIR / "staticfiles"
-
-MIDDLEWARE = [
-    "django.middleware.security.SecurityMiddleware",
-    "whitenoise.middleware.WhiteNoiseMiddleware",  # مباشرة بعد Security
-    # ... session وcsrf وauth وmessages ...
-]
-
-STORAGES = {
-    "default": {
-        "BACKEND": "django.core.files.storage.FileSystemStorage",
-    },
-    "staticfiles": {
-        # أسماء مضغوطة وبصمة محتوى => تخزين متصفح طويل وآمن
-        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
-    },
-}
-
-# خطوة بناء النشر (إلزامية قبل تبديل الحركة):
-#   python manage.py collectstatic --noinput
-# تحقق بعد النشر:
-#   curl -I https://academy.example/static/admin/css/base.css
-#   -> HTTP/2 200, cache-control: max-age=315360000, immutable`,
+          snippet: "# config/settings.py - ملفات ثابتة: مجمعة ومضغوطة ومبصومة\nfrom pathlib import Path\n\nBASE_DIR = Path(__file__).resolve().parent.parent\nSTATIC_URL = \"/static/\"\nSTATIC_ROOT = BASE_DIR / \"staticfiles\"\n\nMIDDLEWARE = [\n    \"django.middleware.security.SecurityMiddleware\",\n    \"whitenoise.middleware.WhiteNoiseMiddleware\",  # مباشرة بعد Security\n    # ... session وcsrf وauth وmessages ...\n]\n\nSTORAGES = {\n    \"default\": {\n        \"BACKEND\": \"django.core.files.storage.FileSystemStorage\",\n    },\n    \"staticfiles\": {\n        # أسماء مضغوطة وبصمة محتوى => تخزين متصفح طويل وآمن\n        \"BACKEND\": \"whitenoise.storage.CompressedManifestStaticFilesStorage\",\n    },\n}\n\n# خطوة بناء النشر (إلزامية قبل تبديل الحركة):\n#   python manage.py collectstatic --noinput\n# تحقق بعد النشر:\n#   curl -I https://academy.example/static/admin/css/base.css\n#   -> HTTP/2 200, cache-control: max-age=315360000, immutable",
           explanation: {
             ar: "وسيط `WhiteNoise` في موضعه الصحيح ومخزن مضغوط مبصوم وخطوة جمع إلزامية في النشر وتحقق فعلي من ملف ثابت بعد الإطلاق.",
             en: "WhiteNoise middleware in its correct position, compressed fingerprinted storage, a mandatory collect step in deployment, and real verification of a static file after launch.",

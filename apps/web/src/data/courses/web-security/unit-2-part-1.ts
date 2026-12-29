@@ -161,12 +161,12 @@ export const webSecurityUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "# رسم خنق دخول تدريجي\ndef login_attempt(account, ip, password_ok):\n    fails = failure_count(account, ip, window_minutes=15)\n    if fails >= 10: return locked_temporarily(minutes=15)\n    if fails >= 5: require_captcha()\n    if password_ok: reset_failures(account, ip); return grant()\n    record_failure(account, ip); alert_if_unusual(account, ip)\n    return generic_failure()  # never reveal account existence",
+            "# Toy stand-ins so this sketch runs on its own; production swaps in the real service.\ndef failure_count(account, ip, window_minutes): return 7\ndef locked_temporarily(minutes): return \"locked\"\ndef require_captcha(): print(\"captcha required\")\ndef reset_failures(account, ip): pass\ndef grant(): return \"granted\"\ndef record_failure(account, ip): pass\ndef alert_if_unusual(account, ip): pass\ndef generic_failure(): return \"generic failure\"\n# رسم خنق دخول تدريجي\ndef login_attempt(account, ip, password_ok):\n    fails = failure_count(account, ip, window_minutes=15)\n    if fails >= 10: return locked_temporarily(minutes=15)\n    if fails >= 5: require_captcha()\n    if password_ok: reset_failures(account, ip); return grant()\n    record_failure(account, ip); alert_if_unusual(account, ip)\n    return generic_failure()  # never reveal account existence\nprint(login_attempt(\"sara\", \"203.0.113.9\", password_ok=False))",
           explanation: {
             ar: "تصعيد تدريجي يوقف الآلي دون قفل دائم لصاحب الحساب.",
             en: "Progressive escalation stops automation without permanently locking the owner.",
           },
-          expectedOutput: "generic failure / captcha / temporary lock",
+          expectedOutput: "captcha required\ngeneric failure",
         },
         callout: {
           kind: "note",
@@ -526,12 +526,12 @@ export const webSecurityUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# رسم دورة حياة جلسة خادم\nimport secrets\nsession_id = secrets.token_urlsafe(32)  # 256-bit unguessable\n# Set-Cookie: __Host-session=...; HttpOnly; Secure; SameSite=Lax; Path=/\nsession = {"user_id": user.id, "created": now(), "last_seen": now(),\n           "idle_limit_min": 30, "absolute_limit_hours": 12}\n# عند دخول / تغيير امتياز: دوّر معرّفًا، أبطل قديمًا\n# On logout / password change: delete server-side immediately',
+            "# Toy stand-ins so this sketch runs on its own; production swaps in the real service.\nfrom types import SimpleNamespace\nimport datetime\nuser = SimpleNamespace(id=7)\ndef now(): return datetime.datetime(2026, 12, 29, 10, 0)\n# رسم دورة حياة جلسة خادم\nimport secrets\nsession_id = secrets.token_urlsafe(32)  # 256-bit unguessable\n# Set-Cookie: __Host-session=...; HttpOnly; Secure; SameSite=Lax; Path=/\nsession = {\"user_id\": user.id, \"created\": now(), \"last_seen\": now(),\n           \"idle_limit_min\": 30, \"absolute_limit_hours\": 12}\n# عند دخول / تغيير امتياز: دوّر معرّفًا، أبطل قديمًا\n# On logout / password change: delete server-side immediately\nprint(\"session for user\", session[\"user_id\"], \"idle limit\", session[\"idle_limit_min\"], \"min\")\nprint(\"session id length:\", len(session_id))",
           explanation: {
             ar: "عشوائية قوية وتدوير وانتهاءان وإلغاء خادمي فوري.",
             en: "Strong randomness, rotation, dual expiry, instant server revocation.",
           },
-          expectedOutput: "session rotated / revoked",
+          expectedOutput: "session for user 7 idle limit 30 min\nsession id length: 43",
         },
         table: {
           title: {
@@ -623,12 +623,12 @@ export const webSecurityUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "javascript",
           snippet:
-            "// انضباط تحقق JWT (مكتبة تفعل تشفيرًا، أنت تعيّن سياسة)\nconst payload = jwt.verify(token, publicKey, {\n  algorithms: ['RS256'],          // خوارزمية متوقعة واحدة تمامًا\n  issuer: 'https://auth.example.com',\n  audience: 'https://api.example.com',\n  clockTolerance: 30,\n});\n// Reject: alg none, wrong issuer/audience, expired, unknown key id",
+            "// Toy stand-ins so this sketch runs on its own; production swaps in the real service.\nconst token = \"header.payload.signature\";\nconst publicKey = \"demo-key\";\nconst jwt = { verify(token, key, options) {\n  if (!options.algorithms.includes(\"RS256\")) throw new Error(\"alg rejected\");\n  return { sub: \"user-7\", iss: options.issuer, aud: options.audience };\n} };\n// انضباط تحقق JWT (مكتبة تفعل تشفيرًا، أنت تعيّن سياسة)\nconst payload = jwt.verify(token, publicKey, {\n  algorithms: ['RS256'],          // خوارزمية متوقعة واحدة تمامًا\n  issuer: 'https://auth.example.com',\n  audience: 'https://api.example.com',\n  clockTolerance: 30,\n});\n// Reject: alg none, wrong issuer/audience, expired, unknown key id\nconsole.log(\"payload verified:\", payload.sub);",
           explanation: {
             ar: "سياسة تحقق صارمة لا تقبل انحراف خوارزمية أو مصدر.",
             en: "Strict verification policy accepting no algorithm or issuer deviation.",
           },
-          expectedOutput: "payload verified or rejected",
+          expectedOutput: "payload verified: user-7",
         },
         callout: {
           kind: "note",
@@ -980,12 +980,12 @@ export const webSecurityUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "# بحث بنطاق مالك: IDOR مستحيل ببناء\ndef get_my_order(user, order_id):\n    order = db.query(Order).filter_by(id=order_id, owner_id=user.id).first()\n    if order is None:\n        raise NotFound()  # نفس استجابة سواء غائب أو لآخر\n    return order\n# مسار إدارة منفصل وصريح ومدقق:\ndef admin_get_order(admin, order_id):\n    require_role(admin, 'admin'); audit_log(admin, 'view_order', order_id)\n    return db.query(Order).get(order_id)",
+            "# Toy stand-ins so this sketch runs on its own; production swaps in the real service.\nfrom types import SimpleNamespace\nclass NotFound(Exception): pass\nORDERS = {7: SimpleNamespace(id=7, owner_id=1)}\nclass Query:\n    def __init__(self, rows): self.rows = rows\n    def filter_by(self, **kw):\n        return Query([r for r in self.rows if all(getattr(r, k) == v for k, v in kw.items())])\n    def first(self): return self.rows[0] if self.rows else None\n    def get(self, order_id): return ORDERS.get(order_id)\nclass DB:\n    def query(self, model): return Query(list(ORDERS.values()))\ndb = DB(); Order = object\ndef require_role(user, role): assert user.role == role\ndef audit_log(user, action, order_id): print(\"audit:\", action, order_id)\n# بحث بنطاق مالك: IDOR مستحيل ببناء\ndef get_my_order(user, order_id):\n    order = db.query(Order).filter_by(id=order_id, owner_id=user.id).first()\n    if order is None:\n        raise NotFound()  # نفس استجابة سواء غائب أو لآخر\n    return order\n# مسار إدارة منفصل وصريح ومدقق:\ndef admin_get_order(admin, order_id):\n    require_role(admin, 'admin'); audit_log(admin, 'view_order', order_id)\n    return db.query(Order).get(order_id)\nprint(\"owner sees order\", get_my_order(SimpleNamespace(id=1), 7).id)\ntry:\n    get_my_order(SimpleNamespace(id=2), 7)\nexcept NotFound:\n    print(\"404 for another user's order\")",
           explanation: {
             ar: "تقييد بالمالك في الاستعلام يجعل كائن الغير غير موجود عمليًا.",
             en: "Owner-scoping in the query makes another's object practically nonexistent.",
           },
-          expectedOutput: "404 for another user's order",
+          expectedOutput: "owner sees order 7\n404 for another user's order",
         },
         table: {
           title: {
@@ -1073,12 +1073,12 @@ export const webSecurityUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "# رسم سياسة: دور + ملكية + سياق\ndef can_approve(user, request):\n    if user.role == 'admin': return True\n    return (user.role == 'dept_manager'\n            and request.department == user.department\n            and request.amount <= user.approval_limit\n            and request.requester_id != user.id)  # no self-approval",
+            "from types import SimpleNamespace\n# رسم سياسة: دور + ملكية + سياق\ndef can_approve(user, request):\n    if user.role == 'admin': return True\n    return (user.role == 'dept_manager'\n            and request.department == user.department\n            and request.amount <= user.approval_limit\n            and request.requester_id != user.id)  # no self-approval\nmanager = SimpleNamespace(role=\"dept_manager\", department=\"sales\", approval_limit=1000, id=5)\nrequest = SimpleNamespace(department=\"sales\", amount=500, requester_id=9)\nprint(\"can approve:\", can_approve(manager, request))\nprint(\"self-approval:\", can_approve(manager, SimpleNamespace(department=\"sales\", amount=1, requester_id=5)))",
           explanation: {
             ar: "قرار مركب: دور وقسم وحد مالي ومنع موافقة ذاتية.",
             en: "Composite decision: role, department, limit, لا موافقة ذاتية.",
           },
-          expectedOutput: "approve only within department and limit",
+          expectedOutput: "can approve: True\nself-approval: False",
         },
         callout: {
           kind: "tip",
@@ -1110,7 +1110,7 @@ export const webSecurityUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "# رسم اختبار تفويض حسابين (بيانات مختبر)\ndef test_cannot_access_other_users_order(client_a, order_of_b):\n    assert client_a.get(f'/orders/{order_of_b.id}').status_code in (403, 404)\n    assert client_a.patch(f'/orders/{order_of_b.id}', json={'note':'x'}).status_code in (403, 404)\n    assert client_a.delete(f'/orders/{order_of_b.id}').status_code in (403, 404)\ndef test_member_cannot_admin(client_member):\n    assert client_member.get('/admin/users').status_code == 403",
+            "# Toy stand-ins so this sketch runs on its own; production swaps in the real service.\nfrom types import SimpleNamespace\nclass FakeClient:\n    def get(self, path): return SimpleNamespace(status_code=403 if path.startswith(\"/admin\") else 404)\n    def patch(self, path, json): return SimpleNamespace(status_code=404)\n    def delete(self, path): return SimpleNamespace(status_code=404)\n# رسم اختبار تفويض حسابين (بيانات مختبر)\ndef test_cannot_access_other_users_order(client_a, order_of_b):\n    assert client_a.get(f'/orders/{order_of_b.id}').status_code in (403, 404)\n    assert client_a.patch(f'/orders/{order_of_b.id}', json={'note':'x'}).status_code in (403, 404)\n    assert client_a.delete(f'/orders/{order_of_b.id}').status_code in (403, 404)\ndef test_member_cannot_admin(client_member):\n    assert client_member.get('/admin/users').status_code == 403\ntest_cannot_access_other_users_order(FakeClient(), SimpleNamespace(id=7))\ntest_member_cannot_admin(FakeClient())\nprint(\"403/404 for other user's object\")",
           explanation: {
             ar: "اختبار حسابين يحول قاعدة التفويض إلى بوابة إصدار.",
             en: "Two-account tests turn the authorization rule into a release gate.",
@@ -1570,12 +1570,12 @@ export const webSecurityUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "javascript",
           snippet:
-            "// حزمة ترويسة أمان افتراضية (رسم وسيط)\nconst headers = {\n  'Content-Security-Policy': \"default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'\",\n  'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',\n  'X-Content-Type-Options': 'nosniff',\n  'Referrer-Policy': 'strict-origin-when-cross-origin',\n  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',\n  'X-Frame-Options': 'DENY',\n};",
+            "// حزمة ترويسة أمان افتراضية (رسم وسيط)\nconst headers = {\n  'Content-Security-Policy': \"default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'\",\n  'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',\n  'X-Content-Type-Options': 'nosniff',\n  'Referrer-Policy': 'strict-origin-when-cross-origin',\n  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',\n  'X-Frame-Options': 'DENY',\n};\nconsole.log(Object.keys(headers).join(\" + \"));",
           explanation: {
             ar: "حزمة واحدة مختبرة تطبق باتساق على كل رد.",
             en: "One tested bundle applied consistently to every response.",
           },
-          expectedOutput: "nosniff + HSTS + CSP + referrer + permissions",
+          expectedOutput: "Content-Security-Policy + Strict-Transport-Security + X-Content-Type-Options + Referrer-Policy + Permissions-Policy + X-Frame-Options",
         },
         callout: {
           kind: "tip",
