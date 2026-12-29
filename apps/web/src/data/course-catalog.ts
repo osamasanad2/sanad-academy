@@ -7,12 +7,15 @@ import { jsUnit1Lessons } from "@/data/courses/javascript/unit-1-foundations";
 import { jsUnit2Lessons } from "@/data/courses/javascript/unit-2-data-structures";
 import { jsUnit3Lessons } from "@/data/courses/javascript/unit-3-browser-security";
 import { jsUnit4Lessons } from "@/data/courses/javascript/unit-4-async-capstone";
+import { jsUnit5Lessons } from "@/data/courses/javascript/unit-5-advanced-patterns-pwa";
 import { reactUnit1Lessons } from "@/data/courses/react/unit-1-foundations";
 import { reactUnit2Lessons } from "@/data/courses/react/unit-2-hooks";
 import { reactUnit3Lessons } from "@/data/courses/react/unit-3-architecture-capstone";
+import { reactUnit4Lessons } from "@/data/courses/react/unit-4-advanced-ecosystem";
 import { pythonUnit1Lessons } from "@/data/courses/python/unit-1-foundations";
 import { pythonUnit2Lessons } from "@/data/courses/python/unit-2-oop-stdlib";
 import { pythonUnit3Lessons } from "@/data/courses/python/unit-3-advanced-capstone";
+import { pythonUnit4Lessons } from "@/data/courses/python/unit-4-ai-bridge";
 import { angularUnit1Lessons } from "@/data/courses/angular/unit-1-foundations";
 import { angularUnit2Lessons } from "@/data/courses/angular/unit-2-di-forms-http";
 import { angularUnit3Lessons } from "@/data/courses/angular/unit-3-architecture-capstone";
@@ -28,9 +31,14 @@ import { vueUnit3Lessons } from "@/data/courses/vue/unit-3-production-capstone";
 import { nextjsUnit1Lessons } from "@/data/courses/nextjs/unit-1-app-router";
 import { nextjsUnit2Lessons } from "@/data/courses/nextjs/unit-2-fullstack-patterns";
 import { nextjsUnit3Lessons } from "@/data/courses/nextjs/unit-3-production-capstone";
+import { nextjsUnit4Lessons } from "@/data/courses/nextjs/unit-4-advanced-caching-production";
 import { nodejsUnit1Lessons } from "@/data/courses/nodejs/unit-1-runtime-core";
 import { nodejsUnit2Lessons } from "@/data/courses/nodejs/unit-2-apis-data-security";
 import { nodejsUnit3Lessons } from "@/data/courses/nodejs/unit-3-production-capstone";
+import { nestjsUnit1Lessons } from "@/data/courses/nestjs/unit-1-foundations";
+import { nestjsUnit2Lessons } from "@/data/courses/nestjs/unit-2-api-security";
+import { nestjsUnit3Lessons } from "@/data/courses/nestjs/unit-3-data-platform";
+import { nestjsUnit4Lessons } from "@/data/courses/nestjs/unit-4-production-capstone";
 import { djangoUnit1Lessons } from "@/data/courses/django/unit-1-mvt-foundations";
 import { djangoUnit2Lessons } from "@/data/courses/django/unit-2-auth-security";
 import { djangoUnit3Lessons } from "@/data/courses/django/unit-3-api-production-capstone";
@@ -49,6 +57,7 @@ import { gitGithubUnit3Lessons } from "@/data/courses/git-github/unit-3-professi
 import { cppUnit1Lessons } from "@/data/courses/cpp/unit-1-foundations";
 import { cppUnit2Lessons } from "@/data/courses/cpp/unit-2-ownership-stl";
 import { cppUnit3Lessons } from "@/data/courses/cpp/unit-3-production-capstone";
+import { cppUnit4Lessons } from "@/data/courses/cpp/unit-4-advanced-review";
 import { csharpUnit1Lessons } from "@/data/courses/csharp/unit-1-foundations";
 import { csharpUnit2Lessons } from "@/data/courses/csharp/unit-2-oop-linq-async";
 import { csharpUnit3Lessons } from "@/data/courses/csharp/unit-3-production-capstone";
@@ -102,6 +111,10 @@ import { csFoundationsUnit3Lessons } from "@/data/courses/computer-science-found
 import { socUnit1Lessons } from "@/data/courses/soc-incident-response/unit-1-operations-detection";
 import { socUnit2Lessons } from "@/data/courses/soc-incident-response/unit-2-investigation-response";
 import { socUnit3Lessons } from "@/data/courses/soc-incident-response/unit-3-recovery-capstone";
+import { windowsUnit1Lessons } from "@/data/courses/windows-security/unit-1-endpoint-foundations";
+import { windowsUnit2Lessons } from "@/data/courses/windows-security/unit-2-permissions-identity-policy";
+import { windowsUnit3Lessons } from "@/data/courses/windows-security/unit-3-monitoring-server-recovery";
+import { windowsUnit4Lessons } from "@/data/courses/windows-security/unit-4-ad-lab-capstone";
 import { cloudSecurityUnit1Lessons } from "@/data/courses/cloud-security/unit-1-foundations-identity";
 import { cloudSecurityUnit2Lessons } from "@/data/courses/cloud-security/unit-2-platform-devsecops";
 import { cloudSecurityUnit3Lessons } from "@/data/courses/cloud-security/unit-3-operations-governance";
@@ -111,6 +124,9 @@ import { databaseUnit3Lessons } from "@/data/courses/database-fundamentals/unit-
 import { postgresqlUnit1Lessons } from "@/data/courses/postgresql/unit-1-foundations-modeling";
 import { postgresqlUnit2Lessons } from "@/data/courses/postgresql/unit-2-performance-concurrency";
 import { postgresqlUnit3Lessons } from "@/data/courses/postgresql/unit-3-operations-production";
+import { aiUnit1Lessons } from "@/data/courses/ai-fundamentals/unit-1-agents-search";
+import { aiUnit2Lessons } from "@/data/courses/ai-fundamentals/unit-2-adversarial-logic";
+import { aiUnit3Lessons } from "@/data/courses/ai-fundamentals/unit-3-knowledge-planning-capstone";
 import { androidKotlinUnit1Lessons } from "@/data/courses/android-kotlin/unit-1-foundations-compose";
 import { androidKotlinUnit2Lessons } from "@/data/courses/android-kotlin/unit-2-architecture-data";
 import { androidKotlinUnit3Lessons } from "@/data/courses/android-kotlin/unit-3-production-capstone";
@@ -144,6 +160,13 @@ import { dataAnalysisUnit3Lessons } from "@/data/courses/data-analysis/unit-3-ad
 import { dataVisualizationUnit1Lessons } from "@/data/courses/data-visualization/unit-1-foundations-first-chart";
 import { dataVisualizationUnit2Lessons } from "@/data/courses/data-visualization/unit-2-chart-types";
 import { dataVisualizationUnit3Lessons } from "@/data/courses/data-visualization/unit-3-storytelling-dashboards-capstone";
+import { powerBiUnit1Lessons } from "@/data/courses/power-bi/unit-1-foundations-power-query-modeling";
+import { powerBiUnit2Lessons } from "@/data/courses/power-bi/unit-2-modeling-dax-core";
+import { powerBiUnit3Lessons } from "@/data/courses/power-bi/unit-3-advanced-dax-visuals-dashboards";
+import { powerBiUnit4Lessons } from "@/data/courses/power-bi/unit-4-security-service-performance-capstone";
+import { tableauUnit1Lessons } from "@/data/courses/tableau/unit-1-foundations-first-charts";
+import { tableauUnit2Lessons } from "@/data/courses/tableau/unit-2-calculations-advanced-viz";
+import { tableauUnit3Lessons } from "@/data/courses/tableau/unit-3-dashboards-publishing-capstone";
 import { mlUnit1Lessons } from "@/data/courses/machine-learning/unit-1-foundations-supervised";
 import { mlUnit2Lessons } from "@/data/courses/machine-learning/unit-2-evaluation-unsupervised";
 import { mlUnit3Lessons } from "@/data/courses/machine-learning/unit-3-production-capstone";
@@ -246,9 +269,6 @@ import { archUnit3Lessons as swArchUnit3Lessons } from "@/data/courses/software-
 import { systemDesignUnit1Lessons } from "@/data/courses/system-design/unit-1-foundations-scaling";
 import { systemDesignUnit2Lessons } from "@/data/courses/system-design/unit-2-distributed-core";
 import { systemDesignUnit3Lessons } from "@/data/courses/system-design/unit-3-design-practice-capstone";
-import { webPerformanceUnit1Lessons } from "@/data/courses/web-performance/unit-1-measure-foundations";
-import { webPerformanceUnit2Lessons } from "@/data/courses/web-performance/unit-2-frontend-optimization";
-import { webPerformanceUnit3Lessons } from "@/data/courses/web-performance/unit-3-delivery-production-capstone";
 
 export type { Course, CourseLesson };
 
@@ -293,9 +313,9 @@ export const courseCatalog: Course[] = [
     titleAr: "تعلم JavaScript",
     titleEn: "Learn JavaScript",
     descriptionAr:
-      "مسار جامعي شامل في JavaScript من محرك التنفيذ والأنواع والإغلاقات إلى هياكل البيانات وDOM والأمان والتزامن والأداء والمشروع الختامي.",
+      "مسار جامعي شامل في JavaScript من محرك التنفيذ والأنواع والإغلاقات إلى هياكل البيانات وDOM والأمان والتزامن والأداء والمشروع الختامي، ثم وحدة متقدمة في أنماط التصميم وSOLID وService Workers.",
     descriptionEn:
-      "Complete JavaScript textbook track: execution model, closures, data structures, DOM & security, async concurrency, ES modules, performance, and capstone.",
+      "Complete JavaScript textbook track: execution model, closures, data structures, DOM & security, async concurrency, ES modules, performance, capstone, and an advanced unit on design patterns, SOLID, and Service Workers.",
     levelAr: "مبتدئ إلى متقدم",
     levelEn: "Beginner to advanced",
     roadmapAr: [
@@ -303,18 +323,21 @@ export const courseCatalog: Course[] = [
       "المصفوفات والكائنات و`Map`/`Set` والمولّدات ومعالجة الأخطاء",
       "DOM وتفويض الأحداث والنماذج والتخزين و`fetch` وأمن الواجهة",
       "حلقة الأحداث والوعود و`async/await` ووحدات ES والأداء والمشروع الختامي",
+      "وحدة متقدمة: أنماط التصميم وSOLID وService Workers والعمل دون اتصال",
     ],
     roadmapEn: [
       "Execution model, types, closures, `this`, and prototypes",
       "Arrays, objects, `Map`/`Set`, generators, and error handling",
       "DOM, events, forms, storage, `fetch`, and frontend security",
       "Event loop, Promises, `async/await`, ES modules, performance, and capstone",
+      "Advanced unit: design patterns, SOLID, Service Workers, and offline support",
     ],
     lessons: [
       ...jsUnit1Lessons,
       ...jsUnit2Lessons,
       ...jsUnit3Lessons,
       ...jsUnit4Lessons,
+      ...jsUnit5Lessons,
     ],
   },
   {
@@ -325,22 +348,29 @@ export const courseCatalog: Course[] = [
     titleAr: "React للتطبيقات",
     titleEn: "React applications",
     descriptionAr:
-      "مسار جامعي شامل في React 19 من Fiber وJSX والحالة والـHooks وActions إلى Server Components وSuspense والأداء والأمان والمشروع الختامي.",
+      "مسار جامعي شامل في React 19 من Fiber وJSX والحالة والـHooks وActions إلى Server Components وSuspense والأداء والأمان، ثم وحدة متقدمة في منظومة الإنتاج: React Router وTanStack Query وRedux Toolkit وZustand وReact Hook Form مع Zod وPortals وأنماط المكوّنات وTypeScript بعمق.",
     descriptionEn:
-      "Complete React 19 textbook track: Fiber & JSX, immutable state, Hooks & Actions, Server Components, Suspense, performance, security, and capstone.",
+      "Complete React 19 textbook track: Fiber & JSX, immutable state, Hooks & Actions, Server Components, Suspense, performance, and security, plus an advanced production-ecosystem unit: React Router, TanStack Query, Redux Toolkit, Zustand, React Hook Form with Zod, portals, component patterns, and TypeScript in depth.",
     levelAr: "متوسط إلى متقدم · يتطلب JavaScript",
     levelEn: "Intermediate to advanced · requires JavaScript",
     roadmapAr: [
       "النموذج الذهني وFiber وJSX وProps و`useState` والنماذج",
       "قواعد الـHooks و`useEffect` و`useRef` و`useReducer`/`useContext` وReact 19 Actions",
       "Server vs Client Components و`Suspense` والتوجيه والأداء والاختبار والأمان والمشروع الختامي",
+      "منظومة الإنتاج: React Router وTanStack Query وRedux/Zustand ونماذج Zod وPortals والأنماط وTypeScript",
     ],
     roadmapEn: [
       "Mental model, Fiber, JSX, props, `useState`, and forms",
       "Rules of Hooks, `useEffect`, `useRef`, `useReducer`/`useContext`, and React 19 Actions",
       "Server vs. Client Components, `Suspense`, routing, performance, testing, security, and capstone",
+      "Production ecosystem: React Router, TanStack Query, Redux/Zustand, Zod forms, portals, patterns, TypeScript",
     ],
-    lessons: [...reactUnit1Lessons, ...reactUnit2Lessons, ...reactUnit3Lessons],
+    lessons: [
+      ...reactUnit1Lessons,
+      ...reactUnit2Lessons,
+      ...reactUnit3Lessons,
+      ...reactUnit4Lessons,
+    ],
   },
   {
     slug: "angular",
@@ -379,25 +409,28 @@ export const courseCatalog: Course[] = [
     titleAr: "Python للمبتدئين",
     titleEn: "Python fundamentals",
     descriptionAr:
-      "مسار جامعي شامل في Python 3.12+ من الأساسيات وهياكل البيانات وOOP والمولّدات إلى `typing` و`pytest` و`asyncio` و`sqlite3` والأمن والمشروع الختامي.",
+      "مسار جامعي شامل في Python 3.12+ من الأساسيات وهياكل البيانات وOOP والمولّدات إلى `typing` و`pytest` و`asyncio` و`sqlite3` والأمن، ثم وحدة جسر إلى الذكاء الاصطناعي: نصوص بعمق وتصحيح أخطاء واختبار وحدات وتوازٍ عملي وبيئة `Jupyter` والحزم العلمية — منهجية تأسيس برمجي كاملة لمسار الذكاء الاصطناعي (24 درسًا).",
     descriptionEn:
-      "Complete Python 3.12+ textbook track: foundations, data structures, OOP, generators, modern typing, `pytest`, `asyncio`, `sqlite3`, security, and capstone.",
+      "Complete Python 3.12+ textbook track: foundations, data structures, OOP, generators, modern typing, `pytest`, `asyncio`, `sqlite3`, and security, then an AI-bridge unit — strings in depth, debugging, unit testing, practical parallelism, and the `Jupyter`/scientific-stack environment: the full programming foundation for the AI track (24 lessons).",
     levelAr: "مبتدئ إلى متقدم",
     levelEn: "Beginner to advanced",
     roadmapAr: [
       "نموذج التنفيذ والأنواع والتحكم بالتدفّق والدوال وهياكل البيانات",
       "البرمجة الكائنية والوحدات والملفات والاستثناءات والمولّدات والمزخرفات",
       "`typing` الحديث و`pytest` و`asyncio` و`sqlite3` والأمن والأداء والمشروع الختامي",
+      "جسر الذكاء الاصطناعي: نصوص ومعالجة بيانات نصية، تصحيح أخطاء و`unittest`، توازٍ عملي وبيئة `Jupyter` والحزم العلمية",
     ],
     roadmapEn: [
       "Execution model, types, control flow, functions, and data structures",
       "OOP, modules, files, exceptions, generators, and decorators",
       "Modern typing, `pytest`, `asyncio`, `sqlite3`, security, performance, and capstone",
+      "AI bridge: strings and text processing, debugging and `unittest`, practical parallelism, and the `Jupyter`/scientific-stack environment",
     ],
     lessons: [
       ...pythonUnit1Lessons,
       ...pythonUnit2Lessons,
       ...pythonUnit3Lessons,
+      ...pythonUnit4Lessons,
     ],
   },
   {
@@ -524,6 +557,7 @@ export const courseCatalog: Course[] = [
       "التدويل i18n وParallel Routes وSSG/ISR وقواعد البيانات",
       "الأداء وCSP والأمن والاختبار والمراقبة",
       "Monorepo وDocker وGitHub Pages والمشروع الختامي",
+      "متقدم: طبقات التخزين المؤقت الأربع وCache Components في Next.js 16 وتعديلات إنتاج مرنة",
     ],
     roadmapEn: [
       "App Router architecture and Server/Client Components",
@@ -533,11 +567,13 @@ export const courseCatalog: Course[] = [
       "i18n/RTL, parallel routes, SSG/ISR, and databases",
       "Performance, CSP security, testing, and observability",
       "Monorepo, Docker/GitHub Pages deployment, and capstone",
+      "Advanced: the four caching layers, Next.js 16 Cache Components, and resilient production mutations",
     ],
     lessons: [
       ...nextjsUnit1Lessons,
       ...nextjsUnit2Lessons,
       ...nextjsUnit3Lessons,
+      ...nextjsUnit4Lessons,
     ],
   },
   {
@@ -575,6 +611,46 @@ export const courseCatalog: Course[] = [
       ...nodejsUnit1Lessons,
       ...nodejsUnit2Lessons,
       ...nodejsUnit3Lessons,
+    ],
+  },
+  {
+    slug: "nestjs",
+    code: "NestJS",
+    playgroundMode: "readonly",
+    languageLabel: "NestJS / TypeScript",
+    titleAr: "بناء APIs إنتاجية بـNestJS",
+    titleEn: "Production APIs with NestJS",
+    descriptionAr:
+      "مسار إنتاجي في NestJS بعد Node.js: وحدات ومتحكمات وحقن تبعيات، DTOs وتحقق وأنابيب، حراس JWT وأدوار وملكية، معترضات ومرشحات، قاعدة بيانات Prisma أو TypeORM وهجرات، إعدادات وملفات وتخزين مؤقت وطوابير، اختبار وحدة وe2e، توثيق Swagger، معمارية Modular Monolith، نشر ومراقبة، ومشروع API متجر ختامي بسلّم 100 نقطة.",
+    descriptionEn:
+      "A production NestJS track after Node.js: modules, controllers, and dependency injection; DTOs, validation, and pipes; JWT guards, roles, and ownership; interceptors and filters; Prisma or TypeORM database with migrations; configuration, files, caching, and queues; unit and e2e testing; Swagger documentation; modular-monolith architecture; deployment and observability; and a store API capstone with a 100-point rubric.",
+    levelAr: "متوسط إلى متقدم · يتطلب TypeScript وNode.js",
+    levelEn: "Intermediate to advanced · requires TypeScript and Node.js",
+    roadmapAr: [
+      "لماذا NestJS فوق Express وCLI وبنية مشروع وإقلاع",
+      "وحدات ومتحكمات ومزودون وحقن تبعيات بعمق",
+      "DTOs وتحقق وأنابيب وتسلسل مخرج آمن",
+      "حراس JWT وأدوار وملكية ضد IDOR ومعترضات ومرشحات",
+      "قاعدة بيانات Prisma/TypeORM وعلاقات ومعاملات وهجرات وبذر",
+      "إعدادات وبيئات ورفع ملفات وتخزين مؤقت وطوابير Redis",
+      "اختبار وحدة وe2e وتوثيق Swagger/OpenAPI",
+      "Modular Monolith ونشر ومراقبة ومشروع API إنتاجي ختامي",
+    ],
+    roadmapEn: [
+      "Why NestJS over Express, CLI, project structure, and bootstrap",
+      "Modules, controllers, providers, and deep dependency injection",
+      "DTOs, validation, pipes, and safe output serialization",
+      "JWT guards, roles, ownership against IDOR, interceptors, and filters",
+      "Prisma/TypeORM database, relations, transactions, migrations, and seeding",
+      "Configuration, environments, file uploads, caching, and Redis queues",
+      "Unit and e2e testing and Swagger/OpenAPI documentation",
+      "Modular monolith, deployment, observability, and production API capstone",
+    ],
+    lessons: [
+      ...nestjsUnit1Lessons,
+      ...nestjsUnit2Lessons,
+      ...nestjsUnit3Lessons,
+      ...nestjsUnit4Lessons,
     ],
   },
   {
@@ -790,6 +866,7 @@ export const courseCatalog: Course[] = [
       "الأداء والذاكرة المؤقتة والتزامن والخيوط والملفات والتسلسل",
       "الاختبار والمعقّمات وCMake والحزم وC++ الحديثة والأمان",
       "المشروع الختامي: تطبيق أنظمة إنتاجي بسلّم تقييم موزون",
+      "وحدة متقدمة: الوراثة وتعدد الأشكال ونموذج الذاكرة والمكرّرات والنطاقات ولماذا C++",
     ],
     roadmapEn: [
       "The mental model: zero-overhead abstraction, value semantics, compilation, undefined behavior",
@@ -800,8 +877,14 @@ export const courseCatalog: Course[] = [
       "Performance and cache locality, concurrency and threads, files and serialization",
       "Testing and sanitizers, CMake and packages, modern C++ and safety",
       "Capstone: a production systems application with a weighted rubric",
+      "Advanced unit: inheritance and polymorphism, the memory model, iterators and ranges, and why C++",
     ],
-    lessons: [...cppUnit1Lessons, ...cppUnit2Lessons, ...cppUnit3Lessons],
+    lessons: [
+      ...cppUnit1Lessons,
+      ...cppUnit2Lessons,
+      ...cppUnit3Lessons,
+      ...cppUnit4Lessons,
+    ],
   },
   {
     slug: "csharp",
@@ -1468,6 +1551,44 @@ export const courseCatalog: Course[] = [
     ],
   },
   {
+    slug: "windows-security",
+    code: "WinSec",
+    playgroundMode: "readonly",
+    languageLabel: "Windows Security / PowerShell & Active Directory",
+    titleAr:
+      "أمن Windows وActive Directory (Windows and Active Directory Security): من أول عملية إلى مختبر مجال محصّن",
+    titleEn:
+      "Windows and Active Directory Security: From Your First Process to a Hardened Domain Lab",
+    descriptionAr:
+      "مسار جامعي متخصص دفاعي في مختبرات معزولة مصرحة فقط: معمارية Windows والعمليات والخدمات، السجل Registry، سجلات الأحداث وقنواتها، PowerShell للأمن والإدارة، Microsoft Defender وقواعد ASR، جدار Windows، صلاحيات NTFS وACL، مستخدمون ومجموعات محلية، سياسات المجموعة GPO، Active Directory والمجالات والوحدات التنظيمية، Kerberos وLDAP وNTLM ومقارنات دفاعية، تحصين بـWindows LAPS وأقل صلاحية وتعطيل بروتوكولات قديمة، سياسة تدقيق وإعادة توجيه أحداث وSysmon بمدخل، إدارة Windows Server وDNS/DHCP بمدخل أمني، نسخ احتياطي واسترداد وتحديثات وBitLocker وحماية اعتماد، ثم مختبر AD معزول خطوة خطوة بتراخيص تقييمية صادقة وتمارين تحصين وكشف واسترداد، ومشروع تحصين ختامي بسلم تقييم 100 نقطة وبوابات وحدات 60% وشهادة إتمام مسار تحضيري، بتفاعلي في الدرس الأول.",
+    descriptionEn:
+      "A university-level defensive specialized track in authorized isolated labs only: Windows architecture, processes and services; the Registry; event logs and channels; PowerShell for security and administration; Microsoft Defender and ASR rules; Windows Firewall; NTFS permissions and ACLs; local users and groups; Group Policy; Active Directory, domains, and OUs; Kerberos, LDAP, and NTLM with defensive comparisons; hardening with Windows LAPS, least privilege, and legacy-protocol removal; audit policy, event forwarding, and a Sysmon introduction; Windows Server administration and DNS/DHCP security introductions; backup, recovery, patching, BitLocker, and credential protection; then a step-by-step isolated AD lab with honest evaluation licensing, hardening, detection, and restore exercises, and a capstone hardening project with a 100-point rubric, 60% unit gates, a preparatory-track completion certificate, and an interactive in the first lesson.",
+    levelAr: "متوسط إلى متقدم",
+    levelEn: "Intermediate to advanced",
+    roadmapAr: [
+      "معمارية وعمليات وخدمات وسجل وسجلات أحداث",
+      "PowerShell وDefender/ASR وجدار Windows",
+      "NTFS وACL ومستخدمون محليون وGPO",
+      "Active Directory وKerberos/LDAP/NTLM وتحصين LAPS",
+      "تدقيق وSysmon وخادم وDNS/DHCP ونسخ واسترداد",
+      "مختبر AD معزول وتمارين ومشروع ختامي بروبرك 100",
+    ],
+    roadmapEn: [
+      "Architecture, processes, services, Registry, event logs",
+      "PowerShell, Defender/ASR, and Windows Firewall",
+      "NTFS/ACL, local users, and Group Policy",
+      "Active Directory, Kerberos/LDAP/NTLM, LAPS hardening",
+      "Auditing, Sysmon, Server, DNS/DHCP, backup and recovery",
+      "Isolated AD lab, exercises, and 100-point capstone",
+    ],
+    lessons: [
+      ...windowsUnit1Lessons,
+      ...windowsUnit2Lessons,
+      ...windowsUnit3Lessons,
+      ...windowsUnit4Lessons,
+    ],
+  },
+  {
     slug: "database-fundamentals",
     code: "DB",
     playgroundMode: "readonly",
@@ -1952,6 +2073,89 @@ export const courseCatalog: Course[] = [
     ],
   },
   {
+    slug: "power-bi",
+    code: "Power BI",
+    playgroundMode: "readonly",
+    languageLabel: "Power BI / DAX / Power Query",
+    titleAr:
+      "تحليل البيانات وذكاء الأعمال بـPower BI (Power BI for Data Analysis and Business Intelligence): من أول جدول مبيعات إلى لوحة تنفيذية مؤمنة",
+    titleEn:
+      "Power BI for Data Analysis and Business Intelligence: From Your First Sales Table to a Secured Executive Dashboard",
+    descriptionAr:
+      "مسار عملي كامل في Power BI ضمن عائلة تحليل وهندسة البيانات بعد تحليل البيانات وتصورها، على جدول مبيعات صغير من 6 صفوف تتحقق من كل رقم فيه بيدك (إجمالي 300 وشمال 210 وجنوب 90): ما Power BI ومكوناته وصدق متطلبات Windows وحساب العمل والتراخيص وبدائل Tableau وLooker Studio، تثبيت Desktop وأول تقرير، اتصال مصادر واستيراد وDirectQuery، Power Query تنظيفًا ودمجًا وإلحاقًا ومحورًا ومعاملات وطي استعلام، نمذجة نجمية وحقائق وأبعاد وحبة وبناء نموذج عملي بقبول حرفي، علاقات واتجاه فلترة وجدول تواريخ وتسلسلات، DAX أعمدة مقابل مقاييس وسياقا صف وفلترة وCALCULATE ودوال تجميع وعلاقات وذكاء وقت YTD وMTD ونمو سنوي، DAX متقدم متغيرات ومكرّرات وترتيب وأعلى N وتراكمي ومتوسط متحرك، اختيار تصورات وتنسيق وسمات وإمكانية وصول وعربي RTL، تقارير تفاعلية Drill-through وBookmarks وTooltips ولوحات تنفيذية KPI، أمن صفوف ثابت وديناميكي بـUSERPRINCIPALNAME، خدمة نشر ومساحات عمل وتطبيقات وتحديث مجدول وبوابة بيانات، تحسين أداء نموذج وتقارير وDAX وحوكمة، ومشروع لوحة تنفيذية ختامي بسلّم تقييم 100 نقطة وبوابات وحدات 60% وشهادة. فيديو مقدمة الكورس مطلوب قبل فيديوهات الدروس.",
+    descriptionEn:
+      "A complete practical Power BI track in the data analysis and engineering family after data analysis and visualization, on a tiny 6-row sales table where you verify every number by hand (total 300, North 210, South 90): what Power BI and its components are with honest Windows, work-account, and licensing requirements and Tableau/Looker Studio alternatives; Desktop installation and first report; connecting sources with Import and DirectQuery; Power Query cleaning, merge, append, pivot, parameters, and query folding; star modeling with facts, dimensions, grain, and a hands-on model build with literal acceptance; relationships, cross-filter direction, date table, and hierarchies; DAX calculated columns versus measures, row and filter context, CALCULATE, aggregation and relationship functions, and time intelligence YTD, MTD, and YoY growth; advanced DAX variables, iterators, ranking, TopN, cumulative and moving average; visual selection, formatting, themes, accessibility, and Arabic RTL; interactive reports with drill-through, bookmarks, tooltips, and executive KPI dashboards; static and dynamic row-level security with USERPRINCIPALNAME; service publishing, workspaces, apps, scheduled refresh, and data gateway; model, report, and DAX performance optimization and governance; and an executive dashboard capstone with a 100-point rubric, 60% unit gates, and a certificate. A course intro video is required before lesson videos.",
+    levelAr: "مبتدئ إلى متقدم · Windows مطلوب لـDesktop",
+    levelEn: "Beginner to advanced · Windows required for Desktop",
+    roadmapAr: [
+      "ما Power BI ومكوناته وتراخيصه وبدائله وتثبيت Desktop وأول تقرير",
+      "اتصال مصادر وPower Query تنظيفًا ودمجًا ونمذجة نجمية بقبول حرفي",
+      "علاقات وجدول تواريخ وDAX سياقات وCALCULATE وذكاء وقت",
+      "DAX متقدم متغيرات وترتيب وتراكمي ومتوسط متحرك",
+      "تصورات وتنسيق ووصول وتقارير تفاعلية ولوحات KPI",
+      "أمن صفوف ثابت وديناميكي وخدمة ونشر وتحديث وبوابة",
+      "أداء نموذج وتقارير وDAX وحوكمة مالك ومراجعة",
+      "مشروع لوحة تنفيذية بسلّم 100 وبوابات 60% وشهادة",
+    ],
+    roadmapEn: [
+      "What Power BI is, components, licensing, alternatives, Desktop install, first report",
+      "Connecting sources, Power Query cleaning/merge, star modeling with literal acceptance",
+      "Relationships, date table, DAX contexts, CALCULATE, time intelligence",
+      "Advanced DAX variables, ranking, cumulative, moving average",
+      "Visuals, formatting, accessibility, interactive reports, KPI dashboards",
+      "Static/dynamic RLS, service publishing, refresh, gateway",
+      "Model, report, and DAX performance and owner/review governance",
+      "Executive dashboard capstone, rubric 100, 60% gates, certificate",
+    ],
+    lessons: [
+      ...powerBiUnit1Lessons,
+      ...powerBiUnit2Lessons,
+      ...powerBiUnit3Lessons,
+      ...powerBiUnit4Lessons,
+    ],
+  },
+  {
+    slug: "tableau",
+    code: "Tableau",
+    playgroundMode: "readonly",
+    languageLabel: "Tableau Desktop / Public / Cloud",
+    titleAr:
+      "تصور البيانات ولوحات المؤشرات بـTableau (Tableau for Data Visualization and Dashboards): من أول رسم إلى لوحة قرار منشورة بأمان",
+    titleEn:
+      "Tableau for Data Visualization and Dashboards: From First Chart to a Safely Published Decision Dashboard",
+    descriptionAr:
+      "كورس عملي من الصفر في عائلة تحليل وهندسة البيانات بعد تحليل البيانات وتصور البيانات، على بيانات متجر واحدة ترافقك طوال الكورس وبأداة Tableau الحقيقية خطوة بخطوة: ما Tableau وإصداراته بصدق كلفة وخصوصية (Public مجاني علني، Desktop وCloud/Server مدفوعان، وبدائل مجانية)، اتصال ملفات وقواعد وتنظيف Data Interpreter وPivot، علاقات وJoins وBlends وUnions بلا تضخيم أرقام، مستخلصات Hyper مقابل اتصال حي وتحديث مجدول، أبعاد ومقاييس ومنفصل ومتصل، رسوم أساسية واختيارها بسؤال العمل، فلاتر وترتيب تنفيذها وسياق Top N، ثم حقول محسوبة ومنطق ونص وتاريخ وتجميع، حسابات جدولية تراكمية وترتيب ونسبة، تعبيرات LOD بـFIXED وINCLUDE وEXCLUDE، معاملات ماذا لو ومجموعات ديناميكية وشرائح مركبة، خرائط بمعدلات عادلة ورسوم متقدمة حرارية ورصاصة وصندوق، وصولًا إلى تصميم لوحات مؤشرات وتفاعلات نقر وقصص سردية، نشر وصلاحيات وأمن صفوف واشتراكات وتنبيهات، تحسين أداء بقياس مسجل، مقارنة Power BI وTableau واختيار أداة بمعايير موزونة وتجربة إثبات، ومشروع ختامي لوحة تفاعلية كاملة بسلم تقييم 100 نقطة ومعرض أعمال، بمحاكاة تفاعلية لكل درس وبوابات وحدات 60% وشهادة. فيديو مقدمة الكورس مطلوب قبل دروسه وفق خطة إنتاج الفيديو.",
+    descriptionEn:
+      "A practical from-zero course in the data analysis and engineering family after Data Analysis and Data Visualization, on one store dataset accompanying you throughout, using the real Tableau tool step by step: what Tableau and its editions are with honest cost and privacy (Public free and public, Desktop and Cloud/Server paid, plus free alternatives); connecting files and databases with Data Interpreter and pivot cleanup; relationships, joins, blends, and unions without inflating numbers; Hyper extracts vs live connections and scheduled refresh; dimensions, measures, discrete and continuous; basic charts chosen by business question; filters and their order of operations with Top N context; then calculated fields with logic, string, date, and aggregation, table calculations for running totals, rank, and share, LOD expressions with FIXED, INCLUDE, and EXCLUDE, what-if parameters and dynamic sets with compound segments, fair-rate maps and advanced heatmap, bullet, and box charts, through dashboard design, click actions, and narrative stories, publishing with permissions, row security, subscriptions, and alerts, measured performance optimization, Power BI vs Tableau comparison and weighted tool choice with a proof trial, and a complete interactive dashboard capstone with a 100-point rubric and portfolio, with an interactive simulation in every lesson, 60% unit gates, and a certificate. A course intro video is required before its lessons per the video production plan.",
+    levelAr: "من الصفر إلى متوسط · بعد تحليل البيانات وتصور البيانات",
+    levelEn: "Zero beginner to intermediate · after Data Analysis and Data Visualization",
+    roadmapAr: [
+      "ما Tableau وإصداراته واتصال وتنظيف وعلاقات ومستخلصات",
+      "أبعاد ومقاييس ورسوم أساسية وفلاتر بترتيب تنفيذها",
+      "حقول محسوبة ومنطق ونص وتاريخ وتجميع بلا أخطاء نسب",
+      "حسابات جدولية وLOD ومعاملات ماذا لو ومجموعات ديناميكية",
+      "خرائط عادلة ورسوم متقدمة حرارية ورصاصة وصندوق",
+      "لوحات مؤشرات وتفاعلات نقر وقصص سردية لقرار",
+      "نشر وصلاحيات وأمن صفوف وأداء مقاس ومقارنة Power BI",
+      "مشروع لوحة تفاعلية ختامي بسلم 100 ومعرض أعمال وشهادة",
+    ],
+    roadmapEn: [
+      "What Tableau is, editions, connection, cleanup, relationships, extracts",
+      "Dimensions, measures, basic charts, filters in execution order",
+      "Calculated fields: logic, string, date, aggregation without ratio errors",
+      "Table calculations, LOD, what-if parameters, dynamic sets",
+      "Fair maps and advanced heatmap, bullet, and box charts",
+      "Dashboards, click actions, and narrative stories for decisions",
+      "Publishing, permissions, row security, measured performance, Power BI comparison",
+      "Interactive dashboard capstone, 100-point rubric, portfolio, certificate",
+    ],
+    lessons: [
+      ...tableauUnit1Lessons,
+      ...tableauUnit2Lessons,
+      ...tableauUnit3Lessons,
+    ],
+  },
+  {
     slug: "machine-learning",
     code: "ML",
     playgroundMode: "readonly",
@@ -2158,7 +2362,8 @@ export const courseCatalog: Course[] = [
     descriptionEn:
       "A specialized MLOps track in the AI and machine learning domain starting from zero: what a model and deployment are in plain words, Python, Git, and Docker tools, a first served model with scikit-learn and FastAPI, data contracts, validation, and leakage, DVC data versioning and feature stores, repeatable training pipelines, MLflow experiment tracking and a governed model registry with rollback, container packaging, online, batch, and streaming serving and Kubernetes scaling, CI/CD/CT with quality gates, behavior and slice testing, shadow, canary, and A/B deployment, then four-layer monitoring, drift and feedback loops, scheduled retraining, security, privacy, and supply chain, governance, model cards, and fairness, cost, reliability, and incident runbooks, and a complete production-system capstone with a 100-point rubric, an interactive simulation in every lesson, 60% unit gates, and a certificate.",
     levelAr: "مبتدئ من الصفر إلى متقدم · Python أساسية تشرح عند الحاجة",
-    levelEn: "Beginner from zero to advanced · basic Python explained as needed",
+    levelEn:
+      "Beginner from zero to advanced · basic Python explained as needed",
     roadmapAr: [
       "ما النموذج والنشر وأدوات Python وGit وDocker من الصفر",
       "أول نموذج مخدوم وعقود بيانات وإصدار DVC ومخزن ميزات",
@@ -2179,11 +2384,7 @@ export const courseCatalog: Course[] = [
       "Security, privacy, governance, model cards, fairness",
       "Cost, reliability, production capstone rubric 100, certificate",
     ],
-    lessons: [
-      ...mlopsUnit1Lessons,
-      ...mlopsUnit2Lessons,
-      ...mlopsUnit3Lessons,
-    ],
+    lessons: [...mlopsUnit1Lessons, ...mlopsUnit2Lessons, ...mlopsUnit3Lessons],
   },
   {
     slug: "cloud-fundamentals",
@@ -3229,7 +3430,11 @@ export const courseCatalog: Course[] = [
       "Reliability, security, observability, deployment, cloud, CI/CD",
       "ADR, C4, review, strangling, commerce capstone rubric 100, certificate",
     ],
-    lessons: [...swArchUnit1Lessons, ...swArchUnit2Lessons, ...swArchUnit3Lessons],
+    lessons: [
+      ...swArchUnit1Lessons,
+      ...swArchUnit2Lessons,
+      ...swArchUnit3Lessons,
+    ],
   },
   {
     slug: "system-design",
@@ -3273,41 +3478,34 @@ export const courseCatalog: Course[] = [
     ],
   },
   {
-    slug: "web-performance",
-    code: "Perf",
+    slug: "ai-fundamentals",
+    code: "AI",
     playgroundMode: "readonly",
-    languageLabel:
-      "Web Performance / Core Web Vitals · Lighthouse · DevTools · WebPageTest · k6",
-    titleAr:
-      "أداء الويب وتحسينه (Web Performance and Optimization): من أول قياس إلى تدقيق إنتاجي وميزانية أداء",
-    titleEn:
-      "Web Performance and Optimization: From Your First Measurement to a Production Audit and Performance Budget",
+    languageLabel: "Python / AI",
+    titleAr: "أساسيات الذكاء الاصطناعي (Artificial Intelligence Fundamentals)",
+    titleEn: "Artificial Intelligence Fundamentals (أساسيات الذكاء الاصطناعي)",
     descriptionAr:
-      "مسار متخصص في أداء الويب وتحسينه ضمن عائلة تطوير الويب، بعد HTML وCSS وJavaScript وأساسيات HTTP: لماذا الأداء وكلفته على العمل والمستخدم بلا أرقام مخترعة، خط أنابيب العرض والمسار الحرج، مقاييس Core Web Vitals ‏LCP وINP وCLS بحدودها وتفكيك مراحلها، قياس ميداني ومخبري ونسب مئوية وCrUX وweb-vitals، Lighthouse ولوحة Performance في DevTools وWebPageTest وقراءة شلال، ثم تحليل حزمة وتقسيم كود وتحميل كسول وهز شجرة، صور حديثة متجاوبة وخطوط وتلميحات موارد، مهام JavaScript طويلة وخيط رئيسي وعمال ويب، تخزين HTTP وCDN وحافة وعمال خدمة، ضغط وبروتوكولات HTTP/2 وHTTP/3، أداء API وقاعدة بيانات من N+1 وفهارس وتجميع اتصالات، اختبار حمل k6 بعتبات، مراقبة مستخدم حقيقي RUM وبروفايل إنتاجي، ميزانيات أداء وبوابات CI، ومشروع ختامي تدقيق أداء موقع حقيقي البنية بسلّم تقييم مئة نقطة، بمحاكاة تفاعلية في دروس مفتاحية وبوابات وحدات 60% وشهادة. فيديو مقدمة الكورس مطلوب قبل دروسه في خط إنتاج الفيديو.",
+      "الذكاء الكلاسيكي من الصفر قبل تعلم الآلة: وكلاء عقلانيون وبيئات وPEAS، صياغة مسائل بحث، BFS وDFS وUCS وبحث جشع وA* بهيورستك مقبول ومتسق، بحث محلي وتسلق تلال، Minimax وألفا-بيتا، منطق قضايا ومنطق أول واستدلال وحلّ وتوحيد، قواعد معرفة وشبكات دلالية وأنطولوجيات، قواعد وأنظمة خبيرة، تخطيط STRIPS، استدلال آلي SAT وSMT، وجسر إلى تعلم الآلة، بأمثلة Python قابلة تشغيل ومحاكاة تفاعلية لكل درس ومشروع ختامي وكيل توصيل متكامل بسلّم تقييم 100 نقطة وبوابات وحدات 60%.",
     descriptionEn:
-      "A specialized Web Performance and Optimization track in the web development family, after HTML, CSS, JavaScript, and HTTP basics: why performance matters and its business and user cost without invented numbers, the rendering pipeline and critical rendering path, Core Web Vitals LCP, INP, and CLS with thresholds and phase decomposition, field versus lab measurement with percentiles, CrUX, and web-vitals, Lighthouse, the DevTools Performance panel, WebPageTest, and waterfall reading; then bundle analysis, code splitting, lazy loading, and tree shaking, modern responsive images, fonts, and resource hints, long JavaScript tasks, the main thread, and web workers, HTTP caching, CDN edge, and service workers, compression and HTTP/2 and HTTP/3, API and database performance from N+1, indexes, and connection pooling, k6 load testing with thresholds, real-user monitoring and production profiling, performance budgets and CI gates, and a capstone audit of a real-structured site with a 100-point rubric, interactive simulations in key lessons, 60% unit gates, and a certificate. A course intro video is required before its lessons in the video pipeline.",
-    levelAr: "متوسط إلى متقدم · بعد HTML وCSS وJavaScript",
-    levelEn: "Intermediate to advanced · after HTML, CSS, and JavaScript",
+      "Classical AI from zero before machine learning: rational agents, environments and PEAS; search problem formulation; BFS, DFS, UCS, greedy search and A* with admissible and consistent heuristics; local search and hill climbing; minimax and alpha-beta; propositional and first-order logic with inference, resolution and unification; knowledge bases, semantic networks and ontologies; rules and expert systems; STRIPS planning; SAT and SMT automated reasoning; and the bridge to machine learning, with runnable Python examples, an interactive simulation per lesson, and an integrated delivery-agent capstone with a 100-point rubric and 60% unit gates.",
+    levelAr: "من الصفر إلى متقدم · بلا خلفية سابقة",
+    levelEn: "Zero to advanced · no prior background",
     roadmapAr: [
-      "لماذا الأداء وكلفته ومسار حرج ومقاييس Core Web Vitals",
-      "قياس ميداني ومخبري وLighthouse وDevTools وWebPageTest",
-      "حزمة وتقسيم كود وكسل وهز شجرة وصور وخطوط",
-      "مهام طويلة وخيط رئيسي وعمال ويب وكاش HTTP",
-      "CDN وعمال خدمة وضغط وHTTP/2-3 وأداء API وقاعدة",
-      "حمل k6 ومراقبة RUM وميزانيات وبوابات CI وتدقيق ختامي",
+      "تعريف وتاريخ وأنواع ضيق/عام ووكلاء وPEAS",
+      "صياغة بحث وBFS وDFS وUCS وجشع وA*",
+      "هيورستك مقبول وبحث محلي وMinimax وألفا-بيتا",
+      "منطق قضايا وأول واستدلال وتوحيد",
+      "معرفة وأنطولوجيات وأنظمة خبيرة وتخطيط",
+      "SAT وSMT وجسر تعلم الآلة ومشروع ختامي",
     ],
     roadmapEn: [
-      "Why performance, its cost, critical path, and Core Web Vitals",
-      "Field and lab measurement, Lighthouse, DevTools, WebPageTest",
-      "Bundle, code splitting, laziness, tree shaking, images, fonts",
-      "Long tasks, main thread, web workers, and HTTP caching",
-      "CDN, service workers, compression, HTTP/2-3, API and database",
-      "k6 load, RUM monitoring, budgets, CI gates, capstone audit",
+      "Definition, history, narrow/general types, agents and PEAS",
+      "Search formulation, BFS, DFS, UCS, greedy and A*",
+      "Admissible heuristics, local search, minimax, alpha-beta",
+      "Propositional and first-order logic, inference, unification",
+      "Knowledge, ontologies, expert systems, planning",
+      "SAT, SMT, ML bridge and capstone project",
     ],
-    lessons: [
-      ...webPerformanceUnit1Lessons,
-      ...webPerformanceUnit2Lessons,
-      ...webPerformanceUnit3Lessons,
-    ],
+    lessons: [...aiUnit1Lessons, ...aiUnit2Lessons, ...aiUnit3Lessons],
   },
 ];
