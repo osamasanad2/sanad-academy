@@ -744,10 +744,13 @@ export const courseCatalogMap: CourseDomain[] = [
       },
       {
         slug: "power-bi",
-        code: "PowerBI",
-        titleAr: "Power BI ولوحات مؤشرات الأعمال",
-        titleEn: "Power BI and business dashboards",
-        status: "planned",
+        code: "Power BI",
+        titleAr:
+          "تحليل البيانات وذكاء الأعمال بـPower BI (Power BI for Data Analysis and Business Intelligence): من أول جدول مبيعات إلى لوحة تنفيذية مؤمنة",
+        titleEn:
+          "Power BI for Data Analysis and Business Intelligence: From Your First Sales Table to a Secured Executive Dashboard",
+        status: "available",
+        href: "/courses/power-bi",
       },
       {
         slug: "tableau",

@@ -73,6 +73,7 @@
     "cryptographyCourseDescription": "Cryptography fundamentals: hashes, HMAC, AES-GCM, key derivation, RSA, X25519, signatures, TLS, Signal, KMS, post-quantum, and a secrets vault.",
     "mongodbCourseDescription": "MongoDB and NoSQL databases: from first document, CRUD, modeling, indexes, aggregation, and transactions to replication, sharding, security, Atlas, and a production store.",
     "dataVisualizationCourseDescription": "Data visualization: from your first Matplotlib/Pandas chart through ordered chart types, data storytelling, Plotly and Streamlit dashboards, ethics, and a capstone.",
+    "powerBiCourseDescription": "Power BI for data analysis and business intelligence: Power Query, star modeling, DAX, time intelligence, executive dashboards, RLS, publishing, refresh, and a capstone.",
     "tableauCourseDescription": "Tableau for Data Visualization and Dashboards: connection, calculations, LOD, parameters, interactive dashboards, safe publishing, Power BI comparison, and capstone.",
     "nlpCourseDescription": "Natural language processing (NLP) from zero: cleaning, tokenization, counting, TF-IDF, classification, embeddings, attention, transformers, evaluation, ethics, and an inbox triage capstone.",
     "dockerCourseDescription": "Containers and Docker: from zero to Dockerfile, Compose, security, registry, CI, and a production store capstone.",

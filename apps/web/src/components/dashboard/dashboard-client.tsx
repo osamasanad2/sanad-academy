@@ -295,6 +295,7 @@ function DashboardStatsAndCertificates({
   const tableauProgress = useCourseProgress(
     courses[80]?.slug ?? "tableau",
   );
+  const powerBiProgress = useCourseProgress(courses[81]?.slug ?? "power-bi");
   const progressList = [
     htmlProgress,
     cssProgress,
@@ -377,6 +378,7 @@ function DashboardStatsAndCertificates({
     softwareArchitectureProgress,
     systemDesignProgress,
     tableauProgress,
+    powerBiProgress,
   ];
 
   let completedLessons = 0;

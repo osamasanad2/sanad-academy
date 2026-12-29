@@ -33,6 +33,7 @@ import { cryptographyLessonInteractives } from "@/data/courses/cryptography/inte
 import { mongodbLessonInteractives } from "@/data/courses/mongodb/interactives";
 import { dataAnalysisInteractives } from "@/data/lesson-interactives-data-analysis";
 import { dataVisualizationLessonInteractives } from "@/data/courses/data-visualization/interactives";
+import { powerBiLessonInteractives } from "@/data/courses/power-bi/interactives";
 import { tableauLessonInteractives } from "@/data/courses/tableau/interactives";
 import { machineLearningInteractives } from "@/data/lesson-interactives-ml";
 import { deepLearningInteractives } from "@/data/courses/deep-learning/interactives";
@@ -4544,6 +4545,7 @@ export function getLessonInteractive(
     mongodbLessonInteractives[key] ??
     dataAnalysisInteractives[key] ??
     dataVisualizationLessonInteractives[key] ??
+    powerBiLessonInteractives[key] ??
     tableauLessonInteractives[key] ??
     machineLearningInteractives[key] ??
     deepLearningInteractives[key] ??
