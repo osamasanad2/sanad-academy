@@ -87,7 +87,7 @@ export function ModuleRoadmap({
       <section className="rounded-md border border-border bg-surface p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-sm font-black text-foreground">
+            <p className="break-words text-sm font-black leading-7 text-foreground [overflow-wrap:anywhere]">
               {t("courseProgress", {
                 passed: passedCount,
                 total: totalModules,
@@ -144,7 +144,7 @@ export function ModuleRoadmap({
             open={unlocked && !passed}
           >
             <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-4 p-5 sm:p-6">
-              <div className="flex min-w-0 items-start gap-3">
+              <div className="flex min-w-0 flex-1 items-start gap-3">
                 <span
                   className={
                     passed
@@ -163,17 +163,17 @@ export function ModuleRoadmap({
                   )}
                 </span>
                 <div className="min-w-0">
-                  <p className="text-xs font-bold text-primary">
+                  <p className="break-words text-xs font-bold leading-6 text-primary">
                     {t("moduleLabel", { order: mod.order })}
                   </p>
-                  <h3 className="mt-0.5 text-lg font-black text-foreground">
+                  <h3 className="mt-0.5 break-words text-lg font-black leading-snug text-foreground [overflow-wrap:anywhere]">
                     <BilingualTitle
                       locale={locale}
                       titleAr={mod.titleAr}
                       titleEn={mod.titleEn}
                     />
                   </h3>
-                  <p className="mt-1 line-clamp-3 overflow-hidden text-sm text-foreground-subtle">
+                  <p className="mt-1 break-words text-sm leading-7 text-foreground-subtle [overflow-wrap:anywhere]">
                     {ar ? mod.descriptionAr : mod.descriptionEn}
                   </p>
                 </div>
@@ -181,15 +181,15 @@ export function ModuleRoadmap({
 
               <div className="flex shrink-0 items-center gap-2">
                 {passed ? (
-                  <span className="rounded-full bg-success/15 px-3 py-1 text-xs font-bold text-success">
+                  <span className="max-w-full break-words rounded-full bg-success/15 px-3 py-1 text-center text-xs font-bold leading-6 text-success">
                     {t("completedBadge")} · {examRecord?.bestScore}%
                   </span>
                 ) : unlocked ? (
-                  <span className="rounded-full bg-primary-soft px-3 py-1 text-xs font-bold text-primary">
+                  <span className="max-w-full break-words rounded-full bg-primary-soft px-3 py-1 text-center text-xs font-bold leading-6 text-primary">
                     {t("unlockedBadge")}
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-strong px-3 py-1 text-xs font-bold text-muted">
+                  <span className="inline-flex max-w-full items-center gap-1.5 break-words rounded-full bg-surface-strong px-3 py-1 text-center text-xs font-bold leading-6 text-muted">
                     <LockIcon className="size-3.5" />
                     {t("lockedBadge")}
                   </span>
@@ -231,10 +231,12 @@ export function ModuleRoadmap({
                         key={lesson.slug}
                       >
                         <span className="flex min-w-0 items-center gap-3">
-                          <span className="font-mono text-xs font-bold">
+                          <span className="shrink-0 font-mono text-xs font-bold">
                             {number}
                           </span>
-                          <span className="leading-6">{title}</span>
+                          <span className="min-w-0 break-words leading-6 [overflow-wrap:anywhere]">
+                            {title}
+                          </span>
                         </span>
                         <LockIcon className="size-3.5 shrink-0" />
                       </div>
@@ -248,10 +250,12 @@ export function ModuleRoadmap({
                       key={lesson.slug}
                     >
                       <span className="flex min-w-0 items-center gap-3">
-                        <span className="font-mono text-xs font-bold text-primary">
+                        <span className="shrink-0 font-mono text-xs font-bold text-primary">
                           {number}
                         </span>
-                        <span className="min-w-0 leading-6">{title}</span>
+                        <span className="min-w-0 break-words leading-6 [overflow-wrap:anywhere]">
+                          {title}
+                        </span>
                       </span>
                       <span className="flex shrink-0 items-center gap-2 text-xs text-muted">
                         <span className="hidden sm:inline">
@@ -265,11 +269,11 @@ export function ModuleRoadmap({
               </div>
 
               <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-md border border-primary/30 bg-primary-soft/50 p-4">
-                <div>
+                <div className="min-w-0">
                   <p className="text-sm font-black text-foreground">
                     {t("moduleExamTitle", { order: mod.order })}
                   </p>
-                  <p className="mt-0.5 text-xs text-foreground-subtle">
+                  <p className="mt-0.5 break-words text-xs leading-6 text-foreground-subtle [overflow-wrap:anywhere]">
                     {examRecord
                       ? t("bestScore", { score: examRecord.bestScore })
                       : t("passRequirement", {
@@ -280,8 +284,8 @@ export function ModuleRoadmap({
                 <Link
                   className={
                     unlocked
-                      ? "rounded-md bg-primary px-4 py-2 text-xs font-black text-primary-foreground hover:opacity-90"
-                      : "rounded-md border border-border bg-surface px-4 py-2 text-xs font-bold text-muted"
+                      ? "max-w-full break-words rounded-md bg-primary px-4 py-2 text-center text-xs font-black leading-snug text-primary-foreground hover:opacity-90"
+                      : "max-w-full break-words rounded-md border border-border bg-surface px-4 py-2 text-center text-xs font-bold leading-snug text-muted"
                   }
                   href={`/courses/${courseSlug}/module/${mod.id}/exam`}
                 >
@@ -307,7 +311,7 @@ export function ModuleRoadmap({
         }
       >
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-start gap-3">
+          <div className="flex min-w-0 items-start gap-3">
             <span
               className={
                 finalPassed
@@ -326,10 +330,10 @@ export function ModuleRoadmap({
               )}
             </span>
             <div>
-              <h3 className="text-xl font-black text-foreground">
+              <h3 className="break-words text-xl font-black leading-snug text-foreground [overflow-wrap:anywhere]">
                 {t("finalExamTitle")}
               </h3>
-              <p className="mt-1 line-clamp-3 overflow-hidden text-sm text-foreground-subtle">
+              <p className="mt-1 break-words text-sm leading-7 text-foreground-subtle [overflow-wrap:anywhere]">
                 {finalPassed
                   ? t("bestScore", {
                       score: progress.finalExam?.bestScore ?? 100,
@@ -355,7 +359,7 @@ export function ModuleRoadmap({
                   ? finalPassed
                     ? "rounded-md border border-border bg-surface px-4 py-2.5 text-sm font-bold text-foreground hover:bg-surface-soft"
                     : "rounded-md bg-primary px-5 py-2.5 text-sm font-black text-primary-foreground hover:opacity-90"
-                  : "rounded-md border border-border bg-surface px-5 py-2.5 text-sm font-bold text-muted"
+                  : "max-w-full break-words rounded-md border border-border bg-surface px-5 py-2.5 text-center text-sm font-bold leading-snug text-muted"
               }
               href={`/courses/${courseSlug}/final-exam`}
             >
