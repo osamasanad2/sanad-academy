@@ -14,12 +14,12 @@ export const csharpUnit1Part1Lessons: CourseLesson[] = [
     duration: "135 دقيقة",
     source: "https://learn.microsoft.com/en-us/dotnet/standard/clr",
     prerequisitesAr: [
-      "مجال اللغات، ومساراتها `.NET` والمؤسسات والخلفية وألعاب `Unity`؛ نفترض أساسيات برمجة وكائنات سابقة، لا خبرة `C#` إطلاقًا.",
-      "راحة مع الطرفية (`Terminal`): التنقل بين المجلدات وتشغيل أوامر وقراءة رسائل خطأ نصية؛ سنبني ونشغّل بأداة `dotnet` طوال الدورة.",
+      "لا خلفية سابقة إطلاقًا: يبدأ الدرس من معنى البرمجة نفسه، ويشرح الطرفية (`Terminal`) والمتغيرات والكائنات عند أول استخدام، في مجال اللغات ومسارات `.NET` والمؤسسات والخلفية وألعاب `Unity`.",
+      "جهاز تستطيع تثبيت `.NET SDK` ومحرر عليه؛ خطوات التثبيت والتحقق والبناء بأداة `dotnet` داخل الدرس خطوة بخطوة.",
       "لا حاجة لخبرة ويندوز أو `Visual Studio`؛ `.NET` الحديث مفتوح المصدر ومتعدد المنصات، وسنعمل بأدوات تعمل على أي نظام.",
     ],
     prerequisitesEn: [
-      "The languages domain, serving .NET, enterprise, backend, and Unity game paths; we assume prior programming and object basics and zero C# experience.",
+      "No prior background at all: the lesson starts from what programming is and explains the terminal, variables, and objects at first use, in the languages domain serving .NET, enterprise, backend, and Unity game paths.",
       "Terminal comfort: moving between folders, running commands, and reading textual error messages; we build and run with the dotnet tool throughout the course.",
       "No Windows or Visual Studio experience needed; modern .NET is open source and cross-platform, and we use tools that run on any operating system.",
     ],
@@ -146,6 +146,40 @@ export const csharpUnit1Part1Lessons: CourseLesson[] = [
           en: [
             "After variables and types comes the usual university order: conditions for decisions, loops for repetition, then functions to package repeated steps under one reusable name. The next lessons in this unit follow that order.",
             "Advanced topics such as OOP and language internals come later, built on these basics. If a term later in this lesson feels hard, return to it after the basic lessons; nothing will be lost.",
+          ],
+        },
+      },
+      {
+        title: {
+          ar: "لماذا C# ومتى تستخدمها؟ التاريخ ونقاط القوة والضعف والمنافسون",
+          en: "Why C# and when to use it: history, strengths, weaknesses, and competitors",
+        },
+        paragraphs: {
+          ar: [
+            "ظهرت C# عام 2000 من Microsoft بقيادة المصمم Anders Hejlsberg، لتكون لغة منصة .NET الحديثة: آمنة الأنواع، كائنية التوجه، وتجمع إنتاجية اللغات المدارة مع أداء قريب من الأنظمة. بدأت مرتبطة بويندوز، لكن .NET الحديث اليوم مفتوح المصدر ويعمل على Linux وmacOS وWindows، وهذا الكورس يبني على ذلك لا على .NET Framework القديم.",
+            "اختر C# عندما تريد منتجًا كاملًا بلغة واحدة: خوادم وخدمات مؤسسات بـ ASP.NET Core، وألعاب بمحرك Unity حيث C# لغته الأولى، وتطبيقات سطح مكتب وهاتف عبر .NET MAUI، وأدوات وخدمات سحابية على Azure وغيرها. نقاط قوتها: أنواع قيمة حقيقية وأداء عالٍ، وLINQ لاستعلام البيانات، وasync/await الناضجة، وأنواع قابلة للخلوّ تكشف أخطاء null مبكرًا، ومحرر وأدوات ممتازة وحزم NuGet ضخمة.",
+            "لا تخترها لكل شيء بصدق: لا تعمل أصلًا داخل متصفح الويب (هناك JavaScript وTypeScript، وBlazor خيار .NET خاص)، ومكتبات تعلم الآلة وتحليل البيانات أغنى في Python، وتطبيقات iOS وAndroid الأصلية أولًا بـ Swift وKotlin رغم وجود MAUI، والأنظمة القريبة جدًا من العتاد أنسب لها C أو Rust. منافسوها الأقرب: Java في المؤسسات، وGo للخدمات السحابية البسيطة، وKotlin في Android. قاعدة القرار: منتج مؤسسي أو لعبة Unity أو فريق .NET؟ C# مرشح قوي. سكربت بيانات سريع أو واجهة متصفح؟ ابدأ بغيرها.",
+          ],
+          en: [
+            "C# appeared in 2000 from Microsoft, led by designer Anders Hejlsberg, as the modern .NET platform language: type-safe, object-oriented, combining managed-language productivity with near-systems performance. It began tied to Windows, but modern .NET today is open source and runs on Linux, macOS, and Windows, and this course builds on that, not on the legacy .NET Framework.",
+            "Choose C# when you want a complete product in one language: enterprise servers and services with ASP.NET Core, games with the Unity engine where C# is the first language, desktop and mobile apps via .NET MAUI, and tools and cloud services on Azure and elsewhere. Its strengths: real value types and high performance, LINQ for data querying, mature async/await, nullable types catching null errors early, excellent tooling, and the huge NuGet package ecosystem.",
+            "Honestly, do not choose it for everything: it does not run natively inside the web browser (that is JavaScript and TypeScript, with Blazor as a special .NET option), machine-learning and data-analysis libraries are richer in Python, native iOS and Android apps start with Swift and Kotlin despite MAUI, and hardware-close systems suit C or Rust better. Its closest competitors: Java in the enterprise, Go for simple cloud services, and Kotlin on Android. Decision rule: an enterprise product, a Unity game, or a .NET team? C# is a strong candidate. A quick data script or a browser interface? Start elsewhere.",
+          ],
+        },
+        table: {
+          title: {
+            ar: "قرار سريع: C# أم بديلها؟",
+            en: "Quick decision: C# or an alternative?",
+          },
+          headers: {
+            ar: ["هدفك", "الاختيار الأقرب", "لماذا باختصار"],
+            en: ["Your goal", "Closest choice", "Why, briefly"],
+          },
+          rows: [
+            { cellsAr: ["خدمة مؤسسية أو لعبة Unity", "C# مع .NET", "منصة واحدة وأدوات ومكتبات ناضجة"], cellsEn: ["Enterprise service or Unity game", "C# with .NET", "One platform, mature tools and libraries"] },
+            { cellsAr: ["تحليل بيانات وتعلم آلة", "Python", "مكتبات بيانات وذكاء اصطناعي أغنى"], cellsEn: ["Data analysis and machine learning", "Python", "Richer data and AI libraries"] },
+            { cellsAr: ["واجهة تعمل في المتصفح", "TypeScript", "لغة المتصفح مع أنواع صارمة"], cellsEn: ["Interface running in the browser", "TypeScript", "The browser language with strict types"] },
+            { cellsAr: ["تطبيق هاتف أصلي أولًا", "Swift / Kotlin", "أدوات ومكتبات النظام الأصلية"], cellsEn: ["Native-first mobile app", "Swift / Kotlin", "Native platform tools and libraries"] },
           ],
         },
       },
