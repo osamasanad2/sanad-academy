@@ -104,6 +104,10 @@ import { csFoundationsUnit3Lessons } from "@/data/courses/computer-science-found
 import { socUnit1Lessons } from "@/data/courses/soc-incident-response/unit-1-operations-detection";
 import { socUnit2Lessons } from "@/data/courses/soc-incident-response/unit-2-investigation-response";
 import { socUnit3Lessons } from "@/data/courses/soc-incident-response/unit-3-recovery-capstone";
+import { networkSecurityUnit1Lessons } from "@/data/courses/network-security/unit-1-foundations-visibility";
+import { networkSecurityUnit2Lessons } from "@/data/courses/network-security/unit-2-perimeter-segmentation";
+import { networkSecurityUnit3Lessons } from "@/data/courses/network-security/unit-3-detection-secure-connectivity";
+import { networkSecurityUnit4Lessons } from "@/data/courses/network-security/unit-4-defense-operations-capstone";
 import { cloudSecurityUnit1Lessons } from "@/data/courses/cloud-security/unit-1-foundations-identity";
 import { cloudSecurityUnit2Lessons } from "@/data/courses/cloud-security/unit-2-platform-devsecops";
 import { cloudSecurityUnit3Lessons } from "@/data/courses/cloud-security/unit-3-operations-governance";
@@ -1569,6 +1573,60 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "CSPM/CNAPP posture management, attack paths, source remediation, and guardrails; managed detection engineering, custom rules, SIEM signal correlation, and safe simulation; cloud incident response with playbooks, identity containment, evidence preservation, and clean recovery; compliance and governance across CIS, NIST, ISO 27001, and SOC 2 with data residency, continuous evidence, and a risk register; zero trust, ZTNA, multi-cloud, and shadow SaaS; secure architecture review with trust boundaries, threat modeling, trade-off decisions, and authorized testing; and a capstone audited secure landing zone with a 100-point rubric and certificate.",
       lessonSlugs: cloudSecurityUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  "network-security": [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "الأساسيات والرؤية (Foundations & Visibility): مختبر معزول وطبقات وعنونة وWireshark وtcpdump ونمذجة تهديد",
+      titleEn:
+        "Foundations & Visibility: Isolated Lab, Layers, Addressing, Wireshark, tcpdump & Threat Modeling",
+      descriptionAr:
+        "أمن شبكات من الصفر ومختبر افتراضي معزول مصرح فقط وأول حزمة، طبقات OSI/TCP-IP وسطح هجوم كل طبقة، عنونة CIDR وتقسيم وVLAN، تحليل حزم Wireshark بفلاتر ومصافحة TCP، التقاط tcpdump بفلاتر BPF وpcap، وهجمات ARP وDHCP وDNS دفاعيًا وحمايات محول ونمذجة STRIDE. محاكاة تفاعلية لكل درس وبوابة وحدة 60%.",
+      descriptionEn:
+        "Network security from zero, authorized isolated virtual lab and first packet; OSI/TCP-IP layers and attack surface; CIDR addressing, subnetting, VLANs; Wireshark packet analysis with filters and TCP handshake; tcpdump capture with BPF filters and pcap; ARP/DHCP/DNS attacks defensively, switch protections, STRIDE modeling. Interactive simulation in every lesson and a 60% unit gate.",
+      lessonSlugs: networkSecurityUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "المحيط والتجزئة (Perimeter & Segmentation): جدار وpfSense وNGFW وتجزئة وNAC ولاسلكي WPA3",
+      titleEn:
+        "Perimeter & Segmentation: Firewall, pfSense, NGFW, Segmentation, NAC & WPA3 Wireless",
+      descriptionAr:
+        "جدار حالتي برفض افتراضي وحالة وNAT، pfSense بمناطق وقواعد وسجلات ونسخ إعدادات، NGFW بتطبيق App-ID وهوية User-ID وفحص TLS بوعي خصوصية، تجزئة وDMZ وتجزئة دقيقة ضد حركة جانبية، تحكم وصول NAC و802.1X وRADIUS وشهادات وMAB مقيد، ولاسلكي WPA3 وEnterprise وفصل ضيوف ونقاط مارقة. محاكاة تفاعلية لكل درس وبوابة وحدة 60%.",
+      descriptionEn:
+        "Stateful firewall with default deny, state, and NAT; pfSense zones, rules, logs, config backup; NGFW App-ID/User-ID and privacy-conscious TLS inspection; segmentation, DMZ, microsegmentation against lateral movement; NAC 802.1X/RADIUS/certificates and restricted MAB; WPA3 enterprise wireless, guest separation, rogue APs. Interactive simulation in every lesson and a 60% unit gate.",
+      lessonSlugs: networkSecurityUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "الكشف والاتصال الآمن (Detection & Secure Connectivity): IDS/IPS وSnort وSuricata وZeek وVPN وZTNA",
+      titleEn:
+        "Detection & Secure Connectivity: IDS/IPS, Snort, Suricata, Zeek, VPN & ZTNA",
+      descriptionAr:
+        "كشف IDS ومنع IPS بتوقيع وشذوذ ومواضع SPAN/TAP وInline وضبط إنذارات، قواعد Snort تكتب وتختبر pcap داخل مختبر، Suricata متعدد خيوط وسجلات EVE JSON بـjq، Zeek سجلات conn وdns وssl وuid تحقيق، VPN وIPsec بمفاوضة IKE وحمل ESP موقعًا لموقع، ووصول عن بعد WireGuard وOpenVPN وZTNA وMFA وإلغاء فوري. محاكاة تفاعلية لكل درس وبوابة وحدة 60%.",
+      descriptionEn:
+        "IDS detection and IPS prevention by signature/anomaly, SPAN/TAP/inline placement, alert tuning; Snort rules written and pcap-tested in lab; multi-threaded Suricata with EVE JSON via jq; Zeek conn/dns/ssl logs and uid investigation; site-to-site VPN/IPsec with IKE negotiation and ESP payload; remote access WireGuard/OpenVPN/ZTNA/MFA and instant revocation. Interactive simulation in every lesson and a 60% unit gate.",
+      lessonSlugs: networkSecurityUnit3Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-4",
+      order: 4,
+      titleAr:
+        "الدفاع والتشغيل والختامي (Defense, Operations & Capstone): DNS وبريد وDDoS وSIEM وتحصين واستجابة",
+      titleEn:
+        "Defense, Operations & Capstone: DNS, Email, DDoS, SIEM, Hardening & Response",
+      descriptionAr:
+        "أمن DNS بـDNSSEC وDoH/DoT وفلترة وبريد SPF وDKIM وDMARC تدريجي، تخفيف DDoS حجم وبروتوكول وتطبيق بحافة CDN/Anycast وWAF وSYN cookies بلا توليد هجوم، مراقبة SNMP وSyslog وNetFlow وSIEM بربط إشارات، تحصين محولات وموجهات SSH وAAA وحمايات طبقة ثانية، استجابة حوادث باحتواء وحفظ دليل ودروس، ومشروع ختامي تصميم شبكة شركة آمنة وتدقيقها بروبرك 100 واختبارات قبول وشهادة. محاكاة تفاعلية لكل درس وبوابة وحدة 60%.",
+      descriptionEn:
+        "DNS security with DNSSEC, DoH/DoT, filtering and gradual email SPF/DKIM/DMARC; DDoS volume/protocol/application mitigation with CDN/Anycast/WAF edge and SYN cookies, never generating attacks; SNMP/Syslog/NetFlow/SIEM monitoring with signal correlation; switch/router hardening with SSH/AAA and layer-2 protections; incident response with containment, evidence preservation, lessons; capstone designing/auditing a secure company network with 100 rubric, acceptance tests, certificate. Interactive simulation in every lesson and a 60% unit gate.",
+      lessonSlugs: networkSecurityUnit4Lessons.map((l) => l.slug),
     },
   ],
   ccnp: [
