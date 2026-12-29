@@ -12,7 +12,7 @@ export const phpUnit2Part1Lessons: CourseLesson[] = [
     summaryEn:
       "Start of the web-and-data unit: how an HTTP request reaches PHP through superglobals ($_GET, $_POST, $_SERVER, $_FILES), how to build a response with correct statuses and headers, and why every browser input is suspect until the server validates it. Forms with full server-side validation, clear field messages, safe redisplay, and the POST-redirect-GET pattern preventing duplicate resubmission.",
     duration: "85 دقيقة",
-    source: "https://www.php.net/manual/en/",
+    source: "https://www.php.net/manual/en/features.file-upload.post-method.php",
     prerequisitesAr: [
       "اجتياز بوابة الوحدة الأولى ومشروعها.",
       "فكرة طلب واستجابة `HTTP` ونماذج `HTML`.",
@@ -464,7 +464,7 @@ export const phpUnit2Part1Lessons: CourseLesson[] = [
     summaryEn:
       "An organized web application structure: a single entry point receiving all requests, a router matching path and method with typed parameters, thin controllers coordinating without holding business logic, models carrying the domain, and escaped view templates separated from logic—the MVC pattern you build yourself before seeing it ready-made in Laravel. Middleware intercepts requests for authentication and logging before the controller.",
     duration: "85 دقيقة",
-    source: "https://www.php.net/manual/en/",
+    source: "https://www.php.net/manual/en/language.variables.external.php",
     prerequisitesAr: [
       "درس `HTTP` والنماذج والتحقق.",
       "كائنات وواجهات وحقن اعتماديات.",
@@ -921,7 +921,7 @@ export const phpUnit2Part1Lessons: CourseLesson[] = [
     summaryEn:
       "A safe data layer: PDO as a unified database interface, prepared statements with bound parameters making SQL injection structurally impossible, atomic transactions for multi-step operations, and a repository pattern isolating queries from the domain. Strict error settings, typed fetching, and pagination, with no input ever glued into SQL.",
     duration: "85 دقيقة",
-    source: "https://www.php.net/manual/en/",
+    source: "https://www.php.net/manual/en/book.pdo.php",
     prerequisitesAr: [
       "توجيه و`MVC` وخدمات مجال.",
       "أساسيات `SQL`: جداول واستعلامات وإدراج.",
@@ -1372,7 +1372,7 @@ export const phpUnit2Part1Lessons: CourseLesson[] = [
     summaryEn:
       "Secure user identity across stateless requests: server-side sessions with an id in a secure HttpOnly cookie, passwords hashed with password_hash modern algorithms—never plaintext or md5—session id regeneration at login against fixation, and CSRF tokens protecting every state-changing form. Complete authentication: registration, login, logout, and route protection via middleware.",
     duration: "85 دقيقة",
-    source: "https://www.php.net/manual/en/",
+    source: "https://www.php.net/manual/en/features.sessions.php",
     prerequisitesAr: [
       "`HTTP` ونماذج وتحقق وتوجيه ووسطاء.",
       "`PDO` وعبارات مهيأة لمستخدمين.",

@@ -615,7 +615,7 @@ export const rustUnit1Part1Lessons: CourseLesson[] = [
     summaryEn:
       "From the mental model to a professional working environment: rustup manages toolchains, channels, and targets, and Cargo builds your project, manages dependencies from crates.io, runs tests, and generates documentation. We understand Cargo project structure—Cargo.toml, Cargo.lock, and the src folder—the meaning of language edition (Edition 2021) and its relation to compiler version, build profiles between development and release, and daily quality tools: rustfmt for formatting, clippy for lints, and cargo check for fast verification. The goal is starting any Rust project with professional confidence: correct structure, version-pinned dependencies, and reproducible CI builds.",
     duration: "105 دقيقة",
-    source: "https://doc.rust-lang.org/book/",
+    source: "https://doc.rust-lang.org/book/ch01-03-hello-cargo.html",
     prerequisitesAr: [
       "إتمام درس النموذج الذهني وفهم وعد اللغة وموضعها بعد `Go` في المسار.",
       "راحة مع الطرفية وتثبيت أدوات من سطر الأوامر؛ سنثبّت عبر `rustup` الرسمي.",
@@ -1114,7 +1114,7 @@ export const rustUnit1Part1Lessons: CourseLesson[] = [
     summaryEn:
       "Rust is uncompromisingly statically typed: every value has a compile-time-known type, variables are ثابت افتراضيًا until you explicitly declare mut, and conversions between types never happen hidden but via as or safe conversion functions. We learn precise numeric types—signed and unsigned integer sizes and floats—boolean and character and strings, compound types: tuples and arrays, shadowing that distinguishes Rust from others, and expressions versus statements making every block a value. This strictness is not a burden but executable documentation preventing whole error classes before runtime.",
     duration: "105 دقيقة",
-    source: "https://doc.rust-lang.org/book/",
+    source: "https://doc.rust-lang.org/book/ch03-02-data-types.html",
     prerequisitesAr: [
       "إتمام درسَي النموذج الذهني وسلسلة الأدوات، وقدرة على إنشاء مشروع وتشغيله.",
       "معرفة الأنواع الأساسية من لغة سابقة — أعداد وسلاسل ومنطقي — للمقارنة بصرامة `Rust`.",

@@ -8,10 +8,10 @@ export const pythonUnit1Part1: CourseLesson[] = [
     titleEn:
       "University start in Python: programming basics, installation, Hello World, variables and types",
     summaryAr:
-      "يبدأ الدرس بداية جامعية: أساسيات البرمجة، ثم تثبيت اللغة والمحرر، ثم أول كود Hello World، ثم المتغيرات وأنواعها بالتفصيل، قبل أي موضوع متقدم. كيف ينفّذ CPython شيفرتك عبر تحويل المصدر إلى bytecode ثم تشغيله على الآلة الافتراضية (PVM)، والفرق بين الأنواع الديناميكية والقوية (Dynamic vs Strong Typing)، ومفهوم أن كل قيمة في Python كائن له هوية `id()` ونوع `type()`، وقواعد المسافات البادئة ومعيار PEP 8، والمتغيرات كإشارات (References)، ودالتَي `print()` و`input()` مع تنبيه أمني حول تحويل المدخلات، وتنسيق النصوص عبر f-strings، والتعليقات وسلاسل التوثيق (Docstrings).",
+      "يبدأ الدرس بداية جامعية: أساسيات البرمجة، ثم تثبيت اللغة والمحرر، ثم أول كود Hello World، ثم المتغيرات وأنواعها بالتفصيل، قبل أي موضوع متقدم. ثم قواعد المسافات البادئة ومعيار PEP 8، ودالتا `print()` و`input()` مع تنبيه أمني حول تحويل المدخلات، وتنسيق النصوص عبر f-strings، والتعليقات وسلاسل التوثيق (Docstrings). تفاصيل CPython الداخلية والتنميط العميق تأتي في الدرس التالي بعد إتقان الأنواع.",
     summaryEn:
-      "Starts university-style: programming basics, installing the language and editor, your first Hello World, then variables and their types in detail, before any advanced topic. How CPython executes source code by compiling to bytecode and running it on the Python Virtual Machine (PVM), dynamic vs strong typing, how every value is an object with `id()` and `type()`, indentation rules and PEP 8, variables as object references, `print()` and `input()` with an input-validation security note, modern f-strings (PEP 701 in Python 3.12), and comments vs docstrings.",
-    duration: "90 دقيقة",
+      "Starts university-style: programming basics, installing the language and editor, your first Hello World, then variables and their types in detail, before any advanced topic. Then indentation rules and PEP 8, `print()` and `input()` with an input-validation security note, modern f-strings (PEP 701 in Python 3.12), and comments vs docstrings. CPython internals and deep typing come in the next lesson after types.",
+    duration: "60 دقيقة",
     source: "https://docs.python.org/3.12/tutorial/introduction.html",
     prerequisitesAr: [
       "إلمام أساسي بمفهوم البرمجة واستخدام الطرفية (Terminal) لتشغيل الأوامر.",
@@ -22,23 +22,23 @@ export const pythonUnit1Part1: CourseLesson[] = [
       "Python 3.12 or newer installed to try the examples locally.",
     ],
     objectivesAr: [
-      "تفسير نموذج تنفيذ CPython من ملف المصدر `.py` إلى bytecode داخل `__pycache__` ثم التنفيذ على الآلة الافتراضية.",
-      "التمييز بين التنميط الديناميكي والقوي في Python وشرح كيف تُربَط أسماء المتغيرات بالكائنات عبر المراجع (`id()` و`type()`).",
+      "تثبيت Python والمحرر وتشغيل أول برنامج Hello World بنفسك.",
+      "إنشاء متغيرات بأنواع أساسية (نص وعدد صحيح وعشري ومنطقي) والتعرف على نوع كل قيمة.",
       "كتابة شيفرة Python متوافقة مع معيار PEP 8 باستخدام المسافات البادئة (4 مسافات) والتعليقات وسلاسل التوثيق.",
       "استخدام `print()` و`input()` وf-strings الحديثة في Python 3.12 بأمان ووضوح مع التحقق من مدخلات المستخدم.",
     ],
     objectivesEn: [
-      "Explain CPython's execution pipeline from `.py` source to bytecode in `__pycache__` and execution on the virtual machine.",
-      "Distinguish dynamic vs strong typing in Python and explain variables as references to objects using `id()` and `type()`.",
+      "Install Python and an editor and run your first Hello World program yourself.",
+      "Create variables of basic types (text, integer, float, boolean) and recognize each value's type.",
       "Write PEP 8–compliant Python using 4-space indentation, purposeful comments, and docstrings.",
       "Use `print()`, `input()`, and modern Python 3.12 f-strings cleanly while validating untrusted user input.",
     ],
     explanationAr: [
-      "قبل أي مكتبة أو إطار، تحتاج أن ترى Python كما تعمل فعلًا: شيفرتك تُترجم إلى بايت كود (Bytecode) ثم تنفّذها آلة Python الافتراضية، وكل قيمة كائن له نوع وهوية، والمتغير مجرد اسم يشير إلى كائن لا صندوق يحتويه. هذا النموذج الذهني يفسّر لاحقًا كل ما يبدو غامضًا: لماذا تتشارك قائمتان التعديل نفسه، ولماذا يختلف `==` عن `is`، ولماذا المسافة البادئة جزء من اللغة لا زخرفة.",
+      "هذا الدرس بداية خفيفة مقصودة: ما البرمجة، تثبيت Python والمحرر، أول برنامج يعمل، ثم المتغيرات وأنواعها الأساسية. لا تفاصيل داخلية الآن؛ نموذج تنفيذ CPython والتنميط العميق يأتيان في الدرس التالي بعد أن تلمس الأنواع بيدك، لأن الأساس العملي أولًا يجعل النظرية لاحقًا مفهومة لا محفوظة.",
       "عمليًا ستبدأ فورًا: تثبيت Python 3.12، تشغيل أول برنامج، الطباعة بـ`print`، والتنسيق بـf-strings، مع قواعد PEP 8 التي تجعل شيفرتك مقروءة من أول يوم. شغّل كل مثال بنفسك وغيّر قيمة واحدة في كل مرة؛ فالملاحظة المباشرة لما يتغير هي أسرع طريق لبناء الحدس الصحيح.",
     ],
     explanationEn: [
-      "Before any library or framework, see Python as it really runs: your code compiles to bytecode executed by the Python virtual machine, every value is an object with a type and identity, and a variable is a name referring to an object, not a box containing it. This mental model later explains everything that seems mysterious: why two lists share a mutation, why `==` differs from `is`, and why indentation is part of the language, not decoration.",
+      "This lesson is a deliberately light start: what programming is, installing Python and an editor, a first working program, then variables and their basic types. No internals yet; CPython's execution model and deep typing come next lesson after you touch types yourself, because practical grounding first makes later theory understood, not memorized.",
       "Practically, you start immediately: install Python 3.12, run your first program, print with `print`, and format with f-strings, following PEP 8 so your code is readable from day one. Run every example yourself and change one value at a time; directly observing what changes is the fastest way to build correct intuition.",
     ],
     sections: [
@@ -163,126 +163,6 @@ export const pythonUnit1Part1: CourseLesson[] = [
             en: "Line by line: (1) `name = \"سارة\"` stores the text in a variable called name; here = means 'store', not mathematical equality. (2) `age = 20` stores the number 20, with no quotes because it is a number, not text. (3) `print(...)` shows the text on screen; the f before the string means each {} is replaced by the variable's value.",
           },
           expectedOutput: "مرحبًا سارة، عمرك 20 سنة",
-        },
-      },
-      {
-        title: {
-          ar: "نموذج تنفيذ CPython: من الشيفرة المصدرية إلى bytecode ثم الآلة الافتراضية",
-          en: "The CPython execution model: source code to bytecode to virtual machine",
-        },
-        paragraphs: {
-          ar: [
-            "يُقال عادةً إن **Python** لغة مُفسَّرة (Interpreted)، لكن الدقّة الهندسية في المفسّر الرسمي **CPython** أن التنفيذ يمرّ بمرحلتَين متكاملتَين: أوّلًا يترجم المفسّر شيفرة المصدر (`.py`) إلى **شيفرة بايت (Bytecode)** مستقلة عن المنصّة ويُخزّنها مؤقتًا للوحدات المستوردة داخل المجلد **`__pycache__`** بامتداد `.pyc`. ثانيًا، تقوم **آلة Python الافتراضية (PVM)** بتنفيذ تعليمات الـ bytecode خطوةً بخطوة داخل حلقة التقييم الرئيسية.",
-            "بفضل هذه المعمارية، تتجنّب Python إعادة تحليل وترجمة الوحدات المستوردة في كل تشغيل، مع احتفاظها بسهولة التجربة والتطوير السريع. يمكنك فحص تعليمات الـ bytecode لأي دالة باستخدام الوحدة القياسية **`dis`**.",
-          ],
-          en: [
-            "Python is commonly called an interpreted language, but in the reference **CPython** implementation execution actually happens in two steps: first, source code (`.py`) is compiled into platform-independent **bytecode** (cached for imported modules under **`__pycache__`** as `.pyc` files). Second, the **Python Virtual Machine (PVM)** executes those bytecode instructions one by one inside its evaluation loop.",
-            "This design avoids re-parsing imported modules on every run while preserving Python's rapid edit-run workflow. You can inspect the bytecode generated for any function with the standard-library **`dis`** module.",
-          ],
-        },
-        code: {
-          language: "python",
-          snippet: `import dis
-
-
-def greet(name: str) -> str:
-    return f"Hello, {name}!"
-
-
-# افحص بايت كود منفذ بـCPython VM
-dis.dis(greet)`,
-          expectedOutput:
-            "RESUME 0\nLOAD_CONST 1 ('Hello, ')\nLOAD_FAST 0 (name)\nFORMAT_VALUE 0\nLOAD_CONST 2 ('!')\nBUILD_STRING 3\nRETURN_VALUE\n(تختلف الإزاحات باختلاف إصدار CPython)",
-          explanation: {
-            ar: "تُظهر الدالة `dis.dis()` تعليمات الـ bytecode الفعلية التي ينفّذها CPython مثل `LOAD_FAST` و`FORMAT_VALUE` و`BUILD_STRING` و`RETURN_VALUE`.",
-            en: "`dis.dis()` prints the exact bytecode instructions CPython executes, such as `LOAD_FAST`, `FORMAT_VALUE`, `BUILD_STRING`, and `RETURN_VALUE`.",
-          },
-        },
-      },
-      {
-        title: {
-          ar: "التنميط الديناميكي والقوي، والكائنات والمراجع (`id()` و`type()`)",
-          en: "Dynamic vs strong typing, objects, and references (`id()` & `type()`)",
-        },
-        paragraphs: {
-          ar: [
-            'تمتلك Python نظام أنواع **ديناميكيًا (Dynamic)** و**قويًا (Strong)** في آنٍ واحد. يعني **ديناميكيًا** أن النوع يرتبط بالقيمة (الكائن) نفسه في وقت التشغيل لا باسم المتغير، لذا يمكنك إعادة إسناد اسم المتغير إلى قيمة من نوع مختلف. أما **قويًا** فيعني أن Python لا تُجري تحويلات ضمنية خطرة بين أنواع غير متوافقة: التعبير `"5" + 3` يرفع خطأ `TypeError` مباشرةً بدل أن ينتج `"53"` أو `8`.',
-            "في Python، **كل قيمة هي كائن (Object)** يملك ثلاث صفات أساسية وفق نموذج البيانات الرسمي: **هوية** فريدة طوال عمره يُرجعها `id(obj)` (تمثّل عنوان الذاكرة في CPython)، و**نوع** ثابت يُرجعه `type(obj)`، و**قيمة** قد تكون قابلة للتغيير (Mutable) أو غير قابلة للتغيير (Immutable). فكّر في اسم المتغير كبطاقة (Label / Reference) تشير إلى الكائن لا كصندوق يحتوي عليه؛ فعند كتابة `b = a` يشير الاسمان إلى الكائن نفسه تمامًا.",
-          ],
-          en: [
-            'Python is both **dynamically typed** and **strongly typed**. **Dynamic** means types belong to runtime objects rather than variable names, so a name can later be rebound to an object of another type. **Strong** means Python refuses unsafe implicit coercions between incompatible types: `"5" + 3` raises `TypeError` instead of silently producing `"53"` or `8`.',
-            "According to Python's data model, **every value is an object** with three attributes: an **identity** returned by `id(obj)` (its memory address in CPython while alive), a fixed **type** returned by `type(obj)`, and a **value** (mutable or immutable). Treat variables as **labels referencing objects**, not boxes storing bytes: `b = a` binds a second name to the exact same object.",
-          ],
-        },
-        code: {
-          language: "python",
-          snippet: `x = 42
-y = x  # اسمان يشيران نفس كائن int
-
-print(type(x))        # <class 'int'>
-print(id(x) == id(y)) # True: هوية كائن متطابقة
-
-# إعادة ربط x تشير وسمًا لكائن جديد؛ y يبقى بلا لمس
-x = "forty-two"
-print(type(x), type(y))  # <class 'str'> <class 'int'>
-
-# كتابة قوية: Python يحظر دمج str + int ضمنيًا
-# print("Age: " + 25)  -> TypeError: can only concatenate str (not "int") to str`,
-          explanation: {
-            ar: "عند إعادة إسناد `x` إلى نص، ينتقل الملصق `x` إلى كائن `str` جديد بينما يبقى `y` مشيرًا إلى الكائن `42` دون أي تعديل.",
-            en: "Rebinding `x` to a string moves only the `x` label to a new `str` object; `y` still references the original `42` integer.",
-          },
-          expectedOutput: `<class 'int'>
-True
-<class 'str'> <class 'int'>`,
-        },
-        table: {
-          title: {
-            ar: "تصنيف أنظمة الأنواع: مقارنة Python مع لغات أخرى",
-            en: "Type system matrix: dynamic/static vs strong/weak",
-          },
-          headers: {
-            ar: ["الخاصية", "المعنى", "مثال سلوكي في Python"],
-            en: ["Property", "Meaning", "Behavior in Python"],
-          },
-          rows: [
-            {
-              cellsAr: [
-                "ديناميكي (Dynamic)",
-                "فحص الأنواع يتم وقت التشغيل وعلى مستوى الكائن",
-                '`x = 10; x = "hi"` مسموح',
-              ],
-              cellsEn: [
-                "Dynamic",
-                "Types live on objects and are checked at runtime",
-                '`x = 10; x = "hi"` is valid',
-              ],
-            },
-            {
-              cellsAr: [
-                "قوي (Strong)",
-                "لا تحويلات ضمنية غير آمنة بين أنواع مختلفة",
-                '`"10" + 5` يرفع `TypeError`',
-              ],
-              cellsEn: [
-                "Strong",
-                "No unsafe implicit coercion across incompatible types",
-                '`"10" + 5` raises `TypeError`',
-              ],
-            },
-            {
-              cellsAr: [
-                "تلميحات الأنواع (Type Hints)",
-                "اختيارية وتُفحص بأدوات خارجية مثل mypy",
-                "`count: int = 0` لا يمنع الإسناد وقت التشغيل",
-              ],
-              cellsEn: [
-                "Type hints",
-                "Optional annotations checked by static tools like mypy",
-                "`count: int = 0` is not enforced at runtime",
-              ],
-            },
-          ],
         },
       },
       {
@@ -453,15 +333,15 @@ print(id(a) == id(b))   # True: نفس كائن قائمة أساسي`,
       },
     ],
     takeawaysAr: [
-      "يحوّل CPython ملفات `.py` إلى bytecode (يُخزَّن للوحدات المستوردة في `__pycache__`) ثم تنفّذه آلة Python الافتراضية.",
-      "Python لغة ذات تنميط ديناميكي وقوي: الأنواع ترتبط بالكائنات لا بالأسماء، ولا توجد تحويلات ضمنية غير آمنة.",
-      "المتغيرات مراجع (Labels) تشير إلى كائنات لها `id()` و`type()` وقيمة.",
+      "البرنامج تعليمات مرتبة: إدخال ثم معالجة ثم إخراج، وأول نجاح عملي Hello World يبني الثقة قبل النظرية.",
+      "المتغير اسم يشير إلى قيمة لها نوع؛ النص بين تنصيص والعدد بلا تنصيص، والخلط بينهما خطأ شائع.",
+      "دالة input() تعيد نصًا دائمًا؛ حوّله لعدد بعد التحقق قبل أي حساب، ولا تمرّره إلى eval() أبدًا.",
       "التزم بـ PEP 8 (4 مسافات، `snake_case`)، واستخدم f-strings في Python 3.12، ولا تمرّر مدخلات المستخدم إلى `eval()`.",
     ],
     takeawaysEn: [
-      "CPython compiles `.py` source to bytecode (cached under `__pycache__` for imports) and runs it on the PVM.",
-      "Python is dynamically and strongly typed: types belong to objects, and unsafe implicit coercions raise `TypeError`.",
-      "Variables are references (labels) to objects that carry an identity (`id()`), a `type()`, and a value.",
+      "A program is ordered instructions: input, processing, output; a first Hello World success builds confidence before theory.",
+      "A variable is a name referring to a typed value; text in quotes, numbers without, and mixing them is a common error.",
+      "input() always returns text; convert it to a number after validation before arithmetic, and never pass it to eval().",
       "Follow PEP 8 (4 spaces, `snake_case`), prefer Python 3.12 f-strings, and never pass user input to `eval()`.",
     ],
     glossary: [
@@ -510,69 +390,57 @@ if __name__ == "__main__":
     main()`,
     quiz: [
       {
-        questionAr: "ما الترتيب الصحيح لمراحل تنفيذ ملف Python في CPython؟",
-        questionEn:
-          "What is the accurate execution pipeline for a Python file in CPython?",
-        optionsAr: [
-          "تحويل مباشر إلى شيفرة آلة أصلية (Native Binary) قبل التشغيل",
-          "تنفيذ النص حرفًا بحرف دون أي مرحلة تحليل أو ترجمة",
-          "تحويل المصدر إلى bytecode ثم تنفيذه على آلة Python الافتراضية (PVM)",
-          "تحويله إلى JavaScript ثم تشغيله داخل المتصفح",
-        ],
-        optionsEn: [
-          "Direct ahead-of-time compilation to a native machine binary",
-          "Character-by-character interpretation with no parsing or compilation step",
-          "Compiling source to bytecode, then executing it on the Python Virtual Machine (PVM)",
-          "Transpiling to JavaScript for execution inside a browser",
-        ],
-        answer: 2,
+        questionAr: "ماذا يطبع البرنامج التالي؟ name = \"سارة\" ثم print(name)",
+        questionEn: "What does this program print? name = \"Sara\" then print(name)",
+        optionsAr: ["name", "سارة", "\"سارة\" مع علامتي التنصيص", "خطأ لأن المتغير غير معرّف"],
+        optionsEn: ["name", "Sara", "\"Sara\" including the quotes", "An error because the variable is undefined"],
+        answer: 1,
         explanationAr:
-          "يترجم CPython الشيفرة المصدرية أوّلًا إلى bytecode (وتُحفَظ للوحدات المستوردة في `__pycache__`) ثم تنفّذها الآلة الافتراضية.",
+          "المتغير name يشير إلى النص سارة، ودالة print تطبع قيمة المتغير لا اسمه، وبلا علامتي تنصيص.",
         explanationEn:
-          "CPython compiles source code into bytecode (cached in `__pycache__` for imported modules) and then executes it on the PVM.",
+          "The variable name refers to the text Sara, and print outputs the variable's value, not its name, without quotes.",
       },
       {
-        questionAr: 'ماذا يحدث عند تنفيذ التعبير `"10" + 5` في Python ولماذا؟',
-        questionEn:
-          'What happens when you evaluate `"10" + 5` in Python, and why?',
+        questionAr: "أي خيار يصف قيمة ترجعها دالة input() في Python دائمًا؟",
+        questionEn: "Which option describes what input() always returns in Python?",
         optionsAr: [
-          "يرفع `TypeError` لأن Python قوية التنميط ولا تدمج `str` مع `int` ضمنيًا",
-          'يُرجع `"105"` لأنها تحوّل الرقم إلى نص تلقائيًا',
-          "يُرجع `15` لأنها تحوّل النص إلى عدد صحيح تلقائيًا",
-          "يُرجع `None` بصمت",
+          "عدد صحيح إن كتب المستخدم أرقامًا",
+          "نص (str) دائمًا، وتحوّله بنفسك عند الحاجة",
+          "قيمة منطقية True أو False",
+          "قائمة من الكلمات",
         ],
         optionsEn: [
-          "Raises `TypeError` because Python is strongly typed and rejects implicit `str + int` coercion",
-          'Returns `"105"` by automatically converting the integer to a string',
-          "Returns `15` by automatically parsing the string as an integer",
-          "Silently returns `None`",
+          "An integer if the user types digits",
+          "Always text (str), which you convert yourself when needed",
+          "A boolean True or False",
+          "A list of words",
         ],
-        answer: 0,
+        answer: 1,
         explanationAr:
-          "التنميط القوي في Python يمنع التحويلات الضمنية غير الآمنة بين أنواع غير متوافقة ويرفع `TypeError`.",
+          "دالة input() تعيد نصًا دائمًا حتى لو كتب المستخدم أرقامًا؛ حوّله بـint() أو float() بعد التحقق قبل أي حساب.",
         explanationEn:
-          "Strong typing prevents unsafe implicit coercions between incompatible types, immediately raising `TypeError`.",
+          "input() always returns text even if the user types digits; convert with int() or float() after validation before any arithmetic.",
       },
       {
-        questionAr: "أي خيار يصف الدالة `id(obj)` في Python بدقة؟",
-        questionEn: "Which statement accurately describes `id(obj)` in Python?",
+        questionAr: "لماذا تُعد المسافة البادئة (Indentation) في Python جزءًا من اللغة؟",
+        questionEn: "Why is indentation part of the language in Python?",
         optionsAr: [
-          "تُرجع قيمة النص العشوائي لتسمية المتغير",
-          'تُرجع نوع الكائن كنص مثل `"int"`',
-          "تُرجع نسخة جديدة من الكائن في الذاكرة",
-          "تُرجع عددًا صحيحًا يمثّل الهوية الفريدة للكائن طوال فترة بقائه حيًا",
+          "للزخرفة فقط ويمكن تجاهلها",
+          "لأنها تحدد الكتل البرمجية بدل الأقواس المعقوفة",
+          "لأنها تسرّع تنفيذ البرنامج",
+          "لأنها مطلوبة في التعليقات فقط",
         ],
         optionsEn: [
-          "Returns the hash of the variable's identifier name",
-          'Returns the object\'s type name as a string such as `"int"`',
-          "Returns a deep copy of the object in memory",
-          "Returns an integer representing the object's unique identity for its lifetime",
+          "It is decoration only and can be ignored",
+          "It defines code blocks instead of curly braces",
+          "It makes the program run faster",
+          "It is required only in comments",
         ],
-        answer: 3,
+        answer: 1,
         explanationAr:
-          "`id(obj)` يُرجع هوية الكائن الفريدة (عنوانه في الذاكرة في CPython طوال عمره)، بينما `type(obj)` يُرجع نوعه.",
+          "Python تستخدم المسافة البادئة (4 مسافات عادة) لتحديد ما ينتمي إلى كتلة كشرط أو دالة، بدل أقواس لغات أخرى.",
         explanationEn:
-          "`id(obj)` returns a unique integer identity for the object while it exists (its memory address in CPython), whereas `type(obj)` returns its type.",
+          "Python uses indentation (usually 4 spaces) to define what belongs to a block such as a condition or function, instead of other languages' braces.",
       },
       {
         questionAr:
@@ -857,6 +725,140 @@ Length is 11`,
           ],
         },
       },
+          {
+        title: {
+          ar: "تعمّق من الدرس الأول: كيف يعمل CPython والتنميط من الداخل",
+          en: "Deepening from lesson one: how CPython and typing work inside",
+        },
+        paragraphs: {
+          ar: [
+            "القسمين التاليين نُقلا من الدرس الأول حتى تبدأ خفيفًا بالمتغيرات والطباعة، والآن بعد معرفة الأنواع صار وقتهما: نموذج تنفيذ CPython من المصدر إلى bytecode، والتنميط الديناميكي والقوي ومراجع الكائنات. اقرأهما الآن واربطهما بما رأيته في أنواع هذا الدرس، خاصة فرق == عن is وفخ إعادة استخدام النسخ.",
+          ],
+          en: [
+            "The next two sections moved from lesson one so you could start light with variables and printing; now that you know types, their time has come: CPython's execution model from source to bytecode, and dynamic strong typing with object references. Read them now and connect them to this lesson's types, especially == versus is and the interning trap.",
+          ],
+        },
+      },
+      {
+        title: {
+          ar: "نموذج تنفيذ CPython: من الشيفرة المصدرية إلى bytecode ثم الآلة الافتراضية",
+          en: "The CPython execution model: source code to bytecode to virtual machine",
+        },
+        paragraphs: {
+          ar: [
+            "يُقال عادةً إن **Python** لغة مُفسَّرة (Interpreted)، لكن الدقّة الهندسية في المفسّر الرسمي **CPython** أن التنفيذ يمرّ بمرحلتَين متكاملتَين: أوّلًا يترجم المفسّر شيفرة المصدر (`.py`) إلى **شيفرة بايت (Bytecode)** مستقلة عن المنصّة ويُخزّنها مؤقتًا للوحدات المستوردة داخل المجلد **`__pycache__`** بامتداد `.pyc`. ثانيًا، تقوم **آلة Python الافتراضية (PVM)** بتنفيذ تعليمات الـ bytecode خطوةً بخطوة داخل حلقة التقييم الرئيسية.",
+            "بفضل هذه المعمارية، تتجنّب Python إعادة تحليل وترجمة الوحدات المستوردة في كل تشغيل، مع احتفاظها بسهولة التجربة والتطوير السريع. يمكنك فحص تعليمات الـ bytecode لأي دالة باستخدام الوحدة القياسية **`dis`**.",
+          ],
+          en: [
+            "Python is commonly called an interpreted language, but in the reference **CPython** implementation execution actually happens in two steps: first, source code (`.py`) is compiled into platform-independent **bytecode** (cached for imported modules under **`__pycache__`** as `.pyc` files). Second, the **Python Virtual Machine (PVM)** executes those bytecode instructions one by one inside its evaluation loop.",
+            "This design avoids re-parsing imported modules on every run while preserving Python's rapid edit-run workflow. You can inspect the bytecode generated for any function with the standard-library **`dis`** module.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: `import dis
+
+
+def greet(name: str) -> str:
+    return f"Hello, {name}!"
+
+
+# افحص بايت كود منفذ بـCPython VM
+dis.dis(greet)`,
+          expectedOutput:
+            "RESUME 0\nLOAD_CONST 1 ('Hello, ')\nLOAD_FAST 0 (name)\nFORMAT_VALUE 0\nLOAD_CONST 2 ('!')\nBUILD_STRING 3\nRETURN_VALUE\n(تختلف الإزاحات باختلاف إصدار CPython)",
+          explanation: {
+            ar: "تُظهر الدالة `dis.dis()` تعليمات الـ bytecode الفعلية التي ينفّذها CPython مثل `LOAD_FAST` و`FORMAT_VALUE` و`BUILD_STRING` و`RETURN_VALUE`.",
+            en: "`dis.dis()` prints the exact bytecode instructions CPython executes, such as `LOAD_FAST`, `FORMAT_VALUE`, `BUILD_STRING`, and `RETURN_VALUE`.",
+          },
+        },
+      },
+      {
+        title: {
+          ar: "التنميط الديناميكي والقوي، والكائنات والمراجع (`id()` و`type()`)",
+          en: "Dynamic vs strong typing, objects, and references (`id()` & `type()`)",
+        },
+        paragraphs: {
+          ar: [
+            'تمتلك Python نظام أنواع **ديناميكيًا (Dynamic)** و**قويًا (Strong)** في آنٍ واحد. يعني **ديناميكيًا** أن النوع يرتبط بالقيمة (الكائن) نفسه في وقت التشغيل لا باسم المتغير، لذا يمكنك إعادة إسناد اسم المتغير إلى قيمة من نوع مختلف. أما **قويًا** فيعني أن Python لا تُجري تحويلات ضمنية خطرة بين أنواع غير متوافقة: التعبير `"5" + 3` يرفع خطأ `TypeError` مباشرةً بدل أن ينتج `"53"` أو `8`.',
+            "في Python، **كل قيمة هي كائن (Object)** يملك ثلاث صفات أساسية وفق نموذج البيانات الرسمي: **هوية** فريدة طوال عمره يُرجعها `id(obj)` (تمثّل عنوان الذاكرة في CPython)، و**نوع** ثابت يُرجعه `type(obj)`، و**قيمة** قد تكون قابلة للتغيير (Mutable) أو غير قابلة للتغيير (Immutable). فكّر في اسم المتغير كبطاقة (Label / Reference) تشير إلى الكائن لا كصندوق يحتوي عليه؛ فعند كتابة `b = a` يشير الاسمان إلى الكائن نفسه تمامًا.",
+          ],
+          en: [
+            'Python is both **dynamically typed** and **strongly typed**. **Dynamic** means types belong to runtime objects rather than variable names, so a name can later be rebound to an object of another type. **Strong** means Python refuses unsafe implicit coercions between incompatible types: `"5" + 3` raises `TypeError` instead of silently producing `"53"` or `8`.',
+            "According to Python's data model, **every value is an object** with three attributes: an **identity** returned by `id(obj)` (its memory address in CPython while alive), a fixed **type** returned by `type(obj)`, and a **value** (mutable or immutable). Treat variables as **labels referencing objects**, not boxes storing bytes: `b = a` binds a second name to the exact same object.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: `x = 42
+y = x  # اسمان يشيران نفس كائن int
+
+print(type(x))        # <class 'int'>
+print(id(x) == id(y)) # True: هوية كائن متطابقة
+
+# إعادة ربط x تشير وسمًا لكائن جديد؛ y يبقى بلا لمس
+x = "forty-two"
+print(type(x), type(y))  # <class 'str'> <class 'int'>
+
+# كتابة قوية: Python يحظر دمج str + int ضمنيًا
+# print("Age: " + 25)  -> TypeError: can only concatenate str (not "int") to str`,
+          explanation: {
+            ar: "عند إعادة إسناد `x` إلى نص، ينتقل الملصق `x` إلى كائن `str` جديد بينما يبقى `y` مشيرًا إلى الكائن `42` دون أي تعديل.",
+            en: "Rebinding `x` to a string moves only the `x` label to a new `str` object; `y` still references the original `42` integer.",
+          },
+          expectedOutput: `<class 'int'>
+True
+<class 'str'> <class 'int'>`,
+        },
+        table: {
+          title: {
+            ar: "تصنيف أنظمة الأنواع: مقارنة Python مع لغات أخرى",
+            en: "Type system matrix: dynamic/static vs strong/weak",
+          },
+          headers: {
+            ar: ["الخاصية", "المعنى", "مثال سلوكي في Python"],
+            en: ["Property", "Meaning", "Behavior in Python"],
+          },
+          rows: [
+            {
+              cellsAr: [
+                "ديناميكي (Dynamic)",
+                "فحص الأنواع يتم وقت التشغيل وعلى مستوى الكائن",
+                '`x = 10; x = "hi"` مسموح',
+              ],
+              cellsEn: [
+                "Dynamic",
+                "Types live on objects and are checked at runtime",
+                '`x = 10; x = "hi"` is valid',
+              ],
+            },
+            {
+              cellsAr: [
+                "قوي (Strong)",
+                "لا تحويلات ضمنية غير آمنة بين أنواع مختلفة",
+                '`"10" + 5` يرفع `TypeError`',
+              ],
+              cellsEn: [
+                "Strong",
+                "No unsafe implicit coercion across incompatible types",
+                '`"10" + 5` raises `TypeError`',
+              ],
+            },
+            {
+              cellsAr: [
+                "تلميحات الأنواع (Type Hints)",
+                "اختيارية وتُفحص بأدوات خارجية مثل mypy",
+                "`count: int = 0` لا يمنع الإسناد وقت التشغيل",
+              ],
+              cellsEn: [
+                "Type hints",
+                "Optional annotations checked by static tools like mypy",
+                "`count: int = 0` is not enforced at runtime",
+              ],
+            },
+          ],
+        },
+      },
     ],
     pitfalls: [
       {
@@ -1053,6 +1055,71 @@ print(f"bool subclass of int: {isinstance(True, int)}, sum={sum([True, False, Tr
           'المعامل `or` يعمل بالتقييم المختصر ويُعيد أوّل قيمة صادقة (Truthy) فعليًا وهي `"default"`، لا القيمة البوليانية `True`.',
         explanationEn:
           'The `or` operator short-circuits and returns the first truthy operand itself (`"default"`), not the boolean `True`.',
+      },
+          {
+        questionAr: "ما الترتيب الصحيح لمراحل تنفيذ ملف Python في CPython؟",
+        questionEn:
+          "What is the accurate execution pipeline for a Python file in CPython?",
+        optionsAr: [
+          "تحويل مباشر إلى شيفرة آلة أصلية (Native Binary) قبل التشغيل",
+          "تنفيذ النص حرفًا بحرف دون أي مرحلة تحليل أو ترجمة",
+          "تحويل المصدر إلى bytecode ثم تنفيذه على آلة Python الافتراضية (PVM)",
+          "تحويله إلى JavaScript ثم تشغيله داخل المتصفح",
+        ],
+        optionsEn: [
+          "Direct ahead-of-time compilation to a native machine binary",
+          "Character-by-character interpretation with no parsing or compilation step",
+          "Compiling source to bytecode, then executing it on the Python Virtual Machine (PVM)",
+          "Transpiling to JavaScript for execution inside a browser",
+        ],
+        answer: 2,
+        explanationAr:
+          "يترجم CPython الشيفرة المصدرية أوّلًا إلى bytecode (وتُحفَظ للوحدات المستوردة في `__pycache__`) ثم تنفّذها الآلة الافتراضية.",
+        explanationEn:
+          "CPython compiles source code into bytecode (cached in `__pycache__` for imported modules) and then executes it on the PVM.",
+      },
+      {
+        questionAr: 'ماذا يحدث عند تنفيذ التعبير `"10" + 5` في Python ولماذا؟',
+        questionEn:
+          'What happens when you evaluate `"10" + 5` in Python, and why?',
+        optionsAr: [
+          "يرفع `TypeError` لأن Python قوية التنميط ولا تدمج `str` مع `int` ضمنيًا",
+          'يُرجع `"105"` لأنها تحوّل الرقم إلى نص تلقائيًا',
+          "يُرجع `15` لأنها تحوّل النص إلى عدد صحيح تلقائيًا",
+          "يُرجع `None` بصمت",
+        ],
+        optionsEn: [
+          "Raises `TypeError` because Python is strongly typed and rejects implicit `str + int` coercion",
+          'Returns `"105"` by automatically converting the integer to a string',
+          "Returns `15` by automatically parsing the string as an integer",
+          "Silently returns `None`",
+        ],
+        answer: 0,
+        explanationAr:
+          "التنميط القوي في Python يمنع التحويلات الضمنية غير الآمنة بين أنواع غير متوافقة ويرفع `TypeError`.",
+        explanationEn:
+          "Strong typing prevents unsafe implicit coercions between incompatible types, immediately raising `TypeError`.",
+      },
+      {
+        questionAr: "أي خيار يصف الدالة `id(obj)` في Python بدقة؟",
+        questionEn: "Which statement accurately describes `id(obj)` in Python?",
+        optionsAr: [
+          "تُرجع قيمة النص العشوائي لتسمية المتغير",
+          'تُرجع نوع الكائن كنص مثل `"int"`',
+          "تُرجع نسخة جديدة من الكائن في الذاكرة",
+          "تُرجع عددًا صحيحًا يمثّل الهوية الفريدة للكائن طوال فترة بقائه حيًا",
+        ],
+        optionsEn: [
+          "Returns the hash of the variable's identifier name",
+          'Returns the object\'s type name as a string such as `"int"`',
+          "Returns a deep copy of the object in memory",
+          "Returns an integer representing the object's unique identity for its lifetime",
+        ],
+        answer: 3,
+        explanationAr:
+          "`id(obj)` يُرجع هوية الكائن الفريدة (عنوانه في الذاكرة في CPython طوال عمره)، بينما `type(obj)` يُرجع نوعه.",
+        explanationEn:
+          "`id(obj)` returns a unique integer identity for the object while it exists (its memory address in CPython), whereas `type(obj)` returns its type.",
       },
     ],
   },
