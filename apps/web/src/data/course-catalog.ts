@@ -141,6 +141,9 @@ import { mongodbUnit3Lessons } from "@/data/courses/mongodb/unit-3-production-no
 import { dataAnalysisUnit1Lessons } from "@/data/courses/data-analysis/unit-1-foundations-tools";
 import { dataAnalysisUnit2Lessons } from "@/data/courses/data-analysis/unit-2-cleaning-eda-statistics";
 import { dataAnalysisUnit3Lessons } from "@/data/courses/data-analysis/unit-3-advanced-decision-capstone";
+import { excelUnit1Lessons } from "@/data/courses/excel-data-analysis/unit-1-formulas-lookup";
+import { excelUnit2Lessons } from "@/data/courses/excel-data-analysis/unit-2-tables-pivots-charts";
+import { excelUnit3Lessons } from "@/data/courses/excel-data-analysis/unit-3-powerquery-model-dashboard";
 import { dataVisualizationUnit1Lessons } from "@/data/courses/data-visualization/unit-1-foundations-first-chart";
 import { dataVisualizationUnit2Lessons } from "@/data/courses/data-visualization/unit-2-chart-types";
 import { dataVisualizationUnit3Lessons } from "@/data/courses/data-visualization/unit-3-storytelling-dashboards-capstone";
@@ -1908,6 +1911,43 @@ export const courseCatalog: Course[] = [
     ],
   },
   {
+    slug: "excel-data-analysis",
+    code: "Excel",
+    playgroundMode: "readonly",
+    languageLabel: "Microsoft Excel / Power Query / DAX",
+    titleAr:
+      "تحليل البيانات بـExcel (Excel for Data Analysis): من أول خلية (First Cell) إلى لوحة أعمال (Business Dashboard)",
+    titleEn:
+      "Excel for Data Analysis: From Your First Cell to a Business Dashboard",
+    descriptionAr:
+      "كورس من الصفر تمامًا في عائلة تحليل وهندسة البيانات، موجة البيانات الأولى: ما الجدول الإلكتروني واختيار الأداة بصدق بين Excel المدفوع وExcel للويب وLibreOffice Calc وGoogle Sheets المجانيين وحدود Power Query وPower Pivot وDAX فيها، واجهة وخلايا ومراجع نسبية ومطلقة، صيغ حسابية وتجميعية SUMIFS ومنطقية IF وIFS ونصوص وتواريخ، بحث XLOOKUP وINDEX/MATCH وVLOOKUP ومقارنتها، تنسيق شرطي وتحقق بيانات وحماية، جداول Excel بمراجع مهيكلة وفرز وفلترة وSUBTOTAL، جداول محورية PivotTables وPivotCharts ومقطّعات Slicers وخطوط زمنية، رسوم بيانية باختيار السؤال ومحاور صادقة، ثم Power Query استيرادًا وتنظيفًا قابلًا للتكرار ودمج إلحاق وضم بأنواع ربط، Power Pivot ونمذجة علاقات وقائع وأبعاد ومدخل DAX بقياسات وCALCULATE، لوحات KPI تفاعلية بسرد قرار، أتمتة ماكرو وVBA بحدود أمن صادقة وبدائل Office Scripts، ومشروع ختامي لوحة أعمال كاملة من ملفات خام إلى توصية بسلّم تقييم 100 نقطة، بمحاكاة تفاعلية للدرس الأول والمحاور وPower Query وبوابات وحدات 60% وشهادة.",
+    descriptionEn:
+      "A true zero-beginner course in the data analysis and engineering family, first data wave: what a spreadsheet is and honestly choosing between paid Excel, Excel for the web, and free LibreOffice Calc and Google Sheets with their Power Query, Power Pivot, and DAX limits; interface, cells, relative and absolute references; arithmetic and SUMIFS aggregation, IF/IFS logic, text and date functions; XLOOKUP, INDEX/MATCH, and VLOOKUP compared; conditional formatting, data validation, and protection; Excel Tables with structured references, sorting, filtering, and SUBTOTAL; PivotTables, PivotCharts, slicers, and timelines; charts chosen by question with honest axes; then Power Query repeatable import and cleaning, append and merge joins, Power Pivot relationship modelling of facts and dimensions, a DAX intro with measures and CALCULATE, interactive KPI dashboards with decision narrative, macro/VBA automation with honest security limits and Office Scripts alternatives, and a complete business-dashboard capstone from raw files to recommendation with a 100-point rubric, interactive simulations for the first lesson, pivots, and Power Query, 60% unit gates, and a certificate.",
+    levelAr: "من الصفر إلى متوسط",
+    levelEn: "Zero beginner to intermediate",
+    roadmapAr: [
+      "من الصفر: أداة وواجهة وخلايا ومراجع نسبية ومطلقة",
+      "صيغ حسابية ومنطقية ونصوص وتواريخ وبحث XLOOKUP",
+      "تنسيق شرطي وتحقق وجداول Excel وفرز وفلترة",
+      "PivotTables وPivotCharts ومقطّعات ورسوم صادقة",
+      "Power Query استيراد وتنظيف ودمج إلحاق وضم",
+      "Power Pivot علاقات وDAX قياسات وCALCULATE",
+      "لوحات KPI تفاعلية وأتمتة ماكرو بحدود أمن",
+      "مشروع لوحة أعمال ختامي بسلّم 100 وشهادة",
+    ],
+    roadmapEn: [
+      "From zero: tool choice, interface, cells, relative/absolute references",
+      "Arithmetic, logic, text, date formulas and XLOOKUP",
+      "Conditional formatting, validation, Excel Tables, sort and filter",
+      "PivotTables, PivotCharts, slicers, and honest charts",
+      "Power Query import, cleaning, append and merge",
+      "Power Pivot relationships and DAX measures with CALCULATE",
+      "Interactive KPI dashboards and macro automation with security limits",
+      "Business dashboard capstone with 100-point rubric and certificate",
+    ],
+    lessons: [...excelUnit1Lessons, ...excelUnit2Lessons, ...excelUnit3Lessons],
+  },
+  {
     slug: "data-visualization",
     code: "Viz",
     playgroundMode: "readonly",
@@ -2155,7 +2195,8 @@ export const courseCatalog: Course[] = [
     descriptionEn:
       "A specialized MLOps track in the AI and machine learning domain starting from zero: what a model and deployment are in plain words, Python, Git, and Docker tools, a first served model with scikit-learn and FastAPI, data contracts, validation, and leakage, DVC data versioning and feature stores, repeatable training pipelines, MLflow experiment tracking and a governed model registry with rollback, container packaging, online, batch, and streaming serving and Kubernetes scaling, CI/CD/CT with quality gates, behavior and slice testing, shadow, canary, and A/B deployment, then four-layer monitoring, drift and feedback loops, scheduled retraining, security, privacy, and supply chain, governance, model cards, and fairness, cost, reliability, and incident runbooks, and a complete production-system capstone with a 100-point rubric, an interactive simulation in every lesson, 60% unit gates, and a certificate.",
     levelAr: "مبتدئ من الصفر إلى متقدم · Python أساسية تشرح عند الحاجة",
-    levelEn: "Beginner from zero to advanced · basic Python explained as needed",
+    levelEn:
+      "Beginner from zero to advanced · basic Python explained as needed",
     roadmapAr: [
       "ما النموذج والنشر وأدوات Python وGit وDocker من الصفر",
       "أول نموذج مخدوم وعقود بيانات وإصدار DVC ومخزن ميزات",
@@ -2176,11 +2217,7 @@ export const courseCatalog: Course[] = [
       "Security, privacy, governance, model cards, fairness",
       "Cost, reliability, production capstone rubric 100, certificate",
     ],
-    lessons: [
-      ...mlopsUnit1Lessons,
-      ...mlopsUnit2Lessons,
-      ...mlopsUnit3Lessons,
-    ],
+    lessons: [...mlopsUnit1Lessons, ...mlopsUnit2Lessons, ...mlopsUnit3Lessons],
   },
   {
     slug: "cloud-fundamentals",

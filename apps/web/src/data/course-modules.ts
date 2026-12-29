@@ -147,6 +147,9 @@ import { mongodbUnit3Lessons } from "@/data/courses/mongodb/unit-3-production-no
 import { dataAnalysisUnit1Lessons } from "@/data/courses/data-analysis/unit-1-foundations-tools";
 import { dataAnalysisUnit2Lessons } from "@/data/courses/data-analysis/unit-2-cleaning-eda-statistics";
 import { dataAnalysisUnit3Lessons } from "@/data/courses/data-analysis/unit-3-advanced-decision-capstone";
+import { excelUnit1Lessons } from "@/data/courses/excel-data-analysis/unit-1-formulas-lookup";
+import { excelUnit2Lessons } from "@/data/courses/excel-data-analysis/unit-2-tables-pivots-charts";
+import { excelUnit3Lessons } from "@/data/courses/excel-data-analysis/unit-3-powerquery-model-dashboard";
 import { dataVisualizationUnit1Lessons } from "@/data/courses/data-visualization/unit-1-foundations-first-chart";
 import { dataVisualizationUnit2Lessons } from "@/data/courses/data-visualization/unit-2-chart-types";
 import { dataVisualizationUnit3Lessons } from "@/data/courses/data-visualization/unit-3-storytelling-dashboards-capstone";
@@ -2074,6 +2077,47 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       lessonSlugs: dataAnalysisUnit3Lessons.map((l) => l.slug),
     },
   ],
+  "excel-data-analysis": [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "الأساس والصيغ والبحث (Foundations, Formulas & Lookup): واجهة ومراجع وحساب ومنطق ونص وتواريخ وXLOOKUP",
+      titleEn:
+        "Foundations, Formulas & Lookup: Interface, References, Arithmetic, Logic, Text, Dates & XLOOKUP",
+      descriptionAr:
+        "من الصفر: ما Excel واختيار الأداة بين المدفوع والمجاني بحدود صادقة، واجهة وخلايا وأنواع قيم، مراجع نسبية ومطلقة ومختلطة وتعبئة، صيغ حسابية وتجميعية SUMIFS وCOUNTIFS وهامش ونمو ومتوسط مرجح، منطق IF وIFS وAND/OR وIFERROR، دوال نص تنظيف ومفاتيح، تواريخ واستحقاقات وأيام عمل، وبحث XLOOKUP وINDEX/MATCH وVLOOKUP بمقارنة وتشخيص #N/A، ببوابة وحدة 60%.",
+      descriptionEn:
+        "From zero: what Excel is and honest paid-vs-free tool choice, interface, cells, and value types; relative, absolute, and mixed references with fill; arithmetic and SUMIFS/COUNTIFS aggregation, margin, growth, weighted average; IF/IFS/AND/OR/IFERROR logic; text cleaning and keys; dates, due dates, and working days; and XLOOKUP, INDEX/MATCH, VLOOKUP compared with #N/A diagnosis, with a 60% unit gate.",
+      lessonSlugs: excelUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "جداول ومحاور ورسوم (Tables, Pivots & Charts): تنسيق وتحقق وفرز وPivotTables ومقطّعات",
+      titleEn:
+        "Tables, Pivots & Charts: Formatting, Validation, Sorting, PivotTables & Slicers",
+      descriptionAr:
+        "تنسيق شرطي بقواعد صيغية لصف كامل، تحقق بيانات بقوائم منسدلة وحماية صيغ بلا وهم أمان، جداول Excel بمراجع مهيكلة وصف إجمالي، فرز وفلترة وSUBTOTAL وكشف تكرار، PivotTables بتجميع تواريخ وحقول محسوبة وتحديث منضبط، PivotCharts ومقطّعات Slicers وخطوط زمنية مربوطة، ورسوم بيانية باختيار السؤال ومحاور صادقة من صفر، ببوابة وحدة 60%.",
+      descriptionEn:
+        "Conditional formatting with whole-row formula rules; data validation dropdowns and formula protection without security illusions; Excel Tables with structured references and total row; sorting, filtering, SUBTOTAL, and duplicate detection; PivotTables with date grouping, calculated fields, and disciplined refresh; linked PivotCharts, slicers, and timelines; and charts chosen by question with honest zero-based axes, with a 60% unit gate.",
+      lessonSlugs: excelUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "Power Query والنموذج واللوحة والختامي (Power Query, Model, Dashboard & Capstone): تنظيف وعلاقات وDAX وأتمتة",
+      titleEn:
+        "Power Query, Model, Dashboard & Capstone: Cleaning, Relationships, DAX & Automation",
+      descriptionAr:
+        "Power Query استيراد CSV ومجلد وتنظيف بخطوات مسجلة تعاد بـ Refresh، إلحاق Append وضم Merge بأنواع ربط وكشف يتامى وتكرار مضاعف، Power Pivot ونمذجة وقائع وأبعاد وعلاقات واحد-لكثير، مدخل DAX بقياسات وسياق فلترة وCALCULATE وحصة وهامش مرجح، لوحات KPI تفاعلية بسرد قرار وتعريفات، أتمتة ماكرو وVBA بحدود أمن صادقة وبدائل Office Scripts، ومشروع ختامي لوحة أعمال من ملفات خام إلى توصية بسلّم 100 نقطة وبوابة 60% وشهادة.",
+      descriptionEn:
+        "Power Query CSV/folder import and recorded-step cleaning replayed by Refresh; append and merge joins with orphan and multiplication checks; Power Pivot fact/dimension relationship modelling; DAX intro with measures, filter context, CALCULATE, share, and weighted margin; interactive KPI dashboards with decision narrative and definitions; macro/VBA automation with honest security limits and Office Scripts alternatives; and a business-dashboard capstone from raw files to recommendation with a 100-point rubric, 60% gate, and certificate.",
+      lessonSlugs: excelUnit3Lessons.map((l) => l.slug),
+    },
+  ],
   "data-visualization": [
     {
       id: "module-1",
@@ -2892,7 +2936,7 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       lessonSlugs: iosUnit3Lessons.map((l) => l.slug),
     },
   ],
-  "compilers": [
+  compilers: [
     {
       id: "module-1",
       order: 1,

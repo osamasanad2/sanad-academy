@@ -600,6 +600,16 @@ export const courseCatalogMap: CourseDomain[] = [
         href: "/courses/data-analysis",
       },
       {
+        slug: "excel-data-analysis",
+        code: "Excel",
+        titleAr:
+          "تحليل البيانات بـExcel (Excel for Data Analysis): من أول خلية (First Cell) إلى لوحة أعمال (Business Dashboard)",
+        titleEn:
+          "Excel for Data Analysis: From your first cell to a business dashboard",
+        status: "available",
+        href: "/courses/excel-data-analysis",
+      },
+      {
         slug: "data-visualization",
         code: "Viz",
         titleAr:
