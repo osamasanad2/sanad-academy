@@ -50,6 +50,65 @@ export const socUnit1Part1Lessons: CourseLesson[] = [
       "A successful SOC is not a giant screen and colorful maps; it is a disciplined process: known log-source coverage, tuned detection rules, service-level agreements (SLAs) for triage and response time, documentation of every decision, and continuous improvement after each incident. Its effectiveness is measured by detection (MTTD) and containment (MTTR) times, not by alert count displayed.",
     ],
     sections: [
+        {
+          "title": {
+            "ar": "من الصفر بلا خلفية 1: ما عمليات الأمن SOC؟",
+            "en": "From zero, no background 1: what is عمليات الأمن SOC?"
+          },
+          "paragraphs": {
+            "ar": [
+              "مراقبة الأنظمة لاكتشاف الهجمات والاستجابة للحوادث مثل فريق طوارئ رقمي.",
+              "هذا الكورس مصمم لمن يبدأ من الصفر بلا أي خلفية سابقة: كل مصطلح جديد يُشرح بلغة بسيطة عند أول ظهوره مع اسمه الإنجليزي، وكل خطوة تُنفّذ أمامك قبل الانتقال لما بعدها. إذا شعرت أن مصطلحًا مرّ دون شرح فهذا خلل نصلحه، لا نقص فيك."
+            ],
+            "en": [
+              "This course starts from zero with no prior background: every new term is explained simply at first use, and each step is done in front of you before moving on."
+            ]
+          }
+        },
+        {
+          "title": {
+            "ar": "من الصفر بلا خلفية 2: تجهيز أدوات عمليات الأمن SOC خطوة بخطوة",
+            "en": "From zero 2: set up عمليات الأمن SOC tools step by step"
+          },
+          "paragraphs": {
+            "ar": [
+              "لا تثبيت للبدء؛ ستتعلم قراءة السجلات والتنبيهات بأمثلة آمنة.",
+              "المحرر (Editor) برنامج كتابة الكود وأشهره VS Code من code.visualstudio.com: يلوّن وينبّه ويكمل. الطرفية (Terminal) نافذة كتابة الأوامر النصية. أنشئ مجلدًا خاصًا بتمارين هذا الكورس وافتحه في المحرر من أول يوم."
+            ],
+            "en": [
+              "VS Code is the usual editor; the terminal is where you type commands. Create a folder for this course's exercises and open it in the editor from day one."
+            ]
+          }
+        },
+        {
+          "title": {
+            "ar": "من الصفر بلا خلفية 3: أول نجاح عملي في عمليات الأمن SOC",
+            "en": "From zero 3: your first practical success in عمليات الأمن SOC"
+          },
+          "paragraphs": {
+            "ar": [
+              "اقرأ سجل دخول تجريبي وميّز المحاولة الطبيعية من المشبوهة؛ هذه مهارة المحلل الأولى.",
+              "لا تنتقل للدرس التالي قبل تنفيذ هذه الخطوة بنفسك ورؤية النتيجة بعينك؛ النجاح الصغير الأول هو وقود الاستمرار، والجامعات تبدأ به دائمًا قبل النظريات."
+            ],
+            "en": [
+              "Do this step yourself and see the result before moving on; the first small success fuels everything after."
+            ]
+          }
+        },
+        {
+          "title": {
+            "ar": "من الصفر بلا خلفية 4: خريطة الترتيب حتى المتقدم",
+            "en": "From zero 4: the order through to advanced"
+          },
+          "paragraphs": {
+            "ar": [
+              "الترتيب المنطقي الذي يتبعه هذا الكورس: المفاهيم والسجلات ثم التنبيهات والتحقيق ثم الاستجابة ومعالجة الحوادث ثم الصيد المتقدم للتهديدات. وستجد هياكل البيانات (Data Structures: طرق تنظيم البيانات) ومعالجة الأخطاء (Error Handling: التعامل الآمن مع ما يفشل) في موضعهما الطبيعي قبل الموضوعات المتقدمة، لأن المتقدم يُبنى على الأساسي لا قبله."
+            ],
+            "en": [
+              "The course follows a logical order from basics through data structures and error handling to advanced topics, because advanced builds on basics."
+            ]
+          }
+        },
       {
         title: {
           ar: "رحلة تنبيه واحد: من سطر سجل إلى قرار",
@@ -683,6 +742,61 @@ export const socUnit1Part1Lessons: CourseLesson[] = [
             ar: "قاعدة مكتوبة لا تعني كشفًا يعمل؛ اختبر قواعدك بأحداث اصطناعية آمنة في مختبرك.",
             en: "A written rule is not a working detection; test rules with safe synthetic events in your lab.",
           },
+        },
+      },
+
+      {
+        title: {
+          ar: "من التكتيك إلى التقنية: معرّفات ATT&CK ومصدر بيانات كل تقنية",
+          en: "From tactic to technique: ATT&CK IDs and each technique's data source",
+        },
+        paragraphs: {
+          ar: [
+            "سيناريو سهل واحد يمر بست تقنيات: رسالة تصيد بمرفق (T1566.001 Spearphishing Attachment) تفتح تنفيذ PowerShell (T1059.001) ثم حسابًا صالحًا مساء استخدامه (T1078 Valid Accounts) ثم جمع بيانات اعتماد (T1003 OS Credential Dumping) ثم حركة جانبية بخدمات بعيدة (T1021 Remote Services) ثم تسريب عبر قناة القيادة والتحكم (T1041 Exfiltration Over C2 Channel). المعرّف ليس زخرفة: به تبحث في مصفوفة MITRE عن وصف التقنية وإجراءاتها وأمثلة موثقة، وبه تربط قاعدة كشفك وتمرينك وتقريرك بلغة واحدة يفهمها أي فريق آخر.",
+            "لكل تقنية اسأل سؤال المدافع الوحيد: ما مصدر البيانات الذي يراها عندي فعلًا؟ تصيد يراه بوابة البريد وسجل التسليم، وPowerShell يراه تسجيل كتل السكربت وSysmon، وحساب صالح يراه سجل الهوية، وجمع اعتماد يراه EDR وحدث وصول لعملية حساسة، وحركة جانبية تراها سجلات مصادقة الشبكة، وتسريب يراه وكيل الويب وخط أساس الحجم. تقنية بلا مصدر بيانات عندك فجوة رؤية تسجلها بمالك وخطة، لا تغطية تدعيها. ودراسة التقنيات هنا دفاعية خالصة: فهمها لكشفها وكسر سلسلتها، لا لتطبيقها.",
+          ],
+          en: [
+            "One easy scenario passes through six techniques: a phishing message with attachment (T1566.001 Spearphishing Attachment) opens PowerShell execution (T1059.001), then a misused valid account (T1078 Valid Accounts), then credential dumping (T1003 OS Credential Dumping), then lateral movement via remote services (T1021 Remote Services), then exfiltration over the command-and-control channel (T1041). The ID is not decoration: with it you look up the technique description, procedures, and documented examples in the MITRE matrix, and with it you bind your detection rule, exercise, and report in one language any other team understands.",
+            "For each technique ask the defender's only question: what data source actually sees it in my environment? Phishing is seen by the mail gateway and delivery log, PowerShell by script-block logging and Sysmon, valid accounts by the identity log, credential dumping by EDR and sensitive-process access events, lateral movement by network authentication logs, and exfiltration by the web proxy and volume baseline. A technique with no data source in your environment is a visibility gap you record with an owner and plan, not coverage you claim. Studying techniques here is purely defensive: understanding them to detect them and break their chain, never to apply them.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet:
+            "# One fictional chain mapped to ATT&CK IDs and data sources:\n# T1566.001 phishing attachment -> mail gateway delivery log\n# T1059.001 PowerShell          -> script-block log + Sysmon 1\n# T1078     valid accounts      -> identity sign-in log\n# T1003     credential dumping  -> EDR sensitive-process access\n# T1021     remote services     -> network authentication logs\n# T1041     exfiltration / C2   -> web proxy + volume baseline\n# Technique without a data source = recorded visibility gap",
+          explanation: {
+            ar: "كل تقنية بمعرّفها ومصدر بياناتها؛ ما لا مصدر له فجوة رؤية موثقة لا ادعاء تغطية.",
+            en: "Each technique with its ID and data source; what has no source is a documented visibility gap, not claimed coverage.",
+          },
+          expectedOutput: "T1059.001 PowerShell",
+        },
+        table: {
+          title: {
+            ar: "قرار: تقنية ومصدرها وسؤال كشفها",
+            en: "Decision: technique, its source, and its detection question",
+          },
+          headers: {
+            ar: ["التقنية", "مصدر البيانات", "سؤال الكشف"],
+            en: ["Technique", "Data source", "Detection question"],
+          },
+          rows: [
+            {
+              cellsAr: ["T1566.001 مرفق تصيد", "بوابة بريد وسجل تسليم", "كم صندوقًا وصلته الحملة ومن فتح؟"],
+              cellsEn: ["T1566.001 phishing attachment", "Mail gateway, delivery log", "How many mailboxes, who opened?"],
+            },
+            {
+              cellsAr: ["T1059.001 PowerShell", "كتل سكربت وSysmon 1", "عملية أب غريبة وسطر أوامر مشفر؟"],
+              cellsEn: ["T1059.001 PowerShell", "Script-block log, Sysmon 1", "Odd parent process, encoded command line?"],
+            },
+            {
+              cellsAr: ["T1078 حسابات صالحة", "سجل هوية ودخول", "موقع أو جهاز أو وقت مستحيل؟"],
+              cellsEn: ["T1078 valid accounts", "Identity sign-in log", "Impossible location, device, or hour?"],
+            },
+            {
+              cellsAr: ["T1041 تسريب عبر C2", "وكيل ويب وخط أساس حجم", "حجم خارج مضاعف لخط الأساس؟"],
+              cellsEn: ["T1041 exfiltration over C2", "Web proxy, volume baseline", "Outbound volume multiples of baseline?"],
+            },
+          ],
         },
       },
     ],
@@ -1592,6 +1706,33 @@ export const socUnit1Part1Lessons: CourseLesson[] = [
             ar: "راقب زمن الحدث إلى التنبيه كما تراقب التنبيهات نفسها.",
             en: "Monitor event-to-alert time as closely as the alerts themselves.",
           },
+        },
+      },
+
+      {
+        title: {
+          ar: "سجل خام حرفي إلى حدث مطبّع واستعلامان: Splunk وSentinel",
+          en: "Literal raw log to normalized event and two queries: Splunk and Sentinel",
+        },
+        paragraphs: {
+          ar: [
+            "سيناريو سهل: خمس محاولات دخول فاشلة ثم نجاح على حساب اختبار في مختبر SOC. السجل الخام من ويندوز حدث 4625 للفشل و4624 للنجاح، وSysmon حدث 1 لإنشاء عملية. التطبيع يحول كل مصدر إلى حقول واحدة: وقت UTC، مستخدم، عنوان مصدر، جهاز، نتيجة — فتكتب قاعدة واحدة تعمل مهما تبدل المنتج. اقرأ الحدث المطبّع سطرًا سطرًا وتحقق أن لا سر فيه: لا كلمة مرور ولا رمز، فقط وقائع دخول.",
+            "الاستعلام نفسه بلغتين: في Splunk بلغة SPL تجمع الفشل حسب المستخدم والمصدر خلال نافذة، وفي Microsoft Sentinel بلغة KQL على جدول SigninLogs تفعل الشيء نفسه. الأداة تتبدل والمنطق يبقى: عدّ، نافذة زمنية، عتبة، ثم ربط بنجاح لاحق. اكتب شرح القاعدة بجملة بشرية قبل أي كود، واختبرها على سجلات مختبرك الاصطناعية صامتة قبل إعلانها تنبيهًا.",
+          ],
+          en: [
+            "Easy scenario: five failed sign-ins then a success on a test account in a SOC lab. The raw Windows log is event 4625 for failure and 4624 for success, and Sysmon event 1 for process creation. Normalization converts every source into one field set: UTC time, user, source address, device, outcome — so you write one rule that works whatever product changes. Read the normalized event line by line and verify it holds no secret: no password, no token, only sign-in facts.",
+            "The same query in two languages: in Splunk SPL you count failures by user and source over a window, and in Microsoft Sentinel KQL over the SigninLogs table you do the same. The tool changes and the logic stays: count, time window, threshold, then join to a later success. Write the rule's explanation in one human sentence before any code, and test it silently on your synthetic lab logs before declaring it an alert.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet:
+            "# Raw (lab): EventID=4625 Account=test-sara Source=10.0.0.5\n#            EventID=4624 Account=test-sara Source=10.0.0.5\n# Normalized: {\"time\":\"2026-12-28T01:03:00Z\",\"user\":\"test-sara\",\n#   \"src\":\"10.0.0.5\",\"host\":\"ws-lab-1\",\"outcome\":\"failure\"}\n# Splunk SPL:\n#   index=identity EventID=4625 | bin _time span=10m\n#   | stats count by _time user src | where count>=5\n# Sentinel KQL:\n#   SigninLogs | where ResultType != 0\n#   | summarize fails=count() by bin(TimeGenerated,10m), UserPrincipalName, IPAddress\n#   | where fails >= 5",
+          explanation: {
+            ar: "خام ثم مطبّع ثم استعلامان بمنطق واحد؛ العتبة والنافذة قراران يضبطان بقياس لا بذوق.",
+            en: "Raw, then normalized, then two queries with one logic; threshold and window are decisions tuned by measurement, not taste.",
+          },
+          expectedOutput: "EventID=4625",
         },
       },
     ],

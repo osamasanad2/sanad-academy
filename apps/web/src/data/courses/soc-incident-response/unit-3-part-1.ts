@@ -680,6 +680,33 @@ export const socUnit3Part1Lessons: CourseLesson[] = [
           },
         },
       },
+
+      {
+        title: {
+          ar: "أدوات جنائيات بمدخل: Autopsy وVolatility على نسخ مختبر",
+          en: "Forensics tools intro: Autopsy and Volatility on lab copies",
+        },
+        paragraphs: {
+          ar: [
+            "سيناريو سهل وآمن: صورة قرص اصطناعية أنشأتها بنفسك لتمرين، لا جهاز شخص حقيقي. القاعدة قبل الأداة: الأصل لا يلمس، والتحليل على نسخة عمل بصمتها مطابقة، وعلى قرص حقيقي يستخدم مانع كتابة (Write Blocker) حتى لا يغير نظام التشغيل دليلًا بمجرد التوصيل. (1) Autopsy بواجهته فوق Sleuth Kit يفتح الصورة ويعرض ملفات وخطًا زمنيًا ونتائج بحث كلمات، وكل نتيجة تربطها بمسار ووقت وبصمة. (2) Volatility يحلل صورة ذاكرة التقطتها من آلتك الافتراضية: عمليات واتصالات لحظة الالتقاط، وهي أسرع تطايرًا من القرص فتسبقه في الجمع.",
+            "المخرجات حرفية الشكل أدناه من تمرين اصطناعي؛ مهارتك أن تربط كل سطر بسلسلة حيازة: من جمع، متى UTC، بأي أداة وإصدار، وبصمة قبل وبعد. حدودك المهنية واضحة: مدخل تعليمي على نسخ مختبر، وأي قضية حقيقية أو شبهة جنائية تستدعي مختصًا وقانونيًا مبكرًا لا فضولًا أعمق.",
+          ],
+          en: [
+            "An easy, safe scenario: a synthetic disk image you created yourself for an exercise, never a real person's machine. The rule before the tool: the original is untouched, analysis runs on a working copy whose hash matches, and on a real disk a write blocker is used so the operating system cannot alter evidence merely by mounting it. (1) Autopsy, its interface over Sleuth Kit, opens the image and shows files, a timeline, and keyword-search results, each tied to path, time, and hash. (2) Volatility analyzes a memory image captured from your own virtual machine: processes and connections at capture moment, more volatile than disk so collected before it.",
+            "The literal-shaped output below is from a synthetic exercise; your skill is binding every line to chain of custody: who collected, when in UTC, with which tool and version, and hash before and after. Your professional limits are clear: an educational intro on lab copies, and any real case or criminal suspicion calls a specialist and legal counsel early, not deeper curiosity.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet:
+            "$ sha256sum lab-disk.img lab-disk-copy.img\n9f2c1a...  lab-disk.img\n9f2c1a...  lab-disk-copy.img   # match: analyze the copy only\n$ fls -r -p lab-disk-copy.img | head -n 4\nr/r 12:  Users/test-sara/Downloads/invoice-lab.pdf\nr/r 13:  Users/test-sara/AppData/Local/Temp/run-lab.exe\n$ vol -f lab-memory.raw windows.pslist | head -n 5\nPID  PPID  ImageFileName   CreateTime (UTC)\n4212  980  explorer.exe    2026-12-28 00:58:11\n7336 4212  run-lab.exe     2026-12-28 01:02:47\n# Parent + time + path -> timeline entry with custody record",
+          explanation: {
+            ar: "بصمة متطابقة ثم ملفات الصورة ثم عمليات الذاكرة؛ كل سطر يدخل خطًا زمنيًا بسلسلة حيازة.",
+            en: "Matching hash, then image files, then memory processes; every line enters a timeline with a custody record.",
+          },
+          expectedOutput: "run-lab.exe",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -1139,6 +1166,33 @@ export const socUnit3Part1Lessons: CourseLesson[] = [
             ar: "استعادة موثوقة تحول ابتزازًا مصيريًا إلى أزمة تشغيل صعبة فقط.",
             en: "Reliable recovery turns existential extortion into merely a hard operations crisis.",
           },
+        },
+      },
+
+      {
+        title: {
+          ar: "قالب تقرير حادثة واحد يخدم الفني والإدارة والقانوني",
+          en: "One incident report template serving technical, management, and legal readers",
+        },
+        paragraphs: {
+          ar: [
+            "تقرير الحادثة منتج نهائي لا ملاحظات مبعثرة، وبنيته ثابتة حتى يقرأه كل جمهور بلا إعادة كتابة: (1) ملخص تنفيذي بفقرة: ماذا حدث، أثره، حالته الآن، قرار مطلوب. (2) خط زمني UTC بمصدر كل حدث. (3) نطاق مؤكد ومشتبه ومستبعد صراحة، فالمستبعد بدليل قيمة كالمؤكد. (4) إجراءات احتواء واستئصال واسترداد بقراراتها وموافقيها. (5) أدلة محفوظة بمعرفاتها وبصماتها وسلسلة حيازتها. (6) سبب جذري بدرجة ثقة معلنة وما لم يعرف بعد. (7) تحسينات بمالك ومهلة ومقياس إغلاق. حقائق واستنتاجات وشكوك موسومة بعناوينها لا مخلوطة في فقرة واحدة.",
+            "سيناريو سهل: تقرير حادثة حساب اختبار في صفحة ملخص وملحق فني. اكتبه أثناء الحادثة من سجل قراراتك وخطك الزمني، لا من الذاكرة بعدها؛ وما كتب لجمهور قانوني أو تنظيمي يراجعه مختص قبل إرساله، فهذا القالب توعية عملية لا مشورة قانونية.",
+          ],
+          en: [
+            "An incident report is a final product, not scattered notes, and its structure is fixed so every audience reads it without rewriting: (1) an executive summary paragraph: what happened, its impact, current state, decision needed. (2) a UTC timeline with each event's source. (3) confirmed, suspected, and explicitly ruled-out scope, because ruled out with evidence is as valuable as confirmed. (4) containment, eradication, and recovery actions with their decisions and approvers. (5) preserved evidence with IDs, hashes, and chain of custody. (6) root cause with a declared confidence level and what is still unknown. (7) improvements with owner, deadline, and closure measure. Facts, conclusions, and doubts are labeled under their own headings, never blended in one paragraph.",
+            "Easy scenario: a test-account incident report as a one-page summary plus technical appendix. Write it during the incident from your decision log and timeline, not from memory afterward; anything written for a legal or regulatory audience is reviewed by a specialist before sending, because this template is practical awareness, not legal advice.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet:
+            "# Incident report: INC-LAB-001 (fictional exercise)\n# 1 Summary: test account compromise, contained, service normal,\n#   decision needed: approve MFA policy change by Friday.\n# 2 Timeline (UTC, sourced): 01:03 fails, 01:07 success, 03:00 alert\n# 3 Scope: confirmed 1 account; suspected 0; ruled out: mail rules\n# 4 Actions: sessions revoked 03:25 (commander approved)\n# 5 Evidence: EV-001 identity export, sha256 recorded, custody held\n# 6 Root cause: reused password (confidence: high); unknown: source\n# 7 Improvements: owner + deadline + closure measure per item",
+          explanation: {
+            ar: "سبعة أقسام ثابتة من الملخص إلى التحسينات؛ حقائق واستنتاجات ومجهولات موسومة لا مخلوطة.",
+            en: "Seven fixed sections from summary to improvements; facts, conclusions, and unknowns labeled, never blended.",
+          },
+          expectedOutput: "Incident report: INC-LAB-001",
         },
       },
     ],

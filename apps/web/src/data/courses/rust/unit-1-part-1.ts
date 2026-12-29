@@ -4,13 +4,13 @@ export const rustUnit1Part1Lessons: CourseLesson[] = [
   {
     slug: "rust-mental-model",
     titleAr:
-      "النموذج الذهني لـ`Rust`: سلامة ذاكرة بلا جامع قمامة، وملكية تحكم كل شيء",
+      "البداية الجامعية في Rust: أساسيات البرمجة، التثبيت، Hello World، المتغيرات والأنواع",
     titleEn:
-      "The Rust mental model: memory safety without a garbage collector, and ownership governing everything",
+      "University start in Rust: programming basics, installation, Hello World, variables and types",
     summaryAr:
-      "مدخل دورة `Rust` في مجال لغات البرمجة، لمسارات الأنظمة والأدوات عالية الأداء وواجهات سطر الأوامر و`WebAssembly` والبنية التحتية الحساسة للأمان. وعد `Rust` المركزي جريء: أداء `C` و`C++` وتحكمهما بالذاكرة، دون أخطاء الذاكرة التي تسبب أغلب الثغرات الأمنية الخطيرة، ودون جامع قمامة (`GC`) يوقف البرنامج. الثمن أن المترجم يفرض نموذج ملكية (`Ownership`) صارمًا تتعلمه في هذه الوحدة، فيرفض وقت الترجمة برامج كانت ستعمل — أو تنهار — في لغات أخرى. من جاء من `Go` أو `C#` سيجد أنواعًا صارمة وتعدادات غنية ومعالجة أخطاء بقيم، لكن بلا جامع وبلا قيم خالية (`null`) وبلا استثناءات. نبني هنا النموذج الذهني: لماذا وُجدت اللغة، وكيف تتحقق السلامة بلا كلفة وقت تشغيل (`Zero-Cost Abstractions`)، وأين تتفوق وأين تدفع الثمن، بمقارنة صادقة مع `Go` و`C++`.",
+      "يبدأ الدرس بداية جامعية: أساسيات البرمجة، ثم تثبيت اللغة والمحرر، ثم أول كود Hello World، ثم المتغيرات وأنواعها بالتفصيل، قبل أي موضوع متقدم. مدخل دورة `Rust` في مجال لغات البرمجة، لمسارات الأنظمة والأدوات عالية الأداء وواجهات سطر الأوامر و`WebAssembly` والبنية التحتية الحساسة للأمان. وعد `Rust` المركزي جريء: أداء `C` و`C++` وتحكمهما بالذاكرة، دون أخطاء الذاكرة التي تسبب أغلب الثغرات الأمنية الخطيرة، ودون جامع قمامة (`GC`) يوقف البرنامج. الثمن أن المترجم يفرض نموذج ملكية (`Ownership`) صارمًا تتعلمه في هذه الوحدة، فيرفض وقت الترجمة برامج كانت ستعمل — أو تنهار — في لغات أخرى. من جاء من `Go` أو `C#` سيجد أنواعًا صارمة وتعدادات غنية ومعالجة أخطاء بقيم، لكن بلا جامع وبلا قيم خالية (`null`) وبلا استثناءات. نبني هنا النموذج الذهني: لماذا وُجدت اللغة، وكيف تتحقق السلامة بلا كلفة وقت تشغيل (`Zero-Cost Abstractions`)، وأين تتفوق وأين تدفع الثمن، بمقارنة صادقة مع `Go` و`C++`.",
     summaryEn:
-      "The entry to the Rust course in the programming-languages domain, serving systems, high-performance tools, command-line interfaces, WebAssembly, and security-sensitive infrastructure. Rust's central promise is bold: the performance and memory control of C and C++, without the memory errors behind most serious security vulnerabilities, and without a garbage collector (GC) pausing the program. The price is a strict ownership model enforced by the compiler, learned in this unit, which rejects at compile time programs that would run—or crash—in other languages. Coming from Go or C# you will find strict types, rich enums, and error values, but no GC, no null, and no exceptions. Here we build the mental model: why the language exists, how safety is achieved with zero-cost abstractions, and where it wins and where it charges, with an honest comparison to Go and C++.",
+      "Starts university-style: programming basics, installing the language and editor, your first Hello World, then variables and their types in detail, before any advanced topic. The entry to the Rust course in the programming-languages domain, serving systems, high-performance tools, command-line interfaces, WebAssembly, and security-sensitive infrastructure. Rust's central promise is bold: the performance and memory control of C and C++, without the memory errors behind most serious security vulnerabilities, and without a garbage collector (GC) pausing the program. The price is a strict ownership model enforced by the compiler, learned in this unit, which rejects at compile time programs that would run—or crash—in other languages. Coming from Go or C# you will find strict types, rich enums, and error values, but no GC, no null, and no exceptions. Here we build the mental model: why the language exists, how safety is achieved with zero-cost abstractions, and where it wins and where it charges, with an honest comparison to Go and C++.",
     duration: "130 دقيقة",
     source: "https://doc.rust-lang.org/book/",
     prerequisitesAr: [
@@ -50,6 +50,105 @@ export const rustUnit1Part1Lessons: CourseLesson[] = [
       "The honest comparison: against Go, Rust leads in peak performance, memory control, safety guarantees, and no GC pauses, while Go leads in development speed, learning curve, compile speed, and daily team productivity. Against C++, Rust leads in default memory safety, unified tooling (Cargo), and disciplined error handling, while C++ leads in decades of accumulated libraries and fields like games where its ecosystem is deeper. Against C# and Java there is usually no direct contest: those are managed business and application languages, while Rust is for systems, tools, and performance- or security-critical components. The professional conclusion: choose Rust when performance, safety, or no runtime is the governing constraint—command-line tools, high-load network services, WASM, embedded—and choose something else when delivery speed governs. Its placement after Go in the path means you add the maximum-control, maximum-safety tool to your arsenal.",
     ],
     sections: [
+      {
+        title: {
+          ar: "البداية الجامعية 1: ما البرمجة أصلًا؟ قبل Rust",
+          en: "University start 1: what programming is, before Rust",
+        },
+        paragraphs: {
+          ar: [
+            "البرنامج (Program) مجموعة تعليمات مرتبة ينفّذها الحاسوب خطوة بعد خطوة. كل برنامج تقريبًا يعمل بثلاث مراحل: إدخال (Input) مثل كتابة اسم، ثم معالجة (Processing) مثل حساب أو مقارنة، ثم إخراج (Output) مثل طباعة نتيجة. الخوارزمية (Algorithm) هي خطة الحل مرتبة قبل كتابة الكود، مثل وصفة طبخ دقيقة.",
+            "لغة البرمجة (Rust هنا) هي وسيلة كتابة هذه التعليمات بكلمات يفهمها الإنسان، ثم يحوّلها مترجم (Compiler) أو مفسّر (Interpreter) إلى تعليمات يفهمها المعالج. الخطأ (Error) جزء طبيعي من التعلم: رسالة الخطأ تخبرك أين المشكلة غالبًا، فاقرأها بهدوء ولا تخف منها.",
+          ],
+          en: [
+            "A program is an ordered set of instructions a computer executes step by step. Almost every program does input, processing, then output. An algorithm is the ordered plan before writing code, like a precise recipe.",
+            "A programming language (Rust here) lets humans write those instructions; a compiler or interpreter turns them into machine instructions. Errors are a normal part of learning: read the message calmly, it usually points at the problem.",
+          ],
+        },
+      },
+      {
+        title: {
+          ar: "البداية الجامعية 2: تثبيت Rust والمحرر خطوة بخطوة",
+          en: "University start 2: install Rust and the editor",
+        },
+        paragraphs: {
+          ar: [
+            "ثبّت Rust عبر rustup من rustup.rs، ثم تحقق بـ rustc --version وcargo --version. أنشئ مشروعًا بـ cargo new hello. ثبّت VS Code مع إضافة rust-analyzer.",
+            "المحرر (Editor) هو برنامج كتابة الكود، وأشهره VS Code: يلوّن الكلمات، ويكمل الكتابة، وينبّه للأخطاء. أنشئ مجلدًا خاصًا بتمارينك، وافتحه في المحرر، واحفظ كل تمرين في ملف مستقل حتى تبني عادة تنظيم من أول يوم.",
+          ],
+          en: [
+            "Install Rust via rustup from rustup.rs, check rustc --version and cargo --version, create a project with cargo new hello, and install VS Code with rust-analyzer.",
+            "The editor is where you write code; VS Code is the most common, with coloring, completion, and error hints. Create a folder for your exercises, open it in the editor, and save each exercise in its own file.",
+          ],
+        },
+      },
+      {
+        title: {
+          ar: "البداية الجامعية 3: أول كود Hello World في Rust",
+          en: "University start 3: your first Hello World in Rust",
+        },
+        paragraphs: {
+          ar: [
+            "أنشئ ملفًا اسمه src/main.rs واكتب الكود التالي كما هو، ثم شغّله بالأمر: cargo run. إذا ظهرت عبارة Hello, World! فقد كتبت وشغّلت أول برنامج لك بنجاح، وهي البداية التقليدية في الجامعات منذ عقود.",
+          ],
+          en: [
+            "Create a file named src/main.rs, write this code exactly, then run: cargo run. Seeing Hello, World! means your first program works — the traditional university starting point.",
+          ],
+        },
+        code: {
+          language: "rust",
+          snippet: 'fn main() {\n    println!("Hello, World!");\n}',
+          explanation: {
+            ar: "شرح سطرًا سطرًا: (1) fn main() تعرّف دالة البدء. (2) println! تطبع النص وتنتقل لسطر جديد، وعلامة ! تعني أنها ماكرو (أداة تولّد كودًا) لا دالة عادية. الفاصلة المنقوطة تنهي الجملة.",
+            en: "Line by line: fn main defines the entry function, println! prints with a new line (the ! marks a macro), and the semicolon ends the statement.",
+          },
+          expectedOutput: "Hello, World!",
+        },
+      },
+      {
+        title: {
+          ar: "البداية الجامعية 4: المتغيرات ثم أنواعها بالتفصيل",
+          en: "University start 4: variables, then their types in detail",
+        },
+        paragraphs: {
+          ar: [
+            "المتغير (Variable) اسم نعطيه لقيمة مخزّنة في الذاكرة حتى نستخدمها لاحقًا، مثل بطاقة على صندوق. نختار اسمًا واضحًا يصف المحتوى (age أوضح من x)، وبلا مسافات، وغالبًا بحروف إنجليزية. علامة = في أغلب اللغات تعني «خزّن القيمة في المتغير» لا «يساوي» كما في الرياضيات.",
+            "أنواع Rust الأساسية: &str وString للنص، i32 للعدد الصحيح، f64 للعشري، وbool للمنطقي. الاستنتاج يغنيك عن كتابة النوع غالبًا، لكن يمكنك كتابته: let age: i32 = 20.",
+            "جرّب بنفسك: غيّر الاسم والعمر في المثال التالي وشغّله، ثم جرّب وضع رقم بين تنصيص ولاحظ الفرق في النوع والسلوك.",
+          ],
+          en: [
+            "A variable is a name for a value stored in memory, like a label on a box. Choose clear names without spaces. In most languages = means store this value, not mathematical equality.",
+            "Core Rust types: &str/String for text, i32 for integers, f64 for decimals, and bool. Inference usually suffices; annotations look like let age: i32 = 20.",
+            "Try it: change the name and age below and run again, then put a number in quotes and notice the difference.",
+          ],
+        },
+        code: {
+          language: "rust",
+          snippet:
+            'let name = "سارة";\nlet age = 20;\nlet is_student = true;\nprintln!("{} {} {}", name, age, is_student);',
+          explanation: {
+            ar: "شرح سطرًا سطرًا: let تنشئ متغيرًا، وRust تستنتج النوع من القيمة. المتغيرات ثابتة افتراضيًا؛ أضف mut بعد let إذا أردت تغيير القيمة لاحقًا. {} في النص أماكن تُملأ بالقيم بالترتيب.",
+            en: "let creates a variable and Rust infers its type. Variables are immutable by default; add mut to allow changes. {} placeholders are filled in order.",
+          },
+          expectedOutput: "سارة 20 true",
+        },
+      },
+      {
+        title: {
+          ar: "البداية الجامعية 5: خريطة الترتيب بعد ذلك",
+          en: "University start 5: the order from here",
+        },
+        paragraphs: {
+          ar: [
+            "بعد المتغيرات والأنواع يأتي الترتيب الجامعي الكامل: الشروط (Conditions) لاتخاذ القرارات، ثم الحلقات (Loops) للتكرار، ثم الدوال (Functions) لتغليف الخطوات المتكررة، ثم هياكل البيانات (Data Structures) لتنظيم مجموعات القيم كالقوائم والقواميس، ثم معالجة الأخطاء (Error Handling) للتعامل الآمن مع ما يفشل بدل انهيار البرنامج، ثم الملفات والوحدات والمكتبات، ثم البرمجة كائنية التوجه (OOP)، ثم الموضوعات المتقدمة والتفاصيل الداخلية أخيرًا. ستجدها في دروس هذا الكورس بهذا الترتيب المنطقي.",
+            "الموضوعات المتقدمة مثل البرمجة كائنية التوجه (OOP) والتفاصيل الداخلية للغة تأتي لاحقًا بعد إتقان الأساسيات، لأنها تُبنى عليها. إذا واجهت مصطلحًا صعبًا في بقية هذا الدرس فارجع إليه بعد الدروس الأساسية؛ لن يفوتك شيء.",
+          ],
+          en: [
+            "After variables and types comes the usual university order: conditions for decisions, loops for repetition, then functions to package repeated steps under one reusable name. The next lessons in this unit follow that order.",
+            "Advanced topics such as OOP and language internals come later, built on these basics. If a term later in this lesson feels hard, return to it after the basic lessons; nothing will be lost.",
+          ],
+        },
+      },
       {
         title: {
           ar: "الملكية بيدك: قيمة واحدة ومالك واحد وتحرير حتمي",

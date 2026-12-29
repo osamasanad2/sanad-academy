@@ -218,6 +218,33 @@ export const socUnit2Part1Lessons: CourseLesson[] = [
           },
         },
       },
+
+      {
+        title: {
+          ar: "ست مراحل PICERL وخريطتها على NIST: تحضير إلى دروس مستفادة",
+          en: "The six PICERL phases mapped to NIST: preparation to lessons learned",
+        },
+        paragraphs: {
+          ar: [
+            "إطار NIST SP 800-61 بأربع مراحل وإطار PICERL بست يصفان الرحلة نفسها بتفصيل مختلف، ومعرفة الخريطة تمنع جدل المصطلحات وقت الأزمة: (1) التحضير Preparation يقابل مرحلة NIST الأولى. (2) الكشف والتحليل Identification يقابل الثانية. (3) الاحتواء Containment و(4) الاستئصال Eradication و(5) الاسترداد Recovery تفصّل مرحلة NIST الثالثة إلى ثلاث قرارات منفصلة بمعايير انتقال. (6) الدروس المستفادة Lessons Learned تقابل الرابعة. سيناريو سهل: حساب مخترق — تحضيرك صلاحيات إلغاء جلسات جاهزة، كشفك تنبيه سفر مستحيل، احتواؤك قتل الجلسات، استئصالك إزالة قاعدة بريد خبيثة وعامل ثانٍ مزروع، استردادك دخول مراقب بكلمة جديدة، ودروسك قاعدة كشف مضبوطة ومالك وتاريخ.",
+            "أخطر خلط هو اعتبار الاحتواء استئصالًا: عزل جهاز يوقف الضرر ولا يزيل سببه، وإعلان الاسترداد قبل الاستئصال يعيد المهاجم من الباب نفسه. لكل انتقال معيار مكتوب يوقعه قائد الحادثة، والعودة مرحلة للخلف عند دليل جديد نضج لا فشل.",
+          ],
+          en: [
+            "NIST SP 800-61 with four phases and PICERL with six describe the same journey at different detail, and knowing the map prevents terminology arguments mid-crisis: (1) Preparation matches NIST phase one. (2) Identification matches phase two. (3) Containment, (4) Eradication, and (5) Recovery split NIST phase three into three separate decisions with transition criteria. (6) Lessons Learned matches phase four. Easy scenario: a compromised account — your preparation is ready session-revocation authority, identification is an impossible-travel alert, containment is killing sessions, eradication is removing a malicious mail rule and planted second factor, recovery is monitored sign-in with a new password, and lessons are a tuned detection rule with owner and date.",
+            "The most dangerous confusion is treating containment as eradication: isolating a machine stops harm without removing its cause, and declaring recovery before eradication lets the attacker back through the same door. Every transition has a written criterion signed by the incident commander, and moving one phase back on new evidence is maturity, not failure.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet:
+            "# PICERL -> NIST SP 800-61 map (one compromised test account)\n# 1 Preparation   -> NIST 1  session-revoke authority ready\n# 2 Identification-> NIST 2  impossible-travel alert triaged\n# 3 Containment   -> NIST 3  sessions + refresh tokens revoked\n# 4 Eradication   -> NIST 3  mail rule + planted MFA removed\n# 5 Recovery      -> NIST 3  monitored sign-in, new password\n# 6 Lessons       -> NIST 4  rule tuned, owner + date recorded\n# Containment stops harm; eradication removes cause. Never swap.",
+          explanation: {
+            ar: "ست مراحل مفصلة على أربع؛ الاحتواء يوقف الضرر والاستئصال يزيل السبب ولا يتبادلان.",
+            en: "Six detailed phases over four; containment stops harm and eradication removes cause, never swapped.",
+          },
+          expectedOutput: "3 Containment",
+        },
+      },
     ],
     pitfalls: [
       {

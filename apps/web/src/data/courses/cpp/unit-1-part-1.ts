@@ -4,13 +4,13 @@ export const cppUnit1Part1Lessons: CourseLesson[] = [
   {
     slug: "cpp-mental-model-compilation",
     titleAr:
-      "النموذج الذهني لـ`C++`: تجريد بلا كلفة، ودلالات القيمة، وخط التجميع، والمكدّس والكومة، والسلوك غير المعرّف",
+      "البداية الجامعية في C++: أساسيات البرمجة، التثبيت، Hello World، المتغيرات والأنواع",
     titleEn:
-      "The C++ mental model: zero-overhead abstraction, value semantics, the compilation pipeline, stack vs heap, and undefined behavior",
+      "University start in C++: programming basics, installation, Hello World, variables and types",
     summaryAr:
-      "مدخل دورة `C++` في مجال اللغات (`Languages Domain`)، لغة المسارات التي تطلب تحكمًا كاملًا في الذاكرة والأداء: الأنظمة (`Systems`)، والبرمجة عالية الأداء (`Performance`)، ومحركات الألعاب (`Game Engines`)، والأنظمة المدمجة (`Embedded`). من جاء من `Python` أو `Java` يملك مفاهيم المتغيرات والدوال والأصناف، لكنه سيقابل هنا عقدًا مختلفًا: لا آلة افتراضية، ولا جامع قمامة، ولا شبكة أمان وقت التشغيل؛ بل مترجم (`Compiler`) يحوّل شيفرتك إلى شيفرة آلة أصلية، وذاكرة تديرها أنت أو تديرها أنماط الملكية الحديثة عنك. نبني في هذا الدرس النموذج الذهني الذي يفسّر كل ما يأتي: مبدأ التجريد بلا كلفة إضافية (`Zero-Overhead Abstraction`)، ودلالات القيمة (`Value Semantics`)، وخط التجميع من المعالجة المسبقة إلى الربط، والفرق بين المكدّس (`Stack`) والكومة (`Heap`)، ولماذا السلوك غير المعرّف (`Undefined Behavior`) أخطر من أي استثناء عرفته سابقًا.",
+      "يبدأ الدرس بداية جامعية: أساسيات البرمجة، ثم تثبيت اللغة والمحرر، ثم أول كود Hello World، ثم المتغيرات وأنواعها بالتفصيل، قبل أي موضوع متقدم. مدخل دورة `C++` في مجال اللغات (`Languages Domain`)، لغة المسارات التي تطلب تحكمًا كاملًا في الذاكرة والأداء: الأنظمة (`Systems`)، والبرمجة عالية الأداء (`Performance`)، ومحركات الألعاب (`Game Engines`)، والأنظمة المدمجة (`Embedded`). من جاء من `Python` أو `Java` يملك مفاهيم المتغيرات والدوال والأصناف، لكنه سيقابل هنا عقدًا مختلفًا: لا آلة افتراضية، ولا جامع قمامة، ولا شبكة أمان وقت التشغيل؛ بل مترجم (`Compiler`) يحوّل شيفرتك إلى شيفرة آلة أصلية، وذاكرة تديرها أنت أو تديرها أنماط الملكية الحديثة عنك. نبني في هذا الدرس النموذج الذهني الذي يفسّر كل ما يأتي: مبدأ التجريد بلا كلفة إضافية (`Zero-Overhead Abstraction`)، ودلالات القيمة (`Value Semantics`)، وخط التجميع من المعالجة المسبقة إلى الربط، والفرق بين المكدّس (`Stack`) والكومة (`Heap`)، ولماذا السلوك غير المعرّف (`Undefined Behavior`) أخطر من أي استثناء عرفته سابقًا.",
     summaryEn:
-      "The entry to the C++ course in the languages domain, serving the paths that demand full control over memory and performance: systems programming, high-performance software, game engines, and embedded systems. Coming from Python or Java you already own variables, functions, and classes, but here you meet a different contract: no virtual machine, no garbage collector, and no runtime safety net; instead a compiler translates your code into native machine code, and memory is managed by you or by modern ownership patterns on your behalf. In this lesson we build the mental model that explains everything ahead: zero-overhead abstraction, value semantics, the compilation pipeline from preprocessing to linking, the difference between stack and heap, and why undefined behavior is more dangerous than any exception you have met before.",
+      "Starts university-style: programming basics, installing the language and editor, your first Hello World, then variables and their types in detail, before any advanced topic. The entry to the C++ course in the languages domain, serving the paths that demand full control over memory and performance: systems programming, high-performance software, game engines, and embedded systems. Coming from Python or Java you already own variables, functions, and classes, but here you meet a different contract: no virtual machine, no garbage collector, and no runtime safety net; instead a compiler translates your code into native machine code, and memory is managed by you or by modern ownership patterns on your behalf. In this lesson we build the mental model that explains everything ahead: zero-overhead abstraction, value semantics, the compilation pipeline from preprocessing to linking, the difference between stack and heap, and why undefined behavior is more dangerous than any exception you have met before.",
     duration: "135 دقيقة",
     source: "https://en.cppreference.com/w/cpp/language/ub",
     prerequisitesAr: [
@@ -50,6 +50,106 @@ export const cppUnit1Part1Lessons: CourseLesson[] = [
       "Where do your objects live? In two main places. The **stack** is automatic memory tied to function calls: each call pushes a frame holding its local variables, and on return the frame is popped and objects are destroyed in reverse order, at near-zero cost and with full determinism, but its size is limited and it cannot hold data that must outlive the function or huge buffers. The **heap** is dynamic memory you request explicitly or through containers such as std::vector and std::string; it lives until you release it, costs more, and its management is your responsibility—which is why the standard library hides it behind safe ownership. Above both looms **undefined behavior**: indexing past an array, using a pointer after freeing it, or reading an uninitialized variable are errors for which the standard mandates no behavior at all; the program may 'work' today, crash tomorrow, or open a security hole. Professional honesty here: C++ is not safe by default, but modern C++ with its tools—containers, smart ownership, sanitizers, and strict warnings—makes writing safe and fast code achievable for those who follow its patterns.",
     ],
     sections: [
+      {
+        title: {
+          ar: "البداية الجامعية 1: ما البرمجة أصلًا؟ قبل C++",
+          en: "University start 1: what programming is, before C++",
+        },
+        paragraphs: {
+          ar: [
+            "البرنامج (Program) مجموعة تعليمات مرتبة ينفّذها الحاسوب خطوة بعد خطوة. كل برنامج تقريبًا يعمل بثلاث مراحل: إدخال (Input) مثل كتابة اسم، ثم معالجة (Processing) مثل حساب أو مقارنة، ثم إخراج (Output) مثل طباعة نتيجة. الخوارزمية (Algorithm) هي خطة الحل مرتبة قبل كتابة الكود، مثل وصفة طبخ دقيقة.",
+            "لغة البرمجة (C++ هنا) هي وسيلة كتابة هذه التعليمات بكلمات يفهمها الإنسان، ثم يحوّلها مترجم (Compiler) أو مفسّر (Interpreter) إلى تعليمات يفهمها المعالج. الخطأ (Error) جزء طبيعي من التعلم: رسالة الخطأ تخبرك أين المشكلة غالبًا، فاقرأها بهدوء ولا تخف منها.",
+          ],
+          en: [
+            "A program is an ordered set of instructions a computer executes step by step. Almost every program does input, processing, then output. An algorithm is the ordered plan before writing code, like a precise recipe.",
+            "A programming language (C++ here) lets humans write those instructions; a compiler or interpreter turns them into machine instructions. Errors are a normal part of learning: read the message calmly, it usually points at the problem.",
+          ],
+        },
+      },
+      {
+        title: {
+          ar: "البداية الجامعية 2: تثبيت C++ والمحرر خطوة بخطوة",
+          en: "University start 2: install C++ and the editor",
+        },
+        paragraphs: {
+          ar: [
+            "ثبّت مترجمًا: على ويندوز Visual Studio مع عبء Desktop development with C++ أو MinGW-w64، وعلى macOS أدوات Xcode بـ xcode-select --install، وعلى Linux حزمة build-essential. تحقق بـ g++ --version أو cl. ثبّت VS Code مع إضافة C/C++.",
+            "المحرر (Editor) هو برنامج كتابة الكود، وأشهره VS Code: يلوّن الكلمات، ويكمل الكتابة، وينبّه للأخطاء. أنشئ مجلدًا خاصًا بتمارينك، وافتحه في المحرر، واحفظ كل تمرين في ملف مستقل حتى تبني عادة تنظيم من أول يوم.",
+          ],
+          en: [
+            "Install a compiler: Visual Studio C++ workload or MinGW-w64 on Windows, Xcode tools on macOS, build-essential on Linux. Check g++ --version. Install VS Code with the C/C++ extension.",
+            "The editor is where you write code; VS Code is the most common, with coloring, completion, and error hints. Create a folder for your exercises, open it in the editor, and save each exercise in its own file.",
+          ],
+        },
+      },
+      {
+        title: {
+          ar: "البداية الجامعية 3: أول كود Hello World في C++",
+          en: "University start 3: your first Hello World in C++",
+        },
+        paragraphs: {
+          ar: [
+            "أنشئ ملفًا اسمه hello.cpp واكتب الكود التالي كما هو، ثم شغّله بالأمر: g++ -std=c++20 hello.cpp -o hello && ./hello. إذا ظهرت عبارة Hello, World! فقد كتبت وشغّلت أول برنامج لك بنجاح، وهي البداية التقليدية في الجامعات منذ عقود.",
+          ],
+          en: [
+            "Create a file named hello.cpp, write this code exactly, then run: g++ -std=c++20 hello.cpp -o hello && ./hello. Seeing Hello, World! means your first program works — the traditional university starting point.",
+          ],
+        },
+        code: {
+          language: "cpp",
+          snippet:
+            '#include <iostream>\nint main() {\n    std::cout << "Hello, World!\\n";\n    return 0;\n}',
+          explanation: {
+            ar: "شرح سطرًا سطرًا: (1) #include <iostream> يجلب أدوات الطباعة. (2) int main() نقطة بدء البرنامج. (3) std::cout << يطبع النص، و\\n تعني سطرًا جديدًا. (4) return 0 تعني انتهى البرنامج بنجاح.",
+            en: "Line by line: include brings printing tools, main is the entry point, std::cout << prints, \\n is a new line, and return 0 means success.",
+          },
+          expectedOutput: "Hello, World!",
+        },
+      },
+      {
+        title: {
+          ar: "البداية الجامعية 4: المتغيرات ثم أنواعها بالتفصيل",
+          en: "University start 4: variables, then their types in detail",
+        },
+        paragraphs: {
+          ar: [
+            "المتغير (Variable) اسم نعطيه لقيمة مخزّنة في الذاكرة حتى نستخدمها لاحقًا، مثل بطاقة على صندوق. نختار اسمًا واضحًا يصف المحتوى (age أوضح من x)، وبلا مسافات، وغالبًا بحروف إنجليزية. علامة = في أغلب اللغات تعني «خزّن القيمة في المتغير» لا «يساوي» كما في الرياضيات.",
+            "أنواع C++ الأساسية: int للعدد الصحيح، double للعشري، bool للمنطقي، char لحرف واحد، وstd::string للنص. النوع يُكتب قبل الاسم، واختيار النوع الصحيح مهم لأن C++ تتحكم بالذاكرة بدقة.",
+            "جرّب بنفسك: غيّر الاسم والعمر في المثال التالي وشغّله، ثم جرّب وضع رقم بين تنصيص ولاحظ الفرق في النوع والسلوك.",
+          ],
+          en: [
+            "A variable is a name for a value stored in memory, like a label on a box. Choose clear names without spaces. In most languages = means store this value, not mathematical equality.",
+            "Core C++ types: int, double, bool, char, and std::string. The type precedes the name, and choosing it matters because C++ controls memory precisely.",
+            "Try it: change the name and age below and run again, then put a number in quotes and notice the difference.",
+          ],
+        },
+        code: {
+          language: "cpp",
+          snippet:
+            'std::string name = "سارة";\nint age = 20;\nbool isStudent = true;\nstd::cout << name << " " << age << " " << isStudent << "\\n";',
+          explanation: {
+            ar: "شرح سطرًا سطرًا: النوع ثم الاسم ثم = ثم القيمة ثم فاصلة منقوطة. std::string نص (يحتاج #include <string>)، int عدد صحيح، bool منطقي يطبع 1 بدل true. علامة << ترسل القيم واحدة بعد الأخرى إلى الشاشة.",
+            en: "Type, name, equals, value, semicolon. std::string is text, int a whole number, bool prints 1 for true, and << sends values to the screen in order.",
+          },
+          expectedOutput: "سارة 20 1",
+        },
+      },
+      {
+        title: {
+          ar: "البداية الجامعية 5: خريطة الترتيب بعد ذلك",
+          en: "University start 5: the order from here",
+        },
+        paragraphs: {
+          ar: [
+            "بعد المتغيرات والأنواع يأتي الترتيب الجامعي الكامل: الشروط (Conditions) لاتخاذ القرارات، ثم الحلقات (Loops) للتكرار، ثم الدوال (Functions) لتغليف الخطوات المتكررة، ثم هياكل البيانات (Data Structures) لتنظيم مجموعات القيم كالقوائم والقواميس، ثم معالجة الأخطاء (Error Handling) للتعامل الآمن مع ما يفشل بدل انهيار البرنامج، ثم الملفات والوحدات والمكتبات، ثم البرمجة كائنية التوجه (OOP)، ثم الموضوعات المتقدمة والتفاصيل الداخلية أخيرًا. ستجدها في دروس هذا الكورس بهذا الترتيب المنطقي.",
+            "الموضوعات المتقدمة مثل البرمجة كائنية التوجه (OOP) والتفاصيل الداخلية للغة تأتي لاحقًا بعد إتقان الأساسيات، لأنها تُبنى عليها. إذا واجهت مصطلحًا صعبًا في بقية هذا الدرس فارجع إليه بعد الدروس الأساسية؛ لن يفوتك شيء.",
+          ],
+          en: [
+            "After variables and types comes the usual university order: conditions for decisions, loops for repetition, then functions to package repeated steps under one reusable name. The next lessons in this unit follow that order.",
+            "Advanced topics such as OOP and language internals come later, built on these basics. If a term later in this lesson feels hard, return to it after the basic lessons; nothing will be lost.",
+          ],
+        },
+      },
       {
         title: {
           ar: "دلالات القيمة بيدك: النسخ حقيقي والتدمير حتمي",
@@ -95,8 +195,7 @@ int main() {
             ar: "النسخ مستقل فلا يتأثر الأصل، والمدمّرات تعمل لحظة خروج النطاق بترتيب عكسي؛ هذا هو عقد دلالات القيمة والحتمية الذي تُبنى عليه الملكية الحديثة.",
             en: "The copy is independent so the original is unaffected, and destructors run the moment scope exits in reverse order; this is the value-semantics determinism contract modern ownership builds on.",
           },
-          expectedOutput:
-            `sanad | sanad-academy
+          expectedOutput: `sanad | sanad-academy
 constructed: outer
 constructed: inner
 inside inner scope
@@ -1431,8 +1530,7 @@ int main() {
             ar: "المرجع للتعديل المضمون الوجود، والمؤشر لمعنى «ربما لا شيء» مع فحص عدم صريح قبل فك الإحالة؛ كل أداة في موقفها الصحيح.",
             en: "Reference for guaranteed-existence mutation, pointer for 'maybe nothing' meaning with an explicit null check before dereferencing; each tool in its correct situation.",
           },
-          expectedOutput:
-            `new-name
+          expectedOutput: `new-name
 label: found
 absent: nullptr handled explicitly`,
         },
@@ -1572,8 +1670,7 @@ int main() {
             ar: "التفاف غير الموقّع معرّف لكنه مفاجئ، والمدى الأوسع يمنع الفيض، ومقارنة الفاصلة بتسامح، والمال بوحدات صحيحة؛ أربعة دروس عددية في برنامج واحد.",
             en: "Unsigned wraparound is defined but surprising, wider range prevents overflow, floating comparison uses tolerance, and money uses integer units; four numeric lessons in one program.",
           },
-          expectedOutput:
-            `unsigned 0 - 1 = 4294967295 (defined wraparound)
+          expectedOutput: `unsigned 0 - 1 = 4294967295 (defined wraparound)
 long long holds 4000000000, int max is 2147483647
 0.1 + 0.2 == 0.3 ? 0
 close within 1e-9 ? 1
@@ -2227,8 +2324,7 @@ int main() {
             ar: "تحميل لمعنى طباعة واحد بأنواع مختلفة، وقيمة افتراضية موثقة، واستدعاء ذاتي بحالة أساس وتقدم، مع تحذير صريح من عمق يفيض المكدّس.",
             en: "Overloading for one printing meaning with different types, a documented default value, and recursion with حالة أساس and progress, with an explicit warning about stack-overflowing depth.",
           },
-          expectedOutput:
-            `int: 42
+          expectedOutput: `int: 42
 text: sanad
 [C++] width=20
 [C++] width=40

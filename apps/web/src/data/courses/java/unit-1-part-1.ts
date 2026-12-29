@@ -3,8 +3,8 @@ import type { CourseLesson } from "@/data/course-types";
 export const javaUnit1Part1Lessons: CourseLesson[] = [
   {
     slug: "java-basics",
-    titleAr: "أول برنامج Java وبنية JVM ومعمارية التشغيل في JDK 21",
-    titleEn: "First Java Program, JVM Architecture, and JDK 21 Runtime",
+    titleAr: "البداية الجامعية في Java: أساسيات البرمجة، التثبيت، Hello World، المتغيرات والأنواع",
+    titleEn: "University start in Java: programming basics, installation, Hello World, variables and types",
     summaryAr:
       "فهم مسار تنفيذ برنامج Java من الشيفرة المصدرية إلى bytecode ثم إلى الآلة الافتراضية JVM، مع التمييز بين JDK وJRE ومترجم JIT، وبنية الصنف والدالة main، وقواعد تنظيم الملفات، ومبادئ الحماية داخل بيئة التنفيذ.",
     summaryEn:
@@ -45,6 +45,105 @@ export const javaUnit1Part1Lessons: CourseLesson[] = [
       "Beyond portability, the JVM serves as a critical runtime safety layer. Every loaded class passes through bytecode verification before execution to ensure stack discipline, type soundness, and memory bounds integrity—eliminating entire classes of raw memory corruption vulnerabilities common in unmanaged languages.",
     ],
     sections: [
+            {
+                  "title": {
+                        "ar": "البداية الجامعية 1: ما البرمجة أصلًا؟ قبل Java",
+                        "en": "University start 1: what programming is, before Java"
+                  },
+                  "paragraphs": {
+                        "ar": [
+                              "البرنامج (Program) مجموعة تعليمات مرتبة ينفّذها الحاسوب خطوة بعد خطوة. كل برنامج تقريبًا يعمل بثلاث مراحل: إدخال (Input) مثل كتابة اسم، ثم معالجة (Processing) مثل حساب أو مقارنة، ثم إخراج (Output) مثل طباعة نتيجة. الخوارزمية (Algorithm) هي خطة الحل مرتبة قبل كتابة الكود، مثل وصفة طبخ دقيقة.",
+                              "لغة البرمجة (Java هنا) هي وسيلة كتابة هذه التعليمات بكلمات يفهمها الإنسان، ثم يحوّلها مترجم (Compiler) أو مفسّر (Interpreter) إلى تعليمات يفهمها المعالج. الخطأ (Error) جزء طبيعي من التعلم: رسالة الخطأ تخبرك أين المشكلة غالبًا، فاقرأها بهدوء ولا تخف منها."
+                        ],
+                        "en": [
+                              "A program is an ordered set of instructions a computer executes step by step. Almost every program does input, processing, then output. An algorithm is the ordered plan before writing code, like a precise recipe.",
+                              "A programming language (Java here) lets humans write those instructions; a compiler or interpreter turns them into machine instructions. Errors are a normal part of learning: read the message calmly, it usually points at the problem."
+                        ]
+                  }
+            },
+            {
+                  "title": {
+                        "ar": "البداية الجامعية 2: تثبيت Java والمحرر خطوة بخطوة",
+                        "en": "University start 2: install Java and the editor"
+                  },
+                  "paragraphs": {
+                        "ar": [
+                              "ثبّت JDK 21 من adoptium.net (حزمة التطوير الكاملة، لا JRE وحدها)، ثم تحقق في الطرفية بـ java -version وjavac -version. ثبّت VS Code مع إضافة Extension Pack for Java، أو IntelliJ IDEA Community.",
+                              "المحرر (Editor) هو برنامج كتابة الكود، وأشهره VS Code: يلوّن الكلمات، ويكمل الكتابة، وينبّه للأخطاء. أنشئ مجلدًا خاصًا بتمارينك، وافتحه في المحرر، واحفظ كل تمرين في ملف مستقل حتى تبني عادة تنظيم من أول يوم."
+                        ],
+                        "en": [
+                              "Install JDK 21 from adoptium.net, then check java -version and javac -version. Install VS Code with the Extension Pack for Java, or IntelliJ IDEA Community.",
+                              "The editor is where you write code; VS Code is the most common, with coloring, completion, and error hints. Create a folder for your exercises, open it in the editor, and save each exercise in its own file."
+                        ]
+                  }
+            },
+            {
+                  "title": {
+                        "ar": "البداية الجامعية 3: أول كود Hello World في Java",
+                        "en": "University start 3: your first Hello World in Java"
+                  },
+                  "paragraphs": {
+                        "ar": [
+                              "أنشئ ملفًا اسمه Hello.java واكتب الكود التالي كما هو، ثم شغّله بالأمر: javac Hello.java && java Hello. إذا ظهرت عبارة Hello, World! فقد كتبت وشغّلت أول برنامج لك بنجاح، وهي البداية التقليدية في الجامعات منذ عقود."
+                        ],
+                        "en": [
+                              "Create a file named Hello.java, write this code exactly, then run: javac Hello.java && java Hello. Seeing Hello, World! means your first program works — the traditional university starting point."
+                        ]
+                  },
+                  "code": {
+                        "language": "java",
+                        "snippet": "public class Hello {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, World!\");\n    }\n}",
+                        "explanation": {
+                              "ar": "شرح سطرًا سطرًا: (1) public class Hello تعرّف صنفًا اسمه Hello ويجب أن يطابق اسم الملف. (2) main هي نقطة بدء البرنامج. (3) System.out.println تطبع النص وتنتقل لسطر جديد. القوسان المعقوفان {} يحددان بداية كل كتلة ونهايتها.",
+                              "en": "Line by line: public class Hello must match the file name, main is the entry point, System.out.println prints the text, and braces delimit blocks."
+                        },
+                        "expectedOutput": "Hello, World!"
+                  }
+            },
+            {
+                  "title": {
+                        "ar": "البداية الجامعية 4: المتغيرات ثم أنواعها بالتفصيل",
+                        "en": "University start 4: variables, then their types in detail"
+                  },
+                  "paragraphs": {
+                        "ar": [
+                              "المتغير (Variable) اسم نعطيه لقيمة مخزّنة في الذاكرة حتى نستخدمها لاحقًا، مثل بطاقة على صندوق. نختار اسمًا واضحًا يصف المحتوى (age أوضح من x)، وبلا مسافات، وغالبًا بحروف إنجليزية. علامة = في أغلب اللغات تعني «خزّن القيمة في المتغير» لا «يساوي» كما في الرياضيات.",
+                              "أنواع Java الأساسية: int للعدد الصحيح، double للعشري، boolean للمنطقي، char لحرف واحد بين تنصيص مفرد، وString للنص بين تنصيص مزدوج. النوع يُكتب قبل اسم المتغير ولا يتغير بعدها.",
+                              "جرّب بنفسك: غيّر الاسم والعمر في المثال التالي وشغّله، ثم جرّب وضع رقم بين تنصيص ولاحظ الفرق في النوع والسلوك."
+                        ],
+                        "en": [
+                              "A variable is a name for a value stored in memory, like a label on a box. Choose clear names without spaces. In most languages = means store this value, not mathematical equality.",
+                              "Core Java types: int, double, boolean, char (single quotes), and String (double quotes). The type comes before the variable name and never changes.",
+                              "Try it: change the name and age below and run again, then put a number in quotes and notice the difference."
+                        ]
+                  },
+                  "code": {
+                        "language": "java",
+                        "snippet": "String name = \"سارة\";\nint age = 20;\nboolean isStudent = true;\nSystem.out.println(name + \" \" + age + \" \" + isStudent);",
+                        "explanation": {
+                              "ar": "شرح سطرًا سطرًا: في Java نكتب النوع أولًا ثم الاسم ثم = ثم القيمة ثم فاصلة منقوطة. String نص بحرف كبير، int عدد صحيح، boolean منطقي. علامة + بين النصوص تلصقها ببعضها.",
+                              "en": "In Java write type, name, equals, value, semicolon. String is text, int a whole number, boolean true/false, and + joins text pieces."
+                        },
+                        "expectedOutput": "سارة 20 true"
+                  }
+            },
+            {
+                  "title": {
+                        "ar": "البداية الجامعية 5: خريطة الترتيب بعد ذلك",
+                        "en": "University start 5: the order from here"
+                  },
+                  "paragraphs": {
+                        "ar": [
+                              "بعد المتغيرات والأنواع يأتي الترتيب الجامعي الكامل: الشروط (Conditions) لاتخاذ القرارات، ثم الحلقات (Loops) للتكرار، ثم الدوال (Functions) لتغليف الخطوات المتكررة، ثم هياكل البيانات (Data Structures) لتنظيم مجموعات القيم كالقوائم والقواميس، ثم معالجة الأخطاء (Error Handling) للتعامل الآمن مع ما يفشل بدل انهيار البرنامج، ثم الملفات والوحدات والمكتبات، ثم البرمجة كائنية التوجه (OOP)، ثم الموضوعات المتقدمة والتفاصيل الداخلية أخيرًا. ستجدها في دروس هذا الكورس بهذا الترتيب المنطقي.",
+                              "الموضوعات المتقدمة مثل البرمجة كائنية التوجه (OOP) والتفاصيل الداخلية للغة تأتي لاحقًا بعد إتقان الأساسيات، لأنها تُبنى عليها. إذا واجهت مصطلحًا صعبًا في بقية هذا الدرس فارجع إليه بعد الدروس الأساسية؛ لن يفوتك شيء."
+                        ],
+                        "en": [
+                              "After variables and types comes the usual university order: conditions for decisions, loops for repetition, then functions to package repeated steps under one reusable name. The next lessons in this unit follow that order.",
+                              "Advanced topics such as OOP and language internals come later, built on these basics. If a term later in this lesson feels hard, return to it after the basic lessons; nothing will be lost."
+                        ]
+                  }
+            }
+      ,
       {
         title: {
           ar: "ابدأ من هنا: مثال سهل أولًا قبل أي تفصيل متقدم",

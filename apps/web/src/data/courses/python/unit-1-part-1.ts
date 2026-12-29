@@ -4,13 +4,13 @@ export const pythonUnit1Part1: CourseLesson[] = [
   {
     slug: "python-basics",
     titleAr:
-      "أساسيات Python 3.12: نموذج تنفيذ CPython، الكائنات والمراجع، المسافات البادئة، وf-strings",
+      "البداية الجامعية في Python: أساسيات البرمجة، التثبيت، Hello World، المتغيرات والأنواع",
     titleEn:
-      "Python 3.12 Basics: CPython execution model, objects & references, indentation, and f-strings",
+      "University start in Python: programming basics, installation, Hello World, variables and types",
     summaryAr:
-      "كيف ينفّذ CPython شيفرتك عبر تحويل المصدر إلى bytecode ثم تشغيله على الآلة الافتراضية (PVM)، والفرق بين الأنواع الديناميكية والقوية (Dynamic vs Strong Typing)، ومفهوم أن كل قيمة في Python كائن له هوية `id()` ونوع `type()`، وقواعد المسافات البادئة ومعيار PEP 8، والمتغيرات كإشارات (References)، ودالتَي `print()` و`input()` مع تنبيه أمني حول تحويل المدخلات، وتنسيق النصوص عبر f-strings، والتعليقات وسلاسل التوثيق (Docstrings).",
+      "يبدأ الدرس بداية جامعية: أساسيات البرمجة، ثم تثبيت اللغة والمحرر، ثم أول كود Hello World، ثم المتغيرات وأنواعها بالتفصيل، قبل أي موضوع متقدم. كيف ينفّذ CPython شيفرتك عبر تحويل المصدر إلى bytecode ثم تشغيله على الآلة الافتراضية (PVM)، والفرق بين الأنواع الديناميكية والقوية (Dynamic vs Strong Typing)، ومفهوم أن كل قيمة في Python كائن له هوية `id()` ونوع `type()`، وقواعد المسافات البادئة ومعيار PEP 8، والمتغيرات كإشارات (References)، ودالتَي `print()` و`input()` مع تنبيه أمني حول تحويل المدخلات، وتنسيق النصوص عبر f-strings، والتعليقات وسلاسل التوثيق (Docstrings).",
     summaryEn:
-      "How CPython executes source code by compiling to bytecode and running it on the Python Virtual Machine (PVM), dynamic vs strong typing, how every value is an object with `id()` and `type()`, indentation rules and PEP 8, variables as object references, `print()` and `input()` with an input-validation security note, modern f-strings (PEP 701 in Python 3.12), and comments vs docstrings.",
+      "Starts university-style: programming basics, installing the language and editor, your first Hello World, then variables and their types in detail, before any advanced topic. How CPython executes source code by compiling to bytecode and running it on the Python Virtual Machine (PVM), dynamic vs strong typing, how every value is an object with `id()` and `type()`, indentation rules and PEP 8, variables as object references, `print()` and `input()` with an input-validation security note, modern f-strings (PEP 701 in Python 3.12), and comments vs docstrings.",
     duration: "90 دقيقة",
     source: "https://docs.python.org/3.12/tutorial/introduction.html",
     prerequisitesAr: [
@@ -44,18 +44,122 @@ export const pythonUnit1Part1: CourseLesson[] = [
     sections: [
       {
         title: {
+          ar: "البداية الجامعية 1: ما البرمجة أصلًا؟ قبل Python",
+          en: "University start 1: what programming is, before Python",
+        },
+        paragraphs: {
+          ar: [
+            "البرنامج (Program) مجموعة تعليمات مرتبة ينفّذها الحاسوب خطوة بعد خطوة. كل برنامج تقريبًا يعمل بثلاث مراحل: إدخال (Input) مثل كتابة اسم، ثم معالجة (Processing) مثل حساب أو مقارنة، ثم إخراج (Output) مثل طباعة نتيجة. الخوارزمية (Algorithm) هي خطة الحل مرتبة قبل كتابة الكود، مثل وصفة طبخ دقيقة.",
+            "لغة البرمجة (Python هنا) هي وسيلة كتابة هذه التعليمات بكلمات يفهمها الإنسان، ثم يحوّلها مترجم (Compiler) أو مفسّر (Interpreter) إلى تعليمات يفهمها المعالج. الخطأ (Error) جزء طبيعي من التعلم: رسالة الخطأ تخبرك أين المشكلة غالبًا، فاقرأها بهدوء ولا تخف منها.",
+          ],
+          en: [
+            "A program is an ordered set of instructions a computer executes step by step. Almost every program does input, processing, then output. An algorithm is the ordered plan before writing code, like a precise recipe.",
+            "A programming language (Python here) lets humans write those instructions; a compiler or interpreter turns them into machine instructions. Errors are a normal part of learning: read the message calmly, it usually points at the problem.",
+          ],
+        },
+      },
+      {
+        title: {
+          ar: "البداية الجامعية 2: تثبيت Python والمحرر خطوة بخطوة",
+          en: "University start 2: install Python and the editor",
+        },
+        paragraphs: {
+          ar: [
+            "ثبّت Python 3.12 أو أحدث من python.org، وفي ويندوز فعّل خيار Add python.exe to PATH أثناء التثبيت. افتح الطرفية (Terminal: نافذة كتابة الأوامر) واكتب python --version؛ ظهور رقم الإصدار يعني نجاح التثبيت. على macOS/Linux جرّب python3 --version إذا لم يعمل python.",
+            "المحرر (Editor) هو برنامج كتابة الكود، وأشهره VS Code: يلوّن الكلمات، ويكمل الكتابة، وينبّه للأخطاء. أنشئ مجلدًا خاصًا بتمارينك، وافتحه في المحرر، واحفظ كل تمرين في ملف مستقل حتى تبني عادة تنظيم من أول يوم.",
+          ],
+          en: [
+            "Install Python 3.12 or newer from python.org; on Windows tick Add python.exe to PATH. Open a terminal and run python --version (or python3 --version on macOS/Linux). A version number means success.",
+            "The editor is where you write code; VS Code is the most common, with coloring, completion, and error hints. Create a folder for your exercises, open it in the editor, and save each exercise in its own file.",
+          ],
+        },
+      },
+      {
+        title: {
+          ar: "البداية الجامعية 3: أول كود Hello World في Python",
+          en: "University start 3: your first Hello World in Python",
+        },
+        paragraphs: {
+          ar: [
+            "أنشئ ملفًا اسمه hello.py واكتب الكود التالي كما هو، ثم شغّله بالأمر: python hello.py. إذا ظهرت عبارة Hello, World! فقد كتبت وشغّلت أول برنامج لك بنجاح، وهي البداية التقليدية في الجامعات منذ عقود.",
+          ],
+          en: [
+            "Create a file named hello.py, write this code exactly, then run: python hello.py. Seeing Hello, World! means your first program works — the traditional university starting point.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: 'print("Hello, World!")',
+          explanation: {
+            ar: "سطر واحد فقط: print تعني «اطبع على الشاشة»، وما بين علامتي التنصيص نص (String) يُعرض كما هو، والقوسان يحتويان ما نريد طباعته. غيّر النص وشغّل مجددًا لترى الفرق.",
+            en: "One line: print means show on screen, the quoted text is a string displayed as-is, and the parentheses hold what to print. Change the text and run again.",
+          },
+          expectedOutput: "Hello, World!",
+        },
+      },
+      {
+        title: {
+          ar: "البداية الجامعية 4: المتغيرات ثم أنواعها بالتفصيل",
+          en: "University start 4: variables, then their types in detail",
+        },
+        paragraphs: {
+          ar: [
+            "المتغير (Variable) اسم نعطيه لقيمة مخزّنة في الذاكرة حتى نستخدمها لاحقًا، مثل بطاقة على صندوق. نختار اسمًا واضحًا يصف المحتوى (age أوضح من x)، وبلا مسافات، وغالبًا بحروف إنجليزية. علامة = في أغلب اللغات تعني «خزّن القيمة في المتغير» لا «يساوي» كما في الرياضيات.",
+            'أنواع Python الأساسية: str للنص مثل "سارة"، int للعدد الصحيح 20، float للعدد العشري 3.5، bool للمنطقي True/False، وNone لمعنى «لا قيمة». القاعدة الذهبية: النص بين تنصيص، والرقم بلا تنصيص، وTrue/False بحرف كبير أول.',
+            "جرّب بنفسك: غيّر الاسم والعمر في المثال التالي وشغّله، ثم جرّب وضع رقم بين تنصيص ولاحظ الفرق في النوع والسلوك.",
+          ],
+          en: [
+            "A variable is a name for a value stored in memory, like a label on a box. Choose clear names without spaces. In most languages = means store this value, not mathematical equality.",
+            "Core Python types: str text, int whole numbers, float decimals, bool True/False, and None for no value. Text uses quotes, numbers do not, and True/False start with a capital.",
+            "Try it: change the name and age below and run again, then put a number in quotes and notice the difference.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet:
+            'name = "سارة"\nage = 20\nis_student = True\nprint(name, age, is_student)',
+          explanation: {
+            ar: "شرح سطرًا سطرًا: (1) name متغير يخزّن نصًا؛ = تعني خزّن. (2) age يخزّن عددًا صحيحًا بلا تنصيص. (3) is_student قيمة منطقية True تعني نعم/صح. (4) print يعرض القيم الثلاث. Python تعرف النوع من القيمة نفسها، ويمكنك إعادة إسناد قيمة أخرى لاحقًا.",
+            en: "Line by line: (1) name stores text; = means store. (2) age stores a whole number without quotes. (3) is_student is a boolean True. (4) print shows all three. Python infers the type from the value.",
+          },
+          expectedOutput: "سارة 20 True",
+        },
+      },
+      {
+        title: {
+          ar: "البداية الجامعية 5: خريطة الترتيب بعد ذلك",
+          en: "University start 5: the order from here",
+        },
+        paragraphs: {
+          ar: [
+            "بعد المتغيرات والأنواع يأتي الترتيب الجامعي الكامل: الشروط (Conditions) لاتخاذ القرارات، ثم الحلقات (Loops) للتكرار، ثم الدوال (Functions) لتغليف الخطوات المتكررة، ثم هياكل البيانات (Data Structures) لتنظيم مجموعات القيم كالقوائم والقواميس، ثم معالجة الأخطاء (Error Handling) للتعامل الآمن مع ما يفشل بدل انهيار البرنامج، ثم الملفات والوحدات والمكتبات، ثم البرمجة كائنية التوجه (OOP)، ثم الموضوعات المتقدمة والتفاصيل الداخلية أخيرًا. ستجدها في دروس هذا الكورس بهذا الترتيب المنطقي.",
+            "الموضوعات المتقدمة مثل البرمجة كائنية التوجه (OOP) والتفاصيل الداخلية للغة تأتي لاحقًا بعد إتقان الأساسيات، لأنها تُبنى عليها. إذا واجهت مصطلحًا صعبًا في بقية هذا الدرس فارجع إليه بعد الدروس الأساسية؛ لن يفوتك شيء.",
+          ],
+          en: [
+            "After variables and types comes the usual university order: conditions for decisions, loops for repetition, then functions to package repeated steps under one reusable name. The next lessons in this unit follow that order.",
+            "Advanced topics such as OOP and language internals come later, built on these basics. If a term later in this lesson feels hard, return to it after the basic lessons; nothing will be lost.",
+          ],
+        },
+      },
+      {
+        title: {
           ar: "ابدأ من هنا: مثال سهل أولًا قبل أي تفصيل متقدم",
           en: "Start here: an easy example first, before any advanced detail",
         },
         paragraphs: {
-          ar: ["لا تبدأ بحفظ ما يحدث داخل Python. ابدأ ببرنامج صغير يعمل: نخزّن اسمًا وعمرًا، ثم نطبع جملة. إذا فهمت هذه الأسطر الثلاثة فأنت جاهز لبقية الدرس، وكل ما بعده يشرح كيف يعمل هذا المثال من الداخل."],
-          en: ["Do not start by memorizing Python internals. Start with a tiny working program: store a name and an age, then print a sentence. Once these three lines make sense, the rest of the lesson explains how this example works inside."],
+          ar: [
+            "لا تبدأ بحفظ ما يحدث داخل Python. ابدأ ببرنامج صغير يعمل: نخزّن اسمًا وعمرًا، ثم نطبع جملة. إذا فهمت هذه الأسطر الثلاثة فأنت جاهز لبقية الدرس، وكل ما بعده يشرح كيف يعمل هذا المثال من الداخل.",
+          ],
+          en: [
+            "Do not start by memorizing Python internals. Start with a tiny working program: store a name and an age, then print a sentence. Once these three lines make sense, the rest of the lesson explains how this example works inside.",
+          ],
         },
         code: {
           language: "python",
-          snippet: "name = \"سارة\"\nage = 20\nprint(f\"مرحبًا {name}، عمرك {age} سنة\")",
+          snippet:
+            'name = "سارة"\nage = 20\nprint(f"مرحبًا {name}، عمرك {age} سنة")',
           explanation: {
-            ar: "شرح سطرًا سطرًا: (1) `name = \"سارة\"` يخزّن النص «سارة» في متغير اسمه name، وعلامة = هنا تعني «خزّن» لا «يساوي» في الرياضيات. (2) `age = 20` يخزّن الرقم 20 في متغير age، ولاحظ أن الرقم بلا علامتي تنصيص لأنه عدد لا نص. (3) `print(...)` يطبع ما بين القوسين على الشاشة، وحرف f قبل النص يعني أن ما داخل {} يُستبدل بقيمة المتغير، فيظهر الاسم والعمر داخل الجملة.",
+            ar: 'شرح سطرًا سطرًا: (1) `name = "سارة"` يخزّن النص «سارة» في متغير اسمه name، وعلامة = هنا تعني «خزّن» لا «يساوي» في الرياضيات. (2) `age = 20` يخزّن الرقم 20 في متغير age، ولاحظ أن الرقم بلا علامتي تنصيص لأنه عدد لا نص. (3) `print(...)` يطبع ما بين القوسين على الشاشة، وحرف f قبل النص يعني أن ما داخل {} يُستبدل بقيمة المتغير، فيظهر الاسم والعمر داخل الجملة.',
             en: "Line by line: (1) `name = \"سارة\"` stores the text in a variable called name; here = means 'store', not mathematical equality. (2) `age = 20` stores the number 20, with no quotes because it is a number, not text. (3) `print(...)` shows the text on screen; the f before the string means each {} is replaced by the variable's value.",
           },
           expectedOutput: "مرحبًا سارة، عمرك 20 سنة",
@@ -87,7 +191,8 @@ def greet(name: str) -> str:
 
 # افحص بايت كود منفذ بـCPython VM
 dis.dis(greet)`,
-          expectedOutput: "RESUME 0\nLOAD_CONST 1 ('Hello, ')\nLOAD_FAST 0 (name)\nFORMAT_VALUE 0\nLOAD_CONST 2 ('!')\nBUILD_STRING 3\nRETURN_VALUE\n(تختلف الإزاحات باختلاف إصدار CPython)",
+          expectedOutput:
+            "RESUME 0\nLOAD_CONST 1 ('Hello, ')\nLOAD_FAST 0 (name)\nFORMAT_VALUE 0\nLOAD_CONST 2 ('!')\nBUILD_STRING 3\nRETURN_VALUE\n(تختلف الإزاحات باختلاف إصدار CPython)",
           explanation: {
             ar: "تُظهر الدالة `dis.dis()` تعليمات الـ bytecode الفعلية التي ينفّذها CPython مثل `LOAD_FAST` و`FORMAT_VALUE` و`BUILD_STRING` و`RETURN_VALUE`.",
             en: "`dis.dis()` prints the exact bytecode instructions CPython executes, such as `LOAD_FAST`, `FORMAT_VALUE`, `BUILD_STRING`, and `RETURN_VALUE`.",

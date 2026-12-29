@@ -49,6 +49,65 @@ export const cybersecurityUnit1Part1Lessons: CourseLesson[] = [
       "Controls come in kinds: preventive block (firewall, MFA), detective alert (logs, alerts), corrective repair (restore backup, isolate device). Administrative are policies and training, technical are tools and settings, physical are locks and cameras. A mature plan mixes them: technology without training falls to phishing, training without technology falls to one mistake. From today think like a defender: what asset, what threat, where is the vulnerability, which layer cuts risk cheapest?",
     ],
     sections: [
+        {
+          "title": {
+            "ar": "من الصفر بلا خلفية 1: ما الأمن السيبراني؟",
+            "en": "From zero, no background 1: what is الأمن السيبراني?"
+          },
+          "paragraphs": {
+            "ar": [
+              "حماية الأجهزة والحسابات والبيانات من الاختراق، بفهم الهجمات والدفاعات بلغة بسيطة.",
+              "هذا الكورس مصمم لمن يبدأ من الصفر بلا أي خلفية سابقة: كل مصطلح جديد يُشرح بلغة بسيطة عند أول ظهوره مع اسمه الإنجليزي، وكل خطوة تُنفّذ أمامك قبل الانتقال لما بعدها. إذا شعرت أن مصطلحًا مرّ دون شرح فهذا خلل نصلحه، لا نقص فيك."
+            ],
+            "en": [
+              "This course starts from zero with no prior background: every new term is explained simply at first use, and each step is done in front of you before moving on."
+            ]
+          }
+        },
+        {
+          "title": {
+            "ar": "من الصفر بلا خلفية 2: تجهيز أدوات الأمن السيبراني خطوة بخطوة",
+            "en": "From zero 2: set up الأمن السيبراني tools step by step"
+          },
+          "paragraphs": {
+            "ar": [
+              "لا تثبيت للبدء، وكل التمارين العملية في مختبرات آمنة مصرحة فقط، أبدًا على أجهزة الآخرين.",
+              "المحرر (Editor) برنامج كتابة الكود وأشهره VS Code من code.visualstudio.com: يلوّن وينبّه ويكمل. الطرفية (Terminal) نافذة كتابة الأوامر النصية. أنشئ مجلدًا خاصًا بتمارين هذا الكورس وافتحه في المحرر من أول يوم."
+            ],
+            "en": [
+              "VS Code is the usual editor; the terminal is where you type commands. Create a folder for this course's exercises and open it in the editor from day one."
+            ]
+          }
+        },
+        {
+          "title": {
+            "ar": "من الصفر بلا خلفية 3: أول نجاح عملي في الأمن السيبراني",
+            "en": "From zero 3: your first practical success in الأمن السيبراني"
+          },
+          "paragraphs": {
+            "ar": [
+              "فعّل التحقق بخطوتين على بريدك الآن؛ هذه أول خطوة دفاعية حقيقية تنفّذها بنفسك.",
+              "لا تنتقل للدرس التالي قبل تنفيذ هذه الخطوة بنفسك ورؤية النتيجة بعينك؛ النجاح الصغير الأول هو وقود الاستمرار، والجامعات تبدأ به دائمًا قبل النظريات."
+            ],
+            "en": [
+              "Do this step yourself and see the result before moving on; the first small success fuels everything after."
+            ]
+          }
+        },
+        {
+          "title": {
+            "ar": "من الصفر بلا خلفية 4: خريطة الترتيب حتى المتقدم",
+            "en": "From zero 4: the order through to advanced"
+          },
+          "paragraphs": {
+            "ar": [
+              "الترتيب المنطقي الذي يتبعه هذا الكورس: المفاهيم والتهديدات ثم كلمات المرور والمصادقة ثم أمن الشبكات والويب ومعالجة الحوادث ثم المتقدم. وستجد هياكل البيانات (Data Structures: طرق تنظيم البيانات) ومعالجة الأخطاء (Error Handling: التعامل الآمن مع ما يفشل) في موضعهما الطبيعي قبل الموضوعات المتقدمة، لأن المتقدم يُبنى على الأساسي لا قبله."
+            ],
+            "en": [
+              "The course follows a logical order from basics through data structures and error handling to advanced topics, because advanced builds on basics."
+            ]
+          }
+        },
       {
         title: {
           ar: "تفكيك حادث بأسئلة المدافع الأربعة",

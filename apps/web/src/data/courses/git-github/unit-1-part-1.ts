@@ -50,6 +50,65 @@ export const gitGithubUnit1Part1Lessons: CourseLesson[] = [
       "Your daily work moves between three areas you must always see. The **working tree** is your files on disk as you edit them now. The **index**, or staging area, is the next snapshot under assembly: copies of files exactly as you chose them for the next commit, and it is what distinguishes Git from systems that capture everything at once; you can stage half your changes and leave the other half. **HEAD** is a pointer to the latest commit on your current branch, the last saved snapshot. Every basic command is a move between these areas: git add copies from working tree to index, git commit freezes the index as a new snapshot and moves HEAD to it, git restore brings a file back from the index or HEAD into the working tree. When lost, ask: where is my copy now, and which area will this command touch? Ninety percent of beginner errors—'I saved and it did not appear', 'my edit vanished'—are answered by an area they were not watching.",
     ],
     sections: [
+        {
+          "title": {
+            "ar": "من الصفر بلا خلفية 1: ما Git وGitHub؟",
+            "en": "From zero, no background 1: what is Git وGitHub?"
+          },
+          "paragraphs": {
+            "ar": [
+              "Git يحفظ تاريخ تعديلات مشروعك محليًا، وGitHub يستضيفه على الإنترنت للمشاركة والعمل الجماعي.",
+              "هذا الكورس مصمم لمن يبدأ من الصفر بلا أي خلفية سابقة: كل مصطلح جديد يُشرح بلغة بسيطة عند أول ظهوره مع اسمه الإنجليزي، وكل خطوة تُنفّذ أمامك قبل الانتقال لما بعدها. إذا شعرت أن مصطلحًا مرّ دون شرح فهذا خلل نصلحه، لا نقص فيك."
+            ],
+            "en": [
+              "This course starts from zero with no prior background: every new term is explained simply at first use, and each step is done in front of you before moving on."
+            ]
+          }
+        },
+        {
+          "title": {
+            "ar": "من الصفر بلا خلفية 2: تجهيز أدوات Git وGitHub خطوة بخطوة",
+            "en": "From zero 2: set up Git وGitHub tools step by step"
+          },
+          "paragraphs": {
+            "ar": [
+              "ثبّت Git من git-scm.com وتحقق بـ git --version، ثم عرّف اسمك وبريدك بـ git config. أنشئ حساب GitHub مجانيًا.",
+              "المحرر (Editor) برنامج كتابة الكود وأشهره VS Code من code.visualstudio.com: يلوّن وينبّه ويكمل. الطرفية (Terminal) نافذة كتابة الأوامر النصية. أنشئ مجلدًا خاصًا بتمارين هذا الكورس وافتحه في المحرر من أول يوم."
+            ],
+            "en": [
+              "VS Code is the usual editor; the terminal is where you type commands. Create a folder for this course's exercises and open it in the editor from day one."
+            ]
+          }
+        },
+        {
+          "title": {
+            "ar": "من الصفر بلا خلفية 3: أول نجاح عملي في Git وGitHub",
+            "en": "From zero 3: your first practical success in Git وGitHub"
+          },
+          "paragraphs": {
+            "ar": [
+              "في مجلد مشروع: git init ثم أنشئ ملفًا ثم git add . ثم git commit -m \"first\"؛ حفظت أول نسخة من تاريخ مشروعك.",
+              "لا تنتقل للدرس التالي قبل تنفيذ هذه الخطوة بنفسك ورؤية النتيجة بعينك؛ النجاح الصغير الأول هو وقود الاستمرار، والجامعات تبدأ به دائمًا قبل النظريات."
+            ],
+            "en": [
+              "Do this step yourself and see the result before moving on; the first small success fuels everything after."
+            ]
+          }
+        },
+        {
+          "title": {
+            "ar": "من الصفر بلا خلفية 4: خريطة الترتيب حتى المتقدم",
+            "en": "From zero 4: the order through to advanced"
+          },
+          "paragraphs": {
+            "ar": [
+              "الترتيب المنطقي الذي يتبعه هذا الكورس: أساسيات الطرفية ثم حفظ النسخ والفروع ثم الدمج وحل التعارضات ومعالجة الأخطاء ثم العمل الجماعي المتقدم. وستجد هياكل البيانات (Data Structures: طرق تنظيم البيانات) ومعالجة الأخطاء (Error Handling: التعامل الآمن مع ما يفشل) في موضعهما الطبيعي قبل الموضوعات المتقدمة، لأن المتقدم يُبنى على الأساسي لا قبله."
+            ],
+            "en": [
+              "The course follows a logical order from basics through data structures and error handling to advanced topics, because advanced builds on basics."
+            ]
+          }
+        },
       {
         "title": {
           "ar": "ابدأ عمليًا أولًا: ثبّت Git وعرّف هويتك",

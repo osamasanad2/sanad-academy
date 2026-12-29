@@ -165,14 +165,145 @@ function DashboardStatsAndCertificates({
   const cloudSecurityProgress = useCourseProgress(
     courses[32]?.slug ?? "cloud-security",
   );
-  const ccnpProgress = useCourseProgress(
-    courses[33]?.slug ?? "ccnp",
-  );
+  const ccnpProgress = useCourseProgress(courses[33]?.slug ?? "ccnp");
   const databaseProgress = useCourseProgress(
     courses[34]?.slug ?? "database-fundamentals",
   );
   const postgresqlProgress = useCourseProgress(
     courses[35]?.slug ?? "postgresql",
+  );
+  const computationalThinkingProgress = useCourseProgress(
+    courses[36]?.slug ?? "computational-thinking",
+  );
+  const algorithmsProgress = useCourseProgress(
+    courses[37]?.slug ?? "algorithms",
+  );
+  const dataStructuresProgress = useCourseProgress(
+    courses[38]?.slug ?? "data-structures",
+  );
+  const discreteMathProgress = useCourseProgress(
+    courses[39]?.slug ?? "discrete-math",
+  );
+  const linearAlgebraProgress = useCourseProgress(
+    courses[40]?.slug ?? "linear-algebra",
+  );
+  const operatingSystemsProgress = useCourseProgress(
+    courses[41]?.slug ?? "operating-systems",
+  );
+  const cryptographyProgress = useCourseProgress(
+    courses[42]?.slug ?? "cryptography",
+  );
+  const mongodbProgress = useCourseProgress(courses[43]?.slug ?? "mongodb");
+  const dataAnalysisProgress = useCourseProgress(
+    courses[44]?.slug ?? "data-analysis",
+  );
+  const dataVisualizationProgress = useCourseProgress(
+    courses[45]?.slug ?? "data-visualization",
+  );
+  const machineLearningProgress = useCourseProgress(
+    courses[46]?.slug ?? "machine-learning",
+  );
+  const deepLearningProgress = useCourseProgress(
+    courses[47]?.slug ?? "deep-learning",
+  );
+  const generativeAiProgress = useCourseProgress(
+    courses[48]?.slug ?? "generative-ai",
+  );
+  const nlpProgress = useCourseProgress(
+    courses[49]?.slug ?? "natural-language-processing",
+  );
+  const computerVisionProgress = useCourseProgress(
+    courses[50]?.slug ?? "computer-vision",
+  );
+  const mlopsProgress = useCourseProgress(courses[51]?.slug ?? "mlops");
+  const cloudProgress = useCourseProgress(
+    courses[52]?.slug ?? "cloud-fundamentals",
+  );
+  const awsProgress = useCourseProgress(
+    courses[53]?.slug ?? "aws",
+  );
+  const azureProgress = useCourseProgress(
+    courses[54]?.slug ?? "azure",
+  );
+  const dockerProgress = useCourseProgress(courses[55]?.slug ?? "docker");
+  const cicdProgress = useCourseProgress(
+    courses[56]?.slug ?? "ci-cd",
+  );
+  const kubernetesProgress = useCourseProgress(
+    courses[57]?.slug ?? "kubernetes",
+  );
+  const terraformProgress = useCourseProgress(
+    courses[58]?.slug ?? "terraform",
+  );
+  const agileProgress = useCourseProgress(
+    courses[59]?.slug ?? "agile",
+  );
+  const softwareTestingProgress = useCourseProgress(
+    courses[60]?.slug ?? "software-testing",
+  );
+  const testAutomationProgress = useCourseProgress(
+    courses[61]?.slug ?? "test-automation",
+  );
+  const androidKotlinProgress = useCourseProgress(
+    courses[62]?.slug ?? "android-kotlin",
+  );
+  const iosSwiftProgress = useCourseProgress(courses[63]?.slug ?? "ios-swift");
+  const compilersProgress = useCourseProgress(
+    courses[64]?.slug ?? "compilers",
+  );
+  const softwareEngineeringProgress = useCourseProgress(
+    courses[65]?.slug ?? "software-engineering",
+  );
+  const uiUxProgress = useCourseProgress(
+    courses[66]?.slug ?? "ui-ux-design",
+  );
+  const computerArchitectureProgress = useCourseProgress(
+    courses[67]?.slug ?? "computer-architecture",
+  );
+  const logicProgress = useCourseProgress(courses[68]?.slug ?? "logic");
+  const probabilityProgress = useCourseProgress(
+    courses[69]?.slug ?? "probability-statistics",
+  );
+  const calculusProgress = useCourseProgress(courses[70]?.slug ?? "calculus");
+  const dataScienceProgress = useCourseProgress(
+    courses[71]?.slug ?? "data-science",
+  );
+  const businessIntelligenceProgress = useCourseProgress(
+    courses[72]?.slug ?? "business-intelligence",
+  );
+  const dataEngineeringProgress = useCourseProgress(
+    courses[73]?.slug ?? "data-engineering",
+  );
+  const googleCloudProgress = useCourseProgress(
+    courses[74]?.slug ?? "google-cloud",
+  );
+  const sreProgress = useCourseProgress(
+    courses[75]?.slug ?? "site-reliability-engineering",
+  );
+  const oopProgress = useCourseProgress(
+    courses[76]?.slug ?? "object-oriented-programming",
+  );
+  const designPatternsProgress = useCourseProgress(
+    courses[77]?.slug ?? "design-patterns",
+  );
+  const softwareArchitectureProgress = useCourseProgress(
+    courses[78]?.slug ?? "software-architecture",
+  );
+  const systemDesignProgress = useCourseProgress(
+    courses[79]?.slug ?? "system-design",
+  );
+  const tableauProgress = useCourseProgress(
+    courses[80]?.slug ?? "tableau",
+  );
+  const powerBiProgress = useCourseProgress(courses[81]?.slug ?? "power-bi");
+  const aiFundamentalsProgress = useCourseProgress(
+    courses[82]?.slug ?? "ai-fundamentals",
+  );
+  const nestjsProgress = useCourseProgress(courses[83]?.slug ?? "nestjs");
+  const windowsSecurityProgress = useCourseProgress("windows-security");
+  const dartProgress = useCourseProgress(courses[86]?.slug ?? "dart");
+  const graphqlProgress = useCourseProgress(
+    courses[87]?.slug ?? "graphql",
   );
   const progressList = [
     htmlProgress,
@@ -211,6 +342,57 @@ function DashboardStatsAndCertificates({
     ccnpProgress,
     databaseProgress,
     postgresqlProgress,
+    computationalThinkingProgress,
+    algorithmsProgress,
+    dataStructuresProgress,
+    discreteMathProgress,
+    linearAlgebraProgress,
+    operatingSystemsProgress,
+    cryptographyProgress,
+    mongodbProgress,
+    dataAnalysisProgress,
+    dataVisualizationProgress,
+    machineLearningProgress,
+    deepLearningProgress,
+    generativeAiProgress,
+    nlpProgress,
+    computerVisionProgress,
+    mlopsProgress,
+    cloudProgress,
+    awsProgress,
+    azureProgress,
+    dockerProgress,
+    cicdProgress,
+    kubernetesProgress,
+    terraformProgress,
+    agileProgress,
+    softwareTestingProgress,
+    testAutomationProgress,
+    androidKotlinProgress,
+    iosSwiftProgress,
+    compilersProgress,
+    softwareEngineeringProgress,
+    uiUxProgress,
+    computerArchitectureProgress,
+    logicProgress,
+    probabilityProgress,
+    calculusProgress,
+    dataScienceProgress,
+    businessIntelligenceProgress,
+    dataEngineeringProgress,
+    googleCloudProgress,
+    sreProgress,
+    oopProgress,
+    designPatternsProgress,
+    softwareArchitectureProgress,
+    systemDesignProgress,
+    tableauProgress,
+    powerBiProgress,
+    aiFundamentalsProgress,
+    nestjsProgress,
+    windowsSecurityProgress,
+    dartProgress,
+    graphqlProgress,
   ];
 
   let completedLessons = 0;

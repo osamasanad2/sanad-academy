@@ -3,13 +3,14 @@ import type { CourseLesson } from "@/data/course-types";
 export const phpUnit1Part1Lessons: CourseLesson[] = [
   {
     slug: "php-mental-model",
-    titleAr: "النموذج الذهني لـ`PHP` الحديثة: طلب واحد، عملية قصيرة، وويب أولًا",
+    titleAr:
+      "البداية الجامعية في PHP: أساسيات البرمجة، التثبيت، Hello World، المتغيرات والأنواع",
     titleEn:
-      "The modern PHP mental model: one request, a short-lived process, web first",
+      "University start in PHP: programming basics, installation, Hello World, variables and types",
     summaryAr:
-      "مدخل كورس `PHP 8.3+` في مجال لغات البرمجة، ويكمل صورة الويب الخلفي إلى جانب `Node.js` و`Django`. `PHP` ليست لغة صفحات مخلوطة كما في ذاكرة كثيرين؛ هي اليوم لغة مكتوبة الأنواع تدريجيًا، كائنية ناضجة، بنظام حزم `Composer` ومعايير `PSR` وأطر مثل `Laravel` و`Symfony` تشغّل نسبة ضخمة من ويب العالم. نموذجها الذهني الحاكم: كل طلب `HTTP` يبدأ بذاكرة نظيفة تقريبًا، ينفّذ، يرد، ويموت — نموذج «لا شيء مشترك» (`Shared-Nothing`) يبسّط التوسع الأفقي ويجعل تسرب الحالة بين الطلبات شبه مستحيل، مقابل إعادة تهيئة في كل طلب يعالجها `OPcache`. نبني هنا الخريطة: دورة حياة الطلب، أين تتفوق `PHP` وأين تدفع الثمن، ومقارنة صادقة مع `Node.js` و`Python`.",
+      "يبدأ الدرس بداية جامعية: أساسيات البرمجة، ثم تثبيت اللغة والمحرر، ثم أول كود Hello World، ثم المتغيرات وأنواعها بالتفصيل، قبل أي موضوع متقدم. مدخل كورس `PHP 8.3+` في مجال لغات البرمجة، ويكمل صورة الويب الخلفي إلى جانب `Node.js` و`Django`. `PHP` ليست لغة صفحات مخلوطة كما في ذاكرة كثيرين؛ هي اليوم لغة مكتوبة الأنواع تدريجيًا، كائنية ناضجة، بنظام حزم `Composer` ومعايير `PSR` وأطر مثل `Laravel` و`Symfony` تشغّل نسبة ضخمة من ويب العالم. نموذجها الذهني الحاكم: كل طلب `HTTP` يبدأ بذاكرة نظيفة تقريبًا، ينفّذ، يرد، ويموت — نموذج «لا شيء مشترك» (`Shared-Nothing`) يبسّط التوسع الأفقي ويجعل تسرب الحالة بين الطلبات شبه مستحيل، مقابل إعادة تهيئة في كل طلب يعالجها `OPcache`. نبني هنا الخريطة: دورة حياة الطلب، أين تتفوق `PHP` وأين تدفع الثمن، ومقارنة صادقة مع `Node.js` و`Python`.",
     summaryEn:
-      "The entry to the PHP 8.3+ course in the programming-languages domain, completing the backend-web picture alongside Node.js and Django. PHP is not the mixed-markup page language of many memories; today it is a gradually typed, mature object-oriented language with the Composer package system, PSR standards, and frameworks like Laravel and Symfony powering a huge share of the world's web. Its governing mental model: each HTTP request starts with nearly clean memory, executes, responds, and dies—a shared-nothing model that simplifies horizontal scaling and makes cross-request state leaks nearly impossible, at the cost of per-request setup that OPcache addresses. Here we build the map: the request lifecycle, where PHP wins and where it pays, and an honest comparison with Node.js and Python.",
+      "Starts university-style: programming basics, installing the language and editor, your first Hello World, then variables and their types in detail, before any advanced topic. The entry to the PHP 8.3+ course in the programming-languages domain, completing the backend-web picture alongside Node.js and Django. PHP is not the mixed-markup page language of many memories; today it is a gradually typed, mature object-oriented language with the Composer package system, PSR standards, and frameworks like Laravel and Symfony powering a huge share of the world's web. Its governing mental model: each HTTP request starts with nearly clean memory, executes, responds, and dies—a shared-nothing model that simplifies horizontal scaling and makes cross-request state leaks nearly impossible, at the cost of per-request setup that OPcache addresses. Here we build the map: the request lifecycle, where PHP wins and where it pays, and an honest comparison with Node.js and Python.",
     duration: "105 دقيقة",
     source: "https://www.php.net/manual/en/",
     prerequisitesAr: [
@@ -49,6 +50,105 @@ export const phpUnit1Part1Lessons: CourseLesson[] = [
       "The honest comparison: against Node.js, PHP leads in deployment simplicity, stateless scaling, and mature full-stack web frameworks, while Node leads in real-time and one language across the stack. Against Django, PHP leads in reach, hosting, and job market, while Django leads in batteries-included and Python's consistency beyond the web. Professional conclusion: choose PHP when building a traditional web backend product fast, with low running cost and an easily hired team—which describes most web products in the world—and know its limits before hitting them. Its place as the last language means you now compare execution models consciously, not by impressions.",
     ],
     sections: [
+      {
+        title: {
+          ar: "البداية الجامعية 1: ما البرمجة أصلًا؟ قبل PHP",
+          en: "University start 1: what programming is, before PHP",
+        },
+        paragraphs: {
+          ar: [
+            "البرنامج (Program) مجموعة تعليمات مرتبة ينفّذها الحاسوب خطوة بعد خطوة. كل برنامج تقريبًا يعمل بثلاث مراحل: إدخال (Input) مثل كتابة اسم، ثم معالجة (Processing) مثل حساب أو مقارنة، ثم إخراج (Output) مثل طباعة نتيجة. الخوارزمية (Algorithm) هي خطة الحل مرتبة قبل كتابة الكود، مثل وصفة طبخ دقيقة.",
+            "لغة البرمجة (PHP هنا) هي وسيلة كتابة هذه التعليمات بكلمات يفهمها الإنسان، ثم يحوّلها مترجم (Compiler) أو مفسّر (Interpreter) إلى تعليمات يفهمها المعالج. الخطأ (Error) جزء طبيعي من التعلم: رسالة الخطأ تخبرك أين المشكلة غالبًا، فاقرأها بهدوء ولا تخف منها.",
+          ],
+          en: [
+            "A program is an ordered set of instructions a computer executes step by step. Almost every program does input, processing, then output. An algorithm is the ordered plan before writing code, like a precise recipe.",
+            "A programming language (PHP here) lets humans write those instructions; a compiler or interpreter turns them into machine instructions. Errors are a normal part of learning: read the message calmly, it usually points at the problem.",
+          ],
+        },
+      },
+      {
+        title: {
+          ar: "البداية الجامعية 2: تثبيت PHP والمحرر خطوة بخطوة",
+          en: "University start 2: install PHP and the editor",
+        },
+        paragraphs: {
+          ar: [
+            "ثبّت PHP 8.3 أو أحدث من php.net (أو عبر حزمة مثل XAMPP/Laragon على ويندوز)، ثم تحقق بـ php -v. ثبّت VS Code مع إضافة PHP Intelephense. للبدء يكفي التشغيل من الطرفية دون خادم ويب.",
+            "المحرر (Editor) هو برنامج كتابة الكود، وأشهره VS Code: يلوّن الكلمات، ويكمل الكتابة، وينبّه للأخطاء. أنشئ مجلدًا خاصًا بتمارينك، وافتحه في المحرر، واحفظ كل تمرين في ملف مستقل حتى تبني عادة تنظيم من أول يوم.",
+          ],
+          en: [
+            "Install PHP 8.3+ from php.net (or XAMPP/Laragon on Windows), check php -v, and install VS Code with PHP Intelephense. The terminal is enough to start.",
+            "The editor is where you write code; VS Code is the most common, with coloring, completion, and error hints. Create a folder for your exercises, open it in the editor, and save each exercise in its own file.",
+          ],
+        },
+      },
+      {
+        title: {
+          ar: "البداية الجامعية 3: أول كود Hello World في PHP",
+          en: "University start 3: your first Hello World in PHP",
+        },
+        paragraphs: {
+          ar: [
+            "أنشئ ملفًا اسمه hello.php واكتب الكود التالي كما هو، ثم شغّله بالأمر: php hello.php. إذا ظهرت عبارة Hello, World! فقد كتبت وشغّلت أول برنامج لك بنجاح، وهي البداية التقليدية في الجامعات منذ عقود.",
+          ],
+          en: [
+            "Create a file named hello.php, write this code exactly, then run: php hello.php. Seeing Hello, World! means your first program works — the traditional university starting point.",
+          ],
+        },
+        code: {
+          language: "php",
+          snippet: '<?php\necho "Hello, World!\\n";',
+          explanation: {
+            ar: "شرح سطرًا سطرًا: (1) <?php تعني «من هنا يبدأ كود PHP». (2) echo تطبع النص، و\\n سطر جديد، والفاصلة المنقوطة تنهي الجملة. لا حاجة لوسم إغلاق في الملفات الصرفة.",
+            en: "Line by line: <?php starts PHP code, echo prints the text, \\n is a new line, and the semicolon ends the statement.",
+          },
+          expectedOutput: "Hello, World!",
+        },
+      },
+      {
+        title: {
+          ar: "البداية الجامعية 4: المتغيرات ثم أنواعها بالتفصيل",
+          en: "University start 4: variables, then their types in detail",
+        },
+        paragraphs: {
+          ar: [
+            "المتغير (Variable) اسم نعطيه لقيمة مخزّنة في الذاكرة حتى نستخدمها لاحقًا، مثل بطاقة على صندوق. نختار اسمًا واضحًا يصف المحتوى (age أوضح من x)، وبلا مسافات، وغالبًا بحروف إنجليزية. علامة = في أغلب اللغات تعني «خزّن القيمة في المتغير» لا «يساوي» كما في الرياضيات.",
+            "أنواع PHP الأساسية: string للنص، int للعدد الصحيح، float للعشري، bool للمنطقي، وnull لمعنى لا قيمة. PHP تستنتج النوع من القيمة، ويمكن فرضه في الدوال لاحقًا.",
+            "جرّب بنفسك: غيّر الاسم والعمر في المثال التالي وشغّله، ثم جرّب وضع رقم بين تنصيص ولاحظ الفرق في النوع والسلوك.",
+          ],
+          en: [
+            "A variable is a name for a value stored in memory, like a label on a box. Choose clear names without spaces. In most languages = means store this value, not mathematical equality.",
+            "Core PHP types: string, int, float, bool, and null. PHP infers types from values; function signatures can enforce them later.",
+            "Try it: change the name and age below and run again, then put a number in quotes and notice the difference.",
+          ],
+        },
+        code: {
+          language: "php",
+          snippet:
+            '<?php\n$name = "سارة";\n$age = 20;\n$isStudent = true;\necho "$name $age $isStudent\\n";',
+          explanation: {
+            ar: "شرح سطرًا سطرًا: كل متغير في PHP يبدأ بعلامة $. name نص، age عدد، isStudent منطقي يطبع 1 بدل true. داخل النص المزدوج التنصيص تُستبدل أسماء المتغيرات بقيمها تلقائيًا.",
+            en: "Every PHP variable starts with $. Text, number, and boolean (prints 1 for true); inside double quotes variable names are replaced by their values.",
+          },
+          expectedOutput: "سارة 20 1",
+        },
+      },
+      {
+        title: {
+          ar: "البداية الجامعية 5: خريطة الترتيب بعد ذلك",
+          en: "University start 5: the order from here",
+        },
+        paragraphs: {
+          ar: [
+            "بعد المتغيرات والأنواع يأتي الترتيب الجامعي الكامل: الشروط (Conditions) لاتخاذ القرارات، ثم الحلقات (Loops) للتكرار، ثم الدوال (Functions) لتغليف الخطوات المتكررة، ثم هياكل البيانات (Data Structures) لتنظيم مجموعات القيم كالقوائم والقواميس، ثم معالجة الأخطاء (Error Handling) للتعامل الآمن مع ما يفشل بدل انهيار البرنامج، ثم الملفات والوحدات والمكتبات، ثم البرمجة كائنية التوجه (OOP)، ثم الموضوعات المتقدمة والتفاصيل الداخلية أخيرًا. ستجدها في دروس هذا الكورس بهذا الترتيب المنطقي.",
+            "الموضوعات المتقدمة مثل البرمجة كائنية التوجه (OOP) والتفاصيل الداخلية للغة تأتي لاحقًا بعد إتقان الأساسيات، لأنها تُبنى عليها. إذا واجهت مصطلحًا صعبًا في بقية هذا الدرس فارجع إليه بعد الدروس الأساسية؛ لن يفوتك شيء.",
+          ],
+          en: [
+            "After variables and types comes the usual university order: conditions for decisions, loops for repetition, then functions to package repeated steps under one reusable name. The next lessons in this unit follow that order.",
+            "Advanced topics such as OOP and language internals come later, built on these basics. If a term later in this lesson feels hard, return to it after the basic lessons; nothing will be lost.",
+          ],
+        },
+      },
       {
         title: {
           ar: "ملف `PHP` حديث في أول نظرة",

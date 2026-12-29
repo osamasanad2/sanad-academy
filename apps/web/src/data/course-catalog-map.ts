@@ -45,6 +45,13 @@ export const courseCatalogMap: CourseDomain[] = [
         href: "/courses/css",
       },
       {
+        slug: "tailwind-css",
+        code: "Tailwind",
+        titleAr: "Tailwind CSS وأنظمة التصميم",
+        titleEn: "Tailwind CSS and design systems",
+        status: "planned",
+      },
+      {
         slug: "javascript",
         code: "JS",
         titleAr: "JavaScript",
@@ -101,6 +108,14 @@ export const courseCatalogMap: CourseDomain[] = [
         href: "/courses/nodejs",
       },
       {
+        slug: "nestjs",
+        code: "NestJS",
+        titleAr: "بناء APIs إنتاجية بـNestJS",
+        titleEn: "Production APIs with NestJS",
+        status: "available",
+        href: "/courses/nestjs",
+      },
+      {
         slug: "django",
         code: "Django",
         titleAr: "تطوير الويب بـDjango",
@@ -117,12 +132,49 @@ export const courseCatalogMap: CourseDomain[] = [
         href: "/courses/rest-openapi",
       },
       {
+        slug: "graphql",
+        code: "GraphQL",
+        titleAr: "بناء واجهات GraphQL",
+        titleEn: "Building GraphQL APIs",
+        status: "available",
+        href: "/courses/graphql",
+      },
+      {
         slug: "laravel",
         code: "Laravel",
         titleAr: "Laravel: تطبيقات ويب وAPIs إنتاجية بـPHP الحديثة",
         titleEn: "Laravel: production web apps and APIs with modern PHP",
         status: "available",
         href: "/courses/laravel",
+      },
+      {
+        slug: "web-performance",
+        code: "Perf",
+        titleAr: "أداء الويب وتحسينه (Web Performance and Optimization)",
+        titleEn: "Web Performance and Optimization",
+        status: "available",
+        href: "/courses/web-performance",
+      },
+    ],
+  },
+  {
+    slug: "design-user-experience",
+    titleAr: "التصميم وتجربة المستخدم",
+    titleEn: "Design and user experience",
+    descriptionAr:
+      "بحث مستخدم وتصميم واجهات وتفاعل واختبار قابلية استخدام وإمكانية وصول، من المشكلة إلى منتج مختبر ومسلّم.",
+    descriptionEn:
+      "User research, interface and interaction design, usability testing, and accessibility, from problem to a tested, handed-off product.",
+    courses: [
+      {
+        slug: "ui-ux-design",
+        code: "UI/UX",
+        titleAr:
+          "تصميم واجهات وتجربة المستخدم (UI/UX Design): من بحث المستخدم إلى منتج مختبر ومسلّم",
+        titleEn:
+          "UI/UX design: from user research to a tested, handed-off product",
+        status: "available",
+        href: "/courses/ui-ux-design",
       },
     ],
   },
@@ -152,12 +204,28 @@ export const courseCatalogMap: CourseDomain[] = [
         href: "/courses/react-native",
       },
       {
+        slug: "android-kotlin",
+        code: "Android",
+        titleAr: "تطوير تطبيقات أندرويد الأصلي بـKotlin وJetpack Compose",
+        titleEn: "Native Android development with Kotlin and Jetpack Compose",
+        status: "available",
+        href: "/courses/android-kotlin",
+      },
+      {
         slug: "tauri",
         code: "Tauri",
         titleAr: "Tauri: تطبيقات سطح مكتب وجوال بـRust وواجهة ويب",
         titleEn: "Tauri: desktop and mobile apps with Rust and a web UI",
         status: "available",
         href: "/courses/tauri",
+      },
+      {
+        slug: "ios-swift",
+        code: "iOS",
+        titleAr: "تطوير تطبيقات iOS بـSwift وSwiftUI",
+        titleEn: "iOS development with Swift and SwiftUI",
+        status: "available",
+        href: "/courses/ios-swift",
       },
     ],
   },
@@ -184,6 +252,13 @@ export const courseCatalogMap: CourseDomain[] = [
         titleEn: "Java",
         status: "available",
         href: "/courses/java",
+      },
+      {
+        slug: "c-programming",
+        code: "C",
+        titleAr: "لغة C بعمق: مؤشرات وذاكرة وأنظمة",
+        titleEn: "C in depth: pointers, memory, and systems",
+        status: "planned",
       },
       {
         slug: "cpp",
@@ -225,6 +300,14 @@ export const courseCatalogMap: CourseDomain[] = [
         status: "available",
         href: "/courses/php",
       },
+      {
+        slug: "dart",
+        code: "Dart",
+        titleAr: "لغة Dart من الصفر (Dart from Zero)",
+        titleEn: "Dart from Zero",
+        status: "available",
+        href: "/courses/dart",
+      },
     ],
   },
   {
@@ -247,29 +330,54 @@ export const courseCatalogMap: CourseDomain[] = [
       {
         slug: "computational-thinking",
         code: "CT",
-        titleAr: "التفكير الحاسوبي وحل المشكلات",
+        titleAr:
+          "التفكير الحوسبي وحل المشكلات (Computational Thinking and Problem Solving)",
         titleEn: "Computational thinking and problem solving",
-        status: "planned",
+        status: "available",
+        href: "/courses/computational-thinking",
       },
       {
         slug: "algorithms",
         code: "ALG",
-        titleAr: "الخوارزميات",
+        titleAr: "الخوارزميات (Algorithms)",
         titleEn: "Algorithms",
-        status: "planned",
+        status: "available",
+        href: "/courses/algorithms",
       },
       {
         slug: "data-structures",
         code: "DS",
-        titleAr: "هياكل البيانات",
-        titleEn: "Data structures",
-        status: "planned",
+        titleAr:
+          "هياكل البيانات (Data Structures): من أول قائمة إلى مكتبة ذكية",
+        titleEn: "Data structures: from your first list to a smart library",
+        status: "available",
+        href: "/courses/data-structures",
       },
       {
         slug: "computer-architecture",
         code: "ARCH",
-        titleAr: "معمارية الحاسوب",
-        titleEn: "Computer architecture",
+        titleAr:
+          "معمارية الحاسوب (Computer Architecture): من البت إلى المعالج والذاكرة والمسرّعات",
+        titleEn:
+          "Computer architecture: from bits to processor, memory, and accelerators",
+        status: "available",
+        href: "/courses/computer-architecture",
+      },
+      {
+        slug: "compilers",
+        code: "COMP",
+        titleAr:
+          "المترجمات (Compilers): من النص المصدري إلى شيفرة آلة ومترجم لغة مصغرة كامل",
+        titleEn:
+          "Compilers: from source code to machine code and a complete mini-language compiler",
+        status: "available",
+        href: "/courses/compilers",
+      },
+      {
+        slug: "assembly-fundamentals",
+        code: "ASM",
+        titleAr: "أساسيات لغة التجميع وفهم الآلة",
+        titleEn: "Assembly fundamentals and understanding the machine",
         status: "planned",
       },
     ],
@@ -284,38 +392,67 @@ export const courseCatalogMap: CourseDomain[] = [
       "The mathematics programmers and data scientists need: logic, algebra, probability, and calculus.",
     courses: [
       {
+        slug: "math-foundations",
+        code: "MATH0",
+        titleAr: "التأسيس الرياضي",
+        titleEn: "Mathematical foundations",
+        status: "planned",
+      },
+      {
         slug: "discrete-math",
         code: "MATH",
-        titleAr: "الرياضيات المتقطعة",
-        titleEn: "Discrete mathematics",
-        status: "planned",
+        titleAr:
+          "الرياضيات المتقطعة (Discrete Mathematics): منطق ومجموعات وبراهين وعدّ ورسوم لعلوم الحاسوب",
+        titleEn:
+          "Discrete mathematics: logic, sets, proofs, counting, and graphs for computer science",
+        status: "available",
+        href: "/courses/discrete-math",
       },
       {
         slug: "logic",
         code: "LOG",
-        titleAr: "المنطق الرياضي",
-        titleEn: "Mathematical logic",
-        status: "planned",
+        titleAr:
+          "المنطق الرياضي (Mathematical Logic): من القضايا والبراهين إلى النماذج والتحقق",
+        titleEn:
+          "Mathematical logic: from propositions and proofs to models and verification",
+        status: "available",
+        href: "/courses/logic",
       },
       {
         slug: "linear-algebra",
         code: "LA",
-        titleAr: "الجبر الخطي",
-        titleEn: "Linear algebra",
-        status: "planned",
+        titleAr:
+          "الجبر الخطي (Linear Algebra): متجهات ومصفوفات وفضاءات وقيم ذاتية لتعلم الآلة والرسوميات",
+        titleEn:
+          "Linear algebra: vectors, matrices, spaces, and eigenvalues for machine learning and graphics",
+        status: "available",
+        href: "/courses/linear-algebra",
       },
       {
         slug: "probability-statistics",
         code: "STAT",
-        titleAr: "الاحتمالات والإحصاء",
-        titleEn: "Probability and statistics",
-        status: "planned",
+        titleAr:
+          "الاحتمالات والإحصاء (Probability and Statistics): من أول نرد إلى دراسة استدلالية كاملة",
+        titleEn:
+          "Probability and Statistics: From Your First Die Roll to a Complete Inferential Study",
+        status: "available",
+        href: "/courses/probability-statistics",
       },
       {
         slug: "calculus",
         code: "CALC",
-        titleAr: "التفاضل والتكامل",
-        titleEn: "Calculus",
+        titleAr:
+          "التفاضل والتكامل (Calculus): من أول معدل تغير إلى نمذجة رياضية كاملة",
+        titleEn:
+          "Calculus: From Your First Rate of Change to Complete Mathematical Modeling",
+        status: "available",
+        href: "/courses/calculus",
+      },
+      {
+        slug: "optimization-math",
+        code: "OPT",
+        titleAr: "رياضيات التحسين",
+        titleEn: "Optimization mathematics",
         status: "planned",
       },
     ],
@@ -341,9 +478,22 @@ export const courseCatalogMap: CourseDomain[] = [
       {
         slug: "operating-systems",
         code: "OS",
-        titleAr: "أنظمة التشغيل",
-        titleEn: "Operating systems",
-        status: "planned",
+        titleAr:
+          "أنظمة التشغيل (Operating Systems): من النواة والعمليات إلى محاكي نظام مصغر",
+        titleEn:
+          "Operating systems: from the kernel and processes to a mini-OS simulator",
+        status: "available",
+        href: "/courses/operating-systems",
+      },
+      {
+        slug: "windows-security",
+        code: "WinSec",
+        titleAr:
+          "أمن Windows وActive Directory (Windows and Active Directory Security): من أول عملية إلى مختبر مجال محصّن",
+        titleEn:
+          "Windows and Active Directory security: from your first process to a hardened domain lab",
+        status: "available",
+        href: "/courses/windows-security",
       },
     ],
   },
@@ -438,9 +588,12 @@ export const courseCatalogMap: CourseDomain[] = [
       {
         slug: "cryptography",
         code: "CRYPTO",
-        titleAr: "مبادئ التشفير",
-        titleEn: "Cryptography fundamentals",
-        status: "planned",
+        titleAr:
+          "مبادئ التشفير (Cryptography Fundamentals): من أول بصمة (Hash) إلى خزنة أسرار (Secrets Vault) إنتاجية",
+        titleEn:
+          "Cryptography fundamentals: from your first hash to a production secrets vault",
+        status: "available",
+        href: "/courses/cryptography",
       },
       {
         slug: "cloud-security",
@@ -451,6 +604,62 @@ export const courseCatalogMap: CourseDomain[] = [
           "Cloud security: from the shared responsibility model to an audited secure landing zone",
         status: "available",
         href: "/courses/cloud-security",
+      },
+      {
+        slug: "network-security",
+        code: "NetSec",
+        titleAr: "هندسة أمن الشبكات",
+        titleEn: "Network security engineering",
+        status: "planned",
+      },
+      {
+        slug: "identity-access-management",
+        code: "IAM",
+        titleAr: "إدارة الهوية والوصول (IAM)",
+        titleEn: "Identity and access management (IAM)",
+        status: "planned",
+      },
+      {
+        slug: "blue-team-detection",
+        code: "BlueTeam",
+        titleAr: "الفريق الأزرق وهندسة الكشف",
+        titleEn: "Blue team and detection engineering",
+        status: "planned",
+      },
+      {
+        slug: "digital-forensics",
+        code: "Forensics",
+        titleAr: "الجنائيات الرقمية",
+        titleEn: "Digital forensics",
+        status: "planned",
+      },
+      {
+        slug: "malware-analysis",
+        code: "Malware",
+        titleAr: "تحليل البرمجيات الضارة والهندسة العكسية",
+        titleEn: "Malware analysis and reverse engineering",
+        status: "planned",
+      },
+      {
+        slug: "red-team",
+        code: "RedTeam",
+        titleAr: "الفريق الأحمر ومحاكاة الخصم",
+        titleEn: "Red team and adversary emulation",
+        status: "planned",
+      },
+      {
+        slug: "devsecops",
+        code: "DevSecOps",
+        titleAr: "DevSecOps وأمن سلسلة الإمداد",
+        titleEn: "DevSecOps and supply chain security",
+        status: "planned",
+      },
+      {
+        slug: "grc",
+        code: "GRC",
+        titleAr: "الحوكمة والمخاطر والامتثال (GRC)",
+        titleEn: "Governance, risk, and compliance (GRC)",
+        status: "planned",
       },
     ],
   },
@@ -496,9 +705,12 @@ export const courseCatalogMap: CourseDomain[] = [
       {
         slug: "mongodb",
         code: "MongoDB",
-        titleAr: "MongoDB وقواعد NoSQL",
-        titleEn: "MongoDB and NoSQL databases",
-        status: "planned",
+        titleAr:
+          "MongoDB وقواعد NoSQL: من أول مستند (First Document) إلى متجر إنتاجي موزع (Distributed Production Store)",
+        titleEn:
+          "MongoDB and NoSQL databases: from your first document to a distributed production store",
+        status: "available",
+        href: "/courses/mongodb",
       },
     ],
   },
@@ -507,43 +719,119 @@ export const courseCatalogMap: CourseDomain[] = [
     titleAr: "تحليل وهندسة البيانات",
     titleEn: "Data analysis and engineering",
     descriptionAr:
-      "تحويل البيانات الخام إلى قرارات: التحليل والتصور وذكاء الأعمال وخطوط معالجة البيانات.",
+      "تحويل البيانات الخام إلى قرارات ومنصات: التحليل والتصور وذكاء الأعمال والمستودعات والمعالجة اللحظية والحوكمة.",
     descriptionEn:
-      "Turn raw data into decisions: analysis, visualization, business intelligence, and data pipelines.",
+      "Turn raw data into decisions and platforms: analysis, visualization, business intelligence, warehousing, streaming, and governance.",
     courses: [
+      {
+        slug: "excel-data-analysis",
+        code: "Excel",
+        titleAr: "تحليل البيانات بـExcel",
+        titleEn: "Data analysis with Excel",
+        status: "planned",
+      },
       {
         slug: "data-analysis",
         code: "DA",
-        titleAr: "تحليل البيانات",
-        titleEn: "Data analysis",
-        status: "planned",
+        titleAr:
+          "تحليل البيانات (Data Analysis): من سؤال العمل (Business Question) إلى قرار موثوق (Trusted Decision)",
+        titleEn: "Data analysis: from business question to trusted decision",
+        status: "available",
+        href: "/courses/data-analysis",
       },
       {
         slug: "data-visualization",
         code: "Viz",
-        titleAr: "تصور البيانات",
-        titleEn: "Data visualization",
-        status: "planned",
+        titleAr:
+          "تصور البيانات (Data Visualization): من أول رسم بياني (First Chart) إلى لوحات قرار (Decision Dashboards) وقصة بيانات (Data Story)",
+        titleEn:
+          "Data Visualization: From your first chart to decision dashboards and a data story",
+        status: "available",
+        href: "/courses/data-visualization",
+      },
+      {
+        slug: "power-bi",
+        code: "Power BI",
+        titleAr:
+          "تحليل البيانات وذكاء الأعمال بـPower BI (Power BI for Data Analysis and Business Intelligence): من أول جدول مبيعات إلى لوحة تنفيذية مؤمنة",
+        titleEn:
+          "Power BI for Data Analysis and Business Intelligence: From Your First Sales Table to a Secured Executive Dashboard",
+        status: "available",
+        href: "/courses/power-bi",
+      },
+      {
+        slug: "tableau",
+        code: "Tableau",
+        titleAr:
+          "تصور البيانات ولوحات المؤشرات بـTableau (Tableau for Data Visualization and Dashboards): من أول رسم إلى لوحة قرار منشورة بأمان",
+        titleEn:
+          "Tableau for Data Visualization and Dashboards: From first chart to a safely published decision dashboard",
+        status: "available",
+        href: "/courses/tableau",
       },
       {
         slug: "data-science",
         code: "DSci",
-        titleAr: "علوم البيانات",
-        titleEn: "Data science",
-        status: "planned",
+        titleAr:
+          "علوم البيانات (Data Science): من الصفر بلا خلفية إلى نموذج متحقق ومشروع محفظة",
+        titleEn:
+          "Data science: from zero with no background to a validated model and portfolio project",
+        status: "available",
+        href: "/courses/data-science",
       },
       {
         slug: "business-intelligence",
         code: "BI",
-        titleAr: "ذكاء الأعمال",
-        titleEn: "Business intelligence",
-        status: "planned",
+        titleAr:
+          "ذكاء الأعمال (Business Intelligence): من الصفر بلا خلفية إلى لوحة تنفيذية معتمدة",
+        titleEn:
+          "Business intelligence: from zero with no background to a certified executive dashboard",
+        status: "available",
+        href: "/courses/business-intelligence",
       },
       {
         slug: "data-engineering",
         code: "DE",
-        titleAr: "هندسة البيانات",
-        titleEn: "Data engineering",
+        titleAr:
+          "هندسة البيانات (Data Engineering): من أول خط بيانات (Pipeline) إلى منصة متجر إنتاجية موثوقة",
+        titleEn:
+          "Data engineering: from your first pipeline to a reliable production store platform",
+        status: "available",
+        href: "/courses/data-engineering",
+      },
+      {
+        slug: "data-warehousing",
+        code: "DW",
+        titleAr: "مستودعات البيانات والنمذجة البعدية",
+        titleEn: "Data warehousing and dimensional modeling",
+        status: "planned",
+      },
+      {
+        slug: "big-data-spark",
+        code: "Spark",
+        titleAr: "البيانات الضخمة وApache Spark",
+        titleEn: "Big data and Apache Spark",
+        status: "planned",
+      },
+      {
+        slug: "kafka-streaming",
+        code: "Kafka",
+        titleAr: "المعالجة اللحظية بـKafka",
+        titleEn: "Real-time streaming with Kafka",
+        status: "planned",
+      },
+      {
+        slug: "modern-data-stack",
+        code: "MDS",
+        titleAr: "منظومة البيانات الحديثة (Modern Data Stack)",
+        titleEn: "The modern data stack",
+        status: "planned",
+      },
+      {
+        slug: "data-governance",
+        code: "Gov",
+        titleAr: "حوكمة وأمن وخصوصية البيانات",
+        titleEn: "Data governance, security, and privacy",
         status: "planned",
       },
     ],
@@ -553,50 +841,117 @@ export const courseCatalogMap: CourseDomain[] = [
     titleAr: "الذكاء الاصطناعي وتعلم الآلة",
     titleEn: "Artificial intelligence and machine learning",
     descriptionAr:
-      "بناء النماذج الذكية ونشرها: تعلم الآلة والتعلم العميق والذكاء التوليدي واللغة والرؤية.",
+      "مسار متكامل من أساسيات الذكاء الاصطناعي وتعلم الآلة والتعلم العميق إلى النماذج اللغوية الكبيرة والوكلاء والبحث العلمي.",
     descriptionEn:
-      "Build and deploy intelligent models: machine learning, deep learning, generative AI, language, and vision.",
+      "A complete path from AI fundamentals, machine learning, and deep learning to large language models, agents, and research.",
     courses: [
+      {
+        slug: "ai-fundamentals",
+        code: "AI",
+        titleAr: "أساسيات الذكاء الاصطناعي",
+        titleEn: "Artificial intelligence fundamentals",
+        status: "available",
+        href: "/courses/ai-fundamentals",
+      },
       {
         slug: "machine-learning",
         code: "ML",
-        titleAr: "تعلم الآلة",
-        titleEn: "Machine learning",
-        status: "planned",
+        titleAr:
+          "تعلم الآلة (Machine Learning): من أول نموذج إلى نظام منشور مراقب",
+        titleEn:
+          "Machine learning: From first model to a deployed, monitored system",
+        status: "available",
+        href: "/courses/machine-learning",
       },
       {
         slug: "deep-learning",
         code: "DL",
-        titleAr: "التعلم العميق",
-        titleEn: "Deep learning",
-        status: "planned",
+        titleAr:
+          "التعلم العميق (Deep Learning): من العصبون والمحول إلى نموذج منشور مراقب",
+        titleEn:
+          "Deep learning: from neurons and transformers to a monitored deployed model",
+        status: "available",
+        href: "/courses/deep-learning",
       },
       {
         slug: "generative-ai",
         code: "GenAI",
-        titleAr: "الذكاء الاصطناعي التوليدي",
-        titleEn: "Generative AI",
-        status: "planned",
+        titleAr:
+          "الذكاء الاصطناعي التوليدي (Generative AI): من التنبؤ بالرمز التالي (Next-Token Prediction) إلى منتج عربي إنتاجي موثوق",
+        titleEn:
+          "Generative AI: from next-token prediction to a trustworthy production Arabic product",
+        status: "available",
+        href: "/courses/generative-ai",
       },
       {
         slug: "natural-language-processing",
         code: "NLP",
-        titleAr: "معالجة اللغة الطبيعية",
-        titleEn: "Natural language processing",
-        status: "planned",
+        titleAr:
+          "معالجة اللغة الطبيعية (Natural Language Processing): من أول نص إلى نظام فرز رسائل ذكي مسؤول",
+        titleEn:
+          "Natural Language Processing: from your first text to a responsible smart inbox system",
+        status: "available",
+        href: "/courses/natural-language-processing",
       },
       {
         slug: "computer-vision",
         code: "CV",
-        titleAr: "الرؤية الحاسوبية",
-        titleEn: "Computer vision",
+        titleAr:
+          "الرؤية الحاسوبية (Computer Vision): من البكسل (Pixel) إلى نظام بصري إنتاجي (Production Vision System)",
+        titleEn: "Computer vision: from pixel to a production vision system",
+        status: "available",
+        href: "/courses/computer-vision",
+      },
+      {
+        slug: "transformers-llms",
+        code: "LLM",
+        titleAr: "المحولات والنماذج اللغوية الكبيرة",
+        titleEn: "Transformers and large language models",
+        status: "planned",
+      },
+      {
+        slug: "rag-systems",
+        code: "RAG",
+        titleAr: "أنظمة الاسترجاع المعزز بالتوليد (RAG)",
+        titleEn: "Retrieval-augmented generation (RAG) systems",
+        status: "planned",
+      },
+      {
+        slug: "ai-agents",
+        code: "Agents",
+        titleAr: "وكلاء الذكاء الاصطناعي",
+        titleEn: "AI agents",
+        status: "planned",
+      },
+      {
+        slug: "reinforcement-learning",
+        code: "RL",
+        titleAr: "التعلم المعزز",
+        titleEn: "Reinforcement learning",
         status: "planned",
       },
       {
         slug: "mlops",
         code: "MLOps",
-        titleAr: "MLOps ونشر نماذج تعلم الآلة",
-        titleEn: "MLOps and machine learning deployment",
+        titleAr:
+          "MLOps ونشر نماذج تعلم الآلة: من أول نموذج مخدوم (First Served Model) إلى نظام إنتاجي محوكم",
+        titleEn:
+          "MLOps and machine learning deployment: from your first served model to a governed production system",
+        status: "available",
+        href: "/courses/mlops",
+      },
+      {
+        slug: "ai-safety-ethics",
+        code: "Safety",
+        titleAr: "أمان وأخلاقيات الذكاء الاصطناعي",
+        titleEn: "AI safety and ethics",
+        status: "planned",
+      },
+      {
+        slug: "ai-research",
+        code: "Research",
+        titleAr: "البحث العلمي في الذكاء الاصطناعي",
+        titleEn: "AI research",
         status: "planned",
       },
     ],
@@ -612,30 +967,38 @@ export const courseCatalogMap: CourseDomain[] = [
       {
         slug: "cloud-fundamentals",
         code: "Cloud",
-        titleAr: "أساسيات الحوسبة السحابية",
-        titleEn: "Cloud computing fundamentals",
-        status: "planned",
+        titleAr:
+          "أساسيات الحوسبة السحابية (Cloud Fundamentals): من النماذج والمناطق إلى معمارية إنتاجية آمنة",
+        titleEn:
+          "Cloud fundamentals: from models and regions to a secure production architecture",
+        status: "available",
+        href: "/courses/cloud-fundamentals",
       },
       {
         slug: "aws",
         code: "AWS",
-        titleAr: "أساسيات AWS",
+        titleAr: "أساسيات AWS (AWS Fundamentals)",
         titleEn: "AWS fundamentals",
-        status: "planned",
+        status: "available",
+        href: "/courses/aws",
       },
       {
         slug: "azure",
         code: "Azure",
-        titleAr: "أساسيات Microsoft Azure",
+        titleAr: "أساسيات Microsoft Azure (Microsoft Azure Fundamentals)",
         titleEn: "Microsoft Azure fundamentals",
-        status: "planned",
+        status: "available",
+        href: "/courses/azure",
       },
       {
         slug: "google-cloud",
         code: "GCP",
-        titleAr: "أساسيات Google Cloud",
-        titleEn: "Google Cloud fundamentals",
-        status: "planned",
+        titleAr:
+          "أساسيات Google Cloud (Google Cloud Fundamentals): من أول مشروع وميزانية إلى منصة متجر آمنة موثوقة",
+        titleEn:
+          "Google Cloud fundamentals: from your first project and budget to a secure, reliable store platform",
+        status: "available",
+        href: "/courses/google-cloud",
       },
     ],
   },
@@ -651,29 +1014,59 @@ export const courseCatalogMap: CourseDomain[] = [
       {
         slug: "docker",
         code: "Docker",
-        titleAr: "الحاويات وDocker",
+        titleAr: "الحاويات وDocker (Containers and Docker)",
         titleEn: "Containers and Docker",
-        status: "planned",
+        status: "available",
+        href: "/courses/docker",
       },
       {
         slug: "ci-cd",
         code: "CI/CD",
-        titleAr: "التكامل والنشر المستمران",
-        titleEn: "Continuous integration and delivery",
-        status: "planned",
+        titleAr:
+          "التكامل والنشر المستمران (CI/CD): من أول دفعة (Push) إلى نشر إنتاج مراقب قابل للتراجع",
+        titleEn:
+          "Continuous integration and delivery (CI/CD): from first push to monitored, reversible production deployment",
+        status: "available",
+        href: "/courses/ci-cd",
       },
       {
         slug: "kubernetes",
         code: "K8s",
-        titleAr: "تنسيق الحاويات بـKubernetes",
-        titleEn: "Container orchestration with Kubernetes",
-        status: "planned",
+        titleAr:
+          "Kubernetes: من أول حاوية (Container) إلى منصة متجر إنتاجية (Production Store Platform)",
+        titleEn:
+          "Kubernetes: From Your First Container to a Production Store Platform",
+        status: "available",
+        href: "/courses/kubernetes",
       },
       {
         slug: "terraform",
         code: "IaC",
-        titleAr: "البنية التحتية ككود باستخدام Terraform",
+        titleAr:
+          "البنية التحتية ككود باستخدام Terraform (Infrastructure as Code with Terraform)",
         titleEn: "Infrastructure as code with Terraform",
+        status: "available",
+        href: "/courses/terraform",
+      },
+      {
+        slug: "ansible",
+        code: "Ansible",
+        titleAr: "Ansible وإدارة الإعدادات",
+        titleEn: "Ansible and configuration management",
+        status: "planned",
+      },
+      {
+        slug: "observability",
+        code: "Observe",
+        titleAr: "المراقبة والسجلات وقابلية الملاحظة",
+        titleEn: "Observability: metrics, logs, and tracing",
+        status: "planned",
+      },
+      {
+        slug: "platform-engineering",
+        code: "Platform",
+        titleAr: "هندسة المنصات وGitOps",
+        titleEn: "Platform engineering and GitOps",
         status: "planned",
       },
       {
@@ -681,7 +1074,8 @@ export const courseCatalogMap: CourseDomain[] = [
         code: "SRE",
         titleAr: "هندسة موثوقية المواقع",
         titleEn: "Site reliability engineering",
-        status: "planned",
+        status: "available",
+        href: "/courses/site-reliability-engineering",
       },
     ],
   },
@@ -695,39 +1089,52 @@ export const courseCatalogMap: CourseDomain[] = [
       "Design and build software in development teams: patterns, architecture, and version control.",
     courses: [
       {
+        slug: "software-engineering",
+        code: "SE",
+        titleAr: "هندسة البرمجيات",
+        titleEn: "Software engineering",
+        status: "available",
+        href: "/courses/software-engineering",
+      },
+      {
         slug: "object-oriented-programming",
         code: "OOP",
         titleAr: "البرمجة كائنية التوجه",
         titleEn: "Object-oriented programming",
-        status: "planned",
+        status: "available",
+        href: "/courses/object-oriented-programming",
       },
       {
         slug: "design-patterns",
         code: "Patterns",
         titleAr: "أنماط التصميم",
         titleEn: "Design patterns",
-        status: "planned",
+        status: "available",
+        href: "/courses/design-patterns",
       },
       {
         slug: "software-architecture",
         code: "Arch",
         titleAr: "معمارية البرمجيات",
         titleEn: "Software architecture",
-        status: "planned",
+        status: "available",
+        href: "/courses/software-architecture",
       },
       {
         slug: "system-design",
         code: "SysDesign",
         titleAr: "تصميم الأنظمة",
         titleEn: "System design",
-        status: "planned",
+        status: "available",
+        href: "/courses/system-design",
       },
       {
         slug: "agile",
         code: "Agile",
-        titleAr: "Agile وScrum لفرق البرمجيات",
-        titleEn: "Agile and Scrum for software teams",
-        status: "planned",
+        titleAr: "Agile وإدارة المشاريع البرمجية",
+        titleEn: "Agile and software project management",
+        status: "available",
+        href: "/courses/agile",
       },
       {
         slug: "git-github",
@@ -751,15 +1158,39 @@ export const courseCatalogMap: CourseDomain[] = [
       {
         slug: "software-testing",
         code: "QA",
-        titleAr: "اختبار البرمجيات وضمان الجودة",
-        titleEn: "Software testing and quality assurance",
-        status: "planned",
+        titleAr:
+          "اختبار البرمجيات وضمان الجودة (Software Testing & QA): من أول خطأ برمجي إلى تدقيق إطلاق كامل",
+        titleEn:
+          "Software testing and quality assurance: from your first bug to a complete release audit",
+        status: "available",
+        href: "/courses/software-testing",
       },
       {
         slug: "test-automation",
-        code: "Test",
-        titleAr: "أتمتة الاختبارات",
-        titleEn: "Test automation",
+        code: "TestAuto",
+        titleAr:
+          "أتمتة الاختبارات (Test Automation): من أول اختبار وحدة إلى مجموعة إنتاجية بـCI وبوابات جودة",
+        titleEn:
+          "Test automation: from your first unit test to a production suite with CI and quality gates",
+        status: "available",
+        href: "/courses/test-automation",
+      },
+    ],
+  },
+  {
+    slug: "intensive-programs",
+    titleAr: "البرامج المكثفة",
+    titleEn: "Intensive programs",
+    descriptionAr:
+      "برامج مكثفة قصيرة ومركزة لمهارات داعمة محددة، مثل الإنجليزية اللازمة لقراءة أوراق وتوثيق الذكاء الاصطناعي.",
+    descriptionEn:
+      "Short, focused intensive programs for specific supporting skills, such as the English needed to read AI papers and documentation.",
+    courses: [
+      {
+        slug: "english-for-ai",
+        code: "EN-AI",
+        titleAr: "الإنجليزية للذكاء الاصطناعي (برنامج مكثف)",
+        titleEn: "English for AI (intensive program)",
         status: "planned",
       },
     ],
