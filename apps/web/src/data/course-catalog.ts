@@ -405,9 +405,9 @@ export const courseCatalog: Course[] = [
     titleAr: "Java 21 للأنظمة والتطبيقات",
     titleEn: "Java 21 for systems & apps",
     descriptionAr:
-      "مسار جامعي شامل في Java 21 LTS من بنية JVM والأنواع ومطابقة الأنماط والبرمجة الكائنية والسجلات إلى المجموعات وStreams والتزامن والاختبارات.",
+      "لماذا Java ومتى تختارها ومتى تختار غيرها، ثم مسار جامعي شامل في Java 21 LTS من بنية JVM والأنواع ومطابقة الأنماط والبرمجة الكائنية والسجلات إلى المجموعات وStreams والتزامن والاختبارات.",
     descriptionEn:
-      "A comprehensive university-level Java 21 LTS track from JVM internals, types, pattern matching, OOP, and records to collections, streams, concurrency, and testing.",
+      "Why Java, when to choose it and when to choose something else, then a comprehensive university-level Java 21 LTS track from JVM internals, types, pattern matching, OOP, and records to collections, streams, concurrency, and testing.",
     levelAr: "مبتدئ إلى متقدم",
     levelEn: "Beginner to advanced",
     roadmapAr: [
@@ -808,11 +808,11 @@ export const courseCatalog: Course[] = [
     titleAr: "C# و.NET: من النموذج الذهني إلى خدمات الإنتاج",
     titleEn: "C# and .NET: From the Mental Model to Production Services",
     descriptionAr:
-      "مسار جامعي في C# الحديثة و.NET (C# 12/13، .NET 8/9 LTS) من النموذج الذهني إلى الإنتاج: CLR وIL وJIT وجمع القمامة وأنواع القيمة والمرجع، سلسلة أدوات dotnet وNuGet، الأنواع القابلة للخلوّ والنصوص، التحكم ومطابقة الأنماط، الدوال والصفوف، المجموعات، ثم الأصناف والسجلات والوراثة والواجهات والعموميات والمفوضات والأحداث وLINQ العميق والاستثناءات والتخلص وasync/await، وصولًا إلى ASP.NET Core وحقن التبعيات وEF Core والمصادقة والأمان واختبار xUnit والأداء والذاكرة والنشر بـDocker وCI ومشروع ختامي لخدمة إنتاجية بمعايير قابلة للقياس وسلّم 100 نقطة. موقعه في المسار الموجّه: مجال لغات البرمجة، ومسارات .NET والمؤسسات والألعاب Unity، مع مقارنة صادقة بـJava.",
+      "لماذا C# ومتى تختارها ومتى تختار غيرها، ثم مسار جامعي من الصفر في C# الحديثة و.NET (C# 12/13، .NET 8/9 LTS) من النموذج الذهني إلى الإنتاج: CLR وIL وJIT وجمع القمامة وأنواع القيمة والمرجع، سلسلة أدوات dotnet وNuGet، الأنواع القابلة للخلوّ والنصوص، التحكم ومطابقة الأنماط، الدوال والصفوف، المجموعات، ثم الأصناف والسجلات والوراثة والواجهات والعموميات والمفوضات والأحداث وLINQ العميق والاستثناءات والتخلص وasync/await، وصولًا إلى ASP.NET Core وحقن التبعيات وEF Core والمصادقة والأمان واختبار xUnit والأداء والذاكرة والنشر بـDocker وCI ومشروع ختامي لخدمة إنتاجية بمعايير قابلة للقياس وسلّم 100 نقطة. موقعه في المسار الموجّه: مجال لغات البرمجة، ومسارات .NET والمؤسسات والألعاب Unity، مع مقارنة صادقة بـJava.",
     descriptionEn:
-      "A university-level track in modern C# and .NET (C# 12/13, .NET 8/9 LTS) from the mental model to production: the CLR, IL, JIT, garbage collection, and value vs reference types, the dotnet toolchain and NuGet, nullable types and strings, control flow and pattern matching, methods and tuples, collections, then classes and records, inheritance and interfaces, generics, delegates and events, deep LINQ, exceptions and disposal, and async/await, through to ASP.NET Core and dependency injection, EF Core, authentication and security, xUnit testing, performance and memory, Docker and CI deployment, and a production service capstone with measurable acceptance criteria and a 100-point rubric. Guided-path placement: the programming-languages domain, serving the .NET, enterprise, and Unity game paths, with an honest comparison to Java.",
-    levelAr: "متوسط إلى متقدم · يتطلب أساسيات برمجة",
-    levelEn: "Intermediate to advanced · requires programming basics",
+      "Why C#, when to choose it and when to choose something else, then a university-level track from zero in modern C# and .NET (C# 12/13, .NET 8/9 LTS) from the mental model to production: the CLR, IL, JIT, garbage collection, and value vs reference types, the dotnet toolchain and NuGet, nullable types and strings, control flow and pattern matching, methods and tuples, collections, then classes and records, inheritance and interfaces, generics, delegates and events, deep LINQ, exceptions and disposal, and async/await, through to ASP.NET Core and dependency injection, EF Core, authentication and security, xUnit testing, performance and memory, Docker and CI deployment, and a production service capstone with measurable acceptance criteria and a 100-point rubric. Guided-path placement: the programming-languages domain, serving the .NET, enterprise, and Unity game paths, with an honest comparison to Java.",
+    levelAr: "مبتدئ إلى متقدم · يبدأ من الصفر",
+    levelEn: "Beginner to advanced · starts from zero",
     roadmapAr: [
       "النموذج الذهني: CLR وJIT وجمع القمامة وأنواع القيمة والمرجع",
       "سلسلة أدوات dotnet وNuGet والأنواع القابلة للخلوّ والنصوص والتحكم ومطابقة الأنماط",
