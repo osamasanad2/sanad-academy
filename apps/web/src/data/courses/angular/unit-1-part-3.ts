@@ -129,6 +129,33 @@ export class ArabicMinutesPipe implements PipeTransform {
           ],
         },
       },
+      {
+        title: {
+          ar: "تطبيق عملي خطوة بخطوة: أنبوب أسعار وتوجيه تمييز في صفحة واحدة",
+          en: "Hands-on step by step: a price pipe and a highlight directive on one page",
+        },
+        paragraphs: {
+          ar: [
+            "لنبنِ المثال من الصفر. تخيّل متجرًا صغيرًا يعرض أسعارًا بالريال، ونريد في القالب أن تظهر «١٢٠ ر.س» بدل الرقم الخام 120، دون أن نغيّر الرقم نفسه في البيانات لأننا نحتاجه في الحسابات. هنا يأتي دور الأنبوب (Pipe): دالة صغيرة تأخذ قيمة وتعيد نصًا للعرض فقط. السطر الأول في الكود يستورد Pipe وPipeTransform من Angular، والسطر الثاني يعرّف اسم الأنبوب sarPrice الذي سنستعمله في القالب، ثم دالة transform تستقبل الرقم وتعيد النص المنسّق. لاحظ أننا لم نلمس البيانات الأصلية إطلاقًا؛ التنسيق حدث لحظة العرض فقط، وهذا هو الفصل الصحيح بين البيانات وشكلها.",
+            "الآن التوجيه (Directive): نريد أن يتوهّج أي حقل إدخال عندما ينقر فيه المستخدم، في كل نماذج الموقع، دون تكرار كود في كل مكوّن. التوجيه السِّمتي (Attribute Directive) يُلصق بعنصر موجود ويضيف له سلوكًا. في الكود نعرّف محدِّدًا (Selector) اسمه [appHighlight] بين قوسين مربعين، ومعناه: أي عنصر يحمل هذه السمة. وداخل host نربط حدث التركيز focus بتغيير لون الخلفية، وحدث فقدان التركيز blur بإعادته. كلمة host تعني العنصر المضيف نفسه الذي أُلصق به التوجيه، والربط التصريحي هنا يغني عن كتابة مستمعات يدوية متناثرة.",
+            "جرّب بنفسك بترتيب صارم: أولًا ضع الأنبوب على سعر واحد وشاهد النتيجة، ثم غيّر الرقم في البيانات وتأكد أن النص يتحدّث وحده، ثم ألصق التوجيه بحقلين مختلفين وانقر بينهما. الخطأ الأشهر عند المبتدئين هو وضع منطق حسابي داخل الأنبوب، كحساب خصم أو ضريبة؛ الأنبوب للعرض فقط، والحساب مكانه المكوّن أو الخدمة حتى يمكن اختباره. والخطأ الثاني كتابة توجيه يغيّر بنية الصفحة بإضافة عناصر وحذفها؛ هذا عمل التوجيهات البنيوية مثل @if، أما السِّمتي فيغيّر مظهر العنصر وسلوكه فقط.",
+          ],
+          en: [
+            "Let us build the example from zero. Imagine a small shop showing prices in riyals: in the template we want '120 SAR' instead of the raw number 120, without changing the number itself because calculations need it. That is the pipe's job: a small function that takes a value and returns display text only. The first line imports Pipe and PipeTransform from Angular, the second declares the pipe name sarPrice used in the template, and transform receives the number and returns the formatted text. Notice the original data is never touched; formatting happens at display time, which is the correct separation between data and its appearance.",
+            "Now the directive: we want any input field to glow when the user clicks into it, across every form on the site, without repeating code in each component. An attribute directive attaches to an existing element and adds behavior. In the code we declare a selector [appHighlight] in square brackets, meaning any element carrying that attribute. Inside host we bind the focus event to a background change and blur to restoring it. The word host means the very element the directive is attached to, and this declarative binding replaces scattered manual listeners.",
+            "Try it in strict order: first put the pipe on one price and watch the result, then change the number in the data and confirm the text updates by itself, then attach the directive to two different fields and click between them. The most common beginner mistake is putting calculations inside a pipe, such as a discount or tax; a pipe is for display only, and calculations belong in the component or service where they can be tested. The second mistake is writing a directive that changes page structure by adding or removing elements; that is the job of structural directives like @if, while an attribute directive only changes an element's appearance and behavior.",
+          ],
+        },
+        code: {
+          language: "TypeScript",
+          snippet: "import { Directive, Pipe, type PipeTransform } from \"@angular/core\";\n\n@Pipe({ name: \"sarPrice\" })\nexport class SarPricePipe implements PipeTransform {\n  transform(value: number): string {\n    return `${value.toLocaleString(\"ar-SA\")} ر.س`;\n  }\n}\n\n@Directive({\n  selector: \"[appHighlight]\",\n  host: {\n    \"(focus)\": \"onFocus()\",\n    \"(blur)\": \"onBlur()\",\n    \"[style.background]\": \"bg\",\n  },\n})\nexport class HighlightDirective {\n  bg = \"\";\n  onFocus() { this.bg = \"#fff7d6\"; }\n  onBlur() { this.bg = \"\"; }\n}\n// template: <p>{{ 120 | sarPrice }}</p>  <input appHighlight>",
+          explanation: {
+            ar: "الأنبوب يحوّل 120 إلى نص منسّق دون تغيير الرقم، والتوجيه يربط التركيز وفقدانه بلون خلفية العنصر المضيف نفسه عبر host، فيعمل على أي حقل يُلصق به.",
+            en: "The pipe turns 120 into formatted text without changing the number, and the directive binds focus and blur to the host element's own background via host, so it works on any field it is attached to.",
+          },
+          expectedOutput: "{{ 120 | sarPrice }} → ١٢٠ ر.س\nclick into the input → background #fff7d6\nclick away → background restored",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -390,6 +417,33 @@ export class PipeDemoComponent {
               ],
             },
           ],
+        },
+      },
+      {
+        title: {
+          ar: "خطة بناء المشروع يومًا بيوم: من مكوّن فارغ إلى مدير مهام يعمل",
+          en: "Day-by-day build plan: from an empty component to a working task manager",
+        },
+        paragraphs: {
+          ar: [
+            "أكبر خطأ في المشاريع الأولى هو كتابة كل شيء دفعة واحدة ثم مطاردة الأخطاء. ابْنِ مدير المهام على أربع خطوات صغيرة، وكل خطوة يجب أن تعمل في المتصفح قبل التي بعدها. الخطوة الأولى: مكوّن اللوحة TaskBoardComponent يعرض قائمة ثابتة من مهمتين مكتوبتين يدويًا بـ@for، فقط لتتأكد أن العرض والتكرار يعملان. الخطوة الثانية: انقل المهام إلى إشارة (Signal) اسمها tasks، وأضف حقل إدخال وزر إضافة؛ عند النقر تُنشأ مهمة جديدة وتُضاف بنسخة جديدة من المصفوفة لا بتعديل القديمة، لأن الإشارات تلاحظ التغيير عندما يتبدّل المرجع.",
+            "الخطوة الثالثة: استخرج مكوّن الابن TaskItemComponent الذي يستقبل مهمة واحدة عبر input.required ويُصدر حدثين عبر output: إتمام وحذف. الابن لا يملك البيانات ولا يعدّلها؛ يعرض فقط ويُعلم الأب، والأب وحده يحدّث الإشارة. هذا الاتجاه الواحد للبيانات (من الأب للابن نزولًا، والأحداث صعودًا) هو ما يجعل تتبّع أي خطأ سهلًا: إن ظهرت مهمة خاطئة فابحث في الأب لا في الابن. الخطوة الرابعة: أضف مرشّحًا (الكل، المفتوحة، المنجزة) وعدّادًا مشتقًا بـcomputed، وحالة الفراغ بـ@empty عندما لا توجد مهام مطابقة.",
+            "قبل التسليم نفّذ قائمة الفحص هذه حرفيًا: أضف مهمة بعنوان فارغ ويجب أن تُرفض، أتمّ مهمة وتأكد أن العدّاد تغيّر فورًا دون تحديث الصفحة، احذف كل المهام وشاهد رسالة الفراغ، ثم تنقّل بلوحة المفاتيح وحدها بمفتاح Tab وتأكد أن كل زر يمكن الوصول إليه وأن حالة الإتمام تُقرأ عبر aria-pressed. إن فشل بند واحد فلا تنتقل للوحدة الثانية؛ الخدمات والنماذج هناك تُبنى على هذه الأساسات، وأي ثغرة هنا ستتضاعف لاحقًا. صوّر النتيجة واكتب سطرين: ما الذي كان أصعب؟ وما الذي ستعيد كتابته بشكل مختلف؟",
+          ],
+          en: [
+            "The biggest mistake in first projects is writing everything at once and then chasing errors. Build the task manager in four small steps, each working in the browser before the next. Step one: the board component TaskBoardComponent renders a fixed list of two hand-written tasks with @for, just to prove rendering and repetition work. Step two: move tasks into a signal named tasks, add an input and an add button; on click a new task is created and appended as a new array copy rather than mutating the old one, because signals notice change when the reference changes.",
+            "Step three: extract the child TaskItemComponent, which receives one task via input.required and emits two events via output: complete and delete. The child owns no data and mutates nothing; it only displays and notifies the parent, and the parent alone updates the signal. This one-way data flow (data down from parent to child, events up) is what makes any bug easy to trace: if a wrong task appears, look in the parent, not the child. Step four: add a filter (all, open, done), a derived counter with computed, and the empty state with @empty when no tasks match.",
+            "Before submitting, run this checklist literally: add a task with an empty title and it must be rejected, complete a task and confirm the counter changes instantly without a page refresh, delete all tasks and see the empty message, then navigate with the keyboard alone using Tab and confirm every button is reachable and the completed state is announced via aria-pressed. If one item fails, do not move to unit two; services and forms there build on these foundations, and any gap here multiplies later. Screenshot the result and write two lines: what was hardest, and what would you rewrite differently?",
+          ],
+        },
+        code: {
+          language: "TypeScript",
+          snippet: "import { Component, computed, signal } from \"@angular/core\";\n\ninterface Task { id: number; title: string; done: boolean; }\n\n@Component({\n  selector: \"app-task-board\",\n  template: `\n    <input #box placeholder=\"مهمة جديدة\">\n    <button (click)=\"add(box.value); box.value=''\">إضافة</button>\n    @for (task of tasks(); track task.id) {\n      <p>{{ task.done ? \"✓\" : \"○\" }} {{ task.title }}</p>\n    } @empty { <p>لا مهام بعد</p> }\n    <p>المنجزة: {{ doneCount() }} من {{ tasks().length }}</p>`,\n})\nexport class TaskBoardComponent {\n  tasks = signal<Task[]>([]);\n  doneCount = computed(() => this.tasks().filter(t => t.done).length);\n  private nextId = 1;\n  add(title: string) {\n    const clean = title.trim();\n    if (!clean) return;\n    this.tasks.update(list => [...list, { id: this.nextId++, title: clean, done: false }]);\n  }\n}",
+          explanation: {
+            ar: "الإشارة tasks تحمل القائمة، وcomputed يشتق العدّاد تلقائيًا، ودالة add ترفض العنوان الفارغ وتضيف بنسخة جديدة من المصفوفة عبر update وانتشار العناصر، فيتحدّث العرض وحده.",
+            en: "The tasks signal holds the list, computed derives the counter automatically, and add rejects an empty title and appends via update with array spread, so the view refreshes by itself.",
+          },
+          expectedOutput: "initially → لا مهام بعد / المنجزة: 0 من 0\nadd \"مراجعة الدرس\" → ○ مراجعة الدرس / المنجزة: 0 من 1\nadd \"   \" → nothing changes (rejected)",
         },
       },
     ],
