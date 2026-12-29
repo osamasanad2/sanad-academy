@@ -528,6 +528,16 @@ export const courseCatalogMap: CourseDomain[] = [
         status: "available",
         href: "/courses/cloud-security",
       },
+      {
+        slug: "network-security",
+        code: "NetSec",
+        titleAr:
+          "هندسة أمن الشبكات (Network Security): من أول حزمة في مختبر معزول إلى شبكة شركة مدققة",
+        titleEn:
+          "Network security engineering: from your first packet in an isolated lab to an audited company network",
+        status: "available",
+        href: "/courses/network-security",
+      },
     ],
   },
   {

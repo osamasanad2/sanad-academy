@@ -102,6 +102,10 @@ import { csFoundationsUnit3Lessons } from "@/data/courses/computer-science-found
 import { socUnit1Lessons } from "@/data/courses/soc-incident-response/unit-1-operations-detection";
 import { socUnit2Lessons } from "@/data/courses/soc-incident-response/unit-2-investigation-response";
 import { socUnit3Lessons } from "@/data/courses/soc-incident-response/unit-3-recovery-capstone";
+import { networkSecurityUnit1Lessons } from "@/data/courses/network-security/unit-1-foundations-visibility";
+import { networkSecurityUnit2Lessons } from "@/data/courses/network-security/unit-2-perimeter-segmentation";
+import { networkSecurityUnit3Lessons } from "@/data/courses/network-security/unit-3-detection-secure-connectivity";
+import { networkSecurityUnit4Lessons } from "@/data/courses/network-security/unit-4-defense-operations-capstone";
 import { cloudSecurityUnit1Lessons } from "@/data/courses/cloud-security/unit-1-foundations-identity";
 import { cloudSecurityUnit2Lessons } from "@/data/courses/cloud-security/unit-2-platform-devsecops";
 import { cloudSecurityUnit3Lessons } from "@/data/courses/cloud-security/unit-3-operations-governance";
@@ -3267,6 +3271,48 @@ export const courseCatalog: Course[] = [
       ...systemDesignUnit1Lessons,
       ...systemDesignUnit2Lessons,
       ...systemDesignUnit3Lessons,
+    ],
+  },
+  {
+    slug: "network-security",
+    code: "NetSec",
+    playgroundMode: "readonly",
+    languageLabel: "Network Security / Wireshark · pfSense · Suricata · Zeek",
+    titleAr:
+      "هندسة أمن الشبكات (Network Security): من أول حزمة في مختبر معزول إلى شبكة شركة مدققة",
+    titleEn:
+      "Network Security Engineering: From Your First Packet in an Isolated Lab to an Audited Company Network",
+    descriptionAr:
+      "مسار جامعي متخصص في هندسة أمن الشبكات ضمن عائلة الأمن السيبراني يبدأ من الصفر المطلق بلا خلفية وكل مصطلح مشروح عند أول ظهوره، وتدريبه العملي في مختبرات مصرحة أو معزولة فقط صراحة: ما الشبكة والحزمة ومختبر افتراضي معزول وأول ping، طبقات OSI/TCP-IP وسطح هجوم كل طبقة، عنونة وCIDR وتقسيم وVLAN، رؤية الحزم بـWireshark وtcpdump بفلاتر ومخرجات حرفية، هجمات ARP وDHCP وDNS دفاعيًا وحمايات محول ونمذجة تهديد STRIDE، ثم جدار حالتي وpfSense بمناطق وسجلات وNGFW بتطبيق وهوية وفحص TLS بوعي، تجزئة وDMZ وتجزئة دقيقة ضد حركة جانبية، تحكم وصول NAC و802.1X وRADIUS وشهادات، لاسلكي WPA3 ومؤسسات وفصل ضيوف، كشف IDS/IPS وقواعد Snort وSuricata بسجلات EVE وZeek بسجلات بروتوكول، VPN وIPsec موقعًا لموقع ووصول عن بعد WireGuard وOpenVPN وZTNA وMFA، أمن DNS بـDNSSEC وDoH/DoT وفلترة وبريد SPF وDKIM وDMARC، تخفيف DDoS بحافة CDN/Anycast وWAF، مراقبة SNMP وNetFlow وSIEM، تحصين محولات وموجهات SSH وAAA، استجابة حوادث شبكة باحتواء وحفظ دليل، ومشروع ختامي تصميم شبكة شركة آمنة وتدقيقها بروبرك 100 نقطة واختبارات قبول، بمحاكاة تفاعلية لكل درس وبوابات وحدات 60% وشهادة إتمام تحضيري. فيديو مقدمة الكورس مطلوب إنتاجيًا قبل دروسه وموثق في متتبع الإكمال حتى يجهز.",
+    descriptionEn:
+      "A university-level network security engineering track in the cybersecurity family starting from absolute zero with every term explained at first use, hands-on practice only in explicitly authorized or isolated labs: what a network and packet are, an isolated virtual lab and first ping; OSI/TCP-IP layers and each layer's attack surface; addressing, CIDR, subnetting, and VLANs; packet visibility with Wireshark and tcpdump, filters, and literal outputs; ARP/DHCP/DNS attacks defensively, switch protections, and STRIDE threat modeling; then stateful firewall and pfSense zones/logs, NGFW application/identity and conscious TLS inspection, segmentation, DMZ, and microsegmentation against lateral movement, NAC 802.1X/RADIUS/certificates, WPA3 enterprise wireless and guest separation, IDS/IPS detection with Snort rules, Suricata EVE logs, and Zeek protocol logs, site-to-site VPN/IPsec and remote access WireGuard/OpenVPN/ZTNA/MFA, DNS security with DNSSEC, DoH/DoT, filtering and email SPF/DKIM/DMARC, DDoS mitigation with CDN/Anycast/WAF edge, SNMP/NetFlow/SIEM monitoring, switch/router hardening with SSH/AAA, network incident response with containment and evidence preservation, and a capstone designing and auditing a secure company network with a 100-point rubric and acceptance tests, an interactive simulation in every lesson, 60% unit gates, and a preparatory completion certificate. A course intro video is required in production before its lessons and tracked in the completion tracker until ready.",
+    levelAr: "من الصفر إلى متخصص · بلا خلفية سابقة",
+    levelEn: "Zero to specialist · no prior background",
+    roadmapAr: [
+      "أول حزمة ومختبر معزول وطبقات وسطح هجوم وعنونة وVLAN",
+      "Wireshark وtcpdump رؤية حزم وهجمات بروتوكول ونمذجة تهديد",
+      "جدار حالتي وpfSense وNGFW تطبيق وهوية وفحص TLS",
+      "تجزئة وDMZ ودقيقة وNAC ‏802.1X ولاسلكي WPA3",
+      "IDS/IPS وSnort وSuricata EVE وZeek سجلات بروتوكول",
+      "VPN/IPsec وWireGuard وOpenVPN وZTNA وMFA",
+      "DNSSEC وبريد SPF/DKIM/DMARC وDDoS ومراقبة SIEM",
+      "تحصين أجهزة واستجابة حوادث ومشروع شبكة مدققة روبرك 100",
+    ],
+    roadmapEn: [
+      "First packet, isolated lab, layers, attack surface, addressing, VLANs",
+      "Wireshark/tcpdump packet visibility, protocol attacks, threat modeling",
+      "Stateful firewall, pfSense, NGFW application/identity, TLS inspection",
+      "Segmentation, DMZ, microsegmentation, NAC 802.1X, WPA3 wireless",
+      "IDS/IPS, Snort, Suricata EVE, Zeek protocol logs",
+      "VPN/IPsec, WireGuard, OpenVPN, ZTNA, MFA",
+      "DNSSEC, email SPF/DKIM/DMARC, DDoS, SIEM monitoring",
+      "Device hardening, incident response, audited-network capstone rubric 100",
+    ],
+    lessons: [
+      ...networkSecurityUnit1Lessons,
+      ...networkSecurityUnit2Lessons,
+      ...networkSecurityUnit3Lessons,
+      ...networkSecurityUnit4Lessons,
     ],
   },
 ];

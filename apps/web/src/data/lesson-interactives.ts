@@ -14,6 +14,7 @@ import {
 import { firstLessonInteractives } from "@/data/lesson-interactives-first-lessons";
 import { legacyLessonInteractives } from "@/data/lesson-interactives-legacy";
 import { cloudSecurityInteractives } from "@/data/lesson-interactives-cloud-security";
+import { networkSecurityInteractives } from "@/data/courses/network-security/interactives";
 import { androidKotlinInteractives } from "@/data/lesson-interactives-android-kotlin";
 import { iosSwiftInteractives } from "@/data/lesson-interactives-ios-swift";
 import { uiUxInteractives } from "@/data/lesson-interactives-ui-ux";
@@ -4446,6 +4447,7 @@ export const lessonInteractives: Record<string, LessonInteractive> = {
   "linux/filesystem-hierarchy": fhs,
   "linux/text-processing-pipes": pipes,
   ...cloudSecurityInteractives,
+  ...networkSecurityInteractives,
   ...androidKotlinInteractives,
   ...iosSwiftInteractives,
   ...uiUxInteractives,
@@ -4523,6 +4525,7 @@ export function getLessonInteractive(
     webFrameworkInteractives[key] ??
     firstLessonInteractives[key] ??
     cloudSecurityInteractives[key] ??
+    networkSecurityInteractives[key] ??
     androidKotlinInteractives[key] ??
     iosSwiftInteractives[key] ??
     uiUxInteractives[key] ??
