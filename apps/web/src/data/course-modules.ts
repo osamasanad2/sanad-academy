@@ -275,6 +275,9 @@ import { archUnit3Lessons as swArchUnit3Lessons } from "@/data/courses/software-
 import { systemDesignUnit1Lessons } from "@/data/courses/system-design/unit-1-foundations-scaling";
 import { systemDesignUnit2Lessons } from "@/data/courses/system-design/unit-2-distributed-core";
 import { systemDesignUnit3Lessons } from "@/data/courses/system-design/unit-3-design-practice-capstone";
+import { webPerformanceUnit1Lessons } from "@/data/courses/web-performance/unit-1-measure-foundations";
+import { webPerformanceUnit2Lessons } from "@/data/courses/web-performance/unit-2-frontend-optimization";
+import { webPerformanceUnit3Lessons } from "@/data/courses/web-performance/unit-3-delivery-production-capstone";
 
 /** Minimum percentage required to pass any module exam or final course exam. */
 export const PASS_SCORE_THRESHOLD = 60;
@@ -3866,6 +3869,47 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Complete design method on a URL shortener with estimation, base-62 keys, and 301/302 redirects; instant chat with persistent connections, sequence ordering, reliable delivery, and presence; hybrid social feed with follow graph, relevance ranking, and spam defense; e-commerce and payments with atomic stock reservation, payment gateway, idempotency keys, and ledger; video streaming and file sharing with chunked upload, parallel processing, adaptive chunks, and permissions; layered security, cost per thousand users, justified trade-offs, and interview method; and a capstone designing a complete Arabic learning platform with design document, architecture diagram, 100-point rubric, defense, and certificate.",
       lessonSlugs: systemDesignUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  "web-performance": [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "الأساسيات والقياس (Foundations & Measurement): كلفة بطء ومسار حرج وCore Web Vitals وقياس ميداني ومخبري وأدوات",
+      titleEn:
+        "Foundations & Measurement: Cost of Slowness, Critical Path, Core Web Vitals, Field and Lab Measurement, and Tools",
+      descriptionAr:
+        "لماذا أداء الويب وكلفته على العمل والمستخدم بلا أرقام مخترعة، خط أنابيب عرض ومسار حرج من HTML إلى بكسلات، مقاييس LCP وINP وCLS بحدود p75 وتفكيك مراحلها، قياس ميداني ومخبري ونسب مئوية وCrUX وweb-vitals، Lighthouse بفرص وتشخيصات بلا عبادة درجة، لوحة Performance في DevTools ومهام طويلة، وWebPageTest وقراءة شلال وسلاسل اكتشاف وزيارة متكررة. بوابة وحدة 60%.",
+      descriptionEn:
+        "Why web performance and its business and user cost without invented numbers; rendering pipeline and critical path from HTML to pixels; LCP, INP, and CLS metrics with p75 thresholds and phase decomposition; field versus lab measurement with percentiles, CrUX, and web-vitals; Lighthouse opportunities and diagnostics without score worship; DevTools Performance panel and long tasks; and WebPageTest waterfall reading, discovery chains, and repeat view. 60% unit gate.",
+      lessonSlugs: webPerformanceUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "تحسين الواجهة (Frontend Optimization): حزمة وتقسيم وكسل وهز وصور وخطوط ومهام وعمال وكاش",
+      titleEn:
+        "Frontend Optimization: Bundle, Splitting, Laziness, Shaking, Images, Fonts, Tasks, Workers, and Cache",
+      descriptionAr:
+        "تحليل حزمة وتقسيم كود حسب مسار ومكون ثقيل، تحميل كسول لأسفل الشاشة وهز شجرة كود ميت، صور حديثة AVIF وWebP متجاوبة بـsrcset وsizes واتجاه فني، خطوط ويب بأوزان قليلة وتلميحات preload وpreconnect بلا إسراف، مهام JavaScript طويلة وخيط رئيسي وتقسيم وتسليم، عمال ويب لنقل حساب ثقيل خارج خيط رئيسي، وتخزين HTTP بترويسات وبصمات أسماء واستراتيجية أصول ومستندات وAPI. بوابة وحدة 60%.",
+      descriptionEn:
+        "Bundle analysis and code splitting by route and heavy component; lazy loading below the fold and tree shaking dead code; modern AVIF/WebP responsive images with srcset, sizes, and art direction; web fonts with few weights and preload/preconnect hints without waste; long JavaScript tasks, main thread, splitting, and yielding; web workers moving heavy computation off the main thread; and HTTP caching with headers, filename fingerprints, and asset/document/API strategy. 60% unit gate.",
+      lessonSlugs: webPerformanceUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "التوصيل والخادم والإنتاج والختامي (Delivery, Backend, Production & Capstone): CDN وضغط وAPI وحمل ومراقبة وميزانية وتدقيق",
+      titleEn:
+        "Delivery, Backend, Production & Capstone: CDN, Compression, API, Load, Monitoring, Budget, and Audit",
+      descriptionAr:
+        "شبكات توصيل محتوى وحافة وعمال خدمة باستراتيجيات كاش وتحديث آمن، ضغط Brotli وgzip وبروتوكولات HTTP/2 وHTTP/3، أداء API وقاعدة بيانات من N+1 وفهارس وتجميع اتصالات وحمولة، اختبار حمل k6 بمستخدمين افتراضيين وعتبات وقراءة نسب مئوية بتصريح وأمان، مراقبة مستخدم حقيقي RUM وبروفايل إنتاجي وتنبيه تراجع، ميزانيات أداء وبوابات CI تمنع تراجعًا قبل نشر، ومشروع ختامي تدقيق أداء موقع حقيقي البنية بسلّم تقييم مئة نقطة وشهادة. بوابة وحدة 60%.",
+      descriptionEn:
+        "CDN edge and service workers with cache strategies and safe updating; Brotli/gzip compression and HTTP/2 and HTTP/3 protocols; API and database performance from N+1, indexes, connection pooling, and payload; k6 load testing with virtual users, thresholds, and percentile reading under authorization and safety; real-user monitoring, production profiling, and regression alerting; performance budgets and CI gates preventing regression before release; and a capstone audit of a real-structured site with a 100-point rubric and certificate. 60% unit gate.",
+      lessonSlugs: webPerformanceUnit3Lessons.map((l) => l.slug),
     },
   ],
 };
