@@ -235,6 +235,43 @@ export const rustUnit2Part2Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "الماكرو التصريحي `macro_rules!`: توليد كود متكرر بلا نسخ",
+          en: "Declarative macros with macro_rules!: generating repetitive code without copying",
+        },
+        paragraphs: {
+          ar: [
+            "الماكرو (Macro) قاعدة تولّد كودًا وقت الترجمة، لا دالة تُستدعى وقت التشغيل. أبسط صوره `macro_rules!`: نمط يطابق ما كتبته ثم يستبدله بكود جاهز. رأيت ماكروهات جاهزة منذ أول درس (`println!` و`vec!`)، والاشتقاقات (`#[derive]`) ماكروهات إجرائية تولّد تنفيذات سمات؛ هنا تكتب ماكروك الأول بنفسك.",
+            "متى تحتاجه؟ حين يتكرر شكل الكود نفسه مع اختلاف قيمة أو نوع فقط، ولا تستطيع دالة عادية التعبير عنه. القاعدة العملية: دالة أولًا، ثم سمة وعموميات، والماكرو أخيرًا؛ لأنه أصعب قراءة وتصحيحًا، ورسائل أخطائه أغمض.",
+          ],
+          en: [
+            "A macro is a rule generating code at compile time, not a function called at runtime. Its simplest form is macro_rules!: a pattern matching what you wrote, then replacing it with ready code. You have used ready macros since lesson one (println! and vec!), and derives (#[derive]) are procedural macros generating trait implementations; here you write your first macro yourself.",
+            "When do you need one? When the same code shape repeats with only a value or type differing, and an ordinary function cannot express it. The practical rule: function first, then traits and generics, macro last; it is harder to read and debug, and its error messages are murkier.",
+          ],
+        },
+        code: {
+          language: "rust",
+          snippet:
+            'macro_rules! greet {\n    ($name:expr) => {\n        println!("hello, {}!", $name)\n    };\n}\n\nfn main() {\n    greet!("Sara");\n    greet!("Omar");\n}',
+          explanation: {
+            ar: 'شرح سطرًا سطرًا: (1) macro_rules! greet تعرّف ماكرو اسمه greet. (2) ($name:expr) نمط يلتقط أي تعبير ويحفظه باسم name، وexpr تعني تعبيرًا. (3) السهم => يفصل النمط عن الكود المولَّد. (4) println! تطبع التحية مستخدمة القيمة الملتقطة. (5) greet!("Sara") استدعاء بعلامة ! يولّد سطر الطباعة نفسه وقت الترجمة. غيّر الاسم وشغّل ولاحظ أن الناتج يتغير دون أي دالة.',
+            en: 'Line by line: (1) macro_rules! greet defines a macro named greet. (2) ($name:expr) is a pattern capturing any expression as name. (3) => separates pattern from generated code. (4) println! prints the greeting using the captured value. (5) greet!("Sara") with ! generates that print line at compile time. Change the name and run: output changes with no function involved.',
+          },
+          expectedOutput: "hello, Sara!\nhello, Omar!",
+        },
+        callout: {
+          kind: "note",
+          title: {
+            ar: "ملاحظة: ماكرو تصريحي وإجرائي",
+            en: "Note: declarative versus procedural macros",
+          },
+          body: {
+            ar: "`macro_rules!` يطابق أنماطًا ويستبدلها، وهو ما تكتبه داخل مشروعك. الماكرو الإجرائي (Procedural Macro) برنامج صغير يحوّل الكود بحرية أكبر، ومنه `#[derive]` وسمات مثل `#[tokio::main]`؛ تستخدمه من حزم جاهزة غالبًا ولا تكتبه إلا في مكتبات متقدمة.",
+            en: "macro_rules! matches patterns and substitutes them; that is what you write inside your project. A procedural macro is a small program transforming code more freely, behind #[derive] and attributes like #[tokio::main]; you mostly consume it from ready crates and write it only in advanced libraries.",
+          },
+        },
+      },
     ],
     pitfalls: [
       {

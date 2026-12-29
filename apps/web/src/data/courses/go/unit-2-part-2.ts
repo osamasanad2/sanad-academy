@@ -1559,11 +1559,36 @@ func main() {
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"slices"
 	"sync"
 	"time"
 )
+
+// من المثال السابق في الدرس نفسه، مكررة هنا ليُنسخ المثال ويُشغَّل وحده
+type Checker interface {
+	Check(ctx context.Context, resource string) error
+}
+
+var ErrUnhealthy = errors.New("unhealthy")
+
+type FakeChecker struct {
+	Delays map[string]time.Duration
+	Down   map[string]bool
+}
+
+func (f FakeChecker) Check(ctx context.Context, resource string) error {
+	select {
+	case <-ctx.Done():
+		return ctx.Err()
+	case <-time.After(f.Delays[resource]):
+	}
+	if f.Down[resource] {
+		return fmt.Errorf("%s: %w", resource, ErrUnhealthy)
+	}
+	return nil
+}
 
 type Result struct {
 	Resource string
@@ -1755,6 +1780,35 @@ import (
 	"fmt"
 	"time"
 )
+
+// من المثال السابق في الدرس نفسه، مكررة هنا ليُنسخ المثال ويُشغَّل وحده
+type Checker interface {
+	Check(ctx context.Context, resource string) error
+}
+
+var ErrUnhealthy = errors.New("unhealthy")
+
+type FakeChecker struct {
+	Delays map[string]time.Duration
+	Down   map[string]bool
+}
+
+func (f FakeChecker) Check(ctx context.Context, resource string) error {
+	select {
+	case <-ctx.Done():
+		return ctx.Err()
+	case <-time.After(f.Delays[resource]):
+	}
+	if f.Down[resource] {
+		return fmt.Errorf("%s: %w", resource, ErrUnhealthy)
+	}
+	return nil
+}
+
+type Result struct {
+	Resource string
+	Err      error
+}
 
 func checkOne(ctx context.Context, checker Checker, resource string, perItem time.Duration) Result {
 	itemCtx, cancel := context.WithTimeout(ctx, perItem)

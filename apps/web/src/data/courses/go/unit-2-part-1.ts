@@ -751,7 +751,11 @@ console.log("embedding is composition, not inheritance");`,
         },
         code: {
           language: "go",
-          snippet: `// معرّفة عند المستهلك: فقط ما تحتاجه شيفرة التنبيه
+          snippet: `package main
+
+import "fmt"
+
+// معرّفة عند المستهلك: فقط ما تحتاجه شيفرة التنبيه
 type Notifier interface {
 	Notify(msg string) error
 }
@@ -819,7 +823,17 @@ func main() {
         },
         code: {
           language: "go",
-          snippet: `// CountingReader يزيّن أي io.Reader: يعدّ ثم يفوّض
+          snippet: `package main
+
+import (
+	"bytes"
+	"compress/gzip"
+	"fmt"
+	"io"
+	"strings"
+)
+
+// CountingReader يزيّن أي io.Reader: يعدّ ثم يفوّض
 type CountingReader struct {
 	r io.Reader
 	n int64
@@ -861,7 +875,7 @@ func main() {
             en: "Each piece wraps its neighbor through a one-method contract: a counter around a source, a compressor around a buffer, type-blind copying, and a mandatory close before reading compressed output.",
           },
           expectedOutput:
-            "read=1500 copied=1500 compressed=<small number, roughly 60-80>, then round-trip bytes=1500 ok=true.",
+            "read=1400 copied=1400 compressed=50\nround-trip bytes=1400 ok=true",
         },
         table: {
           title: {
@@ -974,7 +988,11 @@ func main() {
         },
         code: {
           language: "go",
-          snippet: `func describe(v any) string {
+          snippet: `package main
+
+import "fmt"
+
+func describe(v any) string {
 	switch x := v.(type) {
 	case nil:
 		return "nil value"
@@ -1484,7 +1502,14 @@ console.log("fixed err == nil?", fixed === null);`,
         },
         code: {
           language: "go",
-          snippet: `// خطأ حارس (sentinel): عقد عام يفحصه المستدعون بـerrors.Is
+          snippet: `package main
+
+import (
+	"errors"
+	"fmt"
+)
+
+// خطأ حارس (sentinel): عقد عام يفحصه المستدعون بـerrors.Is
 var ErrNotFound = errors.New("not found")
 
 // خطأ منمّط: يحمل بيانات يستخرجها المستدعون بـerrors.As
@@ -1556,7 +1581,21 @@ func main() {
         },
         code: {
           language: "go",
-          snippet: `var (
+          snippet: `package main
+
+import (
+	"errors"
+	"fmt"
+)
+
+var ErrUniqueViolation = errors.New("unique violation") // خطأ طبقة التخزين
+
+// بديل تعليمي لقاعدة بيانات: البريد مسجل أصلًا
+func insertUser(email string) error {
+	return fmt.Errorf("insert %s: %w", email, ErrUniqueViolation)
+}
+
+var (
 	ErrUserNotFound = errors.New("user not found")
 	ErrEmailTaken   = errors.New("email already registered")
 )
@@ -1710,7 +1749,22 @@ func main() {
         },
         code: {
           language: "go",
-          snippet: `type handler func() error
+          snippet: `package main
+
+import (
+	"fmt"
+	"log"
+	"runtime/debug"
+)
+
+type handler func() error
+
+// خطأ تحقق متوقع يحمل الحقل والمشكلة
+type ValidationError struct{ Field, Issue string }
+
+func (e *ValidationError) Error() string {
+	return fmt.Sprintf("validation: %s %s", e.Field, e.Issue)
+}
 
 // وسيط حدودي: panic طلب واحد يصبح 500 مسجلًا
 func recoverMiddleware(next handler) handler {
