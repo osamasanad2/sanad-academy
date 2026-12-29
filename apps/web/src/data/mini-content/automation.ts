@@ -1,23 +1,31 @@
 import type { MiniLessonBody } from "./types";
+import { automationExpansionBodies } from "./automation-expansion";
 
 // Written bodies for the Automation intensive program: practical tools
 // (n8n, Make, Zapier, IFTTT), expanded beyond the lesson videos, with
-// honest notes on free-plan limits and platform permissions.
+// honest notes on free-plan limits and platform permissions. The program
+// was expanded from 5 to 16 lessons; original lesson slugs and their order
+// relative to each other are preserved, new lessons live in
+// automation-expansion.ts. Pricing facts verified 2026-12-29 against
+// official vendor pages; re-verify before paying.
 export const automationBodies: Record<string, MiniLessonBody> = {
+  ...automationExpansionBodies,
   intro: {
     explanationAr: [
       "الأتمتة العملية ليست كلامًا نظريًا عن «توفير الوقت»، بل ربط أدوات حقيقية بأسمائها: n8n وMake وZapier وIFTTT تصل بين Google Sheets وTelegram وWhatsApp وحساباتك الاجتماعية، فتنتقل البيانات وحدها من مكان إلى مكان دون نسخ ولصق متكرر. كل مهمة تنجزها اليوم يدويًا أكثر من مرة في الأسبوع — نشر منشور، أو نقل طلب عميل إلى جدول، أو إرسال رد أولي — مرشحة لأن تصبح سير عمل يعمل في الخلفية بينما تركز أنت على القرار والعمل الذي يحتاج إنسانًا.",
-      "في هذا البرنامج المكثف تتعلم الأدوات الأربع بحدودها الحقيقية لا بوعود التسويق: n8n مفتوح المصدر باستضافة ذاتية مجانية بلا حدود مهام، وMake وZapier وIFTTT خدمات سحابية جاهزة بخطط مجانية محدودة وأسعار تصعد مع الاستخدام. ثم تبني سير عمل حقيقيًا للنشر والردود وجمع الطلبات، وتختم بأتمتة آمنة مراقبة بتنبيهات فشل، لأن أتمتة لا تراها ولا تستطيع إيقافها مخاطرة لا مكسب.",
+      "في هذا البرنامج المكثف تتعلم الأدوات الأربع بحدودها الحقيقية لا بوعود التسويق: n8n مفتوح المصدر باستضافة ذاتية مجانية بلا حدود مهام، وMake وZapier وIFTTT خدمات سحابية جاهزة بخطط مجانية محدودة وأسعار تصعد مع الاستخدام. ثم تتدرج في ستة عشر درسًا من أساسيات العملية وAPIs وHTTP وJSON وwebhooks من الصفر، إلى n8n على الشاشة خطوة بخطوة، فمقارنة Make وZapier وIFTTT وبنائها بيدك، فسير عمل حقيقي للنشر والردود وجمع الطلبات، فذكاء اصطناعي وموثوقية وأمان وتوسع وتسليم احترافي، وتختم بمشروع نظام أتمتة عمل كامل، لأن أتمتة لا تراها ولا تستطيع إيقافها مخاطرة لا مكسب.",
     ],
     explanationEn: [
       "Practical automation is not theory about saving time; it is connecting real tools by name: n8n, Make, Zapier, and IFTTT link Google Sheets, Telegram, WhatsApp, and your social accounts so data moves on its own instead of being copied and pasted again and again. Any task you do manually more than once a week — publishing a post, moving a customer request into a sheet, sending a first reply — is a candidate to become a workflow running in the background while you focus on decisions and work that needs a human.",
-      "In this intensive program you learn the four tools with their real limits, not marketing promises: n8n is open source with free self-hosting and no task limits, while Make, Zapier, and IFTTT are ready-made cloud services with limited free plans and prices that rise with usage. You then build a real workflow for publishing, replies, and lead capture, and finish with safe, monitored automation and failure alerts, because automation you cannot see or stop is a risk, not a gain.",
+      "In this intensive program you learn the four tools with their real limits, not marketing promises: n8n is open source with free self-hosting and no task limits, while Make, Zapier, and IFTTT are ready-made cloud services with limited free plans and prices that rise with usage. You then progress through sixteen lessons from process basics and APIs, HTTP, JSON, and webhooks from zero, to n8n on screen step by step, comparing and hand-building in Make, Zapier, and IFTTT, real publishing, reply, and lead workflows, AI, reliability, security, scaling, and professional delivery, finishing with a complete business automation system project, because automation you cannot see or stop is a risk, not a gain.",
     ],
     prompt: {
       titleAr: "برومبت حرفي جاهز للنسخ",
       titleEn: "A literal copy-ready prompt",
-      textAr: "أريد أتمتة مهمة متكررة: [المهمة]. اسألني عن المدخلات والمخرجات وعدد مرات التكرار، ثم رشّح أداة واحدة (n8n أو Make أو Zapier) مع سبب الاختيار.",
-      textEn: "I want to automate a recurring task: [the task]. Ask me about inputs, outputs, and frequency, then recommend one tool (n8n, Make, or Zapier) with the reason.",
+      textAr:
+        "أريد أتمتة مهمة متكررة: [المهمة]. اسألني عن المدخلات والمخرجات وعدد مرات التكرار، ثم رشّح أداة واحدة (n8n أو Make أو Zapier) مع سبب الاختيار.",
+      textEn:
+        "I want to automate a recurring task: [the task]. Ask me about inputs, outputs, and frequency, then recommend one tool (n8n, Make, or Zapier) with the reason.",
     },
     sections: [
       {
@@ -106,8 +114,10 @@ export const automationBodies: Record<string, MiniLessonBody> = {
     prompt: {
       titleAr: "برومبت حرفي جاهز للنسخ",
       titleEn: "A literal copy-ready prompt",
-      textAr: "صمّم سير عمل n8n يستقبل بيانات نموذج [الحقول]، يتحقق منها، يحفظها في جدول، ويرسل لي تنبيهًا. اذكر العقد بالترتيب وإعدادات كل عقدة الأساسية.",
-      textEn: "Design an n8n workflow that receives form data [the fields], validates it, saves it to a sheet, and alerts me. List the nodes in order with each node's key settings.",
+      textAr:
+        "صمّم سير عمل n8n يستقبل بيانات نموذج [الحقول]، يتحقق منها، يحفظها في جدول، ويرسل لي تنبيهًا. اذكر العقد بالترتيب وإعدادات كل عقدة الأساسية.",
+      textEn:
+        "Design an n8n workflow that receives form data [the fields], validates it, saves it to a sheet, and alerts me. List the nodes in order with each node's key settings.",
     },
     sections: [
       {
@@ -190,16 +200,20 @@ export const automationBodies: Record<string, MiniLessonBody> = {
     explanationAr: [
       "n8n ليس الخيار الوحيد. Make وZapier وIFTTT أدوات سحابية جاهزة تعمل بلا خادم ولا صيانة: تسجل، وتربط حساباتك، وتبني سير العمل، وتتولى الشركة التشغيل. المقابل أن لكل منها حدود خطط مجانية وأسعارًا تصعد مع عدد المهام والتنفيذات، فاختيارك الخاطئ قد يعني دفعًا زائدًا كل شهر أو توقف أتمتتك منتصف الشهر عند بلوغ الحد.",
       "هذه مقارنة صادقة بلا انحياز لأداة: قوة كل أداة وضعفها الحقيقي، وحدود المجاني بصدق، ومتى يستحق الدفع فعلًا ومتى يكون إهدارًا. والأسعار والحدود تتغير مع الوقت، لذلك تعامل مع أي أرقام تسمعها كنقطة بداية للتحقق من صفحة التسعير الرسمية، لا كحقيقة ثابتة تبني عليها ميزانيتك لسنوات.",
+      "أرقام هذا الدرس تحققنا منها من الصفحات الرسمية للشركات في 2026-12-29: Make المجانية 1,000 اعتماد شهريًا وسيناريوهان نشطان وحد أدنى 15 دقيقة بين التشغيلات، وCore من 9 دولارات شهريًا لعشرة آلاف اعتماد؛ وZapier المجانية 100 مهمة شهريًا وZap بخطوتين وفحص كل 15 دقيقة، وProfessional من 19.99 دولار شهريًا بالفوترة السنوية لسبعمئة وخمسين مهمة؛ وIFTTT المجانية 1,000 اعتماد شهريًا وApplets غير محدودة وفحص كل ساعة، وStarter من 4.99 دولار شهريًا لخمسة آلاف اعتماد؛ وn8n ذاتية الاستضافة بلا حدود تنفيذ، وسحابتها Starter من نحو 20 يورو شهريًا بالفوترة السنوية لألفين وخمسمئة تنفيذ وPro من نحو 50 يورو لعشرة آلاف تنفيذ، وقد تختلف عملة العرض والضرائب حسب المنطقة. أعد التحقق من صفحة التسعير الرسمية قبل أي دفع، فالخطط والأسعار تتغير وقد تغيرت فعلًا أكثر من مرة.",
     ],
     explanationEn: [
       "n8n is not the only option. Make, Zapier, and IFTTT are ready cloud tools that run with no server and no maintenance: sign up, connect your accounts, build the workflow, and the company handles operations. The trade-off is that each has free-plan limits and prices rising with tasks and executions, so a wrong choice can mean overpaying monthly or your automation stopping mid-month at the cap.",
       "This is an honest comparison with no tool bias: each tool's real strengths and weaknesses, free limits stated plainly, and when paying is truly worth it versus wasteful. Prices and limits change over time, so treat any numbers you hear as a starting point to verify on the official pricing page, not a fixed truth to budget on for years.",
+      "This lesson's figures were verified from the vendors' official pages on 2026-12-29: Make Free gives 1,000 credits monthly, 2 active scenarios, and a 15-minute minimum interval, with Core from $9 monthly for 10,000 credits; Zapier Free gives 100 tasks monthly, two-step Zaps, and 15-minute polling, with Professional from $19.99 monthly billed yearly for 750 tasks; IFTTT Free gives 1,000 credits monthly, unlimited Applets, and hourly polling, with Starter from $4.99 monthly for 5,000 credits; and n8n self-hosted has no execution limits, while its cloud Starter starts at about €20 monthly billed yearly for 2,500 executions and Pro at about €50 for 10,000, with display currency and taxes varying by region. Re-verify on the official pricing page before any payment, because plans and prices change and have changed repeatedly.",
     ],
     prompt: {
       titleAr: "برومبت حرفي جاهز للنسخ",
       titleEn: "A literal copy-ready prompt",
-      textAr: "قارن Make وZapier وIFTTT لحالتي: [حالة الاستخدام وعدد العمليات شهريًا]. رتّبها بالتكلفة والسهولة والحدود، واختر لي واحدة مع التبرير.",
-      textEn: "Compare Make, Zapier, and IFTTT for my case: [use case and monthly operations]. Rank them by cost, ease, and limits, and pick one for me with justification.",
+      textAr:
+        "قارن Make وZapier وIFTTT لحالتي: [حالة الاستخدام وعدد العمليات شهريًا]. رتّبها بالتكلفة والسهولة والحدود، واختر لي واحدة مع التبرير.",
+      textEn:
+        "Compare Make, Zapier, and IFTTT for my case: [use case and monthly operations]. Rank them by cost, ease, and limits, and pick one for me with justification.",
     },
     sections: [
       {
@@ -217,24 +231,120 @@ export const automationBodies: Record<string, MiniLessonBody> = {
           headersAr: ["وجه المقارنة", "n8n", "Make", "Zapier", "IFTTT"],
           headersEn: ["Aspect", "n8n", "Make", "Zapier", "IFTTT"],
           rowsAr: [
-            ["النوع", "مفتوح المصدر، استضافة ذاتية أو سحابة مدفوعة", "سحابي جاهز", "سحابي جاهز", "سحابي جاهز"],
-            ["سهولة البدء", "متوسطة، تناسب المبرمجين أكثر", "متوسطة، بصرية بالفروع", "الأسهل للمبتدئ", "الأبسط على الإطلاق"],
-            ["قوة المنطق", "الأقوى: فروع وكود JavaScript", "قوية: فروع وشروط ومعالجة بيانات", "جيدة، خطية غالبًا بخطوات متعددة", "محدودة: إذا حدث هذا فافعل ذاك"],
-            ["التكاملات", "مئات الجاهزة + HTTP لأي واجهة", "واسعة لخدمات الأعمال", "الأوسع لخدمات الأعمال", "تطبيقات وأجهزة شخصية كثيرة"],
-            ["الخطة المجانية", "ذاتية الاستضافة بلا حدود مهام", "محدودة العمليات شهريًا", "محدودة المهام وخطوات السير", "محدودة بعدد التطبيقات الصغيرة النشطة"],
-            ["التكلفة عند النمو", "ثمن الخادم فقط غالبًا", "أرخص غالبًا من Zapier", "الأغلى غالبًا مع كثرة المهام", "رخيصة لمهام شخصية"],
-            ["البيانات والخصوصية", "على خادمك عند الاستضافة الذاتية", "عند الشركة الوسيطة", "عند الشركة الوسيطة", "عند الشركة الوسيطة"],
-            ["الأنسب لـ", "حجم كبير وبيانات حساسة ومهارة تقنية", "سير عمل بصري معقد بسعر معقول", "بداية سريعة بلا برمجة", "مهام شخصية ومنزلية بسيطة"],
+            [
+              "النوع",
+              "مفتوح المصدر، استضافة ذاتية أو سحابة مدفوعة",
+              "سحابي جاهز",
+              "سحابي جاهز",
+              "سحابي جاهز",
+            ],
+            [
+              "سهولة البدء",
+              "متوسطة، تناسب المبرمجين أكثر",
+              "متوسطة، بصرية بالفروع",
+              "الأسهل للمبتدئ",
+              "الأبسط على الإطلاق",
+            ],
+            [
+              "قوة المنطق",
+              "الأقوى: فروع وكود JavaScript",
+              "قوية: فروع وشروط ومعالجة بيانات",
+              "جيدة، خطية غالبًا بخطوات متعددة",
+              "محدودة: إذا حدث هذا فافعل ذاك",
+            ],
+            [
+              "التكاملات",
+              "مئات الجاهزة + HTTP لأي واجهة",
+              "واسعة لخدمات الأعمال",
+              "الأوسع لخدمات الأعمال",
+              "تطبيقات وأجهزة شخصية كثيرة",
+            ],
+            [
+              "الخطة المجانية (تحقق 2026-12-29)",
+              "ذاتية الاستضافة بلا حدود تنفيذ؛ سحابة مدفوعة من نحو €20 شهريًا سنويًا لـ2,500 تنفيذ",
+              "1,000 اعتماد شهريًا وسيناريوهان نشطان وفحص 15 دقيقة؛ مدفوع من $9 شهريًا لـ10,000 اعتماد",
+              "100 مهمة شهريًا وZap بخطوتين وفحص 15 دقيقة؛ مدفوع من $19.99 شهريًا سنويًا لـ750 مهمة",
+              "1,000 اعتماد شهريًا وApplets غير محدودة وفحص كل ساعة؛ مدفوع من $4.99 شهريًا لـ5,000 اعتماد",
+            ],
+            [
+              "التكلفة عند النمو",
+              "ثمن الخادم فقط غالبًا",
+              "أرخص غالبًا من Zapier",
+              "الأغلى غالبًا مع كثرة المهام",
+              "رخيصة لمهام شخصية",
+            ],
+            [
+              "البيانات والخصوصية",
+              "على خادمك عند الاستضافة الذاتية",
+              "عند الشركة الوسيطة",
+              "عند الشركة الوسيطة",
+              "عند الشركة الوسيطة",
+            ],
+            [
+              "الأنسب لـ",
+              "حجم كبير وبيانات حساسة ومهارة تقنية",
+              "سير عمل بصري معقد بسعر معقول",
+              "بداية سريعة بلا برمجة",
+              "مهام شخصية ومنزلية بسيطة",
+            ],
           ],
           rowsEn: [
-            ["Type", "Open source, self-hosted or paid cloud", "Ready cloud", "Ready cloud", "Ready cloud"],
-            ["Getting started", "Medium, suits developers more", "Medium, visual with branches", "Easiest for beginners", "Simplest of all"],
-            ["Logic power", "Strongest: branches and JavaScript code", "Strong: branches, conditions, data handling", "Good, mostly linear multi-step", "Limited: if this then that"],
-            ["Integrations", "Hundreds ready plus HTTP for any API", "Wide business services", "Widest business services", "Many personal apps and devices"],
-            ["Free plan", "Self-hosted with no task limits", "Limited monthly operations", "Limited tasks and workflow steps", "Limited active small applets"],
-            ["Cost as you grow", "Usually just the server cost", "Often cheaper than Zapier", "Often priciest at high task volume", "Cheap for personal tasks"],
-            ["Data and privacy", "On your server when self-hosted", "With the intermediary company", "With the intermediary company", "With the intermediary company"],
-            ["Best for", "High volume, sensitive data, technical skill", "Complex visual workflows at fair price", "Fast no-code start", "Simple personal and home tasks"],
+            [
+              "Type",
+              "Open source, self-hosted or paid cloud",
+              "Ready cloud",
+              "Ready cloud",
+              "Ready cloud",
+            ],
+            [
+              "Getting started",
+              "Medium, suits developers more",
+              "Medium, visual with branches",
+              "Easiest for beginners",
+              "Simplest of all",
+            ],
+            [
+              "Logic power",
+              "Strongest: branches and JavaScript code",
+              "Strong: branches, conditions, data handling",
+              "Good, mostly linear multi-step",
+              "Limited: if this then that",
+            ],
+            [
+              "Integrations",
+              "Hundreds ready plus HTTP for any API",
+              "Wide business services",
+              "Widest business services",
+              "Many personal apps and devices",
+            ],
+            [
+              "Free plan (verified 2026-12-29)",
+              "Self-hosted with no execution limits; paid cloud from about €20/mo billed yearly for 2,500 executions",
+              "1,000 credits/mo, 2 active scenarios, 15-min interval; paid from $9/mo for 10,000 credits",
+              "100 tasks/mo, two-step Zaps, 15-min polling; paid from $19.99/mo billed yearly for 750 tasks",
+              "1,000 credits/mo, unlimited Applets, hourly polling; paid from $4.99/mo for 5,000 credits",
+            ],
+            [
+              "Cost as you grow",
+              "Usually just the server cost",
+              "Often cheaper than Zapier",
+              "Often priciest at high task volume",
+              "Cheap for personal tasks",
+            ],
+            [
+              "Data and privacy",
+              "On your server when self-hosted",
+              "With the intermediary company",
+              "With the intermediary company",
+              "With the intermediary company",
+            ],
+            [
+              "Best for",
+              "High volume, sensitive data, technical skill",
+              "Complex visual workflows at fair price",
+              "Fast no-code start",
+              "Simple personal and home tasks",
+            ],
           ],
         },
       },
@@ -312,8 +422,10 @@ export const automationBodies: Record<string, MiniLessonBody> = {
     prompt: {
       titleAr: "برومبت حرفي جاهز للنسخ",
       titleEn: "A literal copy-ready prompt",
-      textAr: "ابنِ سير عمل حقيقيًا: عند وصول عميل محتمل جديد من [المصدر]، أضفه إلى جدول، أرسل له رسالة ترحيب، ونبّهني فورًا. اذكر خطوات الاختبار قبل التفعيل.",
-      textEn: "Build a real workflow: when a new lead arrives from [the source], add it to a sheet, send a welcome message, and alert me instantly. Include testing steps before activation.",
+      textAr:
+        "ابنِ سير عمل حقيقيًا: عند وصول عميل محتمل جديد من [المصدر]، أضفه إلى جدول، أرسل له رسالة ترحيب، ونبّهني فورًا. اذكر خطوات الاختبار قبل التفعيل.",
+      textEn:
+        "Build a real workflow: when a new lead arrives from [the source], add it to a sheet, send a welcome message, and alert me instantly. Include testing steps before activation.",
     },
     sections: [
       {
@@ -406,18 +518,20 @@ export const automationBodies: Record<string, MiniLessonBody> = {
   },
   "safe-monitored-automation": {
     explanationAr: [
-      "آخر دروس البرنامج يحمي كل ما بنيته: مفاتيح محمية، وصلاحيات محدودة، وسجلات تنفيذ واضحة، وتنبيه فشل فوري، وإيقاف بضغطة واحدة. سواء كانت أداتك n8n أو Make أو Zapier، فالأتمتة التي تصل إلى حساباتك وبيانات عملائك مسؤولية أمنية، ونظام تراقبه وتستطيع إيقافه فورًا نظام تثق به وتوسعه، أما نظام يعمل في الظلام فمخاطرة صامتة.",
+      "هذا الدرس يحمي كل ما بنيته: مفاتيح محمية، وصلاحيات محدودة، وسجلات تنفيذ واضحة، وتنبيه فشل فوري، وإيقاف بضغطة واحدة. سواء كانت أداتك n8n أو Make أو Zapier، فالأتمتة التي تصل إلى حساباتك وبيانات عملائك مسؤولية أمنية، ونظام تراقبه وتستطيع إيقافه فورًا نظام تثق به وتوسعه، أما نظام يعمل في الظلام فمخاطرة صامتة.",
       "الأمان هنا عادة دورية لا إعداد لمرة واحدة: مراجعة شهرية قصيرة للربط والصلاحيات والسجلات، واختبار تنبيه الفشل بنفسك، وحذف سير العمل المنسي. الأتمتة المنسية عبء صامت قد يسرّب بيانات أو يرسل رسائل خاطئة، والأتمتة المدارة أصل يوفر وقتك كل يوم بثقة.",
     ],
     explanationEn: [
-      "The program's final lesson protects everything you built: protected keys, limited permissions, clear execution logs, instant failure alerts, and one-click shutdown. Whether your tool is n8n, Make, or Zapier, automation reaching your accounts and customer data is a security responsibility; a system you monitor and can stop instantly is one you trust and expand, while a system running in the dark is a silent risk.",
+      "This lesson protects everything you built: protected keys, limited permissions, clear execution logs, instant failure alerts, and one-click shutdown. Whether your tool is n8n, Make, or Zapier, automation reaching your accounts and customer data is a security responsibility; a system you monitor and can stop instantly is one you trust and expand, while a system running in the dark is a silent risk.",
       "Security here is a recurring habit, not a one-time setup: a short monthly review of connections, permissions, and logs, testing the failure alert yourself, and deleting forgotten workflows. Forgotten automation is a silent burden that can leak data or send wrong messages; managed automation is an asset saving your time daily with confidence.",
     ],
     prompt: {
       titleAr: "برومبت حرفي جاهز للنسخ",
       titleEn: "A literal copy-ready prompt",
-      textAr: "راجع أتمتتي الحالية [وصفها] من زاوية الأمان: أين الأسرار، ما الصلاحيات الزائدة، ماذا يحدث عند الفشل، وكيف أضيف تنبيهًا وسجلًا دون تعقيد؟",
-      textEn: "Review my current automation [its description] for safety: where are the secrets, what permissions are excessive, what happens on failure, and how do I add alerting and logging without complexity?",
+      textAr:
+        "راجع أتمتتي الحالية [وصفها] من زاوية الأمان: أين الأسرار، ما الصلاحيات الزائدة، ماذا يحدث عند الفشل، وكيف أضيف تنبيهًا وسجلًا دون تعقيد؟",
+      textEn:
+        "Review my current automation [its description] for safety: where are the secrets, what permissions are excessive, what happens on failure, and how do I add alerting and logging without complexity?",
     },
     sections: [
       {
