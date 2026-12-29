@@ -61,7 +61,6 @@ export default async function DashboardPage() {
     "mongodb",
     "data-analysis",
     "data-visualization",
-    "ai-fundamentals",
     "machine-learning",
     "deep-learning",
     "generative-ai",
@@ -98,6 +97,7 @@ export default async function DashboardPage() {
     "system-design",
     "tableau",
     "power-bi",
+    "ai-fundamentals",
   ] as const;
   const courses: DashboardCourseSummary[] = coreSlugs.map((slug) => {
     const modules = getCourseModules(slug);
