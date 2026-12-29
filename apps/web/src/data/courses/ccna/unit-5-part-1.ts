@@ -64,7 +64,8 @@ export const ccnaUnit5Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Surface -> Mitigation -> Monitor\nInternet/VPN -> firewall + MFA -> login alerts\nWall ports -> shut/802.1X/port-security -> violation logs\nGuest WLAN -> isolated VLAN internet-only -> client counts\nEmail/users -> filtering + training -> phishing reports\nDevice mgmt -> SSH ACL + AAA -> config-change syslog",
-          expectedOutput: "كل باب هجوم له تخفيف ومراقبة:\nإنترنت/VPN ← جدار+MFA وتنبيهات دخول\nمنافذ جدارية ← إغلاق/802.1X وأمن منفذ وسجلات انتهاك\nضيوف ← VLAN معزولة إنترنت فقط",
+          expectedOutput:
+            "كل باب هجوم له تخفيف ومراقبة:\nإنترنت/VPN ← جدار+MFA وتنبيهات دخول\nمنافذ جدارية ← إغلاق/802.1X وأمن منفذ وسجلات انتهاك\nضيوف ← VLAN معزولة إنترنت فقط",
           explanation: {
             ar: "سطح هجوم بتخفيف ومراقبة لكل باب.",
             en: "Attack surface mitigation/monitoring per door.",
@@ -157,7 +158,8 @@ export const ccnaUnit5Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Trust zones: Staff VLAN10/20 | Servers VLAN30 | Mgmt VLAN99 | Guest VLAN70\nPolicy: Staff->Servers app ports only; Guest->Internet only\n        Mgmt server->devices SSH only; all else deny + log",
-          expectedOutput: "Staff (VLAN10/20) ← خوادم VLAN30 بمنافذ التطبيق فقط\nGuest VLAN70 ← إنترنت فقط\nMgmt ← أجهزة بـSSH فقط، وما عدا ذلك منع وتسجيل",
+          expectedOutput:
+            "Staff (VLAN10/20) ← خوادم VLAN30 بمنافذ التطبيق فقط\nGuest VLAN70 ← إنترنت فقط\nMgmt ← أجهزة بـSSH فقط، وما عدا ذلك منع وتسجيل",
           explanation: {
             ar: "مناطق ثقة وسياسة افتراض منع بينها.",
             en: "Trust zones default-deny policy between them.",
@@ -191,7 +193,8 @@ export const ccnaUnit5Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Human layer: MFA/passkeys + training + report button + verify-by-second-channel\nOps layer: asset inventory + patch priority + backup restore tests",
-          expectedOutput: "طبقة بشرية: MFA/مفاتيح مرور وتدريب وزر إبلاغ وتحقق بقناة ثانية\nطبقة عمليات: جرد أصول وأولوية ترقيع واختبار استعادة نسخ",
+          expectedOutput:
+            "طبقة بشرية: MFA/مفاتيح مرور وتدريب وزر إبلاغ وتحقق بقناة ثانية\nطبقة عمليات: جرد أصول وأولوية ترقيع واختبار استعادة نسخ",
           explanation: {
             ar: "طبقة بشرية وعملياتية تكمل تقنية.",
             en: "Human/operational layer completing technical.",
@@ -206,6 +209,106 @@ export const ccnaUnit5Part1Lessons: CourseLesson[] = [
           body: {
             ar: "خوف عقاب يؤخر إبلاغ تصيد فينتشر ضرر.",
             en: "Fear of punishment delays phishing reports spreading harm.",
+          },
+        },
+      },
+      {
+        title: {
+          ar: "مراجعة 2026: تحليل الحزم عمليًا — tcpdump وWireshark وSPAN في مختبر مصرح",
+          en: "2026 review: packet analysis in practice—tcpdump, Wireshark, and SPAN in an authorized lab",
+        },
+        paragraphs: {
+          ar: [
+            "سيناريو سهل في مختبرك المعزول: محطة عمل لا تصل لخادم داخلي. (1) التقط على واجهة محطتك أنت بـtcpdump مع مرشح ضيق: مضيف ومنفذ وعدد حزم محدود. (2) اقرأ الأعلام: SYN بلا رد يعني طريقًا أو جدارًا يبتلع، وRST فوري يعني منفذًا مغلقًا أو رفضًا صريحًا، وSYN-ACK بلا ACK أخير يعني مشكلة عند العميل أو عودة الطريق. (3) احفظ الالتقاط ملف pcap وافتحه في Wireshark بمرشحات عرض مثل tcp.flags.syn==1 أو dns أو ip.addr==192.168.10.20، وتتبع التيار Follow TCP Stream لترى الحوار كاملًا مرتبًا.",
+            "على مبدّل شركة لا ترى منفذك إلا حركتك أنت؛ لمراقبة منفذ خادم في مختبر مصرح تستخدم منفذ مرآة SPAN/Mirror ينسخ حركة منفذ أو VLAN إلى منفذ محلّلك، مع انتباه أن نسخًا مزدوج الاتجاه قد يفوق سعة منفذ المرآة فيسقط حزمًا من النسخة لا من الأصل. ومرشحات الالتقاط BPF عند المصدر أرخص من مرشحات العرض بعد الالتقاط الكامل: التقط ضيقًا من البداية. وأعلام tcpdump اختصار قراءة: ‏[S] SYN و[S.] SYN-ACK و[.] ACK و[P.] بيانات و[R] إعادة تعيين و[F.] إغلاق.",
+            "حدود صارمة: الالتقاط يرى محتوى قد يكون حساسًا — كلمات مرور بروتوكولات صريحة وبيانات أشخاص — فلا تلتقط إلا شبكتك أو بتصريح صريح مكتوب، وخزّن ملفات pcap كوثائق حساسة بصلاحيات ضيقة ومدة احتفاظ قصيرة، وشارك منها المقتطف المشخّص فقط بعد حذف ما لا يلزم.",
+          ],
+          en: [
+            "An easy scenario in your isolated lab: a workstation cannot reach an internal server. (1) Capture on your own workstation's interface with tcpdump and a narrow filter: host, port, and a limited packet count. (2) Read the flags: SYN with no reply means a road or firewall swallowing it, an immediate RST means a closed port or explicit refusal, and SYN-ACK without a final ACK means trouble at the client or on the return road. (3) Save the capture as pcap and open it in Wireshark with display filters such as tcp.flags.syn==1, dns, or ip.addr==192.168.10.20, and Follow TCP Stream to see the whole dialogue in order.",
+            "On a company switch your port sees only your own traffic; to watch a server port in an authorized lab you use a SPAN/mirror port copying a port's or VLAN's traffic to your analyzer port, noting that bidirectional copying can exceed the mirror port's capacity and drop packets from the copy, not the original. Capture filters (BPF) at the source are cheaper than display filters after a full capture: capture narrow from the start. tcpdump flags are reading shorthand: [S] SYN, [S.] SYN-ACK, [.] ACK, [P.] data, [R] reset, [F.] finish.",
+            "Strict boundaries: captures can contain sensitive content—clear-text protocol passwords and people's data—so capture only your own network or with explicit written authorization, store pcap files as sensitive documents with tight permissions and short retention, and share only the diagnosed excerpt after removing what is unneeded.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet:
+            "# (1) التقاط ضيق على واجهتك: خادم ومنفذ وعشر حزم  (2) حفظ ملف للتحليل  (3) قراءة ملف بمرشح\nsudo tcpdump -i eth0 -nn 'host 192.168.10.20 and tcp port 443' -c 10\nsudo tcpdump -i eth0 -nn -w /tmp/lab.pcap 'host 192.168.10.20' -c 100\ntcpdump -nn -r /tmp/lab.pcap 'tcp[tcpflags] & tcp-rst != 0'",
+          explanation: {
+            ar: "(1) ‎-nn‎ يمنع ترجمة الأسماء والمنافذ فترى الأرقام الحقيقية، و‎-c 10‎ يوقف بعد عشر حزم. (2) ‎-w‎ يحفظ pcap لتحليله في Wireshark لاحقًا. (3) ‎-r‎ يقرأ الملف ومرشح الأعلام يعزل حزم RST فقط — بصمة الرفض. غيّر قيمة واحدة: المنفذ إلى 22 ولاحظ صمت الالتقاط إن لم توجد حركة SSH في مختبرك.",
+            en: "(1) -nn prevents name and port translation so you see real numbers, and -c 10 stops after ten packets. (2) -w saves pcap for later Wireshark analysis. (3) -r reads the file and the flags filter isolates RST packets only—the fingerprint of refusal. Change one value: the port to 22, and notice the capture's silence if your lab has no SSH traffic.",
+          },
+          expectedOutput:
+            "14:05:01.101 IP 192.168.10.5.51024 > 192.168.10.20.443: Flags [S], seq 1000, length 0\n14:05:01.102 IP 192.168.10.20.443 > 192.168.10.5.51024: Flags [S.], seq 5000, ack 1001, length 0\n14:05:01.102 IP 192.168.10.5.51024 > 192.168.10.20.443: Flags [.], ack 5001, length 0\n14:05:01.150 IP 192.168.10.5.51024 > 192.168.10.20.443: Flags [P.], seq 1:517, ack 1, length 516\n10 packets captured\n10 packets received by filter\n0 packets dropped by kernel",
+        },
+        table: {
+          title: {
+            ar: "قرار: ماذا تقول بصمة الالتقاط؟",
+            en: "Decision: what does the capture fingerprint say?",
+          },
+          headers: {
+            ar: ["البصمة", "التفسير الأرجح", "الخطوة التالية"],
+            en: ["Fingerprint", "Most likely meaning", "Next step"],
+          },
+          rows: [
+            {
+              cellsAr: [
+                "SYN متكرر بلا رد",
+                "طريق مقطوع أو جدار يبتلع بصمت",
+                "تتبع الطريق وقواعد الجدار",
+              ],
+              cellsEn: [
+                "Repeated SYN, no reply",
+                "Cut road or silently dropping firewall",
+                "Trace the road and firewall rules",
+              ],
+            },
+            {
+              cellsAr: [
+                "SYN ثم RST فوري",
+                "منفذ مغلق أو رفض صريح",
+                "تحقق أن الخدمة تستمع على المنفذ",
+              ],
+              cellsEn: [
+                "SYN then immediate RST",
+                "Closed port or explicit refusal",
+                "Verify the service listens on the port",
+              ],
+            },
+            {
+              cellsAr: [
+                "مصافحة كاملة ثم صمت",
+                "التطبيق لا يرد بعد الاتصال",
+                "سجلات التطبيق وحمله",
+              ],
+              cellsEn: [
+                "Full handshake then silence",
+                "Application not answering after connect",
+                "Application logs and load",
+              ],
+            },
+            {
+              cellsAr: [
+                "إعادة إرسال كثيرة",
+                "فقدان أو ازدحام على الطريق",
+                "واجهات وأخطاء CRC وازدحام روابط",
+              ],
+              cellsEn: [
+                "Heavy retransmission",
+                "Loss or congestion on the road",
+                "Interfaces, CRC errors, link congestion",
+              ],
+            },
+          ],
+        },
+        callout: {
+          kind: "security",
+          title: {
+            ar: "أمن: ملف pcap وثيقة حساسة",
+            en: "Security: a pcap file is a sensitive document",
+          },
+          body: {
+            ar: "عامل كل التقاط كسجل فيه أسرار محتملة: صلاحيات ضيقة، تشفير عند الحفظ، حذف بعد انتهاء التشخيص، ولا إرفاق كاملًا في تذكرة عامة. التصريح قبل الالتقاط، لا الاعتذار بعده.",
+            en: "Treat every capture as a record with possible secrets: tight permissions, encryption at rest, deletion after diagnosis, and no whole-file attachment to a public ticket. Authorization before capturing, not apology after.",
           },
         },
       },
@@ -481,7 +584,8 @@ export const ccnaUnit5Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-R1(config)# enable secret ****\nHQ-R1(config)# service password-encryption\nHQ-R1(config)# no ip http server\nHQ-R1(config)# no service tcp-small-servers\nHQ-R1(config)# no service udp-small-servers\nHQ-R1(config)# banner login # Authorized access only. Activity logged. #\nHQ-R1(config)# line console 0\nHQ-R1(config-line)# exec-timeout 5 0\nHQ-R1(config-line)# logging synchronous\nHQ-R1# show running-config | include ^(enable|username|snmp|logging|ntp)",
-          expectedOutput: "عند الدخول: Authorized access only. Activity logged.\nHTTP والخدمات الصغيرة مغلقة، ومهلة وحدة التحكم 5 دقائق\nمراجعة الإعداد تُظهر enable وusername وlogging وntp",
+          expectedOutput:
+            "عند الدخول: Authorized access only. Activity logged.\nHTTP والخدمات الصغيرة مغلقة، ومهلة وحدة التحكم 5 دقائق\nمراجعة الإعداد تُظهر enable وusername وlogging وntp",
           explanation: {
             ar: "تحصين أساسي بخدمات مغلقة ولافتة ومهلة ومراجعة.",
             en: "Basic hardening services off/banner/timeout/review.",
@@ -571,7 +675,8 @@ export const ccnaUnit5Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-R1(config)# aaa new-model\nHQ-R1(config)# tacacs server AAA1\nHQ-R1(config-server-tacacs)# address ipv4 192.168.10.140\nHQ-R1(config-server-tacacs)# key ****\nHQ-R1(config)# aaa authentication login default group tacacs+ local\nHQ-R1(config)# aaa authorization exec default group tacacs+ local\nHQ-R1(config)# aaa accounting exec default start-stop group tacacs+",
-          expectedOutput: "دخول الإدارة يُصادَق عبر TACACS+ على 192.168.10.140\nوعند تعذّره يرجع للمحلي (local)\nوكل جلسة تُحاسَب start-stop في سجل الخادم",
+          expectedOutput:
+            "دخول الإدارة يُصادَق عبر TACACS+ على 192.168.10.140\nوعند تعذّره يرجع للمحلي (local)\nوكل جلسة تُحاسَب start-stop في سجل الخادم",
           explanation: {
             ar: "AAA TACACS+ بمحلي احتياطي مصادقة وتفويض ومحاسبة.",
             en: "TACACS+ AAA local fallback authentication/authorization/accounting.",
@@ -605,7 +710,8 @@ export const ccnaUnit5Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Quarterly hardening review:\n[ ] Accounts/departures  [ ] Open services scan  [ ] IOS vulnerabilities\n[ ] Mgmt ACLs/SSH        [ ] Backup restore test [ ] Failed-login review",
-          expectedOutput: "قائمة ربعية تُغلق بنودها: حسابات ومغادرون، مسح خدمات،\nثغرات IOS، ACL إدارة/SSH، اختبار استعادة، مراجعة دخول فاشل",
+          expectedOutput:
+            "قائمة ربعية تُغلق بنودها: حسابات ومغادرون، مسح خدمات،\nثغرات IOS، ACL إدارة/SSH، اختبار استعادة، مراجعة دخول فاشل",
           explanation: {
             ar: "قائمة مراجعة تحصين ربعية قابلة إغلاق بنود.",
             en: "Quarterly hardening checklist closable items.",
@@ -896,7 +1002,8 @@ export const ccnaUnit5Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-DSW1(config)# ip access-list extended SALES-TO-SERVERS\nHQ-DSW1(config-ext-nacl)# permit tcp 192.168.10.0 0.0.0.63 host 192.168.10.130 eq 443\nHQ-DSW1(config-ext-nacl)# deny ip 192.168.10.0 0.0.0.63 192.168.10.128 0.0.0.63 log\nHQ-DSW1(config-ext-nacl)# permit ip 192.168.10.0 0.0.0.63 any\nHQ-DSW1(config)# interface vlan10\nHQ-DSW1(config-if)# ip access-group SALES-TO-SERVERS in\nHQ-DSW1# show access-lists",
-          expectedOutput: "Sales ← خادم 192.168.10.130 منفذ 443 مسموح\nSales ← بقية شبكة الخوادم مرفوض ومسجّل (log)\nSales ← أي وجهة أخرى مسموحة",
+          expectedOutput:
+            "Sales ← خادم 192.168.10.130 منفذ 443 مسموح\nSales ← بقية شبكة الخوادم مرفوض ومسجّل (log)\nSales ← أي وجهة أخرى مسموحة",
           explanation: {
             ar: "سياسة مبيعات خادم تطبيق فقط ورفض بقية خوادم وسماح عام مرتب.",
             en: "Sales app-server-only policy deny other servers general permit ordered.",
@@ -978,7 +1085,8 @@ export const ccnaUnit5Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "permit tcp 192.168.10.64 0.0.0.63 host 192.168.10.130 eq 443\npermit udp any host 192.168.10.140 eq 53\ndeny icmp any any echo log\npermit ip any any",
-          expectedOutput: "مصدر 192.168.10.64/26 ← خادم 443 مسموح\nDNS ‏UDP/53 إلى 192.168.10.140 مسموح\nICMP echo مرفوض ومسجّل، ثم permit ip any any أخيرًا",
+          expectedOutput:
+            "مصدر 192.168.10.64/26 ← خادم 443 مسموح\nDNS ‏UDP/53 إلى 192.168.10.140 مسموح\nICMP echo مرفوض ومسجّل، ثم permit ip any any أخيرًا",
           explanation: {
             ar: "مصدر /26 وخادم ومنفذ وDNS وICMP وسماح عام أخير.",
             en: "/26 source server port DNS ICMP final general permit.",
@@ -1012,7 +1120,8 @@ export const ccnaUnit5Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-DSW1# show access-lists SALES-TO-SERVERS\nHQ-DSW1# show ip interface vlan10 | include access list",
-          expectedOutput: "show access-lists ← عدّادات مطابقة لكل قاعدة تتحرك مع الحركة\nshow ip interface vlan10 ← Inbound access list is SALES-TO-SERVERS",
+          expectedOutput:
+            "show access-lists ← عدّادات مطابقة لكل قاعدة تتحرك مع الحركة\nshow ip interface vlan10 ← Inbound access list is SALES-TO-SERVERS",
           explanation: {
             ar: "عدادات قواعد وتطبيق واجهة واتجاه فحصين.",
             en: "Rule counters interface/direction application two checks.",
@@ -1298,7 +1407,8 @@ export const ccnaUnit5Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-ASW1(config)# ip dhcp snooping\nHQ-ASW1(config)# ip dhcp snooping vlan 10,20,30,40,50\nHQ-ASW1(config)# ip arp inspection vlan 10,20,30,40,50\nHQ-ASW1(config)# interface gigabitEthernet0/24\nHQ-ASW1(config-if)# ip dhcp snooping trust\nHQ-ASW1(config-if)# ip arp inspection trust\nHQ-ASW1(config)# interface gigabitEthernet0/1\nHQ-ASW1(config-if)# switchport mode access\nHQ-ASW1(config-if)# switchport access vlan 10\nHQ-ASW1(config-if)# switchport voice vlan 50\nHQ-ASW1(config-if)# switchport port-security\nHQ-ASW1(config-if)# switchport port-security maximum 2\nHQ-ASW1(config-if)# switchport port-security mac-address sticky\nHQ-ASW1(config-if)# switchport port-security violation restrict\nHQ-ASW1(config-if)# ip dhcp snooping limit rate 15\nHQ-ASW1(config-if)# spanning-tree portfast\nHQ-ASW1(config-if)# spanning-tree bpduguard enable\nHQ-ASW1# show port-security\nHQ-ASW1# show ip dhcp snooping binding",
-          expectedOutput: "show port-security ← Gi0/1 بحد أقصى عنوانين MAC لاصقين\nshow ip dhcp snooping binding ← ربط MAC/IP/منفذ/VLAN للعملاء\nخادم DHCP مارق على منفذ مستخدم ← تُسقَط عروضه",
+          expectedOutput:
+            "show port-security ← Gi0/1 بحد أقصى عنوانين MAC لاصقين\nshow ip dhcp snooping binding ← ربط MAC/IP/منفذ/VLAN للعملاء\nخادم DHCP مارق على منفذ مستخدم ← تُسقَط عروضه",
           explanation: {
             ar: "منفذ مستخدم مصلّب وجذع موثوق وجدول ربط تحقق.",
             en: "Hardened user port trusted trunk binding verification.",
@@ -1377,7 +1487,8 @@ export const ccnaUnit5Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "HQ-ASW1# show interfaces status err-disabled\nHQ-ASW1# show port-security interface gigabitEthernet0/1\nHQ-ASW1# show logging | include ERR_DISABLE",
-          expectedOutput: "show interfaces status err-disabled ← المنفذ وسبب إغلاقه\nshow port-security interface Gi0/1 ← آخر عنوان منتهك وعدد الانتهاكات\nالسجل يظهر %ERR_DISABLE بسبب الحماية",
+          expectedOutput:
+            "show interfaces status err-disabled ← المنفذ وسبب إغلاقه\nshow port-security interface Gi0/1 ← آخر عنوان منتهك وعدد الانتهاكات\nالسجل يظهر %ERR_DISABLE بسبب الحماية",
           explanation: {
             ar: "سبب إغلاق حماية قبل إعادة فتح.",
             en: "Protection shutdown cause before reopening.",
@@ -1411,7 +1522,8 @@ export const ccnaUnit5Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "! Prefer DHCP reservation for printer/server so binding exists\n! Or documented ARP ACL exception for static host\nshow ip dhcp snooping binding\nshow ip arp inspection statistics",
-          expectedOutput: "جدول ربط Snooping يحوي الطابعة/الخادم المحجوز لهما\nإحصاءات DAI: حزم ARP مُمرَّرة ومُسقَطة بعدّادات واضحة",
+          expectedOutput:
+            "جدول ربط Snooping يحوي الطابعة/الخادم المحجوز لهما\nإحصاءات DAI: حزم ARP مُمرَّرة ومُسقَطة بعدّادات واضحة",
           explanation: {
             ar: "ربط موجود أو استثناء موثق قبل DAI شامل.",
             en: "Existing binding/documented exception before blanket DAI.",

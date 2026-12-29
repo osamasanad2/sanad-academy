@@ -1,8 +1,8 @@
 import type { LessonInteractive } from "@/data/lesson-interactives";
 
-/** Interactive simulations for every PostgreSQL lesson, keyed by lesson slug. */
+/** Interactive simulations for every PostgreSQL lesson, keyed by `postgresql/<lesson-slug>` as `getLessonInteractive` expects. */
 export const postgresqlLessonInteractives: Record<string, LessonInteractive> = {
-  "postgres-architecture-psql-setup": {
+  "postgresql/postgres-architecture-psql-setup": {
     title: {
       ar: "محاكاة: رحلة اتصال واستعلام (Connection & Query Journey)",
       en: "Simulation: connection and query journey",
@@ -100,7 +100,7 @@ export const postgresqlLessonInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "data-types-identity-sequences": {
+  "postgresql/data-types-identity-sequences": {
     title: {
       ar: "محاكاة: رحلة قيمة إلى نوعها (Value-to-Type Journey)",
       en: "Simulation: value-to-type journey",
@@ -198,7 +198,7 @@ export const postgresqlLessonInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "ddl-constraints-schemas-migrations": {
+  "postgresql/ddl-constraints-schemas-migrations": {
     title: {
       ar: "محاكاة: ترحيل بلا توقف (Zero-Downtime Migration)",
       en: "Simulation: zero-downtime migration",
@@ -293,7 +293,7 @@ export const postgresqlLessonInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "querying-postgres-essentials": {
+  "postgresql/querying-postgres-essentials": {
     title: {
       ar: "محاكاة: UPSERT تحت التزامن (Concurrent UPSERT)",
       en: "Simulation: concurrent UPSERT",
@@ -388,7 +388,7 @@ export const postgresqlLessonInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "jsonb-arrays-ranges": {
+  "postgresql/jsonb-arrays-ranges": {
     title: {
       ar: "محاكاة: احتواء JSONB (JSONB Containment)",
       en: "Simulation: JSONB containment",
@@ -483,7 +483,7 @@ export const postgresqlLessonInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "full-text-search-trigram": {
+  "postgresql/full-text-search-trigram": {
     title: {
       ar: "محاكاة: بحث مرتب (Ranked Search)",
       en: "Simulation: ranked search",
@@ -569,7 +569,7 @@ export const postgresqlLessonInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "views-cte-window-analytics": {
+  "postgresql/views-cte-window-analytics": {
     title: {
       ar: "محاكاة: تحديث مادية (Materialized Refresh)",
       en: "Simulation: materialized refresh",
@@ -655,7 +655,7 @@ export const postgresqlLessonInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "indexes-btree-advanced": {
+  "postgresql/indexes-btree-advanced": {
     title: {
       ar: "محاكاة: بحث B-tree مركب (Composite B-tree Lookup)",
       en: "Simulation: composite B-tree lookup",
@@ -741,7 +741,7 @@ export const postgresqlLessonInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "index-types-gin-gist-brin": {
+  "postgresql/index-types-gin-gist-brin": {
     title: {
       ar: "محاكاة: اختيار نوع فهرس (Index Type Choice)",
       en: "Simulation: index type choice",
@@ -824,7 +824,7 @@ export const postgresqlLessonInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "explain-query-planning-statistics": {
+  "postgresql/explain-query-planning-statistics": {
     title: {
       ar: "محاكاة: اختيار خطة (Plan Choice)",
       en: "Simulation: plan choice",
@@ -913,7 +913,7 @@ export const postgresqlLessonInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "mvcc-vacuum-bloat": {
+  "postgresql/mvcc-vacuum-bloat": {
     title: {
       ar: "محاكاة: نسخة صف وتنظيف (Row Version & Vacuum)",
       en: "Simulation: row version and vacuum",
@@ -1002,7 +1002,7 @@ export const postgresqlLessonInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "transactions-isolation-locking": {
+  "postgresql/transactions-isolation-locking": {
     title: {
       ar: "محاكاة: حجز طابور SKIP LOCKED (SKIP LOCKED Queue)",
       en: "Simulation: SKIP LOCKED queue",
@@ -1094,7 +1094,7 @@ export const postgresqlLessonInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "plpgsql-functions-procedures": {
+  "postgresql/plpgsql-functions-procedures": {
     title: {
       ar: "محاكاة: استدعاء دالة آمن (Safe Function Call)",
       en: "Simulation: safe function call",
@@ -1189,7 +1189,7 @@ export const postgresqlLessonInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "triggers-audit-notify": {
+  "postgresql/triggers-audit-notify": {
     title: {
       ar: "محاكاة: تدقيق وإشعار معاملة (Audit & Notify Transaction)",
       en: "Simulation: audit and notify transaction",
@@ -1275,7 +1275,7 @@ export const postgresqlLessonInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "roles-privileges-row-security": {
+  "postgresql/roles-privileges-row-security": {
     title: {
       ar: "محاكاة: عزل مستأجر RLS (Tenant RLS Isolation)",
       en: "Simulation: tenant RLS isolation",
@@ -1361,7 +1361,7 @@ export const postgresqlLessonInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "security-hardening-connections": {
+  "postgresql/security-hardening-connections": {
     title: {
       ar: "محاكاة: اتصال محصن (Hardened Connection)",
       en: "Simulation: hardened connection",
@@ -1447,7 +1447,7 @@ export const postgresqlLessonInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "backup-restore-point-in-time-recovery": {
+  "postgresql/backup-restore-point-in-time-recovery": {
     title: {
       ar: "محاكاة: استعادة لحظة PITR (PITR Recovery)",
       en: "Simulation: PITR recovery",
@@ -1536,7 +1536,7 @@ export const postgresqlLessonInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "replication-high-availability": {
+  "postgresql/replication-high-availability": {
     title: {
       ar: "محاكاة: تجاوز فشل نسخة (Standby Failover)",
       en: "Simulation: standby failover",
@@ -1634,7 +1634,7 @@ export const postgresqlLessonInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "partitioning-pooling-scaling": {
+  "postgresql/partitioning-pooling-scaling": {
     title: {
       ar: "محاكاة: تقليم قسم وتجميع (Pruning & Pooling)",
       en: "Simulation: pruning and pooling",
@@ -1723,7 +1723,7 @@ export const postgresqlLessonInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "monitoring-tuning-operations": {
+  "postgresql/monitoring-tuning-operations": {
     title: {
       ar: "محاكاة: تشخيص بطء إنتاج (Production Slowness Diagnosis)",
       en: "Simulation: production slowness diagnosis",
@@ -1806,7 +1806,7 @@ export const postgresqlLessonInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "postgresql-capstone-production": {
+  "postgresql/postgresql-capstone-production": {
     title: {
       ar: "محاكاة: يوم كارثة مشروع (Capstone Disaster Day)",
       en: "Simulation: capstone disaster day",
