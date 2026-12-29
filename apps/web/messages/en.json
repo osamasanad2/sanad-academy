@@ -79,6 +79,7 @@
     "googleCloudCourseDescription": "Google Cloud fundamentals: project, budget, IAM, compute, storage, networking, databases, Cloud Run, GKE, BigQuery, security, reliability, and cost.",
     "systemDesignCourseDescription": "System design: from zero with no background to architecture serving millions—scaling, databases, cache, queues, consistency, sharding, services, reliability, complete system designs, and a capstone.",
     "cloudSecurityCourseDescription": "Cloud security: shared responsibility, IAM, guardrails, networking, encryption, secrets, containers, DevSecOps, detection, response, and a secure landing zone.",
+    "identityAccessManagementCourseDescription": "Identity and access management: authentication, MFA, passkeys, OAuth, OIDC, SAML, LDAP, Kerberos, PAM, governance, zero trust, and enterprise IAM design.",
     "socCourseDescription": "Security operations and incident response (SOC): SIEM, detection, triage, investigation, containment, forensics, and a capstone simulation.",
     "computationalThinkingCourseDescription": "Computational thinking and problem solving: framing, decomposition, patterns, abstraction, algorithms, logic, search, efficiency, debugging, trade-offs, and a capstone.",
     "computerScienceCourseDescription": "Introduction to computer science: data representation, logic, algorithms, architecture, operating systems, networks, languages, compilers, security, and computing history.",

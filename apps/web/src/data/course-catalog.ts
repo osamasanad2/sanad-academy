@@ -105,6 +105,9 @@ import { socUnit3Lessons } from "@/data/courses/soc-incident-response/unit-3-rec
 import { cloudSecurityUnit1Lessons } from "@/data/courses/cloud-security/unit-1-foundations-identity";
 import { cloudSecurityUnit2Lessons } from "@/data/courses/cloud-security/unit-2-platform-devsecops";
 import { cloudSecurityUnit3Lessons } from "@/data/courses/cloud-security/unit-3-operations-governance";
+import { iamUnit1Lessons } from "@/data/courses/identity-access-management/unit-1-foundations-authentication";
+import { iamUnit2Lessons } from "@/data/courses/identity-access-management/unit-2-federation-protocols";
+import { iamUnit3Lessons } from "@/data/courses/identity-access-management/unit-3-governance-zero-trust";
 import { databaseUnit1Lessons } from "@/data/courses/database-fundamentals/unit-1-modeling-relational-theory";
 import { databaseUnit2Lessons } from "@/data/courses/database-fundamentals/unit-2-storage-query-transactions";
 import { databaseUnit3Lessons } from "@/data/courses/database-fundamentals/unit-3-distributed-nosql-operations-capstone";
@@ -1465,6 +1468,44 @@ export const courseCatalog: Course[] = [
     ],
   },
   {
+    slug: "identity-access-management",
+    code: "IAM",
+    playgroundMode: "readonly",
+    languageLabel: "Identity / OAuth · OIDC · SAML · Entra ID",
+    titleAr:
+      "إدارة الهوية والوصول (Identity and Access Management): من أول تسجيل دخول إلى تصميم IAM مؤسسي مدقق",
+    titleEn:
+      "Identity and Access Management: From Your First Sign-In to an Audited Enterprise IAM Design",
+    descriptionAr:
+      "مسار جامعي متخصص في إدارة الهوية والوصول ضمن عائلة الأمن السيبراني بعد مدخل الأمن السيبراني وأمن تطبيقات الويب، دفاعي وبمختبرات مصرحة فقط: مفاهيم هوية ومصادقة وتفويض ومحاسبة، كلمات مرور وسياسات حديثة وتخزين Argon2id بملح وفلفل، MFA وأنواعه وإرهاقه واستعادته، FIDO2 وpasskeys مقاومة للتصيد، دخول موحد وجلسات آمنة، نماذج RBAC وABAC وReBAC، ثم OAuth 2.0 بتدفقاته وPKCE ورموزه ونطاقاته، OpenID Connect ورمز الهوية، SAML واتحاد المؤسسات، LDAP وKerberos في سياق الهوية، أمن Active Directory وMicrosoft Entra ID، وصولًا إلى PAM وخزنة وامتياز مؤقت، حوكمة هوية ودورة حياة منضم ومنتقل ومغادر، مراجعات وصول وفصل مهام، وصول مشروط بسياسات سياق، هوية ثقة معدومة وتحقق مستمر، هوية آلات وحسابات خدمة وأسرار بلا مفاتيح ثابتة، ومشروع ختامي تصميم IAM لشركة كاملة بسلّم 100 نقطة وبوابات وحدات 60% وشهادة، بتفاعلي في الدرس الأول وفيديو مقدمة مطلوب قبل النشر المرئي.",
+    descriptionEn:
+      "A university-level specialized identity and access management track in the cybersecurity family after Cybersecurity Foundations and Web Application Security, defensive and authorized-lab only: identity, authentication, authorization, and accounting concepts; modern password policy and Argon2id storage with salt and pepper; MFA types, fatigue, and recovery; phishing-resistant FIDO2 and passkeys; single sign-on and secure sessions; RBAC, ABAC, and ReBAC models; then OAuth 2.0 flows with PKCE, tokens, and scopes; OpenID Connect and ID tokens; SAML enterprise federation; LDAP and Kerberos in identity context; Active Directory and Microsoft Entra ID security; through PAM with vault and temporary privilege, identity governance and joiner-mover-leaver lifecycle, access reviews and separation of duties, conditional access context policies, zero trust identity with continuous verification, machine identity, service accounts, and secrets without static keys, and a capstone company-wide IAM design with a 100-point rubric, 60% unit gates, and a certificate, with a first-lesson interactive and an intro video required before visual publication.",
+    levelAr: "متوسط · بعد مدخل الأمن السيبراني وأمن تطبيقات الويب",
+    levelEn:
+      "Intermediate · after Cybersecurity Foundations and Web Application Security",
+    roadmapAr: [
+      "هوية ومصادقة وتفويض وكلمات مرور وتخزين آمن",
+      "MFA وFIDO2 وpasskeys ودخول موحد وجلسات",
+      "نماذج RBAC وABAC وReBAC وسياسات ككود",
+      "OAuth 2.0 وPKCE ورموز ونطاقات وموافقة",
+      "OIDC وSAML وLDAP وKerberos وAD وEntra ID",
+      "PAM وحوكمة دورة حياة ومراجعات وفصل مهام",
+      "وصول مشروط وثقة معدومة وهوية آلات وأسرار",
+      "مشروع تصميم IAM شركة بسلّم 100 وشهادة",
+    ],
+    roadmapEn: [
+      "Identity, authentication, authorization, passwords, secure storage",
+      "MFA, FIDO2, passkeys, single sign-on, sessions",
+      "RBAC, ABAC, ReBAC models and policy as code",
+      "OAuth 2.0, PKCE, tokens, scopes, consent",
+      "OIDC, SAML, LDAP, Kerberos, AD, Entra ID",
+      "PAM, lifecycle governance, reviews, separation of duties",
+      "Conditional access, zero trust, machine identity, secrets",
+      "Company IAM design capstone, 100-point rubric, certificate",
+    ],
+    lessons: [...iamUnit1Lessons, ...iamUnit2Lessons, ...iamUnit3Lessons],
+  },
+  {
     slug: "database-fundamentals",
     code: "DB",
     playgroundMode: "readonly",
@@ -2155,7 +2196,8 @@ export const courseCatalog: Course[] = [
     descriptionEn:
       "A specialized MLOps track in the AI and machine learning domain starting from zero: what a model and deployment are in plain words, Python, Git, and Docker tools, a first served model with scikit-learn and FastAPI, data contracts, validation, and leakage, DVC data versioning and feature stores, repeatable training pipelines, MLflow experiment tracking and a governed model registry with rollback, container packaging, online, batch, and streaming serving and Kubernetes scaling, CI/CD/CT with quality gates, behavior and slice testing, shadow, canary, and A/B deployment, then four-layer monitoring, drift and feedback loops, scheduled retraining, security, privacy, and supply chain, governance, model cards, and fairness, cost, reliability, and incident runbooks, and a complete production-system capstone with a 100-point rubric, an interactive simulation in every lesson, 60% unit gates, and a certificate.",
     levelAr: "مبتدئ من الصفر إلى متقدم · Python أساسية تشرح عند الحاجة",
-    levelEn: "Beginner from zero to advanced · basic Python explained as needed",
+    levelEn:
+      "Beginner from zero to advanced · basic Python explained as needed",
     roadmapAr: [
       "ما النموذج والنشر وأدوات Python وGit وDocker من الصفر",
       "أول نموذج مخدوم وعقود بيانات وإصدار DVC ومخزن ميزات",
@@ -2176,11 +2218,7 @@ export const courseCatalog: Course[] = [
       "Security, privacy, governance, model cards, fairness",
       "Cost, reliability, production capstone rubric 100, certificate",
     ],
-    lessons: [
-      ...mlopsUnit1Lessons,
-      ...mlopsUnit2Lessons,
-      ...mlopsUnit3Lessons,
-    ],
+    lessons: [...mlopsUnit1Lessons, ...mlopsUnit2Lessons, ...mlopsUnit3Lessons],
   },
   {
     slug: "cloud-fundamentals",
@@ -3226,7 +3264,11 @@ export const courseCatalog: Course[] = [
       "Reliability, security, observability, deployment, cloud, CI/CD",
       "ADR, C4, review, strangling, commerce capstone rubric 100, certificate",
     ],
-    lessons: [...swArchUnit1Lessons, ...swArchUnit2Lessons, ...swArchUnit3Lessons],
+    lessons: [
+      ...swArchUnit1Lessons,
+      ...swArchUnit2Lessons,
+      ...swArchUnit3Lessons,
+    ],
   },
   {
     slug: "system-design",

@@ -528,6 +528,16 @@ export const courseCatalogMap: CourseDomain[] = [
         status: "available",
         href: "/courses/cloud-security",
       },
+      {
+        slug: "identity-access-management",
+        code: "IAM",
+        titleAr:
+          "إدارة الهوية والوصول (Identity and Access Management): من أول تسجيل دخول إلى تصميم IAM مؤسسي مدقق",
+        titleEn:
+          "Identity and access management: from your first sign-in to an audited enterprise IAM design",
+        status: "available",
+        href: "/courses/identity-access-management",
+      },
     ],
   },
   {

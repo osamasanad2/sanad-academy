@@ -79,6 +79,7 @@
     "googleCloudCourseDescription": "أساسيات Google Cloud: مشروع وميزانية وIAM وحوسبة وتخزين وشبكة وقواعد وCloud Run وGKE وBigQuery وأمن وموثوقية وكلفة.",
     "systemDesignCourseDescription": "تصميم الأنظمة (System Design): من الصفر بلا خلفية إلى معمارية تخدم الملايين: توسع وقواعد وذاكرة وطوابير واتساق وتجزئة وخدمات وموثوقية وتصميم أنظمة كاملة ومشروع ختامي.",
     "cloudSecurityCourseDescription": "أمن الحوسبة السحابية: مسؤولية مشتركة وIAM وحواجز وشبكة وتشفير وأسرار وحاويات وDevSecOps وكشف واستجابة ومنطقة هبوط آمنة.",
+    "identityAccessManagementCourseDescription": "إدارة الهوية والوصول (Identity and Access Management): مصادقة وMFA وpasskeys وOAuth وOIDC وSAML وLDAP وKerberos وPAM وحوكمة وثقة معدومة وتصميم IAM مؤسسي.",
     "socCourseDescription": "عمليات الأمن والاستجابة للحوادث (SOC): SIEM وكشف وفرز وتحقيق واحتواء وأدلة جنائية ومحاكاة ختامية.",
     "computationalThinkingCourseDescription": "التفكير الحوسبي وحل المشكلات (Computational Thinking): صياغة مشكلات وتفكيك وأنماط وتجريد وخوارزميات ومنطق وبحث وكفاءة وتصحيح ومقايضات ومشروع ختامي.",
     "computerScienceCourseDescription": "مدخل إلى علوم الحاسوب: تمثيل بيانات ومنطق وخوارزميات ومعمارية وأنظمة تشغيل وشبكات ولغات ومترجمات وأمن وتاريخ حوسبة.",

@@ -107,6 +107,9 @@ import { socUnit3Lessons } from "@/data/courses/soc-incident-response/unit-3-rec
 import { cloudSecurityUnit1Lessons } from "@/data/courses/cloud-security/unit-1-foundations-identity";
 import { cloudSecurityUnit2Lessons } from "@/data/courses/cloud-security/unit-2-platform-devsecops";
 import { cloudSecurityUnit3Lessons } from "@/data/courses/cloud-security/unit-3-operations-governance";
+import { iamUnit1Lessons } from "@/data/courses/identity-access-management/unit-1-foundations-authentication";
+import { iamUnit2Lessons } from "@/data/courses/identity-access-management/unit-2-federation-protocols";
+import { iamUnit3Lessons } from "@/data/courses/identity-access-management/unit-3-governance-zero-trust";
 import { ccnpUnit1Lessons } from "@/data/courses/ccnp/unit-1-enterprise-switching";
 import { ccnpUnit2Lessons } from "@/data/courses/ccnp/unit-2-advanced-routing";
 import { ccnpUnit3Lessons } from "@/data/courses/ccnp/unit-3-wan-security-qos";
@@ -1571,6 +1574,47 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       lessonSlugs: cloudSecurityUnit3Lessons.map((l) => l.slug),
     },
   ],
+  "identity-access-management": [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "الأساس والمصادقة (Foundations & Authentication): هوية وكلمات مرور وMFA وpasskeys وجلسات ونماذج تفويض",
+      titleEn:
+        "Foundations & Authentication: Identity, Passwords, MFA, Passkeys, Sessions & Authorization Models",
+      descriptionAr:
+        "مفاهيم هوية ومصادقة وتفويض ومحاسبة بسيناريو دخول حرفي وتفاعلي، سياسات كلمات مرور حديثة وتخزين Argon2id بملح وفلفل، MFA بأنواعه وإرهاقه واستعادته، FIDO2 وpasskeys مقاومة تصيد بربط أصل، دخول موحد وجلسات وكوكيز آمنة وتصعيد عند فعل حساس، ونماذج RBAC وABAC وReBAC هجينة برفض افتراضي وسياسات ككود. مختبرات مصرحة فقط وبوابة وحدة 60%.",
+      descriptionEn:
+        "Identity, authentication, authorization, and accounting concepts with a literal sign-in scenario and interactive; modern password policy and Argon2id storage with salt and pepper; MFA types, fatigue, and recovery; phishing-resistant FIDO2 and passkeys with origin binding; single sign-on, secure session cookies, and step-up at sensitive actions; and hybrid RBAC, ABAC, and ReBAC with default deny and policy as code. Authorized labs only and a 60% unit gate.",
+      lessonSlugs: iamUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "بروتوكولات الاتحاد (Federation Protocols): OAuth وOIDC وSAML وLDAP وKerberos وAD وEntra ID",
+      titleEn:
+        "Federation Protocols: OAuth, OIDC, SAML, LDAP, Kerberos, AD & Entra ID",
+      descriptionAr:
+        "OAuth 2.0 بتدفق رمز تفويض وPKCE وبيانات اعتماد عميل وجهاز، رموز وصول وتحديث مدورة ونطاقات ضيقة وموافقة صادقة، OpenID Connect ورمز هوية وادعاءات وJWKS وnonce، SAML بتأكيدات موقعة وبيانات وصفية وتدوير شهادات، LDAP بدليل وبحث وربط LDAPS وحقن مصدود، Kerberos بتذاكر وSPN وحسابات خدمة مدارة، ومدخل أمن Active Directory وMicrosoft Entra ID بطبقات وامتياز مؤقت. بوابة وحدة 60%.",
+      descriptionEn:
+        "OAuth 2.0 authorization code flow with PKCE, client credentials, and device flow; rotating access and refresh tokens, narrow scopes, and honest consent; OpenID Connect ID tokens, claims, JWKS, and nonce; SAML signed assertions, metadata, and certificate rotation; LDAP directory search, LDAPS bind, and blocked injection; Kerberos tickets, SPNs, and managed service accounts; and an Active Directory and Microsoft Entra ID security intro with tiers and temporary privilege. A 60% unit gate.",
+      lessonSlugs: iamUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "الحوكمة والثقة المعدومة والختامي (Governance, Zero Trust & Capstone): PAM ودورة حياة ومراجعات وسياسات وآلات وتصميم شركة",
+      titleEn:
+        "Governance, Zero Trust & Capstone: PAM, Lifecycle, Reviews, Policies, Machines & Company Design",
+      descriptionAr:
+        "PAM بجرد وخزنة وحقن سر وجلسات مسجلة وكسر زجاج، حوكمة هوية ودورة حياة منضم ومنتقل ومغادر بتوفير وإلغاء مقاس، مراجعات وصول بلا ختم مطاطي وفصل مهام، وصول مشروط بإشارات جهاز وموقع وخطر ووضع تقرير قبل فرض، هوية ثقة معدومة وتحقق مستمر وإلغاء جلسات بإشارة خطر، هوية آلات وحسابات خدمة وأسرار برموز قصيرة واتحاد عبء عمل، ومشروع ختامي تصميم IAM لشركة كاملة بسلّم 100 نقطة وشهادة. بوابة وحدة 60%.",
+      descriptionEn:
+        "PAM with inventory, vault, secret injection, recorded sessions, and break-glass; identity governance and joiner-mover-leaver lifecycle with measured provisioning and revocation; access reviews without rubber stamps and separation of duties; conditional access from device, location, and risk signals with report-only before enforcement; zero trust identity with continuous verification and risk-signal session revocation; machine identity, service accounts, and secrets with short tokens and workload federation; and a capstone company-wide IAM design with a 100-point rubric and certificate. A 60% unit gate.",
+      lessonSlugs: iamUnit3Lessons.map((l) => l.slug),
+    },
+  ],
   ccnp: [
     {
       id: "module-1",
@@ -2892,7 +2936,7 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       lessonSlugs: iosUnit3Lessons.map((l) => l.slug),
     },
   ],
-  "compilers": [
+  compilers: [
     {
       id: "module-1",
       order: 1,

@@ -63,6 +63,7 @@ import { oopLessonInteractives } from "@/data/courses/object-oriented-programmin
 import { designPatternsInteractives } from "@/data/courses/design-patterns/interactives";
 import { softwareArchitectureInteractives } from "@/data/courses/software-architecture/interactives";
 import { systemDesignLessonInteractives } from "@/data/courses/system-design/interactives";
+import { iamLessonInteractives } from "@/data/courses/identity-access-management/interactives";
 
 /**
  * Interactive lesson visuals registry.
@@ -4572,6 +4573,7 @@ export function getLessonInteractive(
     designPatternsInteractives[key] ??
     softwareArchitectureInteractives[key] ??
     systemDesignLessonInteractives[key] ??
+    iamLessonInteractives[key] ??
     legacyLessonInteractives[key]
   );
 }
