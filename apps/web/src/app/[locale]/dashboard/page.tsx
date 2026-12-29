@@ -82,7 +82,6 @@ export default async function DashboardPage() {
     "compilers",
     "software-engineering",
     "ui-ux-design",
-    "web-performance",
     "computer-architecture",
     "logic",
     "probability-statistics",
@@ -101,6 +100,7 @@ export default async function DashboardPage() {
     "ai-fundamentals",
     "nestjs",
     "windows-security",
+    "web-performance",
   ] as const;
   const courses: DashboardCourseSummary[] = coreSlugs.map((slug) => {
     const modules = getCourseModules(slug);

@@ -149,9 +149,10 @@ export const courseCatalogMap: CourseDomain[] = [
       {
         slug: "web-performance",
         code: "Perf",
-        titleAr: "أداء الويب وتحسينه",
-        titleEn: "Web performance optimization",
-        status: "planned",
+        titleAr: "أداء الويب وتحسينه (Web Performance and Optimization)",
+        titleEn: "Web Performance and Optimization",
+        status: "available",
+        href: "/courses/web-performance",
       },
     ],
   },
