@@ -55,6 +55,7 @@ import { softwareTestingInteractives } from "@/data/courses/software-testing/int
 import { testAutomationLessonInteractives } from "@/data/courses/test-automation/interactives";
 import { compilersInteractives } from "@/data/lesson-interactives-compilers";
 import { softwareEngineeringInteractives } from "@/data/lesson-interactives-software-engineering";
+import { linuxLessonInteractives } from "@/data/courses/linux/interactives";
 import { ccnpLessonInteractives } from "@/data/courses/ccnp/interactives";
 import { computerArchitectureInteractives } from "@/data/courses/computer-architecture/interactives";
 import { logicInteractives } from "@/data/courses/logic/interactives";
@@ -4572,6 +4573,7 @@ export function getLessonInteractive(
     testAutomationLessonInteractives[key] ??
     compilersInteractives[key] ??
     softwareEngineeringInteractives[key] ??
+    linuxLessonInteractives[key] ??
     ccnpLessonInteractives[key] ??
     computerArchitectureInteractives[key] ??
     logicInteractives[key] ??
