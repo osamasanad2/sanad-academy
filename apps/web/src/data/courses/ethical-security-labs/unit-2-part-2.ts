@@ -1162,6 +1162,33 @@ export const ethicalUnit2Part2Lessons: CourseLesson[] = [
           },
         },
       },
+
+      {
+        title: {
+          ar: "ربط الملاحظة بـCVE وCWE وCVSS: من سطر فاحص إلى قرار",
+          en: "Mapping a finding to CVE, CWE, and CVSS: from scanner line to decision",
+        },
+        paragraphs: {
+          ar: [
+            "سيناريو سهل: فاحصك المضبوط على هدف مختبرك يعيد ملاحظة واحدة عن مكتبة قديمة. ثلاث طبقات تصفها ولا تخلط بينها: (1) CVE معرّف الثغرة المعروفة بعينها في منتج وإصدار، به تبحث عن إصدار الإصلاح الرسمي. (2) CWE تصنيف نوع الضعف الجذري (مثل CWE-79 للبرمجة عبر المواقع أو CWE-89 لحقن SQL)، به تعمم الدرس على كودك كله. (3) CVSS درجة شدة بمتجه يشرح افتراضاته: شبكي أم محلي، يحتاج امتيازًا أم لا، أثره على السرية والسلامة والتوفر. الدرجة بلا متجه رقم أعمى؛ اقرأ المتجه حرفًا حرفًا ثم عدّل الحكم بسياقك: خدمة مختبر معزولة ليست كخدمة مكشوفة، لكن الإصلاح نفسه لا يتأجل بلا مالك ومهلة.",
+            "تحقق يدويًا قبل الاعتماد: أكّد الإصدار من الهدف نفسه لا من تخمين الفاحص، واقرأ وصف CVE من مصدره الرسمي، وابحث في كودك عن نمط CWE نفسه في أماكن أخرى. ملاحظة بلا CVE (خطأ إعداد خاص بك) توثق بـCWE ووصفك الخاص، وغياب معرّف لا يعني غياب خطر.",
+          ],
+          en: [
+            "Easy scenario: your scoped scanner returns one finding about an old library on your lab target. Three layers describe it and must not be conflated: (1) CVE identifies the specific known vulnerability in a product and version; with it you find the official fixed release. (2) CWE classifies the root weakness type (such as CWE-79 for cross-site scripting or CWE-89 for SQL injection); with it you generalize the lesson across your code. (3) CVSS is a severity score with a vector explaining its assumptions: network or local, privileges required or not, impact on confidentiality, integrity, and availability. A score without its vector is a blind number; read the vector letter by letter, then adjust judgment by your context: an isolated lab service is not an exposed one, yet the fix itself is never postponed without an owner and deadline.",
+            "Verify manually before relying: confirm the version from the target itself, not the scanner's guess, read the CVE description from its official source, and search your code for the same CWE pattern elsewhere. A finding without a CVE (your own misconfiguration) is documented with its CWE and your own description; absence of an identifier never means absence of risk.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet:
+            "# One scanner finding on YOUR lab target, read literally:\n# [Medium] Outdated library: example-lib 1.2.3 on 192.168.56.20:3000\n# CVE-2026-0000 (fictional ID for training)  CWE-1104: Use of\n# Unmaintained Third Party Components\n# CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N  Base score: 5.3\n# Read: network-reachable, low complexity, no privileges or user\n# interaction, low confidentiality impact only. Lab-isolated today;\n# fix = upgrade to vendor fixed release, retest same scanner check.",
+          explanation: {
+            ar: "معرّف وهمي للتدريب: اقرأ CVE للمنتج وCWE للجذر ومتجه CVSS للافتراضات، ثم قرر بسياقك.",
+            en: "Fictional ID for training: read CVE for the product, CWE for the root, and the CVSS vector for assumptions, then decide in context.",
+          },
+          expectedOutput: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N",
+        },
+      },
     ],
     pitfalls: [
       {
