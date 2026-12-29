@@ -436,7 +436,7 @@ export const discreteUnit2Part1Lessons: CourseLesson[] = [
     summaryEn:
       "A recursive definition builds large objects from smaller ones with a base and a step; a sequence is a function on naturals; a recurrence relation describes a term by its predecessors. The basis of recursive algorithms and their running-time analysis, from Fibonacci to the Tower of Hanoi.",
     duration: "85 دقيقة",
-    source: "https://discrete.openmathbooks.org/dmoi3.html",
+    source: "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/",
     prerequisitesAr: [
       "الدرس السابق: الاستقراء الرياضي.",
       "دوال ومجاميع بسيطة.",
@@ -1243,7 +1243,7 @@ export const discreteUnit2Part1Lessons: CourseLesson[] = [
     summaryEn:
       "A permutation is an arrangement where order matters; a combination is a selection where it does not. You learn factorial, the formulas P(n,r) and C(n,r), Pascal's triangle, and the binomial theorem, with applications to probability and choosing teams and committees.",
     duration: "85 دقيقة",
-    source: "https://discrete.openmathbooks.org/dmoi3.html",
+    source: "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/",
     prerequisitesAr: [
       "الدرس السابق: مبادئ العدّ وبرج الحمام.",
       "المضروب من درس التكرار.",

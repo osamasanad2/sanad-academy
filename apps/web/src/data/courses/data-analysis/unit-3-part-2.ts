@@ -186,6 +186,24 @@ else:
           ),
         },
       },
+      {
+        title: p("لوحة تُستخدم: خمسة مؤشرات وسؤال لكل واحد", "A dashboard that gets used: five indicators and a question each"),
+        paragraphs: [
+          p("لوحة مؤشرات ناجحة تجيب أسئلة قرار في ثوانٍ: هل ننمو؟ أين نتسرب؟ ما الذي يحتاج تدخلًا اليوم؟ كل مؤشر فيها له تعريف مكتوب ومالك وعتبة تنبيه وفعل عند تجاوزها؛ مؤشر بلا فعل زينة جدارية. في الكود فحص جودة آلي بسيط يسبق النشر: صفوف اليوم موجودة؟ إيراد ضمن مدى معقول؟ لا قيم مفقودة في عمود حرج؟ فشل أي فحص يوقف التقرير وينبّه، لأن لوحة خاطئة واثقة أخطر من لوحة غائبة.", "A successful dashboard answers decision questions in seconds: are we growing? Where do we leak? What needs intervention today? Each indicator has a written definition, an owner, an alert threshold, and an action on breach; an indicator without action is wall decoration. The code's simple automated quality check precedes publishing: today's rows present? Revenue within reasonable range? No missing values in a critical column? Any check failure stops the report and alerts, because a confidently wrong dashboard is more dangerous than an absent one."),
+          p("والأتمتة تنقل عملك من نسخ ولصق أسبوعي إلى استثناءات فقط: تقرير يولّد نفسه، وتنبيه عند انحراف مؤشر عن مداه، وسجل تشغيل يثبت ما نُشر ومتى وبأي بيانات. واعرض مقارنة دائمًا: فترة سابقة أو هدف، فرقم وحده لا يقول جيدًا أم سيئًا. وراجع اللوحة كل ربع: مؤشر لم يفتحه أحد أو لم يغيّر قرارًا يُحذف. لوحة بعشرين مؤشرًا لا يقرأها أحد، وخمسة بأسئلة واضحة تقود اجتماعًا.", "Automation moves your work from weekly copy-paste to exceptions only: a self-generating report, an alert when an indicator deviates from its range, and a run log proving what was published, when, with which data. Always show comparison: previous period or target, because a number alone does not say good or bad. Review the dashboard quarterly: an indicator nobody opened or that changed no decision gets deleted. A twenty-indicator dashboard is read by no one; five with clear questions lead a meeting."),
+        ],
+        code: {
+          language: "python",
+          snippet: "import pandas as pd\n\ntoday = pd.DataFrame({\"revenue\": [1200.0, 800.0, None], \"orders\": [10, 8, 5]})\nchecks = {\n    \"rows present\": len(today) > 0,\n    \"no missing revenue\": today[\"revenue\"].isna().sum() == 0,\n    \"revenue in range\": today[\"revenue\"].sum() < 1_000_000,\n}\nfor name, ok in checks.items():\n    print(name, \"PASS\" if ok else \"FAIL -> stop report, alert owner\")",
+          explanation: p("فحوص جودة آلية قبل النشر توقف تقريرًا فيه إيراد مفقود وتنبّه المالك، بدل لوحة واثقة بأرقام ناقصة.", "Automated quality checks before publishing stop a report with missing revenue and alert the owner, instead of a confident dashboard with incomplete numbers."),
+          expectedOutput: "rows present PASS\nno missing revenue FAIL -> stop report, alert owner\nrevenue in range PASS",
+        },
+        callout: {
+          kind: "tip",
+          title: p("نصيحة: مؤشر بلا فعل يُحذف", "Tip: an indicator without action is deleted"),
+          body: p("كل مؤشر له مالك وعتبة وفعل عند التجاوز؛ ما لا يغيّر قرارًا يخرج من اللوحة في المراجعة الربعية.", "Every indicator has an owner, threshold, and breach action; what changes no decision leaves the dashboard at quarterly review."),
+        },
+      },
     ],
     pitfalls: [
       {
@@ -643,6 +661,24 @@ print(shared.to_dict("index"))`,
             "مدينة بعميل واحد في جدول مجمّع تكشف إيراده عمليًا؛ ادمج المجموعات الصغيرة أو احجبها بحد أدنى معلن.",
             "A city with one customer in an aggregated table effectively reveals their revenue; merge small groups or suppress them with a declared minimum.",
           ),
+        },
+      },
+      {
+        title: p("من رقم إلى توصية: هيكل قصة بيانات في أربع جمل", "From number to recommendation: a data story structure in four sentences"),
+        paragraphs: [
+          p("قصة بيانات مقنعة أربع جمل بترتيب صارم: سياق يهم القارئ، ورؤية برقم ودليل، ومعنى يربط الرقم بكلفة أو فرصة، وتوصية بفعل ومالك وموعد وقياس نجاح. مثال: «تسرب التسجيل أكبر مرحلة فقدًا بستمئة من ألف؛ إصلاحه بنقطة واحدة يضيف نحو أربعين عميلًا شهريًا؛ نقترح تبسيط النموذج هذا الربع بمالك فريق النمو وقياس تحويل تسجيل قبل وبعد». لاحظ أن كل ادعاء برقم، وكل توصية قابلة للقياس والمساءلة.", "A convincing data story is four sentences in strict order: context the reader cares about, insight with number and evidence, meaning linking the number to cost or opportunity, and a recommendation with action, owner, date, and success measure. Example: 'registration leak is the largest loss stage at six hundred of a thousand; fixing one point adds about forty customers monthly; we propose simplifying the form this quarter, owned by the growth team, measuring registration conversion before and after.' Notice every claim has a number, and every recommendation is measurable and accountable."),
+          p("والأخلاقيات ليست فقرة أخيرة: لا تنتقِ فترة تجمّل نتيجتك، ولا تخفِ شريحة متضررة خلف متوسط، ولا تعرض بيانات شخصية أكثر مما يحتاج القرار. الخصوصية تصميم: جمّع بدل أفراد، وقلّل الاحتفاظ، وحدّد وصولًا بحاجة، ووثّق أساسًا قانونيًا للمعالجة. ومحلل يضخّم أثرًا ليرضي طالب التقرير يبيع ثقته مرة واحدة؛ سمعة الصدق الرقمي أصل مهني يتراكم ولا يُشترى. اختم كل قصة بحدودها: ما الذي لا تثبته البيانات؟ جملة حدود واحدة ترفع مصداقية كل ما قبلها.", "Ethics is not a final paragraph: do not cherry-pick a period beautifying your result, hide a harmed segment behind an average, or expose more personal data than the decision needs. Privacy is design: aggregate instead of individuals, minimize retention, limit access by need, and document a legal basis for processing. An analyst inflating an effect to please the report requester sells their trust once; a reputation for numeric honesty is a professional asset that accumulates and cannot be bought. End every story with its limits: what does the data not prove? One limits sentence raises the credibility of everything before it."),
+        ],
+        code: {
+          language: "python",
+          snippet: "# impact estimate behind the recommendation sentence\nvisitors, reg_rate_now, reg_rate_target = 1000, 0.40, 0.44\npay_rate = 0.20  # registered -> paid, from funnel\nnow = visitors * reg_rate_now * pay_rate\ntarget = visitors * reg_rate_target * pay_rate\nprint(f\"paying customers now {now:.0f}, target {target:.0f}, gain {target-now:.0f}/month\")",
+          explanation: p("تقدير أثر التوصية بحساب قمع بسيط يحوّل «حسّنوا التسجيل» إلى مكسب شهري مقاس قابل للمساءلة بعد التنفيذ.", "Estimating the recommendation's impact with simple funnel arithmetic turns 'improve registration' into a measured monthly gain accountable after execution."),
+          expectedOutput: "paying customers now 80, target 88, gain 8/month",
+        },
+        callout: {
+          kind: "note",
+          title: p("ملاحظة: جملة الحدود", "Note: the limits sentence"),
+          body: p("اختم قصتك بما لا تثبته البيانات؛ حدود معلنة ترفع مصداقية كل رقم قبلها.", "End your story with what the data does not prove; declared limits raise the credibility of every number before them."),
         },
       },
     ],
@@ -1110,6 +1146,24 @@ print("score", total, "passed" if total >= 60 else "redo weakest stage")`,
             "انشر نسخة مجهولة الهوية من التقرير والدفتر في معرض أعمالك؛ مشروع كامل موثق أقوى من شهادات أدوات مجردة.",
             "Publish an anonymised version of the report and notebook in your portfolio; a complete documented project beats abstract tool certificates.",
           ),
+        },
+      },
+      {
+        title: p("بوابات مشروعك الختامي من سؤال إلى توصية", "Your capstone gates from question to recommendation"),
+        paragraphs: [
+          p("مشروع تحليل مبيعات متجر كامل يُبنى ببوابات: سؤال عمل مكتوب بمقياس وفترة وقرار مرتبط، ثم بيانات مفحوصة ومنظفة بسجل قرارات، ثم استكشاف بأسئلة وفرضيات، ثم تحليل يجيب — تقسيم وقمع وسلسلة زمنية واختبار أو انحدار بحسب السؤال — ثم قصة وتوصية بمالك وقياس. كل بوابة دليل: جدول فحص، سجل تنظيف، رسم بعنوان نتيجة، رقم بأثر. قفز بوابة يظهر في العرض النهائي كسؤال لا تستطيع إجابته.", "A complete store sales analysis project builds by gates: a written business question with metric, period, and linked decision; then inspected, cleaned data with a decision log; then exploration with questions and hypotheses; then analysis that answers — segmentation, funnel, time series, and a test or regression as the question demands; then story and recommendation with owner and measure. Each gate is evidence: an inspection table, cleaning log, chart with conclusion title, number with impact. Skipping a gate appears in the final presentation as a question you cannot answer."),
+          p("والتقييم الصادق بدليل لكل بند: سؤال واضح، بيانات موثقة النسب، تنظيف مسجل، مقاييس مناسبة بشرائح، تصور صادق المحاور، توصية مقاسة الأثر، وحدود معلنة. مشروع بمتجر واحد عميق أقوى من خمسة أسئلة سطحية. واعرض كمحلل لا كطالب: ابدأ بالنتيجة والتوصية، ثم الدليل، ثم المنهج عند السؤال. واختم بما ستفعله ببيانات أكثر أو زمن أطول. هذا هو منتج الكورس: حكم تحليلي يحوّل جداول خام إلى قرار يتحمل المساءلة.", "Honest evaluation with evidence per item: clear question, documented data lineage, logged cleaning, suitable metrics with segments, honest-axis visualization, impact-measured recommendation, declared limits. One deep store project beats five shallow questions. Present as an analyst, not a student: start with result and recommendation, then evidence, then method when asked. End with what you would do with more data or time. That is the course's product: analytical judgment turning raw tables into an accountable decision."),
+        ],
+        code: {
+          language: "python",
+          snippet: "gates = [\n    (\"question\", \"business question + metric + period + decision\"),\n    (\"data\", \"inspected, cleaned, decision log written\"),\n    (\"explore\", \"written questions, distributions, hypotheses\"),\n    (\"analyse\", \"segmentation / funnel / time series as needed\"),\n    (\"recommend\", \"action + owner + measured impact + limits\"),\n]\nfor i, (name, evidence) in enumerate(gates, 1):\n    print(f\"gate {i} {name}: {evidence}\")",
+          explanation: p("خمس بوابات بدليل مكتوب تنقل المشروع من سؤال عمل إلى توصية مقاسة، وتمنع قفز مرحلة ينهار عند العرض.", "Five gates with written evidence move the project from business question to measured recommendation, preventing a stage skip that collapses at presentation."),
+          expectedOutput: "gate 1 question: business question + metric + period + decision\ngate 2 data: inspected, cleaned, decision log written\ngate 3 explore: written questions, distributions, hypotheses\ngate 4 analyse: segmentation / funnel / time series as needed\ngate 5 recommend: action + owner + measured impact + limits",
+        },
+        callout: {
+          kind: "tip",
+          title: p("نصيحة: ابدأ بالنتيجة", "Tip: start with the result"),
+          body: p("اعرض التوصية وأثرها أولًا ثم الدليل ثم المنهج؛ ترتيب العرض نفسه رسالة مهنية.", "Present the recommendation and its impact first, then evidence, then method; presentation order itself is a professional message."),
         },
       },
     ],

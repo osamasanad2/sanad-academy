@@ -189,6 +189,31 @@ export const dataVisualizationUnit3Part2Lessons: CourseLesson[] = [
             "       mean  count\ndept              \nSales   4.0      4\nTech    7.0      4\nPublish department means, not individual salaries",
         },
       },
+      {
+        title: {
+          ar: "فحص تضليل قبل نشر: محور وانتقاء وخصوصية",
+          en: "Misleading check before publishing: axis, selection, and privacy",
+        },
+        paragraphs: {
+          ar: [
+            "رسم مضلل بأدوات كثيرة: محور مقصوص يضخم فرقًا، وفترة منتقاة تخفي اتجاهًا معاكسًا، ومقياس مزدوج يصنع علاقة، ودائرة ثلاثية تشوه حصصًا، ومتوسط يخفي توزيعًا. في الكود فحص قائمة قبل نشر؛ اسأل هل سأقبل هذا رسم لو أيد نتيجة أعاكسها؟ انتقاء بيانات وفترة بقاعدة معلنة قبل رؤية نتيجة يحمي من صيد دلالة. واعرض فترة كاملة أو علل اختيارًا بسياق عمل لا نتيجة مرغوبة.",
+            "وخصوصية بيانات أشخاص: تجميع يخفي أفرادًا، وحذف معرّفات، وحذر مجموعات صغيرة تكشف فردًا بتقاطع فلاتر. وموافقة وغرض جمع يحددان استخدامًا ونشرًا. ورسم عن فئات حساسة بلا وصم أو تعميم ظالم، وسياق يمنع قراءة عنصرية أو جنسية مختزلة. أخلاقيات تصور ثقة طويلة؛ رسم مضلل واحد مكشوف يهدم مصداقية تقارير سنوات.",
+          ],
+          en: [
+            "A misleading chart has many tools: a truncated axis inflating difference, a selected period hiding opposite trend, dual scale manufacturing relationship, three-dimensional pie distorting shares, and a mean hiding distribution. The code shows a pre-publish checklist; ask would I accept this chart if it supported a result I oppose? Selecting data and period by a declared rule before seeing the result protects from significance hunting. Show the full period or justify choice by business context, not desired result.",
+            "Privacy of people's data: aggregation hiding individuals, removing identifiers, and caution with small groups revealing an individual by filter intersection. Consent and collection purpose bound use and publishing. Charting sensitive categories without stigma or unjust generalization, with context preventing reductive readings. Visualization ethics is long trust; one exposed misleading chart destroys years of report credibility.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "checks = [\"bar axis starts at zero\", \"full period shown or choice justified\",\n          \"source and date stated\", \"no individual identifiable\",\n          \"mean shown with median/spread\"]\nfor c in checks:\n    print(\"[ ]\", c)\nprint(\"publish only when every box is honestly checked\")",
+          explanation: {
+            ar: "قائمة فحص قبل نشر تصيد محورًا مقصوصًا وانتقاء فترة وكشف أفراد، فتحمي ثقة جمهور قبل وقوع ضرر.",
+            en: "A pre-publish checklist catches truncated axis, period selection, and individual exposure, protecting audience trust before harm occurs.",
+          },
+          expectedOutput: "[ ] bar axis starts at zero\n[ ] full period shown or choice justified\n[ ] source and date stated\n[ ] no individual identifiable\n[ ] mean shown with median/spread\npublish only when every box is honestly checked",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -602,6 +627,31 @@ export const dataVisualizationUnit3Part2Lessons: CourseLesson[] = [
           expectedOutput: "BI tool\ncode",
         },
       },
+      {
+        title: {
+          ar: "قابلية إعادة إنتاج: من خام إلى رسم بسكربت واحد",
+          en: "Reproducibility: from raw to chart in one script",
+        },
+        paragraphs: {
+          ar: [
+            "سير عمل مهني قابل إعادة إنتاج: بيانات خام محفوظة لا تعدل، وسكربت تنظيف ورسم واحد يعيد بناء مخرجات، وقاموس بيانات، ومتطلبات إصدارات، وتقرير يربط أرقامه بمخرجات. في الكود بنية مشروع وفحص ملفات؛ زميل جديد يشغّل أمرًا واحدًا فيحصل رسومًا مطابقة. عمل يدوي بنقرات لا توثق يموت بغياب صاحبه ويستحيل تدقيقه عند سؤال عن رقم.",
+            "ومعرض أعمال بثلاثة مشاريع عميقة: سؤال وبيانات وقرار وأثر، ورسوم قبل وبعد إصلاح، وكود منظم يقرأ. صاحب عمل يقيّم تفكيرًا وصدقًا واتساق أرقام لا عدد أدوات مذكورة. وحدّث معرضًا بمشروع حقيقي دوريًا واحذف ضعيفًا قديمًا. مهنية تصور عادة نظام: كل رسم له مصدر وسكربت وقرار يخدمه، فتتراكم ثقة ومحفظة معًا.",
+          ],
+          en: [
+            "A reproducible professional workflow: raw data kept unedited, one cleaning-and-charting script rebuilding outputs, a data dictionary, version requirements, and a report linking its numbers to outputs. The code shows project structure and file check; a new colleague runs one command and gets identical charts. Manual click work undocumented dies with its owner's absence and is impossible to audit when a number is questioned.",
+            "A portfolio with three deep projects: question, data, decision, and effect, before-and-after fixed charts, and organized readable code. An employer evaluates thinking, honesty, and number consistency, not tool-name count. Update the portfolio with a real project periodically and remove old weak ones. Visualization professionalism is a system habit: every chart has a source, script, and decision it serves, so trust and portfolio accumulate together.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "project = [\"data/raw/orders.csv (never edited)\",\n           \"scripts/clean_and_chart.py (one command rebuilds)\",\n           \"docs/data-dictionary.md\",\n           \"requirements.txt (pinned versions)\",\n           \"outputs/report.pdf + charts/\"]\nfor item in project:\n    print(\"-\", item)",
+          explanation: {
+            ar: "بنية مشروع بخام محمي وسكربت إعادة بناء وقاموس ومتطلبات تجعل رسومًا قابلة تدقيق وتحديث بلا صاحبها الأصلي.",
+            en: "A project structure with protected raw data, rebuild script, dictionary, and requirements makes charts auditable and updatable without their original owner.",
+          },
+          expectedOutput: "- data/raw/orders.csv (never edited)\n- scripts/clean_and_chart.py (one command rebuilds)\n- docs/data-dictionary.md\n- requirements.txt (pinned versions)\n- outputs/report.pdf + charts/",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -1003,6 +1053,31 @@ export const dataVisualizationUnit3Part2Lessons: CourseLesson[] = [
             en: "(1) Rubric dictionary. (2) Question/data of 20. (3) Cleaning/docs of 20. (4) Charts of 30. (5) Story/decision of 20. (6) Ethics/limits of 10. (7) Close. (8) Total of 100. (9) Weakest criterion to fix first.",
           },
           expectedOutput: "total: 87 / 100\nweakest: ethics_limits",
+        },
+      },
+      {
+        title: {
+          ar: "مشروع ختامي: قصة ولوحة قرار بأدلة متسقة",
+          en: "Capstone: decision story and dashboard with consistent evidence",
+        },
+        paragraphs: {
+          ar: [
+            "مشروع ختامي قصة بيانات ولوحة قرار كاملة: سؤال عمل، وبيانات منظمة منظفة موثقة، ورسوم مختارة بسؤال وعناوين نتيجة، ولوحة مؤشرات وفلاتر، وتوصية بكلفة وأثر وحدود. في الكود روبرك تقييم بأوزان؛ أرقام نص ورسوم ولوحة متطابقة، فتناقض واحد يخصم ثقة. واختبر لوحة وقصة على مستخدم حقيقي بمهمة قرار وقِس زمن فهمه وصحته، ثم حسّن أضعف نقطة.",
+            "واعرض مشروعًا بسرد قصير: مشكلة ودليل وقرار وما تعلمته من بيانات مفاجئة. واحفظ إعادة إنتاج كاملة بسكربت ومتطلبات وقاموس. محفظة ختامية بهذا نظام تثبت مهارة تصور مهنية: سؤال صادق، ورسم أمين، وتفاعل مبرر، وقرار مسؤول. بعد كورس، مشروع بيانات حقيقية جديدة كل فترة يبني عينًا نقدية لا تنمو بمشاهدة رسوم جميلة وحدها.",
+          ],
+          en: [
+            "A capstone complete data story and decision dashboard: business question, documented tidy cleaned data, charts chosen by question with result titles, an indicator-and-filter dashboard, and a recommendation with cost, effect, and limits. The code shows a weighted rubric; text, chart, and dashboard numbers match, because one contradiction deducts trust. Test dashboard and story on a real user with a decision task, measure understanding time and correctness, then improve the weakest point.",
+            "Present the project in a short narrative: problem, evidence, decision, and what you learned from surprising data. Keep full reproducibility with script, requirements, and dictionary. A capstone portfolio with this system proves professional visualization skill: honest question, faithful chart, justified interaction, responsible decision. After the course, a new real data project each period builds a critical eye that does not grow by watching pretty charts alone.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "rubric = {\"question + tidy data\": 20, \"honest charts\": 25,\n          \"story + decision\": 20, \"dashboard usability\": 20,\n          \"reproducibility\": 15}\nscores = {\"question + tidy data\": 18, \"honest charts\": 23,\n          \"story + decision\": 18, \"dashboard usability\": 17,\n          \"reproducibility\": 14}\nprint(\"capstone score:\", sum(scores.values()), \"/\", sum(rubric.values()))\nfor k in rubric:\n    print(k, scores[k], \"/\", rubric[k])",
+          explanation: {
+            ar: "روبرك موزون من سؤال وبيانات لرسوم أمينة ولوحة وإعادة إنتاج يجعل مشروعًا ختاميًا قابل تقييم وتحسين محدد.",
+            en: "A weighted rubric from question and data to honest charts, dashboard, and reproducibility makes the capstone assessable with specific improvement.",
+          },
+          expectedOutput: "capstone score: 90 / 100\nquestion + tidy data 18 / 20\nhonest charts 23 / 25\nstory + decision 18 / 20\ndashboard usability 17 / 20\nreproducibility 14 / 15",
         },
       },
     ],

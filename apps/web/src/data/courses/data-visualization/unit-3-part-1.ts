@@ -182,6 +182,31 @@ export const dataVisualizationUnit3Part1Lessons: CourseLesson[] = [
             "Context -> Sales were stable near 100k\nTension -> April price rise, sales fell 18%\nDecision -> Test middle price for one month",
         },
       },
+      {
+        title: {
+          ar: "قصة بيانات بثلاثة أجزاء: سياق ودليل وقرار",
+          en: "Data story in three parts: context, evidence, decision",
+        },
+        paragraphs: {
+          ar: [
+            "قصة بيانات ليست تزيين أرقام بل ترتيبها لقرار: سياق سؤال وجمهور، ودليل رسوم متسلسلة كل رسم رسالة واحدة، وقرار أو توصية بكلفة وخطوة تالية. عنوان كل رسم نتيجة لا موضوع: «مبيعات نهاية أسبوع تقود نموًا» لا «مبيعات». في الكود هيكل قصة بأرقام؛ تسلسل يبني حجة: مشكلة، وسبب مرجح بدليل، وخيار، وأثر متوقع. رسوم كثيرة بلا تسلسل اجتماع أرقام لا قصة.",
+            "وتنظيف بصري يخدم رسالة: احذف شبكة ثقيلة وحدودًا وزخرفة، وأبرز نقطة رسالة بلون وباقي رمادي، وسمّ مباشرة. واختبر قصة على شخص خارج مشروع: هل يعيد رسالة وقرارًا بعد دقيقة؟ وصدق قصة حدود وبدائل؛ انتقاء رسوم تؤيد توصية وإخفاء مناقض دعاية. قصة قوية تجعل قرارًا صعبًا واضحًا لا تجعل ضعيفًا يبدو قويًا.",
+          ],
+          en: [
+            "A data story is not decorating numbers but ordering them for a decision: question and audience context, evidence in sequenced charts each with one message, and a decision or recommendation with cost and next step. Each chart title is a result, not a topic: 'weekend sales drive growth', not 'sales'. The code shows a story structure with numbers; sequence builds an argument: problem, likely cause with evidence, option, expected effect. Many charts without sequence are a numbers meeting, not a story.",
+            "Visual cleaning serves the message: remove heavy grid, borders, and decoration, highlight the message point in color with the rest gray, and label directly. Test the story on someone outside the project: can they repeat message and decision after a minute? Story honesty includes limits and alternatives; selecting charts supporting a recommendation and hiding contradicting ones is propaganda. A strong story makes a hard decision clear, not a weak one look strong.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "story = [\n    (\"context\", \"weekend orders 80/day vs weekday 51/day\"),\n    (\"evidence\", \"Saturday peak 96; staffing flat all week\"),\n    (\"decision\", \"add 2 weekend staff, cost 400/week\"),\n    (\"expected\", \"shorter waits, protect 39% weekend revenue share\"),\n]\nfor part, text in story:\n    print(f\"{part:9s}: {text}\")",
+          explanation: {
+            ar: "هيكل قصة من سياق ودليل لقرار وأثر متوقع بأرقام متسقة يجعل توصية قابلة نقاش واعتماد.",
+            en: "A story structure from context and evidence to decision and expected effect with consistent numbers makes a recommendation discussable and adoptable.",
+          },
+          expectedOutput: "context  : weekend orders 80/day vs weekday 51/day\nevidence : Saturday peak 96; staffing flat all week\ndecision : add 2 weekend staff, cost 400/week\nexpected : shorter waits, protect 39% weekend revenue share",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -601,6 +626,31 @@ export const dataVisualizationUnit3Part1Lessons: CourseLesson[] = [
           expectedOutput: "saved interactive-scatter.html",
         },
       },
+      {
+        title: {
+          ar: "تفاعل يجيب سؤالًا ثانيًا لا يخفي رسالة أولى",
+          en: "Interaction answering a second question, not hiding the first message",
+        },
+        paragraphs: {
+          ar: [
+            "رسم تفاعلي Plotly بتلميح عند تمرير وتصفية وتكبير يناسب استكشافًا وبيانات كثيفة وجمهورًا يحفر بنفسه. لكن رسالة أولى يجب تظهر بلا تفاعل؛ إن احتاج قارئ نقرًا ليفهم نقطة أساسية فتصميم فاشل. في الكود إعداد رسم تفاعلي ببيانات وتلميح غني بوحدات وسياق؛ تلميح يعرض قيمة ونسبة ومقارنة لا تكرار محور. واختبر على هاتف: تمرير لا يوجد لمسًا، فبديل نقر وجدول بيانات مرافق.",
+            "وأداء تفاعل ببيانات مجمعة مسبقًا ونقاط معقولة العدد، فمئة ألف نقطة خام تبطئ متصفحًا وتخفي نمطًا. وتصفية بافتراضيات ذات معنى وحالة رابط قابلة مشاركة إن أمكن. وتفاعل لأجل استعراض مكتبة يشتت قرارًا؛ اسأل ما سؤال ثانٍ يجيبه تفاعل لا يجيبه ثابت؟ إن لا جواب فرسم ثابت أسرع وأصدق وأسهل طباعة وأرشفة.",
+          ],
+          en: [
+            "An interactive Plotly chart with hover tooltip, filtering, and zoom suits exploration, dense data, and an audience digging themselves. But the first message must appear without interaction; if a reader needs clicking to understand a core point, design failed. The code sets up an interactive chart with data and a rich tooltip with units and context; a tooltip shows value, percentage, and comparison, not axis repetition. Test on a phone: hover does not exist by touch, so a tap alternative and accompanying data table.",
+            "Interaction performance with pre-aggregated data and a reasonable point count, because a hundred thousand raw points slow a browser and hide pattern. Filtering with meaningful defaults and shareable link state if possible. Interaction for library showmanship distracts a decision; ask what second question interaction answers that static does not? If no answer, a static chart is faster, honester, and easier to print and archive.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "points = [(\"Sat\", 96, \"39% weekend share\"), (\"Sun\", 64, \"weekend\"),\n          (\"Mon\", 42, \"weekday\")]\nfor day, orders, note in points:\n    tooltip = f\"{day}: {orders} orders ({note})\"\n    print(\"hover tooltip ->\", tooltip)\nprint(\"first message visible without hovering: Saturday is peak\")",
+          explanation: {
+            ar: "تلميحات غنية بقيمة وسياق تضيف طبقة ثانية، ورسالة ذروة سبت ظاهرة بلا أي تفاعل.",
+            en: "Rich tooltips with value and context add a second layer, and Saturday's peak message is visible without any interaction.",
+          },
+          expectedOutput: "hover tooltip -> Sat: 96 orders (39% weekend share)\nhover tooltip -> Sun: 64 orders (weekend)\nhover tooltip -> Mon: 42 orders (weekday)\nfirst message visible without hovering: Saturday is peak",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -1001,6 +1051,31 @@ export const dataVisualizationUnit3Part1Lessons: CourseLesson[] = [
             en: "(1) Build branch table. (2) Branch per row. (3) Product. (4) Sales. (5) Close. (6) Sidebar selectbox. (7) Filter table by choice or all. (8) Filtered total KPI. (9) Product-aggregated chart updating with filter.",
           },
           expectedOutput: "Choosing branch B shows Items: 75",
+        },
+      },
+      {
+        title: {
+          ar: "لوحة Streamlit بمؤشرات أولًا وفلاتر محدودة",
+          en: "Streamlit dashboard with indicators first and limited filters",
+        },
+        paragraphs: {
+          ar: [
+            "لوحة معلومات Streamlit تجيب أسئلة متكررة ببيانات محدثة: مؤشرات رئيسة أعلى بسياق مقارنة بفترة سابقة وهدف، ثم رسوم تفصيل، وفلاتر محدودة بتاريخ وفئة. في الكود حساب مؤشرات بسياق؛ رقم بلا مقارنة نصف معلومة، فطلبات اليوم بجانب تغير عن أسبوع ماضٍ وهدف. وافتراضيات فلاتر تري صورة كاملة أولًا لا شاشة فارغة تنتظر اختيارًا. كل فلتر إضافي تعقيد واختبار، فيبرر بسؤال مستخدم متكرر.",
+            "وبيانات لوحة بمصدر وتحديث أخير معلن، فقرار على بيانات قديمة بلا علم خطر. وتخزين مؤقت لاستعلامات ثقيلة وحدود صفوف حتى لا تنهار لوحة بفلتر واسع. وصلاحيات وصول لبيانات حساسة لا تعتمد إخفاء رابط. لوحة ناجحة تستبدل تقارير يدوية متكررة وتقاس بزمن إجابة سؤال، لا بعدد رسومها وفلاترها.",
+          ],
+          en: [
+            "A Streamlit dashboard answers repeated questions with updated data: key indicators on top with comparison context to previous period and goal, then detail charts, and limited date and category filters. The code calculates indicators with context; a number without comparison is half information, so today's orders beside change from last week and goal. Filter defaults show the full picture first, not an empty screen awaiting selection. Every extra filter is complexity and testing, justified by a repeated user question.",
+            "Dashboard data with source and declared last update, because deciding on old data unknowingly is danger. Caching for heavy queries and row limits so a wide filter does not collapse the dashboard. Access permissions for sensitive data do not rely on hiding a link. A successful dashboard replaces repeated manual reports and is measured by question-answer time, not chart and filter count.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "today, last_week_same_day, goal = 96, 84, 100\nprint(f\"orders today: {today}\")\nprint(f\"vs last week: {(today-last_week_same_day)/last_week_same_day:+.0%}\")\nprint(f\"vs goal: {today/goal:.0%} of {goal}\")\nprint(\"data updated: today 09:00, source: orders table\")",
+          explanation: {
+            ar: "مؤشر بسياق مقارنة وهدف وتحديث معلن يجيب هل نحن بخير في ثوانٍ، لا رقم معزول يخمن معناه.",
+            en: "An indicator with comparison context, goal, and declared update answers are-we-okay in seconds, not an isolated number whose meaning is guessed.",
+          },
+          expectedOutput: "orders today: 96\nvs last week: +14%\nvs goal: 96% of 100\ndata updated: today 09:00, source: orders table",
         },
       },
     ],
@@ -1421,6 +1496,31 @@ export const dataVisualizationUnit3Part1Lessons: CourseLesson[] = [
             en: "(1) OS module. (2) Read environment variable, no value in code. (3) Check missing. (4) Clear message if missing. (5) Else. (6) Confirm load by length only, never printing the secret.",
           },
           expectedOutput: "Missing SHOP_API_KEY environment variable",
+        },
+      },
+      {
+        title: {
+          ar: "لوحة عربية سريعة: RTL وأداء ومشاركة آمنة",
+          en: "Fast Arabic dashboard: RTL, performance, and safe sharing",
+        },
+        paragraphs: {
+          ar: [
+            "لوحة عربية باتجاه RTL حقيقي: ترتيب مؤشرات يبدأ يمينًا، وتسميات عربية بخط واضح، وأرقام وتواريخ بصيغة جمهور، ومحاور لا تنعكس معانيها خطأ. اختبر نصًا عربيًا طويلًا وفلاتر على شاشة ضيقة، فتصميم إنجليزي مترجم حرفيًا يكسر محاذاة وقراءة. في الكود قياس زمن تحميل مجمع مقابل خام؛ تجميع مسبق وتخزين مؤقت يجعلان لوحة تستجيب بثوانٍ لا دقائق، فلوحة بطيئة تهجر مهما صحت أرقامها.",
+            "ومشاركة لوحة بصلاحيات ورابط ونسخة ثابتة لتقرير رسمي بتاريخ، فلوحة حية تتغير أرقامها لا تصلح مرجع قرار ماضٍ بلا لقطة. وإتاحة بتباين وبدائل نصية وجداول مرافقة. وراقب استخدام لوحة: رسوم لا ينظرها أحد تحذف، وأسئلة متكررة خارجها تضاف. تصميم لوحة منتج حي يتحسن بملاحظة مستخدمين لا ذوق مصمم وحده.",
+          ],
+          en: [
+            "An Arabic dashboard with true RTL direction: indicator order starts right, Arabic labels in a clear font, numbers and dates in audience format, and axes whose meanings do not wrongly reverse. Test long Arabic text and filters on a narrow screen, because a literally translated English design breaks alignment and reading. The code measures aggregated versus raw load time; pre-aggregation and caching make a dashboard respond in seconds, not minutes, because a slow dashboard is abandoned however correct its numbers.",
+            "Sharing a dashboard with permissions, a link, and a fixed dated version for an official report, because a live dashboard whose numbers change is unfit as a past-decision reference without a snapshot. Accessibility with contrast, text alternatives, and accompanying tables. Monitor dashboard use: charts nobody looks at are deleted, and repeated questions outside it are added. Dashboard design is a living product improved by user observation, not designer taste alone.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "raw_rows, aggregated_rows = 2_000_000, 365\nprint(\"raw rows to browser:\", f\"{raw_rows:,}\")\nprint(\"daily aggregated rows:\", aggregated_rows)\nprint(f\"reduction: {raw_rows/aggregated_rows:,.0f}x less data\")\nprint(\"aggregate on server, cache, send summaries to dashboard\")",
+          explanation: {
+            ar: "تجميع يومي مسبق يقلل بيانات مرسلة للوحة آلاف المرات، فتستجيب فلاتر بثوانٍ وتبقى أرقام دقيقة.",
+            en: "Daily pre-aggregation reduces data sent to the dashboard thousands of times, so filters respond in seconds with accurate numbers.",
+          },
+          expectedOutput: "raw rows to browser: 2,000,000\ndaily aggregated rows: 365\nreduction: 5,479x less data\naggregate on server, cache, send summaries to dashboard",
         },
       },
     ],

@@ -185,6 +185,31 @@ export const dataVisualizationUnit2Part2Lessons: CourseLesson[] = [
           expectedOutput: "saved share-stacked.png",
         },
       },
+      {
+        title: {
+          ar: "دائرة قليلة شرائح أو أعمدة حصص أوضح",
+          en: "Few-slice pie or clearer share bars",
+        },
+        paragraphs: {
+          ar: [
+            "جزء من كل سؤال حصة: دائرة تناسب شرائح قليلة مختلفة بوضوح ومجموع ذا معنى، وتفشل بشرائح كثيرة متقاربة لأن عينًا تقارن زوايا ومساحات بصعوبة. أعمدة مرتبة بحصة أو عمود مكدس واحد يقارن بدقة أعلى. في الكود حصص قنوات بيع وفحص عدد شرائح؛ أكثر من خمس أو ست شرائح إشارة بديل. وسمّ كل شريحة باسم ونسبة مباشرة، فوسيلة إيضاح بعيدة ترهق مطابقة ألوان.",
+            "وخريطة شجرية Treemap لمساحات متداخلة هرمية كفئات ومنتجات، بمساحة تتناسب قيمة وتسميات أكبر أجزاء فقط. وتأكد مجموع حصص مئة بالمئة وفئة أخرى موثقة لا تخفي مهمًا. وثلاثية أبعاد دائرة تشوه مساحات أمامية فتمنع. اختيار جزء من كل بصدق: إن كان سؤال مقارنة دقيقة فأعمدة، وإن انطباع حصة عام بشرائح قليلة فدائرة مقبولة.",
+          ],
+          en: [
+            "Part-to-whole is a share question: a pie suits few clearly different slices with a meaningful total, and fails with many close slices because the eye compares angles and areas with difficulty. Sorted share bars or one stacked bar compare with higher precision. The code shows sales-channel shares and slice-count check; more than five or six slices signals an alternative. Label each slice with name and percentage directly, because a distant legend tires color matching.",
+            "A treemap for nested hierarchical areas like categories and products, with area proportional to value and labels for largest parts only. Ensure shares sum to one hundred percent and an 'other' category is documented, not hiding something important. Three-dimensional pie distorts front areas and is banned. Honest part-to-whole choice: if the question is precise comparison, bars; if a general share impression with few slices, a pie is acceptable.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "shares = {\"online\": 46, \"store\": 32, \"phone\": 12, \"partner\": 10}\nprint(\"total:\", sum(shares.values()), \"%\")\nprint(\"slices:\", len(shares))\nfor name, pct in sorted(shares.items(), key=lambda kv: -kv[1]):\n    print(f\"{name:8s} {pct}% {'#' * (pct // 2)}\")\nprint(\"sorted bars compare shares more precisely than pie angles\")",
+          explanation: {
+            ar: "حصص قنوات مرتبة بأعمدة نصية تقارن بدقة أعلى من زوايا دائرة، ومجموعها مئة بالمئة متحقق.",
+            en: "Channel shares sorted in text bars compare more precisely than pie angles, with their hundred-percent total verified.",
+          },
+          expectedOutput: "total: 100 %\nslices: 4\nonline   46% #######################\nstore    32% ################\nphone    12% ######\npartner  10% #####\nsorted bars compare shares more precisely than pie angles",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -583,6 +608,31 @@ export const dataVisualizationUnit2Part2Lessons: CourseLesson[] = [
             en: "(1) Branch longitudes. (2) Latitudes. (3) Each branch's sales. (4) Figure/axes. (5)(6) Points sized by sales with transparency. (7)(8) Coordinate labels. (9) Title explaining size. (10) Save. (11) Branch count.",
           },
           expectedOutput: "branches: 4",
+        },
+      },
+      {
+        title: {
+          ar: "خريطة ملونة بمعدل لا بعدد خام",
+          en: "Choropleth by rate, not raw count",
+        },
+        paragraphs: {
+          ar: [
+            "خريطة ملونة Choropleth تلون مناطق بقيمة، وخطرها الأول عدد خام: مدينة كبيرة تبدو أشد دائمًا لأن سكانها أكثر، لا لأن ظاهرة أعلى معدلًا. طبّع بمعدل لكل ألف ساكن أو نسبة، واذكر مقامًا في عنوان. في الكود مدينتان بعدد ومعدل يعكسان ترتيبًا؛ قرار موارد بمعدل يختلف جذريًا عن عدد. وخطر ثانٍ مساحة منطقة بصرية: منطقة واسعة قليلة سكان تهيمن عينًا رغم أهمية أقل.",
+            "وتدرج لون واحد من فاتح لغامق لكمية، وفئات مقياس بحدود ذات معنى لا حدود تخفي فرقًا أو تصنعه. وبيانات جغرافية بمصدر وحدود وتاريخ، فحدود إدارية تتغير. وخريطة بلا سؤال مكاني حقيقي زخرفة؛ جدول مرتب قد يجيب مقارنة مدن أسرع. اسأل: هل مكان جزء من قرار كتوزيع فروع وخدمات؟ إن نعم خريطة قوية، وإلا أعمدة أصدق.",
+          ],
+          en: [
+            "A choropleth colors regions by value, and its first danger is raw count: a big city always looks more intense because its population is larger, not because the phenomenon's rate is higher. Normalize by rate per thousand residents or percentage, and state the denominator in the title. In the code, two cities by count and rate reverse ranking; a resource decision by rate differs radically from count. A second danger is region visual area: a wide sparsely populated region dominates the eye despite less importance.",
+            "A single color gradient light to dark for quantity, and scale classes with meaningful boundaries, not boundaries hiding or manufacturing a difference. Geographic data with source, boundaries, and date, because administrative boundaries change. A map without a real spatial question is decoration; a sorted table may answer city comparison faster. Ask: is place part of a decision like branch and service distribution? If yes, a map is strong; otherwise bars are honester.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "cities = [(\"Big City\", 900, 1_000_000), (\"Small Town\", 200, 100_000)]\n# (name, cases, population)\nfor name, cases, pop in cities:\n    print(f\"{name}: {cases} cases, rate {cases/pop*1000:.1f} per 1000\")\nprint(\"raw count ranks Big City first; rate ranks Small Town first\")",
+          explanation: {
+            ar: "عدد خام يرتب مدينة كبيرة أولًا ومعدل لكل ألف يعكس ترتيبًا، فتطبيع شرط خريطة عادلة لا تحسين اختياري.",
+            en: "Raw count ranks the big city first and rate per thousand reverses ranking, so normalization is a fair-map condition, not optional improvement.",
+          },
+          expectedOutput: "Big City: 900 cases, rate 0.9 per 1000\nSmall Town: 200 cases, rate 2.0 per 1000\nraw count ranks Big City first; rate ranks Small Town first",
         },
       },
     ],
@@ -1003,6 +1053,31 @@ export const dataVisualizationUnit2Part2Lessons: CourseLesson[] = [
             en: "(1)(2) Products and shares. (3) Ascending sort for horizontal. (4) Gray all, strong for top last. (5) Figure/axes. (6)(7) Sorted highlighted bars. (8) Percents at ends. (9) Result title. (10) Unit. (11) Save. (12) Confirm.",
           },
           expectedOutput: "saved remake.png",
+        },
+      },
+      {
+        title: {
+          ar: "خريطة حرارية لساعة ويوم ولوحات صغيرة بمقياس واحد",
+          en: "Heatmap for hour and day, small multiples with one scale",
+        },
+        paragraphs: {
+          ar: [
+            "خريطة حرارية جدول ملون يري نمط بعدين: طلبات بساعة ويوم تكشف ذروة مساء جمعة في نظرة. تدرج لون واحد ووسيلة مقياس وتسميات صفوف وأعمدة، وقيم نصية عند حاجة دقة. في الكود مصفوفة طلبات صغيرة وأعلى خلية؛ نمط يقرأ من لون وتأكيد برقم. وحذر فئات مقياس: حدود لون قد تصنع قفزة بصرية عند فرق صغير، فمقياس متصل أو حدود معلنة.",
+            "ولوحات صغيرة Small Multiples رسوم متماثلة لكل فئة بمقاييس موحدة، تقارن أنماط مدن أو منتجات بلا ازدحام خطوط. توحيد مقياس شرط مقارنة عادلة، وترتيب لوحات بقيمة أو معنى. وإعادة صنع رسم سيئ تمرين مهني: حدد عيوبه، أعد بناءه ببيانات نفسها، واشرح كل تغيير. اختيار متقدم ليس رسمًا نادرًا بل أنسب شكل لسؤال متعدد أبعاد بلا تضليل.",
+          ],
+          en: [
+            "A heatmap is a colored table showing a two-dimension pattern: orders by hour and day reveal a Friday-evening peak at a glance. A single color gradient, scale legend, row and column labels, and text values when precision is needed. In the code, a small orders matrix and top cell; pattern reads from color with number confirmation. Beware scale classes: color boundaries may manufacture a visual jump at a small difference, so a continuous scale or declared boundaries.",
+            "Small multiples are identical charts per category with unified scales, comparing city or product patterns without line crowding. Scale unification is a fair-comparison condition, and panels ordered by value or meaning. Remaking a bad chart is a professional exercise: identify its flaws, rebuild it with the same data, and explain each change. Advanced choice is not a rare chart but the most suitable shape for a multi-dimension question without misleading.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "orders = {\"Fri\": [20, 35, 80, 95], \"Sat\": [30, 55, 90, 70]}\nhours = [\"12:00\", \"15:00\", \"18:00\", \"21:00\"]\nbest = max((v, day, hours[i]) for day, row in orders.items()\n           for i, v in enumerate(row))\nprint(\"peak cell:\", best[1], best[2], best[0], \"orders\")\nfor day, row in orders.items():\n    print(day, row)",
+          explanation: {
+            ar: "مصفوفة يوم وساعة تكشف ذروة جمعة مساء برقم أعلى خلية، وخريطة حرارية تجعل نمطها مرئيًا بنظرة.",
+            en: "A day-and-hour matrix reveals a Friday-evening peak by top-cell number, and a heatmap makes its pattern visible at a glance.",
+          },
+          expectedOutput: "peak cell: Fri 21:00 95 orders\nFri [20, 35, 80, 95]\nSat [30, 55, 90, 70]",
         },
       },
     ],

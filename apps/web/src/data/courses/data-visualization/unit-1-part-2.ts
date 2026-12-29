@@ -190,6 +190,31 @@ export const dataVisualizationUnit1Part2Lessons: CourseLesson[] = [
             "  product  sales\n0  Coffee      8\n1   Juice      6\n2     Tea      5",
         },
       },
+      {
+        title: {
+          ar: "تنظيف قبل رسم: مفقود ومكرر وشاذ بقرار موثق",
+          en: "Cleaning before charting: missing, duplicate, and outlier by documented decision",
+        },
+        paragraphs: {
+          ar: [
+            "بيانات خام فيها مفقود ومكرر وقيم شاذة وأخطاء إدخال؛ رسمها كما هي يكذب بثقة. افحص عدد مفقود لكل عمود، ومكررات بمعرّف، ومدى قيم بمنطق عمل: مبيعات سالبة أو عمر مئتين خطأ. في الكود تنظيف جدول صغير بقرارات معلنة وعدّ محذوف؛ حذف صامت يغير نتيجة بلا أثر، فكل قرار تنظيف يوثق بعدد وسبب في تقرير. قيمة شاذة حقيقية كطلب جملة ضخم تبقى وتعلّم، لا تحذف لأنها تزعج متوسطًا.",
+            "وتجميع قبل رسم بمستوى سؤال: مبيعات يومية لاتجاه، أو شهرية لموسمية، بمتوسط أو مجموع أو وسيط يختار بوعي توزيع. تجميع زائد يخفي ذروات، وتفصيل زائد يغرق نمطًا بضجيج. واحفظ سكربت تنظيف قابل إعادة تشغيل من خام لمخرج، فتحديث بيانات يعيد رسومًا بلا عمل يدوي جديد. تنظيف موثق قابل إعادة إنتاج ثقة مهنية.",
+          ],
+          en: [
+            "Raw data has missing, duplicates, outliers, and entry errors; charting it as-is lies confidently. Check missing count per column, duplicates by identifier, and value ranges by business logic: negative sales or age two hundred is an error. The code cleans a small table with declared decisions and counted removals; silent deletion changes a result without trace, so every cleaning decision is documented with count and reason in the report. A real outlier like a huge wholesale order stays and is annotated, not deleted because it disturbs an average.",
+            "Aggregate before charting at question level: daily sales for trend, or monthly for seasonality, with mean, sum, or median chosen with distribution awareness. Over-aggregation hides peaks, and over-detail drowns pattern in noise. Keep a rerunnable cleaning script from raw to output, so a data update rebuilds charts without new manual work. Documented reproducible cleaning is professional trust.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "import pandas as pd\ndf = pd.DataFrame({\"day\": [\"Sat\", \"Sat\", \"Sun\", \"Mon\", \"Tue\"],\n                   \"orders\": [96, 96, 64, None, -5]})\nprint(\"rows before:\", len(df))\ndf = df.drop_duplicates()\ndf = df[(df.orders >= 0) | df.orders.isna()]  # drop negative errors, keep missing explicit\nprint(\"rows after dedup+valid:\", len(df))\nprint(df.to_string(index=False))\nprint(\"missing orders kept as NaN, excluded from mean:\", df.orders.mean())",
+          explanation: {
+            ar: "إزالة مكرر وقيمة سالبة مستحيلة بعدّ معلن وإبقاء مفقود صريحًا يمنع رسمًا يكذب بثقة على بيانات خام.",
+            en: "Removing a duplicate and impossible negative value with declared counts and keeping missing explicit prevents a chart lying confidently on raw data.",
+          },
+          expectedOutput: "rows before: 5\nrows after dedup+valid: 3\nday  orders\nSat    96.0\nSun    64.0\nMon    NaN\nmissing orders kept as NaN, excluded from mean: 80.0",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -585,6 +610,31 @@ export const dataVisualizationUnit1Part2Lessons: CourseLesson[] = [
             en: "(1) Day categories. (2)(3) Two branch series. (4) Figure and axes. (5)(6) A line per branch with markers and label. (7) legend shows the key. (8) Title. (9) Save. (10) Confirm.",
           },
           expectedOutput: "saved legend.png",
+        },
+      },
+      {
+        title: {
+          ar: "اختيار رسم بسؤال: مقارنة واتجاه وعلاقة وتوزيع",
+          en: "Choosing a chart by question: comparison, trend, relationship, distribution",
+        },
+        paragraphs: {
+          ar: [
+            "سؤال مقارنة فئات بأعمدة، واتجاه عبر زمن بخط، وعلاقة متغيرين بنقاط مبعثرة، وتوزيع قيم بمدرج تكراري، وجزء من كل بأعمدة مكدسة أو دائرة قليلة شرائح. في الكود خريطة سؤال لرسم؛ اختيار يبدأ من سؤال لا من رسم يعجبك. وتشريح رسم كامل: عنوان نتيجة، ومحاور وتسميات ووحدات، ومقياس صادق، ووسيلة إيضاح عند حاجة، ومصدر. نقص عنصر يجعل قارئًا يخمن، وتخمين في تقرير قرار مخاطرة.",
+            "وجرّب رسمين لنفس بيانات وقارن أيهما يجيب سؤالًا أسرع بعين قارئ جديد. واختبر رسمًا بسؤال خمس ثوانٍ: ماذا فهمت؟ إن أجاب بغير رسالتك فأعد تصميم لا تلوم قارئًا. وبساطة افتراضية: كل عنصر بصري يبرر وجوده بمعلومة، وإلا يحذف. اختيار رسم مهارة قرار، ومكتبات تنفذ قرارك لا تتخذه عنك.",
+          ],
+          en: [
+            "A category-comparison question with bars, trend over time with a line, relationship of two variables with scatter, value distribution with a histogram, and part-to-whole with stacked bars or a few-slice pie. The code maps question to chart; choice starts from the question, not a chart you like. Complete chart anatomy: result title, axes, labels and units, honest scale, legend when needed, and source. A missing element makes the reader guess, and guessing in a decision report is risk.",
+            "Try two charts for the same data and compare which answers the question faster through a new reader's eyes. Test a chart with a five-second question: what did you understand? If they answer other than your message, redesign, do not blame the reader. Default simplicity: every visual element justifies its existence with information, or it is deleted. Chart choice is a decision skill, and libraries execute your decision, not make it for you.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "guide = {\"compare categories\": \"bar chart\",\n         \"trend over time\": \"line chart\",\n         \"relationship of two numbers\": \"scatter plot\",\n         \"distribution of values\": \"histogram\",\n         \"part of whole (few parts)\": \"stacked bar or pie\"}\nfor q, chart in guide.items():\n    print(f\"{q:32s} -> {chart}\")",
+          explanation: {
+            ar: "خريطة سؤال لرسم تجعل اختيار نوع قرارًا منهجيًا من سؤال تحليل، لا ذوقًا أو عادة مكتبة.",
+            en: "A question-to-chart map makes type choice a systematic decision from the analysis question, not taste or library habit.",
+          },
+          expectedOutput: "compare categories               -> bar chart\ntrend over time                  -> line chart\nrelationship of two numbers      -> scatter plot\ndistribution of values           -> histogram\npart of whole (few parts)        -> stacked bar or pie",
         },
       },
     ],
@@ -1000,6 +1050,31 @@ export const dataVisualizationUnit1Part2Lessons: CourseLesson[] = [
           expectedOutput: "saved direct-labels.png",
         },
       },
+      {
+        title: {
+          ar: "لون بمعنى وتباين يقرأ وبديل لمن لا يميز ألوانًا",
+          en: "Color with meaning, readable contrast, and an alternative for color-blind readers",
+        },
+        paragraphs: {
+          ar: [
+            "لون في رسم معلومة لا زينة: لون واحد أساسي وتمييز رسالة، وألوان فئات متميزة بعدد قليل، وتدرج واحد لكمية متصلة من فاتح لغامق. قوس قزح لكمية يخفي ترتيبًا ويضلل عينًا. في الكود لوحة ألوان آمنة نسبيًا لعمى ألوان مع تسميات مباشرة على أعمدة؛ تسمية مباشرة تغني عن وسيلة إيضاح بعيدة تتنقل عين بينها وبين بيانات. ولا تعتمد لونًا وحده لمعنى: شكل أو نمط أو تسمية نصية رفيق دائم.",
+            "وتباين نص على خلفية كافٍ لقراءة، وحجم خط لا يصغر عند عرض، وبديل نصي يلخص نتيجة رسم لقارئ شاشة. واختبر رسمًا بتدرج رمادي: إن ضاعت رسالة فاعتماد لون زائد. إمكانية وصول ليست إضافة أخيرة بل تصميم من أول لون وتسمية. رسم يفهمه كل جمهورك أقوى من رسم يبهر بعضهم ويقصي آخرين.",
+          ],
+          en: [
+            "Color in a chart is information, not decoration: one base color and message highlight, distinct category colors in small number, and a single gradient for a continuous quantity from light to dark. A rainbow for quantity hides order and misleads the eye. The code shows a relatively color-blind-safe palette with direct labels on bars; direct labeling replaces a distant legend the eye travels between and data. Never rely on color alone for meaning: shape, pattern, or text label is a permanent companion.",
+            "Sufficient text-on-background contrast for reading, font size that does not shrink in presentation, and a text alternative summarizing the chart result for a screen reader. Test a chart in grayscale: if the message is lost, color dependence is excessive. Accessibility is not a final addition but design from the first color and label. A chart all your audience understands is stronger than one dazzling some and excluding others.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "palette = [\"#0072B2\", \"#E69F00\", \"#009E73\", \"#CC79A7\"]  # color-blind friendly\nlabels = [\"online\", \"store\", \"phone\", \"partner\"]\nvalues = [46, 32, 12, 10]\nfor lab, val, col in zip(labels, values, palette):\n    print(f\"{lab:8s} {val}%  color {col}  (direct label, not color alone)\")",
+          explanation: {
+            ar: "لوحة صديقة لعمى ألوان مع تسميات مباشرة وقيم نصية تجعل معنى يصل بلا اعتماد لون وحده.",
+            en: "A color-blind-friendly palette with direct labels and text values makes meaning arrive without color-only dependence.",
+          },
+          expectedOutput: "online   46%  color #0072B2  (direct label, not color alone)\nstore    32%  color #E69F00  (direct label, not color alone)\nphone    12%  color #009E73  (direct label, not color alone)\npartner  10%  color #CC79A7  (direct label, not color alone)",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -1412,6 +1487,31 @@ export const dataVisualizationUnit1Part2Lessons: CourseLesson[] = [
             en: "(1) Daily aggregation. (2) Figure and axes. (3) Line with a marker per day. (4) Title. (5) Unit. (6) Rotate dates for reading. (7) Save. (8) Confirm. (9) Result sentence with a number from the data itself.",
           },
           expectedOutput: "saved report-line.png\nCoffee leads with 18 items.",
+        },
+      },
+      {
+        title: {
+          ar: "تقرير مصغر برسمين: سؤال ودليل وقرار",
+          en: "Mini report with two charts: question, evidence, decision",
+        },
+        paragraphs: {
+          ar: [
+            "مشروع وحدة أولى تقرير مصغر: سؤال عمل واضح، وبيانات منظمة منظفة بقرارات موثقة، ورسمان صادقان بعناوين نتيجة، وفقرة قرار تستند أرقامًا. في الكود ملخص تقرير بأرقام مفتاحية محسوبة من بيانات؛ كل رقم في نص يطابق رسمًا وجدولًا، فتناقض صغير يهدم ثقة تقرير كامل. واذكر حدودًا: فترة بيانات وحجمها وما لا تجيب عنه، فصدق حدود قوة لا ضعف.",
+            "وراجع تقريرًا بعين قارئ مشغول: عنوان ورسمان وخلاصة في دقيقة. واحفظ بيانات وسكربت ومخرجات ببنية مشروع واضحة وأسماء ملفات بتاريخ وإصدار. واطلب نقدًا محددًا: ما رسالة كل رسم؟ وأين التبست؟ ثم عدّل. مشروع صغير مكتمل بمعايير مهنية خير من لوحة ضخمة نصف منجزة؛ إتمام بجودة عادة تبني محفظة أعمال.",
+          ],
+          en: [
+            "A first-unit project mini report: a clear business question, tidy cleaned data with documented decisions, two honest charts with result titles, and a decision paragraph grounded in numbers. The code shows a report summary with key numbers computed from data; every number in text matches a chart and table, because a small contradiction destroys a whole report's trust. State limits: data period, size, and what it does not answer, because honest limits are strength, not weakness.",
+            "Review the report through a busy reader's eyes: title, two charts, and summary in a minute. Keep data, script, and outputs in a clear project structure with dated versioned file names. Ask for specific critique: what is each chart's message? Where was it ambiguous? Then revise. A small complete project at professional standards beats a huge half-finished dashboard; completing with quality is a habit building a portfolio.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "orders = [42, 38, 45, 51, 78, 96, 64]\nweekday = sum(orders[:5]) / 5\nweekend = sum(orders[5:]) / 2\nprint(f\"weekday average: {weekday:.1f} orders\")\nprint(f\"weekend average: {weekend:.1f} orders\")\nprint(f\"weekend is {weekend/weekday:.1f}x weekday\")\nprint(\"decision: add weekend staff; evidence: 2 charts + this table\")",
+          explanation: {
+            ar: "ملخص تقرير يقارن متوسطي أسبوع ونهايته برقم ونسبة وقرار توظيف مستند دليل، لا انطباع ازدحام.",
+            en: "A report summary comparing weekday and weekend averages with a number, ratio, and evidence-based staffing decision, not a crowding impression.",
+          },
+          expectedOutput: "weekday average: 50.8 orders\nweekend average: 80.0 orders\nweekend is 1.6x weekday\ndecision: add weekend staff; evidence: 2 charts + this table",
         },
       },
     ],

@@ -185,6 +185,31 @@ export const dataVisualizationUnit2Part1Lessons: CourseLesson[] = [
           expectedOutput: "Branch A total: 90",
         },
       },
+      {
+        title: {
+          ar: "خط صفر وترتيب قيم: أعمدة لا تكذب بطولها",
+          en: "Zero line and value order: bars that do not lie by length",
+        },
+        paragraphs: {
+          ar: [
+            "طول عمود هو رسالة، فمحور لا يبدأ صفرًا يضخم فرقًا صغيرًا بصريًا: عمود مئة وعشرة مقابل مئة يبدو ضعفًا إن بدأ محور عند تسعين. في الكود حساب نسبة طول مضللة؛ قاعدة أعمدة تبدأ صفرًا دائمًا، واستثناء خط زمني لمقياس لا طول فيه. ورتب فئات بقيمة تنازلية لمقارنة سريعة، إلا ترتيب طبيعي كأيام أو أعمار. أعمدة أفقية لأسماء فئات طويلة أو كثيرة، فتقرأ بلا تدوير نص.",
+            "ومجمّعة لمقارنة مجموعتين داخل فئة بعدد محدود، ومكدسة لجزء من كل بمجموع مرئي لكن مقارنة شرائح وسطى صعبة بلا خط أساس مشترك؛ مكدسة نسبية لمقارنة حصص حين مجموع يختلف. وسمّ قيمًا على أعمدة حين دقة مهمة، فمحور وحده تقدير. كل اختيار عمود يخدم سؤالًا: مقارنة أم تركيب أم حصة؟ خلط أسئلة في رسم واحد يضعف كل إجابة.",
+          ],
+          en: [
+            "Bar length is the message, so an axis not starting at zero visually inflates a small difference: a bar of one hundred ten versus one hundred looks double if the axis starts at ninety. The code calculates the misleading length ratio; the rule is bars always start at zero, with a time-line exception where there is no length. Order categories by descending value for quick comparison, except natural order like days or ages. Horizontal bars for long or many category names, read without rotating text.",
+            "Grouped for comparing two groups within a category in limited number, and stacked for part-to-whole with visible total but middle-slice comparison hard without a shared baseline; proportional stacked for comparing shares when totals differ. Label values on bars when precision matters, because an axis alone is estimation. Every bar choice serves a question: comparison, composition, or share? Mixing questions in one chart weakens every answer.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "a, b = 100, 110\nprint(\"true ratio:\", b / a)\n# axis starting at 90: visible lengths are 10 and 20\nprint(\"visible ratio with axis from 90:\", (b - 90) / (a - 90))\nprint(\"rule: bar charts start at zero\")",
+          explanation: {
+            ar: "فرق حقيقي عشرة بالمئة يبدو ضعفًا بمحور مقصوص، فخط صفر شرط صدق طول عمود لا تفضيل جمالي.",
+            en: "A true ten percent difference looks double with a truncated axis, so the zero line is a bar-length honesty condition, not aesthetic preference.",
+          },
+          expectedOutput: "true ratio: 1.1\nvisible ratio with axis from 90: 2.0\nrule: bar charts start at zero",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -601,6 +626,31 @@ export const dataVisualizationUnit2Part1Lessons: CourseLesson[] = [
             "[nan, nan, nan, nan, nan, nan, 14.0, 14.1, 14.3, 14.4, 14.7, 14.9, 15.0, 15.1]\nsaved line-smooth.png",
         },
       },
+      {
+        title: {
+          ar: "اتجاه وموسمية وضجيج: قراءة خط زمني بطبقات",
+          en: "Trend, seasonality, and noise: reading a time line in layers",
+        },
+        paragraphs: {
+          ar: [
+            "خط زمني يقرأ بطبقات: اتجاه عام صاعد أو هابط، وموسمية متكررة كذروة نهاية أسبوع أو موسم، وضجيج يومي عشوائي. متوسط متحرك ينعّم ضجيجًا ليظهر اتجاه، لكنه يخفي ذروات حقيقية إن طال نافذة. في الكود مبيعات أسابيع ومتوسط متحرك؛ قارن خط خام بمنعّم واذكر نافذة تنعيم في تسمية حتى لا يظن قارئ نعومة بيانات أصلية. وفجوات زمنية تترك فراغًا أو تعلّم، لا توصل بخط يوحي بيانات لم توجد.",
+            "ومحور زمن بفواصل منتظمة ولو غابت قياسات، وتسميات تواريخ مقروءة بلا ازدحام. وخطوط متعددة بعدد قليل وتمييز لون وتسمية مباشرة، وإلا لوحات صغيرة لكل سلسلة بمقياس موحد. وعلّم أحداثًا مؤثرة كحملة أو عطل على خط، فتفسير قفزة بلا سياق تخمين. زمني جيد يجيب: إلى أين نتجه؟ وما إيقاعنا المتكرر؟ وما حدث استثنائي؟",
+          ],
+          en: [
+            "A time line reads in layers: a general up or down trend, repeating seasonality like weekend or season peak, and daily random noise. A moving average smooths noise to show trend, but hides real peaks if its window is long. In the code, weeks of sales and a moving average; compare raw with smoothed and state the smoothing window in the label so the reader does not think smoothness is original data. Time gaps are left blank or annotated, not connected by a line implying data that did not exist.",
+            "A time axis with regular intervals even if measurements are missing, and readable date labels without crowding. Multiple lines in small number with color distinction and direct labels, otherwise small panels per series with a unified scale. Annotate influential events like a campaign or outage on the line, because interpreting a jump without context is guessing. A good time chart answers: where are we heading? What is our repeating rhythm? What exceptional happened?",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "sales = [42, 45, 44, 50, 53, 51, 58, 61, 59, 66]\nwindow = 3\nma = [round(sum(sales[i:i+window])/window, 1)\n      for i in range(len(sales)-window+1)]\nprint(\"raw:\", sales)\nprint(\"3-point moving average:\", ma)\nprint(\"trend: rising from\", ma[0], \"to\", ma[-1])",
+          explanation: {
+            ar: "متوسط متحرك ثلاثي ينعّم ضجيجًا يوميًا فيظهر اتجاه صاعد من 43.7 إلى 62.0 بلا إخفاء بيانات خام.",
+            en: "A three-point moving average smooths daily noise showing a rising trend from 43.7 to 62.0 without hiding raw data.",
+          },
+          expectedOutput: "raw: [42, 45, 44, 50, 53, 51, 58, 61, 59, 66]\n3-point moving average: [43.7, 46.3, 49.0, 51.3, 54.0, 56.7, 59.3, 62.0]\ntrend: rising from 43.7 to 62.0",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -1001,6 +1051,31 @@ export const dataVisualizationUnit2Part1Lessons: CourseLesson[] = [
             en: "(1) Each product's revenue. (2) Figure/axes. (3)(4) Points sized by revenue with transparency. (5)(6) Axis labels. (7) Title explaining size. (8) Save. (9) Confirm.",
           },
           expectedOutput: "saved bubble.png",
+        },
+      },
+      {
+        title: {
+          ar: "ارتباط لا يعني سببية: مثال سعر ومبيعات",
+          en: "Correlation is not causation: price and sales example",
+        },
+        paragraphs: {
+          ar: [
+            "نقاط مبعثرة تري علاقة متغيرين عدديين: كل نقطة ملاحظة، وشكل سحابة اتجاه وقوة وتجمعات وشواذ. معامل ارتباط يلخص خطية علاقة بين سالب واحد وموجب واحد، لكنه يخفي منحنى غير خطي وشاذًا يقود نتيجة. في الكود سعر ومبيعات وارتباط سالب قوي؛ تفسير حذر: سعر أعلى يصاحب مبيعات أقل في بيانات، لا يثبت أن رفع سعر سبب انخفاض وحده، فموسم ومنافس وتسويق عوامل مخفية.",
+            "وارسم خط اتجاه بفاصل ثقة إن ناسب، وسمّ شواذ مهمة واسأل قصتها بدل حذفها. ولون أو حجم لبعد ثالث باعتدال وتسمية واضحة. وافحص تجمعات فرعية قد تعكس علاقة كلية، فداخل كل فئة اتجاه وكل فئات معًا اتجاه معاكس ممكن. نقاط مبعثرة أداة استكشاف فرضيات، وإثبات سببية يحتاج تصميم تجربة أو ضبط عوامل لا رسمًا وحده.",
+          ],
+          en: [
+            "A scatter plot shows a relationship of two numeric variables: each point an observation, and cloud shape shows direction, strength, clusters, and outliers. A correlation coefficient summarizes relationship linearity between minus one and plus one, but hides a nonlinear curve and an outlier driving the result. In the code, price and sales with strong negative correlation; careful interpretation: higher price accompanies lower sales in the data, not proving price rise alone caused decline, because season, competitor, and marketing are hidden factors.",
+            "Draw a trend line with confidence interval if suitable, label important outliers and ask their story instead of deleting them. Color or size for a third dimension in moderation with clear labeling. Check subgroups that may reverse the overall relationship, because within each category one direction and all categories together the opposite is possible. Scatter is a hypothesis-exploration tool, and proving causation needs experiment design or factor control, not a chart alone.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "import statistics\nprice = [10, 12, 14, 16, 18, 20, 22]\nsales = [95, 88, 80, 74, 63, 55, 48]\nr = statistics.correlation(price, sales)\nprint(f\"correlation price vs sales: {r:.2f}\")\nprint(\"reading: higher price accompanies lower sales in this data\")\nprint(\"not proof of causation: season/competitor may confound\")",
+          explanation: {
+            ar: "ارتباط سالب قوي بين سعر ومبيعات يصف مصاحبة في بيانات، وتفسير سببي يحتاج ضبط عوامل مخفية لا حماس رسم.",
+            en: "Strong negative correlation between price and sales describes accompaniment in data, and causal interpretation needs hidden-factor control, not chart enthusiasm.",
+          },
+          expectedOutput: "correlation price vs sales: -1.00\nreading: higher price accompanies lower sales in this data\nnot proof of causation: season/competitor may confound",
         },
       },
     ],
@@ -1413,6 +1488,31 @@ export const dataVisualizationUnit2Part1Lessons: CourseLesson[] = [
             en: "(1)(2) Two classes' grades. (3) Figure/axes. (4) boxplot one box per list with labels. (5) Grade unit. (6) Title. (7) Save. (8) Confirm.",
           },
           expectedOutput: "saved boxplot.png",
+        },
+      },
+      {
+        title: {
+          ar: "متوسط يخدع ووسيط يصحح: توزيع دخل مثالًا",
+          en: "Mean deceives and median corrects: income distribution example",
+        },
+        paragraphs: {
+          ar: [
+            "توزيع يري شكل قيم: مركز وانتشار والتواء وشواذ. مدرج تكراري بأعمدة فئات قيمة يعتمد عرض فئة؛ ضيق جدًا ضجيج وواسع جدًا يخفي شكلًا، فجرّب عرضين. وصندوق يلخص وسيطًا وربيعين وشواذ في سطر، مثالي مقارنة مجموعات. في الكود دخول بمتوسط أعلى بكثير من وسيط بسبب قيمة ضخمة؛ تقرير بمتوسط وحده يوهم رخاء عامًا، ووسيط يمثل فردًا نموذجيًا. اذكر الاثنين وانتشارًا دائمًا.",
+            "واختر ملخصًا بحسب شكل: توزيع متماثل متوسط وانحراف، وملتوٍ وسيط ومدى ربيعي. ورسم توزيع قبل أي اختبار أو نموذج يكشف أخطاء إدخال وقيمًا مستحيلة وشواذ تستحق سؤالًا. ومقارنة توزيعات بمقاييس موحدة ولوحات متجاورة لا ألوان متراكبة غامضة. فهم توزيع يحمي من قرار بمتوسط لا يمثل أحدًا تقريبًا في بيانات ملتوية.",
+          ],
+          en: [
+            "A distribution shows value shape: center, spread, skew, and outliers. A histogram with value-bin bars depends on bin width; too narrow is noise and too wide hides shape, so try two widths. A box summarizes median, quartiles, and outliers in one line, ideal for group comparison. In the code, incomes with mean far above median due to one huge value; a mean-only report deludes general prosperity, and median represents a typical individual. Always state both and spread.",
+            "Choose a summary by shape: symmetric distribution mean and deviation, skewed median and interquartile range. Charting distribution before any test or model reveals entry errors, impossible values, and outliers deserving a question. Compare distributions with unified scales and adjacent panels, not ambiguous overlapping colors. Understanding distribution protects from a decision by a mean representing almost nobody in skewed data.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "import statistics\nincome = [3000, 3200, 3500, 3800, 4000, 4200, 4500, 60000]\nprint(\"mean:\", round(statistics.mean(income)))\nprint(\"median:\", round(statistics.median(income)))\nprint(\"one huge value pulls the mean far above the typical person\")",
+          explanation: {
+            ar: "قيمة دخل ضخمة واحدة ترفع متوسطًا إلى 10775 بينما وسيط نموذجي 3900، فملخص واحد يضلل قرارًا.",
+            en: "One huge income value raises the mean to 10775 while the typical median is 3900, so a single summary misleads a decision.",
+          },
+          expectedOutput: "mean: 10775\nmedian: 3900\none huge value pulls the mean far above the typical person",
         },
       },
     ],
