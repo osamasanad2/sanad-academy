@@ -37,7 +37,7 @@ function SparkleIcon({ className }: { className?: string }) {
 
 export function AiAssistant() {
   const t = useTranslations("Assistant");
-  const locale = (useLocale() === "en" ? "en" : "ar") as AssistantLocale;
+  const locale = (useLocale() === "ar" ? "ar" : "en") as AssistantLocale;
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");

@@ -231,6 +231,11 @@ def google_auth_callback(
 
     full_name = str(profile.get("name") or "").strip()[:150]
     user = User.objects.filter(email=email).first()
+    if user is not None and user.has_usable_password():
+        # Prevent account pre-hijacking: Google verified ownership, so any
+        # unverified local password for this email must no longer work.
+        user.set_unusable_password()
+        user.save(update_fields=["password"])
     if user is None:
         user = User(
             username=email,
