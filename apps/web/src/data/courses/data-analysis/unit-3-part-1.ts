@@ -941,7 +941,7 @@ print("per group approx:", math.ceil(n))`,
             "كشف أثر صغير يحتاج عينة ضخمة: حساب يسبق التجربة لا يبررها بعدها.",
             "Detecting a small effect needs a huge sample: a calculation preceding the experiment, not justifying it after.",
           ),
-          expectedOutput: "per group approx: 53173",
+          expectedOutput: "per group approx: 53152",
         },
         table: {
           title: p(

@@ -2086,7 +2086,7 @@ export const cryptographyUnit1Lessons: CourseLesson[] = [
             ar: "HMAC بمفتاح k ورسالة hello: ناتج ثابت قابل للتحقق.",
             en: "HMAC with key k and message hello: a fixed verifiable output.",
           },
-          expectedOutput: "9307b3b915efb5171ff14d8cb55fbcc798c6c0ef1456d66ded1a6aa723a58b7b",
+          expectedOutput: "406e4b43f87095aa86ca6299d25e875921fefa180f02043bb29bec5681c0c2d0",
         },
       },
       {

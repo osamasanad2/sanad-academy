@@ -176,7 +176,7 @@ print("outliers:", outliers.values.tolist())`,
             "تكرار كلي واحد يُحذف، وطلب 5000 يُعلّم شاذًا للفحص لا للحذف.",
             "One full duplicate is removed; the 5,000 order is flagged for inspection, not deletion.",
           ),
-          expectedOutput: "full duplicates: 1\noutliers: [[7, 5000.0]]",
+          expectedOutput: "full duplicates: 1\noutliers: [[7.0, 5000.0]]",
         },
         callout: {
           kind: "tip",
@@ -1395,17 +1395,7 @@ print(merged.groupby("city")["revenue"].sum())`,
         ],
         code: {
           language: "python",
-          snippet: `import pandas as pd
-
-orders = pd.DataFrame({
-    "city": ["Cairo"] * 4 + ["Riyadh"] * 4,
-    "revenue": [80.0, 90.0, 100.0, 110.0, 150.0, 160.0, 170.0, 900.0],
-})
-summary = orders.groupby("city")["revenue"].agg(
-    orders="size", median="median", mean="mean", max="max")
-summary["share"] = (orders.groupby("city")["revenue"].sum()
-                    / orders["revenue"].sum()).round(3)
-print(summary.round(1).to_dict("index"))`,
+          snippet: "import pandas as pd\n\norders = pd.DataFrame({\n    \"city\": [\"Cairo\"] * 4 + [\"Riyadh\"] * 4,\n    \"revenue\": [80.0, 90.0, 100.0, 110.0, 150.0, 160.0, 170.0, 900.0],\n})\nsummary = orders.groupby(\"city\")[\"revenue\"].agg(\n    orders=\"size\", median=\"median\", mean=\"mean\", max=\"max\")\nsummary[\"share\"] = (orders.groupby(\"city\")[\"revenue\"].sum()\n                    / orders[\"revenue\"].sum()).round(3)\nprint(summary.to_dict(\"index\"))",
           explanation: p(
             "وسيط الرياض 165 ومتوسطها 345: شاذ واحد يضاعف المتوسط.",
             "Riyadh median 165 vs mean 345: one outlier doubles the mean.",
