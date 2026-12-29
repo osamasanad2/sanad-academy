@@ -299,6 +299,7 @@ function DashboardStatsAndCertificates({
   const aiFundamentalsProgress = useCourseProgress(
     courses[82]?.slug ?? "ai-fundamentals",
   );
+  const nestjsProgress = useCourseProgress(courses[83]?.slug ?? "nestjs");
   const progressList = [
     htmlProgress,
     cssProgress,
@@ -383,6 +384,7 @@ function DashboardStatsAndCertificates({
     tableauProgress,
     powerBiProgress,
     aiFundamentalsProgress,
+    nestjsProgress,
   ];
 
   let completedLessons = 0;
