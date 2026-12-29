@@ -96,6 +96,7 @@ export default async function DashboardPage() {
     "software-architecture",
     "system-design",
     "tableau",
+    "power-bi",
   ] as const;
   const courses: DashboardCourseSummary[] = coreSlugs.map((slug) => {
     const modules = getCourseModules(slug);
