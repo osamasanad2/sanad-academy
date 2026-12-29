@@ -3,6 +3,9 @@ import { cssUnit1Lessons } from "@/data/courses/css/unit-1-foundations";
 import { cssUnit2Lessons } from "@/data/courses/css/unit-2-cascade-sizing";
 import { cssUnit3Lessons } from "@/data/courses/css/unit-3-architecture-layout";
 import { cssUnit4Lessons } from "@/data/courses/css/unit-4-modern-capstone";
+import { tailwindUnit1Lessons } from "@/data/courses/tailwind-css/unit-1-utility-foundations";
+import { tailwindUnit2Lessons } from "@/data/courses/tailwind-css/unit-2-responsive-components";
+import { tailwindUnit3Lessons } from "@/data/courses/tailwind-css/unit-3-system-production";
 import { jsUnit1Lessons } from "@/data/courses/javascript/unit-1-foundations";
 import { jsUnit2Lessons } from "@/data/courses/javascript/unit-2-data-structures";
 import { jsUnit3Lessons } from "@/data/courses/javascript/unit-3-browser-security";
@@ -280,6 +283,35 @@ export const courseCatalog: Course[] = [
       ...cssUnit2Lessons,
       ...cssUnit3Lessons,
       ...cssUnit4Lessons,
+    ],
+  },
+  {
+    slug: "tailwind-css",
+    code: "Tailwind",
+    playgroundMode: "html",
+    languageLabel: "Tailwind CSS v4",
+    titleAr: "تصميم الواجهات بـTailwind CSS",
+    titleEn: "Interface Design with Tailwind CSS",
+    descriptionAr:
+      "كورس كامل في Tailwind CSS v4: فلسفة utility-first والإعداد الحديث مع Vite وNext.js، المسافات والألوان وflex وgrid والتجاوب والحالات والوضع الداكن، المكونات والنماذج، الثيم وRTL العربي وshadcn/ui وأنظمة التصميم والأداء وإمكانية الوصول، ومشروع واجهة كاملة ختامي بسلّم تقييم.",
+    descriptionEn:
+      "A complete Tailwind CSS v4 course: utility-first philosophy and modern Vite/Next.js setup, spacing, colors, flex, grid, responsive design, states, and dark mode, components and forms, theming, Arabic RTL, shadcn/ui, design systems, performance, and accessibility, ending in a full-interface capstone with a grading rubric.",
+    levelAr: "مبتدئ إلى متقدم · بعد HTML وCSS",
+    levelEn: "Beginner to advanced · after HTML and CSS",
+    roadmapAr: [
+      "فلسفة utility-first والإعداد والمسافات والألوان والحدود وflex وgrid",
+      "التجاوب والحالات والوضع الداكن والحركة والمكونات والتنقل والنماذج",
+      "المكونات والثيم وRTL وshadcn/ui وأنظمة التصميم والأداء والوصولية والمشروع الختامي",
+    ],
+    roadmapEn: [
+      "Utility-first philosophy, setup, spacing, colors, borders, flex, and grid",
+      "Responsive design, states, dark mode, motion, components, navigation, and forms",
+      "Components, theming, RTL, shadcn/ui, design systems, performance, accessibility, and capstone",
+    ],
+    lessons: [
+      ...tailwindUnit1Lessons,
+      ...tailwindUnit2Lessons,
+      ...tailwindUnit3Lessons,
     ],
   },
   {

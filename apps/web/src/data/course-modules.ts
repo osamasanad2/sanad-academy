@@ -9,6 +9,9 @@ import { cssUnit1Lessons } from "@/data/courses/css/unit-1-foundations";
 import { cssUnit2Lessons } from "@/data/courses/css/unit-2-cascade-sizing";
 import { cssUnit3Lessons } from "@/data/courses/css/unit-3-architecture-layout";
 import { cssUnit4Lessons } from "@/data/courses/css/unit-4-modern-capstone";
+import { tailwindUnit1Lessons } from "@/data/courses/tailwind-css/unit-1-utility-foundations";
+import { tailwindUnit2Lessons } from "@/data/courses/tailwind-css/unit-2-responsive-components";
+import { tailwindUnit3Lessons } from "@/data/courses/tailwind-css/unit-3-system-production";
 import { jsUnit1Lessons } from "@/data/courses/javascript/unit-1-foundations";
 import { jsUnit2Lessons } from "@/data/courses/javascript/unit-2-data-structures";
 import { jsUnit3Lessons } from "@/data/courses/javascript/unit-3-browser-security";
@@ -358,6 +361,41 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "`@container`, animations, transforms, WCAG a11y, and capstone.",
       lessonSlugs: cssUnit4Lessons.map((l) => l.slug),
+    },
+  ],
+  "tailwind-css": [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr: "أساسيات utility-first والتخطيط",
+      titleEn: "Utility-First Foundations & Layout",
+      descriptionAr:
+        "الفلسفة مقابل CSS وBEM، إعداد v4 مع Vite وNext.js، المسافات والألوان والخطوط والحدود والظلال، وflex وgrid. بوابة اجتياز 60%.",
+      descriptionEn:
+        "Philosophy vs CSS and BEM, v4 setup with Vite and Next.js, spacing, colors, typography, borders, shadows, flex, and grid. 60% pass gate.",
+      lessonSlugs: tailwindUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr: "التجاوب والحالات والمكونات",
+      titleEn: "Responsive, States & Components",
+      descriptionAr:
+        "نقاط التحول mobile-first وحاويات، hover/focus/group/peer، الوضع الداكن، الحركة، الأزرار والبطاقات والتنقل والجداول والنوافذ والنماذج. بوابة اجتياز 60%.",
+      descriptionEn:
+        "Mobile-first breakpoints and containers, hover/focus/group/peer, dark mode, motion, buttons, cards, navigation, tables, modals, and forms. 60% pass gate.",
+      lessonSlugs: tailwindUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr: "النظام والإنتاج والمشروع الختامي",
+      titleEn: "System, Production & Capstone",
+      descriptionAr:
+        "استخراج المكونات و@apply، الثيم ومتغيرات CSS وRTL العربي، shadcn/ui، أنظمة التصميم والرموز، الأداء وحجم CSS، إمكانية الوصول، ومشروع واجهة كاملة بسلّم تقييم. بوابة اجتياز 60%.",
+      descriptionEn:
+        "Component extraction and @apply, theming, CSS variables and Arabic RTL, shadcn/ui, design systems and tokens, performance and CSS size, accessibility, and a full-interface capstone with rubric. 60% pass gate.",
+      lessonSlugs: tailwindUnit3Lessons.map((l) => l.slug),
     },
   ],
   javascript: [

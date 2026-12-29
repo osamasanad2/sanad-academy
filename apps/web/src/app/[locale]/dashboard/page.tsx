@@ -17,6 +17,7 @@ export default async function DashboardPage() {
   const coreSlugs = [
     "html",
     "css",
+    "tailwind-css",
     "javascript",
     "react",
     "python",
