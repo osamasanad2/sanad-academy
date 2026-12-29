@@ -228,6 +228,94 @@ export const networkingUnit2Part1Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "مراجعة 2026: سطح هجوم TCP وUDP — إغراق SYN والتضخيم بالانعكاس ودفاعهما",
+          en: "2026 review: the TCP and UDP attack surface—SYN floods, reflection amplification, and their defenses",
+        },
+        paragraphs: {
+          ar: [
+            "سيناريو سهل: خادم مختبرك يستمع على المنفذ 80. (1) عميل يرسل SYN فيحجز الخادم خانة اتصال نصف مفتوح ويرسل SYN-ACK. (2) العميل الشرعي يكمل بـACK فيُفتح الاتصال. (3) في إغراق SYN (SYN Flood) تأتي آلاف SYN بعناوين مصدر مزيفة لا تكمل المصافحة أبدًا، فتمتلئ خانات نصف المفتوح ويُرفض العملاء الشرعيون. الدفاع الكلاسيكي كعكات SYN ‏(SYN Cookies): لا يحجز الخادم خانة أصلًا، بل يشفّر حالة الاتصال في رقم التسلسل نفسه ويتحقق منها عند وصول ACK، مع حدود معدل وطابور انتظار أكبر وخدمة توزيع عند الحافة.",
+            "UDP سطحه مختلف: بلا مصافحة، فيستطيع مهاجم تزوير عنوان مصدر الضحية في طلب صغير إلى خادم DNS أو NTP مفتوح، فيرد الخادم برد أكبر بكثير إلى الضحية — تضخيم بالانعكاس (Reflection Amplification). الدفاع ثلاثي: ترشيح الدخول BCP38 عند مزودي الخدمة يمنع خروج حزم بعناوين مصدر مزيفة، وإغلاق الخدمات المفتوحة أو تقييدها بعملائها، وتحديد معدل الردود المتشابهة (Response Rate Limiting) عند الخادم. لاحظ أن كلا الهجومين يستغل غياب التحقق من المصدر في تصميم البروتوكول، لا ثغرة في برنامج بعينه.",
+            "التدريب دفاعي فقط داخل مختبر معزول تملكه: راقب حالات الاتصال والتقاط المصافحة على خادمك، وفعّل SYN Cookies وتحقق من قيمتها، ولا تولّد حركة إغراق أو تزوير عناوين نحو أي شبكة لا تملكها أو بلا تصريح صريح — فهذا خارج نطاق هذا الكورس وخارج القانون في أغلب البلدان.",
+          ],
+          en: [
+            "An easy scenario: your lab server listens on port 80. (1) A client sends SYN; the server reserves a half-open slot and replies SYN-ACK. (2) A legitimate client completes with ACK and the connection opens. (3) In a SYN flood, thousands of SYNs arrive with spoofed sources that never complete the handshake, filling the half-open slots so legitimate clients are refused. The classic defense is SYN cookies: the server reserves no slot, encoding connection state into the sequence number itself and verifying it when the ACK returns—plus rate limits, a larger backlog, and edge distribution.",
+            "UDP's surface differs: with no handshake, an attacker spoofs the victim's source address in a small request to an open DNS or NTP server, which replies with a much larger response to the victim—reflection amplification. Defense is threefold: BCP38 ingress filtering at providers blocks packets leaving with spoofed sources, open services get closed or restricted to their clients, and servers apply response rate limiting to similar replies. Notice both attacks exploit the protocol's lack of source verification, not a bug in one program.",
+            "Practice is defensive only, inside an isolated lab you own: watch connection states and capture the handshake on your own server, enable SYN cookies and verify the setting, and never generate flood traffic or spoofed addresses toward any network you do not own or lack explicit authorization for—that is outside this course and unlawful in most countries.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet:
+            "# (1) حالات الاتصال على خادم مختبرك  (2) هل SYN Cookies مفعّلة؟  (3) مصافحة واحدة في التقاط\nss -tan | head\nsysctl net.ipv4.tcp_syncookies\nsudo tcpdump -i any -nn 'tcp port 80 and tcp[tcpflags] & (tcp-syn|tcp-ack) != 0' -c 3",
+          explanation: {
+            ar: "(1) يعرض اتصالات TCP وحالاتها؛ راقب SYN-RECV لترى نصف المفتوح. (2) القيمة 1 تعني أن الكعكات تعمل عند امتلاء الطابور. (3) يلتقط ثلاث حزم مصافحة فقط على المنفذ 80: ‏[S] ثم [S.] ثم [.] — غيّر المنفذ إلى خدمة مختبر أخرى ولاحظ أن الالتقاط يصمت إن لم توجد حركة.",
+            en: "(1) Shows TCP connections and states; watch SYN-RECV for half-open ones. (2) Value 1 means cookies engage when the backlog fills. (3) Captures just three handshake packets on port 80: [S], then [S.], then [.]—change the port to another lab service and notice the capture stays silent with no traffic.",
+          },
+          expectedOutput:
+            "State      Recv-Q Send-Q Local Address:Port  Peer Address:Port\nLISTEN     0      511    0.0.0.0:80          0.0.0.0:*\nSYN-RECV   0      0      192.168.10.20:80    192.168.10.5:51024\nESTABLISHED 0     0      192.168.10.20:80    192.168.10.5:51025\nnet.ipv4.tcp_syncookies = 1\n14:02:11.101 IP 192.168.10.5.51024 > 192.168.10.20.80: Flags [S], seq 1000\n14:02:11.102 IP 192.168.10.20.80 > 192.168.10.5.51024: Flags [S.], seq 5000, ack 1001\n14:02:11.102 IP 192.168.10.5.51024 > 192.168.10.20.80: Flags [.], ack 5001",
+        },
+        table: {
+          title: {
+            ar: "قرار: أي دفاع لأي إغراق؟",
+            en: "Decision: which defense for which flood?",
+          },
+          headers: {
+            ar: ["الهجوم", "يستغل", "الدفاع الأول"],
+            en: ["Attack", "Exploits", "First defense"],
+          },
+          rows: [
+            {
+              cellsAr: [
+                "إغراق SYN",
+                "حجز خانة قبل التحقق من العميل",
+                "SYN Cookies + حدود معدل عند الحافة",
+              ],
+              cellsEn: [
+                "SYN flood",
+                "Slot reserved before client is verified",
+                "SYN cookies + edge rate limits",
+              ],
+            },
+            {
+              cellsAr: [
+                "تضخيم UDP بالانعكاس",
+                "تزوير مصدر + رد أكبر من الطلب",
+                "BCP38 + إغلاق الخدمات المفتوحة + RRL",
+              ],
+              cellsEn: [
+                "UDP reflection amplification",
+                "Spoofed source + reply larger than request",
+                "BCP38 + close open services + RRL",
+              ],
+            },
+            {
+              cellsAr: [
+                "إغراق تطبيق HTTP",
+                "طلبات شرعية الشكل مكلفة",
+                "حدود معدل لكل عميل وتخزين مؤقت وWAF",
+              ],
+              cellsEn: [
+                "HTTP application flood",
+                "Well-formed but expensive requests",
+                "Per-client rate limits, caching, WAF",
+              ],
+            },
+          ],
+        },
+        callout: {
+          kind: "security",
+          title: {
+            ar: "أمن: راقب ودافع، لا تهاجم",
+            en: "Security: observe and defend, do not attack",
+          },
+          body: {
+            ar: "فهم آلية الإغراق يكفي لبناء الدفاع وقياسه في مختبرك؛ توليد إغراق أو تزوير عناوين خارج مختبر مصرح ليس تدريبًا بل إضرار بالغير. وثّق في تقريرك الحالة قبل تفعيل الدفاع وبعده بأوامر المراقبة أعلاه.",
+            en: "Understanding the flood mechanism is enough to build and measure the defense in your lab; generating floods or spoofed addresses outside an authorized lab is harm, not training. Document before/after state in your report with the monitoring commands above.",
+          },
+        },
+      },
     ],
     pitfalls: [
       {
@@ -1573,6 +1661,106 @@ export const networkingUnit2Part1Lessons: CourseLesson[] = [
           body: {
             ar: "رمز الحالة والتخزين وإعادة التوجيه والكوكيز كلها في الترويسات؛ تشخيص الويب يبدأ هناك.",
             en: "Status, caching, redirects, and cookies all live in headers; web diagnosis starts there.",
+          },
+        },
+      },
+      {
+        title: {
+          ar: "مراجعة 2026: الوكيل Proxy وموازنة الحمل Load Balancing أمام الخدمة وخلفها",
+          en: "2026 review: proxies and load balancing in front of and behind the service",
+        },
+        paragraphs: {
+          ar: [
+            "سيناريو سهل أولًا: شركة صغيرة لديها خادما ويب متطابقان app1 وapp2 وخادم واحد يستقبل الزوار. (1) الزائر يطلب الموقع من عنوان واحد. (2) موازن الحمل (Load Balancer) يختار خادمًا سليمًا — بالتناوب Round Robin، أو الأقل اتصالات Least Connections، أو بتجزئة عنوان الزائر IP Hash ليبقى على الخادم نفسه. (3) فحوص الصحة (Health Checks) تستبعد أي خادم توقف عن الرد، فيكمل الآخر وحده. هذا الموازن غالبًا وكيل عكسي (Reverse Proxy) في الوقت نفسه: يقف أمام الخوادم، ينهي تشفير TLS، ويمرر الطلب داخليًا، فلا يعرف الزائر عناوين الخوادم الحقيقية.",
+            "الوكيل الأمامي (Forward Proxy) عكسه في الاتجاه: يقف بجانب العميل داخل شبكة الشركة، فيخرج تصفح الموظفين عبره لفرض سياسة وتسجيل وتخزين مؤقت؛ والمتصفح يعرف بوجوده ويطلب منه صراحة، ولطلبات HTTPS يستخدم أمر CONNECT لفتح نفق مشفر لا يقرأ محتواه. أما الموازنة فطبقتان: طبقة رابعة L4 توزع اتصالات TCP دون فهم HTTP، وطبقة سابعة L7 تقرأ المسار والترويسات فتوجّه /api لخوادم و/static لغيرها. الجلسات اللاصقة (Sticky Sessions) تبقي الزائر على خادم واحد عند الحاجة، لكنها تكسر توازن التوزيع وتفشل بسقوط ذلك الخادم، فالأفضل جلسات بلا حالة على الخادم.",
+            "سطح الهجوم والدفاع في مختبر مصرح: الوكيل العكسي نقطة تركيز — خطأ في ترويسة X-Forwarded-For يجعل التطبيق يثق بعنوان يدّعيه المهاجم، فلا تقبل هذه الترويسة إلا من وكيلك أنت. وموازن بلا حدود اتصال يمرر إغراقًا واحدًا إلى كل الخوادم، ففعّل حدود المعدل ومهلات الاتصال عند الحافة. ووكيل أمامي مفتوح للعالم (Open Proxy) يُستغل لإخفاء مصدر هجمات، فقيّده بشبكتك ومصادقة.",
+          ],
+          en: [
+            "An easy scenario first: a small company has two identical web servers, app1 and app2, and one address visitors use. (1) The visitor requests the site at a single address. (2) The load balancer picks a healthy server—by round robin, least connections, or hashing the visitor's IP so they stay on one server. (3) Health checks drop any server that stops answering, so the other carries on alone. This balancer is usually also a reverse proxy: it stands in front of the servers, terminates TLS, and forwards requests internally, so visitors never learn the real server addresses.",
+            "A forward proxy faces the other way: it sits beside the client inside the company network, so employee browsing exits through it for policy, logging, and caching; the browser knows it exists and asks it explicitly, using CONNECT to open an encrypted tunnel for HTTPS whose content it cannot read. Balancing itself has two layers: L4 spreads TCP connections without understanding HTTP, while L7 reads paths and headers, routing /api to one pool and /static to another. Sticky sessions pin a visitor to one server when needed, but they skew distribution and die with that server, so stateless sessions are preferable.",
+            "Attack surface and defense, in an authorized lab: the reverse proxy is a concentration point—a mishandled X-Forwarded-For header makes the app trust an address the attacker claims, so accept that header only from your own proxy. A balancer without connection limits forwards one flood to every server, so enable rate limits and timeouts at the edge. A forward proxy open to the world (open proxy) gets abused to hide attack sources, so restrict it to your network with authentication.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet:
+            "# (1) اطلب الصفحة عبر وكيل أمامي في مختبرك  (2) قارن بطلب مباشر\ncurl -I -x http://192.168.10.30:3128 http://example.com/\ncurl -I http://example.com/\n# (3) كرر الطلب لموازن مختبرك ولاحظ تبدّل الخادم الخلفي في الترويسة\ncurl -sI http://192.168.10.40/ | grep -i x-backend",
+          explanation: {
+            ar: "(1) ‎-x‎ يوجّه الطلب عبر الوكيل الأمامي على المنفذ 3128؛ سطر Connection established يعني نجاح نفق CONNECT أو تمرير الطلب. (2) الطلب المباشر بلا وكيل للمقارنة. (3) ترويسة X-Backend التي يضيفها موازن مختبرك تكشف أي خادم أجاب؛ كرر الأمر وستراها تتناوب بين app1 وapp2 مع Round Robin، وتتوقف عن إظهار خادم أوقفته في المختبر بعد فحص الصحة.",
+            en: "(1) -x sends the request through the forward proxy on port 3128; a Connection established line means the CONNECT tunnel or forwarding succeeded. (2) The direct request without a proxy, for comparison. (3) The X-Backend header your lab balancer adds reveals which server answered; repeat the command and it alternates between app1 and app2 under round robin, and stops showing a server you halted in the lab once health checks notice.",
+          },
+          expectedOutput:
+            "HTTP/1.1 200 Connection established\nHTTP/1.1 200 OK\nX-Backend: app1\n# next request:\nX-Backend: app2",
+        },
+        table: {
+          title: {
+            ar: "قرار: وكيل أمامي أم عكسي أم موازن؟",
+            en: "Decision: forward proxy, reverse proxy, or load balancer?",
+          },
+          headers: {
+            ar: ["الأداة", "يقف بجانب", "وظيفته"],
+            en: ["Tool", "Stands beside", "Its job"],
+          },
+          rows: [
+            {
+              cellsAr: [
+                "وكيل أمامي Forward Proxy",
+                "العميل داخل شبكتك",
+                "سياسة خروج وتسجيل وتخزين مؤقت للتصفح",
+              ],
+              cellsEn: [
+                "Forward proxy",
+                "The client inside your network",
+                "Egress policy, logging, and browsing cache",
+              ],
+            },
+            {
+              cellsAr: [
+                "وكيل عكسي Reverse Proxy",
+                "الخوادم أمام الزوار",
+                "إنهاء TLS وإخفاء الخوادم وتمرير الطلبات",
+              ],
+              cellsEn: [
+                "Reverse proxy",
+                "The servers, facing visitors",
+                "TLS termination, hiding servers, forwarding requests",
+              ],
+            },
+            {
+              cellsAr: [
+                "موازن L4",
+                "الخوادم",
+                "توزيع اتصالات TCP بسرعة دون فهم HTTP",
+              ],
+              cellsEn: [
+                "L4 load balancer",
+                "The servers",
+                "Spreads TCP connections fast without reading HTTP",
+              ],
+            },
+            {
+              cellsAr: [
+                "موازن L7",
+                "الخوادم",
+                "توجيه بالمسار والترويسات وحدود معدل ذكية",
+              ],
+              cellsEn: [
+                "L7 load balancer",
+                "The servers",
+                "Routing by path and headers, smarter rate limits",
+              ],
+            },
+          ],
+        },
+        callout: {
+          kind: "security",
+          title: {
+            ar: "أمن: ثق بترويسات الوكيل بقدر ما تثق بالوكيل",
+            en: "Security: trust proxy headers only as far as you trust the proxy",
+          },
+          body: {
+            ar: "أي عميل يستطيع إرسال X-Forwarded-For مزيفة؛ لا يقرأها تطبيقك إلا إذا وصل الطلب من وكيلك المعروف وكان الوكيل نفسه يعيد كتابتها. اختبر ذلك في مختبرك بإرسال ترويسة مزيفة ومراقبة ما يسجله التطبيق.",
+            en: "Any client can send a forged X-Forwarded-For; your app should read it only when the request arrived from your known proxy and that proxy rewrites it. Test this in your lab by sending a forged header and watching what the app logs.",
           },
         },
       },

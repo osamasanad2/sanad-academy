@@ -61,7 +61,8 @@ export const ccnaUnit6Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Manual: SSH x10 switches, copy/paste, hope consistency\nAutomated: intent/data -> template -> test lab -> staged push -> verify -> log\nPlanes: Data forwards | Control decides | Management configures/monitors",
-          expectedOutput: "يدوي: SSH لعشرة مبدّلات ولصق وأمل بالاتساق\nمؤتمت: نية/بيانات ← قالب ← مختبر ← دفع مرحلي ← تحقق ← سجل",
+          expectedOutput:
+            "يدوي: SSH لعشرة مبدّلات ولصق وأمل بالاتساق\nمؤتمت: نية/بيانات ← قالب ← مختبر ← دفع مرحلي ← تحقق ← سجل",
           explanation: {
             ar: "يدوي مقابل مؤتمت وطائرات شبكة ثلاث.",
             en: "Manual vs automated three network planes.",
@@ -154,7 +155,8 @@ export const ccnaUnit6Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Apps/Policy --Northbound API--> Controller --Southbound--> Switches/Routers/APs\nIntent: Sales -> AppServer:443 only | Controller renders ACL/VLAN/QoS + verifies",
-          expectedOutput: "نية «Sales ← AppServer:443 فقط» تدخل شمالًا عبر API\nووحدة التحكم تترجمها جنوبًا ACL/VLAN/QoS وتتحقق من الحالة",
+          expectedOutput:
+            "نية «Sales ← AppServer:443 فقط» تدخل شمالًا عبر API\nووحدة التحكم تترجمها جنوبًا ACL/VLAN/QoS وتتحقق من الحالة",
           explanation: {
             ar: "نية شمالية ترجمة جنوبية تحقق حالة.",
             en: "Northbound intent southbound rendering state verification.",
@@ -188,7 +190,8 @@ export const ccnaUnit6Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Safe automation: lab test -> peer review -> 1 device -> group -> all\n                verify each stage, rollback ready, audit log",
-          expectedOutput: "مختبر ← مراجعة زميل ← جهاز واحد ← مجموعة ← الكل\nتحقق عند كل مرحلة وتراجع جاهز وسجل تدقيق",
+          expectedOutput:
+            "مختبر ← مراجعة زميل ← جهاز واحد ← مجموعة ← الكل\nتحقق عند كل مرحلة وتراجع جاهز وسجل تدقيق",
           explanation: {
             ar: "نشر مرحلي تحقق وتراجع وسجل تدقيق.",
             en: "Staged rollout verification rollback audit log.",
@@ -488,7 +491,8 @@ export const ccnaUnit6Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             'GET /api/v1/network-device HTTP/1.1\nHost: controller.sanad.local\nAccept: application/json\nAuthorization: Bearer ****\n\nHTTP/1.1 200 OK\nContent-Type: application/json\n{"response":[{"hostname":"HQ-ASW1","reachabilityStatus":"Reachable"}]}',
-          expectedOutput: "HTTP/1.1 200 OK\nContent-Type: application/json\n{\"response\":[{\"hostname\":\"HQ-ASW1\",\"reachabilityStatus\":\"Reachable\"}]}",
+          expectedOutput:
+            'HTTP/1.1 200 OK\nContent-Type: application/json\n{"response":[{"hostname":"HQ-ASW1","reachabilityStatus":"Reachable"}]}',
           explanation: {
             ar: "طلب قراءة أجهزة واستجابة JSON ناجحة.",
             en: "Device read request successful JSON response.",
@@ -551,7 +555,8 @@ export const ccnaUnit6Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             'PATCH /api/v1/network-device/{id}\nAuthorization: Bearer ****\nContent-Type: application/json\n{"description":"HQ access switch floor 1"}\n-> 200 OK, then GET same resource to verify',
-          expectedOutput: "PATCH ← 200 OK\nGET للمورد نفسه ← description: \"HQ access switch floor 1\"",
+          expectedOutput:
+            'PATCH ← 200 OK\nGET للمورد نفسه ← description: "HQ access switch floor 1"',
           explanation: {
             ar: "تعديل جزئي وصف وتحقق قراءة بعده.",
             en: "Partial description modify read verify after.",
@@ -585,7 +590,8 @@ export const ccnaUnit6Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "401 token expired -> refresh/re-auth\n403 permission -> role/scope review\n404 resource -> URL/ID check\n429 rate -> backoff + pagination\n500 server -> controller health/logs, retry cautiously",
-          expectedOutput: "401 رمز منتهٍ ← تجديد | 403 صلاحية ← مراجعة دور\n404 مورد ← فحص URL/ID | 429 معدل ← تراجع وترقيم\n500 خادم ← صحة وحدة التحكم وسجلاتها",
+          expectedOutput:
+            "401 رمز منتهٍ ← تجديد | 403 صلاحية ← مراجعة دور\n404 مورد ← فحص URL/ID | 429 معدل ← تراجع وترقيم\n500 خادم ← صحة وحدة التحكم وسجلاتها",
           explanation: {
             ar: "رمز حالة إلى سبب وخطوة تالية.",
             en: "Status code cause next step.",
@@ -600,6 +606,102 @@ export const ccnaUnit6Part1Lessons: CourseLesson[] = [
           body: {
             ar: "رمز عبر HTTP مكشوف ككلمة مرور نصية.",
             en: "Token over HTTP exposed plaintext password.",
+          },
+        },
+      },
+      {
+        title: {
+          ar: "مراجعة 2026: الوكيل العكسي وموازنة الحمل أمام واجهات API والمتحكمات",
+          en: "2026 review: reverse proxies and load balancing in front of APIs and controllers",
+        },
+        paragraphs: {
+          ar: [
+            "سيناريو سهل: تطبيق أتمتة في مختبرك يخاطب متحكم شبكة عبر REST على HTTPS. (1) بدل عنوان متحكم واحد هش، يقف وكيل عكسي (Reverse Proxy) بعنوان ثابت ينهي TLS ويمرر الطلبات. (2) خلفه متحكمان متزامنان، وموازن حمل يوزع الطلبات ويفحص صحة كل متحكم فيستبعد الساقط. (3) الوكيل يفرض حدود معدل ومصادقة مركزية وتسجيلًا موحدًا قبل أن يصل أي طلب للمتحكم. وكيل أمامي (Forward Proxy) في الاتجاه المعاكس يخدم العملاء الخارجين: تخرج طلبات محطات الشركة عبره لسياسة وتسجيل، ولا علاقة له بحماية الخوادم.",
+            "طبقة الموازنة قرار تصميمي: L4 يوزع اتصالات TCP بلا فهم HTTP فيصلح لأي بروتوكول، وL7 يقرأ المسار والترويسات فيوجّه /api/v1 لنسخة و/api/v2 لأخرى ويحدّ معدل كل عميل بمفتاحه. خوارزميات التوزيع: Round Robin للمتساوين، وLeast Connections لطلبات متفاوتة المدة، وتجزئة IP لثبات العميل. وجلسات API الجيدة بلا حالة — رمز مصادقة في كل طلب — فلا حاجة لجلسات لاصقة تكسر التوازن وتفشل بسقوط خادمها.",
+            "سطح الهجوم والدفاع في مختبر مصرح: ترويسة X-Forwarded-For لا تُقبل إلا من وكيلك، وحدود المعدل عند الوكيل تصد إغراق API قبل المتحكم، وشهادة TLS عند الوكيل تُجدد آليًا وتُراقب، ومسارات الإدارة لا تُعرض عبر الوكيل العام أصلًا بل شبكة إدارة منفصلة. اختبر في مختبرك: أوقف متحكمًا ولاحظ فحص الصحة يستبعده دون فشل طلباتك.",
+          ],
+          en: [
+            "An easy scenario: an automation app in your lab talks to a network controller over REST on HTTPS. (1) Instead of one fragile controller address, a reverse proxy with a stable address terminates TLS and forwards requests. (2) Behind it sit two synchronized controllers, and a load balancer spreads requests and health-checks each controller, dropping a fallen one. (3) The proxy enforces rate limits, central authentication, and unified logging before any request reaches a controller. A forward proxy faces the opposite way, serving outbound clients: company workstations' requests exit through it for policy and logging, with no role in protecting servers.",
+            "Balancing layer is a design decision: L4 spreads TCP connections without understanding HTTP and suits any protocol, while L7 reads paths and headers, routing /api/v1 to one version and /api/v2 to another and rate-limiting each client by its key. Distribution algorithms: round robin for equals, least connections for uneven request durations, IP hashing for client stickiness. Good API sessions are stateless—a token on every request—so no sticky sessions are needed to break balance and die with their server.",
+            "Attack surface and defense in an authorized lab: accept X-Forwarded-For only from your own proxy, let proxy rate limits absorb API floods before the controller, renew and monitor the proxy's TLS certificate automatically, and never expose management paths through the public proxy—use a separate management network. Test in your lab: halt one controller and watch health checks exclude it without failing your requests.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet:
+            "# (1) طلب عبر الوكيل العكسي لمختبرك  (2) كرر ولاحظ المتحكم الخلفي  (3) حدود المعدل في الترويسات\ncurl -sI https://api.lab.example/health\ncurl -sI https://api.lab.example/health | grep -iE 'x-backend|x-ratelimit'",
+          explanation: {
+            ar: "(1) طلب HEAD عبر الوكيل يعيد حالة الخدمة دون جسم. (2) ترويسة X-Backend تكشف أي متحكم أجاب وتتناوب مع التوزيع، وX-RateLimit تعلن حصتك المتبقية قبل الحظر المؤقت. غيّر قيمة واحدة: أوقف متحكم مختبر وكرر، وستثبت الترويسة على السليم وحده بعد فحص الصحة.",
+            en: "(1) A HEAD request through the proxy returns service status without a body. (2) X-Backend reveals which controller answered and alternates with distribution, while X-RateLimit announces your remaining quota before temporary blocking. Change one thing: halt a lab controller and repeat, and the header settles on the healthy one alone after health checks.",
+          },
+          expectedOutput:
+            "HTTP/2 200\ncontent-type: application/json\nx-backend: controller-1\nx-ratelimit-limit: 600\nx-ratelimit-remaining: 598\n# next request:\nx-backend: controller-2",
+        },
+        table: {
+          title: {
+            ar: "قرار: وكيل أمامي أم عكسي أم موازن L4/L7؟",
+            en: "Decision: forward proxy, reverse proxy, or L4/L7 balancer?",
+          },
+          headers: {
+            ar: ["الأداة", "يخدم", "مثال شبكي"],
+            en: ["Tool", "Serves", "Network example"],
+          },
+          rows: [
+            {
+              cellsAr: [
+                "وكيل أمامي Forward",
+                "عملاء خارجون",
+                "تصفح موظفين عبر سياسة وتسجيل",
+              ],
+              cellsEn: [
+                "Forward proxy",
+                "Outbound clients",
+                "Employee browsing through policy and logging",
+              ],
+            },
+            {
+              cellsAr: [
+                "وكيل عكسي Reverse",
+                "خوادم وواجهات API",
+                "إنهاء TLS وحماية متحكمات",
+              ],
+              cellsEn: [
+                "Reverse proxy",
+                "Servers and APIs",
+                "TLS termination and controller protection",
+              ],
+            },
+            {
+              cellsAr: ["موازن L4", "اتصالات TCP", "توزيع سريع بلا فهم HTTP"],
+              cellsEn: [
+                "L4 balancer",
+                "TCP connections",
+                "Fast spreading without reading HTTP",
+              ],
+            },
+            {
+              cellsAr: [
+                "موازن L7",
+                "طلبات HTTP",
+                "توجيه بالمسار وحد معدل لكل عميل",
+              ],
+              cellsEn: [
+                "L7 balancer",
+                "HTTP requests",
+                "Path routing and per-client rate limits",
+              ],
+            },
+          ],
+        },
+        callout: {
+          kind: "security",
+          title: {
+            ar: "أمن: الوكيل نقطة تركيز فتحصّن كذلك",
+            en: "Security: the proxy is a concentration point—harden it as one",
+          },
+          body: {
+            ar: "وكيل عكسي مخترق أو مهيأ خطأ يكشف كل ما خلفه. حدّثه، وراقب سجلاته، وقيّد إدارته بشبكة إدارة، ولا تثق بترويسات قادمة من غيره. في مختبرك اختبر تجاوز حد المعدل وراقب الرد 429.",
+            en: "A compromised or misconfigured reverse proxy exposes everything behind it. Patch it, watch its logs, restrict its management to a management network, and trust headers from no one else. In your lab, exceed the rate limit and observe the 429 response.",
           },
         },
       },
@@ -851,7 +953,8 @@ export const ccnaUnit6Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             '{"vlan":{"id":15,"name":"MARKETING","gateway":"192.168.11.1","active":true,"ports":["Gi0/5","Gi0/6"]}}\n\nvlan:\n  id: 15\n  name: MARKETING\n  gateway: 192.168.11.1\n  active: true\n  ports:\n    - Gi0/5\n    - Gi0/6\n\n<vlan id="15"><name>MARKETING</name><gateway>192.168.11.1</gateway></vlan>',
-          expectedOutput: "بيانات واحدة بثلاث صيغ: VLAN 15 MARKETING\nبوابة 192.168.11.1 نشطة على Gi0/5 وGi0/6",
+          expectedOutput:
+            "بيانات واحدة بثلاث صيغ: VLAN 15 MARKETING\nبوابة 192.168.11.1 نشطة على Gi0/5 وGi0/6",
           explanation: {
             ar: "بيانات VLAN واحدة JSON وYAML وXML.",
             en: "Same VLAN data JSON/YAML/XML.",
@@ -929,7 +1032,8 @@ export const ccnaUnit6Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "# YAML correct indentation (spaces, not tabs)\ndevices:\n  - hostname: HQ-ASW1\n    vlans: [10, 20, 50]\n  - hostname: HQ-ASW2\n    vlans: [10, 20, 50]",
-          expectedOutput: "YAML صالح بمسافات لا Tab:\nجهازان HQ-ASW1 وHQ-ASW2 لكل منهما VLANs ‏[10, 20, 50]",
+          expectedOutput:
+            "YAML صالح بمسافات لا Tab:\nجهازان HQ-ASW1 وHQ-ASW2 لكل منهما VLANs ‏[10, 20, 50]",
           explanation: {
             ar: "YAML أجهزة مسافة صحيحة قوائم متداخلة.",
             en: "YAML devices correct indentation nested lists.",
@@ -966,7 +1070,8 @@ export const ccnaUnit6Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "devices:\n  - hostname: HQ-ASW1\n    role: access\n    vlans: [10, 20, 50]\n  - hostname: HQ-DSW1\n    role: distribution\n    vlans: [10, 20, 30, 40, 50]",
-          expectedOutput: "مصدر حقيقة: HQ-ASW1 وصول بـVLANs ‏10,20,50\nHQ-DSW1 توزيع بـ10,20,30,40,50 (يراجَع في Git)",
+          expectedOutput:
+            "مصدر حقيقة: HQ-ASW1 وصول بـVLANs ‏10,20,50\nHQ-DSW1 توزيع بـ10,20,30,40,50 (يراجَع في Git)",
           explanation: {
             ar: "مصدر حقيقة أجهزة أدوار وVLANs مراجعة Git.",
             en: "Source truth devices roles/VLANs Git reviewed.",
@@ -1244,7 +1349,8 @@ export const ccnaUnit6Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             '# inventory.yml\naccess_switches:\n  hosts:\n    HQ-ASW1:\n    HQ-ASW2:\n  vars:\n    marketing_vlan: 15\n\n# playbook.yml\n- hosts: access_switches\n  gather_facts: false\n  tasks:\n    - name: Ensure marketing VLAN\n      cisco.ios.ios_vlans:\n        config:\n          - vlan_id: "{{ marketing_vlan }}"\n            name: MARKETING\n            state: active\n        state: merged',
-          expectedOutput: "$ ansible-playbook playbook.yml\nTASK [Ensure marketing VLAN] ← changed على HQ-ASW1 وHQ-ASW2\nإعادة التشغيل ← ok بلا changed (حالة مطلوبة محققة)",
+          expectedOutput:
+            "$ ansible-playbook playbook.yml\nTASK [Ensure marketing VLAN] ← changed على HQ-ASW1 وHQ-ASW2\nإعادة التشغيل ← ok بلا changed (حالة مطلوبة محققة)",
           explanation: {
             ar: "مخزون وPlaybook حالة مطلوبة VLAN بلا أوامر عمياء.",
             en: "Inventory/desired-state VLAN playbook no blind commands.",
@@ -1341,7 +1447,8 @@ export const ccnaUnit6Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "{# Jinja2 template #}\nvlan {{ marketing_vlan }}\n name MARKETING\ninterface {{ marketing_port }}\n switchport mode access\n switchport access vlan {{ marketing_vlan }}\n description Marketing access",
-          expectedOutput: "بعد التصيير بقيم marketing_vlan=15 ومنفذ Gi0/5:\nvlan 15 / name MARKETING\ninterface Gi0/5 / switchport access vlan 15",
+          expectedOutput:
+            "بعد التصيير بقيم marketing_vlan=15 ومنفذ Gi0/5:\nvlan 15 / name MARKETING\ninterface Gi0/5 / switchport access vlan 15",
           explanation: {
             ar: "قالب Jinja2 متغيرات VLAN ومنفذ تهيئة متسقة.",
             en: "Jinja2 template VLAN/port variables consistent config.",
@@ -1375,7 +1482,8 @@ export const ccnaUnit6Part1Lessons: CourseLesson[] = [
           language: "text",
           snippet:
             "Rollout: lab -> check/diff -> 1 switch -> verify -> group -> verify -> all\nRollback trigger pre-agreed; previous Git version + config backup ready",
-          expectedOutput: "مختبر ← فحص diff ← مبدّل واحد وتحقق ← مجموعة وتحقق ← الكل\nعند محفّز التراجع: نسخة Git السابقة ونسخة الإعداد جاهزتان",
+          expectedOutput:
+            "مختبر ← فحص diff ← مبدّل واحد وتحقق ← مجموعة وتحقق ← الكل\nعند محفّز التراجع: نسخة Git السابقة ونسخة الإعداد جاهزتان",
           explanation: {
             ar: "نشر مرحلي تحقق معيار تراجع مسبق.",
             en: "Staged rollout verification pre-agreed rollback criteria.",

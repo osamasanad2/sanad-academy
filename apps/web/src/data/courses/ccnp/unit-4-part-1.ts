@@ -70,6 +70,8 @@ export const ccnpUnit4Part1Lessons: CourseLesson[] = [
             ar: "سعة محسوبة وMTU تغليف وتحكم EVPN بلا فيضان تعلم.",
             en: "Calculated capacity, encapsulation MTU, EVPN control without flood learning.",
           },
+          expectedOutput:
+            "Design check: 1.5:1 oversubscription accepted for workload, MTU 9216 end-to-end, EVPN routes per VNI verified",
         },
       },
       {
@@ -1466,6 +1468,8 @@ export const ccnpUnit4Part1Lessons: CourseLesson[] = [
             ar: "سجل تشخيص بفرضية ونتيجة متوقعة ومتغير واحد وتراجع.",
             en: "Diagnosis log with hypothesis, expected result, one variable, rollback.",
           },
+          expectedOutput:
+            "Log complete: impact, scope, falsifiable hypothesis, one-variable test with before/after evidence, decision recorded",
         },
       },
       {
