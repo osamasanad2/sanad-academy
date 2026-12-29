@@ -85,6 +85,7 @@
     "awsCourseDescription": "أساسيات AWS (AWS Fundamentals): هوية IAM وحوسبة EC2 وتخزين S3 وشبكات VPC وقواعد بيانات وبلا خوادم وحاويات وأمن ومراقبة ومشروع إنتاجي.",
     "azureCourseDescription": "أساسيات Microsoft Azure (Microsoft Azure Fundamentals): هوية Entra ID وحوسبة وتخزين وشبكات وقواعد بيانات وبلا خوادم وحاويات وأمن ومراقبة ومشروع إنتاجي.",
     "terraformCourseDescription": "البنية التحتية ككود باستخدام Terraform: HCL وحالة ووحدات وخلفيات بعيدة واختبار وسياسات وCI/CD ومنصة إنتاج.",
+    "observabilityCourseDescription": "قابلية الملاحظة والمراقبة (Observability and Monitoring): مقاييس وسجلات وتتبع وOpenTelemetry وPrometheus وGrafana وتنبيهات وSLO وKubernetes ومنظومة ختامية بحادث محاكى.",
     "softwareEngineeringCourseDescription": "هندسة البرمجيات: متطلبات وتصميم ومعمارية وشيفرة نظيفة واختبار وجودة وAgile ونشر مستمر وصيانة ومشروع ختامي.",
     "computerArchitectureCourseDescription": "معمارية الحاسوب (Computer Architecture): بتات وبوابات ودوائر ومعالج RISC-V وخط أنابيب ومخبئية وذاكرة افتراضية وأنوية ومسرّعات وأمن عتاد ومشروع حاسوب مصغر.",
     "logicCourseDescription": "المنطق الرياضي (Mathematical Logic): قضايا وجداول حقيقة وSAT ومحمولات ومكممات وبراهين واستقراء ونماذج وحسم وغودل ومنطق زمني وتحقق برامج.",

@@ -804,6 +804,16 @@ export const courseCatalogMap: CourseDomain[] = [
         href: "/courses/terraform",
       },
       {
+        slug: "observability",
+        code: "O11y",
+        titleAr:
+          "قابلية الملاحظة والمراقبة (Observability and Monitoring): من أول إشارة إلى منظومة إنتاج وحادث محاكى",
+        titleEn:
+          "Observability and Monitoring: From your first signal to a production system and simulated incident",
+        status: "available",
+        href: "/courses/observability",
+      },
+      {
         slug: "site-reliability-engineering",
         code: "SRE",
         titleAr: "هندسة موثوقية المواقع",

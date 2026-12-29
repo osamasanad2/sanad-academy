@@ -45,6 +45,7 @@ import { dockerLessonInteractives } from "@/data/courses/docker/interactives";
 import { cicdLessonInteractives } from "@/data/courses/ci-cd/interactives";
 import { kubernetesLessonInteractives } from "@/data/courses/kubernetes/interactives";
 import { terraformLessonInteractives } from "@/data/courses/terraform/interactives";
+import { observabilityLessonInteractives } from "@/data/courses/observability/interactives";
 import { agileInteractives } from "@/data/lesson-interactives-agile";
 import { softwareTestingInteractives } from "@/data/courses/software-testing/interactives";
 import { testAutomationLessonInteractives } from "@/data/courses/test-automation/interactives";
@@ -4504,6 +4505,7 @@ export const lessonInteractives: Record<string, LessonInteractive> = {
   ...machineLearningInteractives,
   ...generativeAiInteractives,
   ...terraformLessonInteractives,
+  ...observabilityLessonInteractives,
   ...softwareTestingInteractives,
   ...compilersInteractives,
   ...softwareEngineeringInteractives,
@@ -4554,6 +4556,7 @@ export function getLessonInteractive(
     cicdLessonInteractives[key] ??
     kubernetesLessonInteractives[key] ??
     terraformLessonInteractives[key] ??
+    observabilityLessonInteractives[key] ??
     agileInteractives[key] ??
     softwareTestingInteractives[key] ??
     testAutomationLessonInteractives[key] ??

@@ -185,6 +185,9 @@ import { kubernetesUnit3Lessons } from "@/data/courses/kubernetes/unit-3-product
 import { terraformUnit1Lessons } from "@/data/courses/terraform/unit-1-foundations-hcl";
 import { terraformUnit2Lessons } from "@/data/courses/terraform/unit-2-state-modules";
 import { terraformUnit3Lessons } from "@/data/courses/terraform/unit-3-production-capstone";
+import { observabilityUnit1Lessons } from "@/data/courses/observability/unit-1-foundations-signals";
+import { observabilityUnit2Lessons } from "@/data/courses/observability/unit-2-tools-alerting-logs";
+import { observabilityUnit3Lessons } from "@/data/courses/observability/unit-3-production-capstone";
 import { agileUnit1Lessons } from "@/data/courses/agile/unit-1-product-foundations";
 import { agileUnit2Lessons } from "@/data/courses/agile/unit-2-scrum-kanban-delivery";
 import { agileUnit3Lessons } from "@/data/courses/agile/unit-3-planning-risk-metrics";
@@ -2155,7 +2158,8 @@ export const courseCatalog: Course[] = [
     descriptionEn:
       "A specialized MLOps track in the AI and machine learning domain starting from zero: what a model and deployment are in plain words, Python, Git, and Docker tools, a first served model with scikit-learn and FastAPI, data contracts, validation, and leakage, DVC data versioning and feature stores, repeatable training pipelines, MLflow experiment tracking and a governed model registry with rollback, container packaging, online, batch, and streaming serving and Kubernetes scaling, CI/CD/CT with quality gates, behavior and slice testing, shadow, canary, and A/B deployment, then four-layer monitoring, drift and feedback loops, scheduled retraining, security, privacy, and supply chain, governance, model cards, and fairness, cost, reliability, and incident runbooks, and a complete production-system capstone with a 100-point rubric, an interactive simulation in every lesson, 60% unit gates, and a certificate.",
     levelAr: "مبتدئ من الصفر إلى متقدم · Python أساسية تشرح عند الحاجة",
-    levelEn: "Beginner from zero to advanced · basic Python explained as needed",
+    levelEn:
+      "Beginner from zero to advanced · basic Python explained as needed",
     roadmapAr: [
       "ما النموذج والنشر وأدوات Python وGit وDocker من الصفر",
       "أول نموذج مخدوم وعقود بيانات وإصدار DVC ومخزن ميزات",
@@ -2176,11 +2180,7 @@ export const courseCatalog: Course[] = [
       "Security, privacy, governance, model cards, fairness",
       "Cost, reliability, production capstone rubric 100, certificate",
     ],
-    lessons: [
-      ...mlopsUnit1Lessons,
-      ...mlopsUnit2Lessons,
-      ...mlopsUnit3Lessons,
-    ],
+    lessons: [...mlopsUnit1Lessons, ...mlopsUnit2Lessons, ...mlopsUnit3Lessons],
   },
   {
     slug: "cloud-fundamentals",
@@ -2461,6 +2461,46 @@ export const courseCatalog: Course[] = [
       ...terraformUnit1Lessons,
       ...terraformUnit2Lessons,
       ...terraformUnit3Lessons,
+    ],
+  },
+  {
+    slug: "observability",
+    code: "O11y",
+    playgroundMode: "readonly",
+    languageLabel: "OpenTelemetry / Prometheus / Grafana / PromQL",
+    titleAr:
+      "قابلية الملاحظة والمراقبة (Observability and Monitoring): من أول إشارة إلى منظومة إنتاج وحادث محاكى",
+    titleEn:
+      "Observability and Monitoring: From Your First Signal to a Production System and Simulated Incident",
+    descriptionAr:
+      "مسار عملي متخصص في قابلية الملاحظة والمراقبة ضمن عائلة DevOps والموثوقية، من الصفر إلى منظومة إنتاج: ملاحظة مقابل مراقبة وإشارات ذهبية وRED وUSE، مقاييس بأنواعها ووسوم وعددية، سجلات منظمة وربط وخصوصية، تتبع موزع وامتدادات وسياق، OpenTelemetry بAPI وSDK ومجمّع وقياس داخل الكود وأمثلة رابطة، معمارية خط قياس موثوق، ثم Prometheus بسحب ومصدّرات واكتشاف خدمات، PromQL أساسي ومتقدم بمدرّجات وقواعد تسجيل وتنبيه، Grafana بلوحات أسئلة ومتغيرات وعلامات نشر وتوفير ككود، Alertmanager بتوجيه وتجميع وتثبيط وكتم وتنبيهات أعراض إنتاجية، سجلات ELK وOpenSearch بفهرسة وILM وLoki بLogQL ووسوم، تتبع Jaeger وTempo وTraceQL وتبعيات ومقاييس امتدادات، SLI وSLO وميزانية خطأ واحتراق متعدد النوافذ، كلفة واحتفاظ وعينات رأس وذيل وخفض تجميع وضبط عددية، ملاحظة Kubernetes بطبقات عقد وحاويات وكائنات ومستوى تحكم وeBPF، استكشاف أعطال بالبيانات بمنهج عرض ونطاق وفرضية وتخفيف وتحقق، تشغيل منظومة وأمن وفحص اصطناعي وبروفايلينغ مستمر، ومشروع ختامي منظومة ملاحظة كاملة بحادث محاكى وسلّم تقييم 100 نقطة وبوابات وحدات 60% وشهادة ومحاكاة تفاعلية في الدرس الأول. فيديو مقدمة الكورس مطلوب قبل دروسه وفق خطة الفيديو.",
+    descriptionEn:
+      "A specialized hands-on observability and monitoring track in the DevOps and reliability family, from zero to a production system: observability versus monitoring with golden signals, RED and USE; metrics types, labels, and cardinality; structured correlated private logging; distributed tracing with spans and context; OpenTelemetry API, SDK, Collector, in-code instrumentation, and exemplars; reliable telemetry pipeline architecture; then Prometheus pulling, exporters, and service discovery; basic and advanced PromQL with histograms and recording/alerting rules; Grafana question dashboards, variables, deploy annotations, and provisioning as code; Alertmanager routing, grouping, inhibition, silences, and production symptom alerting; ELK/OpenSearch log indexing and ILM plus Loki LogQL labels; Jaeger/Tempo tracing, TraceQL, dependencies, and span metrics; SLI/SLO, error budget, and multi-window burn; cost, retention, head/tail sampling, downsampling, and cardinality control; Kubernetes observability across node, container, object, and control-plane layers plus eBPF; data-driven troubleshooting by symptom, scope, hypothesis, mitigation, and verification; platform operations, security, synthetic checks, and continuous profiling; and a complete observability-system capstone with simulated incident, 100-point rubric, 60% unit gates, certificate, and an interactive simulation in the first lesson. A course intro video is required before its lessons per the video plan.",
+    levelAr: "من الصفر إلى إنتاجي · يفيد خبرة تشغيل أو تطوير خدمات",
+    levelEn:
+      "Zero to production · service operations or development experience helps",
+    roadmapAr: [
+      "ملاحظة مقابل مراقبة وإشارات ذهبية وركائز ثلاث (Observability vs Monitoring)",
+      "مقاييس وسجلات وتتبع وOpenTelemetry وقياس مترابط (Pillars and OpenTelemetry)",
+      "Prometheus وPromQL وGrafana وتنبيهات إنتاجية (Prometheus, Grafana, Alerting)",
+      "ELK وOpenSearch وLoki وJaeger وTempo (Logs and Traces Backends)",
+      "SLI وSLO واحتراق وكلفة وعينات واحتفاظ (SLO, Burn, Cost, Sampling)",
+      "Kubernetes واستكشاف أعطال وتشغيل وأمن وفحص اصطناعي (Kubernetes, Incidents, Platform)",
+      "مشروع منظومة كاملة بحادث محاكى وسلّم 100 وشهادة (Capstone and Rubric)",
+    ],
+    roadmapEn: [
+      "Observability versus monitoring, golden signals, three pillars",
+      "Metrics, logs, traces, OpenTelemetry, correlated instrumentation",
+      "Prometheus, PromQL, Grafana, production alerting",
+      "ELK, OpenSearch, Loki, Jaeger, Tempo backends",
+      "SLI, SLO, burn, cost, sampling, retention",
+      "Kubernetes, troubleshooting, platform ops, security, synthetic checks",
+      "Complete-system capstone with simulated incident, rubric 100, certificate",
+    ],
+    lessons: [
+      ...observabilityUnit1Lessons,
+      ...observabilityUnit2Lessons,
+      ...observabilityUnit3Lessons,
     ],
   },
   {

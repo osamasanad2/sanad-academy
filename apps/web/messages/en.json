@@ -85,6 +85,7 @@
     "awsCourseDescription": "AWS fundamentals: IAM identity, EC2 compute, S3 storage, VPC networking, databases, serverless, containers, security, observability, and a production capstone.",
     "azureCourseDescription": "Microsoft Azure fundamentals: Entra ID identity, compute, storage, networking, databases, serverless, containers, security, observability, and a production capstone.",
     "terraformCourseDescription": "Infrastructure as Code with Terraform: HCL, state, modules, remote backends, testing, policy, CI/CD, and a production platform.",
+    "observabilityCourseDescription": "Observability and Monitoring: metrics, logs, traces, OpenTelemetry, Prometheus, Grafana, alerting, SLOs, Kubernetes, and a complete-system capstone with simulated incident.",
     "softwareEngineeringCourseDescription": "Software engineering: requirements, design, architecture, clean code, testing, quality, Agile, continuous delivery, maintenance, and a capstone.",
     "computerArchitectureCourseDescription": "Computer Architecture: bits, gates, circuits, RISC-V processor, pipelining, cache, virtual memory, cores, accelerators, hardware security, and a miniature-computer project.",
     "logicCourseDescription": "Mathematical Logic: propositions, truth tables, SAT, predicates, quantifiers, proofs, induction, models, decidability, Gödel, temporal logic, and program verification.",

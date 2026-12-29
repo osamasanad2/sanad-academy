@@ -191,6 +191,9 @@ import { kubernetesUnit3Lessons } from "@/data/courses/kubernetes/unit-3-product
 import { terraformUnit1Lessons } from "@/data/courses/terraform/unit-1-foundations-hcl";
 import { terraformUnit2Lessons } from "@/data/courses/terraform/unit-2-state-modules";
 import { terraformUnit3Lessons } from "@/data/courses/terraform/unit-3-production-capstone";
+import { observabilityUnit1Lessons } from "@/data/courses/observability/unit-1-foundations-signals";
+import { observabilityUnit2Lessons } from "@/data/courses/observability/unit-2-tools-alerting-logs";
+import { observabilityUnit3Lessons } from "@/data/courses/observability/unit-3-production-capstone";
 import { agileUnit1Lessons } from "@/data/courses/agile/unit-1-product-foundations";
 import { agileUnit2Lessons } from "@/data/courses/agile/unit-2-scrum-kanban-delivery";
 import { agileUnit3Lessons } from "@/data/courses/agile/unit-3-planning-risk-metrics";
@@ -2674,6 +2677,47 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       lessonSlugs: terraformUnit3Lessons.map((l) => l.slug),
     },
   ],
+  observability: [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "الأساس والإشارات (Foundations & Signals): ملاحظة ومقاييس وسجلات وتتبع وOpenTelemetry وخط قياس",
+      titleEn:
+        "Foundations & Signals: Observability, Metrics, Logs, Traces, OpenTelemetry & Pipeline",
+      descriptionAr:
+        "ملاحظة مقابل مراقبة وإشارات ذهبية وRED وUSE من الصفر، مقاييس بأنواع ووسوم وعددية، سجلات منظمة وربط وخصوصية، تتبع موزع وامتدادات وسياق وشلال، OpenTelemetry بAPI وSDK ومجمّع وOTLP، قياس داخل الكود بأمثلة رابطة وأمتعة، ومعمارية خط قياس بضغط راجع وسقوط مدروس ومراقبة مراقب. محاكاة تفاعلية في الدرس الأول وبوابة وحدة 60%.",
+      descriptionEn:
+        "Observability versus monitoring with golden signals, RED, and USE from zero; metric types, labels, and cardinality; structured correlated private logging; distributed tracing with spans, context, and waterfalls; OpenTelemetry API, SDK, Collector, and OTLP; in-code instrumentation with exemplars and baggage; and telemetry pipeline architecture with backpressure, deliberate dropping, and meta-monitoring. Interactive simulation in the first lesson and a 60% unit gate.",
+      lessonSlugs: observabilityUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "الأدوات والتنبيه والسجلات (Tools, Alerting & Logs): Prometheus وPromQL وGrafana وAlertmanager وELK وLoki",
+      titleEn:
+        "Tools, Alerting & Logs: Prometheus, PromQL, Grafana, Alertmanager, ELK & Loki",
+      descriptionAr:
+        "Prometheus بسحب ومصدّرات واكتشاف خدمات وTSDB، PromQL محددات ومعدلات وتجميع ونسب أخطاء، PromQL متقدم بمدرّجات وp95 وقواعد تسجيل وتنبيه ومقارنات، Grafana بلوحات أسئلة ومتغيرات وعلامات نشر وتوفير ككود، Alertmanager بتوجيه وتجميع وتثبيط وكتم وتنبيهات أعراض، ELK وOpenSearch بفهرسة وتجزئات وILM، وLoki وLogQL بوسوم وتيارات ومقارنة نماذج سجلات. بوابة وحدة 60%.",
+      descriptionEn:
+        "Prometheus pulling, exporters, service discovery, and TSDB; PromQL selectors, rates, aggregation, and error ratios; advanced PromQL with histograms, p95, recording/alerting rules, and comparisons; Grafana question dashboards, variables, deploy annotations, and provisioning as code; Alertmanager routing, grouping, inhibition, silences, and symptom alerting; ELK/OpenSearch indexing, shards, and ILM; and Loki LogQL labels, streams, and log-model comparison. A 60% unit gate.",
+      lessonSlugs: observabilityUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "الإنتاج والختامي (Production & Capstone): تتبع وSLO وكلفة وKubernetes وحوادث ومنظومة كاملة",
+      titleEn:
+        "Production & Capstone: Tracing, SLO, Cost, Kubernetes, Incidents & Complete System",
+      descriptionAr:
+        "Jaeger وTempo وTraceQL وتبعيات ومقاييس امتدادات، SLI وSLO وميزانية خطأ واحتراق متعدد النوافذ وسياسة إطلاق، كلفة واحتفاظ وعينات رأس وذيل وخفض تجميع وضبط عددية، ملاحظة Kubernetes بطبقات عقد وحاويات وكائنات ومستوى تحكم وeBPF، استكشاف أعطال بالبيانات بمنهج عرض ونطاق وفرضية وتخفيف وتحقق، تشغيل منظومة وأمن وخصوصية وفحص اصطناعي وبروفايلينغ، ومشروع ختامي منظومة ملاحظة كاملة بحادث محاكى وسلّم 100 نقطة وشهادة. بوابة وحدة 60%.",
+      descriptionEn:
+        "Jaeger, Tempo, TraceQL, dependencies, and span metrics; SLI, SLO, error budget, multi-window burn, and release policy; cost, retention, head/tail sampling, downsampling, and cardinality control; Kubernetes observability across node, container, object, and control-plane layers plus eBPF; data-driven troubleshooting by symptom, scope, hypothesis, mitigation, and verification; platform operations, security, privacy, synthetic checks, and profiling; and a complete observability-system capstone with simulated incident, 100-point rubric, and certificate. A 60% unit gate.",
+      lessonSlugs: observabilityUnit3Lessons.map((l) => l.slug),
+    },
+  ],
   agile: [
     {
       id: "module-1",
@@ -2892,7 +2936,7 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       lessonSlugs: iosUnit3Lessons.map((l) => l.slug),
     },
   ],
-  "compilers": [
+  compilers: [
     {
       id: "module-1",
       order: 1,
