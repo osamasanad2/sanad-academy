@@ -752,12 +752,9 @@ export const courseCatalogMap: CourseDomain[] = [
       {
         slug: "tableau",
         code: "Tableau",
-        titleAr:
-          "تصور البيانات ولوحات المؤشرات بـTableau (Tableau for Data Visualization and Dashboards): من أول رسم إلى لوحة قرار منشورة بأمان",
-        titleEn:
-          "Tableau for Data Visualization and Dashboards: From first chart to a safely published decision dashboard",
-        status: "available",
-        href: "/courses/tableau",
+        titleAr: "Tableau وتصور البيانات التفاعلي",
+        titleEn: "Tableau and interactive data visualization",
+        status: "planned",
       },
       {
         slug: "data-science",
