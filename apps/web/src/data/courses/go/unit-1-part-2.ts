@@ -174,7 +174,7 @@ outer:
             en: "Integer range counts, the outer label breaks both loops, and range over the Arabic word yields spaced byte indexes because each Arabic letter is two bytes in UTF-8.",
           },
           expectedOutput:
-            "sum 0..4 = 10; pair: 2+9 at 2,3; then byte=0 rune=س, byte=2 rune=ل, byte=4 rune=ا, byte=6 rune=م.",
+            "sum 0..4 = 10; pair: 7+4 at 1,4; then byte=0 rune=س, byte=2 rune=ل, byte=4 rune=ا, byte=6 rune=م.",
         },
         table: {
           title: {
@@ -2270,6 +2270,30 @@ import (
 	"os"
 	"strings"
 )
+
+type stats struct {
+	Levels  map[string]int
+	Corrupt int
+	Total   int
+}
+
+// analyze يعدّ المستويات ويحسب الأسطر التالفة (بلا مستوى معروف)
+func analyze(lines []string, maxLines int) (stats, error) {
+	if len(lines) > maxLines {
+		return stats{}, fmt.Errorf("too many lines: %d", len(lines))
+	}
+	st := stats{Levels: map[string]int{}, Total: len(lines)}
+	for _, line := range lines {
+		level, _, _ := strings.Cut(line, " ")
+		switch level {
+		case "ERROR", "WARN", "INFO":
+			st.Levels[level]++
+		default:
+			st.Corrupt++
+		}
+	}
+	return st, nil
+}
 
 func run(lines []string) int {
 	st, err := analyze(lines, 100000)

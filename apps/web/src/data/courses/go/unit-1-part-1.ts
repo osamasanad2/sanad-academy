@@ -14,12 +14,12 @@ export const goUnit1Part1Lessons: CourseLesson[] = [
     duration: "140 دقيقة",
     source: "https://go.dev/doc/",
     prerequisitesAr: [
-      "مجال اللغات، ومساراتها الخلفيات والأنظمة السحابية و`DevOps`؛ نفترض أساسيات برمجة وكائنات سابقة، لا خبرة `Go` إطلاقًا.",
+      "مجال اللغات، ومساراتها الخلفيات والأنظمة السحابية و`DevOps`؛ نبدأ من الصفر تمامًا: لا خبرة برمجة سابقة ولا خبرة `Go` إطلاقًا، ومن لديه أساسيات سابقة سيتقدم أسرع فقط.",
       "راحة مع الطرفية (`Terminal`): التنقل بين المجلدات وتشغيل أوامر وقراءة رسائل خطأ نصية؛ سنبني ونشغّل بأداة `go` طوال الدورة.",
       "لا حاجة لخبرة أنظمة منخفضة المستوى؛ `Go` مدارة الذاكرة وآمنة الأنواع، وسنقارنها بما تعرفه من `C#` و`Java` كلما أفاد ذلك.",
     ],
     prerequisitesEn: [
-      "The languages domain, serving backend, cloud systems, and DevOps paths; we assume prior programming and object basics and zero Go experience.",
+      "The languages domain, serving backend, cloud systems, and DevOps paths; we start from absolute zero: no prior programming and no Go experience at all; prior basics only make you faster.",
       "Terminal comfort: moving between folders, running commands, and reading textual error messages; we build and run with the go tool throughout the course.",
       "No low-level systems experience needed; Go is memory-managed and type-safe, and we compare it with what you know from C# and Java whenever that helps.",
     ],
@@ -1090,7 +1090,7 @@ package main
 import "fmt"
 
 // أداة vet تلتقط ما يفوته المترجم، مثل عدم تطابق Printf:
-// fmt.Printf("%d items\n", "three") // vet: %d بوسيط سلسلة
+// fmt.Printf("%d items\\n", "three") // vet: %d بوسيط سلسلة
 
 func main() {
 	items := 3
