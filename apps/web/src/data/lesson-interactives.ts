@@ -23,6 +23,7 @@ import { langLessonInteractives } from "@/data/lesson-interactives-lang";
 import { databaseFundamentalsInteractives } from "@/data/courses/database-fundamentals/interactives";
 import { postgresqlLessonInteractives } from "@/data/courses/postgresql/interactives";
 import { computationalThinkingInteractives } from "@/data/courses/computational-thinking/interactives";
+import { computerScienceFoundationsInteractives } from "@/data/courses/computer-science-foundations/interactives";
 import { algorithmsLessonInteractives } from "@/data/courses/algorithms/interactives";
 import { dataStructuresLessonInteractives } from "@/data/courses/data-structures/interactives";
 import { discreteMathInteractives } from "@/data/courses/discrete-math/interactives";
@@ -4532,6 +4533,7 @@ export function getLessonInteractive(
     databaseFundamentalsInteractives[key] ??
     postgresqlLessonInteractives[key] ??
     computationalThinkingInteractives[key] ??
+    computerScienceFoundationsInteractives[key] ??
     algorithmsLessonInteractives[key] ??
     dataStructuresLessonInteractives[key] ??
     discreteMathInteractives[key] ??
