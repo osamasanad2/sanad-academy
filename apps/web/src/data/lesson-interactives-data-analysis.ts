@@ -6,7 +6,7 @@ import type {
 
 /**
  * Interactive simulations for every Data Analysis lesson.
- * Key: lesson slug inside the data-analysis course.
+ * Key: `data-analysis/<lesson-slug>`, as `getLessonInteractive` expects.
  * Each simulation is a clickable diagram plus a step-by-step journey
  * that walks the exact process the lesson teaches.
  */
@@ -79,7 +79,7 @@ function ix(
 }
 
 export const dataAnalysisInteractives: Record<string, LessonInteractive> = {
-  "data-analysis-mindset-workflow": ix(
+  "data-analysis/data-analysis-mindset-workflow": ix(
     "محاكاة دورة التحليل (Analysis Workflow Simulation)",
     "Analysis workflow simulation",
     "شغّل المحاكاة وتتبّع شكوى «المبيعات ضعيفة» وهي تتحول موجزًا ومقياسًا وتحليلًا وقرارًا ومتابعة، وانقر أي مرحلة لترى عملها.",
@@ -185,7 +185,7 @@ export const dataAnalysisInteractives: Record<string, LessonInteractive> = {
       ],
     ],
   ),
-  "data-types-sources-quality": ix(
+  "data-analysis/data-types-sources-quality": ix(
     "محاكاة فحص الجودة والحبة (Quality & Grain Simulation)",
     "Quality and grain simulation",
     "تتبّع جدول بنود طلبات وهو يمر بفحص الأنواع والحبة والجودة قبل أن يسمح له بأي حساب، وانقر أي فحص لترى ما يكشفه.",
@@ -291,7 +291,7 @@ export const dataAnalysisInteractives: Record<string, LessonInteractive> = {
       ],
     ],
   ),
-  "spreadsheets-excel-sheets": ix(
+  "data-analysis/spreadsheets-excel-sheets": ix(
     "محاكاة جدول محوري (Pivot Table Simulation)",
     "Pivot table simulation",
     "شغّل المحاكاة وحوّل جدول طلبات خامًا إلى محوري مدينة × قناة بصيغ مشروطة، وانقر أي خطوة لترى صيغتها.",
@@ -397,7 +397,7 @@ export const dataAnalysisInteractives: Record<string, LessonInteractive> = {
       ],
     ],
   ),
-  "python-pandas-foundations": ix(
+  "data-analysis/python-pandas-foundations": ix(
     "محاكاة أول DataFrame (First DataFrame Simulation)",
     "First DataFrame simulation",
     "تتبّع ملف CSV وهو يصبح DataFrame مفحوصًا بأعمدة مشتقة وتجميع مدينة، وانقر أي مرحلة لترى فحصها.",
@@ -503,7 +503,7 @@ export const dataAnalysisInteractives: Record<string, LessonInteractive> = {
       ],
     ],
   ),
-  "selecting-filtering-sorting-pandas": ix(
+  "data-analysis/selecting-filtering-sorting-pandas": ix(
     "محاكاة قناع منطقي وتجميع (Mask & Groupby Simulation)",
     "Mask and groupby simulation",
     "شغّل المحاكاة وراقب قناعًا مركبًا يختار طلبات مدفوعة ثم groupby يبني تقرير قنوات، وانقر أي مرحلة لترى قاعدتها.",
@@ -609,7 +609,7 @@ export const dataAnalysisInteractives: Record<string, LessonInteractive> = {
       ],
     ],
   ),
-  "sql-for-analysis": ix(
+  "data-analysis/sql-for-analysis": ix(
     "محاكاة استعلام تحليلي (Analytical Query Simulation)",
     "Analytical query simulation",
     "تتبّع سؤال نمو شهري وهو يتحول CTE ودالة نافذة ونتيجة pandas، وانقر أي خطوة لترى منطقها.",
@@ -715,7 +715,7 @@ export const dataAnalysisInteractives: Record<string, LessonInteractive> = {
       ],
     ],
   ),
-  "jupyter-reproducible-workflow": ix(
+  "data-analysis/jupyter-reproducible-workflow": ix(
     "محاكاة إعادة إنتاج دفتر (Notebook Reproducibility Simulation)",
     "Notebook reproducibility simulation",
     "شغّل المحاكاة وراقب دفترًا فوضويًا يتحول قصة قابلة لإعادة التشغيل من الصفر، وانقر أي مرحلة لترى قاعدتها.",
@@ -821,7 +821,7 @@ export const dataAnalysisInteractives: Record<string, LessonInteractive> = {
       ],
     ],
   ),
-  "data-cleaning-missing-duplicates": ix(
+  "data-analysis/data-cleaning-missing-duplicates": ix(
     "محاكاة تنظيف موثق (Documented Cleaning Simulation)",
     "Documented cleaning simulation",
     "تتبّع جدولًا ملوثًا وهو يمر بتشخيص مفقود وتكرار وشاذ إلى جدول نظيف بسجل قرارات، وانقر أي مرحلة لترى علاجها.",
@@ -927,7 +927,7 @@ export const dataAnalysisInteractives: Record<string, LessonInteractive> = {
       ],
     ],
   ),
-  "text-dates-categorical-cleaning": ix(
+  "data-analysis/text-dates-categorical-cleaning": ix(
     "محاكاة توحيد نص وتاريخ (Text & Date Standardisation Simulation)",
     "Text and date standardisation simulation",
     "شغّل المحاكاة وراقب مدنًا متفتتة وأسعارًا ملوثة وتواريخ مختلطة تتوحد أعمدة نظيفة، وانقر أي تحويل لترى تحققه.",
@@ -1033,7 +1033,7 @@ export const dataAnalysisInteractives: Record<string, LessonInteractive> = {
       ],
     ],
   ),
-  "merging-reshaping-pivot": ix(
+  "data-analysis/merging-reshaping-pivot": ix(
     "محاكاة ربط وتشكيل (Join & Reshape Simulation)",
     "Join and reshape simulation",
     "تتبّع طلبات وعملاء يرتبطان بتحقق حبة ثم يتحولان محورًا وإذابة بلا فقد، وانقر أي مرحلة لترى حارسها.",
@@ -1139,7 +1139,7 @@ export const dataAnalysisInteractives: Record<string, LessonInteractive> = {
       ],
     ],
   ),
-  "eda-exploratory-analysis": ix(
+  "data-analysis/eda-exploratory-analysis": ix(
     "محاكاة استكشاف منضبط (Disciplined EDA Simulation)",
     "Disciplined EDA simulation",
     "شغّل المحاكاة من أسئلة مكتوبة إلى توزيعات ومقارنات وفرضيات قابلة للاختبار، وانقر أي فحص لترى سؤاله.",
@@ -1245,7 +1245,7 @@ export const dataAnalysisInteractives: Record<string, LessonInteractive> = {
       ],
     ],
   ),
-  "descriptive-statistics": ix(
+  "data-analysis/descriptive-statistics": ix(
     "محاكاة مركز وانتشار وذيل (Centre, Spread & Tail Simulation)",
     "Centre, spread, and tail simulation",
     "تتبّع أزمنة توصيل وهي توصف بوسيط وانتشار ومئوي 95 بدل متوسط يتيم، وانقر أي مقياس لترى سؤاله.",
@@ -1351,7 +1351,7 @@ export const dataAnalysisInteractives: Record<string, LessonInteractive> = {
       ],
     ],
   ),
-  "distributions-correlation": ix(
+  "data-analysis/distributions-correlation": ix(
     "محاكاة شكل وارتباط ومختلط (Shape, Correlation & Confounder Simulation)",
     "Shape, correlation, and confounder simulation",
     "شغّل المحاكاة من شكل توزيع إلى ارتباط قوي ثم متغير مختلط يفسره، وانقر أي مرحلة لترى فخها.",
@@ -1457,7 +1457,7 @@ export const dataAnalysisInteractives: Record<string, LessonInteractive> = {
       ],
     ],
   ),
-  "data-visualization-essentials": ix(
+  "data-analysis/data-visualization-essentials": ix(
     "محاكاة رسم صادق ومضلل (Honest vs Misleading Chart Simulation)",
     "Honest vs misleading chart simulation",
     "تتبّع رقم مبيعات واحدًا وهو يرسم مضللًا بمحور مقطوع ثم صادقًا موثقًا، وانقر أي عنصر لترى قاعدته.",
@@ -1563,7 +1563,7 @@ export const dataAnalysisInteractives: Record<string, LessonInteractive> = {
       ],
     ],
   ),
-  "segmentation-cohorts-funnels": ix(
+  "data-analysis/segmentation-cohorts-funnels": ix(
     "محاكاة شرائح وفوج وقمع (Segment, Cohort & Funnel Simulation)",
     "Segment, cohort, and funnel simulation",
     "شغّل المحاكاة من عملاء متجانسين ظاهريًا إلى أبطال ونائمين وفوج وقمع متسرب، وانقر أي مرحلة لترى إجراءها.",
@@ -1669,7 +1669,7 @@ export const dataAnalysisInteractives: Record<string, LessonInteractive> = {
       ],
     ],
   ),
-  "time-series-trends": ix(
+  "data-analysis/time-series-trends": ix(
     "محاكاة اتجاه وموسمية وضجيج (Trend, Seasonality & Noise Simulation)",
     "Trend, seasonality, and noise simulation",
     "تتبّع إيرادًا يوميًا متذبذبًا وهو يفصل اتجاهًا وموسمية أسبوعية ونموًا سنويًا، وانقر أي طبقة لترى قراءتها.",
@@ -1775,7 +1775,7 @@ export const dataAnalysisInteractives: Record<string, LessonInteractive> = {
       ],
     ],
   ),
-  "ab-testing-experiments": ix(
+  "data-analysis/ab-testing-experiments": ix(
     "محاكاة تجربة A/B منضبطة (Disciplined A/B Test Simulation)",
     "Disciplined A/B test simulation",
     "شغّل المحاكاة من فرضية وحجم عينة إلى توزيع عشوائي وقراءة فترة ثقة وحراسة، وانقر أي مرحلة لترى حارسها.",
@@ -1881,7 +1881,7 @@ export const dataAnalysisInteractives: Record<string, LessonInteractive> = {
       ],
     ],
   ),
-  "regression-forecasting-intro": ix(
+  "data-analysis/regression-forecasting-intro": ix(
     "محاكاة انحدار وتسرب (Regression & Leakage Simulation)",
     "Regression and leakage simulation",
     "تتبّع نموذج خصم وقيمة طلب من تقسيم زمني وتقييم خط أساس إلى كشف تسرب، وانقر أي مرحلة لترى حارسها.",
@@ -1987,7 +1987,7 @@ export const dataAnalysisInteractives: Record<string, LessonInteractive> = {
       ],
     ],
   ),
-  "dashboards-reporting-automation": ix(
+  "data-analysis/dashboards-reporting-automation": ix(
     "محاكاة خط تقرير آلي (Automated Report Pipeline Simulation)",
     "Automated report pipeline simulation",
     "شغّل المحاكاة وراقب تقريرًا آليًا بفحوص جودة توقف تسليمًا فاسدًا وتنبيهًا ذكيًا، وانقر أي مرحلة لترى حارسها.",
@@ -2093,7 +2093,7 @@ export const dataAnalysisInteractives: Record<string, LessonInteractive> = {
       ],
     ],
   ),
-  "storytelling-ethics-privacy": ix(
+  "data-analysis/storytelling-ethics-privacy": ix(
     "محاكاة قصة قرار أخلاقية (Ethical Decision Story Simulation)",
     "Ethical decision story simulation",
     "تتبّع رقمًا وهو يتحول قصة قرار بحدود وخصوصية محمية بدل عرض مضلل، وانقر أي عنصر لترى قاعدته.",
@@ -2199,7 +2199,7 @@ export const dataAnalysisInteractives: Record<string, LessonInteractive> = {
       ],
     ],
   ),
-  "capstone-data-analysis-project": ix(
+  "data-analysis/capstone-data-analysis-project": ix(
     "محاكاة مشروع ختامي كامل (Complete Capstone Simulation)",
     "Complete capstone simulation",
     "شغّل المحاكاة عبر مراحل المشروع الست من موجز إلى روبرك وشهادة، وانقر أي مرحلة لترى دليل قبولها.",

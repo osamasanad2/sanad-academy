@@ -19,7 +19,7 @@ export function RichText({ text }: RichTextProps) {
         ) {
           return (
             <code
-              className="mx-0.5 inline-block rounded-sm bg-surface-strong px-1.5 py-0.5 font-mono text-[0.875em] font-semibold text-primary"
+              className="mx-0.5 inline-block max-w-full break-words rounded-sm bg-surface-strong px-1.5 py-0.5 align-baseline font-mono text-[0.875em] font-semibold leading-snug text-primary [overflow-wrap:anywhere]"
               dir="ltr"
               key={index}
             >
