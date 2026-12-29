@@ -672,12 +672,12 @@ search {'per_user': '60/min'}`,
         code: {
           language: "python",
           snippet:
-            "# رسم دورة حياة مفتاح API\nkey_record = {\n  'id': 'key_123', 'hash': 'sha256-of-key-stored-only',\n  'scopes': ['orders:read'], 'environment': 'production',\n  'expires': '2027-01-01', 'last_used': None, 'revoked': False,\n}\n# Show plaintext once at creation; rotate with overlap; revoke instantly",
+            "# رسم دورة حياة مفتاح API\nkey_record = {\n  'id': 'key_123', 'hash': 'sha256-of-key-stored-only',\n  'scopes': ['orders:read'], 'environment': 'production',\n  'expires': '2027-01-01', 'last_used': None, 'revoked': False,\n}\n# Show plaintext once at creation; rotate with overlap; revoke instantly\nprint(key_record[\"scopes\"], key_record[\"environment\"], \"revoked:\", key_record[\"revoked\"])",
           explanation: {
             ar: "مفتاح مجزأ التخزين ضيق النطاق قابل تدوير وإلغاء.",
             en: "Hashed-storage, narrow-scope key, rotatable and revocable.",
           },
-          expectedOutput: "orders:read only",
+          expectedOutput: "['orders:read'] production revoked: False",
         },
         callout: {
           kind: "tip",
