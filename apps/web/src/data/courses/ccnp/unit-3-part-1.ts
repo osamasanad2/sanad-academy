@@ -69,6 +69,8 @@ export const ccnpUnit3Part1Lessons: CourseLesson[] = [
             ar: "سياسة مسار لكل تطبيق قبل توقيع عقود روابط.",
             en: "Per-application path policy before signing link contracts.",
           },
+          expectedOutput:
+            "Policy applied: Voice on measured-cleanest link (delay 42ms, jitter 6ms); ERP on MPLS; backup path provider-diverse",
         },
         table: {
           title: { ar: "خيارات WAN (WAN Options)", en: "WAN options" },
@@ -1192,6 +1194,46 @@ export const ccnpUnit3Part1Lessons: CourseLesson[] = [
               cellsEn: ["Transport", "Usually UDP", "TCP"],
             },
           ],
+        },
+      },
+      {
+        title: {
+          ar: "سيناريو سهل أولًا: حماية عقل الجهاز — CoPP وuRPF ومستويات الحركة الثلاثة (Control-Plane Policing & uRPF)",
+          en: "Easy scenario first: protecting the device's brain — CoPP, uRPF, and the three traffic planes",
+        },
+        paragraphs: {
+          ar: [
+            "جهاز واحد في مختبرك يستقبل نوعين من الحركة: حركة تمرّ عبره (Data Plane) وحركة موجّهة إليه هو — تسجيل دخول، OSPF، SNMP — وهي مستوى التحكم والإدارة (Control/Management Plane). لو أغرق أحدهما عقل الجهاز (CPU) بطلبات موجّهة إليه، توقّف التوجيه كله رغم سلامة الروابط. CoPP (Control Plane Policing) يضع سقف معدل لكل نوع حركة تحكم، وuRPF (Unicast Reverse Path Forwarding) يرفض حزمة مصدرها مستحيل من تلك الواجهة — كحزمة تدّعي أنها من شبكتك الداخلية قادمة من الإنترنت.",
+            "شرح سطرًا سطرًا: (1) class-map يصنّف حركة التحكم المشروعة كـBGP وOSPF. (2) policy-map يحدّ معدلها بـpolice حتى لا تخنق المعالج. (3) control-plane ثم service-policy input يطبّق السياسة على عقل الجهاز نفسه. (4) ip verify unicast source reachable-via rx على واجهة الإنترنت يفعّل uRPF الصارم: المصدر يجب أن يكون قابلًا للوصول عودةً من الواجهة نفسها. في مختبرك أرسل سيل ICMP إلى الجهاز نفسه وراقب عدّادات police تسقط الفائض بينما يستمر التوجيه.",
+            "ثم توسّع: افصل الإدارة في VRF إدارة خاص وقائمة ACL لمحطات الإدارة فقط، وعطّل الخدمات غير المستخدمة، واجعل SNMPv3 وSSH وحدهما أبواب الإدارة. تقسيم المستويات الثلاثة هو أساس تحصين أي جهاز شبكة.",
+          ],
+          en: [
+            "One device in your lab receives two kinds of traffic: traffic passing through it (data plane) and traffic addressed to itself — logins, OSPF, SNMP — the control/management plane. Flood the device's CPU with traffic to itself and all forwarding stops despite healthy links. CoPP rate-limits each control-traffic class, and uRPF drops packets whose source is impossible on that interface — like a packet claiming to be from your LAN arriving from the Internet.",
+            "Line by line: (1) class-map classifies legitimate control traffic such as BGP and OSPF. (2) policy-map police-limits its rate so it cannot choke the CPU. (3) control-plane with service-policy input applies the policy to the device's own brain. (4) ip verify unicast source reachable-via rx on the Internet interface enables strict uRPF: the source must be reachable back via that same interface. In your lab, flood the device itself with ICMP and watch police counters drop the excess while forwarding continues.",
+            "Then expand: separate management into a dedicated management VRF with an ACL for admin stations only, disable unused services, and let SNMPv3 and SSH be the only management doors. Separating the three planes is the foundation of network-device hardening.",
+          ],
+        },
+        code: {
+          language: "ios",
+          snippet:
+            "class-map match-any CM-CONTROL\n match protocol bgp\n match protocol ospf\npolicy-map PM-COPP\n class CM-CONTROL\n  police 1000000 conform-action transmit exceed-action drop\ncontrol-plane\n service-policy input PM-COPP\ninterface GigabitEthernet0/1\n description Internet edge\n ip verify unicast source reachable-via rx\n! Verify\nshow policy-map control-plane\nshow ip interface GigabitEthernet0/1 | include uRPF",
+          explanation: {
+            ar: "exceeded تعني أن الفائض أُسقط حمايةً للمعالج، وuRPF الصارم مفعّل على الحافة.",
+            en: "Exceeded means excess was dropped to protect the CPU, and strict uRPF is on at the edge.",
+          },
+          expectedOutput:
+            "Control Plane\n\n Service-policy input: PM-COPP\n\n  Class-map: CM-CONTROL (match-any)\n    police: rate 1000000 bps, burst 31250 bytes\n      conformed 4210 packets, exceeded 137 packets\n\n  uRPF is enabled (strict mode)",
+        },
+        callout: {
+          kind: "security",
+          title: {
+            ar: "سطح الهجوم والدفاع — مختبر مصرح فقط (Attack Surface & Defense — Authorized Lab Only)",
+            en: "Attack surface & defense — authorized lab only",
+          },
+          body: {
+            ar: "سطح الهجوم: إغراق مستوى التحكم أو تزوير المصدر (IP Spoofing) لتعطيل الجهاز أو تجاوز ACLs. الدفاع: CoPP وuRPF وإدارة منفصلة وخدمات مقيدة. اختبر الإغراق فقط على أجهزتك في مختبر معزول مصرح.",
+            en: "Attack surface: control-plane flooding or IP spoofing to disable the device or bypass ACLs. Defense: CoPP, uRPF, separate management, restricted services. Test flooding only on your own devices in an isolated authorized lab.",
+          },
         },
       },
     ],

@@ -824,6 +824,46 @@ export const ccnpUnit2Part1Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "سيناريو سهل أولًا: مصادقة OSPF وBFD — جاران لا يثقان بأي عابر (OSPF Authentication & BFD)",
+          en: "Easy scenario first: OSPF authentication and BFD — neighbors that trust no passer-by",
+        },
+        paragraphs: {
+          ar: [
+            "تخيّل موجّهين فقط في مختبرك: R1 وR2 متجاوران (Adjacency) ويتبادلان مسارات OSPF. المشكلة البسيطة: أي جهاز يصل إلى الرابط نفسه قد يحاول الانضمام وإعلان مسارات كاذبة. الحل بطبقتين: مصادقة تشفيرية (Cryptographic Authentication) بمفتاح مشترك وسلسلة مفاتيح (Key Chain) قابلة للتدوير، وكشف فشل سريع BFD (Bidirectional Forwarding Detection) يلاحظ موت الجار في أجزاء الثانية بدل انتظار مؤقّت OSPF الطويل.",
+            "شرح سطرًا سطرًا: (1) key chain يعرّف مجموعة مفاتيح باسم واحد. (2) key 1 هو المفتاح الأول وkey-string سرّه — في الإنتاج يُدار بسرّية ولا يُكتب في وثائق عامة. (3) ip ospf authentication key-chain على الواجهة يفرض المصادقة على كل حزم OSPF منها. (4) bfd interval يرسل نبضات كل 300ms ويعلن الفشل بعد 3 نبضات ضائعة. (5) ip ospf bfd يربط OSPF بـBFD فيسقط التجاور فورًا عند موت الرابط. غيّر قيمة واحدة في مختبرك — احذف المفتاح من R2 — ولاحظ أن التجاور لا يقوم أصلًا: هذا هو الدرس.",
+            "ثم توسّع: دوّر المفاتيح بمواعيد send-lifetime/accept-lifetime متداخلة حتى لا ينقطع التجاور أثناء التدوير، وعمّم المصادقة على مستوى المنطقة (Area Authentication) لا واجهة واجهة حتى لا تُنسى واجهة. تحقق دائمًا قبل/بعد بـshow ip ospf neighbor وshow bfd neighbors.",
+          ],
+          en: [
+            "Imagine only two routers in your lab: R1 and R2 adjacent, exchanging OSPF routes. The simple problem: any device reaching that link could try to join and advertise false routes. Two layers fix it: cryptographic authentication with a shared key in a rotatable key chain, and BFD fast failure detection noticing a dead neighbor in fractions of a second instead of waiting for OSPF timers.",
+            "Line by line: (1) key chain names a set of keys. (2) key 1 is the first key and key-string its secret — in production it is managed secretly, never in public docs. (3) ip ospf authentication key-chain on the interface enforces authentication on every OSPF packet from it. (4) bfd interval sends hellos every 300ms and declares failure after 3 misses. (5) ip ospf bfd ties OSPF to BFD so adjacency drops instantly when the link dies. Change one value in your lab — remove the key from R2 — and watch adjacency never form: that is the lesson.",
+            "Then expand: rotate keys with overlapping send-lifetime/accept-lifetime so adjacency survives rotation, and apply authentication per area, not per interface, so none is forgotten. Always verify before/after with show ip ospf neighbor and show bfd neighbors.",
+          ],
+        },
+        code: {
+          language: "ios",
+          snippet:
+            "! R1 and R2 (same key on both, lab only)\nkey chain OSPF-KEYS\n key 1\n  key-string LAB-SECRET-CHANGE-ME\ninterface GigabitEthernet0/0\n ip ospf authentication key-chain OSPF-KEYS\n bfd interval 300 min_rx 300 multiplier 3\n ip ospf bfd\n! Verify\nshow ip ospf neighbor\nshow bfd neighbors",
+          explanation: {
+            ar: "المصادقة تمنع الجار المزيّف، وBFD يكشف موت الجار الحقيقي بسرعة؛ FULL وUp هما علامتا النجاح.",
+            en: "Authentication stops a fake neighbor; BFD detects a real neighbor's death fast. FULL and Up are the success marks.",
+          },
+          expectedOutput:
+            "Neighbor ID     Pri   State           Dead Time   Address         Interface\n2.2.2.2           1   FULL/DR         00:00:31    10.0.12.2       GigabitEthernet0/0\n\nOurAddr        NeighAddr      LD/RD     RH/RS     Holdown(mult)  State     Int\n10.0.12.1      10.0.12.2      1/1       Up        900(3)         Up        Gi0/0",
+        },
+        callout: {
+          kind: "security",
+          title: {
+            ar: "سطح الهجوم والدفاع — مختبر مصرح فقط (Attack Surface & Defense — Authorized Lab Only)",
+            en: "Attack surface & defense — authorized lab only",
+          },
+          body: {
+            ar: "سطح الهجوم: حقن إعلانات OSPF (LSA) أو تجاور مزيّف يعيد توجيه الحركة. الدفاع: مصادقة تشفيرية على كل واجهة، واجهات Passive حيث لا جيران، ومراقبة تغيّر التجاور في السجلات. جرّب الهجوم والدفاع فقط داخل مختبرك المعزول أو شبكة لديك تصريح صريح بها.",
+            en: "Attack surface: injected OSPF LSAs or a fake adjacency reroutes traffic. Defense: cryptographic authentication on every interface, passive interfaces where no neighbors belong, and adjacency-change logging. Try attack and defense only inside your isolated lab or a network you are explicitly authorized to test.",
+          },
+        },
+      },
     ],
     pitfalls: [
       {

@@ -1089,6 +1089,8 @@ export const ccnpUnit1Part2Lessons: CourseLesson[] = [
             ar: "اختبارات قبول بنتائج متوقعة قبل البناء، لا انطباعات بعده.",
             en: "Acceptance tests with expected results before building, not impressions after.",
           },
+          expectedOutput:
+            "Acceptance log: 6/6 passed — Guest->Finance denied, bundle and DIST-1 failures survived, rogue DHCP rejected and logged",
         },
         table: {
           title: { ar: "روبرك المشروع (Project Rubric)", en: "Project rubric" },
@@ -1166,6 +1168,46 @@ export const ccnpUnit1Part2Lessons: CourseLesson[] = [
             "Build a full one-building model in Packet Tracer: two access and two distribution switches with LACP bundles, crossed HSRP gateways, departments, voice, and guests. Configure layer by layer with documented verification after each, then run the six acceptance tests in order and record results against expectations.",
             "Any failing test is diagnosed from the last changed layer, fixed, rerun alone, then previous tests rerun to confirm nothing broke. Save the simulation file and test log with the project report.",
           ],
+        },
+      },
+      {
+        title: {
+          ar: "سيناريو سهل أولًا: تقسيم الشبكة إلى مناطق ثقة (Network Segmentation & Zero Trust)",
+          en: "Easy scenario first: segmenting the network into trust zones",
+        },
+        paragraphs: {
+          ar: [
+            "قسم ضيوف وقسم مالية على الشبكة نفسها في مختبرك: فصل VLAN وحده لا يمنع الضيف من الوصول إلى المالية عبر البوابة. التقسيم (Segmentation) الحقيقي ثلاث طبقات: تقسيم كبير (Macro-Segmentation) بمناطق/VRF منفصلة — ضيوف، مستخدمون، خوادم، إدارة — وتقسيم دقيق (Micro-Segmentation) بسياسات هوية لكل تطبيق، ومنطقة عازلة DMZ للخدمات المكشوفة للإنترنت بحيث لا يصل اختراقها إلى الداخل. مبدأ الثقة الصفرية (Zero Trust): لا ثقة ضمنية لمجرد أن الجهاز داخل المبنى؛ كل وصول يُتحقق ويُصرّح.",
+            "شرح سطرًا سطرًا: (1) ip vrf GUEST يعزل جدول توجيه الضيوف. (2) ip vrf forwarding GUEST على واجهة الضيوف يضعها في عزلها. (3) ACL من الضيوف تسمح بالإنترنت وتمنع الشبكات الداخلية صراحة. (4) show ip route vrf GUEST يثبت أن الضيف لا يرى مسارات المالية أصلًا — غياب المسار أقوى من منع ACL وحده. في مختبرك حاول ping من الضيف إلى المالية ووثّق الفشل كاختبار قبول.",
+            "ثم توسّع: اربط السياسة بهوية المستخدم والجهاز عبر 802.1X، وراقب الحركة بين المناطق بـNetFlow، واجعل كل منطقة جديدة قرارًا موثقًا بمالك وسبب. التقسيم الجيد يحوّل اختراق جهاز واحد من كارثة مؤسسة إلى حادث محصور.",
+          ],
+          en: [
+            "A guest department and a finance department on the same lab network: VLAN separation alone does not stop a guest reaching finance through the gateway. Real segmentation has three layers: macro-segmentation with separate zones/VRFs — guests, users, servers, management — micro-segmentation with identity policy per application, and a DMZ for Internet-facing services so breaching them cannot reach inside. Zero trust: no implicit trust just because a device is inside the building; every access is verified and authorized.",
+            "Line by line: (1) ip vrf GUEST isolates the guest routing table. (2) ip vrf forwarding GUEST on the guest interface places it in that isolation. (3) A guest ACL allows Internet and explicitly denies internal networks. (4) show ip route vrf GUEST proves guests see no finance routes at all — a missing route is stronger than an ACL deny alone. In your lab, ping finance from a guest and document the failure as an acceptance test.",
+            "Then expand: tie policy to user and device identity via 802.1X, monitor inter-zone traffic with NetFlow, and make every new zone a documented decision with an owner and reason. Good segmentation turns one device's compromise from an enterprise disaster into a contained incident.",
+          ],
+        },
+        code: {
+          language: "ios",
+          snippet:
+            "ip vrf GUEST\n rd 65001:100\ninterface Vlan99\n description Guest zone\n ip vrf forwarding GUEST\n ip address 10.10.99.1 255.255.255.0\nip access-list extended GUEST-OUT\n deny ip 10.10.99.0 0.0.0.255 10.0.0.0 0.255.255.255\n permit ip 10.10.99.0 0.0.0.255 any\n! Verify: no finance route exists for guests\nshow ip route vrf GUEST",
+          explanation: {
+            ar: "جدول الضيوف فيه شبكتهم وطريق الإنترنت فقط؛ لا مسار للمالية أصلًا.",
+            en: "The guest table holds only their network and the Internet path; no finance route exists.",
+          },
+          expectedOutput:
+            "Gateway of last resort is 198.51.100.1 to network 0.0.0.0\n\nC    10.10.99.0/24 is directly connected, Vlan99\nS*   0.0.0.0/0 [1/0] via 198.51.100.1",
+        },
+        callout: {
+          kind: "security",
+          title: {
+            ar: "سطح الهجوم والدفاع — مختبر مصرح فقط (Attack Surface & Defense — Authorized Lab Only)",
+            en: "Attack surface & defense — authorized lab only",
+          },
+          body: {
+            ar: "سطح الهجوم: حركة جانبية (Lateral Movement) من جهاز مخترق إلى كل المؤسسة. الدفاع: تقسيم مناطق وVRF وDMZ وسياسات هوية ومراقبة بين المناطق. صمّم واختبر في مختبر مصرح فقط.",
+            en: "Attack surface: lateral movement from one compromised device to the whole enterprise. Defense: zone segmentation, VRFs, DMZ, identity policy, inter-zone monitoring. Design and test in an authorized lab only.",
+          },
         },
       },
     ],

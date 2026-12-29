@@ -11,7 +11,13 @@ export const lessonVideos: Record<string, Record<string, string>> = {
   "mini-antigravity": {},
   "mini-ai-website": {},
   "mini-ai-income": {},
-  "mini-claude-code": {},
+  // Claude Code: intro is public on YouTube (playlist PLaO2grzucNZk).
+  // Lessons 1-4 long videos are rendered locally but not yet uploaded to
+  // YouTube (only Shorts are public); add their IDs here once uploaded.
+  // After the 16-lesson expansion (PR #161) merges, re-check lesson slugs.
+  "mini-claude-code": {
+    intro: "RZqWrkoWzd0",
+  },
   "mini-automation": {},
   "mini-ai-design": {},
   html: {

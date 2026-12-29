@@ -1097,6 +1097,44 @@ export const linuxUnit3Part1Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        "title": {
+          "ar": "سيناريو سهل أولًا: التحكم الإلزامي MAC — SELinux وAppArmor وauditd وسلامة الملفات (MAC, auditd & Integrity)",
+          "en": "Easy scenario first: mandatory access control — SELinux, AppArmor, auditd, and file integrity"
+        },
+        "paragraphs": {
+          "ar": [
+            "خادم ويب واحد في مختبرك اختُرقت خدمته. الأذونات العادية تقول إن عملية الويب تستطيع قراءة ما يملكه مستخدمها — ومنه ربما مفاتيح. التحكم الإلزامي MAC (Mandatory Access Control) طبقة فوق الأذونات: سياسة نظام تحصر كل عملية في ما تحتاجه مهما طلبت. SELinux في عائلة RHEL بسياقات ووسوم، وAppArmor في Ubuntu/Debian بملفات تعريف مسارات؛ وauditd يسجّل أحداث النواة الأمنية، وAIDE يبصم الملفات المهمة ليكشف تغيّرها، وLynis يدقق التحصين بقائمة فحص.",
+            "شرح سطرًا سطرًا: (1) aa-status يعرض ملفات AppArmor المحمّلة وحالتها enforce أو complain. (2) getenforce وsestatus مقابلاهما في SELinux. (3) ausearch -m avc يبحث رفض MAC في سجل auditd. (4) aide --check يقارن بصمات اليوم بخط الأساس. ابدأ في مختبرك بوضع complain لتتعلم ما ستحظره السياسة قبل فرضها، ثم انتقل إلى enforce.",
+            "ثم توسّع: لا تعطّل MAC عند أول رفض؛ اقرأ الرفض وعدّل السياسة بدقة، واجعل auditd يراقب ملفات حساسة كـ/etc/passwd، وجدول AIDE وLynis دوريًا. تحصين بلا طبقة MAC يعتمد على كمال كل خدمة، ولا خدمة كاملة."
+          ],
+          "en": [
+            "One lab web server's service is compromised. Ordinary permissions say the web process can read what its user owns — possibly including keys. Mandatory access control is a layer above permissions: system policy confines each process to what it needs whatever it requests. SELinux in the RHEL family uses contexts and labels; AppArmor in Ubuntu/Debian uses path profiles; auditd records kernel security events, AIDE fingerprints important files to detect change, and Lynis audits hardening with a checklist.",
+            "Line by line: (1) aa-status shows loaded AppArmor profiles and enforce vs complain state. (2) getenforce and sestatus are the SELinux counterparts. (3) ausearch -m avc searches MAC denials in the auditd log. (4) aide --check compares today's fingerprints to baseline. Start in your lab in complain mode to learn what policy would block before enforcing, then move to enforce.",
+            "Then expand: never disable MAC at the first denial; read the denial and adjust policy precisely, have auditd watch sensitive files like /etc/passwd, and schedule AIDE and Lynis periodically. Hardening without a MAC layer depends on every service being perfect, and no service is."
+          ]
+        },
+        "code": {
+          "language": "bash",
+          "snippet": "# Ubuntu/Debian: حالة AppArmor\nsudo aa-status | head -n 5\n# RHEL family counterpart:\n# getenforce && sestatus\n# رفض MAC في سجل auditd\nsudo ausearch -m avc -ts today 2>/dev/null | head -n 5\n# سلامة ملفات مهمة مقابل خط أساس\nsudo aide --check 2>/dev/null | tail -n 5",
+          "explanation": {
+            "ar": "40 ملفًا مفروضًا و2 في وضع تعلّم، وسلامة الملفات مطابقة لخط الأساس.",
+            "en": "40 profiles enforced and 2 in learning mode, and file integrity matches baseline."
+          },
+          "expectedOutput": "apparmor module is loaded.\n42 profiles are loaded.\n40 profiles are in enforce mode.\n2 profiles are in complain mode.\nAIDE found NO differences between database and filesystem. Looks okay!!"
+        },
+        "callout": {
+          "kind": "security",
+          "title": {
+            "ar": "زاوية الأمن — مختبرك أو خادمك المصرح فقط (Security Angle — Your Lab or Authorized Server Only)",
+            "en": "Security angle — your lab or authorized server only"
+          },
+          "body": {
+            "ar": "سطح الهجوم: خدمة مخترقة تتجول بحرية مستخدمها وتعدّل ملفات نظام بصمت. الدفاع: MAC مفروض وauditd وبصمات سلامة وتدقيق دوري على أنظمتك المصرحة فقط.",
+            "en": "Attack surface: a compromised service roaming with its user's freedom and silently modifying system files. Defense: enforced MAC, auditd, integrity fingerprints, periodic audit on your authorized systems only."
+          }
+        }
+      },
     ],
     pitfalls: [
       {
