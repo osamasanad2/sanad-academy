@@ -18,6 +18,7 @@ import { androidKotlinInteractives } from "@/data/lesson-interactives-android-ko
 import { iosSwiftInteractives } from "@/data/lesson-interactives-ios-swift";
 import { uiUxInteractives } from "@/data/lesson-interactives-ui-ux";
 import { socLessonInteractives } from "@/data/courses/soc-incident-response/interactives";
+import { networkingFundamentalsInteractives } from "@/data/courses/networking-fundamentals/interactives";
 import { aiFundamentalsInteractives } from "@/data/courses/ai-fundamentals/interactives";
 import { ethicalSecurityLabsInteractives } from "@/data/lesson-interactives-ethical";
 import { langLessonInteractives } from "@/data/lesson-interactives-lang";
@@ -4447,6 +4448,7 @@ export const lessonInteractives: Record<string, LessonInteractive> = {
   ...backendInteractives,
   "networking-fundamentals/osi-tcp-ip-layers": osi,
   "networking-fundamentals/networking-mental-model": packetJourney,
+  ...networkingFundamentalsInteractives,
   "linux/filesystem-hierarchy": fhs,
   "linux/text-processing-pipes": pipes,
   ...cloudSecurityInteractives,
@@ -4531,6 +4533,7 @@ export function getLessonInteractive(
     iosSwiftInteractives[key] ??
     uiUxInteractives[key] ??
     socLessonInteractives[key] ??
+    networkingFundamentalsInteractives[key] ??
     ethicalSecurityLabsInteractives[key] ??
     langLessonInteractives[key] ??
     databaseFundamentalsInteractives[key] ??
