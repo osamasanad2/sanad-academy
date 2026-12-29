@@ -151,7 +151,7 @@ export const dataVisualizationUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            'import numpy as np\nproducts = ["Coffee", "Tea", "Juice"]\ny2025 = [70, 50, 60]\ny2026 = [85, 55, 58]\nx = np.arange(len(products))\nfig, ax = plt.subplots()\nax.bar(x - 0.2, y2025, width=0.4, label="2025", color="#c9c9c9")\nax.bar(x + 0.2, y2026, width=0.4, label="2026", color="#2a7f62")\nax.set_xticks(x, products)\nax.legend()\nax.set_title("Sales by product and year")\nfig.savefig("bars-grouped.png")\nprint("saved bars-grouped.png")',
+            "import matplotlib.pyplot as plt\nimport numpy as np\nproducts = [\"Coffee\", \"Tea\", \"Juice\"]\ny2025 = [70, 50, 60]\ny2026 = [85, 55, 58]\nx = np.arange(len(products))\nfig, ax = plt.subplots()\nax.bar(x - 0.2, y2025, width=0.4, label=\"2025\", color=\"#c9c9c9\")\nax.bar(x + 0.2, y2026, width=0.4, label=\"2026\", color=\"#2a7f62\")\nax.set_xticks(x, products)\nax.legend()\nax.set_title(\"Sales by product and year\")\nfig.savefig(\"bars-grouped.png\")\nprint(\"saved bars-grouped.png\")",
           explanation: {
             ar: "(1) NumPy للحساب الرقمي. (2) الفئات. (3)(4) قيم السنتين. (5) مواضع 0 و1 و2. (6) لوحة ومحاور. (7) أعمدة 2025 مزاحة يسارًا. (8) أعمدة 2026 يمينًا بلون قوي. (9) أسماء الفئات تحت المواضع. (10) وسيلة إيضاح. (11) عنوان. (12) حفظ. (13) تأكيد.",
             en: "(1) NumPy for numeric work. (2) Categories. (3)(4) Two years' values. (5) Positions 0,1,2. (6) Figure/axes. (7) 2025 bars shifted left. (8) 2026 bars right in strong color. (9) Category names under positions. (10) Legend. (11) Title. (12) Save. (13) Confirm.",
@@ -177,7 +177,7 @@ export const dataVisualizationUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            'branches = ["A", "B"]\ncoffee = [60, 40]\ntea = [30, 50]\nfig, ax = plt.subplots()\nax.bar(branches, coffee, label="Coffee", color="#2a7f62")\nax.bar(branches, tea, bottom=coffee, label="Tea", color="#e0a458")\nax.legend()\nax.set_title("Sales mix by branch")\nfig.savefig("bars-stacked.png")\nprint("Branch A total:", coffee[0] + tea[0])',
+            "import matplotlib.pyplot as plt\nbranches = [\"A\", \"B\"]\ncoffee = [60, 40]\ntea = [30, 50]\nfig, ax = plt.subplots()\nax.bar(branches, coffee, label=\"Coffee\", color=\"#2a7f62\")\nax.bar(branches, tea, bottom=coffee, label=\"Tea\", color=\"#e0a458\")\nax.legend()\nax.set_title(\"Sales mix by branch\")\nfig.savefig(\"bars-stacked.png\")\nprint(\"Branch A total:\", coffee[0] + tea[0])",
           explanation: {
             ar: "(1) فرعان. (2)(3) مبيعات القهوة والشاي لكل فرع. (4) لوحة ومحاور. (5) أعمدة القهوة من الصفر. (6) الشاي فوقها بـbottom. (7) وسيلة إيضاح. (8) عنوان. (9) حفظ. (10) مجموع الفرع الأول تحققًا.",
             en: "(1) Two branches. (2)(3) Coffee/tea sales per branch. (4) Figure/axes. (5) Coffee bars from zero. (6) Tea atop via bottom. (7) Legend. (8) Title. (9) Save. (10) Branch A total as a check.",
@@ -566,7 +566,7 @@ export const dataVisualizationUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            'import numpy as np\nsales_gap = [10, 12, np.nan, 13, 18, 20, 14]\nfig, ax = plt.subplots()\nax.plot(days, sales_gap, marker="o", color="#2a7f62")\nax.annotate("Closed", xy=(days[2], 12), xytext=(days[2], 16),\n            ha="center", arrowprops={"arrowstyle": "->"})\nax.set_title("Daily sales with a closed day")\nfig.autofmt_xdate()\nfig.savefig("line-gap.png")\nprint("saved line-gap.png")',
+            "import pandas as pd\nimport matplotlib.pyplot as plt\ndays = pd.date_range(\"2026-12-01\", periods=7)\nimport numpy as np\nsales_gap = [10, 12, np.nan, 13, 18, 20, 14]\nfig, ax = plt.subplots()\nax.plot(days, sales_gap, marker=\"o\", color=\"#2a7f62\")\nax.annotate(\"Closed\", xy=(days[2], 12), xytext=(days[2], 16),\n            ha=\"center\", arrowprops={\"arrowstyle\": \"->\"})\nax.set_title(\"Daily sales with a closed day\")\nfig.autofmt_xdate()\nfig.savefig(\"line-gap.png\")\nprint(\"saved line-gap.png\")",
           explanation: {
             ar: "(1) NumPy لقيمة NaN. (2) قائمة فيها فجوة ثالث يوم. (3) لوحة ومحاور. (4) الخط ينكسر عند NaN تلقائيًا. (5)(6) تعليق بسهم يشرح الإغلاق. (7) عنوان. (8) تدوير تواريخ. (9) حفظ. (10) تأكيد.",
             en: "(1) NumPy for NaN. (2) List with a third-day gap. (3) Figure/axes. (4) Line breaks at NaN automatically. (5)(6) Annotation explaining closure. (7) Title. (8) Rotate dates. (9) Save. (10) Confirm.",
@@ -592,7 +592,7 @@ export const dataVisualizationUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            's = pd.Series([10,12,11,13,18,20,14,11,13,12,15,19,21,15])\nsmooth = s.rolling(7).mean()\nprint(smooth.round(1).tolist())\nfig, ax = plt.subplots()\nax.plot(s, color="#c9c9c9", marker="o", label="Daily")\nax.plot(smooth, color="#2a7f62", linewidth=2.5, label="7-day average")\nax.legend()\nax.set_title("Daily sales and 7-day average")\nfig.savefig("line-smooth.png")\nprint("saved line-smooth.png")',
+            "import pandas as pd\nimport matplotlib.pyplot as plt\ns = pd.Series([10,12,11,13,18,20,14,11,13,12,15,19,21,15])\nsmooth = s.rolling(7).mean()\nprint(smooth.round(1).tolist())\nfig, ax = plt.subplots()\nax.plot(s, color=\"#c9c9c9\", marker=\"o\", label=\"Daily\")\nax.plot(smooth, color=\"#2a7f62\", linewidth=2.5, label=\"7-day average\")\nax.legend()\nax.set_title(\"Daily sales and 7-day average\")\nfig.savefig(\"line-smooth.png\")\nprint(\"saved line-smooth.png\")",
           explanation: {
             ar: "(1) سلسلة Pandas من قيم أسبوعين. (2) متوسط متحرك نافذته 7. (3) طباعة القيم للتحقق من الفراغ الأول. (4) لوحة ومحاور. (5) الخام رمادي. (6) المنعّم قوي سميك. (7) وسيلة إيضاح. (8) عنوان. (9) حفظ. (10) تأكيد.",
             en: "(1) Pandas Series of two weeks. (2) Rolling mean window 7. (3) Print values checking initial blanks. (4) Figure/axes. (5) Raw gray. (6) Smoothed strong thick. (7) Legend. (8) Title. (9) Save. (10) Confirm.",
@@ -969,7 +969,7 @@ export const dataVisualizationUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            'import pandas as pd\ndf = pd.DataFrame({"price": price, "quantity": quantity})\nr = df["price"].corr(df["quantity"])\nprint(f"r = {r:.2f}")',
+            "price = [10, 15, 20, 25, 30, 35]\nquantity = [90, 75, 70, 55, 45, 40]\nimport pandas as pd\ndf = pd.DataFrame({\"price\": price, \"quantity\": quantity})\nr = df[\"price\"].corr(df[\"quantity\"])\nprint(f\"r = {r:.2f}\")",
           explanation: {
             ar: "(1) استيراد Pandas. (2) جدول من القائمتين السابقتين. (3) corr يحسب بيرسون. (4) طباعة برقمين عشريين: -0.99 هابطة قوية جدًا.",
             en: "(1) Import Pandas. (2) Table from the earlier lists. (3) corr computes Pearson. (4) Print two decimals: -0.99, very strong falling.",
@@ -995,7 +995,7 @@ export const dataVisualizationUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            'revenue = [900, 1125, 1400, 1375, 1350, 1400]\nfig, ax = plt.subplots()\nax.scatter(price, quantity, s=[v / 4 for v in revenue],\n           color="#2a7f62", alpha=0.6)\nax.set_xlabel("Price")\nax.set_ylabel("Quantity sold")\nax.set_title("Bubble size = revenue")\nfig.savefig("bubble.png")\nprint("saved bubble.png")',
+            "import matplotlib.pyplot as plt\nprice = [10, 15, 20, 25, 30, 35]\nquantity = [90, 75, 70, 55, 45, 40]\nrevenue = [900, 1125, 1400, 1375, 1350, 1400]\nfig, ax = plt.subplots()\nax.scatter(price, quantity, s=[v / 4 for v in revenue],\n           color=\"#2a7f62\", alpha=0.6)\nax.set_xlabel(\"Price\")\nax.set_ylabel(\"Quantity sold\")\nax.set_title(\"Bubble size = revenue\")\nfig.savefig(\"bubble.png\")\nprint(\"saved bubble.png\")",
           explanation: {
             ar: "(1) إيراد كل منتج. (2) لوحة ومحاور. (3)(4) نقاط بحجم متناسب مع الإيراد وشفافية. (5)(6) اسما المحورين. (7) عنوان يشرح الحجم. (8) حفظ. (9) تأكيد.",
             en: "(1) Each product's revenue. (2) Figure/axes. (3)(4) Points sized by revenue with transparency. (5)(6) Axis labels. (7) Title explaining size. (8) Save. (9) Confirm.",
@@ -1381,12 +1381,12 @@ export const dataVisualizationUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            'import statistics\nsalaries = [3, 4, 4, 5, 5, 6, 7, 30]\nmean = statistics.mean(salaries)\nmedian = statistics.median(salaries)\nprint("mean:", mean)\nprint("median:", median)\nfig, ax = plt.subplots()\nax.hist(salaries, bins=8, color="#c9c9c9", edgecolor="white")\nax.axvline(median, color="#2a7f62", label="Median")\nax.axvline(mean, color="#c0392b", linestyle="--", label="Mean")\nax.legend()\nax.set_title("Salaries: mean pulled by one high value")\nfig.savefig("mean-median.png")\nprint("saved mean-median.png")',
+            "import matplotlib.pyplot as plt\nimport statistics\nsalaries = [3, 4, 4, 5, 5, 6, 7, 30]\nmean = statistics.mean(salaries)\nmedian = statistics.median(salaries)\nprint(\"mean:\", mean)\nprint(\"median:\", median)\nfig, ax = plt.subplots()\nax.hist(salaries, bins=8, color=\"#c9c9c9\", edgecolor=\"white\")\nax.axvline(median, color=\"#2a7f62\", label=\"Median\")\nax.axvline(mean, color=\"#c0392b\", linestyle=\"--\", label=\"Mean\")\nax.legend()\nax.set_title(\"Salaries: mean pulled by one high value\")\nfig.savefig(\"mean-median.png\")\nprint(\"saved mean-median.png\")",
           explanation: {
             ar: "(1) مكتبة الإحصاء. (2) رواتب فيها قيمة عالية شاذة. (3) المتوسط 8. (4) الوسيط 5. (5)(6) طباعة للتحقق. (7) لوحة ومحاور. (8) مدرج رمادي. (9) خط الوسيط أخضر. (10) خط المتوسط أحمر متقطع. (11) وسيلة إيضاح. (12) عنوان. (13) حفظ. (14) تأكيد.",
             en: "(1) Statistics module. (2) Salaries with one high outlier. (3) Mean 8. (4) Median 5. (5)(6) Print to verify. (7) Figure/axes. (8) Gray histogram. (9) Median line green. (10) Mean line red dashed. (11) Legend. (12) Title. (13) Save. (14) Confirm.",
           },
-          expectedOutput: "mean: 8.0\nmedian: 5.0\nsaved mean-median.png",
+          expectedOutput: "mean: 8\nmedian: 5.0\nsaved mean-median.png",
         },
       },
       {
@@ -1407,7 +1407,7 @@ export const dataVisualizationUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            'class_a = [60,65,70,72,75,78,80,85,90]\nclass_b = [50,58,66,70,71,73,76,95,98]\nfig, ax = plt.subplots()\nax.boxplot([class_a, class_b], labels=["Class A", "Class B"])\nax.set_ylabel("Grade")\nax.set_title("Grade distribution by class")\nfig.savefig("boxplot.png")\nprint("saved boxplot.png")',
+            "import matplotlib.pyplot as plt\nclass_a = [60,65,70,72,75,78,80,85,90]\nclass_b = [50,58,66,70,71,73,76,95,98]\nfig, ax = plt.subplots()\nax.boxplot([class_a, class_b], labels=[\"Class A\", \"Class B\"])\nax.set_ylabel(\"Grade\")\nax.set_title(\"Grade distribution by class\")\nfig.savefig(\"boxplot.png\")\nprint(\"saved boxplot.png\")",
           explanation: {
             ar: "(1)(2) درجات فصلين. (3) لوحة ومحاور. (4) boxplot صندوق لكل قائمة بأسماء. (5) وحدة الدرجة. (6) عنوان. (7) حفظ. (8) تأكيد.",
             en: "(1)(2) Two classes' grades. (3) Figure/axes. (4) boxplot one box per list with labels. (5) Grade unit. (6) Title. (7) Save. (8) Confirm.",

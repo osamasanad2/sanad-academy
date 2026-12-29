@@ -514,7 +514,7 @@ export const deepLearningUnit3Part1Lessons: CourseLesson[] = [
             en: "Logarithmic ranges for scale parameters, randomness across many dimensions.",
           },
           expectedOutput:
-            "0 {'lr': 0.00031, 'weight_decay': 0.0021, 'dropout': 0.42, 'width': 256, 'batch': 64}",
+            "0 {'lr': 0.00129, 'weight_decay': 0.01879, 'dropout': 0.21029, 'width': 256, 'batch': 128}\n1 {'lr': 0.00016, 'weight_decay': 0.05685, 'dropout': 0.41493, 'width': 256, 'batch': 64}\n2 {'lr': 0.00029, 'weight_decay': 0.05301, 'dropout': 0.25234, 'width': 256, 'batch': 32}",
         },
         table: {
           title: {
@@ -1086,7 +1086,7 @@ export const deepLearningUnit3Part1Lessons: CourseLesson[] = [
             en: "Measure bottleneck before buying hardware or distributed complexity.",
           },
           expectedOutput:
-            "gpu_util_low => data loading starves GPU -> workers/cache",
+            "gpu_util_low => data loading starves GPU -> workers/cache\nmemory_full => batch/precision/accumulation/sharding\nstep_time_high_compute => mixed precision / larger batch / compile\ndistributed_slow => communication dominates -> fewer devices or bigger batch",
         },
         callout: {
           kind: "tip",

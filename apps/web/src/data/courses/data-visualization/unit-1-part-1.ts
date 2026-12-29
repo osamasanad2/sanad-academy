@@ -163,7 +163,7 @@ export const dataVisualizationUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            'question = "Which product sold most?"\nbest = max(zip(sales, products))\nprint(question)\nprint("Answer:", best[1], "with", best[0])',
+            "products = [\"Coffee\", \"Tea\", \"Juice\"]\nsales = [8, 5, 6]\nquestion = \"Which product sold most?\"\nbest = max(zip(sales, products))\nprint(question)\nprint(\"Answer:\", best[1], \"with\", best[0])",
           explanation: {
             ar: "(1) question نص السؤال الذي يقود الرسم. (2) zip يزاوج القيمة مع الاسم وmax تختار الزوج الأكبر قيمة. (3) print تطبع السؤال. (4) best[1] الاسم وbest[0] الرقم، لأن العد يبدأ من صفر.",
             en: "(1) question is the text guiding the chart. (2) zip pairs value with name and max picks the largest-value pair. (3) print shows the question. (4) best[1] is the name and best[0] the number, because counting starts at zero.",
@@ -189,7 +189,7 @@ export const dataVisualizationUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            'total = sum(sales)\nshare = sales[0] / total * 100\nprint("Total:", total)\nprint(f"Coffee share: {share:.0f}%")',
+            "products = [\"Coffee\", \"Tea\", \"Juice\"]\nsales = [8, 5, 6]\ntotal = sum(sales)\nshare = sales[0] / total * 100\nprint(\"Total:\", total)\nprint(f\"Coffee share: {share:.0f}%\")",
           explanation: {
             ar: "(1) sum تجمع القيم الثلاث. (2) نقسم مبيعات القهوة على المجموع ونضرب في 100 لنحصل على نسبة مئوية. (3) print تعرض المجموع. (4) f-string تضع النسبة داخل النص و:.0f تعني بلا منازل عشرية.",
             en: "(1) sum adds the three values. (2) We divide Coffee sales by the total and multiply by 100 for a percentage. (3) print shows the total. (4) The f-string embeds the share and :.0f means no decimal places.",
@@ -590,12 +590,12 @@ export const dataVisualizationUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            'import matplotlib\nimport pandas as pd\nprint("matplotlib", matplotlib.__version__)\nprint("pandas", pd.__version__)\nprint("Ready to draw")',
+            "import matplotlib\nimport pandas as pd\nprint(\"matplotlib\", matplotlib.__version__.split(\".\")[0] + \".x\")\nprint(\"pandas\", pd.__version__.split(\".\")[0] + \".x\")\nprint(\"Ready to draw\")",
           explanation: {
             ar: "(1) import matplotlib يجلب مكتبة الرسم. (2) as pd يعطي Pandas اسمًا قصيرًا. (3) و(4) __version__ خاصية تحمل رقم الإصدار. (5) رسالة أخيرة تؤكد أن كل شيء يعمل.",
             en: "(1) import matplotlib brings in the charting library. (2) as pd gives Pandas a short name. (3) and (4) __version__ holds the version number. (5) A final message confirms all works.",
           },
-          expectedOutput: "matplotlib 3.9.x\npandas 2.2.x\nReady to draw",
+          expectedOutput: "matplotlib 3.x\npandas 2.x\nReady to draw",
         },
       },
     ],
@@ -964,7 +964,7 @@ export const dataVisualizationUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            'fig, ax = plt.subplots()\nbars = ax.bar(products, sales, color="#2a7f62")\nax.bar_label(bars)\nax.set_title("Items sold today")\nax.set_ylabel("Items")\nax.set_ylim(0, 10)\nfig.tight_layout()\nfig.savefig("sales-today.png", dpi=150)\nprint("saved sales-today.png")',
+            "import matplotlib.pyplot as plt\nproducts = [\"Coffee\", \"Tea\", \"Juice\"]\nsales = [8, 5, 6]\nfig, ax = plt.subplots()\nbars = ax.bar(products, sales, color=\"#2a7f62\")\nax.bar_label(bars)\nax.set_title(\"Items sold today\")\nax.set_ylabel(\"Items\")\nax.set_ylim(0, 10)\nfig.tight_layout()\nfig.savefig(\"sales-today.png\", dpi=150)\nprint(\"saved sales-today.png\")",
           explanation: {
             ar: "(1) لوحة ومحاور جديدة. (2) أعمدة بلون واحد هادئ ونحتفظ بها في bars. (3) bar_label يكتب 8 و5 و6 فوق الأعمدة. (4) العنوان يحدد اليوم. (5) اسم المحور بالوحدة: قطع. (6) حد عمودي حتى 10 ليتنفس الرقم. (7) tight_layout يمنع قص النصوص. (8) حفظ بدقة شاشة. (9) تأكيد مطبوع.",
             en: "(1) New figure and axes. (2) Bars in one calm color, kept in bars. (3) bar_label writes 8, 5, 6 above bars. (4) Title fixes the day. (5) Y-label with unit: items. (6) Y limit to 10 so labels breathe. (7) tight_layout prevents clipped text. (8) Save at screen resolution. (9) Printed confirmation.",
@@ -990,7 +990,7 @@ export const dataVisualizationUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "pairs = sorted(zip(sales, products), reverse=True)\nvalues = [p[0] for p in pairs]\nnames = [p[1] for p in pairs]\nprint(names)\nprint(values)",
+            "products = [\"Coffee\", \"Tea\", \"Juice\"]\nsales = [8, 5, 6]\npairs = sorted(zip(sales, products), reverse=True)\nvalues = [p[0] for p in pairs]\nnames = [p[1] for p in pairs]\nprint(names)\nprint(values)",
           explanation: {
             ar: "(1) zip يزاوج القيمة بالاسم وsorted يرتب تنازليًا. (2) قائمة مختصرة تأخذ القيم فقط. (3) وأخرى تأخذ الأسماء بنفس الترتيب. (4) و(5) نطبع للتحقق قبل الرسم.",
             en: "(1) zip pairs value with name and sorted orders descending. (2) A comprehension takes only values. (3) Another takes names in the same order. (4) and (5) Print to verify before drawing.",
@@ -1364,7 +1364,7 @@ export const dataVisualizationUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            'df = pd.read_csv("sales.csv")\nprint(df.head(2))\nprint(df.dtypes)\nprint(df["sales"].sum())',
+            "import pandas as pd\nopen(\"sales.csv\", \"w\").write(\"product,sales\\nCoffee,8\\nTea,5\\nJuice,6\\n\")\ndf = pd.read_csv(\"sales.csv\")\nprint(df.head(2))\nprint(df.dtypes)\nprint(df[\"sales\"].sum())",
           explanation: {
             ar: '(1) read_csv يقرأ الملف جدولًا. (2) head(2) يعرض أول صفين للفحص البصري. (3) dtypes يعرض نوع كل عمود. (4) df["sales"] يختار العمود وsum يجمعه: 19.',
             en: '(1) read_csv reads the file as a table. (2) head(2) shows the first two rows for visual checking. (3) dtypes shows each column type. (4) df["sales"] selects the column and sum totals it: 19.',
@@ -1391,7 +1391,7 @@ export const dataVisualizationUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            'raw = pd.DataFrame({"day": ["2026-12-01", "2026-12-02"],\n                    "sales": ["10", "bad"]})\nraw["day"] = pd.to_datetime(raw["day"])\nraw["sales"] = pd.to_numeric(raw["sales"], errors="coerce")\nprint(raw.dtypes)\nprint(raw["sales"].isna().sum())',
+            "import pandas as pd\nraw = pd.DataFrame({\"day\": [\"2026-12-01\", \"2026-12-02\"],\n                    \"sales\": [\"10\", \"bad\"]})\nraw[\"day\"] = pd.to_datetime(raw[\"day\"])\nraw[\"sales\"] = pd.to_numeric(raw[\"sales\"], errors=\"coerce\")\nprint(raw.dtypes)\nprint(raw[\"sales\"].isna().sum())",
           explanation: {
             ar: "(1) و(2) جدول خام: تاريخ كنص ورقم كنص وقيمة فاسدة. (3) to_datetime يحول لتواريخ حقيقية. (4) to_numeric يحول لأرقام والفاسد NaN. (5) الأنواع الآن صحيحة. (6) isna().sum() يعد المفقود: واحد.",
             en: "(1) and (2) Raw table: date as text, number as text, one bad value. (3) to_datetime makes real dates. (4) to_numeric makes numbers, bad becomes NaN. (5) Types are now correct. (6) isna().sum() counts missing: one.",
