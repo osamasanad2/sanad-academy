@@ -73,7 +73,7 @@ export const cloudSecurityUnit1Part2Lessons: CourseLesson[] = [
             en: "Each classification level maps to written, automatable controls.",
           },
           expectedOutput:
-            "confidential -> dedicated KMS key, named roles, bulk-read alerts",
+            "public -> CDN ok, no personal data\ninternal -> SSO access, encrypt at rest\nconfidential -> dedicated KMS key, named roles, bulk-read alerts\nrestricted -> HSM-backed key, approval access, DLP scanning, retention lock",
         },
         table: {
           title: {
@@ -671,7 +671,7 @@ export const cloudSecurityUnit1Part2Lessons: CourseLesson[] = [
             ar: "ترتيب الاستجابة يحسم الضرر: الإلغاء أولًا دائمًا.",
             en: "Response order decides damage: revocation first, always.",
           },
-          expectedOutput: "1 REVOKE leaked secret immediately",
+          expectedOutput: "1 REVOKE leaked secret immediately\n2 ROTATE clean replacement into vault\n3 INVESTIGATE usage log since creation\n4 PURGE from code/history after revocation\n5 DRILL lessons into procedure",
         },
         callout: {
           kind: "warning",
@@ -1097,7 +1097,7 @@ export const cloudSecurityUnit1Part2Lessons: CourseLesson[] = [
             ar: "جرد يكشف منسيًا ومكشوفًا وبلا مالك في نظرة واحدة.",
             en: "Inventory exposing forgotten, exposed, and ownerless in one view.",
           },
-          expectedOutput: "bucket-old ['NO-OWNER', 'IDLE 200d', 'PUBLIC']",
+          expectedOutput: "vm-test-2025 ['NO-OWNER', 'IDLE 400d']\ndb-prod ok\nbucket-old ['NO-OWNER', 'IDLE 200d', 'PUBLIC']",
         },
         callout: {
           kind: "tip",
@@ -1134,7 +1134,7 @@ export const cloudSecurityUnit1Part2Lessons: CourseLesson[] = [
             ar: "أفعال حساسة تنبّه فورًا وبقية الأحداث تُسجل للتحقيق.",
             en: "Sensitive actions alert instantly; other events log for investigation.",
           },
-          expectedOutput: "CreateAccessKey ALERT",
+          expectedOutput: "GetObject log only\nCreateAccessKey ALERT\nDescribeInstances log only",
         },
         callout: {
           kind: "warning",

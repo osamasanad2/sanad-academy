@@ -74,7 +74,7 @@ export const cloudUnit3Part2Lessons: CourseLesson[] = [
             ar: "تسجيل ركائز يكشف أضعفها لخطة تحسين مرتبة.",
             en: "Pillar scoring reveals the weakest for a ranked improvement plan.",
           },
-          expectedOutput: "operations 4 /5 ok",
+          expectedOutput: "operations 4 /5 ok\nsecurity 3 /5 ok\nreliability 4 /5 ok\nperformance 3 /5 ok\ncost 2 /5 ACTION\nsustainability 3 /5 ok",
         },
         table: {
           title: {
@@ -204,7 +204,7 @@ export const cloudUnit3Part2Lessons: CourseLesson[] = [
             ar: "خمول يهدر مالًا وطاقة معًا وإطفاؤه ربح مزدوج.",
             en: "Idleness wastes money and energy together; shutting it is double gain.",
           },
-          expectedOutput: "idle energy kWh/month ~ 876",
+          expectedOutput: "idle energy kWh/month ~ 876\nshutdown saves bill and energy together",
         },
         callout: {
           kind: "warning",
@@ -520,7 +520,7 @@ export const cloudUnit3Part2Lessons: CourseLesson[] = [
             ar: "تقدير كلفة مختبر قبل إنشاء موارد يحمي ميزانية.",
             en: "Estimating lab cost before creating resources protects the budget.",
           },
-          expectedOutput: "estimated month $ 0.24",
+          expectedOutput: "function_requests $ 0.002\nstorage_gb $ 0.023\napi_requests $ 0.035\negress_gb $ 0.18\nestimated month $ 0.24",
         },
         table: {
           title: {
@@ -1094,7 +1094,7 @@ export const cloudUnit3Part2Lessons: CourseLesson[] = [
             ar: "تحقق حسابي من مجموع روبرك مئة نقطة.",
             en: "Arithmetic verification of the 100-point rubric total.",
           },
-          expectedOutput: "total: 100",
+          expectedOutput: "total: 100\narchitecture 20\nsecurity 20\nreliability 20\ncost 15\ndeployment 15\ndecisions 10",
         },
         callout: {
           kind: "tip",
