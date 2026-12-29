@@ -13,12 +13,15 @@ import { jsUnit1Lessons } from "@/data/courses/javascript/unit-1-foundations";
 import { jsUnit2Lessons } from "@/data/courses/javascript/unit-2-data-structures";
 import { jsUnit3Lessons } from "@/data/courses/javascript/unit-3-browser-security";
 import { jsUnit4Lessons } from "@/data/courses/javascript/unit-4-async-capstone";
+import { jsUnit5Lessons } from "@/data/courses/javascript/unit-5-advanced-patterns-pwa";
 import { reactUnit1Lessons } from "@/data/courses/react/unit-1-foundations";
 import { reactUnit2Lessons } from "@/data/courses/react/unit-2-hooks";
 import { reactUnit3Lessons } from "@/data/courses/react/unit-3-architecture-capstone";
+import { reactUnit4Lessons } from "@/data/courses/react/unit-4-advanced-ecosystem";
 import { pythonUnit1Lessons } from "@/data/courses/python/unit-1-foundations";
 import { pythonUnit2Lessons } from "@/data/courses/python/unit-2-oop-stdlib";
 import { pythonUnit3Lessons } from "@/data/courses/python/unit-3-advanced-capstone";
+import { pythonUnit4Lessons } from "@/data/courses/python/unit-4-ai-bridge";
 import { angularUnit1Lessons } from "@/data/courses/angular/unit-1-foundations";
 import { angularUnit2Lessons } from "@/data/courses/angular/unit-2-di-forms-http";
 import { angularUnit3Lessons } from "@/data/courses/angular/unit-3-architecture-capstone";
@@ -34,6 +37,7 @@ import { vueUnit3Lessons } from "@/data/courses/vue/unit-3-production-capstone";
 import { nextjsUnit1Lessons } from "@/data/courses/nextjs/unit-1-app-router";
 import { nextjsUnit2Lessons } from "@/data/courses/nextjs/unit-2-fullstack-patterns";
 import { nextjsUnit3Lessons } from "@/data/courses/nextjs/unit-3-production-capstone";
+import { nextjsUnit4Lessons } from "@/data/courses/nextjs/unit-4-advanced-caching-production";
 import { nodejsUnit1Lessons } from "@/data/courses/nodejs/unit-1-runtime-core";
 import { nodejsUnit2Lessons } from "@/data/courses/nodejs/unit-2-apis-data-security";
 import { nodejsUnit3Lessons } from "@/data/courses/nodejs/unit-3-production-capstone";
@@ -154,6 +158,16 @@ import { dataAnalysisUnit3Lessons } from "@/data/courses/data-analysis/unit-3-ad
 import { dataVisualizationUnit1Lessons } from "@/data/courses/data-visualization/unit-1-foundations-first-chart";
 import { dataVisualizationUnit2Lessons } from "@/data/courses/data-visualization/unit-2-chart-types";
 import { dataVisualizationUnit3Lessons } from "@/data/courses/data-visualization/unit-3-storytelling-dashboards-capstone";
+import { aiUnit1Lessons } from "@/data/courses/ai-fundamentals/unit-1-agents-search";
+import { aiUnit2Lessons } from "@/data/courses/ai-fundamentals/unit-2-adversarial-logic";
+import { aiUnit3Lessons } from "@/data/courses/ai-fundamentals/unit-3-knowledge-planning-capstone";
+import { powerBiUnit1Lessons } from "@/data/courses/power-bi/unit-1-foundations-power-query-modeling";
+import { powerBiUnit2Lessons } from "@/data/courses/power-bi/unit-2-modeling-dax-core";
+import { powerBiUnit3Lessons } from "@/data/courses/power-bi/unit-3-advanced-dax-visuals-dashboards";
+import { powerBiUnit4Lessons } from "@/data/courses/power-bi/unit-4-security-service-performance-capstone";
+import { tableauUnit1Lessons } from "@/data/courses/tableau/unit-1-foundations-first-charts";
+import { tableauUnit2Lessons } from "@/data/courses/tableau/unit-2-calculations-advanced-viz";
+import { tableauUnit3Lessons } from "@/data/courses/tableau/unit-3-dashboards-publishing-capstone";
 import { mlUnit1Lessons } from "@/data/courses/machine-learning/unit-1-foundations-supervised";
 import { mlUnit2Lessons } from "@/data/courses/machine-learning/unit-2-evaluation-unsupervised";
 import { mlUnit3Lessons } from "@/data/courses/machine-learning/unit-3-production-capstone";
@@ -408,6 +422,17 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
         "Event loop, Promises, `async/await`, testing, and capstone.",
       lessonSlugs: jsUnit4Lessons.map((l) => l.slug),
     },
+    {
+      id: "module-5",
+      order: 5,
+      titleAr: "وحدة متقدمة: أنماط التصميم وSOLID وService Workers",
+      titleEn: "Advanced Unit: Design Patterns, SOLID & Service Workers",
+      descriptionAr:
+        "Strategy وObserver وFactory وحقن الاعتماديات، ودورة حياة Service Worker واستراتيجيات الكاش والعمل دون اتصال.",
+      descriptionEn:
+        "Strategy, Observer, Factory, and dependency injection, plus the Service Worker lifecycle, cache strategies, and offline support.",
+      lessonSlugs: jsUnit5Lessons.map((l) => l.slug),
+    },
   ],
   react: [
     {
@@ -440,6 +465,19 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "RSC, `Suspense`, routing, testing, security, and capstone.",
       lessonSlugs: reactUnit3Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-4",
+      order: 4,
+      titleAr:
+        "منظومة الإنتاج المتقدمة: التوجيه والبيانات والحالة والنماذج والأنماط",
+      titleEn:
+        "Advanced Production Ecosystem: Routing, Data, State, Forms & Patterns",
+      descriptionAr:
+        "React Router بعمق، TanStack Query، Redux Toolkit وZustand، React Hook Form مع Zod، Portals والمكوّنات المركّبة، وTypeScript مع React.",
+      descriptionEn:
+        "React Router in depth, TanStack Query, Redux Toolkit & Zustand, React Hook Form with Zod, portals & compound components, and TypeScript with React.",
+      lessonSlugs: reactUnit4Lessons.map((l) => l.slug),
     },
   ],
   python: [
@@ -475,6 +513,17 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Modern typing, `pytest`, `asyncio`, `sqlite3`/security, profiling, APIs, and capstone.",
       lessonSlugs: pythonUnit3Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-4",
+      order: 4,
+      titleAr: "جسر Python إلى الذكاء الاصطناعي",
+      titleEn: "Python Bridge to Artificial Intelligence",
+      descriptionAr:
+        "النصوص بعمق ومعالجة البيانات النصية، تصحيح الأخطاء واختبار الوحدات، التوازي العملي وبيئة `Jupyter` والحزم العلمية — بوابة اجتياز 60%.",
+      descriptionEn:
+        "Strings in depth and text processing, debugging and unit testing, practical parallelism, and the `Jupyter`/scientific-stack environment — 60% pass gate.",
+      lessonSlugs: pythonUnit4Lessons.map((l) => l.slug),
     },
   ],
   angular: [
@@ -650,6 +699,17 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Core Web Vitals, CSP/CSRF/SSRF hardening, Vitest/Playwright, instrumentation, pnpm monorepo, Docker/Pages, and capstone.",
       lessonSlugs: nextjsUnit3Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-4",
+      order: 4,
+      titleAr: "متقدم: طبقات التخزين المؤقت وCache Components وتعديلات الإنتاج",
+      titleEn: "Advanced: Caching Layers, Cache Components & Production Mutations",
+      descriptionAr:
+        "طبقات التخزين المؤقت الأربع (`Router Cache` و`Full Route Cache` و`staleTimes`)، ومكوّنات التخزين المؤقت في Next.js 16 (`'use cache'` و`cacheLife` و`updateTag`)، وواجهة متفائلة وتحديد معدل وعدم تكرار و`after()`. بوابة اجتياز 60%.",
+      descriptionEn:
+        "The four caching layers (Router Cache, Full Route Cache, staleTimes), Next.js 16 Cache Components ('use cache', cacheLife, updateTag), and optimistic UI, rate limiting, idempotency, and after(). 60% pass gate.",
+      lessonSlugs: nextjsUnit4Lessons.map((l) => l.slug),
     },
   ],
   nodejs: [
@@ -2171,6 +2231,136 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "Storytelling with one message, result titles, highlighting, decluttering, and context-tension-decision structure; interactive Plotly charts with hover, filtering, zoom, and HTML saving; Streamlit dashboards with KPIs, sidebar filters, and reading layout; design, performance, caching, Arabic RTL, accessibility, and safe publishing without secrets; ethics of truncated axes, cherry-picking, dual axes, privacy, and aggregation; reproducible professional workflow with data dictionary, quality checks, code vs BI, and portfolio; and a capstone data story and decision dashboard with a 100-point rubric and certificate.",
       lessonSlugs: dataVisualizationUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  "ai-fundamentals": [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr: "الوكلاء والبحث (Agents & Search): تعريف وPEAS وصياغة وBFS وDFS وUCS وA*",
+      titleEn: "Agents & Search: Definition, PEAS, Formulation, BFS, DFS, UCS & A*",
+      descriptionAr:
+        "ما الذكاء الاصطناعي وتاريخه وأنواعه ضيق/عام من الصفر، وكلاء عقلانيون وبيئات وPEAS، صياغة مسائل بحث حالة/أفعال/هدف/تكلفة، بحث عرض أول وعمق أول ومتغيراته وتكلفة موحدة، وبحث جشع وA* على خرائط وشبكات بأمثلة Python قابلة تشغيل ومخرجات حرفية.",
+      descriptionEn:
+        "What AI is, its history and narrow/general types from zero; rational agents, environments and PEAS; search formulation with state, actions, goal and cost; breadth-first, depth-first and uniform-cost search; and greedy search and A* on maps and grids with runnable Python examples and literal outputs.",
+      lessonSlugs: aiUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr: "هيورستك وخصومية ومنطق (Heuristics, Adversarial & Logic): قبول وتسلق وMinimax وألفا-بيتا وقضايا وأول",
+      titleEn: "Heuristics, Adversarial & Logic: Admissibility, Hill Climbing, Minimax, Alpha-Beta, Propositional & First-Order",
+      descriptionAr:
+        "هيورستك مقبول ومتسق وموزون وثنائي الاتجاه، بحث محلي وتسلق تلال وتلدين محاكى، Minimax وألفا-بيتا ودوال تقييم وقطع، منطق قضايا وجداول صدق، استدلال وحلّ وسلاسل أمامية/خلفية، ومنطق أول بمكممات وتفسير.",
+      descriptionEn:
+        "Admissible, consistent, weighted and bidirectional heuristics; local search, hill climbing and simulated annealing; minimax, alpha-beta, evaluation functions and cutoffs; propositional logic and truth tables; inference, resolution and forward/backward chaining; and first-order logic with quantifiers and interpretation.",
+      lessonSlugs: aiUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr: "معرفة وتخطيط وختامي (Knowledge, Planning & Capstone): توحيد وأنطولوجيات وخبراء وSTRIPS وSAT",
+      titleEn: "Knowledge, Planning & Capstone: Unification, Ontologies, Expert Systems, STRIPS & SAT",
+      descriptionAr:
+        "قواعد معرفة وتوحيد واستدلال أول، شبكات دلالية وأنطولوجيات ووراثة، قواعد وأنظمة خبيرة وتفسير، تخطيط STRIPS وشروط مسبقة وآثار، استدلال آلي SAT وSMT، جسر من الذكاء الكلاسيكي إلى تعلم الآلة، ومشروع ختامي وكيل توصيل متكامل بسلّم تقييم 100 نقطة.",
+      descriptionEn:
+        "Knowledge bases, unification and first-order inference; semantic networks, ontologies and inheritance; rules, expert systems and explanation; STRIPS planning with preconditions and effects; SAT and SMT automated reasoning; the bridge from classical AI to machine learning; and an integrated delivery-agent capstone with a 100-point rubric.",
+      lessonSlugs: aiUnit3Lessons.map((l) => l.slug),
+    },
+  ],
+  "power-bi": [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "الأساس وPower Query والنمذجة (Foundations, Power Query & Modeling): مكونات واتصال وتنظيف ونجمة بقبول حرفي",
+      titleEn:
+        "Foundations, Power Query & Modeling: Components, Connection, Cleaning & Star with Literal Acceptance",
+      descriptionAr:
+        "ما Power BI ومكوناته وتراخيص Windows وحساب العمل وبدائل Tableau وLooker Studio، تثبيت Desktop وأول بطاقة 300، اتصال مصادر Import وDirectQuery، Power Query تنظيفًا ودمجًا وإلحاقًا ومحورًا ومعاملات وطي استعلام، نمذجة نجمية حقائق وأبعاد وحبة، وبناء نموذج عملي بقائمة قبول 300 و210 و90 و190 و110. بوابة وحدة 60%.",
+      descriptionEn:
+        "What Power BI and its components are, Windows/work-account licensing, and Tableau/Looker Studio alternatives; Desktop installation and first 300 card; connecting sources with Import and DirectQuery; Power Query cleaning, merge, append, pivot, parameters, and query folding; star modeling with facts, dimensions, and grain; and a hands-on model build with acceptance list 300, 210, 90, 190, 110. 60% unit gate.",
+      lessonSlugs: powerBiUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "العلاقات وDAX الأساسي (Relationships & Core DAX): سياقات وCALCULATE وذكاء وقت",
+      titleEn:
+        "Relationships & Core DAX: Contexts, CALCULATE & Time Intelligence",
+      descriptionAr:
+        "علاقات واحد-لكثير واتجاه فلترة وعضو فارغ، جدول تواريخ متصل مميز وتسلسلات وسنة مالية، أعمدة محسوبة مقابل مقاييس وهامش 36%، سياقا صف وفلترة وانتقال سياق، CALCULATE وحصة Sara ‏53.33%، دوال تجميع وعلاقات وعد مميز، وذكاء وقت YTD فبراير 230 ونمو سنوي 228.57%. بوابة وحدة 60%.",
+      descriptionEn:
+        "One-to-many relationships, cross-filter direction, and blank member; contiguous marked date table, hierarchies, and fiscal year; calculated columns versus measures and 36% margin; row/filter context and context transition; CALCULATE and Sara's 53.33% share; aggregation and relationship functions with distinct count; and time intelligence with February YTD 230 and YoY 228.57%. 60% unit gate.",
+      lessonSlugs: powerBiUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "DAX متقدم وتصورات ولوحات (Advanced DAX, Visuals & Dashboards): ترتيب وتفاعل وKPI",
+      titleEn:
+        "Advanced DAX, Visuals & Dashboards: Ranking, Interaction & KPIs",
+      descriptionAr:
+        "متغيرات ومكرّرات متداخلة بحذر، ترتيب RANKX وأعلى عميلين 250 بتركيز 83.33%، تراكمي ومتوسط متحرك وشبه إضافي وWhat-if، اختيار تصورات بسؤال عمل، تنسيق وسمات وإمكانية وصول وعربي RTL، Drill-through وBookmarks وTooltips وSlicers متزامنة، ولوحة تنفيذية KPI بهدف وفرق وخطر. بوابة وحدة 60%.",
+      descriptionEn:
+        "Variables and carefully nested iterators; RANKX ranking and top-two customers 250 at 83.33% concentration; cumulative, moving average, semi-additive, and what-if; visual selection by business question; formatting, themes, accessibility, and Arabic RTL; drill-through, bookmarks, tooltips, and synced slicers; and an executive KPI dashboard with target, variance, and risk. 60% unit gate.",
+      lessonSlugs: powerBiUnit3Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-4",
+      order: 4,
+      titleAr:
+        "الأمن والخدمة والأداء والختامي (Security, Service, Performance & Capstone): RLS ونشر وحوكمة ولوحة تنفيذية",
+      titleEn:
+        "Security, Service, Performance & Capstone: RLS, Publishing, Governance & Executive Dashboard",
+      descriptionAr:
+        "أمن صفوف ثابت شمال 210 وجنوب 90 وديناميكي بـUSERPRINCIPALNAME وجدول صلاحيات محكوم، خدمة نشر ومساحات Dev/Test/Prod وتطبيقات مستهلكين، تحديث مجدول وبوابة بيانات لمصادر داخلية، تحسين أداء نموذج VertiPaq وتقارير وDAX وحوكمة مالك وتصديق ومراجعة، ومشروع لوحة تنفيذية ختامي بسلّم 100 نقطة وعرض نتيجة وخطر وتوصية. بوابة وحدة 60%.",
+      descriptionEn:
+        "Static row-level security North 210 and South 90 and dynamic RLS with USERPRINCIPALNAME and a governed permissions table; service publishing with Dev/Test/Prod workspaces and consumer apps; scheduled refresh and data gateway for internal sources; VertiPaq model, report, and DAX performance optimization with owner/certification/review governance; and an executive dashboard capstone with 100-point rubric and result/risk/recommendation presentation. 60% unit gate.",
+      lessonSlugs: powerBiUnit4Lessons.map((l) => l.slug),
+    },
+  ],
+  tableau: [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr:
+        "الأساسيات وأول رسم (Foundations & First Chart): إصدارات واتصال وعلاقات ومستخلصات وأبعاد ورسوم وفلاتر",
+      titleEn:
+        "Foundations & First Chart: Editions, Connection, Relationships, Extracts, Dimensions, Charts & Filters",
+      descriptionAr:
+        "ما Tableau وإصداراته بصدق كلفة وخصوصية وأول رسم أعمدة، اتصال ملفات وقواعد وتنظيف Data Interpreter وPivot، علاقات وJoins وBlends وUnions بلا تضخيم، مستخلصات Hyper مقابل حي وتحديث، أبعاد ومقاييس ومنفصل ومتصل، رسوم أساسية واختيارها بسؤال عمل، وفلاتر وترتيب تنفيذها وسياق Top N وفرز وتجميع، ببوابة وحدة 60%.",
+      descriptionEn:
+        "What Tableau and its editions are with honest cost and privacy, first bar chart; connecting files and databases with Data Interpreter and pivot cleanup; relationships, joins, blends, and unions without inflation; Hyper extracts vs live and refresh; dimensions, measures, discrete and continuous; basic charts chosen by business question; and filters in execution order with Top N context, sorting, and grouping, with a 60% unit gate.",
+      lessonSlugs: tableauUnit1Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-2",
+      order: 2,
+      titleAr:
+        "الحسابات والتصور المتقدم (Calculations & Advanced Viz): منطق ونص وتاريخ وجدولي وLOD ومعاملات ومجموعات وخرائط",
+      titleEn:
+        "Calculations & Advanced Viz: Logic, String, Date, Table Calculations, LOD, Parameters, Sets & Maps",
+      descriptionAr:
+        "حقول محسوبة ومنطق IF وCASE وربح وهامش محمي، دوال نص وتاريخ وتجميع صفي مقابل تجميعي، حسابات جدولية تراكمية وترتيب ونسبة بعنوانة وتقسيم، تعبيرات LOD بـFIXED وINCLUDE وEXCLUDE وتفاعل فلاتر وسياق، معاملات ماذا لو وعتبات ديناميكية، مجموعات Top N وشرائح مركبة، وخرائط بمعدلات عادلة ورسوم حرارية ورصاصة وصندوق ومحور مزدوج بحذر، ببوابة وحدة 60%.",
+      descriptionEn:
+        "Calculated fields with IF and CASE logic and guarded profit/margin; string, date, and row-vs-aggregate functions; table calculations for running total, rank, and share with addressing and partitioning; LOD expressions with FIXED, INCLUDE, EXCLUDE and filter/context interaction; what-if parameters and dynamic thresholds; Top N sets and compound segments; and fair-rate maps with heatmap, bullet, box, and careful dual-axis charts, with a 60% unit gate.",
+      lessonSlugs: tableauUnit2Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-3",
+      order: 3,
+      titleAr:
+        "لوحات ونشر وختامي (Dashboards, Publishing & Capstone): تصميم وتفاعل وقصص وصلاحيات وأداء ومقارنة Power BI",
+      titleEn:
+        "Dashboards, Publishing & Capstone: Design, Actions, Stories, Permissions, Performance & Power BI Comparison",
+      descriptionAr:
+        "تصميم لوحات مؤشرات بتسلسل بصري وحاويات وتخطيطات أجهزة، تفاعلات فلتر وتمييز وروابط ومعاملات ومجموعات بالنقر، قصص سردية بنقاط وتعليقات وعناوين نتائج، نشر Public وCloud وServer بصلاحيات وأمن صفوف واشتراكات وتنبيهات، تحسين أداء بقياس مسجل، مقارنة Power BI وTableau واختيار أداة بمعايير موزونة وتجربة إثبات وبدائل مجانية، ومشروع ختامي لوحة تفاعلية كاملة بسلم تقييم 100 نقطة ومعرض أعمال وشهادة، ببوابة وحدة 60%.",
+      descriptionEn:
+        "Dashboard design with visual hierarchy, containers, and device layouts; filter, highlight, URL, parameter, and set click actions; narrative stories with points, annotations, and result titles; Public, Cloud, and Server publishing with permissions, row security, subscriptions, and alerts; measured performance optimization; Power BI vs Tableau comparison and weighted tool choice with proof trial and free alternatives; and a complete interactive dashboard capstone with a 100-point rubric, portfolio, and certificate, with a 60% unit gate.",
+      lessonSlugs: tableauUnit3Lessons.map((l) => l.slug),
     },
   ],
   "machine-learning": [

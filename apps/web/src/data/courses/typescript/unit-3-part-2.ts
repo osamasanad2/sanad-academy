@@ -1330,6 +1330,461 @@ console.log("tsc -b order:", computeBuildOrder(workspace).join(" -> "));`,
     ],
   },
   {
+    slug: "typescript-decorators-why-when",
+    titleAr:
+      "لماذا TypeScript ومتى تُستخدم؟ المزخرفات Decorators الحديثة ودوال التأكيد وحدود الأنواع",
+    titleEn:
+      "Why TypeScript and when to use it: modern decorators, assertion functions, and the limits of types",
+    summaryAr:
+      "درس مراجعة ختامي قبل المشروع الختامي يجمع قرار اللغة ويسدّ فجوتها الأوضح: المزخرفات (`Decorators`) التي غابت عن الكورس تمامًا — الفرق بين مزخرفات `TC39` القياسية الحديثة ومزخرفات `experimentalDecorators` القديمة في أطر مثل `Angular` و`NestJS`، وكيف تعمل مزخرفات الكلاسات والدوال والخصائص وبياناتها الوصفية. يضيف دوال التأكيد (`Assertion Functions`) بصيغة `asserts`، وصفحة قرار صريحة: لماذا `TypeScript` ومتى تكون عبئًا، وعلاقتها بـ`React` و`Node`، وحقيقة أن الأنواع تُمحى وقت التشغيل فلا تحمي من بيانات خارجية دون تحقق فعلي.",
+    summaryEn:
+      "A closing review lesson before the capstone that assembles the language decision and fills its clearest gap: decorators, entirely absent from the course—the difference between modern standard TC39 decorators and the legacy experimentalDecorators in frameworks like Angular and NestJS, and how class, method, and field decorators and their metadata work. It adds assertion functions with asserts, and an explicit decision page: why TypeScript and when it is a burden, its relationship to React and Node, and the truth that types are erased at runtime and do not protect against external data without real validation.",
+    duration: "80 دقيقة",
+    source: "https://www.typescriptlang.org/docs/handbook/decorators.html",
+    prerequisitesAr: [
+      "إتمام وحدات الكورس حتى درس الأداء ومراجع المشاريع؛ هذا درس تجميع وقرار.",
+      "راحة مع الكلاسات والأنواع العامة (`Generics`) وتضييق الأنواع (`Narrowing`).",
+    ],
+    prerequisitesEn: [
+      "Completing the course units through performance and project references; this is a synthesis and decision lesson.",
+      "Comfort with classes, generics, and narrowing.",
+    ],
+    objectivesAr: [
+      "شرح لماذا تُختار `TypeScript` ومتى تكون كلفتها أعلى من قيمتها، بمعايير معلنة.",
+      "التمييز بين مزخرفات `TC39` القياسية و`experimentalDecorators` القديمة وأثر ذلك في اختيار الإطار والإعدادات.",
+      "كتابة مزخرف دالة ومزخرف كلاس قياسيين وفهم سياقهما (`context`) وترتيب تطبيقهما.",
+      "استخدام دوال تأكيد `asserts` لتضييق الأنواع بعد تحقق فعلي وقت التشغيل.",
+      "تفسير محو الأنواع (`Type Erasure`) وحدوده مع بيانات `API` والمستخدم في `React` و`Node`.",
+    ],
+    objectivesEn: [
+      "Explain why TypeScript is chosen and when its cost exceeds its value, with stated criteria.",
+      "Distinguish standard TC39 decorators from legacy experimentalDecorators and the effect on framework and configuration choices.",
+      "Write standard method and class decorators and understand their context and application order.",
+      "Use asserts assertion functions to narrow types after real runtime checks.",
+      "Explain type erasure and its limits with API and user data in React and Node.",
+    ],
+    explanationAr: [
+      "لماذا `TypeScript`؟ لأنها تضيف عقدًا قابلًا للفحص الآلي فوق `JavaScript`: إعادة هيكلة آمنة في مشاريع كبيرة، وإكمال وتوثيق حي في المحرر، وأخطاء تُكتشف قبل التشغيل لا عند العميل، وعقود واضحة بين فرق الواجهة والخادم خاصة مع توليد الأنواع من `OpenAPI`. ومتى تكون عبئًا؟ سكربت صغير لمرة واحدة، أو نموذج أولي سريع جدًا، أو فريق لا يعرف `JavaScript` أصلًا فيتعلم لغتين معًا. القاعدة: كلما طال عمر الشيفرة وكبر الفريق وتعددت الواجهات، ربحت الأنواع؛ وكلما قصر العمر وصغُر النطاق، قلّت الحاجة. ولاحظ أن `TypeScript` لا تغيّر سلوك التشغيل: الأنواع تُمحى (`Type Erasure`)، فبيانات `API` كاذبة تمر رغم أنواع جميلة ما لم تتحقق فعليًا بمكتبة مثل `Zod` عند الحدود.",
+      "المزخرفات (`Decorators`) دالات تُرفق بكلاس أو دالة أو خاصية بصيغة `@name` لتضيف سلوكًا تصريحيًا: تسجيل، تحقق، حقن تبعيات، توجيه. تاريخها مصدر الالتباس الأكبر: `TypeScript` دعمت مبكرًا صيغة تجريبية خلف علم `experimentalDecorators` بنت عليها `Angular` و`NestJS` و`TypeORM`، ثم نضجت مواصفة `TC39` القياسية بصيغة مختلفة يدعمها `TypeScript 5.0+` دون علم. الصيغتان غير متوافقتين في توقيع الدالة وسياقها؛ فقبل نسخ مثال من الإنترنت اسأل: أي صيغة هذه؟ وأي إعداد في `tsconfig` يفعّلها؟ خطأ هذا الخلط يظهر كأخطاء أنواع غامضة أو سلوك صامت مختلف.",
+      "في الصيغة القياسية يستقبل المزخرف القيمة وسياقًا (`context`) يصف نوع العنصر واسمه، ويعيد قيمة بديلة أو لا شيء. مزخرف الدالة يلفّ الدالة الأصلية بسلوك قبل/بعد، ومزخرف الكلاس يستبدل الكلاس أو يوسّعه، ومزخرف الخاصية يحوّل القيمة الابتدائية. الترتيب حاسم: المزخرفات المتعددة تُقيَّم من الأعلى إلى الأسفل وتُطبَّق من الأسفل إلى الأعلى، كمكدس. وبيانات `context.metadata` تتيح تمرير معلومات بين مزخرفات الكلاس الواحد. لا تحتاج مكتبة `reflect-metadata` في الصيغة القياسية؛ تلك من عالم الصيغة القديمة وحقن التبعيات فيها.",
+      "دوال التأكيد (`Assertion Functions`) تسد فجوة عملية: دالة تتحقق وقت التشغيل وترمي إن فشل الشرط، وتوقيعها `asserts value is User` أو `asserts condition` يخبر المترجم أن النوع ضُيّق بعدها. هي الجسر الصادق بين عالمين: تحقق فعلي عند الحدود (بيانات شبكة وملفات ومدخلات)، ثم أنواع موثوقة داخل الشيفرة. دونها يلجأ المطورون إلى `as` الكاذبة التي تُسكت المترجم ولا تحمي شيئًا. القاعدة الذهبية للكورس كله: `as` ادعاء، و`asserts` مع تحقق حقيقي دليل.",
+    ],
+    explanationEn: [
+      "Why TypeScript? Because it adds a machine-checkable contract over JavaScript: safe refactoring in large projects, live completion and documentation in the editor, errors caught before runtime rather than at the customer, and clear contracts between frontend and backend teams, especially with types generated from OpenAPI. When is it a burden? A small one-off script, a very fast prototype, or a team that does not know JavaScript yet and would learn two languages at once. The rule: the longer the code lives, the bigger the team, and the more interfaces multiply, the more types win; the shorter the lifetime and smaller the scope, the less they are needed. And note TypeScript does not change runtime behavior: types are erased, so lying API data passes despite beautiful types unless you actually validate with a library like Zod at the boundaries.",
+      "Decorators are functions attached to a class, method, or field with @name syntax to add declarative behavior: logging, validation, dependency injection, routing. Their history is the biggest source of confusion: TypeScript early supported an experimental form behind the experimentalDecorators flag, on which Angular, NestJS, and TypeORM built, then the standard TC39 specification matured with a different form that TypeScript 5.0+ supports with no flag. The two forms are incompatible in function signature and context; before copying an example from the internet ask: which form is this, and which tsconfig setting enables it? Mixing them up surfaces as cryptic type errors or silently different behavior.",
+      "In the standard form a decorator receives the value and a context describing the element kind and name, and returns a replacement or nothing. A method decorator wraps the original method with before/after behavior, a class decorator replaces or extends the class, and a field decorator transforms the initial value. Order is decisive: multiple decorators evaluate top to bottom and apply bottom to top, like a stack. And context.metadata lets decorators of one class pass information between them. You do not need the reflect-metadata library in the standard form; that belongs to the legacy form and its dependency injection.",
+      "Assertion functions fill a practical gap: a function that checks at runtime and throws if the condition fails, whose signature asserts value is User or asserts condition tells the compiler the type is narrowed afterwards. They are the honest bridge between two worlds: real validation at the boundaries (network data, files, inputs), then trusted types inside the code. Without them developers reach for lying as casts that silence the compiler and protect nothing. The golden rule of the whole course: as is a claim; asserts with a real check is evidence.",
+    ],
+    sections: [
+      {
+        title: {
+          ar: "صفحة القرار: لماذا TypeScript ومتى لا؟",
+          en: "The decision page: why TypeScript, and when not?",
+        },
+        paragraphs: {
+          ar: [
+            "قرار اللغة قرار عمر فريق لا ذوق فرد. الجدول يلخّص الحكم الذي تدافع عنه في مشروعك الختامي: اذكر المعيار قبل النتيجة، واعترف بكلفة الخيار الفائز.",
+          ],
+          en: [
+            "A language decision is a team-lifetime decision, not individual taste. The table summarizes the judgement you defend in your capstone: state the criterion before the conclusion, and admit the winning option's cost.",
+          ],
+        },
+        table: {
+          title: {
+            ar: "متى تربح TypeScript ومتى تخسر",
+            en: "When TypeScript wins and when it loses",
+          },
+          headers: {
+            ar: ["السياق", "الحكم", "السبب"],
+            en: ["Context", "Verdict", "Reason"],
+          },
+          rows: [
+            {
+              cellsAr: [
+                "منتج React/Node طويل العمر وفريق متعدد",
+                "TypeScript صارمة",
+                "إعادة هيكلة آمنة وعقود واجهات وأخطاء مبكرة",
+              ],
+              cellsEn: [
+                "Long-lived React/Node product, multi-person team",
+                "Strict TypeScript",
+                "Safe refactoring, interface contracts, early errors",
+              ],
+            },
+            {
+              cellsAr: [
+                "سكربت أتمتة لمرة واحدة",
+                "JavaScript أو TypeScript خفيفة",
+                "كلفة الإعداد والأنواع أعلى من قيمة العمر القصير",
+              ],
+              cellsEn: [
+                "A one-off automation script",
+                "JavaScript or light TypeScript",
+                "Setup and type cost exceeds the short lifetime's value",
+              ],
+            },
+            {
+              cellsAr: [
+                "مكتبة منشورة للعامة",
+                "TypeScript مع ملفات .d.ts",
+                "أنواعك توثيق وتجربة استخدام لمستهلكيك",
+              ],
+              cellsEn: [
+                "A publicly published library",
+                "TypeScript with .d.ts files",
+                "Your types are documentation and UX for your consumers",
+              ],
+            },
+            {
+              cellsAr: [
+                "فريق لا يعرف JavaScript بعد",
+                "JavaScript أولًا ثم ترحيل تدريجي",
+                "تعلم لغتين معًا يشتت؛ الترحيل التدريجي مصمم لهذا",
+              ],
+              cellsEn: [
+                "A team that does not know JavaScript yet",
+                "JavaScript first, then gradual migration",
+                "Learning two languages at once scatters focus; gradual migration exists for this",
+              ],
+            },
+            {
+              cellsAr: [
+                "بيانات خارجية غير موثوقة",
+                "أنواع + تحقق فعلي عند الحدود",
+                "الأنواع تُمحى؛ Zod أو asserts وحدهما يحميان وقت التشغيل",
+              ],
+              cellsEn: [
+                "Untrusted external data",
+                "Types plus real validation at boundaries",
+                "Types are erased; only Zod or asserts protect at runtime",
+              ],
+            },
+          ],
+        },
+      },
+      {
+        title: {
+          ar: "مزخرف دالة قياسي: تسجيل وقياس دون لمس منطق الدالة",
+          en: "A standard method decorator: logging and timing without touching the method's logic",
+        },
+        paragraphs: {
+          ar: [
+            "المزخرف القياسي دالة تستقبل الدالة الأصلية وسياقها وتعيد دالة بديلة تلفّها. لاحظ غياب أي علم في `tsconfig` مع `TypeScript 5.0+`، وأن `this` يُمرَّر بأمانة حتى لا ينكسر سياق الكلاس، وأن الأنواع العامة تحفظ توقيع الدالة الأصلية فلا يفقد المستدعي شيئًا.",
+          ],
+          en: [
+            "A standard decorator is a function receiving the original method and its context and returning a replacement that wraps it. Note the absence of any tsconfig flag with TypeScript 5.0+, that this is forwarded faithfully so class context does not break, and that generics preserve the original signature so callers lose nothing.",
+          ],
+        },
+        code: {
+          language: "typescript",
+          snippet:
+            "function logged<This, Args extends unknown[], Return>(\n  original: (this: This, ...args: Args) => Return,\n  context: ClassMethodDecoratorContext<This, typeof original>,\n) {\n  return function (this: This, ...args: Args): Return {\n    console.log(`استدعاء ${String(context.name)}`, args);\n    return original.call(this, ...args);\n  };\n}\n\nclass CourseService {\n  @logged\n  enroll(studentId: string): string {\n    return `تم تسجيل ${studentId}`;\n  }\n}\n\nconsole.log(new CourseService().enroll('s-7'));",
+          explanation: {
+            ar: "سطرًا سطرًا: مزخرف عام يحفظ التوقيع، يطبع اسم الدالة ووسائطها من السياق، ثم ينفّذ الأصلية بسياق this الصحيح. أزل @logged ويبقى منطق التسجيل كما هو؛ هذا فصل الاهتمامات التصريحي.",
+            en: "Line by line: a generic decorator preserving the signature, printing the method name and arguments from context, then running the original with the correct this. Remove @logged and enrollment logic is untouched; that is declarative separation of concerns.",
+          },
+          expectedOutput: "استدعاء enroll [ 's-7' ]\nتم تسجيل s-7",
+        },
+      },
+      {
+        title: {
+          ar: "القياسي أم التجريبي القديم؟ خريطة الأطر والإعدادات",
+          en: "Standard or legacy experimental? The framework and configuration map",
+        },
+        paragraphs: {
+          ar: [
+            "`Angular` و`NestJS` و`TypeORM` بنت على الصيغة القديمة: علم `experimentalDecorators: true` وغالبًا `emitDecoratorMetadata: true` مع مكتبة `reflect-metadata` لحقن التبعيات بقراءة أنواع المنشئ وقت التشغيل. المشاريع الجديدة بلا إطار فارض تستخدم القياسية. الخلط بينهما أشهر مصدر أخطاء: مثال `NestJS` في مشروع قياسي يفشل، ومزخرف قياسي داخل `Angular` لا يعمل كما تتوقع. اقرأ `tsconfig` المشروع قبل كتابة أول مزخرف، ووثّق الصيغة المعتمدة في دليل فريقك.",
+          ],
+          en: [
+            "Angular, NestJS, and TypeORM built on the legacy form: the experimentalDecorators: true flag and often emitDecoratorMetadata: true with the reflect-metadata library for dependency injection by reading constructor types at runtime. New projects with no imposing framework use the standard form. Mixing them is the most common error source: a NestJS example fails in a standard project, and a standard decorator inside Angular does not behave as expected. Read the project's tsconfig before writing your first decorator, and document the adopted form in your team guide.",
+          ],
+        },
+        code: {
+          language: "jsonc",
+          snippet:
+            '// مشروع قياسي حديث: لا علم مطلوبًا مع TypeScript 5.0+\n{\n  "compilerOptions": {\n    "target": "ES2022",\n    "strict": true\n    // "experimentalDecorators": true  // فقط لأطر الصيغة القديمة\n  }\n}',
+          explanation: {
+            ar: "غياب العلم هو الإعداد القياسي؛ تفعيله يبدّل الصيغة كلها إلى القديمة. سطر واحد في tsconfig يغيّر معنى كل @ في المشروع.",
+            en: "The flag's absence is the standard configuration; enabling it switches the whole form to legacy. One tsconfig line changes the meaning of every @ in the project.",
+          },
+          expectedOutput: "مزخرفات قياسية مفعّلة افتراضيًا",
+        },
+        callout: {
+          kind: "warning",
+          title: {
+            ar: "لا تنسخ مزخرفًا قبل معرفة صيغته",
+            en: "Never copy a decorator before knowing its form",
+          },
+          body: {
+            ar: "اسأل دائمًا: قياسي TC39 أم تجريبي قديم؟ وأي علم في tsconfig؟ نصف أخطاء المزخرفات في المنتديات خلط صيغتين لا خطأ منطق.",
+            en: "Always ask: standard TC39 or legacy experimental? And which tsconfig flag? Half the decorator errors on forums are form-mixing, not logic errors.",
+          },
+        },
+      },
+      {
+        title: {
+          ar: "دوال التأكيد asserts: تحقق حقيقي يضيّق النوع",
+          en: "Assertion functions: a real check that narrows the type",
+        },
+        paragraphs: {
+          ar: [
+            "عند حدود النظام تصل بيانات `unknown`: من `API` أو ملف أو نموذج. دالة تأكيد تتحقق فعليًا وترمي بخطأ واضح، وتوقيعها يعلّم المترجم أن ما بعدها مضيّق. هكذا تستغني عن `as User` الكاذبة، وتصبح أخطاء البيانات فشلًا صريحًا عند الحد لا انهيارًا غامضًا في العمق.",
+          ],
+          en: [
+            "At system boundaries data arrives as unknown: from an API, a file, or a form. An assertion function really checks and throws a clear error, and its signature teaches the compiler that what follows is narrowed. This replaces the lying as User cast, and turns data errors into explicit failure at the boundary instead of a mysterious crash deep inside.",
+          ],
+        },
+        code: {
+          language: "typescript",
+          snippet:
+            "interface User { id: string; name: string }\n\nfunction assertUser(value: unknown): asserts value is User {\n  if (\n    typeof value !== 'object' || value === null ||\n    typeof (value as User).id !== 'string' ||\n    typeof (value as User).name !== 'string'\n  ) {\n    throw new Error('بيانات مستخدم غير صالحة');\n  }\n}\n\nconst data: unknown = JSON.parse('{\"id\":\"7\",\"name\":\"سارة\"}');\nassertUser(data);\nconsole.log(data.name); // مضيّق إلى User بلا as",
+          explanation: {
+            ar: "التحقق فعلي وقت التشغيل، والتوقيع asserts value is User ينقل نتيجة التحقق إلى نظام الأنواع. بعد الاستدعاء يعرف المترجم أن data من نوع User بدليل لا بادعاء.",
+            en: "The check is real at runtime, and the asserts value is User signature carries its result into the type system. After the call the compiler knows data is a User by evidence, not by claim.",
+          },
+          expectedOutput: "سارة",
+        },
+      },
+      {
+        title: {
+          ar: "TypeScript مع React وNode: أين تنتهي الأنواع وأين يبدأ التحقق",
+          en: "TypeScript with React and Node: where types end and validation begins",
+        },
+        paragraphs: {
+          ar: [
+            "في `React` تصف الأنواع خصائص المكونات وحالتها وعقود الخطافات، فتُكتشف أخطاء التركيب عند الكتابة. في `Node` تصف عقود الواجهات والخدمات وقواعد البيانات. لكن في كليهما حدود لا تحرسها الأنواع: رد شبكة، ومدخل مستخدم، ومتغير بيئة، وصف قاعدة بيانات قديم. القاعدة العملية: أنواع صارمة داخل الشيفرة، وتحقق فعلي (`Zod` أو `asserts`) عند كل حد، وتوليد أنواع من `OpenAPI` حتى لا تنحرف العقود بين الواجهة والخادم. من يفهم هذا الحد لا يثق بنوع لمجرد أنه مكتوب.",
+          ],
+          en: [
+            "In React, types describe component props, state, and hook contracts, so composition errors surface while writing. In Node, they describe API, service, and database contracts. But in both there are boundaries types do not guard: a network response, user input, an environment variable, an old database row. The practical rule: strict types inside the code, real validation (Zod or asserts) at every boundary, and types generated from OpenAPI so contracts do not drift between frontend and backend. Whoever understands this limit does not trust a type merely because it is written.",
+          ],
+        },
+      },
+    ],
+    pitfalls: [
+      {
+        kind: "warning",
+        title: {
+          ar: "خلط صيغتي المزخرفات",
+          en: "Mixing the two decorator forms",
+        },
+        body: {
+          ar: "مثال NestJS القديم في مشروع قياسي (أو العكس) ينتج أخطاء غامضة. حدّد الصيغة من tsconfig والإطار قبل الكتابة.",
+          en: "A legacy NestJS example in a standard project (or the reverse) produces cryptic errors. Determine the form from tsconfig and the framework before writing.",
+        },
+      },
+      {
+        kind: "security",
+        title: {
+          ar: "الثقة بنوع على بيانات خارجية",
+          en: "Trusting a type on external data",
+        },
+        body: {
+          ar: "as User على رد API لا يتحقق من شيء؛ الأنواع تُمحى. تحقق فعليًا عند الحد بـZod أو asserts وإلا مرّت بيانات خبيثة أو ناقصة بثقة زائفة.",
+          en: "as User on an API response checks nothing; types are erased. Validate really at the boundary with Zod or asserts, or malicious or missing data passes with false confidence.",
+        },
+      },
+      {
+        kind: "note",
+        title: {
+          ar: "مزخرف لكل شيء",
+          en: "A decorator for everything",
+        },
+        body: {
+          ar: "المزخرفات تخفي تدفق التحكم؛ استخدمها للاهتمامات العرضية (تسجيل، تحقق، حقن) لا لمنطق العمل الأساسي الذي يجب أن يُقرأ صريحًا.",
+          en: "Decorators hide control flow; use them for cross-cutting concerns (logging, validation, injection), not core business logic that should read explicitly.",
+        },
+      },
+    ],
+    exercises: [
+      {
+        title: {
+          ar: "مزخرف قياس زمن ومزخرف تحقق",
+          en: "A timing decorator and a validation decorator",
+        },
+        prompt: {
+          ar: "اكتب مزخرفين قياسيين: @timed يقيس زمن الدالة ويطبعه، و@nonEmpty يتحقق أن أول وسيط نصي غير فارغ ويرمي خطأ عند الفشل. طبّقهما معًا على دالة واحدة ووثّق ترتيب التنفيذ.",
+          en: "Write two standard decorators: @timed measuring and printing method duration, and @nonEmpty checking the first string argument is non-empty and throwing otherwise. Apply both to one method and document execution order.",
+        },
+        requirements: {
+          ar: [
+            "صيغة قياسية دون experimentalDecorators",
+            "حفظ توقيع الدالة بالأنواع العامة وthis",
+            "توثيق ترتيب التطبيق من الأسفل إلى الأعلى بدليل تشغيل",
+          ],
+          en: [
+            "Standard form with no experimentalDecorators",
+            "Signature preserved with generics and this",
+            "Bottom-to-top application order documented with run evidence",
+          ],
+        },
+        hint: {
+          ar: "ابدأ من مزخرف logged في الدرس ووسّعه؛ اطبع عند الدخول والخروج لترى الترتيب.",
+          en: "Start from the lesson's logged decorator and extend it; print on entry and exit to see the order.",
+        },
+      },
+      {
+        title: {
+          ar: "حدّ آمن لبيانات API",
+          en: "A safe boundary for API data",
+        },
+        prompt: {
+          ar: "استبدل كل as على بيانات خارجية في مشروعك السابق بدوال asserts أو مخطط Zod، واكتب اختبارًا يمرّر بيانات ناقصة ويتوقع فشلًا صريحًا عند الحد.",
+          en: "Replace every as on external data in your previous project with asserts functions or a Zod schema, and write a test feeding incomplete data expecting explicit failure at the boundary.",
+        },
+        requirements: {
+          ar: [
+            "لا as على بيانات خارجية متبقية",
+            "اختبار فشل موثق لبيانات ناقصة",
+            "رسالة خطأ واضحة عند الحد",
+          ],
+          en: [
+            "No remaining as on external data",
+            "A documented failure test for incomplete data",
+            "A clear error message at the boundary",
+          ],
+        },
+      },
+    ],
+    takeawaysAr: [
+      "TypeScript تربح مع طول عمر الشيفرة وكبر الفريق وتعدد الواجهات، وتخسر في السكربتات قصيرة العمر.",
+      "المزخرفات صيغتان غير متوافقتين: قياسية TC39 حديثة وتجريبية قديمة لأطر Angular وNestJS؛ اقرأ tsconfig أولًا.",
+      "المزخرف القياسي يستقبل القيمة والسياق، ويُطبَّق من الأسفل إلى الأعلى عند التعدد.",
+      "الأنواع تُمحى وقت التشغيل؛ البيانات الخارجية تحتاج تحققًا فعليًا عند الحدود.",
+      "as ادعاء وasserts مع تحقق حقيقي دليل؛ ابنِ حدودك على الثاني.",
+    ],
+    takeawaysEn: [
+      "TypeScript wins as code lifetime, team size, and interface count grow, and loses on short-lived scripts.",
+      "Decorators come in two incompatible forms: modern standard TC39 and legacy experimental for Angular and NestJS; read tsconfig first.",
+      "A standard decorator receives the value and context, and multiple decorators apply bottom to top.",
+      "Types are erased at runtime; external data needs real validation at the boundaries.",
+      "as is a claim and asserts with a real check is evidence; build your boundaries on the second.",
+    ],
+    glossary: [
+      {
+        term: "Decorator",
+        definition: {
+          ar: "دالة تُرفق بكلاس أو دالة أو خاصية بصيغة @name لتضيف سلوكًا تصريحيًا.",
+          en: "A function attached to a class, method, or field with @name syntax to add declarative behavior.",
+        },
+      },
+      {
+        term: "Type Erasure",
+        definition: {
+          ar: "محو الأنواع عند الترجمة إلى JavaScript؛ لا وجود لها وقت التشغيل.",
+          en: "Types being removed when compiling to JavaScript; they do not exist at runtime.",
+        },
+      },
+      {
+        term: "Assertion Function",
+        definition: {
+          ar: "دالة تتحقق وقت التشغيل وترمي عند الفشل، وتوقيع asserts يضيّق النوع بعدها.",
+          en: "A function that checks at runtime and throws on failure, whose asserts signature narrows the type afterwards.",
+        },
+      },
+      {
+        term: "experimentalDecorators",
+        definition: {
+          ar: "علم tsconfig يفعّل صيغة المزخرفات التجريبية القديمة التي بنت عليها أطر مثل NestJS.",
+          en: "A tsconfig flag enabling the legacy experimental decorator form frameworks like NestJS built on.",
+        },
+      },
+    ],
+    playgroundMode: "readonly",
+    code: "// أكاديمية سند — قرار TypeScript قبل المشروع الختامي.\nconst decision: Record<string, string> = {\n  'long-lived React/Node product': 'strict TypeScript',\n  'one-off script': 'JavaScript or light TypeScript',\n  'published library': 'TypeScript with .d.ts',\n  'external data': 'types plus real validation at boundaries',\n  decorators: 'standard TC39 unless a framework imposes legacy',\n};\n\nfor (const [context, verdict] of Object.entries(decision)) {\n  console.log(`${context}: ${verdict}`);\n}",
+    quiz: [
+      {
+        questionAr:
+          "مشروع NestJS يعمل بمزخرفات @Injectable وتريد نقل مثال مزخرف قياسي من مقال حديث. الحكم؟",
+        questionEn:
+          "A NestJS project runs @Injectable decorators and you want to copy a standard decorator example from a modern article. The verdict?",
+        optionsAr: [
+          "ينسخ كما هو؛ الصيغتان متطابقتان",
+          "صيغتان غير متوافقتين؛ التزم صيغة الإطار القديمة أو اعزل القياسي بوعي كامل",
+          "احذف tsconfig وسيعمل",
+          "المزخرفات لا تعمل في Node",
+        ],
+        optionsEn: [
+          "Copy as is; the two forms are identical",
+          "Two incompatible forms; follow the framework's legacy form or isolate the standard one fully consciously",
+          "Delete tsconfig and it will work",
+          "Decorators do not work in Node",
+        ],
+        answer: 1,
+        explanationAr:
+          "القياسية والتجريبية القديمة تختلفان توقيعًا وسياقًا؛ الخلط مصدر أخطاء غامضة.",
+        explanationEn:
+          "Standard and legacy experimental differ in signature and context; mixing them is a source of cryptic errors.",
+      },
+      {
+        questionAr:
+          "رد API حُوّل بـas User ثم انهار التطبيق على حقل مفقود. الدرس؟",
+        questionEn:
+          "An API response was cast with as User, then the app crashed on a missing field. The lesson?",
+        optionsAr: [
+          "الأنواع تُمحى؛ تحقق فعليًا عند الحد بـasserts أو Zod",
+          "زد عدد as في أماكن أخرى",
+          "المشكلة في React وحده",
+          "عطّل strict وسيختفي الانهيار",
+        ],
+        optionsEn: [
+          "Types are erased; validate really at the boundary with asserts or Zod",
+          "Add more as casts elsewhere",
+          "The problem is React alone",
+          "Disable strict and the crash disappears",
+        ],
+        answer: 0,
+        explanationAr:
+          "as ادعاء لا يفحص شيئًا وقت التشغيل؛ الحماية تحقق فعلي عند الحد.",
+        explanationEn:
+          "as is a claim that checks nothing at runtime; protection is real validation at the boundary.",
+      },
+      {
+        questionAr: "دالتان مزخرفتان @a فوق @b على دالة واحدة. ترتيب التطبيق؟",
+        questionEn:
+          "Two decorators @a above @b on one method. The application order?",
+        optionsAr: [
+          "a ثم b دائمًا",
+          "عشوائي حسب المترجم",
+          "تقييم من الأعلى للأسفل وتطبيق من الأسفل للأعلى: b ثم a",
+          "أبجديًا",
+        ],
+        optionsEn: [
+          "a then b always",
+          "Random per compiler",
+          "Evaluation top to bottom, application bottom to top: b then a",
+          "Alphabetical",
+        ],
+        answer: 2,
+        explanationAr: "المزخرفات مكدس: الأقرب للدالة يُطبَّق أولًا ويلفّه الأبعد.",
+        explanationEn:
+          "Decorators are a stack: the closest to the method applies first and the farther wraps it.",
+      },
+      {
+        questionAr:
+          "سكربت أتمتة لمرة واحدة لفريق صغير. قرار TypeScript الأقرب؟",
+        questionEn:
+          "A one-off automation script for a small team. The closest TypeScript decision?",
+        optionsAr: [
+          "TypeScript صارمة كاملة بكل الإعدادات دائمًا",
+          "أنواع معقدة شرطية لإثبات المهارة",
+          "لا شيفرة إطلاقًا",
+          "JavaScript أو TypeScript خفيفة؛ كلفة الأنواع تفوق قيمة العمر القصير",
+        ],
+        optionsEn: [
+          "Full strict TypeScript with every setting, always",
+          "Complex conditional types to prove skill",
+          "No code at all",
+          "JavaScript or light TypeScript; type cost exceeds the short lifetime's value",
+        ],
+        answer: 3,
+        explanationAr:
+          "قيمة الأنواع تنمو مع عمر الشيفرة وحجم الفريق؛ القصير لا يحتاجها كاملة.",
+        explanationEn:
+          "Type value grows with code lifetime and team size; the short-lived does not need it in full.",
+      },
+    ],
+  },
+  {
     slug: "typescript-capstone-typed-lms-client",
     titleAr: "المشروع الختامي: عميل LMS موثوق ومُختَبر بـTypeScript 5",
     titleEn: "Capstone: A Type-Safe, Validated LMS API Client",

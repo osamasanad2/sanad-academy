@@ -1,8 +1,8 @@
 import type { LessonInteractive } from "@/data/lesson-interactives";
 
-/** Interactive simulations for every MLOps lesson, keyed by lesson slug. */
+/** Interactive simulations for every MLOps lesson, keyed by `mlops/<lesson-slug>` as `getLessonInteractive` expects. */
 export const mlopsLessonInteractives: Record<string, LessonInteractive> = {
-  "mlops-what-is-model-deployment": {
+  "mlops/mlops-what-is-model-deployment": {
     title: { ar: "محاكاة تفاعلية: ما النموذج؟ وما النشر؟ مدخل MLOps من الصفر (Model & Deployment)", en: "Interactive simulation: What is a model, what is deployment? MLOps from zero" },
     intro: { ar: "تبدأ من الصفر تمامًا: النموذج (Model) قاعدة تعلّمها الحاسوب من أمثلة سابقة، والنشر (Deployment) جعله متاحًا لتطبيق حقيقي يطلب تنبؤات، وMLOps هو تنظيم دورة الحياة كلها من البيانات إلى المراقبة.", en: "Start from absolute zero: a model is a rule a computer learned from past examples, deployment makes it available to a real app requesting predictions, and MLOps organizes the whole lifecycle from data to monitoring." },
     layout: "flow",
@@ -67,7 +67,7 @@ export const mlopsLessonInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "mlops-tools-environment-setup": {
+  "mlops/mlops-tools-environment-setup": {
     title: { ar: "محاكاة تفاعلية: الأدوات والبيئة: Python وGit وDocker من الصفر (Tools & Environment)", en: "Interactive simulation: Tools and environment: Python, Git, and Docker from zero" },
     intro: { ar: "تتعرف على صندوق أدوات MLOps بأدوار واضحة: Python للتدريب والخدمة، Git لإصدار الكود، بيئة افتراضية لعزل المكتبات، وDocker لتغليف الخدمة، دون غرق في أسماء الأدوات.", en: "Meet the MLOps toolbox with clear roles: Python for training and serving, Git for code versioning, a virtual environment to isolate libraries, and Docker to package the service, without drowning in tool names." },
     layout: "flow",
@@ -132,7 +132,7 @@ export const mlopsLessonInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "mlops-first-served-model": {
+  "mlops/mlops-first-served-model": {
     title: { ar: "محاكاة تفاعلية: أول نموذج مخدوم: تدريب صغير وخدمة تنبؤ (First Served Model)", en: "Interactive simulation: First served model: tiny training and a prediction service" },
     intro: { ar: "تنجح عمليًا من أول مرة: تدرب نموذج انحدار لوجستي صغيرًا بـscikit-learn على بيانات متجر، تحفظه، وتخدمه بواجهة FastAPI ترد على طلب تنبؤ حقيقي.", en: "Succeed hands-on immediately: train a small logistic regression with scikit-learn on store data, save it, and serve it with a FastAPI endpoint answering a real prediction request." },
     layout: "flow",
@@ -197,7 +197,7 @@ export const mlopsLessonInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "mlops-data-contracts-validation": {
+  "mlops/mlops-data-contracts-validation": {
     title: { ar: "محاكاة تفاعلية: عقود البيانات والتحقق: لا نموذج بلا بيانات موثوقة (Data Contracts & Validation)", en: "Interactive simulation: Data contracts and validation: no model without trusted data" },
     intro: { ar: "تتعلم أن جودة النموذج تبدأ قبل التدريب: عقد بيانات يحدد الأعمدة والأنواع والنطاقات، وفحوص آلية ترفض البيانات الفاسدة قبل أن تسمم التدريب أو التنبؤ.", en: "Learn that model quality starts before training: a data contract defining columns, types, and ranges, plus automated checks rejecting corrupt data before it poisons training or prediction." },
     layout: "flow",
@@ -262,7 +262,7 @@ export const mlopsLessonInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "mlops-data-versioning-features": {
+  "mlops/mlops-data-versioning-features": {
     title: { ar: "محاكاة تفاعلية: إصدار البيانات والميزات: DVC ومخزن الميزات (Data Versioning & Feature Store)", en: "Interactive simulation: Data and feature versioning: DVC and the feature store" },
     intro: { ar: "الكود وحده لا يكفي لإعادة إنتاج نموذج؛ تتعلم إصدار البيانات بـDVC، وبصمات المحتوى، ومخزن ميزات يوحد حساب الميزة بين التدريب والخدمة.", en: "Code alone cannot reproduce a model; learn data versioning with DVC, content hashes, and a feature store unifying feature computation between training and serving." },
     layout: "flow",
@@ -327,7 +327,7 @@ export const mlopsLessonInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "mlops-training-pipelines": {
+  "mlops/mlops-training-pipelines": {
     title: { ar: "محاكاة تفاعلية: خطوط التدريب القابلة للإعادة (Training Pipelines)", en: "Interactive simulation: Repeatable training pipelines" },
     intro: { ar: "تحول التدريب من دفتر يدوي إلى خط آلي بمراحل واضحة: جلب وتحقق وتقسيم وتدريب وتقييم وحفظ، يعمل بأمر واحد وينتج النتيجة نفسها كل مرة.", en: "Turn training from a manual notebook into an automated pipeline with clear stages: fetch, validate, split, train, evaluate, save, running with one command and producing the same result every time." },
     layout: "flow",
@@ -392,7 +392,7 @@ export const mlopsLessonInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "mlops-experiment-tracking-mlflow": {
+  "mlops/mlops-experiment-tracking-mlflow": {
     title: { ar: "محاكاة تفاعلية: تتبع التجارب بـMLflow: من جرّب ماذا وبأي نتيجة؟ (Experiment Tracking)", en: "Interactive simulation: Experiment tracking with MLflow: who tried what, with which result?" },
     intro: { ar: "تتعلم تسجيل كل تجربة بمعاملاتها ومقاييسها وملفاتها في MLflow، فتقارن النماذج بالأدلة لا بالذاكرة، وتعرف أي تشغيل أنتج النموذج المنشور.", en: "Learn to log every experiment with parameters, metrics, and artifacts in MLflow, comparing models by evidence not memory, and knowing which run produced the deployed model." },
     layout: "flow",
@@ -457,7 +457,7 @@ export const mlopsLessonInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "mlops-model-registry-versioning": {
+  "mlops/mlops-model-registry-versioning": {
     title: { ar: "محاكاة تفاعلية: سجل النماذج وإصداراتها: ترقية الفائز بحوكمة (Model Registry)", en: "Interactive simulation: Model registry and versioning: promoting the winner with governance" },
     intro: { ar: "من مئات التشغيلات إلى إصدار رسمي واحد: تسجل النموذج الفائز باسم وإصدار وحالة، وترقّيه من مرشح إلى إنتاج بموافقة وفحوص، مع عودة فورية للإصدار السابق.", en: "From hundreds of runs to one official version: register the winner with name, version, and state, promote it from candidate to production with approval and checks, with instant rollback." },
     layout: "flow",
@@ -522,7 +522,7 @@ export const mlopsLessonInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "mlops-packaging-containers": {
+  "mlops/mlops-packaging-containers": {
     title: { ar: "محاكاة تفاعلية: تغليف النموذج بالحاويات: صورة واحدة لكل البيئات (Packaging & Containers)", en: "Interactive simulation: Packaging the model with containers: one image for every environment" },
     intro: { ar: "تضع خدمة التنبؤ ومكتباتها ونموذجها في صورة Docker واحدة مثبتة الإصدارات، تعمل على جهازك وخادم الإنتاج بالسلوك نفسه، بلا أسرار داخل الصورة.", en: "Put the prediction service, libraries, and model into one version-pinned Docker image running identically on your machine and production, with no secrets inside the image." },
     layout: "flow",
@@ -587,7 +587,7 @@ export const mlopsLessonInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "mlops-serving-patterns-apis": {
+  "mlops/mlops-serving-patterns-apis": {
     title: { ar: "محاكاة تفاعلية: أنماط الخدمة: فوري ودفعي ومتدفق (Serving Patterns)", en: "Interactive simulation: Serving patterns: online, batch, and streaming" },
     intro: { ar: "ليست كل التنبؤات فورية؛ تختار بين خدمة فورية بزمن استجابة صارم، وتنبؤ دفعي مجدول، ومعالجة متدفقة للأحداث، بحسب حاجة العمل وتكلفة الخطأ والزمن.", en: "Not every prediction is instant; choose between online serving with strict latency, scheduled batch prediction, and streaming event processing, by business need, error cost, and time." },
     layout: "flow",
@@ -652,7 +652,7 @@ export const mlopsLessonInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "mlops-scaling-kubernetes-latency": {
+  "mlops/mlops-scaling-kubernetes-latency": {
     title: { ar: "محاكاة تفاعلية: التوسع والموثوقية: Kubernetes والتوسع التلقائي (Scaling & Reliability)", en: "Interactive simulation: Scaling and reliability: Kubernetes and autoscaling" },
     intro: { ar: "عندما تكبر الحركة: نسخ متعددة من خدمة التنبؤ خلف موزع حمل، توسع تلقائي بحسب الحمل، وفحوص صحة وجاهزية تمنع وصول الطلبات لنسخة مريضة.", en: "When traffic grows: multiple prediction service replicas behind a load balancer, autoscaling by load, and health and readiness probes keeping requests away from a sick replica." },
     layout: "flow",
@@ -717,7 +717,7 @@ export const mlopsLessonInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "mlops-ci-cd-ct-pipelines": {
+  "mlops/mlops-ci-cd-ct-pipelines": {
     title: { ar: "محاكاة تفاعلية: التكامل والنشر والتدريب المستمر CI/CD/CT (CI/CD/CT Pipelines)", en: "Interactive simulation: Continuous integration, delivery, and training: CI/CD/CT" },
     intro: { ar: "أتمتة الطريق من تغيير الكود إلى الإنتاج: اختبارات وبناء صورة ونشر تدريجي، ويضاف للنماذج تدريب مستمر يعيد التدريب عند وصول بيانات جديدة ببوابات جودة.", en: "Automate the path from code change to production: tests, image build, gradual rollout, plus continuous training retraining on new data behind quality gates." },
     layout: "flow",
@@ -782,7 +782,7 @@ export const mlopsLessonInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "mlops-model-testing-validation": {
+  "mlops/mlops-model-testing-validation": {
     title: { ar: "محاكاة تفاعلية: اختبار النماذج والبيانات: ما وراء الدقة (Model & Data Testing)", en: "Interactive simulation: Testing models and data: beyond accuracy" },
     intro: { ar: "تبني هرم اختبارات للنموذج: بيانات وميزات وسلوك وعدالة وأداء، باختبارات ثبات واتجاه تكشف كسرًا لا تراه الدقة الإجمالية.", en: "Build a model test pyramid: data, features, behavior, fairness, and performance, with invariance and directional tests catching breakage aggregate accuracy misses." },
     layout: "flow",
@@ -847,7 +847,7 @@ export const mlopsLessonInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "mlops-deployment-strategies-canary": {
+  "mlops/mlops-deployment-strategies-canary": {
     title: { ar: "محاكاة تفاعلية: استراتيجيات النشر: ظل وكناري واختبار أ/ب (Deployment Strategies)", en: "Interactive simulation: Deployment strategies: shadow, canary, and A/B testing" },
     intro: { ar: "لا ترمِ نموذجًا جديدًا على كل العملاء؛ جرّبه في الظل بلا أثر، ثم كناري لنسبة صغيرة، ثم اختبار أ/ب يقيس أثر العمل الحقيقي لا مقاييس المختبر فقط.", en: "Never throw a new model at all customers; trial it in shadow with no effect, then canary to a small share, then A/B test measuring real business impact, not just lab metrics." },
     layout: "flow",
@@ -912,7 +912,7 @@ export const mlopsLessonInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "mlops-monitoring-observability": {
+  "mlops/mlops-monitoring-observability": {
     title: { ar: "محاكاة تفاعلية: مراقبة النماذج وقابلية الملاحظة: سجلات ومقاييس وتتبع (Monitoring & Observability)", en: "Interactive simulation: Model monitoring and observability: logs, metrics, and tracing" },
     intro: { ar: "النموذج المنشور بلا مراقبة أعمى؛ تراقب صحة الخدمة وتوزيع المدخلات والتنبؤات والأداء الفعلي عند وصول الحقيقة، بتنبيهات قابلة للتصرف لا ضجيج.", en: "A deployed model without monitoring is blind; watch service health, input and prediction distributions, and actual performance when truth arrives, with actionable alerts not noise." },
     layout: "flow",
@@ -977,7 +977,7 @@ export const mlopsLessonInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "mlops-drift-feedback-loops": {
+  "mlops/mlops-drift-feedback-loops": {
     title: { ar: "محاكاة تفاعلية: الانحراف وحلقات التغذية الراجعة (Drift & Feedback Loops)", en: "Interactive simulation: Drift and feedback loops" },
     intro: { ar: "العالم يتغير تحت النموذج: بيانات تنزاح وعلاقات تتبدل وتنبؤات النموذج نفسه تغير المستقبل؛ تكشف الانحراف بأنواعه وتكسر حلقات تغذية راجعة خطرة.", en: "The world changes under the model: data shifts, relationships change, and the model's own predictions alter the future; detect drift types and break dangerous feedback loops." },
     layout: "flow",
@@ -1042,7 +1042,7 @@ export const mlopsLessonInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "mlops-retraining-scheduling": {
+  "mlops/mlops-retraining-scheduling": {
     title: { ar: "محاكاة تفاعلية: إعادة التدريب والجدولة: متى وكيف بأمان؟ (Retraining & Scheduling)", en: "Interactive simulation: Retraining and scheduling: when and how, safely" },
     intro: { ar: "تقرر إعادة التدريب بمحفزات مبررة: جدولة دورية أو انحراف مؤثر أو بيانات جديدة كافية، وتمر كل إعادة ببوابات مقارنة بالبطل قبل أي ترقية.", en: "Decide retraining by justified triggers: periodic schedule, impactful drift, or enough new data, with every retrain passing champion-comparison gates before any promotion." },
     layout: "flow",
@@ -1107,7 +1107,7 @@ export const mlopsLessonInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "mlops-security-privacy-supply-chain": {
+  "mlops/mlops-security-privacy-supply-chain": {
     title: { ar: "محاكاة تفاعلية: أمن النماذج والخصوصية وسلسلة الإمداد (Security, Privacy & Supply Chain)", en: "Interactive simulation: Model security, privacy, and supply chain" },
     intro: { ar: "تحمي النموذج وبياناته وخط إنتاجه: مدخلات عدائية وتسريب بيانات وتسميم تدريب وملفات نموذج خطرة وتبعيات مخترقة، بدفاعات عملية متدرجة.", en: "Protect the model, its data, and its production pipeline: adversarial inputs, data leakage, training poisoning, dangerous model files, and compromised dependencies, with graduated practical defenses." },
     layout: "flow",
@@ -1172,7 +1172,7 @@ export const mlopsLessonInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "mlops-governance-model-cards-fairness": {
+  "mlops/mlops-governance-model-cards-fairness": {
     title: { ar: "محاكاة تفاعلية: الحوكمة وبطاقات النماذج والعدالة (Governance, Model Cards & Fairness)", en: "Interactive simulation: Governance, model cards, and fairness" },
     intro: { ar: "نموذج يؤثر على الناس يحتاج مساءلة: بطاقة نموذج توثق الغرض والحدود، فحوص عدالة بشرائح، سجل قرارات وتدقيق، وامتثال تنظيمي بحسب المخاطر.", en: "A model affecting people needs accountability: a model card documenting purpose and limits, fairness checks by slices, decision and audit logs, and risk-based regulatory compliance." },
     layout: "flow",
@@ -1237,7 +1237,7 @@ export const mlopsLessonInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "mlops-cost-reliability-incidents": {
+  "mlops/mlops-cost-reliability-incidents": {
     title: { ar: "محاكاة تفاعلية: التكلفة والموثوقية والحوادث: تشغيل لا يفاجئك (Cost, Reliability & Incidents)", en: "Interactive simulation: Cost, reliability, and incidents: operations that do not surprise you" },
     intro: { ar: "توازن جودة النموذج مع تكلفة الحساب وزمن الاستجابة، وتضع أهداف موثوقية وميزانية أخطاء ودليل حوادث مجربًا قبل أول أزمة حقيقية.", en: "Balance model quality with compute cost and latency, set reliability objectives, an error budget, and a tested incident runbook before the first real crisis." },
     layout: "flow",
@@ -1302,7 +1302,7 @@ export const mlopsLessonInteractives: Record<string, LessonInteractive> = {
       },
     ],
   },
-  "mlops-capstone-production-system": {
+  "mlops/mlops-capstone-production-system": {
     title: { ar: "محاكاة تفاعلية: المشروع الختامي: نظام MLOps إنتاجي كامل بروبرك 100 (Capstone)", en: "Interactive simulation: Capstone: a complete production MLOps system with a 100-point rubric" },
     intro: { ar: "تجمع كل ما تعلمته في نظام توقع مغادرة إنتاجي: بيانات موثقة وخط تدريب وسجل وخدمة حاوية ومراقبة وحوكمة، يقيم بروبرك 100 نقطة وشهادة إتمام.", en: "Combine everything into a production churn system: documented data, training pipeline, registry, containerized service, monitoring, and governance, assessed by a 100-point rubric and completion certificate." },
     layout: "flow",

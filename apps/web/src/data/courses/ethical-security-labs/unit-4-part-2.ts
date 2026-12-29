@@ -325,6 +325,93 @@ export const ethicalUnit4Part2Lessons: CourseLesson[] = [
           },
         },
       },
+
+      {
+        title: {
+          ar: "ما بعد الاستغلال بحدود مختبر: قياس الامتياز ثم التوقف",
+          en: "Post-exploitation within lab limits: measure privilege, then stop",
+        },
+        paragraphs: {
+          ar: [
+            "حين يثبت check قابلية الإصابة على هدفك الضعيف، قد يبقى سؤال أثر واحد مشروع: بأي مستوى امتياز تعمل الخدمة المصابة؟ الإجابة تقاس بمؤشر واحد محدود داخل جلستك المصرحة على آلتك الافتراضية فقط — هوية المستخدم الحالي واسم المضيف — ثم تغلق الجلسة. سيناريو سهل: خدمة مختبر تعمل كمستخدم خدمة محدود لا جذر، فالأثر المحتمل محصور، وإصلاحك يركز على التحديث وأقل امتياز معًا. لو ظهرت هوية جذر، فالدرس الدفاعي أن الخدمة نفسها مفرطة الامتياز ويجب خفضها قبل أي شيء آخر.",
+            "حدود صلبة لا تتجاوزها في هذا الكورس ولا خارجه بلا تصريح مكتوب صريح بنطاقه: لا استمرارية (Persistence) تزرع للعودة، لا حركة جانبية (Lateral Movement) لأجهزة أخرى ولو داخل المختبر إلا إن نص التصريح عليها هدفًا هدفًا، لا جمع كلمات مرور أو تجزئات، لا تجول في ملفات، ولا إخفاء آثار. تصعيد الصلاحيات (Privilege Escalation) يدرس هنا كمفهوم دفاعي — لماذا أقل امتياز وحساب خدمة مخصص وتحديث — لا كتمرين تنفيذي. بعد المؤشر الواحد: إغلاق، توثيق وقت ونتيجة، تنظيف أي ملف مؤقت أنشأته جلستك، إصلاح، إعادة check، واستعادة اللقطة النظيفة.",
+          ],
+          en: [
+            "When check proves vulnerability on your weak target, one legitimate impact question may remain: at what privilege level does the vulnerable service run? Answer it with one limited indicator inside your authorized session on your own virtual machine only — the current user identity and hostname — then close the session. Easy scenario: a lab service runs as a limited service user, not root, so potential impact is contained and your fix focuses on updating plus least privilege together. If a root identity appears, the defensive lesson is that the service itself is over-privileged and must be reduced before anything else.",
+            "Hard limits you never cross in this course, or outside it without explicit written authorization naming them: no persistence planted for return, no lateral movement to other machines even inside the lab unless the authorization names them target by target, no collecting passwords or hashes, no wandering files, and no hiding traces. Privilege escalation is studied here as a defensive concept — why least privilege, a dedicated service account, and patching — not as an execution exercise. After the one indicator: close, document time and result, clean any temporary file your session created, remediate, re-run check, and restore the clean snapshot.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet:
+            "# Inside ONE authorized proof session on YOUR weak lab VM only:\n# meterpreter > getuid\n# Server username: labtarget\\\\svc-web   (limited service account)\n# meterpreter > sysinfo\n# Computer        : lab-target-30\n# OS              : Linux lab-target-30 (x86_64)\n# meterpreter > exit\n# [*] Shutting down Meterpreter...\n# Record: identity + hostname + time. No persistence, no lateral\n# movement, no credential collection. Fix, re-check, restore snapshot.",
+          explanation: {
+            ar: "مؤشر امتياز واحد حرفي الشكل ثم خروج فوري؛ القيمة في قرار الإصلاح لا في البقاء داخل الجلسة.",
+            en: "One literal-shaped privilege indicator, then immediate exit; the value is the remediation decision, not staying in the session.",
+          },
+          expectedOutput: "Server username: labtarget",
+        },
+        table: {
+          title: {
+            ar: "قرار: حدود ما بعد الاستغلال في المختبر",
+            en: "Decision: post-exploitation limits in the lab",
+          },
+          headers: {
+            ar: ["الفعل", "حكمه هنا", "البديل الدفاعي"],
+            en: ["Action", "Verdict here", "Defensive alternative"],
+          },
+          rows: [
+            {
+              cellsAr: [
+                "قياس هوية الخدمة مرة واحدة",
+                "مسموح داخل تصريحك وهدفك",
+                "توثيق الامتياز وقرار أقل امتياز",
+              ],
+              cellsEn: [
+                "Measure service identity once",
+                "Allowed within your authorization and target",
+                "Document privilege; least-privilege decision",
+              ],
+            },
+            {
+              cellsAr: [
+                "استمرارية للعودة لاحقًا",
+                "ممنوع",
+                "لقطة نظيفة وإعادة تحقق مجدولة",
+              ],
+              cellsEn: [
+                "Persistence to return later",
+                "Forbidden",
+                "Clean snapshot and scheduled re-verification",
+              ],
+            },
+            {
+              cellsAr: [
+                "حركة جانبية لجهاز آخر",
+                "ممنوع بلا نص صريح هدفًا هدفًا",
+                "جرد وتصريح مكتوب لكل هدف",
+              ],
+              cellsEn: [
+                "Lateral movement to another host",
+                "Forbidden without explicit per-target text",
+                "Inventory and written authorization per target",
+              ],
+            },
+            {
+              cellsAr: [
+                "جمع كلمات مرور أو تجزئات",
+                "ممنوع",
+                "تدقيق سياسة على حسابات اختبار مولدة ذاتيًا",
+              ],
+              cellsEn: [
+                "Collecting passwords or hashes",
+                "Forbidden",
+                "Policy audit on self-generated test accounts",
+              ],
+            },
+          ],
+        },
+      },
     ],
     pitfalls: [
       {
@@ -914,6 +1001,33 @@ export const ethicalUnit4Part2Lessons: CourseLesson[] = [
             ar: "تدريبنا على تجزئات ولّدتها بنفسك وحساب مختبرك فقط؛ بيانات مسربة لأشخاص حقيقيين ليست مادة تعليمية عندنا.",
             en: "Our training uses hashes you generated yourself and your lab account only; leaked real people's data is not teaching material here.",
           },
+        },
+      },
+
+      {
+        title: {
+          ar: "قراءة مخرجات Gobuster وNikto وJohn حرفيًا على أهداف محلية",
+          en: "Reading literal Gobuster, Nikto, and John output on local targets",
+        },
+        paragraphs: {
+          ar: [
+            "ثلاث أدوات وثلاث قراءات على تطبيق مختبرك وتجزئات ولّدتها بنفسك. (1) Gobuster يعيد مسارًا وحالة وحجمًا: 200 لمسار موجود، و301 لتحويل، و403 لموجود ممنوع — وكلها فرضيات تتحقق منها يدويًا بحساب اختبار، فمسار إدارة ظاهر ليس ثغرة إن فرض الخادم مصادقة وتفويضًا وMFA. (2) Nikto يعيد ملاحظات إعداد بسطر لكل ملاحظة ومرجعها؛ عاملها كقائمة تحقق لا أحكامًا، فبعضها إيجابيات كاذبة يثبتها فحصك اليدوي. (3) John على تجزئة كلمة اختبار ضعيفة يعيد الكلمة وزمن السقوط؛ الرقم الذي يهمك هو الزمن، وبه تبرر سياسة عبارة مرور طويلة ومدير كلمات مرور وتجزئة بطيئة بملح.",
+            "الضجيج جزء من الدرس: هذه الأدوات صاخبة في السجلات عمدًا، فنسّق نافذة اختبارك وعلّم جلستك في دفترك حتى يميز المدافع فحصك المصرح من نشاط مجهول. لا توجه أيًا منها لهدف خارج تصريحك المكتوب، ولا تدخل تجزئات مسربة حقيقية في تدريبك أبدًا.",
+          ],
+          en: [
+            "Three tools, three readings, on your lab application and hashes you generated yourself. (1) Gobuster returns path, status, and size: 200 for an existing path, 301 for a redirect, 403 for existing-but-forbidden — all hypotheses you verify manually with a test account, since a visible admin path is no flaw if the server enforces authentication, authorization, and MFA. (2) Nikto returns configuration observations, one line each with its reference; treat them as a checklist, not verdicts, because some are false positives your manual check proves. (3) John on a weak test-password hash returns the word and time-to-fall; the number that matters is the time, and with it you justify a long-passphrase, password-manager, slow-salted-hashing policy.",
+            "Noise is part of the lesson: these tools are deliberately loud in logs, so coordinate your testing window and mark your session in your notebook so a defender can tell your authorized scan from unknown activity. Never point any of them at a target outside your written authorization, and never bring real leaked hashes into your training.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet:
+            "$ gobuster dir -u http://192.168.56.20:3000/ -w /usr/share/wordlists/dirb/common.txt -q\n/admin                (Status: 403) [Size: 146]\n/login                (Status: 200) [Size: 5210]\n/robots.txt           (Status: 200) [Size: 118]\n$ nikto -h http://192.168.56.20:3000/ -Tuning x 2>/dev/null | head -n 4\n+ Server: Express\n+ The anti-clickjacking X-Frame-Options header is not present.\n+ The X-Content-Type-Options header is not set.\n$ john --show lab-hashes.txt\nlabuser1:Sunshine1\n1 password hash cracked, 0 left\n# Verify each line manually; fix server-side; rerun; compare.",
+          explanation: {
+            ar: "حالة وحجم لكل مسار، ملاحظة لكل سطر Nikto، وكلمة اختبار ساقطة بزمنها — كلها على أهدافك المحلية فقط.",
+            en: "Status and size per path, one observation per Nikto line, and a fallen test password with its time — all on your local targets only.",
+          },
+          expectedOutput: "/admin                (Status: 403)",
         },
       },
     ],
