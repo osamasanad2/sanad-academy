@@ -1142,6 +1142,49 @@ single person knows all risk 15 -> document+deputy manager 1m`,
           },
         },
       },
+      {
+        title: {
+          ar: "خريطة الأدوات الملموسة في مختبر مصرح: Kali وNmap وWireshark وBurp وZAP وMetasploit",
+          en: "A concrete tool map for an authorized lab: Kali, Nmap, Wireshark, Burp, ZAP, and Metasploit",
+        },
+        paragraphs: {
+          ar: [
+            "Kali Linux توزيعة لينكس تجمع أدوات اختبار أمني جاهزة؛ مكانها الصحيح آلة افتراضية معزولة (VirtualBox أو VMware) بشبكة Host-Only لا تصل إلى شبكتك المنزلية ولا إلى الإنترنت إلا عند التحديث المقصود، مع لقطة (Snapshot) قبل كل تجربة تعيدك لنقطة نظيفة. لا تثبّتها نظامًا رئيسيًا على جهازك اليومي، ولا تحمل إليها ملفاتك الشخصية. التحقق من عزل المختبر قبل لمس أي أداة هو أول تمرين: عنوانك يجب أن يكون من نطاق شبكة المختبر، وهدفك آلة ثانية تملكها في الشبكة نفسها.",
+            "لكل أداة وظيفة دفاعية واضحة: Nmap لجرد منافذ أصولك وخدماتها، وWireshark لقراءة حزم شبكتك وفهم ما يحدث فعلًا، وBurp Suite وOWASP ZAP وسيطان يعترضان طلبات تطبيق ويب تملكه أو مختبر تدريب محلي لترى الطلب وتعدّله وتعيد إرساله وتتحقق أن ضوابطك تصمد، وMetasploit إطار اختبار اختراق يستخدمه المحترفون المصرح لهم للتحقق أن ثغرة معروفة قابلة للاستغلال فعلًا في بيئة مختبرية — تعلّمه العملي مكانه كورس مختبرات الأمن الأخلاقي بنطاق مكتوب، لا هذا المدخل. القاعدة التي لا تتغير: لا هدف بلا ملكية أو إذن مكتوب، ولا تجربة بلا توثيق.",
+          ],
+          en: [
+            "Kali Linux is a Linux distribution bundling ready-made security testing tools; its right home is an isolated virtual machine (VirtualBox or VMware) on a Host-Only network that reaches neither your home network nor the internet except for deliberate updates, with a snapshot before every experiment to return to a clean point. Do not install it as the main system on your daily machine, and do not carry personal files into it. Verifying lab isolation before touching any tool is the first exercise: your address should be in the lab network range, and your target a second machine you own on that same network.",
+            "Each tool has a clear defensive job: Nmap inventories your assets' ports and services; Wireshark reads your network's packets so you understand what really happens; Burp Suite and OWASP ZAP are proxies that intercept requests to a web app you own or a local training lab so you can see a request, modify it, resend it, and verify your controls hold; and Metasploit is a penetration-testing framework authorized professionals use to verify a known flaw is truly exploitable in a lab — its hands-on learning belongs in the Ethical Security Labs course under a written scope, not in this introduction. The unchanging rule: no target without ownership or written permission, and no experiment without documentation.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet:
+            "# داخل آلة Kali الافتراضية المعزولة: تحقق من العزل أولًا\nip -brief address\nping -c 2 192.168.56.10",
+          explanation: {
+            ar: "الأمر الأول يعرض عناوين واجهاتك باختصار؛ تريد عنوانًا من نطاق مختبرك مثل 192.168.56.5 لا عنوان شبكتك المنزلية. الثاني يرسل حزمتي ping إلى آلة الهدف المخبرية التي تملكها ليتأكد أن المختبر يرى بعضه بعضًا فقط.",
+            en: "The first command shows your interface addresses briefly; you want a lab-range address such as 192.168.56.5, not your home network's. The second sends two ping packets to the lab target machine you own, confirming the lab sees only itself.",
+          },
+          expectedOutput:
+            "eth0  UP  192.168.56.5/24\n64 bytes from 192.168.56.10: icmp_seq=1 ttl=64 time=0.412 ms\n64 bytes from 192.168.56.10: icmp_seq=2 ttl=64 time=0.389 ms",
+        },
+        table: {
+          title: {
+            ar: "قرار: الأداة ووظيفتها الدفاعية وحدّها",
+            en: "Decision: the tool, its defensive job, and its boundary",
+          },
+          headers: {
+            ar: ["الأداة", "الوظيفة الدفاعية", "الحد"],
+            en: ["Tool", "Defensive job", "Boundary"],
+          },
+          rows: [
+            { cellsAr: ["Nmap", "جرد منافذ وخدمات أصولك", "أصولك أو نطاق مكتوب فقط"], cellsEn: ["Nmap", "Inventory your assets' ports and services", "Your assets or a written scope only"] },
+            { cellsAr: ["Wireshark", "قراءة حزم شبكتك وتشخيصها", "حركة أجهزتك ومختبرك فقط"], cellsEn: ["Wireshark", "Read and diagnose your network's packets", "Your devices' and lab's traffic only"] },
+            { cellsAr: ["Burp Suite / OWASP ZAP", "اعتراض طلبات تطبيقك واختبار ضوابطه", "تطبيق تملكه أو مختبر محلي"], cellsEn: ["Burp Suite / OWASP ZAP", "Intercept your app's requests and test its controls", "An app you own or a local lab"] },
+            { cellsAr: ["Metasploit", "التحقق المصرح أن ثغرة قابلة للاستغلال", "مختبر معزول ونطاق مكتوب، في كورس المختبرات"], cellsEn: ["Metasploit", "Authorized verification that a flaw is exploitable", "Isolated lab and written scope, in the labs course"] },
+          ],
+        },
+      },
     ],
     pitfalls: [
       {

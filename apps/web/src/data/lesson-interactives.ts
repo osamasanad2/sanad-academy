@@ -1,5 +1,6 @@
 import type { LocalizedText } from "@/data/course-types";
 import { appsSecInteractives } from "@/data/lesson-interactives-apps-sec";
+import { cyberWebReviewInteractives } from "@/data/lesson-interactives-cyber-web-review";
 import { backendInteractives } from "@/data/lesson-interactives-backend";
 import { webFrameworkInteractives } from "@/data/lesson-interactives-web2";
 import {
@@ -4451,6 +4452,7 @@ export const lessonInteractives: Record<string, LessonInteractive> = {
   ...uiUxInteractives,
   ...socLessonInteractives,
   ...appsSecInteractives,
+  ...cyberWebReviewInteractives,
   ...webFrameworkInteractives,
   "html/basic-html-syntax": domTree,
   "javascript/dom-architecture-traversal": domTree,
