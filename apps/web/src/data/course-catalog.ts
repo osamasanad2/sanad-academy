@@ -269,6 +269,9 @@ import { archUnit3Lessons as swArchUnit3Lessons } from "@/data/courses/software-
 import { systemDesignUnit1Lessons } from "@/data/courses/system-design/unit-1-foundations-scaling";
 import { systemDesignUnit2Lessons } from "@/data/courses/system-design/unit-2-distributed-core";
 import { systemDesignUnit3Lessons } from "@/data/courses/system-design/unit-3-design-practice-capstone";
+import { dartUnit1Lessons } from "@/data/courses/dart/unit-1-foundations";
+import { dartUnit2Lessons } from "@/data/courses/dart/unit-2-oop-modern-dart";
+import { dartUnit3Lessons } from "@/data/courses/dart/unit-3-production-flutter-bridge";
 import { webPerformanceUnit1Lessons } from "@/data/courses/web-performance/unit-1-measure-foundations";
 import { webPerformanceUnit2Lessons } from "@/data/courses/web-performance/unit-2-frontend-optimization";
 import { webPerformanceUnit3Lessons } from "@/data/courses/web-performance/unit-3-delivery-production-capstone";
@@ -3479,6 +3482,39 @@ export const courseCatalog: Course[] = [
       ...systemDesignUnit2Lessons,
       ...systemDesignUnit3Lessons,
     ],
+  },
+  {
+    slug: "dart",
+    code: "Dart",
+    playgroundMode: "readonly",
+    languageLabel: "Dart 3",
+    titleAr: "لغة Dart من الصفر (Dart from Zero)",
+    titleEn: "Dart from Zero",
+    descriptionAr:
+      "كورس مستقل كامل في لغة Dart 3 من الصفر قبل Flutter: لماذا Dart ومتى تُستخدم وعلاقتها بـFlutter وإعداد DartPad وSDK، متغيرات وأنواع واستنتاج، أمان من null بعمق (late وrequired و! و?. و??)، تحكم وحلقات وتعبير switch، دوال وإغلاقات ومعاملات مسماة واختيارية، مجموعات list وset وmap وعملياتها الوظيفية، برمجة كائنية classes وconstructors ووراثة وabstract وinterfaces وmixins وextensions، enums وrecords وpatterns حديثة، generics، معالجة أخطاء، async وfutures وstreams وawait، ملفات وJSON، حزم pub وإدارة تبعيات، اختبار بـpackage:test، أدوات تحليل وتنسيق، جسر صريح إلى Flutter يفرّق اللغة عن الإطار، ومشروع ختامي وحدة تحكم مدير مهام بسلّم تقييم 100 نقطة، بمحاكاة تفاعلية في الدرس الأول وبوابات وحدات 60% وشهادة.",
+    descriptionEn:
+      "A complete standalone Dart 3 course from zero before Flutter: why Dart, when to use it, its relationship to Flutter, DartPad and SDK setup, variables, types and inference, deep null safety (late, required, !, ?. and ??), control flow, loops and switch expressions, functions, closures and named/optional parameters, list/set/map collections and functional operations, OOP with classes, constructors, inheritance, abstract classes, interfaces, mixins and extensions, modern enums, records and patterns, generics, error handling, async, futures, streams and await, files and JSON, pub packages and dependency management, testing with package:test, analysis and formatting tools, an explicit bridge to Flutter separating language from framework, and a console task-manager capstone with a 100-point rubric, with a first-lesson interactive simulation, 60% unit gates and a certificate.",
+    levelAr: "من الصفر إلى متقدم · قبل Flutter",
+    levelEn: "Zero to advanced · before Flutter",
+    roadmapAr: [
+      "لماذا Dart وإعداد DartPad ومتغيرات وأنواع واستنتاج",
+      "أمان null بعمق وتحكم وحلقات ودوال وإغلاقات ومعاملات",
+      "مجموعات list وset وmap وعمليات وظيفية",
+      "OOP: classes ووراثة وinterfaces وmixins وextensions",
+      "enums وrecords وpatterns وgenerics وأخطاء وasync",
+      "streams وملفات JSON وحزم pub واختبار وتحليل وتنسيق",
+      "جسر Flutter ومشروع وحدة تحكم ختامي بسلّم 100",
+    ],
+    roadmapEn: [
+      "Why Dart, DartPad setup, variables, types, inference",
+      "Deep null safety, control flow, loops, functions, closures",
+      "list/set/map collections and functional operations",
+      "OOP: classes, inheritance, interfaces, mixins, extensions",
+      "Enums, records, patterns, generics, errors, async",
+      "Streams, files/JSON, pub packages, testing, analysis tools",
+      "Flutter bridge and console capstone with 100-point rubric",
+    ],
+    lessons: [...dartUnit1Lessons, ...dartUnit2Lessons, ...dartUnit3Lessons],
   },
   {
     slug: "web-performance",
