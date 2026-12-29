@@ -17,6 +17,7 @@ import { jsUnit5Lessons } from "@/data/courses/javascript/unit-5-advanced-patter
 import { reactUnit1Lessons } from "@/data/courses/react/unit-1-foundations";
 import { reactUnit2Lessons } from "@/data/courses/react/unit-2-hooks";
 import { reactUnit3Lessons } from "@/data/courses/react/unit-3-architecture-capstone";
+import { reactUnit4Lessons } from "@/data/courses/react/unit-4-advanced-ecosystem";
 import { pythonUnit1Lessons } from "@/data/courses/python/unit-1-foundations";
 import { pythonUnit2Lessons } from "@/data/courses/python/unit-2-oop-stdlib";
 import { pythonUnit3Lessons } from "@/data/courses/python/unit-3-advanced-capstone";
@@ -460,6 +461,19 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "RSC, `Suspense`, routing, testing, security, and capstone.",
       lessonSlugs: reactUnit3Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-4",
+      order: 4,
+      titleAr:
+        "منظومة الإنتاج المتقدمة: التوجيه والبيانات والحالة والنماذج والأنماط",
+      titleEn:
+        "Advanced Production Ecosystem: Routing, Data, State, Forms & Patterns",
+      descriptionAr:
+        "React Router بعمق، TanStack Query، Redux Toolkit وZustand، React Hook Form مع Zod، Portals والمكوّنات المركّبة، وTypeScript مع React.",
+      descriptionEn:
+        "React Router in depth, TanStack Query, Redux Toolkit & Zustand, React Hook Form with Zod, portals & compound components, and TypeScript with React.",
+      lessonSlugs: reactUnit4Lessons.map((l) => l.slug),
     },
   ],
   python: [
