@@ -196,6 +196,31 @@ export const mongodbUnit2Part2Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "lookup بحذر: ربط مكلف وبدائل أرخص",
+          en: "Lookup with care: costly joins and cheaper alternatives",
+        },
+        paragraphs: {
+          ar: [
+            "$lookup يربط مجموعة بأخرى كربط علائقي، وقوته إغناء نتيجة ببيانات مرجعية، وكلفته أنه يعمل لكل مستند ناجٍ من مراحل سابقة. صفِّ بقوة قبل الربط، واربط على مفتاح مفهرس في المجموعة الأخرى، واشكل حقولًا لازمة فقط. في الكود طلب يغنى باسم عميله؛ لاحظ أن تضمين اسم العميل وقت الطلب أصلًا كان يغني عن ربط متكرر إن كان الاسم التاريخي هو المطلوب، فالنمذجة الجيدة تقلل روابط لاحقة.",
+            "و$unwind يفكك مصفوفة لصف لكل عنصر قبل تجميع بنود، و$facet يشغل تجميعات متوازية في مرور واحد لتقرير متعدد الأوجه: أعلى منتجات وتوزيع حالات ومتوسط سلة معًا. وحذر ذاكرة: مراحل تجميع وفرز كبيرة قد تحتاج allowDiskUse أو إعادة تصميم بفهارس وتصفية أبكر. وقِس خطك بـexplain تجميعي؛ مرحلة تلتهم وقتًا تظهر، فتصلحها بفهرس أو ترتيب مراحل لا بتخمين.",
+          ],
+          en: [
+            "$lookup joins one collection to another like a relational join; its strength is enriching results with reference data, its cost is running for every document surviving earlier stages. Filter strongly before joining, join on an indexed key in the other collection, and project only needed fields. In the code an order is enriched with its customer name; notice embedding the customer name at order time would have removed a repeated join if the historical name is what is wanted, so good modeling reduces later joins.",
+            "$unwind unpacks an array to a row per element before aggregating items, and $facet runs parallel aggregations in one pass for a multi-faced report: top products, status distribution, and average basket together. Memory caution: large group and sort stages may need allowDiskUse or redesign with indexes and earlier filtering. Measure your pipeline with aggregation explain; a time-devouring stage appears, and you fix it with an index or stage order, not guessing.",
+          ],
+        },
+        code: {
+          language: "javascript",
+          snippet: "// mongosh\ndb.customers.insertOne({ _id: ObjectId(\"64b000000000000000000001\"), name: \"Sara\" })\ndb.orders.aggregate([\n  { $match: { status: \"paid\" } },\n  { $lookup: { from: \"customers\", localField: \"customerId\",\n               foreignField: \"_id\", as: \"customer\" } },\n  { $project: { _id: 0, total: 1, customerName: { $first: \"$customer.name\" } } }\n])",
+          explanation: {
+            ar: "تصفية قبل ربط ثم lookup على مفتاح مفهرس وإسقاط ضيق يغني الطلب باسم عميله بكلفة محدودة.",
+            en: "Filtering before joining, then lookup on an indexed key with narrow projection enriches the order with its customer name at bounded cost.",
+          },
+          expectedOutput: "[ { total: 400, customerName: 'Sara' } ]",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -595,6 +620,31 @@ export const mongodbUnit2Part2Lessons: CourseLesson[] = [
             ar: "واجهات withTransaction في السائقين تعيد المحاولة بنمط صحيح؛ فضّلها على يدوي هش.",
             en: "Driver withTransaction APIs retry correctly; prefer them over fragile manual code.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "متى تكفي ذرية مستند ومتى تحتاج معاملة؟",
+          en: "When does document atomicity suffice and when do you need a transaction?",
+        },
+        paragraphs: {
+          ar: [
+            "تحديث مستند واحد ذري دائمًا، فحجز مخزون كتاب واحد لا يحتاج معاملة. معاملة متعددة المستندات تلزم عندما يجب أن تنجح كتابات معًا أو تفشل معًا: إنقاص مخزون وإنشاء طلب وخصم محفظة. في الكود هيكل جلسة معاملة بإعادة محاولة عند تعارض عابر؛ لاحظ أن معاملة طويلة تحجز موارد وتزيد تعارضًا، فاجعلها قصيرة وبلا نداءات خارجية داخلها، وكل ما يمكن تصميمه مستندًا واحدًا أخرجه منها.",
+            "وإعادة محاولة آمنة تعني عملية قابلة للتكرار بلا أثر مزدوج: مفتاح طلب فريد يمنع إنشاء طلبين عند إعادة إرسال. وأخطاء تعارض كتابة عابرة تُعاد، وأخطاء منطق كرصيد ناقص لا تُعاد. واختبر فشلًا منتصف معاملة عمدًا وتأكد أن لا أثر جزئي بقي؛ معاملة لم تُختبر بالفشل وعد نظري. وتذكر أن معاملات MongoDB تتطلب مجموعة نسخ، فبيئة تطوير مفردة قد تخفي سلوك إنتاج.",
+          ],
+          en: [
+            "Single-document update is always atomic, so reserving one book's stock needs no transaction. A multi-document transaction is required when writes must succeed together or fail together: decrementing stock, creating an order, and debiting a wallet. The code shows a transaction session skeleton with retry on transient conflict; notice a long transaction holds resources and increases conflict, so keep it short with no external calls inside, and design out of it everything possible as one document.",
+            "Safe retry means an operation repeatable without double effect: a unique order key prevents creating two orders on resubmission. Transient write-conflict errors are retried; logic errors like insufficient balance are not. Deliberately test failure mid-transaction and confirm no partial effect remains; a transaction untested by failure is a theoretical promise. Remember MongoDB transactions require a replica set, so a standalone development environment may hide production behavior.",
+          ],
+        },
+        code: {
+          language: "javascript",
+          snippet: "// mongosh (replica set required)\nconst session = db.getMongo().startSession()\ntry {\n  session.startTransaction()\n  const sdb = session.getDatabase(\"store\")\n  sdb.books.updateOne({ title: \"Refactoring\", stock: { $gte: 2 } },\n                      { $inc: { stock: -2 } })\n  sdb.orders.insertOne({ orderKey: \"ord-1001\", total: 280, status: \"paid\" })\n  session.commitTransaction()\n  print(\"committed: stock and order together\")\n} catch (e) {\n  session.abortTransaction()\n  print(\"aborted: nothing partially applied\")\n} finally { session.endSession() }",
+          explanation: {
+            ar: "إنقاص مخزون وإنشاء طلب داخل معاملة واحدة ينجحان معًا أو يلغيان معًا، فلا طلب بلا مخزون ولا مخزون منقوص بلا طلب.",
+            en: "Stock decrement and order creation inside one transaction succeed together or abort together, so no order without stock and no decremented stock without order.",
+          },
+          expectedOutput: "committed: stock and order together",
         },
       },
     ],
@@ -1005,6 +1055,31 @@ export const mongodbUnit2Part2Lessons: CourseLesson[] = [
             ar: "req.body كاملًا شرطًا يسمح بعوامل خبيثة؛ ابنِ شرطك حقولًا مسماة وقيمًا متحققًا منها.",
             en: "Whole req.body as filter allows malicious operators; build named fields with validated values.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "تجميع اتصالات وحقن NoSQL: أخطاء تطبيق لا قاعدة",
+          en: "Connection pooling and NoSQL injection: application errors, not database",
+        },
+        paragraphs: {
+          ar: [
+            "تطبيق يفتح اتصالًا جديدًا لكل طلب يخنق قاعدة البيانات بمصافحات؛ سائق MongoDB يجمع اتصالات يعاد استخدامها، فأنشئ عميلًا واحدًا عند إقلاع التطبيق وشاركه. حجم التجميع بقياس تزامنك: صغير ينتظر طلبات، وضخم يستهلك موارد خادم. ومهلات اتصال وتنفيذ صريحة حتى لا يعلق طلب للأبد على خادم ميت، وإعادة محاولة للقراءات الآمنة فقط لا كتابات قد تكون نجحت.",
+            "وحقن NoSQL يحدث عندما يمرر إدخال مستخدم ككائن استعلام: كلمة مرور كـ{$gt: \"\"} تطابق أي مستخدم إن بُني الاستعلام بلا تحقق نوع. الدفاع تحقق أنواع صارم عند حدود التطبيق ورفض كائنات حيث يُتوقع نص، تمامًا كمعاملات مهيأة في SQL. في الكود فحص نوع بسيط يرفض كائنًا مكان نص؛ سطر واحد عند الباب يمنع تجاوز مصادقة كاملًا. وأسرار اتصال من بيئة أو خزنة لا شيفرة مستودع.",
+          ],
+          en: [
+            "An application opening a new connection per request chokes the database with handshakes; the MongoDB driver pools connections for reuse, so create one client at application startup and share it. Pool size by measuring your concurrency: too small queues requests, too huge consumes server resources. Explicit connection and execution timeouts so a request never hangs forever on a dead server, and retry only for safe reads, not writes that may have succeeded.",
+            "NoSQL injection happens when user input passes as a query object: a password like {$gt: ''} matches any user if the query is built without type validation. Defense is strict type validation at application boundaries, refusing objects where text is expected, exactly like parameterized queries in SQL. The code's simple type check refuses an object in place of text; one line at the door prevents a complete authentication bypass. Connection secrets come from environment or vault, not repository code.",
+          ],
+        },
+        code: {
+          language: "javascript",
+          snippet: "// Node.js: validate types at the boundary\nfunction findUser(username, password) {\n  if (typeof username !== \"string\" || typeof password !== \"string\") {\n    throw new Error(\"credentials must be strings\");\n  }\n  return db.collection(\"users\").findOne({ username, passwordHash: hash(password) });\n}\ntry { findUser(\"sara\", { $gt: \"\" }); }\ncatch (e) { print(\"injection refused:\", e.message); }",
+          explanation: {
+            ar: "فحص نوع صارم يرفض كائن عامل استعلام مكان كلمة مرور نصية، فيُغلق باب حقن NoSQL عند حدود التطبيق.",
+            en: "Strict type checking refuses a query-operator object in place of a text password, closing the NoSQL injection door at the application boundary.",
+          },
+          expectedOutput: "injection refused: credentials must be strings",
         },
       },
     ],

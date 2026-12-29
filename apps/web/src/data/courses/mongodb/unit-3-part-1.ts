@@ -195,6 +195,31 @@ export const mongodbUnit3Part1Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "كتابة بأغلبية وقراءة متسقة: ثمن لا يضيع",
+          en: "Majority write and consistent read: the price of not losing data",
+        },
+        paragraphs: {
+          ar: [
+            "مجموعة نسخ بأساسي يقبل كتابات وثانويين ينسخان؛ سقوط الأساسي ينتخب جديدًا تلقائيًا. اهتمام كتابة بأغلبية يعني لا تأكيد نجاح حتى تصل الكتابة لأغلب الأعضاء، فلا تضيع بانتخاب لاحق، بثمن زمن أطول قليلًا. كتابة بتأكيد أساسي فقط أسرع وقد تتراجع إن سقط قبل النسخ. اختر بحسب قيمة البيانات: طلب مدفوع أغلبية، وعدّاد مشاهدات تسامح فقد.",
+            "وقراءة من ثانوي توزع حملًا لكنها قد تقرأ متأخرة ثوانٍ عن الأساسي؛ تقرير لحظي بعد كتابة يحتاج قراءة أساسي أو اهتمام قراءة أغلبية، وقائمة كتالوج تتسامح تأخرًا. في الكود إعدادات جلسة بكتابة وقراءة أغلبية لعملية طلب؛ لاحظ أن الاتساق القوي قرار لكل عملية لا إعداد عام واحد. وراقب تأخر النسخ باستمرار؛ ثانوي متأخر دقائق إشارة حمل أو شبكة قبل أن يصبح عطل انتخاب.",
+          ],
+          en: [
+            "A replica set has a primary accepting writes and secondaries copying; primary failure elects a new one automatically. Majority write concern means no success confirmation until the write reaches most members, so it is not lost in a later election, at slightly longer time cost. Primary-only confirmed write is faster and may roll back if it falls before copying. Choose by data value: a paid order majority, a view counter tolerates loss.",
+            "Reading from a secondary distributes load but may read seconds behind the primary; an instant report after writing needs primary read or majority read concern, while a catalog list tolerates lag. The code shows session settings with majority write and read for an order operation; notice strong consistency is a per-operation decision, not one global setting. Monitor replication lag continuously; a secondary minutes behind is a load or network signal before it becomes an election outage.",
+          ],
+        },
+        code: {
+          language: "javascript",
+          snippet: "// mongosh: majority write for a paid order\ndb.orders.insertOne(\n  { orderKey: \"ord-1002\", total: 140, status: \"paid\" },\n  { writeConcern: { w: \"majority\", j: true, wtimeout: 5000 } })\nprint(\"order confirmed on a majority: survives primary failover\")\nprint(rs.status().members.map(m => m.name + \" \" + m.stateStr))",
+          explanation: {
+            ar: "كتابة بأغلبية مع مجلة ومهلة تؤكد طلبًا مدفوعًا لا يضيع بسقوط الأساسي، وحالة المجموعة تظهر الأعضاء وأدوارهم.",
+            en: "Majority write with journal and timeout confirms a paid order that does not vanish with primary failure, and set status shows members and roles.",
+          },
+          expectedOutput: "order confirmed on a majority: survives primary failover\n[ 'mongo1:27017 PRIMARY', 'mongo2:27017 SECONDARY', 'mongo3:27017 SECONDARY' ]",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -596,6 +621,31 @@ export const mongodbUnit3Part1Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "مفتاح تجزئة خاطئ يصنع نقطة ساخنة",
+          en: "A wrong shard key creates a hot spot",
+        },
+        paragraphs: {
+          ar: [
+            "تجزئة توزع مستندات على خوادم بمفتاح تجزئة؛ مفتاح متزايد دائمًا كطابع زمني يرسل كل كتابة جديدة لشريحة أخيرة واحدة فتختنق بينما الباقي خامل، نقطة ساخنة كلاسيكية. مفتاح جيد عالي التمييز ومتوافق مع استعلاماتك: مركب كعميل ثم تاريخ يوزع ويوجه استعلام عميل لشريحة واحدة. في الكود مقارنة توزيع مفتاحين على شرائح؛ أرقام بسيطة تظهر اختلالًا قبل أن يظهر في إنتاج.",
+            "واستعلام بلا مفتاح تجزئة ينتشر لكل الشرائح ويدمج نتائج، أغلى كلما زادت الشرائح. صمم مفتاحًا لاستعلاماتك الغالبة واقبل انتشار النادرة. وتجزئة قرار صعب التراجع وتشغيله أعقد: موجّهات وخادم تهيئة وموازنة قطع. لا تجزئ لأن الحجم قد يكبر يومًا؛ جزئ عندما قياس يثبت أن نسخة واحدة بعتاد أكبر لم تعد تكفي كتابة أو تخزينًا، فتعقيد سابق لأوانه كلفة يومية.",
+          ],
+          en: [
+            "Sharding distributes documents across servers by a shard key; an always-increasing key like a timestamp sends every new write to one last shard, choking it while the rest idle — a classic hot spot. A good key is highly distinct and aligned with your queries: composite like customer then date distributes and directs a customer query to one shard. The code compares two keys' distribution across shards; simple numbers show imbalance before it appears in production.",
+            "A query without the shard key scatters to all shards and merges results, costlier as shards grow. Design a key for your dominant queries and accept scatter for rare ones. Sharding is a hard-to-reverse decision with more complex operations: routers, config servers, chunk balancing. Do not shard because size may grow someday; shard when measurement proves one replica set on bigger hardware no longer suffices for writes or storage, because premature complexity is a daily cost.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "# simulate write distribution across 4 shards\nimport hashlib\ndef shard_of(key):\n    return int(hashlib.md5(str(key).encode()).hexdigest(), 16) % 4\n\ntimestamps = list(range(1000, 1100))          # ever-increasing key\ncustomers = [f\"cust-{i % 37}\" for i in range(100)]  # varied key\nfor name, keys in [(\"timestamp range\", None), (\"customer hash\", customers)]:\n    if keys is None:\n        print(name, \"-> all new writes to last shard (hot spot)\")\n    else:\n        dist = [sum(1 for k in keys if shard_of(k) == s) for s in range(4)]\n        print(name, \"->\", dist)",
+          explanation: {
+            ar: "مفتاح زمني متزايد يخنق شريحة أخيرة، ومفتاح عميل متنوع يوزع الكتابات على الشرائح الأربع بتوازن معقول.",
+            en: "An increasing time key chokes the last shard, while a varied customer key distributes writes across four shards with reasonable balance.",
+          },
+          expectedOutput: "timestamp range -> all new writes to last shard (hot spot)\ncustomer hash -> [22, 25, 16, 37]",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -986,6 +1036,31 @@ export const mongodbUnit3Part1Lessons: CourseLesson[] = [
             ar: "لا تلصق سلسلة إنتاج بكلمة مرور في محادثة أو تذكرة أو لقطة شاشة.",
             en: "Never paste production URI with password in chat, ticket, or screenshot.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "مستخدم تطبيق بأقل امتياز وشبكة مغلقة",
+          en: "Application user with least privilege and a closed network",
+        },
+        paragraphs: {
+          ar: [
+            "قاعدة بيانات مكشوفة للإنترنت بلا مصادقة كارثة متكررة تاريخيًا. طبقات: شبكة خاصة لا يصلها إلا خوادم تطبيق، ومصادقة بمستخدم لكل تطبيق لا حساب إداري مشترك، وأدوار أقل امتياز: تطبيق متجر يقرأ ويكتب مجموعاته فقط، وتقارير قراءة فقط، وإداري بشري بحساب منفصل ومراجعة. في الكود إنشاء مستخدم تطبيق محدود؛ سرقة بيانات تطبيقه لا تمنح حذف قواعد أخرى ولا إدارة مستخدمين.",
+            "وTLS يشفر طريق تطبيق لقاعدة فلا تُقرأ بيانات وأسرار في الشبكة، مع تحقق شهادة لا قبول أعمى. وأسرار في خزنة أو بيئة محمية تدوّر دوريًا، وسجل تدقيق لدخول وتغييرات صلاحيات. ونسخ احتياطي مشفر بوصول مقيد؛ نسخة مسروقة قاعدة كاملة. أمن قاعدة بيانات ليس إعدادًا واحدًا بل شبكة وهوية وصلاحية وتشفير وسجل، وفشل طبقة يمسكه غيرها.",
+          ],
+          en: [
+            "A database exposed to the internet without authentication is a historically repeated disaster. Layers: a private network reached only by application servers, authentication with a user per application not a shared admin account, and least-privilege roles: a store application reads and writes only its collections, reports read-only, and a human admin with separate reviewed account. The code creates a limited application user; stealing its credentials grants neither deleting other databases nor managing users.",
+            "TLS encrypts the application-to-database path so data and secrets are not read on the network, with certificate verification, not blind acceptance. Secrets in a vault or protected environment rotated periodically, and audit logging for logins and permission changes. Encrypted backups with restricted access; a stolen backup is a whole database. Database security is not one setting but network, identity, permission, encryption, and log, with one layer's failure caught by another.",
+          ],
+        },
+        code: {
+          language: "javascript",
+          snippet: "// mongosh (as admin)\ndb.getSiblingDB(\"store\").createUser({\n  user: \"store_app\",\n  pwd: passwordPrompt(),\n  roles: [ { role: \"readWrite\", db: \"store\" } ]\n})\nprint(\"store_app: readWrite on store only, no admin, no other databases\")",
+          explanation: {
+            ar: "مستخدم تطبيق بدور قراءة وكتابة على قاعدة متجره فقط يجسد أقل امتياز؛ سرقته لا تفتح إدارة ولا قواعد أخرى.",
+            en: "An application user with readWrite role on its store database only embodies least privilege; stealing it opens neither administration nor other databases.",
+          },
+          expectedOutput: "store_app: readWrite on store only, no admin, no other databases",
         },
       },
     ],
@@ -1391,6 +1466,31 @@ export const mongodbUnit3Part1Lessons: CourseLesson[] = [
             ar: "تسجيل دائم يكلف أداء ومساحة؛ عتبة مدروسة وفترة محدودة.",
             en: "Permanent recording costs performance/space; thoughtful threshold, limited period.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "استعادة مجربة بتوقيت: نسختك حقيقية أم أمل؟",
+          en: "A timed tested restore: is your backup real or hope?",
+        },
+        paragraphs: {
+          ar: [
+            "نسخة احتياطية لم تُستعد قط أمل لا خطة. اختبار دوري: استعد لقاعدة اختبار معزولة، عدّ مستندات مجموعات حرجة، شغّل استعلامات تحقق، وقِس زمن الاستعادة كاملًا؛ هذا الزمن هو وعدك الحقيقي عند كارثة لا حجم ملف النسخة. في الكود خطوات تحقق بعد استعادة بأعداد متوقعة؛ اختلاف عدد واحد يحقق قبل إعلان نجاح. ونسخ بنقاط زمنية واسترجاع لما قبل خطأ حذف جماعي أهم من نسخة ليلية وحيدة.",
+            "ومراقبة استباقية: استعلامات بطيئة بالبروفايلر فوق عتبة زمن، وحمل وذاكرة ومساحة قرص وتأخر نسخ، وتنبيه قبل امتلاء قرص لا بعده. وبروفايلر كامل لكل عملية يثقل إنتاجًا؛ عتبة بطء أو عينة. وسجل بطء دوري يوجه فهارس جديدة بدليل لا حدس. تشغيل قاعدة ناضج دورة: انسخ، استعد واختبر، راقب، حسّن، ووثّق زمن كل خطوة.",
+          ],
+          en: [
+            "A backup never restored is hope, not a plan. Periodic test: restore to an isolated test database, count critical collections' documents, run verification queries, and measure full restore time; that time is your real promise in a disaster, not backup file size. The code shows post-restore verification steps with expected counts; one differing count is investigated before declaring success. Point-in-time backups and recovery to before a bulk-delete error matter more than a single nightly copy.",
+            "Proactive monitoring: slow queries via profiler above a time threshold, load, memory, disk space, and replication lag, alerting before disk fills, not after. Full profiling of every operation burdens production; use a slow threshold or sampling. A periodic slow log directs new indexes by evidence, not intuition. Mature database operations is a cycle: back up, restore and test, monitor, improve, and document each step's time.",
+          ],
+        },
+        code: {
+          language: "javascript",
+          snippet: "// mongosh: verify a restored test database\nconst expected = { books: 5, orders: 2, customers: 1 }\nfor (const [coll, n] of Object.entries(expected)) {\n  const got = db.getSiblingDB(\"store_restore_test\")[coll].countDocuments()\n  print(coll, got, got === n ? \"OK\" : \"MISMATCH expected \" + n)\n}",
+          explanation: {
+            ar: "عدّ مجموعات مستعادة ومقارنتها بمتوقع يحوّل النسخة الاحتياطية من أمل إلى خطة استعادة مثبتة.",
+            en: "Counting restored collections against expected turns backup from hope into a proven recovery plan.",
+          },
+          expectedOutput: "books 5 OK\norders 2 OK\ncustomers 1 OK",
         },
       },
     ],

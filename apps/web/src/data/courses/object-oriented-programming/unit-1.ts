@@ -155,6 +155,31 @@ export const oopUnit1Lessons: CourseLesson[] = [
           ],
         },
       },
+      {
+        title: {
+          ar: "فئة قالب وكائنات نسخ مستقلة بذاكرة خاصة",
+          en: "Class as template, objects as independent copies with their own memory",
+        },
+        paragraphs: {
+          ar: [
+            "فئة قالب يعرّف بيانات وسلوكًا، وكائن نسخة حية ببيانات خاصة. كتابان من فئة واحدة بعنوانين مختلفين لا يتشاركان عنوانًا؛ تعديل أحدهما لا يمس آخر. في الكود فئة كتاب وكائنان وطباعة عنوان كل منهما وهوية مختلفة؛ استقلال نسخ أساس نمذجة أشياء كثيرة بقالب واحد. ومتغير يحمل مرجع كائن لا نسخة منه، فإسناده لمتغير آخر يجعل الاسمين يشيران كائنًا واحدًا، وتعديل عبر أحدهما يرى بالآخر.",
+            "واختر فئة لشيء له هوية وبيانات وسلوك مرتبط، لا لكل مجموعة دوال. فئة حساب بنكي بمالك ورصيد وعمليات إيداع وسحب متماسكة، أما دوال حسابية صرفة فدوال عادية أبسط. ونمذجة جيدة أسماء من مجال عمل يفهمها قارئ بلا شرح تقني. ابدأ صغيرًا: فئة واحدة وكائنات وطباعة، ثم أضف سلوكًا تدريجيًا باختبار كل خطوة.",
+          ],
+          en: [
+            "A class is a template defining data and behavior, and an object is a live copy with its own data. Two books from one class with different titles do not share a title; modifying one does not touch the other. In the code, a book class and two objects printing each title and different identity; copy independence is the basis of modeling many things with one template. A variable holds an object reference, not a copy of it, so assigning it to another variable makes both names point to one object, and modification through one is seen by the other.",
+            "Choose a class for a thing with identity, data, and related behavior, not for every function group. A bank account class with owner, balance, and deposit and withdraw operations is cohesive, while pure mathematical functions are simpler as ordinary functions. Good modeling uses domain names a reader understands without technical explanation. Start small: one class, objects, and printing, then add behavior gradually testing each step.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "class Book:\n    def __init__(self, title):\n        self.title = title\n\na = Book(\"Python Basics\")\nb = Book(\"Data Structures\")\na.title = \"Python Basics, 2nd edition\"\nprint(a.title)\nprint(b.title)  # unchanged: independent object\nprint(\"same object?\", a is b)",
+          explanation: {
+            ar: "كائنان من فئة واحدة ببيانات مستقلة، وتعديل عنوان أحدهما لا يمس آخر، وهوية كل منهما مختلفة.",
+            en: "Two objects from one class with independent data, modifying one's title does not touch the other, and each identity differs.",
+          },
+          expectedOutput: "Python Basics, 2nd edition\nData Structures\nsame object? False",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -528,6 +553,31 @@ export const oopUnit1Lessons: CourseLesson[] = [
               ],
             },
           ],
+        },
+      },
+      {
+        title: {
+          ar: "self مرجع الكائن الحالي وخصائص فئة مشتركة بحذر",
+          en: "self as current-object reference and shared class attributes with care",
+        },
+        paragraphs: {
+          ar: [
+            "خاصية بيانات كائن، وتابع سلوك يعمل على بياناته. وself مرجع الكائن الحالي الذي استدعي التابع عليه، يمرره بايثون آليًا؛ كتابة حساب.إيداع مبلغ تعني تابعًا يعرف أي حساب يعدل رصيده. في الكود حسابان وإيداع في أحدهما؛ self يميز رصيد كل كائن فلا يختلطان. ونسيان self في تعريف تابع خطأ مبتدئ شائع يظهر عند استدعاء بعدد وسائط غير متوقع.",
+            "وخاصية فئة مشتركة بين كل كائنات كعداد نسخ أو ثابت، وخاصية كائن خاصة بكل نسخة. قائمة كخاصية فئة فخ كلاسيكي: كل كائنات تتشارك قائمة واحدة فتظهر إضافات عند الجميع؛ قوائم وأقواميس تنشأ داخل منشئ لكل كائن. وقراءة خاصية غير موجودة خطأ واضح، وإنشاء خاصية جديدة خارج فئة ممكن بايثونيًا لكنه يشتت نموذجًا؛ عرّف خصائص في منشئ دائمًا.",
+          ],
+          en: [
+            "An attribute is object data, and a method is behavior working on its data. self is the reference to the current object the method was called on, passed automatically by Python; writing account.deposit(amount) means a method knowing which account's balance to modify. In the code, two accounts and a deposit in one; self distinguishes each object's balance so they do not mix. Forgetting self in a method definition is a common beginner error appearing at call with unexpected argument count.",
+            "A class attribute is shared among all objects like an instance counter or constant, and an instance attribute is specific to each copy. A list as class attribute is a classic trap: all objects share one list so additions appear for everyone; lists and dicts are created inside the constructor per object. Reading a nonexistent attribute is a clear error, and creating a new attribute outside the class is Pythonically possible but scatters the model; always define attributes in the constructor.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "class Account:\n    bank = \"Sanad Bank\"  # class attribute, shared\n    def __init__(self, owner, balance):\n        self.owner = owner      # instance attributes\n        self.balance = balance\n    def deposit(self, amount):\n        self.balance += amount\n        return self.balance\n\na = Account(\"Sara\", 100)\nb = Account(\"Omar\", 50)\nprint(a.deposit(25), b.balance)  # only a changes\nprint(a.bank, b.bank)",
+          explanation: {
+            ar: "إيداع عبر self يعدل حساب سارة فقط، وخاصية بنك فئة مشتركة تقرأ من الكائنين معًا.",
+            en: "Deposit through self modifies Sara's account only, and the shared class bank attribute reads from both objects.",
+          },
+          expectedOutput: "125 50\nSanad Bank Sanad Bank",
         },
       },
     ],
@@ -911,6 +961,31 @@ export const oopUnit1Lessons: CourseLesson[] = [
               ],
             },
           ],
+        },
+      },
+      {
+        title: {
+          ar: "منشئ يرفض كائنًا غير صالح من لحظة ولادته",
+          en: "Constructor rejecting an invalid object from its birth moment",
+        },
+        paragraphs: {
+          ar: [
+            "منشئ __init__ يهيئ كائنًا جديدًا ببيانات أولية، وثابت كائن قاعدة صحة يجب تبقى دائمًا: رصيد لا يسالب، وعمر بين صفر ومئة وخمسين، وبريد بصيغة. منشئ يتحقق ويرفض قيمًا مستحيلة يمنع كائنات فاسدة تنتشر في نظام وتفجر بعيدًا عن سببها. في الكود حساب يرفض رصيدًا سالبًا برسالة واضحة؛ فشل مبكر عند إنشاء أرخص تشخيصًا من فشل متأخر عند استخدام.",
+            "وثوابت تحرس أيضًا في توابع تعديل لا منشئ فقط، فسحب أكبر من رصيد يرفض أو يعامل بقاعدة عمل معلنة. ووسائط افتراضية قابلة تعديل كقائمة فخ مشاركة بين استدعاءات؛ استخدم None وأنشئ داخل. ومنشئ بسيط تهيئة وتحقق، لا منطق ثقيل وشبكة وملفات يجعل إنشاء كائن بطيئًا ومفاجئًا؛ عمليات ثقيلة توابع صريحة أو مصنع منفصل.",
+          ],
+          en: [
+            "The __init__ constructor initializes a new object with initial data, and an object invariant is a validity rule that must always hold: balance never negative, age between zero and one hundred fifty, email in format. A constructor validating and rejecting impossible values prevents corrupt objects spreading in a system and exploding far from their cause. In the code, an account rejects a negative balance with a clear message; early failure at creation is cheaper to diagnose than late failure at use.",
+            "Invariants are also guarded in modifying methods, not constructor only, so withdrawing more than balance is rejected or handled by a declared business rule. Mutable default arguments like a list are a sharing trap between calls; use None and create inside. A simple constructor does initialization and validation, not heavy logic, network, and files making object creation slow and surprising; heavy operations are explicit methods or a separate factory.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "class Account:\n    def __init__(self, owner, balance):\n        if balance < 0:\n            raise ValueError(\"balance cannot be negative\")\n        self.owner, self.balance = owner, balance\n    def withdraw(self, amount):\n        if amount > self.balance:\n            raise ValueError(\"insufficient funds\")\n        self.balance -= amount\n        return self.balance\n\nacc = Account(\"Sara\", 100)\nprint(acc.withdraw(30))\ntry:\n    Account(\"Bad\", -10)\nexcept ValueError as e:\n    print(\"rejected:\", e)",
+          explanation: {
+            ar: "منشئ وسحب يحرسان ثابت رصيد غير سالب، فيرفض كائن فاسد عند ولادته وسحب زائد عند محاولته.",
+            en: "Constructor and withdraw guard the non-negative balance invariant, rejecting a corrupt object at birth and excess withdrawal at attempt.",
+          },
+          expectedOutput: "70\nrejected: balance cannot be negative",
         },
       },
     ],
@@ -1300,6 +1375,31 @@ export const oopUnit1Lessons: CourseLesson[] = [
           ],
         },
       },
+      {
+        title: {
+          ar: "خاصية محسوبة بتحقق عند كل إسناد",
+          en: "Computed property with validation at every assignment",
+        },
+        paragraphs: {
+          ar: [
+            "تغليف إخفاء تفاصيل داخلية خلف واجهة مستقرة: مستخدم حساب يودع ويسحب ولا يعدل رصيدًا مباشرة بقيم مستحيلة. اتفاق شرطة سفلية _رصد يعني داخلي لا تلمس من خارج، وشرطتان __ تشوه اسمًا لحماية أقوى لكنها ليست سرية حقيقية في بايثون. في الكود خاصية property برصيد يقرأ كخاصية ويتحقق عند إسناد؛ واجهة بسيطة وحماية ثابت معًا، وتغيير تخزين داخلي لاحقًا لا يكسر مستخدمين.",
+            "وخاصية محسوبة لقيمة مشتقة كاسم كامل من أول وأخير، تحسب عند قراءة فلا تتقادم نسخة مخزنة. ولا تغلف كل خاصية بلا سبب؛ بيانات بسيطة عامة أوضح، وتغليف يبرره تحقق أو حساب أو تغيير مستقبلي محتمل. إفراط getter وsetter لكل حقل ضجيج يخفي نموذجًا بسيطًا. تغليف جيد حدود مسؤولية: داخل فئة يحرس ثوابته، وخارجها يطلب سلوكًا لا يعبث بيانات.",
+          ],
+          en: [
+            "Encapsulation hides internal details behind a stable interface: an account user deposits and withdraws and does not directly modify balance with impossible values. The underscore convention _balance means internal, do not touch from outside, and double underscore __ name-mangles for stronger protection but is not real secrecy in Python. In the code, a balance property reads like an attribute and validates on assignment; simple interface and invariant protection together, and later internal storage change does not break users.",
+            "A computed property for a derived value like full name from first and last, calculated on read so no stored copy goes stale. Do not encapsulate every attribute without reason; simple public data is clearer, and encapsulation is justified by validation, computation, or likely future change. Excess getter and setter for every field is noise hiding a simple model. Good encapsulation is a responsibility boundary: inside the class guards its invariants, outside requests behavior and does not tamper with data.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "class Account:\n    def __init__(self, balance):\n        self.balance = balance  # goes through setter validation\n    @property\n    def balance(self):\n        return self._balance\n    @balance.setter\n    def balance(self, value):\n        if value < 0:\n            raise ValueError(\"balance cannot be negative\")\n        self._balance = value\n\nacc = Account(100)\nacc.balance = 150\nprint(acc.balance)\ntry:\n    acc.balance = -5\nexcept ValueError as e:\n    print(\"rejected:\", e, \"balance still\", acc.balance)",
+          explanation: {
+            ar: "خاصية برصيد تتحقق عند كل إسناد فترفض سالبًا وتبقي قيمة صحيحة، بواجهة قراءة وكتابة بسيطة.",
+            en: "A balance property validates at every assignment, rejecting negative and keeping the correct value, with a simple read-write interface.",
+          },
+          expectedOutput: "150\nrejected: balance cannot be negative balance still 150",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -1677,6 +1777,31 @@ export const oopUnit1Lessons: CourseLesson[] = [
               cellsEn: ["Type checking only", "Protocol", "Light structural"],
             },
           ],
+        },
+      },
+      {
+        title: {
+          ar: "عقد سلوك بلا فرض وراثة: بروتوكول دفع",
+          en: "Behavior contract without forcing inheritance: payment protocol",
+        },
+        paragraphs: {
+          ar: [
+            "تجريد إظهار ماذا يفعل شيء وإخفاء كيف: دافع يدفع مبلغًا، وتفاصيل بطاقة أو محفظة أو تحويل داخل كل تنفيذ. واجهة عقد سلوك بتوابع مطلوبة؛ فئة مجردة ABC تفرض تنفيذ توابع عند وراثة، وبروتوكول Protocol يكتفي بشكل كائن له توابع مطلوبة دون وراثة. في الكود دافعان مختلفان بواجهة دفع واحدة وكود يستخدمهما بلا معرفة نوع؛ إضافة وسيلة دفع جديدة لا تعدل كود استخدام.",
+            "واختر ABC حين تشارك تنفيذًا أساسيًا وتريد فرضًا صريحًا، وبروتوكولًا حين مكتبات خارجية أو مرونة شكل. وواجهة صغيرة متماسكة خير من ضخمة تجبر منفذين على توابع لا يحتاجونها. وتجريد مبكر بلا تنفيذين حقيقيين تعقيد تخميني؛ ابدأ ملموسًا واستخرج واجهة عند تكرار حقيقي. عقد واضح يوثق مدخلات ومخرجات وأخطاء، لا أسماء توابع فقط.",
+          ],
+          en: [
+            "Abstraction shows what a thing does and hides how: a payer pays an amount, and card, wallet, or transfer details live inside each implementation. An interface is a behavior contract with required methods; an abstract class ABC forces method implementation on inheritance, and a Protocol suffices with an object shape having required methods without inheritance. In the code, two different payers with one payment interface and code using them without knowing type; adding a new payment method does not modify usage code.",
+            "Choose ABC when sharing base implementation and wanting explicit enforcement, and Protocol for external libraries or shape flexibility. A small cohesive interface beats a huge one forcing implementers into methods they do not need. Early abstraction without two real implementations is speculative complexity; start concrete and extract an interface at real repetition. A clear contract documents inputs, outputs, and errors, not method names only.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "class CardPayment:\n    def pay(self, amount):\n        return f\"card charged {amount}\"\n\nclass WalletPayment:\n    def pay(self, amount):\n        return f\"wallet debited {amount}\"\n\ndef checkout(payer, amount):  # depends on contract, not concrete type\n    return payer.pay(amount)\n\nprint(checkout(CardPayment(), 50))\nprint(checkout(WalletPayment(), 50))",
+          explanation: {
+            ar: "وسيلتا دفع مختلفتان بعقد دفع واحد، وكود شراء يعمل مع أي منفذ عقد بلا معرفة تفاصيله الداخلية.",
+            en: "Two different payment methods with one pay contract, and checkout code works with any contract implementer without knowing its internal details.",
+          },
+          expectedOutput: "card charged 50\nwallet debited 50",
         },
       },
     ],
@@ -2061,6 +2186,31 @@ export const oopUnit1Lessons: CourseLesson[] = [
               ],
             },
           ],
+        },
+      },
+      {
+        title: {
+          ar: "وراثة علاقة هو وsuper يستدعي أبًا بمسؤولية",
+          en: "Inheritance as is-a relation and super calling parent responsibly",
+        },
+        paragraphs: {
+          ar: [
+            "وراثة علاقة «هو نوع من»: حساب توفير هو حساب بفائدة، فيرث رصيدًا وإيداعًا ويضيف أو يعدل سلوكًا. تجاوز تابع يعيد تعريفه في ابن، وsuper يستدعي تنفيذ أب ليبني عليه لا يكرره. في الكود حساب توفير يرث منشئ أب عبر super ويضيف فائدة؛ تهيئة أب لا تنسى فلا كائن نصف مهيأ. ووراثة عميقة متسلسلة هشة: تغيير أب يكسر أحفادًا بعيدين، فعمق ضحل وتركيب غالبًا أسلم.",
+            "واختبر علاقة هو بصدق: مربع هو مستطيل رياضيًا لكن تعديل عرض مستقل يكسر ثابت مربع برمجيًا، فالوراثة قد تخون توقعات مستخدم أب. ابن يجب يقبل حيث يتوقع أب دون مفاجأة سلوك. وإن كانت علاقة «يملك» كسيارة تملك محركًا فتركيب لا وراثة. وراثة أداة مشاركة سلوك وعقد، لا اختصار نسخ كود بأي ثمن.",
+          ],
+          en: [
+            "Inheritance is an 'is a kind of' relation: a savings account is an account with interest, inheriting balance and deposit and adding or modifying behavior. Overriding a method redefines it in the child, and super calls the parent implementation to build on it, not repeat it. In the code, a savings account inherits the parent constructor via super and adds interest; parent initialization is not forgotten, so no half-initialized object. Deep chained inheritance is fragile: a parent change breaks distant descendants, so shallow depth and composition are usually safer.",
+            "Test the is-a relation honestly: a square is a rectangle mathematically, but independently modifying width breaks the square invariant in code, so inheritance may betray parent-user expectations. A child must be acceptable where a parent is expected without behavior surprise. If the relation is 'has a', like a car has an engine, composition not inheritance. Inheritance is a behavior-and-contract sharing tool, not a code-copying shortcut at any price.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "class Account:\n    def __init__(self, owner, balance):\n        self.owner, self.balance = owner, balance\n    def describe(self):\n        return f\"{self.owner}: {self.balance}\"\n\nclass SavingsAccount(Account):\n    def __init__(self, owner, balance, rate):\n        super().__init__(owner, balance)\n        self.rate = rate\n    def add_interest(self):\n        self.balance = round(self.balance * (1 + self.rate), 2)\n        return self.balance\n\nacc = SavingsAccount(\"Sara\", 1000, 0.05)\nprint(acc.describe())\nprint(\"after interest:\", acc.add_interest())",
+          explanation: {
+            ar: "حساب توفير يرث تهيئة ووصف أب عبر super ويضيف فائدة، فمشاركة سلوك بلا تكرار كود أب.",
+            en: "A savings account inherits parent initialization and description via super and adds interest, sharing behavior without repeating parent code.",
+          },
+          expectedOutput: "Sara: 1000\nafter interest: 1050.0",
         },
       },
     ],
@@ -2448,6 +2598,31 @@ export const oopUnit1Lessons: CourseLesson[] = [
               ],
             },
           ],
+        },
+      },
+      {
+        title: {
+          ar: "تعدد أشكال: كود واحد وأشكال سلوك كثيرة",
+          en: "Polymorphism: one code, many behavior shapes",
+        },
+        paragraphs: {
+          ar: [
+            "تعدد أشكال كود واحد يعمل مع أنواع كثيرة بسلوك كل نوع: قائمة أشكال ترسم كل منها بطريقتها، أو وسائل دفع تدفع كل منها بتفاصيلها. كتابة بطة في بايثون: إن مشى كبطة وصاح كبطة عاملناه بطة، أي عقد بشكل توابع لا شجرة وراثة مفروضة. في الكود إشعارات بريد ورسائل بواجهة إرسال واحدة وحلقة موحدة؛ إضافة قناة جديدة لا تعدل حلقة.",
+            "وقوة تعدد أشكال إلغاء سلاسل شرط نوع متناثرة: بدل فحص نوع في كل مكان، سلوك داخل كل فئة. وخطر كتابة بطة أخطاء عقد تظهر وقت تشغيل متأخرًا؛ اختبارات عقد وتلميحات أنواع وبروتوكولات تضبطها. وواجهة موحدة بمعنى موحد: تابع إرسال يرجع نجاحًا ويرفع أخطاء متوقعة بنفس دلالة عبر قنوات، وإلا تعدد أشكال شكلي يخفي مفاجآت.",
+          ],
+          en: [
+            "Polymorphism is one code working with many types by each type's behavior: a list of shapes each drawing its way, or payment methods each paying with its details. Duck typing in Python: if it walks like a duck and quacks like a duck, treat it as a duck, meaning a contract by method shape, not a forced inheritance tree. In the code, email and SMS notifications with one send interface and a unified loop; adding a new channel does not modify the loop.",
+            "Polymorphism's power is eliminating scattered type-condition chains: instead of checking type everywhere, behavior lives inside each class. Duck typing's danger is contract errors appearing late at runtime; contract tests, type hints, and protocols control it. A unified interface with unified meaning: a send method returns success and raises expected errors with the same semantics across channels, otherwise formal polymorphism hides surprises.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "class Email:\n    def send(self, msg):\n        return f\"email: {msg}\"\n\nclass Sms:\n    def send(self, msg):\n        return f\"sms: {msg}\"\n\nfor channel in [Email(), Sms()]:\n    print(channel.send(\"Your order shipped\"))",
+          explanation: {
+            ar: "قناتا إشعار مختلفتان بواجهة إرسال واحدة وحلقة موحدة، فإضافة قناة ثالثة لا تعدل كود إرسال.",
+            en: "Two different notification channels with one send interface and a unified loop, so adding a third channel does not modify sending code.",
+          },
+          expectedOutput: "email: Your order shipped\nsms: Your order shipped",
         },
       },
     ],

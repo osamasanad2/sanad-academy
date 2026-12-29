@@ -215,6 +215,31 @@ export const mongodbUnit1Part1Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "متى تختار MongoDB ومتى ترفضها؟ قرار قبل التثبيت",
+          en: "When to choose MongoDB and when to refuse it: a decision before installing",
+        },
+        paragraphs: {
+          ar: [
+            "MongoDB قاعدة مستندات: كل سجل مستند JSON-like بحقول قد تختلف من مستند لآخر، بلا مخطط صارم مفروض افتراضيًا. تناسب كتالوج منتجات بخصائص متنوعة، ومحتوى، وبيانات تتطور بسرعة، وتوسعًا أفقيًا لاحقًا. وتضعف أمام علاقات معقدة متشابكة وتقارير ربط كثيرة ومعاملات مالية صارمة عبر جداول كثيرة، حيث قاعدة علائقية أنضج. القرار ليس موضة؛ اسأل عن شكل بياناتك واستعلاماتك واتساقك المطلوب قبل أي تثبيت، لأن هجرة قاعدة بعد الإنتاج مشروع مؤلم.",
+            "وعمليًا ابدأ بحاوية Docker محلية أو Atlas مجاني للتعلم، وأنشئ قاعدة متجر ومجموعة كتب وأدخل مستندًا واحدًا واقرأه. لاحظ أن القاعدة والمجموعة تنشآن ضمنيًا عند أول إدخال، وأن كل مستند يحصل على _id فريد تلقائيًا. جرّب إدخال كتاب ثانٍ بحقل إضافي كخصم؛ لن يعترض النظام، وهذه المرونة قوة وخطر معًا: بلا تحقق مخطط لاحق تتحول المرونة إلى فوضى حقول. لهذا درس التحقق من المخطط في هذا الكورس ليس اختياريًا.",
+          ],
+          en: [
+            "MongoDB is a document database: each record is a JSON-like document whose fields may differ from document to document, with no strict schema imposed by default. It suits product catalogs with varied attributes, content, fast-evolving data, and later horizontal scaling. It weakens before complex interwoven relations, many join reports, and strict financial transactions across many tables, where a relational database is more mature. The decision is not fashion; ask about your data shape, queries, and required consistency before any installation, because migrating a database after production is a painful project.",
+            "Practically, start with a local Docker container or free Atlas for learning, create a store database and books collection, insert one document and read it. Notice database and collection are created implicitly at first insert, and every document gets a unique _id automatically. Try inserting a second book with an extra field like discount; the system will not object, and this flexibility is power and danger together: without later schema validation, flexibility becomes field chaos. That is why this course's schema validation lesson is not optional.",
+          ],
+        },
+        code: {
+          language: "javascript",
+          snippet: "// mongosh\nuse store\ndb.books.insertOne({ title: \"Clean Code\", author: \"Martin\", price: 120 })\ndb.books.insertOne({ title: \"Refactoring\", author: \"Fowler\", price: 140, discount: 0.1 })\ndb.books.find({}, { title: 1, price: 1, _id: 0 })",
+          explanation: {
+            ar: "إدخال مستندين بحقول مختلفة ينجح بلا مخطط مسبق، والقراءة بإسقاط تعيد العنوان والسعر فقط، فيظهر جوهر مرونة المستندات.",
+            en: "Inserting two documents with different fields succeeds with no prior schema, and reading with projection returns title and price only, showing document flexibility's essence.",
+          },
+          expectedOutput: "{ acknowledged: true, insertedId: ObjectId('...') }\n[ { title: 'Clean Code', price: 120 },\n  { title: 'Refactoring', price: 140 } ]",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -658,6 +683,31 @@ export const mongodbUnit1Part1Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "أنواع تخدعك: رقم كنص وتاريخ كنص ومال كعشري",
+          en: "Types that deceive you: number as text, date as text, money as float",
+        },
+        paragraphs: {
+          ar: [
+            "BSON أنواع غنية: نص وعدد صحيح وعشري وعشري دقيق Decimal128 وتاريخ وObjectId ومصفوفة ومستند مضمّن. الخداع الشائع إدخال السعر نصًا \"120\" فيفشل مقارنته رقميًا وفرزه، والتاريخ نصًا فيفرز أبجديًا لا زمنيًا، والمال عشريًا ثنائيًا فيتراكم خطأ تقريب. في الكود فحص $type يكشف نوع كل حقل؛ اجعله عادة عند استلام بيانات من مصدر خارجي، لأن مستندات مرنة بلا انضباط أنواع تتحول لمفاجآت استعلام صامتة.",
+            "وObjectId اثنا عشر بايتًا تحمل طابعًا زمنيًا في أولها، فيفرز تقريبًا بزمن الإنشاء ويغني غالبًا عن حقل تاريخ إنشاء منفصل، لكنه ليس سرًا أمنيًا ولا يُعتمد عليه وحده لترتيب دقيق عبر أجهزة. والمال بـDecimal128 أو بأصغر وحدة عددًا صحيحًا كهللات، لا float. وقاعدة عملية: نوع واحد لكل حقل في كل المستندات، يفرضه تحقق مخطط، وإلا صار كل استعلام تفاوضًا مع استثناءات.",
+          ],
+          en: [
+            "BSON has rich types: text, integer, double, exact Decimal128, date, ObjectId, array, and embedded document. Common deception is inserting price as text '120' so numeric comparison and sorting fail, date as text sorting alphabetically not chronologically, and money as binary float accumulating rounding error. In the code, $type inspection reveals each field's type; make it a habit when receiving data from an external source, because flexible documents without type discipline become silent query surprises.",
+            "ObjectId is twelve bytes carrying a timestamp in its first part, sorting roughly by creation time and often removing the need for a separate created-at field, but it is not a security secret and is not relied on alone for precise ordering across machines. Money uses Decimal128 or smallest-unit integers like halalas, not float. Practical rule: one type per field across all documents, enforced by schema validation, or every query becomes negotiation with exceptions.",
+          ],
+        },
+        code: {
+          language: "javascript",
+          snippet: "// mongosh\ndb.books.insertMany([\n  { title: \"A\", price: 120 },\n  { title: \"B\", price: \"90\" }   // text by mistake\n])\ndb.books.find({ price: { $type: \"string\" } }, { title: 1, price: 1 })\ndb.books.find({ price: { $gt: 100 } }, { title: 1 })",
+          explanation: {
+            ar: "فحص $type يصيد السعر النصي، ومقارنة أكبر من مئة لا تعيد الكتاب النصي رغم أن تسعين أصغر، لأن الأنواع لا تقارن عبر الحدود كما تتوقع.",
+            en: "$type inspection catches the text price, and greater-than-a-hundred comparison does not return the text book although ninety is smaller, because types do not compare across boundaries as you expect.",
+          },
+          expectedOutput: "[ { _id: ObjectId('...'), title: 'B', price: '90' } ]\n[ { _id: ObjectId('...'), title: 'A' } ]",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -1052,6 +1102,31 @@ export const mongodbUnit1Part1Lessons: CourseLesson[] = [
             ar: "قراءة حقل من null تنهار؛ افحص النتيجة قبل استخدامها في كل تطبيق.",
             en: "Reading a field from null crashes; check the result before using it in every app.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "قراءة مسؤولة: حدّد وافرز ولا تجلب المجموعة كلها",
+          en: "Responsible reading: limit, sort, and never fetch the whole collection",
+        },
+        paragraphs: {
+          ar: [
+            "find بلا شرط ولا حدّ على مجموعة إنتاجية ملايين المستندات حادث أداء متنكر في سطر بريء. قراءة مسؤولة دائمًا بشرط يضيّق، وإسقاط يعيد حقولًا لازمة فقط، وفرز معلن، وحدّ أقصى. في الكود قراءة أرخص خمسة كتب لمؤلف محدد؛ لاحظ ترتيب العمليات منطقيًا: شرط ثم فرز ثم حدّ، مهما كان ترتيب كتابتها في السلسلة. وfindOne يعيد مستندًا أو null، فتعامل مع غياب النتيجة صراحة بدل افتراض وجودها وانهيار لاحق.",
+            "وإدخال جماعي insertMany أسرع من حلقة إدخالات مفردة لأنه رحلات شبكة أقل، لكن انتبه لترتيبه: افتراضيًا يتوقف عند أول خطأ كتكرار مفتاح فريد، وبخيار ordered false يكمل الباقي ويجمع الأخطاء. اختر بحسب معناك: بذرة بيانات تريدها كلها أو لا شيء، واستيراد كبير تريد صالحه مع تقرير فاسده. وكل إدخال يتحقق من أنواعه قبل وصوله؛ قاعدة مرنة لا تعني تطبيقًا مهملًا.",
+          ],
+          en: [
+            "A find with no condition and no limit on a production collection of millions is a performance incident disguised as an innocent line. Responsible reading always has a narrowing condition, projection returning only needed fields, declared sort, and a maximum limit. In the code, reading an author's cheapest five books; notice logical operation order: condition, then sort, then limit, whatever their written chain order. And findOne returns a document or null, so handle absence explicitly instead of assuming existence and crashing later.",
+            "Bulk insertMany is faster than a loop of single inserts because fewer network trips, but mind its ordering: by default it stops at the first error like a duplicate unique key, and with ordered false it continues the rest collecting errors. Choose by your meaning: seed data you want all or nothing, large import you want its valid part with a report of its corrupt part. Every insert validates its types before arrival; a flexible database does not mean a careless application.",
+          ],
+        },
+        code: {
+          language: "javascript",
+          snippet: "// mongosh\ndb.books.find({ author: \"Martin\" }, { title: 1, price: 1, _id: 0 })\n  .sort({ price: 1 }).limit(5)\nconst one = db.books.findOne({ title: \"No Such Book\" })\nprint(one === null ? \"not found: handle explicitly\" : one.title)",
+          explanation: {
+            ar: "شرط وإسقاط وفرز وحدّ يجعلون القراءة رخيصة ومتوقعة، وفحص null صراحة يمنع انهيارًا عند غياب نتيجة.",
+            en: "Condition, projection, sort, and limit make reading cheap and predictable, and explicit null checking prevents a crash on absent results.",
+          },
+          expectedOutput: "[ { title: 'Clean Code', price: 120 } ]\nnot found: handle explicitly",
         },
       },
     ],
@@ -1450,6 +1525,31 @@ export const mongodbUnit1Part1Lessons: CourseLesson[] = [
             ar: "نمط خام من المستخدم قد يكون بطيئًا أو خبيثًا؛ اهرب الأحرف الخاصة وقيّد الطول وفضّل بحثًا مفهرسًا.",
             en: "Raw user patterns can be slow or malicious; escape specials, limit length, prefer indexed search.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "elemMatch: شرط على عنصر واحد لا على المصفوفة كلها",
+          en: "elemMatch: a condition on one element, not the whole array",
+        },
+        paragraphs: {
+          ar: [
+            "فخ المصفوفات الأشهر: كتاب له طبعات بأسعار وسنوات، واستعلام سعر أقل من خمسين وسنة بعد 2020 بلا $elemMatch قد يطابق طبعة رخيصة قديمة وطبعة جديدة غالية في نفس المستند، فيعيد كتابًا لا توجد فيه طبعة واحدة تحقق الشرطين معًا. $elemMatch يفرض الشرطين على العنصر نفسه. في الكود مثال يظهر الفرق؛ هذا النوع من أخطاء الاستعلام لا يرفع خطأ، بل يعيد نتائج خاطئة بثقة، فاختبر استعلامات مصفوفات ببيانات حدّية مصممة للفخ.",
+            "وعوامل منطق ووجود: $in لقائمة قيم، و$or لبدائل، و$exists لحقل قد يغيب، و$ne يستبعد قيمة لكنه يطابق أيضًا مستندات بلا الحقل أصلًا، مفاجأة شائعة. والمضمّن بنقطة كـpublisher.city يصل لحقل داخل مستند فرعي. اكتب استعلامك كجملة عربية أولًا: «كتب لها طبعة واحدة رخيصة وحديثة معًا» ثم ترجمها عوامل؛ الترجمة من معنى واضح تمنع عوامل صحيحة الصياغة خاطئة القصد.",
+          ],
+          en: [
+            "The most famous array trap: a book has editions with prices and years, and querying price under fifty and year after 2020 without $elemMatch may match a cheap old edition and an expensive new edition in the same document, returning a book with no single edition satisfying both conditions. $elemMatch forces both conditions on the same element. The code example shows the difference; this query error type raises no error but returns wrong results confidently, so test array queries with edge data designed for the trap.",
+            "Logic and existence operators: $in for a value list, $or for alternatives, $exists for a possibly absent field, and $ne excludes a value but also matches documents without the field at all, a common surprise. Embedded access by dot like publisher.city reaches a field inside a subdocument. Write your query as a plain sentence first: 'books having one edition both cheap and recent' then translate it to operators; translating from clear meaning prevents syntactically correct, intentionally wrong operators.",
+          ],
+        },
+        code: {
+          language: "javascript",
+          snippet: "// mongosh\ndb.books.insertOne({ title: \"Trap\", editions: [\n  { price: 30, year: 2010 }, { price: 200, year: 2024 } ] })\n// wrong: conditions may match different editions\ndb.books.find({ \"editions.price\": { $lt: 50 }, \"editions.year\": { $gt: 2020 } })\n  .count()\n// right: same edition must satisfy both\ndb.books.find({ editions: { $elemMatch: { price: { $lt: 50 }, year: { $gt: 2020 } } } })\n  .count()",
+          explanation: {
+            ar: "بلا elemMatch يطابق الكتاب الفخ لأن كل شرط وجد طبعة مختلفة، ومعه صفر لأن لا طبعة واحدة رخيصة وحديثة معًا.",
+            en: "Without elemMatch the trap book matches because each condition found a different edition; with it, zero because no single edition is both cheap and recent.",
+          },
+          expectedOutput: "1\n0",
         },
       },
     ],

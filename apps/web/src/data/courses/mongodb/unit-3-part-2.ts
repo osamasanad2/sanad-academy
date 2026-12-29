@@ -187,6 +187,31 @@ export const mongodbUnit3Part2Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "بحث بمعنى وتدفق تغيير: قدرات بلا بنية إضافية",
+          en: "Meaning search and change streams: capabilities without extra infrastructure",
+        },
+        paragraphs: {
+          ar: [
+            "بحث نصي بفهرس بحث يفهم كلمات وترتيب صلة ومرادفات بدل مطابقة حرفية بطيئة بتعبير منتظم. وبحث متجهي يحوّل نصًا أو صورة لمتجه أرقام يمثل معنى، فيجد «حذاء جري» عند بحث «أحذية رياضية» بلا كلمة مشتركة. في الكود تشابه متجهين صغير يوضح الفكرة؛ جودة التضمينات من نموذجها، وفهرس متجهي يسرّع أقرب جيران على ملايين مستندات. قِس صلة نتائج بعينة أسئلة حقيقية ووسم بشري، لا بانبهار مثال واحد.",
+            "وتدفقات تغيير تبث كل إدخال وتحديث وحذف لحظة حدوثه، فتبني إشعارات ومزامنة كاش وخطوط بيانات بلا استطلاع متكرر يثقل القاعدة. رمز استئناف يحفظ موضعك عند انقطاع فلا تفقد أحداثًا ولا تكررها بلا معالجة idempotent. وقدرات مدارة كAtlas تختصر تشغيلًا لكنها ربط بمزود وكلفة؛ قيّم خروجك منها وخطة بديل قبل تعميق اعتمادك على خاصية لا توجد في MongoDB ذاتي الاستضافة.",
+          ],
+          en: [
+            "Text search with a search index understands words, relevance ranking, and synonyms instead of slow literal matching by regular expression. Vector search turns text or image into a number vector representing meaning, finding 'running shoe' when searching 'sports footwear' with no shared word. The code's small two-vector similarity illustrates the idea; embedding quality comes from its model, and a vector index speeds nearest neighbors over millions of documents. Measure result relevance with a sample of real questions and human labels, not one impressive example.",
+            "Change streams broadcast every insert, update, and delete the moment it happens, building notifications, cache sync, and data pipelines without repeated polling burdening the database. A resume token saves your position on disconnect so events are neither lost nor duplicated without idempotent handling. Managed capabilities like Atlas shorten operations but bind to a provider and cost; evaluate your exit and alternative plan before deepening dependence on a feature absent in self-hosted MongoDB.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "import numpy as np\n\ndef cosine(a, b):\n    return float(a @ b / (np.linalg.norm(a) * np.linalg.norm(b)))\n\nquery = np.array([0.9, 0.2, 0.1])       # 'sports footwear' embedding (toy)\ndocs = {\"running shoe\": np.array([0.85, 0.3, 0.1]),\n        \"leather wallet\": np.array([0.1, 0.9, 0.2])}\nfor title, vec in docs.items():\n    print(title, round(cosine(query, vec), 3))",
+          explanation: {
+            ar: "تشابه جيب تمام مرتفع بين استعلام ومستند بمعنى قريب رغم اختلاف الكلمات يجسد جوهر البحث المتجهي.",
+            en: "High cosine similarity between a query and a meaning-close document despite different words embodies vector search's essence.",
+          },
+          expectedOutput: "running shoe 0.993\nleather wallet 0.337",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -609,6 +634,31 @@ export const mongodbUnit3Part2Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "قرار قاعدة بيانات بجدول أسئلة لا بانتماء",
+          en: "Database decision by question table, not allegiance",
+        },
+        paragraphs: {
+          ar: [
+            "مشهد NoSQL عائلات: مستندات لمرونة وكتالوج، ومفتاح-قيمة لكاش وجلسات بسرعة، وأعمدة واسعة لكتابة ضخمة وسلاسل زمنية، ورسوم لعلاقات متشابكة كشبكات اجتماعية، وعلائقية لاتساق ومعاملات وربط معقد. في الكود تقييم بسيط بأسئلة مرجحة لمتجر؛ أرقام توضيحية تظهر طريقة تفكير لا حكمًا مطلقًا. أخطر قرار اختيار قاعدة لشهرة فريق أو سيرة ذاتية، لا لشكل بيانات واستعلامات واتساق وتشغيل.",
+            "وهجرة تدريجية آمنة عند تغيير: كتابة مزدوجة لفترة، ونقل تاريخي دفعات، وتحقق أعداد ومجاميع، وقراءة ظل تقارن نتائج، ثم تحويل تدريجي بتراجع جاهز. وغالبًا الحل هجين: علائقية لطلبات ومال، ومستندات لكتالوج، وكاش لجلسات، بحث متخصص لنص؛ كل أداة لمشكلتها بكلفة تشغيل كل واحدة. بسّط حتى يثبت قياس أن بساطة لم تعد تكفي، فكل قاعدة إضافية نسخ ومراقبة وأمن وخبرة.",
+          ],
+          en: [
+            "The NoSQL landscape is families: documents for flexibility and catalogs, key-value for cache and sessions at speed, wide-column for huge writes and time series, graph for interwoven relations like social networks, and relational for consistency, transactions, and complex joins. The code's simple weighted-question scoring for a store; illustrative numbers show a way of thinking, not absolute judgment. The most dangerous decision is choosing a database for team fame or a resume, not data shape, queries, consistency, and operations.",
+            "Safe gradual migration when changing: dual writing for a period, historical transfer in batches, count and total verification, shadow reading comparing results, then gradual cutover with ready rollback. Often the solution is hybrid: relational for orders and money, documents for catalog, cache for sessions, specialized search for text; each tool for its problem at each one's operations cost. Simplify until measurement proves simplicity no longer suffices, because every additional database is backup, monitoring, security, and expertise.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "# weighted decision sketch for a store (illustrative scores 1-5)\ncriteria = {\"flexible catalog\": 3, \"complex joins\": 1,\n            \"strict transactions\": 2, \"horizontal scale\": 2}\nscores = {\"document\": {\"flexible catalog\": 5, \"complex joins\": 2,\n                       \"strict transactions\": 3, \"horizontal scale\": 5},\n          \"relational\": {\"flexible catalog\": 3, \"complex joins\": 5,\n                         \"strict transactions\": 5, \"horizontal scale\": 3}}\nfor db, s in scores.items():\n    total = sum(criteria[k] * s[k] for k in criteria)\n    print(db, total)",
+          explanation: {
+            ar: "ترجيح معايير بحسب مشروعك يحوّل اختيار قاعدة من انتماء إلى حساب قابل للنقاش والتعديل بتغير الأولويات.",
+            en: "Weighting criteria by your project turns database choice from allegiance into discussable arithmetic adjustable as priorities change.",
+          },
+          expectedOutput: "document 33\nrelational 30",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -1015,6 +1065,31 @@ export const mongodbUnit3Part2Lessons: CourseLesson[] = [
             ar: "عنقود إنتاجي مفتوح شبكيًا يفشل روبريك أمن مهما جمل نموذجه.",
             en: "Network-open production cluster fails security rubric however beautiful its model.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "بوابات إطلاق متجر NoSQL إنتاجي",
+          en: "Launch gates for a production NoSQL store",
+        },
+        paragraphs: {
+          ar: [
+            "مشروع ختامي يجمع الكورس ببوابات: نموذج بيانات مبرر بتضمين ومرجع، وتحقق مخطط، وفهارس مثبتة بـexplain، ومعاملة بيع ذرية، وأمن بأقل امتياز وTLS، ونسخ مجرب الاستعادة، ومراقبة بطء وتأخر نسخ. كل بوابة دليل مكتوب: استعلام وخطته، وسيناريو فشل ناجح، وزمن استعادة مقاس. متجر يعمل في عرض سعيد فقط تمرين؛ من يصمد لمخزون متنافس وحذف خاطئ وسقوط أساسي منتج.",
+            "واعرض قراراتك وحدودك بصدق: لماذا MongoDB هنا؟ وأين تضعف؟ وما خطة توسع وتراجع؟ ووثّق تشغيلًا: نسخ ومراقبة وتنبيهات ومسؤول مناوبة. تقييم ذاتي بدليل لكل بند وفجوات معلنة بخطة إغلاق أقوى مهنيًا من كمال مدعى. هذا منتج الكورس الحقيقي: حكم هندسي على بيانات مستندية من نموذج إلى تشغيل، لا حفظ أوامر mongosh.",
+          ],
+          en: [
+            "A capstone assembling the course by gates: data model justified by embed and reference, schema validation, indexes proven by explain, atomic sale transaction, least-privilege security with TLS, backup with tested restore, and slow-query and replication-lag monitoring. Each gate is written evidence: a query and its plan, a successful failure scenario, a measured restore time. A store working only in a happy demo is an exercise; one surviving competing stock, wrong deletion, and primary failure is a product.",
+            "Present decisions and limits honestly: why MongoDB here? Where does it weaken? What are scale and rollback plans? Document operations: backup, monitoring, alerts, and on-call owner. Self-evaluation with evidence per item and declared gaps with a closing plan is professionally stronger than claimed perfection. This is the course's real product: engineering judgment on document data from model to operations, not memorizing mongosh commands.",
+          ],
+        },
+        code: {
+          language: "javascript",
+          snippet: "// mongosh: launch-gate evidence in one pass\nprint(\"books:\", db.books.countDocuments(), \"orders:\", db.orders.countDocuments())\nprint(\"indexes on books:\", db.books.getIndexes().map(i => i.name))\nprint(\"validator:\", db.getCollectionInfos({ name: \"books\" })[0].options.validator\n  ? \"schema validation ON\" : \"MISSING\")",
+          explanation: {
+            ar: "فحص واحد يجمع أعدادًا وفهارس وحالة تحقق مخطط كدليل بوابة إطلاق، بدل انطباع أن المتجر جاهز.",
+            en: "One check gathers counts, indexes, and schema-validation state as launch-gate evidence, instead of an impression the store is ready.",
+          },
+          expectedOutput: "books: 5 orders: 2\nindexes on books: [ '_id_', 'author_1_price_1' ]\nvalidator: schema validation ON",
         },
       },
     ],

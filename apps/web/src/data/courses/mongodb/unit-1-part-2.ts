@@ -206,6 +206,31 @@ export const mongodbUnit1Part2Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "ترقيم عميق بلا skip: مؤشر آخر قيمة",
+          en: "Deep pagination without skip: last-value cursor",
+        },
+        paragraphs: {
+          ar: [
+            "skip يزداد بطئًا مع العمق لأن الخادم يعدّ ويتجاوز كل ما قبل الصفحة المطلوبة؛ صفحة ألف تعني تجاوز عشرين ألف مستند لرميها. ترقيم المؤشر يطلب ما بعد آخر قيمة رأيتها بمفتاح فرز فريد كـ_id أو مركب سعر ومعرّف، فيقفز بالفهرس مباشرة. في الكود صفحتان متتاليتان بمؤشر؛ لاحظ شرط أكبر من آخر معرّف وفرز ثابت وحدّ صفحة زائد واحد لمعرفة وجود تالية دون عدّ كلي مكلف.",
+            "وفرز بلا فهرس على مجموعة كبيرة فرز ذاكرة مكلف قد يفشل بحد ذاكرة؛ فهرس على مفتاح الفرز والشرط معًا يجعل الصفحات رخيصة. وإسقاط حقول ثقيلة كنص كامل من قائمة نتائج يوفر شبكة وذاكرة؛ صفحة قائمة تحتاج عنوانًا وسعرًا لا وصفًا من ألف كلمة. وترتيب غير حتمي بقيم متساوية بلا مفتاح كسر تعادل يكرر عناصر بين صفحات أو يخفيها؛ أضف _id آخر مفتاح فرز دائمًا.",
+          ],
+          en: [
+            "Skip grows slower with depth because the server counts and passes everything before the requested page; page one thousand means passing twenty thousand documents to discard them. Cursor pagination requests what comes after the last value you saw by a unique sort key like _id or composite price and id, jumping by index directly. In the code, two consecutive cursor pages; notice the greater-than-last-id condition, stable sort, and page limit plus one to know a next page exists without costly total counting.",
+            "Sorting without an index on a large collection is costly memory sorting that may fail at a memory limit; an index on sort key and condition together makes pages cheap. Projecting away heavy fields like full text from a results list saves network and memory; a list page needs title and price, not a thousand-word description. Non-deterministic order with equal values and no tiebreaker repeats items across pages or hides them; always add _id as the last sort key.",
+          ],
+        },
+        code: {
+          language: "javascript",
+          snippet: "// mongosh: cursor pagination by _id\nlet page = db.books.find({}, { title: 1 }).sort({ _id: 1 }).limit(2).toArray()\nprint(page.map(b => b.title))\nlet lastId = page[page.length - 1]._id\npage = db.books.find({ _id: { $gt: lastId } }, { title: 1 })\n  .sort({ _id: 1 }).limit(2).toArray()\nprint(page.map(b => b.title))",
+          explanation: {
+            ar: "الصفحة الثانية تطلب ما بعد آخر معرّف رأيناه فتقفز بالفهرس، بلا عدّ وتجاوز كل الصفحات السابقة كما يفعل skip.",
+            en: "The second page requests what follows the last id seen, jumping by index, without counting and passing all previous pages as skip does.",
+          },
+          expectedOutput: "[ 'Clean Code', 'Refactoring' ]\n[ 'Trap', 'A' ]",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -598,6 +623,31 @@ export const mongodbUnit1Part2Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "تحديث ذري يمنع بيع آخر نسخة مرتين",
+          en: "Atomic update preventing selling the last copy twice",
+        },
+        paragraphs: {
+          ar: [
+            "مخزون نسخة واحدة وطلبان متزامنان: قراءة ثم كتابة منفصلتان تبيعانها مرتين لأن كليهما رأى واحدًا. تحديث ذري بشرط مخزون أكبر من صفر وإنقاص بـ$inc في عملية واحدة يجعل الخادم حكمًا: الأول ينجح ويصفر المخزون، والثاني لا يطابق شرطه فيفشل بأمان. في الكود نمط findOneAndUpdate بشرط وعودة بالمستند بعد التحديث؛ هذا قلب حجز مخزون ومحافظ ونقاط في أنظمة حقيقية، وذرية مستند واحد تكفي هنا بلا معاملة متعددة.",
+            "وعوامل تحديث بحسب قصد: $set لحقول محددة دون مسح المستند، و$inc لعدادات، و$push لمصفوفة و$addToSet لمنع تكرار وسم، و$pull لحذف عنصر. واستبدال مستند كامل بلا عوامل يمسح حقولًا لم تذكرها، خطأ كلاسيكي. وupsert يحدّث أو ينشئ بمفتاح فريد، مفيد لمزامنة وإحصاءات، لكنه بلا فهرس فريد على مفتاحه قد ينشئ مكررات تحت تزامن؛ الفهرس الفريد شريك upsert الإلزامي.",
+          ],
+          en: [
+            "One copy in stock and two concurrent orders: separate read then write sells it twice because both saw one. An atomic update conditioned on stock greater than zero with $inc decrement in one operation makes the server the judge: the first succeeds zeroing stock, the second matches no condition and fails safely. The code shows findOneAndUpdate with condition returning the document after update; this is the heart of stock reservation, wallets, and points in real systems, and single-document atomicity suffices here without a multi-document transaction.",
+            "Update operators by intent: $set for specific fields without wiping the document, $inc for counters, $push for arrays and $addToSet to prevent tag duplication, $pull to remove an element. Replacing a whole document without operators wipes fields you did not mention, a classic error. Upsert updates or creates by a unique key, useful for sync and statistics, but without a unique index on its key it may create duplicates under concurrency; the unique index is upsert's mandatory partner.",
+          ],
+        },
+        code: {
+          language: "javascript",
+          snippet: "// mongosh: atomic stock reservation\ndb.books.updateOne({ title: \"Clean Code\" }, { $set: { stock: 1 } })\nfunction reserve() {\n  const r = db.books.findOneAndUpdate(\n    { title: \"Clean Code\", stock: { $gt: 0 } },\n    { $inc: { stock: -1 } }, { returnDocument: \"after\" })\n  return r ? \"reserved, stock now \" + r.stock : \"sold out\"\n}\nprint(reserve())\nprint(reserve())",
+          explanation: {
+            ar: "شرط مخزون موجب وإنقاص ذري في عملية واحدة يجعل الحجز الأول ينجح والثاني يفشل بأمان، فلا تباع النسخة مرتين.",
+            en: "A positive-stock condition with atomic decrement in one operation makes the first reservation succeed and the second fail safely, so the copy is not sold twice.",
+          },
+          expectedOutput: "reserved, stock now 0\nsold out",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -979,6 +1029,31 @@ export const mongodbUnit1Part2Lessons: CourseLesson[] = [
             ar: "آلاف العمليات دفعة واحدة توازن سرعة وذاكرة وأخطاء؛ لا ملايين في طلب واحد.",
             en: "Thousands per batch balance speed, memory, errors; not millions in one request.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "حذف لا يندم: عاين وانسخ واحذف ناعمًا",
+          en: "Deletion without regret: preview, back up, soft-delete",
+        },
+        paragraphs: {
+          ar: [
+            "حذف جماعي بشرط خاطئ كارثة لا تراجع فيها بلا نسخة احتياطية. إجراء آمن بترتيب: عدّ ما سيطابق الشرط واعرض عينة، وانسخ المطابق لمجموعة أرشيف أو ملف، ثم احذف، ثم تحقق من العدد المتبقي. في الكود معاينة بعدّ قبل حذف؛ رقم مفاجئ أكبر من المتوقع يوقفك قبل الكارثة. وحذف ناعم بعلم deletedAt يحتفظ بسجل للتدقيق والاسترجاع، مع فهرس جزئي يستبعد المحذوف من استعلامات حية، وهو اختيار منتجات حقيقية غالبًا.",
+            "وكتابة جماعية bulkWrite تجمع إدخالات وتحديثات وحذوفًا في رحلة واحدة، مرتبة تتوقف عند خطأ أو غير مرتبة تكمل وتجمع أخطاء. مشروع CRUD متجر يثبت كل شيء معًا: إدخال كتب، قراءة بشرط وترقيم، تحديث مخزون ذري، حذف ناعم، وتقرير تجميع. اختبره بسيناريوهات فشل: مفتاح مكرر، ومخزون صفر، وحذف غير موجود؛ مشروع يعمل في المسار السعيد فقط تمرين، ومن يصمد للحواف منتج.",
+          ],
+          en: [
+            "Bulk deletion with a wrong condition is an irreversible disaster without backup. Safe procedure in order: count what matches the condition and show a sample, copy matches to an archive collection or file, then delete, then verify remaining count. The code previews by counting before deleting; a surprisingly large number stops you before catastrophe. Soft deletion with a deletedAt flag keeps a record for audit and recovery, with a partial index excluding deleted from live queries, the usual choice of real products.",
+            "BulkWrite combines inserts, updates, and deletes in one trip, ordered stopping at error or unordered continuing and collecting errors. A store CRUD project proves everything together: inserting books, conditional paginated reading, atomic stock update, soft deletion, and an aggregation report. Test it with failure scenarios: duplicate key, zero stock, deleting nonexistent; a project working only on the happy path is an exercise, and one surviving edges is a product.",
+          ],
+        },
+        code: {
+          language: "javascript",
+          snippet: "// mongosh: preview before delete\nconst filter = { price: { $lt: 10 } }\nprint(\"would delete:\", db.books.countDocuments(filter))\nprint(db.books.find(filter, { title: 1, price: 1 }).limit(3).toArray())\n// only after eyeballing the preview:\n// db.books.deleteMany(filter)",
+          explanation: {
+            ar: "عدّ وعينة قبل حذف جماعي يكشفان شرطًا أوسع من القصد قبل وقوع كارثة لا تراجع فيها.",
+            en: "Counting and sampling before bulk deletion expose a condition wider than intended before an irreversible disaster occurs.",
+          },
+          expectedOutput: "would delete: 0\n[]",
         },
       },
     ],

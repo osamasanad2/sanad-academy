@@ -92,6 +92,31 @@ export const mlopsUnit3Part2Lessons: CourseLesson[] = [
           body: { ar: "تخفي الحدود والفشل فتضلل المستخدمين والمدققين.", en: "Hides limits and failures, misleading users and auditors." },
         },
       },
+      {
+        title: {
+          ar: "بطاقة نموذج بغرض وحدود وأداء شرائح وعدالة",
+          en: "Model card with purpose, limits, slice performance, and fairness",
+        },
+        paragraphs: {
+          ar: [
+            "حوكمة نموذج بطاقة توثق غرضًا واستخدامًا مقصودًا ومحظورًا وبيانات تدريب ومقاييس شرائح وحدود ومالك ومراجعة. في الكود بطاقة مختصرة بأداء فئات؛ فرق أداء كبير يستدعي تحقيق بيانات وتمثيل وسمات وكيلة قبل إطلاق قرار مؤثر. وعدالة بقياس أخطاء وأثر فئات حساسة بسياق قانوني وأخلاقي، لا مساواة رقم واحد سحرية لكل سياق. ومراجعة بشرية لقرارات عالية أثر وطعن وتصحيح.",
+            "وسجل قرارات ترقية وموافقات وتغييرات بيانات ونموذج قابل تدقيق. ومراقبة عدالة إنتاج لأن انحرافًا قد يضر فئة أولًا. وشفافية مستخدم عند قرار آلي مؤثر بحدود القانون وسياسة منتج. حوكمة ليست ورقًا بعد إطلاق؛ بوابات قبل وأثناء وبعد دورة نموذج تحمي ناسًا وثقة.",
+          ],
+          en: [
+            "Model governance is a card documenting purpose, intended and prohibited use, training data, slice metrics, limits, owner, and review. The code shows a shortened card with group performance; a large performance gap calls investigating data, representation, and proxy features before launching an influential decision. Fairness by measuring sensitive-group errors and impact in legal and ethical context, not one magic equality number for every context. Human review for high-impact decisions with appeal and correction.",
+            "A log of promotion decisions, approvals, and data and model changes auditable. Monitoring production fairness because drift may harm a group first. User transparency for an influential automated decision within law and product policy. Governance is not paperwork after launch; gates before, during, and after the model lifecycle protect people and trust.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "card = {\"model\": \"churn v12\", \"purpose\": \"retention offers\",\n        \"not_for\": \"credit or employment decisions\",\n        \"f1_overall\": 0.89, \"f1_new_users\": 0.82,\n        \"owner\": \"ml-team\", \"review\": \"quarterly\"}\nfor k, v in card.items():\n    print(f\"{k}: {v}\")",
+          explanation: {
+            ar: "بطاقة نموذج بغرض واستخدام محظور وأداء شرائح ومالك ومراجعة تجعل حوكمة قابلة فحص لا شعارًا.",
+            en: "A model card with purpose, prohibited use, slice performance, owner, and review makes governance inspectable, not a slogan.",
+          },
+          expectedOutput: "model: churn v12\npurpose: retention offers\nnot_for: credit or employment decisions\nf1_overall: 0.89\nf1_new_users: 0.82\nowner: ml-team\nreview: quarterly",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -296,6 +321,31 @@ export const mlopsUnit3Part2Lessons: CourseLesson[] = [
           body: { ar: "نموذج خاسر اقتصاديًا رغم تفوقه التقني.", en: "Economically losing model despite technical superiority." },
         },
       },
+      {
+        title: {
+          ar: "كلفة تنبؤ وتدريب وحوادث نموذج بخطة استجابة",
+          en: "Prediction and training cost and model incidents with a response plan",
+        },
+        paragraphs: {
+          ar: [
+            "كلفة MLOps تدريب وخدمة وتخزين وبيانات ومراقبة، تقاس لكل تنبؤ ومستخدم وقرار ناجح. نموذج أضخم بدقة أعلى قليلًا قد يخسر زمنًا وكلفة بلا قيمة عمل. في الكود كلفة تنبؤات شهرية؛ تحسين بتخزين مؤقت وتجميع وحجم نموذج وموارد خاملة. وموثوقية خدمة بهدف زمن وتوافر واحتياطي وتراجع. وحادثة نموذج تنبؤات خاطئة واسعة تعامل حادثة منتج بوقف وتراجع وتواصل ومراجعة بلا لوم.",
+            "وميزانية وتنبيه شذوذ إنفاق تدريب أو خدمة يصيد حلقة إعادة أو توسعًا هاربًا. وسجل حوادث نموذج بدروس وبوابات جديدة. وكلفة إعادة تدريب وتيرة توازن حداثة وقيمة. تشغيل نموذج ناضج اقتصاد وموثوقية واستجابة، لا دقة مختبر تنهار فاتورة أو حادثة إنتاج.",
+          ],
+          en: [
+            "MLOps cost is training, serving, storage, data, and monitoring, measured per prediction, user, and successful decision. A huger model with slightly higher accuracy may lose latency and cost without business value. The code shows monthly prediction cost; optimization by caching, batching, model size, and idle resources. Service reliability with latency and availability objectives, fallback, and rollback. A model incident of widespread wrong predictions is treated as a product incident with stop, rollback, communication, and blameless review.",
+            "A budget and spend-anomaly alert for training or serving catches a retraining loop or runaway scaling. A model incident log with lessons and new gates. Retraining-frequency cost balances freshness and value. Mature model operation is economics, reliability, and response, not laboratory accuracy collapsing in a bill or production incident.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "predictions_month = 2_000_000\ncost_per_1000 = 0.40  # dollars, serving compute\nmonthly = predictions_month / 1000 * cost_per_1000\nprint(f\"predictions: {predictions_month:,}/month\")\nprint(f\"serving cost: ${monthly:,.0f}/month\")\nprint(\"cache repeats + batch to cut cost per decision\")",
+          explanation: {
+            ar: "كلفة خدمة مليوني تنبؤ شهريًا برقم واضح توجه تخزينًا مؤقتًا وتجميعًا وحجم نموذج بقيمة قرار.",
+            en: "Monthly serving cost for two million predictions in a clear number directs caching, batching, and model size by decision value.",
+          },
+          expectedOutput: "predictions: 2,000,000/month\nserving cost: $800/month\ncache repeats + batch to cut cost per decision",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -496,6 +546,31 @@ export const mlopsUnit3Part2Lessons: CourseLesson[] = [
           kind: "warning",
           title: { ar: "تنبيه: نموذج بلا نظام", en: "Warning: Model without a system" },
           body: { ar: "دقة عالية وروبرك منهار في التشغيل والحوكمة.", en: "High accuracy, rubric collapsing on operations and governance." },
+        },
+      },
+      {
+        title: {
+          ar: "نظام MLOps كامل من بيانات لمراقبة وتراجع",
+          en: "Complete MLOps system from data to monitoring and rollback",
+        },
+        paragraphs: {
+          ar: [
+            "مشروع ختامي نظام MLOps إنتاجي: عقد بيانات وإصدار، وخط تدريب وتتبع تجارب، وسجل نماذج ببوابات، وحاوية خدمة بكناري، ومراقبة طبقات وانحراف ونتائج، وإعادة تدريب بمحفز، وأمن وحوكمة وبطاقة نموذج، وكلفة وحوادث وتراجع مجرب. في الكود روبرك تقييم؛ أدلة سجلات ومقاييس وتدريب استعادة وتراجع لا لقطات واجهة. عرض بقرار عمل وأثر وحدود ومخاطر.",
+            "وحد قبول بحد أدنى بيانات موثوقة وبوابة ترقية ومراقبة وتراجع، لا دقة نموذج وحدها. ووثّق تشغيلًا لمناوب جديد: نشر وتراجع وانحراف وحادثة وكلفة. محفظة MLOps كاملة تثبت هندسة دورة نموذج إنتاجية. بعد كورس، شغّل نموذجًا حقيقيًا صغيرًا وراقب نتائجه الواقعية شهرًا فتتعلم ما لا يعلمه دفتر.",
+          ],
+          en: [
+            "A capstone production MLOps system: data contract and versioning, training pipeline and experiment tracking, model registry with gates, serving container with canary, layered monitoring with drift and outcomes, triggered retraining, security and governance with a model card, and cost, incidents, and tested rollback. The code shows an evaluation rubric; evidence is logs, metrics, and recovery and rollback drills, not interface screenshots. Present with business decision, effect, limits, and risks.",
+            "An acceptance minimum of trusted data, promotion gate, monitoring, and rollback, not model accuracy alone. Document operations for a new on-call: deployment, rollback, drift, incident, and cost. A complete MLOps portfolio proves production model-lifecycle engineering. After the course, run a small real model and monitor its real outcomes for a month, learning what a notebook does not teach.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "rubric = {\"data contract + versioning\": 20, \"training + tracking\": 20,\n          \"registry + gated deploy\": 20, \"monitoring + drift\": 20,\n          \"governance + cost + rollback\": 20}\nscores = {\"data contract + versioning\": 18, \"training + tracking\": 18,\n          \"registry + gated deploy\": 19, \"monitoring + drift\": 17,\n          \"governance + cost + rollback\": 18}\nprint(\"capstone score:\", sum(scores.values()), \"/\", sum(rubric.values()))",
+          explanation: {
+            ar: "روبرك نظام MLOps من بيانات لتدريب ونشر ومراقبة وحوكمة يجعل مشروعًا ختاميًا قابل تقييم إنتاجي شامل.",
+            en: "An MLOps system rubric from data to training, deployment, monitoring, and governance makes the capstone comprehensively production-assessable.",
+          },
+          expectedOutput: "capstone score: 90 / 100",
         },
       },
     ],
