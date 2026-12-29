@@ -70,7 +70,7 @@ export const agileUnit4Part2Lessons: CourseLesson[] = [
             ar: "خيارات مقايضة بدل وعد مستحيل.",
             en: "Trade-off options instead of impossible promise.",
           },
-          expectedOutput: "core now -> date kept, reports later",
+          expectedOutput: "core now -> date kept, reports later\nall scope -> +3 weeks\nadd team -> cost + coordination",
         },
         table: {
           title: {
@@ -204,7 +204,7 @@ export const agileUnit4Part2Lessons: CourseLesson[] = [
             ar: "قائمة تحقق صغيرة تمنع إعلان الاكتمال دون دليل قابل للفحص.",
             en: "A small checklist preventing a done claim without inspectable evidence.",
           },
-          expectedOutput: "[ ] Servant Leadership - attach evidence",
+          expectedOutput: "[ ] Servant Leadership - attach evidence\n[ ] Healthy Conflict - attach evidence\n[ ] Trade-Off Negotiation - attach evidence\n[ ] Active Listening - attach evidence\n[ ] Change Management - attach evidence\n[ ] Feedback - attach evidence\nready when every item has evidence",
         },
         callout: {
           kind: "tip",
@@ -510,7 +510,7 @@ export const agileUnit4Part2Lessons: CourseLesson[] = [
             en: "Initiative limit protects finishing value.",
           },
           expectedOutput:
-            "active: ['checkout', 'mobile', 'ai search', 'reports']",
+            "active: ['checkout', 'mobile', 'ai search', 'reports']\ndeferred: ['migration', 'loyalty']",
         },
         table: {
           title: {
@@ -644,7 +644,7 @@ export const agileUnit4Part2Lessons: CourseLesson[] = [
             ar: "قائمة تحقق صغيرة تمنع إعلان الاكتمال دون دليل قابل للفحص.",
             en: "A small checklist preventing a done claim without inspectable evidence.",
           },
-          expectedOutput: "[ ] Portfolio Management - attach evidence",
+          expectedOutput: "[ ] Portfolio Management - attach evidence\n[ ] Organizational WIP Limit - attach evidence\n[ ] Asynchronous Collaboration - attach evidence\n[ ] Overlap Hours - attach evidence\n[ ] AI Assistant - attach evidence\n[ ] AI Governance - attach evidence\nready when every item has evidence",
         },
         callout: {
           kind: "tip",
@@ -949,7 +949,7 @@ export const agileUnit4Part2Lessons: CourseLesson[] = [
             ar: "روبرك موزع بمجموع 100 ودليل لكل بند.",
             en: "Distributed rubric totaling 100 with evidence per item.",
           },
-          expectedOutput: "vision_discovery 15 pts - evidence required",
+          expectedOutput: "vision_discovery 15 pts - evidence required\nbacklog_stories 15 pts - evidence required\nsprints_delivery 20 pts - evidence required\nrisk_stakeholders 15 pts - evidence required\nquality_security_metrics 20 pts - evidence required\nlaunch_presentation_reflection 15 pts - evidence required\ntotal: 100 points",
         },
         table: {
           title: {
@@ -1083,7 +1083,7 @@ export const agileUnit4Part2Lessons: CourseLesson[] = [
             ar: "قائمة تحقق صغيرة تمنع إعلان الاكتمال دون دليل قابل للفحص.",
             en: "A small checklist preventing a done claim without inspectable evidence.",
           },
-          expectedOutput: "[ ] Capstone Product Charter - attach evidence",
+          expectedOutput: "[ ] Capstone Product Charter - attach evidence\n[ ] Four-Sprint Plan - attach evidence\n[ ] Decision and Risk Log - attach evidence\n[ ] Balanced Metrics Board - attach evidence\n[ ] Progressive Launch - attach evidence\n[ ] 100-Point Rubric - attach evidence\nready when every item has evidence",
         },
         callout: {
           kind: "tip",

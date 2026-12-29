@@ -203,7 +203,7 @@ export const agileUnit2Part2Lessons: CourseLesson[] = [
             ar: "قائمة تحقق صغيرة تمنع إعلان الاكتمال دون دليل قابل للفحص.",
             en: "A small checklist preventing a done claim without inspectable evidence.",
           },
-          expectedOutput: "[ ] Sprint Review - attach evidence",
+          expectedOutput: "[ ] Sprint Review - attach evidence\n[ ] Stakeholders - attach evidence\n[ ] Backlog Adaptation - attach evidence\n[ ] Retrospective - attach evidence\n[ ] Improvement Experiment - attach evidence\n[ ] Retro Safety - attach evidence\nready when every item has evidence",
         },
         callout: {
           kind: "tip",
@@ -507,7 +507,7 @@ export const agileUnit2Part2Lessons: CourseLesson[] = [
             ar: "يربط الازدحام بزمن الانتظار رقميًا.",
             en: "Links congestion to waiting time numerically.",
           },
-          expectedOutput: "cycle time weeks: 4.0",
+          expectedOutput: "cycle time weeks: 4.0\nif WIP halves: 2.0",
         },
         table: {
           title: {
@@ -641,7 +641,7 @@ export const agileUnit2Part2Lessons: CourseLesson[] = [
             ar: "قائمة تحقق صغيرة تمنع إعلان الاكتمال دون دليل قابل للفحص.",
             en: "A small checklist preventing a done claim without inspectable evidence.",
           },
-          expectedOutput: "[ ] Visualize Work - attach evidence",
+          expectedOutput: "[ ] Visualize Work - attach evidence\n[ ] Explicit Policies - attach evidence\n[ ] WIP Limit - attach evidence\n[ ] Pull System - attach evidence\n[ ] Cycle Time - attach evidence\n[ ] Little Law - attach evidence\nready when every item has evidence",
         },
         callout: {
           kind: "tip",
@@ -1075,7 +1075,7 @@ export const agileUnit2Part2Lessons: CourseLesson[] = [
             ar: "قائمة تحقق صغيرة تمنع إعلان الاكتمال دون دليل قابل للفحص.",
             en: "A small checklist preventing a done claim without inspectable evidence.",
           },
-          expectedOutput: "[ ] Test-Driven Development - attach evidence",
+          expectedOutput: "[ ] Test-Driven Development - attach evidence\n[ ] Continuous Integration - attach evidence\n[ ] Refactoring - attach evidence\n[ ] Pair Programming - attach evidence\n[ ] Collective Code Ownership - attach evidence\n[ ] Simple Design - attach evidence\nready when every item has evidence",
         },
         callout: {
           kind: "tip",

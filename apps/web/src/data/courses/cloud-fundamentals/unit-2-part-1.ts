@@ -518,12 +518,12 @@ export const cloudUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "# Cache effect simulation: 10000 reads, 90% hit rate\nreads=10000; hit_rate=0.9\ndb_queries=int(reads*(1-hit_rate))\nprint('reads:',reads,'-> database queries:',db_queries)\nprint('database load reduced by', int(hit_rate*100),'%')",
+            "# Cache effect simulation: 10000 reads, 90% hit rate\nreads=10000; hit_rate=0.9\ndb_queries=round(reads*(1-hit_rate))\nprint('reads:',reads,'-> database queries:',db_queries)\nprint('database load reduced by', int(hit_rate*100),'%')",
           explanation: {
             ar: "محاكاة أثر ذاكرة مؤقتة على حمل القاعدة.",
             en: "Simulating cache effect on database load.",
           },
-          expectedOutput: "reads: 10000 -> database queries: 1000",
+          expectedOutput: "reads: 10000 -> database queries: 1000\ndatabase load reduced by 90 %",
         },
         table: {
           title: {
@@ -657,7 +657,7 @@ export const cloudUnit2Part1Lessons: CourseLesson[] = [
             ar: "حساب اتصالات يكشف حاجة مجمّع قبل التوسع.",
             en: "Connection math revealing pooler need before scaling.",
           },
-          expectedOutput: "direct connections: 1000 db limit: 500",
+          expectedOutput: "direct connections: 1000 db limit: 500\npooler needed: True",
         },
         callout: {
           kind: "security",
@@ -972,7 +972,7 @@ export const cloudUnit2Part1Lessons: CourseLesson[] = [
             ar: "حساب ميزانية خطأ كل هدف توفر شهريًا.",
             en: "Computing each availability target's monthly error budget.",
           },
-          expectedOutput: "99.9 % -> 43.2 min/month allowed",
+          expectedOutput: "99.9 % -> 43.2 min/month allowed\n99.95 % -> 21.6 min/month allowed\n99.99 % -> 4.32 min/month allowed\n99.999 % -> 0.43 min/month allowed",
         },
         table: {
           title: {
@@ -1069,7 +1069,7 @@ export const cloudUnit2Part1Lessons: CourseLesson[] = [
             ar: "حساب خوادم مرغوبة بمؤشر طلبات وحدود دنيا وعليا.",
             en: "Computing desired servers by request metric with min/max bounds.",
           },
-          expectedOutput: "100 req/s -> 2 servers",
+          expectedOutput: "100 req/s -> 2 servers\n800 req/s -> 4 servers\n3000 req/s -> 15 servers\n9000 req/s -> 20 servers",
         },
         callout: {
           kind: "tip",
