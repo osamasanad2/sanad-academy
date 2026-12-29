@@ -302,6 +302,9 @@ function DashboardStatsAndCertificates({
   const nestjsProgress = useCourseProgress(courses[83]?.slug ?? "nestjs");
   const windowsSecurityProgress = useCourseProgress("windows-security");
   const dartProgress = useCourseProgress(courses[86]?.slug ?? "dart");
+  const graphqlProgress = useCourseProgress(
+    courses[87]?.slug ?? "graphql",
+  );
   const progressList = [
     htmlProgress,
     cssProgress,
@@ -389,6 +392,7 @@ function DashboardStatsAndCertificates({
     nestjsProgress,
     windowsSecurityProgress,
     dartProgress,
+    graphqlProgress,
   ];
 
   let completedLessons = 0;

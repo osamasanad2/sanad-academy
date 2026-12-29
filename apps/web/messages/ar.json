@@ -37,6 +37,7 @@
     "nestjsCourseDescription": "بناء APIs إنتاجية بـNestJS (Production APIs with NestJS): وحدات وحقن تبعيات وDTOs وJWT وأدوار وقاعدة Prisma وطوابير واختبار وتوثيق Swagger ونشر مراقب ومشروع متجر ختامي.",
     "djangoCourseDescription": "أنظمة خلفية بـDjango وDjango Ninja: مصادقة وأمان وواجهات API ونشر.",
     "restOpenapiCourseDescription": "تصميم واجهات REST وعقود OpenAPI 3.1 وأمان الواجهات الإنتاجية.",
+    "graphqlCourseDescription": "بناء واجهات GraphQL إنتاجية: مخطط ومحللات وDataLoader وتفويض حقلي وأمان كلفة وعميل React.",
     "dartCourseDescription": "لغة Dart من الصفر قبل Flutter: أمان null ودوال ومجموعات وOOP وasync وJSON واختبار ومشروع ختامي.",
     "flutterCourseDescription": "تطبيقات هاتف بـFlutter وDart: حالة وبيانات واختبارات ونشر على المتاجر.",
     "reactNativeCourseDescription": "تطبيقات هاتف بـReact Native وExpo: حالة وبيانات وأداء ونشر على المتاجر.",

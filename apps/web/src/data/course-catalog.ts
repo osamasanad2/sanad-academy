@@ -45,6 +45,9 @@ import { djangoUnit3Lessons } from "@/data/courses/django/unit-3-api-production-
 import { restOpenapiUnit1Lessons } from "@/data/courses/rest-openapi/unit-1-rest-foundations";
 import { restOpenapiUnit2Lessons } from "@/data/courses/rest-openapi/unit-2-openapi-contract";
 import { restOpenapiUnit3Lessons } from "@/data/courses/rest-openapi/unit-3-production-capstone";
+import { graphqlUnit1Lessons } from "@/data/courses/graphql/unit-1-foundations";
+import { graphqlUnit2Lessons } from "@/data/courses/graphql/unit-2-production";
+import { graphqlUnit3Lessons } from "@/data/courses/graphql/unit-3-ecosystem-capstone";
 import { flutterUnit1Lessons } from "@/data/courses/flutter/unit-1-foundations";
 import { flutterUnit2Lessons } from "@/data/courses/flutter/unit-2-state-data";
 import { flutterUnit3Lessons } from "@/data/courses/flutter/unit-3-production-capstone";
@@ -731,6 +734,41 @@ export const courseCatalog: Course[] = [
       ...restOpenapiUnit1Lessons,
       ...restOpenapiUnit2Lessons,
       ...restOpenapiUnit3Lessons,
+    ],
+  },
+  {
+    slug: "graphql",
+    code: "GraphQL",
+    playgroundMode: "readonly",
+    languageLabel: "GraphQL / TypeScript",
+    titleAr: "بناء واجهات GraphQL",
+    titleEn: "Building GraphQL APIs",
+    descriptionAr:
+      "مسار جامعي في بناء واجهات GraphQL إنتاجية: لماذا GraphQL ومشكلتا الإفراط في الجلب ونقصه، المخطط والأنواع والقياسات والتعدادات، الاستعلامات والوسائط والشظايا والمتغيرات، الطفرات وأنواع الإدخال، المحللات والسياق، العلاقات ومشكلة N+1 وDataLoader، المصادقة والتفويض على مستوى الحقل، الأخطاء والتحقق، الترقيم بالاتصالات، الاشتراكات اللحظية، أمان العمق والتعقيد والاستعلامات المحفوظة، التخزين المؤقت وحدوده، أدوات Apollo وYoga وPothos، عميل React بـApollo Client وurql، مقارنة REST وGraphQL ومدخل gRPC، الاختبار وتطور المخطط والمراقبة، ومشروع API ختامي بسلّم تقييم. موقعه في المسار الموجّه: تخصص واجهات برمجية بعد JavaScript أو TypeScript وكورس خلفي، ويُفضّل بعد REST/OpenAPI.",
+    descriptionEn:
+      "A university-level track in building production GraphQL APIs: why GraphQL and over/under-fetching, schema, types, scalars, and enums, queries, arguments, fragments, and variables, mutations and input types, resolvers and context, relations, the N+1 problem, and DataLoader, authentication and field-level authorization, errors and validation, connection pagination, realtime subscriptions, depth and complexity security with persisted queries, caching and its limits, Apollo, Yoga, and Pothos tooling, a React client with Apollo Client and urql, REST vs GraphQL comparison and a gRPC introduction, testing, schema evolution, and observability, and a capstone API with an assessment rubric. Guided-path placement: an API specialization after JavaScript or TypeScript and a backend course, ideally after REST/OpenAPI.",
+    levelAr: "متوسط إلى متقدم · يتطلب لغة خلفية",
+    levelEn: "Intermediate to advanced · requires a backend language",
+    roadmapAr: [
+      "لماذا GraphQL: الإفراط في الجلب ونقصه والمخطط والأنواع والاستعلامات والطفرات",
+      "المحللات والسياق والعلاقات ومشكلة N+1 وDataLoader",
+      "المصادقة والتفويض على مستوى الحقل والأخطاء والتحقق والترقيم بالاتصالات",
+      "الاشتراكات اللحظية وأمان العمق والتعقيد والتخزين المؤقت وحدوده",
+      "أدوات Apollo وYoga وPothos وعميل React بـApollo Client وurql",
+      "مقارنة REST وGraphQL ومدخل gRPC والاختبار وتطور المخطط والمشروع الختامي",
+    ],
+    roadmapEn: [
+      "Why GraphQL: over/under-fetching, schema, types, queries, and mutations",
+      "Resolvers, context, relations, the N+1 problem, and DataLoader",
+      "Authentication, field-level authorization, errors, validation, and connection pagination",
+      "Realtime subscriptions, depth and complexity security, caching and its limits",
+      "Apollo, Yoga, and Pothos tooling and a React client with Apollo Client and urql",
+      "REST vs GraphQL, a gRPC introduction, testing, schema evolution, and the capstone",
+    ],
+    lessons: [
+      ...graphqlUnit1Lessons,
+      ...graphqlUnit2Lessons,
+      ...graphqlUnit3Lessons,
     ],
   },
   {
