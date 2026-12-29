@@ -18,11 +18,14 @@ import { androidKotlinInteractives } from "@/data/lesson-interactives-android-ko
 import { iosSwiftInteractives } from "@/data/lesson-interactives-ios-swift";
 import { uiUxInteractives } from "@/data/lesson-interactives-ui-ux";
 import { socLessonInteractives } from "@/data/courses/soc-incident-response/interactives";
+import { networkingFundamentalsInteractives } from "@/data/courses/networking-fundamentals/interactives";
+import { aiFundamentalsInteractives } from "@/data/courses/ai-fundamentals/interactives";
 import { ethicalSecurityLabsInteractives } from "@/data/lesson-interactives-ethical";
 import { langLessonInteractives } from "@/data/lesson-interactives-lang";
 import { databaseFundamentalsInteractives } from "@/data/courses/database-fundamentals/interactives";
 import { postgresqlLessonInteractives } from "@/data/courses/postgresql/interactives";
 import { computationalThinkingInteractives } from "@/data/courses/computational-thinking/interactives";
+import { computerScienceFoundationsInteractives } from "@/data/courses/computer-science-foundations/interactives";
 import { algorithmsLessonInteractives } from "@/data/courses/algorithms/interactives";
 import { dataStructuresLessonInteractives } from "@/data/courses/data-structures/interactives";
 import { discreteMathInteractives } from "@/data/courses/discrete-math/interactives";
@@ -32,6 +35,8 @@ import { cryptographyLessonInteractives } from "@/data/courses/cryptography/inte
 import { mongodbLessonInteractives } from "@/data/courses/mongodb/interactives";
 import { dataAnalysisInteractives } from "@/data/lesson-interactives-data-analysis";
 import { dataVisualizationLessonInteractives } from "@/data/courses/data-visualization/interactives";
+import { powerBiLessonInteractives } from "@/data/courses/power-bi/interactives";
+import { tableauLessonInteractives } from "@/data/courses/tableau/interactives";
 import { machineLearningInteractives } from "@/data/lesson-interactives-ml";
 import { deepLearningInteractives } from "@/data/courses/deep-learning/interactives";
 import { generativeAiInteractives } from "@/data/courses/generative-ai/interactives";
@@ -4444,6 +4449,7 @@ export const lessonInteractives: Record<string, LessonInteractive> = {
   ...backendInteractives,
   "networking-fundamentals/osi-tcp-ip-layers": osi,
   "networking-fundamentals/networking-mental-model": packetJourney,
+  ...networkingFundamentalsInteractives,
   "linux/filesystem-hierarchy": fhs,
   "linux/text-processing-pipes": pipes,
   ...cloudSecurityInteractives,
@@ -4528,11 +4534,13 @@ export function getLessonInteractive(
     iosSwiftInteractives[key] ??
     uiUxInteractives[key] ??
     socLessonInteractives[key] ??
+    networkingFundamentalsInteractives[key] ??
     ethicalSecurityLabsInteractives[key] ??
     langLessonInteractives[key] ??
     databaseFundamentalsInteractives[key] ??
     postgresqlLessonInteractives[key] ??
     computationalThinkingInteractives[key] ??
+    computerScienceFoundationsInteractives[key] ??
     algorithmsLessonInteractives[key] ??
     dataStructuresLessonInteractives[key] ??
     discreteMathInteractives[key] ??
@@ -4542,6 +4550,9 @@ export function getLessonInteractive(
     mongodbLessonInteractives[key] ??
     dataAnalysisInteractives[key] ??
     dataVisualizationLessonInteractives[key] ??
+    aiFundamentalsInteractives[key] ??
+    powerBiLessonInteractives[key] ??
+    tableauLessonInteractives[key] ??
     machineLearningInteractives[key] ??
     deepLearningInteractives[key] ??
     generativeAiInteractives[key] ??

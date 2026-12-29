@@ -223,6 +223,33 @@ export const socUnit3Part2Lessons: CourseLesson[] = [
           },
         },
       },
+
+      {
+        title: {
+          ar: "مقاييس زمنية بتعريفات لا تقبل اللبس: MTTA وMTTD وMTTR وزمن المكوث",
+          en: "Time metrics with unambiguous definitions: MTTA, MTTD, MTTR, and dwell time",
+        },
+        paragraphs: {
+          ar: [
+            "أربعة أزمنة تخلط دائمًا فعرّفها ببداية ونهاية مكتوبتين قبل قياسها: (1) زمن المكوث Dwell Time من أول نشاط مهاجم معروف إلى الاكتشاف، وهو أصدق مقياس عمى. (2) MTTD متوسط زمن الاكتشاف من بدء النشاط أو الحدث إلى تنبيه مؤكد. (3) MTTA متوسط زمن الإقرار من التنبيه إلى بدء محلل العمل فعليًا، وبه ترى ازدحام المناوبة. (4) MTTR متوسط زمن الاستجابة أو الاسترداد — وهنا اللبس: اكتب في تقريرك هل نهايته احتواء الضرر أم عودة الخدمة، فالرقمان مختلفان ومقارنتهما بلا تعريف خداع ذاتي.",
+            "سيناريو سهل بأرقام تمرين: نشاط بدأ 01:00، تنبيه مؤكد 03:00، إقرار محلل 03:20، احتواء 04:00، عودة خدمة 09:00. المكوث ساعتان، والإقرار عشرون دقيقة، والاحتواء بعد الاكتشاف ساعة، والاسترداد الكامل ست ساعات بعد الاكتشاف. اعرضها مع جودة لا وحدها: دقة تنبيهات، نسبة إعادة فتح، واكتمال توثيق؛ مقياس زمني وحده يكافئ إغلاقًا متسرعًا.",
+          ],
+          en: [
+            "Four times are always conflated, so define each with written start and end before measuring: (1) Dwell time from first known attacker activity to detection, the truest blindness measure. (2) MTTD, mean time to detect, from activity or event start to a confirmed alert. (3) MTTA, mean time to acknowledge, from alert to an analyst actually starting work, revealing shift congestion. (4) MTTR, mean time to respond or recover — and here is the ambiguity: write in your report whether its end is harm contained or service restored, because the two numbers differ and comparing them undefined is self-deception.",
+            "Easy scenario with exercise numbers: activity began 01:00, confirmed alert 03:00, analyst acknowledgement 03:20, containment 04:00, service restored 09:00. Dwell is two hours, acknowledgement twenty minutes, containment one hour after detection, and full recovery six hours after detection. Present them with quality, never alone: alert precision, reopen rate, and documentation completeness; a time metric alone rewards hasty closure.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet:
+            "# Exercise timeline (UTC): activity 01:00, alert 03:00,\n# ack 03:20, contained 04:00, service restored 09:00\n# dwell            = 03:00 - 01:00 = 2h00\n# MTTA             = 03:20 - 03:00 = 0h20\n# detect->contain  = 04:00 - 03:00 = 1h00\n# detect->recovery = 09:00 - 03:00 = 6h00  (MTTR end defined!)\n# Report with precision + reopen rate + documentation quality",
+          explanation: {
+            ar: "كل مقياس ببداية ونهاية معلنتين؛ MTTR بلا تعريف نهاية رقم لا يقارن.",
+            en: "Every metric with declared start and end; MTTR without a defined end is an incomparable number.",
+          },
+          expectedOutput: "dwell            = 03:00 - 01:00 = 2h00",
+        },
+      },
     ],
     pitfalls: [
       {

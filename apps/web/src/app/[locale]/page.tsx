@@ -8,6 +8,7 @@ import {
   type CourseSearchItem,
 } from "@/components/layout/course-search";
 import { BilingualTitle } from "@/components/course/bilingual-title";
+import { DomainIcon } from "@/components/course/domain-icon";
 import { MiniCoursesSection } from "@/components/course/mini-courses-section";
 import { courseCatalog } from "@/data/course-catalog";
 import { courseCatalogMap } from "@/data/course-catalog-map";
@@ -390,10 +391,10 @@ export default async function HomePage() {
                       titleEn={course.titleEn}
                     />
                   </h3>
-                  <p className="mt-2 line-clamp-3 flex-1 text-sm leading-6 text-muted">
+                  <p className="mb-4 mt-2 line-clamp-2 overflow-hidden text-sm leading-6 text-muted">
                     {ar ? course.descriptionAr : course.descriptionEn}
                   </p>
-                  <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border pt-3 text-xs font-semibold text-foreground-subtle">
+                  <p className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border pt-3 text-xs font-semibold text-foreground-subtle">
                     <span>{ar ? course.levelAr : course.levelEn}</span>
                     <span aria-hidden="true" className="text-muted">
                       ·
@@ -463,12 +464,10 @@ export default async function HomePage() {
                   >
                     <span
                       aria-hidden="true"
-                      className="grid size-12 shrink-0 place-items-center rounded-xl font-mono text-sm font-black text-white"
+                      className="grid size-14 shrink-0 place-items-center rounded-2xl text-white shadow-md ring-1 ring-black/5 transition-transform group-hover:scale-105"
                       style={accentFor(index)}
                     >
-                      {(ar ? domain.titleAr : domain.titleEn)
-                        .replace(/[^A-Za-z\u0600-\u06FF]/g, "")
-                        .slice(0, 2)}
+                      <DomainIcon slug={domain.slug} />
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-black text-foreground">
