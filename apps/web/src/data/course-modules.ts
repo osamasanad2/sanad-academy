@@ -103,6 +103,7 @@ import { ccnaUnit6Lessons } from "@/data/courses/ccna/unit-6-automation-capstone
 import { sqlUnit1Lessons } from "@/data/courses/sql/unit-1-querying-foundations";
 import { sqlUnit2Lessons } from "@/data/courses/sql/unit-2-advanced-querying";
 import { sqlUnit3Lessons } from "@/data/courses/sql/unit-3-design-operations";
+import { sqlUnit4Lessons } from "@/data/courses/sql/unit-4-analytical-sql";
 import { webSecurityUnit1Lessons } from "@/data/courses/web-security/unit-1-foundations-injection";
 import { webSecurityUnit2Lessons } from "@/data/courses/web-security/unit-2-identity-browser-server";
 import { webSecurityUnit3Lessons } from "@/data/courses/web-security/unit-3-secure-sdlc-capstone";
@@ -1531,6 +1532,19 @@ const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
       descriptionEn:
         "DDL types, integrity constraints, composite keys, delete behavior, and safe migrations; guarded DML insert, update, delete, UPSERT, and RETURNING; normalization 1NF to 3NF and schema design from requirements; indexes, EXPLAIN plans, and index-killing patterns; ACID transactions, isolation levels, deadlocks, and retry; and a production store capstone with bound-parameter injection security, least privilege, tested backup, 100-point rubric, and certificate.",
       lessonSlugs: sqlUnit3Lessons.map((l) => l.slug),
+    },
+    {
+      id: "module-4",
+      order: 4,
+      titleAr:
+        "SQL تحليلي متقدم (Advanced Analytical SQL): مؤشرات (KPIs) وأفواج (Cohorts) وقمع (Funnel) وإطارات نوافذ (Window Frames)",
+      titleEn:
+        "Advanced Analytical SQL: KPIs, Cohorts, Funnels & Window Frames",
+      descriptionAr:
+        "مؤشرات أداء بتعريفات موثقة ومعدل تحويل ومتوسط قيمة طلب واحتفاظ وفقدان مثبتة في طرق عادية، تحليل أفواج شهرية بفارق زمني وجدول مثلثي، تحليل قمع بترتيب صارم وتحويل كل خطوة، وإطارات نوافذ صريحة وLEAD ومتوسط متحرك ورباعيات NTILE. بوابة الوحدة 60% ككل وحدات المنصة.",
+      descriptionEn:
+        "KPIs with documented definitions, conversion rate, average order value, retention and churn fixed in regular views; monthly cohort analysis with month offsets and triangular tables; strict-order funnel analysis with per-step conversion; and explicit window frames, LEAD, moving averages, and NTILE quartiles. The unit gate is 60% like every platform unit.",
+      lessonSlugs: sqlUnit4Lessons.map((l) => l.slug),
     },
   ],
   "web-security": [
