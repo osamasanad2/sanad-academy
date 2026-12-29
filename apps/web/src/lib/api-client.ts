@@ -32,7 +32,7 @@ export function getGoogleAuthStartUrl(locale: string): string | null {
   if (!baseUrl) {
     return null;
   }
-  const safeLocale = locale === "en" ? "en" : "ar";
+  const safeLocale = locale === "ar" ? "ar" : "en";
   return `${baseUrl}/api/v1/auth/google/start?locale=${safeLocale}`;
 }
 

@@ -111,6 +111,37 @@ html[lang="en"] .font-sans {
   line-height: 1.55;
 }
 
+/* Script-appropriate system fallbacks for the added interface languages;
+   no webfont downloads, so static export size stays unchanged. */
+html[lang="ur"] body,
+html[lang="fa"] body {
+  font-family:
+    "Noto Nastaliq Urdu", "Noto Naskh Arabic", var(--font-plex-sans-arabic),
+    var(--font-inter), sans-serif;
+}
+html[lang="hi"] body {
+  font-family:
+    "Noto Sans Devanagari", "Mangal", var(--font-inter), sans-serif;
+}
+html[lang="zh"] body {
+  font-family:
+    "Noto Sans SC", "PingFang SC", "Microsoft YaHei", var(--font-inter),
+    sans-serif;
+}
+html[lang="ja"] body {
+  font-family:
+    "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", var(--font-inter),
+    sans-serif;
+}
+html[lang="ko"] body {
+  font-family:
+    "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", var(--font-inter),
+    sans-serif;
+}
+html[lang="ru"] body {
+  font-family: var(--font-inter), "Segoe UI", Arial, sans-serif;
+}
+
 ::selection {
   background: var(--primary-soft);
   color: var(--foreground);
