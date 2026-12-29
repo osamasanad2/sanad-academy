@@ -448,12 +448,12 @@ export function filterCoursesByUrl(
       },
     ],
     takeawaysAr: [
-      "أكملت مسار **React 19** بالكامل (21 درسًا و84 سؤال اختبار مشروح) من Fiber وJSX حتى Server Components وActions.",
+      "أكملت الوحدات الثلاث الأساسية لمسار **React 19** (21 درسًا و84 سؤال اختبار مشروح) من Fiber وJSX حتى Server Components وActions، وتليها وحدة متقدمة في منظومة الإنتاج (React Router وTanStack Query وإدارة الحالة والنماذج والأنماط وTypeScript).",
       "ادفع `'use client'` لأطراف الشجرة، واستخدم `<Suspense>` و`useOptimistic` و`useTransition` لبناء تجربة سريعة ومتينة.",
       "الأمان (`'use server'` verification) والإتاحة (WCAG/ARIA) جزء أصيل من كل مكوّن وليس خطوة لاحقة.",
     ],
     takeawaysEn: [
-      "You have completed the full **React 19** track (21 lessons, 84 explained questions) from Fiber/JSX to Server Components and Actions.",
+      "You have completed the three core units of the **React 19** track (21 lessons, 84 explained questions) from Fiber/JSX to Server Components and Actions, followed by an advanced production-ecosystem unit (React Router, TanStack Query, state management, forms, patterns, and TypeScript).",
       "Push `'use client'` to leaf islands and compose `<Suspense>`, `useOptimistic`, and `useTransition` for fast, resilient UX.",
       "Security (server verification) and accessibility (semantic HTML/ARIA) belong inside every component.",
     ],

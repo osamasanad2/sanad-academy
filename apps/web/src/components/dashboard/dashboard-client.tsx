@@ -176,122 +176,131 @@ function DashboardStatsAndCertificates({
     courses[36]?.slug ?? "computational-thinking",
   );
   const algorithmsProgress = useCourseProgress(
-    courses[36]?.slug ?? "algorithms",
+    courses[37]?.slug ?? "algorithms",
   );
   const dataStructuresProgress = useCourseProgress(
-    courses[36]?.slug ?? "data-structures",
+    courses[38]?.slug ?? "data-structures",
   );
   const discreteMathProgress = useCourseProgress(
-    courses[36]?.slug ?? "discrete-math",
+    courses[39]?.slug ?? "discrete-math",
   );
   const linearAlgebraProgress = useCourseProgress(
-    courses[36]?.slug ?? "linear-algebra",
+    courses[40]?.slug ?? "linear-algebra",
   );
   const operatingSystemsProgress = useCourseProgress(
-    courses[36]?.slug ?? "operating-systems",
+    courses[41]?.slug ?? "operating-systems",
   );
   const cryptographyProgress = useCourseProgress(
-    courses[36]?.slug ?? "cryptography",
+    courses[42]?.slug ?? "cryptography",
   );
-  const mongodbProgress = useCourseProgress(courses[36]?.slug ?? "mongodb");
+  const mongodbProgress = useCourseProgress(courses[43]?.slug ?? "mongodb");
   const dataAnalysisProgress = useCourseProgress(
-    courses[36]?.slug ?? "data-analysis",
+    courses[44]?.slug ?? "data-analysis",
   );
   const dataVisualizationProgress = useCourseProgress(
-    courses[36]?.slug ?? "data-visualization",
+    courses[45]?.slug ?? "data-visualization",
   );
   const machineLearningProgress = useCourseProgress(
-    courses[36]?.slug ?? "machine-learning",
+    courses[46]?.slug ?? "machine-learning",
   );
   const deepLearningProgress = useCourseProgress(
-    courses[36]?.slug ?? "deep-learning",
+    courses[47]?.slug ?? "deep-learning",
   );
   const generativeAiProgress = useCourseProgress(
-    courses[36]?.slug ?? "generative-ai",
+    courses[48]?.slug ?? "generative-ai",
   );
   const nlpProgress = useCourseProgress(
-    courses[36]?.slug ?? "natural-language-processing",
+    courses[49]?.slug ?? "natural-language-processing",
   );
   const computerVisionProgress = useCourseProgress(
-    courses[36]?.slug ?? "computer-vision",
+    courses[50]?.slug ?? "computer-vision",
   );
-  const mlopsProgress = useCourseProgress(courses[36]?.slug ?? "mlops");
+  const mlopsProgress = useCourseProgress(courses[51]?.slug ?? "mlops");
   const cloudProgress = useCourseProgress(
-    courses[36]?.slug ?? "cloud-fundamentals",
+    courses[52]?.slug ?? "cloud-fundamentals",
   );
   const awsProgress = useCourseProgress(
-    courses[36]?.slug ?? "aws",
+    courses[53]?.slug ?? "aws",
   );
   const azureProgress = useCourseProgress(
-    courses[36]?.slug ?? "azure",
+    courses[54]?.slug ?? "azure",
   );
-  const dockerProgress = useCourseProgress(courses[36]?.slug ?? "docker");
+  const dockerProgress = useCourseProgress(courses[55]?.slug ?? "docker");
   const cicdProgress = useCourseProgress(
-    courses[36]?.slug ?? "ci-cd",
+    courses[56]?.slug ?? "ci-cd",
   );
   const kubernetesProgress = useCourseProgress(
-    courses[36]?.slug ?? "kubernetes",
+    courses[57]?.slug ?? "kubernetes",
   );
   const terraformProgress = useCourseProgress(
-    courses[36]?.slug ?? "terraform",
+    courses[58]?.slug ?? "terraform",
   );
   const agileProgress = useCourseProgress(
-    courses[36]?.slug ?? "agile",
+    courses[59]?.slug ?? "agile",
   );
   const softwareTestingProgress = useCourseProgress(
-    courses[36]?.slug ?? "software-testing",
+    courses[60]?.slug ?? "software-testing",
   );
   const testAutomationProgress = useCourseProgress(
-    courses[36]?.slug ?? "test-automation",
+    courses[61]?.slug ?? "test-automation",
   );
   const androidKotlinProgress = useCourseProgress(
-    courses[33]?.slug ?? "android-kotlin",
+    courses[62]?.slug ?? "android-kotlin",
   );
-  const iosSwiftProgress = useCourseProgress(courses[33]?.slug ?? "ios-swift");
+  const iosSwiftProgress = useCourseProgress(courses[63]?.slug ?? "ios-swift");
   const compilersProgress = useCourseProgress(
-    courses[36]?.slug ?? "compilers",
+    courses[64]?.slug ?? "compilers",
   );
   const softwareEngineeringProgress = useCourseProgress(
-    courses[36]?.slug ?? "software-engineering",
+    courses[65]?.slug ?? "software-engineering",
   );
   const uiUxProgress = useCourseProgress(
-    courses[36]?.slug ?? "ui-ux-design",
+    courses[66]?.slug ?? "ui-ux-design",
   );
   const computerArchitectureProgress = useCourseProgress(
-    courses[36]?.slug ?? "computer-architecture",
+    courses[67]?.slug ?? "computer-architecture",
   );
-  const logicProgress = useCourseProgress(courses[37]?.slug ?? "logic");
+  const logicProgress = useCourseProgress(courses[68]?.slug ?? "logic");
   const probabilityProgress = useCourseProgress(
-    courses[36]?.slug ?? "probability-statistics",
+    courses[69]?.slug ?? "probability-statistics",
   );
-  const calculusProgress = useCourseProgress(courses[37]?.slug ?? "calculus");
+  const calculusProgress = useCourseProgress(courses[70]?.slug ?? "calculus");
   const dataScienceProgress = useCourseProgress(
-    courses[36]?.slug ?? "data-science",
+    courses[71]?.slug ?? "data-science",
   );
   const businessIntelligenceProgress = useCourseProgress(
-    courses[37]?.slug ?? "business-intelligence",
+    courses[72]?.slug ?? "business-intelligence",
   );
   const dataEngineeringProgress = useCourseProgress(
-    courses[36]?.slug ?? "data-engineering",
+    courses[73]?.slug ?? "data-engineering",
   );
   const googleCloudProgress = useCourseProgress(
-    courses[37]?.slug ?? "google-cloud",
+    courses[74]?.slug ?? "google-cloud",
   );
   const sreProgress = useCourseProgress(
-    courses[36]?.slug ?? "site-reliability-engineering",
+    courses[75]?.slug ?? "site-reliability-engineering",
   );
   const oopProgress = useCourseProgress(
-    courses[37]?.slug ?? "object-oriented-programming",
+    courses[76]?.slug ?? "object-oriented-programming",
   );
   const designPatternsProgress = useCourseProgress(
-    courses[36]?.slug ?? "design-patterns",
+    courses[77]?.slug ?? "design-patterns",
   );
   const softwareArchitectureProgress = useCourseProgress(
-    courses[37]?.slug ?? "software-architecture",
+    courses[78]?.slug ?? "software-architecture",
   );
   const systemDesignProgress = useCourseProgress(
-    courses[36]?.slug ?? "system-design",
+    courses[79]?.slug ?? "system-design",
   );
+  const tableauProgress = useCourseProgress(
+    courses[80]?.slug ?? "tableau",
+  );
+  const powerBiProgress = useCourseProgress(courses[81]?.slug ?? "power-bi");
+  const aiFundamentalsProgress = useCourseProgress(
+    courses[82]?.slug ?? "ai-fundamentals",
+  );
+  const nestjsProgress = useCourseProgress(courses[83]?.slug ?? "nestjs");
+  const windowsSecurityProgress = useCourseProgress("windows-security");
   const progressList = [
     htmlProgress,
     cssProgress,
@@ -373,6 +382,11 @@ function DashboardStatsAndCertificates({
     designPatternsProgress,
     softwareArchitectureProgress,
     systemDesignProgress,
+    tableauProgress,
+    powerBiProgress,
+    aiFundamentalsProgress,
+    nestjsProgress,
+    windowsSecurityProgress,
   ];
 
   let completedLessons = 0;
