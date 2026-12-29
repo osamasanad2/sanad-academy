@@ -973,7 +973,7 @@ export const generativeAiUnit1Part1Lessons: CourseLesson[] = [
             ar: "دالة softmax تحوّل التشابهات إلى أوزان انتباه مجموعها واحد.",
             en: "Softmax turns similarities into attention weights summing to one.",
           },
-          expectedOutput: "student  80.42%",
+          expectedOutput: "student  attention=80.01%",
         },
         callout: {
           kind: "note",

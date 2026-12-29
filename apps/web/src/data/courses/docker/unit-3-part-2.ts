@@ -186,6 +186,31 @@ export const dockerUnit3Part2Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "تشخيص إنتاج بلا تعديل حي: سجل وفحص وموارد",
+          en: "Production diagnosis without live modification: logs, inspect, resources",
+        },
+        paragraphs: {
+          ar: [
+            "تشخيص حاوية إنتاج يبدأ بلا لمس: حالة ورمز خروج وسجلات حول زمن عطل وفحص إعداد ومنافذ وأحجام وبيئة بلا أسرار، واستهلاك موارد وشبكة واعتماديات. رمز خروج 137 غالبًا قتل ذاكرة، و1 خطأ تطبيق، و126 صلاحية تنفيذ. في الكود فحوص تشخيص مرتبة؛ دخول حاوية إنتاج آخر ملاذ وبأدوات دنيا، وتعديل حي ممنوع لأنه يضيع ويخفي سببًا. إصلاح في صورة وإعداد ونشر جديد.",
+            "وقارن بيئة عاملة بمكسورة: إصدار صورة ومتغيرات وشبكة وبيانات. وطلبات صحة واعتماديات من داخل شبكة تكشف DNS ومنفذًا. واحفظ أدلة قبل إعادة تشغيل تمحو سجلًا وحالة. وتراجع سريع لصورة سابقة إن أثر مستخدمون، ثم تشخيص على نسخة معزولة. هدوء منهجي تحت ضغط إنتاج يفرق استعادة سريعة عن محاولات تزيد عطلًا.",
+          ],
+          en: [
+            "Diagnosing a production container starts untouched: state, exit code, logs around fault time, inspecting configuration, ports, volumes, and environment without secrets, resource consumption, network, and dependencies. Exit code 137 is often memory kill, 1 is app error, and 126 is execution permission. The code shows ordered diagnostic checks; entering a production container is a last resort with minimal tools, and live modification is banned because it is lost and hides the cause. Fix in image and configuration with a new deployment.",
+            "Compare a working environment with the broken one: image version, variables, network, and data. Health and dependency requests from inside the network reveal DNS and port. Preserve evidence before a restart erases logs and state. Quick rollback to a previous image if users are affected, then diagnose on an isolated copy. Methodical calm under production pressure separates fast recovery from attempts worsening the fault.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet: "docker ps -a --filter name=app --format '{{.Status}}'\n# Exited (137) ...  -> likely OOM killed\ndocker logs --since 30m --tail 100 app\ndocker inspect app --format '{{.Config.Image}} {{.State.ExitCode}}'\ndocker stats --no-stream app",
+          explanation: {
+            ar: "حالة ورمز خروج وسجلات وفحص وموارد بترتيب تشخص قتل ذاكرة أو خطأ تطبيق قبل أي تعديل حي.",
+            en: "State, exit code, logs, inspect, and resources in order diagnose memory kill or app error before any live modification.",
+          },
+          expectedOutput: "Exited (137) -> likely OOM killed",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -619,6 +644,31 @@ export const dockerUnit3Part2Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "متى يكفي Compose ومتى يلزم تنسيق عنقود؟",
+          en: "When does Compose suffice and when is cluster orchestration needed?",
+        },
+        paragraphs: {
+          ar: [
+            "Compose على خادم واحد يكفي منتجًا صغيرًا بحركة معتدلة وفريق صغير وتوقف صيانة مقبول. تنسيق Kubernetes يلزم عند نسخ كثيرة وتوسع آلي وشفاء ذاتي عبر عقد ونشر تدريجي وإدارة أسرار وشبكات معقدة، بكلفة تشغيل وتعلم حقيقية. في الكود قائمة قرار بأسئلة؛ اختيار تنسيق باحتياج مثبت لا موضة. خدمة مدارة حاويات وسيط بسيط بين Compose وعنقود كامل لفرق كثيرة.",
+            "وقائمة نشر حاويات: صورة مثبتة مفحوصة، وأسرار مدارة، وصحة وحدود، ونسخ بيانات وتراجع مجرب، وسجلات وتنبيه، ومنافذ دنيا. وبيئة تجريبية تشبه إنتاجًا بنشر نفس صورة. وترحيل لتنسيق تدريجي بخدمة عديمة حالة أولًا وبيانات بحذر. قرار معمارية ناضج يوازن موثوقية مطلوبة وكلفة تعقيد فريق يستطيع تشغيله فجرًا عند عطل.",
+          ],
+          en: [
+            "Compose on one server suffices for a small product with moderate traffic, a small team, and acceptable maintenance downtime. Kubernetes orchestration is needed with many replicas, automatic scaling, self-healing across nodes, gradual deployment, and complex secret and network management, at real operating and learning cost. The code shows a decision checklist with questions; choosing orchestration by proven need, not fashion. A managed container service is a simple middle between Compose and a full cluster for many teams.",
+            "A container deployment checklist: pinned scanned image, managed secrets, health and limits, data backup and tested rollback, logs and alerting, and minimal ports. A staging environment resembling production deploying the same image. Migrating to orchestration gradually with a stateless service first and data carefully. A mature architecture decision balances required reliability and complexity cost a team can operate at dawn during a fault.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "questions = {\n    \"multiple servers / self-healing needed\": False,\n    \"automatic scaling by traffic\": False,\n    \"single server, small team\": True,\n    \"maintenance window acceptable\": True,\n}\nfor q, ans in questions.items():\n    print(q, \"->\", ans)\nprint(\"decision: Compose suffices; revisit when answers change\")",
+          explanation: {
+            ar: "قائمة قرار باحتياجات توسع وشفاء ذاتي تبرر Compose لخادم واحد وتؤجل Kubernetes حتى حاجة مثبتة.",
+            en: "A decision checklist with scaling and self-healing needs justifies Compose for one server and postpones Kubernetes until proven need.",
+          },
+          expectedOutput: "multiple servers / self-healing needed -> False\nautomatic scaling by traffic -> False\nsingle server, small team -> True\nmaintenance window acceptable -> True\ndecision: Compose suffices; revisit when answers change",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -1040,6 +1090,31 @@ export const dockerUnit3Part2Lessons: CourseLesson[] = [
             ar: "تراجع مكتوب لم ينفذ أمل؛ نفّذه فعليًا ببيئة تجربة ووثّق زمنه وتحقق صحته.",
             en: "Written unexecuted rollback is hope; execute in test environment, document time/health verification.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "متجر كامل بحاويات: بناء ونشر وتراجع موثق",
+          en: "Full store in containers: build, deploy, and documented rollback",
+        },
+        paragraphs: {
+          ar: [
+            "مشروع ختامي متجر كامل Compose: واجهة وتطبيق وقاعدة وذاكرة وعامل، بصور مبنية متعددة مراحل ومستخدم غير جذر وصحة وحدود وأسرار بيئة وأحجام دائمة وشبكة داخلية ومنفذ واجهة وحيد. في الكود روبرك تقييم؛ رحلة مستخدم كاملة تختبر بعد رفع من الصفر على جهاز نظيف بتعليمات README. ونشر بصور موسومة إصدارًا وتراجع لوسم سابق مجرب بزمن مقاس.",
+            "ووثّق تشغيلًا: بناء ورفع وسجلات ونسخ احتياطي واستعادة وتحديث وتراجع، كأن زميلًا جديدًا يناوب وحده. وافحص ثغرات وحدّث قواعد قبل عرض. محفظة حاويات كاملة تثبت مهارة تشغيل لا أوامر محفوظة: بيئة قابلة إعادة، وأمن أساسي، وبيانات دائمة، واستعادة مجربة. بعد كورس، حاوِ مشروعًا حقيقيًا صغيرًا وانشره بخادم واحد وراقبه.",
+          ],
+          en: [
+            "A capstone full store in Compose: interface, app, database, cache, and worker, with multi-stage built images, non-root user, health, limits, environment secrets, permanent volumes, internal network, and a single interface port. The code shows an evaluation rubric; a full user journey is tested after raising from zero on a clean machine with README instructions. Deployment with version-tagged images and rollback to a previous tag tested with measured time.",
+            "Document operations: build, up, logs, backup, restore, update, and rollback, as if a new colleague is on call alone. Scan vulnerabilities and update bases before presenting. A complete container portfolio proves operations skill, not memorized commands: reproducible environment, basic security, permanent data, and tested recovery. After the course, containerize a small real project, deploy it on one server, and monitor it.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "rubric = {\"compose stack from zero\": 25, \"security basics\": 20,\n          \"data volumes + backup\": 20, \"health + logs\": 15,\n          \"deploy + rollback drill\": 20}\nscores = {\"compose stack from zero\": 23, \"security basics\": 18,\n          \"data volumes + backup\": 18, \"health + logs\": 14,\n          \"deploy + rollback drill\": 18}\nprint(\"capstone score:\", sum(scores.values()), \"/\", sum(rubric.values()))",
+          explanation: {
+            ar: "روبرك متجر حاويات من رفع من الصفر لأمن وبيانات وصحة وتراجع مجرب يجعل مشروعًا ختاميًا قابل تقييم تشغيلي.",
+            en: "A container-store rubric from raising from zero to security, data, health, and tested rollback makes the capstone operationally assessable.",
+          },
+          expectedOutput: "capstone score: 91 / 100",
         },
       },
     ],

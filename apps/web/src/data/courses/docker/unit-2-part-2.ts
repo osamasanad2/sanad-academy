@@ -206,6 +206,31 @@ export const dockerUnit2Part2Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "شبكة خاصة بأسماء خدمات ومنافذ داخلية غير منشورة",
+          en: "Private network with service names and unpublished internal ports",
+        },
+        paragraphs: {
+          ar: [
+            "شبكة حاويات مخصصة تمنح أسماء DNS داخلية: تطبيق يصل قاعدة باسم db لا عنوان IP متغير، وخدمات معزولة عن شبكات أخرى. في الكود شبكة وخدمتان وطلب باسم؛ منفذ قاعدة داخلي غير منشور لمضيف فلا وصول خارجي. شبكة افتراضية قديمة بلا أسماء مريحة، فمخصصة دائمًا لمشروع. وعزل شبكات بيئات ومشاريع يمنع وصولًا عرضيًا بين تطبيقات مضيف واحد.",
+            "ومنفذ منشور بوابة مقصودة فقط لخدمات واجهة، وربط محلي لتطوير. وفحص شبكة يعرض حاويات متصلة وعناوينها عند تشخيص اسم لا يحل. وحاوية بلا شبكة لمهام معزولة قصوى. تصميم شبكة حاويات أمن ووضوح: كل خدمة تصل ما تحتاجه باسم ثابت، ولا شيء مكشوف بلا سبب معلن.",
+          ],
+          en: [
+            "A custom container network grants internal DNS names: an app reaches a database by the name db, not a changing IP address, and services are isolated from other networks. In the code, a network, two services, and a request by name; the database port is internal unpublished to the host, so no external access. The old default network lacks convenient names, so custom always for a project. Isolating environment and project networks prevents accidental access between applications on one host.",
+            "A published port is an intentional gateway only for interface services, with local binding for development. Inspecting a network shows connected containers and addresses when diagnosing an unresolved name. A container with no network for maximum-isolation tasks. Container network design is security and clarity: each service reaches what it needs by a stable name, and nothing is exposed without a declared reason.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet: "docker network create store-net\ndocker run -d --name db --network store-net postgres:16\n# no published port: internal only\ndocker run -d --name app --network store-net -p 8000:8000 store:1.0\n# app connects to host \"db\" port 5432 by DNS name",
+          explanation: {
+            ar: "شبكة مخصصة باسم قاعدة داخلي ومنفذ تطبيق منشور وحده، فعزل وأسماء ثابتة بلا كشف قاعدة.",
+            en: "A custom network with an internal database name and only the app port published, so isolation and stable names without exposing the database.",
+          },
+          expectedOutput: "app reaches db:5432 by name; only 8000 published",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -628,6 +653,31 @@ export const dockerUnit2Part2Lessons: CourseLesson[] = [
             ar: "config يحل المتغيرات لقيمها الحقيقية؛ لا تلصقه في قضية عامة أو محادثة فريق واسعة.",
             en: "config resolves variables to real values; never paste it in public issue or wide team chat.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "ملف Compose واحد يصف مكدسًا كاملًا قابل إعادة",
+          en: "One Compose file describing a whole reproducible stack",
+        },
+        paragraphs: {
+          ar: [
+            "Docker Compose يصف خدمات وشبكات وأحجامًا وبيئة في ملف YAML واحد مرقم إصدارات، فيقوم مكدس كامل بأمر واحد على أي جهاز فريق. في الكود خدمتا تطبيق وقاعدة بحجم وبيئة ومنفذ؛ أسماء خدمات DNS داخلية تلقائيًا. ملف Compose توثيق تشغيل حي يراجع ككود، بدل أوامر طويلة في ذاكرة شخص. وملف بيئة منفصل لأسرار محلية لا يدخل مستودعًا.",
+            "وأوامر دورة: رفع ببناء، وسجلات خدمة، وحالة، وإيقاف مع إبقاء أحجام أو حذفها بوعي. وتجاوزات بيئة تطوير وإنتاج بملفات إضافية تدمج، بلا نسخ مكدس كامل. وفحص صحة خدمة واعتماد مشروط بصحة لا مجرد بدء حاوية قاعدة لم تجهز. Compose مثالي تطوير وخادم واحد صغير، وحدوده تقود Kubernetes عند توسع وتنسيق معقد.",
+          ],
+          en: [
+            "Docker Compose describes services, networks, volumes, and environment in one versioned YAML file, so a whole stack rises in one command on any team machine. In the code, app and database services with volume, environment, and port; service names are automatic internal DNS. A Compose file is living run documentation reviewed as code, instead of long commands in one person's memory. A separate environment file for local secrets does not enter a repository.",
+            "Lifecycle commands: up with build, service logs, status, and down keeping volumes or deleting them consciously. Development and production environment overrides in additional merged files, without copying the whole stack. A service health check and dependency conditioned on health, not merely a database container started unready. Compose is ideal for development and a small single server, and its limits lead to Kubernetes at complex scale and orchestration.",
+          ],
+        },
+        code: {
+          language: "yaml",
+          snippet: "services:\n  app:\n    build: .\n    ports:\n      - \"8000:8000\"\n    environment:\n      DATABASE_URL: postgres://app:secret@db:5432/store\n    depends_on:\n      db:\n        condition: service_healthy\n  db:\n    image: postgres:16\n    environment:\n      POSTGRES_USER: app\n      POSTGRES_PASSWORD: secret\n      POSTGRES_DB: store\n    volumes:\n      - store-data:/var/lib/postgresql/data\n    healthcheck:\n      test: [\"CMD\", \"pg_isready\", \"-U\", \"app\"]\n      interval: 5s\n      retries: 5\nvolumes:\n  store-data:\n# docker compose up -d --build",
+          explanation: {
+            ar: "ملف Compose بخدمتين وحجم وصحة قاعدة واعتماد مشروط يقوم مكدسًا كاملًا بأمر واحد قابل إعادة فريق.",
+            en: "A Compose file with two services, volume, database health, and conditioned dependency raises a whole stack in one team-reproducible command.",
+          },
+          expectedOutput: "docker compose up -d --build",
         },
       },
     ],
@@ -1055,6 +1105,31 @@ export const dockerUnit2Part2Lessons: CourseLesson[] = [
             ar: "طباعة عنوان اتصال كامل في محادثة أو لقطة شاشة تسرب كلمة مرور؛ اخفها دائمًا كما في المثال.",
             en: "Printing full connection URL in chat/screenshot leaks password; always mask as example.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "مكدس متعدد بذاكرة وطابور وصحة كل خدمة",
+          en: "Multi-service stack with cache, queue, and each service's health",
+        },
+        paragraphs: {
+          ar: [
+            "تطبيق متعدد خدمات Compose: واجهة وتطبيق وقاعدة وRedis ذاكرة وطابور وعامل خلفي، كل خدمة صورة ومسؤولية وفحص صحة وبيئة من ملف. في الكود مكدس مختصر باعتماديات صحة؛ عامل يشارك صورة تطبيق بأمر مختلف فيقل بناء وتكرار. وأسرار بملف بيئة محلي ومتغيرات مطلوبة تفشل مبكرًا إن غابت بدل تشغيل نصف مكسور.",
+            "وسجلات مجمعة باسم خدمة ومتابعة انتقائية عند تشخيص، وموارد وحدود لكل خدمة حتى لا تخنق خدمة جيرانها. وملفات تجاوز تطوير بربط كود وإعادة تحميل، وإنتاج بصور مبنية مسبقًا ومنافذ دنيا. واختبار مكدس كامل بطلب رحلة مستخدم بعد رفع، لا صحة حاويات فقط. Compose ناضج بيئة فريق متطابقة تقلل يعمل على جهازي.",
+          ],
+          en: [
+            "A multi-service Compose application: interface, app, database, Redis cache, queue, and background worker, each service an image, responsibility, health check, and environment from a file. In the code, a shortened stack with health dependencies; a worker shares the app image with a different command, reducing build and duplication. Secrets in a local environment file and required variables failing early if absent instead of half-broken running.",
+            "Aggregated logs by service name with selective following in diagnosis, and resources and limits per service so one service does not choke its neighbors. Development override files with code bind and reload, and production with prebuilt images and minimal ports. Testing the whole stack with a user-journey request after up, not container health only. Mature Compose is an identical team environment reducing works-on-my-machine.",
+          ],
+        },
+        code: {
+          language: "yaml",
+          snippet: "services:\n  app:\n    build: .\n    command: python app.py\n    env_file: .env\n    ports: [\"8000:8000\"]\n    depends_on:\n      db: {condition: service_healthy}\n      cache: {condition: service_started}\n  worker:\n    build: .\n    command: python worker.py\n    env_file: .env\n    depends_on: [db, cache]\n  db:\n    image: postgres:16\n    volumes: [store-data:/var/lib/postgresql/data]\n    healthcheck:\n      test: [\"CMD\", \"pg_isready\"]\n      interval: 5s\n      retries: 5\n  cache:\n    image: redis:7-alpine\nvolumes:\n  store-data:",
+          explanation: {
+            ar: "مكدس تطبيق وعامل وقاعدة وذاكرة بصحة واعتماديات وملف بيئة، وصورة واحدة بأمرين لتطبيق وعامل.",
+            en: "A stack of app, worker, database, and cache with health, dependencies, and environment file, and one image with two commands for app and worker.",
+          },
+          expectedOutput: "app + worker + db + cache up with health-gated dependencies",
         },
       },
     ],

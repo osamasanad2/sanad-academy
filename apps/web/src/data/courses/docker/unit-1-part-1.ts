@@ -661,6 +661,31 @@ export const dockerUnit1Part1Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "فحص ثلاثي: عميل ومحرك وحاوية اختبار",
+          en: "Triple check: client, engine, and a test container",
+        },
+        paragraphs: {
+          ar: [
+            "تثبيت Docker لا يثبت بأمر واحد بلا خطأ بل بثلاثة فحوص: إصدار عميل يرد، ومحرك يعمل ويعرض معلومات نظام، وحاوية اختبار صغيرة تشتغل وتطبع رسالة. في الكود أوامر فحص متسلسلة بمخرجات متوقعة؛ فشل أي خطوة يوجه تشخيصًا: عميل بلا محرك خدمة متوقفة، ومحرك بلا صلاحية مجموعة مستخدم، وشبكة تمنع سحب صورة اختبار. سجل إصدارك ونظامك قبل طلب مساعدة، فأخطاء Docker تختلف بمنصة.",
+            "وعلى ويندوز وماك يعمل Docker Desktop بآلة افتراضية لينكس خفيفة لأن حاويات لينكس تحتاج نواة لينكس، وعلى لينكس محرك مباشر. وموارد آلة افتراضية من معالج وذاكرة وقرص تضبط بحسب مشروع، فحاويات كثيرة بذاكرة قليلة تنهار بصمت. وحدث Docker دوريًا لأمن وإصلاحات، واقرأ تغييرات كاسرة قبل تحديث إنتاج. بيئة مثبتة مفحوصة أساس كل دروس قادمة.",
+          ],
+          en: [
+            "Installing Docker is not proven by one error-free command but by three checks: a client version responding, an engine running showing system information, and a small test container running and printing a message. The code shows sequential check commands with expected outputs; any step failing directs diagnosis: client without engine means a stopped service, engine without permission means a user group, and network preventing test image pull. Record your version and system before asking for help, because Docker errors differ by platform.",
+            "On Windows and Mac, Docker Desktop runs a lightweight Linux virtual machine because Linux containers need a Linux kernel, and on Linux a direct engine. Virtual machine resources of CPU, memory, and disk are tuned by project, because many containers with little memory collapse silently. Update Docker periodically for security and fixes, and read breaking changes before a production update. An installed verified environment is the foundation of all coming lessons.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet: "docker --version\n# Docker version 27.x, build ...\ndocker info --format '{{.ServerVersion}} {{.OSType}}'\n# 27.x linux\ndocker run --rm hello-world\n# Hello from Docker! ...",
+          explanation: {
+            ar: "فحص عميل ومحرك وحاوية اختبار يثبت تثبيتًا عاملًا من طرف لأمر حتى تشغيل حقيقي، لا مجرد ملفات منسوخة.",
+            en: "Checking client, engine, and a test container proves a working installation from command to real running, not just copied files.",
+          },
+          expectedOutput: "Docker version 27.x, build ...\n27.x linux\nHello from Docker! ...",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -1097,6 +1122,31 @@ export const dockerUnit1Part1Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "منفذ مضيف لمنفذ حاوية: جسر لا يفتح وحده",
+          en: "Host port to container port: a bridge that does not open itself",
+        },
+        paragraphs: {
+          ar: [
+            "حاوية Nginx تستمع داخلها على منفذ ثمانين، لكن متصفحك على مضيف لا يصلها حتى تنشر منفذًا بربط منفذ مضيف بمنفذ حاوية. في الكود تشغيل Nginx منشورًا على 8080 وطلب curl يثبت ردًا؛ تغيير رقم مضيف يحل تعارض منفذ مشغول دون لمس حاوية. وحاوية بلا نشر تعمل معزولة، وهو أمان افتراضي: خدمات داخلية كقاعدة بيانات لا تنشر للعالم عبثًا.",
+            "واسم حاوية مقروء يسهل سجلات وإيقافًا بدل معرف عشوائي، وخيار إزالة تلقائية لتجارب مؤقتة ينظف بعد خروج. وصورة بوسم إصدار محدد لا latest غامض يتغير تحتك. وافحص حاويات عاملة ومنافذها المنشورة بأمر قائمة قبل تخمين سبب عدم رد. أول خادم ويب بحاوية يلخص وعد Docker: بيئة جاهزة بأمر واحد قابلة حذف بلا أثر على نظامك.",
+          ],
+          en: [
+            "An Nginx container listens inside on port eighty, but your browser on the host cannot reach it until you publish a port mapping a host port to a container port. The code runs Nginx published on 8080 with a curl request proving a response; changing the host number solves a busy-port conflict without touching the container. A container without publishing runs isolated, which is default safety: internal services like a database are not published to the world in vain.",
+            "A readable container name eases logs and stopping instead of a random id, and an auto-remove option for temporary trials cleans up after exit. An image with a specific version tag, not vague latest changing under you. Check running containers and their published ports with a list command before guessing why there is no response. A first web server in a container summarizes Docker's promise: a ready environment in one command, deletable without trace on your system.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet: "docker run -d --name web -p 8080:80 nginx:1.27\n# -d background, host 8080 -> container 80\ncurl -I http://localhost:8080\n# HTTP/1.1 200 OK\n# Server: nginx/1.27.x\ndocker ps --format '{{.Names}} {{.Ports}}'\n# web 0.0.0.0:8080->80/tcp",
+          explanation: {
+            ar: "نشر منفذ مضيف 8080 لمنفذ حاوية 80 يجعل Nginx يرد على curl، وقائمة حاويات تؤكد ربطًا واسمًا.",
+            en: "Publishing host port 8080 to container port 80 makes Nginx answer curl, and the container list confirms mapping and name.",
+          },
+          expectedOutput: "HTTP/1.1 200 OK\nServer: nginx/1.27.x\nweb 0.0.0.0:8080->80/tcp",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -1510,6 +1560,31 @@ export const dockerUnit1Part1Lessons: CourseLesson[] = [
             ar: "عدّلت ملفًا داخل حاوية عاملة؟ سيختفي عند إعادة إنشائها من الصورة. التعديل الدائم مكانه الصورة أو الحجم.",
             en: "Edited a file in a running container? It vanishes on recreation from image. Permanent change belongs in image or volume.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "حالة حاوية ورمز خروج يرويان قصة توقف",
+          en: "Container state and exit code telling a stop story",
+        },
+        paragraphs: {
+          ar: [
+            "دورة حياة حاوية: إنشاء وتشغيل وإيقاف وإزالة، وحاوية متوقفة تبقى بسجلاتها ونظام ملفاتها حتى تحذف. قائمة كل حاويات تري متوقفة وحالتها ورمز خروجها؛ صفر نجاح طبيعي، وغير صفر خطأ يبحث في سجلات. في الكود فحص حالة وسجلات ودخول تنفيذي؛ دخول حاوية عاملة لتشخيص لا لتعديل إنتاج يدويًا يضيع عند إعادة إنشاء. تغيير دائم في صورة أو إعداد لا داخل حاوية حية.",
+            "وإيقاف مهذب يرسل إشارة إنهاء تنتظر تنظيف تطبيق، وقتل فوري آخر ملاذ قد يفسد كتابة جارية. وإعادة تشغيل حاوية متوقفة تحتفظ إعدادها وبيانات طبقتها القابلة كتابة، أما إزالة فتحذف طبقة. وسياسة إعادة تشغيل تلقائية لخدمات دائمة تعيدها بعد انهيار أو إقلاع مضيف. فهم دورة حياة يمنع ذعر حاوية اختفت من قائمة عاملة وهي متوقفة بسجل يشرح سببها.",
+          ],
+          en: [
+            "Container lifecycle: create, run, stop, remove, and a stopped container remains with its logs and filesystem until deleted. Listing all containers shows stopped ones, their state, and exit code; zero is natural success, nonzero is an error searched in logs. The code checks state, logs, and exec entry; entering a running container is for diagnosis, not manual production modification lost on recreation. Permanent change lives in image or configuration, not inside a live container.",
+            "A polite stop sends a termination signal awaiting application cleanup, and immediate kill is a last resort possibly corrupting ongoing writes. Restarting a stopped container keeps its configuration and writable-layer data, while removal deletes the layer. An automatic restart policy for permanent services brings them back after crash or host boot. Understanding lifecycle prevents panic over a container vanished from the running list while stopped with a log explaining its cause.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet: "docker ps -a --format '{{.Names}} {{.Status}}'\n# web Exited (0) 2 minutes ago\ndocker logs --tail 20 web\n# ... last log lines explain the stop\ndocker exec -it web sh\n# inside the running container: ls, env, exit",
+          explanation: {
+            ar: "قائمة شاملة بحالة ورمز خروج وسجلات أخيرة ودخول تشخيصي تروي سبب توقف قبل أي حذف أو إعادة.",
+            en: "A full list with state and exit code, last logs, and diagnostic entry tell the stop cause before any deletion or restart.",
+          },
+          expectedOutput: "web Exited (0) 2 minutes ago\n... last log lines explain the stop",
         },
       },
     ],
