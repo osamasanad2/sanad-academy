@@ -444,6 +444,8 @@ export const ccnpUnit3Part2Lessons: CourseLesson[] = [
             ar: "مسح وسعة وأمن هوية وتجوال متحقق بمكالمة ماشية.",
             en: "Survey, capacity, identity security, roaming validated by walking call.",
           },
+          expectedOutput:
+            "Survey passed: -65 dBm or better in work areas, WPA3-Enterprise on staff SSID, guest isolated, roaming call unbroken",
         },
       },
       {
@@ -871,6 +873,46 @@ export const ccnpUnit3Part2Lessons: CourseLesson[] = [
           ],
         },
       },
+      {
+        title: {
+          ar: "سيناريو سهل أولًا: خدمات الشبكة التي تصنع الأدلة — NTP وSyslog وSNMPv3 وNetFlow (Network Services)",
+          en: "Easy scenario first: the network services that create evidence — NTP, Syslog, SNMPv3, NetFlow",
+        },
+        paragraphs: {
+          ar: [
+            "جهازان في مختبرك: ساعة أحدهما متقدمة عشر دقائق. عند أول حادثة ستقرأ سجلّين لا يتفقان على ترتيب الأحداث، وينهار التحقيق. لهذا خدمات الشبكة ليست كماليات: NTP (Network Time Protocol) يوحّد الساعة بمصادقة، وSyslog يجمع السجلات مركزيًا بدرجات خطورة (Severity 0-7)، وSNMPv3 يراقب بعدّادات مشفرة ومصادقة، وNetFlow/IPFIX يسجّل من تحدّث مع من وكم — بلا محتوى الحزم.",
+            "شرح سطرًا سطرًا: (1) ntp authenticate وntp authentication-key يفرضان مصادقة خادم الوقت. (2) ntp server ... key 1 يزامن من خادم موثوق. (3) logging host وlogging trap informational يرسلان السجلات للجامع المركزي. (4) snmp-server user ... v3 auth sha priv aes ينشئ مستخدم مراقبة مصادقًا ومشفرًا — لا مجتمع SNMPv1/v2c المكشوف. (5) flow record/exporter يعرّفان ما يُصدَّر من تدفقات. غيّر ساعة جهاز في مختبرك وراقب show ntp status يعود متزامنًا.",
+            "ثم توسّع: اجعل جامع السجلات خارج متناول المهاجم، وراقب غياب السجلات نفسه كإنذار، وابنِ خط أساس (Baseline) للتدفقات حتى يظهر الشذوذ. الأدلة الجيدة تُبنى قبل الحادثة لا بعدها.",
+          ],
+          en: [
+            "Two devices in your lab: one's clock is ten minutes fast. At the first incident you will read two logs disagreeing on event order, and the investigation collapses. Network services are not luxuries: NTP unifies time with authentication, Syslog centralizes logs by severity (0-7), SNMPv3 monitors with authenticated encrypted counters, and NetFlow/IPFIX records who talked to whom and how much — without packet contents.",
+            "Line by line: (1) ntp authenticate with ntp authentication-key enforces time-server authentication. (2) ntp server ... key 1 syncs from a trusted server. (3) logging host and logging trap informational send logs to the central collector. (4) snmp-server user ... v3 auth sha priv aes creates an authenticated, encrypted monitoring user — no exposed SNMPv1/v2c community. (5) flow record/exporter define exported flows. Skew a lab device's clock and watch show ntp status return to synchronized.",
+            "Then expand: keep the log collector out of an attacker's reach, alert on missing logs themselves, and baseline flows so anomalies stand out. Good evidence is built before the incident, not after.",
+          ],
+        },
+        code: {
+          language: "ios",
+          snippet:
+            "ntp authenticate\nntp authentication-key 1 md5 LABKEY\nntp trusted-key 1\nntp server 10.0.0.10 key 1\nlogging host 10.0.0.20\nlogging trap informational\nsnmp-server group MON v3 priv\nsnmp-server user monitor MON v3 auth sha LABPASS priv aes 128 LABPRIV\n! Verify\nshow ntp status\nshow logging | include Syslog logging",
+          explanation: {
+            ar: "synchronized وstratum يعنيان ساعة موثوقة، والسجلات تغادر الجهاز إلى الجامع المركزي.",
+            en: "Synchronized with a stratum means trustworthy time, and logs leave the device to the central collector.",
+          },
+          expectedOutput:
+            "Clock is synchronized, stratum 3, reference is 10.0.0.10\nnominal freq is 250.0000 Hz, actual freq is 250.0001 Hz\n\nSyslog logging: enabled (0 messages dropped, 0 flushes, 0 overruns)\n    Logging to 10.0.0.20 (udp port 514, audit disabled)",
+        },
+        callout: {
+          kind: "security",
+          title: {
+            ar: "سطح الهجوم والدفاع — مختبر مصرح فقط (Attack Surface & Defense — Authorized Lab Only)",
+            en: "Attack surface & defense — authorized lab only",
+          },
+          body: {
+            ar: "سطح الهجوم: تسميم وقت NTP يفسد الأدلة والشهادات، وسجلات محلية فقط يمحوها المهاجم، وSNMPv2c يكشف أسرار الشبكة. الدفاع: NTP مصادق، Syslog مركزي محمي، SNMPv3 فقط. كل ذلك في مختبر مصرح.",
+            en: "Attack surface: NTP time poisoning corrupts evidence and certificates, local-only logs get erased by an attacker, SNMPv2c leaks network secrets. Defense: authenticated NTP, protected central Syslog, SNMPv3 only. All in an authorized lab.",
+          },
+        },
+      },
     ],
     pitfalls: [
       {
@@ -1176,6 +1218,8 @@ export const ccnpUnit3Part2Lessons: CourseLesson[] = [
             ar: "اختبارات سقوط وذروة ودخيل وشذوذ بنتائج متوقعة وقياسات.",
             en: "Failure, peak, intruder, anomaly tests with expected results and measurements.",
           },
+          expectedOutput:
+            "Acceptance log: 5/5 passed — backup carried voice+ERP, jitter 11ms at noon, planted anomaly alerted from flows",
         },
         table: {
           title: { ar: "روبرك المشروع (Project Rubric)", en: "Project rubric" },

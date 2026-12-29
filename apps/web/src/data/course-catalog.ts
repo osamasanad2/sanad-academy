@@ -7,12 +7,15 @@ import { jsUnit1Lessons } from "@/data/courses/javascript/unit-1-foundations";
 import { jsUnit2Lessons } from "@/data/courses/javascript/unit-2-data-structures";
 import { jsUnit3Lessons } from "@/data/courses/javascript/unit-3-browser-security";
 import { jsUnit4Lessons } from "@/data/courses/javascript/unit-4-async-capstone";
+import { jsUnit5Lessons } from "@/data/courses/javascript/unit-5-advanced-patterns-pwa";
 import { reactUnit1Lessons } from "@/data/courses/react/unit-1-foundations";
 import { reactUnit2Lessons } from "@/data/courses/react/unit-2-hooks";
 import { reactUnit3Lessons } from "@/data/courses/react/unit-3-architecture-capstone";
+import { reactUnit4Lessons } from "@/data/courses/react/unit-4-advanced-ecosystem";
 import { pythonUnit1Lessons } from "@/data/courses/python/unit-1-foundations";
 import { pythonUnit2Lessons } from "@/data/courses/python/unit-2-oop-stdlib";
 import { pythonUnit3Lessons } from "@/data/courses/python/unit-3-advanced-capstone";
+import { pythonUnit4Lessons } from "@/data/courses/python/unit-4-ai-bridge";
 import { angularUnit1Lessons } from "@/data/courses/angular/unit-1-foundations";
 import { angularUnit2Lessons } from "@/data/courses/angular/unit-2-di-forms-http";
 import { angularUnit3Lessons } from "@/data/courses/angular/unit-3-architecture-capstone";
@@ -28,9 +31,14 @@ import { vueUnit3Lessons } from "@/data/courses/vue/unit-3-production-capstone";
 import { nextjsUnit1Lessons } from "@/data/courses/nextjs/unit-1-app-router";
 import { nextjsUnit2Lessons } from "@/data/courses/nextjs/unit-2-fullstack-patterns";
 import { nextjsUnit3Lessons } from "@/data/courses/nextjs/unit-3-production-capstone";
+import { nextjsUnit4Lessons } from "@/data/courses/nextjs/unit-4-advanced-caching-production";
 import { nodejsUnit1Lessons } from "@/data/courses/nodejs/unit-1-runtime-core";
 import { nodejsUnit2Lessons } from "@/data/courses/nodejs/unit-2-apis-data-security";
 import { nodejsUnit3Lessons } from "@/data/courses/nodejs/unit-3-production-capstone";
+import { nestjsUnit1Lessons } from "@/data/courses/nestjs/unit-1-foundations";
+import { nestjsUnit2Lessons } from "@/data/courses/nestjs/unit-2-api-security";
+import { nestjsUnit3Lessons } from "@/data/courses/nestjs/unit-3-data-platform";
+import { nestjsUnit4Lessons } from "@/data/courses/nestjs/unit-4-production-capstone";
 import { djangoUnit1Lessons } from "@/data/courses/django/unit-1-mvt-foundations";
 import { djangoUnit2Lessons } from "@/data/courses/django/unit-2-auth-security";
 import { djangoUnit3Lessons } from "@/data/courses/django/unit-3-api-production-capstone";
@@ -115,6 +123,9 @@ import { databaseUnit3Lessons } from "@/data/courses/database-fundamentals/unit-
 import { postgresqlUnit1Lessons } from "@/data/courses/postgresql/unit-1-foundations-modeling";
 import { postgresqlUnit2Lessons } from "@/data/courses/postgresql/unit-2-performance-concurrency";
 import { postgresqlUnit3Lessons } from "@/data/courses/postgresql/unit-3-operations-production";
+import { aiUnit1Lessons } from "@/data/courses/ai-fundamentals/unit-1-agents-search";
+import { aiUnit2Lessons } from "@/data/courses/ai-fundamentals/unit-2-adversarial-logic";
+import { aiUnit3Lessons } from "@/data/courses/ai-fundamentals/unit-3-knowledge-planning-capstone";
 import { androidKotlinUnit1Lessons } from "@/data/courses/android-kotlin/unit-1-foundations-compose";
 import { androidKotlinUnit2Lessons } from "@/data/courses/android-kotlin/unit-2-architecture-data";
 import { androidKotlinUnit3Lessons } from "@/data/courses/android-kotlin/unit-3-production-capstone";
@@ -148,6 +159,13 @@ import { dataAnalysisUnit3Lessons } from "@/data/courses/data-analysis/unit-3-ad
 import { dataVisualizationUnit1Lessons } from "@/data/courses/data-visualization/unit-1-foundations-first-chart";
 import { dataVisualizationUnit2Lessons } from "@/data/courses/data-visualization/unit-2-chart-types";
 import { dataVisualizationUnit3Lessons } from "@/data/courses/data-visualization/unit-3-storytelling-dashboards-capstone";
+import { powerBiUnit1Lessons } from "@/data/courses/power-bi/unit-1-foundations-power-query-modeling";
+import { powerBiUnit2Lessons } from "@/data/courses/power-bi/unit-2-modeling-dax-core";
+import { powerBiUnit3Lessons } from "@/data/courses/power-bi/unit-3-advanced-dax-visuals-dashboards";
+import { powerBiUnit4Lessons } from "@/data/courses/power-bi/unit-4-security-service-performance-capstone";
+import { tableauUnit1Lessons } from "@/data/courses/tableau/unit-1-foundations-first-charts";
+import { tableauUnit2Lessons } from "@/data/courses/tableau/unit-2-calculations-advanced-viz";
+import { tableauUnit3Lessons } from "@/data/courses/tableau/unit-3-dashboards-publishing-capstone";
 import { mlUnit1Lessons } from "@/data/courses/machine-learning/unit-1-foundations-supervised";
 import { mlUnit2Lessons } from "@/data/courses/machine-learning/unit-2-evaluation-unsupervised";
 import { mlUnit3Lessons } from "@/data/courses/machine-learning/unit-3-production-capstone";
@@ -294,9 +312,9 @@ export const courseCatalog: Course[] = [
     titleAr: "تعلم JavaScript",
     titleEn: "Learn JavaScript",
     descriptionAr:
-      "مسار جامعي شامل في JavaScript من محرك التنفيذ والأنواع والإغلاقات إلى هياكل البيانات وDOM والأمان والتزامن والأداء والمشروع الختامي.",
+      "مسار جامعي شامل في JavaScript من محرك التنفيذ والأنواع والإغلاقات إلى هياكل البيانات وDOM والأمان والتزامن والأداء والمشروع الختامي، ثم وحدة متقدمة في أنماط التصميم وSOLID وService Workers.",
     descriptionEn:
-      "Complete JavaScript textbook track: execution model, closures, data structures, DOM & security, async concurrency, ES modules, performance, and capstone.",
+      "Complete JavaScript textbook track: execution model, closures, data structures, DOM & security, async concurrency, ES modules, performance, capstone, and an advanced unit on design patterns, SOLID, and Service Workers.",
     levelAr: "مبتدئ إلى متقدم",
     levelEn: "Beginner to advanced",
     roadmapAr: [
@@ -304,18 +322,21 @@ export const courseCatalog: Course[] = [
       "المصفوفات والكائنات و`Map`/`Set` والمولّدات ومعالجة الأخطاء",
       "DOM وتفويض الأحداث والنماذج والتخزين و`fetch` وأمن الواجهة",
       "حلقة الأحداث والوعود و`async/await` ووحدات ES والأداء والمشروع الختامي",
+      "وحدة متقدمة: أنماط التصميم وSOLID وService Workers والعمل دون اتصال",
     ],
     roadmapEn: [
       "Execution model, types, closures, `this`, and prototypes",
       "Arrays, objects, `Map`/`Set`, generators, and error handling",
       "DOM, events, forms, storage, `fetch`, and frontend security",
       "Event loop, Promises, `async/await`, ES modules, performance, and capstone",
+      "Advanced unit: design patterns, SOLID, Service Workers, and offline support",
     ],
     lessons: [
       ...jsUnit1Lessons,
       ...jsUnit2Lessons,
       ...jsUnit3Lessons,
       ...jsUnit4Lessons,
+      ...jsUnit5Lessons,
     ],
   },
   {
@@ -326,22 +347,29 @@ export const courseCatalog: Course[] = [
     titleAr: "React للتطبيقات",
     titleEn: "React applications",
     descriptionAr:
-      "مسار جامعي شامل في React 19 من Fiber وJSX والحالة والـHooks وActions إلى Server Components وSuspense والأداء والأمان والمشروع الختامي.",
+      "مسار جامعي شامل في React 19 من Fiber وJSX والحالة والـHooks وActions إلى Server Components وSuspense والأداء والأمان، ثم وحدة متقدمة في منظومة الإنتاج: React Router وTanStack Query وRedux Toolkit وZustand وReact Hook Form مع Zod وPortals وأنماط المكوّنات وTypeScript بعمق.",
     descriptionEn:
-      "Complete React 19 textbook track: Fiber & JSX, immutable state, Hooks & Actions, Server Components, Suspense, performance, security, and capstone.",
+      "Complete React 19 textbook track: Fiber & JSX, immutable state, Hooks & Actions, Server Components, Suspense, performance, and security, plus an advanced production-ecosystem unit: React Router, TanStack Query, Redux Toolkit, Zustand, React Hook Form with Zod, portals, component patterns, and TypeScript in depth.",
     levelAr: "متوسط إلى متقدم · يتطلب JavaScript",
     levelEn: "Intermediate to advanced · requires JavaScript",
     roadmapAr: [
       "النموذج الذهني وFiber وJSX وProps و`useState` والنماذج",
       "قواعد الـHooks و`useEffect` و`useRef` و`useReducer`/`useContext` وReact 19 Actions",
       "Server vs Client Components و`Suspense` والتوجيه والأداء والاختبار والأمان والمشروع الختامي",
+      "منظومة الإنتاج: React Router وTanStack Query وRedux/Zustand ونماذج Zod وPortals والأنماط وTypeScript",
     ],
     roadmapEn: [
       "Mental model, Fiber, JSX, props, `useState`, and forms",
       "Rules of Hooks, `useEffect`, `useRef`, `useReducer`/`useContext`, and React 19 Actions",
       "Server vs. Client Components, `Suspense`, routing, performance, testing, security, and capstone",
+      "Production ecosystem: React Router, TanStack Query, Redux/Zustand, Zod forms, portals, patterns, TypeScript",
     ],
-    lessons: [...reactUnit1Lessons, ...reactUnit2Lessons, ...reactUnit3Lessons],
+    lessons: [
+      ...reactUnit1Lessons,
+      ...reactUnit2Lessons,
+      ...reactUnit3Lessons,
+      ...reactUnit4Lessons,
+    ],
   },
   {
     slug: "angular",
@@ -380,25 +408,28 @@ export const courseCatalog: Course[] = [
     titleAr: "Python للمبتدئين",
     titleEn: "Python fundamentals",
     descriptionAr:
-      "مسار جامعي شامل في Python 3.12+ من الأساسيات وهياكل البيانات وOOP والمولّدات إلى `typing` و`pytest` و`asyncio` و`sqlite3` والأمن والمشروع الختامي.",
+      "مسار جامعي شامل في Python 3.12+ من الأساسيات وهياكل البيانات وOOP والمولّدات إلى `typing` و`pytest` و`asyncio` و`sqlite3` والأمن، ثم وحدة جسر إلى الذكاء الاصطناعي: نصوص بعمق وتصحيح أخطاء واختبار وحدات وتوازٍ عملي وبيئة `Jupyter` والحزم العلمية — منهجية تأسيس برمجي كاملة لمسار الذكاء الاصطناعي (24 درسًا).",
     descriptionEn:
-      "Complete Python 3.12+ textbook track: foundations, data structures, OOP, generators, modern typing, `pytest`, `asyncio`, `sqlite3`, security, and capstone.",
+      "Complete Python 3.12+ textbook track: foundations, data structures, OOP, generators, modern typing, `pytest`, `asyncio`, `sqlite3`, and security, then an AI-bridge unit — strings in depth, debugging, unit testing, practical parallelism, and the `Jupyter`/scientific-stack environment: the full programming foundation for the AI track (24 lessons).",
     levelAr: "مبتدئ إلى متقدم",
     levelEn: "Beginner to advanced",
     roadmapAr: [
       "نموذج التنفيذ والأنواع والتحكم بالتدفّق والدوال وهياكل البيانات",
       "البرمجة الكائنية والوحدات والملفات والاستثناءات والمولّدات والمزخرفات",
       "`typing` الحديث و`pytest` و`asyncio` و`sqlite3` والأمن والأداء والمشروع الختامي",
+      "جسر الذكاء الاصطناعي: نصوص ومعالجة بيانات نصية، تصحيح أخطاء و`unittest`، توازٍ عملي وبيئة `Jupyter` والحزم العلمية",
     ],
     roadmapEn: [
       "Execution model, types, control flow, functions, and data structures",
       "OOP, modules, files, exceptions, generators, and decorators",
       "Modern typing, `pytest`, `asyncio`, `sqlite3`, security, performance, and capstone",
+      "AI bridge: strings and text processing, debugging and `unittest`, practical parallelism, and the `Jupyter`/scientific-stack environment",
     ],
     lessons: [
       ...pythonUnit1Lessons,
       ...pythonUnit2Lessons,
       ...pythonUnit3Lessons,
+      ...pythonUnit4Lessons,
     ],
   },
   {
@@ -525,6 +556,7 @@ export const courseCatalog: Course[] = [
       "التدويل i18n وParallel Routes وSSG/ISR وقواعد البيانات",
       "الأداء وCSP والأمن والاختبار والمراقبة",
       "Monorepo وDocker وGitHub Pages والمشروع الختامي",
+      "متقدم: طبقات التخزين المؤقت الأربع وCache Components في Next.js 16 وتعديلات إنتاج مرنة",
     ],
     roadmapEn: [
       "App Router architecture and Server/Client Components",
@@ -534,11 +566,13 @@ export const courseCatalog: Course[] = [
       "i18n/RTL, parallel routes, SSG/ISR, and databases",
       "Performance, CSP security, testing, and observability",
       "Monorepo, Docker/GitHub Pages deployment, and capstone",
+      "Advanced: the four caching layers, Next.js 16 Cache Components, and resilient production mutations",
     ],
     lessons: [
       ...nextjsUnit1Lessons,
       ...nextjsUnit2Lessons,
       ...nextjsUnit3Lessons,
+      ...nextjsUnit4Lessons,
     ],
   },
   {
@@ -576,6 +610,46 @@ export const courseCatalog: Course[] = [
       ...nodejsUnit1Lessons,
       ...nodejsUnit2Lessons,
       ...nodejsUnit3Lessons,
+    ],
+  },
+  {
+    slug: "nestjs",
+    code: "NestJS",
+    playgroundMode: "readonly",
+    languageLabel: "NestJS / TypeScript",
+    titleAr: "بناء APIs إنتاجية بـNestJS",
+    titleEn: "Production APIs with NestJS",
+    descriptionAr:
+      "مسار إنتاجي في NestJS بعد Node.js: وحدات ومتحكمات وحقن تبعيات، DTOs وتحقق وأنابيب، حراس JWT وأدوار وملكية، معترضات ومرشحات، قاعدة بيانات Prisma أو TypeORM وهجرات، إعدادات وملفات وتخزين مؤقت وطوابير، اختبار وحدة وe2e، توثيق Swagger، معمارية Modular Monolith، نشر ومراقبة، ومشروع API متجر ختامي بسلّم 100 نقطة.",
+    descriptionEn:
+      "A production NestJS track after Node.js: modules, controllers, and dependency injection; DTOs, validation, and pipes; JWT guards, roles, and ownership; interceptors and filters; Prisma or TypeORM database with migrations; configuration, files, caching, and queues; unit and e2e testing; Swagger documentation; modular-monolith architecture; deployment and observability; and a store API capstone with a 100-point rubric.",
+    levelAr: "متوسط إلى متقدم · يتطلب TypeScript وNode.js",
+    levelEn: "Intermediate to advanced · requires TypeScript and Node.js",
+    roadmapAr: [
+      "لماذا NestJS فوق Express وCLI وبنية مشروع وإقلاع",
+      "وحدات ومتحكمات ومزودون وحقن تبعيات بعمق",
+      "DTOs وتحقق وأنابيب وتسلسل مخرج آمن",
+      "حراس JWT وأدوار وملكية ضد IDOR ومعترضات ومرشحات",
+      "قاعدة بيانات Prisma/TypeORM وعلاقات ومعاملات وهجرات وبذر",
+      "إعدادات وبيئات ورفع ملفات وتخزين مؤقت وطوابير Redis",
+      "اختبار وحدة وe2e وتوثيق Swagger/OpenAPI",
+      "Modular Monolith ونشر ومراقبة ومشروع API إنتاجي ختامي",
+    ],
+    roadmapEn: [
+      "Why NestJS over Express, CLI, project structure, and bootstrap",
+      "Modules, controllers, providers, and deep dependency injection",
+      "DTOs, validation, pipes, and safe output serialization",
+      "JWT guards, roles, ownership against IDOR, interceptors, and filters",
+      "Prisma/TypeORM database, relations, transactions, migrations, and seeding",
+      "Configuration, environments, file uploads, caching, and Redis queues",
+      "Unit and e2e testing and Swagger/OpenAPI documentation",
+      "Modular monolith, deployment, observability, and production API capstone",
+    ],
+    lessons: [
+      ...nestjsUnit1Lessons,
+      ...nestjsUnit2Lessons,
+      ...nestjsUnit3Lessons,
+      ...nestjsUnit4Lessons,
     ],
   },
   {
@@ -1991,6 +2065,89 @@ export const courseCatalog: Course[] = [
     ],
   },
   {
+    slug: "power-bi",
+    code: "Power BI",
+    playgroundMode: "readonly",
+    languageLabel: "Power BI / DAX / Power Query",
+    titleAr:
+      "تحليل البيانات وذكاء الأعمال بـPower BI (Power BI for Data Analysis and Business Intelligence): من أول جدول مبيعات إلى لوحة تنفيذية مؤمنة",
+    titleEn:
+      "Power BI for Data Analysis and Business Intelligence: From Your First Sales Table to a Secured Executive Dashboard",
+    descriptionAr:
+      "مسار عملي كامل في Power BI ضمن عائلة تحليل وهندسة البيانات بعد تحليل البيانات وتصورها، على جدول مبيعات صغير من 6 صفوف تتحقق من كل رقم فيه بيدك (إجمالي 300 وشمال 210 وجنوب 90): ما Power BI ومكوناته وصدق متطلبات Windows وحساب العمل والتراخيص وبدائل Tableau وLooker Studio، تثبيت Desktop وأول تقرير، اتصال مصادر واستيراد وDirectQuery، Power Query تنظيفًا ودمجًا وإلحاقًا ومحورًا ومعاملات وطي استعلام، نمذجة نجمية وحقائق وأبعاد وحبة وبناء نموذج عملي بقبول حرفي، علاقات واتجاه فلترة وجدول تواريخ وتسلسلات، DAX أعمدة مقابل مقاييس وسياقا صف وفلترة وCALCULATE ودوال تجميع وعلاقات وذكاء وقت YTD وMTD ونمو سنوي، DAX متقدم متغيرات ومكرّرات وترتيب وأعلى N وتراكمي ومتوسط متحرك، اختيار تصورات وتنسيق وسمات وإمكانية وصول وعربي RTL، تقارير تفاعلية Drill-through وBookmarks وTooltips ولوحات تنفيذية KPI، أمن صفوف ثابت وديناميكي بـUSERPRINCIPALNAME، خدمة نشر ومساحات عمل وتطبيقات وتحديث مجدول وبوابة بيانات، تحسين أداء نموذج وتقارير وDAX وحوكمة، ومشروع لوحة تنفيذية ختامي بسلّم تقييم 100 نقطة وبوابات وحدات 60% وشهادة. فيديو مقدمة الكورس مطلوب قبل فيديوهات الدروس.",
+    descriptionEn:
+      "A complete practical Power BI track in the data analysis and engineering family after data analysis and visualization, on a tiny 6-row sales table where you verify every number by hand (total 300, North 210, South 90): what Power BI and its components are with honest Windows, work-account, and licensing requirements and Tableau/Looker Studio alternatives; Desktop installation and first report; connecting sources with Import and DirectQuery; Power Query cleaning, merge, append, pivot, parameters, and query folding; star modeling with facts, dimensions, grain, and a hands-on model build with literal acceptance; relationships, cross-filter direction, date table, and hierarchies; DAX calculated columns versus measures, row and filter context, CALCULATE, aggregation and relationship functions, and time intelligence YTD, MTD, and YoY growth; advanced DAX variables, iterators, ranking, TopN, cumulative and moving average; visual selection, formatting, themes, accessibility, and Arabic RTL; interactive reports with drill-through, bookmarks, tooltips, and executive KPI dashboards; static and dynamic row-level security with USERPRINCIPALNAME; service publishing, workspaces, apps, scheduled refresh, and data gateway; model, report, and DAX performance optimization and governance; and an executive dashboard capstone with a 100-point rubric, 60% unit gates, and a certificate. A course intro video is required before lesson videos.",
+    levelAr: "مبتدئ إلى متقدم · Windows مطلوب لـDesktop",
+    levelEn: "Beginner to advanced · Windows required for Desktop",
+    roadmapAr: [
+      "ما Power BI ومكوناته وتراخيصه وبدائله وتثبيت Desktop وأول تقرير",
+      "اتصال مصادر وPower Query تنظيفًا ودمجًا ونمذجة نجمية بقبول حرفي",
+      "علاقات وجدول تواريخ وDAX سياقات وCALCULATE وذكاء وقت",
+      "DAX متقدم متغيرات وترتيب وتراكمي ومتوسط متحرك",
+      "تصورات وتنسيق ووصول وتقارير تفاعلية ولوحات KPI",
+      "أمن صفوف ثابت وديناميكي وخدمة ونشر وتحديث وبوابة",
+      "أداء نموذج وتقارير وDAX وحوكمة مالك ومراجعة",
+      "مشروع لوحة تنفيذية بسلّم 100 وبوابات 60% وشهادة",
+    ],
+    roadmapEn: [
+      "What Power BI is, components, licensing, alternatives, Desktop install, first report",
+      "Connecting sources, Power Query cleaning/merge, star modeling with literal acceptance",
+      "Relationships, date table, DAX contexts, CALCULATE, time intelligence",
+      "Advanced DAX variables, ranking, cumulative, moving average",
+      "Visuals, formatting, accessibility, interactive reports, KPI dashboards",
+      "Static/dynamic RLS, service publishing, refresh, gateway",
+      "Model, report, and DAX performance and owner/review governance",
+      "Executive dashboard capstone, rubric 100, 60% gates, certificate",
+    ],
+    lessons: [
+      ...powerBiUnit1Lessons,
+      ...powerBiUnit2Lessons,
+      ...powerBiUnit3Lessons,
+      ...powerBiUnit4Lessons,
+    ],
+  },
+  {
+    slug: "tableau",
+    code: "Tableau",
+    playgroundMode: "readonly",
+    languageLabel: "Tableau Desktop / Public / Cloud",
+    titleAr:
+      "تصور البيانات ولوحات المؤشرات بـTableau (Tableau for Data Visualization and Dashboards): من أول رسم إلى لوحة قرار منشورة بأمان",
+    titleEn:
+      "Tableau for Data Visualization and Dashboards: From First Chart to a Safely Published Decision Dashboard",
+    descriptionAr:
+      "كورس عملي من الصفر في عائلة تحليل وهندسة البيانات بعد تحليل البيانات وتصور البيانات، على بيانات متجر واحدة ترافقك طوال الكورس وبأداة Tableau الحقيقية خطوة بخطوة: ما Tableau وإصداراته بصدق كلفة وخصوصية (Public مجاني علني، Desktop وCloud/Server مدفوعان، وبدائل مجانية)، اتصال ملفات وقواعد وتنظيف Data Interpreter وPivot، علاقات وJoins وBlends وUnions بلا تضخيم أرقام، مستخلصات Hyper مقابل اتصال حي وتحديث مجدول، أبعاد ومقاييس ومنفصل ومتصل، رسوم أساسية واختيارها بسؤال العمل، فلاتر وترتيب تنفيذها وسياق Top N، ثم حقول محسوبة ومنطق ونص وتاريخ وتجميع، حسابات جدولية تراكمية وترتيب ونسبة، تعبيرات LOD بـFIXED وINCLUDE وEXCLUDE، معاملات ماذا لو ومجموعات ديناميكية وشرائح مركبة، خرائط بمعدلات عادلة ورسوم متقدمة حرارية ورصاصة وصندوق، وصولًا إلى تصميم لوحات مؤشرات وتفاعلات نقر وقصص سردية، نشر وصلاحيات وأمن صفوف واشتراكات وتنبيهات، تحسين أداء بقياس مسجل، مقارنة Power BI وTableau واختيار أداة بمعايير موزونة وتجربة إثبات، ومشروع ختامي لوحة تفاعلية كاملة بسلم تقييم 100 نقطة ومعرض أعمال، بمحاكاة تفاعلية لكل درس وبوابات وحدات 60% وشهادة. فيديو مقدمة الكورس مطلوب قبل دروسه وفق خطة إنتاج الفيديو.",
+    descriptionEn:
+      "A practical from-zero course in the data analysis and engineering family after Data Analysis and Data Visualization, on one store dataset accompanying you throughout, using the real Tableau tool step by step: what Tableau and its editions are with honest cost and privacy (Public free and public, Desktop and Cloud/Server paid, plus free alternatives); connecting files and databases with Data Interpreter and pivot cleanup; relationships, joins, blends, and unions without inflating numbers; Hyper extracts vs live connections and scheduled refresh; dimensions, measures, discrete and continuous; basic charts chosen by business question; filters and their order of operations with Top N context; then calculated fields with logic, string, date, and aggregation, table calculations for running totals, rank, and share, LOD expressions with FIXED, INCLUDE, and EXCLUDE, what-if parameters and dynamic sets with compound segments, fair-rate maps and advanced heatmap, bullet, and box charts, through dashboard design, click actions, and narrative stories, publishing with permissions, row security, subscriptions, and alerts, measured performance optimization, Power BI vs Tableau comparison and weighted tool choice with a proof trial, and a complete interactive dashboard capstone with a 100-point rubric and portfolio, with an interactive simulation in every lesson, 60% unit gates, and a certificate. A course intro video is required before its lessons per the video production plan.",
+    levelAr: "من الصفر إلى متوسط · بعد تحليل البيانات وتصور البيانات",
+    levelEn: "Zero beginner to intermediate · after Data Analysis and Data Visualization",
+    roadmapAr: [
+      "ما Tableau وإصداراته واتصال وتنظيف وعلاقات ومستخلصات",
+      "أبعاد ومقاييس ورسوم أساسية وفلاتر بترتيب تنفيذها",
+      "حقول محسوبة ومنطق ونص وتاريخ وتجميع بلا أخطاء نسب",
+      "حسابات جدولية وLOD ومعاملات ماذا لو ومجموعات ديناميكية",
+      "خرائط عادلة ورسوم متقدمة حرارية ورصاصة وصندوق",
+      "لوحات مؤشرات وتفاعلات نقر وقصص سردية لقرار",
+      "نشر وصلاحيات وأمن صفوف وأداء مقاس ومقارنة Power BI",
+      "مشروع لوحة تفاعلية ختامي بسلم 100 ومعرض أعمال وشهادة",
+    ],
+    roadmapEn: [
+      "What Tableau is, editions, connection, cleanup, relationships, extracts",
+      "Dimensions, measures, basic charts, filters in execution order",
+      "Calculated fields: logic, string, date, aggregation without ratio errors",
+      "Table calculations, LOD, what-if parameters, dynamic sets",
+      "Fair maps and advanced heatmap, bullet, and box charts",
+      "Dashboards, click actions, and narrative stories for decisions",
+      "Publishing, permissions, row security, measured performance, Power BI comparison",
+      "Interactive dashboard capstone, 100-point rubric, portfolio, certificate",
+    ],
+    lessons: [
+      ...tableauUnit1Lessons,
+      ...tableauUnit2Lessons,
+      ...tableauUnit3Lessons,
+    ],
+  },
+  {
     slug: "machine-learning",
     code: "ML",
     playgroundMode: "readonly",
@@ -3265,7 +3422,11 @@ export const courseCatalog: Course[] = [
       "Reliability, security, observability, deployment, cloud, CI/CD",
       "ADR, C4, review, strangling, commerce capstone rubric 100, certificate",
     ],
-    lessons: [...swArchUnit1Lessons, ...swArchUnit2Lessons, ...swArchUnit3Lessons],
+    lessons: [
+      ...swArchUnit1Lessons,
+      ...swArchUnit2Lessons,
+      ...swArchUnit3Lessons,
+    ],
   },
   {
     slug: "system-design",
@@ -3307,5 +3468,36 @@ export const courseCatalog: Course[] = [
       ...systemDesignUnit2Lessons,
       ...systemDesignUnit3Lessons,
     ],
+  },
+  {
+    slug: "ai-fundamentals",
+    code: "AI",
+    playgroundMode: "readonly",
+    languageLabel: "Python / AI",
+    titleAr: "أساسيات الذكاء الاصطناعي (Artificial Intelligence Fundamentals)",
+    titleEn: "Artificial Intelligence Fundamentals (أساسيات الذكاء الاصطناعي)",
+    descriptionAr:
+      "الذكاء الكلاسيكي من الصفر قبل تعلم الآلة: وكلاء عقلانيون وبيئات وPEAS، صياغة مسائل بحث، BFS وDFS وUCS وبحث جشع وA* بهيورستك مقبول ومتسق، بحث محلي وتسلق تلال، Minimax وألفا-بيتا، منطق قضايا ومنطق أول واستدلال وحلّ وتوحيد، قواعد معرفة وشبكات دلالية وأنطولوجيات، قواعد وأنظمة خبيرة، تخطيط STRIPS، استدلال آلي SAT وSMT، وجسر إلى تعلم الآلة، بأمثلة Python قابلة تشغيل ومحاكاة تفاعلية لكل درس ومشروع ختامي وكيل توصيل متكامل بسلّم تقييم 100 نقطة وبوابات وحدات 60%.",
+    descriptionEn:
+      "Classical AI from zero before machine learning: rational agents, environments and PEAS; search problem formulation; BFS, DFS, UCS, greedy search and A* with admissible and consistent heuristics; local search and hill climbing; minimax and alpha-beta; propositional and first-order logic with inference, resolution and unification; knowledge bases, semantic networks and ontologies; rules and expert systems; STRIPS planning; SAT and SMT automated reasoning; and the bridge to machine learning, with runnable Python examples, an interactive simulation per lesson, and an integrated delivery-agent capstone with a 100-point rubric and 60% unit gates.",
+    levelAr: "من الصفر إلى متقدم · بلا خلفية سابقة",
+    levelEn: "Zero to advanced · no prior background",
+    roadmapAr: [
+      "تعريف وتاريخ وأنواع ضيق/عام ووكلاء وPEAS",
+      "صياغة بحث وBFS وDFS وUCS وجشع وA*",
+      "هيورستك مقبول وبحث محلي وMinimax وألفا-بيتا",
+      "منطق قضايا وأول واستدلال وتوحيد",
+      "معرفة وأنطولوجيات وأنظمة خبيرة وتخطيط",
+      "SAT وSMT وجسر تعلم الآلة ومشروع ختامي",
+    ],
+    roadmapEn: [
+      "Definition, history, narrow/general types, agents and PEAS",
+      "Search formulation, BFS, DFS, UCS, greedy and A*",
+      "Admissible heuristics, local search, minimax, alpha-beta",
+      "Propositional and first-order logic, inference, unification",
+      "Knowledge, ontologies, expert systems, planning",
+      "SAT, SMT, ML bridge and capstone project",
+    ],
+    lessons: [...aiUnit1Lessons, ...aiUnit2Lessons, ...aiUnit3Lessons],
   },
 ];
