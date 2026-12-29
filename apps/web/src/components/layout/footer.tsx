@@ -67,6 +67,11 @@ export async function Footer() {
           <p className="text-center text-xs font-semibold text-muted">
             {t("rights")}
           </p>
+          {process.env.NEXT_PUBLIC_GOATCOUNTER_CODE ? (
+            <p className="mt-2 text-center text-xs text-muted">
+              {t("privacyNote")}
+            </p>
+          ) : null}
         </Container>
       </div>
     </footer>
