@@ -384,7 +384,7 @@ const vulnerabilityManagement = flow(
       id: "patch-verify",
       labelAr: "تصحيح وتتحقق (Patch & Verify)",
       labelEn: "Patch & Verify",
-      roleEn: "إغلاق مثبت بإعادة مسح",
+      roleAr: "إغلاق مثبت بإعادة مسح",
       roleEn: "Closure proven by rescanning",
       detailAr:
         "صحح أو خفف بضابط تعويضي ضمن مهلة، ثم أعد المسح: الإغلاق دليل لا إعلان. ما تأخر يُوثق بمخاطرة مقبولة وموعد.",
