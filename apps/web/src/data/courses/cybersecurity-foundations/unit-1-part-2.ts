@@ -513,7 +513,7 @@ old forum -> sms grade 1 upgrade!`,
       {
         title: {
           ar: "بصمات الملفات وكلمات المرور: تجزئة صحيحة",
-          en: "بصمة ملفs and passwords: hashing done right",
+          en: "File fingerprints and passwords: hashing done right",
         },
         paragraphs: {
           ar: [
@@ -994,8 +994,7 @@ old forum -> sms grade 1 upgrade!`,
             ar: "النطاق يطابق حرفيًا أو لا يطابق؛ لا منطقة وسطى.",
             en: "A domain matches letter by letter or it does not; no middle ground.",
           },
-          expectedOutput:
-            `mybank.com MATCH
+          expectedOutput: `mybank.com MATCH
 mybank-secure.com DIFFERENT - verify via official app
 mybank.com.evil.net DIFFERENT - verify via official app
 rnybank.com DIFFERENT - verify via official app`,
@@ -1148,6 +1147,46 @@ rnybank.com DIFFERENT - verify via official app`,
           body: {
             ar: "كل دقيقة إخفاء هدية للمهاجم؛ البلاغ السريع يحمي زملاءك وبياناتك.",
             en: "Every minute of hiding is a gift to the attacker; fast reporting protects colleagues and data.",
+          },
+        },
+      },
+      {
+        title: {
+          ar: "أدوات ملموسة: SPF وDKIM وDMARC ضد انتحال البريد، والتحقق من التزييف بالذكاء الاصطناعي",
+          en: "Concrete tools: SPF, DKIM, and DMARC against email spoofing, and verifying AI impersonation",
+        },
+        paragraphs: {
+          ar: [
+            "ثلاثة سجلات DNS تحمي نطاق بريدك أنت من الانتحال، اشرحها ببساطة: SPF قائمة الخوادم المسموح لها بالإرسال باسم نطاقك، وDKIM توقيع رقمي يضعه خادمك على كل رسالة فيتحقق المستقبِل أن المحتوى لم يتغير، وDMARC سياسة تخبر المستقبِلين ماذا يفعلون عند فشل الفحصين (مراقبة none ثم عزل quarantine ثم رفض reject) وترسل لك تقارير. لا واحد منها وحده يكفي؛ قوتها في اجتماعها ومحاذاة النطاق الظاهر للمستخدم مع النطاق المفحوص.",
+            "اقرأ المخرجات سطرًا سطرًا: السطر الأول سجل SPF يبدأ v=spf1، وinclude:_spf.google.com يعني «خوادم Google المذكورة في سجلها مسموحة أيضًا»، و-all في النهاية تعني «ارفض أي مرسل آخر» (الشرطة رفض صارم، وعلامة ~ في ~all تعني اشتباهًا فقط). السطر الثاني سجل DMARC: ‏p=reject تعني ارفض الرسائل الفاشلة، وrua عنوان تصل إليه تقارير مجمعة عمن يرسل باسم نطاقك. جرّب الأوامر على نطاقك أنت فقط واستبدل المثال بنطاقك؛ قراءة سجلات DNS العامة لأي نطاق أمر عادي، أما إرسال بريد منتحل فممنوع تمامًا.",
+            "التصيد الحديث يستخدم ذكاءً اصطناعيًا لتقليد صوت مديرك أو وجهه في مكالمة فيديو وطلب تحويل عاجل. الدفاع ليس «اكتشاف التزييف بالعين» بل إجراء: كلمة سر عائلية أو مؤسسية متفق عليها مسبقًا لا تُقال إلا عند الطلبات الحساسة، وإغلاق المكالمة والاتصال بالشخص على رقمه المعروف من دفترك، وموافقة شخص ثانٍ على أي تحويل. أي طلب يمنعك من التحقق («لا تتصل بي، أنا في اجتماع») هو نفسه علامة الخطر.",
+          ],
+          en: [
+            "Three DNS records protect your own mail domain from spoofing, in plain words: SPF lists the servers allowed to send as your domain, DKIM is a digital signature your server stamps on each message so receivers can verify the content was not altered, and DMARC tells receivers what to do when those checks fail (monitor with none, then quarantine, then reject) and sends you reports. None suffices alone; their strength is together, with the domain the user sees aligned to the domain that was checked.",
+            "Read the output line by line: line one is the SPF record starting v=spf1; include:_spf.google.com means 'the Google servers listed in its record are also allowed'; -all at the end means 'reject every other sender' (the dash is a hard fail, while ~all only marks suspicion). Line two is DMARC: p=reject means reject failing mail, and rua is where aggregate reports about who sends as your domain arrive. Run the commands on your own domain only, replacing the example with it; reading public DNS records is ordinary, but sending spoofed mail is strictly forbidden.",
+            "Modern phishing uses AI to clone your manager's voice or face on a video call and request an urgent transfer. The defence is not spotting the fake by eye but procedure: a family or company code word agreed in advance, used only for sensitive requests; hanging up and calling the person back on the number in your own contacts; and a second approver for any transfer. A request that forbids verification ('do not call me, I am in a meeting') is itself the red flag.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet:
+            "# على نطاقك أنت فقط — استبدل المثال بنطاقك\ndig +short TXT your-domain.example\ndig +short TXT _dmarc.your-domain.example",
+          explanation: {
+            ar: "الأمر الأول يطلب سجل TXT لنطاقك وفيه يظهر SPF، والثاني يطلب سجل DMARC في النطاق الفرعي _dmarc. ‏+short تعني مخرجات مختصرة بلا زخرفة.",
+            en: "The first command asks for your domain's TXT record, where SPF lives; the second asks for the DMARC record under the _dmarc subdomain. +short means terse output with no decoration.",
+          },
+          expectedOutput:
+            '"v=spf1 include:_spf.google.com -all"\n"v=DMARC1; p=reject; rua=mailto:dmarc@your-domain.example"',
+        },
+        callout: {
+          kind: "warning",
+          title: {
+            ar: "تحذير: DMARC يبدأ بالمراقبة لا بالرفض",
+            en: "Warning: DMARC starts with monitoring, not rejection",
+          },
+          body: {
+            ar: "ابدأ p=none أسابيع وراجع التقارير لتكتشف خدمات شرعية ترسل باسمك (نشرة بريدية، نظام فواتير) وتصلح إعدادها، ثم اصعد إلى quarantine ثم reject؛ القفز للرفض مباشرة قد يحجب بريدك الشرعي نفسه.",
+            en: "Start at p=none for some weeks and read the reports to find legitimate services sending as you (a newsletter, an invoicing system) and fix their setup, then climb to quarantine and reject; jumping straight to reject can block your own legitimate mail.",
           },
         },
       },

@@ -1133,6 +1133,44 @@ single failed login -> log only, no page`,
           },
         },
       },
+      {
+        title: {
+          ar: "أدوات ملموسة: journalctl في Linux وعارض الأحداث في Windows وSysmon",
+          en: "Concrete tools: journalctl on Linux, Event Viewer on Windows, and Sysmon",
+        },
+        paragraphs: {
+          ar: [
+            "على Linux سجلات النظام في journald وتقرؤها بأمر journalctl. الأمر في المثال يطلب سجلات خدمة SSH منذ اليوم، و--no-pager يعرضها مباشرة دون صفحة تمرير، وtail -n 20 يبقي آخر عشرين سطرًا فقط بداية سهلة لا تغرقك. على Windows افتح عارض الأحداث (Event Viewer) ثم سجلات Windows ثم الأمان (Security): الحدث 4624 دخول ناجح، و4625 دخول فاشل، وتكرار 4625 من مصدر واحد في دقائق علامة تخمين كلمات مرور. أداة Sysmon المجانية من Microsoft تضيف تسجيلًا أعمق (إنشاء العمليات واتصالات الشبكة) حيث لا يكفي التسجيل الافتراضي، وهي مدخل عملي لما تستخدمه فرق SOC.",
+            "اقرأ المخرجات سطرًا سطرًا: السطران الأولان Failed password for invalid user admin من 192.168.56.20 يعنيان محاولتي دخول باسم مستخدم غير موجود أصلًا من عنوان مختبري — نمط تخمين آلي. السطر الثالث Accepted publickey for sara يعني دخولًا ناجحًا بمفتاح تشفير لا بكلمة مرور، وهو النمط الذي تريد رؤيته لحساباتك. السؤال الدفاعي بعد كل سطر: هل هذا متوقع؟ ومن أين؟ وفي أي وقت؟ سجل لا يُقرأ ولا يُنبّه لا يحمي أحدًا.",
+          ],
+          en: [
+            "On Linux, system logs live in journald and you read them with journalctl. The example asks for the SSH service's logs since today; --no-pager prints them directly without a scrolling pager, and tail -n 20 keeps only the last twenty lines, an easy start that does not drown you. On Windows, open Event Viewer, then Windows Logs, then Security: event 4624 is a successful logon, 4625 a failed one, and repeated 4625s from one source within minutes signal password guessing. Microsoft's free Sysmon adds deeper logging (process creation, network connections) where defaults fall short, a practical entry to what SOC teams use.",
+            "Read the output line by line: the first two lines, Failed password for invalid user admin from 192.168.56.20, are two login attempts with a username that does not even exist, from a lab address — an automated guessing pattern. The third line, Accepted publickey for sara, is a successful login by cryptographic key rather than password, the pattern you want for your accounts. After every line ask the defender's questions: is this expected? From where? At what time? A log nobody reads and nothing alerts on protects no one.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet:
+            "# على خادمك أو آلتك الافتراضية أنت\njournalctl -u ssh --since today --no-pager | tail -n 20",
+          explanation: {
+            ar: "‏journalctl قارئ السجلات، و-u ssh يعني «وحدة خدمة SSH فقط»، و--since today يعني «منذ بداية اليوم»، والأنبوب | يمرر النتيجة إلى tail الذي يعرض آخر عشرين سطرًا.",
+            en: "journalctl is the log reader, -u ssh means 'the SSH service unit only', --since today means 'from the start of today', and the pipe | passes the result to tail, which shows the last twenty lines.",
+          },
+          expectedOutput:
+            "Failed password for invalid user admin from 192.168.56.20 port 51234 ssh2\nFailed password for invalid user admin from 192.168.56.20 port 51240 ssh2\nAccepted publickey for sara from 192.168.56.1 port 51302 ssh2",
+        },
+        callout: {
+          kind: "tip",
+          title: {
+            ar: "نصيحة: عدّ قبل أن تقرأ",
+            en: "Tip: count before you read",
+          },
+          body: {
+            ar: "عند اشتباهك بتخمين كلمات مرور، عدّ المحاولات الفاشلة أولًا بأمر مثل journalctl -u ssh --since today | grep -c «Failed password»؛ رقم صغير يطمئنك، ورقم بالآلاف يعني حدّ معدل وحظر مصدر ومراجعة فورية.",
+            en: "When you suspect password guessing, count failures first with a command like journalctl -u ssh --since today | grep -c 'Failed password'; a small number reassures, thousands mean rate limiting, blocking the source, and immediate review.",
+          },
+        },
+      },
     ],
     pitfalls: [
       {
