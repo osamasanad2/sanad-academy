@@ -8,7 +8,11 @@ import { CourseQuiz } from "@/components/course/course-quiz";
 import { LessonGateGuard } from "@/components/course/lesson-gate-guard";
 import { LessonSidebar } from "@/components/course/lesson-sidebar";
 import { LessonVideo } from "@/components/course/lesson-video";
-import { getLessonVideoId } from "@/data/lesson-videos";
+import {
+  getCourseVideoPlaylistUrl,
+  getLessonVideoId,
+  getLessonVideoReleaseAt,
+} from "@/data/lesson-videos";
 import { RichText } from "@/components/course/rich-text";
 import {
   TextbookOverview,
@@ -74,6 +78,20 @@ export default async function CourseLessonPage({ params }: CourseLessonProps) {
   const previousLesson = course.lessons[lessonIndex - 1];
   const nextLesson = course.lessons[lessonIndex + 1];
   const videoId = getLessonVideoId(course.slug, lesson.slug);
+  const videoReleaseAt = getLessonVideoReleaseAt(course.slug, lesson.slug);
+  const videoScheduledMessage = videoReleaseAt
+    ? t("videoScheduled", {
+        date: new Intl.DateTimeFormat(locale, {
+          dateStyle: "full",
+          timeZone: "Africa/Cairo",
+        }).format(new Date(videoReleaseAt)),
+        time: new Intl.DateTimeFormat(locale, {
+          hour: "numeric",
+          minute: "2-digit",
+          timeZone: "Africa/Cairo",
+        }).format(new Date(videoReleaseAt)),
+      })
+    : undefined;
   const playgroundMode =
     lesson.playgroundMode ?? course.playgroundMode ?? "html";
   const explanations = ar ? lesson.explanationAr : lesson.explanationEn;
@@ -160,6 +178,10 @@ export default async function CourseLessonPage({ params }: CourseLessonProps) {
               {videoId ? (
                 <LessonVideo
                   heading={t("videoTitle")}
+                  playlistLabel={t("videoPlaylist")}
+                  playlistUrl={getCourseVideoPlaylistUrl(course.slug)}
+                  releaseAt={videoReleaseAt}
+                  scheduledMessage={videoScheduledMessage}
                   title={formatBilingualTitle(
                     lesson.titleAr,
                     lesson.titleEn,

@@ -6,7 +6,11 @@ import { ModuleRoadmap } from "@/components/course/module-roadmap";
 import { BilingualTitle } from "@/components/course/bilingual-title";
 import { LessonVideo } from "@/components/course/lesson-video";
 import { courseCatalog } from "@/data/course-catalog";
-import { getLessonVideoId } from "@/data/lesson-videos";
+import {
+  getCourseVideoPlaylistUrl,
+  getLessonVideoId,
+  getLessonVideoReleaseAt,
+} from "@/data/lesson-videos";
 import {
   getCourseLessonsSummary,
   getCourseModules,
@@ -31,6 +35,20 @@ export default async function CourseRoadmapPage({
   const ar = locale === "ar";
   const t = await getTranslations("CourseRoadmap");
   const introVideoId = getLessonVideoId(course.slug, "intro");
+  const introReleaseAt = getLessonVideoReleaseAt(course.slug, "intro");
+  const introScheduledMessage = introReleaseAt
+    ? t("videoScheduled", {
+        date: new Intl.DateTimeFormat(locale, {
+          dateStyle: "full",
+          timeZone: "Africa/Cairo",
+        }).format(new Date(introReleaseAt)),
+        time: new Intl.DateTimeFormat(locale, {
+          hour: "numeric",
+          minute: "2-digit",
+          timeZone: "Africa/Cairo",
+        }).format(new Date(introReleaseAt)),
+      })
+    : undefined;
   const modules = getCourseModules(course.slug);
   const lessonsSummary = getCourseLessonsSummary(course.slug);
   const totalHours = Math.round(
@@ -76,6 +94,10 @@ export default async function CourseRoadmapPage({
         {introVideoId ? (
           <LessonVideo
             heading={t("introVideoTitle")}
+            playlistLabel={t("videoPlaylist")}
+            playlistUrl={getCourseVideoPlaylistUrl(course.slug)}
+            releaseAt={introReleaseAt}
+            scheduledMessage={introScheduledMessage}
             title={t("introVideoTitle")}
             videoId={introVideoId}
             watchLabel={t("watchOnYoutube")}

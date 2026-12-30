@@ -87,6 +87,81 @@ export const lessonVideos: Record<string, Record<string, string>> = {
   },
 };
 
+// Scheduled YouTube release times (Africa/Cairo, UTC+02:00). Before the
+// release time the platform shows a scheduled card instead of the player
+// (a scheduled YouTube video is private until its release); from the
+// release time the player appears automatically. Courses/lessons without
+// an entry are already public or unlisted and show the player immediately.
+// Networking intro is public; lessons release daily 14:00 Cairo
+// 2026-12-31..2027-01-20. Cybersecurity intro releases 2026-12-31 20:00,
+// lessons daily 20:00 Cairo 2027-01-01..2027-01-18.
+export const lessonVideoReleaseAt: Record<string, Record<string, string>> = {
+  "networking-fundamentals": {
+    "networking-mental-model": "2026-12-31T14:00:00+02:00",
+    "osi-tcp-ip-layers": "2027-01-01T14:00:00+02:00",
+    "ethernet-mac-arp": "2027-01-02T14:00:00+02:00",
+    "ipv4-addressing": "2027-01-03T14:00:00+02:00",
+    "subnetting-cidr": "2027-01-04T14:00:00+02:00",
+    "vlsm-address-planning": "2027-01-05T14:00:00+02:00",
+    "unit-1-lan-design-project": "2027-01-06T14:00:00+02:00",
+    "tcp-udp-ports-sockets": "2027-01-07T14:00:00+02:00",
+    "dns-deep-dive": "2027-01-08T14:00:00+02:00",
+    "dhcp-address-assignment": "2027-01-09T14:00:00+02:00",
+    "http-https-tls": "2027-01-10T14:00:00+02:00",
+    "routing-switching-vlans": "2027-01-11T14:00:00+02:00",
+    "nat-pat-port-forwarding": "2027-01-12T14:00:00+02:00",
+    "unit-2-services-lab-project": "2027-01-13T14:00:00+02:00",
+    "wifi-wireless-networks": "2027-01-14T14:00:00+02:00",
+    "vpn-remote-access": "2027-01-15T14:00:00+02:00",
+    "ipv6-fundamentals": "2027-01-16T14:00:00+02:00",
+    "network-diagnostics-tools": "2027-01-17T14:00:00+02:00",
+    "wireshark-packet-analysis": "2027-01-18T14:00:00+02:00",
+    "cloud-networking-vpc": "2027-01-19T14:00:00+02:00",
+    "capstone-network-lab": "2027-01-20T14:00:00+02:00",
+  },
+  "cybersecurity-foundations": {
+    "intro": "2026-12-31T20:00:00+02:00",
+    "cia-triad-security-mindset": "2027-01-01T20:00:00+02:00",
+    "threat-actors-attack-surface": "2027-01-02T20:00:00+02:00",
+    "malware-ransomware-defense": "2027-01-03T20:00:00+02:00",
+    "identity-passwords-mfa-passkeys": "2027-01-04T20:00:00+02:00",
+    "applied-cryptography-essentials": "2027-01-05T20:00:00+02:00",
+    "phishing-social-engineering": "2027-01-06T20:00:00+02:00",
+    "network-security-essentials": "2027-01-07T20:00:00+02:00",
+    "endpoint-os-hardening": "2027-01-08T20:00:00+02:00",
+    "web-app-security-basics": "2027-01-09T20:00:00+02:00",
+    "vulnerability-management-patching": "2027-01-10T20:00:00+02:00",
+    "data-protection-backup-privacy": "2027-01-11T20:00:00+02:00",
+    "logging-monitoring-detection": "2027-01-12T20:00:00+02:00",
+    "incident-response-playbooks": "2027-01-13T20:00:00+02:00",
+    "governance-risk-compliance": "2027-01-14T20:00:00+02:00",
+    "safe-security-lab-ethics": "2027-01-15T20:00:00+02:00",
+    "security-assessment-audit": "2027-01-16T20:00:00+02:00",
+    "cybersecurity-capstone-secure-org": "2027-01-17T20:00:00+02:00",
+    "cybersecurity-career-roadmap": "2027-01-18T20:00:00+02:00",
+  },
+};
+
+export const courseVideoPlaylists: Record<string, string> = {
+  "networking-fundamentals":
+    "https://www.youtube.com/playlist?list=PLAKQ04N6RJEI",
+  "cybersecurity-foundations":
+    "https://www.youtube.com/playlist?list=PLeiHsn1KHfC4",
+};
+
+export function getLessonVideoReleaseAt(
+  courseSlug: string,
+  lessonSlug: string,
+): string | undefined {
+  return lessonVideoReleaseAt[courseSlug]?.[lessonSlug];
+}
+
+export function getCourseVideoPlaylistUrl(
+  courseSlug: string,
+): string | undefined {
+  return courseVideoPlaylists[courseSlug];
+}
+
 export function getLessonVideoId(
   courseSlug: string,
   lessonSlug: string,

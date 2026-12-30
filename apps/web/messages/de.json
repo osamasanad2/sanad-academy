@@ -231,6 +231,8 @@
     "closeSidebar": "Kursmenü einklappen",
     "videoTitle": "Lektionsvideo",
     "introVideoTitle": "Einführungsvideo zum Kurs",
+    "videoScheduled": "Dieses Video wird am {date} um {time} (Kairoer Zeit) auf YouTube veröffentlicht; der Player erscheint dann hier automatisch.",
+    "videoPlaylist": "Kurs-Playlist auf YouTube",
     "watchOnYoutube": "Auf YouTube ansehen",
     "officialSource": "Offizielle Quelle"
   },

@@ -231,6 +231,8 @@
     "closeSidebar": "Kurs menüsünü daralt",
     "videoTitle": "Ders videosu",
     "introVideoTitle": "Kurs tanıtım videosu",
+    "videoScheduled": "Bu video {date} tarihinde saat {time} Kahire saatiyle YouTube'da yayınlanacak ve oynatıcı burada otomatik olarak görünecek.",
+    "videoPlaylist": "YouTube'da kurs oynatma listesi",
     "watchOnYoutube": "YouTube'da izle",
     "officialSource": "Resmi kaynak"
   },

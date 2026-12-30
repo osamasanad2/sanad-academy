@@ -231,6 +231,8 @@
     "closeSidebar": "पाठ्यक्रम मेनू समेटें",
     "videoTitle": "पाठ वीडियो",
     "introVideoTitle": "पाठ्यक्रम परिचय वीडियो",
+    "videoScheduled": "यह वीडियो {date} को काहिरा समय {time} बजे YouTube पर प्रकाशित होगा और प्लेयर यहाँ अपने आप दिखाई देगा।",
+    "videoPlaylist": "YouTube पर कोर्स प्लेलिस्ट",
     "watchOnYoutube": "YouTube पर देखें",
     "officialSource": "आधिकारिक स्रोत"
   },

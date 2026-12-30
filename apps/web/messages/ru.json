@@ -231,6 +231,8 @@
     "closeSidebar": "Свернуть меню курса",
     "videoTitle": "Видео урока",
     "introVideoTitle": "Вводное видео курса",
+    "videoScheduled": "Это видео будет опубликовано на YouTube {date} в {time} по каирскому времени, и плеер появится здесь автоматически.",
+    "videoPlaylist": "Плейлист курса на YouTube",
     "watchOnYoutube": "Смотреть на YouTube",
     "officialSource": "Официальный источник"
   },
