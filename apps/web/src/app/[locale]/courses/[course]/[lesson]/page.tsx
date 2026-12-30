@@ -22,6 +22,7 @@ import {
 import { getCourseModules, getModuleForLesson } from "@/data/course-modules";
 import { LessonInteractiveVisual } from "@/components/course/lesson-interactive";
 import { getLessonInteractive } from "@/data/lesson-interactives";
+import { getWave2Exercises } from "@/data/lesson-exercises-wave2";
 import {
   BilingualTitle,
   formatBilingualTitle,
@@ -92,8 +93,20 @@ export default async function CourseLessonPage({ params }: CourseLessonProps) {
         }).format(new Date(videoReleaseAt)),
       })
     : undefined;
+  // مشغّلات المتصفح (Python/SQL/TypeScript) على مستوى الكورس تتغلب
+  // على readonly القديم في بيانات الدروس، حتى تعمل كل دروس الكورس
+  // دون تعديل ملفات الدروس واحدًا واحدًا.
+  const courseMode = course.playgroundMode;
   const playgroundMode =
-    lesson.playgroundMode ?? course.playgroundMode ?? "html";
+    courseMode === "python" ||
+    courseMode === "sql" ||
+    courseMode === "typescript"
+      ? courseMode
+      : (lesson.playgroundMode ?? courseMode ?? "html");
+  const exercises = [
+    ...getWave2Exercises(course.slug, lesson.slug),
+    ...(lesson.exercises ?? []),
+  ];
   const explanations = ar ? lesson.explanationAr : lesson.explanationEn;
 
   return (
@@ -266,7 +279,7 @@ export default async function CourseLessonPage({ params }: CourseLessonProps) {
               </section>
 
               <TextbookPracticeAndSummary
-                exercises={lesson.exercises}
+                exercises={exercises}
                 glossary={lesson.glossary}
                 locale={locale}
                 takeaways={ar ? lesson.takeawaysAr : lesson.takeawaysEn}

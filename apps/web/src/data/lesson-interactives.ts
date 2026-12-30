@@ -83,6 +83,7 @@ import { iamLessonInteractives } from "@/data/courses/identity-access-management
 import { graphqlLessonInteractives } from "@/data/courses/graphql/interactives";
 import { webPerformanceInteractives } from "@/data/courses/web-performance/interactives";
 import { nestjsLessonInteractives } from "@/data/courses/nestjs/interactives";
+import { wave2Interactives } from "@/data/lesson-interactives-wave2";
 
 /**
  * Interactive lesson visuals registry.
@@ -4619,6 +4620,7 @@ export function getLessonInteractive(
     iamLessonInteractives[key] ??
     webPerformanceInteractives[key] ??
     nestjsLessonInteractives[key] ??
+    wave2Interactives[key] ??
     legacyLessonInteractives[key]
   );
 }

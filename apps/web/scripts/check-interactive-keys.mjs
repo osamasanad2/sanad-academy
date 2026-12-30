@@ -19,7 +19,12 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const dataDir = join(dirname(fileURLToPath(import.meta.url)), "..", "src", "data");
+const dataDir = join(
+  dirname(fileURLToPath(import.meta.url)),
+  "..",
+  "src",
+  "data",
+);
 
 // Top-level registry entries are quoted keys at 2-space indent, or 4-space
 // when Prettier wraps `export const x: Record<...> =\n  {`.
@@ -53,6 +58,12 @@ for (const course of courseNames) {
 const entries = [];
 for (const file of registryFiles.sort()) {
   for (const match of read(file).matchAll(KEY_RE)) {
+    // JSON-style registries quote nested LessonInteractive field names
+    // ("title":, "nodes":, ...) at 4-space indent; those are fields of
+    // an entry, not registry keys, so they are not dead keys.
+    if (["title", "intro", "layout", "nodes", "steps"].includes(match[1])) {
+      continue;
+    }
     entries.push({ key: match[1], file: file.slice(dataDir.length + 1) });
   }
 }
@@ -64,7 +75,9 @@ for (const course of courseNames) {
   const slugs = new Set();
   for (const name of readdirSync(join(coursesDir, course))) {
     if (!name.endsWith(".ts") || name === "interactives.ts") continue;
-    for (const match of read(join(coursesDir, course, name)).matchAll(SLUG_RE)) {
+    for (const match of read(join(coursesDir, course, name)).matchAll(
+      SLUG_RE,
+    )) {
       slugs.add(match[1]);
     }
   }
@@ -93,7 +106,9 @@ console.log(
   `interactive keys: ${entries.length} entries, ${filesByKey.size} unique, ` +
     `in ${registryFiles.length} registry files`,
 );
-console.log(`dead keys: ${dead} (bare: ${bare.length}, orphan: ${orphans.length})`);
+console.log(
+  `dead keys: ${dead} (bare: ${bare.length}, orphan: ${orphans.length})`,
+);
 for (const { key, file } of bare) console.log(`  BARE   ${key}  (${file})`);
 for (const { key, file } of orphans) console.log(`  ORPHAN ${key}  (${file})`);
 
@@ -114,6 +129,19 @@ for (const course of [
   "data-analysis",
   "cryptography",
   "computer-science-foundations",
+  // Foundational courses extended by the active-learning wave.
+  "python",
+  "sql",
+  "git-github",
+  "react",
+  "vue",
+  "nextjs",
+  "nodejs",
+  "cpp",
+  "rust",
+  "operating-systems",
+  "machine-learning",
+  "cybersecurity-foundations",
 ]) {
   const covered = new Set(
     entries
@@ -126,7 +154,9 @@ for (const course of [
 }
 
 if (dead > 0) {
-  console.error(`FAIL: ${dead} dead interactive key(s) unreachable from lesson pages`);
+  console.error(
+    `FAIL: ${dead} dead interactive key(s) unreachable from lesson pages`,
+  );
   process.exit(1);
 }
 console.log("OK: every interactive key is reachable as course/lesson");
