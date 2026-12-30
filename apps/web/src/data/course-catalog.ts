@@ -474,7 +474,7 @@ export const courseCatalog: Course[] = [
   {
     slug: "python",
     code: "PY",
-    playgroundMode: "readonly",
+    playgroundMode: "python",
     languageLabel: "Python 3",
     titleAr: "Python للمبتدئين",
     titleEn: "Python fundamentals",
@@ -541,7 +541,7 @@ export const courseCatalog: Course[] = [
   {
     slug: "typescript",
     code: "TS",
-    playgroundMode: "readonly",
+    playgroundMode: "typescript",
     languageLabel: "TypeScript",
     titleAr: "TypeScript 5 للتطبيقات الحديثة",
     titleEn: "TypeScript 5 for modern apps",
@@ -1462,7 +1462,7 @@ export const courseCatalog: Course[] = [
   {
     slug: "sql",
     code: "SQL",
-    playgroundMode: "readonly",
+    playgroundMode: "sql",
     languageLabel: "SQL / SQLite",
     titleAr:
       "أساسيات SQL (SQL Fundamentals): من أول استعلام (Query) إلى قاعدة متجر إنتاجية آمنة",
@@ -1787,7 +1787,7 @@ export const courseCatalog: Course[] = [
   {
     slug: "database-fundamentals",
     code: "DB",
-    playgroundMode: "readonly",
+    playgroundMode: "sql",
     languageLabel: "Database / SQL & Systems",
     titleAr:
       "أساسيات قواعد البيانات (Database Fundamentals): من النمذجة والتطبيع إلى التوزيع والتشغيل الآمن",
@@ -1826,7 +1826,7 @@ export const courseCatalog: Course[] = [
   {
     slug: "postgresql",
     code: "Postgres",
-    playgroundMode: "readonly",
+    playgroundMode: "sql",
     languageLabel: "PostgreSQL / SQL",
     titleAr:
       "PostgreSQL: من أول قاعدة متجر (Store Database) إلى تشغيل إنتاجي متعدد المستأجرين (Multi-Tenant Production)",
@@ -1903,7 +1903,7 @@ export const courseCatalog: Course[] = [
   {
     slug: "algorithms",
     code: "ALG",
-    playgroundMode: "readonly",
+    playgroundMode: "python",
     languageLabel: "Algorithms / Python",
     titleAr:
       "الخوارزميات (Algorithms): من أول خطوة واضحة إلى بحث وفرز ورسوم وبرمجة ديناميكية وجشع",
@@ -1944,7 +1944,7 @@ export const courseCatalog: Course[] = [
   {
     slug: "data-structures",
     code: "DS",
-    playgroundMode: "readonly",
+    playgroundMode: "python",
     languageLabel: "Data Structures / Python",
     titleAr:
       "هياكل البيانات (Data Structures): من أول قائمة تسوّق إلى مكتبة ذكية بهياكل متعاونة",
@@ -1985,7 +1985,7 @@ export const courseCatalog: Course[] = [
   {
     slug: "math-foundations",
     code: "MATH0",
-    playgroundMode: "readonly",
+    playgroundMode: "python",
     languageLabel: "Mathematics / Python",
     titleAr:
       "الأساسيات الرياضية (Mathematical Foundations): من الصفر المطلق إلى بوابة الجبر الخطي والاحتمالات والتفاضل",
@@ -2026,7 +2026,7 @@ export const courseCatalog: Course[] = [
   {
     slug: "discrete-math",
     code: "MATH",
-    playgroundMode: "readonly",
+    playgroundMode: "python",
     languageLabel: "Discrete Math / Python",
     titleAr:
       "الرياضيات المتقطعة (Discrete Mathematics): منطق ومجموعات وبراهين وعدّ ورسوم لعلوم الحاسوب",
@@ -2067,7 +2067,7 @@ export const courseCatalog: Course[] = [
   {
     slug: "linear-algebra",
     code: "LA",
-    playgroundMode: "readonly",
+    playgroundMode: "python",
     languageLabel: "Linear Algebra / Python",
     titleAr:
       "الجبر الخطي (Linear Algebra): متجهات ومصفوفات وفضاءات وقيم ذاتية لتعلم الآلة والرسوميات",
@@ -2149,7 +2149,7 @@ export const courseCatalog: Course[] = [
   {
     slug: "cryptography",
     code: "CRYPTO",
-    playgroundMode: "readonly",
+    playgroundMode: "python",
     languageLabel: "Cryptography / Python / OpenSSL",
     titleAr:
       "مبادئ التشفير (Cryptography Fundamentals): من أول بصمة (Hash) إلى خزنة أسرار (Secrets Vault) إنتاجية",
@@ -2231,7 +2231,7 @@ export const courseCatalog: Course[] = [
   {
     slug: "data-analysis",
     code: "DA",
-    playgroundMode: "readonly",
+    playgroundMode: "python",
     languageLabel: "Python / pandas / SQL",
     titleAr:
       "تحليل البيانات (Data Analysis): من سؤال العمل (Business Question) إلى قرار موثوق (Trusted Decision)",
@@ -2432,7 +2432,7 @@ export const courseCatalog: Course[] = [
   {
     slug: "machine-learning",
     code: "ML",
-    playgroundMode: "readonly",
+    playgroundMode: "python",
     languageLabel: "Machine Learning / Python & scikit-learn",
     titleAr: "تعلم الآلة (Machine Learning): من أول نموذج إلى نظام منشور مراقب",
     titleEn:
@@ -2466,7 +2466,7 @@ export const courseCatalog: Course[] = [
   {
     slug: "deep-learning",
     code: "DL",
-    playgroundMode: "readonly",
+    playgroundMode: "python",
     languageLabel: "Deep Learning / PyTorch",
     titleAr:
       "التعلم العميق (Deep Learning): من العصبون والمحول إلى نموذج منشور مراقب",
@@ -3412,7 +3412,7 @@ export const courseCatalog: Course[] = [
   {
     slug: "logic",
     code: "LOG",
-    playgroundMode: "readonly",
+    playgroundMode: "python",
     languageLabel: "Mathematical Logic / Proof & Verification",
     titleAr:
       "المنطق الرياضي (Mathematical Logic): من القضايا والبراهين إلى النماذج والتحقق",
@@ -3447,7 +3447,7 @@ export const courseCatalog: Course[] = [
   {
     slug: "probability-statistics",
     code: "STAT",
-    playgroundMode: "readonly",
+    playgroundMode: "python",
     languageLabel: "Python / Statistics",
     titleAr:
       "الاحتمالات والإحصاء (Probability and Statistics): من أول نرد إلى دراسة استدلالية كاملة",
@@ -3488,7 +3488,7 @@ export const courseCatalog: Course[] = [
   {
     slug: "calculus",
     code: "CALC",
-    playgroundMode: "readonly",
+    playgroundMode: "python",
     languageLabel: "Python / Calculus",
     titleAr:
       "التفاضل والتكامل (Calculus): من أول معدل تغير إلى نمذجة رياضية كاملة",
@@ -3529,7 +3529,7 @@ export const courseCatalog: Course[] = [
   {
     slug: "data-science",
     code: "DSci",
-    playgroundMode: "readonly",
+    playgroundMode: "python",
     languageLabel: "Python / pandas / Statistics",
     titleAr:
       "علوم البيانات (Data Science): من الصفر بلا خلفية إلى نموذج متحقق ومشروع محفظة",
@@ -3570,7 +3570,7 @@ export const courseCatalog: Course[] = [
   {
     slug: "business-intelligence",
     code: "BI",
-    playgroundMode: "readonly",
+    playgroundMode: "python",
     languageLabel: "BI / SQL / DAX / Dashboards",
     titleAr:
       "ذكاء الأعمال (Business Intelligence): من الصفر بلا خلفية إلى لوحة تنفيذية معتمدة",
@@ -3726,7 +3726,7 @@ export const courseCatalog: Course[] = [
   {
     slug: "object-oriented-programming",
     code: "OOP",
-    playgroundMode: "readonly",
+    playgroundMode: "python",
     languageLabel: "OOP / Python",
     titleAr:
       "البرمجة كائنية التوجه (Object-Oriented Programming): من أول كائن Python إلى نظام مكتبة كامل",

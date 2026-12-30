@@ -3,6 +3,31 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 import type { PlaygroundMode } from "@/data/course-types";
+import {
+  runPythonInBrowser,
+  runSqlInBrowser,
+  transpileTypeScriptInBrowser,
+} from "@/lib/browser-runners";
+
+/** أوضاع تعمل بمشغّل داخل المتصفح يُحمَّل كسولًا عند أول تشغيل. */
+function isRunnerMode(mode: PlaygroundMode): boolean {
+  return mode === "python" || mode === "sql" || mode === "typescript";
+}
+
+function runnerNotice(mode: PlaygroundMode, locale: string): string {
+  const ar = locale === "ar";
+  if (mode === "python")
+    return ar
+      ? "يعمل Python حقيقيًا داخل متصفحك (Pyodide/WebAssembly) — لا يُرسَل كودك إلى أي خادم. أول تشغيل يحمّل بيئة Python مرة واحدة وقد يستغرق ثواني."
+      : "Real Python runs inside your browser (Pyodide/WebAssembly) — your code is never sent to a server. The first run downloads the Python runtime once and may take a few seconds.";
+  if (mode === "sql")
+    return ar
+      ? "تعمل استعلاماتك على قاعدة SQLite تعليمية جاهزة داخل متصفحك (جداول customers وproducts وorders وorder_items وemployees)، وتُبنى من جديد في كل تشغيل. صياغات PostgreSQL الخاصة (مثل pg_stat وJSONB) تحتاج PostgreSQL محليًا وستظهر خطأً هنا."
+      : "Your queries run on a ready-made teaching SQLite database in your browser (customers, products, orders, order_items, employees), rebuilt on every run. PostgreSQL-only syntax (pg_stat, JSONB) needs local PostgreSQL and will error here.";
+  return ar
+    ? "يُحوَّل TypeScript إلى JavaScript بمترجم TypeScript الرسمي داخل متصفحك ثم يعمل في إطار معزول. أول تشغيل يحمّل المترجم مرة واحدة."
+    : "TypeScript is transpiled by the official TypeScript compiler inside your browser, then runs in a sandboxed frame. The first run downloads the compiler once.";
+}
 
 type ConsoleEntry = {
   level: "log" | "warn" | "error";
@@ -307,7 +332,13 @@ export function CodePlayground({
 
   // Default Auto-run ON for HTML/CSS (instant visual feedback), OFF for JS
   // so half-typed loops never hang the sandbox while typing.
-  const [autoRun, setAutoRun] = useState(mode !== "javascript");
+  const [autoRun, setAutoRun] = useState(
+    mode !== "javascript" && !isRunnerMode(mode),
+  );
+  const [runnerPhase, setRunnerPhase] = useState<
+    "idle" | "loading" | "running"
+  >("idle");
+  const [transpiledJs, setTranspiledJs] = useState<string | null>(null);
   const [expanded, setExpanded] = useState(false);
   const [runCounter, setRunCounter] = useState(1);
   const [consoleEntries, setConsoleEntries] = useState<ConsoleEntry[]>([]);
@@ -332,7 +363,8 @@ export function CodePlayground({
 
   // Debounced auto-run for live preview editing.
   useEffect(() => {
-    if (!autoRun || mode === "readonly") return;
+    // المشغّلات لا تعمل تلقائيًا أبدًا: التحميل يبدأ بضغطة تشغيل فقط.
+    if (!autoRun || mode === "readonly" || isRunnerMode(mode)) return;
     if (
       previewHtml === code &&
       previewCss === (isCssDualMode ? cssCode : null)
@@ -357,13 +389,15 @@ export function CodePlayground({
 
   const runNonce = `run-${runCounter}`;
   const iframeDoc = useMemo(() => {
-    if (mode === "readonly") return "";
+    if (mode === "readonly" || mode === "python" || mode === "sql") return "";
     if (mode === "javascript") return buildJsRunnerDoc(previewHtml, runNonce);
+    if (mode === "typescript")
+      return transpiledJs ? buildJsRunnerDoc(transpiledJs, runNonce) : "";
     return buildHtmlPreviewDoc(previewHtml, previewCss, locale, runNonce);
-  }, [locale, mode, previewCss, previewHtml, runNonce]);
+  }, [locale, mode, previewCss, previewHtml, runNonce, transpiledJs]);
 
   useEffect(() => {
-    if (mode === "readonly") return;
+    if (mode === "readonly" || mode === "python" || mode === "sql") return;
 
     function handleMessage(event: MessageEvent) {
       if (event.source !== iframeRef.current?.contentWindow) return;
@@ -404,7 +438,7 @@ export function CodePlayground({
 
     if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
       event.preventDefault();
-      triggerRun(code, isCssDualMode ? cssCode : null);
+      void handleRun();
       return;
     }
 
@@ -455,11 +489,52 @@ export function CodePlayground({
     }
   }
 
+  async function handleRun() {
+    if (!isRunnerMode(mode)) {
+      triggerRun(code, isCssDualMode ? cssCode : null);
+      return;
+    }
+    if (runnerPhase !== "idle") return;
+    setConsoleEntries([]);
+    setTranspiledJs(null);
+    try {
+      if (mode === "python") {
+        setConsoleEntries(await runPythonInBrowser(code, setRunnerPhase));
+      } else if (mode === "sql") {
+        setConsoleEntries(await runSqlInBrowser(code, setRunnerPhase));
+      } else {
+        const result = await transpileTypeScriptInBrowser(code, setRunnerPhase);
+        if (result.js) {
+          setTranspiledJs(result.js);
+          setRunCounter((count) => count + 1);
+        } else {
+          setConsoleEntries(result.entries);
+        }
+      }
+    } catch (error) {
+      // فشل تحميل البيئة من CDN: رسالة واضحة، والمحرر يبقى يعمل.
+      setConsoleEntries([
+        {
+          level: "error",
+          text:
+            (locale === "ar"
+              ? "تعذّر تحميل بيئة التشغيل داخل المتصفح. تحقق من اتصالك ثم أعد المحاولة، أو انسخ الكود وشغّله محليًا. "
+              : "Could not load the in-browser runtime. Check your connection and retry, or copy the code and run it locally. ") +
+            (error instanceof Error ? error.message : String(error)),
+        },
+      ]);
+    } finally {
+      setRunnerPhase("idle");
+    }
+  }
+
   function handleReset() {
     const nextHtml = isCssDualMode ? defaultCssCanvas : initialCode;
     const nextCss = isCssDualMode ? initialCode : "";
     setCode(nextHtml);
     setCssCode(nextCss);
+    setConsoleEntries([]);
+    setTranspiledJs(null);
     triggerRun(nextHtml, isCssDualMode ? nextCss : null);
   }
 
@@ -611,14 +686,16 @@ export function CodePlayground({
             </span>
           )}
 
-          <label className="inline-flex max-w-full cursor-pointer items-center gap-1.5 rounded-md border border-border bg-surface px-2.5 py-1 text-xs font-semibold leading-6 text-foreground-subtle">
-            <input
-              checked={autoRun}
-              onChange={(event) => setAutoRun(event.target.checked)}
-              type="checkbox"
-            />
-            <span className="min-w-0 break-words">{autoRunLabel}</span>
-          </label>
+          {!isRunnerMode(mode) && (
+            <label className="inline-flex max-w-full cursor-pointer items-center gap-1.5 rounded-md border border-border bg-surface px-2.5 py-1 text-xs font-semibold leading-6 text-foreground-subtle">
+              <input
+                checked={autoRun}
+                onChange={(event) => setAutoRun(event.target.checked)}
+                type="checkbox"
+              />
+              <span className="min-w-0 break-words">{autoRunLabel}</span>
+            </label>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
@@ -644,11 +721,20 @@ export function CodePlayground({
             {resetLabel}
           </button>
           <button
-            className="max-w-full break-words rounded-md bg-primary px-3 py-1.5 text-center text-xs font-bold leading-snug text-white hover:bg-primary-hover"
-            onClick={() => triggerRun(code, isCssDualMode ? cssCode : null)}
+            className="max-w-full break-words rounded-md bg-primary px-3 py-1.5 text-center text-xs font-bold leading-snug text-white hover:bg-primary-hover disabled:cursor-wait disabled:opacity-60"
+            disabled={runnerPhase !== "idle"}
+            onClick={() => void handleRun()}
             type="button"
           >
-            {runLabel}
+            {runnerPhase === "loading"
+              ? locale === "ar"
+                ? "جارٍ تحميل بيئة التشغيل…"
+                : "Loading runtime…"
+              : runnerPhase === "running"
+                ? locale === "ar"
+                  ? "جارٍ التشغيل…"
+                  : "Running…"
+                : runLabel}
           </button>
         </div>
       </div>
@@ -698,7 +784,7 @@ export function CodePlayground({
           </div>
         </div>
 
-        {mode === "javascript" ? (
+        {mode === "javascript" || isRunnerMode(mode) ? (
           <div className="flex min-w-0 flex-col">
             <div className="break-words border-b border-border px-4 py-2 text-xs font-bold leading-6 text-foreground [overflow-wrap:anywhere]">
               {consoleLabel}
@@ -733,14 +819,16 @@ export function CodePlayground({
                 </ul>
               )}
             </div>
-            <iframe
-              className="hidden"
-              key={runNonce}
-              ref={iframeRef}
-              sandbox="allow-scripts"
-              srcDoc={iframeDoc}
-              title={consoleLabel}
-            />
+            {(mode === "javascript" || mode === "typescript") && (
+              <iframe
+                className="hidden"
+                key={runNonce}
+                ref={iframeRef}
+                sandbox="allow-scripts"
+                srcDoc={iframeDoc}
+                title={consoleLabel}
+              />
+            )}
           </div>
         ) : (
           <div className="flex min-w-0 flex-col">
@@ -787,6 +875,13 @@ export function CodePlayground({
           </div>
         )}
       </div>
+      {isRunnerMode(mode) && (
+        <div className="border-t border-border bg-surface-soft px-4 py-2.5 text-xs leading-6 text-foreground-subtle">
+          <span className="break-words [overflow-wrap:anywhere]">
+            {runnerNotice(mode, locale)}
+          </span>
+        </div>
+      )}
     </div>
   );
 }
