@@ -120,7 +120,7 @@ export const lessonVideoReleaseAt: Record<string, Record<string, string>> = {
     "capstone-network-lab": "2027-01-20T14:00:00+02:00",
   },
   "cybersecurity-foundations": {
-    "intro": "2026-12-31T20:00:00+02:00",
+    intro: "2026-12-31T20:00:00+02:00",
     "cia-triad-security-mindset": "2027-01-01T20:00:00+02:00",
     "threat-actors-attack-surface": "2027-01-02T20:00:00+02:00",
     "malware-ransomware-defense": "2027-01-03T20:00:00+02:00",
@@ -143,6 +143,8 @@ export const lessonVideoReleaseAt: Record<string, Record<string, string>> = {
 };
 
 export const courseVideoPlaylists: Record<string, string> = {
+  html: "https://www.youtube.com/playlist?list=PLXh6fxH1Pb0U",
+  "mini-claude-code": "https://www.youtube.com/playlist?list=PLaO2grzucNZk",
   "networking-fundamentals":
     "https://www.youtube.com/playlist?list=PLAKQ04N6RJEI",
   "cybersecurity-foundations":

@@ -8,7 +8,11 @@ import { CourseQuiz } from "@/components/course/course-quiz";
 import { LessonGateGuard } from "@/components/course/lesson-gate-guard";
 import { LessonSidebar } from "@/components/course/lesson-sidebar";
 import { LessonVideo } from "@/components/course/lesson-video";
-import { getLessonVideoId } from "@/data/lesson-videos";
+import {
+  getCourseVideoPlaylistUrl,
+  getLessonVideoId,
+  getLessonVideoReleaseAt,
+} from "@/data/lesson-videos";
 import { LessonInteractiveVisual } from "@/components/course/lesson-interactive";
 import { getLessonInteractive } from "@/data/lesson-interactives";
 import { RichText } from "@/components/course/rich-text";
@@ -43,6 +47,20 @@ export default async function HtmlLessonPage({ params }: LessonPageProps) {
 
   const ar = locale === "ar";
   const videoId = getLessonVideoId("html", slug);
+  const videoReleaseAt = getLessonVideoReleaseAt("html", slug);
+  const videoScheduledMessage = videoReleaseAt
+    ? tRoadmap("videoScheduled", {
+        date: new Intl.DateTimeFormat(locale, {
+          dateStyle: "full",
+          timeZone: "Africa/Cairo",
+        }).format(new Date(videoReleaseAt)),
+        time: new Intl.DateTimeFormat(locale, {
+          hour: "numeric",
+          minute: "2-digit",
+          timeZone: "Africa/Cairo",
+        }).format(new Date(videoReleaseAt)),
+      })
+    : undefined;
   const lessonIndex = htmlLessons.findIndex((item) => item.slug === slug);
   const previousLesson = htmlLessons[lessonIndex - 1];
   const nextLesson = htmlLessons[lessonIndex + 1];
@@ -209,19 +227,6 @@ export default async function HtmlLessonPage({ params }: LessonPageProps) {
                 </a>
               </header>
 
-              {videoId ? (
-                <LessonVideo
-                  heading={t("videoTitle")}
-                  title={formatBilingualTitle(
-                    lesson.title.ar,
-                    lesson.title.en,
-                    locale,
-                  )}
-                  videoId={videoId}
-                  watchLabel={t("watchOnYoutube")}
-                />
-              ) : null}
-
               <TextbookOverview
                 objectives={ar ? lesson.objectives.ar : lesson.objectives.en}
                 prerequisites={
@@ -232,6 +237,23 @@ export default async function HtmlLessonPage({ params }: LessonPageProps) {
                     : undefined
                 }
               />
+
+              {videoId ? (
+                <LessonVideo
+                  heading={t("videoTitle")}
+                  title={formatBilingualTitle(
+                    lesson.title.ar,
+                    lesson.title.en,
+                    locale,
+                  )}
+                  videoId={videoId}
+                  playlistLabel={tRoadmap("videoPlaylist")}
+                  playlistUrl={getCourseVideoPlaylistUrl("html")}
+                  releaseAt={videoReleaseAt}
+                  scheduledMessage={videoScheduledMessage}
+                  watchLabel={t("watchOnYoutube")}
+                />
+              ) : null}
 
               {(() => {
                 const interactive = getLessonInteractive("html", slug);
