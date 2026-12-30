@@ -231,6 +231,8 @@
     "closeSidebar": "کورس مینو سمیٹیں",
     "videoTitle": "سبق کی ویڈیو",
     "introVideoTitle": "کورس کی تعارفی ویڈیو",
+    "videoScheduled": "یہ ویڈیو {date} کو قاہرہ کے وقت {time} پر یوٹیوب پر شائع ہوگی اور پلیئر یہاں خودکار طور پر ظاہر ہوگا۔",
+    "videoPlaylist": "یوٹیوب پر کورس کی پلے لسٹ",
     "watchOnYoutube": "YouTube پر دیکھیں",
     "officialSource": "سرکاری ماخذ"
   },

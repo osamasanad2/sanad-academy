@@ -231,6 +231,8 @@
     "closeSidebar": "Comprimi menu del corso",
     "videoTitle": "Video della lezione",
     "introVideoTitle": "Video introduttivo del corso",
+    "videoScheduled": "Questo video sarà pubblicato su YouTube il {date} alle {time} (ora del Cairo) e il player apparirà qui automaticamente.",
+    "videoPlaylist": "Playlist del corso su YouTube",
     "watchOnYoutube": "Guarda su YouTube",
     "officialSource": "Fonte ufficiale"
   },

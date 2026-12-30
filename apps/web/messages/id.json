@@ -231,6 +231,8 @@
     "closeSidebar": "Ciutkan menu kursus",
     "videoTitle": "Video pelajaran",
     "introVideoTitle": "Video pengantar kursus",
+    "videoScheduled": "Video ini akan diterbitkan di YouTube pada {date} pukul {time} waktu Kairo, dan pemutar akan muncul di sini secara otomatis.",
+    "videoPlaylist": "Playlist kursus di YouTube",
     "watchOnYoutube": "Tonton di YouTube",
     "officialSource": "Sumber resmi"
   },

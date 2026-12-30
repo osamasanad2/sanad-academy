@@ -234,6 +234,8 @@
     "closeSidebar": "طي قائمة المقرر",
     "videoTitle": "فيديو الدرس",
     "introVideoTitle": "فيديو مقدمة الكورس",
+    "videoScheduled": "يُنشر هذا الفيديو على يوتيوب يوم {date} الساعة {time} بتوقيت القاهرة، وسيظهر المشغّل هنا تلقائيًا عند النشر.",
+    "videoPlaylist": "قائمة الكورس على يوتيوب",
     "watchOnYoutube": "شاهد على يوتيوب",
     "officialSource": "المصدر الرسمي"
   },

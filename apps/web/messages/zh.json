@@ -231,6 +231,8 @@
     "closeSidebar": "收起课程菜单",
     "videoTitle": "课时视频",
     "introVideoTitle": "课程介绍视频",
+    "videoScheduled": "本视频将于开罗时间 {date} {time} 在 YouTube 发布，播放器届时会自动出现在这里。",
+    "videoPlaylist": "YouTube 课程播放列表",
     "watchOnYoutube": "在 YouTube 上观看",
     "officialSource": "官方来源"
   },
