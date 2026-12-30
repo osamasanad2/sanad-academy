@@ -60,6 +60,31 @@ export const lessonVideos: Record<string, Record<string, string>> = {
     "cloud-networking-vpc": "q4_HR1AJwwY",
     "capstone-network-lab": "J9g0dVJvGWo",
   },
+  // Cybersecurity Foundations: intro + lessons 1-18 uploaded to YouTube
+  // (playlist PLeiHsn1KHfC4), currently unlisted pending gradual public
+  // release. "intro" renders on the course roadmap page; lesson slugs match
+  // courses/cybersecurity-foundations unit order.
+  "cybersecurity-foundations": {
+    intro: "TLSAepH96SY",
+    "cia-triad-security-mindset": "s_GePEdzTEs",
+    "threat-actors-attack-surface": "MkbIYkNzaXU",
+    "malware-ransomware-defense": "2g30j5b0NZk",
+    "identity-passwords-mfa-passkeys": "rpMbRlIteU0",
+    "applied-cryptography-essentials": "a10NyXuJow0",
+    "phishing-social-engineering": "bwzYOKGmulQ",
+    "network-security-essentials": "kO13PIao_JI",
+    "endpoint-os-hardening": "ISZrTzwmvI8",
+    "web-app-security-basics": "iaLVkt4U_Ac",
+    "vulnerability-management-patching": "U12T0L-S1PE",
+    "data-protection-backup-privacy": "wf_wf_URaF8",
+    "logging-monitoring-detection": "ZCBeuzUtVmQ",
+    "incident-response-playbooks": "eNkXrp2ieJU",
+    "governance-risk-compliance": "mWKDb_xuWkc",
+    "safe-security-lab-ethics": "vEvpCyM45GA",
+    "security-assessment-audit": "I4NrWXO78YE",
+    "cybersecurity-capstone-secure-org": "-UJDOtUzYTM",
+    "cybersecurity-career-roadmap": "FKbXiBpCQrc",
+  },
 };
 
 export function getLessonVideoId(
