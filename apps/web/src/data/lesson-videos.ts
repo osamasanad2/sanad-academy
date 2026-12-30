@@ -32,6 +32,34 @@ export const lessonVideos: Record<string, Record<string, string>> = {
     "forms-buttons": "lRFvxBELQBM",
     "document-semantics": "3VyikVqCAXY",
   },
+  // Networking: intro + lessons 1-21 uploaded to YouTube (playlist
+  // PLAKQ04N6RJEI), currently unlisted pending gradual public release.
+  // "intro" renders on the course roadmap page; lesson slugs match
+  // courses/networking-fundamentals unit order.
+  "networking-fundamentals": {
+    intro: "mXZYfDb6Y6U",
+    "networking-mental-model": "3vZ3ZYMxapI",
+    "osi-tcp-ip-layers": "D7sg2TRqnQk",
+    "ethernet-mac-arp": "oCuwnmRtFDI",
+    "ipv4-addressing": "0sJxoh3QUck",
+    "subnetting-cidr": "HHv9LtqoSZI",
+    "vlsm-address-planning": "q3Zm8kypil4",
+    "unit-1-lan-design-project": "OhvmeFy2Bz0",
+    "tcp-udp-ports-sockets": "x3ORXpDBZWU",
+    "dns-deep-dive": "B9wFqMDPSv0",
+    "dhcp-address-assignment": "hnc5idofK44",
+    "http-https-tls": "s4y0z1G1Gkk",
+    "routing-switching-vlans": "bPWxyPunL_k",
+    "nat-pat-port-forwarding": "FG5zvZKE9gw",
+    "unit-2-services-lab-project": "jOBfGcfINtw",
+    "wifi-wireless-networks": "IO3LMySv_yU",
+    "vpn-remote-access": "12iv-EtFcXY",
+    "ipv6-fundamentals": "rJudW4z9zDQ",
+    "network-diagnostics-tools": "z4kh3DfYoNM",
+    "wireshark-packet-analysis": "fGDji9fSveU",
+    "cloud-networking-vpc": "q4_HR1AJwwY",
+    "capstone-network-lab": "J9g0dVJvGWo",
+  },
 };
 
 export function getLessonVideoId(
