@@ -83,6 +83,11 @@ export default async function MiniCoursePage({ params }: MiniCoursePageProps) {
                     {ar ? lesson.summaryAr : lesson.summaryEn}
                   </span>
                 </span>
+                {lesson.levelAr && (
+                  <span className="rounded-md bg-surface-soft px-2.5 py-1 text-xs font-bold text-muted">
+                    {ar ? lesson.levelAr : lesson.levelEn}
+                  </span>
+                )}
                 {lesson.slug === "intro" && (
                   <span className="rounded-md bg-accent-soft px-2.5 py-1 text-xs font-bold text-foreground">
                     {t("introLesson")}

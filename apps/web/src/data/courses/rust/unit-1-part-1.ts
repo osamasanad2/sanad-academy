@@ -14,12 +14,12 @@ export const rustUnit1Part1Lessons: CourseLesson[] = [
     duration: "130 دقيقة",
     source: "https://doc.rust-lang.org/book/",
     prerequisitesAr: [
-      "مجال اللغات؛ نفترض أساسيات برمجة وأنواعًا ودوال من لغة سابقة، ولا خبرة `Rust` أو أنظمة منخفضة المستوى إطلاقًا.",
+      "مجال اللغات؛ نبدأ من الصفر تمامًا: لا خبرة برمجة سابقة ولا خبرة `Rust` أو أنظمة منخفضة المستوى إطلاقًا، ومن لديه أساسيات سابقة سيتقدم أسرع فقط.",
       "راحة مع الطرفية (`Terminal`) وقراءة رسائل خطأ طويلة؛ رسائل مترجم `Rust` تعليمية بامتياز وسنقرؤها معًا طوال الدورة.",
       "استعداد ذهني لمنحنى تعلم أشد في البداية: الملكية والاستعارة (`Borrowing`) مفهومان جديدان حتى على المبرمجين المتمرسين، وبعد إتقانهما تصبح بقية اللغة أيسر بكثير.",
     ],
     prerequisitesEn: [
-      "The languages domain; we assume programming, type, and function basics from a prior language, and zero Rust or low-level systems experience.",
+      "The languages domain; we start from absolute zero: no prior programming and no Rust or low-level systems experience at all; prior basics only make you faster.",
       "Terminal comfort and reading long error messages; Rust compiler messages are famously educational and we will read them together throughout.",
       "Mental readiness for a steeper initial learning curve: ownership and borrowing are new even to seasoned programmers, and after mastering them the rest of the language gets much easier.",
     ],

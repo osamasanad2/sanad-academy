@@ -70,7 +70,7 @@ export const computerVisionUnit2Part1Lessons: CourseLesson[] = [
             ar: "CNN كاملة بأشكال متحقق منها وعدد بارامترات محسوب.",
             en: "Complete CNN with verified shapes and counted parameters.",
           },
-          expectedOutput: "logits: torch.Size([2, 10])\nparams: 112842",
+          expectedOutput: "logits: torch.Size([2, 10])\nparams: 94538",
         },
         table: {
           title: {
@@ -154,12 +154,12 @@ export const computerVisionUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "def receptive_field(layers):\n    rf, jump = 1, 1\n    for k, s in layers:\n        rf += (k - 1) * jump\n        jump *= s\n    return rf\n\nprint(receptive_field([(3,1),(3,1),(3,1)]))          # 7\nprint(receptive_field([(3,1),(2,2),(3,1),(2,2),(3,1)]))  # 22",
+            "def receptive_field(layers):\n    rf, jump = 1, 1\n    for k, s in layers:\n        rf += (k - 1) * jump\n        jump *= s\n    return rf\n\nprint(receptive_field([(3,1),(3,1),(3,1)]))          # 7\nprint(receptive_field([(3,1),(2,2),(3,1),(2,2),(3,1)]))  # 18",
           explanation: {
             ar: "حساب حقل الاستقبال من أحجام النوى والخطوات.",
             en: "Receptive field computed from kernel sizes and strides.",
           },
-          expectedOutput: "7\n22",
+          expectedOutput: "7\n18",
         },
         callout: {
           kind: "warning",

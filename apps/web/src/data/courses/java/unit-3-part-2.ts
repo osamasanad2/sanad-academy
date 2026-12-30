@@ -979,6 +979,54 @@ class AuditServiceTest {
       },
       {
         title: {
+          ar: "أداة المحاكاة الاحترافية Mockito: متى تحتاجها فعلًا؟",
+          en: "The professional mocking tool Mockito: when do you actually need it?",
+        },
+        paragraphs: {
+          ar: [
+            "البدائل اليدوية (Fakes وStubs) تكفي غالبًا، لكن فرق Java الاحترافية تستخدم أيضًا مكتبة Mockito، وهي الأداة الأشهر لتوليد بديل (Mock) لواجهة دون كتابة صنف كامل: تضبط ما يعيده البديل عند استدعاء معين، وتتحقق أن خدمتك استدعته فعلًا. تحتاجها عندما تكون الواجهة كبيرة أو تريد التحقق من تفاعل محدد، لا في كل اختبار.",
+            "في المثال التالي نبدأ سهلًا: واجهة صغيرة من دالة واحدة، وبديل Mockito يعيد سعرًا ثابتًا، ثم نتحقق من النتيجة ومن الاستدعاء. اقرأ الأسطر بالترتيب: (1) نستورد أدوات Mockito. (2) نعرّف واجهة التسعير. (3) ننشئ البديل. (4) نضبط رده بـ when وthenReturn. (5) نستدعيه ونتحقق بـ verify. لتشغيله أضف تبعية mockito-core إلى Maven أو Gradle بجانب JUnit 5.",
+          ],
+          en: [
+            "Hand-written fakes and stubs often suffice, but professional Java teams also use the Mockito library, the best-known tool for generating a mock of an interface without writing a whole class: you set what the mock returns for a given call and verify your service actually called it. You need it when the interface is large or you must verify a specific interaction, not in every test.",
+            "The example below starts easy: a one-method interface, a Mockito mock returning a fixed price, then assertions on the result and the call. Read line by line: (1) import Mockito tools. (2) define the pricing interface. (3) create the mock. (4) stub its answer with when and thenReturn. (5) call it and verify. To run it, add the mockito-core dependency to Maven or Gradle next to JUnit 5.",
+          ],
+        },
+        code: {
+          language: "java",
+          snippet: `import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import org.junit.jupiter.api.Test;
+
+interface PriceService {
+    int priceOf(String item);
+}
+
+class PriceServiceTest {
+    @Test
+    void returnsStubbedPrice() {
+        // (3) إنشاء البديل دون صنف حقيقي
+        PriceService prices = mock(PriceService.class);
+        // (4) ضبط الرد: سعر الكتاب 50 دائمًا في هذا الاختبار
+        when(prices.priceOf("book")).thenReturn(50);
+        // (5) التنفيذ والتحقق من النتيجة والاستدعاء
+        assertEquals(50, prices.priceOf("book"));
+        verify(prices).priceOf("book");
+    }
+}`,
+          explanation: {
+            ar: "شرح سطرًا سطرًا: mock يصنع بديلًا للواجهة، وwhen...thenReturn يعلّمه الرد، وassertEquals يتحقق من القيمة، وverify يتحقق أن الاستدعاء حدث فعلًا. لا قاعدة بيانات ولا شبكة في الاختبار، فهو سريع وحتمي.",
+            en: "Line by line: mock creates a double of the interface, when...thenReturn teaches it the answer, assertEquals checks the value, and verify checks the call really happened. No database or network, so the test is fast and deterministic.",
+          },
+          expectedOutput: `PriceServiceTest
+  \u2713 returnsStubbedPrice`,
+        },
+      },
+      {
+        title: {
           ar: "تغطية الشيفرة ذات المعنى وجودة مجموعة الاختبارات",
           en: "Meaningful Coverage and Test Suite Quality",
         },

@@ -13,12 +13,12 @@ export const javaUnit1Part1Lessons: CourseLesson[] = [
     source: "https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html",
     playgroundMode: "readonly",
     prerequisitesAr: [
-      "إلمام أساسي باستخدام سطر الأوامر (Terminal) لتصفّح المجلدات وتشغيل الأوامر.",
-      "فهم عام لمفهوم البرنامج الحاسوبي والمتغيرات والمخرجات النصية.",
+      "لا خلفية سابقة إطلاقًا: يبدأ الدرس من معنى البرمجة نفسه، ويشرح الطرفية (Terminal) والمتغيرات عند أول استخدام.",
+      "جهاز تستطيع تثبيت JDK 21 ومحرر عليه؛ خطوات التثبيت والتحقق داخل الدرس خطوة بخطوة.",
     ],
     prerequisitesEn: [
-      "Basic comfort with the command line (Terminal) for navigating directories and running commands.",
-      "General understanding of computer programs, variables, and console output.",
+      "No prior background at all: the lesson starts from what programming is, and explains the terminal and variables at first use.",
+      "A computer where you can install JDK 21 and an editor; installation and verification steps are inside the lesson.",
     ],
     objectivesAr: [
       "تفسير دورة حياة برنامج Java: الترجمة عبر javac إلى bytecode ثم التنفيذ عبر java على JVM.",
@@ -144,6 +144,40 @@ export const javaUnit1Part1Lessons: CourseLesson[] = [
                   }
             }
       ,
+      {
+        title: {
+          ar: "لماذا Java ومتى تستخدمها؟ التاريخ ونقاط القوة والضعف والمنافسون",
+          en: "Why Java and when to use it: history, strengths, weaknesses, and competitors",
+        },
+        paragraphs: {
+          ar: [
+            "وُلدت Java عام 1995 في شركة Sun Microsystems بقيادة James Gosling، لحل مشكلة عملية: برنامج يُكتب مرة ويعمل على أجهزة وأنظمة مختلفة دون إعادة كتابته لكل جهاز، وهو شعار «اكتب مرة، شغّل في أي مكان». انتقلت Java لاحقًا إلى Oracle، لكنها اليوم لغة مفتوحة المواصفات بعدة توزيعات مجانية مثل Eclipse Temurin، وإصدارات دعم طويل (LTS) كل بضع سنوات، منها Java 21 في هذا الكورس.",
+            "اختر Java عندما تبني نظامًا كبيرًا طويل العمر يحتاج فريقًا ومكتبات ناضجة: خوادم وخدمات مؤسسات (غالبًا مع إطار Spring)، وأنظمة بنوك واتصالات، ومعالجة بيانات ضخمة بأدوات مثل Kafka وSpark المكتوبة أصلًا في نظام JVM البيئي، وتطبيقات Android تاريخيًا (اليوم Kotlin هي اللغة الأولى هناك وJava ما تزال مدعومة). نقاط قوتها: أنواع صارمة تكشف أخطاء قبل التشغيل، وأداء قوي بعد إحماء JIT، وجمع قمامة ناضج، وسوق عمل ومكتبات ضخمة، وأدوات بناء مثل Maven وGradle.",
+            "لا تخترها لكل شيء بصدق: كتابتها أطول وأثقل من Python لسكربت صغير أو تحليل بيانات سريع، ولا تعمل أصلًا في متصفح الويب (هناك JavaScript وTypeScript)، وليست لغة iOS الأصلية (Swift)، وبرامجها تبدأ أبطأ وتستهلك ذاكرة أكثر من Go أو Rust لخدمات صغيرة جدًا أو أنظمة قريبة من العتاد. منافسوها الأقرب: C# في عالم المؤسسات، وKotlin على JVM وAndroid، وGo للخدمات السحابية البسيطة. قاعدة القرار: فريق كبير ونظام يعيش سنوات ومكتبات جاهزة؟ Java مرشح قوي. تجربة سريعة أو واجهة متصفح؟ ابدأ بغيرها.",
+          ],
+          en: [
+            "Java was born in 1995 at Sun Microsystems, led by James Gosling, to solve a practical problem: write a program once and run it on different machines and systems without rewriting it for each one — the slogan 'write once, run anywhere'. Java later moved to Oracle, but today it is an open-specification language with several free distributions such as Eclipse Temurin and long-term-support (LTS) releases every few years, including Java 21 in this course.",
+            "Choose Java when building a large, long-lived system that needs a team and mature libraries: enterprise servers and services (often with the Spring framework), banking and telecom systems, big-data processing with tools such as Kafka and Spark born in the JVM ecosystem, and historically Android apps (today Kotlin is the first language there and Java is still supported). Its strengths: strict types catching errors before run time, strong performance after JIT warm-up, mature garbage collection, a huge job market and library ecosystem, and build tools such as Maven and Gradle.",
+            "Honestly, do not choose it for everything: it is more verbose than Python for a small script or quick data analysis, it does not run natively in the web browser (that is JavaScript and TypeScript), it is not the native iOS language (Swift), and its programs start slower and use more memory than Go or Rust for tiny services or hardware-close systems. Its closest competitors: C# in the enterprise world, Kotlin on the JVM and Android, and Go for simple cloud services. Decision rule: a large team, a system living for years, ready libraries? Java is a strong candidate. A quick experiment or a browser interface? Start elsewhere.",
+          ],
+        },
+        table: {
+          title: {
+            ar: "قرار سريع: Java أم بديلها؟",
+            en: "Quick decision: Java or an alternative?",
+          },
+          headers: {
+            ar: ["هدفك", "الاختيار الأقرب", "لماذا باختصار"],
+            en: ["Your goal", "Closest choice", "Why, briefly"],
+          },
+          rows: [
+            { cellsAr: ["خادم مؤسسي كبير طويل العمر", "Java مع Spring", "مكتبات وفريق وسوق عمل ناضج"], cellsEn: ["Large long-lived enterprise server", "Java with Spring", "Mature libraries, team, and job market"] },
+            { cellsAr: ["سكربت سريع أو تحليل بيانات", "Python", "كتابة أقصر ومكتبات بيانات جاهزة"], cellsEn: ["Quick script or data analysis", "Python", "Shorter code and ready data libraries"] },
+            { cellsAr: ["واجهة تعمل في المتصفح", "JavaScript / TypeScript", "لغة المتصفح الأصلية"], cellsEn: ["Interface running in the browser", "JavaScript / TypeScript", "The browser's native language"] },
+            { cellsAr: ["خدمة سحابية صغيرة سريعة الإقلاع", "Go", "ثنائي واحد وإقلاع وذاكرة أخف"], cellsEn: ["Small fast-starting cloud service", "Go", "Single binary, lighter start and memory"] },
+          ],
+        },
+      },
       {
         title: {
           ar: "ابدأ من هنا: مثال سهل أولًا قبل أي تفصيل متقدم",
@@ -304,7 +338,7 @@ export const javaUnit1Part1Lessons: CourseLesson[] = [
             en: "`System.out.println` writes a line of text followed by a newline. `System.getProperty(\"java.version\")` queries the active runtime version string.",
           },
           expectedOutput: `مرحباً بك في Java 21 LTS!
-Java version: 21.0.5
+Java version: 21.x.x (رقم إصدارك الدقيق يختلف حسب التثبيت)
 Arguments count: 0`,
         },
       },

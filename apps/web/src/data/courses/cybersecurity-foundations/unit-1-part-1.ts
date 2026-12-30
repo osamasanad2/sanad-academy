@@ -7,18 +7,18 @@ export const cybersecurityUnit1Part1Lessons: CourseLesson[] = [
     titleEn:
       "The CIA triad and security mindset: assets, risk, and defense in depth",
     summaryAr:
-      "مدخل كورس مدخل إلى الأمن السيبراني ثالث كورسات مجال الأمن السيبراني والشبكات بعد أساسيات الشبكات وLinux. الأمن ليس منتجًا تشتريه بل إدارة مخاطر: أصول لها قيمة، وتهديدات تستهدفها، وثغرات تفتح الطريق، وضوابط تخفض الاحتمال أو الأثر. ثلاثية الأمن (CIA — اختصار السرية والسلامة والتوافر، لا علاقة لها بأي وكالة) عدسة كل قرار أمني، والدفاع بطبقات وانعدام الثقة الافتراضي (Zero Trust) إطارا التفكير العملي.",
+      "مرحبًا بك في مدخل إلى الأمن السيبراني. الأمن ليس منتجًا تشتريه بل إدارة مخاطر: أصول لها قيمة، وتهديدات تستهدفها، وثغرات تفتح الطريق، وضوابط تخفض الاحتمال أو الأثر. ثلاثية الأمن (CIA — اختصار السرية والسلامة والتوافر، لا علاقة لها بأي وكالة) عدسة كل قرار أمني، والدفاع بطبقات وانعدام الثقة الافتراضي (Zero Trust) إطارا التفكير العملي.",
     summaryEn:
-      "Entry to Introduction to Cybersecurity, third in the cybersecurity and networking domain after Networking Fundamentals and Linux. Security is not a product you buy but risk management: valuable assets, threats targeting them, vulnerabilities opening the path, and controls reducing likelihood or impact. The CIA triad—confidentiality, integrity, availability—is the lens for every security decision, with defense in depth and Zero Trust as practical thinking frames.",
+      "Welcome to Introduction to Cybersecurity. Security is not a product you buy but risk management: valuable assets, threats targeting them, vulnerabilities opening the path, and controls reducing likelihood or impact. The CIA triad—confidentiality, integrity, availability—is the lens for every security decision, with defense in depth and Zero Trust as practical thinking frames.",
     duration: "90 دقيقة",
     source: "https://www.nist.gov/cyberframework",
     prerequisitesAr: [
-      "موضع الكورس: مجال الأمن السيبراني والشبكات بعد أساسيات الشبكات وLinux؛ نفترض استخدامًا يوميًا وفضولًا دفاعيًا.",
+      "يفيدك قبل هذا الدرس إلمام بأساسيات الشبكات وLinux، لكننا نفترض فقط استخدامًا يوميًا وفضولًا دفاعيًا ونشرح كل مصطلح عند أول ظهوره.",
       "أخلاقية صارمة: كل تطبيق في هذا الكورس على أجهزتك وحساباتك أو مختبر معزول تملكه، ولا استهداف لأي نظام لا تملكه إذنًا صريحًا به.",
       "لا أدوات هجومية هنا؛ نبني عقلية المدافع الذي يفهم المهاجم ليغلق الأبواب.",
     ],
     prerequisitesEn: [
-      "Course placement: cybersecurity and networking domain after Networking Fundamentals and Linux; daily use and defensive curiosity assumed.",
+      "Networking and Linux basics help before this lesson, but we assume only daily computer use and defensive curiosity, and explain every term at first use.",
       "Strict ethics: every application in this course is on your own devices and accounts or an isolated lab you own—never target any system without explicit authorization.",
       "No offensive tooling here; we build the defender's mindset that understands attackers to close doors.",
     ],

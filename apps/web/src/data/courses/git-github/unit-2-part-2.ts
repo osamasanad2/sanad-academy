@@ -283,6 +283,69 @@ jobs:
           },
         },
       },
+      {
+        title: {
+          ar: "بلا مفاتيح طويلة العمر: `OIDC` والمخرجات (`Artifacts`) ومهلة المهمة",
+          en: "No long-lived keys: OIDC, artifacts and job timeouts",
+        },
+        paragraphs: {
+          ar: [
+            "أخطر سر في سير عمل النشر هو مفتاح سحابي طويل العمر مخزّن في أسرار المستودع: إن تسرّب من سجل أو إجراء مخترق بقي صالحًا حتى تكتشفه وتدوّره يدويًا. البديل الحديث هو الاتحاد عبر `OIDC` (`OpenID Connect`): تمنح مهمة النشر وحدها صلاحية طلب رمز هوية (`id-token: write`)، فيصدر `GitHub` رمزًا موقّعًا قصير العمر يثبت أن هذا التشغيل من مستودعك وفرعك وبيئتك بعينها، وتثق به السحابة عبر سياسة ثقة (`Trust Policy`) مضيّقة على تلك الشروط فتمنح اعتمادًا مؤقتًا ينتهي بانتهاء المهمة. لا مفتاح مخزّنًا أصلًا فلا شيء يتسرّب، والشرط الحاسم تضييق سياسة الثقة: مستودع واحد وبيئة إنتاج واحدة وفرع رئيسي، لا أي مستودع في المنظمة. اجمعه مع حماية البيئة بموافقة نشر، فيصبح النشر الإنتاجي موافقة بشرية واعتمادًا مؤقتًا معًا.",
+            "ومفهومان عمليان يكملان الصورة. المخرجات (`Artifacts`) ملفات تنتجها مهمة — بناء جاهز أو تقرير اختبار أو لقطات فشل — تُرفع لتستهلكها مهمة لاحقة أو تنزّلها أنت من صفحة التشغيل، مع مدة احتفاظ (`retention-days`) حتى لا تتكدس؛ وهي غير التخزين المؤقت (`Cache`) الذي يعيد استخدام تبعيات لتسريع التشغيل التالي، فالمخرج نتيجة تريدها والتخزين سرعة تريدها. ومهلة المهمة (`timeout-minutes`) سقف زمني يقتل مهمة علقت في شبكة أو اختبار لا ينتهي، بدل حرق دقائق مدفوعة وانتظار فريق كامل حتى المهلة الافتراضية الطويلة. اضبط المهلة فوق زمن مهمتك الطبيعي بهامش معقول، وراجعها حين ينمو المشروع حتى لا تقتل بناءً شرعيًا بطيئًا.",
+          ],
+          en: [
+            "The most dangerous secret in a deploy workflow is a long-lived cloud key stored in repository secrets: if it leaks from a log or a compromised action it stays valid until you discover and rotate it manually. The modern alternative is federation via OIDC (OpenID Connect): you grant the deploy job alone permission to request an identity token (id-token: write), GitHub issues a short-lived signed token proving this run is from your exact repository, branch and environment, and the cloud trusts it through a trust policy narrowed to those conditions, granting temporary credentials that expire with the job. No stored key exists, so nothing can leak, and the decisive condition is narrowing the trust policy: one repository, one production environment, the main branch—not any repository in the organization. Combine it with environment protection requiring deploy approval, and production deployment becomes human approval plus temporary credentials together.",
+            "Two practical concepts complete the picture. Artifacts are files a job produces—a ready build, a test report, failure screenshots—uploaded for a later job to consume or for you to download from the run page, with a retention period (retention-days) so they do not pile up; they differ from cache, which reuses dependencies to speed the next run, for an artifact is a result you want and cache is speed you want. A job timeout (timeout-minutes) is a time ceiling killing a job hung on network or a never-ending test, instead of burning paid minutes and a whole team's waiting until the long default timeout. Set the timeout above your job's normal duration with reasonable margin, and review it as the project grows so it does not kill a legitimate slow build.",
+          ],
+        },
+        code: {
+          language: "yaml",
+          snippet: `jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci && npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-build
+          path: dist
+          retention-days: 7
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: web-build
+          path: dist
+      - name: Exchange the OIDC token for short-lived cloud credentials
+        run: ./scripts/cloud-login-oidc.sh
+      - run: ./scripts/deploy.sh dist`,
+          explanation: {
+            ar: "(1) مهمة `build` تبني مرة واحدة فقط، فما يُختبر هو ما يُنشر حرفيًا لا إعادة بناء قد تختلف. (2) `timeout-minutes: 10` يقتل بناءً معلقًا بعد عشر دقائق بدل حرق الدقائق. (3) `upload-artifact` يرفع مجلد `dist` مخرجًا مسمى `web-build` يبقى سبعة أيام ثم يحذف تلقائيًا. (4) `needs: build` يجعل النشر ينتظر نجاح البناء، فلا نشر لبناء فاشل. (5) `environment: production` يربط المهمة ببيئة محمية قد تشترط موافقة بشرية قبل بدئها. (6) `id-token: write` في هذه المهمة وحدها يسمح بطلب رمز هوية `OIDC`، وبقية المهام بلا هذه الصلاحية. (7) `download-artifact` ينزّل البناء نفسه الذي رفعته مهمة البناء. (8) سكربت الدخول يستبدل رمز الهوية باعتماد سحابي مؤقت عبر سياسة ثقة مضيّقة على مستودعك وبيئتك — في مشروع حقيقي يكون هذا عادة إجراء مزود السحابة الرسمي. (9) النشر يستخدم الاعتماد المؤقت الذي ينتهي بانتهاء المهمة، فلا مفتاح طويل العمر في الأسرار أصلًا.",
+            en: "(1) The build job builds exactly once, so what is tested is literally what deploys, not a rebuild that might differ. (2) timeout-minutes: 10 kills a hung build after ten minutes instead of burning minutes. (3) upload-artifact uploads the dist folder as a named artifact web-build kept seven days then auto-deleted. (4) needs: build makes deployment wait for build success, so no failed build deploys. (5) environment: production binds the job to a protected environment that may require human approval before it starts. (6) id-token: write on this job alone allows requesting an OIDC identity token; other jobs lack this permission. (7) download-artifact downloads the same build the build job uploaded. (8) The login script exchanges the identity token for temporary cloud credentials via a trust policy narrowed to your repository and environment—in a real project this is usually the cloud provider's official action. (9) Deployment uses the temporary credentials expiring with the job, so no long-lived key sits in secrets at all.",
+          },
+          expectedOutput:
+            "The build job uploads artifact 'web-build'; the deploy job waits for production environment approval, exchanges its OIDC token for temporary credentials, and deploys the downloaded dist folder.",
+        },
+        callout: {
+          kind: "security",
+          title: {
+            ar: "أمن: سياسة ثقة واسعة تلغي فائدة `OIDC` كلها",
+            en: "Security: a broad trust policy cancels the whole benefit of OIDC",
+          },
+          body: {
+            ar: "إن وثقت السحابة بأي مستودع أو أي فرع، صار رمز الهوية مفتاحًا مفتوحًا لمن يشغّل سير عمل في أي مكان. ضيّق الثقة على المستودع والبيئة والفرع، وراجعها عند كل تغيير في أسماء المستودعات أو المنظمات.",
+            en: "If the cloud trusts any repository or any branch, the identity token becomes an open key for whoever runs a workflow anywhere. Narrow trust to repository, environment and branch, and review it whenever repository or organization names change.",
+          },
+        },
+      },
     ],
     pitfalls: [
       {

@@ -3,6 +3,9 @@ import { cssUnit1Lessons } from "@/data/courses/css/unit-1-foundations";
 import { cssUnit2Lessons } from "@/data/courses/css/unit-2-cascade-sizing";
 import { cssUnit3Lessons } from "@/data/courses/css/unit-3-architecture-layout";
 import { cssUnit4Lessons } from "@/data/courses/css/unit-4-modern-capstone";
+import { tailwindUnit1Lessons } from "@/data/courses/tailwind-css/unit-1-utility-foundations";
+import { tailwindUnit2Lessons } from "@/data/courses/tailwind-css/unit-2-responsive-components";
+import { tailwindUnit3Lessons } from "@/data/courses/tailwind-css/unit-3-system-production";
 import { jsUnit1Lessons } from "@/data/courses/javascript/unit-1-foundations";
 import { jsUnit2Lessons } from "@/data/courses/javascript/unit-2-data-structures";
 import { jsUnit3Lessons } from "@/data/courses/javascript/unit-3-browser-security";
@@ -35,6 +38,7 @@ import { nextjsUnit4Lessons } from "@/data/courses/nextjs/unit-4-advanced-cachin
 import { nodejsUnit1Lessons } from "@/data/courses/nodejs/unit-1-runtime-core";
 import { nodejsUnit2Lessons } from "@/data/courses/nodejs/unit-2-apis-data-security";
 import { nodejsUnit3Lessons } from "@/data/courses/nodejs/unit-3-production-capstone";
+import { nodejsUnit4Lessons } from "@/data/courses/nodejs/unit-4-fullstack-advanced";
 import { nestjsUnit1Lessons } from "@/data/courses/nestjs/unit-1-foundations";
 import { nestjsUnit2Lessons } from "@/data/courses/nestjs/unit-2-api-security";
 import { nestjsUnit3Lessons } from "@/data/courses/nestjs/unit-3-data-platform";
@@ -57,6 +61,10 @@ import { reactNativeUnit3Lessons } from "@/data/courses/react-native/unit-3-prod
 import { gitGithubUnit1Lessons } from "@/data/courses/git-github/unit-1-foundations";
 import { gitGithubUnit2Lessons } from "@/data/courses/git-github/unit-2-collaboration";
 import { gitGithubUnit3Lessons } from "@/data/courses/git-github/unit-3-professional";
+import { cUnit1Lessons } from "@/data/courses/c-programming/unit-1-foundations";
+import { cUnit2Lessons } from "@/data/courses/c-programming/unit-2-pointers-memory";
+import { cUnit3Lessons } from "@/data/courses/c-programming/unit-3-safety-tools";
+import { cUnit4Lessons } from "@/data/courses/c-programming/unit-4-systems-capstone";
 import { cppUnit1Lessons } from "@/data/courses/cpp/unit-1-foundations";
 import { cppUnit2Lessons } from "@/data/courses/cpp/unit-2-ownership-stl";
 import { cppUnit3Lessons } from "@/data/courses/cpp/unit-3-production-capstone";
@@ -101,6 +109,7 @@ import { ccnaUnit6Lessons } from "@/data/courses/ccna/unit-6-automation-capstone
 import { sqlUnit1Lessons } from "@/data/courses/sql/unit-1-querying-foundations";
 import { sqlUnit2Lessons } from "@/data/courses/sql/unit-2-advanced-querying";
 import { sqlUnit3Lessons } from "@/data/courses/sql/unit-3-design-operations";
+import { sqlUnit4Lessons } from "@/data/courses/sql/unit-4-analytical-sql";
 import { webSecurityUnit1Lessons } from "@/data/courses/web-security/unit-1-foundations-injection";
 import { webSecurityUnit2Lessons } from "@/data/courses/web-security/unit-2-identity-browser-server";
 import { webSecurityUnit3Lessons } from "@/data/courses/web-security/unit-3-secure-sdlc-capstone";
@@ -114,6 +123,10 @@ import { csFoundationsUnit3Lessons } from "@/data/courses/computer-science-found
 import { socUnit1Lessons } from "@/data/courses/soc-incident-response/unit-1-operations-detection";
 import { socUnit2Lessons } from "@/data/courses/soc-incident-response/unit-2-investigation-response";
 import { socUnit3Lessons } from "@/data/courses/soc-incident-response/unit-3-recovery-capstone";
+import { networkSecurityUnit1Lessons } from "@/data/courses/network-security/unit-1-foundations-visibility";
+import { networkSecurityUnit2Lessons } from "@/data/courses/network-security/unit-2-perimeter-segmentation";
+import { networkSecurityUnit3Lessons } from "@/data/courses/network-security/unit-3-detection-secure-connectivity";
+import { networkSecurityUnit4Lessons } from "@/data/courses/network-security/unit-4-defense-operations-capstone";
 import { windowsUnit1Lessons } from "@/data/courses/windows-security/unit-1-endpoint-foundations";
 import { windowsUnit2Lessons } from "@/data/courses/windows-security/unit-2-permissions-identity-policy";
 import { windowsUnit3Lessons } from "@/data/courses/windows-security/unit-3-monitoring-server-recovery";
@@ -121,6 +134,10 @@ import { windowsUnit4Lessons } from "@/data/courses/windows-security/unit-4-ad-l
 import { cloudSecurityUnit1Lessons } from "@/data/courses/cloud-security/unit-1-foundations-identity";
 import { cloudSecurityUnit2Lessons } from "@/data/courses/cloud-security/unit-2-platform-devsecops";
 import { cloudSecurityUnit3Lessons } from "@/data/courses/cloud-security/unit-3-operations-governance";
+import { iamUnit1Lessons } from "@/data/courses/identity-access-management/unit-1-foundations-authentication";
+import { iamUnit2Lessons } from "@/data/courses/identity-access-management/unit-2-federation-protocols";
+import { iamUnit3Lessons } from "@/data/courses/identity-access-management/unit-3-governance-zero-trust";
+import { cloudSecurityUnit4Lessons } from "@/data/courses/cloud-security/unit-4-deep-dive-labs";
 import { databaseUnit1Lessons } from "@/data/courses/database-fundamentals/unit-1-modeling-relational-theory";
 import { databaseUnit2Lessons } from "@/data/courses/database-fundamentals/unit-2-storage-query-transactions";
 import { databaseUnit3Lessons } from "@/data/courses/database-fundamentals/unit-3-distributed-nosql-operations-capstone";
@@ -142,6 +159,9 @@ import { algorithmsUnit3Lessons } from "@/data/courses/algorithms/unit-3-graphs-
 import { dataStructuresUnit1Lessons } from "@/data/courses/data-structures/unit-1-linear-foundations";
 import { dataStructuresUnit2Lessons } from "@/data/courses/data-structures/unit-2-queues-hash-trees";
 import { dataStructuresUnit3Lessons } from "@/data/courses/data-structures/unit-3-graphs-heaps-capstone";
+import { mathFoundationsUnit1Lessons } from "@/data/courses/math-foundations/unit-1-numbers-algebra";
+import { mathFoundationsUnit2Lessons } from "@/data/courses/math-foundations/unit-2-equations-functions";
+import { mathFoundationsUnit3Lessons } from "@/data/courses/math-foundations/unit-3-exp-log-sequences-logic";
 import { discreteUnit1Lessons } from "@/data/courses/discrete-math/unit-1-logic-sets-proofs";
 import { discreteUnit2Lessons } from "@/data/courses/discrete-math/unit-2-induction-counting-number-theory";
 import { discreteUnit3Lessons } from "@/data/courses/discrete-math/unit-3-graphs-trees-automata-capstone";
@@ -160,6 +180,9 @@ import { mongodbUnit3Lessons } from "@/data/courses/mongodb/unit-3-production-no
 import { dataAnalysisUnit1Lessons } from "@/data/courses/data-analysis/unit-1-foundations-tools";
 import { dataAnalysisUnit2Lessons } from "@/data/courses/data-analysis/unit-2-cleaning-eda-statistics";
 import { dataAnalysisUnit3Lessons } from "@/data/courses/data-analysis/unit-3-advanced-decision-capstone";
+import { excelUnit1Lessons } from "@/data/courses/excel-data-analysis/unit-1-formulas-lookup";
+import { excelUnit2Lessons } from "@/data/courses/excel-data-analysis/unit-2-tables-pivots-charts";
+import { excelUnit3Lessons } from "@/data/courses/excel-data-analysis/unit-3-powerquery-model-dashboard";
 import { dataVisualizationUnit1Lessons } from "@/data/courses/data-visualization/unit-1-foundations-first-chart";
 import { dataVisualizationUnit2Lessons } from "@/data/courses/data-visualization/unit-2-chart-types";
 import { dataVisualizationUnit3Lessons } from "@/data/courses/data-visualization/unit-3-storytelling-dashboards-capstone";
@@ -211,6 +234,12 @@ import { kubernetesUnit3Lessons } from "@/data/courses/kubernetes/unit-3-product
 import { terraformUnit1Lessons } from "@/data/courses/terraform/unit-1-foundations-hcl";
 import { terraformUnit2Lessons } from "@/data/courses/terraform/unit-2-state-modules";
 import { terraformUnit3Lessons } from "@/data/courses/terraform/unit-3-production-capstone";
+import { observabilityUnit1Lessons } from "@/data/courses/observability/unit-1-foundations-signals";
+import { observabilityUnit2Lessons } from "@/data/courses/observability/unit-2-tools-alerting-logs";
+import { observabilityUnit3Lessons } from "@/data/courses/observability/unit-3-production-capstone";
+import { ansibleUnit1Lessons } from "@/data/courses/ansible/unit-1-foundations";
+import { ansibleUnit2Lessons } from "@/data/courses/ansible/unit-2-variables-roles";
+import { ansibleUnit3Lessons } from "@/data/courses/ansible/unit-3-production-capstone";
 import { agileUnit1Lessons } from "@/data/courses/agile/unit-1-product-foundations";
 import { agileUnit2Lessons } from "@/data/courses/agile/unit-2-scrum-kanban-delivery";
 import { agileUnit3Lessons } from "@/data/courses/agile/unit-3-planning-risk-metrics";
@@ -236,6 +265,9 @@ import { uiUxUnit3Lessons } from "@/data/courses/ui-ux-design/unit-3-testing-del
 import { archUnit1Lessons } from "@/data/courses/computer-architecture/unit-1-data-circuits";
 import { archUnit2Lessons } from "@/data/courses/computer-architecture/unit-2-processor-performance";
 import { archUnit3Lessons } from "@/data/courses/computer-architecture/unit-3-memory-modern-capstone";
+import { assemblyUnit1Lessons } from "@/data/courses/assembly-fundamentals/unit-1-machine-data";
+import { assemblyUnit2Lessons } from "@/data/courses/assembly-fundamentals/unit-2-control-functions";
+import { assemblyUnit3Lessons } from "@/data/courses/assembly-fundamentals/unit-3-system-practice";
 import { logicUnit1Lessons } from "@/data/courses/logic/unit-1-propositional-logic";
 import { logicUnit2Lessons } from "@/data/courses/logic/unit-2-predicates-proofs";
 import { logicUnit3Lessons } from "@/data/courses/logic/unit-3-advanced-logic-capstone";
@@ -312,6 +344,35 @@ export const courseCatalog: Course[] = [
       ...cssUnit2Lessons,
       ...cssUnit3Lessons,
       ...cssUnit4Lessons,
+    ],
+  },
+  {
+    slug: "tailwind-css",
+    code: "Tailwind",
+    playgroundMode: "html",
+    languageLabel: "Tailwind CSS v4",
+    titleAr: "تصميم الواجهات بـTailwind CSS",
+    titleEn: "Interface Design with Tailwind CSS",
+    descriptionAr:
+      "كورس كامل في Tailwind CSS v4: فلسفة utility-first والإعداد الحديث مع Vite وNext.js، المسافات والألوان وflex وgrid والتجاوب والحالات والوضع الداكن، المكونات والنماذج، الثيم وRTL العربي وshadcn/ui وأنظمة التصميم والأداء وإمكانية الوصول، ومشروع واجهة كاملة ختامي بسلّم تقييم.",
+    descriptionEn:
+      "A complete Tailwind CSS v4 course: utility-first philosophy and modern Vite/Next.js setup, spacing, colors, flex, grid, responsive design, states, and dark mode, components and forms, theming, Arabic RTL, shadcn/ui, design systems, performance, and accessibility, ending in a full-interface capstone with a grading rubric.",
+    levelAr: "مبتدئ إلى متقدم · بعد HTML وCSS",
+    levelEn: "Beginner to advanced · after HTML and CSS",
+    roadmapAr: [
+      "فلسفة utility-first والإعداد والمسافات والألوان والحدود وflex وgrid",
+      "التجاوب والحالات والوضع الداكن والحركة والمكونات والتنقل والنماذج",
+      "المكونات والثيم وRTL وshadcn/ui وأنظمة التصميم والأداء والوصولية والمشروع الختامي",
+    ],
+    roadmapEn: [
+      "Utility-first philosophy, setup, spacing, colors, borders, flex, and grid",
+      "Responsive design, states, dark mode, motion, components, navigation, and forms",
+      "Components, theming, RTL, shadcn/ui, design systems, performance, accessibility, and capstone",
+    ],
+    lessons: [
+      ...tailwindUnit1Lessons,
+      ...tailwindUnit2Lessons,
+      ...tailwindUnit3Lessons,
     ],
   },
   {
@@ -450,9 +511,9 @@ export const courseCatalog: Course[] = [
     titleAr: "Java 21 للأنظمة والتطبيقات",
     titleEn: "Java 21 for systems & apps",
     descriptionAr:
-      "مسار جامعي شامل في Java 21 LTS من بنية JVM والأنواع ومطابقة الأنماط والبرمجة الكائنية والسجلات إلى المجموعات وStreams والتزامن والاختبارات.",
+      "لماذا Java ومتى تختارها ومتى تختار غيرها، ثم مسار جامعي شامل في Java 21 LTS من بنية JVM والأنواع ومطابقة الأنماط والبرمجة الكائنية والسجلات إلى المجموعات وStreams والتزامن والاختبارات.",
     descriptionEn:
-      "A comprehensive university-level Java 21 LTS track from JVM internals, types, pattern matching, OOP, and records to collections, streams, concurrency, and testing.",
+      "Why Java, when to choose it and when to choose something else, then a comprehensive university-level Java 21 LTS track from JVM internals, types, pattern matching, OOP, and records to collections, streams, concurrency, and testing.",
     levelAr: "مبتدئ إلى متقدم",
     levelEn: "Beginner to advanced",
     roadmapAr: [
@@ -593,9 +654,9 @@ export const courseCatalog: Course[] = [
     titleAr: "Node.js 22 LTS للأنظمة الخلفية",
     titleEn: "Node.js 22 LTS backend engineering",
     descriptionAr:
-      "مسار جامعي شامل في Node.js 22 LTS من حلقة الأحداث وlibuv وESM ونظام الملفات وStreams وخوادم HTTP إلى REST APIs وقواعد البيانات والمصادقة والأمان والأداء والمشروع الختامي.",
+      "مسار جامعي شامل في Node.js 22 LTS من حلقة الأحداث وlibuv وESM ونظام الملفات وStreams وخوادم HTTP إلى REST APIs وقواعد البيانات والمصادقة والأمان والأداء والمشروع الختامي، ووحدة متقدمة في Express وORM بـPrisma/Drizzle والزمن الحقيقي WebSockets/SSE ورفع الملفات ومصادقة JWT بتدوير رموز التحديث.",
     descriptionEn:
-      "A comprehensive university-level Node.js 22 LTS track from the Event Loop, libuv, ESM, fs/promises, Streams, and HTTP servers to REST APIs, databases, auth, security, performance, and a capstone.",
+      "A comprehensive university-level Node.js 22 LTS track from the Event Loop, libuv, ESM, fs/promises, Streams, and HTTP servers to REST APIs, databases, auth, security, performance, and a capstone, plus an advanced unit on Express, Prisma/Drizzle ORM, WebSockets/SSE real-time, file uploads, and JWT auth with refresh-token rotation.",
     levelAr: "متوسط إلى متقدم · يتطلب JavaScript",
     levelEn: "Intermediate to advanced · requires JavaScript",
     roadmapAr: [
@@ -606,6 +667,7 @@ export const courseCatalog: Course[] = [
       "التخزين المؤقت بـRedis والمهام الخلفية وتحصين الخوادم",
       "الاختبار بـ`node:test` واختبار التكامل وقابلية المراقبة وقياس الأداء",
       "`Worker Threads` والتوسّع والنشر الإنتاجي والمشروع الختامي",
+      "متقدم Full Stack: `Express` و`Prisma`/`Drizzle` و`WebSockets`/`SSE` ورفع الملفات و`JWT` بتدوير رموز التحديث واختبار `supertest`",
     ],
     roadmapEn: [
       "Node.js architecture, Event Loop, and ESM modules",
@@ -615,11 +677,13 @@ export const courseCatalog: Course[] = [
       "Redis caching/rate limiting, background jobs, and hardening",
       "Testing with `node:test`, integration tests, observability, and profiling",
       "Worker Threads, scaling, production deployment, and capstone",
+      "Advanced Full Stack: Express, Prisma/Drizzle, WebSockets/SSE, file uploads, JWT refresh rotation, and supertest",
     ],
     lessons: [
       ...nodejsUnit1Lessons,
       ...nodejsUnit2Lessons,
       ...nodejsUnit3Lessons,
+      ...nodejsUnit4Lessons,
     ],
   },
   {
@@ -889,6 +953,46 @@ export const courseCatalog: Course[] = [
     ],
   },
   {
+    slug: "c-programming",
+    code: "C",
+    playgroundMode: "readonly",
+    languageLabel: "C17 · POSIX",
+    titleAr: "لغة C بعمق: من الصفر إلى برمجة الأنظمة والمشاريع",
+    titleEn: "C in Depth: From Zero to Systems Programming and Projects",
+    descriptionAr:
+      "مسار جامعي في لغة C (C17) من الصفر المطلق إلى برمجة الأنظمة: أساسيات البرمجة وتثبيت gcc والمحرر وHello World سطرًا سطرًا وخط التجميع، متغيرات وأنواع وعوامل وإدخال وإخراج وشروط وحلقات ودوال ومشروع آلة حاسبة، ثم مصفوفات وسلاسل ومؤشرات بعمق وحسابها ومؤشرات لمؤشرات ودوال مؤشرية وذاكرة ديناميكية بين المكدّس والكومة وهياكل واتحادات وتعدادات وملفات وماكرو وعمليات بتية، ثم سلوك غير معرّف وأمان ذاكرة ومحاذاة وترتيب بايتات وGDB ومعقّمات وMakefiles وربط ومكتبات وهياكل بيانات من قائمة مترابطة إلى جدول تجزئة، وصولًا إلى POSIX ونداءات نظام وعمليات وخيوط ومزامنة ومقابس TCP وأداء وذاكرة مؤقتة ومشاريع صدفة أوامر ومخصّص ذاكرة وخادم TCP ختامي بسلّم تقييم 100 نقطة وبوابات وحدات 60%. كل مثال مترجم ومشغَّل فعليًا بـ gcc ومخرجاته حرفية. موقعه في المسار الموجّه: مجال لغات البرمجة قبل C++، ومسارات الأنظمة والأمن والأنظمة المدمجة والمترجمات.",
+    descriptionEn:
+      "A university-level track in C (C17) from absolute zero to systems programming: programming basics, installing gcc and an editor, Hello World line by line and the compilation pipeline, variables, types, operators, input/output, conditions, loops, functions, and a calculator project; then arrays, strings, pointers in depth with pointer arithmetic, pointers to pointers and function pointers, dynamic memory across stack and heap, structs, unions, enums, files, macros, and bitwise operations; then undefined behavior and memory safety, alignment and byte order, GDB and sanitizers, Makefiles, linking and libraries, and data structures from linked lists to hash tables; through to POSIX system calls, processes, threads and synchronization, TCP sockets, performance and cache, and shell, allocator, and capstone TCP server projects with a 100-point rubric and 60% unit gates. Every example is actually compiled and run with gcc with literal output. Guided-path placement: the programming-languages domain before C++, serving systems, security, embedded, and compiler paths.",
+    levelAr: "مبتدئ إلى متقدم · من الصفر المطلق",
+    levelEn: "Beginner to advanced · from absolute zero",
+    roadmapAr: [
+      "البداية من الصفر: ما البرمجة وما C، التثبيت، Hello World وخط التجميع",
+      "متغيرات وأنواع وعوامل وإدخال وإخراج وشروط وحلقات ودوال وآلة حاسبة",
+      "مصفوفات وسلاسل ومؤشرات بعمق وحسابها ومؤشرات دوال وqsort",
+      "ذاكرة ديناميكية مكدّس وكومة وهياكل وملفات وماكرو وعمليات بتية",
+      "سلوك غير معرّف وأمان ذاكرة ومحاذاة وGDB ومعقّمات وMakefiles",
+      "مكتبة قياسية وقائمة مترابطة ومكدّس وطابور وجدول تجزئة وفرز وبحث",
+      "POSIX وعمليات وإشارات وأنابيب وخيوط ومزامنة ومقابس TCP وأداء",
+      "مشاريع صدفة ومخصّص ذاكرة وخادم TCP ختامي وحقيبة أعمال",
+    ],
+    roadmapEn: [
+      "From zero: what programming and C are, installation, Hello World and the pipeline",
+      "Variables, types, operators, I/O, conditions, loops, functions, and a calculator",
+      "Arrays, strings, pointers in depth, pointer arithmetic, function pointers, qsort",
+      "Dynamic memory across stack and heap, structs, files, macros, bitwise operations",
+      "Undefined behavior, memory safety, alignment, GDB, sanitizers, Makefiles",
+      "Standard library, linked list, stack, queue, hash table, sorting and searching",
+      "POSIX, processes, signals, pipes, threads, synchronization, TCP sockets, performance",
+      "Shell and allocator projects, capstone TCP server, and portfolio",
+    ],
+    lessons: [
+      ...cUnit1Lessons,
+      ...cUnit2Lessons,
+      ...cUnit3Lessons,
+      ...cUnit4Lessons,
+    ],
+  },
+  {
     slug: "cpp",
     code: "C++",
     playgroundMode: "readonly",
@@ -938,11 +1042,11 @@ export const courseCatalog: Course[] = [
     titleAr: "C# و.NET: من النموذج الذهني إلى خدمات الإنتاج",
     titleEn: "C# and .NET: From the Mental Model to Production Services",
     descriptionAr:
-      "مسار جامعي في C# الحديثة و.NET (C# 12/13، .NET 8/9 LTS) من النموذج الذهني إلى الإنتاج: CLR وIL وJIT وجمع القمامة وأنواع القيمة والمرجع، سلسلة أدوات dotnet وNuGet، الأنواع القابلة للخلوّ والنصوص، التحكم ومطابقة الأنماط، الدوال والصفوف، المجموعات، ثم الأصناف والسجلات والوراثة والواجهات والعموميات والمفوضات والأحداث وLINQ العميق والاستثناءات والتخلص وasync/await، وصولًا إلى ASP.NET Core وحقن التبعيات وEF Core والمصادقة والأمان واختبار xUnit والأداء والذاكرة والنشر بـDocker وCI ومشروع ختامي لخدمة إنتاجية بمعايير قابلة للقياس وسلّم 100 نقطة. موقعه في المسار الموجّه: مجال لغات البرمجة، ومسارات .NET والمؤسسات والألعاب Unity، مع مقارنة صادقة بـJava.",
+      "لماذا C# ومتى تختارها ومتى تختار غيرها، ثم مسار جامعي من الصفر في C# الحديثة و.NET (C# 12/13، .NET 8/9 LTS) من النموذج الذهني إلى الإنتاج: CLR وIL وJIT وجمع القمامة وأنواع القيمة والمرجع، سلسلة أدوات dotnet وNuGet، الأنواع القابلة للخلوّ والنصوص، التحكم ومطابقة الأنماط، الدوال والصفوف، المجموعات، ثم الأصناف والسجلات والوراثة والواجهات والعموميات والمفوضات والأحداث وLINQ العميق والاستثناءات والتخلص وasync/await، وصولًا إلى ASP.NET Core وحقن التبعيات وEF Core والمصادقة والأمان واختبار xUnit والأداء والذاكرة والنشر بـDocker وCI ومشروع ختامي لخدمة إنتاجية بمعايير قابلة للقياس وسلّم 100 نقطة. موقعه في المسار الموجّه: مجال لغات البرمجة، ومسارات .NET والمؤسسات والألعاب Unity، مع مقارنة صادقة بـJava.",
     descriptionEn:
-      "A university-level track in modern C# and .NET (C# 12/13, .NET 8/9 LTS) from the mental model to production: the CLR, IL, JIT, garbage collection, and value vs reference types, the dotnet toolchain and NuGet, nullable types and strings, control flow and pattern matching, methods and tuples, collections, then classes and records, inheritance and interfaces, generics, delegates and events, deep LINQ, exceptions and disposal, and async/await, through to ASP.NET Core and dependency injection, EF Core, authentication and security, xUnit testing, performance and memory, Docker and CI deployment, and a production service capstone with measurable acceptance criteria and a 100-point rubric. Guided-path placement: the programming-languages domain, serving the .NET, enterprise, and Unity game paths, with an honest comparison to Java.",
-    levelAr: "متوسط إلى متقدم · يتطلب أساسيات برمجة",
-    levelEn: "Intermediate to advanced · requires programming basics",
+      "Why C#, when to choose it and when to choose something else, then a university-level track from zero in modern C# and .NET (C# 12/13, .NET 8/9 LTS) from the mental model to production: the CLR, IL, JIT, garbage collection, and value vs reference types, the dotnet toolchain and NuGet, nullable types and strings, control flow and pattern matching, methods and tuples, collections, then classes and records, inheritance and interfaces, generics, delegates and events, deep LINQ, exceptions and disposal, and async/await, through to ASP.NET Core and dependency injection, EF Core, authentication and security, xUnit testing, performance and memory, Docker and CI deployment, and a production service capstone with measurable acceptance criteria and a 100-point rubric. Guided-path placement: the programming-languages domain, serving the .NET, enterprise, and Unity game paths, with an honest comparison to Java.",
+    levelAr: "مبتدئ إلى متقدم · يبدأ من الصفر",
+    levelEn: "Beginner to advanced · starts from zero",
     roadmapAr: [
       "النموذج الذهني: CLR وJIT وجمع القمامة وأنواع القيمة والمرجع",
       "سلسلة أدوات dotnet وNuGet والأنواع القابلة للخلوّ والنصوص والتحكم ومطابقة الأنماط",
@@ -1379,6 +1483,7 @@ export const courseCatalog: Course[] = [
       "DDL قيود ومفاتيح وDML وUPSERT بأمان",
       "تطبيع وفهارس EXPLAIN ومعاملات ACID",
       "مشروع متجر إنتاجي وأمن حقن وشهادة إتمام",
+      "SQL تحليلي متقدم: مؤشرات KPI وأفواج Cohort وقمع Funnel وإطارات نوافذ",
     ],
     roadmapEn: [
       "Relational model, keys, and an SQLite store database",
@@ -1389,8 +1494,14 @@ export const courseCatalog: Course[] = [
       "DDL constraints and keys, safe DML and UPSERT",
       "Normalization, EXPLAIN indexes, ACID transactions",
       "Production store capstone, injection security, certificate",
+      "Advanced analytical SQL: KPIs, cohorts, funnels, window frames",
     ],
-    lessons: [...sqlUnit1Lessons, ...sqlUnit2Lessons, ...sqlUnit3Lessons],
+    lessons: [
+      ...sqlUnit1Lessons,
+      ...sqlUnit2Lessons,
+      ...sqlUnit3Lessons,
+      ...sqlUnit4Lessons,
+    ],
   },
   {
     slug: "web-security",
@@ -1577,6 +1688,7 @@ export const courseCatalog: Course[] = [
       "قواعد ونسخ مقفلة ومرونة وأمن كلفة",
       "وضعية CSPM وكشف واستجابة وامتثال وثقة معدومة",
       "مراجعة معمارية ومشروع منطقة هبوط بروبرك 100 وشهادة",
+      "تعمّق تطبيقي: نائب مرتبك وحدود صلاحيات وقفل كائنات ومختبرا Azure وGCP وجنائيات سحابية وkubectl",
     ],
     roadmapEn: [
       "Shared responsibility, landing zones, IAM, least privilege",
@@ -1587,12 +1699,52 @@ export const courseCatalog: Course[] = [
       "Databases, locked backups, resilience, cost security",
       "CSPM posture, detection, response, compliance, zero trust",
       "Architecture review and landing-zone capstone, 100-point rubric, certificate",
+      "Applied deep dive: confused deputy, permission boundaries, Object Lock, Azure/GCP labs, cloud forensics, kubectl",
     ],
     lessons: [
       ...cloudSecurityUnit1Lessons,
       ...cloudSecurityUnit2Lessons,
       ...cloudSecurityUnit3Lessons,
+      ...cloudSecurityUnit4Lessons,
     ],
+  },
+  {
+    slug: "identity-access-management",
+    code: "IAM",
+    playgroundMode: "readonly",
+    languageLabel: "Identity / OAuth · OIDC · SAML · Entra ID",
+    titleAr:
+      "إدارة الهوية والوصول (Identity and Access Management): من أول تسجيل دخول إلى تصميم IAM مؤسسي مدقق",
+    titleEn:
+      "Identity and Access Management: From Your First Sign-In to an Audited Enterprise IAM Design",
+    descriptionAr:
+      "مسار جامعي متخصص في إدارة الهوية والوصول ضمن عائلة الأمن السيبراني بعد مدخل الأمن السيبراني وأمن تطبيقات الويب، دفاعي وبمختبرات مصرحة فقط: مفاهيم هوية ومصادقة وتفويض ومحاسبة، كلمات مرور وسياسات حديثة وتخزين Argon2id بملح وفلفل، MFA وأنواعه وإرهاقه واستعادته، FIDO2 وpasskeys مقاومة للتصيد، دخول موحد وجلسات آمنة، نماذج RBAC وABAC وReBAC، ثم OAuth 2.0 بتدفقاته وPKCE ورموزه ونطاقاته، OpenID Connect ورمز الهوية، SAML واتحاد المؤسسات، LDAP وKerberos في سياق الهوية، أمن Active Directory وMicrosoft Entra ID، وصولًا إلى PAM وخزنة وامتياز مؤقت، حوكمة هوية ودورة حياة منضم ومنتقل ومغادر، مراجعات وصول وفصل مهام، وصول مشروط بسياسات سياق، هوية ثقة معدومة وتحقق مستمر، هوية آلات وحسابات خدمة وأسرار بلا مفاتيح ثابتة، ومشروع ختامي تصميم IAM لشركة كاملة بسلّم 100 نقطة وبوابات وحدات 60% وشهادة، بتفاعلي في الدرس الأول وفيديو مقدمة مطلوب قبل النشر المرئي.",
+    descriptionEn:
+      "A university-level specialized identity and access management track in the cybersecurity family after Cybersecurity Foundations and Web Application Security, defensive and authorized-lab only: identity, authentication, authorization, and accounting concepts; modern password policy and Argon2id storage with salt and pepper; MFA types, fatigue, and recovery; phishing-resistant FIDO2 and passkeys; single sign-on and secure sessions; RBAC, ABAC, and ReBAC models; then OAuth 2.0 flows with PKCE, tokens, and scopes; OpenID Connect and ID tokens; SAML enterprise federation; LDAP and Kerberos in identity context; Active Directory and Microsoft Entra ID security; through PAM with vault and temporary privilege, identity governance and joiner-mover-leaver lifecycle, access reviews and separation of duties, conditional access context policies, zero trust identity with continuous verification, machine identity, service accounts, and secrets without static keys, and a capstone company-wide IAM design with a 100-point rubric, 60% unit gates, and a certificate, with a first-lesson interactive and an intro video required before visual publication.",
+    levelAr: "متوسط · بعد مدخل الأمن السيبراني وأمن تطبيقات الويب",
+    levelEn:
+      "Intermediate · after Cybersecurity Foundations and Web Application Security",
+    roadmapAr: [
+      "هوية ومصادقة وتفويض وكلمات مرور وتخزين آمن",
+      "MFA وFIDO2 وpasskeys ودخول موحد وجلسات",
+      "نماذج RBAC وABAC وReBAC وسياسات ككود",
+      "OAuth 2.0 وPKCE ورموز ونطاقات وموافقة",
+      "OIDC وSAML وLDAP وKerberos وAD وEntra ID",
+      "PAM وحوكمة دورة حياة ومراجعات وفصل مهام",
+      "وصول مشروط وثقة معدومة وهوية آلات وأسرار",
+      "مشروع تصميم IAM شركة بسلّم 100 وشهادة",
+    ],
+    roadmapEn: [
+      "Identity, authentication, authorization, passwords, secure storage",
+      "MFA, FIDO2, passkeys, single sign-on, sessions",
+      "RBAC, ABAC, ReBAC models and policy as code",
+      "OAuth 2.0, PKCE, tokens, scopes, consent",
+      "OIDC, SAML, LDAP, Kerberos, AD, Entra ID",
+      "PAM, lifecycle governance, reviews, separation of duties",
+      "Conditional access, zero trust, machine identity, secrets",
+      "Company IAM design capstone, 100-point rubric, certificate",
+    ],
+    lessons: [...iamUnit1Lessons, ...iamUnit2Lessons, ...iamUnit3Lessons],
   },
   {
     slug: "windows-security",
@@ -1828,6 +1980,47 @@ export const courseCatalog: Course[] = [
       ...dataStructuresUnit1Lessons,
       ...dataStructuresUnit2Lessons,
       ...dataStructuresUnit3Lessons,
+    ],
+  },
+  {
+    slug: "math-foundations",
+    code: "MATH0",
+    playgroundMode: "readonly",
+    languageLabel: "Mathematics / Python",
+    titleAr:
+      "الأساسيات الرياضية (Mathematical Foundations): من الصفر المطلق إلى بوابة الجبر الخطي والاحتمالات والتفاضل",
+    titleEn:
+      "Mathematical Foundations: From Absolute Zero to the Gate of Linear Algebra, Probability, and Calculus",
+    descriptionAr:
+      "مسار تأسيسي قبل الجامعة في عائلة الرياضيات من الصفر المطلق بلا أي خلفية، يمهّد للجبر الخطي والاحتمالات والإحصاء والتفاضل والتكامل والرياضيات المتقطعة: أعداد وخط أعداد وقيمة مطلقة، حساب وترتيب عمليات وإشارات، كسور وأعداد عشرية ونسب مئوية، نسب ومعدلات وتناسب ووحدات، متغيرات وتعبيرات وتبسيط، أسس وجذور وترميز علمي، معادلات خطية بمتغير واحد، ثم متباينات وفترات، مستوى إحداثي وميل وخطوط، أنظمة معادلات تعويضًا وحذفًا، دوال وترميزها ومجال ومدى، رسوم وتحويلات إزاحة وتمديد وانعكاس، معادلات تربيعية وقطع مكافئ وقاع، كثيرات حدود وتحليل وتعبيرات نسبية، وصولًا إلى دوال أسية ونمو واضمحلال، لوغاريتمات وقوانينها، متتاليات ومتسلسلات وسيغما، مدخل منطق وقضايا وجداول صدق، مجموعات ومخططات فن وعدّ، مثلثات ودائرة وحدة وراديان، ومشروع ختامي نمذجة من بيانات إلى نموذجين متنافسين وقرار مقيد بسلّم 100 نقطة، بأمثلة Python صغيرة مشغّلة ومخرجات حرفية ومحاكاة تفاعلية في كل درس وبوابات وحدات 60% وشهادة. فيديو مقدمة الكورس بقالب هويته مطلوب قبل فيديوهات دروسه في خطة الإنتاج.",
+    descriptionEn:
+      "A pre-university foundational track in the mathematics family from absolute zero with no background, preparing you for linear algebra, probability and statistics, calculus, and discrete mathematics: numbers, number line, and absolute value; arithmetic, order of operations, and signs; fractions, decimals, and percent; ratios, rates, proportions, and units; variables, expressions, and simplifying; powers, roots, and scientific notation; one-variable linear equations; then inequalities and intervals; coordinate plane, slope, and lines; systems of equations by substitution and elimination; functions, notation, domain, and range; graphs and transformations — shifts, stretches, reflections; quadratic equations, parabolas, and vertex; polynomials, factoring, and rational expressions; through exponential functions, growth and decay; logarithms and their rules; sequences, series, and sigma notation; an introduction to logic, propositions, and truth tables; sets, Venn diagrams, and counting; trigonometry, the unit circle, and radians; and a capstone modeling project from data to two competing models and a constrained decision with a 100-point rubric, with small runnable Python examples, literal outputs, an interactive simulation in every lesson, 60% unit gates, and a certificate. The course intro video in its identity template is required before its lesson videos in the production plan.",
+    levelAr: "من الصفر المطلق · بلا متطلب سابق",
+    levelEn: "From absolute zero · no prerequisite",
+    roadmapAr: [
+      "أعداد وخط أعداد وحساب وكسور ونسب مئوية ونسب ومعدلات",
+      "متغيرات وتعبيرات وأسس وجذور ومعادلات خطية",
+      "متباينات وفترات ومستوى إحداثي وميل وأنظمة معادلات",
+      "دوال ومجال ومدى ورسوم وتحويلات وتربيعية وكثيرات حدود",
+      "دوال أسية ونمو واضمحلال ولوغاريتمات وقوانينها",
+      "متتاليات ومتسلسلات وسيغما ومنطق ومجموعات وعدّ",
+      "مثلثات ودائرة وحدة وراديان ومتجهات أولى",
+      "مشروع نمذجة ختامي بسلّم 100 وخريطة عبور للكورسات التالية",
+    ],
+    roadmapEn: [
+      "Numbers, number line, arithmetic, fractions, percent, ratios and rates",
+      "Variables, expressions, powers, roots, and linear equations",
+      "Inequalities, intervals, coordinate plane, slope, and systems",
+      "Functions, domain and range, graphs, transformations, quadratics, polynomials",
+      "Exponential functions, growth and decay, logarithms and their rules",
+      "Sequences, series, sigma, logic, sets, and counting",
+      "Trigonometry, unit circle, radians, and first vectors",
+      "Capstone modeling project with a 100-point rubric and crossing map",
+    ],
+    lessons: [
+      ...mathFoundationsUnit1Lessons,
+      ...mathFoundationsUnit2Lessons,
+      ...mathFoundationsUnit3Lessons,
     ],
   },
   {
@@ -2074,6 +2267,43 @@ export const courseCatalog: Course[] = [
       ...dataAnalysisUnit2Lessons,
       ...dataAnalysisUnit3Lessons,
     ],
+  },
+  {
+    slug: "excel-data-analysis",
+    code: "Excel",
+    playgroundMode: "readonly",
+    languageLabel: "Microsoft Excel / Power Query / DAX",
+    titleAr:
+      "تحليل البيانات بـExcel (Excel for Data Analysis): من أول خلية (First Cell) إلى لوحة أعمال (Business Dashboard)",
+    titleEn:
+      "Excel for Data Analysis: From Your First Cell to a Business Dashboard",
+    descriptionAr:
+      "كورس من الصفر تمامًا في عائلة تحليل وهندسة البيانات، موجة البيانات الأولى: ما الجدول الإلكتروني واختيار الأداة بصدق بين Excel المدفوع وExcel للويب وLibreOffice Calc وGoogle Sheets المجانيين وحدود Power Query وPower Pivot وDAX فيها، واجهة وخلايا ومراجع نسبية ومطلقة، صيغ حسابية وتجميعية SUMIFS ومنطقية IF وIFS ونصوص وتواريخ، بحث XLOOKUP وINDEX/MATCH وVLOOKUP ومقارنتها، تنسيق شرطي وتحقق بيانات وحماية، جداول Excel بمراجع مهيكلة وفرز وفلترة وSUBTOTAL، جداول محورية PivotTables وPivotCharts ومقطّعات Slicers وخطوط زمنية، رسوم بيانية باختيار السؤال ومحاور صادقة، ثم Power Query استيرادًا وتنظيفًا قابلًا للتكرار ودمج إلحاق وضم بأنواع ربط، Power Pivot ونمذجة علاقات وقائع وأبعاد ومدخل DAX بقياسات وCALCULATE، لوحات KPI تفاعلية بسرد قرار، أتمتة ماكرو وVBA بحدود أمن صادقة وبدائل Office Scripts، ومشروع ختامي لوحة أعمال كاملة من ملفات خام إلى توصية بسلّم تقييم 100 نقطة، بمحاكاة تفاعلية للدرس الأول والمحاور وPower Query وبوابات وحدات 60% وشهادة.",
+    descriptionEn:
+      "A true zero-beginner course in the data analysis and engineering family, first data wave: what a spreadsheet is and honestly choosing between paid Excel, Excel for the web, and free LibreOffice Calc and Google Sheets with their Power Query, Power Pivot, and DAX limits; interface, cells, relative and absolute references; arithmetic and SUMIFS aggregation, IF/IFS logic, text and date functions; XLOOKUP, INDEX/MATCH, and VLOOKUP compared; conditional formatting, data validation, and protection; Excel Tables with structured references, sorting, filtering, and SUBTOTAL; PivotTables, PivotCharts, slicers, and timelines; charts chosen by question with honest axes; then Power Query repeatable import and cleaning, append and merge joins, Power Pivot relationship modelling of facts and dimensions, a DAX intro with measures and CALCULATE, interactive KPI dashboards with decision narrative, macro/VBA automation with honest security limits and Office Scripts alternatives, and a complete business-dashboard capstone from raw files to recommendation with a 100-point rubric, interactive simulations for the first lesson, pivots, and Power Query, 60% unit gates, and a certificate.",
+    levelAr: "من الصفر إلى متوسط",
+    levelEn: "Zero beginner to intermediate",
+    roadmapAr: [
+      "من الصفر: أداة وواجهة وخلايا ومراجع نسبية ومطلقة",
+      "صيغ حسابية ومنطقية ونصوص وتواريخ وبحث XLOOKUP",
+      "تنسيق شرطي وتحقق وجداول Excel وفرز وفلترة",
+      "PivotTables وPivotCharts ومقطّعات ورسوم صادقة",
+      "Power Query استيراد وتنظيف ودمج إلحاق وضم",
+      "Power Pivot علاقات وDAX قياسات وCALCULATE",
+      "لوحات KPI تفاعلية وأتمتة ماكرو بحدود أمن",
+      "مشروع لوحة أعمال ختامي بسلّم 100 وشهادة",
+    ],
+    roadmapEn: [
+      "From zero: tool choice, interface, cells, relative/absolute references",
+      "Arithmetic, logic, text, date formulas and XLOOKUP",
+      "Conditional formatting, validation, Excel Tables, sort and filter",
+      "PivotTables, PivotCharts, slicers, and honest charts",
+      "Power Query import, cleaning, append and merge",
+      "Power Pivot relationships and DAX measures with CALCULATE",
+      "Interactive KPI dashboards and macro automation with security limits",
+      "Business dashboard capstone with 100-point rubric and certificate",
+    ],
+    lessons: [...excelUnit1Lessons, ...excelUnit2Lessons, ...excelUnit3Lessons],
   },
   {
     slug: "data-visualization",
@@ -2712,6 +2942,85 @@ export const courseCatalog: Course[] = [
     ],
   },
   {
+    slug: "observability",
+    code: "O11y",
+    playgroundMode: "readonly",
+    languageLabel: "OpenTelemetry / Prometheus / Grafana / PromQL",
+    titleAr:
+      "قابلية الملاحظة والمراقبة (Observability and Monitoring): من أول إشارة إلى منظومة إنتاج وحادث محاكى",
+    titleEn:
+      "Observability and Monitoring: From Your First Signal to a Production System and Simulated Incident",
+    descriptionAr:
+      "مسار عملي متخصص في قابلية الملاحظة والمراقبة ضمن عائلة DevOps والموثوقية، من الصفر إلى منظومة إنتاج: ملاحظة مقابل مراقبة وإشارات ذهبية وRED وUSE، مقاييس بأنواعها ووسوم وعددية، سجلات منظمة وربط وخصوصية، تتبع موزع وامتدادات وسياق، OpenTelemetry بAPI وSDK ومجمّع وقياس داخل الكود وأمثلة رابطة، معمارية خط قياس موثوق، ثم Prometheus بسحب ومصدّرات واكتشاف خدمات، PromQL أساسي ومتقدم بمدرّجات وقواعد تسجيل وتنبيه، Grafana بلوحات أسئلة ومتغيرات وعلامات نشر وتوفير ككود، Alertmanager بتوجيه وتجميع وتثبيط وكتم وتنبيهات أعراض إنتاجية، سجلات ELK وOpenSearch بفهرسة وILM وLoki بLogQL ووسوم، تتبع Jaeger وTempo وTraceQL وتبعيات ومقاييس امتدادات، SLI وSLO وميزانية خطأ واحتراق متعدد النوافذ، كلفة واحتفاظ وعينات رأس وذيل وخفض تجميع وضبط عددية، ملاحظة Kubernetes بطبقات عقد وحاويات وكائنات ومستوى تحكم وeBPF، استكشاف أعطال بالبيانات بمنهج عرض ونطاق وفرضية وتخفيف وتحقق، تشغيل منظومة وأمن وفحص اصطناعي وبروفايلينغ مستمر، ومشروع ختامي منظومة ملاحظة كاملة بحادث محاكى وسلّم تقييم 100 نقطة وبوابات وحدات 60% وشهادة ومحاكاة تفاعلية في الدرس الأول. فيديو مقدمة الكورس مطلوب قبل دروسه وفق خطة الفيديو.",
+    descriptionEn:
+      "A specialized hands-on observability and monitoring track in the DevOps and reliability family, from zero to a production system: observability versus monitoring with golden signals, RED and USE; metrics types, labels, and cardinality; structured correlated private logging; distributed tracing with spans and context; OpenTelemetry API, SDK, Collector, in-code instrumentation, and exemplars; reliable telemetry pipeline architecture; then Prometheus pulling, exporters, and service discovery; basic and advanced PromQL with histograms and recording/alerting rules; Grafana question dashboards, variables, deploy annotations, and provisioning as code; Alertmanager routing, grouping, inhibition, silences, and production symptom alerting; ELK/OpenSearch log indexing and ILM plus Loki LogQL labels; Jaeger/Tempo tracing, TraceQL, dependencies, and span metrics; SLI/SLO, error budget, and multi-window burn; cost, retention, head/tail sampling, downsampling, and cardinality control; Kubernetes observability across node, container, object, and control-plane layers plus eBPF; data-driven troubleshooting by symptom, scope, hypothesis, mitigation, and verification; platform operations, security, synthetic checks, and continuous profiling; and a complete observability-system capstone with simulated incident, 100-point rubric, 60% unit gates, certificate, and an interactive simulation in the first lesson. A course intro video is required before its lessons per the video plan.",
+    levelAr: "من الصفر إلى إنتاجي · يفيد خبرة تشغيل أو تطوير خدمات",
+    levelEn:
+      "Zero to production · service operations or development experience helps",
+    roadmapAr: [
+      "ملاحظة مقابل مراقبة وإشارات ذهبية وركائز ثلاث (Observability vs Monitoring)",
+      "مقاييس وسجلات وتتبع وOpenTelemetry وقياس مترابط (Pillars and OpenTelemetry)",
+      "Prometheus وPromQL وGrafana وتنبيهات إنتاجية (Prometheus, Grafana, Alerting)",
+      "ELK وOpenSearch وLoki وJaeger وTempo (Logs and Traces Backends)",
+      "SLI وSLO واحتراق وكلفة وعينات واحتفاظ (SLO, Burn, Cost, Sampling)",
+      "Kubernetes واستكشاف أعطال وتشغيل وأمن وفحص اصطناعي (Kubernetes, Incidents, Platform)",
+      "مشروع منظومة كاملة بحادث محاكى وسلّم 100 وشهادة (Capstone and Rubric)",
+    ],
+    roadmapEn: [
+      "Observability versus monitoring, golden signals, three pillars",
+      "Metrics, logs, traces, OpenTelemetry, correlated instrumentation",
+      "Prometheus, PromQL, Grafana, production alerting",
+      "ELK, OpenSearch, Loki, Jaeger, Tempo backends",
+      "SLI, SLO, burn, cost, sampling, retention",
+      "Kubernetes, troubleshooting, platform ops, security, synthetic checks",
+      "Complete-system capstone with simulated incident, rubric 100, certificate",
+    ],
+    lessons: [
+      ...observabilityUnit1Lessons,
+      ...observabilityUnit2Lessons,
+      ...observabilityUnit3Lessons,
+    ],
+  },
+  {
+    slug: "ansible",
+    code: "Ansible",
+    playgroundMode: "readonly",
+    languageLabel: "Ansible / YAML / Jinja2",
+    titleAr:
+      "أتمتة الخوادم وإدارة الإعدادات بـAnsible: من أول ping إلى منصة خوادم إنتاجية (Ansible Configuration Management)",
+    titleEn:
+      "Ansible Configuration Management: From First Ping to a Production Server Platform",
+    descriptionAr:
+      "مسار عملي من الصفر المطلق في أتمتة الخوادم وإدارة الإعدادات بـAnsible: لماذا البنية التحتية ككود والانحراف وعدم التكرار المؤذي، تثبيت وأول ping بلا وكيل عبر SSH، YAML وansible.cfg، مخزون مضيفين ومجموعات، أوامر فورية ووحدات، playbooks وbecome بأقل صلاحية، وحدات أساسية للملفات والحزم والخدمات والمستخدمين، تشغيل آمن بفحص وفرق ووسوم وتحديد، متغيرات وgroup_vars وregister وأسبقية، حقائق وشروط when، حلقات وكتل ومعالجة أخطاء، قوالب Jinja2 ومرشحات، معالجات وإشعار إعادة تشغيل، أدوار قابلة لإعادة الاستخدام، مجموعات Galaxy بمتطلبات مثبتة، أسرار Vault مع no_log، مخزون ديناميكي سحابي بالوسوم، مدخل AWX بقوالب مهام وRBAC، اختبار ansible-lint وMolecule، أنابيب CI ونشر متدحرج وأداء، استكشاف أعطال وتحصين أمني، ومشروع ختامي منصة إدارة خوادم ويب كاملة بروبرك 100 نقطة، بأمثلة YAML سهلة مشروحة سطرًا سطرًا ومخرجات حرفية ومحاكاة تفاعلية وبوابات وحدات 60% وشهادة. فيديو مقدمة الكورس مطلوب لاحقًا قبل دروسه في خط إنتاج الفيديو.",
+    descriptionEn:
+      "A hands-on track from absolute zero in server automation and configuration management with Ansible: why Infrastructure as Code, drift, and idempotency; install and first agentless ping over SSH; YAML and ansible.cfg; host and group inventory; ad-hoc commands and modules; playbooks and least-privilege become; core modules for files, packages, services, and users; safe runs with check, diff, tags, and limit; variables, group_vars, register, and precedence; facts and when conditions; loops, blocks, and error handling; Jinja2 templates and filters; handlers and restart notification; reusable roles; Galaxy collections with pinned requirements; Vault secrets with no_log; tag-built dynamic cloud inventory; an AWX introduction with job templates and RBAC; ansible-lint and Molecule testing; CI pipelines, rolling deployment, and performance; troubleshooting and security hardening; and a complete web server management platform capstone with a 100-point rubric, with easy YAML examples explained line by line, literal outputs, interactive simulation, 60% unit gates, and a certificate. A course intro video is required later before its lessons in the video production pipeline.",
+    levelAr: "من الصفر إلى إنتاجي · بلا خلفية سابقة",
+    levelEn: "Zero to production · no prior background",
+    roadmapAr: [
+      "لماذا IaC وأول ping وYAML والمخزون (Why IaC, First Ping, YAML, Inventory)",
+      "أوامر فورية وplaybooks ووحدات أساسية وتشغيل آمن (Ad-hoc, Playbooks, Core Modules, Safe Runs)",
+      "متغيرات وحقائق وشروط وحلقات وكتل (Variables, Facts, Conditions, Loops, Blocks)",
+      "قوالب Jinja2 ومعالجات وأدوار وGalaxy (Templates, Handlers, Roles, Galaxy)",
+      "Vault ومخزون ديناميكي وAWX (Vault, Dynamic Inventory, AWX)",
+      "اختبار Molecule وCI/CD ونشر متدحرج (Molecule, CI/CD, Rolling Deployment)",
+      "استكشاف أعطال وتحصين ومشروع منصة خوادم (Troubleshooting, Hardening, Capstone)",
+    ],
+    roadmapEn: [
+      "Why IaC, first ping, YAML, and inventory",
+      "Ad-hoc commands, playbooks, core modules, and safe runs",
+      "Variables, facts, conditions, loops, and blocks",
+      "Jinja2 templates, handlers, roles, and Galaxy",
+      "Vault, dynamic inventory, and AWX",
+      "Molecule testing, CI/CD, and rolling deployment",
+      "Troubleshooting, hardening, and server-platform capstone",
+    ],
+    lessons: [
+      ...ansibleUnit1Lessons,
+      ...ansibleUnit2Lessons,
+      ...ansibleUnit3Lessons,
+    ],
+  },
+  {
     slug: "agile",
     code: "Agile",
     playgroundMode: "readonly",
@@ -3058,6 +3367,47 @@ export const courseCatalog: Course[] = [
       "Complete miniature-computer capstone, 100-point rubric, certificate",
     ],
     lessons: [...archUnit1Lessons, ...archUnit2Lessons, ...archUnit3Lessons],
+  },
+  {
+    slug: "assembly-fundamentals",
+    code: "ASM",
+    playgroundMode: "readonly",
+    languageLabel: "Assembly / x86-64 & ARM64",
+    titleAr:
+      "أساسيات لغة التجميع (Assembly Fundamentals): من دورة جلب وفك وتنفيذ إلى مكتبة مختبرة ومقاسة",
+    titleEn:
+      "Assembly Fundamentals: From Fetch-Decode-Execute to a Tested, Measured Library",
+    descriptionAr:
+      "مسار جامعي في لغة التجميع بمدخل فهم آلة يخدم C والمترجمات والأمن الدفاعي، على x86-64 أساسًا مع مقارنة ARM64: دورة جلب وفك وتنفيذ وأول دالة تجمع سجلين، تمثيل بيانات ست عشري ومتمم ثنائي وترتيب بايتات وتوسيع إشارة، سجلات وأحجام فرعية، تعليمات حساب ومنطق وإزاحات وأعلام، ذاكرة وأنماط عنونة وRIP-relative، ثم مقارنة وقفز موقع وغير موقع، حلقات ومصفوفات وقراءة مخرجات مترجم -O2، مكدس ومنطقة حمراء، نداءات واتفاقية System V ومحاذاة، إطارات ومحليات، نصوص وبنى وحشو محاذاة، وصولًا إلى نداءات نظام لينكس write وexit بلا مكتبة، أدوات nasm وgcc وobjdump وreadelf وقراءة ELF، ربط بـC باتجاهين وقراءة -O0 مقابل -O2، تصحيح gdb وأمان دفاعي NX وكناري وASLR في مختبرات مصرحة، SIMD وأداء وقياس، ومشروع ختامي مكتبة تجميع وبرنامج سطر أوامر باختبارات آلية وسلّم 100 نقطة، بمحاكاة تنفيذ تعليمات تفاعلية في الدرس الأول وبوابات وحدات 60% وشهادة، وأمثلة مجمعة ومشغلة فعليًا بـgcc حيث صرح بذلك.",
+    descriptionEn:
+      "A university-level assembly track with a machine-understanding entry serving C, compilers, and defensive security, primarily x86-64 with ARM64 comparison: fetch-decode-execute and a first register-add function, hex data representation, two's complement, byte order and sign extension, registers and sub-sizes, arithmetic, logic, shifts and flags, memory addressing modes and RIP-relative, then signed vs unsigned comparison and jumps, loops and arrays reading -O2 compiler output, stack and red zone, calls, System V convention and alignment, frames and locals, strings, structs and alignment padding, through Linux syscalls write and exit without libc, nasm, gcc, objdump, readelf tools and ELF reading, two-way C interop reading -O0 vs -O2, gdb debugging and defensive NX, canary and ASLR security in authorised labs, SIMD performance and measurement, and a capstone assembly library and CLI with automated tests and a 100-point rubric, an interactive instruction-execution simulation in lesson one, 60% unit gates, a certificate, and examples actually assembled and run with gcc where stated.",
+    levelAr: "من الصفر في التجميع إلى متوسط متقدم",
+    levelEn: "From zero in assembly to upper-intermediate",
+    roadmapAr: [
+      "جلب وفك وتنفيذ وأول دالة تجمع سجلين",
+      "تمثيل بيانات وسجلات x86-64 ومقارنة ARM64",
+      "تعليمات وأعلام وعنونة ذاكرة وRIP-relative",
+      "قفز وحلقات ومصفوفات وقراءة مخرجات مترجم",
+      "مكدس ونداءات واتفاقية System V وإطارات",
+      "نصوص وبنى ونداءات نظام وأدوات ELF",
+      "ربط C وتصحيح وأمان دفاعي وSIMD وقياس",
+      "مشروع مكتبة وCLI مختبر بسلم 100 وشهادة",
+    ],
+    roadmapEn: [
+      "Fetch-decode-execute and first register-add function",
+      "Data representation, x86-64 registers, ARM64 comparison",
+      "Instructions, flags, memory addressing, RIP-relative",
+      "Jumps, loops, arrays, reading compiler output",
+      "Stack, calls, System V convention, frames",
+      "Strings, structs, syscalls, ELF tools",
+      "C interop, debugging, defensive security, SIMD, measurement",
+      "Tested library and CLI capstone, 100-point rubric, certificate",
+    ],
+    lessons: [
+      ...assemblyUnit1Lessons,
+      ...assemblyUnit2Lessons,
+      ...assemblyUnit3Lessons,
+    ],
   },
   {
     slug: "logic",
@@ -3519,6 +3869,48 @@ export const courseCatalog: Course[] = [
       ...systemDesignUnit1Lessons,
       ...systemDesignUnit2Lessons,
       ...systemDesignUnit3Lessons,
+    ],
+  },
+  {
+    slug: "network-security",
+    code: "NetSec",
+    playgroundMode: "readonly",
+    languageLabel: "Network Security / Wireshark · pfSense · Suricata · Zeek",
+    titleAr:
+      "هندسة أمن الشبكات (Network Security): من أول حزمة في مختبر معزول إلى شبكة شركة مدققة",
+    titleEn:
+      "Network Security Engineering: From Your First Packet in an Isolated Lab to an Audited Company Network",
+    descriptionAr:
+      "مسار جامعي متخصص في هندسة أمن الشبكات ضمن عائلة الأمن السيبراني يبدأ من الصفر المطلق بلا خلفية وكل مصطلح مشروح عند أول ظهوره، وتدريبه العملي في مختبرات مصرحة أو معزولة فقط صراحة: ما الشبكة والحزمة ومختبر افتراضي معزول وأول ping، طبقات OSI/TCP-IP وسطح هجوم كل طبقة، عنونة وCIDR وتقسيم وVLAN، رؤية الحزم بـWireshark وtcpdump بفلاتر ومخرجات حرفية، هجمات ARP وDHCP وDNS دفاعيًا وحمايات محول ونمذجة تهديد STRIDE، ثم جدار حالتي وpfSense بمناطق وسجلات وNGFW بتطبيق وهوية وفحص TLS بوعي، تجزئة وDMZ وتجزئة دقيقة ضد حركة جانبية، تحكم وصول NAC و802.1X وRADIUS وشهادات، لاسلكي WPA3 ومؤسسات وفصل ضيوف، كشف IDS/IPS وقواعد Snort وSuricata بسجلات EVE وZeek بسجلات بروتوكول، VPN وIPsec موقعًا لموقع ووصول عن بعد WireGuard وOpenVPN وZTNA وMFA، أمن DNS بـDNSSEC وDoH/DoT وفلترة وبريد SPF وDKIM وDMARC، تخفيف DDoS بحافة CDN/Anycast وWAF، مراقبة SNMP وNetFlow وSIEM، تحصين محولات وموجهات SSH وAAA، استجابة حوادث شبكة باحتواء وحفظ دليل، ومشروع ختامي تصميم شبكة شركة آمنة وتدقيقها بروبرك 100 نقطة واختبارات قبول، بمحاكاة تفاعلية لكل درس وبوابات وحدات 60% وشهادة إتمام تحضيري. فيديو مقدمة الكورس مطلوب إنتاجيًا قبل دروسه وموثق في متتبع الإكمال حتى يجهز.",
+    descriptionEn:
+      "A university-level network security engineering track in the cybersecurity family starting from absolute zero with every term explained at first use, hands-on practice only in explicitly authorized or isolated labs: what a network and packet are, an isolated virtual lab and first ping; OSI/TCP-IP layers and each layer's attack surface; addressing, CIDR, subnetting, and VLANs; packet visibility with Wireshark and tcpdump, filters, and literal outputs; ARP/DHCP/DNS attacks defensively, switch protections, and STRIDE threat modeling; then stateful firewall and pfSense zones/logs, NGFW application/identity and conscious TLS inspection, segmentation, DMZ, and microsegmentation against lateral movement, NAC 802.1X/RADIUS/certificates, WPA3 enterprise wireless and guest separation, IDS/IPS detection with Snort rules, Suricata EVE logs, and Zeek protocol logs, site-to-site VPN/IPsec and remote access WireGuard/OpenVPN/ZTNA/MFA, DNS security with DNSSEC, DoH/DoT, filtering and email SPF/DKIM/DMARC, DDoS mitigation with CDN/Anycast/WAF edge, SNMP/NetFlow/SIEM monitoring, switch/router hardening with SSH/AAA, network incident response with containment and evidence preservation, and a capstone designing and auditing a secure company network with a 100-point rubric and acceptance tests, an interactive simulation in every lesson, 60% unit gates, and a preparatory completion certificate. A course intro video is required in production before its lessons and tracked in the completion tracker until ready.",
+    levelAr: "من الصفر إلى متخصص · بلا خلفية سابقة",
+    levelEn: "Zero to specialist · no prior background",
+    roadmapAr: [
+      "أول حزمة ومختبر معزول وطبقات وسطح هجوم وعنونة وVLAN",
+      "Wireshark وtcpdump رؤية حزم وهجمات بروتوكول ونمذجة تهديد",
+      "جدار حالتي وpfSense وNGFW تطبيق وهوية وفحص TLS",
+      "تجزئة وDMZ ودقيقة وNAC ‏802.1X ولاسلكي WPA3",
+      "IDS/IPS وSnort وSuricata EVE وZeek سجلات بروتوكول",
+      "VPN/IPsec وWireGuard وOpenVPN وZTNA وMFA",
+      "DNSSEC وبريد SPF/DKIM/DMARC وDDoS ومراقبة SIEM",
+      "تحصين أجهزة واستجابة حوادث ومشروع شبكة مدققة روبرك 100",
+    ],
+    roadmapEn: [
+      "First packet, isolated lab, layers, attack surface, addressing, VLANs",
+      "Wireshark/tcpdump packet visibility, protocol attacks, threat modeling",
+      "Stateful firewall, pfSense, NGFW application/identity, TLS inspection",
+      "Segmentation, DMZ, microsegmentation, NAC 802.1X, WPA3 wireless",
+      "IDS/IPS, Snort, Suricata EVE, Zeek protocol logs",
+      "VPN/IPsec, WireGuard, OpenVPN, ZTNA, MFA",
+      "DNSSEC, email SPF/DKIM/DMARC, DDoS, SIEM monitoring",
+      "Device hardening, incident response, audited-network capstone rubric 100",
+    ],
+    lessons: [
+      ...networkSecurityUnit1Lessons,
+      ...networkSecurityUnit2Lessons,
+      ...networkSecurityUnit3Lessons,
+      ...networkSecurityUnit4Lessons,
     ],
   },
   {

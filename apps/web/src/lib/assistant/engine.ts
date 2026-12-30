@@ -363,6 +363,20 @@ const GOAL_PATHS: { keywords: string[]; slugs: string[] }[] = [
     ],
   },
   {
+    keywords: [
+      "devops",
+      "مراقبه",
+      "ملاحظه",
+      "observability",
+      "monitoring",
+      "prometheus",
+      "grafana",
+      "تنبيهات",
+      "sre",
+    ],
+    slugs: ["linux", "docker", "kubernetes", "observability"],
+  },
+  {
     keywords: ["بيانات", "data", "database", "قواعد", "sql", "تحليل"],
     slugs: ["python", "sql", "computer-science-foundations"],
   },

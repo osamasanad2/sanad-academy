@@ -103,6 +103,15 @@ export default async function DashboardPage() {
     "web-performance",
     "dart",
     "graphql",
+    "math-foundations",
+    "network-security",
+    "ansible",
+    "tailwind-css",
+    "c-programming",
+    "excel-data-analysis",
+    "identity-access-management",
+    "assembly-fundamentals",
+    "observability",
   ] as const;
   const courses: DashboardCourseSummary[] = coreSlugs.map((slug) => {
     const modules = getCourseModules(slug);

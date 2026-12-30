@@ -221,6 +221,46 @@ export const webSecurityUnit3Part2Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "أدوات ملموسة: Burp Suite وOWASP ZAP وSemgrep وTrivy على مختبر محلي",
+          en: "Concrete tools: Burp Suite, OWASP ZAP, Semgrep, and Trivy on a local lab",
+        },
+        paragraphs: {
+          ar: [
+            "Burp Suite (نسخته المجتمعية Community مجانية) وOWASP ZAP (مجاني مفتوح المصدر) وسيطان (Proxy) يجلسان بين متصفحك وتطبيقك: يريان كل طلب واستجابة، ويتيحان إيقاف الطلب وتعديله وإعادة إرساله. سير عمل سهل خطوة خطوة على تطبيق تدريب محلي مثل OWASP Juice Shop أو DVWA يعمل على جهازك: شغّل التطبيق محليًا، واضبط متصفحًا منفصلًا للمختبر على وسيط 127.0.0.1 منفذ 8080، وحدّد النطاق (Scope) على localhost فقط حتى لا يلمس الوسيط أي موقع آخر، ثم تصفح التطبيق بحسابَي اختبار تصنعهما أنت، وأعد إرسال طلب «عرض فاتورتي» من الحساب الأول برقم فاتورة الحساب الثاني داخل مختبرك: الاستجابة الصحيحة رفض 403 أو 404، وأي نجاح يعني كسر تحكم وصول تصلحه وتعيد اختباره. مختبرات PortSwigger Web Security Academy المجانية تدربك على النمط نفسه داخل بيئاتها المصممة للتدريب.",
+            "ZAP يضيف مسحًا آليًا: فحصه الأساسي (Baseline Scan) يزحف على تطبيقك المحلي ويفحص الترويسات والكوكيز دون هجوم نشط، وهو بداية آمنة في CI؛ الفحص النشط (Active Scan) يرسل مدخلات عدائية الشكل فلا يوجه إلا لتطبيق تملكه أو مختبر مصرح. وعلى جانب الكود: Semgrep وCodeQL أداتا SAST تبحثان في شيفرتك عن أنماط خطرة، وDependabot وTrivy أداتا SCA تفحصان مكتباتك وصور حاوياتك ضد ثغرات معروفة. الماسح يقترح والإنسان يحقق: كل نتيجة تُقرأ في سياقها وتُصلح من جذرها أو تُستثنى بموعد وسبب مكتوبين.",
+            "اقرأ مخرجات curl سطرًا سطرًا: ‏HTTP/1.1 200 OK يعني الخادم رد بنجاح. ‏Content-Security-Policy ترويسة تخبر المتصفح من أين يسمح بتحميل السكربتات، وقيمتها هنا default-src 'self' تعني «من موقعي فقط». ‏X-Content-Type-Options: nosniff تمنع المتصفح من تخمين نوع الملف خلاف ما أعلنه الخادم. ‏Set-Cookie تحمل HttpOnly فلا يقرؤها JavaScript، وSameSite=Lax فلا ترسل مع أغلب الطلبات القادمة من مواقع أخرى. غياب أي سطر من هذه في تطبيقك قائمة إصلاح فورية تبدأ بها قبل أي مسح عميق.",
+          ],
+          en: [
+            "Burp Suite (its Community edition is free) and OWASP ZAP (free and open source) are proxies that sit between your browser and your app: they show every request and response and let you pause a request, modify it, and resend it. An easy step-by-step workflow on a local training app such as OWASP Juice Shop or DVWA running on your machine: start the app locally, point a separate lab browser at the proxy 127.0.0.1 port 8080, set the scope to localhost only so the proxy touches no other site, browse the app with two test accounts you create, then resend the first account's 'view my invoice' request with the second account's invoice number inside your lab: the correct response is a 403 or 404 refusal, and any success is broken access control to fix and retest. PortSwigger's free Web Security Academy labs train the same pattern inside environments built for training.",
+            "ZAP adds automated scanning: its baseline scan crawls your local app and checks headers and cookies without active attack, a safe CI starting point; its active scan sends hostile-shaped inputs, so aim it only at an app you own or an authorized lab. On the code side, Semgrep and CodeQL are SAST tools searching your code for dangerous patterns, and Dependabot and Trivy are SCA tools checking your libraries and container images against known flaws. The scanner proposes and the human verifies: every finding is read in context and fixed at its root or excepted with a written reason and expiry date.",
+            "Read the curl output line by line: HTTP/1.1 200 OK means the server answered successfully. Content-Security-Policy tells the browser where scripts may load from, and default-src 'self' here means 'from my site only'. X-Content-Type-Options: nosniff stops the browser guessing a file type different from what the server declared. Set-Cookie carries HttpOnly so JavaScript cannot read it, and SameSite=Lax so it is not sent with most cross-site requests. Any of these lines missing from your app is an immediate fix list to start with before any deep scan.",
+          ],
+        },
+        code: {
+          language: "bash",
+          snippet:
+            "# تطبيقك أو مختبرك المحلي فقط\ncurl -sI http://localhost:3000",
+          explanation: {
+            ar: "‏curl أداة طلبات HTTP من الطرفية، و-s تعني صامت بلا شريط تقدم، و-I تعني «الترويسات فقط دون جسم الصفحة»، والعنوان تطبيقك المحلي على المنفذ 3000. بداية سهلة قبل فتح Burp أو ZAP.",
+            en: "curl makes HTTP requests from the terminal, -s means silent with no progress bar, -I means 'headers only, no page body', and the address is your local app on port 3000. An easy start before opening Burp or ZAP.",
+          },
+          expectedOutput:
+            "HTTP/1.1 200 OK\nContent-Security-Policy: default-src 'self'\nX-Content-Type-Options: nosniff\nSet-Cookie: session=abc123; HttpOnly; SameSite=Lax; Path=/",
+        },
+        callout: {
+          kind: "security",
+          title: {
+            ar: "أمن: النطاق المكتوب قبل أي فحص نشط",
+            en: "Security: written scope before any active scan",
+          },
+          body: {
+            ar: "الفحص النشط وإعادة إرسال الطلبات المعدلة اختبار اختراق، لا فضولًا بريئًا: لا يوجه إلا لتطبيق تملكه، أو مختبر تدريب مصمم لذلك، أو نطاق مكتوب مصرح بحدود ومواعيد. حدّد Scope في Burp وZAP على هدفك المختبري قبل أول طلب.",
+            en: "Active scanning and resending modified requests are penetration testing, not innocent curiosity: aim them only at an app you own, a training lab built for it, or a written authorized scope with boundaries and times. Set the scope in Burp and ZAP to your lab target before the first request.",
+          },
+        },
+      },
     ],
     pitfalls: [
       {

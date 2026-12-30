@@ -47,9 +47,10 @@ export const courseCatalogMap: CourseDomain[] = [
       {
         slug: "tailwind-css",
         code: "Tailwind",
-        titleAr: "Tailwind CSS وأنظمة التصميم",
-        titleEn: "Tailwind CSS and design systems",
-        status: "planned",
+        titleAr: "تصميم الواجهات بـTailwind CSS",
+        titleEn: "Interface Design with Tailwind CSS",
+        status: "available",
+        href: "/courses/tailwind-css",
       },
       {
         slug: "javascript",
@@ -256,9 +257,10 @@ export const courseCatalogMap: CourseDomain[] = [
       {
         slug: "c-programming",
         code: "C",
-        titleAr: "لغة C بعمق: مؤشرات وذاكرة وأنظمة",
-        titleEn: "C in depth: pointers, memory, and systems",
-        status: "planned",
+        titleAr: "لغة C بعمق (C in Depth)",
+        titleEn: "C in depth",
+        status: "available",
+        href: "/courses/c-programming",
       },
       {
         slug: "cpp",
@@ -376,9 +378,12 @@ export const courseCatalogMap: CourseDomain[] = [
       {
         slug: "assembly-fundamentals",
         code: "ASM",
-        titleAr: "أساسيات لغة التجميع وفهم الآلة",
-        titleEn: "Assembly fundamentals and understanding the machine",
-        status: "planned",
+        titleAr:
+          "أساسيات لغة التجميع (Assembly Fundamentals): من دورة جلب وفك وتنفيذ إلى مكتبة مختبرة ومقاسة",
+        titleEn:
+          "Assembly Fundamentals: From Fetch-Decode-Execute to a Tested, Measured Library",
+        status: "available",
+        href: "/courses/assembly-fundamentals",
       },
     ],
   },
@@ -394,9 +399,12 @@ export const courseCatalogMap: CourseDomain[] = [
       {
         slug: "math-foundations",
         code: "MATH0",
-        titleAr: "التأسيس الرياضي",
-        titleEn: "Mathematical foundations",
-        status: "planned",
+        titleAr:
+          "الأساسيات الرياضية (Mathematical Foundations): من الصفر المطلق إلى بوابة الجبر الخطي والاحتمالات والتفاضل",
+        titleEn:
+          "Mathematical Foundations: From Absolute Zero to the Gate of Linear Algebra, Probability, and Calculus",
+        status: "available",
+        href: "/courses/math-foundations",
       },
       {
         slug: "discrete-math",
@@ -608,16 +616,22 @@ export const courseCatalogMap: CourseDomain[] = [
       {
         slug: "network-security",
         code: "NetSec",
-        titleAr: "هندسة أمن الشبكات",
-        titleEn: "Network security engineering",
-        status: "planned",
+        titleAr:
+          "هندسة أمن الشبكات (Network Security): من أول حزمة في مختبر معزول إلى شبكة شركة مدققة",
+        titleEn:
+          "Network security engineering: from your first packet in an isolated lab to an audited company network",
+        status: "available",
+        href: "/courses/network-security",
       },
       {
         slug: "identity-access-management",
         code: "IAM",
-        titleAr: "إدارة الهوية والوصول (IAM)",
-        titleEn: "Identity and access management (IAM)",
-        status: "planned",
+        titleAr:
+          "إدارة الهوية والوصول (Identity and Access Management): من أول تسجيل دخول إلى تصميم IAM مؤسسي مدقق",
+        titleEn:
+          "Identity and access management: from your first sign-in to an audited enterprise IAM design",
+        status: "available",
+        href: "/courses/identity-access-management",
       },
       {
         slug: "blue-team-detection",
@@ -726,9 +740,12 @@ export const courseCatalogMap: CourseDomain[] = [
       {
         slug: "excel-data-analysis",
         code: "Excel",
-        titleAr: "تحليل البيانات بـExcel",
-        titleEn: "Data analysis with Excel",
-        status: "planned",
+        titleAr:
+          "تحليل البيانات بـExcel (Excel for Data Analysis): من أول خلية (First Cell) إلى لوحة أعمال (Business Dashboard)",
+        titleEn:
+          "Excel for Data Analysis: From your first cell to a business dashboard",
+        status: "available",
+        href: "/courses/excel-data-analysis",
       },
       {
         slug: "data-analysis",
@@ -1051,16 +1068,22 @@ export const courseCatalogMap: CourseDomain[] = [
       {
         slug: "ansible",
         code: "Ansible",
-        titleAr: "Ansible وإدارة الإعدادات",
-        titleEn: "Ansible and configuration management",
-        status: "planned",
+        titleAr:
+          "أتمتة الخوادم وإدارة الإعدادات بـAnsible (Ansible Configuration Management)",
+        titleEn:
+          "Ansible configuration management: from first ping to a production server platform",
+        status: "available",
+        href: "/courses/ansible",
       },
       {
         slug: "observability",
-        code: "Observe",
-        titleAr: "المراقبة والسجلات وقابلية الملاحظة",
-        titleEn: "Observability: metrics, logs, and tracing",
-        status: "planned",
+        code: "O11y",
+        titleAr:
+          "قابلية الملاحظة والمراقبة (Observability and Monitoring): من أول إشارة إلى منظومة إنتاج وحادث محاكى",
+        titleEn:
+          "Observability and Monitoring: From your first signal to a production system and simulated incident",
+        status: "available",
+        href: "/courses/observability",
       },
       {
         slug: "platform-engineering",
