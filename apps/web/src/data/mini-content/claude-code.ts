@@ -7,38 +7,40 @@ export const claudeCodeBodies: Record<string, MiniLessonBody> = {
   intro: {
     explanationAr: [
       "هذا البرنامج المكثف مدخل عملي إلى أداتين من شركة Anthropic كثيرًا ما يُخلط بينهما: Claude، المساعد العام الذي تحاوره لتفهم وتكتب وتحلل وتخطط، وClaude Code، وكيل البرمجة المتخصص الذي يعمل داخل مشروعك الحقيقي فيقرأ ملفاته ويعدّل الشيفرة ويشغّل الأوامر والاختبارات. الهدف ليس حفظ تعريفات، بل أن تخرج بقدرة واضحة على اختيار الأداة المناسبة لكل مهمة، واستخدامها من الجوال والمتصفح، وربط عمل الوكيل بـGitHub بأمان، ثم أتمتة ما يتكرر دون أن تفقد السيطرة.",
-      "يتكون البرنامج من أربعة دروس مركزة بعد هذا المدخل، وكل درس ينتهي بتمرين تطبقه فورًا، لأن المهارة هنا تُبنى بالممارسة لا بالمشاهدة وحدها. ستبدأ بالفرق بين الأداتين ومتى تستخدم كل واحدة، ثم سير عمل متنقل يبدأ من الجوال ويُستكمل من المتصفح، ثم ربط Claude Code بـGitHub بحيث تكون كل مهمة في فرع مستقل وطلب دمج تراجعه قبل الاعتماد، وأخيرًا الأتمتة الآمنة للنشر والفحوصات والتقارير والتنبيهات. طوال الطريق تبقى أنت القائد: الأداة تقترح وتنفذ، وأنت تراجع وتقرر.",
+      "يتكون البرنامج من خمسة عشر درسًا بعد هذا المدخل بمستويات متدرجة: مبتدئ يفهم كيف يعمل الوكيل ويثبّته ويعرف خططه وكلفته ويستخدمه من الجوال، ومتوسط يتقن CLAUDE.md وإدارة السياق والتخطيط والتنفيذ واختبار الكود المولّد وGit ومراجعة طلبات الدمج، ومتقدم يوظّف الوكلاء الفرعيين والأوامر والمهارات وhooks وMCP والأذونات والأمن، واحترافي يبني CI/CD والأتمتة وينتهي بمشاريع وPortfolio وتقييم. كل درس ينتهي بتمرين تطبقه فورًا، لأن المهارة هنا تُبنى بالممارسة لا بالمشاهدة وحدها. وطوال الطريق تبقى أنت القائد: الأداة تقترح وتنفذ، وأنت تراجع وتقرر، ولا اعتماد أعمى على كود مولّد أبدًا. أساسك المؤسس الذي يعمق هذه الأداة هو كورسات Git وLinux وهندسة البرمجيات في المنصة.",
     ],
     explanationEn: [
       "This intensive program is a practical introduction to two tools from Anthropic that are often confused: Claude, the general assistant you talk to in order to understand, write, analyze, and plan, and Claude Code, the specialized coding agent that works inside your real project, reading its files, editing code, and running commands and tests. The goal is not to memorize definitions, but to leave with a clear ability to choose the right tool for each task, use it from your phone and browser, connect the agent's work to GitHub safely, and then automate what repeats without losing control.",
-      "The program consists of four focused lessons after this introduction, and every lesson ends with an exercise you apply immediately, because this skill is built by practice, not by watching alone. You will start with the difference between the two tools and when to use each, then a mobile workflow that begins on your phone and continues in the browser, then connecting Claude Code to GitHub so every task lives on its own branch with a pull request you review before approving, and finally safe automation for deployment, checks, reports, and alerts. Throughout, you remain the leader: the tool proposes and executes, and you review and decide.",
+      "The program consists of fifteen lessons after this introduction in graduated levels: beginner, understanding how the agent works, installing it, knowing its plans and cost, and using it from your phone; intermediate, mastering CLAUDE.md, context management, planning, execution, testing generated code, Git, and pull-request review; advanced, employing subagents, commands, skills, hooks, MCP, permissions, and security; and professional, building CI/CD and automation and ending with projects, a portfolio, and assessment. Every lesson ends with an exercise you apply immediately, because this skill is built by practice, not by watching alone. Throughout, you remain the leader: the tool proposes and executes, you review and decide, and never approve generated code blindly. Your founding base deepening this tool is the platform's Git, Linux, and software-engineering courses.",
     ],
     prompt: {
       titleAr: "برومبت حرفي جاهز للنسخ",
       titleEn: "A literal copy-ready prompt",
-      textAr: "اشرح لي بمثال من مشروعي [وصف المشروع]: ما الذي أطلبه من Claude في المحادثة، وما الذي أطلبه من Claude Code داخل الملفات؟ أعطني ٣ أمثلة لكل واحد.",
-      textEn: "Explain with an example from my project [project description]: what do I ask Claude in chat, and what do I ask Claude Code inside the files? Give me 3 examples of each.",
+      textAr:
+        "اشرح لي بمثال من مشروعي [وصف المشروع]: ما الذي أطلبه من Claude في المحادثة، وما الذي أطلبه من Claude Code داخل الملفات؟ أعطني ٣ أمثلة لكل واحد.",
+      textEn:
+        "Explain with an example from my project [project description]: what do I ask Claude in chat, and what do I ask Claude Code inside the files? Give me 3 examples of each.",
     },
     sections: [
       {
-        headingAr: "خريطة البرنامج: أربعة دروس، نتيجة واحدة",
-        headingEn: "The program map: four lessons, one outcome",
+        headingAr: "خريطة البرنامج: أربعة مستويات، نتيجة واحدة",
+        headingEn: "The program map: four levels, one outcome",
         paragraphsAr: [
-          "الدرس الأول يرسم الحد الفاصل بين Claude وClaude Code: الأول عقل تستشيره في المحادثة، والثاني مهندس يعمل معك داخل ملفات المشروع. هذا التمييز وحده يوفر عليك أكثر الإحباطات شيوعًا، مثل توقع تنفيذ فعلي من محادثة عامة، أو إضاعة قوة الوكيل في أسئلة شرح بسيطة. الدرس الثاني ينقل هذا الفهم إلى حياتك اليومية: تلتقط الفكرة من جوالك قبل أن تضيع، وتحوّلها إلى خطة وطلبات واضحة، ثم تنفذ وتراجع من المتصفح بشاشة أكبر، وتتابع النتائج من أي جهاز.",
-          "الدرس الثالث يضيف شبكة الأمان: ربط المشروع بـGitHub بحيث يعمل الوكيل في فرع مستقل لكل مهمة، ويعرض طلب الدمج كل تغيير لمراجعتك، وتتحقق الاختبارات قبل الدمج، ويصبح الرجوع عن أي خطأ أمرًا بسيطًا. أما الدرس الرابع فيحوّل ما تعلمته إلى نظام يعمل عنك: نشر تلقائي بعد كل دمج معتمد، وفحوصات جودة قبل النشر، وتقارير دورية جاهزة، وتنبيه فوري عند الفشل، كل ذلك بمراقبتك وحدود واضحة للصلاحيات.",
+          "المستوى المبتدئ يرسم الحد الفاصل بين Claude وClaude Code وكيف يعمل الوكيل داخليًا، ثم التثبيت الرسمي والخطط والكلفة بلا غموض، ثم سير عمل متنقل من الجوال إلى المتصفح. والمستوى المتوسط يبني إشرافك الهندسي: تعليمات مشروع دائمة في CLAUDE.md، وإدارة سياق نظيفة رخيصة، وتخطيط يُراجع قبل تنفيذ، واختبار كود مولّد بلا اعتماد أعمى، وGit وطلبات دمج تعرض كل تغيير لمراجعتك.",
+          "والمستوى المتقدم يوسّع قدرتك بحدود: وكلاء فرعيون بسياق معزول وتفويض متوازٍ، وأوامر ومهارات وhooks تجعل سير عملك قابلًا لإعادة الاستخدام، وتكاملات MCP تصل الوكيل بأدواتك وبياناتك بصلاحيات ضيقة، وأذونات وأمن وخصوصية تحمي أسرارك من الخطأ وحقن البرومبت. والمستوى الاحترافي ينقل كل ذلك إلى فريقك ومهنتك: CI/CD ببوابات جودة ومراجعة وكيل، وأتمتة مجدولة مراقبة، وسبعة مشاريع متدرجة ومعرض أعمال موثّق وتقييم نظري وعملي يثبت كفاءتك مشرفًا على وكيل.",
         ],
         paragraphsEn: [
-          "The first lesson draws the line between Claude and Claude Code: the first is a mind you consult in conversation, the second is an engineer who works with you inside the project's files. This distinction alone spares you the most common frustrations, such as expecting real execution from a general chat, or wasting the agent's power on simple explanation questions. The second lesson moves this understanding into your daily life: you capture the idea on your phone before it is lost, turn it into a plan and clear requests, then execute and review in the browser on a larger screen, and follow the results from any device.",
-          "The third lesson adds the safety net: connecting the project to GitHub so the agent works on a separate branch for each task, the pull request shows every change for your review, tests verify before merging, and undoing any mistake becomes simple. The fourth lesson turns what you learned into a system that works for you: automatic deployment after every approved merge, quality checks before release, ready periodic reports, and an instant alert on failure, all under your monitoring and with clear limits on permissions.",
+          "The beginner level draws the line between Claude and Claude Code and how the agent works inside, then official installation, plans, and cost without ambiguity, then a mobile workflow from phone to browser. The intermediate level builds your engineering supervision: permanent project instructions in CLAUDE.md, clean cheap context management, planning reviewed before execution, testing generated code without blind trust, and Git with pull requests showing every change for your review.",
+          "The advanced level expands your capability within boundaries: subagents with isolated context and parallel delegation, commands, skills, and hooks making your workflow reusable, MCP integrations connecting the agent to your tools and data with narrow permissions, and permissions, security, and privacy protecting your secrets from error and prompt injection. The professional level carries all of this into your team and career: CI/CD with quality gates and agent review, monitored scheduled automation, and seven graduated projects, a documented portfolio, and theory-plus-practice assessment proving your competence supervising an agent.",
         ],
         stepsAr: [
-          "شاهد الدروس بالترتيب، ولا تقفز إلى الأتمتة قبل فهم الفرق بين الأداتين وربط GitHub.",
+          "ادرس بالترتيب مستوى بعد مستوى، ولا تقفز إلى الوكلاء الفرعيين وMCP قبل إتقان التخطيط والاختبار وGit.",
           "طبّق تمرين كل درس فورًا على مشروع صغير حقيقي أو تجريبي، لا على أمثلة نظرية فقط.",
           "دوّن قراراتك وملاحظاتك داخل محادثة المشروع نفسها لتجدها عند العودة بعد أيام.",
           "بعد إكمال البرنامج، تابع في كورسات أكاديمية سند الكاملة للتعمق حتى الاحتراف.",
         ],
         stepsEn: [
-          "Watch the lessons in order, and do not jump to automation before understanding the difference between the tools and the GitHub connection.",
+          "Study in order, level by level, and do not jump to subagents and MCP before mastering planning, testing, and Git.",
           "Apply each lesson's exercise immediately on a small real or practice project, not only on theoretical examples.",
           "Record your decisions and notes inside the project conversation itself so you find them when you return days later.",
           "After finishing the program, continue with Sanad Academy's full courses to go deeper toward professional level.",
@@ -70,24 +72,24 @@ export const claudeCodeBodies: Record<string, MiniLessonBody> = {
       },
     ],
     pitfallsAr: [
-      "مشاهدة الدروس الأربعة دفعة واحدة دون تطبيق، فتتبخر المهارة قبل أن تتحول إلى عادة.",
+      "مشاهدة الدروس كلها دفعة واحدة دون تطبيق، فتتبخر المهارة قبل أن تتحول إلى عادة.",
       "البدء بمشروع ضخم وحساس بدل مشروع صغير آمن للتجربة والخطأ والتعلم.",
       "اعتبار الوكيل بديلًا عن الفهم والمراجعة، واعتماد تغييراته دون قراءتها أو اختبارها.",
     ],
     pitfallsEn: [
-      "Watching all four lessons at once without applying them, so the skill evaporates before it becomes a habit.",
+      "Watching all the lessons at once without applying them, so the skill evaporates before it becomes a habit.",
       "Starting with a huge, sensitive project instead of a small, safe one for experimenting, erring, and learning.",
       "Treating the agent as a substitute for understanding and review, approving its changes without reading or testing them.",
     ],
     takeawaysAr: [
       "Claude للمحادثة والفهم والتخطيط، وClaude Code للتنفيذ داخل مشروعك الحقيقي.",
-      "أربعة دروس بالترتيب: الفرق، الجوال والمتصفح، GitHub، ثم الأتمتة الآمنة.",
+      "ستة عشر درسًا بأربعة مستويات: مبتدئ ومتوسط ومتقدم واحترافي حتى المشاريع والتقييم.",
       "كل درس ينتهي بتمرين فوري؛ طبّقه قبل الانتقال إلى الدرس التالي.",
       "أنت القائد دائمًا: الأداة تنفذ، وأنت تراجع وتقرر وتعتمد.",
     ],
     takeawaysEn: [
       "Claude is for conversation, understanding, and planning; Claude Code is for execution inside your real project.",
-      "Four lessons in order: the difference, phone and browser, GitHub, then safe automation.",
+      "Sixteen lessons in four levels: beginner, intermediate, advanced, and professional through projects and assessment.",
       "Every lesson ends with an immediate exercise; do it before moving to the next lesson.",
       "You are always the leader: the tool executes, and you review, decide, and approve.",
     ],
@@ -104,8 +106,10 @@ export const claudeCodeBodies: Record<string, MiniLessonBody> = {
     prompt: {
       titleAr: "برومبت حرفي جاهز للنسخ",
       titleEn: "A literal copy-ready prompt",
-      textAr: "مهمتي التالية: [المهمة]. هل تناسب Claude أم Claude Code؟ برّر في سطرين، ثم اكتب البرومبت الجاهز الذي ألصقه في الأداة المناسبة.",
-      textEn: "My next task: [the task]. Does it suit Claude or Claude Code? Justify in two lines, then write the ready prompt I paste into the right tool.",
+      textAr:
+        "مهمتي التالية: [المهمة]. هل تناسب Claude أم Claude Code؟ برّر في سطرين، ثم اكتب البرومبت الجاهز الذي ألصقه في الأداة المناسبة.",
+      textEn:
+        "My next task: [the task]. Does it suit Claude or Claude Code? Justify in two lines, then write the ready prompt I paste into the right tool.",
     },
     sections: [
       {
@@ -135,22 +139,74 @@ export const claudeCodeBodies: Record<string, MiniLessonBody> = {
           headersAr: ["وجه المقارنة", "Claude", "Claude Code"],
           headersEn: ["Aspect", "Claude", "Claude Code"],
           rowsAr: [
-            ["طبيعته", "مساعد عام للمحادثة والكتابة والتحليل", "وكيل برمجة متخصص يعمل داخل المشروع"],
-            ["أين يعمل؟", "في المتصفح وتطبيق الجوال داخل محادثة", "داخل ملفات مشروعك وبنيته الحقيقية"],
-            ["معرفته بمشروعك", "ما تخبره به أو ترفقه في المحادثة", "يقرأ بنية المشروع وملفاته بنفسه"],
-            ["ماذا ينتج؟", "نصوص وشروح واقتراحات تنقلها بنفسك", "تعديلات فعلية في الملفات مع تشغيل أوامر واختبارات"],
-            ["التحقق", "لا يشغّل شيفرتك؛ التحقق مسؤوليتك", "يشغّل البناء والاختبارات ويعرض النتائج"],
-            ["الأنسب له", "الفهم والتخطيط والكتابة واتخاذ القرار", "البناء والإصلاح وإعادة التنظيم داخل مشروع قائم"],
+            [
+              "طبيعته",
+              "مساعد عام للمحادثة والكتابة والتحليل",
+              "وكيل برمجة متخصص يعمل داخل المشروع",
+            ],
+            [
+              "أين يعمل؟",
+              "في المتصفح وتطبيق الجوال داخل محادثة",
+              "داخل ملفات مشروعك وبنيته الحقيقية",
+            ],
+            [
+              "معرفته بمشروعك",
+              "ما تخبره به أو ترفقه في المحادثة",
+              "يقرأ بنية المشروع وملفاته بنفسه",
+            ],
+            [
+              "ماذا ينتج؟",
+              "نصوص وشروح واقتراحات تنقلها بنفسك",
+              "تعديلات فعلية في الملفات مع تشغيل أوامر واختبارات",
+            ],
+            [
+              "التحقق",
+              "لا يشغّل شيفرتك؛ التحقق مسؤوليتك",
+              "يشغّل البناء والاختبارات ويعرض النتائج",
+            ],
+            [
+              "الأنسب له",
+              "الفهم والتخطيط والكتابة واتخاذ القرار",
+              "البناء والإصلاح وإعادة التنظيم داخل مشروع قائم",
+            ],
             ["دورك معه", "تحاور وتسأل وتقرر", "تكلّف وتراجع كل تغيير وتعتمد"],
           ],
           rowsEn: [
-            ["Nature", "A general assistant for conversation, writing, and analysis", "A specialized coding agent working inside the project"],
-            ["Where it works", "In the browser and phone app, inside a chat", "Inside your project's real files and structure"],
-            ["Knowledge of your project", "What you tell it or attach in the conversation", "Reads the project's structure and files itself"],
-            ["What it produces", "Text, explanations, and suggestions you carry over yourself", "Actual edits in files, plus running commands and tests"],
-            ["Verification", "Does not run your code; verification is on you", "Runs builds and tests and shows the results"],
-            ["Best for", "Understanding, planning, writing, and deciding", "Building, fixing, and reorganizing inside an existing project"],
-            ["Your role", "Converse, ask, and decide", "Assign, review every change, and approve"],
+            [
+              "Nature",
+              "A general assistant for conversation, writing, and analysis",
+              "A specialized coding agent working inside the project",
+            ],
+            [
+              "Where it works",
+              "In the browser and phone app, inside a chat",
+              "Inside your project's real files and structure",
+            ],
+            [
+              "Knowledge of your project",
+              "What you tell it or attach in the conversation",
+              "Reads the project's structure and files itself",
+            ],
+            [
+              "What it produces",
+              "Text, explanations, and suggestions you carry over yourself",
+              "Actual edits in files, plus running commands and tests",
+            ],
+            [
+              "Verification",
+              "Does not run your code; verification is on you",
+              "Runs builds and tests and shows the results",
+            ],
+            [
+              "Best for",
+              "Understanding, planning, writing, and deciding",
+              "Building, fixing, and reorganizing inside an existing project",
+            ],
+            [
+              "Your role",
+              "Converse, ask, and decide",
+              "Assign, review every change, and approve",
+            ],
           ],
         },
       },
@@ -216,13 +272,16 @@ export const claudeCodeBodies: Record<string, MiniLessonBody> = {
     prompt: {
       titleAr: "برومبت حرفي جاهز للنسخ",
       titleEn: "A literal copy-ready prompt",
-      textAr: "أنا على جوالي الآن. حوّل هذه الفكرة إلى خطة تنفيذ أستكملها من المتصفح لاحقًا: [الفكرة]. اكتب الهدف والخطوات والأسئلة المفتوحة في قائمة قصيرة قابلة للنسخ.",
-      textEn: "I am on my phone now. Turn this idea into an execution plan I continue from the browser later: [the idea]. Write the goal, steps, and open questions as a short copy-ready list.",
+      textAr:
+        "أنا على جوالي الآن. حوّل هذه الفكرة إلى خطة تنفيذ أستكملها من المتصفح لاحقًا: [الفكرة]. اكتب الهدف والخطوات والأسئلة المفتوحة في قائمة قصيرة قابلة للنسخ.",
+      textEn:
+        "I am on my phone now. Turn this idea into an execution plan I continue from the browser later: [the idea]. Write the goal, steps, and open questions as a short copy-ready list.",
     },
     sections: [
       {
         headingAr: "سير العمل المتنقل: الجوال للانطلاق، والمتصفح للعمق",
-        headingEn: "The mobile workflow: phone for launching, browser for depth",
+        headingEn:
+          "The mobile workflow: phone for launching, browser for depth",
         paragraphsAr: [
           "لكل جهاز دوره الطبيعي في هذا السير. الجوال هو أداة الالتقاط والمتابعة: تسجل الفكرة فورًا قبل نسيانها، وتطرح سؤالًا سريعًا، وتطلب تلخيصًا لما وصلت إليه، وتراجع نتيجة أو توافق على خطوة تالية وأنت بعيد عن مكتبك. أما المتصفح على شاشة أكبر فهو أداة المراجعة العميقة: قراءة الخطة كاملة، ومقارنة البدائل، ومراجعة التغييرات الطويلة، واتخاذ القرارات التي تحتاج إلى تركيز. حين تحترم هذا التقسيم، لا تعود الشاشة الصغيرة عائقًا، لأنك لا تطلب منها ما لا يناسبها.",
           "المحطات الأربع تسير هكذا: اكتب الفكرة كما هي دون تجميل أو ترتيب، فالالتقاط السريع أهم من الصياغة الجميلة؛ ثم اطلب من Claude تحويلها إلى خطة مرتبة بخطوات صغيرة مرتبة بالأولوية؛ ثم نفّذ خطوة واحدة كل مرة واطلب تأكيد إتمامها قبل الانتقال؛ وأخيرًا راجع النتيجة ووثّق قراراتك وسببها داخل المحادثة. التوثيق هو سر الاستمرارية: جملة واحدة تشرح لماذا اخترت هذا الطريق توفر عليك إعادة التفكير كله عند عودتك بعد أسبوع.",
@@ -304,8 +363,10 @@ export const claudeCodeBodies: Record<string, MiniLessonBody> = {
     prompt: {
       titleAr: "برومبت حرفي جاهز للنسخ",
       titleEn: "A literal copy-ready prompt",
-      textAr: "اعمل على مهمة [المهمة] في فرع مستقل، شغّل الفحوص، ثم افتح طلب دمج بوصف واضح. لا تدمج إلى main ولا تنشر شيئًا قبل مراجعتي وموافقتي.",
-      textEn: "Work on [the task] on a separate branch, run the checks, then open a pull request with a clear description. Do not merge to main or deploy anything before my review and approval.",
+      textAr:
+        "اعمل على مهمة [المهمة] في فرع مستقل، شغّل الفحوص، ثم افتح طلب دمج بوصف واضح. لا تدمج إلى main ولا تنشر شيئًا قبل مراجعتي وموافقتي.",
+      textEn:
+        "Work on [the task] on a separate branch, run the checks, then open a pull request with a clear description. Do not merge to main or deploy anything before my review and approval.",
     },
     sections: [
       {
@@ -394,8 +455,10 @@ export const claudeCodeBodies: Record<string, MiniLessonBody> = {
     prompt: {
       titleAr: "برومبت حرفي جاهز للنسخ",
       titleEn: "A literal copy-ready prompt",
-      textAr: "اقترح أتمتة آمنة واحدة لمشروعي [المشروع]: ما الذي يعمل تلقائيًا، ما الذي يبقى بموافقتي، وكيف يصلني تنبيه عند الفشل. ابدأ بالأصغر قيمةً.",
-      textEn: "Suggest one safe automation for my project [the project]: what runs automatically, what stays behind my approval, and how I get alerted on failure. Start with the smallest valuable one.",
+      textAr:
+        "اقترح أتمتة آمنة واحدة لمشروعي [المشروع]: ما الذي يعمل تلقائيًا، ما الذي يبقى بموافقتي، وكيف يصلني تنبيه عند الفشل. ابدأ بالأصغر قيمةً.",
+      textEn:
+        "Suggest one safe automation for my project [the project]: what runs automatically, what stays behind my approval, and how I get alerted on failure. Start with the smallest valuable one.",
     },
     sections: [
       {
@@ -438,7 +501,8 @@ export const claudeCodeBodies: Record<string, MiniLessonBody> = {
       },
       {
         headingAr: "المراقبة والتنبيهات: أتمتة لا تنام عن أخطائها",
-        headingEn: "Monitoring and alerts: automation that does not sleep on its errors",
+        headingEn:
+          "Monitoring and alerts: automation that does not sleep on its errors",
         paragraphsAr: [
           "الأتمتة دون مراقبة وعد كاذب بالراحة؛ فهي قد تفشل بصمت أسابيع بينما تظن أن كل شيء يعمل. لذلك كل أتمتة تبنيها تحتاج ثلاثة عناصر: سجل واضح لكل تنفيذ يبين متى عملت وماذا أنتجت، وتنبيه فوري عند الفشل يصلك في مكان تراه فعلًا، ومراجعة دورية قصيرة تتأكد فيها أن النتائج ما زالت صحيحة وذات قيمة. التنبيه الجيد لا يقول «حدث خطأ» فقط، بل يحدد المهمة وسبب الفشل والخطوة التالية المقترحة، فتعالج المشكلة في دقائق بدل البحث عنها.",
           "الأمان جزء أصيل من المراقبة: امنح كل أتمتة أقل صلاحية تحتاجها فقط، واحفظ المفاتيح والأسرار في مخزن اعتماد آمن لا داخل الشيفرة أو المستودع، وراجع دوريًا ما تملكه كل مهمة من صلاحيات وألغِ ما لم يعد لازمًا. واحتفظ دائمًا بزر إيقاف واضح تستطيع به تعطيل أي أتمتة فورًا عند سلوك غير متوقع، دون أن ينهار بقية النظام. من يملك المراقبة والتنبيه والإيقاف يستطيع التوسع في الأتمتة بثقة، ومن يفتقدها يبني مخاطرة متنامية.",
