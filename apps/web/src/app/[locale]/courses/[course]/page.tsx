@@ -4,7 +4,9 @@ import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/ui/container";
 import { ModuleRoadmap } from "@/components/course/module-roadmap";
 import { BilingualTitle } from "@/components/course/bilingual-title";
+import { LessonVideo } from "@/components/course/lesson-video";
 import { courseCatalog } from "@/data/course-catalog";
+import { getLessonVideoId } from "@/data/lesson-videos";
 import {
   getCourseLessonsSummary,
   getCourseModules,
@@ -28,6 +30,7 @@ export default async function CourseRoadmapPage({
 
   const ar = locale === "ar";
   const t = await getTranslations("CourseRoadmap");
+  const introVideoId = getLessonVideoId(course.slug, "intro");
   const modules = getCourseModules(course.slug);
   const lessonsSummary = getCourseLessonsSummary(course.slug);
   const totalHours = Math.round(
@@ -69,6 +72,15 @@ export default async function CourseRoadmapPage({
             </Link>
           )}
         </header>
+
+        {introVideoId ? (
+          <LessonVideo
+            heading={t("introVideoTitle")}
+            title={t("introVideoTitle")}
+            videoId={introVideoId}
+            watchLabel={t("watchOnYoutube")}
+          />
+        ) : null}
 
         <section className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {[
