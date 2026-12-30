@@ -7,17 +7,19 @@ export const vibeCodingBodies: Record<string, MiniLessonBody> = {
   intro: {
     explanationAr: [
       "هذا البرنامج المكثف بوابتك العملية إلى طريقة جديدة في بناء المشاريع الرقمية: أن تصف ما تريد بلغة طبيعية واضحة، فيكتب نموذج ذكاء اصطناعي الشيفرة وينظم الملفات، بينما تتولى أنت التوجيه والمراجعة والاختبار واتخاذ القرار. لا يعني ذلك أن البرمجة أصبحت بلا فهم، بل أن نقطة البداية تغيرت؛ فبدل أن تنتظر شهورًا من تعلم الصياغة قبل أول نتيجة، تبدأ بمشروع صغير حقيقي، وتتعلم المفاهيم أثناء بنائه، وتكتشف بنفسك أين تحتاج إلى تعمق لاحق. وكل ذلك ممكن من هاتفك، لأن المحادثة والمراجعة والنشر ومتابعة الأتمتة لا تتطلب بالضرورة حاسوبًا محمولًا ولا بيئة تطوير معقدة على جهازك.",
-      "يتكون البرنامج من ثلاثة دروس تطبيقية بعد هذا التمهيد، وكل درس ينتهي بنتيجة ملموسة لا بمعلومات نظرية فقط. في الدرس الأول تفهم معنى فايب كودينج وأصل المصطلح وتكتب أول طلب ناجح لبناء صفحة. وفي الثاني تحول فكرتك إلى خطة أقسام، وتبني موقعًا على مراحل، وترفعه إلى GitHub وتنشره برابط حقيقي تشاركه مع الآخرين. وفي الثالث تربط مشروعك بـGitHub وتفعّل النشر التلقائي والمهام المجدولة، فيصبح التعديل الواحد كافيًا لتحديث موقعك دون خطوات يدوية متكررة. هذا برنامج مكثف للانطلاق، لا بديل كامل عن تعلم البرمجة بعمق؛ قيمته أنه يمنحك نتيجة سريعة وأساسًا صحيحًا يسهّل عليك بعدها اختيار مسارك في دورات أكاديمية سند الكاملة.",
+      "يتكون البرنامج من 16 درسًا بمستويات متدرجة (تمهيدي، مبتدئ، متوسط، متقدم، احترافي)، وكل درس ينتهي بنتيجة ملموسة لا بمعلومات نظرية فقط. تبدأ بمعنى فايب كودينج وحدوده بصدق، ثم تحويل الفكرة إلى مواصفة، وهندسة برومبت البرمجة وتعليمات الوكلاء، ومقارنة أدوات مثل Cursor وWindsurf وReplit وLovable وBolt بقدراتها وخططها الحالية، وبناء واجهة متجاوبة مرتبطة بكورسات HTML وCSS وJavaScript، ونشر موقع برابط حقيقي، وسير عمل Git وGitHub، ثم الخادم وقاعدة البيانات وAPIs والمصادقة المرتبطة بكورسات Backend، والفحص والاختبار ومراجعة الكود المولّد، وأمنه، وإعادة هيكلته، والوكلاء المتعددين وذاكرة المشروع، والنشر والمراقبة، وتنتهي بمشاريع Portfolio متدرجة وتقييم ومهارات عمل. هذا برنامج مكثف متكامل، لا بديل كامل عن تعلم البرمجة بعمق؛ قيمته أنه يمنحك نتائج حقيقية وأساسًا صحيحًا يسهّل عليك بعدها اختيار مسارك في كورسات أكاديمية سند الكاملة.",
     ],
     explanationEn: [
       "This intensive program is your practical entry into a new way of building digital projects: you describe what you want in clear natural language, an AI model writes the code and organizes the files, and you handle direction, review, testing, and decisions. That does not mean programming no longer requires understanding; it means the starting point has changed. Instead of waiting through months of syntax before your first result, you start with a small real project, learn the concepts while building it, and discover for yourself where you need to go deeper later. All of this is possible from your phone, because chatting, reviewing, publishing, and monitoring automation do not necessarily require a laptop or a complex development environment on your device.",
-      "The program consists of three hands-on lessons after this introduction, and each lesson ends with a tangible result rather than theory alone. In the first lesson you understand what vibe coding means, where the term came from, and how to write your first successful request to build a page. In the second you turn your idea into a section plan, build a site in stages, push it to GitHub, and publish it with a real link you can share. In the third you connect your project to GitHub and enable automatic deployment and scheduled tasks, so a single change is enough to update your site without repeated manual steps. This is an intensive launchpad, not a complete substitute for learning programming in depth; its value is a quick result and a sound foundation that makes it easier to choose your path in Sanad Academy's full courses afterward.",
+      "The program consists of 16 lessons at graduated levels (orientation, beginner, intermediate, advanced, professional), and each lesson ends with a tangible result rather than theory alone. You start with what vibe coding means and its honest limits, then turning an idea into a specification, prompt engineering for coding and agent instructions, comparing tools such as Cursor, Windsurf, Replit, Lovable, and Bolt with their current capabilities and plans, building a responsive frontend linked to the HTML, CSS, and JavaScript courses, publishing a site with a real link, the Git and GitHub workflow, then backend, databases, APIs, and authentication linked to the backend courses, debugging, testing, and reviewing generated code, its security, refactoring it, multi-agent work and project memory, deployment and monitoring, and you finish with graduated portfolio projects, assessment, and work skills. This is a complete intensive program, not a full substitute for learning programming in depth; its value is real results and a sound foundation that makes it easier to choose your path in Sanad Academy's full courses afterward.",
     ],
     prompt: {
       titleAr: "برومبت حرفي جاهز للنسخ",
       titleEn: "A literal copy-ready prompt",
-      textAr: "أريد بناء [وصف التطبيق في سطر] وأنا مبتدئ. قبل كتابة أي كود: اسألني ٥ أسئلة فقط لتحديد النطاق، ثم اعرض خطة من ٥ خطوات صغيرة قابلة للمراجعة، وانتظر موافقتي قبل التنفيذ.",
-      textEn: "I want to build [one-line app description] and I am a beginner. Before writing any code: ask me only 5 questions to fix the scope, then show a plan of 5 small reviewable steps, and wait for my approval before implementing.",
+      textAr:
+        "أريد بناء [وصف التطبيق في سطر] وأنا مبتدئ. قبل كتابة أي كود: اسألني ٥ أسئلة فقط لتحديد النطاق، ثم اعرض خطة من ٥ خطوات صغيرة قابلة للمراجعة، وانتظر موافقتي قبل التنفيذ.",
+      textEn:
+        "I want to build [one-line app description] and I am a beginner. Before writing any code: ask me only 5 questions to fix the scope, then show a plan of 5 small reviewable steps, and wait for my approval before implementing.",
     },
     sections: [
       {
@@ -36,25 +38,59 @@ export const vibeCodingBodies: Record<string, MiniLessonBody> = {
         headingAr: "خارطة البرنامج من الفكرة إلى الأتمتة",
         headingEn: "The program map: from idea to automation",
         paragraphsAr: [
-          "الترتيب مقصود ومتدرج: تفهم الأداة أولًا، ثم تبني وتنشر، ثم تؤتمت. لو بدأت بالنشر قبل فهم كيفية صياغة الطلبات لوجدت نفسك تنشر نتيجة لا تسيطر عليها، ولو أتمتّ قبل أن يستقر مشروعك لأتمتّ الفوضى نفسها. لذلك يبني كل درس على نتيجة الدرس الذي قبله، ويُفضّل أن تطبق تمرين كل درس على المشروع نفسه من البداية إلى النهاية، فتخرج في النهاية بموقع واحد منشور ومؤتمت بدل ثلاثة أمثلة متفرقة تنساها سريعًا.",
+          "الترتيب مقصود ومتدرج بالمستويات: تفهم وتحدد المواصفة أولًا، ثم تبني الواجهة وتنشر، ثم تضيف الخادم والبيانات والمصادقة، ثم تختبر وتؤمّن وتعيد الهيكلة، ثم تدير وكلاء متعددين وتنشر وتراقب. لو بدأت بالنشر قبل فهم صياغة الطلبات لنشرت نتيجة لا تسيطر عليها، ولو أضفت مصادقة قبل فهم الخادم لنسخت إعدادات لا تستطيع الحكم عليها. لذلك يبني كل درس على نتيجة الدرس الذي قبله، ويُفضّل أن تطبق تمرين كل درس على مشروعك نفسه، فتخرج بتطبيق واحد كامل منشور ومراقب ضمن Portfolio بدل أمثلة متفرقة تنساها سريعًا.",
           "اختر منذ الآن مشروعًا صغيرًا تحبه فعلًا: صفحة تعريفية بك أو بمهارتك، أو صفحة لمنتج أو خدمة، أو صفحة تجمع روابطك وأعمالك. صِغَر المشروع هنا ميزة لا عيب؛ فهو يتيح لك إكمال الدورة كاملة من الوصف إلى النشر إلى الأتمتة، والدورة الكاملة الصغيرة تعلّمك أكثر من مشروع ضخم يتوقف في منتصفه. وبعد إتمام البرنامج تستطيع توسيع المشروع نفسه أو البدء بغيره بثقة أكبر.",
         ],
         paragraphsEn: [
-          "The order is deliberate and gradual: understand the tool first, then build and publish, then automate. If you started with publishing before understanding how to phrase requests, you would publish a result you do not control; and if you automated before your project stabilized, you would automate the chaos itself. So each lesson builds on the previous lesson's result, and it is best to apply every lesson's exercise to the same project from start to finish, ending with one published, automated site instead of three scattered examples you quickly forget.",
+          "The order is deliberate and leveled: understand and specify first, then build the frontend and publish, then add backend, data, and authentication, then test, secure, and refactor, then run multiple agents, deploy, and monitor. If you started with publishing before understanding how to phrase requests, you would publish a result you do not control; and if you added authentication before understanding the backend, you would copy settings you cannot judge. So each lesson builds on the previous lesson's result, and it is best to apply every lesson's exercise to your own project, ending with one complete published, monitored app in your portfolio instead of scattered examples you quickly forget.",
           "Choose now a small project you genuinely care about: a page about you or your skill, a page for a product or service, or a page that gathers your links and work. Smallness here is an advantage, not a flaw; it lets you complete the full cycle from description to publishing to automation, and a small complete cycle teaches you more than a huge project that stalls halfway. After finishing the program you can expand that same project or start another with greater confidence.",
         ],
         table: {
           headersAr: ["الدرس", "ماذا تفعل فيه؟", "النتيجة التي تخرج بها"],
           headersEn: ["Lesson", "What you do", "What you walk away with"],
           rowsAr: [
-            ["ما هو فايب كودينج؟", "تفهم الفكرة وتكتب أول طلب لبناء صفحة", "نسخة أولى صغيرة تراجعها وتعدّلها"],
-            ["من الفكرة إلى موقع منشور", "تخطط الأقسام وتبني على مراحل وتنشر", "رابط حقيقي تشاركه مع أي شخص"],
-            ["الأتمتة وربط GitHub", "تربط المشروع وتفعّل النشر التلقائي والجدولة", "موقع يتحدث وحده عند كل تعديل معتمد"],
+            [
+              "مبتدئ",
+              "المعنى والحدود، مواصفة الفكرة، أول بناء",
+              "مواصفة واضحة ونسخة أولى تراجعها",
+            ],
+            [
+              "متوسط",
+              "برومبت ووكلاء، أدوات، واجهة متجاوبة، نشر، Git/GitHub",
+              "موقع منشور برابط حقيقي وسجل تعديلات آمن",
+            ],
+            [
+              "متقدم",
+              "خادم وقاعدة وAPIs ومصادقة واختبار وأمن",
+              "تطبيق full-stack بمستخدمين وبيانات محمية",
+            ],
+            [
+              "احترافي",
+              "إعادة هيكلة، وكلاء متعددون، نشر ومراقبة، مشاريع وتقييم",
+              "Portfolio بمشاريع متدرجة جاهزة للعرض والعمل",
+            ],
           ],
           rowsEn: [
-            ["What is vibe coding?", "Understand the idea and write your first page request", "A small first version you review and adjust"],
-            ["From idea to published site", "Plan sections, build in stages, and publish", "A real link you can share with anyone"],
-            ["Automation and GitHub", "Connect the project and enable auto-deploy and scheduling", "A site that updates itself on every approved change"],
+            [
+              "Beginner",
+              "Meaning and limits, specifying the idea, first build",
+              "A clear spec and a first version you review",
+            ],
+            [
+              "Intermediate",
+              "Prompts and agents, tools, responsive frontend, publishing, Git/GitHub",
+              "A published site with a real link and a safe change history",
+            ],
+            [
+              "Advanced",
+              "Backend, database, APIs, authentication, testing, security",
+              "A full-stack app with users and protected data",
+            ],
+            [
+              "Professional",
+              "Refactoring, multi-agent work, deployment and monitoring, projects and assessment",
+              "A portfolio of graduated projects ready to show and sell",
+            ],
           ],
         },
       },
@@ -71,16 +107,16 @@ export const vibeCodingBodies: Record<string, MiniLessonBody> = {
         ],
         stepsAr: [
           "اختر مشروعًا صغيرًا واحدًا ستكمل به البرنامج كله، واكتب هدفه وجمهوره في سطرين.",
-          "شاهد الدرس الأول وطبّق تمرينه فورًا: اطلب نسخة أولى صغيرة ثم عدّل شيئًا واحدًا.",
-          "أكمل الدرس الثاني على المشروع نفسه حتى تنشره برابط حقيقي وتختبره بنفسك.",
-          "في الدرس الثالث اربط المشروع بـGitHub وفعّل النشر التلقائي ومهمة مجدولة واحدة.",
+          "في مستوى المبتدئ حوّل فكرتك إلى مواصفة قصيرة ثم اطلب نسخة أولى صغيرة وعدّل شيئًا واحدًا.",
+          "في المستوى المتوسط ابنِ الواجهة وانشر المشروع برابط حقيقي واربطه بـGitHub.",
+          "في المستويين المتقدم والاحترافي أضف الخادم والمصادقة والاختبار والأمن، ثم النشر التلقائي والمراقبة والمشاريع الختامية.",
           "بعد كل درس دوّن ثلاثة أسطر: ما نجح، وما أخطأ، وما ستجربه تاليًا.",
         ],
         stepsEn: [
           "Pick one small project you will carry through the whole program, and write its goal and audience in two lines.",
-          "Watch lesson one and do its exercise immediately: request a small first version, then change one thing.",
-          "Continue lesson two on the same project until you publish it with a real link and test it yourself.",
-          "In lesson three, connect the project to GitHub and enable auto-deploy plus one scheduled task.",
+          "At beginner level, turn your idea into a short spec, request a small first version, and change one thing.",
+          "At intermediate level, build the frontend, publish the project with a real link, and connect it to GitHub.",
+          "At advanced and professional levels, add backend, authentication, testing, and security, then auto-deploy, monitoring, and the final projects.",
           "After each lesson, note three lines: what worked, what went wrong, and what you will try next.",
         ],
       },
@@ -97,13 +133,13 @@ export const vibeCodingBodies: Record<string, MiniLessonBody> = {
     ],
     takeawaysAr: [
       "فايب كودينج: تصف الهدف بلغة طبيعية، فيبني النموذج الشيفرة، وأنت توجّه وتراجع وتختبر.",
-      "البرنامج ثلاث خطوات متدرجة: فهم وبناء أولي، ثم نشر برابط حقيقي، ثم أتمتة عبر GitHub.",
+      "البرنامج 16 درسًا بمستويات: مبتدئ ومتوسط ومتقدم واحترافي، من المواصفة إلى تطبيق منشور ومراقب وPortfolio.",
       "مشروع صغير مكتمل من البداية إلى النهاية يعلّمك أكثر من مشروع ضخم متوقف في منتصفه.",
       "هذا البرنامج انطلاقة سريعة وأساس صحيح، والتعمق بعده يكون في الدورات الكاملة بحسب هدفك.",
     ],
     takeawaysEn: [
       "Vibe coding: you describe the goal in natural language, the model builds the code, and you steer, review, and test.",
-      "The program has three gradual steps: understanding and a first build, then publishing with a real link, then automation via GitHub.",
+      "The program has 16 leveled lessons: beginner, intermediate, advanced, and professional, from specification to a published, monitored app and portfolio.",
       "A small project completed end to end teaches you more than a huge project stalled halfway.",
       "This program is a fast launch and a sound foundation; going deeper afterward happens in the full courses, based on your goal.",
     ],
@@ -120,8 +156,10 @@ export const vibeCodingBodies: Record<string, MiniLessonBody> = {
     prompt: {
       titleAr: "برومبت حرفي جاهز للنسخ",
       titleEn: "A literal copy-ready prompt",
-      textAr: "حوّل هذه الفكرة إلى مواصفة قصيرة: [الفكرة]. اكتب: الهدف، المستخدم، ٣ ميزات فقط للإصدار الأول، وما لن نبنيه الآن. ثم اقترح أول خطوة تنفيذ واحدة صغيرة.",
-      textEn: "Turn this idea into a short spec: [the idea]. Write: the goal, the user, only 3 features for version one, and what we will NOT build now. Then propose one small first implementation step.",
+      textAr:
+        "حوّل هذه الفكرة إلى مواصفة قصيرة: [الفكرة]. اكتب: الهدف، المستخدم، ٣ ميزات فقط للإصدار الأول، وما لن نبنيه الآن. ثم اقترح أول خطوة تنفيذ واحدة صغيرة.",
+      textEn:
+        "Turn this idea into a short spec: [the idea]. Write: the goal, the user, only 3 features for version one, and what we will NOT build now. Then propose one small first implementation step.",
     },
     sections: [
       {
@@ -136,21 +174,69 @@ export const vibeCodingBodies: Record<string, MiniLessonBody> = {
           "So new skills grow with you: phrasing clear requests, splitting work into small reviewable steps, reading and testing outputs, and describing problems precisely instead of saying «it does not work». The more you build, the more natural technical vocabulary you gain — what a section is, a button, responsiveness to screens, deployment — so your requests become sharper and your results better. That is how you learn concepts while building rather than before it, an order that motivates many learners whom long theoretical beginnings had discouraged.",
         ],
         table: {
-          headersAr: ["وجه المقارنة", "البرمجة التقليدية", "فايب كودينج المسؤول"],
-          headersEn: ["Aspect", "Traditional programming", "Responsible vibe coding"],
+          headersAr: [
+            "وجه المقارنة",
+            "البرمجة التقليدية",
+            "فايب كودينج المسؤول",
+          ],
+          headersEn: [
+            "Aspect",
+            "Traditional programming",
+            "Responsible vibe coding",
+          ],
           rowsAr: [
-            ["من يكتب الشيفرة؟", "أنت، سطرًا بسطر", "النموذج يكتب، وأنت توجّه وتراجع"],
-            ["سرعة أول نتيجة", "بعد تعلم الصياغة والأساسيات", "نسخة أولى صغيرة في وقت قصير"],
-            ["أين يتركز جهدك؟", "الصياغة وتصحيح الأخطاء الصغيرة", "الوصف الدقيق والمراجعة والاختبار"],
-            ["الفهم المطلوب", "عميق منذ البداية", "ينمو أثناء البناء، ولا غنى عنه للمراجعة"],
-            ["المخاطر", "بطء البداية وإحباط المبتدئ", "قبول شيفرة لا تفهمها إن أهملت المراجعة"],
+            [
+              "من يكتب الشيفرة؟",
+              "أنت، سطرًا بسطر",
+              "النموذج يكتب، وأنت توجّه وتراجع",
+            ],
+            [
+              "سرعة أول نتيجة",
+              "بعد تعلم الصياغة والأساسيات",
+              "نسخة أولى صغيرة في وقت قصير",
+            ],
+            [
+              "أين يتركز جهدك؟",
+              "الصياغة وتصحيح الأخطاء الصغيرة",
+              "الوصف الدقيق والمراجعة والاختبار",
+            ],
+            [
+              "الفهم المطلوب",
+              "عميق منذ البداية",
+              "ينمو أثناء البناء، ولا غنى عنه للمراجعة",
+            ],
+            [
+              "المخاطر",
+              "بطء البداية وإحباط المبتدئ",
+              "قبول شيفرة لا تفهمها إن أهملت المراجعة",
+            ],
           ],
           rowsEn: [
-            ["Who writes the code?", "You, line by line", "The model writes; you steer and review"],
-            ["Speed of first result", "After learning syntax and basics", "A small first version in a short time"],
-            ["Where your effort goes", "Syntax and fixing small errors", "Precise description, review, and testing"],
-            ["Understanding required", "Deep from the start", "Grows while building, and is essential for review"],
-            ["Risks", "Slow start and beginner frustration", "Accepting code you do not understand if you skip review"],
+            [
+              "Who writes the code?",
+              "You, line by line",
+              "The model writes; you steer and review",
+            ],
+            [
+              "Speed of first result",
+              "After learning syntax and basics",
+              "A small first version in a short time",
+            ],
+            [
+              "Where your effort goes",
+              "Syntax and fixing small errors",
+              "Precise description, review, and testing",
+            ],
+            [
+              "Understanding required",
+              "Deep from the start",
+              "Grows while building, and is essential for review",
+            ],
+            [
+              "Risks",
+              "Slow start and beginner frustration",
+              "Accepting code you do not understand if you skip review",
+            ],
           ],
         },
       },
@@ -228,8 +314,10 @@ export const vibeCodingBodies: Record<string, MiniLessonBody> = {
     prompt: {
       titleAr: "برومبت حرفي جاهز للنسخ",
       titleEn: "A literal copy-ready prompt",
-      textAr: "ابنِ صفحة هبوط عربية RTL لخدمة [الخدمة]: عنوان رئيسي، ٣ فوائد، زر واتساب، وقسم أسئلة شائعة. اجعلها ملفًا واحدًا جاهزًا للنشر، واشرح لي أين أغيّر النصوص والروابط.",
-      textEn: "Build an Arabic RTL landing page for [the service]: a headline, 3 benefits, a WhatsApp button, and an FAQ section. Make it one publish-ready file, and show me where to change the texts and links.",
+      textAr:
+        "ابنِ صفحة هبوط عربية RTL لخدمة [الخدمة]: عنوان رئيسي، ٣ فوائد، زر واتساب، وقسم أسئلة شائعة. اجعلها ملفًا واحدًا جاهزًا للنشر، واشرح لي أين أغيّر النصوص والروابط.",
+      textEn:
+        "Build an Arabic RTL landing page for [the service]: a headline, 3 benefits, a WhatsApp button, and an FAQ section. Make it one publish-ready file, and show me where to change the texts and links.",
     },
     sections: [
       {
@@ -275,11 +363,11 @@ export const vibeCodingBodies: Record<string, MiniLessonBody> = {
         headingEn: "Push to GitHub, publish for free, and share the link",
         paragraphsAr: [
           "حين تستقر النسخة، ارفع المشروع إلى GitHub، وهو منصة لحفظ الشيفرة وتتبع تعديلاتها عبر نظام Git؛ فكل تعديل يُحفظ بنسخة تستطيع الرجوع إليها إن أفسد تعديل لاحق شيئًا كان يعمل. هذه الحماية وحدها تستحق الخطوة، فهي تنقلك من نسخة وحيدة داخل محادثة قد تضيع إلى مشروع محفوظ بسجل كامل. ومن GitHub نفسه تستطيع نشر المواقع الثابتة مجانًا عبر خدمة GitHub Pages، فتتحول ملفات مشروعك إلى موقع عام برابط حقيقي دون خادم تشتريه أو تديره، وهو خيار مناسب جدًا لصفحات التعريف والهبوط والمواقع الصغيرة.",
-          "بعد النشر، افتح الرابط بنفسك قبل مشاركته مع أي أحد: جرّبه كأنك زائر لا يعرف شيئًا، واضغط الأزرار والروابط، وتأكد أن النصوص حقيقية لا تجريبية، وأن الصور تظهر، وأن الصفحة سريعة ومقروءة على هاتفك. ثم شارك الرابط مع صديق واطلب رأيه الصريح: ما أول ما فهمته؟ وأين توقفت أو ارتبكت؟ ملاحظات أول زائر حقيقي أثمن من تخمينات كثيرة. وتذكّر أن النشر ليس نهاية المشروع بل بدايته؛ ففي الدرس التالي تجعل كل تعديل لاحق ينشر نفسه تلقائيًا.",
+          "بعد النشر، افتح الرابط بنفسك قبل مشاركته مع أي أحد: جرّبه كأنك زائر لا يعرف شيئًا، واضغط الأزرار والروابط، وتأكد أن النصوص حقيقية لا تجريبية، وأن الصور تظهر، وأن الصفحة سريعة ومقروءة على هاتفك. ثم شارك الرابط مع صديق واطلب رأيه الصريح: ما أول ما فهمته؟ وأين توقفت أو ارتبكت؟ ملاحظات أول زائر حقيقي أثمن من تخمينات كثيرة. وتذكّر أن النشر ليس نهاية المشروع بل بدايته؛ ففي الدروس التالية تضيف Git والخادم والمصادقة والاختبار، ثم تجعل كل تعديل لاحق ينشر نفسه تلقائيًا مع مراقبة.",
         ],
         paragraphsEn: [
           "When the version settles, push the project to GitHub, a platform for storing code and tracking its changes through the Git system; every change is saved as a version you can return to if a later change breaks something that worked. That protection alone is worth the step, moving you from a single copy inside a chat that could be lost to a saved project with a complete history. From GitHub itself you can publish static sites for free through GitHub Pages, turning your project files into a public site with a real link, with no server to buy or manage — a very suitable option for profile pages, landing pages, and small sites.",
-          "After publishing, open the link yourself before sharing it with anyone: try it as a visitor who knows nothing, tap the buttons and links, confirm the text is real rather than placeholder, the images appear, and the page is fast and readable on your phone. Then share the link with a friend and ask for an honest opinion: what did you understand first? Where did you stop or get confused? A first real visitor's feedback is worth more than many guesses. And remember that publishing is not the end of the project but its beginning; in the next lesson you will make every later change deploy itself automatically.",
+          "After publishing, open the link yourself before sharing it with anyone: try it as a visitor who knows nothing, tap the buttons and links, confirm the text is real rather than placeholder, the images appear, and the page is fast and readable on your phone. Then share the link with a friend and ask for an honest opinion: what did you understand first? Where did you stop or get confused? A first real visitor's feedback is worth more than many guesses. And remember that publishing is not the end of the project but its beginning; in later lessons you add Git, backend, authentication, and testing, then make every later change deploy itself automatically with monitoring.",
         ],
       },
     ],
@@ -318,8 +406,10 @@ export const vibeCodingBodies: Record<string, MiniLessonBody> = {
     prompt: {
       titleAr: "برومبت حرفي جاهز للنسخ",
       titleEn: "A literal copy-ready prompt",
-      textAr: "راجع تغييراتي الأخيرة كأنك مراجع كود صارم: لخّص ما تغيّر، اذكر أي خطر أمني أو كسر محتمل، واقترح رسالة commit واضحة. لا تدمج شيئًا قبل موافقتي الصريحة.",
-      textEn: "Review my latest changes like a strict code reviewer: summarize what changed, name any security risk or likely breakage, and suggest a clear commit message. Do not merge anything before my explicit approval.",
+      textAr:
+        "راجع تغييراتي الأخيرة كأنك مراجع كود صارم: لخّص ما تغيّر، اذكر أي خطر أمني أو كسر محتمل، واقترح رسالة commit واضحة. لا تدمج شيئًا قبل موافقتي الصريحة.",
+      textEn:
+        "Review my latest changes like a strict code reviewer: summarize what changed, name any security risk or likely breakage, and suggest a clear commit message. Do not merge anything before my explicit approval.",
     },
     sections: [
       {
@@ -337,16 +427,48 @@ export const vibeCodingBodies: Record<string, MiniLessonBody> = {
           headersAr: ["المُشغِّل", "الإجراء التلقائي", "ما يصلك أو يتحقق"],
           headersEn: ["Trigger", "Automatic action", "What you get"],
           rowsAr: [
-            ["اعتماد تعديل على الشيفرة في GitHub", "نشر النسخة الجديدة من الموقع", "رابط محدّث دون خطوات يدوية"],
-            ["حلّول موعد مجدول أسبوعي", "تنفيذ مهمة كتقرير أو منشور", "نتيجة جاهزة في وقتها دون تذكّر"],
-            ["تعطل الموقع أو فشل النشر", "فحص الحالة وإرسال تنبيه", "إشعار مبكر قبل أن يلاحظ الزوار"],
-            ["مرور فترة محددة", "نسخ احتياطي للملفات المهمة", "نسخة آمنة تستطيع الرجوع إليها"],
+            [
+              "اعتماد تعديل على الشيفرة في GitHub",
+              "نشر النسخة الجديدة من الموقع",
+              "رابط محدّث دون خطوات يدوية",
+            ],
+            [
+              "حلّول موعد مجدول أسبوعي",
+              "تنفيذ مهمة كتقرير أو منشور",
+              "نتيجة جاهزة في وقتها دون تذكّر",
+            ],
+            [
+              "تعطل الموقع أو فشل النشر",
+              "فحص الحالة وإرسال تنبيه",
+              "إشعار مبكر قبل أن يلاحظ الزوار",
+            ],
+            [
+              "مرور فترة محددة",
+              "نسخ احتياطي للملفات المهمة",
+              "نسخة آمنة تستطيع الرجوع إليها",
+            ],
           ],
           rowsEn: [
-            ["A code change is approved on GitHub", "Deploy the new version of the site", "An updated link with no manual steps"],
-            ["A weekly scheduled time arrives", "Run a task such as a report or post", "A result ready on time without remembering"],
-            ["The site goes down or deployment fails", "Check status and send an alert", "An early notification before visitors notice"],
-            ["A set period passes", "Back up important files", "A safe copy you can return to"],
+            [
+              "A code change is approved on GitHub",
+              "Deploy the new version of the site",
+              "An updated link with no manual steps",
+            ],
+            [
+              "A weekly scheduled time arrives",
+              "Run a task such as a report or post",
+              "A result ready on time without remembering",
+            ],
+            [
+              "The site goes down or deployment fails",
+              "Check status and send an alert",
+              "An early notification before visitors notice",
+            ],
+            [
+              "A set period passes",
+              "Back up important files",
+              "A safe copy you can return to",
+            ],
           ],
         },
       },
@@ -386,6 +508,18 @@ export const vibeCodingBodies: Record<string, MiniLessonBody> = {
           "Enable automatic deployment from the deployment branch, then try a small safe change and watch it appear on your site link.",
           "If deployment fails, copy the error message to the model and ask for an explanation and fix, keeping the option to roll back.",
           "Schedule one simple recurring task, confirm that failure alerts reach you, and monitor it before expanding automation.",
+        ],
+      },
+      {
+        headingAr: "المراقبة بعد النشر: سجلات وتنبيهات وقياس",
+        headingEn: "Monitoring after deployment: logs, alerts, and measurement",
+        paragraphsAr: [
+          "النشر بداية مسؤولية لا نهايتها: راقب توفر موقعك وأخطاء الخادم وزمن الاستجابة، وفعّل تنبيهًا يصلك عند تعطل أو فشل نشر أو ارتفاع أخطاء، قبل أن يخبرك مستخدم. راجع السجلات (Logs) بانتظام بحثًا عن أخطاء متكررة ومحاولات دخول مريبة، مع التأكد أنها لا تحتوي كلمات مرور أو رموزًا أبدًا. وقيّس ما يهم منتجك: زيارات وتحويلات وأخطاء، لا أرقامًا للاستعراض.",
+          "وضع خطة رجوع واستجابة قصيرة مكتوبة: كيف ترجع لنسخة سليمة؟ وكيف توقف ميزة مكسورة؟ ومن تخبر وكيف؟ جرّب الرجوع مرة على بيئة اختبار قبل أن تحتاجه في حادثة حقيقية. بهذا تكتمل دورة الإنتاج: بناء ونشر ومراقبة واستجابة، وهي ما يفرق تطبيقًا إنتاجيًا عن نموذج أولي منشور ومتروك.",
+        ],
+        paragraphsEn: [
+          "Deployment is the start of responsibility, not its end: monitor your site's availability, server errors, and response time, and enable an alert that reaches you on downtime, deployment failure, or rising errors, before a user tells you. Review logs regularly for repeated errors and suspicious login attempts, ensuring they never contain passwords or tokens. Measure what matters to your product: visits, conversions, and errors, not vanity numbers.",
+          "Keep a short written rollback and response plan: how do you return to a healthy version, disable a broken feature, and whom do you inform and how? Test rollback once on a test environment before needing it in a real incident. That completes the production cycle — build, deploy, monitor, respond — which is what separates a production app from a published-and-abandoned prototype.",
         ],
       },
     ],
