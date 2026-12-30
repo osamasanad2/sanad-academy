@@ -305,6 +305,33 @@ function DashboardStatsAndCertificates({
   const graphqlProgress = useCourseProgress(
     courses[87]?.slug ?? "graphql",
   );
+  const mathFoundationsProgress = useCourseProgress(
+    courses[88]?.slug ?? "math-foundations",
+  );
+  const networkSecurityProgress = useCourseProgress(
+    courses[89]?.slug ?? "network-security",
+  );
+  const ansibleProgress = useCourseProgress(
+    courses[90]?.slug ?? "ansible",
+  );
+  const tailwindProgress = useCourseProgress(
+    courses[91]?.slug ?? "tailwind-css",
+  );
+  const cProgrammingProgress = useCourseProgress(
+    courses[92]?.slug ?? "c-programming",
+  );
+  const excelDataAnalysisProgress = useCourseProgress(
+    courses[93]?.slug ?? "excel-data-analysis",
+  );
+  const iamProgress = useCourseProgress(
+    courses[94]?.slug ?? "identity-access-management",
+  );
+  const assemblyProgress = useCourseProgress(
+    courses[95]?.slug ?? "assembly-fundamentals",
+  );
+  const observabilityProgress = useCourseProgress(
+    courses[96]?.slug ?? "observability",
+  );
   const progressList = [
     htmlProgress,
     cssProgress,
@@ -393,6 +420,15 @@ function DashboardStatsAndCertificates({
     windowsSecurityProgress,
     dartProgress,
     graphqlProgress,
+    mathFoundationsProgress,
+    networkSecurityProgress,
+    ansibleProgress,
+    tailwindProgress,
+    cProgrammingProgress,
+    excelDataAnalysisProgress,
+    iamProgress,
+    assemblyProgress,
+    observabilityProgress,
   ];
 
   let completedLessons = 0;
