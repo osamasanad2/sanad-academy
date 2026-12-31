@@ -11,7 +11,7 @@ export const probabilityUnit2Part1Lessons: CourseLesson[] = [
     summaryEn:
       "Defining a discrete random variable, its probability distribution as table and function, expected value as a weighted long-run average, and applications to fair games, insurance, and decisions.",
     duration: "90 دقيقة",
-    source: "https://openstax.org/details/books/introductory-statistics-2e",
+    source: "https://www.khanacademy.org/math/statistics-probability",
     prerequisitesAr: [
       "الدرس السابق: مقاييس الانتشار والدرجات المعيارية (Measures of Spread and Z-Scores): مدى وربيعي وتباين وانحراف معياري.",
     ],
@@ -825,7 +825,7 @@ export const probabilityUnit2Part1Lessons: CourseLesson[] = [
     summaryEn:
       "Poisson for counting events in an interval at a constant rate, geometric for trials until first success and memorylessness, choosing between binomial and Poisson, and applications to calls, failures, and sales.",
     duration: "90 دقيقة",
-    source: "https://openstax.org/details/books/introductory-statistics-2e",
+    source: "https://www.khanacademy.org/math/statistics-probability",
     prerequisitesAr: [
       "الدرس السابق: تباين متغير عشوائي وتوزيع ذات الحدين (Variance and the Binomial Distribution): نجاحات متكررة مستقلة.",
     ],

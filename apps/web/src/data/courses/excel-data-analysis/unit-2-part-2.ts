@@ -18,7 +18,7 @@ export const excelUnit2Part2Lessons: CourseLesson[] = [
       "Excel's most powerful analysis tool: drag fields to rows, columns, values, and filters to generate sales summaries by region, product, and month, with date grouping, calculated fields, and disciplined refresh.",
     ),
     duration: "75 دقيقة",
-    source: "https://support.microsoft.com/en-us/excel",
+    source: "https://support.microsoft.com/en-au/excel/use-multiple-tables-to-create-a-pivottable-in-excel",
     prerequisites: [
       p(
         "جدول Excel نظيف بعناوين فريدة من درس الجداول.",
@@ -352,7 +352,7 @@ export const excelUnit2Part2Lessons: CourseLesson[] = [
       "Turning a pivot into a living chart that moves with filters: a source-linked PivotChart, visual slicer buttons for region and status, a timeline for periods, and one slicer driving several pivots.",
     ),
     duration: "75 دقيقة",
-    source: "https://support.microsoft.com/en-us/excel",
+    source: "https://support.microsoft.com/en-us/excel/pivottable-and-pivotchart-wizard",
     prerequisites: [
       p("PivotTable من الدرس السابق.", "PivotTable from the previous lesson."),
     ],
@@ -716,7 +716,7 @@ export const excelUnit2Part2Lessons: CourseLesson[] = [
       "A chart per question: columns for comparison, line for trend, scatter for relationship, pie with caution—with answering titles, zero-based axes, and direct labels without misleading decoration.",
     ),
     duration: "75 دقيقة",
-    source: "https://support.microsoft.com/en-us/excel",
+    source: "https://support.microsoft.com/en-us/excel/available-chart-types-in-office",
     prerequisites: [
       p(
         "PivotCharts ومقطّعات من الدرس السابق.",

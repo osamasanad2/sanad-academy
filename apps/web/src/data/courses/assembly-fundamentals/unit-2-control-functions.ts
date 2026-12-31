@@ -419,6 +419,31 @@ export const assemblyUnit2Lessons: CourseLesson[] = [
           expectedOutput: "invalid sizes rejected before the loop",
         },
       },
+      {
+        "title": {
+          "ar": "تطبيق عملي: جمع مصفوفة درجات بيدك سجلًّا سجلًّا",
+          "en": "Hands-on: summing a grades array register by register"
+        },
+        "paragraphs": {
+          "ar": [
+            "المصفوفة (Array) سلسلة قيم متجاورة في الذاكرة، وكل عنصر فيها على بُعد ثابت من بدايتها. تخيّل درجات خمسة طلاب محفوظة كأعداد صحيحة من 8 بايتات لكل درجة، ونريد مجموعها لحساب المتوسط لاحقًا. في لغة التجميع لا توجد حلقة جاهزة باسمها؛ تبنيها أنت من عدّاد ومقارنة وقفزة، وهذا بالضبط ما يفعله المترجم عنك في اللغات العليا.",
+            "تتبّع سطرًا سطرًا: xor eax, eax يصفّر المجموع لأن أي قيمة مع نفسها بصريًا تعطي صفرًا. lea rsi, [rel grades] يضع عنوان بداية المصفوفة في rsi. xor ecx, ecx يصفّر العدّاد. عند الملصق .loop: الأمر add rax, [rsi + rcx*8] يجمع العنصر الحالي، لأن rcx*8 هو الإزاحة بالبايتات لعنصر حجمه 8. ثم inc rcx يزيد العدّاد، وcmp rcx, 5 يقارنه بالعدد، وjb .loop يقفز للعودة ما دام العدّاد أصغر. في النهاية rax يحمل المجموع 425، ومتوسطه 85. جرّب تغيير درجة واحدة وتوقّع المجموع الجديد قبل التشغيل؛ هذا التوقّع هو التعلم الحقيقي."
+          ],
+          "en": [
+            "An array is a run of values adjacent in memory, each at a fixed distance from its start. Imagine five students' grades stored as 8-byte integers, and we want their sum to compute the average later. Assembly has no ready-made loop by name; you build it from a counter, a comparison, and a jump, exactly what a compiler does for you in high-level languages.",
+            "Trace line by line: xor eax, eax zeroes the sum because any value XORed with itself gives zero. lea rsi, [rel grades] puts the array's start address in rsi. xor ecx, ecx zeroes the counter. At the .loop label, add rax, [rsi + rcx*8] adds the current element, because rcx*8 is the byte offset for an 8-byte element. Then inc rcx increments the counter, cmp rcx, 5 compares it with the count, and jb .loop jumps back while the counter is smaller. Finally rax holds the sum 425, whose average is 85. Change one grade and predict the new sum before running; that prediction is the real learning."
+          ]
+        },
+        "code": {
+          "language": "asm",
+          "snippet": "; جمع خمس درجات: كل درجة 8 بايتات\nsection .data\ngrades: dq 90, 85, 78, 92, 80  ; الدرجات في الذاكرة\nsection .text\nglobal sum_grades\nsum_grades:\n    xor eax, eax          ; المجموع = 0\n    lea rsi, [rel grades] ; عنوان بداية المصفوفة\n    xor ecx, ecx          ; العدّاد = 0\n.loop:\n    add rax, [rsi + rcx*8] ; أضف الدرجة الحالية\n    inc rcx                ; العدّاد++\n    cmp rcx, 5             ; هل وصلنا للخمسة؟\n    jb .loop               ; لا: عد للعنصر التالي\n    ret                    ; نعم: المجموع في rax",
+          "explanation": {
+            "ar": "حلقة مبنية يدويًا من عدّاد ومقارنة وقفزة شرطية، والإزاحة rcx*8 لأن كل عنصر 8 بايتات.",
+            "en": "A hand-built loop from counter, comparison, and conditional jump; the offset is rcx*8 because each element is 8 bytes."
+          },
+          "expectedOutput": "rax = 425  (90+85+78+92+80)"
+        }
+      },
     ],
     pitfalls: [
       {
@@ -693,6 +718,31 @@ export const assemblyUnit2Lessons: CourseLesson[] = [
           },
           expectedOutput: "valid on Linux System V leaf only",
         },
+      },
+      {
+        "title": {
+          "ar": "تطبيق عملي: ماذا يفعل push وpop بعنوان العودة؟",
+          "en": "Hands-on: what do push and pop do to the return address?"
+        },
+        "paragraphs": {
+          "ar": [
+            "المكدس (Stack) منطقة ذاكرة تنمو نحو العناوين الأصغر، ومؤشره rsp يشير دائمًا إلى آخر قيمة دُفعت. حين تستدعي دالة أخرى، يدفع أمر call عنوان العودة (Return Address) على المكدس حتى يعرف ret أين يرجع. فهم هذه الحركة الواحدة يفسّر نصف أخطاء التجميع وأشهر ثغراته.",
+            "تتبّع المثال: قبل push rbx كان rsp عند عنوان ما، وبعده نقص 8 بايتات لأن rbx سجلّ من 8 بايتات، والقيمة القديمة محفوظة على المكدس. نغيّر rbx بحرية داخل الدالة، وقبل ret نستعيدها بـpop rbx فيعود rsp كما كان تمامًا. القاعدة الذهبية: كل push يقابله pop قبل العودة، وإلا قرأ ret قيمة خاطئة كأنها عنوان عودة وقفز إلى مكان عشوائي. لهذا السبب نفسه يُعدّ تجاوز مخزن مؤقت على المكدس خطيرًا: من يكتب فوق عنوان العودة يتحكم في وجهة القفزة."
+          ],
+          "en": [
+            "The stack is a memory region growing toward lower addresses, and its pointer rsp always points at the last pushed value. When you call another function, the call instruction pushes the return address onto the stack so ret knows where to go back. Understanding this one movement explains half of assembly bugs and its most famous vulnerabilities.",
+            "Trace the example: before push rbx, rsp sat at some address; after it, rsp decreased by 8 bytes because rbx is an 8-byte register, and the old value is preserved on the stack. We change rbx freely inside the function, and before ret we restore it with pop rbx, returning rsp exactly as it was. The golden rule: every push is matched by a pop before returning, otherwise ret reads a wrong value as the return address and jumps somewhere random. For the same reason a stack buffer overflow is dangerous: whoever overwrites the return address controls the jump destination."
+          ]
+        },
+        "code": {
+          "language": "asm",
+          "snippet": "; حفظ سجلّ واستعادته حول عمل الدالة\nsave_demo:\n    push rbx        ; احفظ قيمة rbx القديمة (rsp ينقص 8)\n    mov rbx, 42     ; استخدم rbx بحرية الآن\n    add rbx, 8      ; rbx = 50\n    mov rax, rbx    ; النتيجة في rax\n    pop rbx         ; استعد القيمة القديمة (rsp يزيد 8)\n    ret             ; عد لعنوان العودة الصحيح",
+          "explanation": {
+            "ar": "كل push يقابله pop قبل ret، فيبقى عنوان العودة سليمًا وقيمة المستدعي محفوظة.",
+            "en": "Every push is matched by a pop before ret, keeping the return address intact and the caller's value preserved."
+          },
+          "expectedOutput": "rax = 50, and rbx restored to its caller's value"
+        }
       },
     ],
     pitfalls: [

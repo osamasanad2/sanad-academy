@@ -1048,6 +1048,17 @@ export const businessIntelligenceUnit1Lessons: CourseLesson[] = [
           en: "No owner or refresh means no trust or repair.",
         },
       },
+      {
+        "kind": "security",
+        "title": {
+          "ar": "أمن وخصوصية: بيانات اعتماد المصادر لا تعيش داخل التقرير",
+          "en": "Security and privacy: source credentials do not live inside the report"
+        },
+        "body": {
+          "ar": "تقرير يتصل بقاعدة بيانات بحساب مسؤول كامل وكلمة مرور محفوظة داخله قنبلة موقوتة: من يفتح الملف يرث الصلاحية. الصواب حساب قراءة فقط محدود بالجداول اللازمة، وبيانات اعتماد في بوابة أو مخزن أسرار لا في ملف التقرير، ومراجعة دورية لمن يستطيع فتح كل مصدر. أقل صلاحية تكفي هي القاعدة.",
+          "en": "A report connecting to a database with a full admin account and a password saved inside it is a time bomb: whoever opens the file inherits the privilege. The right way is a read-only account limited to the needed tables, credentials in a gateway or secrets store rather than the report file, and periodic review of who can open each source. Least privilege is the rule."
+        }
+      },
     ],
     exercises: [
       {

@@ -115,6 +115,31 @@ export const assemblyUnit3Lessons: CourseLesson[] = [
           expectedOutput: "partial writes handled by looping",
         },
       },
+      {
+        "title": {
+          "ar": "تطبيق عملي: اطبع رسالة بلا أي مكتبة، بنداء نظام واحد",
+          "en": "Hands-on: print a message with no library, one system call"
+        },
+        "paragraphs": {
+          "ar": [
+            "نداء النظام (System Call) طلب رسمي من برنامجك إلى نواة نظام التشغيل (Kernel) لتنفيذ عمل لا يستطيع وحده: الكتابة على الشاشة، فتح ملف، الإنهاء. في لينكس على معمارية x86-64 تضع رقم النداء في rax ووسائطه في rdi وrsi وrdx ثم تنفّذ syscall. نداء الكتابة write رقمه 1، ونداء الإنهاء exit رقمه 60.",
+            "سطرًا سطرًا: mov rax, 1 يختار نداء الكتابة. mov rdi, 1 يعني الوجهة هي المخرج القياسي، أي الشاشة عادة. lea rsi, [rel msg] عنوان نص الرسالة، وmov rdx, 13 طولها بالبايتات شاملًا سطرًا جديدًا. syscall ينفّذ الطلب فيظهر النص. ثم نكرر النمط للإنهاء: rax يساوي 60 وrdi يساوي 0 أي نجاح. لاحظ أن printf في لغة C ليست سحرًا؛ في نهايتها تصل إلى نداء write نفسه، لكن بعد تنسيق وتخزين مؤقت."
+          ],
+          "en": [
+            "A system call is a formal request from your program to the operating system kernel to do work it cannot do alone: writing to the screen, opening a file, exiting. On Linux x86-64 you put the call number in rax and its arguments in rdi, rsi, and rdx, then execute syscall. The write call is number 1 and exit is number 60.",
+            "Line by line: mov rax, 1 selects the write call. mov rdi, 1 means the destination is standard output, usually the screen. lea rsi, [rel msg] is the message text address, and mov rdx, 13 its length in bytes including a newline. syscall executes the request and the text appears. Then we repeat the pattern to exit: rax is 60 and rdi is 0 meaning success. Notice printf in C is not magic; it eventually reaches this same write call, after formatting and buffering."
+          ]
+        },
+        "code": {
+          "language": "asm",
+          "snippet": "; طباعة رسالة بنداء نظام مباشر في لينكس\nsection .data\nmsg: db \"Hello, CPU!\", 10  ; النص + سطر جديد (13 بايتًا)\nsection .text\nglobal _start\n_start:\n    mov rax, 1            ; رقم نداء الكتابة write\n    mov rdi, 1            ; الوجهة: المخرج القياسي\n    lea rsi, [rel msg]    ; عنوان النص\n    mov rdx, 13           ; طول النص بالبايتات\n    syscall               ; نفّذ الطلب عند النواة\n    mov rax, 60           ; رقم نداء الإنهاء exit\n    xor edi, edi          ; رمز الخروج 0 = نجاح\n    syscall",
+          "explanation": {
+            "ar": "نداءان فقط: كتابة ثم إنهاء، وكل وسيط في سجلّه المتفق عليه قبل أمر syscall.",
+            "en": "Just two calls: write then exit, each argument in its agreed register before the syscall instruction."
+          },
+          "expectedOutput": "Hello, CPU!"
+        }
+      },
     ],
     pitfalls: [
       {

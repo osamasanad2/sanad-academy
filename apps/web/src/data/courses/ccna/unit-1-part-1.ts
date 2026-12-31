@@ -280,6 +280,70 @@ export const ccnaUnit1Part1Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        "title": {
+          "ar": "المراجع وإصدار المنهج: أين ترجع كمهندس محترف",
+          "en": "References and curriculum version: where to look things up like a professional"
+        },
+        "paragraphs": {
+          "ar": [
+            "لكل درس في هذا الكورس مرجع أساسي رسمي مرتبط بموضوعه مباشرة، تجده في رابط «المصدر الرسمي» أسفل الدرس. تعلّم الرجوع إليه عادة مهنية: حين يختلف سلوك أداة عما تتوقع، فالتوثيق الرسمي هو الحكم الأول قبل أي منتدى. والجدول التالي يجمع مرجع الكورس الأساسي وقراءة إضافية للمتقدمين والإصدار الذي يستهدفه المنهج، حتى تعرف حدود ما تتعلمه ومتى تحتاج تحديثًا.",
+            "حين تقرأ RFC لا تحاول حفظه كاملًا؛ ابحث فيه عن تعريف الحقل أو السلوك الذي تدرسه، فهذه مهارة المهندس الحقيقية."
+          ],
+          "en": [
+            "Every lesson in this course has a primary official reference tied directly to its topic, in the 'official source' link at the lesson's end. Learning to consult it is a professional habit: when a tool behaves unexpectedly, official documentation is the first judge before any forum. The table below gathers the course's primary reference, further reading for advanced learners, and the version this curriculum targets, so you know the boundaries of what you are learning and when you need an update.",
+            "When reading an RFC, do not try to memorize it whole; search it for the field or behavior you are studying. That is the real engineering skill."
+          ]
+        },
+        "table": {
+          "title": {
+            "ar": "مراجع الكورس وإصداره المستهدف",
+            "en": "Course references and target version"
+          },
+          "headers": {
+            "ar": [
+              "البند",
+              "التفاصيل"
+            ],
+            "en": [
+              "Item",
+              "Details"
+            ]
+          },
+          "rows": [
+            {
+              "cellsAr": [
+                "المرجع الأساسي الرسمي",
+                "صفحة امتحان CCNA 200-301 الرسمية من Cisco، ووثائق RFC لبروتوكولات كل درس"
+              ],
+              "cellsEn": [
+                "Primary official reference",
+                "Cisco's official CCNA 200-301 exam page, plus RFC documents for each lesson's protocols"
+              ]
+            },
+            {
+              "cellsAr": [
+                "قراءة إضافية للمتقدمين",
+                "وثائق Cisco التقنية لأوامر IOS ودلائل التهيئة لكل موضوع"
+              ],
+              "cellsEn": [
+                "Further reading",
+                "Cisco technical documentation for IOS commands and configuration guides per topic"
+              ]
+            },
+            {
+              "cellsAr": [
+                "الإصدار المستهدف",
+                "امتحان 200-301 بصيغته الحالية v1.1؛ تابع إعلانات Cisco عن أي صيغة أحدث قبل حجز الامتحان"
+              ],
+              "cellsEn": [
+                "Target version",
+                "Exam 200-301 in its current v1.1 form; follow Cisco announcements for any newer form before booking"
+              ]
+            }
+          ]
+        }
+      },
     ],
     pitfalls: [
       {
@@ -518,7 +582,7 @@ export const ccnaUnit1Part1Lessons: CourseLesson[] = [
       "We build the mental model network engineers solve everything with: seven OSI layers and four TCP/IP layers, encapsulation and decapsulation, PDUs, reliable TCP versus lightweight UDP, well-known ports, and the TCP three-way handshake and teardown, tracing a packet from browser to server across the company topology.",
     duration: "85 دقيقة",
     source:
-      "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
+      "https://www.rfc-editor.org/rfc/rfc1122",
     prerequisitesAr: [
       "درس مكونات الشبكة والطوبولوجيا السابق.",
       "معرفة أساسية بعناوين IP وMAC من أساسيات الشبكات.",

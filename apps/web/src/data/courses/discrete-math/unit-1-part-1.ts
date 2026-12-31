@@ -188,6 +188,70 @@ export const discreteUnit1Part1Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        "title": {
+          "ar": "المراجع وإصدار المنهج: أين ترجع كمهندس محترف",
+          "en": "References and curriculum version: where to look things up like a professional"
+        },
+        "paragraphs": {
+          "ar": [
+            "لكل درس في هذا الكورس مرجع أساسي رسمي مرتبط بموضوعه مباشرة، تجده في رابط «المصدر الرسمي» أسفل الدرس. تعلّم الرجوع إليه عادة مهنية: حين يختلف سلوك أداة عما تتوقع، فالتوثيق الرسمي هو الحكم الأول قبل أي منتدى. والجدول التالي يجمع مرجع الكورس الأساسي وقراءة إضافية للمتقدمين والإصدار الذي يستهدفه المنهج، حتى تعرف حدود ما تتعلمه ومتى تحتاج تحديثًا.",
+            "الرياضيات لا تتقادم كالأدوات، لكن طرق العرض تتحسن؛ ارجع للكتاب عند أي برهان يبدو ناقصًا في الدرس."
+          ],
+          "en": [
+            "Every lesson in this course has a primary official reference tied directly to its topic, in the 'official source' link at the lesson's end. Learning to consult it is a professional habit: when a tool behaves unexpectedly, official documentation is the first judge before any forum. The table below gathers the course's primary reference, further reading for advanced learners, and the version this curriculum targets, so you know the boundaries of what you are learning and when you need an update.",
+            "Mathematics does not age like tools, but presentations improve; return to the book for any proof that seems incomplete in a lesson."
+          ]
+        },
+        "table": {
+          "title": {
+            "ar": "مراجع الكورس وإصداره المستهدف",
+            "en": "Course references and target version"
+          },
+          "headers": {
+            "ar": [
+              "البند",
+              "التفاصيل"
+            ],
+            "en": [
+              "Item",
+              "Details"
+            ]
+          },
+          "rows": [
+            {
+              "cellsAr": [
+                "المرجع الأساسي الرسمي",
+                "كتاب Discrete Mathematics: An Open Introduction وكورس MIT 6.042J"
+              ],
+              "cellsEn": [
+                "Primary official reference",
+                "Discrete Mathematics: An Open Introduction and MIT's 6.042J course"
+              ]
+            },
+            {
+              "cellsAr": [
+                "قراءة إضافية للمتقدمين",
+                "كورس MIT 6.006 للخوارزميات حيث تلتقي الرياضيات المنفصلة بالبرمجة"
+              ],
+              "cellsEn": [
+                "Further reading",
+                "MIT 6.006 Algorithms, where discrete mathematics meets programming"
+              ]
+            },
+            {
+              "cellsAr": [
+                "الإصدار المستهدف",
+                "لا إصدار برمجيًا هنا؛ المنهج يتبع ترتيب الكتاب المفتوح ومحاضرات MIT المذكورة"
+              ],
+              "cellsEn": [
+                "Target version",
+                "No software version here; the curriculum follows the open book's order and the cited MIT lectures"
+              ]
+            }
+          ]
+        }
+      },
     ],
     pitfalls: [
       {
@@ -425,7 +489,7 @@ export const discreteUnit1Part1Lessons: CourseLesson[] = [
     summaryEn:
       "Implication p → q is the heart of proofs and program conditions, and the converse and contrapositive cause the most famous errors. You learn equivalence laws such as De Morgan's to simplify complex conditions safely.",
     duration: "75 دقيقة",
-    source: "https://discrete.openmathbooks.org/dmoi3.html",
+    source: "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/",
     prerequisitesAr: [
       "الدرس السابق: القضايا وجداول الحقيقة.",
       "قراءة شرط if في أي لغة برمجة.",
@@ -1293,7 +1357,7 @@ export const discreteUnit1Part1Lessons: CourseLesson[] = [
     summaryEn:
       "A set collects distinct elements with no order or repetition, and its operations underlie databases, permissions, and data filtering. You learn subsets, the universal set, complement, power set, and De Morgan's laws for sets.",
     duration: "75 دقيقة",
-    source: "https://discrete.openmathbooks.org/dmoi3.html",
+    source: "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/",
     prerequisitesAr: [
       "الدرس السابق: المسندات والمكمّمات.",
       "عمليات حسابية أساسية على الأعداد.",

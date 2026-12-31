@@ -50,6 +50,114 @@ export const restOpenapiUnit1Part1Lessons: CourseLesson[] = [
       "Finally, place REST among its alternatives honestly. RPC—including gRPC—designs around **verbs** (`createCourse`, `enrollStudent`) with a strict schema-generated contract, excellent for low-latency internal calls between services you control, but it forfeits intermediary caching and ready-made HTTP semantics. GraphQL designs around a **data graph** where the client picks fields, solving over- and under-fetching for diverse clients, but moves complexity server-side: field-level authorization, protection from expensive queries, and harder caching because everything is usually POST. REST designs around **resources** and uniform HTTP semantics, gaining caching, intermediaries, and guessability, sometimes paying with multiple requests or extra fields. There is no absolute winner; there is a question: who are your clients, do you control them, what shape is your data, and how much does caching matter? The rest of this unit builds REST craft decision by decision: resources and URIs, then methods and codes, headers and negotiation, request/response bodies, the error model, then versioning, pagination, and filtering.",
     ],
     sections: [
+      {
+        "title": {
+          "ar": "أول نجاح في 3 دقائق: اقرأ طلبًا وردًّا حقيقيين قبل أي نظرية",
+          "en": "First win in 3 minutes: read a real request and response before any theory"
+        },
+        "paragraphs": {
+          "ar": [
+            "قبل القيود الستة، انظر إلى ما يحدث فعلًا حين يفتح طالبٌ صفحة كورس في تطبيق تعليمي: المتصفح (العميل، Client) يرسل طلبًا (Request) إلى الخادم (Server)، والخادم يردّ بردّ (Response). الواجهة البرمجية (API) هي العقد الذي يحدد شكل هذين الطلب والرد. في المثال التالي طلبٌ واحد يطلب بيانات الكورس رقم 7، وردٌّ واحد يعيدها بصيغة JSON، وهي صيغة نصية خفيفة لتبادل البيانات على هيئة مفاتيح وقيم.",
+            "اقرأ سطرًا سطرًا: السطر الأول من الطلب فيه المنهج GET ومعناه «اجلب فقط ولا تغيّر شيئًا»، ثم المسار ‎/courses/7‎ الذي يسمّي المورد (Resource) المطلوب، ثم إصدار البروتوكول HTTP/1.1. سطر Accept يقول للخادم: أفضّل الرد بصيغة JSON. أما الرد فيبدأ برمز الحالة 200 ومعناه نجاح، ثم ترويسة Content-Type تعلن نوع الجسم، ثم الجسم نفسه: رقم الكورس وعنوانه وعدد دروسه. هذا كل شيء: طلب مسمّى بوضوح، وردّ يعلن نتيجته ونوعه. بقية هذا الدرس الطويل تشرح لماذا صُمم هذا الشكل هكذا، فإذا ضاق وقتك اليوم اقرأ هذا القسم والجدول التالي ثم عد للباقي في جلسة ثانية؛ لن يفوتك شيء لأن الترتيب محفوظ."
+          ],
+          "en": [
+            "Before the six constraints, look at what actually happens when a student opens a course page in a learning app: the browser (the client) sends a request to the server, and the server answers with a response. The API is the contract that defines the shape of that request and response. Below, one request asks for course number 7 and one response returns it as JSON, a lightweight text format for exchanging data as keys and values.",
+            "Read line by line: the request's first line carries the method GET, meaning 'fetch only, change nothing', then the path /courses/7 naming the resource, then the protocol version HTTP/1.1. The Accept line tells the server: I prefer JSON. The response starts with status code 200 meaning success, then a Content-Type header declaring the body's type, then the body itself: the course id, title, and lesson count. That is all: a clearly named request and a response that declares its result and type. The rest of this long lesson explains why the shape is designed this way; if your time is short today, read this section and the next table, then return for the remainder in a second sitting."
+          ]
+        },
+        "code": {
+          "language": "http",
+          "snippet": "# الطلب: اجلب الكورس رقم 7 ولا تغيّر شيئًا\nGET /courses/7 HTTP/1.1\nAccept: application/json\n\n# الرد: نجاح، والجسم بصيغة JSON\nHTTP/1.1 200 OK\nContent-Type: application/json\n\n{\"id\": 7, \"title\": \"SQL\", \"lessons\": 22}",
+          "explanation": {
+            "ar": "طلب GET واحد وردّ 200 واحد: المسار يسمّي المورد، والترويسات تعلن التفضيل والنوع، والجسم يحمل البيانات.",
+            "en": "One GET request and one 200 response: the path names the resource, headers declare preference and type, and the body carries the data."
+          },
+          "expectedOutput": "HTTP/1.1 200 OK\n{\"id\": 7, \"title\": \"SQL\", \"lessons\": 22}"
+        }
+      },
+      {
+        "title": {
+          "ar": "لماذا تتعلم هذا؟ أين تقابل REST في حياتك اليومية",
+          "en": "Why learn this? Where you meet REST in daily life"
+        },
+        "paragraphs": {
+          "ar": [
+            "كل تطبيق على هاتفك يتكلم مع خادم بهذا الأسلوب غالبًا. الجدول يربط الفكرة بمواقف تعرفها، فتثبت المصطلحات قبل تعريفها الرسمي في الأقسام التالية."
+          ],
+          "en": [
+            "Almost every app on your phone talks to a server this way. The table ties the idea to situations you know, anchoring the terms before their formal definitions in the sections ahead."
+          ]
+        },
+        "table": {
+          "title": {
+            "ar": "REST في مواقف مألوفة",
+            "en": "REST in familiar situations"
+          },
+          "headers": {
+            "ar": [
+              "الموقف",
+              "الطلب",
+              "ما الذي يعود إليك"
+            ],
+            "en": [
+              "Situation",
+              "The request",
+              "What comes back"
+            ]
+          },
+          "rows": [
+            {
+              "cellsAr": [
+                "تفتح تطبيق توصيل فيعرض مطاعم حيّك",
+                "GET /restaurants?city=cairo",
+                "قائمة مطاعم بصيغة JSON ترسمها الواجهة"
+              ],
+              "cellsEn": [
+                "You open a delivery app showing nearby restaurants",
+                "GET /restaurants?city=cairo",
+                "A JSON list of restaurants the UI renders"
+              ]
+            },
+            {
+              "cellsAr": [
+                "تؤكد طلب شراء في متجر",
+                "POST /orders",
+                "رمز 201 ورقم طلب جديد تتبّعه"
+              ],
+              "cellsEn": [
+                "You confirm a purchase in a store",
+                "POST /orders",
+                "Status 201 and a new order number to track"
+              ]
+            },
+            {
+              "cellsAr": [
+                "تعدّل اسمك في منصة تعليمية",
+                "PATCH /profile",
+                "حسابك محدّثًا دون إعادة إرسال كل شيء"
+              ],
+              "cellsEn": [
+                "You edit your name on a learning platform",
+                "PATCH /profile",
+                "Your account updated without resending everything"
+              ]
+            },
+            {
+              "cellsAr": [
+                "تحذف تعليقًا كتبته",
+                "DELETE /comments/42",
+                "رمز 204: تم، ولا جسم في الرد"
+              ],
+              "cellsEn": [
+                "You delete a comment you wrote",
+                "DELETE /comments/42",
+                "Status 204: done, with no body"
+              ]
+            }
+          ]
+        }
+      },
+
         {
           "title": {
             "ar": "من الصفر بلا خلفية 1: ما REST وOpenAPI؟",
@@ -368,6 +476,112 @@ POST /graphql
             en: "Before any style debate write down: who are the clients? Do I control their versions? What shape is the data? Does caching matter? Answers to these four questions usually choose the style without argument, turning taste into engineering.",
           },
         },
+      },
+      {
+        "title": {
+          "ar": "الخلاصة السريعة وورقة المراجعة قبل الامتحان",
+          "en": "Quick review and cheat sheet before the exam"
+        },
+        "paragraphs": {
+          "ar": [
+            "إذا نسيت كل شيء فتذكّر خمس جمل: REST أسلوب معماري لا مكتبة. المورد يُسمّى بمسار، والفعل يقوله المنهج لا المسار. كل طلب مكتمل بذاته ولا يعتمد على جلسة محفوظة في الخادم. الرد يعلن نتيجته برمز حالة ونوع جسمه بترويسة. وOpenAPI وثيقة تصف هذا العقد كله آليًا فيولّد منها توثيق وعميل واختبارات."
+          ],
+          "en": [
+            "If you forget everything, keep five sentences: REST is an architectural style, not a library. A resource is named by its path and the verb is spoken by the method, not the path. Every request is self-contained and depends on no server-side session. A response declares its result with a status code and its body type with a header. OpenAPI is a document describing this whole contract machine-readably, generating docs, clients, and tests."
+          ]
+        },
+        "table": {
+          "title": {
+            "ar": "ورقة مراجعة: المناهج والرموز الأكثر استعمالًا",
+            "en": "Cheat sheet: the most used methods and codes"
+          },
+          "headers": {
+            "ar": [
+              "العنصر",
+              "معناه بجملة واحدة",
+              "مثال"
+            ],
+            "en": [
+              "Item",
+              "Meaning in one sentence",
+              "Example"
+            ]
+          },
+          "rows": [
+            {
+              "cellsAr": [
+                "GET",
+                "اجلب فقط، آمن وقابل للتكرار",
+                "GET /courses/7"
+              ],
+              "cellsEn": [
+                "GET",
+                "Fetch only; safe and repeatable",
+                "GET /courses/7"
+              ]
+            },
+            {
+              "cellsAr": [
+                "POST",
+                "أنشئ موردًا جديدًا",
+                "POST /orders"
+              ],
+              "cellsEn": [
+                "POST",
+                "Create a new resource",
+                "POST /orders"
+              ]
+            },
+            {
+              "cellsAr": [
+                "PATCH",
+                "عدّل جزءًا من مورد",
+                "PATCH /profile"
+              ],
+              "cellsEn": [
+                "PATCH",
+                "Modify part of a resource",
+                "PATCH /profile"
+              ]
+            },
+            {
+              "cellsAr": [
+                "DELETE",
+                "احذف المورد",
+                "DELETE /comments/42"
+              ],
+              "cellsEn": [
+                "DELETE",
+                "Delete the resource",
+                "DELETE /comments/42"
+              ]
+            },
+            {
+              "cellsAr": [
+                "200 / 201 / 204",
+                "نجاح / أُنشئ / نجاح بلا جسم",
+                "ردّ إنشاء طلب: 201"
+              ],
+              "cellsEn": [
+                "200 / 201 / 204",
+                "OK / Created / No Content",
+                "Order created: 201"
+              ]
+            },
+            {
+              "cellsAr": [
+                "400 / 401 / 404",
+                "طلب خاطئ / غير مصرّح / غير موجود",
+                "كورس محذوف: 404"
+              ],
+              "cellsEn": [
+                "400 / 401 / 404",
+                "Bad request / Unauthorized / Not Found",
+                "Deleted course: 404"
+              ]
+            }
+          ]
+        }
       },
     ],
     pitfalls: [

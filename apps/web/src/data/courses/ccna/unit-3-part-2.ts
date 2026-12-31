@@ -12,7 +12,7 @@ export const ccnaUnit3Part2Lessons: CourseLesson[] = [
       "The host gateway is a single failure point until duplicated: FHRP idea and shared virtual address, HSRP active/standby, priority and preempt, uplink tracking, VRRP and GLBP comparison, configuring company department gateways on two distribution switches, and diagnosing dual-active splits.",
     duration: "75 دقيقة",
     source:
-      "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
+      "https://www.rfc-editor.org/rfc/rfc5798",
     prerequisitesAr: ["دروس SVI وOSPF والتوجيه السابقة."],
     prerequisitesEn: ["Previous SVI, OSPF, and routing lessons."],
     objectivesAr: [
@@ -392,7 +392,7 @@ export const ccnaUnit3Part2Lessons: CourseLesson[] = [
       "Completing IP connectivity with the new generation: enabling IPv6 routing, static and default routes without NAT, OSPFv3 with IPv4-shaped router ID, link-local neighbors and area 0, OSPFv2 comparison, practical dual stack, and IPv6 routing diagnosis.",
     duration: "75 دقيقة",
     source:
-      "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
+      "https://www.rfc-editor.org/rfc/rfc5340",
     prerequisitesAr: ["درس عنونة IPv6 وSLAAC ودرسا OSPF السابقان."],
     prerequisitesEn: ["IPv6 addressing/SLAAC and both OSPF lessons."],
     objectivesAr: [

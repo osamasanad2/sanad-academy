@@ -11,7 +11,7 @@ export const rustUnit1Part2Lessons: CourseLesson[] = [
     summaryEn:
       "Rust control flow is expressive and disciplined: if without condition parentheses but mandatory block braces, three loops—loop, while, and for over ranges or iterators—loop returning a value via break, and labels for precisely breaking nested loops. Functions always declare parameter and return types with no inference, the last expression without semicolon is the return, and early return handles conditional exit. No default arguments or overloading; alternatives are idiomatic: builders, option enums, and traits. Here we master writing clear logic without excess mutation, a foundation for everything ahead.",
     duration: "100 دقيقة",
-    source: "https://doc.rust-lang.org/book/",
+    source: "https://doc.rust-lang.org/book/ch03-05-control-flow.html",
     prerequisitesAr: [
       "إتمام درس الأنواع والمتغيرات وفهم التعبيرات والثبات الافتراضي.",
       "معرفة حلقات وشروط من لغة سابقة للمقارنة بأسلوب `Rust` التعبيري.",
@@ -507,7 +507,7 @@ export const rustUnit1Part2Lessons: CourseLesson[] = [
     summaryEn:
       "This is the most important lesson in the whole course: ownership is the rule system governing memory management with no garbage collector. Every value has one owner, exactly one owner at any moment, and when the owner leaves scope the value is freed. Assignment and function passing move ownership for heap-owning types like String and Vec, invalidating the original so the compiler forbids its use, while simple stack types copy and remain valid. We understand stack versus heap, when explicit clone happens and its cost, how to design functions taking or returning ownership, and why these rules eliminate double free, use-after-free, and whole leak classes.",
     duration: "110 دقيقة",
-    source: "https://doc.rust-lang.org/book/",
+    source: "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html",
     prerequisitesAr: [
       "إتمام دروس الأساسيات الثلاثة وفهم الثبات والتعبيرات والدوال.",
       "تصور تقريبي للمكدس والكومة من أي لغة؛ سنبنيه بدقة هنا.",
@@ -1000,7 +1000,7 @@ export const rustUnit1Part2Lessons: CourseLesson[] = [
     summaryEn:
       "Borrowing is the second half of the ownership system: lending a reference to a value without moving its ownership, under one golden rule—many readers (&T) or one writer (&mut T), never both at the same moment. This simple rule prevents data races and dangling references at compile time and lets most functions read or modify without consuming callers' values. We learn shared and mutable references, dereferencing, slices as &str and &[T] safe windows onto contiguous data, split borrowing, and why the borrow checker rejects seemingly innocent patterns and how to rephrase them idiomatically.",
     duration: "105 دقيقة",
-    source: "https://doc.rust-lang.org/book/",
+    source: "https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html",
     prerequisitesAr: [
       "إتمام درس الملكية والنقل والنسخ؛ الاستعارة تبنى عليه مباشرة.",
       "فهم أن أغلب الدوال تقرأ فقط وتحتاج بديلًا عن أخذ الملكية.",
@@ -1501,7 +1501,7 @@ export const rustUnit1Part2Lessons: CourseLesson[] = [
     summaryEn:
       "The unit project gathers everything learned into a real tool: a command-line text analyzer reading text and computing its words, characters, lines, most frequent and longest words, with library and thin-binary structure, functions borrowing to read and owning results, slices without excess cloning, and unit tests. This is the course's first complete product with measurable acceptance criteria: edge inputs handled without panic, stable formatted output, and code passing clippy and fmt. Whoever builds this project by hand has internalized ownership and borrowing practically, not theoretically, and it is unit one's gate before enums and traits.",
     duration: "100 دقيقة",
-    source: "https://doc.rust-lang.org/book/",
+    source: "https://doc.rust-lang.org/book/ch02-00-guessing-game-tutorial.html",
     prerequisitesAr: [
       "إتمام دروس الوحدة الأولى الستة: نموذج ذهني وأدوات وأنواع وتحكم وملكية واستعارة.",
       "قدرة على إنشاء مشروع `Cargo` بمكتبة وثنائي وتشغيل اختباراته.",

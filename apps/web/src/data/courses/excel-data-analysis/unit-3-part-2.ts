@@ -18,7 +18,7 @@ export const excelUnit3Part2Lessons: CourseLesson[] = [
       "Assembling everything into one decision dashboard: KPI cards, period comparisons, charts, and slicers, in a layout readable in seconds with documented definitions and disciplined refresh.",
     ),
     duration: "75 دقيقة",
-    source: "https://support.microsoft.com/en-us/excel",
+    source: "https://support.microsoft.com/en-gb/excel/create-and-share-a-dashboard-with-excel-and-microsoft-groups",
     prerequisites: [
       p(
         "محاور ورسوم ومقطّعات وقياسات من الدروس السابقة.",
@@ -387,7 +387,7 @@ export const excelUnit3Part2Lessons: CourseLesson[] = [
       "Recording a macro for repeated report formatting and reading/editing the resulting VBA carefully, with explicit limits: macro security, foreign-file danger, and Power Query/Office Scripts alternatives.",
     ),
     duration: "75 دقيقة",
-    source: "https://support.microsoft.com/en-us/excel",
+    source: "https://learn.microsoft.com/en-us/office/vba/api/overview/excel",
     prerequisites: [
       p(
         "لوحات وتقارير من الدرس السابق؛ لا برمجة سابقة مطلوبة.",
@@ -747,7 +747,7 @@ export const excelUnit3Part2Lessons: CourseLesson[] = [
       "Course capstone: messy monthly sales files become, via Power Query pipeline, relationship model, DAX measures, and interactive KPI dashboard, a documented business recommendation with a 100-point rubric.",
     ),
     duration: "75 دقيقة",
-    source: "https://support.microsoft.com/en-us/excel",
+    source: "https://learn.microsoft.com/en-us/training/browse/?products=excel",
     prerequisites: [
       p(
         "كل وحدات الكورس: صيغ وجداول ومحاور وPower Query ونموذج وDAX ولوحات.",

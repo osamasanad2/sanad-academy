@@ -87,6 +87,75 @@ export const cUnit2Part1Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        "title": {
+          "ar": "تطبيق عملي: متوسط درجات خمسة طلاب بمصفوفة وحلقة",
+          "en": "Hands-on: five students' average with an array and a loop"
+        },
+        "paragraphs": {
+          "ar": [
+            "المصفوفة (Array) مجموعة عناصر من النوع نفسه متجاورة في الذاكرة، تُفهرس من الصفر: أول عنصر رقمه 0 لا 1. تخيّل درجات خمسة طلاب تريد مجموعها ومتوسطها. بلا مصفوفة تكتب خمسة متغيرات وخمسة أسطر جمع، وبالمصفوفة حلقة واحدة تعمل لأي عدد.",
+            "سطرًا سطرًا: int grades[5] يحجز خمس خانات أعداد صحيحة ويملؤها بالقيم بين القوسين. الحلقة تبدأ i من صفر وتستمر ما دام i أصغر من 5، فتلمس الخانات 0 إلى 4 بالضبط. sum += grades[i] يضيف الدرجة الحالية إلى المجموع. في النهاية القسمة على 5.0 لا 5 حتى تكون النتيجة عشرية لا مقصوصة. جرّب تغيير درجة وتوقّع المتوسط الجديد قبل التشغيل، وجرّب أيضًا قراءة grades[5] لترى بنفسك أن C لا يمنعك من تجاوز الحد، بل يتركك تقرأ ذاكرة ليست لك؛ لهذا الانضباط في الفهارس مسؤوليتك أنت."
+          ],
+          "en": [
+            "An array is a group of same-type elements adjacent in memory, indexed from zero: the first element is number 0, not 1. Imagine five students' grades whose sum and average you want. Without an array you write five variables and five addition lines; with an array one loop works for any count.",
+            "Line by line: int grades[5] reserves five integer slots filled with the values in braces. The loop starts i at zero and continues while i is less than 5, touching slots 0 to 4 exactly. sum += grades[i] adds the current grade to the total. Finally division by 5.0, not 5, so the result is decimal, not truncated. Change a grade and predict the new average before running; also try reading grades[5] to see that C does not stop you crossing the boundary, it lets you read memory that is not yours. Index discipline is your responsibility."
+          ]
+        },
+        "code": {
+          "language": "c",
+          "snippet": "#include <stdio.h>\n\nint main(void) {\n    int grades[5] = {90, 85, 78, 92, 80}; // خمس درجات\n    int sum = 0;                          // المجموع يبدأ صفرًا\n    for (int i = 0; i < 5; i++) {         // الفهارس 0 إلى 4\n        sum += grades[i];                 // أضف الدرجة الحالية\n    }\n    printf(\"sum=%d average=%.1f\\n\", sum, sum / 5.0);\n    return 0;\n}",
+          "explanation": {
+            "ar": "حلقة واحدة تجمع أي عدد من الدرجات، والقسمة على 5.0 تجعل المتوسط عشريًا.",
+            "en": "One loop sums any number of grades, and dividing by 5.0 makes the average decimal."
+          },
+          "expectedOutput": "sum=425 average=85.0"
+        },
+        "table": {
+          "title": {
+            "ar": "جدول: فهارس المصفوفة وقيمها",
+            "en": "Table: array indexes and values"
+          },
+          "headers": {
+            "ar": [
+              "الفهرس",
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "en": [
+              "Index",
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
+          },
+          "rows": [
+            {
+              "cellsAr": [
+                "القيمة",
+                "90",
+                "85",
+                "78",
+                "92",
+                "80"
+              ],
+              "cellsEn": [
+                "Value",
+                "90",
+                "85",
+                "78",
+                "92",
+                "80"
+              ]
+            }
+          ]
+        }
+      },
     ],
     pitfalls: [
       {
@@ -411,6 +480,17 @@ export const cUnit2Part1Lessons: CourseLesson[] = [
           ar: "نص من 4 حروف يحتاج مصفوفة 5 على الأقل. احسب +1 دائمًا عند تحديد الأحجام.",
           en: "A 4-character string needs an array of at least 5. Always add +1 when sizing.",
         },
+      },
+      {
+        "kind": "security",
+        "title": {
+          "ar": "أمن: سلسلة بلا صفر ختامي قراءة مفتوحة في الذاكرة",
+          "en": "Security: a string without its terminating zero is an open read into memory"
+        },
+        "body": {
+          "ar": "سلاسل C تنتهي ببايت صفري، وكل دالة تعتمد عليه لتقف. إن ملأت مصفوفة حروف بالكامل دون مكان للصفر، قرأت الدوال ما بعدها في الذاكرة حتى تصادف صفرًا عشوائيًا، فتسرّب بيانات أو تنهار. الدفاع: احجز دائمًا خانة إضافية للصفر، واستخدم دوال محدودة الطول مثل snprintf التي لا تتجاوز حجم المخزن، وعامل أي نص قادم من مستخدم كعدوّ للحدود.",
+          "en": "C strings end with a zero byte, and every function relies on it to stop. If you fill a character array completely with no room for the zero, functions read beyond it in memory until hitting a random zero, leaking data or crashing. Defense: always reserve an extra slot for the zero, use length-bounded functions such as snprintf that never exceed the buffer size, and treat any user-supplied text as hostile to boundaries."
+        }
       },
     ],
     exercises: [

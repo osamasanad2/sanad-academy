@@ -154,6 +154,31 @@ export const oopUnit2Lessons: CourseLesson[] = [
           ],
         },
       },
+      {
+        title: {
+          ar: "تركيب يبدل أجزاء بلا شجرة وراثة هشة",
+          en: "Composition swapping parts without a fragile inheritance tree",
+        },
+        paragraphs: {
+          ar: [
+            "تركيب علاقة يملك: سيارة تملك محركًا وإطارات، وطلب يملك بنودًا ودافعًا وشاحنًا. أجزاء تستبدل بتنفيذات أخرى بعقد واحد، وكل جزء يختبر وحده. في الكود طلب يركب دافعًا وشاحنًا محقونين من خارج؛ تبديل شحن سريع بعادي أو دفع محفظة ببطاقة تغيير تركيب لا فئة جديدة لكل توليفة. وراثة لكل توليفة تنفجر فئات: طلب سريع ببطاقة وطلب عادي بمحفظة وكل تركيبة فئة.",
+            "وتفويض سلوك لجزء مختص يبقي فئة رئيسة منسقة لا تعرف تفاصيل دفع وشحن. وحقن اعتماديات من منشئ يجعل اختبار بوهميات سهلًا واعتماديات ظاهرة لا مخفية داخل كود. وتركيب زائد بأجزاء صغيرة كثيرة قد يشتت فهمًا؛ وازن تماسك جزء وحجمه. قاعدة عملية: وراثة لعلاقة هو حقيقية ضحلة، وتركيب لما عداها افتراضيًا.",
+          ],
+          en: [
+            "Composition is a has-a relation: a car has an engine and tires, and an order has items, a payer, and a shipper. Parts swap with other implementations by one contract, and each part is tested alone. In the code, an order composes a payer and shipper injected from outside; swapping express shipping for standard or wallet payment for card is a composition change, not a new class per combination. Inheritance per combination explodes classes: express card order, standard wallet order, and every combination a class.",
+            "Delegating behavior to a specialist part keeps the main class a coordinator not knowing payment and shipping details. Injecting dependencies from the constructor makes testing with fakes easy and dependencies visible, not hidden inside code. Excess composition with many tiny parts may scatter understanding; balance part cohesion and size. Practical rule: inheritance for a true shallow is-a relation, composition for everything else by default.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "class CardPayer:\n    def pay(self, amount):\n        return f\"card {amount}\"\n\nclass ExpressShipper:\n    def ship(self):\n        return \"express 1 day\"\n\nclass Order:\n    def __init__(self, payer, shipper):  # composition + injection\n        self.payer, self.shipper = payer, shipper\n    def checkout(self, amount):\n        return self.payer.pay(amount) + \" + \" + self.shipper.ship()\n\nprint(Order(CardPayer(), ExpressShipper()).checkout(80))",
+          explanation: {
+            ar: "طلب يركب دافعًا وشاحنًا محقونين ويفوض لهما، فتبديل أي جزء لا ينشئ فئة طلب جديدة.",
+            en: "An order composes an injected payer and shipper and delegates to them, so swapping any part creates no new order class.",
+          },
+          expectedOutput: "card 80 + express 1 day",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -523,6 +548,31 @@ export const oopUnit2Lessons: CourseLesson[] = [
               cellsEn: ["Invoice total", "Invoice", "Domain calculation"],
             },
           ],
+        },
+      },
+      {
+        title: {
+          ar: "مسؤولية واحدة ومفتوح إضافة: فاتورة بلا فوضى",
+          en: "Single responsibility and open for extension: an invoice without chaos",
+        },
+        paragraphs: {
+          ar: [
+            "مسؤولية واحدة SRP: فئة تتغير لسبب واحد. فاتورة تحسب مجموعًا وتصيغ PDF وترسل بريدًا وتحفظ قاعدة تتغير لأربعة أسباب وتختبر بصعوبة؛ فصل حساب عن صياغة عن إرسال عن حفظ يجعل كل جزء واضحًا. في الكود حاسبة فاتورة ومصيغ منفصلان؛ تغيير قالب عرض لا يمس حساب ضريبة. وحجم فئة إشارة: توابع كثيرة بمواضيع متباعدة رائحة مسؤوليات مختلطة.",
+            "ومفتوح للإضافة مغلق للتعديل OCP: سلوك جديد يضاف بتنفيذ جديد لا تعديل كود مستقر مختبر. خصومات بأنواع متزايدة بسلسلة شرط تعدل كل مرة وتخاطر كسر قديم؛ استراتيجيات خصم بواجهة واحدة تضاف فئة جديدة. ولا تفرط تجريدًا لتغير متخيل؛ OCP يطبق حيث تغير حقيقي متكرر مثبت بتاريخ طلبات. مبادئ SOLID أدوات قرار بسياق، لا طقوس تطبق كلها كل مرة.",
+          ],
+          en: [
+            "Single responsibility SRP: a class changes for one reason. An invoice calculating total, formatting PDF, sending email, and saving to a database changes for four reasons and tests with difficulty; separating calculation from formatting from sending from saving makes each part clear. In the code, an invoice calculator and formatter separate; changing a display template does not touch tax calculation. Class size is a signal: many methods on distant topics smell of mixed responsibilities.",
+            "Open for extension, closed for modification OCP: new behavior is added by new implementation, not modifying stable tested code. Discounts of growing types in a condition chain modify every time and risk breaking old; discount strategies with one interface add a new class. Do not over-abstract for imagined change; OCP applies where real repeated change is proven by request history. SOLID principles are decision tools with context, not rituals applied all every time.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "class InvoiceCalculator:\n    def total(self, items, tax_rate=0.14):\n        subtotal = sum(items)\n        return round(subtotal * (1 + tax_rate), 2)\n\nclass InvoiceFormatter:\n    def format(self, total):\n        return f\"Total due: {total:.2f} EGP\"\n\ntotal = InvoiceCalculator().total([100, 50])\nprint(InvoiceFormatter().format(total))",
+          explanation: {
+            ar: "حساب فاتورة منفصل عن صياغتها، فتغيير قالب عرض أو ضريبة يمس جزءًا واحدًا ويختبر وحده.",
+            en: "Invoice calculation separate from its formatting, so changing a display template or tax touches one part and tests alone.",
+          },
+          expectedOutput: "Total due: 171.00 EGP",
         },
       },
     ],
@@ -914,6 +964,31 @@ export const oopUnit2Lessons: CourseLesson[] = [
           ],
         },
       },
+      {
+        title: {
+          ar: "استبدال آمن وواجهات صغيرة واعتماد على عقد",
+          en: "Safe substitution, small interfaces, and depending on contracts",
+        },
+        paragraphs: {
+          ar: [
+            "استبدال ليسكوف LSP: ابن يقبل حيث يتوقع أب بلا مفاجأة؛ حساب ادخار يرفض سحبًا يسمحه حساب عادي بلا توثيق يكسر كودًا يعامل حسابات موحدة. وفصل واجهات ISP: عميل لا يجبر على توابع لا يستخدمها؛ واجهة طابعة ضخمة بمسح وفاكس تجبر طابعة بسيطة على تنفيذ وهمي، فواجهات صغيرة بحسب قدرة. في الكود واجهتا طباعة ومسح منفصلتان وجهاز ينفذ حاجته فقط.",
+            "وعكس اعتماد DIP: كود عالٍ يعتمد عقدًا لا تنفيذًا ملموسًا؛ خدمة طلبات تعتمد واجهة دفع لا بوابة محددة، فتستبدل بوابة وتختبر بوهمي. حقن اعتماديات يحقق عكسًا عمليًا. ومبادئ ثلاثة تحمي تغييرًا: استبدال آمن، وعقود صغيرة، واعتماد على تجريد. إفراطها طبقات بلا حاجة يبطئ فهمًا؛ طبق بقدر تغير واختبار حقيقيين في مشروعك.",
+          ],
+          en: [
+            "Liskov substitution LSP: a child is acceptable where a parent is expected without surprise; a savings account rejecting a withdrawal an ordinary account allows without documentation breaks code treating accounts uniformly. Interface segregation ISP: a client is not forced into methods it does not use; a huge printer interface with scan and fax forces a simple printer into fake implementation, so small interfaces by capability. In the code, separate print and scan interfaces and a device implementing only its need.",
+            "Dependency inversion DIP: high-level code depends on a contract, not a concrete implementation; an orders service depends on a payment interface, not a specific gateway, so the gateway swaps and tests with a fake. Dependency injection achieves inversion practically. Three principles protect change: safe substitution, small contracts, and depending on abstraction. Excess layers without need slow understanding; apply in proportion to real change and testing in your project.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "class SimplePrinter:\n    def print_doc(self, text):\n        return f\"printed: {text}\"\n\nclass AllInOne(SimplePrinter):\n    def scan(self):\n        return \"scanned page\"\n\nprinter = SimplePrinter()  # not forced to implement scan/fax\nprint(printer.print_doc(\"invoice\"))\nprint(AllInOne().scan())",
+          explanation: {
+            ar: "طابعة بسيطة تنفذ طباعة فقط بلا توابع مسح وهمية، وجهاز شامل يضيف مسحًا بقدرة حقيقية.",
+            en: "A simple printer implements printing only without fake scan methods, and an all-in-one adds scanning as a real capability.",
+          },
+          expectedOutput: "printed: invoice\nscanned page",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -1276,6 +1351,31 @@ export const oopUnit2Lessons: CourseLesson[] = [
           ],
         },
       },
+      {
+        title: {
+          ar: "كائن قيمة غير قابل تعديل بمساواة بالمحتوى",
+          en: "Immutable value object with equality by content",
+        },
+        paragraphs: {
+          ar: [
+            "كائن قيمة يعرّف بمحتواه لا هوية: مبلغ بعملة أو نقطة إحداثيات أو فترة تاريخ؛ مبلغا خمسين جنيهًا متساويان ولو كائنين مختلفين. فئة بيانات dataclass تولد منشئًا ومساواة وتمثيلًا من تعريف حقول، وتجميد frozen يجعلها غير قابلة تعديل فيصلح مفتاح قاموس وعنصر مجموعة. في الكود مبلغ مجمد ومساواة محتوى ومحاولة تعديل مرفوضة؛ عدم قابلية تعديل يلغي أخطاء مشاركة وتعديل مفاجئ عبر مرجع آخر.",
+            "وكيان بهوية كطلب ومستخدم يتتبع برقم ولو تغيرت بياناته، فمساواته بهوية لا محتوى كامل. خلط نوعين يفسد مقارنات ومجموعات. وحقول افتراضية قابلة تعديل في dataclass بحقل مصنع default_factory لا قائمة مشتركة. وعمليات على كائن قيمة ترجع كائنًا جديدًا كجمع مبلغين بعملة واحدة ورفض عملتين مختلفتين. نمذجة قيمة صارمة تمنع أخطاء مال وتواريخ شائعة.",
+          ],
+          en: [
+            "A value object is defined by its content, not identity: an amount with currency, a coordinate point, or a date period; two fifty-pound amounts are equal though different objects. A dataclass generates constructor, equality, and representation from field definitions, and frozen makes it immutable, fit as a dictionary key and set element. In the code, a frozen amount, content equality, and a rejected modification attempt; immutability eliminates sharing errors and surprise modification through another reference.",
+            "An entity with identity like an order and user is tracked by number even if its data changes, so its equality is by identity, not full content. Mixing the two kinds corrupts comparisons and sets. Mutable default fields in a dataclass use default_factory, not a shared list. Operations on a value object return a new object, like adding two amounts in one currency and rejecting two different currencies. Strict value modeling prevents common money and date errors.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "from dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass Money:\n    amount: float\n    currency: str = \"EGP\"\n    def __add__(self, other):\n        if self.currency != other.currency:\n            raise ValueError(\"currency mismatch\")\n        return Money(self.amount + other.amount, self.currency)\n\na, b = Money(50), Money(50)\nprint(\"equal by content:\", a == b)\nprint(\"sum:\", a + Money(20))\ntry:\n    a.amount = 999\nexcept Exception as e:\n    print(\"immutable:\", type(e).__name__)",
+          explanation: {
+            ar: "مبلغ مجمد يساوي نظيره بمحتوى ويجمع لكائن جديد ويرفض تعديلًا، فأخطاء مشاركة مال تنعدم.",
+            en: "A frozen amount equals its counterpart by content, adds to a new object, and rejects modification, so money-sharing errors vanish.",
+          },
+          expectedOutput: "equal by content: True\nsum: Money(amount=70, currency='EGP')\nimmutable: FrozenInstanceError",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -1310,6 +1410,17 @@ export const oopUnit2Lessons: CourseLesson[] = [
           ar: "نسختان تندمجان خطأ.",
           en: "Two copies wrongly merge.",
         },
+      },
+      {
+        "kind": "security",
+        "title": {
+          "ar": "أمن وتصميم: الكائنات غير القابلة للتغيير تمنع عبثًا صامتًا",
+          "en": "Security and design: immutable objects prevent silent tampering"
+        },
+        "body": {
+          "ar": "كائن إعدادات أو صلاحيات قابل للتعديل يمر عبر طبقات كثيرة قد يغيّره مكوّن بعيد فتتغير قرارات أمنية دون أثر واضح. جعل كائنات القيمة غير قابلة للتغيير بعد إنشائها يعني أن أي تعديل يصنع نسخة جديدة صريحة تُراجع وتُسجّل. الثبات هنا ليس ذوقًا برمجيًا بل حدّ أمني: ما لا يتغير لا يُعبث به خفية.",
+          "en": "A mutable settings or permissions object passing through many layers may be changed by a distant component, altering security decisions with no clear trace. Making value objects immutable after creation means any change produces an explicit new copy that can be reviewed and logged. Immutability here is not programming taste but a security boundary: what cannot change cannot be tampered with silently."
+        }
       },
     ],
     exercises: [
@@ -1640,6 +1751,31 @@ export const oopUnit2Lessons: CourseLesson[] = [
               cellsEn: ["Container iteration", "__iter__", "for book in lib"],
             },
           ],
+        },
+      },
+      {
+        title: {
+          ar: "مساواة وتجزئة متسقتان وتمثيل يفيد تشخيصًا",
+          en: "Consistent equality and hash, and a representation aiding diagnosis",
+        },
+        paragraphs: {
+          ar: [
+            "توابع خاصة dunder تربط فئتك ببايثون: تمثيل __repr__ لتشخيص مطور يعيد بناء كائن تقريبًا، ونص __str__ لعرض مستخدم، ومساواة __eq__ بمحتوى أو هوية بحسب نوع، وتجزئة __hash__ متسقة مع مساواة: متساويان يجب تجزئة واحدة وإلا ضاعا في مجموعة وقاموس. في الكود نقطة بمساواة وتجزئة وتمثيل؛ مجموعة تزيل مكرر محتوى. كائن قابل تعديل بتجزئة محتوى خطر: تعديله داخل مجموعة يجعله غير قابل عثور.",
+            "وترتيب __lt__ لفرز طبيعي بمعنى مجال، وحاويات __len__ و__iter__ و__contains__ لفئة مجموعة مخصصة تعمل مع أدوات بايثون. ولا تعرّف كل dunder استعراضًا؛ عرّف ما يستخدمه كودك فعلًا بمعنى واضح واختبار. ومساواة بنوع آخر ترجع NotImplemented أو False بأدب لا تنهار. بروتوكولات بايثون تجعل فئتك مواطنًا طبيعيًا في لغة لا جزيرة غريبة.",
+          ],
+          en: [
+            "Dunder methods connect your class to Python: __repr__ for developer diagnosis approximately rebuilding the object, __str__ for user display, __eq__ equality by content or identity according to kind, and __hash__ consistent with equality: equal objects must hash the same or they get lost in a set and dictionary. In the code, a point with equality, hash, and representation; a set removes content duplicates. A mutable object with content hash is dangerous: modifying it inside a set makes it unfindable.",
+            "Ordering __lt__ for natural sorting with domain meaning, and containers __len__, __iter__, and __contains__ for a custom collection class working with Python tools. Do not define every dunder for show; define what your code actually uses with clear meaning and tests. Equality with another type returns NotImplemented or False politely, not crashing. Python protocols make your class a natural citizen of the language, not a strange island.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "class Point:\n    def __init__(self, x, y):\n        self.x, self.y = x, y\n    def __repr__(self):\n        return f\"Point({self.x}, {self.y})\"\n    def __eq__(self, other):\n        return isinstance(other, Point) and (self.x, self.y) == (other.x, other.y)\n    def __hash__(self):\n        return hash((self.x, self.y))\n\npts = {Point(1, 2), Point(1, 2), Point(3, 4)}\nprint(sorted(pts, key=lambda p: (p.x, p.y)))\nprint(\"unique points:\", len(pts))",
+          explanation: {
+            ar: "نقطة بمساواة وتجزئة محتوى متسقتين تزيل مجموعة مكررها، وتمثيل واضح يفيد تشخيصًا في سجلات.",
+            en: "A point with consistent content equality and hash has its duplicate removed by a set, and a clear representation aids log diagnosis.",
+          },
+          expectedOutput: "[Point(1, 2), Point(3, 4)]\nunique points: 2",
         },
       },
     ],
@@ -2003,6 +2139,31 @@ export const oopUnit2Lessons: CourseLesson[] = [
               ],
             },
           ],
+        },
+      },
+      {
+        title: {
+          ar: "استثناء مجال برسالة ومدير سياق يغلق موردًا دائمًا",
+          en: "Domain exception with message and context manager always closing a resource",
+        },
+        paragraphs: {
+          ar: [
+            "استثناء مخصص لمجال كرصيد غير كافٍ أو طلب غير صالح يحمل معنى وبيانات، فيلتقطه كود أعلى ويعرض رسالة مناسبة بدل نص خطأ عام. وراثة من ValueError أو Exception بحسب دلالة، ورسالة بسياق قيم لا سرية. في الكود سحب يرفع استثناء مجال والتقاط محدد؛ لا تلتقط كل شيء وتبتلع صامتًا فتخفي عطلًا حقيقيًا. استثناء لظرف استثنائي لا تدفق عادي متوقع كبحث لا نتيجة.",
+            "ومدير سياق with يضمن إغلاق ملف واتصال وقفل حتى عند استثناء، بدخول وخروج معرفين. دورة حياة كائن موارد: فتح صريح وإغلاق مضمون خير من اعتماد جامع قمامة وتوقيت مجهول. في الكود مدير جلسة يطبع فتحًا وإغلاقًا رغم خطأ داخل؛ ضمان إغلاق يمنع تسرب اتصالات ينهك نظامًا ببطء. موارد نادرة تحرر حتميًا لا أملًا.",
+          ],
+          en: [
+            "A custom domain exception like insufficient balance or invalid order carries meaning and data, so higher code catches it and shows a suitable message instead of generic error text. Inherit from ValueError or Exception by semantics, with a message containing value context, not secrets. In the code, withdrawal raises a domain exception with specific catching; do not catch everything and swallow silently, hiding a real fault. Exceptions are for exceptional circumstances, not normal expected flow like a search with no result.",
+            "A with context manager guarantees closing a file, connection, and lock even on exception, with defined entry and exit. Resource object lifecycle: explicit opening and guaranteed closing beat relying on garbage collection and unknown timing. In the code, a session manager prints opening and closing despite an inner error; guaranteed closing prevents connection leaks slowly exhausting a system. Scarce resources are released deterministically, not hopefully.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "class InsufficientFunds(Exception):\n    pass\n\nclass Session:\n    def __enter__(self):\n        print(\"session opened\")\n        return self\n    def __exit__(self, *exc):\n        print(\"session closed (always)\")\n        return False\n\ntry:\n    with Session():\n        raise InsufficientFunds(\"balance 70 < withdraw 100\")\nexcept InsufficientFunds as e:\n    print(\"domain error:\", e)",
+          explanation: {
+            ar: "مدير سياق يغلق جلسة رغم استثناء مجال، واستثناء مخصص برسالة قيم يلتقط تحديدًا لا ابتلاعًا عامًا.",
+            en: "A context manager closes the session despite a domain exception, and a custom exception with value message is caught specifically, not generally swallowed.",
+          },
+          expectedOutput: "session opened\nsession closed (always)\ndomain error: balance 70 < withdraw 100",
         },
       },
     ],
@@ -2381,6 +2542,31 @@ export const oopUnit2Lessons: CourseLesson[] = [
               ],
             },
           ],
+        },
+      },
+      {
+        title: {
+          ar: "حاوية عامة بنوع عنصر يفحص قبل تشغيل",
+          en: "Generic container with element type checked before running",
+        },
+        paragraphs: {
+          ar: [
+            "أنواع عامة Generics حاوية أو دالة تعمل بأنواع كثيرة مع حفظ علاقة نوع: مخزن كتب يرجع كتابًا ومخزن مستخدمين يرجع مستخدمًا، وفاحص أنواع يصيد خلطًا قبل تشغيل. في الكود مخزن عام بتلميحات؛ بايثون وقت تشغيل لا يفرض تلميحات، قيمتها فحص ساكن وتوثيق ومحرر يكمل. وبروتوكولات متقدمة عقود شكل بتوابع وخصائص، وتلميح اتحاد واختياري يصف قيمًا ممكنة بصدق بدل Any يلغي فحصًا.",
+            "ولا تفرط تلميحات تعقد قراءة كود بسيط؛ حدود واجهات عامة ومجال معقد أولوية، وداخل دالة قصيرة استنتاج يكفي. وشغّل فاحص أنواع في تكامل مستمر وإلا تلميحات تتقادم وتكذب. ونوع عام بقيود كعنصر له معرّف يعبّر عقدًا أدق. أنواع جيدة توثيق قابل فحص آلي، تقلل أخطاء واجهات بين فرق ووحدات.",
+          ],
+          en: [
+            "Generics are a container or function working with many types while preserving type relation: a book repository returns a book and a user repository returns a user, and a type checker catches mixing before running. In the code, a generic repository with hints; Python at runtime does not enforce hints, their value is static checking, documentation, and editor completion. Advanced protocols are shape contracts with methods and properties, and union and optional hints honestly describe possible values instead of Any canceling checking.",
+            "Do not over-hint complicating simple code reading; public interface boundaries and complex domain are priority, and inside a short function inference suffices. Run a type checker in continuous integration or hints go stale and lie. A generic type with constraints like an element having an id expresses a tighter contract. Good types are machine-checkable documentation, reducing interface errors between teams and modules.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "from typing import Generic, TypeVar\n\nT = TypeVar(\"T\")\n\nclass Repository(Generic[T]):\n    def __init__(self):\n        self._items: list[T] = []\n    def add(self, item: T) -> None:\n        self._items.append(item)\n    def all(self) -> list[T]:\n        return list(self._items)\n\nbooks: Repository[str] = Repository()\nbooks.add(\"Python Basics\")\nbooks.add(\"OOP Design\")\nprint(books.all())",
+          explanation: {
+            ar: "مخزن عام بنوع عنصر معلن يحفظ علاقة نوع إضافة واسترجاع، وفاحص ساكن يصيد خلط أنواع قبل تشغيل.",
+            en: "A generic repository with declared element type preserves add-and-retrieve type relation, and a static checker catches type mixing before running.",
+          },
+          expectedOutput: "['Python Basics', 'OOP Design']",
         },
       },
     ],

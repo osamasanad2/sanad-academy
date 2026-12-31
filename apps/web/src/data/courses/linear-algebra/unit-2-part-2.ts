@@ -10,7 +10,7 @@ export const linearAlgebraUnit2Part2Lessons: CourseLesson[] = [
     summaryEn:
       "Change of basis rewrites vectors and transformations in another basis's language without changing their essence. You learn the change-of-basis matrix P, the similarity formula P⁻¹AP, and why good bases simplify transformations to diagonal.",
     duration: "90 دقيقة",
-    source: "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    source: "https://textbooks.math.gatech.edu/ila/bases-as-coord-systems.html",
     prerequisitesAr: ["الدروس السابقة: الأساس والإحداثيات والتحويلات الخطية."],
     prerequisitesEn: [
       "Previous lessons: basis, coordinates, and linear transformations.",
@@ -418,7 +418,7 @@ export const linearAlgebraUnit2Part2Lessons: CourseLesson[] = [
     summaryEn:
       "Projection is the closest point in a subspace to an outside vector; its error is perpendicular to the subspace. You learn projecting onto a vector and a column space, the projection matrix, and orthogonal complement, as least-squares foundation.",
     duration: "90 دقيقة",
-    source: "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    source: "https://textbooks.math.gatech.edu/ila/projections.html",
     prerequisitesAr: ["الدروس السابقة: الضرب النقطي والتعامد وفضاء الأعمدة."],
     prerequisitesEn: [
       "Previous lessons: dot product, orthogonality, and column space.",
@@ -824,7 +824,7 @@ export const linearAlgebraUnit2Part2Lessons: CourseLesson[] = [
     summaryEn:
       "Gram-Schmidt turns a basis into an orthonormal basis by subtracting projections and normalizing; QR factorization writes A = QR. You learn the steps, Q properties, and solving systems and least squares by QR with better numerical stability than normal equations.",
     duration: "95 دقيقة",
-    source: "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    source: "https://textbooks.math.gatech.edu/ila/orthogonal-sets.html",
     prerequisitesAr: ["الدرس السابق: الإسقاط والتعامد والمكمل العمودي."],
     prerequisitesEn: [
       "Previous lesson: projection, orthogonality, orthogonal complement.",

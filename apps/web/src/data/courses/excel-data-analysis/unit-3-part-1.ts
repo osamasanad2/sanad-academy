@@ -18,7 +18,7 @@ export const excelUnit3Part1Lessons: CourseLesson[] = [
       "Instead of manual cleaning every month: import CSV or a folder of files and record cleaning steps replayed with one Refresh—types, spaces, duplicates, documented derived columns.",
     ),
     duration: "75 دقيقة",
-    source: "https://support.microsoft.com/en-us/excel",
+    source: "https://learn.microsoft.com/en-us/power-query/power-query-what-is-power-query",
     prerequisites: [
       p(
         "جداول ومحاور من الوحدة الثانية؛ Excel سطح مكتب لهذا الدرس.",
@@ -378,7 +378,7 @@ export const excelUnit3Part1Lessons: CourseLesson[] = [
       "Stacking monthly files, and joining prices to orders by key like a SQL JOIN: inner, left, and full outer, checking orphan keys and row-multiplying duplicates.",
     ),
     duration: "75 دقيقة",
-    source: "https://support.microsoft.com/en-us/excel",
+    source: "https://learn.microsoft.com/en-us/power-query/merge-queries-overview",
     prerequisites: [
       p(
         "استيراد وتنظيف Power Query من الدرس السابق.",
@@ -740,7 +740,7 @@ export const excelUnit3Part1Lessons: CourseLesson[] = [
       "Instead of one wide repeated table: a data model with orders, products, and customers tables linked by relationships, so pivots calculate across tables without repeated lookups.",
     ),
     duration: "75 دقيقة",
-    source: "https://support.microsoft.com/en-us/excel",
+    source: "https://support.microsoft.com/en-us/excel/create-a-data-model-in-excel",
     prerequisites: [
       p(
         "ضم Power Query ومحاور من الدروس السابقة.",
@@ -1124,7 +1124,7 @@ export const excelUnit3Part1Lessons: CourseLesson[] = [
       "The data-model language: total revenue, margin, and year growth measures computing in pivot filter context, measure vs calculated column, and CALCULATE to modify context.",
     ),
     duration: "75 دقيقة",
-    source: "https://support.microsoft.com/en-us/excel",
+    source: "https://learn.microsoft.com/en-us/dax/dax-overview",
     prerequisites: [
       p(
         "نموذج Power Pivot وعلاقات من الدرس السابق.",
