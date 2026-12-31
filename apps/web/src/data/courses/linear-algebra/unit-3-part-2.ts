@@ -449,7 +449,7 @@ export const linearAlgebraUnit3Part2Lessons: CourseLesson[] = [
     summaryEn:
       "An applications tour linking course tools to real work: 3D graphics transforms, neural-network layers, word embeddings, page ranking and network diffusion, signal and image processing, choosing the right tool per problem.",
     duration: "90 دقيقة",
-    source: "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    source: "https://textbooks.math.gatech.edu/ila/matrix-transformations.html",
     prerequisitesAr: ["كل دروس الكورس السابقة: متجهات ومصفوفات وذاتي وSVD."],
     prerequisitesEn: [
       "All previous course lessons: vectors, matrices, eigen, and SVD.",
@@ -865,7 +865,7 @@ export const linearAlgebraUnit3Part2Lessons: CourseLesson[] = [
     summaryEn:
       "A capstone combining the whole course: a recommender system with SVD latent factors and cosine similarity, image compression by low-rank approximation, and a comparative least-squares regression, with report, evaluation, 100-point rubric, and completion certificate.",
     duration: "240 دقيقة",
-    source: "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    source: "https://www.khanacademy.org/math/linear-algebra",
     prerequisitesAr: [
       "كل دروس الكورس: متجهات ومصفوفات وإسقاط وذاتي وSVD ومربعات صغرى.",
     ],
