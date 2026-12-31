@@ -310,6 +310,67 @@ import { dartUnit3Lessons } from "@/data/courses/dart/unit-3-production-flutter-
 import { webPerformanceUnit1Lessons } from "@/data/courses/web-performance/unit-1-measure-foundations";
 import { webPerformanceUnit2Lessons } from "@/data/courses/web-performance/unit-2-frontend-optimization";
 import { webPerformanceUnit3Lessons } from "@/data/courses/web-performance/unit-3-delivery-production-capstone";
+import { ragSystemsUnit1Lessons } from "@/data/courses/rag-systems/unit-1-foundations-indexing";
+import { ragSystemsUnit2Lessons } from "@/data/courses/rag-systems/unit-2-retrieval-quality";
+import { ragSystemsUnit3Lessons } from "@/data/courses/rag-systems/unit-3-production-evaluation-capstone";
+import { reinforcementLearningUnit1Lessons } from "@/data/courses/reinforcement-learning/unit-1-foundations";
+import { reinforcementLearningUnit2Lessons } from "@/data/courses/reinforcement-learning/unit-2-tabular-methods";
+import { reinforcementLearningUnit3Lessons } from "@/data/courses/reinforcement-learning/unit-3-deep-rl-capstone";
+import { aiAgentsUnit1Lessons } from "@/data/courses/ai-agents/unit-1-foundations";
+import { aiAgentsUnit2Lessons } from "@/data/courses/ai-agents/unit-2-building";
+import { aiAgentsUnit3Lessons } from "@/data/courses/ai-agents/unit-3-production";
+import { malwareAnalysisUnit1Lessons } from "@/data/courses/malware-analysis/unit-1-foundations-static";
+import { malwareAnalysisUnit2Lessons } from "@/data/courses/malware-analysis/unit-2-dynamic-reversing";
+import { malwareAnalysisUnit3Lessons } from "@/data/courses/malware-analysis/unit-3-detection-reporting";
+import { aiResearchUnit1Lessons } from "@/data/courses/ai-research/unit-1-foundations-reading";
+import { aiResearchUnit2Lessons } from "@/data/courses/ai-research/unit-2-experiments";
+import { aiResearchUnit3Lessons } from "@/data/courses/ai-research/unit-3-writing-career-capstone";
+import { devsecopsUnit1Lessons } from "@/data/courses/devsecops/unit-1-foundations-code-security";
+import { devsecopsUnit2Lessons } from "@/data/courses/devsecops/unit-2-pipeline-supply-chain";
+import { devsecopsUnit3Lessons } from "@/data/courses/devsecops/unit-3-runtime-policy-capstone";
+import { digitalForensicsUnit1Lessons } from "@/data/courses/digital-forensics/unit-1-foundations";
+import { digitalForensicsUnit2Lessons } from "@/data/courses/digital-forensics/unit-2-artifacts-memory";
+import { digitalForensicsUnit3Lessons } from "@/data/courses/digital-forensics/unit-3-network-timeline-capstone";
+import { optimizationMathUnit1Lessons } from "@/data/courses/optimization-math/unit-1-foundations";
+import { optimizationMathUnit2Lessons } from "@/data/courses/optimization-math/unit-2-optimizers";
+import { optimizationMathUnit3Lessons } from "@/data/courses/optimization-math/unit-3-constrained-practice";
+import { kafkaStreamingUnit1Lessons } from "@/data/courses/kafka-streaming/unit-1-foundations";
+import { kafkaStreamingUnit2Lessons } from "@/data/courses/kafka-streaming/unit-2-reliability-integration";
+import { kafkaStreamingUnit3Lessons } from "@/data/courses/kafka-streaming/unit-3-production-capstone";
+import { modernDataStackUnit1Lessons } from "@/data/courses/modern-data-stack/unit-1-foundations-ingestion-warehouse";
+import { modernDataStackUnit2Lessons } from "@/data/courses/modern-data-stack/unit-2-dbt-modeling-orchestration";
+import { modernDataStackUnit3Lessons } from "@/data/courses/modern-data-stack/unit-3-quality-activation-capstone";
+import { blueTeamDetectionUnit1Lessons } from "@/data/courses/blue-team-detection/unit-1-foundations-telemetry";
+import { blueTeamDetectionUnit2Lessons } from "@/data/courses/blue-team-detection/unit-2-detection-content";
+import { blueTeamDetectionUnit3Lessons } from "@/data/courses/blue-team-detection/unit-3-operations-capstone";
+import { transformersLlmsUnit1Lessons } from "@/data/courses/transformers-llms/unit-1-foundations";
+import { transformersLlmsUnit2Lessons } from "@/data/courses/transformers-llms/unit-2-transformer-architecture";
+import { transformersLlmsUnit3Lessons } from "@/data/courses/transformers-llms/unit-3-training-alignment";
+import { transformersLlmsUnit4Lessons } from "@/data/courses/transformers-llms/unit-4-inference-evaluation-capstone";
+import { bigDataSparkUnit1Lessons } from "@/data/courses/big-data-spark/unit-1-foundations";
+import { bigDataSparkUnit2Lessons } from "@/data/courses/big-data-spark/unit-2-dataframe-sql-joins";
+import { bigDataSparkUnit3Lessons } from "@/data/courses/big-data-spark/unit-3-production-capstone";
+import { grcUnit1Lessons } from "@/data/courses/grc/unit-1-governance-risk-foundations";
+import { grcUnit2Lessons } from "@/data/courses/grc/unit-2-frameworks-controls";
+import { grcUnit3Lessons } from "@/data/courses/grc/unit-3-privacy-audit-capstone";
+import { dataGovernanceUnit1Lessons } from "@/data/courses/data-governance/unit-1-foundations-discovery";
+import { dataGovernanceUnit2Lessons } from "@/data/courses/data-governance/unit-2-access-privacy-security";
+import { dataGovernanceUnit3Lessons } from "@/data/courses/data-governance/unit-3-operations-sharing-capstone";
+import { dataWarehousingUnit1Lessons } from "@/data/courses/data-warehousing/unit-1-foundations";
+import { dataWarehousingUnit2Lessons } from "@/data/courses/data-warehousing/unit-2-history-loading";
+import { dataWarehousingUnit3Lessons } from "@/data/courses/data-warehousing/unit-3-quality-capstone";
+import { platformEngineeringUnit1Lessons } from "@/data/courses/platform-engineering/unit-1-foundations-idp-gitops";
+import { platformEngineeringUnit2Lessons } from "@/data/courses/platform-engineering/unit-2-gitops-packaging-guardrails";
+import { platformEngineeringUnit3Lessons } from "@/data/courses/platform-engineering/unit-3-scale-metrics-capstone";
+import { aiSafetyEthicsUnit1Lessons } from "@/data/courses/ai-safety-ethics/unit-1-foundations-harms";
+import { aiSafetyEthicsUnit2Lessons } from "@/data/courses/ai-safety-ethics/unit-2-robustness-evaluation";
+import { aiSafetyEthicsUnit3Lessons } from "@/data/courses/ai-safety-ethics/unit-3-alignment-governance";
+import { redTeamUnit1Lessons } from "@/data/courses/red-team/unit-1-foundations";
+import { redTeamUnit2Lessons } from "@/data/courses/red-team/unit-2-concepts-detection";
+import { redTeamUnit3Lessons } from "@/data/courses/red-team/unit-3-validation-capstone";
+import { englishForAiUnit1Lessons } from "@/data/courses/english-for-ai/unit-1-reading-foundations";
+import { englishForAiUnit2Lessons } from "@/data/courses/english-for-ai/unit-2-writing-listening";
+import { englishForAiUnit3Lessons } from "@/data/courses/english-for-ai/unit-3-professional-capstone";
 
 export type { Course, CourseLesson };
 
@@ -2402,7 +2463,8 @@ export const courseCatalog: Course[] = [
     descriptionEn:
       "A practical from-zero course in the data analysis and engineering family after Data Analysis and Data Visualization, on one store dataset accompanying you throughout, using the real Tableau tool step by step: what Tableau and its editions are with honest cost and privacy (Public free and public, Desktop and Cloud/Server paid, plus free alternatives); connecting files and databases with Data Interpreter and pivot cleanup; relationships, joins, blends, and unions without inflating numbers; Hyper extracts vs live connections and scheduled refresh; dimensions, measures, discrete and continuous; basic charts chosen by business question; filters and their order of operations with Top N context; then calculated fields with logic, string, date, and aggregation, table calculations for running totals, rank, and share, LOD expressions with FIXED, INCLUDE, and EXCLUDE, what-if parameters and dynamic sets with compound segments, fair-rate maps and advanced heatmap, bullet, and box charts, through dashboard design, click actions, and narrative stories, publishing with permissions, row security, subscriptions, and alerts, measured performance optimization, Power BI vs Tableau comparison and weighted tool choice with a proof trial, and a complete interactive dashboard capstone with a 100-point rubric and portfolio, with an interactive simulation in every lesson, 60% unit gates, and a certificate. A course intro video is required before its lessons per the video production plan.",
     levelAr: "من الصفر إلى متوسط · بعد تحليل البيانات وتصور البيانات",
-    levelEn: "Zero beginner to intermediate · after Data Analysis and Data Visualization",
+    levelEn:
+      "Zero beginner to intermediate · after Data Analysis and Data Visualization",
     roadmapAr: [
       "ما Tableau وإصداراته واتصال وتنظيف وعلاقات ومستخلصات",
       "أبعاد ومقاييس ورسوم أساسية وفلاتر بترتيب تنفيذها",
@@ -4014,5 +4076,625 @@ export const courseCatalog: Course[] = [
       "SAT, SMT, ML bridge and capstone project",
     ],
     lessons: [...aiUnit1Lessons, ...aiUnit2Lessons, ...aiUnit3Lessons],
+  },
+  {
+    slug: "english-for-ai",
+    code: "EN-AI",
+    playgroundMode: "readonly",
+    languageLabel: "English for AI",
+    titleAr: "الإنجليزية للذكاء الاصطناعي (برنامج مكثف)",
+    titleEn: "English for AI (Intensive Program)",
+    descriptionAr:
+      "برنامج مكثف من 16 درسًا يأخذك من إنجليزية المدرسة الأساسية إلى قراءة التوثيق والأوراق البحثية ورسائل الأخطاء، وكتابة البرومبتات وطلبات الدمج والبريد المهني وملفات README، والاستماع للمحاضرات، وعرض مشروعك واجتياز مقابلات الذكاء الاصطناعي، وينتهي بمشروع ختامي بمعيار تقييم من مئة نقطة.",
+    descriptionEn:
+      "A 16-lesson intensive program taking you from basic school English to reading documentation, research papers, and error messages; writing prompts, pull requests, professional email, and READMEs; listening to talks; presenting your project and passing AI interviews; ending with a capstone scored by a 100-point rubric.",
+    levelAr: "مبتدئ إلى متوسط مهني",
+    levelEn: "Beginner to professional intermediate",
+    roadmapAr: [
+      "الوحدة 1: أساسيات القراءة — مفردات الذكاء الاصطناعي والتوثيق والأخطاء والأوراق والرموز الرياضية",
+      "الوحدة 2: الكتابة والاستماع — البرومبتات وGitHub والبريد والمحاضرات والبطاقات التعليمية",
+      "الوحدة 3: الاحتراف والمشروع الختامي — العرض والمقابلات وREADME والنظام اليومي والمشروع الختامي",
+    ],
+    roadmapEn: [
+      "Unit 1: Reading foundations — AI vocabulary, documentation, errors, papers, math notation",
+      "Unit 2: Writing and listening — prompts, GitHub, email, talks, flashcards",
+      "Unit 3: Professional capstone — presenting, interviews, README, daily system, capstone",
+    ],
+    lessons: [
+      ...englishForAiUnit1Lessons,
+      ...englishForAiUnit2Lessons,
+      ...englishForAiUnit3Lessons,
+    ],
+  },
+  {
+    slug: "red-team",
+    code: "RedTeam",
+    playgroundMode: "readonly",
+    languageLabel: "MITRE ATT&CK / Python",
+    titleAr: "الفريق الأحمر ومحاكاة الخصم",
+    titleEn: "Red Team and Adversary Emulation",
+    descriptionAr:
+      "كورس منهجي من الصفر في الفريق الأحمر ومحاكاة الخصم بتصريح مكتوب فقط: قواعد اشتباك ونطاق، نمذجة تهديد وملفات خصوم، MITRE ATT&CK وسلسلة القتل، بناء مختبر معزول، مفاهيم وصول واستمرارية وصلاحية وحركة وقيادة وتحكم من منظور كشف دفاعي، Atomic Red Team وCALDERA في مختبر، تحقق من كشف ومصفوفة تغطية، تمرين بنفسجي، قراءة BloodHound دفاعية، تقارير تنفيذية وتقنية، معالجة وإعادة اختبار، أخلاقيات وقانون ومسار مهني، ومشروع ختامي كامل بتقييم مئة نقطة. كل تدريب في مختبر معزول تملكه أو نطاق مصرح مكتوب.",
+    descriptionEn:
+      "A from-zero methodology course in red teaming and adversary emulation under written authorization only: rules of engagement and scope, threat modeling and adversary profiles, MITRE ATT&CK and the kill chain, building an isolated lab, initial access, persistence, privilege, lateral movement, and C2 concepts from a defensive detection view, Atomic Red Team and CALDERA in a lab, detection validation and coverage matrix, purple-team exercise, defensive BloodHound reading, executive and technical reporting, remediation and retest, ethics, law, and careers, and a full capstone graded out of 100. All practice in an isolated lab you own or written authorized scope.",
+    levelAr:
+      "متقدم منهجي — يبدأ من الصفر في مفاهيم المحاكاة ويفترض فضولًا منظمًا، ويبني نحو تخصص مصرح",
+    levelEn:
+      "Advanced methodology — starts from zero in emulation concepts, builds toward authorized specialization",
+    roadmapAr: [
+      "الوحدة 1: أساسيات اشتباك مصرح وتخطيط محاكاة ومختبر معزول",
+      "الوحدة 2: مفاهيم مراحل خصم من منظور كشف دفاعي وأدوات محاكاة مختبر",
+      "الوحدة 3: تحقق كشف وبنفسجي وتقارير ومعالجة وكابستون",
+    ],
+    roadmapEn: [
+      "Unit 1: Authorized engagement foundations, emulation planning, isolated lab",
+      "Unit 2: Adversary-phase concepts from a defensive detection view, lab emulation tools",
+      "Unit 3: Detection validation, purple team, reporting, remediation, capstone",
+    ],
+    lessons: [
+      ...redTeamUnit1Lessons,
+      ...redTeamUnit2Lessons,
+      ...redTeamUnit3Lessons,
+    ],
+  },
+  {
+    slug: "data-warehousing",
+    code: "DW",
+    playgroundMode: "readonly",
+    languageLabel: "SQL",
+    titleAr: "مستودعات البيانات والنمذجة البعدية",
+    titleEn: "Data Warehousing and Dimensional Modeling",
+    descriptionAr:
+      "كورس كامل من الصفر المطلق في مستودعات البيانات: الفرق بين OLTP وOLAP، معمارية التجهيز والقلب والأسواق الفرعية، النمذجة البعدية بأسلوب كيمبال من حقائق وأبعاد وحبيبية ونجمة وأبعاد متوافقة، مفاتيح بديلة وبُعد تاريخ، أبعاد بطيئة التغير بأنواعها 0 إلى 6 مع تنفيذ عملي للأنواع 1 و2 و3، أنواع جداول الحقائق، التحميل التزايدي وETL وELT والتقاط تغييرات البيانات CDC، جودة البيانات والمطابقة، الطبقة الدلالية والمقاييس، الأداء بالتقسيم والتجميع والتجسيد، البيانات المتأخرة وإعادة الملء، وdbt والمنصات الحديثة DuckDB وSnowflake وBigQuery، وينتهي بمشروع ختامي تصميمًا وبناءً لمستودع متجر وهمي بمعيار تقييم 100 نقطة. كل الأمثلة SQL تعمل محليًا على SQLite أو DuckDB بمخرجات حرفية.",
+    descriptionEn:
+      "A complete course from absolute zero in data warehousing: OLTP versus OLAP, staging/core/mart architecture, Kimball dimensional modeling with facts, dimensions, grain, star schemas, and conformed dimensions, surrogate keys and the date dimension, slowly changing dimensions types 0 to 6 with hands-on SQL for types 1, 2, and 3, fact table types, incremental loading, ETL and ELT, change data capture (CDC), data quality and reconciliation, the semantic layer and metrics, performance through partitioning, clustering, and materialization, late-arriving data and backfills, dbt and modern platforms DuckDB, Snowflake, and BigQuery, ending with a capstone design-and-build warehouse for a fictional store graded by a 100-point rubric. Every SQL example runs locally on SQLite or DuckDB with literal outputs.",
+    levelAr: "من الصفر إلى متوسط متقدم",
+    levelEn: "From zero to upper-intermediate",
+    roadmapAr: [
+      "الوحدة الأولى: الأساس والنمذجة البعدية — OLTP مقابل OLAP، طبقات المستودع، الحقائق والأبعاد، الحبيبية، النجمة مقابل الندفة، الأبعاد المتوافقة ومصفوفة الحافلة، ومشروع نجمة مبيعات متجر",
+      "الوحدة الثانية: التاريخ والتحميل — المفاتيح البديلة وبُعد التاريخ، الأبعاد بطيئة التغير 0 إلى 6 وتنفيذ 1 و2 و3، أنواع جداول الحقائق، ETL وELT والتحميل التزايدي، التقاط تغييرات البيانات CDC، ومشروع تحميل تاريخي كامل",
+      "الوحدة الثالثة: الجودة والمقاييس والأداء والختامي — جودة البيانات والمطابقة، الطبقة الدلالية والمقاييس، التقسيم والتجميع والتجسيد، البيانات المتأخرة وإعادة الملء، dbt والمنصات الحديثة، ومشروع ختامي تصميمًا وبناءً بمعيار 100 نقطة",
+    ],
+    roadmapEn: [
+      "Unit 1: Foundations and dimensional modeling — OLTP vs OLAP, warehouse layers, facts and dimensions, grain, star vs snowflake, conformed dimensions and the bus matrix, and a retail star-schema project",
+      "Unit 2: History and loading — surrogate keys and the date dimension, slowly changing dimensions 0 to 6 with hands-on types 1, 2, and 3, fact table types, ETL and ELT with incremental loading, change data capture (CDC), and a full historical-load project",
+      "Unit 3: Quality, metrics, performance, and capstone — data quality and reconciliation, the semantic layer and metrics, partitioning, clustering, and materialization, late-arriving data and backfills, dbt and modern platforms, and a capstone design-and-build project with a 100-point rubric",
+    ],
+    lessons: [
+      ...dataWarehousingUnit1Lessons,
+      ...dataWarehousingUnit2Lessons,
+      ...dataWarehousingUnit3Lessons,
+    ],
+  },
+  {
+    slug: "platform-engineering",
+    code: "Platform",
+    playgroundMode: "readonly",
+    languageLabel: "YAML / GitOps / Kubernetes",
+    titleAr: "هندسة المنصات وGitOps",
+    titleEn: "Platform Engineering and GitOps",
+    descriptionAr:
+      "كورس من الصفر المطلق في هندسة المنصات: منصات مطور داخلية ومسارات ذهبية وBackstage وتجربة مطور، GitOps مع Argo CD وFlux وتغليف Helm وKustomize وترويج بيئات، أسرار وشهادات وسياسات ضوابط، بنية ذاتية الخدمة وتسليم تدريجي وملاحظة منصة وتعدد مستأجرين وكلفة وقياسات DORA وSPACE، بمشاريع وحدات ومشروع ختامي لتصميم IDP وGitOps لشركة خيالية.",
+    descriptionEn:
+      "A from-absolute-zero course in platform engineering: internal developer platforms, golden paths, Backstage, and developer experience; GitOps with Argo CD and Flux, Helm and Kustomize packaging, and environment promotion; secrets, certificates, and policy guardrails; self-service infrastructure, progressive delivery, platform observability, multi-tenancy and cost, and DORA and SPACE metrics, with unit projects and a capstone IDP and GitOps design for a fictional company.",
+    levelAr: "من الصفر إلى متقدم",
+    levelEn: "From zero to advanced",
+    roadmapAr: [
+      "أساسيات المنصة وIDP والمسارات الذهبية وGitOps",
+      "تغليف وترويج وأسرار وسياسات ضوابط",
+      "بنية ذاتية وتسليم تدريجي وقياسات ومشروع ختامي",
+    ],
+    roadmapEn: [
+      "Platform foundations, IDP, golden paths, and GitOps",
+      "Packaging, promotion, secrets, and policy guardrails",
+      "Self-service infrastructure, progressive delivery, metrics, and capstone",
+    ],
+    lessons: [
+      ...platformEngineeringUnit1Lessons,
+      ...platformEngineeringUnit2Lessons,
+      ...platformEngineeringUnit3Lessons,
+    ],
+  },
+  {
+    slug: "ai-safety-ethics",
+    code: "Safety",
+    playgroundMode: "readonly",
+    languageLabel: "Python",
+    titleAr: "أمان وأخلاقيات الذكاء الاصطناعي",
+    titleEn: "AI Safety and Ethics",
+    descriptionAr:
+      "كورس من الصفر في أمان وأخلاقيات ومواءمة الذكاء الاصطناعي: تصنيف فشل، تحيز وعدالة بمقاييس محسوبة، أخلاقيات بيانات وخصوصية، متانة وحقن تعليمات وتضليل، تقييم وفريق أحمر دفاعي، حدود RLHF وDPO، إشراف بشري وشفافية، عمل وبيئة، تنظيم ومعايير، حوكمة وحوادث، ومشروع ختامي قضية أمان كاملة لمنتج خيالي. نبرة متوازنة مبنية على الأدلة وأمثلة عربية السياق.",
+    descriptionEn:
+      "A from-zero course in AI safety, ethics, and alignment: failure taxonomy, bias and fairness with computed metrics, data ethics and privacy, robustness, prompt injection and misinformation, evaluation and defensive red teaming, RLHF and DPO limits, human oversight and transparency, labor and environment, regulation and standards, governance and incidents, and a capstone safety case for a fictional product. Balanced evidence-based tone with Arabic-context examples.",
+    levelAr: "متوسط إلى متقدم، يبدأ من الصفر في مفاهيم الأمان",
+    levelEn: "Intermediate to advanced, starting from zero in safety concepts",
+    roadmapAr: [
+      "الأمان والأخلاقيات والمواءمة ودورة حياة الضرر",
+      "تصنيف الفشل والتحيز والعدالة بمقاييس محسوبة",
+      "أخلاقيات البيانات والخصوصية والحفظ",
+      "متانة وحقن تعليمات وتضليل وتزييف عميق",
+      "تقييم ومعايير وفريق أحمر دفاعي",
+      "مواءمة وحدود RLHF وDPO وإشراف بشري وشفافية",
+      "عمل وبيئة وتنظيم وحوكمة وحوادث",
+      "مشروع ختامي: قضية أمان وتقييم مخاطر كاملان",
+    ],
+    roadmapEn: [
+      "Safety, ethics, alignment, and the harm lifecycle",
+      "Failure taxonomy and bias/fairness with computed metrics",
+      "Data ethics, privacy, and memorization",
+      "Robustness, prompt injection, misinformation, deepfakes",
+      "Evaluation, benchmarks, and defensive red teaming",
+      "Alignment, RLHF/DPO limits, human oversight, transparency",
+      "Labor, environment, regulation, governance, incidents",
+      "Capstone: complete safety case and risk assessment",
+    ],
+    lessons: [
+      ...aiSafetyEthicsUnit1Lessons,
+      ...aiSafetyEthicsUnit2Lessons,
+      ...aiSafetyEthicsUnit3Lessons,
+    ],
+  },
+  {
+    slug: "big-data-spark",
+    code: "Spark",
+    playgroundMode: "readonly",
+    languageLabel: "PySpark / Spark SQL",
+    titleAr: "البيانات الضخمة وApache Spark",
+    titleEn: "Big Data and Apache Spark",
+    descriptionAr:
+      "كورس من الصفر المطلق إلى خط أنابيب دفعي إنتاجي: لماذا تفشل آلة واحدة، ومعمارية Spark والسائق والمنفذون، وDataFrame API وSpark SQL ومحسّنا Catalyst وTungsten، والتقسيم والخلط والربط والانحراف، وصيغ Parquet وDelta Lake وApache Iceberg، والمعالجة التدفقية المنظمة، وضبط الأداء بواجهة Spark، وجودة البيانات والاختبار والنشر والأمن، ومشروع ختامي كامل بتقرير أداء وتقييم بمئة نقطة.",
+    descriptionEn:
+      "A course from absolute zero to a production batch pipeline: why one machine fails, Spark architecture with driver and executors, DataFrame API and Spark SQL with Catalyst and Tungsten, partitioning, shuffle, joins and skew, Parquet, Delta Lake and Apache Iceberg formats, Structured Streaming, performance tuning with the Spark UI, data quality, testing, deployment and security, and a full capstone with performance report and 100-point rubric.",
+    levelAr: "من الصفر إلى متقدم",
+    levelEn: "Zero to advanced",
+    roadmapAr: [
+      "الوحدة الأولى: أساسيات البيانات الضخمة ومعمارية Spark وأول مشروع PySpark",
+      "الوحدة الثانية: DataFrame وSpark SQL والتقسيم والربط والنوافذ وصيغ الملفات والتخزين المؤقت",
+      "الوحدة الثالثة: تدفق وأداء وجودة واختبار ونشر ومشروع ختامي بتقييم مئة نقطة",
+    ],
+    roadmapEn: [
+      "Unit 1: Big-data foundations, Spark architecture, and a first PySpark project",
+      "Unit 2: DataFrame, Spark SQL, partitioning, joins, windows, file formats, and caching",
+      "Unit 3: Streaming, performance, quality, testing, deployment, and a 100-point capstone",
+    ],
+    lessons: [
+      ...bigDataSparkUnit1Lessons,
+      ...bigDataSparkUnit2Lessons,
+      ...bigDataSparkUnit3Lessons,
+    ],
+  },
+  {
+    slug: "grc",
+    code: "GRC",
+    playgroundMode: "readonly",
+    languageLabel: "GRC",
+    titleAr: "الحوكمة والمخاطر والامتثال (GRC)",
+    titleEn: "Governance, Risk, and Compliance (GRC)",
+    descriptionAr:
+      "كورس من الصفر في الحوكمة والمخاطر والامتثال بمثال متجر إلكتروني خيالي واحد: سياسات وسجل مخاطر وتقييم نوعي وكمي وأصول وتصنيف بيانات وضوابط وربط أطر ISO 27001 وNIST CSF وSOC 2 وPCI DSS وخصوصية وموردون وتدقيق ومؤشرات واستمرارية، ينتهي بنظام إدارة أمن معلومات مدمج كامل.",
+    descriptionEn:
+      "A from-zero course in governance, risk, and compliance through one fictional online store: policies, risk register, qualitative and quantitative assessment, assets and data classification, controls and mapping across ISO 27001, NIST CSF, SOC 2, and PCI DSS, privacy, suppliers, audit, metrics, and continuity, ending in a complete mini-ISMS.",
+    levelAr: "من الصفر إلى تأسيس مهني",
+    levelEn: "From zero to professional foundation",
+    roadmapAr: [
+      "الحوكمة والسياسات والأدوار وخطوط الدفاع الثلاثة",
+      "إدارة مخاطر: تعرف وتقييم نوعي وكمي ومعالجة ومراقبة",
+      "أصول وتصنيف بيانات ومشروع سجل مخاطر متجر خيالي",
+      "ضوابط وربط أطر CIS وNIST 800-53 وCOBIT وISO وCSF وSOC 2 وPCI",
+      "خصوصية وموردون وتدقيق وأدلة ومؤشرات KRI واستمرارية أعمال",
+      "مشروع ختامي: نظام إدارة أمن معلومات مدمج بمعايير مئة نقطة",
+    ],
+    roadmapEn: [
+      "Governance, policies, roles, and the Three Lines",
+      "Risk management: identify, qualitative/quantitative assessment, treatment, monitoring",
+      "Assets, data classification, and a fictional-store risk-register project",
+      "Controls and mapping across CIS, NIST 800-53, COBIT, ISO, CSF, SOC 2, PCI",
+      "Privacy, suppliers, audit and evidence, KRIs, and business continuity",
+      "Capstone: a mini-ISMS graded by a 100-point rubric",
+    ],
+    lessons: [...grcUnit1Lessons, ...grcUnit2Lessons, ...grcUnit3Lessons],
+  },
+  {
+    slug: "data-governance",
+    code: "Gov",
+    playgroundMode: "readonly",
+    languageLabel: "Python / SQL / YAML",
+    titleAr: "حوكمة وأمن وخصوصية البيانات",
+    titleEn: "Data Governance, Security, and Privacy",
+    descriptionAr:
+      "كورس كامل من الصفر في حوكمة البيانات وأمنها وخصوصيتها: جرد وكتالوج وتصنيف ونسب وجودة ووصول وإخفاء وتشفير وخصوصية وموافقة وقوانين واحتفاظ وعقود بيانات وحوكمة ذكاء اصطناعي ومقاييس، بأمثلة عملية من متجر خيالي ومشروع ختامي لبرنامج حوكمة كامل.",
+    descriptionEn:
+      "A complete from-zero course in data governance, security, and privacy: inventory, catalog, classification, lineage, quality, access, masking, encryption, privacy, consent, laws, retention, data contracts, AI governance, and metrics, with worked examples from a fictional store and a complete governance-program capstone.",
+    levelAr: "من الصفر إلى الاحتراف",
+    levelEn: "From zero to professional",
+    roadmapAr: [
+      "الأساس والاكتشاف: لماذا الحوكمة والأدوار والجرد والتصنيف والنسب والجودة",
+      "الوصول والخصوصية والأمن: RBAC/ABAC والإخفاء والتشفير والحقوق والموافقة والقوانين والاستجابة للاختراق",
+      "التشغيل والمشاركة والمستقبل: الاحتفاظ وعقود البيانات وحوكمة AI والمقاييس والتدقيق وبرنامج ختامي",
+    ],
+    roadmapEn: [
+      "Foundations and discovery: why governance, roles, inventory, classification, lineage, quality",
+      "Access, privacy, and security: RBAC/ABAC, masking, encryption, rights, consent, laws, breach response",
+      "Operations, sharing, and future: retention, data contracts, AI governance, metrics, audit, capstone program",
+    ],
+    lessons: [
+      ...dataGovernanceUnit1Lessons,
+      ...dataGovernanceUnit2Lessons,
+      ...dataGovernanceUnit3Lessons,
+    ],
+  },
+  {
+    slug: "blue-team-detection",
+    code: "BlueTeam",
+    playgroundMode: "readonly",
+    languageLabel: "Sigma / SIEM / Python",
+    titleAr: "الفريق الأزرق وهندسة الكشف (Blue Team and Detection Engineering)",
+    titleEn: "Blue Team and Detection Engineering",
+    descriptionAr:
+      "كورس دفاعي من الصفر المطلق إلى مهندس كشف يبني ويختبر ويصون قواعد ترصد مهاجمًا حقيقيًا: أدوار الفريق الأزرق ومركز العمليات الأمنية، ومصادر قياس Windows وSysmon وLinux والشبكة، ومعمارية SIEM بأدوات Wazuh وElastic وSplunk، وإطار MITRE ATT&CK وخريطة تغطية صادقة، وقواعد Sigma ولغات استعلام KQL وLucene وSPL، وتصميم حالات استخدام وضبط إيجابيات كاذبة، وكشف هوية Active Directory وشبكة Zeek وSuricata ونقطة طرفية EDR وVelociraptor، وصيد تهديدات بفرضيات، وكشف كشيفرة بـGit وCI واختبار Atomic Red Team في مختبر معزول مصرح فقط، وفرز تنبيهات وكتيبات تشغيل، ومقاييس زمن اكتشاف واستجابة، وفريق بنفسجي وجودة بيانات وكلفة، ويُختم بحزمة كشف كاملة وخريطة تغطية مثبتة لسيناريو مختبر بروبرك مئة نقطة. كل محاكاة في مختبر تملكه أو بتصريح مكتوب، وبلا بيانات حقيقية.",
+    descriptionEn:
+      "A defensive course from absolute zero to a detection engineer who builds, tests, and maintains rules that catch a real attacker: blue-team and SOC roles, Windows, Sysmon, Linux, and network telemetry sources, SIEM architecture with Wazuh, Elastic, and Splunk, the MITRE ATT&CK framework with an honest coverage map, Sigma rules and KQL, Lucene, and SPL query languages, use-case design and false-positive tuning, Active Directory identity detection, Zeek and Suricata network detection, EDR and Velociraptor endpoint hunting, hypothesis-led threat hunting, detection as code with Git, CI, and Atomic Red Team testing in an authorized isolated lab only, alert triage and playbooks, detection and response time metrics, purple teaming, data quality and cost, closing with a complete detection pack and proven coverage map for a lab scenario graded by a 100-point rubric. Every simulation runs in a lab you own or with written authorization, with no real data.",
+    levelAr:
+      "من الصفر إلى متوسط متقدم: يبدأ بلا خلفية أمنية ويصل لبناء حزمة كشف مختبَرة",
+    levelEn:
+      "Zero to upper-intermediate: starts with no security background, ends building a tested detection pack",
+    roadmapAr: [
+      "الوحدة الأولى: أدوار الفريق الأزرق وSOC ومصادر القياس وSIEM وMITRE ATT&CK ودورة حياة الكشف ومشروع مختبر SOC منزلي",
+      "الوحدة الثانية: قواعد Sigma ولغات الاستعلام وضبط الإيجابيات الكاذبة وكشف الهوية والشبكة والنقطة الطرفية ومشروع حزمة كشف أولى",
+      "الوحدة الثالثة: صيد التهديدات والكشف كشيفرة وفرز التنبيهات والمقاييس والفريق البنفسجي وجودة البيانات ومشروع تخرج بخريطة تغطية مثبتة",
+    ],
+    roadmapEn: [
+      "Unit 1: Blue team and SOC roles, telemetry sources, SIEM, MITRE ATT&CK, detection lifecycle, and a home SOC lab project",
+      "Unit 2: Sigma rules, query languages, false-positive tuning, identity, network, and endpoint detection, and a first detection pack project",
+      "Unit 3: Threat hunting, detection as code, alert triage, metrics, purple teaming, data quality, and a capstone with proven coverage map",
+    ],
+    lessons: [
+      ...blueTeamDetectionUnit1Lessons,
+      ...blueTeamDetectionUnit2Lessons,
+      ...blueTeamDetectionUnit3Lessons,
+    ],
+  },
+  {
+    slug: "transformers-llms",
+    code: "LLM",
+    playgroundMode: "readonly",
+    languageLabel: "Python / NumPy",
+    titleAr: "المحولات والنماذج اللغوية الكبيرة",
+    titleEn: "Transformers and Large Language Models",
+    descriptionAr:
+      "كورس كامل من الصفر المطلق إلى بناء كتلة محوّل وتقييم نموذج لغوي: النمذجة اللغوية والتقطيع BPE والتضمينات والانتباه الذاتي متعدد الرؤوس والتدريب المسبق وقوانين القياس وضبط التعليمات والمواءمة بالتفضيلات وكفاءة LoRA والتكميم والاستدلال بذاكرة KV وأخذ العينات والتقييم والهلوسة والنماذج متعددة الوسائط، بأمثلة Python وNumPy مشغلة ومخرجات حرفية ومشروع تخرج بمعايير 100 نقطة.",
+    descriptionEn:
+      "A complete course from absolute zero to building a transformer block and evaluating a language model: language modeling, BPE tokenization, embeddings, multi-head self-attention, pretraining, scaling laws, instruction tuning, preference alignment, LoRA and quantization efficiency, KV-cache inference, sampling, evaluation and hallucination, and multimodal models, with run Python/NumPy examples, literal outputs, and a 100-point capstone.",
+    levelAr: "متوسط إلى متقدم، يبدأ من الصفر المطلق",
+    levelEn: "Intermediate to advanced, starting from absolute zero",
+    roadmapAr: [
+      "الوحدة 1: أسس النمذجة اللغوية — الرمز التالي والشبكات العصبية والتقطيع والتضمينات والموضع والخسارة",
+      "الوحدة 2: معمارية المحوّل — الانتباه الذاتي والقناع السببي والرؤوس المتعددة والمتبقي والتطبيع وMLP ومشروع كتلة كاملة",
+      "الوحدة 3: التدريب والمواءمة — بيانات التدريب المسبق وقوانين القياس وSFT وRLHF/DPO وLoRA وQLoRA والتكميم",
+      "الوحدة 4: الاستدلال والتقييم والتخرج — ذاكرة KV ونافذة السياق وأخذ العينات والتقييم والأمان وتعدد الوسائط ومشروع التخرج",
+    ],
+    roadmapEn: [
+      "Unit 1: Language modeling foundations — next token, neural networks, tokenization, embeddings, position, loss",
+      "Unit 2: Transformer architecture — self-attention, causal mask, multi-head, residual, LayerNorm, MLP, full block project",
+      "Unit 3: Training and alignment — pretraining data, scaling laws, SFT, RLHF/DPO, LoRA, QLoRA, quantization",
+      "Unit 4: Inference, evaluation, capstone — KV cache, context window, sampling, evaluation and safety, multimodal, capstone",
+    ],
+    lessons: [
+      ...transformersLlmsUnit1Lessons,
+      ...transformersLlmsUnit2Lessons,
+      ...transformersLlmsUnit3Lessons,
+      ...transformersLlmsUnit4Lessons,
+    ],
+  },
+  {
+    slug: "optimization-math",
+    code: "OPT",
+    playgroundMode: "readonly",
+    languageLabel: "Python / Gradient Descent / Adam / BFGS",
+    titleAr:
+      "رياضيات التحسين (Optimization Mathematics): من أول وادٍ إلى محسنات تعلم آلة ومشروع ختامي",
+    titleEn:
+      "Optimization Mathematics: From Your First Valley to Machine Learning Optimizers and a Capstone",
+    descriptionAr:
+      "مسار رياضيات تحسين عملي من الصفر المطلق دون افتراض تفاضل سابق، قلب تدريب نماذج تعلم آلة والذكاء الاصطناعي: ما التحسين ودالة هدف وخسارة وبحث شبكي، دوال وقيم صغرى وعظمى وخطوط كنتور، مشتقة من حدس ميل وسرعة وقواعد قوة وسلسلة وفروق منتهية، تدرج وهيسيان وانحناء ورقم شرط، تحدب وضمان حل عالمي، انحدار تدرجي ومعدل تعلم ومشروع محرك تحسين من الصفر، ثم جداول معدل تعلم وإحماء وتناقص جيبي، نزول عشوائي ودفعات صغيرة وضجيج مفيد، زخم ونستيروف في وديان ضيقة، طرق تكيفية AdaGrad وRMSProp وآدم بتصحيح انحياز، نيوتن وشبه نيوتن BFGS بانحناء مستنتج، أسطح غير محدبة وسروج وتهيئة زافييه وهي ومشروع سباق محسنات عادل، ثم تحسين مقيد ومضاعفات لاغرانج وسعر ظلي، شروط KKT شهادة أمثلية وندرة L1 ومتجهات داعمة، برمجة خطية وسمبلكس أركان، تنظيم L1 وL2 وإيقاف وزن كقيد ناعم، بحث معاملات فائقة شبكي وعشوائي وبايزي بلا تسرب تحقق، ومشروع ختامي تدريب ومقارنة محسنات على مسألة حقيقية بتقرير مهني ومعايير قبول قابلة للقياس وسلّم تقييم موزون مئة نقطة وبوابات وحدات ومحاكاة تفاعلية في الدرس الأول. كل درس أمثلة Python من الصفر بمخرجات حرفية متحقق منها وتمارين بحلول ومسرد مصطلحات عربي إنجليزي واختبار متوازن.",
+    descriptionEn:
+      "A hands-on optimization mathematics track from absolute zero assuming no prior calculus, the heart of training machine learning and AI models: what optimization, objective and loss functions, and grid search are; functions, minima, maxima, and contour lines; derivatives from slope and speed intuition with power and chain rules and finite differences; gradient, Hessian, curvature, and condition number; convexity and the global optimum guarantee; gradient descent and learning rate with a from-scratch optimization engine project; then learning rate schedules, warmup, and cosine decay; stochastic descent, mini-batches, and useful noise; momentum and Nesterov in narrow valleys; adaptive AdaGrad, RMSProp, and Adam with bias correction; Newton and quasi-Newton BFGS with inferred curvature; non-convex landscapes, saddles, Xavier and He initialization, and a fair optimizer-race project; then constrained optimization, Lagrange multipliers, and shadow prices; KKT optimality certificates, L1 sparsity, and support vectors; linear programming and simplex corners; L1 and L2 regularization and weight decay as soft constraints; grid, random, and Bayesian hyperparameter search without validation leakage; and a capstone training and comparing optimizers on a real problem with a professional report, measurable acceptance criteria, weighted 100-point rubric, unit gates, and an interactive simulation in the first lesson. Every lesson has from-scratch Python examples with verified literal outputs, solved exercises, an Arabic-English glossary, and a balanced quiz.",
+    levelAr: "من الصفر إلى متقدم · لا تفاضل سابقًا، أساسيات Python فقط",
+    levelEn: "Zero to advanced · No prior calculus, basic Python only",
+    roadmapAr: [
+      "الوحدة الأولى: أسس التحسين — هدف وخسارة وكنتور ومشتقة وتدرج وهيسيان وتحدب وانحدار تدرجي ومشروع محرك من الصفر",
+      "الوحدة الثانية: المحسنات الحديثة — جداول معدل وSGD وزخم وآدم ونيوتن وBFGS وسروج وتهيئة وسباق محسنات",
+      "الوحدة الثالثة: قيود وممارسة — لاغرانج وKKT وبرمجة خطية وتنظيم وبحث معاملات فائقة ومشروع ختامي بتقرير",
+    ],
+    roadmapEn: [
+      "Unit 1: Optimization foundations — objective, loss, contours, derivative, gradient, Hessian, convexity, gradient descent, from-scratch engine project",
+      "Unit 2: Modern optimizers — schedules, SGD, momentum, Adam, Newton, BFGS, saddles, initialization, optimizer race",
+      "Unit 3: Constraints and practice — Lagrange, KKT, linear programming, regularization, hyperparameter search, capstone report",
+    ],
+    lessons: [
+      ...optimizationMathUnit1Lessons,
+      ...optimizationMathUnit2Lessons,
+      ...optimizationMathUnit3Lessons,
+    ],
+  },
+  {
+    slug: "kafka-streaming",
+    code: "Kafka",
+    playgroundMode: "readonly",
+    languageLabel: "Apache Kafka · Python · CLI",
+    titleAr: "المعالجة اللحظية بـKafka",
+    titleEn: "Real-time streaming with Kafka",
+    descriptionAr:
+      "من الصفر المطلق: ما الحدث وطابور الرسائل، ثم موضوعات Apache Kafka وأقسامها وإزاحاتها، والمنتجون والمستهلكون ومجموعاتهم، وضمانات التسليم والمعاملات، ومخططات Avro وسجل المخططات، وKafka Connect والتقاط تغييرات البيانات، ومعالجة التدفقات بالنوافذ والعلامات المائية والربط، والأمن والتشغيل ومراقبة التأخر، وصولًا إلى مشروع ختامي: خط طلبات مدفوع بالأحداث بمخطط وعدم تكرار أثر وقائمة رسائل ميتة ومراقبة.",
+    descriptionEn:
+      "From absolute zero: what an event and a message queue are, then Apache Kafka topics, partitions and offsets, producers, consumers and groups, delivery guarantees and transactions, Avro schemas and Schema Registry, Kafka Connect and change data capture, stream processing with windows, watermarks and joins, security, operations and lag monitoring, ending in a capstone event-driven order pipeline with schema, idempotency, a dead-letter queue and monitoring.",
+    levelAr: "متوسط إلى متقدم — يبدأ من الصفر ويفترض أساسيات Python فقط",
+    levelEn:
+      "Intermediate to advanced — starts from zero, assumes only basic Python",
+    roadmapAr: [
+      "الوحدة 1: الأساسيات — الأحداث والموضوعات والأقسام والمنتجون والمستهلكون والاحتفاظ والنسخ وKRaft ومشروع وحدة",
+      "الوحدة 2: الموثوقية والتكامل — ضمانات التسليم والمعاملات والمخططات وConnect وCDC ومعالجة التدفقات ومشروع كشف احتيال",
+      "الوحدة 3: الإنتاج والمشروع الختامي — الأمن والتشغيل والأداء والاسترداد والمقارنة بالبدائل وخط طلبات مدفوع بالأحداث",
+    ],
+    roadmapEn: [
+      "Unit 1: Foundations — events, topics, partitions, producers, consumers, retention, replication, KRaft, unit project",
+      "Unit 2: Reliability and integration — delivery guarantees, transactions, schemas, Connect, CDC, stream processing, fraud-detection project",
+      "Unit 3: Production and capstone — security, operations, performance, recovery, alternatives compared, event-driven order pipeline",
+    ],
+    lessons: [
+      ...kafkaStreamingUnit1Lessons,
+      ...kafkaStreamingUnit2Lessons,
+      ...kafkaStreamingUnit3Lessons,
+    ],
+  },
+  {
+    slug: "modern-data-stack",
+    code: "MDS",
+    playgroundMode: "readonly",
+    languageLabel: "SQL / dbt / YAML",
+    titleAr: "منظومة البيانات الحديثة (Modern Data Stack)",
+    titleEn: "The Modern Data Stack",
+    descriptionAr:
+      "كورس كامل من الصفر المطلق في منظومة البيانات الحديثة: إدخال Fivetran وAirbyte وCDC، مستودعات Snowflake وBigQuery وDuckDB، تحويل dbt بنماذج واختبارات ولقطات وتزايدي، تنسيق Airflow وDagster، جودة Great Expectations، ذكاء أعمال Metabase وLooker، طبقة دلالية، تفعيل عكسي Census وHightouch، وحوكمة كلفة وأمن وخصوصية، بمشروع ختامي متكامل لمتجر خيالي.",
+    descriptionEn:
+      "A complete from-zero course in the modern data stack: Fivetran/Airbyte ingestion and CDC, Snowflake/BigQuery/DuckDB warehouses, dbt transformation with models, tests, snapshots and incremental builds, Airflow/Dagster orchestration, Great Expectations quality, Metabase/Looker BI, semantic layer, Census/Hightouch reverse ETL, and cost/security/privacy governance, with an integrated fictional-store capstone.",
+    levelAr: "من الصفر إلى احتراف تشغيل منظومة بيانات",
+    levelEn: "From zero to operating a professional data stack",
+    roadmapAr: [
+      "خريطة المنظومة وELT مقابل ETL وأول خط أنابيب",
+      "الإدخال والموصلات وCDC والمستودع السحابي وSQL التحليلي والعقود",
+      "مشروع وحدة: إدخال متجر إلى مستودع موثوق",
+      "dbt من الصفر: مصادر ونماذج واختبارات ونمذجة طبقات",
+      "لقطات SCD ونماذج تزايدية وتنسيق Airflow وDagster",
+      "مشروع وحدة: أسواق dbt وتنسيق ليلي",
+      "جودة ومراقبة وذكاء أعمال وطبقة دلالية",
+      "تفعيل عكسي وحوكمة كلفة وأمن وخصوصية وGit/CI",
+      "مشروع ختامي: منظومة كاملة من مصدر إلى فعل",
+    ],
+    roadmapEn: [
+      "Stack map, ELT vs ETL, and a first pipeline",
+      "Ingestion, connectors, CDC, cloud warehouse, analytical SQL, and contracts",
+      "Unit project: ingesting a store into a trusted warehouse",
+      "dbt from zero: sources, models, tests, and layered modelling",
+      "SCD snapshots, incremental models, Airflow/Dagster orchestration",
+      "Unit project: dbt marts and nightly orchestration",
+      "Quality, observability, BI, and the semantic layer",
+      "Reverse ETL, cost/security/privacy governance, and Git/CI",
+      "Capstone: a complete stack from source to action",
+    ],
+    lessons: [
+      ...modernDataStackUnit1Lessons,
+      ...modernDataStackUnit2Lessons,
+      ...modernDataStackUnit3Lessons,
+    ],
+  },
+  {
+    slug: "digital-forensics",
+    code: "Forensics",
+    playgroundMode: "readonly",
+    languageLabel: "FTK Imager · Autopsy · Volatility 3 · Wireshark",
+    titleAr:
+      "الجنائيات الرقمية (Digital Forensics): من الدليل الأول إلى تقرير المحكمة",
+    titleEn: "Digital Forensics: From First Evidence to Court Report",
+    descriptionAr:
+      "كورس من الصفر المطلق في الجنائيات الرقمية (Digital Forensics): الإطار القانوني وسلسلة الحيازة (Chain of Custody)، جمع الأدلة وتصوير الأقراص والبصمات، أنظمة الملفات وآثار Windows والمتصفح والبريد، ذاكرة Volatility، شبكة Wireshark، الخطوط الزمنية، والتقارير والشهادة الخبيرة — بأدوات حقيقية: FTK Imager وAutopsy وKAPE وأدوات Eric Zimmerman، ومشروع حالة كامل في النهاية. كل التدريب على أجهزة وصور تملكها أو لديك تصريح صريح بفحصها فقط.",
+    descriptionEn:
+      "A from-zero digital forensics course: legal frame and chain of custody, evidence acquisition, disk imaging and hashing, file systems, Windows/browser/email artifacts, Volatility memory forensics, Wireshark network forensics, timelines, reporting and expert testimony — with real tools (FTK Imager, Autopsy, KAPE, Eric Zimmerman tools) and a full capstone case. All practice is on devices and images you own or are explicitly authorized to examine.",
+    levelAr: "من الصفر إلى متوسط متقدم",
+    levelEn: "From zero to upper-intermediate",
+    roadmapAr: [
+      "الوحدة 1: الأسس والقانون وجمع الأدلة — ما الجنائيات الرقمية، ترتيب التطاير، التصوير والبصمات وأنظمة الملفات",
+      "الوحدة 2: الآثار والذاكرة — الملفات المحذوفة والنحت، آثار Windows والسجلات والمتصفح والبريد، وVolatility",
+      "الوحدة 3: الشبكة والخط الزمني والقضية الكاملة — pcap، الجوال والسحابة، ضد-الجنائيات، التقرير والشهادة، ومشروع ختامي",
+    ],
+    roadmapEn: [
+      "Unit 1: Foundations, law, and acquisition — what forensics is, order of volatility, imaging, hashing, file systems",
+      "Unit 2: Artifacts and memory — deleted files and carving, Windows/log/browser/email artifacts, Volatility",
+      "Unit 3: Network, timeline, and the full case — pcap, mobile/cloud, anti-forensics, reporting/testimony, capstone",
+    ],
+    lessons: [
+      ...digitalForensicsUnit1Lessons,
+      ...digitalForensicsUnit2Lessons,
+      ...digitalForensicsUnit3Lessons,
+    ],
+  },
+  {
+    slug: "devsecops",
+    code: "DevSecOps",
+    playgroundMode: "readonly",
+    languageLabel: "GitHub Actions / YAML / Python",
+    titleAr: "DevSecOps وأمن سلسلة الإمداد",
+    titleEn: "DevSecOps and Supply Chain Security",
+    descriptionAr:
+      "كورس كامل من الصفر المطلق في DevSecOps (دمج الأمن في التطوير والتشغيل) وأمن سلسلة إمداد البرمجيات: ثقافة الإزاحة لليسار ونمذجة التهديدات، وفحص الشيفرة والتبعيات والأسرار والحاويات والبنية التحتية كشيفرة، وتحصين أنابيب CI/CD، وقوائم مكونات البرمجيات SBOM وتوقيع القطع وإثبات المنشأ SLSA، والفحص الديناميكي والتحكم في القبول والأمن أثناء التشغيل وإدارة الثغرات، ودراسات هجمات سلسلة الإمداد، ومشروع ختامي: أنبوب آمن كامل ببوابات وSBOM وتوقيع.",
+    descriptionEn:
+      "A complete from-zero course in DevSecOps (development, security, and operations) and software supply chain security: shift-left culture and threat modeling; scanning code, dependencies, secrets, containers, and infrastructure as code; hardening CI/CD pipelines; software bills of materials (SBOM), artifact signing, and SLSA provenance; dynamic testing, admission control, runtime security, and vulnerability management; supply-chain attack case studies; and a capstone secure pipeline with gates, SBOM, and signing.",
+    levelAr: "من الصفر إلى الاحتراف",
+    levelEn: "From zero to professional",
+    roadmapAr: [
+      "الوحدة الأولى: الأساسيات وأمن الشيفرة — الإزاحة لليسار، نمذجة التهديدات، SAST، SCA، الأسرار، الحاويات، ومشروع تأمين مستودع",
+      "الوحدة الثانية: الأنبوب وسلسلة الإمداد — فحص IaC، تحصين CI، SBOM، التوقيع، SLSA، DAST، ومشروع ثقة القطع",
+      "الوحدة الثالثة: التشغيل والسياسات والحوكمة — القبول، الأمن أثناء التشغيل، إدارة الثغرات، دراسات الهجمات، الاستجابة، والمشروع الختامي",
+    ],
+    roadmapEn: [
+      "Unit 1: Foundations and code security — shift-left, threat modeling, SAST, SCA, secrets, containers, and a repo-hardening project",
+      "Unit 2: Pipeline and supply chain — IaC scanning, CI hardening, SBOM, signing, SLSA, DAST, and an artifact-trust project",
+      "Unit 3: Runtime, policy, and governance — admission control, runtime security, vulnerability management, attack case studies, response, and the capstone",
+    ],
+    lessons: [
+      ...devsecopsUnit1Lessons,
+      ...devsecopsUnit2Lessons,
+      ...devsecopsUnit3Lessons,
+    ],
+  },
+  {
+    slug: "malware-analysis",
+    code: "Malware",
+    playgroundMode: "readonly",
+    languageLabel: "REMnux · FLARE VM · Ghidra · x64dbg · YARA",
+    titleAr:
+      "تحليل البرمجيات الضارة والهندسة العكسية (Malware Analysis and Reverse Engineering): من الفرز الثابت إلى تقرير الكشف",
+    titleEn:
+      "Malware Analysis and Reverse Engineering: From Static Triage to Detection Report",
+    descriptionAr:
+      "كورس من الصفر المطلق في تحليل البرمجيات الضارة (Malware Analysis) والهندسة العكسية الدفاعية: أنواع البرمجيات الضارة ودورة حياتها، بناء مختبر معزول آمن بـREMnux وFLARE VM، الفرز الثابت بالبصمات والنصوص وبنية PE والحزم والإنتروبيا، التحليل الديناميكي بـProcess Monitor والشبكة بـWireshark وINetSim، لغة التجميع x86 من الصفر، الهندسة العكسية بـGhidra والتنقيح بـx64dbg، بيئات الاختبار والمستندات والنصوص البرمجية، قواعد YARA ومؤشرات الاختراق وELF وتقارير MITRE ATT&CK، ومشروع ختامي بتقرير كامل. كل الأمثلة القابلة للتشغيل برامج حميدة محاكاة من صنعنا، ولا عينات حقيقية على أجهزة حقيقية أبدًا؛ الهدف الفهم والكشف والحماية فقط.",
+    descriptionEn:
+      "A from-zero course in defensive malware analysis and reverse engineering: malware types and lifecycle, building a safe isolated lab with REMnux and FLARE VM, static triage with hashes, strings, PE structure, packers and entropy, dynamic analysis with Process Monitor, network behavior with Wireshark and INetSim, x86 assembly from zero, reverse engineering with Ghidra and debugging with x64dbg, sandboxes, document and script malware, YARA rules, IOCs, ELF, and MITRE ATT&CK reporting, ending in a full capstone report. Every runnable example is a harmless simulated program of our own making, never real samples on real machines; the goal is understanding, detection, and protection only.",
+    levelAr: "من الصفر إلى متوسط متقدم",
+    levelEn: "From zero to upper-intermediate",
+    roadmapAr: [
+      "الوحدة 1: الأساسيات والفرز الثابت — الأنواع ودورة الحياة، المختبر المعزول، البصمات والنصوص وبنية PE والحزم والإنتروبيا، ومشروع تقرير فرز ثابت",
+      "الوحدة 2: التحليل الديناميكي والهندسة العكسية — Process Monitor والشبكة وINetSim، تجميع x86 من الصفر، Ghidra وx64dbg، ومشروع تقرير سلوك وهندسة عكسية",
+      "الوحدة 3: الكشف والتقارير والمشروع الختامي — بيئات الاختبار، مستندات ونصوص برمجية، YARA ومؤشرات اختراق وELF وتقارير MITRE ATT&CK، ومشروع ختامي بتقرير كامل",
+    ],
+    roadmapEn: [
+      "Unit 1: Foundations and static triage — types and lifecycle, isolated lab, hashes, strings, PE structure, packers and entropy, static triage report project",
+      "Unit 2: Dynamic analysis and reverse engineering — Process Monitor, network and INetSim, x86 assembly from zero, Ghidra and x64dbg, behavior and reversing report project",
+      "Unit 3: Detection, reporting, and capstone — sandboxes, document and script malware, YARA, IOCs, ELF, MITRE ATT&CK reporting, and a full capstone report",
+    ],
+    lessons: [
+      ...malwareAnalysisUnit1Lessons,
+      ...malwareAnalysisUnit2Lessons,
+      ...malwareAnalysisUnit3Lessons,
+    ],
+  },
+  {
+    slug: "ai-research",
+    code: "Research",
+    playgroundMode: "readonly",
+    languageLabel: "Python / Research",
+    titleAr: "البحث العلمي في الذكاء الاصطناعي",
+    titleEn: "AI Research",
+    descriptionAr:
+      "كورس بحثي كامل من الصفر المطلق: عقلية الباحث وحلقة البحث، العثور على الأوراق وقراءتها بالمرورات الثلاث، مراجعة الأدبيات وصياغة الأسئلة والفرضيات، البيانات والمقاييس المرجعية، خطوط الأساس والاستئصال، المقاييس والإحصاء بالبذور وفترات الثقة، قابلية إعادة الإنتاج وتتبع التجارب والنتائج السلبية، كتابة الأوراق والرسوم والملصقات، التقديم والتحكيم والرد على المحكمين، أخلاقيات البحث والإفصاح عن استخدام الذكاء الاصطناعي، المجتمع البحثي العربي والمسارات المهنية، ومشروع ختامي بحثي صغير كامل بسلّم تقييم من مئة نقطة.",
+    descriptionEn:
+      "A complete research course from absolute zero: researcher mindset and the research loop, finding papers and reading them with the three-pass method, literature review, research questions and hypotheses, datasets and benchmarks, baselines and ablations, metrics and statistics with seeds and confidence intervals, reproducibility, experiment tracking and negative results, writing papers, figures and posters, submitting, peer review and rebuttal, research ethics and AI-use disclosure, the Arabic research community and career paths, and a complete capstone mini research project with a 100-point rubric.",
+    levelAr:
+      "متقدم بحثي — يبدأ من الصفر في مهارات البحث ويفترض أساسيات ذكاء اصطناعي وPython",
+    levelEn:
+      "Advanced research — starts from zero in research skills, assumes AI and Python basics",
+    roadmapAr: [
+      "الوحدة الأولى: عقلية الباحث وقراءة الأدبيات — حلقة البحث، العثور على الأوراق، القراءة بالمرورات الثلاث، مراجعة الأدبيات، الأسئلة والفرضيات، البيانات والمقاييس المرجعية ومشروع وحدة",
+      "الوحدة الثانية: تصميم التجارب والإحصاء — خطوط الأساس والاستئصال، المقاييس والتقييم، البذور وفترات الثقة والدلالة، إعادة الإنتاج، تتبع التجارب، النتائج السلبية ومشروع وحدة",
+      "الوحدة الثالثة: الكتابة والنشر والمسار — كتابة الأوراق، الرسوم والملصقات، التقديم والتحكيم والرد، الأخلاقيات والإفصاح، المجتمع العربي والمسارات، والمشروع الختامي الكامل",
+    ],
+    roadmapEn: [
+      "Unit 1: Researcher mindset and reading the literature — research loop, finding papers, three-pass reading, literature review, questions and hypotheses, datasets and benchmarks, unit project",
+      "Unit 2: Experiment design and statistics — baselines and ablations, metrics and evaluation, seeds, confidence and significance, reproducibility, experiment tracking, negative results, unit project",
+      "Unit 3: Writing, publishing, and career — writing papers, figures and posters, submitting, peer review and rebuttal, ethics and disclosure, Arabic community and paths, complete capstone",
+    ],
+    lessons: [
+      ...aiResearchUnit1Lessons,
+      ...aiResearchUnit2Lessons,
+      ...aiResearchUnit3Lessons,
+    ],
+  },
+  {
+    slug: "ai-agents",
+    code: "Agents",
+    playgroundMode: "readonly",
+    languageLabel: "Python · AI Agents",
+    titleAr: "وكلاء الذكاء الاصطناعي",
+    titleEn: "AI Agents",
+    descriptionAr:
+      "كورس كامل من الصفر المطلق لبناء وكلاء ذكاء اصطناعي محروسين: حلقة إدراك وتخطيط وفعل وملاحظة، استدعاء أدوات بمخططات JSON، تخطيط وذاكرة، RAG وكيلي، أنظمة متعددة الوكلاء، أطر LangGraph وCrewAI وAutoGen، بروتوكول MCP، وكلاء متصفح وحاسوب، دفاع ضد حقن الموجه، موافقات بشرية، تقييم ذهبي، قابلية ملاحظة وكلفة، معمارية إنتاج، ومشروع ختامي بسلّم 100 نقطة. كل الأمثلة Python بالمكتبة القياسية ونموذج مبرمج دون مفاتيح واجهة.",
+    descriptionEn:
+      "A complete course from absolute zero for building guarded AI agents: the perceive-plan-act-observe loop, tool calling with JSON schemas, planning and memory, agentic RAG, multi-agent systems, LangGraph, CrewAI, and AutoGen frameworks, the MCP protocol, browser and computer-use agents, prompt-injection defense, human approvals, golden evaluation, observability and cost, production architecture, and a capstone with a 100-point rubric. All examples are standard-library Python with a scripted model and no API keys.",
+    levelAr: "من الصفر إلى الإنتاج",
+    levelEn: "From zero to production",
+    roadmapAr: [
+      "الوحدة الأولى: أساسيات الوكيل — تعريف وحلقة ReAct وأدوات وتخطيط وذاكرة ومشروع وكيل بحث تجريبي",
+      "الوحدة الثانية: بناء الأنظمة — RAG وكيلي وتعدد وكلاء وأطر وMCP ومتصفح وحقن موجه ومشروع فريق بحث",
+      "الوحدة الثالثة: إنتاج وأمان — موافقات بشرية وتقييم وملاحظة ومعمارية نشر وتأمل ومشروع ختامي محروس",
+    ],
+    roadmapEn: [
+      "Unit 1: Agent foundations — definition, ReAct loop, tools, planning, memory, and a toy research-agent project",
+      "Unit 2: Building systems — agentic RAG, multi-agent patterns, frameworks, MCP, browser agents, prompt injection, and a research-team project",
+      "Unit 3: Production and safety — human approvals, evaluation, observability, deployment architecture, reflection, and a guarded capstone",
+    ],
+    lessons: [
+      ...aiAgentsUnit1Lessons,
+      ...aiAgentsUnit2Lessons,
+      ...aiAgentsUnit3Lessons,
+    ],
+  },
+  {
+    slug: "reinforcement-learning",
+    code: "RL",
+    playgroundMode: "readonly",
+    languageLabel: "Python",
+    titleAr: "التعلم المعزز (Reinforcement Learning)",
+    titleEn: "Reinforcement Learning",
+    descriptionAr:
+      "كورس كامل من الصفر المطلق: وكيل وبيئة ومكافأة، قطاع طرق متعدد الأذرع واستكشاف، عمليات قرار ماركوف وقيمة وبلمان، برمجة ديناميكية ومونت كارلو وTD وSARSA وQ-learning، ثم تقريب دوال وDQN وتدرجات سياسة وممثل-ناقد وPPO وتعلم بنموذج وRLHF وأمان مكافأة، بمشاريع وحدات ومشروع ختامي يقارن وكلاء بتقرير قابل للتكرار. كل الأمثلة Python بمكتبة قياسية ومخرجات حرفية موثقة.",
+    descriptionEn:
+      "A complete course from absolute zero: agent, environment and reward; multi-armed bandits and exploration; Markov decision processes, value and Bellman equations; dynamic programming, Monte Carlo, TD, SARSA and Q-learning; then function approximation, DQN, policy gradients, actor-critic, PPO, model-based RL, RLHF and reward safety, with unit projects and a capstone comparing agents in a reproducible report. All examples are standard-library Python with verified literal outputs.",
+    levelAr: "من الصفر إلى متقدم",
+    levelEn: "From zero to advanced",
+    roadmapAr: [
+      "الوحدة 1: أساسيات — وكيل وباندت وMDP وقيمة وبلمان ومشروع نمذجة",
+      "الوحدة 2: طرق جدولية — برمجة ديناميكية ومونت كارلو وTD وSARSA وQ-learning وتقييم ومشروع مقارنة",
+      "الوحدة 3: تعلم عميق وحديث — تقريب دوال وDQN وتدرجات سياسة وممثل-ناقد وPPO وبنموذج وRLHF ومشروع ختامي",
+    ],
+    roadmapEn: [
+      "Unit 1: Foundations — agent, bandits, MDP, value, Bellman, modeling project",
+      "Unit 2: Tabular methods — dynamic programming, Monte Carlo, TD, SARSA, Q-learning, evaluation, comparison project",
+      "Unit 3: Deep and modern RL — function approximation, DQN, policy gradients, actor-critic, PPO, model-based, RLHF, capstone",
+    ],
+    lessons: [
+      ...reinforcementLearningUnit1Lessons,
+      ...reinforcementLearningUnit2Lessons,
+      ...reinforcementLearningUnit3Lessons,
+    ],
+  },
+  {
+    slug: "rag-systems",
+    code: "RAG",
+    playgroundMode: "readonly",
+    languageLabel: "Python",
+    titleAr: "أنظمة الاسترجاع المعزز بالتوليد (RAG)",
+    titleEn: "Retrieval-Augmented Generation (RAG) Systems",
+    descriptionAr:
+      "كورس كامل من الصفر المطلق لبناء أنظمة استرجاع معزز بالتوليد تجيب عن أسئلة حول وثائقك العربية بإجابات موثقة منسوبة لمصادرها: تحميل وتقطيع وتضمين وفهرسة، بحث هجين وإعادة ترتيب وصياغة استعلام وموجّهات إخلاص واستشهادات، خصوصيات نص عربي، تقييم صارم وإنتاج وأمان حقن موجّه وصلاحيات، ومشروع ختامي نظام أسئلة وأجوبة عن وثائق عربية بسلّم تقييم من 100 نقطة. أمثلة Python بمكتبة قياسية تنفذ فعليًا، وأدوات LangChain وLlamaIndex وpgvector وQdrant وFAISS كأمثلة موثقة.",
+    descriptionEn:
+      "A complete course from absolute zero for building retrieval-augmented generation systems that answer questions about your Arabic documents with grounded, source-cited answers: loading, chunking, embeddings, indexing; hybrid search, reranking, query rewriting, faithfulness prompts and citations; Arabic-text specifics; strict evaluation, production, prompt-injection security and permissions; and a capstone Arabic document QA system with a 100-point rubric. Standard-library Python examples actually run; LangChain, LlamaIndex, pgvector, Qdrant, and FAISS appear as documented examples.",
+    levelAr: "متوسط إلى متقدم، يبدأ من الصفر المطلق في مفاهيم RAG",
+    levelEn:
+      "Intermediate to advanced, starting from absolute zero in RAG concepts",
+    roadmapAr: [
+      "الوحدة الأولى: أساسيات RAG وخط الفهرسة — لماذا RAG، تحميل الوثائق، التقطيع، التضمينات، مخازن المتجهات، مشروع فهرس صغير مقاس",
+      "الوحدة الثانية: جودة الاسترجاع — بحث هجين BM25 ومتجهي، إعادة ترتيب، صياغة استعلام وHyDE، موجّهات واستشهادات، نص عربي، أطر LangChain وLlamaIndex، مشروع مسترجع هجين",
+      "الوحدة الثالثة: تقييم وإنتاج وأمان ومشروع ختامي — إخلاص وRecall@k وRAGAS، حداثة وصلاحيات وكلفة، حقن موجّه، تشخيص أعطال، نظام أسئلة عربي بسلّم 100 نقطة",
+    ],
+    roadmapEn: [
+      "Unit 1: RAG foundations and the indexing pipeline — why RAG, document loading, chunking, embeddings, vector stores, measured miniature index project",
+      "Unit 2: Retrieval quality — BM25+vector hybrid search, reranking, query rewriting and HyDE, prompts and citations, Arabic text, LangChain and LlamaIndex frameworks, hybrid retriever project",
+      "Unit 3: Evaluation, production, security, capstone — faithfulness, Recall@k and RAGAS, freshness, permissions and cost, prompt injection, failure diagnosis, Arabic QA system with a 100-point rubric",
+    ],
+    lessons: [
+      ...ragSystemsUnit1Lessons,
+      ...ragSystemsUnit2Lessons,
+      ...ragSystemsUnit3Lessons,
+    ],
   },
 ];

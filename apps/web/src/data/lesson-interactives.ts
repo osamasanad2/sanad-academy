@@ -83,6 +83,26 @@ import { iamLessonInteractives } from "@/data/courses/identity-access-management
 import { graphqlLessonInteractives } from "@/data/courses/graphql/interactives";
 import { webPerformanceInteractives } from "@/data/courses/web-performance/interactives";
 import { nestjsLessonInteractives } from "@/data/courses/nestjs/interactives";
+import { ragSystemsLessonInteractives } from "@/data/courses/rag-systems/interactives";
+import { reinforcementLearningLessonInteractives } from "@/data/courses/reinforcement-learning/interactives";
+import { aiAgentsLessonInteractives } from "@/data/courses/ai-agents/interactives";
+import { malwareAnalysisLessonInteractives } from "@/data/courses/malware-analysis/interactives";
+import { aiResearchLessonInteractives } from "@/data/courses/ai-research/interactives";
+import { devsecopsLessonInteractives } from "@/data/courses/devsecops/interactives";
+import { digitalForensicsLessonInteractives } from "@/data/courses/digital-forensics/interactives";
+import { optimizationMathLessonInteractives } from "@/data/courses/optimization-math/interactives";
+import { kafkaStreamingLessonInteractives } from "@/data/courses/kafka-streaming/interactives";
+import { modernDataStackLessonInteractives } from "@/data/courses/modern-data-stack/interactives";
+import { blueTeamDetectionLessonInteractives } from "@/data/courses/blue-team-detection/interactives";
+import { transformersLlmsLessonInteractives } from "@/data/courses/transformers-llms/interactives";
+import { bigDataSparkLessonInteractives } from "@/data/courses/big-data-spark/interactives";
+import { grcLessonInteractives } from "@/data/courses/grc/interactives";
+import { dataGovernanceLessonInteractives } from "@/data/courses/data-governance/interactives";
+import { dataWarehousingLessonInteractives } from "@/data/courses/data-warehousing/interactives";
+import { platformEngineeringLessonInteractives } from "@/data/courses/platform-engineering/interactives";
+import { aiSafetyEthicsLessonInteractives } from "@/data/courses/ai-safety-ethics/interactives";
+import { redTeamLessonInteractives } from "@/data/courses/red-team/interactives";
+import { englishForAiLessonInteractives } from "@/data/courses/english-for-ai/interactives";
 
 /**
  * Interactive lesson visuals registry.
@@ -4539,6 +4559,26 @@ export const lessonInteractives: Record<string, LessonInteractive> = {
   ...logicInteractives,
   ...graphqlLessonInteractives,
   ...webPerformanceInteractives,
+  ...englishForAiLessonInteractives,
+  ...redTeamLessonInteractives,
+  ...dataWarehousingLessonInteractives,
+  ...platformEngineeringLessonInteractives,
+  ...aiSafetyEthicsLessonInteractives,
+  ...bigDataSparkLessonInteractives,
+  ...grcLessonInteractives,
+  ...dataGovernanceLessonInteractives,
+  ...blueTeamDetectionLessonInteractives,
+  ...transformersLlmsLessonInteractives,
+  ...optimizationMathLessonInteractives,
+  ...kafkaStreamingLessonInteractives,
+  ...modernDataStackLessonInteractives,
+  ...digitalForensicsLessonInteractives,
+  ...devsecopsLessonInteractives,
+  ...malwareAnalysisLessonInteractives,
+  ...aiResearchLessonInteractives,
+  ...aiAgentsLessonInteractives,
+  ...reinforcementLearningLessonInteractives,
+  ...ragSystemsLessonInteractives,
 };
 
 export function getLessonInteractive(
