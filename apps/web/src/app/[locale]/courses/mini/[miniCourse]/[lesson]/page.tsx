@@ -4,7 +4,11 @@ import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/ui/container";
 import { LessonVideo } from "@/components/course/lesson-video";
 import { getMiniCourse, miniCourses } from "@/data/mini-courses";
-import { getLessonVideoId } from "@/data/lesson-videos";
+import {
+  getCourseVideoPlaylistUrl,
+  getLessonVideoId,
+  getLessonVideoReleaseAt,
+} from "@/data/lesson-videos";
 import {
   BilingualTitle,
   formatBilingualTitle,
@@ -35,10 +39,28 @@ export default async function MiniLessonPage({ params }: MiniLessonPageProps) {
 
   const locale = await getLocale();
   const t = await getTranslations("MiniCourses");
+  const tRoadmap = await getTranslations("CourseRoadmap");
   const ar = locale === "ar";
   // Video slot: filled from lesson-videos.ts ("mini-<slug>" key) once the
   // produced video is uploaded to YouTube.
   const videoId = getLessonVideoId(`mini-${course.slug}`, lesson.slug);
+  const videoReleaseAt = getLessonVideoReleaseAt(
+    `mini-${course.slug}`,
+    lesson.slug,
+  );
+  const videoScheduledMessage = videoReleaseAt
+    ? tRoadmap("videoScheduled", {
+        date: new Intl.DateTimeFormat(locale, {
+          dateStyle: "full",
+          timeZone: "Africa/Cairo",
+        }).format(new Date(videoReleaseAt)),
+        time: new Intl.DateTimeFormat(locale, {
+          hour: "numeric",
+          minute: "2-digit",
+          timeZone: "Africa/Cairo",
+        }).format(new Date(videoReleaseAt)),
+      })
+    : undefined;
 
   return (
     <div className="bg-background py-12 sm:py-16">
@@ -68,24 +90,6 @@ export default async function MiniLessonPage({ params }: MiniLessonPageProps) {
           <span className="mt-3 inline-block rounded-md bg-primary-soft px-2.5 py-1 text-xs font-bold text-primary">
             {ar ? lesson.levelAr : lesson.levelEn}
           </span>
-        )}
-
-        {videoId ? (
-          <LessonVideo
-            heading={t("videoTitle")}
-            title={formatBilingualTitle(lesson.titleAr, lesson.titleEn, locale)}
-            videoId={videoId}
-            watchLabel={t("watchOnYoutube")}
-          />
-        ) : (
-          <section className="mt-8">
-            <h2 className="mb-4 text-xl font-black text-foreground">
-              {t("videoTitle")}
-            </h2>
-            <div className="grid aspect-video w-full place-items-center rounded-md border border-dashed border-border bg-surface p-6 text-center">
-              <p className="max-w-md leading-7 text-muted">{t("videoSoon")}</p>
-            </div>
-          </section>
         )}
 
         <section className="mt-10 grid gap-5 md:grid-cols-2">
@@ -120,6 +124,28 @@ export default async function MiniLessonPage({ params }: MiniLessonPageProps) {
             </ul>
           </article>
         </section>
+
+        {videoId ? (
+          <LessonVideo
+            heading={t("videoTitle")}
+            title={formatBilingualTitle(lesson.titleAr, lesson.titleEn, locale)}
+            videoId={videoId}
+            playlistLabel={tRoadmap("videoPlaylist")}
+            playlistUrl={getCourseVideoPlaylistUrl(`mini-${course.slug}`)}
+            releaseAt={videoReleaseAt}
+            scheduledMessage={videoScheduledMessage}
+            watchLabel={t("watchOnYoutube")}
+          />
+        ) : (
+          <section className="mt-8">
+            <h2 className="mb-4 text-xl font-black text-foreground">
+              {t("videoTitle")}
+            </h2>
+            <div className="grid aspect-video w-full place-items-center rounded-md border border-dashed border-border bg-surface p-6 text-center">
+              <p className="max-w-md leading-7 text-muted">{t("videoSoon")}</p>
+            </div>
+          </section>
+        )}
 
         {lesson.body && (
           <section className="mt-10 max-w-3xl">

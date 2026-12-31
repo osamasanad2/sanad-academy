@@ -175,6 +175,13 @@ export default async function CourseLessonPage({ params }: CourseLessonProps) {
                 </p>
               </header>
 
+              <TextbookOverview
+                objectives={ar ? lesson.objectivesAr : lesson.objectivesEn}
+                prerequisites={
+                  ar ? lesson.prerequisitesAr : lesson.prerequisitesEn
+                }
+              />
+
               {videoId ? (
                 <LessonVideo
                   heading={t("videoTitle")}
@@ -191,13 +198,6 @@ export default async function CourseLessonPage({ params }: CourseLessonProps) {
                   watchLabel={t("watchOnYoutube")}
                 />
               ) : null}
-
-              <TextbookOverview
-                objectives={ar ? lesson.objectivesAr : lesson.objectivesEn}
-                prerequisites={
-                  ar ? lesson.prerequisitesAr : lesson.prerequisitesEn
-                }
-              />
 
               {(() => {
                 const interactive = getLessonInteractive(

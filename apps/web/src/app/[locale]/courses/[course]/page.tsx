@@ -5,6 +5,7 @@ import { Container } from "@/components/ui/container";
 import { ModuleRoadmap } from "@/components/course/module-roadmap";
 import { BilingualTitle } from "@/components/course/bilingual-title";
 import { LessonVideo } from "@/components/course/lesson-video";
+import { CourseIntroSummary } from "@/components/course/course-intro-summary";
 import { courseCatalog } from "@/data/course-catalog";
 import {
   getCourseVideoPlaylistUrl,
@@ -93,6 +94,7 @@ export default async function CourseRoadmapPage({
 
         {introVideoId ? (
           <LessonVideo
+            description={ar ? course.descriptionAr : course.descriptionEn}
             heading={t("introVideoTitle")}
             playlistLabel={t("videoPlaylist")}
             playlistUrl={getCourseVideoPlaylistUrl(course.slug)}
@@ -102,7 +104,16 @@ export default async function CourseRoadmapPage({
             videoId={introVideoId}
             watchLabel={t("watchOnYoutube")}
           />
-        ) : null}
+        ) : (
+          <CourseIntroSummary
+            description={ar ? course.descriptionAr : course.descriptionEn}
+            heading={t("introAboutTitle")}
+            level={ar ? course.levelAr : course.levelEn}
+            levelLabel={t("introLevelLabel")}
+            outcomes={(ar ? course.roadmapAr : course.roadmapEn).slice(0, 3)}
+            outcomesLabel={t("introOutcomesLabel")}
+          />
+        )}
 
         <section className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {[
