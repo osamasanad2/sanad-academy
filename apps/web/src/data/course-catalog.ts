@@ -1,4 +1,5 @@
 import type { Course, CourseLesson } from "@/data/course-types";
+import { dayZeroUnit1Lessons } from "@/data/courses/day-zero/unit-1";
 import { cssUnit1Lessons } from "@/data/courses/css/unit-1-foundations";
 import { cssUnit2Lessons } from "@/data/courses/css/unit-2-cascade-sizing";
 import { cssUnit3Lessons } from "@/data/courses/css/unit-3-architecture-layout";
@@ -375,6 +376,33 @@ import { englishForAiUnit3Lessons } from "@/data/courses/english-for-ai/unit-3-p
 export type { Course, CourseLesson };
 
 export const courseCatalog: Course[] = [
+  {
+    slug: "day-zero",
+    code: "Day 0",
+    playgroundMode: "html",
+    languageLabel: "HTML / Terminal / VS Code / GitHub Pages",
+    titleAr: "اليوم صفر: قبل أول كورس (Day Zero)",
+    titleEn: "Day Zero: Before Your First Course",
+    descriptionAr:
+      "مسار تمهيدي قصير من أربعة دروس قبل HTML وكل التخصصات: كيف يعمل الويب من الطلب إلى الشاشة، الملفات والمجلدات والطرفية بأوامر آمنة، تثبيت VS Code وأدوات المطور في المتصفح، ونشر أول صفحة حقيقية برابط https على GitHub Pages. من الصفر المطلق، بمحاكاة تفاعلية في كل درس، وتمارين متدرجة، واختبارات متوازنة، وبوابة وحدة 60%.",
+    descriptionEn:
+      "A short four-lesson onboarding path before HTML and every specialization: how the web works from request to screen, files, folders, and the terminal with safe commands, installing VS Code and browser DevTools, and publishing your first real page with an https link on GitHub Pages. From absolute zero, with an interactive simulation in every lesson, graded exercises, balanced quizzes, and a 60% unit gate.",
+    levelAr: "من الصفر المطلق · قبل HTML وكل المسارات",
+    levelEn: "From absolute zero · before HTML and every path",
+    roadmapAr: [
+      "كيف يعمل الويب: المتصفح والخادم والعنوان وDNS وHTTP",
+      "الملفات والمجلدات والمسارات والطرفية بأوامر آمنة",
+      "VS Code وأدوات المطور: كتابة وحفظ وفحص وإصلاح أعطال",
+      "نشر أول صفحة حقيقية برابط https والتحقق على الهاتف",
+    ],
+    roadmapEn: [
+      "How the web works: browser, server, URL, DNS, and HTTP",
+      "Files, folders, paths, and the terminal with safe commands",
+      "VS Code and DevTools: write, save, inspect, and debug",
+      "Publish your first real page with an https link and verify on your phone",
+    ],
+    lessons: [...dayZeroUnit1Lessons],
+  },
   {
     slug: "css",
     code: "CSS",

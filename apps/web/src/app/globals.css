@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+/* Mobile safeguard: long unbroken strings or wide embeds must never
+   force horizontal page overflow (tables/code scroll inside their boxes). */
+html,
+body {
+  overflow-x: clip;
+}
+
+img,
+video,
+iframe {
+  max-width: 100%;
+}
+
 :root {
   color-scheme: light;
   --background: #f8fafc;

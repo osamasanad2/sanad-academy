@@ -34,6 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entries.push(
       { url: `${SITE_URL}/${locale}/`, priority: 1.0 },
       { url: `${SITE_URL}/${locale}/courses/`, priority: 0.9 },
+      { url: `${SITE_URL}/${locale}/paths/`, priority: 0.9 },
       { url: `${SITE_URL}/${locale}/dashboard/`, priority: 0.6 },
       { url: `${SITE_URL}/${locale}/courses/html/`, priority: 0.9 },
     );
