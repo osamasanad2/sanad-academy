@@ -12,7 +12,7 @@ export const linearAlgebraUnit1Part2Lessons: CourseLesson[] = [
     summaryEn:
       "The linear system Ax = b is the heart of applied linear algebra. You learn the augmented matrix, elementary row operations, Gaussian elimination with back substitution, and classifying solutions: unique, none, or infinitely many.",
     duration: "95 دقيقة",
-    source: "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    source: "https://textbooks.math.gatech.edu/ila/row-reduction.html",
     prerequisitesAr: [
       "الدروس السابقة: ضرب المصفوفات وقراءة Ax تركيبًا خطيًا للأعمدة.",
     ],
@@ -428,7 +428,7 @@ export const linearAlgebraUnit1Part2Lessons: CourseLesson[] = [
     summaryEn:
       "The matrix inverse A⁻¹ undoes its transformation with A A⁻¹ = I. You learn Gauss-Jordan computation, when no inverse exists (singular), and LU factorization storing elimination to solve many systems with the same A and changing b.",
     duration: "90 دقيقة",
-    source: "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    source: "https://textbooks.math.gatech.edu/ila/matrix-inverses.html",
     prerequisitesAr: [
       "الدرس السابق: حذف غاوس وتصنيف الحلول والمصفوفة المفردة.",
     ],
@@ -832,7 +832,7 @@ export const linearAlgebraUnit1Part2Lessons: CourseLesson[] = [
     summaryEn:
       "The determinant is one number for a square matrix measuring area and volume scaling and orientation sign. You learn cofactor expansion and pivot computation, its properties, relation to the inverse, and Cramer's rule with its practical limits.",
     duration: "85 دقيقة",
-    source: "https://textbooks.math.gatech.edu/ila/",
+    source: "https://textbooks.math.gatech.edu/ila/determinants-definitions-properties.html",
     prerequisitesAr: ["الدروس السابقة: المعكوس وحذف غاوس والمصفوفة المفردة."],
     prerequisitesEn: [
       "Previous lessons: inverse, Gaussian elimination, singular matrices.",

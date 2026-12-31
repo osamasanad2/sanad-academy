@@ -12,7 +12,7 @@ export const linearAlgebraUnit1Part1Lessons: CourseLesson[] = [
     summaryEn:
       "Entry to Linear Algebra in the mathematics domain, preparing you for machine learning, graphics, and data science. You learn what a vector is, vector addition, scalar multiplication, and the linear combination on which every later lesson is built.",
     duration: "75 دقيقة",
-    source: "https://textbooks.math.gatech.edu/ila/",
+    source: "https://textbooks.math.gatech.edu/ila/vectors.html",
     prerequisitesAr: [
       "متطلب سابق: جبر أساسي وإحداثيات نقطة في المستوى (x, y).",
       "موضع الكورس: مجال الرياضيات، قبل تعلم الآلة والرؤية الحاسوبية ومع الاحتمالات والإحصاء.",
@@ -210,6 +210,70 @@ export const linearAlgebraUnit1Part1Lessons: CourseLesson[] = [
             en: "A two-component vector cannot be added to a three-component one; matching dimension is a precondition, and the most common NumPy error.",
           },
         },
+      },
+      {
+        "title": {
+          "ar": "المراجع وإصدار المنهج: أين ترجع كمهندس محترف",
+          "en": "References and curriculum version: where to look things up like a professional"
+        },
+        "paragraphs": {
+          "ar": [
+            "لكل درس في هذا الكورس مرجع أساسي رسمي مرتبط بموضوعه مباشرة، تجده في رابط «المصدر الرسمي» أسفل الدرس. تعلّم الرجوع إليه عادة مهنية: حين يختلف سلوك أداة عما تتوقع، فالتوثيق الرسمي هو الحكم الأول قبل أي منتدى. والجدول التالي يجمع مرجع الكورس الأساسي وقراءة إضافية للمتقدمين والإصدار الذي يستهدفه المنهج، حتى تعرف حدود ما تتعلمه ومتى تحتاج تحديثًا.",
+            "الكتاب التفاعلي فيه رسوم تتحرك بيدك؛ جرّب تغيير متجه ورؤية أثره قبل حل التمارين حسابيًا."
+          ],
+          "en": [
+            "Every lesson in this course has a primary official reference tied directly to its topic, in the 'official source' link at the lesson's end. Learning to consult it is a professional habit: when a tool behaves unexpectedly, official documentation is the first judge before any forum. The table below gathers the course's primary reference, further reading for advanced learners, and the version this curriculum targets, so you know the boundaries of what you are learning and when you need an update.",
+            "The interactive book has figures you move by hand; try changing a vector and seeing the effect before solving exercises algebraically."
+          ]
+        },
+        "table": {
+          "title": {
+            "ar": "مراجع الكورس وإصداره المستهدف",
+            "en": "Course references and target version"
+          },
+          "headers": {
+            "ar": [
+              "البند",
+              "التفاصيل"
+            ],
+            "en": [
+              "Item",
+              "Details"
+            ]
+          },
+          "rows": [
+            {
+              "cellsAr": [
+                "المرجع الأساسي الرسمي",
+                "كتاب Interactive Linear Algebra من Georgia Tech، وكل درس مرتبط بفصله"
+              ],
+              "cellsEn": [
+                "Primary official reference",
+                "Interactive Linear Algebra from Georgia Tech, each lesson linked to its chapter"
+              ]
+            },
+            {
+              "cellsAr": [
+                "قراءة إضافية للمتقدمين",
+                "محاضرات MIT 18.06 مع Gilbert Strang ومسار Khan Academy للتدريب"
+              ],
+              "cellsEn": [
+                "Further reading",
+                "MIT 18.06 lectures with Gilbert Strang and Khan Academy's track for practice"
+              ]
+            },
+            {
+              "cellsAr": [
+                "الإصدار المستهدف",
+                "لا إصدار برمجيًا؛ المنهج يتبع ترتيب الكتاب التفاعلي وموضوعات MIT 18.06"
+              ],
+              "cellsEn": [
+                "Target version",
+                "No software version; the curriculum follows the interactive book's order and MIT 18.06 topics"
+              ]
+            }
+          ]
+        }
       },
     ],
     pitfalls: [
@@ -449,7 +513,7 @@ export const linearAlgebraUnit1Part1Lessons: CourseLesson[] = [
     summaryEn:
       "The dot product is one number summarizing two vectors: their lengths and angle. You learn the norm, unit vectors, orthogonality, and cosine similarity, on which search and recommendation engines stand.",
     duration: "80 دقيقة",
-    source: "https://textbooks.math.gatech.edu/ila/",
+    source: "https://textbooks.math.gatech.edu/ila/dot-product.html",
     prerequisitesAr: [
       "الدرس السابق: المتجهات وجمعها وضربها القياسي.",
       "نظرية فيثاغورس وجيب تمام زاوية بسيطة.",
@@ -852,7 +916,7 @@ export const linearAlgebraUnit1Part1Lessons: CourseLesson[] = [
     summaryEn:
       "A matrix is a rectangular table of numbers with rows and columns. You learn addition, scalar multiplication, transpose, reading a matrix as data and as a transformation, and special matrices: identity, diagonal, and symmetric.",
     duration: "75 دقيقة",
-    source: "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    source: "https://textbooks.math.gatech.edu/ila/chap-matrices.html",
     prerequisitesAr: [
       "الدرسان السابقان: المتجهات والضرب النقطي.",
       "قراءة جدول بيانات بصفوف وأعمدة.",
@@ -1264,7 +1328,7 @@ export const linearAlgebraUnit1Part1Lessons: CourseLesson[] = [
     summaryEn:
       "Matrix multiplication is row-by-column dot products, meaning composition of two transformations into one. You learn the dimension condition, non-commutativity, matrix-times-vector as a combination of columns, and graphics and neural-network applications.",
     duration: "90 دقيقة",
-    source: "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    source: "https://textbooks.math.gatech.edu/ila/matrix-multiplication.html",
     prerequisitesAr: [
       "الدروس السابقة: المتجهات والضرب النقطي والمصفوفات ومنقولتها.",
     ],
