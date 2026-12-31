@@ -410,7 +410,7 @@ export const discreteUnit1Part2Lessons: CourseLesson[] = [
     summaryEn:
       "A relation is a set of ordered pairs linking elements, and a function is a special case. You learn reflexivity, symmetry, and transitivity, equivalence relations and their classes, partial orders with Hasse diagrams, and transitive closure, the basis of reachability in graphs.",
     duration: "80 دقيقة",
-    source: "https://discrete.openmathbooks.org/dmoi3.html",
+    source: "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/",
     prerequisitesAr: [
       "الدرس السابق: الدوال والحقن والشمول.",
       "المجموعات والاحتواء.",
@@ -836,7 +836,7 @@ export const discreteUnit1Part2Lessons: CourseLesson[] = [
     summaryEn:
       "A proof is a tight argument from premises to conclusion with no jumps. You learn direct proof, proof by contrapositive, proof by contradiction, refuting universals by counterexample, and the structure of a good proof: given what, prove what, which definitions? The skill behind verifying programs and algorithms.",
     duration: "85 دقيقة",
-    source: "https://discrete.openmathbooks.org/dmoi3.html",
+    source: "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/",
     prerequisitesAr: [
       "الدرس السابق: العلاقات وخصائصها.",
       "الاستلزام ونقيضه والمكمّمات.",

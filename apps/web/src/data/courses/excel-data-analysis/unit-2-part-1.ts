@@ -18,7 +18,7 @@ export const excelUnit2Part1Lessons: CourseLesson[] = [
       "Highlight outliers, overdue items, and top values automatically with auditable rules: colour scales, data bars, icon sets, and formula rules for whole rows.",
     ),
     duration: "75 دقيقة",
-    source: "https://support.microsoft.com/en-us/excel",
+    source: "https://support.microsoft.com/en-us/excel/use-conditional-formatting-to-highlight-information-in-excel",
     prerequisites: [
       p(
         "تصنيف IF وأعمدة أعلام من الوحدة الأولى.",
@@ -380,7 +380,7 @@ export const excelUnit2Part1Lessons: CourseLesson[] = [
       "Preventing errors before they happen: dropdown lists, numeric bounds, valid dates, input messages, protecting formulas without security illusions, and built-in error checking.",
     ),
     duration: "75 دقيقة",
-    source: "https://support.microsoft.com/en-us/excel",
+    source: "https://support.microsoft.com/en-us/office/apply-data-validation-to-cells-29fecbcc-d1b9-42c1-9d76-eff3ce5f7249",
     prerequisites: [
       p(
         "تنسيق شرطي وتصنيف من الدرس السابق.",
@@ -746,7 +746,7 @@ export const excelUnit2Part1Lessons: CourseLesson[] = [
       "Turning a raw range into a formal self-expanding table: readable column-name formulas, banded formatting, built-in filters, and a total row—the foundation for pivots and Power Query later.",
     ),
     duration: "75 دقيقة",
-    source: "https://support.microsoft.com/en-us/excel",
+    source: "https://support.microsoft.com/en-us/excel/using-structured-references-with-excel-tables",
     prerequisites: [
       p(
         "تحقق من البيانات وحماية من الدرس السابق.",
@@ -1124,7 +1124,7 @@ export const excelUnit2Part1Lessons: CourseLesson[] = [
       "Exploring a big table safely: multi-level sorting without breaking rows, text and numeric filters, visible totals with SUBTOTAL, and detecting duplicates before deleting them.",
     ),
     duration: "75 دقيقة",
-    source: "https://support.microsoft.com/en-us/excel",
+    source: "https://support.microsoft.com/en-us/office/filter-data-in-a-range-or-table-01832226-31b5-4568-8806-38c37dcc180e",
     prerequisites: [
       p(
         "جداول Excel ومراجع مهيكلة من الدرس السابق.",

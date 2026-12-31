@@ -18,7 +18,7 @@ export const excelUnit1Part2Lessons: CourseLesson[] = [
       "Real data arrives messy: extra spaces, mixed case, glued codes. We clean it with precise text functions and build unified keys and labels.",
     ),
     duration: "75 دقيقة",
-    source: "https://support.microsoft.com/en-us/excel",
+    source: "https://support.microsoft.com/Excel/functions/text-function",
     prerequisites: [
       p(
         "IF والتصنيف من الدرس السابق.",
@@ -368,7 +368,7 @@ export const excelUnit1Part2Lessons: CourseLesson[] = [
       "A date in Excel is a disguised number: we understand serials, compute ages, due dates, and working days, and extract month and year for time grouping in pivots.",
     ),
     duration: "75 دقيقة",
-    source: "https://support.microsoft.com/en-us/excel",
+    source: "https://support.microsoft.com/Excel/functions/date-function",
     prerequisites: [
       p(
         "دوال نص وتنظيف من الدرس السابق.",
@@ -720,7 +720,7 @@ export const excelUnit1Part2Lessons: CourseLesson[] = [
       "Fetching a product price or customer name from another table by key: modern XLOOKUP, flexible classic INDEX/MATCH, legacy VLOOKUP and its limits, and handling not-found.",
     ),
     duration: "75 دقيقة",
-    source: "https://support.microsoft.com/en-us/excel",
+    source: "https://support.microsoft.com/Excel/functions/xlookup-function",
     prerequisites: [
       p(
         "مفاتيح موحدة بـ TRIM من درس النصوص.",
