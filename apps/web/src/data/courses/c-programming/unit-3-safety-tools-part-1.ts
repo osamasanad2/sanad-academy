@@ -87,6 +87,99 @@ export const cUnit3Part1Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        "title": {
+          "ar": "تطبيق عملي: ثلاثة أخطاء ذاكرة تراها بعينك قبل أن تؤذيك",
+          "en": "Hands-on: three memory errors to see with your own eyes before they hurt you"
+        },
+        "paragraphs": {
+          "ar": [
+            "السلوك غير المعرّف (Undefined Behavior) حالة لا يعدك معيار اللغة فيها بأي نتيجة: قد يعمل البرنامج اليوم وينهار غدًا أو يعطي رقمًا عشوائيًا. أسبابه الشهيرة ثلاثة: قراءة خارج حدود مصفوفة، استخدام ذاكرة بعد تحريرها، وقسمة عدد صحيح على صفر. خطورته أنه لا يصرخ دائمًا؛ أحيانًا يصمت ويُفسد بيانات بعيدة عن موضعه.",
+            "الجدول يلخص كل خطأ ودفاعه، والمثال يريك النمط الآمن المقابل: فحص الفهرس قبل القراءة، وتصفير المؤشر بعد التحرير حتى يصبح أي استخدام لاحق خطأ واضحًا لا فسادًا صامتًا، وفحص المقسوم عليه قبل القسمة. وشغّل برامجك أثناء التعلم بخيارات -Wall -Wextra -fsanitize=address,undefined فتتحول هذه الأخطاء الصامتة إلى تقارير دقيقة بسطر الخطأ. المترجم والمعقّم حليفاك إن طلبت مساعدتهما صراحة."
+          ],
+          "en": [
+            "Undefined behavior is a state where the language standard promises you no result at all: the program may work today, crash tomorrow, or produce a random number. Its famous causes are three: reading outside an array, using memory after freeing it, and integer division by zero. Its danger is that it does not always scream; sometimes it stays silent and corrupts data far from its location.",
+            "The table summarizes each error and its defense, and the example shows the safe counterpart pattern: check the index before reading, null the pointer after freeing so any later use is a clear error rather than silent corruption, and check the divisor before dividing. While learning, run your programs with -Wall -Wextra -fsanitize=address,undefined so these silent errors become precise reports naming the faulty line. The compiler and sanitizer are your allies if you explicitly ask for their help."
+          ]
+        },
+        "code": {
+          "language": "c",
+          "snippet": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int grades[3] = {90, 85, 78};\n    int i = 5;                       // فهرس خارج الحدود!\n    if (i >= 0 && i < 3)             // افحص قبل القراءة دائمًا\n        printf(\"%d\\n\", grades[i]);\n    else\n        printf(\"index out of range\\n\");\n    int *p = malloc(sizeof(int));\n    *p = 42;\n    free(p);\n    p = NULL;  // صفّر المؤشر: أي استخدام لاحق خطأ واضح\n    return 0;\n}",
+          "explanation": {
+            "ar": "فحص الفهرس قبل القراءة وتصفير المؤشر بعد التحرير يحوّلان فسادًا صامتًا إلى أخطاء واضحة.",
+            "en": "Checking the index before reading and nulling the pointer after freeing turn silent corruption into clear errors."
+          },
+          "expectedOutput": "index out of range"
+        },
+        "table": {
+          "title": {
+            "ar": "جدول: أخطاء ذاكرة شائعة ودفاعاتها",
+            "en": "Table: common memory errors and defenses"
+          },
+          "headers": {
+            "ar": [
+              "الخطأ",
+              "ماذا يحدث",
+              "الدفاع"
+            ],
+            "en": [
+              "Error",
+              "What happens",
+              "Defense"
+            ]
+          },
+          "rows": [
+            {
+              "cellsAr": [
+                "قراءة خارج الحدود",
+                "قيمة عشوائية أو انهيار",
+                "فحص الفهرس قبل الوصول"
+              ],
+              "cellsEn": [
+                "Out-of-bounds read",
+                "Random value or crash",
+                "Check the index before access"
+              ]
+            },
+            {
+              "cellsAr": [
+                "استخدام بعد التحرير",
+                "بيانات فاسدة صامتة",
+                "تصفير المؤشر بعد free"
+              ],
+              "cellsEn": [
+                "Use after free",
+                "Silent data corruption",
+                "Null the pointer after free"
+              ]
+            },
+            {
+              "cellsAr": [
+                "تسريب ذاكرة",
+                "نمو استهلاك البرنامج الطويل",
+                "free واحد مقابل كل malloc"
+              ],
+              "cellsEn": [
+                "Memory leak",
+                "Long program's usage grows",
+                "One free per malloc"
+              ]
+            },
+            {
+              "cellsAr": [
+                "قسمة على صفر",
+                "انهيار فوري عادة",
+                "فحص المقسوم عليه أولًا"
+              ],
+              "cellsEn": [
+                "Division by zero",
+                "Usually an immediate crash",
+                "Check the divisor first"
+              ]
+            }
+          ]
+        }
+      },
     ],
     pitfalls: [
       {
