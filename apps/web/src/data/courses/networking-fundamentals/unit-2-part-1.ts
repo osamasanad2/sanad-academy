@@ -20,7 +20,7 @@ export const networkingUnit2Part1Lessons: CourseLesson[] = [
     prerequisitesEn: [
       "Unit one: IP addressing, local delivery, and OSI layers up to transport.",
       "Client/server idea: one application listens, another connects.",
-      "A terminal to inspect منافذ مستمعة on your device.",
+      "A terminal to inspect listening ports on your device.",
     ],
     objectivesAr: [
       "شرح المنفذ والمقبس والفرق بين منافذ معروفة ومسجلة ومؤقتة Ephemeral.",
@@ -34,7 +34,7 @@ export const networkingUnit2Part1Lessons: CourseLesson[] = [
       "Trace TCP's three-way handshake, SYN/SYN-ACK/ACK flags, and connection close.",
       "Explain how sequence numbers and ACKs guarantee order, loss detection, and retransmission.",
       "Choose TCP or UDP for a given application with justification: web, calls, games, DNS, streaming.",
-      "Read your device's منافذ مستمعة and established connections with ss, tied to processes.",
+      "Read your device's listening ports and established connections with ss, tied to processes.",
     ],
     explanationAr: [
       "المنفذ رقم 16 بت من 0 إلى 65535 يحدد التطبيق داخل الجهاز. المنافذ المعروفة 0–1023 محجوزة لخدمات قياسية: HTTP على 80 وHTTPS على 443 وDNS على 53 وSSH على 22. المسجلة 1024–49151 لتطبيقات الشركات، والمؤقتة Ephemeral من نحو 32768 أو 49152 فأعلى يختارها نظام التشغيل عشوائيًا لطرف العميل في كل اتصال صادر. المقبس (Socket) ثلاثي: عنوان IP ومنفذ وبروتوكول، والاتصال الكامل زوج مقبسَين: مقبس العميل ومقبس الخادم، ولهذا يستطيع خادم واحد بمنفذ 443 خدمة آلاف العملاء معًا لأن مقبس كل عميل مختلف.",
@@ -360,7 +360,7 @@ export const networkingUnit2Part1Lessons: CourseLesson[] = [
         },
         prompt: {
           ar: "اعرض المنافذ المستمعة على جهازك، وحدد كل خدمة وعنوان استماعها (محلي أم كل الواجهات)، وعلّم أي منفذ لا تعرفه للتحقيق.",
-          en: "List منافذ مستمعة on your device, identify each service and its listen address (local vs all interfaces), and flag any unknown port for investigation.",
+          en: "List listening ports on your device, identify each service and its listen address (local vs all interfaces), and flag any unknown port for investigation.",
         },
         requirements: {
           ar: [

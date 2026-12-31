@@ -29,8 +29,8 @@ export const nodejsUnit2Part2Lessons: CourseLesson[] = [
       "تأمين نشر Redis بتقييده على الواجهة المحلية `127.0.0.1` أو شبكة خاصة مع تفعيل المصادقة (`ACL`/`requirepass`) ومنع تسميم الكاش.",
     ],
     objectivesEn: [
-      "Implement the `Cache-Aside` pattern with TTL صريحs, safe JSON serialization, and deterministic invalidation on mutations.",
-      "Design tenant- and مفتاح بنطاق مستخدم namespaces that strictly isolate private records against cross-user cache leaks.",
+      "Implement the `Cache-Aside` pattern with TTL explicit, safe JSON serialization, and deterministic invalidation on mutations.",
+      "Design tenant- and user-scoped key namespaces that strictly isolate private records against cross-user cache leaks.",
       "Mitigate thundering-herd cache stampedes using in-process single-flight coalescing, randomized TTL jitter, and Redis distributed locks.",
       "Build atomic fixed-window and sliding-window rate limiters using Redis Lua scripts (`EVAL`) that eliminate `INCR`/`EXPIRE` race conditions.",
       "Harden Redis deployments by binding to `127.0.0.1` or a private subnet with authentication/ACLs and defending against cache poisoning.",
@@ -194,7 +194,7 @@ Update    -> DB updated -> DEL key -> next read refreshes fresh state`,
                 "`Write-Through`",
                 "Every write updates both the database and cache synchronously",
                 "Strong read-after-write freshness with minimal cache misses",
-                "Higher write latency and cold-key bloat — always set TTL صريحs",
+                "Higher write latency and cold-key bloat — always set TTL explicit",
               ],
             },
             {
@@ -519,7 +519,7 @@ Trusted proxy 10.0.0.2 -> extracts real client IP -> enforces 5 req/min -> HTTP 
         },
         body: {
           ar: "المفاتيح التي لا تملك TTL تبقى في الذاكرة حتى إخلائها عشوائيًا أو امتلاء Redis، كما أن تشغيل الأمر `KEYS *` لمسح مفاتيح مجموعة ما يُجمّد خادم Redis أحادي الخيط ويُعطّل كل التطبيقات المتصلة به. استخدم `TTL` صريحًا دائمًا واستبدل `KEYS` بالأمر التدريجي `SCAN` أو بإصدار المفتاح (`v2`).",
-          en: "Keys without TTL صريحs linger indefinitely and cause unpredictable evictions, while calling `KEYS *` to invalidate prefixes blocks Redis's single command thread and stalls every connected service. Always set TTL صريحs and use `SCAN` or versioned key prefixes instead of `KEYS`.",
+          en: "Keys without TTL explicit linger indefinitely and cause unpredictable evictions, while calling `KEYS *` to invalidate prefixes blocks Redis's single command thread and stalls every connected service. Always set TTL explicit and use `SCAN` or versioned key prefixes instead of `KEYS`.",
         },
       },
     ],

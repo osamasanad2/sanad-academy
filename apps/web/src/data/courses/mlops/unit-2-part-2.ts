@@ -275,9 +275,9 @@ export const mlopsUnit2Part2Lessons: CourseLesson[] = [
         ] },
         code: {
           language: "python",
-          snippet: "def test_invariance(model):\n    a = model.predict_proba([[5, 120]])[0][1]\n    b = model.predict_proba([[5, 120]])[0][1]  # name changed upstream\n    assert abs(a - b) < 1e-9\n\ndef test_direction(model):\n    low = model.predict_proba([[1, 20]])[0][1]\n    high = model.predict_proba([[9, 300]])[0][1]\n    assert low > high",
+          snippet: "def test_invariance(model):\n    a = model.predict_proba([[5, 120]])[0][1]\n    b = model.predict_proba([[5, 120]])[0][1]  # name changed upstream\n    assert abs(a - b) < 1e-9\n\ndef test_direction(model):\n    low = model.predict_proba([[1, 20]])[0][1]\n    high = model.predict_proba([[9, 300]])[0][1]\n    assert low > high\n\nclass ToyModel:\n    def predict_proba(self, rows):\n        # shorter tenure -> higher churn probability\n        return [[0.2, 0.8] if rows[0][0] <= 5 else [0.7, 0.3]]\nmodel = ToyModel()\ntest_invariance(model)\ntest_direction(model)\nprint(\"2 passed\")",
           explanation: { ar: "تطبيق عملي متقدم بعد المثال السهل، يربط الفكرة بأدوات الإنتاج الحقيقية.", en: "An advanced practical application after the easy example, tying the idea to real production tools." },
-          expectedOutput: "2 passed in 0.84s",
+          expectedOutput: "2 passed",
         },
         table: {
           title: { ar: "جدول إرشاد لاتخاذ القرار (Decision Guide)", en: "Decision guide" },

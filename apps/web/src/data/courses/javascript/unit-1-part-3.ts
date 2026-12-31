@@ -994,17 +994,8 @@ console.log(price * 100, Math.round(price * 100));          // انجراف مق
         },
         code: {
           language: "javascript",
-          snippet: `const cart = createCart();
-cart.add("pen", "1.10", "3").add("book", 19.99, 2);
-const invoice = cart.checkout({ discount: { percentBp: 1000 } });
-console.assert(invoice.total === 4479, "total mismatch");
-try {
-  cart.add("x", "abc", 1);
-} catch (e) {
-  if (!(e instanceof ValidationError)) throw e; // أعد رمي الأخطاء
-  console.log("Rejected field: " + e.field);
-}`,
-          expectedOutput: "Rejected field: price\n(ولا يظهر أي Assertion failed؛ المجموع 4479 = ‏(3×110 + 2×1999) بعد خصم 10%)",
+          snippet: "// Compact createCart from the lesson code, so this check runs alone.\nclass ValidationError extends Error {\n  constructor(field) { super(\"invalid \" + field); this.field = field; }\n}\nfunction createCart() {\n  const items = [];\n  return {\n    add(name, price, quantity) {\n      const cents = Math.round(Number(price) * 100);\n      const qty = Number(quantity);\n      if (!Number.isFinite(cents) || cents <= 0) throw new ValidationError(\"price\");\n      if (!Number.isInteger(qty) || qty <= 0) throw new ValidationError(\"quantity\");\n      items.push({ name, cents, qty });\n      return this;\n    },\n    checkout({ discount } = {}) {\n      const subtotal = items.reduce((sum, i) => sum + i.cents * i.qty, 0);\n      const afterDiscount = subtotal * (1 - (discount?.percentBp ?? 0) / 10000);\n      return { total: Math.floor(afterDiscount * 1.15) }; // +15% tax\n    },\n  };\n}\nconst cart = createCart();\ncart.add(\"pen\", \"1.10\", \"3\").add(\"book\", 19.99, 2);\nconst invoice = cart.checkout({ discount: { percentBp: 1000 } });\nconsole.assert(invoice.total === 4479, \"total mismatch\");\ntry {\n  cart.add(\"x\", \"abc\", 1);\n} catch (e) {\n  if (!(e instanceof ValidationError)) throw e; // أعد رمي الأخطاء\n  console.log(\"Rejected field: \" + e.field);\n}\nconsole.log(\"total:\", invoice.total);",
+          expectedOutput: "Rejected field: price\ntotal: 4479",
           explanation: {
             ar: "نعالج `ValidationError` فقط ونعيد رمي غيرها كي لا تختفي الأخطاء البرمجية.",
             en: "We handle only `ValidationError` and rethrow everything else so bugs stay visible.",

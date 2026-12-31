@@ -1388,7 +1388,7 @@ console.log(updated.notifications[1] === initial.notifications[1]); // true`,
         term: "Structural sharing",
         definition: {
           ar: "نمط تحديث غير مدمّر ينسخ المسار المتغيّر فقط ويعيد استخدام الفروع السليمة بالمرجع.",
-          en: "An immutable update pattern that copies only the changed path and reuses فرع غير ملموسes by reference.",
+          en: "An immutable update pattern that copies only the changed path and reuses untouched branches by reference.",
         },
       },
     ],
@@ -1506,7 +1506,7 @@ console.log("a changed?", next.a !== state.a, "b reused?", next.b === state.b);`
           "لأنها تحذف الخصائص القديمة تلقائيًا.",
         ],
         optionsEn: [
-          "It clones only the modified path and keeps فرع غير ملموس references so memoized components avoid needless re-renders.",
+          "It clones only the modified path and keeps untouched branch references so memoized components avoid needless re-renders.",
           "It mutates the original state object in place.",
           "`structuredClone()` cannot copy arrays.",
           "It automatically deletes unused properties.",
