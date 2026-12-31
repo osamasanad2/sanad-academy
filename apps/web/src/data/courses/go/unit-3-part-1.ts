@@ -636,19 +636,32 @@ func main() {
       },
     ],
     playgroundMode: "readonly",
-    code: `// go-http-servers-demo.js
-// يحاكي توجيهًا حديثًا وترتيب وسيط وإغلاقًا رشيقًا.
-const routes = new Map([
-  ["GET /users/1", [200, '{"id":"1","name":"Sara"}']],
-  ["GET /health", [200, '{"status":"ok"}']],
-]);
-for (const path of ["/users/1", "/users/99", "/health"]) {
-  const hit = routes.get("GET " + path) || [404, '{"error":"not found"}'];
-  console.log(path, "->", hit[0], hit[1]);
+    code: `// go-http-servers-demo.go — معالج HTTP يُختبر بلا منفذ حقيقي
+// التشغيل: go run demo.go
+// لتشغيل خادم فعلي: http.ListenAndServe(":8080", mux)
+package main
+
+import (
+	"fmt"
+	"net/http"
+	"net/http/httptest"
+)
+
+func main() {
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /hello/{name}", func(w http.ResponseWriter, r *http.Request) {
+		fmt.Fprintf(w, "hello %s", r.PathValue("name"))
+	})
+	req := httptest.NewRequest("GET", "/hello/sara", nil)
+	rec := httptest.NewRecorder()
+	mux.ServeHTTP(rec, req)
+	fmt.Println("status:", rec.Code)
+	fmt.Println("body:", rec.Body.String())
 }
-console.log("middleware: recovery -> logging -> auth -> handler");
-console.log("timeouts: header, read, write, idle all explicit");
-console.log("graceful shutdown waits for in-flight requests");`,
+
+// المخرج المتوقع:
+// status: 200
+// body: hello sara`,
     quiz: [
       {
         questionAr:
@@ -1398,25 +1411,33 @@ func main() {
       },
     ],
     playgroundMode: "readonly",
-    code: `// go-json-data-demo.js
-// يحاكي فك JSON صارمًا وعقد مخرج ثابت.
-const user = { id: 1, name: "Sara", email: "sara@example.com" };
-console.log("encoded:", JSON.stringify(user));
-function decodeStrict(text, allowed) {
-  const value = JSON.parse(text);
-  for (const key of Object.keys(value)) {
-    if (!allowed.includes(key)) throw new Error("unknown field " + key);
-  }
-  return value;
+    code: `// go-json-data-demo.go
+// التشغيل: go run demo.go
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+)
+
+type Course struct {
+	Title string \`json:"title"\` // وسم يحدد اسم الحقل في JSON
+	Level int    \`json:"level"\`
 }
-try {
-  decodeStrict('{"id":2,"name":"Omar","admin":true}', ["id", "name", "email"]);
-  console.log("injected field accepted (bad)");
-} catch (e) {
-  console.log("injected field rejected:", e.message);
+
+func main() {
+	data, _ := json.Marshal(Course{Title: "go", Level: 3})
+	fmt.Println("json:", string(data))
+	var decoded Course
+	if err := json.Unmarshal([]byte(\`{"title":"rust","level":4}\`), &decoded); err != nil {
+		panic(err)
+	}
+	fmt.Printf("decoded: %+v\\n", decoded)
 }
-console.log("SQL: placeholders only, never string building");
-console.log("transaction: deferred rollback, checked commit");`,
+
+// المخرج المتوقع:
+// json: {"title":"go","level":3}
+// decoded: {Title:rust Level:4}`,
     quiz: [
       {
         questionAr:
@@ -2112,25 +2133,35 @@ func main() {
       },
     ],
     playgroundMode: "readonly",
-    code: `// go-testing-demo.js
-// يحاكي اختبارًا مدفوع جدول بحالات مسماة.
-function discountedPrice(price, percent) {
-  if (price < 0 || percent < 0 || percent > 100) throw new Error("invalid amount");
-  return price - Math.floor(price * percent / 100);
+    code: `// go-testing-demo.go — منطق + اختبار جدول كما في ملف _test.go
+// التشغيل وحده: go run demo.go
+// في المشروع: ضع TestAdd في demo_test.go وشغّل go test ./...
+package main
+
+import "fmt"
+
+func add(a, b int) int { return a + b }
+
+func main() {
+	cases := []struct{ a, b, want int }{
+		{2, 3, 5},
+		{-1, 1, 0},
+		{0, 0, 0},
+	}
+	for _, tc := range cases {
+		got := add(tc.a, tc.b)
+		status := "pass"
+		if got != tc.want {
+			status = "FAIL"
+		}
+		fmt.Printf("add(%d,%d)=%d want %d: %s\\n", tc.a, tc.b, got, tc.want, status)
+	}
 }
-const cases = [
-  ["no discount", 100, 0, 100, false],
-  ["half price", 100, 50, 50, false],
-  ["full discount", 100, 100, 0, false],
-  ["negative price rejected", -1, 10, 0, true],
-  ["percent over 100 rejected", 100, 101, 0, true],
-];
-for (const [name, price, percent, want, wantErr] of cases) {
-  let got = 0, err = null;
-  try { got = discountedPrice(price, percent); } catch (e) { err = e; }
-  console.log(name + ": pass=" + (got === want && (err !== null) === wantErr));
-}
-console.log("go test -race and -cover as CI quality gates");`,
+
+// المخرج المتوقع:
+// add(2,3)=5 want 5: pass
+// add(-1,1)=0 want 0: pass
+// add(0,0)=0 want 0: pass`,
     quiz: [
       {
         questionAr:
@@ -2784,19 +2815,29 @@ func main() {
       },
     ],
     playgroundMode: "readonly",
-    code: `// go-performance-profiling-demo.js
-// يحاكي بناء واعي تخصيص ووعي احتفاظ.
-const parts = Array(2000).fill("item");
-let start = Date.now();
-let slow = "";
-for (let rep = 0; rep < 200; rep++) { slow = ""; for (const p of parts) slow += p + ","; }
-console.log("concat len=" + slow.length + " elapsed=" + (Date.now() - start) + "ms");
-start = Date.now();
-let fast = "";
-for (let rep = 0; rep < 200; rep++) fast = parts.join(",") + ",";
-console.log("builder len=" + fast.length + " elapsed=" + (Date.now() - start) + "ms");
-console.log("profile first, optimize proven hot spot, measure again");
-console.log("small slice retaining huge array is hidden memory growth");`,
+    code: `// go-performance-profiling-demo.go
+// التشغيل: go run demo.go
+package main
+
+import (
+	"fmt"
+	"strings"
+)
+
+func main() {
+	// بناء نص بـ Builder يتجنب نسخًا متكررًا عند كل دمج
+	var b strings.Builder
+	b.Grow(64) // حجز مسبق يقلل التخصيصات
+	for i := 0; i < 5; i++ {
+		fmt.Fprintf(&b, "item%d ", i)
+	}
+	fmt.Println(strings.TrimSpace(b.String()))
+	fmt.Println("profile with: go test -bench . -cpuprofile cpu.out")
+}
+
+// المخرج المتوقع:
+// item0 item1 item2 item3 item4
+// profile with: go test -bench . -cpuprofile cpu.out`,
     quiz: [
       {
         questionAr:

@@ -53,7 +53,7 @@ export const gitGithubUnit1Part1Lessons: CourseLesson[] = [
         {
           "title": {
             "ar": "من الصفر بلا خلفية 1: ما Git وGitHub؟",
-            "en": "From zero, no background 1: what is Git وGitHub?"
+            "en": "From zero, no background 1: what is Git and GitHub?"
           },
           "paragraphs": {
             "ar": [
@@ -68,7 +68,7 @@ export const gitGithubUnit1Part1Lessons: CourseLesson[] = [
         {
           "title": {
             "ar": "من الصفر بلا خلفية 2: تجهيز أدوات Git وGitHub خطوة بخطوة",
-            "en": "From zero 2: set up Git وGitHub tools step by step"
+            "en": "From zero 2: set up Git and GitHub tools step by step"
           },
           "paragraphs": {
             "ar": [
@@ -83,7 +83,7 @@ export const gitGithubUnit1Part1Lessons: CourseLesson[] = [
         {
           "title": {
             "ar": "من الصفر بلا خلفية 3: أول نجاح عملي في Git وGitHub",
-            "en": "From zero 3: your first practical success in Git وGitHub"
+            "en": "From zero 3: your first practical success in Git and GitHub"
           },
           "paragraphs": {
             "ar": [
@@ -543,57 +543,25 @@ git status                  # state.txt ما زال معدَّلًا: نسخة �
       },
     ],
     playgroundMode: "readonly",
-    code: `// git-mental-model-objects-demo.js
-// يحاكي قاعدة كائنات Git القابلة للعنونة بالمحتوى والمناطق الثلاث.
-// شغّل بـ: node git-mental-model-objects-demo.js
-
-const crypto = require("crypto");
-const hash = (text) =>
-  crypto.createHash("sha1").update(text).digest("hex").slice(0, 10);
-
-// قاعدة الكائنات: تجزئة -> كائن. العنونة بالمحتوى تعني أن
-// نفس المحتوى يصل دائمًا لنفس العنوان (إزالة تكرار).
-const objects = new Map();
-function store(type, body) {
-  const id = hash(type + " " + body);
-  if (!objects.has(id)) objects.set(id, { type, body });
-  return id;
-}
-const blob = (content) => store("blob", content);
-const tree = (entries) =>
-  store("tree", entries.map((e) => e.name + " " + e.id).join("\\n"));
-const commit = (treeId, parent, message) =>
-  store("commit", "tree " + treeId + "\\nparent " + parent + "\\n" + message);
-
-// ثلاث مناطق: شجرة العمل (القرص)، الفهرس (اللقطة التالية)، HEAD.
-const workingTree = { "index.html": "<h1>v1</h1>", "style.css": "body{}" };
-let index = {};
-let head = null;
-
-function stage(name) {
-  index[name] = blob(workingTree[name]); // add = نسخ فوري للمحتوى
-}
-function commitIndex(message) {
-  const entries = Object.keys(index).sort().map((name) => ({ name, id: index[name] }));
-  head = commit(tree(entries), head || "none", message);
-  console.log("commit " + head + "  " + message);
-  return head;
-}
-
-Object.keys(workingTree).forEach(stage);
-const first = commitIndex("feat: landing page v1");
-
-// عدّل ملفًا، جهّزه، ثم واصل التعديل: ثلاث نسخ موجودة.
-workingTree["index.html"] = "<h1>v2 staged</h1>";
-stage("index.html");
-workingTree["index.html"] = "<h1>v3 experiment</h1>";
-console.log("HEAD blob   :", objects.get(index["style.css"]).body, "(unchanged file, same blob reused)");
-console.log("staged blob :", objects.get(index["index.html"]).body);
-console.log("working tree:", workingTree["index.html"]);
-const second = commitIndex("feat: heading v2");
-console.log("committed snapshot contains the STAGED version, not v3.");
-console.log("parent link:", objects.get(second).body.split("\\n")[1], "-> first commit", first);
-console.log("objects stored:", objects.size, "(snapshots share unchanged blobs)");`,
+    code: `#!/usr/bin/env bash
+set -euo pipefail
+work="$(mktemp -d)"; cd "$work"
+git init -q -b main
+git config user.name "Sanad Learner"; git config user.email "learner@example.com"
+# اللقطة: كل commit يشير إلى شجرة ملفات كاملة، لا إلى فروق
+echo "hello" > readme.txt
+git add readme.txt
+git commit -qm "first snapshot"
+echo "hello again" >> readme.txt
+git add readme.txt
+git commit -qm "second snapshot"
+git log --oneline | wc -l
+git cat-file -t HEAD
+git ls-tree --name-only HEAD
+# المخرج المتوقع:
+# 2
+# commit
+# readme.txt`,
     quiz: [
       {
         questionAr:
@@ -1147,52 +1115,25 @@ git status              # صامت عن debug.log: الآن متجاهَل حق�
       },
     ],
     playgroundMode: "readonly",
-    code: `// git-setup-first-repo-demo.js
-// يحاكي مطابقة أنماط .gitignore وتجاوزات مستويات الإعدادات.
-// شغّل بـ: node git-setup-first-repo-demo.js
-
-// --- مستويات الإعدادات: المحلي يتجاوز العام يتجاوز النظام ---
-const config = {
-  system: { "core.autocrlf": "true" },
-  global: { "user.name": "Sara", "user.email": "sara@example.com", "init.defaultBranch": "main" },
-  local: { "user.email": "sara@client.example" },
-};
-function effective(key) {
-  for (const level of ["local", "global", "system"]) {
-    if (config[level][key]) return key + " = " + config[level][key] + "  (from " + level + ")";
-  }
-  return key + " is unset";
-}
-console.log(effective("user.name"));
-console.log(effective("user.email")); // المحلي يفوز داخل مستودع العميل
-console.log(effective("init.defaultBranch"));
-
-// --- مطابقة .gitignore (لغة أنماط مبسطة) ---
-const patterns = ["node_modules/", "dist/", ".env", ".DS_Store", "*.log", "!important.log"];
-function matches(pattern, path) {
-  if (pattern.endsWith("/")) return path.startsWith(pattern) || path.includes("/" + pattern);
-  if (pattern.startsWith("*.")) return path.endsWith(pattern.slice(1));
-  return path === pattern || path.endsWith("/" + pattern);
-}
-function isIgnored(path, tracked) {
-  if (tracked) return false; // التجاهل أبدًا لا يلغي تتبع ملف ملتزم
-  let ignored = false;
-  for (const raw of patterns) {
-    const negated = raw.startsWith("!");
-    const pattern = negated ? raw.slice(1) : raw;
-    if (matches(pattern, path)) ignored = !negated;
-  }
-  return ignored;
-}
-const files = [
-  ["index.html", false], ["node_modules/react/index.js", false],
-  ["dist/bundle.js", false], [".env", false], ["debug.log", false],
-  ["important.log", false], ["src/app.js", false], ["old.log", true],
-];
-for (const [path, tracked] of files) {
-  console.log((isIgnored(path, tracked) ? "IGNORED " : "tracked ") + path +
-    (tracked ? "  (already committed: needs git rm --cached)" : ""));
-}`,
+    code: `#!/usr/bin/env bash
+set -euo pipefail
+work="$(mktemp -d)"; cd "$work"
+git init -q -b main
+git config user.name "Sanad Learner"; git config user.email "learner@example.com"
+cat > .gitignore <<'EOF'
+node_modules/
+*.log
+EOF
+echo "# My Project" > README.md
+echo "secret" > app.log
+git add .
+git status --porcelain
+git commit -qm "initial commit"
+git log --oneline | wc -l
+# المخرج المتوقع: app.log لا يظهر لأنه متجاهَل
+# A  .gitignore
+# A  README.md
+# 1`,
     quiz: [
       {
         questionAr:
@@ -1443,7 +1384,7 @@ git status               # التجربة ما زالت غير ملتزمة، ب
                 "One intent in known files",
                 "git add <files> by name",
                 "Fast, deliberate, checked by status",
-                "Forgetting a ملف جديد غير متتبع of the same intent",
+                "Forgetting a untracked new file of the same intent",
               ],
             },
             {
@@ -1731,51 +1672,24 @@ git log --oneline -1
       },
     ],
     playgroundMode: "readonly",
-    code: `// git-staging-commits-demo.js
-// يحاكي آلة حالات التجهيز والتجهيز الجزئي (الأجزاء).
-// شغّل بـ: node git-staging-commits-demo.js
-
-// الملف قائمة أجزاء. HEAD والفهرس وشجرة العمل كل منها
-// يحمل نسخته من كل جزء: ثلاث نسخ يمكن أن تتعايش.
-const head = { fix: "total = items", rename: "subtotal", comment: "// old" };
-let index = Object.assign({}, head);
-let working = Object.assign({}, head);
-
-function stateOf(name) {
-  const staged = index[name] !== head[name];
-  const modified = working[name] !== index[name];
-  if (staged && modified) return "MM staged+modified";
-  if (staged) return "M  staged";
-  if (modified) return " M modified";
-  return "   clean";
-}
-function status(label) {
-  console.log(label);
-  for (const name of Object.keys(head)) console.log("  " + stateOf(name) + "  " + name);
-}
-
-// جلسة فوضوية: ثلاث نيات عُدّلت دفعة في ملف واحد.
-working.fix = "total = items + tax";
-working.rename = "itemsTotal";
-working.comment = "// includes tax";
-status("After mixed edits (nothing staged):");
-
-// git add -p: جهّز جزء إصلاح الخطأ فقط.
-index.fix = working.fix;
-status("After add -p choosing only the fix hunk:");
-console.log("staged diff would show: fix:", head.fix, "->", index.fix);
-
-// الالتزام يجمّد الفهرس؛ التعديلات الباقية تبقى في شجرة العمل.
-const committed = Object.assign({}, index);
-Object.assign(head, index);
-console.log("committed fix(cart):", committed.fix);
-status("After commit (rename + comment still pending):");
-
-// جهّز الباقي في التزام ذرّي ثانٍ.
-index = Object.assign({}, working);
-Object.assign(head, index);
-status("After second commit:");
-console.log("Two atomic snapshots from one chaotic session.");`,
+    code: `#!/usr/bin/env bash
+set -euo pipefail
+work="$(mktemp -d)"; cd "$work"
+git init -q -b main
+git config user.name "Sanad Learner"; git config user.email "learner@example.com"
+echo "v1" > app.txt; git add app.txt; git commit -qm "add app"
+echo "v2" > app.txt
+echo "new" > notes.txt
+git status --porcelain          # معدَّل غير محضَّر + ملف جديد غير متتبع
+git add app.txt                  # تحضير انتقائي: notes.txt يبقى خارجًا
+git diff --cached --name-only
+git commit -qm "update app to v2"
+git status --porcelain
+# المخرج المتوقع:
+#  M app.txt
+# ?? notes.txt
+# app.txt
+# ?? notes.txt`,
     quiz: [
       {
         questionAr:
@@ -2328,51 +2242,21 @@ git bisect reset               # عد لفرعك، نظيف`,
       },
     ],
     playgroundMode: "readonly",
-    code: `// git-history-inspection-demo.js
-// يحاكي bisect (بحث ثنائي عبر السجل) وبحث pickaxe.
-// شغّل بـ: node git-history-inspection-demo.js
-
-// 64 لقطة؛ خطأ زُرع في اللقطة 37 وبقي.
-const history = [];
-for (let i = 0; i < 64; i++) {
-  history.push({
-    id: "c" + i,
-    message: i === 37 ? "feat(cart): new total" : "commit " + i,
-    buggy: i >= 37,
-    content: i >= 20 ? "refreshToken rotation" : "basic login",
-  });
-}
-
-// bisect: نصّف بين سليم معروف (0) وسيئ معروف (63).
-let good = 0, bad = 63, steps = 0;
-while (bad - good > 1) {
-  const mid = Math.floor((good + bad) / 2);
-  steps++;
-  console.log("test " + history[mid].id + ": " + (history[mid].buggy ? "BAD" : "good"));
-  if (history[mid].buggy) bad = mid; else good = mid;
-}
-console.log("first bad commit:", history[bad].id, history[bad].message);
-console.log("isolated in", steps, "steps instead of scanning 64 commits");
-
-// Pickaxe -S: لقطات تغيّر فيها عدد مرات سلسلة.
-function pickaxe(needle) {
-  const hits = [];
-  let prev = 0;
-  for (const commit of history) {
-    const count = commit.content.split(needle).length - 1;
-    if (count !== prev) hits.push(commit.id + " (" + prev + " -> " + count + ")");
-    prev = count;
-  }
-  return hits;
-}
-console.log("log -S refreshToken:", pickaxe("refreshToken").join(", "));
-
-// نطاقات: main تقدم لـc50، feature تفرع عند c40 بـ3 التزامات خاصة.
-const mainOnly = ["c41", "c45", "c50"];
-const featureOnly = ["f1", "f2", "f3"];
-console.log("log main..feature :", featureOnly.join(" "), "(my work)");
-console.log("log feature..main :", mainOnly.join(" "), "(what I missed)");
-console.log("diff main...feature: only feature changes since branch point c40");`,
+    code: `#!/usr/bin/env bash
+set -euo pipefail
+work="$(mktemp -d)"; cd "$work"
+git init -q -b main
+git config user.name "Sanad Learner"; git config user.email "learner@example.com"
+echo "one" > f.txt; git add .; git commit -qm "first"
+echo "two" >> f.txt; git add .; git commit -qm "second"
+git log --oneline --reverse
+git show --stat --format="%s" HEAD | head -n 1
+git diff HEAD~1 HEAD -- f.txt | grep "^+" | tail -n 1
+# المخرج المتوقع (الهاشات تختلف):
+# <hash> first
+# <hash> second
+# second
+# +two`,
     quiz: [
       {
         questionAr:

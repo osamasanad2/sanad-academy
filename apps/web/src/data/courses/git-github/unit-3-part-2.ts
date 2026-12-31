@@ -453,46 +453,23 @@ gh pr create --title "fix: <focused change>" \
       },
     ],
     playgroundMode: "readonly",
-    code: `// git-open-source-contribution-demo.js
-// يحاكي تقييم جاهزية مساهمة: صحة مشروع،
-// ملاءمة قضية، وجودة طلب سحب قبل استثمار ساعات.
-
-function scoreProject(p) {
-  let score = 0;
-  if (p.daysSinceLastMerge <= 14) score += 30;
-  else if (p.daysSinceLastMerge <= 60) score += 15;
-  if (p.hasContributingGuide) score += 20;
-  if (p.hasCodeOfConduct) score += 10;
-  if (p.medianMaintainerReplyDays <= 7) score += 25;
-  else if (p.medianMaintainerReplyDays <= 21) score += 10;
-  if (p.beginnerIssuesOpen > 0) score += 15;
-  return score;
-}
-
-function scorePullRequest(pr) {
-  let score = 0;
-  if (pr.filesChanged <= 5) score += 30;
-  else if (pr.filesChanged <= 15) score += 15;
-  if (pr.linksIssue) score += 20;
-  if (pr.testsPassLocally) score += 30;
-  if (pr.documentsTesting) score += 20;
-  return score;
-}
-
-const healthy = { daysSinceLastMerge: 3, hasContributingGuide: true,
-  hasCodeOfConduct: true, medianMaintainerReplyDays: 4, beginnerIssuesOpen: 6 };
-const abandoned = { daysSinceLastMerge: 400, hasContributingGuide: false,
-  hasCodeOfConduct: false, medianMaintainerReplyDays: 180, beginnerIssuesOpen: 0 };
-
-console.log("Healthy project score:  ", scoreProject(healthy), "/ 100");
-console.log("Abandoned project score:", scoreProject(abandoned), "/ 100");
-console.log("Focused PR score:       ",
-  scorePullRequest({ filesChanged: 3, linksIssue: true,
-    testsPassLocally: true, documentsTesting: true }), "/ 100");
-console.log("Giant PR score:         ",
-  scorePullRequest({ filesChanged: 80, linksIssue: false,
-    testsPassLocally: false, documentsTesting: false }), "/ 100");
-console.log("Lesson: health first, small focused PR, documented testing.");`,
+    code: `#!/usr/bin/env bash
+set -euo pipefail
+work="$(mktemp -d)"; cd "$work"
+git init -q -b main
+git config user.name "Sanad Learner"; git config user.email "learner@example.com"
+# محاكاة: مستودع أصلي ونسختك (fork) محليًا
+git init -q --bare -b main "$work-upstream.git"
+echo "docs" > README.md; git add .; git commit -qm "docs"
+git remote add origin "$work-upstream.git"; git push -q -u origin main
+git clone -q "$work-upstream.git" "$work-fork"
+cd "$work-fork"
+git config user.name "Contributor"; git config user.email "me@example.com"
+git switch -qc fix/readme-typo
+echo "docs fixed" > README.md; git add .; git commit -qm "docs: fix typo"
+git log --oneline main..HEAD --format="%s"   # ما سيحمله طلب السحب
+# المخرج المتوقع:
+# docs: fix typo`,
     quiz: [
       {
         questionAr:
@@ -1057,37 +1034,28 @@ echo "Action: owners comment status or close with explanation."`,
       },
     ],
     playgroundMode: "readonly",
-    code: `// git-automation-hooks-demo.js
-// يحاكي مدقق رسائل التزام وماسح مجهز قبل الالتزام:
-// خطافات محلية تعلّم فورًا؛ إعادة فحص الخادم تضمن.
-
-const allowedTypes = ["feat", "fix", "docs", "refactor", "test", "chore"];
-
-function lintCommitMessage(msg) {
-  const match = msg.match(/^([a-z]+)(\\([a-z0-9-]+\\))?: (.+)$/);
-  if (!match) return { ok: false, reason: "use type(scope): description" };
-  if (!allowedTypes.includes(match[1]))
-    return { ok: false, reason: "type must be one of " + allowedTypes.join(", ") };
-  if (match[3].length < 10) return { ok: false, reason: "description too short" };
-  if (msg.length > 72) return { ok: false, reason: "first line over 72 chars" };
-  return { ok: true, reason: "convention satisfied" };
-}
-
-function scanStaged(lines) {
-  const problems = [];
-  lines.forEach((line, i) => {
-    if (/^(<<<<<<<|>>>>>>>)/.test(line)) problems.push("line " + (i + 1) + ": conflict marker");
-    if (/AKIA[0-9A-Z]{16}/.test(line)) problems.push("line " + (i + 1) + ": possible secret");
-  });
-  return problems;
-}
-
-for (const msg of ["update", "fix: x", "fix(api): handle empty search query", "wip: stuff and things here"]) {
-  const r = lintCommitMessage(msg);
-  console.log((r.ok ? "PASS" : "REJECT") + " '" + msg + "' - " + r.reason);
-}
-console.log("Staged scan:", scanStaged(["const a = 1;", "<<<<<<< HEAD", "const k = 'AKIAIOSFODNN7EXAMPLE';"]));
-console.log("Lesson: local hooks teach instantly; server checks guarantee.");`,
+    code: `#!/usr/bin/env bash
+set -euo pipefail
+work="$(mktemp -d)"; cd "$work"
+git init -q -b main
+git config user.name "Sanad Learner"; git config user.email "learner@example.com"
+cat > .git/hooks/commit-msg <<'EOF'
+#!/usr/bin/env bash
+grep -qE "^(feat|fix|docs):" "$1" || { echo "message must start with feat:/fix:/docs:"; exit 1; }
+EOF
+chmod +x .git/hooks/commit-msg
+echo "random message" > msg.txt
+./.git/hooks/commit-msg msg.txt || echo "hook rejected the message"
+echo "feat: add f" > msg.txt
+./.git/hooks/commit-msg msg.txt && echo "hook accepted the message"
+echo "x" > f.txt; git add f.txt
+git commit -qm "feat: add f"
+git log --oneline --format="%s"
+# المخرج المتوقع:
+# message must start with feat:/fix:/docs:
+# hook rejected the message
+# hook accepted the message
+# feat: add f`,
     quiz: [
       {
         questionAr:
@@ -1712,42 +1680,30 @@ gh release list --limit 3
       },
     ],
     playgroundMode: "readonly",
-    code: `// git-capstone-team-repository-demo.js
-// حاسبة سلّم: محاور موزونة تجمع 100 تمامًا،
-// نقاط مقيدة بدليل، وخصومات قاتلة صريحة.
-
-const rubric = [
-  { axis: "Branch protection and reviews", weight: 20, earned: 17 },
-  { axis: "CI and required checks", weight: 20, earned: 20 },
-  { axis: "Security, secrets and signing", weight: 15, earned: 12 },
-  { axis: "Release process and hotfix", weight: 15, earned: 10 },
-  { axis: "Documentation and contribution", weight: 15, earned: 9 },
-  { axis: "Workflow and branch discipline", weight: 10, earned: 8 },
-  { axis: "Hooks and automation", weight: 5, earned: 5 },
-];
-
-const weightSum = rubric.reduce((s, r) => s + r.weight, 0);
-console.log("Weights sum to:", weightSum);
-if (weightSum !== 100) throw new Error("Rubric weights must sum to 100");
-
-function score(facts) {
-  let total = 0;
-  for (const r of rubric) {
-    let points = Math.min(r.earned, r.weight);
-    if (r.axis.startsWith("Security") && facts.committedSecret) points = 0;
-    if (r.axis.startsWith("Branch") && facts.directPushPossible) points = 0;
-    if (r.axis.startsWith("CI") && facts.redMergeable) points = 0;
-    console.log("  " + r.axis + ": " + points + "/" + r.weight);
-    total += points;
-  }
-  return total;
-}
-
-console.log("Healthy repository score:", score({}), "/ 100");
-console.log("With a committed secret:");
-console.log("Score after fatal deduction:",
-  score({ committedSecret: true }), "/ 100");
-console.log("Lesson: evidence per point, fatal faults deduct whole axes.");`,
+    code: `#!/usr/bin/env bash
+set -euo pipefail
+work="$(mktemp -d)"; cd "$work"
+git init -q -b main
+git config user.name "Sanad Learner"; git config user.email "learner@example.com"
+git init -q --bare -b main "$work-remote.git"
+mkdir -p .github/workflows
+printf 'name: CI\\non: [push]\\n' > .github/workflows/ci.yml
+echo "# Team Project" > README.md
+git add .; git commit -qm "chore: project skeleton with CI"
+git remote add origin "$work-remote.git"; git push -q -u origin main
+git switch -qc feature/core
+echo "core" > core.txt; git add .; git commit -qm "feat: core module"
+git push -q -u origin feature/core
+git switch -q main; git merge -q --no-edit feature/core
+git tag -a v1.0.0 -m "production release"
+git push -q origin main --tags
+echo "branches:"; git branch -r | wc -l
+echo "tags:"; git tag --list
+# المخرج المتوقع:
+# branches:
+# 2
+# tags:
+# v1.0.0`,
     quiz: [
       {
         questionAr:

@@ -61,7 +61,7 @@ export const iosUnit1Part1Lessons: CourseLesson[] = [
           ],
           en: [
             "The smallest useful screen: a greeting text and a button that increments a counter. Paste it into ContentView and run the preview.",
-            "Line by line: (1) Imports the SwiftUI framework so its types such as View, Text, and Button are available. (2) A blank line for readability only. (3) Defines a struct named ContentView conforming to the View protocol—it is a screen or part of one. (4) Defines state named count starting at zero; @State means SwiftUI stores it and redraws on change, and private keeps it inside this view. (5) A blank line. (6) The body property describes the interface; some View means 'some view type' the compiler infers. (7) VStack arranges children vertically; spacing: 16 puts 16 points between them. (8) Text shows a string, and \\(count) embeds the counter value inside it (string interpolation). (9) Button titled 'انقرني' (Tap me); the braces run on tap: increment the counter by one. (10) Closes the VStack. (11) The padding modifier adds padding around the whole content. (12) Closes body. (13) Closes the struct.",
+            "Line by line: (1) Imports the SwiftUI framework so its types such as View, Text, and Button are available. (2) A blank line for readability only. (3) Defines a struct named ContentView conforming to the View protocol—it is a screen or part of one. (4) Defines state named count starting at zero; @State means SwiftUI stores it and redraws on change, and private keeps it inside this view. (5) A blank line. (6) The body property describes the interface; some View means 'some view type' the compiler infers. (7) VStack arranges children vertically; spacing: 16 puts 16 points between them. (8) Text shows a string, and \\(count) embeds the counter value inside it (string interpolation). (9) Button titled 'click me' (Tap me); the braces run on tap: increment the counter by one. (10) Closes the VStack. (11) The padding modifier adds padding around the whole content. (12) Closes body. (13) Closes the struct.",
             "Try it: change exactly one value, predict the result before running, then compare with the expected output.",
           ],
         },
@@ -520,7 +520,7 @@ export const iosUnit1Part1Lessons: CourseLesson[] = [
           ],
           en: [
             "A small user card: a constant, a variable, interpolated text, and an optional unwrapped safely.",
-            "Line by line: (1) A constant name, inferred as String, never changing later. (2) A variable points, an Int starting at forty. (3) Adds ten to points; += abbreviates points = points + 10. (4) An optional String nickname holding nil—no nickname; the question mark after the type means optional. (5) Prints interpolated text: \\(name) and \\(points) embed both values. (6) The ?? operator supplies 'بلا لقب' (no nickname) when absent—no crash, no ambiguous empty text.",
+            "Line by line: (1) A constant name, inferred as String, never changing later. (2) A variable points, an Int starting at forty. (3) Adds ten to points; += abbreviates points = points + 10. (4) An optional String nickname holding nil—no nickname; the question mark after the type means optional. (5) Prints interpolated text: \\(name) and \\(points) embed both values. (6) The ?? operator supplies 'without a title' (no nickname) when absent—no crash, no ambiguous empty text.",
             "Try it: change exactly one value, predict the result before running, then compare with the expected output.",
           ],
         },
@@ -1471,7 +1471,7 @@ export const iosUnit1Part1Lessons: CourseLesson[] = [
           ],
           en: [
             "Passing a function as an argument passes behavior, not data: sorted(by:) does not know your criterion until you give it a closure comparing two elements. Capturing means the closure remembers surrounding variables even after the creating function ends—the basis of counters and small hidden state, needing memory attention we revisit with classes.",
-            'Shorthand $0 and $1 abbreviate short obvious closures, but in a long closure they hide meaning; the rule: shorthand for a one-line obvious case, named parameters for anything needing reading. The trailing closure makes SwiftUI calls readable: Button("حفظ") { save() } puts the tap-action closure outside the parentheses.',
+            'Shorthand $0 and $1 abbreviate short obvious closures, but in a long closure they hide meaning; the rule: shorthand for a one-line obvious case, named parameters for anything needing reading. The trailing closure makes SwiftUI calls readable: Button("save") { save() } puts the tap-action closure outside the parentheses.',
           ],
         },
         code: {
@@ -1750,7 +1750,7 @@ export const iosUnit1Part1Lessons: CourseLesson[] = [
         questionAr:
           'زر SwiftUI يكتب Button("حفظ") { save() }. ما بين المعقوفين؟',
         questionEn:
-          'A SwiftUI button is written Button("حفظ") { save() }. What is between the braces?',
+          'A SwiftUI button is written Button("save") { save() }. What is between the braces?',
         optionsAr: ["قاموس", "شرط", "تعليق", "إغلاق أخير ينفذ عند النقر"],
         optionsEn: [
           "A dictionary",
