@@ -1463,9 +1463,9 @@ export class LearningDashboardComponent {
         ],
         answer: 3,
         explanationAr:
-          'الاعتماد على اللون وحده لا يساعد مستخدمي قارئات الشاشة أو المصابين بعمى الألوان؛ `aria-invalid` و`aria-describedby` و`role="alert"` توصل الخطأ بدقة.',
+          'الاعتماد على اللون وحده لا يساعد مستخدمي قارئات الشاشة أو المصابين بعمى الألوان؛ `aria-invalid` و`aria-describedby` و`role="alert"` توصل الخطأ بدقة. أما title وحده فلا يُعلن لقارئات الشاشة ولا يظهر لمستخدمي لوحة المفاتيح.',
         explanationEn:
-          'Color alone fails screen-reader and color-blind users; `aria-invalid`, `aria-describedby`, and `role="alert"` announce errors accurately.',
+          'Color alone fails screen-reader and color-blind users; `aria-invalid`, `aria-describedby`, and `role="alert"` announce errors accurately. A title alone is not announced to screen readers nor shown to keyboard users.',
       },
       {
         questionAr:

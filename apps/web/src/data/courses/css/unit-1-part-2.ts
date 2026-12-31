@@ -475,9 +475,9 @@ export const cssUnit1Part2: CourseLesson[] = [
         optionsEn: ["`(1, 0, 1)`", "`(0, 1, 1)`", "`(0, 0, 2)`", "`(0, 2, 0)`"],
         answer: 1,
         explanationAr:
-          'محدد السمة `[type="email"]` وزنه `(0, 1, 0)` وعنصر `input` وزنه `(0, 0, 1)` → المجموع `(0, 1, 1)`.',
+          'محدد السمة `[type="email"]` وزنه `(0, 1, 0)` وعنصر `input` وزنه `(0, 0, 1)` → المجموع `(0, 1, 1)`. أما (0, 0, 2) فيعامل محدد السمة كعنصر ثانٍ وهو في خانة الفئات.',
         explanationEn:
-          "One attribute selector `(0, 1, 0)` plus one type selector `(0, 0, 1)` = `(0, 1, 1)`.",
+          "One attribute selector `(0, 1, 0)` plus one type selector `(0, 0, 1)` = `(0, 1, 1)`. (0, 0, 2) wrongly counts the attribute selector as a second element; it belongs to the class column.",
       },
     ],
   },

@@ -459,9 +459,9 @@ export const cssUnit2Part2: CourseLesson[] = [
         ],
         answer: 1,
         explanationAr:
-          'إضافة `tabindex="0"` تضع الحاوية في تسلسل مفتاح `Tab` ليتمكن مستخدم لوحة المفاتيح من التركيز عليها وتمريرها بالأسهم.',
+          'إضافة `tabindex="0"` تضع الحاوية في تسلسل مفتاح `Tab` ليتمكن مستخدم لوحة المفاتيح من التركيز عليها وتمريرها بالأسهم. أما cursor: pointer فيغيّر شكل المؤشر فقط ولا يجعل الحاوية قابلة للتركيز.',
         explanationEn:
-          '`tabindex="0"` puts the scrollable region in the tab order so keyboard users can focus and scroll it with arrow keys.',
+          '`tabindex="0"` puts the scrollable region in the tab order so keyboard users can focus and scroll it with arrow keys. cursor: pointer only changes the pointer shape; it never makes the container focusable.',
       },
     ],
   },

@@ -580,9 +580,9 @@ finally:
         optionsEn: ["`None`", "`-1`", "Raises `ValueError`", "`0`"],
         answer: 3,
         explanationAr:
-          'فحص `row["best"] is not None` يحوّل `NULL` القادمة من `MAX(score)` بأمان إلى `0`.',
+          'فحص `row["best"] is not None` يحوّل `NULL` القادمة من `MAX(score)` بأمان إلى `0`. أما None فهي قيمة MAX الخام قبل تحويلها الآمن إلى صفر.',
         explanationEn:
-          'Checking `row["best"] is not None` safely converts SQL `NULL` from `MAX()` into `0`.',
+          'Checking `row["best"] is not None` safely converts SQL `NULL` from `MAX()` into `0`. None is the raw MAX value before its safe conversion to zero.',
       },
     ],
   },

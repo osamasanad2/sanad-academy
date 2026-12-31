@@ -1,0 +1,194 @@
+[
+  {
+    "id": 5001,
+    "customer": "customer-1",
+    "status": "shipped",
+    "total": 199,
+    "items": 4,
+    "createdAt": "2026-11-16"
+  },
+  {
+    "id": 5002,
+    "customer": "customer-2",
+    "status": "cancelled",
+    "total": 834,
+    "items": 4,
+    "createdAt": "2026-11-02"
+  },
+  {
+    "id": 5003,
+    "customer": "customer-3",
+    "status": "shipped",
+    "total": 873,
+    "items": 3,
+    "createdAt": "2026-11-13"
+  },
+  {
+    "id": 5004,
+    "customer": "customer-4",
+    "status": "shipped",
+    "total": 638,
+    "items": 2,
+    "createdAt": "2026-11-21"
+  },
+  {
+    "id": 5005,
+    "customer": "customer-5",
+    "status": "cancelled",
+    "total": 531,
+    "items": 3,
+    "createdAt": "2026-11-01"
+  },
+  {
+    "id": 5006,
+    "customer": "customer-6",
+    "status": "new",
+    "total": 175,
+    "items": 5,
+    "createdAt": "2026-11-24"
+  },
+  {
+    "id": 5007,
+    "customer": "customer-7",
+    "status": "paid",
+    "total": 145,
+    "items": 3,
+    "createdAt": "2026-11-09"
+  },
+  {
+    "id": 5008,
+    "customer": "customer-8",
+    "status": "new",
+    "total": 868,
+    "items": 3,
+    "createdAt": "2026-11-27"
+  },
+  {
+    "id": 5009,
+    "customer": "customer-9",
+    "status": "delivered",
+    "total": 309,
+    "items": 3,
+    "createdAt": "2026-11-17"
+  },
+  {
+    "id": 5010,
+    "customer": "customer-10",
+    "status": "paid",
+    "total": 400,
+    "items": 5,
+    "createdAt": "2026-11-12"
+  },
+  {
+    "id": 5011,
+    "customer": "customer-11",
+    "status": "delivered",
+    "total": 796,
+    "items": 2,
+    "createdAt": "2026-11-10"
+  },
+  {
+    "id": 5012,
+    "customer": "customer-12",
+    "status": "shipped",
+    "total": 116,
+    "items": 6,
+    "createdAt": "2026-11-08"
+  },
+  {
+    "id": 5013,
+    "customer": "customer-13",
+    "status": "shipped",
+    "total": 372,
+    "items": 5,
+    "createdAt": "2026-11-10"
+  },
+  {
+    "id": 5014,
+    "customer": "customer-14",
+    "status": "paid",
+    "total": 655,
+    "items": 5,
+    "createdAt": "2026-11-04"
+  },
+  {
+    "id": 5015,
+    "customer": "customer-15",
+    "status": "cancelled",
+    "total": 643,
+    "items": 4,
+    "createdAt": "2026-11-20"
+  },
+  {
+    "id": 5016,
+    "customer": "customer-16",
+    "status": "delivered",
+    "total": 806,
+    "items": 4,
+    "createdAt": "2026-11-21"
+  },
+  {
+    "id": 5017,
+    "customer": "customer-17",
+    "status": "new",
+    "total": 484,
+    "items": 6,
+    "createdAt": "2026-11-18"
+  },
+  {
+    "id": 5018,
+    "customer": "customer-18",
+    "status": "paid",
+    "total": 511,
+    "items": 2,
+    "createdAt": "2026-11-20"
+  },
+  {
+    "id": 5019,
+    "customer": "customer-19",
+    "status": "cancelled",
+    "total": 150,
+    "items": 5,
+    "createdAt": "2026-11-22"
+  },
+  {
+    "id": 5020,
+    "customer": "customer-20",
+    "status": "paid",
+    "total": 805,
+    "items": 4,
+    "createdAt": "2026-11-26"
+  },
+  {
+    "id": 5021,
+    "customer": "customer-21",
+    "status": "paid",
+    "total": 168,
+    "items": 2,
+    "createdAt": "2026-11-04"
+  },
+  {
+    "id": 5022,
+    "customer": "customer-22",
+    "status": "new",
+    "total": 58,
+    "items": 5,
+    "createdAt": "2026-11-21"
+  },
+  {
+    "id": 5023,
+    "customer": "customer-23",
+    "status": "shipped",
+    "total": 174,
+    "items": 5,
+    "createdAt": "2026-11-14"
+  },
+  {
+    "id": 5024,
+    "customer": "customer-24",
+    "status": "new",
+    "total": 588,
+    "items": 5,
+    "createdAt": "2026-11-26"
+  }
+]

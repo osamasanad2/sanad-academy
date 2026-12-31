@@ -163,9 +163,9 @@ export const htmlUnit4Part2: HtmlLesson[] = [
         ],
         answer: 0,
         explanationAr:
-          'سمة `name` المشتركة على `<details>` تربطها في مجموعة حصرية تمامًا مثل `input type="radio"`.',
+          'سمة `name` المشتركة على `<details>` تربطها في مجموعة حصرية تمامًا مثل `input type="radio"`. أما نفس id فمكرر غير صالح ولا يربط المجموعة أصلًا.',
         explanationEn:
-          "A shared `name` attribute links `<details>` elements into an exclusive disclosure group just like radio buttons.",
+          "A shared `name` attribute links `<details>` elements into an exclusive disclosure group just like radio buttons. A repeated id is invalid and never groups the elements.",
       },
       {
         questionAr:
@@ -233,7 +233,7 @@ export const htmlUnit4Part2: HtmlLesson[] = [
         explanationAr:
           '`method="dialog"` آلية مدمجة نظيفة لإغلاق الحوار وقراءة اختيار المستخدم (`تأكيد`/`إلغاء`) عبر `dialog.returnValue`.',
         explanationEn:
-          '`method="dialog"` natively dismisses the dialog and exposes the clicked button\'s value on `dialog.returnValue`.',
+          '`method="dialog"` natively dismisses the dialog and exposes the clicked button\'s value on `dialog.returnValue`. No server submission happens; method="dialog" is entirely local.',
       },
     ],
   },
@@ -837,9 +837,9 @@ export const htmlUnit4Part2: HtmlLesson[] = [
         ],
         answer: 1,
         explanationAr:
-          'الأيقونات المرافقة لنص صريح زخرفية؛ إخفاؤها عن شجرة الإتاحة بـ`aria-hidden="true"` يبقي النطق نظيفًا.',
+          'الأيقونات المرافقة لنص صريح زخرفية؛ إخفاؤها عن شجرة الإتاحة بـ`aria-hidden="true"` يبقي النطق نظيفًا. أما الإخفاء البصري فلا يحدث؛ aria-hidden يخص شجرة الإتاحة فقط.',
         explanationEn:
-          'Icons paired with explicit text are decorative; `aria-hidden="true"` keeps screen-reader output clean.',
+          'Icons paired with explicit text are decorative; `aria-hidden="true"` keeps screen-reader output clean. Nothing is hidden visually; aria-hidden affects only the accessibility tree.',
       },
       {
         questionAr:

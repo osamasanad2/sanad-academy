@@ -1801,9 +1801,9 @@ export const cssUnit2Part1: CourseLesson[] = [
         ],
         answer: 2,
         explanationAr:
-          'ترتبط `border-inline-start` ببداية محور السطر، فتنعكس تلقائيًا مع `dir="rtl"` و`dir="ltr"` دون كتابة قواعد إضافية.',
+          'ترتبط `border-inline-start` ببداية محور السطر، فتنعكس تلقائيًا مع `dir="rtl"` و`dir="ltr"` دون كتابة قواعد إضافية. أما border-left فثابتة فيزيائيًا ولا تنعكس مع اتجاه الصفحة.',
         explanationEn:
-          '`border-inline-start` maps to the start of the inline axis, automatically flipping between `dir="rtl"` and `dir="ltr"`.',
+          '`border-inline-start` maps to the start of the inline axis, automatically flipping between `dir="rtl"` and `dir="ltr"`. border-left is physically fixed and never flips with page direction.',
       },
     ],
   },

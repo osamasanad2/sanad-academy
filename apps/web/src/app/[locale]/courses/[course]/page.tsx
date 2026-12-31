@@ -5,6 +5,7 @@ import { Container } from "@/components/ui/container";
 import { ModuleRoadmap } from "@/components/course/module-roadmap";
 import { BilingualTitle } from "@/components/course/bilingual-title";
 import { LessonVideo } from "@/components/course/lesson-video";
+import { CapstoneSection } from "@/components/course/capstone-section";
 import { courseCatalog } from "@/data/course-catalog";
 import {
   getCourseVideoPlaylistUrl,
@@ -152,6 +153,8 @@ export default async function CourseRoadmapPage({
             modules={modules}
           />
         </section>
+
+        <CapstoneSection courseSlug={course.slug} locale={locale} />
       </Container>
     </div>
   );

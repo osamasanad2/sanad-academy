@@ -326,9 +326,9 @@ export const cssUnit4Part2: CourseLesson[] = [
         ],
         answer: 1,
         explanationAr:
-          'ادمج أوراق الأنماط أثناء البناء أو حمّلها عبر `<link rel="stylesheet">` متوازية بدل `@import` المتسلسل.',
+          'ادمج أوراق الأنماط أثناء البناء أو حمّلها عبر `<link rel="stylesheet">` متوازية بدل `@import` المتسلسل. أما Specificity فلا علاقة لها بترتيب طلبات الشبكة أو زمن الرسم الأول.',
         explanationEn:
-          "Bundle stylesheets at build time or load parallel `<link>` tags instead of serial `@import` chains.",
+          "Bundle stylesheets at build time or load parallel `<link>` tags instead of serial `@import` chains. Specificity has nothing to do with network request order or first paint time.",
       },
       {
         questionAr:

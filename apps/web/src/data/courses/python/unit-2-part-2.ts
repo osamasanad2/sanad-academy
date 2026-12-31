@@ -696,9 +696,9 @@ with tempfile.TemporaryDirectory() as tmp:
         ],
         answer: 2,
         explanationAr:
-          'وحدة `csv` تتعامل بنفسها مع نهايات الأسطر؛ تعطيل الترجمة التلقائية بـ`newline=""` يمنع تلف الحقول المقتبسة والأسطر الفارغة المضاعفة على Windows.',
+          'وحدة `csv` تتعامل بنفسها مع نهايات الأسطر؛ تعطيل الترجمة التلقائية بـ`newline=""` يمنع تلف الحقول المقتبسة والأسطر الفارغة المضاعفة على Windows. أما ضغط الملف فلا يحدث؛ newline="" يخص نهايات الأسطر فقط.',
         explanationEn:
-          'The `csv` module performs its own newline handling; `newline=""` prevents doubled blank lines on Windows and broken quoted multiline fields.',
+          'The `csv` module performs its own newline handling; `newline=""` prevents doubled blank lines on Windows and broken quoted multiline fields. No compression happens; newline="" concerns line endings only.',
       },
       {
         questionAr:

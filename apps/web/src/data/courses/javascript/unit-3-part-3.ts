@@ -876,9 +876,9 @@ ro.observe(box);`,
         ],
         answer: 3,
         explanationAr:
-          '`aria-live="polite"` يُنبّه التقنيات المساعدة عند تحديث محتوى العنصر دون مقاطعة المستخدم بعنف.',
+          '`aria-live="polite"` يُنبّه التقنيات المساعدة عند تحديث محتوى العنصر دون مقاطعة المستخدم بعنف. أما aria-hidden="true" فيخفي العداد عن قارئ الشاشة عكس المطلوب.',
         explanationEn:
-          '`aria-live="polite"` instructs assistive technologies to announce text updates when idle.',
+          '`aria-live="polite"` instructs assistive technologies to announce text updates when idle. aria-hidden="true" hides the counter from screen readers, the opposite of the goal.',
       },
     ],
   },
