@@ -12,7 +12,7 @@ export const rustUnit2Part1Lessons: CourseLesson[] = [
     summaryEn:
       "Domain modeling in Rust without classes or inheritance: structs carrying related data with attached methods, rich enums carrying different data per case, and exhaustive pattern matching the compiler verifies for completeness so no case is forgotten. This trio makes invalid states unrepresentable: an order is pending, paid with an amount, or cancelled with a reason—not contradictory boolean flags. We learn field, tuple, and unit structs, impl blocks, methods and associated functions, data-carrying enums, match with guards, ranges, and destructuring, and if let and let else for disciplined brevity.",
     duration: "100 دقيقة",
-    source: "https://doc.rust-lang.org/book/",
+    source: "https://doc.rust-lang.org/book/ch06-02-match.html",
     prerequisitesAr: [
       "إتمام الوحدة الأولى واجتياز بوابتها؛ الملكية والاستعارة أساس الأساليب هنا.",
       "معرفة أصناف أو بنى من لغة سابقة للمقارنة بنمذجة بلا وراثة.",
@@ -505,7 +505,7 @@ export const rustUnit2Part1Lessons: CourseLesson[] = [
     summaryEn:
       "Absence and failure handling in Rust are values in types, not runtime surprises: Option<T> is Some value or None absence, and Result<T, E> is Ok success or Err typed error. No null crashing on dereference, no exception jumping through hidden layers; every absence and failure is visible in the signature and the compiler forces handling it. We learn composition methods—map, and_then, unwrap_or, and ? for error propagation—custom error types as enums, when panic is correct versus lazy, and library versus application error-handling boundaries.",
     duration: "100 دقيقة",
-    source: "https://doc.rust-lang.org/book/",
+    source: "https://doc.rust-lang.org/book/ch09-00-error-handling.html",
     prerequisitesAr: [
       "إتمام درس البنى والتعدادات ومطابقة الأنماط؛ `Option` و`Result` تعدادان.",
       "معرفة استثناءات أو قيم خالية من لغة سابقة للمقارنة بالنموذج الصريح.",
@@ -999,7 +999,7 @@ export const rustUnit2Part1Lessons: CourseLesson[] = [
     summaryEn:
       "Standard-library collections are daily programming bread: Vec<T> a variable-size heap list, HashMap<K, V> a hash map with owned keys, String a growable owned text, and HashSet and BTreeMap for unique or ordered needs. Each collection owns its elements, moves them, and frees them deterministically, and element references obey borrowing rules so no reference survives a reallocating push. We learn capacity and doubling growth, the entry API for elegant counting and grouping, sorting and searching, and choosing collections by operation cost, not habit.",
     duration: "100 دقيقة",
-    source: "https://doc.rust-lang.org/book/",
+    source: "https://doc.rust-lang.org/book/ch08-00-common-collections.html",
     prerequisitesAr: [
       "إتمام دروس التعدادات والأخطاء؛ المجموعات تعيد `Option` ونتائج باستمرار.",
       "فهم الملكية والاستعارة؛ عناصر المجموعة مملوكة ومراجعها مستعارة بقواعد صارمة.",
@@ -1501,7 +1501,7 @@ export const rustUnit2Part1Lessons: CourseLesson[] = [
     summaryEn:
       "Iterators and closures are the heart of Rust's declarative style: filter, map, fold, and collect chains express what you want, not how to loop, lazy until consumed, compiling to hand-equivalent loops with no intermediate allocations or dynamic dispatch. Closures are anonymous functions capturing their environment by ownership or borrowing as use dictates, and their Fn, FnMut, and FnOnce traits declare their capture relation. We learn adapters and consumers, collecting and folding, custom iterators, and when an explicit loop is clearer than a long chain.",
     duration: "100 دقيقة",
-    source: "https://doc.rust-lang.org/book/",
+    source: "https://doc.rust-lang.org/book/ch13-02-iterators.html",
     prerequisitesAr: [
       "إتمام درس المجموعات؛ المكرِّرات تعمل عليها أساسًا.",
       "فهم الاستعارة والنقل؛ الإغلاقات تلتقط بيئتها بهما.",
