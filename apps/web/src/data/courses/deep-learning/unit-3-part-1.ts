@@ -62,7 +62,7 @@ export const deepLearningUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch, torch.nn as nn\ntorch.manual_seed(0)\ndef signal(scale, layers=50):\n    x = torch.randn(256, 128)\n    for _ in range(layers):\n        w = torch.randn(128, 128) * scale\n        x = torch.relu(x @ w)\n    return x.std().item()\nprint('too large', signal(0.5))\nprint('he-like  ', signal((2/128) ** 0.5))\nprint('too small', signal(0.01))",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\ntorch.manual_seed(0)\ndef signal(scale, layers=50):\n    x = torch.randn(256, 128)\n    for _ in range(layers):\n        w = torch.randn(128, 128) * scale\n        x = torch.relu(x @ w)\n    return x.std().item()\nprint('too large', signal(0.5))\nprint('he-like  ', signal((2/128) ** 0.5))\nprint('too small', signal(0.01))",
           explanation: {
             ar: "تباين بداية خاطئ ينفجر أو يتلاشى عبر العمق قبل التدريب.",
             en: "Wrong starting variance explodes or vanishes across depth before training.",
@@ -159,7 +159,7 @@ export const deepLearningUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch, torch.nn as nn\nx = torch.randn(8, 64, 16, 16) * 10 + 5  # shifted, scaled activations\nbn = nn.BatchNorm2d(64); bn.train()\ny = bn(x)\nprint('after BatchNorm mean/std:', round(y.mean().item(),3), round(y.std().item(),3))\nln = nn.LayerNorm(128)\nz = ln(torch.randn(8, 20, 128) * 10)\nprint('after LayerNorm std:', round(z.std().item(),3))",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\nx = torch.randn(8, 64, 16, 16) * 10 + 5  # shifted, scaled activations\nbn = nn.BatchNorm2d(64); bn.train()\ny = bn(x)\nprint('after BatchNorm mean/std:', round(y.mean().item(),3), round(y.std().item(),3))\nln = nn.LayerNorm(128)\nz = ln(torch.randn(8, 20, 128) * 10)\nprint('after LayerNorm std:', round(z.std().item(),3))",
           explanation: {
             ar: "تطبيع يعيد إشارة منحرفة لمقياس مستقر قابل للتعلم.",
             en: "Normalization resets drifted signal to a stable learnable scale.",
@@ -197,7 +197,7 @@ export const deepLearningUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch, torch.nn as nn\ntorch.manual_seed(0)\nlayers = nn.ModuleList([nn.Linear(128,128) for _ in range(20)])\nx = torch.randn(64, 128)\nfor i, l in enumerate(layers):\n    x = torch.relu(l(x))\n    if i % 5 == 4: print('layer', i+1, 'act std', round(x.std().item(),3))",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\ntorch.manual_seed(0)\nlayers = nn.ModuleList([nn.Linear(128,128) for _ in range(20)])\nx = torch.randn(64, 128)\nfor i, l in enumerate(layers):\n    x = torch.relu(l(x))\n    if i % 5 == 4: print('layer', i+1, 'act std', round(x.std().item(),3))",
           explanation: {
             ar: "إشارة مستقرة عبر عمق بتهيئة افتراضية معقولة.",
             en: "Stable signal across depth with sensible default initialization.",
@@ -364,7 +364,7 @@ export const deepLearningUnit3Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "import torch, torch.nn as nn\n# Stable deep block: conv -> norm -> ReLU -> conv -> norm + residual\nclass Block(nn.Module):\n    def __init__(self, c):\n        super().__init__()\n        self.body = nn.Sequential(nn.Conv2d(c,c,3,padding=1), nn.BatchNorm2d(c),\n                                  nn.ReLU(), nn.Conv2d(c,c,3,padding=1), nn.BatchNorm2d(c))\n    def forward(self, x): return torch.relu(self.body(x) + x)\nprint(Block(64)(torch.randn(2,64,32,32)).shape)",
+    code: "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\n# Stable deep block: conv -> norm -> ReLU -> conv -> norm + residual\nclass Block(nn.Module):\n    def __init__(self, c):\n        super().__init__()\n        self.body = nn.Sequential(nn.Conv2d(c,c,3,padding=1), nn.BatchNorm2d(c),\n                                  nn.ReLU(), nn.Conv2d(c,c,3,padding=1), nn.BatchNorm2d(c))\n    def forward(self, x): return torch.relu(self.body(x) + x)\nprint(Block(64)(torch.randn(2,64,32,32)).shape)",
     quiz: [
       {
         questionAr: "تهيئة He مصممة أساسًا لتعويض؟",
@@ -514,7 +514,7 @@ export const deepLearningUnit3Part1Lessons: CourseLesson[] = [
             en: "Logarithmic ranges for scale parameters, randomness across many dimensions.",
           },
           expectedOutput:
-            "0 {'lr': 0.00031, 'weight_decay': 0.0021, 'dropout': 0.42, 'width': 256, 'batch': 64}",
+            "0 {'lr': 0.00129, 'weight_decay': 0.01879, 'dropout': 0.21029, 'width': 256, 'batch': 128}\n1 {'lr': 0.00016, 'weight_decay': 0.05685, 'dropout': 0.41493, 'width': 256, 'batch': 64}\n2 {'lr': 0.00029, 'weight_decay': 0.05301, 'dropout': 0.25234, 'width': 256, 'batch': 32}",
         },
         table: {
           title: {
@@ -946,7 +946,7 @@ export const deepLearningUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch, torch.nn as nn\ndevice = 'cuda' if torch.cuda.is_available() else 'cpu'\nmodel = nn.Sequential(nn.Linear(512,1024), nn.ReLU(), nn.Linear(1024,10)).to(device)\nopt = torch.optim.AdamW(model.parameters(), lr=1e-3)\nscaler = torch.amp.GradScaler('cuda', enabled=(device=='cuda'))\nx = torch.randn(64, 512, device=device); y = torch.randint(0,10,(64,), device=device)\nopt.zero_grad()\nwith torch.amp.autocast(device, enabled=(device=='cuda')):\n    loss = nn.CrossEntropyLoss()(model(x), y)\nscaler.scale(loss).backward()\nscaler.step(opt); scaler.update()\nprint(device, 'loss', round(loss.item(),3))",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\ndevice = 'cuda' if torch.cuda.is_available() else 'cpu'\nmodel = nn.Sequential(nn.Linear(512,1024), nn.ReLU(), nn.Linear(1024,10)).to(device)\nopt = torch.optim.AdamW(model.parameters(), lr=1e-3)\nscaler = torch.amp.GradScaler('cuda', enabled=(device=='cuda'))\nx = torch.randn(64, 512, device=device); y = torch.randint(0,10,(64,), device=device)\nopt.zero_grad()\nwith torch.amp.autocast(device, enabled=(device=='cuda')):\n    loss = nn.CrossEntropyLoss()(model(x), y)\nscaler.scale(loss).backward()\nscaler.step(opt); scaler.update()\nprint(device, 'loss', round(loss.item(),3))",
           explanation: {
             ar: "دقة مختلطة آمنة بمقياس تدرج وسياق autocast.",
             en: "Safe mixed precision with gradient scaler and autocast context.",
@@ -1043,7 +1043,7 @@ export const deepLearningUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch, torch.nn as nn\nmodel = nn.Sequential(nn.Linear(64,128), nn.ReLU(), nn.Linear(128,5))\nopt = torch.optim.AdamW(model.parameters(), lr=1e-3)\naccum = 4  # micro-batch 16 x4 = effective 64\nopt.zero_grad()\nfor step in range(accum):\n    x = torch.randn(16, 64); y = torch.randint(0,5,(16,))\n    loss = nn.CrossEntropyLoss()(model(x), y) / accum\n    loss.backward()          # gradients accumulate\n# clip here if needed, then one update\nopt.step(); opt.zero_grad()\nprint('one effective update from', accum, 'micro-batches')",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\nmodel = nn.Sequential(nn.Linear(64,128), nn.ReLU(), nn.Linear(128,5))\nopt = torch.optim.AdamW(model.parameters(), lr=1e-3)\naccum = 4  # micro-batch 16 x4 = effective 64\nopt.zero_grad()\nfor step in range(accum):\n    x = torch.randn(16, 64); y = torch.randint(0,5,(16,))\n    loss = nn.CrossEntropyLoss()(model(x), y) / accum\n    loss.backward()          # gradients accumulate\n# clip here if needed, then one update\nopt.step(); opt.zero_grad()\nprint('one effective update from', accum, 'micro-batches')",
           explanation: {
             ar: "ذاكرة صغيرة وسلوك دفعة كبيرة بتراكم منضبط.",
             en: "Small memory, large-batch behavior via disciplined accumulation.",
@@ -1086,7 +1086,7 @@ export const deepLearningUnit3Part1Lessons: CourseLesson[] = [
             en: "Measure bottleneck before buying hardware or distributed complexity.",
           },
           expectedOutput:
-            "gpu_util_low => data loading starves GPU -> workers/cache",
+            "gpu_util_low => data loading starves GPU -> workers/cache\nmemory_full => batch/precision/accumulation/sharding\nstep_time_high_compute => mixed precision / larger batch / compile\ndistributed_slow => communication dominates -> fewer devices or bigger batch",
         },
         callout: {
           kind: "tip",
@@ -1392,7 +1392,7 @@ export const deepLearningUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch\nw = torch.randn(1000, 1000)  # float32 weights\nscale = w.abs().max() / 127\nq = torch.round(w / scale).clamp(-127, 127).to(torch.int8)\ndeq = q.float() * scale\nprint('fp32 MB', w.numel()*4/1e6, 'int8 MB', q.numel()/1e6)\nprint('approx error', (w-deq).abs().mean().item())",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch\nw = torch.randn(1000, 1000)  # float32 weights\nscale = w.abs().max() / 127\nq = torch.round(w / scale).clamp(-127, 127).to(torch.int8)\ndeq = q.float() * scale\nprint('fp32 MB', w.numel()*4/1e6, 'int8 MB', q.numel()/1e6)\nprint('approx error', (w-deq).abs().mean().item())",
           explanation: {
             ar: "أربعة أضعاف أصغر بخطأ تقريب صغير مقيس.",
             en: "Four times smaller with small measured rounding error.",
@@ -1489,7 +1489,7 @@ export const deepLearningUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch, torch.nn.functional as F\nteacher_logits = torch.tensor([[5., 2., 0.]])\nstudent_logits = torch.tensor([[3., 1.5, 0.2]])\nT = 2.0\nsoft_t = F.softmax(teacher_logits / T, dim=1)\nsoft_s = F.log_softmax(student_logits / T, dim=1)\nloss_kd = F.kl_div(soft_s, soft_t, reduction='batchmean') * T * T\nprint('teacher soft', soft_t.round(decimals=3))\nprint('distill loss', round(loss_kd.item(),4))",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn.functional as F\nteacher_logits = torch.tensor([[5., 2., 0.]])\nstudent_logits = torch.tensor([[3., 1.5, 0.2]])\nT = 2.0\nsoft_t = F.softmax(teacher_logits / T, dim=1)\nsoft_s = F.log_softmax(student_logits / T, dim=1)\nloss_kd = F.kl_div(soft_s, soft_t, reduction='batchmean') * T * T\nprint('teacher soft', soft_t.round(decimals=3))\nprint('distill loss', round(loss_kd.item(),4))",
           explanation: {
             ar: "أهداف ناعمة تحمل علاقات فئات أغنى من وسم واحد.",
             en: "Soft targets carry class relations richer than one label.",
@@ -1527,7 +1527,7 @@ export const deepLearningUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch, torch.nn.utils.prune as prune, torch.nn as nn\nlayer = nn.Linear(128, 64)\nprune.l1_unstructured(layer, name='weight', amount=0.5)\nsparsity = (layer.weight == 0).float().mean()\nprint('sparsity after 50% prune:', sparsity.item())\n# NOTE: file shrinks with sparse storage; speed needs sparse support\n# structured channel pruning is what speeds ordinary hardware",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn.utils.prune as prune, torch.nn as nn\nlayer = nn.Linear(128, 64)\nprune.l1_unstructured(layer, name='weight', amount=0.5)\nsparsity = (layer.weight == 0).float().mean()\nprint('sparsity after 50% prune:', sparsity.item())\n# NOTE: file shrinks with sparse storage; speed needs sparse support\n# structured channel pruning is what speeds ordinary hardware",
           explanation: {
             ar: "تناثر يصغر ملفًا وسرعته رهينة دعم عتاد ومكتبات.",
             en: "Sparsity shrinks file; its speed depends on hardware and library support.",
@@ -1831,7 +1831,7 @@ export const deepLearningUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch, torch.nn as nn\nmodel = nn.Sequential(nn.Linear(20,64), nn.ReLU(), nn.Linear(64,2))\nmodel.eval()\ndummy = torch.randn(1, 20)\ntorch.onnx.export(model, dummy, '/tmp/model.onnx',\n                  input_names=['input'], output_names=['logits'],\n                  dynamic_axes={'input': {0: 'batch'}, 'logits': {0: 'batch'}},\n                  dynamo=False)\nprint('exported ONNX with dynamic batch axis')",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\nmodel = nn.Sequential(nn.Linear(20,64), nn.ReLU(), nn.Linear(64,2))\nmodel.eval()\ndummy = torch.randn(1, 20)\ntorch.onnx.export(model, dummy, '/tmp/model.onnx',\n                  input_names=['input'], output_names=['logits'],\n                  dynamic_axes={'input': {0: 'batch'}, 'logits': {0: 'batch'}},\n                  dynamo=False)\nprint('exported ONNX with dynamic batch axis')",
           explanation: {
             ar: "تصدير بمحور دفعة ديناميكي جاهز لمحرك استدلال.",
             en: "Export with dynamic batch axis ready for an inference engine.",

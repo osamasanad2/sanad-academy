@@ -53,7 +53,7 @@ export const ethicalUnit1Part1Lessons: CourseLesson[] = [
         {
           "title": {
             "ar": "من الصفر بلا خلفية 1: ما مختبرات الأمن الأخلاقي؟",
-            "en": "From zero, no background 1: what is مختبرات الأمن الأخلاقي?"
+            "en": "From zero, no background 1: what is ethical security labs?"
           },
           "paragraphs": {
             "ar": [
@@ -68,7 +68,7 @@ export const ethicalUnit1Part1Lessons: CourseLesson[] = [
         {
           "title": {
             "ar": "من الصفر بلا خلفية 2: تجهيز أدوات مختبرات الأمن الأخلاقي خطوة بخطوة",
-            "en": "From zero 2: set up مختبرات الأمن الأخلاقي tools step by step"
+            "en": "From zero 2: set up ethical security labs tools step by step"
           },
           "paragraphs": {
             "ar": [
@@ -83,7 +83,7 @@ export const ethicalUnit1Part1Lessons: CourseLesson[] = [
         {
           "title": {
             "ar": "من الصفر بلا خلفية 3: أول نجاح عملي في مختبرات الأمن الأخلاقي",
-            "en": "From zero 3: your first practical success in مختبرات الأمن الأخلاقي"
+            "en": "From zero 3: your first practical success in ethical security labs"
           },
           "paragraphs": {
             "ar": [
@@ -132,7 +132,7 @@ export const ethicalUnit1Part1Lessons: CourseLesson[] = [
             ar: "فحص النطاق آليًا قبل أي نشاط يجعل القاعدة عادة لا نية.",
             en: "Checking scope programmatically before any activity turns the rule into habit, not intention.",
           },
-          expectedOutput: "lab-web-01 IN SCOPE",
+          expectedOutput: "lab-web-01 IN SCOPE\n192.168.56.10 IN SCOPE\n192.168.1.1 STOP: out of scope\nexample.com STOP: out of scope",
         },
         table: {
           title: {
@@ -241,7 +241,7 @@ export const ethicalUnit1Part1Lessons: CourseLesson[] = [
             ar: "بيانات وهمية بشكل واقعي تكفي لكل تمارين الكورس.",
             en: "Realistic-looking synthetic data suffices for every exercise in this course.",
           },
-          expectedOutput: "labuser1: Karim <karim1@example.test> role=tester",
+          expectedOutput: "labuser1: Lina <lina1@example.test> role=tester\nlabuser2: Omar <omar2@example.test> role=tester\nlabuser3: Karim <karim3@example.test> role=tester",
         },
         callout: {
           kind: "note",
@@ -823,7 +823,7 @@ export const ethicalUnit1Part1Lessons: CourseLesson[] = [
           ],
           en: [
             "At least four roles or a justification for merging.",
-            "No bridged mode and لا خروج إنترنت for targets.",
+            "No bridged mode and no internet egress for targets.",
           ],
         },
         hint: {
@@ -1288,7 +1288,7 @@ export const ethicalUnit1Part1Lessons: CourseLesson[] = [
         },
         prompt: {
           ar: "اختر هدفًا ضعيفًا رسمي المصدر، شغّله مربوطًا محليًا على شبكتك المعزولة، وتحقق بثلاثة فحوص: ربط محلي، لا خروج إنترنت، لا رؤية من شبكة المنزل. وثّق الإصدار والمصدر.",
-          en: "Choose an official-source weak target, run it bound locally on your isolated network, and verify with three checks: local binding, لا خروج إنترنت, invisible from the home network. Document version and source.",
+          en: "Choose an official-source weak target, run it bound locally on your isolated network, and verify with three checks: local binding, no internet egress, invisible from the home network. Document version and source.",
         },
         requirements: {
           ar: ["مصدر رسمي وإصدار مسجل.", "نتائج الفحوص الثلاثة موثقة."],

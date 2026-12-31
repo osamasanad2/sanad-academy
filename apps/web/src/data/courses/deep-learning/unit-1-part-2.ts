@@ -61,7 +61,7 @@ export const deepLearningUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch, torch.nn as nn\ntorch.manual_seed(0)\nX = torch.randn(500, 20); y = (X[:,0] + 2*X[:,1] > 0).long()\nfor name, make in [('SGD', lambda p: torch.optim.SGD(p, lr=0.05, momentum=0.9)),\n                   ('AdamW', lambda p: torch.optim.AdamW(p, lr=0.01, weight_decay=0.01))]:\n    m = nn.Sequential(nn.Linear(20,64), nn.ReLU(), nn.Linear(64,2))\n    opt = make(m.parameters())\n    for _ in range(200):\n        opt.zero_grad(); loss = nn.CrossEntropyLoss()(m(X), y)\n        loss.backward(); opt.step()\n    print(name, round(loss.item(), 4))",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\ntorch.manual_seed(0)\nX = torch.randn(500, 20); y = (X[:,0] + 2*X[:,1] > 0).long()\nfor name, make in [('SGD', lambda p: torch.optim.SGD(p, lr=0.05, momentum=0.9)),\n                   ('AdamW', lambda p: torch.optim.AdamW(p, lr=0.01, weight_decay=0.01))]:\n    m = nn.Sequential(nn.Linear(20,64), nn.ReLU(), nn.Linear(64,2))\n    opt = make(m.parameters())\n    for _ in range(200):\n        opt.zero_grad(); loss = nn.CrossEntropyLoss()(m(X), y)\n        loss.backward(); opt.step()\n    print(name, round(loss.item(), 4))",
           explanation: {
             ar: "محسّنان بمعدلين مختلفين تمامًا يصلان لخسارة متقاربة.",
             en: "Two optimizers with very different rates reach similar loss.",
@@ -142,7 +142,7 @@ export const deepLearningUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch, torch.nn as nn, math\nmodel = nn.Linear(10, 2)\nopt = torch.optim.AdamW(model.parameters(), lr=1e-3)\ntotal, warm = 1000, 50\ndef lr_at(step):\n    if step < warm: return 1e-3 * step / warm\n    p = (step - warm) / (total - warm)\n    return 1e-3 * 0.5 * (1 + math.cos(math.pi * p))\nfor s in (0, 25, 50, 500, 999):\n    print(s, f'{lr_at(s):.2e}')",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn, math\nmodel = nn.Linear(10, 2)\nopt = torch.optim.AdamW(model.parameters(), lr=1e-3)\ntotal, warm = 1000, 50\ndef lr_at(step):\n    if step < warm: return 1e-3 * step / warm\n    p = (step - warm) / (total - warm)\n    return 1e-3 * 0.5 * (1 + math.cos(math.pi * p))\nfor s in (0, 25, 50, 500, 999):\n    print(s, f'{lr_at(s):.2e}')",
           explanation: {
             ar: "إحماء خطي ثم جيبي: شكل معدل أغلب تدريبات النماذج الحديثة.",
             en: "Linear warmup then cosine: the rate shape of most modern model training.",
@@ -351,7 +351,7 @@ export const deepLearningUnit1Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "import torch, torch.nn as nn\nmodel = nn.Sequential(nn.Linear(128,256), nn.ReLU(), nn.Linear(256,10))\n# AdamW: decay matrices only, not biases\ndecay = [p for n,p in model.named_parameters() if p.ndim > 1]\nno_decay = [p for n,p in model.named_parameters() if p.ndim <= 1]\nopt = torch.optim.AdamW([\n    {'params': decay, 'weight_decay': 0.05},\n    {'params': no_decay, 'weight_decay': 0.0},\n], lr=3e-4)\nprint('optimizer ready:', len(decay), 'decay groups tensors')",
+    code: "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\nmodel = nn.Sequential(nn.Linear(128,256), nn.ReLU(), nn.Linear(256,10))\n# AdamW: decay matrices only, not biases\ndecay = [p for n,p in model.named_parameters() if p.ndim > 1]\nno_decay = [p for n,p in model.named_parameters() if p.ndim <= 1]\nopt = torch.optim.AdamW([\n    {'params': decay, 'weight_decay': 0.05},\n    {'params': no_decay, 'weight_decay': 0.0},\n], lr=3e-4)\nprint('optimizer ready:', len(decay), 'decay groups tensors')",
     quiz: [
       {
         questionAr: "لماذا يهيمن Adam على تدريب اللغة والتضمينات؟",
@@ -493,7 +493,7 @@ export const deepLearningUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch, torch.nn as nn\ntorch.manual_seed(0)\n# small data, big model: watch the gap open\nX = torch.randn(120, 20); y = (X[:,0] > 0).long()\nXv = torch.randn(500, 20); yv = (Xv[:,0] > 0).long()\nm = nn.Sequential(nn.Linear(20,256), nn.ReLU(), nn.Linear(256,256), nn.ReLU(), nn.Linear(256,2))\nopt = torch.optim.AdamW(m.parameters(), lr=3e-3, weight_decay=0.0)\nfor epoch in range(301):\n    opt.zero_grad(); loss = nn.CrossEntropyLoss()(m(X), y)\n    loss.backward(); opt.step()\n    if epoch % 100 == 0:\n        with torch.no_grad():\n            vl = nn.CrossEntropyLoss()(m(Xv), yv)\n        print(epoch, 'train', round(loss.item(),3), 'val', round(vl.item(),3))",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\ntorch.manual_seed(0)\n# small data, big model: watch the gap open\nX = torch.randn(120, 20); y = (X[:,0] > 0).long()\nXv = torch.randn(500, 20); yv = (Xv[:,0] > 0).long()\nm = nn.Sequential(nn.Linear(20,256), nn.ReLU(), nn.Linear(256,256), nn.ReLU(), nn.Linear(256,2))\nopt = torch.optim.AdamW(m.parameters(), lr=3e-3, weight_decay=0.0)\nfor epoch in range(301):\n    opt.zero_grad(); loss = nn.CrossEntropyLoss()(m(X), y)\n    loss.backward(); opt.step()\n    if epoch % 100 == 0:\n        with torch.no_grad():\n            vl = nn.CrossEntropyLoss()(m(Xv), yv)\n        print(epoch, 'train', round(loss.item(),3), 'val', round(vl.item(),3))",
           explanation: {
             ar: "خسارة تدريب تنهار وتحقق يتدهور: فرط ملاءمة حي.",
             en: "Training loss collapses, validation worsens: live overfitting.",
@@ -591,7 +591,7 @@ export const deepLearningUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch, torch.nn as nn\ntorch.manual_seed(0)\ndrop = nn.Dropout(p=0.5)\nx = torch.ones(2, 8)\ndrop.train(); print('train:', drop(x)[0])   # half zeroed, survivors x2\ndrop.eval();  print('eval :', drop(x)[0])   # identity at inference",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\ntorch.manual_seed(0)\ndrop = nn.Dropout(p=0.5)\nx = torch.ones(2, 8)\ndrop.train(); print('train:', drop(x)[0])   # half zeroed, survivors x2\ndrop.eval();  print('eval :', drop(x)[0])   # identity at inference",
           explanation: {
             ar: "قياس عكسي يبقي المتوسط ثابتًا بين التدريب والاستدلال.",
             en: "Inverted scaling keeps the mean constant between train and inference.",
@@ -629,7 +629,7 @@ export const deepLearningUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch\n# normalization stats from TRAIN only\ntrain = torch.randn(1000, 5) * 10 + 50\nval = torch.randn(200, 5) * 10 + 55  # shifted future\nmu, sd = train.mean(0), train.std(0)\nprint('train normalized mean:', ((train-mu)/sd).mean(0).round(decimals=3))\nprint('val normalized mean  :', ((val-mu)/sd).mean(0).round(decimals=3))",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch\n# normalization stats from TRAIN only\ntrain = torch.randn(1000, 5) * 10 + 50\nval = torch.randn(200, 5) * 10 + 55  # shifted future\nmu, sd = train.mean(0), train.std(0)\nprint('train normalized mean:', ((train-mu)/sd).mean(0).round(decimals=3))\nprint('val normalized mean  :', ((val-mu)/sd).mean(0).round(decimals=3))",
           explanation: {
             ar: "انزياح التحقق ظاهر لأن الإحصاءات لم تتسرب منه.",
             en: "Validation shift is visible because statistics did not leak from it.",
@@ -797,7 +797,7 @@ export const deepLearningUnit1Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "import torch, torch.nn as nn\n# Regularized MLP: dropout + label smoothing + weight decay (in optimizer)\nmodel = nn.Sequential(\n    nn.Linear(128, 256), nn.ReLU(), nn.Dropout(0.3),\n    nn.Linear(256, 128), nn.ReLU(), nn.Dropout(0.2),\n    nn.Linear(128, 10),\n)\ncriterion = nn.CrossEntropyLoss(label_smoothing=0.1)\nopt = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=0.05)\nmodel.train()   # dropout active\nx = torch.randn(32, 128)\nprint(model(x).shape)\nmodel.eval()    # dropout off for evaluation/deployment",
+    code: "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\n# Regularized MLP: dropout + label smoothing + weight decay (in optimizer)\nmodel = nn.Sequential(\n    nn.Linear(128, 256), nn.ReLU(), nn.Dropout(0.3),\n    nn.Linear(256, 128), nn.ReLU(), nn.Dropout(0.2),\n    nn.Linear(128, 10),\n)\ncriterion = nn.CrossEntropyLoss(label_smoothing=0.1)\nopt = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=0.05)\nmodel.train()   # dropout active\nx = torch.randn(32, 128)\nprint(model(x).shape)\nmodel.eval()    # dropout off for evaluation/deployment",
     quiz: [
       {
         questionAr:
@@ -947,7 +947,7 @@ export const deepLearningUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch\nfrom torch.utils.data import Dataset, DataLoader\nclass ToyData(Dataset):\n    def __init__(self, n=1000):\n        self.x = torch.randn(n, 20)\n        self.y = (self.x[:,0] + self.x[:,1] > 0).long()\n    def __len__(self): return len(self.y)\n    def __getitem__(self, i): return self.x[i], self.y[i]\nloader = DataLoader(ToyData(), batch_size=64, shuffle=True, num_workers=2)\nxb, yb = next(iter(loader))\nprint(xb.shape, yb.shape, len(loader), 'batches/epoch')",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch\nfrom torch.utils.data import Dataset, DataLoader\nclass ToyData(Dataset):\n    def __init__(self, n=1000):\n        self.x = torch.randn(n, 20)\n        self.y = (self.x[:,0] + self.x[:,1] > 0).long()\n    def __len__(self): return len(self.y)\n    def __getitem__(self, i): return self.x[i], self.y[i]\nloader = DataLoader(ToyData(), batch_size=64, shuffle=True, num_workers=2)\nxb, yb = next(iter(loader))\nprint(xb.shape, yb.shape, len(loader), 'batches/epoch')",
           explanation: {
             ar: "واجهة عينة واحدة تتحول دفعات مخلوطة جاهزة للتدريب.",
             en: "A one-sample interface becomes shuffled batches ready for training.",
@@ -1045,7 +1045,7 @@ export const deepLearningUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch, torch.nn as nn\nfrom torch.utils.data import TensorDataset, DataLoader\ntorch.manual_seed(0)\nX = torch.randn(2000, 20); y = (X[:,0] + 2*X[:,1] > 0).long()\ntrain = DataLoader(TensorDataset(X[:1600], y[:1600]), batch_size=64, shuffle=True)\nval = DataLoader(TensorDataset(X[1600:], y[1600:]), batch_size=256)\nmodel = nn.Sequential(nn.Linear(20,64), nn.ReLU(), nn.Dropout(0.2), nn.Linear(64,2))\nopt = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=0.01)\ncrit = nn.CrossEntropyLoss()\nfor epoch in range(15):\n    model.train()\n    for xb, yb in train:\n        opt.zero_grad(); loss = crit(model(xb), yb)\n        loss.backward(); opt.step()\n    model.eval(); correct = total = 0\n    with torch.no_grad():\n        for xb, yb in val:\n            correct += (model(xb).argmax(1) == yb).sum().item(); total += len(yb)\n    if epoch % 5 == 4: print(epoch+1, 'val acc', round(correct/total, 4))",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\nfrom torch.utils.data import TensorDataset, DataLoader\ntorch.manual_seed(0)\nX = torch.randn(2000, 20); y = (X[:,0] + 2*X[:,1] > 0).long()\ntrain = DataLoader(TensorDataset(X[:1600], y[:1600]), batch_size=64, shuffle=True)\nval = DataLoader(TensorDataset(X[1600:], y[1600:]), batch_size=256)\nmodel = nn.Sequential(nn.Linear(20,64), nn.ReLU(), nn.Dropout(0.2), nn.Linear(64,2))\nopt = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=0.01)\ncrit = nn.CrossEntropyLoss()\nfor epoch in range(15):\n    model.train()\n    for xb, yb in train:\n        opt.zero_grad(); loss = crit(model(xb), yb)\n        loss.backward(); opt.step()\n    model.eval(); correct = total = 0\n    with torch.no_grad():\n        for xb, yb in val:\n            correct += (model(xb).argmax(1) == yb).sum().item(); total += len(yb)\n    if epoch % 5 == 4: print(epoch+1, 'val acc', round(correct/total, 4))",
           explanation: {
             ar: "هيكل التدريب الاحترافي كاملًا في أسطر قليلة.",
             en: "The complete professional training skeleton in a few lines.",
@@ -1083,7 +1083,7 @@ export const deepLearningUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch, torch.nn as nn, random\ndef set_seed(s=42):\n    random.seed(s); torch.manual_seed(s)\n    torch.cuda.manual_seed_all(s)\nset_seed()\nmodel = nn.Linear(20, 2)\nopt = torch.optim.AdamW(model.parameters(), lr=1e-3)\nckpt = {'epoch': 7, 'model': model.state_dict(),\n        'optimizer': opt.state_dict(), 'best_val': 0.9575,\n        'config': {'lr': 1e-3, 'batch': 64, 'seed': 42}}\ntorch.save(ckpt, '/tmp/checkpoint.pt')\nloaded = torch.load('/tmp/checkpoint.pt', weights_only=False)\nprint('resumed at epoch', loaded['epoch'], 'best', loaded['best_val'])",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn, random\ndef set_seed(s=42):\n    random.seed(s); torch.manual_seed(s)\n    torch.cuda.manual_seed_all(s)\nset_seed()\nmodel = nn.Linear(20, 2)\nopt = torch.optim.AdamW(model.parameters(), lr=1e-3)\nckpt = {'epoch': 7, 'model': model.state_dict(),\n        'optimizer': opt.state_dict(), 'best_val': 0.9575,\n        'config': {'lr': 1e-3, 'batch': 64, 'seed': 42}}\ntorch.save(ckpt, '/tmp/checkpoint.pt')\nloaded = torch.load('/tmp/checkpoint.pt', weights_only=False)\nprint('resumed at epoch', loaded['epoch'], 'best', loaded['best_val'])",
           explanation: {
             ar: "نقطة حفظ كاملة تستأنف التدريب لا تبدأه من الصفر.",
             en: "A complete checkpoint resumes training instead of restarting it.",
@@ -1247,7 +1247,7 @@ export const deepLearningUnit1Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "import torch, torch.nn as nn\nfrom torch.utils.data import TensorDataset, DataLoader\n# Professional loop skeleton: swap data + model per project\ntorch.manual_seed(42)\nX = torch.randn(1600, 20); y = (X[:,0] > 0).long()\nloader = DataLoader(TensorDataset(X, y), batch_size=64, shuffle=True)\nmodel = nn.Sequential(nn.Linear(20,64), nn.ReLU(), nn.Linear(64,2))\nopt = torch.optim.AdamW(model.parameters(), lr=1e-3)\nfor xb, yb in loader:\n    opt.zero_grad()\n    loss = nn.CrossEntropyLoss()(model(xb), yb)\n    loss.backward(); opt.step()\nprint('one epoch done, last loss', round(loss.item(), 3))",
+    code: "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\nfrom torch.utils.data import TensorDataset, DataLoader\n# Professional loop skeleton: swap data + model per project\ntorch.manual_seed(42)\nX = torch.randn(1600, 20); y = (X[:,0] > 0).long()\nloader = DataLoader(TensorDataset(X, y), batch_size=64, shuffle=True)\nmodel = nn.Sequential(nn.Linear(20,64), nn.ReLU(), nn.Linear(64,2))\nopt = torch.optim.AdamW(model.parameters(), lr=1e-3)\nfor xb, yb in loader:\n    opt.zero_grad()\n    loss = nn.CrossEntropyLoss()(model(xb), yb)\n    loss.backward(); opt.step()\nprint('one epoch done, last loss', round(loss.item(), 3))",
     quiz: [
       {
         questionAr: "لماذا shuffle=True لتدريب وFalse لتحقق؟",

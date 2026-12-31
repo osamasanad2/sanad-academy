@@ -218,7 +218,7 @@ export const ethicalUnit3Part1Lessons: CourseLesson[] = [
             ar: "لوحة أرقام قبل وبعد بقياس متماثل تثبت التحسن.",
             en: "A before-after scoreboard with identical measurement proves improvement.",
           },
-          expectedOutput: "open_ports",
+          expectedOutput: "open_ports         7 -> 3\nscanner_findings   18 -> 5\nbenchmark_items    12 -> 34\nevidence: same inventory + scanner settings both times",
         },
         callout: {
           kind: "note",
@@ -651,7 +651,7 @@ export const ethicalUnit3Part1Lessons: CourseLesson[] = [
             ar: "اتجاه إبلاغ صاعد مؤشر دفاع حي أقوى من نقر منخفض صامت.",
             en: "A rising reporting trend signals living defense stronger than low silent clicks.",
           },
-          expectedOutput: "report 48%",
+          expectedOutput: "Jan: click 18%  report 22%\nFeb: click 14%  report 35%\nMar: click 11%  report 48%\ntrend goal: reporting up fast, clicks down gradually, no blame",
         },
         callout: {
           kind: "tip",
@@ -1160,7 +1160,7 @@ export const ethicalUnit3Part1Lessons: CourseLesson[] = [
             ar: "مراجعة سجل تدقيق تكشف فعلًا غريبًا مبكرًا.",
             en: "Audit-log review reveals a strange action early.",
           },
-          expectedOutput: "unknown action = stop",
+          expectedOutput: "[ ] all my actions visible?\n[ ] any unknown identity?\n[ ] dangerous actions alerted?\n[ ] guardrail changes recorded?\n[ ] resources created match session plan?\nunknown action = stop, secure account, investigate",
         },
         callout: {
           kind: "note",
