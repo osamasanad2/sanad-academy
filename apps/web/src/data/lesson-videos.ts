@@ -32,6 +32,25 @@ export const lessonVideos: Record<string, Record<string, string>> = {
     "forms-buttons": "lRFvxBELQBM",
     "document-semantics": "3VyikVqCAXY",
   },
+  // Extended practical versions, scheduled daily 12:00 Cairo:
+  // CSS 1-4 2027-01-05..08, JavaScript 1-3 2027-01-09..11,
+  // Git/GitHub 1-3 2027-01-12..14 (release gates below).
+  css: {
+    "css-fundamentals": "GtxTxA3sqPk",
+    selectors: "tAZDuvco-oE",
+    "box-model": "i9lKla7PvNs",
+    "flexbox-grid": "ZHSSYkI2Rk8",
+  },
+  javascript: {
+    "js-basics": "LugaIu11NJA",
+    "type-coercion-equality": "M-bm_ZgaXg4",
+    "operators-control-flow": "JqwwjxKsr9E",
+  },
+  "git-github": {
+    "git-mental-model-objects": "3WoAr-ahp84",
+    "git-setup-first-repo": "-PGgbsFlFKY",
+    "git-staging-commits": "RJEo0uGWa_I",
+  },
   // Networking: intro + lessons 1-21 uploaded to YouTube (playlist
   // PLAKQ04N6RJEI), currently unlisted pending gradual public release.
   // "intro" renders on the course roadmap page; lesson slugs match
@@ -92,8 +111,10 @@ export const lessonVideos: Record<string, Record<string, string>> = {
 // (a scheduled YouTube video is private until its release); from the
 // release time the player appears automatically. Courses/lessons without
 // an entry are already public or unlisted and show the player immediately.
-// Extended HTML lessons 1-4 release daily 12:00 Cairo
-// 2027-01-01..2027-01-04. Networking and Cybersecurity videos are
+// Extended lessons release daily 12:00 Cairo: HTML 1-4
+// 2027-01-01..04, CSS 1-4 2027-01-05..08, JavaScript 1-3
+// 2027-01-09..11, Git/GitHub 1-3 2027-01-12..14.
+// Networking and Cybersecurity videos are
 // unlisted (not scheduled), so they have no release gate and the
 // player shows immediately.
 export const lessonVideoReleaseAt: Record<string, Record<string, string>> = {
@@ -102,6 +123,22 @@ export const lessonVideoReleaseAt: Record<string, Record<string, string>> = {
     "document-metadata": "2027-01-02T12:00:00+02:00",
     "headings-paragraphs": "2027-01-03T12:00:00+02:00",
     "emphasis-importance": "2027-01-04T12:00:00+02:00",
+  },
+  css: {
+    "css-fundamentals": "2027-01-05T12:00:00+02:00",
+    selectors: "2027-01-06T12:00:00+02:00",
+    "box-model": "2027-01-07T12:00:00+02:00",
+    "flexbox-grid": "2027-01-08T12:00:00+02:00",
+  },
+  javascript: {
+    "js-basics": "2027-01-09T12:00:00+02:00",
+    "type-coercion-equality": "2027-01-10T12:00:00+02:00",
+    "operators-control-flow": "2027-01-11T12:00:00+02:00",
+  },
+  "git-github": {
+    "git-mental-model-objects": "2027-01-12T12:00:00+02:00",
+    "git-setup-first-repo": "2027-01-13T12:00:00+02:00",
+    "git-staging-commits": "2027-01-14T12:00:00+02:00",
   },
 };
 
