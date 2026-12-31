@@ -539,54 +539,33 @@ gh pr checks --watch`,
       },
     ],
     playgroundMode: "readonly",
-    code: `// git-github-actions-ci-demo.js
-// يحاكي رسم وظائف CI: وظائف متوازية، اعتماديات needs،
-// إصابات ذاكرة، وبوابة فحص مطلوب للدمج.
-
-const jobs = [
-  { name: "lint", needs: [], seconds: 40 },
-  { name: "build", needs: [], seconds: 90 },
-  { name: "test", needs: ["build"], seconds: 120 },
-  { name: "security", needs: [], seconds: 60 },
-];
-
-function schedule(jobs) {
-  const done = new Map();
-  let time = 0;
-  const pending = new Set(jobs.map((j) => j.name));
-  while (pending.size > 0) {
-    const ready = jobs.filter(
-      (j) => pending.has(j.name) && j.needs.every((n) => done.has(n))
-    );
-    if (ready.length === 0) throw new Error("cycle in job graph");
-    const batchTime = Math.max(...ready.map((j) => j.seconds));
-    for (const j of ready) {
-      done.set(j.name, time + j.seconds);
-      pending.delete(j.name);
-      console.log("t=" + time + "s start " + j.name + " (needs: " + (j.needs.join(",") || "none") + ")");
-    }
-    time += batchTime;
-  }
-  return time;
-}
-
-const total = schedule(jobs);
-const serial = jobs.reduce((s, j) => s + j.seconds, 0);
-console.log("Parallel DAG wall time: " + total + "s vs serial " + serial + "s");
-
-// ذاكرة: مفتاح من تجزئة ملف القفل؛ إصابة فقط عند عدم التغير.
-function cacheResult(lockHash, storedHash) {
-  return lockHash === storedHash ? "cache HIT, install skipped" : "cache MISS, install and store";
-}
-console.log(cacheResult("lock-abc", "lock-abc"));
-console.log(cacheResult("lock-def", "lock-abc"));
-
-// بوابة فحوص مطلوبة.
-const checks = { lint: "pass", build: "pass", test: "fail", security: "pass" };
-const required = ["lint", "build", "test"];
-const blocked = required.filter((name) => checks[name] !== "pass");
-console.log(blocked.length ? "Merge BLOCKED by: " + blocked.join(", ") : "Merge allowed: required checks green");
-console.log("Lesson: green must be fast, honest and required to mean anything.");`,
+    code: `#!/usr/bin/env bash
+set -euo pipefail
+work="$(mktemp -d)"; cd "$work"
+git init -q -b main
+git config user.name "Sanad Learner"; git config user.email "learner@example.com"
+mkdir -p .github/workflows
+cat > .github/workflows/ci.yml <<'EOF'
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./run-tests.sh
+EOF
+cat > run-tests.sh <<'EOF'
+#!/usr/bin/env bash
+test "$(echo $((2 + 2)))" = "4" && echo "tests passed"
+EOF
+chmod +x run-tests.sh
+git add .; git commit -qm "ci: add workflow and tests"
+./run-tests.sh                   # ما سيشغّله CI على GitHub حرفيًا
+ls .github/workflows/
+# المخرج المتوقع:
+# tests passed
+# ci.yml`,
     quiz: [
       {
         questionAr:
@@ -1120,42 +1099,21 @@ gh release view v1.4.0`,
       },
     ],
     playgroundMode: "readonly",
-    code: `// git-issues-projects-releases-demo.js
-// يحاكي رفع إصدار دلالي من أنواع التغيير و
-// توليد سجل تغييرات مجمّع من طلبات مدمجة.
-
-function bump(version, changes) {
-  const parts = version.split(".").map(Number);
-  let major = parts[0], minor = parts[1], patch = parts[2];
-  if (changes.some((c) => c.type === "breaking")) { major += 1; minor = 0; patch = 0; }
-  else if (changes.some((c) => c.type === "feature")) { minor += 1; patch = 0; }
-  else { patch += 1; }
-  return major + "." + minor + "." + patch;
-}
-
-const merged = [
-  { type: "feature", text: "Export lessons as CSV", issue: 42 },
-  { type: "fix", text: "Login no longer fails after password reset", issue: 43 },
-  { type: "fix", text: "Empty list export shows a clear message", issue: 44 },
-];
-console.log("Current version 1.3.2, merged changes: " + merged.length);
-console.log("Next version: " + bump("1.3.2", merged) + " (feature, no break -> minor)");
-console.log("With a breaking change it would be: " +
-  bump("1.3.2", merged.concat([{ type: "breaking", text: "API v1 removed", issue: 45 }])));
-
-const groups = { feature: "Added", fix: "Fixed", breaking: "Changed (breaking)" };
-for (const type of Object.keys(groups)) {
-  const items = merged.filter((c) => c.type === type);
-  if (items.length === 0) continue;
-  console.log(groups[type] + ":");
-  for (const item of items) console.log("  - " + item.text + " (#" + item.issue + ")");
-}
-
-// إكمال مرحلة.
-const milestone = { name: "v1.4", total: 8, closed: 6 };
-console.log("Milestone " + milestone.name + ": " +
-  Math.round((milestone.closed / milestone.total) * 100) + "% complete");
-console.log("Lesson: the number is a promise; the changelog is its translation.");`,
+    code: `#!/usr/bin/env bash
+set -euo pipefail
+work="$(mktemp -d)"; cd "$work"
+git init -q -b main
+git config user.name "Sanad Learner"; git config user.email "learner@example.com"
+echo "v1" > app.txt; git add .; git commit -qm "release v1"
+git tag -a v1.0.0 -m "first stable release"
+echo "v2" > app.txt; git add .; git commit -qm "release v2"
+git tag -a v1.1.0 -m "minor improvements"
+git tag --list
+git describe --tags
+# المخرج المتوقع:
+# v1.0.0
+# v1.1.0
+# v1.1.0`,
     quiz: [
       {
         questionAr:
@@ -1692,7 +1650,7 @@ gh pr create --fill`,
         term: "Evidence",
         definition: {
           ar: "دليل قبول: رابط أو سجل أو حالة يفحصها مقيّم خارجي فيتحقق من بند دون شرح شفهي من صاحبه.",
-          en: "دليل قبول: a link, log or state an external evaluator inspects to verify an item without its owner's oral explanation.",
+          en: "acceptance guide: a link, log or state an external evaluator inspects to verify an item without its owner's oral explanation.",
         },
       },
       {
@@ -1704,34 +1662,25 @@ gh pr create --fill`,
       },
     ],
     playgroundMode: "readonly",
-    code: `// git-unit-2-project-demo.js
-// يحاكي بوابة القبول: كل معيار يحتاج دليلًا،
-// وحظر مكسور واحد يُفشل بنده حتى لو عمل المنتج.
-
-const criteria = [
-  { item: "Gate founding", evidence: "protection+templates+board links", pass: true },
-  { item: "Small described requests", evidence: "3 merged PRs", pass: true },
-  { item: "Real review", evidence: "blocking note + fix reply", pass: true },
-  { item: "Conflict merged intents", evidence: "documented resolution", pass: true },
-  { item: "Required CI honest", evidence: "green checks + treated red log", pass: true },
-  { item: "Documented release", evidence: "annotated tag + changelog", pass: true },
-  { item: "No direct push to main", evidence: "history audit", pass: true },
-];
-
-let failed = 0;
-for (const c of criteria) {
-  console.log((c.pass ? "PASS" : "FAIL") + "  " + c.item + "  [" + c.evidence + "]");
-  if (!c.pass) failed += 1;
-}
-console.log("Acceptance: " + (criteria.length - failed) + "/" + criteria.length + " items");
-
-// منتج يعمل بحظر مكسور ما زال يفشل.
-const productWorks = true;
-const directPushHappened = true;
-console.log("Product works: " + productWorks +
-  ", but direct push happened: " + directPushHappened +
-  " -> gate item FAILS despite working product");
-console.log("Lesson: the project measures a collaboration system, not only a product.");`,
+    code: `#!/usr/bin/env bash
+set -euo pipefail
+work="$(mktemp -d)"; cd "$work"
+git init -q -b main
+git config user.name "Sanad Learner"; git config user.email "learner@example.com"
+git init -q --bare -b main "$work-remote.git"
+echo "base" > app.txt; git add .; git commit -qm "base"
+git remote add origin "$work-remote.git"; git push -q -u origin main
+git switch -qc feature/login
+echo "login" > login.txt; git add .; git commit -qm "feat: login page"
+git push -q -u origin feature/login
+git switch -q main
+git merge -q --no-edit feature/login   # كما يحدث عند دمج طلب السحب
+git tag -a v1.0.0 -m "team release"
+git push -q origin main --tags
+git log --oneline --format="%s" | head -n 3
+# المخرج المتوقع:
+# feat: login page
+# base`,
     quiz: [
       {
         questionAr:

@@ -72,7 +72,7 @@ export const compilersUnit1Part2Lessons: CourseLesson[] = [
             ar: "نقطة ثابتة: كرر حتى لا يتغير شيء.",
             en: "Fixed point: repeat until nothing changes.",
           },
-          expectedOutput: "FIRST(S) = ['a', 'b', 'c']",
+          expectedOutput: "FIRST(S) = ['a', 'b', 'c']\nFIRST(A) = ['a', 'eps']",
         },
         table: {
           title: {
@@ -170,7 +170,7 @@ export const compilersUnit1Part2Lessons: CourseLesson[] = [
             en: "The stack holds deferred decisions until a production completes.",
           },
           expectedOutput:
-            "shift 1                                       stack=['1']",
+            "shift 1                                       stack=['1']\nreduce factor->1, term->factor, expr->term    stack=['expr']\nshift +                                       stack=['expr', '+']\nshift 2                                       stack=['expr', '+', '2']\nreduce term->2                                stack=['expr', '+', 'term']\nreduce expr->expr+term                        stack=['expr']\naccept                                        stack=['expr']",
         },
         callout: {
           kind: "tip",
@@ -207,7 +207,7 @@ export const compilersUnit1Part2Lessons: CourseLesson[] = [
             ar: "حسم الإزاحة يجسد قاعدة أقرب if.",
             en: "Shift resolution embodies the nearest-if rule.",
           },
-          expectedOutput: "if a: if b: s1 else: s2",
+          expectedOutput: "if a: if b: s1 else: s2\nshift  -> else belongs to inner if b  (standard)\nreduce -> else belongs to outer if a  (rejected)",
         },
         callout: {
           kind: "warning",
@@ -533,7 +533,7 @@ export const compilersUnit1Part2Lessons: CourseLesson[] = [
             ar: "التظليل يخفي ولا يمسح؛ الخروج يعيد الخارجي.",
             en: "Shadowing hides without erasing; exit restores the outer.",
           },
-          expectedOutput: "inner x: ('text', 5)",
+          expectedOutput: "inner x: ('text', 5)\nouter x: ('int', 1)\nmissing y: None",
         },
         table: {
           title: {
@@ -651,7 +651,7 @@ export const compilersUnit1Part2Lessons: CourseLesson[] = [
             ar: "مكان التعريف يحكم لا مكان النداء.",
             en: "Definition place governs, not call place.",
           },
-          expectedOutput: "lexical result: 1",
+          expectedOutput: "lexical result: 1\ndynamic would give: 2",
         },
         callout: {
           kind: "warning",
@@ -1098,7 +1098,7 @@ export const compilersUnit1Part2Lessons: CourseLesson[] = [
             ar: "القراءة تسمح بالفرعية والكتابة تمنعها.",
             en: "Reading allows subtyping; writing forbids it.",
           },
-          expectedOutput: "read as animals: 2",
+          expectedOutput: "read as animals: 2\nwriting Cat into dog list would corrupt it: forbidden by variance",
         },
         callout: {
           kind: "warning",

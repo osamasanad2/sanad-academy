@@ -72,7 +72,7 @@ export const cloudUnit2Part2Lessons: CourseLesson[] = [
             ar: "محاكاة قائمة تمتص انفجارًا وتعالجه بمعدل آمن ثابت.",
             en: "Queue simulation absorbing a burst and processing at a safe steady rate.",
           },
-          expectedOutput: "min 0: queue=70 processed=30",
+          expectedOutput: "min 0: queue=70 processed=30\nmin 1: queue=50 processed=60\nmin 2: queue=30 processed=90\nmin 3: queue=10 processed=120\nmin 4: queue=0 processed=140\nmin 5: queue=0 processed=150",
         },
         table: {
           title: {
@@ -165,7 +165,7 @@ export const cloudUnit2Part2Lessons: CourseLesson[] = [
             ar: "مفتاح عدم تكرار يحمي دفعًا من إعادة محاولة شبكية.",
             en: "An idempotency key protects payment from network retry.",
           },
-          expectedOutput: "charged $50 once",
+          expectedOutput: "charged $50 once\ncharged $50 once",
         },
         callout: {
           kind: "tip",
@@ -1067,7 +1067,7 @@ export const cloudUnit2Part2Lessons: CourseLesson[] = [
             ar: "قاعدة تنبيه تشترط استمرار عرض لا ومضة عابرة.",
             en: "Alert rule requiring sustained symptom, not a passing blip.",
           },
-          expectedOutput: "True",
+          expectedOutput: "True\nFalse",
         },
         callout: {
           kind: "tip",

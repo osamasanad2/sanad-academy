@@ -136,31 +136,7 @@ $ curl -s https://academy.example/api/v1/health
         },
         code: {
           language: "python",
-          snippet: `# config/settings.py - ملفات ثابتة: مجمعة ومضغوطة ومبصومة
-STATIC_URL = "/static/"
-STATIC_ROOT = BASE_DIR / "staticfiles"
-
-MIDDLEWARE = [
-    "django.middleware.security.SecurityMiddleware",
-    "whitenoise.middleware.WhiteNoiseMiddleware",  # مباشرة بعد Security
-    # ... session وcsrf وauth وmessages ...
-]
-
-STORAGES = {
-    "default": {
-        "BACKEND": "django.core.files.storage.FileSystemStorage",
-    },
-    "staticfiles": {
-        # أسماء مضغوطة وبصمة محتوى => تخزين متصفح طويل وآمن
-        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
-    },
-}
-
-# خطوة بناء النشر (إلزامية قبل تبديل الحركة):
-#   python manage.py collectstatic --noinput
-# تحقق بعد النشر:
-#   curl -I https://academy.example/static/admin/css/base.css
-#   -> HTTP/2 200, cache-control: max-age=315360000, immutable`,
+          snippet: "# config/settings.py - ملفات ثابتة: مجمعة ومضغوطة ومبصومة\nfrom pathlib import Path\n\nBASE_DIR = Path(__file__).resolve().parent.parent\nSTATIC_URL = \"/static/\"\nSTATIC_ROOT = BASE_DIR / \"staticfiles\"\n\nMIDDLEWARE = [\n    \"django.middleware.security.SecurityMiddleware\",\n    \"whitenoise.middleware.WhiteNoiseMiddleware\",  # مباشرة بعد Security\n    # ... session وcsrf وauth وmessages ...\n]\n\nSTORAGES = {\n    \"default\": {\n        \"BACKEND\": \"django.core.files.storage.FileSystemStorage\",\n    },\n    \"staticfiles\": {\n        # أسماء مضغوطة وبصمة محتوى => تخزين متصفح طويل وآمن\n        \"BACKEND\": \"whitenoise.storage.CompressedManifestStaticFilesStorage\",\n    },\n}\n\n# خطوة بناء النشر (إلزامية قبل تبديل الحركة):\n#   python manage.py collectstatic --noinput\n# تحقق بعد النشر:\n#   curl -I https://academy.example/static/admin/css/base.css\n#   -> HTTP/2 200, cache-control: max-age=315360000, immutable",
           explanation: {
             ar: "وسيط `WhiteNoise` في موضعه الصحيح ومخزن مضغوط مبصوم وخطوة جمع إلزامية في النشر وتحقق فعلي من ملف ثابت بعد الإطلاق.",
             en: "WhiteNoise middleware in its correct position, compressed fingerprinted storage, a mandatory collect step in deployment, and real verification of a static file after launch.",
@@ -195,7 +171,7 @@ cache-control: max-age=315360000, public, immutable`,
             "قاعدة `PostgreSQL` ببيانات اعتماد من البيئة واتصالات مستمرة مضبوطة العمر، وهجرات تعمل مرة واحدة في مرحلة إصدار قبل تبديل الحركة لا عند إقلاع كل عامل، ونسخ احتياطي آلي تستعيد منه تجريبيًا بانتظام إلى بيئة منفصلة وتتحقق من سلامة البيانات. والجدول التالي قائمة تحقق النشر مرتبة بترتيب التنفيذ؛ حوّلها إلى خطوات خط نشر آلي قدر الإمكان، فالقوائم اليدوية تُنسى تحت ضغط أول عطل.",
           ],
           en: [
-            "Gather production settings in one place reading from the environment and failing explicitly when missing: debug off, secret key, allowed hosts, SSL redirect, secure cookies, graduated HSTS, and explicit trusted CSRF origins for your frontend. Then run `check --deploy` and fix every warning or document why it is ignored; القائمة is written in the blood of real incidents, not theoretical taste. Note that enforcing HTTPS without configuring the proxy header makes Django think requests are insecure and redirect in an infinite loop—a classic deployment failure diagnosed in headers, not code.",
+            "Gather production settings in one place reading from the environment and failing explicitly when missing: debug off, secret key, allowed hosts, SSL redirect, secure cookies, graduated HSTS, and explicit trusted CSRF origins for your frontend. Then run `check --deploy` and fix every warning or document why it is ignored; the list is written in the blood of real incidents, not theoretical taste. Note that enforcing HTTPS without configuring the proxy header makes Django think requests are insecure and redirect in an infinite loop—a classic deployment failure diagnosed in headers, not code.",
             "PostgreSQL with credentials from the environment and tuned persistent-connection lifetime, migrations running once in a release phase before traffic switches rather than at every worker's startup, and automated backups you regularly restore experimentally into a separate environment verifying data integrity. The table below is the deployment checklist in execution order; turn it into automated pipeline steps wherever possible, because manual lists get forgotten under first-incident pressure.",
           ],
         },
@@ -1381,7 +1357,7 @@ print("all healthy -> live:", liveness(True), "ready:", readiness(True, True))
     summaryAr:
       "دمج مسار Django كاملًا في مشروع ختامي واحد قابل للقياس والتقييم: منصة تعلم مصغرة بنماذج وعلاقات وهجرات، واجهة Ninja بمخططات ومصادقة جلسة وحماية `CSRF` وملكية صارمة وتقييم خادمي، مهام خلفية عديمة الأثر، اختبارات عقد وأمن وتغطية بسقّاطة في `CI`، نشر `Gunicorn` خلف وكيل عكسي بملفات ثابتة مبصومة و`HTTPS`، وسجلّات مهيكلة وفحوص حيوية وجاهزية وتحديد معدل — محكومًا بمعايير قبول قابلة للقياس وسلّم تقييم موزون بأدلة مطلوبة وخصومات صريحة.",
     summaryEn:
-      "Integrating the whole Django track into one measurable, assessable capstone: a mini learning platform with models, relationships, and migrations; a Ninja API with schemas, session auth, CSRF protection, strict ownership, and تصحيح من جهة الخادم; idempotent background tasks; contract and security tests with ratcheted coverage in CI; Gunicorn deployment behind a reverse proxy with fingerprinted static files and HTTPS; and structured logging, liveness/readiness probes, and rate limiting—governed by measurable acceptance criteria and a weighted rubric with required evidence and explicit deductions.",
+      "Integrating the whole Django track into one measurable, assessable capstone: a mini learning platform with models, relationships, and migrations; a Ninja API with schemas, session auth, CSRF protection, strict ownership, and server-side validation; idempotent background tasks; contract and security tests with ratcheted coverage in CI; Gunicorn deployment behind a reverse proxy with fingerprinted static files and HTTPS; and structured logging, liveness/readiness probes, and rate limiting—governed by measurable acceptance criteria and a weighted rubric with required evidence and explicit deductions.",
     duration: "135 دقيقة",
     source: "https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/",
     prerequisitesAr: [
@@ -1403,7 +1379,7 @@ print("all healthy -> live:", liveness(True), "ready:", readiness(True, True))
     ],
     objectivesEn: [
       "Build a backend with disciplined architecture: thin routers, business services, and models guarding data integrity with database constraints.",
-      "Integrate session auth, CSRF, ownership, تصحيح من جهة الخادم, and rate limiting into one coherent, secure request flow.",
+      "Integrate session auth, CSRF, ownership, server-side validation, and rate limiting into one coherent, secure request flow.",
       "Prove quality with contract and security tests and ratcheted coverage in CI, not a single successful manual run.",
       "Operate the system in production form: Gunicorn, fingerprinted static files, HTTPS, structured logging, and separate health probes.",
       "Assess the submission against measurable acceptance criteria and a published weighted rubric with explicit deductions, not impressions.",
@@ -1416,8 +1392,8 @@ print("all healthy -> live:", liveness(True), "ready:", readiness(True, True))
     ],
     explanationEn: [
       "The capstone is a miniature simulation of production backend engineering: one system where every track decision must cohere, where a happy path working once on your machine is not enough, and where the system must withstand hostile input, faltering dependencies, a fresh deploy, and a reviewer asking why. The suggested domain is a mini learning platform—courses, lessons, learner progress, a server-graded exam, and a certificate issued by background task—or an equivalent agreed domain with CRUD over user-owned resources, real model relationships, a multi-step transactional operation, and an event firing a background task. A familiar domain is deliberate: grading targets engineering quality, not novelty, and it is the same domain the Sanad Academy backend builds, so you can compare your decisions with a real system's.",
-      "The required architecture has boundaries a code review can inspect. **Routers** are thin: framework auth and CSRF, a service call, a declared response or error mapping—no heavy business logic, no sprawling queries. **Services** carry business rules: ownership, تصحيح من جهة الخادم, transaction coordination, and post-commit task launching, unit-testable without simulating HTTP. **Models** guard data integrity with database constraints (`UniqueConstraint`, `CheckConstraint`), not application checks alone, because the database is the last defense against concurrency races. Around them, disciplined infrastructure: environment settings, a task queue with حارس ثبات التكرارs, structured logging with request IDs, and health probes with their two meanings.",
-      "Within a single request, protection layers appear coherently: cheap rate limiting on sensitive endpoints, HttpOnly session auth, CSRF verification on every write, a narrow input schema rejecting with 422 before your logic, ownership inside the query returning a unified 404, grading computed من جهة الخادم from answers never accepted ready-made, a fixed error envelope with stable code and request ID, and at least one structured log per request. Writes triggering slow work—certificate or email—enqueue an idempotent task after commit and return immediately; multi-step operations are wrapped in a transaction committing or rolling back entirely; lists are paginated with deterministic ordering and conservative limits.",
+      "The required architecture has boundaries a code review can inspect. **Routers** are thin: framework auth and CSRF, a service call, a declared response or error mapping—no heavy business logic, no sprawling queries. **Services** carry business rules: ownership, server-side validation, transaction coordination, and post-commit task launching, unit-testable without simulating HTTP. **Models** guard data integrity with database constraints (`UniqueConstraint`, `CheckConstraint`), not application checks alone, because the database is the last defense against concurrency races. Around them, disciplined infrastructure: environment settings, a task queue with idempotency guards, structured logging with request IDs, and health probes with their two meanings.",
+      "Within a single request, protection layers appear coherently: cheap rate limiting on sensitive endpoints, HttpOnly session auth, CSRF verification on every write, a narrow input schema rejecting with 422 before your logic, ownership inside the query returning a unified 404, grading computed server-side from answers never accepted ready-made, a fixed error envelope with stable code and request ID, and at least one structured log per request. Writes triggering slow work—certificate or email—enqueue an idempotent task after commit and return immediately; multi-step operations are wrapped in a transaction committing or rolling back entirely; lists are paginated with deterministic ordering and conservative limits.",
       "Proving all of this works is a re-runnable verification system, not a screenshot: contract and security tests with a strict test client covering 401, 403, ownership 404, 422, and forged scores; ratcheted coverage that never drops; CI as a merge gate against real PostgreSQL. Operationally: clean `check --deploy`, collected fingerprinted static files, release-phase migrations, HTTPS with graduated HSTS, separate liveness and readiness probes, and backups with tested restores. All of it is bound by measurable acceptance criteria in the second section and a weighted rubric in the third: numbers, thresholds, evidence, and deductions declared before grading—production engineers define success before claiming it.",
     ],
     sections: [
@@ -1432,7 +1408,7 @@ print("all healthy -> live:", liveness(True), "ready:", readiness(True, True))
             "ابنِ شريحة عمودية واحدة كاملة أولًا — دخول وإنشاء تقدم وقائمة مرقمة باختباراتها ونشرها — ثم وسّع؛ فالشريحة المكتملة تثبت المعمارية كلها مبكرًا بينما بناء كل الميزات ثم لصق الأمن والاختبارات في النهاية ينتج ثغرات هيكلية. والجدول التالي حدود الطبقات التي سيفحصها المراجع؛ أي تسرب منطق عبر حد — استعلام متشعب في موجّه أو قاعدة ملكية في قالب — ملاحظة مراجعة صريحة لا ذوق شخصي.",
           ],
           en: [
-            "The binding minimum specification: registration, login, and logout with من جهة الخادم sessions; courses and lessons with a paginated searchable list; learner progress owned by a user with ownership-scoped CRUD; an exam submitted as answers and graded من جهة الخادم داخل معاملة; a certificate or email issued by an idempotent background task after commit; and a rate-limited statistics or expensive-search endpoint. Anything beyond is optional extension after the foundation; a project with flawless fundamentals outscores a feature-wide project with broken security or no tests, and the third section's grading embodies this ordering in weights and deductions.",
+            "The binding minimum specification: registration, login, and logout with server-side sessions; courses and lessons with a paginated searchable list; learner progress owned by a user with ownership-scoped CRUD; an exam submitted as answers and graded server-side inside a transaction; a certificate or email issued by an idempotent background task after commit; and a rate-limited statistics or expensive-search endpoint. Anything beyond is optional extension after the foundation; a project with flawless fundamentals outscores a feature-wide project with broken security or no tests, and the third section's grading embodies this ordering in weights and deductions.",
             "Build one complete vertical slice first—login, create progress, paginated list, with its tests and deployment—then expand; a finished slice proves the whole architecture early, while building all features then bolting on security and tests at the end produces structural holes. The table below gives the layer boundaries a reviewer will inspect; any logic leaking across a boundary—a sprawling query in a router, an ownership rule in a template—is an explicit review finding, not personal taste.",
           ],
         },
@@ -1472,7 +1448,7 @@ def submit_exam(user, course_slug: str, answers: dict) -> ExamAttempt:
 # واستدعاء خدمة واحد وربط استجابة/خطأ معلن. لا شيء آخر.`,
           explanation: {
             ar: "خدمة تحمل التقييم الخادمي والمعاملة وإطلاق مهمة الشهادة بعد الالتزام، بينما يبقى الموجّه منسّقًا رقيقًا بين `HTTP` والخدمة.",
-            en: "A service carrying تصحيح من جهة الخادم, the transaction, and post-commit certificate-task launching, while the router stays a thin coordinator between HTTP and service.",
+            en: "A service carrying server-side validation, the transaction, and post-commit certificate-task launching, while the router stays a thin coordinator between HTTP and service.",
           },
           expectedOutput: `POST /api/v1/courses/django/exams/final/submit
 {"answers": {"q1": "a", "q2": "c"}}
@@ -1519,7 +1495,7 @@ def submit_exam(user, course_slug: str, answers: dict) -> ExamAttempt:
               ],
               cellsEn: [
                 "Services",
-                "Ownership, تصحيح من جهة الخادم, transactions, post-commit task launching",
+                "Ownership, server-side validation, transactions, post-commit task launching",
                 "HTTP request objects, status codes, error envelope",
                 "Unit tests and integration tests on a test database",
               ],
@@ -1577,7 +1553,7 @@ def submit_exam(user, course_slug: str, answers: dict) -> ExamAttempt:
             "معايير القبول التالية أرقام وعتبات وأدلة لا انطباعات، وتُفحص آليًا حيث أمكن: اختبارات بعدد وتغطية، وفحوص نشر نظيفة، وطلبات تحقق حقيقية، واستعادة نسخة موثقة. عرّفها قبل البناء واجعل كل معيار قابلًا لإعادة الفحص بأمر أو طلب واحد؛ فمعيار لا يستطيع مراجع التحقق منه بنفسه ليس معيارًا بل ادعاء.",
           ],
           en: [
-            "Trace an exam submission end to end: rate limiting on the submission endpoint, session auth, CSRF verification, a narrow answers schema with no score field, a service grading من جهة الخادم داخل معاملة and saving the attempt, an idempotent certificate task after commit on pass, and a 201 in a fixed envelope with a structured log carrying the request ID. Any failure becomes an error envelope with a stable code and no internal leak; another user's resource is a unified 404; the course list is paginated with deterministic ordering. If you can trace your request this way with no gap in the story, your design coheres; where the story stumbles is your next work site.",
+            "Trace an exam submission end to end: rate limiting on the submission endpoint, session auth, CSRF verification, a narrow answers schema with no score field, a service grading server-side inside a transaction and saving the attempt, an idempotent certificate task after commit on pass, and a 201 in a fixed envelope with a structured log carrying the request ID. Any failure becomes an error envelope with a stable code and no internal leak; another user's resource is a unified 404; the course list is paginated with deterministic ordering. If you can trace your request this way with no gap in the story, your design coheres; where the story stumbles is your next work site.",
             "The acceptance criteria below are numbers, thresholds, and evidence, not impressions, checked automatically where possible: test count and coverage, clean deployment checks, real verification requests, and a documented restore. Define them before building and make each criterion re-checkable by one command or request; a criterion a reviewer cannot verify themselves is not a criterion but a claim.",
           ],
         },
@@ -1618,7 +1594,7 @@ def submit_final_exam(request, course_slug: str, payload: ExamSubmissionIn):
 # وكل نتيجة تسجل حدثًا مهيكلًا واحدًا بمعرّف الطلب.`,
           explanation: {
             ar: "موجّه رقيق بمخطط بلا درجة وخدمة تقييم خادمي وخطأ موحد بمعرّف طلب، ضمن تدفق تحميه طبقات المعدل والجلسة و`CSRF`.",
-            en: "A thin router with a score-less schema, تصحيح من جهة الخادم service, and unified error with request ID, inside a flow protected by rate-limit, session, and CSRF layers.",
+            en: "A thin router with a score-less schema, server-side validation service, and unified error with request ID, inside a flow protected by rate-limit, session, and CSRF layers.",
           },
           expectedOutput: `$ curl -s -b cookies.txt -H "X-CSRFToken: $TOKEN" -X POST \
     https://academy.example/api/v1/courses/django/exams/final/submit \
@@ -2024,7 +2000,7 @@ echo "Self-review complete: findings fixed or documented with evidence."`,
     takeawaysEn: [
       "The capstone is a production simulation: one complete vertical slice first, then expansion; a flawless foundation beats wide, broken features.",
       "Reviewable layer boundaries: thin routers, business services, models with database constraints, disciplined infrastructure.",
-      "One coherent secure request: rate limit, session, CSRF, narrow schema, الملكية في الاستعلام, تصحيح من جهة الخادم, error envelope, request-ID log.",
+      "One coherent secure request: rate limit, session, CSRF, narrow schema, ownership in the query, server-side validation, error envelope, request-ID log.",
       "Acceptance is numbers and re-checkable evidence: tests, coverage, deployment checks, health, and documented restore.",
       "A weighted rubric with deductions declared before grading makes engineering priorities explicit and fairness verifiable.",
     ],

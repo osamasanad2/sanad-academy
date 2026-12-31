@@ -407,7 +407,24 @@ export const rustUnit3Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// rust-smart-pointers-demo.js\nconsole.log("expression value: 20");\nconsole.log("owners: 3");\nconsole.log(\'seen by owner_b: ["alpha", "beta"]\');',
+    code: `// rust-smart-pointers-demo.rs
+// التشغيل: rustc demo.rs -o demo && ./demo
+use std::cell::RefCell;
+use std::rc::Rc;
+
+fn main() {
+    let boxed = Box::new(42);  // قيمة على الكومة بمالك واحد
+    println!("boxed: {boxed}");
+    let shared = Rc::new(RefCell::new(vec!["note".to_string()]));  // ملكية مشتركة + تعديل داخلي
+    let second = Rc::clone(&shared);
+    second.borrow_mut().push("second".to_string());
+    println!("shared notes: {:?}", shared.borrow());
+    println!("strong count: {}", Rc::strong_count(&shared));
+}
+// المخرج المتوقع:
+// boxed: 42
+// shared notes: ["note", "second"]
+// strong count: 2`,
     quiz: [
       {
         questionAr:
@@ -907,7 +924,28 @@ export const rustUnit3Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// rust-concurrency-threads-demo.js\nconsole.log("parallel sum 1..=100 = 5050");\nconsole.log("squared results: [1, 4, 9, 16, 25]");\nconsole.log("final counter: 1000");',
+    code: `// rust-concurrency-threads-demo.rs
+// التشغيل: rustc demo.rs -o demo && ./demo
+use std::sync::mpsc;
+use std::thread;
+
+fn main() {
+    let (sender, receiver) = mpsc::channel();  // قناة: تواصل بنقل الملكية
+    let mut handles = vec![];
+    for id in 1..=3 {
+        let tx = sender.clone();
+        handles.push(thread::spawn(move || {
+            tx.send(id * 10).unwrap();
+        }));
+    }
+    drop(sender);
+    let mut results: Vec<i32> = receiver.iter().collect();
+    results.sort();  // ترتيب الوصول غير حتمي، فنرتب للمخرج
+    for handle in handles { handle.join().unwrap(); }
+    println!("results: {results:?}");
+}
+// المخرج المتوقع:
+// results: [10, 20, 30]`,
     quiz: [
       {
         questionAr: "محاولة إرسال `Rc` لخيط آخر يرفضها مترجم. لماذا؟",
@@ -1390,7 +1428,45 @@ export const rustUnit3Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// rust-async-tokio-demo.js\nconsole.log("future created, not yet polled");\nconsole.log("polled result: 42");\nconsole.log("Tokio pattern: spawn tasks, async channels, timeouts");',
+    code: `// rust-async-tokio-demo.rs
+// ملاحظة صادقة: Tokio مكتبة خارجية تُضاف في Cargo.toml:
+//   tokio = { version = "1", features = ["full"] }
+// هذا المثال بالمكتبة القياسية فقط يوضح فكرة المستقبل (Future) دون اعتماديات.
+// التشغيل: rustc demo.rs -o demo && ./demo
+use std::future::Future;
+use std::pin::Pin;
+use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
+
+struct ReadyNow(i32);
+impl Future for ReadyNow {
+    type Output = i32;
+    fn poll(self: Pin<&mut Self>, _cx: &mut Context<'_>) -> Poll<i32> {
+        Poll::Ready(self.0)  // مستقبل جاهز فورًا
+    }
+}
+
+fn block_on<F: Future>(future: F) -> F::Output {
+    fn clone(_: *const ()) -> RawWaker { RawWaker::new(std::ptr::null(), &VTABLE) }
+    fn noop(_: *const ()) {}
+    static VTABLE: RawWakerVTable = RawWakerVTable::new(clone, noop, noop, noop);
+    let waker = unsafe { Waker::from_raw(RawWaker::new(std::ptr::null(), &VTABLE)) };
+    let mut cx = Context::from_waker(&waker);
+    let mut future = Box::pin(future);
+    loop {
+        if let Poll::Ready(value) = future.as_mut().poll(&mut cx) {
+            return value;
+        }
+    }
+}
+
+fn main() {
+    let value = block_on(async { 20 + 22 });  // كتلة async بلا مشغّل خارجي
+    println!("async result: {value}");
+    println!("with Tokio you would write: #[tokio::main] async fn main()");
+}
+// المخرج المتوقع:
+// async result: 42
+// with Tokio you would write: #[tokio::main] async fn main()`,
     quiz: [
       {
         questionAr:
@@ -1887,7 +1963,22 @@ export const rustUnit3Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// rust-cargo-testing-modules-demo.js\nconsole.log("total with tax: 11400 cents");\nconsole.log("PASS: divide success 20/4=5");\nconsole.log("semver: break=major, add=minor, fix=patch");',
+    code: `// rust-cargo-testing-modules-demo.rs
+// داخل مشروع Cargo توضع الاختبارات في #[cfg(test)] وتُشغَّل بـ cargo test
+// وحده هنا: rustc demo.rs -o demo && ./demo
+mod math {
+    pub fn add(a: i32, b: i32) -> i32 { a + b }
+}
+
+fn main() {
+    assert_eq!(math::add(2, 3), 5);
+    assert_eq!(math::add(-1, 1), 0);
+    println!("module math works; 2 assertions passed");
+    println!("in Cargo: cargo test runs #[test] functions");
+}
+// المخرج المتوقع:
+// module math works; 2 assertions passed
+// in Cargo: cargo test runs #[test] functions`,
     quiz: [
       {
         questionAr:

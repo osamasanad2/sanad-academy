@@ -8,7 +8,7 @@ export const vueUnit1Part2Lessons: CourseLesson[] = [
     summaryAr:
       "بناء واجهات Vue 3.5 المعيارية عبر تدفق البيانات أحادي الاتجاه (`One-Way Data Flow`): تعريف الخصائص المطبّعة بـ`defineProps<Props>()` مع التفكيك التفاعلي للقيم الافتراضية في Vue 3.5، إطلاق الأحداث المطبّعة بـ`defineEmits<Emits>()`، تصميم القوالب المرنة بالمنافذ الافتراضية والمسمّاة ومحدودة النطاق (`Scoped Slots`) مع `defineSlots()`، وتبسيط الإدخالات المخصّصة عبر `defineModel()`.",
     summaryEn:
-      "Building modular Vue 3.5 interfaces with one-way data flow: typing props via `defineProps<Props>()` with تفكيك خصائص تفاعلي Vue 3.5 defaults, emitting type-checked events via `defineEmits<Emits>()`, composing flexible layouts with default, named, and scoped slots plus `defineSlots()`, and building custom two-way inputs cleanly with `defineModel()`.",
+      "Building modular Vue 3.5 interfaces with one-way data flow: typing props via `defineProps<Props>()` with reactive props destructuring Vue 3.5 defaults, emitting type-checked events via `defineEmits<Emits>()`, composing flexible layouts with default, named, and scoped slots plus `defineSlots()`, and building custom two-way inputs cleanly with `defineModel()`.",
     duration: "110 دقيقة",
     source: "https://vuejs.org/guide/components/props.html",
     prerequisitesAr: [
@@ -28,7 +28,7 @@ export const vueUnit1Part2Lessons: CourseLesson[] = [
     ],
     objectivesEn: [
       "Enforce one-way data flow (props down, events up) and avoid mutating incoming props directly.",
-      "Declare TypeScript-typed props via `defineProps<Props>()` with تفكيك خصائص تفاعلي Vue 3.5 defaults and pass them safely to watchers.",
+      "Declare TypeScript-typed props via `defineProps<Props>()` with reactive props destructuring Vue 3.5 defaults and pass them safely to watchers.",
       "Declare and emit strictly typed events using `defineEmits<Emits>()` with Vue's named-tuple syntax.",
       "Compose flexible wrapper components using default, named, and scoped slots typed via `defineSlots()`.",
       "Build custom form controls supporting `v-model`, named models, and modifiers using `defineModel()`.",
@@ -47,7 +47,7 @@ export const vueUnit1Part2Lessons: CourseLesson[] = [
       {
         title: {
           ar: "تدفق البيانات أحادي الاتجاه و`defineProps<Props>()` مع التفكيك التفاعلي في Vue 3.5",
-          en: "One-way data flow and `defineProps<Props>()` with تفكيك خصائص تفاعلي Vue 3.5",
+          en: "One-way data flow and `defineProps<Props>()` with reactive props destructuring Vue 3.5",
         },
         paragraphs: {
           ar: [
@@ -101,7 +101,7 @@ watch(
 </template>`,
           explanation: {
             ar: "نستخدم التفكيك التفاعلي في Vue 3.5 لتحديد القيم الافتراضية دون `withDefaults()`، ونشتقّ `seatsRemaining` بـ`computed()`، ونمرّر `() => level` إلى `watch()` للحفاظ على التتبّع التفاعلي.",
-            en: "تفكيك خصائص تفاعلي Vue 3.5 supplies clean defaults without `withDefaults()`, `computed()` derives `seatsRemaining` reactively, and `() => level` preserves tracking inside `watch()`.",
+            en: "reactive props destructuring Vue 3.5 supplies clean defaults without `withDefaults()`, `computed()` derives `seatsRemaining` reactively, and `() => level` preserves tracking inside `watch()`.",
           },
           expectedOutput: `Vue 3 Fundamentals
 المستوى: beginner — المقاعد المتبقية: 12`,
@@ -467,7 +467,7 @@ const category = defineModel<string>("category", { default: "all" });
         },
         prompt: {
           ar: "أنشئ مكوّنًا باسم `CourseRating.vue` يستقبل الخاصيتين `maxStars` (افتراضي `5`) و`readonly` (افتراضي `false`) عبر التفكيك التفاعلي في Vue 3.5، ويدعم `v-model` للقيمة الرقمية عبر `defineModel<number>({ default: 0 })`، ويُطلق حدث `rated` يحمل القيمة الجديدة عند النقر على نجمة.",
-          en: "Build `CourseRating.vue` accepting `maxStars` (default `5`) and `readonly` (default `false`) via تفكيك خصائص تفاعلي Vue 3.5, binding the numeric rating via `defineModel<number>({ default: 0 })`, and emitting a typed `rated` event when a star is clicked.",
+          en: "Build `CourseRating.vue` accepting `maxStars` (default `5`) and `readonly` (default `false`) via reactive props destructuring Vue 3.5, binding the numeric rating via `defineModel<number>({ default: 0 })`, and emitting a typed `rated` event when a star is clicked.",
         },
         requirements: {
           ar: [
@@ -476,7 +476,7 @@ const category = defineModel<string>("category", { default: "all" });
             "أضف سمات إتاحة مناسبة (`aria-label` و`aria-pressed`) لكل زر نجمة.",
           ],
           en: [
-            "Use تفكيك خصائص تفاعلي Vue 3.5 with `defineProps<Props>()` (no `withDefaults()`).",
+            "Use reactive props destructuring Vue 3.5 with `defineProps<Props>()` (no `withDefaults()`).",
             "Guard clicks when `readonly` is `true` and clamp values between `1` and `maxStars`.",
             "Include accessible `aria-label` and `aria-pressed` attributes on each star button.",
           ],

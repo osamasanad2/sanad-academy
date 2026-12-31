@@ -508,7 +508,19 @@ export const rustUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// rust-mental-model-demo.js\n// يحاكي ملكية واستعارة ونقلًا وتحريرًا حتميًا.\nlet owner = { value: "Sara", alive: true };\nfunction borrow(v) { return "hello, " + v.value; }\nconsole.log(borrow(owner));\nconsole.log("owner still valid: " + owner.value);\nlet moved = owner; owner = null; // نقل يبطل أصلي\nconsole.log("moved owner: " + moved.value);\nconsole.log("using owner now would be a compile error in Rust");\n// إسقاط حتمي عند خروج نطاق، بلا GC:\n{ const buffer = new Array(1048576).fill(0);\n  console.log("buffer alive: " + buffer.length + " bytes"); }\nconsole.log("buffer freed at scope exit");\n// Option/Result بدل null/استثناءات:\nfunction findUser(id) { return id === 1 ? { some: "Sara" } : { none: true }; }\nfor (const id of [1, 99]) { const r = findUser(id);\n  console.log("id=" + id + (r.some ? " name=" + r.some : " not found")); }',
+    code: `// rust-mental-model-demo.rs
+// التشغيل: rustc demo.rs -o demo && ./demo   (أو cargo run داخل مشروع)
+fn main() {
+    let name = "سارة";       // متغير ثابت افتراضيًا
+    let mut age = 20;        // mut تعني قابلًا للتغيير صراحة
+    age += 1;
+    println!("Hello, {name}! age next year: {age}");
+    let owned = String::from("sanad");  // ملكية: هذه القيمة مسؤوليتك
+    println!("owned text: {owned} ({} bytes)", owned.len());
+}
+// المخرج المتوقع:
+// Hello, سارة! age next year: 21
+// owned text: sanad (5 bytes)`,
     quiz: [
       {
         questionAr:
@@ -1007,7 +1019,21 @@ export const rustUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// rust-cargo-toolchain-demo.js\n// يحاكي هيكل Cargo وقفل اعتماديات وملفات.\nconsole.log("package: sanad-tool v0.1.0 (edition 2021)");\nfor (const [name, req, locked] of [["serde","1.0","1.0.219"],["tokio","1","1.43.0"]])\n  console.log(name + ": requires " + req + " -> locked " + locked);\nconsole.log("cargo check: types+ownership, no codegen, fast");\nconsole.log("cargo build --release: full optimization, measure perf here only");\nconsole.log("channels: stable (production), beta (preview), nightly (experimental)");',
+    code: `// rust-cargo-toolchain-demo.rs
+// داخل مشروع Cargo: cargo new demo && ضع هذا في src/main.rs ثم cargo run
+// وحده هنا: rustc demo.rs -o demo && ./demo
+fn main() {
+    // Cargo يدير البناء والاعتماديات والاختبارات من ملف Cargo.toml
+    println!("cargo build   -> debug build");
+    println!("cargo build --release -> optimized build");
+    println!("cargo test    -> run tests");
+    println!("edition: 2021+ (set in Cargo.toml)");
+}
+// المخرج المتوقع:
+// cargo build   -> debug build
+// cargo build --release -> optimized build
+// cargo test    -> run tests
+// edition: 2021+ (set in Cargo.toml)`,
     quiz: [
       {
         questionAr:
@@ -1108,11 +1134,11 @@ export const rustUnit1Part1Lessons: CourseLesson[] = [
     titleAr:
       "الأنواع والمتغيرات: ثبات افتراضي وأنواع عددية دقيقة ولا تحويلات خفية",
     titleEn:
-      "Types and variables: ثابت افتراضيًا, precise numeric types, and no hidden conversions",
+      "Types and variables: immutable by default, precise numeric types, and no hidden conversions",
     summaryAr:
       "لغة `Rust` صارمة الأنواع بلا مساومة: كل قيمة لها نوع معلوم وقت الترجمة، والمتغيرات ثابتة (`Immutable`) افتراضيًا حتى تعلن `mut` صراحة، والتحويلات بين الأنواع لا تحدث خفية أبدًا بل بـ`as` أو دوال تحويل آمنة. نتعلم الأنواع العددية الدقيقة — أحجام صحيحة موقعة وغير موقعة وعائمة — والمنطقي والحرفي والسلاسل، والأنواع المركبة: الصفوف (`Tuples`) والمصفوفات (`Arrays`)، والتظليل (`Shadowing`) الذي يميز `Rust` عن غيرها، والتعبيرات مقابل العبارات (`Expressions vs Statements`) التي تجعل كل كتلة قيمة. هذه الصرامة ليست عبئًا بل توثيق قابل للتنفيذ يمنع فئات أخطاء كاملة قبل التشغيل.",
     summaryEn:
-      "Rust is uncompromisingly statically typed: every value has a compile-time-known type, variables are ثابت افتراضيًا until you explicitly declare mut, and conversions between types never happen hidden but via as or safe conversion functions. We learn precise numeric types—signed and unsigned integer sizes and floats—boolean and character and strings, compound types: tuples and arrays, shadowing that distinguishes Rust from others, and expressions versus statements making every block a value. This strictness is not a burden but executable documentation preventing whole error classes before runtime.",
+      "Rust is uncompromisingly statically typed: every value has a compile-time-known type, variables are immutable by default until you explicitly declare mut, and conversions between types never happen hidden but via as or safe conversion functions. We learn precise numeric types—signed and unsigned integer sizes and floats—boolean and character and strings, compound types: tuples and arrays, shadowing that distinguishes Rust from others, and expressions versus statements making every block a value. This strictness is not a burden but executable documentation preventing whole error classes before runtime.",
     duration: "105 دقيقة",
     source: "https://doc.rust-lang.org/book/",
     prerequisitesAr: [
@@ -1146,7 +1172,7 @@ export const rustUnit1Part1Lessons: CourseLesson[] = [
       "`Rust` لغة تعبيرات (`Expression Language`): أغلب البنى تعيد قيمة — كتلة `{ }` تعيد آخر تعبير بلا فاصلة منقوطة، و`if` تعبير يُسند ناتجه، و`match` تعبير، وحتى الحلقات قد تعيد قيمة بـ`break` مع قيمة. العبارة (`Statement`) تنفّذ ولا تعيد، والفاصلة المنقوطة تحوّل التعبير إلى عبارة تلقي قيمته. هذا الأسلوب يقلل المتغيرات المؤقتة والطفرات، ويجعل تدفق القيم واضحًا. الأنواع المركبة الأساسية: صف (`Tuple`) بأنواع مختلفة وفك تجميع بأنماط، ومصفوفة (`Array`) ثابتة الحجم على المكدس بفحص حدود وقت التشغيل يسبب `panic` عند التجاوز بدل فساد ذاكرة.",
     ],
     explanationEn: [
-      "Variables in Rust are ثابت افتراضيًا: let x = 5; cannot be reassigned, and whoever wants change declares let mut x = 5; explicitly. This inverts most languages' default and makes change a visible decision in code, so reviewers read intent instantly and the compiler prevents accidental assignments. Constants (const) are stricter: always annotated type, compile-time-known value, no fixed memory address. Shadowing redeclares the same name with a new value—and possibly type—useful for chained transformations without artificial names, and differs from mut because it truly creates a new variable.",
+      "Variables in Rust are immutable by default: let x = 5; cannot be reassigned, and whoever wants change declares let mut x = 5; explicitly. This inverts most languages' default and makes change a visible decision in code, so reviewers read intent instantly and the compiler prevents accidental assignments. Constants (const) are stricter: always annotated type, compile-time-known value, no fixed memory address. Shadowing redeclares the same name with a new value—and possibly type—useful for chained transformations without artificial names, and differs from mut because it truly creates a new variable.",
       "Numeric types are precise in size and sign: i8 to i128, u8 to u128, isize/usize at platform pointer size, and f32/f64 floats. Defaults are i32 for integers and f64 for floats. Precision means choosing what fits the domain—age in u8? No, it may overflow; element counts in usize; money in integer minor units, never floats. Arithmetic overflow in development builds panics, exposing the bug, and in release wraps silently by default unless you use explicit checked_, saturating_, or wrapping_ functions—in sensitive systems always use the explicit forms.",
       "There are no hidden conversions at all: i32 does not become i64 or f64 automatically; you write as for direct conversion—aware it may truncate—or From for guaranteed-safe conversions, or TryFrom for what may fail, returning Result. This explicitness prevents silent precision loss haunting other languages and makes every conversion a visible review point. Boolean bool accepts no numeric substitutes, char is a full four-byte Unicode scalar value not an ASCII byte, and strings are two types we will detail with ownership: owned heap String and borrowed &str slice.",
       "Rust is an expression language: most constructs return a value—a { } block returns its last expression without semicolon, if is an expression whose result is assigned, match is an expression, even loops can return a value via break with a value. A statement executes and returns nothing, and a semicolon turns an expression into a statement discarding its value. This style reduces temporaries and mutation and clarifies value flow. Basic compound types: a tuple of differing types destructured by patterns, and a fixed-size stack array with runtime bounds checking that panics on overflow instead of corrupting memory.",
@@ -1163,7 +1189,7 @@ export const rustUnit1Part1Lessons: CourseLesson[] = [
             "الثوابت `const` لقيَم المجال الثابتة — حدود وأسعار ومهلات — بنوع معلن وقيمة وقت ترجمة، تُضمّن في كل استخدام. ولاحظ استنتاج الأنواع (`Type Inference`): المترجم يستنتج نوع أغلب المتغيرات من القيمة والاستخدام، فتكتب الإعلانات فقط حيث يلزم التوثيق أو الغموض، كتحويل نص إلى عدد. الاستنتاج قوي لكنه لا يخفي الأنواع؛ هي معلومة دائمًا وقت الترجمة.",
           ],
           en: [
-            "Three ways to handle a name: ثابت افتراضيًا, declared mut changing with same type, and shadowing redeclaring with a new value or type. Shadowing is ideal for input transformations: read text becomes a number under the same name without input_str and input_num, each stage immutable after creation. The practical rule: start immutable, add mut only when logic truly demands it, and prefer shadowing for chained transformations.",
+            "Three ways to handle a name: immutable by default, declared mut changing with same type, and shadowing redeclaring with a new value or type. Shadowing is ideal for input transformations: read text becomes a number under the same name without input_str and input_num, each stage immutable after creation. The practical rule: start immutable, add mut only when logic truly demands it, and prefer shadowing for chained transformations.",
             "Constants const are for fixed domain values—limits, prices, timeouts—with annotated type and compile-time value, inlined at each use. Note type inference: the compiler infers most variables' types from value and use, so you annotate only where documentation or ambiguity requires, such as parsing text to a number. Inference is powerful but hides nothing; types are always compile-time known.",
           ],
         },
@@ -1506,7 +1532,21 @@ export const rustUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// rust-types-variables-demo.js\n// يحاكي ثباتًا وتظليلًا وتحويلات مفحوصة.\nlet x = 5; x = x + 1; // تظليل في Rust: ربط جديد\nconsole.log("shadowed x = " + x);\nlet input = "42"; input = parseInt(input, 10);\nconsole.log("parsed input = " + input + " (now a number)");\nconsole.log("300 as u8 checked -> 255 (no silent truncation)");\nconsole.log("checked_add overflow: None; saturating: 255");\nconst grade = 85 >= 80 ? "B" : "C";\nconsole.log("score=85 grade=" + grade + " (if is an expression)");',
+    code: `// rust-types-variables-demo.rs
+// التشغيل: rustc demo.rs -o demo && ./demo
+fn main() {
+    let count: u32 = 42;          // نوع صريح: عدد غير سالب 32 بت
+    let price: f64 = 19.99;
+    let is_student: bool = true;
+    let letter: char = 'س';       // حرف يونيكود كامل
+    let converted = count as f64; // لا تحويلات خفية: as صريحة
+    println!("count={count} price={price} student={is_student} letter={letter}");
+    println!("count as f64 = {converted}");
+    // let bad: u8 = 300; // خطأ ترجمة: القيمة لا تتسع في u8
+}
+// المخرج المتوقع:
+// count=42 price=19.99 student=true letter=س
+// count as f64 = 42`,
     quiz: [
       {
         questionAr:

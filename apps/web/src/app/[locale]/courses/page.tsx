@@ -88,7 +88,7 @@ export default async function CoursesPage() {
                       >
                         <div className="flex items-center justify-between gap-3">
                           <span className="rounded-md bg-surface-strong px-2.5 py-1 font-mono text-xs font-bold text-foreground-subtle">
-                            {course.code}
+                            <bdi dir="ltr">{course.code}</bdi>
                           </span>
                           <span
                             className={`rounded-md px-2.5 py-1 text-xs font-bold ${statusStyle[course.status]}`}

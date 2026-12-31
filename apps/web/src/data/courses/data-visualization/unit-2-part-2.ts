@@ -151,7 +151,7 @@ export const dataVisualizationUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            'pairs = sorted(zip(shares, labels))\nfig, ax = plt.subplots()\nbars = ax.barh([p[1] for p in pairs], [p[0] for p in pairs],\n               color="#2a7f62")\nax.bar_label(bars, fmt="%g%%")\nax.set_xlabel("Share of items sold (%)")\nax.set_title("Coffee is half of sales")\nfig.savefig("share-bars.png")\nprint("saved share-bars.png")',
+            "import matplotlib.pyplot as plt\nlabels = [\"Coffee\", \"Tea\", \"Juice\"]\nshares = [50, 30, 20]\npairs = sorted(zip(shares, labels))\nfig, ax = plt.subplots()\nbars = ax.barh([p[1] for p in pairs], [p[0] for p in pairs],\n               color=\"#2a7f62\")\nax.bar_label(bars, fmt=\"%g%%\")\nax.set_xlabel(\"Share of items sold (%)\")\nax.set_title(\"Coffee is half of sales\")\nfig.savefig(\"share-bars.png\")\nprint(\"saved share-bars.png\")",
           explanation: {
             ar: "(1) ترتيب الحصص تصاعديًا للأفقي. (2) لوحة ومحاور. (3)(4) أعمدة أفقية مرتبة. (5) نسب عند نهاية الأعمدة. (6) وحدة النسبة. (7) عنوان نتيجة. (8) حفظ. (9) تأكيد.",
             en: "(1) Sort shares ascending for horizontal. (2) Figure/axes. (3)(4) Sorted horizontal bars. (5) Percents at bar ends. (6) Percent unit. (7) Result title. (8) Save. (9) Confirm.",
@@ -177,7 +177,7 @@ export const dataVisualizationUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            'branches = ["Branch A (n=90)", "Branch B (n=90)"]\ncoffee_pct = [67, 44]\ntea_pct = [33, 56]\nfig, ax = plt.subplots()\nax.barh(branches, coffee_pct, label="Coffee", color="#2a7f62")\nax.barh(branches, tea_pct, left=coffee_pct, label="Tea",\n        color="#e0a458")\nax.set_xlabel("Share (%)")\nax.legend()\nax.set_title("Sales mix by branch")\nfig.savefig("share-stacked.png")\nprint("saved share-stacked.png")',
+            "import matplotlib.pyplot as plt\nbranches = [\"Branch A (n=90)\", \"Branch B (n=90)\"]\ncoffee_pct = [67, 44]\ntea_pct = [33, 56]\nfig, ax = plt.subplots()\nax.barh(branches, coffee_pct, label=\"Coffee\", color=\"#2a7f62\")\nax.barh(branches, tea_pct, left=coffee_pct, label=\"Tea\",\n        color=\"#e0a458\")\nax.set_xlabel(\"Share (%)\")\nax.legend()\nax.set_title(\"Sales mix by branch\")\nfig.savefig(\"share-stacked.png\")\nprint(\"saved share-stacked.png\")",
           explanation: {
             ar: "(1) فرعان مع حجم كل منهما. (2)(3) نسب القهوة والشاي تجمع 100 لكل فرع. (4) لوحة ومحاور. (5) جزء القهوة من اليسار. (6)(7) الشاي بعده بـleft. (8) وحدة النسبة. (9) وسيلة إيضاح. (10) عنوان. (11) حفظ. (12) تأكيد.",
             en: "(1) Branches with sizes. (2)(3) Coffee/tea percents summing to 100 each. (4) Figure/axes. (5) Coffee part from left. (6)(7) Tea after it via left. (8) Percent unit. (9) Legend. (10) Title. (11) Save. (12) Confirm.",
@@ -577,7 +577,7 @@ export const dataVisualizationUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            'lon = [31.2, 31.4, 30.1, 32.0]\nlat = [30.0, 30.2, 29.9, 31.1]\nsales = [90, 50, 70, 40]\nfig, ax = plt.subplots()\nax.scatter(lon, lat, s=[v * 3 for v in sales],\n           color="#2a7f62", alpha=0.6)\nax.set_xlabel("Longitude")\nax.set_ylabel("Latitude")\nax.set_title("Branch locations, size = sales")\nfig.savefig("map-points.png")\nprint("branches:", len(lon))',
+            "import matplotlib.pyplot as plt\nlon = [31.2, 31.4, 30.1, 32.0]\nlat = [30.0, 30.2, 29.9, 31.1]\nsales = [90, 50, 70, 40]\nfig, ax = plt.subplots()\nax.scatter(lon, lat, s=[v * 3 for v in sales],\n           color=\"#2a7f62\", alpha=0.6)\nax.set_xlabel(\"Longitude\")\nax.set_ylabel(\"Latitude\")\nax.set_title(\"Branch locations, size = sales\")\nfig.savefig(\"map-points.png\")\nprint(\"branches:\", len(lon))",
           explanation: {
             ar: "(1) خطوط طول الفروع. (2) خطوط عرضها. (3) مبيعات كل فرع. (4) لوحة ومحاور. (5)(6) نقاط بحجم متناسب مع المبيعات وشفافية. (7)(8) اسما الإحداثيات. (9) عنوان يشرح الحجم. (10) حفظ. (11) عدد الفروع.",
             en: "(1) Branch longitudes. (2) Latitudes. (3) Each branch's sales. (4) Figure/axes. (5)(6) Points sized by sales with transparency. (7)(8) Coordinate labels. (9) Title explaining size. (10) Save. (11) Branch count.",
@@ -971,7 +971,7 @@ export const dataVisualizationUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            'branches = {\n    "A": [10, 12, 15, 14],\n    "B": [20, 19, 22, 25],\n    "C": [5, 7, 6, 9],\n    "D": [12, 12, 13, 13],\n}\nfig, axes = plt.subplots(2, 2, sharex=True, sharey=True)\nfor ax, (name, values) in zip(axes.flat, branches.items()):\n    ax.plot(values, marker="o", color="#2a7f62")\n    ax.set_title(f"Branch {name}")\nfig.suptitle("Weekly sales by branch (shared scale)")\nfig.tight_layout()\nfig.savefig("small-multiples.png")\nprint("saved small-multiples.png")',
+            "import matplotlib.pyplot as plt\nbranches = {\n    \"A\": [10, 12, 15, 14],\n    \"B\": [20, 19, 22, 25],\n    \"C\": [5, 7, 6, 9],\n    \"D\": [12, 12, 13, 13],\n}\nfig, axes = plt.subplots(2, 2, sharex=True, sharey=True)\nfor ax, (name, values) in zip(axes.flat, branches.items()):\n    ax.plot(values, marker=\"o\", color=\"#2a7f62\")\n    ax.set_title(f\"Branch {name}\")\nfig.suptitle(\"Weekly sales by branch (shared scale)\")\nfig.tight_layout()\nfig.savefig(\"small-multiples.png\")\nprint(\"saved small-multiples.png\")",
           explanation: {
             ar: "(1) قاموس فروع. (2)-(5) قيم كل فرع أسبوعيًا. (6) إغلاق. (7) شبكة لوحات 2×2 بمقاييس موحدة. (8) حلقة على اللوحات والفروع معًا. (9) خط كل فرع. (10) عنوان لوحته. (11) عنوان عام يذكر توحيد المقياس. (12) منع قص. (13) حفظ. (14) تأكيد.",
             en: "(1) Branch dictionary. (2)-(5) Weekly values per branch. (6) Close. (7) 2×2 panels, shared scales. (8) Loop panels and branches together. (9) Each branch line. (10) Panel title. (11) Overall title noting shared scale. (12) Prevent clipping. (13) Save. (14) Confirm.",
@@ -997,7 +997,7 @@ export const dataVisualizationUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            'products = ["A","B","C","D","E"]\nshares = [30, 25, 20, 15, 10]\npairs = sorted(zip(shares, products))\ncolors = ["#c9c9c9"] * 4 + ["#2a7f62"]\nfig, ax = plt.subplots()\nbars = ax.barh([p[1] for p in pairs], [p[0] for p in pairs],\n               color=colors)\nax.bar_label(bars, fmt="%g%%")\nax.set_title("Product A leads with 30% of sales")\nax.set_xlabel("Share (%)")\nfig.savefig("remake.png")\nprint("saved remake.png")',
+            "import matplotlib.pyplot as plt\nproducts = [\"A\",\"B\",\"C\",\"D\",\"E\"]\nshares = [30, 25, 20, 15, 10]\npairs = sorted(zip(shares, products))\ncolors = [\"#c9c9c9\"] * 4 + [\"#2a7f62\"]\nfig, ax = plt.subplots()\nbars = ax.barh([p[1] for p in pairs], [p[0] for p in pairs],\n               color=colors)\nax.bar_label(bars, fmt=\"%g%%\")\nax.set_title(\"Product A leads with 30% of sales\")\nax.set_xlabel(\"Share (%)\")\nfig.savefig(\"remake.png\")\nprint(\"saved remake.png\")",
           explanation: {
             ar: "(1)(2) منتجات وحصصها. (3) ترتيب تصاعدي للأفقي. (4) رمادي للكل وقوي للأعلى أخيرًا. (5) لوحة ومحاور. (6)(7) أعمدة مرتبة مبرزة. (8) نسب عند النهايات. (9) عنوان نتيجة. (10) وحدة. (11) حفظ. (12) تأكيد.",
             en: "(1)(2) Products and shares. (3) Ascending sort for horizontal. (4) Gray all, strong for top last. (5) Figure/axes. (6)(7) Sorted highlighted bars. (8) Percents at ends. (9) Result title. (10) Unit. (11) Save. (12) Confirm.",

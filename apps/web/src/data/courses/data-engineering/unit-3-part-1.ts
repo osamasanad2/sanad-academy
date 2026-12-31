@@ -66,12 +66,12 @@ export const dataEngineeringUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "def test_clean_row():\n    assert clean_row({'sale_date':'2026-12-27','amount':'150.00','product':' Book '})['amount'] == Decimal('150.00')\n    assert clean_row({'sale_date':'2026-12-27','amount':None,'product':'Book'}) is None\n    assert clean_row({'sale_date':'2026-12-27','amount':'-50.00','product':'Book'})['amount'] == Decimal('-50.00')",
+            "# Toy stand-ins so this sketch runs on its own; production swaps in the real service.\nfrom decimal import Decimal\ndef clean_row(row):\n    if row[\"amount\"] is None: return None\n    return {**row, \"amount\": Decimal(row[\"amount\"]), \"product\": row[\"product\"].strip()}\ndef test_clean_row():\n    assert clean_row({'sale_date':'2026-12-27','amount':'150.00','product':' Book '})['amount'] == Decimal('150.00')\n    assert clean_row({'sale_date':'2026-12-27','amount':None,'product':'Book'}) is None\n    assert clean_row({'sale_date':'2026-12-27','amount':'-50.00','product':'Book'})['amount'] == Decimal('-50.00')\ntest_clean_row()\nprint(\"1 passed\")",
           explanation: {
             ar: "(1) دالة اختبار pytest. (2) صف سليم مبلغه عشري دقيق. (3) فارغ يعيد None قرارًا موثقًا. (4) مرتجع سالب يبقى حقيقة عمل لا يحذف. ثلاث حالات تحرس قاعدة التنظيف كلها.",
             en: "(1) A pytest test function. (2) Good row, exact decimal amount. (3) Null returns None, documented decision. (4) Negative refund stays as business truth. Three cases guard the whole cleaning rule.",
           },
-          expectedOutput: "3 passed in 0.02s",
+          expectedOutput: "1 passed",
         },
         table: {
           title: {

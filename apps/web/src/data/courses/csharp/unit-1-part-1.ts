@@ -8,9 +8,9 @@ export const csharpUnit1Part1Lessons: CourseLesson[] = [
     titleEn:
       "University start in C#: programming basics, installation, Hello World, variables and types",
     summaryAr:
-      "يبدأ الدرس بداية جامعية: أساسيات البرمجة، ثم تثبيت اللغة والمحرر، ثم أول كود Hello World، ثم المتغيرات وأنواعها بالتفصيل، قبل أي موضوع متقدم. مدخل دورة `C#` في مجال اللغات (`Languages Domain`)، لغة المسارات التي تبني منتجات كاملة فوق منصة `.NET`: تطبيقات المؤسسات والخلفية (`Enterprise` و`Backend`) بـ`ASP.NET Core`، وتطبيقات سطح المكتب والهاتف، والألعاب بمحرك `Unity` حيث `C#` لغته الأولى. من جاء من `Java` سيجد عقدًا مألوفًا — آلة افتراضية وجمع قمامة وأنواعًا صارمة — لكن بفروق جوهرية سنقارنها بصدق: أنواع قيمة حقيقية (`Value Types`) لا صناديق مخفية، وخصائص وأحداث وتفويضات في قلب اللغة، ومنصة واحدة مفتوحة المصدر تعمل على لينكس وويندوز و`macOS`. نبني هنا النموذج الذهني الذي يفسّر كل ما يأتي: كيف يتحول كودك إلى لغة وسيطة (`IL`) ثم إلى شيفرة آلة عبر `JIT` أو `AOT`، وكيف يدير جامع القمامة (`GC`) الذاكرة بأجياله، ولماذا الفرق بين نوع القيمة ونوع المرجع هو أهم قرار تصميم يومي في `C#`.",
+      "تنبيه إصدار (تحقق 29 ديسمبر 2026): محتوى هذا الكورس مكتوب على .NET 8/9، وقد انتهى دعم كليهما في 10 نوفمبر 2026؛ الإصدارات المدعومة هي .NET 10 (LTS) و.NET 11 (STS) حتى 14 نوفمبر 2028. ثبّت .NET 10 LTS واستهدف net10.0 في مشاريعك الجديدة، والمفاهيم والأمثلة هنا تنطبق عليه. ملاحظة: .NET 9 كان إصدار STS لا LTS. يبدأ الدرس بداية جامعية: أساسيات البرمجة، ثم تثبيت اللغة والمحرر، ثم أول كود Hello World، ثم المتغيرات وأنواعها بالتفصيل، قبل أي موضوع متقدم. مدخل دورة `C#` في مجال اللغات (`Languages Domain`)، لغة المسارات التي تبني منتجات كاملة فوق منصة `.NET`: تطبيقات المؤسسات والخلفية (`Enterprise` و`Backend`) بـ`ASP.NET Core`، وتطبيقات سطح المكتب والهاتف، والألعاب بمحرك `Unity` حيث `C#` لغته الأولى. من جاء من `Java` سيجد عقدًا مألوفًا — آلة افتراضية وجمع قمامة وأنواعًا صارمة — لكن بفروق جوهرية سنقارنها بصدق: أنواع قيمة حقيقية (`Value Types`) لا صناديق مخفية، وخصائص وأحداث وتفويضات في قلب اللغة، ومنصة واحدة مفتوحة المصدر تعمل على لينكس وويندوز و`macOS`. نبني هنا النموذج الذهني الذي يفسّر كل ما يأتي: كيف يتحول كودك إلى لغة وسيطة (`IL`) ثم إلى شيفرة آلة عبر `JIT` أو `AOT`، وكيف يدير جامع القمامة (`GC`) الذاكرة بأجياله، ولماذا الفرق بين نوع القيمة ونوع المرجع هو أهم قرار تصميم يومي في `C#`.",
     summaryEn:
-      "Starts university-style: programming basics, installing the language and editor, your first Hello World, then variables and their types in detail, before any advanced topic. The entry to the C# course in the languages domain, serving the paths that build complete products on the .NET platform: enterprise and backend applications with ASP.NET Core, desktop and mobile apps, and games with the Unity engine where C# is the first language. Coming from Java you will find a familiar contract—a virtual machine, garbage collection, strict types—but with essential differences we compare honestly: real value types rather than hidden boxes, properties, events, and delegates at the language core, and one open-source platform running on Linux, Windows, and macOS. Here we build the mental model that explains everything ahead: how your code becomes intermediate language (IL) then machine code via JIT or AOT, how the garbage collector (GC) manages memory in generations, and why the value-type versus reference-type distinction is the most important daily design decision in C#.",
+      "Version notice (checked 29 December 2026): this course was written on .NET 8/9, and support for both ended on 10 November 2026; the supported releases are .NET 10 (LTS) and .NET 11 (STS) until 14 November 2028. Install .NET 10 LTS and target net10.0 in new projects; the concepts and examples here apply to it. Note: .NET 9 was an STS release, not LTS. Starts university-style: programming basics, installing the language and editor, your first Hello World, then variables and their types in detail, before any advanced topic. The entry to the C# course in the languages domain, serving the paths that build complete products on the .NET platform: enterprise and backend applications with ASP.NET Core, desktop and mobile apps, and games with the Unity engine where C# is the first language. Coming from Java you will find a familiar contract—a virtual machine, garbage collection, strict types—but with essential differences we compare honestly: real value types rather than hidden boxes, properties, events, and delegates at the language core, and one open-source platform running on Linux, Windows, and macOS. Here we build the mental model that explains everything ahead: how your code becomes intermediate language (IL) then machine code via JIT or AOT, how the garbage collector (GC) manages memory in generations, and why the value-type versus reference-type distinction is the most important daily design decision in C#.",
     duration: "135 دقيقة",
     source: "https://learn.microsoft.com/en-us/dotnet/standard/clr",
     prerequisitesAr: [
@@ -45,7 +45,7 @@ export const csharpUnit1Part1Lessons: CourseLesson[] = [
     ],
     explanationEn: [
       ".NET is not a language but a **platform**: C# on top, a huge base class library (BCL) with collections, networking, files, and cryptography, and a runtime (CLR) that executes code and manages memory, safety, and threads. When you compile your project the compiler does not produce machine code, but intermediate language (IL) stored in an assembly (.dll) with metadata describing every type and method. At run time a just-in-time compiler (JIT) turns each method into native machine code on its first call, optimized for exactly your CPU, and caches the result in memory. The modern alternative is ahead-of-time compilation (Native AOT), producing a single fast-starting native executable with no JIT, at the cost of restrictions on reflection and runtime code generation. This split between the first and second compilation is what lets one assembly run on Linux, Windows, and different CPUs without rebuilding.",
-      "Memory in .NET is managed: reference objects live on a managed heap, and the garbage collector (GC) tracks what is still reachable from roots such as local and static variables, freeing the rest automatically. The collector's intelligence is **generations**: new objects are born in generation 0, most die young and are collected quickly and cheaply, and survivors are promoted to generations 1 and 2 where collection is rarer and broader. That is why allocating small temporary objects in C# is very cheap, contrary to C++ intuition, while huge long-lived objects on the heap الكائنات الكبيرة (LOH) are what actually pressure performance. But 'managed' does not mean 'no responsibility': unmanaged resources such as files and sockets need deterministic release via IDisposable and using, and reference leaks—a cache growing without bound or an event subscription never removed—keep objects alive despite being logically dead.",
+      "Memory in .NET is managed: reference objects live on a managed heap, and the garbage collector (GC) tracks what is still reachable from roots such as local and static variables, freeing the rest automatically. The collector's intelligence is **generations**: new objects are born in generation 0, most die young and are collected quickly and cheaply, and survivors are promoted to generations 1 and 2 where collection is rarer and broader. That is why allocating small temporary objects in C# is very cheap, contrary to C++ intuition, while huge long-lived objects on the heap large objects (LOH) are what actually pressure performance. But 'managed' does not mean 'no responsibility': unmanaged resources such as files and sockets need deterministic release via IDisposable and using, and reference leaks—a cache growing without bound or an event subscription never removed—keep objects alive despite being logically dead.",
       "The most important difference from Java and Python is that C# has an explicit **dual type system**. Value types (struct, int, double, bool, DateTime) carry their value directly in place: assignment copies, comparison is by value, and there is no separate identity and no null by default. Reference types (class, string, arrays) carry a reference to an object on the heap: assignment shares the same object, mutation is seen by everyone holding the reference, and null is a possibility to handle. In Java everything except primitives is a reference, so coordinates, dates, and amounts are trapped in heap objects or boxed; in C# you design a small struct living on the stack or inside another object with no allocation and no GC pressure, the foundation of entire modern high-performance libraries. The price is choosing the right kind deliberately: a large struct copied often can be slower than a class, and a mutable struct is a well-known semantic trap.",
       "An honest comparison with Java starts by admitting the similarity: both are managed-memory, strictly typed languages with a virtual machine (CLR vs JVM), intermediate language (IL vs bytecode), mature garbage collection, and huge enterprise libraries. C# leads linguistically in concrete places: real value types with Span<T> for allocation-free performance, properties, events, and delegates at the language core rather than external patterns, LINQ for unified querying, async/await born here and adopted elsewhere, and nullable reference types catching null errors at compile time. Java leads in the breadth of its open ecosystem, the variety of big-data libraries, and its presence in untouchable legacy enterprise systems. Modern .NET itself—unified since .NET 5, with .NET 8 and .NET 9 as long-term and standard support releases—is open source and cross-platform, and its Windows-bound era is over; judging it by memories of the old .NET Framework means judging a platform that no longer exists.",
     ],
@@ -217,7 +217,7 @@ readonly record struct Point(int X, int Y);
 class Person(string name) { public string Name { get; set; } = name; }`,
           explanation: {
             ar: "نسخ القيمة مستقل فلا يتأثر الأصل، ونسخ المرجع يشارك الكائن فيراه الطرفان، و`int?` يجعل غياب القيمة حالة صريحة في النوع نفسه.",
-            en: "A نسخ قيمة is independent so the original is unaffected, a reference copy shares the object so both sides see mutation, and int? makes absence of value an explicit state in the type itself.",
+            en: "A value copy is independent so the original is unaffected, a reference copy shares the object so both sides see mutation, and int? makes absence of value an explicit state in the type itself.",
           },
           expectedOutput:
             "a=Point { X = 3, Y = 4 } b=Point { X = 99, Y = 4 } equal=False, then p1=Sara Ahmed sameObject=True, then maybe has value: False.",
@@ -246,7 +246,7 @@ class Person(string name) { public string Name { get; set; } = name; }`,
           ],
           en: [
             "When you build a project, the C# compiler translates your source to IL and metadata inside a .dll, with no processor-specific code. At run time the CLR loads the assembly, verifies type safety, and the JIT compiles each method on first call into machine code optimized for your CPU, so you pay a small one-time compilation cost for optimizations that know the actual runtime environment. Tiered compilation speeds startup with a quick first pass, then recompiles hot methods with full optimization. When instant startup or a single executable is the priority—command-line tools, small containers—you choose Native AOT, compiling everything ahead and dropping the JIT, in exchange for giving up runtime code generation and restricting reflection. It is a deployment decision, not a language decision, and the same code usually serves both.",
-            "In memory, allocation on the managed heap is surprisingly fast: a pointer bumps through a contiguous block, with no free-list searching as in C allocators. New objects sit in generation 0, whose collection is cheap and frequent, and survivors are promoted. Your real problem is not allocation but **survival**: long-lived objects promote to generation 2 where collection is broad and costly, and huge objects over 85 KB go to the heap الكائنات الكبيرة, collected rarely and prone to fragmentation. So modern .NET performance is the art of reducing long-lived allocations, not avoiding every allocation: Span<T>, ArrayPool<T>, and buffer pooling are tools you will meet in performance units. The table below summarizes daily journey and memory decisions.",
+            "In memory, allocation on the managed heap is surprisingly fast: a pointer bumps through a contiguous block, with no free-list searching as in C allocators. New objects sit in generation 0, whose collection is cheap and frequent, and survivors are promoted. Your real problem is not allocation but **survival**: long-lived objects promote to generation 2 where collection is broad and costly, and huge objects over 85 KB go to the heap large objects, collected rarely and prone to fragmentation. So modern .NET performance is the art of reducing long-lived allocations, not avoiding every allocation: Span<T>, ArrayPool<T>, and buffer pooling are tools you will meet in performance units. The table below summarizes daily journey and memory decisions.",
           ],
         },
         code: {
@@ -293,7 +293,7 @@ Console.WriteLine($"Total managed memory: {GC.GetTotalMemory(false) / 1024} KB")
               cellsEn: [
                 "Long-lived server application",
                 "JIT with tiered compilation",
-                "Full optimization of hot methods after brief إحماء",
+                "Full optimization of hot methods after brief warm-up",
                 "The default choice; do nothing special",
               ],
             },
@@ -349,7 +349,7 @@ Console.WriteLine($"Total managed memory: {GC.GetTotalMemory(false) / 1024} KB")
               cellsEn: [
                 "Huge repeatedly used buffer",
                 "Pooling and Span<T>",
-                "Avoids the heap الكائنات الكبيرة and its fragmentation",
+                "Avoids the heap large objects and its fragmentation",
                 "Rent from ArrayPool<T> and return; do not allocate each time",
               ],
             },
@@ -621,44 +621,19 @@ class Enemy(string id, Vec3 spawn)
       },
     ],
     playgroundMode: "readonly",
-    code: `// csharp-mental-model-dotnet-demo.js
-// يحاكي دلالات القيمة مقابل المرجع، وخط JIT، وGC الأجيال.
+    code: `// csharp-mental-model-dotnet-demo.cs
+// الإعداد مرة واحدة: dotnet new console -n Demo && cd Demo
+// ضع هذا في Program.cs ثم: dotnet run   (ثبّت .NET 10 LTS)
+string name = "سارة";
+int age = 20;
+age++;
+Console.WriteLine($"Hello, {name}! age next year: {age}");
+int count = default; // القيمة الافتراضية للعدد: 0
+Console.WriteLine($"default int: {count}");
 
-// نوع قيمة: الإسناد ينسخ البيانات.
-const pointA = { x: 3, y: 4 };
-const pointB = { x: pointA.x, y: pointA.y };
-pointB.x = 99;
-console.log("نسخ قيمة: a.x=" + pointA.x + " b.x=" + pointB.x + " (independent)");
-
-// نوع مرجع: الإسناد يشارك كائن الـheap.
-const person1 = { name: "Sara" };
-const person2 = person1;
-person2.name = "Sara Ahmed";
-console.log("reference copy: p1.name=" + person1.name + " (shared)");
-
-// خط التجميع: مصدر -> تجميع IL -> JIT/AOT -> كود آلة.
-const pipeline = [
-  ["C# source", "compiler checks types, emits IL + metadata"],
-  ["Assembly .dll", "portable across OS and CPU"],
-  ["JIT at runtime", "machine code for this CPU, tiered optimization"],
-  ["Native AOT (alt)", "single native file, instant startup, no JIT"],
-];
-for (const stage of pipeline) {
-  console.log(stage[0] + ": " + stage[1]);
-}
-
-// GC الأجيال: أغلب الكائنات تموت صغيرة في Gen 0.
-let allocated = 0;
-let survived = 0;
-const kept = [];
-for (let i = 0; i < 100000; i++) {
-  const temp = { id: i };
-  allocated++;
-  if (i % 25000 === 0) { kept.push(temp); survived++; }
-}
-console.log("allocated=" + allocated + " survived to promote=" + survived);
-console.log("Gen0 collection is cheap; long-lived survivors cost more.");
-console.log("Boxing warning: struct -> object allocates a heap copy.");`,
+// المخرج المتوقع:
+// Hello, سارة! age next year: 21
+// default int: 0`,
     quiz: [
       {
         questionAr:
@@ -695,7 +670,7 @@ console.log("Boxing warning: struct -> object allocates a heap copy.");`,
           "تجميع `IL` فقط دون وقت تشغيل؛ التنفيذي يترجم نفسه",
         ],
         optionsEn: [
-          "Native AOT; one native file and instant startup with no JIT إحماء",
+          "Native AOT; one native file and instant startup with no JIT warm-up",
           "Framework-dependent deployment; fewer files on disk",
           "Disable tiered compilation; faster startup with immediate full optimization",
           "Ship IL only with no runtime; the executable compiles itself",
@@ -704,7 +679,7 @@ console.log("Boxing warning: struct -> object allocates a heap copy.");`,
         explanationAr:
           "أدوات قصيرة العمر تدفع كلفة إحماء `JIT` دون أن تجني تحسينه المستدام؛ `AOT` يترجم مسبقًا في ملف واحد سريع الإقلاع.",
         explanationEn:
-          "Short-lived tools pay JIT إحماء cost without harvesting sustained optimization; AOT compiles ahead into one fast-starting file.",
+          "Short-lived tools pay JIT warm-up cost without harvesting sustained optimization; AOT compiles ahead into one fast-starting file.",
       },
       {
         questionAr:
@@ -791,14 +766,14 @@ console.log("Boxing warning: struct -> object allocates a heap copy.");`,
       "Run the build, run, and test loop, add and restore a NuGet package, and pin the SDK version with global.json.",
     ],
     explanationAr: [
-      "كل عمل `.NET` يبدأ من **حزمة التطوير** (`SDK`): مترجم `C#` وأداة `dotnet` وقوالب المشاريع ومكتبات الاستهداف ووقت التشغيل معًا. ثبّت إصدار دعم طويل (`LTS`) مثل `.NET 8` أو الأحدث المستقر، وتجنب الخلط بينه وبين وقت التشغيل وحده الذي يشغّل التطبيقات ولا يبنيها. تحقق بـ`dotnet --info` لترى الإصدارات المثبتة ومساراتها، وبـ`dotnet --list-sdks` حين تتعدد الإصدارات على جهازك — وهو أمر طبيعي لأن مشاريع مختلفة تستهدف إصدارات مختلفة. أداة `dotnet` نفسها بوابة موحدة: `new` للإنشاء من قوالب، و`build` للترجمة، و`run` للبناء والتشغيل، و`test` للاختبارات، و`add package` للحزم، و`publish` للنشر. المحررات الرسومية كـ`Visual Studio` و`VS Code` تستدعي هذه الأوامر ذاتها خلف أزرارها؛ من يتقن سطر الأوامر يفهم ما يفعله المحرر ويشخّص أعطاله، ومن يعتمد الأزرار وحدها يعجز عند أول خطأ غامض.",
-      "وحدة البناء هي **المشروع** (`Project`) يصفه ملف `csproj` بصيغة `XML` مقروءة ومختصرة في `SDK` الحديث: خاصية `TargetFramework` تحدد المنصة المستهدفة مثل `net8.0`، و`Nullable` تفعّل فحص العدم وقت الترجمة، و`ImplicitUsings` تستورد فضاءات شائعة تلقائيًا، وعناصر `PackageReference` و`ProjectReference` تعلن اعتماديات الحزم والمشاريع. لاحظ ما غاب: لا قائمة ملفات مصدرية، فالمشروع يضمّن كل ملفات `.cs` تحت مجلده افتراضيًا بنمط التضمين الشامل (`Globbing`)، وهو تبسيط هائل عن ملفات المشاريع القديمة. وفوق المشاريع يقف **الحل** (`Solution`) ملفًا منظمًا يجمع مشاريع مترابطة — تطبيقًا ومكتبة واختبارات — لتبنى وتُفتح معًا، دون أن يكون وحدة نشر بذاته. مرجع المشروع (`Project Reference`) يربط مكتبتك بتطبيقك فيبنى بالترتيب الصحيح وتُحل أنواعه وقت الترجمة، وهو أساس تقسيم أي نظام حقيقي إلى طبقات.",
+      "كل عمل `.NET` يبدأ من **حزمة التطوير** (`SDK`): مترجم `C#` وأداة `dotnet` وقوالب المشاريع ومكتبات الاستهداف ووقت التشغيل معًا. ثبّت إصدار الدعم الطويل الحالي `.NET 10` (`LTS`؛ انتهى دعم `.NET 8` و`.NET 9` في 10 نوفمبر 2026)، وتجنب الخلط بينه وبين وقت التشغيل وحده الذي يشغّل التطبيقات ولا يبنيها. تحقق بـ`dotnet --info` لترى الإصدارات المثبتة ومساراتها، وبـ`dotnet --list-sdks` حين تتعدد الإصدارات على جهازك — وهو أمر طبيعي لأن مشاريع مختلفة تستهدف إصدارات مختلفة. أداة `dotnet` نفسها بوابة موحدة: `new` للإنشاء من قوالب، و`build` للترجمة، و`run` للبناء والتشغيل، و`test` للاختبارات، و`add package` للحزم، و`publish` للنشر. المحررات الرسومية كـ`Visual Studio` و`VS Code` تستدعي هذه الأوامر ذاتها خلف أزرارها؛ من يتقن سطر الأوامر يفهم ما يفعله المحرر ويشخّص أعطاله، ومن يعتمد الأزرار وحدها يعجز عند أول خطأ غامض.",
+      "وحدة البناء هي **المشروع** (`Project`) يصفه ملف `csproj` بصيغة `XML` مقروءة ومختصرة في `SDK` الحديث: خاصية `TargetFramework` تحدد المنصة المستهدفة مثل `net10.0` (أمثلة الكورس الأصلية على `net8.0`)، و`Nullable` تفعّل فحص العدم وقت الترجمة، و`ImplicitUsings` تستورد فضاءات شائعة تلقائيًا، وعناصر `PackageReference` و`ProjectReference` تعلن اعتماديات الحزم والمشاريع. لاحظ ما غاب: لا قائمة ملفات مصدرية، فالمشروع يضمّن كل ملفات `.cs` تحت مجلده افتراضيًا بنمط التضمين الشامل (`Globbing`)، وهو تبسيط هائل عن ملفات المشاريع القديمة. وفوق المشاريع يقف **الحل** (`Solution`) ملفًا منظمًا يجمع مشاريع مترابطة — تطبيقًا ومكتبة واختبارات — لتبنى وتُفتح معًا، دون أن يكون وحدة نشر بذاته. مرجع المشروع (`Project Reference`) يربط مكتبتك بتطبيقك فيبنى بالترتيب الصحيح وتُحل أنواعه وقت الترجمة، وهو أساس تقسيم أي نظام حقيقي إلى طبقات.",
       "أول برنامج حديث يبدأ **بعبارات عليا** (`Top-Level Statements`): تكتب التعليمات مباشرة في `Program.cs` دون صنف ولا دالة `Main` ظاهرة، والمترجم يولّد نقطة الدخول خلف الكواليس، ومتغير `args` متاح تلقائيًا لوسائط سطر الأوامر. هذا اختصار تعليمي وعملي للأدوات الصغيرة، لكن افهم حدوده: ملف واحد فقط في المشروع يحمل عبارات عليا، والأنواع المعلنة بعده تأتي أسفل الملف، والمشاريع الكبيرة تعود غالبًا إلى `Main` صريحة لتنظيم بدء التشغيل وحقن الاعتماديات. أما **فضاءات الأسماء** (`Namespaces`) فهي تنظيم منطقي للأنواع يمنع تصادم الأسماء: `System.Console` و`MyApp.Console` نوعان مختلفان بفضل فضاءيهما، وتستوردها بـ`using` أو تؤهل الاسم كاملًا. فضاء الأسماء على مستوى الملف (`File-Scoped Namespace`) بصيغة `namespace MyApp;` هو الأسلوب الحديث الذي يوفّر مستوى إزاحة كاملًا، واتفاقية التسمية أن يعكس الفضاء بنية المجلدات واسم المشروع.",
       "دورة العمل اليومية ثلاثية: `dotnet build` يترجم ويبلّغ الأخطاء والتحذيرات برموز مثل `CS0103` تبحث بها في التوثيق، و`dotnet run` يبني ثم يشغّل ممررًا الوسائط بعد `--`، و`dotnet test` يكتشف مشاريع الاختبار ويشغّلها ويبلّغ النتائج. الاعتماديات الخارجية تأتي من **حزم `NuGet`**: `dotnet add package` يضيف مرجعًا بإصدار محدد إلى `csproj`، والاستعادة (`Restore`) تنزّل الحزم واعتمادياتها إلى ذاكرة محلية وتولّد ملف أصول يثبّت ما حُلّ فعلًا. احذر الحزم مجهولة المصدر: الحزمة كود يعمل بصلاحيات تطبيقك، فاختر مشهورة محدثة وراجع ناشرها وعدد تنزيلاتها. وأخيرًا `global.json` في جذر المستودع يثبّت إصدار `SDK` الذي يبني به الفريق كله، فينهي مأساة «يبنى عندي ولا يبنى عندك» بسبب اختلاف الإصدارات، وهو عادة مهنية من أول مشروع جماعي.",
     ],
     explanationEn: [
-      "All .NET work starts from the **SDK**: the C# compiler, the dotnet tool, project templates, targeting libraries, and the runtime together. Install a long-term support (LTS) release such as .NET 8 or the newest stable, and avoid confusing it with the runtime alone, which runs applications but does not build them. Verify with dotnet --info to see installed versions and paths, and dotnet --list-sdks when several versions coexist on your machine—which is normal, since different projects target different releases. The dotnet tool itself is a unified gateway: new for template creation, build for compilation, run for build-and-execute, test for tests, add package for packages, and publish for deployment. Graphical editors such as Visual Studio and VS Code invoke these same commands behind their buttons; whoever masters the command line understands what the editor does and diagnoses its failures, while button-only users are helpless at the first cryptic error.",
-      "The build unit is the **project**, described by a csproj file in readable, terse XML in the modern SDK style: the TargetFramework property sets the target platform such as net8.0, Nullable enables compile-time null checking, ImplicitUsings imports common namespaces automatically, and PackageReference and ProjectReference elements declare package and project dependencies. Notice what is absent: no source-file list, because the project includes every .cs file under its folder by default through globbing, a huge simplification over legacy project files. Above projects stands the **solution**, an organizing file grouping related projects—application, library, tests—to build and open together, without being a deployment unit itself. A project reference links your library to your application so it builds in the right order and its types resolve at compile time; it is the foundation of splitting any real system into layers.",
+      "All .NET work starts from the **SDK**: the C# compiler, the dotnet tool, project templates, targeting libraries, and the runtime together. Install the current long-term support release, .NET 10 (LTS; support for .NET 8 and .NET 9 ended on 10 November 2026), and avoid confusing it with the runtime alone, which runs applications but does not build them. Verify with dotnet --info to see installed versions and paths, and dotnet --list-sdks when several versions coexist on your machine—which is normal, since different projects target different releases. The dotnet tool itself is a unified gateway: new for template creation, build for compilation, run for build-and-execute, test for tests, add package for packages, and publish for deployment. Graphical editors such as Visual Studio and VS Code invoke these same commands behind their buttons; whoever masters the command line understands what the editor does and diagnoses its failures, while button-only users are helpless at the first cryptic error.",
+      "The build unit is the **project**, described by a csproj file in readable, terse XML in the modern SDK style: the TargetFramework property sets the target platform such as net10.0 (the course's original examples target net8.0), Nullable enables compile-time null checking, ImplicitUsings imports common namespaces automatically, and PackageReference and ProjectReference elements declare package and project dependencies. Notice what is absent: no source-file list, because the project includes every .cs file under its folder by default through globbing, a huge simplification over legacy project files. Above projects stands the **solution**, an organizing file grouping related projects—application, library, tests—to build and open together, without being a deployment unit itself. A project reference links your library to your application so it builds in the right order and its types resolve at compile time; it is the foundation of splitting any real system into layers.",
       "A first modern program starts with **top-level statements**: you write instructions directly in Program.cs with no visible class or Main method, the compiler generates the entry point behind the scenes, and an args variable is automatically available for command-line arguments. This is a teaching and practical shortcut for small tools, but understand its limits: only one file per project may hold top-level statements, types declared after them go at the file's bottom, and large projects often return to an explicit Main to organize startup and dependency injection. **Namespaces** are logical organization of types preventing name collisions: System.Console and MyApp.Console are different types thanks to their namespaces, imported with using or fully qualified. The file-scoped namespace form namespace MyApp; is the modern style saving a whole indentation level, and the naming convention is for the namespace to mirror folder structure and project name.",
       "The daily loop is a trio: dotnet build compiles and reports errors and warnings with codes such as CS0103 that you look up in documentation, dotnet run builds then executes passing arguments after --, and dotnet test discovers test projects, runs them, and reports results. External dependencies come from **NuGet packages**: dotnet add package adds a versioned reference to the csproj, and restore downloads packages and their dependencies into a local cache, generating an assets file pinning what actually resolved. Beware packages of unknown origin: a package is code running with your application's privileges, so choose popular, maintained ones and check publisher and download counts. Finally, global.json at the repository root pins the SDK version the whole team builds with, ending the 'builds on mine, not on yours' tragedy of version drift—a professional habit from the first team project.",
     ],
@@ -872,7 +847,7 @@ Console.WriteLine($"Running on .NET {Environment.Version}");`,
 // <Project Sdk="Microsoft.NET.Sdk">
 //   <PropertyGroup>
 //     <OutputType>Exe</OutputType>
-//     <TargetFramework>net8.0</TargetFramework>
+//     <TargetFramework>net10.0</TargetFramework>
 //     <ImplicitUsings>enable</ImplicitUsings>
 //     <Nullable>enable</Nullable>
 //   </PropertyGroup>
@@ -1236,46 +1211,18 @@ Console.WriteLine("Dependencies pinned, scanned, and documented.");`,
       },
     ],
     playgroundMode: "readonly",
-    code: `// csharp-toolchain-first-program-demo.js
-// يحاكي حلقة dotnet CLI: new وbuild وrun وtest وpublish.
+    code: `// csharp-toolchain-first-program-demo.cs
+// dotnet new console -n Demo && cd Demo  ثم ضع هذا في Program.cs و: dotnet run
+Console.WriteLine("dotnet new console -> create project");
+Console.WriteLine("dotnet run         -> build and run");
+Console.WriteLine("dotnet add package -> add a NuGet package");
+Console.WriteLine($"runtime: {Environment.Version}");
 
-const project = {
-  name: "SanadApp.Cli",
-  targetFramework: "net8.0",
-  nullable: "enable",
-  implicitUsings: "enable",
-  packages: [],
-  references: ["SanadApp.Core"],
-};
-console.log("csproj contract:", JSON.stringify(project));
-
-// حلقة أوامر بنتائجها.
-const steps = [
-  ["dotnet new sln", "solution created"],
-  ["dotnet new console", "project + Program.cs generated"],
-  ["dotnet sln add", "project joined to solution"],
-  ["dotnet add reference", "library linked at compile time"],
-  ["dotnet build", "0 warnings, 0 errors"],
-  ["dotnet run -- Sara", "Hello, Sara!"],
-  ["dotnet test", "all tests passed"],
-  ["dotnet publish -c Release", "deployable output ready"],
-];
-for (const step of steps) {
-  console.log("$ " + step[0] + "  ->  " + step[1]);
-}
-
-// تمرير الوسائط: كل ما بعد -- يخص التطبيق.
-const cliArgs = ["run", "--", "Sara", "--verbose"];
-const appArgs = cliArgs.slice(cliArgs.indexOf("--") + 1);
-console.log("app args:", appArgs.join(", "));
-
-// فحوص انضباط NuGet.
-function auditPackage(name, version, publisherKnown) {
-  const pinned = /^[0-9]+\\.[0-9]+\\.[0-9]+$/.test(version);
-  return name + "@" + version + " pinned=" + pinned + " trusted=" + publisherKnown;
-}
-console.log(auditPackage("Serilog", "4.0.0", true));
-console.log(auditPackage("Serilogg", "*", false));`,
+// المخرج المتوقع (الإصدار حسب تثبيتك، .NET 10 LTS موصى به):
+// dotnet new console -> create project
+// dotnet run         -> build and run
+// dotnet add package -> add a NuGet package
+// runtime: 10.0.x`,
     quiz: [
       {
         questionAr:
@@ -1469,7 +1416,7 @@ if (email is not null)
           },
           body: {
             ar: "العدد `1.5` دون لاحقة نوعه `double`، وإسناده إلى `decimal` خطأ ترجمة مقصود يحميك من تلوث المال بتقريب ثنائي. اكتب `1.5m` دائمًا للمبالغ، و`L` للأعداد الطويلة حين تتجاوز مدى `int`.",
-            en: "The literal 1.5 without a suffix is double, and assigning it to decimal is a deliberate compile error protecting money from binary rounding contamination. Always write 1.5m for amounts, and L for long literals خارج نطاق int.",
+            en: "The literal 1.5 without a suffix is double, and assigning it to decimal is a deliberate compile error protecting money from binary rounding contamination. Always write 1.5m for amounts, and L for long literals out of range int.",
           },
         },
       },
@@ -1881,39 +1828,19 @@ Console.WriteLine($"builder: {watch.ElapsedMilliseconds} ms, {fast.Length} chars
       },
     ],
     playgroundMode: "readonly",
-    code: `// csharp-types-nullable-strings-demo.js
-// يحاكي decimal مقابل double، ومعالجة nullable، والتحليل الآمن.
+    code: `// csharp-types-nullable-strings-demo.cs — ضع في Program.cs ثم dotnet run
+string? nickname = null; // ? تعني: قد يكون غائبًا، والمترجم يراقبك
+Console.WriteLine($"nickname: {nickname ?? "none"}");
+var price = 19.99m;      // var يستنتج decimal من اللاحقة m
+Console.WriteLine($"price: {price}");
+var builder = new System.Text.StringBuilder();
+builder.Append("sanad").Append(" academy"); // بناء نص بلا نسخ متكررة
+Console.WriteLine(builder.ToString());
 
-// double تقريبي ثنائيًا؛ مال decimal يحتاج سنتات دقيقة.
-console.log("0.1 + 0.2 in double =", 0.1 + 0.2, "(not exactly 0.3)");
-const cents = 10 + 20; // تفكير decimal: وحدات صغرى صحيحة
-console.log("10 cents + 20 cents =", cents, "cents exactly");
-
-// Nullable: الغياب صريح ومعالَج، أبدًا انهيار.
-function contactLine(email) {
-  const shown = email ?? "no email on file";
-  const length = email === null ? "n/a" : String(email.length);
-  return shown + " (length: " + length + ")";
-}
-console.log(contactLine(null));
-console.log(contactLine("sara@example.com"));
-
-// نمط TryParse: الفشل قيمة، لا استثناء.
-function tryParseInt(raw) {
-  if (!/^-?[0-9]+$/.test(raw.trim())) return { ok: false, value: 0 };
-  const value = Number(raw.trim());
-  if (value > 2147483647 || value < -2147483648) return { ok: false, value: 0 };
-  return { ok: true, value: value };
-}
-for (const raw of ["42", " 7 ", "abc", "99999999999999999999", ""]) {
-  const result = tryParseInt(raw);
-  console.log("'" + raw + "' -> " + (result.ok ? result.value : "invalid"));
-}
-
-// فكرة StringBuilder: ضمّ الأجزاء مرة بدل دمج تربيعي.
-const parts = [];
-for (let i = 1; i <= 3; i++) parts.push("Lesson " + i + ": " + i * 20 + " minutes");
-console.log(parts.join("\\n"));`,
+// المخرج المتوقع:
+// nickname: none
+// price: 19.99
+// sanad academy`,
     quiz: [
       {
         questionAr:
@@ -2550,55 +2477,31 @@ catch (ArgumentException ex) { Console.WriteLine($"error: {ex.Message}"); }`,
       },
     ],
     playgroundMode: "readonly",
-    code: `// csharp-control-flow-pattern-matching-demo.js
-// يحاكي تصنيف تعبير switch، والحراس، وyield الكسول.
+    code: `// csharp-control-flow-pattern-matching-demo.cs — ضع في Program.cs ثم dotnet run
+static string Grade(int score) => score switch
+{
+    >= 90 => "A",
+    >= 75 => "B",
+    >= 60 => "C",
+    _ => "F", // _ يلتقط كل ما تبقى
+};
 
-// عبارات حارسة: ارفض مبكرًا، المسار الرئيسي مسطح.
-function register(name, age) {
-  if (!name || name.trim() === "") return "error: name required";
-  if (age < 5 || age > 120) return "error: age out of range";
-  return "registered " + name.trim() + " (" + (age >= 18 ? "adult" : "junior") + ")";
+foreach (int score in new[] { 95, 80, 61, 40 })
+{
+    Console.WriteLine($"{score} -> {Grade(score)}");
 }
-console.log(register("Sara", 21));
-console.log(register("", 21));
-console.log(register("Omar", 3));
+object value = "sanad";
+if (value is string text) // نمط نوع: فحص وتحويل في خطوة واحدة
+{
+    Console.WriteLine($"text length: {text.Length}");
+}
 
-// تعبير switch كجدول قواعد: أول تطابق يفوز.
-function classify(order) {
-  if (order.cancelled) return "cancelled: no action";
-  if (order.total >= 1000 && order.premium) return "premium large: priority";
-  if (order.total >= 1000) return "large: manager approval";
-  if (order.total <= 0) return "invalid: non-positive total";
-  return "standard: normal processing";
-}
-const orders = [
-  { total: 1500, premium: true, cancelled: false },
-  { total: 1500, premium: false, cancelled: false },
-  { total: 50, premium: false, cancelled: true },
-  { total: 200, premium: false, cancelled: false },
-];
-for (const order of orders) console.log(order.total + " -> " + classify(order));
-
-// مولّد كسول: كسر المستهلك يوقف الإنتاج.
-function* evensUpTo(max) {
-  for (let i = 0; i <= max; i += 2) yield i;
-}
-const shown = [];
-for (const n of evensUpTo(1000000)) {
-  if (n > 10) break;
-  shown.push(n);
-}
-console.log("evens shown: " + shown.join(" "));
-
-// تحليل أوامر بأسلوب أنماط القوائم.
-function run(args) {
-  if (args.length === 0) return "usage: add <name> | remove <id>";
-  if (args[0] === "add" && args.length === 2) return "adding " + args[1];
-  if (args[0] === "remove" && args.length === 2) return "removing " + args[1];
-  return "unknown command";
-}
-console.log(run(["add", "Sara"]));
-console.log(run([]));`,
+// المخرج المتوقع:
+// 95 -> A
+// 80 -> B
+// 61 -> C
+// 40 -> F
+// text length: 5`,
     quiz: [
       {
         questionAr:

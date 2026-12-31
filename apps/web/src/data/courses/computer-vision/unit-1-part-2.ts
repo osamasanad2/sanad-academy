@@ -462,7 +462,7 @@ export const computerVisionUnit1Part2Lessons: CourseLesson[] = [
             en: "Pinhole projection: division by depth shrinks the distant.",
           },
           expectedOutput:
-            "Z 1.0 pixel [400. 240.]\nZ 2.0 pixel [360. 240.]\nZ 4.0 pixel [340. 240.]\n same ray: [360. 240.]",
+            "Z 1.0 pixel [400. 240.]\nZ 2.0 pixel [360. 240.]\nZ 4.0 pixel [340. 240.]\nsame ray: [400. 240.]",
         },
         table: {
           title: {

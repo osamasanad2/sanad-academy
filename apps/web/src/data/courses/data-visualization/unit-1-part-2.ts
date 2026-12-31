@@ -154,7 +154,7 @@ export const dataVisualizationUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            'clean = df.copy()\nclean["product"] = clean["product"].str.strip().str.title()\nclean = clean.drop_duplicates()\nclean = clean.dropna(subset=["sales"])\nprint(clean)\nprint(len(clean))',
+            "import pandas as pd\ndf = pd.DataFrame({\"product\": [\"Coffee\", \"Tea\", \"Coffee\", \"Juice\"], \"sales\": [8, None, 8, 6]})\nclean = df.copy()\nclean[\"product\"] = clean[\"product\"].str.strip().str.title()\nclean = clean.drop_duplicates()\nclean = clean.dropna(subset=[\"sales\"])\nprint(clean)\nprint(len(clean))",
           explanation: {
             ar: "(1) نسخة حتى لا ندمر الأصل. (2) توحيد أسماء الفئات. (3) حذف الصف المكرر. (4) حذف صف المبيعات المفقودة. (5) عرض النظيف. (6) بقى صفان.",
             en: "(1) A copy so the original survives. (2) Unify category names. (3) Drop the duplicate row. (4) Drop the missing-sales row. (5) Show the clean table. (6) Two rows remain.",
@@ -181,7 +181,7 @@ export const dataVisualizationUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            'orders = pd.DataFrame({\n    "product": ["Coffee", "Tea", "Coffee", "Juice", "Tea"],\n    "sales": [3, 2, 5, 6, 3],\n})\ntotal = orders.groupby("product")["sales"].sum().reset_index()\nprint(total.sort_values("sales", ascending=False))',
+            "import pandas as pd\norders = pd.DataFrame({\n    \"product\": [\"Coffee\", \"Tea\", \"Coffee\", \"Juice\", \"Tea\"],\n    \"sales\": [3, 2, 5, 6, 3],\n})\ntotal = orders.groupby(\"product\")[\"sales\"].sum().reset_index()\nprint(total.sort_values(\"sales\", ascending=False))",
           explanation: {
             ar: "(1) و(2) و(3) جدول طلبات: القهوة ظهرت مرتين والشاي مرتين. (4) إغلاق. (5) groupby يجمع حسب المنتج وsum يجمع المبيعات. (6) sort_values يرتب تنازليًا للعرض والرسم.",
             en: "(1)(2)(3) Orders table: Coffee and Tea appear twice. (4) Close. (5) groupby groups by product, sum totals sales. (6) sort_values orders descending for display and charting.",
@@ -579,7 +579,7 @@ export const dataVisualizationUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            'days = ["Sat", "Sun", "Mon"]\nbranch_a = [10, 12, 9]\nbranch_b = [7, 9, 11]\nfig, ax = plt.subplots()\nax.plot(days, branch_a, marker="o", label="Branch A")\nax.plot(days, branch_b, marker="o", label="Branch B")\nax.legend()\nax.set_title("Daily sales by branch")\nfig.savefig("legend.png")\nprint("saved legend.png")',
+            "import matplotlib.pyplot as plt\ndays = [\"Sat\", \"Sun\", \"Mon\"]\nbranch_a = [10, 12, 9]\nbranch_b = [7, 9, 11]\nfig, ax = plt.subplots()\nax.plot(days, branch_a, marker=\"o\", label=\"Branch A\")\nax.plot(days, branch_b, marker=\"o\", label=\"Branch B\")\nax.legend()\nax.set_title(\"Daily sales by branch\")\nfig.savefig(\"legend.png\")\nprint(\"saved legend.png\")",
           explanation: {
             ar: "(1) أيام الفئات. (2)(3) سلسلتا الفرعين. (4) لوحة ومحاور. (5)(6) خط لكل فرع بنقاط واسم label. (7) legend يعرض وسيلة الإيضاح. (8) عنوان. (9) حفظ. (10) تأكيد.",
             en: "(1) Day categories. (2)(3) Two branch series. (4) Figure and axes. (5)(6) A line per branch with markers and label. (7) legend shows the key. (8) Title. (9) Save. (10) Confirm.",
@@ -992,7 +992,7 @@ export const dataVisualizationUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            'days = [1, 2, 3, 4]\na = [10, 12, 11, 14]\nb = [7, 9, 10, 9]\nfig, ax = plt.subplots()\nax.plot(days, a, color="#2a7f62")\nax.plot(days, b, color="#888888")\nax.text(4.1, 14, "Branch A", color="#2a7f62")\nax.text(4.1, 9, "Branch B", color="#555555")\nax.set_xlim(1, 4.9)\nfig.savefig("direct-labels.png")\nprint("saved direct-labels.png")',
+            "import matplotlib.pyplot as plt\ndays = [1, 2, 3, 4]\na = [10, 12, 11, 14]\nb = [7, 9, 10, 9]\nfig, ax = plt.subplots()\nax.plot(days, a, color=\"#2a7f62\")\nax.plot(days, b, color=\"#888888\")\nax.text(4.1, 14, \"Branch A\", color=\"#2a7f62\")\nax.text(4.1, 9, \"Branch B\", color=\"#555555\")\nax.set_xlim(1, 4.9)\nfig.savefig(\"direct-labels.png\")\nprint(\"saved direct-labels.png\")",
           explanation: {
             ar: "(1) أيام رقمية. (2)(3) سلسلتا الفرعين. (4) لوحة ومحاور. (5)(6) خطان بلونين. (7)(8) نص اسم كل فرع عند نهاية خطه بلونه. (9) توسيع المحور لاستيعاب النص. (10) حفظ. (11) تأكيد.",
             en: "(1) Numeric days. (2)(3) Two branch series. (4) Figure and axes. (5)(6) Two colored lines. (7)(8) Each branch name at its line end in its color. (9) Widen axis for text. (10) Save. (11) Confirm.",
@@ -1380,7 +1380,7 @@ export const dataVisualizationUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            'import matplotlib.pyplot as plt\ntotal = df.groupby("product")["sales"].sum().sort_values(ascending=False)\ncolors = ["#2a7f62"] + ["#c9c9c9"] * (len(total) - 1)\nfig, ax = plt.subplots()\nbars = ax.bar(total.index, total.values, color=colors)\nax.bar_label(bars)\nax.set_title("Coffee leads total sales (Dec 1-4)")\nax.set_ylabel("Items sold")\nfig.text(0.01, 0.01, "Source: shop log, Dec 2026", fontsize=8)\nfig.tight_layout()\nfig.savefig("report-bars.png", dpi=150)\nprint("saved report-bars.png")',
+            "import pandas as pd\ndf = pd.DataFrame({\n    \"day\": pd.to_datetime([\"2026-12-01\", \"2026-12-02\", \"2026-12-03\", \"2026-12-04\"]),\n    \"product\": [\"Coffee\", \"Tea\", \"Coffee\", \"Juice\"],\n    \"sales\": [8, 5, 10, 6],\n})\nimport matplotlib.pyplot as plt\ntotal = df.groupby(\"product\")[\"sales\"].sum().sort_values(ascending=False)\ncolors = [\"#2a7f62\"] + [\"#c9c9c9\"] * (len(total) - 1)\nfig, ax = plt.subplots()\nbars = ax.bar(total.index, total.values, color=colors)\nax.bar_label(bars)\nax.set_title(\"Coffee leads total sales (Dec 1-4)\")\nax.set_ylabel(\"Items sold\")\nfig.text(0.01, 0.01, \"Source: shop log, Dec 2026\", fontsize=8)\nfig.tight_layout()\nfig.savefig(\"report-bars.png\", dpi=150)\nprint(\"saved report-bars.png\")",
           explanation: {
             ar: "(1) استيراد الرسم. (2) تجميع وترتيب تنازلي. (3) لون قوي للأول ورمادي للبقية. (4) لوحة ومحاور. (5) الأعمدة. (6) قيم فوقها. (7) عنوان نتيجة بفترة. (8) وحدة المحور. (9) سطر المصدر. (10) منع القص. (11) حفظ. (12) تأكيد.",
             en: "(1) Import plotting. (2) Aggregate and sort descending. (3) Strong color first, gray rest. (4) Figure and axes. (5) Bars. (6) Values on top. (7) Result title with period. (8) Axis unit. (9) Source line. (10) Prevent clipping. (11) Save. (12) Confirm.",
@@ -1406,7 +1406,7 @@ export const dataVisualizationUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            'daily = df.groupby("day")["sales"].sum()\nfig, ax = plt.subplots()\nax.plot(daily.index, daily.values, marker="o", color="#2a7f62")\nax.set_title("Daily items sold")\nax.set_ylabel("Items")\nfig.autofmt_xdate()\nfig.savefig("report-line.png", dpi=150)\nprint("saved report-line.png")\nprint("Coffee leads with", int(total.iloc[0]), "items.")',
+            "import pandas as pd\ndf = pd.DataFrame({\n    \"day\": pd.to_datetime([\"2026-12-01\", \"2026-12-02\", \"2026-12-03\", \"2026-12-04\"]),\n    \"product\": [\"Coffee\", \"Tea\", \"Coffee\", \"Juice\"],\n    \"sales\": [8, 5, 10, 6],\n})\nimport matplotlib.pyplot as plt\ntotal = df.groupby(\"product\")[\"sales\"].sum().sort_values(ascending=False)\ndaily = df.groupby(\"day\")[\"sales\"].sum()\nfig, ax = plt.subplots()\nax.plot(daily.index, daily.values, marker=\"o\", color=\"#2a7f62\")\nax.set_title(\"Daily items sold\")\nax.set_ylabel(\"Items\")\nfig.autofmt_xdate()\nfig.savefig(\"report-line.png\", dpi=150)\nprint(\"saved report-line.png\")\nprint(\"Coffee leads with\", int(total.iloc[0]), \"items.\")",
           explanation: {
             ar: "(1) تجميع يومي. (2) لوحة ومحاور. (3) خط بنقاط لكل يوم. (4) عنوان. (5) وحدة. (6) تدوير التواريخ لقراءتها. (7) حفظ. (8) تأكيد. (9) جملة نتيجة برقم من البيانات نفسها.",
             en: "(1) Daily aggregation. (2) Figure and axes. (3) Line with a marker per day. (4) Title. (5) Unit. (6) Rotate dates for reading. (7) Save. (8) Confirm. (9) Result sentence with a number from the data itself.",

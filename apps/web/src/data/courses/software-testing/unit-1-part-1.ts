@@ -1007,13 +1007,13 @@ export const softwareTestingUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "def discount(price):\n    return price * 0.9\n\ndef test_discount():\n    assert discount(100) == 90",
+            "def discount(price):\n    return price * 0.9\n\ndef test_discount():\n    assert discount(100) == 90\ntest_discount()\nprint(\"1 passed\")",
           explanation: {
             ar: "أول اختبار آلي: دالة خصم ودالة اختبار تتأكد من نتيجتها بـassert.",
             en: "First automated test: a discount function and a test function asserting its result.",
           },
           expectedOutput:
-            ".                                                                        [100%]\n1 passed",
+            "1 passed",
         },
         table: {
           title: {

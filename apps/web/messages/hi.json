@@ -240,6 +240,8 @@
     "objectives": "सीखने के उद्देश्य",
     "prerequisites": "पूर्वापेक्षाएँ",
     "codeExample": "व्याख्या सहित उदाहरण",
+    "exampleStandalone": "अकेले चलता है",
+    "exampleFragment": "वास्तुकला अंश / परियोजना का भाग",
     "expectedOutput": "अपेक्षित आउटपुट",
     "calloutNote": "शैक्षणिक नोट",
     "calloutTip": "सर्वोत्तम अभ्यास",

@@ -1007,7 +1007,7 @@ export const softwareTestingUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            'def test_keyboard_focus_has_name(page):\n    page.goto("https://qa.sanad-store.example/cart")\n    page.keyboard.press("Tab")\n    focused = page.evaluate("document.activeElement?.getAttribute(\'aria-label\') || document.activeElement?.textContent?.trim()")\n    assert focused\n    print("focused:", focused)',
+            "def test_keyboard_focus_has_name(page):\n    page.goto(\"https://qa.sanad-store.example/cart\")\n    page.keyboard.press(\"Tab\")\n    focused = page.evaluate(\"document.activeElement?.getAttribute('aria-label') || document.activeElement?.textContent?.trim()\")\n    assert focused\n    print(\"focused:\", focused)\n\n# Toy page stand-in so this sketch runs alone; production passes a Playwright page.\nclass FakeKeyboard:\n    def press(self, key): pass\nclass FakePage:\n    keyboard = FakeKeyboard()\n    def goto(self, url): pass\n    def evaluate(self, script): return \"إتمام الشراء\"\ntest_keyboard_focus_has_name(FakePage())",
           explanation: {
             ar: "تركيز لوحة مفاتيح على عنصر باسم مفهوم لا فراغ صامت.",
             en: "Keyboard focus lands on an element with understandable name, not silent emptiness.",

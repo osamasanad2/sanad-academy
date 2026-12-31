@@ -240,6 +240,8 @@
     "objectives": "Lernziele",
     "prerequisites": "Voraussetzungen",
     "codeExample": "Kommentiertes Beispiel",
+    "exampleStandalone": "Läuft eigenständig",
+    "exampleFragment": "Architektur-Auszug / Teil eines Projekts",
     "expectedOutput": "Erwartete Ausgabe",
     "calloutNote": "Akademischer Hinweis",
     "calloutTip": "Bewährte Praxis",

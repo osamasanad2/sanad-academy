@@ -775,24 +775,8 @@ async function dynamicLoad(chunkName) {
         },
         code: {
           language: "JavaScript",
-          snippet: `function calcDiscount(price, percent) {
-  if (price < 0 || percent < 0 || percent > 100) {
-    throw new RangeError("Invalid price or discount percent");
-  }
-  return Number((price * (1 - percent / 100)).toFixed(2));
-}
-
-// نمط AAA يغطي مسارًا سعيدًا وحدودًا
-// Arrange
-const price = 200;
-const percent = 0; // حد: خصم 0%
-
-// Act
-const result = calcDiscount(price, percent);
-
-// Assert
-console.assert(result === 200, "Expected 0% discount to preserve price");`,
-          expectedOutput: "لا خرج (ينجح التأكيد صامتًا): result === 200\nعند كسره يظهر: Assertion failed: Expected 0% discount to preserve price",
+          snippet: "function calcDiscount(price, percent) {\n  if (price < 0 || percent < 0 || percent > 100) {\n    throw new RangeError(\"Invalid price or discount percent\");\n  }\n  return Number((price * (1 - percent / 100)).toFixed(2));\n}\n\n// نمط AAA يغطي مسارًا سعيدًا وحدودًا\n// Arrange\nconst price = 200;\nconst percent = 0; // حد: خصم 0%\n\n// Act\nconst result = calcDiscount(price, percent);\n\n// Assert\nconsole.assert(result === 200, \"Expected 0% discount to preserve price\");\nconsole.log(\"result:\", result);",
+          expectedOutput: "result: 200",
           explanation: {
             ar: "تُظهر الخطوات الثلاث `Arrange` و`Act` و`Assert` بوضوح ما نُختبره، مع التركيز على الحدّ `0%` بجانب الاختبار العادي.",
             en: "The three explicit phases show exactly what is being tested, highlighting the `0%` boundary case.",
@@ -816,18 +800,8 @@ console.assert(result === 200, "Expected 0% discount to preserve price");`,
         },
         code: {
           language: "JavaScript",
-          snippet: `// صعب الاختبار: اعتمادية Date.now() مخفية
-// function isExpired(expiresAt) { return Date.now() > expiresAt; }
-
-// سهل الاختبار: احقن الساعة بافتراضي إنتاج
-function isExpired(expiresAt, now = () => Date.now()) {
-  return now() > expiresAt;
-}
-
-const fixedNow = () => 1000;
-console.assert(isExpired(1000, fixedNow) === false, "Boundary: exact expiry is still valid");
-console.assert(isExpired(999, fixedNow) === true, "Past expiry should be true");`,
-          expectedOutput: "لا خرج (ينجح التأكيدان صامتًا):\nisExpired(1000, () => 1000) === false\nisExpired(999, () => 1000) === true",
+          snippet: "// صعب الاختبار: اعتمادية Date.now() مخفية\n// function isExpired(expiresAt) { return Date.now() > expiresAt; }\n\n// سهل الاختبار: احقن الساعة بافتراضي إنتاج\nfunction isExpired(expiresAt, now = () => Date.now()) {\n  return now() > expiresAt;\n}\n\nconst fixedNow = () => 1000;\nconsole.assert(isExpired(1000, fixedNow) === false, \"Boundary: exact expiry is still valid\");\nconsole.assert(isExpired(999, fixedNow) === true, \"Past expiry should be true\");\nconsole.log(\"assertions passed\");",
+          expectedOutput: "assertions passed",
           explanation: {
             ar: "بمجرد تمرير `now` كمعامل اختياري، استطعنا اختبار الحدّ الدقيق `expiresAt === now()` بثبات كامل في أي يوم وساعة.",
             en: "Injecting `now` lets us deterministically test the exact `expiresAt === now()` boundary regardless of when the test runs.",

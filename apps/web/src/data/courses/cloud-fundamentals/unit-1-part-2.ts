@@ -72,7 +72,7 @@ export const cloudUnit1Part2Lessons: CourseLesson[] = [
             ar: "مقارنة توضيحية لزمن البدء وكثافة الاستضافة.",
             en: "Illustrative comparison of startup time and hosting density.",
           },
-          expectedOutput: "VM        start= 120.0s  density/host~4",
+          expectedOutput: "VM        start= 120.0s  density/host~4\nContainer start=   3.0s  density/host~40\nFunction  start=   0.4s  density/host~1000",
         },
         table: {
           title: {
@@ -526,7 +526,7 @@ export const cloudUnit1Part2Lessons: CourseLesson[] = [
             ar: "مقارنة توضيحية تظهر فرق الطبقات قبل كلف الاسترجاع.",
             en: "Illustrative comparison showing tier gaps before retrieval costs.",
           },
-          expectedOutput: "hot 1000GB/month $ 23.0",
+          expectedOutput: "hot 1000GB/month $ 23.0\ncold 1000GB/month $ 4.0\narchive 1000GB/month $ 0.99\nnote: add retrieval + egress before deciding",
         },
         table: {
           title: {
@@ -976,7 +976,7 @@ export const cloudUnit1Part2Lessons: CourseLesson[] = [
             ar: "تقسيم عناوين الشبكة برمجيًا قبل البناء يمنع التداخل.",
             en: "Splitting network addresses in code before building prevents overlap.",
           },
-          expectedOutput: "public-a 10.0.0.0/24 addresses: 256",
+          expectedOutput: "public-a 10.0.0.0/24 addresses: 256\npublic-b 10.0.1.0/24 addresses: 256\nprivate-a 10.0.2.0/24 addresses: 256\nprivate-b 10.0.3.0/24 addresses: 256",
         },
         table: {
           title: {
@@ -1049,7 +1049,7 @@ export const cloudUnit1Part2Lessons: CourseLesson[] = [
             ar: "حساب سعة النطاقات وفحص تداخلها قبل الربط.",
             en: "Computing range capacity and checking overlap before connecting.",
           },
-          expectedOutput: "10.0.0.0/16 -> 65536 addresses",
+          expectedOutput: "10.0.0.0/16 -> 65536 addresses\n10.0.1.0/24 -> 256 addresses\n10.0.2.0/28 -> 16 addresses\noverlap: True",
         },
         callout: {
           kind: "tip",

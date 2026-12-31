@@ -693,7 +693,7 @@ export const graphqlUnit1Lessons: CourseLesson[] = [
         title: { ar: "نص حر لقيم مغلقة", en: "Free text for closed values" },
         body: {
           ar: '`level: String` يقبل `"Beginner"` و`"beginer"` و`"مبتدئ"` قيمًا مختلفة. التعداد يغلق الباب ويوثق الاحتمالات في المخطط.',
-          en: '`level: String` accepts `"Beginner"`, `"beginer"`, and `"مبتدئ"` as different values. An enum closes the door and documents possibilities in the schema.',
+          en: '`level: String` accepts `"Beginner"`, `"beginer"`, and `"beginner"` as different values. An enum closes the door and documents possibilities in the schema.',
         },
       },
     ],

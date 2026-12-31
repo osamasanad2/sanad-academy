@@ -1597,7 +1597,7 @@ export const networkingUnit3Part1Lessons: CourseLesson[] = [
             "مهلة curl مقسمة أزمنة DNS واتصال وTLS وأول بايت تخبرك أي مرحلة بطيئة في شكوى «الموقع بطيء» بدل إحساس عام لا يقود إصلاحًا.",
           ],
           en: [
-            "ss -tuln منافذ مستمعة and ss -tn established connections with TCP states: ESTABLISHED live, TIME_WAIT normal recent close, SYN-SENT an attempt never completing pointing to a silently filtered port. Owning process per port ties service to program. And curl -v stage by stage seals the chain: name resolution, connect, handshake, request, reply—each failure with its layer's message.",
+            "ss -tuln listening ports and ss -tn established connections with TCP states: ESTABLISHED live, TIME_WAIT normal recent close, SYN-SENT an attempt never completing pointing to a silently filtered port. Owning process per port ties service to program. And curl -v stage by stage seals the chain: name resolution, connect, handshake, request, reply—each failure with its layer's message.",
             "curl timing split into DNS, connect, TLS, and first-byte times tells you which stage is slow in a 'site is slow' complaint instead of a general feeling leading nowhere.",
           ],
         },

@@ -52,8 +52,27 @@ for (const course of courseNames) {
 /** @type {{ key: string, file: string }[]} */
 const entries = [];
 for (const file of registryFiles.sort()) {
-  for (const match of read(file).matchAll(KEY_RE)) {
-    entries.push({ key: match[1], file: file.slice(dataDir.length + 1) });
+  // Depth-aware scan: only keys at depth 1 (direct children of the registry
+  // object) are entries. Nested structural keys ("title", "nodes", …) in
+  // JSON-style registries such as courses/linux/interactives.ts sit deeper
+  // and must not be mistaken for bare lesson keys.
+  let depth = 0;
+  for (const line of read(file).split("\n")) {
+    const stripped = line
+      .replace(/"(?:[^"\\]|\\.)*"/g, '""')
+      .replace(/'(?:[^'\\]|\\.)*'/g, "''")
+      .replace(/`(?:[^`\\]|\\.)*`/g, "``");
+    if (depth === 1) {
+      const match = line.match(/^\s*"([a-z0-9][a-z0-9/-]*)":/);
+      if (match) {
+        entries.push({ key: match[1], file: file.slice(dataDir.length + 1) });
+      }
+    }
+    for (const ch of stripped) {
+      if (ch === "{") depth += 1;
+      else if (ch === "}") depth -= 1;
+    }
+    if (depth < 0) depth = 0;
   }
 }
 

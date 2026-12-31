@@ -580,12 +580,7 @@ print(average([10, 20, 30]))`,
         },
         code: {
           language: "Python",
-          snippet: `def total_price(items: list[float], tax_rate: float) -> float:
-    subtotal = sum(items)
-    breakpoint()  # توقف هنا وافحص: p subtotal
-    return subtotal * (1 + tax_rate)
-
-print(total_price([100.0, 50.0], 0.15))`,
+          snippet: "def total_price(items: list[float], tax_rate: float) -> float:\n    subtotal = sum(items)\n    # breakpoint()  # فعّلها لتتوقف هنا وتفحص: p subtotal\n    return subtotal * (1 + tax_rate)\n\nprint(total_price([100.0, 50.0], 0.15))",
           expectedOutput: "172.5",
           explanation: {
             ar: "عند التشغيل يتوقف البرنامج عند `breakpoint()`؛ اكتب `p subtotal` ثم `c` فيكمل ويطبع 172.5.",
@@ -608,11 +603,7 @@ print(total_price([100.0, 50.0], 0.15))`,
         },
         code: {
           language: "Python",
-          snippet: `import logging
-
-logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
-logging.info("بدأت المعالجة")
-logging.warning("وجدنا 3 صفوف ناقصة وتم تخطيها")`,
+          snippet: "import logging\n\nimport sys\nlogging.basicConfig(level=logging.INFO, format=\"%(levelname)s: %(message)s\", stream=sys.stdout)\nlogging.info(\"بدأت المعالجة\")\nlogging.warning(\"وجدنا 3 صفوف ناقصة وتم تخطيها\")",
           expectedOutput:
             "INFO: بدأت المعالجة\nWARNING: وجدنا 3 صفوف ناقصة وتم تخطيها",
           explanation: {

@@ -240,6 +240,8 @@
     "objectives": "تعلیمی مقاصد",
     "prerequisites": "پیشگی ضروریات",
     "codeExample": "تشریح شدہ مثال",
+    "exampleStandalone": "اکیلے چلتا ہے",
+    "exampleFragment": "معماری اقتباس / پروجیکٹ کا حصہ",
     "expectedOutput": "متوقع آؤٹ پٹ",
     "calloutNote": "تعلیمی نوٹ",
     "calloutTip": "بہترین عمل",

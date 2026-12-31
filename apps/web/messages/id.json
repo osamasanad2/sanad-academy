@@ -240,6 +240,8 @@
     "objectives": "Tujuan pembelajaran",
     "prerequisites": "Prasyarat",
     "codeExample": "Contoh beranotasi",
+    "exampleStandalone": "Berjalan mandiri",
+    "exampleFragment": "Cuplikan arsitektur / bagian proyek",
     "expectedOutput": "Keluaran yang diharapkan",
     "calloutNote": "Catatan akademis",
     "calloutTip": "Praktik terbaik",

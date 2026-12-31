@@ -72,7 +72,7 @@ export const ethicalUnit1Part2Lessons: CourseLesson[] = [
             ar: "ميزانية زمنية للمراحل تمنع ابتلاع التحقق للجلسة كلها.",
             en: "A phase time budget prevents verification from swallowing the whole session.",
           },
-          expectedOutput: "scope review",
+          expectedOutput: "scope review           5 min  8%\nreconnaissance        20 min  31%\nanalysis              10 min  15%\nsafe verification     15 min  23%\ndocumentation         15 min  23%\ntotal 65 min",
         },
         table: {
           title: {
@@ -214,7 +214,7 @@ export const ethicalUnit1Part2Lessons: CourseLesson[] = [
             ar: "سجل ثغرة مكتمل يجعل إعادة الاختبار بعد الإصلاح مباشرة.",
             en: "A complete finding record makes post-fix retesting straightforward.",
           },
-          expectedOutput: "id: LAB-001",
+          expectedOutput: "id: LAB-001\ntarget: lab-web-01\naccount: user-a (tester)\nsteps: ['login as user-a', 'open own note 12', 'change id to user-b note 13']\nresult: user-b note visible -> authorization flaw proven, stopped here\nevidence: ['2026-12-28_lab-001_request.txt', '2026-12-28_lab-001_screen.png']\nfix: per-object authorization on server\nretest: pending",
         },
         callout: {
           kind: "warning",
@@ -1147,7 +1147,7 @@ export const ethicalUnit1Part2Lessons: CourseLesson[] = [
             ar: "ربط الصور الثلاث بطابع زمني واحد يثبت رحلة الطلب كاملة.",
             en: "Linking the three views by one timestamp proves the request's full journey.",
           },
-          expectedOutput: "session traced",
+          expectedOutput: "10:02:11 proxy    POST /login user-a\n10:02:11 capture  TCP 192.168.56.5 -> 192.168.56.10:3000\n10:02:12 server   200 login ok user-a\nsame second across views: session traced end to end",
         },
         callout: {
           kind: "note",

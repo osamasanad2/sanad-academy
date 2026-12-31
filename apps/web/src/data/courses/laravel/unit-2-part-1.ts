@@ -508,7 +508,7 @@ export const laravelUnit2Part1Lessons: CourseLesson[] = [
       "`401` يعني لا هوية (سجل دخولك) و`403` يعني هوية بلا حق (ممنوع). أحيانًا `404` أأمن من `403` لإخفاء وجود مورد خاص أصلًا، قرار منتج واعٍ. أدوار وصلاحيات دقيقة (`Roles/Permissions`) تأتي بحزم ك`spatie/laravel-permission` عند نمو الحاجة، لكن ابدأ بسياسات وبوابات بسيطة؛ نظام أدوار ضخم لمدونة تعقيد سابق لأوانه.",
     ],
     explanationEn: [
-      "Middleware is a function receiving a request and the next closure: process before, pass through, process the response after—onion layers you simulated in lesson one. Built-in middleware carry heavy loads: auth, verified, throttle, CSRF inside the web group, signed links, locale setting. Your custom middleware serves cross-cutting tasks: forcing HTTPS, security headers, logging slow requests, maintenance for a segment. What belongs to one operation stays in its controller, not وسيط عام.",
+      "Middleware is a function receiving a request and the next closure: process before, pass through, process the response after—onion layers you simulated in lesson one. Built-in middleware carry heavy loads: auth, verified, throttle, CSRF inside the web group, signed links, locale setting. Your custom middleware serves cross-cutting tasks: forcing HTTPS, security headers, logging slow requests, maintenance for a segment. What belongs to one operation stays in its controller, not generic argument.",
       "Authorization has two layers: a gate is a general ability without a specific model—admin, export-reports—defined as a closure in a provider. A policy is a model-abilities class: update(User $user, Post $post) checks ownership, delete may allow owner or admin, and before grants admins everything consciously. The policy documents ownership law in one tested place, instead of scattered conditions in controllers and templates contradicting over time.",
       "Checking at each layer serves a different purpose: can:update,post middleware on the route rejects early, $this->authorize() in the controller or authorize() in the form request protects the operation, and @can in the template hides buttons the user lacks as experience, not security—hiding a button never protects a direct link. Real defense is server-side on the operation route itself; the view is only a mirror.",
       "401 means no identity (log in) and 403 means identity without right (forbidden). Sometimes 404 is safer than 403 to hide a private resource's very existence—a conscious product decision. Fine-grained roles/permissions come via packages like spatie/laravel-permission as need grows, but start with simple policies and gates; a huge role system for a blog is premature complexity.",
@@ -1198,7 +1198,7 @@ export const laravelUnit2Part1Lessons: CourseLesson[] = [
             "أخطاء `JSON` موحدة الحالات.",
           ],
           en: [
-            "Public read; write by write-ability token and مالك فقط.",
+            "Public read; write by write-ability token and owner only.",
             "Unified JSON error statuses.",
           ],
         },

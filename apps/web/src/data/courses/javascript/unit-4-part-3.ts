@@ -70,33 +70,8 @@ export const jsUnit4Part3: CourseLesson[] = [
         },
         code: {
           language: "JavaScript",
-          snippet: `function debounce(fn, wait = 250) {
-  let timerId = null;
-  const debounced = (...args) => {
-    clearTimeout(timerId);
-    timerId = setTimeout(() => fn(...args), wait);
-  };
-  debounced.cancel = () => clearTimeout(timerId);
-  return debounced;
-}
-
-function throttle(fn, interval = 200) {
-  let lastRun = 0;
-  return (...args) => {
-    const now = Date.now();
-    if (now - lastRun >= interval) {
-      lastRun = now;
-      fn(...args);
-    }
-  };
-}
-
-// تحويل بحث من O(n²) إلى O(n) باستخدام Set
-function findCommon(listA, listB) {
-  const lookup = new Set(listB); // O(n) بناء لمرة واحدة
-  return listA.filter((item) => lookup.has(item)); // O(1) لكل عنصر
-}`,
-          expectedOutput: "debounce: لا تنفيذ إلا بعد 250ms من آخر استدعاء.\nthrottle: تنفيذ فوري ثم تجاهل حتى مرور 200ms.\nfindCommon(['a','b'], ['b','c']) → ['b']",
+          snippet: "function debounce(fn, wait = 250) {\n  let timerId = null;\n  const debounced = (...args) => {\n    clearTimeout(timerId);\n    timerId = setTimeout(() => fn(...args), wait);\n  };\n  debounced.cancel = () => clearTimeout(timerId);\n  return debounced;\n}\n\nfunction throttle(fn, interval = 200) {\n  let lastRun = 0;\n  return (...args) => {\n    const now = Date.now();\n    if (now - lastRun >= interval) {\n      lastRun = now;\n      fn(...args);\n    }\n  };\n}\n\n// تحويل بحث من O(n²) إلى O(n) باستخدام Set\nfunction findCommon(listA, listB) {\n  const lookup = new Set(listB); // O(n) بناء لمرة واحدة\n  return listA.filter((item) => lookup.has(item)); // O(1) لكل عنصر\n}\nconsole.log(findCommon([1, 2, 3], [2, 3, 4]));\nconst log = throttle((x) => console.log(\"throttled\", x), 200);\nlog(1); log(2);\nconst debounced = debounce((x) => console.log(\"debounced\", x), 10);\ndebounced(1); debounced(2);\nawait new Promise((r) => setTimeout(r, 30));",
+          expectedOutput: "[ 2, 3 ]\nthrottled 1\ndebounced 2",
           explanation: {
             ar: "لاحظ إضافة `debounced.cancel()` لإلغاء المؤقّت عند إغلاق المكوّن، واستخدام `Set` لتحويل التقاطع من `O(n²)` إلى `O(n)`.",
             en: "Notice `debounced.cancel()` for clean teardown, and using `Set` to reduce array intersection from `O(n²)` to `O(n)`.",
@@ -376,7 +351,7 @@ console.log("Throttled calls out of 10 bursts:", calls);`,
     summaryAr:
       "مشروع ختامي شامل يدمج جميع وحدات JavaScript الأربع في تطبيق واحد تفاعلي يعمل داخل المحرر: تحميل غير متزامن مع `Promise.allSettled` و`AbortController`، بحث فوري بـ`debounce`، بناء DOM آمن بدون `innerHTML`، تفويض الأحداث، إعلانات `aria-live`، وتصميم RTL/LTR.",
     summaryEn:
-      "A comprehensive capstone uniting all four JavaScript units in one runnable browser app: resilient async loading with `Promise.allSettled` and `AbortController`, debounced live search, آمن من XSS DOM rendering without `innerHTML`, event delegation, `aria-live` feedback, and RTL/LTR-friendly logical CSS.",
+      "A comprehensive capstone uniting all four JavaScript units in one runnable browser app: resilient async loading with `Promise.allSettled` and `AbortController`, debounced live search, safe from XSS DOM rendering without `innerHTML`, event delegation, `aria-live` feedback, and RTL/LTR-friendly logical CSS.",
     duration: "120 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled",
@@ -414,7 +389,7 @@ console.log("Throttled calls out of 10 bursts:", calls);`,
           ],
           en: [
             "The **Resilient Course Explorer & Quiz Runner** mirrors a real-world frontend architecture: on load, it queries three course sources in parallel (local mocked async fetches—zero external network calls) via **`Promise.allSettled`**. Even if one source fails, successful courses render immediately alongside a retryable notice for the failed source.",
-            "It combines **debounced live search**, **100% آمن من XSS DOM rendering** (`createElement` + `textContent`), **event delegation**, and **`aria-live`** status announcements—serving as the ideal bridge into **React** next!",
+            "It combines **debounced live search**, **100% safe from XSS DOM rendering** (`createElement` + `textContent`), **event delegation**, and **`aria-live`** status announcements—serving as the ideal bridge into **React** next!",
           ],
         },
         table: {

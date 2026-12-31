@@ -147,7 +147,7 @@ export const dataVisualizationUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            'fig, ax = plt.subplots()\nproducts = ["Coffee", "Tea", "Juice"]\nsales = [50, 30, 20]\ncolors = ["#2a7f62", "#c9c9c9", "#c9c9c9"]\nbars = ax.bar(products, sales, color=colors)\nax.bar_label(bars, fmt="%g%%")\nfor side in ["top", "right"]:\n    ax.spines[side].set_visible(False)\nax.set_ylim(0, 58)\nax.set_title("Coffee is half of all sales")\nfig.savefig("declutter.png")\nprint("saved declutter.png")',
+            "import matplotlib.pyplot as plt\nfig, ax = plt.subplots()\nproducts = [\"Coffee\", \"Tea\", \"Juice\"]\nsales = [50, 30, 20]\ncolors = [\"#2a7f62\", \"#c9c9c9\", \"#c9c9c9\"]\nbars = ax.bar(products, sales, color=colors)\nax.bar_label(bars, fmt=\"%g%%\")\nfor side in [\"top\", \"right\"]:\n    ax.spines[side].set_visible(False)\nax.set_ylim(0, 58)\nax.set_title(\"Coffee is half of all sales\")\nfig.savefig(\"declutter.png\")\nprint(\"saved declutter.png\")",
           explanation: {
             ar: "(1) لوحة ومحاور. (2)(3) منتجات وحصص. (4) لون قوي للرسالة ورمادي لغيرها. (5) أعمدة. (6) نسب فوقها. (7)(8) إخفاء إطارين زائدين. (9) مساحة للنسب. (10) عنوان نتيجة. (11) حفظ. (12) تأكيد.",
             en: "(1) Figure/axes. (2)(3) Products/shares. (4) Strong color for message, gray rest. (5) Bars. (6) Percents on top. (7)(8) Hide two extra spines. (9) Headroom for labels. (10) Result title. (11) Save. (12) Confirm.",
@@ -567,7 +567,7 @@ export const dataVisualizationUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            'df2 = pd.DataFrame({\n    "day": [1, 2, 3, 1, 2, 3],\n    "branch": ["A", "A", "A", "B", "B", "B"],\n    "sales": [10, 14, 13, 8, 9, 12],\n    "orders": [5, 7, 6, 4, 5, 6],\n})\nfig = px.line(df2, x="day", y="sales", color="branch",\n              markers=True, hover_data=["orders"],\n              title="Daily sales by branch")\nfig.write_html("interactive-lines.html")\nprint("saved interactive-lines.html")',
+            "import pandas as pd\nimport plotly.express as px\ndf2 = pd.DataFrame({\n    \"day\": [1, 2, 3, 1, 2, 3],\n    \"branch\": [\"A\", \"A\", \"A\", \"B\", \"B\", \"B\"],\n    \"sales\": [10, 14, 13, 8, 9, 12],\n    \"orders\": [5, 7, 6, 4, 5, 6],\n})\nfig = px.line(df2, x=\"day\", y=\"sales\", color=\"branch\",\n              markers=True, hover_data=[\"orders\"],\n              title=\"Daily sales by branch\")\nfig.write_html(\"interactive-lines.html\")\nprint(\"saved interactive-lines.html\")",
           explanation: {
             ar: "(1) بناء جدول طويل. (2) أيام مكررة لكل فرع. (3) عمود الفرع. (4) مبيعات. (5) طلبات للتلميح. (6) إغلاق. (7)(8)(9) خطوط ملونة بنقاط وتلميح غني وعنوان. (10) حفظ HTML. (11) تأكيد.",
             en: "(1) Build long table. (2) Days repeated per branch. (3) Branch column. (4) Sales. (5) Orders for tooltip. (6) Close. (7)(8)(9) Colored lines with markers, rich hover, title. (10) Save HTML. (11) Confirm.",
@@ -593,7 +593,7 @@ export const dataVisualizationUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            'df3 = pd.DataFrame({\n    "price": [10, 15, 20, 25, 30],\n    "quantity": [90, 75, 70, 55, 45],\n    "product": ["A", "B", "C", "D", "E"],\n})\nfig = px.scatter(df3, x="price", y="quantity",\n                 hover_name="product",\n                 title="Price vs quantity (drag to zoom)")\nfig.write_html("interactive-scatter.html")\nprint("saved interactive-scatter.html")',
+            "import pandas as pd\nimport plotly.express as px\ndf3 = pd.DataFrame({\n    \"price\": [10, 15, 20, 25, 30],\n    \"quantity\": [90, 75, 70, 55, 45],\n    \"product\": [\"A\", \"B\", \"C\", \"D\", \"E\"],\n})\nfig = px.scatter(df3, x=\"price\", y=\"quantity\",\n                 hover_name=\"product\",\n                 title=\"Price vs quantity (drag to zoom)\")\nfig.write_html(\"interactive-scatter.html\")\nprint(\"saved interactive-scatter.html\")",
           explanation: {
             ar: "(1) بناء جدول. (2) أسعار. (3) كميات. (4) أسماء منتجات للتلميح. (5) إغلاق. (6)(7)(8) مبعثر تفاعلي باسم في التلميح وعنوان يدعو للتكبير. (9) حفظ. (10) تأكيد.",
             en: "(1) Build table. (2) Prices. (3) Quantities. (4) Product names for hover. (5) Close. (6)(7)(8) Interactive scatter with hover name and zoom-inviting title. (9) Save. (10) Confirm.",
@@ -969,7 +969,7 @@ export const dataVisualizationUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            'col1, col2, col3 = st.columns(3)\ncol1.metric("Sales today", "120", "+20 vs yesterday")\ncol2.metric("Orders", "45", "+5")\ncol3.metric("Avg order", "2.7", "-0.3")\nst.caption("Updated: today 09:00, source: shop log")',
+            "import streamlit as st\ncol1, col2, col3 = st.columns(3)\ncol1.metric(\"Sales today\", \"120\", \"+20 vs yesterday\")\ncol2.metric(\"Orders\", \"45\", \"+5\")\ncol3.metric(\"Avg order\", \"2.7\", \"-0.3\")\nst.caption(\"Updated: today 09:00, source: shop log\")",
           explanation: {
             ar: "(1) ثلاثة أعمدة تخطيط. (2) بطاقة مبيعات بدلتا موجبة. (3) بطاقة طلبات. (4) بطاقة متوسط بدلتا سالبة. (5) تعليق مصدر ووقت تحديث أسفل المؤشرات.",
             en: "(1) Three layout columns. (2) Sales card with positive delta. (3) Orders card. (4) Average card with negative delta. (5) Source/update caption under KPIs.",
@@ -995,7 +995,7 @@ export const dataVisualizationUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            'data = pd.DataFrame({\n    "branch": ["A", "A", "B", "B"],\n    "product": ["Coffee", "Tea", "Coffee", "Tea"],\n    "sales": [50, 30, 40, 35],\n})\nchoice = st.sidebar.selectbox("Branch", ["All", "A", "B"])\nview = data if choice == "All" else data[data["branch"] == choice]\nst.metric("Items", int(view["sales"].sum()))\nst.bar_chart(view.groupby("product")["sales"].sum())',
+            "import pandas as pd\nimport streamlit as st\ndata = pd.DataFrame({\n    \"branch\": [\"A\", \"A\", \"B\", \"B\"],\n    \"product\": [\"Coffee\", \"Tea\", \"Coffee\", \"Tea\"],\n    \"sales\": [50, 30, 40, 35],\n})\nchoice = st.sidebar.selectbox(\"Branch\", [\"All\", \"A\", \"B\"])\nview = data if choice == \"All\" else data[data[\"branch\"] == choice]\nst.metric(\"Items\", int(view[\"sales\"].sum()))\nst.bar_chart(view.groupby(\"product\")[\"sales\"].sum())",
           explanation: {
             ar: "(1) بناء جدول فروع. (2) فرع كل صف. (3) منتج. (4) مبيعات. (5) إغلاق. (6) قائمة اختيار جانبية. (7) تصفية الجدول حسب الاختيار أو الكل. (8) مؤشر مجموع المصفى. (9) رسم مجمع حسب المنتج يتحدث مع الفلتر.",
             en: "(1) Build branch table. (2) Branch per row. (3) Product. (4) Sales. (5) Close. (6) Sidebar selectbox. (7) Filter table by choice or all. (8) Filtered total KPI. (9) Product-aggregated chart updating with filter.",
@@ -1388,7 +1388,7 @@ export const dataVisualizationUnit3Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            'import numpy as np\nrng = np.random.default_rng(7)\nraw = pd.DataFrame({\n    "product": rng.choice(["Coffee", "Tea", "Juice"], 100000),\n    "sales": rng.integers(1, 5, 100000),\n})\nsummary = raw.groupby("product")["sales"].sum().reset_index()\nprint("raw rows:", len(raw))\nprint(summary)',
+            "import pandas as pd\nimport numpy as np\nrng = np.random.default_rng(7)\nraw = pd.DataFrame({\n    \"product\": rng.choice([\"Coffee\", \"Tea\", \"Juice\"], 100000),\n    \"sales\": rng.integers(1, 5, 100000),\n})\nsummary = raw.groupby(\"product\")[\"sales\"].sum().reset_index()\nprint(\"raw rows:\", len(raw))\nprint(summary)",
           explanation: {
             ar: "(1) NumPy للعشوائية المضبوطة. (2) مولد ببذرة ثابتة لتكرار النتيجة. (3) جدول خام كبير. (4) منتجات عشوائية مئة ألف. (5) مبيعات صغيرة عشوائية. (6) إغلاق. (7) تجميع لثلاثة صفوف ملخصة. (8) حجم الخام. (9) عرض الملخص الجاهز للرسم.",
             en: "(1) NumPy for controlled randomness. (2) Seeded generator for reproducibility. (3) Big raw table. (4) 100k random products. (5) Small random sales. (6) Close. (7) Aggregate to three summary rows. (8) Raw size. (9) Show chart-ready summary.",

@@ -444,7 +444,26 @@ export const tauriUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// tauri-mental-model-demo.js\n// يحاكي حد ثقة: واجهة تطلب، قلب يقرر.\nconst core = {\n  commands: {\n    save_note: ({ title, body }) =>\n      title.includes("..") ? { error: "invalid title" }\n        : { ok: `saved \'${title}\' (${body.length} bytes)` },\n  },\n  invoke(name, args) {\n    const cmd = this.commands[name];\n    if (!cmd) return { error: `command \'${name}\' not registered` };\n    return cmd(args);\n  },\n};\nconsole.log(core.invoke("save_note", { title: "ideas", body: "small core" }));\nconsole.log(core.invoke("save_note", { title: "../etc/passwd", body: "x" }));\nconsole.log(core.invoke("read_any_file", { path: "/etc/passwd" }));\n// حدس حجم: WebView نظام مقابل Chromium مجمع.\nconsole.log("tauri installer ~ a few MB; electron ~ 100MB+");',
+    code: `// tauri-mental-model-demo.rs — منطق نواة Rust كما يعيش داخل Tauri
+// في المشروع الحقيقي تُسجَّل الدالة أمرًا بـ #[tauri::command] وتستدعيها الواجهة.
+// هنا تُشغَّل وحدها: rustc demo.rs -o demo && ./demo
+fn save_note(title: &str, body: &str) -> Result<String, String> {
+    // النواة تقرر: الواجهة تطلب فقط ولا تلمس النظام مباشرة
+    if title.contains("..") {
+        return Err("invalid title".to_string());
+    }
+    Ok(format!("saved '{title}' ({} bytes)", body.len()))
+}
+
+fn main() {
+    println!("{:?}", save_note("ideas", "small core"));
+    println!("{:?}", save_note("../etc/passwd", "x"));
+    println!("tauri installer: a few MB; electron: 100MB+");
+}
+// المخرج المتوقع:
+// Ok("saved 'ideas' (10 bytes)")
+// Err("invalid title")
+// tauri installer: a few MB; electron: 100MB+`,
     quiz: [
       {
         questionAr:
@@ -585,7 +604,7 @@ export const tauriUnit1Part1Lessons: CourseLesson[] = [
     explanationEn: [
       "System prerequisites are where beginners stumble, because Tauri builds a native binary, not a web page: on Windows you need Microsoft C++ Build Tools and WebView2 (usually present on modern Windows 10/11) plus Rust via rustup; on macOS, Xcode Command Line Tools; on Linux, system packages such as libwebkit2gtk-4.1-dev, build-essential, libssl-dev, and friends per distribution. On top, Node.js for UI tooling and the CLI. Do not memorize lists: the official per-platform prerequisites docs are the reference, and tauri info inspects your environment and tells you exactly what is missing.",
       "Project creation uses create-tauri-app interactively: you choose the project name, package manager (pnpm, say), UI framework (React, Vue, Svelte, Vanilla…), and TypeScript. The result is two cooperating projects in one folder: an ordinary web UI with its tooling (usually Vite) at the root and src, and a Rust core in src-tauri. This duality is deliberate: each side with its standard tools, and the CLI is the coordinator that runs them together in development and joins them into one installer in production.",
-      "The src-tauri anatomy is worth memorizing: Cargo.toml declares core dependencies (tauri and plugins) and their features; src/main.rs is a thin entry point calling lib.rs, where the Builder and commands live (a split that serves mobile later); tauri.conf.json is the identity, windows, build, and bundling contract; the capabilities folder holds ملفات إذن لكل نافذة; and icons holds every platform's icons. When something breaks, ask: which of these files owns this decision? You will almost always find the answer.",
+      "The src-tauri anatomy is worth memorizing: Cargo.toml declares core dependencies (tauri and plugins) and their features; src/main.rs is a thin entry point calling lib.rs, where the Builder and commands live (a split that serves mobile later); tauri.conf.json is the identity, windows, build, and bundling contract; the capabilities folder holds permission files per window; and icons holds every platform's icons. When something breaks, ask: which of these files owns this decision? You will almost always find the answer.",
       "The daily loop is a few commands: pnpm tauri dev runs the UI dev server, builds the core, and opens the window with live UI reload and core rebuilds on Rust changes; pnpm tauri build produces your platform's installer under src-tauri/target/release/bundle; pnpm tauri info diagnoses the environment; pnpm tauri add <plugin> installs a plugin on both sides (Rust and JavaScript) and wires it; and pnpm tauri icon generates all icon sizes from one image. Master these five and you cover ninety percent of your day.",
     ],
     sections: [
@@ -920,7 +939,26 @@ export const tauriUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// tauri-setup-demo.js\n// يحاكي CLI ينسق خادم تطوير واجهة + قلب Rust.\nconst steps = [\n  "check prerequisites (tauri info)",\n  "start UI dev server on http://localhost:1420",\n  "build Rust core (cargo)",\n  "open WebView window -> devUrl",\n  "watch: UI hot-reloads, Rust changes rebuild core",\n];\nsteps.forEach((s, i) => console.log(`${i + 1}. ${s}`));\nconst config = { productName: "Sanad Notes", identifier: "com.sanad.notes" };\nconsole.log("identity:", config.productName, config.identifier);',
+    code: `// tauri-setup-cli-project-demo.rs — فحص إعداد كما يفعله tauri info
+// التشغيل: rustc demo.rs -o demo && ./demo
+fn main() {
+    let steps = [
+        "check prerequisites (tauri info)",
+        "start UI dev server on http://localhost:1420",
+        "build Rust core (cargo)",
+        "open WebView window -> devUrl",
+    ];
+    for (index, step) in steps.iter().enumerate() {
+        println!("{}. {step}", index + 1);
+    }
+    println!("identity: Sanad Notes / com.sanad.notes");
+}
+// المخرج المتوقع:
+// 1. check prerequisites (tauri info)
+// 2. start UI dev server on http://localhost:1420
+// 3. build Rust core (cargo)
+// 4. open WebView window -> devUrl
+// identity: Sanad Notes / com.sanad.notes`,
     quiz: [
       {
         questionAr:
@@ -1393,7 +1431,25 @@ export const tauriUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// tauri-frontend-demo.js\n// يحاكي فحوص CSP + توجيه رابط خارجي.\nconst csp = { "script-src": ["\'self\'"], "connect-src": ["\'self\'", "https://api.sanad.example"] };\nfunction allowed(directive, url) {\n  const sources = csp[directive] || [];\n  return sources.some((s) => s === "\'self\'" ? url.startsWith("/") : url.startsWith(s));\n}\nconsole.log("own script:", allowed("script-src", "/assets/app.js"));\nconsole.log("evil script:", allowed("script-src", "https://evil.example/x.js"));\nconsole.log("api call:", allowed("connect-src", "https://api.sanad.example/notes"));\nconsole.log("external link -> system browser via opener plugin");',
+    code: `// tauri-frontend-integration-demo.rs — منطق فحص CSP في النواة
+// التشغيل: rustc demo.rs -o demo && ./demo
+fn allowed(sources: &[&str], url: &str) -> bool {
+    sources.iter().any(|source| {
+        if *source == "'self'" { url.starts_with('/') } else { url.starts_with(source) }
+    })
+}
+
+fn main() {
+    let script_src = ["'self'"];
+    let connect_src = ["'self'", "https://api.sanad.example"];
+    println!("own script: {}", allowed(&script_src, "/assets/app.js"));
+    println!("evil script: {}", allowed(&script_src, "https://evil.example/x.js"));
+    println!("api call: {}", allowed(&connect_src, "https://api.sanad.example/notes"));
+}
+// المخرج المتوقع:
+// own script: true
+// evil script: false
+// api call: true`,
     quiz: [
       {
         questionAr: "في الإنتاج، من أين تُخدم ملفات واجهتك للـ`WebView`؟",

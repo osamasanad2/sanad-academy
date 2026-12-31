@@ -224,7 +224,7 @@ console.log(u.name); // Sara`,
           ],
           en: [
             "A **pure function** returns the same output for the same input and causes no **side effects** (no mutating outer variables, logging, network, or disk). Purity makes testing, caching (`memoization`), and reasoning easier. It does not forbid effects; it pushes them to the edges of the program.",
-            "Every call makes the engine create an **execution context** and push it on the **call stack**; `return` pops it. **Recursion** is a function calling itself and needs a **حالة أساس** to stop. Without one, or with extreme depth, the bounded stack (its size varies by engine) overflows and throws `RangeError: Maximum call stack size exceeded`. ES2015 specified tail call optimization but most engines never shipped it, so do not rely on it; convert deep recursion into a loop or an explicit stack.",
+            "Every call makes the engine create an **execution context** and push it on the **call stack**; `return` pops it. **Recursion** is a function calling itself and needs a **base case** to stop. Without one, or with extreme depth, the bounded stack (its size varies by engine) overflows and throws `RangeError: Maximum call stack size exceeded`. ES2015 specified tail call optimization but most engines never shipped it, so do not rely on it; convert deep recursion into a loop or an explicit stack.",
           ],
         },
         code: {
@@ -331,7 +331,7 @@ console.log(compose(double, sumAll)(5)); // 10`,
       "Declarations hoist with their body; expressions and arrows hoist only their variable and obey the `TDZ`.",
       "Functions are first-class values; higher-order functions and callbacks are built from that.",
       "Arguments pass by value, an object's value being a reference; defaults trigger only on `undefined`.",
-      "Each call pushes a context on the stack, so keep a حالة أساس and avoid huge depth.",
+      "Each call pushes a context on the stack, so keep a base case and avoid huge depth.",
     ],
     glossary: [
       {
@@ -419,7 +419,7 @@ console.log(countDown(5));
           "Running out of heap only.",
           "A missing `async`.",
           "Using `let`.",
-          "A missing حالة أساس or depth beyond capacity, filling the stack with execution contexts.",
+          "A missing base case or depth beyond capacity, filling the stack with execution contexts.",
         ],
         answer: 3,
         explanationAr: "كل استدعاء يدفع سياقًا جديدًا والمكدس محدود الحجم.",

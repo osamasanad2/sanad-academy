@@ -1304,7 +1304,7 @@ export const dataScienceUnit1Lessons: CourseLesson[] = [
             'drop_duplicates(subset=["order_id"]) يبقي أول ظهور لكل طلب. سجّل عدد الصفوف قبل وبعد كل خطوة في دفتر المشروع.',
           ],
           en: [
-            'Text: "Cairo", "cairo ", and "القاهرة" are one city in three forms. Normalise with strip, lower, and a translation dictionary before grouping or results fragment.',
+            'Text: "Cairo", "cairo ", and "Cairo" are one city in three forms. Normalise with strip, lower, and a translation dictionary before grouping or results fragment.',
             'drop_duplicates(subset=["order_id"]) keeps the first occurrence per order. Log row counts before and after each step.',
           ],
         },

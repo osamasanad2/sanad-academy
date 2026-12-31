@@ -581,12 +581,12 @@ export const googleCloudUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "def on_order_paid(event, context):\n    event_id = context.event_id\n    if already_processed(event_id):\n        return\n    apply_payment_effect(event)\n    mark_processed(event_id)",
+            "seen = set()\ndef already_processed(event_id): return event_id in seen\ndef apply_payment_effect(event): print(\"payment applied once\")\ndef mark_processed(event_id): seen.add(event_id)\nfrom types import SimpleNamespace\ndef on_order_paid(event, context):\n    event_id = context.event_id\n    if already_processed(event_id):\n        return\n    apply_payment_effect(event)\n    mark_processed(event_id)\nctx = SimpleNamespace(event_id=\"evt-1\")\non_order_paid({}, ctx)\non_order_paid({}, ctx)\nprint(\"duplicate event skipped\")",
           explanation: {
             ar: "(1) معالج حدث بسياق يحمل معرفًا. (2-4) مكرر معالج سابقًا يتجاهل فورًا. (5-6) أثر دفع ثم وسم معالج؛ ترتيب وذرية مخزن مفاتيح يصممان بعناية إنتاجيًا.",
             en: "(1) Event handler with context carrying ID. (2-4) Previously processed duplicate skipped immediately. (5-6) Payment effect then mark processed; ordering and key-store atomicity designed carefully in production.",
           },
-          expectedOutput: "duplicate event skipped; payment applied once",
+          expectedOutput: "payment applied once\nduplicate event skipped",
         },
         callout: {
           kind: "warning",

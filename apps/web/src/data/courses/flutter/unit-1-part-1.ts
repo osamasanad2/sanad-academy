@@ -475,7 +475,7 @@ records compare structurally: true`,
           ],
           en: [
             "Use no ! at all; use ?? and an explicit check with type promotion.",
-            "An absent score shows 'لم يُصحَّح بعد', not a misleading zero.",
+            "An absent score shows 'not yet validated', not a misleading zero.",
             "Try three cases: complete, without score, and without any optional data.",
           ],
         },
@@ -1632,7 +1632,7 @@ void main() {
     ],
     explanationEn: [
       "Flutter's layout model is three steps in one pass: the parent passes the child **constraints** (BoxConstraints: minimum and maximum width and height), the child chooses a **size** within those constraints and returns it, then the parent **positions** the child. No child knows its position, and no parent imposes an exact size except through tight constraints where minimum equals maximum. From this simplicity come every beginner-surprising result: a Container with no child and no dimensions expands to the largest allowed size, and with a child shrinks around it; Center loosens constraints for its child then expands itself; text inside a Row does not wrap because it receives unbounded width on the main axis. When you see a strange result always ask: what constraints came down here? Who chose the size? You will always find the answer.",
-      "Row and Column are two faces of Flex: a main axis along which children are distributed, and a cross axis across which they are aligned. mainAxisAlignment distributes leftover space (start, center, space-between...), crossAxisAlignment aligns (start, center, stretch), and mainAxisSize decides whether the container takes all space or shrinks around its children. Non-flex children are measured first at حجم طبيعي, then the remainder is distributed to flex children by their flex factor. Here lies the decisive difference: Expanded forces the child to fill its share completely (FlexFit.tight), while Flexible allows it to be smaller (FlexFit.loose) up to its share. Spacer is merely an empty Expanded for flexible gap. Most row overflows are solved by making the text Expanded so it wraps instead of pushing siblings off screen.",
+      "Row and Column are two faces of Flex: a main axis along which children are distributed, and a cross axis across which they are aligned. mainAxisAlignment distributes leftover space (start, center, space-between...), crossAxisAlignment aligns (start, center, stretch), and mainAxisSize decides whether the container takes all space or shrinks around its children. Non-flex children are measured first at normal size, then the remainder is distributed to flex children by their flex factor. Here lies the decisive difference: Expanded forces the child to fill its share completely (FlexFit.tight), while Flexible allows it to be smaller (FlexFit.loose) up to its share. Spacer is merely an empty Expanded for flexible gap. Most row overflows are solved by making the text Expanded so it wraps instead of pushing siblings off screen.",
       "Sizing and spacing tools each have one clear job if you resist the Container-for-everything temptation. SizedBox is a fixed size or fixed gap, and SizedBox.expand fills the available. Padding is inner space around a child. Container is a convenient composite combining padding, background, borders and dimensions, but no magic layout widget; its sizing follows its rules: no child and no dimensions expands, with a child shrinks, with explicit dimensions imposes them within parent constraints. Stack layers children over each other: non-positioned ones determine its size and alignment, and Positioned pins a child to specified edges—a badge over an icon, a floating button over a list, a gradient over an image. Align and Center place a child within larger space by relative alignment. Choosing the single-job tool makes layout readable and predictable.",
       "Real responsiveness does not ask 'is this a phone or tablet?' but 'how much space is available to this widget now?'. LayoutBuilder gives you the parent's actual constraints in build so you decide: one column if width is narrow, two if wide—and it works inside any container, not only the screen, so it reuses in a drawer or dialog. MediaQuery gives screen and environment information: total size, orientation, safe-area padding for notches, and the user's font scale which must be respected, not overridden with fixed sizes. Errors diagnose systematically: overflow (RenderFlex overflowed) means children whose sum exceeded main-axis space; unbounded constraints mean a widget needing a maximum bound—usually a list inside a column without Expanded—so bound it by flex, by fixed size, or make the container scrollable. The error message itself names the widget, axis and amount; read it fully before touching code.",
     ],
@@ -1649,7 +1649,7 @@ void main() {
           ],
           en: [
             "Tracing one example carefully fixes the whole model. A Scaffold passes its child tight constraints at screen size. Center receives them, passes its child loosened constraints (zero to screen size), then expands itself to fill the screen and positions the child centrally. A Container with color but no child and no dimensions receives loosened constraints and expands to their maximum—a full colored screen surprising many. Add a text child and the container shrinks around the text plus padding. Add width: 200 and it imposes that width within what the parent allows. Every 'strange' result faithfully applies the three rules; the strangeness is in our expectation imported from CSS where dimensions are commands, while here constraints are bounds and the child chooses.",
-            "A practical diagnosis tool: wrap the suspect widget in LayoutBuilder and print its constraints, or open the Widget Inspector in DevTools to see size and constraints per node. When a row overflows, do not shrink fonts randomly; ask which child should shrink or wrap, make it Expanded or Flexible, and leave fixed items at حجم طبيعي. Good layout is a space-distribution decision, not a battle of numbers.",
+            "A practical diagnosis tool: wrap the suspect widget in LayoutBuilder and print its constraints, or open the Widget Inspector in DevTools to see size and constraints per node. When a row overflows, do not shrink fonts randomly; ask which child should shrink or wrap, make it Expanded or Flexible, and leave fixed items at normal size. Good layout is a space-distribution decision, not a battle of numbers.",
           ],
         },
         code: {
@@ -1714,7 +1714,7 @@ hugging its content instead of filling the screen.`,
             "في العمود تنقلب المخاطر: عمود داخل عمود أو قائمة داخل عمود يمنح الابن ارتفاعًا غير محدود في المحور الرئيسي، فتشتكي القائمة أنها لا تعرف حدها. القاعدة: الودجتات القابلة للتمرير تحتاج حدًا أقصى في اتجاه تمريرها؛ امنحه بـ`Expanded` داخل عمود ذي ارتفاع محدود، أو بحجم ثابت `SizedBox(height: ...)`، أو اجعل العمود نفسه `ListView` واحدًا يمرّر كل شيء. وانتبه أن `crossAxisAlignment: CrossAxisAlignment.stretch` يفرض على الأبناء ملء المحور المتقاطع بقيود ضيقة، وهو ما تريده لأزرار بعرض كامل داخل عمود.",
           ],
           en: [
-            "A common row: fixed icon, long title, status badge. Without flex the title takes its natural unbounded width, pushes the badge off screen, and overflow appears. The fix is a distribution decision: icon and badge at حجم طبيعي, title Expanded taking the remainder and wrapping or ellipsizing (TextOverflow.ellipsis) within its share. If you want the title smaller than its share when short, Flexible with loose fit; if you want a gap pushing the badge right, Spacer. Flex factors are ratios, not pixels: flex: 2 versus flex: 1 means two-thirds and one-third of the remainder after fixed items, whatever the screen width—the essence of responsiveness inside the row itself.",
+            "A common row: fixed icon, long title, status badge. Without flex the title takes its natural unbounded width, pushes the badge off screen, and overflow appears. The fix is a distribution decision: icon and badge at normal size, title Expanded taking the remainder and wrapping or ellipsizing (TextOverflow.ellipsis) within its share. If you want the title smaller than its share when short, Flexible with loose fit; if you want a gap pushing the badge right, Spacer. Flex factors are ratios, not pixels: flex: 2 versus flex: 1 means two-thirds and one-third of the remainder after fixed items, whatever the screen width—the essence of responsiveness inside the row itself.",
             "In a column the risks invert: a column inside a column, or a list inside a column, grants the child unbounded height on the main axis, and the list complains it knows no bound. The rule: scrollable widgets need a maximum bound in their scroll direction; grant it with Expanded inside a height-bounded column, or a fixed SizedBox(height: ...), or make the column itself one ListView scrolling everything. Note crossAxisAlignment: CrossAxisAlignment.stretch forces children to fill the cross axis with tight constraints—what you want for full-width buttons inside a column.",
           ],
         },
@@ -1767,7 +1767,7 @@ class SplitPane extends StatelessWidget {
 }`,
           explanation: {
             ar: "الثوابت بحجمها الطبيعي والعنوان المرن يأخذ الباقي ويُقتطع بأمان؛ وفي الأسفل نسب مرونة ثلثان وثلث مهما كان العرض.",
-            en: "Fixed items keep حجم طبيعي and the flexible title takes the remainder, ellipsizing safely; below, flex ratios of two-thirds and one-third at any width.",
+            en: "Fixed items keep normal size and the flexible title takes the remainder, ellipsizing safely; below, flex ratios of two-thirds and one-third at any width.",
           },
           expectedOutput: `Long titles ellipsize with the badge always visible.
 Split pane keeps a 2:1 ratio on phone and tablet alike.`,
@@ -2006,7 +2006,7 @@ Title stays readable over the gradient; badge pinned top-right.`,
           ],
           en: [
             "Title and description inside Expanded with safe title truncation.",
-            "Thumbnail and price at حجم طبيعي with fixed gaps between elements.",
+            "Thumbnail and price at normal size with fixed gaps between elements.",
             "Test with narrow width, a very long title and large font scale.",
           ],
         },
@@ -2363,7 +2363,7 @@ void main() {
     summaryAr:
       "التطبيق المحترف لا يلوّن كل ودجت على حدة؛ يبني نظام تصميم (`Design System`) من رموز (`Design Tokens`) تقوده السمة (`Theme`). نتعلم `Material 3` بوصفه الافتراضي الحالي، وتوليد `ColorScheme` كامل من لون بذرة (`Seed Color`) واحد بأدوار لونية دلالية، وضبط الخطوط عبر `TextTheme`، وبناء الوضع الداكن بوصفه مخططًا موازيًا لا ألوانًا مقلوبة، وتخصيص المكونات عبر سماتها الفرعية بدل تجاوز كل نسخة، وتوسيع السمة برموز خاصة عبر `ThemeExtension`. ونمر على `Cupertino` بوصفه لغة تصميم `iOS` ومتى تختاره أو تدمجه، مع انضباط الوصولية: تباين كافٍ وأهداف لمس ومقياس خط محترم.",
     summaryEn:
-      "A professional app does not color each widget separately; it builds a design system from tokens driven by the theme. We learn Material 3 as the current default, generating a complete ColorScheme from one seed color with semantic color roles, setting typography through TextTheme, building dark mode as a parallel scheme rather than inverted colors, customizing components through their sub-themes instead of overriding every instance, and extending the theme with custom tokens via ThemeExtension. We pass over Cupertino as the iOS design language and when to choose or blend it, with accessibility discipline: sufficient contrast, هدف لمسs and respected font scale.",
+      "A professional app does not color each widget separately; it builds a design system from tokens driven by the theme. We learn Material 3 as the current default, generating a complete ColorScheme from one seed color with semantic color roles, setting typography through TextTheme, building dark mode as a parallel scheme rather than inverted colors, customizing components through their sub-themes instead of overriding every instance, and extending the theme with custom tokens via ThemeExtension. We pass over Cupertino as the iOS design language and when to choose or blend it, with accessibility discipline: sufficient contrast, touch targets and respected font scale.",
     duration: "115 دقيقة",
     source: "https://docs.flutter.dev/ui/design/material",
     prerequisitesAr: [
@@ -2400,7 +2400,7 @@ void main() {
       "Material 3 is Google's current design language and the default in modern Flutter, and its heart is **color roles**, not raw colors: primary for the most important elements, onPrimary for what is written on it, surface for card and screen backgrounds, onSurface for their text, error and onError, and containers (primaryContainer) for softer emphasis. When you color a widget by role rather than a direct Colors.blue value, the theme can recolor the whole app—dark mode, new brand identity, high contrast—without touching one screen. ColorScheme.fromSeed generates the complete harmonious scheme from one seed color with a considered color algorithm guaranteeing reasonable contrast relations between roles and their pairs, so you start with a coherent identity instead of hand-picking thirty colors half of which clash.",
       "Dark mode is not color inversion: dark surfaces need different tones, saturated colors on dark backgrounds hurt the eye and lose contrast, and shadows vanish replaced by tonal surface distinction. Hence you generate two schemes from the same seed—brightness: Brightness.light and Brightness.dark—so each mode gets its considered tones while identity stays one, and MaterialApp chooses between them via themeMode (system, light, dark), respecting user preference by default. The golden rule: no raw color in screens; every color from Theme.of(context).colorScheme by semantic role, and every text from textTheme by typographic role (headlineSmall, titleMedium, bodyLarge...). Then changing identity is an edit in one theme file, and dark mode is nearly free instead of a recoloring project.",
       "Component customization has two levels not to confuse. The **component theme** level: AppBarTheme, CardTheme, ElevatedButtonThemeData and InputDecorationTheme set the shape of every instance of a component app-wide from one place—corner radius, padding, elevation. And the **single instance** level: a local override for one specific button differing for a semantic reason. The common error inverts the levels: decorating every card manually across ten screens, then discovering that changing the radius is a search-and-replace project. When you need tokens Material does not know—success color, brand gradient, standard spacings—ThemeExtension adds them to ThemeData itself with copyWith and lerp for smooth mode transitions, so screens read them from context like any official role. Thus the theme grows into your product's own design system without leaving the framework's mechanism.",
-      "Cupertino, meanwhile, is the iOS design language with its components (CupertinoButton, CupertinoNavigationBar, its switches and motions), provided completely by Flutter. The decision is not technical but product: an app targeting an iOS audience with strict native expectations may choose it or adapt platform-sensitive components (Switch.adaptive and kin), while most cross-platform products choose Material as one coherent identity for everyone—an accepted, familiar choice on iOS too for brand apps. What is wrong is random mixing: a Material bar, a Cupertino button and a third-style dialog without logic. Above all, accessibility is not decoration: text contrast at least 4.5:1 for normal text, هدف لمسs at least 48px, never conveying information by color alone, and respecting system font scale. The seed scheme helps with contrast but does not exempt you from checking your own combinations.",
+      "Cupertino, meanwhile, is the iOS design language with its components (CupertinoButton, CupertinoNavigationBar, its switches and motions), provided completely by Flutter. The decision is not technical but product: an app targeting an iOS audience with strict native expectations may choose it or adapt platform-sensitive components (Switch.adaptive and kin), while most cross-platform products choose Material as one coherent identity for everyone—an accepted, familiar choice on iOS too for brand apps. What is wrong is random mixing: a Material bar, a Cupertino button and a third-style dialog without logic. Above all, accessibility is not decoration: text contrast at least 4.5:1 for normal text, touch targets at least 48px, never conveying information by color alone, and respecting system font scale. The seed scheme helps with contrast but does not exempt you from checking your own combinations.",
     ],
     sections: [
       {
@@ -2487,7 +2487,7 @@ class HomeScreen extends StatelessWidget {
 }`,
           explanation: {
             ar: "بذرة علامة واحدة تولّد مخططي الفاتح والداكن، والشاشة تلوّن بالأدوار الدلالية فقط فتتبدل هويتها ووضعها دون تعديلها.",
-            en: "One بذرة العلامة generates light and dark schemes, and the screen colors by semantic roles only, so its identity and mode switch without editing it.",
+            en: "One flag seed generates light and dark schemes, and the screen colors by semantic roles only, so its identity and mode switch without editing it.",
           },
           expectedOutput: `Light mode: pale teal container, dark text, teal button.
 System dark mode: deep teal container, light text,
@@ -2567,7 +2567,7 @@ ThemeData buildBrandedTheme(Brightness brightness) {
 }`,
           explanation: {
             ar: "خط عربي/لاتيني واحد ببدائل صريحة، وسلّم أدوار طباعية، وبطاقات وأزرار وحقول مضبوطة مركزيًا بهدف لمس لا يقل عن 48.",
-            en: "One Arabic/Latin family with explicit fallbacks, a typographic role ladder, and centrally set cards, buttons and fields with هدف لمسs of at least 48.",
+            en: "One Arabic/Latin family with explicit fallbacks, a typographic role ladder, and centrally set cards, buttons and fields with touch targets of at least 48.",
           },
           expectedOutput: `Every card, button and field shares radius and shape.
 Changing the radius later is one edit in this function,
@@ -2756,7 +2756,7 @@ the banner code never changes.`,
           },
           body: {
             ar: "تباين 4.5:1 للنص العادي، وأهداف لمس 48 بكسل على الأقل، ومعنى لا يحمله اللون وحده، ومقياس خط محترم. افحصها عند بناء الثيم، فإصلاحها بعد انتشار الشاشات أغلى بكثير.",
-            en: "Contrast 4.5:1 for normal text, هدف لمسs of at least 48px, meaning never carried by color alone, and respected font scale. Check them when building the theme; fixing after screens spread costs far more.",
+            en: "Contrast 4.5:1 for normal text, touch targets of at least 48px, meaning never carried by color alone, and respected font scale. Check them when building the theme; fixing after screens spread costs far more.",
           },
         },
       },

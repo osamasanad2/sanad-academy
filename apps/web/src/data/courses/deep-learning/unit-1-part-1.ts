@@ -68,7 +68,7 @@ export const deepLearningUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import numpy as np\n# A tiny 'image': 4x4 grayscale patch, raw pixels 0-255\nimg = np.array([[0,0,255,255],[0,0,255,255],[0,0,255,255],[0,0,255,255]], dtype=float)\n# A hand-designed edge feature vs a learned one: same math, different origin\nedge_filter = np.array([[-1.,1.],[-1.,1.]])\nresponse = np.sum(img[:2,:2] * edge_filter)\nprint('edge response:', response)  # strong vertical edge detected",
+            "# التثبيت مرة واحدة / Install once: pip install numpy\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: lists + math/statistics for small data\nimport numpy as np\n# A tiny 'image': 4x4 grayscale patch, raw pixels 0-255\nimg = np.array([[0,0,255,255],[0,0,255,255],[0,0,255,255],[0,0,255,255]], dtype=float)\n# A hand-designed edge feature vs a learned one: same math, different origin\nedge_filter = np.array([[-1.,1.],[-1.,1.]])\nresponse = np.sum(img[:2,1:3] * edge_filter)\nprint('edge response:', response)  # strong vertical edge detected",
           explanation: {
             ar: "المرشح اليدوي هنا سيصبح معلمات متعلمة في الشبكة الالتفافية.",
             en: "This hand-made filter becomes learned parameters in a convolutional network.",
@@ -165,12 +165,12 @@ export const deepLearningUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import numpy as np\nx = np.array([50., 80., 120., 200.])      # area m^2\ny = np.array([150., 230., 330., 520.])    # price k$\nw, b, lr = 0.0, 0.0, 1e-5\nfor step in range(2000):\n    pred = w * x + b\n    err = pred - y\n    gw, gb = 2*np.mean(err*x), 2*np.mean(err)   # gradients of MSE\n    w, b = w - lr*gw, b - lr*gb\nprint(f'w={w:.3f} b={b:.1f} pred(100m2)={w*100+b:.0f}k$')",
+            "# التثبيت مرة واحدة / Install once: pip install numpy\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: lists + math/statistics for small data\nimport numpy as np\nx = np.array([50., 80., 120., 200.])      # area m^2\ny = np.array([150., 230., 330., 520.])    # price k$\nw, b, lr = 0.0, 0.0, 1e-5\nfor step in range(2000):\n    pred = w * x + b\n    err = pred - y\n    gw, gb = 2*np.mean(err*x), 2*np.mean(err)   # gradients of MSE\n    w, b = w - lr*gw, b - lr*gb\nprint(f'w={w:.3f} b={b:.1f} pred(100m2)={w*100+b:.0f}k$')",
           explanation: {
             ar: "التدريب كله هنا: تنبؤ، خسارة، تدرج، تحديث — وكرر.",
             en: "All of training is here: predict, loss, gradient, update—repeat.",
           },
-          expectedOutput: "w=2.579 b=19.5 pred(100m2)=277k$",
+          expectedOutput: "w=2.676 b=0.3 pred(100m2)=268k$",
         },
         callout: {
           kind: "tip",
@@ -207,7 +207,7 @@ export const deepLearningUnit1Part1Lessons: CourseLesson[] = [
             ar: "خريطة سريعة تربط كل درس بموضعه من المشروع الختامي.",
             en: "A quick map tying each lesson to its place in the capstone.",
           },
-          expectedOutput: "1 foundations -> 7 topics",
+          expectedOutput: "1 foundations -> 7 topics\n2 architectures -> 8 topics\n3 production -> 8 topics",
         },
         callout: {
           kind: "warning",
@@ -315,7 +315,7 @@ export const deepLearningUnit1Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "python",
-          code: "import numpy as np\nx = np.array([50.,80.,120.,200.]); y = np.array([150.,230.,330.,520.])\nfor lr in (1e-3, 1e-7):\n    w=b=0.0\n    for step in range(2000):\n        err = w*x+b-y\n        w -= lr*2*np.mean(err*x); b -= lr*2*np.mean(err)\n    print(lr, 'final loss', float(np.mean((w*x+b-y)**2)))",
+          code: "# التثبيت مرة واحدة / Install once: pip install numpy\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: lists + math/statistics for small data\nimport numpy as np\nx = np.array([50.,80.,120.,200.]); y = np.array([150.,230.,330.,520.])\nfor lr in (1e-3, 1e-7):\n    w=b=0.0\n    for step in range(2000):\n        err = w*x+b-y\n        w -= lr*2*np.mean(err*x); b -= lr*2*np.mean(err)\n    print(lr, 'final loss', float(np.mean((w*x+b-y)**2)))",
           explanation: {
             ar: "معدل التعلم أهم فرط معلمة؛ سنعود إليه بعمق في درس المحسّنات.",
             en: "Learning rate is the most important hyperparameter; we return to it deeply in the optimizers lesson.",
@@ -375,7 +375,7 @@ export const deepLearningUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "import numpy as np\n# The whole course in miniature: data, model, loss, optimizer\nx = np.array([50., 80., 120., 200.]); y = np.array([150., 230., 330., 520.])\nw, b, lr = 0.0, 0.0, 1e-5\nfor _ in range(2000):\n    err = w*x + b - y\n    w -= lr*2*np.mean(err*x); b -= lr*2*np.mean(err)\nprint(f'learned price = {w:.2f}*area + {b:.0f}')",
+    code: "# التثبيت مرة واحدة / Install once: pip install numpy\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: lists + math/statistics for small data\nimport numpy as np\n# The whole course in miniature: data, model, loss, optimizer\nx = np.array([50., 80., 120., 200.]); y = np.array([150., 230., 330., 520.])\nw, b, lr = 0.0, 0.0, 1e-5\nfor _ in range(2000):\n    err = w*x + b - y\n    w -= lr*2*np.mean(err*x); b -= lr*2*np.mean(err)\nprint(f'learned price = {w:.2f}*area + {b:.0f}')",
     quiz: [
       {
         questionAr:
@@ -533,7 +533,7 @@ export const deepLearningUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch\nx = torch.randn(32, 128)      # batch of 32, features 128\nbias = torch.randn(128)       # one bias per feature\ny = x + bias                  # broadcasting over rows\nprint(y.shape)                # torch.Size([32, 128])\nw = torch.randn(128, 10)      # weights to 10 classes\nlogits = x @ w + torch.randn(10)\nprint(logits.shape)           # torch.Size([32, 10])",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch\nx = torch.randn(32, 128)      # batch of 32, features 128\nbias = torch.randn(128)       # one bias per feature\ny = x + bias                  # broadcasting over rows\nprint(y.shape)                # torch.Size([32, 128])\nw = torch.randn(128, 10)      # weights to 10 classes\nlogits = x @ w + torch.randn(10)\nprint(logits.shape)           # torch.Size([32, 10])",
           explanation: {
             ar: "كل طبقة خطية هي هذا السطر: ضرب مصفوفات زائد انحياز مبثوث.",
             en: "Every linear layer is this line: matmul plus broadcast bias.",
@@ -630,7 +630,7 @@ export const deepLearningUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch\nw = torch.tensor(2.0, requires_grad=True)\nx, y = 3.0, 10.0\nloss = (w * x - y) ** 2      # (6-10)^2 = 16\nloss.backward()\nprint('loss', loss.item(), 'grad', w.grad.item())\n# d/dw (3w-10)^2 = 6(3w-10) = 6*(-4) = -24 at w=2",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch\nw = torch.tensor(2.0, requires_grad=True)\nx, y = 3.0, 10.0\nloss = (w * x - y) ** 2      # (6-10)^2 = 16\nloss.backward()\nprint('loss', loss.item(), 'grad', w.grad.item())\n# d/dw (3w-10)^2 = 6(3w-10) = 6*(-4) = -24 at w=2",
           explanation: {
             ar: "التدرج السالب يعني: زد w لتقليل الخسارة.",
             en: "Negative gradient means: increase w to reduce loss.",
@@ -667,7 +667,7 @@ export const deepLearningUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch\ndevice = 'cuda' if torch.cuda.is_available() else 'cpu'\nx = torch.randn(16, 3, 224, 224, device=device)\nprint(device, x.shape, x.dtype)\nprint('memory MB:', x.numel() * 4 / 1e6)  # float32 = 4 bytes\nlabels = torch.tensor([0, 3, 1, 9])       # int64 by default\nprint(labels.dtype)",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch\ndevice = 'cuda' if torch.cuda.is_available() else 'cpu'\nx = torch.randn(16, 3, 224, 224, device=device)\nprint(device, x.shape, x.dtype)\nprint('memory MB:', x.numel() * 4 / 1e6)  # float32 = 4 bytes\nlabels = torch.tensor([0, 3, 1, 9])       # int64 by default\nprint(labels.dtype)",
           explanation: {
             ar: "دفعة صور واحدة قد تزن أكثر من النموذج نفسه.",
             en: "One image batch can outweigh the model itself.",
@@ -749,7 +749,7 @@ export const deepLearningUnit1Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "python",
-          code: "import torch\na = torch.randn(8,1,64); b = torch.randn(64); c = torch.randn(8,64,32)\nprint((a+b).shape)        # (8,1,64) broadcast over middle dim\nprint((c @ torch.randn(32)).shape)  # (8,64)\nprint(c.mean(dim=1).shape)          # (8,32) dim removed",
+          code: "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch\na = torch.randn(8,1,64); b = torch.randn(64); c = torch.randn(8,64,32)\nprint((a+b).shape)        # (8,1,64) broadcast over middle dim\nprint((c @ torch.randn(32)).shape)  # (8,64)\nprint(c.mean(dim=1).shape)          # (8,32) dim removed",
           explanation: {
             ar: "قراءة الشكل مهارة تُبنى بالتوقع ثم التحقق.",
             en: "Shape reading is a skill built by predicting then verifying.",
@@ -781,7 +781,7 @@ export const deepLearningUnit1Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "python",
-          code: "import torch, math\nw = torch.tensor(1.0, requires_grad=True)\nf = torch.sin(w**2) + 3*w\nf.backward()\nprint(w.grad.item(), 2*math.cos(1)+3)  # both ~4.0806",
+          code: "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, math\nw = torch.tensor(1.0, requires_grad=True)\nf = torch.sin(w**2) + 3*w\nf.backward()\nprint(w.grad.item(), 2*math.cos(1)+3)  # both ~4.0806",
           explanation: {
             ar: "قاعدة السلسلة آليًا هي قلب الانتشار العكسي القادم.",
             en: "Automatic chain rule is the heart of coming backpropagation.",
@@ -841,7 +841,7 @@ export const deepLearningUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "import torch\n# One linear layer by hand, with autograd\nx = torch.randn(32, 128)\nw = torch.randn(128, 10, requires_grad=True)\nb = torch.zeros(10, requires_grad=True)\nlogits = x @ w + b\nloss = logits.pow(2).mean()\nloss.backward()\nprint(logits.shape, w.grad.shape)  # grad shape == parameter shape",
+    code: "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch\n# One linear layer by hand, with autograd\nx = torch.randn(32, 128)\nw = torch.randn(128, 10, requires_grad=True)\nb = torch.zeros(10, requires_grad=True)\nlogits = x @ w + b\nloss = logits.pow(2).mean()\nloss.backward()\nprint(logits.shape, w.grad.shape)  # grad shape == parameter shape",
     quiz: [
       {
         questionAr: "موتر شكل (16,3,224,224) يمثل غالبًا؟",
@@ -987,7 +987,7 @@ export const deepLearningUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch, torch.nn as nn\nx = torch.tensor([[2., -1.], [3., 0.]])\nw = torch.tensor([[0.5], [1.5]]); b = torch.tensor([0.3])\nprint(torch.relu(x @ w + b).flatten())  # tensor([0.0000, 1.8000])\nlayer = nn.Linear(2, 64)\nprint(layer(x).shape, sum(p.numel() for p in layer.parameters()))",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\nx = torch.tensor([[2., -1.], [3., 0.]])\nw = torch.tensor([[0.5], [1.5]]); b = torch.tensor([0.3])\nprint(torch.relu(x @ w + b).flatten())  # tensor([0.0000, 1.8000])\nlayer = nn.Linear(2, 64)\nprint(layer(x).shape, sum(p.numel() for p in layer.parameters()))",
           explanation: {
             ar: "عصبون صامت وعصبون مشتعل، ثم طبقة 64 كاشفًا بسطر.",
             en: "One silent neuron, one firing, then a 64-detector layer in one line.",
@@ -1084,7 +1084,7 @@ export const deepLearningUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch, torch.nn as nn\ntorch.manual_seed(0)\n# two rings: inner radius 0.5 class 0, outer radius 1.5 class 1\nn = 400\nang = torch.rand(n) * 6.283\nr = torch.cat([torch.full((n//2,), 0.5), torch.full((n//2,), 1.5)])\nX = torch.stack([r*torch.cos(ang), r*torch.sin(ang)], 1) + 0.08*torch.randn(n,2)\ny = torch.cat([torch.zeros(n//2), torch.ones(n//2)]).long()\nmodel = nn.Sequential(nn.Linear(2,64), nn.ReLU(), nn.Linear(64,64), nn.ReLU(), nn.Linear(64,2))\nopt = torch.optim.Adam(model.parameters(), lr=0.01)\nfor epoch in range(300):\n    opt.zero_grad()\n    loss = nn.CrossEntropyLoss()(model(X), y)\n    loss.backward(); opt.step()\nacc = (model(X).argmax(1) == y).float().mean()\nprint(f'loss {loss.item():.3f} train acc {acc:.2%}')",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\ntorch.manual_seed(0)\n# two rings: inner radius 0.5 class 0, outer radius 1.5 class 1\nn = 400\nang = torch.rand(n) * 6.283\nr = torch.cat([torch.full((n//2,), 0.5), torch.full((n//2,), 1.5)])\nX = torch.stack([r*torch.cos(ang), r*torch.sin(ang)], 1) + 0.08*torch.randn(n,2)\ny = torch.cat([torch.zeros(n//2), torch.ones(n//2)]).long()\nmodel = nn.Sequential(nn.Linear(2,64), nn.ReLU(), nn.Linear(64,64), nn.ReLU(), nn.Linear(64,2))\nopt = torch.optim.Adam(model.parameters(), lr=0.01)\nfor epoch in range(300):\n    opt.zero_grad()\n    loss = nn.CrossEntropyLoss()(model(X), y)\n    loss.backward(); opt.step()\nacc = (model(X).argmax(1) == y).float().mean()\nprint(f'loss {loss.item():.3f} train acc {acc:.2%}')",
           explanation: {
             ar: "حد قرار مغلق لا يرسمه أي خط مستقيم.",
             en: "A closed decision boundary no straight line can draw.",
@@ -1121,7 +1121,7 @@ export const deepLearningUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch, torch.nn as nn\ntorch.manual_seed(1)\nlayer = nn.Linear(128, 256)\nx = torch.randn(1000, 128)\nh = torch.relu(layer(x))\nprint('zero fraction:', (h == 0).float().mean().item())  # ~0.5 healthy\ndead = (h.sum(0) == 0).sum().item()\nprint('dead neurons:', dead, 'of 256')",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\ntorch.manual_seed(1)\nlayer = nn.Linear(128, 256)\nx = torch.randn(1000, 128)\nh = torch.relu(layer(x))\nprint('zero fraction:', (h == 0).float().mean().item())  # ~0.5 healthy\ndead = (h.sum(0) == 0).sum().item()\nprint('dead neurons:', dead, 'of 256')",
           explanation: {
             ar: "نصف أصفار تقريبًا طبيعي مع ReLU؛ الكل أصفار موت.",
             en: "About half zeros is normal with ReLU; all zeros is death.",
@@ -1199,7 +1199,7 @@ export const deepLearningUnit1Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "python",
-          code: "import torch, torch.nn as nn\ntorch.manual_seed(0)\nl1, l2, l3 = nn.Linear(4,8), nn.Linear(8,8), nn.Linear(8,2)\nx = torch.randn(5,4)\nwith torch.no_grad():\n    y = l3(l2(l1(x)))\n    W = l3.weight @ l2.weight @ l1.weight\n    b = l3.weight @ (l2.weight @ l1.bias + l2.bias) + l3.bias\n    print((y - (x @ W.T + b)).abs().max().item())  # ~1e-7",
+          code: "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\ntorch.manual_seed(0)\nl1, l2, l3 = nn.Linear(4,8), nn.Linear(8,8), nn.Linear(8,2)\nx = torch.randn(5,4)\nwith torch.no_grad():\n    y = l3(l2(l1(x)))\n    W = l3.weight @ l2.weight @ l1.weight\n    b = l3.weight @ (l2.weight @ l1.bias + l2.bias) + l3.bias\n    print((y - (x @ W.T + b)).abs().max().item())  # ~1e-7",
           explanation: {
             ar: "اللاخطية هي ما يجعل العمق ذا معنى.",
             en: "Nonlinearity is what makes depth meaningful.",
@@ -1291,7 +1291,7 @@ export const deepLearningUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "import torch, torch.nn as nn\n# MLP: linear -> ReLU -> linear -> ReLU -> logits\nmodel = nn.Sequential(\n    nn.Linear(128, 256), nn.ReLU(),\n    nn.Linear(256, 128), nn.ReLU(),\n    nn.Linear(128, 10),\n)\nx = torch.randn(32, 128)\nprint(model(x).shape)  # (32, 10) raw logits\nprint('params:', sum(p.numel() for p in model.parameters()))",
+    code: "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\n# MLP: linear -> ReLU -> linear -> ReLU -> logits\nmodel = nn.Sequential(\n    nn.Linear(128, 256), nn.ReLU(),\n    nn.Linear(256, 128), nn.ReLU(),\n    nn.Linear(128, 10),\n)\nx = torch.randn(32, 128)\nprint(model(x).shape)  # (32, 10) raw logits\nprint('params:', sum(p.numel() for p in model.parameters()))",
     quiz: [
       {
         questionAr: "شبكة من 10 طبقات خطية بلا أي تنشيط تعادل؟",
@@ -1439,7 +1439,7 @@ export const deepLearningUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch, torch.nn as nn, math\nlogits = torch.tensor([[2.0, 0.5, -1.0]])\ntarget = torch.tensor([0])\nprint(nn.CrossEntropyLoss()(logits, target).item())\nprobs = torch.softmax(logits, dim=1)\nprint(probs, -math.log(probs[0,0].item()))  # same number\nprint('random 10-class start:', math.log(10))",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn, math\nlogits = torch.tensor([[2.0, 0.5, -1.0]])\ntarget = torch.tensor([0])\nprint(nn.CrossEntropyLoss()(logits, target).item())\nprobs = torch.softmax(logits, dim=1)\nprint(probs, -math.log(probs[0,0].item()))  # same number\nprint('random 10-class start:', math.log(10))",
           explanation: {
             ar: "الخسارة هي سالب لوغاريتم احتمال الصواب، لا أكثر.",
             en: "Loss is negative log probability of truth, nothing more.",
@@ -1533,7 +1533,7 @@ export const deepLearningUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch, torch.nn as nn\npred = torch.tensor([100., 102., 98., 101.])\ntrue = torch.tensor([100., 100., 100., 1000.])  # one outlier\nfor name, fn in [('MSE', nn.MSELoss()), ('MAE', nn.L1Loss()),\n                 ('Huber', nn.HuberLoss(delta=10.))]:\n    print(name, round(fn(pred, true).item(), 2))",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\npred = torch.tensor([100., 102., 98., 101.])\ntrue = torch.tensor([100., 100., 100., 1000.])  # one outlier\nfor name, fn in [('MSE', nn.MSELoss()), ('MAE', nn.L1Loss()),\n                 ('Huber', nn.HuberLoss(delta=10.))]:\n    print(name, round(fn(pred, true).item(), 2))",
           explanation: {
             ar: "شاذ واحد يضخم MSE مئات المرات مقارنة بـMAE.",
             en: "One outlier inflates MSE hundreds of times versus MAE.",
@@ -1570,7 +1570,7 @@ export const deepLearningUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch, torch.nn as nn\n# 990 legit, 10 fraud in a batch; weight fraud errors x50\nlogits = torch.tensor([[3., -3.]]).repeat(1000, 1)  # model confidently says legit\ny = torch.cat([torch.zeros(990), torch.ones(10)]).long()\nplain = nn.CrossEntropyLoss()(logits, y)\nweighted = nn.CrossEntropyLoss(weight=torch.tensor([1., 50.]))(logits, y)\nprint('plain', round(plain.item(),3), 'weighted', round(weighted.item(),3))",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\n# 990 legit, 10 fraud in a batch; weight fraud errors x50\nlogits = torch.tensor([[3., -3.]]).repeat(1000, 1)  # model confidently says legit\ny = torch.cat([torch.zeros(990), torch.ones(10)]).long()\nplain = nn.CrossEntropyLoss()(logits, y)\nweighted = nn.CrossEntropyLoss(weight=torch.tensor([1., 50.]))(logits, y)\nprint('plain', round(plain.item(),3), 'weighted', round(weighted.item(),3))",
           explanation: {
             ar: "الوزن يجعل صوت الفئة النادرة مسموعًا في التدرج.",
             en: "Weighting makes the rare class's voice heard in the gradient.",
@@ -1740,7 +1740,7 @@ export const deepLearningUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "import torch, torch.nn as nn\nlogits = torch.randn(32, 10)          # raw scores, no softmax\ntargets = torch.randint(0, 10, (32,)) # int64 class ids\nloss = nn.CrossEntropyLoss()(logits, targets)\nprint('loss', round(loss.item(), 3), 'random baseline ln10 = 2.303')",
+    code: "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\nlogits = torch.randn(32, 10)          # raw scores, no softmax\ntargets = torch.randint(0, 10, (32,)) # int64 class ids\nloss = nn.CrossEntropyLoss()(logits, targets)\nprint('loss', round(loss.item(), 3), 'random baseline ln10 = 2.303')",
     quiz: [
       {
         questionAr: "احتمال صواب 0.01 يعطي Cross-Entropy تقريبًا؟",
@@ -1877,7 +1877,7 @@ export const deepLearningUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch\ntorch.manual_seed(0)\nx = torch.randn(4, 3); y = torch.randn(4, 1)\nW1 = torch.randn(3, 5, requires_grad=True); b1 = torch.zeros(5, requires_grad=True)\nW2 = torch.randn(5, 1, requires_grad=True); b2 = torch.zeros(1, requires_grad=True)\nh = torch.relu(x @ W1 + b1)\nloss = ((h @ W2 + b2) - y).pow(2).mean()\nloss.backward()\n# manual: dL/dpred, through W2, ReLU mask, to W1\ndpred = 2*((h.detach() @ W2.detach() + b2.detach()) - y)/4\ndh = (dpred @ W2.detach().T) * ((x @ W1.detach() + b1.detach()) > 0)\ndW1 = x.T @ dh\nprint('max diff:', (dW1 - W1.grad).abs().max().item())  # ~1e-7",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch\ntorch.manual_seed(0)\nx = torch.randn(4, 3); y = torch.randn(4, 1)\nW1 = torch.randn(3, 5, requires_grad=True); b1 = torch.zeros(5, requires_grad=True)\nW2 = torch.randn(5, 1, requires_grad=True); b2 = torch.zeros(1, requires_grad=True)\nh = torch.relu(x @ W1 + b1)\nloss = ((h @ W2 + b2) - y).pow(2).mean()\nloss.backward()\n# manual: dL/dpred, through W2, ReLU mask, to W1\ndpred = 2*((h.detach() @ W2.detach() + b2.detach()) - y)/4\ndh = (dpred @ W2.detach().T) * ((x @ W1.detach() + b1.detach()) > 0)\ndW1 = x.T @ dh\nprint('max diff:', (dW1 - W1.grad).abs().max().item())  # ~1e-7",
           explanation: {
             ar: "قاعدة السلسلة يدويًا تطابق autograd رقمًا برقم.",
             en: "Manual chain rule matches autograd number for number.",
@@ -1974,7 +1974,7 @@ export const deepLearningUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch, torch.nn as nn\ntorch.manual_seed(0)\nX = torch.randn(200, 10); y = (X.sum(1) > 0).long()\nfor lr in (1e-4, 0.05, 5.0):\n    m = nn.Sequential(nn.Linear(10,32), nn.ReLU(), nn.Linear(32,2))\n    opt = torch.optim.SGD(m.parameters(), lr=lr)\n    for _ in range(100):\n        opt.zero_grad(); loss = nn.CrossEntropyLoss()(m(X), y)\n        loss.backward(); opt.step()\n    print(lr, round(loss.item(), 3))",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\ntorch.manual_seed(0)\nX = torch.randn(200, 10); y = (X.sum(1) > 0).long()\nfor lr in (1e-4, 0.05, 5.0):\n    m = nn.Sequential(nn.Linear(10,32), nn.ReLU(), nn.Linear(32,2))\n    opt = torch.optim.SGD(m.parameters(), lr=lr)\n    for _ in range(100):\n        opt.zero_grad(); loss = nn.CrossEntropyLoss()(m(X), y)\n        loss.backward(); opt.step()\n    print(lr, round(loss.item(), 3))",
           explanation: {
             ar: "ثلاثة معدلات: زحف وتقدم وانفجار في أرقام.",
             en: "Three rates: crawl, progress, and explosion in numbers.",
@@ -2011,7 +2011,7 @@ export const deepLearningUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch, torch.nn as nn\ntorch.manual_seed(0)\n# deep sigmoid stack: watch gradient shrink toward input layers\nlayers = [nn.Linear(64,64) for _ in range(10)]\nx = torch.randn(32,64); h = x\nfor l in layers: h = torch.sigmoid(l(h))\nloss = h.pow(2).mean(); loss.backward()\nfor i, l in enumerate(layers):\n    print(i, f'{l.weight.grad.norm():.2e}')",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\ntorch.manual_seed(0)\n# deep sigmoid stack: watch gradient shrink toward input layers\nlayers = [nn.Linear(64,64) for _ in range(10)]\nx = torch.randn(32,64); h = x\nfor l in layers: h = torch.sigmoid(l(h))\nloss = h.pow(2).mean(); loss.backward()\nfor i, l in enumerate(layers):\n    print(i, f'{l.weight.grad.norm():.2e}')",
           explanation: {
             ar: "تدرج الطبقة الأولى أصغر بمراتب من الأخيرة: تلاشٍ مرئي.",
             en: "First layer gradient is orders smaller than last: visible vanishing.",
@@ -2118,7 +2118,7 @@ export const deepLearningUnit1Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "python",
-          code: "import torch, torch.nn as nn\np = torch.zeros(3, requires_grad=True)\np.grad = torch.tensor([30., 40., 0.])  # norm 50\nbefore = p.grad.clone()\nnn.utils.clip_grad_norm_([p], 1.0)\nprint(p.grad.norm().item(), torch.cosine_similarity(before, p.grad, 0).item())",
+          code: "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\np = torch.zeros(3, requires_grad=True)\np.grad = torch.tensor([30., 40., 0.])  # norm 50\nbefore = p.grad.clone()\nnn.utils.clip_grad_norm_([p], 1.0)\nprint(p.grad.norm().item(), torch.cosine_similarity(before, p.grad, 0).item())",
           explanation: {
             ar: "اتجاه محفوظ وحجم آمن: صمام الأمان القياسي.",
             en: "Direction preserved, size safe: the standard safety valve.",
@@ -2178,7 +2178,7 @@ export const deepLearningUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "import torch, torch.nn as nn\n# The training step in five lines, forever repeated\nmodel = nn.Sequential(nn.Linear(10,32), nn.ReLU(), nn.Linear(32,2))\nopt = torch.optim.SGD(model.parameters(), lr=0.05)\nx, y = torch.randn(64,10), torch.randint(0,2,(64,))\nopt.zero_grad()                                  # clear old grads\nloss = nn.CrossEntropyLoss()(model(x), y)        # forward + loss\nloss.backward()                                  # backpropagation\nopt.step()                                       # gradient descent\nprint('loss', round(loss.item(), 3))",
+    code: "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\n# The training step in five lines, forever repeated\nmodel = nn.Sequential(nn.Linear(10,32), nn.ReLU(), nn.Linear(32,2))\nopt = torch.optim.SGD(model.parameters(), lr=0.05)\nx, y = torch.randn(64,10), torch.randint(0,2,(64,))\nopt.zero_grad()                                  # clear old grads\nloss = nn.CrossEntropyLoss()(model(x), y)        # forward + loss\nloss.backward()                                  # backpropagation\nopt.step()                                       # gradient descent\nprint('loss', round(loss.item(), 3))",
     quiz: [
       {
         questionAr: "لماذا الانتشار العكسي ضروري عمليًا؟",

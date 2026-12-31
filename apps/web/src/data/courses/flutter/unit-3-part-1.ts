@@ -2181,7 +2181,7 @@ class BookList extends StatelessWidget {
         },
         body: {
           ar: "صورة شبكة 4000 بكسل في صورة مصغرة 48 بكسل تفك كاملة فتأكل ذاكرة وزمن فك مع كل تمرير سريع. حدد `cacheWidth` و`cacheHeight` بمقاس العرض مضروبًا في نسبة بكسل الجهاز، أو اطلب مقاسات خادم مناسبة من المصدر.",
-          en: "A 4000-pixel network image in a 48-pixel thumbnail decodes fully, eating memory وزمن فك عند كل تمرير سريع. Set cacheWidth and cacheHeight to display size times device pixel ratio, or request appropriate server sizes at the source.",
+          en: "A 4000-pixel network image in a 48-pixel thumbnail decodes fully, eating memory and decode time on every fast scroll. Set cacheWidth and cacheHeight to display size times device pixel ratio, or request appropriate server sizes at the source.",
         },
       },
     ],

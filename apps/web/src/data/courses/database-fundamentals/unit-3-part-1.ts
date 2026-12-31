@@ -604,7 +604,7 @@ export const databaseUnit3Part1Lessons: CourseLesson[] = [
             ar: "تجزئة معرف توزع المرضى بانتظام على الأجزاء.",
             en: "ID hashing distributing patients evenly across shards.",
           },
-          expectedOutput: "Even spread, no branch hot spot.",
+          expectedOutput: "[3, 2, 5, 0, 0]",
         },
         callout: {
           kind: "tip",

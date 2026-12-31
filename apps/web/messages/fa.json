@@ -240,6 +240,8 @@
     "objectives": "هدف‌های یادگیری",
     "prerequisites": "پیش‌نیازها",
     "codeExample": "مثال حاشیه‌نویسی‌شده",
+    "exampleStandalone": "به‌تنهایی اجرا می‌شود",
+    "exampleFragment": "برش معماری / بخشی از پروژه",
     "expectedOutput": "خروجی مورد انتظار",
     "calloutNote": "نکته آموزشی",
     "calloutTip": "بهترین روش",

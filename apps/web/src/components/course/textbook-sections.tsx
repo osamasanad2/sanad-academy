@@ -11,6 +11,7 @@ import { RichText } from "@/components/course/rich-text";
 import { CopyCodeButton } from "@/components/course/copy-code-button";
 import { BilingualTitle } from "@/components/course/bilingual-title";
 import { glossaryArabicFor } from "@/data/glossary-ar";
+import { classifyExample } from "@/lib/example-kind";
 
 type TextbookContentProps = {
   locale: string;
@@ -255,8 +256,27 @@ export async function TextbookSections({
                 {section.code && (
                   <div className="mt-5 overflow-hidden rounded-md border border-border">
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-surface-soft px-4 py-2">
-                      <span className="font-mono text-xs font-bold text-foreground-subtle">
-                        {section.code.language}
+                      <span className="flex flex-wrap items-center gap-2">
+                        <span className="font-mono text-xs font-bold text-foreground-subtle">
+                          <bdi dir="ltr">{section.code.language}</bdi>
+                        </span>
+                        <span
+                          className={
+                            classifyExample(
+                              section.code.language,
+                              section.code.snippet,
+                            ) === "standalone"
+                              ? "rounded-sm bg-success/15 px-2 py-0.5 text-[0.7rem] font-bold text-success"
+                              : "rounded-sm bg-warning/15 px-2 py-0.5 text-[0.7rem] font-bold text-warning"
+                          }
+                        >
+                          {classifyExample(
+                            section.code.language,
+                            section.code.snippet,
+                          ) === "standalone"
+                            ? t("exampleStandalone")
+                            : t("exampleFragment")}
+                        </span>
                       </span>
                       <div className="flex items-center gap-2">
                         <span className="text-xs font-semibold text-muted">
@@ -422,8 +442,27 @@ export async function TextbookPracticeAndSummary({
                         {t("showSolution")}
                       </summary>
                       <div className="mt-3 flex items-center justify-between gap-2">
-                        <span className="font-mono text-[0.7rem] font-bold text-muted">
-                          {exercise.solution.language}
+                        <span className="flex flex-wrap items-center gap-2">
+                          <span className="font-mono text-[0.7rem] font-bold text-muted">
+                            <bdi dir="ltr">{exercise.solution.language}</bdi>
+                          </span>
+                          <span
+                            className={
+                              classifyExample(
+                                exercise.solution.language,
+                                exercise.solution.code,
+                              ) === "standalone"
+                                ? "rounded-sm bg-success/15 px-2 py-0.5 text-[0.7rem] font-bold text-success"
+                                : "rounded-sm bg-warning/15 px-2 py-0.5 text-[0.7rem] font-bold text-warning"
+                            }
+                          >
+                            {classifyExample(
+                              exercise.solution.language,
+                              exercise.solution.code,
+                            ) === "standalone"
+                              ? t("exampleStandalone")
+                              : t("exampleFragment")}
+                          </span>
                         </span>
                         <CopyCodeButton
                           locale={locale}

@@ -380,7 +380,29 @@ export const tauriUnit1Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// tauri-commands-demo.js\n// يحاكي invoke: عقد مكتوب النوع + أخطاء مكتوبة النوع عبر جسر.\nconst commands = {\n  greet: ({ userName }) => `Hello, ${userName}!`,\n  count_words: ({ text }) => {\n    if (!text.trim()) throw { kind: "InvalidInput", message: "text is empty" };\n    return { words: text.split(/\\s+/).length, chars: text.length };\n  },\n};\nasync function invoke(name, args) {\n  const cmd = commands[name];\n  if (!cmd) throw new Error(`command \'${name}\' not registered`);\n  return cmd(args);\n}\nconsole.log(await invoke("greet", { userName: "Sara" }));\nconsole.log(await invoke("count_words", { text: "small core, typed contract" }));\ntry { await invoke("count_words", { text: "  " }); }\ncatch (e) { console.log("typed error:", e.kind, "-", e.message); }',
+    code: `// tauri-commands-invoke-demo.rs — أوامر مكتوبة الأنواع كما تُسجَّل في Tauri
+// في المشروع: #[tauri::command] فوق كل دالة، والواجهة تستدعي invoke("greet", ...)
+// التشغيل وحده: rustc demo.rs -o demo && ./demo
+fn greet(user_name: &str) -> String {
+    format!("Hello, {user_name}!")
+}
+
+fn count_words(text: &str) -> Result<(usize, usize), String> {
+    if text.trim().is_empty() {
+        return Err("text is empty".to_string());  // خطأ مكتوب النوع يعبر الجسر
+    }
+    Ok((text.split_whitespace().count(), text.chars().count()))
+}
+
+fn main() {
+    println!("{}", greet("Sara"));
+    println!("{:?}", count_words("small core, typed contract"));
+    println!("{:?}", count_words("   "));
+}
+// المخرج المتوقع:
+// Hello, Sara!
+// Ok((4, 26))
+// Err("text is empty")`,
     quiz: [
       {
         questionAr:
@@ -854,7 +876,27 @@ export const tauriUnit1Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// tauri-state-demo.js\n// يحاكي حالة مدارة: أوامر تتشارك ذاكرة محكومة واحدة.\nconst state = { counter: 0, user: null };\nconst commands = {\n  increment: () => ++state.counter,\n  sign_in: ({ name }) => { state.user = name; return `welcome ${name}`; },\n  current_user: () => state.user,\n};\nconsole.log(commands.increment(), commands.increment());\nconsole.log(commands.sign_in({ name: "Sara" }));\nconsole.log("user:", commands.current_user());\n// The UI never touches state directly — only narrow commands do.',
+    code: `// tauri-state-management-demo.rs — حالة مدارة مشتركة بين الأوامر
+// في Tauri: app.manage(AppState) والأوامر تستقبل State<AppState>
+// التشغيل وحده: rustc demo.rs -o demo && ./demo
+use std::sync::Mutex;
+
+struct AppState {
+    counter: Mutex<i32>,
+    user: Mutex<Option<String>>,
+}
+
+fn main() {
+    let state = AppState { counter: Mutex::new(0), user: Mutex::new(None) };
+    *state.counter.lock().unwrap() += 1;
+    *state.counter.lock().unwrap() += 1;
+    *state.user.lock().unwrap() = Some("Sara".to_string());
+    println!("counter: {}", state.counter.lock().unwrap());
+    println!("user: {:?}", state.user.lock().unwrap());
+}
+// المخرج المتوقع:
+// counter: 2
+// user: Some("Sara")`,
     quiz: [
       {
         questionAr:
@@ -1327,7 +1369,31 @@ export const tauriUnit1Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// tauri-windows-demo.js\n// يحاكي نافذة واحدة لكل دور + عرض/خروج صينية.\nconst windows = new Map();\nfunction openWindow(label, route) {\n  if (windows.has(label)) { console.log(`focus existing \'${label}\'`); return; }\n  windows.set(label, { route, visible: true });\n  console.log(`created \'${label}\' -> ${route}`);\n}\nopenWindow("main", "/");\nopenWindow("settings", "/settings");\nopenWindow("settings", "/settings"); // يركز، بلا مكرر\nconsole.log("tray menu: [Show] [Quit] — quit always reachable");',
+    code: `// tauri-windows-menus-tray-demo.rs — منطق إدارة النوافذ بالتسميات
+// التشغيل: rustc demo.rs -o demo && ./demo
+use std::collections::HashMap;
+
+fn open_window(windows: &mut HashMap<String, String>, label: &str, route: &str) {
+    if windows.contains_key(label) {
+        println!("focus existing '{label}'");  // لا نافذة مكررة للدور نفسه
+        return;
+    }
+    windows.insert(label.to_string(), route.to_string());
+    println!("created '{label}' -> {route}");
+}
+
+fn main() {
+    let mut windows = HashMap::new();
+    open_window(&mut windows, "main", "/");
+    open_window(&mut windows, "settings", "/settings");
+    open_window(&mut windows, "settings", "/settings");
+    println!("tray menu: [Show] [Quit] — quit always reachable");
+}
+// المخرج المتوقع:
+// created 'main' -> /
+// created 'settings' -> /settings
+// focus existing 'settings'
+// tray menu: [Show] [Quit] — quit always reachable`,
     quiz: [
       {
         questionAr:
@@ -1807,7 +1873,45 @@ export const tauriUnit1Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// tauri-unit-1-project-demo.js\n// يحاكي قلب ملاحظات: أوامر ضيقة + حالة مدارة.\nconst state = { notes: [], nextId: 1 };\nconst api = {\n  createNote(title, body) {\n    if (!title.trim()) throw new Error("title is required");\n    const note = { id: state.nextId++, title, body };\n    state.notes.push(note);\n    return note;\n  },\n  listNotes: () => [...state.notes],\n  deleteNote(id) {\n    const before = state.notes.length;\n    state.notes = state.notes.filter((n) => n.id !== id);\n    if (state.notes.length === before) throw new Error("note not found");\n  },\n};\nconsole.log(api.createNote("Ideas", "small core, typed contract"));\nconsole.log(api.listNotes());\napi.deleteNote(1);\nconsole.log("after delete:", api.listNotes());\ntry { api.deleteNote(9999); } catch (e) { console.log("error:", e.message); }',
+    code: `// tauri-unit-1-project-demo.rs — نواة تطبيق الملاحظات
+// التشغيل: rustc demo.rs -o demo && ./demo
+struct Note { id: u32, title: String }
+
+struct Notes {
+    items: Vec<Note>,
+    next_id: u32,
+}
+impl Notes {
+    fn create(&mut self, title: &str) -> Result<u32, String> {
+        if title.trim().is_empty() {
+            return Err("title is required".to_string());
+        }
+        let id = self.next_id;
+        self.next_id += 1;
+        self.items.push(Note { id, title: title.to_string() });
+        Ok(id)
+    }
+    fn delete(&mut self, id: u32) -> Result<(), String> {
+        let before = self.items.len();
+        self.items.retain(|note| note.id != id);
+        if self.items.len() == before { Err("note not found".into()) } else { Ok(()) }
+    }
+}
+
+fn main() {
+    let mut notes = Notes { items: vec![], next_id: 1 };
+    println!("created id: {:?}", notes.create("Ideas"));
+    for note in &notes.items {
+        println!("note {}: {}", note.id, note.title);
+    }
+    println!("delete 1: {:?}", notes.delete(1));
+    println!("delete 9999: {:?}", notes.delete(9999));
+}
+// المخرج المتوقع:
+// created id: Ok(1)
+// note 1: Ideas
+// delete 1: Ok(())
+// delete 9999: Err("note not found")`,
     quiz: [
       {
         questionAr:

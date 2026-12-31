@@ -526,48 +526,21 @@ public record Shipment(string Code, Address Destination, Money Cost);`,
       },
     ],
     playgroundMode: "readonly",
-    code: `// csharp-classes-records-structs-demo.js
-// يحاكي انضباط init/required، وتساوي قيمة record مع with،
-// ودلالات نسخ struct.
+    code: `// csharp-classes-records-structs-demo.cs — ضع في Program.cs ثم dotnet run
+var student = new Student { Name = "Sara", Grade = 95 };
+var promoted = student with { Grade = 98 }; // record: نسخة معدلة بلا لمس الأصل
+Console.WriteLine($"{student.Name}: {student.Grade} -> {promoted.Grade}");
+Console.WriteLine($"equal values: {student == new Student { Name = "Sara", Grade = 95 }}");
 
-// required + init: الإنشاء يتحقق من الحضور؛ الكائن مجمّد بعده.
-function createOrder(fields) {
-  for (const key of ["id", "customer", "amount"]) {
-    if (!(key in fields)) throw new Error("required missing: " + key);
-  }
-  if (fields.amount < 0) throw new Error("amount must be >= 0");
-  return Object.freeze({ ...fields }); // init فقط ~ مجمّد
+record Student
+{
+    public required string Name { get; init; } // required + init: إلزامي وثابت بعد الإنشاء
+    public int Grade { get; init; }
 }
-const order = createOrder({ id: 7, customer: "Layla", amount: 249.9 });
-console.log("order:", order.id, order.customer, order.amount);
-try { createOrder({ id: 8 }); } catch (e) { console.log("blocked:", e.message); }
 
-// record: تساوي قيمة ونسخ with (غير مدمّر).
-function addressEquals(a, b) {
-  return a.city === b.city && a.street === b.street && a.postal === b.postal;
-}
-const home = Object.freeze({ city: "Cairo", street: "Tahrir St", postal: "11511" });
-const same = { city: "Cairo", street: "Tahrir St", postal: "11511" };
-const moved = { ...home, city: "Giza" }; // with { City = "Giza" }
-console.log("value equal:", addressEquals(home, same), "| same object:", home === same);
-console.log("moved city:", moved.city, "| original city:", home.city);
-
-// struct: الإسناد ينسخ القيمة؛ التعديل يبقى محليًا.
-let moneyA = { amount: 120, currency: "EGP" };
-let moneyB = { ...moneyA }; // نسخ قيمة
-moneyB.amount = 999;
-console.log("struct copy independent:", moneyA.amount === 120, moneyB.amount);
-
-// مساعد قرار من جدول الدرس.
-function chooseKind(hasIdentity, isData, isSmallValue) {
-  if (hasIdentity) return "class";
-  if (isSmallValue) return "readonly struct / record struct";
-  if (isData) return "record";
-  return "class";
-}
-console.log("Order ->", chooseKind(true, false, false));
-console.log("Address ->", chooseKind(false, true, false));
-console.log("Money ->", chooseKind(false, true, true));`,
+// المخرج المتوقع:
+// Sara: 95 -> 98
+// equal values: True`,
     quiz: [
       {
         questionAr:
@@ -1184,57 +1157,32 @@ public sealed class Penguin : Bird
       },
     ],
     playgroundMode: "readonly",
-    code: `// csharp-inheritance-interfaces-polymorphism-demo.js
-// يحاكي الإرسال الديناميكي وواجهات القدرات والتركيب.
-
-// قاعدة مجردة + تجاوزات: إرسال بحسب الكائن الفعلي.
-class Shape {
-  name() { throw new Error("abstract"); }
-  area() { throw new Error("abstract"); }
-  describe() { return this.name() + ": area = " + this.area().toFixed(2); }
-}
-class Circle extends Shape {
-  constructor(r) { super(); this.r = r; }
-  name() { return "Circle"; }
-  area() { return Math.PI * this.r * this.r; }
-}
-class Rectangle extends Shape {
-  constructor(w, h) { super(); this.w = w; this.h = h; }
-  name() { return "Rectangle"; }
-  area() { return this.w * this.h; }
-}
-const shapes = [new Circle(2), new Rectangle(3, 4)];
-let total = 0;
-for (const s of shapes) { console.log(s.describe()); total += s.area(); }
-console.log("Total:", total.toFixed(2));
-
-// واجهات قدرات: قدرات اختيارية تُفحص صراحة.
-const eagle = { name: "Eagle", fly: () => console.log("Eagle soars") };
-const penguin = { name: "Penguin" }; // لا ادعاء قدرة طيران
-for (const bird of [eagle, penguin]) {
-  console.log(bird.name);
-  if (typeof bird.fly === "function") bird.fly();
+    code: `// csharp-inheritance-interfaces-polymorphism-demo.cs — ضع في Program.cs ثم dotnet run
+var shapes = new List<Shape> { new Square(3), new Circle(1) };
+foreach (Shape shape in shapes)
+{
+    Console.WriteLine($"{shape.Name} area={shape.Area():F2}");
 }
 
-// تركيب: الخدمة تملك بوابة + منبّهًا (محقونان، قابلان للتبديل).
-function makeOrderService(gateway, notifier) {
-  return {
-    placeOrder(id, amount) {
-      if (gateway.charge(amount)) notifier.notify("Order " + id + " placed");
-    },
-  };
+abstract class Shape
+{
+    public abstract string Name { get; }
+    public abstract double Area();
 }
-const fakeGateway = { charge: (a) => { console.log("charged", a.toFixed(2)); return true; } };
-const consoleNotifier = { notify: (m) => console.log("[notify]", m) };
-makeOrderService(fakeGateway, consoleNotifier).placeOrder(42, 249.9);
+class Square(double side) : Shape
+{
+    public override string Name => "square";
+    public override double Area() => side * side;
+}
+class Circle(double radius) : Shape
+{
+    public override string Name => "circle";
+    public override double Area() => Math.PI * radius * radius;
+}
 
-// مساعد قرار: is-a مقابل can-do مقابل has-a.
-function choose(relation) {
-  return { "is-a": "inheritance", "can-do": "interface", "has-a": "composition" }[relation];
-}
-console.log("Circle/Shape ->", choose("is-a"));
-console.log("Notifier ->", choose("can-do"));
-console.log("OrderService/Gateway ->", choose("has-a"));`,
+// المخرج المتوقع:
+// square area=9.00
+// circle area=3.14`,
     quiz: [
       {
         questionAr:
@@ -1856,55 +1804,28 @@ public sealed class OrderProcessor
       },
     ],
     playgroundMode: "readonly",
-    code: `// csharp-generics-delegates-events-demo.js
-// يحاكي generics (خوارزمية واحدة، أنواع كثيرة) وlambdas Func/Action
-// مع التقاط الإغلاق، وأحداث منضبطة بإلغاء الاشتراك.
+    code: `// csharp-generics-delegates-events-demo.cs — ضع في Program.cs ثم dotnet run
+static T Largest<T>(IEnumerable<T> items) where T : IComparable<T> =>
+    items.Max()!; // قيد عام: نوع يقارن نفسه
 
-// خوارزمية عامة: تعمل لأي مفتاح قابل للمقارنة.
-function maxBy(source, key) {
-  if (source.length === 0) throw new Error("Source is empty");
-  let best = source[0], bestKey = key(best);
-  for (const item of source.slice(1)) {
-    const k = key(item);
-    if (k > bestKey) { best = item; bestKey = k; }
-  }
-  return best;
-}
-const products = [["Mouse", 25], ["Keyboard", 80], ["Monitor", 300]];
-console.log("priciest:", maxBy(products, (p) => p[1])[0]);
-console.log("longest:", maxBy(["a", "sanad", "cs"], (s) => s.length));
+Func<int, int> doubleIt = n => n * 2; // مفوَّض: دالة كقيمة
+Console.WriteLine($"double 21: {doubleIt(21)}");
+Console.WriteLine($"largest: {Largest(new[] { 3, 9, 4 })}");
 
-// مسند Func + التقاط إغلاق بالمرجع.
-function filter(source, predicate) {
-  const out = [];
-  for (const item of source) if (predicate(item)) out.push(item);
-  return out;
-}
-console.log("passed:", filter([55, 72, 91, 64, 88], (s) => s >= 60).join(","));
-let threshold = 60;
-const isHigh = (s) => s >= threshold; // يلتقط المتغير
-threshold = 90;
-console.log("isHigh(72) after threshold=90:", isHigh(72));
+var button = new Button();
+button.Clicked += () => Console.WriteLine("clicked!"); // حدث: اشتراك مستمع
+button.Press();
 
-// حدث: اشتراك/إلغاء من الخارج، رفع داخل الناشر فقط.
-class Inventory {
-  constructor() { this.handlers = []; }
-  subscribe(h) { this.handlers.push(h); }
-  unsubscribe(h) { this.handlers = this.handlers.filter((x) => x !== h); }
-  sell(sku, remaining) {
-    console.log("sold", sku, "remaining", remaining);
-    if (remaining <= 2) {
-      for (const h of [...this.handlers]) h({ sku, remaining });
-    }
-  }
+class Button
+{
+    public event Action? Clicked;
+    public void Press() => Clicked?.Invoke();
 }
-const inventory = new Inventory();
-const alert = (e) => console.log("ALERT:", e.sku, "down to", e.remaining);
-inventory.subscribe(alert);
-inventory.sell("KB-1", 2);
-inventory.unsubscribe(alert); // العمر ينتهي: لا تسرب، لا أشباح
-inventory.sell("KB-1", 1);
-console.log("handlers after unsubscribe:", inventory.handlers.length);`,
+
+// المخرج المتوقع:
+// double 21: 42
+// largest: 9
+// clicked!`,
     quiz: [
       {
         questionAr:
@@ -2043,9 +1964,9 @@ console.log("handlers after unsubscribe:", inventory.handlers.length);`,
       "التجميع والربط يكملان صندوق الأدوات: `GroupBy` يجمع بمفتاح فينتج مجموعات بمفتاح وعناصر تطبق عليها مجمعات (`Count` و`Sum` و`Average`)، و`Join` يربط تسلسلين بمفاتيح متطابقة كربط `SQL` داخلي، و`GroupJoin` مع `DefaultIfEmpty` يحاكي الربط الأيسر، و`SelectMany` يفلطح تسلسلات متداخلة — طلبات وعناصرها — في تسلسل واحد. أخطاء الأداء الشهيرة: تعداد متكرر لاستعلام مؤجل، وتجسيد مبكر يسحب كل شيء، وفرز أو تجميع على بيانات ضخمة في الذاكرة كان يجب دفعه لقاعدة البيانات، والأشهر `N+1`: استعلام يجلب `N` طلبًا ثم استعلام إضافي لكل طلب لجلب عميله، فيتحول عرض صفحة إلى مئات الجولات. علاج `N+1` تحميل مسبق (`Include` في `EF Core`) أو إسقاط واحد (`Select`) يجلب الحقول المطلوبة بضربة واحدة، وقياس بعدد الاستعلامات لا بالإحساس.",
     ],
     explanationEn: [
-      "LINQ is a layer of extension methods on IEnumerable<T> describing chained transformations: Where filters by condition, Select transforms each item, OrderBy sorts, Take slices, all taking lambdas from the previous lesson. صيغة الدوال is a call chain; query syntax (from ... where ... select) compiles to the same chain, so the difference is readability, not power, except operators with no query counterpart such as Count and Take. Choose query syntax when joins, grouping, and intermediate variables (let) abound, method syntax for short chains and terminal operators, and do not mix without reason in one query. Most importantly read the chain as a production line: each stage receives a sequence and emits a sequence, until a terminal operator such as ToList, Count, or First actually pulls the result.",
+      "LINQ is a layer of extension methods on IEnumerable<T> describing chained transformations: Where filters by condition, Select transforms each item, OrderBy sorts, Take slices, all taking lambdas from the previous lesson. function form is a call chain; query syntax (from ... where ... select) compiles to the same chain, so the difference is readability, not power, except operators with no query counterpart such as Count and Take. Choose query syntax when joins, grouping, and intermediate variables (let) abound, method syntax for short chains and terminal operators, and do not mix without reason in one query. Most importantly read the chain as a production line: each stage receives a sequence and emits a sequence, until a terminal operator such as ToList, Count, or First actually pulls the result.",
       "Deferred execution is LINQ's heart and source of most surprises: building a query executes nothing; execution happens at enumeration—foreach, ToList, or Count—and repeats fully with each new enumeration. Modify the source between building and enumerating and you see new data; enumerate an expensive query three times and you pay three times; if the source is a database query you launch three network round trips. Materializing with ToList() or ToArray() fixes a snapshot in memory once, right when you reuse or need stability, wrong when you materialize early pulling all data then filtering in memory. Some operators are immediate by nature (Count, Any, First, Sum) and some deferred, and Any stops at the first match while Count() > 0 counts everything, a small-syntax, deep-impact difference on large sources.",
-      "The IEnumerable<T> versus IQueryable<T> difference is execution place: the former is a delegate lambda executing in your process memory on existing items, the latter an expression tree a provider such as EF Core inspects and translates to SQL executing in the database near the data. So a condition on IQueryable may translate to an indexed column returning few rows, while converting early to IEnumerable pulls the whole table into memory then filters. Conversely not every C# expression is translatable: calling a custom method inside Where on IQueryable may throw a translation exception or silently evaluate in memory depending on provider and version. The rule: stay on IQueryable until you narrow data and project only what you need (Select), then جسّد مرة واحدة, and review generated SQL in development like any production code.",
+      "The IEnumerable<T> versus IQueryable<T> difference is execution place: the former is a delegate lambda executing in your process memory on existing items, the latter an expression tree a provider such as EF Core inspects and translates to SQL executing in the database near the data. So a condition on IQueryable may translate to an indexed column returning few rows, while converting early to IEnumerable pulls the whole table into memory then filters. Conversely not every C# expression is translatable: calling a custom method inside Where on IQueryable may throw a translation exception or silently evaluate in memory depending on provider and version. The rule: stay on IQueryable until you narrow data and project only what you need (Select), then materialize once, and review generated SQL in development like any production code.",
       "Grouping and joining complete the toolbox: GroupBy groups by a key producing groups with key and items for aggregates (Count, Sum, Average), Join links two sequences on matching keys like a SQL inner join, GroupJoin with DefaultIfEmpty emulates a left join, and SelectMany flattens nested sequences—orders and their items—into one. Famous performance pitfalls: repeated enumeration of a deferred query, early materialization pulling everything, sorting or grouping huge data in memory that should be pushed to the database, and most famous N+1: one query fetching N orders then an extra query per order for its customer, turning a page view into hundreds of round trips. The N+1 cure is eager loading (Include in EF Core) or a single projection (Select) fetching needed fields in one strike, measured by query count, not feeling.",
     ],
     sections: [
@@ -2563,55 +2484,20 @@ public sealed record Order(int Id, int CustomerId, decimal Total);`,
       },
     ],
     playgroundMode: "readonly",
-    code: `// csharp-linq-deep-dive-demo.js
-// يحاكي التنفيذ المؤجل والتجسيد والتجميع/الربط،
-// ونمط N+1 مقابل join واحد.
+    code: `// csharp-linq-deep-dive-demo.cs — ضع في Program.cs ثم dotnet run
+var scores = new List<int> { 95, 80, 61, 40, 88 };
+var passing = scores
+    .Where(s => s >= 60)      // ترشيح
+    .OrderByDescending(s => s) // ترتيب تنازلي
+    .ToList();                 // تنفيذ فوري عند ToList
+Console.WriteLine($"passing: {string.Join(", ", passing)}");
+Console.WriteLine($"average: {scores.Average():F1}");
+Console.WriteLine($"any perfect: {scores.Any(s => s == 100)}");
 
-const products = [
-  { name: "Mouse", price: 25, inStock: true },
-  { name: "Keyboard", price: 80, inStock: true },
-  { name: "Monitor", price: 300, inStock: false },
-  { name: "Cable", price: 10, inStock: true },
-];
-
-// استعلام مؤجل: دالة تصف العمل، تعمل عند التعداد.
-function cheapQuery(source) {
-  return () => source
-    .filter((p) => p.inStock && p.price < 100)
-    .sort((a, b) => a.price - b.price)
-    .map((p) => p.name);
-}
-const query = cheapQuery(products);
-console.log("first enumeration:", query().join(","));
-products.push({ name: "Adapter", price: 5, inStock: true });
-console.log("after source change:", query().join(",")); // يرى بيانات جديدة
-const snapshot = query(); // جسّد مرة واحدة
-products.push({ name: "Hub", price: 15, inStock: true });
-console.log("snapshot fixed at:", snapshot.length);
-
-// GroupBy + تجميعات.
-const sales = [
-  { category: "Books", amount: 40 }, { category: "Games", amount: 120 },
-  { category: "Books", amount: 60 }, { category: "Games", amount: 30 },
-];
-const groups = new Map();
-for (const s of sales) {
-  if (!groups.has(s.category)) groups.set(s.category, []);
-  groups.get(s.category).push(s.amount);
-}
-for (const [cat, amounts] of groups) {
-  const total = amounts.reduce((a, b) => a + b, 0);
-  console.log(cat + ": total=" + total + " count=" + amounts.length);
-}
-
-// N+1 مقابل join واحد (قاموس يُبنى مرة).
-const customers = new Map([[1, "Layla"], [2, "Omar"]]);
-const orders = [{ id: 10, customerId: 1 }, { id: 11, customerId: 2 }];
-let lookups = 0;
-for (const o of orders) { lookups++; customers.get(o.customerId); }
-console.log("per-order lookups:", lookups);
-const joined = orders.map((o) => customers.get(o.customerId) + " order " + o.id);
-console.log("joined once:", joined.join(" | "));`,
+// المخرج المتوقع:
+// passing: 95, 88, 80, 61
+// average: 72.8
+// any perfect: False`,
     quiz: [
       {
         questionAr:

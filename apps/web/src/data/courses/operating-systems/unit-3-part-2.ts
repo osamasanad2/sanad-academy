@@ -453,7 +453,7 @@ export const operatingSystemsUnit3Part2Lessons: CourseLesson[] = [
             ar: "معماريات أنظمة معروفة بتصنيف تقريبي.",
             en: "Known systems' architectures in approximate classification.",
           },
-          expectedOutput: "Linux -> monolithic modular",
+          expectedOutput: "Linux -> monolithic modular\nQNX -> microkernel\nmacOS XNU -> hybrid\nWindows NT -> hybrid",
         },
         table: {
           title: {
@@ -523,7 +523,7 @@ export const operatingSystemsUnit3Part2Lessons: CourseLesson[] = [
             ar: "متوسط جميل وذيل كارثي يفشل موعدًا صلبًا.",
             en: "Pretty average and catastrophic tail fail a hard deadline.",
           },
-          expectedOutput: "average 11.0 worst 50",
+          expectedOutput: "average 11.0 worst 50\ndeadline 5ms met always? False",
         },
         callout: {
           kind: "warning",

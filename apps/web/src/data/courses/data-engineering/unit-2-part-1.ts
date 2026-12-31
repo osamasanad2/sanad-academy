@@ -618,7 +618,7 @@ export const dataEngineeringUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "salted = df.withColumn('salt', (F.rand() * 10).cast('int'))\npartial = salted.groupBy('product_id', 'salt').agg(F.sum('amount').alias('part'))\nresult = partial.groupBy('product_id').agg(F.sum('part').alias('total'))",
+            "from pyspark.sql import functions as F  # df from the Spark session in the previous section\nsalted = df.withColumn('salt', (F.rand() * 10).cast('int'))\npartial = salted.groupBy('product_id', 'salt').agg(F.sum('amount').alias('part'))\nresult = partial.groupBy('product_id').agg(F.sum('part').alias('total'))",
           explanation: {
             ar: "(1) عمود ملح عشوائي 0-9. (2) تجميع جزئي بحسب منتج وملح يوزع الساخن على عشرة منفذين. (3) تجميع نهائي يجمع الأجزاء لنتيجة صحيحة بلا خنق.",
             en: "(1) Random salt column 0-9. (2) Partial aggregation by product and salt spreads the hot key over ten executors. (3) Final aggregation recombines parts correctly without choking.",
@@ -1436,7 +1436,7 @@ export const dataEngineeringUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "result = parsed.withWatermark('event_time', '10 minutes') \\\n    .groupBy(F.window('event_time', '5 minutes')) \\\n    .agg(F.sum('amount').alias('revenue'))\nquery = result.writeStream.outputMode('append') \\\n    .format('parquet').option('path', 'marts/five_min_sales/') \\\n    .option('checkpointLocation', 'checkpoints/five_min/').start()",
+            "from pyspark.sql import functions as F  # parsed stream from the previous section\nresult = parsed.withWatermark('event_time', '10 minutes') \\\n    .groupBy(F.window('event_time', '5 minutes')) \\\n    .agg(F.sum('amount').alias('revenue'))\nquery = result.writeStream.outputMode('append') \\\n    .format('parquet').option('path', 'marts/five_min_sales/') \\\n    .option('checkpointLocation', 'checkpoints/five_min/').start()",
           explanation: {
             ar: "(1) علامة مائية عشر دقائق على زمن الحدث. (2-3) نافذة وتجميع كما قبل. (4-6) إخراج إلحاقي: نافذة تصدر مرة عند إغلاقها، ونقطة حفظ (Checkpoint) لاستئناف بعد انهيار بلا فقد أو تكرار.",
             en: "(1) Ten-minute watermark on event time. (2-3) Window and aggregate as before. (4-6) Append output: window emits once when closed; checkpoint to resume after crash without loss or duplication.",
@@ -1474,7 +1474,7 @@ export const dataEngineeringUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "enriched = parsed.join(products, on='product_id', how='left')\nby_cat = enriched.withWatermark('event_time', '10 minutes') \\\n    .groupBy(F.window('event_time', '5 minutes'), 'category') \\\n    .agg(F.sum('amount').alias('revenue'))",
+            "from pyspark.sql import functions as F  # parsed stream from the previous section\nenriched = parsed.join(products, on='product_id', how='left')\nby_cat = enriched.withWatermark('event_time', '10 minutes') \\\n    .groupBy(F.window('event_time', '5 minutes'), 'category') \\\n    .agg(F.sum('amount').alias('revenue'))",
           explanation: {
             ar: "(1) ربط تدفق ببعد منتج ثابت لإثراء فئة. (2-4) علامة ونافذة وتجميع بحسب فئة: إيراد خمس دقائق لكل فئة أساس تنبيه ولوحة حية.",
             en: "(1) Join stream to static product dimension for category. (2-4) Watermark, window, aggregate by category: five-minute revenue per category grounding alerts and live dashboards.",

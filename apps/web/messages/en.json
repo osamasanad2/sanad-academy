@@ -243,6 +243,8 @@
     "objectives": "Learning objectives",
     "prerequisites": "Prerequisites",
     "codeExample": "Annotated example",
+    "exampleStandalone": "Runs standalone",
+    "exampleFragment": "Architectural excerpt / part of a project",
     "expectedOutput": "Expected output",
     "calloutNote": "Academic note",
     "calloutTip": "Best practice",

@@ -1131,14 +1131,16 @@ export async function resetTestRedis(redis) {
   }
   await redis.select(dbIndex);
   await redis.flushDb();
-}`,
+}
+
+console.log(assertTestDatabase("postgres://localhost/sanad_test"));
+try { assertTestDatabase("postgres://localhost/sanad_prod"); }
+catch (e) { console.log("refused:", e.message.split(":")[0]); }`,
           explanation: {
             ar: "يجمع الملف أربع طبقات حماية وعزل: التحقق من اسم قاعدة الاختبار قبل أي مسح، معرّفات فريدة تسمح بالتوازي، بذر وحذف جراحي بمعرّفات الصفوف المنشأة فقط، ورفض مسح قاعدة Redis رقم صفر التي غالبًا تحمل بيانات حقيقية.",
             en: "The file layers four isolation and safety mechanisms: verifying the test database name before any destructive operation, unique identifiers enabling parallelism, surgical seed/delete by created row ids only, and refusing to flush Redis database 0, which likely holds real data.",
           },
-          expectedOutput: `assertTestDatabase("postgres://localhost/sanad_test") -> "sanad_test"
-assertTestDatabase("postgres://localhost/sanad_prod") -> throws (refused)
-uniqueEmail() -> "user-3f9c1e2a-...@example.com" (different every call)`,
+          expectedOutput: "sanad_test\nrefused: Refusing to run integration tests against database \"sanad_prod\"",
         },
         callout: {
           kind: "security",
@@ -1924,97 +1926,12 @@ export function setContextUser(userId) {
         },
         code: {
           language: "javascript",
-          snippet: `// metrics.mjs — مقاييس RED بمدرج زمن كمون (Node.js 22 ESM)
-// في إنتاج، صدّر هذه عبر مكتبة مقاييسك / OpenTelemetry؛
-// أشكال أدناه مفاهيم تنفذها كل مكتبة كهذه.
-
-const BUCKETS_MS = [5, 10, 25, 50, 100, 250, 500, 1000, 2500, 5000];
-
-class Histogram {
-  #counts = new Array(BUCKETS_MS.length + 1).fill(0); // last = +Inf
-  #sum = 0;
-  #total = 0;
-
-  observe(valueMs) {
-    this.#sum += valueMs;
-    this.#total += 1;
-    const index = BUCKETS_MS.findIndex((bound) => valueMs <= bound);
-    this.#counts[index === -1 ? BUCKETS_MS.length : index] += 1;
-  }
-
-  // نسبة مئوية تقريبية من أعداد دلاء (حد أعلى دلو).
-  percentile(p) {
-    if (this.#total === 0) return 0;
-    const target = Math.ceil((p / 100) * this.#total);
-    let seen = 0;
-    for (let i = 0; i < this.#counts.length; i += 1) {
-      seen += this.#counts[i];
-      if (seen >= target) {
-        return i < BUCKETS_MS.length ? BUCKETS_MS[i] : Infinity;
-      }
-    }
-    return Infinity;
-  }
-
-  get count() {
-    return this.#total;
-  }
-  get mean() {
-    return this.#total === 0 ? 0 : this.#sum / this.#total;
-  }
-}
-
-// RED لكل قالب مسار (وسم منخفض عدد: "/courses/:id"، أبدًا معرّفات خام)
-const routes = new Map();
-function routeMetrics(route) {
-  if (!routes.has(route)) {
-    routes.set(route, { requests: 0, errors: 0, latency: new Histogram() });
-  }
-  return routes.get(route);
-}
-
-export function recordRequest(route, statusCode, durationMs) {
-  const m = routeMetrics(route);
-  m.requests += 1; // معدل (عدّاد)
-  if (statusCode >= 500) m.errors += 1; // أخطاء (عدّاد)
-  m.latency.observe(durationMs); // مدة (مدرج)
-}
-
-export function snapshot() {
-  const out = {};
-  for (const [route, m] of routes) {
-    out[route] = {
-      requests: m.requests,
-      errorRatio: m.requests === 0 ? 0 : m.errors / m.requests,
-      meanMs: Math.round(m.latency.mean),
-      p50Ms: m.latency.percentile(50),
-      p95Ms: m.latency.percentile(95),
-      p99Ms: m.latency.percentile(99),
-    };
-  }
-  return out;
-}
-
-// مقاييس USE لموارد عملية، معيّنة على فاصل:
-export function resourceGauges() {
-  const memory = process.memoryUsage();
-  return {
-    heapUsedMb: Math.round(memory.heapUsed / 1024 / 1024),
-    rssMb: Math.round(memory.rss / 1024 / 1024),
-    uptimeSec: Math.round(process.uptime()),
-  };
-}`,
+          snippet: "// metrics.mjs — مقاييس RED بمدرج زمن كمون (Node.js 22 ESM)\n// في إنتاج، صدّر هذه عبر مكتبة مقاييسك / OpenTelemetry؛\n// أشكال أدناه مفاهيم تنفذها كل مكتبة كهذه.\n\nconst BUCKETS_MS = [5, 10, 25, 50, 100, 250, 500, 1000, 2500, 5000];\n\nclass Histogram {\n  #counts = new Array(BUCKETS_MS.length + 1).fill(0); // last = +Inf\n  #sum = 0;\n  #total = 0;\n\n  observe(valueMs) {\n    this.#sum += valueMs;\n    this.#total += 1;\n    const index = BUCKETS_MS.findIndex((bound) => valueMs <= bound);\n    this.#counts[index === -1 ? BUCKETS_MS.length : index] += 1;\n  }\n\n  // نسبة مئوية تقريبية من أعداد دلاء (حد أعلى دلو).\n  percentile(p) {\n    if (this.#total === 0) return 0;\n    const target = Math.ceil((p / 100) * this.#total);\n    let seen = 0;\n    for (let i = 0; i < this.#counts.length; i += 1) {\n      seen += this.#counts[i];\n      if (seen >= target) {\n        return i < BUCKETS_MS.length ? BUCKETS_MS[i] : Infinity;\n      }\n    }\n    return Infinity;\n  }\n\n  get count() {\n    return this.#total;\n  }\n  get mean() {\n    return this.#total === 0 ? 0 : this.#sum / this.#total;\n  }\n}\n\n// RED لكل قالب مسار (وسم منخفض عدد: \"/courses/:id\"، أبدًا معرّفات خام)\nconst routes = new Map();\nfunction routeMetrics(route) {\n  if (!routes.has(route)) {\n    routes.set(route, { requests: 0, errors: 0, latency: new Histogram() });\n  }\n  return routes.get(route);\n}\n\nexport function recordRequest(route, statusCode, durationMs) {\n  const m = routeMetrics(route);\n  m.requests += 1; // معدل (عدّاد)\n  if (statusCode >= 500) m.errors += 1; // أخطاء (عدّاد)\n  m.latency.observe(durationMs); // مدة (مدرج)\n}\n\nexport function snapshot() {\n  const out = {};\n  for (const [route, m] of routes) {\n    out[route] = {\n      requests: m.requests,\n      errorRatio: m.requests === 0 ? 0 : m.errors / m.requests,\n      meanMs: Math.round(m.latency.mean),\n      p50Ms: m.latency.percentile(50),\n      p95Ms: m.latency.percentile(95),\n      p99Ms: m.latency.percentile(99),\n    };\n  }\n  return out;\n}\n\n// مقاييس USE لموارد عملية، معيّنة على فاصل:\nexport function resourceGauges() {\n  const memory = process.memoryUsage();\n  return {\n    heapUsedMb: Math.round(memory.heapUsed / 1024 / 1024),\n    rssMb: Math.round(memory.rss / 1024 / 1024),\n    uptimeSec: Math.round(process.uptime()),\n  };\n}\nrecordRequest(\"/courses/:id\", 200, 40);\nrecordRequest(\"/courses/:id\", 200, 120);\nrecordRequest(\"/courses/:id\", 500, 900);\nconsole.log(JSON.stringify(snapshot(), null, 2));",
           explanation: {
             ar: "يطبق المثال نموذج RED لكل قالب مسار منخفض التعدد: عدادا طلبات وأخطاء ومدرّج زمن استجابة تُشتق منه النسب المئوية، مع مقاييس لحظية لموارد العملية وفق USE. لاحظ أن الوسم هو قالب المسار `/courses/:id` لا المعرّف الفعلي.",
             en: "The example implements RED per low-cardinality route template: request and error counters plus a latency histogram from which percentiles derive, alongside USE-style process resource gauges. Note the label is the route template `/courses/:id`, never the actual ID.",
           },
-          expectedOutput: `{
-  "/courses/:id": {
-    "requests": 10240, "errorRatio": 0.004,
-    "meanMs": 118, "p50Ms": 50, "p95Ms": 250, "p99Ms": 2500
-  }
-}
-// متوسط يبدو سليمًا (118ms) بينما p99 يكشف ذيل 2.5s.`,
+          expectedOutput: "{\n  \"/courses/:id\": {\n    \"requests\": 3,\n    \"errorRatio\": 0.3333333333333333,\n    \"meanMs\": 353,\n    \"p50Ms\": 250,\n    \"p95Ms\": 1000,\n    \"p99Ms\": 1000\n  }\n}",
         },
         table: {
           title: {

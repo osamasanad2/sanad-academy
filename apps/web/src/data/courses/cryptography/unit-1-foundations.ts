@@ -487,7 +487,7 @@ export const cryptographyUnit1Lessons: CourseLesson[] = [
             "القاعدة العملية: حوّل النص إلى بايتات UTF-8 صراحة في شيفرتك، ولا تعتمد على إعدادات نظام التشغيل الافتراضية.",
           ],
           en: [
-            "The word سند is three Arabic letters but six UTF-8 bytes, two per letter. Systems therefore agree on UTF-8 before encrypting or hashing, or results differ between devices.",
+            "The word Sanad is three Arabic letters but six UTF-8 bytes, two per letter. Systems therefore agree on UTF-8 before encrypting or hashing, or results differ between devices.",
             "Practical rule: convert text to UTF-8 bytes explicitly in code; never rely on OS defaults.",
           ],
         },
@@ -2086,7 +2086,7 @@ export const cryptographyUnit1Lessons: CourseLesson[] = [
             ar: "HMAC بمفتاح k ورسالة hello: ناتج ثابت قابل للتحقق.",
             en: "HMAC with key k and message hello: a fixed verifiable output.",
           },
-          expectedOutput: "9307b3b915efb5171ff14d8cb55fbcc798c6c0ef1456d66ded1a6aa723a58b7b",
+          expectedOutput: "406e4b43f87095aa86ca6299d25e875921fefa180f02043bb29bec5681c0c2d0",
         },
       },
       {
