@@ -1203,6 +1203,17 @@ export const windowsUnit1Lessons: CourseLesson[] = [
           en: "Disabling logging for performance, then complaining about missing evidence.",
         },
       },
+      {
+        "kind": "security",
+        "title": {
+          "ar": "أمن: سياسة تنفيذ PowerShell ليست جدار حماية",
+          "en": "Security: PowerShell execution policy is not a firewall"
+        },
+        "body": {
+          "ar": "سياسة التنفيذ تمنع التشغيل العرضي لسكربتات غير موقعة، لكنها لا توقف مهاجمًا مصرًّا يستطيع تجاوزها بمعاملات بسيطة. الحماية الحقيقية طبقات: توقيع السكربتات الداخلية، وتقييد لغة PowerShell للحسابات العادية، وتسجيل كتل السكربتات لمراجعة ما نُفّذ فعلًا. عامل السياسة كحاجز أمان للمبتدئ لا كحدّ أمني.",
+          "en": "Execution policy prevents accidental running of unsigned scripts, but it does not stop a determined attacker who can bypass it with simple parameters. Real protection is layered: sign internal scripts, constrain PowerShell language for ordinary accounts, and log script blocks to review what actually ran. Treat the policy as a beginner's safety rail, not a security boundary."
+        }
+      },
     ],
     exercises: [
       {
