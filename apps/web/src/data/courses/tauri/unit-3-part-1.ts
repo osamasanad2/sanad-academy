@@ -380,7 +380,24 @@ export const tauriUnit3Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// tauri-bundling-demo.js\n// يحاكي أهداف حزمة لكل منصة + بروتوكول اختبار غريب.\nconst targets = {\n  windows: ["nsis", "msi"],\n  macos: ["dmg"],\n  linux: ["deb", "rpm", "appimage"],\n};\nfor (const [os, formats] of Object.entries(targets)) {\n  console.log(os, "->", formats.join(", "));\n}\nconsole.log("protocol: clean install -> run -> data -> restart -> upgrade");',
+    code: `// tauri-bundling-installers-demo.rs — أهداف التغليف لكل نظام
+// التشغيل: rustc demo.rs -o demo && ./demo
+fn main() {
+    let targets = [
+        ("Windows", "msi / nsis"),
+        ("macOS", "dmg / app"),
+        ("Linux", "deb / AppImage"),
+    ];
+    for (os, formats) in targets {
+        println!("{os}: {formats}");
+    }
+    println!("one tauri.conf.json drives all bundles");
+}
+// المخرج المتوقع:
+// Windows: msi / nsis
+// macOS: dmg / app
+// Linux: deb / AppImage
+// one tauri.conf.json drives all bundles`,
     quiz: [
       {
         questionAr:
@@ -855,7 +872,22 @@ export const tauriUnit3Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// tauri-signing-demo.js\n// يحاكي بوابات ثقة نظام لمثبتات موقعة مقابل غير موقعة.\nfunction gatekeeper({ signed, notarized }) {\n  if (!signed) return "blocked: unsigned";\n  if (!notarized) return "blocked: not notarized";\n  return "allowed: Developer ID + notarized + stapled";\n}\nfunction smartScreen({ signed, reputation }) {\n  if (!signed) return "warning: unknown publisher";\n  return reputation > 1000 ? "allowed silently" : "warning: new publisher reputation";\n}\nconsole.log(gatekeeper({ signed: true, notarized: true }));\nconsole.log(gatekeeper({ signed: true, notarized: false }));\nconsole.log(smartScreen({ signed: true, reputation: 50 }));',
+    code: `// tauri-code-signing-notarization-demo.rs — فحص جاهزية التوقيع
+// التشغيل: rustc demo.rs -o demo && ./demo
+fn signing_ready(certificate: Option<&str>, identity: Option<&str>) -> bool {
+    // بلا شهادة وهوية ناشر حقيقية لا توقيع ولا توثيق
+    certificate.is_some() && identity.is_some()
+}
+
+fn main() {
+    println!("with cert+identity: {}", signing_ready(Some("cert.p12"), Some("Sanad")));
+    println!("without cert: {}", signing_ready(None, Some("Sanad")));
+    println!("never commit signing keys to git");
+}
+// المخرج المتوقع:
+// with cert+identity: true
+// without cert: false
+// never commit signing keys to git`,
     quiz: [
       {
         questionAr:
@@ -1329,7 +1361,22 @@ export const tauriUnit3Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// tauri-updater-demo.js\n// يحاكي فحص تحديث موقّع: مقارنة نسخة + تحقق توقيع.\nfunction checkUpdate(current, latest) {\n  if (latest.version <= current) return "up to date";\n  if (!latest.signatureValid) return "rejected: bad signature";\n  return `update ${latest.version} available — ask user, save drafts`;\n}\nconsole.log(checkUpdate("1.0.0", { version: "1.1.0", signatureValid: true }));\nconsole.log(checkUpdate("1.0.0", { version: "1.1.0", signatureValid: false }));\nconsole.log(checkUpdate("1.1.0", { version: "1.1.0", signatureValid: true }));',
+    code: `// tauri-updater-ci-releases-demo.rs — مقارنة إصدارات المحدّث
+// التشغيل: rustc demo.rs -o demo && ./demo
+fn parse(version: &str) -> (u32, u32, u32) {
+    let mut parts = version.split('.').map(|p| p.parse().unwrap_or(0));
+    (parts.next().unwrap_or(0), parts.next().unwrap_or(0), parts.next().unwrap_or(0))
+}
+
+fn main() {
+    let current = parse("1.2.0");
+    let latest = parse("1.3.0");
+    println!("update available: {}", latest > current);
+    println!("updater verifies the signature before installing");
+}
+// المخرج المتوقع:
+// update available: true
+// updater verifies the signature before installing`,
     quiz: [
       {
         questionAr:

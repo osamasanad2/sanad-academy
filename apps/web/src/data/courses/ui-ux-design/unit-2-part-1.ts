@@ -630,7 +630,7 @@ export const uiUxUnit2Part1Lessons: CourseLesson[] = [
             ar: "حساب تباين WCAG برمجيًا لأزواج نص وخلفية.",
             en: "Computing WCAG contrast programmatically for text/background pairs.",
           },
-          expectedOutput: "body #17202a on white: 16.4",
+          expectedOutput: "gray #777 on white: 4.48\nbody #17202a on white: 16.45",
         },
         callout: {
           kind: "note",
