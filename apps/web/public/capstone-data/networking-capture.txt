@@ -1,0 +1,11 @@
+# Text packet capture export (teaching sample, no real traffic)
+# Columns: time  source -> destination  protocol  info
+0.000  192.168.1.10 -> 192.168.1.1   DNS   Standard query A example.org
+0.012  192.168.1.1  -> 192.168.1.10  DNS   Standard query response A 93.184.216.34
+0.020  192.168.1.10 -> 93.184.216.34 TCP   SYN  Seq=0
+0.045  93.184.216.34 -> 192.168.1.10 TCP   SYN, ACK  Seq=0 Ack=1
+0.046  192.168.1.10 -> 93.184.216.34 TCP   ACK  Seq=1 Ack=1
+0.050  192.168.1.10 -> 93.184.216.34 HTTP  GET / HTTP/1.1
+0.090  93.184.216.34 -> 192.168.1.10 HTTP  HTTP/1.1 200 OK
+0.120  192.168.1.10 -> 93.184.216.34 TCP   FIN, ACK
+0.140  93.184.216.34 -> 192.168.1.10 TCP   FIN, ACK

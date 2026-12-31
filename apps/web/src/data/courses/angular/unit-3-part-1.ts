@@ -461,9 +461,9 @@ export class PerfShowcaseComponent {
         optionsEn: ['loading="lazy"', "defer", "priority", "hydration"],
         answer: 2,
         explanationAr:
-          'السمة `priority` تضبط `fetchpriority="high"` و`loading="eager"` تلقائيًا لتحسين زمن LCP.',
+          'السمة `priority` تضبط `fetchpriority="high"` و`loading="eager"` تلقائيًا لتحسين زمن LCP. أما loading="lazy" فهو عكس المطلوب تمامًا لأنه يؤجل الصورة الأهم.',
         explanationEn:
-          'The `priority` attribute automatically sets `fetchpriority="high"` and `loading="eager"` to accelerate LCP.',
+          'The `priority` attribute automatically sets `fetchpriority="high"` and `loading="eager"` to accelerate LCP. loading="lazy" is the exact opposite, delaying the most important image.',
       },
       {
         questionAr:

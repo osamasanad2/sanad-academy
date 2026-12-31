@@ -1050,9 +1050,9 @@ print(f"bool subclass of int: {isinstance(True, int)}, sum={sum([True, False, Tr
         optionsEn: ["`True`", "`False`", '`"default"`', '`""`'],
         answer: 2,
         explanationAr:
-          'المعامل `or` يعمل بالتقييم المختصر ويُعيد أوّل قيمة صادقة (Truthy) فعليًا وهي `"default"`، لا القيمة البوليانية `True`.',
+          'المعامل `or` يعمل بالتقييم المختصر ويُعيد أوّل قيمة صادقة (Truthy) فعليًا وهي `"default"`، لا القيمة البوليانية `True`. أما النص الفارغ فلا يعاد لأنه قيمة كاذبة يتجاوزها or.',
         explanationEn:
-          'The `or` operator short-circuits and returns the first truthy operand itself (`"default"`), not the boolean `True`.',
+          'The `or` operator short-circuits and returns the first truthy operand itself (`"default"`), not the boolean `True`. The empty string is not returned because it is falsy and or skips it.',
       },
     ],
   },
