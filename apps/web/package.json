@@ -9,7 +9,8 @@
     "lint": "eslint",
     "format": "prettier --write .",
     "type-check": "tsc --noEmit",
-    "check:interactives": "node scripts/check-interactive-keys.mjs"
+    "check:interactives": "node scripts/check-interactive-keys.mjs",
+    "check:paths": "node scripts/check-guided-paths.mjs"
   },
   "dependencies": {
     "next": "16.5.0",

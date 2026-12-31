@@ -29,6 +29,14 @@ export const courseCatalogMap: CourseDomain[] = [
       "Build websites, their interfaces, and backend services, from the first page to production APIs.",
     courses: [
       {
+        slug: "day-zero",
+        code: "Day 0",
+        titleAr: "اليوم صفر: قبل أول كورس",
+        titleEn: "Day Zero: Before Your First Course",
+        status: "available",
+        href: "/courses/day-zero",
+      },
+      {
         slug: "html",
         code: "HTML",
         titleAr: "HTML",

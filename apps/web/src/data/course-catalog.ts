@@ -1,4 +1,5 @@
 import type { Course, CourseLesson } from "@/data/course-types";
+import { dayZeroUnit1Lessons } from "@/data/courses/day-zero/unit-1";
 import { cssUnit1Lessons } from "@/data/courses/css/unit-1-foundations";
 import { cssUnit2Lessons } from "@/data/courses/css/unit-2-cascade-sizing";
 import { cssUnit3Lessons } from "@/data/courses/css/unit-3-architecture-layout";
@@ -314,6 +315,33 @@ import { webPerformanceUnit3Lessons } from "@/data/courses/web-performance/unit-
 export type { Course, CourseLesson };
 
 export const courseCatalog: Course[] = [
+  {
+    slug: "day-zero",
+    code: "Day 0",
+    playgroundMode: "html",
+    languageLabel: "HTML / Terminal / VS Code / GitHub Pages",
+    titleAr: "اليوم صفر: قبل أول كورس (Day Zero)",
+    titleEn: "Day Zero: Before Your First Course",
+    descriptionAr:
+      "مسار تمهيدي قصير من أربعة دروس قبل HTML وكل التخصصات: كيف يعمل الويب من الطلب إلى الشاشة، الملفات والمجلدات والطرفية بأوامر آمنة، تثبيت VS Code وأدوات المطور في المتصفح، ونشر أول صفحة حقيقية برابط https على GitHub Pages. من الصفر المطلق، بمحاكاة تفاعلية في كل درس، وتمارين متدرجة، واختبارات متوازنة، وبوابة وحدة 60%.",
+    descriptionEn:
+      "A short four-lesson onboarding path before HTML and every specialization: how the web works from request to screen, files, folders, and the terminal with safe commands, installing VS Code and browser DevTools, and publishing your first real page with an https link on GitHub Pages. From absolute zero, with an interactive simulation in every lesson, graded exercises, balanced quizzes, and a 60% unit gate.",
+    levelAr: "من الصفر المطلق · قبل HTML وكل المسارات",
+    levelEn: "From absolute zero · before HTML and every path",
+    roadmapAr: [
+      "كيف يعمل الويب: المتصفح والخادم والعنوان وDNS وHTTP",
+      "الملفات والمجلدات والمسارات والطرفية بأوامر آمنة",
+      "VS Code وأدوات المطور: كتابة وحفظ وفحص وإصلاح أعطال",
+      "نشر أول صفحة حقيقية برابط https والتحقق على الهاتف",
+    ],
+    roadmapEn: [
+      "How the web works: browser, server, URL, DNS, and HTTP",
+      "Files, folders, paths, and the terminal with safe commands",
+      "VS Code and DevTools: write, save, inspect, and debug",
+      "Publish your first real page with an https link and verify on your phone",
+    ],
+    lessons: [...dayZeroUnit1Lessons],
+  },
   {
     slug: "css",
     code: "CSS",
@@ -2402,7 +2430,8 @@ export const courseCatalog: Course[] = [
     descriptionEn:
       "A practical from-zero course in the data analysis and engineering family after Data Analysis and Data Visualization, on one store dataset accompanying you throughout, using the real Tableau tool step by step: what Tableau and its editions are with honest cost and privacy (Public free and public, Desktop and Cloud/Server paid, plus free alternatives); connecting files and databases with Data Interpreter and pivot cleanup; relationships, joins, blends, and unions without inflating numbers; Hyper extracts vs live connections and scheduled refresh; dimensions, measures, discrete and continuous; basic charts chosen by business question; filters and their order of operations with Top N context; then calculated fields with logic, string, date, and aggregation, table calculations for running totals, rank, and share, LOD expressions with FIXED, INCLUDE, and EXCLUDE, what-if parameters and dynamic sets with compound segments, fair-rate maps and advanced heatmap, bullet, and box charts, through dashboard design, click actions, and narrative stories, publishing with permissions, row security, subscriptions, and alerts, measured performance optimization, Power BI vs Tableau comparison and weighted tool choice with a proof trial, and a complete interactive dashboard capstone with a 100-point rubric and portfolio, with an interactive simulation in every lesson, 60% unit gates, and a certificate. A course intro video is required before its lessons per the video production plan.",
     levelAr: "من الصفر إلى متوسط · بعد تحليل البيانات وتصور البيانات",
-    levelEn: "Zero beginner to intermediate · after Data Analysis and Data Visualization",
+    levelEn:
+      "Zero beginner to intermediate · after Data Analysis and Data Visualization",
     roadmapAr: [
       "ما Tableau وإصداراته واتصال وتنظيف وعلاقات ومستخلصات",
       "أبعاد ومقاييس ورسوم أساسية وفلاتر بترتيب تنفيذها",

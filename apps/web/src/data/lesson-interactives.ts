@@ -1,3 +1,4 @@
+import { dayZeroInteractives } from "@/data/courses/day-zero/interactives";
 import type { LocalizedText } from "@/data/course-types";
 import { appsSecInteractives } from "@/data/lesson-interactives-apps-sec";
 import { cyberWebReviewInteractives } from "@/data/lesson-interactives-cyber-web-review";
@@ -4460,6 +4461,7 @@ const ccnpCampus: LessonInteractive = {
   ],
 };
 export const lessonInteractives: Record<string, LessonInteractive> = {
+  ...dayZeroInteractives,
   ...backendInteractives,
   "networking-fundamentals/osi-tcp-ip-layers": osi,
   "networking-fundamentals/networking-mental-model": packetJourney,
@@ -4548,6 +4550,7 @@ export function getLessonInteractive(
   const key = `${courseSlug}/${lessonSlug}`;
   return (
     lessonInteractives[key] ??
+    dayZeroInteractives[key] ??
     appsSecInteractives[key] ??
     backendInteractives[key] ??
     webFrameworkInteractives[key] ??
