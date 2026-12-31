@@ -152,3 +152,17 @@ Brevo/Resend على HTTPS (منفذ 443) داخل `academy/email_backends.py`.
 - Neon — الخطط والحدود: https://neon.com/docs/introduction/plans
 - مقارنة بريد مجاني (Brevo/Resend) مفحوصة من صفحات المزوّدين: https://freevpslab.com/posts/free-email-sending-tiers-2026/
 - Cloudflare Pages — حدود الخطة المجانية: https://morganvault.com/en/guides/deploy-website-free-cloudflare-pages/
+
+## 7) تعديلا CI ونشر الصفحات (يُطبقان يدويًا عند الحاجة)
+
+لم تُدفع تعديلات `.github/workflows/` مع هذه الموجة (صلاحية/موافقة)، وهي
+ليست شرطًا لعمل الخادم. عند تطبيقها:
+
+- في `ci.yml` (وظيفة API) بعد خطوة فحص Django: خطوة
+  `python manage.py makemigrations --check --dry-run` وخطوة
+  `python manage.py check --deploy --fail-level WARNING` ببيئة إنتاجية
+  (سرّ طويل، `SECURE_SSL_REDIRECT=true`، `SESSION_COOKIE_SAMESITE=None`،
+  أصول CORS/CSRF الحقيقية).
+- في `deploy-pages.yml` خطوة البناء: إضافة
+  `NEXT_PUBLIC_API_BASE_URL: ${{ vars.NEXT_PUBLIC_API_BASE_URL }}`
+  إلى `env` حتى يصل عنوان API المنشور إلى الواجهة دون تعديل شيفرة.
