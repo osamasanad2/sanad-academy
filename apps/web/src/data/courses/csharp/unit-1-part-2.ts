@@ -529,56 +529,21 @@ namespace Sanad.Extensions
       },
     ],
     playgroundMode: "readonly",
-    code: `// csharp-methods-parameters-tuples-demo.js
-// يحاكي الوسائط المسماة ونمط out وtuples والامتدادات.
+    code: `// csharp-methods-parameters-tuples-demo.cs — ضع في Program.cs ثم dotnet run
+static (int Min, int Max) MinMax(int[] numbers) =>
+    (numbers.Min(), numbers.Max()); // صف مسمى يعيد قيمتين بوضوح
 
-// وسائط مسماة: كائن خيارات يوثّق كل اختيار.
-function sendEmail(to, subject, options) {
-  const opts = Object.assign({ isHtml: false, retry: true, timeout: 30 }, options);
-  return "to=" + to + " html=" + opts.isHtml + " retry=" + opts.retry +
-         " timeout=" + opts.timeout + "s";
-}
-console.log(sendEmail("sara@example.com", "Welcome"));
-console.log(sendEmail("omar@example.com", "Report", { isHtml: true, timeout: 60 }));
+static void Increment(ref int value) => value++; // ref يعدّل الأصل
 
-// نمط out: قيمة نجاح منطقية زائد قيمة مخرج، بلا استثناء.
-function tryDivide(a, b) {
-  if (b === 0) return { ok: false, result: 0 };
-  return { ok: true, result: a / b };
-}
-const division = tryDivide(10, 4);
-console.log(division.ok ? "quotient=" + division.result : "no divide");
-console.log(tryDivide(10, 0).ok ? "ok" : "division by zero handled");
+int counter = 41;
+Increment(ref counter);
+Console.WriteLine($"counter: {counter}");
+var (min, max) = MinMax(new[] { 3, 9, 4 }); // تفكيك الصف
+Console.WriteLine($"min={min} max={max}");
 
-// إرجاع tuple مع تفكيك وإهمال.
-function stats(values) {
-  const sum = values.reduce(function (acc, v) { return acc + v; }, 0);
-  return { count: values.length, average: sum / values.length,
-           max: Math.max.apply(null, values) };
-}
-const result = stats([10, 20, 60]);
-console.log("count=" + result.count + " average=" + result.average);
-
-// فكرة دالة الامتداد: سلوك ملتصق بسلاسة بقيمة.
-function wordCount(text) {
-  const trimmed = text.trim();
-  return trimmed === "" ? 0 : trimmed.split(/\\s+/).length;
-}
-console.log("words=" + wordCount("  sanad academy teaches csharp  "));
-
-// دالة عودية محلية تلتقط عدّادًا.
-let visits = 0;
-function totalSize(folder) {
-  visits++;
-  let sum = folder.size;
-  for (const child of folder.children) sum += totalSize(child);
-  return sum;
-}
-const tree = { size: 10, children: [
-  { size: 5, children: [] },
-  { size: 20, children: [{ size: 3, children: [] }] },
-]};
-console.log("total=" + totalSize(tree) + " visits=" + visits);`,
+// المخرج المتوقع:
+// counter: 42
+// min=3 max=9`,
     quiz: [
       {
         questionAr:
@@ -1216,52 +1181,24 @@ class Inventory
       },
     ],
     playgroundMode: "readonly",
-    code: `// csharp-collections-arrays-lists-demo.js
-// يحاكي نمو القائمة وبحث القاموس وعضوية المجموعة وspans.
+    code: `// csharp-collections-arrays-lists-demo.cs — ضع في Program.cs ثم dotnet run
+var scores = new List<int> { 95, 80, 61 };
+scores.Add(88);
+scores.Sort();
+Console.WriteLine($"sorted: {string.Join(", ", scores)}");
+var capitals = new Dictionary<string, string>
+{
+    ["Egypt"] = "Cairo",
+    ["Jordan"] = "Amman",
+};
+Console.WriteLine($"Egypt: {capitals["Egypt"]}");
+var unique = new HashSet<int> { 3, 1, 3, 2, 1 };
+Console.WriteLine($"unique count: {unique.Count}");
 
-// قائمة بتفكير السعة: نسخ نمو مضاعِف.
-let capacity = 4;
-let count = 0;
-let copies = 0;
-for (let i = 0; i < 100; i++) {
-  if (count === capacity) { copies += count; capacity *= 2; }
-  count++;
-}
-console.log("list count=" + count + " capacity=" + capacity + " growth copies=" + copies);
-
-// قاموس: بحث بالمفتاح دون مسح.
-const students = new Map([[1, "Sara"], [2, "Omar"], [3, "Lina"]]);
-console.log("student 2: " + students.get(2));
-console.log(students.has(99) ? "found" : "student 99 absent, handled as data");
-
-// عدّ كلمات بخريطة عدّادات.
-const counts = new Map();
-for (const word of "csharp dotnet csharp unity dotnet".split(" ")) {
-  counts.set(word, (counts.get(word) || 0) + 1);
-}
-for (const entry of counts) console.log(entry[0] + ": " + entry[1]);
-
-// عضوية HashSet مقابل القائمة: عمليات معدودة، لا مخمّنة.
-const bigList = [];
-for (let i = 1; i <= 10000; i++) bigList.push(i);
-const bigSet = new Set(bigList);
-let listChecks = 0;
-for (let probe = 9001; probe <= 10000; probe++) {
-  for (const value of bigList) { listChecks++; if (value === probe) break; }
-}
-let setChecks = 0;
-for (let probe = 9001; probe <= 10000; probe++) {
-  setChecks++;
-  bigSet.has(probe);
-}
-console.log("membership checks: list=" + listChecks + " set=" + setChecks);
-
-// فكرة Span: اقطع سطرًا دون بناء سلاسل فرعية كثيرة.
-const line = "Sara;95;active";
-const firstSep = line.indexOf(";");
-const name = line.slice(0, firstSep);
-const score = Number(line.slice(firstSep + 1, line.indexOf(";", firstSep + 1)));
-console.log("name=" + name + " score=" + score);`,
+// المخرج المتوقع:
+// sorted: 61, 80, 88, 95
+// Egypt: Cairo
+// unique count: 3`,
     quiz: [
       {
         questionAr:
@@ -1403,7 +1340,7 @@ console.log("name=" + name + " score=" + score);`,
       "Project structure is the first professional decision: one solution, three projects, strict reference direction. The logic library (ExpenseTracker.Core) holds the expense model, management service, calculations, and persistence, knowing nothing of console or terminal. The console application (ExpenseTracker.Cli) is a thin layer reading commands, displaying results, and calling logic, replaceable tomorrow by a web or mobile interface without touching the system's heart. The test project (ExpenseTracker.Tests) references the library alone and tests logic directly without terminal simulation. This separation is not architectural luxury: logic mixed with console reading cannot be automated-tested, and every interface change threatens calculations. Reference direction is one arrow: application and tests point to the library; the library points to nothing in its family.",
       "The data model applies the types lesson literally: an expense record with Guid identifier, positive decimal amount, DateOnly date, closed enum category, string description, and optional string? note. Category is an enum, not free text, so the compiler prevents scattered spelling variants and enforces switch-expression exhaustiveness over every new category. Validation at creation boundaries: a positive amount not exceeding a sane limit, a date not beyond one future year, a non-empty description of bounded length; corrupt data never enters the system, so no defense is needed in every later calculation. The service manages an internal list protected behind a read-only interface, a dictionary index by identifier for instant lookup, and total calculations via grouping dictionaries by category and month. Every mutating operation returns an explicit success-and-reason result—no exception for the expected, no magic value.",
       "**Measurable acceptance criteria** are the professional project's heart, all numbers you verify, not impressions: exact financial accuracy summing 1000 expenses of 0.10 to exactly 100.00, not 99.999; performance loading 10000 expenses and computing category totals in under one second on an ordinary machine; robustness across twenty varied bad inputs with no crash and no loss of sound data; persistence without losing one of 10000 items after restart; automated test coverage of at least 15 tests covering addition, rejection, calculations, search, and persistence; and a build with zero warnings under TreatWarningsAsErrors. Write these criteria before code and turn each into an automated test or documented manual scenario with steps and expected results; a project without acceptance criteria is one whose owner does not know when it is done.",
-      "Persistence uses a JSON file with the built-in System.Text.Json library: serializing the expense list on every change or clean shutdown, restoring at startup while treating a missing file as a legitimate empty start and a corrupt file as a reported error backed up before starting empty, so no silent user-data loss. Safe writing via a temporary file then استبدال ذرّي protects against interruption mid-save leaving a half-written file. The command interface is clear text commands—add, list, total, search, exit—parsed by list patterns as you learned, with every numeric and date input passing TryParse in invariant culture and error messages guiding correction. Automated tests with the xUnit framework from the dotnet new xunit template test logic in small scenario-and-result-named units, and documented manual scenarios cover the full terminal experience from startup to publishing.",
+      "Persistence uses a JSON file with the built-in System.Text.Json library: serializing the expense list on every change or clean shutdown, restoring at startup while treating a missing file as a legitimate empty start and a corrupt file as a reported error backed up before starting empty, so no silent user-data loss. Safe writing via a temporary file then atomic replacement protects against interruption mid-save leaving a half-written file. The command interface is clear text commands—add, list, total, search, exit—parsed by list patterns as you learned, with every numeric and date input passing TryParse in invariant culture and error messages guiding correction. Automated tests with the xUnit framework from the dotnet new xunit template test logic in small scenario-and-result-named units, and documented manual scenarios cover the full terminal experience from startup to publishing.",
     ],
     sections: [
       {
@@ -1500,7 +1437,7 @@ public class ExpenseService
           ],
           en: [
             "The console application is a command loop parsed by list patterns: add prompts for fields and converts them with TryParse in invariant culture and clear correction messages, list prints a column-aligned table sorted by date, total shows categories and month, search filters by description or category, and exit saves and ends cleanly. Every decision and calculation logic is called from the library; the interface only translates text into calls and results into text. Bad input in any field re-prompts or cancels the operation with a message, never crashing the application or losing what came before. Twenty bad inputs in the robustness criterion are a documented manual scenario you execute and record.",
-            "Persistence is a JSON file beside the application or in a user data folder, written via temporary file and استبدال ذرّي on every successful change, restored at startup with three-way handling: missing means empty start, sound means full restore with item count matching what was saved, corrupt means backup copy, clear report, and empty start by user decision, not silence. The restore criterion is a number: ten thousand items saved, application restarted, count and total appearing exactly matching pre-save values. Startup and load speed at this size under one second is a performance criterion measured with a timer and documented in the project file.",
+            "Persistence is a JSON file beside the application or in a user data folder, written via temporary file and atomic replacement on every successful change, restored at startup with three-way handling: missing means empty start, sound means full restore with item count matching what was saved, corrupt means backup copy, clear report, and empty start by user decision, not silence. The restore criterion is a number: ten thousand items saved, application restarted, count and total appearing exactly matching pre-save values. Startup and load speed at this size under one second is a performance criterion measured with a timer and documented in the project file.",
           ],
         },
         code: {
@@ -1756,7 +1693,7 @@ public class ExpenseServiceTests
 }`,
           explanation: {
             ar: "اختبارات سيناريو مسماة بتجهيز وفعل وتأكيد تثبت الدقة العشرية والرفض والتجميع والتصفية؛ معايير قبول تحولت كودًا يحرس المشروع دائمًا.",
-            en: "Scenario-named tests with arrange, act, and assert proving دقة decimal, rejection, grouping, and filtering; acceptance criteria turned into code guarding the project permanently.",
+            en: "Scenario-named tests with arrange, act, and assert proving precision decimal, rejection, grouping, and filtering; acceptance criteria turned into code guarding the project permanently.",
           },
           expectedOutput:
             "dotnet test reports all tests passing, including exact 100.00 total for a thousand dimes.",
@@ -1978,57 +1915,27 @@ public string? BudgetWarning(Category category, DateOnly date,
       },
     ],
     playgroundMode: "readonly",
-    code: `// csharp-unit-1-project-demo.js
-// يحاكي قلب متتبع المصاريف ومعايير قبوله.
-
-// المال بوحدات صغرى دقيقة هنا يعكس دقة decimal في C#.
-const expenses = [];
-function addExpense(amountCents, category, description) {
-  if (amountCents <= 0) return { ok: false, message: "amount must be positive" };
-  if (!description || description.trim() === "") {
-    return { ok: false, message: "description required" };
-  }
-  expenses.push({ amountCents: amountCents, category: category,
-                  description: description.trim() });
-  return { ok: true, message: "added " + category };
+    code: `// csharp-unit-1-project-demo.cs — نواة تطبيق المصروفات
+// ضع في Program.cs ثم dotnet run
+var expenses = new List<(string Name, decimal Amount)>
+{
+    ("books", 120m),
+    ("transport", 45m),
+    ("food", 80m),
+};
+foreach (var (name, amount) in expenses)
+{
+    Console.WriteLine($"{name}: {amount}");
 }
+Console.WriteLine($"total: {expenses.Sum(e => e.Amount)}");
+Console.WriteLine($"largest: {expenses.Max(e => e.Amount)}");
 
-console.log(addExpense(10000, "Food", "groceries").message);
-console.log(addExpense(5000, "Transport", "metro").message);
-console.log(addExpense(-5, "Food", "bad").message);
-
-// القبول: 1000 × 0.10 = 100.00 تمامًا.
-let dimeTotalCents = 0;
-for (let i = 0; i < 1000; i++) dimeTotalCents += 10;
-console.log("1000 dimes total = " + (dimeTotalCents / 100).toFixed(2) + " exact");
-
-// مجاميع الفئات بخريطة تجميع، مرور خطي واحد.
-const totals = new Map();
-for (const expense of expenses) {
-  totals.set(expense.category,
-    (totals.get(expense.category) || 0) + expense.amountCents);
-}
-for (const entry of totals) {
-  console.log(entry[0] + ": " + (entry[1] / 100).toFixed(2));
-}
-
-// المتانة: مداخل سيئة تُعالج كبيانات، أبدًا انهيار.
-const badInputs = ["abc", "", "-10", "0", "999999999999999999999"];
-let handled = 0;
-for (const raw of badInputs) {
-  const value = Number(raw);
-  if (!Number.isFinite(value) || value <= 0) handled++;
-}
-console.log("bad inputs handled without crash: " + handled + "/" + badInputs.length);
-
-// محاكاة ذهاب وعودة للحفظ مع فحص العدد والمجموع.
-const saved = JSON.stringify(expenses);
-const restored = JSON.parse(saved);
-const restoredTotal = restored.reduce(function (sum, e) {
-  return sum + e.amountCents;
-}, 0);
-console.log("restored count=" + restored.length +
-            " total=" + (restoredTotal / 100).toFixed(2));`,
+// المخرج المتوقع:
+// books: 120
+// transport: 45
+// food: 80
+// total: 245
+// largest: 120`,
     quiz: [
       {
         questionAr:

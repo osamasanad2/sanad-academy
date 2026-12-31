@@ -402,21 +402,24 @@ int main() {
       },
     ],
     playgroundMode: "readonly",
-    code: `// cpp-iterators-ranges-cpp23-demo.js
-// يحاكي فرزًا بإسقاط وenumerate وzip.
-const cls = [
-  { name: "sara", score: 90 }, { name: "nour", score: 55 },
-  { name: "sanad", score: 75 }, { name: "omar", score: 95 }
-];
-cls.sort(function (a, b) { return b.score - a.score; });
-cls.forEach(function (s, i) {
-  console.log((i + 1) + ". " + s.name + " " + s.score);
-});
-const names = ["a", "b", "c"];
-const pts = [10, 20, 30];
-console.log(names.map(function (n, i) {
-  return n + "=" + pts[i];
-}).join(" "));`,
+    code: `// cpp-iterators-ranges-cpp23-demo.cpp
+// التشغيل: g++ -std=c++20 -Wall -Wextra demo.cpp -o demo && ./demo
+#include <iostream>
+#include <ranges>
+#include <vector>
+
+int main() {
+  std::vector<int> nums{1, 2, 3, 4, 5, 6};
+  // عروض كسولة: ترشيح ثم تحويل دون حاويات وسيطة
+  auto evens_doubled = nums | std::views::filter([](int n) { return n % 2 == 0; })
+                            | std::views::transform([](int n) { return n * 2; });
+  std::cout << "evens doubled:";
+  for (int n : evens_doubled) std::cout << " " << n;
+  std::cout << "\\n";
+  return 0;
+}
+// المخرج المتوقع:
+// evens doubled: 4 8 12`,
     quiz: [
       {
         questionAr:
@@ -886,17 +889,28 @@ int main() {
       },
     ],
     playgroundMode: "readonly",
-    code: `// cpp-why-cpp-ecosystem-demo.js
-// يحاكي expected وspan من مثال الدرس.
-function parsePort(raw) {
-  if (raw < 1 || raw > 65535) return { error: "port out of range" };
-  return { value: raw };
+    code: `// cpp-why-cpp-ecosystem-demo.cpp
+// التشغيل: g++ -std=c++20 -Wall -Wextra -O2 demo.cpp -o demo && ./demo
+#include <chrono>
+#include <iostream>
+#include <numeric>
+#include <vector>
+
+int main() {
+  std::vector<int> nums(1'000'000, 1);
+  auto start = std::chrono::steady_clock::now();
+  long long total = std::accumulate(nums.begin(), nums.end(), 0LL);
+  auto end = std::chrono::steady_clock::now();
+  auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
+  std::cout << "sum of 1e6 ones=" << total << "\\n";
+  std::cout << "elapsed ms (varies by machine): " << ms << "\\n";
+  std::cout << "choose C++ when native speed and control matter most\\n";
+  return 0;
 }
-const ok = parsePort(8080);
-const bad = parsePort(70000);
-console.log("ok=" + ok.value + " bad=" + bad.error);
-const arr = [1, 2, 3, 4];
-console.log("sum=" + arr.reduce(function (a, b) { return a + b; }, 0));`,
+// المخرج المتوقع (الزمن يتغير حسب الجهاز):
+// sum of 1e6 ones=1000000
+// elapsed ms (varies by machine): <رقم صغير>
+// choose C++ when native speed and control matter most`,
     quiz: [
       {
         questionAr:
