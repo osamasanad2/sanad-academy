@@ -430,7 +430,36 @@ export const rustUnit2Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// rust-traits-generics-demo.js\nconsole.log("breaking: Ownership by Sara ...");\nconsole.log("breaking: @omar: traits are contracts ...");\nconsole.log("total area: 19.71");',
+    code: `// rust-traits-generics-demo.rs
+// التشغيل: rustc demo.rs -o demo && ./demo
+trait Summary {
+    fn summarize(&self) -> String;
+}
+
+struct Article { title: String }
+impl Summary for Article {
+    fn summarize(&self) -> String { format!("article: {}", self.title) }
+}
+
+fn print_summary(item: &impl Summary) {  // عمومية مقيدة بسمة
+    println!("{}", item.summarize());
+}
+
+fn largest<T: PartialOrd + Copy>(items: &[T]) -> T {
+    let mut best = items[0];
+    for item in items {
+        if *item > best { best = *item; }
+    }
+    best
+}
+
+fn main() {
+    print_summary(&Article { title: "ownership".to_string() });
+    println!("largest: {}", largest(&[3, 9, 4]));
+}
+// المخرج المتوقع:
+// article: ownership
+// largest: 9`,
     quiz: [
       {
         questionAr:
@@ -928,7 +957,21 @@ export const rustUnit2Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// rust-lifetimes-demo.js\nconsole.log("longest inside scope: borrowing rules");\nconsole.log("first word: ownership");\nconsole.log("excerpt: Call me Ishmael");',
+    code: `// rust-lifetimes-demo.rs
+// التشغيل: rustc demo.rs -o demo && ./demo
+fn longest<'a>(a: &'a str, b: &'a str) -> &'a str {
+    // العمر 'a يربط المخرج بالمدخلين: المرجع لا يعيش أطول منهما
+    if a.len() >= b.len() { a } else { b }
+}
+
+fn main() {
+    let first = String::from("sanad");
+    let second = String::from("academy");
+    let result = longest(&first, &second);
+    println!("longest: {result}");
+}
+// المخرج المتوقع:
+// longest: academy`,
     quiz: [
       {
         questionAr: "دالة تعيد مرجعًا لمتغير محلي أنشأته. ما حكم المترجم والحل؟",
@@ -1428,7 +1471,31 @@ export const rustUnit2Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// rust-unit-2-project-demo.js\nconsole.log("added task 1");\nconsole.log("complete: Ok(())");\nconsole.log("complete again: Err(InvalidTransition(1))");\nconsole.log("pending=1 done=1 total=3");',
+    code: `// rust-unit-2-project-demo.rs — نواة محرك المهام
+// التشغيل: rustc demo.rs -o demo && ./demo
+#[derive(Debug, PartialEq)]
+enum Status { Todo, Doing, Done }
+
+struct Task { title: String, status: Status }
+
+fn main() {
+    let mut tasks = vec![
+        Task { title: "learn ownership".into(), status: Status::Done },
+        Task { title: "build project".into(), status: Status::Doing },
+        Task { title: "ship it".into(), status: Status::Todo },
+    ];
+    tasks[1].status = Status::Done;
+    let done = tasks.iter().filter(|t| t.status == Status::Done).count();
+    for task in &tasks {
+        println!("{:?}: {}", task.status, task.title);
+    }
+    println!("done: {done}/{}", tasks.len());
+}
+// المخرج المتوقع:
+// Done: learn ownership
+// Done: build project
+// Todo: ship it
+// done: 2/3`,
     quiz: [
       {
         questionAr: "مهمة منجزة حاول مستدعي إلغاءها. ما سلوك محرك موثوق؟",

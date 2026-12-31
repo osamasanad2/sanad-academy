@@ -407,7 +407,21 @@ export const rustUnit3Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// rust-unsafe-performance-demo.js\nconsole.log("split modified: [101, 2, 1003, 4]");\nconsole.log("sqrt(144) = Ok(12.0)");\nconsole.log("measure release, benchmark repeatedly, profile hot spots");',
+    code: `// rust-unsafe-performance-demo.rs
+// التشغيل: rustc -O demo.rs -o demo && ./demo
+fn main() {
+    let numbers = vec![10, 20, 30];
+    // unsafe لا يلغي القواعد: أنت تثبت السلامة بنفسك هنا لأن الفهرس داخل الحدود
+    let value = unsafe { *numbers.get_unchecked(1) };
+    println!("unchecked value: {value}");
+    let safe = numbers.get(1).copied().unwrap_or(0);  // البديل الآمن المفضل
+    println!("safe value: {safe}");
+    println!("rule: measure first, unsafe last, document the proof");
+}
+// المخرج المتوقع:
+// unchecked value: 20
+// safe value: 20
+// rule: measure first, unsafe last, document the proof`,
     quiz: [
       {
         questionAr: "صراع فاحص استعارة في كود مجال عادي. ما أول حل مهني؟",
@@ -890,7 +904,19 @@ export const rustUnit3Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// rust-wasm-cli-demo.js\nconsole.log("usage: text-tool [--help] <text>");\nconsole.log(\'top word: Some(("rust", 3))\');\nconsole.log("same logic: CLI binary, server library, WASM module");',
+    code: `// rust-wasm-cli-demo.rs — نواة أداة سطر أوامر
+// التشغيل: rustc demo.rs -o demo && ./demo Sara
+// المنطق نفسه يُترجم إلى WebAssembly بهدف wasm32 في مشروع Cargo
+fn greet(name: &str) -> String {
+    format!("Hello, {name}!")
+}
+
+fn main() {
+    let name = std::env::args().nth(1).unwrap_or_else(|| "world".to_string());
+    println!("{}", greet(&name));
+}
+// المخرج المتوقع عند التشغيل بـ ./demo Sara:
+// Hello, Sara!`,
     quiz: [
       {
         questionAr:
@@ -1403,7 +1429,30 @@ export const rustUnit3Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// rust-capstone-project-demo.js\nconsole.log("submit: Ok(1)");\nconsole.log("total: 100 points, pass level: 70 with unit gates >= 60%");',
+    code: `// rust-capstone-project-demo.rs — نواة أداة إنتاجية
+// التشغيل: rustc demo.rs -o demo && ./demo
+use std::collections::HashMap;
+
+struct Store {
+    data: HashMap<String, String>,
+}
+impl Store {
+    fn new() -> Self { Store { data: HashMap::new() } }
+    fn put(&mut self, key: &str, value: &str) {
+        self.data.insert(key.to_string(), value.to_string());
+    }
+    fn get(&self, key: &str) -> Option<&String> { self.data.get(key) }
+}
+
+fn main() {
+    let mut store = Store::new();
+    store.put("course", "rust");
+    println!("course = {}", store.get("course").map(String::as_str).unwrap_or("missing"));
+    println!("missing = {}", store.get("nope").map(String::as_str).unwrap_or("missing"));
+}
+// المخرج المتوقع:
+// course = rust
+// missing = missing`,
     quiz: [
       {
         questionAr:

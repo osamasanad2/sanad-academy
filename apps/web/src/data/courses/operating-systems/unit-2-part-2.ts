@@ -144,7 +144,7 @@ export const operatingSystemsUnit2Part2Lessons: CourseLesson[] = [
             ar: "إزاحة واصف تتقدم وتُضبط صراحة بـlseek.",
             en: "Descriptor offset advances and is set explicitly with lseek.",
           },
-          expectedOutput: "offset now 11",
+          expectedOutput: "offset now 11\nb'world'",
         },
         callout: {
           kind: "tip",

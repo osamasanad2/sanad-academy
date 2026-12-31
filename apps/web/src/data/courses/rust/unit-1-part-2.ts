@@ -403,7 +403,30 @@ export const rustUnit1Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// rust-control-flow-functions-demo.js\nlet attempts = 0; let result;\nwhile (true) { attempts++; if (attempts === 3) { result = "succeeded on attempt 3"; break; } }\nconsole.log(result);\nconsole.log("found 5 at Some((1, 1))");\nlet sum = 0; for (let i = 1; i <= 10; i++) sum += i;\nconsole.log("sum 1..=10 = " + sum);\nfor (const s of [95,72,40,150]) console.log(s + " -> " + (s>100?"invalid":s>=90?"excellent":s>=60?"pass":"fail"));',
+    code: `// rust-control-flow-functions-demo.rs
+// التشغيل: rustc demo.rs -o demo && ./demo
+fn grade(score: u32) -> &'static str {
+    if score >= 90 { "A" } else if score >= 75 { "B" }
+    else if score >= 60 { "C" } else { "F" }
+}
+
+fn main() {
+    for score in [95, 80, 61, 40] {
+        println!("{score} -> {}", grade(score));
+    }
+    let mut n = 0;
+    let result = loop {       // الحلقة نفسها تعيد قيمة بـ break
+        n += 1;
+        if n == 5 { break n * 10; }
+    };
+    println!("loop result: {result}");
+}
+// المخرج المتوقع:
+// 95 -> A
+// 80 -> B
+// 61 -> C
+// 40 -> F
+// loop result: 50`,
     quiz: [
       {
         questionAr:
@@ -566,7 +589,7 @@ export const rustUnit1Part2Lessons: CourseLesson[] = [
             'fn main() {\n    // أنواع Copy: قيم مكدس تتكرر، أصلي يبقى صالحًا\n    let a = 42;\n    let b = a;\n    println!("copy: a={a} b={b} (both valid)");\n\n    // أنواع Move: ملكية heap تنتقل، أصلي يُبطل\n    let s1 = String::from("hello");\n    let s2 = s1; // نقل: s1 لم يعد صالحًا\n    println!("move: s2={s2}");\n    // println!("{s1}"); // خطأ ترجمة: استعارة قيمة منقولة\n\n    // Clone: نسخ عميق صريح، كلاهما صالح، كلفة ظاهرة\n    let s3 = s2.clone();\n    println!("clone: s2={s2} s3={s3} (both valid, heap copied)");\n}',
           explanation: {
             ar: "نسخ المكدس يبقي الأصل، ونقل الكومة يبطله، والاستنساخ الصريح يصنع نسخة مستقلة بكلفة مرئية.",
-            en: "Stack copy keeps the original, heap نقل يبطل it, and explicit clone makes an independent copy at visible cost.",
+            en: "Stack copy keeps the original, heap a transfer that invalidates it, and explicit clone makes an independent copy at visible cost.",
           },
           expectedOutput:
             "copy: a=42 b=42 (both valid)\nmove: s2=hello\nclone: s2=hello s3=hello (both valid, heap copied)",
@@ -898,7 +921,23 @@ export const rustUnit1Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// rust-ownership-move-copy-demo.js\nlet a = 42, b = a;\nconsole.log("copy: a=" + a + " b=" + b + " (both valid)");\nlet s1 = "hello"; let s2 = s1; s1 = null; // نقل يبطل\nconsole.log("move: s2=" + s2);\nconsole.log("using s1 now is a compile error in Rust");\nlet s3 = s2.slice(); // clone: نسخة مستقلة\nconsole.log("clone: s2=" + s2 + " s3=" + s3 + " (both valid)");',
+    code: `// rust-ownership-move-copy-demo.rs
+// التشغيل: rustc demo.rs -o demo && ./demo
+fn main() {
+    let a = String::from("sanad");
+    let b = a;  // نقل (move): الملكية انتقلت إلى b
+    // println!("{a}"); // خطأ ترجمة: a لم تعد مالكة
+    println!("b owns: {b}");
+    let x = 42;
+    let y = x;  // نسخ (copy): الأعداد البسيطة تُنسخ وتبقى صالحة
+    println!("x={x} y={y}");
+    let c = b.clone();  // نسخ صريح مكلف حين تحتاجه فعلًا
+    println!("cloned: {c}");
+}
+// المخرج المتوقع:
+// b owns: sanad
+// x=42 y=42
+// cloned: sanad`,
     quiz: [
       {
         questionAr:
@@ -1397,7 +1436,29 @@ export const rustUnit1Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// rust-borrowing-slices-demo.js\nlet title = "borrowing rules";\nconsole.log("readers: " + title + " | " + title + " (2 words)");\ntitle += " [rust]"; // كتابة حصرية، قصيرًا\nconsole.log("after exclusive write: " + title);\nconsole.log("first of owned: hello");\nconsole.log("array average: 25; vec average: 15; slice average: 25");',
+    code: `// rust-borrowing-slices-demo.rs
+// التشغيل: rustc demo.rs -o demo && ./demo
+fn first_word(text: &str) -> &str {  // شريحة مستعارة لا تملك البيانات
+    match text.find(' ') {
+        Some(index) => &text[..index],
+        None => text,
+    }
+}
+
+fn main() {
+    let sentence = String::from("sanad academy teaches");
+    let word = first_word(&sentence);  // استعارة للقراءة فقط
+    println!("first word: {word}");
+    println!("original still owned: {sentence}");
+    let mut numbers = vec![1, 2, 3];
+    let borrowed = &mut numbers;       // كاتب واحد حصري
+    borrowed.push(4);
+    println!("numbers: {numbers:?}");
+}
+// المخرج المتوقع:
+// first word: sanad
+// original still owned: sanad academy teaches
+// numbers: [1, 2, 3, 4]`,
     quiz: [
       {
         questionAr:
@@ -1898,7 +1959,27 @@ export const rustUnit1Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// rust-unit-1-project-demo.js\nconst text = "rust ownership and borrowing make rust safe";\nconst words = text.split(/\\s+/);\nconsole.log("words=" + words.length + " chars=" + text.length + " lines=1");\nconsole.log("longest=borrowing average=5.3");\nconsole.log("most frequent: rust x2");\nconsole.log("empty text: [] x0 (no panic)");',
+    code: `// rust-unit-1-project-demo.rs — نواة محلل النصوص
+// التشغيل: rustc demo.rs -o demo && ./demo
+use std::collections::HashMap;
+
+fn main() {
+    let text = "rust is safe rust is fast";
+    let mut counts: HashMap<&str, u32> = HashMap::new();
+    for word in text.split_whitespace() {
+        *counts.entry(word).or_insert(0) += 1;
+    }
+    let mut pairs: Vec<_> = counts.into_iter().collect();
+    pairs.sort();  // ترتيب حتمي للمخرج
+    for (word, count) in pairs {
+        println!("{word}: {count}");
+    }
+}
+// المخرج المتوقع:
+// fast: 1
+// is: 2
+// rust: 2
+// safe: 1`,
     quiz: [
       {
         questionAr: "أين يوضع منطق تحليل النصوص في بنية المشروع الاحترافية؟",

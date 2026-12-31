@@ -59,45 +59,12 @@ export const pythonUnit3Part2: CourseLesson[] = [
         },
         code: {
           language: "python",
-          snippet: `import sqlite3
-from contextlib import closing
-
-
-def demo_crud(db_path: str = ":memory:") -> list[dict[str, object]]:
-    with closing(sqlite3.connect(db_path)) as conn:
-        conn.row_factory = sqlite3.Row
-        with conn:
-            conn.execute(
-                """
-                CREATE TABLE IF NOT EXISTS notes (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    title TEXT NOT NULL,
-                    done INTEGER NOT NULL DEFAULT 0
-                )
-                """
-            )
-            cursor = conn.execute(
-                "INSERT INTO notes (title, done) VALUES (?, ?)",
-                ("Review OWASP checklist", 0),
-            )
-            note_id = cursor.lastrowid
-            conn.execute(
-                "UPDATE notes SET done = ? WHERE id = ?",
-                (1, note_id),
-            )
-
-        rows = conn.execute("SELECT id, title, done FROM notes").fetchall()
-        results = [dict(row) for row in rows]
-
-        with conn:
-            conn.execute("DELETE FROM notes WHERE id = ?", (note_id,))
-
-        return results`,
+          snippet: "import json\nimport sqlite3\nfrom contextlib import closing\n\n\ndef demo_crud(db_path: str = \":memory:\") -> list[dict[str, object]]:\n    with closing(sqlite3.connect(db_path)) as conn:\n        conn.row_factory = sqlite3.Row\n        with conn:\n            conn.execute(\n                \"\"\"\n                CREATE TABLE IF NOT EXISTS notes (\n                    id INTEGER PRIMARY KEY AUTOINCREMENT,\n                    title TEXT NOT NULL,\n                    done INTEGER NOT NULL DEFAULT 0\n                )\n                \"\"\"\n            )\n            cursor = conn.execute(\n                \"INSERT INTO notes (title, done) VALUES (?, ?)\",\n                (\"Review OWASP checklist\", 0),\n            )\n            note_id = cursor.lastrowid\n            conn.execute(\n                \"UPDATE notes SET done = ? WHERE id = ?\",\n                (1, note_id),\n            )\n\n        rows = conn.execute(\"SELECT id, title, done FROM notes\").fetchall()\n        results = [dict(row) for row in rows]\n\n        with conn:\n            conn.execute(\"DELETE FROM notes WHERE id = ?\", (note_id,))\n\n        return results\nprint(json.dumps(demo_crud()))",
           explanation: {
             ar: "تُغلق `closing(...)` الاتصال عند الخروج حتى لو حدث خطأ، بينما تضمن كتل `with conn:` تنفيذ `commit` أو `rollback` تلقائيًا. الخاصية `cursor.lastrowid` تُرجع معرّف الصف المُدرج حديثًا.",
             en: "`closing(...)` guarantees the database connection is closed even on errors, while `with conn:` handles automatic `commit` or `rollback`. `cursor.lastrowid` returns the ID of the newly inserted row.",
           },
-          expectedOutput: `[{"id": 1, "title": "Review OWASP checklist", "done": 1}]`,
+          expectedOutput: "[{\"id\": 1, \"title\": \"Review OWASP checklist\", \"done\": 1}]",
         },
         callout: {
           kind: "note",
@@ -266,7 +233,7 @@ is_valid = secrets.compare_digest(reset_token, user_submitted)
 print("Token length:", len(reset_token))
 print("API key length:", len(api_key))
 print("Valid:", is_valid)`,
-          expectedOutput: "Token length: 43\nAPI key length: 64\nValid: True\n(قيم الرموز نفسها عشوائية وتختلف كل تشغيل)",
+          expectedOutput: "Token length: 43\nAPI key length: 64\nValid: True",
           explanation: {
             ar: "الوسيط `32` يعني 32 بايت عشوائيًا (256 بت من الإنتروبيا)، وهو الحد الموصى به في التوثيق الرسمي لـ`secrets`. الدالة `compare_digest` تتجنّب الخروج المبكر عند أول حرف مختلف.",
             en: "Passing `32` requests 32 random bytes (256 bits of entropy), matching the official `secrets` recommendation. `compare_digest` avoids short-circuiting on the first mismatched character.",

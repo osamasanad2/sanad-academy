@@ -53,7 +53,7 @@ export const restOpenapiUnit1Part1Lessons: CourseLesson[] = [
         {
           "title": {
             "ar": "من الصفر بلا خلفية 1: ما REST وOpenAPI؟",
-            "en": "From zero, no background 1: what is REST وOpenAPI?"
+            "en": "From zero, no background 1: what is REST and OpenAPI?"
           },
           "paragraphs": {
             "ar": [
@@ -68,7 +68,7 @@ export const restOpenapiUnit1Part1Lessons: CourseLesson[] = [
         {
           "title": {
             "ar": "من الصفر بلا خلفية 2: تجهيز أدوات REST وOpenAPI خطوة بخطوة",
-            "en": "From zero 2: set up REST وOpenAPI tools step by step"
+            "en": "From zero 2: set up REST and OpenAPI tools step by step"
           },
           "paragraphs": {
             "ar": [
@@ -83,7 +83,7 @@ export const restOpenapiUnit1Part1Lessons: CourseLesson[] = [
         {
           "title": {
             "ar": "من الصفر بلا خلفية 3: أول نجاح عملي في REST وOpenAPI",
-            "en": "From zero 3: your first practical success in REST وOpenAPI"
+            "en": "From zero 3: your first practical success in REST and OpenAPI"
           },
           "paragraphs": {
             "ar": [
@@ -818,7 +818,7 @@ console.log("parsed body:", JSON.parse(parsed.body));`,
           ],
           en: [
             "Start from domain sentences: 'a learner enrolls in a course, completes lessons, passes quizzes, and earns a certificate.' Candidate resource nouns: learner, course, lesson, quiz, certificate—and notice the verb 'enrolls' hides a resource, the **enrollment**, with status, dates, and completion degree, while 'completes' hides **progress** that may deserve its own resource. The rule: every concept with identity, lifecycle, and state changing over time is a resource candidate; every verb producing later-queryable state is a hidden-resource candidate. Conversely, simple values without identity—course level, lesson language—stay fields in their resource's representation, unless they grow a lifecycle of their own.",
-            "Then test each candidate with craft questions: will clients link to it directly? Does it have different permissions from its parent? Does it change at a different rate? Does it need history and audit? One strong yes justifies an independent resource with a flat path; the rest stays a field or مجموعة متداخلة. This exercise before any code prevents the twin errors: a giant API with one resource carrying everything in a huge representation, and a fragmented API with a resource per field forcing dozens of requests to assemble one screen. The result is a short domain-language resource list fit to ground an OpenAPI contract and a full team review before implementation.",
+            "Then test each candidate with craft questions: will clients link to it directly? Does it have different permissions from its parent? Does it change at a different rate? Does it need history and audit? One strong yes justifies an independent resource with a flat path; the rest stays a field or nested set. This exercise before any code prevents the twin errors: a giant API with one resource carrying everything in a huge representation, and a fragmented API with a resource per field forcing dozens of requests to assemble one screen. The result is a short domain-language resource list fit to ground an OpenAPI contract and a full team review before implementation.",
           ],
         },
         code: {
@@ -864,7 +864,7 @@ GET    /api/v1/certificates/7f3a-91bc       # معرّف غير قابل تخم�
             "انتبه أيضًا لدلالة الغياب في المسارات المتداخلة: `GET /courses/nope/lessons` — هل الدورة غائبة أم قائمة دروسها فارغة؟ الرد الصحيح `404` لأن مورد السياق نفسه غير موجود، بينما دورة موجودة بلا دروس تعيد `200` وقائمة فارغة. هذا التمييز يبدو صغيرًا لكن العملاء يبنون عليه منطق واجهات كاملًا. وكل مستوى تداخل إضافي يضيف فحص وجود وصلاحيات لكل أب في السلسلة؛ فإذا لم يكن الأب جزءًا حقيقيًا من هوية الابن وصلاحياته، فالتداخل كلفة بلا مكسب. القاعدة المختصرة: تداخل لمستوى واحد غالبًا، ومستويين نادرًا، وأكثر من ذلك علامة إعادة تصميم.",
           ],
           en: [
-            "Good nesting expresses **containment and creation context**: listing a course's lessons and creating a lesson inside it naturally belong under the course. It spoils when it becomes a mandatory ownership chain for reaching an item of known identity; a client knowing a lesson id should not need its course and unit to fetch it, nor should links break if the lesson moves between units. The answer is two layers: a مجموعة متداخلة for listing and creating in parent context, and a flat path for the item itself for read, update, and delete, with a reference field in the representation linking it to its current parent. You get comfortable context without imprisoning identity inside the hierarchy.",
+            "Good nesting expresses **containment and creation context**: listing a course's lessons and creating a lesson inside it naturally belong under the course. It spoils when it becomes a mandatory ownership chain for reaching an item of known identity; a client knowing a lesson id should not need its course and unit to fetch it, nor should links break if the lesson moves between units. The answer is two layers: a nested set for listing and creating in parent context, and a flat path for the item itself for read, update, and delete, with a reference field in the representation linking it to its current parent. You get comfortable context without imprisoning identity inside the hierarchy.",
             "Mind absence semantics in nested paths too: `GET /courses/nope/lessons`—is the course missing or its lesson list empty? The correct reply is 404 because the context resource itself does not exist, while an existing course with no lessons returns 200 and an empty list. This distinction looks small but clients build whole interface logic on it. Each extra nesting level also adds existence and permission checks for every ancestor; if the parent is not truly part of the child's identity and permissions, nesting is cost without gain. The short rule: one level usually, two rarely, more than that is a redesign signal.",
           ],
         },
@@ -905,7 +905,7 @@ console.log(match("DELETE", "/lessons/4821"));
 console.log(match("GET", "/courses/a/units/b/lessons/c"));`,
           explanation: {
             ar: "موجّه مصغر يجسد الطبقتين: مجموعة متداخلة لسياق الأب، ومسار مسطح للعنصر بهويته وحدها، ورفض للسلاسل العميقة.",
-            en: "A miniature router embodying the two layers: مجموعة متداخلة for parent context, flat path for the item by its identity alone, and refusal of deep chains.",
+            en: "A miniature router embodying the two layers: nested set for parent context, flat path for the item by its identity alone, and refusal of deep chains.",
           },
           expectedOutput: `lessons of django-basics
 lesson 4821 (flat, no ancestors needed)
@@ -1104,7 +1104,7 @@ rest-openapi-design-first
         },
         body: {
           ar: "سلسلة آباء طويلة للوصول إلى عنصر معروف تجعل الروابط هشة أمام نقل العناصر وتضاعف فحوص الوجود والصلاحيات. مجموعة متداخلة لسياق الأب ومسار مسطح للعنصر نفسه هو التوازن العملي المجرّب.",
-          en: "A long ancestor chain to reach a known item makes links fragile against item moves and multiplies existence and permission checks. A مجموعة متداخلة for parent context plus a flat path for the item is the proven practical balance.",
+          en: "A long ancestor chain to reach a known item makes links fragile against item moves and multiplies existence and permission checks. A nested set for parent context plus a flat path for the item is the proven practical balance.",
         },
       },
       {
@@ -1127,7 +1127,7 @@ rest-openapi-design-first
         },
         prompt: {
           ar: "من الجمل: «المدرّب ينشر دورة فيها وحدات ودروس، المتعلم يسجّل ويتقدم ويجتاز اختبارات، الإدارة تصدر شهادات وتراجع بلاغات». استخرج الموارد والموارد المختبئة وصمّم مساراتها مع قرار معرّف وتداخل لكل مورد.",
-          en: "From the sentences: 'an instructor publishes a course with units and lessons, a learner enrolls, progresses, and passes quizzes, administration issues certificates and reviews reports'—extract resources and مورد مخفيs and design their paths with an identifier and nesting decision per resource.",
+          en: "From the sentences: 'an instructor publishes a course with units and lessons, a learner enrolls, progresses, and passes quizzes, administration issues certificates and reviews reports'—extract resources and hidden resources and design their paths with an identifier and nesting decision per resource.",
         },
         requirements: {
           ar: [
@@ -1137,7 +1137,7 @@ rest-openapi-design-first
             "تصفية وترتيب في الاستعلام لا في المسار، مع مثالين.",
           ],
           en: [
-            "A domain-language resource list distinguishing مورد مخفيs behind verbs.",
+            "A domain-language resource list distinguishing hidden resources behind verbs.",
             "Plural verb-free paths with nesting depth at most two justified levels.",
             "An identifier decision per resource by publicity and sensitivity.",
             "Filtering and sorting in query, not path, with two examples.",
@@ -1371,7 +1371,7 @@ console.log(splitPathQuery(
         optionsEn: [
           "Add a fourth nesting level for the semester",
           "Replace ids with full course and unit names",
-          "A flat `/lessons/{id}` path for the item, with a مجموعة متداخلة for listing and creating course lessons",
+          "A flat `/lessons/{id}` path for the item, with a nested set for listing and creating course lessons",
           "Make everything POST with the chain passed in the body",
         ],
         answer: 2,
