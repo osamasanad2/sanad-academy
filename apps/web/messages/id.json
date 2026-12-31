@@ -139,7 +139,8 @@
     "lessonsCount": "{count} pelajaran",
     "announcement": "{available} kursus tersedia sekarang dari peta jalan {total} kursus — mulai belajar gratis",
     "coursesAvailableCount": "{available} dari {total} tersedia",
-    "skipToContent": "Lewati ke konten"
+    "skipToContent": "Lewati ke konten",
+    "verifyCertificate": "Verifikasi sertifikat"
   },
   "LanguageSwitcher": {
     "switchToEnglish": "Beralih ke bahasa Inggris",
@@ -424,7 +425,11 @@
     "continueWithGoogle": "Lanjutkan dengan Google",
     "orContinueWithEmail": "atau lanjutkan dengan email",
     "googleAuthFailedError": "Tidak dapat masuk dengan Google. Silakan coba lagi atau gunakan email Anda.",
-    "genericError": "Tidak dapat menyelesaikan permintaan Anda. Silakan coba lagi."
+    "genericError": "Tidak dapat menyelesaikan permintaan Anda. Silakan coba lagi.",
+    "forgotPasswordLink": "Lupa kata sandi?",
+    "emailNotVerifiedError": "Konfirmasikan email Anda dari tautan yang dikirim sebelum masuk.",
+    "rateLimitedError": "Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.",
+    "verificationSentNotice": "Tautan konfirmasi telah dikirim ke email Anda. Konfirmasikan akun lalu masuk."
   },
   "Footer": {
     "tagline": "Pelajari pemrograman selangkah demi selangkah.",

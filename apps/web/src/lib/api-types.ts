@@ -18,11 +18,24 @@ export type RegisterRequest = {
   full_name: string;
   email: string;
   password: string;
+  locale?: string;
+  turnstile_token?: string | null;
 };
 
 export type LoginRequest = {
   email: string;
   password: string;
+  turnstile_token?: string | null;
+};
+
+export type EmailRequest = {
+  email: string;
+  locale?: string;
+};
+
+export type MessageResponse = {
+  code: string;
+  message: string;
 };
 
 export type UserOut = {
@@ -30,6 +43,8 @@ export type UserOut = {
   full_name: string;
   email: string;
   preferred_locale: "ar" | "en";
+  email_verified?: boolean;
+  email_verification_required?: boolean;
   created_at: string;
 };
 

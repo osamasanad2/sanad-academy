@@ -7,7 +7,9 @@ import type {
   ExamSubmissionIn,
   FinalExamResultOut,
   HealthResponse,
+  EmailRequest,
   LoginRequest,
+  MessageResponse,
   PublicCertificateOut,
   RegisterRequest,
   UserOut,
@@ -161,6 +163,48 @@ export const apiClient = {
     });
     clearCachedCsrfToken();
     return user;
+  },
+
+  verifyEmail(token: string): Promise<MessageResponse> {
+    return requestJson<MessageResponse>("/auth/verify-email", {
+      method: "POST",
+      body: JSON.stringify({ token }),
+    });
+  },
+
+  resendVerification(payload: EmailRequest): Promise<MessageResponse> {
+    return requestJson<MessageResponse>("/auth/resend-verification", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  requestPasswordReset(payload: EmailRequest): Promise<MessageResponse> {
+    return requestJson<MessageResponse>("/auth/password-reset", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  confirmPasswordReset(
+    token: string,
+    newPassword: string,
+  ): Promise<MessageResponse> {
+    return requestJson<MessageResponse>("/auth/password-reset/confirm", {
+      method: "POST",
+      body: JSON.stringify({ token, new_password: newPassword }),
+    });
+  },
+
+  async deleteAccount(payload: {
+    password?: string;
+    confirm_email?: string;
+  }): Promise<void> {
+    await requestJson<void>("/auth/me", {
+      method: "DELETE",
+      body: JSON.stringify(payload),
+    });
+    clearCachedCsrfToken();
   },
 
   async logout(): Promise<void> {

@@ -139,7 +139,8 @@
     "lessonsCount": "{count} уроков",
     "announcement": "{available} курсов доступно сейчас из дорожной карты на {total} курсов — начните учиться бесплатно",
     "coursesAvailableCount": "Доступно {available} из {total}",
-    "skipToContent": "Перейти к содержимому"
+    "skipToContent": "Перейти к содержимому",
+    "verifyCertificate": "Проверить сертификат"
   },
   "LanguageSwitcher": {
     "switchToEnglish": "Переключиться на английский",
@@ -424,7 +425,11 @@
     "continueWithGoogle": "Продолжить с Google",
     "orContinueWithEmail": "или продолжить по почте",
     "googleAuthFailedError": "Не удалось войти через Google. Попробуйте снова или используйте почту.",
-    "genericError": "Не удалось выполнить запрос. Попробуйте снова."
+    "genericError": "Не удалось выполнить запрос. Попробуйте снова.",
+    "forgotPasswordLink": "Забыли пароль?",
+    "emailNotVerifiedError": "Подтвердите адрес электронной почты по отправленной ссылке перед входом.",
+    "rateLimitedError": "Слишком много попыток. Подождите немного и попробуйте снова.",
+    "verificationSentNotice": "Ссылка для подтверждения отправлена на вашу почту. Подтвердите аккаунт и войдите."
   },
   "Footer": {
     "tagline": "Изучайте программирование шаг за шагом.",

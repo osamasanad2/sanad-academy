@@ -142,7 +142,8 @@
     "lessonsCount": "{count} درسًا",
     "announcement": "{available} كورسًا متاحًا الآن من خريطة تضم {total} مقررًا — ابدأ التعلم مجانًا",
     "coursesAvailableCount": "{available} متاح من {total}",
-    "skipToContent": "تخطَّ إلى المحتوى"
+    "skipToContent": "تخطَّ إلى المحتوى",
+    "verifyCertificate": "التحقق من شهادة"
   },
   "LanguageSwitcher": {
     "switchToEnglish": "التبديل إلى الإنجليزية",
@@ -427,7 +428,11 @@
     "continueWithGoogle": "المتابعة عبر حساب قوقل",
     "orContinueWithEmail": "أو بالبريد الإلكتروني",
     "googleAuthFailedError": "تعذّرت المتابعة عبر حساب قوقل. حاول مرة أخرى أو استخدم البريد الإلكتروني.",
-    "genericError": "تعذّر إتمام الطلب. حاول مرة أخرى لاحقًا."
+    "genericError": "تعذّر إتمام الطلب. حاول مرة أخرى لاحقًا.",
+    "forgotPasswordLink": "نسيت كلمة المرور؟",
+    "emailNotVerifiedError": "يرجى تأكيد بريدك الإلكتروني من الرابط المرسل إليك قبل تسجيل الدخول.",
+    "rateLimitedError": "محاولات كثيرة. انتظر قليلًا ثم حاول مرة أخرى.",
+    "verificationSentNotice": "أُرسل رابط تأكيد إلى بريدك الإلكتروني. أكّد حسابك ثم سجّل الدخول."
   },
   "Footer": {
     "tagline": "نتعلّم البرمجة خطوة بخطوة.",

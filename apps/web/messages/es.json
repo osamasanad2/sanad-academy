@@ -139,7 +139,8 @@
     "lessonsCount": "{count} lecciones",
     "announcement": "{available} cursos disponibles ahora de una hoja de ruta de {total} cursos: empieza a aprender gratis",
     "coursesAvailableCount": "{available} de {total} disponibles",
-    "skipToContent": "Saltar al contenido"
+    "skipToContent": "Saltar al contenido",
+    "verifyCertificate": "Verificar un certificado"
   },
   "LanguageSwitcher": {
     "switchToEnglish": "Cambiar a inglés",
@@ -424,7 +425,11 @@
     "continueWithGoogle": "Continuar con Google",
     "orContinueWithEmail": "o continuar con correo electrónico",
     "googleAuthFailedError": "No se pudo iniciar sesión con Google. Inténtalo de nuevo o usa tu correo electrónico.",
-    "genericError": "No se pudo completar tu solicitud. Inténtalo de nuevo."
+    "genericError": "No se pudo completar tu solicitud. Inténtalo de nuevo.",
+    "forgotPasswordLink": "¿Olvidaste tu contraseña?",
+    "emailNotVerifiedError": "Confirma tu correo desde el enlace enviado antes de iniciar sesión.",
+    "rateLimitedError": "Demasiados intentos. Espera un poco e inténtalo de nuevo.",
+    "verificationSentNotice": "Se envió un enlace de confirmación a tu correo. Confirma tu cuenta e inicia sesión."
   },
   "Footer": {
     "tagline": "Aprende programación paso a paso.",

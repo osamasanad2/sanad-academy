@@ -9,18 +9,34 @@ from django.middleware.csrf import get_token
 from ninja import Router
 from ninja.security import django_auth
 
-from academy.models import FINAL_EXAM_KEY, Certificate, CourseProgress
+from django.utils import timezone
+
+from academy.account import (
+    read_email_verification_token,
+    read_password_reset_token,
+    reset_token_matches_user,
+    send_password_reset_email,
+    send_verification_email,
+    verify_turnstile_token,
+)
+from academy.models import FINAL_EXAM_KEY, Certificate, CourseProgress, UserProfile
+from academy.ratelimit import client_ip, is_rate_limited
 from academy.schemas import (
     CertificateOut,
     CourseProgressOut,
     CsrfResponse,
+    DeleteAccountRequest,
+    EmailRequest,
     ErrorResponse,
     ExamResultOut,
     ExamSubmissionIn,
     FinalExamResultOut,
     LoginRequest,
+    MessageResponse,
+    PasswordResetConfirmRequest,
     PublicCertificateOut,
     RegisterRequest,
+    TokenRequest,
     UserOut,
 )
 from academy.services import (
@@ -43,14 +59,41 @@ exams_router = Router(tags=["Exams"])
 certificates_router = Router(tags=["Certificates"])
 
 
+def _profile(user) -> UserProfile:
+    profile, _ = UserProfile.objects.get_or_create(user=user)
+    return profile
+
+
 def _user_out(user) -> dict:
+    profile = _profile(user)
     return {
         "id": user.id,
         "full_name": user.get_full_name() or user.username,
         "email": user.email,
         "preferred_locale": "ar",
+        "email_verified": profile.email_verified,
+        "email_verification_required": (
+            settings.REQUIRE_EMAIL_VERIFICATION and not profile.email_verified
+        ),
         "created_at": user.date_joined,
     }
+
+
+def _rate_limited_response():
+    return 429, {
+        "code": "RATE_LIMITED",
+        "message": "Too many requests. Please try again later.",
+    }
+
+
+def _auth_rate_limited(request, email: str = "") -> bool:
+    if is_rate_limited(
+        "auth-ip", client_ip(request), settings.RATE_LIMIT_AUTH_PER_HOUR
+    ):
+        return True
+    return bool(email) and is_rate_limited(
+        "auth-email", email, settings.RATE_LIMIT_AUTH_PER_HOUR
+    )
 
 
 @auth_router.get(
@@ -64,11 +107,23 @@ def csrf_token(request):
 
 @auth_router.post(
     "/register",
-    response={201: UserOut, 400: ErrorResponse, 409: ErrorResponse},
+    response={
+        201: UserOut,
+        400: ErrorResponse,
+        409: ErrorResponse,
+        429: ErrorResponse,
+    },
     operation_id="registerUser",
 )
 def register_user(request, payload: RegisterRequest):
     email = payload.email.strip().lower()
+    if _auth_rate_limited(request, email):
+        return _rate_limited_response()
+    if not verify_turnstile_token(payload.turnstile_token, client_ip(request)):
+        return 400, {
+            "code": "CAPTCHA_FAILED",
+            "message": "Human verification failed. Please try again.",
+        }
     if User.objects.filter(email=email).exists():
         return 409, {
             "code": "EMAIL_TAKEN",
@@ -90,22 +145,45 @@ def register_user(request, payload: RegisterRequest):
         password=payload.password,
         first_name=payload.full_name.strip(),
     )
+    _profile(user)
+    send_verification_email(user, payload.locale)
+    if settings.REQUIRE_EMAIL_VERIFICATION:
+        # No session until the emailed link is confirmed.
+        return 201, _user_out(user)
     login(request, user)
     return 201, _user_out(user)
 
 
 @auth_router.post(
     "/login",
-    response={200: UserOut, 401: ErrorResponse},
+    response={
+        200: UserOut,
+        400: ErrorResponse,
+        401: ErrorResponse,
+        403: ErrorResponse,
+        429: ErrorResponse,
+    },
     operation_id="loginUser",
 )
 def login_user(request, payload: LoginRequest):
     email = payload.email.strip().lower()
+    if _auth_rate_limited(request, email):
+        return _rate_limited_response()
+    if not verify_turnstile_token(payload.turnstile_token, client_ip(request)):
+        return 400, {
+            "code": "CAPTCHA_FAILED",
+            "message": "Human verification failed. Please try again.",
+        }
     user = authenticate(request, username=email, password=payload.password)
     if user is None:
         return 401, {
             "code": "INVALID_CREDENTIALS",
             "message": "Invalid email or password.",
+        }
+    if settings.REQUIRE_EMAIL_VERIFICATION and not _profile(user).email_verified:
+        return 403, {
+            "code": "EMAIL_NOT_VERIFIED",
+            "message": "Verify your email address before signing in.",
         }
     login(request, user)
     return 200, _user_out(user)
@@ -130,6 +208,128 @@ def logout_user(request):
 )
 def get_current_user(request):
     return _user_out(request.user)
+
+
+
+@auth_router.post(
+    "/verify-email",
+    response={200: MessageResponse, 400: ErrorResponse, 429: ErrorResponse},
+    operation_id="verifyEmail",
+)
+def verify_email(request, payload: TokenRequest):
+    if is_rate_limited("auth-ip", client_ip(request), settings.RATE_LIMIT_AUTH_PER_HOUR):
+        return _rate_limited_response()
+    data = read_email_verification_token(payload.token)
+    user = User.objects.filter(pk=data.get("uid")).first() if data else None
+    if user is None or user.email != data.get("email"):
+        return 400, {
+            "code": "INVALID_TOKEN",
+            "message": "This verification link is invalid or has expired.",
+        }
+    profile = _profile(user)
+    if not profile.email_verified:
+        profile.email_verified = True
+        profile.email_verified_at = timezone.now()
+        profile.save(update_fields=["email_verified", "email_verified_at"])
+    return 200, {"code": "EMAIL_VERIFIED", "message": "Email address verified."}
+
+
+@auth_router.post(
+    "/resend-verification",
+    response={200: MessageResponse, 429: ErrorResponse},
+    operation_id="resendVerification",
+)
+def resend_verification(request, payload: EmailRequest):
+    email = payload.email.strip().lower()
+    if is_rate_limited(
+        "email-ip", client_ip(request), settings.RATE_LIMIT_EMAIL_PER_HOUR
+    ) or is_rate_limited("email-addr", email, settings.RATE_LIMIT_EMAIL_PER_HOUR):
+        return _rate_limited_response()
+    user = User.objects.filter(email=email).first()
+    # Always answer the same way so the endpoint cannot enumerate accounts.
+    if user is not None and not _profile(user).email_verified:
+        send_verification_email(user, payload.locale)
+    return 200, {
+        "code": "VERIFICATION_SENT",
+        "message": "If that account needs verification, an email is on its way.",
+    }
+
+
+@auth_router.post(
+    "/password-reset",
+    response={200: MessageResponse, 429: ErrorResponse},
+    operation_id="requestPasswordReset",
+)
+def request_password_reset(request, payload: EmailRequest):
+    email = payload.email.strip().lower()
+    if is_rate_limited(
+        "email-ip", client_ip(request), settings.RATE_LIMIT_EMAIL_PER_HOUR
+    ) or is_rate_limited("email-addr", email, settings.RATE_LIMIT_EMAIL_PER_HOUR):
+        return _rate_limited_response()
+    user = User.objects.filter(email=email).first()
+    if user is not None and user.has_usable_password():
+        send_password_reset_email(user, payload.locale)
+    return 200, {
+        "code": "RESET_SENT",
+        "message": "If that account exists, a reset email is on its way.",
+    }
+
+
+@auth_router.post(
+    "/password-reset/confirm",
+    response={200: MessageResponse, 400: ErrorResponse, 429: ErrorResponse},
+    operation_id="confirmPasswordReset",
+)
+def confirm_password_reset(request, payload: PasswordResetConfirmRequest):
+    if is_rate_limited("auth-ip", client_ip(request), settings.RATE_LIMIT_AUTH_PER_HOUR):
+        return _rate_limited_response()
+    data = read_password_reset_token(payload.token)
+    user = User.objects.filter(pk=data.get("uid")).first() if data else None
+    if user is None or not reset_token_matches_user(data, user):
+        return 400, {
+            "code": "INVALID_TOKEN",
+            "message": "This reset link is invalid, used, or has expired.",
+        }
+    try:
+        validate_password(payload.new_password, user=user)
+    except ValidationError as exc:
+        return 400, {
+            "code": "WEAK_PASSWORD",
+            "message": "Password does not meet security requirements.",
+            "field_errors": {"new_password": list(exc.messages)},
+        }
+    user.set_password(payload.new_password)
+    user.save(update_fields=["password"])
+    # Completing a reset also proves control of the mailbox.
+    profile = _profile(user)
+    if not profile.email_verified:
+        profile.email_verified = True
+        profile.email_verified_at = timezone.now()
+        profile.save(update_fields=["email_verified", "email_verified_at"])
+    return 200, {"code": "PASSWORD_RESET", "message": "Password updated."}
+
+
+@auth_router.delete(
+    "/me",
+    auth=django_auth,
+    response={204: None, 400: ErrorResponse},
+    operation_id="deleteAccount",
+)
+def delete_account(request, payload: DeleteAccountRequest):
+    user = request.user
+    if user.has_usable_password():
+        confirmed = bool(payload.password) and user.check_password(payload.password)
+    else:
+        confirmed = (payload.confirm_email or "").strip().lower() == user.email
+    if not confirmed:
+        return 400, {
+            "code": "CONFIRMATION_FAILED",
+            "message": "Account deletion was not confirmed.",
+        }
+    # Cascades progress, exam records, certificates, and the profile.
+    user.delete()
+    logout(request)
+    return 204, None
 
 
 def _google_oauth_configured() -> bool:
@@ -246,6 +446,11 @@ def google_auth_callback(
         user.set_unusable_password()
         user.save()
 
+    profile = _profile(user)
+    if not profile.email_verified:
+        profile.email_verified = True
+        profile.email_verified_at = timezone.now()
+        profile.save(update_fields=["email_verified", "email_verified_at"])
     login(request, user, backend="django.contrib.auth.backends.ModelBackend")
     return HttpResponseRedirect(f"{settings.FRONTEND_ORIGIN}/{locale}/dashboard")
 
@@ -305,12 +510,21 @@ def _grade_payload(
 @exams_router.post(
     "/{course_slug}/modules/{module_id}/exam/submit",
     auth=django_auth,
-    response={200: ExamResultOut, 400: ErrorResponse, 404: ErrorResponse},
+    response={
+        200: ExamResultOut,
+        400: ErrorResponse,
+        404: ErrorResponse,
+        429: ErrorResponse,
+    },
     operation_id="submitModuleExam",
 )
 def submit_module_exam(
     request, course_slug: str, module_id: str, payload: ExamSubmissionIn
 ):
+    if is_rate_limited(
+        "exam-user", str(request.user.pk), settings.RATE_LIMIT_EXAM_PER_HOUR
+    ):
+        return _rate_limited_response()
     try:
         correct, total = _grade_payload(course_slug, module_id, payload)
     except ExamNotConfiguredError as exc:
@@ -341,10 +555,19 @@ def submit_module_exam(
 @exams_router.post(
     "/{course_slug}/final-exam/submit",
     auth=django_auth,
-    response={200: FinalExamResultOut, 400: ErrorResponse, 404: ErrorResponse},
+    response={
+        200: FinalExamResultOut,
+        400: ErrorResponse,
+        404: ErrorResponse,
+        429: ErrorResponse,
+    },
     operation_id="submitFinalExam",
 )
 def submit_final_exam(request, course_slug: str, payload: ExamSubmissionIn):
+    if is_rate_limited(
+        "exam-user", str(request.user.pk), settings.RATE_LIMIT_EXAM_PER_HOUR
+    ):
+        return _rate_limited_response()
     try:
         correct, total = _grade_payload(course_slug, FINAL_EXAM_KEY, payload)
     except ExamNotConfiguredError as exc:
@@ -396,11 +619,19 @@ def list_user_certificates(request):
 
 @certificates_router.get(
     "/{certificate_code}",
-    response={200: PublicCertificateOut, 404: ErrorResponse},
+    response={
+        200: PublicCertificateOut,
+        404: ErrorResponse,
+        429: ErrorResponse,
+    },
     operation_id="verifyCertificate",
 )
 def verify_certificate(request, certificate_code: str):
-    cert = Certificate.objects.filter(code=certificate_code).first()
+    if is_rate_limited(
+        "cert-verify-ip", client_ip(request), settings.RATE_LIMIT_VERIFY_PER_HOUR
+    ):
+        return _rate_limited_response()
+    cert = Certificate.objects.filter(code=certificate_code.strip().upper()).first()
     if cert is None:
         return 404, {
             "code": "CERTIFICATE_NOT_FOUND",

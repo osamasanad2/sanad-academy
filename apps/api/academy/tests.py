@@ -319,3 +319,193 @@ class GoogleOAuthTests(TestCase):
 
 
 
+
+
+class AccountFlowTests(TestCase):
+    def _register(self, email="new@example.com"):
+        return self.client.post(
+            "/api/v1/auth/register",
+            data=json.dumps(
+                {
+                    "full_name": "New Learner",
+                    "email": email,
+                    "password": "Str0ng-Password-42",
+                }
+            ),
+            content_type="application/json",
+        )
+
+    def test_register_sends_verification_and_token_verifies(self) -> None:
+        from django.core import mail
+        from django.test import override_settings
+
+        from academy.account import make_email_verification_token
+        from academy.models import UserProfile
+
+        with override_settings(
+            EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend"
+        ):
+            res = self._register()
+            self.assertEqual(res.status_code, 201)
+            self.assertFalse(res.json()["email_verified"])
+            self.assertEqual(len(mail.outbox), 1)
+            self.assertIn("/auth/verify-email?token=", mail.outbox[0].body)
+
+        user = User.objects.get(email="new@example.com")
+        token = make_email_verification_token(user)
+        bad = self.client.post(
+            "/api/v1/auth/verify-email",
+            data=json.dumps({"token": token + "x"}),
+            content_type="application/json",
+        )
+        self.assertEqual(bad.status_code, 400)
+        ok = self.client.post(
+            "/api/v1/auth/verify-email",
+            data=json.dumps({"token": token}),
+            content_type="application/json",
+        )
+        self.assertEqual(ok.status_code, 200)
+        self.assertTrue(UserProfile.objects.get(user=user).email_verified)
+
+    def test_verification_gate_blocks_login_until_verified(self) -> None:
+        from django.test import override_settings
+
+        from academy.account import make_email_verification_token
+
+        with override_settings(REQUIRE_EMAIL_VERIFICATION=True):
+            res = self._register("gated@example.com")
+            self.assertEqual(res.status_code, 201)
+            self.assertTrue(res.json()["email_verification_required"])
+            blocked = self.client.post(
+                "/api/v1/auth/login",
+                data=json.dumps(
+                    {"email": "gated@example.com", "password": "Str0ng-Password-42"}
+                ),
+                content_type="application/json",
+            )
+            self.assertEqual(blocked.status_code, 403)
+            self.assertEqual(blocked.json()["code"], "EMAIL_NOT_VERIFIED")
+
+            user = User.objects.get(email="gated@example.com")
+            self.client.post(
+                "/api/v1/auth/verify-email",
+                data=json.dumps({"token": make_email_verification_token(user)}),
+                content_type="application/json",
+            )
+            allowed = self.client.post(
+                "/api/v1/auth/login",
+                data=json.dumps(
+                    {"email": "gated@example.com", "password": "Str0ng-Password-42"}
+                ),
+                content_type="application/json",
+            )
+            self.assertEqual(allowed.status_code, 200)
+
+    def test_password_reset_is_generic_and_token_single_use(self) -> None:
+        from django.core import mail
+        from django.test import override_settings
+
+        mail.outbox.clear()
+        self._register("reset@example.com")
+        self.client.logout()
+        mail.outbox.clear()
+        with override_settings(
+            EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend"
+        ):
+            known = self.client.post(
+                "/api/v1/auth/password-reset",
+                data=json.dumps({"email": "reset@example.com"}),
+                content_type="application/json",
+            )
+            unknown = self.client.post(
+                "/api/v1/auth/password-reset",
+                data=json.dumps({"email": "ghost@example.com"}),
+                content_type="application/json",
+            )
+            self.assertEqual(known.status_code, unknown.status_code)
+            self.assertEqual(known.json(), unknown.json())
+            self.assertEqual(len(mail.outbox), 1)
+            token = mail.outbox[0].body.split("token=")[1].split()[0]
+
+        confirm = self.client.post(
+            "/api/v1/auth/password-reset/confirm",
+            data=json.dumps({"token": token, "new_password": "An0ther-Strong-99"}),
+            content_type="application/json",
+        )
+        self.assertEqual(confirm.status_code, 200)
+        reuse = self.client.post(
+            "/api/v1/auth/password-reset/confirm",
+            data=json.dumps({"token": token, "new_password": "Th1rd-Strong-77"}),
+            content_type="application/json",
+        )
+        self.assertEqual(reuse.status_code, 400)
+
+    def test_delete_account_requires_confirmation_and_cascades(self) -> None:
+        self._register("delete@example.com")
+        user = User.objects.get(email="delete@example.com")
+        record_graded_exam(
+            user=user, course_slug="html", module_id=FINAL_EXAM_KEY, correct=9, total=10
+        )
+        self.assertEqual(Certificate.objects.filter(user=user).count(), 1)
+
+        wrong = self.client.delete(
+            "/api/v1/auth/me",
+            data=json.dumps({"password": "wrong-password"}),
+            content_type="application/json",
+        )
+        self.assertEqual(wrong.status_code, 400)
+        self.assertTrue(User.objects.filter(email="delete@example.com").exists())
+
+        ok = self.client.delete(
+            "/api/v1/auth/me",
+            data=json.dumps({"password": "Str0ng-Password-42"}),
+            content_type="application/json",
+        )
+        self.assertEqual(ok.status_code, 204)
+        self.assertFalse(User.objects.filter(email="delete@example.com").exists())
+        self.assertEqual(Certificate.objects.count(), 0)
+
+    def test_login_rate_limit_returns_429(self) -> None:
+        from django.core.cache import cache
+        from django.test import override_settings
+
+        cache.clear()
+        with override_settings(RATE_LIMIT_AUTH_PER_HOUR=3):
+            statuses = [
+                self.client.post(
+                    "/api/v1/auth/login",
+                    data=json.dumps(
+                        {"email": "nobody@example.com", "password": "whatever-123"}
+                    ),
+                    content_type="application/json",
+                ).status_code
+                for _ in range(5)
+            ]
+        cache.clear()
+        self.assertIn(429, statuses)
+
+    def test_readiness_and_cors_preflight(self) -> None:
+        ready = self.client.get("/api/v1/health/ready")
+        self.assertEqual(ready.status_code, 200)
+        preflight = self.client.options(
+            "/api/v1/auth/login",
+            HTTP_ORIGIN="http://localhost:3000",
+            HTTP_ACCESS_CONTROL_REQUEST_METHOD="POST",
+            HTTP_ACCESS_CONTROL_REQUEST_HEADERS="content-type,x-csrftoken",
+        )
+        self.assertEqual(
+            preflight.headers.get("Access-Control-Allow-Origin"),
+            "http://localhost:3000",
+        )
+        self.assertEqual(
+            preflight.headers.get("Access-Control-Allow-Credentials"), "true"
+        )
+        evil = self.client.options(
+            "/api/v1/auth/login",
+            HTTP_ORIGIN="https://evil.example.com",
+            HTTP_ACCESS_CONTROL_REQUEST_METHOD="POST",
+        )
+        self.assertNotEqual(
+            evil.headers.get("Access-Control-Allow-Origin"),
+            "https://evil.example.com",
+        )

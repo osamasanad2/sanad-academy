@@ -139,7 +139,8 @@
     "lessonsCount": "{count} पाठ",
     "announcement": "{total} पाठ्यक्रमों के रोडमैप में से {available} पाठ्यक्रम अभी उपलब्ध हैं — मुफ़्त में सीखना शुरू करें",
     "coursesAvailableCount": "{total} में से {available} उपलब्ध",
-    "skipToContent": "सामग्री पर जाएँ"
+    "skipToContent": "सामग्री पर जाएँ",
+    "verifyCertificate": "प्रमाणपत्र सत्यापित करें"
   },
   "LanguageSwitcher": {
     "switchToEnglish": "अंग्रेज़ी में बदलें",
@@ -424,7 +425,11 @@
     "continueWithGoogle": "Google के साथ जारी रखें",
     "orContinueWithEmail": "या ईमेल के साथ जारी रखें",
     "googleAuthFailedError": "Google से साइन इन नहीं हो सका। कृपया फिर से प्रयास करें या अपना ईमेल उपयोग करें।",
-    "genericError": "आपका अनुरोध पूरा नहीं हो सका। कृपया फिर से प्रयास करें।"
+    "genericError": "आपका अनुरोध पूरा नहीं हो सका। कृपया फिर से प्रयास करें।",
+    "forgotPasswordLink": "पासवर्ड भूल गए?",
+    "emailNotVerifiedError": "साइन इन करने से पहले भेजे गए लिंक से अपना ईमेल पुष्ट करें।",
+    "rateLimitedError": "बहुत अधिक प्रयास। थोड़ी देर प्रतीक्षा करके फिर प्रयास करें।",
+    "verificationSentNotice": "आपके ईमेल पर पुष्टि लिंक भेजा गया है। खाता पुष्ट करके साइन इन करें।"
   },
   "Footer": {
     "tagline": "एक-एक कदम करके प्रोग्रामिंग सीखें।",

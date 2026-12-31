@@ -139,7 +139,8 @@
     "lessonsCount": "{count} درس",
     "announcement": "{available} دوره اکنون از نقشه راه {total} دوره‌ای در دسترس است — یادگیری رایگان را شروع کنید",
     "coursesAvailableCount": "{available} از {total} در دسترس",
-    "skipToContent": "رفتن به محتوا"
+    "skipToContent": "رفتن به محتوا",
+    "verifyCertificate": "بررسی گواهی"
   },
   "LanguageSwitcher": {
     "switchToEnglish": "تغییر به انگلیسی",
@@ -424,7 +425,11 @@
     "continueWithGoogle": "ادامه با Google",
     "orContinueWithEmail": "یا با ایمیل ادامه دهید",
     "googleAuthFailedError": "ورود با Google ممکن نشد. لطفاً دوباره تلاش کنید یا از ایمیل خود استفاده کنید.",
-    "genericError": "درخواست شما کامل نشد. لطفاً دوباره تلاش کنید."
+    "genericError": "درخواست شما کامل نشد. لطفاً دوباره تلاش کنید.",
+    "forgotPasswordLink": "رمز عبور را فراموش کرده‌اید؟",
+    "emailNotVerifiedError": "پیش از ورود، ایمیل خود را از پیوند ارسال‌شده تأیید کنید.",
+    "rateLimitedError": "تلاش‌های زیادی انجام شده است. کمی صبر کنید و دوباره تلاش کنید.",
+    "verificationSentNotice": "پیوند تأیید به ایمیل شما ارسال شد. حساب را تأیید کنید و وارد شوید."
   },
   "Footer": {
     "tagline": "برنامه‌نویسی را گام‌به‌گام بیاموزید.",

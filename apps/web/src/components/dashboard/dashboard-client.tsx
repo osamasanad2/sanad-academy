@@ -1,11 +1,13 @@
 "use client";
 
+import { useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { CourseModule } from "@/data/course-modules";
 import {
   getPassedModulesCount,
   isFinalExamUnlocked,
+  syncProgressFromServer,
   useCourseProgress,
 } from "@/lib/course-progress";
 
@@ -219,25 +221,15 @@ function DashboardStatsAndCertificates({
   const cloudProgress = useCourseProgress(
     courses[52]?.slug ?? "cloud-fundamentals",
   );
-  const awsProgress = useCourseProgress(
-    courses[53]?.slug ?? "aws",
-  );
-  const azureProgress = useCourseProgress(
-    courses[54]?.slug ?? "azure",
-  );
+  const awsProgress = useCourseProgress(courses[53]?.slug ?? "aws");
+  const azureProgress = useCourseProgress(courses[54]?.slug ?? "azure");
   const dockerProgress = useCourseProgress(courses[55]?.slug ?? "docker");
-  const cicdProgress = useCourseProgress(
-    courses[56]?.slug ?? "ci-cd",
-  );
+  const cicdProgress = useCourseProgress(courses[56]?.slug ?? "ci-cd");
   const kubernetesProgress = useCourseProgress(
     courses[57]?.slug ?? "kubernetes",
   );
-  const terraformProgress = useCourseProgress(
-    courses[58]?.slug ?? "terraform",
-  );
-  const agileProgress = useCourseProgress(
-    courses[59]?.slug ?? "agile",
-  );
+  const terraformProgress = useCourseProgress(courses[58]?.slug ?? "terraform");
+  const agileProgress = useCourseProgress(courses[59]?.slug ?? "agile");
   const softwareTestingProgress = useCourseProgress(
     courses[60]?.slug ?? "software-testing",
   );
@@ -248,15 +240,11 @@ function DashboardStatsAndCertificates({
     courses[62]?.slug ?? "android-kotlin",
   );
   const iosSwiftProgress = useCourseProgress(courses[63]?.slug ?? "ios-swift");
-  const compilersProgress = useCourseProgress(
-    courses[64]?.slug ?? "compilers",
-  );
+  const compilersProgress = useCourseProgress(courses[64]?.slug ?? "compilers");
   const softwareEngineeringProgress = useCourseProgress(
     courses[65]?.slug ?? "software-engineering",
   );
-  const uiUxProgress = useCourseProgress(
-    courses[66]?.slug ?? "ui-ux-design",
-  );
+  const uiUxProgress = useCourseProgress(courses[66]?.slug ?? "ui-ux-design");
   const computerArchitectureProgress = useCourseProgress(
     courses[67]?.slug ?? "computer-architecture",
   );
@@ -292,9 +280,7 @@ function DashboardStatsAndCertificates({
   const systemDesignProgress = useCourseProgress(
     courses[79]?.slug ?? "system-design",
   );
-  const tableauProgress = useCourseProgress(
-    courses[80]?.slug ?? "tableau",
-  );
+  const tableauProgress = useCourseProgress(courses[80]?.slug ?? "tableau");
   const powerBiProgress = useCourseProgress(courses[81]?.slug ?? "power-bi");
   const aiFundamentalsProgress = useCourseProgress(
     courses[82]?.slug ?? "ai-fundamentals",
@@ -302,18 +288,14 @@ function DashboardStatsAndCertificates({
   const nestjsProgress = useCourseProgress(courses[83]?.slug ?? "nestjs");
   const windowsSecurityProgress = useCourseProgress("windows-security");
   const dartProgress = useCourseProgress(courses[86]?.slug ?? "dart");
-  const graphqlProgress = useCourseProgress(
-    courses[87]?.slug ?? "graphql",
-  );
+  const graphqlProgress = useCourseProgress(courses[87]?.slug ?? "graphql");
   const mathFoundationsProgress = useCourseProgress(
     courses[88]?.slug ?? "math-foundations",
   );
   const networkSecurityProgress = useCourseProgress(
     courses[89]?.slug ?? "network-security",
   );
-  const ansibleProgress = useCourseProgress(
-    courses[90]?.slug ?? "ansible",
-  );
+  const ansibleProgress = useCourseProgress(courses[90]?.slug ?? "ansible");
   const tailwindProgress = useCourseProgress(
     courses[91]?.slug ?? "tailwind-css",
   );
@@ -569,5 +551,9 @@ function DashboardStatsAndCertificates({
 }
 
 export function DashboardClient({ locale, courses }: DashboardClientProps) {
+  useEffect(() => {
+    void syncProgressFromServer();
+  }, []);
+
   return <DashboardStatsAndCertificates courses={courses} locale={locale} />;
 }
