@@ -240,6 +240,8 @@
     "objectives": "학습 목표",
     "prerequisites": "선수 조건",
     "codeExample": "주석이 달린 예제",
+    "exampleStandalone": "단독 실행 가능",
+    "exampleFragment": "아키텍처 발췌 / 프로젝트의 일부",
     "expectedOutput": "예상 출력",
     "calloutNote": "학술 노트",
     "calloutTip": "모범 사례",

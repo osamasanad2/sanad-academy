@@ -69,7 +69,7 @@ export const agileUnit1Part1Lessons: CourseLesson[] = [
             ar: "نموذج بسيط يربط النهج بعدم اليقين لا باسم الإطار.",
             en: "A simple model linking approach to uncertainty, not framework name.",
           },
-          expectedOutput: "uncertainty score: 12",
+          expectedOutput: "uncertainty score: 12\nrecommended style: small agile slices",
         },
         table: {
           title: {
@@ -203,7 +203,7 @@ export const agileUnit1Part1Lessons: CourseLesson[] = [
             ar: "قائمة تحقق صغيرة تمنع إعلان الاكتمال دون دليل قابل للفحص.",
             en: "A small checklist preventing a done claim without inspectable evidence.",
           },
-          expectedOutput: "[ ] Uncertainty - attach evidence",
+          expectedOutput: "[ ] Uncertainty - attach evidence\n[ ] Incremental Delivery - attach evidence\n[ ] Iterative Development - attach evidence\n[ ] Individuals and Interactions - attach evidence\n[ ] Working Software - attach evidence\n[ ] Responding to Change - attach evidence\nready when every item has evidence",
         },
         callout: {
           kind: "tip",
@@ -526,7 +526,7 @@ export const agileUnit1Part1Lessons: CourseLesson[] = [
             ar: "يفصل الكود بين ما نبنيه وما يجب أن يتغير.",
             en: "The code separates what we build from what must change.",
           },
-          expectedOutput: "output: appointment reminders",
+          expectedOutput: "output: appointment reminders\noutcome: no-show 28 % -> 18 %",
         },
         table: {
           title: {
@@ -660,7 +660,7 @@ export const agileUnit1Part1Lessons: CourseLesson[] = [
             ar: "قائمة تحقق صغيرة تمنع إعلان الاكتمال دون دليل قابل للفحص.",
             en: "A small checklist preventing a done claim without inspectable evidence.",
           },
-          expectedOutput: "[ ] Product Vision - attach evidence",
+          expectedOutput: "[ ] Product Vision - attach evidence\n[ ] Outputs - attach evidence\n[ ] Outcomes - attach evidence\n[ ] Objectives and Key Results - attach evidence\n[ ] Now Next Later Roadmap - attach evidence\n[ ] Assumptions and Risks - attach evidence\nready when every item has evidence",
         },
         callout: {
           kind: "tip",
@@ -969,7 +969,7 @@ export const agileUnit1Part1Lessons: CourseLesson[] = [
             ar: "ترتيب أولي للفرص لا يغني عن مقابلات حقيقية.",
             en: "Initial opportunity ranking does not replace real interviews.",
           },
-          expectedOutput: "find slot score 60",
+          expectedOutput: "find slot score 60\npretty profile score 2\npay easily score 80",
         },
         table: {
           title: {
@@ -1103,7 +1103,7 @@ export const agileUnit1Part1Lessons: CourseLesson[] = [
             ar: "قائمة تحقق صغيرة تمنع إعلان الاكتمال دون دليل قابل للفحص.",
             en: "A small checklist preventing a done claim without inspectable evidence.",
           },
-          expectedOutput: "[ ] Product Discovery - attach evidence",
+          expectedOutput: "[ ] Product Discovery - attach evidence\n[ ] Jobs to Be Done - attach evidence\n[ ] Behavioral Interview - attach evidence\n[ ] Opportunity Solution Tree - attach evidence\n[ ] Assumption Test - attach evidence\n[ ] Product Risks - attach evidence\nready when every item has evidence",
         },
         callout: {
           kind: "tip",

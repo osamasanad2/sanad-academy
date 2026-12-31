@@ -185,7 +185,7 @@ export const ccnaUnit6Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# بعد النسخ الاحتياطي والمراجعة ومرحلة الجهاز الواحد:\n# output = conn.send_config_set(commands)\n# verify = conn.send_command("show vlan brief")\n# if verified: conn.save_config()  # بعد النجاح فقط',
+            "# بعد النسخ الاحتياطي والمراجعة ومرحلة الجهاز الواحد:\n# output = conn.send_config_set(commands)\n# verify = conn.send_command(\"show vlan brief\")\n# if verified: conn.save_config()  # بعد النجاح فقط\nprint(\"بعد نسخ احتياطي ومراجعة وجهاز واحد:\")\nprint(\"دفع التهيئة ← show vlan brief للتحقق ← save_config عند النجاح فقط\")",
           expectedOutput: "بعد نسخ احتياطي ومراجعة وجهاز واحد:\nدفع التهيئة ← show vlan brief للتحقق ← save_config عند النجاح فقط",
           explanation: {
             ar: "دفع مرحلي تحقق حفظ بعد نجاح فقط تعليقًا مسؤولًا.",

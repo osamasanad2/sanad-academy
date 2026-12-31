@@ -240,6 +240,8 @@
     "objectives": "Objetivos de aprendizaje",
     "prerequisites": "Requisitos previos",
     "codeExample": "Ejemplo comentado",
+    "exampleStandalone": "Se ejecuta por sí solo",
+    "exampleFragment": "Extracto arquitectónico / parte de un proyecto",
     "expectedOutput": "Salida esperada",
     "calloutNote": "Nota académica",
     "calloutTip": "Buena práctica",

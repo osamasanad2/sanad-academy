@@ -25,6 +25,7 @@ import { getLessonInteractive } from "@/data/lesson-interactives";
 import {
   BilingualTitle,
   formatBilingualTitle,
+  formatBilingualTitleForRichText,
 } from "@/components/course/bilingual-title";
 
 type CourseLessonProps = {
@@ -52,7 +53,7 @@ export default async function CourseLessonPage({ params }: CourseLessonProps) {
   const tMod = await getTranslations("CourseModules");
   const lessonLinks = course.lessons.map((item) => ({
     slug: item.slug,
-    title: formatBilingualTitle(item.titleAr, item.titleEn, locale),
+    title: formatBilingualTitleForRichText(item.titleAr, item.titleEn, locale),
   }));
   const linkBySlug = new Map(lessonLinks.map((item) => [item.slug, item]));
   const modules = getCourseModules(course.slug);
@@ -67,7 +68,7 @@ export default async function CourseLessonPage({ params }: CourseLessonProps) {
   const units = modules.map((mod) => ({
     id: mod.id,
     order: mod.order,
-    title: formatBilingualTitle(mod.titleAr, mod.titleEn, locale),
+    title: formatBilingualTitleForRichText(mod.titleAr, mod.titleEn, locale),
     lessons: mod.lessonSlugs
       .map((slug) => linkBySlug.get(slug))
       .filter((item): item is { slug: string; title: string } => Boolean(item)),
@@ -131,13 +132,13 @@ export default async function CourseLessonPage({ params }: CourseLessonProps) {
         <LessonSidebar
           activeSections={(lesson.sections ?? []).map((sec, idx) => ({
             id: `section-${idx + 1}`,
-            title: formatBilingualTitle(sec.title.ar, sec.title.en, locale),
+            title: formatBilingualTitleForRichText(sec.title.ar, sec.title.en, locale),
           }))}
           activeSlug={lessonSlug}
           closeLabel={t("closeSidebar")}
           courseCode={course.code}
           courseSlug={course.slug}
-          courseTitle={formatBilingualTitle(
+          courseTitle={formatBilingualTitleForRichText(
             course.titleAr,
             course.titleEn,
             locale,

@@ -500,7 +500,7 @@ export function CodePlayground({
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-surface-soft/50 px-3 py-2.5 sm:px-4">
           <div className="flex min-w-0 flex-wrap items-center gap-2">
             <span className="max-w-full break-words rounded-sm bg-primary-soft px-2 py-0.5 font-mono text-xs font-bold leading-6 text-primary [overflow-wrap:anywhere]">
-              {badge}
+              <bdi dir="ltr">{badge}</bdi>
             </span>
             <span className="break-words text-[0.7rem] font-semibold leading-5 text-muted">
               {draftLines} {linesLabel}
@@ -545,6 +545,7 @@ export function CodePlayground({
           <textarea
             aria-label={editorAriaLabel ?? `${badge} editor`}
             className="h-full w-full resize-none bg-transparent p-4 font-mono text-sm leading-7 text-[#e8eef8] outline-none"
+            dir="ltr"
             onChange={(event) => setCode(event.target.value)}
             onKeyDown={handleReadonlyKeyDown}
             spellCheck={false}
@@ -607,7 +608,7 @@ export function CodePlayground({
             </div>
           ) : (
             <span className="max-w-full break-words rounded-sm bg-surface-strong px-2 py-1 font-mono text-xs font-bold leading-6 text-foreground [overflow-wrap:anywhere]">
-              {badge}
+              <bdi dir="ltr">{badge}</bdi>
             </span>
           )}
 

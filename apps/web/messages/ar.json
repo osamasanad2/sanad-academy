@@ -243,6 +243,8 @@
     "objectives": "أهداف التعلّم",
     "prerequisites": "المتطلبات السابقة",
     "codeExample": "مثال مشروح",
+    "exampleStandalone": "مثال قابل للتشغيل وحده",
+    "exampleFragment": "مقتطف معماري / ضمن مشروع",
     "expectedOutput": "المخرجات المتوقعة",
     "calloutNote": "ملاحظة أكاديمية",
     "calloutTip": "أفضل ممارسة",

@@ -240,6 +240,8 @@
     "objectives": "Öğrenme hedefleri",
     "prerequisites": "Ön koşullar",
     "codeExample": "Açıklamalı örnek",
+    "exampleStandalone": "Tek başına çalışır",
+    "exampleFragment": "Mimari alıntı / projenin parçası",
     "expectedOutput": "Beklenen çıktı",
     "calloutNote": "Akademik not",
     "calloutTip": "En iyi uygulama",

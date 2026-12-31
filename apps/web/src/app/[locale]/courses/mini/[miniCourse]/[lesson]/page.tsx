@@ -141,7 +141,7 @@ export default async function MiniLessonPage({ params }: MiniLessonPageProps) {
                 <h3 className="text-xl font-black text-foreground">
                   {ar ? lesson.body.prompt.titleAr : lesson.body.prompt.titleEn}
                 </h3>
-                <pre className="mt-4 overflow-x-auto whitespace-pre-wrap rounded-md border border-border bg-background p-4 font-mono text-sm leading-7 text-foreground">
+                <pre className="mt-4 overflow-x-auto whitespace-pre-wrap rounded-md border border-border bg-background p-4 font-mono text-sm leading-7 text-foreground" dir="ltr">
                   {ar ? lesson.body.prompt.textAr : lesson.body.prompt.textEn}
                 </pre>
               </article>

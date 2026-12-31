@@ -70,7 +70,7 @@ export const agileUnit4Part1Lessons: CourseLesson[] = [
             ar: "فحص نظافة لوحة يكشف مالكًا وعائقًا قديمًا.",
             en: "Board hygiene check revealing owner and aging blocker.",
           },
-          expectedOutput: "1 ok ",
+          expectedOutput: "1 ok\n2 needs owner aging blocker",
         },
         table: {
           title: {
@@ -204,7 +204,7 @@ export const agileUnit4Part1Lessons: CourseLesson[] = [
             ar: "قائمة تحقق صغيرة تمنع إعلان الاكتمال دون دليل قابل للفحص.",
             en: "A small checklist preventing a done claim without inspectable evidence.",
           },
-          expectedOutput: "[ ] Jira - attach evidence",
+          expectedOutput: "[ ] Jira - attach evidence\n[ ] GitHub Projects - attach evidence\n[ ] Trello - attach evidence\n[ ] Azure Boards - attach evidence\n[ ] Workflow - attach evidence\n[ ] Automation - attach evidence\nready when every item has evidence",
         },
         callout: {
           kind: "tip",
@@ -511,7 +511,7 @@ export const agileUnit4Part1Lessons: CourseLesson[] = [
             ar: "نسبة الانتظار تكشف كلفة الاعتماديات.",
             en: "Waiting share reveals dependency cost.",
           },
-          expectedOutput: "waiting share %: 65",
+          expectedOutput: "waiting share %: 65\nfix team interfaces before adding ceremonies",
         },
         table: {
           title: {
@@ -645,7 +645,7 @@ export const agileUnit4Part1Lessons: CourseLesson[] = [
             ar: "قائمة تحقق صغيرة تمنع إعلان الاكتمال دون دليل قابل للفحص.",
             en: "A small checklist preventing a done claim without inspectable evidence.",
           },
-          expectedOutput: "[ ] Team Dependencies - attach evidence",
+          expectedOutput: "[ ] Team Dependencies - attach evidence\n[ ] Large-Scale Scrum - attach evidence\n[ ] Scaled Agile Framework - attach evidence\n[ ] Nexus - attach evidence\n[ ] Architectural Runway - attach evidence\n[ ] Platform Team - attach evidence\nready when every item has evidence",
         },
         callout: {
           kind: "tip",
@@ -953,7 +953,7 @@ export const agileUnit4Part1Lessons: CourseLesson[] = [
             ar: "مؤشرا كلفة وجدول من قيمة مكتسبة.",
             en: "Cost and schedule indicators from earned value.",
           },
-          expectedOutput: "CPI: 0.84",
+          expectedOutput: "CPI: 0.84\nSPI: 0.8\nover budget and behind schedule",
         },
         table: {
           title: {
@@ -1087,7 +1087,7 @@ export const agileUnit4Part1Lessons: CourseLesson[] = [
             ar: "قائمة تحقق صغيرة تمنع إعلان الاكتمال دون دليل قابل للفحص.",
             en: "A small checklist preventing a done claim without inspectable evidence.",
           },
-          expectedOutput: "[ ] Project Charter - attach evidence",
+          expectedOutput: "[ ] Project Charter - attach evidence\n[ ] Work Breakdown Structure - attach evidence\n[ ] Critical Path - attach evidence\n[ ] Earned Value - attach evidence\n[ ] Fixed-Price Contract - attach evidence\n[ ] Hybrid Approach - attach evidence\nready when every item has evidence",
         },
         callout: {
           kind: "tip",

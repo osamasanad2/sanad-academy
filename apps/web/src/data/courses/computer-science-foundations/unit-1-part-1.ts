@@ -54,7 +54,7 @@ export const csFoundationsUnit1Part1Lessons: CourseLesson[] = [
         {
           "title": {
             "ar": "من الصفر بلا خلفية 1: ما علوم الحاسوب؟",
-            "en": "From zero, no background 1: what is علوم الحاسوب?"
+            "en": "From zero, no background 1: what is computer science?"
           },
           "paragraphs": {
             "ar": [
@@ -69,7 +69,7 @@ export const csFoundationsUnit1Part1Lessons: CourseLesson[] = [
         {
           "title": {
             "ar": "من الصفر بلا خلفية 2: تجهيز أدوات علوم الحاسوب خطوة بخطوة",
-            "en": "From zero 2: set up علوم الحاسوب tools step by step"
+            "en": "From zero 2: set up computer science tools step by step"
           },
           "paragraphs": {
             "ar": [
@@ -84,7 +84,7 @@ export const csFoundationsUnit1Part1Lessons: CourseLesson[] = [
         {
           "title": {
             "ar": "من الصفر بلا خلفية 3: أول نجاح عملي في علوم الحاسوب",
-            "en": "From zero 3: your first practical success in علوم الحاسوب"
+            "en": "From zero 3: your first practical success in computer science"
           },
           "paragraphs": {
             "ar": [

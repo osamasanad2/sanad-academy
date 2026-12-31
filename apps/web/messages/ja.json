@@ -240,6 +240,8 @@
     "objectives": "学習目標",
     "prerequisites": "前提条件",
     "codeExample": "注釈付きの例",
+    "exampleStandalone": "単体で実行可能",
+    "exampleFragment": "アーキテクチャ抜粋 / プロジェクトの一部",
     "expectedOutput": "期待される出力",
     "calloutNote": "学術的な注記",
     "calloutTip": "ベストプラクティス",

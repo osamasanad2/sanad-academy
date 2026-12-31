@@ -623,7 +623,7 @@ reassembled: hello internet`,
             ar: "تفكيك URL لمخطط ومضيف ومنفذ ومسار.",
             en: "Decomposing URL into scheme, host, port, path.",
           },
-          expectedOutput: "scheme: https",
+          expectedOutput: "scheme: https\nhost: example.com port: 443\npath: /courses/cs query: lang=ar",
         },
         callout: {
           kind: "tip",

@@ -240,6 +240,8 @@
     "objectives": "学习目标",
     "prerequisites": "先修要求",
     "codeExample": "带注释的示例",
+    "exampleStandalone": "可独立运行",
+    "exampleFragment": "架构节选 / 项目的一部分",
     "expectedOutput": "预期输出",
     "calloutNote": "学术说明",
     "calloutTip": "最佳实践",

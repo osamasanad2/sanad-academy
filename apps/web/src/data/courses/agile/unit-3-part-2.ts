@@ -70,7 +70,7 @@ export const agileUnit3Part2Lessons: CourseLesson[] = [
             ar: "تواصل مصمم بحسب الحاجة لا بث عام.",
             en: "Communication designed by need, not broadcast.",
           },
-          expectedOutput: "sponsor -> weekly decision brief",
+          expectedOutput: "sponsor -> weekly decision brief\nusers -> review + research\nsupport -> release notes",
         },
         table: {
           title: {
@@ -204,7 +204,7 @@ export const agileUnit3Part2Lessons: CourseLesson[] = [
             ar: "قائمة تحقق صغيرة تمنع إعلان الاكتمال دون دليل قابل للفحص.",
             en: "A small checklist preventing a done claim without inspectable evidence.",
           },
-          expectedOutput: "[ ] Stakeholder - attach evidence",
+          expectedOutput: "[ ] Stakeholder - attach evidence\n[ ] Power Interest Grid - attach evidence\n[ ] Communication Plan - attach evidence\n[ ] Decision Rights - attach evidence\n[ ] Status Report - attach evidence\n[ ] Escalation - attach evidence\nready when every item has evidence",
         },
         callout: {
           kind: "tip",
@@ -509,7 +509,7 @@ export const agileUnit3Part2Lessons: CourseLesson[] = [
             ar: "مقياس استقرار يوازن سرعة النشر.",
             en: "Stability metric balancing deployment speed.",
           },
-          expectedOutput: "change failure rate: 7.5 %",
+          expectedOutput: "change failure rate: 7.5 %\npair speed with stability and outcomes",
         },
         table: {
           title: {
@@ -643,7 +643,7 @@ export const agileUnit3Part2Lessons: CourseLesson[] = [
             ar: "قائمة تحقق صغيرة تمنع إعلان الاكتمال دون دليل قابل للفحص.",
             en: "A small checklist preventing a done claim without inspectable evidence.",
           },
-          expectedOutput: "[ ] Deployment Frequency - attach evidence",
+          expectedOutput: "[ ] Deployment Frequency - attach evidence\n[ ] Lead Time for Changes - attach evidence\n[ ] Change Failure Rate - attach evidence\n[ ] Failed Deployment Recovery Time - attach evidence\n[ ] Flow Metrics - attach evidence\n[ ] Goodhart Law - attach evidence\nready when every item has evidence",
         },
         callout: {
           kind: "tip",
@@ -1083,7 +1083,7 @@ export const agileUnit3Part2Lessons: CourseLesson[] = [
             ar: "قائمة تحقق صغيرة تمنع إعلان الاكتمال دون دليل قابل للفحص.",
             en: "A small checklist preventing a done claim without inspectable evidence.",
           },
-          expectedOutput: "[ ] Non-Functional Requirements - attach evidence",
+          expectedOutput: "[ ] Non-Functional Requirements - attach evidence\n[ ] Shift-Left Testing - attach evidence\n[ ] Threat Modeling - attach evidence\n[ ] Abuse Cases - attach evidence\n[ ] Compliance Evidence - attach evidence\n[ ] Security Debt - attach evidence\nready when every item has evidence",
         },
         callout: {
           kind: "tip",
