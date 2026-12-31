@@ -1792,6 +1792,31 @@ export const dataScienceUnit2Lessons: CourseLesson[] = [
           ],
         },
       },
+      {
+        "title": {
+          "ar": "تطبيق عملي: قراءة مصفوفة الارتباك في كشف رسائل مزعجة",
+          "en": "Hands-on: reading a confusion matrix in spam detection"
+        },
+        "paragraphs": {
+          "ar": [
+            "مصفوفة الارتباك (Confusion Matrix) جدول يقارن توقع النموذج بالحقيقة: كم رسالة مزعجة أمسكها، وكم رسالة سليمة اتهمها ظلمًا. الدقة وحدها تخدع: نموذج يقول «ليست مزعجة» دائمًا يحقق دقة عالية إن كانت المزعجة قليلة، وهو عديم الفائدة. لذلك نقرأ الخانات الأربع لا رقمًا واحدًا.",
+            "في المثال: من 100 رسالة مزعجة أمسك النموذج 90 وفاتته 10، ومن 900 سليمة اتهم 20 ظلمًا وترك 880. الاستدعاء (Recall) نسبة المزعجة التي أمسكها: 90 من 100 أي 90%. والدقة النوعية (Precision) نسبة اتهاماته الصحيحة: 90 من 110 أي نحو 82%. أيهما أهم؟ في بريدك، اتهام رسالة عمل مهمة بالمزعجة أخطر من مرور مزعجة واحدة، فترفع عتبة الاتهام. القرار تجاري قبل أن يكون رياضيًا، والمصفوفة تجعله مرئيًا."
+          ],
+          "en": [
+            "A confusion matrix compares model predictions with truth: how much spam it caught and how many good messages it falsely accused. Accuracy alone deceives: a model always saying 'not spam' scores high accuracy when spam is rare, and is useless. So we read the four cells, not one number.",
+            "In the example: of 100 spam messages the model caught 90 and missed 10; of 900 good ones it falsely accused 20 and left 880. Recall is the share of spam caught: 90 of 100, or 90%. Precision is the share of its accusations that were right: 90 of 110, about 82%. Which matters more? In your inbox, accusing an important work message is worse than one spam slipping through, so you raise the accusation threshold. The decision is commercial before it is mathematical, and the matrix makes it visible."
+          ]
+        },
+        "code": {
+          "language": "python",
+          "snippet": "# نتائج نموذج كشف رسائل مزعجة على 1000 رسالة\ntp, fn = 90, 10    # مزعجة: أُمسكت، فاتت\nfp, tn = 20, 880   # سليمة: اتُّهمت ظلمًا، تُركت\nrecall = tp / (tp + fn)       # نسبة المزعجة المُمسكة\nprecision = tp / (tp + fp)    # نسبة الاتهامات الصحيحة\nprint(f'recall: {recall:.0%}')\nprint(f'precision: {precision:.0%}')",
+          "explanation": {
+            "ar": "رقمان من المصفوفة يلخصان المفاضلة: كم أمسكت، وكم من اتهاماتك كان صحيحًا.",
+            "en": "Two numbers from the matrix summarize the trade-off: how much you caught, and how many accusations were right."
+          },
+          "expectedOutput": "recall: 90%\nprecision: 82%"
+        }
+      },
     ],
     pitfalls: [
       {
