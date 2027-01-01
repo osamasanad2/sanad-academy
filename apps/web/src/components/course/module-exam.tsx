@@ -7,6 +7,7 @@ import { RichText } from "@/components/course/rich-text";
 import { shuffledOptionOrder } from "@/lib/quiz-options";
 import { PASS_SCORE_THRESHOLD, type CourseModule } from "@/data/course-modules";
 import type { LessonQuizQuestion } from "@/data/course-types";
+import { apiClient, isApiConfigured } from "@/lib/api-client";
 import {
   isFinalExamUnlocked,
   isModuleUnlocked,
@@ -67,7 +68,10 @@ export function ModuleExam({
     total: number;
     percent: number;
     passed: boolean;
+    certificateCode?: string;
+    serverRecorded?: boolean;
   } | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const orderedQuestions = useMemo(() => {
     if (attemptSeed === 0) return questions;
@@ -163,7 +167,8 @@ export function ModuleExam({
   const current = orderedQuestions[currentIndex];
   const options = ar ? current.optionsAr : current.optionsEn;
 
-  function handleSubmit() {
+  async function handleSubmit() {
+    if (isSubmitting) return;
     let correct = 0;
     for (let i = 0; i < total; i += 1) {
       if (answers[i] === orderedQuestions[i]?.answer) correct += 1;
@@ -177,7 +182,72 @@ export function ModuleExam({
       recordModuleExamResult(courseSlug, activeModule.id, correct, total);
     }
 
-    setSubmittedScore({ correct, total, percent, passed });
+    // When an API is configured, the server grade is authoritative and is
+    // what issues a verifiable certificate. Question IDs use the original
+    // (pre-shuffle) position: "<moduleId>-q<n>" / "__final__-q<n>", matching
+    // the seed_question_keys convention in docs/backend-deployment.md.
+    // Any failure (signed out, keys not seeded yet, offline) keeps the local
+    // result and is surfaced as not server-recorded, never as verified.
+    let serverScore: typeof submittedScore = null;
+    if (isApiConfigured()) {
+      setIsSubmitting(true);
+      try {
+        const moduleKey =
+          mode === "final" ? "__final__" : (activeModule?.id ?? "");
+        const payload = {
+          answers: orderedQuestions.flatMap((question, displayIndex) => {
+            const selected = answers[displayIndex];
+            if (selected === undefined) return [];
+            const originalIndex = questions.indexOf(question);
+            return [
+              {
+                question_id: `${moduleKey}-q${originalIndex + 1}`,
+                selected_option: selected,
+              },
+            ];
+          }),
+        };
+        if (mode === "final") {
+          const result = await apiClient.submitFinalExam(courseSlug, payload);
+          serverScore = {
+            correct: result.correct,
+            total: result.total,
+            percent: result.score,
+            passed: result.passed,
+            certificateCode: result.certificate?.code,
+            serverRecorded: true,
+          };
+          recordFinalExamResult(courseSlug, result.correct, result.total);
+        } else if (activeModule) {
+          const result = await apiClient.submitModuleExam(
+            courseSlug,
+            activeModule.id,
+            payload,
+          );
+          serverScore = {
+            correct: result.correct,
+            total: result.total,
+            percent: result.score,
+            passed: result.passed,
+            serverRecorded: true,
+          };
+          recordModuleExamResult(
+            courseSlug,
+            activeModule.id,
+            result.correct,
+            result.total,
+          );
+        }
+      } catch {
+        serverScore = null;
+      } finally {
+        setIsSubmitting(false);
+      }
+    }
+
+    setSubmittedScore(
+      serverScore ?? { correct, total, percent, passed, serverRecorded: false },
+    );
   }
 
   function handleRetake() {
@@ -268,6 +338,25 @@ export function ModuleExam({
                       threshold: PASS_SCORE_THRESHOLD,
                     })}
               </p>
+
+              {submittedScore.certificateCode ? (
+                <p className="mx-auto mt-3 max-w-xl text-sm font-semibold text-foreground">
+                  {ar ? "رمز الشهادة المسجلة: " : "Recorded certificate code: "}
+                  <span dir="ltr">{submittedScore.certificateCode}</span>{" "}
+                  <Link
+                    className="text-primary underline-offset-4 hover:underline"
+                    href={`/verify?code=${encodeURIComponent(submittedScore.certificateCode)}`}
+                  >
+                    {ar ? "رابط التحقق" : "Verification link"}
+                  </Link>
+                </p>
+              ) : isApiConfigured() && !submittedScore.serverRecorded ? (
+                <p className="mx-auto mt-3 max-w-xl text-sm text-foreground-subtle">
+                  {ar
+                    ? "حُفظت نتيجتك على هذا الجهاز فقط ولم تُسجَّل على الخادم بعد. سجّل الدخول ثم أعد الاختبار لتسجيلها وإصدار شهادة قابلة للتحقق."
+                    : "Your result was saved on this device only and is not recorded on the server yet. Sign in and retake the exam to record it and issue a verifiable certificate."}
+                </p>
+              ) : null}
 
               <div className="mt-5 flex flex-wrap justify-center gap-3">
                 {submittedScore.passed && mode === "final" ? (
@@ -474,10 +563,15 @@ export function ModuleExam({
                       ? "rounded-md bg-primary px-5 py-2 text-sm font-black text-primary-foreground hover:opacity-90"
                       : "rounded-md border border-primary px-4 py-2 text-sm font-bold text-primary hover:bg-primary-soft"
                   }
+                  disabled={isSubmitting}
                   onClick={handleSubmit}
                   type="button"
                 >
-                  {t("submitExam")}
+                  {isSubmitting
+                    ? ar
+                      ? "جاري التسجيل…"
+                      : "Recording…"
+                    : t("submitExam")}
                 </button>
               </div>
             </div>

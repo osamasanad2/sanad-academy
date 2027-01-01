@@ -16,6 +16,7 @@ export async function Footer() {
     { href: "/#certificates", label: tNav("certificates") },
     { href: "/#mini-courses", label: tNav("intensive") },
     { href: "/dashboard", label: tNav("dashboard") },
+    { href: "/verify", label: tNav("verifyCertificate") },
   ];
 
   return (

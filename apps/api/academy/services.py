@@ -1,3 +1,4 @@
+import re
 import secrets
 from datetime import datetime, timezone
 
@@ -13,6 +14,64 @@ from academy.models import (
 )
 
 PASS_THRESHOLD = 60
+
+# Slug shape shared with docs/api-contract/openapi.yaml. Course slugs are
+# capped by the model (64); lesson slugs get the contract's 100. Anything
+# else is rejected before it can create progress rows or exam records.
+_SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+_MODULE_RE = re.compile(r"^module-([0-9]+)$")
+MAX_COMPLETED_LESSONS = 300
+
+
+def is_valid_slug(value: str, max_length: int) -> bool:
+    return len(value) <= max_length and bool(_SLUG_RE.match(value))
+
+
+def module_number(module_id: str) -> int | None:
+    match = _MODULE_RE.match(module_id)
+    return int(match.group(1)) if match else None
+
+
+def active_module_ids(course_slug: str) -> list[str]:
+    """Module ids with active answer keys, excluding the final exam."""
+    return list(
+        QuestionKey.objects.filter(course_slug=course_slug, is_active=True)
+        .exclude(module_id=FINAL_EXAM_KEY)
+        .values_list("module_id", flat=True)
+        .distinct()
+    )
+
+
+def exam_is_configured(course_slug: str, module_id: str) -> bool:
+    return QuestionKey.objects.filter(
+        course_slug=course_slug, module_id=module_id, is_active=True
+    ).exists()
+
+
+def unpassed_module_ids(
+    user: AbstractBaseUser, course_slug: str, before: int | None = None
+) -> list[str]:
+    """
+    Active modules the learner has not passed yet. With ``before`` set, only
+    modules ordered earlier than that number count (module sequence lock);
+    module ids follow the platform-wide ``module-<n>`` convention, and any
+    id outside it only gates the final exam, never the sequence.
+    """
+    passed = set(
+        ExamRecord.objects.filter(
+            user=user, course_slug=course_slug, passed=True
+        ).values_list("module_id", flat=True)
+    )
+    locked = []
+    for module_id in active_module_ids(course_slug):
+        if module_id in passed:
+            continue
+        if before is not None:
+            number = module_number(module_id)
+            if number is None or number >= before:
+                continue
+        locked.append(module_id)
+    return locked
 
 
 class ExamNotConfiguredError(Exception):
@@ -44,10 +103,11 @@ def generate_certificate_code(course_slug: str) -> str:
 def serialize_course_progress(
     user: AbstractBaseUser, course_slug: str
 ) -> dict:
-    progress, _ = CourseProgress.objects.get_or_create(
+    # Read-only: a GET must never create rows for arbitrary slugs.
+    progress = CourseProgress.objects.filter(
         user=user,
         course_slug=course_slug,
-    )
+    ).first()
     exam_records = ExamRecord.objects.filter(
         user=user,
         course_slug=course_slug,
@@ -72,7 +132,15 @@ def serialize_course_progress(
 
     return {
         "course_slug": course_slug,
-        "completed_lessons": list(progress.completed_lessons),
+        "completed_lessons": (
+            [
+                slug
+                for slug in progress.completed_lessons
+                if isinstance(slug, str)
+            ]
+            if progress is not None
+            else []
+        ),
         "module_exams": module_exams,
         "final_exam": final_exam,
     }

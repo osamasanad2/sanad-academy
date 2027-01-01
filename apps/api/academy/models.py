@@ -6,6 +6,21 @@ from django.db import models
 FINAL_EXAM_KEY = "__final__"
 
 
+class UserProfile(models.Model):
+    """Account state that does not belong on Django's built-in user."""
+
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="academy_profile",
+    )
+    email_verified = models.BooleanField(default=False)
+    email_verified_at = models.DateTimeField(null=True, blank=True)
+
+    def __str__(self) -> str:
+        return f"profile:{self.user_id}"
+
+
 class CourseProgress(models.Model):
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,

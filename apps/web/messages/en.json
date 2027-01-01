@@ -142,7 +142,8 @@
     "lessonsCount": "{count} lessons",
     "announcement": "{available} courses available now out of a {total}-course roadmap — start learning free",
     "coursesAvailableCount": "{available} of {total} available",
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "verifyCertificate": "Verify a certificate"
   },
   "LanguageSwitcher": {
     "switchToEnglish": "Switch to English",
@@ -427,7 +428,11 @@
     "continueWithGoogle": "Continue with Google",
     "orContinueWithEmail": "or continue with email",
     "googleAuthFailedError": "Could not sign in with Google. Please try again or use your email.",
-    "genericError": "Could not complete your request. Please try again."
+    "genericError": "Could not complete your request. Please try again.",
+    "forgotPasswordLink": "Forgot your password?",
+    "emailNotVerifiedError": "Please confirm your email from the link we sent before signing in.",
+    "rateLimitedError": "Too many attempts. Wait a little and try again.",
+    "verificationSentNotice": "Check your email to finish creating your account, then sign in. If this email already has an account, we emailed you about that instead."
   },
   "Footer": {
     "tagline": "Learn programming one step at a time.",

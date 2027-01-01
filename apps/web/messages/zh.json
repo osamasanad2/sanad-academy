@@ -139,7 +139,8 @@
     "lessonsCount": "{count} 节课",
     "announcement": "{total} 门课程路线图中已有 {available} 门课程现已可用——免费开始学习",
     "coursesAvailableCount": "{total} 门中有 {available} 门可用",
-    "skipToContent": "跳到内容"
+    "skipToContent": "跳到内容",
+    "verifyCertificate": "验证证书"
   },
   "LanguageSwitcher": {
     "switchToEnglish": "切换到英语",
@@ -424,7 +425,11 @@
     "continueWithGoogle": "使用 Google 继续",
     "orContinueWithEmail": "或使用电子邮箱继续",
     "googleAuthFailedError": "无法使用 Google 登录。请重试或使用你的电子邮箱。",
-    "genericError": "无法完成你的请求。请重试。"
+    "genericError": "无法完成你的请求。请重试。",
+    "forgotPasswordLink": "忘记密码？",
+    "emailNotVerifiedError": "登录前请通过发送的链接确认您的电子邮箱。",
+    "rateLimitedError": "尝试次数过多。请稍等片刻再重试。",
+    "verificationSentNotice": "确认链接已发送到您的邮箱。请确认账户后登录。"
   },
   "Footer": {
     "tagline": "一步一步学习编程。",

@@ -139,7 +139,8 @@
     "lessonsCount": "{count}レッスン",
     "announcement": "全{total}コースのロードマップのうち{available}コースが受講可能です — 無料で学習を始めましょう",
     "coursesAvailableCount": "{total}コース中{available}コース受講可能",
-    "skipToContent": "コンテンツへスキップ"
+    "skipToContent": "コンテンツへスキップ",
+    "verifyCertificate": "証明書を確認"
   },
   "LanguageSwitcher": {
     "switchToEnglish": "英語に切り替える",
@@ -424,7 +425,11 @@
     "continueWithGoogle": "Googleで続ける",
     "orContinueWithEmail": "またはメールで続ける",
     "googleAuthFailedError": "Googleでログインできませんでした。もう一度試すか、メールを使用してください。",
-    "genericError": "リクエストを完了できませんでした。もう一度お試しください。"
+    "genericError": "リクエストを完了できませんでした。もう一度お試しください。",
+    "forgotPasswordLink": "パスワードをお忘れですか？",
+    "emailNotVerifiedError": "ログイン前に、送信されたリンクからメールアドレスを確認してください。",
+    "rateLimitedError": "試行回数が多すぎます。少し待ってからもう一度お試しください。",
+    "verificationSentNotice": "確認リンクをメールに送信しました。アカウントを確認してログインしてください。"
   },
   "Footer": {
     "tagline": "一歩ずつプログラミングを学びましょう。",

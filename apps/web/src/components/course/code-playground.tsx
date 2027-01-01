@@ -380,7 +380,24 @@ export function CodePlayground({
         return;
       }
       if (Array.isArray(data.entries)) {
-        setConsoleEntries(data.entries);
+        // The iframe runs learner code: trust nothing about the shape.
+        // Keep only well-formed entries with string text before render.
+        const entries = data.entries
+          .filter(
+            (entry): entry is ConsoleEntry =>
+              typeof entry === "object" &&
+              entry !== null &&
+              (entry.level === "log" ||
+                entry.level === "warn" ||
+                entry.level === "error") &&
+              typeof entry.text === "string",
+          )
+          .slice(0, 200)
+          .map((entry) => ({
+            level: entry.level,
+            text: entry.text.slice(0, 4000),
+          }));
+        setConsoleEntries(entries);
       }
     }
 
