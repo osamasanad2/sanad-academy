@@ -90,6 +90,29 @@ export type LessonQuizQuestion = {
   explanationEn?: string;
 };
 
+/**
+ * خطأ شائع واحد عند المبتدئين: ما يحدث، وكيف يُصلَح، ونص رسالة
+ * الخطأ كما تظهر فعلًا إن وُجدت (تُقرأ ولا تُخاف).
+ */
+export type LessonCommonMistake = {
+  title: LocalizedText;
+  mistake: LocalizedText;
+  fix: LocalizedText;
+  errorMessage?: string;
+};
+
+/**
+ * سؤال تحقق سريع واحد في نهاية الدرس مع تلميح يظهر قبل الإجابة،
+ * حتى يتحقق الطالب من فهمه فورًا دون انتظار اختبار الوحدة.
+ */
+export type LessonMicroCheck = {
+  question: LocalizedText;
+  options: LocalizedList;
+  answer: number;
+  hint: LocalizedText;
+  explanation: LocalizedText;
+};
+
 export type GlossaryTerm = {
   term: string;
   /** المقابل العربي للمصطلح؛ إن غاب يُبحث عنه في glossary-ar.ts */
@@ -115,6 +138,8 @@ export type CourseLesson = {
   tables?: LessonTable[];
   pitfalls?: LessonCallout[];
   exercises?: LessonExercise[];
+  commonMistakes?: LessonCommonMistake[];
+  microCheck?: LessonMicroCheck;
   takeawaysAr?: string[];
   takeawaysEn?: string[];
   glossary?: GlossaryTerm[];

@@ -5,6 +5,7 @@ import { Container } from "@/components/ui/container";
 import { courseCatalog } from "@/data/course-catalog";
 import { CodePlayground } from "@/components/course/code-playground";
 import { CourseQuiz } from "@/components/course/course-quiz";
+import { BeginnerSupport } from "@/components/course/beginner-support";
 import { LessonGateGuard } from "@/components/course/lesson-gate-guard";
 import { LessonSidebar } from "@/components/course/lesson-sidebar";
 import { LessonVideo } from "@/components/course/lesson-video";
@@ -284,6 +285,13 @@ export default async function CourseLessonPage({ params }: CourseLessonProps) {
                 glossary={lesson.glossary}
                 locale={locale}
                 takeaways={ar ? lesson.takeawaysAr : lesson.takeawaysEn}
+              />
+
+              <BeginnerSupport
+                commonMistakes={lesson.commonMistakes}
+                key={`beginner-${lesson.slug}`}
+                locale={locale}
+                microCheck={lesson.microCheck}
               />
 
               <CourseQuiz

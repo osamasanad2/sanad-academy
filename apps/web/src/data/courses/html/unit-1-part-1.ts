@@ -2,10 +2,10 @@ import type { HtmlLesson } from "@/data/courses/html/types";
 
 export const htmlUnit1Part1: HtmlLesson[] = [
   {
-    slug: "basic-html-syntax",
+    slug: "basic-html-syntax-deep-dive",
     title: {
-      ar: "أساسيات صياغة HTML وبناء شجرة DOM",
-      en: "Basic HTML syntax and DOM construction",
+      ar: "غوص عميق اختياري: أساسيات صياغة HTML وبناء شجرة DOM",
+      en: "Optional deep dive: basic HTML syntax and DOM construction",
     },
     description: {
       ar: "مدخل أكاديمي شامل إلى لغة توصيف النص التشعبي (HTML): تشريح العناصر والوسوم والسمات، بنية المستند القياسية، وكيف يحوّل المتصفح النص الخام إلى شجرة DOM وشجرة الإتاحة.",

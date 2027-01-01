@@ -2,11 +2,11 @@ import type { CourseLesson } from "@/data/course-types";
 
 export const pythonUnit1Part1: CourseLesson[] = [
   {
-    slug: "python-basics",
+    slug: "python-basics-deep-dive",
     titleAr:
-      "البداية الجامعية في Python: أساسيات البرمجة، التثبيت، Hello World، المتغيرات والأنواع",
+      "غوص عميق اختياري: البداية الجامعية في Python: أساسيات البرمجة، التثبيت، Hello World، المتغيرات والأنواع",
     titleEn:
-      "University start in Python: programming basics, installation, Hello World, variables and types",
+      "Optional deep dive: university start in Python: programming basics, installation, Hello World, variables and types",
     summaryAr:
       "يبدأ الدرس بداية جامعية: أساسيات البرمجة، ثم تثبيت اللغة والمحرر، ثم أول كود Hello World، ثم المتغيرات وأنواعها بالتفصيل، قبل أي موضوع متقدم. كيف ينفّذ CPython شيفرتك عبر تحويل المصدر إلى bytecode ثم تشغيله على الآلة الافتراضية (PVM)، والفرق بين الأنواع الديناميكية والقوية (Dynamic vs Strong Typing)، ومفهوم أن كل قيمة في Python كائن له هوية `id()` ونوع `type()`، وقواعد المسافات البادئة ومعيار PEP 8، والمتغيرات كإشارات (References)، ودالتَي `print()` و`input()` مع تنبيه أمني حول تحويل المدخلات، وتنسيق النصوص عبر f-strings، والتعليقات وسلاسل التوثيق (Docstrings).",
     summaryEn:
