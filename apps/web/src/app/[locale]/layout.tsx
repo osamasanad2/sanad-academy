@@ -10,7 +10,7 @@ import { Navbar } from "@/components/layout/navbar";
 import { GoatCounterAnalytics } from "@/components/layout/goatcounter-analytics";
 import { AiAssistant } from "@/components/assistant/ai-assistant";
 import { routing } from "@/i18n/routing";
-import { LOCALES, localeDir, showsEnglishContent } from "@/i18n/locales";
+import { ACTIVE_LOCALES, localeDir, showsEnglishContent } from "@/i18n/locales";
 import "../globals.css";
 
 const plexSansArabic = localFont({
@@ -67,7 +67,7 @@ export async function generateMetadata({
     description: t("description"),
     alternates: {
       languages: Object.fromEntries(
-        LOCALES.map((item) => [
+        ACTIVE_LOCALES.map((item) => [
           item.code,
           `https://osamasanad2.github.io/sanad-academy/${item.code}/`,
         ]),
@@ -77,7 +77,7 @@ export async function generateMetadata({
       title: t("title"),
       description: t("description"),
       locale,
-      alternateLocale: LOCALES.map((item) => item.code).filter(
+      alternateLocale: ACTIVE_LOCALES.map((item) => item.code).filter(
         (code) => code !== locale,
       ),
     },
