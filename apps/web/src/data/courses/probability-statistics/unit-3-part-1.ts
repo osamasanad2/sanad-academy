@@ -412,7 +412,7 @@ export const probabilityUnit3Part1Lessons: CourseLesson[] = [
     summaryEn:
       "Sample proportion and its standard error, Wald interval and its extreme-value limits, poll margin of error and conservative sample size, and difference of proportions preparing A/B tests.",
     duration: "90 دقيقة",
-    source: "https://openstax.org/details/books/introductory-statistics-2e",
+    source: "https://www.khanacademy.org/math/statistics-probability",
     prerequisitesAr: [
       "الدرس السابق: التقدير وفترات الثقة للمتوسط (Estimation and Confidence Intervals for the Mean): رقم بهامش صدق.",
     ],
@@ -1235,7 +1235,7 @@ export const probabilityUnit3Part1Lessons: CourseLesson[] = [
     summaryEn:
       "One-sample, two-sample, and paired t, chi-square for categorical independence and contingency tables, ANOVA for many means, each test's assumptions and nonparametric alternatives.",
     duration: "100 دقيقة",
-    source: "https://openstax.org/details/books/introductory-statistics-2e",
+    source: "https://www.khanacademy.org/math/statistics-probability",
     prerequisitesAr: [
       "الدرس السابق: اختبار الفرضيات وقيمة p (Hypothesis Testing and P-Values): دليل ضد ادعاء لا إثبات مطلق.",
     ],

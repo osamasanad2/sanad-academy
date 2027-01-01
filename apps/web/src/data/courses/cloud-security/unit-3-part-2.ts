@@ -206,7 +206,7 @@ export const cloudSecurityUnit3Part2Lessons: CourseLesson[] = [
             ar: "فرز SaaS ظل بحساسية بيانات وبديل معتمد.",
             en: "Shadow SaaS triage by data sensitivity and approved alternative.",
           },
-          expectedOutput: "file-share-unknown confidential -> migrate+block",
+          expectedOutput: "file-share-unknown confidential -> migrate+block\napproved-drive confidential -> keep\nchat-free-tier internal -> review+alternative",
         },
         callout: {
           kind: "warning",
@@ -634,7 +634,7 @@ export const cloudSecurityUnit3Part2Lessons: CourseLesson[] = [
             ar: "مخاطر معمارية مرتبة تقود ضوابط تصميم قبل بناء.",
             en: "Ranked architecture risks driving design controls before building.",
           },
-          expectedOutput: "20  leaked identity -> confidential data",
+          expectedOutput: "20  leaked identity -> confidential data\n15  public storage by template error\n12  cost flooding public API\n10  ransomware deletes backups",
         },
         callout: {
           kind: "tip",
@@ -1149,7 +1149,7 @@ export const cloudSecurityUnit3Part2Lessons: CourseLesson[] = [
             en: "Measured drill evidence proving controls work, not claimed.",
           },
           expectedOutput:
-            "locked backup restore        RTO 95m / RPO 10m            pass",
+            "public storage blocked       guardrail deny               pass\nleaked key detection         6 min                        pass\nbulk read alert              4 min                        pass\nlocked backup restore        RTO 95m / RPO 10m            pass\nattack path to data          broken by narrow role        pass",
         },
         callout: {
           kind: "tip",
@@ -1186,7 +1186,7 @@ export const cloudSecurityUnit3Part2Lessons: CourseLesson[] = [
             ar: "روبرك 100 بأدلة لكل بند وخطة تحسين للفجوات.",
             en: "A 100-point rubric with evidence per item and a gap improvement plan.",
           },
-          expectedOutput: "TOTAL 89 / 100",
+          expectedOutput: "architecture_guardrails          13/15\nidentity_access                  14/15\nnetwork_edge                     9/10\ndata_encryption_backups          14/15\nsecrets_supply_chain_iac         8/10\nlogs_posture_detection           13/15\nresponse_recovery_drills         9/10\ncompliance_docs_presentation     9/10\nTOTAL 89 / 100",
         },
         callout: {
           kind: "warning",

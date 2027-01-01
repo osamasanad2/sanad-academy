@@ -3,7 +3,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { answerWithOptionalRemote } from "@/lib/assistant/engine";
+import {
+  answerWithOptionalRemote,
+  MAX_ASSISTANT_QUESTION_LENGTH,
+} from "@/lib/assistant/engine";
 import type {
   AssistantAnswer,
   AssistantIndex,
@@ -356,6 +359,7 @@ export function AiAssistant() {
               </label>
               <textarea
                 id="sanad-assistant-input"
+                maxLength={MAX_ASSISTANT_QUESTION_LENGTH}
                 ref={inputRef}
                 value={input}
                 onChange={(event) => setInput(event.target.value)}

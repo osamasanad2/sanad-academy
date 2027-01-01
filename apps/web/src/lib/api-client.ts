@@ -7,7 +7,9 @@ import type {
   ExamSubmissionIn,
   FinalExamResultOut,
   HealthResponse,
+  EmailRequest,
   LoginRequest,
+  MessageResponse,
   PublicCertificateOut,
   RegisterRequest,
   UserOut,
@@ -144,14 +146,14 @@ export const apiClient = {
     return ensureCsrfToken();
   },
 
-  async register(payload: RegisterRequest): Promise<UserOut> {
-    const user = await requestJson<UserOut>("/auth/register", {
+  // Registration deliberately returns a generic message and starts no
+  // session, whether or not the email already has an account; the truth
+  // is emailed to the mailbox owner. The learner then verifies + signs in.
+  register(payload: RegisterRequest): Promise<MessageResponse> {
+    return requestJson<MessageResponse>("/auth/register", {
       method: "POST",
       body: JSON.stringify(payload),
     });
-    // Session rotation after login/register invalidates the previous CSRF token.
-    clearCachedCsrfToken();
-    return user;
   },
 
   async login(payload: LoginRequest): Promise<UserOut> {
@@ -161,6 +163,48 @@ export const apiClient = {
     });
     clearCachedCsrfToken();
     return user;
+  },
+
+  verifyEmail(token: string): Promise<MessageResponse> {
+    return requestJson<MessageResponse>("/auth/verify-email", {
+      method: "POST",
+      body: JSON.stringify({ token }),
+    });
+  },
+
+  resendVerification(payload: EmailRequest): Promise<MessageResponse> {
+    return requestJson<MessageResponse>("/auth/resend-verification", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  requestPasswordReset(payload: EmailRequest): Promise<MessageResponse> {
+    return requestJson<MessageResponse>("/auth/password-reset", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  confirmPasswordReset(
+    token: string,
+    newPassword: string,
+  ): Promise<MessageResponse> {
+    return requestJson<MessageResponse>("/auth/password-reset/confirm", {
+      method: "POST",
+      body: JSON.stringify({ token, new_password: newPassword }),
+    });
+  },
+
+  async deleteAccount(payload: {
+    password?: string;
+    confirm_email?: string;
+  }): Promise<void> {
+    await requestJson<void>("/auth/me", {
+      method: "DELETE",
+      body: JSON.stringify(payload),
+    });
+    clearCachedCsrfToken();
   },
 
   async logout(): Promise<void> {

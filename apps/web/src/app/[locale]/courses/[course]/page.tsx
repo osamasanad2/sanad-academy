@@ -5,6 +5,9 @@ import { Container } from "@/components/ui/container";
 import { ModuleRoadmap } from "@/components/course/module-roadmap";
 import { BilingualTitle } from "@/components/course/bilingual-title";
 import { LessonVideo } from "@/components/course/lesson-video";
+import { CourseIntroSummary } from "@/components/course/course-intro-summary";
+import { CapstoneSection } from "@/components/course/capstone-section";
+import { CourseVersionCard } from "@/components/course/course-version-card";
 import { courseCatalog } from "@/data/course-catalog";
 import {
   getCourseVideoPlaylistUrl,
@@ -64,7 +67,7 @@ export default async function CourseRoadmapPage({
         <header className="rounded-md border border-border bg-surface p-6 shadow-sm md:p-10">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <p className="text-sm font-bold text-primary">{course.code}</p>
+              <p className="text-sm font-bold text-primary"><bdi dir="ltr">{course.code}</bdi></p>
               <h1 className="mt-3 text-3xl font-bold leading-snug text-foreground sm:text-4xl">
                 <BilingualTitle
                   layout="stacked"
@@ -81,6 +84,11 @@ export default async function CourseRoadmapPage({
           <p className="mt-5 max-w-3xl text-lg leading-9 text-foreground-subtle">
             {ar ? course.descriptionAr : course.descriptionEn}
           </p>
+          <CourseVersionCard
+            languageLabel={course.languageLabel}
+            locale={locale}
+            slug={course.slug}
+          />
           {course.lessons[0] && (
             <Link
               className="mt-6 inline-flex rounded-md bg-primary px-5 py-3 text-sm font-bold text-white shadow-lg shadow-primary/20 hover:bg-primary-hover"
@@ -93,6 +101,7 @@ export default async function CourseRoadmapPage({
 
         {introVideoId ? (
           <LessonVideo
+            description={ar ? course.descriptionAr : course.descriptionEn}
             heading={t("introVideoTitle")}
             playlistLabel={t("videoPlaylist")}
             playlistUrl={getCourseVideoPlaylistUrl(course.slug)}
@@ -102,7 +111,16 @@ export default async function CourseRoadmapPage({
             videoId={introVideoId}
             watchLabel={t("watchOnYoutube")}
           />
-        ) : null}
+        ) : (
+          <CourseIntroSummary
+            description={ar ? course.descriptionAr : course.descriptionEn}
+            heading={t("introAboutTitle")}
+            level={ar ? course.levelAr : course.levelEn}
+            levelLabel={t("introLevelLabel")}
+            outcomes={(ar ? course.roadmapAr : course.roadmapEn).slice(0, 3)}
+            outcomesLabel={t("introOutcomesLabel")}
+          />
+        )}
 
         <section className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {[
@@ -126,8 +144,8 @@ export default async function CourseRoadmapPage({
               key={label}
             >
               <p className="text-sm text-muted">{label}</p>
-              <p className="mt-2 text-2xl font-black text-foreground" dir="ltr">
-                {value}
+              <p className="mt-2 text-2xl font-black text-foreground">
+                <bdi>{value}</bdi>
               </p>
             </article>
           ))}
@@ -152,6 +170,8 @@ export default async function CourseRoadmapPage({
             modules={modules}
           />
         </section>
+
+        <CapstoneSection courseSlug={course.slug} locale={locale} />
       </Container>
     </div>
   );

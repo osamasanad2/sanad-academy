@@ -287,9 +287,9 @@ export const htmlUnit3Part2: HtmlLesson[] = [
         ],
         answer: 1,
         explanationAr:
-          '`tabindex="-1"` مثالي لإدارة التركيز البرمجية عند فتح نافذة حوار أو عرض ملخص أخطاء النموذج.',
+          '`tabindex="-1"` مثالي لإدارة التركيز البرمجية عند فتح نافذة حوار أو عرض ملخص أخطاء النموذج. أما الظهور أولًا في Tab فيحققه tabindex موجب وهو ممارسة سيئة أصلًا.',
         explanationEn:
-          '`tabindex="-1"` enables programmatic focus management for modals, skip targets, and validation summaries.',
+          '`tabindex="-1"` enables programmatic focus management for modals, skip targets, and validation summaries. Appearing first in Tab order needs a positive tabindex, itself a bad practice.',
       },
       {
         questionAr:
@@ -797,9 +797,9 @@ export const htmlUnit3Part2: HtmlLesson[] = [
         ],
         answer: 1,
         explanationAr:
-          '`<time datetime="...">` يربط النص المترجم بصيغة تاريخ `ISO 8601` قياسية.',
+          '`<time datetime="...">` يربط النص المترجم بصيغة تاريخ `ISO 8601` قياسية. أما span بتسمية class فلا يحمل أي معنى تاريخي للآلات.',
         explanationEn:
-          '`<time datetime="...">` binds localized date prose to a standard `ISO 8601` timestamp.',
+          '`<time datetime="...">` binds localized date prose to a standard `ISO 8601` timestamp. A span with a class name carries no date meaning for machines.',
       },
       {
         questionAr:

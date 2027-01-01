@@ -4,6 +4,13 @@ import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/ui/container";
 import { getMiniCourse, miniCourses } from "@/data/mini-courses";
 import { BilingualTitle } from "@/components/course/bilingual-title";
+import { LessonVideo } from "@/components/course/lesson-video";
+import { CourseIntroSummary } from "@/components/course/course-intro-summary";
+import {
+  getCourseVideoPlaylistUrl,
+  getLessonVideoId,
+  getLessonVideoReleaseAt,
+} from "@/data/lesson-videos";
 
 type MiniCoursePageProps = {
   params: Promise<{ miniCourse: string }>;
@@ -20,6 +27,26 @@ export default async function MiniCoursePage({ params }: MiniCoursePageProps) {
 
   const locale = await getLocale();
   const t = await getTranslations("MiniCourses");
+  const tRoadmap = await getTranslations("CourseRoadmap");
+  const introVideoId = getLessonVideoId(`mini-${course.slug}`, "intro");
+  const introReleaseAt = getLessonVideoReleaseAt(
+    `mini-${course.slug}`,
+    "intro",
+  );
+  const introScheduledMessage = introReleaseAt
+    ? tRoadmap("videoScheduled", {
+        date: new Intl.DateTimeFormat(locale, {
+          dateStyle: "full",
+          timeZone: "Africa/Cairo",
+        }).format(new Date(introReleaseAt)),
+        time: new Intl.DateTimeFormat(locale, {
+          hour: "numeric",
+          minute: "2-digit",
+          timeZone: "Africa/Cairo",
+        }).format(new Date(introReleaseAt)),
+      })
+    : undefined;
+  const introLesson = course.lessons.find((lesson) => lesson.slug === "intro");
   const ar = locale === "ar";
 
   return (
@@ -60,6 +87,39 @@ export default async function MiniCoursePage({ params }: MiniCoursePageProps) {
             </Link>
           )}
         </header>
+
+        {introVideoId ? (
+          <LessonVideo
+            description={ar ? course.descriptionAr : course.descriptionEn}
+            heading={tRoadmap("introVideoTitle")}
+            playlistLabel={tRoadmap("videoPlaylist")}
+            playlistUrl={getCourseVideoPlaylistUrl(`mini-${course.slug}`)}
+            releaseAt={introReleaseAt}
+            scheduledMessage={introScheduledMessage}
+            title={tRoadmap("introVideoTitle")}
+            videoId={introVideoId}
+            watchLabel={t("watchOnYoutube")}
+          />
+        ) : (
+          <CourseIntroSummary
+            description={ar ? course.descriptionAr : course.descriptionEn}
+            heading={tRoadmap("introAboutTitle")}
+            level={
+              introLesson
+                ? ar
+                  ? (introLesson.levelAr ?? course.titleAr)
+                  : (introLesson.levelEn ?? course.titleEn)
+                : ar
+                  ? course.titleAr
+                  : course.titleEn
+            }
+            levelLabel={tRoadmap("introLevelLabel")}
+            outcomes={(
+              (ar ? introLesson?.objectivesAr : introLesson?.objectivesEn) ?? []
+            ).slice(0, 3)}
+            outcomesLabel={tRoadmap("introOutcomesLabel")}
+          />
+        )}
 
         <ol className="mt-10 grid gap-4">
           {course.lessons.map((lesson, index) => (

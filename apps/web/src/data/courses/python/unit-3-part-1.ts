@@ -625,23 +625,8 @@ if __name__ == "__main__":
         },
         code: {
           language: "python",
-          snippet: `def calculate_discount(price: float, percent: float) -> float:
-    if not 0 <= percent <= 100:
-        raise ValueError("discount percent must be between 0 and 100")
-    return round(price * (1 - percent / 100), 2)
-
-
-def test_calculate_discount_applies_percentage() -> None:
-    # Arrange
-    base_price = 200.0
-    discount_percent = 15.0
-
-    # Act
-    final_price = calculate_discount(base_price, discount_percent)
-
-    # Assert
-    assert final_price == 170.0`,
-          expectedOutput: "$ pytest -q\n.                                                                        [100%]\n1 passed in 0.01s",
+          snippet: "def calculate_discount(price: float, percent: float) -> float:\n    if not 0 <= percent <= 100:\n        raise ValueError(\"discount percent must be between 0 and 100\")\n    return round(price * (1 - percent / 100), 2)\n\n\ndef test_calculate_discount_applies_percentage() -> None:\n    # Arrange\n    base_price = 200.0\n    discount_percent = 15.0\n\n    # Act\n    final_price = calculate_discount(base_price, discount_percent)\n\n    # Assert\n    assert final_price == 170.0\ntest_calculate_discount_applies_percentage()\nprint(\"1 passed\")",
+          expectedOutput: "1 passed",
           explanation: {
             ar: "يكتشف `pytest` تلقائيًا كل ملف يبدأ بـ `test_` وكل دالة تبدأ بـ `test_`، ويعرض تفاصيل مقارنة دقيقة عند فشل `assert`.",
             en: "`pytest` automatically discovers `test_*.py` files and `test_*` functions, rewriting plain `assert` statements to produce detailed failure diffs.",

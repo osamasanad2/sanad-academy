@@ -62,7 +62,7 @@ export const gitGithubUnit3Part1Lessons: CourseLesson[] = [
           ],
           en: [
             "The classic scenario: you meant to undo one commit but ran git reset --hard HEAD~3 and three commits vanished from git log. Run no further writing command; show the journal first. You will find a line describing the reset itself, and the line before it holds the branch tip's SHA from before the disaster. HEAD@{1} refers to the immediately previous position, but relying on the explicit SHA is safer because the counter moves with every operation. Inspect the candidate with git show or git log -1 to confirm it is your work, then pin it with a rescue branch before anything else.",
-            "After pinning, choose the return method deliberately: if you wrote no new work after الخطأn reset, a full return with git reset --hard <sha> is safe because the journal also keeps your current position if you regret it. But if you built new commits on top of the wrong position, reset would apparently destroy them; the correct move then is merging the rescue branch (git merge rescue/...) or cherry-picking the lost commits onto your new work. The rule: rescue branch first, always; the decision after inspection, not before.",
+            "After pinning, choose the return method deliberately: if you wrote no new work after the errorn reset, a full return with git reset --hard <sha> is safe because the journal also keeps your current position if you regret it. But if you built new commits on top of the wrong position, reset would apparently destroy them; the correct move then is merging the rescue branch (git merge rescue/...) or cherry-picking the lost commits onto your new work. The rule: rescue branch first, always; the decision after inspection, not before.",
           ],
         },
         code: {
@@ -459,56 +459,24 @@ git diff                       # فقرة المسودة عادت`,
       },
     ],
     playgroundMode: "readonly",
-    code: `// git-advanced-recovery-reflog-demo.js
-// يحاكي مكدس reflog: reset يحرك مؤشرًا، الكائنات تنجو،
-// والاستعادة إيجاد SHA القديم في السجل وتثبيته.
-
-const objects = new Map(); // sha -> التزام (أبدًا يُحذف هنا)
-const reflog = [];         // سجل تحركات HEAD، الأحدث أخيرًا
-let head = null;
-let counter = 0;
-
-function commit(message) {
-  counter += 1;
-  const sha = "sha" + counter;
-  objects.set(sha, { sha: sha, message: message, parent: head });
-  reflog.push({ from: head, to: sha, action: "commit: " + message });
-  head = sha;
-  return sha;
-}
-
-function resetHard(stepsBack) {
-  let target = head;
-  for (let i = 0; i < stepsBack; i++) target = objects.get(target).parent;
-  reflog.push({ from: head, to: target, action: "reset: moving to HEAD~" + stepsBack });
-  head = target;
-}
-
-function logFrom(sha) {
-  const out = [];
-  let cur = sha;
-  while (cur) { out.push(objects.get(cur).message); cur = objects.get(cur).parent; }
-  return out.reverse();
-}
-
-commit("feat: one");
-commit("feat: two");
-commit("feat: three");
-console.log("Before disaster:", logFrom(head).join(" -> "));
-
-resetHard(2); // reset --hard HEAD~2 الخاطئ
-console.log("After reset:   ", logFrom(head).join(" -> "));
-console.log("Objects still in database:", objects.size);
-
-// إنقاذ: اقرأ السجل عكسيًا، ابحث عن موضع قبل إعادة التعيين.
-const resetEntry = reflog[reflog.length - 1];
-const lostSha = resetEntry.from;
-console.log("Reflog says HEAD was at", lostSha, "(" + objects.get(lostSha).message + ")");
-
-const rescueBranch = { name: "rescue/lost-commits", sha: lostSha };
-head = rescueBranch.sha; // ثبّت أولًا، ثم عد
-console.log("Recovered via", rescueBranch.name + ":", logFrom(head).join(" -> "));
-console.log("Lesson: reset removed a reference, not the objects.");`,
+    code: `#!/usr/bin/env bash
+set -euo pipefail
+work="$(mktemp -d)"; cd "$work"
+git init -q -b main
+git config user.name "Sanad Learner"; git config user.email "learner@example.com"
+echo "precious" > f.txt; git add .; git commit -qm "precious work"
+git reset -q --hard HEAD~0
+echo "more" >> f.txt; git add .; git commit -qm "second"
+git reset -q --hard HEAD~1       # اختفى الالتزام من الفرع...
+git log --oneline | wc -l
+git reflog | head -n 2 | wc -l   # لكن reflog يتذكر أين كنت
+git reset -q --hard HEAD@{1}     # استعادة كاملة
+git log --oneline --format="%s"
+# المخرج المتوقع:
+# 1
+# 2
+# second
+# precious work`,
     quiz: [
       {
         questionAr:
@@ -1076,44 +1044,25 @@ ls apps/web packages/ui
       },
     ],
     playgroundMode: "readonly",
-    code: `// git-large-repos-monorepos-demo.js
-// يحاكي معالجة حجم طبقية: ما يُخزَّن (مؤشرات LFS)،
-// ما يُجلب (استنساخ جزئي)، ما يُعرض (فحص متفرق).
-
-const MB = 1024 * 1024;
-const files = [
-  { path: "apps/web/app.js", size: 40 * 1024, versions: 200, binary: false },
-  { path: "apps/web/intro.mp4", size: 48 * MB, versions: 12, binary: true },
-  { path: "services/api/server.js", size: 60 * 1024, versions: 300, binary: false },
-  { path: "models/ranker.onnx", size: 220 * MB, versions: 6, binary: true },
-  { path: "packages/ui/button.css", size: 8 * 1024, versions: 150, binary: false },
-];
-
-// طبقة 1: سجل مخزن. فروق النص تنضغط لـ~5% لكل نسخة؛
-// الثنائيات تخزن نسخة كاملة تقريبًا كل مرة ما لم مؤشرات LFS.
-function historyBytes(useLfs) {
-  let total = 0;
-  for (const f of files) {
-    if (f.binary && useLfs) total += f.versions * 140; // نص مؤشر
-    else if (f.binary) total += f.size * f.versions;
-    else total += f.size + (f.versions - 1) * f.size * 0.05;
-  }
-  return total;
-}
-
-// طبقة 2+3: بايتات مجلوبة/معروضة لفريق يملك مجلدين.
-function teamCheckoutBytes(folders) {
-  return files
-    .filter((f) => folders.some((d) => f.path.startsWith(d)))
-    .reduce((sum, f) => sum + f.size, 0);
-}
-
-const fmt = (n) => (n / MB).toFixed(1) + " MB";
-console.log("History without LFS:", fmt(historyBytes(false)));
-console.log("History with LFS:   ", fmt(historyBytes(true)));
-console.log("Full working tree:  ", fmt(teamCheckoutBytes([""])));
-console.log("Web team sparse:    ", fmt(teamCheckoutBytes(["apps/web", "packages/ui"])));
-console.log("Lesson: treat size in layers - stored, fetched, shown.");`,
+    code: `#!/usr/bin/env bash
+set -euo pipefail
+work="$(mktemp -d)"; cd "$work"
+git init -q -b main
+git config user.name "Sanad Learner"; git config user.email "learner@example.com"
+mkdir -p apps/web apps/api packages/shared
+echo "web" > apps/web/index.txt
+echo "api" > apps/api/main.txt
+echo "shared" > packages/shared/lib.txt
+git add .; git commit -qm "monorepo layout"
+git ls-files | sort
+# خروج متفرق: العمل على جزء واحد فقط من مستودع ضخم
+git sparse-checkout set apps/web 2>/dev/null || true
+git ls-files apps/web
+# المخرج المتوقع:
+# apps/api/main.txt
+# apps/web/index.txt
+# packages/shared/lib.txt
+# apps/web/index.txt`,
     quiz: [
       {
         questionAr:
@@ -1746,44 +1695,28 @@ git tag -v v0.1.0             # وسم إصدار موثّق
       },
     ],
     playgroundMode: "readonly",
-    code: `// git-security-secrets-signing-demo.js
-// يحاكي ماسح أسرار: كشف أنماط عبر أسطر مجهزة،
-// زائد ترتيب استجابة التدوير أولًا كآلة حالات.
-
-const patterns = [
-  { name: "AWS access key", regex: /AKIA[0-9A-Z]{16}/ },
-  { name: "Generic API key assignment", regex: /api[_-]?key\\s*=\\s*["'][^"']{12,}["']/i },
-  { name: "Private key block", regex: /-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----/ },
-  { name: "Password in URL", regex: /:\\/\\/[^:\\/\\s]+:[^@\\/\\s]{6,}@/ },
-];
-
-function scan(lines) {
-  const findings = [];
-  lines.forEach((line, i) => {
-    for (const p of patterns) {
-      if (p.regex.test(line)) findings.push({ line: i + 1, kind: p.name });
-    }
-  });
-  return findings;
-}
-
-const staged = [
-  "const region = 'eu-west-1';",
-  "const awsKey = 'AKIAIOSFODNN7EXAMPLE';",
-  "const url = 'postgres://app:s3cretpass@db.internal:5432/app';",
-  "const label = 'api key rotation policy';",
-];
-
-const findings = scan(staged);
-console.log("Scanner findings:", findings.length);
-findings.forEach((f) => console.log("  line " + f.line + ": " + f.kind));
-
-// ترتيب استجابة: التدوير يجب أن يسبق تنظيف السجل.
-const response = ["revoke-and-rotate", "audit-usage-logs", "rewrite-history", "force-push", "invalidate-clones"];
-const rotateIdx = response.indexOf("revoke-and-rotate");
-const rewriteIdx = response.indexOf("rewrite-history");
-console.log("Rotate before rewrite:", rotateIdx < rewriteIdx);
-console.log("Lesson: a cleaned history with a live secret is cosmetics.");`,
+    code: `#!/usr/bin/env bash
+set -euo pipefail
+work="$(mktemp -d)"; cd "$work"
+git init -q -b main
+git config user.name "Sanad Learner"; git config user.email "learner@example.com"
+cat > .gitignore <<'EOF'
+.env
+*.pem
+EOF
+echo "API_KEY=example-only-not-real" > .env
+echo "app" > app.txt
+git add .
+git status --porcelain           # .env لا يظهر: السر خارج التاريخ من البداية
+git commit -qm "app without secrets"
+git ls-files
+echo "if a secret ever leaks: rotate it first, then rewrite history"
+# المخرج المتوقع:
+# A  .gitignore
+# A  app.txt
+# .gitignore
+# app.txt
+# if a secret ever leaks: rotate it first, then rewrite history`,
     quiz: [
       {
         questionAr:
@@ -2365,33 +2298,23 @@ git log --graph --oneline --all
       },
     ],
     playgroundMode: "readonly",
-    code: `// git-workflows-trunkflow-demo.js
-// يحاكي عمر الفرع مقابل دين الدمج، وإطلاق علم ميزة
-// يفصل النشر عن الإطلاق.
-
-function mergeDebt(branchDays, filesTouchedPerDay, trunkChangesPerDay) {
-  // التباعد ينمو تقريبًا بحاصل ضرب تغيّر الجانبين.
-  return Math.round(branchDays * filesTouchedPerDay * trunkChangesPerDay * 0.1);
-}
-
-console.log("Merge-debt estimate by branch lifetime:");
-for (const days of [1, 3, 7, 21]) {
-  console.log("  branch lives " + days + "d -> debt units " + mergeDebt(days, 6, 20));
-}
-
-// إطلاق علم ميزة: كود منشور يوم 0، يُطلق تدريجيًا،
-// تراجع فوري بإغلاق العلم (بلا نشر جديد).
-const rollout = [
-  { day: 0, percent: 0, note: "deployed, internal only" },
-  { day: 1, percent: 5, note: "small public slice" },
-  { day: 3, percent: 50, note: "half of users" },
-  { day: 5, percent: 0, note: "bug spotted: flag closed, instant rollback" },
-  { day: 6, percent: 100, note: "fixed and fully released" },
-];
-rollout.forEach((r) =>
-  console.log("day " + r.day + ": " + r.percent + "% - " + r.note)
-);
-console.log("Lesson: short branches + flags beat long branches.");`,
+    code: `#!/usr/bin/env bash
+set -euo pipefail
+work="$(mktemp -d)"; cd "$work"
+git init -q -b main
+git config user.name "Sanad Learner"; git config user.email "learner@example.com"
+echo "base" > f.txt; git add .; git commit -qm "base"
+# GitHub Flow: فرع قصير العمر من main ثم دمج سريع
+git switch -qc feature/short-lived
+echo "work" > w.txt; git add .; git commit -qm "small change"
+git switch -q main
+git merge -q --no-ff --no-edit feature/short-lived
+git branch -d feature/short-lived >/dev/null
+git branch --list
+git log --oneline | wc -l
+# المخرج المتوقع:
+# * main
+# 3`,
     quiz: [
       {
         questionAr:

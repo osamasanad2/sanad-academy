@@ -13,7 +13,7 @@ export const ccnaUnit5Part2Lessons: CourseLesson[] = [
       "Open air needs strong encryption/authentication: extinct WEP, WPA2 AES, WPA3 SAE/protected management frames, PSK versus enterprise 802.1X/RADIUS, site-to-site/remote-access IPsec/SSL VPN and tunnel trust limits.",
     duration: "75 دقيقة",
     source:
-      "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
+      "https://www.rfc-editor.org/rfc/rfc4301",
     prerequisitesAr: ["دروس WLAN وAAA وACL سابقة."],
     prerequisitesEn: ["Previous WLAN/AAA/ACL lessons."],
     objectivesAr: [
@@ -209,6 +209,31 @@ export const ccnaUnit5Part2Lessons: CourseLesson[] = [
             ar: "يكشف بمسح وMAC ينتحل؛ تشفير ومصادقة حقيقيان.",
             en: "Revealed scanning MAC spoofed; encryption/authentication real.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "شبكتان لاسلكيتان وسياستان: موظف وضيف لا يختلطان",
+          en: "Two wireless networks, two policies: employee and guest never mix",
+        },
+        paragraphs: {
+          ar: [
+            "تصميم لاسلكي آمن يبدأ بفصل: شبكة موظفين بمصادقة 802.1X وحسابات فردية تُلغى بمغادرة صاحبها، وشبكة ضيوف بكلمة مرور دوّارة معزولة تمامًا عن الداخلية تصل للإنترنت فقط. كلمة مرور مشتركة واحدة للموظفين تتسرب ولا تُلغى لشخص دون إزعاج الجميع. وWPA3 يحسّن تبادل المفاتيح ويقاوم تخمين كلمات ضعيفة، لكنه لا يصلح سياسة فصل غائبة. في الكود فحص سياسة وصول يثبت أن ضيفًا لخادم داخلي مرفوض وموظفًا مسموح.",
+            "وVPN وجهان: موقع لموقع يربط فرعًا بمقر كنفق دائم بين موجهين، ووصول بعيد لموظف من منزله بمصادقة فردية وثنائية. في الحالتين تشفير يحمي الطريق لا الطرفين؛ جهاز موظف مصاب داخل النفق خطر داخلي، فقيّد وصول VPN بموارد عمله لا الشبكة كلها، وافحص جهازه قبل الثقة. وتشخيص مصادقة لاسلكية فاشلة بطبقات: إشارة وقناة، ثم مصادقة وخادم RADIUS، ثم عنوان DHCP، ثم سياسة وصول؛ قفز الطبقات يضيّع ساعات.",
+          ],
+          en: [
+            "Secure wireless design starts with separation: an employee network with 802.1X authentication and individual accounts revoked when their owner leaves, and a guest network with a rotating password fully isolated from internal, reaching internet only. One shared employee password leaks and cannot be revoked for one person without disturbing everyone. WPA3 improves key exchange and resists weak-password guessing, but does not fix an absent separation policy. The code's access-policy check proves guest to internal server is denied and employee allowed.",
+            "VPN has two faces: site-to-site linking a branch to headquarters as a permanent tunnel between routers, and remote access for an employee from home with individual two-factor authentication. In both, encryption protects the path, not the endpoints; an infected employee device inside the tunnel is an internal danger, so restrict VPN access to their work resources, not the whole network, and check their device before trust. Diagnosing failed wireless authentication by layers: signal and channel, then authentication and RADIUS server, then DHCP address, then access policy; skipping layers wastes hours.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "policy = {(\"guest-wifi\", \"internet\"): True,\n          (\"guest-wifi\", \"file-server\"): False,\n          (\"employee-wifi\", \"file-server\"): True,\n          (\"vpn-remote\", \"file-server\"): True,\n          (\"vpn-remote\", \"device-management\"): False}\nfor (src, dst), ok in policy.items():\n    print(f\"{src} -> {dst}: {'ALLOW' if ok else 'DENY'}\")",
+          explanation: {
+            ar: "سياسة وصول صريحة تفصل ضيفًا عن داخلي وتقيد VPN بموارد العمل دون إدارة أجهزة، فتُختبر قبل مهاجم.",
+            en: "An explicit access policy separates guest from internal and restricts VPN to work resources without device management, tested before an attacker.",
+          },
+          expectedOutput: "guest-wifi -> internet: ALLOW\nguest-wifi -> file-server: DENY\nemployee-wifi -> file-server: ALLOW\nvpn-remote -> file-server: ALLOW\nvpn-remote -> device-management: DENY",
         },
       },
     ],
@@ -433,7 +458,7 @@ export const ccnaUnit5Part2Lessons: CourseLesson[] = [
       "Combining security unit in one company lab: segmentation/ACL/SSH/AAA/snooping/DAI/secure WLAN/logs/backups, simulated attack scenarios evidence diagnosis, security readiness checklist before capstone/automation.",
     duration: "80 دقيقة",
     source:
-      "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
+      "https://www.rfc-editor.org/rfc/rfc4949",
     prerequisitesAr: ["دروس وحدة أمن كاملة سابقة."],
     prerequisitesEn: ["Full previous security unit lessons."],
     objectivesAr: [
@@ -626,6 +651,31 @@ export const ccnaUnit5Part2Lessons: CourseLesson[] = [
             ar: "تهديد وتغيير وموظفون يتحركون؛ مراجعة دورية لا مشروع مرة.",
             en: "Threats/change/staff move; periodic review not one-time project.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "حادث محاكاة: قرارات بترتيب الاحتواء أولًا",
+          en: "Simulated incident: decisions in containment-first order",
+        },
+        paragraphs: {
+          ar: [
+            "محطة عمل تتصل بعنوان خارجي مشبوه بحجم كبير. ترتيب الاستجابة المهني: احتوِ أولًا بعزل المحطة عن الشبكة دون إطفائها حتى لا تضيع أدلة ذاكرة، ثم حدّد النطاق: أي أجهزة أخرى اتصلت بنفس العنوان؟ ثم استأصل السبب، واستعد من نسخة نظيفة، وراقب عودة النشاط. في الكود خطوات مرتبة بفحص بسيط؛ قلب الترتيب — إعادة تثبيت فورية قبل تحديد النطاق — يمحو الدليل ويترك أجهزة مصابة أخرى تعمل. سرعة بلا ترتيب ضرر ثانٍ.",
+            "ومختبر عمليات أمن جيد يزرع أعطالًا وهجمات محاكاة بسيناريوهات مكتوبة ومعايير نجاح: زمن اكتشاف، وزمن احتواء، واكتمال سجل. وبعد كل تمرين مراجعة بلا لوم: ما الذي كشفنا مبكرًا؟ وأين تأخرنا؟ وما قاعدة تنبيه أو تجزئة نضيفها؟ مخاطر متبقية تُوثق وتُقبل صراحة من مالك عمل لا من مهندس وحده. جاهزية أمنية ليست أدوات مشتراة؛ هي قرارات مدربة تحت ضغط ووثائق يعرفها المناوب الليلي.",
+          ],
+          en: [
+            "A workstation connects to a suspicious external address with large volume. Professional response order: contain first by isolating the workstation from the network without powering it off, so memory evidence is not lost; then scope: which other devices contacted the same address? Then eradicate the cause, recover from a clean copy, and monitor for activity returning. The code's ordered steps with a simple check; reversing order — immediate reinstall before scoping — erases evidence and leaves other infected devices running. Speed without order is second damage.",
+            "A good security operations lab plants faults and simulated attacks with written scenarios and success criteria: detection time, containment time, log completeness. After each exercise, a blameless review: what detected us early? Where did we delay? What alert rule or segmentation do we add? Residual risks are documented and explicitly accepted by a business owner, not an engineer alone. Security readiness is not purchased tools; it is decisions trained under pressure and documents the night shift knows.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "steps = [\"contain: isolate host, keep power on\",\n         \"scope: find other hosts contacting same address\",\n         \"eradicate: remove cause, patch entry point\",\n         \"recover: restore clean, monitor for return\",\n         \"review: timeline, lessons, new alert rules\"]\nfor i, s in enumerate(steps, 1):\n    print(i, s)",
+          explanation: {
+            ar: "ترتيب الاستجابة احتواء ثم نطاق ثم استئصال ثم استعادة ثم مراجعة، وقلبه يمحو أدلة ويترك إصابات أخرى.",
+            en: "Response order is contain, scope, eradicate, recover, review; reversing it erases evidence and leaves other infections.",
+          },
+          expectedOutput: "1 contain: isolate host, keep power on\n2 scope: find other hosts contacting same address\n3 eradicate: remove cause, patch entry point\n4 recover: restore clean, monitor for return\n5 review: timeline, lessons, new alert rules",
         },
       },
     ],

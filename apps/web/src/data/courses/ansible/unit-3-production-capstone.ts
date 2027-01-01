@@ -113,6 +113,31 @@ export const ansibleUnit3Lessons: CourseLesson[] = [
             "TASK [Create database user] ****************************************************\nok: [db1]",
         },
       },
+      {
+        "title": {
+          "ar": "تطبيق عملي: كلمة مرور قاعدة البيانات مشفّرة داخل المستودع",
+          "en": "Hands-on: a database password encrypted inside the repository"
+        },
+        "paragraphs": {
+          "ar": [
+            "الخزنة (Ansible Vault) تشفّر ملفات المتغيرات الحساسة بكلمة مرور، فتستطيع حفظها في مستودع Git مع بقية الشيفرة دون أن يقرأها من يطّلع على المستودع. السرّ (Secret) أي قيمة لو تسرّبت أضرّت: كلمة مرور قاعدة بيانات، مفتاح واجهة برمجية. القاعدة الصارمة: لا سرّ بنص صريح في Git أبدًا، لأن تاريخ Git يحتفظ بكل نسخة حتى بعد حذفها.",
+            "خطوة خطوة: الأمر الأول ينشئ ملف متغيرات مشفّرًا ويطلب كلمة مرور الخزنة مرتين. داخل الملف تكتب المتغيرات كالمعتاد، لكن على القرص لا يرى أحد إلا نصًا مشفّرًا يبدأ بترويسة $ANSIBLE_VAULT. عند تشغيل دفتر اللعب تضيف --ask-vault-pass فيفكّ Ansible التشفير في الذاكرة فقط ويستخدم القيمة دون كتابتها صريحة في أي مكان. وفي بيئات الفرق تُحفظ كلمة مرور الخزنة في مدير أسرار أو متغير بيئة في نظام التكامل المستمر، لا في ملف داخل المستودع نفسه."
+          ],
+          "en": [
+            "Ansible Vault encrypts sensitive variable files with a password, so you can store them in the Git repository with the rest of the code without repository readers seeing them. A secret is any value whose leak harms you: a database password, an API key. The strict rule: never a plaintext secret in Git, because Git history keeps every version even after deletion.",
+            "Step by step: the first command creates an encrypted variables file and asks for the vault password twice. Inside the file you write variables as usual, but on disk nobody sees anything except ciphertext starting with the $ANSIBLE_VAULT header. When running the playbook you add --ask-vault-pass and Ansible decrypts in memory only, using the value without writing it plainly anywhere. In team environments the vault password lives in a secrets manager or a CI environment variable, never in a file inside the repository itself."
+          ]
+        },
+        "code": {
+          "language": "bash",
+          "snippet": "# إنشاء ملف أسرار مشفّر (سيطلب كلمة مرور الخزنة)\nansible-vault create group_vars/all/vault.yml\n# داخله تكتب كالمعتاد:\n#   db_password: \"كلمة-سر-قوية-هنا\"\n\n# تشغيل دفتر اللعب مع فك التشفير في الذاكرة فقط\nansible-playbook site.yml --ask-vault-pass",
+          "explanation": {
+            "ar": "السرّ مشفّر على القرص وفي المستودع، ولا يُفك إلا في الذاكرة وقت التشغيل بكلمة مرور الخزنة.",
+            "en": "The secret is encrypted on disk and in the repository, decrypted only in memory at run time with the vault password."
+          },
+          "expectedOutput": "$ANSIBLE_VAULT;1.1;AES256\n613864663864... (نص مشفّر لا يُقرأ)"
+        }
+      },
     ],
     tables: [
       {

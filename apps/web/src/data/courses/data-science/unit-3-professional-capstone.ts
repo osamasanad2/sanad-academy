@@ -1428,6 +1428,17 @@ export const dataScienceUnit3Lessons: CourseLesson[] = [
           en: "Sarcasm and negation hide in the average.",
         },
       },
+      {
+        "kind": "security",
+        "title": {
+          "ar": "أمن وخصوصية: نصوص المستخدمين ليست مادة تدريب مجانية",
+          "en": "Security and privacy: user texts are not free training material"
+        },
+        "body": {
+          "ar": "رسائل الدعم وتعليقات المستخدمين قد تحوي أسرارًا وبيانات صحية أو مالية كتبها أصحابها لغرض محدد. تدريب نموذج عليها أو مشاركتها يحتاج أساسًا قانونيًا وموافقة، وإخفاء هوية حقيقيًا لا مجرد حذف الاسم، فالنص نفسه قد يعرّف صاحبه. عامل النص الخام كبيانات حساسة من أول يوم.",
+          "en": "Support messages and user comments may contain secrets and health or financial data written for a specific purpose. Training a model on them or sharing them needs a legal basis and consent, plus real anonymization, not merely deleting the name, since the text itself may identify its author. Treat raw text as sensitive data from day one."
+        }
+      },
     ],
     exercises: [
       {
@@ -1801,6 +1812,31 @@ export const dataScienceUnit3Lessons: CourseLesson[] = [
             },
           ],
         },
+      },
+      {
+        "title": {
+          "ar": "تطبيق عملي: هل زر الشراء الجديد أفضل فعلًا؟ اختبار أ/ب",
+          "en": "Hands-on: is the new buy button really better? An A/B test"
+        },
+        "paragraphs": {
+          "ar": [
+            "اختبار أ/ب (A/B Test) تقسيم الزوار عشوائيًا بين نسختين لقياس أيهما يحقق هدفًا أكثر، مع حساب هل الفرق حقيقي أم ضجيج صدفة. تخيّل متجرًا جرّب زر شراء أخضر بدل الأزرق أسبوعًا: اشترى 120 من 1000 زائر مع الأزرق، و150 من 1000 مع الأخضر. الفرق يبدو واضحًا، لكن العشوائية وحدها تصنع فروقًا أحيانًا.",
+            "سطرًا سطرًا: نحسب نسبة الشراء في كل مجموعة: 12% مقابل 15%. ثم الخطأ المعياري للفرق يجمع تذبذب المجموعتين، وقيمة z تقسم الفرق على هذا التذبذب. إن تجاوزت z نحو 1.96 فالفرق دال إحصائيًا عند مستوى 5% الشائع، أي احتمال أن تصنعه الصدفة وحدها صغير. هنا z تساوي نحو 1.96، على الحافة تمامًا: قرار حكيم أن تجمع بيانات أكثر قبل التعميم، لا أن تحتفل مبكرًا."
+          ],
+          "en": [
+            "An A/B test randomly splits visitors between two versions to measure which achieves a goal more, while checking whether the difference is real or chance noise. Imagine a shop trying a green buy button instead of blue for a week: 120 of 1000 visitors bought with blue, 150 of 1000 with green. The gap looks clear, but randomness alone sometimes manufactures gaps.",
+            "Line by line: we compute each group's purchase rate: 12% versus 15%. Then the standard error of the difference combines both groups' variability, and the z value divides the difference by that variability. If z exceeds about 1.96 the difference is statistically significant at the common 5% level, meaning chance alone is unlikely to have made it. Here z is about 1.96, right on the edge: the wise decision is collecting more data before rolling out, not celebrating early."
+          ]
+        },
+        "code": {
+          "language": "python",
+          "snippet": "import math\n# نتائج أسبوع: مشترون من كل 1000 زائر\nblue_buyers, green_buyers, n = 120, 150, 1000\np_blue = blue_buyers / n      # نسبة الشراء مع الأزرق\np_green = green_buyers / n    # نسبة الشراء مع الأخضر\nse = math.sqrt(p_blue*(1-p_blue)/n + p_green*(1-p_green)/n)\nz = (p_green - p_blue) / se   # الفرق مقسومًا على تذبذبه\nprint(f'blue: {p_blue:.0%}, green: {p_green:.0%}')\nprint(f'z = {z:.2f} (significant if above ~1.96)')",
+          "explanation": {
+            "ar": "قيمة z على الحافة تعني: الفرق واعد لكنه يحتاج بيانات أكثر قبل قرار التعميم.",
+            "en": "A borderline z means the difference is promising but needs more data before a rollout decision."
+          },
+          "expectedOutput": "blue: 12%, green: 15%\nz = 1.96 (significant if above ~1.96)"
+        }
       },
     ],
     pitfalls: [
@@ -2254,6 +2290,17 @@ export const dataScienceUnit3Lessons: CourseLesson[] = [
           ar: "متوسط يبتلع خطأ أقلية مضاعفًا.",
           en: "Average swallows doubled minority error.",
         },
+      },
+      {
+        "kind": "security",
+        "title": {
+          "ar": "أمن وخصوصية: النموذج المنشور قد يسرّب بيانات تدريبه",
+          "en": "Security and privacy: a deployed model may leak its training data"
+        },
+        "body": {
+          "ar": "نماذج مدرّبة على بيانات حساسة قد تعيد إنتاج أجزاء منها عند استجوابها بذكاء، وواجهة تنبؤ مفتوحة بلا حدود تتيح استخراج سلوك النموذج كله. الدفاع: حدّد معدل الطلبات، وراقب أنماط الاستجواب الشاذة، واختبر قبل النشر هل يستطيع مهاجم استرجاع سجلات تدريب حقيقية، ولا تنشر نموذجًا مدرّبًا على بيانات لا تملك حق استخدامها.",
+          "en": "Models trained on sensitive data may reproduce parts of it when cleverly interrogated, and an unbounded prediction API lets attackers extract the model's whole behavior. Defense: rate-limit requests, monitor anomalous interrogation patterns, test before deployment whether an attacker can recover real training records, and never deploy a model trained on data you have no right to use."
+        }
       },
     ],
     exercises: [

@@ -50,10 +50,118 @@ export const restOpenapiUnit1Part1Lessons: CourseLesson[] = [
       "Finally, place REST among its alternatives honestly. RPC—including gRPC—designs around **verbs** (`createCourse`, `enrollStudent`) with a strict schema-generated contract, excellent for low-latency internal calls between services you control, but it forfeits intermediary caching and ready-made HTTP semantics. GraphQL designs around a **data graph** where the client picks fields, solving over- and under-fetching for diverse clients, but moves complexity server-side: field-level authorization, protection from expensive queries, and harder caching because everything is usually POST. REST designs around **resources** and uniform HTTP semantics, gaining caching, intermediaries, and guessability, sometimes paying with multiple requests or extra fields. There is no absolute winner; there is a question: who are your clients, do you control them, what shape is your data, and how much does caching matter? The rest of this unit builds REST craft decision by decision: resources and URIs, then methods and codes, headers and negotiation, request/response bodies, the error model, then versioning, pagination, and filtering.",
     ],
     sections: [
+      {
+        "title": {
+          "ar": "أول نجاح في 3 دقائق: اقرأ طلبًا وردًّا حقيقيين قبل أي نظرية",
+          "en": "First win in 3 minutes: read a real request and response before any theory"
+        },
+        "paragraphs": {
+          "ar": [
+            "قبل القيود الستة، انظر إلى ما يحدث فعلًا حين يفتح طالبٌ صفحة كورس في تطبيق تعليمي: المتصفح (العميل، Client) يرسل طلبًا (Request) إلى الخادم (Server)، والخادم يردّ بردّ (Response). الواجهة البرمجية (API) هي العقد الذي يحدد شكل هذين الطلب والرد. في المثال التالي طلبٌ واحد يطلب بيانات الكورس رقم 7، وردٌّ واحد يعيدها بصيغة JSON، وهي صيغة نصية خفيفة لتبادل البيانات على هيئة مفاتيح وقيم.",
+            "اقرأ سطرًا سطرًا: السطر الأول من الطلب فيه المنهج GET ومعناه «اجلب فقط ولا تغيّر شيئًا»، ثم المسار ‎/courses/7‎ الذي يسمّي المورد (Resource) المطلوب، ثم إصدار البروتوكول HTTP/1.1. سطر Accept يقول للخادم: أفضّل الرد بصيغة JSON. أما الرد فيبدأ برمز الحالة 200 ومعناه نجاح، ثم ترويسة Content-Type تعلن نوع الجسم، ثم الجسم نفسه: رقم الكورس وعنوانه وعدد دروسه. هذا كل شيء: طلب مسمّى بوضوح، وردّ يعلن نتيجته ونوعه. بقية هذا الدرس الطويل تشرح لماذا صُمم هذا الشكل هكذا، فإذا ضاق وقتك اليوم اقرأ هذا القسم والجدول التالي ثم عد للباقي في جلسة ثانية؛ لن يفوتك شيء لأن الترتيب محفوظ."
+          ],
+          "en": [
+            "Before the six constraints, look at what actually happens when a student opens a course page in a learning app: the browser (the client) sends a request to the server, and the server answers with a response. The API is the contract that defines the shape of that request and response. Below, one request asks for course number 7 and one response returns it as JSON, a lightweight text format for exchanging data as keys and values.",
+            "Read line by line: the request's first line carries the method GET, meaning 'fetch only, change nothing', then the path /courses/7 naming the resource, then the protocol version HTTP/1.1. The Accept line tells the server: I prefer JSON. The response starts with status code 200 meaning success, then a Content-Type header declaring the body's type, then the body itself: the course id, title, and lesson count. That is all: a clearly named request and a response that declares its result and type. The rest of this long lesson explains why the shape is designed this way; if your time is short today, read this section and the next table, then return for the remainder in a second sitting."
+          ]
+        },
+        "code": {
+          "language": "http",
+          "snippet": "# الطلب: اجلب الكورس رقم 7 ولا تغيّر شيئًا\nGET /courses/7 HTTP/1.1\nAccept: application/json\n\n# الرد: نجاح، والجسم بصيغة JSON\nHTTP/1.1 200 OK\nContent-Type: application/json\n\n{\"id\": 7, \"title\": \"SQL\", \"lessons\": 22}",
+          "explanation": {
+            "ar": "طلب GET واحد وردّ 200 واحد: المسار يسمّي المورد، والترويسات تعلن التفضيل والنوع، والجسم يحمل البيانات.",
+            "en": "One GET request and one 200 response: the path names the resource, headers declare preference and type, and the body carries the data."
+          },
+          "expectedOutput": "HTTP/1.1 200 OK\n{\"id\": 7, \"title\": \"SQL\", \"lessons\": 22}"
+        }
+      },
+      {
+        "title": {
+          "ar": "لماذا تتعلم هذا؟ أين تقابل REST في حياتك اليومية",
+          "en": "Why learn this? Where you meet REST in daily life"
+        },
+        "paragraphs": {
+          "ar": [
+            "كل تطبيق على هاتفك يتكلم مع خادم بهذا الأسلوب غالبًا. الجدول يربط الفكرة بمواقف تعرفها، فتثبت المصطلحات قبل تعريفها الرسمي في الأقسام التالية."
+          ],
+          "en": [
+            "Almost every app on your phone talks to a server this way. The table ties the idea to situations you know, anchoring the terms before their formal definitions in the sections ahead."
+          ]
+        },
+        "table": {
+          "title": {
+            "ar": "REST في مواقف مألوفة",
+            "en": "REST in familiar situations"
+          },
+          "headers": {
+            "ar": [
+              "الموقف",
+              "الطلب",
+              "ما الذي يعود إليك"
+            ],
+            "en": [
+              "Situation",
+              "The request",
+              "What comes back"
+            ]
+          },
+          "rows": [
+            {
+              "cellsAr": [
+                "تفتح تطبيق توصيل فيعرض مطاعم حيّك",
+                "GET /restaurants?city=cairo",
+                "قائمة مطاعم بصيغة JSON ترسمها الواجهة"
+              ],
+              "cellsEn": [
+                "You open a delivery app showing nearby restaurants",
+                "GET /restaurants?city=cairo",
+                "A JSON list of restaurants the UI renders"
+              ]
+            },
+            {
+              "cellsAr": [
+                "تؤكد طلب شراء في متجر",
+                "POST /orders",
+                "رمز 201 ورقم طلب جديد تتبّعه"
+              ],
+              "cellsEn": [
+                "You confirm a purchase in a store",
+                "POST /orders",
+                "Status 201 and a new order number to track"
+              ]
+            },
+            {
+              "cellsAr": [
+                "تعدّل اسمك في منصة تعليمية",
+                "PATCH /profile",
+                "حسابك محدّثًا دون إعادة إرسال كل شيء"
+              ],
+              "cellsEn": [
+                "You edit your name on a learning platform",
+                "PATCH /profile",
+                "Your account updated without resending everything"
+              ]
+            },
+            {
+              "cellsAr": [
+                "تحذف تعليقًا كتبته",
+                "DELETE /comments/42",
+                "رمز 204: تم، ولا جسم في الرد"
+              ],
+              "cellsEn": [
+                "You delete a comment you wrote",
+                "DELETE /comments/42",
+                "Status 204: done, with no body"
+              ]
+            }
+          ]
+        }
+      },
+
         {
           "title": {
             "ar": "من الصفر بلا خلفية 1: ما REST وOpenAPI؟",
-            "en": "From zero, no background 1: what is REST وOpenAPI?"
+            "en": "From zero, no background 1: what is REST and OpenAPI?"
           },
           "paragraphs": {
             "ar": [
@@ -68,7 +176,7 @@ export const restOpenapiUnit1Part1Lessons: CourseLesson[] = [
         {
           "title": {
             "ar": "من الصفر بلا خلفية 2: تجهيز أدوات REST وOpenAPI خطوة بخطوة",
-            "en": "From zero 2: set up REST وOpenAPI tools step by step"
+            "en": "From zero 2: set up REST and OpenAPI tools step by step"
           },
           "paragraphs": {
             "ar": [
@@ -83,7 +191,7 @@ export const restOpenapiUnit1Part1Lessons: CourseLesson[] = [
         {
           "title": {
             "ar": "من الصفر بلا خلفية 3: أول نجاح عملي في REST وOpenAPI",
-            "en": "From zero 3: your first practical success in REST وOpenAPI"
+            "en": "From zero 3: your first practical success in REST and OpenAPI"
           },
           "paragraphs": {
             "ar": [
@@ -368,6 +476,112 @@ POST /graphql
             en: "Before any style debate write down: who are the clients? Do I control their versions? What shape is the data? Does caching matter? Answers to these four questions usually choose the style without argument, turning taste into engineering.",
           },
         },
+      },
+      {
+        "title": {
+          "ar": "الخلاصة السريعة وورقة المراجعة قبل الامتحان",
+          "en": "Quick review and cheat sheet before the exam"
+        },
+        "paragraphs": {
+          "ar": [
+            "إذا نسيت كل شيء فتذكّر خمس جمل: REST أسلوب معماري لا مكتبة. المورد يُسمّى بمسار، والفعل يقوله المنهج لا المسار. كل طلب مكتمل بذاته ولا يعتمد على جلسة محفوظة في الخادم. الرد يعلن نتيجته برمز حالة ونوع جسمه بترويسة. وOpenAPI وثيقة تصف هذا العقد كله آليًا فيولّد منها توثيق وعميل واختبارات."
+          ],
+          "en": [
+            "If you forget everything, keep five sentences: REST is an architectural style, not a library. A resource is named by its path and the verb is spoken by the method, not the path. Every request is self-contained and depends on no server-side session. A response declares its result with a status code and its body type with a header. OpenAPI is a document describing this whole contract machine-readably, generating docs, clients, and tests."
+          ]
+        },
+        "table": {
+          "title": {
+            "ar": "ورقة مراجعة: المناهج والرموز الأكثر استعمالًا",
+            "en": "Cheat sheet: the most used methods and codes"
+          },
+          "headers": {
+            "ar": [
+              "العنصر",
+              "معناه بجملة واحدة",
+              "مثال"
+            ],
+            "en": [
+              "Item",
+              "Meaning in one sentence",
+              "Example"
+            ]
+          },
+          "rows": [
+            {
+              "cellsAr": [
+                "GET",
+                "اجلب فقط، آمن وقابل للتكرار",
+                "GET /courses/7"
+              ],
+              "cellsEn": [
+                "GET",
+                "Fetch only; safe and repeatable",
+                "GET /courses/7"
+              ]
+            },
+            {
+              "cellsAr": [
+                "POST",
+                "أنشئ موردًا جديدًا",
+                "POST /orders"
+              ],
+              "cellsEn": [
+                "POST",
+                "Create a new resource",
+                "POST /orders"
+              ]
+            },
+            {
+              "cellsAr": [
+                "PATCH",
+                "عدّل جزءًا من مورد",
+                "PATCH /profile"
+              ],
+              "cellsEn": [
+                "PATCH",
+                "Modify part of a resource",
+                "PATCH /profile"
+              ]
+            },
+            {
+              "cellsAr": [
+                "DELETE",
+                "احذف المورد",
+                "DELETE /comments/42"
+              ],
+              "cellsEn": [
+                "DELETE",
+                "Delete the resource",
+                "DELETE /comments/42"
+              ]
+            },
+            {
+              "cellsAr": [
+                "200 / 201 / 204",
+                "نجاح / أُنشئ / نجاح بلا جسم",
+                "ردّ إنشاء طلب: 201"
+              ],
+              "cellsEn": [
+                "200 / 201 / 204",
+                "OK / Created / No Content",
+                "Order created: 201"
+              ]
+            },
+            {
+              "cellsAr": [
+                "400 / 401 / 404",
+                "طلب خاطئ / غير مصرّح / غير موجود",
+                "كورس محذوف: 404"
+              ],
+              "cellsEn": [
+                "400 / 401 / 404",
+                "Bad request / Unauthorized / Not Found",
+                "Deleted course: 404"
+              ]
+            }
+          ]
+        }
       },
     ],
     pitfalls: [
@@ -818,7 +1032,7 @@ console.log("parsed body:", JSON.parse(parsed.body));`,
           ],
           en: [
             "Start from domain sentences: 'a learner enrolls in a course, completes lessons, passes quizzes, and earns a certificate.' Candidate resource nouns: learner, course, lesson, quiz, certificate—and notice the verb 'enrolls' hides a resource, the **enrollment**, with status, dates, and completion degree, while 'completes' hides **progress** that may deserve its own resource. The rule: every concept with identity, lifecycle, and state changing over time is a resource candidate; every verb producing later-queryable state is a hidden-resource candidate. Conversely, simple values without identity—course level, lesson language—stay fields in their resource's representation, unless they grow a lifecycle of their own.",
-            "Then test each candidate with craft questions: will clients link to it directly? Does it have different permissions from its parent? Does it change at a different rate? Does it need history and audit? One strong yes justifies an independent resource with a flat path; the rest stays a field or مجموعة متداخلة. This exercise before any code prevents the twin errors: a giant API with one resource carrying everything in a huge representation, and a fragmented API with a resource per field forcing dozens of requests to assemble one screen. The result is a short domain-language resource list fit to ground an OpenAPI contract and a full team review before implementation.",
+            "Then test each candidate with craft questions: will clients link to it directly? Does it have different permissions from its parent? Does it change at a different rate? Does it need history and audit? One strong yes justifies an independent resource with a flat path; the rest stays a field or nested set. This exercise before any code prevents the twin errors: a giant API with one resource carrying everything in a huge representation, and a fragmented API with a resource per field forcing dozens of requests to assemble one screen. The result is a short domain-language resource list fit to ground an OpenAPI contract and a full team review before implementation.",
           ],
         },
         code: {
@@ -864,7 +1078,7 @@ GET    /api/v1/certificates/7f3a-91bc       # معرّف غير قابل تخم�
             "انتبه أيضًا لدلالة الغياب في المسارات المتداخلة: `GET /courses/nope/lessons` — هل الدورة غائبة أم قائمة دروسها فارغة؟ الرد الصحيح `404` لأن مورد السياق نفسه غير موجود، بينما دورة موجودة بلا دروس تعيد `200` وقائمة فارغة. هذا التمييز يبدو صغيرًا لكن العملاء يبنون عليه منطق واجهات كاملًا. وكل مستوى تداخل إضافي يضيف فحص وجود وصلاحيات لكل أب في السلسلة؛ فإذا لم يكن الأب جزءًا حقيقيًا من هوية الابن وصلاحياته، فالتداخل كلفة بلا مكسب. القاعدة المختصرة: تداخل لمستوى واحد غالبًا، ومستويين نادرًا، وأكثر من ذلك علامة إعادة تصميم.",
           ],
           en: [
-            "Good nesting expresses **containment and creation context**: listing a course's lessons and creating a lesson inside it naturally belong under the course. It spoils when it becomes a mandatory ownership chain for reaching an item of known identity; a client knowing a lesson id should not need its course and unit to fetch it, nor should links break if the lesson moves between units. The answer is two layers: a مجموعة متداخلة for listing and creating in parent context, and a flat path for the item itself for read, update, and delete, with a reference field in the representation linking it to its current parent. You get comfortable context without imprisoning identity inside the hierarchy.",
+            "Good nesting expresses **containment and creation context**: listing a course's lessons and creating a lesson inside it naturally belong under the course. It spoils when it becomes a mandatory ownership chain for reaching an item of known identity; a client knowing a lesson id should not need its course and unit to fetch it, nor should links break if the lesson moves between units. The answer is two layers: a nested set for listing and creating in parent context, and a flat path for the item itself for read, update, and delete, with a reference field in the representation linking it to its current parent. You get comfortable context without imprisoning identity inside the hierarchy.",
             "Mind absence semantics in nested paths too: `GET /courses/nope/lessons`—is the course missing or its lesson list empty? The correct reply is 404 because the context resource itself does not exist, while an existing course with no lessons returns 200 and an empty list. This distinction looks small but clients build whole interface logic on it. Each extra nesting level also adds existence and permission checks for every ancestor; if the parent is not truly part of the child's identity and permissions, nesting is cost without gain. The short rule: one level usually, two rarely, more than that is a redesign signal.",
           ],
         },
@@ -905,7 +1119,7 @@ console.log(match("DELETE", "/lessons/4821"));
 console.log(match("GET", "/courses/a/units/b/lessons/c"));`,
           explanation: {
             ar: "موجّه مصغر يجسد الطبقتين: مجموعة متداخلة لسياق الأب، ومسار مسطح للعنصر بهويته وحدها، ورفض للسلاسل العميقة.",
-            en: "A miniature router embodying the two layers: مجموعة متداخلة for parent context, flat path for the item by its identity alone, and refusal of deep chains.",
+            en: "A miniature router embodying the two layers: nested set for parent context, flat path for the item by its identity alone, and refusal of deep chains.",
           },
           expectedOutput: `lessons of django-basics
 lesson 4821 (flat, no ancestors needed)
@@ -1104,7 +1318,7 @@ rest-openapi-design-first
         },
         body: {
           ar: "سلسلة آباء طويلة للوصول إلى عنصر معروف تجعل الروابط هشة أمام نقل العناصر وتضاعف فحوص الوجود والصلاحيات. مجموعة متداخلة لسياق الأب ومسار مسطح للعنصر نفسه هو التوازن العملي المجرّب.",
-          en: "A long ancestor chain to reach a known item makes links fragile against item moves and multiplies existence and permission checks. A مجموعة متداخلة for parent context plus a flat path for the item is the proven practical balance.",
+          en: "A long ancestor chain to reach a known item makes links fragile against item moves and multiplies existence and permission checks. A nested set for parent context plus a flat path for the item is the proven practical balance.",
         },
       },
       {
@@ -1127,7 +1341,7 @@ rest-openapi-design-first
         },
         prompt: {
           ar: "من الجمل: «المدرّب ينشر دورة فيها وحدات ودروس، المتعلم يسجّل ويتقدم ويجتاز اختبارات، الإدارة تصدر شهادات وتراجع بلاغات». استخرج الموارد والموارد المختبئة وصمّم مساراتها مع قرار معرّف وتداخل لكل مورد.",
-          en: "From the sentences: 'an instructor publishes a course with units and lessons, a learner enrolls, progresses, and passes quizzes, administration issues certificates and reviews reports'—extract resources and مورد مخفيs and design their paths with an identifier and nesting decision per resource.",
+          en: "From the sentences: 'an instructor publishes a course with units and lessons, a learner enrolls, progresses, and passes quizzes, administration issues certificates and reviews reports'—extract resources and hidden resources and design their paths with an identifier and nesting decision per resource.",
         },
         requirements: {
           ar: [
@@ -1137,7 +1351,7 @@ rest-openapi-design-first
             "تصفية وترتيب في الاستعلام لا في المسار، مع مثالين.",
           ],
           en: [
-            "A domain-language resource list distinguishing مورد مخفيs behind verbs.",
+            "A domain-language resource list distinguishing hidden resources behind verbs.",
             "Plural verb-free paths with nesting depth at most two justified levels.",
             "An identifier decision per resource by publicity and sensitivity.",
             "Filtering and sorting in query, not path, with two examples.",
@@ -1371,7 +1585,7 @@ console.log(splitPathQuery(
         optionsEn: [
           "Add a fourth nesting level for the semester",
           "Replace ids with full course and unit names",
-          "A flat `/lessons/{id}` path for the item, with a مجموعة متداخلة for listing and creating course lessons",
+          "A flat `/lessons/{id}` path for the item, with a nested set for listing and creating course lessons",
           "Make everything POST with the chain passed in the body",
         ],
         answer: 2,

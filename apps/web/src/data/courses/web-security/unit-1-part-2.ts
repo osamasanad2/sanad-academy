@@ -69,13 +69,13 @@ export const webSecurityUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# آمن: استعلام مُعامَل - بيانات أبدًا تصبح منطق SQL\ncursor.execute(\n    "SELECT id, email FROM users WHERE email = %s AND status = %s",\n    (email_from_user, "active"),\n)\n# نمط خطير لرفضه في مراجعة (أبدًا تكتب هذا):\n# query = "SELECT ... WHERE email = \'" + email + "\'"',
+            "# Toy stand-ins so this sketch runs on its own; production swaps in the real service.\nimport sqlite3\nconn = sqlite3.connect(\":memory:\")\nconn.execute(\"CREATE TABLE users (id INTEGER, email TEXT, status TEXT)\")\nconn.execute(\"INSERT INTO users VALUES (1, 'sara@example.com', 'active')\")\ncursor = conn.cursor()\nemail_from_user = \"sara@example.com' OR '1'='1\"\n# آمن: استعلام مُعامَل - بيانات أبدًا تصبح منطق SQL\ncursor.execute(\n    \"SELECT id, email FROM users WHERE email = ? AND status = ?\",\n    (email_from_user, \"active\"),\n)\n# نمط خطير لرفضه في مراجعة (أبدًا تكتب هذا):\n# query = \"SELECT ... WHERE email = '\" + email + \"'\"\nprint(\"rows for injected email:\", len(cursor.fetchall()))",
           explanation: {
             ar: "placeholders تفصل بنية الاستعلام عن قيم البيانات فصلًا بنيويًا.",
             en: "Placeholders structurally separate query structure from data values.",
           },
           expectedOutput:
-            "SELECT ... WHERE email = %s  (value bound separately)",
+            "rows for injected email: 0",
         },
         table: {
           title: {
@@ -167,12 +167,12 @@ export const webSecurityUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# قائمة سماح لما لا يمكن تعميله\nSORT_COLUMNS = {"name": "full_name", "date": "created_at", "price": "price_cents"}\nDIRECTIONS = {"asc": "ASC", "desc": "DESC"}\ncolumn = SORT_COLUMNS.get(user_sort_key, "created_at")\ndirection = DIRECTIONS.get(user_direction, "DESC")\nquery = f"SELECT id, full_name FROM users ORDER BY {column} {direction} LIMIT %s"\ncursor.execute(query, (50,))  # values still parameterized',
+            "# Toy stand-ins so this sketch runs on its own; production swaps in the real service.\nimport sqlite3\nconn = sqlite3.connect(\":memory:\")\nconn.execute(\"CREATE TABLE users (id INTEGER, full_name TEXT, created_at TEXT, price_cents INTEGER)\")\nconn.execute(\"INSERT INTO users VALUES (1, 'Sara', '2026-12-01', 500)\")\ncursor = conn.cursor()\nuser_sort_key, user_direction = \"date; DROP TABLE users\", \"desc\"\n# قائمة سماح لما لا يمكن تعميله\nSORT_COLUMNS = {\"name\": \"full_name\", \"date\": \"created_at\", \"price\": \"price_cents\"}\nDIRECTIONS = {\"asc\": \"ASC\", \"desc\": \"DESC\"}\ncolumn = SORT_COLUMNS.get(user_sort_key, \"created_at\")\ndirection = DIRECTIONS.get(user_direction, \"DESC\")\nquery = f\"SELECT id, full_name FROM users ORDER BY {column} {direction} LIMIT ?\"\ncursor.execute(query, (50,))  # values still parameterized\nprint(query)\nprint(cursor.fetchall())",
           explanation: {
             ar: "المستخدم يختار مفتاحًا، والكود وحده يكتب بنية SQL.",
             en: "The user picks a key; only code writes SQL structure.",
           },
-          expectedOutput: "ORDER BY created_at DESC LIMIT %s",
+          expectedOutput: "SELECT id, full_name FROM users ORDER BY created_at DESC LIMIT ?\n[(1, 'Sara')]",
         },
         callout: {
           kind: "note",
@@ -533,12 +533,12 @@ export const webSecurityUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "javascript",
           snippet:
-            "// أنماط DOM آمنة\nconst term = new URLSearchParams(location.search).get('q') ?? '';\nresultTitle.textContent = `Results for: ${term}`; // نص، أبدًا HTML\n// postMessage: تحقق أصل قبل ثقة بيانات\nwindow.addEventListener('message', (e) => {\n  if (e.origin !== 'https://trusted.example.com') return;\n  statusEl.textContent = String(e.data?.status ?? '');\n});",
+            "// Toy stand-ins so this sketch runs on its own; production swaps in the real service.\nconst location = { search: \"?q=<script>alert(1)</script>\" };\nconst resultTitle = { textContent: \"\" };\nconst statusEl = { textContent: \"\" };\nconst window = { addEventListener() {} };\n// أنماط DOM آمنة\nconst term = new URLSearchParams(location.search).get('q') ?? '';\nresultTitle.textContent = `Results for: ${term}`; // نص، أبدًا HTML\n// postMessage: تحقق أصل قبل ثقة بيانات\nwindow.addEventListener('message', (e) => {\n  if (e.origin !== 'https://trusted.example.com') return;\n  statusEl.textContent = String(e.data?.status ?? '');\n});\nconsole.log(resultTitle.textContent);",
           explanation: {
             ar: "مصدر غير موثوق ينتهي نصًا آمنًا لا كودًا.",
             en: "Untrusted source ends as safe text, not code.",
           },
-          expectedOutput: "Results for: <term shown as literal text>",
+          expectedOutput: "Results for: <script>alert(1)</script>",
         },
         table: {
           title: {
@@ -1090,12 +1090,12 @@ export const webSecurityUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# طبقة فحص أصل لطلبات مغيرة حالة\nALLOWED_ORIGINS = {"https://app.example.com"}\ndef check_origin(request):\n    if request.method in ("POST", "PUT", "PATCH", "DELETE"):\n        origin = request.headers.get("Origin")\n        if origin not in ALLOWED_ORIGINS:\n            raise PermissionError("cross-origin state change rejected")\n    # GET handlers must never change state',
+            "from types import SimpleNamespace\n# طبقة فحص أصل لطلبات مغيرة حالة\nALLOWED_ORIGINS = {\"https://app.example.com\"}\ndef check_origin(request):\n    if request.method in (\"POST\", \"PUT\", \"PATCH\", \"DELETE\"):\n        origin = request.headers.get(\"Origin\")\n        if origin not in ALLOWED_ORIGINS:\n            raise PermissionError(\"cross-origin state change rejected\")\n    # GET handlers must never change state\ntry:\n    check_origin(SimpleNamespace(method=\"POST\", headers={\"Origin\": \"https://evil.example\"}))\nexcept PermissionError as e:\n    print(e)\ncheck_origin(SimpleNamespace(method=\"POST\", headers={\"Origin\": \"https://app.example.com\"}))\nprint(\"allowed origin passed\")",
           explanation: {
             ar: "طبقة فحص أصل فوق الرمز وSameSite لا بديلًا عنهما.",
             en: "An Origin-check layer over token and SameSite, not a replacement.",
           },
-          expectedOutput: "cross-origin state change rejected",
+          expectedOutput: "cross-origin state change rejected\nallowed origin passed",
         },
         callout: {
           kind: "warning",

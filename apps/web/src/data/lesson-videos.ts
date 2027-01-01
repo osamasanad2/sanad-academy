@@ -21,16 +21,35 @@ export const lessonVideos: Record<string, Record<string, string>> = {
   "mini-automation": {},
   "mini-ai-design": {},
   html: {
-    "basic-html-syntax": "2fNawCDNUQQ",
-    "document-metadata": "Cq4PFMfXxYw",
-    "headings-paragraphs": "kGodNT9k3Fc",
-    "emphasis-importance": "veqNKrVVJQc",
+    "basic-html-syntax": "ea5APH-mC90",
+    "document-metadata": "aKjsqlS6QQc",
+    "headings-paragraphs": "4icwzBCNLmI",
+    "emphasis-importance": "-kMI35GGa5Q",
     lists: "XZnBeFd5gRM",
     links: "FmCuEUP9Z9M",
     images: "u9OXYZkhWvo",
     tables: "w5MW4Tyag5k",
     "forms-buttons": "lRFvxBELQBM",
     "document-semantics": "3VyikVqCAXY",
+  },
+  // Extended practical versions, scheduled daily 12:00 Cairo:
+  // CSS 1-4 2027-01-05..08, JavaScript 1-3 2027-01-09..11,
+  // Git/GitHub 1-3 2027-01-12..14 (release gates below).
+  css: {
+    "css-fundamentals": "GtxTxA3sqPk",
+    selectors: "tAZDuvco-oE",
+    "box-model": "i9lKla7PvNs",
+    "flexbox-grid": "ZHSSYkI2Rk8",
+  },
+  javascript: {
+    "js-basics": "LugaIu11NJA",
+    "type-coercion-equality": "M-bm_ZgaXg4",
+    "operators-control-flow": "JqwwjxKsr9E",
+  },
+  "git-github": {
+    "git-mental-model-objects": "3WoAr-ahp84",
+    "git-setup-first-repo": "-PGgbsFlFKY",
+    "git-staging-commits": "RJEo0uGWa_I",
   },
   // Networking: intro + lessons 1-21 uploaded to YouTube (playlist
   // PLAKQ04N6RJEI), currently unlisted pending gradual public release.
@@ -92,53 +111,34 @@ export const lessonVideos: Record<string, Record<string, string>> = {
 // (a scheduled YouTube video is private until its release); from the
 // release time the player appears automatically. Courses/lessons without
 // an entry are already public or unlisted and show the player immediately.
-// Networking intro is public; lessons release daily 14:00 Cairo
-// 2026-12-31..2027-01-20. Cybersecurity intro releases 2026-12-31 20:00,
-// lessons daily 20:00 Cairo 2027-01-01..2027-01-18.
+// Extended lessons release daily 12:00 Cairo: HTML 1-4
+// 2027-01-01..04, CSS 1-4 2027-01-05..08, JavaScript 1-3
+// 2027-01-09..11, Git/GitHub 1-3 2027-01-12..14.
+// Networking and Cybersecurity videos are
+// unlisted (not scheduled), so they have no release gate and the
+// player shows immediately.
 export const lessonVideoReleaseAt: Record<string, Record<string, string>> = {
-  "networking-fundamentals": {
-    "networking-mental-model": "2026-12-31T14:00:00+02:00",
-    "osi-tcp-ip-layers": "2027-01-01T14:00:00+02:00",
-    "ethernet-mac-arp": "2027-01-02T14:00:00+02:00",
-    "ipv4-addressing": "2027-01-03T14:00:00+02:00",
-    "subnetting-cidr": "2027-01-04T14:00:00+02:00",
-    "vlsm-address-planning": "2027-01-05T14:00:00+02:00",
-    "unit-1-lan-design-project": "2027-01-06T14:00:00+02:00",
-    "tcp-udp-ports-sockets": "2027-01-07T14:00:00+02:00",
-    "dns-deep-dive": "2027-01-08T14:00:00+02:00",
-    "dhcp-address-assignment": "2027-01-09T14:00:00+02:00",
-    "http-https-tls": "2027-01-10T14:00:00+02:00",
-    "routing-switching-vlans": "2027-01-11T14:00:00+02:00",
-    "nat-pat-port-forwarding": "2027-01-12T14:00:00+02:00",
-    "unit-2-services-lab-project": "2027-01-13T14:00:00+02:00",
-    "wifi-wireless-networks": "2027-01-14T14:00:00+02:00",
-    "vpn-remote-access": "2027-01-15T14:00:00+02:00",
-    "ipv6-fundamentals": "2027-01-16T14:00:00+02:00",
-    "network-diagnostics-tools": "2027-01-17T14:00:00+02:00",
-    "wireshark-packet-analysis": "2027-01-18T14:00:00+02:00",
-    "cloud-networking-vpc": "2027-01-19T14:00:00+02:00",
-    "capstone-network-lab": "2027-01-20T14:00:00+02:00",
+  html: {
+    "basic-html-syntax": "2027-01-01T12:00:00+02:00",
+    "document-metadata": "2027-01-02T12:00:00+02:00",
+    "headings-paragraphs": "2027-01-03T12:00:00+02:00",
+    "emphasis-importance": "2027-01-04T12:00:00+02:00",
   },
-  "cybersecurity-foundations": {
-    "intro": "2026-12-31T20:00:00+02:00",
-    "cia-triad-security-mindset": "2027-01-01T20:00:00+02:00",
-    "threat-actors-attack-surface": "2027-01-02T20:00:00+02:00",
-    "malware-ransomware-defense": "2027-01-03T20:00:00+02:00",
-    "identity-passwords-mfa-passkeys": "2027-01-04T20:00:00+02:00",
-    "applied-cryptography-essentials": "2027-01-05T20:00:00+02:00",
-    "phishing-social-engineering": "2027-01-06T20:00:00+02:00",
-    "network-security-essentials": "2027-01-07T20:00:00+02:00",
-    "endpoint-os-hardening": "2027-01-08T20:00:00+02:00",
-    "web-app-security-basics": "2027-01-09T20:00:00+02:00",
-    "vulnerability-management-patching": "2027-01-10T20:00:00+02:00",
-    "data-protection-backup-privacy": "2027-01-11T20:00:00+02:00",
-    "logging-monitoring-detection": "2027-01-12T20:00:00+02:00",
-    "incident-response-playbooks": "2027-01-13T20:00:00+02:00",
-    "governance-risk-compliance": "2027-01-14T20:00:00+02:00",
-    "safe-security-lab-ethics": "2027-01-15T20:00:00+02:00",
-    "security-assessment-audit": "2027-01-16T20:00:00+02:00",
-    "cybersecurity-capstone-secure-org": "2027-01-17T20:00:00+02:00",
-    "cybersecurity-career-roadmap": "2027-01-18T20:00:00+02:00",
+  css: {
+    "css-fundamentals": "2027-01-05T12:00:00+02:00",
+    selectors: "2027-01-06T12:00:00+02:00",
+    "box-model": "2027-01-07T12:00:00+02:00",
+    "flexbox-grid": "2027-01-08T12:00:00+02:00",
+  },
+  javascript: {
+    "js-basics": "2027-01-09T12:00:00+02:00",
+    "type-coercion-equality": "2027-01-10T12:00:00+02:00",
+    "operators-control-flow": "2027-01-11T12:00:00+02:00",
+  },
+  "git-github": {
+    "git-mental-model-objects": "2027-01-12T12:00:00+02:00",
+    "git-setup-first-repo": "2027-01-13T12:00:00+02:00",
+    "git-staging-commits": "2027-01-14T12:00:00+02:00",
   },
 };
 

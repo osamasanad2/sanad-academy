@@ -776,7 +776,7 @@ console.log(deprecationStatus(
           ],
           en: [
             "Write a rule with no exceptions: no object is read, modified, or deleted by its identifier alone; the query itself is scoped by owner or permission (WHERE id = ? AND owner_id = current_user) or an explicit post-fetch check in the service layer covers sub-operations and nested paths (/courses/{id}/lessons/{lesson_id} checks lesson-belongs-to-course and requester permission together). Unguessable UUIDs reduce discovery but never replace authorization; an attacker obtaining one leaked identifier must hit the ownership check, not instant success. Unify the non-owner response: 404 hiding existence for sensitive objects or documented 403 where existence is known, testing both consistently so no information leaks via response or timing differences.",
-            "For functions, a declared permission table per operation in contract and code: required role or scope, رفض افتراضي for anything undeclared, and server-side enforcement in middleware or service layer unbypassable by direct call. Test systematically with a role-by-operation matrix: every sensitive operation as guest, ordinary user, admin, and missing-scope token; every object as owner, non-owner, and admin. These negative tests are worth more than many success tests because they prove doors are actually closed, not only that the happy path works.",
+            "For functions, a declared permission table per operation in contract and code: required role or scope, default deny for anything undeclared, and server-side enforcement in middleware or service layer unbypassable by direct call. Test systematically with a role-by-operation matrix: every sensitive operation as guest, ordinary user, admin, and missing-scope token; every object as owner, non-owner, and admin. These negative tests are worth more than many success tests because they prove doors are actually closed, not only that the happy path works.",
           ],
         },
         code: {
@@ -818,7 +818,7 @@ console.log(authorizeOperation("DELETE /admin/users/{id}", ["orders:read"]));
 console.log(authorizeOperation("GET /unknown", ["admin:users"])); // deny`,
           explanation: {
             ar: "استعلام مقيد بالمالك يرد `404` موحدًا لغير المالك، وجدول نطاقات لكل عملية برفض افتراضي لما لا إعلان له.",
-            en: "An owner-scoped query answering uniform 404 to non-owners, and a per-operation scope table with رفض افتراضي for anything undeclared.",
+            en: "An owner-scoped query answering uniform 404 to non-owners, and a per-operation scope table with default deny for anything undeclared.",
           },
           expectedOutput: `{ status: 200, body: { id: 'ord_1', total_cents: 4900 } }
 { status: 404, code: 'NOT_FOUND' }
@@ -935,53 +935,12 @@ components:
         },
         code: {
           language: "javascript",
-          snippet: `// رسم حارس SSRF لـURLs مقدمة عميل يجب خادم يجلبها.
-// كود إنتاج يحل DNS أيضًا ويفحص كل عنوان محلول،
-// يعيد فحص بعد إعادات توجيه، ويعمل على شبكة صادرة مقيدة.
-const dns = require("node:dns").promises;
-const net = require("node:net");
-
-const ALLOWED_HOSTS = new Set(["images.example.com", "cdn.example.com"]);
-
-function isPrivateIp(ip) {
-  if (net.isIPv4(ip)) {
-    const [a, b] = ip.split(".").map(Number);
-    return a === 10 || a === 127 || a === 0 ||
-      (a === 172 && b >= 16 && b <= 31) ||
-      (a === 192 && b === 168) ||
-      (a === 169 && b === 254); // رابط محلي شامل بيانات وصفية سحابية
-  }
-  const lower = ip.toLowerCase();
-  return lower === "::1" || lower.startsWith("fe80:") ||
-    lower.startsWith("fc") || lower.startsWith("fd");
-}
-
-async function assertFetchableUrl(rawUrl) {
-  const url = new URL(rawUrl); // يرمي على مدخل مشوّه
-  if (url.protocol !== "https:") throw new Error("scheme not allowed");
-  if (url.port && url.port !== "443") throw new Error("port not allowed");
-  if (!ALLOWED_HOSTS.has(url.hostname)) throw new Error("host not allowlisted");
-  const addresses = await dns.lookup(url.hostname, { all: true });
-  for (const { address } of addresses) {
-    if (isPrivateIp(address)) throw new Error("resolves to private address");
-  }
-  return url; // اجلب بمهلة وسقف حجم وإعادة فحص توجيه
-}
-
-// assertFetchableUrl("https://images.example.com/a.png")  -> ok
-// assertFetchableUrl("https://169.254.169.254/latest/")   -> host rejected
-// assertFetchableUrl("http://localhost/admin")            -> scheme/host rejected
-// قاعدة رفيقة حقن: استعلامات مُعامَلة فقط، مثل
-//   db.query("SELECT * FROM courses WHERE id = $1", [id])
-// أعمدة/اتجاهات فرز مختارة من قائمة سماح، أبدًا مستوفاة.`,
+          snippet: "// رسم حارس SSRF لـURLs مقدمة عميل يجب خادم يجلبها.\n// كود إنتاج يحل DNS أيضًا ويفحص كل عنوان محلول،\n// يعيد فحص بعد إعادات توجيه، ويعمل على شبكة صادرة مقيدة.\nimport dns from \"node:dns/promises\";\nimport net from \"node:net\";\n\nconst ALLOWED_HOSTS = new Set([\"images.example.com\", \"cdn.example.com\"]);\n\nfunction isPrivateIp(ip) {\n  if (net.isIPv4(ip)) {\n    const [a, b] = ip.split(\".\").map(Number);\n    return a === 10 || a === 127 || a === 0 ||\n      (a === 172 && b >= 16 && b <= 31) ||\n      (a === 192 && b === 168) ||\n      (a === 169 && b === 254); // رابط محلي شامل بيانات وصفية سحابية\n  }\n  const lower = ip.toLowerCase();\n  return lower === \"::1\" || lower.startsWith(\"fe80:\") ||\n    lower.startsWith(\"fc\") || lower.startsWith(\"fd\");\n}\n\nasync function assertFetchableUrl(rawUrl) {\n  const url = new URL(rawUrl); // يرمي على مدخل مشوّه\n  if (url.protocol !== \"https:\") throw new Error(\"scheme not allowed\");\n  if (url.port && url.port !== \"443\") throw new Error(\"port not allowed\");\n  if (!ALLOWED_HOSTS.has(url.hostname)) throw new Error(\"host not allowlisted\");\n  const addresses = await dns.lookup(url.hostname, { all: true });\n  for (const { address } of addresses) {\n    if (isPrivateIp(address)) throw new Error(\"resolves to private address\");\n  }\n  return url; // اجلب بمهلة وسقف حجم وإعادة فحص توجيه\n}\n\n// assertFetchableUrl(\"https://images.example.com/a.png\")  -> ok\n// assertFetchableUrl(\"https://169.254.169.254/latest/\")   -> host rejected\n// assertFetchableUrl(\"http://localhost/admin\")            -> scheme/host rejected\n// قاعدة رفيقة حقن: استعلامات مُعامَلة فقط، مثل\n//   db.query(\"SELECT * FROM courses WHERE id = $1\", [id])\n// أعمدة/اتجاهات فرز مختارة من قائمة سماح، أبدًا مستوفاة.\nfor (const u of [\"https://169.254.169.254/latest/\", \"http://localhost/admin\"]) {\n  try { await assertFetchableUrl(u); console.log(u, \"allowed\"); }\n  catch (e) { console.log(u, \"rejected:\", e.message); }\n}",
           explanation: {
             ar: "حارس `SSRF` بقوائم سماح مخطط ومضيف ومنفذ وفحص عناوين محللة خاصة، وقاعدة حقن مرافقة: استعلامات معلمية وقوائم سماح لقيم الترتيب.",
             en: "An SSRF guard with scheme/host/port allowlists and resolved-private-address checks, plus the companion injection rule: parameterized queries and allowlists for sort values.",
           },
-          expectedOutput: `# URL صورة https مسموح -> جلب يتقدم بسقوف
-# بيانات وصفية سحابية / localhost / إدارة -> مرفوض قبل أي اتصال
-# مضيف عام يعيد توجيه داخليًا -> مرفوض عند إعادة فحص توجيه
-# مدخل فرز خارج قائمة سماح -> 422، أبدًا يصل نص SQL`,
+          expectedOutput: "https://169.254.169.254/latest/ rejected: host not allowlisted\nhttp://localhost/admin rejected: scheme not allowed",
         },
         table: {
           title: {
@@ -1037,7 +996,7 @@ async function assertFetchableUrl(rawUrl) {
               ],
               cellsEn: [
                 "Mass assignment and broken function auth",
-                "Narrow input rejecting server fields; per-operation scopes, رفض افتراضي",
+                "Narrow input rejecting server fields; per-operation scopes, default deny",
                 "is_admin=true answers 422; admin operation as ordinary role answers 403",
               ],
             },
@@ -1518,7 +1477,7 @@ console.log("after window ->", loginAttempt("learner@example.com|203.0.113.9", 1
             "ابدأ بشريحة عمودية واحدة كاملة قبل أي توسع: عملية تسليم امتحان مثلًا بعقدها الكامل ومخططاتها وردود أخطائها ومصادقتها وحد معدلها ومفتاح عدم تكرارها ومحاكاتها وثلاثة اختبارات عقد لها على الأقل (نجاح وملكية غيرك وإعادة بمفتاح نفسه). شريحة تثبت كل الطبقات مبكرًا تكشف صعوبات العقد والمحاكاة والاختبار وهي رخيصة، بينما عشر عمليات هيكلية بلا ضوابط تنهار عند أول مراجعة أمن. والجدول التالي حدود طبقات قابلة للفحص في مراجعة شيفرة وعقد معًا.",
           ],
           en: [
-            "Fix the specification before the contract: domain resources, relationships, and ownership (course, lessons, progress, exam, certificate), each resource's operations and permissions, at least one multi-step transactional operation (exam submission مصحح جانب خادم, saving an attempt, firing a certificate event on pass), and at least one signed webhook event. Draw layer boundaries: the OpenAPI contract as source of truth, a mock generated from or validated against it, contract tests calling the mock as a real client would, and decision docs beside the contract, not in team members' heads. Every inventoried operation has an owner, security scheme, rate-limit layer, and caching policy or a reason for its absence; an operation without declared decisions is a shadow surface from day one.",
+            "Fix the specification before the contract: domain resources, relationships, and ownership (course, lessons, progress, exam, certificate), each resource's operations and permissions, at least one multi-step transactional operation (exam submission server-side validation, saving an attempt, firing a certificate event on pass), and at least one signed webhook event. Draw layer boundaries: the OpenAPI contract as source of truth, a mock generated from or validated against it, contract tests calling the mock as a real client would, and decision docs beside the contract, not in team members' heads. Every inventoried operation has an owner, security scheme, rate-limit layer, and caching policy or a reason for its absence; an operation without declared decisions is a shadow surface from day one.",
             "Start with one complete vertical slice before any expansion: exam submission, say, with its full contract, schemas, error responses, authentication, rate limit, idempotency key, mock, and at least three contract tests (success, another user's ownership, same-key retry). A slice proving every layer early exposes contract, mock, and testing difficulties while cheap, whereas ten skeletal operations without controls collapse at the first security review. The table below gives layer boundaries inspectable in code and contract review together.",
           ],
         },
@@ -1681,64 +1640,7 @@ paths:
         },
         code: {
           language: "javascript",
-          snippet: `// contract-tests.test.js - 12 اختبارًا على الأقل مقابل وهمي،
-// قابلة تشغيل بأمر واحد. رسم بـnode:test + assert؛ وهمي
-// URL أساس يأتي من خادم وهمي مولّد عقد.
-const { test } = require("node:test");
-const assert = require("node:assert");
-
-const BASE = process.env.MOCK_BASE_URL || "http://127.0.0.1:4010/api/v1";
-const learner = { Authorization: "Bearer PLACEHOLDER_LEARNER_TOKEN" };
-
-async function call(method, path, { headers = {}, body } = {}) {
-  const res = await fetch(BASE + path, {
-    method,
-    headers: { "Content-Type": "application/json", ...headers },
-    body: body ? JSON.stringify(body) : undefined,
-  });
-  return { status: res.status, headers: res.headers,
-           json: await res.json().catch(() => null) };
-}
-
-test("1. course list paginates with cursor and deterministic order", async () => {
-  const r = await call("GET", "/courses?limit=2");
-  assert.equal(r.status, 200);
-  assert.ok(Array.isArray(r.json.data) && r.json.next_cursor !== undefined);
-});
-test("2. course detail revalidates with ETag to 304", async () => {
-  const first = await call("GET", "/courses/7");
-  const second = await call("GET", "/courses/7", {
-    headers: { "If-None-Match": first.headers.get("etag") } });
-  assert.equal(second.status, 304);
-});
-test("3. missing auth on progress is 401 problem+json", async () => {
-  const r = await call("GET", "/me/progress");
-  assert.equal(r.status, 401);
-  assert.equal(r.json.code, "UNAUTHENTICATED");
-  assert.ok(r.json.request_id);
-});
-test("4. other learner progress by swapped id is uniform 404 (BOLA)", async () => {
-  const r = await call("GET", "/learners/other-id/progress", { headers: learner });
-  assert.equal(r.status, 404);
-});
-test("5. exam submit without Idempotency-Key is 422", async () => {
-  const r = await call("POST", "/exams/1/submissions",
-    { headers: learner, body: { answers: [] } });
-  assert.equal(r.status, 422);
-});
-test("6. exam submit grades server-side; client score field rejected", async () => {
-  const r = await call("POST", "/exams/1/submissions", {
-    headers: { ...learner, "Idempotency-Key": crypto.randomUUID() },
-    body: { answers: [{ question_id: 1, choice: "b" }], score: 100 } });
-  assert.equal(r.status, 422); // درجة ليست حقل مدخل مقبول
-});
-// اختبارات 7-12 (نفس أسلوب، كلها يجب توجد وتنجح):
-// 7. نفس مفتاح عدم تكرار + نفس جسم يعيد تشغيل معرّف محاولة 201 متطابق
-// 8. نفس مفتاح + جسم مختلف 422 IDEMPOTENCY_KEY_REUSED
-// 9. حد معدل متجاوز 429 بـRetry-After + ترويسات RateLimit
-// 10. خطأ تحقق يسرد حقولًا بشكل مشكلة RFC 9457
-// 11. عملية إدارة بنطاق متعلم 403 INSUFFICIENT_SCOPE
-// 12. عملية مهملة تحمل ترويسات Deprecation + Sunset`,
+          snippet: "import crypto from \"node:crypto\";\n// contract-tests.test.js - 12 اختبارًا على الأقل مقابل وهمي،\n// قابلة تشغيل بأمر واحد. رسم بـnode:test + assert؛ وهمي\n// URL أساس يأتي من خادم وهمي مولّد عقد.\nimport { test } from \"node:test\";\nimport assert from \"node:assert\";\n\nconst BASE = process.env.MOCK_BASE_URL || \"http://127.0.0.1:4010/api/v1\";\nconst learner = { Authorization: \"Bearer PLACEHOLDER_LEARNER_TOKEN\" };\n\nasync function call(method, path, { headers = {}, body } = {}) {\n  const res = await fetch(BASE + path, {\n    method,\n    headers: { \"Content-Type\": \"application/json\", ...headers },\n    body: body ? JSON.stringify(body) : undefined,\n  });\n  return { status: res.status, headers: res.headers,\n           json: await res.json().catch(() => null) };\n}\n\ntest(\"1. course list paginates with cursor and deterministic order\", async () => {\n  const r = await call(\"GET\", \"/courses?limit=2\");\n  assert.equal(r.status, 200);\n  assert.ok(Array.isArray(r.json.data) && r.json.next_cursor !== undefined);\n});\ntest(\"2. course detail revalidates with ETag to 304\", async () => {\n  const first = await call(\"GET\", \"/courses/7\");\n  const second = await call(\"GET\", \"/courses/7\", {\n    headers: { \"If-None-Match\": first.headers.get(\"etag\") } });\n  assert.equal(second.status, 304);\n});\ntest(\"3. missing auth on progress is 401 problem+json\", async () => {\n  const r = await call(\"GET\", \"/me/progress\");\n  assert.equal(r.status, 401);\n  assert.equal(r.json.code, \"UNAUTHENTICATED\");\n  assert.ok(r.json.request_id);\n});\ntest(\"4. other learner progress by swapped id is uniform 404 (BOLA)\", async () => {\n  const r = await call(\"GET\", \"/learners/other-id/progress\", { headers: learner });\n  assert.equal(r.status, 404);\n});\ntest(\"5. exam submit without Idempotency-Key is 422\", async () => {\n  const r = await call(\"POST\", \"/exams/1/submissions\",\n    { headers: learner, body: { answers: [] } });\n  assert.equal(r.status, 422);\n});\ntest(\"6. exam submit grades server-side; client score field rejected\", async () => {\n  const r = await call(\"POST\", \"/exams/1/submissions\", {\n    headers: { ...learner, \"Idempotency-Key\": crypto.randomUUID() },\n    body: { answers: [{ question_id: 1, choice: \"b\" }], score: 100 } });\n  assert.equal(r.status, 422); // درجة ليست حقل مدخل مقبول\n});\n// اختبارات 7-12 (نفس أسلوب، كلها يجب توجد وتنجح):\n// 7. نفس مفتاح عدم تكرار + نفس جسم يعيد تشغيل معرّف محاولة 201 متطابق\n// 8. نفس مفتاح + جسم مختلف 422 IDEMPOTENCY_KEY_REUSED\n// 9. حد معدل متجاوز 429 بـRetry-After + ترويسات RateLimit\n// 10. خطأ تحقق يسرد حقولًا بشكل مشكلة RFC 9457\n// 11. عملية إدارة بنطاق متعلم 403 INSUFFICIENT_SCOPE\n// 12. عملية مهملة تحمل ترويسات Deprecation + Sunset",
           explanation: {
             ar: "اختبارات عقد ضد محاكاة تغطي ترقيمًا وتخزينًا شرطيًا ومصادقة وملكية وعدم تكرار وتقييمًا خادميًا، وتكمل لاثني عشر بحدود وصلاحيات وإهمال.",
             en: "Contract tests against a mock covering pagination, conditional caching, authentication, ownership, idempotency, and server-side grading, completing to twelve with limits, permissions, and deprecation.",

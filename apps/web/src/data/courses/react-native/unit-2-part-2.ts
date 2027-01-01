@@ -1259,7 +1259,7 @@ console.log("lesson: behavior assertions, edge cases, condition waiting.");`,
     summaryAr:
       "تطبيق جوال ينهار عند أول نفق أو مصعد لم يفهم بيئته؛ الاتصال متقطع بطبيعته، والعمل دون اتصال معمارية لا ميزة تضاف أخيرًا. يبني هذا الدرس الختامي للوحدة الثانية نظامًا كاملًا: قراءة من ذاكرة محلية أولًا مع تحديث خلفي، وكتابة متفائلة تدخل قائمة صادرة (`Outbox`) دائمة بمفاتيح عدم تكرار، ومحرك مزامنة يعيد المحاولة بتراجع ويحترم عودة الاتصال وحالة البطارية، واستراتيجيات تعارض صادقة بحسب طبيعة البيانات لا حل سحري واحد، وكشف اتصال لا يثق بمؤشر شبكة كاذب. ثم يجمع مشروع الوحدة كل دروسها: تطبيق بيانات بمصادقة آمنة وذاكرة استعلامات وتخزين محلي ومزامنة دون اتصال، بمعايير قبول قابلة للاختبار على جهاز حقيقي بوضع الطيران. الناتج تطبيق يعمل في النفق كما يعمل على الشبكة، ويصارح المستخدم بما زامَن وما ينتظر. وكل قرار فيها مختبر بانقطاع حقيقي وقتل تطبيق وإعادة اتصال على جهاز مستخدم لا بافتراض شبكة مثالية دائمة.",
     summaryEn:
-      "A mobile app collapsing at the first tunnel or elevator has not understood its environment; connectivity is intermittent by nature, and offline-first is architecture, not a feature added last. This Unit 2 closing lesson builds a complete system: local-first reading with background refresh, optimistic writing entering a durable outbox queue with idempotency keys, a sync engine retrying with backoff and respecting connectivity return and battery state, honest conflict strategies by data nature rather than one magic solution, and connectivity detection not trusting a lying network indicator. Then the unit project gathers every lesson: a data app with secure auth, query cache, local storage and offline sync, with acceptance criteria testable on a real device in وضع طيران. The result works in a tunnel as on network, honestly telling the user what synced and what waits.",
+      "A mobile app collapsing at the first tunnel or elevator has not understood its environment; connectivity is intermittent by nature, and offline-first is architecture, not a feature added last. This Unit 2 closing lesson builds a complete system: local-first reading with background refresh, optimistic writing entering a durable outbox queue with idempotency keys, a sync engine retrying with backoff and respecting connectivity return and battery state, honest conflict strategies by data nature rather than one magic solution, and connectivity detection not trusting a lying network indicator. Then the unit project gathers every lesson: a data app with secure auth, query cache, local storage and offline sync, with acceptance criteria testable on a real device in airplane mode. The result works in a tunnel as on network, honestly telling the user what synced and what waits.",
     duration: "120 دقيقة",
     source: "https://docs.expo.dev/versions/latest/sdk/netinfo/",
     prerequisitesAr: [
@@ -1519,7 +1519,7 @@ export async function syncOnce(
           ],
           en: [
             "The unit project is a complete lesson-notes app gathering the six lessons: login with rotating refresh token in secure storage and single-flight refresh, lesson list from query cache with hierarchical keys and honest UI states, notes in SQLite with schema and migration, offline writing with outbox and idempotency keys, optional biometric unlock, and logic, screen and decisive-flow tests. No extra features; depth is layers meeting without contradiction: small client state, server data in query cache, secure secrets, durable local records. This meeting is the real skill the unit tests.",
-            "Acceptance criteria are testable, not slogans: in وضع طيران create a note, kill the app, reopen and find it pending; disable وضع طيران and it syncs once without duplication; edit it on two devices and a declared conflict strategy appears; log out and your data never shows to another account; expire the access token during parallel requests and exactly one refresh happens. Test on a real device, not simulator only, and show last sync and pending count in UI. Whoever passes these criteria owns real mobile data architecture, not a demo.",
+            "Acceptance criteria are testable, not slogans: in airplane mode create a note, kill the app, reopen and find it pending; disable airplane mode and it syncs once without duplication; edit it on two devices and a declared conflict strategy appears; log out and your data never shows to another account; expire the access token during parallel requests and exactly one refresh happens. Test on a real device, not simulator only, and show last sync and pending count in UI. Whoever passes these criteria owns real mobile data architecture, not a demo.",
           ],
         },
         code: {
@@ -1547,7 +1547,7 @@ export async function syncOnce(
 ] as const;`,
           explanation: {
             ar: "معمارية المشروع كلها في نظرة: كل طبقة في مكانها من دروس الوحدة، ومعايير قبول قابلة للاختبار بوضع الطيران.",
-            en: "The whole project architecture in one view: each layer in its place from unit lessons, acceptance criteria testable in وضع طيران.",
+            en: "The whole project architecture in one view: each layer in its place from unit lessons, acceptance criteria testable in airplane mode.",
           },
           expectedOutput: `All five acceptance checks pass on a real device; the app works in a tunnel.`,
         },

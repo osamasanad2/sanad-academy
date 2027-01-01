@@ -69,7 +69,7 @@ export const agileUnit2Part1Lessons: CourseLesson[] = [
             ar: "لكل artefact التزام يجعله قابلًا للفحص.",
             en: "Each artifact has a commitment making it inspectable.",
           },
-          expectedOutput: "Product Backlog -> Product Goal",
+          expectedOutput: "Product Backlog -> Product Goal\nSprint Backlog -> Sprint Goal\nIncrement -> Definition of Done",
         },
         table: {
           title: {
@@ -203,7 +203,7 @@ export const agileUnit2Part1Lessons: CourseLesson[] = [
             ar: "قائمة تحقق صغيرة تمنع إعلان الاكتمال دون دليل قابل للفحص.",
             en: "A small checklist preventing a done claim without inspectable evidence.",
           },
-          expectedOutput: "[ ] Empiricism - attach evidence",
+          expectedOutput: "[ ] Empiricism - attach evidence\n[ ] Sprint - attach evidence\n[ ] Product Goal - attach evidence\n[ ] Sprint Backlog - attach evidence\n[ ] Increment - attach evidence\n[ ] Sprint Goal - attach evidence\nready when every item has evidence",
         },
         callout: {
           kind: "tip",
@@ -508,7 +508,7 @@ export const agileUnit2Part1Lessons: CourseLesson[] = [
             ar: "تنبؤ بمدى من بيانات الفريق نفسه.",
             en: "Range forecast from the team own data.",
           },
-          expectedOutput: "typical sprints: 6.0",
+          expectedOutput: "typical sprints: 6.0\nslow sprints: 6.7",
         },
         table: {
           title: {
@@ -638,7 +638,7 @@ export const agileUnit2Part1Lessons: CourseLesson[] = [
             ar: "قائمة تحقق صغيرة تمنع إعلان الاكتمال دون دليل قابل للفحص.",
             en: "A small checklist preventing a done claim without inspectable evidence.",
           },
-          expectedOutput: "[ ] Sprint Planning - attach evidence",
+          expectedOutput: "[ ] Sprint Planning - attach evidence\n[ ] Capacity - attach evidence\n[ ] Velocity - attach evidence\n[ ] Probabilistic Forecast - attach evidence\n[ ] Slack - attach evidence\n[ ] Dependencies - attach evidence\nready when every item has evidence",
         },
         callout: {
           kind: "tip",
@@ -943,7 +943,7 @@ export const agileUnit2Part1Lessons: CourseLesson[] = [
             ar: "عمر العمل يكشف التعثر قبل فوات الهدف.",
             en: "Work age reveals blockage before goal is lost.",
           },
-          expectedOutput: "pay API 1 days ok",
+          expectedOutput: "pay API 1 days ok\nlogin UI 4 days ESCALATE\nreport 2 days ok",
         },
         table: {
           title: {
@@ -1077,7 +1077,7 @@ export const agileUnit2Part1Lessons: CourseLesson[] = [
             ar: "قائمة تحقق صغيرة تمنع إعلان الاكتمال دون دليل قابل للفحص.",
             en: "A small checklist preventing a done claim without inspectable evidence.",
           },
-          expectedOutput: "[ ] Daily Scrum - attach evidence",
+          expectedOutput: "[ ] Daily Scrum - attach evidence\n[ ] Daily Focus on Sprint Goal - attach evidence\n[ ] Impediment - attach evidence\n[ ] Work Board - attach evidence\n[ ] Work in Progress - attach evidence\n[ ] Escalation - attach evidence\nready when every item has evidence",
         },
         callout: {
           kind: "tip",

@@ -53,7 +53,7 @@ export const webSecurityUnit1Part1Lessons: CourseLesson[] = [
         {
           "title": {
             "ar": "من الصفر بلا خلفية 1: ما أمن تطبيقات الويب؟",
-            "en": "From zero, no background 1: what is أمن تطبيقات الويب?"
+            "en": "From zero, no background 1: what is web application security?"
           },
           "paragraphs": {
             "ar": [
@@ -68,7 +68,7 @@ export const webSecurityUnit1Part1Lessons: CourseLesson[] = [
         {
           "title": {
             "ar": "من الصفر بلا خلفية 2: تجهيز أدوات أمن تطبيقات الويب خطوة بخطوة",
-            "en": "From zero 2: set up أمن تطبيقات الويب tools step by step"
+            "en": "From zero 2: set up web application security tools step by step"
           },
           "paragraphs": {
             "ar": [
@@ -83,7 +83,7 @@ export const webSecurityUnit1Part1Lessons: CourseLesson[] = [
         {
           "title": {
             "ar": "من الصفر بلا خلفية 3: أول نجاح عملي في أمن تطبيقات الويب",
-            "en": "From zero 3: your first practical success in أمن تطبيقات الويب"
+            "en": "From zero 3: your first practical success in web application security"
           },
           "paragraphs": {
             "ar": [
@@ -1157,13 +1157,13 @@ data leak -> authorization per object + encryption at rest + audit log`,
         code: {
           language: "javascript",
           snippet:
-            '// CORS آمن: قائمة سماح صريحة، أبدًا تعكس Origin عشوائيًا\nconst ALLOWED = new Set(["https://app.example.com", "https://admin.example.com"]);\nfunction corsHeaders(req) {\n  const origin = req.headers.origin;\n  if (!ALLOWED.has(origin)) return {}; // متصفح سيحظر قراءة\n  return {\n    "Access-Control-Allow-Origin": origin,\n    "Access-Control-Allow-Credentials": "true",\n    "Vary": "Origin",\n  };\n}',
+            "// CORS آمن: قائمة سماح صريحة، أبدًا تعكس Origin عشوائيًا\nconst ALLOWED = new Set([\"https://app.example.com\", \"https://admin.example.com\"]);\nfunction corsHeaders(req) {\n  const origin = req.headers.origin;\n  if (!ALLOWED.has(origin)) return {}; // متصفح سيحظر قراءة\n  return {\n    \"Access-Control-Allow-Origin\": origin,\n    \"Access-Control-Allow-Credentials\": \"true\",\n    \"Vary\": \"Origin\",\n  };\n}\nconsole.log(corsHeaders({ headers: { origin: \"https://app.example.com\" } }));\nconsole.log(corsHeaders({ headers: { origin: \"https://evil.example\" } }));",
           explanation: {
             ar: "عكس Origin بعد التحقق من عضويته في قائمة سماح فقط.",
             en: "Echo Origin only after verifying allowlist membership.",
           },
           expectedOutput:
-            "Access-Control-Allow-Origin: https://app.example.com",
+            "{\n  'Access-Control-Allow-Origin': 'https://app.example.com',\n  'Access-Control-Allow-Credentials': 'true',\n  Vary: 'Origin'\n}\n{}",
         },
         callout: {
           kind: "warning",
@@ -1618,12 +1618,12 @@ data leak -> authorization per object + encryption at rest + audit log`,
         code: {
           language: "javascript",
           snippet:
-            "// سياق يهم: textContent أبدًا يحلّل HTML\nconst name = userProvidedName; // untrusted\n// آمن: متصفح يعامله نصًا نقيًا\nel.textContent = name;\n// خطير: يحلّل وسومًا ومعالجات حدث\n// el.innerHTML = name; // أبدًا ببيانات غير موثوقة\n// لروابط، تحقق قائمة سماح مخطط:\nconst url = new URL(userProvidedUrl, location.origin);\nif (!['https:', 'http:'].includes(url.protocol)) throw new Error('bad scheme');",
+            "// Toy stand-ins so this sketch runs on its own; production swaps in the real service.\nconst userProvidedName = \"<img src=x onerror=alert(1)>\";\nconst userProvidedUrl = \"javascript:alert(1)\";\nconst el = { textContent: \"\" };\nconst location = { origin: \"https://app.example.com\" };\ntry {\n// سياق يهم: textContent أبدًا يحلّل HTML\nconst name = userProvidedName; // untrusted\n// آمن: متصفح يعامله نصًا نقيًا\nel.textContent = name;\n// خطير: يحلّل وسومًا ومعالجات حدث\n// el.innerHTML = name; // أبدًا ببيانات غير موثوقة\n// لروابط، تحقق قائمة سماح مخطط:\nconst url = new URL(userProvidedUrl, location.origin);\nif (!['https:', 'http:'].includes(url.protocol)) throw new Error('bad scheme');\n} catch (e) {\n  console.log(\"bad scheme (rejected)\");\n}\nconsole.log(\"shown as text:\", el.textContent);",
           explanation: {
             ar: "textContent وفحص مخطط الرابط ضابطا سياق بسيطان وحاسمان.",
             en: "textContent and URL-scheme checks are simple decisive context controls.",
           },
-          expectedOutput: "bad scheme (rejected)",
+          expectedOutput: "bad scheme (rejected)\nshown as text: <img src=x onerror=alert(1)>",
         },
         callout: {
           kind: "warning",
@@ -1655,13 +1655,13 @@ data leak -> authorization per object + encryption at rest + audit log`,
         code: {
           language: "python",
           snippet:
-            '# شكل خطأ آمن: عام خارج، مفصل داخل (معقم)\ndef handle_validation_error(exc, request_id):\n    log_internal(request_id, type(exc).__name__)  # لا أسرار، لا مدخل خام\n    return {"error": "invalid_input", "request_id": request_id}, 400',
+            "# Toy stand-ins so this sketch runs on its own; production swaps in the real service.\ndef log_internal(request_id, error_type): pass\n# شكل خطأ آمن: عام خارج، مفصل داخل (معقم)\ndef handle_validation_error(exc, request_id):\n    log_internal(request_id, type(exc).__name__)  # لا أسرار، لا مدخل خام\n    return {\"error\": \"invalid_input\", \"request_id\": request_id}, 400\nprint(handle_validation_error(ValueError(\"bad\"), \"req-1\"))",
           explanation: {
             ar: "خارجيًا رسالة عامة، وداخليًا تفاصيل منقاة للتشخيص.",
             en: "Generic outside, sanitized detail inside for diagnosis.",
           },
           expectedOutput:
-            "{'error': 'invalid_input', 'request_id': '...'}, 400",
+            "({'error': 'invalid_input', 'request_id': 'req-1'}, 400)",
         },
         callout: {
           kind: "tip",

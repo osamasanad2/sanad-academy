@@ -48,6 +48,114 @@ export const graphqlUnit1Lessons: CourseLesson[] = [
     ],
     sections: [
       {
+        "title": {
+          "ar": "أول نجاح في 3 دقائق: اطلب الحقول التي تحتاجها فقط",
+          "en": "First win in 3 minutes: ask for exactly the fields you need"
+        },
+        "paragraphs": {
+          "ar": [
+            "GraphQL لغة استعلام للواجهات البرمجية تتيح للعميل أن يسمّي الحقول (Fields) التي يحتاجها بالضبط، فيعيد الخادم تلك الحقول وحدها. تخيّل شاشة هاتف تعرض اسم طالب وكورساته فقط؛ بدل أن يرسل الخادم كل بيانات الطالب وعناوينه وتواريخه، يطلب التطبيق الاسم وعناوين الكورسات فقط فيصل الرد خفيفًا.",
+            "سطرًا سطرًا: كلمة query تعلن أننا نقرأ لا نعدّل. student(id: 7) تسمّي الطالب المطلوب برقمه. داخل القوسين المعقوفين نكتب الحقول المطلوبة: name ثم courses وبداخلها title. الرد مرآة للطلب: نفس الشكل تمامًا لكن بقيم حقيقية. هذه المرآة هي الفكرة كلها: شكل الطلب هو شكل الرد. بقية الدرس تقارن هذا الأسلوب ببدائله وتشرح ثمنه؛ جلسة أولى قصيرة تكتفي بهذا القسم والجدول التالي."
+          ],
+          "en": [
+            "GraphQL is a query language for APIs letting the client name exactly the fields it needs, so the server returns only those fields. Imagine a phone screen showing a student's name and courses only; instead of the server sending all student data with addresses and dates, the app asks for name and course titles only and the response arrives light.",
+            "Line by line: the word query declares we are reading, not modifying. student(id: 7) names the wanted student by number. Inside the braces we list the wanted fields: name, then courses with title inside. The response mirrors the request: exactly the same shape with real values. That mirror is the whole idea: the request's shape is the response's shape. The rest of the lesson compares this style with alternatives and explains its cost; a short first sitting needs only this section and the next table."
+          ]
+        },
+        "code": {
+          "language": "graphql",
+          "snippet": "# اطلب اسم الطالب 7 وعناوين كورساته فقط\nquery {\n  student(id: 7) {\n    name\n    courses { title }\n  }\n}",
+          "explanation": {
+            "ar": "الطلب يسمّي الحقول المطلوبة، والرد يعود بنفس الشكل تمامًا وبلا أي حقل زائد.",
+            "en": "The request names the wanted fields, and the response returns in exactly the same shape with no extra field."
+          },
+          "expectedOutput": "{\n  \"data\": {\n    \"student\": {\n      \"name\": \"Mona\",\n      \"courses\": [{ \"title\": \"SQL\" }, { \"title\": \"Node.js\" }]\n    }\n  }\n}"
+        }
+      },
+      {
+        "title": {
+          "ar": "لماذا تتعلم هذا؟ متى تحتاج العميلَ أن يختار الحقول",
+          "en": "Why learn this? When the client needs to choose the fields"
+        },
+        "paragraphs": {
+          "ar": [
+            "حين تتعدد الشاشات والأجهزة التي تستهلك البيانات نفسها، يصبح إرسال كل شيء للجميع هدرًا وبطئًا. الجدول يريك أين تظهر هذه الحاجة."
+          ],
+          "en": [
+            "When many screens and devices consume the same data, sending everything to everyone becomes waste and slowness. The table shows where that need appears."
+          ]
+        },
+        "table": {
+          "title": {
+            "ar": "GraphQL في مواقف مألوفة",
+            "en": "GraphQL in familiar situations"
+          },
+          "headers": {
+            "ar": [
+              "الموقف",
+              "المشكلة بلا اختيار حقول",
+              "ما يطلبه العميل"
+            ],
+            "en": [
+              "Situation",
+              "The problem without field choice",
+              "What the client asks for"
+            ]
+          },
+          "rows": [
+            {
+              "cellsAr": [
+                "شاشة هاتف تعرض الاسم والصورة فقط",
+                "ردّ ضخم فيه كل بيانات الحساب",
+                "name وavatar فقط"
+              ],
+              "cellsEn": [
+                "A phone screen showing name and photo only",
+                "A huge response with all account data",
+                "name and avatar only"
+              ]
+            },
+            {
+              "cellsAr": [
+                "صفحة كورس فيها المدرب والدروس والتقييمات",
+                "ثلاثة طلبات منفصلة لثلاثة موارد",
+                "طلب واحد متداخل يجمعها"
+              ],
+              "cellsEn": [
+                "A course page with instructor, lessons, and reviews",
+                "Three separate requests for three resources",
+                "One nested request gathering them"
+              ]
+            },
+            {
+              "cellsAr": [
+                "ساعة ذكية تعرض إشعارًا قصيرًا",
+                "بيانات كاملة على اتصال ضعيف",
+                "عنوان الإشعار فقط"
+              ],
+              "cellsEn": [
+                "A smartwatch showing a short notification",
+                "Full data over a weak connection",
+                "The notification title only"
+              ]
+            },
+            {
+              "cellsAr": [
+                "لوحة تحكم تحتاج مجاميع لا تفاصيل",
+                "آلاف الصفوف تُجمع في المتصفح",
+                "الحقول المجمّعة جاهزة"
+              ],
+              "cellsEn": [
+                "A dashboard needing totals, not details",
+                "Thousands of rows aggregated in the browser",
+                "The aggregated fields, ready"
+              ]
+            }
+          ]
+        }
+      },
+
+      {
         title: {
           ar: "ابدأ من هنا: مثال سهل أولًا سطرًا سطرًا",
           en: "Start here: an easy example first, line by line",
@@ -198,6 +306,88 @@ export const graphqlUnit1Lessons: CourseLesson[] = [
             },
           ],
         },
+      },
+      {
+        "title": {
+          "ar": "الخلاصة السريعة وورقة المراجعة قبل الامتحان",
+          "en": "Quick review and cheat sheet before the exam"
+        },
+        "paragraphs": {
+          "ar": [
+            "خمس جمل تلخص الدرس: GraphQL لغة استعلام يسمّي فيها العميل الحقول المطلوبة. شكل الطلب هو شكل الرد. المخطط (Schema) عقد يعرّف الأنواع والحقول المتاحة قبل أي طلب. القراءة query والتعديل mutation. والمكسب مرونة للعميل، والثمن تعقيد على الخادم: تخويل لكل حقل وحماية من استعلامات مكلفة."
+          ],
+          "en": [
+            "Five sentences summarize the lesson: GraphQL is a query language where the client names the wanted fields. The request's shape is the response's shape. The schema is a contract defining available types and fields before any request. Reads are queries and writes are mutations. The gain is client flexibility; the cost is server complexity: per-field authorization and protection from expensive queries."
+          ]
+        },
+        "table": {
+          "title": {
+            "ar": "ورقة مراجعة: مفاهيم الدرس الأول",
+            "en": "Cheat sheet: first-lesson concepts"
+          },
+          "headers": {
+            "ar": [
+              "المفهوم",
+              "معناه بجملة واحدة"
+            ],
+            "en": [
+              "Concept",
+              "Meaning in one sentence"
+            ]
+          },
+          "rows": [
+            {
+              "cellsAr": [
+                "الحقل (Field)",
+                "صفة واحدة تطلبها بالاسم مثل name"
+              ],
+              "cellsEn": [
+                "Field",
+                "One attribute you request by name, such as name"
+              ]
+            },
+            {
+              "cellsAr": [
+                "المخطط (Schema)",
+                "عقد الأنواع والحقول التي يسمح بها الخادم"
+              ],
+              "cellsEn": [
+                "Schema",
+                "The contract of types and fields the server allows"
+              ]
+            },
+            {
+              "cellsAr": [
+                "query",
+                "عملية قراءة لا تغيّر البيانات"
+              ],
+              "cellsEn": [
+                "query",
+                "A read operation that changes nothing"
+              ]
+            },
+            {
+              "cellsAr": [
+                "mutation",
+                "عملية تعديل تنشئ أو تحدّث أو تحذف"
+              ],
+              "cellsEn": [
+                "mutation",
+                "A write operation that creates, updates, or deletes"
+              ]
+            },
+            {
+              "cellsAr": [
+                "إفراط الجلب (Over-fetching)",
+                "وصول حقول لم تحتجها الشاشة أصلًا"
+              ],
+              "cellsEn": [
+                "Over-fetching",
+                "Receiving fields the screen never needed"
+              ]
+            }
+          ]
+        }
       },
     ],
     pitfalls: [
@@ -693,7 +883,7 @@ export const graphqlUnit1Lessons: CourseLesson[] = [
         title: { ar: "نص حر لقيم مغلقة", en: "Free text for closed values" },
         body: {
           ar: '`level: String` يقبل `"Beginner"` و`"beginer"` و`"مبتدئ"` قيمًا مختلفة. التعداد يغلق الباب ويوثق الاحتمالات في المخطط.',
-          en: '`level: String` accepts `"Beginner"`, `"beginer"`, and `"مبتدئ"` as different values. An enum closes the door and documents possibilities in the schema.',
+          en: '`level: String` accepts `"Beginner"`, `"beginer"`, and `"beginner"` as different values. An enum closes the door and documents possibilities in the schema.',
         },
       },
     ],

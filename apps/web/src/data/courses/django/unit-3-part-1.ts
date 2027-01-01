@@ -765,9 +765,9 @@ print(store.get(99))
       "أخيرًا، تجربة العميل مع واجهتك تُبنى على ثلاث ركائز. **غلاف خطأ موحد**: كل خطأ — تحقق أو مصادقة أو غياب أو عطل داخلي — يعود بالشكل نفسه `{code, message}` برمز مستقر يبرمج العميل ضده، بينما تبقى التفاصيل الداخلية في سجلّاتك مرتبطة بمعرّف طلب. **الترقيم (`Pagination`)**: قائمة بلا حد قنبلة أداء تنفجر مع نمو البيانات، فاستخدم `@paginate` ليعود الرد بعناصر وعدد كلي وحدود افتراضية آمنة. **وثائق `OpenAPI` منضبطة**: عنوان ووصف ووسوم وأسماء عمليات (`operation_id`) مستقرة، لأن الواجهة تولّد أنواع `TypeScript` منها؛ فكل تغيير غير معلن في العقد كسر صامت لعميلك.",
     ],
     explanationEn: [
-      "API authentication is not one choice but a decision per client. When the client is a browser on the same or a sibling domain—as at Sanad Academy, where the Next.js frontend talks to the Django backend—**session authentication** is the strongest default: an `HttpOnly` cookie JavaScript cannot read, so XSS cannot steal it; instant من جهة الخادم revocation on logout or suspicion; and no secret stored in `localStorage`. Its price is that the browser sends the cookie automatically with every request, which is exactly why CSRF protection is mandatory on every state-changing operation. Non-browser clients—a native mobile app or server-to-server integration—suit a Bearer token in the `Authorization` header, where nothing is sent automatically so there is no CSRF, but protecting, rotating, and revoking the token becomes your burden.",
+      "API authentication is not one choice but a decision per client. When the client is a browser on the same or a sibling domain—as at Sanad Academy, where the Next.js frontend talks to the Django backend—**session authentication** is the strongest default: an `HttpOnly` cookie JavaScript cannot read, so XSS cannot steal it; instant server-side revocation on logout or suspicion; and no secret stored in `localStorage`. Its price is that the browser sends the cookie automatically with every request, which is exactly why CSRF protection is mandatory on every state-changing operation. Non-browser clients—a native mobile app or server-to-server integration—suit a Bearer token in the `Authorization` header, where nothing is sent automatically so there is no CSRF, but protecting, rotating, and revoking the token becomes your burden.",
       "In Django Ninja, session auth is enabled by passing `auth=django_auth` on the router or operation, and CSRF protection at the API level with `NinjaAPI(csrf=True)`; Django then verifies the `X-CSRFToken` header on every state-changing request exactly as with forms. Because a separate frontend needs the token before its first POST, provide a small GET endpoint returning `get_token(request)`—the same pattern used in the Academy backend—so the frontend reads the token and sends it as a header with every write, while the session cookie stays `HttpOnly`, away from its code. Note safe GET requests need no token; if you find yourself needing CSRF on a read, your operation probably changes hidden state and should be redesigned.",
-      "Authentication answers 'who are you?' but **authorization** answers 'what may you do?', and it is your responsibility in every operation. The practical rule: fold ownership into the query itself—`Progress.objects.filter(user=request.user, ...)`—instead of fetching the resource then checking its owner; when the query matches nothing it returns a 404 identical to the resource not existing, so an attacker guessing identifiers gets no existence oracle distinguishing 'exists but not yours' (403) from 'does not exist' (404). The same principle applies to تصحيح من جهة الخادم: an exam score is computed in the backend from submitted answers, never accepted ready-made from the client; any value a client sends about itself—score, permission, price—is a claim needing server verification, not a fact to store.",
+      "Authentication answers 'who are you?' but **authorization** answers 'what may you do?', and it is your responsibility in every operation. The practical rule: fold ownership into the query itself—`Progress.objects.filter(user=request.user, ...)`—instead of fetching the resource then checking its owner; when the query matches nothing it returns a 404 identical to the resource not existing, so an attacker guessing identifiers gets no existence oracle distinguishing 'exists but not yours' (403) from 'does not exist' (404). The same principle applies to server-side validation: an exam score is computed in the backend from submitted answers, never accepted ready-made from the client; any value a client sends about itself—score, permission, price—is a claim needing server verification, not a fact to store.",
       "Finally, the client experience of your API rests on three pillars. A **unified error envelope**: every error—validation, auth, absence, internal failure—returns in the same `{code, message}` shape with a stable code clients program against, while internal detail stays in your logs tied to a request ID. **Pagination**: an unbounded list is a performance bomb that explodes as data grows, so use `@paginate` to return items plus a total count with safe default limits. **Governed OpenAPI docs**: title, description, tags, and stable operation IDs, because the frontend generates TypeScript types from them; every undeclared contract change is a silent break for your client.",
     ],
     sections: [
@@ -788,47 +788,7 @@ print(store.get(99))
         },
         code: {
           language: "python",
-          snippet: `# config/urls.py - CSRF مفروض على الواجهة كلها
-api = NinjaAPI(title="Sanad Academy API", version="1.0.0", csrf=True)
-
-# accounts/api.py - مصادقة جلسة ونقطة رمز CSRF (نمط المنصة)
-from django.contrib.auth import authenticate, login, logout
-from django.middleware.csrf import get_token
-from ninja import Router, Schema
-from ninja.security import django_auth
-
-auth_router = Router(tags=["Auth"])
-progress_router = Router(tags=["Progress"], auth=django_auth)  # كلها محمية
-
-
-class CsrfOut(Schema):
-    csrf_token: str
-
-
-@auth_router.get("/csrf", response=CsrfOut, operation_id="getCsrfToken")
-def csrf_token(request):
-    return {"csrf_token": get_token(request)}
-
-
-class LoginIn(Schema):
-    email: str
-    password: str
-
-
-@auth_router.post("/login", response={200: dict, 401: dict})
-def login_view(request, payload: LoginIn):
-    user = authenticate(request, username=payload.email,
-                        password=payload.password)
-    if user is None:
-        return 401, {"code": "INVALID_CREDENTIALS",
-                     "message": "Email or password is incorrect."}
-    login(request, user)  # يدوّر مفتاح الجلسة تلقائيًا
-    return {"id": user.id, "email": user.email}
-
-
-@progress_router.get("/me")
-def my_progress(request):
-    return {"user_id": request.user.id}  # request.user مصادق هنا`,
+          snippet: "# config/urls.py - CSRF مفروض على الواجهة كلها\nfrom ninja import NinjaAPI\n\napi = NinjaAPI(title=\"Sanad Academy API\", version=\"1.0.0\", csrf=True)\n\n# accounts/api.py - مصادقة جلسة ونقطة رمز CSRF (نمط المنصة)\nfrom django.contrib.auth import authenticate, login, logout\nfrom django.middleware.csrf import get_token\nfrom ninja import Router, Schema\nfrom ninja.security import django_auth\n\nauth_router = Router(tags=[\"Auth\"])\nprogress_router = Router(tags=[\"Progress\"], auth=django_auth)  # كلها محمية\n\n\nclass CsrfOut(Schema):\n    csrf_token: str\n\n\n@auth_router.get(\"/csrf\", response=CsrfOut, operation_id=\"getCsrfToken\")\ndef csrf_token(request):\n    return {\"csrf_token\": get_token(request)}\n\n\nclass LoginIn(Schema):\n    email: str\n    password: str\n\n\n@auth_router.post(\"/login\", response={200: dict, 401: dict})\ndef login_view(request, payload: LoginIn):\n    user = authenticate(request, username=payload.email,\n                        password=payload.password)\n    if user is None:\n        return 401, {\"code\": \"INVALID_CREDENTIALS\",\n                     \"message\": \"Email or password is incorrect.\"}\n    login(request, user)  # يدوّر مفتاح الجلسة تلقائيًا\n    return {\"id\": user.id, \"email\": user.email}\n\n\n@progress_router.get(\"/me\")\ndef my_progress(request):\n    return {\"user_id\": request.user.id}  # request.user مصادق هنا",
           explanation: {
             ar: "حماية `CSRF` على مستوى الواجهة، ومصادقة جلسة على الموجّه كله، ونقطة جلب رمز للواجهة المنفصلة، ودخول بـ`login` يدور مفتاح الجلسة تلقائيًا.",
             en: "CSRF protection at API level, session auth on the whole router, a token endpoint for the separate frontend, and login via `login` rotating the session key automatically.",
@@ -991,7 +951,7 @@ def list_courses(request, search: str = ""):
               cellsEn: [
                 "Browser on your or a sibling domain",
                 "HttpOnly session + CSRF protection",
-                "The secret is untouched by JavaScript; revocation is instant من جهة الخادم",
+                "The secret is untouched by JavaScript; revocation is instant server-side",
               ],
             },
             {
@@ -1076,7 +1036,7 @@ def list_courses(request, search: str = ""):
         },
         body: {
           ar: "درجة امتحان أو سعر أو صلاحية يرسلها العميل ادّعاءات لا حقائق؛ احسب الدرجة في الخادم من الإجابات، واجلب السعر من قاعدة البيانات، وافحص الصلاحية من الجلسة. مخطط إدخال لا يحتوي هذه الحقول أصلًا هو خط الدفاع الأول.",
-          en: "An exam score, price, or permission sent by the client is a claim, not a fact; compute the score من جهة الخادم from answers, fetch the price from the database, and check permission from the session. An input schema not containing these fields at all is the first line of defense.",
+          en: "An exam score, price, or permission sent by the client is a claim, not a fact; compute the score server-side from answers, fetch the price from the database, and check permission from the session. An input schema not containing these fields at all is the first line of defense.",
         },
       },
     ],
@@ -1230,7 +1190,7 @@ def list_courses(request):
         "-created_at", "-id")`,
           explanation: {
             ar: "معالجان مركزيان يجعلان شكل الخطأ عقدًا واحدًا لكل الواجهة، وترقيم بحد محافظ وترتيب حتمي يجعل القائمة آمنة الأداء مهما نمت البيانات.",
-            en: "Two central handlers making the error shape one contract for the whole API, and conservative pagination with deterministic ordering making القائمة performance-safe however data grows.",
+            en: "Two central handlers making the error shape one contract for the whole API, and conservative pagination with deterministic ordering making the list performance-safe however data grows.",
           },
         },
       },
@@ -1245,7 +1205,7 @@ def list_courses(request):
     takeawaysEn: [
       "For browsers on your domain: an HttpOnly session with CSRF protection and a token endpoint; for non-browsers, Bearer tokens with secure storage and considered rotation.",
       "Authentication answers 'who are you?'; authorization is your job in every operation—ownership inside the query returning a unified 404 with no existence oracle.",
-      "Sensitive client values are claims: scores computed من جهة الخادم, prices from the database, permissions from the session.",
+      "Sensitive client values are claims: scores computed server-side, prices from the database, permissions from the session.",
       "One error envelope `{code, message}` with stable codes via central handlers; internal detail belongs in logs, not responses.",
       "Paginate every list from day one with deterministic ordering, and treat OpenAPI docs and operation names as a client contract that never changes silently.",
     ],
@@ -1413,7 +1373,7 @@ print(get_progress(sid, 99))                       # صف مفقود: متماث
           "In the modified frontend; client code modification must be prevented",
           "In the missing rate limit on the submission endpoint",
           "In storing the score as an integer instead of a decimal",
-          "In accepting a sensitive client value as fact; the score is computed من جهة الخادم from submitted answers and the input schema contains no `score` at all",
+          "In accepting a sensitive client value as fact; the score is computed server-side from submitted answers and the input schema contains no `score` at all",
         ],
         answer: 3,
         explanationAr:
@@ -1490,7 +1450,7 @@ print(get_progress(sid, 99))                       # صف مفقود: متماث
       "Tests in a Django project are not academic luxury; they are what lets you change a model, refactor a service, or upgrade Django without fearing a silent break users discover. The framework ships an integrated system: a test runner (`manage.py test`) discovering tests and building a test database fully separate from your real data, base classes managing isolation and rollback, and a test client hitting your views and API through the full HTTP layer without a real server. The practical rule governing everything below: test the **behavior declared in the contract**—status codes, body shapes, permissions—not internal implementation details; a test coupled to implementation breaks with every legitimate refactor and loses its value as a safety net.",
       "Choosing the test class is a performance and isolation decision together. **`SimpleTestCase`** for anything not touching the database: pure functions, schema validation, service logic with fake adapters; fast because it builds no tables or transactions. **`TestCase`** for database work: it wraps each test in a transaction rolled back at the end, so every test starts clean without manual deletion—the default for model and API tests. `TransactionTestCase` actually truncates tables and is needed only when testing transaction behavior itself or `on_commit` callbacks; it is slower, so do not use it by default. On top of that, `setUpTestData` builds shared data once per class instead of rebuilding per test, a real speed difference in large suites.",
       "Test data is where many suites slowly die. Fixtures are frozen JSON files breaking silently with every field change and hiding their relationships from the reader, while **factories**—with a library such as `factory_boy`—are functions and classes generating valid objects with sensible defaults and allowing one-field overrides per test, so a test reads like a story: 'a user, a published course of theirs, progress belonging to another user'. More important than the tool is discipline: each test builds its own data and depends on no execution order or leftovers from a previous test, because interdependent tests fail randomly, lose the team's trust, get ignored, then deleted.",
-      "Finally, a test's value lies in what it covers, not its count. A suite testing only the happy path grants false confidence; explicitly test that anonymous callers get 401, a write without CSRF gets 403, another user's resource returns the unified 404, invalid input returns 422, and exam scores are computed من جهة الخادم, never accepted from the client. **Coverage** measurement shows lines never executed, revealing forgotten branches, but it is an indicator, not a goal: 100% coverage with empty assertions is worse than 85% with real assertions on critical paths. And none of it works unless run automatically in **continuous integration (CI)** on every push and pull request, as a gate blocking merges on failure; tests that run only when a developer remembers are not a safety net but a wish.",
+      "Finally, a test's value lies in what it covers, not its count. A suite testing only the happy path grants false confidence; explicitly test that anonymous callers get 401, a write without CSRF gets 403, another user's resource returns the unified 404, invalid input returns 422, and exam scores are computed server-side, never accepted from the client. **Coverage** measurement shows lines never executed, revealing forgotten branches, but it is an indicator, not a goal: 100% coverage with empty assertions is worse than 85% with real assertions on critical paths. And none of it works unless run automatically in **continuous integration (CI)** on every push and pull request, as a gate blocking merges on failure; tests that run only when a developer remembers are not a safety net but a wish.",
     ],
     sections: [
       {
@@ -1845,7 +1805,7 @@ TOTAL                           812     71    91%`,
         },
         prompt: {
           ar: "اكتب اختبارات لنقطة تسليم امتحان تثبت: غير المسجل يعيد `401`، وكتابة بلا `CSRF` بعميل صارم تعيد `403`، وإجابات صحيحة تُحسب درجتها خادميًا، ومحاولة إرسال `score` جاهزة لا تؤثر في الدرجة المحفوظة، وتسليم امتحان مستخدم آخر يعيد `404` الموحد.",
-          en: "Write tests for an exam-submission endpoint proving: anonymous gets 401, a token-less write via a strict client gets 403, correct answers are graded من جهة الخادم, attempting to send a ready-made `score` does not affect the stored grade, and submitting another user's exam returns the unified 404.",
+          en: "Write tests for an exam-submission endpoint proving: anonymous gets 401, a token-less write via a strict client gets 403, correct answers are graded server-side, attempting to send a ready-made `score` does not affect the stored grade, and submitting another user's exam returns the unified 404.",
         },
         requirements: {
           ar: [
@@ -1861,7 +1821,7 @@ TOTAL                           812     71    91%`,
         },
         hint: {
           ar: "ابدأ باختبار الدرجة المزورة؛ فهو الذي يثبت أن مخطط الإدخال بلا `score` وأن الحساب خادمي، ثم أضف حالات الأمن حوله.",
-          en: "Start with the forged-score test; it proves the input schema has no `score` and grading is من جهة الخادم, then add security cases around it.",
+          en: "Start with the forged-score test; it proves the input schema has no `score` and grading is server-side, then add security cases around it.",
         },
         solution: {
           language: "python",
@@ -1908,7 +1868,7 @@ class ExamSubmissionTests(TestCase):
         self.assertEqual(response.json()["score"], attempt.score)`,
           explanation: {
             ar: "ثلاثة اختبارات تثبت الأمن والحساب الخادمي معًا: مصادقة و`CSRF` صارم ودرجة مزورة تُتجاهل لأن المخطط لا يقبلها والحساب من الإجابات.",
-            en: "Three tests proving security and تصحيح من جهة الخادم together: auth, strict CSRF, and a الدرجة المزوّرة تُتجاهل because the schema rejects it and grading uses answers.",
+            en: "Three tests proving security and server-side validation together: auth, strict CSRF, and a the forged grade is ignored because the schema rejects it and grading uses answers.",
           },
         },
       },
@@ -2288,7 +2248,7 @@ def send_welcome_email(self, user_id: int) -> str:
 #   send_welcome_email.delay(user.id)`,
           explanation: {
             ar: "مهمة بمعرّف فقط وحارس عدم تكرار بقيد قاعدة بيانات وإعادة محاولة بتراجع أسي واهتزاز ومهلات صريحة، فتنفيذها مرتين لا يرسل بريدين.",
-            en: "A task with identifier-only payload, a database-constraint حارس ثبات التكرار, exponential-backoff retries with jitter, and explicit time limits, so running it twice never sends two emails.",
+            en: "A task with identifier-only payload, a database-constraint idempotency guard, exponential-backoff retries with jitter, and explicit time limits, so running it twice never sends two emails.",
           },
           expectedOutput: `$ celery -A config worker -l info -Q critical,default
 [INFO] Connected to redis://localhost:6379/0
@@ -2565,7 +2525,7 @@ $ curl -s http://127.0.0.1:8000/api/v1/courses/stats
         },
         prompt: {
           ar: "انقل بريد الترحيب من طلب التسجيل إلى مهمة `Celery` بمعرّف مستخدم فقط، مع حارس عدم تكرار بقيد قاعدة بيانات وإعادة محاولة بتراجع أسي، وإطلاق عبر `on_commit`، واختبار يثبت أن تنفيذ المهمة مرتين يرسل بريدًا واحدًا وأن تراجع التسجيل لا يطلق شيئًا.",
-          en: "Move welcome email from the registration request into a Celery task taking only a user ID, with a database-constraint حارس ثبات التكرار and exponential-backoff retries, launched via `on_commit`, plus a test proving two executions send one email and a تسجيل متراجع عنه launches nothing.",
+          en: "Move welcome email from the registration request into a Celery task taking only a user ID, with a database-constraint idempotency guard and exponential-backoff retries, launched via `on_commit`, plus a test proving two executions send one email and a rolled-back registration launches nothing.",
         },
         requirements: {
           ar: [

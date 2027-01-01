@@ -169,7 +169,7 @@ export const operatingSystemsUnit1Part2Lessons: CourseLesson[] = [
             ar: "تسلسلي 5% يخنق التسريع مهما زادت النوى.",
             en: "Five percent serial chokes speedup however many cores.",
           },
-          expectedOutput: "2 1.9",
+          expectedOutput: "2 1.9\n4 3.48\n8 5.93\n64 15.42\n10000 19.96",
         },
         callout: {
           kind: "note",
@@ -454,7 +454,7 @@ export const operatingSystemsUnit1Part2Lessons: CourseLesson[] = [
             ar: "نفس المهام، ترتيب مختلف، متوسط إنجاز مختلف جذريًا.",
             en: "Same jobs, different order, radically different average turnaround.",
           },
-          expectedOutput: "FCFS 27.0",
+          expectedOutput: "FCFS 27.0\nSJF  13.0",
         },
         table: {
           title: {
@@ -577,7 +577,7 @@ export const operatingSystemsUnit1Part2Lessons: CourseLesson[] = [
             ar: "الشيخوخة ترفع المنخفضة حتى تنافس فلا تتجوع.",
             en: "Aging raises the low until it competes, preventing starvation.",
           },
-          expectedOutput: "0 {'low': 2, 'mid': 6}",
+          expectedOutput: "0 {'low': 2, 'mid': 6}\n1 {'low': 3, 'mid': 7}\n2 {'low': 4, 'mid': 8}\n3 {'low': 5, 'mid': 9}\n4 {'low': 6, 'mid': 10}",
         },
         callout: {
           kind: "warning",
@@ -952,7 +952,7 @@ export const operatingSystemsUnit1Part2Lessons: CourseLesson[] = [
             ar: "مخزن محدود يضغط المنتج ويوقظ المستهلك بأمان.",
             en: "Bounded buffer backpressures producer and wakes consumer safely.",
           },
-          expectedOutput: "produced 0",
+          expectedOutput: "produced 0\nproduced 1\nconsumed 0\nconsumed 1\nproduced 2\nproduced 3\nconsumed 2\nconsumed 3\nproduced 4\nconsumed 4",
         },
         callout: {
           kind: "tip",

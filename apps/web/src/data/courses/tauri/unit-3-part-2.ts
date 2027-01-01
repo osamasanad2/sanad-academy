@@ -380,7 +380,24 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// tauri-mobile-demo.js\n// يحاكي دورة حياة: تعليق/قتل/استئناف بحفظ عند تغيير.\nlet savedState = { draft: "" };\nfunction onEdit(text) {\n  savedState.draft = text; // احفظ عند كل تغيير، لا عند إغلاق\n  console.log("saved draft:", text);\n}\nonEdit("idea from the bus");\nconsole.log("app suspended -> killed for memory");\nconsole.log("resumed hours later, draft intact:", savedState.draft);\nconsole.log("safe-area padding applied; touch targets >= 48px");',
+    code: `// tauri-mobile-ios-android-demo.rs — اختلاف قيود المنصات
+// التشغيل: rustc demo.rs -o demo && ./demo
+fn main() {
+    let platforms = [
+        ("desktop", "windows, menus, tray, sidecar"),
+        ("android", "permissions at runtime, store review"),
+        ("ios", "sandbox, notarization, store review"),
+    ];
+    for (platform, constraints) in platforms {
+        println!("{platform}: {constraints}");
+    }
+    println!("same Rust core, different platform rules");
+}
+// المخرج المتوقع:
+// desktop: windows, menus, tray, sidecar
+// android: permissions at runtime, store review
+// ios: sandbox, notarization, store review
+// same Rust core, different platform rules`,
     quiz: [
       {
         questionAr:
@@ -854,7 +871,23 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// tauri-performance-demo.js\n// يحاكي انضباط قياس قبل/بعد.\nconst baseline = { installerMB: 14.2, startupS: 2.1, memoryMB: 160 };\nconst after = { installerMB: 8.4, startupS: 1.2, memoryMB: 140 };\nfor (const key of Object.keys(baseline)) {\n  const delta = ((after[key] - baseline[key]) / baseline[key] * 100).toFixed(0);\n  console.log(`${key}: ${baseline[key]} -> ${after[key]} (${delta}%)`);\n}\nconsole.log("method: mid device, 5 runs, median, documented");',
+    code: `// tauri-performance-size-demo.rs — قياس حجم الحمولة
+// التشغيل: rustc -O demo.rs -o demo && ./demo
+fn main() {
+    let assets = [("index.html", 4_096usize), ("app.js", 180_000), ("style.css", 24_000)];
+    let total: usize = assets.iter().map(|(_, size)| size).sum();
+    for (name, size) in assets {
+        println!("{name}: {size} bytes");
+    }
+    println!("total frontend assets: {total} bytes");
+    println!("measure on device; marketing numbers lie");
+}
+// المخرج المتوقع:
+// index.html: 4096 bytes
+// app.js: 180000 bytes
+// style.css: 24000 bytes
+// total frontend assets: 208096 bytes
+// measure on device; marketing numbers lie`,
     quiz: [
       {
         questionAr: "مثبّتك 40 ميغابايت رغم نواة صغيرة. أين تنظر أولًا ولماذا؟",
@@ -954,7 +987,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
     titleAr:
       "الاختبار والتصحيح: منطق نواة مختبر وواجهة بمحاكاة `IPC` وأعطال تُشخَّص لا تُخمن",
     titleEn:
-      "Testing and debugging: tested core logic, واجهة بـIPC وهمي, and faults diagnosed not guessed",
+      "Testing and debugging: tested core logic, interface withIPC fake, and faults diagnosed not guessed",
     summaryAr:
       "تطبيق سطح مكتب بلا اختبارات ينهار عند مستخدمين بطرق لم ترها على جهازك. نبني هرم اختبار عمليًا: وحدات منطق `Rust` نقية بـ`cargo test`، واجهة بمحاكاة `IPC` عبر `mockIPC`، اختبارات تكامل أوامر وصلاحيات رفض، وتصحيح منهجي بسجلات وأدوات مطور وتقارير أعطال. جودة تُبنى باختبارات تعمل في `CI` قبل كل إصدار، لا بأمل أن يعمل عند الغرباء كما عمل عندك.",
     summaryEn:
@@ -980,7 +1013,7 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
     ],
     objectivesEn: [
       "Separate pure logic from Tauri commands and test it with fast cargo test units.",
-      "Test the واجهة بـIPC وهمي and success, error, and permission-denial cases.",
+      "Test the interface withIPC fake and success, error, and permission-denial cases.",
       "Integration-test commands, permissions, and scopes with tested denial as tested success.",
       "Debug methodically with logs, devtools, and documented reproduction, not random guessing.",
       "A CI test gate preventing a red release from reaching users.",
@@ -1328,7 +1361,25 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// tauri-testing-demo.js\n// يحاكي وهم IPC صادق: نجاح، خطأ مكتوب النوع، رفض.\nfunction mockIPC(handler) { return (cmd, args) => handler(cmd, args); }\nconst invoke = mockIPC((cmd, args) => {\n  if (cmd === "list_notes") return [{ id: 1, title: "Ideas" }];\n  if (cmd === "create_note" && !args.title.trim())\n    throw { kind: "InvalidInput", message: "title is required" };\n  if (cmd === "read_secret") throw new Error("permission denied");\n  throw new Error(`unexpected ${cmd}`);\n});\nconsole.log(invoke("list_notes"));\ntry { invoke("create_note", { title: "  " }); }\ncatch (e) { console.log("typed error:", e.kind); }\ntry { invoke("read_secret"); }\ncatch (e) { console.log("denial tested:", e.message); }',
+    code: `// tauri-testing-debugging-demo.rs — اختبار منطق النواة بلا نافذة
+// التشغيل: rustc demo.rs -o demo && ./demo
+fn add_note_title(title: &str) -> Result<String, String> {
+    if title.trim().is_empty() {
+        Err("title is required".into())
+    } else {
+        Ok(title.trim().to_string())
+    }
+}
+
+fn main() {
+    assert_eq!(add_note_title("  ideas  ").unwrap(), "ideas");
+    assert!(add_note_title("   ").is_err());
+    println!("core logic tests passed: 2");
+    println!("in Cargo these live in #[cfg(test)] and run with cargo test");
+}
+// المخرج المتوقع:
+// core logic tests passed: 2
+// in Cargo these live in #[cfg(test)] and run with cargo test`,
     quiz: [
       {
         questionAr:
@@ -1873,7 +1924,35 @@ export const tauriUnit3Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// tauri-capstone-demo.js\n// يحاكي تقييم سلّم ذاتي بانضباط دليل.\nconst rubric = [\n  ["product", 10, 9], ["architecture", 15, 13], ["security", 15, 14],\n  ["data", 10, 9], ["ui", 10, 8], ["bundling-signing", 15, 13],\n  ["updates-store", 10, 8], ["tests-performance", 10, 9], ["docs", 5, 5],\n];\nlet total = 0, max = 0;\nfor (const [item, points, earned] of rubric) {\n  console.log(`${item}: ${earned}/${points} (evidence required)`);\n  total += earned; max += points;\n}\nconsole.log(`capstone: ${total}/${max} — claim only with evidence`);',
+    code: `// tauri-capstone-project-demo.rs — نواة المنتج الختامي
+// التشغيل: rustc demo.rs -o demo && ./demo
+struct App {
+    notes: Vec<String>,
+    theme: String,
+}
+impl App {
+    fn new() -> Self {
+        App { notes: vec![], theme: "dark".into() }
+    }
+    fn add_note(&mut self, title: &str) -> Result<usize, String> {
+        if title.trim().is_empty() {
+            return Err("title is required".into());
+        }
+        self.notes.push(title.trim().to_string());
+        Ok(self.notes.len())
+    }
+}
+
+fn main() {
+    let mut app = App::new();
+    println!("notes after add: {:?}", app.add_note("first note"));
+    println!("theme: {}", app.theme);
+    println!("empty title: {:?}", app.add_note("  "));
+}
+// المخرج المتوقع:
+// notes after add: Ok(1)
+// theme: dark
+// empty title: Err("title is required")`,
     quiz: [
       {
         questionAr:

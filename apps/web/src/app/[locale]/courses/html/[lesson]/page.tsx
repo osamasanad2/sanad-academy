@@ -8,7 +8,11 @@ import { CourseQuiz } from "@/components/course/course-quiz";
 import { LessonGateGuard } from "@/components/course/lesson-gate-guard";
 import { LessonSidebar } from "@/components/course/lesson-sidebar";
 import { LessonVideo } from "@/components/course/lesson-video";
-import { getLessonVideoId } from "@/data/lesson-videos";
+import {
+  getCourseVideoPlaylistUrl,
+  getLessonVideoId,
+  getLessonVideoReleaseAt,
+} from "@/data/lesson-videos";
 import { LessonInteractiveVisual } from "@/components/course/lesson-interactive";
 import { getLessonInteractive } from "@/data/lesson-interactives";
 import { RichText } from "@/components/course/rich-text";
@@ -22,6 +26,7 @@ import type { LessonSection } from "@/data/course-types";
 import {
   BilingualTitle,
   formatBilingualTitle,
+  formatBilingualTitleForRichText,
 } from "@/components/course/bilingual-title";
 
 type LessonPageProps = {
@@ -43,12 +48,26 @@ export default async function HtmlLessonPage({ params }: LessonPageProps) {
 
   const ar = locale === "ar";
   const videoId = getLessonVideoId("html", slug);
+  const videoReleaseAt = getLessonVideoReleaseAt("html", slug);
+  const videoScheduledMessage = videoReleaseAt
+    ? tRoadmap("videoScheduled", {
+        date: new Intl.DateTimeFormat(locale, {
+          dateStyle: "full",
+          timeZone: "Africa/Cairo",
+        }).format(new Date(videoReleaseAt)),
+        time: new Intl.DateTimeFormat(locale, {
+          hour: "numeric",
+          minute: "2-digit",
+          timeZone: "Africa/Cairo",
+        }).format(new Date(videoReleaseAt)),
+      })
+    : undefined;
   const lessonIndex = htmlLessons.findIndex((item) => item.slug === slug);
   const previousLesson = htmlLessons[lessonIndex - 1];
   const nextLesson = htmlLessons[lessonIndex + 1];
   const lessonLinks = htmlLessons.map((item) => ({
     slug: item.slug,
-    title: formatBilingualTitle(item.title.ar, item.title.en, locale),
+    title: formatBilingualTitleForRichText(item.title.ar, item.title.en, locale),
   }));
   const linkBySlug = new Map(lessonLinks.map((item) => [item.slug, item]));
   const modules = getCourseModules("html");
@@ -62,7 +81,7 @@ export default async function HtmlLessonPage({ params }: LessonPageProps) {
   const units = modules.map((mod) => ({
     id: mod.id,
     order: mod.order,
-    title: formatBilingualTitle(mod.titleAr, mod.titleEn, locale),
+    title: formatBilingualTitleForRichText(mod.titleAr, mod.titleEn, locale),
     lessons: mod.lessonSlugs
       .map((s) => linkBySlug.get(s))
       .filter((item): item is { slug: string; title: string } => Boolean(item)),
@@ -157,7 +176,7 @@ export default async function HtmlLessonPage({ params }: LessonPageProps) {
         <LessonSidebar
           activeSections={lesson.sections.map((sec, idx) => ({
             id: `section-${idx + 1}`,
-            title: formatBilingualTitle(sec.title.ar, sec.title.en, locale),
+            title: formatBilingualTitleForRichText(sec.title.ar, sec.title.en, locale),
           }))}
           activeSlug={slug}
           closeLabel={tRoadmap("closeSidebar")}
@@ -209,19 +228,6 @@ export default async function HtmlLessonPage({ params }: LessonPageProps) {
                 </a>
               </header>
 
-              {videoId ? (
-                <LessonVideo
-                  heading={t("videoTitle")}
-                  title={formatBilingualTitle(
-                    lesson.title.ar,
-                    lesson.title.en,
-                    locale,
-                  )}
-                  videoId={videoId}
-                  watchLabel={t("watchOnYoutube")}
-                />
-              ) : null}
-
               <TextbookOverview
                 objectives={ar ? lesson.objectives.ar : lesson.objectives.en}
                 prerequisites={
@@ -232,6 +238,23 @@ export default async function HtmlLessonPage({ params }: LessonPageProps) {
                     : undefined
                 }
               />
+
+              {videoId ? (
+                <LessonVideo
+                  heading={t("videoTitle")}
+                  title={formatBilingualTitle(
+                    lesson.title.ar,
+                    lesson.title.en,
+                    locale,
+                  )}
+                  videoId={videoId}
+                  playlistLabel={tRoadmap("videoPlaylist")}
+                  playlistUrl={getCourseVideoPlaylistUrl("html")}
+                  releaseAt={videoReleaseAt}
+                  scheduledMessage={videoScheduledMessage}
+                  watchLabel={t("watchOnYoutube")}
+                />
+              ) : null}
 
               {(() => {
                 const interactive = getLessonInteractive("html", slug);

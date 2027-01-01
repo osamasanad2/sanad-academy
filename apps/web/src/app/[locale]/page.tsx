@@ -290,7 +290,7 @@ export default async function HomePage() {
                   <div className="border-e border-border pe-3 text-end text-muted">
                     1<br />2<br />3<br />4<br />5
                   </div>
-                  <pre className="overflow-x-auto text-foreground-subtle">
+                  <pre className="overflow-x-auto text-foreground-subtle" dir="ltr">
                     <code>{`def greet(name):\n    return f"أهلاً {name}"\n\nprint(greet("بطل"))\n# أهلاً بطل`}</code>
                   </pre>
                 </div>

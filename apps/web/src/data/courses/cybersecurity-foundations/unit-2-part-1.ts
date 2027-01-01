@@ -1030,12 +1030,12 @@ export const cybersecurityUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# نمط فحص ملكية جانب خادم (دفاعي)\ndef get_invoice(current_user, invoice):\n    if invoice.owner_id != current_user.id and not current_user.is_admin:\n        raise PermissionError("403: not your invoice")\n    return invoice\n# Hiding the link in UI is NOT access control',
+            "from types import SimpleNamespace\n# نمط فحص ملكية جانب خادم (دفاعي)\ndef get_invoice(current_user, invoice):\n    if invoice.owner_id != current_user.id and not current_user.is_admin:\n        raise PermissionError(\"403: not your invoice\")\n    return invoice\n# Hiding the link in UI is NOT access control\ninvoice = SimpleNamespace(owner_id=1)\nprint(\"owner:\", get_invoice(SimpleNamespace(id=1, is_admin=False), invoice).owner_id)\ntry:\n    get_invoice(SimpleNamespace(id=2, is_admin=False), invoice)\nexcept PermissionError as e:\n    print(e)",
           explanation: {
             ar: "فحص ملكية في الخادم لا إخفاء رابط في الواجهة.",
             en: "Server-side ownership check, not hiding links in UI.",
           },
-          expectedOutput: "403 for other users' invoices",
+          expectedOutput: "owner: 1\n403: not your invoice",
         },
         table: {
           title: {
@@ -1123,12 +1123,12 @@ export const cybersecurityUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# نمط استعلام مُعامَل (آمن) مقابل بناء سلسلة (غير آمن)\n# آمن: عناصر نائبة تفصل بيانات عن هيكل استعلام\ncursor.execute("SELECT * FROM users WHERE email = ?", (email,))\n# نمط غير آمن لتجنبه في مراجعة كود:\n# cursor.execute(f"SELECT * FROM users WHERE email = \'{email}\'")',
+            "import sqlite3\nconn = sqlite3.connect(\":memory:\")\nconn.execute(\"CREATE TABLE users (email TEXT)\")\nconn.execute(\"INSERT INTO users VALUES (?)\", (\"sara@example.com\",))\ncursor = conn.cursor()\nemail = \"sara@example.com' OR '1'='1\"\n# نمط استعلام مُعامَل (آمن) مقابل بناء سلسلة (غير آمن)\n# آمن: عناصر نائبة تفصل بيانات عن هيكل استعلام\ncursor.execute(\"SELECT * FROM users WHERE email = ?\", (email,))\n# نمط غير آمن لتجنبه في مراجعة كود:\n# cursor.execute(f\"SELECT * FROM users WHERE email = '{email}'\")\nprint(\"rows for injected email:\", len(cursor.fetchall()))",
           explanation: {
             ar: "معلمات تفصل البيانات عن بنية الاستعلام.",
             en: "Parameters separate data from query structure.",
           },
-          expectedOutput: "query executes with email as data only",
+          expectedOutput: "rows for injected email: 0",
         },
         callout: {
           kind: "security",

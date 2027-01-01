@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/ui/container";
 import { ModuleRoadmap } from "@/components/course/module-roadmap";
 import { BilingualTitle } from "@/components/course/bilingual-title";
+import { CapstoneSection } from "@/components/course/capstone-section";
 import { courseCatalog } from "@/data/course-catalog";
 import {
   getCourseLessonsSummary,
@@ -103,6 +104,8 @@ export default async function CssRoadmapPage() {
             modules={modules}
           />
         </section>
+
+        <CapstoneSection courseSlug="css" locale={locale} />
       </Container>
     </div>
   );

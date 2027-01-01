@@ -259,7 +259,7 @@ export function ModuleRoadmap({
                       </span>
                       <span className="flex shrink-0 items-center gap-2 text-xs text-muted">
                         <span className="hidden sm:inline">
-                          {lesson.duration}
+<bdi>{lesson.duration}</bdi>
                         </span>
                         {done && <CheckIcon className="size-4 text-success" />}
                       </span>

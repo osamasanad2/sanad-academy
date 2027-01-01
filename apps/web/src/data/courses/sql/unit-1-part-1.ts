@@ -50,6 +50,114 @@ export const sqlUnit1Part1Lessons: CourseLesson[] = [
       "SQLite is an embedded engine: the database is one file, no server or accounts, running on billions of devices. SQL dialects differ in details—data types, date functions, row limits—but the core of SELECT, JOIN, and GROUP BY is one. We learn the standard first and mark SQLite specifics as they appear, so your skill transfers to PostgreSQL in the next course.",
     ],
     sections: [
+      {
+        "title": {
+          "ar": "أول نجاح في 3 دقائق: اسأل جدولًا سؤالًا حقيقيًا",
+          "en": "First win in 3 minutes: ask a table a real question"
+        },
+        "paragraphs": {
+          "ar": [
+            "قاعدة البيانات (Database) مكان منظّم لحفظ البيانات في جداول (Tables) تشبه جداول الحسابات: صفوف (Rows) لكل سجل، وأعمدة (Columns) لكل صفة. لغة SQL هي لغة سؤال هذه الجداول وتعديلها. تخيّل جدول طلاب في منصة تعليمية فيه الاسم والمدينة والدرجة، والمثال التالي يسأله: من الطلاب من القاهرة الذين درجتهم 80 فأكثر، مرتّبين من الأعلى؟",
+            "سطرًا سطرًا: SELECT name, score تعني اختر عمودي الاسم والدرجة فقط. FROM students تعني من جدول الطلاب. WHERE city = 'Cairo' AND score >= 80 شرطٌ يصفّي الصفوف قبل عرضها. ORDER BY score DESC يرتّب تنازليًا من الأعلى درجة. لاحظ أنك تصف النتيجة التي تريدها ولا تكتب خطوات البحث بنفسك؛ محرك قاعدة البيانات يختار الطريق. هذه هي روح SQL كلها، وبقية الدرس تبني عليها. جلسة أولى قصيرة؟ هذا القسم والجدول التالي، ثم أكمل لاحقًا."
+          ],
+          "en": [
+            "A database is an organized place for storing data in tables, like spreadsheets: rows for each record and columns for each attribute. SQL is the language for questioning and modifying those tables. Imagine a students table in a learning platform with name, city, and score; the example asks: which students from Cairo scored 80 or more, ordered from highest?",
+            "Line by line: SELECT name, score picks only the name and score columns. FROM students names the table. WHERE city = 'Cairo' AND score >= 80 filters rows before display. ORDER BY score DESC sorts descending from the highest score. Notice you describe the result you want and never write the search steps yourself; the database engine chooses the path. That is the spirit of all SQL, and the rest of the lesson builds on it. Short first sitting? This section and the next table, then continue later."
+          ]
+        },
+        "code": {
+          "language": "sql",
+          "snippet": "-- اختر الاسم والدرجة فقط\nSELECT name, score\nFROM students            -- من جدول الطلاب\nWHERE city = 'Cairo'     -- صفِّ: من القاهرة\n  AND score >= 80        -- ودرجته 80 فأكثر\nORDER BY score DESC;     -- رتّب من الأعلى درجة",
+          "explanation": {
+            "ar": "استعلام واحد يصفّي ويرتّب: تصف النتيجة المطلوبة ومحرك قاعدة البيانات ينفّذ البحث.",
+            "en": "One query filters and sorts: you describe the wanted result and the database engine performs the search."
+          },
+          "expectedOutput": "name   | score\n-------+------\nMona   | 95\nOmar   | 88\nLayla  | 80"
+        }
+      },
+      {
+        "title": {
+          "ar": "لماذا تتعلم هذا؟ أين تسكن SQL في حياتك",
+          "en": "Why learn this? Where SQL lives in your life"
+        },
+        "paragraphs": {
+          "ar": [
+            "كل مرة تبحث أو تصفّي أو ترتّب داخل تطبيق، فغالبًا استعلام SQL يعمل خلف الستار. الجدول يترجم مواقفك اليومية إلى لغة الجداول."
+          ],
+          "en": [
+            "Every time you search, filter, or sort inside an app, an SQL query is probably working behind the curtain. The table translates your daily situations into table language."
+          ]
+        },
+        "table": {
+          "title": {
+            "ar": "SQL في مواقف مألوفة",
+            "en": "SQL in familiar situations"
+          },
+          "headers": {
+            "ar": [
+              "الموقف",
+              "الجدول خلف الستار",
+              "السؤال بلغة SQL"
+            ],
+            "en": [
+              "Situation",
+              "The table behind the curtain",
+              "The question in SQL"
+            ]
+          },
+          "rows": [
+            {
+              "cellsAr": [
+                "متجر يعرض منتجات تحت 500 جنيه",
+                "products فيه السعر والصنف",
+                "WHERE price < 500"
+              ],
+              "cellsEn": [
+                "A store showing products under 500 pounds",
+                "products with price and category",
+                "WHERE price < 500"
+              ]
+            },
+            {
+              "cellsAr": [
+                "منصة تعرض كورساتك ودرجاتك",
+                "enrollments يربط الطالب بالكورس",
+                "WHERE student_id = أنت"
+              ],
+              "cellsEn": [
+                "A platform showing your courses and grades",
+                "enrollments linking student to course",
+                "WHERE student_id = you"
+              ]
+            },
+            {
+              "cellsAr": [
+                "تطبيق توصيل يرتّب المطاعم بالتقييم",
+                "restaurants فيه التقييم",
+                "ORDER BY rating DESC"
+              ],
+              "cellsEn": [
+                "A delivery app sorting restaurants by rating",
+                "restaurants with a rating column",
+                "ORDER BY rating DESC"
+              ]
+            },
+            {
+              "cellsAr": [
+                "بنك يعرض كشف حسابك الشهري",
+                "transactions فيه التاريخ والمبلغ",
+                "WHERE month = الشهر الحالي"
+              ],
+              "cellsEn": [
+                "A bank showing your monthly statement",
+                "transactions with date and amount",
+                "WHERE month = current month"
+              ]
+            }
+          ]
+        }
+      },
+
         {
           "title": {
             "ar": "من الصفر بلا خلفية 1: ما SQL؟",
@@ -315,6 +423,100 @@ export const sqlUnit1Part1Lessons: CourseLesson[] = [
             en: "Rows are an unordered set; any order seen without ORDER BY is an execution accident that can change with an index or update.",
           },
         },
+      },
+      {
+        "title": {
+          "ar": "الخلاصة السريعة وورقة المراجعة قبل الامتحان",
+          "en": "Quick review and cheat sheet before the exam"
+        },
+        "paragraphs": {
+          "ar": [
+            "خمس جمل تكفيك اليوم: البيانات تعيش في جداول من صفوف وأعمدة. SQL لغة تصف النتيجة لا خطوات البحث. SELECT تختار الأعمدة وFROM تسمّي الجدول وWHERE تصفّي الصفوف وORDER BY ترتّب العرض. المفتاح الأساسي (Primary Key) رقم يميّز كل صف بلا تكرار. وSQLite قاعدة بيانات كاملة في ملف واحد، مثالية للتعلم والتطبيقات الصغيرة."
+          ],
+          "en": [
+            "Five sentences suffice today: data lives in tables of rows and columns. SQL describes the result, not the search steps. SELECT picks columns, FROM names the table, WHERE filters rows, and ORDER BY sorts the display. A primary key is a number distinguishing each row without repetition. SQLite is a complete database in a single file, ideal for learning and small apps."
+          ]
+        },
+        "table": {
+          "title": {
+            "ar": "ورقة مراجعة: ترتيب كتابة الاستعلام",
+            "en": "Cheat sheet: query writing order"
+          },
+          "headers": {
+            "ar": [
+              "الكلمة",
+              "وظيفتها",
+              "مثال قصير"
+            ],
+            "en": [
+              "Keyword",
+              "Its job",
+              "Short example"
+            ]
+          },
+          "rows": [
+            {
+              "cellsAr": [
+                "SELECT",
+                "الأعمدة التي تريد رؤيتها",
+                "SELECT name, score"
+              ],
+              "cellsEn": [
+                "SELECT",
+                "Columns you want to see",
+                "SELECT name, score"
+              ]
+            },
+            {
+              "cellsAr": [
+                "FROM",
+                "الجدول مصدر البيانات",
+                "FROM students"
+              ],
+              "cellsEn": [
+                "FROM",
+                "The source table",
+                "FROM students"
+              ]
+            },
+            {
+              "cellsAr": [
+                "WHERE",
+                "شرط تصفية الصفوف",
+                "WHERE score >= 80"
+              ],
+              "cellsEn": [
+                "WHERE",
+                "Row filter condition",
+                "WHERE score >= 80"
+              ]
+            },
+            {
+              "cellsAr": [
+                "ORDER BY",
+                "ترتيب النتائج صعودًا أو هبوطًا",
+                "ORDER BY score DESC"
+              ],
+              "cellsEn": [
+                "ORDER BY",
+                "Sort results ascending or descending",
+                "ORDER BY score DESC"
+              ]
+            },
+            {
+              "cellsAr": [
+                "LIMIT",
+                "أقصى عدد صفوف تعود",
+                "LIMIT 10"
+              ],
+              "cellsEn": [
+                "LIMIT",
+                "Maximum rows returned",
+                "LIMIT 10"
+              ]
+            }
+          ]
+        }
       },
     ],
     pitfalls: [

@@ -511,9 +511,9 @@ print("All assertions passed!")`,
         ],
         answer: 1,
         explanationAr:
-          'تمرير نص (`"0.1"`) يبني القيمة العشرية بدقة مطلقة دون المرور بتمثيل `float` الثنائي.',
+          'تمرير نص (`"0.1"`) يبني القيمة العشرية بدقة مطلقة دون المرور بتمثيل `float` الثنائي. أما Decimal(0.1) فيرث خطأ float الثنائي قبل أن يبدأ.',
         explanationEn:
-          'Passing a string (`"0.1"`) constructs an exact base-10 Decimal without binary float inaccuracy.',
+          'Passing a string (`"0.1"`) constructs an exact base-10 Decimal without binary float inaccuracy. Decimal(0.1) inherits the binary float error before it even starts.',
       },
       {
         questionAr:
@@ -556,9 +556,9 @@ print("All assertions passed!")`,
         ],
         answer: 0,
         explanationAr:
-          'البدء بـ`Decimal("0.00")` يحافظ على اتساق نوع النتيجة حتى عندما تكون قائمة المصاريف فارغة.',
+          'البدء بـ`Decimal("0.00")` يحافظ على اتساق نوع النتيجة حتى عندما تكون قائمة المصاريف فارغة. أما تسريع match/case فلا علاقة له بقيمة sum الابتدائية.',
         explanationEn:
-          'Starting from `Decimal("0.00")` keeps the return type consistent even when the ledger is empty.',
+          'Starting from `Decimal("0.00")` keeps the return type consistent even when the ledger is empty. Speeding up match/case has nothing to do with the sum start value.',
       },
       {
         questionAr: "ما فائدة `case _:` في نهاية جملة `match command:`؟",

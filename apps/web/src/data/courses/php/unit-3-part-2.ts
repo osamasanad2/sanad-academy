@@ -11,7 +11,7 @@ export const phpUnit3Part2Lessons: CourseLesson[] = [
     summaryEn:
       "Consciously exceeding short-request limits: job queues moving mail and file processing to long-running CLI workers, retry with backoff and dead-letter handling, periodic cron scheduling, fibers and cooperative concurrency inside a process, and long-running servers (Swoole/RoadRunner) when the model truly changes. A fast request responds while slow work completes in the background with monitorable reliability.",
     duration: "85 دقيقة",
-    source: "https://www.php.net/manual/en/",
+    source: "https://www.php.net/manual/en/book.pcntl.php",
     prerequisitesAr: [
       "أداء وكاش ونموذج طلب قصير.",
       "استثناءات ومعاملات و`PDO` وحقن حدود.",
@@ -468,7 +468,7 @@ export const phpUnit3Part2Lessons: CourseLesson[] = [
     summaryEn:
       "From your machine to the real world safely: Nginx in front of PHP-FPM with a public/ root, reproducible Docker containers, separate environments with secrets outside code, atomic zero-downtime deployment with fast rollback, CI/CD quality gates before production, and monitoring of logs, errors, health, and alerts. Tense manual deployment becomes a boring, reliable automated process.",
     duration: "85 دقيقة",
-    source: "https://www.php.net/manual/en/",
+    source: "https://www.php.net/manual/en/install.fpm.php",
     prerequisitesAr: [
       "تطبيق مدونة وطوابير وكاش وأداء.",
       "`Composer` قفل وحزم إنتاج بلا تطوير.",

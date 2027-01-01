@@ -123,6 +123,17 @@ export const cUnit4Part2Lessons: CourseLesson[] = [
           en: "Length bounds, timeouts, and format validation before any processing; an unbounded server is a door to exhaustion and breach.",
         },
       },
+      {
+        "kind": "security",
+        "title": {
+          "ar": "أمن: كل بايت قادم من الشبكة غير موثوق حتى يثبت العكس",
+          "en": "Security: every byte from the network is untrusted until proven otherwise"
+        },
+        "body": {
+          "ar": "خادمك الذي يقرأ رسالة شبكية وينسخها في مخزن ثابت دون فحص طولها يمنح أي مهاجم تجاوزًا للمخزن عن بُعد. القواعد: اقرأ بحد أقصى معلوم، وتعامل مع رسالة أطول من المخزن برفض صريح لا قصّ صامت، ولا تثق بأي طول يعلنه المرسل داخل الرسالة نفسها. الشبكة لا ترسل أصدقاء فقط.",
+          "en": "A server reading a network message and copying it into a fixed buffer without checking its length grants any attacker a remote buffer overflow. The rules: read with a known maximum, handle an over-long message with explicit rejection rather than silent truncation, and never trust a length the sender declares inside the message itself. The network does not send only friends."
+        }
+      },
     ],
     exercises: [
       {

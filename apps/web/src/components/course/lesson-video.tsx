@@ -14,6 +14,8 @@ type LessonVideoProps = {
   scheduledMessage?: string;
   playlistUrl?: string;
   playlistLabel?: string;
+  // Short written intro defining the course/video, shown under the heading.
+  description?: string;
 };
 
 // Responsive 16:9 YouTube embed (privacy-enhanced youtube-nocookie host,
@@ -29,6 +31,7 @@ export function LessonVideo({
   scheduledMessage,
   playlistUrl,
   playlistLabel,
+  description,
 }: LessonVideoProps) {
   // Start unreleased when a release time exists so a private scheduled
   // video never flashes in the player; the effect flips it once due.
@@ -46,6 +49,11 @@ export function LessonVideo({
   return (
     <section className="mt-8">
       <h2 className="mb-4 text-xl font-black text-foreground">{heading}</h2>
+      {description ? (
+        <p className="mb-4 max-w-3xl leading-8 text-foreground-subtle">
+          {description}
+        </p>
+      ) : null}
       {released ? (
         <>
           <div
@@ -70,9 +78,25 @@ export function LessonVideo({
           >
             {watchLabel} ↗
           </a>
+          {playlistUrl && playlistLabel ? (
+            <a
+              className="ms-4 mt-3 inline-flex text-sm font-bold text-primary hover:underline"
+              href={playlistUrl}
+              rel="noreferrer"
+              target="_blank"
+            >
+              {playlistLabel} ↗
+            </a>
+          ) : null}
         </>
       ) : (
         <div className="flex aspect-video w-full flex-col items-center justify-center gap-4 rounded-md border border-border bg-surface px-6 text-center">
+          <span
+            aria-hidden="true"
+            className="grid size-14 place-items-center rounded-full bg-primary-soft text-xl font-black text-primary"
+          >
+            ▶
+          </span>
           <p className="max-w-xl text-lg font-bold leading-9 text-foreground">
             {scheduledMessage}
           </p>

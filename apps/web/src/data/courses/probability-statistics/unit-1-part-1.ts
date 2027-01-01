@@ -195,6 +195,70 @@ export const probabilityUnit1Part1Lessons: CourseLesson[] = [
           ],
         },
       },
+      {
+        "title": {
+          "ar": "المراجع وإصدار المنهج: أين ترجع كمهندس محترف",
+          "en": "References and curriculum version: where to look things up like a professional"
+        },
+        "paragraphs": {
+          "ar": [
+            "لكل درس في هذا الكورس مرجع أساسي رسمي مرتبط بموضوعه مباشرة، تجده في رابط «المصدر الرسمي» أسفل الدرس. تعلّم الرجوع إليه عادة مهنية: حين يختلف سلوك أداة عما تتوقع، فالتوثيق الرسمي هو الحكم الأول قبل أي منتدى. والجدول التالي يجمع مرجع الكورس الأساسي وقراءة إضافية للمتقدمين والإصدار الذي يستهدفه المنهج، حتى تعرف حدود ما تتعلمه ومتى تحتاج تحديثًا.",
+            "عند اختلاف رقم بين الدرس والكتاب، تحقق أولًا أنك تقارن المسألة نفسها بشروطها نفسها قبل الشك في فهمك."
+          ],
+          "en": [
+            "Every lesson in this course has a primary official reference tied directly to its topic, in the 'official source' link at the lesson's end. Learning to consult it is a professional habit: when a tool behaves unexpectedly, official documentation is the first judge before any forum. The table below gathers the course's primary reference, further reading for advanced learners, and the version this curriculum targets, so you know the boundaries of what you are learning and when you need an update.",
+            "When a number differs between lesson and book, first verify you are comparing the same problem with the same conditions before doubting your understanding."
+          ]
+        },
+        "table": {
+          "title": {
+            "ar": "مراجع الكورس وإصداره المستهدف",
+            "en": "Course references and target version"
+          },
+          "headers": {
+            "ar": [
+              "البند",
+              "التفاصيل"
+            ],
+            "en": [
+              "Item",
+              "Details"
+            ]
+          },
+          "rows": [
+            {
+              "cellsAr": [
+                "المرجع الأساسي الرسمي",
+                "كتاب OpenStax Introductory Statistics الطبعة الثانية، وكل درس مرتبط بموضوعه"
+              ],
+              "cellsEn": [
+                "Primary official reference",
+                "OpenStax Introductory Statistics, 2nd edition, each lesson linked to its topic"
+              ]
+            },
+            {
+              "cellsAr": [
+                "قراءة إضافية للمتقدمين",
+                "مسار Khan Academy في الإحصاء والاحتمالات للتدريب التفاعلي الإضافي"
+              ],
+              "cellsEn": [
+                "Further reading",
+                "Khan Academy's statistics and probability track for extra interactive practice"
+              ]
+            },
+            {
+              "cellsAr": [
+                "الإصدار المستهدف",
+                "الطبعة الثانية من كتاب OpenStax؛ المفاهيم ثابتة والأمثلة العددية قد تختلف بين الطبعات"
+              ],
+              "cellsEn": [
+                "Target version",
+                "OpenStax 2nd edition; concepts are stable while numeric examples may differ between editions"
+              ]
+            }
+          ]
+        }
+      },
     ],
     pitfalls: [
       {
@@ -441,7 +505,7 @@ export const probabilityUnit1Part1Lessons: CourseLesson[] = [
     summaryEn:
       "Multiplication and addition principles, factorial, permutations when order matters and combinations when it does not, with one decision rule settling most counting problems and applications to passwords, committees, and lotteries.",
     duration: "90 دقيقة",
-    source: "https://openstax.org/details/books/introductory-statistics-2e",
+    source: "https://www.khanacademy.org/math/statistics-probability",
     prerequisitesAr: [
       "الدرس السابق: الاحتمالات والإحصاء من الصفر (Probability and Statistics from Zero): تجربة عشوائية وفضاء عينة وحدث وأول احتمال.",
     ],
@@ -1223,7 +1287,7 @@ export const probabilityUnit1Part1Lessons: CourseLesson[] = [
     summaryEn:
       "Independence as absence of information, testing it from a table, probability trees for stages, and Bayes' rule with a medical test example showing why the base rate changes everything, plus a spam filter application.",
     duration: "95 دقيقة",
-    source: "https://openstax.org/details/books/introductory-statistics-2e",
+    source: "https://www.khanacademy.org/math/statistics-probability",
     prerequisitesAr: [
       "الدرس السابق: قواعد الاحتمال والاحتمال الشرطي (Probability Rules and Conditional Probability): جمع وضرب ومتمم و«علما بأن».",
     ],

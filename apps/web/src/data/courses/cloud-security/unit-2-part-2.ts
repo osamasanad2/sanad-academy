@@ -672,7 +672,7 @@ export const cloudSecurityUnit2Part2Lessons: CourseLesson[] = [
             ar: "أهداف استعادة تقاس بتمرين فعلي لا بوعود.",
             en: "Recovery objectives measured by actual drill, not promises.",
           },
-          expectedOutput: "RTO_minutes target 120 actual 95 OK",
+          expectedOutput: "RPO_minutes target 15 actual 10 OK\nRTO_minutes target 120 actual 95 OK",
         },
         callout: {
           kind: "warning",
@@ -1100,7 +1100,7 @@ export const cloudSecurityUnit2Part2Lessons: CourseLesson[] = [
             ar: "شذوذ كلفة يومي يكشف تعدينًا قبل فاتورة شهرية.",
             en: "Daily cost anomaly exposes mining before a monthly bill.",
           },
-          expectedOutput: "sandbox 15.7x baseline ALERT",
+          expectedOutput: "prod 1.1x baseline ok\ndev 1.1x baseline ok\nsandbox 15.7x baseline ALERT",
         },
         callout: {
           kind: "tip",

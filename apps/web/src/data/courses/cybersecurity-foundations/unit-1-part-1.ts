@@ -52,7 +52,7 @@ export const cybersecurityUnit1Part1Lessons: CourseLesson[] = [
         {
           "title": {
             "ar": "من الصفر بلا خلفية 1: ما الأمن السيبراني؟",
-            "en": "From zero, no background 1: what is الأمن السيبراني?"
+            "en": "From zero, no background 1: what is cybersecurity?"
           },
           "paragraphs": {
             "ar": [
@@ -67,7 +67,7 @@ export const cybersecurityUnit1Part1Lessons: CourseLesson[] = [
         {
           "title": {
             "ar": "من الصفر بلا خلفية 2: تجهيز أدوات الأمن السيبراني خطوة بخطوة",
-            "en": "From zero 2: set up الأمن السيبراني tools step by step"
+            "en": "From zero 2: set up cybersecurity tools step by step"
           },
           "paragraphs": {
             "ar": [
@@ -82,7 +82,7 @@ export const cybersecurityUnit1Part1Lessons: CourseLesson[] = [
         {
           "title": {
             "ar": "من الصفر بلا خلفية 3: أول نجاح عملي في الأمن السيبراني",
-            "en": "From zero 3: your first practical success in الأمن السيبراني"
+            "en": "From zero 3: your first practical success in cybersecurity"
           },
           "paragraphs": {
             "ar": [

@@ -172,6 +172,31 @@ export const sreUnit1Lessons: CourseLesson[] = [
           ],
         },
       },
+      {
+        title: {
+          ar: "قياس Toil بيدك: أين يذهب أسبوع فريقك؟",
+          en: "Measuring toil by hand: where does your team's week go?",
+        },
+        paragraphs: {
+          ar: [
+            "العمل اليدوي المتكرر (Toil) عمل تشغيلي يدوي متكرر قابل للأتمتة لا يبني قيمة دائمة: إعادة تشغيل خدمة كل أسبوع، وتقارير نسخ ولصق، وطلبات وصول يدوية. قِسه بسجل أسبوعين صادق: كل مهمة ومدتها وتكرارها. في الكود حساب نسبة Toil من ساعات فريق؛ إن تجاوزت نصف الوقت فالفريق يغرق تشغيلًا ولا يبني موثوقية، والحل أتمتة أعلى المهام تكرارًا أو إلغاؤها أو نقلها لخدمة ذاتية، لا توظيف مزيد من الأيدي لنفس العمل.",
+            "وSRE تطبيق هندسة برمجيات على التشغيل: موثوقية بميزانية خطأ، وأتمتة، ومراقبة، وإطلاق تدريجي. وDevOps ثقافة تعاون وكسر جدران بين تطوير وتشغيل؛ SRE طريقة محددة لتحقيقها بأهداف ومقاييس. وموثوقية ليست مئة بالمئة؛ مستخدموك يرون شبكة وهاتفًا لا يبلغانها، وكل تسعة إضافية أغلى من سابقتها. هدفك موثوقية كافية لثقة مستخدم وسرعة تطوير، بميزانية خطأ تنفقها على إطلاق محسوب لا تخفيها خوفًا.",
+          ],
+          en: [
+            "Toil is manual, repetitive operational work that can be automated and builds no lasting value: restarting a service weekly, copy-paste reports, manual access requests. Measure it with an honest two-week log: each task, duration, and frequency. The code calculates toil ratio of team hours; if it exceeds half the time, the team drowns in operations and builds no reliability, and the cure is automating the most frequent tasks, eliminating them, or moving them to self-service, not hiring more hands for the same work.",
+            "SRE applies software engineering to operations: reliability with an error budget, automation, monitoring, and gradual release. DevOps is a culture of collaboration breaking walls between development and operations; SRE is a specific way to achieve it with objectives and metrics. Reliability is not one hundred percent; your users see a network and phone that do not reach it, and each extra nine costs more than the previous. Your goal is reliability sufficient for user trust and development speed, with an error budget spent on calculated releases, not hidden in fear.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "tasks = [(\"restart service\", 0.5, 4), (\"manual report\", 2, 1),\n         (\"access requests\", 0.25, 12), (\"deploy by hand\", 1, 3)]\n# (name, hours each, times per week)\ntoil = sum(h * n for _, h, n in tasks)\nteam_hours = 5 * 40\nprint(\"toil hours/week:\", toil)\nprint(\"toil ratio:\", f\"{toil/team_hours:.0%}\", \"(goal: under 50%)\")\nfor name, h, n in sorted(tasks, key=lambda t: -t[1]*t[2]):\n    print(name, h*n, \"h/week\")",
+          explanation: {
+            ar: "سجل مهام بأزمنة وتكرار يحسب نسبة العمل اليدوي ويرتب أهداف الأتمتة بالأثر، بدل انطباع عام بالانشغال.",
+            en: "A task log with durations and frequencies calculates toil ratio and ranks automation targets by impact, instead of a general feeling of busyness.",
+          },
+          expectedOutput: "toil hours/week: 10.0\ntoil ratio: 5% (goal: under 50%)\naccess requests 3.0 h/week\ndeploy by hand 3 h/week\nrestart service 2.0 h/week\nmanual report 2 h/week",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -554,6 +579,31 @@ export const sreUnit1Lessons: CourseLesson[] = [
           ],
         },
       },
+      {
+        title: {
+          ar: "تسعات التوافر بزمن توقف ملموس",
+          en: "Availability nines in tangible downtime",
+        },
+        paragraphs: {
+          ar: [
+            "توافر 99% يعني توقفًا مسموحًا نحو سبع ساعات شهريًا، و99.9% نحو ثلاث وأربعين دقيقة، و99.99% نحو أربع دقائق. في الكود حساب دقائق توقف مسموحة شهريًا لكل مستوى؛ أرقام تجعل نقاش هدف واقعيًا: هل منتجك يحتاج أربع دقائق أم تكفيه ثلاث وأربعون بكلفة أقل بكثير؟ وكل تسعة إضافية تتطلب تكرارًا وأتمتة ومناوبة أغلى. وعد بلا حساب ميزانية توقف تسويق لا هندسة.",
+            "وزمن الاستجابة بمئويات لا متوسط: متوسط مئتي ميلي ثانية قد يخفي مئويًا تاسعًا وتسعين عند ثلاث ثوانٍ يعانيه واحد من كل مئة طلب، وهم غالبًا أثقل مستخدميك. اعرض p50 للنموذجي وp95 وp99 للذيل، وقِس من منظور مستخدم حقيقي لا خادم فقط. وهدف زمن بلا مئوي محدد غامض؛ اكتب «p95 تحت ثلاثمئة ميلي ثانية» لا «سريع». أرقام دقيقة تصنع قرارات دقيقة.",
+          ],
+          en: [
+            "Availability of 99% means allowed downtime about seven hours monthly, 99.9% about forty-three minutes, and 99.99% about four minutes. The code calculates allowed monthly downtime minutes per level; numbers making goal discussion realistic: does your product need four minutes or are forty-three enough at far lower cost? Each extra nine requires costlier redundancy, automation, and on-call. A promise without downtime-budget arithmetic is marketing, not engineering.",
+            "Latency by percentiles, not average: a two-hundred-millisecond average may hide a ninety-ninth percentile at three seconds suffered by one in a hundred requests, often your heaviest users. Show p50 for typical and p95 and p99 for the tail, measured from a real user's perspective, not server only. A latency goal without a specified percentile is vague; write 'p95 under three hundred milliseconds', not 'fast'. Precise numbers make precise decisions.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "minutes_month = 30 * 24 * 60\nfor avail in [0.99, 0.999, 0.9999, 0.99999]:\n    down = minutes_month * (1 - avail)\n    print(f\"{avail:.3%} availability -> {down:.1f} min downtime/month\")",
+          explanation: {
+            ar: "تحويل نسب التوافر لدقائق توقف شهرية يجعل كلفة كل تسعة إضافية قرارًا ملموسًا لا شعارًا.",
+            en: "Converting availability percentages to monthly downtime minutes makes each extra nine's cost a tangible decision, not a slogan.",
+          },
+          expectedOutput: "99.000% availability -> 432.0 min downtime/month\n99.900% availability -> 43.2 min downtime/month\n99.990% availability -> 4.3 min downtime/month\n99.999% availability -> 0.4 min downtime/month",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -923,6 +973,31 @@ export const sreUnit1Lessons: CourseLesson[] = [
               ],
             },
           ],
+        },
+      },
+      {
+        title: {
+          ar: "ميزانية خطأ تنفق: قرار إطلاق برقم",
+          en: "An error budget to spend: a release decision by number",
+        },
+        paragraphs: {
+          ar: [
+            "مؤشر SLI قياس تجربة مستخدم: نسبة طلبات ناجحة سريعة. وهدف SLO عتبة داخلية: 99.9% شهريًا. واتفاقية SLA وعد تعاقدي بغرامات عادة أضعف من هدفك الداخلي بهامش أمان. ميزانية الخطأ هي الباقي المسموح فشله: 0.1% من الطلبات. في الكود حساب ميزانية متبقية بعد استهلاك؛ إن بقي نصفها أطلق بجرأة محسوبة، وإن نفدت أوقف ميزات واعمل موثوقية حتى تتعافى. الميزانية تحوّل صراع سرعة واستقرار لقرار رقمي مشترك.",
+            "واختر SLI يمثل مستخدمًا لا خادمًا: نجاح عملية شراء كاملة خير من معالج خامل. وقِس من نقاط حقيقية متعددة، واستبعد صيانة مجدولة معلنة بقاعدة مكتوبة لا بأثر رجعي. ومراجعة ميزانية دورية مع منتج وتطوير: استهلاك سريع يعني إبطاء إطلاق أو استثمار موثوقية، وفائض دائم يعني هدفًا أشد أو إطلاقًا أجرأ. ميزانية لا تغيّر قرارًا أبدًا رقم جداري.",
+          ],
+          en: [
+            "An SLI measures user experience: the ratio of successful fast requests. An SLO is an internal threshold: 99.9% monthly. An SLA is a contractual promise with penalties, usually weaker than your internal goal by a safety margin. The error budget is the allowed remainder of failure: 0.1% of requests. The code calculates remaining budget after consumption; if half remains, release with calculated boldness, and if exhausted, stop features and work reliability until it recovers. The budget turns the speed-versus-stability conflict into a shared numeric decision.",
+            "Choose an SLI representing the user, not the server: successful complete purchase beats idle CPU. Measure from multiple real points, and exclude announced scheduled maintenance by a written rule, not retroactively. Review budget periodically with product and development: fast consumption means slowing releases or investing in reliability, and permanent surplus means a stricter goal or bolder releases. A budget that never changes a decision is a wall number.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "total_requests = 10_000_000\nslo = 0.999\nbudget = total_requests * (1 - slo)\nfailed_so_far = 6_500\nprint(\"monthly error budget (requests):\", int(budget))\nprint(\"consumed:\", f\"{failed_so_far/budget:.0%}\")\nprint(\"remaining:\", int(budget - failed_so_far))\nprint(\"decision:\", \"release normally\" if failed_so_far < budget * 0.8\n      else \"freeze features, reliability work\")",
+          explanation: {
+            ar: "ميزانية خطأ بعشرة آلاف طلب فاشل مسموح واستهلاك خمسة وستين بالمئة يوجه قرار إطلاق برقم مشترك لا صراع آراء.",
+            en: "An error budget of ten thousand allowed failed requests with sixty-five percent consumed directs the release decision by a shared number, not opinion conflict.",
+          },
+          expectedOutput: "monthly error budget (requests): 10000\nconsumed: 65%\nremaining: 3500\ndecision: release normally",
         },
       },
     ],
@@ -1302,6 +1377,31 @@ export const sreUnit1Lessons: CourseLesson[] = [
           ],
         },
       },
+      {
+        title: {
+          ar: "إشارات ذهبية على خدمة متجر: ماذا تراقب أولًا؟",
+          en: "Golden signals on a store service: what to monitor first?",
+        },
+        paragraphs: {
+          ar: [
+            "إشارات ذهبية أربع لكل خدمة: زمن استجابة، وحركة طلبات، وأخطاء، وتشبع موارد. وRED للخدمات: معدل وطلبات وأخطاء ومدة. وUSE للموارد: استخدام وتشبع وأخطاء لكل مورد كمعالج وقرص. في الكود لوحة موجزة بأرقام خدمة متجر وتقييم كل إشارة؛ بداية مراقبة عملية قبل غرق في مئات مقاييس لا ينظرها أحد. كل مقياس بلا سؤال قرار يحذف أو يهبط لسجل.",
+            "وفرّق أعراضًا وأسبابًا: تنبيه على أعراض مستخدم كفشل شراء وبطء ذيل، وتشخيص بأسباب كمعالج مشبع وقاعدة بطيئة. تنبيه على كل سبب محتمل يغرق مناوبًا بإنذارات بلا أثر مستخدم. وخط أساس طبيعي لكل إشارة بحسب ساعة ويوم؛ حركة ليل منخفضة طبيعية لا عطل. مراقبة ناضجة تجيب في دقيقة: هل المستخدم يتألم؟ منذ متى؟ وأين يتركز؟ ثم تبدأ حفر أسباب.",
+          ],
+          en: [
+            "Four golden signals per service: latency, traffic, errors, and resource saturation. RED for services: rate, errors, duration. USE for resources: utilization, saturation, errors per resource like CPU and disk. The code's miniature dashboard with store service numbers evaluating each signal; a practical monitoring start before drowning in hundreds of metrics nobody looks at. Every metric without a decision question is deleted or demoted to a log.",
+            "Distinguish symptoms and causes: alert on user symptoms like purchase failure and tail slowness, diagnose with causes like saturated CPU and slow database. Alerting on every possible cause drowns on-call in alarms with no user effect. A natural baseline per signal by hour and day; low night traffic is natural, not an outage. Mature monitoring answers in a minute: is the user hurting? Since when? Where concentrated? Then cause digging begins.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "signals = {\"latency p95 ms\": (280, 300), \"traffic req/s\": (450, None),\n           \"error rate %\": (0.4, 1.0), \"cpu saturation %\": (72, 85)}\nfor name, (value, limit) in signals.items():\n    status = \"OK\" if limit is None or value < limit else \"ALERT\"\n    print(f\"{name}: {value} (limit {limit}) {status}\")",
+          explanation: {
+            ar: "أربع إشارات ذهبية بحدود واضحة تلخص صحة خدمة في نظرة، وكل تجاوز يقود تحقيقًا محددًا لا ذعرًا عامًا.",
+            en: "Four golden signals with clear limits summarize service health at a glance, and each breach leads a specific investigation, not general panic.",
+          },
+          expectedOutput: "latency p95 ms: 280 (limit 300) OK\ntraffic req/s: 450 (limit None) OK\nerror rate %: 0.4 (limit 1.0) OK\ncpu saturation %: 72 (limit 85) OK",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -1674,6 +1774,31 @@ export const sreUnit1Lessons: CourseLesson[] = [
           ],
         },
       },
+      {
+        title: {
+          ar: "من تنبيه إلى سبب: مقياس وسجل وتتبع مترابطة",
+          en: "From alert to cause: metric, log, and trace linked",
+        },
+        paragraphs: {
+          ar: [
+            "مقاييس تخبر أن شيئًا مكسور ومتى بدأ، وسجلات تخبر ماذا حدث بتفصيل، وتتبعات تري رحلة طلب عبر خدمات وأين ضاع زمنه. قوتها في ربطها بمعرّف طلب واحد ومعرّف تتبع يمر عبر خدمات. في الكود رحلة طلب متجر بمراحل وأزمنة؛ مرحلة قاعدة بيانات تلتهم أغلب الزمن فتوجه التحقيق فورًا بدل تخمين طبقة. بلا ربط، ثلاث أدوات جزر منفصلة ومهندس يطابق طوابع زمنية يدويًا تحت ضغط حادثة.",
+            "وسجلات منظمة بحقول لا نص حر: مستوى وخدمة ومعرّف طلب وخطأ، قابلة بحث وتجميع. وحذر كلفة وخصوصية: لا أسرار ولا بيانات شخصية في سجلات، وعينة تتبعات ذكية تبقي أخطاء وبطيئًا دائمًا وعينة نجاح. وOpenTelemetry معيار جمع موحد يحررك من ربط بمزود واحد. قابلية ملاحظة ناجحة سؤال جديد يجد جوابه في بيانات موجودة، لا نشر جديد بأدوات قياس أثناء حادثة.",
+          ],
+          en: [
+            "Metrics tell something is broken and when it started, logs tell what happened in detail, and traces show a request's journey across services and where its time went. Their power is linking by one request id and trace id passing across services. In the code, a store request journey with stages and times; the database stage devours most time, directing investigation immediately instead of guessing a layer. Without linking, three tools are separate islands and an engineer manually matches timestamps under incident pressure.",
+            "Structured logs with fields, not free text: level, service, request id, and error, searchable and aggregatable. Mind cost and privacy: no secrets or personal data in logs, and smart trace sampling keeping errors and slow always plus a success sample. OpenTelemetry is a unified collection standard freeing you from one vendor lock-in. Successful observability is a new question finding its answer in existing data, not a new deployment with instrumentation during an incident.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "spans = [(\"gateway\", 12), (\"auth\", 30), (\"catalog\", 45),\n         (\"database\", 620), (\"payment\", 180)]  # ms per stage\ntotal = sum(ms for _, ms in spans)\nfor name, ms in spans:\n    print(f\"{name:10s} {ms:4d} ms  {ms/total:.0%}\")\nprint(\"total\", total, \"ms; bottleneck:\", max(spans, key=lambda s: s[1])[0])",
+          explanation: {
+            ar: "تتبع مراحل طلب يظهر قاعدة بيانات تلتهم سبعين بالمئة من الزمن، فيتوجه التحقيق لطبقة واحدة بدليل.",
+            en: "Tracing request stages shows the database devouring seventy percent of time, directing investigation to one layer with evidence.",
+          },
+          expectedOutput: "gateway      12 ms  1%\nauth         30 ms  3%\ncatalog      45 ms  5%\ndatabase    620 ms  70%\npayment     180 ms  20%\ntotal 887 ms; bottleneck: database",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -1708,6 +1833,17 @@ export const sreUnit1Lessons: CourseLesson[] = [
           ar: "رحلة مقطوعة عند أول خدمة.",
           en: "Journey breaks at first service.",
         },
+      },
+      {
+        "kind": "security",
+        "title": {
+          "ar": "أمن وخصوصية: السجلات لا تحمل أسرارًا ولا بيانات شخصية",
+          "en": "Security and privacy: logs carry no secrets and no personal data"
+        },
+        "body": {
+          "ar": "السجل الذي يطبع كلمة مرور أو رمز جلسة أو بريد مستخدم كاملًا يحوّل نظام المراقبة إلى كنز للمهاجم وعبء قانوني عليك. القاعدة: سجّل معرّفات مجهولة وأحداثًا لا محتوى، واحجب الحقول الحساسة عند المصدر قبل الإرسال لا عند العرض، وقيّد من يقرأ السجلات وكم تبقى محفوظة. راجع عينة من سجلاتك اليوم بعين مهاجم: ما الذي سيجده؟",
+          "en": "A log printing a password, session token, or full user email turns your observability system into an attacker's treasure and a legal burden. The rule: log anonymous identifiers and events, not content; redact sensitive fields at the source before sending, not at display; restrict who reads logs and how long they are kept. Review a sample of your logs today with an attacker's eyes: what would they find?"
+        }
       },
     ],
     exercises: [
@@ -2044,6 +2180,31 @@ export const sreUnit1Lessons: CourseLesson[] = [
               cellsEn: ["Disk full in a week", "Ticket", "Plannable"],
             },
           ],
+        },
+      },
+      {
+        title: {
+          ar: "معدل احتراق ينبّه قبل نفاد الميزانية",
+          en: "Burn rate alerting before the budget runs out",
+        },
+        paragraphs: {
+          ar: [
+            "تنبيه على كل خطأ يغرق مناوبًا، وتنبيه على نفاد ميزانية شهري يأتي متأخرًا. معدل احتراق يقيس سرعة استهلاك ميزانية الخطأ: احتراق بمعدل أربعة عشر يعني نفاد ميزانية شهر في يومين، فينبّه عاجلًا؛ واحتراق بطيء ينبّه بتذكرة عمل. في الكود حساب معدل من أخطاء ساعة؛ نوافذ متعددة قصيرة وطويلة معًا تمنع إنذار قفزة لحظية وتكشف تدهورًا مستمرًا. كل تنبيه قابل للتنفيذ وله دليل تشغيل مرتبط، وإلا يحذف.",
+            "ومناوبة مستدامة تصميم لا بطولة: تناوب عادل، وتعويض، وحد تنبيهات ليلية، وتصعيد واضح، وسلطة إيقاف إطلاق عند خطر. مناوب منهك يخطئ ويستقيل، فتخسر خبرة حادثة. راجع تنبيهات أسبوعيًا: ما الذي أيقظ بلا فعل؟ يحذف أو يضبط عتبته. هدف تنبيه قليل دقيق يثق به مناوب فيتحرك فورًا، لا سيل يتجاهله فيفوت حقيقيًا.",
+          ],
+          en: [
+            "Alerting on every error drowns on-call, and alerting on monthly budget exhaustion comes too late. Burn rate measures error-budget consumption speed: burning at rate fourteen means exhausting a month's budget in two days, alerting urgently; slow burn alerts as a work ticket. The code calculates rate from one hour's errors; multiple short and long windows together prevent momentary-spike alarms and reveal sustained degradation. Every alert is actionable with a linked runbook, or it is deleted.",
+            "Sustainable on-call is design, not heroism: fair rotation, compensation, a night-alert limit, clear escalation, and authority to stop a release on danger. An exhausted on-call errs and resigns, losing incident experience. Review alerts weekly: what woke without action? Delete it or tune its threshold. The goal is few precise alerts on-call trusts and moves on instantly, not a flood they ignore missing a real one.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "# burn rate: observed error ratio / budget error ratio\nbudget_ratio = 0.001          # SLO 99.9%\nrequests_1h, errors_1h = 200_000, 2_800\nobserved = errors_1h / requests_1h\nburn = observed / budget_ratio\nprint(f\"observed error ratio: {observed:.2%}\")\nprint(f\"burn rate: {burn:.1f}x\")\nprint(\"budget exhausted in days:\", round(30 / burn, 1))\nprint(\"action:\", \"PAGE now\" if burn > 10 else \"ticket\" if burn > 2 else \"watch\")",
+          explanation: {
+            ar: "معدل احتراق أربعة عشر ضعفًا يعني نفاد ميزانية شهر في يومين، فيستحق إيقاظًا فوريًا لا تقريرًا لاحقًا.",
+            en: "A burn rate of fourteen times means exhausting a month's budget in two days, deserving immediate paging, not a later report.",
+          },
+          expectedOutput: "observed error ratio: 1.40%\nburn rate: 14.0x\nbudget exhausted in days: 2.1\naction: PAGE now",
         },
       },
     ],
@@ -2415,6 +2576,31 @@ export const sreUnit1Lessons: CourseLesson[] = [
               cellsEn: ["Internal reports", "95%", "Delay acceptable"],
             },
           ],
+        },
+      },
+      {
+        title: {
+          ar: "لوحة SLO تجيب في عشر ثوانٍ",
+          en: "An SLO dashboard answering in ten seconds",
+        },
+        paragraphs: {
+          ar: [
+            "لوحة قيادة SLO لخدمة متجر تجيب بترتيب عين: هل نحن داخل الهدف؟ كم بقي من ميزانية خطأ؟ ما معدل احتراق الآن؟ وأين يتركز فشل: منطقة أم إصدار أم عملية؟ في الكود ملخص لوحة نصي بأرقام مترابطة؛ كل رقم بلا سياق مقارنة بفترة أو هدف نصف معلومة. لوحة بمئة رسم لا تجيب سؤالًا واحدًا بسرعة فشل تصميم مهما غنت بياناتها.",
+            "ومشروع وحدة كامل يثبت سلسلة: SLI من طلبات شراء حقيقية، وهدف مبرر بكلفة، ولوحة، وتنبيه احتراق، ودليل تشغيل لثلاثة أعطال متوقعة. اختبره بحادثة محاكاة: حقن أخطاء ومراقبة لوحة وتنبيه وزمن اكتشاف. ووثّق قرارات: لماذا هذا الهدف؟ وما مستبعد من قياس؟ لوحة وقرارات موثقة تنقل ملكية موثوقية لفريق كامل لا بطل واحد يعرف أين ينظر.",
+          ],
+          en: [
+            "An SLO dashboard for a store service answers in eye order: are we inside the objective? How much error budget remains? What is burn rate now? Where does failure concentrate: region, release, or operation? The code's text dashboard summary with linked numbers; every number without comparison context to a period or goal is half information. A hundred-chart dashboard answering no question quickly is design failure however rich its data.",
+            "A complete unit project proves the chain: SLI from real purchase requests, a cost-justified objective, a dashboard, burn alerting, and a runbook for three expected faults. Test it with a simulated incident: inject errors and watch dashboard, alert, and detection time. Document decisions: why this objective? What is excluded from measurement? A documented dashboard and decisions transfer reliability ownership to a whole team, not one hero who knows where to look.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "slo, sli = 99.9, 99.94\nbudget_left = 58  # percent\nburn_1h = 0.8\nprint(f\"SLO {slo}%  current SLI {sli}%  status: {'INSIDE' if sli >= slo else 'BREACH'}\")\nprint(f\"error budget remaining: {budget_left}%\")\nprint(f\"burn rate 1h: {burn_1h}x\")\nprint(\"top failure slice: checkout/payment, region eu, release v2.4.1\")",
+          explanation: {
+            ar: "ملخص لوحة بترتيب قرار: حالة هدف وميزانية متبقية واحتراق وأكبر شريحة فشل، يجيب في ثوانٍ لا دقائق حفر.",
+            en: "A dashboard summary in decision order: objective status, remaining budget, burn, and largest failure slice, answering in seconds not minutes of digging.",
+          },
+          expectedOutput: "SLO 99.9%  current SLI 99.94%  status: INSIDE\nerror budget remaining: 58%\nburn rate 1h: 0.8x\ntop failure slice: checkout/payment, region eu, release v2.4.1",
         },
       },
     ],

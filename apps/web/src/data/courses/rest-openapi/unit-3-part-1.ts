@@ -821,56 +821,12 @@ console.log("stored record has no plaintext key:",
         },
         code: {
           language: "javascript",
-          snippet: `// دلو رمز لكل مفتاح API: سعة انفجار + إعادة ملء ثابتة + أوزان كلفة.
-// في إنتاج حالة تعيش في Redis بتحديثات ذرّية؛ رياضيات
-// أدناه متطابقة. زمن محقون فسلوك قابل اختبار.
-class TokenBucket {
-  constructor({ capacity, refillPerSecond }) {
-    this.capacity = capacity;           // انفجار أقصى، مثل 120
-    this.refillPerSecond = refillPerSecond; // معدل ثابت، مثل 2/ثانية
-    this.tokens = capacity;
-    this.updatedAtMs = null;
-  }
-
-  tryConsume(cost, nowMs) {
-    if (this.updatedAtMs === null) this.updatedAtMs = nowMs;
-    const elapsedSec = (nowMs - this.updatedAtMs) / 1000;
-    this.tokens = Math.min(
-      this.capacity,
-      this.tokens + elapsedSec * this.refillPerSecond,
-    );
-    this.updatedAtMs = nowMs;
-
-    if (this.tokens >= cost) {
-      this.tokens -= cost;
-      return { allowed: true, remaining: Math.floor(this.tokens) };
-    }
-    const deficit = cost - this.tokens;
-    const retryAfterSec = Math.ceil(deficit / this.refillPerSecond);
-    return { allowed: false, remaining: 0, retryAfterSec };
-  }
-}
-
-const buckets = new Map(); // apiKeyId -> TokenBucket
-function limitFor(apiKeyId, operation) {
-  if (!buckets.has(apiKeyId)) {
-    buckets.set(apiKeyId, new TokenBucket({ capacity: 120, refillPerSecond: 2 }));
-  }
-  const cost = operation === "report" ? 25 : operation === "search" ? 5 : 1;
-  return buckets.get(apiKeyId).tryConsume(cost, Date.now());
-}
-
-// limitFor("key-7", "read")   -> { allowed: true,  remaining: 119 }
-// ...بعد إفراغ دلو:
-// limitFor("key-7", "report") -> { allowed: false, remaining: 0, retryAfterSec: 13 }`,
+          snippet: "// دلو رمز لكل مفتاح API: سعة انفجار + إعادة ملء ثابتة + أوزان كلفة.\n// في إنتاج حالة تعيش في Redis بتحديثات ذرّية؛ رياضيات\n// أدناه متطابقة. زمن محقون فسلوك قابل اختبار.\nclass TokenBucket {\n  constructor({ capacity, refillPerSecond }) {\n    this.capacity = capacity;           // انفجار أقصى، مثل 120\n    this.refillPerSecond = refillPerSecond; // معدل ثابت، مثل 2/ثانية\n    this.tokens = capacity;\n    this.updatedAtMs = null;\n  }\n\n  tryConsume(cost, nowMs) {\n    if (this.updatedAtMs === null) this.updatedAtMs = nowMs;\n    const elapsedSec = (nowMs - this.updatedAtMs) / 1000;\n    this.tokens = Math.min(\n      this.capacity,\n      this.tokens + elapsedSec * this.refillPerSecond,\n    );\n    this.updatedAtMs = nowMs;\n\n    if (this.tokens >= cost) {\n      this.tokens -= cost;\n      return { allowed: true, remaining: Math.floor(this.tokens) };\n    }\n    const deficit = cost - this.tokens;\n    const retryAfterSec = Math.ceil(deficit / this.refillPerSecond);\n    return { allowed: false, remaining: 0, retryAfterSec };\n  }\n}\n\nconst buckets = new Map(); // apiKeyId -> TokenBucket\nfunction limitFor(apiKeyId, operation) {\n  if (!buckets.has(apiKeyId)) {\n    buckets.set(apiKeyId, new TokenBucket({ capacity: 120, refillPerSecond: 2 }));\n  }\n  const cost = operation === \"report\" ? 25 : operation === \"search\" ? 5 : 1;\n  return buckets.get(apiKeyId).tryConsume(cost, Date.now());\n}\n\n// limitFor(\"key-7\", \"read\")   -> { allowed: true,  remaining: 119 }\n// ...بعد إفراغ دلو:\n// limitFor(\"key-7\", \"report\") -> { allowed: false, remaining: 0, retryAfterSec: 13 }\nconsole.log(limitFor(\"key-7\", \"read\"));\nconst bucket = new TokenBucket({ capacity: 2, refillPerSecond: 2 });\nconsole.log(bucket.tryConsume(2, 0));\nconsole.log(bucket.tryConsume(1, 0));",
           explanation: {
             ar: "دلو رموز بسعة دفعة ومعدل تعبئة ثابت وأوزان كلفة بحسب العملية، يحسب `Retry-After` من العجز ومعدل التعبئة بدل رقم اعتباطي.",
             en: "A token bucket with burst capacity, steady refill, and per-operation cost weights, computing Retry-After from the deficit and refill rate instead of an arbitrary number.",
           },
-          expectedOutput: `Burst of 120 reads at once        -> all allowed, remaining reaches 0
-121st read immediately            -> rejected, retryAfterSec = 1
-Report (cost 25) on empty bucket  -> rejected, retryAfterSec = 13
-After 60 quiet seconds            -> bucket refilled to full 120`,
+          expectedOutput: "{ allowed: true, remaining: 119 }\n{ allowed: true, remaining: 0 }\n{ allowed: false, remaining: 0, retryAfterSec: 1 }",
         },
         callout: {
           kind: "tip",
@@ -2268,7 +2224,7 @@ console.log(storeResponse("public, max-age=300", "/courses", "..."));
       "The network lies by silence: a client sends a create-order request, the server executes and saves it, then the connection drops before the response arrives. The client faces a question impossible from its viewpoint alone: did it execute or not? Retry unprotected and it creates two orders and charges twice; do not retry and a legitimate operation is lost. This is not a rare edge case but the nature of any network, and production API design starts by assuming it. GET and HEAD are safe with no intended side effect, so retrying is free; PUT and DELETE are naturally idempotent because repeating the same final state changes nothing further; POST creates are the danger zone needing an explicit mechanism.",
       "The emerging standard mechanism is the Idempotency-Key (an IETF HTTPAPI draft adopted by major payment gateways): the client generates a unique identifier per logical operation—not per attempt—and sends it in a header with every retry of the same request. The server stores the key with its scope (client and operation), a request fingerprint (method, path, body), execution state, and final response, inside a transaction or unique constraint preventing a race between concurrent attempts. A retry with the same key and fingerprint returns the stored response without new execution; the same key with a different body is a conflict answered 422 or 409 because it is a serious client error; an attempt during the first's execution gets 409 with wait guidance or waits for completion, per your documented design. Retain keys for a declared period (24 hours typically), then delete, documenting all of it in the contract.",
       "Why not promise exactly-once? Because proving a message arrived needs an acknowledgment that may itself be lost, endlessly, over an unreliable network; honest systems promise at-least-once delivery with deduplication at the receiver making the effect once in practice. Deduplication tools: idempotency keys for requests, unique event IDs for webhooks stored at processing time, database unique constraints as a last defense not depending on application logic alone, and transactions making 'record that I processed' and 'apply the effect' atomic together so neither happens without the other in a crash between them.",
-      "A webhook is a reverse API: your server is a client POSTing an event to a consumer-owned URL when something happens—payment completed, certificate issued, subscription cancelled. Because anyone can POST to the consumer's URL claiming to be you, the sender signs the raw body with a shared secret via HMAC-SHA256, sending signature and timestamp in headers; the receiver verifies by computing over the raw بايتات كما استُلمت—not re-serialized JSON—comparing in constant time and rejecting timestamps older than a short window (5 minutes typically) against replay of a captured request. Delivery itself guarantees neither arrival nor order: retry with exponential backoff and jitter for hours or days by event importance, then a dead-letter queue and a delivery log the consumer can inspect and replay from a dashboard, make receiver processing idempotent via unique event IDs, and never assume a cancellation event always arrives after the creation event.",
+      "A webhook is a reverse API: your server is a client POSTing an event to a consumer-owned URL when something happens—payment completed, certificate issued, subscription cancelled. Because anyone can POST to the consumer's URL claiming to be you, the sender signs the raw body with a shared secret via HMAC-SHA256, sending signature and timestamp in headers; the receiver verifies by computing over the raw bytes as received—not re-serialized JSON—comparing in constant time and rejecting timestamps older than a short window (5 minutes typically) against replay of a captured request. Delivery itself guarantees neither arrival nor order: retry with exponential backoff and jitter for hours or days by event importance, then a dead-letter queue and a delivery log the consumer can inspect and replay from a dashboard, make receiver processing idempotent via unique event IDs, and never assume a cancellation event always arrives after the creation event.",
     ],
     sections: [
       {
@@ -2358,51 +2314,12 @@ Location: /api/v1/orders/ord_123
         },
         code: {
           language: "javascript",
-          snippet: `// مستقبل Webhook: تحقق HMAC جسم خام، نافذة إعادة تشغيل،
-// مقارنة زمن ثابت، معالجة عدم تكرار بمعرّف حدث.
-const crypto = require("node:crypto");
-
-function verifyWebhook(rawBody, signatureHeader, secret, nowSec) {
-  // Header format: t=<unix_seconds>,v1=<hex hmac>
-  const parts = Object.fromEntries(
-    signatureHeader.split(",").map((kv) => kv.split("=")),
-  );
-  const timestamp = Number(parts.t);
-  if (!Number.isFinite(timestamp) || Math.abs(nowSec - timestamp) > 300) {
-    return { ok: false, reason: "timestamp outside 5-minute window" };
-  }
-  const signedContent = parts.t + "." + rawBody; // بايتات خام، أبدًا معاد تسلسلها
-  const expected = crypto
-    .createHmac("sha256", secret)
-    .update(signedContent, "utf8")
-    .digest("hex");
-  const given = Buffer.from(parts.v1 || "", "utf8");
-  const want = Buffer.from(expected, "utf8");
-  if (given.length !== want.length || !crypto.timingSafeEqual(given, want)) {
-    return { ok: false, reason: "signature mismatch" };
-  }
-  return { ok: true };
-}
-
-const processedEventIds = new Set(); // في إنتاج: قيد UNIQUE في قاعدة
-function handleEvent(event) {
-  if (processedEventIds.has(event.id)) {
-    return { status: 200, note: "duplicate delivery ignored" };
-  }
-  processedEventIds.add(event.id); // نفس معاملة كأثر، في كود حقيقي
-  return { status: 200, note: "processed " + event.type };
-}
-
-// جانب مرسل (لمرجع): وقّع طابعًا زمنيًا + "." + جسم JSON خام.
-// مستقبل: تحقق أولًا، حلّل ثانيًا، ضع قائمة، أجب 2xx بسرعة.`,
+          snippet: "// مستقبل Webhook: تحقق HMAC جسم خام، نافذة إعادة تشغيل،\n// مقارنة زمن ثابت، معالجة عدم تكرار بمعرّف حدث.\nimport crypto from \"node:crypto\";\n\nfunction verifyWebhook(rawBody, signatureHeader, secret, nowSec) {\n  // Header format: t=<unix_seconds>,v1=<hex hmac>\n  const parts = Object.fromEntries(\n    signatureHeader.split(\",\").map((kv) => kv.split(\"=\")),\n  );\n  const timestamp = Number(parts.t);\n  if (!Number.isFinite(timestamp) || Math.abs(nowSec - timestamp) > 300) {\n    return { ok: false, reason: \"timestamp outside 5-minute window\" };\n  }\n  const signedContent = parts.t + \".\" + rawBody; // بايتات خام، أبدًا معاد تسلسلها\n  const expected = crypto\n    .createHmac(\"sha256\", secret)\n    .update(signedContent, \"utf8\")\n    .digest(\"hex\");\n  const given = Buffer.from(parts.v1 || \"\", \"utf8\");\n  const want = Buffer.from(expected, \"utf8\");\n  if (given.length !== want.length || !crypto.timingSafeEqual(given, want)) {\n    return { ok: false, reason: \"signature mismatch\" };\n  }\n  return { ok: true };\n}\n\nconst processedEventIds = new Set(); // في إنتاج: قيد UNIQUE في قاعدة\nfunction handleEvent(event) {\n  if (processedEventIds.has(event.id)) {\n    return { status: 200, note: \"duplicate delivery ignored\" };\n  }\n  processedEventIds.add(event.id); // نفس معاملة كأثر، في كود حقيقي\n  return { status: 200, note: \"processed \" + event.type };\n}\n\n// جانب مرسل (لمرجع): وقّع طابعًا زمنيًا + \".\" + جسم JSON خام.\n// مستقبل: تحقق أولًا، حلّل ثانيًا، ضع قائمة، أجب 2xx بسرعة.\nconst secret = \"whsec_demo\";\nconst rawBody = JSON.stringify({ id: \"evt_1\", type: \"order.paid\" });\nconst t = 1700000000;\nconst sig = crypto.createHmac(\"sha256\", secret).update(t + \".\" + rawBody).digest(\"hex\");\nconsole.log(verifyWebhook(rawBody, `t=${t},v1=${sig}`, secret, t));\nconsole.log(handleEvent({ id: \"evt_1\", type: \"order.paid\" }));\nconsole.log(handleEvent({ id: \"evt_1\", type: \"order.paid\" }));",
           explanation: {
             ar: "تحقق بترتيب صارم: جسم خام وطابع ضمن نافذة و`HMAC` بمقارنة زمن ثابت، ثم معالجة عديمة تكرار بمعرف حدث فريد.",
             en: "Strict-order verification: raw body, in-window timestamp, HMAC with constant-time comparison, then idempotent processing by unique event ID.",
           },
-          expectedOutput: `# توقيع صالح، طابع زمني طازج -> عولج، 200
-# نفس حدث معاد تسليم -> 200، مكرر متجاهل، بلا أثر ثانٍ
-# طلب ملتقط معاد تشغيل بعد ساعة -> مرفوض: نافذة طابع زمني
-# جسم عُبث به بعد توقيع -> مرفوض: عدم تطابق توقيع`,
+          expectedOutput: "{ ok: true }\n{ status: 200, note: 'processed order.paid' }\n{ status: 200, note: 'duplicate delivery ignored' }",
         },
         callout: {
           kind: "security",

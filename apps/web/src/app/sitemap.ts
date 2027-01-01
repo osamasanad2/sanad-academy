@@ -34,8 +34,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entries.push(
       { url: `${SITE_URL}/${locale}/`, priority: 1.0 },
       { url: `${SITE_URL}/${locale}/courses/`, priority: 0.9 },
+      { url: `${SITE_URL}/${locale}/paths/`, priority: 0.9 },
       { url: `${SITE_URL}/${locale}/dashboard/`, priority: 0.6 },
       { url: `${SITE_URL}/${locale}/courses/html/`, priority: 0.9 },
+      { url: `${SITE_URL}/${locale}/courses/html/glossary/`, priority: 0.6 },
     );
 
     for (const lesson of htmlLessons) {
@@ -59,10 +61,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
 
     for (const course of courseCatalog) {
-      entries.push({
-        url: `${SITE_URL}/${locale}/courses/${course.slug}/`,
-        priority: 0.9,
-      });
+      entries.push(
+        {
+          url: `${SITE_URL}/${locale}/courses/${course.slug}/`,
+          priority: 0.9,
+        },
+        {
+          url: `${SITE_URL}/${locale}/courses/${course.slug}/glossary/`,
+          priority: 0.6,
+        },
+      );
       for (const lesson of course.lessons) {
         entries.push({
           url: `${SITE_URL}/${locale}/courses/${course.slug}/${lesson.slug}/`,

@@ -139,7 +139,8 @@
     "lessonsCount": "{count} اسباق",
     "announcement": "{total} کورسز کے روڈ میپ میں سے {available} کورسز اب دستیاب ہیں — مفت سیکھنا شروع کریں",
     "coursesAvailableCount": "{total} میں سے {available} دستیاب",
-    "skipToContent": "مواد پر جائیں"
+    "skipToContent": "مواد پر جائیں",
+    "verifyCertificate": "سرٹیفکیٹ کی تصدیق کریں"
   },
   "LanguageSwitcher": {
     "switchToEnglish": "انگریزی پر جائیں",
@@ -231,6 +232,9 @@
     "closeSidebar": "کورس مینو سمیٹیں",
     "videoTitle": "سبق کی ویڈیو",
     "introVideoTitle": "کورس کی تعارفی ویڈیو",
+    "introAboutTitle": "اس کورس کے بارے میں",
+    "introLevelLabel": "یہ کورس کس کے لیے ہے؟",
+    "introOutcomesLabel": "آپ کیا سیکھیں گے؟",
     "videoScheduled": "یہ ویڈیو {date} کو قاہرہ کے وقت {time} پر یوٹیوب پر شائع ہوگی اور پلیئر یہاں خودکار طور پر ظاہر ہوگا۔",
     "videoPlaylist": "یوٹیوب پر کورس کی پلے لسٹ",
     "watchOnYoutube": "YouTube پر دیکھیں",
@@ -240,6 +244,8 @@
     "objectives": "تعلیمی مقاصد",
     "prerequisites": "پیشگی ضروریات",
     "codeExample": "تشریح شدہ مثال",
+    "exampleStandalone": "اکیلے چلتا ہے",
+    "exampleFragment": "معماری اقتباس / پروجیکٹ کا حصہ",
     "expectedOutput": "متوقع آؤٹ پٹ",
     "calloutNote": "تعلیمی نوٹ",
     "calloutTip": "بہترین عمل",
@@ -424,7 +430,11 @@
     "continueWithGoogle": "Google کے ساتھ جاری رکھیں",
     "orContinueWithEmail": "یا ای میل کے ساتھ جاری رکھیں",
     "googleAuthFailedError": "Google سے سائن ان نہیں ہو سکا۔ براہ کرم دوبارہ کوشش کریں یا اپنا ای میل استعمال کریں۔",
-    "genericError": "آپ کی درخواست مکمل نہیں ہو سکی۔ براہ کرم دوبارہ کوشش کریں۔"
+    "genericError": "آپ کی درخواست مکمل نہیں ہو سکی۔ براہ کرم دوبارہ کوشش کریں۔",
+    "forgotPasswordLink": "پاس ورڈ بھول گئے؟",
+    "emailNotVerifiedError": "لاگ ان سے پہلے بھیجے گئے لنک سے اپنے ای میل کی تصدیق کریں۔",
+    "rateLimitedError": "بہت زیادہ کوششیں۔ کچھ دیر انتظار کر کے دوبارہ کوشش کریں۔",
+    "verificationSentNotice": "آپ کے ای میل پر تصدیقی لنک بھیجا گیا ہے۔ اکاؤنٹ کی تصدیق کر کے لاگ ان کریں۔"
   },
   "Footer": {
     "tagline": "قدم بہ قدم پروگرامنگ سیکھیں۔",

@@ -139,7 +139,8 @@
     "lessonsCount": "{count} lezioni",
     "announcement": "{available} corsi disponibili ora su una roadmap di {total} corsi — inizia a imparare gratis",
     "coursesAvailableCount": "{available} di {total} disponibili",
-    "skipToContent": "Vai al contenuto"
+    "skipToContent": "Vai al contenuto",
+    "verifyCertificate": "Verifica un certificato"
   },
   "LanguageSwitcher": {
     "switchToEnglish": "Passa all'inglese",
@@ -231,6 +232,9 @@
     "closeSidebar": "Comprimi menu del corso",
     "videoTitle": "Video della lezione",
     "introVideoTitle": "Video introduttivo del corso",
+    "introAboutTitle": "Informazioni sul corso",
+    "introLevelLabel": "A chi è rivolto questo corso?",
+    "introOutcomesLabel": "Che cosa imparerai?",
     "videoScheduled": "Questo video sarà pubblicato su YouTube il {date} alle {time} (ora del Cairo) e il player apparirà qui automaticamente.",
     "videoPlaylist": "Playlist del corso su YouTube",
     "watchOnYoutube": "Guarda su YouTube",
@@ -240,6 +244,8 @@
     "objectives": "Obiettivi di apprendimento",
     "prerequisites": "Prerequisiti",
     "codeExample": "Esempio annotato",
+    "exampleStandalone": "Eseguibile da solo",
+    "exampleFragment": "Estratto architetturale / parte di un progetto",
     "expectedOutput": "Output atteso",
     "calloutNote": "Nota accademica",
     "calloutTip": "Buona pratica",
@@ -424,7 +430,11 @@
     "continueWithGoogle": "Continua con Google",
     "orContinueWithEmail": "oppure continua con email",
     "googleAuthFailedError": "Impossibile accedere con Google. Riprova o usa la tua email.",
-    "genericError": "Impossibile completare la richiesta. Riprova."
+    "genericError": "Impossibile completare la richiesta. Riprova.",
+    "forgotPasswordLink": "Password dimenticata?",
+    "emailNotVerifiedError": "Conferma la tua email dal link inviato prima di accedere.",
+    "rateLimitedError": "Troppi tentativi. Attendi un po' e riprova.",
+    "verificationSentNotice": "Un link di conferma è stato inviato alla tua email. Conferma l'account e accedi."
   },
   "Footer": {
     "tagline": "Impara a programmare un passo alla volta.",

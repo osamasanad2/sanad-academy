@@ -18,11 +18,40 @@ class RegisterRequest(Schema):
     full_name: str = Field(min_length=2, max_length=100)
     email: EmailStr = Field(max_length=254)
     password: str = Field(min_length=10, max_length=128)
+    locale: str = Field(default="ar", max_length=5)
+    turnstile_token: str | None = Field(default=None, max_length=4096)
 
 
 class LoginRequest(Schema):
     email: EmailStr = Field(max_length=254)
     password: str = Field(min_length=1, max_length=128)
+    turnstile_token: str | None = Field(default=None, max_length=4096)
+
+
+class EmailRequest(Schema):
+    email: EmailStr = Field(max_length=254)
+    locale: str = Field(default="ar", max_length=5)
+
+
+class TokenRequest(Schema):
+    token: str = Field(min_length=10, max_length=4096)
+
+
+class PasswordResetConfirmRequest(Schema):
+    token: str = Field(min_length=10, max_length=4096)
+    new_password: str = Field(min_length=10, max_length=128)
+
+
+class DeleteAccountRequest(Schema):
+    # Password accounts confirm with their password; Google-only accounts
+    # (no usable password) confirm by typing their account email.
+    password: str | None = Field(default=None, max_length=128)
+    confirm_email: str | None = Field(default=None, max_length=254)
+
+
+class MessageResponse(Schema):
+    code: str
+    message: str
 
 
 class UserOut(Schema):
@@ -30,6 +59,8 @@ class UserOut(Schema):
     full_name: str
     email: str
     preferred_locale: str = "ar"
+    email_verified: bool = False
+    email_verification_required: bool = False
     created_at: datetime
 
 

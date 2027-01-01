@@ -54,7 +54,7 @@ export const cloudSecurityUnit1Part1Lessons: CourseLesson[] = [
         {
           "title": {
             "ar": "من الصفر بلا خلفية 1: ما أمن الحوسبة السحابية؟",
-            "en": "From zero, no background 1: what is أمن الحوسبة السحابية?"
+            "en": "From zero, no background 1: what is cloud security?"
           },
           "paragraphs": {
             "ar": [
@@ -69,7 +69,7 @@ export const cloudSecurityUnit1Part1Lessons: CourseLesson[] = [
         {
           "title": {
             "ar": "من الصفر بلا خلفية 2: تجهيز أدوات أمن الحوسبة السحابية خطوة بخطوة",
-            "en": "From zero 2: set up أمن الحوسبة السحابية tools step by step"
+            "en": "From zero 2: set up cloud security tools step by step"
           },
           "paragraphs": {
             "ar": [
@@ -84,7 +84,7 @@ export const cloudSecurityUnit1Part1Lessons: CourseLesson[] = [
         {
           "title": {
             "ar": "من الصفر بلا خلفية 3: أول نجاح عملي في أمن الحوسبة السحابية",
-            "en": "From zero 3: your first practical success in أمن الحوسبة السحابية"
+            "en": "From zero 3: your first practical success in cloud security"
           },
           "paragraphs": {
             "ar": [
@@ -231,7 +231,7 @@ export const cloudSecurityUnit1Part1Lessons: CourseLesson[] = [
             ar: "قائمة تحقق بسيطة تكشف فجوات منطقة الهبوط قبل الإطلاق.",
             en: "A simple checklist exposes landing-zone gaps before launch.",
           },
-          expectedOutput: "OK  root_mfa_enabled\nGAP prod_dev_separated",
+          expectedOutput: "OK  root_mfa_enabled\nOK  audit_log_centralized\nGAP prod_dev_separated\nOK  public_storage_blocked\nGAP billing_alerts_on",
         },
         callout: {
           kind: "tip",
@@ -268,7 +268,7 @@ export const cloudSecurityUnit1Part1Lessons: CourseLesson[] = [
             ar: "ترتيب المخاطر يوجّه الجهد إلى الهوية والإعدادات أولًا.",
             en: "Risk ranking directs effort to identity and configuration first.",
           },
-          expectedOutput: "leaked access key                risk=20",
+          expectedOutput: "leaked access key                risk=20\npublic storage bucket            risk=16\nforgotten test server            risk=9\nprovider data-center breach      risk=5",
         },
         callout: {
           kind: "warning",
@@ -736,7 +736,7 @@ export const cloudSecurityUnit1Part1Lessons: CourseLesson[] = [
             ar: "مفاتيح خاملة أكثر من 90 يومًا خطر بلا فائدة.",
             en: "Keys idle over 90 days are risk without benefit.",
           },
-          expectedOutput: "legacy-ci       idle=240d  DISABLE+DELETE",
+          expectedOutput: "deploy-bot      idle= 12d  keep+monitor\nlegacy-ci       idle=240d  DISABLE+DELETE\nbackup-script   idle= 95d  DISABLE+DELETE",
         },
         callout: {
           kind: "warning",
@@ -1198,7 +1198,7 @@ export const cloudSecurityUnit1Part1Lessons: CourseLesson[] = [
             ar: "مورد بلا مالك وبيئة مرشح للنسيان والتسريب.",
             en: "A resource without owner and environment is a candidate for forgetting and leaking.",
           },
-          expectedOutput: "bucket-test MISSING {'owner', 'env'}",
+          expectedOutput: "vm-prod-1 MISSING ok\nbucket-test MISSING {'owner', 'env'}\ndb-dev MISSING ok",
         },
         callout: {
           kind: "warning",
@@ -1618,7 +1618,7 @@ export const cloudSecurityUnit1Part1Lessons: CourseLesson[] = [
             ar: "قائمة سماح خروج تحوّل التسريب الصامت إلى تنبيه صاخب.",
             en: "An egress allowlist turns silent exfiltration into a loud alert.",
           },
-          expectedOutput: "evil-exfil.example.net BLOCK+ALERT",
+          expectedOutput: "updates.example.com ALLOW\nevil-exfil.example.net BLOCK+ALERT\napi.payments.example ALLOW",
         },
         callout: {
           kind: "tip",

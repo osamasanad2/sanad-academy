@@ -624,22 +624,30 @@ func main() {
       },
     ],
     playgroundMode: "readonly",
-    code: `// go-observability-security-demo.js
-// يحاكي تسجيلًا مهيكلًا وتحميل إعدادات صارمًا.
-function log(level, msg, fields) {
-  console.log(JSON.stringify({ level, msg, ...fields }));
+    code: `// go-observability-security-demo.go
+// التشغيل: go run demo.go
+package main
+
+import (
+	"crypto/sha256"
+	"encoding/hex"
+	"fmt"
+	"log/slog"
+	"os"
+)
+
+func main() {
+	logger := slog.New(slog.NewTextHandler(os.Stdout, nil))
+	logger.Info("request handled", "path", "/courses", "status", 200)
+	sum := sha256.Sum256([]byte("sanad")) // بصمة للتحقق من سلامة البيانات
+	fmt.Println("sha256 prefix:", hex.EncodeToString(sum[:])[:12])
+	fmt.Println("secrets come from environment, never from code")
 }
-log("INFO", "request completed", { request_id: "req-123", method: "GET", path: "/users/1", status: 200 });
-log("ERROR", "downstream failed", { request_id: "req-123", dependency: "database", error_kind: "timeout" });
-function loadConfig(env) {
-  const port = Number(env.PORT || "8080");
-  if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error("invalid PORT");
-  if (!env.DB_ADDR) throw new Error("DB_ADDR required");
-  if (!env.API_SECRET || env.API_SECRET.length < 16) throw new Error("API_SECRET required");
-  return { port, db: env.DB_ADDR, secretPresent: true };
-}
-console.log(loadConfig({ PORT: "9090", DB_ADDR: "db.internal:5432", API_SECRET: "a-very-long-secret" }));
-console.log("no secrets in logs, code, or images ever");`,
+
+// المخرج المتوقع (الوقت يتغير):
+// time=... level=INFO msg="request handled" path=/courses status=200
+// sha256 prefix: <12 حرفًا سداسيًا>
+// secrets come from environment, never from code`,
     quiz: [
       {
         questionAr:
@@ -1232,22 +1240,24 @@ func main() {
       },
     ],
     playgroundMode: "readonly",
-    code: `// go-deployment-demo.js
-// يحاكي أوامر ترجمة متقاطعة وبوابات نشر.
-const version = "v1.2.0";
-for (const [goos, goarch, out] of [
-  ["linux", "amd64", "app-linux-amd64"],
-  ["linux", "arm64", "app-linux-arm64"],
-  ["windows", "amd64", "app-windows-amd64.exe"],
-  ["darwin", "arm64", "app-darwin-arm64"],
-]) {
-  console.log("CGO_ENABLED=0 GOOS=" + goos + " GOARCH=" + goarch +
-    ' go build -ldflags "-s -w -X main.version=' + version + '" -o ' + out + " .");
+    code: `// go-deployment-demo.go
+// البناء: CGO_ENABLED=0 go build -o demo .   (ثنائي ثابت واحد)
+// ترجمة متقاطعة: GOOS=linux GOARCH=arm64 go build -o demo .
+package main
+
+import (
+	"fmt"
+	"runtime"
+)
+
+func main() {
+	fmt.Println("os:", runtime.GOOS, "arch:", runtime.GOARCH)
+	fmt.Println("one static binary, no runtime to install")
 }
-for (const gate of ["gofmt", "go vet", "go test -race", "govulncheck", "static build"]) {
-  console.log("gate green:", gate);
-}
-console.log("tiny non-root image, runtime secrets only, rehearsed rollback");`,
+
+// المخرج المتوقع (حسب جهازك):
+// os: linux arch: amd64
+// one static binary, no runtime to install`,
     quiz: [
       {
         questionAr:
@@ -1975,24 +1985,42 @@ func main() {
       },
     ],
     playgroundMode: "readonly",
-    code: `// go-capstone-project-demo.js
-// يحاكي تقييم سلّم بدليل لكل بند.
-const items = [
-  ["correctness and layers", 25, true],
-  ["security and authorization", 20, true],
-  ["concurrency and deadlines", 15, true],
-  ["tests and benchmark", 15, false],
-  ["observability", 10, true],
-  ["deployment and docs", 15, true],
-];
-let total = 0, earned = 0;
-for (const [name, points, done] of items) {
-  total += points;
-  if (done) earned += points;
-  console.log(name + ": " + points + " pts done=" + done);
+    code: `// go-capstone-project-demo.go — نواة خدمة API
+// التشغيل: go run demo.go
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"net/http/httptest"
+)
+
+type Store struct {
+	data map[string]string
 }
-console.log("rubric total=" + total + " earned=" + earned + " ready=" + (earned === total));
-console.log("narrow scope, complete layers, honest evidence");`,
+
+func main() {
+	store := &Store{data: map[string]string{"course": "go"}}
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /items/{key}", func(w http.ResponseWriter, r *http.Request) {
+		value, ok := store.data[r.PathValue("key")]
+		if !ok {
+			http.Error(w, "not found", http.StatusNotFound)
+			return
+		}
+		_ = json.NewEncoder(w).Encode(map[string]string{"value": value})
+	})
+	req := httptest.NewRequest("GET", "/items/course", nil)
+	rec := httptest.NewRecorder()
+	mux.ServeHTTP(rec, req)
+	fmt.Println("status:", rec.Code)
+	fmt.Print("body: ", rec.Body.String())
+}
+
+// المخرج المتوقع:
+// status: 200
+// body: {"value":"go"}`,
     quiz: [
       {
         questionAr:

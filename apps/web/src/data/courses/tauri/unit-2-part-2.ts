@@ -380,7 +380,20 @@ export const tauriUnit2Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "// tauri-ipc-demo.js\n// يحاكي كلفة جسر: استدعاءات صغيرة كثيرة مقابل استدعاء صفحة مجمع واحد.\nfunction bridgeCall(payloadBytes) {\n  return 0.2 + payloadBytes / 1_000_000; // ms، توضيحي\n}\nconst itemByItem = 51 * bridgeCall(200);\nconst batched = bridgeCall(50 * 200);\nconsole.log(`item-by-item: ${itemByItem.toFixed(1)}ms (51 journeys)`);\nconsole.log(`batched page: ${batched.toFixed(1)}ms (1 journey)`);\nconst base64 = 3_000_000 * 1.33;\nconsole.log(`3MB image as Base64 JSON: ${(base64 / 1e6).toFixed(2)}MB crossing`);",
+    code: `// tauri-ipc-deep-dive-demo.rs — كلفة التسلسل عبر الجسر
+// التشغيل: rustc demo.rs -o demo && ./demo
+fn main() {
+    // كل استدعاء invoke يسلّس البيانات JSON عبر الجسر: صغّر الحمولة
+    let small = "{\\"id\\":1}";
+    let big = "x".repeat(10_000);
+    println!("small payload bytes: {}", small.len());
+    println!("big payload bytes: {}", big.len());
+    println!("rule: send ids and pages, not whole databases");
+}
+// المخرج المتوقع:
+// small payload bytes: 8
+// big payload bytes: 10000
+// rule: send ids and pages, not whole databases`,
     quiz: [
       {
         questionAr:
@@ -853,7 +866,24 @@ export const tauriUnit2Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// tauri-sidecar-demo.js\n// يحاكي تنفيذ sidecar محكوم: برنامج مسمى، وسائط ثابتة.\nconst allowedSidecars = {\n  "media-tool": (args) =>\n    args.every((a) => /^[a-z0-9._-]+$/i.test(a))\n      ? `ran media-tool ${args.join(" ")}`\n      : "denied: argument pattern violation",\n};\nfunction runSidecar(name, args) {\n  const fn = allowedSidecars[name];\n  return fn ? fn(args) : `denied: \'${name}\' is not a declared sidecar`;\n}\nconsole.log(runSidecar("media-tool", ["convert", "in.wav", "out.mp3"]));\nconsole.log(runSidecar("media-tool", ["convert; rm -rf /"]));\nconsole.log(runSidecar("anything-else", ["--help"]));',
+    code: `// tauri-custom-plugins-sidecar-demo.rs — منطق التحقق من Sidecar
+// التشغيل: rustc demo.rs -o demo && ./demo
+fn sidecar_allowed(declared: &[&str], program: &str, args: &[&str]) -> bool {
+    // برنامج جانبي معلن فقط، ووسائط بلا محارف قشرة خطرة
+    declared.contains(&program)
+        && args.iter().all(|arg| !arg.contains([';', '|', '&', '$']))
+}
+
+fn main() {
+    let declared = ["ffmpeg"];
+    println!("declared tool: {}", sidecar_allowed(&declared, "ffmpeg", &["-version"]));
+    println!("undeclared tool: {}", sidecar_allowed(&declared, "rm", &["-rf", "/"]));
+    println!("injection arg: {}", sidecar_allowed(&declared, "ffmpeg", &["x; rm -rf /"]));
+}
+// المخرج المتوقع:
+// declared tool: true
+// undeclared tool: false
+// injection arg: false`,
     quiz: [
       {
         questionAr:
@@ -992,7 +1022,7 @@ export const tauriUnit2Part2Lessons: CourseLesson[] = [
       "حين تكبر البيانات وتحتاج استعلامات وعلاقات وفهارس، `SQLite` بإضافة `sql` هو الجواب الناضج: قاعدة ملف واحد في مجلد التطبيق، وترحيلات (`Migrations`) مرقمة تُطبق بالترتيب عند الإقلاع فتتطور البنية بلا كسر بيانات قائمة. صمّم الترحيلات كعقود لا تُعدَّل بعد نشرها؛ ترحيل جديد لكل تغيير، واختبار ترقية من إصدار سابق ببيانات حقيقية الشكل قبل كل إصدار. قاعدة بيانات بلا انضباط ترحيلات قنبلة موقوتة في أجهزة المستخدمين.",
     ],
     explanationEn: [
-      "Every OS has known app folders differing in names and locations, and Tauri's path APIs (appDataDir, appConfigDir, appCacheDir in the UI, app.path() in the core) reach them without manual path guessing breaking across platforms. The rule: بيانات مستخدم دائمة in appData, settings in appConfig, deletable temporary files in appCache. Writing beside the binary or in the current working directory is an old habit breaking under modern OS permissions and stores.",
+      "Every OS has known app folders differing in names and locations, and Tauri's path APIs (appDataDir, appConfigDir, appCacheDir in the UI, app.path() in the core) reach them without manual path guessing breaking across platforms. The rule: persistent user data in appData, settings in appConfig, deletable temporary files in appCache. Writing beside the binary or in the current working directory is an old habit breaking under modern OS permissions and stores.",
       "The store plugin is the simplest saving for settings and small state: a key-value store in a file in the app folder, saved automatically or explicitly and read at boot. It suits theme, language, last opened file, and window size. Its limits are clear: not a database, unfit for thousands of records, complex queries, or heavy concurrent writes. Choosing it for what it suits is comfort; forcing it beyond is debt appearing as slowness and corruption.",
       "JSON files for medium app data need atomic writing: write to a temporary file beside the target, then rename over it, so readers always see a complete old or new version, never a torn half-file on crash or power loss. Add a rotating backup of the last sound save, and read-integrity checking with defaults or recovery on corruption. User data lost to one crash is a betrayal of trust, not a passing fault.",
       "When data grows and needs queries, relations, and indexes, SQLite via the sql plugin is the mature answer: a single-file database in the app folder, with numbered migrations applied in order at boot so structure evolves without breaking existing data. Design migrations as contracts never edited after release; a new migration per change, and upgrade testing from a previous version with realistically shaped data before every release. A database without migration discipline is a time bomb on users' devices.",
@@ -1328,7 +1358,23 @@ export const tauriUnit2Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// tauri-persistence-demo.js\n// يحاكي حفظًا ذرّيًا: مؤقت + إعادة تسمية، انهيار يترك قديمًا سليمًا.\nlet disk = { "notes.json": \'["old note"]\' };\nfunction saveAtomic(contents, crashMidway = false) {\n  disk["notes.tmp"] = contents;\n  if (crashMidway) { console.log("crash! main file still:", disk["notes.json"]); return; }\n  disk["notes.json"] = disk["notes.tmp"];\n  delete disk["notes.tmp"];\n  console.log("saved:", disk["notes.json"]);\n}\nsaveAtomic(\'["old note", "new note"]\');\nsaveAtomic(\'["torn..."]\', true);\nconsole.log("final:", disk["notes.json"]);',
+    code: `// tauri-data-persistence-demo.rs — كتابة ذرية آمنة للإعدادات
+// التشغيل: rustc demo.rs -o demo && ./demo
+use std::fs;
+use std::path::PathBuf;
+
+fn main() {
+    let dir: PathBuf = std::env::temp_dir().join("sanad-tauri-demo");
+    fs::create_dir_all(&dir).unwrap();
+    let target = dir.join("settings.txt");
+    let temp = dir.join("settings.txt.tmp");
+    fs::write(&temp, "theme=dark\\n").unwrap();   // اكتب مؤقتًا أولًا
+    fs::rename(&temp, &target).unwrap();          // ثم استبدال ذرّي
+    println!("saved: {}", fs::read_to_string(&target).unwrap().trim());
+    fs::remove_dir_all(&dir).unwrap();
+}
+// المخرج المتوقع:
+// saved: theme=dark`,
     quiz: [
       {
         questionAr:
@@ -1801,7 +1847,28 @@ export const tauriUnit2Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// tauri-unit-2-project-demo.js\n// يحاكي تحقق احتواء + أحداث مراقبة.\nfunction ensureInside(root, requested) {\n  const parts = [];\n  for (const part of requested.split("/")) {\n    if (part === "..") parts.pop();\n    else if (part && part !== ".") parts.push(part);\n  }\n  const normalized = "/" + parts.join("/");\n  return normalized.startsWith(root)\n    ? { ok: normalized }\n    : { error: "path escapes the chosen folder" };\n}\nconsole.log(ensureInside("/home/sara/chosen", "/home/sara/chosen/notes.md"));\nconsole.log(ensureInside("/home/sara/chosen", "/home/sara/chosen/../../Documents/secret.txt"));\nconsole.log("watcher: folder:changed -> refresh one page");',
+    code: `// tauri-unit-2-project-demo.rs — نواة مدير الملفات
+// التشغيل: rustc demo.rs -o demo && ./demo
+use std::fs;
+
+fn main() {
+    let dir = std::env::temp_dir().join("sanad-tauri-files");
+    fs::create_dir_all(&dir).unwrap();
+    fs::write(dir.join("a.txt"), "hello").unwrap();
+    fs::write(dir.join("b.md"), "# notes").unwrap();
+    let mut names: Vec<String> = fs::read_dir(&dir)
+        .unwrap()
+        .map(|entry| entry.unwrap().file_name().to_string_lossy().into_owned())
+        .collect();
+    names.sort();  // مخرج حتمي
+    for name in &names {
+        println!("file: {name}");
+    }
+    fs::remove_dir_all(&dir).unwrap();
+}
+// المخرج المتوقع:
+// file: a.txt
+// file: b.md`,
     quiz: [
       {
         questionAr:

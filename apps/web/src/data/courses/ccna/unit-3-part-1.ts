@@ -13,7 +13,7 @@ export const ccnaUnit3Part1Lessons: CourseLesson[] = [
       "How a router decides every packet's fate: reading the routing table line by line, source codes C, S, O, longest prefix match first, administrative distance between sources, metric within a protocol, next hop and exit interface, tracing packets across the company network.",
     duration: "75 دقيقة",
     source:
-      "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
+      "https://www.rfc-editor.org/rfc/rfc1812",
     prerequisitesAr: ["وحدتا الأساسيات والوصول، خصوصًا العنونة وSVI."],
     prerequisitesEn: [
       "Fundamentals and access units, especially addressing and SVIs.",
@@ -386,7 +386,7 @@ export const ccnaUnit3Part1Lessons: CourseLesson[] = [
       "Full manual control where it fits: network, default, and /32 host routes, next hop versus exit interface, floating backup statics, summary statics, when static beats dynamic and when it becomes burden, building complete branch routing with no protocol.",
     duration: "80 دقيقة",
     source:
-      "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
+      "https://www.rfc-editor.org/rfc/rfc1812",
     prerequisitesAr: ["درس جدول التوجيه وقرار التمرير السابق."],
     prerequisitesEn: ["Previous routing-table lesson."],
     objectivesAr: [
@@ -798,7 +798,7 @@ export const ccnaUnit3Part1Lessons: CourseLesson[] = [
       "Open-standard dynamic routing: link-state idea and full network map, router ID, OSPFv2 configuration with area 0 and active/passive interfaces, bandwidth-inverse cost, neighbor/topology/routing tables, building OSPF between company HQ and branch.",
     duration: "75 دقيقة",
     source:
-      "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
+      "https://www.rfc-editor.org/rfc/rfc2328",
     prerequisitesAr: ["درسا جدول التوجيه والثابت السابقان."],
     prerequisitesEn: ["Previous routing-table and static lessons."],
     objectivesAr: [
@@ -1172,7 +1172,7 @@ export const ccnaUnit3Part1Lessons: CourseLesson[] = [
       "Why neighbors never reach Full: Down-to-Full states, DR/BDR election on multi-access networks, Hello matching conditions—area, mask, timers, authentication, MTU—OSPF network types, and a step-by-step stuck-adjacency diagnosis method.",
     duration: "80 دقيقة",
     source:
-      "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
+      "https://www.rfc-editor.org/rfc/rfc2328",
     prerequisitesAr: ["درس OSPF أحادي المنطقة السابق إلزامي."],
     prerequisitesEn: ["Previous single-area OSPF lesson is mandatory."],
     objectivesAr: [

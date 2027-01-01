@@ -12,7 +12,7 @@ export const discreteUnit2Part2Lessons: CourseLesson[] = [
     summaryEn:
       "Probability in a finite equally likely space is favorable cases over total, and expected value is the long-run weighted average. You learn sample space, event, independence, conditional probability, and Bayes' rule in first form, the basis of randomized algorithm analysis and A/B testing.",
     duration: "85 دقيقة",
-    source: "https://discrete.openmathbooks.org/dmoi3.html",
+    source: "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/",
     prerequisitesAr: [
       "الدرس السابق: التباديل والتوافيق وذات الحدين.",
       "كسور ونسب مئوية أساسية.",
@@ -800,7 +800,7 @@ export const discreteUnit2Part2Lessons: CourseLesson[] = [
     summaryEn:
       "Congruence a≡b (mod m) means equal remainders modulo m, and modular arithmetic is clock arithmetic underlying hashing, cryptography, and integrity checks. You learn modular inverses, Fermat's little theorem, and primality basics.",
     duration: "85 دقيقة",
-    source: "https://discrete.openmathbooks.org/dmoi3.html",
+    source: "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/",
     prerequisitesAr: [
       "الدرس السابق: القاسم المشترك وبيزو.",
       "باقي القسمة وعملية %.",

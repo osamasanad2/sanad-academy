@@ -479,7 +479,7 @@ const untrustedComment = ref('<img src="x" onerror="alert(document.cookie)">Hell
         },
         prompt: {
           ar: "أنشئ مكوّن Vue 3 بصيغة SFC يُدعى `LessonCard.vue` يستقبل خصائص الدرس باستخدام تفكيك `defineProps` التفاعلي في Vue 3.5، ويسمح بتبديل حالة الإكمال محليًا وإرسال حدث `completed` للأب.",
-          en: "Create a Vue 3 SFC named `LessonCard.vue` that receives typed lesson props via تفكيك خصائص تفاعلي Vue 3.5, toggles completion state locally, and emits a typed `completed` event to its parent.",
+          en: "Create a Vue 3 SFC named `LessonCard.vue` that receives typed lesson props via reactive props destructuring Vue 3.5, toggles completion state locally, and emits a typed `completed` event to its parent.",
         },
         requirements: {
           ar: [

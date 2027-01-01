@@ -263,9 +263,9 @@ export const htmlUnit2Part2: HtmlLesson[] = [
         ],
         answer: 1,
         explanationAr:
-          '`"CSS1Compat"` تعني وضع المعايير، بينما `"BackCompat"` تشير إلى `Quirks Mode`.',
+          '`"CSS1Compat"` تعني وضع المعايير، بينما `"BackCompat"` تشير إلى `Quirks Mode`. أما أحدث معايير HTML5 فتعيد CSS1Compat لا BackCompat.',
         explanationEn:
-          '`"CSS1Compat"` indicates Standards Mode, whereas `"BackCompat"` indicates legacy `Quirks Mode`.',
+          '`"CSS1Compat"` indicates Standards Mode, whereas `"BackCompat"` indicates legacy `Quirks Mode`. Modern standards mode returns CSS1Compat, not BackCompat.',
       },
       {
         questionAr:
@@ -894,9 +894,9 @@ export const htmlUnit2Part2: HtmlLesson[] = [
         ],
         answer: 1,
         explanationAr:
-          '`preload="metadata"` يوازن بين تجربة المستخدم (معرفة طول الفيديو وأبعاده) وتوفير استهلاك الشبكة.',
+          '`preload="metadata"` يوازن بين تجربة المستخدم (معرفة طول الفيديو وأبعاده) وتوفير استهلاك الشبكة. أما تنزيل الفيديو كاملًا فهو سلوك preload="auto" لا metadata.',
         explanationEn:
-          '`preload="metadata"` displays duration and dimensions immediately while deferring heavy media bytes until playback.',
+          '`preload="metadata"` displays duration and dimensions immediately while deferring heavy media bytes until playback. Downloading the whole video is preload="auto", not metadata.',
       },
     ],
   },
