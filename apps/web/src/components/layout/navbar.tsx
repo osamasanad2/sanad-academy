@@ -35,7 +35,7 @@ export function Navbar() {
 
   // Search index and counts come straight from the catalog map, so the
   // navbar stays accurate as courses are added without manual updates.
-  const { searchItems, popularCourses, availableCount, totalCount } =
+  const { searchItems, popularCourses } =
     useMemo(() => {
       const items: CourseSearchItem[] = courseCatalogMap.flatMap((domain) =>
         domain.courses.map((course) => ({
@@ -57,9 +57,6 @@ export function Navbar() {
         popularCourses: POPULAR_SLUGS.map((slug) =>
           items.find((item) => item.slug === slug),
         ).filter((item): item is CourseSearchItem => Boolean(item)),
-        availableCount: items.filter((item) => item.status === "available")
-          .length,
-        totalCount: items.length,
       };
     }, []);
 
@@ -89,7 +86,7 @@ export function Navbar() {
   }, [mobileOpen, exploreOpen]);
 
   const desktopLinkClass =
-    "whitespace-nowrap rounded-full px-2 py-2 text-sm font-semibold xl:px-3 text-foreground-subtle transition-colors hover:bg-surface-soft hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+    "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-sm font-bold text-slate-100 transition-colors hover:bg-white/10 hover:text-sky-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300";
   const mobileLinkClass =
     "rounded-lg px-3 py-3 text-sm font-bold text-foreground hover:bg-surface-soft";
 
@@ -100,29 +97,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 shadow-sm shadow-black/[0.03]">
-      <div className="bg-primary text-white">
-        <Container className="flex min-h-9 items-center justify-center py-1 text-center text-xs font-semibold sm:justify-between sm:text-[0.8rem]">
-          <p>
-            {t("announcement", {
-              available: new Intl.NumberFormat(ar ? "ar-EG" : "en-US").format(
-                availableCount,
-              ),
-              total: new Intl.NumberFormat(ar ? "ar-EG" : "en-US").format(
-                totalCount,
-              ),
-            })}
-          </p>
-          <Link
-            className="hidden shrink-0 font-bold underline-offset-4 hover:underline sm:inline"
-            href="/courses"
-            onClick={closeAll}
-          >
-            {t("allCourses")}
-          </Link>
-        </Container>
-      </div>
-
-      <div className="border-b border-border/80 bg-background/95 backdrop-blur-xl">
+      <div className="border-b border-sky-400/20 bg-[#020b24]/95 text-white backdrop-blur-xl">
         <div className="relative mx-auto flex h-[4.5rem] w-full max-w-[80rem] items-center gap-2 px-4 sm:px-6 lg:px-8 xl:gap-3">
           <Link
             aria-label={t("brand")}
@@ -130,13 +105,21 @@ export function Navbar() {
             href="/"
             onClick={closeAll}
           >
-            <BrandLogo brand={t("brand")} />
+            <BrandLogo brand={t("brand")} dark />
           </Link>
 
           <nav
             aria-label={t("primaryNavigation")}
             className="hidden items-center gap-0.5 lg:flex"
           >
+            <Link
+              aria-current="page"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-l from-sky-500 to-blue-600 px-4 py-2 text-sm font-black text-white shadow-[0_6px_20px_rgba(14,116,233,.5)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+              href="/"
+            >
+              <svg aria-hidden="true" className="size-4" fill="none" viewBox="0 0 24 24"><path d="m4 11 8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1v-9Z" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.8" /></svg>
+              {t("home")}
+            </Link>
             <div ref={exploreRef}>
               <button
                 aria-expanded={exploreOpen}
@@ -145,7 +128,8 @@ export function Navbar() {
                 onClick={() => setExploreOpen((open) => !open)}
                 type="button"
               >
-                <span>{t("explore")}</span>
+                <svg aria-hidden="true" className="size-4" fill="none" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.8" /></svg>
+                <span>{t("courses")}</span>
                 <svg
                   aria-hidden="true"
                   className={`size-4 transition-transform ${exploreOpen ? "rotate-180" : ""}`}
@@ -247,12 +231,14 @@ export function Navbar() {
             </div>
 
             <Link className={desktopLinkClass} href="/#paths">
-              {t("paths")}
+              <svg aria-hidden="true" className="size-4" fill="none" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4Zm0 13a3 3 0 0 1 3-3h11" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.8" /></svg>
+              {ar ? "المصادر" : "Resources"}
             </Link>
-            <Link className={desktopLinkClass} href="/#certificates">
-              {t("certificates")}
+            <Link className={desktopLinkClass} href="/#faq">
+              <svg aria-hidden="true" className="size-4" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.8" /><path d="M12 11v5m0-9.5v.5" stroke="currentColor" strokeLinecap="round" strokeWidth="2" /></svg>
+              {ar ? "عن الأكاديمية" : "About"}
             </Link>
-            <Link className={desktopLinkClass} href="/dashboard">
+            <Link className={`${desktopLinkClass} hidden 2xl:inline-flex`} href="/dashboard">
               {t("dashboard")}
             </Link>
           </nav>
@@ -269,21 +255,19 @@ export function Navbar() {
               <LanguageSwitcher />
             </div>
             <div className="hidden items-center gap-1 lg:flex">
-              <Link className={buttonClassName("ghost")} href="/auth/login">
-                {t("signIn")}
-              </Link>
               <Link
-                className={`${buttonClassName("primary")} rounded-full px-5`}
-                href="/auth/register"
+                className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-l from-sky-500 to-blue-600 px-5 py-2.5 text-sm font-black text-white shadow-[0_6px_20px_rgba(14,116,233,.5)] transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+                href="/auth/login"
               >
-                {t("startFree")}
+                {t("signIn")}
+                <svg aria-hidden="true" className="size-4" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" stroke="currentColor" strokeWidth="1.8" /><path d="M4 21c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5" stroke="currentColor" strokeLinecap="round" strokeWidth="1.8" /></svg>
               </Link>
             </div>
             <button
               aria-controls="mobile-navigation"
               aria-expanded={mobileOpen}
               aria-label={mobileOpen ? t("closeMenu") : t("openMenu")}
-              className="inline-grid size-11 place-items-center rounded-lg border border-border bg-surface text-foreground lg:hidden"
+              className="inline-grid size-11 place-items-center rounded-lg border border-sky-400/30 bg-white/5 text-white lg:hidden"
               onClick={() => setMobileOpen(!mobileOpen)}
               type="button"
             >

@@ -3,13 +3,11 @@ import { Link } from "@/i18n/navigation";
 import { buttonClassName } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
-import {
-  CourseSearch,
-  type CourseSearchItem,
-} from "@/components/layout/course-search";
+import type { CourseSearchItem } from "@/components/layout/course-search";
 import { BilingualTitle } from "@/components/course/bilingual-title";
 import { DomainIcon } from "@/components/course/domain-icon";
 import { MiniCoursesSection } from "@/components/course/mini-courses-section";
+import { HomeHero } from "@/components/home/home-hero";
 import { courseCatalog } from "@/data/course-catalog";
 import { courseCatalogMap } from "@/data/course-catalog-map";
 import { htmlLessons } from "@/data/html-course";
@@ -185,153 +183,10 @@ export default async function HomePage() {
     return ar ? (fromMap?.titleAr ?? slug) : (fromMap?.titleEn ?? slug);
   };
 
-  const popularSearches = [
-    "Python",
-    "CCNA",
-    ar ? "الشبكات" : "Networking",
-    "React",
-    "SQL",
-  ];
 
   return (
     <div className="overflow-hidden">
-      {/* ---------- Hero ---------- */}
-      <section className="relative border-b border-border">
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_80%_10%,var(--primary-soft),transparent_30%),radial-gradient(circle_at_15%_85%,var(--accent-soft),transparent_26%)]" />
-        <Container className="grid items-center gap-12 py-14 lg:grid-cols-[1.05fr_.95fr] lg:py-20">
-          <div className="max-w-3xl">
-            <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary-soft px-3.5 py-1.5 text-sm font-semibold text-primary">
-              <span
-                aria-hidden="true"
-                className="size-2 rounded-full bg-success"
-              />
-              {t("eyebrow")}
-            </p>
-            <h1 className="max-w-3xl text-4xl font-black leading-[1.2] tracking-tight text-foreground sm:text-5xl lg:text-[3.4rem]">
-              {t("title")}
-            </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-9 text-foreground-subtle sm:text-xl">
-              {t("description")}
-            </p>
-
-            <div className="mt-8 max-w-xl">
-              <CourseSearch items={searchItems} variant="hero" />
-              <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-muted">
-                <span className="font-semibold">{t("popularSearches")}</span>
-                {popularSearches.map((term) => (
-                  <Link
-                    className="rounded-full border border-border bg-surface px-3 py-1 text-xs font-semibold text-foreground-subtle transition-colors hover:border-primary hover:text-primary"
-                    href="/courses"
-                    key={term}
-                  >
-                    {term}
-                  </Link>
-                ))}
-              </p>
-            </div>
-
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <Link
-                className={`${buttonClassName("primary")} rounded-full px-7 py-3 text-base`}
-                href="/courses/html"
-              >
-                {t("primaryAction")}
-              </Link>
-              <Link
-                className={`${buttonClassName("secondary")} rounded-full px-7 py-3 text-base`}
-                href="/#paths"
-              >
-                {t("secondaryAction")}
-              </Link>
-            </div>
-            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-foreground">
-              {[t("proofOne"), t("proofTwo"), t("proofThree")].map((proof) => (
-                <li className="flex items-center gap-1.5" key={proof}>
-                  <svg
-                    aria-hidden="true"
-                    className="size-4 shrink-0 text-success"
-                    fill="none"
-                    viewBox="0 0 20 20"
-                  >
-                    <path
-                      d="m4 10.5 4 4 8-9"
-                      stroke="currentColor"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                    />
-                  </svg>
-                  {proof}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="relative mx-auto w-full max-w-xl">
-            <Card className="overflow-hidden border-primary/15 bg-surface p-3 shadow-2xl">
-              <div className="rounded-lg border border-border bg-background">
-                <div className="flex items-center justify-between border-b border-border px-4 py-3">
-                  <div className="flex gap-1.5" aria-hidden="true">
-                    <span className="size-2.5 rounded-full bg-error" />
-                    <span className="size-2.5 rounded-full bg-accent" />
-                    <span className="size-2.5 rounded-full bg-success" />
-                  </div>
-                  <span
-                    className="rounded bg-surface-strong px-2 py-1 font-mono text-xs text-foreground-subtle"
-                    dir="ltr"
-                  >
-                    main.py
-                  </span>
-                </div>
-                <div
-                  className="grid min-h-56 grid-cols-[2.5rem_1fr] gap-4 p-5 font-mono text-sm leading-7"
-                  dir="ltr"
-                >
-                  <div className="border-e border-border pe-3 text-end text-muted">
-                    1<br />2<br />3<br />4<br />5
-                  </div>
-                  <pre className="overflow-x-auto text-foreground-subtle" dir="ltr">
-                    <code>{`def greet(name):\n    return f"أهلاً {name}"\n\nprint(greet("بطل"))\n# أهلاً بطل`}</code>
-                  </pre>
-                </div>
-                <div className="border-t border-border px-4 py-3" dir="ltr">
-                  <p className="font-mono text-sm text-success">
-                    Output: أهلاً بطل
-                  </p>
-                </div>
-              </div>
-            </Card>
-            <div className="absolute -bottom-5 start-4 flex items-center gap-3 rounded-xl border border-border bg-surface px-4 py-3 shadow-xl sm:start-8">
-              <span
-                aria-hidden="true"
-                className="grid size-10 place-items-center rounded-full text-white"
-                style={accentFor(3)}
-              >
-                <svg className="size-5" fill="none" viewBox="0 0 24 24">
-                  <path
-                    d="M12 3 2.5 8 12 13l9.5-5L12 3Zm-6 7.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5M21.5 8v6"
-                    stroke="currentColor"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="1.8"
-                  />
-                </svg>
-              </span>
-              <span>
-                <span
-                  className="block text-lg font-black leading-none text-foreground"
-                  dir="ltr"
-                >
-                  {formatNumber.format(availableCourses.length)}+
-                </span>
-                <span className="mt-1 block text-xs font-semibold text-muted">
-                  {t("statAvailable")}
-                </span>
-              </span>
-            </div>
-          </div>
-        </Container>
-      </section>
+      <HomeHero ar={ar} searchItems={searchItems} />
 
       {/* ---------- Live stats ---------- */}
       <section
