@@ -2,6 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/ui/container";
 import { miniCourses } from "@/data/mini-courses";
+import { beginnerLevelLabels, courseLevels } from "@/data/course-levels";
 import { BilingualTitle } from "@/components/course/bilingual-title";
 
 // Intensive programs: shown on the homepage and as the last section of the
@@ -31,8 +32,19 @@ export async function MiniCoursesSection() {
               key={course.slug}
             >
               <div className="flex items-center justify-between gap-3">
-                <span className="rounded-md bg-primary-soft px-2.5 py-1 text-xs font-bold text-primary">
-                  {t("free")}
+                <span className="flex flex-wrap gap-2">
+                  <span className="rounded-md bg-primary-soft px-2.5 py-1 text-xs font-bold text-primary">
+                    {t("free")}
+                  </span>
+                  {courseLevels[course.slug] && (
+                    <span className="rounded-md bg-success-soft px-2.5 py-1 text-xs font-bold text-success">
+                      {ar
+                        ? beginnerLevelLabels[courseLevels[course.slug].level]
+                            .ar
+                        : beginnerLevelLabels[courseLevels[course.slug].level]
+                            .en}
+                    </span>
+                  )}
                 </span>
                 <span className="text-sm font-semibold text-muted">
                   {course.lessons.length} {t("lessons")}

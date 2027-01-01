@@ -805,9 +805,9 @@ export const courseCatalogMap: CourseDomain[] = [
         slug: "data-science",
         code: "DSci",
         titleAr:
-          "علوم البيانات (Data Science): من الصفر بلا خلفية إلى نموذج متحقق ومشروع محفظة",
+          "علوم البيانات (Data Science): من أساسيات التخصص إلى نموذج متحقق ومشروع محفظة",
         titleEn:
-          "Data science: from zero with no background to a validated model and portfolio project",
+          "Data science: from the specialty's foundations to a validated model and portfolio project",
         status: "available",
         href: "/courses/data-science",
       },
@@ -815,9 +815,9 @@ export const courseCatalogMap: CourseDomain[] = [
         slug: "business-intelligence",
         code: "BI",
         titleAr:
-          "ذكاء الأعمال (Business Intelligence): من الصفر بلا خلفية إلى لوحة تنفيذية معتمدة",
+          "ذكاء الأعمال (Business Intelligence): من أساسيات التخصص إلى لوحة تنفيذية معتمدة",
         titleEn:
-          "Business intelligence: from zero with no background to a certified executive dashboard",
+          "Business intelligence: from the specialty's foundations to a certified executive dashboard",
         status: "available",
         href: "/courses/business-intelligence",
       },
