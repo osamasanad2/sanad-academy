@@ -575,19 +575,32 @@ func main() {
       },
     ],
     playgroundMode: "readonly",
-    code: `// go-goroutines-channels-demo.js
-// يحاكي خطًا: توليد -> تربيع -> جمع، بإشارة إغلاق.
-function* generate(...nums) { for (const n of nums) yield n; }
-function* square(input) { for (const n of input) yield n * n; }
-let sum = 0;
-for (const v of square(generate(1, 2, 3, 4))) {
-  console.log("squared:", v);
-  sum += v;
+    code: `// go-goroutines-channels-demo.go
+// التشغيل: go run demo.go
+package main
+
+import (
+	"fmt"
+	"sort"
+)
+
+func main() {
+	results := make(chan int, 3) // قناة للتواصل بين goroutines
+	for id := 1; id <= 3; id++ {
+		go func(n int) {
+			results <- n * 10 // إرسال عبر القناة
+		}(id)
+	}
+	collected := []int{}
+	for i := 0; i < 3; i++ {
+		collected = append(collected, <-results) // استقبال
+	}
+	sort.Ints(collected) // ترتيب الوصول غير حتمي
+	fmt.Println("results:", collected)
 }
-console.log("sum:", sum);
-console.log("sender closes; receiver ranges until close");
-console.log("select: first ready channel wins, timeout is a case");
-console.log("every goroutine needs a designed exit");`,
+
+// المخرج المتوقع:
+// results: [10 20 30]`,
     quiz: [
       {
         questionAr:
@@ -1299,22 +1312,41 @@ func main() {
       },
     ],
     playgroundMode: "readonly",
-    code: `// go-context-sync-patterns-demo.js
-// يحاكي إلغاء موعد وعدّاد مشترك آمن.
-async function stages(n, deadlineMs) {
-  const start = Date.now();
-  for (let i = 1; i <= n; i++) {
-    if (Date.now() - start > deadlineMs) return "deadline at stage " + i;
-    await new Promise(r => setTimeout(r, 5));
-    console.log("finished stage", i);
-  }
-  return "succeeded";
+    code: `// go-context-sync-patterns-demo.go
+// التشغيل: go run demo.go
+package main
+
+import (
+	"context"
+	"fmt"
+	"sync"
+)
+
+func main() {
+	ctx, cancel := context.WithCancel(context.Background())
+	var wg sync.WaitGroup
+	wg.Add(1)
+	go func() {
+		defer wg.Done()
+		<-ctx.Done() // انتظار الإلغاء بأمان
+		fmt.Println("worker stopped:", ctx.Err())
+	}()
+	cancel() // إلغاء صريح من المالك
+	wg.Wait()
+
+	var mu sync.Mutex
+	counter := 0
+	for i := 0; i < 1000; i++ {
+		mu.Lock()
+		counter++
+		mu.Unlock()
+	}
+	fmt.Println("counter:", counter)
 }
-let counter = 0;
-for (let w = 0; w < 5; w++) for (let i = 0; i < 200; i++) counter++;
-console.log("total increments:", counter);
-stages(5, 12).then(r => console.log("stopped by", r));
-console.log("context first argument; cancel always deferred");`,
+
+// المخرج المتوقع:
+// worker stopped: context canceled
+// counter: 1000`,
     quiz: [
       {
         questionAr:
@@ -2124,20 +2156,43 @@ func main() {
       },
     ],
     playgroundMode: "readonly",
-    code: `// go-unit-2-project-demo.js
-// يحاكي فاحصًا متزامنًا محدودًا بتقرير مرتب.
-const resources = [
-  { name: "queue", ok: true }, { name: "api", ok: true },
-  { name: "db", ok: false }, { name: "cache", ok: true },
-];
-const results = resources.map(r => ({
-  resource: r.name,
-  status: r.ok ? "ok" : "FAIL: " + r.name + ": unhealthy",
-}));
-results.sort((a, b) => a.resource.localeCompare(b.resource));
-for (const r of results) console.log(r.resource, r.status);
-console.log("bounded workers, global deadline, collect-all errors");
-console.log("race-clean under -race is an acceptance criterion");`,
+    code: `// go-unit-2-project-demo.go — نواة فاحص الموارد المتزامن
+// التشغيل: go run demo.go
+package main
+
+import (
+	"fmt"
+	"sort"
+	"sync"
+)
+
+func main() {
+	urls := []string{"a.example", "b.example", "c.example"}
+	results := make(chan string, len(urls))
+	var wg sync.WaitGroup
+	for _, url := range urls {
+		wg.Add(1)
+		go func(u string) {
+			defer wg.Done()
+			results <- u + " ok" // في المشروع: طلب HTTP حقيقي بمهلة سياق
+		}(url)
+	}
+	wg.Wait()
+	close(results)
+	collected := []string{}
+	for r := range results {
+		collected = append(collected, r)
+	}
+	sort.Strings(collected)
+	for _, r := range collected {
+		fmt.Println(r)
+	}
+}
+
+// المخرج المتوقع:
+// a.example ok
+// b.example ok
+// c.example ok`,
     quiz: [
       {
         questionAr:

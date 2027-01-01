@@ -68,12 +68,12 @@ export const generativeAiUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Agent loop with hard limits and read-only tools\nfor step in range(MAX_STEPS := 10):\n    action = model_decide(goal, history)\n    if action.type == "finish":\n        break\n    assert action.tool in READ_ONLY_TOOLS\n    observation = execute(action)      # code authorizes and logs\n    history.append((action, observation))\nelse:\n    report_partial_with_reason("step budget exhausted")',
+            "# Toy stand-ins below so this sketch runs on its own; production swaps in the real service.\nfrom types import SimpleNamespace\ngoal, history = \"summarize the report\", []\nREAD_ONLY_TOOLS = {\"search\", \"read\"}\ndef model_decide(goal, history):\n    return SimpleNamespace(type=\"finish\", tool=None)\ndef execute(action):\n    return \"observation\"\ndef report_partial_with_reason(reason):\n    print(\"partial:\", reason)\n# Agent loop with hard limits and read-only tools\nfor step in range(MAX_STEPS := 10):\n    action = model_decide(goal, history)\n    if action.type == \"finish\":\n        break\n    assert action.tool in READ_ONLY_TOOLS\n    observation = execute(action)      # code authorizes and logs\n    history.append((action, observation))\nelse:\n    report_partial_with_reason(\"step budget exhausted\")\nprint(\"finish\")",
           explanation: {
             ar: "حلقة بحد خطوات وأدوات قراءة وتقرير جزئي عند النفاد.",
             en: "Loop with step cap, read-only tools, partial report on exhaustion.",
           },
-          expectedOutput: "finish or step budget report",
+          expectedOutput: "finish",
         },
         callout: {
           kind: "note",
@@ -105,7 +105,7 @@ export const generativeAiUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "# Approval gate by impact threshold\ndef execute_action(action, user):\n    if action.amount > 100 or action.irreversible:\n        return request_human_approval(action, evidence=action.evidence)\n    return run(action, authorized_for=user)",
+            "# Toy stand-ins below so this sketch runs on its own; production swaps in the real service.\nfrom types import SimpleNamespace\ndef request_human_approval(action, evidence):\n    return \"approve above threshold\"\ndef run(action, authorized_for):\n    return \"executed\"\n# Approval gate by impact threshold\ndef execute_action(action, user):\n    if action.amount > 100 or action.irreversible:\n        return request_human_approval(action, evidence=action.evidence)\n    return run(action, authorized_for=user)\naction = SimpleNamespace(amount=150, irreversible=False, evidence=\"invoice-9\")\nprint(execute_action(action, user=\"sara\"))",
           explanation: {
             ar: "عتبة أثر تطلق موافقة بشرية موثقة قبل التنفيذ.",
             en: "Impact threshold triggers documented human approval before execution.",
@@ -202,7 +202,7 @@ export const generativeAiUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Loop detection: identical repeated action stops the agent\nseen = {}\nfor action in agent_actions:\n    key = (action.tool, str(action.args))\n    seen[key] = seen.get(key, 0) + 1\n    if seen[key] >= 3:\n        stop_agent("repeated identical action", partial_report=True)\n        break',
+            "# Toy stand-ins below so this sketch runs on its own; production swaps in the real service.\nfrom types import SimpleNamespace\nagent_actions = [SimpleNamespace(tool=\"search\", args={\"q\": \"refund\"})] * 3\ndef stop_agent(reason, partial_report):\n    print(\"stop:\", reason)\n# Loop detection: identical repeated action stops the agent\nseen = {}\nfor action in agent_actions:\n    key = (action.tool, str(action.args))\n    seen[key] = seen.get(key, 0) + 1\n    if seen[key] >= 3:\n        stop_agent(\"repeated identical action\", partial_report=True)\n        break",
           explanation: {
             ar: "تكرار فعل متطابق إشارة حلقة توقف بتقرير جزئي.",
             en: "Identical repeated action signals a loop, stopping with partial report.",
@@ -522,12 +522,12 @@ export const generativeAiUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Orchestrator distributes independent subtasks, aggregates state\nstate = {"tasks": [], "facts": [], "sources": [], "draft": None}\nsubtasks = ["gather_sources", "compare_prices", "profile_competitors"]\nresults = run_parallel_workers(subtasks, tools=READ_ONLY)\nstate["facts"] = merge_facts(results)\nstate["draft"] = writer_agent(state)\nprint(len(state["facts"]), "facts in structured state")',
+            "# Toy stand-ins below so this sketch runs on its own; production swaps in the real service.\nREAD_ONLY = {\"search\", \"read\"}\ndef run_parallel_workers(subtasks, tools):\n    return [[\"fact-a\"], [\"fact-b\"], [\"fact-c\"]]\ndef merge_facts(results):\n    return [fact for group in results for fact in group]\ndef writer_agent(state):\n    return \"draft from facts\"\n# Orchestrator distributes independent subtasks, aggregates state\nstate = {\"tasks\": [], \"facts\": [], \"sources\": [], \"draft\": None}\nsubtasks = [\"gather_sources\", \"compare_prices\", \"profile_competitors\"]\nresults = run_parallel_workers(subtasks, tools=READ_ONLY)\nstate[\"facts\"] = merge_facts(results)\nstate[\"draft\"] = writer_agent(state)\nprint(len(state[\"facts\"]), \"facts in structured state\")",
           explanation: {
             ar: "حالة منظمة تجمع عمل عمال متوازين بلا فوضى محادثة.",
             en: "Structured state aggregates parallel workers without chat chaos.",
           },
-          expectedOutput: "facts in structured state",
+          expectedOutput: "3 facts in structured state",
         },
         callout: {
           kind: "note",
@@ -559,12 +559,12 @@ export const generativeAiUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# Critic loop with acceptance criteria and hard round limit\nfor round_no in range(2):\n    verdict = critic(draft, criteria=["numbers_sourced", "no_unsupported_claims"])\n    if verdict.accepted:\n        break\n    draft = revise(draft, verdict.notes)\nelse:\n    escalate_to_human(draft, verdict.notes)',
+            "# Toy stand-ins below so this sketch runs on its own; production swaps in the real service.\nfrom types import SimpleNamespace\ndraft = \"first draft\"\ndef critic(draft, criteria):\n    return SimpleNamespace(accepted=True, notes=[])\ndef revise(draft, notes): return draft\ndef escalate_to_human(draft, notes): print(\"escalated\")\n# Critic loop with acceptance criteria and hard round limit\nfor round_no in range(2):\n    verdict = critic(draft, criteria=[\"numbers_sourced\", \"no_unsupported_claims\"])\n    if verdict.accepted:\n        break\n    draft = revise(draft, verdict.notes)\nelse:\n    escalate_to_human(draft, verdict.notes)\nprint(\"accepted\" if verdict.accepted else \"escalated\")",
           explanation: {
             ar: "حد جولات وتصعيد بشري يمنعان حلقة مراجعة لا تنتهي.",
             en: "Round limit and human escalation prevent endless review loops.",
           },
-          expectedOutput: "accepted or escalated",
+          expectedOutput: "accepted",
         },
         table: {
           title: {
@@ -661,7 +661,7 @@ export const generativeAiUnit2Part2Lessons: CourseLesson[] = [
             ar: "مكسب جودة صغير بكلفة مضاعفة قرار منتج لا إبهار.",
             en: "Small quality gain at multiplied cost is a product decision, not dazzle.",
           },
-          expectedOutput: "multi_agent  quality=93% cost=$0.22",
+          expectedOutput: "single_call  quality=88% cost=$0.01\none_agent    quality=91% cost=$0.05\nmulti_agent  quality=93% cost=$0.22",
         },
         callout: {
           kind: "warning",

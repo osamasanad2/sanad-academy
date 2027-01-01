@@ -659,54 +659,24 @@ func main() {
       },
     ],
     playgroundMode: "readonly",
-    code: `// go-mental-model-demo.js
-// يحاكي خط ترجمة Go لثنائي وواجهات ضمنية،
-// أخطاء صريحة، وجمع قمامة منخفض توقف.
+    code: `// go-mental-model-demo.go
+// التشغيل: go run demo.go
+package main
 
-// خط ترجمة: مصدر -> ثنائي أصلي، بلا VM، بلا إحماء JIT.
-const pipeline = [
-  ["Go source", "compiler checks types, explicit dependencies"],
-  ["go build", "fast native compilation, seconds for huge projects"],
-  ["Static binary", "runtime + stdlib embedded, copy one file anywhere"],
-  ["Cross-compile", "GOOS/GOARCH env vars build for any platform"],
-];
-for (const stage of pipeline) {
-  console.log(stage[0] + ": " + stage[1]);
-}
+import "fmt"
 
-// واجهة ضمنية: أي شكل بـName() يحقق Namer.
-const user = { fullName: "Sara Ahmed", name() { return this.fullName; } };
-const service = { id: "billing", name() { return "svc:" + this.id; } };
-for (const n of [user, service]) {
-  console.log("namer: " + n.name() + " (satisfied implicitly)");
+func main() {
+	name := "سارة" // := تعريف مع استنتاج النوع
+	age := 20
+	age++
+	fmt.Printf("Hello, %s! age next year: %d\\n", name, age)
+	var count int // القيمة الصفرية: 0 بلا تهيئة
+	fmt.Println("zero value:", count)
 }
 
-// قيمة خطأ صريحة بدل استثناء.
-function lookup(id) {
-  if (id === 1) return { value: user, error: null };
-  return { value: null, error: "unknown id" };
-}
-for (const id of [1, 99]) {
-  const result = lookup(id);
-  if (result.error !== null) {
-    console.log("id=" + id + " error=" + result.error);
-  } else {
-    console.log("id=" + id + " name=" + result.value.name());
-  }
-}
-
-// GC متزامن: تخصيصات قصيرة عمر تُسترد بتوقفات صغيرة.
-let allocated = 0;
-let kept = 0;
-const survivors = [];
-for (let i = 0; i < 100000; i++) {
-  const temp = { id: i };
-  allocated++;
-  if (i % 25000 === 0) { survivors.push(temp); kept++; }
-}
-console.log("allocated=" + allocated + " kept=" + kept);
-console.log("GC pauses: fractions of a millisecond, no heap flags to tune.");
-console.log("Deployment: one binary, instant startup, empty container image.");`,
+// المخرج المتوقع:
+// Hello, سارة! age next year: 21
+// zero value: 0`,
     quiz: [
       {
         questionAr:
@@ -1337,35 +1307,25 @@ func Format(minor int64, currency string) string {
       },
     ],
     playgroundMode: "readonly",
-    code: `// go-toolchain-modules-demo.js
-// يحاكي حلقة go CLI وملفات وحدة ومساحات عمل وأدوات جودة.
+    code: `// go-toolchain-modules-demo.go
+// الإعداد: go mod init example.com/demo ثم go run .
+// gofmt ينسّق، وgo vet يفحص أخطاء شائعة قبل التشغيل.
+package main
 
-// سلسلة أدوات موحدة: أداة واحدة، أفعال واضحة.
-const commands = [
-  ["go run .", "temporary build and immediate run for development"],
-  ["go build -o app .", "one static native binary ready to ship"],
-  ["go test ./...", "discover and run all _test.go files"],
-  ["go get pkg@v1.2.3", "add a pinned dependency, hash in go.sum"],
-  ["go mod tidy", "synchronize go.mod and go.sum with real imports"],
-  ["gofmt -w .", "uniform style for all Go code in the world"],
-  ["go vet ./...", "catch suspicious patterns the compiler misses"],
-];
-for (const entry of commands) {
-  console.log(entry[0] + ": " + entry[1]);
+import "fmt"
+
+func main() {
+	fmt.Println("go run .        -> compile and run")
+	fmt.Println("go build        -> static binary")
+	fmt.Println("go test ./...   -> run all tests")
+	fmt.Println("gofmt -w .      -> format code")
 }
 
-// اختيار نسخة أدنى: أحدث مطلوب، لا أحدث منشور.
-const required = { uuid: ["v1.3.0", "v1.6.0"], sys: ["v0.20.0", "v0.28.0"] };
-for (const name of Object.keys(required)) {
-  const versions = required[name].slice().sort();
-  console.log("MVS picks " + name + " " + versions[versions.length - 1]);
-}
-
-// مساحة عمل تربط وحدات محلية دون لمس ملفات go.mod.
-const workspace = ["./money", "./app"];
-console.log("go.work use: " + workspace.join(" "));
-console.log("local edits reflect instantly; publish before CI builds.");
-console.log("verify before push: GOWORK=off go build ./...");`,
+// المخرج المتوقع:
+// go run .        -> compile and run
+// go build        -> static binary
+// go test ./...   -> run all tests
+// gofmt -w .      -> format code`,
     quiz: [
       {
         questionAr:
@@ -2055,41 +2015,32 @@ func main() {
       },
     ],
     playgroundMode: "readonly",
-    code: `// go-types-variables-demo.js
-// يحاكي قيم صفر ومعالجة نص byte مقابل rune وتحويلات
-// صريحة وenums iota وأعلام بت.
+    code: `// go-types-variables-demo.go
+// التشغيل: go run demo.go
+package main
 
-// قيم صفر: كل متغير صالح من تصريح.
-const zero = { count: 0, name: "", active: false, scores: null };
-console.log("zero: count=" + zero.count + " name=\\"" + zero.name +
-  "\\" active=" + zero.active + " scores=" + zero.scores);
+import "fmt"
 
-// مال كوحدات صغرى صحيحة، أبدًا عائمات.
-const priceMinor = 14950;
-const quantity = 3;
-console.log("total minor=" + priceMinor * quantity +
-  " EGP=" + (priceMinor * quantity / 100).toFixed(2));
+const (
+	StatusTodo = iota // iota يعدّ تلقائيًا: 0 ثم 1 ثم 2
+	StatusDoing
+	StatusDone
+)
 
-// فخ عائم يتجنبه مال صحيح.
-console.log("0.1 + 0.2 === 0.3 is " + (0.1 + 0.2 === 0.3));
+func main() {
+	var text string  // قيمة صفرية: ""
+	var ok bool      // قيمة صفرية: false
+	price := 19.99   // float64 مستنتج
+	whole := int(price) // تحويل صريح يقطع الكسر
+	fmt.Printf("text=%q ok=%v price=%.2f whole=%d\\n", text, ok, price, whole)
+	fmt.Println("statuses:", StatusTodo, StatusDoing, StatusDone)
+	fmt.Println("runes in سارة:", len([]rune("سارة")), "bytes:", len("سارة"))
+}
 
-// نص عربي: بايتات مقابل runes.
-const word = "سلام";
-const byteCount = new TextEncoder().encode(word).length;
-const runeCount = Array.from(word).length;
-console.log("word bytes=" + byteCount + " runes=" + runeCount);
-console.log("first two runes: " + Array.from(word).slice(0, 2).join(""));
-
-// تحويلات فاقدة صريحة ظاهرة في كود Go.
-console.log("int8(300)=" + ((300 + 128) % 256 - 128) + " int(9.99)=" + Math.trunc(9.99));
-
-// enum iota بصفر صارخ، وأعلام بت.
-const statusNames = ["unspecified", "pending", "paid", "shipped"];
-console.log("zero status=" + statusNames[0] + " valid=false");
-const PermRead = 1, PermWrite = 2, PermExecute = 4;
-const perms = PermRead | PermWrite;
-console.log("canRead=" + ((perms & PermRead) !== 0) +
-  " canExecute=" + ((perms & PermExecute) !== 0));`,
+// المخرج المتوقع:
+// text="" ok=false price=19.99 whole=19
+// statuses: 0 1 2
+// runes in سارة: 4 bytes: 8`,
     quiz: [
       {
         questionAr:

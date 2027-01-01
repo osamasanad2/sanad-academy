@@ -550,27 +550,40 @@ search:
       },
     ],
     playgroundMode: "readonly",
-    code: `// go-control-flow-demo.js
-// يحاكي نطاق init-if وswitch بلا قيمة ونسخ range ووسوم.
-function grade(score) {
-  const pct = score; // محاصر في هذا نطاق، مثل if-init
-  if (pct >= 90) return "A";
-  if (pct >= 80) return "B";
-  if (pct >= 60) return "D";
-  return "F";
+    code: `// go-control-flow-demo.go
+// التشغيل: go run demo.go
+package main
+
+import "fmt"
+
+func grade(score int) string {
+	switch { // switch بلا قيمة: شروط مرتبة بلا سقوط
+	case score >= 90:
+		return "A"
+	case score >= 75:
+		return "B"
+	case score >= 60:
+		return "C"
+	default:
+		return "F"
+	}
 }
-for (const s of [95, 82, 61, 40]) console.log("score=" + s + " grade=" + grade(s));
-const items = [{ done: false }, { done: false }];
-for (const copy of items) copy.done = true; // يعدّل نسخًا فقط في range Go
-console.log("range copy trap: originals unchanged in Go, use index to mutate");
-let found = "";
-outer: for (let i = 0; i < 3; i++) {
-  for (let j = 0; j < 3; j++) {
-    if (i * 3 + j === 7) { found = i + "," + j; break outer; }
-  }
+
+func main() {
+	for _, score := range []int{95, 80, 61, 40} {
+		fmt.Printf("%d -> %s\\n", score, grade(score))
+	}
+	if n := 10; n > 5 { // تهيئة داخل if ونطاقها محدود بها
+		fmt.Println("n is big:", n)
+	}
 }
-console.log("labeled break found at " + found);
-console.log("switch: no fallthrough, no break needed, first true case wins");`,
+
+// المخرج المتوقع:
+// 95 -> A
+// 80 -> B
+// 61 -> C
+// 40 -> F
+// n is big: 10`,
     quiz: [
       {
         questionAr:
@@ -1209,25 +1222,39 @@ func main() {
       },
     ],
     playgroundMode: "readonly",
-    code: `// go-functions-defer-closures-demo.js
-// يحاكي إرجاعات متعددة وdefer LIFO وعدّادات إغلاق.
-function divide(a, b) {
-  if (b === 0) return [0, "division by zero"];
-  return [a / b, null];
+    code: `// go-functions-defer-closures-demo.go
+// التشغيل: go run demo.go
+package main
+
+import "fmt"
+
+func divide(a, b float64) (float64, error) { // قيمتان مرجعتان: نتيجة وخطأ
+	if b == 0 {
+		return 0, fmt.Errorf("division by zero")
+	}
+	return a / b, nil
 }
-for (const [a, b] of [[10, 4], [1, 0]]) {
-  const [result, err] = divide(a, b);
-  console.log(err ? a + "/" + b + " failed: " + err : a + "/" + b + " = " + result);
+
+func counter() func() int { // إغلاق يحتفظ بحالته
+	n := 0
+	return func() int {
+		n++
+		return n
+	}
 }
-const deferred = [];
-deferred.push(() => console.log("deferred 1"));
-deferred.push(() => console.log("deferred 2"));
-console.log("body");
-while (deferred.length) deferred.pop()(); // LIFO مثل defer Go
-function counter(start) { let n = start; return () => ++n; }
-const next = counter(10);
-console.log("counter:", next(), next(), next());
-console.log("defer args evaluate now; deferred closures read later");`,
+
+func main() {
+	defer fmt.Println("deferred: runs last") // defer يؤجل لنهاية الدالة
+	result, err := divide(10, 4)
+	fmt.Println("10/4 =", result, "err:", err)
+	next := counter()
+	fmt.Println("counter:", next(), next(), next())
+}
+
+// المخرج المتوقع:
+// 10/4 = 2.5 err: <nil>
+// counter: 1 2 3
+// deferred: runs last`,
     quiz: [
       {
         questionAr:
@@ -1840,20 +1867,31 @@ func main() {
       },
     ],
     playgroundMode: "readonly",
-    code: `// go-slices-maps-demo.js
-// يحاكي تسمية slice مستعارة وأمان سعة كاملة وعدّ map.
-const base = [1, 2, 3, 4, 5];
-const window = base.slice(0, 2);
-console.log("Go window shares backing array: append may overwrite base[2]");
-console.log("base:", base.join(","), "window:", window.join(","));
-console.log("full-capacity slice s[:2:2] forces append to allocate independently");
-const counts = new Map();
-for (const w of ["go", "api", "go", "web", "api", "go"]) {
-  counts.set(w, (counts.get(w) || 0) + 1);
+    code: `// go-slices-maps-demo.go
+// التشغيل: go run demo.go
+package main
+
+import (
+	"fmt"
+	"slices"
+)
+
+func main() {
+	scores := []int{95, 80, 61}
+	scores = append(scores, 88) // append قد يعيد تخصيص المصفوفة الخلفية
+	slices.Sort(scores)
+	fmt.Println("sorted:", scores)
+	capitals := map[string]string{"Egypt": "Cairo", "Jordan": "Amman"}
+	capital, ok := capitals["Egypt"] // ok تميز الغياب عن القيمة الصفرية
+	fmt.Println("Egypt:", capital, ok)
+	_, ok = capitals["Atlantis"]
+	fmt.Println("Atlantis present:", ok)
 }
-for (const k of [...counts.keys()].sort()) console.log(k + "=" + counts.get(k));
-console.log("map iteration order is random in Go; sort keys for stable output");
-console.log("nil map: reads ok, writes panic until make");`,
+
+// المخرج المتوقع:
+// sorted: [61 80 88 95]
+// Egypt: Cairo true
+// Atlantis present: false`,
     quiz: [
       {
         questionAr:
@@ -2573,26 +2611,36 @@ func main() {
       },
     ],
     playgroundMode: "readonly",
-    code: `// go-unit-1-project-demo.js
-// يحاكي محلل سجل: حراس وعدّ وتقرير حتمي.
-const lines = ["INFO server started","INFO request ok","WARN slow query",
-  "ERROR db timeout","INFO request ok","BROKENLINE","ERROR db timeout","DEBUG noisy"];
-const valid = new Set(["INFO","WARN","ERROR"]);
-const levels = {}, messages = {};
-let corrupt = 0;
-for (const line of lines) {
-  const i = line.indexOf(" ");
-  const level = i < 0 ? line : line.slice(0, i);
-  const msg = i < 0 ? "" : line.slice(i + 1);
-  if (i < 0 || !valid.has(level) || !msg) { corrupt++; continue; }
-  levels[level] = (levels[level] || 0) + 1;
-  messages[msg] = (messages[msg] || 0) + 1;
+    code: `// go-unit-1-project-demo.go — نواة محلل السجلات
+// التشغيل: go run demo.go
+package main
+
+import (
+	"fmt"
+	"sort"
+	"strings"
+)
+
+func main() {
+	lines := []string{"INFO start", "ERROR disk", "INFO ok", "ERROR net"}
+	counts := map[string]int{}
+	for _, line := range lines {
+		level := strings.Fields(line)[0]
+		counts[level]++
+	}
+	levels := make([]string, 0, len(counts))
+	for level := range counts {
+		levels = append(levels, level)
+	}
+	sort.Strings(levels) // مخرج حتمي رغم عشوائية ترتيب الخريطة
+	for _, level := range levels {
+		fmt.Printf("%s: %d\\n", level, counts[level])
+	}
 }
-console.log("total=" + lines.length + " corrupt=" + corrupt);
-for (const l of ["ERROR","WARN","INFO"]) console.log(l + ": " + (levels[l] || 0));
-const top = Object.entries(messages).sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0]));
-for (const [m,c] of top.slice(0,3)) console.log(c + "x " + m);
-console.log("exit code:", corrupt * 2 > lines.length ? 1 : 0);`,
+
+// المخرج المتوقع:
+// ERROR: 2
+// INFO: 2`,
     quiz: [
       {
         questionAr:
