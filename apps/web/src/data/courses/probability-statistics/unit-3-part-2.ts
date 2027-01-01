@@ -424,7 +424,7 @@ export const probabilityUnit3Part2Lessons: CourseLesson[] = [
     summaryEn:
       "Regression with multiple variables and partial coefficients, variable selection, overfitting and cross-validation, assumptions and residuals, and data ethics, privacy, and algorithmic bias.",
     duration: "100 دقيقة",
-    source: "https://openstax.org/details/books/introductory-statistics-2e",
+    source: "https://www.khanacademy.org/math/statistics-probability",
     prerequisitesAr: [
       "الدرس السابق: الارتباط والانحدار الخطي البسيط (Correlation and Simple Linear Regression): علاقة وتنبؤ بلا سببية زائفة.",
     ],

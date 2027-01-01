@@ -12,7 +12,7 @@ export const phpUnit1Part1Lessons: CourseLesson[] = [
     summaryEn:
       "Starts university-style: programming basics, installing the language and editor, your first Hello World, then variables and their types in detail, before any advanced topic. The entry to the PHP 8.3+ course in the programming-languages domain, completing the backend-web picture alongside Node.js and Django. PHP is not the mixed-markup page language of many memories; today it is a gradually typed, mature object-oriented language with the Composer package system, PSR standards, and frameworks like Laravel and Symfony powering a huge share of the world's web. Its governing mental model: each HTTP request starts with nearly clean memory, executes, responds, and dies—a shared-nothing model that simplifies horizontal scaling and makes cross-request state leaks nearly impossible, at the cost of per-request setup that OPcache addresses. Here we build the map: the request lifecycle, where PHP wins and where it pays, and an honest comparison with Node.js and Python.",
     duration: "105 دقيقة",
-    source: "https://www.php.net/manual/en/",
+    source: "https://www.php.net/manual/en/intro-whatis.php",
     prerequisitesAr: [
       "مجال لغات البرمجة؛ نفترض أساسيات برمجة و`HTML` وفكرة طلب واستجابة `HTTP`، ولا خبرة `PHP` إطلاقًا.",
       "راحة مع الطرفية وتشغيل أوامر قصيرة؛ سنثبّت `PHP 8.3+` و`Composer` في الدرس التالي.",
@@ -322,6 +322,70 @@ export const phpUnit1Part1Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        "title": {
+          "ar": "المراجع وإصدار المنهج: أين ترجع كمهندس محترف",
+          "en": "References and curriculum version: where to look things up like a professional"
+        },
+        "paragraphs": {
+          "ar": [
+            "لكل درس في هذا الكورس مرجع أساسي رسمي مرتبط بموضوعه مباشرة، تجده في رابط «المصدر الرسمي» أسفل الدرس. تعلّم الرجوع إليه عادة مهنية: حين يختلف سلوك أداة عما تتوقع، فالتوثيق الرسمي هو الحكم الأول قبل أي منتدى. والجدول التالي يجمع مرجع الكورس الأساسي وقراءة إضافية للمتقدمين والإصدار الذي يستهدفه المنهج، حتى تعرف حدود ما تتعلمه ومتى تحتاج تحديثًا.",
+            "دليل PHP يذكر في كل صفحة ملاحظات الإصدارات والأمثلة المضادة؛ قراءتها عادة المحترفين لا كماليات."
+          ],
+          "en": [
+            "Every lesson in this course has a primary official reference tied directly to its topic, in the 'official source' link at the lesson's end. Learning to consult it is a professional habit: when a tool behaves unexpectedly, official documentation is the first judge before any forum. The table below gathers the course's primary reference, further reading for advanced learners, and the version this curriculum targets, so you know the boundaries of what you are learning and when you need an update.",
+            "The PHP manual notes version changes and counterexamples on every page; reading them is a professional habit, not a luxury."
+          ]
+        },
+        "table": {
+          "title": {
+            "ar": "مراجع الكورس وإصداره المستهدف",
+            "en": "Course references and target version"
+          },
+          "headers": {
+            "ar": [
+              "البند",
+              "التفاصيل"
+            ],
+            "en": [
+              "Item",
+              "Details"
+            ]
+          },
+          "rows": [
+            {
+              "cellsAr": [
+                "المرجع الأساسي الرسمي",
+                "دليل PHP الرسمي على php.net، وكل درس مرتبط بصفحته المباشرة"
+              ],
+              "cellsEn": [
+                "Primary official reference",
+                "The official PHP manual at php.net, each lesson linked to its direct page"
+              ]
+            },
+            {
+              "cellsAr": [
+                "قراءة إضافية للمتقدمين",
+                "وثائق Composer لإدارة الحزم وPHPUnit للاختبارات عند بناء مشاريع حقيقية"
+              ],
+              "cellsEn": [
+                "Further reading",
+                "Composer documentation for package management and PHPUnit for testing in real projects"
+              ]
+            },
+            {
+              "cellsAr": [
+                "الإصدار المستهدف",
+                "PHP 8.2 فأحدث؛ تحقق من صفحة كل دالة في الدليل لمعرفة منذ أي إصدار تتوفر"
+              ],
+              "cellsEn": [
+                "Target version",
+                "PHP 8.2 and later; check each function's manual page for the version that introduced it"
+              ]
+            }
+          ]
+        }
+      },
     ],
     pitfalls: [
       {
@@ -577,7 +641,7 @@ export const phpUnit1Part1Lessons: CourseLesson[] = [
     summaryEn:
       "We build a professional environment: installing PHP 8.3+ and its core extensions, Composer the package manager generating PSR-4 autoloading that maps namespaces to folders, a project layout separating public/ from src/ and tests/, the built-in dev server, and composer.json scripts. From here, no scattered include files ever; every class autoloads and every dependency is version-locked in composer.lock.",
     duration: "85 دقيقة",
-    source: "https://www.php.net/manual/en/",
+    source: "https://getcomposer.org/doc/01-basic-usage.md",
     prerequisitesAr: [
       "الدرس السابق: النموذج الذهني وملف `PHP` حديث.",
       "طرفية وقدرة تثبيت برامج على نظامك.",
@@ -1033,7 +1097,7 @@ export const phpUnit1Part1Lessons: CourseLesson[] = [
     summaryEn:
       "The heart of modern discipline: declare(strict_types=1) blocks dangerous silent coercions, declared types for parameters, returns, and properties, union and nullable types, PHP's unique arrays—list and map in one structure—with their modern functions, and multibyte-safe strings for Arabic via mbstring. Here you learn why == is a trap and === a habit, and how types become documentation the engine checks.",
     duration: "90 دقيقة",
-    source: "https://www.php.net/manual/en/",
+    source: "https://www.php.net/manual/en/language.types.php",
     prerequisitesAr: [
       "الدروس السابقة: ملف حديث وبنية مشروع `Composer`.",
       "فكرة الأنواع من أي لغة مكتوبة الأنواع.",

@@ -390,7 +390,7 @@ export const probabilityUnit1Part2Lessons: CourseLesson[] = [
     summaryEn:
       "Computing mean, median, and mode, the effect of outliers and skewness on choosing a center, weighted mean for GPAs, and percentiles and quartiles preparing for spread.",
     duration: "85 دقيقة",
-    source: "https://openstax.org/details/books/introductory-statistics-2e",
+    source: "https://www.khanacademy.org/math/statistics-probability",
     prerequisitesAr: [
       "الدرس السابق: وصف البيانات: أنواع وجداول تكرار ورسوم (Describing Data: Types, Frequency Tables and Charts) بلا خداع بصري.",
     ],

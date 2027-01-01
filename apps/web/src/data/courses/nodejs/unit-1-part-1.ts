@@ -6,9 +6,9 @@ export const nodejsUnit1Part1Lessons: CourseLesson[] = [
     titleAr: "معمارية Node.js وحلقة الأحداث (Event Loop وlibuv)",
     titleEn: "Node.js architecture, V8, libuv, and the Event Loop",
     summaryAr:
-      "تشريح البنية الداخلية لبيئة تشغيل Node.js 22 LTS: كيف يتكامل محرك V8 أحادي الخيط مع مكتبة libuv ومجمع الخيوط (Threadpool) ومآخذ الإدخال/الإخراج غير المتزامنة في نواة نظام التشغيل، وتتبع مراحل حلقة الأحداث الست بدقة، والتمييز بين طابور `process.nextTick` وطابور المهام الدقيقة (Microtasks)، وتحليل كيف تؤدي الأعمال الحسابية المتزامنة أو تعبيرات ReDoS إلى خنق الحلقة وهجمات حجب الخدمة.",
+      "تنبيه إصدار (تحقق 29 ديسمبر 2026): هذا الكورس على Node.js 22 LTS، وهو ما يزال ضمن إصدارات LTS المدعومة رسميًا إلى جانب 24 و26؛ أحدث خط LTS هو Node.js 26، و27 ما يزال Alpha. للمشاريع الجديدة يُفضّل أحدث LTS (26)، ومفاهيم هذا الكورس تنطبق عليه. تشريح البنية الداخلية لبيئة تشغيل Node.js 22 LTS: كيف يتكامل محرك V8 أحادي الخيط مع مكتبة libuv ومجمع الخيوط (Threadpool) ومآخذ الإدخال/الإخراج غير المتزامنة في نواة نظام التشغيل، وتتبع مراحل حلقة الأحداث الست بدقة، والتمييز بين طابور `process.nextTick` وطابور المهام الدقيقة (Microtasks)، وتحليل كيف تؤدي الأعمال الحسابية المتزامنة أو تعبيرات ReDoS إلى خنق الحلقة وهجمات حجب الخدمة.",
     summaryEn:
-      "Dissecting the internal runtime architecture of Node.js 22 LTS: how the single-threaded V8 JavaScript engine cooperates with libuv, its worker threadpool, and OS-level asynchronous I/O primitives; tracing all six Event Loop phases; distinguishing the `process.nextTick` queue from Promise microtasks; and analyzing how synchronous CPU-bound work or ReDoS patterns starve concurrent requests and cause Event Loop denial-of-service.",
+      "Version notice (checked 29 December 2026): this course uses Node.js 22 LTS, which remains an officially supported LTS line alongside 24 and 26; the newest LTS line is Node.js 26 and 27 is still Alpha. Prefer the newest LTS (26) for new projects; this course's concepts apply to it. Dissecting the internal runtime architecture of Node.js 22 LTS: how the single-threaded V8 JavaScript engine cooperates with libuv, its worker threadpool, and OS-level asynchronous I/O primitives; tracing all six Event Loop phases; distinguishing the `process.nextTick` queue from Promise microtasks; and analyzing how synchronous CPU-bound work or ReDoS patterns starve concurrent requests and cause Event Loop denial-of-service.",
     duration: "120 دقيقة",
     source:
       "https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick",
@@ -47,6 +47,114 @@ export const nodejsUnit1Part1Lessons: CourseLesson[] = [
       "Between every callback execution and before the loop advances to its next phase, Node.js drains two high-priority queues in strict order: first the **`process.nextTick()` queue**, and second the **Promise microtask queue** (`Promise.then`, `await` continuations, and `queueMicrotask`). Because this concurrency model is cooperative rather than preemptive, any long-running synchronous CPU work on the main V8 thread—a tight loop, huge synchronous `JSON.parse`, or a catastrophic backtracking regular expression (ReDoS)—halts the entire Event Loop and starves every concurrent request, turning a single slow handler into an immediate Denial-of-Service (DoS) vector.",
     ],
     sections: [
+      {
+        "title": {
+          "ar": "أول نجاح في 3 دقائق: خادم يردّ في سبعة أسطر",
+          "en": "First win in 3 minutes: a server that answers in seven lines"
+        },
+        "paragraphs": {
+          "ar": [
+            "Node.js بيئة تشغّل لغة JavaScript خارج المتصفح، على جهازك أو على خادم. الخادم (Server) برنامج يستمع لطلبات الشبكة ويردّ عليها. المثال التالي خادم كامل: انسخه في ملف اسمه server.js وشغّله بأمر node server.js ثم افتح المتصفح على العنوان الذي سيطبعه، وسترى الرد بنفسك قبل أي نظرية عن حلقة الأحداث.",
+            "سطرًا سطرًا: السطر الأول يستورد وحدة http المدمجة في Node.js لبناء الخوادم. الثاني ينشئ الخادم ويمرّر له دالة تُستدعى مع كل طلب وارد؛ req هو الطلب وres هو الرد الذي تكتبه أنت. الثالث ينهي الرد بجملة عربية. الرابع يجعل الخادم يستمع على المنفذ 3000، والمنفذ رقم باب يميّز برنامجك عن غيره على الجهاز نفسه. لاحظ أن البرنامج لا ينتهي بعد الطباعة بل يبقى منتظرًا طلبات جديدة؛ هذا الانتظار الذكي هو قلب الدرس كله. وإذا ضاق وقتك اليوم فهذا القسم والجدول التالي يكفيان جلسة أولى، والباقي جلسة ثانية."
+          ],
+          "en": [
+            "Node.js is a runtime that runs JavaScript outside the browser, on your machine or a server. A server is a program that listens for network requests and answers them. The example below is a complete server: copy it into server.js, run node server.js, open the printed address in your browser, and see the response yourself before any event-loop theory.",
+            "Line by line: the first line imports Node.js's built-in http module for building servers. The second creates the server and passes a function called for every incoming request; req is the request and res is the response you write. The third ends the response with an Arabic sentence. The fourth makes the server listen on port 3000; a port is a door number distinguishing your program from others on the same machine. Notice the program does not exit after printing; it stays waiting for new requests. That smart waiting is the heart of this whole lesson. If time is short today, this section and the next table make a first sitting; the rest is a second."
+          ]
+        },
+        "code": {
+          "language": "javascript",
+          "snippet": "// استيراد وحدة الخادم المدمجة\nconst http = require('node:http');\n// إنشاء خادم: الدالة تُستدعى مع كل طلب\nconst server = http.createServer((req, res) => {\n  res.end('مرحبًا من خادمك الأول'); // إنهاء الرد بهذه الجملة\n});\nserver.listen(3000, () => console.log('http://localhost:3000'));",
+          "explanation": {
+            "ar": "سبعة أسطر تصنع خادم ويب حقيقيًا يستمع على المنفذ 3000 ويردّ على كل طلب بالجملة نفسها.",
+            "en": "Seven lines make a real web server listening on port 3000 and answering every request with the same sentence."
+          },
+          "expectedOutput": "http://localhost:3000\n(في المتصفح ترى: مرحبًا من خادمك الأول)"
+        }
+      },
+      {
+        "title": {
+          "ar": "لماذا تتعلم هذا؟ أين يعمل Node.js حولك",
+          "en": "Why learn this? Where Node.js works around you"
+        },
+        "paragraphs": {
+          "ar": [
+            "قوة Node.js أنه يخدم طلبات كثيرة متزامنة بذاكرة قليلة لأنه لا ينتظر كل عملية بطيئة واقفًا. الجدول يريك مواقف يومية تقف خلفها هذه الفكرة."
+          ],
+          "en": [
+            "Node.js serves many concurrent requests with little memory because it never stands idle waiting for each slow operation. The table shows daily situations standing behind that idea."
+          ]
+        },
+        "table": {
+          "title": {
+            "ar": "Node.js في مواقف مألوفة",
+            "en": "Node.js in familiar situations"
+          },
+          "headers": {
+            "ar": [
+              "الموقف",
+              "ما يفعله الخادم",
+              "لماذا يناسبه Node.js"
+            ],
+            "en": [
+              "Situation",
+              "What the server does",
+              "Why Node.js fits"
+            ]
+          },
+          "rows": [
+            {
+              "cellsAr": [
+                "تطبيق محادثة يوصّل رسالة فور كتابتها",
+                "يبقي آلاف الاتصالات مفتوحة وينتظر",
+                "انتظار كثير وعمل قليل لكل اتصال"
+              ],
+              "cellsEn": [
+                "A chat app delivering a message the moment it is typed",
+                "Holds thousands of open connections and waits",
+                "Much waiting, little work per connection"
+              ]
+            },
+            {
+              "cellsAr": [
+                "متجر يعرض أسعارًا تتغير كل دقيقة",
+                "يقرأ قاعدة البيانات ويردّ بسرعة",
+                "عمليات إدخال وإخراج كثيرة لا حسابات ثقيلة"
+              ],
+              "cellsEn": [
+                "A store showing prices that change every minute",
+                "Reads the database and answers fast",
+                "Heavy input/output, not heavy computation"
+              ]
+            },
+            {
+              "cellsAr": [
+                "واجهة برمجية لتطبيق هاتف",
+                "يستقبل طلبات JSON ويعيد JSON",
+                "لغة واحدة للواجهة والخادم: JavaScript"
+              ],
+              "cellsEn": [
+                "An API for a mobile app",
+                "Receives JSON requests and returns JSON",
+                "One language for frontend and server: JavaScript"
+              ]
+            },
+            {
+              "cellsAr": [
+                "أدوات بناء مواقع تعمل على جهازك",
+                "تقرأ ملفات المشروع وتحوّلها",
+                "نفس بيئة التشغيل خارج المتصفح"
+              ],
+              "cellsEn": [
+                "Website build tools on your machine",
+                "Read project files and transform them",
+                "The same runtime outside the browser"
+              ]
+            }
+          ]
+        }
+      },
+
         {
           "title": {
             "ar": "من الصفر بلا خلفية 1: ما Node.js؟",
@@ -405,6 +513,88 @@ setTimeout(() => {
             en: "A single malicious input that stalls the V8 thread for seconds takes down the entire server for every concurrent user (asymmetric DoS). Eliminate regexes with nested quantifiers such as `/(a+)+$/`, enforce strict maximum input lengths before parsing or matching, ban `*Sync` calls (`pbkdf2Sync`, `readFileSync`) inside HTTP request handlers, and offload CPU-heavy work to `worker_threads` with hard timeouts.",
           },
         },
+      },
+      {
+        "title": {
+          "ar": "الخلاصة السريعة وورقة المراجعة قبل الامتحان",
+          "en": "Quick review and cheat sheet before the exam"
+        },
+        "paragraphs": {
+          "ar": [
+            "خمس جمل تلخص الدرس: Node.js يشغّل JavaScript خارج المتصفح بمحرك V8 نفسه. خيط واحد ينفّذ شيفرتك، وحلقة الأحداث (Event Loop) توزّع الانتظار على النظام. لا تحجب الخيط بحساب طويل أو قراءة متزامنة في مسار الطلبات. كل عملية بطيئة تطلبها ثم تكمل، ويصلك إشعار عند انتهائها. وبهذا يخدم خادم واحد آلاف الاتصالات المنتظرة بذاكرة قليلة."
+          ],
+          "en": [
+            "Five sentences summarize the lesson: Node.js runs JavaScript outside the browser on the same V8 engine. One thread executes your code, and the event loop delegates waiting to the operating system. Never block that thread with long computation or synchronous reads in the request path. You start each slow operation and move on, notified when it finishes. That is how one server handles thousands of waiting connections with little memory."
+          ]
+        },
+        "table": {
+          "title": {
+            "ar": "ورقة مراجعة: مفاهيم الدرس الأول",
+            "en": "Cheat sheet: first-lesson concepts"
+          },
+          "headers": {
+            "ar": [
+              "المفهوم",
+              "معناه بجملة واحدة"
+            ],
+            "en": [
+              "Concept",
+              "Meaning in one sentence"
+            ]
+          },
+          "rows": [
+            {
+              "cellsAr": [
+                "الخيط الواحد (Single Thread)",
+                "منفّذ واحد لشيفرتك؛ حجبُه يوقف الجميع"
+              ],
+              "cellsEn": [
+                "Single thread",
+                "One executor for your code; blocking it stalls everyone"
+              ]
+            },
+            {
+              "cellsAr": [
+                "حلقة الأحداث (Event Loop)",
+                "جدول يسلّم العمل الجاهز للخيط عند فراغه"
+              ],
+              "cellsEn": [
+                "Event loop",
+                "A scheduler handing ready work to the free thread"
+              ]
+            },
+            {
+              "cellsAr": [
+                "غير متزامن (Asynchronous)",
+                "اطلب العملية البطيئة وأكمل، والنتيجة تأتي لاحقًا"
+              ],
+              "cellsEn": [
+                "Asynchronous",
+                "Start the slow operation and continue; the result comes later"
+              ]
+            },
+            {
+              "cellsAr": [
+                "المنفذ (Port)",
+                "رقم باب يميّز برنامجك على الجهاز، مثل 3000"
+              ],
+              "cellsEn": [
+                "Port",
+                "A door number identifying your program, e.g. 3000"
+              ]
+            },
+            {
+              "cellsAr": [
+                "وحدة مدمجة (Core Module)",
+                "مكتبة تأتي مع Node.js مثل http وfs"
+              ],
+              "cellsEn": [
+                "Core module",
+                "A library shipped with Node.js, such as http and fs"
+              ]
+            }
+          ]
+        }
       },
     ],
     pitfalls: [
@@ -1681,7 +1871,7 @@ const safeText = decoder.write(part1) + decoder.write(part2) + decoder.end();
 console.log("Safe StringDecoder:", safeText);`,
           explanation: {
             ar: "يوضح المثال أن كلمة `سند` طولها 3 محارف في `string.length` لكنها تشغل 6 بايتات في UTF-8، وكيف يحمي `StringDecoder` النص العربي من التلف عند انقسام البايتات بين دفعتين.",
-            en: "Shows that the 3-character Arabic word `سند` takes 6 UTF-8 bytes, and how `StringDecoder` prevents Mojibake corruption when a multi-byte sequence spans two buffer chunks.",
+            en: "Shows that the 3-character Arabic word `Sanad` takes 6 UTF-8 bytes, and how `StringDecoder` prevents Mojibake corruption when a multi-byte sequence spans two buffer chunks.",
           },
           expectedOutput:
             "{ stringLengthUtf16: 3, utf8ByteLength: 6, hexBytes: 'd8b3d986d8af' }\nNaive decode: سد\nSafe StringDecoder: سند",
@@ -2039,7 +2229,7 @@ try {
         questionAr:
           "ما القيمة التي تعيدها `Buffer.byteLength(\"سند\", \"utf8\")` مقارنةً بـ `\"سند\".length`؟",
         questionEn:
-          "What does `Buffer.byteLength(\"سند\", \"utf8\")` return compared to `\"سند\".length`?",
+          "What does `Buffer.byteLength(\"Sanad\", \"utf8\")` return compared to `\"Sanad\".length`?",
         optionsAr: [
           "كلاهما يعيد `3` لأن كل حرف يأخذ بايتًا واحدًا دائمًا",
           "`\"سند\".length` تعيد `3`، بينما `Buffer.byteLength(\"سند\", \"utf8\")` تعيد `6` لأن كل حرف عربي يشغل بايتين في UTF-8",
@@ -2048,7 +2238,7 @@ try {
         ],
         optionsEn: [
           "Both return `3` because every character occupies 1 byte in UTF-8",
-          "`\"سند\".length` returns `3`, whereas `Buffer.byteLength(\"سند\", \"utf8\")` returns `6` because each Arabic character takes 2 bytes in UTF-8",
+          "`\"Sanad\".length` returns `3`, whereas `Buffer.byteLength(\"Sanad\", \"utf8\")` returns `6` because each Arabic character takes 2 bytes in UTF-8",
           "`Buffer.byteLength` returns `3` and `string.length` returns `6`",
           "Both return `12` bytes",
         ],

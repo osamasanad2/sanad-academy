@@ -12,7 +12,7 @@ export const phpUnit3Part1Lessons: CourseLesson[] = [
     summaryEn:
       "Start of the production unit: the Composer and Packagist package ecosystem, PSR standards making libraries interchangeable, evaluating a library before adopting it—maintenance, tests, security, license—and a map of Laravel, Symfony, and Slim frameworks and when to choose each or stay framework-free. An external dependency is a long-lived architectural decision, not a passing install line.",
     duration: "85 دقيقة",
-    source: "https://www.php.net/manual/en/",
+    source: "https://getcomposer.org/doc/04-schema.md",
     prerequisitesAr: [
       "اجتياز بوابة الوحدة الثانية ومشروع مدونة.",
       "`Composer` أساسي وتحليل تلقائي `PSR-4`.",
@@ -468,7 +468,7 @@ export const phpUnit3Part1Lessons: CourseLesson[] = [
     summaryEn:
       "A change safety net: fast unit tests for domain logic, integration tests for database and HTTP, fakes and mocks only at external boundaries, arrange-act-assert structure, isolated test data, and coverage measured by assertion quality, not a blind percentage. Tests written with or before code in critical logic, failing for a clear reason and gating CI before merge.",
     duration: "85 دقيقة",
-    source: "https://www.php.net/manual/en/",
+    source: "https://docs.phpunit.de/en/11.5/writing-tests-for-phpunit.html",
     prerequisitesAr: [
       "مشروع مدونة وخدمات مجال وحقن واجهات.",
       "`Composer` تطويري وبنية `tests/`.",
@@ -914,7 +914,7 @@ export const phpUnit3Part1Lessons: CourseLesson[] = [
     summaryEn:
       "Quality before runtime: PHPStan/Psalm static analysis at gradual levels catching type and null errors before users, advanced type annotations for arrays and shapes, a dependency-injection container wiring interfaces to implementations centrally, and safe refactoring in small steps guarded by tests. Code checked automatically on every push accumulates quality, not debt.",
     duration: "85 دقيقة",
-    source: "https://www.php.net/manual/en/",
+    source: "https://phpstan.org/user-guide/getting-started",
     prerequisitesAr: [
       "اختبارات `PHPUnit` وواجهات وحقن منشئ.",
       "أنواع صارمة وتعدادات وكائنات قيمة.",
@@ -1368,7 +1368,7 @@ export const phpUnit3Part1Lessons: CourseLesson[] = [
     summaryEn:
       "Measured, not guessed, performance: profiling reveals the real bottleneck, OPcache eliminates file recompilation, application cache with shared memory, keys, and conscious invalidation, JIT where it helps, indexed queries without the N+1 problem, and compressed asset payloads. Optimization without before-and-after measurement is engineering entertainment that may slow and complicate.",
     duration: "85 دقيقة",
-    source: "https://www.php.net/manual/en/",
+    source: "https://www.php.net/manual/en/book.opcache.php",
     prerequisitesAr: [
       "تطبيق مدونة ومستودعات `PDO` وفهارس أساسية.",
       "نموذج طلب قصير و`FPM` وتهيئة إطار.",
