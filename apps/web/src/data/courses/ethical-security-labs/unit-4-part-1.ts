@@ -607,7 +607,7 @@ export const ethicalUnit4Part1Lessons: CourseLesson[] = [
       "قواعد اشتباك تحدد ما يجوز جمعه وما يحظر.",
     ],
     prerequisitesEn: [
-      "A ready isolated محطة عمل Kali from the previous lesson.",
+      "A ready isolated workstation Kali from the previous lesson.",
       "A domain you own for training or a fictional organization with made-up data.",
       "Rules of engagement defining what may be gathered and what is banned.",
     ],

@@ -40,12 +40,22 @@ export default async function CoursesPage() {
           <p className="mt-3 max-w-3xl leading-7 text-muted">
             {t("catalogDescription")}
           </p>
-          <a
-            className="mt-4 inline-flex rounded-md border border-primary px-3 py-2 text-sm font-bold text-primary hover:bg-primary-soft"
-            href="#mini-courses"
-          >
-            {t("intensiveQuickLink")}
-          </a>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <Link
+              className="inline-flex rounded-md border border-primary px-3 py-2 text-sm font-bold text-primary hover:bg-primary-soft"
+              href="/paths"
+            >
+              {ar
+                ? "المسارات الموجهة من الصفر إلى الاحتراف ←"
+                : "Guided paths from zero to professional →"}
+            </Link>
+            <a
+              className="inline-flex rounded-md border border-primary px-3 py-2 text-sm font-bold text-primary hover:bg-primary-soft"
+              href="#mini-courses"
+            >
+              {t("intensiveQuickLink")}
+            </a>
+          </div>
           <div className="mt-6 space-y-8">
             {courseCatalogMap.map((domain) => (
               <section
@@ -88,7 +98,7 @@ export default async function CoursesPage() {
                       >
                         <div className="flex items-center justify-between gap-3">
                           <span className="rounded-md bg-surface-strong px-2.5 py-1 font-mono text-xs font-bold text-foreground-subtle">
-                            {course.code}
+                            <bdi dir="ltr">{course.code}</bdi>
                           </span>
                           <span
                             className={`rounded-md px-2.5 py-1 text-xs font-bold ${statusStyle[course.status]}`}

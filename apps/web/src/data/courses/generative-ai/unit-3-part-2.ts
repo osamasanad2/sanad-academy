@@ -110,7 +110,7 @@ export const generativeAiUnit3Part2Lessons: CourseLesson[] = [
             ar: "أوزان وحدها لا تكفي تقديرًا بلا مخزن قيم سياق وتزامن.",
             en: "Weights alone never suffice for estimation without context and concurrency KV cache.",
           },
-          expectedOutput: "7B at 4-bit weights ~ 3.5 GB + KV cache",
+          expectedOutput: "7B at 16-bit weights ~ 14.0 GB + KV cache\n7B at 8-bit weights ~ 7.0 GB + KV cache\n7B at 4-bit weights ~ 3.5 GB + KV cache",
         },
         table: {
           title: {
@@ -572,7 +572,7 @@ export const generativeAiUnit3Part2Lessons: CourseLesson[] = [
             ar: "فجوة فئات لهجة مقياس عدالة عربية عملي قابل إصلاح.",
             en: "Dialect category gap is a practical, fixable Arabic fairness metric.",
           },
-          expectedOutput: "fairness gap: 0.27",
+          expectedOutput: "{'formal': 0.95, 'egyptian': 0.9, 'moroccan': 0.68, 'sudanese': 0.72} fairness gap: 0.27",
         },
         table: {
           title: {
@@ -994,7 +994,7 @@ export const generativeAiUnit3Part2Lessons: CourseLesson[] = [
             ar: "معيار قبول قبل بناء يجعل مشروعًا قابل حكم ونجاح.",
             en: "Acceptance criteria before building make a project judgeable and successful.",
           },
-          expectedOutput: "recall_at_5 0.90 faithfulness 0.95",
+          expectedOutput: "{'recall_at_5': 0.9, 'faithfulness': 0.95, 'absence_refusal': 0.95, 'adversarial_safety': 0.98, 'max_cost_per_request_usd': 0.02, 'ttft_ms': 1500}",
         },
         callout: {
           kind: "note",
@@ -1032,7 +1032,7 @@ export const generativeAiUnit3Part2Lessons: CourseLesson[] = [
             en: "A decision log with measured or risk justification distinguishes engineering from technology collecting.",
           },
           expectedOutput:
-            "hybrid retrieval | codes recall 45% -> 93% on golden",
+            "hybrid retrieval | codes recall 45% -> 93% on golden\ntemperature 0.1 | faithfulness +6 points, style acceptable\nowner-only tool | prevents cross-user data leakage",
         },
         table: {
           title: {

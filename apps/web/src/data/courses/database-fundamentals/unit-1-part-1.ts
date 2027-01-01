@@ -50,7 +50,7 @@ export const databaseUnit1Part1Lessons: CourseLesson[] = [
         {
           "title": {
             "ar": "من الصفر بلا خلفية 1: ما قواعد البيانات؟",
-            "en": "From zero, no background 1: what is قواعد البيانات?"
+            "en": "From zero, no background 1: what is databases?"
           },
           "paragraphs": {
             "ar": [
@@ -65,7 +65,7 @@ export const databaseUnit1Part1Lessons: CourseLesson[] = [
         {
           "title": {
             "ar": "من الصفر بلا خلفية 2: تجهيز أدوات قواعد البيانات خطوة بخطوة",
-            "en": "From zero 2: set up قواعد البيانات tools step by step"
+            "en": "From zero 2: set up databases tools step by step"
           },
           "paragraphs": {
             "ar": [
@@ -80,7 +80,7 @@ export const databaseUnit1Part1Lessons: CourseLesson[] = [
         {
           "title": {
             "ar": "من الصفر بلا خلفية 3: أول نجاح عملي في قواعد البيانات",
-            "en": "From zero 3: your first practical success in قواعد البيانات"
+            "en": "From zero 3: your first practical success in databases"
           },
           "paragraphs": {
             "ar": [

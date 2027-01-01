@@ -1309,9 +1309,9 @@ export const cssUnit3Part2: CourseLesson[] = [
         ],
         answer: 1,
         explanationAr:
-          'تحديد `syntax: "<percentage>"` يمنح محرك الحركة في المتصفح معرفة رياضية بنوع القيمة ليعمل `transition` بسلاسة.',
+          'تحديد `syntax: "<percentage>"` يمنح محرك الحركة في المتصفح معرفة رياضية بنوع القيمة ليعمل `transition` بسلاسة. أما قبول var() في التدرج فموجود أصلًا؛ المشكلة في الاستيفاء لا في القبول.',
         explanationEn:
-          'Declaring `syntax: "<percentage>"` tells the animation engine how to interpolate between start and end values.',
+          'Declaring `syntax: "<percentage>"` tells the animation engine how to interpolate between start and end values. var() in gradients already works; the problem is interpolation, not acceptance.',
       },
       {
         questionAr:

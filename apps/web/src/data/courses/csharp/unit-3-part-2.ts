@@ -32,7 +32,7 @@ export const csharpUnit3Part2Lessons: CourseLesson[] = [
       "تطبيق منهج القياس قبل التحسين: تحديد عنق الزجاجة بالملف التعريفي، وتحسينه وحده، وإثبات الفرق برقم قبل وبعد.",
     ],
     objectivesEn: [
-      "Explain the garbage collector's three generations and the heap الكائنات الكبيرة, and why short-lived allocation is cheap while long-surviving allocation is a recurring tax.",
+      "Explain the garbage collector's three generations and the heap large objects, and why short-lived allocation is cheap while long-surviving allocation is a recurring tax.",
       "Use Span<T>, Memory<T>, and stackalloc to process data without copying or heap allocation in hot paths.",
       "Reuse buffers with ArrayPool<T>, build strings with StringBuilder, and avoid hidden allocations in closures and iterations.",
       "Measure performance correctly with BenchmarkDotNet: warmup, iterations, and reported allocations, not a misleading hand timer.",
@@ -45,9 +45,9 @@ export const csharpUnit3Part2Lessons: CourseLesson[] = [
       "القياس الصحيح علم لا انطباع: مؤقّت يدوي حول استدعاء واحد يقيس تجميع `JIT` الأول وتدخل جامع القمامة وضجيج النظام أكثر مما يقيس شيفرتك. **`BenchmarkDotNet`** المعيار العملي: يبني نسخة إصدار، ويحمّي، ويكرر بذكاء حتى يستقر القياس، ويبلّغ المتوسط والانحراف والتخصيصات لكل عملية، ويقارن نسخًا جنبًا لجنب. وفي الإنتاج ملفات تعريف (`Profiling`) ومؤشرات تشغيل — زمن استجابة عند المئوي 95 و99، ومعدل جمعات كل جيل، وحجم الكومة — تكشف عنق الزجاجة الحقيقي الذي غالبًا استعلام قاعدة بيانات أو انتظار شبكة لا حلقة حسابية. المنهج الكامل: لاحظ بطئًا مُقاسًا، حدّد موضعه بالملف التعريفي، ضع فرضية، غيّر شيئًا واحدًا، قِس مجددًا، واحتفظ بالتغيير فقط إن ثبت رقميًا. تحسين بلا هذه الدورة مقامرة قد تسرّع ما لا يهم وتبطئ ما يهم.",
     ],
     explanationEn: [
-      "The **garbage collector** manages heap memory automatically on a clever statistical hypothesis: most objects die young. So it divides the heap into generations: generation 0 for newly allocated objects, collected often and quickly because most of its content is garbage; survivors promote to generation 1 then generation 2, collected rarely at high cost because it scans long-lived objects. Huge objects (85 KB and above) go to the heap الكائنات الكبيرة (LOH), collected with generation 2 and easily fragmented. The practical lesson: allocating small short-lived objects is genuinely cheap in modern .NET, and the real enemies are mid-lived objects surviving into repeated collections, huge buffers allocated and abandoned fragmenting the large heap, and logical leaks keeping references alive to logically dead things, like unbounded caches and events never unsubscribed. Server GC mode in APIs parallelizes collection across cores, reducing pauses under load.",
+      "The **garbage collector** manages heap memory automatically on a clever statistical hypothesis: most objects die young. So it divides the heap into generations: generation 0 for newly allocated objects, collected often and quickly because most of its content is garbage; survivors promote to generation 1 then generation 2, collected rarely at high cost because it scans long-lived objects. Huge objects (85 KB and above) go to the heap large objects (LOH), collected with generation 2 and easily fragmented. The practical lesson: allocating small short-lived objects is genuinely cheap in modern .NET, and the real enemies are mid-lived objects surviving into repeated collections, huge buffers allocated and abandoned fragmenting the large heap, and logical leaks keeping references alive to logically dead things, like unbounded caches and events never unsubscribed. Server GC mode in APIs parallelizes collection across cores, reducing pauses under load.",
       "**Span<T>** is a safe window over contiguous memory—array, string, or stack—letting you slice and process it without copying or allocating, with bounds checking protecting you from overruns. Parsing text by viewing it AsSpan and slicing fields, instead of Split allocating an array and strings per field, is the difference between many allocations and zero. Its restrictions are deliberate: a ref struct living only on the stack, so it cannot be stored in a field or cross an await boundary; here **Memory<T>** is its sibling that can be stored and cross async boundaries, converting to Span at actual use. And stackalloc allocates a small buffer on the stack itself, dying at scope exit without touching the heap. These tools are not for all code, but for measured hot paths: protocol parsing, huge text processing, and inner loops running millions of times.",
-      "Hidden allocations live in innocent places: concatenating strings in a loop allocates a new string each iteration, turning linear work quadratic; the cure is StringBuilder, string.Create, or Join. A lambda closure capturing variables allocates a display object, LINQ iterators in a hot loop allocate state machines, and needless async on an effectively synchronous path allocates state machines and tasks. **ArrayPool<T>** reuses large rented-and-returned buffers instead of allocating them per request and fragmenting the heap الكائنات الكبيرة. But caution is due: avoiding allocation in cold code called once a day is complexity without return, harming readability and maintenance. The rule: clarity by default, precise optimization where measurement proves path heat, with a comment explaining why this code takes an unfamiliar shape.",
+      "Hidden allocations live in innocent places: concatenating strings in a loop allocates a new string each iteration, turning linear work quadratic; the cure is StringBuilder, string.Create, or Join. A lambda closure capturing variables allocates a display object, LINQ iterators in a hot loop allocate state machines, and needless async on an effectively synchronous path allocates state machines and tasks. **ArrayPool<T>** reuses large rented-and-returned buffers instead of allocating them per request and fragmenting the heap large objects. But caution is due: avoiding allocation in cold code called once a day is complexity without return, harming readability and maintenance. The rule: clarity by default, precise optimization where measurement proves path heat, with a comment explaining why this code takes an unfamiliar shape.",
       "Correct measurement is science, not impression: a hand timer around one call measures first JIT compilation, garbage collector intervention, and system noise more than your code. **BenchmarkDotNet** is the practical standard: it builds a release version, warms up, iterates intelligently until measurement stabilizes, reports mean, deviation, and allocations per operation, and compares versions side by side. In production, profiling and runtime indicators—response time at the 95th and 99th percentile, collection rates per generation, heap size—reveal the real bottleneck, which is usually a database query or network wait, not a computational loop. The full method: observe measured slowness, locate it by profiling, hypothesize, change one thing, measure again, and keep the change only if numerically proven. Optimization without this cycle is gambling that may speed what does not matter and slow what does.",
     ],
     sections: [
@@ -133,7 +133,7 @@ Console.WriteLine(SumDigits("a1b2c3"));      // 6`,
             "وراقب ضغط الذاكرة بمؤشرات لا انطباعات: معدل جمعات الجيل صفر والثاني، وحجم الكومة، وزمن التوقف، عبر أدوات تشغيل `.NET` وعداداتها. ارتفاع جمعات الجيل الثاني علامة كائنات تتوسط أو تطول عمرها بلا داعٍ أو مخازن ضخمة متكررة، وانخفاضها بعد إصلاحك دليل رقمي على نجاحه. الجدول التالي مرجع قرار التخصيص اليومي: أين الوضوح يكفي وأين الدقة واجبة.",
           ],
           en: [
-            "A huge byte buffer allocated per API request lands on the heap الكائنات الكبيرة and fragments it, so the application pays expensive generation-2 collections and pauses under load. ArrayPool rents and returns the buffer so it circulates between requests with no new allocation, provided it is always returned حتى عند الاستثناءs via try/finally and never touched after return. And building a text report by concatenating strings in a loop is hidden quadratic work: each concatenation copies everything before it, while StringBuilder gathers into an efficiently growing buffer and produces one final string.",
+            "A huge byte buffer allocated per API request lands on the heap large objects and fragments it, so the application pays expensive generation-2 collections and pauses under load. ArrayPool rents and returns the buffer so it circulates between requests with no new allocation, provided it is always returned even on exceptions via try/finally and never touched after return. And building a text report by concatenating strings in a loop is hidden quadratic work: each concatenation copies everything before it, while StringBuilder gathers into an efficiently growing buffer and produces one final string.",
             "Watch memory pressure with indicators, not impressions: generation-0 and generation-2 collection rates, heap size, and pause time, via .NET runtime tools and counters. Rising generation-2 collections signal objects living mid or long lives needlessly or repeated huge buffers, and their fall after your fix is numeric proof of success. The table below is your daily allocation decision reference: where clarity suffices and where precision is obligatory.",
           ],
         },
@@ -541,7 +541,7 @@ public class LogParsingBenchmarks
         term: "ArrayPool<T>",
         definition: {
           ar: "مجمع مخازن مستأجرة ومُعادة يعيد استخدام مصفوفات كبيرة بين الطلبات بدل تخصيصها متكررًا وتجزئة كومة الكائنات الكبيرة.",
-          en: "A pool of rented and returned buffers reusing large arrays between requests instead of repeatedly allocating them and fragmenting the heap الكائنات الكبيرة.",
+          en: "A pool of rented and returned buffers reusing large arrays between requests instead of repeatedly allocating them and fragmenting the heap large objects.",
         },
       },
       {
@@ -560,60 +560,21 @@ public class LogParsingBenchmarks
       },
     ],
     playgroundMode: "readonly",
-    code: `// csharp-performance-memory-demo.js
-// يحاكي أجيال GC وعدّ التخصيص وطريقة القياس أولًا.
+    code: `// csharp-performance-memory-demo.cs — Span بلا تخصيصات
+// ضع في Program.cs ثم dotnet run
+int[] numbers = [1, 2, 3, 4, 5, 6];
+ReadOnlySpan<int> slice = numbers.AsSpan(2, 3); // نافذة على البيانات بلا نسخ
+int sum = 0;
+foreach (int n in slice)
+{
+    sum += n;
+}
+Console.WriteLine($"slice sum: {sum}");
+Console.WriteLine("measure with BenchmarkDotNet before optimizing");
 
-// --- محاكاة GC الأجيال ---
-const heap = { gen0: [], gen1: [], gen2: [], loh: [] };
-let nextId = 0;
-function allocate(sizeKb, livesLong) {
-  const obj = { id: ++nextId, sizeKb, livesLong };
-  if (sizeKb >= 85) heap.loh.push(obj);       // heap الكائنات الكبيرة
-  else heap.gen0.push(obj);
-  return obj;
-}
-function collectGen0() {
-  const survivors = heap.gen0.filter((o) => o.livesLong);
-  const died = heap.gen0.length - survivors.length;
-  heap.gen1.push(...survivors);
-  heap.gen0 = [];
-  console.log("Gen0 collection: " + died + " died young (cheap), " +
-    survivors.length + " promoted to Gen1");
-}
-for (let i = 0; i < 100; i++) allocate(1, i % 20 === 0); // أغلبها قصير العمر
-allocate(200, true);                                        // مخزن ضخم -> LOH
-collectGen0();
-console.log("Gen1 size:", heap.gen1.length, "| LOH size:", heap.loh.length,
-  "(LOH collected with Gen2: expensive, fragmenting)");
-
-// --- عدّ التخصيص: Split مقابل قطع بأسلوب Span ---
-function parseSplit(line) {
-  const parts = line.split(",");              // مصفوفة + سلاسل مخصصة
-  return { id: Number(parts[0]), price: Number(parts[2]), allocations: 4 };
-}
-function parseSpanStyle(line) {
-  const first = line.indexOf(",");
-  const rest = line.slice(first + 1);         // قطع JS تنسخ؛ Span في C# لا ينسخ
-  const second = rest.indexOf(",");
-  return {
-    id: Number(line.slice(0, first)),
-    price: Number(rest.slice(second + 1)),
-    allocations: 0,                           // في C# Span<T>: صفر حقًا
-  };
-}
-console.log("Split parse:", JSON.stringify(parseSplit("42,Widget,19.99")));
-console.log("Span parse: ", JSON.stringify(parseSpanStyle("42,Widget,19.99")));
-
-// --- بناء سلسلة تربيعي مقابل الباني ---
-function buildSlow(n) { let s = ""; for (let i = 0; i < n; i++) s += "line;"; return s; }
-function buildFast(n) { const p = []; for (let i = 0; i < n; i++) p.push("line;"); return p.join(""); }
-for (const [label, fn] of [["concat loop", buildSlow], ["builder", buildFast]]) {
-  const start = process.hrtime.bigint();
-  fn(20000);
-  const ms = Number(process.hrtime.bigint() - start) / 1e6;
-  console.log(label, "20000 lines:", ms.toFixed(2), "ms (illustrative; real decisions need BenchmarkDotNet)");
-}
-console.log("rule: profile first, optimize the top, prove with before/after numbers.");`,
+// المخرج المتوقع:
+// slice sum: 12
+// measure with BenchmarkDotNet before optimizing`,
     quiz: [
       {
         questionAr:
@@ -627,7 +588,7 @@ console.log("rule: profile first, optimize the top, prove with before/after numb
           "التوقفات من الشبكة حتمًا لا من الذاكرة",
         ],
         optionsEn: [
-          "Small objects die in generation 0 with cheap frequent collection, while huge buffers land on the heap الكائنات الكبيرة, fragmenting it and collecting with generation 2 at high cost",
+          "Small objects die in generation 0 with cheap frequent collection, while huge buffers land on the heap large objects, fragmenting it and collecting with generation 2 at high cost",
           "Small objects are never collected so they cost nothing",
           "Huge buffers are always faster because they are fewer",
           "Pauses necessarily come from the network, not memory",
@@ -652,7 +613,7 @@ console.log("rule: profile first, optimize the top, prove with before/after numb
         optionsEn: [
           "Caching Split results in an unbounded cache",
           "Running Split on more parallel threads",
-          "Span<T> slicing the original line into windows without copying, eliminating the array and per-field strings: صفر تخصيص for the same result with safe bounds checking",
+          "Span<T> slicing the original line into windows without copying, eliminating the array and per-field strings: zero allocation for the same result with safe bounds checking",
           "Replacing Split with a more complex regular expression",
         ],
         answer: 2,
@@ -1254,53 +1215,20 @@ ENTRYPOINT ["dotnet", "Api.dll"]
       },
     ],
     playgroundMode: "readonly",
-    code: `// csharp-deployment-docker-ci-demo.js
-// يحاكي طبقات الصورة وإعدادات البيئة وفحوص الصحة والتراجع.
+    code: `// csharp-deployment-docker-ci-demo.cs — معلومات بيئة النشر
+// النشر: dotnet publish -c Release -o out
+// ضع في Program.cs ثم dotnet run
+Console.WriteLine($"framework: {Environment.Version}");
+Console.WriteLine($"os: {Environment.OSVersion.Platform}");
+string env = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") ?? "Production";
+Console.WriteLine($"environment: {env}");
+Console.WriteLine("secrets come from environment variables, never from git");
 
-// --- صورة واحدة، بيئات كثيرة: إعدادات من البيئة ---
-function startApp(image, env) {
-  const required = ["ConnectionStrings__Default", "Jwt__Key"];
-  for (const key of required)
-    if (!env[key]) throw new Error("missing secret " + key + ": refusing to start");
-  return { image, environment: env.ASPNETCORE_ENVIRONMENT, status: "running" };
-}
-const image = "sanad-api:a1b2c3d";   // موسومة بـSHA الالتزام، أبدًا latest فقط
-console.log(JSON.stringify(startApp(image, {
-  ASPNETCORE_ENVIRONMENT: "Staging",
-  ConnectionStrings__Default: "staging-db", Jwt__Key: "staging-secret",
-})));
-console.log(JSON.stringify(startApp(image, {
-  ASPNETCORE_ENVIRONMENT: "Production",
-  ConnectionStrings__Default: "prod-db", Jwt__Key: "prod-secret",
-})));
-try { startApp(image, { ASPNETCORE_ENVIRONMENT: "Production" }); }
-catch (e) { console.log("loud failure:", e.message); }
-
-// --- فحوص صحة: حيوية مقابل جاهزية ---
-let databaseUp = true;
-const health = {
-  live: () => ({ status: 200, meaning: "process alive, do not kill" }),
-  ready: () => databaseUp
-    ? { status: 200, meaning: "dependencies healthy, send traffic" }
-    : { status: 503, meaning: "withhold traffic, do not restart" },
-};
-console.log("db up:  ", JSON.stringify(health.live()), JSON.stringify(health.ready()));
-databaseUp = false;
-console.log("db down:", JSON.stringify(health.live()), JSON.stringify(health.ready()));
-databaseUp = true;
-console.log("db back:", JSON.stringify(health.ready()), "(recovered, no restart needed)");
-
-// --- نشر تدريجي بمعايير تراجع رقمية ---
-function deploy(newVersion, errorRate, p99Ratio) {
-  const criteria = { maxErrorRate: 0.02, maxP99Ratio: 2.0 };
-  if (errorRate > criteria.maxErrorRate || p99Ratio > criteria.maxP99Ratio)
-    return "ROLLBACK to previous tagged image (criteria met: errors " +
-      (errorRate * 100) + "%, p99 x" + p99Ratio + ")";
-  return "PROMOTE " + newVersion + " to full traffic";
-}
-console.log(deploy("sanad-api:d4e5f6a", 0.08, 2.1));
-console.log(deploy("sanad-api:d4e5f6a", 0.001, 1.05));
-console.log("deployment should be boring: automated, tagged, reversible.");`,
+// المخرج المتوقع (حسب جهازك):
+// framework: 10.0.x
+// os: Unix
+// environment: Production
+// secrets come from environment variables, never from git`,
     quiz: [
       {
         questionAr:
@@ -2068,51 +1996,18 @@ app.MapGet("/api/courses", async (
       },
     ],
     playgroundMode: "readonly",
-    code: `// csharp-capstone-project-demo.js
-// يحاكي مجموع السلّم وفحوص القبول وترتيب الفجوات.
+    code: `// csharp-capstone-project-demo.cs — نواة خدمة المشروع الختامي
+// ضع في Program.cs ثم dotnet run (في المشروع الكامل: ASP.NET Core + EF Core)
+var store = new Dictionary<string, string> { ["course"] = "csharp" };
+string Get(string key) => store.TryGetValue(key, out string? value) ? value : "missing";
+Console.WriteLine($"course = {Get("course")}");
+Console.WriteLine($"missing = {Get("nope")}");
+Console.WriteLine("capstone adds: auth, tests, Docker, CI");
 
-// --- السلّم: 100 نقطة تمامًا، موزعة صراحة ---
-const rubric = [
-  { item: "API design and contracts", max: 15 },
-  { item: "Data layer and migrations", max: 15 },
-  { item: "Authentication and security", max: 20 },
-  { item: "Validation, errors, OpenAPI", max: 10 },
-  { item: "Tests and meaningful coverage", max: 15 },
-  { item: "Measured performance", max: 5 },
-  { item: "Container, CI/CD, health", max: 10 },
-  { item: "Documentation and monitoring", max: 10 },
-];
-const total = rubric.reduce((sum, r) => sum + r.max, 0);
-for (const r of rubric) console.log(r.item + ":", r.max, "points");
-console.log("rubric total:", total, total === 100 ? "(exactly 100)" : "(ERROR)");
-
-// --- معايير قبول: فحوص قابلة للقياس، لا انطباعات ---
-const checks = [
-  { name: "invalid body returns 400 with field errors", pass: true },
-  { name: "no token returns 401", pass: true },
-  { name: "missing permission returns 403", pass: true },
-  { name: "others' objects never appear (BOLA closed)", pass: true },
-  { name: "course list paged in one SQL query", pass: true },
-  { name: "p95 under 200 ms at 50 concurrent", pass: false },
-  { name: "health ready correct with database down/up", pass: true },
-];
-for (const c of checks)
-  console.log((c.pass ? "[x]" : "[ ]"), c.name);
-
-// --- ترتيب فجوات: نقاط لكل جهد، أمان أولًا عند التعادل ---
-const gaps = [
-  { name: "refresh-token rotation missing", points: 3, effortHours: 4, security: true },
-  { name: "enrollment N+1 in admin stats", points: 2, effortHours: 1, security: false },
-  { name: "README config table incomplete", points: 1, effortHours: 0.5, security: false },
-  { name: "shiny feature outside rubric", points: 0, effortHours: 16, security: false },
-];
-gaps.sort((a, b) =>
-  (b.points / b.effortHours) - (a.points / a.effortHours) ||
-  (b.security - a.security));
-console.log("fix order by point return:");
-for (const g of gaps)
-  console.log("-", g.name, "(+" + g.points + " pts / " + g.effortHours + "h)");
-console.log("rule: a point without proof is a point unearned.");`,
+// المخرج المتوقع:
+// course = csharp
+// missing = missing
+// capstone adds: auth, tests, Docker, CI`,
     quiz: [
       {
         questionAr:

@@ -1025,6 +1025,17 @@ export const dataScienceUnit1Lessons: CourseLesson[] = [
           en: "Forgetting index=False adds a mystery column that accumulates.",
         },
       },
+      {
+        "kind": "security",
+        "title": {
+          "ar": "أمن وخصوصية: ملف CSV قد يحمل بيانات شخصية كاملة",
+          "en": "Security and privacy: a CSV file may carry complete personal data"
+        },
+        "body": {
+          "ar": "ملف جدولي واحد قد يضم أسماء عملاء وأرقام هواتفهم وعناوينهم، ونسخه على جهازك الشخصي أو رفعه لأداة خارجية تسرّب بحد ذاته. قبل التحليل: احذف الأعمدة الشخصية التي لا تحتاجها، واستبدل المعرّفات برموز مجهولة، واحفظ الملف في مكان مصرح به فقط. اسأل دائمًا: هل أحتاج هذا العمود فعلًا للإجابة؟",
+          "en": "One spreadsheet file may hold customer names, phone numbers, and addresses; copying it to your personal machine or uploading it to an external tool is itself a leak. Before analysis: drop personal columns you do not need, replace identifiers with anonymous codes, and keep the file only in an authorized place. Always ask: do I truly need this column for the answer?"
+        }
+      },
     ],
     exercises: [
       {
@@ -1304,7 +1315,7 @@ export const dataScienceUnit1Lessons: CourseLesson[] = [
             'drop_duplicates(subset=["order_id"]) يبقي أول ظهور لكل طلب. سجّل عدد الصفوف قبل وبعد كل خطوة في دفتر المشروع.',
           ],
           en: [
-            'Text: "Cairo", "cairo ", and "القاهرة" are one city in three forms. Normalise with strip, lower, and a translation dictionary before grouping or results fragment.',
+            'Text: "Cairo", "cairo ", and "Cairo" are one city in three forms. Normalise with strip, lower, and a translation dictionary before grouping or results fragment.',
             'drop_duplicates(subset=["order_id"]) keeps the first occurrence per order. Log row counts before and after each step.',
           ],
         },
@@ -1404,6 +1415,31 @@ export const dataScienceUnit1Lessons: CourseLesson[] = [
             },
           ],
         },
+      },
+      {
+        "title": {
+          "ar": "تطبيق عملي: تنظيف جدول مبيعات قبل أي تحليل",
+          "en": "Hands-on: cleaning a sales table before any analysis"
+        },
+        "paragraphs": {
+          "ar": [
+            "التنظيف (Data Cleaning) إصلاح مشكلات البيانات الخام قبل الحساب: قيم مفقودة، صفوف مكررة، أنواع خاطئة كرقم محفوظ كنص. تخيّل جدول مبيعات متجر فيه طلب مكرر بالخطأ وطلب بلا مبلغ. لو حسبت المتوسط قبل التنظيف لحصلت على رقم واثق الشكل خاطئ المضمون، وهو أخطر أنواع الخطأ.",
+            "سطرًا سطرًا: drop_duplicates يحذف الصف المكرر تمامًا فيبقى طلب واحد لكل عملية. dropna(subset=['amount']) يحذف الصف الذي بلا مبلغ لأننا لا نستطيع تخمينه بأمانة. بعدها يصبح حساب المجموع والمتوسط صادقًا: 100 و200 و300 مجموعها 600 ومتوسطها 200. القاعدة العملية: وثّق كل حذف وسببه في دفتر التحليل، فالتنظيف قرار علمي يجب أن يستطيع غيرك مراجعته، لا خطوة صامتة."
+          ],
+          "en": [
+            "Data cleaning fixes raw-data problems before computation: missing values, duplicate rows, wrong types such as a number stored as text. Imagine a shop sales table with one accidentally duplicated order and one order with no amount. Averaging before cleaning gives a confident-looking, wrong number, the most dangerous kind of error.",
+            "Line by line: drop_duplicates removes the exact duplicate row, leaving one row per transaction. dropna(subset=['amount']) removes the row with no amount because we cannot honestly guess it. Then sum and mean become truthful: 100, 200, and 300 sum to 600 with mean 200. The practical rule: document every deletion and its reason in the analysis notebook; cleaning is a scientific decision others must be able to review, not a silent step."
+          ]
+        },
+        "code": {
+          "language": "python",
+          "snippet": "import pandas as pd  # مكتبة الجداول\n# جدول مبيعات خام: صف مكرر وصف بلا مبلغ\ndf = pd.DataFrame({\n    'order': [1, 2, 2, 3, 4],\n    'amount': [100, 200, 200, 300, None],\n})\nclean = df.drop_duplicates()          # حذف التكرار\nclean = clean.dropna(subset=['amount'])  # حذف بلا مبلغ\nprint('rows:', len(clean))\nprint('total:', clean['amount'].sum())\nprint('mean:', clean['amount'].mean())",
+          "explanation": {
+            "ar": "حذف التكرار والمفقود قبل الحساب يجعل المجموع والمتوسط صادقين وقابلين للمراجعة.",
+            "en": "Removing duplicates and missing values before computing makes the total and mean truthful and reviewable."
+          },
+          "expectedOutput": "rows: 3\ntotal: 600.0\nmean: 200.0"
+        }
       },
     ],
     pitfalls: [

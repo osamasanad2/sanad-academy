@@ -139,7 +139,8 @@
     "lessonsCount": "{count} Lektionen",
     "announcement": "{available} Kurse sind jetzt verfügbar, von einer Roadmap mit {total} Kursen – starte kostenlos mit dem Lernen",
     "coursesAvailableCount": "{available} von {total} verfügbar",
-    "skipToContent": "Zum Inhalt springen"
+    "skipToContent": "Zum Inhalt springen",
+    "verifyCertificate": "Zertifikat prüfen"
   },
   "LanguageSwitcher": {
     "switchToEnglish": "Zu Englisch wechseln",
@@ -231,6 +232,9 @@
     "closeSidebar": "Kursmenü einklappen",
     "videoTitle": "Lektionsvideo",
     "introVideoTitle": "Einführungsvideo zum Kurs",
+    "introAboutTitle": "Über diesen Kurs",
+    "introLevelLabel": "Für wen ist dieser Kurs?",
+    "introOutcomesLabel": "Was wirst du lernen?",
     "videoScheduled": "Dieses Video wird am {date} um {time} (Kairoer Zeit) auf YouTube veröffentlicht; der Player erscheint dann hier automatisch.",
     "videoPlaylist": "Kurs-Playlist auf YouTube",
     "watchOnYoutube": "Auf YouTube ansehen",
@@ -240,6 +244,8 @@
     "objectives": "Lernziele",
     "prerequisites": "Voraussetzungen",
     "codeExample": "Kommentiertes Beispiel",
+    "exampleStandalone": "Läuft eigenständig",
+    "exampleFragment": "Architektur-Auszug / Teil eines Projekts",
     "expectedOutput": "Erwartete Ausgabe",
     "calloutNote": "Akademischer Hinweis",
     "calloutTip": "Bewährte Praxis",
@@ -424,7 +430,11 @@
     "continueWithGoogle": "Mit Google fortfahren",
     "orContinueWithEmail": "oder mit E-Mail fortfahren",
     "googleAuthFailedError": "Die Anmeldung mit Google war nicht möglich. Bitte versuche es erneut oder nutze deine E-Mail-Adresse.",
-    "genericError": "Deine Anfrage konnte nicht abgeschlossen werden. Bitte versuche es erneut."
+    "genericError": "Deine Anfrage konnte nicht abgeschlossen werden. Bitte versuche es erneut.",
+    "forgotPasswordLink": "Passwort vergessen?",
+    "emailNotVerifiedError": "Bitte bestätigen Sie Ihre E-Mail über den gesendeten Link, bevor Sie sich anmelden.",
+    "rateLimitedError": "Zu viele Versuche. Bitte warten Sie kurz und versuchen Sie es erneut.",
+    "verificationSentNotice": "Ein Bestätigungslink wurde an Ihre E-Mail gesendet. Bestätigen Sie Ihr Konto und melden Sie sich an."
   },
   "Footer": {
     "tagline": "Lerne Programmieren Schritt für Schritt.",

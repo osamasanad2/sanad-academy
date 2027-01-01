@@ -66,7 +66,7 @@ export const operatingSystemsUnit2Part1Lessons: CourseLesson[] = [
             ar: "ترتيب معرّف ثابت يجعل الاتجاهين آمنين.",
             en: "Fixed ID order makes both directions safe.",
           },
-          expectedOutput: "transfer 50 2->1",
+          expectedOutput: "transfer 50 2->1\ntransfer 30 1->2",
         },
         table: {
           title: {
@@ -152,7 +152,7 @@ export const operatingSystemsUnit2Part1Lessons: CourseLesson[] = [
             ar: "ترتيب انتهاء ممكن يعني حالة آمنة.",
             en: "A possible finishing order means safe state.",
           },
-          expectedOutput: "safe order: [0, 2, 1]",
+          expectedOutput: "safe order: [0, 1, 2]",
         },
         callout: {
           kind: "note",
@@ -560,7 +560,7 @@ export const operatingSystemsUnit2Part1Lessons: CourseLesson[] = [
             ar: "مجموع كافٍ وثقب أكبر غير كافٍ: تفتت خارجي.",
             en: "Sufficient total, largest hole insufficient: external fragmentation.",
           },
-          expectedOutput: "total free MB: 20 | largest hole: 5",
+          expectedOutput: "total free MB: 20 | largest hole: 5\n8MB request fits? False",
         },
         callout: {
           kind: "tip",
@@ -950,7 +950,7 @@ export const operatingSystemsUnit2Part1Lessons: CourseLesson[] = [
             ar: "صفحات ضخمة توسع تغطية TLB بنفس المداخل.",
             en: "Huge pages expand TLB coverage with same entries.",
           },
-          expectedOutput: "64 4KB pages -> 0 MB coverage",
+          expectedOutput: "64 4KB pages -> 0 MB coverage\n1536 4KB pages -> 6 MB coverage\n64 2048KB pages -> 128 MB coverage",
         },
         callout: {
           kind: "tip",
@@ -1270,7 +1270,7 @@ export const operatingSystemsUnit2Part1Lessons: CourseLesson[] = [
             ar: "OPT معيار أدنى، وLRU يقاربه عادة أفضل من FIFO.",
             en: "OPT is the floor benchmark; LRU usually approaches it better than FIFO.",
           },
-          expectedOutput: "FIFO 9",
+          expectedOutput: "FIFO 9\nLRU 10\nOPT 7",
         },
         table: {
           title: {

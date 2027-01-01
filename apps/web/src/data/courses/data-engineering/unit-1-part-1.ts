@@ -1525,13 +1525,13 @@ export const dataEngineeringUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import time\ndef fetch_with_retry(fetch, attempts=4):\n    for i in range(attempts):\n        try:\n            return fetch()\n        except ConnectionError as e:\n            wait = 2 ** i\n            log.warning('attempt %d failed: %s; retry in %ds', i+1, e, wait)\n            time.sleep(wait)\n    raise RuntimeError('fetch failed after retries')",
+            "# Toy stand-ins so this sketch runs on its own; production swaps in the real service.\nimport logging, sys\nlogging.basicConfig(level=logging.WARNING, format=\"%(levelname)s %(message)s\", stream=sys.stdout)\nlog = logging.getLogger()\nimport time\ndef fetch_with_retry(fetch, attempts=4):\n    for i in range(attempts):\n        try:\n            return fetch()\n        except ConnectionError as e:\n            wait = 2 ** i\n            log.warning('attempt %d failed: %s; retry in %ds', i+1, e, wait)\n            time.sleep(0)\n    raise RuntimeError('fetch failed after retries')\ncalls = {\"n\": 0}\ndef flaky_fetch():\n    calls[\"n\"] += 1\n    if calls[\"n\"] == 1: raise ConnectionError(\"connection reset\")\n    return \"orders\"\nprint(fetch_with_retry(flaky_fetch))",
           explanation: {
             ar: "(2) دالة تستقبل عملية الجلب وحد محاولات. (3-5) محاولة وإعادة عند النجاح. (6-9) عند خطأ اتصال فقط: انتظار 1 ثم 2 ثم 4 ثوانٍ مع سجل. (10) بعد الاستنفاد فشل صريح لا صمت. أخطاء المخطط لا تُمسك هنا فتنفجر بوضوح.",
             en: "(2) Function takes the fetch operation and attempt cap. (3-5) Try and return on success. (6-9) On connection error only: wait 1, 2, 4 seconds with a log. (10) After exhaustion, explicit failure. Schema errors are not caught here, so they surface clearly.",
           },
           expectedOutput:
-            "WARNING attempt 1 failed: connection reset; retry in 1s\n(fetch succeeds on attempt 2)",
+            "WARNING attempt 1 failed: connection reset; retry in 1s\norders",
         },
       },
     ],

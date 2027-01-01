@@ -77,7 +77,9 @@ export const dataAnalysisUnit1Part2Lessons: CourseLesson[] = [
         ],
         code: {
           language: "python",
-          snippet: `import pandas as pd
+          snippet: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import pandas as pd
 
 orders = pd.DataFrame({
     "city": ["Cairo", "Riyadh", "Cairo", "Dubai", "Riyadh"],
@@ -158,7 +160,9 @@ print(orders.loc[mask, ["city", "revenue"]].values.tolist())`,
         ],
         code: {
           language: "python",
-          snippet: `import pandas as pd
+          snippet: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import pandas as pd
 
 orders = pd.DataFrame({
     "channel": ["ads", "organic", "ads", "organic", "ads"],
@@ -251,7 +255,9 @@ print(report.sort_values("revenue", ascending=False).to_dict("index"))`,
         ),
         solution: {
           language: "python",
-          code: `import pandas as pd
+          code: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import pandas as pd
 
 orders = pd.DataFrame({
     "city": ["Cairo", "Riyadh", "Cairo", "Dubai", "Riyadh", "Dubai"],
@@ -288,7 +294,9 @@ print(paid.groupby("city")["revenue"].sum().nlargest(3).to_dict())`,
         ),
         solution: {
           language: "python",
-          code: `import pandas as pd
+          code: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import pandas as pd
 
 orders = pd.DataFrame({
     "status": ["paid", "paid", "paid", "pending"],
@@ -352,7 +360,9 @@ print(len(picked), picked["revenue"].sum())`,
         "A key stabilising the order of equal rows.",
       ],
     ],
-    code: `# Sanad Academy — Data Analysis demo: filter, group, rank
+    code: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+# Sanad Academy — Data Analysis demo: filter, group, rank
 import pandas as pd
 
 orders = pd.DataFrame({
@@ -599,7 +609,9 @@ ORDER BY month;`,
         ],
         code: {
           language: "python",
-          snippet: `import sqlite3
+          snippet: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import sqlite3
 import pandas as pd
 
 con = sqlite3.connect(":memory:")
@@ -794,7 +806,9 @@ ORDER BY c.revenue DESC;`,
         "A safely passed value with no text pasting.",
       ],
     ],
-    code: `# Sanad Academy — Data Analysis demo: SQL summary into pandas
+    code: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+# Sanad Academy — Data Analysis demo: SQL summary into pandas
 import sqlite3
 import pandas as pd
 
@@ -1048,7 +1062,9 @@ for section in outline:
         ],
         code: {
           language: "python",
-          snippet: `import random
+          snippet: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import random
 import pandas as pd
 
 random.seed(42)
@@ -1059,7 +1075,7 @@ print("pandas", pd.__version__)`,
             "بذرة ثابتة تجعل العينة نفسها عند كل تشغيل، والإصدار موثق.",
             "A fixed seed makes the same sample every run, with the version documented.",
           ),
-          expectedOutput: "[654, 114, 74, 250, 364]\npandas 2.1.4",
+          expectedOutput: "[654, 114, 25, 759, 281]\npandas 2.1.4",
         },
         callout: {
           kind: "tip",
@@ -1132,7 +1148,9 @@ print("pandas", pd.__version__)`,
         ),
         solution: {
           language: "python",
-          code: `import random
+          code: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import random
 from pathlib import Path
 import pandas as pd
 
@@ -1233,7 +1251,9 @@ outputs/tmp/`,
         "Rules excluding files like data and secrets from Git.",
       ],
     ],
-    code: `# Sanad Academy — Data Analysis demo: reproducible setup cell
+    code: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+# Sanad Academy — Data Analysis demo: reproducible setup cell
 import random
 import pandas as pd
 

@@ -552,9 +552,9 @@ export function CommentBox({ lessonTitle, onPublish }: CommentBoxProps) {
         ],
         answer: 0,
         explanationAr:
-          'العنصر الدلالي `<button type="button">` يمنحك التركيز والتفعيل بلوحة المفاتيح والتوافق مع التقنيات المساعدة مجانًا، و`type="button"` يمنعه من إرسال النماذج بالخطأ.',
+          'العنصر الدلالي `<button type="button">` يمنحك التركيز والتفعيل بلوحة المفاتيح والتوافق مع التقنيات المساعدة مجانًا، و`type="button"` يمنعه من إرسال النماذج بالخطأ. أما onClick على div فيعمل بالفأرة، لكنه يقصي لوحة المفاتيح وقارئ الشاشة.',
         explanationEn:
-          'A native `<button type="button">` gives you focusability, keyboard activation, and screen-reader semantics out of the box, while `type="button"` prevents unintended form submits.',
+          'A native `<button type="button">` gives you focusability, keyboard activation, and screen-reader semantics out of the box, while `type="button"` prevents unintended form submits. onClick on a div works with a mouse but excludes keyboard and screen-reader users.',
       },
       {
         questionAr:

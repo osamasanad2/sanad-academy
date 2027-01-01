@@ -67,7 +67,7 @@ export const mlUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import numpy as np\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\n\nrng = np.random.default_rng(42)\nn = 600\ntenure = rng.integers(1, 48, n)          # months subscribed\nspend = rng.normal(60, 25, n).clip(5)    # monthly spend\ncomplaints = rng.poisson(0.6, n)         # support complaints\nlogit = -0.08 * tenure - 0.02 * spend + 1.1 * complaints + 1.5\nprob = 1 / (1 + np.exp(-logit))\ny = (rng.random(n) < prob).astype(int)   # 1 = churned\nX = np.column_stack([tenure, spend, complaints])\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, random_state=42)\nprint('churn rate:', round(y.mean(), 3))\nprint('baseline (all stay):', round((y_te == 0).mean(), 3))\nmodel = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))\nmodel.fit(X_tr, y_tr)\nprint('model test accuracy:', round(model.score(X_te, y_te), 3))",
+            "# التثبيت مرة واحدة / Install once: pip install numpy scikit-learn\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: lists + math/statistics for small data\nimport numpy as np\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\n\nrng = np.random.default_rng(42)\nn = 600\ntenure = rng.integers(1, 48, n)          # months subscribed\nspend = rng.normal(60, 25, n).clip(5)    # monthly spend\ncomplaints = rng.poisson(0.6, n)         # support complaints\nlogit = -0.08 * tenure - 0.02 * spend + 1.1 * complaints + 1.5\nprob = 1 / (1 + np.exp(-logit))\ny = (rng.random(n) < prob).astype(int)   # 1 = churned\nX = np.column_stack([tenure, spend, complaints])\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, random_state=42)\nprint('churn rate:', round(y.mean(), 3))\nprint('baseline (all stay):', round((y_te == 0).mean(), 3))\nmodel = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))\nmodel.fit(X_tr, y_tr)\nprint('model test accuracy:', round(model.score(X_te, y_te), 3))",
           explanation: {
             ar: "هيكل كل مشروع ML: بيانات، تقسيم، خط أنابيب تجهيز+نموذج، تقييم على الاختبار.",
             en: "The skeleton of every ML project: data, split, preprocessing+model pipeline, test evaluation.",
@@ -171,7 +171,7 @@ export const mlUnit1Part1Lessons: CourseLesson[] = [
             en: "A short framing document prevents weeks of work on the wrong problem.",
           },
           expectedOutput:
-            "decision: send retention offer to top 10% churn risk\ntarget: churned within next 30 days (0/1)\n...",
+            "decision: send retention offer to top 10% churn risk\ntarget: churned within next 30 days (0/1)\nfeatures_available_at: today, before the 30-day window\nmetric: precision@10% and recall of churners\ncost_missed_churner: lost lifetime value ~ 400\ncost_false_alarm: offer cost ~ 15\nbaseline: offer to least-recently-active 10%",
         },
         callout: {
           kind: "warning",
@@ -208,7 +208,7 @@ export const mlUnit1Part1Lessons: CourseLesson[] = [
             ar: "سبع مراحل؛ النمذجة واحدة منها فقط.",
             en: "Seven stages; modeling is only one of them.",
           },
-          expectedOutput: "1 frame\n2 collect+explore\n...",
+          expectedOutput: "1 frame\n2 collect+explore\n3 prepare+features\n4 split+evaluate\n5 model+tune\n6 deploy\n7 monitor+retrain",
         },
         callout: {
           kind: "note",
@@ -376,7 +376,7 @@ export const mlUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Sanad Academy — ML demo: first churn model vs baseline\nimport numpy as np\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\n\nrng = np.random.default_rng(42)\nn = 600\ntenure = rng.integers(1, 48, n)\nspend = rng.normal(60, 25, n).clip(5)\ncomplaints = rng.poisson(0.6, n)\nlogit = -0.08 * tenure - 0.02 * spend + 1.1 * complaints + 1.5\ny = (rng.random(n) < 1 / (1 + np.exp(-logit))).astype(int)\nX = np.column_stack([tenure, spend, complaints])\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, random_state=42)\nmodel = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))\nmodel.fit(X_tr, y_tr)\nprint('baseline:', round((y_te == 0).mean(), 3),\n      'model:', round(model.score(X_te, y_te), 3))",
+    code: "# التثبيت مرة واحدة / Install once: pip install numpy scikit-learn\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: lists + math/statistics for small data\n# Sanad Academy — ML demo: first churn model vs baseline\nimport numpy as np\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\n\nrng = np.random.default_rng(42)\nn = 600\ntenure = rng.integers(1, 48, n)\nspend = rng.normal(60, 25, n).clip(5)\ncomplaints = rng.poisson(0.6, n)\nlogit = -0.08 * tenure - 0.02 * spend + 1.1 * complaints + 1.5\ny = (rng.random(n) < 1 / (1 + np.exp(-logit))).astype(int)\nX = np.column_stack([tenure, spend, complaints])\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, random_state=42)\nmodel = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))\nmodel.fit(X_tr, y_tr)\nprint('baseline:', round((y_te == 0).mean(), 3),\n      'model:', round(model.score(X_te, y_te), 3))",
     quiz: [
       {
         questionAr:
@@ -529,12 +529,12 @@ export const mlUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import numpy as np, pandas as pd\nrng = np.random.default_rng(7)\nn = 500\ndf = pd.DataFrame({\n    'tenure': rng.integers(1, 48, n),\n    'spend': rng.normal(60, 25, n).clip(5),\n    'plan': rng.choice(['basic', 'plus', 'pro'], n, p=[.5, .3, .2]),\n    'complaints': rng.poisson(0.6, n),\n})\nlogit = -0.08*df.tenure - 0.02*df.spend + 1.1*df.complaints + 1.5\ndf['churned'] = (rng.random(n) < 1/(1+np.exp(-logit))).astype(int)\ndf.loc[rng.choice(n, 40, replace=False), 'spend'] = np.nan  # missing\ndf.loc[0, 'spend'] = 99999                                   # outlier\ndf['cancelled'] = df['churned']                              # LEAK!\nprint(df.shape, 'churn rate', round(df.churned.mean(), 3))\nprint(df.isna().sum()[df.isna().sum() > 0])\nprint(df['spend'].describe()[['mean', '50%', 'max']].round(1).to_dict())",
+            "# التثبيت مرة واحدة / Install once: pip install numpy\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: lists + math/statistics for small data\nimport numpy as np, pandas as pd\nrng = np.random.default_rng(7)\nn = 500\ndf = pd.DataFrame({\n    'tenure': rng.integers(1, 48, n),\n    'spend': rng.normal(60, 25, n).clip(5),\n    'plan': rng.choice(['basic', 'plus', 'pro'], n, p=[.5, .3, .2]),\n    'complaints': rng.poisson(0.6, n),\n})\nlogit = -0.08*df.tenure - 0.02*df.spend + 1.1*df.complaints + 1.5\ndf['churned'] = (rng.random(n) < 1/(1+np.exp(-logit))).astype(int)\ndf.loc[rng.choice(n, 40, replace=False), 'spend'] = np.nan  # missing\ndf.loc[0, 'spend'] = 99999                                   # outlier\ndf['cancelled'] = df['churned']                              # LEAK!\nprint(df.shape, 'churn rate', round(df.churned.mean(), 3))\nprint(df.isna().sum()[df.isna().sum() > 0])\nprint(df['spend'].describe()[['mean', '50%', 'max']].round(1).to_dict())",
           explanation: {
             ar: "استكشاف أولي يكشف المفقود والشاذ والهدف قبل أي نموذج.",
             en: "Initial exploration reveals missing, outliers, and target before any model.",
           },
-          expectedOutput: "(500, 6) churn rate 0.314\nspend    40\n...",
+          expectedOutput: "(500, 6) churn rate 0.314\nspend    39\ndtype: int64\n{'mean': 275.0, '50%': 58.3, 'max': 99999.0}",
         },
         table: {
           title: {
@@ -626,7 +626,7 @@ export const mlUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "from sklearn.metrics import roc_auc_score\nfor col in ['tenure', 'complaints', 'cancelled']:\n    score = roc_auc_score(df['churned'], df[col])\n    print(col, 'AUC', round(max(score, 1 - score), 3))\n# cancelled AUC = 1.0 -> leaked target, must drop\ndf = df.drop(columns=['cancelled'])\nprint('columns now:', list(df.columns))",
+            "# التثبيت مرة واحدة / Install once: pip install scikit-learn\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: implement the metric/model by hand on tiny data first\nfrom sklearn.metrics import roc_auc_score\nfor col in ['tenure', 'complaints', 'cancelled']:\n    score = roc_auc_score(df['churned'], df[col])\n    print(col, 'AUC', round(max(score, 1 - score), 3))\n# cancelled AUC = 1.0 -> leaked target, must drop\ndf = df.drop(columns=['cancelled'])\nprint('columns now:', list(df.columns))",
           explanation: {
             ar: "فحص ميزة-ميزة: الكمال علامة تسرب لا عبقرية.",
             en: "Feature-by-feature check: perfection signals leakage, not genius.",
@@ -664,7 +664,7 @@ export const mlUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "df['spend_missing'] = df['spend'].isna().astype(int)\nmedian = df['spend'].median()\ndf['spend'] = df['spend'].fillna(median).clip(upper=300)\nprint('median used:', round(median, 1))\nprint('missing after:', int(df['spend'].isna().sum()),\n      'max spend:', df['spend'].max())",
+            "# التثبيت مرة واحدة / Install once: pip install numpy\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: lists + math/statistics for small data\nimport numpy as np, pandas as pd\nrng = np.random.default_rng(7)\nn = 500\ndf = pd.DataFrame({\n    'tenure': rng.integers(1, 48, n),\n    'spend': rng.normal(60, 25, n).clip(5),\n    'plan': rng.choice(['basic', 'plus', 'pro'], n, p=[.5, .3, .2]),\n    'complaints': rng.poisson(0.6, n),\n})\nlogit = -0.08*df.tenure - 0.02*df.spend + 1.1*df.complaints + 1.5\ndf['churned'] = (rng.random(n) < 1/(1+np.exp(-logit))).astype(int)\ndf.loc[rng.choice(n, 40, replace=False), 'spend'] = np.nan\ndf.loc[0, 'spend'] = 99999\ndf['spend_missing'] = df['spend'].isna().astype(int)\nmedian = df['spend'].median()\ndf['spend'] = df['spend'].fillna(median).clip(upper=300)\nprint('median used:', round(median, 1))\nprint('missing after:', int(df['spend'].isna().sum()),\n      'max spend:', df['spend'].max())",
           explanation: {
             ar: "تعويض بالوسيط + مؤشر غياب + قصّ موثق للشاذة.",
             en: "Median imputation + missing indicator + documented outlier clipping.",
@@ -830,7 +830,7 @@ export const mlUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Sanad Academy — ML demo: leakage check\nimport numpy as np, pandas as pd\nfrom sklearn.metrics import roc_auc_score\nrng = np.random.default_rng(7); n = 500\ndf = pd.DataFrame({'tenure': rng.integers(1, 48, n),\n                   'complaints': rng.poisson(0.6, n)})\nlogit = -0.08*df.tenure + 1.1*df.complaints + 1.2\ndf['churned'] = (rng.random(n) < 1/(1+np.exp(-logit))).astype(int)\ndf['cancelled'] = df['churned']  # leaked!\nfor col in ['tenure', 'complaints', 'cancelled']:\n    auc = roc_auc_score(df['churned'], df[col])\n    print(col, round(max(auc, 1-auc), 3))",
+    code: "# التثبيت مرة واحدة / Install once: pip install numpy scikit-learn\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: lists + math/statistics for small data\n# Sanad Academy — ML demo: leakage check\nimport numpy as np, pandas as pd\nfrom sklearn.metrics import roc_auc_score\nrng = np.random.default_rng(7); n = 500\ndf = pd.DataFrame({'tenure': rng.integers(1, 48, n),\n                   'complaints': rng.poisson(0.6, n)})\nlogit = -0.08*df.tenure + 1.1*df.complaints + 1.2\ndf['churned'] = (rng.random(n) < 1/(1+np.exp(-logit))).astype(int)\ndf['cancelled'] = df['churned']  # leaked!\nfor col in ['tenure', 'complaints', 'cancelled']:\n    auc = roc_auc_score(df['churned'], df[col])\n    print(col, round(max(auc, 1-auc), 3))",
     quiz: [
       {
         questionAr:
@@ -985,7 +985,7 @@ export const mlUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import numpy as np\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nrng = np.random.default_rng(42); n = 800\ntenure = rng.integers(1, 48, n); spend = rng.normal(60, 25, n).clip(5)\ncomplaints = rng.poisson(0.6, n)\nlogit = -0.08*tenure - 0.02*spend + 1.1*complaints + 1.0\ny = (rng.random(n) < 1/(1+np.exp(-logit))).astype(int)\nX = np.column_stack([tenure, spend, complaints])\nX_tr, X_te, y_tr, y_te = train_test_split(\n    X, y, test_size=0.2, random_state=42, stratify=y)\nprint('churn train/test:', round(y_tr.mean(), 3), round(y_te.mean(), 3))\nmodel = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))\nmodel.fit(X_tr, y_tr)\nprint('baseline:', round((y_te == 0).mean(), 3),\n      'model:', round(model.score(X_te, y_te), 3))",
+            "# التثبيت مرة واحدة / Install once: pip install numpy scikit-learn\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: lists + math/statistics for small data\nimport numpy as np\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nrng = np.random.default_rng(42); n = 800\ntenure = rng.integers(1, 48, n); spend = rng.normal(60, 25, n).clip(5)\ncomplaints = rng.poisson(0.6, n)\nlogit = -0.08*tenure - 0.02*spend + 1.1*complaints + 1.0\ny = (rng.random(n) < 1/(1+np.exp(-logit))).astype(int)\nX = np.column_stack([tenure, spend, complaints])\nX_tr, X_te, y_tr, y_te = train_test_split(\n    X, y, test_size=0.2, random_state=42, stratify=y)\nprint('churn train/test:', round(y_tr.mean(), 3), round(y_te.mean(), 3))\nmodel = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))\nmodel.fit(X_tr, y_tr)\nprint('baseline:', round((y_te == 0).mean(), 3),\n      'model:', round(model.score(X_te, y_te), 3))",
           explanation: {
             ar: "تقسيم طبقي يحفظ النسب، وخط الأساس مرجع الحكم.",
             en: "Stratified split preserves ratios; baseline anchors judgment.",
@@ -1083,7 +1083,7 @@ export const mlUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "from sklearn.model_selection import StratifiedKFold, cross_val_score\ncv = StratifiedKFold(5, shuffle=True, random_state=42)\nscores = cross_val_score(model, X, y, cv=cv, scoring='accuracy')\nprint('fold scores:', np.round(scores, 3))\nprint('mean ± std:', round(scores.mean(), 3), '±', round(scores.std(), 3))",
+            "# التثبيت مرة واحدة / Install once: pip install scikit-learn\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: implement the metric/model by hand on tiny data first\nfrom sklearn.model_selection import StratifiedKFold, cross_val_score\ncv = StratifiedKFold(5, shuffle=True, random_state=42)\nscores = cross_val_score(model, X, y, cv=cv, scoring='accuracy')\nprint('fold scores:', np.round(scores, 3))\nprint('mean ± std:', round(scores.mean(), 3), '±', round(scores.std(), 3))",
           explanation: {
             ar: "خمس درجات أصدق من درجة واحدة محظوظة.",
             en: "Five scores are more honest than one lucky score.",
@@ -1121,7 +1121,7 @@ export const mlUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "from sklearn.model_selection import GroupShuffleSplit, TimeSeriesSplit\n# Time: expanding-window folds respect chronology\ntscv = TimeSeriesSplit(3)\nfor tr, te in tscv.split(np.arange(12)):\n    print('train months', tr.min(), '-', tr.max(), '| test', te.tolist())\n# Groups: same customer never on both sides\ngroups = rng.integers(0, 200, n)\ngss = GroupShuffleSplit(1, test_size=0.2, random_state=42)\ntr, te = next(gss.split(X, y, groups))\nprint('shared customers:', len(set(groups[tr]) & set(groups[te])))",
+            "# التثبيت مرة واحدة / Install once: pip install scikit-learn\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: implement the metric/model by hand on tiny data first\nfrom sklearn.model_selection import GroupShuffleSplit, TimeSeriesSplit\n# Time: expanding-window folds respect chronology\ntscv = TimeSeriesSplit(3)\nfor tr, te in tscv.split(np.arange(12)):\n    print('train months', tr.min(), '-', tr.max(), '| test', te.tolist())\n# Groups: same customer never on both sides\ngroups = rng.integers(0, 200, n)\ngss = GroupShuffleSplit(1, test_size=0.2, random_state=42)\ntr, te = next(gss.split(X, y, groups))\nprint('shared customers:', len(set(groups[tr]) & set(groups[te])))",
           explanation: {
             ar: "تقسيم يحترم الزمن والهوية يمنع تفاؤلًا وهميًا.",
             en: "Splits respecting time and identity prevent illusory optimism.",
@@ -1287,7 +1287,7 @@ export const mlUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Sanad Academy — ML demo: stratified CV vs baseline\nimport numpy as np\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import StratifiedKFold, cross_val_score\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nrng = np.random.default_rng(42); n = 800\ntenure = rng.integers(1, 48, n); spend = rng.normal(60, 25, n).clip(5)\ncomplaints = rng.poisson(0.6, n)\nlogit = -0.08*tenure - 0.02*spend + 1.1*complaints + 1.0\ny = (rng.random(n) < 1/(1+np.exp(-logit))).astype(int)\nX = np.column_stack([tenure, spend, complaints])\nmodel = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))\ncv = StratifiedKFold(5, shuffle=True, random_state=42)\nscores = cross_val_score(model, X, y, cv=cv)\nprint('CV:', round(scores.mean(), 3), '±', round(scores.std(), 3),\n      '| baseline:', round((y == 0).mean(), 3))",
+    code: "# التثبيت مرة واحدة / Install once: pip install numpy scikit-learn\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: lists + math/statistics for small data\n# Sanad Academy — ML demo: stratified CV vs baseline\nimport numpy as np\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import StratifiedKFold, cross_val_score\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nrng = np.random.default_rng(42); n = 800\ntenure = rng.integers(1, 48, n); spend = rng.normal(60, 25, n).clip(5)\ncomplaints = rng.poisson(0.6, n)\nlogit = -0.08*tenure - 0.02*spend + 1.1*complaints + 1.0\ny = (rng.random(n) < 1/(1+np.exp(-logit))).astype(int)\nX = np.column_stack([tenure, spend, complaints])\nmodel = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))\ncv = StratifiedKFold(5, shuffle=True, random_state=42)\nscores = cross_val_score(model, X, y, cv=cv)\nprint('CV:', round(scores.mean(), 3), '±', round(scores.std(), 3),\n      '| baseline:', round((y == 0).mean(), 3))",
     quiz: [
       {
         questionAr:
@@ -1441,7 +1441,7 @@ export const mlUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score\nfrom sklearn.model_selection import train_test_split\nrng = np.random.default_rng(3); n = 400\nads = rng.uniform(0, 10, n)          # thousand dollars\ndiscount = rng.uniform(0, 30, n)     # percent\nseason = rng.choice([0, 1], n)       # high season flag\nsales = 50 + 8*ads + 1.2*discount + 25*season + rng.normal(0, 10, n)\nX = np.column_stack([ads, discount, season])\nX_tr, X_te, y_tr, y_te = train_test_split(X, sales, test_size=0.2, random_state=42)\nmodel = LinearRegression().fit(X_tr, y_tr)\npred = model.predict(X_te)\nprint('intercept', round(model.intercept_, 1), 'coefs', np.round(model.coef_, 2))\nprint('MAE', round(mean_absolute_error(y_te, pred), 1),\n      'RMSE', round(np.sqrt(mean_squared_error(y_te, pred)), 1),\n      'R2', round(r2_score(y_te, pred), 3))\nprint('baseline MAE (mean)', round(mean_absolute_error(y_te, np.repeat(y_tr.mean(), len(y_te))), 1))",
+            "# التثبيت مرة واحدة / Install once: pip install numpy scikit-learn\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: lists + math/statistics for small data\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score\nfrom sklearn.model_selection import train_test_split\nrng = np.random.default_rng(3); n = 400\nads = rng.uniform(0, 10, n)          # thousand dollars\ndiscount = rng.uniform(0, 30, n)     # percent\nseason = rng.choice([0, 1], n)       # high season flag\nsales = 50 + 8*ads + 1.2*discount + 25*season + rng.normal(0, 10, n)\nX = np.column_stack([ads, discount, season])\nX_tr, X_te, y_tr, y_te = train_test_split(X, sales, test_size=0.2, random_state=42)\nmodel = LinearRegression().fit(X_tr, y_tr)\npred = model.predict(X_te)\nprint('intercept', round(model.intercept_, 1), 'coefs', np.round(model.coef_, 2))\nprint('MAE', round(mean_absolute_error(y_te, pred), 1),\n      'RMSE', round(np.sqrt(mean_squared_error(y_te, pred)), 1),\n      'R2', round(r2_score(y_te, pred), 3))\nprint('baseline MAE (mean)', round(mean_absolute_error(y_te, np.repeat(y_tr.mean(), len(y_te))), 1))",
           explanation: {
             ar: "معاملات قريبة من الحقيقة (8، 1.2، 25) وتقييم ثلاثي ضد الأساس.",
             en: "Coefficients near truth (8, 1.2, 25) and triple evaluation vs baseline.",
@@ -1539,7 +1539,7 @@ export const mlUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "from sklearn.model_selection import cross_val_score\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import PolynomialFeatures\nsales2 = 50 + 45*np.sqrt(ads) + 1.2*discount + 25*season + rng.normal(0, 10, n)\nlin = LinearRegression()\npoly = make_pipeline(PolynomialFeatures(2, include_bias=False), LinearRegression())\nfor name, m in [('linear', lin), ('poly2', poly)]:\n    s = cross_val_score(m, X, sales2, cv=5, scoring='neg_mean_absolute_error')\n    print(name, 'CV MAE', round(-s.mean(), 2), '±', round(s.std(), 2))",
+            "# التثبيت مرة واحدة / Install once: pip install scikit-learn\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: implement the metric/model by hand on tiny data first\nfrom sklearn.model_selection import cross_val_score\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import PolynomialFeatures\nsales2 = 50 + 45*np.sqrt(ads) + 1.2*discount + 25*season + rng.normal(0, 10, n)\nlin = LinearRegression()\npoly = make_pipeline(PolynomialFeatures(2, include_bias=False), LinearRegression())\nfor name, m in [('linear', lin), ('poly2', poly)]:\n    s = cross_val_score(m, X, sales2, cv=5, scoring='neg_mean_absolute_error')\n    print(name, 'CV MAE', round(-s.mean(), 2), '±', round(s.std(), 2))",
           explanation: {
             ar: "علاقة جذرية منحنية: الحدودية تلتقطها فيتحسن MAE بوضوح.",
             en: "A curved square-root relationship: polynomial captures it, MAE clearly improves.",
@@ -1576,7 +1576,7 @@ export const mlUnit1Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "from sklearn.linear_model import HuberRegressor\nX_out = X.copy(); y_out = sales.copy()\nX_out[0] = [10, 30, 1]; y_out[0] = 900   # injected outlier\nplain = LinearRegression().fit(X_out, y_out)\nhuber = HuberRegressor(epsilon=1.35, max_iter=500).fit(X_out, y_out)\nprint('plain coefs', np.round(plain.coef_, 2))\nprint('huber coefs', np.round(huber.coef_, 2), ' truth [8, 1.2, 25]')",
+            "# التثبيت مرة واحدة / Install once: pip install scikit-learn\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: implement the metric/model by hand on tiny data first\nfrom sklearn.linear_model import HuberRegressor\nX_out = X.copy(); y_out = sales.copy()\nX_out[0] = [10, 30, 1]; y_out[0] = 900   # injected outlier\nplain = LinearRegression().fit(X_out, y_out)\nhuber = HuberRegressor(epsilon=1.35, max_iter=500).fit(X_out, y_out)\nprint('plain coefs', np.round(plain.coef_, 2))\nprint('huber coefs', np.round(huber.coef_, 2), ' truth [8, 1.2, 25]')",
           explanation: {
             ar: "شاذة واحدة تشوّه الخطي العادي؛ Huber يبقى قريبًا من الحقيقة.",
             en: "One outlier distorts plain linear; Huber stays near truth.",
@@ -1736,7 +1736,7 @@ export const mlUnit1Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "# Sanad Academy — ML demo: linear regression sales\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error, r2_score\nfrom sklearn.model_selection import train_test_split\nrng = np.random.default_rng(3); n = 400\nads = rng.uniform(0, 10, n); discount = rng.uniform(0, 30, n)\nseason = rng.choice([0, 1], n)\nsales = 50 + 8*ads + 1.2*discount + 25*season + rng.normal(0, 10, n)\nX = np.column_stack([ads, discount, season])\nX_tr, X_te, y_tr, y_te = train_test_split(X, sales, test_size=0.2, random_state=42)\nmodel = LinearRegression().fit(X_tr, y_tr)\npred = model.predict(X_te)\nprint('coefs', np.round(model.coef_, 2),\n      'MAE', round(mean_absolute_error(y_te, pred), 1),\n      'R2', round(r2_score(y_te, pred), 3))",
+    code: "# التثبيت مرة واحدة / Install once: pip install numpy scikit-learn\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: lists + math/statistics for small data\n# Sanad Academy — ML demo: linear regression sales\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error, r2_score\nfrom sklearn.model_selection import train_test_split\nrng = np.random.default_rng(3); n = 400\nads = rng.uniform(0, 10, n); discount = rng.uniform(0, 30, n)\nseason = rng.choice([0, 1], n)\nsales = 50 + 8*ads + 1.2*discount + 25*season + rng.normal(0, 10, n)\nX = np.column_stack([ads, discount, season])\nX_tr, X_te, y_tr, y_te = train_test_split(X, sales, test_size=0.2, random_state=42)\nmodel = LinearRegression().fit(X_tr, y_tr)\npred = model.predict(X_te)\nprint('coefs', np.round(model.coef_, 2),\n      'MAE', round(mean_absolute_error(y_te, pred), 1),\n      'R2', round(r2_score(y_te, pred), 3))",
     quiz: [
       {
         questionAr:

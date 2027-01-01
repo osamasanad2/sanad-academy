@@ -486,6 +486,31 @@ export const windowsUnit3Lessons: CourseLesson[] = [
           ],
         },
       },
+      {
+        "title": {
+          "ar": "تطبيق عملي: حدث Sysmon واحد يكشف برنامجًا يتصل بالخارج",
+          "en": "Hands-on: one Sysmon event revealing a program connecting outward"
+        },
+        "paragraphs": {
+          "ar": [
+            "سيسمون (Sysmon) أداة مجانية من مايكروسوفت تسجّل أحداثًا أمنية غنية لا يسجلها ويندوز افتراضيًا: إنشاء العمليات مع سطر أوامرها الكامل، والاتصالات الشبكية لكل برنامج، وتعديلات ملفات حساسة. كل حدث له رقم نوع؛ حدث الاتصال الشبكي رقمه 3، وحدث إنشاء العملية رقمه 1. بهذين الرقمين وحدهما تبني كشفًا محترمًا.",
+            "تخيّل محرر نصوص على جهاز موظف يفتح اتصالًا شبكيًا إلى عنوان خارجي غريب؛ محرر النصوص لا يحتاج شبكة أصلًا، فهذا شذوذ يستحق التحقيق. الاستعلام التالي يجلب أحداث النوع 3 من سجل Sysmon ويعرض اسم البرنامج والعنوان المقصود. في مختبرك جرّب فتح متصفح ثم شغّل الاستعلام لترى اتصالاته الشرعية، وقارنها باتصال برنامج لا تتوقعه. القاعدة الذهبية في الكشف: اعرف الطبيعي على أجهزتك أولًا، فالشاذ يبرز وحده."
+          ],
+          "en": [
+            "Sysmon is a free Microsoft tool logging rich security events Windows does not record by default: process creation with full command lines, network connections per program, and sensitive file modifications. Each event has a type number; network connection is type 3 and process creation is type 1. With just these two numbers you build respectable detection.",
+            "Imagine a text editor on an employee's machine opening a network connection to a strange external address; a text editor needs no network at all, so this anomaly deserves investigation. The query below fetches type 3 events from the Sysmon log and shows the program name and destination address. In your lab, open a browser then run the query to see its legitimate connections, and compare with a program you do not expect. The golden rule of detection: know the normal on your machines first, and the abnormal stands out by itself."
+          ]
+        },
+        "code": {
+          "language": "powershell",
+          "snippet": "# جلب أحداث الاتصال الشبكي (النوع 3) من سجل Sysmon\nGet-WinEvent -LogName \"Microsoft-Windows-Sysmon/Operational\" |\n  Where-Object { $_.Id -eq 3 } |\n  Select-Object -First 5 TimeCreated, Message",
+          "explanation": {
+            "ar": "استعلام واحد يعرض أحدث الاتصالات الشبكية لكل برنامج، فتبرز البرامج التي لا تحتاج شبكة أصلًا.",
+            "en": "One query shows the latest network connections per program, exposing programs that need no network at all."
+          },
+          "expectedOutput": "TimeCreated        Message\n-----------        -------\n2026-12-31 10:15   Network connection detected:\n                   Image: C:\\...\\notepad.exe\n                   DestinationIp: 203.0.113.45  DestinationPort: 4444"
+        }
+      },
     ],
     pitfalls: [
       {
@@ -1543,6 +1568,17 @@ export const windowsUnit3Lessons: CourseLesson[] = [
           ar: "مفاتيح BitLocker في ملف نصي مشترك واسع القراءة.",
           en: "BitLocker keys in a broadly readable shared text file.",
         },
+      },
+      {
+        "kind": "security",
+        "title": {
+          "ar": "أمن وخصوصية: النسخ الاحتياطية هدف أول لبرامج الفدية",
+          "en": "Security and privacy: backups are ransomware's first target"
+        },
+        "body": {
+          "ar": "مهاجم الفدية يبحث عن نسخك الاحتياطية أولًا ويمسحها أو يشفّرها قبل تشفير الأصل، فنسخة على نفس الشبكة بنفس الصلاحيات ليست حماية. القاعدة نسخ متعددة إحداها غير متصلة أو غير قابلة للتعديل لفترة، وصلاحيات وصول منفصلة عن حسابات الإدارة اليومية، واختبار استعادة فعلي دوري؛ نسخة لم تُستعد يومًا مجرد أمل.",
+          "en": "A ransomware attacker hunts your backups first and deletes or encrypts them before encrypting the original, so a copy on the same network with the same privileges is no protection. The rule is multiple copies, one offline or immutable for a period, access credentials separate from daily admin accounts, and periodic real restore tests; a backup never restored is merely hope."
+        }
       },
     ],
     exercises: [

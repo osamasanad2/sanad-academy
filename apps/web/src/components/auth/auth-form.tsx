@@ -70,6 +70,7 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
   const [password, setPassword] = useState("");
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
+  const [verificationNotice, setVerificationNotice] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const visibleFormError =
@@ -98,11 +99,14 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
       if (error.code === "INVALID_CREDENTIALS") {
         return t("invalidCredentialsError");
       }
-      if (error.code === "EMAIL_TAKEN") {
-        return t("emailTakenError");
-      }
       if (error.code === "WEAK_PASSWORD") {
         return t("weakPasswordError");
+      }
+      if (error.code === "EMAIL_NOT_VERIFIED") {
+        return t("emailNotVerifiedError");
+      }
+      if (error.code === "RATE_LIMITED") {
+        return t("rateLimitedError");
       }
     }
     return t("genericError");
@@ -136,7 +140,12 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
           full_name: fullName.trim(),
           email: email.trim(),
           password,
+          locale,
         });
+        // Generic by design: the server never reveals whether this email
+        // already had an account. The next step arrives by email.
+        setVerificationNotice(true);
+        return;
       } else {
         await apiClient.login({
           email: email.trim(),
@@ -244,6 +253,15 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
           value={password}
         />
 
+        {verificationNotice && (
+          <p
+            className="rounded-md border border-border bg-surface-soft px-3 py-2 text-sm text-foreground"
+            role="status"
+          >
+            {t("verificationSentNotice")}
+          </p>
+        )}
+
         {visibleFormError && (
           <p
             className="rounded-md border border-border bg-surface-soft px-3 py-2 text-sm text-error"
@@ -265,6 +283,17 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
               : t("loginSubmit")}
         </Button>
       </form>
+
+      {!isRegister && (
+        <p className="mt-4 text-center text-sm">
+          <Link
+            className="font-semibold text-primary underline-offset-4 hover:underline"
+            href="/auth/forgot-password"
+          >
+            {t("forgotPasswordLink")}
+          </Link>
+        </p>
+      )}
 
       <p className="mt-6 text-center text-sm text-foreground-subtle">
         {isRegister ? t("switchToLogin") : t("switchToRegister")}{" "}

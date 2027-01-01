@@ -53,7 +53,7 @@ export const socUnit1Part1Lessons: CourseLesson[] = [
         {
           "title": {
             "ar": "من الصفر بلا خلفية 1: ما عمليات الأمن SOC؟",
-            "en": "From zero, no background 1: what is عمليات الأمن SOC?"
+            "en": "From zero, no background 1: what is security operations SOC?"
           },
           "paragraphs": {
             "ar": [
@@ -68,7 +68,7 @@ export const socUnit1Part1Lessons: CourseLesson[] = [
         {
           "title": {
             "ar": "من الصفر بلا خلفية 2: تجهيز أدوات عمليات الأمن SOC خطوة بخطوة",
-            "en": "From zero 2: set up عمليات الأمن SOC tools step by step"
+            "en": "From zero 2: set up security operations SOC tools step by step"
           },
           "paragraphs": {
             "ar": [
@@ -83,7 +83,7 @@ export const socUnit1Part1Lessons: CourseLesson[] = [
         {
           "title": {
             "ar": "من الصفر بلا خلفية 3: أول نجاح عملي في عمليات الأمن SOC",
-            "en": "From zero 3: your first practical success in عمليات الأمن SOC"
+            "en": "From zero 3: your first practical success in security operations SOC"
           },
           "paragraphs": {
             "ar": [
@@ -132,7 +132,7 @@ export const socUnit1Part1Lessons: CourseLesson[] = [
             ar: "قاعدة كشف بسيطة تحوّل حدثًا واحدًا من ثلاثة إلى تنبيه يستحق التحقيق.",
             en: "A simple detection rule turns one event of three into an alert worth investigating.",
           },
-          expectedOutput: "sara event: normal",
+          expectedOutput: "sara event: normal\nomar ALERT: investigate\nsara event: normal",
         },
         table: {
           title: {
@@ -229,7 +229,7 @@ export const socUnit1Part1Lessons: CourseLesson[] = [
             ar: "توجيه التنبيهات بحسب الخطورة والثقة يحمي وقت المحققين الأعمق.",
             en: "Routing alerts by severity and confidence protects deeper investigators' time.",
           },
-          expectedOutput: "low 0.9 -> Tier 1 close with note",
+          expectedOutput: "low 0.9 -> Tier 1 close with note\nhigh 0.4 -> Tier 1 triage\ncritical 0.95 -> Tier 2 now\nmedium 0.6 -> Tier 1 triage",
         },
         callout: {
           kind: "tip",
@@ -693,7 +693,7 @@ export const socUnit1Part1Lessons: CourseLesson[] = [
             ar: "كل مرحلة تقابلها طبقة دفاع تكسر السلسلة.",
             en: "Each stage maps to a defensive layer breaking the chain.",
           },
-          expectedOutput: "delivery -> break with mail gateway",
+          expectedOutput: "delivery -> break with mail gateway\nexploitation -> break with patching\ninstallation -> break with endpoint protection\nc2 -> break with DNS monitoring\nimpact -> break with isolated backups",
         },
         callout: {
           kind: "tip",
@@ -730,7 +730,7 @@ export const socUnit1Part1Lessons: CourseLesson[] = [
             ar: "ترتيب الفجوات بقيمة الخطر مقابل كلفة السد.",
             en: "Ranking gaps by risk value against closing cost.",
           },
-          expectedOutput: "persistence via new accounts       value=2.5",
+          expectedOutput: "persistence via new accounts       value=2.5\nlateral movement auth logs         value=1.7\nrare firmware technique            value=0.4",
         },
         callout: {
           kind: "warning",
@@ -1108,7 +1108,7 @@ export const socUnit1Part1Lessons: CourseLesson[] = [
             ar: "مراقبة صحة المصادر تكشف العمى الصامت قبل الحادثة.",
             en: "Source health monitoring reveals silent blindness before an incident.",
           },
-          expectedOutput: "identity   last event  12 min ago -> ok",
+          expectedOutput: "identity   last event  12 min ago -> ok\nendpoint   last event  45 min ago -> SILENT - investigate\ndns        last event   0 min ago -> ok\nmail       last event   8 min ago -> ok\ncloud      last event   3 min ago -> ok",
         },
         table: {
           title: {
@@ -1205,7 +1205,7 @@ export const socUnit1Part1Lessons: CourseLesson[] = [
             ar: "انحراف ساعة واحد يفسد الخط الزمني كله إن لم يُكشف.",
             en: "One skewed clock corrupts the whole timeline if undetected.",
           },
-          expectedOutput: "identity       skew=   2s ok",
+          expectedOutput: "identity       skew=   2s ok\nendpoint-441   skew= 612s SKEWED - fix NTP\ndns            skew=   1s ok\ncloud          skew=   0s ok",
         },
         callout: {
           kind: "warning",
@@ -1242,7 +1242,7 @@ export const socUnit1Part1Lessons: CourseLesson[] = [
             ar: "القيمة التحقيقية لكل غيغابايت ترشد أولويات الجمع.",
             en: "Investigative value per gigabyte guides collection priorities.",
           },
-          expectedOutput: "identity       value/GB=4.50",
+          expectedOutput: "identity       value/GB=4.50\nmail gateway   value/GB=2.67\ndns metadata   value/GB=1.60\nendpoint       value/GB=0.30\nfull packets   value/GB=0.01",
         },
         callout: {
           kind: "tip",
@@ -1560,7 +1560,7 @@ export const socUnit1Part1Lessons: CourseLesson[] = [
             ar: "ترجمة حقول منتجين مختلفين إلى مخطط موحد واحد.",
             en: "Translating two vendors' fields into one unified schema.",
           },
-          expectedOutput: "{'user': 'sara', 'src': '10.0.0.5'}",
+          expectedOutput: "{'user': 'sara', 'src': '10.0.0.5'}\n{'user': 'omar', 'src': '10.0.0.9'}",
         },
         table: {
           title: {
@@ -1657,7 +1657,7 @@ export const socUnit1Part1Lessons: CourseLesson[] = [
             ar: "ثلاث إشارات ضعيفة لحساب واحد تصنع تنبيهًا قويًا.",
             en: "Three weak signals for one account make a strong alert.",
           },
-          expectedOutput: "sara 3 signals -> ALERT",
+          expectedOutput: "sara 3 signals -> ALERT\nomar 1 signals",
         },
         callout: {
           kind: "tip",
@@ -1694,7 +1694,7 @@ export const socUnit1Part1Lessons: CourseLesson[] = [
             ar: "مقياسا التأخر واكتمال الحقول يكشفان أعطال الأنابيب مبكرًا.",
             en: "Latency and completeness metrics reveal pipeline faults early.",
           },
-          expectedOutput: "identity   latency=45s complete=99% ok",
+          expectedOutput: "identity   latency=45s complete=99% ok\nendpoint   latency=900s complete=72% FIX\ndns        latency=30s complete=100% ok",
         },
         callout: {
           kind: "warning",

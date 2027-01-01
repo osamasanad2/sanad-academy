@@ -12,7 +12,7 @@ export const rustUnit2Part1Lessons: CourseLesson[] = [
     summaryEn:
       "Domain modeling in Rust without classes or inheritance: structs carrying related data with attached methods, rich enums carrying different data per case, and exhaustive pattern matching the compiler verifies for completeness so no case is forgotten. This trio makes invalid states unrepresentable: an order is pending, paid with an amount, or cancelled with a reason—not contradictory boolean flags. We learn field, tuple, and unit structs, impl blocks, methods and associated functions, data-carrying enums, match with guards, ranges, and destructuring, and if let and let else for disciplined brevity.",
     duration: "100 دقيقة",
-    source: "https://doc.rust-lang.org/book/",
+    source: "https://doc.rust-lang.org/book/ch06-02-match.html",
     prerequisitesAr: [
       "إتمام الوحدة الأولى واجتياز بوابتها؛ الملكية والاستعارة أساس الأساليب هنا.",
       "معرفة أصناف أو بنى من لغة سابقة للمقارنة بنمذجة بلا وراثة.",
@@ -400,7 +400,30 @@ export const rustUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// rust-structs-enums-patterns-demo.js\nconst states = ["awaiting payment","paid 4999 cents","paid 25000 cents (large order)",\n"shipped, tracking TRK-42","cancelled: customer request"];\nfor (const s of states) console.log(s);\nconsole.log("connecting to port 8080");\nconsole.log("invalid port: abc");',
+    code: `// rust-structs-enums-patterns-demo.rs
+// التشغيل: rustc demo.rs -o demo && ./demo
+enum Shape {
+    Square(f64),
+    Circle(f64),
+}
+
+impl Shape {
+    fn area(&self) -> f64 {
+        match self {  // مطابقة شاملة: كل حالة معالجة إجباريًا
+            Shape::Square(side) => side * side,
+            Shape::Circle(r) => 3.14159 * r * r,
+        }
+    }
+}
+
+fn main() {
+    for shape in [Shape::Square(3.0), Shape::Circle(1.0)] {
+        println!("area = {}", shape.area());
+    }
+}
+// المخرج المتوقع:
+// area = 9
+// area = 3.14159`,
     quiz: [
       {
         questionAr:
@@ -505,7 +528,7 @@ export const rustUnit2Part1Lessons: CourseLesson[] = [
     summaryEn:
       "Absence and failure handling in Rust are values in types, not runtime surprises: Option<T> is Some value or None absence, and Result<T, E> is Ok success or Err typed error. No null crashing on dereference, no exception jumping through hidden layers; every absence and failure is visible in the signature and the compiler forces handling it. We learn composition methods—map, and_then, unwrap_or, and ? for error propagation—custom error types as enums, when panic is correct versus lazy, and library versus application error-handling boundaries.",
     duration: "100 دقيقة",
-    source: "https://doc.rust-lang.org/book/",
+    source: "https://doc.rust-lang.org/book/ch09-00-error-handling.html",
     prerequisitesAr: [
       "إتمام درس البنى والتعدادات ومطابقة الأنماط؛ `Option` و`Result` تعدادان.",
       "معرفة استثناءات أو قيم خالية من لغة سابقة للمقارنة بالنموذج الصريح.",
@@ -897,7 +920,32 @@ export const rustUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// rust-option-result-errors-demo.js\nfor (const id of [1,2,99]) console.log(id===99 ? "user 99 not found" : "hello, " + (id===1?"Sara":"Omar"));\nconsole.log("config ok: port 8080");\nconsole.log(\'config error: InvalidPort("abc")\');\nconsole.log(\'config error: MissingKey("port")\');',
+    code: `// rust-option-result-errors-demo.rs
+// التشغيل: rustc demo.rs -o demo && ./demo
+fn divide(a: f64, b: f64) -> Result<f64, String> {
+    if b == 0.0 {
+        Err("division by zero".to_string())  // فشل صريح في النوع
+    } else {
+        Ok(a / b)
+    }
+}
+
+fn main() {
+    match divide(10.0, 4.0) {
+        Ok(value) => println!("10/4 = {value}"),
+        Err(message) => println!("error: {message}"),
+    }
+    match divide(1.0, 0.0) {
+        Ok(value) => println!("1/0 = {value}"),
+        Err(message) => println!("error: {message}"),
+    }
+    let maybe: Option<i32> = None;  // غياب صريح بدل null
+    println!("value or default: {}", maybe.unwrap_or(0));
+}
+// المخرج المتوقع:
+// 10/4 = 2.5
+// error: division by zero
+// value or default: 0`,
     quiz: [
       {
         questionAr:
@@ -999,7 +1047,7 @@ export const rustUnit2Part1Lessons: CourseLesson[] = [
     summaryEn:
       "Standard-library collections are daily programming bread: Vec<T> a variable-size heap list, HashMap<K, V> a hash map with owned keys, String a growable owned text, and HashSet and BTreeMap for unique or ordered needs. Each collection owns its elements, moves them, and frees them deterministically, and element references obey borrowing rules so no reference survives a reallocating push. We learn capacity and doubling growth, the entry API for elegant counting and grouping, sorting and searching, and choosing collections by operation cost, not habit.",
     duration: "100 دقيقة",
-    source: "https://doc.rust-lang.org/book/",
+    source: "https://doc.rust-lang.org/book/ch08-00-common-collections.html",
     prerequisitesAr: [
       "إتمام دروس التعدادات والأخطاء؛ المجموعات تعيد `Option` ونتائج باستمرار.",
       "فهم الملكية والاستعارة؛ عناصر المجموعة مملوكة ومراجعها مستعارة بقواعد صارمة.",
@@ -1396,7 +1444,27 @@ export const rustUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// rust-collections-demo.js\nconsole.log("sorted unique: [64, 75, 88, 92, 100]");\nconsole.log("rust: 3");\nconsole.log("borrowing: 1");\nconsole.log("report: alpha beta gamma (len=24 capacity=64)");',
+    code: `// rust-collections-demo.rs
+// التشغيل: rustc demo.rs -o demo && ./demo
+use std::collections::HashMap;
+
+fn main() {
+    let mut scores = vec![95, 80, 61];  // Vec: قائمة نامية مالكة
+    scores.push(88);
+    scores.sort_unstable_by(|a, b| b.cmp(a));
+    println!("scores desc: {scores:?}");
+    let mut capitals: HashMap<&str, &str> = HashMap::new();
+    capitals.insert("Egypt", "Cairo");
+    capitals.insert("Jordan", "Amman");
+    println!("Egypt capital: {}", capitals["Egypt"]);
+    let mut text = String::from("sanad");
+    text.push_str(" academy");
+    println!("text: {text}");
+}
+// المخرج المتوقع:
+// scores desc: [95, 88, 80, 61]
+// Egypt capital: Cairo
+// text: sanad academy`,
     quiz: [
       {
         questionAr:
@@ -1501,7 +1569,7 @@ export const rustUnit2Part1Lessons: CourseLesson[] = [
     summaryEn:
       "Iterators and closures are the heart of Rust's declarative style: filter, map, fold, and collect chains express what you want, not how to loop, lazy until consumed, compiling to hand-equivalent loops with no intermediate allocations or dynamic dispatch. Closures are anonymous functions capturing their environment by ownership or borrowing as use dictates, and their Fn, FnMut, and FnOnce traits declare their capture relation. We learn adapters and consumers, collecting and folding, custom iterators, and when an explicit loop is clearer than a long chain.",
     duration: "100 دقيقة",
-    source: "https://doc.rust-lang.org/book/",
+    source: "https://doc.rust-lang.org/book/ch13-02-iterators.html",
     prerequisitesAr: [
       "إتمام درس المجموعات؛ المكرِّرات تعمل عليها أساسًا.",
       "فهم الاستعارة والنقل؛ الإغلاقات تلتقط بيئتها بهما.",
@@ -1893,7 +1961,22 @@ export const rustUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// rust-iterators-closures-demo.js\nconsole.log("first even squares: [4, 16, 36, 64, 100]");\nconsole.log("sum divisible by 3 or 5 to 100: 2418");\nconsole.log("apply twice multiply by 3: 45");\nconsole.log("tick: 1 2");',
+    code: `// rust-iterators-closures-demo.rs
+// التشغيل: rustc demo.rs -o demo && ./demo
+fn main() {
+    let numbers = vec![1, 2, 3, 4, 5, 6];
+    let evens_doubled: Vec<i32> = numbers
+        .iter()
+        .filter(|n| *n % 2 == 0)   // إغلاق يرشح
+        .map(|n| n * 2)            // إغلاق يحوّل
+        .collect();
+    println!("evens doubled: {evens_doubled:?}");
+    let sum: i32 = numbers.iter().sum();
+    println!("sum: {sum}");
+}
+// المخرج المتوقع:
+// evens doubled: [4, 8, 12]
+// sum: 21`,
     quiz: [
       {
         questionAr:

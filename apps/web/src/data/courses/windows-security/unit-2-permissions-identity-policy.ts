@@ -144,6 +144,87 @@ export const windowsUnit2Lessons: CourseLesson[] = [
           ],
         },
       },
+      {
+        "title": {
+          "ar": "تطبيق عملي: من يستطيع فتح مجلد الرواتب؟ قراءة قائمة التحكم بالوصول",
+          "en": "Hands-on: who can open the payroll folder? Reading an access control list"
+        },
+        "paragraphs": {
+          "ar": [
+            "قائمة التحكم بالوصول (ACL) قائمة ملحقة بكل ملف ومجلد في نظام NTFS تقول من يُسمح له بماذا: قراءة، كتابة، تعديل، تحكم كامل. تخيّل مجلد رواتب في شركة: قسم الموارد البشرية يقرأ ويعدّل، والمدير يقرأ فقط، وبقية الموظفين لا يرون حتى وجوده عمليًا. الأمر icacls يعرض هذه القائمة ويعدّلها من سطر الأوامر.",
+            "اقرأ المخرجات سطرًا سطرًا: كل سطر اسم مجموعة ثم بين قوسين نوع الوراثة ثم الصلاحية. ‎(OI)(CI)‎ تعني أن الصلاحية تورث للملفات والمجلدات الفرعية. ‎(M)‎ تعديل، و‎(R)‎ قراءة فقط. غياب مجموعة «الموظفون» من القائمة يعني لا وصول لها أصلًا، وهذا هو مبدأ الرفض الافتراضي. وتذكّر أن منعًا صريحًا (Deny) يغلب أي سماح، فاستعمله بحذر شديد لأنه قد يقفل الباب على المدير نفسه. راجع قوائم مجلداتك الحساسة دوريًا؛ الصلاحيات تتسع مع الزمن إن لم تُراجع."
+          ],
+          "en": [
+            "An access control list (ACL) is a list attached to every NTFS file and folder saying who may do what: read, write, modify, full control. Imagine a company payroll folder: human resources reads and modifies, the manager reads only, and other employees effectively do not even see it. The icacls command displays and edits this list from the command line.",
+            "Read the output line by line: each line is a group name, then inheritance flags in parentheses, then the permission. (OI)(CI) means the permission inherits to files and subfolders. (M) is modify and (R) is read only. The absence of an 'Employees' group means it has no access at all: the default-deny principle. Remember an explicit Deny overrides any Allow, so use it very carefully because it can lock out the manager himself. Review sensitive folders' lists periodically; permissions widen over time if unreviewed."
+          ]
+        },
+        "code": {
+          "language": "powershell",
+          "snippet": "# عرض صلاحيات مجلد الرواتب\nicacls C:\\Company\\Payroll\n\n# منح الموارد البشرية تعديلًا يورث للملفات والمجلدات\nicacls C:\\Company\\Payroll /grant \"HR:(OI)(CI)M\"\n\n# منح المدير قراءة فقط\nicacls C:\\Company\\Payroll /grant \"Manager:(OI)(CI)R\"",
+          "explanation": {
+            "ar": "صلاحيات بأسماء مجموعات لا أفراد، ووراثة معلنة، وغياب أي مجموعة يعني رفضًا افتراضيًا.",
+            "en": "Permissions by group names, not individuals, with declared inheritance; an absent group means default deny."
+          },
+          "expectedOutput": "C:\\Company\\Payroll  HR:(OI)(CI)(M)\n                    Manager:(OI)(CI)(R)\n                    Administrators:(OI)(CI)(F)"
+        },
+        "table": {
+          "title": {
+            "ar": "جدول: رموز صلاحيات NTFS الشائعة",
+            "en": "Table: common NTFS permission codes"
+          },
+          "headers": {
+            "ar": [
+              "الرمز",
+              "المعنى",
+              "متى تمنحه"
+            ],
+            "en": [
+              "Code",
+              "Meaning",
+              "When to grant it"
+            ]
+          },
+          "rows": [
+            {
+              "cellsAr": [
+                "(R)",
+                "قراءة فقط",
+                "من يحتاج الاطلاع دون تغيير"
+              ],
+              "cellsEn": [
+                "(R)",
+                "Read only",
+                "Who needs to view without changing"
+              ]
+            },
+            {
+              "cellsAr": [
+                "(M)",
+                "تعديل: قراءة وكتابة وحذف ملفات",
+                "من يعمل على المحتوى يوميًا"
+              ],
+              "cellsEn": [
+                "(M)",
+                "Modify: read, write, delete files",
+                "Who works on the content daily"
+              ]
+            },
+            {
+              "cellsAr": [
+                "(F)",
+                "تحكم كامل شامل تغيير الصلاحيات",
+                "المسؤولون فقط"
+              ],
+              "cellsEn": [
+                "(F)",
+                "Full control including changing permissions",
+                "Administrators only"
+              ]
+            }
+          ]
+        }
+      },
     ],
     pitfalls: [
       {
@@ -508,6 +589,17 @@ export const windowsUnit2Lessons: CourseLesson[] = [
           ar: "حسابات لأشخاص غادروا ما تزال مفعّلة بلا مالك.",
           en: "Departed people's accounts still enabled with no owner.",
         },
+      },
+      {
+        "kind": "security",
+        "title": {
+          "ar": "أمن: حساب مسؤول يومي واحد يفتح الباب كله",
+          "en": "Security: one daily admin account opens the whole door"
+        },
+        "body": {
+          "ar": "العمل اليومي بحساب له صلاحيات مسؤول يعني أن أي برنامج خبيث يصيب جلستك يرث صلاحياتك كاملة. الصواب حسابان: عادي للعمل اليومي والبريد والتصفح، ومسؤول منفصل يُستخدم عند الحاجة فقط وبكلمة مرور مختلفة. وراجع عضوية مجموعة المسؤولين المحليين دوريًا؛ كل اسم زائد فيها سطح هجوم زائد.",
+          "en": "Daily work with an administrator account means any malware hitting your session inherits your full privileges. The right way is two accounts: an ordinary one for daily work, mail, and browsing, and a separate admin used only when needed with a different password. Review local Administrators group membership periodically; every extra name there is extra attack surface."
+        }
       },
     ],
     exercises: [
@@ -1513,6 +1605,87 @@ export const windowsUnit2Lessons: CourseLesson[] = [
             },
           ],
         },
+      },
+      {
+        "title": {
+          "ar": "تطبيق عملي: تذكرة كيربيروس في رحلة تسجيل دخول واحدة",
+          "en": "Hands-on: a Kerberos ticket through one login journey"
+        },
+        "paragraphs": {
+          "ar": [
+            "كيربيروس (Kerberos) بروتوكول مصادقة الشبكات في بيئات Active Directory: بدل إرسال كلمة مرورك لكل خدمة، تثبت هويتك مرة لمركز توزيع المفاتيح (KDC) فيمنحك تذكرة منح التذاكر (TGT)، وبها تطلب تذكرة خدمة لكل خادم تزوره. كلمة المرور لا تسافر على الشبكة بعد الدخول الأول، والتذاكر قصيرة العمر فتسرّبها أقل ضررًا من تسرّب كلمة المرور.",
+            "تتبّع الرحلة في الجدول: تسجيل الدخول يطلب TGT، وفتح مجلد مشترك يطلب تذكرة خدمة لذلك الخادم، والخادم يتحقق من التذكرة محليًا دون سؤال KDC كل مرة. قارن بـNTLM القديم الذي يعتمد تحديًا وردًا بتجزئة كلمة المرور في كل مرة، وهو ما يجعله عرضة لتمرير التجزئة (Pass-the-Hash). لهذا تُعطّل بيئات حديثة NTLM حيث أمكن وتفضّل كيربيروس مع تشفير AES. والأمر klist على جهازك يعرض تذاكرك الحالية ومواعيد انتهائها؛ جرّبه بعد تسجيل الدخول لترى الرحلة بعينك."
+          ],
+          "en": [
+            "Kerberos is the network authentication protocol in Active Directory environments: instead of sending your password to every service, you prove identity once to the key distribution center (KDC), which grants a ticket-granting ticket (TGT), and with it you request a service ticket for each server you visit. The password does not travel the network after first login, and tickets are short-lived, so leaking one harms less than leaking the password.",
+            "Follow the journey in the table: login requests the TGT, opening a shared folder requests a service ticket for that server, and the server verifies the ticket locally without asking the KDC each time. Compare legacy NTLM, relying on challenge-response with the password hash every time, making it vulnerable to pass-the-hash. That is why modern environments disable NTLM where possible and prefer Kerberos with AES encryption. The klist command on your machine shows your current tickets and expiry times; try it after login to see the journey yourself."
+          ]
+        },
+        "code": {
+          "language": "powershell",
+          "snippet": "# عرض تذاكر كيربيروس الحالية ومواعيد انتهائها\nklist\n\n# حذف التذاكر المخزنة (لتجربة دخول نظيف في مختبرك)\nklist purge",
+          "explanation": {
+            "ar": "أمر واحد يعرض تذاكرك الحالية: تذكرة منح التذاكر وتذاكر الخدمات ومواعيد انتهائها.",
+            "en": "One command shows your current tickets: the ticket-granting ticket, service tickets, and their expiry times."
+          },
+          "expectedOutput": "Cached Tickets: (2)\n#0> Client: mona @ COMPANY.LOCAL\n    Server: krbtgt/COMPANY.LOCAL\n    End Time: today 18:00\n#1> Server: cifs/fileserver.company.local"
+        },
+        "table": {
+          "title": {
+            "ar": "جدول: رحلة تذكرة كيربيروس",
+            "en": "Table: the Kerberos ticket journey"
+          },
+          "headers": {
+            "ar": [
+              "الخطوة",
+              "من يسأل من",
+              "النتيجة"
+            ],
+            "en": [
+              "Step",
+              "Who asks whom",
+              "Result"
+            ]
+          },
+          "rows": [
+            {
+              "cellsAr": [
+                "تسجيل الدخول",
+                "جهازك يسأل KDC",
+                "تذكرة منح التذاكر TGT"
+              ],
+              "cellsEn": [
+                "Login",
+                "Your machine asks the KDC",
+                "Ticket-granting ticket (TGT)"
+              ]
+            },
+            {
+              "cellsAr": [
+                "فتح مجلد مشترك",
+                "جهازك يقدّم TGT إلى KDC",
+                "تذكرة خدمة لخادم الملفات"
+              ],
+              "cellsEn": [
+                "Opening a shared folder",
+                "Your machine presents the TGT to the KDC",
+                "Service ticket for the file server"
+              ]
+            },
+            {
+              "cellsAr": [
+                "دخول الخادم",
+                "جهازك يقدّم تذكرة الخدمة",
+                "الخادم يتحقق محليًا ويسمح"
+              ],
+              "cellsEn": [
+                "Entering the server",
+                "Your machine presents the service ticket",
+                "Server verifies locally and allows"
+              ]
+            }
+          ]
+        }
       },
     ],
     pitfalls: [

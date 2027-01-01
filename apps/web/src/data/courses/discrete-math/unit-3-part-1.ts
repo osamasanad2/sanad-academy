@@ -417,7 +417,7 @@ export const discreteUnit3Part1Lessons: CourseLesson[] = [
     summaryEn:
       "Graph traversal visits vertices systematically: breadth-first search with a queue gives unweighted shortest paths, and depth-first search with a stack detects cycles and components. You learn connectivity, components, bipartite coloring, and task scheduling by topological sort.",
     duration: "90 دقيقة",
-    source: "https://discrete.openmathbooks.org/dmoi3.html",
+    source: "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/",
     prerequisitesAr: [
       "الدرس السابق: أساسيات الرسوم والتمثيلات.",
       "طابور ومكدس بصورة أولية.",
@@ -863,7 +863,7 @@ export const discreteUnit3Part1Lessons: CourseLesson[] = [
     summaryEn:
       "A tree is a connected acyclic graph, the structure of files, decisions, and parsing. You learn its equivalent properties, edge count, rooted trees and their traversals, and minimum spanning trees by Kruskal's and Prim's algorithms for connecting a network at least cost.",
     duration: "90 دقيقة",
-    source: "https://discrete.openmathbooks.org/dmoi3.html",
+    source: "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/",
     prerequisitesAr: [
       "الدرس السابق: اجتياز الرسوم والمكونات.",
       "مفهوم الدورة والاتصال.",
@@ -1301,7 +1301,7 @@ export const discreteUnit3Part1Lessons: CourseLesson[] = [
     summaryEn:
       "When edge costs differ, shortest path becomes a weight problem, not edge count, and Dijkstra's algorithm solves it for nonnegative weights with a priority queue. You learn its condition and limits, Eulerian paths traversing edges, Hamiltonian paths visiting vertices, and their difficulty gap.",
     duration: "90 دقيقة",
-    source: "https://discrete.openmathbooks.org/dmoi3.html",
+    source: "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/",
     prerequisitesAr: [
       "الدرس السابق: الأشجار والشجرة الممتدة الدنيا.",
       "بحث بالعرض ومسافات غير موزونة.",

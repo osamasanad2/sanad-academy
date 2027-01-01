@@ -77,7 +77,9 @@ export const dataAnalysisUnit3Part1Lessons: CourseLesson[] = [
         ],
         code: {
           language: "python",
-          snippet: `import pandas as pd
+          snippet: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import pandas as pd
 
 orders = pd.DataFrame({
     "customer_id": [1, 1, 1, 2, 3, 3],
@@ -160,7 +162,9 @@ print(rfm[["recency_days", "frequency", "monetary"]].to_dict("index"))`,
         ],
         code: {
           language: "python",
-          snippet: `import pandas as pd
+          snippet: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import pandas as pd
 
 funnel = pd.Series({
     "visit": 10000, "product_view": 6000, "add_to_cart": 1800,
@@ -278,7 +282,9 @@ print("Feb cohort bigger but weaker: 30% vs 40% first-month retention.")`,
         ),
         solution: {
           language: "python",
-          code: `import pandas as pd
+          code: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import pandas as pd
 
 funnel = pd.Series({"visit": 20000, "product": 10000, "cart": 2500,
                     "checkout": 2000, "purchase": 1600})
@@ -340,7 +346,9 @@ print((-funnel.diff()).to_dict())`,
         "Learning from survivors alone, ignoring the departed.",
       ],
     ],
-    code: `# Sanad Academy — Data Analysis demo: funnel stage conversion
+    code: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+# Sanad Academy — Data Analysis demo: funnel stage conversion
 import pandas as pd
 
 funnel = pd.Series({"visit": 10000, "cart": 1800, "purchase": 900})
@@ -505,7 +513,9 @@ print("overall", funnel.iloc[-1] / funnel.iloc[0])`,
         ],
         code: {
           language: "python",
-          snippet: `import pandas as pd
+          snippet: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import pandas as pd
 
 idx = pd.period_range("2025-11", periods=13, freq="M")
 revenue = pd.Series(
@@ -581,7 +591,9 @@ print("Nov MoM %", round(revenue.pct_change().iloc[-1] * 100, 1))`,
         ],
         code: {
           language: "python",
-          snippet: `import pandas as pd
+          snippet: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import pandas as pd
 
 daily = pd.Series([100, 105, 110, 115, 130, 220, 240,
                    110, 115, 120, 125, 140, 240, 260], dtype=float)
@@ -664,7 +676,9 @@ print("trend first vs last smooth:",
         ),
         solution: {
           language: "python",
-          code: `import pandas as pd
+          code: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import pandas as pd
 
 idx = pd.period_range("2025-12", periods=13, freq="M")
 rev = pd.Series([600, 420, 430, 450, 470, 490, 510, 530, 520, 540, 560, 580, 660],
@@ -702,7 +716,9 @@ print("YoY %", round(rev.pct_change(12).iloc[-1] * 100, 1))`,
         ),
         solution: {
           language: "python",
-          code: `import pandas as pd
+          code: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import pandas as pd
 
 daily = pd.Series([100, 110, 105, 115, 130, 220, 240,
                    115, 120, 118, 128, 145, 245, 265], dtype=float)
@@ -765,7 +781,9 @@ print("Uptrend despite daily noise.")`,
         "Aggregating daily to monthly, for example.",
       ],
     ],
-    code: `# Sanad Academy — Data Analysis demo: YoY vs MoM
+    code: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+# Sanad Academy — Data Analysis demo: YoY vs MoM
 import pandas as pd
 
 idx = pd.period_range("2025-11", periods=13, freq="M")
@@ -941,7 +959,7 @@ print("per group approx:", math.ceil(n))`,
             "كشف أثر صغير يحتاج عينة ضخمة: حساب يسبق التجربة لا يبررها بعدها.",
             "Detecting a small effect needs a huge sample: a calculation preceding the experiment, not justifying it after.",
           ),
-          expectedOutput: "per group approx: 53173",
+          expectedOutput: "per group approx: 53152",
         },
         table: {
           title: p(
@@ -1367,7 +1385,9 @@ print("diff pp", round(diff * 100, 2),
         ],
         code: {
           language: "python",
-          snippet: `import numpy as np
+          snippet: `# التثبيت مرة واحدة / Install once: pip install numpy
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: lists + math/statistics for small data
+import numpy as np
 
 discount = np.array([0, 5, 10, 15, 20, 25, 30, 10, 20, 30], dtype=float)
 value = np.array([90, 105, 120, 140, 165, 190, 230, 125, 170, 235], dtype=float)
@@ -1529,7 +1549,9 @@ for name, verdict in features.items():
         ),
         solution: {
           language: "python",
-          code: `import numpy as np
+          code: `# التثبيت مرة واحدة / Install once: pip install numpy
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: lists + math/statistics for small data
+import numpy as np
 
 ads = np.array([10, 12, 14, 16, 18, 20, 22, 24], dtype=float)
 sales = np.array([100, 115, 130, 148, 165, 185, 205, 228], dtype=float)
@@ -1628,7 +1650,9 @@ for feature, verdict in verdicts.items():
         "Future or target information entering the model.",
       ],
     ],
-    code: `# Sanad Academy — Data Analysis demo: regression vs baseline
+    code: `# التثبيت مرة واحدة / Install once: pip install numpy
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: lists + math/statistics for small data
+# Sanad Academy — Data Analysis demo: regression vs baseline
 import numpy as np
 
 x = np.array([0, 10, 20, 30, 10, 20], dtype=float)

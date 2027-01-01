@@ -543,7 +543,7 @@ export const rolloutPlan = {
 } as const;`,
           explanation: {
             ar: "خطة طرح بمراحل ومحفزات رقمية ومراقبة مختبرة وتنقية خصوصية، معلنة قبل إصدار فلا تُفاوض أثناء حادث.",
-            en: "A rollout plan with stages, numeric triggers, tested monitoring, and privacy scrubbing, declared before release so it is never مفاوض عليها أثناء حادث.",
+            en: "A rollout plan with stages, numeric triggers, tested monitoring, and privacy scrubbing, declared before release so it is never negotiated during an incident.",
           },
         },
       },

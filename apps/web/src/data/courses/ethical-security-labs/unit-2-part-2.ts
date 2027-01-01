@@ -183,7 +183,7 @@ export const ethicalUnit2Part2Lessons: CourseLesson[] = [
             ar: "طول وقوائم مسربة أساس سياسة حديثة قابلة للاختبار.",
             en: "Length and breached lists ground a testable modern policy.",
           },
-          expectedOutput: "too short",
+          expectedOutput: "short1 -> (False, 'too short: prefer a passphrase')\npassword123 -> (False, 'too short: prefer a passphrase')\ncorrect horse battery staple -> (True, 'accepted')",
         },
         callout: {
           kind: "tip",
@@ -646,7 +646,7 @@ export const ethicalUnit2Part2Lessons: CourseLesson[] = [
             ar: "قاعدة كشف بسيطة بعتبة وإجراء تختبر على سجل وهمي.",
             en: "A simple detection rule with threshold and action tested on a synthetic log.",
           },
-          expectedOutput: "ALERT: 11 failed logins",
+          expectedOutput: "ALERT: 11 failed logins for user-a -> review source, rate-limit\nrule tested on synthetic log; tune threshold to your baseline",
         },
         callout: {
           kind: "tip",
@@ -683,7 +683,7 @@ export const ethicalUnit2Part2Lessons: CourseLesson[] = [
             ar: "قياس قيمة التنبيه بإجراءه لا بعدد إطلاقه.",
             en: "Measuring alert value by actions, not firing count.",
           },
-          expectedOutput: "dense-failed-login",
+          expectedOutput: "dense-failed-login     fired= 14 acted= 11 value=79%\nauthz-rejections       fired= 30 acted=  2 value=7%\nnew-service            fired=  1 acted=  1 value=100%\ntune or retire rules with low action value",
         },
         callout: {
           kind: "note",
@@ -1111,7 +1111,7 @@ export const ethicalUnit2Part2Lessons: CourseLesson[] = [
             ar: "أولوية محلية معللة قد تخالف ترتيب الدرجات العامة.",
             en: "Justified local priority may differ from general score order.",
           },
-          expectedOutput: "P1 exposed",
+          expectedOutput: "P1 exposed + sensitive       CVSS 7.5  old TLS on exposed portal\nP2 quick fix, exposed        CVSS 5.3  missing header on public page\nP3 isolated, no data         CVSS 9.8  critical lib on isolated lab box",
         },
         callout: {
           kind: "tip",
@@ -1148,7 +1148,7 @@ export const ethicalUnit2Part2Lessons: CourseLesson[] = [
             ar: "خطة بمالك ومهلة ودليل إغلاق تحول التقرير إلى عمل.",
             en: "A plan with owner, deadline, and closure evidence turns report into work.",
           },
-          expectedOutput: "closure rate: 2/3",
+          expectedOutput: "update TLS config | owner: lab-admin | due: 3d | rescan: closed\npatch library | owner: lab-admin | due: 14d | rescan: pending\nadd security header | owner: lab-admin | due: 7d | rescan: closed\nclosure rate: 2/3",
         },
         callout: {
           kind: "note",

@@ -11,7 +11,7 @@ export const linearAlgebraUnit3Part1Lessons: CourseLesson[] = [
     summaryEn:
       "An eigenvector is a direction a transformation keeps on its line, scaled by eigenvalue λ. You learn Av = λv, the characteristic polynomial, eigenspaces, and stability, vibration, and page-ranking applications.",
     duration: "95 دقيقة",
-    source: "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    source: "https://textbooks.math.gatech.edu/ila/eigenvectors.html",
     prerequisitesAr: ["الدروس السابقة: التحويلات والمحددات وتغيير الأساس."],
     prerequisitesEn: [
       "Previous lessons: transformations, determinants, and basis change.",
@@ -414,7 +414,7 @@ export const linearAlgebraUnit3Part1Lessons: CourseLesson[] = [
     summaryEn:
       "Diagonalization writes A = PDP⁻¹ in an eigenvector basis, making powers A^k = PD^kP⁻¹ easy. You learn diagonalizability conditions, Markov chain and differential-equation applications, and defective-matrix limits.",
     duration: "90 دقيقة",
-    source: "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    source: "https://textbooks.math.gatech.edu/ila/diagonalization.html",
     prerequisitesAr: ["الدرس السابق: القيم والمتجهات الذاتية وتغيير الأساس."],
     prerequisitesEn: [
       "Previous lesson: eigenvalues, eigenvectors, and basis change.",
@@ -833,7 +833,7 @@ export const linearAlgebraUnit3Part1Lessons: CourseLesson[] = [
     summaryEn:
       "A symmetric matrix Aᵀ = A has real eigenvalues and orthogonal eigenvectors; its spectral decomposition A = QΛQᵀ uses an orthonormal basis. You learn quadratic forms, positive definiteness, and covariance and energy applications.",
     duration: "90 دقيقة",
-    source: "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    source: "https://textbooks.math.gatech.edu/ila/chap-orthogonality.html",
     prerequisitesAr: [
       "الدروس السابقة: القيم الذاتية والقطرنة والتعامد المعياري.",
     ],
@@ -1238,7 +1238,7 @@ export const linearAlgebraUnit3Part1Lessons: CourseLesson[] = [
     summaryEn:
       "Least squares is the optimal approximate solution for systems with no exact solution; linear regression is its most famous application. You learn design matrix, residuals, R², and regularization against overfitting.",
     duration: "95 دقيقة",
-    source: "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    source: "https://textbooks.math.gatech.edu/ila/least-squares.html",
     prerequisitesAr: ["الدروس السابقة: الإسقاط والمعادلات الطبيعية وQR."],
     prerequisitesEn: [
       "Previous lessons: projection, normal equations, and QR.",

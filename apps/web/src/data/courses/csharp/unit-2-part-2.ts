@@ -47,7 +47,7 @@ export const csharpUnit2Part2Lessons: CourseLesson[] = [
     explanationEn: [
       "An exception is an object derived from Exception carrying a type, message, stack trace, and possibly an inner exception as root cause, thrown with throw and unwinding the call stack layer by layer seeking a matching catch, executing finally blocks on the way. This disciplined jump is its value: a deep layer detects failure without knowing handling policy, carrying it to a layer that does—a UI showing a message, a service retrying, an application boundary logging and ending. So never throw exceptions for ordinary control flow—end of file or an expected missing item is not exceptional—and never catch what you cannot truly handle; catching then staying silent is swallowing, turning a diagnosable fault into silent data corruption, the worst possible fate for an error.",
       "Choose exception types with semantic precision: ArgumentNullException and ArgumentOutOfRangeException for invalid parameter inputs at your method boundary, InvalidOperationException for a call in an invalid object state, FileNotFoundException and IOException for resources, and custom domain exceptions when callers must distinguish a specific business failure. Catch most specific first, then general, and catch bare Exception only at a top boundary that logs and decides the process fate, because catching everything in a middle layer hides programming defects such as NullReferenceException that should be fixed, not handled. Rethrowing with throw; preserves the original stack trace, while throw ex; resets it losing the true birthplace; when adding context, wrap in a new exception with the original as inner. A when filter evaluates a condition before stack unwinding, keeping diagnostic context alive during logging and choosing handling by error code or state without catch-then-rethrow.",
-      "Unmanaged resources—file handles, database connections, network sockets—have costs and deterministic release timing the garbage collector does not know, and waiting for it may exhaust operating-system handles or lock files. The IDisposable contract says: I own a resource to release deterministically via Dispose, and a using block or declaration guarantees calling it at scope exit حتى عند الاستثناء, compiling to try/finally. await using is its asynchronous counterpart with IAsyncDisposable for resources whose release is I/O. Implement the pattern fully when owning a resource: Dispose safe to repeat, use after disposal throwing ObjectDisposedException, and no finalizer except direct ownership of an unmanaged handle, rare with SafeHandle. For consumers the rule is simpler: every IDisposable you create is wrapped in using immediately, no taste exceptions.",
+      "Unmanaged resources—file handles, database connections, network sockets—have costs and deterministic release timing the garbage collector does not know, and waiting for it may exhaust operating-system handles or lock files. The IDisposable contract says: I own a resource to release deterministically via Dispose, and a using block or declaration guarantees calling it at scope exit even on exception, compiling to try/finally. await using is its asynchronous counterpart with IAsyncDisposable for resources whose release is I/O. Implement the pattern fully when owning a resource: Dispose safe to repeat, use after disposal throwing ObjectDisposedException, and no finalizer except direct ownership of an unmanaged handle, rare with SafeHandle. For consumers the rule is simpler: every IDisposable you create is wrapped in using immediately, no taste exceptions.",
       "The Result pattern is an explicit alternative: a method returns Result<T> carrying success with a value or failure with a described error, forcing the return type to make callers face failure in ordinary code instead of an exception jump. It suits expected repeated business failure—input validation, insufficient balance, item not found in a search—where failure is a logic branch, not an accident, making error flow visible in signatures and composable. Exceptions remain for truly exceptional failure: collapsed infrastructure, programming defects, states the near caller can do nothing about. Randomly mixing both patterns in one codebase is worse than either disciplined; choose a documented rule: expected business failure is a result, system failure or defect is an exception, and keep it at layer boundaries.",
     ],
     sections: [
@@ -491,7 +491,7 @@ public readonly record struct Result<T>(bool IsSuccess, T? Value, string? Error)
         term: "IDisposable / using",
         definition: {
           ar: "عقد تحرير حتمي لمورد، و`using` يضمن استدعاءه عند خروج النطاق حتى مع استثناء.",
-          en: "A deterministic resource-release contract, with using guaranteeing its call at scope exit حتى عند الاستثناء.",
+          en: "A deterministic resource-release contract, with using guaranteeing its call at scope exit even on exception.",
         },
       },
       {
@@ -510,63 +510,32 @@ public readonly record struct Result<T>(bool IsSuccess, T? Value, string? Error)
       },
     ],
     playgroundMode: "readonly",
-    code: `// csharp-exceptions-disposal-demo.js
-// يحاكي معالجة catch محددة، ومرشحات بأسلوب when،
-// وتخلّصًا حتميًا (using ~ try/finally)، ونمط Result.
+    code: `// csharp-exceptions-disposal-demo.cs — ضع في Program.cs ثم dotnet run
+static double Divide(double a, double b) =>
+    b == 0 ? throw new ArgumentException("division by zero") : a / b;
 
-// معالجة محددة: فشل متوقع يحصل على افتراضي، وغيره يُغلَّف.
-function loadSetting(path, files) {
-  try {
-    if (!(path in files)) {
-      const err = new Error("not found: " + path);
-      err.name = "FileNotFoundException";
-      throw err;
-    }
-    return files[path];
-  } catch (err) {
-    if (err.name === "FileNotFoundException") {
-      console.log("No config yet; using default");
-      return "default-mode";
-    }
-    throw new Error("Cannot read config at " + path, { cause: err });
-  } finally {
-    console.log("config load attempted");
-  }
+try
+{
+    Console.WriteLine($"10/4 = {Divide(10, 4)}");
+    Console.WriteLine(Divide(1, 0));
 }
-console.log(loadSetting("missing.txt", {}));
+catch (ArgumentException ex)
+{
+    Console.WriteLine($"caught: {ex.Message}");
+}
+using var resource = new Resource(); // using يضمن التخلص عند نهاية النطاق
+Console.WriteLine("resource in use");
 
-// مرشح: عالج الكود العابر فقط، وغيره يواصل الصعود.
-function process(code) {
-  try {
-    throw new Error("failure-" + code);
-  } catch (err) {
-    if (code === 503) { // when (code == 503)
-      console.log("transient, will retry:", err.message);
-      return;
-    }
-    throw err;
-  }
+class Resource : IDisposable
+{
+    public void Dispose() => Console.WriteLine("resource disposed");
 }
-process(503);
 
-// using: التخلص مضمون بـfinally حتى عند الرمي.
-function withWriter(fn) {
-  const writer = { lines: [], disposed: false };
-  try { return fn(writer); }
-  finally { writer.disposed = true; console.log("writer disposed:", writer.disposed); }
-}
-withWriter((w) => w.lines.push("sanad"));
-
-// نمط Result: فشل عمل متوقع كقيمة.
-function withdraw(balance, amount) {
-  if (amount <= 0) return { ok: false, error: "Amount must be positive" };
-  if (amount > balance) return { ok: false, error: "Insufficient balance" };
-  return { ok: true, value: balance - amount };
-}
-const ok = withdraw(500, 120);
-console.log(ok.ok ? "new balance " + ok.value : ok.error);
-const denied = withdraw(500, 900);
-console.log(denied.ok ? "new balance " + denied.value : denied.error);`,
+// المخرج المتوقع:
+// 10/4 = 2.5
+// caught: division by zero
+// resource in use
+// resource disposed`,
     quiz: [
       {
         questionAr:
@@ -628,7 +597,7 @@ console.log(denied.ok ? "new balance " + denied.value : denied.error);`,
         optionsEn: [
           "Call GC.Collect() after each use",
           "Only enlarge the connection pool",
-          "Wrap the connection in using for deterministic release at scope exit حتى عند الاستثناء",
+          "Wrap the connection in using for deterministic release at scope exit even on exception",
           "Make the connection a shared static",
         ],
         answer: 2,
@@ -1176,61 +1145,24 @@ await Task.Delay(300);   // دع المعالج ينهي في هذا العرض`
       },
     ],
     playgroundMode: "readonly",
-    code: `// csharp-async-await-tasks-demo.js
-// يحاكي async/await محررًا الخيط، وWhenAll المتوازي،
-// والإلغاء التعاوني، والتزامن المحدود.
-
-const delay = (ms, signal) => new Promise((resolve, reject) => {
-  const timer = setTimeout(resolve, ms);
-  if (signal) signal.addEventListener("abort", () => {
-    clearTimeout(timer);
-    reject(new Error("OperationCanceled"));
-  }, { once: true });
-});
-
-async function fetchOne(name, ms, signal) {
-  await delay(ms, signal); // الخيط تحرر أثناء الانتظار
-  return name + "-data";
+    code: `// csharp-async-await-tasks-demo.cs — ضع في Program.cs ثم dotnet run
+static async Task<string> FetchAsync(string name, int delayMs)
+{
+    await Task.Delay(delayMs); // انتظار بلا حظر خيط
+    return $"{name} done";
 }
 
-async function main() {
-  // تسلسلي: الأزمنة تتجمع. متزامن: الأبطأ يفوز.
-  let start = Date.now();
-  await fetchOne("users", 60);
-  await fetchOne("orders", 60);
-  console.log("sequential ~" + (Date.now() - start) + "ms");
-
-  start = Date.now();
-  const results = await Promise.all([
-    fetchOne("users", 60), fetchOne("orders", 60), fetchOne("stock", 30),
-  ]);
-  console.log("concurrent:", results.join(","), "~" + (Date.now() - start) + "ms");
-
-  // إلغاء: الرمز يصل العملية الفعلية.
-  const controller = new AbortController();
-  setTimeout(() => controller.abort(), 40);
-  try {
-    await fetchOne("slow", 200, controller.signal);
-    console.log("completed");
-  } catch (err) {
-    console.log("cancelled cleanly:", err.message);
-  }
-
-  // بوابة تزامن محدود (نظير SemaphoreSlim): 2 كحد أقصى دفعة.
-  let running = 0, maxRunning = 0;
-  const queue = [];
-  async function gated(id) {
-    while (running >= 2) await new Promise((r) => queue.push(r));
-    running++; maxRunning = Math.max(maxRunning, running);
-    await delay(30);
-    running--;
-    const next = queue.shift(); if (next) next();
-    console.log("work", id, "done");
-  }
-  await Promise.all([1, 2, 3, 4, 5, 6].map(gated));
-  console.log("max concurrent:", maxRunning);
+var first = FetchAsync("first", 30);
+var second = FetchAsync("second", 10);
+string[] results = await Task.WhenAll(first, second); // توازي حقيقي
+foreach (string result in results)
+{
+    Console.WriteLine(result);
 }
-main();`,
+
+// المخرج المتوقع (بترتيب الإطلاق لا الانتهاء):
+// first done
+// second done`,
     quiz: [
       {
         questionAr:
@@ -1902,67 +1834,26 @@ Console.WriteLine($"median: {times[1]}ms (target < 2000ms)");
       },
     ],
     playgroundMode: "readonly",
-    code: `// csharp-unit-2-project-demo.js
-// يحاكي مشروع الوحدة: مبيعات بأسلوب record، تحليل بأسلوب LINQ،
-// جمع أخطاء الصفوف، الإلغاء، وفحوص قبول رقمية.
-
-// نماذج (record Sale) + تحقق يجمع أخطاء الصفوف.
-function parseRows(lines) {
-  const sales = [], errors = [];
-  lines.forEach((line, i) => {
-    const parts = line.split(",");
-    const qty = Number(parts[2]), price = Number(parts[3]);
-    if (parts.length !== 4 || !(qty > 0) || !(price >= 0)) {
-      errors.push("line " + (i + 1) + ": invalid row");
-      return;
-    }
-    sales.push({ category: parts[0], product: parts[1], qty, price,
-                 total: qty * price });
-  });
-  return { sales, errors };
-}
-const { sales, errors } = parseRows([
-  "Books,C# Guide,2,40", "Games,RPG,1,120",
-  "Books,LINQ Deep,1,60", "Broken,Row,0,10",
-]);
-console.log("sales:", sales.length, "row errors:", errors.length);
-
-// تحليل GroupBy بأسلوب LINQ، مجسّد مرة.
-function byCategory(rows) {
-  const groups = new Map();
-  for (const s of rows) {
-    if (!groups.has(s.category)) groups.set(s.category, []);
-    groups.get(s.category).push(s);
-  }
-  return [...groups.entries()]
-    .map(([category, items]) => ({
-      category,
-      total: items.reduce((a, s) => a + s.total, 0),
-      operations: items.length,
-    }))
-    .sort((a, b) => b.total - a.total);
-}
-for (const row of byCategory(sales)) {
-  console.log(row.category + ": " + row.total + " (" + row.operations + ")");
+    code: `// csharp-unit-2-project-demo.cs — نواة مكتبة معالجة البيانات
+// ضع في Program.cs ثم dotnet run
+var orders = new[]
+{
+    (Customer: "Sara", Amount: 120m),
+    (Customer: "Omar", Amount: 45m),
+    (Customer: "Sara", Amount: 80m),
+};
+var totals = orders
+    .GroupBy(o => o.Customer)
+    .Select(g => (Customer: g.Key, Total: g.Sum(o => o.Amount)))
+    .OrderByDescending(x => x.Total);
+foreach (var row in totals)
+{
+    Console.WriteLine($"{row.Customer}: {row.Total}");
 }
 
-// قبول رقمي: 100,000 صف حُلّلت، وسيط 3 تشغيلات.
-const cats = ["Books", "Games", "Music", "Tools"];
-const big = Array.from({ length: 100000 }, (_, i) => ({
-  category: cats[i % 4], product: "P" + (i % 500),
-  qty: (i % 5) + 1, price: 10 + (i % 90),
-  total: ((i % 5) + 1) * (10 + (i % 90)),
-}));
-byCategory(big); // إحماء
-const times = [];
-for (let run = 0; run < 3; run++) {
-  const start = Date.now();
-  byCategory(big);
-  times.push(Date.now() - start);
-}
-times.sort((a, b) => a - b);
-console.log("100k rows median ms:", times[1], "(target < 2000)");
-console.log("acceptance: tests>=18, coverage>=85%, ops constant, build clean");`,
+// المخرج المتوقع:
+// Sara: 200
+// Omar: 45`,
     quiz: [
       {
         questionAr:

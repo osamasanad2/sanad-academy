@@ -12,7 +12,7 @@ export const phpUnit1Part2Lessons: CourseLesson[] = [
     summaryEn:
       "Modern PHP logic: strict exhaustive match instead of loose fall-through switch, named, default, and variadic arguments, closures capturing their scope and terse arrow functions, and generators yielding lazy values in constant memory. These tools turn tangled procedural code into clear testable expressions and are the daily language of frameworks in routes, middleware, and queries.",
     duration: "85 دقيقة",
-    source: "https://www.php.net/manual/en/",
+    source: "https://www.php.net/manual/en/language.functions.php",
     prerequisitesAr: [
       "الأنواع الصارمة والمصفوفات من الدرس السابق.",
       "فكرة الدالة كقيمة من أي لغة حديثة.",
@@ -474,7 +474,7 @@ export const phpUnit1Part2Lessons: CourseLesson[] = [
     summaryEn:
       "The heart of modern PHP design: classes final by default in your thinking, promoted readonly properties, interfaces defining contracts injected through constructors, traits sharing horizontal behavior, backed enums carrying behavior, and abstract classes when needed. Here you move from scripts to testable, swappable design: program against an interface, inject from outside, and keep state immutable where possible.",
     duration: "85 دقيقة",
-    source: "https://www.php.net/manual/en/",
+    source: "https://www.php.net/manual/en/language.oop5.php",
     prerequisitesAr: [
       "التحكم والدوال والإغلاقات من الدرس السابق.",
       "فكرة الكلاس والكائن من أي لغة كائنية.",
@@ -931,7 +931,7 @@ export const phpUnit1Part2Lessons: CourseLesson[] = [
     summaryEn:
       "Mature error handling: typed exceptions in a clear hierarchy instead of ambiguous return values, try/catch/finally without silent swallowing, immutable DateTimeImmutable with explicit timezones, and files via streams and handles closed deterministically with traversal-safe paths. This layer separates demo-working code from production-surviving code at the first full disk or daylight-saving date.",
     duration: "85 دقيقة",
-    source: "https://www.php.net/manual/en/",
+    source: "https://www.php.net/manual/en/language.exceptions.php",
     prerequisitesAr: [
       "البرمجة الكائنية والواجهات من الدرس السابق.",
       "فكرة الاستثناء من أي لغة حديثة.",
@@ -1389,7 +1389,7 @@ export const phpUnit1Part2Lessons: CourseLesson[] = [
     summaryEn:
       "A unit project gathering the foundations into a small complete product: a command-line expense-tracker library—immutable value objects, category enums, domain exceptions, arrays with functional processing, immutable dates, and atomic JSON persistence—with Composer PSR-4 layout and a CLI entry point. Measurable acceptance criteria and a 60% unit gate before moving to the web and databases of unit two.",
     duration: "90 دقيقة",
-    source: "https://www.php.net/manual/en/",
+    source: "https://www.php.net/manual/en/tutorial.php",
     prerequisitesAr: [
       "دروس الوحدة الأولى الستة كلها.",
       "بنية مشروع `Composer` وخادم أو طرفية للتشغيل.",

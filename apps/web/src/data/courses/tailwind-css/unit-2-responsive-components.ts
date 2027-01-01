@@ -2036,6 +2036,17 @@ export const tailwindUnit2Lessons: CourseLesson[] = [
           en: "Random z-index 9999 on every sticky and popup: an endless layer war. Small layer system: nav 40, menus 50, modals 60, toasts 70.",
         },
       },
+      {
+        "kind": "security",
+        "title": {
+          "ar": "أمن وتجربة: النافذة المنبثقة تحبس التركيز ولا تحبس المستخدم",
+          "en": "Security and experience: a modal traps focus, not the user"
+        },
+        "body": {
+          "ar": "نافذة منبثقة تفتح دون نقل تركيز لوحة المفاتيح إليها تترك مستخدم قارئ الشاشة تائهًا في الصفحة الخلفية، ونافذة بلا مخرج واضح بلوحة المفاتيح تحبس من لا يستخدم فأرة. انقل التركيز لعنوان النافذة عند الفتح، وأعدْه لزر الفتح عند الإغلاق، واسمح بمفتاح Escape دائمًا. حوار تأكيد حذف بلا هذه الأساسيات خطر حقيقي لا مجرد إزعاج.",
+          "en": "A modal opening without moving keyboard focus into it leaves screen-reader users lost in the background page, and a modal with no clear keyboard exit traps anyone not using a mouse. Move focus to the modal title on open, return it to the opening button on close, and always allow the Escape key. A delete-confirmation dialog without these basics is a real hazard, not mere annoyance."
+        }
+      },
     ],
     exercises: [
       {
@@ -2407,6 +2418,17 @@ export const tailwindUnit2Lessons: CourseLesson[] = [
           ar: "رسالة خطأ حمراء بلا نص إصلاح وبلا ربط aria-describedby: المستخدم يعرف أن شيئًا خطأ ولا يعرف ما هو ولا كيف يصلحه.",
           en: "Red error with no fix text and no aria-describedby link: users know something is wrong, not what or how to fix it.",
         },
+      },
+      {
+        "kind": "security",
+        "title": {
+          "ar": "أمن وخصوصية: حقول كلمة المرور تحتاج إعدادات متصفح صحيحة",
+          "en": "Security and privacy: password fields need correct browser settings"
+        },
+        "body": {
+          "ar": "حقل كلمة مرور بنوع نصي عادي يعرض السر على الشاشة ويسمح للمتصفح بحفظه كنص عادي في الإكمال التلقائي. استخدم type=password دائمًا، وخاصية autocomplete المناسبة: current-password عند الدخول وnew-password عند التسجيل، حتى يديرها مدير كلمات المرور بأمان. التنسيق الجميل لا يعوّض حقلًا يسرّب سر صاحبه.",
+          "en": "A password field with plain text type shows the secret on screen and lets the browser save it as plain text in autocomplete. Always use type=password and the right autocomplete value: current-password for login and new-password for signup, so password managers handle it safely. Beautiful styling does not compensate for a field leaking its owner's secret."
+        }
       },
     ],
     exercises: [

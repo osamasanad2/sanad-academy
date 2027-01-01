@@ -139,7 +139,8 @@
     "lessonsCount": "{count} lecciones",
     "announcement": "{available} cursos disponibles ahora de una hoja de ruta de {total} cursos: empieza a aprender gratis",
     "coursesAvailableCount": "{available} de {total} disponibles",
-    "skipToContent": "Saltar al contenido"
+    "skipToContent": "Saltar al contenido",
+    "verifyCertificate": "Verificar un certificado"
   },
   "LanguageSwitcher": {
     "switchToEnglish": "Cambiar a inglés",
@@ -231,6 +232,9 @@
     "closeSidebar": "Contraer el menú del curso",
     "videoTitle": "Vídeo de la lección",
     "introVideoTitle": "Video introductorio del curso",
+    "introAboutTitle": "Sobre este curso",
+    "introLevelLabel": "¿Para quién es este curso?",
+    "introOutcomesLabel": "¿Qué aprenderás?",
     "videoScheduled": "Este video se publicará en YouTube el {date} a las {time} (hora de El Cairo) y el reproductor aparecerá aquí automáticamente.",
     "videoPlaylist": "Lista del curso en YouTube",
     "watchOnYoutube": "Ver en YouTube",
@@ -240,6 +244,8 @@
     "objectives": "Objetivos de aprendizaje",
     "prerequisites": "Requisitos previos",
     "codeExample": "Ejemplo comentado",
+    "exampleStandalone": "Se ejecuta por sí solo",
+    "exampleFragment": "Extracto arquitectónico / parte de un proyecto",
     "expectedOutput": "Salida esperada",
     "calloutNote": "Nota académica",
     "calloutTip": "Buena práctica",
@@ -424,7 +430,11 @@
     "continueWithGoogle": "Continuar con Google",
     "orContinueWithEmail": "o continuar con correo electrónico",
     "googleAuthFailedError": "No se pudo iniciar sesión con Google. Inténtalo de nuevo o usa tu correo electrónico.",
-    "genericError": "No se pudo completar tu solicitud. Inténtalo de nuevo."
+    "genericError": "No se pudo completar tu solicitud. Inténtalo de nuevo.",
+    "forgotPasswordLink": "¿Olvidaste tu contraseña?",
+    "emailNotVerifiedError": "Confirma tu correo desde el enlace enviado antes de iniciar sesión.",
+    "rateLimitedError": "Demasiados intentos. Espera un poco e inténtalo de nuevo.",
+    "verificationSentNotice": "Se envió un enlace de confirmación a tu correo. Confirma tu cuenta e inicia sesión."
   },
   "Footer": {
     "tagline": "Aprende programación paso a paso.",

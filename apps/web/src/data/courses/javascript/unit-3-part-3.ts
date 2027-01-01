@@ -420,7 +420,7 @@ ro.observe(box);`,
     summaryAr:
       "مشروع ختامي يجمع مفاهيم المتصفح والأمان في تطبيق حقيقي يعمل داخل المحرر: بناء DOM آمن بـ`createElement` و`textContent` (مقاوم لـXSS)، تفويض الأحداث بـ`data-action` و`closest()`، نماذج بـ`FormData` و`aria-live`، وحفظ آمن عبر `localStorage` مع بديل في الذاكرة داخل `iframe` المعزول.",
     summaryEn:
-      "A runnable capstone combining browser DOM and frontend security: zero-`innerHTML` آمن من XSS rendering with `createElement` + `textContent`, event delegation via `data-action` + `closest()`, `FormData` validation with `aria-live` announcements, and safe `localStorage` persistence with an in-memory fallback for sandboxed iframes.",
+      "A runnable capstone combining browser DOM and frontend security: zero-`innerHTML` safe from XSS rendering with `createElement` + `textContent`, event delegation via `data-action` + `closest()`, `FormData` validation with `aria-live` announcements, and safe `localStorage` persistence with an in-memory fallback for sandboxed iframes.",
     duration: "90 دقيقة",
     source:
       "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model",
@@ -876,9 +876,9 @@ ro.observe(box);`,
         ],
         answer: 3,
         explanationAr:
-          '`aria-live="polite"` يُنبّه التقنيات المساعدة عند تحديث محتوى العنصر دون مقاطعة المستخدم بعنف.',
+          '`aria-live="polite"` يُنبّه التقنيات المساعدة عند تحديث محتوى العنصر دون مقاطعة المستخدم بعنف. أما aria-hidden="true" فيخفي العداد عن قارئ الشاشة عكس المطلوب.',
         explanationEn:
-          '`aria-live="polite"` instructs assistive technologies to announce text updates when idle.',
+          '`aria-live="polite"` instructs assistive technologies to announce text updates when idle. aria-hidden="true" hides the counter from screen readers, the opposite of the goal.',
       },
     ],
   },

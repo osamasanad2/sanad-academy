@@ -1917,6 +1917,31 @@ export const ansibleUnit1Lessons: CourseLesson[] = [
             "TASK [Set SSH port] ************************************************************\nchanged: [web1]",
         },
       },
+      {
+        "title": {
+          "ar": "تطبيق عملي: مهمة تثبيت حزمة تصلح للتشغيل مئة مرة",
+          "en": "Hands-on: a package task safe to run a hundred times"
+        },
+        "paragraphs": {
+          "ar": [
+            "ثبات النتيجة عند التكرار (Idempotency) يعني أن تشغيل المهمة مرة أو مئة مرة يعطي الحالة نفسها دون أضرار متراكمة. تخيّل أنك تجهّز خادم ويب لمتجر صغير: تريد حزمة nginx مثبّتة وخدمتها تعمل. لو كتبت أمر تثبيت يدويًا في كل مرة لضيّعت وقتًا وربما كسرت إعدادًا، أما وحدة Ansible فتفحص الحالة الحالية أولًا ولا تغيّر إلا ما نقص.",
+            "اقرأ المثال سطرًا سطرًا: name يصف المهمة بلغة بشرية تظهر في التقرير. ansible.builtin.package وحدة مدمجة تثبّت الحزم بأداة نظام التشغيل نفسه. name: nginx اسم الحزمة، وstate: present تعني الحالة المطلوبة: موجودة، لا «ثبّتها الآن مهما كان». المهمة الثانية بالمنطق نفسه للخدمة: state: started وenabled: true أي تعمل الآن وتعمل بعد إعادة التشغيل. شغّل دفتر اللعب مرتين: أول مرة ترى changed، وثاني مرة ok بلا تغيير، وهذا هو الدليل العملي على الثبات."
+          ],
+          "en": [
+            "Idempotency means running a task once or a hundred times yields the same state with no accumulated damage. Imagine preparing a web server for a small shop: you want the nginx package installed and its service running. A manual install command every time wastes time and may break a setting, while an Ansible module checks the current state first and changes only what is missing.",
+            "Read line by line: name describes the task in human language shown in the report. ansible.builtin.package is a built-in module installing packages with the operating system's own tool. name: nginx is the package, and state: present is the desired state: present, not 'install it now whatever happens'. The second task applies the same logic to the service: state: started and enabled: true, meaning running now and after reboot. Run the playbook twice: first you see changed, second ok with no change. That is the practical proof of idempotency."
+          ]
+        },
+        "code": {
+          "language": "yaml",
+          "snippet": "# تجهيز خادم ويب: الحالة المطلوبة لا خطوات عمياء\n- name: تثبيت خادم الويب nginx\n  ansible.builtin.package:\n    name: nginx        # اسم الحزمة\n    state: present     # الحالة المطلوبة: موجودة\n\n- name: تشغيل الخدمة وتفعيلها عند الإقلاع\n  ansible.builtin.service:\n    name: nginx\n    state: started     # تعمل الآن\n    enabled: true      # وتعمل بعد إعادة التشغيل",
+          "explanation": {
+            "ar": "مهمتان تصفان الحالة النهائية المطلوبة، فلا تغيير في التشغيل الثاني إن تحققت الحالة.",
+            "en": "Two tasks describing the desired end state, so a second run changes nothing once the state holds."
+          },
+          "expectedOutput": "TASK [تثبيت خادم الويب nginx]  ok   (التشغيل الثاني: لا تغيير)\nTASK [تشغيل الخدمة]           ok"
+        }
+      },
     ],
     tables: [
       {

@@ -1,3 +1,4 @@
+import { dayZeroInteractives } from "@/data/courses/day-zero/interactives";
 import type { LocalizedText } from "@/data/course-types";
 import { appsSecInteractives } from "@/data/lesson-interactives-apps-sec";
 import { cyberWebReviewInteractives } from "@/data/lesson-interactives-cyber-web-review";
@@ -103,6 +104,7 @@ import { platformEngineeringLessonInteractives } from "@/data/courses/platform-e
 import { aiSafetyEthicsLessonInteractives } from "@/data/courses/ai-safety-ethics/interactives";
 import { redTeamLessonInteractives } from "@/data/courses/red-team/interactives";
 import { englishForAiLessonInteractives } from "@/data/courses/english-for-ai/interactives";
+import { wave2Interactives } from "@/data/lesson-interactives-wave2";
 
 /**
  * Interactive lesson visuals registry.
@@ -4480,6 +4482,7 @@ const ccnpCampus: LessonInteractive = {
   ],
 };
 export const lessonInteractives: Record<string, LessonInteractive> = {
+  ...dayZeroInteractives,
   ...backendInteractives,
   "networking-fundamentals/osi-tcp-ip-layers": osi,
   "networking-fundamentals/networking-mental-model": packetJourney,
@@ -4588,6 +4591,7 @@ export function getLessonInteractive(
   const key = `${courseSlug}/${lessonSlug}`;
   return (
     lessonInteractives[key] ??
+    dayZeroInteractives[key] ??
     appsSecInteractives[key] ??
     backendInteractives[key] ??
     webFrameworkInteractives[key] ??
@@ -4659,6 +4663,7 @@ export function getLessonInteractive(
     iamLessonInteractives[key] ??
     webPerformanceInteractives[key] ??
     nestjsLessonInteractives[key] ??
+    wave2Interactives[key] ??
     legacyLessonInteractives[key]
   );
 }

@@ -634,6 +634,17 @@ export const businessIntelligenceUnit3Lessons: CourseLesson[] = [
           en: "Untested numbers decide management.",
         },
       },
+      {
+        "kind": "security",
+        "title": {
+          "ar": "أمن وخصوصية: التقرير المجدول بالبريد نسخة خارج السيطرة",
+          "en": "Security and privacy: a scheduled emailed report is a copy outside your control"
+        },
+        "body": {
+          "ar": "كل تقرير يُرسل بالبريد يصبح نسخة تعيش في صناديق بريد وأجهزة لا تتحكم بها، وقد يُعاد توجيهه بضغطة. قبل الجدولة: اسأل هل يحتاج المستقبِل الأرقام التفصيلية أم ملخصًا، وفضّل رابطًا لتقرير محمي بصلاحيات على مرفق كامل، وراجع قائمة المستقبِلين عند تغيّر الأدوار. البيانات التي غادرت لا تعود.",
+          "en": "Every emailed report becomes a copy living in inboxes and devices you do not control, forwardable with one click. Before scheduling: ask whether the recipient needs detailed numbers or a summary, prefer a link to a permission-protected report over a full attachment, and review recipient lists when roles change. Data that has left does not come back."
+        }
+      },
     ],
     exercises: [
       {

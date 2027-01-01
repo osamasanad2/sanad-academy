@@ -438,62 +438,29 @@ git remote -v`,
       },
     ],
     playgroundMode: "readonly",
-    code: `// git-remotes-github-demo.js
-// يحاكي تباعد محلي/بعيد: fetch يحرك لقطة التتبع
-// فقط؛ الدفع يُقبل كتقدم سريع فقط.
-
-function makeRepo(name) {
-  return { name: name, commits: [], parent: {} };
-}
-function commit(repo, id, parentId) {
-  repo.commits.push(id);
-  repo.parent[id] = parentId || null;
-}
-function isAncestor(repo, maybeAncestor, id) {
-  let cur = id;
-  while (cur) {
-    if (cur === maybeAncestor) return true;
-    cur = repo.parent[cur];
-  }
-  return false;
-}
-
-const remote = makeRepo("origin");
-const local = makeRepo("local");
-commit(remote, "A", null); commit(remote, "B", "A");
-commit(local, "A", null); commit(local, "B", "A");
-
-let originMain = "B"; // لقطة تتبع بعد الاستنساخ
-let localMain = "B";
-
-// زميل يدفع C للبعيد؛ خريطتنا قديمة حتى fetch.
-commit(remote, "C", "B");
-console.log("Before fetch, status thinks: up to date (stale map)");
-originMain = "C"; // git fetch: اللقطة فقط تتحرك
-console.log("After fetch: local main=" + localMain + " origin/main=" + originMain + " -> behind 1");
-
-// نلتزم D محليًا دون دمج C: تباعد.
-commit(local, "D", "B"); localMain = "D";
-console.log("After local commit D: ahead 1, behind 1 (diverged)");
-
-function tryPush() {
-  const remoteTip = remote.commits[remote.commits.length - 1];
-  if (isAncestor(local, remoteTip, localMain) || remoteTip === localMain) {
-    console.log("push accepted (fast-forward) -> origin/main=" + localMain);
-    originMain = localMain;
-    return true;
-  }
-  console.log("push REJECTED (non-fast-forward): remote has " + remoteTip + " not in our history");
-  return false;
-}
-tryPush();
-
-// ادمج C في السجل المحلي، ثم الدفع ينجح.
-commit(local, "M", "D"); local.parent["M2"] = "C"; localMain = "M";
-console.log("Merged origin/main locally (merge commit M), now testing push again:");
-const remoteTip2 = remote.commits[remote.commits.length - 1];
-console.log("Remote tip " + remoteTip2 + " is now incorporated -> push would fast-forward.");
-console.log("Lesson: fetch updates the map, push publishes only fast-forwards.");`,
+    code: `#!/usr/bin/env bash
+set -euo pipefail
+work="$(mktemp -d)"; cd "$work"
+git init -q -b main
+git config user.name "Sanad Learner"; git config user.email "learner@example.com"
+# محاكاة بعيد محلي: مستودع bare يعمل كأنه GitHub دون شبكة
+git init -q --bare -b main "$work-remote.git"
+echo "v1" > f.txt; git add .; git commit -qm "v1"
+git remote add origin "$work-remote.git"
+git push -q -u origin main
+git clone -q "$work-remote.git" "$work-teammate"
+cd "$work-teammate"
+git config user.name "Teammate"; git config user.email "mate@example.com"
+echo "v2" >> f.txt; git add .; git commit -qm "v2 from teammate"; git push -q
+cd "$work"
+git fetch -q origin
+git log --oneline HEAD..origin/main --format="%s"   # ما عند البعيد وليس عندك
+git pull -q
+cat f.txt
+# المخرج المتوقع:
+# v2 from teammate
+# v1
+# v2`,
     quiz: [
       {
         questionAr:
@@ -1050,48 +1017,20 @@ git push origin main`,
       },
     ],
     playgroundMode: "readonly",
-    code: `// git-pull-requests-reviews-demo.js
-// يحاكي بوابة PR: قواعد الحماية تقرر قابلية الدمج،
-// واستراتيجيات الدمج الثلاث تنتج سجلات مختلفة.
-
-const pr = {
-  title: "Rate-limit login attempts",
-  commits: ["wip", "fix tests", "address review", "polish"],
-  approvals: 1,
-  checks: { build: "pass", test: "pass", lint: "pass" },
-  codeOwnerApproved: true,
-  unresolvedBlocking: 0,
-};
-const protection = { requiredApprovals: 1, requiredChecks: ["build", "test"], requireCodeOwner: true };
-
-function mergeable(pr, protection) {
-  const reasons = [];
-  if (pr.approvals < protection.requiredApprovals) reasons.push("needs more approvals");
-  for (const name of protection.requiredChecks) {
-    if (pr.checks[name] !== "pass") reasons.push("check " + name + " is not green");
-  }
-  if (protection.requireCodeOwner && !pr.codeOwnerApproved) reasons.push("code owner approval missing");
-  if (pr.unresolvedBlocking > 0) reasons.push(pr.unresolvedBlocking + " blocking thread(s) unresolved");
-  return reasons;
-}
-
-console.log("PR: " + pr.title + " (" + pr.commits.length + " commits)");
-let reasons = mergeable(pr, protection);
-console.log(reasons.length === 0 ? "Gate: MERGEABLE" : "Gate: BLOCKED - " + reasons.join("; "));
-
-const strategies = {
-  "merge commit": pr.commits.length + 1,
-  "squash": 1,
-  "rebase merge": pr.commits.length,
-};
-for (const name of Object.keys(strategies)) {
-  console.log(name + " -> adds " + strategies[name] + " commit(s) to main");
-}
-
-pr.checks.test = "fail";
-reasons = mergeable(pr, protection);
-console.log("After test turns red: BLOCKED - " + reasons.join("; "));
-console.log("Lesson: protection turns team agreements into system rules.");`,
+    code: `#!/usr/bin/env bash
+set -euo pipefail
+work="$(mktemp -d)"; cd "$work"
+git init -q -b main
+git config user.name "Sanad Learner"; git config user.email "learner@example.com"
+echo "base" > app.txt; git add .; git commit -qm "base"
+git switch -qc fix-typo
+echo "fixed" > app.txt; git add .; git commit -qm "fix: correct greeting"
+# ما يراه المراجع في طلب السحب: الالتزامات والفرق عن الأساس
+git log --oneline main..fix-typo --format="%s"
+git diff main...fix-typo --stat --format="" | head -n 1
+# المخرج المتوقع:
+# fix: correct greeting
+#  app.txt | 2 +-`,
     quiz: [
       {
         questionAr:
@@ -1629,53 +1568,24 @@ git commit`,
       },
     ],
     playgroundMode: "readonly",
-    code: `// git-conflicts-resolution-demo.js
-// يحلّل علامات التعارض ويدمج نيتين بقصد:
-// احتفظ بالحد المتفق عليه وتعليق التبرير معًا.
-
-const conflicted = [
-  "const LIMIT = 5;",
-  "<<<<<<< HEAD",
-  "const LIMIT = 3;",
-  "||||||| base",
-  "const LIMIT = 5;",
-  "=======",
-  "const LIMIT = 10; // raised after load test",
-  ">>>>>>> feature/raise-limit",
-  "module.exports = LIMIT;",
-].join("\\n");
-
-function parseConflict(text) {
-  const lines = text.split("\\n");
-  const parts = { ours: [], base: [], theirs: [], clean: [] };
-  let mode = "clean";
-  for (const line of lines) {
-    if (line.startsWith("<<<<<<<")) { mode = "ours"; continue; }
-    if (line.startsWith("|||||||")) { mode = "base"; continue; }
-    if (line.startsWith("=======")) { mode = "theirs"; continue; }
-    if (line.startsWith(">>>>>>>")) { mode = "clean"; continue; }
-    parts[mode].push(line);
-  }
-  return parts;
-}
-
-const parts = parseConflict(conflicted);
-console.log("Ours:   " + parts.ours.join(" "));
-console.log("Base:   " + parts.base.join(" "));
-console.log("Theirs: " + parts.theirs.join(" "));
-console.log("Intent A: stricter limit. Intent B: load-tested raise with reason.");
-
-// حل يدمج النيات: قيمة 5 متفق عليها محفوظة صراحة،
-// تبرير محفوظ، قرار موثق في تعليق.
-const resolved = [
-  "// متفق عليه في المراجعة: احتفظ بـ5 حتى يُعاد اختبار الحمل.
-  "const LIMIT = 5; // raised value pending load-test repeat",
-  "module.exports = LIMIT;",
-].join("\\n");
-console.log("Resolved file:");
-console.log(resolved);
-console.log("Markers left: " + (resolved.includes("<<<<<<<") ? "YES - BUG" : "none"));
-console.log("Lesson: a conflict is a question; answer by merging intents.");`,
+    code: `#!/usr/bin/env bash
+set -euo pipefail
+work="$(mktemp -d)"; cd "$work"
+git init -q -b main
+git config user.name "Sanad Learner"; git config user.email "learner@example.com"
+echo "color: blue" > style.txt; git add .; git commit -qm "base color"
+git switch -qc theme
+echo "color: green" > style.txt; git add .; git commit -qm "green theme"
+git switch -q main
+echo "color: red" > style.txt; git add .; git commit -qm "red theme"
+git merge theme >/dev/null 2>&1 || true          # تعارض متوقع: السطر نفسه تغير في الطرفين
+grep -c "^<<<<<<<" style.txt     # علامة بداية التعارض
+echo "color: purple" > style.txt # قرار بشري واعٍ
+git add style.txt; git commit -qm "merge theme: choose purple"
+cat style.txt
+# المخرج المتوقع:
+# 1
+# color: purple`,
     quiz: [
       {
         questionAr:
@@ -2203,49 +2113,23 @@ git push --force-with-lease origin feature/login`,
       },
     ],
     playgroundMode: "readonly",
-    code: `// git-rebase-history-rewriting-demo.js
-// يحاكي إعادة تشغيل rebase: الالتزامات تحصل معرّفات جديدة على قاعدة جديدة،
-// والقاعدة الذهبية تمنع إعادة كتابة سجل منشور.
-
-function replay(commits, newBase) {
-  let parent = newBase;
-  const result = [];
-  for (const c of commits) {
-    const newId = c.id + "'"; // أب جديد -> معرّف جديد
-    result.push({ id: newId, parent: parent, message: c.message });
-    parent = newId;
-  }
-  return result;
-}
-
-const main = ["A", "B", "C"]; // C وصل بينما عملنا
-const feature = [
-  { id: "D", message: "feat: login form" },
-  { id: "E", message: "fix: typo" },
-  { id: "F", message: "feat: rate limit" },
-];
-console.log("Before: main A-B, feature D-E-F branched from B, main moved to C");
-const rebased = replay(feature, "C");
-console.log("After rebase onto C:");
-for (const c of rebased) console.log("  " + c.id + " parent=" + c.parent + " " + c.message);
-console.log("Identifiers changed because parents changed; content preserved.");
-
-// تنظيف تفاعلي: اطوِ إصلاح الخطأ المطبعي في أصله.
-const cleaned = rebased.filter((c) => c.message !== "fix: typo");
-console.log("After interactive fixup: " + cleaned.map((c) => c.id).join(" -> "));
-
-// فحص القاعدة الذهبية.
-function mayRewrite(branch, published, dependents) {
-  if (published && dependents > 0) {
-    console.log(branch + ": FORBIDDEN to rewrite (published, " + dependents + " dependent(s))");
-    return false;
-  }
-  console.log(branch + ": rewriting allowed (private draft history)");
-  return true;
-}
-mayRewrite("feature/login", false, 0);
-mayRewrite("main", true, 12);
-console.log("Push rewritten private branch only with --force-with-lease.");`,
+    code: `#!/usr/bin/env bash
+set -euo pipefail
+work="$(mktemp -d)"; cd "$work"
+git init -q -b main
+git config user.name "Sanad Learner"; git config user.email "learner@example.com"
+echo "base" > f.txt; git add .; git commit -qm "base"
+git switch -qc feature
+echo "feat" > feat.txt; git add .; git commit -qm "feature work"
+git switch -q main
+echo "main" > main.txt; git add .; git commit -qm "main work"
+git switch -q feature
+git rebase -q main               # إعادة تشغيل التزامك فوق أحدث main
+git log --oneline --reverse --format="%s"
+# المخرج المتوقع: تاريخ خطي نظيف
+# base
+# main work
+# feature work`,
     quiz: [
       {
         questionAr:

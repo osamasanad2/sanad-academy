@@ -11,7 +11,7 @@ export const linearAlgebraUnit2Part1Lessons: CourseLesson[] = [
     summaryEn:
       "A vector space is a set closed under addition and scalar multiplication; a subspace inherits the structure. You learn closure conditions, the subspace test, and examples from lines and planes through the origin to function and data spaces.",
     duration: "85 دقيقة",
-    source: "https://textbooks.math.gatech.edu/ila/",
+    source: "https://textbooks.math.gatech.edu/ila/subspaces.html",
     prerequisitesAr: ["الوحدة الأولى: المتجهات والتركيب الخطي والأنظمة."],
     prerequisitesEn: ["Unit one: vectors, linear combinations, and systems."],
     objectivesAr: [
@@ -422,7 +422,7 @@ export const linearAlgebraUnit2Part1Lessons: CourseLesson[] = [
     summaryEn:
       "Span is everything a set's combinations reach; linear independence is absence of redundancy; a basis is an independent set spanning the whole space, fixing dimension. You learn testing independence by elimination, building a basis, and coordinates relative to it.",
     duration: "90 دقيقة",
-    source: "https://textbooks.math.gatech.edu/ila/",
+    source: "https://textbooks.math.gatech.edu/ila/linear-independence.html",
     prerequisitesAr: ["الدرس السابق: الفضاءات الجزئية والإغلاق."],
     prerequisitesEn: ["Previous lesson: subspaces and closure."],
     objectivesAr: [
@@ -839,7 +839,7 @@ export const linearAlgebraUnit2Part1Lessons: CourseLesson[] = [
     summaryEn:
       "A matrix's rank is its column-space dimension and pivot count; nullity completes it by the rank-nullity theorem. You learn the four fundamental subspaces, their orthogonality relations, and diagnosing system solutions with them.",
     duration: "95 دقيقة",
-    source: "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    source: "https://textbooks.math.gatech.edu/ila/rank-thm.html",
     prerequisitesAr: ["الدرسان السابقان: الفضاءات الجزئية والأساس والبعد."],
     prerequisitesEn: ["Previous lessons: subspaces, basis, and dimension."],
     objectivesAr: [
@@ -1257,7 +1257,7 @@ export const linearAlgebraUnit2Part1Lessons: CourseLesson[] = [
     summaryEn:
       "A linear transformation preserves addition and scaling and is represented by a matrix whose columns are basis-vector images. You learn rotation, reflection, shear, and projection, composing transformations, and kernel and image.",
     duration: "90 دقيقة",
-    source: "https://textbooks.math.gatech.edu/ila/",
+    source: "https://textbooks.math.gatech.edu/ila/linear-transformations.html",
     prerequisitesAr: ["الدروس السابقة: ضرب المصفوفات والأساس والرتبة."],
     prerequisitesEn: [
       "Previous lessons: matrix multiplication, basis, and rank.",

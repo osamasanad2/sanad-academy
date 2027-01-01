@@ -80,15 +80,16 @@ export const dataAnalysisUnit2Part2Lessons: CourseLesson[] = [
         ],
         code: {
           language: "python",
-          snippet: `import pandas as pd
+          snippet: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import pandas as pd
 
 revenue = pd.Series([80, 90, 100, 110, 120, 130, 140, 900], dtype=float)
 print("mean", revenue.mean(), "median", revenue.median())
 print("std", round(revenue.std(), 1),
       "iqr", revenue.quantile(0.75) - revenue.quantile(0.25))
 print("p95", round(revenue.quantile(0.95), 1))
-print("cv", round(revenue.std() / revenue.mean(), 2))`,
-          explanation: p(
+print("cv", round(revenue.std() / revenue.mean(), 2))`,          explanation: p(
             "متوسط 209 ووسيط 115: شاذ واحد يروي قصة الانتشار كله.",
             "Mean 209 vs median 115: one outlier tells the whole spread story.",
           ),
@@ -157,12 +158,7 @@ print("cv", round(revenue.std() / revenue.mean(), 2))`,
         ],
         code: {
           language: "python",
-          snippet: `import pandas as pd
-
-delivery = pd.Series([1, 1, 2, 2, 2, 3, 3, 4, 6, 12], dtype=float)
-for q in [0.5, 0.9, 0.95]:
-    print(int(q * 100), delivery.quantile(q))
-print("mean", delivery.mean())`,
+          snippet: "# التثبيت مرة واحدة / Install once: pip install pandas\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables\nimport pandas as pd\n\ndelivery = pd.Series([1, 1, 2, 2, 2, 3, 3, 4, 6, 12], dtype=float)\nfor q in [0.5, 0.9, 0.95]:\n    print(int(q * 100), round(delivery.quantile(q), 1))\nprint(\"mean\", delivery.mean())",
           explanation: p(
             "متوسط 3.6 يخفي أن عُشر الطلبات يتجاوز 6 أيام تقريبًا.",
             "Mean 3.6 hides that a tenth of orders exceed roughly 6 days.",
@@ -240,7 +236,9 @@ print("mean", delivery.mean())`,
         ),
         solution: {
           language: "python",
-          code: `import pandas as pd
+          code: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import pandas as pd
 
 delivery = pd.Series([1, 2, 2, 3, 3, 3, 4, 5, 7, 14], dtype=float)
 q1, median, q3, p95 = delivery.quantile([0.25, 0.5, 0.75, 0.95])
@@ -271,7 +269,9 @@ print("Typical delivery 3 days, middle half within IQR, tail reaches about 11 da
         ),
         solution: {
           language: "python",
-          code: `import pandas as pd
+          code: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import pandas as pd
 
 revenue = pd.Series([900, 1100, 1000, 1300, 700], dtype=float)
 orders = pd.Series([90, 95, 92, 98, 88], dtype=float)
@@ -333,7 +333,9 @@ print("orders cv", round(orders.std() / orders.mean(), 3))`,
         "Min, quartile, median, quartile, max.",
       ],
     ],
-    code: `# Sanad Academy — Data Analysis demo: centre, spread, tail
+    code: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+# Sanad Academy — Data Analysis demo: centre, spread, tail
 import pandas as pd
 
 revenue = pd.Series([80, 90, 100, 110, 120, 900], dtype=float)
@@ -499,7 +501,9 @@ print("p95", revenue.quantile(0.95))`,
         ],
         code: {
           language: "python",
-          snippet: `import pandas as pd
+          snippet: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import pandas as pd
 
 delivery = pd.Series([1, 1, 2, 2, 2, 3, 3, 4, 6, 14], dtype=float)
 print("mean", delivery.mean(), "median", delivery.median())
@@ -573,7 +577,9 @@ print("mean - 2std", round(delivery.mean() - 2 * delivery.std(), 1))`,
         ],
         code: {
           language: "python",
-          snippet: `import pandas as pd
+          snippet: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import pandas as pd
 
 df = pd.DataFrame({
     "discount_pct": [0, 5, 10, 15, 20, 25, 30],
@@ -585,7 +591,7 @@ print("spearman", round(df["discount_pct"].corr(df["order_value"], method="spear
             "مصاحبة طردية قوية، لكنها لا تثبت أن الخصم سبب كبر الطلب.",
             "Strong positive association, but it does not prove discount causes bigger orders.",
           ),
-          expectedOutput: "pearson 0.991\nspearman 1.0",
+          expectedOutput: "pearson 0.985\nspearman 1.0",
         },
         callout: {
           kind: "security",
@@ -652,7 +658,9 @@ print("spearman", round(df["discount_pct"].corr(df["order_value"], method="spear
         ),
         solution: {
           language: "python",
-          code: `import pandas as pd
+          code: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import pandas as pd
 
 wait = pd.Series([2, 3, 3, 4, 4, 5, 6, 8, 15, 40], dtype=float)
 print(wait.mean(), wait.median(), round(wait.skew(), 2))
@@ -685,7 +693,9 @@ print("Right-skewed: describe with median and percentiles, not mean +- std.")`,
         ),
         solution: {
           language: "python",
-          code: `import pandas as pd
+          code: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import pandas as pd
 
 df = pd.DataFrame({
     "x": [1, 2, 3, 4, 5, 6],
@@ -749,7 +759,9 @@ print("spearman", round(df["x"].corr(df["y"], method="spearman"), 3))`,
         "A variable affecting both sides, creating spurious correlation.",
       ],
     ],
-    code: `# Sanad Academy — Data Analysis demo: shape and correlation
+    code: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+# Sanad Academy — Data Analysis demo: shape and correlation
 import pandas as pd
 
 df = pd.DataFrame({
@@ -914,7 +926,9 @@ print("skew", round(df["order_value"].skew(), 2))`,
         ],
         code: {
           language: "python",
-          snippet: `import matplotlib
+          snippet: `# التثبيت مرة واحدة / Install once: pip install matplotlib pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: print a text chart to the terminal
+import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
@@ -994,7 +1008,9 @@ print(revenue.index.tolist(), revenue.values.tolist())`,
         ],
         code: {
           language: "python",
-          snippet: `import matplotlib
+          snippet: `# التثبيت مرة واحدة / Install once: pip install matplotlib pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: print a text chart to the terminal
+import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
@@ -1082,7 +1098,9 @@ print("growth Jul->Nov %", round(100 * (monthly.iloc[-1] / monthly.iloc[0] - 1),
         ),
         solution: {
           language: "python",
-          code: `import matplotlib
+          code: `# التثبيت مرة واحدة / Install once: pip install matplotlib pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: print a text chart to the terminal
+import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
@@ -1181,7 +1199,9 @@ print("Fix: bar axis starts at 0; lengths then match values.")`,
         "Two axes that can manufacture fake synchrony.",
       ],
     ],
-    code: `# Sanad Academy — Data Analysis demo: honest sorted bars
+    code: `# التثبيت مرة واحدة / Install once: pip install matplotlib pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: print a text chart to the terminal
+# Sanad Academy — Data Analysis demo: honest sorted bars
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt

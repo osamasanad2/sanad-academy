@@ -1120,9 +1120,9 @@ export class SignupFormDemoComponent {
         ],
         answer: 0,
         explanationAr:
-          '`aria-invalid` يبيّن حالة الخطأ، و`aria-describedby` يربط الحقل بنص الخطأ، و`role="alert"` يعلنه فور ظهوره.',
+          '`aria-invalid` يبيّن حالة الخطأ، و`aria-describedby` يربط الحقل بنص الخطأ، و`role="alert"` يعلنه فور ظهوره. أما placeholder وحده فيختفي عند الكتابة ولا يربط الخطأ بالحقل برمجيًا.',
         explanationEn:
-          '`aria-invalid` marks the field invalid, `aria-describedby` links the explanation, and `role="alert"` announces it immediately.',
+          '`aria-invalid` marks the field invalid, `aria-describedby` links the explanation, and `role="alert"` announces it immediately. A placeholder alone vanishes while typing and never programmatically links the error to the field.',
       },
       {
         questionAr:

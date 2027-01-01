@@ -139,7 +139,8 @@
     "lessonsCount": "{count} leçons",
     "announcement": "{available} cours disponibles dès maintenant sur une feuille de route de {total} cours — commence à apprendre gratuitement",
     "coursesAvailableCount": "{available} sur {total} disponibles",
-    "skipToContent": "Aller au contenu"
+    "skipToContent": "Aller au contenu",
+    "verifyCertificate": "Vérifier un certificat"
   },
   "LanguageSwitcher": {
     "switchToEnglish": "Passer à l'anglais",
@@ -231,6 +232,9 @@
     "closeSidebar": "Réduire le menu du cours",
     "videoTitle": "Vidéo de la leçon",
     "introVideoTitle": "Vidéo d'introduction du cours",
+    "introAboutTitle": "À propos de ce cours",
+    "introLevelLabel": "À qui s’adresse ce cours ?",
+    "introOutcomesLabel": "Qu’allez-vous apprendre ?",
     "videoScheduled": "Cette vidéo sera publiée sur YouTube le {date} à {time} (heure du Caire) et le lecteur apparaîtra ici automatiquement.",
     "videoPlaylist": "Playlist du cours sur YouTube",
     "watchOnYoutube": "Regarder sur YouTube",
@@ -240,6 +244,8 @@
     "objectives": "Objectifs d'apprentissage",
     "prerequisites": "Prérequis",
     "codeExample": "Exemple annoté",
+    "exampleStandalone": "S'exécute seul",
+    "exampleFragment": "Extrait architectural / partie d'un projet",
     "expectedOutput": "Sortie attendue",
     "calloutNote": "Note académique",
     "calloutTip": "Bonne pratique",
@@ -424,7 +430,11 @@
     "continueWithGoogle": "Continuer avec Google",
     "orContinueWithEmail": "ou continuer avec l'e-mail",
     "googleAuthFailedError": "Impossible de se connecter avec Google. Réessaie ou utilise ton e-mail.",
-    "genericError": "Impossible de traiter ta demande. Réessaie."
+    "genericError": "Impossible de traiter ta demande. Réessaie.",
+    "forgotPasswordLink": "Mot de passe oublié ?",
+    "emailNotVerifiedError": "Confirmez votre e-mail via le lien envoyé avant de vous connecter.",
+    "rateLimitedError": "Trop de tentatives. Attendez un peu puis réessayez.",
+    "verificationSentNotice": "Un lien de confirmation a été envoyé à votre e-mail. Confirmez votre compte puis connectez-vous."
   },
   "Footer": {
     "tagline": "Apprends la programmation une étape à la fois.",

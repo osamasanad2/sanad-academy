@@ -13,7 +13,7 @@ export const ccnaUnit4Part1Lessons: CourseLesson[] = [
       "How a whole private network exits through one public address: inside local/global and outside, static NAT for a published server, dynamic pools, PAT with ports for thousands of sessions, reading the translation table, and application-breaking and false-security risks.",
     duration: "75 دقيقة",
     source:
-      "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
+      "https://www.rfc-editor.org/rfc/rfc3022",
     prerequisitesAr: ["دروس العنونة الخاصة والتوجيه والافتراضي السابقة."],
     prerequisitesEn: [
       "Previous private addressing, routing, and default lessons.",
@@ -202,6 +202,31 @@ export const ccnaUnit4Part1Lessons: CourseLesson[] = [
             ar: "إخفاء عرضي لا يغني جدارًا وسياسة وفحصًا.",
             en: "Incidental hiding never replaces firewall/policy/inspection.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "PAT بالأرقام: كم جلسة يحمل عنوان عام واحد؟",
+          en: "PAT by numbers: how many sessions can one public address carry?",
+        },
+        paragraphs: {
+          ar: [
+            "PAT يميّز الجلسات برقم المنفذ، والمنافذ المتاحة نظريًا نحو 64512 منفذًا لكل عنوان عام لكل بروتوكول ووجهة. شركة بخمسمئة موظف لكل منهم عشرون جلسة متزامنة تحتاج عشرة آلاف منفذ، فيكفي عنوان واحد نظريًا، لكن تطبيقات كثيرة تفتح جلسات أكثر ومهلات إغلاق تحجز المنافذ، فتراقب جدول الترجمة وتضيف عناوين لمجموعة PAT قبل النفاد. في الكود حساب بسيط يربط الموظفين والجلسات بالمنافذ المطلوبة ونسبة الاستخدام.",
+            "وتشخيص NAT بترتيب: هل تصل الحزمة للموجه؟ هل تطابق قائمة السماح الداخلية؟ هل يوجد عنوان أو منفذ متاح في المجموعة؟ وهل يعود الرد بمسار صحيح؟ أوامر show ip nat translations وstatistics تجيب عن الجدول والنفاد، وdebug بحذر في مختبر فقط لأنه يثقل المعالج إنتاجيًا. وخادم منشور بـNAT ثابت يثبّت عنوانه الداخلي والعام، مع قائمة وصول تفتح منفذ الخدمة فقط؛ ترجمة بلا ترشيح تعرّض الخادم كله للإنترنت.",
+          ],
+          en: [
+            "PAT distinguishes sessions by port number, with theoretically about 64,512 ports per public address per protocol and destination. A company of five hundred employees each with twenty concurrent sessions needs ten thousand ports, so one address suffices theoretically, but many applications open more sessions and close timeouts hold ports, so you monitor the translation table and add addresses to the PAT pool before exhaustion. The code's simple calculation links employees and sessions to required ports and utilization ratio.",
+            "NAT diagnosis in order: does the packet reach the router? Does it match the inside allow list? Is an address or port available in the pool? Does the reply return by a correct path? The show ip nat translations and statistics commands answer about table and exhaustion, and debug is used carefully in a lab only because it burdens the CPU in production. A server published with static NAT pins its inside and public addresses, with an access list opening only the service port; translation without filtering exposes the whole server to the internet.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "employees, sessions_each = 500, 20\nneeded = employees * sessions_each\nports_available = 65536 - 1024  # unprivileged ports\nprint(\"sessions needed:\", needed)\nprint(\"ports per public IP:\", ports_available)\nprint(\"utilization:\", f\"{needed/ports_available:.0%}\")\nprint(\"public IPs recommended (50% headroom):\",\n      -(-needed // (ports_available // 2)))",
+          explanation: {
+            ar: "عشرة آلاف جلسة تستهلك سدس منافذ عنوان واحد تقريبًا، والتخطيط بهامش نصف السعة يوصي بعنوان واحد مع مراقبة نمو الجلسات.",
+            en: "Ten thousand sessions consume about a sixth of one address's ports, and planning with half-capacity headroom recommends one address while monitoring session growth.",
+          },
+          expectedOutput: "sessions needed: 10000\nports per public IP: 64512\nutilization: 16%\npublic IPs recommended (50% headroom): 1",
         },
       },
     ],
@@ -427,7 +452,7 @@ export const ccnaUnit4Part1Lessons: CourseLesson[] = [
       "Three services no network runs without: DHCP DORA, options, reservations, router relay; DNS records and resolution; NTP synchronization for logs/certificates; configuring on the company router and diagnosing interlinked faults.",
     duration: "70 دقيقة",
     source:
-      "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
+      "https://www.rfc-editor.org/rfc/rfc2131",
     prerequisitesAr: ["دروس عنونة وVLAN وSVI سابقة."],
     prerequisitesEn: ["Previous addressing, VLAN, SVI lessons."],
     objectivesAr: [
@@ -675,6 +700,31 @@ export const ccnaUnit4Part1Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "عطل واحد وثلاث خدمات: تشخيص مترابط عملي",
+          en: "One fault, three services: practical linked diagnosis",
+        },
+        paragraphs: {
+          ar: [
+            "مستخدم يقول «الإنترنت مقطوع» وقد يكون عنده عنوان APIPA يبدأ بـ169.254 يعني فشل DHCP، أو عنوان صحيح وDNS ميت فيعمل ping برقم ويفشل بالاسم، أو وقت منحرف فيفشل تحقق شهادات HTTPS رغم سلامة الشبكة. التشخيص بترتيب الطبقات: عنوان وبوابة أولًا، ثم ping للبوابة، ثم ping لخادم DNS برقمه، ثم تحليل اسم، ثم وقت الجهاز. في الكود محاكاة فحوص بسيطة ترتب الأسئلة؛ كل إجابة تحصر العطل في خدمة واحدة بدل تبديل إعدادات عشوائيًا.",
+            "وتصميم الخدمات مركزيًا: خادم DHCP واحد بأقسام لكل شبكة فرعية ووكيل ترحيل ip helper-address على بوابات الفروع، وحجوزات للطابعات والخوادم بعناوين ثابتة داخل القسم، واستثناءات لعناوين البنية. وDNS داخلي بأسماء خوادم الشركة وخارجي للإنترنت، وNTP من مصدر موثوق بتدرج طبقات واضح لكل الأجهزة؛ سجلات بلا وقت متزامن لا تُربط ببعضها عند حادث. خدمات صغيرة صامتة، لكنها أساس كل ما فوقها.",
+          ],
+          en: [
+            "A user says 'the internet is down' and may have an APIPA address starting 169.254 meaning DHCP failure, or a correct address with dead DNS so ping by number works and by name fails, or skewed time failing HTTPS certificate validation despite a healthy network. Diagnosis by layer order: address and gateway first, then ping the gateway, then ping the DNS server by number, then resolve a name, then device time. The code simulates simple checks ordering the questions; each answer confines the fault to one service instead of randomly changing settings.",
+            "Design services centrally: one DHCP server with pools per subnet and relay agent ip helper-address on branch gateways, reservations for printers and servers with fixed addresses inside the pool, and exclusions for infrastructure addresses. Internal DNS for company server names and external for internet, and NTP from a trusted source with clear stratum hierarchy for all devices; logs without synchronized time cannot be correlated during an incident. Small silent services, but they are the foundation of everything above them.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "def diagnose(ip, ping_gateway, ping_dns_ip, resolves_name, clock_ok):\n    if ip.startswith(\"169.254\"):\n        return \"DHCP failure: APIPA address, check relay/pool\"\n    if not ping_gateway:\n        return \"local link or gateway problem\"\n    if ping_dns_ip and not resolves_name:\n        return \"DNS problem: network fine, names broken\"\n    if not clock_ok:\n        return \"NTP problem: certificates will fail\"\n    return \"services healthy, look higher\"\n\nprint(diagnose(\"169.254.3.9\", False, False, False, True))\nprint(diagnose(\"10.1.5.23\", True, True, False, True))\nprint(diagnose(\"10.1.5.23\", True, True, True, False))",
+          explanation: {
+            ar: "أسئلة مرتبة بالطبقات تحصر العطل في DHCP أو DNS أو NTP من أعراض بسيطة، بدل تبديل إعدادات بالتخمين.",
+            en: "Layer-ordered questions confine the fault to DHCP, DNS, or NTP from simple symptoms, instead of changing settings by guessing.",
+          },
+          expectedOutput: "DHCP failure: APIPA address, check relay/pool\nDNS problem: network fine, names broken\nNTP problem: certificates will fail",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -875,7 +925,7 @@ export const ccnaUnit4Part1Lessons: CourseLesson[] = [
       "Network eyes and memory: SNMP versions/communities/MIB/traps; Syslog severity and central server; config/IOS transfer via TFTP, FTP, secure SCP; scheduled documented device backups.",
     duration: "75 دقيقة",
     source:
-      "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
+      "https://www.rfc-editor.org/rfc/rfc5424",
     prerequisitesAr: ["دروس CLI وNTP سابقة وSSH تالٍ يكمل إدارة آمنة."],
     prerequisitesEn: ["CLI/NTP lessons; next SSH completes secure management."],
     objectivesAr: [
@@ -1158,6 +1208,31 @@ export const ccnaUnit4Part1Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "مستويات Syslog: ما الذي يوقظك ليلًا؟",
+          en: "Syslog levels: what wakes you at night?",
+        },
+        paragraphs: {
+          ar: [
+            "Syslog ثمانية مستويات من صفر طوارئ إلى سبعة تصحيح، وكلما صغر الرقم اشتدت الخطورة. سياسة عملية: مستويات صفر لثلاثة تنبيه فوري، وأربعة تحذير يراجع يوميًا، وخمسة وستة سجل تشغيل، وسبعة تصحيح مختبر فقط لأنه يغرق السجل ويثقل الجهاز. في الكود تصنيف رسائل بحسب مستواها؛ لاحظ أن انقطاع واجهة مستوى ثلاثة يستحق تنبيهًا، بينما رسالة معلوماتية عن تسجيل دخول ناجح سجل فقط. تنبيه على كل شيء يعني تجاهل كل شيء.",
+            "وSNMP للمراقبة الاستباقية: استطلاع عدادات واجهات وحرارة ومعالج قبل أن يشكو مستخدم، بمجتمع قراءة فقط وإصدار ثالث بمصادقة وتشفير في الإنتاج لا مجتمع public الشهير. ونقل ملفات التهيئة والصور: TFTP بسيط بلا مصادقة للمختبر والاستعادة القريبة، وFTP أو SCP آمن للإنتاج، ونسخة احتياطية لا تُختبر استعادتها أمل لا خطة. اجمع السجلات مركزيًا بوقت NTP متزامن؛ سجل على جهاز ميت يموت معه.",
+          ],
+          en: [
+            "Syslog has eight levels from zero emergency to seven debug, smaller number meaning graver severity. Practical policy: levels zero to three immediate alert, four warning reviewed daily, five and six operations log, seven debug for lab only because it floods the log and burdens the device. The code classifies messages by level; notice an interface down at level three deserves alert, while an informational successful-login message is log only. Alerting on everything means ignoring everything.",
+            "SNMP is for proactive monitoring: polling interface counters, temperature, and CPU before a user complains, with read-only community and version three with authentication and encryption in production, not the famous public community. Transferring configuration and image files: TFTP is simple without authentication for lab and nearby recovery, FTP or SCP secure for production, and a backup whose restore is untested is hope, not a plan. Collect logs centrally with synchronized NTP time; a log on a dead device dies with it.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "messages = [(3, \"interface Gi0/1 down\"), (6, \"user admin logged in\"),\n            (4, \"CPU above 80%\"), (2, \"power supply failure\")]\nfor level, text in messages:\n    action = \"ALERT now\" if level <= 3 else \"daily review\" if level == 4 else \"log only\"\n    print(f\"level {level}: {text} -> {action}\")",
+          explanation: {
+            ar: "تصنيف الرسائل بمستواها يحوّل سجلًا ضخمًا إلى تنبيهات قليلة ذات معنى ومراجعة يومية وسجل هادئ.",
+            en: "Classifying messages by level turns a huge log into few meaningful alerts, a daily review, and a quiet record.",
+          },
+          expectedOutput: "level 3: interface Gi0/1 down -> ALERT now\nlevel 6: user admin logged in -> log only\nlevel 4: CPU above 80% -> daily review\nlevel 2: power supply failure -> ALERT now",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -1365,7 +1440,7 @@ export const ccnaUnit4Part1Lessons: CourseLesson[] = [
       "Congested-link traffic unequal: voice delay/jitter sensitive, video loss sensitive, data tolerant. Classify/mark DSCP, queue/prioritize, police/shape, design branch QoS without starving data.",
     duration: "75 دقيقة",
     source:
-      "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
+      "https://www.rfc-editor.org/rfc/rfc2475",
     prerequisitesAr: ["دروس VLAN صوتية وروابط وتوجيه سابقة."],
     prerequisitesEn: ["Previous voice VLAN/links/routing lessons."],
     objectivesAr: [
@@ -1530,6 +1605,31 @@ export const ccnaUnit4Part1Lessons: CourseLesson[] = [
             ar: "كل حركة EF فلا أولوية أحد؛ أعد وسم حد ثقة.",
             en: "Everything EF nobody priority; remark trust boundary.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "ميزانية رابط فرع: صوت أولًا وحساب صريح",
+          en: "Branch link budget: voice first, explicit arithmetic",
+        },
+        paragraphs: {
+          ar: [
+            "رابط فرع بسرعة عشرة ميغابت ومكالمات صوتية: كل مكالمة بترميز G.711 تستهلك نحو مئة كيلوبت مع الترويسات، وعشرون مكالمة ميغابتين يجب حمايتهما بطابور أولوية صارم لكن محدود بسقف حتى لا يجوع بقية الحركة عند سوء وسم. في الكود حساب ميزانية بسيط يوزع الرابط: صوت أولوية، وتطبيقات عمل مضمونة الحصة، وتصفح بباقي السعة، ونسخ احتياطي ليلي بحد أقصى. QoS لا يخلق سعة؛ يقرر من يتألم عند الازدحام بدل أن يتألم الجميع عشوائيًا.",
+            "والتصنيف والوسم عند حافة الثقة: هاتف IP يوسم صوته، والمبدل يتحقق ويعيد وسم حركة مستخدم يدّعي أولوية، لأن وسمًا بلا حد ثقة يسرقه كل تطبيق. والشرطة (Policing) تسقط أو تعيد وسم الفائض فورًا، والتشكيل (Shaping) يؤخره في طابور ليناسب سرعة أبطأ لاحقة. قِس قبل وبعد: تأخير واهتزاز وفقد مكالمات في ذروة، فQoS بلا قياس إعدادات جميلة مجهولة الأثر.",
+          ],
+          en: [
+            "A branch link at ten megabits with voice calls: each G.711 call consumes about a hundred kilobits with headers, and twenty calls are two megabits to protect with a strict priority queue capped so the rest of traffic does not starve under bad marking. The code's simple budget calculation distributes the link: voice priority, business applications with guaranteed share, browsing with remaining capacity, and nightly backup with a maximum. QoS creates no capacity; it decides who suffers during congestion instead of everyone suffering randomly.",
+            "Classification and marking at the trust boundary: an IP phone marks its voice, and the switch verifies and re-marks user traffic claiming priority, because marking without a trust boundary is stolen by every application. Policing drops or re-marks excess immediately, shaping delays it in a queue to fit a slower downstream speed. Measure before and after: delay, jitter, and call loss at peak, because QoS without measurement is pretty settings of unknown effect.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "link_mbps = 10\ncalls, per_call_kbps = 20, 100\nvoice = calls * per_call_kbps / 1000\nbusiness, browsing_cap, backup_cap = 4, 3, 1\nprint(f\"voice priority: {voice:.0f} Mbps\")\nprint(f\"business guaranteed: {business} Mbps\")\nprint(f\"browsing up to: {browsing_cap} Mbps, backup capped: {backup_cap} Mbps\")\nprint(\"total planned:\", voice + business + browsing_cap + backup_cap, \"of\", link_mbps)",
+          explanation: {
+            ar: "ميزانية صريحة توزع رابط العشرة ميغابت بين صوت محمي وعمل مضمون وتصفح ونسخ محدود، فيُعرف من يتألم عند الازدحام مسبقًا.",
+            en: "An explicit budget distributes the ten-megabit link among protected voice, guaranteed business, browsing, and capped backup, so who suffers in congestion is known in advance.",
+          },
+          expectedOutput: "voice priority: 2 Mbps\nbusiness guaranteed: 4 Mbps\nbrowsing up to: 3 Mbps, backup capped: 1 Mbps\ntotal planned: 10.0 of 10",
         },
       },
     ],

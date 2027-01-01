@@ -171,6 +171,31 @@ export const oopUnit3Lessons: CourseLesson[] = [
           ],
         },
       },
+      {
+        title: {
+          ar: "مصنع يخفي اختيار تنفيذ وبنّاء يركب معقدًا بخطوات",
+          en: "Factory hiding implementation choice and builder assembling complex in steps",
+        },
+        paragraphs: {
+          ar: [
+            "نمط إنشائي يحل مشكلة إنشاء كائنات: مصنع يختار تنفيذًا بحسب مدخل ويخفي تفاصيل إنشاء عن مستخدم، وبنّاء يركب كائنًا معقدًا بخطوات مقروءة بدل منشئ بعشرة وسائط غامضة، ومفرد نسخة واحدة عالمية بحذر شديد لأنه حالة عالمية تخفي اعتماديات وتصعب اختبارًا. في الكود مصنع إشعارات وبنّاء طلب؛ اختيار قناة مركزي، وطلب يبنى ببنود وخصم وشحن مقروءًا.",
+            "ولا تطبق نمطًا لأن اسمه معروف؛ مشكلة إنشاء بسيطة منشئ مباشر أوضح. نمط يبرره تغير تنفيذات أو تعقيد تركيب حقيقي. ومفرد لموارد كسجل إعدادات قد يناسب، لكن حقن نسخة واحدة من خارج غالبًا أنظف قابلية اختبار. أنماط لغة تواصل بين مهندسين: اسم نمط يلخص حلًا وسياقه، وإساءة استخدامه تعقيد بلا مشكلة.",
+          ],
+          en: [
+            "A creational pattern solves object-creation problems: a factory chooses an implementation by input and hides creation details from the user, a builder assembles a complex object in readable steps instead of a constructor with ten obscure arguments, and a singleton is one global instance with great caution because it is global state hiding dependencies and hindering testing. In the code, a notification factory and order builder; channel choice is central, and an order builds with items, discount, and shipping readably.",
+            "Do not apply a pattern because its name is known; a simple creation problem is clearer with a direct constructor. A pattern is justified by implementation variation or real assembly complexity. A singleton for resources like a configuration registry may suit, but injecting one instance from outside is usually cleaner for testability. Patterns are a communication language between engineers: a pattern name summarizes a solution and its context, and misusing it is complexity without a problem.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "class Email:\n    def send(self, m): return f\"email: {m}\"\nclass Sms:\n    def send(self, m): return f\"sms: {m}\"\n\ndef make_notifier(channel):  # factory\n    return {\"email\": Email, \"sms\": Sms}[channel]()\n\nclass OrderBuilder:\n    def __init__(self):\n        self.items, self.discount = [], 0\n    def add(self, item):\n        self.items.append(item); return self\n    def with_discount(self, pct):\n        self.discount = pct; return self\n    def build(self):\n        return {\"items\": self.items, \"discount\": self.discount}\n\nprint(make_notifier(\"sms\").send(\"shipped\"))\nprint(OrderBuilder().add(\"book\").add(\"pen\").with_discount(10).build())",
+          explanation: {
+            ar: "مصنع يختار قناة إشعار بمدخل، وبنّاء يركب طلبًا بخطوات مقروءة بدل وسائط منشئ غامضة كثيرة.",
+            en: "A factory chooses a notification channel by input, and a builder assembles an order in readable steps instead of many obscure constructor arguments.",
+          },
+          expectedOutput: "sms: shipped\n{'items': ['book', 'pen'], 'discount': 10}",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -560,6 +585,31 @@ export const oopUnit3Lessons: CourseLesson[] = [
           ],
         },
       },
+      {
+        title: {
+          ar: "محوّل يوافق واجهتين ومزخرف يضيف سلوكًا بتركيب",
+          en: "Adapter reconciling two interfaces and decorator adding behavior by composition",
+        },
+        paragraphs: {
+          ar: [
+            "نمط هيكلي ينظم علاقات كائنات: محوّل يترجم واجهة مكتبة خارجية لواجهة نظامك فيعزل تغييرها في مكان واحد، ومزخرف يلف كائنًا ويضيف سلوكًا كتسجيل أو تخزين مؤقت بتركيب قابل تكديس، وواجهة مبسطة Facade تخفي نظامًا فرعيًا معقدًا خلف عمليات قليلة. في الكود محوّل دفع قديم ومزخرف تسجيل؛ كود نظام يتعامل عقوده لا غرابة خارجية.",
+            "ومزخرفات كثيرة مكدسة تصعب تتبع تدفق وخطأ، فوثّق ترتيبها واختبر توليفة. وواجهة مبسطة لا تصبح فئة عملاقة تعرف كل شيء؛ تنسيق فقط وتفويض لمختصين. ونمط هيكلي يبرره حد نظام أو سلوك متغير، لا طبقة إضافية حول كود بسيط مستقر. حدود واضحة بين نظامك وخارجي تحمي من تغيير مكتبة ومزود.",
+          ],
+          en: [
+            "A structural pattern organizes object relations: an adapter translates an external library interface to your system's interface, isolating its change in one place; a decorator wraps an object adding behavior like logging or caching in stackable composition; and a facade hides a complex subsystem behind few operations. In the code, a legacy payment adapter and logging decorator; system code deals with its contracts, not external oddity.",
+            "Many stacked decorators hinder flow and error tracing, so document their order and test the combination. A facade must not become a giant class knowing everything; coordination only and delegation to specialists. A structural pattern is justified by a system boundary or varying behavior, not an extra layer around simple stable code. Clear boundaries between your system and external protect from library and provider change.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "class LegacyGateway:\n    def charge_cents(self, cents):\n        return f\"legacy charged {cents} cents\"\n\nclass PaymentAdapter:  # our interface: pay(amount in pounds)\n    def __init__(self, gateway):\n        self.gateway = gateway\n    def pay(self, pounds):\n        return self.gateway.charge_cents(int(pounds * 100))\n\nclass LoggingPayer:  # decorator\n    def __init__(self, payer):\n        self.payer = payer\n    def pay(self, pounds):\n        result = self.payer.pay(pounds)\n        return f\"[log] {result}\"\n\npayer = LoggingPayer(PaymentAdapter(LegacyGateway()))\nprint(payer.pay(50))",
+          explanation: {
+            ar: "محوّل يترجم جنيهات لسنتات بوابة قديمة ومزخرف يضيف تسجيلًا بتركيب، فكود نظام يبقى بعقده النظيف.",
+            en: "An adapter translates pounds to legacy gateway cents and a decorator adds logging by composition, so system code stays with its clean contract.",
+          },
+          expectedOutput: "[log] legacy charged 5000 cents",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -919,6 +969,31 @@ export const oopUnit3Lessons: CourseLesson[] = [
               cellsEn: ["Simple fixed if", "No pattern", "Simplicity suffices"],
             },
           ],
+        },
+      },
+      {
+        title: {
+          ar: "استراتيجية تبدل خوارزمية ومراقب ينشر حدثًا",
+          en: "Strategy swapping algorithm and observer publishing an event",
+        },
+        paragraphs: {
+          ar: [
+            "نمط سلوكي ينظم تفاعل كائنات: استراتيجية خوارزمية قابلة تبديل كخصم أو شحن بواجهة واحدة، ومراقب مشتركون يبلغون بحدث كتغير سعر دون معرفة ناشر بهم، وحالة كائن يغير سلوكه بحالته كطلب جديد ومدفوع ومشحون بانتقالات محروسة. في الكود استراتيجيتا خصم ومراقب مخزون؛ تبديل خصم موسمي لا يعدل حساب طلب، وإشعار مشتركين بلا ربط مباشر.",
+            "ومراقبون كثيرون بسلسلة أحداث قد يصنعون تدفقًا خفيًا صعب تتبع؛ وثّق أحداثًا ومشتركين واختبر ترتيبًا وفشل مشترك. وحالة بأنماط شرط متناثرة تستبدل فئات حالة أو جدول انتقالات واضح. ونمط سلوكي يبرره تغير خوارزمية أو تفاعل حقيقي. اختيار نمط بسؤال: ما الذي يتغير؟ خوارزمية فاستراتيجية، وإبلاغ فمراقب، وسلوك بحالة فحالة.",
+          ],
+          en: [
+            "A behavioral pattern organizes object interaction: strategy is a swappable algorithm like discount or shipping with one interface, observer is subscribers notified of an event like price change without the publisher knowing them, and state is an object changing behavior by its state like a new, paid, shipped order with guarded transitions. In the code, two discount strategies and a stock observer; swapping a seasonal discount does not modify order calculation, and subscribers are notified without direct coupling.",
+            "Many observers in an event chain may create hidden flow hard to trace; document events and subscribers and test order and subscriber failure. State with scattered condition patterns is replaced by state classes or a clear transition table. A behavioral pattern is justified by real algorithm or interaction variation. Choose a pattern by asking: what varies? Algorithm, strategy; notification, observer; behavior by state, state.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "class NoDiscount:\n    def apply(self, total): return total\nclass PercentDiscount:\n    def __init__(self, pct): self.pct = pct\n    def apply(self, total): return round(total * (1 - self.pct), 2)\n\nsubscribers = []\ndef subscribe(fn): subscribers.append(fn)\ndef publish(event):\n    for fn in subscribers: fn(event)\n\nsubscribe(lambda e: print(\"notify:\", e))\nprint(\"total:\", PercentDiscount(0.10).apply(200))\npublish(\"stock low: Python Basics\")",
+          explanation: {
+            ar: "استراتيجية خصم تبدل حسابًا بلا تعديل طلب، ومراقب يبلغ مشتركًا بحدث مخزون بلا ربط مباشر.",
+            en: "A discount strategy swaps calculation without modifying the order, and an observer notifies a subscriber of a stock event without direct coupling.",
+          },
+          expectedOutput: "total: 180.0\nnotify: stock low: Python Basics",
         },
       },
     ],
@@ -1285,6 +1360,31 @@ export const oopUnit3Lessons: CourseLesson[] = [
               cellsEn: ["Order discount", "Yes", "Total invariant"],
             },
           ],
+        },
+      },
+      {
+        title: {
+          ar: "مجمع طلب يحرس ثوابته بحد اتساق واحد",
+          en: "Order aggregate guarding its invariants with one consistency boundary",
+        },
+        paragraphs: {
+          ar: [
+            "نمذجة مجال ترجمة قواعد عمل لكائنات بلغة عمل: طلب وبنود ودفع وشحن، لا جداول ودوال عامة. مجمع Aggregate مجموعة كائنات تعامل وحدة اتساق بجذر واحد يتحكم تعديلها: طلب جذر يضيف بندًا ويعيد حساب مجموع ويمنع تعديلًا بعد دفع. في الكود طلب يرفض إضافة بعد دفع؛ ثوابت مجمع تحرس في جذر فلا حالة متناقضة ببنود جديدة ومجموع قديم. حدود مجمع صغيرة بقدر اتساق فوري لازم.",
+            "وكيانات بهوية وقيم بمحتوى وخدمات مجال لعمليات لا تملكها كيان واحد كتسعير معقد. ولغة موحدة بين عمل وكود: مصطلح عمل واحد لمعنى واحد في حديث ومتغيرات واختبارات. ونمذجة زائدة لكل جدول فئة غنية قد تعقد CRUD بسيطًا؛ غنى نموذج بقدر قواعد عمل حقيقية. مجال واضح يجعل تغيير قاعدة عمل موضعيًا مفهومًا لا بحثًا في كل نظام.",
+          ],
+          en: [
+            "Domain modeling translates business rules into objects in business language: order, items, payment, shipping, not tables and generic functions. An aggregate is a group of objects treated as a consistency unit with one root controlling their modification: an order root adds an item, recalculates total, and prevents modification after payment. In the code, an order rejects adding after payment; aggregate invariants are guarded in the root, so no contradictory state with new items and old total. Aggregate boundaries are as small as immediate consistency requires.",
+            "Entities by identity, values by content, and domain services for operations no single entity owns like complex pricing. A unified language between business and code: one business term for one meaning in conversation, variables, and tests. Over-modeling every table as a rich class may complicate simple CRUD; model richness in proportion to real business rules. A clear domain makes a business-rule change local and understandable, not a search across the whole system.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "class Order:\n    def __init__(self):\n        self.items, self.paid = [], False\n    def add_item(self, name, price):\n        if self.paid:\n            raise ValueError(\"cannot modify a paid order\")\n        self.items.append((name, price))\n    @property\n    def total(self):\n        return sum(p for _, p in self.items)\n\norder = Order()\norder.add_item(\"book\", 100)\norder.add_item(\"pen\", 20)\nprint(\"total:\", order.total)\norder.paid = True\ntry:\n    order.add_item(\"bag\", 50)\nexcept ValueError as e:\n    print(\"rejected:\", e)",
+          explanation: {
+            ar: "جذر طلب يضيف بنودًا ويحسب مجموعًا ويرفض تعديلًا بعد دفع، فاتساق مجمع محروس في مكان واحد.",
+            en: "An order root adds items, calculates total, and rejects modification after payment, so aggregate consistency is guarded in one place.",
+          },
+          expectedOutput: "total: 120\nrejected: cannot modify a paid order",
         },
       },
     ],
@@ -1670,6 +1770,31 @@ export const oopUnit3Lessons: CourseLesson[] = [
           ],
         },
       },
+      {
+        title: {
+          ar: "وهمي بسيط يختبر عقد دفع بلا شبكة",
+          en: "Simple fake testing a payment contract without network",
+        },
+        paragraphs: {
+          ar: [
+            "اختبار كائني وحدة بسلوك ظاهر: إيداع يزيد رصيدًا، وسحب زائد يرفض، وطلب مدفوع لا يعدل. اعتماديات خارجية كبوابة دفع تستبدل بوهمي Fake تنفيذ بسيط عامل بذاكرة، أو محاكاة Mock تتحقق استدعاءات. في الكود دافع وهمي يسجل مبالغ وخدمة شراء تختبر بلا شبكة ومال حقيقي؛ اختبار سريع حتمي. وهمي بسلوك حقيقي مبسط خير غالبًا من محاكاة هشة مرتبطة تفاصيل تنفيذ داخلية.",
+            "واختبار عقد يضمن كل منفذي واجهة يطيعون دلالتها: نجاح وأخطاء وحدود، فيشغّل نفس اختبارات على وهمي وحقيقي ببيئة اختبار. ولا تختبر تفاصيل خاصة بل سلوكًا عامًا حتى لا تكسر إعادة هيكلة آمنة اختبارات. وتغطية أرقام وحدها لا تعني جودة؛ حالات حدود وأخطاء وثوابت أولوية. اختبارات جيدة شبكة أمان تغيير، لا عبء يجمد كودًا.",
+          ],
+          en: [
+            "Object unit testing by visible behavior: deposit increases balance, excess withdrawal rejects, paid order does not modify. External dependencies like a payment gateway are replaced by a fake, a simple working in-memory implementation, or a mock verifying calls. In the code, a fake payer recording amounts and a checkout service tested without network or real money; a fast deterministic test. A fake with simplified real behavior usually beats a fragile mock tied to internal implementation details.",
+            "A contract test ensures all interface implementers obey its semantics: success, errors, and boundaries, running the same tests on fake and real in a test environment. Do not test private details but public behavior, so safe refactoring does not break tests. Coverage numbers alone do not mean quality; boundary, error, and invariant cases are priority. Good tests are a change safety net, not a burden freezing code.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "class FakePayer:\n    def __init__(self):\n        self.charges = []\n    def pay(self, amount):\n        self.charges.append(amount)\n        return \"ok\"\n\ndef checkout(payer, total):\n    return payer.pay(total)\n\nfake = FakePayer()\nassert checkout(fake, 80) == \"ok\"\nassert fake.charges == [80]\nprint(\"checkout test passed, charges:\", fake.charges)",
+          explanation: {
+            ar: "دافع وهمي يسجل مبلغًا ويختبر شراء بلا شبكة، وتأكيدات تثبت سلوكًا ظاهرًا لا تفاصيل داخلية.",
+            en: "A fake payer records an amount and tests checkout without network, with assertions proving visible behavior, not internal details.",
+          },
+          expectedOutput: "checkout test passed, charges: [80]",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -1704,6 +1829,17 @@ export const oopUnit3Lessons: CourseLesson[] = [
           ar: "أخضر كاذب.",
           en: "False green.",
         },
+      },
+      {
+        "kind": "security",
+        "title": {
+          "ar": "أمن وخصوصية: بيانات الاختبار لا تكون نسخة من بيانات حقيقية",
+          "en": "Security and privacy: test data is not a copy of real data"
+        },
+        "body": {
+          "ar": "نسخ قاعدة بيانات الإنتاج لاختبار كائناتك يضع بيانات عملاء حقيقيين على أجهزة مطورين وخوادم اختبار أضعف حماية. الصواب بيانات وهمية مولّدة تحاكي الشكل لا المحتوى، وكائنات بديلة (Fakes) تحاكي الخدمات الخارجية فلا تصل اختباراتك لبيانات حقيقية أصلًا. إن احتجت واقعية الشكل فأنشئها، ولا تستعر واقعية الأشخاص.",
+          "en": "Copying the production database to test your objects puts real customer data on developer machines and weaker-protected test servers. The right way is generated fake data mimicking shape, not content, and fake objects simulating external services so tests never reach real data at all. If you need realistic shape, generate it; do not borrow real people's reality."
+        }
       },
     ],
     exercises: [
@@ -2059,6 +2195,31 @@ export const oopUnit3Lessons: CourseLesson[] = [
               cellsEn: ["Giant rewrite", "Big rewrite", "Gradual strangler"],
             },
           ],
+        },
+      },
+      {
+        title: {
+          ar: "إعادة هيكلة بخطوات صغيرة واختبارات تحرس سلوكًا",
+          en: "Refactoring in small steps with tests guarding behavior",
+        },
+        paragraphs: {
+          ar: [
+            "إعادة هيكلة تغيير بنية كود دون تغيير سلوك ظاهر: استخراج تابع، وتسمية أوضح، وفصل مسؤولية، واستبدال شرط بنوع. خطوات صغيرة باختبارات قبل وبعد كل خطوة، فكسر يحدد فورًا. كود قديم بلا اختبارات يبدأ باختبارات توصيف تثبت سلوكًا حاليًا ولو غريبًا، ثم تحسين تدريجي في مناطق تلمسها فعلًا. في الكود استخراج حساب خصم من دالة طويلة؛ سلوك نفسه وبنية أوضح.",
+            "وأنماط مضادة رائحة: فئة عملاقة تعرف كل شيء، وحسد ميزة تابع يعبث بيانات فئة أخرى، وهوس بدائيات مبلغ وتاريخ كنصوص وأرقام عارية، وسلاسل شرط نوع. علاج كل رائحة حركة صغيرة محددة لا إعادة كتابة كاملة محفوفة. وإعادة كتابة من صفر مغرية وتفقد سنوات إصلاحات حواف منسية. تحسين مستمر آمن يراكم جودة بلا توقف منتج.",
+          ],
+          en: [
+            "Refactoring changes code structure without changing visible behavior: extracting a method, clearer naming, separating responsibility, replacing condition with type. Small steps with tests before and after each step, so breakage is pinpointed immediately. Legacy code without tests starts with characterization tests pinning current behavior even if odd, then gradual improvement in areas you actually touch. In the code, extracting discount calculation from a long function; same behavior, clearer structure.",
+            "Anti-patterns are smells: a god class knowing everything, feature envy of a method tampering with another class's data, primitive obsession with amount and date as bare strings and numbers, and type-condition chains. Each smell's cure is a specific small move, not a risky full rewrite. Rewriting from zero is tempting and loses years of forgotten edge fixes. Safe continuous improvement accumulates quality without stopping the product.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "# before: long function mixing discount, tax, formatting\n# after: extracted steps, same behavior\ndef apply_discount(subtotal, pct):\n    return subtotal * (1 - pct)\n\ndef add_tax(amount, rate=0.14):\n    return round(amount * (1 + rate), 2)\n\ntotal = add_tax(apply_discount(200, 0.10))\nprint(\"total:\", total)\nassert total == 205.2\nprint(\"behavior preserved, structure clearer\")",
+          explanation: {
+            ar: "استخراج خصم وضريبة خطوتين مسميتين يحفظ نتيجة 205.2 نفسها ببنية تختبر وتقرأ بسهولة.",
+            en: "Extracting discount and tax as named steps preserves the same 205.2 result with structure that tests and reads easily.",
+          },
+          expectedOutput: "total: 205.2\nbehavior preserved, structure clearer",
         },
       },
     ],
@@ -2444,6 +2605,31 @@ export const oopUnit3Lessons: CourseLesson[] = [
               cellsEn: ["Presentation/trade-offs", "20", "Justified decisions"],
             },
           ],
+        },
+      },
+      {
+        title: {
+          ar: "نظام مكتبة: كيانات وقيم وقواعد إعارة محروسة",
+          en: "Library system: entities, values, and guarded lending rules",
+        },
+        paragraphs: {
+          ar: [
+            "مشروع ختامي نظام مكتبة: كتاب وعضو وإعارة كيانات بهوية، وفترة إعارة ومبلغ غرامة كائنات قيمة، وقواعد محروسة: كتاب معار لا يعار ثانية، وعضو بحد إعارات، وإرجاع متأخر بغرامة محسوبة. في الكود إعارة وإرجاع وغرامة؛ نموذج مجال بلغة مكتبة واختبارات قواعد. واجهة بسيطة أو سطر أوامر فوق نموذج، وحفظ بملف أو قاعدة خلف مخزن قابل تبديل بوهمي اختبار.",
+            "وروبرك قبول بحد أدنى: نموذج متماسك، وثوابت محروسة، واختبارات حدود وأخطاء، وكود مقروء بأسماء مجال. اعرض مشروعًا بسيناريو: إعارة ناجحة، ومرفوضة لسبب، وإرجاع متأخر بغرامة، وتقرير أعضاء. محفظة كهذه تثبت تفكيرًا كائنيًا لا حفظ تعريفات. بعد كورس، نمذج مجالًا تعرفه جيدًا فتكشف قواعد خفية وتصقل تصميمًا بممارسة حقيقية.",
+          ],
+          en: [
+            "A capstone library system: book, member, and loan as entities with identity, loan period and fine amount as value objects, and guarded rules: a lent book is not lent again, a member has a loan limit, and late return has a calculated fine. In the code, lending, returning, and fine; a domain model in library language with rule tests. A simple interface or command line above the model, and saving to file or database behind a repository swappable with a test fake.",
+            "An acceptance rubric with a minimum: cohesive model, guarded invariants, boundary and error tests, and readable code with domain names. Present the project with a scenario: successful loan, rejected loan with reason, late return with fine, and member report. Such a portfolio proves object thinking, not memorized definitions. After the course, model a domain you know well, revealing hidden rules and refining design with real practice.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "class Library:\n    def __init__(self):\n        self.loans = {}  # book -> member\n    def borrow(self, book, member):\n        if book in self.loans:\n            raise ValueError(f\"{book} already lent to {self.loans[book]}\")\n        self.loans[book] = member\n        return f\"{member} borrowed {book}\"\n    def return_book(self, book, days_late=0):\n        self.loans.pop(book, None)\n        fine = days_late * 5\n        return f\"returned {book}, fine {fine} EGP\"\n\nlib = Library()\nprint(lib.borrow(\"Python Basics\", \"Sara\"))\ntry:\n    lib.borrow(\"Python Basics\", \"Omar\")\nexcept ValueError as e:\n    print(\"rejected:\", e)\nprint(lib.return_book(\"Python Basics\", days_late=3))",
+          explanation: {
+            ar: "مكتبة تحرس إعارة مكررة وترجع كتابًا بغرامة تأخير محسوبة، فقواعد مجال في نموذج لا متناثرة واجهة.",
+            en: "A library guards duplicate lending and returns a book with a calculated late fine, so domain rules live in the model, not scattered in the interface.",
+          },
+          expectedOutput: "Sara borrowed Python Basics\nrejected: Python Basics already lent to Sara\nreturned Python Basics, fine 15 EGP",
         },
       },
     ],

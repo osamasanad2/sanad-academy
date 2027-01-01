@@ -793,20 +793,8 @@ console.log(buildSafeCourseUrl("javascript:alert(1)", { x: 1 }));`,
         },
         code: {
           language: "JavaScript",
-          snippet: `async function fetchCourse(slug) {
-  const res = await fetch(\`/api/courses/\${encodeURIComponent(slug)}\`, {
-    headers: { Accept: "application/json" },
-  });
-
-  // افحص res.ok دائمًا — 404 و500 لا يرميان تلقائيًا!
-  if (!res.ok) {
-    const errorText = await res.text();
-    throw new Error(\`HTTP \${res.status}: \${errorText || res.statusText}\`);
-  }
-
-  return res.json();
-}`,
-          expectedOutput: "عند وجود الدورة: كائن JSON للدورة (res.json()).\nعند 404: Error: HTTP 404: <نص جسم الاستجابة>\n(لا يرفض fetch وحده عند 404/500)",
+          snippet: "// Toy fetch so this sketch runs without a server.\nglobalThis.fetch = async (url) => url.includes(\"missing\")\n  ? { ok: false, status: 404, statusText: \"Not Found\", text: async () => \"no such course\" }\n  : { ok: true, status: 200, json: async () => ({ slug: \"javascript\", title: \"JavaScript\" }) };\nasync function fetchCourse(slug) {\n  const res = await fetch(`/api/courses/${encodeURIComponent(slug)}`, {\n    headers: { Accept: \"application/json\" },\n  });\n\n  // افحص res.ok دائمًا — 404 و500 لا يرميان تلقائيًا!\n  if (!res.ok) {\n    const errorText = await res.text();\n    throw new Error(`HTTP ${res.status}: ${errorText || res.statusText}`);\n  }\n\n  return res.json();\n}\nconsole.log(await fetchCourse(\"javascript\"));\ntry { await fetchCourse(\"missing\"); } catch (e) { console.log(e.message); }",
+          expectedOutput: "{ slug: 'javascript', title: 'JavaScript' }\nHTTP 404: no such course",
           explanation: {
             ar: "نستخدم `encodeURIComponent` لمنع حقن مسارات أو معاملات، ونفحص `res.ok` صراحةً قبل استدعاء `res.json()`.",
             en: "We encode path segments with `encodeURIComponent` and explicitly check `res.ok` before calling `res.json()`.",
@@ -846,19 +834,8 @@ console.log(buildSafeCourseUrl("javascript:alert(1)", { x: 1 }));`,
         },
         code: {
           language: "JavaScript",
-          snippet: `async function fetchWithTimeout(url, { timeoutMs = 4000, ...options } = {}) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(new DOMException("Timeout", "TimeoutError")), timeoutMs);
-
-  try {
-    const res = await fetch(url, { ...options, signal: controller.signal });
-    if (!res.ok) throw new Error(\`HTTP \${res.status}\`);
-    return await res.json();
-  } finally {
-    clearTimeout(timer); // نظّف المؤقتات دائمًا لتجنب التسرب
-  }
-}`,
-          expectedOutput: "طلب ناجح خلال 4 ثوانٍ → كائن JSON.\nطلب أبطأ من 4000ms → يُلغى ويُرفض بـ TimeoutError.\nاستجابة غير ناجحة → Error: HTTP <status>",
+          snippet: "globalThis.fetch = async () => ({ ok: true, status: 200, json: async () => ({ ok: true }) });\nasync function fetchWithTimeout(url, { timeoutMs = 4000, ...options } = {}) {\n  const controller = new AbortController();\n  const timer = setTimeout(() => controller.abort(new DOMException(\"Timeout\", \"TimeoutError\")), timeoutMs);\n\n  try {\n    const res = await fetch(url, { ...options, signal: controller.signal });\n    if (!res.ok) throw new Error(`HTTP ${res.status}`);\n    return await res.json();\n  } finally {\n    clearTimeout(timer); // نظّف المؤقتات دائمًا لتجنب التسرب\n  }\n}\nconsole.log(await fetchWithTimeout(\"https://example.com/api\", { timeoutMs: 4000 }));",
+          expectedOutput: "{ ok: true }",
           explanation: {
             ar: "`finally` تضمن إلغاء المؤقت سواء نجح الطلب أم فشل، وتمرير `controller.signal` يلغي الطلب فعليًا في المتصفح.",
             en: "`finally` ensures the timer is always cleared whether the request succeeds or fails, and `controller.signal` aborts the in-flight request.",

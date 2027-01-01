@@ -2373,9 +2373,9 @@ function submitToServerMock() {
         ],
         answer: 1,
         explanationAr:
-          'الوسوم الدلالية (`fieldset`/`legend`/`radio`/`progress`) مع `aria-live="polite"` ومزامنة `lang` و`dir` تضمن تجربة سلسة للوحة المفاتيح وقارئات الشاشة في RTL وLTR.',
+          'الوسوم الدلالية (`fieldset`/`legend`/`radio`/`progress`) مع `aria-live="polite"` ومزامنة `lang` و`dir` تضمن تجربة سلسة للوحة المفاتيح وقارئات الشاشة في RTL وLTR. أما div مع click فقط فيفقد التسمية والتركيز ومعنى الخيارات دلاليًا.',
         explanationEn:
-          'Semantic `fieldset`/`legend`/`radio`/`progress` elements paired with `aria-live="polite"` and synchronized `lang`/`dir` ensure accessible keyboard and screen-reader support in both RTL and LTR.',
+          'Semantic `fieldset`/`legend`/`radio`/`progress` elements paired with `aria-live="polite"` and synchronized `lang`/`dir` ensure accessible keyboard and screen-reader support in both RTL and LTR. A div with click alone loses labelling, focus, and the semantic meaning of options.',
       },
     ],
   },

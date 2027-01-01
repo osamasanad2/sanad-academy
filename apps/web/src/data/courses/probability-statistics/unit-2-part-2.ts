@@ -12,7 +12,7 @@ export const probabilityUnit2Part2Lessons: CourseLesson[] = [
     summaryEn:
       "Normal curve with mean and deviation parameters, standardizing to z, empirical rule, probabilities and percentiles via table or Python, and limits of normality in skewed real data.",
     duration: "95 دقيقة",
-    source: "https://openstax.org/details/books/introductory-statistics-2e",
+    source: "https://www.khanacademy.org/math/statistics-probability",
     prerequisitesAr: [
       "الدرس السابق: المتغيرات المتصلة: منتظم وأسي (Continuous Variables: Uniform and Exponential) وكثافة لا احتمال نقطة.",
     ],
@@ -771,7 +771,7 @@ export const probabilityUnit2Part2Lessons: CourseLesson[] = [
     summaryEn:
       "Simulating complex probabilities by random repetition, law of large numbers, estimating π and frequency convergence, reproducible seeds, and a unit project simulating project or game risk with a report.",
     duration: "100 دقيقة",
-    source: "https://openstax.org/details/books/introductory-statistics-2e",
+    source: "https://www.khanacademy.org/math/statistics-probability",
     prerequisitesAr: [
       "الدرس السابق: توزيعات المعاينة ونظرية الحد المركزي (Sampling Distributions and the Central Limit Theorem): لماذا تثق بالمتوسط؟.",
     ],

@@ -13,7 +13,7 @@ export const ccnaUnit1Part2Lessons: CourseLesson[] = [
       "The computational heart of network fundamentals: IPv4 structure and fast binary, historical classes and private/public ranges, subnet masks and CIDR, computing network, broadcast, and host range for any prefix, subnetting a network for company departments, and addressing errors you spot by eye before any command.",
     duration: "75 دقيقة",
     source:
-      "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
+      "https://www.rfc-editor.org/rfc/rfc4632",
     prerequisitesAr: ["دروس الوحدة السابقة؛ يفيد درس عنونة أساسيات الشبكات."],
     prerequisitesEn: [
       "Earlier unit lessons; Networking Fundamentals addressing helps.",
@@ -415,7 +415,7 @@ export const ccnaUnit1Part2Lessons: CourseLesson[] = [
       "From wasteful equal subnetting to economical VLSM: sorting needs descending, carving one network for differently sized departments and point-to-point links without overlap, documenting a complete company address plan, and route summarization that prepares for routing.",
     duration: "75 دقيقة",
     source:
-      "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
+      "https://www.rfc-editor.org/rfc/rfc4632",
     prerequisitesAr: ["درس عنونة IPv4 والتقسيم الفرعي السابق إلزامي."],
     prerequisitesEn: ["Previous IPv4 subnetting lesson is mandatory."],
     objectivesAr: [
@@ -797,7 +797,7 @@ export const ccnaUnit1Part2Lessons: CourseLesson[] = [
       "The new generation without NAT: 128-bit structure and notation shortcuts, global unicast, link-local, unique local, and multicast addresses, EUI-64, SLAAC self-configuration with DHCPv6, and Neighbor Discovery replacing ARP with router advertisements.",
     duration: "75 دقيقة",
     source:
-      "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
+      "https://www.rfc-editor.org/rfc/rfc4861",
     prerequisitesAr: ["دروس عنونة IPv4 وVLSM السابقة."],
     prerequisitesEn: ["Previous IPv4 addressing and VLSM lessons."],
     objectivesAr: [

@@ -1,0 +1,7 @@
+# Teaching access log sample (defensive analysis only, no real users)
+192.0.2.10 - - [15/Nov/2026:10:01:00 +0200] "GET / HTTP/1.1" 200 512
+192.0.2.11 - - [15/Nov/2026:10:02:00 +0200] "GET /courses HTTP/1.1" 200 2048
+203.0.113.9 - - [15/Nov/2026:10:03:00 +0200] "GET /search?q=%3Cscript%3E HTTP/1.1" 400 128
+203.0.113.9 - - [15/Nov/2026:10:03:20 +0200] "GET /login HTTP/1.1" 200 640
+203.0.113.9 - - [15/Nov/2026:10:03:40 +0200] "POST /login HTTP/1.1" 401 96
+192.0.2.12 - - [15/Nov/2026:10:05:00 +0200] "GET /courses/python HTTP/1.1" 200 4096

@@ -285,9 +285,9 @@ export const htmlUnit2Part1: HtmlLesson[] = [
         ],
         answer: 2,
         explanationAr:
-          '`alt=""` يخبر قارئات الشاشة بتجاهل الصورة تمامًا، بينما حذف السمة يدفعه لقراءة اسم الملف.',
+          '`alt=""` يخبر قارئات الشاشة بتجاهل الصورة تمامًا، بينما حذف السمة يدفعه لقراءة اسم الملف. أما alt="صورة زخرفية" فيضيف ضجيجًا مسموعًا بلا معلومة جديدة.',
         explanationEn:
-          '`alt=""` instructs screen readers to ignore the image, whereas omitting `alt` causes them to announce raw filenames.',
+          '`alt=""` instructs screen readers to ignore the image, whereas omitting `alt` causes them to announce raw filenames. alt="decorative image" adds audible noise with no new information.',
       },
       {
         questionAr:
@@ -331,9 +331,9 @@ export const htmlUnit2Part1: HtmlLesson[] = [
         ],
         answer: 2,
         explanationAr:
-          '`loading="lazy"` يؤجّل طلب الصورة حتى حساب التخطيط، وهو ما يضر بسرعة ظهور أكبر عنصر مرئي (`LCP`).',
+          '`loading="lazy"` يؤجّل طلب الصورة حتى حساب التخطيط، وهو ما يضر بسرعة ظهور أكبر عنصر مرئي (`LCP`). أما fetchpriority="high" فهو المطلوب هنا لا المحظور.',
         explanationEn:
-          '`loading="lazy"` defers fetching until layout completes, directly regressing `LCP` on above-the-fold hero images.',
+          '`loading="lazy"` defers fetching until layout completes, directly regressing `LCP` on above-the-fold hero images. fetchpriority="high" is what you want here, not what to avoid.',
       },
       {
         questionAr:
@@ -569,9 +569,9 @@ export const htmlUnit2Part1: HtmlLesson[] = [
         ],
         answer: 1,
         explanationAr:
-          'توضّح `scope="row"` اتجاه العلاقة الدلالية فتقرأ التقنيات المساعدة عنوان الصف مع كل خلية بيانات فيه.',
+          'توضّح `scope="row"` اتجاه العلاقة الدلالية فتقرأ التقنيات المساعدة عنوان الصف مع كل خلية بيانات فيه. أما دمج الخلايا فوظيفة colspan لا علاقة لها بالعلاقة الدلالية.',
         explanationEn:
-          '`scope="row"` establishes the header relationship so assistive technologies announce the row header alongside each data cell.',
+          '`scope="row"` establishes the header relationship so assistive technologies announce the row header alongside each data cell. Merging cells is the job of colspan, unrelated to the semantic relationship.',
       },
       {
         questionAr:
@@ -914,9 +914,9 @@ export const htmlUnit2Part1: HtmlLesson[] = [
         ],
         answer: 2,
         explanationAr:
-          'حسب مواصفة HTML، القيمة الافتراضية لـ`<button>` هي `submit`؛ لذا يجب كتابة `type="button"` للأزرار غير المرسِلة.',
+          'حسب مواصفة HTML، القيمة الافتراضية لـ`<button>` هي `submit`؛ لذا يجب كتابة `type="button"` للأزرار غير المرسِلة. أما reset فلا يحدث إلا بسمة type="reset" الصريحة.',
         explanationEn:
-          'By HTML specification, `<button>` defaults to `submit`; explicitly add `type="button"` for non-submitting buttons.',
+          'By HTML specification, `<button>` defaults to `submit`; explicitly add `type="button"` for non-submitting buttons. Reset only happens with an explicit type="reset".',
       },
       {
         questionAr:
@@ -960,9 +960,9 @@ export const htmlUnit2Part1: HtmlLesson[] = [
         ],
         answer: 1,
         explanationAr:
-          '`type="text"` مع `inputmode="numeric"` يحفظ الأصفار البادئة ويفتح لوحة الأرقام على الهاتف ويدعم التعبئة التلقائية لرسائل SMS عبر `autocomplete="one-time-code"`.',
+          '`type="text"` مع `inputmode="numeric"` يحفظ الأصفار البادئة ويفتح لوحة الأرقام على الهاتف ويدعم التعبئة التلقائية لرسائل SMS عبر `autocomplete="one-time-code"`. أما type="number" فيحذف الصفر البادئ ويضيف أسهم زيادة لا تناسب رمز تحقق.',
         explanationEn:
-          '`type="text"` with `inputmode="numeric"` preserves leading zeros, opens the numeric keypad, and enables SMS autofill via `autocomplete="one-time-code"`.',
+          '`type="text"` with `inputmode="numeric"` preserves leading zeros, opens the numeric keypad, and enables SMS autofill via `autocomplete="one-time-code"`. type="number" drops the leading zero and adds spinner arrows unsuited to a verification code.',
       },
     ],
   },

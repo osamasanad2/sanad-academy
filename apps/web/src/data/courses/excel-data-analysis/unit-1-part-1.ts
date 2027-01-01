@@ -18,7 +18,7 @@ export const excelUnit1Part1Lessons: CourseLesson[] = [
       "A no-background start: what a spreadsheet is and why it is the analyst's first tool, setting up Excel or a free alternative, a tour of the Ribbon and Formula Bar, and your first sales table computed by hand.",
     ),
     duration: "75 دقيقة",
-    source: "https://support.microsoft.com/en-us/excel",
+    source: "https://support.microsoft.com/en-us/excel/basic-tasks-in-excel",
     prerequisites: [
       p(
         "لا خلفية سابقة إطلاقًا؛ هذا أول كورسات عائلة تحليل وهندسة البيانات عمليًا ويمهّد لتحليل البيانات وPower BI.",
@@ -176,6 +176,39 @@ export const excelUnit1Part1Lessons: CourseLesson[] = [
           body: p(
             "إذا كان مجموع عمود أقل مما تتوقع، افحص أولًا خلايا نصية متنكرة في زي أرقام؛ حوّلها بـ VALUE أو Data > Text to Columns.",
             "If a column total is lower than expected, first check for text cells disguised as numbers; convert with VALUE or Data > Text to Columns.",
+          ),
+        },
+      },
+      {
+        title: p(
+          "المراجع وإصدار المنهج: أين ترجع كمحلّل محترف",
+          "References and curriculum version: where to look things up like a professional analyst",
+        ),
+        paragraphs: [
+          p(
+            "لكل درس في هذا الكورس مرجع أساسي رسمي مرتبط بموضوعه مباشرة، تجده في رابط «المصدر الرسمي» أسفل الدرس. تعلّم الرجوع إليه عادة مهنية: حين تختلف نتيجة دالة عما تتوقع، فتوثيق Microsoft الرسمي هو الحكم الأول قبل أي منتدى. وصفحة كل دالة تذكر الإصدارات التي تتوفر فيها؛ تحقق منها قبل بناء ملف لغيرك، فدوال مثل XLOOKUP غير موجودة في إصدارات أقدم من Excel 2021.",
+            "Every lesson in this course has a primary official reference tied directly to its topic, in the 'official source' link at the lesson's end. Learning to consult it is a professional habit: when a function returns something unexpected, official Microsoft documentation is the first judge before any forum. Each function's page lists the versions offering it; check before building a file for someone else, since functions such as XLOOKUP do not exist in versions older than Excel 2021.",
+          ),
+          p(
+            "المرجع الأساسي: دعم Microsoft الرسمي لبرنامج Excel بمقال لكل موضوع ودالة. قراءة إضافية للمتقدمين: Microsoft Learn لمسارات Power Query وDAX وVBA. الإصدار المستهدف: Microsoft 365 أو Excel 2021 فأحدث.",
+            "Primary reference: official Microsoft Excel support with an article per topic and function. Further reading: Microsoft Learn for Power Query, DAX, and VBA paths. Target version: Microsoft 365 or Excel 2021 and later.",
+          ),
+        ],
+        code: {
+          language: "excel",
+          snippet: "=XLOOKUP(\"Mona\", A2:A10, B2:B10)  # ابحث عن اسم وأعد درجته",
+          explanation: p(
+            "دالة حديثة نسبيًا؛ إن فتحت الملف في Excel أقدم ظهر خطأ #NAME? بدل النتيجة.",
+            "A relatively modern function; opening the file in older Excel shows #NAME? instead of the result.",
+          ),
+          expectedOutput: "95",
+        },
+        callout: {
+          kind: "tip",
+          title: p("تحقق من الإصدار قبل مشاركة الملف", "Check the version before sharing the file"),
+          body: p(
+            "اسأل مستقبِل الملف عن إصدار Excel عنده، أو تجنّب الدوال الحديثة في الملفات المشتركة واسعة الانتشار.",
+            "Ask the file's recipient about their Excel version, or avoid modern functions in widely shared files.",
           ),
         },
       },
@@ -402,7 +435,7 @@ export const excelUnit1Part1Lessons: CourseLesson[] = [
       "The secret of copying formulas without breaking them: why references move when copied, when to pin them with $, and how one tax rate can serve every row.",
     ),
     duration: "75 دقيقة",
-    source: "https://support.microsoft.com/en-us/excel",
+    source: "https://support.microsoft.com/en-us/excel/create-or-change-a-cell-reference",
     prerequisites: [
       p(
         "الدرس الأول: خلايا وصيغة ضرب بسيطة.",
@@ -779,7 +812,7 @@ export const excelUnit1Part1Lessons: CourseLesson[] = [
       "From the four operations and calculation order to conditional aggregation: sum, average, count, max, min, then SUMIFS, COUNTIFS, and AVERAGEIFS for questions like 'North region revenue only'.",
     ),
     duration: "75 دقيقة",
-    source: "https://support.microsoft.com/en-us/excel",
+    source: "https://support.microsoft.com/en-us/excel/excel-functions-by-category",
     prerequisites: [
       p(
         "مراجع نسبية ومطلقة من الدرس السابق.",
@@ -1113,7 +1146,7 @@ export const excelUnit1Part1Lessons: CourseLesson[] = [
       "Automatic classification by business rules: discounts over a threshold, order status, stock alerts—with compound conditions, clean nested IF, and error handling that does not hide problems.",
     ),
     duration: "75 دقيقة",
-    source: "https://support.microsoft.com/en-us/excel",
+    source: "https://support.microsoft.com/Excel/functions/if-function",
     prerequisites: [
       p(
         "صيغ حسابية وتجميعية من الدرس السابق.",

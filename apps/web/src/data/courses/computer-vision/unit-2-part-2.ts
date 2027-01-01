@@ -462,7 +462,7 @@ export const computerVisionUnit2Part2Lessons: CourseLesson[] = [
             ar: "زاوية مفصل من ثلاث نقاط أساس تحليل حركة.",
             en: "Joint angle from three points, basis of motion analysis.",
           },
-          expectedOutput: "knee angle: 174.3",
+          expectedOutput: "knee angle: 171.4",
         },
         table: {
           title: {

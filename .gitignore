@@ -25,3 +25,7 @@ htmlcov/
 *.code-workspace
 .DS_Store
 Thumbs.db
+
+# Server-side exam answer keys: generate locally, never commit
+question-keys.json
+apps/api/staticfiles/

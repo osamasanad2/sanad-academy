@@ -60,7 +60,7 @@ export const deepLearningUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch, torch.nn as nn\n# permutation importance in miniature on a toy model\ntorch.manual_seed(0)\nX = torch.randn(500, 5); y = (X[:,0] * 2 + X[:,1] > 0).long()\nmodel = nn.Sequential(nn.Linear(5,32), nn.ReLU(), nn.Linear(32,2))\nopt = torch.optim.AdamW(model.parameters(), lr=3e-3)\nfor _ in range(200):\n    opt.zero_grad(); loss = nn.CrossEntropyLoss()(model(X), y)\n    loss.backward(); opt.step()\nwith torch.no_grad():\n    base = (model(X).argmax(1) == y).float().mean().item()\n    for j in range(5):\n        Xp = X.clone(); Xp[:,j] = Xp[torch.randperm(500), j]\n        acc = (model(Xp).argmax(1) == y).float().mean().item()\n        print('feature', j, 'importance drop', round(base-acc,3))",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\n# permutation importance in miniature on a toy model\ntorch.manual_seed(0)\nX = torch.randn(500, 5); y = (X[:,0] * 2 + X[:,1] > 0).long()\nmodel = nn.Sequential(nn.Linear(5,32), nn.ReLU(), nn.Linear(32,2))\nopt = torch.optim.AdamW(model.parameters(), lr=3e-3)\nfor _ in range(200):\n    opt.zero_grad(); loss = nn.CrossEntropyLoss()(model(X), y)\n    loss.backward(); opt.step()\nwith torch.no_grad():\n    base = (model(X).argmax(1) == y).float().mean().item()\n    for j in range(5):\n        Xp = X.clone(); Xp[:,j] = Xp[torch.randperm(500), j]\n        acc = (model(Xp).argmax(1) == y).float().mean().item()\n        print('feature', j, 'importance drop', round(base-acc,3))",
           explanation: {
             ar: "ميزتان حقيقيتان تظهران أهمية وبقية ضجيج قرب صفر.",
             en: "Two true features show importance; noise features near zero.",
@@ -158,7 +158,7 @@ export const deepLearningUnit3Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch, torch.nn as nn\ntorch.manual_seed(0)\n# FGSM adversarial example in miniature\nmodel = nn.Sequential(nn.Linear(20,64), nn.ReLU(), nn.Linear(64,2))\nx = torch.randn(1,20, requires_grad=True); y = torch.tensor([1])\nloss = nn.CrossEntropyLoss()(model(x), y); loss.backward()\neps = 0.1\nx_adv = x.detach() + eps * x.grad.sign()\nprint('perturbation max:', (x_adv - x.detach()).abs().max().item())\nprint('logits clean', model(x.detach()).round(decimals=2).tolist())\nprint('logits adv  ', model(x_adv).round(decimals=2).tolist())",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\ntorch.manual_seed(0)\n# FGSM adversarial example in miniature\nmodel = nn.Sequential(nn.Linear(20,64), nn.ReLU(), nn.Linear(64,2))\nx = torch.randn(1,20, requires_grad=True); y = torch.tensor([1])\nloss = nn.CrossEntropyLoss()(model(x), y); loss.backward()\neps = 0.1\nx_adv = x.detach() + eps * x.grad.sign()\nprint('perturbation max:', (x_adv - x.detach()).abs().max().item())\nprint('logits clean', model(x.detach()).round(decimals=2).tolist())\nprint('logits adv  ', model(x_adv).round(decimals=2).tolist())",
           explanation: {
             ar: "تعديل صغير باتجاه تدرج قد يقلب قرارًا واثقًا.",
             en: "Small gradient-direction modification may flip a confident decision.",
@@ -201,7 +201,7 @@ export const deepLearningUnit3Part2Lessons: CourseLesson[] = [
             en: "Pretty average hides a group served far worse.",
           },
           expectedOutput:
-            "overall acc 0.893\ndialect_c 0.74 gap vs overall -0.153",
+            "overall acc 0.894\ndialect_a 0.93 gap vs overall 0.036\ndialect_b 0.81 gap vs overall -0.084\ndialect_c 0.74 gap vs overall -0.154",
         },
         callout: {
           kind: "tip",
@@ -617,7 +617,7 @@ export const deepLearningUnit3Part2Lessons: CourseLesson[] = [
             en: "Class distribution and label/leakage audit before any architecture.",
           },
           expectedOutput:
-            "class distribution: Counter({'pos': 700, 'neg': 250, 'neu': 50})",
+            "class distribution: Counter({'pos': 700, 'neg': 250, 'neu': 50})\naudit before architecture: labels, leakage, representation",
         },
         callout: {
           kind: "tip",
@@ -654,7 +654,7 @@ export const deepLearningUnit3Part2Lessons: CourseLesson[] = [
             ar: "أكبر نمط خطأ أولوية تحسين لا أحدث معمارية.",
             en: "Largest error pattern is improvement priority, not newest architecture.",
           },
-          expectedOutput: "wrong_label 40% -> fix this first\ndark_image 30%",
+          expectedOutput: "wrong_label 40% -> fix this first\ndark_image 30%\nrare_dialect 20%\nambiguous 10%",
         },
         callout: {
           kind: "warning",
@@ -971,7 +971,7 @@ export const deepLearningUnit3Part2Lessons: CourseLesson[] = [
             ar: "روبرك مئة نقطة بأدلة مقيسة لكل بند.",
             en: "Hundred-point rubric with measured evidence per item.",
           },
-          expectedOutput: "rubric total: 100",
+          expectedOutput: "rubric total: 100\nproblem_metric_cost 10\ndata_audit_split 20\nbaseline_architecture_training 25\nevaluation_errors_fairness 20\ncompression_deployment_monitoring 15\ndocumentation_reproducibility 10",
         },
         table: {
           title: {
@@ -1092,7 +1092,7 @@ export const deepLearningUnit3Part2Lessons: CourseLesson[] = [
             ar: "أدلة تقييم صادقة قبل ادعاء نجاح مشروع.",
             en: "Honest evaluation evidence before claiming project success.",
           },
-          expectedOutput: "[ ] locked test touched once",
+          expectedOutput: "[ ] locked test touched once\n[ ] baseline beaten on validation\n[ ] 100 errors classified by pattern\n[ ] subgroup fairness table\n[ ] robustness transform curve\n[ ] seeds + configs tracked\n[ ] best checkpoint by validation, not last",
         },
         callout: {
           kind: "warning",
@@ -1129,7 +1129,7 @@ export const deepLearningUnit3Part2Lessons: CourseLesson[] = [
             ar: "حزمة تسليم كاملة من صياغة إلى مراقبة وتراجع.",
             en: "Complete delivery package from formulation to monitoring and rollback.",
           },
-          expectedOutput: "- problem formulation + metric + cost",
+          expectedOutput: "- problem formulation + metric + cost\n- data audit + locked split + baseline\n- training code + seeds + experiment log\n- evaluation + error patterns + fairness table\n- exported model + parity tests + serving contract\n- monitoring dashboard + rollback plan + model card",
         },
         callout: {
           kind: "tip",

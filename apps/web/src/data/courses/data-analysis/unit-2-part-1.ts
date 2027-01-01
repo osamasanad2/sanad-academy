@@ -77,7 +77,9 @@ export const dataAnalysisUnit2Part1Lessons: CourseLesson[] = [
         ],
         code: {
           language: "python",
-          snippet: `import pandas as pd
+          snippet: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import pandas as pd
 
 orders = pd.DataFrame({
     "city": ["Cairo", None, "Riyadh", "Cairo", None],
@@ -160,7 +162,9 @@ print(clean.values.tolist())`,
         ],
         code: {
           language: "python",
-          snippet: `import pandas as pd
+          snippet: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import pandas as pd
 
 orders = pd.DataFrame({
     "order_id": [1, 2, 2, 3, 4, 5, 6, 7],
@@ -176,7 +180,7 @@ print("outliers:", outliers.values.tolist())`,
             "تكرار كلي واحد يُحذف، وطلب 5000 يُعلّم شاذًا للفحص لا للحذف.",
             "One full duplicate is removed; the 5,000 order is flagged for inspection, not deletion.",
           ),
-          expectedOutput: "full duplicates: 1\noutliers: [[7, 5000.0]]",
+          expectedOutput: "full duplicates: 1\noutliers: [[7.0, 5000.0]]",
         },
         callout: {
           kind: "tip",
@@ -279,7 +283,9 @@ for problem, treatment, why in plan:
         ),
         solution: {
           language: "python",
-          code: `import pandas as pd
+          code: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import pandas as pd
 
 df = pd.DataFrame({"revenue": [100.0, None, 120.0, 90.0, None, 5000.0]})
 before = df["revenue"].mean()
@@ -343,7 +349,9 @@ print(df.values.tolist())`,
         "Capping outliers at a limit instead of deleting them.",
       ],
     ],
-    code: `# Sanad Academy — Data Analysis demo: documented cleaning
+    code: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+# Sanad Academy — Data Analysis demo: documented cleaning
 import pandas as pd
 
 orders = pd.DataFrame({
@@ -512,7 +520,9 @@ print(clean)`,
         ],
         code: {
           language: "python",
-          snippet: `import pandas as pd
+          snippet: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import pandas as pd
 
 df = pd.DataFrame({
     "city": ["Cairo", " cairo ", "CAIRO", "Riyadh"],
@@ -594,7 +604,9 @@ print(df["price"].tolist(), "failed:", int(df["price"].isna().sum()))`,
         ],
         code: {
           language: "python",
-          snippet: `import pandas as pd
+          snippet: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import pandas as pd
 
 df = pd.DataFrame({
     "order_date": ["2026-10-05", "2026-11-12", "bad-date", "2026-11-20"],
@@ -684,7 +696,9 @@ print("bad dates:", int(df["order_date"].isna().sum()))`,
         ),
         solution: {
           language: "python",
-          code: `import pandas as pd
+          code: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import pandas as pd
 
 df = pd.DataFrame({"channel": ["Ads", "ads", "إعلانات", "Organic", "عضوي", "ads"]})
 print(df["channel"].value_counts().to_dict())
@@ -719,7 +733,9 @@ print(df["channel"].value_counts().to_dict())`,
         ),
         solution: {
           language: "python",
-          code: `import pandas as pd
+          code: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import pandas as pd
 
 df = pd.DataFrame({"order_date": ["2026-01-15", "2026-08-03", "oops"]})
 df["order_date"] = pd.to_datetime(df["order_date"], errors="coerce")
@@ -783,7 +799,9 @@ print("corrupt:", int(df["order_date"].isna().sum()))`,
         "Extracting a pattern like a number from text via regex.",
       ],
     ],
-    code: `# Sanad Academy — Data Analysis demo: text and date cleaning
+    code: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+# Sanad Academy — Data Analysis demo: text and date cleaning
 import pandas as pd
 
 df = pd.DataFrame({
@@ -956,7 +974,9 @@ print(df.groupby(["month", "city"]).size())`,
         ],
         code: {
           language: "python",
-          snippet: `import pandas as pd
+          snippet: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import pandas as pd
 
 orders = pd.DataFrame({
     "order_id": [1, 2, 3, 4],
@@ -1047,7 +1067,9 @@ print(merged.groupby("city")["revenue"].sum().to_dict())`,
         ],
         code: {
           language: "python",
-          snippet: `import pandas as pd
+          snippet: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import pandas as pd
 
 long = pd.DataFrame({
     "month": ["2026-10", "2026-10", "2026-11", "2026-11"],
@@ -1134,7 +1156,9 @@ print(long["revenue"].sum(), back["revenue"].sum())`,
         ),
         solution: {
           language: "python",
-          code: `import pandas as pd
+          code: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import pandas as pd
 
 customers = pd.DataFrame({"customer_id": [10, 11, 12], "city": ["Cairo", "Riyadh", "Dubai"]})
 orders = pd.DataFrame({"order_id": [1, 2], "customer_id": [10, 10]})
@@ -1163,7 +1187,9 @@ print(idle["customer_id"].tolist())`,
         ),
         solution: {
           language: "python",
-          code: `import pandas as pd
+          code: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import pandas as pd
 
 wide = pd.DataFrame({
     "city": ["Cairo", "Riyadh"],
@@ -1228,7 +1254,9 @@ print(long.groupby("city")["revenue"].sum().to_dict())`,
         "Turning wide into long by converting columns to rows.",
       ],
     ],
-    code: `# Sanad Academy — Data Analysis demo: verified join
+    code: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+# Sanad Academy — Data Analysis demo: verified join
 import pandas as pd
 
 orders = pd.DataFrame({"customer_id": [10, 11, 99], "revenue": [150.0, 220.0, 300.0]})
@@ -1395,17 +1423,7 @@ print(merged.groupby("city")["revenue"].sum())`,
         ],
         code: {
           language: "python",
-          snippet: `import pandas as pd
-
-orders = pd.DataFrame({
-    "city": ["Cairo"] * 4 + ["Riyadh"] * 4,
-    "revenue": [80.0, 90.0, 100.0, 110.0, 150.0, 160.0, 170.0, 900.0],
-})
-summary = orders.groupby("city")["revenue"].agg(
-    orders="size", median="median", mean="mean", max="max")
-summary["share"] = (orders.groupby("city")["revenue"].sum()
-                    / orders["revenue"].sum()).round(3)
-print(summary.round(1).to_dict("index"))`,
+          snippet: "# التثبيت مرة واحدة / Install once: pip install pandas\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables\nimport pandas as pd\n\norders = pd.DataFrame({\n    \"city\": [\"Cairo\"] * 4 + [\"Riyadh\"] * 4,\n    \"revenue\": [80.0, 90.0, 100.0, 110.0, 150.0, 160.0, 170.0, 900.0],\n})\nsummary = orders.groupby(\"city\")[\"revenue\"].agg(\n    orders=\"size\", median=\"median\", mean=\"mean\", max=\"max\")\nsummary[\"share\"] = (orders.groupby(\"city\")[\"revenue\"].sum()\n                    / orders[\"revenue\"].sum()).round(3)\nprint(summary.to_dict(\"index\"))",
           explanation: p(
             "وسيط الرياض 165 ومتوسطها 345: شاذ واحد يضاعف المتوسط.",
             "Riyadh median 165 vs mean 345: one outlier doubles the mean.",
@@ -1475,7 +1493,9 @@ print(summary.round(1).to_dict("index"))`,
         ],
         code: {
           language: "python",
-          snippet: `import pandas as pd
+          snippet: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import pandas as pd
 
 orders = pd.DataFrame({
     "weekday": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sat", "Sun"],
@@ -1564,7 +1584,9 @@ print(orders.groupby("weekend")["revenue"].agg(["size", "median"]).to_dict("inde
         ),
         solution: {
           language: "python",
-          code: `import pandas as pd
+          code: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import pandas as pd
 
 customers = pd.DataFrame({
     "customer_id": range(1, 9),
@@ -1601,7 +1623,9 @@ print("Hypothesis: losing top-2 customers cuts revenue by over 80%; retention be
         ),
         solution: {
           language: "python",
-          code: `import pandas as pd
+          code: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import pandas as pd
 
 orders = pd.DataFrame({
     "channel": ["ads"] * 4 + ["organic"] * 4,
@@ -1666,7 +1690,9 @@ print("Note: ads mean leads only via one 600 order; medians favour organic.")`,
         "Selecting pretty results and ignoring the rest of the checks.",
       ],
     ],
-    code: `# Sanad Academy — Data Analysis demo: exploratory summary
+    code: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+# Sanad Academy — Data Analysis demo: exploratory summary
 import pandas as pd
 
 orders = pd.DataFrame({

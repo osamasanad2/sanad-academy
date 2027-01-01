@@ -1,6 +1,7 @@
 import type { LessonQuizQuestion } from "@/data/course-types";
 import { courseCatalog } from "@/data/course-catalog";
 import { htmlLessons } from "@/data/html-course";
+import { dayZeroUnit1Lessons } from "@/data/courses/day-zero/unit-1";
 import { htmlUnit1Lessons } from "@/data/courses/html/unit-1-foundations";
 import { htmlUnit2Lessons } from "@/data/courses/html/unit-2-structure-media";
 import { htmlUnit3Lessons } from "@/data/courses/html/unit-3-advanced-projects";
@@ -339,6 +340,19 @@ export type CourseLessonSummary = {
 };
 
 const MODULES_BY_COURSE: Record<string, CourseModule[]> = {
+  "day-zero": [
+    {
+      id: "module-1",
+      order: 1,
+      titleAr: "اليوم صفر: من أول طلب إلى أول رابط منشور",
+      titleEn: "Day Zero: From First Request to First Published Link",
+      descriptionAr:
+        "كيف يعمل الويب، والملفات والطرفية، وVS Code وأدوات المطور، ونشر أول صفحة حقيقية. بوابة اجتياز 60%.",
+      descriptionEn:
+        "How the web works, files and terminal, VS Code and DevTools, and publishing your first real page. 60% pass gate.",
+      lessonSlugs: dayZeroUnit1Lessons.map((l) => l.slug),
+    },
+  ],
   html: [
     {
       id: "module-1",

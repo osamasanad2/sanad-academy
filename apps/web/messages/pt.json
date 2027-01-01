@@ -139,7 +139,8 @@
     "lessonsCount": "{count} aulas",
     "announcement": "{available} cursos disponíveis agora, de um roteiro de {total} cursos — comece a aprender grátis",
     "coursesAvailableCount": "{available} de {total} disponíveis",
-    "skipToContent": "Pular para o conteúdo"
+    "skipToContent": "Pular para o conteúdo",
+    "verifyCertificate": "Verificar um certificado"
   },
   "LanguageSwitcher": {
     "switchToEnglish": "Mudar para inglês",
@@ -231,6 +232,9 @@
     "closeSidebar": "Recolher menu do curso",
     "videoTitle": "Vídeo da aula",
     "introVideoTitle": "Vídeo introdutório do curso",
+    "introAboutTitle": "Sobre este curso",
+    "introLevelLabel": "Para quem é este curso?",
+    "introOutcomesLabel": "O que você vai aprender?",
     "videoScheduled": "Este vídeo será publicado no YouTube em {date} às {time} (horário do Cairo) e o player aparecerá aqui automaticamente.",
     "videoPlaylist": "Playlist do curso no YouTube",
     "watchOnYoutube": "Assistir no YouTube",
@@ -240,6 +244,8 @@
     "objectives": "Objetivos de aprendizagem",
     "prerequisites": "Pré-requisitos",
     "codeExample": "Exemplo comentado",
+    "exampleStandalone": "Executa sozinho",
+    "exampleFragment": "Trecho arquitetural / parte de um projeto",
     "expectedOutput": "Saída esperada",
     "calloutNote": "Nota acadêmica",
     "calloutTip": "Boa prática",
@@ -424,7 +430,11 @@
     "continueWithGoogle": "Continuar com o Google",
     "orContinueWithEmail": "ou continue com e-mail",
     "googleAuthFailedError": "Não foi possível entrar com o Google. Tente novamente ou use o seu e-mail.",
-    "genericError": "Não foi possível concluir a sua solicitação. Tente novamente."
+    "genericError": "Não foi possível concluir a sua solicitação. Tente novamente.",
+    "forgotPasswordLink": "Esqueceu a senha?",
+    "emailNotVerifiedError": "Confirme seu e-mail pelo link enviado antes de entrar.",
+    "rateLimitedError": "Muitas tentativas. Aguarde um pouco e tente novamente.",
+    "verificationSentNotice": "Um link de confirmação foi enviado ao seu e-mail. Confirme a conta e entre."
   },
   "Footer": {
     "tagline": "Aprenda programação um passo de cada vez.",

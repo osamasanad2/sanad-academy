@@ -1,0 +1,60 @@
+# Render Blueprint for the Sanad Academy API (free route).
+# Nothing deploys from this file until a Render account owner explicitly
+# creates the Blueprint. Secrets are sync:false: Render prompts for them in
+# the dashboard and they never live in git. See docs/backend-deployment.md.
+services:
+  - type: web
+    name: sanad-academy-api
+    runtime: python
+    plan: free
+    region: frankfurt
+    rootDir: apps/api
+    buildCommand: pip install . && python manage.py collectstatic --noinput
+    # Free services have no pre-deploy command, so migrations run at boot.
+    # They are idempotent; a failed migration stops the boot loudly.
+    startCommand: python manage.py migrate --noinput && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
+    healthCheckPath: /api/v1/health
+    autoDeploy: false
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: DJANGO_DEBUG
+        value: "false"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      # Neon connection string, pasted by the account owner at setup time.
+      - key: DATABASE_URL
+        sync: false
+      - key: TRUST_PROXY_SSL_HEADER
+        value: "true"
+      - key: SECURE_SSL_REDIRECT
+        value: "true"
+      # Cross-site split: GitHub Pages frontend, Render API.
+      - key: SESSION_COOKIE_SAMESITE
+        value: "None"
+      - key: FRONTEND_ORIGIN
+        value: https://osamasanad2.github.io/sanad-academy
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://osamasanad2.github.io
+      - key: DJANGO_CSRF_TRUSTED_ORIGINS
+        value: https://osamasanad2.github.io
+      # Email stays on console until a provider key is added deliberately;
+      # REQUIRE_EMAIL_VERIFICATION must stay false until then.
+      - key: EMAIL_PROVIDER
+        value: console
+      - key: REQUIRE_EMAIL_VERIFICATION
+        value: "false"
+      - key: DEFAULT_FROM_EMAIL
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: GOOGLE_OAUTH_CLIENT_ID
+        sync: false
+      - key: GOOGLE_OAUTH_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_OAUTH_REDIRECT_URI
+        sync: false
+      - key: TURNSTILE_SECRET_KEY
+        sync: false

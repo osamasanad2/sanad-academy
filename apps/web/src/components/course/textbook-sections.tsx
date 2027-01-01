@@ -11,6 +11,7 @@ import { RichText } from "@/components/course/rich-text";
 import { CopyCodeButton } from "@/components/course/copy-code-button";
 import { BilingualTitle } from "@/components/course/bilingual-title";
 import { glossaryArabicFor } from "@/data/glossary-ar";
+import { classifyExample } from "@/lib/example-kind";
 
 type TextbookContentProps = {
   locale: string;
@@ -255,8 +256,27 @@ export async function TextbookSections({
                 {section.code && (
                   <div className="mt-5 overflow-hidden rounded-md border border-border">
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-surface-soft px-4 py-2">
-                      <span className="font-mono text-xs font-bold text-foreground-subtle">
-                        {section.code.language}
+                      <span className="flex flex-wrap items-center gap-2">
+                        <span className="font-mono text-xs font-bold text-foreground-subtle">
+                          <bdi dir="ltr">{section.code.language}</bdi>
+                        </span>
+                        <span
+                          className={
+                            classifyExample(
+                              section.code.language,
+                              section.code.snippet,
+                            ) === "standalone"
+                              ? "rounded-sm bg-success/15 px-2 py-0.5 text-[0.7rem] font-bold text-success"
+                              : "rounded-sm bg-warning/15 px-2 py-0.5 text-[0.7rem] font-bold text-warning"
+                          }
+                        >
+                          {classifyExample(
+                            section.code.language,
+                            section.code.snippet,
+                          ) === "standalone"
+                            ? t("exampleStandalone")
+                            : t("exampleFragment")}
+                        </span>
                       </span>
                       <div className="flex items-center gap-2">
                         <span className="text-xs font-semibold text-muted">
@@ -379,11 +399,61 @@ export async function TextbookPracticeAndSummary({
                       titleEn={exercise.title.en}
                     />
                   </h3>
+                  {exercise.kind && (
+                    <span className="mt-2 inline-block max-w-full break-words rounded-full bg-primary-soft px-2.5 py-0.5 text-[0.7rem] font-black leading-6 text-primary [overflow-wrap:anywhere]">
+                      {exercise.kind === "predict"
+                        ? ar
+                          ? "المستوى 1 · توقّع المخرج (Predict the Output)"
+                          : "Level 1 · Predict the output"
+                        : exercise.kind === "fix"
+                          ? ar
+                            ? "المستوى 2 · أصلح الخطأ (Fix the Bug)"
+                            : "Level 2 · Fix the bug"
+                          : ar
+                            ? "المستوى 3 · ابنِ بنفسك (Build It)"
+                            : "Level 3 · Build it"}
+                    </span>
+                  )}
                   <p className="mt-2 text-sm leading-8 text-foreground-subtle">
                     <RichText
                       text={ar ? exercise.prompt.ar : exercise.prompt.en}
                     />
                   </p>
+                  {exercise.code && (
+                    <pre
+                      className="mt-3 overflow-x-auto rounded-md bg-[#0b1220] p-4 font-mono text-xs leading-6 text-[#e8eef8]"
+                      dir="ltr"
+                    >
+                      <code>{exercise.code.snippet}</code>
+                    </pre>
+                  )}
+                  {exercise.checklist && (
+                    <fieldset className="mt-3">
+                      <legend className="text-xs font-black text-foreground">
+                        {ar
+                          ? "قائمة التحقق الذاتي (Checklist)"
+                          : "Self-check checklist"}
+                      </legend>
+                      <ul className="mt-2 space-y-1.5">
+                        {(ar
+                          ? exercise.checklist.ar
+                          : exercise.checklist.en
+                        ).map((item) => (
+                          <li key={item}>
+                            <label className="flex cursor-pointer items-start gap-2.5 text-sm leading-7 text-foreground-subtle">
+                              <input
+                                className="mt-1.5 shrink-0"
+                                type="checkbox"
+                              />
+                              <span className="min-w-0 break-words [overflow-wrap:anywhere]">
+                                <RichText text={item} />
+                              </span>
+                            </label>
+                          </li>
+                        ))}
+                      </ul>
+                    </fieldset>
+                  )}
                   {requirements.length > 0 && (
                     <ul className="mt-3 space-y-1.5">
                       {requirements.map((req) => (
@@ -402,6 +472,22 @@ export async function TextbookPracticeAndSummary({
                       ))}
                     </ul>
                   )}
+
+                  {(exercise.hints ?? []).map((hint, hintIndex) => (
+                    <details
+                      className="mt-4 rounded-md border border-border bg-surface p-3"
+                      key={hintIndex}
+                    >
+                      <summary className="cursor-pointer text-xs font-black text-primary">
+                        {ar
+                          ? `تلميح ${hintIndex + 1} من ${exercise.hints?.length}`
+                          : `Hint ${hintIndex + 1} of ${exercise.hints?.length}`}
+                      </summary>
+                      <p className="mt-2 text-sm leading-7 text-foreground-subtle">
+                        <RichText text={ar ? hint.ar : hint.en} />
+                      </p>
+                    </details>
+                  ))}
 
                   {exercise.hint && (
                     <details className="mt-4 rounded-md border border-border bg-surface p-3">
@@ -422,8 +508,27 @@ export async function TextbookPracticeAndSummary({
                         {t("showSolution")}
                       </summary>
                       <div className="mt-3 flex items-center justify-between gap-2">
-                        <span className="font-mono text-[0.7rem] font-bold text-muted">
-                          {exercise.solution.language}
+                        <span className="flex flex-wrap items-center gap-2">
+                          <span className="font-mono text-[0.7rem] font-bold text-muted">
+                            <bdi dir="ltr">{exercise.solution.language}</bdi>
+                          </span>
+                          <span
+                            className={
+                              classifyExample(
+                                exercise.solution.language,
+                                exercise.solution.code,
+                              ) === "standalone"
+                                ? "rounded-sm bg-success/15 px-2 py-0.5 text-[0.7rem] font-bold text-success"
+                                : "rounded-sm bg-warning/15 px-2 py-0.5 text-[0.7rem] font-bold text-warning"
+                            }
+                          >
+                            {classifyExample(
+                              exercise.solution.language,
+                              exercise.solution.code,
+                            ) === "standalone"
+                              ? t("exampleStandalone")
+                              : t("exampleFragment")}
+                          </span>
                         </span>
                         <CopyCodeButton
                           locale={locale}

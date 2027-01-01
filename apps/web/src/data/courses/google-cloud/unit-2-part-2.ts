@@ -152,7 +152,7 @@ export const googleCloudUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "with beam.Pipeline(options=streaming_options) as p:\n    (p | 'ReadPubSub' >> beam.io.ReadFromPubSub(topic=TOPIC)\n       | 'Parse' >> beam.Map(parse_event)\n       | 'Window' >> beam.WindowInto(beam.window.FixedWindows(300))\n       | 'Sum' >> beam.CombinePerKey(sum)\n       | 'WriteBQ' >> beam.io.WriteToBigQuery(TABLE))",
+            "import apache_beam as beam  # streaming pipeline; needs Dataflow/Beam\nwith beam.Pipeline(options=streaming_options) as p:\n    (p | 'ReadPubSub' >> beam.io.ReadFromPubSub(topic=TOPIC)\n       | 'Parse' >> beam.Map(parse_event)\n       | 'Window' >> beam.WindowInto(beam.window.FixedWindows(300))\n       | 'Sum' >> beam.CombinePerKey(sum)\n       | 'WriteBQ' >> beam.io.WriteToBigQuery(TABLE))",
           explanation: {
             ar: "(1) خط بخيارات تدفق ومشغل Dataflow. (2) قراءة موضوع Pub/Sub بلا نهاية. (3) تحليل حدث بمفتاح ومبلغ وزمن. (4) نافذة ثابتة 300 ثانية زمن حدث. (5) تجميع بمفتاح. (6) كتابة BigQuery مجمع نوافذ.",
             en: "(1) Pipeline with streaming options and Dataflow runner. (2) Read endless Pub/Sub topic. (3) Parse event key, amount, time. (4) Fixed 300-second event-time window. (5) Combine per key. (6) Write window aggregates to BigQuery.",

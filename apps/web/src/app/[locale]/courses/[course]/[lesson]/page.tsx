@@ -22,9 +22,11 @@ import {
 import { getCourseModules, getModuleForLesson } from "@/data/course-modules";
 import { LessonInteractiveVisual } from "@/components/course/lesson-interactive";
 import { getLessonInteractive } from "@/data/lesson-interactives";
+import { getWave2Exercises } from "@/data/lesson-exercises-wave2";
 import {
   BilingualTitle,
   formatBilingualTitle,
+  formatBilingualTitleForRichText,
 } from "@/components/course/bilingual-title";
 
 type CourseLessonProps = {
@@ -52,7 +54,7 @@ export default async function CourseLessonPage({ params }: CourseLessonProps) {
   const tMod = await getTranslations("CourseModules");
   const lessonLinks = course.lessons.map((item) => ({
     slug: item.slug,
-    title: formatBilingualTitle(item.titleAr, item.titleEn, locale),
+    title: formatBilingualTitleForRichText(item.titleAr, item.titleEn, locale),
   }));
   const linkBySlug = new Map(lessonLinks.map((item) => [item.slug, item]));
   const modules = getCourseModules(course.slug);
@@ -67,7 +69,7 @@ export default async function CourseLessonPage({ params }: CourseLessonProps) {
   const units = modules.map((mod) => ({
     id: mod.id,
     order: mod.order,
-    title: formatBilingualTitle(mod.titleAr, mod.titleEn, locale),
+    title: formatBilingualTitleForRichText(mod.titleAr, mod.titleEn, locale),
     lessons: mod.lessonSlugs
       .map((slug) => linkBySlug.get(slug))
       .filter((item): item is { slug: string; title: string } => Boolean(item)),
@@ -92,8 +94,20 @@ export default async function CourseLessonPage({ params }: CourseLessonProps) {
         }).format(new Date(videoReleaseAt)),
       })
     : undefined;
+  // مشغّلات المتصفح (Python/SQL/TypeScript) على مستوى الكورس تتغلب
+  // على readonly القديم في بيانات الدروس، حتى تعمل كل دروس الكورس
+  // دون تعديل ملفات الدروس واحدًا واحدًا.
+  const courseMode = course.playgroundMode;
   const playgroundMode =
-    lesson.playgroundMode ?? course.playgroundMode ?? "html";
+    courseMode === "python" ||
+    courseMode === "sql" ||
+    courseMode === "typescript"
+      ? courseMode
+      : (lesson.playgroundMode ?? courseMode ?? "html");
+  const exercises = [
+    ...getWave2Exercises(course.slug, lesson.slug),
+    ...(lesson.exercises ?? []),
+  ];
   const explanations = ar ? lesson.explanationAr : lesson.explanationEn;
 
   return (
@@ -131,13 +145,13 @@ export default async function CourseLessonPage({ params }: CourseLessonProps) {
         <LessonSidebar
           activeSections={(lesson.sections ?? []).map((sec, idx) => ({
             id: `section-${idx + 1}`,
-            title: formatBilingualTitle(sec.title.ar, sec.title.en, locale),
+            title: formatBilingualTitleForRichText(sec.title.ar, sec.title.en, locale),
           }))}
           activeSlug={lessonSlug}
           closeLabel={t("closeSidebar")}
           courseCode={course.code}
           courseSlug={course.slug}
-          courseTitle={formatBilingualTitle(
+          courseTitle={formatBilingualTitleForRichText(
             course.titleAr,
             course.titleEn,
             locale,
@@ -175,6 +189,13 @@ export default async function CourseLessonPage({ params }: CourseLessonProps) {
                 </p>
               </header>
 
+              <TextbookOverview
+                objectives={ar ? lesson.objectivesAr : lesson.objectivesEn}
+                prerequisites={
+                  ar ? lesson.prerequisitesAr : lesson.prerequisitesEn
+                }
+              />
+
               {videoId ? (
                 <LessonVideo
                   heading={t("videoTitle")}
@@ -191,13 +212,6 @@ export default async function CourseLessonPage({ params }: CourseLessonProps) {
                   watchLabel={t("watchOnYoutube")}
                 />
               ) : null}
-
-              <TextbookOverview
-                objectives={ar ? lesson.objectivesAr : lesson.objectivesEn}
-                prerequisites={
-                  ar ? lesson.prerequisitesAr : lesson.prerequisitesEn
-                }
-              />
 
               {(() => {
                 const interactive = getLessonInteractive(
@@ -266,7 +280,7 @@ export default async function CourseLessonPage({ params }: CourseLessonProps) {
               </section>
 
               <TextbookPracticeAndSummary
-                exercises={lesson.exercises}
+                exercises={exercises}
                 glossary={lesson.glossary}
                 locale={locale}
                 takeaways={ar ? lesson.takeawaysAr : lesson.takeawaysEn}
