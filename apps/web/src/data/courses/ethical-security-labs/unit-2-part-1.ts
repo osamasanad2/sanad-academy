@@ -207,7 +207,7 @@ export const ethicalUnit2Part1Lessons: CourseLesson[] = [
             ar: "فرق قبل وبعد يحوّل التحصين إلى رقم قابل للعرض.",
             en: "A before-after diff turns hardening into a presentable number.",
           },
-          expectedOutput: "surface reduced 7 -> 2",
+          expectedOutput: "closed: [21, 23, 80, 3306, 8080]\nremaining justified: [22, 443]\nsurface reduced 7 -> 2 open ports",
         },
         callout: {
           kind: "note",
@@ -629,7 +629,7 @@ export const ethicalUnit2Part1Lessons: CourseLesson[] = [
             ar: "سجل اختبار حسابين يجعل الحكم صريحًا قبل التجربة وبعدها.",
             en: "A two-account test record making the verdict explicit before and after.",
           },
-          expectedOutput: "expected: 403 or 404",
+          expectedOutput: "object: note owned by user-a\nrequester: user-b\naction: GET /notes/<a-id> via proxy\nexpected: 403 or 404\nobserved: fill from your lab\nverdict: PASS if rejected, FINDING if content shown",
         },
         callout: {
           kind: "security",
@@ -995,7 +995,7 @@ export const ethicalUnit2Part1Lessons: CourseLesson[] = [
             ar: "تتبع علامة واحدة عبر الحقول يرسم خريطة تفسير المدخلات.",
             en: "Tracing one marker across fields maps input interpretation.",
           },
-          expectedOutput: "SANAD-MARKER-7421",
+          expectedOutput: "plant SANAD-MARKER-7421 in profile name   -> record: text / element / query effect\nplant SANAD-MARKER-7421 in note title     -> record: text / element / query effect\nplant SANAD-MARKER-7421 in search box     -> record: text / element / query effect\nplant SANAD-MARKER-7421 in comment        -> record: text / element / query effect",
         },
         table: {
           title: {
@@ -1104,7 +1104,7 @@ export const ethicalUnit2Part1Lessons: CourseLesson[] = [
             ar: "المعامل المربوط يجعل العلامة قيمة خاملة لا جزءًا من الاستعلام.",
             en: "A bound parameter makes the marker an inert value, not part of the query.",
           },
-          expectedOutput: "rows for marker value: []",
+          expectedOutput: "rows for marker value: []\nrows for user-a: [('hello',)]",
         },
         callout: {
           kind: "note",
@@ -1141,7 +1141,7 @@ export const ethicalUnit2Part1Lessons: CourseLesson[] = [
             ar: "الترميز يحول العلامة إلى نص حرفي يعرض ولا ينفذ.",
             en: "Encoding turns the marker into literal text displayed, not executed.",
           },
-          expectedOutput: "encoded: &lt;b&gt;",
+          expectedOutput: "raw:     <b>SANAD-MARKER</b>\nencoded: &lt;b&gt;SANAD-MARKER&lt;/b&gt;\nbrowser shows the encoded form as literal text, not bold markup",
         },
         callout: {
           kind: "tip",

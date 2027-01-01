@@ -59,7 +59,7 @@ export const djangoUnit1Part2Lessons: CourseLesson[] = [
             "خيارات `Meta` تضبط سلوك النموذج: `ordering` للترتيب الافتراضي (الأحدث أولًا مثلًا) مع وعي أن الترتيب الافتراضي يكلّف كل استعلام، و`verbose_name` و`verbose_name_plural` لأسماء مقروءة في الإدارة، و`constraints` و`indexes` لسلامة البيانات وأدائها. ولا تضع منطق عرض (تنسيق HTML) في النموذج؛ ضع فيه قواعد البيانات ومناهج مجال بسيطة مثل `is_free`، واترك التنسيق للقوالب والقرارات المعقدة للخدمات.",
           ],
           en: [
-            "Start a model with questions: what is the data, and what are its real constraints? A course title is bounded text, its identifier a slug فريد for URLs, its summary optional long text, its price an exact decimal not below zero, its published state boolean, and its creation/update timestamps automatic via `auto_now_add` and `auto_now`. Note that `auto_now_add` sets creation time once and `auto_now` updates on every save, and both make the field non-editable in forms by default. `__str__` returns a readable representation appearing in admin, error logs, and the interactive shell; a model without `__str__` shows the opaque `Course object (3)` everywhere.",
+            "Start a model with questions: what is the data, and what are its real constraints? A course title is bounded text, its identifier a slug unique for URLs, its summary optional long text, its price an exact decimal not below zero, its published state boolean, and its creation/update timestamps automatic via `auto_now_add` and `auto_now`. Note that `auto_now_add` sets creation time once and `auto_now` updates on every save, and both make the field non-editable in forms by default. `__str__` returns a readable representation appearing in admin, error logs, and the interactive shell; a model without `__str__` shows the opaque `Course object (3)` everywhere.",
             "`Meta` options tune model behavior: `ordering` for default sort (newest first, for example), aware that default ordering costs every query; `verbose_name` and `verbose_name_plural` for readable admin names; and `constraints` and `indexes` for data integrity and performance. Do not put presentation logic (HTML formatting) in the model; put data rules and simple domain methods such as `is_free` there, leaving formatting to templates and complex decisions to services.",
           ],
         },
@@ -103,7 +103,7 @@ class Course(models.Model):
         return self.price == 0`,
           explanation: {
             ar: "حقول بأنواع دقيقة (عشري للمال، `slug` فريد للروابط) وقيد فحص وفهرس في `Meta` وتمثيل مقروء بـ`__str__`.",
-            en: "Precisely typed fields (decimal for money, slug فريد for URLs), a check constraint and index in `Meta`, and a readable `__str__`.",
+            en: "Precisely typed fields (decimal for money, slug unique for URLs), a check constraint and index in `Meta`, and a readable `__str__`.",
           },
           expectedOutput: `$ python manage.py makemigrations courses
 Migrations for 'courses':
@@ -325,7 +325,7 @@ python manage.py makemigrations --merge`,
           },
           body: {
             ar: "ملف الهجرة شيفرة ستنفّذ على بيانات حقيقية؛ دقيقتا مراجعة تكشفان حذف عمود غير مقصود أو قيمة افتراضية خاطئة قبل أن تصبحا حادث إنتاج. واستخدم `sqlmigrate` لترى `SQL` الفعلي عند الشك.",
-            en: "A migration file is code that will run on real data; two minutes of review reveal an unintended column drop or wrong default before they become a production incident. Use `sqlmigrate` to اعرض SQL الفعلي when in doubt.",
+            en: "A migration file is code that will run on real data; two minutes of review reveal an unintended column drop or wrong default before they become a production incident. Use `sqlmigrate` to show SQL actual when in doubt.",
           },
         },
       },
@@ -373,7 +373,7 @@ python manage.py makemigrations --merge`,
         },
         prompt: {
           ar: "صمّم نموذجي `Course` و`Lesson`: دورة بعنوان و`slug` فريد وسعر عشري غير سالب وحالة نشر وتوقيتين تلقائيين، ودروس مرتبطة بها بحذف متسلسل وترتيب فريد داخل الدورة، مع `__str__` و`Meta`، ثم ولّد الهجرة وراجعها وطبّقها.",
-          en: "Design `Course` and `Lesson` models: a course with title, slug فريد, non-negative decimal price, published state, and automatic timestamps, and lessons related with cascade deletion and unique ordering within the course, with `__str__` and `Meta`, then generate, review, and apply the migration.",
+          en: "Design `Course` and `Lesson` models: a course with title, slug unique, non-negative decimal price, published state, and automatic timestamps, and lessons related with cascade deletion and unique ordering within the course, with `__str__` and `Meta`, then generate, review, and apply the migration.",
         },
         requirements: {
           ar: [
@@ -382,7 +382,7 @@ python manage.py makemigrations --merge`,
             "هجرة مولّدة ومراجعة ومطبّقة وحالة `showmigrations` نظيفة.",
           ],
           en: [
-            "`DecimalField` for price with a non-negative check constraint and slug فريد.",
+            "`DecimalField` for price with a non-negative check constraint and slug unique.",
             "`ForeignKey` with `CASCADE`, `related_name`, and a unique constraint on (course, position).",
             "A generated, reviewed, applied migration with clean `showmigrations` state.",
           ],
@@ -746,7 +746,7 @@ for label, action in [
     ],
     explanationEn: [
       'The heart of the ORM is the **QuerySet**: a composable query description, not an executed result. When you write `Course.objects.filter(is_published=True).order_by("-created_at")` you have not touched the database yet; you are building a description translated to SQL only at evaluation: iteration in a loop or template, conversion to a list, `len()`, or truthiness checks. This **lazy evaluation** is enormous power: you can pass a QuerySet between functions, add filters conditionally, and build one final query instead of executing wasteful intermediate ones. But it is also a trap: re-evaluating the same QuerySet in two loops executes the query twice unless you cache results in a list, and `if queryset:` fetches every row while `exists()` asks the database a cheap existence question. Understand when your query executes as well as what it returns.',
-      "Filtering is a precise language: `filter` for simultaneous conditions (AND), `exclude` for negation, and `Q` objects for compound logic (OR, negated groups) that parameters alone cannot express. Field lookups after double underscores tune comparison: `__icontains` for case-insensitive text search, `__gte` and `__lte` for ranges, `__in` for value lists, `__isnull` for emptiness, and relationship traversal with `course__slug` to filter lessons by their course's slug in one query with an automatic JOIN. Every value passing through the ORM is treated as a معامل مربوط, never text glued into SQL, structurally closing SQL injection as long as you do not hand-write raw SQL with string concatenation.",
+      "Filtering is a precise language: `filter` for simultaneous conditions (AND), `exclude` for negation, and `Q` objects for compound logic (OR, negated groups) that parameters alone cannot express. Field lookups after double underscores tune comparison: `__icontains` for case-insensitive text search, `__gte` and `__lte` for ranges, `__in` for value lists, `__isnull` for emptiness, and relationship traversal with `course__slug` to filter lessons by their course's slug in one query with an automatic JOIN. Every value passing through the ORM is treated as a bound parameter, never text glued into SQL, structurally closing SQL injection as long as you do not hand-write raw SQL with string concatenation.",
       "The most famous performance disease in Django apps is the **N+1 problem**: one query fetching a hundred courses, then an extra query per course when its relationship (lessons or author) is touched in the template, totaling a hundred and one. The cure depends on relationship shape: **`select_related`** for single relations (`ForeignKey`, `OneToOne`) fetches the related object with a JOIN in the same query, while **`prefetch_related`** for many relations (`ManyToMany`, reverse relations) runs one extra batched query and stitches results in Python. The rule: every relationship you will touch in view or template must be fetched deliberately with one of the two tools, and query count must stay constant as rows grow. Measure before optimizing: the debug toolbar or `connection.queries` in development reveals the disease immediately.",
       "For calculations, push work into the database: `annotate` adds a computed value per row (lesson count per course with `Count`), and `aggregate` computes one value for the whole set (revenue total with `Sum`, average with `Avg`), returning a single number instead of fetching thousands of rows to compute in Python. The admin site is an internal interface generated from your models giving your team instant search, filtering, and editing by registering the model and customizing `ModelAdmin` (`list_display`, `search_fields`, `list_filter`); its value is internal operational speed, and its limit is that it is not a public user interface nor a substitute for pages designed for your customers, with permissions kept to a trusted team.",
     ],
@@ -1084,7 +1084,7 @@ class EnrollmentAdmin(admin.ModelAdmin):
         },
         body: {
           ar: "دمج إدخال المستخدم في نص `SQL` يفتح حقن `SQL` الذي يغلقه `ORM` بنيويًا بالمعاملات المربوطة. ابقَ داخل `ORM`، وإن اضطررت لخام فبمعاملات مربوطة دائمًا لا بدمج أبدًا.",
-          en: "Concatenating user input into SQL text opens the SQL injection the ORM structurally closes with معامل مربوطs. Stay inside the ORM, and if raw is unavoidable, always use معامل مربوطs, never concatenation.",
+          en: "Concatenating user input into SQL text opens the SQL injection the ORM structurally closes with bound parameters. Stay inside the ORM, and if raw is unavoidable, always use bound parameters, never concatenation.",
         },
       },
     ],
@@ -1212,7 +1212,7 @@ class EnrollmentAdmin(admin.ModelAdmin):
     ],
     takeawaysEn: [
       "A QuerySet is a lazy, composable description executing only at consumption; understand when your query runs.",
-      "Precise filtering with `filter`, `exclude`, `Q`, and lookups, with معامل مربوطs structurally closing SQL injection.",
+      "Precise filtering with `filter`, `exclude`, `Q`, and lookups, with bound parameters structurally closing SQL injection.",
       "N+1 is cured by relationship shape: `select_related` for single, `prefetch_related` for many, with constant count pinned by a test.",
       "Computation in the database via `annotate` and `aggregate`; existence and counting via `exists` and `count`.",
       "The admin is a trusted-team tool generated from models, not a customer interface or a substitute for designed pages.",
@@ -1368,7 +1368,7 @@ assert queries == 1
         ],
         optionsEn: [
           "Yes; any user input in a query means injection",
-          "No; the ORM passes values as معامل مربوطs, not text glued into SQL, so they are treated as data, not code; danger begins with string-concatenated raw SQL",
+          "No; the ORM passes values as bound parameters, not text glued into SQL, so they are treated as data, not code; danger begins with string-concatenated raw SQL",
           "Protection depends only on search-text length",
           "Injection is possible only in SQLite",
         ],
@@ -1446,7 +1446,7 @@ assert queries == 1
     explanationEn: [
       "A Django form is not merely drawing HTML fields; it is an **input contract** defining fields, types, and constraints, converting raw request text into correctly typed Python values, validating them, displaying errors, and refilling user input on failure so their work is not lost. When the form maps directly to a data model, `ModelForm` generates fields from the model itself, keeping the data definition a single source of truth, with explicit control of exposed fields (`fields`) rather than opening everything with `__all__`, which can leak sensitive fields added to the model later unnoticed. When input maps to no model (search, contact, confirmation), the plain `Form` is the right tool.",
       "Validation is successive layers: first type conversion and field constraints (length, email format, minimum value), then `clean_<field>()` for a rule specific to one field based on its cleaned value, then form-wide `clean()` for cross-field rules (end date after start, matching passwords), then model and database constraints as the last line. Each layer raises `ValidationError` with a user-comprehensible message, not an exception traceback. The decisive security rule: **browser validation is user experience; server validation is security**. Any HTML or JavaScript constraint can be bypassed with a crafted request, so the server never trusts data it has not validated itself, nor hidden form identifiers a user can edit to reach someone else's data.",
-      "Form handling in a view is a fixed four-step dance: a GET request displays a blank form (or one with initial values), a POST binds the form to request data (`Form(request.POST)`), then `is_valid()` runs كل طبقات التحقق; on success you save or perform the action then **redirect** to a result page (the Post/Redirect/Get pattern from the routing lesson), and on failure you re-render the same template with the bound form carrying errors and user input. Every POST form carries `{% csrf_token %}` or middleware rejects it with 403; protection is not optional and is never disabled to 'fix' an error—the missing token's cause is fixed instead. Displaying errors beside their fields with accessibility wiring (`aria-describedby`, focusing the first error) is product quality, not decoration.",
+      "Form handling in a view is a fixed four-step dance: a GET request displays a blank form (or one with initial values), a POST binds the form to request data (`Form(request.POST)`), then `is_valid()` runs all validation layers; on success you save or perform the action then **redirect** to a result page (the Post/Redirect/Get pattern from the routing lesson), and on failure you re-render the same template with the bound form carrying errors and user input. Every POST form carries `{% csrf_token %}` or middleware rejects it with 403; protection is not optional and is never disabled to 'fix' an error—the missing token's cause is fixed instead. Displaying errors beside their fields with accessibility wiring (`aria-describedby`, focusing the first error) is product quality, not decoration.",
       "This unit's project gathers all layers into a small but realistically structured courses application: a project with safe environment settings, a registered `courses` app, named namespaced routes with precise converters, templates with inheritance, RTL, and safe escaping, models with constraints, indexes, and reviewed migrations, queries without N+1, a customized team admin, and a course-creation or enrollment form with complete validation and CSRF protection. Its value is not its size but proving you can build a complete vertical slice from database to browser with discipline in every layer—exactly what the next two units deepen with authentication, sessions, Django Ninja APIs, testing, security, and deployment.",
     ],
     sections: [
@@ -1518,7 +1518,7 @@ POST /courses/new/ with valid data
           },
           body: {
             ar: "حقل صلاحية أو حالة اعتماد يضاف غدًا إلى النموذج سيظهر تلقائيًا في نموذج المستخدم فيعدّله بنفسه. اعلن الحقول المعروضة صراحة دائمًا، وراجع القائمة عند كل تعديل نموذج.",
-            en: "A permission or approval-state field added tomorrow to the model would automatically appear in the user form for self-editing. Always declare exposed fields explicitly, and review القائمة at every model change.",
+            en: "A permission or approval-state field added tomorrow to the model would automatically appear in the user form for self-editing. Always declare exposed fields explicitly, and review the list at every model change.",
           },
         },
       },
@@ -1611,7 +1611,7 @@ POST /courses/new/ (لا رمز CSRF) -> 403 Forbidden`,
           ],
           en: [
             "Gather the layers into one complete courses application: settings reading secrets from the environment, a registered app with clear structure, named namespaced routes with precise converters and specific-before-general ordering, an Arabic RTL base template with inheritance, includes, and static files, course/lesson/enrollment models with constraints, indexes, and reviewed migrations, a list without N+1 and SQL-computed counts, a customized team admin, and a creation form with multi-level validation, CSRF protection, and redirect after success. Every layer applies its lesson's rule, and the whole project works from database to browser.",
-            "Document the project as a product, not an exercise: a README with from-scratch run commands (virtual environment, install, migrations, run), a secret-free `.env.example`, and a manual checklist (create a course, enroll, search, admin, form error). Test the slice yourself: an unknown path returns a clean 404, a form without a CSRF token returns 403, duplicate enrollment is rejected by the constraint, and القائمة keeps a constant query count. The table below maps the project layer by layer to each lesson.",
+            "Document the project as a product, not an exercise: a README with from-scratch run commands (virtual environment, install, migrations, run), a secret-free `.env.example`, and a manual checklist (create a course, enroll, search, admin, form error). Test the slice yourself: an unknown path returns a clean 404, a form without a CSRF token returns 403, duplicate enrollment is rejected by the constraint, and the list keeps a constant query count. The table below maps the project layer by layer to each lesson.",
           ],
         },
         code: {

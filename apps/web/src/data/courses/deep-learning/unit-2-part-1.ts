@@ -66,7 +66,7 @@ export const deepLearningUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch, torch.nn as nn\nx = torch.randn(8, 3, 224, 224)\nconv = nn.Conv2d(3, 64, kernel_size=3, padding=1)\nprint(conv(x).shape)  # (8, 64, 224, 224) same size, 64 maps\nprint('params:', sum(p.numel() for p in conv.parameters()))\npool = nn.MaxPool2d(2)\nprint(pool(conv(x)).shape)  # (8, 64, 112, 112) halved",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\nx = torch.randn(8, 3, 224, 224)\nconv = nn.Conv2d(3, 64, kernel_size=3, padding=1)\nprint(conv(x).shape)  # (8, 64, 224, 224) same size, 64 maps\nprint('params:', sum(p.numel() for p in conv.parameters()))\npool = nn.MaxPool2d(2)\nprint(pool(conv(x)).shape)  # (8, 64, 112, 112) halved",
           explanation: {
             ar: "1792 معلمة فقط لكشف 64 نمطًا في كل موضع من الصورة.",
             en: "Only 1,792 parameters to detect 64 patterns at every image position.",
@@ -152,7 +152,7 @@ export const deepLearningUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch, torch.nn as nn\nclass SmallCNN(nn.Module):\n    def __init__(self, num_classes=10):\n        super().__init__()\n        def block(cin, cout):\n            return nn.Sequential(nn.Conv2d(cin, cout, 3, padding=1),\n                                 nn.BatchNorm2d(cout), nn.ReLU(), nn.MaxPool2d(2))\n        self.features = nn.Sequential(block(3,32), block(32,64), block(64,128))\n        self.head = nn.Sequential(nn.AdaptiveAvgPool2d(1), nn.Flatten(),\n                                  nn.Dropout(0.3), nn.Linear(128, num_classes))\n    def forward(self, x): return self.head(self.features(x))\nm = SmallCNN()\nprint(m(torch.randn(4,3,64,64)).shape,\n      sum(p.numel() for p in m.parameters()), 'params')",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\nclass SmallCNN(nn.Module):\n    def __init__(self, num_classes=10):\n        super().__init__()\n        def block(cin, cout):\n            return nn.Sequential(nn.Conv2d(cin, cout, 3, padding=1),\n                                 nn.BatchNorm2d(cout), nn.ReLU(), nn.MaxPool2d(2))\n        self.features = nn.Sequential(block(3,32), block(32,64), block(64,128))\n        self.head = nn.Sequential(nn.AdaptiveAvgPool2d(1), nn.Flatten(),\n                                  nn.Dropout(0.3), nn.Linear(128, num_classes))\n    def forward(self, x): return self.head(self.features(x))\nm = SmallCNN()\nprint(m(torch.randn(4,3,64,64)).shape,\n      sum(p.numel() for p in m.parameters()), 'params')",
           explanation: {
             ar: "هيكل CNN كامل يقبل أي حجم صورة بفضل التجميع الشامل.",
             en: "Complete CNN skeleton accepting any image size via global pooling.",
@@ -195,7 +195,7 @@ export const deepLearningUnit2Part1Lessons: CourseLesson[] = [
             en: "Small-kernel depth sees wider with fewer parameters.",
           },
           expectedOutput:
-            "1 layers -> receptive field 3 x 3\n5 layers -> receptive field 11 x 11",
+            "1 layers -> receptive field 3 x 3\n2 layers -> receptive field 5 x 5\n3 layers -> receptive field 7 x 7\n4 layers -> receptive field 9 x 9\n5 layers -> receptive field 11 x 11",
         },
         callout: {
           kind: "warning",
@@ -265,7 +265,7 @@ export const deepLearningUnit2Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "python",
-          code: "import torch, torch.nn as nn\nm = nn.Sequential(nn.Conv2d(3,32,3,padding=1), nn.MaxPool2d(2),\n                  nn.Conv2d(32,64,3,padding=1), nn.MaxPool2d(2),\n                  nn.AdaptiveAvgPool2d(1), nn.Flatten(), nn.Linear(64,10))\nx = torch.randn(2,3,128,128)\nfor layer in m:\n    x = layer(x); print(type(layer).__name__, tuple(x.shape))\nprint('params', sum(p.numel() for p in m.parameters()))",
+          code: "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\nm = nn.Sequential(nn.Conv2d(3,32,3,padding=1), nn.MaxPool2d(2),\n                  nn.Conv2d(32,64,3,padding=1), nn.MaxPool2d(2),\n                  nn.AdaptiveAvgPool2d(1), nn.Flatten(), nn.Linear(64,10))\nx = torch.randn(2,3,128,128)\nfor layer in m:\n    x = layer(x); print(type(layer).__name__, tuple(x.shape))\nprint('params', sum(p.numel() for p in m.parameters()))",
           explanation: {
             ar: "حساب الشكل قبل البناء عادة المحترف الأولى في الرؤية.",
             en: "Computing shapes before building is vision's first professional habit.",
@@ -357,7 +357,7 @@ export const deepLearningUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "import torch, torch.nn as nn\n# CNN block: conv -> norm -> ReLU -> pool, channels double, size halves\nblock = nn.Sequential(\n    nn.Conv2d(3, 32, 3, padding=1), nn.BatchNorm2d(32), nn.ReLU(),\n    nn.MaxPool2d(2),\n)\nx = torch.randn(8, 3, 64, 64)\nprint(block(x).shape)  # (8, 32, 32, 32)",
+    code: "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\n# CNN block: conv -> norm -> ReLU -> pool, channels double, size halves\nblock = nn.Sequential(\n    nn.Conv2d(3, 32, 3, padding=1), nn.BatchNorm2d(32), nn.ReLU(),\n    nn.MaxPool2d(2),\n)\nx = torch.randn(8, 3, 64, 64)\nprint(block(x).shape)  # (8, 32, 32, 32)",
     quiz: [
       {
         questionAr: "لماذا تتفوق CNN على MLP في الصور؟",
@@ -491,7 +491,7 @@ export const deepLearningUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch, torch.nn as nn\nclass ResidualBlock(nn.Module):\n    def __init__(self, c):\n        super().__init__()\n        self.body = nn.Sequential(\n            nn.Conv2d(c, c, 3, padding=1), nn.BatchNorm2d(c), nn.ReLU(),\n            nn.Conv2d(c, c, 3, padding=1), nn.BatchNorm2d(c))\n    def forward(self, x):\n        return torch.relu(self.body(x) + x)  # identity shortcut\nm = ResidualBlock(64)\nprint(m(torch.randn(2,64,32,32)).shape)",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\nclass ResidualBlock(nn.Module):\n    def __init__(self, c):\n        super().__init__()\n        self.body = nn.Sequential(\n            nn.Conv2d(c, c, 3, padding=1), nn.BatchNorm2d(c), nn.ReLU(),\n            nn.Conv2d(c, c, 3, padding=1), nn.BatchNorm2d(c))\n    def forward(self, x):\n        return torch.relu(self.body(x) + x)  # identity shortcut\nm = ResidualBlock(64)\nprint(m(torch.randn(2,64,32,32)).shape)",
           explanation: {
             ar: "جمع الهوية هو كل السر: y = F(x) + x.",
             en: "Identity addition is the whole secret: y = F(x) + x.",
@@ -584,7 +584,7 @@ export const deepLearningUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch, torch.nn as nn\nfrom torchvision import models\n# weights=None here for offline syntax; use IMAGENET1K_V2 in practice\nmodel = models.resnet50(weights=None)\nfor p in model.parameters():\n    p.requires_grad = False          # freeze backbone\nmodel.fc = nn.Linear(model.fc.in_features, 5)  # new head, 5 classes\ntrainable = sum(p.numel() for p in model.parameters() if p.requires_grad)\nprint('trainable params (head only):', trainable)\nprint(model(torch.randn(2,3,224,224)).shape)",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\nfrom torchvision import models\n# weights=None here for offline syntax; use IMAGENET1K_V2 in practice\nmodel = models.resnet50(weights=None)\nfor p in model.parameters():\n    p.requires_grad = False          # freeze backbone\nmodel.fc = nn.Linear(model.fc.in_features, 5)  # new head, 5 classes\ntrainable = sum(p.numel() for p in model.parameters() if p.requires_grad)\nprint('trainable params (head only):', trainable)\nprint(model(torch.randn(2,3,224,224)).shape)",
           explanation: {
             ar: "رأس صغير يتدرب فوق تمثيلات مستعارة قوية.",
             en: "A small head trains atop strong borrowed representations.",
@@ -622,7 +622,7 @@ export const deepLearningUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch, torch.nn as nn\nfrom torchvision import models\nmodel = models.resnet50(weights=None)\nmodel.fc = nn.Linear(model.fc.in_features, 5)\n# discriminative rates: early small, late medium, head large\nopt = torch.optim.AdamW([\n    {'params': model.layer3.parameters(), 'lr': 1e-5},\n    {'params': model.layer4.parameters(), 'lr': 5e-5},\n    {'params': model.fc.parameters(), 'lr': 1e-3},\n], weight_decay=0.01)\nprint('param groups:', len(opt.param_groups))",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\nfrom torchvision import models\nmodel = models.resnet50(weights=None)\nmodel.fc = nn.Linear(model.fc.in_features, 5)\n# discriminative rates: early small, late medium, head large\nopt = torch.optim.AdamW([\n    {'params': model.layer3.parameters(), 'lr': 1e-5},\n    {'params': model.layer4.parameters(), 'lr': 5e-5},\n    {'params': model.fc.parameters(), 'lr': 1e-3},\n], weight_decay=0.01)\nprint('param groups:', len(opt.param_groups))",
           explanation: {
             ar: "كل عمق بمعدله: حماية للعام وتكييف للخاص.",
             en: "Each depth at its rate: protect the general, adapt the specific.",
@@ -792,7 +792,7 @@ export const deepLearningUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "import torch, torch.nn as nn\nfrom torchvision import models\n# Transfer learning pattern (use IMAGENET1K_V2 weights in practice)\nmodel = models.resnet50(weights=None)\nfor p in model.parameters(): p.requires_grad = False\nmodel.fc = nn.Linear(model.fc.in_features, 10)\nx = torch.randn(2, 3, 224, 224)\nprint(model(x).shape)  # (2, 10) new task logits",
+    code: "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\nfrom torchvision import models\n# Transfer learning pattern (use IMAGENET1K_V2 weights in practice)\nmodel = models.resnet50(weights=None)\nfor p in model.parameters(): p.requires_grad = False\nmodel.fc = nn.Linear(model.fc.in_features, 10)\nx = torch.randn(2, 3, 224, 224)\nprint(model(x).shape)  # (2, 10) new task logits",
     quiz: [
       {
         questionAr: "لماذا تحل الوصلة المتبقية تدهور العمق؟",
@@ -938,7 +938,7 @@ export const deepLearningUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch, torch.nn as nn\nvocab = {'<pad>':0, '<unk>':1, 'القطة':2, 'تجلس':3, 'على':4, 'الحصيرة':5}\nsentence = ['القطة', 'تجلس', 'على', 'الحصيرة']\nids = torch.tensor([[vocab.get(w, 1) for w in sentence]])\nemb = nn.Embedding(len(vocab), 8, padding_idx=0)\nprint(ids)                 # token ids\nprint(emb(ids).shape)      # (1, 4, 8) dense vectors",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\nvocab = {'<pad>':0, '<unk>':1, 'القطة':2, 'تجلس':3, 'على':4, 'الحصيرة':5}\nsentence = ['القطة', 'تجلس', 'على', 'الحصيرة']\nids = torch.tensor([[vocab.get(w, 1) for w in sentence]])\nemb = nn.Embedding(len(vocab), 8, padding_idx=0)\nprint(ids)                 # token ids\nprint(emb(ids).shape)      # (1, 4, 8) dense vectors",
           explanation: {
             ar: "كل كلمة صارت متجهًا كثيفًا قابلًا للتعلم.",
             en: "Every word became a dense learnable vector.",
@@ -1019,7 +1019,7 @@ export const deepLearningUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch\nfrom torch.nn.utils.rnn import pad_sequence\nseqs = [torch.tensor([2,3,4]), torch.tensor([5,6,7,8,9]), torch.tensor([3,4])]\npadded = pad_sequence(seqs, batch_first=True, padding_value=0)\nmask = (padded != 0).long()\nprint(padded)\nprint(mask)\nprint('true lengths:', mask.sum(1).tolist())",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch\nfrom torch.nn.utils.rnn import pad_sequence\nseqs = [torch.tensor([2,3,4]), torch.tensor([5,6,7,8,9]), torch.tensor([3,4])]\npadded = pad_sequence(seqs, batch_first=True, padding_value=0)\nmask = (padded != 0).long()\nprint(padded)\nprint(mask)\nprint('true lengths:', mask.sum(1).tolist())",
           explanation: {
             ar: "حشو موحد وقناع يميز الحقيقي من الفارغ.",
             en: "Uniform padding and a mask distinguishing real from empty.",
@@ -1057,7 +1057,7 @@ export const deepLearningUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch, torch.nn.functional as F\n# toy trained-like vectors: cat/dog close, cat/car far\nvecs = {'cat': torch.tensor([1.,0.2,0.]), 'dog': torch.tensor([0.9,0.3,0.1]),\n        'car': torch.tensor([0.,0.1,1.])}\nfor w in ('dog','car'):\n    print('cat~'+w, round(F.cosine_similarity(vecs['cat'], vecs[w], 0).item(), 3))",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn.functional as F\n# toy trained-like vectors: cat/dog close, cat/car far\nvecs = {'cat': torch.tensor([1.,0.2,0.]), 'dog': torch.tensor([0.9,0.3,0.1]),\n        'car': torch.tensor([0.,0.1,1.])}\nfor w in ('dog','car'):\n    print('cat~'+w, round(F.cosine_similarity(vecs['cat'], vecs[w], 0).item(), 3))",
           explanation: {
             ar: "القرب في الفضاء معنى متعلم من سياقات الاستعمال.",
             en: "Closeness in space is meaning learned from usage contexts.",
@@ -1161,7 +1161,7 @@ export const deepLearningUnit2Part1Lessons: CourseLesson[] = [
         },
         solution: {
           language: "python",
-          code: "import torch\nemb = torch.tensor([[[1.,0.],[0.,1.],[0.,0.],[0.,0.]]])  # len2 padded to4\nmask = torch.tensor([[1.,1.,0.,0.]]).unsqueeze(-1)\nprint('masked  ', (emb*mask).sum(1)/mask.sum(1))\nprint('unmasked', emb.mean(1))  # diluted by padding zeros",
+          code: "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch\nemb = torch.tensor([[[1.,0.],[0.,1.],[0.,0.],[0.,0.]]])  # len2 padded to4\nmask = torch.tensor([[1.,1.,0.,0.]]).unsqueeze(-1)\nprint('masked  ', (emb*mask).sum(1)/mask.sum(1))\nprint('unmasked', emb.mean(1))  # diluted by padding zeros",
           explanation: {
             ar: "القناع يجعل التمثيل خاصية الجملة لا الدفعة.",
             en: "Mask makes representation a property of the sentence, not the batch.",
@@ -1221,7 +1221,7 @@ export const deepLearningUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "import torch, torch.nn as nn\n# Embedding lookup: ids -> dense vectors, pad row frozen at zero\nemb = nn.Embedding(num_embeddings=5000, embedding_dim=128, padding_idx=0)\nids = torch.tensor([[12, 45, 7, 0, 0], [33, 9, 21, 4, 0]])\nmask = (ids != 0).float().unsqueeze(-1)\nvecs = emb(ids)\npooled = (vecs * mask).sum(1) / mask.sum(1)  # masked mean\nprint(vecs.shape, pooled.shape)",
+    code: "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\n# Embedding lookup: ids -> dense vectors, pad row frozen at zero\nemb = nn.Embedding(num_embeddings=5000, embedding_dim=128, padding_idx=0)\nids = torch.tensor([[12, 45, 7, 0, 0], [33, 9, 21, 4, 0]])\nmask = (ids != 0).float().unsqueeze(-1)\nvecs = emb(ids)\npooled = (vecs * mask).sum(1) / mask.sum(1)  # masked mean\nprint(vecs.shape, pooled.shape)",
     quiz: [
       {
         questionAr: "لماذا يفوق التضمين الترميز الأحادي؟",
@@ -1363,7 +1363,7 @@ export const deepLearningUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch, torch.nn as nn\nclass Sentiment(nn.Module):\n    def __init__(self, vocab=5000, emb=64, hid=128):\n        super().__init__()\n        self.emb = nn.Embedding(vocab, emb, padding_idx=0)\n        self.gru = nn.GRU(emb, hid, batch_first=True, bidirectional=True)\n        self.fc = nn.Linear(hid*2, 2)\n    def forward(self, ids, lengths):\n        x = self.emb(ids)\n        packed = nn.utils.rnn.pack_padded_sequence(x, lengths.cpu(), batch_first=True, enforce_sorted=False)\n        _, h = self.gru(packed)          # h: (2, batch, hid)\n        return self.fc(torch.cat([h[0], h[1]], dim=1))\nm = Sentiment()\nids = torch.randint(1, 5000, (4, 12)); lengths = torch.tensor([12, 9, 7, 12])\nprint(m(ids, lengths).shape)",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\nclass Sentiment(nn.Module):\n    def __init__(self, vocab=5000, emb=64, hid=128):\n        super().__init__()\n        self.emb = nn.Embedding(vocab, emb, padding_idx=0)\n        self.gru = nn.GRU(emb, hid, batch_first=True, bidirectional=True)\n        self.fc = nn.Linear(hid*2, 2)\n    def forward(self, ids, lengths):\n        x = self.emb(ids)\n        packed = nn.utils.rnn.pack_padded_sequence(x, lengths.cpu(), batch_first=True, enforce_sorted=False)\n        _, h = self.gru(packed)          # h: (2, batch, hid)\n        return self.fc(torch.cat([h[0], h[1]], dim=1))\nm = Sentiment()\nids = torch.randint(1, 5000, (4, 12)); lengths = torch.tensor([12, 9, 7, 12])\nprint(m(ids, lengths).shape)",
           explanation: {
             ar: "حزم التسلسلات يمنع الحشو من تلويث الحالة الأخيرة.",
             en: "Packing sequences stops padding polluting the final state.",
@@ -1456,7 +1456,7 @@ export const deepLearningUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch, torch.nn as nn, math\ntorch.manual_seed(0)\nt = torch.arange(500).float()\nseries = torch.sin(t/10) + 0.1*torch.randn(500)\n# windows of 24 -> next value; time split 80/20\nX = torch.stack([series[i:i+24] for i in range(400)])\ny = series[24:424]\nmodel = nn.Sequential(nn.GRU(1, 32, batch_first=True))\nhead = nn.Linear(32, 1)\nopt = torch.optim.AdamW(list(model.parameters())+list(head.parameters()), lr=3e-3)\nfor epoch in range(200):\n    opt.zero_grad()\n    _, h = model(X.unsqueeze(-1))\n    loss = nn.MSELoss()(head(h[0]).squeeze(1), y)\n    loss.backward(); opt.step()\nprint('train MSE', round(loss.item(), 4), 'naive var', round(y.var().item(), 3))",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn, math\ntorch.manual_seed(0)\nt = torch.arange(500).float()\nseries = torch.sin(t/10) + 0.1*torch.randn(500)\n# windows of 24 -> next value; time split 80/20\nX = torch.stack([series[i:i+24] for i in range(400)])\ny = series[24:424]\nmodel = nn.Sequential(nn.GRU(1, 32, batch_first=True))\nhead = nn.Linear(32, 1)\nopt = torch.optim.AdamW(list(model.parameters())+list(head.parameters()), lr=3e-3)\nfor epoch in range(200):\n    opt.zero_grad()\n    _, h = model(X.unsqueeze(-1))\n    loss = nn.MSELoss()(head(h[0]).squeeze(1), y)\n    loss.backward(); opt.step()\nprint('train MSE', round(loss.item(), 4), 'naive var', round(y.var().item(), 3))",
           explanation: {
             ar: "تنبؤ موجة جيبية من نافذتها الماضية بحالة GRU.",
             en: "Forecasting a sine wave from its past window via GRU state.",
@@ -1493,7 +1493,7 @@ export const deepLearningUnit2Part1Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch, torch.nn as nn\nmodel = nn.LSTM(16, 32, batch_first=True)\nx = torch.randn(4, 100, 16)  # long sequence\nout, _ = model(x)\nloss = out.pow(2).mean(); loss.backward()\nnorm = nn.utils.clip_grad_norm_(model.parameters(), 1.0)\nprint('grad norm before clip:', round(norm.item(), 3))",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\nmodel = nn.LSTM(16, 32, batch_first=True)\nx = torch.randn(4, 100, 16)  # long sequence\nout, _ = model(x)\nloss = out.pow(2).mean(); loss.backward()\nnorm = nn.utils.clip_grad_norm_(model.parameters(), 1.0)\nprint('grad norm before clip:', round(norm.item(), 3))",
           explanation: {
             ar: "قص التدرج صمام أمان قياسي في تدريب التسلسلات.",
             en: "Gradient clipping is a standard safety valve in sequence training.",
@@ -1666,7 +1666,7 @@ export const deepLearningUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "import torch, torch.nn as nn\n# GRU sequence encoder: embeddings -> states -> final state\nemb = nn.Embedding(5000, 64, padding_idx=0)\ngru = nn.GRU(64, 128, batch_first=True)\nids = torch.randint(1, 5000, (8, 20))\nout, h = gru(emb(ids))\nprint(out.shape, h.shape)  # per-step states, final memory",
+    code: "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\n# GRU sequence encoder: embeddings -> states -> final state\nemb = nn.Embedding(5000, 64, padding_idx=0)\ngru = nn.GRU(64, 128, batch_first=True)\nids = torch.randint(1, 5000, (8, 20))\nout, h = gru(emb(ids))\nprint(out.shape, h.shape)  # per-step states, final memory",
     quiz: [
       {
         questionAr: "لماذا تنسى RNN بسيطة الارتباطات البعيدة؟",

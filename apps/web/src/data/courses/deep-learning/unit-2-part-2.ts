@@ -66,7 +66,7 @@ export const deepLearningUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch, torch.nn.functional as F, math\ntorch.manual_seed(0)\nx = torch.randn(1, 3, 8)          # 3 tokens, dim 8\nWq, Wk, Wv = [torch.randn(8, 8) for _ in range(3)]\nQ, K, V = x @ Wq, x @ Wk, x @ Wv\nscores = Q @ K.transpose(-2, -1) / math.sqrt(8)\nweights = F.softmax(scores, dim=-1)\nout = weights @ V\nprint('weights rows sum:', weights.sum(-1))\nprint('out shape:', out.shape)",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn.functional as F, math\ntorch.manual_seed(0)\nx = torch.randn(1, 3, 8)          # 3 tokens, dim 8\nWq, Wk, Wv = [torch.randn(8, 8) for _ in range(3)]\nQ, K, V = x @ Wq, x @ Wk, x @ Wv\nscores = Q @ K.transpose(-2, -1) / math.sqrt(8)\nweights = F.softmax(scores, dim=-1)\nout = weights @ V\nprint('weights rows sum:', weights.sum(-1))\nprint('out shape:', out.shape)",
           explanation: {
             ar: "كل مخرج متوسط قيم موزون بانتباه سؤاله.",
             en: "Each output is a value average weighted by its query's attention.",
@@ -164,7 +164,7 @@ export const deepLearningUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch, torch.nn as nn\nlayer = nn.TransformerEncoderLayer(d_model=128, nhead=4,\n                                   dim_feedforward=512, dropout=0.1,\n                                   batch_first=True)\nencoder = nn.TransformerEncoder(layer, num_layers=4)\nx = torch.randn(8, 20, 128)  # batch, tokens, dim\nmask = torch.zeros(8, 20, dtype=torch.bool); mask[:, 15:] = True  # pad\nout = encoder(x, src_key_padding_mask=mask)\nprint(out.shape, sum(p.numel() for p in encoder.parameters()), 'params')",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\nlayer = nn.TransformerEncoderLayer(d_model=128, nhead=4,\n                                   dim_feedforward=512, dropout=0.1,\n                                   batch_first=True)\nencoder = nn.TransformerEncoder(layer, num_layers=4)\nx = torch.randn(8, 20, 128)  # batch, tokens, dim\nmask = torch.zeros(8, 20, dtype=torch.bool); mask[:, 15:] = True  # pad\nout = encoder(x, src_key_padding_mask=mask)\nprint(out.shape, sum(p.numel() for p in encoder.parameters()), 'params')",
           explanation: {
             ar: "أربع كتل محول مشفرة بقناع حشو في أسطر.",
             en: "Four transformer encoder blocks with padding mask in a few lines.",
@@ -207,7 +207,7 @@ export const deepLearningUnit2Part2Lessons: CourseLesson[] = [
             en: "Doubling length quadruples the attention matrix every time.",
           },
           expectedOutput:
-            "128 tokens -> 0.0M attention scores/head/layer\n32768 tokens -> 1073.7M attention scores/head/layer",
+            "128 tokens -> 0.0M attention scores/head/layer\n512 tokens -> 0.3M attention scores/head/layer\n2048 tokens -> 4.2M attention scores/head/layer\n8192 tokens -> 67.1M attention scores/head/layer\n32768 tokens -> 1073.7M attention scores/head/layer",
         },
         callout: {
           kind: "warning",
@@ -283,7 +283,7 @@ export const deepLearningUnit2Part2Lessons: CourseLesson[] = [
         },
         solution: {
           language: "python",
-          code: "import torch, torch.nn.functional as F, math\ntorch.manual_seed(0)\nx = torch.randn(5, 16)\nQ = x @ torch.randn(16,16); K = x @ torch.randn(16,16); V = x @ torch.randn(16,16)\nscores = Q @ K.T / math.sqrt(16)\nmask = torch.triu(torch.ones(5,5, dtype=torch.bool), diagonal=1)\nscores = scores.masked_fill(mask, -1e9)\nw = F.softmax(scores, dim=-1)\nprint(w.round(decimals=2))\nprint('row sums', w.sum(1))",
+          code: "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn.functional as F, math\ntorch.manual_seed(0)\nx = torch.randn(5, 16)\nQ = x @ torch.randn(16,16); K = x @ torch.randn(16,16); V = x @ torch.randn(16,16)\nscores = Q @ K.T / math.sqrt(16)\nmask = torch.triu(torch.ones(5,5, dtype=torch.bool), diagonal=1)\nscores = scores.masked_fill(mask, -1e9)\nw = F.softmax(scores, dim=-1)\nprint(w.round(decimals=2))\nprint('row sums', w.sum(1))",
           explanation: {
             ar: "مثلث أوزان سفلي هو بصمة النموذج التوليدي السببي.",
             en: "Lower-triangular weights are the causal generative model's fingerprint.",
@@ -375,7 +375,7 @@ export const deepLearningUnit2Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "import torch, torch.nn as nn\n# Transformer encoder block stack with padding mask\nlayer = nn.TransformerEncoderLayer(d_model=256, nhead=8,\n                                   dim_feedforward=1024, batch_first=True)\nencoder = nn.TransformerEncoder(layer, num_layers=6)\nx = torch.randn(4, 32, 256)\nprint(encoder(x).shape)  # contextual vectors per token",
+    code: "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\n# Transformer encoder block stack with padding mask\nlayer = nn.TransformerEncoderLayer(d_model=256, nhead=8,\n                                   dim_feedforward=1024, batch_first=True)\nencoder = nn.TransformerEncoder(layer, num_layers=6)\nx = torch.randn(4, 32, 256)\nprint(encoder(x).shape)  # contextual vectors per token",
     quiz: [
       {
         questionAr: "سؤال ومفتاح وقيمة في الانتباه تعني؟",
@@ -528,7 +528,7 @@ export const deepLearningUnit2Part2Lessons: CourseLesson[] = [
             en: "Task nature chooses transformer family, not hype size.",
           },
           expectedOutput:
-            "sentiment classification => encoder (BERT-like) + head",
+            "sentiment classification => encoder (BERT-like) + head\nchat / completion => decoder (GPT-like) causal\ntranslation / summarization => encoder-decoder (T5-like)\nnamed entity extraction => encoder + token head",
         },
         table: {
           title: {
@@ -663,7 +663,7 @@ export const deepLearningUnit2Part2Lessons: CourseLesson[] = [
             ar: "محول صغير يكيّف مصفوفة عملاقة بجزء من معلماتها.",
             en: "A small adapter adapts a giant matrix with a fraction of its parameters.",
           },
-          expectedOutput: "d=4096 r=8: full 16.8M vs LoRA 66K (0.39%)",
+          expectedOutput: "d=4096 r=8: full 16.8M vs LoRA 66K (0.39%)\nd=4096 r=16: full 16.8M vs LoRA 131K (0.78%)\nd=8192 r=16: full 67.1M vs LoRA 262K (0.39%)",
         },
         callout: {
           kind: "warning",
@@ -975,7 +975,7 @@ export const deepLearningUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch, torch.nn as nn\nclass AE(nn.Module):\n    def __init__(self, d=20, latent=4):\n        super().__init__()\n        self.enc = nn.Sequential(nn.Linear(d,32), nn.ReLU(), nn.Linear(32,latent))\n        self.dec = nn.Sequential(nn.Linear(latent,32), nn.ReLU(), nn.Linear(32,d))\n    def forward(self, x): return self.dec(self.enc(x))\ntorch.manual_seed(0)\nnormal = torch.randn(1000, 20) * torch.linspace(0.2, 2, 20)\nmodel = AE(); opt = torch.optim.AdamW(model.parameters(), lr=3e-3)\nfor _ in range(300):\n    opt.zero_grad(); loss = nn.MSELoss()(model(normal), normal)\n    loss.backward(); opt.step()\nwith torch.no_grad():\n    err_n = ((model(normal)-normal)**2).mean(1).mean()\n    anomaly = normal[:10] + 5.0\n    err_a = ((model(anomaly)-anomaly)**2).mean(1).mean()\nprint('normal err', round(err_n.item(),3), 'anomaly err', round(err_a.item(),3))",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\nclass AE(nn.Module):\n    def __init__(self, d=20, latent=4):\n        super().__init__()\n        self.enc = nn.Sequential(nn.Linear(d,32), nn.ReLU(), nn.Linear(32,latent))\n        self.dec = nn.Sequential(nn.Linear(latent,32), nn.ReLU(), nn.Linear(32,d))\n    def forward(self, x): return self.dec(self.enc(x))\ntorch.manual_seed(0)\nnormal = torch.randn(1000, 20) * torch.linspace(0.2, 2, 20)\nmodel = AE(); opt = torch.optim.AdamW(model.parameters(), lr=3e-3)\nfor _ in range(300):\n    opt.zero_grad(); loss = nn.MSELoss()(model(normal), normal)\n    loss.backward(); opt.step()\nwith torch.no_grad():\n    err_n = ((model(normal)-normal)**2).mean(1).mean()\n    anomaly = normal[:10] + 5.0\n    err_a = ((model(anomaly)-anomaly)**2).mean(1).mean()\nprint('normal err', round(err_n.item(),3), 'anomaly err', round(err_a.item(),3))",
           explanation: {
             ar: "خطأ إعادة بناء الشاذ أضعاف الطبيعي: كاشف بلا وسوم شاذة.",
             en: "Anomaly reconstruction error multiples of normal: detector without anomaly labels.",
@@ -1060,7 +1060,7 @@ export const deepLearningUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch, torch.nn as nn\nclass VAE(nn.Module):\n    def __init__(self, d=20, latent=4):\n        super().__init__()\n        self.enc = nn.Sequential(nn.Linear(d,32), nn.ReLU())\n        self.mu = nn.Linear(32, latent); self.logvar = nn.Linear(32, latent)\n        self.dec = nn.Sequential(nn.Linear(latent,32), nn.ReLU(), nn.Linear(32,d))\n    def forward(self, x):\n        h = self.enc(x); mu, logvar = self.mu(h), self.logvar(h)\n        z = mu + torch.exp(0.5*logvar) * torch.randn_like(mu)  # reparameterize\n        return self.dec(z), mu, logvar\nm = VAE(); x = torch.randn(8, 20)\nrecon, mu, logvar = m(x)\nkl = -0.5 * (1 + logvar - mu.pow(2) - logvar.exp()).sum(1).mean()\nprint(recon.shape, 'KL', round(kl.item(),3))",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\nclass VAE(nn.Module):\n    def __init__(self, d=20, latent=4):\n        super().__init__()\n        self.enc = nn.Sequential(nn.Linear(d,32), nn.ReLU())\n        self.mu = nn.Linear(32, latent); self.logvar = nn.Linear(32, latent)\n        self.dec = nn.Sequential(nn.Linear(latent,32), nn.ReLU(), nn.Linear(32,d))\n    def forward(self, x):\n        h = self.enc(x); mu, logvar = self.mu(h), self.logvar(h)\n        z = mu + torch.exp(0.5*logvar) * torch.randn_like(mu)  # reparameterize\n        return self.dec(z), mu, logvar\nm = VAE(); x = torch.randn(8, 20)\nrecon, mu, logvar = m(x)\nkl = -0.5 * (1 + logvar - mu.pow(2) - logvar.exp()).sum(1).mean()\nprint(recon.shape, 'KL', round(kl.item(),3))",
           explanation: {
             ar: "عينة قابلة للاشتقاق بحيلة إعادة المعلمة.",
             en: "Differentiable sample via the reparameterization trick.",
@@ -1097,7 +1097,7 @@ export const deepLearningUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch\n# active latent dims: variance of mu across data per dimension\nmu = torch.tensor([[1.,0.,2.,0.],[2.,0.,1.,0.],[0.,0.,3.,0.],[-1.,0.,2.,0.]])\nprint('mu variance per dim:', mu.var(0).round(decimals=3))\nprint('active dims (var>0.01):', (mu.var(0) > 0.01).sum().item(), 'of 4')",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch\n# active latent dims: variance of mu across data per dimension\nmu = torch.tensor([[1.,0.,2.,0.],[2.,0.,1.,0.],[0.,0.,3.,0.],[-1.,0.,2.,0.]])\nprint('mu variance per dim:', mu.var(0).round(decimals=3))\nprint('active dims (var>0.01):', (mu.var(0) > 0.01).sum().item(), 'of 4')",
           explanation: {
             ar: "بعدان ميتان من أربعة: انهيار جزئي مرئي برقم.",
             en: "Two dead dimensions of four: partial collapse visible in a number.",
@@ -1268,7 +1268,7 @@ export const deepLearningUnit2Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: "import torch, torch.nn as nn\n# VAE loss = reconstruction + KL to standard Gaussian\ndef vae_loss(recon, x, mu, logvar, beta=1.0):\n    recon_loss = nn.functional.mse_loss(recon, x, reduction='sum') / x.size(0)\n    kl = -0.5 * (1 + logvar - mu.pow(2) - logvar.exp()).sum(1).mean()\n    return recon_loss + beta * kl, recon_loss, kl\nprint('loss = reconstruction + beta * KL')",
+    code: "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\n# VAE loss = reconstruction + KL to standard Gaussian\ndef vae_loss(recon, x, mu, logvar, beta=1.0):\n    recon_loss = nn.functional.mse_loss(recon, x, reduction='sum') / x.size(0)\n    kl = -0.5 * (1 + logvar - mu.pow(2) - logvar.exp()).sum(1).mean()\n    return recon_loss + beta * kl, recon_loss, kl\nprint('loss = reconstruction + beta * KL')",
     quiz: [
       {
         questionAr: "لماذا يكشف مرمز تلقائي شذوذًا لم يره؟",
@@ -1412,7 +1412,7 @@ export const deepLearningUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch, torch.nn as nn\n# GAN pieces: generator noise->image, discriminator image->real/fake\nG = nn.Sequential(nn.Linear(100, 256), nn.ReLU(), nn.Linear(256, 784), nn.Tanh())\nD = nn.Sequential(nn.Linear(784, 256), nn.LeakyReLU(0.2), nn.Linear(256, 1))\nz = torch.randn(8, 100)\nfake = G(z)\nprint('fake', fake.shape, 'D(fake)', D(fake).shape)\n# G loss: fool D into saying real; D loss: separate real from fake",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\n# GAN pieces: generator noise->image, discriminator image->real/fake\nG = nn.Sequential(nn.Linear(100, 256), nn.ReLU(), nn.Linear(256, 784), nn.Tanh())\nD = nn.Sequential(nn.Linear(784, 256), nn.LeakyReLU(0.2), nn.Linear(256, 1))\nz = torch.randn(8, 100)\nfake = G(z)\nprint('fake', fake.shape, 'D(fake)', D(fake).shape)\n# G loss: fool D into saying real; D loss: separate real from fake",
           explanation: {
             ar: "مزور وناقد بلا أي خسارة إعادة بناء مباشرة.",
             en: "Forger and critic with no direct reconstruction loss.",
@@ -1502,7 +1502,7 @@ export const deepLearningUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import torch, torch.nn as nn\n# diffusion training step in miniature: predict the added noise\ntorch.manual_seed(0)\nx0 = torch.randn(8, 3, 32, 32)          # real images (toy)\neps = torch.randn_like(x0)               # known noise\nt = torch.randint(0, 1000, (8,))\nalpha_bar = 1 - t.float()/1000 * 0.98    # toy schedule\nxt = alpha_bar.sqrt().view(-1,1,1,1)*x0 + (1-alpha_bar).sqrt().view(-1,1,1,1)*eps\nprint('noisy shape', xt.shape, 'signal at t=999 ~', float(alpha_bar.min()))\n# model(xt, t) trained with MSE against eps; generation reverses steps",
+            "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, torch.nn as nn\n# diffusion training step in miniature: predict the added noise\ntorch.manual_seed(0)\nx0 = torch.randn(8, 3, 32, 32)          # real images (toy)\neps = torch.randn_like(x0)               # known noise\nt = torch.randint(0, 1000, (8,))\nalpha_bar = 1 - t.float()/1000 * 0.98    # toy schedule\nxt = alpha_bar.sqrt().view(-1,1,1,1)*x0 + (1-alpha_bar).sqrt().view(-1,1,1,1)*eps\nprint('noisy shape', xt.shape, 'signal at t=999 ~', float(alpha_bar.min()))\n# model(xt, t) trained with MSE against eps; generation reverses steps",
           explanation: {
             ar: "هدف التدريب ضجيج معروف: إشراف ذاتي مستقر.",
             en: "Training target is known noise: stable self-supervision.",
@@ -1546,7 +1546,7 @@ export const deepLearningUnit2Part2Lessons: CourseLesson[] = [
             en: "Guidance scale trades adherence and diversity, not a quality button.",
           },
           expectedOutput:
-            "1 -> prompt ignored\n7.5 -> balanced\n30 -> oversaturated/distorted",
+            "1 -> prompt ignored\n3 -> balanced\n7.5 -> balanced\n15 -> oversaturated/distorted\n30 -> oversaturated/distorted",
         },
         callout: {
           kind: "warning",
@@ -1651,7 +1651,7 @@ export const deepLearningUnit2Part2Lessons: CourseLesson[] = [
         },
         solution: {
           language: "python",
-          code: "import torch, math\nfor t in (0, 100, 500, 900, 999):\n    ab = 1 - t/1000*0.98\n    print(t, 'signal', round(math.sqrt(ab),3), 'noise', round(math.sqrt(1-ab),3))\n# network predicts eps; MSE(eps_pred, eps_true) is the training loss",
+          code: "# التثبيت مرة واحدة / Install once: pip install torch\n# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: pure-Python loops for a tiny model (no true stdlib equivalent)\nimport torch, math\nfor t in (0, 100, 500, 900, 999):\n    ab = 1 - t/1000*0.98\n    print(t, 'signal', round(math.sqrt(ab),3), 'noise', round(math.sqrt(1-ab),3))\n# network predicts eps; MSE(eps_pred, eps_true) is the training loss",
           explanation: {
             ar: "تنبؤ ضجيج معروف إشراف ذاتي مستقر بسيط.",
             en: "Predicting known noise is stable simple self-supervision.",
