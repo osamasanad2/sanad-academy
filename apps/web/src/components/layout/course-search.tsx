@@ -113,13 +113,13 @@ export function CourseSearch({
       <div
         className={
           isHero
-            ? "flex items-center gap-2 rounded-xl border border-border bg-surface p-2 shadow-lg shadow-primary/5 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/25"
-            : "flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/25"
+            ? "flex items-center gap-2 rounded-full border border-sky-400/40 bg-[#04163d]/90 px-4 py-1.5 shadow-[0_0_25px_rgba(14,116,233,.25)] focus-within:border-sky-300 focus-within:ring-2 focus-within:ring-sky-400/40"
+            : "flex items-center gap-2 rounded-full border border-sky-400/30 bg-white/5 px-3 py-1.5 focus-within:border-sky-300 focus-within:ring-2 focus-within:ring-sky-400/40"
         }
       >
         <svg
           aria-hidden="true"
-          className={`shrink-0 text-muted ${isHero ? "ms-2 size-5" : "size-4"}`}
+          className={`shrink-0 text-sky-300 ${isHero ? "size-5" : "size-4"}`}
           fill="none"
           viewBox="0 0 20 20"
         >
@@ -147,8 +147,10 @@ export function CourseSearch({
           aria-controls={listboxId}
           aria-expanded={open && query.length > 0}
           aria-label={t("searchLabel")}
-          className={`min-w-0 flex-1 bg-transparent text-foreground outline-none placeholder:text-muted ${
-            isHero ? "py-2.5 text-base" : "py-1 text-sm"
+          className={`min-w-0 flex-1 bg-transparent outline-none ${
+            isHero
+              ? "py-2.5 text-base text-white placeholder:text-slate-300"
+              : "py-1 text-sm text-white placeholder:text-slate-300"
           }`}
           onChange={(event) => {
             setQuery(event.target.value);
@@ -162,11 +164,6 @@ export function CourseSearch({
           type="search"
           value={query}
         />
-        {isHero && (
-          <span className="hidden shrink-0 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-white sm:block">
-            {t("searchAction")}
-          </span>
-        )}
       </div>
 
       {open && query.trim().length > 0 && (

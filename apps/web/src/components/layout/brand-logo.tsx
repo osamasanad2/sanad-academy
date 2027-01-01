@@ -7,9 +7,10 @@ const SANAD_LOGO_DATA_URI =
 type BrandLogoProps = {
   compact?: boolean;
   brand: string;
+  dark?: boolean;
 };
 
-export function BrandLogo({ compact = false, brand }: BrandLogoProps) {
+export function BrandLogo({ compact = false, brand, dark = false }: BrandLogoProps) {
   return (
     <span className="flex items-center gap-3">
       <Image
@@ -21,10 +22,10 @@ export function BrandLogo({ compact = false, brand }: BrandLogoProps) {
         width={64}
       />
       {!compact && (
-        <span className="hidden text-[1.05rem] font-black leading-tight text-foreground sm:inline">
+        <span className={`hidden text-[1.05rem] font-black leading-tight sm:inline ${dark ? "text-white" : "text-foreground"}`}>
           <span className="block">{brand}</span>
           <span
-            className="mt-0.5 block text-[0.65rem] font-semibold tracking-[0.08em] text-muted"
+            className={`mt-0.5 block text-[0.65rem] font-semibold tracking-[0.08em] ${dark ? "text-sky-200" : "text-muted"}`}
             dir="ltr"
           >
             SANAD ACADEMY
