@@ -399,7 +399,7 @@ console.log(firstUpper(["sara", "omar"]), formatScore(null));`,
             "بعد ذلك، استخدم حزم تعريفات الأنواع (@types/*) للمكتبات الخارجية، وحوّل الوحدات الطرفية (الأدوات المساعدة ونماذج البيانات) أولًا قبل طبقة الواجهة والخدمات المعقدة.",
           ],
           en: [
-            "Adopting TypeScript does not require rewriting an entire repository overnight. Start with allowJs: true so .js and .ts files coexist cleanly, then add // تعليقات @ts-check لوحدات JavaScript حرجة لكسب فحص نوع بأساس JSDoc فورًا.",
+            "Adopting TypeScript does not require rewriting an entire repository overnight. Start with allowJs: true so .js and .ts files coexist cleanly, then add // comments @ts-check for units JavaScript critical for earning a base type check JSDoc immediately.",
             "Install @types/* declaration packages for third-party dependencies, and migrate leaf modules—pure utilities and domain models—before tackling complex orchestration layers or UI trees.",
           ],
         },

@@ -7,6 +7,7 @@
     "format": "pnpm --filter web format",
     "lint": "pnpm --filter web lint",
     "type-check": "pnpm --filter web type-check",
-    "build": "pnpm --filter web build"
+    "build": "pnpm --filter web build",
+    "check:examples": "node --no-warnings apps/web/scripts/check-examples.mjs"
   }
 }

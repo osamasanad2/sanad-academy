@@ -204,7 +204,7 @@ export const uiUxUnit1Part1Lessons: CourseLesson[] = [
             ar: "حساب درجة SUS من إجابات استبيان.",
             en: "Computing a SUS score from survey answers.",
           },
-          expectedOutput: "SUS = 87.5",
+          expectedOutput: "SUS = 85.0",
         },
         callout: {
           kind: "warning",
@@ -668,7 +668,7 @@ export const uiUxUnit1Part1Lessons: CourseLesson[] = [
             ar: "تكرار الوسوم يرتب الموضوعات قبل صياغة الرؤى.",
             en: "Tag frequency ranks themes before phrasing insights.",
           },
-          expectedOutput: "hidden fees     4/8 participants",
+          expectedOutput: "hidden fees     4/8 participants\nslow search     2/8 participants\nguest checkout  2/8 participants",
         },
         callout: {
           kind: "note",
@@ -1587,7 +1587,7 @@ export const uiUxUnit1Part1Lessons: CourseLesson[] = [
             ar: "خط أساس وأهداف مقاسة قبل إعادة التصميم.",
             en: "Baseline and targets measured before redesign.",
           },
-          expectedOutput: "completion 0.42 -> 0.7",
+          expectedOutput: "completion 0.42 -> 0.7\nmedian_min 6.5 -> 2.0\nno_show 0.18 -> 0.1\nsus 58 -> 75",
         },
         callout: {
           kind: "warning",

@@ -38,6 +38,17 @@ paths:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
 
+  /health/ready:
+    get:
+      tags: [Health]
+      operationId: readinessCheck
+      summary: Readiness probe verifying the database answers
+      responses:
+        "200":
+          description: Database reachable.
+        "503":
+          description: Database unavailable.
+
   /auth/csrf:
     get:
       tags: [Auth]
@@ -55,7 +66,13 @@ paths:
     post:
       tags: [Auth]
       operationId: registerUser
-      summary: Register a new learner account
+      summary: Register a learner account (generic, anti-enumeration)
+      description: |
+        Always answers the same 201 message and starts no session, whether
+        or not the email already has an account. The mailbox owner is
+        emailed the truth: a verification link for a new or unverified
+        account, a sign-in notice for a verified one. Requires a valid
+        CSRF token header.
       security:
         - csrfToken: []
       requestBody:
@@ -66,15 +83,15 @@ paths:
               $ref: "#/components/schemas/RegisterRequest"
       responses:
         "201":
-          description: Account created and session started.
+          description: Registration received; next step emailed to the owner.
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/User"
+                $ref: "#/components/schemas/Message"
         "400":
           $ref: "#/components/responses/BadRequest"
-        "409":
-          $ref: "#/components/responses/Conflict"
+        "403":
+          $ref: "#/components/responses/Forbidden"
         "429":
           $ref: "#/components/responses/RateLimited"
 
@@ -82,7 +99,7 @@ paths:
     post:
       tags: [Auth]
       operationId: loginUser
-      summary: Sign in with email and password
+      summary: Sign in with email and password (CSRF token required)
       security:
         - csrfToken: []
       requestBody:
@@ -100,6 +117,8 @@ paths:
                 $ref: "#/components/schemas/User"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
         "429":
           $ref: "#/components/responses/RateLimited"
 
@@ -133,6 +152,135 @@ paths:
                 $ref: "#/components/schemas/User"
         "401":
           $ref: "#/components/responses/Unauthorized"
+    delete:
+      tags: [Auth]
+      operationId: deleteAccount
+      summary: Permanently delete the account and all learner data
+      security:
+        - sessionCookie: []
+          csrfToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                password:
+                  type: string
+                  description: Required for password accounts.
+                confirm_email:
+                  type: string
+                  description: Required for Google-only accounts.
+      responses:
+        "204":
+          description: Account deleted.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  /auth/verify-email:
+    post:
+      tags: [Auth]
+      operationId: verifyEmail
+      summary: Confirm an email address from a signed, expiring emailed token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token]
+              properties:
+                token:
+                  type: string
+      responses:
+        "200":
+          description: Email address verified.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+
+  /auth/resend-verification:
+    post:
+      tags: [Auth]
+      operationId: resendVerification
+      summary: Resend the verification email (generic response, no enumeration)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties:
+                email:
+                  type: string
+                  format: email
+                locale:
+                  type: string
+                  enum: [ar, en]
+                  default: ar
+      responses:
+        "200":
+          description: Accepted whether or not the account needs verification.
+        "429":
+          $ref: "#/components/responses/RateLimited"
+
+  /auth/password-reset:
+    post:
+      tags: [Auth]
+      operationId: requestPasswordReset
+      summary: Request a password-reset email (generic response, no enumeration)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties:
+                email:
+                  type: string
+                  format: email
+                locale:
+                  type: string
+                  enum: [ar, en]
+                  default: ar
+      responses:
+        "200":
+          description: Accepted whether or not the account exists.
+        "429":
+          $ref: "#/components/responses/RateLimited"
+
+  /auth/password-reset/confirm:
+    post:
+      tags: [Auth]
+      operationId: confirmPasswordReset
+      summary: Set a new password from a signed, single-use reset token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token, new_password]
+              properties:
+                token:
+                  type: string
+                new_password:
+                  type: string
+                  minLength: 10
+                  maxLength: 128
+      responses:
+        "200":
+          description: Password updated.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "429":
+          $ref: "#/components/responses/RateLimited"
 
   /auth/google/start:
     get:
@@ -215,7 +363,10 @@ paths:
     get:
       tags: [Progress]
       operationId: getCourseProgress
-      summary: Get learner progress for a single course
+      summary: Get learner progress for a single course (read-only)
+      description: |
+        A course with no recorded progress reads as empty progress; the
+        read never creates a row. Malformed slugs are rejected with 400.
       security:
         - sessionCookie: []
       parameters:
@@ -439,12 +590,6 @@ components:
         application/json:
           schema:
             $ref: "#/components/schemas/ErrorResponse"
-    Conflict:
-      description: Resource conflict (e.g., email already registered).
-      content:
-        application/json:
-          schema:
-            $ref: "#/components/schemas/ErrorResponse"
     RateLimited:
       description: Too many requests. Retry later.
       content:
@@ -484,6 +629,15 @@ components:
             type: array
             items:
               type: string
+
+    Message:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+        message:
+          type: string
 
     RegisterRequest:
       type: object
@@ -530,6 +684,10 @@ components:
         preferred_locale:
           type: string
           enum: [ar, en]
+        email_verified:
+          type: boolean
+        email_verification_required:
+          type: boolean
         created_at:
           type: string
           format: date-time

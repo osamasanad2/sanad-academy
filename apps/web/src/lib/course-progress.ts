@@ -2,6 +2,8 @@
 
 import { useSyncExternalStore } from "react";
 import { PASS_SCORE_THRESHOLD, type CourseModule } from "@/data/course-modules";
+import { apiClient, isApiConfigured } from "@/lib/api-client";
+import type { CourseProgressOut, ExamRecordOut } from "@/lib/api-types";
 
 export type ExamResultRecord = {
   bestScore: number;
@@ -104,6 +106,63 @@ export function markLessonCompleted(courseSlug: string, lessonSlug: string) {
       completedLessons: [...current.completedLessons, lessonSlug],
     },
   });
+
+  // Best-effort server sync; local progress stays authoritative offline and
+  // for signed-out learners (the API call simply fails and is ignored).
+  if (isApiConfigured()) {
+    void apiClient.completeLesson(courseSlug, lessonSlug).catch(() => {});
+  }
+}
+
+function mergeExamRecord(
+  local: ExamResultRecord | undefined,
+  server: ExamRecordOut,
+): ExamResultRecord {
+  return {
+    bestScore: Math.max(local?.bestScore ?? 0, server.best_score),
+    lastScore: server.last_score,
+    correct: server.correct,
+    total: server.total,
+    attempts: Math.max(local?.attempts ?? 0, server.attempts),
+    passed: Boolean(local?.passed) || server.passed,
+    updatedAt: server.updated_at,
+  };
+}
+
+/**
+ * Pull server progress into the local store (union of completed lessons,
+ * best exam outcomes). No-op when no API is configured or signed out.
+ */
+export async function syncProgressFromServer(): Promise<void> {
+  if (!isApiConfigured()) return;
+  let serverProgress: CourseProgressOut[];
+  try {
+    serverProgress = await apiClient.listProgress();
+  } catch {
+    return;
+  }
+  if (serverProgress.length === 0) return;
+  const store = { ...readStore() };
+  for (const remote of serverProgress) {
+    const local = store[remote.course_slug] ?? {
+      completedLessons: [],
+      moduleExams: {},
+    };
+    const moduleExams = { ...local.moduleExams };
+    for (const [moduleId, record] of Object.entries(remote.module_exams)) {
+      moduleExams[moduleId] = mergeExamRecord(moduleExams[moduleId], record);
+    }
+    store[remote.course_slug] = {
+      completedLessons: Array.from(
+        new Set([...local.completedLessons, ...remote.completed_lessons]),
+      ),
+      moduleExams,
+      finalExam: remote.final_exam
+        ? mergeExamRecord(local.finalExam, remote.final_exam)
+        : local.finalExam,
+    };
+  }
+  writeStore(store);
 }
 
 export function recordModuleExamResult(

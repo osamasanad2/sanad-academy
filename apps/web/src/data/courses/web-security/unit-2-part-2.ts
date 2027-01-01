@@ -69,12 +69,12 @@ export const webSecurityUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "# رسم تحقق وجهة SSRF (استخدم مكتبة جلب آمن مدققة)\nimport ipaddress, socket\nfrom urllib.parse import urlparse\ndef validate_url(url):\n    p = urlparse(url)\n    if p.scheme not in ('https', 'http'): raise ValueError('scheme')\n    if p.username or p.password: raise ValueError('embedded credentials')\n    infos = socket.getaddrinfo(p.hostname, p.port or 443)\n    for info in infos:\n        ip = ipaddress.ip_address(info[4][0])\n        if ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved:\n            raise ValueError('forbidden destination')\n    return p  # then fetch with redirect re-checks, timeout, size cap",
+            "# رسم تحقق وجهة SSRF (استخدم مكتبة جلب آمن مدققة)\nimport ipaddress, socket\nfrom urllib.parse import urlparse\ndef validate_url(url):\n    p = urlparse(url)\n    if p.scheme not in ('https', 'http'): raise ValueError('scheme')\n    if p.username or p.password: raise ValueError('embedded credentials')\n    infos = socket.getaddrinfo(p.hostname, p.port or 443)\n    for info in infos:\n        ip = ipaddress.ip_address(info[4][0])\n        if ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved:\n            raise ValueError('forbidden destination')\n    return p  # then fetch with redirect re-checks, timeout, size cap\nfor url in [\"http://127.0.0.1/admin\", \"https://169.254.169.254/latest/\"]:\n    try:\n        validate_url(url)\n        print(url, \"allowed\")\n    except ValueError as e:\n        print(url, \"rejected:\", e)",
           explanation: {
             ar: "فحص مخطط واعتماديات وعناوين محلولة قبل أي اتصال.",
             en: "Scheme, credentials, and resolved-address checks before any connection.",
           },
-          expectedOutput: "forbidden destination (rejected)",
+          expectedOutput: "http://127.0.0.1/admin rejected: forbidden destination\nhttps://169.254.169.254/latest/ rejected: forbidden destination",
         },
         table: {
           title: {
@@ -166,12 +166,12 @@ export const webSecurityUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "# رسم سياسة جلب محدود\nPOLICY = {\n  'max_redirects': 3, 'recheck_each_redirect': True,\n  'timeout_seconds': 5, 'max_response_bytes': 2_000_000,\n  'allowed_content_types': {'image/png', 'image/jpeg', 'image/webp'},\n  'generic_errors_to_user': True,\n}\nprint(POLICY)",
+            "# رسم سياسة جلب محدود\nPOLICY = {\n  'max_redirects': 3, 'recheck_each_redirect': True,\n  'timeout_seconds': 5, 'max_response_bytes': 2_000_000,\n  'allowed_content_types': {'image/png', 'image/jpeg', 'image/webp'},\n  'generic_errors_to_user': True,\n}\nprint({**POLICY, 'allowed_content_types': sorted(POLICY['allowed_content_types'])})",
           explanation: {
             ar: "حدود صريحة لكل طلب صادر يطلبه مستخدم.",
             en: "Explicit bounds for every user-requested outbound fetch.",
           },
-          expectedOutput: `{'max_redirects': 3, 'recheck_each_redirect': True, 'timeout_seconds': 5, 'max_response_bytes': 2000000, 'allowed_content_types': {'image/webp', 'image/jpeg', 'image/png'}, 'generic_errors_to_user': True}`,
+          expectedOutput: "{'max_redirects': 3, 'recheck_each_redirect': True, 'timeout_seconds': 5, 'max_response_bytes': 2000000, 'allowed_content_types': ['image/jpeg', 'image/png', 'image/webp'], 'generic_errors_to_user': True}",
         },
         callout: {
           kind: "note",
@@ -532,12 +532,12 @@ export const webSecurityUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "# رسم خط قبول رفع\nALLOWED = {'image/png', 'image/jpeg', 'image/webp'}\ndef accept_upload(file, user):\n    if file.size > 5_000_000: raise Reject('too large')\n    detected = detect_content_type(file)  # من بايتات، لا اسم/ترويسة MIME\n    if detected not in ALLOWED: raise Reject('type not allowed')\n    clean = reencode_image(file)          # يجرد حمولات + EXIF GPS\n    scan_malware(clean)                   # حجر حتى نظيف\n    stored_name = generate_random_name()  # أبدًا اسم ملف مستخدم على قرص\n    save_outside_webroot(stored_name, clean)\n    return stored_name",
+            "# Toy stand-ins so this sketch runs on its own; production swaps in the real service.\nfrom types import SimpleNamespace\nclass Reject(Exception): pass\ndef detect_content_type(file): return file.content_type\ndef reencode_image(file): return file\ndef scan_malware(file): pass\ndef generate_random_name(): return \"a1b2c3.png\"\ndef save_outside_webroot(name, file): print(\"stored outside web root:\", name)\n# رسم خط قبول رفع\nALLOWED = {'image/png', 'image/jpeg', 'image/webp'}\ndef accept_upload(file, user):\n    if file.size > 5_000_000: raise Reject('too large')\n    detected = detect_content_type(file)  # من بايتات، لا اسم/ترويسة MIME\n    if detected not in ALLOWED: raise Reject('type not allowed')\n    clean = reencode_image(file)          # يجرد حمولات + EXIF GPS\n    scan_malware(clean)                   # حجر حتى نظيف\n    stored_name = generate_random_name()  # أبدًا اسم ملف مستخدم على قرص\n    save_outside_webroot(stored_name, clean)\n    return stored_name\nprint(accept_upload(SimpleNamespace(size=1000, content_type=\"image/png\"), user=\"sara\"))",
           explanation: {
             ar: "قبول بخطوات متسلسلة لا يمر منها مشبوه.",
             en: "Sequential acceptance steps no suspicious file passes.",
           },
-          expectedOutput: "stored with generated name outside web root",
+          expectedOutput: "stored outside web root: a1b2c3.png\na1b2c3.png",
         },
         table: {
           title: {
@@ -629,12 +629,12 @@ export const webSecurityUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "# حل مسار آمن داخل مجلد قاعدة مقصود\nfrom pathlib import Path\nBASE = Path('/var/app/uploads').resolve()\ndef safe_path(user_supplied_name):\n    candidate = (BASE / user_supplied_name).resolve()\n    if BASE not in candidate.parents and candidate != BASE:\n        raise ValueError('path escapes upload directory')\n    return candidate\n# Prefer object IDs from DB over client-supplied paths entirely",
+            "# حل مسار آمن داخل مجلد قاعدة مقصود\nfrom pathlib import Path\nBASE = Path('/var/app/uploads').resolve()\ndef safe_path(user_supplied_name):\n    candidate = (BASE / user_supplied_name).resolve()\n    if BASE not in candidate.parents and candidate != BASE:\n        raise ValueError('path escapes upload directory')\n    return candidate\n# Prefer object IDs from DB over client-supplied paths entirely\nprint(safe_path(\"photo.png\"))\ntry:\n    safe_path(\"../../etc/passwd\")\nexcept ValueError as e:\n    print(e, \"(rejected)\")",
           explanation: {
             ar: "مسار مطلق مطبّع داخل المجلد المقصود أو رفض صريح.",
             en: "Normalized absolute path inside the intended folder or explicit rejection.",
           },
-          expectedOutput: "path escapes upload directory (rejected)",
+          expectedOutput: "/var/app/uploads/photo.png\npath escapes upload directory (rejected)",
         },
         callout: {
           kind: "note",
@@ -1092,12 +1092,12 @@ export const webSecurityUnit2Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "# مفهوم تشفير حقل: مفتاح مدار، خوارزمية مصادقة\n# استخدم KMS سحابتك / مكتبة مدققة؛ أبدًا تخترع تشفيرًا أو تخزن مفتاحًا بجانب بيانات\nciphertext = kms_encrypt(key_id='app-field-key-v3',\n                         plaintext=sensitive_value,\n                         context={'purpose': 'billing-token', 'user_id': user.id})\nstore(ciphertext)  # key stays in KMS, decrypt is audited and least-privilege",
+            "# Toy stand-ins so this sketch runs on its own; production swaps in the real service.\nfrom types import SimpleNamespace\nuser = SimpleNamespace(id=7)\nsensitive_value = \"tok_live_example\"\ndef kms_encrypt(key_id, plaintext, context): return \"ciphertext-for:\" + context[\"purpose\"]\ndef store(ciphertext): print(\"stored:\", ciphertext)\n# مفهوم تشفير حقل: مفتاح مدار، خوارزمية مصادقة\n# استخدم KMS سحابتك / مكتبة مدققة؛ أبدًا تخترع تشفيرًا أو تخزن مفتاحًا بجانب بيانات\nciphertext = kms_encrypt(key_id='app-field-key-v3',\n                         plaintext=sensitive_value,\n                         context={'purpose': 'billing-token', 'user_id': user.id})\nstore(ciphertext)  # key stays in KMS, decrypt is audited and least-privilege\nprint(\"key stays in KMS\")",
           explanation: {
             ar: "مفتاح مدارة منفصل وسياق مرتبط وفك مدقق.",
             en: "Separate managed key, bound context, audited decryption.",
           },
-          expectedOutput: "ciphertext stored, key in KMS",
+          expectedOutput: "stored: ciphertext-for:billing-token\nkey stays in KMS",
         },
         callout: {
           kind: "note",
