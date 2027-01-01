@@ -11,6 +11,7 @@
     "type-check": "tsc --noEmit",
     "check:interactives": "node scripts/check-interactive-keys.mjs",
     "check:paths": "node scripts/check-guided-paths.mjs",
+    "check:levels": "node scripts/check-course-levels.mjs",
     "check:examples": "node --no-warnings scripts/check-examples.mjs",
     "check:trust": "node scripts/check-trust.mjs"
   },
