@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { RichText } from "@/components/course/rich-text";
 import type { CourseModule } from "@/data/course-modules";
 import {
   isFinalExamUnlocked,
@@ -204,10 +205,10 @@ export function LessonSidebar({
       <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-3">
         <div className="min-w-0">
           <p className="text-[0.65rem] font-bold uppercase tracking-wider text-success">
-            {courseCode}
+            <bdi dir="ltr">{courseCode}</bdi>
           </p>
           <h2 className="truncate text-sm font-black text-foreground">
-            {courseTitle}
+            <RichText text={courseTitle} />
           </h2>
         </div>
         <div className="flex shrink-0 items-center gap-1.5">
@@ -380,7 +381,7 @@ export function LessonSidebar({
                   >
                     {!unlocked && <LockIcon className="size-3.5 shrink-0" />}
                     <span>
-                      {t("moduleLabel", { order: moduleOrder })}: {unit.title}
+                      {t("moduleLabel", { order: moduleOrder })}: <RichText text={unit.title} />
                     </span>
                   </span>
                   <ChevronBox expanded={isExpanded} />
@@ -437,7 +438,7 @@ export function LessonSidebar({
                               <span className="font-mono text-[0.68rem]">
                                 {lessonCode}
                               </span>
-                              <span className="truncate">{lesson.title}</span>
+                              <span className="truncate"><RichText text={lesson.title} /></span>
                             </span>
                           </div>
                         ) : (
@@ -463,7 +464,7 @@ export function LessonSidebar({
                               <span className="font-mono text-[0.68rem] text-muted">
                                 {lessonCode}
                               </span>
-                              <span className="truncate">{lesson.title}</span>
+                              <span className="truncate"><RichText text={lesson.title} /></span>
                             </span>
                             {showSubSections && (
                               <span
@@ -529,7 +530,7 @@ export function LessonSidebar({
                                     <span className="font-mono text-[0.65rem] text-muted">
                                       {lessonCode}.{sectionIdx + 1}
                                     </span>{" "}
-                                    {section.title}
+                                    <RichText text={section.title} />
                                   </a>
                                 </li>
                               );
@@ -597,7 +598,7 @@ export function LessonSidebar({
             <span className="flex items-center gap-2">
               {!finalUnlocked && <LockIcon className="size-3.5 shrink-0" />}
               <span>
-                {courseTitle}: {t("finalExamTitle")}
+                <RichText text={courseTitle} />: {t("finalExamTitle")}
               </span>
             </span>
             {finalPassed ? (

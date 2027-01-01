@@ -1526,6 +1526,31 @@ export const ansibleUnit2Lessons: CourseLesson[] = [
             "RUNNING HANDLER [Restart app] *************************************************\nchanged: [web1]\nTASK [Verify app health] *******************************************************\nok: [web1]",
         },
       },
+      {
+        "title": {
+          "ar": "تطبيق عملي: إعادة تشغيل الخدمة عند تغيّر الإعداد فقط",
+          "en": "Hands-on: restart the service only when its config changes"
+        },
+        "paragraphs": {
+          "ar": [
+            "المعالج (Handler) مهمة خاصة لا تعمل إلا إذا نادتها مهمة أخرى تغيّرت فعلًا، عبر كلمة notify. المشكلة التي يحلها ملموسة: تعديل ملف إعدادات nginx لا يسري حتى تُعاد الخدمة، لكن إعادة تشغيلها في كل تشغيل لدفتر اللعب تقطع الزوار بلا سبب. المعالج يجعل الإعادة مشروطة بالتغيير الحقيقي.",
+            "سطرًا سطرًا: مهمة النسخ تنقل قالب الإعداد إلى مكانه، وسطر notify يقول: إن تغيّر الملف فعلًا فنادِ معالج إعادة التشغيل. قسم handlers في أسفل دفتر اللعب يعرّف المعالج باسمه نفسه حرفيًا، وداخله مهمة خدمة بحالة restarted. لاحظ أن المعالجات تعمل مرة واحدة في نهاية اللعب حتى لو نادتها خمس مهام، فلا إعادات متكررة. جرّب تعديل سطر في القالب وتشغيل الدفتر: ترى changed ثم يعمل المعالج؛ شغّله ثانية بلا تعديل: لا تغيير ولا إعادة."
+          ],
+          "en": [
+            "A handler is a special task that runs only when another task that actually changed notifies it, via the word notify. The problem it solves is tangible: editing nginx's config file takes effect only after a restart, but restarting on every playbook run drops visitors for no reason. The handler makes the restart conditional on real change.",
+            "Line by line: the copy task places the config template, and the notify line says: if the file truly changed, call the restart handler. The handlers section at the playbook's end defines the handler with exactly the same name, containing a service task with state restarted. Notice handlers run once at the end of the play even if five tasks notify them, so no repeated restarts. Edit one line in the template and run: you see changed, then the handler runs; run again unchanged: no change, no restart."
+          ]
+        },
+        "code": {
+          "language": "yaml",
+          "snippet": "# نسخ الإعداد وإشعار المعالج عند التغيير فقط\n- name: نسخ إعدادات nginx\n  ansible.builtin.template:\n    src: nginx.conf.j2\n    dest: /etc/nginx/nginx.conf\n  notify: إعادة تشغيل nginx   # نادِ المعالج إن تغيّر الملف\n\nhandlers:\n  - name: إعادة تشغيل nginx   # الاسم نفسه حرفيًا\n    ansible.builtin.service:\n      name: nginx\n      state: restarted",
+          "explanation": {
+            "ar": "الإعادة مشروطة بتغيّر الملف فعلًا، والمعالج يعمل مرة واحدة في نهاية اللعب مهما تعدد المنادون.",
+            "en": "The restart is conditional on the file truly changing, and the handler runs once at the play's end however many notify it."
+          },
+          "expectedOutput": "TASK [نسخ إعدادات nginx]        changed\nRUNNING HANDLER [إعادة تشغيل nginx]  changed"
+        }
+      },
     ],
     tables: [
       {

@@ -1445,6 +1445,17 @@ export const businessIntelligenceUnit2Lessons: CourseLesson[] = [
           en: "Old door open to confidential data.",
         },
       },
+      {
+        "kind": "security",
+        "title": {
+          "ar": "أمن وخصوصية: إخفاء صفحة لا يساوي أمن الصفوف",
+          "en": "Security and privacy: hiding a page is not row-level security"
+        },
+        "body": {
+          "ar": "إخفاء زر أو صفحة عن مستخدم لا يمنعه من الوصول للبيانات بطرق أخرى؛ الحماية الحقيقية تُفرض عند مصدر البيانات نفسه بقواعد أمن على مستوى الصف تربط كل مستخدم بمنطقته أو قسمه. اختبر دائمًا بحساب مستخدم عادي لا بحسابك المسؤول، فما تراه أنت ليس ما يجب أن يراه غيرك، والخطأ هنا يعرّض رواتب أو مبيعات فروع كاملة.",
+          "en": "Hiding a button or page from a user does not stop them reaching the data other ways; real protection is enforced at the data source itself with row-level security rules binding each user to their region or department. Always test with an ordinary user account, not your admin account, because what you see is not what others should see, and a mistake here exposes salaries or whole branches' sales."
+        }
+      },
     ],
     exercises: [
       {

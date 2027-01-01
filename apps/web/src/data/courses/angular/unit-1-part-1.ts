@@ -8,9 +8,9 @@ export const angularUnit1Part1: CourseLesson[] = [
     titleEn:
       "Strict TypeScript for Angular: interfaces vs types, discriminated unions, generics, decorators, access modifiers, and strict templates",
     summaryAr:
-      "إعدادات TypeScript الصارمة في مشاريع Angular 19، والفرق العملي بين `interface` و`type`، والاتحادات المميَّزة (Discriminated Unions) لتمثيل حالات الواجهة مع التحقّق الشامل (`never`)، والأنواع العامة (Generics)، ودور المزخرفات (Decorators)، ومعدِّلات الوصول (`private` / `protected` / `readonly` مقابل `#private`) وتأثيرها على القوالب، وتفعيل `strictTemplates` لكشف أخطاء القوالب وقت الترجمة.",
+      "تنبيه إصدار (تحقق 29 ديسمبر 2026): محتوى هذا الكورس مكتوب على Angular 19، وقد انتهى دعمه؛ الإصدارات المدعومة رسميًا هي Angular 22 (دعم نشط) و21 (دعم طويل الأمد LTS)، وv2 إلى v20 غير مدعومة. ثبّت Angular 22 الحالي عند إنشاء مشروعك (يتطلب Node.js ‏^22.22.3 أو ^24.15.0 أو ^26.0.0 وTypeScript ‏>=6.0.0 <6.1.0)، والمفاهيم الأساسية هنا (المكوّنات المستقلة وSignals وDI) ما تزال هي الأساس، مع مراجعة دليل التحديث الرسمي لأي فروق. إعدادات TypeScript الصارمة في مشاريع Angular 19، والفرق العملي بين `interface` و`type`، والاتحادات المميَّزة (Discriminated Unions) لتمثيل حالات الواجهة مع التحقّق الشامل (`never`)، والأنواع العامة (Generics)، ودور المزخرفات (Decorators)، ومعدِّلات الوصول (`private` / `protected` / `readonly` مقابل `#private`) وتأثيرها على القوالب، وتفعيل `strictTemplates` لكشف أخطاء القوالب وقت الترجمة.",
     summaryEn:
-      "Strict TypeScript compiler flags in Angular 19, `interface` vs `type` in practice, discriminated unions for UI state modeling with `never` exhaustiveness checks, generics for reusable services, decorators metadata, access modifiers (`private` / `protected` / `readonly` vs `#private`) and template visibility, and `strictTemplates` for compile-time template type checking.",
+      "Version notice (checked 29 December 2026): this course was written on Angular 19, which is no longer supported; the officially supported releases are Angular 22 (active) and 21 (LTS), and v2 to v20 are unsupported. Install current Angular 22 for your project (requires Node.js ^22.22.3, ^24.15.0, or ^26.0.0 and TypeScript >=6.0.0 <6.1.0); the core concepts here (standalone components, Signals, DI) remain the foundation, and the official update guide covers any differences. Strict TypeScript compiler flags in Angular 19, `interface` vs `type` in practice, discriminated unions for UI state modeling with `never` exhaustiveness checks, generics for reusable services, decorators metadata, access modifiers (`private` / `protected` / `readonly` vs `#private`) and template visibility, and `strictTemplates` for compile-time template type checking.",
     duration: "90 دقيقة",
     source: "https://angular.dev/tools/cli/template-typecheck",
     prerequisitesAr: [
@@ -35,11 +35,11 @@ export const angularUnit1Part1: CourseLesson[] = [
     ],
     explanationAr: [
       "Angular يفترض TypeScript صارمة: إعدادات `strict` وفحص قوالب صارم يمسكان الأخطاء قبل التشغيل، والفرق العملي بين `interface` و`type`، والاتحادات المميزة لتمثيل حالات الواجهة بحيث يستحيل تمثيل حالة متناقضة كتحميل وخطأ معًا، مع فحص الشمول بـ`never`.",
-      "قبل هذا الدرس أنشئ مشروعك فعليًا: ثبّت Node.js ثم شغّل `npm install -g @angular/cli` وبعده `ng new sanad-angular` واختر التوجيه وCSS، ثم `cd sanad-angular && ng serve` وافتح `http://localhost:4200`. كل أمثلة الكورس تُجرَّب داخل هذا المشروع، لا تُقرأ فقط.",
+      "قبل هذا الدرس أنشئ مشروعك فعليًا: ثبّت Node.js بإصدار يناسب Angular 22 الحالي (‏^22.22.3 أو ^24.15.0 أو ^26.0.0) ثم شغّل `npm install -g @angular/cli` وبعده `ng new sanad-angular` واختر التوجيه وCSS، ثم `cd sanad-angular && ng serve` وافتح `http://localhost:4200`. كل أمثلة الكورس تُجرَّب داخل هذا المشروع، لا تُقرأ فقط.",
     ],
     explanationEn: [
       "Angular assumes strict TypeScript: `strict` settings and strict template checking catch errors before runtime, the practical `interface` versus `type` distinction, and discriminated unions representing UI states so contradictory states like loading-plus-error become unrepresentable, with `never` exhaustiveness checking.",
-      "Before this lesson, actually create your project: install Node.js, run `npm install -g @angular/cli`, then `ng new sanad-angular` choosing routing and CSS, then `cd sanad-angular && ng serve` and open `http://localhost:4200`. Every course example is tried inside this project, not merely read.",
+      "Before this lesson, actually create your project: install a Node.js version supported by current Angular 22 (^22.22.3, ^24.15.0, or ^26.0.0), run `npm install -g @angular/cli`, then `ng new sanad-angular` choosing routing and CSS, then `cd sanad-angular && ng serve` and open `http://localhost:4200`. Every course example is tried inside this project, not merely read.",
     ],
     sections: [
         {

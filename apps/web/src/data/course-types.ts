@@ -8,7 +8,12 @@ export type LocalizedList = {
   en: string[];
 };
 
-export type PlaygroundMode = "html" | "css" | "javascript" | "readonly";
+/**
+ * أوضاع مختبر التجربة. python/sql/typescript تعمل كلها داخل
+ * المتصفح (انظر src/lib/browser-runners.ts) ولا تنفّذ شيئًا على الخادم.
+ */
+export type PlaygroundMode =
+  "html" | "css" | "javascript" | "python" | "sql" | "typescript" | "readonly";
 
 export type LessonCalloutKind = "note" | "tip" | "warning" | "security";
 
@@ -42,6 +47,16 @@ export type LessonSection = {
   callout?: LessonCallout;
 };
 
+/**
+ * تمرين تدرّجي بثلاثة مستويات (three-level exercise pattern):
+ * - predict: توقّع المخرج قبل التشغيل (predict the output).
+ * - fix: اكتشف خطأً واحدًا وأصلحه (fix the bug).
+ * - build: ابنِ من الصفر بقائمة تحقق ذاتي (build it + checklist).
+ * كل الحقول الجديدة اختيارية، فالتمارين القديمة (title/prompt/
+ * hint/solution) تعمل كما هي دون أي تغيير في بياناتها.
+ */
+export type LessonExerciseKind = "predict" | "fix" | "build";
+
 export type LessonExercise = {
   title: LocalizedText;
   prompt: LocalizedText;
@@ -52,6 +67,17 @@ export type LessonExercise = {
     code: string;
     explanation?: LocalizedText;
   };
+  /** مستوى التمرين؛ غيابه يعني تمرينًا تقليديًا كما كان. */
+  kind?: LessonExerciseKind;
+  /** شيفرة البداية المعروضة للطالب (للتوقّع أو إصلاح الخطأ). */
+  code?: {
+    language: string;
+    snippet: string;
+  };
+  /** قائمة تحقق ذاتي لتمرين البناء: يعلّم الطالب كل بند بنفسه. */
+  checklist?: LocalizedList;
+  /** تلميحان متدرجان: توجيهي أولًا، ثم هيكل جزئي. */
+  hints?: LocalizedText[];
 };
 
 export type LessonQuizQuestion = {

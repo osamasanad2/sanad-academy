@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "title": "مراجعة درس HTML",
+    "done": true,
+    "priority": "high"
+  },
+  {
+    "id": 2,
+    "title": "حل تمارين CSS",
+    "done": false,
+    "priority": "medium"
+  },
+  {
+    "id": 3,
+    "title": "رفع المشروع على GitHub",
+    "done": false,
+    "priority": "high"
+  },
+  {
+    "id": 4,
+    "title": "قراءة توثيق fetch",
+    "done": false,
+    "priority": "low"
+  }
+]

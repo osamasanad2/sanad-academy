@@ -139,7 +139,8 @@
     "lessonsCount": "{count}개 수업",
     "announcement": "전체 {total}개 과정 로드맵 중 {available}개 과정을 지금 수강할 수 있습니다 — 무료로 학습을 시작하세요",
     "coursesAvailableCount": "{total}개 중 {available}개 수강 가능",
-    "skipToContent": "본문으로 건너뛰기"
+    "skipToContent": "본문으로 건너뛰기",
+    "verifyCertificate": "인증서 확인"
   },
   "LanguageSwitcher": {
     "switchToEnglish": "영어로 전환",
@@ -231,6 +232,9 @@
     "closeSidebar": "과정 메뉴 접기",
     "videoTitle": "수업 동영상",
     "introVideoTitle": "코스 소개 영상",
+    "introAboutTitle": "이 과정 소개",
+    "introLevelLabel": "이 과정은 누구를 위한 것인가요?",
+    "introOutcomesLabel": "무엇을 배우게 되나요?",
     "videoScheduled": "이 동영상은 카이로 시간 {date} {time}에 YouTube에 게시되며 플레이어가 여기에 자동으로 나타납니다.",
     "videoPlaylist": "YouTube 코스 재생목록",
     "watchOnYoutube": "YouTube에서 보기",
@@ -240,6 +244,8 @@
     "objectives": "학습 목표",
     "prerequisites": "선수 조건",
     "codeExample": "주석이 달린 예제",
+    "exampleStandalone": "단독 실행 가능",
+    "exampleFragment": "아키텍처 발췌 / 프로젝트의 일부",
     "expectedOutput": "예상 출력",
     "calloutNote": "학술 노트",
     "calloutTip": "모범 사례",
@@ -424,7 +430,11 @@
     "continueWithGoogle": "Google로 계속하기",
     "orContinueWithEmail": "또는 이메일로 계속하기",
     "googleAuthFailedError": "Google로 로그인할 수 없었습니다. 다시 시도하거나 이메일을 사용하세요.",
-    "genericError": "요청을 완료할 수 없었습니다. 다시 시도하세요."
+    "genericError": "요청을 완료할 수 없었습니다. 다시 시도하세요.",
+    "forgotPasswordLink": "비밀번호를 잊으셨나요?",
+    "emailNotVerifiedError": "로그인하기 전에 전송된 링크에서 이메일을 확인하세요.",
+    "rateLimitedError": "시도 횟수가 너무 많습니다. 잠시 기다린 후 다시 시도하세요.",
+    "verificationSentNotice": "확인 링크가 이메일로 전송되었습니다. 계정을 확인한 후 로그인하세요."
   },
   "Footer": {
     "tagline": "한 단계씩 프로그래밍을 배우세요.",

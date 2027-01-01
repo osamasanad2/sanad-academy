@@ -139,7 +139,8 @@
     "lessonsCount": "{count} درس",
     "announcement": "{available} دوره اکنون از نقشه راه {total} دوره‌ای در دسترس است — یادگیری رایگان را شروع کنید",
     "coursesAvailableCount": "{available} از {total} در دسترس",
-    "skipToContent": "رفتن به محتوا"
+    "skipToContent": "رفتن به محتوا",
+    "verifyCertificate": "بررسی گواهی"
   },
   "LanguageSwitcher": {
     "switchToEnglish": "تغییر به انگلیسی",
@@ -231,6 +232,9 @@
     "closeSidebar": "جمع کردن منوی دوره",
     "videoTitle": "ویدیوی درس",
     "introVideoTitle": "ویدیوی معرفی دوره",
+    "introAboutTitle": "درباره این دوره",
+    "introLevelLabel": "این دوره برای چه کسانی است؟",
+    "introOutcomesLabel": "چه چیزی یاد می‌گیرید؟",
     "videoScheduled": "این ویدیو در {date} ساعت {time} به وقت قاهره در یوتیوب منتشر می‌شود و پخش‌کننده به‌طور خودکار اینجا نمایش داده خواهد شد.",
     "videoPlaylist": "فهرست پخش دوره در یوتیوب",
     "watchOnYoutube": "تماشا در YouTube",
@@ -240,6 +244,8 @@
     "objectives": "هدف‌های یادگیری",
     "prerequisites": "پیش‌نیازها",
     "codeExample": "مثال حاشیه‌نویسی‌شده",
+    "exampleStandalone": "به‌تنهایی اجرا می‌شود",
+    "exampleFragment": "برش معماری / بخشی از پروژه",
     "expectedOutput": "خروجی مورد انتظار",
     "calloutNote": "نکته آموزشی",
     "calloutTip": "بهترین روش",
@@ -424,7 +430,11 @@
     "continueWithGoogle": "ادامه با Google",
     "orContinueWithEmail": "یا با ایمیل ادامه دهید",
     "googleAuthFailedError": "ورود با Google ممکن نشد. لطفاً دوباره تلاش کنید یا از ایمیل خود استفاده کنید.",
-    "genericError": "درخواست شما کامل نشد. لطفاً دوباره تلاش کنید."
+    "genericError": "درخواست شما کامل نشد. لطفاً دوباره تلاش کنید.",
+    "forgotPasswordLink": "رمز عبور را فراموش کرده‌اید؟",
+    "emailNotVerifiedError": "پیش از ورود، ایمیل خود را از پیوند ارسال‌شده تأیید کنید.",
+    "rateLimitedError": "تلاش‌های زیادی انجام شده است. کمی صبر کنید و دوباره تلاش کنید.",
+    "verificationSentNotice": "پیوند تأیید به ایمیل شما ارسال شد. حساب را تأیید کنید و وارد شوید."
   },
   "Footer": {
     "tagline": "برنامه‌نویسی را گام‌به‌گام بیاموزید.",

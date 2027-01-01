@@ -139,7 +139,8 @@
     "lessonsCount": "{count} ders",
     "announcement": "{total} kursluk yol haritasından {available} kurs şimdi mevcut — ücretsiz öğrenmeye başlayın",
     "coursesAvailableCount": "{total} kurstan {available} tanesi mevcut",
-    "skipToContent": "İçeriğe geç"
+    "skipToContent": "İçeriğe geç",
+    "verifyCertificate": "Sertifika doğrula"
   },
   "LanguageSwitcher": {
     "switchToEnglish": "İngilizceye geç",
@@ -231,6 +232,9 @@
     "closeSidebar": "Kurs menüsünü daralt",
     "videoTitle": "Ders videosu",
     "introVideoTitle": "Kurs tanıtım videosu",
+    "introAboutTitle": "Bu kurs hakkında",
+    "introLevelLabel": "Bu kurs kimler için?",
+    "introOutcomesLabel": "Neler öğreneceksiniz?",
     "videoScheduled": "Bu video {date} tarihinde saat {time} Kahire saatiyle YouTube'da yayınlanacak ve oynatıcı burada otomatik olarak görünecek.",
     "videoPlaylist": "YouTube'da kurs oynatma listesi",
     "watchOnYoutube": "YouTube'da izle",
@@ -240,6 +244,8 @@
     "objectives": "Öğrenme hedefleri",
     "prerequisites": "Ön koşullar",
     "codeExample": "Açıklamalı örnek",
+    "exampleStandalone": "Tek başına çalışır",
+    "exampleFragment": "Mimari alıntı / projenin parçası",
     "expectedOutput": "Beklenen çıktı",
     "calloutNote": "Akademik not",
     "calloutTip": "En iyi uygulama",
@@ -424,7 +430,11 @@
     "continueWithGoogle": "Google ile devam et",
     "orContinueWithEmail": "veya e-posta ile devam et",
     "googleAuthFailedError": "Google ile giriş yapılamadı. Lütfen tekrar deneyin veya e-postanızı kullanın.",
-    "genericError": "İsteğiniz tamamlanamadı. Lütfen tekrar deneyin."
+    "genericError": "İsteğiniz tamamlanamadı. Lütfen tekrar deneyin.",
+    "forgotPasswordLink": "Parolanızı mı unuttunuz?",
+    "emailNotVerifiedError": "Giriş yapmadan önce gönderilen bağlantıdan e-postanızı onaylayın.",
+    "rateLimitedError": "Çok fazla deneme. Biraz bekleyip tekrar deneyin.",
+    "verificationSentNotice": "E-postanıza bir onay bağlantısı gönderildi. Hesabınızı onaylayıp giriş yapın."
   },
   "Footer": {
     "tagline": "Programlamayı adım adım öğrenin.",
