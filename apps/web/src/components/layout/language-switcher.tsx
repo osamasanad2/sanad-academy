@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
-import { LOCALES, type LocaleCode } from "@/i18n/locales";
+import { ACTIVE_LOCALES } from "@/i18n/locales";
 import { Button } from "@/components/ui/button";
 
 export function LanguageSwitcher() {
@@ -30,7 +30,7 @@ export function LanguageSwitcher() {
     };
   }, [open]);
 
-  const choose = (code: LocaleCode) => {
+  const choose = (code: (typeof ACTIVE_LOCALES)[number]["code"]) => {
     setOpen(false);
     if (code !== locale) router.replace(pathname, { locale: code });
   };
@@ -69,7 +69,7 @@ export function LanguageSwitcher() {
           className="absolute end-0 top-full z-[70] mt-2 grid max-h-[70vh] w-56 grid-cols-2 gap-0.5 overflow-y-auto rounded-lg border border-border bg-surface p-1.5 shadow-xl"
           role="listbox"
         >
-          {LOCALES.map((item) => (
+          {ACTIVE_LOCALES.map((item) => (
             <li key={item.code}>
               <button
                 aria-selected={item.code === locale}

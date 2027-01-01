@@ -27,6 +27,19 @@ export const LOCALE_CODES = LOCALES.map((locale) => locale.code) as [
   ...LocaleCode[],
 ];
 
+// Locales prerendered in the static export. The other 14 interface
+// languages are deferred until a real server hosts the site: prerendering
+// all 16 multiplied the GitHub Pages artifact to ~10.5 GB (limit 1 GB),
+// so deploys failed and the live site froze at 88 courses. Their
+// translations stay in messages/ and the full 16-language state is
+// preserved on the archive/i18n-16-languages branch; restoring a language
+// is adding its code back to this list.
+export const ACTIVE_LOCALE_CODES = ["ar", "en"] as const;
+
+export const ACTIVE_LOCALES = LOCALES.filter((locale) =>
+  (ACTIVE_LOCALE_CODES as readonly string[]).includes(locale.code),
+);
+
 export function localeDir(code: string): "rtl" | "ltr" {
   return LOCALES.find((locale) => locale.code === code)?.dir ?? "ltr";
 }
