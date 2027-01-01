@@ -274,7 +274,22 @@
     "taskTwo": "Schließe das Einheiten-Quiz ab",
     "taskThree": "Reiche das Einheitenprojekt ein",
     "certificate": "Akademisches Zertifikat",
-    "certificateHint": "Wird nach Abschluss der Lektionen, Quizze und des Abschlussprojekts vergeben."
+    "certificateHint": "Wird nach Abschluss der Lektionen, Quizze und des Abschlussprojekts vergeben.",
+    "myCourses": "My courses",
+    "enrollFree": "Enroll free",
+    "enrollNote": "Enrolling adds the course to your dashboard — lessons are always open to browse",
+    "enrolled": "You are enrolled in this course",
+    "continueLearning": "Continue learning",
+    "unenroll": "Unenroll",
+    "enrolledCourses": "Enrolled courses",
+    "certificates": "Certificates",
+    "lessonsUnit": "lessons",
+    "completedCourse": "Completed",
+    "viewCertificate": "View certificate",
+    "continueFromLesson": "Continue from lesson {number}",
+    "emptyTitle": "You have not enrolled in any course yet",
+    "emptyHint": "Browse the courses and enroll in your first one; it will appear here with your lesson-by-lesson progress.",
+    "browseCourses": "Browse courses"
   },
   "HomePage": {
     "eyebrow": "Eine Akademie mit Arabisch als erster Sprache für Programmieren & Technologie",

@@ -274,7 +274,22 @@
     "taskTwo": "آزمونک واحد را کامل کنید",
     "taskThree": "پروژه واحد را ارسال کنید",
     "certificate": "گواهی آموزشی",
-    "certificateHint": "پس از تکمیل درس‌ها، آزمونک‌ها و پروژه پایانی به دست می‌آید."
+    "certificateHint": "پس از تکمیل درس‌ها، آزمونک‌ها و پروژه پایانی به دست می‌آید.",
+    "myCourses": "My courses",
+    "enrollFree": "Enroll free",
+    "enrollNote": "Enrolling adds the course to your dashboard — lessons are always open to browse",
+    "enrolled": "You are enrolled in this course",
+    "continueLearning": "Continue learning",
+    "unenroll": "Unenroll",
+    "enrolledCourses": "Enrolled courses",
+    "certificates": "Certificates",
+    "lessonsUnit": "lessons",
+    "completedCourse": "Completed",
+    "viewCertificate": "View certificate",
+    "continueFromLesson": "Continue from lesson {number}",
+    "emptyTitle": "You have not enrolled in any course yet",
+    "emptyHint": "Browse the courses and enroll in your first one; it will appear here with your lesson-by-lesson progress.",
+    "browseCourses": "Browse courses"
   },
   "HomePage": {
     "eyebrow": "آکادمی‌ای با اولویت عربی برای برنامه‌نویسی و فناوری",

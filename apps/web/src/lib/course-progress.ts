@@ -4,6 +4,7 @@ import { useSyncExternalStore } from "react";
 import { PASS_SCORE_THRESHOLD, type CourseModule } from "@/data/course-modules";
 import { apiClient, isApiConfigured } from "@/lib/api-client";
 import type { CourseProgressOut, ExamRecordOut } from "@/lib/api-types";
+import { enrollCourse } from "@/lib/enrollments";
 
 export type ExamResultRecord = {
   bestScore: number;
@@ -91,7 +92,20 @@ export function useCourseProgress(courseSlug: string): CourseProgress {
   return store[courseSlug] ?? EMPTY_COURSE_PROGRESS;
 }
 
+export function useAllCourseProgress(): ProgressStoreMap {
+  return useSyncExternalStore(subscribe, readStore, getServerSnapshot);
+}
+
+export function hasCourseProgress(progress: CourseProgress): boolean {
+  return (
+    progress.completedLessons.length > 0 ||
+    Object.keys(progress.moduleExams).length > 0 ||
+    Boolean(progress.finalExam)
+  );
+}
+
 export function markLessonCompleted(courseSlug: string, lessonSlug: string) {
+  enrollCourse(courseSlug);
   const store = readStore();
   const current = store[courseSlug] ?? {
     completedLessons: [],
@@ -171,6 +185,7 @@ export function recordModuleExamResult(
   correct: number,
   total: number,
 ): ExamResultRecord {
+  enrollCourse(courseSlug);
   const score = total > 0 ? Math.round((correct / total) * 100) : 0;
   const store = readStore();
   const current = store[courseSlug] ?? {
@@ -209,6 +224,7 @@ export function recordFinalExamResult(
   correct: number,
   total: number,
 ): ExamResultRecord {
+  enrollCourse(courseSlug);
   const score = total > 0 ? Math.round((correct / total) * 100) : 0;
   const store = readStore();
   const current = store[courseSlug] ?? {

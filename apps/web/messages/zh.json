@@ -274,7 +274,22 @@
     "taskTwo": "完成单元测验",
     "taskThree": "提交单元项目",
     "certificate": "学术证书",
-    "certificateHint": "完成课时、测验与最终项目后获得。"
+    "certificateHint": "完成课时、测验与最终项目后获得。",
+    "myCourses": "My courses",
+    "enrollFree": "Enroll free",
+    "enrollNote": "Enrolling adds the course to your dashboard — lessons are always open to browse",
+    "enrolled": "You are enrolled in this course",
+    "continueLearning": "Continue learning",
+    "unenroll": "Unenroll",
+    "enrolledCourses": "Enrolled courses",
+    "certificates": "Certificates",
+    "lessonsUnit": "lessons",
+    "completedCourse": "Completed",
+    "viewCertificate": "View certificate",
+    "continueFromLesson": "Continue from lesson {number}",
+    "emptyTitle": "You have not enrolled in any course yet",
+    "emptyHint": "Browse the courses and enroll in your first one; it will appear here with your lesson-by-lesson progress.",
+    "browseCourses": "Browse courses"
   },
   "HomePage": {
     "eyebrow": "一所以阿拉伯语为先的编程与技术学院",
