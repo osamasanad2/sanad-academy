@@ -6,26 +6,12 @@ import { miniCourses } from "@/data/mini-courses";
 export const dynamic = "force-static";
 
 const SITE_URL = "https://osamasanad2.github.io/sanad-academy";
-// hreflang alternates live in page metadata; repeating 16 alternates on
+// hreflang alternates live in page metadata; repeating alternates on
 // every sitemap entry would multiply the file size without new information.
-const LOCALES = [
-  "ar",
-  "en",
-  "es",
-  "fr",
-  "de",
-  "pt",
-  "it",
-  "ru",
-  "tr",
-  "ur",
-  "hi",
-  "zh",
-  "ja",
-  "ko",
-  "id",
-  "fa",
-] as const;
+// Only ar/en are prerendered for GitHub Pages; the other 14 interface
+// languages are deferred until a real server hosts the site (see
+// src/i18n/locales.ts), so they must not be advertised here either.
+const LOCALES = ["ar", "en"] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];
