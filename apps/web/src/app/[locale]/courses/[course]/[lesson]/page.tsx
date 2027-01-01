@@ -23,6 +23,9 @@ import { getCourseModules, getModuleForLesson } from "@/data/course-modules";
 import { LessonInteractiveVisual } from "@/components/course/lesson-interactive";
 import { getLessonInteractive } from "@/data/lesson-interactives";
 import { getWave2Exercises } from "@/data/lesson-exercises-wave2";
+import { BeginnerDiagramsForLesson } from "@/components/course/beginner-diagram";
+import { Unit1MiniProjectForLesson } from "@/components/course/unit1-mini-project";
+import { LessonDifficultyFeedback } from "@/components/course/lesson-difficulty-feedback";
 import {
   BilingualTitle,
   formatBilingualTitle,
@@ -227,6 +230,12 @@ export default async function CourseLessonPage({ params }: CourseLessonProps) {
                 ) : null;
               })()}
 
+              <BeginnerDiagramsForLesson
+                courseSlug={course.slug}
+                lessonSlug={lesson.slug}
+                locale={locale}
+              />
+
               <TextbookSections
                 locale={locale}
                 pitfalls={lesson.pitfalls}
@@ -299,6 +308,19 @@ export default async function CourseLessonPage({ params }: CourseLessonProps) {
                 resetLabel={t("resetQuiz")}
                 submitLabel={t("submitAnswers")}
                 title={t("quiz")}
+              />
+
+              <Unit1MiniProjectForLesson
+                courseSlug={course.slug}
+                lessonSlug={lesson.slug}
+                locale={locale}
+              />
+
+              <LessonDifficultyFeedback
+                courseSlug={course.slug}
+                key={`feedback-${lesson.slug}`}
+                lessonSlug={lesson.slug}
+                locale={locale}
               />
 
               <nav

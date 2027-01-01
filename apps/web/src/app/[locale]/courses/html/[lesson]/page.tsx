@@ -15,6 +15,9 @@ import {
 } from "@/data/lesson-videos";
 import { LessonInteractiveVisual } from "@/components/course/lesson-interactive";
 import { getLessonInteractive } from "@/data/lesson-interactives";
+import { BeginnerDiagramsForLesson } from "@/components/course/beginner-diagram";
+import { Unit1MiniProjectForLesson } from "@/components/course/unit1-mini-project";
+import { LessonDifficultyFeedback } from "@/components/course/lesson-difficulty-feedback";
 import { RichText } from "@/components/course/rich-text";
 import {
   TextbookOverview,
@@ -267,6 +270,12 @@ export default async function HtmlLessonPage({ params }: LessonPageProps) {
                 ) : null;
               })()}
 
+              <BeginnerDiagramsForLesson
+                courseSlug="html"
+                lessonSlug={slug}
+                locale={locale}
+              />
+
               <TextbookSections
                 locale={locale}
                 pitfalls={lesson.pitfalls}
@@ -355,6 +364,19 @@ export default async function HtmlLessonPage({ params }: LessonPageProps) {
                 resetLabel={tRoadmap("resetQuiz")}
                 submitLabel={tRoadmap("submitAnswers")}
                 title={tRoadmap("quiz")}
+              />
+
+              <Unit1MiniProjectForLesson
+                courseSlug="html"
+                lessonSlug={slug}
+                locale={locale}
+              />
+
+              <LessonDifficultyFeedback
+                courseSlug="html"
+                key={`feedback-${slug}`}
+                lessonSlug={slug}
+                locale={locale}
               />
 
               <nav

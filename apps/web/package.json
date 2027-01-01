@@ -12,7 +12,8 @@
     "check:interactives": "node scripts/check-interactive-keys.mjs",
     "check:paths": "node scripts/check-guided-paths.mjs",
     "check:examples": "node --no-warnings scripts/check-examples.mjs",
-    "check:trust": "node scripts/check-trust.mjs"
+    "check:trust": "node scripts/check-trust.mjs",
+    "check:beginner": "node scripts/check-beginner-visuals.mjs"
   },
   "dependencies": {
     "next": "16.5.0",

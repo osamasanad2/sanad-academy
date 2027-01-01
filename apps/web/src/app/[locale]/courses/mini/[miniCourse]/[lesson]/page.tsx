@@ -3,6 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/ui/container";
 import { LessonVideo } from "@/components/course/lesson-video";
+import { LessonDifficultyFeedback } from "@/components/course/lesson-difficulty-feedback";
 import { getMiniCourse, miniCourses } from "@/data/mini-courses";
 import {
   getCourseVideoPlaylistUrl,
@@ -291,6 +292,13 @@ export default async function MiniLessonPage({ params }: MiniLessonPageProps) {
             {ar ? lesson.exerciseAr : lesson.exerciseEn}
           </p>
         </section>
+
+        <LessonDifficultyFeedback
+          courseSlug={`mini-${course.slug}`}
+          key={`feedback-${lesson.slug}`}
+          lessonSlug={lesson.slug}
+          locale={locale}
+        />
 
         <nav className="mt-10 flex flex-wrap justify-between gap-3">
           {previous ? (
