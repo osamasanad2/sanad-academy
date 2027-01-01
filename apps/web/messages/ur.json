@@ -274,7 +274,22 @@
     "taskTwo": "یونٹ کوئز مکمل کریں",
     "taskThree": "یونٹ منصوبہ جمع کرائیں",
     "certificate": "تعلیمی سرٹیفکیٹ",
-    "certificateHint": "اسباق، کوئزز اور حتمی منصوبہ مکمل کرنے کے بعد حاصل ہوتا ہے۔"
+    "certificateHint": "اسباق، کوئزز اور حتمی منصوبہ مکمل کرنے کے بعد حاصل ہوتا ہے۔",
+    "myCourses": "My courses",
+    "enrollFree": "Enroll free",
+    "enrollNote": "Enrolling adds the course to your dashboard — lessons are always open to browse",
+    "enrolled": "You are enrolled in this course",
+    "continueLearning": "Continue learning",
+    "unenroll": "Unenroll",
+    "enrolledCourses": "Enrolled courses",
+    "certificates": "Certificates",
+    "lessonsUnit": "lessons",
+    "completedCourse": "Completed",
+    "viewCertificate": "View certificate",
+    "continueFromLesson": "Continue from lesson {number}",
+    "emptyTitle": "You have not enrolled in any course yet",
+    "emptyHint": "Browse the courses and enroll in your first one; it will appear here with your lesson-by-lesson progress.",
+    "browseCourses": "Browse courses"
   },
   "HomePage": {
     "eyebrow": "پروگرامنگ اور ٹیکنالوجی کے لیے عربی کو اولیت دینے والی اکیڈمی",

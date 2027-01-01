@@ -274,7 +274,22 @@
     "taskTwo": "Terminer le quiz de l'unité",
     "taskThree": "Remettre le projet de l'unité",
     "certificate": "Certificat académique",
-    "certificateHint": "Obtenu après avoir terminé les leçons, les quiz et le projet final."
+    "certificateHint": "Obtenu après avoir terminé les leçons, les quiz et le projet final.",
+    "myCourses": "My courses",
+    "enrollFree": "Enroll free",
+    "enrollNote": "Enrolling adds the course to your dashboard — lessons are always open to browse",
+    "enrolled": "You are enrolled in this course",
+    "continueLearning": "Continue learning",
+    "unenroll": "Unenroll",
+    "enrolledCourses": "Enrolled courses",
+    "certificates": "Certificates",
+    "lessonsUnit": "lessons",
+    "completedCourse": "Completed",
+    "viewCertificate": "View certificate",
+    "continueFromLesson": "Continue from lesson {number}",
+    "emptyTitle": "You have not enrolled in any course yet",
+    "emptyHint": "Browse the courses and enroll in your first one; it will appear here with your lesson-by-lesson progress.",
+    "browseCourses": "Browse courses"
   },
   "HomePage": {
     "eyebrow": "Une académie d'abord en arabe pour la programmation et la technologie",

@@ -277,7 +277,22 @@
     "taskTwo": "حل اختبار الوحدة",
     "taskThree": "رفع مشروع الوحدة",
     "certificate": "الشهادة الأكاديمية",
-    "certificateHint": "تُمنح بعد إكمال الدروس والاختبارات والمشروع النهائي."
+    "certificateHint": "تُمنح بعد إكمال الدروس والاختبارات والمشروع النهائي.",
+    "myCourses": "كورساتي",
+    "enrollFree": "سجّل في الكورس مجانًا",
+    "enrollNote": "التسجيل يضيف الكورس إلى لوحتك — الدروس مفتوحة للتصفح دائمًا",
+    "enrolled": "أنت مسجّل في هذا الكورس",
+    "continueLearning": "أكمل التعلم",
+    "unenroll": "إلغاء التسجيل",
+    "enrolledCourses": "كورسات مسجلة",
+    "certificates": "شهادات",
+    "lessonsUnit": "درسًا",
+    "completedCourse": "مكتمل",
+    "viewCertificate": "عرض الشهادة",
+    "continueFromLesson": "أكمل من الدرس {number}",
+    "emptyTitle": "لسه ما سجلتش في أي كورس",
+    "emptyHint": "تصفح الكورسات وسجّل في أول كورس لك، وسيظهر هنا مع تقدمك درسًا بدرس.",
+    "browseCourses": "تصفح الكورسات"
   },
   "HomePage": {
     "eyebrow": "أكاديمية عربية للبرمجة والتقنية",

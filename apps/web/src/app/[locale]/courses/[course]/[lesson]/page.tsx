@@ -6,6 +6,7 @@ import { courseCatalog } from "@/data/course-catalog";
 import { CodePlayground } from "@/components/course/code-playground";
 import { CourseQuiz } from "@/components/course/course-quiz";
 import { LessonGateGuard } from "@/components/course/lesson-gate-guard";
+import { AutoEnroll } from "@/components/course/enroll-button";
 import { LessonSidebar } from "@/components/course/lesson-sidebar";
 import { LessonVideo } from "@/components/course/lesson-video";
 import {
@@ -112,6 +113,7 @@ export default async function CourseLessonPage({ params }: CourseLessonProps) {
 
   return (
     <div className="min-h-[calc(100vh-5rem)] bg-background">
+      <AutoEnroll courseSlug={course.slug} />
       <div className="border-b border-border bg-surface">
         <Container className="flex h-14 items-center justify-between gap-4">
           <Link

@@ -1,12 +1,12 @@
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/ui/container";
 import { ModuleRoadmap } from "@/components/course/module-roadmap";
 import { BilingualTitle } from "@/components/course/bilingual-title";
 import { LessonVideo } from "@/components/course/lesson-video";
 import { CourseIntroSummary } from "@/components/course/course-intro-summary";
 import { CapstoneSection } from "@/components/course/capstone-section";
+import { EnrollButton } from "@/components/course/enroll-button";
 import { CourseVersionCard } from "@/components/course/course-version-card";
 import { courseCatalog } from "@/data/course-catalog";
 import {
@@ -89,14 +89,10 @@ export default async function CourseRoadmapPage({
             locale={locale}
             slug={course.slug}
           />
-          {course.lessons[0] && (
-            <Link
-              className="mt-6 inline-flex rounded-md bg-primary px-5 py-3 text-sm font-bold text-white shadow-lg shadow-primary/20 hover:bg-primary-hover"
-              href={`/courses/${course.slug}/${course.lessons[0].slug}`}
-            >
-              {ar ? "ابدأ أول درس" : "Start first lesson"}
-            </Link>
-          )}
+          <EnrollButton
+            courseSlug={course.slug}
+            lessonSlugs={lessonsSummary.map((lesson) => lesson.slug)}
+          />
         </header>
 
         {introVideoId ? (

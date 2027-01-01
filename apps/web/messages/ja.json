@@ -274,7 +274,22 @@
     "taskTwo": "ユニットクイズを完了する",
     "taskThree": "ユニットプロジェクトを提出する",
     "certificate": "学術証明書",
-    "certificateHint": "レッスン、クイズ、最終プロジェクトを完了すると取得できます。"
+    "certificateHint": "レッスン、クイズ、最終プロジェクトを完了すると取得できます。",
+    "myCourses": "My courses",
+    "enrollFree": "Enroll free",
+    "enrollNote": "Enrolling adds the course to your dashboard — lessons are always open to browse",
+    "enrolled": "You are enrolled in this course",
+    "continueLearning": "Continue learning",
+    "unenroll": "Unenroll",
+    "enrolledCourses": "Enrolled courses",
+    "certificates": "Certificates",
+    "lessonsUnit": "lessons",
+    "completedCourse": "Completed",
+    "viewCertificate": "View certificate",
+    "continueFromLesson": "Continue from lesson {number}",
+    "emptyTitle": "You have not enrolled in any course yet",
+    "emptyHint": "Browse the courses and enroll in your first one; it will appear here with your lesson-by-lesson progress.",
+    "browseCourses": "Browse courses"
   },
   "HomePage": {
     "eyebrow": "プログラミングとテクノロジーのための、アラビア語を第一言語とするアカデミー",
