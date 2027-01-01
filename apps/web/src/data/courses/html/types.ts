@@ -1,7 +1,9 @@
 import type {
   GlossaryTerm,
   LessonCallout,
+  LessonCommonMistake,
   LessonExercise,
+  LessonMicroCheck,
   LessonQuizQuestion,
   LessonTable,
   LocalizedList,
@@ -30,6 +32,8 @@ export type HtmlLesson = {
   pitfalls?: LessonCallout[];
   exercise: LocalizedText;
   exercises?: LessonExercise[];
+  commonMistakes?: LessonCommonMistake[];
+  microCheck?: LessonMicroCheck;
   takeaways?: LocalizedList;
   glossary?: GlossaryTerm[];
   playgroundCode?: string;

@@ -2,11 +2,11 @@ import type { CourseLesson } from "@/data/course-types";
 
 export const gitGithubUnit1Part1Lessons: CourseLesson[] = [
   {
-    slug: "git-mental-model-objects",
+    slug: "git-mental-model-objects-deep-dive",
     titleAr:
-      "النموذج الذهني لـ`Git`: لقطات لا فروق، وكائنات `Blob` و`Tree` و`Commit` و`Tag`، والمناطق الثلاث",
+      "غوص عميق اختياري: النموذج الذهني لـ`Git`: لقطات لا فروق، وكائنات `Blob` و`Tree` و`Commit` و`Tag`، والمناطق الثلاث",
     titleEn:
-      "The Git mental model: snapshots not diffs, blob/tree/commit/tag objects, and the three areas",
+      "Optional deep dive: the Git mental model: snapshots not diffs, blob/tree/commit/tag objects, and the three areas",
     summaryAr:
       "مدخل دورة `Git` و`GitHub` في المسار الموجّه، وموضعها صريح منذ الدرس الأول: تأتي بعد أساسيات `HTML` و`CSS` و`JavaScript`، وقبل أي مشروع فريقي أو دورة إطار عمل، لأن كل دورة لاحقة في المنصة ستفترض أنك تحفظ عملك في مستودع (`Repository`) وتسترجعه وتشاركه. الأداة صالحة من اليوم الأول في كل دورة تالية: مشروعك التدريبي الصغير نفسه يستحق تاريخًا. نبني هنا النموذج الذهني الذي يفسّر كل أمر لاحق: ‏`Git` لا يحفظ فروقًا (`Diffs`) بين إصدارات الملفات كما تفعل أنظمة قديمة، بل لقطات (`Snapshots`) كاملة لحالة المشروع، مخزّنة في قاعدة كائنات موجّهة بالمحتوى (`Content-Addressable`) من أربعة أنواع: `Blob` لمحتوى ملف، و`Tree` لمجلد، و`Commit` للقطة مع أبويها ورسالتها، و`Tag` لعلامة إصدار. ونفكك مجلد `.git` من الداخل، ونميّز المناطق الثلاث التي يعيش فيها عملك: شجرة العمل (`Working Tree`) ومنطقة التحضير (`Index`/`Staging Area`) و`HEAD`، لأن تسعين بالمئة من حيرة المبتدئين هي سؤال واحد: أين توجد نسختي الآن، وأي أمر ينقلها إلى أين؟",
     summaryEn:

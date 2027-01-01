@@ -2,11 +2,11 @@ import type { CourseLesson } from "@/data/course-types";
 
 export const sqlUnit1Part1Lessons: CourseLesson[] = [
   {
-    slug: "relational-model-and-sqlite",
+    slug: "relational-model-and-sqlite-deep-dive",
     titleAr:
-      "النموذج العلائقي (Relational Model) وSQLite عمليًا: جداول (Tables) ومفاتيح (Keys) وقاعدة متجر",
+      "غوص عميق اختياري: النموذج العلائقي (Relational Model) وSQLite عمليًا: جداول (Tables) ومفاتيح (Keys) وقاعدة متجر",
     titleEn:
-      "The relational model and hands-on SQLite: tables, keys, and a store database",
+      "Optional deep dive: the relational model and hands-on SQLite: tables, keys, and a store database",
     summaryAr:
       "مدخل كورس أساسيات SQL وأول كورسات مجال البيانات والذكاء الاصطناعي. SQL لغة تصريحية: تصف النتيجة التي تريدها لا خطوات الوصول إليها، وقاعدة البيانات العلائقية تنظّم البيانات في جداول مترابطة بمفاتيح. نبني قاعدة متجر حقيقية بـSQLite — عملاء ومنتجات وطلبات وبنود طلب — ونرافقها طوال الكورس، لأن كل درس لاحق يستعلم عنها أو يطوّرها.",
     summaryEn:

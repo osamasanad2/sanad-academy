@@ -2,9 +2,9 @@ import type { CourseLesson } from "@/data/course-types";
 
 export const jsUnit1Part1: CourseLesson[] = [
   {
-    slug: "js-basics",
-    titleAr: "البداية الجامعية في JavaScript: أساسيات البرمجة، التثبيت، Hello World، المتغيرات والأنواع",
-    titleEn: "University start in JavaScript: programming basics, installation, Hello World, variables and types",
+    slug: "js-basics-deep-dive",
+    titleAr: "غوص عميق اختياري: البداية الجامعية في JavaScript: أساسيات البرمجة، التثبيت، Hello World، المتغيرات والأنواع",
+    titleEn: "Optional deep dive: university start in JavaScript: programming basics, installation, Hello World, variables and types",
     summaryAr:
       "رحلة الشيفرة داخل المحرّك (التحليل، مرحلة الإنشاء ثم التنفيذ)، الأنواع الثمانية، غرائب `typeof`، الفرق الدقيق بين `var` و`let` و`const`، الـ Hoisting والمنطقة الميتة الزمنية (TDZ)، الوضع الصارم، التسمية، وقوالب النصوص.",
     summaryEn:

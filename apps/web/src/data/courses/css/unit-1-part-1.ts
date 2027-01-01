@@ -3,8 +3,8 @@ import type { CourseLesson } from "@/data/course-types";
 export const cssUnit1Part1: CourseLesson[] = [
   {
     slug: "css-fundamentals",
-    titleAr: "أساسيات CSS ومسار تصيير المتصفح (CSSOM وRender Tree)",
-    titleEn: "CSS fundamentals and the browser rendering pipeline",
+    titleAr: "أول خطواتك في CSS: لوّن صفحتك وغيّر شكلها",
+    titleEn: "Your first CSS steps: color and shape your page",
     summaryAr:
       "فهم لغة أوراق الأنماط المتتالية (CSS) من الداخل: بنية القاعدة والتصريحات، طرق الربط الثلاث، وكيف يدمج المتصفح شجرة DOM مع CSSOM لبناء Render Tree ورسم البكسلات على الشاشة.",
     summaryEn:
