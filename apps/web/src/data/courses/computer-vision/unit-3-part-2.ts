@@ -71,7 +71,7 @@ export const computerVisionUnit3Part2Lessons: CourseLesson[] = [
             ar: "PSI يقيس زحف توزيع سطوع بين مرجع وإنتاج.",
             en: "PSI measures brightness distribution shift between reference and production.",
           },
-          expectedOutput: "brightness PSI: 0.412",
+          expectedOutput: "brightness PSI: 1.064",
         },
         table: {
           title: {
@@ -169,7 +169,7 @@ export const computerVisionUnit3Part2Lessons: CourseLesson[] = [
             en: "Uncertain selection for learning, random for honest measurement.",
           },
           expectedOutput:
-            "label uncertain: 200 random reference: 200\nuncertain mean conf: 0.512",
+            "label uncertain: 200 random reference: 200\nuncertain mean conf: 0.506",
         },
         callout: {
           kind: "tip",
@@ -997,7 +997,7 @@ export const computerVisionUnit3Part2Lessons: CourseLesson[] = [
             en: "Stages with acceptance gates prevent ambiguity accumulating to project end.",
           },
           expectedOutput:
-            "1 spec_baseline gate: measurable spec + baseline score\n2 data_labeling gate: provenance + agreement + leak-free splits",
+            "1 spec_baseline gate: measurable spec + baseline score\n2 data_labeling gate: provenance + agreement + leak-free splits\n3 model_comparison gate: accuracy/latency/size on target hardware\n4 slice_eval gate: context slices + robustness + privacy review\n5 deploy_monitor gate: parity export + drift dashboard + rollback\n6 report_demo gate: honest report + live unseen-data demo",
         },
         callout: {
           kind: "tip",

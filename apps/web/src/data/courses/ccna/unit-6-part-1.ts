@@ -12,7 +12,7 @@ export const ccnaUnit6Part1Lessons: CourseLesson[] = [
       "From device-by-device config to centrally managed network: automation operational impact, control/data/management planes, SDN controller northbound/southbound interfaces, DNA Center/SD-WAN/ACI recognition, when automation helps versus complicates.",
     duration: "75 دقيقة",
     source:
-      "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
+      "https://www.rfc-editor.org/rfc/rfc8040",
     prerequisitesAr: ["وحدات سابقة كاملة خصوصًا إدارة ومراقبة."],
     prerequisitesEn: ["Full previous units especially management/monitoring."],
     objectivesAr: [
@@ -207,6 +207,31 @@ export const ccnaUnit6Part1Lessons: CourseLesson[] = [
             ar: "امتياز واسع بلا حماية ومراقبة خطر مركزي جديد.",
             en: "Broad privilege unprotected/unmonitored new central risk.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "طائرات تحكم وبيانات بمثال قرار توجيه واحد",
+          en: "Control and data planes through one routing decision",
+        },
+        paragraphs: {
+          ar: [
+            "كل موجه يعمل بطائرتين: طائرة تحكم تقرر — بروتوكولات توجيه تبني جدولًا — وطائرة بيانات تنفذ بسرعة بتمرير كل حزمة بحسب الجدول. SDN يركّز قرار التحكم في وحدة تحكم ترى الشبكة كلها وتبرمج الأجهزة بواجهات جنوبية، وتطبيقات فوقها بواجهات شمالية تطلب سياسة بلغة عمل: «اعزل الضيوف» بدل أوامر لكل جهاز. في الكود قرار توجيه مبسّط: جدول يختار منفذًا بحسب وجهة، وهو طائرة بيانات تنفذ قرارًا اتخذته طائرة تحكم.",
+            "ومخاطرة الأتمتة أنها تنفذ الخطأ بسرعة الشبكة كلها: قالب خاطئ يدفع لمئة جهاز في دقيقة. ضبطها بمراحل: مختبر، ثم جهاز واحد، ثم مجموعة صغيرة، ثم تعميم، مع تراجع آلي عند فشل فحص صحة، وسجل تغيير بمالك وسبب. وأتمتة بلا مصدر حقيقة واحد — بيانات شبكة موثقة — تؤتمت الفوضى. ابدأ بمهام قراءة آمنة كجرد وفحص امتثال، ثم تغييرات صغيرة قابلة للتراجع، فتثبت الثقة قبل دفعات كبيرة.",
+          ],
+          en: [
+            "Every router works in two planes: a control plane deciding — routing protocols building a table — and a data plane executing fast, forwarding each packet by the table. SDN centralizes control decision in a controller seeing the whole network, programming devices via southbound interfaces, with applications above via northbound interfaces requesting policy in business language: 'isolate guests' instead of commands per device. The code's miniature routing decision: a table choosing a port by destination, a data plane executing a control-plane decision.",
+            "Automation's risk is executing error at whole-network speed: a wrong template pushes to a hundred devices in a minute. Control it in stages: lab, then one device, then a small group, then general rollout, with automatic rollback on health-check failure and a change log with owner and reason. Automation without a single source of truth — documented network data — automates chaos. Start with safe read tasks like inventory and compliance checks, then small reversible changes, proving trust before large pushes.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "table = {\"10.1.5.0/24\": \"Gi0/1\", \"10.2.0.0/16\": \"Gi0/2\", \"0.0.0.0/0\": \"Gi0/0\"}\nimport ipaddress\ndef forward(dst):\n    best, port = -1, None\n    for net, p in table.items():\n        n = ipaddress.ip_network(net)\n        if ipaddress.ip_address(dst) in n and n.prefixlen > best:\n            best, port = n.prefixlen, p\n    return port\nfor dst in [\"10.1.5.7\", \"10.2.9.9\", \"8.8.8.8\"]:\n    print(dst, \"->\", forward(dst))",
+          explanation: {
+            ar: "أطول بادئة مطابقة تختار منفذ الخروج لكل وجهة، وهو تنفيذ طائرة البيانات لقرار جدول بنته طائرة التحكم.",
+            en: "Longest-prefix match chooses the exit port per destination, the data plane executing a table decision the control plane built.",
+          },
+          expectedOutput: "10.1.5.7 -> Gi0/1\n10.2.9.9 -> Gi0/2\n8.8.8.8 -> Gi0/0",
         },
       },
     ],
@@ -442,7 +467,7 @@ export const ccnaUnit6Part1Lessons: CourseLesson[] = [
       "Network managed structured web requests: REST resources/URLs, GET/POST/PUT/PATCH/DELETE CRUD verbs, status codes, headers/token authentication, network-controller read/safe-modify request examples.",
     duration: "75 دقيقة",
     source:
-      "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
+      "https://www.rfc-editor.org/rfc/rfc9110",
     prerequisitesAr: ["درس أتمتة وSDN سابق ومعرفة HTTP أساسيات شبكات."],
     prerequisitesEn: ["Previous automation/SDN and networking HTTP basics."],
     objectivesAr: [
@@ -705,6 +730,31 @@ export const ccnaUnit6Part1Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "رموز حالة REST: اقرأ الرد قبل جسمه",
+          en: "REST status codes: read the response before its body",
+        },
+        paragraphs: {
+          ar: [
+            "واجهة REST تتكلم برموز حالة قبل أجسام JSON: نجاح قراءة 200، وإنشاء 201، وطلب خاطئ الصياغة 400، ومصادقة مفقودة 401، وصلاحية مرفوضة 403، وغير موجود 404، وصراع حالة 409، وحد معدل 429، وخطأ خادم 500. في الكود تصنيف ردود بقرار تالٍ لكل رمز؛ الخلط بين 401 و403 يضيّع تشخيصًا: الأول «من أنت؟» والثاني «أعرفك ولا يحق لك». و429 يطلب انتظارًا لا إعادة فورية تفاقم الحمل.",
+            "وعمليات CRUD بأفعال HTTP: قراءة GET لا تغيّر حالة أبدًا، وإنشاء POST، وتحديث كامل PUT وجزئي PATCH، وحذف DELETE. تعديل سياسة شبكة عبر API يعامل كتغيير إنتاج: اقرأ الحالة الحالية أولًا، وعدّل أصغر تغيير، وتحقق بقراءة لاحقة، وسجّل من ومتى وماذا. ومصادقة برموز قصيرة العمر وصلاحيات أقل، وحدود معدل تحمي وحدة التحكم من سكربت هائج. API قوي بلا ضبط صلاحيات باب إدارة جديد بلا حارس.",
+          ],
+          en: [
+            "A REST interface speaks in status codes before JSON bodies: read success 200, creation 201, malformed request 400, missing authentication 401, refused authorization 403, not found 404, state conflict 409, rate limit 429, server error 500. The code classifies responses with a next decision per code; confusing 401 and 403 wastes diagnosis: the first is 'who are you?' and the second 'I know you and you may not'. And 429 asks for waiting, not immediate retry worsening load.",
+            "CRUD operations with HTTP verbs: GET reading never changes state, POST creation, PUT full update and PATCH partial, DELETE removal. Changing network policy via API is treated as a production change: read current state first, make the smallest change, verify with a later read, and log who, when, and what. Authentication with short-lived tokens and least privilege, and rate limits protecting the controller from a runaway script. A powerful API without permission control is a new management door without a guard.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "def next_step(status):\n    return {200: \"parse body\", 201: \"created, store id\",\n            400: \"fix request format\", 401: \"authenticate first\",\n            403: \"authenticated but not allowed\",\n            404: \"check id/path\", 429: \"wait, then retry with backoff\",\n            500: \"server fault, log and escalate\"}.get(status, \"unknown\")\nfor s in [200, 401, 403, 429, 500]:\n    print(s, \"->\", next_step(s))",
+          explanation: {
+            ar: "كل رمز حالة يقود قرارًا تاليًا مختلفًا، والتمييز بين مصادقة مفقودة وصلاحية مرفوضة يوفر دورات تشخيص كاملة.",
+            en: "Each status code leads to a different next decision, and distinguishing missing authentication from refused authorization saves whole diagnosis cycles.",
+          },
+          expectedOutput: "200 -> parse body\n401 -> authenticate first\n403 -> authenticated but not allowed\n429 -> wait, then retry with backoff\n500 -> server fault, log and escalate",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -907,7 +957,7 @@ export const ccnaUnit6Part1Lessons: CourseLesson[] = [
       "Automation common language structured data: JSON objects/arrays/types, YAML indentation/lists/maps, XML tags/attributes, conversion/schema validation/syntax errors, network device/VLAN/policy data practical examples.",
     duration: "75 دقيقة",
     source:
-      "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
+      "https://www.rfc-editor.org/rfc/rfc8259",
     prerequisitesAr: ["درس REST APIs سابق."],
     prerequisitesEn: ["Previous REST APIs lesson."],
     objectivesAr: [
@@ -1087,6 +1137,31 @@ export const ccnaUnit6Part1Lessons: CourseLesson[] = [
             ar: "مرجع اسم سر خزنة لا قيمة منشورة.",
             en: "Vault secret name reference not published value.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "بيانات VLAN بثلاث صيغ وتحقق قبل الدفع",
+          en: "VLAN data in three formats, validated before pushing",
+        },
+        paragraphs: {
+          ar: [
+            "نفس معلومة شبكة — VLAN رقم 10 اسمها موظفون — تُكتب JSON بأقواس وفواصل صارمة للآلات، وYAML بمسافات بادئة مقروءة للبشر وحساسة لخطأ مسافة واحدة، وXML بوسوم مطولة لأنظمة قديمة. في الكود قراءة JSON وتحقق من حقول وأنواع ومدى قبل أي دفع لجهاز؛ بيانات غير متحقق منها تصل جهازًا إنتاجيًا خطأً بسرعة أتمتة. تحقق دائمًا: حقول لازمة موجودة، وأنواع صحيحة، وقيم ضمن مدى كرقم VLAN بين 1 و4094، ولا حقول زائدة مجهولة.",
+            "ومصدر حقيقة واحد لبيانات الشبكة — ملف أو قاعدة موثقة بإصدارات Git — يولّد تهيئات كل الأجهزة، بدل نسخ يدوية تتباعد. تغيير يراجع كطلب سحب بفروق واضحة قبل دفعه، فيرى مراجع أن VLAN جديدة أضيفت لا أن مئة سطر تغيرت بلا تفسير. وأخطاء صياغة شائعة: فاصلة زائدة في JSON، ومسافة بادئة خاطئة في YAML، وقيم نصية مكان أرقام. محلل صارم وتحقق مخطط قبل الدفع يحولان هذه من أعطال إنتاج إلى أخطاء بناء رخيصة.",
+          ],
+          en: [
+            "The same network fact — VLAN 10 named employees — is written in JSON with strict braces and commas for machines, YAML with human-readable indentation sensitive to one space error, and XML with verbose tags for legacy systems. The code reads JSON and validates fields, types, and ranges before any device push; unvalidated data reaching a production device is error at automation speed. Always validate: required fields present, correct types, values in range like VLAN id between 1 and 4094, and no unknown extra fields.",
+            "A single source of truth for network data — a versioned file or database in Git — generates every device's configuration, instead of manual copies diverging. A change is reviewed as a pull request with clear diffs before pushing, so a reviewer sees a new VLAN added, not a hundred lines changed unexplained. Common syntax errors: trailing comma in JSON, wrong indentation in YAML, text values where numbers belong. A strict parser and schema validation before pushing turn these from production outages into cheap build errors.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "import json\n\nraw = '{\"vlan_id\": 10, \"name\": \"employees\", \"subnet\": \"10.1.10.0/24\"}'\ndata = json.loads(raw)\nassert isinstance(data[\"vlan_id\"], int) and 1 <= data[\"vlan_id\"] <= 4094\nassert data[\"name\"].isalpha()\nprint(\"valid VLAN:\", data)\nbad = json.loads('{\"vlan_id\": 5000, \"name\": \"x\"}')\nprint(\"vlan 5000 in range:\", 1 <= bad[\"vlan_id\"] <= 4094)",
+          explanation: {
+            ar: "قراءة JSON مع تحقق نوع ومدى يقبل VLAN صحيحة ويرفض رقمًا خارج 1-4094 قبل أن يصل أي جهاز.",
+            en: "Reading JSON with type and range validation accepts a correct VLAN and rejects an id outside 1-4094 before reaching any device.",
+          },
+          expectedOutput: "valid VLAN: {'vlan_id': 10, 'name': 'employees', 'subnet': '10.1.10.0/24'}\nvlan 5000 in range: False",
         },
       },
     ],
@@ -1303,7 +1378,7 @@ export const ccnaUnit6Part1Lessons: CourseLesson[] = [
       "Network config as reviewable repeatable code: agentless Ansible SSH network modules/inventory/Jinja2 templates/variables, desired state/idempotency no change on repeat, Puppet/Chef/Terraform role comparison, safe staged rollout.",
     duration: "75 دقيقة",
     source:
-      "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
+      "https://docs.ansible.com/ansible/latest/getting_started/index.html",
     prerequisitesAr: ["دروس YAML وأتمتة وSSH سابقة."],
     prerequisitesEn: ["Previous YAML/automation/SSH lessons."],
     objectivesAr: [
@@ -1499,6 +1574,31 @@ export const ccnaUnit6Part1Lessons: CourseLesson[] = [
             ar: "Idempotency مكسورة قالب/وحدة تحتاج إصلاحًا قبل توسع.",
             en: "Broken idempotency template/module fix before scale.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "Idempotency بيدك: تشغيل ثانٍ بلا تغيير",
+          en: "Idempotency by hand: a second run with no change",
+        },
+        paragraphs: {
+          ar: [
+            "خاصية Idempotency تعني أن تطبيق نفس الحالة المطلوبة مرتين يعطي نتيجة مرة واحدة: تشغيل Playbook ثانٍ يقرر «لا تغيير» بدل إعادة إنشاء أو كسر. في الكود محاكاة بسيطة: حالة حالية تقارن بمطلوبة، فتُنشأ الناقصة فقط، والتشغيل الثاني صفر تغييرات. هذه الخاصية تجعل الأتمتة آمنة للجدولة والمراجعة؛ سكربت يضيف سطرًا كل تشغيل يراكم فوضى، وحالة مطلوبة معلنة تتقارب دائمًا لنفس النقطة.",
+            "ونشر مرحلي يحمي الإنتاج: مجموعة تجريبية صغيرة، فحص صحة آلي، ثم تعميم، وتراجع جاهز بإصدار تهيئة سابق. متغيرات لكل موقع وقوالب تولّد تهيئة جهاز من بيانات مصدر الحقيقة، وأسرار في خزنة مشفرة لا في ملفات نصية داخل Git. وكل تشغيل بسجل: ماذا تغير على أي جهاز ومتى وبيد من. إدارة تهيئة ناضجة تجعل سؤال «لماذا هذا الجهاز مختلف؟» قابلًا للإجابة بفروق إصدارات، لا بذاكرة مهندس غائب.",
+          ],
+          en: [
+            "Idempotency means applying the same desired state twice gives the result of once: a second playbook run reports 'no change' instead of recreating or breaking. The code's simple simulation: current state compared with desired, only missing items created, second run zero changes. This property makes automation safe to schedule and review; a script adding a line every run accumulates chaos, while declared desired state always converges to the same point.",
+            "Staged rollout protects production: a small pilot group, automated health check, then general rollout, with rollback ready via a previous configuration version. Per-site variables and templates generate device configuration from source-of-truth data, and secrets live in an encrypted vault, not text files in Git. Every run is logged: what changed on which device, when, and by whom. Mature configuration management makes 'why is this device different?' answerable by version diffs, not an absent engineer's memory.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "current = {10: \"employees\", 20: \"voice\"}\ndesired = {10: \"employees\", 20: \"voice\", 30: \"guests\"}\n\ndef apply(current, desired):\n    changes = []\n    for vid, name in desired.items():\n        if current.get(vid) != name:\n            current[vid] = name\n            changes.append(f\"vlan {vid} {name}\")\n    return changes\n\nprint(\"run 1:\", apply(current, desired))\nprint(\"run 2:\", apply(current, desired), \"(idempotent)\")",
+          explanation: {
+            ar: "التشغيل الأول ينشئ VLAN الناقصة فقط، والثاني صفر تغييرات، فتثبت Idempotency عمليًا لا تعريفًا.",
+            en: "The first run creates only the missing VLAN and the second zero changes, proving idempotency practically, not definitionally.",
+          },
+          expectedOutput: "run 1: ['vlan 30 guests']\nrun 2: [] (idempotent)",
         },
       },
     ],

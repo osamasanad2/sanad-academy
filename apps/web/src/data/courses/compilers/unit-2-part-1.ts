@@ -171,7 +171,7 @@ export const compilersUnit2Part1Lessons: CourseLesson[] = [
             ar: "سهم راجع واحد يصنع حلقة في الرسم.",
             en: "One back edge makes a loop in the graph.",
           },
-          expectedOutput: "entry  -> ['cond']",
+          expectedOutput: "entry  -> ['cond']\ncond   -> ['body', 'exit']\nbody   -> ['cond']\nexit   -> []\nback edge body->cond makes the loop",
         },
         callout: {
           kind: "tip",
@@ -623,7 +623,7 @@ export const compilersUnit2Part1Lessons: CourseLesson[] = [
             en: "The escape question: who can reach the object after its creator returns?",
           },
           expectedOutput:
-            "local temp list, summed and dropped        -> stack / registers",
+            "local temp list, summed and dropped        -> stack / registers\nreturned list                              -> heap (escapes to caller)\ncaptured by returned closure               -> heap environment\nstored into a global registry              -> heap (global reach)",
         },
         callout: {
           kind: "tip",
@@ -983,7 +983,7 @@ export const compilersUnit2Part1Lessons: CourseLesson[] = [
             ar: "الاتحاد عند الدمج يجمع تعريفات المسارات.",
             en: "Union at the merge gathers path definitions.",
           },
-          expectedOutput: "reaching merge: ['x2', 'x3', 'y1']",
+          expectedOutput: "reaching merge: ['x2', 'x3', 'y1']\nx may come from x2 or x3; y only from y1",
         },
         table: {
           title: {
@@ -1056,7 +1056,7 @@ export const compilersUnit2Part1Lessons: CourseLesson[] = [
             ar: "قائمة العمل تعيد معالجة الأسلاف عند كل تغير حتى الاستقرار.",
             en: "The worklist reprocesses predecessors on each change until stable.",
           },
-          expectedOutput: "cond live-in: ['a', 'i', 'n', 'sum']",
+          expectedOutput: "entry live-in: ['a', 'n']\ncond live-in: ['a', 'i', 'n', 'sum']\nbody live-in: ['a', 'i', 'n', 'sum']\nexit live-in: ['sum']",
         },
         callout: {
           kind: "tip",
@@ -1094,7 +1094,7 @@ export const compilersUnit2Part1Lessons: CourseLesson[] = [
             en: "Every optimization is a proven fact plus a safe decision.",
           },
           expectedOutput:
-            "t = a * b  (t never used after)            -> delete: dead assignment",
+            "t = a * b  (t never used after)            -> delete: dead assignment\nx = 5; y = x + 1  (only def reaches)       -> fold: y = 6\na*b computed, no writes since              -> reuse: available expression\nvar live across a call                     -> keep in callee-saved register or spill",
         },
         callout: {
           kind: "warning",
@@ -1406,7 +1406,7 @@ export const compilersUnit2Part1Lessons: CourseLesson[] = [
             ar: "سلسلة طي وانتشار تنهار بالكتلة كلها لثابت واحد.",
             en: "A folding and propagation chain collapses the whole block to one constant.",
           },
-          expectedOutput: "x = 2*3  ->  6",
+          expectedOutput: "x = 2*3  ->  6\ny = x+1  ->  7\nz = y*2  ->  14\nw = z+0  ->  14\nonly w used: whole block folds to w = 14",
         },
         table: {
           title: {
@@ -1503,7 +1503,7 @@ export const compilersUnit2Part1Lessons: CourseLesson[] = [
             ar: "أرقام القيمة تساوي التبادلي وتفرق غير التبادلي.",
             en: "Value numbers equate commutative forms and distinguish non-commutative ones.",
           },
-          expectedOutput: "a+b -> v1",
+          expectedOutput: "a+b -> v1\nb+a -> v1 (same value: reuse)\na-b -> v2\nb-a -> v3 (different: subtraction not commutative)",
         },
         callout: {
           kind: "tip",
@@ -1540,7 +1540,7 @@ export const compilersUnit2Part1Lessons: CourseLesson[] = [
             ar: "حدود العائم تمنع تحويلات تبدو بديهية رياضيًا.",
             en: "Float limits forbid transforms that look mathematically obvious.",
           },
-          expectedOutput: "(1e16 + 1) - 1e16 = 0.0",
+          expectedOutput: "(1e16 + 1) - 1e16 = 0.0\n1e16 + (1 - 1e16) = 0.0\nreassociation changes the result: no silent float reordering\ninf * 0 = nan (x*0 -> 0 would be wrong)",
         },
         callout: {
           kind: "warning",

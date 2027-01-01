@@ -86,6 +86,87 @@ export const cUnit2Part2Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        "title": {
+          "ar": "تطبيق عملي: مصفوفة بحجم يقرره المستخدم وقت التشغيل",
+          "en": "Hands-on: an array whose size the user decides at runtime"
+        },
+        "paragraphs": {
+          "ar": [
+            "الذاكرة الديناميكية (Dynamic Memory) ذاكرة تطلبها من الكومة (Heap) وقت التشغيل بحجم لا تعرفه عند كتابة البرنامج، وتحرّرها بنفسك عند الانتهاء. تخيّل برنامج درجات لا يعرف عدد الطلاب إلا حين يسأل المستخدم. المصفوفة العادية حجمها ثابت في الشيفرة، أما malloc فيحجز الحجم المطلوب فعلًا.",
+            "سطرًا سطرًا: malloc(n * sizeof(int)) يحجز مكانًا لعدد n من الأعداد الصحيحة ويعيد عنوانه، أو NULL إن فشل الحجز. فحص NULL إلزامي قبل الاستخدام، فالكتابة عبر مؤشر فارغ تنهار بالبرنامج. الحلقة تملأ الخانات كما في المصفوفة العادية تمامًا، لأن grades[i] تعمل على العنوان المحجوز. وأخيرًا free(grades) يعيد الذاكرة للنظام؛ نسيانها تسريب (Leak) يتراكم في البرامج الطويلة، وتحريرها مرتين خطأ يفسد الذاكرة. كل malloc يقابله free واحد، هذه هي القاعدة."
+          ],
+          "en": [
+            "Dynamic memory is memory you request from the heap at runtime, in a size unknown when writing the program, and free yourself when done. Imagine a grades program that learns the student count only by asking the user. A normal array's size is fixed in code, while malloc reserves exactly the requested size.",
+            "Line by line: malloc(n * sizeof(int)) reserves space for n integers and returns its address, or NULL if allocation fails. Checking NULL is mandatory before use; writing through a null pointer crashes the program. The loop fills slots exactly as with a normal array, because grades[i] works on the reserved address. Finally free(grades) returns the memory to the system; forgetting it is a leak accumulating in long-running programs, and freeing twice corrupts memory. Every malloc is matched by exactly one free: that is the rule."
+          ]
+        },
+        "code": {
+          "language": "c",
+          "snippet": "#include <stdio.h>\n#include <stdlib.h>  // malloc وfree\n\nint main(void) {\n    int n = 4;  // عدد الطلاب، يقرره المستخدم عادة\n    int *grades = malloc(n * sizeof(int)); // حجز على الكومة\n    if (grades == NULL) return 1;          // فشل الحجز؟ توقف بأمان\n    for (int i = 0; i < n; i++) grades[i] = 80 + i * 5;\n    printf(\"last grade=%d\\n\", grades[n - 1]);\n    free(grades);  // إعادة الذاكرة: كل malloc يقابله free\n    return 0;\n}",
+          "explanation": {
+            "ar": "حجز بحجم وقت التشغيل مع فحص الفشل وتحرير واحد مقابل كل حجز.",
+            "en": "Runtime-sized allocation with failure checking and one free matching each allocation."
+          },
+          "expectedOutput": "last grade=95"
+        },
+        "table": {
+          "title": {
+            "ar": "جدول: المكدس مقابل الكومة",
+            "en": "Table: stack versus heap"
+          },
+          "headers": {
+            "ar": [
+              "الوجه",
+              "المكدس (Stack)",
+              "الكومة (Heap)"
+            ],
+            "en": [
+              "Aspect",
+              "Stack",
+              "Heap"
+            ]
+          },
+          "rows": [
+            {
+              "cellsAr": [
+                "الحجم",
+                "معروف عند الترجمة غالبًا",
+                "يُقرر وقت التشغيل"
+              ],
+              "cellsEn": [
+                "Size",
+                "Usually known at compile time",
+                "Decided at runtime"
+              ]
+            },
+            {
+              "cellsAr": [
+                "العمر",
+                "ينتهي بخروج الدالة",
+                "يبقى حتى free"
+              ],
+              "cellsEn": [
+                "Lifetime",
+                "Ends when the function returns",
+                "Lasts until free"
+              ]
+            },
+            {
+              "cellsAr": [
+                "من يحرّر",
+                "النظام تلقائيًا",
+                "أنت، مرة واحدة"
+              ],
+              "cellsEn": [
+                "Who frees",
+                "The system automatically",
+                "You, exactly once"
+              ]
+            }
+          ]
+        }
+      },
     ],
     pitfalls: [
       {
@@ -729,6 +810,17 @@ export const cUnit2Part2Lessons: CourseLesson[] = [
           ar: "بدل رسالة غامضة، perror تطبع سبب نظام التشغيل: لا ملف، لا صلاحية، قرص ممتلئ.",
           en: "Instead of a vague message, perror prints the OS reason: no file, no permission, disk full.",
         },
+      },
+      {
+        "kind": "security",
+        "title": {
+          "ar": "أمن وخصوصية: افحص نجاح فتح الملف وصلاحيات إنشائه",
+          "en": "Security and privacy: check file-open success and creation permissions"
+        },
+        "body": {
+          "ar": "فتح ملف دون فحص نتيجة fopen قد يكتب في مؤشر فارغ فينهار البرنامج، وإنشاء ملف حساس بصلاحيات واسعة يتيح لكل مستخدمي الجهاز قراءته. افحص النتيجة دائمًا، وأنشئ الملفات الحساسة بصلاحيات ضيقة منذ اللحظة الأولى لا بعد الكتابة، واحذر مسارات يتحكم بها المستخدم فقد تشير خارج المجلد المقصود. الملف باب، فاعرف من يملك مفتاحه.",
+          "en": "Opening a file without checking fopen's result may write through a null pointer and crash, and creating a sensitive file with wide permissions lets every user on the machine read it. Always check the result, create sensitive files with narrow permissions from the first moment rather than after writing, and beware user-controlled paths that may point outside the intended folder. A file is a door; know who holds its key."
+        }
       },
     ],
     exercises: [

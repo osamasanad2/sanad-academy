@@ -185,7 +185,7 @@ export const ccnaUnit6Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            '# بعد النسخ الاحتياطي والمراجعة ومرحلة الجهاز الواحد:\n# output = conn.send_config_set(commands)\n# verify = conn.send_command("show vlan brief")\n# if verified: conn.save_config()  # بعد النجاح فقط',
+            "# بعد النسخ الاحتياطي والمراجعة ومرحلة الجهاز الواحد:\n# output = conn.send_config_set(commands)\n# verify = conn.send_command(\"show vlan brief\")\n# if verified: conn.save_config()  # بعد النجاح فقط\nprint(\"بعد نسخ احتياطي ومراجعة وجهاز واحد:\")\nprint(\"دفع التهيئة ← show vlan brief للتحقق ← save_config عند النجاح فقط\")",
           expectedOutput: "بعد نسخ احتياطي ومراجعة وجهاز واحد:\nدفع التهيئة ← show vlan brief للتحقق ← save_config عند النجاح فقط",
           explanation: {
             ar: "دفع مرحلي تحقق حفظ بعد نجاح فقط تعليقًا مسؤولًا.",
@@ -202,6 +202,31 @@ export const ccnaUnit6Part2Lessons: CourseLesson[] = [
             ar: "مراجعة واختبار وسجل ومالك كأي تغيير شبكة.",
             en: "Review/test/log/owner like any network change.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "سكربت قراءة أولًا: جرد آمن قبل أي دفع",
+          en: "Read-first script: safe inventory before any push",
+        },
+        paragraphs: {
+          ar: [
+            "أتمتة شبكة مسؤولة تبدأ بقراءة فقط: اتصال SSH بمكتبة كNetmiko، أوامر show، تحليل مخرجات لبنية بيانات، وتقرير انحراف عن حالة مطلوبة، بلا أي تغيير. في الكود تحليل مخرجات VLAN نصية إلى قائمة منظمة وفحص وجود المطلوب؛ تحليل هش يعتمد مسافات قد ينكسر بتحديث نظام، ففضّل مخرجات منظمة JSON من واجهات حديثة متى توفرت، واختبر محللك على عينات محفوظة قبل الإنتاج.",
+            "ودفع تهيئة ببوابات: نسخة احتياطية قبل، تغيير أصغر ممكن، تحقق آلي بعد، وتراجع مكتوب مجرّب. وأسرار من متغيرات بيئة أو خزنة لا داخل سكربت يُرفع لمستودع. ومهلات وإعادة محاولة بتراجع أسي حتى لا يخنق سكربت هائج أجهزة بطيئة، وسجل لكل جهاز نجح أو فشل وسبب. سكربت يغيّر مئة جهاز بلا سجل ولا تراجع ليس أتمتة؛ هو حادث مجدول.",
+          ],
+          en: [
+            "Responsible network automation starts read-only: SSH connection with a library like Netmiko, show commands, parsing output into data structures, and a drift report against desired state, with no change at all. The code parses text VLAN output into an organized list and checks required presence; fragile parsing depending on spacing may break with an OS update, so prefer structured JSON output from modern interfaces when available, and test your parser on saved samples before production.",
+            "Pushing configuration has gates: backup before, smallest possible change, automated verification after, and written tested rollback. Secrets from environment variables or a vault, not inside a script uploaded to a repository. Timeouts and retry with exponential backoff so a runaway script does not choke slow devices, and a log per device succeeded or failed with reason. A script changing a hundred devices with no log and no rollback is not automation; it is a scheduled incident.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "output = \"\"\"VLAN Name        Status\n10   employees   active\n20   voice       active\n30   guests      active\"\"\"\nvlans = {}\nfor line in output.splitlines()[1:]:\n    vid, name, status = line.split()\n    vlans[int(vid)] = (name, status)\nprint(\"parsed:\", vlans)\nrequired = {10, 20, 30, 40}\nprint(\"missing required:\", sorted(required - set(vlans)))",
+          explanation: {
+            ar: "تحليل مخرجات show إلى قاموس منظم يكشف VLAN مطلوبة مفقودة بلا أي تغيير على الجهاز، وهو بدء أتمتة آمن.",
+            en: "Parsing show output into an organized dictionary reveals a missing required VLAN with no device change, a safe automation start.",
+          },
+          expectedOutput: "parsed: {10: ('employees', 'active'), 20: ('voice', 'active'), 30: ('guests', 'active')}\nmissing required: [40]",
         },
       },
     ],
@@ -635,6 +660,31 @@ export const ccnaUnit6Part2Lessons: CourseLesson[] = [
             ar: "امتحان 200-301 رسمي خطوة مستقلة حجز وهوية ورسوم.",
             en: "Official 200-301 independent booking/identity/fees step.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "خطة مراجعة امتحان بقياس لا بانطباع",
+          en: "Exam review plan by measurement, not impression",
+        },
+        paragraphs: {
+          ar: [
+            "جاهزية امتحان 200-301 تُقاس بمحاكاة موقوتة بظروف حقيقية ودرجات مجالات منفصلة، لا بشعور ألفة من إعادة قراءة. في الكود تتبع درجات مجالات عبر محاولات؛ مجال ضعيف ثابت كأتمتة عند ستين بالمئة يوجه أسبوعك التالي، بينما إعادة دراسة مجالات قوية مريحة تضيّع زمنًا. راجع كل خطأ بتصنيف: معرفة ناقصة، أو قراءة سؤال متسرعة، أو حساب عنوان، أو زمن؛ علاج كل صنف مختلف.",
+            "ومشروع شركة ختامي يجمع الكورس: تجزئة VLANs وتوجيه بينها، وDHCP وDNS، وNAT، وقوائم وصول، وSSH وAAA، ولاسلكي مفصول، وأتمتة قراءة. ازرع أعطالًا وشخّصها بطبقات بزمن مقاس؛ مهارة تشخيص تحت ضغط هي ما يختبره الامتحان والعمل معًا. وانتبه لإصدار الامتحان الحالي وتاريخ أي تحديث منهج من مصدر Cisco الرسمي عند التسجيل، فمناهج الشبكات تتطور وخطتك يجب أن تطابق نسختك. ادخل الامتحان بخطة زمن لكل سؤال وعلامة مراجعة، لا بأمل.",
+          ],
+          en: [
+            "Readiness for exam 200-301 is measured by timed simulation under real conditions with separate domain scores, not a feeling of familiarity from rereading. The code tracks domain scores across attempts; a persistently weak domain like automation at sixty percent directs your next week, while restudying comfortable strong domains wastes time. Review every mistake by class: missing knowledge, hasty question reading, addressing arithmetic, or time; each class has a different cure.",
+            "A capstone company project assembles the course: VLAN segmentation with inter-VLAN routing, DHCP and DNS, NAT, access lists, SSH and AAA, separated wireless, and read automation. Plant faults and diagnose them by layers with measured time; diagnosis skill under pressure is what exam and work both test. Mind the current exam version and any blueprint update date from Cisco's official source when registering, because network curricula evolve and your plan must match your version. Enter the exam with a time plan per question and a review flag, not hope.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "domains = {\"fundamentals\": 88, \"access\": 82, \"connectivity\": 79,\n           \"services\": 84, \"security\": 76, \"automation\": 61}\nfor name, score in sorted(domains.items(), key=lambda kv: kv[1]):\n    flag = \"  <-- study next\" if score < 75 else \"\"\n    print(f\"{name:14s} {score}%{flag}\")\nprint(\"average:\", round(sum(domains.values())/len(domains), 1))",
+          explanation: {
+            ar: "درجات المجالات المنفصلة توجه الدراسة لأضعف مجال بدل متوسط عام مريح يخفي ثغرة أتمتة واضحة.",
+            en: "Separate domain scores direct study to the weakest domain instead of a comfortable overall average hiding a clear automation gap.",
+          },
+          expectedOutput: "automation     61%  <-- study next\nsecurity       76%\nconnectivity   79%\naccess         82%\nservices       84%\nfundamentals   88%\naverage: 78.3",
         },
       },
     ],

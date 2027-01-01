@@ -12,7 +12,7 @@ export const ccnaUnit4Part2Lessons: CourseLesson[] = [
       "Closing exposed management door: plaintext Telnet vs encrypted SSH, RSA keys, domain/local user, VTY transport input ssh/source ACL, timeouts/attempt limits, verifying sessions/host fingerprint.",
     duration: "75 دقيقة",
     source:
-      "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
+      "https://www.rfc-editor.org/rfc/rfc4251",
     prerequisitesAr: ["دروس CLI وكلمات مرور سابقة وACL أمن يعمقها."],
     prerequisitesEn: ["CLI/password lessons; security ACL deepens."],
     objectivesAr: [
@@ -185,6 +185,31 @@ export const ccnaUnit4Part2Lessons: CourseLesson[] = [
             ar: "كلمة وحدة تحكم ومهلة وموقع فيزيائي مضبوط إدارة.",
             en: "Console password/timeout/controlled physical location management.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "قائمة إغلاق Telnet والتحول الآمن خطوة خطوة",
+          en: "Closing Telnet and switching safely, step by step",
+        },
+        paragraphs: {
+          ar: [
+            "Telnet يرسل كلمة المرور نصًا واضحًا يقرأه أي متنصت على الطريق، فإبقاؤه مفتوحًا بجانب SSH يلغي فائدة التشفير. التحول الآمن بترتيب لا يقفز: اسم مضيف ونطاق، توليد مفاتيح RSA بحجم كافٍ، مستخدم محلي بسر قوي أو AAA مركزي، خطوط VTY تقبل SSH فقط، ثم اختبار جلسة SSH جديدة قبل إغلاق جلستك الحالية حتى لا تحبس نفسك خارج الجهاز. في الكود قائمة فحص بسيطة؛ بند فاشل واحد يعني إدارة غير آمنة مهما بدا الباقي جيدًا.",
+            "وتشخيص رفض SSH بأسئلة مرتبة: هل يصل المنفذ 22؟ هل المفاتيح مولدة؟ هل خطوط VTY تسمح بـSSH؟ هل المستخدم موجود وسره صحيح؟ وهل إصدار SSH متوافق؟ وقيّد الإدارة بشبكة إدارة وقائمة وصول على VTY، فلا يدير الجهاز إلا من عناوين معلومة، وفعّل تسجيل دخول وخروج لتدقيق. إدارة آمنة ليست بروتوكولًا فقط؛ هي من يصل، وبأي إثبات، ومن أين، وبأي سجل.",
+          ],
+          en: [
+            "Telnet sends the password as clear text any eavesdropper on the path reads, so leaving it open beside SSH cancels encryption's benefit. Safe switching in an order that does not jump: hostname and domain, generating RSA keys of sufficient size, a local user with strong secret or central AAA, VTY lines accepting SSH only, then testing a new SSH session before closing your current one so you do not lock yourself out of the device. The code's simple checklist: one failed item means insecure management however good the rest looks.",
+            "Diagnosing SSH refusal with ordered questions: is port 22 reachable? Are keys generated? Do VTY lines allow SSH? Does the user exist with correct secret? Is the SSH version compatible? Restrict management to a management network with an access list on VTY, so only known addresses manage the device, and enable login/logout logging for audit. Secure management is not only a protocol; it is who reaches, with what proof, from where, and with what record.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "checks = {\n    \"hostname + domain set\": True,\n    \"RSA keys generated (>=2048) \": True,\n    \"VTY transport ssh only\": True,\n    \"Telnet disabled\": False,\n    \"management ACL on VTY\": True,\n    \"new SSH session tested before closing old\": True,\n}\nfor name, ok in checks.items():\n    print((\"PASS\" if ok else \"FAIL\"), name)\nprint(\"verdict:\", \"secure\" if all(checks.values()) else \"NOT secure yet\")",
+          explanation: {
+            ar: "قائمة فحص واحدة تكشف أن Telnet المفتوح وحده يبقي الإدارة غير آمنة رغم سلامة بقية البنود.",
+            en: "One checklist reveals that open Telnet alone keeps management insecure despite all other items passing.",
+          },
+          expectedOutput: "PASS hostname + domain set\nPASS RSA keys generated (>=2048) \nPASS VTY transport ssh only\nFAIL Telnet disabled\nPASS management ACL on VTY\nPASS new SSH session tested before closing old\nverdict: NOT secure yet",
         },
       },
     ],

@@ -13,7 +13,7 @@ export const ccnaUnit5Part1Lessons: CourseLesson[] = [
       "Network engineer's security map: CIA, threat/vulnerability/risk, DoS/spoofing/man-in-the-middle/malware/phishing attacks, attack surface, segmentation and Zero Trust, layered physical/logical/human mitigation on the company network.",
     duration: "80 دقيقة",
     source:
-      "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
+      "https://www.rfc-editor.org/rfc/rfc4949",
     prerequisitesAr: ["وحدات سابقة ومدخل أمن سيبراني يفيد ولا يشترط."],
     prerequisitesEn: [
       "Previous units; cybersecurity intro helpful not required.",
@@ -312,6 +312,31 @@ export const ccnaUnit5Part1Lessons: CourseLesson[] = [
           },
         },
       },
+      {
+        title: {
+          ar: "خريطة سطح هجوم شركة صغيرة بطبقات دفاع",
+          en: "Mapping a small company's attack surface with defense layers",
+        },
+        paragraphs: {
+          ar: [
+            "ارسم سطح هجومك قبل أن يرسمه مهاجم: إنترنت يصل لخادم ويب وبريد وVPN، ومستخدمون يصلون لخوادم ملفات، وضيوف لاسلكيون يجب ألا يصلوا لشيء داخلي، وإدارة أجهزة من شبكة إدارة فقط. كل سهم وصول يقابله تحكم: جدار وقوائم وصول بين المناطق، وتجزئة VLANs، ومصادقة قوية، وتحديثات، ونسخ احتياطي معزول. في الكود نموذج وصول بسيط يفحص سياسة: ضيف لخادم ملفات مرفوض، ومستخدم لويب مسموح، وإنترنت لإدارة مرفوض؛ سياسة تُختبر كوديًا لا تُتخيل.",
+            "ودفاع بطبقات يعني فشل طبقة لا يعني سقوط الكل: كلمة مرور مسروقة توقفها مصادقة ثنائية، وثغرة خادم ويب تحصرها تجزئة عن قاعدة البيانات، وبرمجية فدية على محطة لا تصل لنسخ معزولة. والبشر طبقة: تصيد ناجح يتجاوز جدرانًا، فتدريب وإبلاغ سهل وصلاحيات أقل امتياز. راجع الخريطة عند كل تغيير: خدمة جديدة منشورة سطح جديد، وحساب منسي باب قديم. أمن الشبكة عملية مراجعة مستمرة لا مشروع ينتهي.",
+          ],
+          en: [
+            "Draw your attack surface before an attacker does: internet reaching web server, mail, and VPN; users reaching file servers; wireless guests who must reach nothing internal; and device management from a management network only. Every access arrow meets a control: firewall and access lists between zones, VLAN segmentation, strong authentication, updates, and isolated backups. The code's simple access model tests policy: guest to file server denied, user to web allowed, internet to management denied; policy tested in code, not imagined.",
+            "Defense in layers means one layer failing does not mean all fall: a stolen password is stopped by two-factor authentication, a web server hole is contained by segmentation from the database, and ransomware on a workstation cannot reach isolated backups. Humans are a layer: successful phishing bypasses firewalls, so training, easy reporting, and least-privilege permissions. Review the map at every change: a newly published service is new surface, a forgotten account an old door. Network security is a continuous review process, not a project that ends.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "policy = {  # (source, destination) -> allowed?\n    (\"guest\", \"file-server\"): False,\n    (\"user\", \"web\"): True,\n    (\"internet\", \"management\"): False,\n    (\"internet\", \"web\"): True,\n    (\"user\", \"file-server\"): True,\n}\nfor (src, dst), allowed in policy.items():\n    print(f\"{src} -> {dst}: {'ALLOW' if allowed else 'DENY'}\")",
+          explanation: {
+            ar: "نموذج وصول صريح يختبر سياسة التجزئة: ضيف وإنترنت محصوران، ومستخدم يصل لعمله، فتظهر الفجوات قبل مهاجم.",
+            en: "An explicit access model tests segmentation policy: guest and internet confined, user reaching their work, so gaps appear before an attacker.",
+          },
+          expectedOutput: "guest -> file-server: DENY\nuser -> web: ALLOW\ninternet -> management: DENY\ninternet -> web: ALLOW\nuser -> file-server: ALLOW",
+        },
+      },
     ],
     pitfalls: [
       {
@@ -538,7 +563,7 @@ export const ccnaUnit5Part1Lessons: CourseLesson[] = [
       "Network device itself is target: strong hashed passwords, unneeded services off, banners/timeouts, local users/privilege roles, AAA authentication/authorization/accounting RADIUS/TACACS+, secure access copies, periodic hardening review.",
     duration: "75 دقيقة",
     source:
-      "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
+      "https://www.rfc-editor.org/rfc/rfc2865",
     prerequisitesAr: ["دروس SSH وCLI وكلمات مرور سابقة."],
     prerequisitesEn: ["Previous SSH/CLI/password lessons."],
     objectivesAr: [
@@ -727,6 +752,31 @@ export const ccnaUnit5Part1Lessons: CourseLesson[] = [
             ar: "باب شرعي سابق لشخص لم يعد مخولًا؛ تعطيل مركزي فوري مغادرة.",
             en: "Former legitimate door unauthorized person; immediate central disable on departure.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "تحصين جهاز بمراجعة آلية لقائمة فحص",
+          en: "Hardening a device with automated checklist review",
+        },
+        paragraphs: {
+          ar: [
+            "تحصين جهاز قائمة منضبطة: أسرار قوية مجزأة لا كلمات مرور واضحة في التهيئة، إيقاف خدمات غير لازمة، SSH فقط للإدارة مقيدًا بشبكة إدارة، مستويات امتياز بحسب الدور، تسجيل مركزي، ووقت متزامن، ونسخة تهيئة مؤرشفة. في الكود مراجعة آلية بسيطة لقائمة؛ قيمة الأتمتة أن المراجعة الدورية لا تعتمد ذاكرة مهندس، فانحراف إعداد واحد يظهر فورًا. ما لا يُراجع دوريًا يتراخى حتمًا مع تغييرات الطوارئ المنسية.",
+            "وAAA يفصل ثلاثة أسئلة: من أنت (مصادقة)، وماذا يحق لك (تخويل)، وماذا فعلت (محاسبة). مركزيته بخادم RADIUS أو TACACS+ تعني حسابًا واحدًا لكل الأجهزة وإلغاء فوريًا عند مغادرة موظف، وسجل أوامر للتدقيق. وخطط لسقوط الخادم المركزي: طريقة محلية احتياطية مقيدة حتى لا تُحبس خارج أجهزتك في عطل. وامتياز أقل: مهندس مراقبة يقرأ ولا يغيّر، ومهندس شبكة يغيّر بلا صلاحيات أمنية شاملة؛ فصل مهام يحمي من خطأ واختراق معًا.",
+          ],
+          en: [
+            "Device hardening is a disciplined list: strong hashed secrets, not clear passwords in configuration; disabling unneeded services; SSH-only management restricted to a management network; privilege levels by role; central logging; synchronized time; and archived configuration copies. The code's simple automated checklist review: automation's value is periodic review not depending on an engineer's memory, so one configuration drift appears immediately. What is not reviewed periodically inevitably slackens with forgotten emergency changes.",
+            "AAA separates three questions: who are you (authentication), what may you do (authorization), and what did you do (accounting). Centralizing with a RADIUS or TACACS+ server means one account for all devices, instant revocation when an employee leaves, and a command log for audit. Plan for the central server falling: a restricted local fallback method so you are not locked out of your devices during an outage. Least privilege: a monitoring engineer reads without changing, a network engineer changes without sweeping security rights; separation of duties protects against error and compromise together.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "device = {\n    \"enable secret hashed\": True,\n    \"unused services disabled\": True,\n    \"ssh only + mgmt ACL\": True,\n    \"central AAA with local fallback\": True,\n    \"logging to central server\": True,\n    \"config archived\": False,\n}\nfailed = [k for k, v in device.items() if not v]\nprint(\"passed:\", sum(device.values()), \"of\", len(device))\nprint(\"fix first:\", failed)",
+          explanation: {
+            ar: "مراجعة قائمة آلية تعد الناجح وتسمي الفاشل صراحة، فلا يختبئ بند منسي كأرشفة التهيئة خلف انطباع عام جيد.",
+            en: "Automated checklist review counts passes and names failures explicitly, so a forgotten item like config archiving does not hide behind a good general impression.",
+          },
+          expectedOutput: "passed: 5 of 6\nfix first: ['config archived']",
         },
       },
     ],
@@ -953,7 +1003,7 @@ export const ccnaUnit5Part1Lessons: CourseLesson[] = [
       "Written traffic policy in order: standard source-only and extended source/destination/protocol/port ACLs, wildcard calculations, final implicit deny, placement near source/destination, configuring department/server/management policies and diagnosing non-matching rules.",
     duration: "75 دقيقة",
     source:
-      "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
+      "https://www.rfc-editor.org/rfc/rfc1812",
     prerequisitesAr: ["دروس عنونة وVLAN وتوجيه وSSH سابقة."],
     prerequisitesEn: ["Previous addressing/VLAN/routing/SSH lessons."],
     objectivesAr: [
@@ -1137,6 +1187,31 @@ export const ccnaUnit5Part1Lessons: CourseLesson[] = [
             ar: "قاعدة لحظية قد تقطع إدارة/إنتاج؛ نافذة ونسخة وتراجع جاهز.",
             en: "Momentary rule can cut management/production; window/backup/rollback ready.",
           },
+        },
+      },
+      {
+        title: {
+          ar: "قناع معكوس بيدك: نطاق شبكة في سطر واحد",
+          en: "Wildcard mask by hand: a subnet range in one line",
+        },
+        paragraphs: {
+          ar: [
+            "القناع المعكوس (Wildcard) عكس قناع الشبكة: صفر يعني طابِق هذا البت، وواحد يعني تجاهله. شبكة ‎10.1.5.0/24‎ قناعها المعكوس ‎0.0.0.255‎ فيطابق أول ثلاث خانات ويتجاهل الأخيرة. في الكود حساب القناع من طول البادئة وفحص انتماء عناوين؛ لاحظ أن ‎10.1.6.7‎ خارج النطاق رغم قربه. وقناع معكوس غير متصل ك‎0.0.0.254‎ يطابق عناوين زوجية فقط، قوة خطرة إن لم تُقصد. احسب واختبر قبل التطبيق، فقائمة وصول خاطئة تقطع إدارة أو تفتح ما قصدت إغلاقه.",
+            "وموضع القائمة قرار: موسعة قريبة من المصدر لترشيح مبكر يوفر عرض نطاق، وقياسية قريبة من الوجهة لأنها لا تميز خدمة. وترتيب الأسطر من الأخص للأعم، ورفض ضمني أخير يصيد ما نسيته، فاختبر بسيناريوهات: مسموح مقصود يمر، وممنوع مقصود يُرفض، وإدارة تبقى واصلة. وعدّادات مطابقة كل سطر تخبرك أي قاعدة تعمل وأيها ميتة؛ قاعدة بلا مطابقات منذ شهور إما زائدة أو سياستك غير مطبقة كما تظن.",
+          ],
+          en: [
+            "A wildcard mask is the inverse of a subnet mask: zero means match this bit, one means ignore it. Network 10.1.5.0/24 has wildcard 0.0.0.255, matching the first three octets and ignoring the last. The code computes the mask from prefix length and tests address membership; notice 10.1.6.7 is outside despite closeness. A discontiguous wildcard like 0.0.0.254 matches only even addresses, a dangerous power if unintended. Compute and test before applying, because a wrong access list cuts management or opens what you meant to close.",
+            "List placement is a decision: extended close to source for early filtering saving bandwidth, standard close to destination because it does not distinguish services. Line order from most specific to general, with a final implicit deny catching what you forgot, so test with scenarios: intended allowed passes, intended denied is refused, and management stays reachable. Match counters per line tell you which rule works and which is dead; a rule with no matches for months is either redundant or your policy is not applied as you think.",
+          ],
+        },
+        code: {
+          language: "python",
+          snippet: "import ipaddress\n\nnet = ipaddress.ip_network(\"10.1.5.0/24\")\nwildcard = ipaddress.IPv4Address(int(net.hostmask))\nprint(\"network:\", net, \"wildcard:\", wildcard)\nfor ip in [\"10.1.5.7\", \"10.1.5.250\", \"10.1.6.7\"]:\n    print(ip, \"inside\" if ipaddress.ip_address(ip) in net else \"outside\")",
+          explanation: {
+            ar: "القناع المعكوس 0.0.0.255 يطابق شبكة /24 كاملة، وفحص الانتماء يميز داخل النطاق من خارجه القريب شكلًا.",
+            en: "Wildcard 0.0.0.255 matches a whole /24 network, and membership testing distinguishes inside the range from the similarly-shaped outside.",
+          },
+          expectedOutput: "network: 10.1.5.0/24 wildcard: 0.0.0.255\n10.1.5.7 inside\n10.1.5.250 inside\n10.1.6.7 outside",
         },
       },
     ],
@@ -1358,7 +1433,7 @@ export const ccnaUnit5Part1Lessons: CourseLesson[] = [
       "LAN attacks stopped at port: port security MAC limit/violation, DHCP snooping trusted ports/binding table, dynamic ARP inspection anti-poisoning, BPDU/root guard, configuring company access switches without cutting legitimate users.",
     duration: "75 دقيقة",
     source:
-      "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
+      "https://www.rfc-editor.org/rfc/rfc826",
     prerequisitesAr: ["دروس VLAN وجذع وSTP وDHCP سابقة."],
     prerequisitesEn: ["Previous VLAN/trunk/STP/DHCP lessons."],
     objectivesAr: [

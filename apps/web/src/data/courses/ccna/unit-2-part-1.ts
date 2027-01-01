@@ -1202,7 +1202,7 @@ export const ccnaUnit2Part1Lessons: CourseLesson[] = [
       "Parallel links acting as one logical link: why EtherChannel instead of STP-blocked links, standard LACP versus proprietary PAgP, active/passive and desirable/auto/on modes, hash-based load balancing, member matching rules, verification, and troubleshooting.",
     duration: "75 دقيقة",
     source:
-      "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
+      "https://www.rfc-editor.org/rfc/rfc6326",
     prerequisitesAr: ["درسا VLANs والجذوع؛ STP التالي يكمل الصورة."],
     prerequisitesEn: [
       "VLANs and trunking; next STP lesson completes the picture.",
