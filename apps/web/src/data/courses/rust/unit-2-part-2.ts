@@ -11,7 +11,7 @@ export const rustUnit2Part2Lessons: CourseLesson[] = [
     summaryEn:
       "Traits are Rust's core abstraction instead of class interfaces and inheritance: a behavior contract multiple types implement, and generics with trait bounds making functions and structures work over many types with full type safety and zero-cost static dispatch. Trait objects with dynamic dispatch gather differing types at runtime at a conscious virtual-table pointer cost. We learn defining traits and implementing them for our types and external types under the orphan rule, bounds and derives, core standard-library traits, and choosing static or dynamic dispatch by cost and flexibility.",
     duration: "100 دقيقة",
-    source: "https://doc.rust-lang.org/book/",
+    source: "https://doc.rust-lang.org/book/ch10-02-traits.html",
     prerequisitesAr: [
       "إتمام دروس البنى والتعدادات والمجموعات والمكرِّرات؛ السمات تجمعها تجريدًا.",
       "معرفة واجهات أو عموميات من لغة سابقة للمقارنة بإرسال ثابت وديناميكي.",
@@ -430,7 +430,36 @@ export const rustUnit2Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// rust-traits-generics-demo.js\nconsole.log("breaking: Ownership by Sara ...");\nconsole.log("breaking: @omar: traits are contracts ...");\nconsole.log("total area: 19.71");',
+    code: `// rust-traits-generics-demo.rs
+// التشغيل: rustc demo.rs -o demo && ./demo
+trait Summary {
+    fn summarize(&self) -> String;
+}
+
+struct Article { title: String }
+impl Summary for Article {
+    fn summarize(&self) -> String { format!("article: {}", self.title) }
+}
+
+fn print_summary(item: &impl Summary) {  // عمومية مقيدة بسمة
+    println!("{}", item.summarize());
+}
+
+fn largest<T: PartialOrd + Copy>(items: &[T]) -> T {
+    let mut best = items[0];
+    for item in items {
+        if *item > best { best = *item; }
+    }
+    best
+}
+
+fn main() {
+    print_summary(&Article { title: "ownership".to_string() });
+    println!("largest: {}", largest(&[3, 9, 4]));
+}
+// المخرج المتوقع:
+// article: ownership
+// largest: 9`,
     quiz: [
       {
         questionAr:
@@ -531,7 +560,7 @@ export const rustUnit2Part2Lessons: CourseLesson[] = [
     summaryEn:
       "Lifetimes are the compiler's language for proving every reference points to live data throughout its use, so no dangling reference ever exists in safe code. Most lifetimes are inferred by elision rules and you do not write them; you write them explicitly when a function returns a reference tied to its input or a structure holds a reference. We understand lifetime as a relation, not a duration, the three elision rules, struct and method lifetimes, 'static and when it is a solution versus an escape, and how to read lifetime errors and fix ownership design instead of randomly decorating signatures.",
     duration: "100 دقيقة",
-    source: "https://doc.rust-lang.org/book/",
+    source: "https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html",
     prerequisitesAr: [
       "إتمام دروس الاستعارة والسمات؛ الأعمار تسمي علاقات مراجعها صراحة.",
       "فهم أن مرجعًا لا يعيش أطول من مالك بياناته قاعدة فاحص استعارة.",
@@ -928,7 +957,21 @@ export const rustUnit2Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// rust-lifetimes-demo.js\nconsole.log("longest inside scope: borrowing rules");\nconsole.log("first word: ownership");\nconsole.log("excerpt: Call me Ishmael");',
+    code: `// rust-lifetimes-demo.rs
+// التشغيل: rustc demo.rs -o demo && ./demo
+fn longest<'a>(a: &'a str, b: &'a str) -> &'a str {
+    // العمر 'a يربط المخرج بالمدخلين: المرجع لا يعيش أطول منهما
+    if a.len() >= b.len() { a } else { b }
+}
+
+fn main() {
+    let first = String::from("sanad");
+    let second = String::from("academy");
+    let result = longest(&first, &second);
+    println!("longest: {result}");
+}
+// المخرج المتوقع:
+// longest: academy`,
     quiz: [
       {
         questionAr: "دالة تعيد مرجعًا لمتغير محلي أنشأته. ما حكم المترجم والحل؟",
@@ -1031,7 +1074,7 @@ export const rustUnit2Part2Lessons: CourseLesson[] = [
     summaryEn:
       "Unit two's project is a complete task-engine library: tasks with rich enum states and priorities, add, complete, cancel, and delete operations with typed errors, search, filtering, and sorting with iterators, aggregate statistics, and a display or export trait with two implementers. It gathers enums, errors, collections, iterators, traits, and lifetimes into one product with measurable acceptance criteria and comprehensive tests. Whoever builds it is ready for the production unit: smart pointers, concurrency, and async atop professional modeling and error handling.",
     duration: "95 دقيقة",
-    source: "https://doc.rust-lang.org/book/",
+    source: "https://doc.rust-lang.org/book/ch12-00-an-io-project.html",
     prerequisitesAr: [
       "إتمام دروس الوحدة الثانية الستة واجتياز بوابة الوحدة الأولى قبلها.",
       "قدرة على بناء مكتبة واختباراتها وأخطاء مخصصة وسمات بمنفذين.",
@@ -1428,7 +1471,31 @@ export const rustUnit2Part2Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// rust-unit-2-project-demo.js\nconsole.log("added task 1");\nconsole.log("complete: Ok(())");\nconsole.log("complete again: Err(InvalidTransition(1))");\nconsole.log("pending=1 done=1 total=3");',
+    code: `// rust-unit-2-project-demo.rs — نواة محرك المهام
+// التشغيل: rustc demo.rs -o demo && ./demo
+#[derive(Debug, PartialEq)]
+enum Status { Todo, Doing, Done }
+
+struct Task { title: String, status: Status }
+
+fn main() {
+    let mut tasks = vec![
+        Task { title: "learn ownership".into(), status: Status::Done },
+        Task { title: "build project".into(), status: Status::Doing },
+        Task { title: "ship it".into(), status: Status::Todo },
+    ];
+    tasks[1].status = Status::Done;
+    let done = tasks.iter().filter(|t| t.status == Status::Done).count();
+    for task in &tasks {
+        println!("{:?}: {}", task.status, task.title);
+    }
+    println!("done: {done}/{}", tasks.len());
+}
+// المخرج المتوقع:
+// Done: learn ownership
+// Done: build project
+// Todo: ship it
+// done: 2/3`,
     quiz: [
       {
         questionAr: "مهمة منجزة حاول مستدعي إلغاءها. ما سلوك محرك موثوق؟",

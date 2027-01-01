@@ -561,6 +561,17 @@ export const tailwindUnit1Lessons: CourseLesson[] = [
           en: "Shipping the Play CDN to production: every visitor downloads the compiler and regenerates CSS in-browser — slow with unstyled flash. Production is always a pre-build.",
         },
       },
+      {
+        "kind": "security",
+        "title": {
+          "ar": "أمن وخصوصية: ملف CSS من شبكة توصيل خارجية ثقة كاملة بغيرك",
+          "en": "Security and privacy: a CSS file from an external CDN is full trust in someone else"
+        },
+        "body": {
+          "ar": "تحميل إطار التنسيق من شبكة توصيل محتوى خارجية يعني أن موقعك يعتمد على سلامة خادم لا تتحكم به، وأن كل زائر يكشف عنوانه لذلك الطرف. للإنتاج فضّل بناء Tailwind داخل مشروعك وتقديمه من نطاقك، وإن اضطررت لمصدر خارجي فاستخدم بصمة سلامة (SRI) تتحقق أن الملف لم يُبدّل. سرعة التجربة شيء وثقة الإنتاج شيء آخر.",
+          "en": "Loading the styling framework from an external content delivery network means your site depends on a server you do not control, and every visitor reveals their address to that party. For production, build Tailwind inside your project and serve it from your domain; if forced to an external source, use a subresource integrity hash verifying the file was not swapped. Experiment speed is one thing, production trust another."
+        }
+      },
     ],
     exercises: [
       {

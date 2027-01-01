@@ -11,7 +11,7 @@ export const rustUnit3Part1Lessons: CourseLesson[] = [
     summaryEn:
       "When single ownership and direct borrowing do not suffice, smart pointers arrive: Box<T> heap allocation with one owner for recursive types and trait objects, Rc<T> shared ownership by reference counting for one thread, Arc<T> its thread-safe version, and RefCell<T> and Mutex<T> interior mutability moving borrow checking to runtime or locking. Each pointer has cost and constraints: atomic counting or not, runtime checks that may panic, locks that may contend. We learn choosing the weakest sufficient pointer, breaking cycles with weak references, and graph and shared-state patterns without leaks or races.",
     duration: "100 دقيقة",
-    source: "https://doc.rust-lang.org/book/",
+    source: "https://doc.rust-lang.org/book/ch15-00-smart-pointers.html",
     prerequisitesAr: [
       "إتمام الوحدة الثانية؛ ملكية واستعارة وسمات أساس مؤشرات ذكية.",
       "فهم أن مالكًا واحدًا لا يكفي رسومًا بيانية وحالات مشتركة متعددة مالكين.",
@@ -407,7 +407,24 @@ export const rustUnit3Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// rust-smart-pointers-demo.js\nconsole.log("expression value: 20");\nconsole.log("owners: 3");\nconsole.log(\'seen by owner_b: ["alpha", "beta"]\');',
+    code: `// rust-smart-pointers-demo.rs
+// التشغيل: rustc demo.rs -o demo && ./demo
+use std::cell::RefCell;
+use std::rc::Rc;
+
+fn main() {
+    let boxed = Box::new(42);  // قيمة على الكومة بمالك واحد
+    println!("boxed: {boxed}");
+    let shared = Rc::new(RefCell::new(vec!["note".to_string()]));  // ملكية مشتركة + تعديل داخلي
+    let second = Rc::clone(&shared);
+    second.borrow_mut().push("second".to_string());
+    println!("shared notes: {:?}", shared.borrow());
+    println!("strong count: {}", Rc::strong_count(&shared));
+}
+// المخرج المتوقع:
+// boxed: 42
+// shared notes: ["note", "second"]
+// strong count: 2`,
     quiz: [
       {
         questionAr:
@@ -511,7 +528,7 @@ export const rustUnit3Part1Lessons: CourseLesson[] = [
     summaryEn:
       "Rust fearless concurrency is a compiler promise: data races are impossible in safe code because Send and Sync traits declare what crosses threads and what shares by reference, and the borrow checker forbids simultaneous writer and reader. Operating-system threads with moved ownership, message-passing channels with ownership, Arc<Mutex> shared state with disciplined locks, and modern scoped threads. We learn spawning and joining threads, channel worker pools, avoiding deadlock and contention, and when concurrency truly helps versus complexity without gain.",
     duration: "95 دقيقة",
-    source: "https://doc.rust-lang.org/book/",
+    source: "https://doc.rust-lang.org/book/ch16-01-threads.html",
     prerequisitesAr: [
       "إتمام درس مؤشرات ذكية؛ `Arc` و`Mutex` أدوات حالة مشتركة خيوطية.",
       "فهم ملكية نقل `move` للإغلاقات؛ خيوط تملك ملتقطاتها.",
@@ -907,7 +924,28 @@ export const rustUnit3Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// rust-concurrency-threads-demo.js\nconsole.log("parallel sum 1..=100 = 5050");\nconsole.log("squared results: [1, 4, 9, 16, 25]");\nconsole.log("final counter: 1000");',
+    code: `// rust-concurrency-threads-demo.rs
+// التشغيل: rustc demo.rs -o demo && ./demo
+use std::sync::mpsc;
+use std::thread;
+
+fn main() {
+    let (sender, receiver) = mpsc::channel();  // قناة: تواصل بنقل الملكية
+    let mut handles = vec![];
+    for id in 1..=3 {
+        let tx = sender.clone();
+        handles.push(thread::spawn(move || {
+            tx.send(id * 10).unwrap();
+        }));
+    }
+    drop(sender);
+    let mut results: Vec<i32> = receiver.iter().collect();
+    results.sort();  // ترتيب الوصول غير حتمي، فنرتب للمخرج
+    for handle in handles { handle.join().unwrap(); }
+    println!("results: {results:?}");
+}
+// المخرج المتوقع:
+// results: [10, 20, 30]`,
     quiz: [
       {
         questionAr: "محاولة إرسال `Rc` لخيط آخر يرفضها مترجم. لماذا؟",
@@ -1007,7 +1045,7 @@ export const rustUnit3Part1Lessons: CourseLesson[] = [
     summaryEn:
       "Asynchronous programming (async/await) in Rust is compiler-generated state machines with no hidden runtime cost, executed by a runtime like Tokio with lightweight tasks waiting on I/O without reserving an OS thread per wait. Servers, many concurrent connections, and parallel network operations are its field, not heavy CPU computation. We learn futures and their laziness, tokio::spawn tasks, timeouts and cancellation, async channels, blocking the executor inside async as its cardinal sin, and boundaries between synchronous and asynchronous code. Tokio examples need its dependency; standard-library future examples clarify the model.",
     duration: "100 دقيقة",
-    source: "https://doc.rust-lang.org/book/",
+    source: "https://rust-lang.github.io/async-book/",
     prerequisitesAr: [
       "إتمام درس تزامن خيوط؛ `async` بديل انتظار لا بديل حساب متوازٍ.",
       "فهم ملكية `move` وسمات `Send`؛ مهام تعبر نقاط انتظار بملكية.",
@@ -1390,7 +1428,45 @@ export const rustUnit3Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// rust-async-tokio-demo.js\nconsole.log("future created, not yet polled");\nconsole.log("polled result: 42");\nconsole.log("Tokio pattern: spawn tasks, async channels, timeouts");',
+    code: `// rust-async-tokio-demo.rs
+// ملاحظة صادقة: Tokio مكتبة خارجية تُضاف في Cargo.toml:
+//   tokio = { version = "1", features = ["full"] }
+// هذا المثال بالمكتبة القياسية فقط يوضح فكرة المستقبل (Future) دون اعتماديات.
+// التشغيل: rustc demo.rs -o demo && ./demo
+use std::future::Future;
+use std::pin::Pin;
+use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
+
+struct ReadyNow(i32);
+impl Future for ReadyNow {
+    type Output = i32;
+    fn poll(self: Pin<&mut Self>, _cx: &mut Context<'_>) -> Poll<i32> {
+        Poll::Ready(self.0)  // مستقبل جاهز فورًا
+    }
+}
+
+fn block_on<F: Future>(future: F) -> F::Output {
+    fn clone(_: *const ()) -> RawWaker { RawWaker::new(std::ptr::null(), &VTABLE) }
+    fn noop(_: *const ()) {}
+    static VTABLE: RawWakerVTable = RawWakerVTable::new(clone, noop, noop, noop);
+    let waker = unsafe { Waker::from_raw(RawWaker::new(std::ptr::null(), &VTABLE)) };
+    let mut cx = Context::from_waker(&waker);
+    let mut future = Box::pin(future);
+    loop {
+        if let Poll::Ready(value) = future.as_mut().poll(&mut cx) {
+            return value;
+        }
+    }
+}
+
+fn main() {
+    let value = block_on(async { 20 + 22 });  // كتلة async بلا مشغّل خارجي
+    println!("async result: {value}");
+    println!("with Tokio you would write: #[tokio::main] async fn main()");
+}
+// المخرج المتوقع:
+// async result: 42
+// with Tokio you would write: #[tokio::main] async fn main()`,
     quiz: [
       {
         questionAr:
@@ -1491,7 +1567,7 @@ export const rustUnit3Part1Lessons: CourseLesson[] = [
     summaryEn:
       "Organizing a professional Rust project: modules with default privacy and clear paths, library and binary crates and workspaces, unit, integration, and documentation tests, and clippy, fmt, and cargo audit quality tools in CI. Default privacy hides internals and exposes an intended interface, and re-exports (pub use) shape a clean library surface. We learn multi-module project structure, error and edge testing, working documented examples, and semantic versions with disciplined dependencies, the basis for publishing a library or production service.",
     duration: "95 دقيقة",
-    source: "https://doc.rust-lang.org/book/",
+    source: "https://doc.rust-lang.org/book/ch11-00-testing.html",
     prerequisitesAr: [
       "إتمام دروس وحدة إنتاج سابقة؛ تنظيم واختبار يجمعان مشروعًا كاملًا.",
       "بناء مشاريع وحدة بمكتبة وثنائي واختبارات أساسية سابقًا.",
@@ -1887,7 +1963,22 @@ export const rustUnit3Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// rust-cargo-testing-modules-demo.js\nconsole.log("total with tax: 11400 cents");\nconsole.log("PASS: divide success 20/4=5");\nconsole.log("semver: break=major, add=minor, fix=patch");',
+    code: `// rust-cargo-testing-modules-demo.rs
+// داخل مشروع Cargo توضع الاختبارات في #[cfg(test)] وتُشغَّل بـ cargo test
+// وحده هنا: rustc demo.rs -o demo && ./demo
+mod math {
+    pub fn add(a: i32, b: i32) -> i32 { a + b }
+}
+
+fn main() {
+    assert_eq!(math::add(2, 3), 5);
+    assert_eq!(math::add(-1, 1), 0);
+    println!("module math works; 2 assertions passed");
+    println!("in Cargo: cargo test runs #[test] functions");
+}
+// المخرج المتوقع:
+// module math works; 2 assertions passed
+// in Cargo: cargo test runs #[test] functions`,
     quiz: [
       {
         questionAr:

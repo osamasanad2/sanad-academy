@@ -380,7 +380,28 @@ export const tauriUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// tauri-events-demo.js\n// يحاكي أحداثًا (عامة) مقابل قنوات (تقدم استدعاء واحد).\nconst listeners = new Map();\nfunction listen(name, fn) {\n  listeners.set(name, [...(listeners.get(name) || []), fn]);\n  return () => listeners.set(name, listeners.get(name).filter((f) => f !== fn));\n}\nfunction emit(name, payload) {\n  (listeners.get(name) || []).forEach((fn) => fn(payload));\n}\nconst unlisten = listen("settings:theme-changed", (p) =>\n  console.log("theme ->", p.theme));\nemit("settings:theme-changed", { theme: "dark" });\nunlisten();\nemit("settings:theme-changed", { theme: "light" }); // لا أحد يسمع\n// قناة: تقدم مربوط باستدعاء واحد.\nfor (const pct of [0, 45, 100]) console.log(`download ${pct}%`);',
+    code: `// tauri-events-channels-demo.rs — منطق الأحداث والقنوات
+// في Tauri: app.emit للحدث العام، وChannel لتقدم استدعاء واحد
+// التشغيل وحده: rustc demo.rs -o demo && ./demo
+fn main() {
+    let mut listeners: Vec<Box<dyn Fn(&str)>> = vec![];
+    listeners.push(Box::new(|theme| println!("theme -> {theme}")));
+    for listener in &listeners {
+        listener("dark");  // حدث عام يصل كل المستمعين
+    }
+    listeners.clear();     // إلغاء الاشتراك: لا أحد يسمع بعدها
+    for listener in &listeners {
+        listener("light");
+    }
+    for pct in [0, 45, 100] {
+        println!("download {pct}%");  // قناة تقدم مربوطة باستدعاء واحد
+    }
+}
+// المخرج المتوقع:
+// theme -> dark
+// download 0%
+// download 45%
+// download 100%`,
     quiz: [
       {
         questionAr:
@@ -747,7 +768,7 @@ export const tauriUnit2Part1Lessons: CourseLesson[] = [
         },
         prompt: {
           ar: "أضف لتطبيق الملاحظات زر استيراد يفتح حوار اختيار `md/txt`، يقرأ الملف، وينشئ ملاحظة بعنوان اسم الملف ومحتواه، مع معالجة إلغاء هادئة.",
-          en: "Add an import button to the notes app opening an md/txt picker dialog, reading the file, and creating a note titled by filename with its content, with إلغاء هادئ handling.",
+          en: "Add an import button to the notes app opening an md/txt picker dialog, reading the file, and creating a note titled by filename with its content, with quiet cancellation handling.",
         },
         requirements: {
           ar: [
@@ -854,7 +875,22 @@ export const tauriUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// tauri-plugins-demo.js\n// يحاكي اختيار حوار كإذن ضيق + احترام إشعار.\nfunction pickFile(userChoice) {\n  if (!userChoice) return { cancelled: true };\n  return { path: userChoice, permission: "this path only" };\n}\nconsole.log(pickFile(null));\nconsole.log(pickFile("/home/sara/notes/ideas.md"));\nlet notificationPermission = "denied";\nconsole.log(notificationPermission === "granted"\n  ? "notify: export complete"\n  : "respect refusal: no notification, no nagging");',
+    code: `// tauri-official-plugins-demo.rs — منطق صلاحيات الإضافات
+// التشغيل: rustc demo.rs -o demo && ./demo
+fn plugin_allowed(capabilities: &[&str], action: &str) -> bool {
+    capabilities.contains(&action)  // لا قدرة إلا ما أُعلن صراحة
+}
+
+fn main() {
+    let granted = ["dialog:open", "notification:send"];
+    println!("open dialog: {}", plugin_allowed(&granted, "dialog:open"));
+    println!("read any file: {}", plugin_allowed(&granted, "fs:read-all"));
+    println!("send notification: {}", plugin_allowed(&granted, "notification:send"));
+}
+// المخرج المتوقع:
+// open dialog: true
+// read any file: false
+// send notification: true`,
     quiz: [
       {
         questionAr:
@@ -1334,7 +1370,37 @@ export const tauriUnit2Part1Lessons: CourseLesson[] = [
       },
     ],
     playgroundMode: "readonly",
-    code: '// tauri-permissions-demo.js\n// يحاكي فرض ACL: معلن + داخل نطاق = سماح، وإلا رفض.\nconst capability = {\n  windows: ["main"],\n  permissions: [\n    { id: "fs:allow-read-text-file", scope: "$APPDATA/notes/" },\n    { id: "dialog:allow-open" },\n  ],\n};\nfunction check(windowLabel, permission, path = "") {\n  if (!capability.windows.includes(windowLabel)) return "deny: window";\n  const grant = capability.permissions.find((p) => p.id === permission);\n  if (!grant) return "deny: not declared";\n  if (grant.scope && !path.startsWith(grant.scope)) return "deny: scope";\n  return "allow";\n}\nconsole.log(check("main", "fs:allow-read-text-file", "$APPDATA/notes/a.md"));\nconsole.log(check("main", "fs:allow-read-text-file", "/home/sara/secret.txt"));\nconsole.log(check("preview", "dialog:allow-open"));',
+    code: `// tauri-permissions-capabilities-security-demo.rs — أقل امتياز
+// التشغيل: rustc demo.rs -o demo && ./demo
+fn normalize(path: &str) -> String {
+    // طبّع المسار أولًا حتى لا يخدعك ../ : أزل المقاطع الراجعة
+    let mut parts: Vec<&str> = vec![];
+    for part in path.split('/') {
+        match part {
+            "" | "." => {}
+            ".." => { parts.pop(); }
+            other => parts.push(other),
+        }
+    }
+    format!("/{}", parts.join("/"))
+}
+
+fn scope_allows(scope: &[&str], path: &str) -> bool {
+    // النطاق قائمة مسارات مسموحة صراحة؛ ما عداها مرفوض افتراضيًا
+    let normalized = normalize(path);
+    scope.iter().any(|allowed| normalized.starts_with(&normalize(allowed)))
+}
+
+fn main() {
+    let scope = ["/home/user/Documents/notes/"];
+    println!("inside scope: {}", scope_allows(&scope, "/home/user/Documents/notes/a.txt"));
+    println!("outside scope: {}", scope_allows(&scope, "/etc/passwd"));
+    println!("traversal attempt: {}", scope_allows(&scope, "/home/user/Documents/notes/../../secret"));
+}
+// المخرج المتوقع:
+// inside scope: true
+// outside scope: false
+// traversal attempt: false`,
     quiz: [
       {
         questionAr:
