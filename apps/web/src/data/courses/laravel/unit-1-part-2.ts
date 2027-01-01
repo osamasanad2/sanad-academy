@@ -294,7 +294,7 @@ export const laravelUnit1Part2Lessons: CourseLesson[] = [
         },
         prompt: {
           ar: "فعّل منع التحميل الكسول، وافتح قائمة مقالات، وأصلح كل استثناء بتحميل مسبق حتى تصمت الصفحة.",
-          en: "Enable lazy-loading prevention, open a قائمة منشورات, and fix each exception with eager loading until the page is silent.",
+          en: "Enable lazy-loading prevention, open a post list, and fix each exception with eager loading until the page is silent.",
         },
         requirements: {
           ar: [
@@ -965,7 +965,7 @@ export const laravelUnit1Part2Lessons: CourseLesson[] = [
     ],
     explanationEn: [
       "The blog is the classic foundations lab because it touches every layer: schema and relations, routing and controllers, templates and forms, validation and messages. Build in layer order: migrations, models, relations, and factories first so you have data, then routes, controllers, and form requests, then templates and components, finally demo seeders and query inspection. Each step works and is checked before the next; a project built in one lump is hard to debug.",
-      "Acceptance criteria are explicit: a paginated published-قائمة منشورات with author, tags, and comment counts without N+1, a post page by slug with its comments, create/edit/soft-delete with Arabic validation and old input, title search, and a seeder generating an author, ten posts, and tags. No authentication in this unit deliberately; the author is fixed from seed, and unit two replaces it with a logged-in user and ownership policies.",
+      "Acceptance criteria are explicit: a paginated published-post list with author, tags, and comment counts without N+1, a post page by slug with its comments, create/edit/soft-delete with Arabic validation and old input, title search, and a seeder generating an author, ten posts, and tags. No authentication in this unit deliberately; the author is fixed from seed, and unit two replaces it with a logged-in user and ownership policies.",
       "Project quality is measured by what does not show: list query count constant as data grows, every link name-generated, every output escaped, every assignment from validated(), reversible migrations, and a seeder rebuilding the demo from zero. These habits are the difference between an exercise and a product, and the 60% unit gate verifies understanding them before building on top.",
       "Presenting the project is part of it: a README with setup, seeding, screenshots, architectural decisions, and explicit limits (no auth yet). Your portfolio starts here; a small polished documented project is professionally stronger than a huge half-broken one.",
     ],

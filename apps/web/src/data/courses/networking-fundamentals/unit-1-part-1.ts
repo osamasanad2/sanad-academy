@@ -53,7 +53,7 @@ export const networkingUnit1Part1Lessons: CourseLesson[] = [
         {
           "title": {
             "ar": "من الصفر بلا خلفية 1: ما الشبكات؟",
-            "en": "From zero, no background 1: what is الشبكات?"
+            "en": "From zero, no background 1: what is networking?"
           },
           "paragraphs": {
             "ar": [
@@ -68,7 +68,7 @@ export const networkingUnit1Part1Lessons: CourseLesson[] = [
         {
           "title": {
             "ar": "من الصفر بلا خلفية 2: تجهيز أدوات الشبكات خطوة بخطوة",
-            "en": "From zero 2: set up الشبكات tools step by step"
+            "en": "From zero 2: set up networking tools step by step"
           },
           "paragraphs": {
             "ar": [
@@ -83,7 +83,7 @@ export const networkingUnit1Part1Lessons: CourseLesson[] = [
         {
           "title": {
             "ar": "من الصفر بلا خلفية 3: أول نجاح عملي في الشبكات",
-            "en": "From zero 3: your first practical success in الشبكات"
+            "en": "From zero 3: your first practical success in networking"
           },
           "paragraphs": {
             "ar": [
@@ -420,7 +420,7 @@ export const networkingUnit1Part1Lessons: CourseLesson[] = [
           "المبدّل يرفض عنوان MAC",
         ],
         optionsEn: [
-          "DNS name resolution, because وصول رقمي works",
+          "DNS name resolution, because digital access works",
           "The network cable is cut",
           "Bandwidth is zero",
           "The switch rejects the MAC address",

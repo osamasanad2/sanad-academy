@@ -2159,6 +2159,31 @@ export const nestjsUnit3Lessons: CourseLesson[] = [
           ],
         },
       },
+      {
+        "title": {
+          "ar": "تطبيق عملي: قائمة كورسات سريعة بذاكرة مؤقتة وطابور بريد",
+          "en": "Hands-on: a fast course list with cache and a mail queue"
+        },
+        "paragraphs": {
+          "ar": [
+            "التخزين المؤقت (Caching) حفظ نتيجة حساب أو قراءة متكررة في ذاكرة سريعة لإعادة استخدامها بدل تكرار العمل. الطابور (Queue) قائمة مهام تنتظر تنفيذها في الخلفية بعيدًا عن طلب المستخدم. تخيّل صفحة كورسات يزورها ألف طالب في الدقيقة وبياناتها تتغير مرة في اليوم، ورسالة ترحيب تُرسل بعد التسجيل وتأخذ ثانيتين؛ الأولى مكانها ذاكرة مؤقتة، والثانية مكانها طابور.",
+            "سطرًا سطرًا: get يبحث في الذاكرة المؤقتة أولًا؛ إن وجد القائمة أعادها فورًا دون لمس قاعدة البيانات. إن لم يجدها قرأها من القاعدة ثم حفظها بمفتاح courses ومهلة ستين ثانية، فبعدها تُقرأ طازجة. أما البريد فيُضاف مهمة إلى الطابور بسطر add ويعود الرد للمستخدم فورًا، بينما عامل خلفي يرسل الرسالة على مهله ويعيد المحاولة إن فشل. القاعدة: ما يتكرر قراءته خزّنه مؤقتًا، وما لا يحتاج المستخدم انتظار نتيجته ضعه في طابور."
+          ],
+          "en": [
+            "Caching stores the result of repeated computation or reads in fast memory for reuse instead of repeating the work. A queue is a list of jobs executed in the background away from the user's request. Imagine a course page visited by a thousand students a minute whose data changes once a day, and a welcome email sent after signup taking two seconds; the first belongs in a cache, the second in a queue.",
+            "Line by line: get searches the cache first; if it finds the list it returns it instantly without touching the database. If not, it reads from the database then stores it under the courses key with a sixty-second lifetime, after which it is read fresh. The email is added as a job with one add line and the response returns to the user immediately, while a background worker sends it at leisure and retries on failure. The rule: cache what is read repeatedly, and queue what the user need not wait for."
+          ]
+        },
+        "code": {
+          "language": "typescript",
+          "snippet": "// قائمة الكورسات: من الذاكرة المؤقتة إن وُجدت\nasync listCourses() {\n  const cached = await this.cache.get('courses');\n  if (cached) return cached;          // ردّ فوري بلا قاعدة بيانات\n  const fresh = await this.repo.find();\n  await this.cache.set('courses', fresh, 60_000); // صالحة 60 ثانية\n  return fresh;\n}\n\n// بريد الترحيب: مهمة خلفية لا تنتظرها الواجهة\nawait this.mailQueue.add('welcome', { studentId });",
+          "explanation": {
+            "ar": "القراءة المتكررة من الذاكرة المؤقتة، والعمل البطيء في طابور خلفي، فيبقى الرد سريعًا.",
+            "en": "Repeated reads come from cache and slow work goes to a background queue, keeping responses fast."
+          },
+          "expectedOutput": "GET /courses  (أول مرة)   -> 200 في 180ms من قاعدة البيانات\nGET /courses  (خلال دقيقة) -> 200 في 4ms من الذاكرة المؤقتة"
+        }
+      },
     ],
     pitfalls: [
       {

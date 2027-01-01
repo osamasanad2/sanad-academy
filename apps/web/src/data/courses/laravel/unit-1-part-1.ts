@@ -8,9 +8,9 @@ export const laravelUnit1Part1Lessons: CourseLesson[] = [
     titleEn:
       "The Laravel 11/12 mental model: a full-stack framework, slim structure, and Artisan",
     summaryAr:
-      "مدخل كورس `Laravel` في مجال تطوير الويب والتطبيقات، ومتطلبه السابق `PHP 8.3+` الحديثة. `Laravel` إطار ويب كامل (`Full-Stack`) يجمع التوجيه والقوالب و`ORM` والمصادقة والطوابير والاختبار في منظومة واحدة متماسكة، بفلسفة «بطاريات مضمنة» وتجربة مطوّر ممتازة. منذ `Laravel 11` صارت بنية التطبيق نحيفة: ملف `bootstrap/app.php` واحد يهيّئ التوجيه والوسطاء والاستثناءات، وملفات إعداد أقل افتراضيًا. نبني هنا الخريطة: دورة حياة الطلب، بنية المجلدات، أدوات `Herd`/`Sail`/`Artisan`، ومقارنة صادقة مع `Symfony` و`Django`.",
+      "تنبيه إصدار (تحقق 29 ديسمبر 2026): محتوى هذا الكورس مكتوب على Laravel 11/12، والإصدار الحالي هو Laravel 13 (صدر 17 مارس 2026، يتطلب PHP 8.3 فأعلى، وإصلاحات أمنية حتى 17 مارس 2028). المثبّت الرسمي ينشئ Laravel 13 الآن؛ البنية النحيفة والمفاهيم هنا تنطبق عليه، مع مراجعة دليل الترقية الرسمي للفروق. مدخل كورس `Laravel` في مجال تطوير الويب والتطبيقات، ومتطلبه السابق `PHP 8.3+` الحديثة. `Laravel` إطار ويب كامل (`Full-Stack`) يجمع التوجيه والقوالب و`ORM` والمصادقة والطوابير والاختبار في منظومة واحدة متماسكة، بفلسفة «بطاريات مضمنة» وتجربة مطوّر ممتازة. منذ `Laravel 11` صارت بنية التطبيق نحيفة: ملف `bootstrap/app.php` واحد يهيّئ التوجيه والوسطاء والاستثناءات، وملفات إعداد أقل افتراضيًا. نبني هنا الخريطة: دورة حياة الطلب، بنية المجلدات، أدوات `Herd`/`Sail`/`Artisan`، ومقارنة صادقة مع `Symfony` و`Django`.",
     summaryEn:
-      "The entry to the Laravel course in the web and application development domain, with modern PHP 8.3+ as its prerequisite. Laravel is a full-stack web framework gathering routing, templating, an ORM, authentication, queues, and testing into one coherent ecosystem, with a batteries-included philosophy and excellent developer experience. Since Laravel 11 the application structure is slim: one bootstrap/app.php configures routing, middleware, and exceptions, with fewer config files by default. Here we build the map: the request lifecycle, folder structure, Herd/Sail/Artisan tooling, and an honest comparison with Symfony and Django.",
+      "Version notice (checked 29 December 2026): this course was written on Laravel 11/12; the current release is Laravel 13 (released 17 March 2026, requires PHP 8.3+, security fixes until 17 March 2028). The official installer now creates Laravel 13; the slim structure and concepts here apply to it, and the official upgrade guide covers the differences. The entry to the Laravel course in the web and application development domain, with modern PHP 8.3+ as its prerequisite. Laravel is a full-stack web framework gathering routing, templating, an ORM, authentication, queues, and testing into one coherent ecosystem, with a batteries-included philosophy and excellent developer experience. Since Laravel 11 the application structure is slim: one bootstrap/app.php configures routing, middleware, and exceptions, with fewer config files by default. Here we build the map: the request lifecycle, folder structure, Herd/Sail/Artisan tooling, and an honest comparison with Symfony and Django.",
     duration: "90 دقيقة",
     source: "https://laravel.com/docs/11.x",
     prerequisitesAr: [
@@ -184,8 +184,8 @@ export const laravelUnit1Part1Lessons: CourseLesson[] = [
             en: "Note: the PHP version is part of the contract",
           },
           body: {
-            ar: "`Laravel 11` يحتاج `PHP 8.2+` و`Laravel 12` يحتاج `PHP 8.2+` أيضًا مع توصية `8.3+`؛ هذا الكورس على `PHP 8.3+` و`Laravel 11/12`، والفروق بينهما للمبتدئ صغيرة. تحقق بـ`php -v` قبل أي تثبيت.",
-            en: "Laravel 11 needs PHP 8.2+ and Laravel 12 also PHP 8.2+ with 8.3+ recommended; this course targets PHP 8.3+ and Laravel 11/12, whose differences for a learner are small. Verify with php -v before installing.",
+            ar: "`Laravel 11` و`Laravel 12` يحتاجان `PHP 8.2+`، و`Laravel 13` الحالي يحتاج `PHP 8.3+`؛ هذا الكورس على `PHP 8.3+` فينطبق على `Laravel 13` الذي ينشئه المثبّت الآن، والفروق للمبتدئ صغيرة. تحقق بـ`php -v` قبل أي تثبيت.",
+            en: "Laravel 11 and 12 need PHP 8.2+, and current Laravel 13 needs PHP 8.3+; this course targets PHP 8.3+, so it applies to the Laravel 13 the installer now creates, and the differences for a learner are small. Verify with php -v before installing.",
           },
         },
       },

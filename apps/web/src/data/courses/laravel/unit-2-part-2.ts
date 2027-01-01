@@ -60,7 +60,7 @@ export const laravelUnit2Part2Lessons: CourseLesson[] = [
             "مفتاح بإصدار يتيح تغيير شكل بيانات مخزنة بنشر شيفرة دون مسح يدوي شامل.",
           ],
           en: [
-            "Latest-قائمة منشورات stored tagged, a publish-event listener invalidates the tag, short TTL as safety net. Sensitive or personal data never enters shared cache.",
+            "Latest-post list stored tagged, a publish-event listener invalidates the tag, short TTL as safety net. Sensitive or personal data never enters shared cache.",
             "A versioned key lets cached data shape change on deploy without manual full flush.",
           ],
         },
@@ -379,7 +379,7 @@ export const laravelUnit2Part2Lessons: CourseLesson[] = [
         questionAr:
           "قائمة مقالات مخزنة لا تظهر فيها مقالات جديدة لساعات. الخلل التصميمي؟",
         questionEn:
-          "A cached قائمة منشورات shows no new posts for hours. The design flaw?",
+          "A cached post list shows no new posts for hours. The design flaw?",
         optionsAr: [
           "قاعدة بيانات بطيئة",
           "قالب قديم",

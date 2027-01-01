@@ -279,7 +279,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "insert",
         label: {
           ar: "الإدخال Insert",
-          en: "الإدخال Insert",
+          en: "input Insert",
         },
         role: {
           ar: "كتابة مستند",
@@ -296,7 +296,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "store",
         label: {
           ar: "المجموعة Collection",
-          en: "المجموعة Collection",
+          en: "the collection Collection",
         },
         role: {
           ar: "حفظ منظم",
@@ -313,7 +313,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "find",
         label: {
           ar: "القراءة Find",
-          en: "القراءة Find",
+          en: "reading Find",
         },
         role: {
           ar: "شرط مطابقة",
@@ -330,7 +330,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "verify",
         label: {
           ar: "التحقق Verify",
-          en: "التحقق Verify",
+          en: "validation Verify",
         },
         role: {
           ar: "عدّ وقراءة",
@@ -410,7 +410,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "docs",
         label: {
           ar: "المستندات Documents",
-          en: "المستندات Documents",
+          en: "documents Documents",
         },
         role: {
           ar: "كل الكتب",
@@ -427,7 +427,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "compare",
         label: {
           ar: "المقارنة Compare",
-          en: "المقارنة Compare",
+          en: "comparison Compare",
         },
         role: {
           ar: "$lt و$gte",
@@ -444,7 +444,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "logic",
         label: {
           ar: "المنطق Logic",
-          en: "المنطق Logic",
+          en: "logic Logic",
         },
         role: {
           ar: "$in و$or",
@@ -461,7 +461,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "result",
         label: {
           ar: "النتيجة Result",
-          en: "النتيجة Result",
+          en: "result Result",
         },
         role: {
           ar: "مطابق فقط",
@@ -541,7 +541,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "sort",
         label: {
           ar: "الترتيب Sort",
-          en: "الترتيب Sort",
+          en: "ordering Sort",
         },
         role: {
           ar: "سعر ثم هوية",
@@ -558,7 +558,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "page1",
         label: {
           ar: "الصفحة 1 Page 1",
-          en: "الصفحة 1 Page 1",
+          en: "the page 1 Page 1",
         },
         role: {
           ar: "أرخص كتابين",
@@ -575,7 +575,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "cursor",
         label: {
           ar: "المؤشر Cursor",
-          en: "المؤشر Cursor",
+          en: "the cursor Cursor",
         },
         role: {
           ar: "آخر قيمة وهوية",
@@ -592,7 +592,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "page2",
         label: {
           ar: "الصفحة 2 Page 2",
-          en: "الصفحة 2 Page 2",
+          en: "the page 2 Page 2",
         },
         role: {
           ar: "التالي بلا تكرار",
@@ -672,7 +672,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "filter",
         label: {
           ar: "الشرط Filter",
-          en: "الشرط Filter",
+          en: "the condition Filter",
         },
         role: {
           ar: "هوية ومخزون موجب",
@@ -689,7 +689,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "inc",
         label: {
           ar: "الإنقاص $inc",
-          en: "الإنقاص $inc",
+          en: "decrement $inc",
         },
         role: {
           ar: "ذري في الخادم",
@@ -706,7 +706,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "result",
         label: {
           ar: "النتيجة Result",
-          en: "النتيجة Result",
+          en: "result Result",
         },
         role: {
           ar: "matched وmodified",
@@ -723,7 +723,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "verify",
         label: {
           ar: "التحقق Verify",
-          en: "التحقق Verify",
+          en: "validation Verify",
         },
         role: {
           ar: "قراءة المخزون",
@@ -803,7 +803,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "preview",
         label: {
           ar: "المعاينة Preview",
-          en: "المعاينة Preview",
+          en: "preview Preview",
         },
         role: {
           ar: "نفس الشرط",
@@ -820,7 +820,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "delete",
         label: {
           ar: "الحذف Delete",
-          en: "الحذف Delete",
+          en: "deletion Delete",
         },
         role: {
           ar: "deleteOne بالهوية",
@@ -837,7 +837,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "verify",
         label: {
           ar: "التحقق Verify",
-          en: "التحقق Verify",
+          en: "validation Verify",
         },
         role: {
           ar: "findOne يعيد null",
@@ -854,7 +854,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "audit",
         label: {
           ar: "التدقيق Audit",
-          en: "التدقيق Audit",
+          en: "auditing Audit",
         },
         role: {
           ar: "سجل العملية",
@@ -934,7 +934,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "order",
         label: {
           ar: "الطلب Order",
-          en: "الطلب Order",
+          en: "the request Order",
         },
         role: {
           ar: "مستند كامل",
@@ -951,7 +951,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "customer",
         label: {
           ar: "العميلة Customer",
-          en: "العميلة Customer",
+          en: "the client Customer",
         },
         role: {
           ar: "مرجع هوية",
@@ -968,7 +968,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "reviews",
         label: {
           ar: "التقييمات Reviews",
-          en: "التقييمات Reviews",
+          en: "evaluations Reviews",
         },
         role: {
           ar: "مجموعة منفصلة",
@@ -985,7 +985,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "snapshot",
         label: {
           ar: "اللقطة Snapshot",
-          en: "اللقطة Snapshot",
+          en: "the snapshot Snapshot",
         },
         role: {
           ar: "سعر تاريخي",
@@ -1065,7 +1065,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "doc",
         label: {
           ar: "المستند Document",
-          en: "المستند Document",
+          en: "the document Document",
         },
         role: {
           ar: "عنوان وسعر",
@@ -1082,7 +1082,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "rule",
         label: {
           ar: "القاعدة $jsonSchema",
-          en: "القاعدة $jsonSchema",
+          en: "the rule $jsonSchema",
         },
         role: {
           ar: "مطلوب ونوع وحد",
@@ -1099,7 +1099,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "accept",
         label: {
           ar: "القبول Accept",
-          en: "القبول Accept",
+          en: "acceptance Accept",
         },
         role: {
           ar: "إدخال ناجح",
@@ -1116,7 +1116,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "reject",
         label: {
           ar: "الرفض Reject",
-          en: "الرفض Reject",
+          en: "rejection Reject",
         },
         role: {
           ar: "خطأ تحقق",
@@ -1196,7 +1196,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "query",
         label: {
           ar: "الاستعلام Query",
-          en: "الاستعلام Query",
+          en: "the query Query",
         },
         role: {
           ar: "مؤلفة Sara",
@@ -1213,7 +1213,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "index",
         label: {
           ar: "الفهرس Index",
-          en: "الفهرس Index",
+          en: "the index Index",
         },
         role: {
           ar: "B-tree مركب",
@@ -1230,7 +1230,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "fetch",
         label: {
           ar: "الجلب Fetch",
-          en: "الجلب Fetch",
+          en: "fetching Fetch",
         },
         role: {
           ar: "مطابق فقط",
@@ -1247,7 +1247,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "result",
         label: {
           ar: "النتيجة Result",
-          en: "النتيجة Result",
+          en: "result Result",
         },
         role: {
           ar: "مرتبة جاهزة",
@@ -1327,7 +1327,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "match",
         label: {
           ar: "التصفية $match",
-          en: "التصفية $match",
+          en: "filtering $match",
         },
         role: {
           ar: "متاح فقط",
@@ -1344,7 +1344,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "group",
         label: {
           ar: "التجميع $group",
-          en: "التجميع $group",
+          en: "aggregation $group",
         },
         role: {
           ar: "لكل مؤلف",
@@ -1361,7 +1361,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "project",
         label: {
           ar: "التشكيل $project",
-          en: "التشكيل $project",
+          en: "shaping $project",
         },
         role: {
           ar: "أسماء واضحة",
@@ -1378,7 +1378,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "sort",
         label: {
           ar: "الترتيب $sort",
-          en: "الترتيب $sort",
+          en: "ordering $sort",
         },
         role: {
           ar: "أعلى أولًا",
@@ -1458,7 +1458,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "order",
         label: {
           ar: "الطلب Order",
-          en: "الطلب Order",
+          en: "the request Order",
         },
         role: {
           ar: "مرجع عميلة وبنود",
@@ -1475,7 +1475,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "lookup",
         label: {
           ar: "الربط $lookup",
-          en: "الربط $lookup",
+          en: "binding $lookup",
         },
         role: {
           ar: "اسم عميلة",
@@ -1492,7 +1492,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "unwind",
         label: {
           ar: "التفكيك $unwind",
-          en: "التفكيك $unwind",
+          en: "destructuring $unwind",
         },
         role: {
           ar: "سطر لكل بند",
@@ -1509,7 +1509,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "group",
         label: {
           ar: "التجميع $group",
-          en: "التجميع $group",
+          en: "aggregation $group",
         },
         role: {
           ar: "إيراد منتج",
@@ -1589,7 +1589,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "session",
         label: {
           ar: "الجلسة Session",
-          en: "الجلسة Session",
+          en: "the session Session",
         },
         role: {
           ar: "سياق معاملة",
@@ -1606,7 +1606,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "stock",
         label: {
           ar: "المخزون Stock",
-          en: "المخزون Stock",
+          en: "inventory Stock",
         },
         role: {
           ar: "إنقاص مشروط",
@@ -1623,7 +1623,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "order",
         label: {
           ar: "الطلب Order",
-          en: "الطلب Order",
+          en: "the request Order",
         },
         role: {
           ar: "إنشاء داخل معاملة",
@@ -1640,7 +1640,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "commit",
         label: {
           ar: "التثبيت Commit",
-          en: "التثبيت Commit",
+          en: "pinning Commit",
         },
         role: {
           ar: "كل معًا",
@@ -1720,7 +1720,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "app",
         label: {
           ar: "التطبيق App",
-          en: "التطبيق App",
+          en: "the application App",
         },
         role: {
           ar: "Node أو Python",
@@ -1737,7 +1737,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "driver",
         label: {
           ar: "السائق Driver",
-          en: "السائق Driver",
+          en: "the driver Driver",
         },
         role: {
           ar: "ترجمة وتجميع",
@@ -1754,7 +1754,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "server",
         label: {
           ar: "الخادم Server",
-          en: "الخادم Server",
+          en: "the server Server",
         },
         role: {
           ar: "mongod يجيب",
@@ -1771,7 +1771,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "close",
         label: {
           ar: "الإغلاق Close",
-          en: "الإغلاق Close",
+          en: "closure Close",
         },
         role: {
           ar: "إيقاف نظيف",
@@ -1851,7 +1851,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "primary",
         label: {
           ar: "الأساسي Primary",
-          en: "الأساسي Primary",
+          en: "the primary Primary",
         },
         role: {
           ar: "يكتب وينسخ",
@@ -1868,7 +1868,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "secondary",
         label: {
           ar: "الثانوي Secondary",
-          en: "الثانوي Secondary",
+          en: "the secondary Secondary",
         },
         role: {
           ar: "يطبق نسخًا",
@@ -1885,7 +1885,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "election",
         label: {
           ar: "الانتخاب Election",
-          en: "الانتخاب Election",
+          en: "election Election",
         },
         role: {
           ar: "أغلبية تصوت",
@@ -1902,7 +1902,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "newprimary",
         label: {
           ar: "أساسي جديد New Primary",
-          en: "أساسي جديد New Primary",
+          en: "new primary New Primary",
         },
         role: {
           ar: "كتابات تستأنف",
@@ -1982,7 +1982,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "app",
         label: {
           ar: "التطبيق App",
-          en: "التطبيق App",
+          en: "the application App",
         },
         role: {
           ar: "طلب عميلة",
@@ -1999,7 +1999,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "mongos",
         label: {
           ar: "الموجه mongos",
-          en: "الموجه mongos",
+          en: "the router mongos",
         },
         role: {
           ar: "خريطة توزيع",
@@ -2016,7 +2016,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "shard",
         label: {
           ar: "الجزء Shard",
-          en: "الجزء Shard",
+          en: "the part Shard",
         },
         role: {
           ar: "بيانات عميلة",
@@ -2033,7 +2033,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "result",
         label: {
           ar: "النتيجة Result",
-          en: "النتيجة Result",
+          en: "result Result",
         },
         role: {
           ar: "أحدث طلبات",
@@ -2113,7 +2113,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "network",
         label: {
           ar: "الشبكة Network",
-          en: "الشبكة Network",
+          en: "the network Network",
         },
         role: {
           ar: "قائمة سماح",
@@ -2130,7 +2130,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "auth",
         label: {
           ar: "المصادقة Auth",
-          en: "المصادقة Auth",
+          en: "authentication Auth",
         },
         role: {
           ar: "SCRAM هوية",
@@ -2147,7 +2147,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "role",
         label: {
           ar: "الدور Role",
-          en: "الدور Role",
+          en: "the role Role",
         },
         role: {
           ar: "أقل صلاحية",
@@ -2164,7 +2164,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "tls",
         label: {
           ar: "التشفير TLS",
-          en: "التشفير TLS",
+          en: "encryption TLS",
         },
         role: {
           ar: "نقل آمن",
@@ -2244,7 +2244,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "backup",
         label: {
           ar: "النسخة Backup",
-          en: "النسخة Backup",
+          en: "the replica Backup",
         },
         role: {
           ar: "خارج موقع مشفرة",
@@ -2261,7 +2261,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "incident",
         label: {
           ar: "الحادث Incident",
-          en: "الحادث Incident",
+          en: "the incident Incident",
         },
         role: {
           ar: "حذف ينسخ",
@@ -2278,7 +2278,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "pitr",
         label: {
           ar: "نقطة زمن PITR",
-          en: "نقطة زمن PITR",
+          en: "point in time PITR",
         },
         role: {
           ar: "قبل حادث بدقيقة",
@@ -2295,7 +2295,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "verify",
         label: {
           ar: "التحقق Verify",
-          en: "التحقق Verify",
+          en: "validation Verify",
         },
         role: {
           ar: "عدّ واستعلام",
@@ -2375,7 +2375,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "search",
         label: {
           ar: "بحث كلمات Search",
-          en: "بحث كلمات Search",
+          en: "keyword search Search",
         },
         role: {
           ar: "$search صلة",
@@ -2392,7 +2392,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "vector",
         label: {
           ar: "بحث معنى Vector",
-          en: "بحث معنى Vector",
+          en: "semantic search Vector",
         },
         role: {
           ar: "تضمينات قريبة",
@@ -2409,7 +2409,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "change",
         label: {
           ar: "تغيير Change",
-          en: "تغيير Change",
+          en: "change Change",
         },
         role: {
           ar: "طلب جديد فوري",
@@ -2426,7 +2426,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "resume",
         label: {
           ar: "استئناف Resume",
-          en: "استئناف Resume",
+          en: "resume Resume",
         },
         role: {
           ar: "رمز آخر حدث",
@@ -2506,7 +2506,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "doc",
         label: {
           ar: "مستندات Documents",
-          en: "مستندات Documents",
+          en: "documents Documents",
         },
         role: {
           ar: "كتالوج مرن",
@@ -2523,7 +2523,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "kv",
         label: {
           ar: "مفتاح-قيمة Key-Value",
-          en: "مفتاح-قيمة Key-Value",
+          en: "key-value Key-Value",
         },
         role: {
           ar: "ذاكرة وجلسات",
@@ -2540,7 +2540,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "wide",
         label: {
           ar: "عمود واسع Wide-Column",
-          en: "عمود واسع Wide-Column",
+          en: "wide column Wide-Column",
         },
         role: {
           ar: "كتابة عالمية",
@@ -2557,7 +2557,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "graph",
         label: {
           ar: "رسم بياني Graph",
-          en: "رسم بياني Graph",
+          en: "chart Graph",
         },
         role: {
           ar: "علاقات ومسارات",
@@ -2637,7 +2637,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "model",
         label: {
           ar: "النمذجة Model",
-          en: "النمذجة Model",
+          en: "modeling Model",
         },
         role: {
           ar: "تضمين ومرجع",
@@ -2654,7 +2654,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "perf",
         label: {
           ar: "الأداء Performance",
-          en: "الأداء Performance",
+          en: "performance Performance",
         },
         role: {
           ar: "فهارس وتجميع",
@@ -2671,7 +2671,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "secure",
         label: {
           ar: "الأمن Security",
-          en: "الأمن Security",
+          en: "security Security",
         },
         role: {
           ar: "محدود وTLS",
@@ -2688,7 +2688,7 @@ export const mongodbLessonInteractives: Record<string, LessonInteractive> = {
         id: "launch",
         label: {
           ar: "الإطلاق Launch",
-          en: "الإطلاق Launch",
+          en: "launch Launch",
         },
         role: {
           ar: "نسخ ومراقبة",

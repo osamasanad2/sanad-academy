@@ -310,9 +310,9 @@ export const htmlUnit3Part1: HtmlLesson[] = [
         ],
         answer: 1,
         explanationAr:
-          'قيمة `sandbox=""` الفارغة تمثّل أشد مستوى تقييد وفق مبدأ أقل صلاحية.',
+          'قيمة `sandbox=""` الفارغة تمثّل أشد مستوى تقييد وفق مبدأ أقل صلاحية. أما تعطيل العزل فعكسه تمامًا؛ القيمة الفارغة أشد تقييد ممكن.',
         explanationEn:
-          'An empty `sandbox=""` enforces the strictest sandbox policy under least privilege.',
+          'An empty `sandbox=""` enforces the strictest sandbox policy under least privilege. Disabling isolation is the opposite; the empty value is the strictest restriction.',
       },
     ],
   },
@@ -563,9 +563,9 @@ export const htmlUnit3Part1: HtmlLesson[] = [
         ],
         answer: 0,
         explanationAr:
-          'الأيقونة المرافقة لنص صريح زخرفية؛ إخفاؤها بـ`aria-hidden="true"` يمنع التكرار المزعج في قارئ الشاشة.',
+          'الأيقونة المرافقة لنص صريح زخرفية؛ إخفاؤها بـ`aria-hidden="true"` يمنع التكرار المزعج في قارئ الشاشة. أما حذف نص الزر فيترك الأيقونة وحدها بلا اسم مفهوم لقارئ الشاشة.',
         explanationEn:
-          'An icon next to explicit text is decorative; `aria-hidden="true"` prevents redundant announcements.',
+          'An icon next to explicit text is decorative; `aria-hidden="true"` prevents redundant announcements. Deleting the button text leaves the icon alone with no understandable name.',
       },
       {
         questionAr:
@@ -1106,9 +1106,9 @@ export const htmlUnit3Part1: HtmlLesson[] = [
         ],
         answer: 0,
         explanationAr:
-          '`<datalist>` يرتبط بـ`<input list="...">` لتقديم قائمة اقتراحات غير مُلزمة، بينما `<select>` يفرض الاختيار من القائمة فقط.',
+          '`<datalist>` يرتبط بـ`<input list="...">` لتقديم قائمة اقتراحات غير مُلزمة، بينما `<select>` يفرض الاختيار من القائمة فقط. أما السماح بنص حر فهو ميزة datalist لا select.',
         explanationEn:
-          "`<datalist>` attaches non-binding autocomplete suggestions to `<input>`, whereas `<select>` enforces choosing from predefined options.",
+          "`<datalist>` attaches non-binding autocomplete suggestions to `<input>`, whereas `<select>` enforces choosing from predefined options. Free text is datalist's feature, not select's.",
       },
       {
         questionAr:
@@ -1129,9 +1129,9 @@ export const htmlUnit3Part1: HtmlLesson[] = [
         ],
         answer: 1,
         explanationAr:
-          'بدون خيار قيمته فارغة `""`، يُعد الخيار الأول مختارًا تلقائيًا فينجح شرط `required` دون أن يختار المستخدم شيئًا.',
+          'بدون خيار قيمته فارغة `""`، يُعد الخيار الأول مختارًا تلقائيًا فينجح شرط `required` دون أن يختار المستخدم شيئًا. أما إخفاء القائمة فلا علاقة له بقيمة الخيار الأول.',
         explanationEn:
-          "Without an empty-value placeholder option, the first real option is preselected and satisfies `required` automatically.",
+          "Without an empty-value placeholder option, the first real option is preselected and satisfies `required` automatically. Hiding the list has nothing to do with the first option's value.",
       },
       {
         questionAr:
@@ -1152,9 +1152,9 @@ export const htmlUnit3Part1: HtmlLesson[] = [
         ],
         answer: 1,
         explanationAr:
-          'تُعلن `aria-invalid="true"` حالة الخطأ، وتربط `aria-describedby` الرسالة بالحقل، وتنبه `role="alert"` المستخدم فور ظهور الخطأ.',
+          'تُعلن `aria-invalid="true"` حالة الخطأ، وتربط `aria-describedby` الرسالة بالحقل، وتنبه `role="alert"` المستخدم فور ظهور الخطأ. أما placeholder="خطأ" فيختفي عند الكتابة ولا يرتبط بالحقل دلاليًا.',
         explanationEn:
-          '`aria-invalid="true"` flags error state, `aria-describedby` binds the explanation, and `role="alert"` announces it immediately.',
+          '`aria-invalid="true"` flags error state, `aria-describedby` binds the explanation, and `role="alert"` announces it immediately. placeholder="error" vanishes while typing and is not semantically linked to the field.',
       },
     ],
   },

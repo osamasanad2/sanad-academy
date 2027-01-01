@@ -190,6 +190,31 @@ export const nestjsUnit2Lessons: CourseLesson[] = [
           ],
         },
       },
+      {
+        "title": {
+          "ar": "تطبيق عملي: رفض طلب تسجيل ناقص قبل أن يلمس قاعدة البيانات",
+          "en": "Hands-on: rejecting an incomplete signup before it touches the database"
+        },
+        "paragraphs": {
+          "ar": [
+            "كائن نقل البيانات (DTO) شكل معلن لما يقبله مدخل الواجهة بالضبط، وأنبوب التحقق (Validation Pipe) حارس يفحص كل طلب وارد ضد هذا الشكل ويرفض المخالف برسالة واضحة. تخيّل نموذج تسجيل في منصة تعليمية يصل بلا بريد إلكتروني أو بعمر نصي بدل رقم؛ بلا حارس يصل الخلل إلى قاعدة البيانات وينفجر هناك برسالة غامضة.",
+            "سطرًا سطرًا: @IsEmail() يفرض أن الحقل بريد إلكتروني صحيح الشكل. @IsInt() و@Min(5) يفرضان عمرًا صحيحًا لا يقل عن خمس سنوات. علامة التعجب بعد اسم الحقل تعني للمترجم: هذا الحقل سيُملأ حتمًا وقت التشغيل. حين يصل طلب مخالف يردّ NestJS برمز 400 وقائمة بالأخطاء حقلًا حقلًا، قبل أن تعمل أي شيفرة من منطقك. القاعدة: تحقق عند الباب، واجعل الداخل يفترض بيانات سليمة."
+          ],
+          "en": [
+            "A data transfer object (DTO) is a declared shape for exactly what an API input accepts, and a validation pipe is a guard checking every incoming request against that shape, rejecting violations with a clear message. Imagine a signup form on a learning platform arriving with no email or a text age instead of a number; without a guard the defect reaches the database and explodes there with a cryptic message.",
+            "Line by line: @IsEmail() requires the field to be a well-formed email. @IsInt() and @Min(5) require an integer age of at least five. The exclamation mark after the field name tells the compiler: this field will definitely be filled at runtime. When a violating request arrives, NestJS answers 400 with a field-by-field error list, before any of your logic runs. The rule: validate at the door, and let the inside assume sound data."
+          ]
+        },
+        "code": {
+          "language": "typescript",
+          "snippet": "import { IsEmail, IsInt, Min } from 'class-validator';\n\n// شكل طلب التسجيل المقبول بالضبط\nexport class CreateStudentDto {\n  @IsEmail()          // يجب أن يكون بريدًا صحيح الشكل\n  email!: string;\n\n  @IsInt()            // يجب أن يكون عددًا صحيحًا\n  @Min(5)             // ولا يقل عن خمس سنوات\n  age!: number;\n}",
+          "explanation": {
+            "ar": "زخارف التحقق تعلن قواعد كل حقل، وأنبوب التحقق يرفض المخالف برمز 400 قبل منطقك.",
+            "en": "Validation decorators declare each field's rules, and the validation pipe rejects violations with 400 before your logic."
+          },
+          "expectedOutput": "POST /students  {\"email\": \"not-an-email\", \"age\": 3}\n-> 400 Bad Request\n   email must be an email; age must not be less than 5"
+        }
+      },
     ],
     pitfalls: [
       {
@@ -981,6 +1006,31 @@ export const nestjsUnit2Lessons: CourseLesson[] = [
             },
           ],
         },
+      },
+      {
+        "title": {
+          "ar": "تطبيق عملي: حارس يمنع الزائر من صفحة حسابه",
+          "en": "Hands-on: a guard keeping visitors out of the account page"
+        },
+        "paragraphs": {
+          "ar": [
+            "الحارس (Guard) مكوّن يقرر قبل تنفيذ المعالج: هل يُسمح لهذا الطلب بالمرور؟ رمز JWT بطاقة موقّعة يحملها العميل بعد تسجيل الدخول تثبت هويته دون جلسة محفوظة في الخادم. تخيّل صفحة «كورساتي» في منصة تعليمية: زائر بلا بطاقة يجب أن يتلقى 401 لا قائمة فارغة مربكة.",
+            "سطرًا سطرًا: @UseGuards(AuthGuard('jwt')) يضع الحارس على هذا المسار وحده. حين يصل طلب، يقرأ الحارس ترويسة Authorization ويتحقق من توقيع البطاقة وصلاحيتها؛ إن نجح مرّر الطلب وأرفق بيانات المستخدم، وإن فشل أوقف كل شيء برمز 401. لاحظ أن المعالج نفسه لا يعرف شيئًا عن البطاقات؛ فصلٌ نظيف يجعل كل مسار محمي بسطر واحد قابل للمراجعة. وتذكّر أن الحارس يثبت الهوية، أما صلاحية الوصول لبيانات غيرك فسؤال آخر تجيب عنه طبقة التخويل."
+          ],
+          "en": [
+            "A guard is a component deciding before the handler runs: may this request pass? A JWT is a signed token the client carries after login, proving identity without a server-side session. Imagine a 'my courses' page on a learning platform: a visitor without a token must receive 401, not a confusing empty list.",
+            "Line by line: @UseGuards(AuthGuard('jwt')) places the guard on this route alone. When a request arrives, the guard reads the Authorization header and verifies the token's signature and expiry; on success it passes the request with user data attached, on failure it stops everything with 401. Notice the handler itself knows nothing about tokens; clean separation making every protected route one reviewable line. Remember the guard proves identity, while permission to reach someone else's data is another question answered by the authorization layer."
+          ]
+        },
+        "code": {
+          "language": "typescript",
+          "snippet": "@Controller('my-courses')\nexport class MyCoursesController {\n  // الحارس يفحص بطاقة JWT قبل تنفيذ المعالج\n  @UseGuards(AuthGuard('jwt'))\n  @Get()\n  list(@Request() req) {\n    // هنا المستخدم موثّق حتمًا، وبطاقته في req.user\n    return this.courses.findByStudent(req.user.id);\n  }\n}",
+          "explanation": {
+            "ar": "سطر واحد يحمي المسار: بلا بطاقة صالحة يردّ الحارس 401 ولا يعمل المعالج أصلًا.",
+            "en": "One line protects the route: without a valid token the guard answers 401 and the handler never runs."
+          },
+          "expectedOutput": "GET /my-courses            (بلا بطاقة)  -> 401 Unauthorized\nGET /my-courses  Authorization: Bearer <jwt>  -> 200 [ ... ]"
+        }
       },
     ],
     pitfalls: [

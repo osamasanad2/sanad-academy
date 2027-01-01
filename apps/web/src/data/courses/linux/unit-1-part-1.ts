@@ -1003,7 +1003,7 @@ export const linuxUnit1Part1Lessons: CourseLesson[] = [
             "رتّب وصفِّ: ls -lt الأحدث أولًا لتعرف ما تغير، وls -S الأكبر أولًا عند ضيق القرص. هذه الأعلام الصغيرة توفر دقائق كل يوم وتكشف الشذوذ بسرعة.",
           ],
           en: [
-            "ls -lah shows طويل، مخفي، أحجام بشرية; columns: permissions, owner, group, size, date, name. Hidden files start with dot .bashrc, .config—not secret, just settings not cluttering listing. cd - returns to previous directory, cd alone home, cd .. parent.",
+            "ls -lah shows long, hidden, human sizes; columns: permissions, owner, group, size, date, name. Hidden files start with dot .bashrc, .config—not secret, just settings not cluttering listing. cd - returns to previous directory, cd alone home, cd .. parent.",
             "Sort and filter: ls -lt newest first to see what changed, ls -S largest first when disk is tight. These small flags save minutes daily and expose anomalies fast.",
           ],
         },

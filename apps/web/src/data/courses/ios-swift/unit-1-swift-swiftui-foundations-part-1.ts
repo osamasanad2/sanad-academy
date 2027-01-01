@@ -49,6 +49,114 @@ export const iosUnit1Part1Lessons: CourseLesson[] = [
     ],
     sections: [
       {
+        "title": {
+          "ar": "أول نجاح في 3 دقائق: أول شاشة آيفون في ثمانية أسطر",
+          "en": "First win in 3 minutes: your first iPhone screen in eight lines"
+        },
+        "paragraphs": {
+          "ar": [
+            "Swift لغة آبل لبناء تطبيقات آيفون، وSwiftUI إطارها لبناء الواجهات بوصف الشكل لا برسمه خطوة خطوة. الواجهة (View) قطعة شاشة تصف ما يراه المستخدم. المثال التالي شاشة كاملة: أيقونة وعنوان ترحيب، تظهر في المعاينة الحية داخل Xcode فور كتابتها.",
+            "سطرًا سطرًا: struct ContentView: View يعرّف شاشة اسمها ContentView. var body هو وصف محتواها. VStack يرتّب عناصره عموديًا واحدًا تحت الآخر. Image(systemName:) يعرض أيقونة جاهزة من مكتبة آبل اسمها globe. Text يعرض جملة الترحيب. لاحظ أنك لا تقول للنظام أين يرسم كل عنصر بالإحداثيات؛ تصف الترتيب والعلاقات وهو يتولى المقاسات لكل جهاز. هذه هي روح SwiftUI، وبقية الدرس تبني عليها؛ جلسة أولى قصيرة تكتفي بهذا القسم والجدول التالي."
+          ],
+          "en": [
+            "Swift is Apple's language for building iPhone apps, and SwiftUI is its framework for building interfaces by describing the shape rather than drawing it step by step. A view is a piece of screen describing what the user sees. The example below is a complete screen: an icon and a welcome title, appearing in Xcode's live preview the moment you write it.",
+            "Line by line: struct ContentView: View defines a screen named ContentView. var body describes its content. VStack stacks its elements vertically, one under another. Image(systemName:) shows a ready-made Apple icon named globe. Text shows the welcome sentence. Notice you never tell the system pixel coordinates; you describe order and relationships and it handles sizing for every device. That is the spirit of SwiftUI, and the rest of the lesson builds on it; a short first sitting needs only this section and the next table."
+          ]
+        },
+        "code": {
+          "language": "swift",
+          "snippet": "import SwiftUI // استيراد إطار الواجهات\n\nstruct ContentView: View { // تعريف شاشة\n    var body: some View { // وصف محتوى الشاشة\n        VStack { // ترتيب عمودي للعناصر\n            Image(systemName: \"globe\") // أيقونة جاهزة\n            Text(\"مرحبًا بك في تطبيقك الأول\") // عنوان الترحيب\n        }\n    }\n}",
+          "explanation": {
+            "ar": "ثمانية أسطر تصف شاشة كاملة: أيقونة فوق عنوان، والنظام يتولى المقاسات والمواضع لكل جهاز.",
+            "en": "Eight lines describe a complete screen: an icon above a title, with the system handling sizes and positions for every device."
+          },
+          "expectedOutput": "(في معاينة Xcode ترى أيقونة كرة أرضية وتحتها: مرحبًا بك في تطبيقك الأول)"
+        }
+      },
+      {
+        "title": {
+          "ar": "لماذا تتعلم هذا؟ أين تقابل Swift وSwiftUI",
+          "en": "Why learn this? Where you meet Swift and SwiftUI"
+        },
+        "paragraphs": {
+          "ar": [
+            "كل تطبيق آيفون تستخدمه يوميًا مبني غالبًا بهذه اللغة وهذا الإطار. الجدول يربط ما تتعلمه بشاشات تعرفها."
+          ],
+          "en": [
+            "Almost every iPhone app you use daily is built with this language and framework. The table ties what you are learning to screens you know."
+          ]
+        },
+        "table": {
+          "title": {
+            "ar": "SwiftUI في مواقف مألوفة",
+            "en": "SwiftUI in familiar situations"
+          },
+          "headers": {
+            "ar": [
+              "الشاشة التي تعرفها",
+              "ما تبنيه أنت",
+              "المفهوم الذي ستتعلمه"
+            ],
+            "en": [
+              "A screen you know",
+              "What you build",
+              "The concept you will learn"
+            ]
+          },
+          "rows": [
+            {
+              "cellsAr": [
+                "قائمة محادثات في تطبيق رسائل",
+                "صفوف تتكرر من بيانات حقيقية",
+                "List وForEach"
+              ],
+              "cellsEn": [
+                "A chat list in a messaging app",
+                "Rows repeated from real data",
+                "List and ForEach"
+              ]
+            },
+            {
+              "cellsAr": [
+                "زر إعجاب يتلوّن عند الضغط",
+                "حالة تتغير فتتحدث الشاشة وحدها",
+                "@State"
+              ],
+              "cellsEn": [
+                "A like button that colors when tapped",
+                "State changes and the screen updates itself",
+                "@State"
+              ]
+            },
+            {
+              "cellsAr": [
+                "التنقل من قائمة إلى تفاصيل",
+                "شاشة تدفع شاشة أخرى فوقها",
+                "NavigationStack"
+              ],
+              "cellsEn": [
+                "Moving from a list to details",
+                "One screen pushing another above it",
+                "NavigationStack"
+              ]
+            },
+            {
+              "cellsAr": [
+                "الوضع الليلي في كل التطبيقات",
+                "ألوان تتكيف مع مظهر النظام",
+                "الألوان الدلالية Semantic Colors"
+              ],
+              "cellsEn": [
+                "Dark mode across all apps",
+                "Colors adapting to the system appearance",
+                "Semantic colors"
+              ]
+            }
+          ]
+        }
+      },
+
+      {
         title: {
           ar: "ابدأ من هنا: مثال سهل أولًا (Start Here: An Easy Example First)",
           en: "Start here: an easy example first",
@@ -61,7 +169,7 @@ export const iosUnit1Part1Lessons: CourseLesson[] = [
           ],
           en: [
             "The smallest useful screen: a greeting text and a button that increments a counter. Paste it into ContentView and run the preview.",
-            "Line by line: (1) Imports the SwiftUI framework so its types such as View, Text, and Button are available. (2) A blank line for readability only. (3) Defines a struct named ContentView conforming to the View protocol—it is a screen or part of one. (4) Defines state named count starting at zero; @State means SwiftUI stores it and redraws on change, and private keeps it inside this view. (5) A blank line. (6) The body property describes the interface; some View means 'some view type' the compiler infers. (7) VStack arranges children vertically; spacing: 16 puts 16 points between them. (8) Text shows a string, and \\(count) embeds the counter value inside it (string interpolation). (9) Button titled 'انقرني' (Tap me); the braces run on tap: increment the counter by one. (10) Closes the VStack. (11) The padding modifier adds padding around the whole content. (12) Closes body. (13) Closes the struct.",
+            "Line by line: (1) Imports the SwiftUI framework so its types such as View, Text, and Button are available. (2) A blank line for readability only. (3) Defines a struct named ContentView conforming to the View protocol—it is a screen or part of one. (4) Defines state named count starting at zero; @State means SwiftUI stores it and redraws on change, and private keeps it inside this view. (5) A blank line. (6) The body property describes the interface; some View means 'some view type' the compiler infers. (7) VStack arranges children vertically; spacing: 16 puts 16 points between them. (8) Text shows a string, and \\(count) embeds the counter value inside it (string interpolation). (9) Button titled 'click me' (Tap me); the braces run on tap: increment the counter by one. (10) Closes the VStack. (11) The padding modifier adds padding around the whole content. (12) Closes body. (13) Closes the struct.",
             "Try it: change exactly one value, predict the result before running, then compare with the expected output.",
           ],
         },
@@ -223,6 +331,88 @@ export const iosUnit1Part1Lessons: CourseLesson[] = [
             en: "Right-to-left direction and Arabic fonts expose layout problems early; fixing them in preview is cheaper than after release.",
           },
         },
+      },
+      {
+        "title": {
+          "ar": "الخلاصة السريعة وورقة المراجعة قبل الامتحان",
+          "en": "Quick review and cheat sheet before the exam"
+        },
+        "paragraphs": {
+          "ar": [
+            "خمس جمل تلخص الدرس: Swift لغة آبل الآمنة سريعة الأداء. SwiftUI يصف الواجهة إعلانيًا: تقول ما تريد لا كيف يُرسم. كل شاشة View وبداخلها body يصف المحتوى. VStack يرتّب عموديًا وHStack أفقيًا وZStack فوق بعضه. والمعاينة الحية في Xcode تريك النتيجة أثناء الكتابة فتتعلم بالتجربة الفورية."
+          ],
+          "en": [
+            "Five sentences summarize the lesson: Swift is Apple's safe, fast language. SwiftUI describes interfaces declaratively: you say what you want, not how to draw it. Every screen is a View whose body describes the content. VStack stacks vertically, HStack horizontally, and ZStack layers elements. Xcode's live preview shows the result as you type, so you learn by instant experiment."
+          ]
+        },
+        "table": {
+          "title": {
+            "ar": "ورقة مراجعة: مفاهيم الدرس الأول",
+            "en": "Cheat sheet: first-lesson concepts"
+          },
+          "headers": {
+            "ar": [
+              "المفهوم",
+              "معناه بجملة واحدة"
+            ],
+            "en": [
+              "Concept",
+              "Meaning in one sentence"
+            ]
+          },
+          "rows": [
+            {
+              "cellsAr": [
+                "View",
+                "قطعة شاشة تصف ما يراه المستخدم"
+              ],
+              "cellsEn": [
+                "View",
+                "A piece of screen describing what the user sees"
+              ]
+            },
+            {
+              "cellsAr": [
+                "body",
+                "وصف محتوى الشاشة الذي يعيد رسمه النظام عند تغيّر الحالة"
+              ],
+              "cellsEn": [
+                "body",
+                "The content description the system redraws when state changes"
+              ]
+            },
+            {
+              "cellsAr": [
+                "VStack / HStack",
+                "ترتيب العناصر عموديًا / أفقيًا"
+              ],
+              "cellsEn": [
+                "VStack / HStack",
+                "Stacking elements vertically / horizontally"
+              ]
+            },
+            {
+              "cellsAr": [
+                "@State",
+                "قيمة تملكها الشاشة وتغيّرها يعيد رسمها"
+              ],
+              "cellsEn": [
+                "@State",
+                "A value the screen owns; changing it redraws the screen"
+              ]
+            },
+            {
+              "cellsAr": [
+                "المعاينة الحية (Preview)",
+                "نتيجة الشاشة داخل Xcode أثناء الكتابة"
+              ],
+              "cellsEn": [
+                "Live preview",
+                "The screen's result inside Xcode as you type"
+              ]
+            }
+          ]
+        }
       },
     ],
     pitfalls: [
@@ -520,7 +710,7 @@ export const iosUnit1Part1Lessons: CourseLesson[] = [
           ],
           en: [
             "A small user card: a constant, a variable, interpolated text, and an optional unwrapped safely.",
-            "Line by line: (1) A constant name, inferred as String, never changing later. (2) A variable points, an Int starting at forty. (3) Adds ten to points; += abbreviates points = points + 10. (4) An optional String nickname holding nil—no nickname; the question mark after the type means optional. (5) Prints interpolated text: \\(name) and \\(points) embed both values. (6) The ?? operator supplies 'بلا لقب' (no nickname) when absent—no crash, no ambiguous empty text.",
+            "Line by line: (1) A constant name, inferred as String, never changing later. (2) A variable points, an Int starting at forty. (3) Adds ten to points; += abbreviates points = points + 10. (4) An optional String nickname holding nil—no nickname; the question mark after the type means optional. (5) Prints interpolated text: \\(name) and \\(points) embed both values. (6) The ?? operator supplies 'without a title' (no nickname) when absent—no crash, no ambiguous empty text.",
             "Try it: change exactly one value, predict the result before running, then compare with the expected output.",
           ],
         },
@@ -1471,7 +1661,7 @@ export const iosUnit1Part1Lessons: CourseLesson[] = [
           ],
           en: [
             "Passing a function as an argument passes behavior, not data: sorted(by:) does not know your criterion until you give it a closure comparing two elements. Capturing means the closure remembers surrounding variables even after the creating function ends—the basis of counters and small hidden state, needing memory attention we revisit with classes.",
-            'Shorthand $0 and $1 abbreviate short obvious closures, but in a long closure they hide meaning; the rule: shorthand for a one-line obvious case, named parameters for anything needing reading. The trailing closure makes SwiftUI calls readable: Button("حفظ") { save() } puts the tap-action closure outside the parentheses.',
+            'Shorthand $0 and $1 abbreviate short obvious closures, but in a long closure they hide meaning; the rule: shorthand for a one-line obvious case, named parameters for anything needing reading. The trailing closure makes SwiftUI calls readable: Button("save") { save() } puts the tap-action closure outside the parentheses.',
           ],
         },
         code: {
@@ -1750,7 +1940,7 @@ export const iosUnit1Part1Lessons: CourseLesson[] = [
         questionAr:
           'زر SwiftUI يكتب Button("حفظ") { save() }. ما بين المعقوفين؟',
         questionEn:
-          'A SwiftUI button is written Button("حفظ") { save() }. What is between the braces?',
+          'A SwiftUI button is written Button("save") { save() }. What is between the braces?',
         optionsAr: ["قاموس", "شرط", "تعليق", "إغلاق أخير ينفذ عند النقر"],
         optionsEn: [
           "A dictionary",

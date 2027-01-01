@@ -484,7 +484,7 @@ export const mlopsUnit3Part1Lessons: CourseLesson[] = [
           "Review the trigger periodically: a stable model may need quarterly retraining, a fraud model daily. Frequency follows world-change speed and risk, not habit.",
         ] },
         code: {
-          language: "python",
+          language: "bash",
           snippet: "# cron: weekly retrain, Mondays 03:00, single instance\n0 3 * * 1 flock -n /tmp/retrain.lock python -m src.retrain --window-days 180",
           explanation: { ar: "تطبيق عملي متقدم بعد المثال السهل، يربط الفكرة بأدوات الإنتاج الحقيقية.", en: "An advanced practical application after the easy example, tying the idea to real production tools." },
           expectedOutput: "candidate recall=0.795 champion=0.780 decision=keep",
