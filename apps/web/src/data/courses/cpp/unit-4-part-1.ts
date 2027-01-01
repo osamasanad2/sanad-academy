@@ -413,21 +413,43 @@ int main() {
       },
     ],
     playgroundMode: "readonly",
-    code: `// cpp-inheritance-polymorphism-demo.js
-// يحاكي الإرسال الافتراضي والقطع بلغة جافاسكربت.
-function makeShape(name, areaFn) {
-  return { name: name, area: areaFn };
+    code: `// cpp-inheritance-polymorphism-demo.cpp
+// التشغيل: g++ -std=c++20 -Wall -Wextra demo.cpp -o demo && ./demo
+#include <iostream>
+#include <memory>
+#include <string>
+#include <utility>
+#include <vector>
+
+struct Shape {
+  virtual ~Shape() = default;                 // مدمّر افتراضي للحذف عبر القاعدة
+  virtual double area() const = 0;            // تجريد: لا كائن Shape خام
+  virtual std::string name() const = 0;
+};
+struct Square : Shape {
+  explicit Square(double side) : side_(side) {}
+  double area() const override { return side_ * side_; }
+  std::string name() const override { return "square"; }
+  double side_;
+};
+struct Circle : Shape {
+  explicit Circle(double r) : r_(r) {}
+  double area() const override { return 3.14159 * r_ * r_; }
+  std::string name() const override { return "circle"; }
+  double r_;
+};
+
+int main() {
+  std::vector<std::unique_ptr<Shape>> shapes;  // تعدد أشكال عبر مؤشرات مالكة
+  shapes.push_back(std::make_unique<Square>(3));
+  shapes.push_back(std::make_unique<Circle>(1));
+  for (const auto& s : shapes)
+    std::cout << s->name() << " area=" << s->area() << "\\n";
+  return 0;
 }
-const shapes = [
-  makeShape("circle", function () { return 3.14159 * 2 * 2; }),
-  makeShape("square", function () { return 3 * 3; })
-];
-shapes.forEach(function (s) {
-  console.log(s.name, "area=" + s.area().toFixed(4));
-});
-// القطع في C++: نسخ بالقيمة يفقد تنفيذ المشتق.
-const sliced = { name: "shape", area: function () { return 0; } };
-console.log("sliced area=" + sliced.area(), "(derived part lost)");`,
+// المخرج المتوقع:
+// square area=9
+// circle area=3.14159`,
     quiz: [
       {
         questionAr:
@@ -903,18 +925,29 @@ int main() {
       },
     ],
     playgroundMode: "readonly",
-    code: `// cpp-memory-model-atomics-demo.js
-// يحاكي عدّادًا ذرّيًا ونشر release/acquire.
-let counter = 0;
-for (let t = 0; t < 4; t++) {
-  for (let i = 0; i < 100000; i++) counter += 1; // ذرّي في C++
+    code: `// cpp-memory-model-atomics-demo.cpp
+// التشغيل: g++ -std=c++20 -Wall -Wextra -pthread demo.cpp -o demo && ./demo
+#include <atomic>
+#include <iostream>
+#include <thread>
+
+int main() {
+  std::atomic<bool> ready{false};
+  int payload = 0;  // بيانات عادية يحميها ترتيب الذاكرة
+  std::thread producer([&] {
+    payload = 42;
+    ready.store(true, std::memory_order_release);  // كل ما قبلها يظهر قبل العلم
+  });
+  std::thread consumer([&] {
+    while (!ready.load(std::memory_order_acquire)) { /* انتظار */ }
+    std::cout << "consumer sees payload=" << payload << "\\n";  // مضمون 42
+  });
+  producer.join();
+  consumer.join();
+  return 0;
 }
-console.log("counter=" + counter);
-let data = 0;
-let ready = false;
-data = 42;        // تجهيز البيانات أولًا
-ready = true;     // release: نشر كل ما قبلها
-if (ready) console.log("published data=" + data); // acquire`,
+// المخرج المتوقع:
+// consumer sees payload=42`,
     quiz: [
       {
         questionAr:

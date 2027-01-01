@@ -386,7 +386,7 @@ private:
           ],
           en: [
             "No global variables for paths or flags; every requirement attached to its target with justified public or private.",
-            "Clean build from scratch with أمر موثق واحد, and tests running via ctest or equivalent.",
+            "Clean build from scratch with one documented command, and tests running via ctest or equivalent.",
             "A CI recipe blocking merge on build, test or sanitizer failure, with a reasonably fast matrix.",
           ],
         },
@@ -518,37 +518,25 @@ private:
       },
     ],
     playgroundMode: "readonly",
-    code: `// cpp-build-cmake-packages-demo.js
-// يحاكي حل تبعيات بإصدارات مثبتة مقابل
-// أحدث عائم ومفاضلات نشر ساكن مقابل مشترك.
+    code: `// cpp-build-cmake-packages-demo.cpp
+// هذا ملف المصدر؛ بجانبه ضع CMakeLists.txt التالي في تعليق، ثم:
+//   cmake -S . -B build && cmake --build build && ./build/demo
+// --- CMakeLists.txt ---
+// cmake_minimum_required(VERSION 3.20)
+// project(sanad_demo CXX)
+// set(CMAKE_CXX_STANDARD 20)
+// add_executable(demo main.cpp)
+// target_compile_options(demo PRIVATE -Wall -Wextra)
+#include <iostream>
 
-function resolve(manifest, registry, pinned) {
-  const resolved = {};
-  for (const name of Object.keys(manifest)) {
-    resolved[name] = pinned ? manifest[name] : registry[name];
-  }
-  return resolved;
+int main() {
+  std::cout << "built by CMake target: demo\\n";
+  std::cout << "C++ standard macro: " << __cplusplus << "\\n";
+  return 0;
 }
-
-const manifest = { fmt: "10.2.1", catch2: "3.5.2" };
-const registryToday = { fmt: "10.2.1", catch2: "3.5.2" };
-const registryTomorrow = { fmt: "11.0.0", catch2: "3.6.0" };
-
-console.log("pinned today:   ", resolve(manifest, registryToday, true));
-console.log("pinned tomorrow:", resolve(manifest, registryTomorrow, true));
-console.log("floating tomorrow:", resolve(manifest, registryTomorrow, false));
-console.log("Floating builds break with no change from you;");
-console.log("pinned builds reproduce until a tested update PR.");
-
-// رسم مفاضلة نشر لأداة CLI واحدة.
-const products = 3;
-const librarySizeMB = 2;
-console.log("static: each binary grows ~" + librarySizeMB +
-  "MB, one file to ship, security fix = rebuild all " + products);
-console.log("shared: one library file updates all " + products +
-  " products, but every user machine needs the right version");
-console.log("Decide by product and distribution, document it,");
-console.log("and guard API/ABI breaks as major-version events.");`,
+// المخرج المتوقع (قيمة __cplusplus تعتمد على المترجم، غالبًا 202002):
+// built by CMake target: demo
+// C++ standard macro: 202002`,
     quiz: [
       {
         questionAr:
@@ -687,7 +675,7 @@ console.log("and guard API/ABI breaks as major-version events.");`,
       "الكوروتينات في `C++20` آلية لغة لدوال تعلق وتستأنف، تبنى عليها مولدات ومهام غير متزامنة، لكن المكتبة القياسية منحت الآلية دون منظومة مهام كاملة جاهزة، فالاستخدام الإنتاجي اليوم غالبًا عبر مكتبات وأطر توفر أنواع مهام ومجدولات. ادخلها بفهم أنها أداة تحكم تدفق قوية بتعقيد عمر وملكية حقيقي، لا سحر يجعل التزامن سهلًا. وعلى مستوى السلامة الشامل، إرشادات الأساس (`CppCoreGuidelines`) ومحللاتها وملامح سلامة ناشئة في منظومة اللغة تدفع `C++` نحو افتراضات آمنة: ملكية معلنة، ولا مؤشرات خام مالكة، وفحص حدود، وتجنب سلوك غير معرّف بتصميم. والمقارنة الصادقة مع `Rust` تعترف أن ضمانات ملكيتها واقتراضها عند الترجمة تمنع فئات أخطاء ذاكرة وسباقات بنيويًا بلا جامع قمامة، بثمن منحنى تعلم ومنظومة أصغر في مجالات كثيرة؛ وتبقى `C++` عقلانية حيث مكتبات وعتاد وفرق واعتماديات قائمة، أو متطلبات توافق ثنائي ومنصات لا تغطيها البدائل. قرار لغة أنظمة جديد يقاس بمعايير مشروعك لا بحرب معسكرات.",
     ],
     explanationEn: [
-      "Concepts in C++20 made template constraints a declared part of the interface instead of obscure substitution-failure tricks: a function accepting a sortable type or a range of numbers declares that in a readable name, so the compiler rejects misuse with a message naming the violated constraint instead of a wall of أخطاء قالب داخلية. This changes template library design: small constraints named by domain meaning, interfaces documenting requirements in their code not a forgotten comment, and overloading chosen by constraint clearly. Ranges are their practical companion: algorithms taking a whole range instead of repeated begin-end pairs, and filters and transforms composing in lazy streaming pipelines building no intermediate containers. Lazy evaluation is gain and responsibility together: an unconsumed pipeline never executed, and a view over data dying before consumption is a classic lifetime bug in modern dress.",
+      "Concepts in C++20 made template constraints a declared part of the interface instead of obscure substitution-failure tricks: a function accepting a sortable type or a range of numbers declares that in a readable name, so the compiler rejects misuse with a message naming the violated constraint instead of a wall of internal template errors. This changes template library design: small constraints named by domain meaning, interfaces documenting requirements in their code not a forgotten comment, and overloading chosen by constraint clearly. Ranges are their practical companion: algorithms taking a whole range instead of repeated begin-end pairs, and filters and transforms composing in lazy streaming pipelines building no intermediate containers. Lazy evaluation is gain and responsibility together: an unconsumed pipeline never executed, and a view over data dying before consumption is a classic lifetime bug in modern dress.",
       "Modules are C++20's biggest and slowest-maturing promise: importing compiled interfaces instead of textually copying headers into every translation unit, with name isolation and theoretically faster builds. The honest state is that main compiler support advanced greatly but the tooling ecosystem—package managers, analyzers, mixed builds and old library headers—is still maturing, and adopting modules in a production project is a decision tested with your actual compilers and libraries, not article enthusiasm. A small new project on a modern compiler may start with them; a huge codebase with header libraries adopts gradually or waits. Honesty about adoption state is part of modern-language professionalism: a standardized feature existing does not mean an ecosystem ready for every project today.",
       "Non-owning views are among modern C++'s most useful daily tools and most dangerous in lifetime: std::string_view views a string without copying it, and std::span views a contiguous array with its length, passing for reading with no allocation or copy and carrying size with the pointer so separate-length errors vanish. But a view owns nothing; if the original data dies or its container reallocates, the view dangles reading foreign memory with undefined behavior. The rule is strict: a view lives only inside its data's scope, is never stored in a long-lived structure except under a documented guaranteed lifetime contract, and never returns from a function pointing at its local. Analyzers and sanitizers catch some dangling, but design discipline—clear ownership and short-lived views—is the first protection.",
       "Coroutines in C++20 are a language mechanism for functions suspending and resuming, on which generators and asynchronous tasks are built, but the standard library granted the mechanism without a complete ready task ecosystem, so production use today is usually through libraries and frameworks providing task types and schedulers. Enter them understanding they are a powerful flow-control tool with real lifetime and ownership complexity, not magic making concurrency easy. At whole-safety level, the CppCoreGuidelines, their analyzers and emerging safety profiles in the language ecosystem push C++ toward safe defaults: declared ownership, no owning raw pointers, bounds checking, and avoiding undefined behavior by design. The honest Rust comparison admits its compile-time ownership and borrowing guarantees prevent whole memory-error and race classes structurally with no garbage collector, at the price of a learning curve and smaller ecosystem in many domains; C++ remains rational where existing libraries, hardware, teams and dependencies stand, or binary-compatibility and platform requirements alternatives do not cover. A new systems-language decision is measured by your project's criteria, not camp warfare.",
@@ -1175,35 +1163,30 @@ std::size_t countLong(std::span<const std::string_view> words,
       },
     ],
     playgroundMode: "readonly",
-    code: `// cpp-modern-cpp-safety-demo.js
-// يحاكي عرضًا متدليًا: عرض يستعير بيانات لا
-// يملكها فموت مالك أو إعادة تخصيص يبطله صامتًا.
+    code: `// cpp-modern-cpp-safety-demo.cpp
+// التشغيل: g++ -std=c++20 -Wall -Wextra demo.cpp -o demo && ./demo
+#include <iostream>
+#include <span>
+#include <string_view>
+#include <vector>
 
-function makeView(owner) {
-  return { data: owner.data, length: owner.data.length,
-           ownerAlive: () => owner.alive };
+int sum(std::span<const int> values) {  // عرض لا يملك: حجم + مؤشر بلا نسخ
+  int total = 0;
+  for (int v : values) total += v;
+  return total;
 }
 
-const owner = { data: [10, 20, 30], alive: true };
-const view = makeView(owner);
-console.log("view while owner alive:", view.data.slice(0, view.length));
-
-// مالك يموت / حاوية تعيد تخصيص: بـC++ عرض الآن
-// متدلٍ وقراءته سلوك غير معرّف مهما
-// بدت قمامة معقولة. هذا نموذج يعلّمه بدلًا.
-owner.alive = false;
-owner.data = [9999, -7777, 12345]; // ذاكرة معاد استخدامها من آخرين
-console.log("owner alive:", view.ownerAlive());
-console.log("reading dangling view would see:", view.data);
-console.log("In C++ that read is undefined behavior, not data.");
-
-// نمط آمن: عرض يعيش داخل نطاق مالك أو انسخ.
-const owner2 = { data: [1, 2, 3], alive: true };
-const copy = owner2.data.slice(); // نسخة مالكة مستقلة
-owner2.alive = false;
-console.log("owning copy after owner death:", copy);
-console.log("Rule: short borrowed views, conscious copies for");
-console.log("independent lifetime, ownership always declared.");`,
+int main() {
+  std::vector<int> nums{1, 2, 3, 4};
+  std::cout << "span sum=" << sum(nums) << "\\n";
+  std::string_view view = "sanad academy";  // عرض نصي بلا تخصيص
+  std::cout << "first word=" << view.substr(0, 5) << "\\n";
+  // تنبيه عمر: لا تحتفظ بـ span أو string_view بعد موت البيانات الأصلية
+  return 0;
+}
+// المخرج المتوقع:
+// span sum=10
+// first word=sanad`,
     quiz: [
       {
         questionAr:
@@ -1343,8 +1326,8 @@ console.log("independent lifetime, ownership always declared.");`,
     ],
     explanationEn: [
       "Choose one product and commit to its boundaries strictly, because a capstone expanding to everything proves nothing. Option one is a concurrent log pipeline: receiving text records from files or standard input, parsing them defensively in a bounded thread pool, aggregating statistics race-free, and writing a report atomically, with backpressure when the queue fills and a declared drop-or-wait policy. Option two is a mini key-value store: put, get and delete commands, a locality-conscious in-memory index, and durable persistence in a versioned file format with atomic writing and restart recovery tolerating a torn last record. Both products are small in surface and deep in systems: every unit lesson appears in them as a real decision with a price, and that is the capstone's intent, not feature volume.",
-      "Acceptance criteria are numbers declared before building and measured after, not delivery impressions. Examples adaptable to your machine and documented: processing a hundred thousand records in a time measured by repetition median on realistic-size data, peak memory within a declared limit under peak load, zero address, undefined-behavior and thread sanitizer reports across the full test suite, correct recovery after killing the process mid-write, clean rejection of fuzzed corrupt files with documented input count, and a clean build from a fresh clone with أمر موثق واحد. Every criterion carries evidence a stranger evaluator can open: a measurement log, a clean sanitizer report, a recovery test, or a green CI log. A criterion without evidence is a claim, and claims are not accepted in a systems capstone.",
-      "Build order follows risks, not enthusiasm: CMake target structure and an empty green test in CI first, then a pure logic core testable without files or threads, then a versioned file format with defensive parsing and corruption tests, then concurrency with a تجميعة محدودة and stress tests under the thread sanitizer, then performance with a profiler and honest benchmarks on the named hot spot only, then parser fuzzing and operations-and-limits documentation. Each stage ends with green evidence before the next, so no huge system accumulates that never worked. Document your major decisions in short records: why this layout, why this lock or atomic, why this format and linking, and when you revisit. Decisions documented by criteria are what distinguish a systems engineer from a writer of code that happens to work.",
+      "Acceptance criteria are numbers declared before building and measured after, not delivery impressions. Examples adaptable to your machine and documented: processing a hundred thousand records in a time measured by repetition median on realistic-size data, peak memory within a declared limit under peak load, zero address, undefined-behavior and thread sanitizer reports across the full test suite, correct recovery after killing the process mid-write, clean rejection of fuzzed corrupt files with documented input count, and a clean build from a fresh clone with one documented command. Every criterion carries evidence a stranger evaluator can open: a measurement log, a clean sanitizer report, a recovery test, or a green CI log. A criterion without evidence is a claim, and claims are not accepted in a systems capstone.",
+      "Build order follows risks, not enthusiasm: CMake target structure and an empty green test in CI first, then a pure logic core testable without files or threads, then a versioned file format with defensive parsing and corruption tests, then concurrency with a bounded collection and stress tests under the thread sanitizer, then performance with a profiler and honest benchmarks on the named hot spot only, then parser fuzzing and operations-and-limits documentation. Each stage ends with green evidence before the next, so no huge system accumulates that never worked. Document your major decisions in short records: why this layout, why this lock or atomic, why this format and linking, and when you revisit. Decisions documented by criteria are what distinguish a systems engineer from a writer of code that happens to work.",
       "The rubric is one hundred points with weights declared before starting: product correctness and boundaries twenty, measured performance and locality fifteen, race-free concurrency fifteen, files, format and defensive parsing fifteen, testing, sanitizers and fuzzing twenty, and build, packages, CI and documentation fifteen; the total exactly one hundred. Every point requires inspectable evidence, with explicit deductions for fatal faults: a proven data race deducts the whole concurrency axis, a dangling view or memory corruption deducts the testing and safety axis, an unversioned format or crash-tearing write deducts the files axis, and a build not reproducible from a clean clone deducts the build axis. Assess yourself honestly before delivery and order gap-closing by point impact and fix cost; the rubric is an improvement map, not a worth judgment.",
     ],
     sections: [
@@ -1360,7 +1343,7 @@ console.log("independent lifetime, ownership always declared.");`,
           ],
           en: [
             "Write your product boundaries on one page before any code: inputs and outputs, commands or record format, size, memory and concurrency limits, error and backpressure policy, and what the product explicitly does not do. The log pipeline declares a record format, statistics fields and a full-queue policy; the key-value store declares its commands, key and value limits and recovery guarantees. Explicit boundaries prevent feature creep swallowing deep-systems time, and make acceptance criteria measurable because the product is defined. Every later expansion is a documented decision with its price, not enthusiastic drift during building breaking criteria you declared.",
-            "The architecture is layers with target boundaries: a pure logic core without files or threads tested alone, a files layer with versioned format and defensive parsing, a concurrency layer with a تجميعة محدودة and safe queue, and a thin command interface handling input and printing results. Declared ownership in every layer, short-lived views at reading boundaries, and little shared state behind a closed interface with lock or atomics according to value relations. This division is not decoration: it makes testing each risk in isolation possible, the thread sanitizer examining the concurrency layer, fuzzing targeting the parsing layer, and the profiler naming a hot spot in one specific layer. A system without layer boundaries disables all your tools at once.",
+            "The architecture is layers with target boundaries: a pure logic core without files or threads tested alone, a files layer with versioned format and defensive parsing, a concurrency layer with a bounded collection and safe queue, and a thin command interface handling input and printing results. Declared ownership in every layer, short-lived views at reading boundaries, and little shared state behind a closed interface with lock or atomics according to value relations. This division is not decoration: it makes testing each risk in isolation possible, the thread sanitizer examining the concurrency layer, fuzzing targeting the parsing layer, and the profiler naming a hot spot in one specific layer. A system without layer boundaries disables all your tools at once.",
           ],
         },
         code: {
@@ -1435,8 +1418,8 @@ bool parseRecord(std::string_view line, RecordStats& stats) {
             "معايير قبولك الرقمية تكيف مع جهازك وتوثق معه: زمن معالجة حجم معلن بوسيط تكرارات، وذاكرة قصوى تحت ذروة، وصفر تقارير معقّمات في المجموعة كاملة، واسترداد بعد قتل وسط كتابة، ورفض نظيف لفساد مجرب بعدد موثق، وبناء نظيف من استنساخ جديد بأمر واحد موثق. إن فشل معيار، فإما إصلاح سببي بدليل جديد أو تخفيض معيار بقرار موثق يشرح الثمن؛ ممنوع تخفيض صامت بعد القياس لتمرير التسليم. هذه الصرامة هي الفرق بين مشروع تخرج أنظمة ومشروع هواية كبير: أرقام معلنة قبلًا، وأدلة بعدًا، وقرارات موثقة بينهما.",
           ],
           en: [
-            "Build in risk order, each stage with green evidence: target structure, CI and an empty test; then a logic core with boundary tests; then a versioned file format with atomic writing and corruption and recovery tests; then concurrency with a تجميعة محدودة and stress tests under the thread sanitizer; then performance with a profiler and honest benchmark on a named spot; then parser fuzzing and operations, limits and decision documentation. Never start a stage atop a red stage; a system accumulated without stage evidence collapses diagnostically at the first mysterious fault. Keep a running evidence log: before-and-after measurement numbers, clean sanitizer reports, fuzzing input counts, and green CI logs, so your delivery is an evidence file, not a claim slide deck.",
-            "Your numeric acceptance criteria كيّف لجهازك and are documented with it: processing time for a حجم معلن by repetition median, peak memory under peak load, zero sanitizer reports across the full suite, recovery after a kill mid-write, clean rejection of fuzzed corruption with عدد موثق, and a clean build from a fresh clone with أمر موثق واحد. If a criterion fails, either a causal fix with new evidence or a criterion reduction by documented decision explaining the price; silent reduction after measurement to pass delivery is forbidden. This strictness is the difference between a systems capstone and a large hobby project: numbers declared before, evidence after, and documented decisions between them.",
+            "Build in risk order, each stage with green evidence: target structure, CI and an empty test; then a logic core with boundary tests; then a versioned file format with atomic writing and corruption and recovery tests; then concurrency with a bounded collection and stress tests under the thread sanitizer; then performance with a profiler and honest benchmark on a named spot; then parser fuzzing and operations, limits and decision documentation. Never start a stage atop a red stage; a system accumulated without stage evidence collapses diagnostically at the first mysterious fault. Keep a running evidence log: before-and-after measurement numbers, clean sanitizer reports, fuzzing input counts, and green CI logs, so your delivery is an evidence file, not a claim slide deck.",
+            "Your numeric acceptance criteria adapt it to your device and are documented with it: processing time for a declared size by repetition median, peak memory under peak load, zero sanitizer reports across the full suite, recovery after a kill mid-write, clean rejection of fuzzed corruption with documented count, and a clean build from a fresh clone with one documented command. If a criterion fails, either a causal fix with new evidence or a criterion reduction by documented decision explaining the price; silent reduction after measurement to pass delivery is forbidden. This strictness is the difference between a systems capstone and a large hobby project: numbers declared before, evidence after, and documented decisions between them.",
           ],
         },
         code: {
@@ -1663,7 +1646,7 @@ earned: 0/100`,
                 "Build, packages, CI and documentation — 15",
                 "Clean-clone build log, dependency manifest and decision documents",
                 "Non-reproducible build deducts the axis",
-                "Build and test by أمر موثق واحد from a fresh clone",
+                "Build and test by one documented command from a fresh clone",
               ],
             },
           ],
@@ -1863,57 +1846,40 @@ earned: 0/100`,
       },
     ],
     playgroundMode: "readonly",
-    code: `// cpp-capstone-systems-app-demo.js
-// حاسبة سلّم: أوزان يجب مجموعها 100 بالضبط ونقاط
-// تتطلب أدلة وخصومات قاتلة تطبق قبل تجميل.
+    code: `// cpp-capstone-systems-app-demo.cpp — نواة مخزن مفتاح/قيمة
+// التشغيل: g++ -std=c++20 -Wall -Wextra demo.cpp -o demo && ./demo
+#include <iostream>
+#include <optional>
+#include <string>
+#include <unordered_map>
 
-const rubric = [
-  { axis: "product correctness", weight: 20, earned: 18,
-    evidence: "boundary tests log" },
-  { axis: "performance/locality", weight: 15, earned: 12,
-    evidence: "median benchmark log" },
-  { axis: "race-free concurrency", weight: 15, earned: 15,
-    evidence: "clean TSan report" },
-  { axis: "files/format/defense", weight: 15, earned: 13,
-    evidence: "recovery + fuzz log" },
-  { axis: "testing/sanitizers/fuzz", weight: 20, earned: 17,
-    evidence: "CI + sanitizer logs" },
-  { axis: "build/packages/CI/docs", weight: 15, earned: 14,
-    evidence: "clean-clone build log" },
-];
-
-const weightSum = rubric.reduce((sum, a) => sum + a.weight, 0);
-if (weightSum !== 100) {
-  throw new Error("Rubric weights must sum to 100, got " + weightSum);
-}
-
-function assess(rubric, fatalFaults) {
-  let total = 0;
-  for (const axis of rubric) {
-    if (!axis.evidence) {
-      console.log(axis.axis + ": 0 (no evidence, no points)");
-      continue;
-    }
-    if (axis.earned > axis.weight) {
-      throw new Error(axis.axis + " earned exceeds weight");
-    }
-    total += axis.earned;
-    console.log(axis.axis + ": " + axis.earned + "/" +
-      axis.weight + " [" + axis.evidence + "]");
+class Store {
+ public:
+  void put(std::string key, std::string value) { data_[std::move(key)] = std::move(value); }
+  std::optional<std::string> get(const std::string& key) const {
+    auto it = data_.find(key);
+    if (it == data_.end()) return std::nullopt;  // غياب صريح
+    return it->second;
   }
-  for (const fault of fatalFaults) {
-    console.log("FATAL DEDUCTION: " + fault);
-  }
-  return total;
-}
+  std::size_t size() const { return data_.size(); }
 
-console.log("weights sum:", weightSum);
-const total = assess(rubric, []);
-console.log("total:", total + "/100");
-console.log("Fatal faults deduct whole axes first: proven race,");
-console.log("dangling view, unversioned format, non-reproducible");
-console.log("build, silently lowered acceptance criterion.");
-console.log("Gap plan: order by impact and severity over fix cost.");`,
+ private:
+  std::unordered_map<std::string, std::string> data_;
+};
+
+int main() {
+  Store store;
+  store.put("course", "cpp");
+  store.put("level", "advanced");
+  std::cout << "course=" << store.get("course").value_or("missing") << "\\n";
+  std::cout << "missing=" << store.get("nope").value_or("missing") << "\\n";
+  std::cout << "size=" << store.size() << "\\n";
+  return 0;
+}
+// المخرج المتوقع:
+// course=cpp
+// missing=missing
+// size=2`,
     quiz: [
       {
         questionAr:

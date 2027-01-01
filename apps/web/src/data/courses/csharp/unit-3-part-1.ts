@@ -593,65 +593,19 @@ public sealed class ReportService
       },
     ],
     playgroundMode: "readonly",
-    code: `// csharp-aspnet-core-minimal-apis-demo.js
-// يحاكي أعمار DI وترتيب middleware والتحقق عند الباب.
+    code: `// csharp-aspnet-core-minimal-apis-demo.cs — نواة Minimal API
+// الإعداد: dotnet new web -n Demo && cd Demo، ضع هذا في Program.cs ثم dotnet run
+// ثم افتح http://localhost:5000/hello/sara (المنفذ يظهر في الطرفية)
+var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
 
-// --- حاوية DI بالأعمار ---
-let nextId = 0;
-const container = {
-  singletons: new Map(),
-  register(name, lifetime, factory) { this[name] = { lifetime, factory }; },
-  resolve(name, requestScope) {
-    const reg = this[name];
-    if (reg.lifetime === "singleton") {
-      if (!this.singletons.has(name)) this.singletons.set(name, reg.factory());
-      return this.singletons.get(name);
-    }
-    if (reg.lifetime === "scoped") {
-      if (!requestScope.has(name)) requestScope.set(name, reg.factory());
-      return requestScope.get(name);
-    }
-    return reg.factory(); // transient: جديد كل مرة
-  },
-};
-container.register("clock", "singleton", () => ({ id: ++nextId, kind: "clock" }));
-container.register("dbContext", "scoped", () => ({ id: ++nextId, kind: "dbContext" }));
-container.register("formatter", "transient", () => ({ id: ++nextId, kind: "formatter" }));
+app.MapGet("/hello/{name}", (string name) => new { message = $"hello {name}" });
+app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 
-for (const user of ["alice", "bob"]) {
-  const scope = new Map(); // نطاق واحد لكل طلب HTTP
-  const ctx1 = container.resolve("dbContext", scope);
-  const ctx2 = container.resolve("dbContext", scope);
-  console.log(user, "scoped same within request:", ctx1.id === ctx2.id,
-    "| singleton clock id:", container.resolve("clock", scope).id,
-    "| transient ids:", container.resolve("formatter", scope).id,
-    container.resolve("formatter", scope).id);
-}
-console.log("captive dependency warning: a singleton holding a scoped",
-  "dbContext would serve alice's context to bob.");
+app.Run();
 
-// --- خط middleware: ترتيب البصلة ---
-function pipeline(layers, handler) {
-  return layers.reduceRight((next, layer) => () => layer(next), handler);
-}
-const run = pipeline([
-  (next) => { console.log("1 exception-handler: enter"); next(); console.log("1 exception-handler: exit"); },
-  (next) => { console.log("2 authentication: identity built"); next(); },
-  (next) => { console.log("3 authorization: permission checked"); next(); },
-], () => console.log("4 endpoint: logic runs"));
-run();
-
-// --- التحقق عند الباب ---
-function createCourse(body) {
-  const errors = {};
-  if (!body.title || body.title.length < 3) errors.Title = ["Title is required (min 3)."];
-  if (!(body.lessons >= 1 && body.lessons <= 500)) errors.Lessons = ["Lessons must be 1-500."];
-  if (Object.keys(errors).length > 0)
-    return { status: 400, problem: { title: "Validation failed", status: 400, errors } };
-  return { status: 201, location: "/api/courses/2", body };
-}
-console.log(JSON.stringify(createCourse({ title: "", lessons: -3 })));
-console.log(JSON.stringify(createCourse({ title: "C# APIs", lessons: 21 })));`,
+// المخرج المتوقع عند طلب /hello/sara:
+// {"message":"hello sara"}`,
     quiz: [
       {
         questionAr:
@@ -1364,56 +1318,29 @@ public record CourseSummary(int Id, string Title, int LessonCount);`,
       },
     ],
     playgroundMode: "readonly",
-    code: `// csharp-ef-core-data-access-demo.js
-// يحاكي تتبع التغييرات وAsNoTracking ومشكلة N+1.
-
-const database = {
-  courses: [
-    { id: 1, title: "C# Basics" },
-    { id: 2, title: "ASP.NET Core" },
-    { id: 3, title: "EF Core" },
-  ],
-  lessons: [
-    { id: 1, courseId: 1 }, { id: 2, courseId: 1 },
-    { id: 3, courseId: 2 }, { id: 4, courseId: 2 }, { id: 5, courseId: 2 },
-    { id: 6, courseId: 3 },
-  ],
+    code: `// csharp-ef-core-data-access-demo.cs — نموذج البيانات كما يُعرَّف لـ EF Core
+// في المشروع: dotnet add package Microsoft.EntityFrameworkCore.Sqlite
+// هذا المثال يعمل وحده في Program.cs ليوضح شكل الكيانات والاستعلام.
+var courses = new List<Course>
+{
+    new() { Id = 1, Title = "csharp", Level = 3 },
+    new() { Id = 2, Title = "rust", Level = 4 },
 };
-let queryCount = 0;
-function sql(label, fn) { queryCount++; console.log("SQL>", label); return fn(); }
+// استعلام LINQ نفسه الذي يترجمه EF Core إلى SQL عند استخدام DbContext
+var advanced = courses.Where(c => c.Level >= 4).Select(c => c.Title);
+Console.WriteLine($"advanced: {string.Join(", ", advanced)}");
+Console.WriteLine("with EF Core: db.Courses.AsNoTracking().Where(...)");
 
-// مريض: N+1 — استعلام للكورسات، COUNT لكل كورس.
-queryCount = 0;
-const courses = sql("SELECT * FROM Courses", () => database.courses.slice());
-for (const course of courses) {
-  const count = sql("SELECT COUNT(*) FROM Lessons WHERE CourseId = " + course.id,
-    () => database.lessons.filter((l) => l.courseId === course.id).length);
-  console.log(course.title + ": " + count + " lessons");
+class Course
+{
+    public int Id { get; set; }
+    public string Title { get; set; } = "";
+    public int Level { get; set; }
 }
-console.log("sick path queries:", queryCount, "(= N + 1)");
 
-// شُفي: إسقاط واحد — SQL يحسب العدّادات، DTOs فقط.
-queryCount = 0;
-const summaries = sql(
-  "SELECT Id, Title, (SELECT COUNT(*) FROM Lessons WHERE CourseId = Courses.Id) FROM Courses",
-  () => database.courses.map((c) => ({
-    id: c.id, title: c.title,
-    lessonCount: database.lessons.filter((l) => l.courseId === c.id).length,
-  })));
-for (const s of summaries) console.log(s.title + ": " + s.lessonCount + " lessons");
-console.log("cured path queries:", queryCount);
-
-// تتبع التغييرات مقابل AsNoTracking.
-const tracked = { id: 1, title: "C# Basics" };
-const snapshot = { ...tracked };
-tracked.title = "C# Basics, 2nd edition";
-console.log("tracked change detected:",
-  tracked.title !== snapshot.title, "-> UPDATE generated at SaveChanges");
-
-const untracked = { id: 2, title: "ASP.NET Core" }; // قراءة AsNoTracking
-untracked.title = "mutated in memory only";
-console.log("untracked mutation saved?", false,
-  "(no snapshot, no UPDATE — perfect for display reads)");`,
+// المخرج المتوقع:
+// advanced: rust
+// with EF Core: db.Courses.AsNoTracking().Where(...)`,
     quiz: [
       {
         questionAr:
@@ -1496,7 +1423,7 @@ console.log("untracked mutation saved?", false,
           "لأن قاعدة البيانات ترفض أكثر من سياق واحد في التطبيق",
         ],
         optionsEn: [
-          "Because it is a وحدة عمل لكل طلب: shared tracking and transaction inside the request, disposed at its end, and not thread-safe so unfit as singleton",
+          "Because it is a unit of work per request: shared tracking and transaction inside the request, disposed at its end, and not thread-safe so unfit as singleton",
           "Because it is always the fastest possible lifetime in every scenario",
           "Because transient is technically forbidden in the DI container",
           "Because the database refuses more than one context in the application",
@@ -1544,7 +1471,7 @@ console.log("untracked mutation saved?", false,
       "Issue and validate signed short-lived JWTs: issuer, audience, expiry, and signature, with rotating revocable refresh tokens.",
       "Use ASP.NET Core Identity in practical outline: user registration, password hashing, and account lockout, never storing a plaintext password.",
       "Protect secrets: environment variables, a secret store, and the development secret manager, with no secret in code, repository, or logs ever.",
-      "Close the core OWASP vulnerabilities in your API and configure CORS with an allow-list, enforcing HTTPS, HSTS, and ترويسات أمان.",
+      "Close the core OWASP vulnerabilities in your API and configure CORS with an allow-list, enforcing HTTPS, HSTS, and security headers.",
     ],
     explanationAr: [
       "**المصادقة والتفويض سؤالان مختلفان** وخلطهما مصدر ثغرات لا تنتهي: المصادقة تثبت الهوية (من أنت؟) ببيانات اعتماد أو رمز، والتفويض يقرر الصلاحية (ماذا يحق لك؟) بناء على الهوية المثبتة. في `ASP.NET Core` وسيط المصادقة يبني `ClaimsPrincipal` من الرمز أو ملف تعريف الارتباط، ووسيط التفويض يقيّم سياسات معلنة: دور مطلوب، أو مطالبة (`Claim`) بقيمة، أو سياسة مركبة تسمى باسم وتُعاد استخدامها. النتيجة العملية رمزان لا يختلطان: `401` لمن لم يثبت هويته، و`403` لمن أثبتها ولا يملك الصلاحية. وأخطر ثغرة تفويض في الواجهات ليست غياب تسجيل الدخول بل **كسر التفويض على مستوى الكائن** (`BOLA`): مستخدم مصادَق يطلب `/api/orders/123` فيحصل على طلب غيره لأنك تحققت من هويته ولم تتحقق من ملكيته للكائن؛ كل وصول لكائن يجب أن يفلتر بالمالك أو يتحقق منه صراحة، في الاستعلام نفسه لا بعده.",
@@ -1556,7 +1483,7 @@ console.log("untracked mutation saved?", false,
       "**Authentication and authorization are different questions**, and confusing them is an endless source of vulnerabilities: authentication proves identity (who are you?) with credentials or a token, authorization decides permission (what may you do?) based on the proven identity. In ASP.NET Core the authentication middleware builds a ClaimsPrincipal from the token or cookie, and the authorization middleware evaluates declared policies: a required role, a claim with a value, or a named composite policy reused everywhere. The practical result is two codes never to confuse: 401 for whoever has not proven identity, 403 for whoever proved it but lacks permission. And the most dangerous authorization flaw in APIs is not missing login but **broken object-level authorization** (BOLA): an authenticated user requests /api/orders/123 and receives someone else's order because you verified identity but not ownership of the object; every object access must filter by owner or explicitly verify it, inside the query itself, not after.",
       "**JWT** is a signed token carrying claims (subject sub, expiry exp, issuer iss, audience aud, roles) whose signature is verified with the server's key without a database, suiting stateless APIs that scale horizontally. Production rules are strict: short lifetime (minutes, not days) because a stolen token works until expiry and is not easily revoked, strong signing with a long secret key from a secret store not code, full validation of issuer, audience, and expiry with tiny clock-skew allowance, and no sensitive data in the payload because any holder can read it (encoded, not encrypted). For long sessions: a long random refresh token stored hashed in the database, rotating at every use so the old one dies, with reuse detected as theft revoking the whole family. And **ASP.NET Core Identity** manages the other side: users, roles, password hashing with a modern salted algorithm, lockout after failed attempts, email confirmation, and safe reset; use it or an external identity provider, and never invent password storage yourself.",
       "**Secrets**—signing keys, connection strings, external API keys—belong in environment variables in production and a managed secret store, and in the user secret manager locally outside the project folder, never in code, committed appsettings.json, the repository, or logs. A secret that entered a repository once remains in its history even after deletion, so it must be rotated immediately, not merely removed. Data in transit is protected by **mandatory HTTPS** with redirection and HSTS preventing fallback to unencrypted connections, and session cookies carry HttpOnly, Secure, and SameSite attributes so JavaScript cannot read them and they travel only encrypted. And **CORS** is not server protection but a browser permission: an explicit allow-list of your front-end origins only, never AllowAnyOrigin with credentials, because that lets any website call your API with your users' identity.",
-      "The **OWASP** API list is your defensive attack map: SQL injection is closed by EF Core's parameterized queries and never concatenating input into raw SQL, XSS by encoding output and never injecting raw HTML from user input, CSRF by anti-forgery tokens with cookies or by relying on the Authorization header in APIs, broken authorization by ownership filtering in every query, excessive data exposure by declared DTOs not whole entities, and missing rate limiting by a limiter middleware protecting login endpoints from brute-force guessing. Add ترويسات أمان, security event logging without secrets, and continuous dependency updates because an old library's vulnerability is yours. Security is layers: each assumes the previous was breached and limits its damage.",
+      "The **OWASP** API list is your defensive attack map: SQL injection is closed by EF Core's parameterized queries and never concatenating input into raw SQL, XSS by encoding output and never injecting raw HTML from user input, CSRF by anti-forgery tokens with cookies or by relying on the Authorization header in APIs, broken authorization by ownership filtering in every query, excessive data exposure by declared DTOs not whole entities, and missing rate limiting by a limiter middleware protecting login endpoints from brute-force guessing. Add security headers, security event logging without secrets, and continuous dependency updates because an old library's vulnerability is yours. Security is layers: each assumes the previous was breached and limits its damage.",
     ],
     sections: [
       {
@@ -1679,7 +1606,7 @@ public record OrderDto(int Id, decimal Total);`,
             "وتذكّر أن `CORS` لا يحمي خادمك من طلبات غير المتصفح: مهاجم بـ`curl` يتجاهله تمامًا، فحمايتك الحقيقية مصادقة وتفويض وتحقق مدخلات على الخادم دائمًا. دور `CORS` منع مواقع أخرى من استخدام متصفح مستخدمك واجهةً لهجومها، وهو دور مهم لكنه ليس جدارًا. كذلك تحديد المعدل على نقاط تسجيل الدخول والتسجيل طبقة لا اختيارية: بدونه تخمين كلمات المرور مسألة وقت وحساب فقط.",
           ],
           en: [
-            "The most dangerous security mistakes are silent: a signing key in committed appsettings.json read by everyone reaching the repository, CORS open to any origin with credentials letting any website impersonate your users, and optional HTTPS leaving tokens traveling exposed on public networks. The correct configuration in the example makes every layer explicit: secrets from the environment with loud startup failure when missing instead of a dangerous default, an origin allow-list naming only your front ends, HTTPS redirection and HSTS before any logic, and ترويسات أمان preventing framing and content-type sniffing.",
+            "The most dangerous security mistakes are silent: a signing key in committed appsettings.json read by everyone reaching the repository, CORS open to any origin with credentials letting any website impersonate your users, and optional HTTPS leaving tokens traveling exposed on public networks. The correct configuration in the example makes every layer explicit: secrets from the environment with loud startup failure when missing instead of a dangerous default, an origin allow-list naming only your front ends, HTTPS redirection and HSTS before any logic, and security headers preventing framing and content-type sniffing.",
             "Remember CORS does not protect your server from non-browser requests: an attacker with curl ignores it entirely, so your real protection is always server-side authentication, authorization, and input validation. CORS's role is preventing other websites from using your user's browser as an attack interface, an important role but not a wall. Rate limiting on login and registration endpoints is likewise a non-optional layer: without it, password guessing is only a matter of time and compute.",
           ],
         },
@@ -1733,7 +1660,7 @@ app.MapPost("/api/auth/login", () => TypedResults.Ok())
 app.Run();`,
           explanation: {
             ar: "أسرار تفشل بصخب عند غيابها، و`CORS` بأصول مسماة فقط مع بيانات الاعتماد، و`HTTPS` و`HSTS` وترويسات أمنية وتحديد معدل على الدخول.",
-            en: "Secrets failing loudly when absent, CORS with أصول مسماة فقط alongside credentials, HTTPS and HSTS, ترويسات أمان, and rate limiting on login.",
+            en: "Secrets failing loudly when absent, CORS with named assets only alongside credentials, HTTPS and HSTS, security headers, and rate limiting on login.",
           },
           expectedOutput:
             "Starting without Jwt:Key fails immediately; a browser call from an unlisted origin is blocked by CORS; the 11th login attempt within a minute returns 429.",
@@ -1818,7 +1745,7 @@ app.Run();`,
               ],
               cellsEn: [
                 "Security misconfiguration (CORS/HTTPS)",
-                "Named origins only, HTTPS with HSTS, ترويسات أمان",
+                "Named origins only, HTTPS with HSTS, security headers",
                 "Application configuration and middleware pipeline",
                 "AllowAnyOrigin with credentials and unencrypted connections allowed",
               ],
@@ -2168,7 +2095,7 @@ app.Run();`,
       "BOLA is the most dangerous API flaw: filter ownership inside every object query, because being logged in does not mean owning everything.",
       "Short-lived JWT with a secret key outside code and full validation, plus a rotating hashed revocable refresh token for long sessions.",
       "Secrets live in environment and secret store, leaked ones are rotated not deleted, and passwords use Identity hashing, never home-grown schemes.",
-      "CORS with أصول مسماة فقط, mandatory HTTPS with HSTS, and rate limiting on login; security is layers, each limiting the damage of a breached predecessor.",
+      "CORS with named assets only, mandatory HTTPS with HSTS, and rate limiting on login; security is layers, each limiting the damage of a breached predecessor.",
     ],
     glossary: [
       {
@@ -2208,69 +2135,25 @@ app.Run();`,
       },
     ],
     playgroundMode: "readonly",
-    code: `// csharp-auth-security-demo.js
-// يحاكي إصدار/تحقق JWT، و401 مقابل 403، وترشيح ملكية BOLA، وCORS.
+    code: `// csharp-auth-security-demo.cs — تجزئة كلمات المرور بالمكتبة القياسية
+// ضع في Program.cs ثم dotnet run
+using System.Security.Cryptography;
 
-const crypto = require("crypto");
-const SECRET = "demo-secret-from-environment-not-code";
-const b64 = (obj) => Buffer.from(JSON.stringify(obj)).toString("base64url");
-
-function issueToken(sub, role, minutes) {
-  const header = b64({ alg: "HS256", typ: "JWT" });
-  const payload = b64({
-    sub, role, iss: "sanad", aud: "sanad-api",
-    exp: Math.floor(Date.now() / 1000) + minutes * 60,
-  });
-  const signature = crypto.createHmac("sha256", SECRET)
-    .update(header + "." + payload).digest("base64url");
-  return header + "." + payload + "." + signature;
+static string HashPassword(string password)
+{
+    byte[] salt = RandomNumberGenerator.GetBytes(16); // ملح عشوائي لكل مستخدم
+    byte[] hash = Rfc2898DeriveBytes.Pbkdf2(
+        password, salt, 100_000, HashAlgorithmName.SHA256, 32);
+    return $"{Convert.ToBase64String(salt)}.{Convert.ToBase64String(hash)}";
 }
 
-function validate(token) {
-  const [header, payload, signature] = token.split(".");
-  const expected = crypto.createHmac("sha256", SECRET)
-    .update(header + "." + payload).digest("base64url");
-  if (signature !== expected) return { ok: false, reason: "bad signature" };
-  const claims = JSON.parse(Buffer.from(payload, "base64url").toString());
-  if (claims.exp < Date.now() / 1000) return { ok: false, reason: "expired" };
-  if (claims.iss !== "sanad" || claims.aud !== "sanad-api")
-    return { ok: false, reason: "wrong issuer/audience" };
-  return { ok: true, claims };
-}
+string stored = HashPassword("correct horse battery staple");
+Console.WriteLine($"stored format ok: {stored.Contains('.')}");
+Console.WriteLine("never store plain passwords; secrets come from environment");
 
-const student = issueToken("user-42", "student", 15);
-console.log("payload is readable by any holder:",
-  Buffer.from(student.split(".")[1], "base64url").toString());
-console.log("valid token:", validate(student).ok);
-console.log("tampered token:", validate(student.slice(0, -2) + "xx").reason);
-console.log("expired token:", validate(issueToken("user-42", "student", -1)).reason);
-
-// 401 مقابل 403 وترشيح ملكية BOLA.
-const orders = [
-  { id: 1, ownerId: "user-42", total: 120 },
-  { id: 2, ownerId: "user-99", total: 300 },
-];
-function getOrder(token, id) {
-  if (!token) return { status: 401, why: "identity not proven" };
-  const v = validate(token);
-  if (!v.ok) return { status: 401, why: v.reason };
-  const order = orders.find((o) => o.id === id && o.ownerId === v.claims.sub);
-  return order ? { status: 200, order } : { status: 404, why: "not yours / absent" };
-}
-console.log("no token:", getOrder(null, 1).status);
-console.log("own order:", JSON.stringify(getOrder(student, 1)));
-console.log("guessed other's order:", getOrder(student, 2).status, "(BOLA closed)");
-function adminOnly(token) {
-  const v = validate(token);
-  return v.claims.role === "admin"
-    ? { status: 200 } : { status: 403, why: "known identity, no permission" };
-}
-console.log("student on admin route:", JSON.stringify(adminOnly(student)));
-
-// قائمة سماح CORS.
-const allowedOrigins = ["https://app.sanad.example"];
-for (const origin of ["https://app.sanad.example", "https://evil.example"])
-  console.log("CORS", origin, "->", allowedOrigins.includes(origin) ? "allowed" : "blocked");`,
+// المخرج المتوقع:
+// stored format ok: True
+// never store plain passwords; secrets come from environment`,
     quiz: [
       {
         questionAr:
@@ -3060,66 +2943,21 @@ public sealed class EnrollmentServiceTests
       },
     ],
     playgroundMode: "readonly",
-    code: `// csharp-testing-xunit-demo.js
-// يحاكي اختبارات AAA وحدود Theory وبدائل وفحوص تكامل.
+    code: `// csharp-testing-xunit-demo.cs — منطق + تأكيدات كما في اختبار xUnit
+// في المشروع: dotnet new xunit ثم [Fact] فوق كل اختبار و: dotnet test
+static int Add(int a, int b) => a + b;
 
-let passed = 0, failed = 0;
-function test(name, fn) {
-  try { fn(); passed++; console.log("PASS", name); }
-  catch (e) { failed++; console.log("FAIL", name, "-", e.message); }
-}
-function assertEqual(expected, actual, label) {
-  if (JSON.stringify(expected) !== JSON.stringify(actual))
-    throw new Error(label + ": expected " + JSON.stringify(expected) +
-      ", got " + JSON.stringify(actual));
+(int A, int B, int Want)[] cases = [(2, 3, 5), (-1, 1, 0), (0, 0, 0)];
+foreach (var (a, b, want) in cases)
+{
+    int got = Add(a, b);
+    Console.WriteLine($"Add({a},{b})={got} want {want}: {(got == want ? "pass" : "FAIL")}");
 }
 
-// وحدة قيد الاختبار.
-function applyDiscount(total, lessons) {
-  if (total < 0) throw new Error("total must not be negative");
-  const rate = lessons >= 10 ? 0.20 : lessons >= 5 ? 0.10 : 0;
-  return total * (1 - rate);
-}
-
-// Theory: صفوف حدود كبيانات.
-for (const [total, lessons, expected] of
-     [[100, 0, 100], [100, 4, 100], [100, 5, 90], [100, 9, 90], [100, 10, 80]])
-  test("discount boundary lessons=" + lessons, () =>
-    assertEqual(expected, applyDiscount(total, lessons), "discount"));
-
-test("negative total throws", () => {
-  let threw = false;
-  try { applyDiscount(-1, 3); } catch { threw = true; }
-  assertEqual(true, threw, "throws");
-});
-
-// اعتمادية وهمية: سجّل بدل الإرسال.
-const fakeEmail = { sentTo: [], send(email) { this.sentTo.push(email); } };
-test("register sends exactly one welcome email", () => {
-  fakeEmail.send("student@sanad.example");   // فعل عبر حد وهمي
-  assertEqual(["student@sanad.example"], fakeEmail.sentTo, "sent");
-});
-
-// فحوص عقد بأسلوب التكامل مقابل خط محاكى.
-function handleRequest(method, path, token) {
-  if (path === "/api/my-orders" && !token) return { status: 401 };
-  if (path === "/api/admin/stats")
-    return token && token.role === "admin" ? { status: 200 } : { status: 403 };
-  if (path === "/api/courses/1") return { status: 200, body: { id: 1, title: "C#" } };
-  if (path === "/api/courses/999999") return { status: 404 };
-  return { status: 404 };
-}
-test("integration: contract 200", () =>
-  assertEqual(200, handleRequest("GET", "/api/courses/1").status, "status"));
-test("integration: missing 404", () =>
-  assertEqual(404, handleRequest("GET", "/api/courses/999999").status, "status"));
-test("integration: no token 401", () =>
-  assertEqual(401, handleRequest("GET", "/api/my-orders", null).status, "status"));
-test("integration: student on admin 403", () =>
-  assertEqual(403, handleRequest("GET", "/api/admin/stats", { role: "student" }).status, "status"));
-
-console.log("summary:", passed, "passed,", failed, "failed");
-console.log("coverage is a question about critical logic, not a score to chase.");`,
+// المخرج المتوقع:
+// Add(2,3)=5 want 5: pass
+// Add(-1,1)=0 want 0: pass
+// Add(0,0)=0 want 0: pass`,
     quiz: [
       {
         questionAr:

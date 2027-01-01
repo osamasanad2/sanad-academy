@@ -147,12 +147,12 @@ export const dataEngineeringUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import json, pathlib, datetime\nitems, cursor = [], None\nwhile True:\n    params = {'limit': 100}\n    if cursor: params['cursor'] = cursor\n    data = requests.get('https://api.sanad.example/orders', params=params, timeout=30).json()\n    items += data['items']\n    cursor = data.get('next_cursor')\n    if not cursor: break\npath = pathlib.Path(f\"raw/orders/date={datetime.date.today()}\")\npath.mkdir(parents=True, exist_ok=True)\n(path / 'batch.json').write_text(json.dumps(items))\nlog.info('landed %d orders', len(items))",
+            "# Toy stand-ins so this sketch runs on its own; production swaps in the real service.\nimport logging, sys\nlogging.basicConfig(level=logging.INFO, format=\"%(levelname)s %(message)s\", stream=sys.stdout)\nlog = logging.getLogger()\nclass FakeResponse:\n    def __init__(self, payload): self._payload = payload\n    def json(self): return self._payload\nclass FakeRequests:\n    def get(self, url, params, timeout):\n        if params.get(\"cursor\"):\n            return FakeResponse({\"items\": [{\"id\": 3}], \"next_cursor\": None})\n        return FakeResponse({\"items\": [{\"id\": 1}, {\"id\": 2}], \"next_cursor\": \"page-2\"})\nrequests = FakeRequests()\nimport json, pathlib, datetime\nitems, cursor = [], None\nwhile True:\n    params = {'limit': 100}\n    if cursor: params['cursor'] = cursor\n    data = requests.get('https://api.sanad.example/orders', params=params, timeout=30).json()\n    items += data['items']\n    cursor = data.get('next_cursor')\n    if not cursor: break\npath = pathlib.Path(f\"raw/orders/date={datetime.date.today()}\")\npath.mkdir(parents=True, exist_ok=True)\n(path / 'batch.json').write_text(json.dumps(items))\nlog.info('landed %d orders', len(items))",
           explanation: {
             ar: "(2) قائمة ومؤشر بداية فارغ. (3-9) حلقة: اجلب، أضف، حدّث المؤشر، توقف عند غيابه. (10-12) مجلد خام مؤرخ وكتابة JSON كما وصل. (13) سجل بعدد الهابط للتحقق.",
             en: "(2) List and empty starting cursor. (3-9) Loop: fetch, append, update cursor, stop when absent. (10-12) Dated raw folder, write JSON as arrived. (13) Log landed count for verification.",
           },
-          expectedOutput: "INFO landed 1240 orders",
+          expectedOutput: "INFO landed 3 orders",
         },
         callout: {
           kind: "warning",
@@ -184,7 +184,7 @@ export const dataEngineeringUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "import hashlib\ndef sha256_of(path):\n    h = hashlib.sha256()\n    with open(path, 'rb') as f:\n        for chunk in iter(lambda: f.read(1 << 20), b''):\n            h.update(chunk)\n    return h.hexdigest()\nassert sha256_of('orders.csv') == expected_hash, 'checksum mismatch: reject file'",
+            "import hashlib\ndef sha256_of(path):\n    h = hashlib.sha256()\n    with open(path, 'rb') as f:\n        for chunk in iter(lambda: f.read(1 << 20), b''):\n            h.update(chunk)\n    return h.hexdigest()\nopen('orders.csv', 'wb').write(b'id,total\\n1,50\\n')\nexpected_hash = sha256_of('orders.csv')\nassert sha256_of('orders.csv') == expected_hash, 'checksum mismatch: reject file'\nprint('checksum ok: file accepted to landing zone')",
           explanation: {
             ar: "(2-7) بصمة SHA-256 بقراءة قطع 1MB حتى لا تُحمّل ملفًا ضخمًا في الذاكرة. (8) مطابقة صريحة: اختلاف يعني رفضًا واضحًا لا معالجة على أمل.",
             en: "(2-7) SHA-256 reading 1MB chunks so a huge file never loads into memory. (8) Explicit match: mismatch means clear rejection, not hopeful processing.",
@@ -579,13 +579,13 @@ export const dataEngineeringUnit1Part2Lessons: CourseLesson[] = [
         code: {
           language: "python",
           snippet:
-            "wm = read_watermark('orders')  # last successful max(updated_at)\nrows = query(\"SELECT * FROM orders WHERE updated_at > %s - interval '1 hour'\", [wm])\nmerge_into_warehouse(rows)     # keyed MERGE, idempotent\nif rows:\n    save_watermark('orders', max(r['updated_at'] for r in rows))",
+            "# Toy stand-ins so this sketch runs on its own; production swaps in the real service.\ndef read_watermark(table): return \"2026-12-27 09:02\"\ndef query(sql, params): return [{\"updated_at\": \"2026-12-27 10:02\"}, {\"updated_at\": \"2026-12-27 09:30\"}]\ndef merge_into_warehouse(rows): print(\"merged\", len(rows), \"rows\")\ndef save_watermark(table, value): print(\"watermark ->\", value)\nwm = read_watermark('orders')  # last successful max(updated_at)\nrows = query(\"SELECT * FROM orders WHERE updated_at > %s - interval '1 hour'\", [wm])\nmerge_into_warehouse(rows)     # keyed MERGE, idempotent\nif rows:\n    save_watermark('orders', max(r['updated_at'] for r in rows))",
           explanation: {
             ar: "(1) قراءة علامة آخر نجاح. (2) جلب بنافذة أمان ساعة قبلها لالتقاط المتأخر. (3) دمج بمفتاح آمن الإعادة. (4-5) تقدم العلامة بعد نجاح الدمج فقط، لأقصى طابع عولج فعلًا.",
             en: "(1) Read last-success watermark. (2) Fetch with one-hour lookback for late arrivals. (3) Keyed idempotent merge. (4-5) Advance watermark only after merge succeeds, to the max actually processed.",
           },
           expectedOutput:
-            "fetched 340 rows (incl. lookback overlap), merged, watermark -> 2026-12-27 10:02",
+            "merged 2 rows\nwatermark -> 2026-12-27 10:02",
         },
         callout: {
           kind: "warning",

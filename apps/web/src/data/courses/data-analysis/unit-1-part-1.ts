@@ -492,7 +492,9 @@ print("average order value:", round(aov, 2))`,
         ],
         code: {
           language: "python",
-          snippet: `import pandas as pd
+          snippet: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import pandas as pd
 
 lines = pd.DataFrame({
     "order_id": [1, 1, 2],
@@ -570,7 +572,9 @@ print("revenue:", (lines["qty"] * lines["price"]).sum())`,
         ],
         code: {
           language: "python",
-          snippet: `import pandas as pd
+          snippet: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import pandas as pd
 
 df = pd.DataFrame({
     "city": ["Cairo", "cairo", "Cairo ", None],
@@ -682,7 +686,9 @@ for column, kind in types.items():
         ),
         solution: {
           language: "python",
-          code: `import pandas as pd
+          code: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import pandas as pd
 
 df = pd.DataFrame({
     "order_id": [1, 1, 2],
@@ -748,7 +754,9 @@ print("right:", (df["qty"] * df["price"]).sum())`,
         "Completeness, accuracy, consistency, timeliness, uniqueness, validity.",
       ],
     ],
-    code: `# Sanad Academy — Data Analysis demo: grain and quality check
+    code: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+# Sanad Academy — Data Analysis demo: grain and quality check
 import pandas as pd
 
 df = pd.DataFrame({"order_id": [1, 1, 2], "qty": [2, 1, 1], "price": [35.0, 5.0, 35.0]})
@@ -987,7 +995,9 @@ print("missing:", df.isna().sum().sum())`,
         ],
         code: {
           language: "python",
-          snippet: `import pandas as pd
+          snippet: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import pandas as pd
 
 orders = pd.DataFrame({
     "city": ["Cairo", "Cairo", "Riyadh", "Riyadh"],
@@ -1160,7 +1170,9 @@ Refresh after every data update`,
         "Updating a pivot after source data changes.",
       ],
     ],
-    code: `# Sanad Academy — Data Analysis demo: spreadsheet pivot, in pandas
+    code: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+# Sanad Academy — Data Analysis demo: spreadsheet pivot, in pandas
 import pandas as pd
 
 orders = pd.DataFrame({
@@ -1338,7 +1350,9 @@ print(paid.groupby("city")["revenue"].sum())`,
         ],
         code: {
           language: "python",
-          snippet: `import pandas as pd
+          snippet: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import pandas as pd
 
 orders = pd.DataFrame({
     "order_id": [1, 2, 3, 4],
@@ -1413,7 +1427,9 @@ print(orders["city"].value_counts().to_dict())`,
         ],
         code: {
           language: "python",
-          snippet: `import io
+          snippet: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import io
 import pandas as pd
 
 csv_text = "order_id,city,revenue\\n1,Cairo,70\\n2,Riyadh,120\\n3,Cairo,105"
@@ -1502,7 +1518,9 @@ print(df["revenue"].describe()[["mean", "max"]].round(2).to_dict())`,
         ),
         solution: {
           language: "python",
-          code: `import pandas as pd
+          code: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import pandas as pd
 
 products = pd.DataFrame({
     "name": ["Book", "Pen", "Laptop", "Mouse", "Notebook", "Keyboard"],
@@ -1544,7 +1562,9 @@ print(products["price"].max())`,
         ),
         solution: {
           language: "python",
-          code: `import io
+          code: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import io
 import pandas as pd
 
 df = pd.read_csv(io.StringIO("qty,price\\n2,35\\n1,120\\n3,35"))
@@ -1606,7 +1626,9 @@ print(df["revenue"].sum(), round(df["revenue"].mean(), 2))`,
         "An operation applied to a whole column at once.",
       ],
     ],
-    code: `# Sanad Academy — Data Analysis demo: pandas foundations
+    code: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+# Sanad Academy — Data Analysis demo: pandas foundations
 import pandas as pd
 
 orders = pd.DataFrame({

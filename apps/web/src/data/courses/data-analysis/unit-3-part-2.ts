@@ -77,7 +77,9 @@ export const dataAnalysisUnit3Part2Lessons: CourseLesson[] = [
         ],
         code: {
           language: "python",
-          snippet: `import pandas as pd
+          snippet: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import pandas as pd
 
 def quality_checks(df, source_total):
     problems = []
@@ -248,7 +250,9 @@ else:
         ),
         solution: {
           language: "python",
-          code: `import pandas as pd
+          code: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import pandas as pd
 
 def checks(df, source_total, ref_date):
     problems = []
@@ -358,7 +362,9 @@ print("Excluded: total page views - no decision owner.")`,
         "A business-meaningful alert limit, not every wobble.",
       ],
     ],
-    code: `# Sanad Academy — Data Analysis demo: quality gate before delivery
+    code: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+# Sanad Academy — Data Analysis demo: quality gate before delivery
 import pandas as pd
 
 orders = pd.DataFrame({"revenue": [100.0, 150.0, 200.0] * 50})
@@ -615,7 +621,9 @@ for key, value in story.items():
         ],
         code: {
           language: "python",
-          snippet: `import pandas as pd
+          snippet: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import pandas as pd
 
 customers = pd.DataFrame({
     "name": ["Sara", "Omar", "Lina"],
@@ -739,7 +747,9 @@ print(paragraph)`,
         ),
         solution: {
           language: "python",
-          code: `import pandas as pd
+          code: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+import pandas as pd
 
 customers = pd.DataFrame({
     "name": ["A", "B", "C", "D", "E"],
@@ -807,7 +817,9 @@ print(shared.to_dict("index"))`,
         "Permissions only as broad as the need requires.",
       ],
     ],
-    code: `# Sanad Academy — Data Analysis demo: safe sharing aggregate
+    code: `# التثبيت مرة واحدة / Install once: pip install pandas
+# بديل بالمكتبة القياسية حيث أمكن / Stdlib alternative: csv + collections for small tables
+# Sanad Academy — Data Analysis demo: safe sharing aggregate
 import pandas as pd
 
 customers = pd.DataFrame({
