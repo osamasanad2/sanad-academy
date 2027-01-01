@@ -347,7 +347,9 @@ class AccountFlowTests(TestCase):
         ):
             res = self._register()
             self.assertEqual(res.status_code, 201)
-            self.assertFalse(res.json()["email_verified"])
+            # Generic anti-enumeration response; no session, no user data.
+            self.assertEqual(res.json()["code"], "REGISTRATION_RECEIVED")
+            self.assertNotIn("email", res.json())
             self.assertEqual(len(mail.outbox), 1)
             self.assertIn("/auth/verify-email?token=", mail.outbox[0].body)
 
@@ -375,7 +377,7 @@ class AccountFlowTests(TestCase):
         with override_settings(REQUIRE_EMAIL_VERIFICATION=True):
             res = self._register("gated@example.com")
             self.assertEqual(res.status_code, 201)
-            self.assertTrue(res.json()["email_verification_required"])
+            self.assertEqual(res.json()["code"], "REGISTRATION_RECEIVED")
             blocked = self.client.post(
                 "/api/v1/auth/login",
                 data=json.dumps(
@@ -442,6 +444,15 @@ class AccountFlowTests(TestCase):
 
     def test_delete_account_requires_confirmation_and_cascades(self) -> None:
         self._register("delete@example.com")
+        # Registration no longer starts a session; sign in explicitly.
+        login_res = self.client.post(
+            "/api/v1/auth/login",
+            data=json.dumps(
+                {"email": "delete@example.com", "password": "Str0ng-Password-42"}
+            ),
+            content_type="application/json",
+        )
+        self.assertEqual(login_res.status_code, 200)
         user = User.objects.get(email="delete@example.com")
         record_graded_exam(
             user=user, course_slug="html", module_id=FINAL_EXAM_KEY, correct=9, total=10
@@ -509,3 +520,265 @@ class AccountFlowTests(TestCase):
             evil.headers.get("Access-Control-Allow-Origin"),
             "https://evil.example.com",
         )
+
+
+class SecurityAuditFixTests(TestCase):
+    """Regression tests for the 2027-01-01 security audit fixes."""
+
+    def setUp(self) -> None:
+        from django.core.cache import cache
+
+        cache.clear()
+        self.user = User.objects.create_user(
+            username="sec@example.com",
+            email="sec@example.com",
+            password="Str0ng-Password-42",
+            first_name="Sec",
+        )
+
+    def tearDown(self) -> None:
+        from django.core.cache import cache
+
+        cache.clear()
+
+    def _answers(self, prefix: str, count: int = 2) -> str:
+        return json.dumps(
+            {
+                "answers": [
+                    {"question_id": f"{prefix}-q{i}", "selected_option": 1}
+                    for i in range(1, count + 1)
+                ]
+            }
+        )
+
+    def _seed(self, course: str, module: str, prefix: str, count: int = 2) -> None:
+        for i in range(1, count + 1):
+            QuestionKey.objects.create(
+                course_slug=course,
+                module_id=module,
+                question_id=f"{prefix}-q{i}",
+                correct_option=1,
+            )
+
+    # 1. CSRF on login/register -------------------------------------------
+    def test_login_and_register_require_csrf_token(self) -> None:
+        from django.test import Client
+
+        strict = Client(enforce_csrf_checks=True)
+        payload = {"email": "sec@example.com", "password": "Str0ng-Password-42"}
+        no_token = strict.post(
+            "/api/v1/auth/login",
+            data=json.dumps(payload),
+            content_type="application/json",
+        )
+        self.assertEqual(no_token.status_code, 403)
+        self.assertEqual(no_token.json()["code"], "CSRF_FAILED")
+
+        register_no_token = strict.post(
+            "/api/v1/auth/register",
+            data=json.dumps(
+                {
+                    "full_name": "No Token",
+                    "email": "notoken@example.com",
+                    "password": "Str0ng-Password-42",
+                }
+            ),
+            content_type="application/json",
+        )
+        self.assertEqual(register_no_token.status_code, 403)
+        self.assertFalse(User.objects.filter(email="notoken@example.com").exists())
+
+        # The legitimate flow: fetch the token, send it back as a header.
+        token = strict.get("/api/v1/auth/csrf").json()["csrf_token"]
+        with_token = strict.post(
+            "/api/v1/auth/login",
+            data=json.dumps(payload),
+            content_type="application/json",
+            HTTP_X_CSRFTOKEN=token,
+        )
+        self.assertEqual(with_token.status_code, 200)
+
+    # 2. OAuth state TTL ----------------------------------------------------
+    def test_google_oauth_state_expires_after_ten_minutes(self) -> None:
+        import time
+        from urllib.parse import parse_qs, urlparse
+
+        from django.test import override_settings
+
+        oauth_settings = dict(
+            FRONTEND_ORIGIN="http://localhost:3000",
+            GOOGLE_OAUTH_CLIENT_ID="test-client-id",
+            GOOGLE_OAUTH_CLIENT_SECRET="test-secret",
+            GOOGLE_OAUTH_REDIRECT_URI="http://127.0.0.1:8000/api/v1/auth/google/callback",
+        )
+        with override_settings(**oauth_settings):
+            start = self.client.get("/api/v1/auth/google/start")
+            state = parse_qs(urlparse(start["Location"]).query)["state"][0]
+            session = self.client.session
+            session["google_oauth_state_ts"] = int(time.time()) - 601
+            session.save()
+            expired = self.client.get(
+                f"/api/v1/auth/google/callback?code=abc&state={state}"
+            )
+            self.assertEqual(expired.status_code, 400)
+            self.assertEqual(expired.json()["code"], "INVALID_OAUTH_STATE")
+
+    # 3. Admin login rate limiting -----------------------------------------
+    def test_admin_login_is_rate_limited(self) -> None:
+        from django.test import override_settings
+
+        with override_settings(RATE_LIMIT_ADMIN_PER_HOUR=3):
+            statuses = [
+                self.client.post(
+                    "/admin/login/",
+                    {"username": "admin", "password": "wrong"},
+                ).status_code
+                for _ in range(5)
+            ]
+        self.assertIn(429, statuses)
+        self.assertNotEqual(statuses[0], 429)
+
+    # 4. Exam sequence locks -------------------------------------------------
+    def test_module_and_final_exams_are_locked_until_prerequisites_pass(self) -> None:
+        self.client.force_login(self.user)
+        self._seed("html", "module-1", "m1")
+        self._seed("html", "module-2", "m2")
+        self._seed("html", FINAL_EXAM_KEY, "fin")
+
+        early_module = self.client.post(
+            "/api/v1/courses/html/modules/module-2/exam/submit",
+            data=self._answers("m2"),
+            content_type="application/json",
+        )
+        self.assertEqual(early_module.status_code, 403)
+        self.assertEqual(early_module.json()["code"], "MODULE_LOCKED")
+
+        early_final = self.client.post(
+            "/api/v1/courses/html/final-exam/submit",
+            data=self._answers("fin"),
+            content_type="application/json",
+        )
+        self.assertEqual(early_final.status_code, 403)
+        self.assertEqual(early_final.json()["code"], "FINAL_EXAM_LOCKED")
+        self.assertEqual(Certificate.objects.count(), 0)
+
+        for module, prefix in (("module-1", "m1"), ("module-2", "m2")):
+            res = self.client.post(
+                f"/api/v1/courses/html/modules/{module}/exam/submit",
+                data=self._answers(prefix),
+                content_type="application/json",
+            )
+            self.assertEqual(res.status_code, 200)
+            self.assertTrue(res.json()["passed"])
+
+        final = self.client.post(
+            "/api/v1/courses/html/final-exam/submit",
+            data=self._answers("fin"),
+            content_type="application/json",
+        )
+        self.assertEqual(final.status_code, 200)
+        self.assertIsNotNone(final.json()["certificate"])
+
+    # 5. Slug validation, progress cap, read-only GET ------------------------
+    def test_progress_slugs_validated_and_get_creates_no_row(self) -> None:
+        from academy.models import CourseProgress
+
+        self.client.force_login(self.user)
+        empty = self.client.get("/api/v1/progress/html")
+        self.assertEqual(empty.status_code, 200)
+        self.assertEqual(empty.json()["completed_lessons"], [])
+        self.assertEqual(CourseProgress.objects.count(), 0)
+
+        bad_course = self.client.get("/api/v1/progress/Not_A_Slug!")
+        self.assertEqual(bad_course.status_code, 400)
+        bad_lesson = self.client.post(
+            "/api/v1/progress/html/lessons/Bad_Lesson/complete",
+            data="{}",
+            content_type="application/json",
+        )
+        self.assertEqual(bad_lesson.status_code, 400)
+        self.assertEqual(CourseProgress.objects.count(), 0)
+
+        ok = self.client.post(
+            "/api/v1/progress/html/lessons/intro/complete",
+            data="{}",
+            content_type="application/json",
+        )
+        self.assertEqual(ok.status_code, 200)
+        self.assertEqual(ok.json()["completed_lessons"], ["intro"])
+
+    def test_completed_lessons_cap(self) -> None:
+        from academy.models import CourseProgress
+        from academy.services import MAX_COMPLETED_LESSONS
+
+        self.client.force_login(self.user)
+        CourseProgress.objects.create(
+            user=self.user,
+            course_slug="html",
+            completed_lessons=[f"lesson-{i}" for i in range(MAX_COMPLETED_LESSONS)],
+        )
+        over = self.client.post(
+            "/api/v1/progress/html/lessons/one-more/complete",
+            data="{}",
+            content_type="application/json",
+        )
+        self.assertEqual(over.status_code, 400)
+        self.assertEqual(over.json()["code"], "PROGRESS_LIMIT_REACHED")
+        # Re-completing an already recorded lesson still succeeds.
+        again = self.client.post(
+            "/api/v1/progress/html/lessons/lesson-1/complete",
+            data="{}",
+            content_type="application/json",
+        )
+        self.assertEqual(again.status_code, 200)
+
+    # 7. API docs hidden outside DEBUG ---------------------------------------
+    def test_api_docs_hidden_when_debug_off(self) -> None:
+        from django.conf import settings
+
+        # Test settings run with DEBUG off, like production.
+        self.assertFalse(settings.DEBUG)
+        self.assertEqual(self.client.get("/api/v1/docs").status_code, 404)
+        self.assertEqual(self.client.get("/api/v1/openapi.json").status_code, 404)
+
+    # 9. Registration does not enumerate accounts ----------------------------
+    def test_register_response_identical_for_new_and_existing_email(self) -> None:
+        from django.core import mail
+        from django.test import override_settings
+
+        from academy.models import UserProfile
+
+        # Existing verified account.
+        profile = UserProfile.objects.create(user=self.user, email_verified=True)
+
+        def register(email: str):
+            return self.client.post(
+                "/api/v1/auth/register",
+                data=json.dumps(
+                    {
+                        "full_name": "Whoever",
+                        "email": email,
+                        "password": "Str0ng-Password-42",
+                    }
+                ),
+                content_type="application/json",
+            )
+
+        with override_settings(
+            EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend"
+        ):
+            mail.outbox.clear()
+            existing = register("sec@example.com")
+            self.assertEqual(len(mail.outbox), 1)
+            self.assertIn("بالفعل", mail.outbox[0].subject + mail.outbox[0].body)
+            mail.outbox.clear()
+            new = register("brand-new@example.com")
+            self.assertEqual(len(mail.outbox), 1)
+            self.assertIn("verify-email", mail.outbox[0].body)
+
+        self.assertEqual(existing.status_code, 201)
+        self.assertEqual(new.status_code, 201)
+        self.assertEqual(existing.json(), new.json())
+        # No session was started for either attempt.
+        self.assertEqual(self.client.get("/api/v1/auth/me").status_code, 401)
+        self.assertTrue(profile.email_verified)

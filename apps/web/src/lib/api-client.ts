@@ -146,14 +146,14 @@ export const apiClient = {
     return ensureCsrfToken();
   },
 
-  async register(payload: RegisterRequest): Promise<UserOut> {
-    const user = await requestJson<UserOut>("/auth/register", {
+  // Registration deliberately returns a generic message and starts no
+  // session, whether or not the email already has an account; the truth
+  // is emailed to the mailbox owner. The learner then verifies + signs in.
+  register(payload: RegisterRequest): Promise<MessageResponse> {
+    return requestJson<MessageResponse>("/auth/register", {
       method: "POST",
       body: JSON.stringify(payload),
     });
-    // Session rotation after login/register invalidates the previous CSRF token.
-    clearCachedCsrfToken();
-    return user;
   },
 
   async login(payload: LoginRequest): Promise<UserOut> {

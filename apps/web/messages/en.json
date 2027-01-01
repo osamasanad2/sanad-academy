@@ -432,7 +432,7 @@
     "forgotPasswordLink": "Forgot your password?",
     "emailNotVerifiedError": "Please confirm your email from the link we sent before signing in.",
     "rateLimitedError": "Too many attempts. Wait a little and try again.",
-    "verificationSentNotice": "A confirmation link was sent to your email. Confirm your account, then sign in."
+    "verificationSentNotice": "Check your email to finish creating your account, then sign in. If this email already has an account, we emailed you about that instead."
   },
   "Footer": {
     "tagline": "Learn programming one step at a time.",

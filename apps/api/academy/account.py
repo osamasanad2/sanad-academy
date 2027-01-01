@@ -91,6 +91,42 @@ def send_verification_email(user, locale: str = "ar") -> None:
         logger.warning("Verification email could not be sent.")
 
 
+def send_existing_account_email(user, locale: str = "ar") -> None:
+    """
+    Tell the mailbox owner a registration was attempted for their address.
+
+    Registration answers identically whether or not the email is taken, so
+    this message — visible only to the owner — is where the truth goes.
+    """
+    safe_locale = locale if locale in {"ar", "en"} else "ar"
+    login_link = f"{settings.FRONTEND_ORIGIN}/{safe_locale}/auth/login"
+    reset_link = _frontend_link(
+        "/auth/reset-password", make_password_reset_token(user), locale
+    )
+    if locale == "en":
+        subject = "You already have a Sanad Academy account"
+        body = (
+            "Someone just tried to register a Sanad Academy account with "
+            "this email address, but an account already exists.\n\n"
+            f"Sign in here: {login_link}\n"
+            f"Forgot your password? Set a new one within 1 hour: {reset_link}\n\n"
+            "If this was not you, ignore this message; nothing changed."
+        )
+    else:
+        subject = "لديك حساب في أكاديمية سند بالفعل"
+        body = (
+            "حاول شخص ما للتو إنشاء حساب في أكاديمية سند بهذا البريد "
+            "الإلكتروني، لكن الحساب موجود بالفعل.\n\n"
+            f"سجّل الدخول من هنا: {login_link}\n"
+            f"نسيت كلمة المرور؟ عيّن كلمة جديدة خلال ساعة: {reset_link}\n\n"
+            "إن لم تكن أنت، تجاهل هذه الرسالة؛ لم يتغير شيء."
+        )
+    try:
+        send_mail(subject, body, settings.DEFAULT_FROM_EMAIL, [user.email])
+    except Exception:  # noqa: BLE001 - never reveal delivery state to callers
+        logger.warning("Existing-account email could not be sent.")
+
+
 def send_password_reset_email(user, locale: str = "ar") -> None:
     link = _frontend_link(
         "/auth/reset-password", make_password_reset_token(user), locale

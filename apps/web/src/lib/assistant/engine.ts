@@ -783,33 +783,31 @@ export function answerQuestion(
   };
 }
 
+/** Hard cap shared with the chat input; enforced again here and server-side. */
+export const MAX_ASSISTANT_QUESTION_LENGTH = 500;
+
 /**
  * Optional remote upgrade path. When NEXT_PUBLIC_ASSISTANT_API_URL points to
- * the platform owner's own backend proxy, the retrieved excerpts are sent
- * there and the proxy — never the browser — holds any model API key.
- * Any failure silently falls back to the local answer above.
+ * the platform owner's own backend proxy, only { question, locale } is sent
+ * there. The proxy retrieves trusted lesson excerpts itself — the browser
+ * must never supply "context", or anyone could inject fake excerpts into
+ * the model's prompt. The proxy — never the browser — holds any model API
+ * key. Any failure silently falls back to the local answer above.
  */
 export async function answerWithOptionalRemote(
   index: AssistantIndex,
   query: string,
   locale: AssistantLocale,
 ): Promise<AssistantAnswer> {
-  const local = answerQuestion(index, query, locale);
+  const question = query.trim().slice(0, MAX_ASSISTANT_QUESTION_LENGTH);
+  const local = answerQuestion(index, question, locale);
   const endpoint = process.env.NEXT_PUBLIC_ASSISTANT_API_URL;
-  if (!endpoint) return local;
+  if (!endpoint || !question) return local;
   try {
-    const context = searchLessons(index, query, 4).map((item) => ({
-      title: lessonTitle(item.entry, locale),
-      href: item.entry.href,
-      excerpt: (locale === "ar" ? item.entry.bodyAr : item.entry.bodyEn).slice(
-        0,
-        600,
-      ),
-    }));
     const response = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question: query, locale, context }),
+      body: JSON.stringify({ question, locale }),
     });
     if (!response.ok) return local;
     const data = (await response.json()) as { answer?: unknown };

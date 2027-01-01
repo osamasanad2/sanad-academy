@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.contrib import admin
 from django.urls import path
 from ninja import NinjaAPI
@@ -8,6 +9,10 @@ api = NinjaAPI(
     title="Sanad Academy API",
     version="0.1.0",
     description="REST API implementing docs/api-contract/openapi.yaml",
+    # Interactive docs and the raw schema are a development aid only; never
+    # publish the API map from a production deployment.
+    docs_url="/docs" if settings.DEBUG else None,
+    openapi_url="/openapi.json" if settings.DEBUG else None,
 )
 
 

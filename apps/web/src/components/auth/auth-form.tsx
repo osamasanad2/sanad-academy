@@ -99,9 +99,6 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
       if (error.code === "INVALID_CREDENTIALS") {
         return t("invalidCredentialsError");
       }
-      if (error.code === "EMAIL_TAKEN") {
-        return t("emailTakenError");
-      }
       if (error.code === "WEAK_PASSWORD") {
         return t("weakPasswordError");
       }
@@ -139,16 +136,16 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
     setIsSubmitting(true);
     try {
       if (isRegister) {
-        const user = await apiClient.register({
+        await apiClient.register({
           full_name: fullName.trim(),
           email: email.trim(),
           password,
           locale,
         });
-        if (user.email_verification_required) {
-          setVerificationNotice(true);
-          return;
-        }
+        // Generic by design: the server never reveals whether this email
+        // already had an account. The next step arrives by email.
+        setVerificationNotice(true);
+        return;
       } else {
         await apiClient.login({
           email: email.trim(),

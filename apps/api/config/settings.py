@@ -72,6 +72,7 @@ MIDDLEWARE = [
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
+    "academy.middleware.AdminLoginRateLimitMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
@@ -227,6 +228,7 @@ RATE_LIMIT_AUTH_PER_HOUR = _env_int("RATE_LIMIT_AUTH_PER_HOUR", 30)
 RATE_LIMIT_EMAIL_PER_HOUR = _env_int("RATE_LIMIT_EMAIL_PER_HOUR", 5)
 RATE_LIMIT_EXAM_PER_HOUR = _env_int("RATE_LIMIT_EXAM_PER_HOUR", 60)
 RATE_LIMIT_VERIFY_PER_HOUR = _env_int("RATE_LIMIT_VERIFY_PER_HOUR", 120)
+RATE_LIMIT_ADMIN_PER_HOUR = _env_int("RATE_LIMIT_ADMIN_PER_HOUR", 30)
 
 # Optional Cloudflare Turnstile: enforced on register/login only when set.
 TURNSTILE_SECRET_KEY = os.environ.get("TURNSTILE_SECRET_KEY", "").strip()
